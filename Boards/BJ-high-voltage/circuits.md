@@ -33,8 +33,23 @@ What follows from this: *[I; nobody has measured it]*
 - **Without HT READY, with HT off, or with the detector supply off, the filament should get no power,** even if its command (TP4) is at maximum. Only the DC voltage in front of the pair (TP6 on BH) stays.
 - **Detector voltage and filament dead together** point to U2, RY8, TR10, TR6 or T2, not to two faults. A dead detector supply alone can look like a broken filament.
 - LD3 on BJ shows the current into this pair, so it should be dark with HT off. Lit with HT off would prove this section wrong. Please report it.
+- **LD3 dark is weaker proof than LD3 lit.** It lights only above about 0.4 A into the pair. It also stays dark with a broken filament, a fault in the monitor, or a break in the ±15 V that comes back on BJ2. It counts only if the same LD3 was seen lit in normal use, with the same filament. *[S: 14, 16; C]*
 
-> **⚠ Keep treating the filament as hot after HT OFF until LD3 has been checked on a machine.** Follow the [HT page](HT-V1.21/3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) and wait 3 seconds after lowering the filament. If the command is at maximum, the filament gets full power as soon as the detector supply runs again.
+**The trace, pin by pin.** Everything in this table is readable on the sheets. That the pair really stands still without this drive is the conclusion, and it is inferred.
+
+| Question | What the sheets show |
+|---|---|
+| What drives the bases? | Tank T2 winding 3A–3B and 4A–4B, with 3B and 4A joined. 3A: tank wire 16, BF4 pin 4, BH11 pin 3, R100, R113, BH10 pins 8 and 9, base of TR3. 4B: wire 14, BF4 pin 2, BH11 pin 8, R101, R116, BH10 pins 2 and 3, base of TR1. The joined middle: wire 15, BF4 pin 3, BH11 pin 7, 0 V *[S: 11, 14]* |
+| Is there a feedback winding on T201? | No. The side toward BH has three ends (wires 19, 18, 17) and a shield. They go to BH11 pins 1, 5 and 10: the two collectors and the supply TP6 *[S: 11, 14]* |
+| Does anything else reach the bases? | Only parts to 0 V: R114 with VR6, R115 with VR7, D34, D35, C65, C66. No resistor to a supply *[S: 14]* |
+| What holds the reset of U2, pin 4? | R45, 3.3 kΩ to 0 V, and contact 5 of relay RY3. At rest RY3 connects it to 0 V (contact 1). Pulled, it connects it to PC2 pin 4 (contact 10), and PC2 gives +15 V through R18 only while the HT READY loop has current. It is not tied high *[S: 14]* |
+| What pulls RY3? | HT ON, BH1 pin A2, through PC5 and U10. RY4 pulls with it *[S: 13]* |
+| What lets the clock reach T2? | RY8, pulled by detector ON, BH1 pin A3. At rest it holds the base of TR10 at 0 V *[S: 13, 14]* |
+| What does the filament command do alone? | It sets the DC voltage at TP6 and nothing else. The filament needs the command, +39 V, +30 V, HT READY, HT ON and detector ON together *[S: 13, 14; I]* |
+| What do TR6 on the board and RY7 do? | Nothing for the filament. BH1 pin B5 drives them, and it is not connected on BJ. RY7 only sends the clock to BH5 and BH6. **TR6 on the chassis (BH13) is another transistor:** the detector switch in the chain above *[S: 13, 14, 16]* |
+| What do LD2 on BH and LD3 on BJ show? | The current through R99, 1.5 Ω. TR12 turns on at about 0.6 V, so about 0.4 A, and lights LD2 and, through PC7, LD3. They do not show the voltage at TP6 *[S: 14, 16; C]* |
+
+> **⚠ Keep treating the filament as hot after HT OFF until LD3 has been checked on a machine, first lit in normal use and then dark after HT OFF.** Follow the [HT page](HT-V1.21/3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) and wait 3 seconds after lowering the filament. If the command is at maximum, the filament gets full power as soon as the detector supply runs again.
 
 ## At power-on, and when something is missing
 

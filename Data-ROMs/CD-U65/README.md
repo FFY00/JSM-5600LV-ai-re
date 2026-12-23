@@ -1,0 +1,148 @@
+# CD U65: auto-function scan pattern, vertical axis
+
+`8-SCAN-CD-U65-V1.00-TR0101-004.bin`, 32 KB EPROM on the EOS I/O B. SHA-256 `302b3628…86e40db`. Its partner is [U75](../CD-U75/README.md), the horizontal axis.
+
+**U65 is a table of sine waves, not a program. During auto focus, auto stigmator and auto contrast/brightness, the beam does not scan a normal picture. It traces a figure eight or a denser Lissajous curve, and U65 supplies the up-and-down half of it.** "8-SCAN" most likely means "figure-eight scan" *[I]*.
+
+![The six patterns](patterns.png)
+
+This page covers the shared circuit, patterns, use and measurements. The [U75 page](../CD-U75/README.md) covers what is specific to that chip.
+
+| File | Contents |
+|---|---|
+| [scan-pattern.csv](scan-pattern.csv) | Every point of all six patterns, both axes |
+| [scan_pattern.py](scan_pattern.py) | Rebuilds the tables, simulates the address logic, draws the pictures |
+
+## Key findings
+
+1. **U65 is vertical (AUTO V), U75 is horizontal (AUTO H).** *[S: sheet 23; G: U49]*
+2. **There is no code in either chip.** Formulas reproduce 0000–07FF. The rest is FF, apart from two unreachable bytes. *[D]*
+3. **The V50-AUTO program (CD U22/U23) chooses the pattern but cannot read these chips.** It can never report a bad one. *[S: sheets 21–23; F]*
+4. **A fault here cannot disturb the normal picture.** The scan generator uses these signals only while the V50 has switched it to AUTO. *[S: sheet 37; F: 29C4, 2A0E]*
+5. **The outputs can be checked with an oscilloscope at TP11 (H) and TP13 (V)** on the CD board. *[S: sheet 23; P]*
+
+## How far to trust each statement
+
+| Mark | Meaning |
+|---|---|
+| **D** | Proven. Read from the chip dumps |
+| **F: address** | Proven. Read in the V50-AUTO program V1.24. Offset in the joined image (U22 = even bytes, U23 = odd). The processor sees it at E0000 + offset |
+| **G: chip** | Proven. Logic equation decoded from that GAL's dump |
+| **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3) |
+| **T** | Simulated. The address logic was run with the GAL equations, without real gate delays |
+| **P** | Seen in the board photo `CD.jpg` |
+| **I** | Inferred. Likely, but not proven |
+
+Nothing here has been measured on the microscope.
+
+## Contents
+
+![U65 bytes](u65-bytes.png)
+
+| Addresses | Port 00 | Points | V cycles | H cycles | Shape | Used by the program |
+|---|---|---|---|---|---|---|
+| 000–07F | 00 | 128 | 2 | 1 | Figure eight | Yes |
+| 080–17F | 21 | 256 | 2 | 1 | Figure eight | Only in AA36, which has no caller I could find |
+| 180–2FF | 53 | 384 | 2 | 1 | Figure eight | No, never selected |
+| 300–4FF | 96 | 512 | 2 | 1 | Figure eight | Yes |
+| 500–5FF | BA | 256 | 4 | 3 | Lissajous 4:3 | Yes, by far the most often |
+| 600–7FF | FC | 512 | 4 | 3 | Lissajous 4:3 | Yes |
+
+*[D; F]* For point `i` of `N`, with `c` = V cycles:
+
+`U65 = 127.5 + 128 × sin(360° × c × i / N + 1°)`, rounded and limited to 0–255. **This matches all 2,048 bytes exactly.** *[D]*
+
+Everything from 0800 up is FF, except 0805 and 0806, which are 00 in both chips. The program never selects that area *[D; F]*. They are probably leftovers *[I]*.
+
+## How the chips are read
+
+| EPROM pins | Signal | Source |
+|---|---|---|
+| A0–A6 | IM0–IM6 | Point counter U46, steps on each ADDCLK |
+| A7–A10 | STA0–STA3 | Page counter U45, 128 points per page |
+| A11–A14 | SM0–SM3 | Mode register U26, port 04 bits 4–7 |
+| CE | \*ADDCLK on U65, ADDCLK on U75 | The chips take turns on one data bus, SD0–SD7 |
+
+*[S: sheets 21–23]*
+
+- **Port 00** (SC_SET, latch U30): low digit = first page, high digit = last page. `BA` means pages A to B, which is 500–5FF. *[S: sheet 23; G: U53, U31]*
+- **Port 04** (MOD_CS): the program only writes 00, 02, 08, 09 and 0D here, so A11–A14 are always 0. *[F: 0803, 2A73, 43F8, 9C98, 12EA9, 12EBA]*
+- **Port 0C** (SMPL_ON) starts one pass. It stops by itself after the last point. *[F: 2A56; G: U31, U49]*
+- **While ADDCLK is low**, U75 drives the bus and DAC A of U74 (TLC7528) is written. That is H. **While it is high**, U65 and DAC B are used. That is V. So V follows H by half a point. *[S: sheet 23; G: U49, U38, U19; [TLC7528 datasheet](https://www.ti.com/lit/ds/symlink/tlc7528.pdf)]*
+- For each code in the table, both axes step once through exactly the listed addresses. One extra V value from address 000 comes first. *[T]*
+- **Between passes** H rests on U75 address 000, which is its right-hand maximum. V stays on its last value, near the middle. *[T]*
+
+### Speed
+
+One point takes 4 × N / 4.9152 MHz, where N is the count in V50 timer 2. *[F: 03F4; G: U38; S: sheets 21–22. The 4.9152 MHz comes from the 19.6608 MHz oscillator and the V50 clock divider as modelled in [MAME](https://github.com/mamedev/mame/blob/master/src/devices/cpu/nec/v5x.cpp), not from an NEC manual]*
+
+| N | Point | 128 points | 256 points | 512 points |
+|---|---|---|---|---|
+| 40 | 32.6 µs | 4.2 ms | 8.3 ms | 16.7 ms |
+| 60 | 48.8 µs | 6.2 ms | 12.5 ms | 25.0 ms |
+| 80 | 65.1 µs | 8.3 ms | 16.7 ms | 33.3 ms |
+| 200 | 163 µs | 20.8 ms | 41.7 ms | 83.3 ms |
+
+These are durations, not a list of the combinations in use. The program uses N from 40 to 320, and 80 with pattern BA is the most common pair. That pass lasts one 60 Hz mains period, perhaps to cancel hum *[I]*.
+
+## What the pattern is used for
+
+1. The V50 sets the AUTO bit on the scan generator (CH). U17 there swaps the normal ramps for AUTO H and AUTO V, through cable CD13–CH11. *[F: 29C4; S: sheets 35, 37]*
+2. It starts a pass. The video signal is digitised twice per point into the V50's memory. *[S: sheet 22; G: U38]*
+3. It adds up how far the samples lie from a reference level. More detail gives a higher score. *[F: 2A92, 2B0E]*
+4. It changes one setting, repeats, and keeps the best. For focus, that setting is the AFC coil on the lens board. *[F: 35E6, 2998; S: sheets 28, 30]*
+
+The stigmator outputs *[F: 71A0, 7256; S: sheet 28]* and video board settings *[F: 4098, 4222, 429C]* are adjusted by routines that use the same passes.
+
+A curve crosses details in several directions and has no flyback, which suits focus and astigmatism better than horizontal lines *[I]*. The program picks the 512-point patterns when the byte at RAM 0040:017C is below 42 hex *[F: B04A, B16E, B1E4]*. What that byte means is open.
+
+## Expected signals
+
+| | TP11, AUTO H (U75) | TP13, AUTO V (U65) |
+|---|---|---|
+| Byte 00 | −1.54 V | −1.54 V |
+| Middle | −0.2 to −0.1 V | +0.3 to +0.4 V |
+| Byte FF | +1.2 to +1.4 V | +2.1 to +2.4 V |
+| Between passes | Resting at the FF level | Resting near the middle |
+
+Calculated from the resistors on sheet 23. The range is there because U74 loads its own reference by an amount that varies between chips. V is larger and off-centre as drawn. R43 and R40 on CH reduce it to about 69% there. *[S: sheets 23, 37; I]*
+
+## What a fault would look like
+
+![Simulated U65 faults](u65-faults.png)
+
+**Normal pictures stay perfect in every case.** Only auto functions suffer, and no fault code points here. The pattern shapes are calculated from the dump. The effects on the microscope are inferred. *[I]*
+
+| Fault | At TP13 | On the machine |
+|---|---|---|
+| U65 erased, or reads all FF | Flat at the FF level | The beam runs along one horizontal line. Auto focus may still work on some samples. Auto stigmator becomes unreliable |
+| U65 missing or not driving | Unpredictable, the bus floats. It may copy H | As above, or a diagonal line |
+| Upper data bit stuck | Large jumps, half the height | Poor or inconsistent auto results |
+| Lower data bit stuck | Small steps on the curve | Probably not noticeable |
+| Address pin stuck | Repeated or missing parts of the curve | Depends on the pin. A7–A10 mix up the patterns |
+| **Both TP11 and TP13 wrong** | | Not one EPROM. Suspect U74, U72, U73, the +2.5 V reference, the counters or the GALs |
+| TP11 and TP13 good, auto still fails | | Look at cable CD13–CH11, U17 on CH, or the video input |
+
+### Checking and replacing the chip
+
+1. Start auto focus and look at TP11 and TP13, with ground on AG1. In X-Y mode the scope should draw the shapes at the top of this page.
+2. With power off, reseat U65. It is in a socket *[P]*.
+3. Read it as a 27C256 and compare the SHA-256 with the dump here.
+4. A new 27C256 can be programmed directly from the `.bin`. **Do not swap U65 and U75.** The patterns would lie on their side and still look plausible.
+
+## Open questions
+
+| Question | What settles it |
+|---|---|
+| Do the real voltages match the table, including the V offset? | Scope TP11 and TP13 during auto focus |
+| Is timer 2 clocked at 4.9152 MHz? | Time one pass at TP13. With BA and N = 80 it should last 16.7 ms and show 4 cycles |
+| What is the byte at 0040:017C that selects the longer patterns? | The V50-AUTO analysis, or see whether the pass length changes with magnification or accelerating voltage |
+| Is routine AA36 (pattern 21) really unused? | The V50-AUTO analysis of indirect calls |
+| Which routine belongs to which button? | Record TP13 while pressing ACB, AUTO FOCUS and AUTO STIG in turn |
+
+## How this was checked
+
+- `scan_pattern.py` rebuilds both tables and runs the address logic for all six codes. Result: PASS.
+- The five GALs were decoded twice, with a separate decoder and with [`galdis.py`](../../Tools/galdis.py). The equations agree.
+- The pattern codes were first predicted from the table layout. 00, 21, 96, BA and FC were then found in the program. A self-test style loop also uses 10, which covers 000–0FF *[F: 08A5, 08C2]*.
+- The program was read from a plain disassembly, so code reached only through indirect calls may have been missed.

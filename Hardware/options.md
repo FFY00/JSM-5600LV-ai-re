@@ -233,7 +233,7 @@ The speed number is H-SM1, H-SM0 read as binary. A fault at one speed only point
 
 S1 to S4 are test switches: S1 and S2 reset the scans, S3 gives a 2 ms line, S4 a 2 s picture. **Leave them OFF.** Test points: TP1 horizontal and TP2 vertical oscillator, TP3 horizontal after correction, TP4 video, TP5 grid G1.
 
-**The recorder must match the image board.** Revision J of PRD-2 (July 2000, the day is hard to read) changes the line times for the new board PP02183-1, the one in Filipe's machine: R33 and R34 out, R53 332 kΩ and R56 56.2 kΩ in. An older recorder on that board would draw a wrong picture width at some speeds *[S: 87; effect I]*. The plug NP6 also moved to the left edge of the board. *[S: 83]*
+**The recorder must match the image board.** Revision J of PRD-2 (July 2000, the day is hard to read) changes the line times for the new board PP02183-1, the one in Filipe's machine: R33 and R34 out, R53 332 kΩ and R56 56.2 kΩ in. An older recorder on that board would draw a wrong picture width at some speeds *[S: 87; effect I]*. **The number R53 is used twice on PRD-2.** The one of revision J is written in by hand beside U9 on sheet 87. The printed R53, 51 kΩ, belongs to the correction of the horizontal scan at U7 on sheet 88 and stays as it is. *[S: 87, 88]* The plug NP6 also moved to the left edge of the board. *[S: 83]*
 
 **LN18 and LN15 have the same shape.** One is reset, the other the bus. A handwritten note on sheet 84 says to exchange the two cables, "just for length". It means the cables, not the signals *[I]*. Check both ends before plugging in.
 

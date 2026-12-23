@@ -46,7 +46,7 @@ The shift grows through the ROM, so a block that straddles a shift step shows a 
 - **The LV and airlock sequences** (LV evacuate/vent/unlock/lock 2108–2536, airlock 448C–4A12) fall in the 2400–2FFF and 5400–57FF missing blocks. Filipe's machine has LV hardware but no airlock, so the LV part matters and the airlock part does not.
 - **The safety monitor and sensor checks** (621C, RP1 6312, RP2 6364, water 63BE, V5/V8 checks) map to 7400–77FF. The water/RP/gauge faults (01, 07, 08, 09) that the readable half still reports are raised from here.
 - **Fault handling and the host/HT gate** (6B14, 6ADE) map to 7C00–7FFF.
-- **The top five blocks (9C00–BFFF)** are at or past where V2.01's code ends (~89A2). These are V2.07-only: the new vent option (states 17/18/1F/20, messages 4320/4321), the locks (states 15/16) and the shifted tail of the serial and table code. V2.01 cannot reconstruct them; only a good dump will.
+- **The top five blocks (9C00–BFFF)** are at or past where V2.01's code ends (~89A2). These are V2.07-only: the new vent option (state 17 in HV, 1F in LV; messages 4320/4321), the triggers for locks 15 and 16 (their handlers 2248/2158/2ABE/29CE are already readable — see [2-firmware.md](2-firmware.md#routine-map) — but the code that *sets* the lock is here), and the shifted tail of the serial and table code. V2.01 cannot reconstruct them; only a good dump will.
 
 ## Confirmed entry points inside the gaps
 

@@ -88,6 +88,7 @@ The serial buffers moved up by 4 bytes. Names used in the listings are in [tools
 | 1B56, 1E1A | HV pump-down, vent | start only, **missing** |
 | 245A, 269A | LV pump-down, vent | **missing** |
 | 2338, 2BAE | LV to HV, HV to LV | start only |
+| 2158, 2248 (HV); 29CE, 2ABE (LV) | Lock 16 (release) and lock 15 (hold) handlers | yes |
 | 2CD2–437C, 4692–532E | States | [see the table](1-operation.md#states) |
 | 54DA, 57E2, 599A, 5ABA, 5BAC | Airlock | about half |
 | 6110–6F26 | Valve checks | about half |
@@ -100,13 +101,15 @@ The serial buffers moved up by 4 bytes. Names used in the listings are in [tools
 
 The full routine by routine result is in [compare-v201.txt](listings/compare-v201.txt).
 
+**The lock-15/16 handlers are readable, only their trigger is not.** The main loop (07B8) runs them when `lock` is non-zero, picking by mode: in HV, `lock` = 0x15 → 2248 and 0x16 → 2158; in LV, 0x15 → 2ABE and 0x16 → 29CE. These four have no counterpart in V2.01. Lock **15 (hold)** calls `ht_off` and 8D3C, zeroes the F808/F80A accumulators, steps the state and sets flag F815 — it holds the machine in DP BACK. Lock **16 (release)** advances a short sub-sequence, branches on `vacuum`, and clears `lock` at the end. So the "hold then release" pair that [1-operation.md](1-operation.md#the-new-vent-option) describes is these routines; what is still missing is only the code that *sets* `lock` to 15 or 16 (it is in an unreadable block). *[From the readable V2.07 dispatch; the handlers call into missing blocks, so some steps are not visible.]*
+
 ## Open questions
 
 These need a good dump:
 
 1. What does each fault class do, above all class 6? (7E38)
 2. How is the new vent option started? (1E1A, 269A)
-3. What sets lock 15 and 16, and what does 8D3C do?
+3. What *sets* lock 15 and 16? (The handlers 2248/2158/2ABE/29CE are readable — see above — but the code that writes `lock` = 15 or 16 is in a missing block.) And what does 8D3C do?
 4. Does S2 still map to the same settings? (0EAA)
 5. Are faults 0A and 37 raised at the same moments after power-on? (0C00–0FFF)
 6. Does a repeated LV request still get the wrong answer? (1736)

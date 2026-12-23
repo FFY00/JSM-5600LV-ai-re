@@ -107,9 +107,9 @@ Normal with a Z stage and the supplied settings: 0.05 mm, caused by [a command t
 | X or Y off by 1.024 mm, or Z by 0.41 mm | The program missed a whole turn of the counter: axis moved too fast, for example by hand or in a broken command |
 | By a changing amount | Lost pulses: encoder, cable, or slipping coupling |
 | After an origin search | The stage did not reach its switches. The PC does not notice |
-| **Z by 10 mm, or Z is −10.000 after starting the PC software with `RBACKLASH=0`** | [Holder 3 was chosen](2-operation.md#holder-3-shifts-z-by-10-mm). Choose holder 0, then do an origin search, then choose the holder that is fitted. **Do not move Z towards the lens before** |
+| **Z by 10 mm, or Z is −10.000 after starting the PC software with `RBACKLASH=0`** | [Holder 3, "SHX", was chosen](2-operation.md#holder-3-shifts-z-by-10-mm). Choose another holder, then do the origin search **again**, then choose the holder that is fitted. Changing the holder alone does not repair it. **Do not move Z towards the lens before** |
 
-Cure: **origin search**, with the specimen out. Watch that all axes really reach their ends. When the origin is declared, with the axes still at their switches, the **PC screen** shows about x = 23.75, y = 25.75 and Z = 48.75. The **controller** itself (`a`) then answers −0.750, −0.750 and 48.750. It is the same place: x = 23 − X, y = 25 − Y. *[D: 40D110; E: `origin`]* Other values of `Origin` and `Origin_Z` in the settings change these numbers.
+Cure: **origin search**, with the specimen holder out, the tilt at 0 and **any holder except SHX chosen.** Watch that all axes really reach their ends. When the origin is declared, with the axes still at their switches, the **PC screen** shows about x = 23.75, y = 25.75 and Z = 48.75. The **controller** itself (`a`) then answers −0.750, −0.750 and 48.750. It is the same place: x = 23 − X, y = 25 − Y. *[D: 40D110; E: `origin`]* Other values of `Origin` and `Origin_Z` in the settings change these numbers.
 
 ### Position is zero in all axes after every power-on
 

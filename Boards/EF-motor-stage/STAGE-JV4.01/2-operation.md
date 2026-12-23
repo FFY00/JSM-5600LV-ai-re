@@ -39,41 +39,48 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement). 
 
 For a JSM-5600 without tilt, in **controller** coordinates *[D: 404840, 40CB90]*. All tilts and the other models are in [pc-stage-limits.txt](listings/pc-stage-limits.txt).
 
-| Holder number | Z | X | Y |
+| Holder number and name | Z | X | Y |
 |---|---|---|---|
-| 0 | 5 to 7 | 10 to 80 | 12 to 40 |
+| 0: 10φ | 5 to 7 | 10 to 80 | 12 to 40 |
 | | 7 to 14 | 3 to 80 | 10 to 40 |
 | | 14 to 25 | 3 to 80 | 0 to 40 |
 | | 25 to 50 | 10 to 80 | 0 to 40 |
-| 1, 2, 9, 11 | 7 to 25 | 3 to 80 | 0 to 40 |
+| 1: 32φ, 2: 32φ with several stubs, 9, 11 | 7 to 25 | 3 to 80 | 0 to 40 |
 | | 25 to 50 | 5 to 80 | 0 to 40 |
-| 3 | 8 to 14 | 10 to 80 | 10 to 40 |
+| 3: **SHX** | 8 to 14 | 10 to 80 | 10 to 40 |
 | | 14 to 40 | 10 to 80 | 0 to 40 |
-| 4, 5, 6, 10 | 9 to 50 | 0 to 80 | 0 to 40 |
-| 7 | 10 to 50 | 0 to 80 | 0 to 40 |
-| 8 | 10 to 50 | 0 to 80 | 10 to 40 |
+| 4: 51φ, 5: 76φ, 6: 76φ with several, 10 | 9 to 50 | 0 to 80 | 0 to 40 |
+| 7: 102 mm wafer | 10 to 50 | 0 to 80 | 0 to 40 |
+| 8: 127 mm wafer | 10 to 50 | 0 to 80 | 10 to 40 |
 | 16 | 10 to 50 | 10 to 80 | 0 to 30 |
 
 - The program takes a height correction off Z before it compares.
 - Above the largest Z it refuses nothing new.
 - **The manual is stricter,** because it also counts the specimen and the backscatter detector: [tilt, X and Y for each working distance](../../../Documents/manuals.md#how-far-the-stage-may-go). Its X and Y are controller coordinates *[I]*. **Follow the manual.**
 - **Tilted to 90°, the manual allows only Y 20 to 25** (10 mm specimen) **or 9 to 25** (32 mm specimen). In the stage window that is y 0 to 5 or 0 to 16, so **a negative y is the forbidden side.**
-- Which holder has which number is not known. It shows as a drawing in the stage window.
+- The names of 0 to 8 are those in JEOL's own list. What 9, 10, 11 and 16 are is not known.
 
 ### Holder 3 shifts Z by 10 mm
 
-> **⚠ An origin search with holder 3 chosen leaves Z wrong by 10 mm, on the side that hits the lens.** Read in the PC program 5.26, not tried. Whether 4.04 does the same was not checked.
+> **⚠ An origin search with holder 3, "SHX", chosen leaves Z wrong by 10 mm, on the side that hits the lens.** Both PC versions, 5.26 and 4.04, do it. Seen in a simulation of the real PC programs with this firmware, not on a machine.
+>
+> **Choose any holder except SHX before *Stage Initialize*.** Afterwards choose SHX, if it is fitted, with the stage standing still.
 
-When holder 3 is chosen on an XYZ stage, the PC takes 10 mm off the Z of the controller, with the command `e`. When another holder is chosen, it adds them again. *[D: 404530, constant 4181D4]* So holder 3 is probably 10 mm higher than the others *[I]*. This can go wrong:
+When SHX is chosen on an XYZ stage, the PC takes 10 mm off the Z of the controller, with the command `e`. When another holder is chosen, it adds them again. *[D: 404530, constant 4181D4]* So SHX is probably 10 mm higher than the others *[I]*. This can go wrong:
 
 | What happens | Result |
 |---|---|
-| **Origin search while holder 3 is chosen** | Z becomes 48.75 without the 10 mm. **Z then shows 10 mm more room than there is.** It stays so when you choose another holder afterwards *[D: 40D110 does not look at the holder]* |
-| **Holder 3 is chosen while the stage moves** | The controller loses the `e`. **Z again shows 10 mm too much** *[E: `byte_in_move`; whether the PC allows it is not known]* |
-| **The PC software starts with holder 3 saved and `RBACKLASH=0`** | It has not read the position yet and calculates 0 − 10. **The controller's Z becomes −10.000,** whatever it was. This error is on the safe side: the stage stays further from the lens than shown. Moves of X and Y alone are refused, because Z looks too small. **The origin search that you then need leads to the first case** *[D: 401010, 404530, 41CBE8 is still empty; E: `holder3`]* |
-| The same with the supplied `RBACKLASH=5` | Nothing, by luck. The [stray backlash loop](#the-lost-letter) at start swallows the `e` *[E: `holder3`]* |
+| **Origin search while SHX is chosen,** 5.26 and 4.04 | The PC sends `e48.756`, but SHX needs 38.75. **Z then shows 10 mm more room than there is.** The PC accepted Z = 8.1, and the stage went 10 mm closer to the lens than with the right origin *[simulated; D: 40D110 does not look at the holder]* |
+| **SHX is chosen while the stage moves** | The controller loses the `e`. **Z again shows 10 mm too much** *[E: `byte_in_move`; whether the PC allows it is not known]* |
+| **5.26 starts with SHX saved and `RBACKLASH=0`** | It has not read the position yet and sends `e-10.000`. **The controller's Z becomes −10.000,** whatever it was. This error is on the safe side: the stage stays further from the lens than shown. Moves of X and Y alone are refused, because Z looks too small. **The origin search that you then need leads to the first case, unless you choose another holder first** *[D: 401010, 404530; E: `holder3`; simulated]* |
+| The same with the supplied `RBACKLASH=5` | Z stays right, by luck. The [stray backlash loop](#the-lost-letter) at start swallows the `e` *[E: `holder3`; simulated]* |
+| 4.04 starts with SHX saved | Z stays right, it sends no `e` *[simulated]* |
 
-**How to avoid it:** choose holder 0 before an origin search and before closing the PC software. Choose holder 3 only afterwards, with the stage standing still. The saved number is `HOLDER` in section `[STAGE]` of `seminfo.ini`.
+**To repair a wrong origin:** choose another holder, then do the origin search **again**. Changing the holder alone only adds 10 to the wrong number.
+
+**Keep `RBACKLASH=5` if SHX is saved.** The saved number is `HOLDER` in section `[STAGE]` of `seminfo.ini`.
+
+Before the origin search both versions tell you to remove the specimen holder, and 4.04 also to set the tilt to 0. **Do both.**
 
 The old firmware menus for software limits, "auto-centre" and "exchange position" are still in the chip, but **nothing calls them**. *[F: 5E2A, 6092, 8CEF]*
 
@@ -164,7 +171,7 @@ So during a correction, do not touch the stage controls of the main window. **Th
 
 1. After starting the PC software and after a backlash correction, wait until the stage is quiet and the numbers stand still.
 2. If you write your own program, send `A` and wait 0.3 s before every `G`, `g` or `k`. This gave the right move in the emulator. *[E: `lost_letter`, last line]*
-3. `RBACKLASH=0` in `semmgr.ini` avoids the loop at start on a Z stage. *[E: `pc_start`]* Not tried on a machine, and wrong for a rotation stage. **Not with holder 3 saved,** see [above](#holder-3-shifts-z-by-10-mm).
+3. `RBACKLASH=0` in `semmgr.ini` avoids the loop at start on a Z stage. *[E: `pc_start`]* Not tried on a machine, and wrong for a rotation stage. **Not with holder 3 (SHX) saved,** see [above](#holder-3-shifts-z-by-10-mm).
 
 ## Speed commands
 

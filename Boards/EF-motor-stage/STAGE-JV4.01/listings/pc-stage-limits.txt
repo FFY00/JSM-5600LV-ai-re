@@ -3,6 +3,8 @@ X and Y are given in CONTROLLER coordinates, as in GM, gM and the answer to a (c
 Z is the distance that the controller shows, less the height correction. mm and degrees, rounded to 0.1.
 A lower limit is allowed, an upper limit is not. Outside every line of a holder nothing new is refused, except below the smallest Z.
 The program knows the tilt only as a typed number. The controller has no tilt.
+Holders: 0 = 10 phi, 1 = 32 phi, 2 = 32 phi with several stubs, 3 = SHX, 4 = 51 phi, 5 = 76 phi, 6 = 76 phi with several,
+7 = 102 mm wafer, 8 = 127 mm wafer. 9, 10, 11 and 16 are not known.
 NOT TRIED ON A STAGE.
 
 

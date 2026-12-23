@@ -31,7 +31,7 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 
 10. **A number that is refused does not end the command line.** `GM1000`, `27.25` leaves Y running until its switch. Check every number before sending. *[F: 4C53; E: `refused_number`]*
 11. **`n` and `F1` can switch off the Z limit switches,** `W` with a bad number runs X and Y, and `R` runs Z on a Z stage. *[E: `type_changed`, `refused_number`, `wrong_axis`]* How to stop: [troubleshooting](3-troubleshooting.md#stop-the-stage).
-12. **An origin search with holder 3 chosen leaves Z wrong by 10 mm,** on the side that hits the lens. *[D: 404530, 40D110]* See [holder 3](2-operation.md#holder-3-shifts-z-by-10-mm).
+12. **⚠ An origin search with holder 3, "SHX", chosen leaves Z wrong by 10 mm,** on the side that hits the lens. PC versions 5.26 and 4.04. *[D: 404530, 40D110; simulated with both]* See [holder 3](2-operation.md#holder-3-shifts-z-by-10-mm).
 13. **A new or damaged IC5 gives wrong or incomplete positions,** until `T` and an origin search. *[E: `empty_memory`]*
 14. **The program has unused parts for software limits, homing, an exchange position and a stage lock.** No command reaches them. *[F: 5E2A, 6092, 8CEF]*
 

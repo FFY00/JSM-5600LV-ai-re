@@ -57,7 +57,7 @@ The firmware gives none. **Use the strictest of these:**
 
 - **Tilt is turned by hand and the controller does not know it.** Your software must ask for it. **At 90° Y moves the specimen up and down.** The manual then allows only Y 20 to 25 with a 10 mm specimen and 9 to 25 with a 32 mm one. **Above 25 is forbidden,** on the PC screen that is a negative y.
 - **A specimen higher than its holder** comes that much closer to the lens. Add its extra height to the smallest Z.
-- **Before you trust any limit, do an origin search.** Also if JEOL's program ran before: with holder 3 it [shifts Z by 10 mm](2-operation.md#holder-3-shifts-z-by-10-mm).
+- **Before you trust any limit, do an origin search.** Also if JEOL's program ran before: with holder 3, "SHX", it [shifts Z by 10 mm](2-operation.md#holder-3-shifts-z-by-10-mm).
 
 ## Format
 
@@ -277,7 +277,7 @@ The time limit depends on the way. [Calculated](2-operation.md#expected-speeds):
 > O-0.750⏎-0.750⏎      only if these are the values of your semmgr.ini
 > e48.750⏎             and of your adjust.ini
 ```
-This Z is the one without the [10 mm of holder 3](2-operation.md#holder-3-shifts-z-by-10-mm). JEOL's program does not ask for the switches. Asking is safer. **X stays on its switch while Y runs, so 2 alone does not mean that Y has arrived.** *[E: `origin_example`]*
+This Z is the one without the [10 mm of holder 3, "SHX"](2-operation.md#holder-3-shifts-z-by-10-mm). JEOL's program does not ask for the switches. Asking is safer. **X stays on its switch while Y runs, so 2 alone does not mean that Y has arrived.** *[E: `origin_example`]*
 
 **Emergency:** `A`, five CR, `A`. No answer to `a` within 2 s, or the numbers still change: power off.
 

@@ -66,7 +66,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Stigmator run ruins a good picture, focus also off | Stigmator is combined with focus (55xx bit 10, `[ASD] AFD=ON`) and the stigmator table was not loaded | Look for 1F06 on the bus after start-up. Switch the combination off *[E: `stig_with_focus`]* |
 | Nothing happens before a photo, only 5E04 and 5E02 | Bits 01 and 02 of 55xx are 0 | Settings `[PHOTO] AFD` and `ACB`, and the last 55xx on the bus *[E: `photo_chain`]* |
 | **COMPO or SHADOW: the picture disappears after ACB, contrast is 0** | The picture was too weak, and the video reference is not near 80 | More beam current. Look at 1E87 01rr on the bus: rr should be 7A to 86. V2.05 does not have this fault *[E: `weak_backscatter`]* |
-| Stigmators jump to an end (FFF or 000) when focus runs | EOS did not report 8A00 and 8B00 after the table was loaded | Move both stigmators once, then focus. Look for 8A00 and 8B00 on the bus *[E: `stig_follows`]* |
+| **Stigmators jump to an end (FFF or 000) when focus runs, and every focus misses** | After the stigmator table (1F06), 8A00 and 8B00 came before the first lens report 8900, or not at all | **Turn the focus a little first, then move both stigmators, then run focus.** Moving only the stigmators does not help. Or restart the JEOL software. On the bus: 1F06, then 8900, then 8A00 and 8B00 *[E: `stig_follows`]* |
 | Focus far off every time, first one after power-up right | Height sensor gives a wrong distance | Compare 3Fxx with the real distance. Up to 3 mm of difference does no harm *[E: `distances_and_kv`, `sensor_error`]* |
 | The same, but right between ×2,000 and ×70,000 | **Height sensor dead** or disconnected | CD TP3. Until it is repaired, focus between ×2,000 and ×70,000 *[E: `dead_sensor`]* |
 | **First focus after power-up is far off, the second is right** | Noise stopped the first, wide search too early | Normal for this program. Focus twice, or use a slower beam or more contrast *[E: `first_focus`]* |
@@ -123,6 +123,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Third tilt grid scaled by 2 instead of 8 | None, the lines after it repair it | E85B6 |
 | The stigmator table starts with zeros, not 800 | Stigmators go to an end if focus runs with the stigmator, or before EOS reported them *[E: `stig_with_focus`, `stig_follows`]* | EEF86, EEFE0 |
 | Stop of the gun alignment restores nothing | Filament can stay at C8 *[E: `gun_stop`]* | E91FE |
+| Own copy of the scan rotation is wrong for a negative step (3400 with −10 at 0° gives 370°), and its four factors only change from 271° to 360° | None. Nothing in the program reads them, and the board never writes the rotation outputs *[F; E: tried by hand]* | F7758 |
 | 1E14 1401 does not check the stage position | Offset 00 is stored *[E: `z_wrong_place`]* | F34B0 |
 | 1E14 3001 looks in an empty list | It never corrects anything | F3626 |
 | 1E10 has no start value for other kV codes | Random start value *[E: `bias`]* | F3F5A |

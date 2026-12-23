@@ -72,6 +72,18 @@ After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS, then starts a
 
 **Several kV changes in a row run the chain several times.** Each 80xx that arrives while the program still waits for 4702 starts its own chain, and they all run one after the other. Three changes give three times 5F04 and 5F02. Wait until the last 5F02. *[E: `kv_in_a_row`]*
 
+**The chains work with every supported detector.** Times on the same good sample in the emulator, as the first focus after start-up, so SEI does its wide search: *[E: `chain_signals`]*
+
+| | SEI | TOPO, COMPO (02–04) | 07, 15 |
+|---|---|---|---|
+| Focus | 7.8 s | 2.2 s | 2.2 s |
+| Focus + contrast (80) | 8.8 s | 3.2–4.5 s | 5.0 s |
+| Stigmator | 2.4 s | 2.3 s | 2.3 s |
+| Stigmator + contrast (20) | 4.5 s | 3.5–4.3 s | 5.2 s |
+| Focus + stigmator (30) | 13.5 s | 6.9–8.1 s | 7.9 s |
+
+After focus + stigmator the objective ends 2 to 7 counts away from the place where focus alone ends. The picture is just as sharp: the lens makes up for the small stigmator error that the search leaves (I).
+
 ## Which signals are supported
 
 | Signal (4F) | Focus | Stigmator | Contrast and brightness |
@@ -82,6 +94,8 @@ After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS, then starts a
 | 03, 04 Backscatter COMPO | BEI method | Yes | Own method |
 | 07, 0A, 0B, 10–13, 15 | BEI method | Yes | Yes |
 | 05, 06, 08, 09, 0C–0F, 14 | **Nothing** | **Nothing** | **Nothing** |
+
+One exception for the last row: with bit 10 of 55xx, 5401 still runs the fine search of the focus coil (17 passes, 1 s). *[F; E: `chain_signals`]*
 
 *[F: jump tables at E3FB4, E7724, E71A0; E: `signal_05`]*. The BEI focus method depends on the vacuum mode: 4402 high vacuum, 4404 low vacuum. *[F: E3FB4; the meaning of 44 is from [HT](../../BJ-high-voltage/HT-V1.18/4-firmware.md)]* The signal names are from [EOS](../EOS-V1.23/2-operation.md#detectors-contrast-and-brightness).
 
@@ -140,7 +154,8 @@ The magnification limits of the full search are codes 42 (×2000) and 72 (×70,0
 **While it changes the objective, the program sets the stigmators too.** It uses the same formula as EOS: stigmator = table value for the kV and distance (interpolated between the columns) + the correction that was set by hand or by the stigmator function. The correction stays the same. *[F: F81D2; E: `stig_follows`]*
 
 - With 2048 (800) in every entry, as on the 5.26 disc, nothing moves. **With the table of 2002 the stigmators follow the working distance.**
-- The correction is worked out from the last 8A00 and 8B00. The program starts with a table of zeros. If focus runs after the PC has loaded the table and the kV was set, but before EOS has reported 8A00 and 8B00, the stigmators go to their ends (FFF/000). EOS normally reports them after each change. *[E: `stig_follows`]*
+- **After the PC has loaded the table (1F06), focus needs this order: a lens or kV report first (8900 or 80xx), then 8A00 and 8B00.** The program starts with a table of zeros. At the first lens or kV report it adds the whole new table value to the stigmators, and only 8A00 and 8B00 after it put that right. In the wrong order the stigmators go to their ends (FFF/000), and **every focus after that misses, by about 170 counts at 20 mm.** *[E: `stig_follows`]*
+- **A normal start is safe.** A replay of the real start-up list of 4.04 into EOS V1.23 gives the right order: the PC sends the lens setting first and the stigmators at the end. *[E: [`pc_start.py`](../V50-AUTO-V2.05/tools/pc_start.py)]* The danger is a restart of the V50 alone, or your own software. (I)
 
 ### Wrong height sensor
 

@@ -82,7 +82,7 @@ One program split over two EPROMs, labelled TR0105-002, version 2.05: [U22](../.
 - **Comparison:** all 1,083 routines of V1.24 were matched with the 1,056 of V2.05. 841 are identical apart from addresses. The changed ones were read.
 - **Disassembly:** all 44,080 instructions agree with `ndisasm` in length, operation and branch targets.
 - **Emulator:** 37 scenarios with 65 checks, all pass. They run the real program with the real scan tables from Filipe's U65 and U75. The 23 scenarios of V1.24 are all included.
-- **Difficult conditions:** 52 more tests with 106 checks, all pass: samples, noise, distances, faults, stops, lost messages and the values of 2002.
+- **Difficult conditions:** 53 more tests with 110 checks, all pass: samples, noise, distances, faults, stops, lost messages and the values of 2002.
 - **The complete start-up of the PC,** with the values of 2002 and with those of 5.26, was sent to the program. It accepted every message.
 - **PC side:** the start-up of `SEM32.DLL` 5.26 was run with four model names.
 - **Ports:** every port the program uses matches GAL U53 and sheet 21. Every register it writes on another board was found on that board's sheet.

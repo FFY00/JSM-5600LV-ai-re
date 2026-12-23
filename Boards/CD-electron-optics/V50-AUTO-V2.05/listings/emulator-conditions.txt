@@ -202,6 +202,10 @@ stig_follows: Stigmators during focus, with a table that rises by 20 for each di
     first table, then 8A and 8B before the kV: stigmators FFF/000 after focus
     first table, then 8A and 8B after the kV: stigmators 800/800 after focus
     PASS  right only if EOS reports 8A and 8B after the kV
+    table loaded after a good focus, then 8A 8B:               focus errors 169.4 and 170.0
+    table loaded after a good focus, then 8A 8B, then lens 89: focus errors 169.4 and 170.0
+    table loaded after a good focus, then lens 89, then 8A 8B: focus errors 0.1 and 0.1
+    PASS  focus is right only with a lens report first, then 8A and 8B
 distances_and_kv: Focus error of the second (full) and third (fine) search at many kV codes, and with a dead height sensor
     kV code 00, 8 mm: +0.1  -0.2
     kV code 00, 20 mm: +0.1  +0.1
@@ -371,6 +375,55 @@ stigmator_chains: 5401 with chain bits 00, 20 (contrast), 10 (focus) and 30 (bot
     PASS  contrast only with bit 20, focus only with bit 10, always 5402
     1E04 at objective 6B7, 6B8, 734, 735: zero +0 -59 +65 +0
     PASS  1E04 is accepted from 6B8 to 734 and stores the distance from 6F3
+chain_signals: Focus and stigmator with extra steps (55xx bits 80, 20, 30) on every kind of signal
+    signal 00, 5500, 5301:   7.8 s, 297 passes, focus error   0.1, picture average 129 swing  51, relays 0, gain 400
+    signal 00, 5580, 5301:   8.8 s, 317 passes, focus error   0.1, picture average 129 swing  51, relays 0, gain 400
+    signal 00, 5500, 5401:   2.4 s,  37 passes, focus error   0.0, picture average 129 swing  40, relays 0, gain 400
+    signal 00, 5520, 5401:   4.5 s,  91 passes, focus error   0.0, picture average 126 swing  52, relays 0, gain 400
+    signal 00, 5530, 5401:  13.5 s, 411 passes, focus error  -6.3, picture average 128 swing  53, relays 0, gain 400
+    signal 01, 5500, 5301:   2.2 s,  73 passes, focus error   0.1, picture average 129 swing  51, relays 0, gain 400
+    signal 01, 5580, 5301:   4.3 s, 124 passes, focus error   0.1, picture average 129 swing  51, relays 0, gain 400
+    signal 01, 5500, 5401:   2.3 s,  36 passes, focus error   0.0, picture average 129 swing  40, relays 0, gain 400
+    signal 01, 5520, 5401:   4.5 s,  90 passes, focus error   0.0, picture average 126 swing  53, relays 0, gain 400
+    signal 01, 5530, 5401:   7.9 s, 187 passes, focus error   5.8, picture average 126 swing  56, relays 0, gain 400
+    signal 02, 5500, 5301:   2.2 s,  73 passes, focus error   0.1, picture average 127 swing  52, relays 5, gain 600
+    signal 02, 5580, 5301:   3.2 s, 100 passes, focus error   0.1, picture average 127 swing  52, relays 5, gain 600
+    signal 02, 5500, 5401:   2.3 s,  36 passes, focus error   0.0, picture average 127 swing  41, relays 5, gain 600
+    signal 02, 5520, 5401:   3.5 s,  67 passes, focus error   0.0, picture average 128 swing  52, relays 5, gain 6C0
+    signal 02, 5530, 5401:   6.9 s, 164 passes, focus error   5.8, picture average 128 swing  55, relays 5, gain 6C0
+    signal 03, 5500, 5301:   2.2 s,  73 passes, focus error   0.1, picture average 128 swing  52, relays 5, gain 600
+    signal 03, 5580, 5301:   4.5 s, 128 passes, focus error   0.1, picture average 128 swing  51, relays 5, gain 600
+    signal 03, 5500, 5401:   2.3 s,  36 passes, focus error   0.0, picture average 128 swing  41, relays 5, gain 600
+    signal 03, 5520, 5401:   4.3 s,  78 passes, focus error   0.0, picture average 130 swing  52, relays 5, gain 6C0
+    signal 03, 5530, 5401:   8.1 s, 190 passes, focus error   7.1, picture average 130 swing  49, relays 5, gain 6C0
+    signal 04, 5500, 5301:   2.2 s,  73 passes, focus error   0.1, picture average 128 swing  52, relays 5, gain 600
+    signal 04, 5580, 5301:   4.5 s, 128 passes, focus error   0.1, picture average 128 swing  51, relays 5, gain 600
+    signal 04, 5500, 5401:   2.3 s,  36 passes, focus error   0.0, picture average 128 swing  41, relays 5, gain 600
+    signal 04, 5520, 5401:   4.3 s,  78 passes, focus error   0.0, picture average 130 swing  52, relays 5, gain 6C0
+    signal 04, 5530, 5401:   8.1 s, 190 passes, focus error   7.1, picture average 130 swing  49, relays 5, gain 6C0
+    signal 07, 5500, 5301:   2.2 s,  73 passes, focus error   0.1, picture average 127 swing  92, relays 0, gain 400
+    signal 07, 5580, 5301:   5.0 s, 303 passes, focus error   0.1, picture average 127 swing  93, relays 0, gain 400
+    signal 07, 5500, 5401:   2.3 s,  36 passes, focus error   0.0, picture average 127 swing  74, relays 0, gain 400
+    signal 07, 5520, 5401:   5.2 s, 266 passes, focus error   0.0, picture average 127 swing  73, relays 0, gain 400
+    signal 07, 5530, 5401:   7.9 s, 347 passes, focus error  -5.7, picture average 127 swing  77, relays 0, gain 400
+    signal 0C, 5500, 5301:   3.7 s,  73 passes, focus error   0.1, picture average 128 swing  50, relays 0, gain 000
+    signal 0C, 5580, 5301:   8.3 s, 260 passes, focus error   0.1, picture average 128 swing  50, relays 0, gain 000
+    signal 0C, 5500, 5401:   2.3 s,  36 passes, focus error   0.0, picture average 128 swing  40, relays 0, gain 000
+    signal 0C, 5520, 5401:   7.0 s, 223 passes, focus error   0.0, picture average 130 swing  50, relays 0, gain 000
+    signal 0C, 5530, 5401:  11.7 s, 315 passes, focus error   2.0, picture average 131 swing  50, relays 0, gain 000
+    signal 15, 5500, 5301:   2.2 s,  73 passes, focus error   0.1, picture average 127 swing  92, relays 0, gain 400
+    signal 15, 5580, 5301:   5.0 s, 303 passes, focus error   0.1, picture average 127 swing  93, relays 0, gain 400
+    signal 15, 5500, 5401:   2.3 s,  36 passes, focus error   0.0, picture average 127 swing  74, relays 0, gain 400
+    signal 15, 5520, 5401:   5.2 s, 266 passes, focus error   0.0, picture average 127 swing  73, relays 0, gain 400
+    signal 15, 5530, 5401:   7.9 s, 347 passes, focus error  -5.7, picture average 127 swing  77, relays 0, gain 400
+    signal 05, 5500, 5301:   0.0 s,   0 passes, focus error   0.0, picture average 102 swing  93, relays 0, gain 000
+    signal 05, 5580, 5301:   0.0 s,   0 passes, focus error   0.0, picture average 102 swing  93, relays 0, gain 000
+    signal 05, 5500, 5401:   0.0 s,   0 passes, focus error   0.0, picture average 102 swing  93, relays 0, gain 000
+    signal 05, 5520, 5401:   0.0 s,   0 passes, focus error   0.0, picture average 102 swing  93, relays 0, gain 000
+    signal 05, 5530, 5401:   1.0 s,  17 passes, focus error   0.0, picture average 102 swing  94, relays 0, gain 000
+    PASS  every chain ends with its xx02
+    PASS  focus with contrast is as good as focus alone
+    PASS  signal 05 does nothing, except a fine coil search with bit 10
 z_wrong_place: 1E14 1401 with the stage at 20 mm, and at 48 mm
     at 20 mm: 1E14 1404 | 1E85 0080 | 1E85 0199 | 1E87 0014 | 1E14 1402
     at 48 mm: 1E14 1404 | 1E85 0000 | 1E85 0199 | 1E87 0032 | 1E14 1402
@@ -405,4 +458,4 @@ faults: Faults of the scan pattern chips, the scan and the video input. Right va
     PASS  no scan: focus is wrong
     PASS  no video: contrast and brightness at their ends, stigmator off the grid
 
-52 run, all checks pass
+53 run, all checks pass

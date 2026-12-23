@@ -588,6 +588,10 @@ def stig_follows():
         m = scene(20); new = [[0x8A00, 0x800], [0x8B00, 0x800]]; send(m, *([0x1F06, k << 4 | w, 0x800, 0x800] for k in range(8) for w in range(7)), *([[0x800A]] + new if late else new + [[0x800A]])); focus(m)
         r.append((m.dac(0, 0xD, 0), m.dac(0, 0xC, 0))); print('    first table, then 8A and 8B %s the kV: stigmators %03X/%03X after focus' % (('before', 'after')[late], *r[-1]))
     check('right only if EOS reports 8A and 8B after the kV', r[0] != (0x800, 0x800) and r[1] == (0x800, 0x800))
+    table = [[0x1F06, k << 4 | w, 0x800, 0x800] for k in range(8) for w in range(7)]; o, x, y = [0x8900, 0x95F], [0x8A00, 0x800], [0x8B00, 0x800]; r = []
+    for name, new in (('8A 8B', [x, y]), ('8A 8B, then lens 89', [x, y, o]), ('lens 89, then 8A 8B', [o, x, y])):
+        m = scene(20); focus(m); send(m, *table, *new); e = focus(m)[0], focus(m)[0]; r.append(max(map(abs, e))); print('    table loaded after a good focus, then %-20s focus errors %.1f and %.1f' % (name + ':', *e))
+    check('focus is right only with a lens report first, then 8A and 8B', r[0] > 50 and r[1] > 50 and r[2] < 5)
 
 
 def distances_and_kv():
@@ -733,8 +737,23 @@ def report_queue_full():
     check('4B80 report is dropped. 1E07 report and wobble hang', list(r.values()) == [True, False, False, False])
 
 
+def chain_signals():
+    "Focus and stigmator with extra steps (55xx bits 80, 20, 30) on every kind of signal"
+    e = {}; end = []
+    for sig in (0, 1, 2, 3, 4, 7, 0x15, 5):
+        for bits, cmd in ((0, 0x5301), (0x80, 0x5301), (0, 0x5401), (0x20, 0x5401), (0x30, 0x5401)):
+            m = scene(20); m.signal = sig; m.reg[2].update({0xBD: 0, 0xBF: 8, 0xBC: 0}); send(m, *([0x1F06, k << 4 | w, 0x800, 0x800] for k in range(8) for w in range(7))); eos(m, ol=round(m.sp.ol)); eos(m, sx=0x800, sy=0x800)
+            if sig: send(m, *([[0x5C00]] if sig == 0x0C else [[0x5C01], [0x5C04]]), [0x4404 if sig == 0x0C else 0x4402], [0x4F80 | sig], [0x8800, 0x300])
+            command(m, 0x5201); send(m, [0x5500 | bits]); eos(m, ol=round(m.sp.ol)); s, p, o = command(m, cmd); a = picture(m); w = heads(o); end.append(w[-1] == cmd + 1)
+            e[sig, bits, cmd] = ol(m) - m.sp.ol, s, p, m.dac(2, 0xAC, 0)
+            print('    signal %02X, 55%02X, %04X: %5.1f s, %3d passes, focus error %5.1f, picture average %3.0f swing %3.0f, relays %d, gain %03X' % (sig, bits, cmd, s, p, ol(m) - m.sp.ol, *a, m.reg[2].get(0xB0, 0) & 7, m.dac(2, 0xAC, 0)))
+    check('every chain ends with its xx02', all(end))
+    check('focus with contrast is as good as focus alone', all(abs(e[k, 0x80, 0x5301][0]) < 5 for k in (0, 1, 2, 3, 4, 7, 0x15, 5) if k != 5))
+    check('signal 05 does nothing, except a fine coil search with bit 10', all((v[2] > 5) == (k[1] == 0x30) for k, v in e.items() if k[0] == 5))
+
+
 ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_magnifications, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, relay_step_back, flat_picture, signals, idle,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, sensor_error, dead_sensor_backscatter, bias_no_current, stigmator_chains, z_wrong_place, send_race, report_queue_full, faults]
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, sensor_error, dead_sensor_backscatter, bias_no_current, stigmator_chains, chain_signals, z_wrong_place, send_race, report_queue_full, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

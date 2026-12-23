@@ -267,7 +267,7 @@ From the `tools` folder. All generic tools are in [../../../Tools](../../../Tool
 python3 -B scenarios.py
 ```
 
-Give names to run only some scenarios, for example `scenarios.py afd gun`. All together take about 2 minutes. `conditions.py` works the same way and tries difficult samples, faults and an odd order of commands. It takes several minutes. `board.py` is the model of the hardware, sample and gun.
+Give names to run only some scenarios, for example `scenarios.py afd gun`. All together take about 2 minutes. `conditions.py` works the same way and tries difficult samples, faults and an odd order of commands. It takes several minutes. `board.py` is the model of the hardware, sample and gun. `pc_start.py` plays a recorded start of the PC software through the EOS emulator into this one.
 
 To make the disassembly again:
 

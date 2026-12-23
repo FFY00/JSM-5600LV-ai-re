@@ -1,0 +1,5 @@
+== ES-U11-PA00494  (simple mode)
+!ES_SL2      = EXT_SCAN_ENA_3
+!ES_SL1      = EXT_SCAN_ENA_2
+!ES_SL0      = EXT_SCAN_ENA_1
+

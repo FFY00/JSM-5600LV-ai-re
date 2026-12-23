@@ -43,7 +43,7 @@ Chip U16, board FH. The version record says 2.07, 2001-04-10.
 **Yes, as a reversible test, not as a proven fix.** Nothing in the good half contradicts it.
 
 - **6 OFF** in either case. In the good half, S2-6 only affects the front panel LV switch.
-- **5 OFF** only if no airlock cable is on FH11.
+- **5 OFF** only if no airlock cable is on FH11. In the 2022 video FH11 has no plug ([picture](../../sem-ffy00-fh11-2022.png)), so this probably applies. Check with the power off that it is still empty.
 - **1 and 7 ON** for LV hardware and two-wire switches. A wrong S2-7 stops the self-test with 0C or 0E, and S2-1 without LV hardware gives 0D or 0E.
 
 If it still stops, note the time from LD3 on and which LEDs were lit.

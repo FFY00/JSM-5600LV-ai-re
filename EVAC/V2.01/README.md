@@ -47,7 +47,7 @@ Nothing here has been measured on the microscope yet, apart from the LED timing 
 |---|---|
 | Does V2.07 use the S2 switches and fault 37 the same way? | A good dump of Filipe's U16. Both existing dumps miss half of the program ([details](../README.md)) |
 | Does Filipe's machine pump down with only S2-1 and S2-7 ON? | Set S2 with the power off, then watch the LEDs. VV4 should light at 11 s |
-| Is an airlock fitted? | Look for a cable on FH11 going to valves VS1 and VS2. If fitted, S2-5 may be right and the fault is in VS2 or its wiring |
+| Is an airlock fitted to Filipe's machine? Probably not: FH11 had no plug in the 2022 video | Check with the power off that FH11 is still empty. If a cable goes to valves VS1 and VS2, S2-5 may be right and the fault is in VS2 or its wiring |
 | What do SET-H and SET-L mean in Pa on this machine? The diagram says 0.013 Pa and 26 Pa | Record TP1 and TP2, then TP3 against a reference gauge |
 | What are normal TP3 voltages? | Record TP3 when vented, at PRE EVAC and at HT READY while the machine is healthy. This is the most useful baseline to have |
 | At what temperature does the DP thermostat switch? The diagram says 60 °C | Thermocouple on the DP while watching the DP1 LED |

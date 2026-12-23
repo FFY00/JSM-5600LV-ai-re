@@ -1,6 +1,6 @@
 # OKB firmware V1.02 (operation keyboard)
 
-What the operation panel does, how it talks to the PC, how it fails and what to measure. Based on its firmware (HJ U6, V1.02, 1997-12-02), the 1998 schematics, and JEOL's PC program `OKB.EXE` from software 5.26 and 4.04.
+What the operation panel does, how it talks to the PC, how it fails and what to measure. Based on its firmware (HJ U6, V1.02, 1997-12-02), the [schematics book](../../../Documents/README.md#schematics) of September 2000, and JEOL's PC program `OKB.EXE` from software 5.26 and 4.04.
 
 **The panel is dead or a key does nothing? Go to [3-troubleshooting.md](3-troubleshooting.md).** A PC with a serial terminal is enough to test the whole panel.
 
@@ -42,7 +42,7 @@ Which firmware versions and PC software go together: [firmware sets](../README.m
 | C | Calculated |
 | I | Inferred, not proven |
 
-**Nothing here has been measured on a real panel, and there is no photo of the board.** The schematics are from 1998. The H8/330 manual could not be obtained, so interrupt vector 30 and the exact serial timing rest on how the program uses them.
+**Nothing here has been measured on a real panel, and there is no photo of the board.** The schematics book is from September 2000. The H8/330 manual could not be obtained, so interrupt vector 30 and the exact serial timing rest on how the program uses them.
 
 ## The dump
 

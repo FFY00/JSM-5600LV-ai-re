@@ -38,7 +38,7 @@ The `.HEX` files in `Firmware (terminus)/` are not copied, because each one hold
 | [NM](#board-nm) | FIS CPU (from its chip labels) | PP02181-4 | not listed in the contents | [operation_overview_1](../../Documentation/Board%20Mapping/operation_overview_1_annotated.jpg) |
 | [NP](#board-np) | FIS B. | PP02182-3 | 49–56 (PDF page 52) | [operation_overview_1](../../Documentation/Board%20Mapping/operation_overview_1_annotated.jpg) |
 
-Names and sheets come from the contents pages of the 1998 schematics PDF in `Documentation/`. The numbers in the table are from terminus, except EF. **Filipe's machine differs:** NP is PP02183-1, the board on sheets 49–56, and there is no NM. See [the photo page](../sem-ffy00-photos.md#boards).
+Names and sheets come from the contents pages of the schematics PDF of September 2000 in `Documentation/`. The numbers in the table are from terminus, except EF. **Filipe's machine differs:** NP is PP02183-1, the board on sheets 49–56, and there is no NM. See [the photo page](../sem-ffy00-photos.md#boards).
 
 ## Things to know
 
@@ -172,7 +172,7 @@ OP B. (OKB option, operation panel). No photo of this board.
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [OKB-HJ-U6-V1.02-PS00014.bin](FFY00/HJ/OKB-HJ-U6-V1.02-PS00014.bin) | FFY00 | [OKB-HJ-U6-V1.02-PS00014.bin](../../Firmware%20%28FFY00%29/OKB-HJ-U6-V1.02-PS00014.bin) | no photo | H8/330 microcontroller (HD6473308) per the 1998 schematic, not checked on the board | Version confirmed by the program: it answers "102" and "971202" (1997-12-02). See [OKB V1.02](../Boards/HJ-operation-panel/OKB-V1.02/README.md). |
+| [OKB-HJ-U6-V1.02-PS00014.bin](FFY00/HJ/OKB-HJ-U6-V1.02-PS00014.bin) | FFY00 | [OKB-HJ-U6-V1.02-PS00014.bin](../../Firmware%20%28FFY00%29/OKB-HJ-U6-V1.02-PS00014.bin) | no photo | H8/330 microcontroller (HD6473308) per the schematic, not checked on the board | Version confirmed by the program: it answers "102" and "971202" (1997-12-02). See [OKB V1.02](../Boards/HJ-operation-panel/OKB-V1.02/README.md). |
 
 ## Board NM
 

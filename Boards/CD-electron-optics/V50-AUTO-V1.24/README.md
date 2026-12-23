@@ -39,7 +39,7 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 | **D** | From the data files of the PC program. With an address: read in PC software 5.26 at that address |
 | **I** | Inferred. Likely, but not proven |
 
-**Nothing here has been measured on a microscope.** The schematics are from 1998 with later revisions, so a machine may differ.
+**Nothing here has been measured on a microscope.** The schematics book is from September 2000, so a machine may differ.
 
 ## Open questions
 

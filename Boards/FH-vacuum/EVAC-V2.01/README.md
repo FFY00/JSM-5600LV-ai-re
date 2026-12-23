@@ -1,6 +1,6 @@
 # EVAC system knowledge base, firmware V2.01 (JSM-5600 / 5600LV)
 
-How the vacuum system is controlled, how it pumps down, how it fails and what to measure. Based on the EVAC firmware (FH board, U16, V2.01), the LV firmware (FP board, U9, V1.04) and the 1998 schematics.
+How the vacuum system is controlled, how it pumps down, how it fails and what to measure. Based on the EVAC firmware (FH board, U16, V2.01), the LV firmware (FP board, U9, V1.04) and the [schematics book](../../../Documents/README.md#schematics) of September 2000.
 
 > **Not confirmed for Filipe's machine.** Filipe's board runs V2.07. The results here come from V2.01, a dump of another microscope. Finding 7, the switch advice and the 2022 case need checking against V2.07.
 
@@ -39,7 +39,7 @@ This is the **terminus** set: the firmware dumps and the board photos in the pro
 | **M** | JEOL manual |
 | **I** | Inferred. Likely, but not proven |
 
-Nothing here has been measured on the microscope yet, apart from the LED timing in that one video. The video shows a machine with V2.07, not V2.01. The schematics are from 1998 with later revisions, so a machine may differ.
+Nothing here has been measured on the microscope yet, apart from the LED timing in that one video. The video shows a machine with V2.07, not V2.01. The schematics book is from September 2000, so a machine may differ.
 
 ## Open questions
 

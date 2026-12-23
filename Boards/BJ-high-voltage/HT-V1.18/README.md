@@ -1,6 +1,6 @@
 # HT board knowledge base, firmware V1.18 (JSM-5600)
 
-How the high tension (HT) supply is controlled: accelerating voltage, filament, gun bias and detector voltages. Based on the firmware of the HT I/O board (BJ, chip U21, V1.18, 1999-10-26) and the 1998 schematics.
+How the high tension (HT) supply is controlled: accelerating voltage, filament, gun bias and detector voltages. Based on the firmware of the HT I/O board (BJ, chip U21, V1.18, 1999-10-26) and the [schematics book](../../../Documents/README.md#schematics) of September 2000.
 
 > ## ⚠ High voltage. Read this before measuring anything
 >

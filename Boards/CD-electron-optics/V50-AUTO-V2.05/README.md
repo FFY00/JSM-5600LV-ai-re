@@ -48,7 +48,7 @@ One program split over two EPROMs, labelled TR0105-002, version 2.05: [U22](../.
 | **D** | From the data files and programs of PC software 5.26 |
 | **I** | Inferred. Likely, but not proven |
 
-**Nothing here has been measured on a microscope.** The schematics are from 1998 with later revisions, so a machine may differ.
+**Nothing here has been measured on a microscope.** The schematics book is from September 2000, so a machine may differ.
 
 ## Open questions
 

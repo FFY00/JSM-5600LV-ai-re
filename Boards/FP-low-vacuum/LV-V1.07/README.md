@@ -1,6 +1,6 @@
 # LV board firmware V1.07 (JSM-5600LV)
 
-What the low vacuum board (FP) does, how it works with the EVAC board (FH), how it fails and what to measure. Based on its firmware (FP U9, V1.07, 2001-02-09), the readable half of EVAC V2.07, and the 1998 schematics.
+What the low vacuum board (FP) does, how it works with the EVAC board (FH), how it fails and what to measure. Based on its firmware (FP U9, V1.07, 2001-02-09), the readable half of EVAC V2.07, and the [schematics book](../../../Documents/README.md#schematics) of September 2000.
 
 > **This is the version in Filipe's machine (FFY00), and in aToms.** The terminus machine has [V1.04](../LV-V1.04/README.md). Do not mix code addresses between the two. What changed is [listed below](#what-changed-since-v104).
 

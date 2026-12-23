@@ -243,9 +243,9 @@ The first step is 5 % off. About 0.05 Ω more in the ×1 range would explain it.
 
 ## Raster, board CH
 
-**TP9 (V-SCAN) = 6.01 × position / 4096 + 5.92 × (ramp / 2.5 V) × size / 4096 - 4.97 V,** with a ramp from 0 to 2.5 V. *[S: sheets 35, 37; C]* The exact form is `v_pos` in the calculator.
+**TP9 (V-SCAN) = 6.01 × position / 4096 + 5.92 × (ramp / 2.5 V) × size / 4096 - 4.97 V,** with a ramp from 0 to 2.5 V. *[S: sheet 36; C]* The exact form is `v_pos` in the calculator.
 
-With the 2002 values the calculated raster is centred within 0.13 V, and is about 5.2 V high in SLOW2 and PHOTO1. SLOW1 is half of that. The horizontal ramp is not calculated: its height at the DAC is not on the sheets.
+The ramp is 2.5 V × line count / 4096. On Filipe's board the count runs from 0 to 3903 ([logic chips U34, U35](../../CH-scan-generator/GALs/README.md#vertical-position-u34-u35)). With the 2002 values TP9 then runs from about -2.5 V to +2.6 V, and half of that in SLOW1. **A test on the machine:** with S1-3 ON the count stays at 1948 and TP9 must be 0 V. The 2002 values give 0.00 to 0.02 V in SLOW1 to SLOW3, PHOTO1 and PHOTO2. The beam then draws a single line, so keep the test short, and set S1 back to all OFF afterwards. The horizontal ramp is not calculated: its height at the DAC is not on the sheets.
 
 ## Image shift, board CF
 

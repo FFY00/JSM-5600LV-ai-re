@@ -18,10 +18,10 @@ python3 buscheck.py bus.bin
 
 | What | Normal | Not normal |
 |---|---|---|
-| One quiet round, all boards once | 31 ms with 6 boards, 36 ms with 7 | More than twice that |
+| One quiet round, all boards once | 31 to 33 ms with 6 boards, 36 to 38 ms with 7 | More than twice that |
 | Longest silence once the bus runs | 31 ms | More than 0.2 s |
 | `F9` (refusals) while the PC loads its settings | About 1 for 9 messages, only in the first 50 s | |
-| `F9` later | None in 151 messages of a day with imaging, automatic functions, vent and pump-down | The same message with `F9` again and again: a board hangs |
+| `F9` later | None in 151 messages of a day with imaging, automatic functions, vent and pump-down, and none in 1007 messages of ten minutes of mixed work | The same message with `F9` again and again: a board hangs |
 | New log-in (`FA`) after the start | None, or one of 0.2 s in some minutes. [Why](#short-interruptions) | One that takes seconds: a board restarted |
 | Damaged messages | None | Any. Look at plugs, cable and terminator |
 
@@ -40,7 +40,9 @@ PC and diffusion pump already on, settings from the 2002 floppy of Filipe's mach
 | 8.5–9.1 s | FIS asks EVAC | `7800`, `63FF`, `65FF`, `64FF`. Answers `7880`, `630n`, `65nn`, `6400` |
 | 9–42 s | The PC loads its tables: backscatter, LV, calibration, bias | `1Cnn`, `7140`, `1Enn`, `1F01`, with most of the `F9` |
 | 42 s | The PC sets the last kV | `00nn`, answers `4704 6000 4704` from EOS, `80nn` from HT |
-| 43–47 s | Versions | `6Fnn`, answers `EF` with number and date |
+| 42–50 s | Versions of all boards. **The boards that are missing (`6F23`, `6F30`, `6F32`, `6F33`) are asked 16 times each** | `6Fnn`, answers `EF` with number and date. AUTO answers every question with its own `EF21`, about 75 times |
+
+At a normal exit the PC reads the LV table back: `7141 FF`, answered by about 50 `71C1`.
 
 **All of it: 939 messages and 103 refusals in 52 s.** The time depends on the size of the settings and on the PC. With the PC off, everything after 9 s is missing.
 

@@ -80,19 +80,23 @@ class Scope(Sem):
         s.id, s.pcon, s.scsi_log, s.said, s.gunbest, s.inwire = scsi_id, True, [], [], (0x98, 0x70, 0x88, 0x78), False
         s.x, s.a = s.w['EOS'], s.w['AUTO']; s.join(); s.frame_due = s.part = 0; s.fmode = None; s.stuck = False; s.maxlag = 0; s.dec = busdecode.Decoder(); s.fed = 0; s.taken = False
         sw = os.environ.get('SEMSW') if sw is None else sw
-        s.pc526 = None
-        if sw:
-            extra = [('sem.ini', 'System', 'Type', model)] + list(ini)
-            s.pc526 = p = pcmod.Pc(sw + '/lib/_SEM32.DLL', mgr and sw + '/sem/_SEMMGR32.EXE', sw + '/windows', s.device, s.advance, lambda: s.w.now)
-            if floppy and FLOPPY:                       # the settings of this microscope, as AdjInst.exe would restore them
-                q = pcmod.Sem32.__new__(pcmod.Sem32); q.ini = {}
-                for f in ('ADJUST.INI', 'AFCALIN.INI', 'GUNBIAS.INI', 'Lbg.ini', 'STIGMA.INI'):
-                    sec = None
-                    for l in open(os.path.join(FLOPPY[0], f), 'rb').read().decode('latin1').splitlines():
-                        l = l.strip()
-                        if l.startswith('['): sec = l[1:l.find(']')].lower()
-                        elif '=' in l and sec is not None: k, v = l.split('=', 1); p.ini.setdefault(f.lower(), {})[(sec, k.strip().lower())] = v.strip()
-            for f, sec, k, v in extra: p.ini.setdefault(f, {})[(sec.lower(), k.lower())] = v
+        s.pc526, s.pcargs = None, (sw, model, ini, mgr, floppy)
+        if sw: s.new_pc()
+    def new_pc(s):
+        """A freshly started PC: only the settings files on its disk are left. Start its programs with pc_start."""
+        sw, model, ini, mgr, floppy = s.pcargs; disk = s.pc526 and s.pc526.ini
+        extra = [('sem.ini', 'System', 'Type', model)] + list(ini)
+        s.pc526 = p = pcmod.Pc(sw + '/lib/_SEM32.DLL', mgr and sw + '/sem/_SEMMGR32.EXE', sw + '/windows', s.device, s.advance, lambda: s.w.now)
+        if disk: p.ini.update(disk); return
+        if floppy and FLOPPY:                       # the settings of this microscope, as AdjInst.exe would restore them
+            q = pcmod.Sem32.__new__(pcmod.Sem32); q.ini = {}
+            for f in ('ADJUST.INI', 'AFCALIN.INI', 'GUNBIAS.INI', 'Lbg.ini', 'STIGMA.INI'):
+                sec = None
+                for l in open(os.path.join(FLOPPY[0], f), 'rb').read().decode('latin1').splitlines():
+                    l = l.strip()
+                    if l.startswith('['): sec = l[1:l.find(']')].lower()
+                    elif '=' in l and sec is not None: k, v = l.split('=', 1); p.ini.setdefault(f.lower(), {})[(sec, k.strip().lower())] = v.strip()
+        for f, sec, k, v in extra: p.ini.setdefault(f, {})[(sec.lower(), k.lower())] = v
     # ---- the parts of the boards that touch each other
     def join(s):
         m = s.a.m; m.clock = lambda: s.a.now / 1e6
@@ -172,7 +176,7 @@ class Scope(Sem):
         finally: s.inwire = was
     def pc_stop(s):
         s.ev_('PC software is closed'); s.inwire = True
-        try: s.pc526.window(2, 0, 0)                    # WM_DESTROY of SEMMGR32.EXE
+        try: s.pc526.window(0x4C8, 2, 0); s.pc526.window(2, 0, 0)   # what the main window sends at a normal exit: sem_End, which saves the user file. Then WM_DESTROY of SEMMGR32.EXE
         finally: s.inwire = False
         s.pcon = False
     def pc_start(s):

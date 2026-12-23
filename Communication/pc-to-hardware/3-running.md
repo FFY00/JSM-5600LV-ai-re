@@ -18,7 +18,7 @@ All bytes are hexadecimal. Marks are explained in the [README](README.md#how-far
 
 HT ON, EVAC and VENT are not among the start-up commands. *[E: start-up list]*
 
-**The kV is always sent,** from `seminfo.ini`, line `ACCV`, before the main window with the HT button opens. *[D: 1002F569, 1001012B; E: start-up list, line 331]* So the first HT ON of a session never uses the HT board's own value of 30 kV, unless the message was given up. **If only the HT board restarts later, nothing sends the kV again, and the next HT ON gives 30 kV,** whatever the screen shows. *[E: whole system, `ht_restarts`]*
+**The kV is always sent,** before the main window with the HT button opens. *[D: 1002F569, 1001012B; E: start-up list, line 331]* It is **the kV of the last normal exit,** from `GENERAL.USR`, section `[GUN]`, line `ACCV`, or 30 kV without that file. The program copies it to `seminfo.ini` first, so the last kV noted there is overwritten. *[D: 1002AA50, 1002D549; saved at the exit: SEMMGR32 40608E, SEM32 1002B366; E: whole system, `pc_closes`]* So the first HT ON of a session never uses the HT board's own value of 30 kV, unless the message was given up. **If only the HT board restarts later, nothing sends the kV again, and the next HT ON gives 30 kV,** whatever the screen shows. *[E: whole system, `ht_restarts`]*
 
 **Every kV choice is sent twice on Filipe's machine,** 1.1 s apart. The library waits 1 s for the report `80`, and HT V1.21 needs 1.5 s. The second message changes nothing. *[E: whole system, `day`]*
 
@@ -81,7 +81,7 @@ Some values need an answer from the PC:
 
 | Register | Meaning | What the JEOL program does |
 |---|---|---|
-| FB | EVAC button pressed, waiting for permission | Sends `42 01`. With 5.26 this should not happen after the start, see [if the PC goes silent](#if-the-pc-goes-silent) |
+| FB | EVAC button pressed, waiting for permission. **Only with S2-3 on the FH board ON; Filipe's is OFF** | Sends `42 01`. See [S2-3](#with-s2-3-on) |
 | 02 = 9 or 0A | Two EVAC messages | Switches the front panel on, `77 E1` |
 | 10 = on | HT is on | Checks the load current after 5 s |
 | 15 | Load current changed, µA = value × 0.78125 | Above 150 µA: HT is switched off |
@@ -143,13 +143,26 @@ What FIS does when the PC crashes, is switched off or loses its cable. V3.14 is 
 | | FIS V3.14 | FIS V1.32 |
 |---|---|---|
 | **HT is on** | **Nothing. HT stays on.** FIS sends no HT message *[E 3.14]*, and the HT board V1.21 has [no time limit of its own](../../Boards/BJ-high-voltage/HT-V1.21/2-operation.md#when-the-pc-or-the-bus-goes-silent) | No code found that would switch it off *[I]* |
-| **EVAC button pressed** | Pump-down starts after about 0.5 s. This also works from power-on without a PC *[E 3.14]* | The same *[F: F0BBF]* |
+| **EVAC button pressed** | **EVAC starts the pump-down by itself 1 s after the button.** It asks nobody, because S2-3 is OFF. This also works from power-on without a PC *[E 3.14, EVAC V2.01]* | The same |
 | **Front panel was off** (`77 E0`) | **Stays off if it was switched off with `FA`,** as 5.26 does. With `C0` it comes back 2.5 to 5 s after the last command 02 *[F 3.14: F3487, F29C7; E 3.14]* | Comes back after about 2.5 s *[F: F1FA3]* |
 
 **"Silent" means: no command 02.** Only `02` counts, reading values with `D0` does not. *[E 3.14 and E, both FIS versions run with `02` and with `D0`; F 3.14: F2743 sets the mark]* Software 5.26 sends `02` only at its start. So on Filipe's microscope:
 
-- FIS starts the pump-down by itself after 0.5 s even while 5.26 is running. The PC is not asked. *[E 3.14 with `D0` as 5.26 sends it; D]*
-- A program of your own that sends `02` regularly takes over this decision. It must then answer register FB with `42 01`, or **the EVAC button does nothing**.
+- The EVAC button works with and without the software.
+- **With the front panel off (`77 E0`) the EVAC and VENT buttons do nothing.** *[E]*
+
+### With S2-3 ON
+
+S2-3 on the FH board makes EVAC ask a host computer before it acts. **Leave it OFF.** With it ON, FIS and the JEOL software 5.26 do not finish the conversation, and the microscope does not pump:
+
+| Step | Message | Who answers |
+|---|---|---|
+| After power-on, once a second | EVAC: `40FF` and `42FF`, "HT and pump-down permitted?" | Nobody. **10 s after its power-on EVAC has fault 40 and goes to VENT** |
+| EVAC button | `4280` | FIS: `4201` after 0.5 s, unless the PC sends command `02` regularly. Then the PC must send `42 01` |
+| Then | `42FF`. EVAC waits for `42F4` | **Nobody.** No function of SEM32.DLL 5.26 that was seen sends it. Sent by hand, the pump-down starts |
+| VENT button | `43FF`. EVAC waits for `43F4` | Nobody |
+
+*[F: EVAC V2.01 0C9E, 1184, 120E, 6CF6, 6D20; E: FIS V3.14 with EVAC V2.01 and S2-3 ON. The readable half of V2.07 has the same questions]* Perhaps for a microscope that is controlled by another computer, for example in a production line. *[I]*
 
 ## Versions
 
@@ -250,9 +263,9 @@ If the version of EVAC appears, the whole chain works: PC, SCSI, FIS, bus and EV
 3. **Send one message at a time and wait for its register** before the next. Leave at least 60 ms between messages. If FIS answers status 8, or status 2 with code 81, wait and repeat. On V3.14, flag 1 does the waiting for you. Before you repeat after code 82, read the register: the board may have done it.
 4. Send the settings of this microscope at the start. They are in the JEOL settings files, not in the boards. Without them the magnification, bias and focus tables are wrong or empty. Record what the JEOL software sends and copy it.
 5. **Build in the protections that the JEOL program has:** no HT unless register 01 is 4, HT off above 150 µA, HT off at exit, 3 s between lowering the filament and HT off, stage limits.
-6. Either send command `02` regularly and answer register FB, or never send it. See [if the PC goes silent](#if-the-pc-goes-silent).
+6. With S2-3 ON only: either send command `02` regularly and answer register FB, or never send it. See [if the PC goes silent](#if-the-pc-goes-silent).
 7. **If your program crashes, HT stays on.** *[E 3.14]* Plan for it, and never leave the microscope alone with HT on. The HT board has no current limit of its own either.
-8. **Never send a message that starts with `1E FF` or `FF`.** FIS V3.14 then takes no more values from the boards until the next PC command, and answers that one wrongly. *[F 3.14: F86D4; E 3.14]*
+8. **Never send a message that starts with `1E FF` or `FF`.** FIS V3.14 then takes no more values from the boards. The next PC command gets an empty answer marked "good", the one after it works again, and then the waiting values are taken. *[F 3.14: F86D4; E 3.14]*
 9. **Send exactly the right length with `C0`, `C1` and `C3`: at least 1 byte, at most 64.** Longer `C1` or `C3` data hangs the SCSI side of V3.14 until FIS is reset. V1.32 hangs with length 0 and crashes with 70 bytes in `C3`. *[E: `too_long` on the FIS pages of both versions]*
 
 More on the PC side: [what a replacement needs](../../Software/5.26/5-replacing-it.md).

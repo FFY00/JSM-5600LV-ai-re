@@ -106,6 +106,31 @@ def ht_restarts():
     return s
 def auto_restarts(): "AUTO restarts with HT on."; return fail('AUTO without power for 4 s', board('AUTO'))
 def fis_restarts(): "FIS restarts with HT on."; return fail('FIS without power for 4 s', board('FIS'))
+def new_pc(s, crash):
+    if crash: say(s, 'the PC crashes, and starts again after 20 s')
+    s.pcon = False; s.run(20); s.new_pc(); s.pcon = True; s.pc_start(); s.run(70)
+    r = s.regs(); s.ev_('PC runs again. HT is %s, FIS tells the PC: %s. kV code in the HT board %02X, register 11 %02X, filament setting in the HT board %02X, register 12 %02X' % ('on' if s.last['HT'] else 'off', 'on' if r.get(0x10) else 'off', s.h.peek(0xF8FF), r.get(0x11, 0), s.h.L.get_latch(1), r.get(0x12, 0) & 255))
+def fis_and_pc():
+    """FIS restarts with HT on, then the PC is restarted, as its message "Disconnected" suggests. What does it show?"""
+    s = scope(); s.t0 = s.w.now; beam(s); say(s, 'FIS without power for 4 s'); board('FIS')(s); s.run(10); say(s, 'the operator restarts the PC'); new_pc(s, False)
+    for v in (1, 0): s.dll('sem_SetHT', v); s.run(4); s.ev_('HT is %s, FIS tells the PC: %s' % ('on' if s.last['HT'] else 'off', 'on' if s.regs().get(0x10) else 'off'))
+    s.ok(not s.last['HT'], 'HT is off after ON and OFF'); return s
+def pc_crashes():
+    """The PC crashes with HT on and is started again."""
+    s = scope(); s.t0 = s.w.now; beam(s); k = s.h.peek(0xF8FF); new_pc(s, True)
+    s.ok(s.last['HT'] and s.h.peek(0xF8FF) == 0 != k, 'HT stayed on, and the start of the PC changed the kV to that of the last normal exit (here 30 kV)'); return s
+def pc_closes():
+    """The PC software is closed normally and started again. Which kV does it set?"""
+    s = scope(); s.t0 = s.w.now; beam(s); k = s.h.peek(0xF8FF); s.dll('sem_SetHT', 0); s.run(3); s.pc_stop(); new_pc(s, False)
+    s.ok(k and s.h.peek(0xF8FF) == k and not s.last['HT'], 'HT is off, and the kV is the one used before the exit'); return s
+def long_day():
+    """Ten minutes of mixed work at random, to count refusals and interruptions."""
+    import random
+    r = random.Random(5); s = scope(); s.t0 = s.w.now; beam(s); t = s.w.now
+    while s.w.now < t + 600:
+        f, a = r.choice([('sem_SetScanSpeed', (r.randrange(4),)), ('sem_SetMagAbs', (r.choice((24, 100, 1000, 5000, 20000)),)), ('sem_SetOLCrsAbs', (r.randrange(1800, 3000),)), ('sem_SetContFineRel', (r.choice((-8, 8)),)), ('sem_SetBrtFineRel', (r.choice((-8, 8)),)), ('sem_SetFreeze', (r.randrange(2),)), ('sem_SetFilaAbs', (r.randrange(0x40, 0x60),)), ('sem_StartACB', ())])
+        s.dll(f, *a); s.run(r.choice((.05, .1, .3, 1, 5, 12)))
+    n = items(s, t); s.ev_('%d messages, %d refused, %d new log-ins in %.0f s' % (sum(i.kind == 'message' for i in n), sum(i.kind == 'refused' for i in n), sum(i.kind == 'order' for i in n), s.w.now - t)); return s
 def lv_dies():
     """The LV board stops for good."""
     def f(s): s.w['LV'].on = False
@@ -131,7 +156,7 @@ def scsi_out():
     """SCSI cable out with HT on. Who switches HT off?"""
     def f(s): s.link = False
     return fail('SCSI cable out', f, 60)
-ALL = [start, day, gun, lowvac, vent_ht_on, ready_stuck, eos_restarts, ht_restarts, auto_restarts, fis_restarts, lv_dies, auto_hangs, water, burnt, overcurrent, scsi_out]
+ALL = [start, day, gun, lowvac, vent_ht_on, ready_stuck, eos_restarts, ht_restarts, auto_restarts, fis_restarts, fis_and_pc, pc_crashes, pc_closes, long_day, lv_dies, auto_hangs, water, burnt, overcurrent, scsi_out]
 
 
 def one(a):

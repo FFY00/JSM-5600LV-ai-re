@@ -154,7 +154,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 85xx | gun shift X now | EOS, AUTO | EOS | nn | | |
 | 86xx | gun tilt Y now | EOS, AUTO | EOS | nn | | |
 | 87xx | gun shift Y now | EOS, AUTO | EOS | nn | | |
-| 8800 | condenser now | EOS | AUTO | vvvv | | |
+| 8800 | condenser now | EOS, AUTO | AUTO | vvvv | | |
 | 8900 | objective coarse now | EOS, AUTO | AUTO, EOS | vvvv | | |
 | 8901 | objective fine now | EOS | AUTO | vvvv | | |
 | 8Axx | stigmator X now | EOS, AUTO | AUTO, EOS | vvvv | | |
@@ -166,7 +166,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 90xx | fast focus coil now | EOS, AUTO | AUTO, EOS | vvvv | | |
 | 91xx | focus coil alignment X now | EOS | | nn | | |
 | 92xx | focus coil alignment Y now | EOS | | nn | | |
-| 94xx | scan rotation now | EOS | | | | |
+| 94xx | scan rotation now | EOS | | 9400: four words | | FIS register 52 = bytes 9 and 10 of 9400, the last word |
 | 95xx | contrast now | EOS, AUTO | AUTO, EOS | vvvv | | |
 | 96xx | brightness now | EOS, AUTO | AUTO, EOS | vvvv | | |
 | 97xx | shadow contrast now | EOS | | vvvv | | |
@@ -185,6 +185,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 4002 | HT is off | HT | EOS, AUTO | | | AUTO V2.05 also switches the LVSE relay off |
 | 4004 | HT is on | HT | EOS, AUTO | | | AUTO V2.05 also switches the LVSE relay on |
 | 4008 | data for EOS | PC | | | | also 4020 and 4081, with more bytes. EOS V1.23 and V1.34 and all other programs ignore them |
+| 40FF | HT permitted? asks a host | EVAC | PC | | 40F4, 40F2 | only with S2-3 ON, once a second at the start. Nobody answers |
 | 40F2 | host: HT not permitted | PC | EVAC | | | only with S2-3 ON |
 | 40F4 | host: HT permitted | PC | EVAC | | | only with S2-3 ON |
 | 4101 | start full gun alignment | HT | AUTO | | 4104, 4102 | HT sends it after 6180, not the PC. Only the filament if 3E01 was sent before |
@@ -224,12 +225,13 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 
 | Code | Meaning | From | Acted on by | Value | Answer | Remarks |
 |---|---|---|---|---|---|---|
-| 4201 | start pump-down (EVAC) | PC, FIS | EVAC | | 4204, 4202 | FIS sends it when no PC answers a 4280 |
+| 4201 | start pump-down (EVAC) | PC, FIS | EVAC | | 4204, 4202 | FIS sends it 0.5 s after a 4280 when no PC sends command 02. With S2-3 ON, EVAC then asks again with 42FF |
 | 4202 | pump-down refused | EVAC | | | | |
 | 4204 | pump-down accepted | EVAC | | | | |
-| 4280 | may I pump down? | EVAC | FIS | | 4201 from the PC or FIS | |
+| 4280 | may I pump down? | EVAC | FIS | | 4201 from the PC or FIS | only with S2-3 ON |
 | 42F2 | host: pump-down not permitted | PC | EVAC | | | |
 | 42F4 | host: pump-down permitted | PC | EVAC | | | |
+| 42FF | pump-down permitted? asks a host | EVAC | PC | | 42F4, 42F2 | only with S2-3 ON, at the start and after 4201. Nobody answers |
 | **4301** | start venting (VENT) | PC | EVAC | | 4304, 4302 | dangerous |
 | 4302 | vent refused | EVAC | | | | |
 | 4304 | vent accepted | EVAC | LV | | | LV V1.07 acts, V1.04 does not |
@@ -243,20 +245,24 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 4324 | vent option is on | EVAC | LV | | | only EVAC V2.07 and LV V1.07 |
 | 43F2 | host: vent not permitted | PC | EVAC | | | |
 | 43F4 | host: vent permitted | PC | EVAC | | | |
+| 43FF | vent permitted? asks a host | EVAC | PC | | 43F4, 43F2 | only with S2-3 ON |
 | 4400 | high vacuum mode | PC | EVAC | | 4402 | |
 | 4401 | low vacuum mode | PC | EVAC | | 4404 | |
 | 4402 | vacuum mode is high | EVAC | HT, LV, AUTO, OPTION | | | |
 | 4404 | vacuum mode is low | EVAC | HT, LV, AUTO, OPTION | | | |
 | 44F2 | host: low vacuum not permitted | PC | EVAC | | | |
 | 44F4 | host: low vacuum permitted | PC | EVAC | | | |
+| 44FF | mode change permitted? asks a host | EVAC | PC | | 44F4, 44F2 | only with S2-3 ON |
 | 4501 | airlock: pump | PC | EVAC | | 4504 | |
 | 4502 | airlock pumping refused | EVAC | | | | |
 | 4504 | airlock pumping accepted | EVAC | | | | |
 | 45Fx | host: airlock pumping permission | PC | EVAC | 2 no, 4 yes | | |
+| 45FF | airlock pumping permitted? asks a host | EVAC | PC | | 45F4, 45F2 | only with S2-3 ON |
 | 4601 | airlock: vent | PC | EVAC | | | |
 | 4602 | airlock vent refused | EVAC | | | | |
 | 4604 | airlock vent accepted | EVAC | | | | |
 | 46Fx | host: airlock vent permission | PC | EVAC | 2 no, 4 yes | | |
+| 46FF | airlock vent permitted? asks a host | EVAC | PC | | 46F4, 46F2 | only with S2-3 ON |
 | 6300 | vacuum: starting or locked | EVAC | OPTION | | | |
 | 6301 | vacuum: DP BACK | EVAC | OPTION | | | |
 | 6302 | vacuum: PRE EVAC | EVAC | OPTION | | | |

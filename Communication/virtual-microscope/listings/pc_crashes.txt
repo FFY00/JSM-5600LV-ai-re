@@ -1,0 +1,1003 @@
+# pc_crashes: The PC crashes with HT on and is started again.
+
+    52.40  PC: sem_SetAccvAbs(20000)
+    52.42  bus     FIS   sends 000A  set kV code
+    52.46  bus     EOS   sends 4704  beam blanked
+    52.52  bus     EOS   sends 6000  kV change: start
+    52.57  bus     EOS   sends 4704  beam blanked
+    52.63  bus     EOS   sends 9000 0800  fast focus coil now
+    52.69  bus     EOS   sends 4804  lens reset started
+    53.19  bus     EOS   sends 1F00 001F  working distance
+    53.25  bus     EOS   sends 6800 5DF2  raw value behind the working distance
+    53.31  bus     EOS   sends 8A00 0787  stigmator X now
+    53.36  bus     EOS   sends 8B00 06B3  stigmator Y now
+    53.53  bus     FIS   sends 000A  set kV code
+    53.57  bus     EOS   sends 4704  beam blanked
+    53.63  bus     EOS   sends 6000  kV change: start
+    53.68  bus     EOS   sends 4704  beam blanked
+    53.74  bus     EOS   sends 9000 0800  fast focus coil now
+    53.79  bus     EOS   sends 4804  lens reset started
+    54.04  bus     HT    sends 800A  kV code now
+    54.33  bus     EOS   sends 1F00 001F  working distance
+    54.38  bus     EOS   sends 6800 5DF2  raw value behind the working distance
+    54.44  bus     EOS   sends 8A00 0787  stigmator X now
+    54.50  bus     EOS   sends 8B00 06B3  stigmator Y now
+    54.55  bus     HT    sends 824B  bias coarse now
+    54.60  bus     HT    sends 835F  bias fine now
+    55.60  bus     EOS   sends 4802  lens reset finished
+    55.66  bus     EOS   sends 4802  lens reset finished (again)
+    56.56  bus     EOS   sends 4702  beam on, not blanked
+    59.03  PC: sem_SetFilaAbs(80)
+    59.05  bus     FIS   sends 0150  filament setting
+    59.09  bus     HT    sends 77C0 0250  LaB6 heating
+    59.14  bus     HT    sends 8150  filament setting reached
+    59.20  bus     HT    sends 8150  filament setting reached (again)
+    59.25  bus     HT    sends 77C0 0250  LaB6 heating
+    60.40  PC: sem_SetHT(1)
+    60.42  bus     FIS   sends 4001  HT ON, up to 30 kV
+    60.44  BOARD   HT on
+    60.46  bus     HT    sends 4004  HT is on
+    60.71  bus     HT    sends 6101  filament current present
+    60.77  bus     HT    sends 6204  load current
+    61.08  bus     HT    sends 6217  load current
+    61.26  bus     HT    sends 8150  filament setting reached
+    61.41  bus     HT    sends 6225  load current
+    61.73  bus     HT    sends 6228  load current
+    66.70  PASS  HT is on
+    66.70  ----- the PC crashes, and starts again after 20 s
+    86.70  PC software starts
+    86.73  bus     FIS   sends 3E00  how to change kV
+    86.78  bus     EOS   sends 3E80  kV change method set
+    86.81  bus     FIS   sends 4700  blank the beam
+    86.85  bus     EOS   sends 4702  beam on, not blanked
+    86.89  bus     FIS   sends 1C00 0000  backscatter brightness table
+    86.94  bus     FIS   sends 1C01 0000  backscatter brightness table
+    87.00  bus     FIS   sends 1C02 0000  backscatter brightness table
+    87.05  bus     FIS   sends 1C03 0000  backscatter brightness table
+    87.11  bus     FIS   sends 1C04 0000  backscatter brightness table
+    87.16  bus     FIS   sends 1C05 0000  backscatter brightness table
+    87.22  bus     FIS   sends 1C06 FB6B  backscatter brightness table
+    87.27  bus     FIS   sends 1C07 FEE4  backscatter brightness table
+    87.33  bus     FIS   sends 1C08 0000  backscatter brightness table
+    87.38  bus     FIS   sends 1C09 0000  backscatter brightness table
+    87.44  bus     FIS   sends 1C0A FB67  backscatter brightness table
+    87.49  bus     FIS   sends 1C0B FEE4  backscatter brightness table
+    87.55  bus     FIS   sends 1C0C FFF9  backscatter brightness table
+    87.60  bus     FIS   sends 1C0D FFF9  backscatter brightness table
+    87.66  bus     FIS   sends 1C0E FFF9  backscatter brightness table
+    87.71  bus     FIS   sends 1C0F FFF6  backscatter brightness table
+    87.77  bus     FIS   sends 1C10 FFF2  backscatter brightness table
+    87.82  bus     FIS   sends 1C11 FFF1  backscatter brightness table
+    87.88  bus     FIS   sends 1C12 FFF1  backscatter brightness table
+    87.93  bus     FIS   sends 1C13 FFEF  backscatter brightness table
+    87.99  bus     FIS   sends 1C14 FFF0  backscatter brightness table
+    88.05  bus     FIS   sends 1C15 FFF2  backscatter brightness table
+    88.10  bus     FIS   sends 5600  picture freeze
+    88.16  bus     FIS   sends 7031  photo unit: start of a new picture
+    88.21  bus     FIS   sends 5103  backscatter segments and gain
+    88.25  bus     EOS   sends 5183  backscatter gain set
+    88.29  bus     FIS   sends 4B01  scan mode
+    88.33  bus     EOS   sends 4B81  scan mode set
+    88.36  bus     FIS   sends 5700  mains frequency
+    88.41  bus     EOS   sends 5702  mains 50 Hz set
+    88.44  bus     FIS   sends 7102 0001  orifice
+    88.47  bus     LV    sends 7102 0004  orifice
+    88.52  bus     FIS   sends 7140 0011 09  write a table entry
+    88.58  bus     FIS   sends 7140 011D 11  write a table entry
+    88.64  bus     FIS   sends 7140 022D 1A  write a table entry
+    88.69  bus     FIS   sends 7140 0335 1F  write a table entry
+    88.75  bus     FIS   sends 7140 0441 24  write a table entry
+    88.81  bus     FIS   sends 7140 054B 29  write a table entry
+    88.87  bus     FIS   sends 7140 0655 2F  write a table entry
+    88.92  bus     FIS   sends 7140 075C 33  write a table entry
+    88.98  bus     FIS   sends 7140 0863 37  write a table entry
+    89.04  bus     FIS   sends 7140 0969 3C  write a table entry
+    89.10  bus     FIS   sends 7140 0A70 42  write a table entry
+    89.15  bus     FIS   sends 7140 0B76 47  write a table entry
+    89.21  bus     FIS   sends 7140 0C7D 4C  write a table entry
+    89.27  bus     FIS   sends 7140 0D82 50  write a table entry
+    89.32  bus     FIS   sends 7140 0E87 54  write a table entry
+    89.38  bus     FIS   sends 7140 0F8B 58  write a table entry
+    89.44  bus     FIS   sends 7140 108F 5C  write a table entry
+    89.50  bus     FIS   sends 7140 1194 61  write a table entry
+    89.55  bus     FIS   sends 7140 1299 67  write a table entry
+    89.61  bus     FIS   sends 7140 139E 6B  write a table entry
+    89.67  bus     FIS   sends 7140 14A3 6F  write a table entry
+    89.73  bus     FIS   sends 7140 15A6 72  write a table entry
+    89.78  bus     FIS   sends 7140 16AA 76  write a table entry
+    89.84  bus     FIS   sends 7140 17AD 7C  write a table entry
+    89.90  bus     FIS   sends 7140 18B1 82  write a table entry
+    89.96  bus     FIS   sends 7140 19BA 88  write a table entry
+    90.01  bus     FIS   sends 7140 1ABC 90  write a table entry
+    90.07  bus     FIS   sends 7140 1BC2 97  write a table entry
+    90.13  bus     FIS   sends 7140 1CC7 9E  write a table entry
+    90.18  bus     FIS   sends 7140 1DCD A8  write a table entry
+    90.24  bus     FIS   sends 7140 1ED3 AE  write a table entry
+    90.30  bus     FIS   sends 7140 1FD7 B6  write a table entry
+    90.36  bus     FIS   sends 7140 20DD BF  write a table entry
+    90.41  bus     FIS   sends 7140 21E2 C6  write a table entry
+    90.47  bus     FIS   sends 7140 22E7 D0  write a table entry
+    90.53  bus     FIS   sends 7140 23EB DC  write a table entry
+    90.58  bus     FIS   sends 7140 24F0 E4  write a table entry
+    90.64  bus     FIS   sends 7140 25F3 ED  write a table entry
+    90.70  bus     FIS   sends 7140 26FD FF  write a table entry
+    90.76  bus     FIS   sends 7140 2700 00  write a table entry
+    90.81  bus     FIS   sends 7140 2800 00  write a table entry
+    90.87  bus     FIS   sends 7140 2900 00  write a table entry
+    90.92  bus     FIS   sends 7140 2A00 00  write a table entry
+    90.98  bus     FIS   sends 7140 2B00 00  write a table entry
+    91.04  bus     FIS   sends 7140 2C00 00  write a table entry
+    91.09  bus     FIS   sends 7140 2D00 00  write a table entry
+    91.15  bus     FIS   sends 7140 2E00 00  write a table entry
+    91.21  bus     FIS   sends 7140 2F00 00  write a table entry
+    91.26  bus     FIS   sends 7140 3000 00  write a table entry
+    91.32  bus     FIS   sends 7140 3100 00  write a table entry
+    91.37  bus     FIS   sends 7800  stage type request
+    91.41  bus     EVAC  sends 7880  stage type
+    91.45  bus     FIS   sends 1E0D 8535 8234 8234  calibration value
+    91.51  bus     FIS   sends 1E0C 02FF  calibration value
+    91.56  bus     AUTO  sends 1E8D 8535 8234 8234  calibration value set
+    91.59  bus     FIS   sends 1E0C 02FF  calibration value
+    91.64  bus     AUTO  sends 1E8C 02FF  calibration value set
+    91.67  bus     FIS   sends 0900 06FD  objective, coarse
+    91.71  bus     EOS   sends 8900 06FD  objective coarse now
+    91.74  bus     AUTO  sends 1E8C 02FF  calibration value set
+    91.77  bus     FIS   sends 0900 06FD  objective, coarse
+    91.82  bus     EOS   sends 8900 06FD  objective coarse now
+    91.85  bus     FIS   sends 1E04  calibration value
+    91.90  bus     EOS   sends 1E84 06FD  calibration value set
+    91.93  bus     FIS   sends 1E05 0082  calibration value
+    92.13  bus     AUTO  sends 1E85 0082  calibration value set
+    92.16  bus     FIS   sends 1E05 0199  calibration value
+    92.21  bus     AUTO  sends 1E87 0025  calibration value set
+    92.29  bus     AUTO  sends 1E85 0199  calibration value set
+    92.32  bus     FIS   sends 1E06 0097  calibration value
+    92.37  bus     AUTO  sends 1E87 0025  calibration value set
+    92.42  bus     AUTO  sends 1E86 0097  calibration value set
+    92.45  bus     FIS   sends 1E06 0180  calibration value
+    92.50  bus     AUTO  sends 1E87 018E  calibration value set
+    92.55  bus     AUTO  sends 1E86 0180  calibration value set
+    92.58  bus     FIS   sends 1E0A 0006 AA  calibration value
+    92.62  bus     EOS   sends 1E8A 0006 AA  calibration value set
+    92.65  bus     AUTO  sends 1E87 018E  calibration value set
+    92.68  bus     FIS   sends 1E08 0005 56  calibration value
+    92.73  bus     EOS   sends 1E88 0005 56  calibration value set
+    92.76  bus     FIS   sends 1E0B 0007 1C  calibration value
+    92.81  bus     EOS   sends 1E8B 0007 1C  calibration value set
+    92.84  bus     FIS   sends 1E09 0009 E7  calibration value
+    92.89  bus     EOS   sends 1E89 0009 E7  calibration value set
+    92.92  bus     FIS   sends 1E0A 0106 5C  calibration value
+    92.97  bus     EOS   sends 1E8A 0106 5C  calibration value set
+    93.01  bus     FIS   sends 1E08 0105 96  calibration value
+    93.05  bus     EOS   sends 1E88 0105 96  calibration value set
+    93.09  bus     FIS   sends 1E0B 0107 1C  calibration value
+    93.13  bus     EOS   sends 1E8B 0107 1C  calibration value set
+    93.17  bus     FIS   sends 1E09 0109 E7  calibration value
+    93.21  bus     EOS   sends 1E89 0109 E7  calibration value set
+    93.25  bus     FIS   sends 1E0A 0206 6D  calibration value
+    93.30  bus     EOS   sends 1E8A 0206 6D  calibration value set
+    93.33  bus     FIS   sends 1E08 0205 A5  calibration value
+    93.38  bus     EOS   sends 1E88 0205 A5  calibration value set
+    93.41  bus     FIS   sends 1E0B 0207 1C  calibration value
+    93.46  bus     EOS   sends 1E8B 0207 1C  calibration value set
+    93.49  bus     FIS   sends 1E09 0209 E7  calibration value
+    93.54  bus     EOS   sends 1E89 0209 E7  calibration value set
+    93.57  bus     FIS   sends 1E0A 0306 72  calibration value
+    93.62  bus     EOS   sends 1E8A 0306 72  calibration value set
+    93.66  bus     FIS   sends 1E08 0305 BA  calibration value
+    93.70  bus     EOS   sends 1E88 0305 BA  calibration value set
+    93.74  bus     FIS   sends 1E0B 0307 1C  calibration value
+    93.78  bus     EOS   sends 1E8B 0307 1C  calibration value set
+    93.82  bus     FIS   sends 1E09 0309 E7  calibration value
+    93.86  bus     EOS   sends 1E89 0309 E7  calibration value set
+    93.90  bus     FIS   sends 1E0A 100D 7A  calibration value
+    93.95  bus     EOS   sends 1E8A 100D 7A  calibration value set
+    93.98  bus     FIS   sends 1E08 1002 F4  calibration value
+    94.03  bus     EOS   sends 1E88 1002 F4  calibration value set
+    94.06  bus     FIS   sends 1E0B 100E 2B  calibration value
+    94.11  bus     EOS   sends 1E8B 100E 2B  calibration value set
+    94.14  bus     FIS   sends 1E09 1006 96  calibration value
+    94.19  bus     EOS   sends 1E89 1006 96  calibration value set
+    94.22  bus     FIS   sends 1E0A 110C A8  calibration value
+    94.27  bus     EOS   sends 1E8A 110C A8  calibration value set
+    94.31  bus     FIS   sends 1E08 1103 71  calibration value
+    94.35  bus     EOS   sends 1E88 1103 71  calibration value set
+    94.39  bus     FIS   sends 1E0B 110E 38  calibration value
+    94.43  bus     EOS   sends 1E8B 110E 38  calibration value set
+    94.47  bus     FIS   sends 1E09 1106 90  calibration value
+    94.51  bus     EOS   sends 1E89 1106 90  calibration value set
+    94.55  bus     FIS   sends 1E0A 120C DA  calibration value
+    94.60  bus     EOS   sends 1E8A 120C DA  calibration value set
+    94.63  bus     FIS   sends 1E08 1203 9D  calibration value
+    94.68  bus     EOS   sends 1E88 1203 9D  calibration value set
+    94.71  bus     FIS   sends 1E0B 120E 38  calibration value
+    94.76  bus     EOS   sends 1E8B 120E 38  calibration value set
+    94.79  bus     FIS   sends 1E09 1206 90  calibration value
+    94.84  bus     EOS   sends 1E89 1206 90  calibration value set
+    94.87  bus     FIS   sends 1E0A 130C DF  calibration value
+    94.92  bus     EOS   sends 1E8A 130C DF  calibration value set
+    94.96  bus     FIS   sends 1E08 1303 D1  calibration value
+    95.00  bus     EOS   sends 1E88 1303 D1  calibration value set
+    95.04  bus     FIS   sends 1E0B 130E 38  calibration value
+    95.08  bus     EOS   sends 1E8B 130E 38  calibration value set
+    95.12  bus     FIS   sends 1E09 1306 90  calibration value
+    95.16  bus     EOS   sends 1E89 1306 90  calibration value set
+    95.20  bus     FIS   sends 1E0A 200C 78  calibration value
+    95.25  bus     EOS   sends 1E8A 200C 78  calibration value set
+    95.28  bus     FIS   sends 1E08 2006 76  calibration value
+    95.33  bus     EOS   sends 1E88 2006 76  calibration value set
+    95.36  bus     FIS   sends 1E0B 200E 3B  calibration value
+    95.41  bus     EOS   sends 1E8B 200E 3B  calibration value set
+    95.44  bus     FIS   sends 1E09 2006 9C  calibration value
+    95.49  bus     EOS   sends 1E89 2006 9C  calibration value set
+    95.52  bus     FIS   sends 1E0A 210C 58  calibration value
+    95.57  bus     EOS   sends 1E8A 210C 58  calibration value set
+    95.61  bus     FIS   sends 1E08 2106 88  calibration value
+    95.65  bus     EOS   sends 1E88 2106 88  calibration value set
+    95.69  bus     FIS   sends 1E0B 210E 38  calibration value
+    95.73  bus     EOS   sends 1E8B 210E 38  calibration value set
+    95.77  bus     FIS   sends 1E09 2106 9D  calibration value
+    95.81  bus     EOS   sends 1E89 2106 9D  calibration value set
+    95.85  bus     FIS   sends 1E0A 220C 58  calibration value
+    95.90  bus     EOS   sends 1E8A 220C 58  calibration value set
+    95.93  bus     FIS   sends 1E08 2206 88  calibration value
+    95.98  bus     EOS   sends 1E88 2206 88  calibration value set
+    96.01  bus     FIS   sends 1E0B 220E 38  calibration value
+    96.06  bus     EOS   sends 1E8B 220E 38  calibration value set
+    96.09  bus     FIS   sends 1E09 2206 9D  calibration value
+    96.11  bus     REFUSED (F9), message must be repeated
+    96.13  bus     EOS   sends 1E89 2206 9D  calibration value set
+    96.17  bus     FIS   sends 1E09 2206 9D  calibration value
+    96.21  bus     EOS   sends 1E89 2206 9D  calibration value set
+    96.23  bus     REFUSED (F9), message must be repeated
+    96.24  bus     FIS   sends 1E0A 230C 58  calibration value
+    96.29  bus     EOS   sends 1E89 2206 9D  calibration value set
+    96.35  bus     EOS   sends 1E8A 230C 58  calibration value set
+    96.38  bus     FIS   sends 1E08 2306 88  calibration value
+    96.43  bus     EOS   sends 1E88 2306 88  calibration value set
+    96.46  bus     FIS   sends 1E0B 230E 38  calibration value
+    96.48  bus     REFUSED (F9), message must be repeated
+    96.50  bus     EOS   sends 1E8B 230E 38  calibration value set
+    96.54  bus     FIS   sends 1E0B 230E 38  calibration value
+    96.58  bus     EOS   sends 1E8B 230E 38  calibration value set
+    96.62  bus     FIS   sends 1E09 2306 9D  calibration value
+    96.63  bus     REFUSED (F9), message must be repeated
+    96.66  bus     EOS   sends 1E89 2306 9D  calibration value set
+    96.69  bus     FIS   sends 1E09 2306 9D  calibration value
+    96.74  bus     EOS   sends 1E89 2306 9D  calibration value set
+    96.78  bus     FIS   sends 1E0A 300C 06  calibration value
+    96.82  bus     EOS   sends 1E8A 300C 06  calibration value set
+    96.86  bus     FIS   sends 1E08 3007 01  calibration value
+    96.87  bus     REFUSED (F9), message must be repeated
+    96.90  bus     EOS   sends 1E88 3007 01  calibration value set
+    96.93  bus     FIS   sends 1E08 3007 01  calibration value
+    96.98  bus     EOS   sends 1E88 3007 01  calibration value set
+    96.99  bus     REFUSED (F9), message must be repeated
+    97.01  bus     FIS   sends 1E0B 300E 38  calibration value
+    97.05  bus     EOS   sends 1E88 3007 01  calibration value set
+    97.11  bus     EOS   sends 1E8B 300E 38  calibration value set
+    97.15  bus     FIS   sends 1E09 3006 9D  calibration value
+    97.16  bus     REFUSED (F9), message must be repeated
+    97.18  bus     EOS   sends 1E89 3006 9D  calibration value set
+    97.22  bus     FIS   sends 1E09 3006 9D  calibration value
+    97.27  bus     EOS   sends 1E89 3006 9D  calibration value set
+    97.30  bus     FIS   sends 1E0A 310C 06  calibration value
+    97.35  bus     EOS   sends 1E8A 310C 06  calibration value set
+    97.38  bus     FIS   sends 1E08 3107 01  calibration value
+    97.40  bus     REFUSED (F9), message must be repeated
+    97.42  bus     EOS   sends 1E88 3107 01  calibration value set
+    97.46  bus     FIS   sends 1E08 3107 01  calibration value
+    97.50  bus     EOS   sends 1E88 3107 01  calibration value set
+    97.52  bus     REFUSED (F9), message must be repeated
+    97.53  bus     FIS   sends 1E0B 310E 38  calibration value
+    97.58  bus     EOS   sends 1E88 3107 01  calibration value set
+    97.64  bus     EOS   sends 1E8B 310E 38  calibration value set
+    97.67  bus     FIS   sends 1E09 3106 9D  calibration value
+    97.68  bus     REFUSED (F9), message must be repeated
+    97.71  bus     EOS   sends 1E89 3106 9D  calibration value set
+    97.75  bus     FIS   sends 1E09 3106 9D  calibration value
+    97.79  bus     EOS   sends 1E89 3106 9D  calibration value set
+    97.83  bus     FIS   sends 1E0A 320C 06  calibration value
+    97.87  bus     EOS   sends 1E8A 320C 06  calibration value set
+    97.91  bus     FIS   sends 1E08 3207 01  calibration value
+    97.92  bus     REFUSED (F9), message must be repeated
+    97.95  bus     EOS   sends 1E88 3207 01  calibration value set
+    97.98  bus     FIS   sends 1E08 3207 01  calibration value
+    98.03  bus     EOS   sends 1E88 3207 01  calibration value set
+    98.04  bus     REFUSED (F9), message must be repeated
+    98.06  bus     FIS   sends 1E0B 320E 38  calibration value
+    98.10  bus     EOS   sends 1E88 3207 01  calibration value set
+    98.16  bus     EOS   sends 1E8B 320E 38  calibration value set
+    98.20  bus     FIS   sends 1E09 3206 9D  calibration value
+    98.24  bus     EOS   sends 1E89 3206 9D  calibration value set
+    98.28  bus     FIS   sends 1E0A 330C 06  calibration value
+    98.29  bus     REFUSED (F9), message must be repeated
+    98.32  bus     EOS   sends 1E8A 330C 06  calibration value set
+    98.36  bus     FIS   sends 1E0A 330C 06  calibration value
+    98.40  bus     EOS   sends 1E8A 330C 06  calibration value set
+    98.44  bus     FIS   sends 1E08 3307 01  calibration value
+    98.45  bus     REFUSED (F9), message must be repeated
+    98.48  bus     EOS   sends 1E88 3307 01  calibration value set
+    98.51  bus     FIS   sends 1E08 3307 01  calibration value
+    98.56  bus     EOS   sends 1E88 3307 01  calibration value set
+    98.60  bus     FIS   sends 1E0B 330E 38  calibration value
+    98.64  bus     EOS   sends 1E8B 330E 38  calibration value set
+    98.68  bus     FIS   sends 1E09 3306 9D  calibration value
+    98.69  bus     REFUSED (F9), message must be repeated
+    98.72  bus     EOS   sends 1E89 3306 9D  calibration value set
+    98.76  bus     FIS   sends 1E09 3306 9D  calibration value
+    98.80  bus     EOS   sends 1E89 3306 9D  calibration value set
+    98.81  bus     REFUSED (F9), message must be repeated
+    98.83  bus     FIS   sends 1E0A 400C 67  calibration value
+    98.88  bus     EOS   sends 1E89 3306 9D  calibration value set
+    98.93  bus     EOS   sends 1E8A 400C 67  calibration value set
+    98.97  bus     FIS   sends 1E08 4006 AE  calibration value
+    98.98  bus     REFUSED (F9), message must be repeated
+    99.01  bus     EOS   sends 1E88 4006 AE  calibration value set
+    99.05  bus     FIS   sends 1E08 4006 AE  calibration value
+    99.09  bus     EOS   sends 1E88 4006 AE  calibration value set
+    99.13  bus     FIS   sends 1E0B 400E 38  calibration value
+    99.17  bus     EOS   sends 1E8B 400E 38  calibration value set
+    99.21  bus     FIS   sends 1E09 4006 9D  calibration value
+    99.22  bus     REFUSED (F9), message must be repeated
+    99.25  bus     EOS   sends 1E89 4006 9D  calibration value set
+    99.28  bus     FIS   sends 1E09 4006 9D  calibration value
+    99.33  bus     EOS   sends 1E89 4006 9D  calibration value set
+    99.34  bus     REFUSED (F9), message must be repeated
+    99.36  bus     FIS   sends 1E0A 410C 67  calibration value
+    99.40  bus     EOS   sends 1E89 4006 9D  calibration value set
+    99.46  bus     EOS   sends 1E8A 410C 67  calibration value set
+    99.50  bus     FIS   sends 1E08 4106 AE  calibration value
+    99.51  bus     REFUSED (F9), message must be repeated
+    99.54  bus     EOS   sends 1E88 4106 AE  calibration value set
+    99.57  bus     FIS   sends 1E08 4106 AE  calibration value
+    99.62  bus     EOS   sends 1E88 4106 AE  calibration value set
+    99.65  bus     FIS   sends 1E0B 410E 38  calibration value
+    99.70  bus     EOS   sends 1E8B 410E 38  calibration value set
+    99.74  bus     FIS   sends 1E09 4106 9D  calibration value
+    99.75  bus     REFUSED (F9), message must be repeated
+    99.77  bus     EOS   sends 1E89 4106 9D  calibration value set
+    99.81  bus     FIS   sends 1E09 4106 9D  calibration value
+    99.86  bus     EOS   sends 1E89 4106 9D  calibration value set
+    99.87  bus     REFUSED (F9), message must be repeated
+    99.88  bus     FIS   sends 1E0A 420C 67  calibration value
+    99.93  bus     EOS   sends 1E89 4106 9D  calibration value set
+    99.99  bus     EOS   sends 1E8A 420C 67  calibration value set
+   100.02  bus     FIS   sends 1E08 4206 AE  calibration value
+   100.07  bus     EOS   sends 1E88 4206 AE  calibration value set
+   100.11  bus     FIS   sends 1E0B 420E 38  calibration value
+   100.12  bus     REFUSED (F9), message must be repeated
+   100.14  bus     EOS   sends 1E8B 420E 38  calibration value set
+   100.18  bus     FIS   sends 1E0B 420E 38  calibration value
+   100.23  bus     EOS   sends 1E8B 420E 38  calibration value set
+   100.26  bus     FIS   sends 1E09 4206 9D  calibration value
+   100.27  bus     REFUSED (F9), message must be repeated
+   100.30  bus     EOS   sends 1E89 4206 9D  calibration value set
+   100.34  bus     FIS   sends 1E09 4206 9D  calibration value
+   100.38  bus     EOS   sends 1E89 4206 9D  calibration value set
+   100.39  bus     REFUSED (F9), message must be repeated
+   100.41  bus     FIS   sends 1E0A 430C 67  calibration value
+   100.46  bus     EOS   sends 1E89 4206 9D  calibration value set
+   100.51  bus     EOS   sends 1E8A 430C 67  calibration value set
+   100.55  bus     FIS   sends 1E08 4306 AE  calibration value
+   100.60  bus     EOS   sends 1E88 4306 AE  calibration value set
+   100.63  bus     FIS   sends 1E0B 430E 38  calibration value
+   100.64  bus     REFUSED (F9), message must be repeated
+   100.67  bus     EOS   sends 1E8B 430E 38  calibration value set
+   100.71  bus     FIS   sends 1E0B 430E 38  calibration value
+   100.75  bus     EOS   sends 1E8B 430E 38  calibration value set
+   100.79  bus     FIS   sends 1E09 4306 9D  calibration value
+   100.80  bus     REFUSED (F9), message must be repeated
+   100.83  bus     EOS   sends 1E89 4306 9D  calibration value set
+   100.86  bus     FIS   sends 1E09 4306 9D  calibration value
+   100.91  bus     EOS   sends 1E89 4306 9D  calibration value set
+   100.94  bus     FIS   sends 1E0A 500C 06  calibration value
+   100.99  bus     EOS   sends 1E8A 500C 06  calibration value set
+   101.03  bus     FIS   sends 1E08 5007 01  calibration value
+   101.04  bus     REFUSED (F9), message must be repeated
+   101.07  bus     EOS   sends 1E88 5007 01  calibration value set
+   101.10  bus     FIS   sends 1E08 5007 01  calibration value
+   101.15  bus     EOS   sends 1E88 5007 01  calibration value set
+   101.16  bus     REFUSED (F9), message must be repeated
+   101.17  bus     FIS   sends 1E0B 500E 38  calibration value
+   101.22  bus     EOS   sends 1E88 5007 01  calibration value set
+   101.28  bus     EOS   sends 1E8B 500E 38  calibration value set
+   101.31  bus     FIS   sends 1E09 5006 9D  calibration value
+   101.33  bus     REFUSED (F9), message must be repeated
+   101.35  bus     EOS   sends 1E89 5006 9D  calibration value set
+   101.39  bus     FIS   sends 1E09 5006 9D  calibration value
+   101.43  bus     EOS   sends 1E89 5006 9D  calibration value set
+   101.47  bus     FIS   sends 1E0A 510C 06  calibration value
+   101.52  bus     EOS   sends 1E8A 510C 06  calibration value set
+   101.55  bus     FIS   sends 1E08 5107 01  calibration value
+   101.56  bus     REFUSED (F9), message must be repeated
+   101.59  bus     EOS   sends 1E88 5107 01  calibration value set
+   101.63  bus     FIS   sends 1E08 5107 01  calibration value
+   101.67  bus     EOS   sends 1E88 5107 01  calibration value set
+   101.68  bus     REFUSED (F9), message must be repeated
+   101.70  bus     FIS   sends 1E0B 510E 38  calibration value
+   101.75  bus     EOS   sends 1E88 5107 01  calibration value set
+   101.80  bus     EOS   sends 1E8B 510E 38  calibration value set
+   101.84  bus     FIS   sends 1E09 5106 9D  calibration value
+   101.85  bus     REFUSED (F9), message must be repeated
+   101.88  bus     EOS   sends 1E89 5106 9D  calibration value set
+   101.91  bus     FIS   sends 1E09 5106 9D  calibration value
+   101.96  bus     EOS   sends 1E89 5106 9D  calibration value set
+   102.00  bus     FIS   sends 1E0A 520C 06  calibration value
+   102.04  bus     EOS   sends 1E8A 520C 06  calibration value set
+   102.08  bus     FIS   sends 1E08 5207 01  calibration value
+   102.09  bus     REFUSED (F9), message must be repeated
+   102.12  bus     EOS   sends 1E88 5207 01  calibration value set
+   102.15  bus     FIS   sends 1E08 5207 01  calibration value
+   102.20  bus     EOS   sends 1E88 5207 01  calibration value set
+   102.21  bus     REFUSED (F9), message must be repeated
+   102.23  bus     FIS   sends 1E0B 520E 38  calibration value
+   102.27  bus     EOS   sends 1E88 5207 01  calibration value set
+   102.33  bus     EOS   sends 1E8B 520E 38  calibration value set
+   102.37  bus     FIS   sends 1E09 5206 9D  calibration value
+   102.41  bus     EOS   sends 1E89 5206 9D  calibration value set
+   102.45  bus     FIS   sends 1E0A 530C 06  calibration value
+   102.46  bus     REFUSED (F9), message must be repeated
+   102.49  bus     EOS   sends 1E8A 530C 06  calibration value set
+   102.52  bus     FIS   sends 1E0A 530C 06  calibration value
+   102.57  bus     EOS   sends 1E8A 530C 06  calibration value set
+   102.61  bus     FIS   sends 1E08 5307 01  calibration value
+   102.62  bus     REFUSED (F9), message must be repeated
+   102.64  bus     EOS   sends 1E88 5307 01  calibration value set
+   102.68  bus     FIS   sends 1E08 5307 01  calibration value
+   102.73  bus     EOS   sends 1E88 5307 01  calibration value set
+   102.74  bus     REFUSED (F9), message must be repeated
+   102.75  bus     FIS   sends 1E0B 530E 38  calibration value
+   102.80  bus     EOS   sends 1E88 5307 01  calibration value set
+   102.86  bus     EOS   sends 1E8B 530E 38  calibration value set
+   102.89  bus     FIS   sends 1E09 5306 9D  calibration value
+   102.96  bus     EOS   sends 1E89 5306 9D  calibration value set
+   102.99  bus     FIS   sends 1E02 0085  calibration value
+   103.06  bus     EOS   sends 1E82 0085  calibration value set
+   103.09  bus     FIS   sends 1E00 0089  calibration value
+   103.14  bus     EOS   sends 1E80 0089  calibration value set
+   103.17  bus     FIS   sends 1E03 0087  calibration value
+   103.22  bus     EOS   sends 1E83 0087  calibration value set
+   103.25  bus     FIS   sends 1E01 0082  calibration value
+   103.30  bus     EOS   sends 1E81 0082  calibration value set
+   103.33  bus     FIS   sends 1E02 0151  calibration value
+   103.38  bus     EOS   sends 1E82 0151  calibration value set
+   103.41  bus     FIS   sends 1E00 0189  calibration value
+   103.46  bus     EOS   sends 1E80 0189  calibration value set
+   103.49  bus     FIS   sends 1E03 014F  calibration value
+   103.54  bus     EOS   sends 1E83 014F  calibration value set
+   103.57  bus     FIS   sends 1E01 0182  calibration value
+   103.62  bus     EOS   sends 1E81 0182  calibration value set
+   103.65  bus     FIS   sends 1E02 025F  calibration value
+   103.67  bus     REFUSED (F9), message must be repeated
+   103.69  bus     EOS   sends 1E82 025F  calibration value set
+   103.73  bus     FIS   sends 1E02 025F  calibration value
+   103.77  bus     EOS   sends 1E82 025F  calibration value set
+   103.81  bus     FIS   sends 1E00 0289  calibration value
+   103.85  bus     EOS   sends 1E80 0289  calibration value set
+   103.89  bus     FIS   sends 1E03 025D  calibration value
+   103.93  bus     EOS   sends 1E83 025D  calibration value set
+   103.94  bus     REFUSED (F9), message must be repeated
+   103.96  bus     FIS   sends 1E01 0282  calibration value
+   104.00  bus     EOS   sends 1E83 025D  calibration value set
+   104.06  bus     EOS   sends 1E81 0282  calibration value set
+   104.10  bus     FIS   sends 1E02 0340  calibration value
+   104.14  bus     EOS   sends 1E82 0340  calibration value set
+   104.18  bus     FIS   sends 1E00 0389  calibration value
+   104.22  bus     EOS   sends 1E80 0389  calibration value set
+   104.26  bus     FIS   sends 1E03 0341  calibration value
+   104.30  bus     EOS   sends 1E83 0341  calibration value set
+   104.31  bus     REFUSED (F9), message must be repeated
+   104.33  bus     FIS   sends 1E01 0382  calibration value
+   104.37  bus     EOS   sends 1E83 0341  calibration value set
+   104.43  bus     EOS   sends 1E81 0382  calibration value set
+   104.46  bus     FIS   sends 5600  picture freeze
+   104.52  bus     FIS   sends 7031  photo unit: start of a new picture
+   104.76  bus     FIS   sends 5103  backscatter segments and gain
+   104.81  bus     EOS   sends 5183  backscatter gain set
+   104.84  bus     FIS   sends 4B01  scan mode
+   104.88  bus     EOS   sends 4B81  scan mode set
+   104.92  bus     FIS   sends 5C01  picture polarity
+   104.96  bus     EOS   sends 5C04  polarity normal
+   104.99  bus     FIS   sends 4F00  choose the signal
+   105.04  bus     EOS   sends 4F80  signal chosen
+   105.07  bus     FIS   sends 6900  collector voltage
+   105.11  bus     HT    sends 6902  collector voltage normal
+   105.14  bus     FIS   sends 0800 0FFF  condenser CL1
+   105.19  bus     EOS   sends 9500 0877  contrast now
+   105.25  bus     EOS   sends 8800 0FFF  condenser now
+   105.28  bus     FIS   sends 1500 0800  contrast
+   105.33  bus     EOS   sends 9500 0800  contrast now
+   105.36  bus     FIS   sends 1600 0800  brightness
+   105.41  bus     EOS   sends 9600 0800  brightness now
+   105.44  bus     FIS   sends 1D00  working distance correction
+   105.50  bus     FIS   sends 5500  options for automatic chains
+   105.55  bus     FIS   sends 1B00  contrast and brightness target
+   105.60  bus     FIS   sends 7060 3030 3030  photo number
+   105.66  bus     FIS   sends 7062 3139 2F4A 414E 2F30 35  date
+   105.72  bus     FIS   sends 7050 1F00  what the photo shows
+   105.78  bus     FIS   sends 7038  clear the text
+   105.83  bus     FIS   sends 1F01 0000 0063 007D  bias table entry, tungsten
+   105.87  bus     HT    sends 1F01 0100 0063 007D  bias table entry, tungsten
+   105.92  bus     FIS   sends 1F01 0005 0055 0064  bias table entry, tungsten
+   105.96  bus     HT    sends 1F01 0100 0063 007D  bias table entry, tungsten
+   105.97  bus     REFUSED (F9), message must be repeated
+   106.00  bus     FIS   sends 1F01 000A 004B 005F  bias table entry, tungsten
+   106.01  bus     REFUSED (F9), message must be repeated
+   106.03  bus     HT    sends 1F01 0100 0063 007D  bias table entry, tungsten
+   106.08  bus     FIS   sends 1F01 000A 004B 005F  bias table entry, tungsten
+   106.09  bus     REFUSED (F9), message must be repeated
+   106.11  bus     HT    sends 1F01 0100 0063 007D  bias table entry, tungsten
+   106.13  bus     REFUSED (F9), message must be repeated
+   106.15  bus     FIS   sends 1F01 000A 004B 005F  bias table entry, tungsten
+   106.19  bus     HT    sends 1F01 0100 0063 007D  bias table entry, tungsten
+   106.21  bus     REFUSED (F9), message must be repeated
+   106.23  bus     FIS   sends 1F01 000F 0037 0050  bias table entry, tungsten
+   106.24  bus     REFUSED (F9), message must be repeated
+   106.26  bus     HT    sends 1F01 0100 0063 007D  bias table entry, tungsten
+   106.28  bus     REFUSED (F9), message must be repeated
+   106.30  bus     FIS   sends 1F01 000F 0037 0050  bias table entry, tungsten
+   106.31  bus     REFUSED (F9), message must be repeated
+   106.33  bus     HT    sends 1F01 0100 0063 007D  bias table entry, tungsten
+   106.38  bus     FIS   sends 1F01 000F 0037 0050  bias table entry, tungsten
+   106.39  bus     REFUSED (F9), message must be repeated
+   106.41  bus     HT    sends 1F01 0105 0055 0064  bias table entry, tungsten
+   106.46  bus     FIS   sends 1F01 000F 0037 0050  bias table entry, tungsten
+   106.47  bus     REFUSED (F9), message must be repeated
+   106.49  bus     HT    sends 1F01 010A 004B 005F  bias table entry, tungsten
+   106.51  bus     REFUSED (F9), message must be repeated
+   106.53  bus     FIS   sends 1F01 000F 0037 0050  bias table entry, tungsten
+   106.54  bus     REFUSED (F9), message must be repeated
+   106.56  bus     HT    sends 1F01 010A 004B 005F  bias table entry, tungsten
+   106.61  bus     FIS   sends 1F01 000F 0037 0050  bias table entry, tungsten
+   106.62  bus     REFUSED (F9), message must be repeated
+   106.64  bus     HT    sends 1F01 010F 0037 0050  bias table entry, tungsten
+   106.66  bus     REFUSED (F9), message must be repeated
+   106.68  bus     FIS   sends 1F01 000F 0037 0050  bias table entry, tungsten
+   106.72  bus     HT    sends 1F01 010F 0037 0050  bias table entry, tungsten
+   106.77  bus     FIS   sends 1F01 0014 0028 0035  bias table entry, tungsten
+   106.78  bus     REFUSED (F9), message must be repeated
+   106.80  bus     HT    sends 1F01 010F 0037 0050  bias table entry, tungsten
+   106.82  bus     REFUSED (F9), message must be repeated
+   106.84  bus     FIS   sends 1F01 0014 0028 0035  bias table entry, tungsten
+   106.85  bus     REFUSED (F9), message must be repeated
+   106.87  bus     HT    sends 1F01 010F 0037 0050  bias table entry, tungsten
+   106.89  bus     REFUSED (F9), message must be repeated
+   106.91  bus     FIS   sends 1F01 0014 0028 0035  bias table entry, tungsten
+   106.95  bus     HT    sends 1F01 010F 0037 0050  bias table entry, tungsten
+   107.00  bus     FIS   sends 1F01 0019 0018 001E  bias table entry, tungsten
+   107.04  bus     HT    sends 1F01 010F 0037 0050  bias table entry, tungsten
+   107.06  bus     REFUSED (F9), message must be repeated
+   107.08  bus     FIS   sends 1F01 001B 000F 0019  bias table entry, tungsten
+   107.09  bus     REFUSED (F9), message must be repeated
+   107.11  bus     HT    sends 1F01 010F 0037 0050  bias table entry, tungsten
+   107.16  bus     FIS   sends 1F01 001B 000F 0019  bias table entry, tungsten
+   107.17  bus     REFUSED (F9), message must be repeated
+   107.19  bus     HT    sends 1F01 010F 0037 0050  bias table entry, tungsten
+   107.24  bus     FIS   sends 1F01 001B 000F 0019  bias table entry, tungsten
+   107.28  bus     HT    sends 1F01 0119 0018 001E  bias table entry, tungsten
+   107.33  bus     FIS   sends 1F01 0020 000C 0011  bias table entry, tungsten
+   107.37  bus     HT    sends 1F01 011B 000F 0019  bias table entry, tungsten
+   107.41  bus     FIS   sends 1F01 0025 0000 0054  bias table entry, tungsten
+   107.43  bus     REFUSED (F9), message must be repeated
+   107.45  bus     HT    sends 1F01 011B 000F 0019  bias table entry, tungsten
+   107.50  bus     FIS   sends 1F01 0025 0000 0054  bias table entry, tungsten
+   107.54  bus     HT    sends 1F01 011B 000F 0019  bias table entry, tungsten
+   107.58  bus     FIS   sends 1F01 002A 0000 003C  bias table entry, tungsten
+   107.63  bus     HT    sends 1F01 0125 0000 0054  bias table entry, tungsten
+   107.67  bus     FIS   sends 1F01 002F 0000 0023  bias table entry, tungsten
+   107.69  bus     REFUSED (F9), message must be repeated
+   107.71  bus     HT    sends 1F01 0125 0000 0054  bias table entry, tungsten
+   107.76  bus     FIS   sends 1F01 002F 0000 0023  bias table entry, tungsten
+   107.80  bus     HT    sends 1F01 0125 0000 0054  bias table entry, tungsten
+   107.84  bus     FIS   sends 1F06 0000 0802 094C  stigmator table
+   107.86  bus     REFUSED (F9), message must be repeated
+   107.88  bus     HT    sends 1F01 012A 0000 003C  bias table entry, tungsten
+   107.92  bus     EOS   sends 1F06 0100 0802 094C  stigmator table
+   107.96  bus     FIS   sends 1F06 0000 0802 094C  stigmator table
+   108.00  bus     HT    sends 1F01 012F 0000 0023  bias table entry, tungsten
+   108.03  bus     EOS   sends 1F06 0100 0802 094C  stigmator table
+   108.07  bus     FIS   sends 1F06 0001 079A 08DF  stigmator table
+   108.09  bus     REFUSED (F9), message must be repeated
+   108.12  bus     EOS   sends 1F06 0101 079A 08DF  stigmator table
+   108.16  bus     FIS   sends 1F06 0001 079A 08DF  stigmator table
+   108.21  bus     EOS   sends 1F06 0101 079A 08DF  stigmator table
+   108.22  bus     REFUSED (F9), message must be repeated
+   108.24  bus     FIS   sends 1F06 0002 0731 0872  stigmator table
+   108.29  bus     EOS   sends 1F06 0101 079A 08DF  stigmator table
+   108.32  bus     FIS   sends 1F06 0003 06E1 0880  stigmator table
+   108.38  bus     EOS   sends 1F06 0102 0731 0872  stigmator table
+   108.41  bus     FIS   sends 1F06 0004 06E1 08A8  stigmator table
+   108.47  bus     EOS   sends 1F06 0103 06E1 0880  stigmator table
+   108.48  bus     REFUSED (F9), message must be repeated
+   108.49  bus     FIS   sends 1F06 0005 06E0 08D1  stigmator table
+   108.55  bus     EOS   sends 1F06 0103 06E1 0880  stigmator table
+   108.58  bus     FIS   sends 1F06 0006 06E0 08F9  stigmator table
+   108.63  bus     EOS   sends 1F06 0104 06E1 08A8  stigmator table
+   108.67  bus     FIS   sends 1F06 0010 0790 0895  stigmator table
+   108.72  bus     EOS   sends 1F06 0105 06E0 08D1  stigmator table
+   108.74  bus     REFUSED (F9), message must be repeated
+   108.75  bus     FIS   sends 1F06 0011 0754 087C  stigmator table
+   108.80  bus     EOS   sends 1F06 0105 06E0 08D1  stigmator table
+   108.84  bus     FIS   sends 1F06 0012 0719 0862  stigmator table
+   108.89  bus     EOS   sends 1F06 0106 06E0 08F9  stigmator table
+   108.93  bus     FIS   sends 1F06 0013 06F5 0880  stigmator table
+   108.98  bus     EOS   sends 1F06 0110 0790 0895  stigmator table
+   109.00  bus     REFUSED (F9), message must be repeated
+   109.01  bus     FIS   sends 1F06 0014 06F8 08A5  stigmator table
+   109.06  bus     EOS   sends 1F06 0110 0790 0895  stigmator table
+   109.10  bus     FIS   sends 1F06 0015 06FB 08CA  stigmator table
+   109.15  bus     EOS   sends 1F06 0112 0719 0862  stigmator table
+   109.17  bus     REFUSED (F9), message must be repeated
+   109.18  bus     FIS   sends 1F06 0016 06FE 08EF  stigmator table
+   109.23  bus     EOS   sends 1F06 0112 0719 0862  stigmator table
+   109.27  bus     FIS   sends 1F06 0020 0782 0850  stigmator table
+   109.32  bus     EOS   sends 1F06 0113 06F5 0880  stigmator table
+   109.36  bus     FIS   sends 1F06 0021 0747 0850  stigmator table
+   109.41  bus     EOS   sends 1F06 0115 06FB 08CA  stigmator table
+   109.43  bus     REFUSED (F9), message must be repeated
+   109.44  bus     FIS   sends 1F06 0022 070C 084F  stigmator table
+   109.49  bus     EOS   sends 1F06 0115 06FB 08CA  stigmator table
+   109.53  bus     FIS   sends 1F06 0023 0711 0870  stigmator table
+   109.58  bus     EOS   sends 1F06 0120 0782 0850  stigmator table
+   109.62  bus     FIS   sends 1F06 0024 0714 0895  stigmator table
+   109.67  bus     EOS   sends 1F06 0121 0747 0850  stigmator table
+   109.69  bus     REFUSED (F9), message must be repeated
+   109.70  bus     FIS   sends 1F06 0025 0716 08B9  stigmator table
+   109.75  bus     EOS   sends 1F06 0121 0747 0850  stigmator table
+   109.79  bus     FIS   sends 1F06 0026 0719 08DE  stigmator table
+   109.84  bus     EOS   sends 1F06 0123 0711 0870  stigmator table
+   109.88  bus     FIS   sends 1F06 0030 076D 0859  stigmator table
+   109.93  bus     EOS   sends 1F06 0124 0714 0895  stigmator table
+   109.95  bus     REFUSED (F9), message must be repeated
+   109.96  bus     FIS   sends 1F06 0031 0759 0856  stigmator table
+   110.01  bus     EOS   sends 1F06 0124 0714 0895  stigmator table
+   110.05  bus     FIS   sends 1F06 0032 0745 0852  stigmator table
+   110.07  bus     REFUSED (F9), message must be repeated
+   110.09  bus     EOS   sends 1F06 0126 0719 08DE  stigmator table
+   110.13  bus     FIS   sends 1F06 0032 0745 0852  stigmator table
+   110.18  bus     EOS   sends 1F06 0130 076D 0859  stigmator table
+   110.22  bus     FIS   sends 1F06 0033 0738 0860  stigmator table
+   110.27  bus     EOS   sends 1F06 0132 0745 0852  stigmator table
+   110.31  bus     FIS   sends 1F06 0034 0737 0889  stigmator table
+   110.33  bus     REFUSED (F9), message must be repeated
+   110.35  bus     EOS   sends 1F06 0132 0745 0852  stigmator table
+   110.39  bus     FIS   sends 1F06 0034 0737 0889  stigmator table
+   110.44  bus     EOS   sends 1F06 0133 0738 0860  stigmator table
+   110.48  bus     FIS   sends 1F06 0035 0737 08B2  stigmator table
+   110.53  bus     EOS   sends 1F06 0134 0737 0889  stigmator table
+   110.57  bus     FIS   sends 1F06 0036 0736 08DB  stigmator table
+   110.59  bus     REFUSED (F9), message must be repeated
+   110.62  bus     EOS   sends 1F06 0134 0737 0889  stigmator table
+   110.65  bus     FIS   sends 1F06 0036 0736 08DB  stigmator table
+   110.70  bus     EOS   sends 1F06 0135 0737 08B2  stigmator table
+   110.74  bus     FIS   sends 1F06 0040 0788 0850  stigmator table
+   110.80  bus     EOS   sends 1F06 0136 0736 08DB  stigmator table
+   110.84  bus     FIS   sends 1F06 0041 077C 0844  stigmator table
+   110.85  bus     REFUSED (F9), message must be repeated
+   110.88  bus     EOS   sends 1F06 0136 0736 08DB  stigmator table
+   110.92  bus     FIS   sends 1F06 0041 077C 0844  stigmator table
+   110.97  bus     EOS   sends 1F06 0140 0788 0850  stigmator table
+   111.01  bus     FIS   sends 1F06 0042 076F 0838  stigmator table
+   111.06  bus     EOS   sends 1F06 0141 077C 0844  stigmator table
+   111.10  bus     FIS   sends 1F06 0043 0759 0858  stigmator table
+   111.15  bus     EOS   sends 1F06 0141 077C 0844  stigmator table
+   111.19  bus     FIS   sends 1F06 0044 075D 0880  stigmator table
+   111.24  bus     EOS   sends 1F06 0142 076F 0838  stigmator table
+   111.26  bus     REFUSED (F9), message must be repeated
+   111.27  bus     FIS   sends 1F06 0045 0760 08A9  stigmator table
+   111.32  bus     EOS   sends 1F06 0142 076F 0838  stigmator table
+   111.36  bus     FIS   sends 1F06 0046 0764 08D1  stigmator table
+   111.38  bus     REFUSED (F9), message must be repeated
+   111.41  bus     EOS   sends 1F06 0143 0759 0858  stigmator table
+   111.45  bus     FIS   sends 1F06 0046 0764 08D1  stigmator table
+   111.50  bus     EOS   sends 1F06 0144 075D 0880  stigmator table
+   111.54  bus     FIS   sends 1F06 0050 0797 0811  stigmator table
+   111.59  bus     EOS   sends 1F06 0146 0764 08D1  stigmator table
+   111.63  bus     FIS   sends 1F06 0051 079E 081F  stigmator table
+   111.68  bus     EOS   sends 1F06 0146 0764 08D1  stigmator table
+   111.72  bus     FIS   sends 1F06 0052 07A5 082D  stigmator table
+   111.77  bus     EOS   sends 1F06 0150 0797 0811  stigmator table
+   111.78  bus     REFUSED (F9), message must be repeated
+   111.80  bus     FIS   sends 1F06 0053 078A 0849  stigmator table
+   111.85  bus     EOS   sends 1F06 0150 0797 0811  stigmator table
+   111.89  bus     FIS   sends 1F06 0054 078F 0879  stigmator table
+   111.94  bus     EOS   sends 1F06 0151 079E 081F  stigmator table
+   111.98  bus     FIS   sends 1F06 0055 0794 08AA  stigmator table
+   112.03  bus     EOS   sends 1F06 0152 07A5 082D  stigmator table
+   112.05  bus     REFUSED (F9), message must be repeated
+   112.06  bus     FIS   sends 1F06 0056 0799 08DA  stigmator table
+   112.11  bus     EOS   sends 1F06 0152 07A5 082D  stigmator table
+   112.15  bus     FIS   sends 1F06 0060 07FC 081D  stigmator table
+   112.20  bus     EOS   sends 1F06 0154 078F 0879  stigmator table
+   112.24  bus     FIS   sends 1F06 0061 07FB 0814  stigmator table
+   112.29  bus     EOS   sends 1F06 0155 0794 08AA  stigmator table
+   112.31  bus     REFUSED (F9), message must be repeated
+   112.32  bus     FIS   sends 1F06 0062 07FA 080B  stigmator table
+   112.37  bus     EOS   sends 1F06 0155 0794 08AA  stigmator table
+   112.41  bus     FIS   sends 1F06 0063 07F7 082D  stigmator table
+   112.43  bus     REFUSED (F9), message must be repeated
+   112.46  bus     EOS   sends 1F06 0160 07FC 081D  stigmator table
+   112.49  bus     FIS   sends 1F06 0063 07F7 082D  stigmator table
+   112.54  bus     EOS   sends 1F06 0161 07FB 0814  stigmator table
+   112.58  bus     FIS   sends 1F06 0064 07FC 087F  stigmator table
+   112.63  bus     EOS   sends 1F06 0163 07F7 082D  stigmator table
+   112.67  bus     FIS   sends 1F06 0065 0800 08D1  stigmator table
+   112.69  bus     REFUSED (F9), message must be repeated
+   112.72  bus     EOS   sends 1F06 0163 07F7 082D  stigmator table
+   112.75  bus     FIS   sends 1F06 0065 0800 08D1  stigmator table
+   112.80  bus     EOS   sends 1F06 0164 07FC 087F  stigmator table
+   112.84  bus     FIS   sends 1F06 0066 0805 0923  stigmator table
+   112.89  bus     EOS   sends 1F06 0165 0800 08D1  stigmator table
+   112.93  bus     FIS   sends 1F06 0070 07F9 081B  stigmator table
+   112.95  bus     REFUSED (F9), message must be repeated
+   112.98  bus     EOS   sends 1F06 0165 0800 08D1  stigmator table
+   113.01  bus     FIS   sends 1F06 0070 07F9 081B  stigmator table
+   113.06  bus     EOS   sends 1F06 0166 0805 0923  stigmator table
+   113.10  bus     FIS   sends 1F06 0071 07FA 0813  stigmator table
+   113.15  bus     EOS   sends 1F06 0170 07F9 081B  stigmator table
+   113.19  bus     FIS   sends 1F06 0072 07FC 080B  stigmator table
+   113.21  bus     REFUSED (F9), message must be repeated
+   113.24  bus     EOS   sends 1F06 0170 07F9 081B  stigmator table
+   113.27  bus     FIS   sends 1F06 0072 07FC 080B  stigmator table
+   113.33  bus     EOS   sends 1F06 0171 07FA 0813  stigmator table
+   113.36  bus     FIS   sends 1F06 0073 07F7 082D  stigmator table
+   113.41  bus     EOS   sends 1F06 0172 07FC 080B  stigmator table
+   113.45  bus     FIS   sends 1F06 0074 07FC 087F  stigmator table
+   113.47  bus     REFUSED (F9), message must be repeated
+   113.50  bus     EOS   sends 1F06 0172 07FC 080B  stigmator table
+   113.54  bus     FIS   sends 1F06 0074 07FC 087F  stigmator table
+   113.59  bus     EOS   sends 1F06 0173 07F7 082D  stigmator table
+   113.62  bus     FIS   sends 1F06 0075 0800 08D1  stigmator table
+   113.68  bus     EOS   sends 1F06 0174 07FC 087F  stigmator table
+   113.71  bus     FIS   sends 1F06 0076 0805 0923  stigmator table
+   113.73  bus     REFUSED (F9), message must be repeated
+   113.76  bus     EOS   sends 1F06 0174 07FC 087F  stigmator table
+   113.80  bus     FIS   sends 1F06 0076 0805 0923  stigmator table
+   113.85  bus     EOS   sends 1F06 0175 0800 08D1  stigmator table
+   113.89  bus     FIS   sends 1F03 0000 00B3 0039  focus coil alignment table
+   113.94  bus     EOS   sends 1F06 0176 0805 0923  stigmator table
+   113.97  bus     FIS   sends 1F03 0001 00A1 000F  focus coil alignment table
+   113.99  bus     REFUSED (F9), message must be repeated
+   114.02  bus     EOS   sends 1F06 0176 0805 0923  stigmator table
+   114.06  bus     FIS   sends 1F03 0001 00A1 000F  focus coil alignment table
+   114.13  bus     EOS   sends 1F03 0100 00B3 0039  focus coil alignment table
+   114.16  bus     FIS   sends 1F03 0002 00A1 000F  focus coil alignment table
+   114.21  bus     EOS   sends 1F03 0101 00A1 000F  focus coil alignment table
+   114.25  bus     FIS   sends 1F03 0010 00A1 000F  focus coil alignment table
+   114.30  bus     EOS   sends 1F03 0101 00A1 000F  focus coil alignment table
+   114.34  bus     FIS   sends 1F03 0011 00A1 000F  focus coil alignment table
+   114.39  bus     EOS   sends 1F03 0102 00A1 000F  focus coil alignment table
+   114.41  bus     REFUSED (F9), message must be repeated
+   114.42  bus     FIS   sends 1F03 0012 00A1 000F  focus coil alignment table
+   114.47  bus     EOS   sends 1F03 0102 00A1 000F  focus coil alignment table
+   114.51  bus     FIS   sends 1F03 0020 00A1 000F  focus coil alignment table
+   114.56  bus     EOS   sends 1F03 0110 00A1 000F  focus coil alignment table
+   114.60  bus     FIS   sends 1F03 0021 00A1 000F  focus coil alignment table
+   114.65  bus     EOS   sends 1F03 0111 00A1 000F  focus coil alignment table
+   114.67  bus     REFUSED (F9), message must be repeated
+   114.68  bus     FIS   sends 1F03 0022 00A1 000F  focus coil alignment table
+   114.73  bus     EOS   sends 1F03 0111 00A1 000F  focus coil alignment table
+   114.77  bus     FIS   sends 0150  filament setting
+   114.81  bus     HT    sends 77C0 0250  LaB6 heating
+   114.84  bus     EOS   sends 1F03 0112 00A1 000F  focus coil alignment table
+   114.88  bus     FIS   sends 0150  filament setting
+   114.92  bus     HT    sends 8150  filament setting reached
+   114.95  bus     EOS   sends 1F03 0120 00A1 000F  focus coil alignment table
+   114.99  bus     FIS   sends 0480  gun tilt X
+   115.03  bus     HT    sends 8150  filament setting reached
+   115.05  bus     EOS   sends 1F03 0121 00A1 000F  focus coil alignment table
+   115.11  bus     HT    sends 77C0 0250  LaB6 heating
+   115.14  bus     EOS   sends 1F03 0122 00A1 000F  focus coil alignment table
+   115.20  bus     HT    sends 8150  filament setting reached
+   115.23  bus     EOS   sends 8480  gun tilt X now
+   115.26  bus     FIS   sends 0680  gun tilt Y
+   115.30  bus     HT    sends 8150  filament setting reached
+   115.33  bus     EOS   sends 8680  gun tilt Y now
+   115.36  bus     FIS   sends 0580  gun shift X
+   115.40  bus     EOS   sends 8580  gun shift X now
+   115.44  bus     FIS   sends 0780  gun shift Y
+   115.48  bus     EOS   sends 8780  gun shift Y now
+   115.51  bus     FIS   sends 0900 0FD5  objective, coarse
+   115.56  bus     EOS   sends 8900 0FD5  objective coarse now
+   115.60  bus     FIS   sends 0901 0000  objective, fine
+   115.64  bus     EOS   sends 8901 0000  objective fine now
+   115.68  bus     FIS   sends 4A00  dynamic focus
+   115.72  bus     EOS   sends 4A02  dynamic focus is off
+   115.75  bus     FIS   sends 0C00  dynamic focus amount
+   115.80  bus     EOS   sends 8C00  dynamic focus amount now
+   115.83  bus     FIS   sends 1000 0800  fast focus coil
+   115.88  bus     EOS   sends 9000 0800  fast focus coil now
+   115.91  bus     FIS   sends 1400 0FFF 0800 0800 0FFF  scan rotation, all values
+   115.96  bus     EOS   sends 9400 0FFF 0800 0800 0FFF  scan rotation now
+   116.00  bus     FIS   sends 1400 0FFF 0800 0800 0FFF  scan rotation, all values
+   116.06  bus     EOS   sends 9400 0FFF 0800 0800 0FFF  scan rotation now
+   116.10  bus     FIS   sends 0D09  magnification code
+   116.14  bus     EOS   sends 8D12  magnification now
+   116.17  bus     FIS   sends 0E00 0000  image shift X
+   116.22  bus     EOS   sends 8D12  magnification now
+   116.27  bus     EOS   sends 8E00 0000  image shift X now
+   116.31  bus     FIS   sends 0F00 0000  image shift Y
+   116.35  bus     EOS   sends 8F00 0000  image shift Y now
+   116.39  bus     FIS   sends 5500  options for automatic chains
+   116.44  bus     FIS   sends 0000  set kV code
+   116.49  bus     EOS   sends 4704  beam blanked
+   116.54  bus     EOS   sends 6000  kV change: start
+   116.60  bus     EOS   sends 4704  beam blanked
+   116.65  bus     EOS   sends 9000 0800  fast focus coil now
+   116.71  bus     EOS   sends 4804  lens reset started
+   117.22  bus     EOS   sends 1F00 002D  working distance
+   117.28  bus     EOS   sends 6800 4F10  raw value behind the working distance
+   117.34  bus     EOS   sends 8A00 0800  stigmator X now
+   117.40  bus     EOS   sends 8B00 0800  stigmator Y now
+   117.50  bus     FIS   sends 0000  set kV code
+   117.54  bus     EOS   sends 4704  beam blanked
+   117.60  bus     EOS   sends 6000  kV change: start
+   117.65  bus     EOS   sends 4704  beam blanked
+   117.71  bus     EOS   sends 9000 0800  fast focus coil now
+   117.77  bus     EOS   sends 4804  lens reset started
+   118.09  bus     HT    sends 8000  kV code now
+   118.12  bus     FIS   sends 5500  options for automatic chains
+   118.16  bus     HT    sends 8150  filament setting reached
+   118.20  bus     FIS   sends 0A00 0800  stigmator X
+   118.25  bus     EOS   sends 8A00 0800  stigmator X now
+   118.28  bus     FIS   sends 0B00 0800  stigmator Y
+   118.35  bus     EOS   sends 1F00 002D  working distance
+   118.41  bus     EOS   sends 6800 4F10  raw value behind the working distance
+   118.46  bus     EOS   sends 8A00 0800  stigmator X now
+   118.54  bus     EOS   sends 8B00 0800  stigmator Y now
+   118.57  bus     FIS   sends 6A00  full gun alignment below 5 kV
+   118.61  bus     HT    sends 8263  bias coarse now
+   118.64  bus     EOS   sends 8B00 0800  stigmator Y now
+   118.68  bus     FIS   sends 6F21  report your version
+   118.72  bus     HT    sends 837D  bias fine now
+   118.79  bus     FIS   sends 6F22  report your version
+   118.83  bus     EOS   sends EF22 0103 0401 1026  version
+   118.87  bus     FIS   sends 6F23  report your version
+   118.99  bus     FIS   sends 6F23  report your version (again)
+   119.03  bus     AUTO  sends 6A80  setting for alignment below 5 kV
+   119.09  bus     FIS   sends 6F23  report your version
+   119.17  bus     FIS   sends 6F23  report your version (again)
+   119.22  bus     AUTO  sends EF21 0200 0502 0805  version
+   119.29  bus     FIS   sends 6F23  report your version
+   119.33  bus     AUTO  sends EF21 0200 0502 0805  version
+   119.40  bus     FIS   sends 6F23  report your version
+   119.44  bus     AUTO  sends EF21 0200 0502 0805  version
+   119.50  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   119.53  bus     FIS   sends 6F23  report your version
+   119.58  bus     EOS   sends 4802  lens reset finished
+   119.60  bus     AUTO  sends EF21 0200 0502 0805  version
+   119.64  bus     FIS   sends 6F23  report your version
+   119.68  bus     EOS   sends 4802  lens reset finished
+   119.71  bus     AUTO  sends EF21 0200 0502 0805  version
+   119.74  bus     FIS   sends 6F23  report your version
+   119.78  bus     AUTO  sends EF21 0200 0502 0805  version
+   119.82  bus     FIS   sends 6F23  report your version
+   119.86  bus     AUTO  sends EF21 0200 0502 0805  version
+   119.90  bus     FIS   sends 6F23  report your version
+   119.94  bus     AUTO  sends EF21 0200 0502 0805  version
+   120.00  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   120.03  bus     FIS   sends 6F23  report your version
+   120.08  bus     AUTO  sends EF21 0200 0502 0805  version
+   120.11  bus     FIS   sends 6F23  report your version
+   120.16  bus     AUTO  sends EF21 0200 0502 0805  version
+   120.22  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   120.25  bus     FIS   sends 6F23  report your version
+   120.30  bus     AUTO  sends EF21 0200 0502 0805  version
+   120.33  bus     FIS   sends 6F23  report your version
+   120.38  bus     AUTO  sends EF21 0200 0502 0805  version
+   120.41  bus     FIS   sends 6F23  report your version
+   120.46  bus     AUTO  sends EF21 0200 0502 0805  version
+   120.52  bus     EOS   sends 4702  beam on, not blanked
+   120.55  bus     AUTO  sends EF21 0200 0502 0805  version
+   120.58  bus     FIS   sends 6F24  report your version
+   120.62  bus     HT    sends EF24 0102 0101 0220  version
+   120.65  bus     AUTO  sends EF21 0200 0502 0805  version
+   120.69  bus     FIS   sends 6F25  report your version
+   120.72  bus     EVAC  sends EF25 0200 0199 0520  version
+   120.76  bus     AUTO  sends EF21 0200 0502 0805  version
+   120.80  bus     FIS   sends 6F30  report your version
+   120.84  bus     AUTO  sends EF21 0200 0502 0805  version
+   120.88  bus     FIS   sends 6F30  report your version
+   120.92  bus     AUTO  sends EF21 0200 0502 0805  version
+   120.96  bus     FIS   sends 6F30  report your version
+   121.04  bus     AUTO  sends EF21 0200 0502 0805  version
+   121.07  bus     FIS   sends 6F30  report your version
+   121.12  bus     AUTO  sends EF21 0200 0502 0805  version
+   121.15  bus     FIS   sends 6F30  report your version
+   121.20  bus     AUTO  sends EF21 0200 0502 0805  version
+   121.23  bus     FIS   sends 6F30  report your version
+   121.28  bus     AUTO  sends EF21 0200 0502 0805  version
+   121.34  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   121.37  bus     FIS   sends 6F30  report your version
+   121.42  bus     AUTO  sends EF21 0200 0502 0805  version
+   121.45  bus     FIS   sends 6F30  report your version
+   121.53  bus     AUTO  sends EF21 0200 0502 0805  version
+   121.56  bus     FIS   sends 6F30  report your version
+   121.64  bus     AUTO  sends EF21 0200 0502 0805  version
+   121.67  bus     FIS   sends 6F30  report your version
+   121.76  bus     FIS   sends 6F30  report your version (again)
+   121.81  bus     AUTO  sends EF21 0200 0502 0805  version
+   121.84  bus     FIS   sends 6F30  report your version
+   121.89  bus     AUTO  sends EF21 0200 0502 0805  version
+   121.95  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   121.98  bus     FIS   sends 6F30  report your version
+   122.06  bus     AUTO  sends EF21 0200 0502 0805  version
+   122.09  bus     FIS   sends 6F30  report your version
+   122.14  bus     FIS   sends 6F30  report your version (again)
+   122.19  bus     AUTO  sends EF21 0200 0502 0805  version
+   122.25  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   122.28  bus     FIS   sends 6F30  report your version
+   122.33  bus     AUTO  sends EF21 0200 0502 0805  version
+   122.36  bus     FIS   sends 6F31  report your version
+   122.39  bus     LV    sends EF31 0100 0701 0209  version
+   122.44  bus     AUTO  sends EF21 0200 0502 0805  version
+   122.47  bus     FIS   sends 6F32  report your version
+   122.56  bus     FIS   sends 6F32  report your version (again)
+   122.61  bus     AUTO  sends EF21 0200 0502 0805  version
+   122.67  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   122.70  bus     FIS   sends 6F32  report your version
+   122.75  bus     AUTO  sends EF21 0200 0502 0805  version
+   122.78  bus     FIS   sends 6F32  report your version
+   122.86  bus     AUTO  sends EF21 0200 0502 0805  version
+   122.89  bus     FIS   sends 6F32  report your version
+   122.94  bus     AUTO  sends EF21 0200 0502 0805  version
+   122.97  bus     FIS   sends 6F32  report your version
+   123.09  bus     FIS   sends 6F32  report your version (again)
+   123.14  bus     AUTO  sends EF21 0200 0502 0805  version
+   123.17  bus     FIS   sends 6F32  report your version
+   123.22  bus     AUTO  sends EF21 0200 0502 0805  version
+   123.28  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   123.31  bus     FIS   sends 6F32  report your version
+   123.36  bus     AUTO  sends EF21 0200 0502 0805  version
+   123.39  bus     FIS   sends 6F32  report your version
+   123.47  bus     AUTO  sends EF21 0200 0502 0805  version
+   123.50  bus     FIS   sends 6F32  report your version
+   123.59  bus     FIS   sends 6F32  report your version (again)
+   123.64  bus     AUTO  sends EF21 0200 0502 0805  version
+   123.70  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   123.73  bus     FIS   sends 6F32  report your version
+   123.78  bus     AUTO  sends EF21 0200 0502 0805  version
+   123.81  bus     FIS   sends 6F32  report your version
+   123.89  bus     AUTO  sends EF21 0200 0502 0805  version
+   123.92  bus     FIS   sends 6F32  report your version
+   124.00  bus     AUTO  sends EF21 0200 0502 0805  version
+   124.03  bus     FIS   sends 6F32  report your version
+   124.09  bus     FIS   sends 6F33  report your version
+   124.17  bus     AUTO  sends EF21 0200 0502 0805  version
+   124.20  bus     FIS   sends 6F33  report your version
+   124.25  bus     AUTO  sends EF21 0200 0502 0805  version
+   124.31  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   124.34  bus     FIS   sends 6F33  report your version
+   124.42  bus     AUTO  sends EF21 0200 0502 0805  version
+   124.45  bus     FIS   sends 6F33  report your version
+   124.50  bus     FIS   sends 6F33  report your version (again)
+   124.55  bus     AUTO  sends EF21 0200 0502 0805  version
+   124.61  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   124.64  bus     FIS   sends 6F33  report your version
+   124.69  bus     AUTO  sends EF21 0200 0502 0805  version
+   124.72  bus     FIS   sends 6F33  report your version
+   124.77  bus     AUTO  sends EF21 0200 0502 0805  version
+   124.80  bus     FIS   sends 6F33  report your version
+   124.92  bus     FIS   sends 6F33  report your version (again)
+   124.97  bus     AUTO  sends EF21 0200 0502 0805  version
+   125.03  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   125.06  bus     FIS   sends 6F33  report your version
+   125.11  bus     FIS   sends 6F33  report your version (again)
+   125.19  bus     AUTO  sends EF21 0200 0502 0805  version
+   125.23  bus     FIS   sends 6F33  report your version
+   125.27  bus     AUTO  sends EF21 0200 0502 0805  version
+   125.33  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   125.37  bus     FIS   sends 6F33  report your version
+   125.42  bus     FIS   sends 6F33  report your version (again)
+   125.47  bus     AUTO  sends EF21 0200 0502 0805  version
+   125.53  bus     AUTO  sends EF21 0200 0502 0805  version (again)
+   125.56  bus     FIS   sends 6F33  report your version
+   125.61  bus     AUTO  sends EF21 0200 0502 0805  version
+   125.64  bus     FIS   sends 6F33  report your version
+   125.72  PC software is ready
+   125.72  bus     AUTO  sends EF21 0200 0502 0805  version
+   157.55  bus     log-in wanted (FA)
+           (1 times more)
+   212.90  PC runs again. HT is on, FIS tells the PC: on. kV code in the HT board 00, register 11 00, filament setting in the HT board 50, register 12 50
+   212.90  PASS  HT stayed on, and the start of the PC changed the kV to that of the last normal exit (here 30 kV)

@@ -59,6 +59,7 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | `EC 00 00 00 00 00 00 02 80 00` | Line profile | 640 bytes in |
 | `DC mm pp pp 02 00`, `DD mm pp pp 02 00` | Read or write port pppp. mm: 0 = byte, 1 = word. **Dangerous** | 2 bytes |
 | `CB`, `D1` (new) | JSM-5900 family: stage values | in |
+| `ED 84` (new) | [Search curve](../../Boards/NP-image-memory/FIS-V3.14/4-firmware.md#search-curve) of an automatic function, low byte first. V1.32 has `D4` and `D5` instead, which do nothing on V3.14 | in |
 
 *[D: 1002177C to 10022970; E: `pc_commands.py`]* On V1.32 the result of a new command is "good" with no data.
 
@@ -66,10 +67,11 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 
 | Byte | Function |
 |---|---|
-| 01 | Photo text: magnification, number, title, date |
+| 01 | Photo text: kV, magnification, scale, number, title. **Longest texts: number 4, title 10, second text 9 characters.** Longer ones run into the next text. [All forms](../../Boards/NP-image-memory/FIS-V3.14/7-image-path.md#the-line-under-the-picture) |
 | 02 `00 00 01` | Start the print |
-| 03, 04 | Draw one character, clear the text |
-| 05 | Cursor lines on the picture. Second byte: 0 = kind, 1 to 4 = positions |
+| 03 | Draw one character: `03 00 character column row` |
+| 04 | Clear the text |
+| 05 | Cursor lines on the picture. Second byte: 0 = kind, 1 to 4 = positions. **Horizontal positions of 256 and more lose their high byte** in both FIS versions, so the right fifth of the picture cannot be reached |
 | 06 | 00 = keep the displayed picture *[I]*, 01 = normal. Bit 1 of port 218, inverted |
 | 07 | 00, then 01 = start the scan again. Bit 0 of port 218 |
 | 08 | Freeze: 01 = wait for the end of the picture, then freeze *[I]*, 00 = off |

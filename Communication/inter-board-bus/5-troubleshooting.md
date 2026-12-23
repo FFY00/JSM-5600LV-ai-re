@@ -12,7 +12,7 @@
 | Everything stops responding after working for a while | A board dropped out, or AUTO hangs | [What you see](#what-each-failure-looks-like) |
 | Everything stops for about 3 s, then works | One board restarted. Check its supply and reset | [What you see](#what-each-failure-looks-like) |
 | Only one board does not respond | Its own fault, not the bus. If it were missing, all would stop | The page of [that board](../../Boards) |
-| Low vacuum functions missing, the rest works | The LV board was not found at start-up | Check it, then reset FIS |
+| Low vacuum functions missing, the rest works | The LV board was not found at start-up | Switch HT off, check the board, then reset FIS. [Why HT off first](#fis-restarts-while-ht-is-on) |
 | ACU functions missing, the rest works | The ACU was not found, or no kV has been set yet: it starts its options only at the first kV change. Any change of the scan mode also ends its external scan, without a message | Set the kV once. Otherwise check the board |
 | The PC shows "HT off", but HT is on | HT sent a [wrong message](3-messages.md#wrong-messages-from-the-ht-board) | HT button twice: ON, then OFF |
 | The PC shows "HT on", but HT is off | [The HT board restarted](#an-ht-board-that-restarts-does-not-say-so) | **Set the kV again before HT ON** |
@@ -154,6 +154,10 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 *[E: scenarios of the same kind in [scenarios.txt](listings/scenarios.txt)]*
 
 **A driver chip that stays on** holds the line at one level, and nothing gets through. This was not simulated. To find it, unplug boards one after another with the power off, starting at the far ends, and look at the line each time. With a required board unplugged the bus will not run, but clean `FA` and `FB` bytes show that the line is free again. *[I]*
+
+## FIS restarts while HT is on
+
+**If FIS alone restarts while HT is on, the PC shows HT off, but HT stays on.** To get a true display, press HT ON, then HT OFF. *[E: whole system, `fis_restarts`, `fis_and_pc`]* The boards report a value only when it changes, and FIS starts with every value at 0. So **switch HT off before you reset or unplug FIS.**
 
 ## An HT board that restarts does not say so
 

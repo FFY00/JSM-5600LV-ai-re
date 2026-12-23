@@ -115,7 +115,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 85xx	gun shift X now	EOS, AUTO	EOS	nn			Reports of the column values
 86xx	gun tilt Y now	EOS, AUTO	EOS	nn			Reports of the column values
 87xx	gun shift Y now	EOS, AUTO	EOS	nn			Reports of the column values
-8800	condenser now	EOS	AUTO	vvvv			Reports of the column values
+8800	condenser now	EOS, AUTO	AUTO	vvvv			Reports of the column values
 8900	objective coarse now	EOS, AUTO	AUTO, EOS	vvvv			Reports of the column values
 8901	objective fine now	EOS	AUTO	vvvv			Reports of the column values
 8Axx	stigmator X now	EOS, AUTO	AUTO, EOS	vvvv			Reports of the column values
@@ -127,7 +127,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 90xx	fast focus coil now	EOS, AUTO	AUTO, EOS	vvvv			Reports of the column values
 91xx	focus coil alignment X now	EOS		nn			Reports of the column values
 92xx	focus coil alignment Y now	EOS		nn			Reports of the column values
-94xx	scan rotation now	EOS					Reports of the column values
+94xx	scan rotation now	EOS		9400: four words		FIS register 52 = bytes 9 and 10 of 9400, the last word	Reports of the column values
 95xx	contrast now	EOS, AUTO	AUTO, EOS	vvvv			Reports of the column values
 96xx	brightness now	EOS, AUTO	AUTO, EOS	vvvv			Reports of the column values
 97xx	shadow contrast now	EOS		vvvv			Reports of the column values
@@ -141,6 +141,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 4002	HT is off	HT	EOS, AUTO			AUTO V2.05 also switches the LVSE relay off	High voltage and filament
 4004	HT is on	HT	EOS, AUTO			AUTO V2.05 also switches the LVSE relay on	High voltage and filament
 4008	data for EOS	PC				also 4020 and 4081, with more bytes. EOS V1.23 and V1.34 and all other programs ignore them	High voltage and filament
+40FF	HT permitted? asks a host	EVAC	PC		40F4, 40F2	only with S2-3 ON, once a second at the start. Nobody answers	High voltage and filament
 40F2	host: HT not permitted	PC	EVAC			only with S2-3 ON	High voltage and filament
 40F4	host: HT permitted	PC	EVAC			only with S2-3 ON	High voltage and filament
 4101	start full gun alignment	HT	AUTO		4104, 4102	HT sends it after 6180, not the PC. Only the filament if 3E01 was sent before	High voltage and filament
@@ -175,12 +176,13 @@ code	meaning	from	acted on by	value	answer	remarks	group
 81xx	filament setting reached	HT	AUTO	nn		V1.21 also sends it when the setting arrives	High voltage and filament
 82xx	bias coarse now	HT		nn			High voltage and filament
 83xx	bias fine now	HT		nn			High voltage and filament
-4201	start pump-down (EVAC)	PC, FIS	EVAC		4204, 4202	FIS sends it when no PC answers a 4280	Vacuum
+4201	start pump-down (EVAC)	PC, FIS	EVAC		4204, 4202	FIS sends it 0.5 s after a 4280 when no PC sends command 02. With S2-3 ON, EVAC then asks again with 42FF	Vacuum
 4202	pump-down refused	EVAC					Vacuum
 4204	pump-down accepted	EVAC					Vacuum
-4280	may I pump down?	EVAC	FIS		4201 from the PC or FIS		Vacuum
+4280	may I pump down?	EVAC	FIS		4201 from the PC or FIS	only with S2-3 ON	Vacuum
 42F2	host: pump-down not permitted	PC	EVAC				Vacuum
 42F4	host: pump-down permitted	PC	EVAC				Vacuum
+42FF	pump-down permitted? asks a host	EVAC	PC		42F4, 42F2	only with S2-3 ON, at the start and after 4201. Nobody answers	Vacuum
 4301	start venting (VENT)	PC	EVAC		4304, 4302	dangerous	Vacuum
 4302	vent refused	EVAC					Vacuum
 4304	vent accepted	EVAC	LV			LV V1.07 acts, V1.04 does not	Vacuum
@@ -194,20 +196,24 @@ code	meaning	from	acted on by	value	answer	remarks	group
 4324	vent option is on	EVAC	LV			only EVAC V2.07 and LV V1.07	Vacuum
 43F2	host: vent not permitted	PC	EVAC				Vacuum
 43F4	host: vent permitted	PC	EVAC				Vacuum
+43FF	vent permitted? asks a host	EVAC	PC		43F4, 43F2	only with S2-3 ON	Vacuum
 4400	high vacuum mode	PC	EVAC		4402		Vacuum
 4401	low vacuum mode	PC	EVAC		4404		Vacuum
 4402	vacuum mode is high	EVAC	HT, LV, AUTO, OPTION				Vacuum
 4404	vacuum mode is low	EVAC	HT, LV, AUTO, OPTION				Vacuum
 44F2	host: low vacuum not permitted	PC	EVAC				Vacuum
 44F4	host: low vacuum permitted	PC	EVAC				Vacuum
+44FF	mode change permitted? asks a host	EVAC	PC		44F4, 44F2	only with S2-3 ON	Vacuum
 4501	airlock: pump	PC	EVAC		4504		Vacuum
 4502	airlock pumping refused	EVAC					Vacuum
 4504	airlock pumping accepted	EVAC					Vacuum
 45Fx	host: airlock pumping permission	PC	EVAC	2 no, 4 yes			Vacuum
+45FF	airlock pumping permitted? asks a host	EVAC	PC		45F4, 45F2	only with S2-3 ON	Vacuum
 4601	airlock: vent	PC	EVAC				Vacuum
 4602	airlock vent refused	EVAC					Vacuum
 4604	airlock vent accepted	EVAC					Vacuum
 46Fx	host: airlock vent permission	PC	EVAC	2 no, 4 yes			Vacuum
+46FF	airlock vent permitted? asks a host	EVAC	PC		46F4, 46F2	only with S2-3 ON	Vacuum
 6300	vacuum: starting or locked	EVAC	OPTION				Vacuum
 6301	vacuum: DP BACK	EVAC	OPTION				Vacuum
 6302	vacuum: PRE EVAC	EVAC	OPTION				Vacuum

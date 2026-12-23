@@ -34,7 +34,7 @@ Both were run with the other boards. For V3.14 these were AUTO V2.05, EOS V1.34,
 | AUTO hangs | Only the repeats are on the bus | The other boards still get turns, but AUTO refuses every message |
 | Optional board dies | Bus stops until it returns or FIS is reset | The same. It runs again about 2 s after the board returns |
 | Room for short messages | | About 42 |
-| 4280 from EVAC without a PC | FIS sends 4201 after 0.5 s | The same |
+| 4280 from EVAC without a PC, only with S2-3 ON | FIS sends 4201 after 0.5 s | The same |
 | PC silent for 2.5 s | FIS sends 77E1 | The same |
 | How the PC sends a message | SCSI command C0 | FA, with a board number. It can wait for the report of that board. See the [PC link](../pc-to-hardware/README.md) |
 

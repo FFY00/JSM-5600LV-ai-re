@@ -1,0 +1,1209 @@
+# long_day: Ten minutes of mixed work at random, to count refusals and interruptions.
+
+    52.40  PC: sem_SetAccvAbs(20000)
+    52.42  bus     FIS   sends 000A  set kV code
+    52.46  bus     EOS   sends 4704  beam blanked
+    52.52  bus     EOS   sends 6000  kV change: start
+    52.57  bus     EOS   sends 4704  beam blanked
+    52.63  bus     EOS   sends 9000 0800  fast focus coil now
+    52.69  bus     EOS   sends 4804  lens reset started
+    53.19  bus     EOS   sends 1F00 001F  working distance
+    53.25  bus     EOS   sends 6800 5DF2  raw value behind the working distance
+    53.31  bus     EOS   sends 8A00 0787  stigmator X now
+    53.36  bus     EOS   sends 8B00 06B3  stigmator Y now
+    53.53  bus     FIS   sends 000A  set kV code
+    53.57  bus     EOS   sends 4704  beam blanked
+    53.63  bus     EOS   sends 6000  kV change: start
+    53.68  bus     EOS   sends 4704  beam blanked
+    53.74  bus     EOS   sends 9000 0800  fast focus coil now
+    53.79  bus     EOS   sends 4804  lens reset started
+    54.04  bus     HT    sends 800A  kV code now
+    54.33  bus     EOS   sends 1F00 001F  working distance
+    54.38  bus     EOS   sends 6800 5DF2  raw value behind the working distance
+    54.44  bus     EOS   sends 8A00 0787  stigmator X now
+    54.50  bus     EOS   sends 8B00 06B3  stigmator Y now
+    54.55  bus     HT    sends 824B  bias coarse now
+    54.60  bus     HT    sends 835F  bias fine now
+    55.60  bus     EOS   sends 4802  lens reset finished
+    55.66  bus     EOS   sends 4802  lens reset finished (again)
+    56.56  bus     EOS   sends 4702  beam on, not blanked
+    59.03  PC: sem_SetFilaAbs(80)
+    59.05  bus     FIS   sends 0150  filament setting
+    59.09  bus     HT    sends 77C0 0250  LaB6 heating
+    59.14  bus     HT    sends 8150  filament setting reached
+    59.20  bus     HT    sends 8150  filament setting reached (again)
+    59.25  bus     HT    sends 77C0 0250  LaB6 heating
+    60.40  PC: sem_SetHT(1)
+    60.42  bus     FIS   sends 4001  HT ON, up to 30 kV
+    60.44  BOARD   HT on
+    60.46  bus     HT    sends 4004  HT is on
+    60.71  bus     HT    sends 6101  filament current present
+    60.77  bus     HT    sends 6204  load current
+    61.08  bus     HT    sends 6217  load current
+    61.26  bus     HT    sends 8150  filament setting reached
+    61.41  bus     HT    sends 6225  load current
+    61.73  bus     HT    sends 6228  load current
+    66.70  PASS  HT is on
+    66.70  PC: sem_SetOLCrsAbs(2885)
+    66.73  bus     FIS   sends 0900 0FFF  objective, coarse
+    66.77  bus     EOS   sends 8900 0FFF  objective coarse now
+    66.85  PC: sem_SetContFineRel(8)
+    66.87  bus     FIS   sends 3508  change by a step, 15
+    66.92  bus     EOS   sends 9500 0808  contrast now
+    67.50  bus     EOS   sends 1F00 001F  working distance
+    67.56  bus     EOS   sends 6800 5F5D  raw value behind the working distance
+    67.62  bus     EOS   sends 8A00 0787  stigmator X now
+    67.68  bus     EOS   sends 8B00 06B3  stigmator Y now
+    68.18  PC: sem_SetOLCrsAbs(2597)
+    68.19  bus     FIS   sends 0900 0FFF  objective, coarse
+    68.24  bus     EOS   sends 8900 0FFF  objective coarse now
+    68.37  PC: sem_SetFreeze(0)
+    68.40  bus     FIS   sends 5600  picture freeze
+    68.46  bus     FIS   sends 7031  photo unit: start of a new picture
+    68.70  bus     FIS   sends 5103  backscatter segments and gain
+    68.75  bus     EOS   sends 5183  backscatter gain set
+    68.78  bus     FIS   sends 4B01  scan mode
+    68.82  bus     EOS   sends 4B81  scan mode set
+    68.97  PC: sem_SetFilaAbs(87)
+    68.98  bus     EOS   sends 1F00 001F  working distance
+    69.01  bus     FIS   sends 0157  filament setting
+    69.05  bus     HT    sends 77C0 0257  LaB6 heating
+    69.08  bus     EOS   sends 6800 5F5D  raw value behind the working distance
+    69.13  bus     HT    sends 8157  filament setting reached
+    69.16  bus     EOS   sends 8A00 0787  stigmator X now
+    69.21  bus     HT    sends 8157  filament setting reached
+    69.24  bus     EOS   sends 8B00 06B3  stigmator Y now
+    69.27  PC: sem_SetMagAbs(1000)
+    69.27  bus     FIS   sends 0D38  magnification code
+    69.32  bus     EOS   sends 8D38  magnification now
+    69.70  PC: sem_SetOLCrsAbs(2784)
+    69.76  bus     log-in wanted (FA)
+           (1 times more)
+    69.84  bus     HT    sends 622B  load current
+    69.88  bus     FIS   sends 0900 0FFF  objective, coarse
+    69.92  bus     EOS   sends 8900 0FFF  objective coarse now
+    69.99  PC: sem_SetFilaAbs(87)
+    70.02  bus     FIS   sends 0157  filament setting
+    70.06  bus     HT    sends 77C0 0257  LaB6 heating
+    70.11  bus     HT    sends 8157  filament setting reached
+    70.17  bus     HT    sends 8157  filament setting reached (again)
+    70.66  bus     EOS   sends 1F00 001F  working distance
+    70.72  bus     EOS   sends 6800 5F5D  raw value behind the working distance
+    70.78  bus     EOS   sends 8A00 0787  stigmator X now
+    70.83  bus     EOS   sends 8B00 06B3  stigmator Y now
+    76.34  PC: sem_StartACB()
+    76.36  bus     FIS   sends 5601  picture freeze
+    76.41  bus     FIS   sends 5201  automatic contrast and brightness
+    76.46  bus     AUTO  sends 5D01  give me the outputs
+    76.51  bus     EOS   sends 5D04  AUTO has the outputs
+    76.54  bus     AUTO  sends 5204  automatic contrast started
+    76.72  PC: sem_SetScanSpeed(2)
+    77.97  PC: sem_SetMagAbs(100)
+    77.99  bus     FIS   sends 0D18  magnification code
+    79.07  bus     FIS   sends 0D18  magnification code (again)
+           (3 times more)
+    82.93  bus     AUTO  sends 9500 0840  contrast now
+    82.99  bus     AUTO  sends 9600 076E  brightness now
+    83.04  bus     AUTO  sends 9500 0840  contrast now
+    83.10  bus     AUTO  sends 9600 076E  brightness now
+    83.15  bus     AUTO  sends 5D00  give the outputs back
+    83.20  bus     EOS   sends 5D02  EOS has the outputs
+    83.23  bus     AUTO  sends 4B01  scan mode
+    83.28  bus     EOS   sends 4B81  scan mode set
+    83.30  bus     AUTO  sends 5202  automatic contrast finished
+    83.49  bus     FIS   sends 0D18  magnification code
+    83.53  bus     EOS   sends 8D18  magnification now
+    83.60  bus     FIS   sends 5600  picture freeze
+    83.65  bus     FIS   sends 7031  photo unit: start of a new picture
+    83.90  bus     FIS   sends 5103  backscatter segments and gain
+    83.94  bus     EOS   sends 5183  backscatter gain set
+    83.97  bus     FIS   sends 4B01  scan mode
+    84.02  bus     EOS   sends 4B81  scan mode set
+    84.05  bus     FIS   sends 5600  picture freeze
+    84.40  PC: sem_SetOLCrsAbs(2163)
+    84.43  bus     FIS   sends 0900 0ED9  objective, coarse
+    84.47  bus     EOS   sends 8900 0ED9  objective coarse now
+    85.21  bus     EOS   sends 1F00 0025  working distance
+    85.27  bus     EOS   sends 6800 5572  raw value behind the working distance
+    85.32  bus     EOS   sends 8A00 0775  stigmator X now
+    85.38  bus     EOS   sends 8B00 06B3  stigmator Y now
+    99.43  PC: sem_SetBrtFineRel(-8)
+    99.47  bus     FIS   sends 36F8  change by a step, 16
+    99.51  bus     EOS   sends 9600 0766  brightness now
+   100.77  PC: sem_SetOLCrsAbs(1914)
+   100.80  bus     FIS   sends 0900 0DE0  objective, coarse
+   100.85  bus     EOS   sends 8900 0DE0  objective coarse now
+   101.60  bus     EOS   sends 1F00 0031  working distance
+   101.66  bus     EOS   sends 6800 4D0B  raw value behind the working distance
+   101.72  bus     EOS   sends 8A00 0752  stigmator X now
+   101.77  bus     EOS   sends 8B00 06B3  stigmator Y now
+   115.79  PC: sem_SetScanSpeed(1)
+   115.81  bus     FIS   sends 5600  picture freeze
+   115.86  bus     FIS   sends 7031  photo unit: start of a new picture
+   116.11  bus     FIS   sends 5103  backscatter segments and gain
+   116.15  bus     EOS   sends 5183  backscatter gain set
+   116.19  bus     FIS   sends 4B01  scan mode
+   116.23  bus     EOS   sends 4B81  scan mode set
+   117.50  PC: sem_StartACB()
+   117.51  bus     FIS   sends 5601  picture freeze
+   117.56  bus     FIS   sends 5201  automatic contrast and brightness
+   117.64  bus     AUTO  sends 5D01  give me the outputs
+   117.69  bus     EOS   sends 5D04  AUTO has the outputs
+   117.72  bus     AUTO  sends 5204  automatic contrast started
+   117.88  PC: sem_StartACB()
+   118.25  PC: sem_SetScanSpeed(1)
+   118.62  PC: sem_SetOLCrsAbs(2375)
+   118.65  bus     FIS   sends 0900 0FAD  objective, coarse
+   119.74  bus     FIS   sends 0900 0FAD  objective, coarse (again)
+           (3 times more)
+   123.78  bus     AUTO  sends 9500 0800  contrast now
+   123.83  bus     AUTO  sends 9600 077E  brightness now
+   123.89  bus     AUTO  sends 9500 0800  contrast now
+   123.94  bus     AUTO  sends 9600 077E  brightness now
+   124.00  bus     AUTO  sends 5D00  give the outputs back
+   124.04  bus     EOS   sends 5D02  EOS has the outputs
+   124.07  bus     AUTO  sends 4B01  scan mode
+   124.12  bus     EOS   sends 4B81  scan mode set
+   124.15  bus     AUTO  sends 5202  automatic contrast finished
+   124.18  bus     FIS   sends 0900 0FAD  objective, coarse
+   124.22  bus     EOS   sends 8900 0FAD  objective coarse now
+   124.29  bus     FIS   sends 5600  picture freeze
+   124.34  bus     FIS   sends 7031  photo unit: start of a new picture
+   124.60  bus     FIS   sends 5103  backscatter segments and gain
+   124.64  bus     EOS   sends 5183  backscatter gain set
+   124.68  bus     FIS   sends 4B01  scan mode
+   124.72  bus     EOS   sends 4B81  scan mode set
+   124.75  bus     FIS   sends 5600  picture freeze
+   124.96  bus     EOS   sends 1F00 001F  working distance
+   125.02  bus     EOS   sends 6800 5C98  raw value behind the working distance
+   125.08  bus     EOS   sends 8A00 0787  stigmator X now
+   125.14  bus     EOS   sends 8B00 06B3  stigmator Y now
+   130.97  PC: sem_SetBrtFineRel(8)
+   130.99  bus     FIS   sends 3608  change by a step, 16
+   131.03  bus     EOS   sends 9600 0786  brightness now
+   137.26  PC: sem_StartACB()
+   137.27  bus     FIS   sends 5601  picture freeze
+   137.33  bus     FIS   sends 5201  automatic contrast and brightness
+   137.38  bus     AUTO  sends 5D01  give me the outputs
+   137.43  bus     EOS   sends 5D04  AUTO has the outputs
+   137.46  bus     AUTO  sends 5204  automatic contrast started
+   137.65  PC: sem_SetBrtFineRel(-8)
+   137.68  bus     FIS   sends 36F8  change by a step, 16
+   138.75  bus     FIS   sends 36F8  change by a step, 16 (again)
+           (4 times more)
+   143.84  bus     AUTO  sends 9500 0840  contrast now
+   143.89  bus     AUTO  sends 9600 076E  brightness now
+   143.95  bus     AUTO  sends 9500 0840  contrast now
+   144.00  bus     AUTO  sends 9600 076E  brightness now
+   144.06  bus     AUTO  sends 5D00  give the outputs back
+   144.11  bus     EOS   sends 5D02  EOS has the outputs
+   144.13  bus     AUTO  sends 4B01  scan mode
+   144.18  bus     EOS   sends 4B81  scan mode set
+   144.21  bus     AUTO  sends 5202  automatic contrast finished
+   144.27  bus     FIS   sends 5600  picture freeze
+   144.32  bus     FIS   sends 7031  photo unit: start of a new picture
+   144.57  bus     FIS   sends 5103  backscatter segments and gain
+   144.61  bus     EOS   sends 5183  backscatter gain set
+   144.64  bus     FIS   sends 4B01  scan mode
+   144.69  bus     EOS   sends 4B81  scan mode set
+   144.72  bus     FIS   sends 5600  picture freeze
+   159.34  PC: sem_SetContFineRel(8)
+   159.36  bus     FIS   sends 3508  change by a step, 15
+   159.41  bus     EOS   sends 9500 0848  contrast now
+   159.55  PC: sem_SetContFineRel(-8)
+   159.57  bus     FIS   sends 35F8  change by a step, 15
+   159.62  bus     EOS   sends 9500 0840  contrast now
+   159.75  PC: sem_SetScanSpeed(0)
+   159.78  bus     FIS   sends 5600  picture freeze
+   159.83  bus     FIS   sends 7031  photo unit: start of a new picture
+   160.08  bus     FIS   sends 5103  backscatter segments and gain
+   160.12  bus     EOS   sends 5183  backscatter gain set
+   160.16  bus     FIS   sends 4B00  scan mode
+   160.20  bus     EOS   sends 4B80  scan mode set
+   161.46  PC: sem_SetScanSpeed(3)
+   161.48  bus     FIS   sends 5600  picture freeze
+   161.53  bus     FIS   sends 7031  photo unit: start of a new picture
+   162.21  bus     FIS   sends 5103  backscatter segments and gain
+   162.25  bus     EOS   sends 5183  backscatter gain set
+   162.29  bus     FIS   sends 4B03  scan mode
+   162.33  bus     EOS   sends 4B83  scan mode set
+   162.43  bus     FIS   sends 5601  picture freeze
+   162.49  bus     FIS   sends 4701  blank the beam
+   162.53  bus     EOS   sends 4704  beam blanked
+   162.85  PC: sem_SetMagAbs(1000)
+   162.87  bus     FIS   sends 0D38  magnification code
+   162.92  bus     EOS   sends 8D38  magnification now
+   163.30  PC: sem_SetFreeze(1)
+   163.33  bus     FIS   sends 5601  picture freeze
+   164.55  PC: sem_SetFreeze(0)
+   164.59  bus     FIS   sends 5600  picture freeze
+   164.64  bus     FIS   sends 7031  photo unit: start of a new picture
+   164.70  bus     FIS   sends 4700  blank the beam
+   164.74  bus     EOS   sends 4702  beam on, not blanked
+   165.47  bus     FIS   sends 5103  backscatter segments and gain
+   165.52  bus     EOS   sends 5183  backscatter gain set
+   165.55  bus     FIS   sends 4B03  scan mode
+   165.59  bus     EOS   sends 4B83  scan mode set
+   180.57  PC: sem_SetFilaAbs(88)
+   180.60  bus     FIS   sends 0158  filament setting
+   180.64  bus     HT    sends 77C0 0258  LaB6 heating
+   180.70  bus     HT    sends 8158  filament setting reached
+   180.75  bus     HT    sends 8158  filament setting reached (again)
+   181.95  PC: sem_SetBrtFineRel(8)
+   181.97  bus     FIS   sends 3608  change by a step, 16
+   182.02  bus     EOS   sends 9600 0776  brightness now
+   196.97  PC: sem_StartACB()
+   196.99  bus     FIS   sends 5601  picture freeze
+   197.04  bus     FIS   sends 5201  automatic contrast and brightness
+   197.12  bus     AUTO  sends 5D01  give me the outputs
+   197.17  bus     EOS   sends 5D04  AUTO has the outputs
+   197.20  bus     AUTO  sends 5204  automatic contrast started
+   197.35  PC: sem_SetScanSpeed(1)
+   197.48  PC: sem_SetContFineRel(8)
+   197.50  bus     FIS   sends 3508  change by a step, 15
+   198.60  bus     FIS   sends 3508  change by a step, 15 (again)
+           (1 times more)
+   200.37  bus     AUTO  sends 9500 0840  contrast now
+   200.42  bus     AUTO  sends 9600 0765  brightness now
+   200.48  bus     AUTO  sends 5D00  give the outputs back
+   200.53  bus     EOS   sends 5D02  EOS has the outputs
+   200.56  bus     AUTO  sends 4B03  scan mode
+   200.60  bus     EOS   sends 4B83  scan mode set
+   200.63  bus     AUTO  sends 5202  automatic contrast finished
+   200.69  bus     FIS   sends 5600  picture freeze
+   200.75  bus     FIS   sends 7031  photo unit: start of a new picture
+   201.40  bus     FIS   sends 5103  backscatter segments and gain
+   201.44  bus     EOS   sends 5183  backscatter gain set
+   201.48  bus     FIS   sends 4B03  scan mode
+   201.52  bus     EOS   sends 4B83  scan mode set
+   201.55  bus     FIS   sends 5600  picture freeze
+   202.53  PC: sem_SetScanSpeed(2)
+   202.57  bus     FIS   sends 5600  picture freeze (again)
+   202.62  bus     FIS   sends 7031  photo unit: start of a new picture
+   202.84  bus     FIS   sends 5103  backscatter segments and gain
+   202.88  bus     EOS   sends 5183  backscatter gain set
+   202.91  bus     FIS   sends 4B02  scan mode
+   202.95  bus     EOS   sends 4B82  scan mode set
+   203.10  PC: sem_SetFreeze(0)
+   203.12  bus     FIS   sends 5600  picture freeze
+   203.17  bus     FIS   sends 7031  photo unit: start of a new picture
+   203.42  bus     FIS   sends 5103  backscatter segments and gain
+   203.46  bus     EOS   sends 5183  backscatter gain set
+   203.49  bus     FIS   sends 4B02  scan mode
+   203.54  bus     EOS   sends 4B82  scan mode set
+   203.93  PC: sem_SetScanSpeed(1)
+   203.96  bus     FIS   sends 5600  picture freeze
+   204.01  bus     FIS   sends 7031  photo unit: start of a new picture
+   204.26  bus     FIS   sends 5103  backscatter segments and gain
+   204.30  bus     EOS   sends 5183  backscatter gain set
+   204.33  bus     FIS   sends 4B01  scan mode
+   204.38  bus     EOS   sends 4B81  scan mode set
+   205.24  bus     log-in wanted (FA)
+           (1 times more)
+   205.64  PC: sem_SetContFineRel(8)
+   205.65  bus     FIS   sends 3508  change by a step, 15
+   205.69  bus     EOS   sends 9500 0848  contrast now
+   206.09  PC: sem_SetBrtFineRel(8)
+   206.11  bus     FIS   sends 3608  change by a step, 16
+   206.15  bus     EOS   sends 9600 076D  brightness now
+   206.29  PC: sem_SetScanSpeed(1)
+   206.31  bus     FIS   sends 5600  picture freeze
+   206.36  bus     FIS   sends 7031  photo unit: start of a new picture
+   206.60  bus     FIS   sends 5103  backscatter segments and gain
+   206.64  bus     EOS   sends 5183  backscatter gain set
+   206.67  bus     FIS   sends 4B01  scan mode
+   206.72  bus     EOS   sends 4B81  scan mode set
+   206.80  PC: sem_SetMagAbs(1000)
+   206.81  bus     FIS   sends 0D38  magnification code
+   206.85  bus     EOS   sends 8D38  magnification now
+   208.11  PC: sem_SetBrtFineRel(-8)
+   208.12  bus     FIS   sends 36F8  change by a step, 16
+   208.17  bus     EOS   sends 9600 0765  brightness now
+   223.10  PC: sem_SetContFineRel(-8)
+   223.12  bus     FIS   sends 35F8  change by a step, 15
+   223.17  bus     EOS   sends 9500 0840  contrast now
+   223.24  PC: sem_SetOLCrsAbs(1947)
+   223.27  bus     FIS   sends 0900 0E01  objective, coarse
+   223.31  bus     EOS   sends 8900 0E01  objective coarse now
+   223.38  PC: sem_SetScanSpeed(3)
+   223.41  bus     FIS   sends 5600  picture freeze
+   223.46  bus     FIS   sends 7031  photo unit: start of a new picture
+   224.05  bus     EOS   sends 1F00 002F  working distance
+   224.11  bus     EOS   sends 6800 4E28  raw value behind the working distance
+   224.15  bus     FIS   sends 5103  backscatter segments and gain
+   224.19  bus     EOS   sends 8A00 0758  stigmator X now
+   224.24  bus     EOS   sends 8B00 06B3  stigmator Y now
+   224.30  bus     EOS   sends 5183  backscatter gain set
+   224.33  bus     FIS   sends 4B03  scan mode
+   224.38  bus     EOS   sends 4B83  scan mode set
+   224.44  bus     FIS   sends 5601  picture freeze
+   224.49  bus     FIS   sends 4701  blank the beam
+   224.53  bus     EOS   sends 4704  beam blanked
+   224.66  PC: sem_SetContFineRel(8)
+   224.69  bus     FIS   sends 3508  change by a step, 15
+   224.73  bus     EOS   sends 9500 0848  contrast now
+   225.13  PC: sem_SetOLCrsAbs(2073)
+   225.14  bus     FIS   sends 0900 0E7F  objective, coarse
+   225.19  bus     EOS   sends 8900 0E7F  objective coarse now
+   225.32  PC: sem_SetContFineRel(-8)
+   225.35  bus     FIS   sends 35F8  change by a step, 15
+   225.39  bus     EOS   sends 9500 0840  contrast now
+   225.93  bus     EOS   sends 1F00 0029  working distance
+   225.99  bus     EOS   sends 6800 5268  raw value behind the working distance
+   226.05  bus     EOS   sends 8A00 076A  stigmator X now
+   226.10  bus     EOS   sends 8B00 06B3  stigmator Y now
+   226.65  PC: sem_SetOLCrsAbs(2462)
+   226.69  bus     FIS   sends 0900 0FFF  objective, coarse
+   226.73  bus     EOS   sends 8900 0FFF  objective coarse now
+   227.47  bus     EOS   sends 1F00 001F  working distance
+   227.53  bus     EOS   sends 6800 5F5D  raw value behind the working distance
+   227.58  bus     EOS   sends 8A00 0787  stigmator X now
+   227.64  bus     EOS   sends 8B00 06B3  stigmator Y now
+   227.99  PC: sem_SetFreeze(0)
+   228.02  bus     FIS   sends 5600  picture freeze
+   228.07  bus     FIS   sends 7031  photo unit: start of a new picture
+   228.12  bus     FIS   sends 4700  blank the beam
+   228.17  bus     EOS   sends 4702  beam on, not blanked
+   228.93  bus     FIS   sends 5103  backscatter segments and gain
+   228.97  bus     EOS   sends 5183  backscatter gain set
+   229.01  bus     FIS   sends 4B03  scan mode
+   229.05  bus     EOS   sends 4B83  scan mode set
+   229.19  PC: sem_SetBrtFineRel(8)
+   229.21  bus     FIS   sends 3608  change by a step, 16
+   229.25  bus     EOS   sends 9600 076D  brightness now
+   244.21  PC: sem_SetMagAbs(1000)
+   244.22  bus     FIS   sends 0D38  magnification code
+   244.27  bus     EOS   sends 8D38  magnification now
+   244.33  PC: sem_StartACB()
+   244.36  bus     FIS   sends 5601  picture freeze
+   244.42  bus     FIS   sends 5201  automatic contrast and brightness
+   244.46  bus     AUTO  sends 5D01  give me the outputs
+   244.51  bus     EOS   sends 5D04  AUTO has the outputs
+   244.54  bus     AUTO  sends 5204  automatic contrast started
+   247.52  bus     AUTO  sends 9500 0840  contrast now
+   247.58  bus     AUTO  sends 9600 076C  brightness now
+   247.63  bus     AUTO  sends 5D00  give the outputs back
+   247.68  bus     EOS   sends 5D02  EOS has the outputs
+   247.71  bus     AUTO  sends 4B03  scan mode
+   247.76  bus     EOS   sends 4B83  scan mode set
+   247.79  bus     AUTO  sends 5202  automatic contrast finished
+   247.85  bus     FIS   sends 5600  picture freeze
+   247.90  bus     FIS   sends 7031  photo unit: start of a new picture
+   248.55  bus     FIS   sends 5103  backscatter segments and gain
+   248.60  bus     EOS   sends 5183  backscatter gain set
+   248.63  bus     FIS   sends 4B03  scan mode
+   248.68  bus     EOS   sends 4B83  scan mode set
+   248.71  bus     FIS   sends 5600  picture freeze
+   260.18  PC: sem_StartACB()
+   260.21  bus     FIS   sends 5601  picture freeze
+   260.26  bus     FIS   sends 5201  automatic contrast and brightness
+   260.31  bus     AUTO  sends 5D01  give me the outputs
+   260.35  bus     EOS   sends 5D04  AUTO has the outputs
+   260.38  bus     AUTO  sends 5204  automatic contrast started
+   261.44  PC: sem_StartACB()
+           (1 times more)
+   261.62  PC: sem_SetOLCrsAbs(2447)
+   261.66  bus     FIS   sends 0900 0FF5  objective, coarse
+   262.74  bus     FIS   sends 0900 0FF5  objective, coarse (again)
+   263.34  bus     AUTO  sends 9500 0840  contrast now
+   263.40  bus     AUTO  sends 9600 076B  brightness now
+   263.45  bus     AUTO  sends 5D00  give the outputs back
+   263.50  bus     EOS   sends 5D02  EOS has the outputs
+   263.53  bus     AUTO  sends 4B03  scan mode
+   263.57  bus     EOS   sends 4B83  scan mode set
+   263.60  bus     AUTO  sends 5202  automatic contrast finished
+   263.83  bus     FIS   sends 0900 0FF5  objective, coarse
+   263.88  bus     EOS   sends 8900 0FF5  objective coarse now
+   263.94  bus     FIS   sends 5600  picture freeze
+   264.00  bus     FIS   sends 7031  photo unit: start of a new picture
+   264.62  bus     EOS   sends 1F00 001F  working distance
+   264.68  bus     EOS   sends 6800 5F06  raw value behind the working distance
+   264.71  bus     FIS   sends 5103  backscatter segments and gain
+   264.75  bus     EOS   sends 8A00 0787  stigmator X now
+   264.81  bus     EOS   sends 8B00 06B3  stigmator Y now
+   264.87  bus     EOS   sends 5183  backscatter gain set
+   264.90  bus     FIS   sends 4B03  scan mode
+   264.94  bus     EOS   sends 4B83  scan mode set
+   264.97  bus     FIS   sends 5600  picture freeze
+   265.02  PC: sem_SetScanSpeed(2)
+   265.06  bus     FIS   sends 5600  picture freeze (again)
+   265.11  bus     FIS   sends 7031  photo unit: start of a new picture
+   265.35  bus     FIS   sends 5103  backscatter segments and gain
+   265.40  bus     EOS   sends 5183  backscatter gain set
+   265.43  bus     FIS   sends 4B02  scan mode
+   265.47  bus     EOS   sends 4B82  scan mode set
+   271.71  PC: sem_SetFreeze(0)
+   271.73  bus     FIS   sends 5600  picture freeze
+   271.78  bus     FIS   sends 7031  photo unit: start of a new picture
+   272.03  bus     FIS   sends 5103  backscatter segments and gain
+   272.07  bus     EOS   sends 5183  backscatter gain set
+   272.11  bus     FIS   sends 4B02  scan mode
+   272.15  bus     EOS   sends 4B82  scan mode set
+   272.54  PC: sem_SetFilaAbs(66)
+   272.55  bus     FIS   sends 0142  filament setting
+   272.59  bus     HT    sends 77C0 0242  LaB6 heating
+   272.65  bus     HT    sends 8142  filament setting reached
+   272.79  bus     HT    sends 8142  filament setting reached (again)
+   273.08  bus     HT    sends 6221  load current
+   287.59  PC: sem_SetScanSpeed(2)
+   287.60  bus     FIS   sends 5600  picture freeze
+   287.66  bus     FIS   sends 7031  photo unit: start of a new picture
+   287.90  bus     FIS   sends 5103  backscatter segments and gain
+   287.94  bus     EOS   sends 5183  backscatter gain set
+   287.98  bus     FIS   sends 4B02  scan mode
+   288.02  bus     EOS   sends 4B82  scan mode set
+   288.10  PC: sem_SetScanSpeed(2)
+   288.12  bus     FIS   sends 5600  picture freeze
+   288.17  bus     FIS   sends 7031  photo unit: start of a new picture
+   288.44  bus     FIS   sends 5103  backscatter segments and gain
+   288.48  bus     EOS   sends 5183  backscatter gain set
+   288.51  bus     FIS   sends 4B02  scan mode
+   288.56  bus     EOS   sends 4B82  scan mode set
+   303.51  PC: sem_SetFilaAbs(80)
+   303.54  bus     FIS   sends 0150  filament setting
+   303.58  bus     HT    sends 77C0 0250  LaB6 heating
+   303.64  bus     HT    sends 8150  filament setting reached
+   303.73  bus     HT    sends 8150  filament setting reached (again)
+   303.82  bus     HT    sends 6224  load current
+   304.14  bus     HT    sends 6228  load current
+   304.89  PC: sem_SetContFineRel(-8)
+   304.91  bus     FIS   sends 35F8  change by a step, 15
+   304.95  bus     EOS   sends 9500 0838  contrast now
+   305.03  PC: sem_StartACB()
+   305.06  bus     FIS   sends 5601  picture freeze
+   305.11  bus     FIS   sends 5201  automatic contrast and brightness
+   305.23  bus     AUTO  sends 5D01  give me the outputs
+   305.28  bus     EOS   sends 5D04  AUTO has the outputs
+   305.30  bus     AUTO  sends 5204  automatic contrast started
+   308.30  bus     AUTO  sends 9500 0848  contrast now
+   308.36  bus     AUTO  sends 9600 076A  brightness now
+   308.41  bus     AUTO  sends 5D00  give the outputs back
+   308.46  bus     EOS   sends 5D02  EOS has the outputs
+   308.49  bus     AUTO  sends 4B02  scan mode
+   308.54  bus     EOS   sends 4B82  scan mode set
+   308.57  bus     AUTO  sends 5202  automatic contrast finished
+   308.62  bus     FIS   sends 5600  picture freeze
+   308.68  bus     FIS   sends 7031  photo unit: start of a new picture
+   308.93  bus     FIS   sends 5103  backscatter segments and gain
+   308.98  bus     EOS   sends 5183  backscatter gain set
+   309.01  bus     FIS   sends 4B02  scan mode
+   309.05  bus     EOS   sends 4B82  scan mode set
+   309.09  bus     FIS   sends 5600  picture freeze
+   311.78  PC: sem_StartACB()
+   311.81  bus     FIS   sends 5601  picture freeze
+   311.86  bus     FIS   sends 5201  automatic contrast and brightness
+   311.92  PC: sem_SetFreeze(1)
+   311.95  bus     FIS   sends 5601  picture freeze
+   312.00  bus     AUTO  sends 5D01  give me the outputs
+   312.02  bus     FIS   sends 4701  blank the beam
+   312.07  bus     EOS   sends 5D04  AUTO has the outputs
+   312.09  bus     AUTO  sends 5204  automatic contrast started
+   313.06  bus     FIS   sends 4701  blank the beam
+   314.15  bus     FIS   sends 4701  blank the beam (again)
+   315.06  bus     AUTO  sends 9500 0848  contrast now
+   315.12  bus     AUTO  sends 9600 0769  brightness now
+   315.18  bus     AUTO  sends 5D00  give the outputs back
+   315.23  bus     EOS   sends 5D02  EOS has the outputs
+   315.25  bus     AUTO  sends 4B02  scan mode
+   315.28  bus     FIS   sends 4701  blank the beam
+   315.32  bus     EOS   sends 4B82  scan mode set
+   315.35  bus     AUTO  sends 5202  automatic contrast finished
+   315.40  bus     EOS   sends 4704  beam blanked
+   315.47  bus     FIS   sends 5600  picture freeze
+   315.52  bus     FIS   sends 7031  photo unit: start of a new picture
+   315.57  bus     FIS   sends 4700  blank the beam
+   315.62  bus     EOS   sends 4702  beam on, not blanked
+   315.92  bus     FIS   sends 5103  backscatter segments and gain
+   315.96  bus     EOS   sends 5183  backscatter gain set
+   316.00  bus     FIS   sends 4B02  scan mode
+   316.04  bus     EOS   sends 4B82  scan mode set
+   316.07  bus     FIS   sends 5600  picture freeze
+   316.18  PC: sem_SetContFineRel(8)
+   316.19  bus     FIS   sends 3508  change by a step, 15
+   316.24  bus     EOS   sends 9500 0850  contrast now
+   316.62  PC: sem_SetMagAbs(5000)
+   316.63  bus     FIS   sends 0D4E  magnification code
+   316.67  bus     EOS   sends 8D4E  magnification now
+   316.74  PC: sem_StartACB()
+   316.77  bus     FIS   sends 5601  picture freeze
+   316.82  bus     FIS   sends 5201  automatic contrast and brightness
+   316.87  bus     AUTO  sends 5D01  give me the outputs
+   316.88  PC: sem_SetFreeze(1)
+   316.90  bus     FIS   sends 5601  picture freeze
+   316.94  bus     EOS   sends 5D04  AUTO has the outputs
+   316.97  bus     AUTO  sends 5204  automatic contrast started
+   316.99  bus     FIS   sends 4701  blank the beam
+   318.02  bus     FIS   sends 4701  blank the beam (again)
+           (1 times more)
+   319.92  bus     AUTO  sends 9500 0850  contrast now
+   319.98  bus     AUTO  sends 9600 0768  brightness now
+   320.03  bus     AUTO  sends 5D00  give the outputs back
+   320.08  bus     EOS   sends 5D02  EOS has the outputs
+   320.11  bus     AUTO  sends 4B02  scan mode
+   320.16  bus     EOS   sends 4B82  scan mode set
+   320.19  bus     AUTO  sends 5202  automatic contrast finished
+   320.21  bus     FIS   sends 4701  blank the beam
+   320.26  bus     EOS   sends 4704  beam blanked
+   320.32  bus     FIS   sends 5600  picture freeze
+   320.37  bus     FIS   sends 7031  photo unit: start of a new picture
+   320.43  bus     FIS   sends 4700  blank the beam
+   320.47  bus     EOS   sends 4702  beam on, not blanked
+   320.79  bus     FIS   sends 5103  backscatter segments and gain
+   320.84  bus     EOS   sends 5183  backscatter gain set
+   320.87  bus     FIS   sends 4B02  scan mode
+   320.91  bus     EOS   sends 4B82  scan mode set
+   320.95  bus     FIS   sends 5600  picture freeze
+   320.99  PC: sem_SetScanSpeed(2)
+   321.03  bus     FIS   sends 5600  picture freeze (again)
+   321.08  bus     FIS   sends 7031  photo unit: start of a new picture
+   321.30  bus     FIS   sends 5103  backscatter segments and gain
+   321.34  bus     EOS   sends 5183  backscatter gain set
+   321.37  bus     FIS   sends 4B02  scan mode
+   321.42  bus     EOS   sends 4B82  scan mode set
+   321.50  PC: sem_SetBrtFineRel(-8)
+   321.51  bus     FIS   sends 36F8  change by a step, 16
+   321.56  bus     EOS   sends 9600 0760  brightness now
+   327.79  PC: sem_SetFreeze(1)
+   327.80  bus     FIS   sends 5601  picture freeze
+   327.86  bus     FIS   sends 4701  blank the beam
+   327.90  bus     EOS   sends 4704  beam blanked
+   328.28  PC: sem_SetOLCrsAbs(2996)
+   328.29  bus     FIS   sends 0900 0FFF  objective, coarse
+   328.33  bus     EOS   sends 8900 0FFF  objective coarse now
+   329.07  bus     EOS   sends 1F00 001F  working distance
+   329.13  bus     EOS   sends 6800 5F5D  raw value behind the working distance
+   329.18  bus     EOS   sends 8A00 0787  stigmator X now
+   329.24  bus     EOS   sends 8B00 06B3  stigmator Y now
+   329.59  PC: sem_StartACB()
+   335.82  PC: sem_SetScanSpeed(3)
+   335.84  bus     FIS   sends 5600  picture freeze
+   335.89  bus     FIS   sends 7031  photo unit: start of a new picture
+   335.95  bus     FIS   sends 4700  blank the beam
+   335.99  bus     EOS   sends 4702  beam on, not blanked
+   336.72  bus     FIS   sends 5103  backscatter segments and gain
+   336.77  bus     EOS   sends 5183  backscatter gain set
+   336.80  bus     FIS   sends 4B03  scan mode
+   336.85  bus     EOS   sends 4B83  scan mode set
+   336.95  bus     FIS   sends 5601  picture freeze
+   337.00  bus     FIS   sends 4701  blank the beam
+   337.04  bus     EOS   sends 4704  beam blanked
+   337.07  PC: sem_StartACB()
+   352.00  PC: sem_SetBrtFineRel(-8)
+   352.03  bus     FIS   sends 36F8  change by a step, 16
+   352.07  bus     EOS   sends 9600 0758  brightness now
+   358.32  PC: sem_SetFilaAbs(95)
+   358.33  bus     FIS   sends 015F  filament setting
+   358.37  bus     HT    sends 77C0 025F  LaB6 heating
+   358.43  bus     HT    sends 815F  filament setting reached
+   358.52  bus     HT    sends 815F  filament setting reached (again)
+   358.57  bus     HT    sends 622B  load current
+   358.81  PC: sem_SetOLCrsAbs(2288)
+   358.84  bus     FIS   sends 0900 0F56  objective, coarse
+   358.88  bus     HT    sends 622F  load current
+   358.91  bus     EOS   sends 8900 0F56  objective coarse now
+   359.64  bus     EOS   sends 1F00 001F  working distance
+   359.70  bus     EOS   sends 6800 59A9  raw value behind the working distance
+   359.75  bus     EOS   sends 8A00 0787  stigmator X now
+   359.81  bus     EOS   sends 8B00 06B3  stigmator Y now
+   360.17  PC: sem_SetContFineRel(8)
+   360.18  bus     FIS   sends 3508  change by a step, 15
+   360.23  bus     EOS   sends 9500 0858  contrast now
+   361.48  PC: sem_SetScanSpeed(0)
+   361.53  bus     FIS   sends 5600  picture freeze
+   361.58  bus     FIS   sends 7031  photo unit: start of a new picture
+   361.64  bus     FIS   sends 4700  blank the beam
+   361.68  bus     EOS   sends 4702  beam on, not blanked
+   361.98  bus     FIS   sends 5103  backscatter segments and gain
+   362.03  bus     EOS   sends 5183  backscatter gain set
+   362.06  bus     FIS   sends 4B00  scan mode
+   362.11  bus     EOS   sends 4B80  scan mode set
+   368.35  PC: sem_SetOLCrsAbs(2584)
+   368.39  bus     FIS   sends 0900 0FFF  objective, coarse
+   368.43  bus     EOS   sends 8900 0FFF  objective coarse now
+   369.18  bus     EOS   sends 1F00 001F  working distance
+   369.23  bus     EOS   sends 6800 5F5D  raw value behind the working distance
+   369.29  bus     EOS   sends 8A00 0787  stigmator X now
+   369.35  bus     EOS   sends 8B00 06B3  stigmator Y now
+   369.69  PC: sem_SetScanSpeed(2)
+   369.71  bus     FIS   sends 5600  picture freeze
+   369.76  bus     FIS   sends 7031  photo unit: start of a new picture
+   370.01  bus     FIS   sends 5103  backscatter segments and gain
+   370.05  bus     EOS   sends 5183  backscatter gain set
+   370.08  bus     FIS   sends 4B02  scan mode
+   370.13  bus     EOS   sends 4B82  scan mode set
+   370.21  PC: sem_SetContFineRel(8)
+   370.22  bus     FIS   sends 3508  change by a step, 15
+   370.27  bus     EOS   sends 9500 0860  contrast now
+   370.34  PC: sem_SetMagAbs(24)
+   370.37  bus     FIS   sends 0D05  magnification code
+   370.41  bus     EOS   sends 8D12  magnification now
+   370.47  bus     EOS   sends 8D12  magnification now (again)
+   370.54  PC: sem_SetOLCrsAbs(2667)
+   370.58  bus     FIS   sends 0900 0FFF  objective, coarse
+   370.63  bus     EOS   sends 8900 0FFF  objective coarse now
+   371.36  bus     EOS   sends 1F00 001F  working distance
+   371.42  bus     EOS   sends 6800 5F5D  raw value behind the working distance
+   371.48  bus     EOS   sends 8A00 0787  stigmator X now
+   371.53  bus     EOS   sends 8B00 06B3  stigmator Y now
+   385.57  PC: sem_SetContFineRel(8)
+   385.59  bus     FIS   sends 3508  change by a step, 15
+   385.63  bus     EOS   sends 9500 0868  contrast now
+   385.71  PC: sem_SetFilaAbs(68)
+   385.73  bus     FIS   sends 0144  filament setting
+   385.83  bus     HT    sends 8144  filament setting reached
+   385.96  PC: sem_StartACB()
+   386.00  bus     FIS   sends 5601  picture freeze
+   386.03  bus     HT    sends 8144  filament setting reached
+   386.07  bus     FIS   sends 5201  automatic contrast and brightness
+   386.11  bus     HT    sends 6226  load current
+   386.14  bus     AUTO  sends 5D01  give me the outputs
+   386.19  bus     EOS   sends 5D04  AUTO has the outputs
+   386.22  bus     AUTO  sends 5204  automatic contrast started
+   386.42  bus     HT    sends 6222  load current
+   392.20  PC: sem_SetFilaAbs(75)
+   392.23  bus     FIS   sends 014B  filament setting
+   392.27  bus     HT    sends 77C0 024B  LaB6 heating
+   392.32  bus     HT    sends 814B  filament setting reached
+   392.38  bus     HT    sends 814B  filament setting reached (again)
+   392.39  PC: sem_SetMagAbs(24)
+   392.42  bus     FIS   sends 0D05  magnification code
+   392.63  bus     AUTO  sends 9500 08B0  contrast now
+   392.68  bus     AUTO  sends 9600 072E  brightness now
+   392.74  bus     AUTO  sends 9500 08B0  contrast now
+   392.79  bus     AUTO  sends 9600 072E  brightness now
+   392.84  bus     HT    sends 6225  load current
+   392.87  bus     AUTO  sends 5D00  give the outputs back
+   392.92  bus     EOS   sends 5D02  EOS has the outputs
+   392.95  bus     AUTO  sends 4B02  scan mode
+   393.00  bus     EOS   sends 4B82  scan mode set
+   393.02  bus     AUTO  sends 5202  automatic contrast finished
+   393.50  bus     FIS   sends 0D05  magnification code
+   393.55  bus     EOS   sends 8D12  magnification now
+   393.60  bus     EOS   sends 8D12  magnification now (again)
+   393.64  bus     FIS   sends 5600  picture freeze
+   393.69  bus     FIS   sends 7031  photo unit: start of a new picture
+   393.91  bus     FIS   sends 5103  backscatter segments and gain
+   393.95  bus     EOS   sends 5183  backscatter gain set
+   393.99  bus     FIS   sends 4B02  scan mode
+   394.03  bus     EOS   sends 4B82  scan mode set
+   394.06  bus     FIS   sends 5600  picture freeze
+   408.98  PC: sem_SetContFineRel(8)
+   408.99  bus     FIS   sends 3508  change by a step, 15
+   409.03  bus     EOS   sends 9500 08B8  contrast now
+   410.30  PC: sem_SetMagAbs(100)
+   410.33  bus     FIS   sends 0D18  magnification code
+   410.37  bus     EOS   sends 8D18  magnification now
+   410.44  PC: sem_SetMagAbs(100)
+   410.47  bus     FIS   sends 0D18  magnification code
+   410.51  bus     EOS   sends 8D18  magnification now
+   410.89  PC: sem_StartACB()
+   410.93  bus     FIS   sends 5601  picture freeze
+   410.99  bus     FIS   sends 5201  automatic contrast and brightness
+   411.03  bus     AUTO  sends 5D01  give me the outputs
+   411.08  bus     EOS   sends 5D04  AUTO has the outputs
+   411.11  bus     AUTO  sends 5204  automatic contrast started
+   417.52  bus     AUTO  sends 9500 0860  contrast now
+   417.58  bus     AUTO  sends 9600 075E  brightness now
+   417.64  bus     AUTO  sends 9500 0860  contrast now
+   417.69  bus     AUTO  sends 9600 075E  brightness now
+   417.75  bus     AUTO  sends 5D00  give the outputs back
+   417.80  bus     EOS   sends 5D02  EOS has the outputs
+   417.83  bus     AUTO  sends 4B02  scan mode
+   417.88  bus     EOS   sends 4B82  scan mode set
+   417.90  bus     AUTO  sends 5202  automatic contrast finished
+   417.96  bus     FIS   sends 5600  picture freeze
+   418.02  bus     FIS   sends 7031  photo unit: start of a new picture
+   418.27  bus     FIS   sends 5103  backscatter segments and gain
+   418.32  bus     EOS   sends 5183  backscatter gain set
+   418.35  bus     FIS   sends 4B02  scan mode
+   418.40  bus     EOS   sends 4B82  scan mode set
+   418.43  bus     FIS   sends 5600  picture freeze
+   426.36  PC: sem_SetFreeze(0)
+   426.40  bus     FIS   sends 5600  picture freeze (again)
+   426.45  bus     FIS   sends 7031  photo unit: start of a new picture
+   426.68  bus     FIS   sends 5103  backscatter segments and gain
+   426.73  bus     EOS   sends 5183  backscatter gain set
+   426.76  bus     FIS   sends 4B02  scan mode
+   426.80  bus     EOS   sends 4B82  scan mode set
+   426.94  PC: sem_SetScanSpeed(0)
+   426.96  bus     FIS   sends 5600  picture freeze
+   427.02  bus     FIS   sends 7031  photo unit: start of a new picture
+   427.26  bus     FIS   sends 5103  backscatter segments and gain
+   427.31  bus     EOS   sends 5183  backscatter gain set
+   427.34  bus     FIS   sends 4B00  scan mode
+   427.38  bus     EOS   sends 4B80  scan mode set
+   427.47  PC: sem_StartACB()
+   427.48  bus     FIS   sends 5601  picture freeze
+   427.53  bus     FIS   sends 5201  automatic contrast and brightness
+   427.68  bus     AUTO  sends 5D01  give me the outputs
+   427.73  bus     EOS   sends 5D04  AUTO has the outputs
+   427.75  bus     AUTO  sends 5204  automatic contrast started
+   430.72  bus     AUTO  sends 9500 0860  contrast now
+   430.78  bus     AUTO  sends 9600 075D  brightness now
+   430.83  bus     AUTO  sends 5D00  give the outputs back
+   430.88  bus     EOS   sends 5D02  EOS has the outputs
+   430.91  bus     AUTO  sends 4B00  scan mode
+   430.96  bus     EOS   sends 4B80  scan mode set
+   430.99  bus     AUTO  sends 5202  automatic contrast finished
+   431.05  bus     FIS   sends 5600  picture freeze
+   431.10  bus     FIS   sends 7031  photo unit: start of a new picture
+   431.36  bus     FIS   sends 5103  backscatter segments and gain
+   431.40  bus     EOS   sends 5183  backscatter gain set
+   431.43  bus     FIS   sends 4B00  scan mode
+   431.48  bus     EOS   sends 4B80  scan mode set
+   431.51  bus     FIS   sends 5600  picture freeze
+   442.92  PC: sem_SetFilaAbs(68)
+   442.95  bus     FIS   sends 0144  filament setting
+   442.98  bus     HT    sends 77C0 0244  LaB6 heating
+   443.04  bus     HT    sends 8144  filament setting reached
+   443.10  bus     HT    sends 8144  filament setting reached (again)
+   443.11  PC: sem_SetMagAbs(5000)
+   443.13  bus     FIS   sends 0D4E  magnification code
+   443.18  bus     EOS   sends 8D4E  magnification now
+   443.42  bus     HT    sends 6222  load current
+   449.41  PC: sem_SetFreeze(0)
+   449.42  bus     FIS   sends 5600  picture freeze
+   449.48  bus     FIS   sends 7031  photo unit: start of a new picture
+   449.72  bus     FIS   sends 5103  backscatter segments and gain
+   449.77  bus     EOS   sends 5183  backscatter gain set
+   449.80  bus     FIS   sends 4B00  scan mode
+   449.84  bus     EOS   sends 4B80  scan mode set
+   449.99  PC: sem_StartACB()
+   450.01  bus     FIS   sends 5601  picture freeze
+   450.06  bus     FIS   sends 5201  automatic contrast and brightness
+   450.14  bus     AUTO  sends 5D01  give me the outputs
+   450.19  bus     EOS   sends 5D04  AUTO has the outputs
+   450.22  bus     AUTO  sends 5204  automatic contrast started
+   451.24  PC: sem_SetMagAbs(24)
+   451.26  bus     FIS   sends 0D05  magnification code
+   452.37  bus     FIS   sends 0D05  magnification code (again)
+           (3 times more)
+   456.64  bus     AUTO  sends 9500 08B0  contrast now
+   456.69  bus     AUTO  sends 9600 076E  brightness now
+   456.75  bus     AUTO  sends 9500 08B0  contrast now
+   456.78  bus     FIS   sends 0D05  magnification code
+   456.83  bus     AUTO  sends 9600 076E  brightness now
+   456.88  bus     AUTO  sends 5D00  give the outputs back
+   456.93  bus     EOS   sends 5D02  EOS has the outputs
+   456.96  bus     AUTO  sends 4B00  scan mode
+   457.01  bus     EOS   sends 4B80  scan mode set
+   457.04  bus     AUTO  sends 5202  automatic contrast finished
+   457.86  bus     FIS   sends 0D05  magnification code
+   457.90  bus     EOS   sends 8D12  magnification now
+   457.95  bus     EOS   sends 8D12  magnification now (again)
+   457.99  bus     FIS   sends 5600  picture freeze
+   458.04  bus     FIS   sends 7031  photo unit: start of a new picture
+   458.26  bus     FIS   sends 5103  backscatter segments and gain
+   458.30  bus     EOS   sends 5183  backscatter gain set
+   458.33  bus     FIS   sends 4B00  scan mode
+   458.37  bus     EOS   sends 4B80  scan mode set
+   458.41  bus     FIS   sends 5600  picture freeze
+   458.76  PC: sem_SetScanSpeed(3)
+   458.78  bus     FIS   sends 5600  picture freeze (again)
+   458.84  bus     FIS   sends 7031  photo unit: start of a new picture
+   459.50  bus     FIS   sends 5103  backscatter segments and gain
+   459.55  bus     EOS   sends 5183  backscatter gain set
+   459.58  bus     FIS   sends 4B03  scan mode
+   459.62  bus     EOS   sends 4B83  scan mode set
+   459.69  bus     FIS   sends 5601  picture freeze
+   459.74  bus     FIS   sends 4701  blank the beam
+   459.78  bus     EOS   sends 4704  beam blanked
+   459.91  PC: sem_SetFreeze(0)
+   459.95  bus     FIS   sends 5600  picture freeze
+   460.00  bus     FIS   sends 7031  photo unit: start of a new picture
+   460.05  bus     FIS   sends 4700  blank the beam
+   460.10  bus     EOS   sends 4702  beam on, not blanked
+   460.82  bus     FIS   sends 5103  backscatter segments and gain
+   460.86  bus     EOS   sends 5183  backscatter gain set
+   460.90  bus     FIS   sends 4B03  scan mode
+   460.94  bus     EOS   sends 4B83  scan mode set
+   461.09  PC: sem_SetFilaAbs(89)
+   461.11  bus     FIS   sends 0159  filament setting
+   461.14  bus     HT    sends 77C0 0259  LaB6 heating
+   461.20  bus     HT    sends 8159  filament setting reached
+   461.33  PC: sem_SetOLCrsAbs(2762)
+   461.34  bus     HT    sends 8159  filament setting reached (again)
+   461.38  bus     FIS   sends 0900 0FFF  objective, coarse
+   461.42  bus     HT    sends 6225  load current
+   461.45  bus     EOS   sends 8900 0FFF  objective coarse now
+   461.67  bus     HT    sends 622C  load current
+   462.18  bus     EOS   sends 1F00 001F  working distance
+   462.24  bus     EOS   sends 6800 5F5D  raw value behind the working distance
+   462.29  bus     EOS   sends 8A00 0787  stigmator X now
+   462.35  bus     EOS   sends 8B00 06B3  stigmator Y now
+   462.71  PC: sem_SetScanSpeed(0)
+   462.74  bus     FIS   sends 5600  picture freeze
+   462.79  bus     FIS   sends 7031  photo unit: start of a new picture
+   463.04  bus     FIS   sends 5103  backscatter segments and gain
+   463.08  bus     EOS   sends 5183  backscatter gain set
+   463.12  bus     FIS   sends 4B00  scan mode
+   463.16  bus     EOS   sends 4B80  scan mode set
+   478.13  PC: sem_SetFreeze(0)
+   478.17  bus     FIS   sends 5600  picture freeze
+   478.22  bus     FIS   sends 7031  photo unit: start of a new picture
+   478.44  bus     FIS   sends 5103  backscatter segments and gain
+   478.48  bus     EOS   sends 5183  backscatter gain set
+   478.51  bus     FIS   sends 4B00  scan mode
+   478.56  bus     EOS   sends 4B80  scan mode set
+   484.80  PC: sem_SetFreeze(1)
+   484.84  bus     FIS   sends 5601  picture freeze
+   484.89  bus     FIS   sends 4701  blank the beam
+   484.94  bus     EOS   sends 4704  beam blanked
+   485.32  PC: sem_SetFilaAbs(70)
+   485.36  bus     FIS   sends 0146  filament setting
+   485.39  bus     HT    sends 77C0 0246  LaB6 heating
+   485.45  bus     HT    sends 8146  filament setting reached
+   485.57  bus     HT    sends 8146  filament setting reached (again)
+   485.69  bus     HT    sends 6226  load current
+   485.83  PC: sem_SetScanSpeed(2)
+   485.87  bus     FIS   sends 5600  picture freeze
+   485.92  bus     FIS   sends 7031  photo unit: start of a new picture
+   485.97  bus     FIS   sends 4700  blank the beam
+   486.01  bus     HT    sends 6223  load current
+   486.04  bus     EOS   sends 4702  beam on, not blanked
+   486.34  bus     FIS   sends 5103  backscatter segments and gain
+   486.39  bus     EOS   sends 5183  backscatter gain set
+   486.42  bus     FIS   sends 4B02  scan mode
+   486.46  bus     EOS   sends 4B82  scan mode set
+   492.71  PC: sem_SetScanSpeed(0)
+   492.72  bus     FIS   sends 5600  picture freeze
+   492.78  bus     FIS   sends 7031  photo unit: start of a new picture
+   493.03  bus     FIS   sends 5103  backscatter segments and gain
+   493.08  bus     EOS   sends 5183  backscatter gain set
+   493.11  bus     FIS   sends 4B00  scan mode
+   493.15  bus     EOS   sends 4B80  scan mode set
+   493.30  PC: sem_SetScanSpeed(3)
+   493.32  bus     FIS   sends 5600  picture freeze
+   493.37  bus     FIS   sends 7031  photo unit: start of a new picture
+   494.03  bus     FIS   sends 5103  backscatter segments and gain
+   494.07  bus     EOS   sends 5183  backscatter gain set
+   494.11  bus     FIS   sends 4B03  scan mode
+   494.15  bus     EOS   sends 4B83  scan mode set
+   494.42  bus     FIS   sends 5601  picture freeze
+   494.47  bus     FIS   sends 4701  blank the beam
+   494.51  bus     EOS   sends 4704  beam blanked
+   509.22  PC: sem_SetMagAbs(1000)
+   509.27  bus     FIS   sends 0D38  magnification code
+   509.32  bus     EOS   sends 8D38  magnification now
+   509.70  PC: sem_StartACB()
+   509.76  PC: sem_SetOLCrsAbs(2596)
+   509.77  bus     FIS   sends 0900 0FFF  objective, coarse
+   509.81  bus     EOS   sends 8900 0FFF  objective coarse now
+   510.57  bus     EOS   sends 1F00 001F  working distance
+   510.62  bus     EOS   sends 6800 5F5D  raw value behind the working distance
+   510.68  bus     EOS   sends 8A00 0787  stigmator X now
+   510.74  bus     EOS   sends 8B00 06B3  stigmator Y now
+   511.07  PC: sem_SetScanSpeed(2)
+   511.10  bus     FIS   sends 5600  picture freeze
+   511.15  bus     FIS   sends 7031  photo unit: start of a new picture
+   511.20  bus     FIS   sends 4700  blank the beam
+   511.25  bus     EOS   sends 4702  beam on, not blanked
+   511.54  bus     FIS   sends 5103  backscatter segments and gain
+   511.59  bus     EOS   sends 5183  backscatter gain set
+   511.62  bus     FIS   sends 4B02  scan mode
+   511.67  bus     EOS   sends 4B82  scan mode set
+   526.63  PC: sem_SetBrtFineRel(8)
+   526.65  bus     FIS   sends 3608  change by a step, 16
+   526.69  bus     EOS   sends 9600 0776  brightness now
+   527.95  PC: sem_SetOLCrsAbs(2336)
+   527.97  bus     FIS   sends 0900 0F86  objective, coarse
+   528.01  bus     EOS   sends 8900 0F86  objective coarse now
+   528.75  bus     EOS   sends 1F00 001F  working distance
+   528.81  bus     EOS   sends 6800 5B48  raw value behind the working distance
+   528.87  bus     EOS   sends 8A00 0787  stigmator X now
+   528.92  bus     EOS   sends 8B00 06B3  stigmator Y now
+   542.97  PC: sem_SetMagAbs(1000)
+   543.01  bus     FIS   sends 0D38  magnification code
+   543.05  bus     EOS   sends 8D38  magnification now
+   543.12  PC: sem_SetFilaAbs(71)
+   543.15  bus     FIS   sends 0147  filament setting
+   543.19  bus     HT    sends 77C0 0247  LaB6 heating
+   543.25  bus     HT    sends 8147  filament setting reached
+   543.30  bus     HT    sends 8147  filament setting reached (again)
+   558.20  PC: sem_SetScanSpeed(3)
+   558.22  bus     FIS   sends 5600  picture freeze
+   558.27  bus     FIS   sends 7031  photo unit: start of a new picture
+   558.94  bus     FIS   sends 5103  backscatter segments and gain
+   558.98  bus     EOS   sends 5183  backscatter gain set
+   559.01  bus     FIS   sends 4B03  scan mode
+   559.05  bus     EOS   sends 4B83  scan mode set
+   559.14  PC: sem_SetBrtFineRel(8)
+   559.15  bus     FIS   sends 3608  change by a step, 16
+   559.20  bus     EOS   sends 9600 077E  brightness now
+   559.23  bus     FIS   sends 5601  picture freeze
+   559.28  bus     FIS   sends 4701  blank the beam
+   559.33  bus     EOS   sends 4704  beam blanked
+   559.70  PC: sem_SetFilaAbs(93)
+   559.71  bus     FIS   sends 015D  filament setting
+   559.75  bus     HT    sends 77C0 025D  LaB6 heating
+   559.81  bus     HT    sends 815D  filament setting reached
+   559.94  PC: sem_SetFreeze(0)
+   559.96  bus     HT    sends 815D  filament setting reached (again)
+   560.00  bus     FIS   sends 5600  picture freeze
+   560.04  bus     HT    sends 6227  load current
+   560.08  bus     FIS   sends 7031  photo unit: start of a new picture
+   560.13  bus     FIS   sends 4700  blank the beam
+   560.17  bus     EOS   sends 4702  beam on, not blanked
+   560.29  bus     HT    sends 622E  load current
+   560.91  bus     FIS   sends 5103  backscatter segments and gain
+   560.95  bus     EOS   sends 5183  backscatter gain set
+   560.98  bus     FIS   sends 4B03  scan mode
+   561.03  bus     EOS   sends 4B83  scan mode set
+   561.11  PC: sem_StartACB()
+   561.12  bus     FIS   sends 5601  picture freeze
+   561.18  bus     FIS   sends 5201  automatic contrast and brightness
+   561.22  bus     AUTO  sends 5D01  give me the outputs
+   561.24  PC: sem_StartACB()
+   561.27  bus     EOS   sends 5D04  AUTO has the outputs
+   561.30  bus     AUTO  sends 5204  automatic contrast started
+   567.46  PC: sem_SetBrtFineRel(8)
+   567.49  bus     FIS   sends 3608  change by a step, 16
+   567.67  bus     AUTO  sends 9500 0830  contrast now
+   567.73  bus     AUTO  sends 9600 076E  brightness now
+   567.79  bus     AUTO  sends 9500 0830  contrast now
+   567.84  bus     AUTO  sends 9600 076E  brightness now
+   567.90  bus     AUTO  sends 5D00  give the outputs back
+   567.95  bus     EOS   sends 5D02  EOS has the outputs
+   567.98  bus     AUTO  sends 4B03  scan mode
+   568.03  bus     EOS   sends 4B83  scan mode set
+   568.06  bus     AUTO  sends 5202  automatic contrast finished
+   568.12  bus     FIS   sends 5600  picture freeze
+   568.17  bus     FIS   sends 7031  photo unit: start of a new picture
+   568.81  bus     FIS   sends 5103  backscatter segments and gain
+   568.86  bus     EOS   sends 5183  backscatter gain set
+   568.89  bus     FIS   sends 4B03  scan mode
+   568.94  bus     EOS   sends 4B83  scan mode set
+   568.97  bus     FIS   sends 5600  picture freeze
+   574.89  PC: sem_SetMagAbs(100)
+   574.90  bus     FIS   sends 0D18  magnification code
+   574.95  bus     EOS   sends 8D18  magnification now
+   575.02  PC: sem_SetFilaAbs(67)
+   575.04  bus     FIS   sends 0143  filament setting
+   575.08  bus     HT    sends 77C0 0243  LaB6 heating
+   575.14  bus     HT    sends 8143  filament setting reached
+   575.27  PC: sem_SetMagAbs(1000)
+   575.31  bus     FIS   sends 0D38  magnification code
+   575.35  bus     HT    sends 8143  filament setting reached
+   575.37  bus     EOS   sends 8D38  magnification now
+   575.42  bus     HT    sends 6228  load current
+   575.67  bus     HT    sends 6221  load current
+   575.75  PC: sem_SetOLCrsAbs(2636)
+   575.77  bus     FIS   sends 0900 0FFF  objective, coarse
+   575.82  bus     EOS   sends 8900 0FFF  objective coarse now
+   575.89  PC: sem_SetContFineRel(-8)
+   575.92  bus     FIS   sends 35F8  change by a step, 15
+   575.96  bus     EOS   sends 9500 0828  contrast now
+   576.57  bus     EOS   sends 1F00 001F  working distance
+   576.63  bus     EOS   sends 6800 5F5D  raw value behind the working distance
+   576.68  bus     EOS   sends 8A00 0787  stigmator X now
+   576.74  bus     EOS   sends 8B00 06B3  stigmator Y now
+   577.22  PC: sem_SetMagAbs(20000)
+   577.25  bus     FIS   sends 0D62  magnification code
+   577.30  bus     EOS   sends 8D62  magnification now
+   578.55  PC: sem_SetFilaAbs(69)
+   578.58  bus     FIS   sends 0145  filament setting
+   578.62  bus     HT    sends 77C0 0245  LaB6 heating
+   578.67  bus     HT    sends 8145  filament setting reached
+   578.73  bus     HT    sends 8145  filament setting reached (again)
+   579.92  PC: sem_SetOLCrsAbs(2427)
+   579.95  bus     FIS   sends 0900 0FE1  objective, coarse
+   579.99  bus     EOS   sends 8900 0FE1  objective coarse now
+   580.73  bus     EOS   sends 1F00 001F  working distance
+   580.79  bus     EOS   sends 6800 5E59  raw value behind the working distance
+   580.84  bus     EOS   sends 8A00 0787  stigmator X now
+   580.90  bus     EOS   sends 8B00 06B3  stigmator Y now
+   581.25  PC: sem_StartACB()
+   581.26  bus     FIS   sends 5601  picture freeze
+   581.31  bus     FIS   sends 5201  automatic contrast and brightness
+   581.36  bus     AUTO  sends 5D01  give me the outputs
+   581.41  bus     EOS   sends 5D04  AUTO has the outputs
+   581.44  bus     AUTO  sends 5204  automatic contrast started
+   581.63  PC: sem_StartACB()
+           (1 times more)
+   583.00  PC: sem_SetOLCrsAbs(2143)
+   583.04  bus     FIS   sends 0900 0EC5  objective, coarse
+   584.12  bus     FIS   sends 0900 0EC5  objective, coarse (again)
+           (3 times more)
+   587.82  bus     AUTO  sends 9500 08A0  contrast now
+   587.88  bus     AUTO  sends 9600 076E  brightness now
+   587.93  bus     AUTO  sends 9500 08A0  contrast now
+   587.99  bus     AUTO  sends 9600 076E  brightness now
+   588.05  bus     AUTO  sends 5D00  give the outputs back
+   588.10  bus     EOS   sends 5D02  EOS has the outputs
+   588.12  bus     AUTO  sends 4B03  scan mode
+   588.17  bus     EOS   sends 4B83  scan mode set
+   588.20  bus     AUTO  sends 5202  automatic contrast finished
+   588.53  bus     FIS   sends 0900 0EC5  objective, coarse
+   588.57  bus     EOS   sends 8900 0EC5  objective coarse now
+   588.64  bus     FIS   sends 5600  picture freeze
+   588.70  bus     FIS   sends 7031  photo unit: start of a new picture
+   589.31  bus     EOS   sends 1F00 0025  working distance
+   589.36  bus     EOS   sends 6800 54C5  raw value behind the working distance
+   589.40  bus     FIS   sends 5103  backscatter segments and gain
+   589.44  bus     EOS   sends 8A00 0775  stigmator X now
+   589.50  bus     EOS   sends 8B00 06B3  stigmator Y now
+   589.56  bus     EOS   sends 5183  backscatter gain set
+   589.59  bus     FIS   sends 4B03  scan mode
+   589.64  bus     EOS   sends 4B83  scan mode set
+   589.67  bus     FIS   sends 5600  picture freeze
+   604.58  PC: sem_SetContFineRel(8)
+   604.59  bus     FIS   sends 3508  change by a step, 15
+   604.63  bus     EOS   sends 9500 08A8  contrast now
+   604.71  PC: sem_SetBrtFineRel(8)
+   604.73  bus     FIS   sends 3608  change by a step, 16
+   604.78  bus     EOS   sends 9600 0776  brightness now
+   604.92  PC: sem_SetScanSpeed(3)
+   604.95  bus     FIS   sends 5600  picture freeze
+   605.00  bus     FIS   sends 7031  photo unit: start of a new picture
+   605.67  bus     FIS   sends 5103  backscatter segments and gain
+   605.72  bus     EOS   sends 5183  backscatter gain set
+   605.75  bus     FIS   sends 4B03  scan mode
+   605.79  bus     EOS   sends 4B83  scan mode set
+   605.88  PC: sem_SetFreeze(1)
+   605.89  bus     FIS   sends 5601  picture freeze
+   605.95  bus     FIS   sends 4701  blank the beam
+   605.99  bus     EOS   sends 4704  beam blanked
+   620.93  PC: sem_StartACB()
+   621.31  PC: sem_SetOLCrsAbs(2896)
+   621.33  bus     FIS   sends 0900 0FFF  objective, coarse
+   621.37  bus     EOS   sends 8900 0FFF  objective coarse now
+   621.51  PC: sem_SetScanSpeed(1)
+   621.52  bus     FIS   sends 5600  picture freeze
+   621.58  bus     FIS   sends 7031  photo unit: start of a new picture
+   621.63  bus     FIS   sends 4700  blank the beam
+   621.67  bus     EOS   sends 4702  beam on, not blanked
+   622.00  bus     FIS   sends 5103  backscatter segments and gain
+   622.04  bus     EOS   sends 5183  backscatter gain set
+   622.07  bus     FIS   sends 4B01  scan mode
+   622.12  bus     EOS   sends 4B81  scan mode set
+   622.17  bus     EOS   sends 1F00 001F  working distance
+   622.23  bus     EOS   sends 6800 5F5D  raw value behind the working distance
+   622.26  PC: sem_SetMagAbs(20000)
+   622.29  bus     EOS   sends 8A00 0787  stigmator X now
+   622.32  bus     FIS   sends 0D62  magnification code
+   622.37  bus     EOS   sends 8B00 06B3  stigmator Y now
+   622.42  bus     EOS   sends 8D62  magnification now
+   622.80  PC: sem_StartACB()
+   622.84  bus     FIS   sends 5601  picture freeze
+   622.88  PC: sem_StartACB()
+   622.90  bus     FIS   sends 5201  automatic contrast and brightness
+   622.98  bus     AUTO  sends 5D01  give me the outputs
+   623.02  bus     EOS   sends 5D04  AUTO has the outputs
+   623.05  bus     AUTO  sends 5204  automatic contrast started
+   623.25  PC: sem_SetMagAbs(24)
+   623.27  bus     FIS   sends 0D05  magnification code
+   624.37  bus     FIS   sends 0D05  magnification code (again)
+           (1 times more)
+   626.18  bus     AUTO  sends 9500 0898  contrast now
+   626.23  bus     AUTO  sends 9600 0765  brightness now
+   626.29  bus     AUTO  sends 5D00  give the outputs back
+   626.34  bus     EOS   sends 5D02  EOS has the outputs
+   626.37  bus     AUTO  sends 4B01  scan mode
+   626.42  bus     EOS   sends 4B81  scan mode set
+   626.44  bus     AUTO  sends 5202  automatic contrast finished
+   626.59  bus     FIS   sends 0D05  magnification code
+   626.63  bus     EOS   sends 8D12  magnification now
+   626.69  bus     EOS   sends 8D12  magnification now (again)
+   626.72  bus     FIS   sends 5600  picture freeze
+   626.78  bus     FIS   sends 7031  photo unit: start of a new picture
+   627.00  bus     FIS   sends 5103  backscatter segments and gain
+   627.06  bus     EOS   sends 5183  backscatter gain set
+   627.09  bus     FIS   sends 4B01  scan mode
+   627.13  bus     EOS   sends 4B81  scan mode set
+   627.17  bus     FIS   sends 5600  picture freeze
+   642.07  PC: sem_SetFilaAbs(78)
+   642.08  bus     FIS   sends 014E  filament setting
+   642.12  bus     HT    sends 77C0 024E  LaB6 heating
+   642.18  bus     HT    sends 814E  filament setting reached
+   642.23  bus     HT    sends 814E  filament setting reached (again)
+   642.25  PC: sem_SetOLCrsAbs(1918)
+   642.27  bus     FIS   sends 0900 0DE4  objective, coarse
+   642.32  bus     EOS   sends 8900 0DE4  objective coarse now
+   642.39  PC: sem_SetFilaAbs(73)
+   642.42  bus     FIS   sends 0149  filament setting
+   642.46  bus     HT    sends 77C0 0249  LaB6 heating
+   642.51  bus     HT    sends 8149  filament setting reached
+   642.57  bus     HT    sends 8149  filament setting reached (again)
+   642.58  PC: sem_SetFilaAbs(78)
+   642.61  bus     FIS   sends 014E  filament setting
+   642.64  bus     HT    sends 6225  load current
+   642.70  bus     HT    sends 77C0 024E  LaB6 heating
+   642.76  bus     HT    sends 814E  filament setting reached
+   642.81  bus     HT    sends 814E  filament setting reached (again)
+   643.07  bus     EOS   sends 1F00 0031  working distance
+   643.12  bus     EOS   sends 6800 4D2E  raw value behind the working distance
+   643.18  bus     EOS   sends 8A00 0752  stigmator X now
+   643.24  bus     EOS   sends 8B00 06B3  stigmator Y now
+   644.01  PC: sem_SetOLCrsAbs(2214)
+   644.02  bus     FIS   sends 0900 0F0C  objective, coarse
+   644.07  bus     EOS   sends 8900 0F0C  objective coarse now
+   644.45  PC: sem_SetScanSpeed(0)
+   644.49  bus     FIS   sends 5600  picture freeze
+   644.54  bus     FIS   sends 7031  photo unit: start of a new picture
+   644.76  bus     FIS   sends 5103  backscatter segments and gain
+   644.80  bus     EOS   sends 5183  backscatter gain set
+   644.83  bus     FIS   sends 4B00  scan mode
+   644.88  bus     EOS   sends 1F00 0021  working distance
+   644.93  bus     EOS   sends 6800 572A  raw value behind the working distance
+   644.99  bus     EOS   sends 8A00 0781  stigmator X now
+   645.05  bus     EOS   sends 8B00 06B3  stigmator Y now
+   645.10  bus     EOS   sends 4B80  scan mode set
+   651.34  PC: sem_StartACB()
+   651.37  bus     FIS   sends 5601  picture freeze
+   651.42  bus     FIS   sends 5201  automatic contrast and brightness
+   651.48  PC: sem_SetFreeze(1)
+   651.51  bus     FIS   sends 5601  picture freeze
+   651.56  bus     AUTO  sends 5D01  give me the outputs
+   651.59  bus     FIS   sends 4701  blank the beam
+   651.63  bus     EOS   sends 5D04  AUTO has the outputs
+   651.66  bus     AUTO  sends 5204  automatic contrast started
+   652.62  bus     FIS   sends 4701  blank the beam
+   653.71  bus     FIS   sends 4701  blank the beam (again)
+           (3 times more)
+   657.86  bus     AUTO  sends 9500 0830  contrast now
+   657.92  bus     AUTO  sends 9600 076E  brightness now
+   657.97  bus     AUTO  sends 9500 0830  contrast now
+   658.03  bus     AUTO  sends 9600 076E  brightness now
+   658.08  bus     AUTO  sends 5D00  give the outputs back
+   658.11  bus     FIS   sends 4701  blank the beam
+   658.15  bus     EOS   sends 5D02  EOS has the outputs
+   658.18  bus     AUTO  sends 4B00  scan mode
+   658.23  bus     EOS   sends 4704  beam blanked
+   658.26  bus     AUTO  sends 5202  automatic contrast finished
+   658.30  bus     EOS   sends 4B80  scan mode set
+   658.34  bus     FIS   sends 5600  picture freeze
+   658.39  bus     FIS   sends 7031  photo unit: start of a new picture
+   658.44  bus     FIS   sends 4700  blank the beam
+   658.48  bus     EOS   sends 4702  beam on, not blanked
+   658.80  bus     FIS   sends 5103  backscatter segments and gain
+   658.85  bus     EOS   sends 5183  backscatter gain set
+   658.88  bus     FIS   sends 4B00  scan mode
+   658.92  bus     EOS   sends 4B80  scan mode set
+   658.96  bus     FIS   sends 5600  picture freeze
+   665.16  PC: sem_StartACB()
+   665.17  bus     FIS   sends 5601  picture freeze
+   665.23  bus     FIS   sends 5201  automatic contrast and brightness
+   665.31  bus     AUTO  sends 5D01  give me the outputs
+   665.36  bus     EOS   sends 5D04  AUTO has the outputs
+   665.38  bus     AUTO  sends 5204  automatic contrast started
+   665.54  PC: sem_SetMagAbs(20000)
+   665.57  bus     FIS   sends 0D62  magnification code
+   666.67  bus     FIS   sends 0D62  magnification code (again)
+           (1 times more)
+   668.34  bus     AUTO  sends 9500 0830  contrast now
+   668.40  bus     AUTO  sends 9600 076D  brightness now
+   668.45  bus     AUTO  sends 5D00  give the outputs back
+   668.50  bus     EOS   sends 5D02  EOS has the outputs
+   668.53  bus     AUTO  sends 4B00  scan mode
+   668.58  bus     EOS   sends 4B80  scan mode set
+   668.61  bus     AUTO  sends 5202  automatic contrast finished
+   668.87  bus     FIS   sends 0D62  magnification code
+   668.91  bus     EOS   sends 8D62  magnification now
+   668.98  bus     FIS   sends 5600  picture freeze
+   669.03  bus     FIS   sends 7031  photo unit: start of a new picture
+   669.28  bus     FIS   sends 5103  backscatter segments and gain
+   669.33  bus     EOS   sends 5183  backscatter gain set
+   669.36  bus     FIS   sends 4B00  scan mode
+   669.41  bus     EOS   sends 4B80  scan mode set
+   669.44  bus     FIS   sends 5600  picture freeze
+   669.48  BOARD   1007 messages, 0 refused, 2 new log-ins in 603 s

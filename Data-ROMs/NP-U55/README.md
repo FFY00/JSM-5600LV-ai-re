@@ -101,7 +101,18 @@ The link from those bits to A14–A12 is inferred. The only values the program e
 
 On the real board, U55 and U81 sit next to six 74F163A counters (U78–U80, U85–U87) and six 74F257 selectors (U57–U59, U70–U72), beside the ten memory chips *[P]*. The likely path is: table value loads the counters at the start of a line, the counters step along the row, and the selectors feed the address to the memory in two halves *[I]*.
 
-GALs U83, V4 and V32 (PA00472–474) each decode a 4-bit number into chip pairs: 0–3, 4–6 and 7–9. They stand beside the memory chips *[D, P]*. That those four bits come from this table is inferred.
+Six GALs decode a 4-bit memory chip number, each giving two active-low outputs per chip *[D]*:
+
+| Chip number | First set (number on pins 4–7, pin 4 lowest) | Second set (number on pins 5–8, pin 5 lowest) |
+|---|---|---|
+| 0–3 | U83 (PA00472) | V15 (PA00462) |
+| 4–6 | V4 (PA00473) | V24 (PA00464) |
+| 7 | V32 (PA00474) | V24 (PA00464) |
+| 8–9 | V32 (PA00474) | V30 (PA00466) |
+| 10–14 | V4 pin 15, one shared output | none |
+| 15 | V4 pin 14 and V32 pin 12 | none |
+
+The second set can also switch all ten chips on together, as a memory refresh needs, so it probably makes the row strobes and the first set the column strobes *[I]*. The first set stands beside the memory chips *[P]*. That the chip number comes from this table is still inferred.
 
 **The other pair, U63/U64, is not a copy.** It has the same layout but steps of 20 for 640 pixels and puts odd and even lines in separate halves, which fits the interlaced TV picture memory. This pair serves the full-size image memory *[D; I]*. The names S and DWALD on sheet 51 are assigned to the two pairs on that basis, not from a trace.
 

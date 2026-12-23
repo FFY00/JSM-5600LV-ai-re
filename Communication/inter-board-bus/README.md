@@ -76,6 +76,7 @@ The circuit boards of the microscope talk over one shared RS485 line. This is th
 |---|---|
 | Where is the terminator when an LV board is fitted? | Look for a resistor on the plugs of FP6 and FP7. Power off, measure pin 2 to pin 3 |
 | How often are messages refused in practice? In the simulation: 103 times in 939 messages while the PC loads its tables, never in about 300 messages of normal work after it | Count `F9` in a long recording |
+| Does the LaB6 gun unit (LBG) really answer with `42F4`, `40F4` and so on? No program of it is known *[I]* | A dump of its firmware, or a recording from a microscope with a LaB6 gun |
 | How often does a board [lose its turn](6-normal-recording.md#short-interruptions)? | Count `FA` in a long recording |
 
 ## Run the simulation

@@ -52,7 +52,20 @@ They work together in the [same way as in 5.26](../5.26/1-programs.md#overview).
 | Starts `EDSI.EXE` | `[EXT] EDSI=ON` in `semmgr.ini` | Registry value, see [EDS](../5.26/6-eds-reports-album.md#eds) |
 | Windows | NT 4 | 98 to XP |
 
-**If the panel stays dead with 4.04, switch it on before the software starts.** One missed answer is enough. *[I, not tried]*
+**If the panel stays dead with 4.04, switch it on before the software starts.** One missed answer is enough: with a silent panel `OKB.EXE` sent one `FF` and ended. *[E: virtual-sem]*
+
+## Its windows
+
+*[E: virtual-sem]*
+
+| Window | Notes |
+|---|---|
+| Menu | User Login, Specimen Exchange, Filament Exchange, Gun Alignment, Exit. JEOL's warning for the filament: the wehnelt is very hot, let it cool for 1 hour |
+| Gun Alignment | One Auto button (`61 80`), Full or Semi Auto. The bias window opens only with HT on |
+| **High load current during automatic alignment** | **No HT OFF and no message while it runs,** as in 5.26. The message comes after the end, and HT OFF only after its OK |
+| Freeze | View, Scan 2: the picture is fetched. **Scan 1: the screen stays empty,** as in 5.26 |
+| Setup, Low Vacuum Mode | Choosing the orifice sends `71 02` at once, before OK (400 µm: `71 02 00 01`), also in high vacuum |
+| Setup, others | Auto Functions, Frame Store and Photo Data have the same settings as the tabs of 5.26. Opening them sends nothing |
 
 ## What is the same
 
@@ -85,5 +98,5 @@ The backups hold no firmware versions and no log. 4.04 shows the versions on a p
 
 - Whether 4.04 runs on newer Windows. It runs under Wine, see [other computers](../5.26/9-other-computers.md).
 - What the installation disks looked like. The backups hold an installed copy, not the installer.
-- The rarely used windows of the main program.
+- The windows for image measurement, look-up tables and split screens in 4.04. They exist in the menu Image but were not operated.
 - Whether the saved holder number means the same holder as in 5.26. Both draw the same holder for 3.

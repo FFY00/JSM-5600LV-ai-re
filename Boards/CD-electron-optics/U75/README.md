@@ -2,6 +2,8 @@
 
 `8-SCAN-CD-U75-V1.00-TR0101-004.bin`, 32 KB EPROM on the EOS I/O B. SHA-256 `4a8d81b6…564b7a8`.
 
+Filipe's chip (FFY00, `8-SCAN-CD-U75-V1.00-TR0101-004-5600.bin`) is identical, byte for byte, so this page applies to both microscopes. See [the U65 page](../U65/README.md#which-microscopes-this-covers).
+
 **U75 is a table of cosine waves, not a program. It supplies the left-and-right half of the curve that the beam traces during auto focus, auto stigmator and auto contrast/brightness.** Its partner [U65](../U65/README.md) supplies the up-and-down half.
 
 The circuit, the six patterns, how the V50-AUTO program uses them and the open questions are on the [U65 page](../U65/README.md). The marks (D, F, G, S, T, P, I) are explained [there](../U65/README.md#how-far-to-trust-each-statement). Nothing has been measured on the microscope.

@@ -13,6 +13,14 @@ This page covers the shared circuit, patterns, use and measurements. The [U75 pa
 | [scan-pattern.csv](scan-pattern.csv) | Every point of all six patterns, both axes |
 | [scan_pattern.py](scan_pattern.py) | Rebuilds the tables, simulates the address logic, draws the pictures |
 
+## Which microscopes this covers
+
+**Filipe's chip (FFY00) is identical to terminus', so this page applies to both microscopes.** All 32,768 bytes match, for U65 and for U75. *[D]*
+
+- Filipe's file is `8-SCAN-CD-U65-V1.00-TR0101-004-5600.bin`. Both of his chips are ST M27C256B, 32 KB, so the files are full reads. *[P: Filipe's CD board]*
+- Filipe's V50-AUTO is V2.05, not V1.24. It selects patterns with the same codes: BA, 00, FC, 96 and 21. *[F, V2.05: 2238 and its callers]*
+- The program addresses below are for V1.24. Which V2.05 function uses which pattern, and when it changes with magnification, has not been checked here.
+
 ## Key findings
 
 1. **U65 is vertical (AUTO V), U75 is horizontal (AUTO H).** *[S: sheet 23; G: U49]*

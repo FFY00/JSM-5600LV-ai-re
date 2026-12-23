@@ -59,6 +59,8 @@ Two change-over contacts without voltage (relays RY1 and RY2, TQ2-5V). *[S: 63; 
 
 > **⚠ Do not trust this contact between power-on and the first kV command of the PC program.** The ACU does not set the relays before then, and the latch that drives them (U24) has no reset. **The contact can show "ready" by chance, with air in the chamber.** After a reset with the power on (START), it can keep an old "ready". *[S: 63; F: 30E4, 3142; E: `ht_relays_before_start`; I: chance at power-on]*
 >
+> **It can also stay closed after HT READY has ended.** A [timing fault](4-firmware.md#two-timing-faults) loses about one relay command in 1,500. *[E: `write_race`]*
+>
 > It can also stay at "ready" if the ACU stops, or loses the bus, while it is closed. **Never let this contact alone switch on a detector's high voltage or open its window.** Add a vacuum gauge of your own, or a switch that the operator sets only after the PC program has started and HT READY has come once.
 
 | It means, after the first kV command | It does not mean |

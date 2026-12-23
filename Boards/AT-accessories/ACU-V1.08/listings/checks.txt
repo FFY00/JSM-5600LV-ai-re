@@ -136,6 +136,15 @@
    pass back to HV alone does not close them
    pass 6304 does
    pass 6384 (EVAC reports with bit 7 set) does not count as ready
+== send_queue_race   the 25 ms input timer (3260) reports an input change while the main program is inside 18A0. Offsets found by sweeps of 30 ms in steps of 10 us
+   pass version request (8-byte reply) and a device request at the same moment: queue broken for good in 6 of 16 offsets, 10 us apart
+   pass BCX command with a 4-byte reply: broken in 7 of 14 offsets
+   pass S1-3 and S1-4 only, 2-byte messages: the queue never breaks
+   pass but messages are lost or mixed in 2 of 16 offsets: 7501
+== write_race   3260 reads the inputs every 25 ms and moves the address latch, also while the main program writes an output. No input has to change. 6304 and 6301 in turn at random moments. The two random numbers were found by a search: 32 of 48,000 relay commands were lost
+   pass 6304 no. 59: the program notes HT READY, but the relays stay open
+   pass 6301 no. 62: the program notes "not ready", but the relays STAY CLOSED
+   pass still closed 5 s later. The next 63xx opens them
 == ht_relays_before_start   U24 (RY1, RY2) has no reset input: does the program set it before 6000? -1 = never written
    pass before 6000 only U21 is written. U24 and U20 keep what they had, also over 6301 and 6304
    pass after 6000 U24 is 00: both HT READY contacts open
@@ -171,4 +180,4 @@
    pass positions are still accepted while off
    pass off a second time: no 7200 answer
 
-140 checks in 33 groups, 0 failed
+147 checks in 35 groups, 0 failed

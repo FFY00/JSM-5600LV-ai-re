@@ -288,6 +288,53 @@ def ht_relays(r,so):
         if (R()==3)!=(v==4): s.ok(0,'63%02X'%v)
     s.ok(1,'only 6304 closes RY1 and RY2, all other 63xx open them'); s.do(0x63,4); s.do(0x44,4); s.ok(R()==3,'LV selected while closed: they stay closed'); s.do(0x63,4); s.ok(R()==0,'the next 63xx in LV opens them, also 6304'); s.do(0x44,2); s.ok(R()==0,'back to HV alone does not close them'); s.do(0x63,4); s.ok(R()==3,'6304 does')
     s.do(0x63,0x84); s.ok(R()==0,'6384 (EVAC reports with bit 7 set) does not count as ready'); return s
+def turn(s):
+    """one turn on the bus without the long pause of token(), so that the ACU stays in state F3"""
+    t=s.L.emu_now(); s.L.acu_rx(0x32); s.run(.003)
+    while s.m(0xf821)!=0xf3 and s.L.emu_now()-t<.045: s.run(.0005)
+    s.L.acu_rx(0x21); s.run(.003)
+def at(r,so,on,i0,i1,setup,cmd,off):
+    """inputs change from i0 to i1, and command cmd arrives at a chosen moment (off, in s) relative to the 25 ms input timer"""
+    s=up(r,so,*on,inputs=i0,eos=False); [s.do(*c) for c in setup]; s.token(4); s.set('rx_free',1); turn(s); s.take(); s.all=[]; s.set('inputs',i1); s.run(.03); turn(s); s.run(off)
+    s.frame(*cmd,wait=0); s.L.acu_rx(0x21); s.run(.03+.0015*(len(cmd)+5)); return s
+def sent(s):
+    """like take(), but bytes that are not a proper frame give '?' instead of an error"""
+    e=s.L.emu_ev(); b=[e[i].a for i in range(s.p,s.L.emu_nev()) if e[i].kind==1]; s.p=s.L.emu_nev(); o=[]; i=0
+    while i<len(b):
+        if b[i]!=0xf1 or i+1==len(b): i+=1; continue
+        n=b[i+1]; f=b[i+2:i+2+n]; o.append(bytes(f).hex().upper() if n<=8 and len(b)>i+2+n and (n+sum(f)+b[i+2+n])&255==0 else '?'); i+=n+3
+    return o
+def alive(s):
+    g=0
+    for _ in range(4):
+        s.frame(0x6f,0x32,wait=0); s.L.acu_rx(0x21); s.run(.0105); [turn(s) for _ in range(3)]; g+=sent(s)==['EF32010008981023']
+    return g==4
+@ck
+def send_queue_race(r,so):
+    """the 25 ms input timer (3260) reports an input change while the main program is inside 18A0. Offsets found by sweeps of 30 ms in steps of 10 us"""
+    def go(on,i0,i1,cmd,lo,hi):
+        o=[]
+        for k in range(lo,hi):
+            s=at(r,so,on,i0,i1,[],cmd,k*1e-5); [turn(s) for _ in range(8)]; m=sent(s); o.append((m,alive(s)))
+        return s,o
+    s,o=go((3,4),0xf3,0xe3,(0x6f,0x32),2504,2520); n=sum(not a for m,a in o); t=s; t.ok(n>=3,'version request (8-byte reply) and a device request at the same moment: queue broken for good in %d of 16 offsets, 10 us apart'%n)
+    s,o=go((1,4),0xf3,0xe3,(0x72,0x10,8,0),729,743); n=sum(not a for m,a in o); t.ok(n>=2,'BCX command with a 4-byte reply: broken in %d of 14 offsets'%n)
+    s,o=go((3,4),0xff,0xef,(0x63,4),2499,2515); w=[' '.join(m) for m,a in o]; t.ok(all(a for m,a in o),'S1-3 and S1-4 only, 2-byte messages: the queue never breaks'); bad=[x for x in w if sorted(x.split())!=sorted('7401 7521 7590 5A01'.split())]; t.ok(len(bad)>=1,'but messages are lost or mixed in %d of 16 offsets: %s'%(len(bad),', '.join(sorted(set(bad))))); return t
+@ck
+def write_race(r,so):
+    """3260 reads the inputs every 25 ms and moves the address latch, also while the main program writes an output. No input has to change.
+    6304 and 6301 in turn at random moments. The two random numbers were found by a search: 32 of 48,000 relay commands were lost"""
+    import random
+    def go(seed,n):
+        R=random.Random(seed); s=up(r,so,3,inputs=0xf3); s.set('rx_free',1); s.token(10); bad=[]
+        for i in range(n):
+            v=1 if i%2 else 4; turn(s); s.run(R.random()*.0251); s.frame(0x63,v,wait=0); s.L.acu_rx(0x21); s.run(.012)
+            if s.L.acu_latch(2)&3!=(3 if v==4 else 0): bad.append((i,v))
+        return s,bad
+    s,b=go(11,59); s.eq((b,s.L.acu_latch(2)&3,s.m(0xf866)),([(58,4)],0,1),'6304 no. 59: the program notes HT READY, but the relays stay open'); q=s.res
+    s,b=go(8,62); s.res=q; s.eq((b,s.L.acu_latch(2)&3,s.m(0xf866)),([(61,1)],3,0),'6301 no. 62: the program notes "not ready", but the relays STAY CLOSED')
+    for _ in range(200): turn(s); s.run(.02)
+    a=s.L.acu_latch(2)&3; s.do(0x63,2); s.eq((a,s.L.acu_latch(2)&3),(3,0),'still closed 5 s later. The next 63xx opens them'); return s
 @ck
 def ht_relays_before_start(r,so):
     """U24 (RY1, RY2) has no reset input: does the program set it before 6000? -1 = never written"""

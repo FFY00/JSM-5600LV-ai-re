@@ -174,6 +174,33 @@ Messages 7204, 7230 to 7238, 99xx and 9Axx are not answered. *[E: `bcx_steps_and
 
 The PC program has log texts for the same items (`BcxMode`, `PcdWarning`, `EsitfPort`, `EsitfErr`, `VsitfStatus`, `VentLockMode`), which supports the meanings above. *[PC: SEMMGR32.EXE]*
 
+## Two timing faults
+
+Every 25 ms a timer interrupt reads the inputs (3260). It uses the same send queue and the same internal bus as the main program, and neither is protected against that. Both faults were made to happen in the emulator with the real firmware. Neither has been seen on a real board.
+
+**1. The send queue can break.** The same fault was found in [EOS](../../CD-electron-optics/EOS-V1.34/4-firmware.md). The interrupt sends a message when an option input changes: a device asks for external scan, stops asking, or changes its video input, or the cup moves. If the main program is putting its own message in the queue at that moment, the two overwrite each other. *[F: 3260 calls 0E28 at 32DE–34F0; 18A0 reads the write position at 18FA and stores it at 1970; E: `send_queue_race`]*
+
+| Message of the main program | Result |
+|---|---|
+| 2 bytes, for example 7401 (block venting) | The queue survives, but messages are lost or mixed. In one case 7401, 7521, 7590 and 5A01 were all replaced by a single 7501. **EVAC then never hears of the vent lock** |
+| 4 bytes (BCX answers) or 8 bytes (version answer) | **The queue breaks.** The ACU sends wrong or empty messages at its turns, some of them about 150 characters (0.2 s) long |
+
+- With a broken queue the ACU still carries out commands, but its own reports no longer arrive, the vent lock included.
+- In most cases nothing repaired it in the emulator: not 80 more requests, not 6000, not a new log-in. The queue is only cleared at 0E6E, so it needs a reset or power-off. In a few cases it recovered after some more messages.
+- The dangerous time is about 0.07 ms, and an input must change in the same 25 ms step. **So it is very rare.** With only S1-3 and S1-4 ON, the version request is the only command that can break the queue.
+
+**2. An output command can be lost.** The interrupt changes the address on the internal bus while it reads the inputs. If the main program is writing an output at that moment, the byte goes to the wrong address. **No input has to change for this.** *[F: 2410 and 25CC both set P1 and P3; E: `write_race`]*
+
+| Output | Lost or wrong, commands at random moments |
+|---|---|
+| HT READY relays (63xx) | 32 of 48,000 |
+| PCD cup (7300, 7301) | 38 of 36,000 |
+| DMASW (7600, 7601) | 19 of 36,000 |
+| BCX position, one DAC (7212) | 56 of 36,000 |
+| External scan channel (7510–7512) | 23 of 36,000 |
+
+The program believes the output was set, and answers as usual. The next command for the same output repairs it. **With HT READY it matters most: the contacts can stay closed after the vacuum was lost,** until EVAC reports its next state.
+
 ## Running the tools
 
 Run from the project folder. `acu_board.c` uses the emulator core in `Output/Tools`.

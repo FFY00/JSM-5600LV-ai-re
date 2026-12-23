@@ -197,6 +197,8 @@ As a test, plug the A-10 cable straight into FH9. A machine without an ACU is wi
 | DAC, analog switch or −5 V failure | Never checked |
 | +5 V from AT20 or AT8 lost while running | All inputs read as open: `73 02`, `75 20`, `5A 00`, and at HT READY `74 01`. Looks as if every external unit had been unplugged at once *[S; E]* |
 | Its own message was lost because the queue was full | Not noticed. Needs six messages without a turn |
+| **One output command lost** by a timing fault, about once in 1,000 commands | Not noticed. **The HT READY contacts can stay closed although HT is no longer ready.** The next command for that output repairs it *[E: `write_race`]* |
+| **Send queue broken** by a timing fault, very rare | Commands still work, but the ACU's own messages are wrong or missing, the vent lock included. Reset or power-off *([details](4-firmware.md#two-timing-faults))* |
 | RS485 lost while running | After 0.11 s of silence it tries to join again. Outputs keep their last state. Inputs still act on its own switches. Waiting messages are sent later *[E: `bus_lost_and_back`]* |
 
 The board has no fault codes and no error LED.

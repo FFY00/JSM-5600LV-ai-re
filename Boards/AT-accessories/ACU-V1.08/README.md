@@ -31,6 +31,7 @@ The ACU ("attachment CPU") is the interface board for **optional equipment**: ex
 11. **If the board dies while running, the whole bus stops,** and with it every command to the microscope, until it is back. *[E: `real_bus`]*
 12. **Where the board is wired as drawn, EVAC gets its power through it.** Sheet 61 routes LV-PS A-10 to AT6, and AT7 on to the EVAC board. A bad contact at AT6 or AT7 looks like a dead EVAC board. In the photo AT7 is empty. *[S: 61, 65; P]*
 13. **In the photo AT13 is empty.** That is the video input for external scan. As drawn, an external system could then move the beam but would receive no image. *[P; S: 61, 64]*
+14. **Two rare timing faults.** About one output command in 1,000 is lost without notice, so the HT READY contacts can stay closed after the vacuum was lost. Much more rarely the ACU's messages, the vent lock included, stop arriving until a reset. [Details](4-firmware.md#two-timing-faults). *[E: `write_race`, `send_queue_race`; not seen on a real board]*
 
 ## How far to trust each statement
 
@@ -67,7 +68,7 @@ Nothing here has been measured on the microscope. The schematics carry handwritt
 
 - **Disassembly:** all 5,766 instructions match rizin's H8/300 disassembler in operation, registers and branch targets. Apart from vectors and tables, only a few bytes of the arithmetic library are never reached.
 - **Pins and addresses:** the MCU ports, the GAL equations and the firmware's bus addresses agree with each other and with the drawing.
-- **Behaviour:** 19 emulator scenarios and [140 pass or fail checks](listings/checks.txt), among them every order of the vent lock, external scan and PCD events up to a fixed length. None met an unknown instruction. The emulator follows the GAL equations, but has no analog parts.
+- **Behaviour:** 19 emulator scenarios and [147 pass or fail checks](listings/checks.txt), among them every order of the vent lock, external scan and PCD events up to a fixed length. None met an unknown instruction. The emulator follows the GAL equations, but has no analog parts.
 - **With the other boards:** [one simulated wire](listings/real-bus.txt) with the real programs of FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21 and EVAC V2.01.
 - **Completeness:** every routine, table and variable has a name and a purpose.
 - **Names:** the BCX calibration names come from the PC file `ADJUST.INI`, whose ten entries have values close to the ten firmware defaults.

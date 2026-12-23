@@ -12,9 +12,10 @@ int inputs=0xff;     /* U29: bit0 PCD in, bit2 RY3, bit3 RY4, bits 4-6 ES_SL0-2,
 int latch[3]={-1,-1,-1};              /* U20, U21, U24 */
 int dac[4]={-1,-1,-1,-1}; static int in[4]; /* hor gain, hor offset, vert gain, vert offset */
 static int addr=0xff; static u8 q[4096]; static int qh,qt; static u64 rxnext;
+int rx_free=0;   /* 1: receive also while the program sends its silent timing characters (driver off), as the real chip does. Needed to hit an exact moment */
 void acu_rx(int b){q[qt++&4095]=b;} int acu_rxleft(void){return qt-qh;}
 int acu_latch(int i){return latch[i];} int acu_dac(int i){return dac[i];}
-static void board_reset(void){int i;for(i=0;i<3;i++)latch[i]=-1;for(i=0;i<4;i++)dac[i]=-1,in[i]=0;addr=0xff;qh=qt=0;rxnext=0;}
+static void board_reset(void){int i;for(i=0;i<3;i++)latch[i]=-1;for(i=0;i<4;i++)dac[i]=-1,in[i]=0;addr=0xff;qh=qt=0;rxnext=0;rx_free=0;}
 /* P3: bits 0-3 board code, bit4 /AL, bit5 /WE, bit6 /RD, bit7 0 = internal bus */
 static int cod(u8 p3){int c=p3&15; return (p3&0x80)||c>2?-1:c;}
 static u8 board_read(u16 a,u8 v){
@@ -44,7 +45,7 @@ static void board_write(u16 a,u8 v){
 /* 18A0 queues a message: r6l = length, first stack argument = pointer to the bytes */
 static void board_step(void){ if(pc==0x18a0){u16 p=rd16(R[7]+2);int n=R[6]&0xff,i;lg(6,n,0);for(i=0;i<n;i++)lg(7,M[(u16)(p+i)],0);} }
 static void board_time(void){
-  if(qh<qt&&cyc>=rxnext&&cyc>=txdone&&!I_&&(M[0xFFDA]&0x50)==0x50&&!(M[0xFFBB]&1)){
+  if(qh<qt&&cyc>=rxnext&&(rx_free||cyc>=txdone)&&!I_&&(M[0xFFDA]&0x50)==0x50&&!(M[0xFFBB]&1)){
     M[0xFFDD]=q[qh++&4095];M[0xFFDC]|=0x40;rxnext=cyc+12000;lg(2,M[0xFFDD],0);irq(28);}
 }
 static int board_adc(int ch){return 0;}

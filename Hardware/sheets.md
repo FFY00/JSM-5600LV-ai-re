@@ -49,8 +49,8 @@ Every sheet of the JEOL circuit diagram book for the JSM-5500, 5600 and 5600LV, 
 | 38 | CH | SCAN GEN 4/4: rotation socket, outputs | PK02134 | 1994-06-24 |  | [Page](../Boards/CH-scan-generator/circuits.md) |
 | 39 | DD | DETECTOR: photomultiplier, regulators | PK02140 | 1994-07-06 | B 2000-04-25 | [Page](../Boards/DH-video-control/README.md#detector-unit-dd) |
 | 40 | DH | VIDEO CTRL 1/3: interface, supplies | PK02143 | 1994-07-04 | D 1998-12 | [Page](../Boards/DH-video-control/README.md) |
-| 41 | DH | VIDEO CTRL 2/3: control voltages | PK02143 | 1994-07-04 |  | [Page](../Boards/DH-video-control/README.md) |
-| 42 | DH | VIDEO CTRL 3/3: video path | PK02143 | 1994-07-04 |  | [Page](../Boards/DH-video-control/README.md) |
+| 41 | DH | VIDEO CTRL 2/3: inputs, video path, contrast and brightness, photomultiplier control | PK02143 | 1994-07-04 |  | [Page](../Boards/DH-video-control/README.md) |
+| 42 | DH | VIDEO CTRL 3/3: controls of the backscatter detector, second detector voltage | PK02143 | 1994-07-04 |  | [Page](../Boards/DH-video-control/README.md) |
 | 43 | FF | EVAC: valves, pipes, cables | PK02150 | 1994-03-22 | D 1999-12-27 | [Page](cables.md#vacuum) |
 | 44 | FH | EVAC CTRL 1/3: processor, resets | PK02151 | 1994-03-23 | C 2000-04-11 | [Page](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) |
 | 45 | FH | EVAC CTRL 2/3: valve drivers, HT READY | PK02151 | 1994-03-23 |  | [Page](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) |

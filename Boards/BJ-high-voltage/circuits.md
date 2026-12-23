@@ -104,7 +104,7 @@ VR1 was 2 MΩ and VR2 20 MΩ before revision E (1998-12-01). A machine with an o
 | Between | Expect | Meaning if different |
 |---|---|---|
 | Each power transistor of BH (on the chassis: TR1 and TR3 on BH10, TR5 on BH12, TR6 on BH13, TR7 on BH15, TR8 on BH16, TR9 on BH18), collector to emitter | No short in either direction except a diode | Shorted transistor. The most likely failure in this unit *[I]* |
-| BJ7, BJ4 pins to 0 V | No short | Shorted capacitor or regulator |
+| Supply pins to 0 V, plugs pulled, measured on the board: BJ7 8, 6, 3, 2 to TM1, and BJ4 8, 6, 3, 2 to TM1. The other pins of both plugs are 0 V themselves | No short | Shorted capacitor or regulator |
 | BH11 plug, ends of each filament transformer winding | A few Ω or less | Open primary |
 | Gun filament, its two contacts, with the filament assembly taken out of the gun | About 1 Ω or less *[I]* | Broken filament |
 | The same two contacts on the tank side, without the filament | About 164 Ω *[S: 11; C]* | R201 or R202 open, or a break in the gun cable |

@@ -94,20 +94,27 @@ Without a name it runs everything, which takes about 4 minutes.
 **Can V2.07 itself be ruled out as the cause? No, but nothing points to it.**
 
 - **The A10 fault does not matter while the chip runs.** Pin 67 is address A10 only in the programmer. In the machine the processor reads its program inside the chip, and pin 67 is the VV3 output. *[Proven, H8/338 manual]*
-- **The 2022 stop came from a running program.** It passed the 10 s self-test and stopped at 10.46 s. V2.01 with the same switches stops at 10.45 s with fault 37, because S2-5 was ON. *[Inferred match]*
-- **S2 has been corrected since.** Whether a pump-down was tried after that is not known.
+- **The 2022 stop came from a running program.** It passed the 10 s self-test and stopped at 10.46 s. V2.01 with the switches **of that time** (S2-5 ON) stops at 10.45 s with fault 37. *[Inferred match]*
+- **S2 has been corrected since.** It now has only 1 and 7 ON, so the airlock path that gave fault 37 no longer runs. Whether a pump-down was tried after the change is not known.
 - **Still possible:** a damaged VV3 output, or a fault in the unread half. *[Unknown]*
 
-**Would V2.01 help the diagnosis?** Yes, as a second opinion, because all its fault codes are known. It would not find a fault that V2.07 hides from the machine's sensors, and it costs a new chip. Try the original first and compare:
+**Would V2.01 help the diagnosis?** Yes, as a second opinion, because all its fault codes are known. It would not find a fault that V2.07 hides from the machine's sensors, and it costs a new chip. Try the original first and compare.
 
-| Seen on FH after LD3 lights | Meaning in V2.01 |
+**With the switches as they are now (S2-1 and S2-7 ON, S2-5 and S2-6 OFF), the 2022 fault 37 cannot recur, and neither can fault 0A.** Both need switches that are now off. So the self-test should pass at ~10 s. These are V2.01 emulator times for a **cold** start; V2.07 should be close, but that is inferred.
+
+| Seen on FH after LD3 lights (cold start, S2-1 and S2-7 ON) | Meaning in V2.01 |
 |---|---|
-| Stops at 10.05 s | Fault 0A: S2-1 and S2-6 both ON |
-| Stops at 10.45 s | Fault 37: S2-5 ON without an airlock |
-| VV3 stays dark, stops at about 12.8 s, 0.3 s after VV3 should light | Fault 31: VV3 output (pin 67), driver, coil or cable |
-| VV3 lights and pumping goes on | The VV3 output works |
+| FT1 lights at ~10 s, then VV4, then V1, and it carries on | Normal. The self-test passed |
+| Stops within ~1 s | 01 water, or 09 gauge open |
+| Stops at ~1.6 s | 07 RP1, or 12/13 (V5 or V8 monitor) |
+| Stops at ~5 s | Self-test: 0B (V1/V2/V3/V6/V7 on at rest, or V5/V8 off), 0C (V4 not closed), **0D (FT1/VV2/VV3/VV4 on at rest, or VV5 off)**, 0E (VV1 not closed) |
+| Stops at ~7.6 s | 08 RP2 |
+| Passes 10 s, then stops ~15 min in **as PRE EVAC starts**, with VV3 never lighting | **31: VV3 will not switch on** (output pin 67, driver U5, coil, cable) |
+| ~3 min into EVAC (so ~18 min in), V7 lit, V4 never opens | 27 |
+| Vents by itself after 7 min of PRE EVAC | 05 |
+| VV3 lights when PRE EVAC starts and pumping goes on | The VV3 output works |
 
-The times assume V4 and VV1 move at the speed used in the simulator. V2.07 should be close, but that is inferred.
+**Cold start, not hot.** The self-test (0A–0F, 01, 07–09, 12, 13) is in the first ~10 s. The pumping checks (VV3 at 31, V4 at 27, SET-L at 05) come only after the **15-minute DP warm-up**, when V2, V3 and VV3 are first used. On a cold start nothing happens to VV3 at 12.8 s; that figure is a hot-start number and does not apply here.
 
 If the original pumps down normally, there is no reason to change the chip.
 
@@ -175,12 +182,12 @@ Do steps 1 and 2 with the **original chip**. Go on only if it fails and the reas
 2. S2-1 and S2-7 ON, all others OFF.
 3. Cooling water running, column closed, no sample that matters.
 4. **Disable HT by unplugging BJ1** (the HT READY cable) with the power off. An open contact means "not ready", so the HT board refuses HT. Follow the [warnings for the HT board](../../BJ-high-voltage/HT-V1.21/3-troubleshooting.md) first. **Never bridge BJ1.**
-5. Film the FH LEDs from the moment of switching on.
+5. Film the FH LEDs from the moment of switching on, **and keep filming until pumping starts or it stops.** The decisive VV3 step is about 15 minutes in, at the start of PRE EVAC, not in the first few seconds.
 
 **2. Pump-down with the original chip**
 
 1. Switch on and start from a **cold DP**. The warm-up then takes at least 15 minutes with V4 closed.
-2. Compare the first 15 seconds with the table in [part 4](#4-the-failed-pump-down).
+2. The self-test is the first ~10 s; compare it with the table in [part 4](#4-the-failed-pump-down). Then **wait out the 15-minute warm-up and watch PRE EVAC**, because VV3 is first used there. Film the whole way through.
 3. Stop conditions are below.
 
 **3. Changing the chip, only if needed**

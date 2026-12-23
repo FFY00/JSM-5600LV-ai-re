@@ -158,11 +158,12 @@ There is no −15 V. *[S: 35]*
 
 | Revision | Date | Change that can be read |
 |---|---|---|
-| A, B | 1998-01-30, 1998-03-30 | |
+| A | 1998-01-30 | R48 10 → 4.99 kΩ: twice the range of the vertical position *[S: 36; C]* |
+| B | 1998-03-30 | |
 | C | 1998-10-16 | References ±3.75 → ±3.0 V, R8 1.33 → 1.62 kΩ |
-| D | 1999-01-23 | |
+| D | 1999-01-23 | R101 moved from +3.0 V to −3.0 V, so the fixed offset of the horizontal position changes sign *[S: 36]* |
 | E | 2000-04-07 | Op amps U6, U16, U18, U25 082 → 4558. D8, D9 changed |
-| F | 2000-04-25 | |
+| F | 2000-04-25 | R51 2.49 → 4.22 kΩ and R68 to 10 kΩ, old value hard to read: a smaller vertical scan. The mark also stands above the timing resistors, so the split into 50 and 60 Hz paths probably came with it *[S: 36; I]* |
 | G | 2000-05-12 | EMP function added |
 | H | 2000-06-14 | R99 1.5 kΩ to U5, sheet 37 |
 | I | 2000-08-11 | R102 added in series with R71, R78 2.87 → 2.67 kΩ, U35 PA00498C |

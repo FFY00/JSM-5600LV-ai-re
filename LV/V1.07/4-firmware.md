@@ -1,0 +1,164 @@
+# Firmware reference
+
+Addresses are ROM addresses in `Output/Firmware/FP/LV-FP-U9-V1.07-PS00015.bin`. Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+
+## Processor
+
+| Item | Value |
+|---|---|
+| MCU | H8/338. The EVAC guide has the [memory map and manual link](../../EVAC/V2.01/4-firmware.md#processor) |
+| Program | 0114–3E43, tables 3E44–4243. The rest is empty (FF) |
+| RAM used | F780–F8CA, all cleared at reset (0128) |
+| TMR0 | 26.7 ms tick. Compare A: control step |
+| TMR1 | 1.67 ms tick. Compare A: gauge and needle search. Compare B: delays |
+| A/D | AN0 to AN3 scanned. AN4 alone during start-up |
+| Interrupts used | IRQ0, TMR0, TMR1, serial port 0, A/D |
+| Watchdog | None in this chip or on the board. A hung program stays hung until reset |
+
+## RS485 messages
+
+Bus address 31. The driver is of the same family as [EVAC's](../../EVAC/V2.01/4-firmware.md#rs485-bus). Data frames have no destination, so every board hears every message. Numbers are hex. The second word is a 16-bit parameter unless one byte is shown.
+
+### Received
+
+| Message | Meaning | Condition | Address |
+|---|---|---|---|
+| 4404 / 4402 | LV mode on / off | | 3990, 39C2 |
+| 6303, 6304 | EVAC, HT READY: resume | | 3BBA |
+| 6305, 4304 | VENT, vent accepted: suspend | | 3C9C |
+| 4324 / 4322 | Vent option on / off | | 3D7A, 3D88 |
+| 4311 / 4310 | VV2 about to open / close: needle to 255 / back | Vent option on | 3DE4, 3D9A |
+| 7104 0004 / 0002 | From EVAC: VV2 closed / open | | 3216 |
+| 7100 0001 / 0000 | Automatic / manual | | 38D0 |
+| 7105 pppp | Target in Pa. 1 = lowest | Automatic and LV | 3AD6 |
+| 7101 0001 | Start the search | **Neither is checked** | 369A |
+| 7101 other | Only answers 7101 0002, **does not stop the search** | | 3704 |
+| 7106 00pp | Needle to position pp | Manual and LV | 2B60 |
+| 7116 0001 / 00FF | Needle one step up / down | Manual and LV | 2B10 |
+| 7102 0000 / 0001 | Orifice 800 µm / 400 µm. A change stops automatic | | 3138 |
+| 7103 | Release a valve lock | | 35CE |
+| 7140 ii gg pp | Write table entry ii: gauge code, needle position. ii = FF fills in between | | 3270 |
+| 7141 ii | Read entry ii. FF = all, which takes 3 s and drops messages meanwhile | | 3352 |
+| 7142 01 / 00 | Learning run on / off | On: LV, not suspended | 34EA |
+| 7143 01 / 00 | Time limit off / on | | 3496 |
+| 6F31 | Version request | | 3B7E |
+
+- **7101 without a target moves the needle once,** even in HV mode. After reset the target is 0 and the result is unpredictable. *[F: 3A9E, 369A; E: `no_4404`]*
+
+### Sent
+
+| Message | Meaning |
+|---|---|
+| 7100 0004 / 0002 | Automatic / manual |
+| 7101 0004 / 0002 | Search started / stopped |
+| 7102 0004 / 0002 | Orifice 400 / 800 µm set |
+| 7104 0001 / 0000 | **To EVAC: close / open VV2** |
+| 7107 pppp | Chamber pressure in Pa, **or the target** once settled in automatic |
+| 4314 / 4312 | Vent option: needle opened / put back |
+| 7108 0001 / FFFF / 0000 | Pressure going up / down / settled |
+| 7109 0001 / 0000 | Motor cut off, position out of range / cleared |
+| 710A | Automatic timed out |
+| 710B pppp | Too many reversals at this target while learning |
+| 7142, 7143 04 / 02 | Learning run, time limit off: on / off |
+| 7183 | Lock released |
+| 7185 pppp | Target accepted. **EVAC also acts on it:** 0001 stops VV2 from opening, anything else allows it (EVAC V2.07 8306) |
+| 7186 00pp | Needle position |
+| 71C1 ii gg pp, 71CF | Table entry, end of table |
+| EF31 0100 0701 0209 | Version 1.07, 2001-02-09. *[The split into version and date is I]* |
+
+7107 is sent from power-on until the first 4402, and again after the next 6303 or 6304 in LV mode. *[E: `hv_reports`]*
+
+## Routines
+
+| Address | Purpose |
+|---|---|
+| 1A6C | Main loop: one message, then time limit, learning run and control step |
+| 3954 | Message handler, also used during start-up. 71xx goes through a jump table at 3A6C |
+| 3BBA, 3C9C, 3D66 | Resume, suspend, vent option |
+| 1C0E, 2CB2 | Start-up, needle search |
+| 1DE4 | Ports and timers |
+| 1B5A, 1E6C | A/D interrupt, motor cut-off interrupt |
+| 1B9A | 5.3 s tick |
+| 1ED2 | Start of a search: first jump |
+| 21E0, 259A, 2426 | Control step, coarse part, fine part |
+| 2AF8 | Manual moves |
+| 2112, 2184 | Write DAC A (position), DAC B (offset) |
+| 2BEE, 2DB6 | Pressure report, 16-sample average |
+| 2E6C, 2FF0 | Look up, store learned position |
+| 3724 | Learning run |
+| 1798, 1906, 0C34 | Send word with parameter, queue a message, read a message |
+
+**Never called:** 2D38, a faster pressure watch that would block needle moves above 250 Pa. It looks unfinished. *[F: no reference to it]*
+
+All names are in [`listings/names.txt`](listings/names.txt) and are used in the pseudo-C.
+
+## Variables
+
+| RAM | Meaning |
+|---|---|
+| F838, F839, F83A, F83B | A/D: gauge, position, vent, motor |
+| F83C | Needle target, 0 to 255 |
+| F83E, F83D | Averaged gauge code, value at the last step |
+| F842, F840 | Requested target, target in use, in Pa |
+| F844 | Steps since start, compared with 59 or 89 |
+| F847 | LV mode |
+| F848 | Suspended |
+| F849 | Settled |
+| F84B | 0 idle, 1 automatic, 2 manual |
+| F84C | Search running |
+| F84D | Orifice: 1 = 800 µm, 2 = 400 µm |
+| F84F | EVAC reports VV2 closed |
+| F850 | Direction |
+| F852, F853 | Time limit off, learning run on |
+| F780, F781 | Reversals, last direction |
+| F792 | Manual limit with 800 µm, 140 at reset |
+| F8B9 | Time limit in steps, 59 or 89 |
+| F8BB | Vent option on |
+| F8BC | Needle hold: 1 put back by 4310 (cleared by the next message), 2 held open by 4311 |
+| F855–F886, F887–F8B8 | Learned table, 50 entries each: gauge codes, needle positions |
+
+**Learned table entries:** 0 to 24 are 10 to 130 Pa in steps of 5. 25 to 38 are 140 to 270 Pa in steps of 10. 39 to 49 hold the last results at other pressures. *[F: 2FF0–3102]*
+
+## Constants
+
+| Rule | Value | Address |
+|---|---|---|
+| Control step | 200 × 26.7 ms = 5.33 s | 1B44, 3C16 |
+| Time limit | 59 steps, 315 s | 3AAC |
+| Time limit after reset or vent, until the next start | 89 steps, 475 s | 1A6E, 3CCE |
+| Motor amplifier "balanced" | codes 70 to 90 hex | 2CDC |
+| Start-up search limit | 9C40 hex, acts as 0. See [start-up](2-operation.md#why-the-search-does-not-run) | 1CC0 |
+| Position in range | codes 11 to EF hex | 1E80 |
+| Vented | AN3 under 10 hex | 3CB6 |
+
+## Making the listing again
+
+The message handler uses a jump table that the disassembler does not follow, so its entries are given by hand:
+
+```bash
+python3 -B Tools/h8dis.py Firmware/FP/LV-FP-U9-V1.07-PS00015.bin /tmp/lv107.asm 3a90 3a9e 3ab6 3ac2 3aca 3ad6 3afc 3b1e 3b40 3b5a 3b64 3b6e
+```
+
+## Running the emulator
+
+From the `Output` folder. Only the two libraries are written, to `/tmp`.
+
+```bash
+gcc -O2 -shared -fPIC -o /tmp/lv107_board.so LV/V1.07/tools/lv_board.c -lm
+```
+
+```bash
+python3 -B LV/V1.07/tools/lv_sim.py Firmware/FP/LV-FP-U9-V1.07-PS00015.bin /tmp/lv107_board.so auto_27
+```
+
+With the EVAC firmware beside it. This has to be V2.01 until there is a complete dump of V2.07:
+
+```bash
+gcc -O2 -shared -fPIC -o /tmp/evac_board.so EVAC/V2.01/tools/evac_board.c -lm
+```
+
+```bash
+python3 -B LV/V1.07/tools/lv_sim.py Firmware/FP/LV-FP-U9-V1.07-PS00015.bin /tmp/lv107_board.so --evac Firmware/FH/EVAC-FH-U16-V2.01-PS00009.bin /tmp/evac_board.so repeat_lv
+```
+
+Without a scenario name, all run, in under 30 seconds. Every scenario checks its own result and prints PASS or FAIL. Put measured values for the needle and chamber in `board_reset` in `lv_board.c`.

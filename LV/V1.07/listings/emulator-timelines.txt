@@ -1,0 +1,1807 @@
+LV firmware V1.07 run by LV/V1.07/tools/lv_sim.py. Seconds since reset. Firmware decisions and delays are real; needle speed, chamber response and the plant are invented.
+Second part: EVAC firmware V2.01 runs beside it (the V2.07 dump is incomplete) and each board receives the other's messages.
+
+===== start: Power-on with the needle at code 200: no search, driven to 0
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  send 71860000
+    6.00  ## PASS start-up over in 0.34 s
+    6.00  ## PASS target 0, needle driven from 200 to 0
+
+===== start_patched: Same, with the time limit at 1CC2 changed from 9C40 to 7FFF in memory only: the search works
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+   14.40  needle found at start = 1
+   14.40  motor connected
+   14.40  orifice (1=800, 2=400) = 1
+   14.42  ## PASS start-up finished
+   14.42  ## (needle search steps not listed)
+   14.42  send 718600C8
+   15.42  ## PASS found the needle at 200 (is 200) after 14.4 s
+
+===== start_message: LV mode message in the first 0.3 s is obeyed, then forgotten when start-up ends
+    0.00  manual limit with 800 um = 140
+    0.10  ## receive 4404 LV mode
+    0.10  control (1 auto, 2 manual) = 2
+    0.10  LV mode = 1
+    0.12  send 71000002
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  control (1 auto, 2 manual) = 0
+    0.34  LV mode = 0
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  send 71860000
+    3.20  ## PASS answered, but not in LV mode afterwards
+
+===== auto_27: Automatic, 27 Pa
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71000001 automatic
+    3.54  control (1 auto, 2 manual) = 1
+    3.56  send 71000004
+    3.64  ## receive 7105001B go to 27 Pa
+    3.66  send 7185001B
+    3.74  ## receive 71010001 start
+    3.74  search running = 1
+    3.74  needle target 28
+    3.76  send 71080001
+    3.76  send 71010004
+    5.08  send 71070008 (8 Pa)
+    5.92  send 7107000C (12 Pa)
+    6.76  send 7107000F (15 Pa)
+    7.60  send 71070011 (17 Pa)
+    8.44  send 71070013 (19 Pa)
+    9.28  send 71070014 (20 Pa)
+   10.12  send 71070016 (22 Pa)
+   10.96  send 71070017 (23 Pa)
+   12.64  send 71070018 (24 Pa)
+   13.48  send 71070019 (25 Pa)
+   14.40  needle target 24
+   18.52  send 71070018 (24 Pa)
+   25.07  needle target 25
+   27.76  send 71070019 (25 Pa)
+   35.73  needle target 26
+   46.40  settled = 1
+   46.40  needle target 27
+   46.42  ## PASS settled
+   46.42  send 71080000
+   46.42  send 7107001B (27 Pa)
+   49.58  send 7107001B (27 Pa)
+  106.42  ## PASS pressure 26.0 Pa
+
+===== auto_curve_off: Automatic, 30 then 60 then 30 Pa, real pressure 25 % below the ROM curve
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71000001 automatic
+    3.54  control (1 auto, 2 manual) = 1
+    3.56  send 71000004
+    3.64  ## receive 7105001E go to 30 Pa
+    3.66  send 7185001E
+    3.74  ## receive 71010001 start
+    3.74  search running = 1
+    3.74  needle target 31
+    3.76  send 71080001
+    3.76  send 71010004
+    5.92  send 7107000A (10 Pa)
+    6.76  send 7107000C (12 Pa)
+    7.60  send 7107000E (14 Pa)
+    8.44  send 71070010 (16 Pa)
+    9.28  send 71070011 (17 Pa)
+   10.12  send 71070012 (18 Pa)
+   10.96  send 71070013 (19 Pa)
+   11.80  send 71070014 (20 Pa)
+   13.48  send 71070015 (21 Pa)
+   16.84  send 71070016 (22 Pa)
+   25.07  needle target 32
+   25.08  send 7108FFFF
+   26.08  send 71070017 (23 Pa)
+   35.73  needle target 34
+   38.68  send 71070018 (24 Pa)
+   46.40  needle target 36
+   48.74  send 71070019 (25 Pa)
+   57.07  needle target 38
+   57.98  send 7107001A (26 Pa)
+   62.18  send 7107001B (27 Pa)
+   67.73  needle target 39
+   67.74  send 71080001
+   73.10  send 7107001C (28 Pa)
+   78.40  needle target 40
+   89.07  settled = 1
+   89.07  needle target 41
+   89.08  ## PASS settled in 86 s
+   89.08  send 71080000
+   89.08  send 7107001E (30 Pa)
+   89.90  send 7107001E (30 Pa)
+   94.08  ## PASS pressure 29.0 Pa
+   94.08  ## receive 71000001 automatic
+   94.10  send 71000004
+   94.18  ## receive 7105003C go to 60 Pa
+   94.20  send 7185003C
+   94.28  ## receive 71010001 start
+   94.28  settled = 0
+   94.28  needle target 63
+   94.30  send 71080001
+   94.30  send 71010004
+   94.94  send 7107001E (30 Pa)
+   95.78  send 71070021 (33 Pa)
+   96.62  send 71070023 (35 Pa)
+   97.46  send 71070025 (37 Pa)
+   98.30  send 71070026 (38 Pa)
+   99.14  send 71070028 (40 Pa)
+   99.98  send 71070029 (41 Pa)
+  100.82  send 7107002A (42 Pa)
+  102.50  send 7107002B (43 Pa)
+  104.18  send 7107002C (44 Pa)
+  104.93  needle target 61
+  115.60  needle target 62
+  115.60  send 7108FFFF
+  126.27  needle target 68
+  126.86  send 7107002D (45 Pa)
+  128.54  send 7107002E (46 Pa)
+  129.38  send 7107002F (47 Pa)
+  131.90  send 71070030 (48 Pa)
+  138.62  send 71070031 (49 Pa)
+  147.60  needle target 69
+  158.27  needle target 75
+  158.78  send 71070032 (50 Pa)
+  159.62  send 71070033 (51 Pa)
+  161.30  send 71070034 (52 Pa)
+  162.98  send 71070035 (53 Pa)
+  168.02  send 71070036 (54 Pa)
+  179.60  needle target 76
+  184.82  send 71070037 (55 Pa)
+  190.27  needle target 78
+  194.06  send 71070038 (56 Pa)
+  200.93  needle target 79
+  200.94  send 71080001
+  203.30  send 71070039 (57 Pa)
+  211.60  needle target 80
+  216.74  send 7107003A (58 Pa)
+  222.27  needle target 81
+  232.93  settled = 1
+  232.93  needle target 82
+  232.94  ## PASS settled in 139 s
+  232.94  send 71080000
+  232.94  send 7107003C (60 Pa)
+  233.54  send 7107003C (60 Pa)
+  237.94  ## PASS pressure 59.0 Pa
+  237.94  ## receive 71000001 automatic
+  237.96  send 71000004
+  238.04  ## receive 7105001E go to 30 Pa
+  238.06  send 7185001E
+  238.14  ## receive 71010001 start
+  238.14  settled = 0
+  238.14  needle target 41
+  238.16  send 7108FFFF
+  238.16  send 71010004
+  239.42  send 71070036 (54 Pa)
+  240.26  send 71070031 (49 Pa)
+  241.10  send 7107002D (45 Pa)
+  241.94  send 7107002A (42 Pa)
+  242.78  send 71070028 (40 Pa)
+  243.62  send 71070026 (38 Pa)
+  244.46  send 71070024 (36 Pa)
+  245.30  send 71070023 (35 Pa)
+  246.14  send 71070022 (34 Pa)
+  246.98  send 71070021 (33 Pa)
+  247.82  send 71070020 (32 Pa)
+  249.50  send 7107001F (31 Pa)
+  252.02  send 7107001E (30 Pa)
+  257.90  send 7107001D (29 Pa)
+  270.13  settled = 1
+  270.14  ## PASS settled in 32 s
+  270.14  send 71080000
+  270.14  send 7107001E (30 Pa)
+  275.14  ## PASS pressure 29.3 Pa
+
+===== auto_1pa: Lowest setting: VV2 closed instead of regulating
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71000001 automatic
+    3.54  control (1 auto, 2 manual) = 1
+    3.56  send 71000004
+    3.64  ## receive 71050001 go to 1 Pa
+    3.66  send 71850001
+    3.74  ## receive 71010001 start
+    3.74  search running = 1
+    3.74  needle target 10
+    3.76  send 71040001
+    3.76  send 7108FFFF
+    3.76  send 71010004
+    3.76  EVAC says VV2 closed = 1
+    4.24  send 71070001 (1 Pa)
+   14.40  settled = 1
+   14.40  needle target 0
+   14.42  send 71080000
+   43.84  ## PASS VV2 closed, needle target 0
+   43.84  ## receive 71000001 automatic
+   43.86  send 71000004
+   43.94  ## receive 7105001E go to 30 Pa
+   43.96  send 7185001E
+   44.04  ## receive 71010001 start
+   44.04  settled = 0
+   44.04  needle target 31
+   44.06  send 71040000
+   44.06  send 71080001
+   44.06  send 71010004
+   44.06  EVAC says VV2 closed = 0
+   44.06  needle target 37
+   44.08  send 7108FFFF
+   44.54  send 71070007 (7 Pa)
+   45.14  ## PASS VV2 open again
+
+===== timeout: A leak keeps the pressure above the target: gives up
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    2.56  send 71070014 (20 Pa)
+    3.40  send 71070021 (33 Pa)
+    3.54  ## receive 71000001 automatic
+    3.54  control (1 auto, 2 manual) = 1
+    3.56  send 71000004
+    3.64  ## receive 71050014 go to 20 Pa
+    3.66  send 71850014
+    3.74  ## receive 71010001 start
+    3.74  search running = 1
+    3.76  send 7108FFFF
+    3.76  send 71010004
+    4.24  send 7107002B (43 Pa)
+    5.08  send 71070033 (51 Pa)
+    5.92  send 7107003A (58 Pa)
+    6.76  send 71070040 (64 Pa)
+    7.60  send 71070044 (68 Pa)
+    8.44  send 71070048 (72 Pa)
+    9.28  send 7107004B (75 Pa)
+   10.12  send 7107004D (77 Pa)
+   10.96  send 7107004F (79 Pa)
+   11.80  send 71070050 (80 Pa)
+   12.64  send 71070052 (82 Pa)
+   13.48  send 71070053 (83 Pa)
+   15.16  send 71070054 (84 Pa)
+   16.00  send 71070055 (85 Pa)
+   18.52  send 71070056 (86 Pa)
+   22.72  send 71070057 (87 Pa)
+   35.74  send 71080001
+  318.40  control (1 auto, 2 manual) = 2
+  318.40  search running = 0
+  318.40  ## PASS timeout 710A after 315 s
+  318.40  send 71000002
+  318.40  send 710A
+
+===== timeout_off: Same with the timeout switched off by 7143
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    2.56  send 71070014 (20 Pa)
+    3.40  send 71070021 (33 Pa)
+    3.54  ## receive 714301 
+    3.56  send 714304
+    3.64  ## receive 71000001 automatic
+    3.64  control (1 auto, 2 manual) = 1
+    3.66  send 71000004
+    3.74  ## receive 71050014 go to 20 Pa
+    3.76  send 71850014
+    3.84  ## receive 71010001 start
+    3.84  search running = 1
+    3.86  send 7108FFFF
+    3.86  send 71010004
+    4.24  send 7107002B (43 Pa)
+    5.08  send 71070033 (51 Pa)
+    5.92  send 7107003A (58 Pa)
+    6.76  send 71070040 (64 Pa)
+    7.60  send 71070044 (68 Pa)
+    8.44  send 71070048 (72 Pa)
+    9.28  send 7107004B (75 Pa)
+   10.12  send 7107004D (77 Pa)
+   10.96  send 7107004F (79 Pa)
+   11.80  send 71070050 (80 Pa)
+   12.64  send 71070052 (82 Pa)
+   13.48  send 71070053 (83 Pa)
+   15.16  send 71070054 (84 Pa)
+   16.00  send 71070055 (85 Pa)
+   18.52  send 71070056 (86 Pa)
+   22.72  send 71070057 (87 Pa)
+   35.86  send 71080001
+  603.95  ## PASS no timeout in 600 s
+
+===== limit: Position signal leaves its window: motor cut off, then recovery by 7103
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71000001 automatic
+    3.54  control (1 auto, 2 manual) = 1
+    3.56  send 71000004
+    3.64  ## receive 7105001B go to 27 Pa
+    3.66  send 7185001B
+    3.74  ## receive 71010001 start
+    3.74  search running = 1
+    3.74  needle target 28
+    3.76  send 71080001
+    3.76  send 71010004
+    5.08  send 71070008 (8 Pa)
+    5.92  send 7107000C (12 Pa)
+    6.76  send 7107000F (15 Pa)
+    7.60  send 71070011 (17 Pa)
+    8.44  send 71070013 (19 Pa)
+    9.28  send 71070014 (20 Pa)
+   10.12  send 71070016 (22 Pa)
+   10.96  send 71070017 (23 Pa)
+   12.64  send 71070018 (24 Pa)
+   13.48  send 71070019 (25 Pa)
+   14.40  needle target 24
+   18.52  send 71070018 (24 Pa)
+   23.84  ## position signal to 0.04 V
+   23.84  motor CUT OFF, LD1 on
+   23.86  send 71090001
+   25.07  needle target 25
+   25.84  ## PASS reported 7109 0001, motor off
+   25.84  ## signal good again
+   35.73  needle target 26
+   45.84  ## PASS stays off by itself
+   45.84  ## receive 7103 release
+   45.84  motor connected
+   45.84  needle target 100
+   45.84  search running = 0
+   45.84  control (1 auto, 2 manual) = 2
+   45.86  send 7183
+   45.86  send 71090000
+   45.86  send 71010002
+   45.86  send 71000002
+   47.06  send 7107001F (31 Pa)
+   47.90  send 7107002B (43 Pa)
+   48.74  send 71070036 (54 Pa)
+   49.58  send 7107003E (62 Pa)
+   50.42  send 71070044 (68 Pa)
+   50.94  ## PASS motor on, needle target 100
+
+===== limit_400: Release after a lock with the 400 um orifice
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71020001 400 um
+    3.54  orifice (1=800, 2=400) = 2
+    3.56  send 71020004
+    3.64  ## receive 7103 release
+    3.64  needle target 220
+    3.66  send 7183
+    3.66  send 71090000
+    5.08  send 7107000C (12 Pa)
+    5.92  send 7107001D (29 Pa)
+    6.74  ## PASS needle target 220
+
+===== limit_glitch: Cut-off trips while the A/D value is good: the motor is reconnected at once
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71060028 position 40
+    3.54  needle target 40
+    5.08  send 7107000B (11 Pa)
+    5.65  motor CUT OFF, LD1 on
+    5.65  motor connected
+    5.66  send 71090000
+    5.92  send 71070010 (16 Pa)
+    6.64  ## PASS reconnected, 7109 0000
+
+===== limit_standing: 7103 while the position signal is still bad: the motor is connected with no protection
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## position signal to 0.04 V
+    3.55  motor CUT OFF, LD1 on
+    3.56  send 71090001
+    5.54  ## receive 7103 release
+    5.54  motor connected
+    5.54  needle target 100
+    5.56  send 7183
+    5.56  send 71090000
+    6.76  send 7107000B (11 Pa)
+    7.60  send 71070018 (24 Pa)
+    8.44  send 71070026 (38 Pa)
+    9.28  send 71070031 (49 Pa)
+   10.12  send 7107003A (58 Pa)
+   10.96  send 71070042 (66 Pa)
+   11.80  send 71070048 (72 Pa)
+   12.64  send 7107004D (77 Pa)
+   13.48  send 71070050 (80 Pa)
+   14.32  send 71070054 (84 Pa)
+   15.16  send 71070056 (86 Pa)
+   16.00  send 71070058 (88 Pa)
+   16.84  send 7107005A (90 Pa)
+   17.68  send 7107005B (91 Pa)
+   18.52  send 7107005C (92 Pa)
+   19.36  send 7107005D (93 Pa)
+   20.20  send 7107005E (94 Pa)
+   21.88  send 7107005F (95 Pa)
+   23.56  send 71070060 (96 Pa)
+   25.64  ## PASS motor on for 20 s, no new report
+
+===== manual: Manual: step, absolute position, 800 um limit, lowest position
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71160001 up
+    3.54  needle target 1
+    3.64  ## PASS one step up
+    3.64  ## receive 711600FF down
+    3.64  needle target 0
+    3.74  ## PASS one step down
+    3.74  ## receive 710600C8 position 200
+    3.74  needle target 140
+    3.84  ## PASS held to 140 with 800 um
+    3.84  ## receive 71020001 400 um
+    3.84  orifice (1=800, 2=400) = 2
+    3.86  send 71020004
+    3.94  ## receive 710600C8 position 200
+    3.94  needle target 200
+    4.04  ## PASS 200 allowed with 400 um
+    4.04  ## receive 71060000 position 0
+    4.04  needle target 0
+    7.14  ## receive 71060000 position 0 again
+    7.16  send 71040001
+    7.16  EVAC says VV2 closed = 1
+    7.60  send 71070001 (1 Pa)
+    8.24  ## PASS VV2 closed on the second request at 0
+    8.24  ## receive 71060003 
+    8.24  needle target 3
+    8.26  send 71040000
+    8.26  EVAC says VV2 closed = 0
+    8.44  send 71070007 (7 Pa)
+    9.34  ## PASS VV2 open from 3 up
+
+===== vent: Vent and pump down again while regulating
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71000001 automatic
+    3.54  control (1 auto, 2 manual) = 1
+    3.56  send 71000004
+    3.64  ## receive 7105001B go to 27 Pa
+    3.66  send 7185001B
+    3.74  ## receive 71010001 start
+    3.74  search running = 1
+    3.74  needle target 28
+    3.76  send 71080001
+    3.76  send 71010004
+    5.08  send 71070008 (8 Pa)
+    5.92  send 7107000C (12 Pa)
+    6.76  send 7107000F (15 Pa)
+    7.60  send 71070011 (17 Pa)
+    8.44  send 71070013 (19 Pa)
+    9.28  send 71070014 (20 Pa)
+   10.12  send 71070016 (22 Pa)
+   10.96  send 71070017 (23 Pa)
+   12.64  send 71070018 (24 Pa)
+   13.48  send 71070019 (25 Pa)
+   14.40  needle target 24
+   18.52  send 71070018 (24 Pa)
+   25.07  needle target 25
+   27.76  send 71070019 (25 Pa)
+   35.73  needle target 26
+   46.40  settled = 1
+   46.40  needle target 27
+   46.42  ## receive 6305 VENT
+   46.42  send 71080000
+   46.42  send 7107001B (27 Pa)
+   46.42  suspended = 1
+   46.42  settled = 0
+   46.44  send 71080001
+   46.52  ## PASS suspended
+  106.52  ## PASS silent while vented
+  106.52  ## receive 6303 EVAC
+  106.52  suspended = 0
+  107.16  send 7107010E (270 Pa)
+  117.17  needle target 26
+  127.84  needle target 20
+  127.84  send 71080001
+  131.52  send 710700E1 (225 Pa)
+  132.36  send 710700BB (187 Pa)
+  133.20  send 7107009C (156 Pa)
+  134.04  send 71070081 (129 Pa)
+  134.88  send 7107006E (110 Pa)
+  135.72  send 7107005C (92 Pa)
+  136.56  send 7107004F (79 Pa)
+  137.40  send 71070044 (68 Pa)
+  138.24  send 7107003B (59 Pa)
+  139.08  send 71070033 (51 Pa)
+  139.92  send 7107002E (46 Pa)
+  140.76  send 71070029 (41 Pa)
+  141.60  send 71070025 (37 Pa)
+  142.44  send 71070022 (34 Pa)
+  143.28  send 71070020 (32 Pa)
+  144.12  send 7107001E (30 Pa)
+  144.96  send 7107001C (28 Pa)
+  145.80  send 7107001B (27 Pa)
+  146.64  send 7107001A (26 Pa)
+  147.48  send 71070019 (25 Pa)
+  148.32  send 71070018 (24 Pa)
+  149.16  send 71070017 (23 Pa)
+  151.68  send 71070016 (22 Pa)
+  155.88  send 71070015 (21 Pa)
+  159.84  needle target 21
+  159.84  send 7108FFFF
+  162.60  send 71070016 (22 Pa)
+  170.51  needle target 23
+  172.68  send 71070017 (23 Pa)
+  176.88  send 71070018 (24 Pa)
+  181.17  needle target 24
+  181.18  send 71080001
+  191.84  needle target 25
+  195.36  send 71070019 (25 Pa)
+  202.51  needle target 26
+  213.17  settled = 1
+  213.17  needle target 27
+  213.18  ## PASS settles again by itself
+  213.18  send 71080000
+  213.18  send 7107001B (27 Pa)
+
+===== glitch_at_0: Cut-off trips with the needle at rest at 0, as after every power-on: the firmware calls that out of range
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.55  motor CUT OFF, LD1 on
+    3.56  send 71090001
+    4.54  ## PASS motor stays off, 7109 0001
+
+===== no_4404: 4404 missed: a target is refused, and start runs once without one
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 6304 
+    1.44  ## receive 71000001 automatic
+    1.44  control (1 auto, 2 manual) = 1
+    1.46  send 71000004
+    1.56  ## receive 7105001B go to 27 Pa
+    1.66  ## receive 71010001 start
+    1.66  search running = 1
+    1.68  send 7108FFFF
+    1.68  send 71010004
+   61.76  ## PASS target ignored
+   61.76  ## PASS needle target 0, requested pressure 0
+
+===== shows_target: Settled in automatic: the board reports the target, not the reading
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71000001 automatic
+    3.54  control (1 auto, 2 manual) = 1
+    3.56  send 71000004
+    3.64  ## receive 7105001E go to 30 Pa
+    3.66  send 7185001E
+    3.74  ## receive 71010001 start
+    3.74  search running = 1
+    3.74  needle target 31
+    3.76  send 71080001
+    3.76  send 71010004
+    5.92  send 7107000A (10 Pa)
+    6.76  send 7107000C (12 Pa)
+    7.60  send 7107000E (14 Pa)
+    8.44  send 71070010 (16 Pa)
+    9.28  send 71070011 (17 Pa)
+   10.12  send 71070012 (18 Pa)
+   10.96  send 71070013 (19 Pa)
+   11.80  send 71070014 (20 Pa)
+   13.48  send 71070015 (21 Pa)
+   16.84  send 71070016 (22 Pa)
+   25.07  needle target 32
+   25.08  send 7108FFFF
+   26.08  send 71070017 (23 Pa)
+   35.73  needle target 34
+   38.68  send 71070018 (24 Pa)
+   46.40  needle target 36
+   48.74  send 71070019 (25 Pa)
+   57.07  needle target 38
+   57.98  send 7107001A (26 Pa)
+   62.18  send 7107001B (27 Pa)
+   67.73  needle target 39
+   67.74  send 71080001
+   73.10  send 7107001C (28 Pa)
+   78.40  needle target 40
+   89.07  settled = 1
+   89.07  needle target 41
+   89.08  send 71080000
+   89.08  send 7107001E (30 Pa)
+   89.90  send 7107001E (30 Pa)
+  149.08  ## PASS reports {30}, model pressure 29.2 Pa
+  149.08  ## receive 71000000 manual
+  149.08  search running = 0
+  149.08  control (1 auto, 2 manual) = 2
+  149.10  send 71010002
+  149.10  send 71000002
+  150.38  send 7107001E (30 Pa)
+  153.74  send 7107001F (31 Pa)
+  159.18  ## PASS manual reports the reading again
+
+===== auto_idle: Automatic selected but not started after a reset: reports 20 Pa whatever the pressure is
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71060064 position 100
+    3.54  needle target 100
+    3.64  ## receive 71000001 automatic
+    3.64  control (1 auto, 2 manual) = 1
+    3.66  send 71000004
+    5.08  send 71070014 (20 Pa)
+    5.92  send 71070014 (20 Pa)
+    6.76  send 71070014 (20 Pa)
+    7.60  send 71070014 (20 Pa)
+    8.44  send 71070014 (20 Pa)
+    9.28  send 71070014 (20 Pa)
+   10.12  send 71070014 (20 Pa)
+   10.96  send 71070014 (20 Pa)
+   11.80  send 71070014 (20 Pa)
+   12.64  send 71070014 (20 Pa)
+   13.48  send 71070014 (20 Pa)
+   14.32  send 71070014 (20 Pa)
+   15.16  send 71070014 (20 Pa)
+   16.00  send 71070014 (20 Pa)
+   16.84  send 71070014 (20 Pa)
+   18.52  send 71070014 (20 Pa)
+   19.36  send 71070014 (20 Pa)
+   21.88  send 71070014 (20 Pa)
+   23.74  ## PASS reports {20}, model pressure 96 Pa
+
+===== disturbed: Large leak after settling: the board leaves 'settled' and the time limit runs again
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71000001 automatic
+    3.54  control (1 auto, 2 manual) = 1
+    3.56  send 71000004
+    3.64  ## receive 7105001B go to 27 Pa
+    3.66  send 7185001B
+    3.74  ## receive 71010001 start
+    3.74  search running = 1
+    3.74  needle target 28
+    3.76  send 71080001
+    3.76  send 71010004
+    5.08  send 71070008 (8 Pa)
+    5.92  send 7107000C (12 Pa)
+    6.76  send 7107000F (15 Pa)
+    7.60  send 71070011 (17 Pa)
+    8.44  send 71070013 (19 Pa)
+    9.28  send 71070014 (20 Pa)
+   10.12  send 71070016 (22 Pa)
+   10.96  send 71070017 (23 Pa)
+   12.64  send 71070018 (24 Pa)
+   13.48  send 71070019 (25 Pa)
+   14.40  needle target 24
+   18.52  send 71070018 (24 Pa)
+   25.07  needle target 25
+   27.76  send 71070019 (25 Pa)
+   35.73  needle target 26
+   46.40  settled = 1
+   46.40  needle target 27
+   46.42  send 71080000
+   46.42  send 7107001B (27 Pa)
+   49.58  send 7107001B (27 Pa)
+   76.42  ## leak of 60 Pa
+   77.30  send 7107001B (27 Pa)
+   78.14  send 7107001B (27 Pa)
+   78.40  settled = 0
+   78.40  needle target 26
+   78.40  send 71080001
+   78.98  send 71070035 (53 Pa)
+   79.82  send 7107003B (59 Pa)
+   80.66  send 71070040 (64 Pa)
+   81.50  send 71070044 (68 Pa)
+   82.34  send 71070047 (71 Pa)
+   83.18  send 7107004A (74 Pa)
+   84.02  send 7107004C (76 Pa)
+   84.86  send 7107004E (78 Pa)
+   85.70  send 7107004F (79 Pa)
+   86.54  send 71070050 (80 Pa)
+   87.38  send 71070051 (81 Pa)
+   88.22  send 71070052 (82 Pa)
+   89.07  needle target 23
+   89.90  send 71070053 (83 Pa)
+   94.10  send 71070054 (84 Pa)
+   96.42  ## PASS no longer settled
+   99.73  needle target 17
+  100.82  send 71070053 (83 Pa)
+  101.66  send 71070052 (82 Pa)
+  103.34  send 71070051 (81 Pa)
+  105.02  send 71070050 (80 Pa)
+  109.22  send 7107004F (79 Pa)
+  121.07  needle target 11
+  122.66  send 7107004E (78 Pa)
+  123.50  send 7107004D (77 Pa)
+  126.02  send 7107004C (76 Pa)
+  130.22  send 7107004B (75 Pa)
+  142.40  needle target 5
+  143.66  send 7107004A (74 Pa)
+  144.50  send 71070049 (73 Pa)
+  146.18  send 71070048 (72 Pa)
+  147.86  send 71070047 (71 Pa)
+  152.06  send 71070046 (70 Pa)
+  350.40  control (1 auto, 2 manual) = 2
+  350.40  search running = 0
+  350.40  ## PASS timeout after 274 s
+  350.40  send 71000002
+  350.40  send 710A
+
+===== stop_ignored: 7101 0000 is answered as stopped, but the search goes on
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    2.56  send 71070014 (20 Pa)
+    3.40  send 71070021 (33 Pa)
+    3.54  ## receive 71000001 automatic
+    3.54  control (1 auto, 2 manual) = 1
+    3.56  send 71000004
+    3.64  ## receive 71050014 go to 20 Pa
+    3.66  send 71850014
+    3.74  ## receive 71010001 start
+    3.74  search running = 1
+    3.76  send 7108FFFF
+    3.76  send 71010004
+    4.24  send 7107002B (43 Pa)
+    5.08  send 71070033 (51 Pa)
+    5.92  send 7107003A (58 Pa)
+    6.76  send 71070040 (64 Pa)
+    7.60  send 71070044 (68 Pa)
+    8.44  send 71070048 (72 Pa)
+    9.28  send 7107004B (75 Pa)
+   10.12  send 7107004D (77 Pa)
+   10.96  send 7107004F (79 Pa)
+   11.80  send 71070050 (80 Pa)
+   12.64  send 71070052 (82 Pa)
+   13.48  send 71070053 (83 Pa)
+   13.84  ## receive 71010000 stop
+   13.86  send 71010002
+   13.94  ## PASS answers stopped
+   13.94  ## PASS search still running
+
+===== manual_limit: The 800 um manual limit follows learned positions for 130 and 140 Pa
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 710600C8 position 200
+    3.54  needle target 140
+    3.64  ## PASS limit 140 after reset
+    3.64  ## receive 714018A078 entry 24: position 120
+    3.74  ## receive 714019AA8C entry 25: position 140
+    3.74  manual limit with 800 um = 130
+    3.84  ## receive 710600C8 position 200
+    3.84  needle target 130
+    3.96  ## PASS limit now 130
+
+===== vent_accepted: 4304 (vent accepted) already suspends the control
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71000001 automatic
+    3.54  control (1 auto, 2 manual) = 1
+    3.56  send 71000004
+    3.64  ## receive 7105001B go to 27 Pa
+    3.66  send 7185001B
+    3.74  ## receive 71010001 start
+    3.74  search running = 1
+    3.74  needle target 28
+    3.76  send 71080001
+    3.76  send 71010004
+    5.08  send 71070008 (8 Pa)
+    5.92  send 7107000C (12 Pa)
+    6.76  send 7107000F (15 Pa)
+    7.60  send 71070011 (17 Pa)
+    8.44  send 71070013 (19 Pa)
+    9.28  send 71070014 (20 Pa)
+   10.12  send 71070016 (22 Pa)
+   10.96  send 71070017 (23 Pa)
+   12.64  send 71070018 (24 Pa)
+   13.48  send 71070019 (25 Pa)
+   14.40  needle target 24
+   18.52  send 71070018 (24 Pa)
+   23.84  ## receive 4304 
+   23.84  suspended = 1
+   23.86  send 71080001
+   23.94  ## PASS suspended
+
+===== vent_option_off: 4311 and 4310 without 4324 do nothing
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71060028 position 40
+    3.54  needle target 40
+    3.64  ## receive 4311 
+    3.74  ## receive 4310 
+    4.84  ## PASS needle target stays 40, no answer
+
+===== vent_option: Vent option on, while regulating: needle fully open for 4311, back for 4310, then control resumes
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 4324 option on
+    3.54  vent option = 1
+    3.64  ## receive 71000001 automatic
+    3.64  control (1 auto, 2 manual) = 1
+    3.66  send 71000004
+    3.74  ## receive 7105001B go to 27 Pa
+    3.76  send 7185001B
+    3.84  ## receive 71010001 start
+    3.84  search running = 1
+    3.84  needle target 28
+    3.86  send 71080001
+    3.86  send 71010004
+    5.08  send 71070008 (8 Pa)
+    5.92  send 7107000B (11 Pa)
+    6.76  send 7107000E (14 Pa)
+    7.60  send 71070011 (17 Pa)
+    8.44  send 71070013 (19 Pa)
+    9.28  send 71070014 (20 Pa)
+   10.12  send 71070016 (22 Pa)
+   10.96  send 71070017 (23 Pa)
+   12.64  send 71070018 (24 Pa)
+   13.48  send 71070019 (25 Pa)
+   14.51  needle target 24
+   18.52  send 71070018 (24 Pa)
+   25.17  needle target 25
+   28.60  send 71070019 (25 Pa)
+   35.84  needle target 26
+   46.51  settled = 1
+   46.51  needle target 27
+   46.52  ## receive 4304 vent accepted
+   46.52  send 71080000
+   46.52  send 7107001B (27 Pa)
+   46.52  suspended = 1
+   46.52  settled = 0
+   46.54  send 71080001
+   46.62  ## receive 4311 VV2 about to open
+   46.62  needle target 255
+   46.62  needle hold (1 closed, 2 open) = 2
+   46.64  send 4314
+   51.72  ## PASS needle driven to 255, answer 4314
+   51.72  ## receive 4310 VV2 about to close
+   51.72  needle target 27
+   51.72  needle hold (1 closed, 2 open) = 1
+   51.74  send 4312
+   56.82  ## PASS needle back at 27, answer 4312
+   56.82  ## receive 6305 VENT
+   56.82  needle hold (1 closed, 2 open) = 0
+   56.84  send 71080001
+   86.92  ## receive 6303 EVAC
+   86.92  suspended = 0
+   87.46  send 7107010E (270 Pa)
+   97.57  needle target 26
+  108.24  needle target 20
+  108.24  send 71080001
+  111.82  send 710700E6 (230 Pa)
+  112.66  send 710700BF (191 Pa)
+  113.50  send 7107009D (157 Pa)
+  114.34  send 71070084 (132 Pa)
+  115.18  send 7107006F (111 Pa)
+  116.02  send 7107005E (94 Pa)
+  116.86  send 71070050 (80 Pa)
+  117.70  send 71070045 (69 Pa)
+  118.54  send 7107003C (60 Pa)
+  119.38  send 71070034 (52 Pa)
+  120.22  send 7107002F (47 Pa)
+  121.06  send 71070029 (41 Pa)
+  121.90  send 71070025 (37 Pa)
+  122.74  send 71070022 (34 Pa)
+  123.58  send 71070020 (32 Pa)
+  124.42  send 7107001E (30 Pa)
+  125.26  send 7107001C (28 Pa)
+  126.10  send 7107001B (27 Pa)
+  126.94  send 7107001A (26 Pa)
+  127.78  send 71070019 (25 Pa)
+  128.62  send 71070018 (24 Pa)
+  129.46  send 71070017 (23 Pa)
+  131.98  send 71070016 (22 Pa)
+  136.18  send 71070015 (21 Pa)
+  140.24  needle target 21
+  140.24  send 7108FFFF
+  142.90  send 71070016 (22 Pa)
+  150.91  needle target 23
+  152.98  send 71070017 (23 Pa)
+  157.18  send 71070018 (24 Pa)
+  161.57  needle target 24
+  161.58  send 71080001
+  172.24  needle target 25
+  175.66  send 71070019 (25 Pa)
+  182.91  needle target 26
+  193.57  settled = 1
+  193.57  needle target 27
+  193.58  ## PASS settles again
+  193.58  send 71080000
+  193.58  send 7107001B (27 Pa)
+
+===== vent_option_cut: Vent option on, manual control, 4310 lost: the needle stays fully open after the next pump-down
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 4324 option on
+    3.54  vent option = 1
+    3.64  ## receive 71060050 position 80
+    3.64  needle target 80
+    5.08  send 7107000C (12 Pa)
+    5.92  send 71070019 (25 Pa)
+    6.74  ## receive 4304 
+    6.74  suspended = 1
+    6.76  send 71070023 (35 Pa)
+    6.84  ## receive 4311 
+    6.84  needle target 255
+    6.84  needle hold (1 closed, 2 open) = 2
+    6.86  send 4314
+   11.94  ## receive 6305 
+   17.04  ## receive 6303 
+   17.04  suspended = 0
+   17.04  needle hold (1 closed, 2 open) = 0
+   17.14  ## receive 6304 
+   17.16  send 71070040 (64 Pa)
+   17.90  send 710700F9 (249 Pa)
+   18.74  send 710700FD (253 Pa)
+   19.58  send 71070101 (257 Pa)
+   20.42  send 71070104 (260 Pa)
+   21.26  send 71070107 (263 Pa)
+   22.94  send 7107010A (266 Pa)
+   25.46  send 7107010C (268 Pa)
+   28.82  send 7107010E (270 Pa)
+   47.24  ## PASS needle at 255, board remembers 80
+   47.24  ## receive 71160001 one step up
+   47.24  needle target 81
+   48.12  send 7107010A (266 Pa)
+   48.96  send 710700FF (255 Pa)
+   49.80  send 710700E8 (232 Pa)
+   50.34  ## PASS one step puts it at 81
+
+===== hv_reports: 4402 stops the pressure reports
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    4.34  ## PASS reports before
+    4.34  ## receive 4402 HV mode
+    4.36  send 71040000
+    4.36  send 71010002
+   34.44  ## PASS none after
+
+===== gauge_open: Gauge signal reads zero
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 71000001 automatic
+    3.54  control (1 auto, 2 manual) = 1
+    3.56  send 71000004
+    3.64  ## receive 7105001E go to 30 Pa
+    3.66  send 7185001E
+    3.74  ## receive 71010001 start
+    3.74  search running = 1
+    3.74  needle target 31
+    3.76  send 71080001
+    3.76  send 71010004
+   14.40  needle target 37
+   14.42  send 7108FFFF
+   25.07  needle target 43
+   35.73  needle target 49
+   46.40  needle target 55
+   57.07  needle target 61
+   67.73  needle target 67
+   78.40  needle target 73
+   89.07  needle target 79
+   99.73  needle target 85
+  110.40  needle target 91
+  121.07  needle target 97
+  131.73  needle target 103
+  142.40  needle target 109
+  153.07  needle target 115
+  163.73  needle target 121
+  174.40  needle target 127
+  185.07  needle target 133
+  195.73  needle target 139
+  206.40  needle target 145
+  217.07  needle target 151
+  227.73  needle target 157
+  238.40  needle target 163
+  249.07  needle target 169
+  259.73  needle target 175
+  270.40  needle target 181
+  281.07  needle target 187
+  291.73  needle target 193
+  302.40  needle target 199
+  313.07  needle target 205
+  318.40  control (1 auto, 2 manual) = 2
+  318.40  search running = 0
+  318.40  send 71000002
+  318.40  send 710A
+  403.84  ## PASS timeout 710A
+  403.84  ## PASS needle was driven open to 205
+
+===== learn: Learning run, 800 um
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 4404 LV mode
+    1.34  control (1 auto, 2 manual) = 2
+    1.34  LV mode = 1
+    1.36  send 71000002
+    1.44  ## receive 6304 HT READY
+    1.46  send 71070007 (7 Pa)
+    3.54  ## receive 714201 learn
+    3.54  learning = 1
+    3.54  control (1 auto, 2 manual) = 1
+    3.54  search running = 1
+    3.54  needle target 10
+    3.56  send 714204
+    3.56  send 71000004
+    3.56  send 7185000A
+    3.56  send 7108FFFF
+    3.56  send 71010004
+    5.08  send 71070008 (8 Pa)
+    5.92  send 71070009 (9 Pa)
+    6.76  send 7107000A (10 Pa)
+    7.60  send 7107000B (11 Pa)
+   10.12  send 7107000C (12 Pa)
+   14.19  needle target 4
+   15.16  send 7107000A (10 Pa)
+   16.00  send 71070009 (9 Pa)
+   17.68  send 71070008 (8 Pa)
+   20.20  send 71070007 (7 Pa)
+   24.85  needle target 8
+   26.08  send 71070008 (8 Pa)
+   26.92  send 71070009 (9 Pa)
+   27.76  send 7107000A (10 Pa)
+   46.19  settled = 1
+   46.19  settled = 0
+   46.20  send 71080000
+   46.20  send 7107000A (10 Pa)
+   46.52  needle target 19
+   46.54  send 71850014
+   46.54  send 71080001
+   46.54  send 71010004
+   47.06  send 7107000B (11 Pa)
+   47.90  send 7107000D (13 Pa)
+   48.74  send 7107000E (14 Pa)
+   49.58  send 7107000F (15 Pa)
+   52.10  send 71070010 (16 Pa)
+   67.84  needle target 20
+   70.58  send 71070011 (17 Pa)
+   78.51  needle target 21
+   83.18  send 71070012 (18 Pa)
+   89.17  needle target 22
+   99.84  settled = 1
+   99.84  needle target 23
+   99.84  settled = 0
+   99.84  send 71080000
+   99.84  send 71070014 (20 Pa)
+  100.17  needle target 31
+  100.18  send 7185001E
+  100.18  send 71080001
+  100.18  send 71010004
+  100.82  send 71070013 (19 Pa)
+  101.66  send 71070015 (21 Pa)
+  102.50  send 71070016 (22 Pa)
+  103.34  send 71070017 (23 Pa)
+  105.86  send 71070018 (24 Pa)
+  121.49  needle target 32
+  121.50  send 7108FFFF
+  124.34  send 71070019 (25 Pa)
+  132.16  needle target 34
+  136.94  send 7107001A (26 Pa)
+  142.83  needle target 35
+  142.84  send 71080001
+  153.49  needle target 36
+  154.58  send 7107001B (27 Pa)
+  164.16  needle target 37
+  165.50  send 7107001C (28 Pa)
+  174.83  needle target 38
+  177.26  send 7107001D (29 Pa)
+  185.49  settled = 1
+  185.49  settled = 0
+  185.50  send 71080000
+  185.50  send 7107001E (30 Pa)
+  185.83  needle target 43
+  185.84  send 71850028
+  185.84  send 71080001
+  185.84  send 71010004
+  187.34  send 7107001E (30 Pa)
+  188.18  send 7107001F (31 Pa)
+  189.86  send 71070020 (32 Pa)
+  207.15  needle target 44
+  207.16  send 7108FFFF
+  210.02  send 71070021 (33 Pa)
+  217.81  needle target 46
+  219.26  send 71070022 (34 Pa)
+  228.48  needle target 48
+  229.34  send 71070023 (35 Pa)
+  231.02  send 71070024 (36 Pa)
+  239.15  needle target 49
+  239.16  send 71080001
+  241.94  send 71070025 (37 Pa)
+  249.81  needle target 50
+  254.54  send 71070026 (38 Pa)
+  260.48  needle target 51
+  271.15  settled = 1
+  271.15  needle target 52
+  271.15  settled = 0
+  271.16  send 71080000
+  271.16  send 71070028 (40 Pa)
+  271.48  needle target 53
+  271.48  send 71850032
+  271.48  send 71080001
+  271.48  send 71010004
+  272.18  send 71070027 (39 Pa)
+  273.86  send 71070028 (40 Pa)
+  282.13  needle target 55
+  282.14  send 7108FFFF
+  283.10  send 71070029 (41 Pa)
+  288.14  send 7107002A (42 Pa)
+  292.80  needle target 57
+  294.86  send 7107002B (43 Pa)
+  303.47  needle target 59
+  304.10  send 7107002C (44 Pa)
+  307.46  send 7107002D (45 Pa)
+  314.13  needle target 61
+  315.86  send 7107002E (46 Pa)
+  324.80  needle target 62
+  324.80  send 71080001
+  325.94  send 7107002F (47 Pa)
+  335.47  needle target 63
+  336.86  send 71070030 (48 Pa)
+  346.13  needle target 64
+  348.62  send 71070031 (49 Pa)
+  356.80  settled = 1
+  356.80  settled = 0
+  356.80  send 71080000
+  356.80  send 71070032 (50 Pa)
+  357.13  needle target 75
+  357.14  send 7185003C
+  357.14  send 71080001
+  357.14  send 71010004
+  357.86  send 71070033 (51 Pa)
+  358.70  send 71070035 (53 Pa)
+  359.54  send 71070036 (54 Pa)
+  360.38  send 71070038 (56 Pa)
+  362.06  send 71070039 (57 Pa)
+  367.10  send 7107003A (58 Pa)
+  378.45  needle target 76
+  389.12  settled = 1
+  389.12  needle target 77
+  389.12  settled = 0
+  389.12  send 71080000
+  389.12  send 7107003C (60 Pa)
+  389.45  needle target 89
+  389.46  send 71850046
+  389.46  send 71080001
+  389.46  send 71010004
+  389.78  send 7107003B (59 Pa)
+  390.62  send 7107003E (62 Pa)
+  391.46  send 71070041 (65 Pa)
+  392.30  send 71070042 (66 Pa)
+  393.14  send 71070043 (67 Pa)
+  393.98  send 71070044 (68 Pa)
+  397.34  send 71070045 (69 Pa)
+  410.77  settled = 1
+  410.77  settled = 0
+  410.78  send 71080000
+  410.78  send 71070046 (70 Pa)
+  411.11  needle target 100
+  411.12  send 71850050
+  411.12  send 71080001
+  411.12  send 71010004
+  411.62  send 71070046 (70 Pa)
+  412.46  send 71070049 (73 Pa)
+  413.30  send 7107004A (74 Pa)
+  414.14  send 7107004B (75 Pa)
+  414.98  send 7107004C (76 Pa)
+  415.82  send 7107004D (77 Pa)
+  420.86  send 7107004E (78 Pa)
+  432.43  needle target 101
+  443.09  settled = 1
+  443.09  needle target 102
+  443.09  settled = 0
+  443.10  send 71080000
+  443.10  send 71070050 (80 Pa)
+  443.43  needle target 114
+  443.44  send 7185005A
+  443.44  send 71080001
+  443.44  send 71010004
+  443.54  send 7107004F (79 Pa)
+  444.38  send 71070052 (82 Pa)
+  445.22  send 71070054 (84 Pa)
+  446.06  send 71070056 (86 Pa)
+  446.90  send 71070057 (87 Pa)
+  448.58  send 71070058 (88 Pa)
+  451.10  send 71070059 (89 Pa)
+  464.75  settled = 1
+  464.75  settled = 0
+  464.76  send 71080000
+  464.76  send 7107005A (90 Pa)
+  465.08  needle target 125
+  465.08  send 71850064
+  465.08  send 71080001
+  465.08  send 71010004
+  466.22  send 7107005C (92 Pa)
+  467.06  send 7107005E (94 Pa)
+  467.90  send 7107005F (95 Pa)
+  468.74  send 71070060 (96 Pa)
+  469.58  send 71070062 (98 Pa)
+  486.40  needle target 126
+  497.07  settled = 1
+  497.07  needle target 127
+  497.07  settled = 0
+  497.09  send 71080000
+  497.09  send 71070064 (100 Pa)
+  497.40  needle target 139
+  497.41  send 7185006E
+  497.41  send 71080001
+  497.41  send 71010004
+  498.15  send 71070064 (100 Pa)
+  498.99  send 71070067 (103 Pa)
+  499.83  send 71070068 (104 Pa)
+  500.67  send 71070069 (105 Pa)
+  501.51  send 7107006B (107 Pa)
+  518.72  needle target 140
+  519.99  send 7107006C (108 Pa)
+  529.39  needle target 141
+  530.91  send 7107006E (110 Pa)
+  540.05  settled = 1
+  540.05  settled = 0
+  540.07  send 71080000
+  540.07  send 7107006E (110 Pa)
+  540.39  needle target 151
+  540.41  send 71850078
+  540.41  send 71080001
+  540.41  send 71010004
+  540.99  send 71070070 (112 Pa)
+  541.83  send 71070073 (115 Pa)
+  542.67  send 71070075 (117 Pa)
+  543.51  send 71070077 (119 Pa)
+  544.35  send 71070078 (120 Pa)
+  546.03  send 7107007A (122 Pa)
+  561.71  needle target 150
+  564.51  send 71070078 (120 Pa)
+  572.37  settled = 1
+  572.37  settled = 0
+  572.39  send 71080000
+  572.39  send 71070078 (120 Pa)
+  572.71  needle target 160
+  572.73  send 71850082
+  572.73  send 71080001
+  572.73  send 71010004
+  573.75  send 7107007D (125 Pa)
+  574.59  send 7107007F (127 Pa)
+  575.43  send 71070081 (129 Pa)
+  576.27  send 71070082 (130 Pa)
+  577.95  send 71070084 (132 Pa)
+  594.03  needle target 159
+  604.69  settled = 1
+  604.69  needle target 158
+  604.69  settled = 0
+  604.69  learning = 0
+  604.69  search running = 0
+  604.69  control (1 auto, 2 manual) = 2
+  604.69  needle target 0
+  604.71  ## PASS finished
+  604.71  send 71080000
+  604.71  send 71070082 (130 Pa)
+  604.71  send 714202
+  604.71  send 71010002
+  604.71  send 71000002
+  605.67  send 7107007B (123 Pa)
+  605.71  ## PASS positions for 10-130 Pa: [8, 23, 38, 52, 64, 77, 89, 102, 114, 127, 141, 150, 158]
+
+===== version: Version request
+    0.00  manual limit with 800 um = 140
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+    1.34  ## receive 6F31 
+    1.36  send EF31010007010209
+    1.64  ## PASS answer EF31010007010209
+
+===== normal: LV on, 30 Pa, 1 Pa, 30 Pa, LV off
+    0.00  manual limit with 800 um = 140
+    0.00      EVAC: FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+    0.02      EVAC sends 6300
+    0.02      EVAC sends 78FF
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+   10.06      EVAC sends 71040084
+   10.06      EVAC sends 6302
+   10.06      EVAC sends 6700
+   60.84      EVAC sends 6303
+   91.62  ## PASS EVAC reached HT READY in HV
+   91.62      EVAC sends 6304
+   93.62  ## PASS LV board idle in HV
+   93.62  ## press LV
+   94.64  control (1 auto, 2 manual) = 2
+   94.64  LV mode = 1
+   94.64      EVAC sends 4404
+   94.66  send 71000002
+  100.20      EVAC sends 6302
+  106.86      EVAC sends 6303
+  109.08      EVAC: VV2 ON
+  109.20      EVAC sends 71040082
+  130.62  ## PASS EVAC reached HT READY in LV
+  130.62      EVAC sends 6304
+  130.64  send 71070007 (7 Pa)
+  132.62  ## PASS LV board in LV mode
+  132.62  ## receive 71000001 automatic
+  132.62  control (1 auto, 2 manual) = 1
+  132.64  send 71000004
+  132.72  ## receive 7105001E go to 30 Pa
+  132.74  send 7185001E
+  132.82  ## receive 71010001 start
+  132.82  search running = 1
+  132.82  needle target 31
+  132.84  send 71080001
+  132.84  send 71010004
+  133.60  send 71070008 (8 Pa)
+  134.44  send 7107000C (12 Pa)
+  135.28  send 71070010 (16 Pa)
+  136.12  send 71070012 (18 Pa)
+  136.96  send 71070015 (21 Pa)
+  137.80  send 71070016 (22 Pa)
+  138.64  send 71070018 (24 Pa)
+  139.48  send 71070019 (25 Pa)
+  140.32  send 7107001A (26 Pa)
+  141.16  send 7107001B (27 Pa)
+  142.84  send 7107001C (28 Pa)
+  143.47  needle target 27
+  145.36  send 7107001B (27 Pa)
+  150.40  send 7107001A (26 Pa)
+  154.13  needle target 28
+  157.12  send 7107001B (27 Pa)
+  164.80  needle target 29
+  168.88  send 7107001C (28 Pa)
+  175.47  needle target 30
+  178.96  send 7107001D (29 Pa)
+  186.13  settled = 1
+  186.14  ## PASS settled
+  186.14  ## receive 71000001 automatic
+  186.14  send 71080000
+  186.14  send 7107001E (30 Pa)
+  186.16  send 71000004
+  186.24  ## receive 71050001 go to 1 Pa
+  186.26  send 71850001
+  186.34  ## receive 71010001 start
+  186.34  settled = 0
+  186.34  needle target 10
+  186.36  send 71040001
+  186.36  send 7108FFFF
+  186.36  send 71010004
+  186.36      EVAC: VV2 off
+  186.38  EVAC says VV2 closed = 1
+  186.38      EVAC sends 71040004
+  187.36  send 71070018 (24 Pa)
+  188.20  send 71070013 (19 Pa)
+  189.04  send 71070010 (16 Pa)
+  189.88  send 7107000D (13 Pa)
+  190.72  send 7107000B (11 Pa)
+  191.44  ## PASS EVAC closed VV2 and said so
+  191.44  ## receive 71000001 automatic
+  191.46  send 71000004
+  191.54  ## receive 7105001E go to 30 Pa
+  191.56  send 71070009 (9 Pa)
+  191.56  send 7185001E
+  191.64  ## receive 71010001 start
+  191.64  needle target 30
+  191.66  send 71040000
+  191.66  send 71080001
+  191.66  send 71010004
+  191.66      EVAC: VV2 ON
+  191.68  EVAC says VV2 closed = 0
+  191.68  needle target 31
+  191.68      EVAC sends 71040002
+  192.40  send 7107000A (10 Pa)
+  193.24  send 7107000E (14 Pa)
+  194.08  send 71070011 (17 Pa)
+  194.92  send 71070013 (19 Pa)
+  195.76  send 71070015 (21 Pa)
+  196.60  send 71070017 (23 Pa)
+  196.74  ## PASS EVAC opened VV2 and said so
+  196.74  ## press LV
+  197.44  send 71070018 (24 Pa)
+  197.76  LV mode = 0
+  197.76  control (1 auto, 2 manual) = 0
+  197.76  search running = 0
+  197.76      EVAC sends 4402
+  197.78  send 71040000
+  197.78  send 71010002
+  200.17      EVAC: VV2 off
+  200.28      EVAC sends 71040084
+  204.42      EVAC sends 6302
+  212.22      EVAC sends 6303
+  236.36  ## PASS EVAC back in HV
+  236.36  ## PASS LV board idle
+  236.36      EVAC sends 6304
+
+===== repeat_lv: The PC asks for LV when the machine is already in LV
+    0.00  manual limit with 800 um = 140
+    0.00      EVAC: FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+    0.02      EVAC sends 6300
+    0.02      EVAC sends 78FF
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+   10.06      EVAC sends 71040084
+   10.06      EVAC sends 6302
+   10.06      EVAC sends 6700
+   60.84      EVAC sends 6303
+   91.62  ## PASS EVAC reached HT READY in HV
+   91.62      EVAC sends 6304
+   93.62  ## press LV
+   94.64  control (1 auto, 2 manual) = 2
+   94.64  LV mode = 1
+   94.64      EVAC sends 4404
+   94.66  send 71000002
+  100.20      EVAC sends 6302
+  106.86      EVAC sends 6303
+  109.08      EVAC: VV2 ON
+  109.20      EVAC sends 71040082
+  130.62  ## PASS EVAC reached HT READY in LV
+  130.62      EVAC sends 6304
+  130.64  send 71070007 (7 Pa)
+  132.62  ## host to EVAC: 4401 LV again
+  132.64  LV mode = 0
+  132.64  control (1 auto, 2 manual) = 0
+  132.64      EVAC sends 4402
+  132.66  send 71040000
+  132.66  send 71010002
+  132.68      EVAC sends 71040002
+  132.92  ## PASS EVAC still in LV, LV board has left it
+  132.92  ## receive 71000001 automatic
+  132.92  control (1 auto, 2 manual) = 1
+  132.94  send 71000004
+  133.02  ## receive 7105001E go to 30 Pa
+  133.12  ## receive 71010001 start
+  133.12  search running = 1
+  133.14  send 7108FFFF
+  133.14  send 71010004
+  153.22  ## PASS pressure target ignored
+  153.22  ## host to EVAC: 63FF status poll
+  153.24  control (1 auto, 2 manual) = 2
+  153.24  search running = 0
+  153.24  LV mode = 1
+  153.24      EVAC sends 4404
+  153.24      EVAC sends 6304
+  153.24      EVAC sends 6700
+  153.26  send 71000002
+  153.26  send 71070007 (7 Pa)
+  153.52  ## PASS a status poll repairs it
+
+===== repeat_hv: The PC asks for HV when the machine is already in HV
+    0.00  manual limit with 800 um = 140
+    0.00      EVAC: FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+    0.02      EVAC sends 6300
+    0.02      EVAC sends 78FF
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+   10.06      EVAC sends 71040084
+   10.06      EVAC sends 6302
+   10.06      EVAC sends 6700
+   60.84      EVAC sends 6303
+   91.62  ## PASS EVAC reached HT READY in HV
+   91.62      EVAC sends 6304
+   93.62  ## host to EVAC: 4400 HV again
+   93.64  control (1 auto, 2 manual) = 2
+   93.64  LV mode = 1
+   93.64      EVAC sends 4404
+   93.66  send 71000002
+   93.92  ## PASS EVAC still in HV, LV board believes LV
+   93.92  ## host to EVAC: 63FF status poll
+   93.94  LV mode = 0
+   93.94  control (1 auto, 2 manual) = 0
+   93.94      EVAC sends 4402
+   93.94      EVAC sends 6304
+   93.94      EVAC sends 6700
+   93.96  send 71040000
+   93.96  send 71010002
+   94.22  ## PASS a status poll repairs it
+
+===== poll_midway: Status poll while EVAC is switching from HV to LV
+    0.00  manual limit with 800 um = 140
+    0.00      EVAC: FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+    0.02      EVAC sends 6300
+    0.02      EVAC sends 78FF
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+   10.06      EVAC sends 71040084
+   10.06      EVAC sends 6302
+   10.06      EVAC sends 6700
+   60.84      EVAC sends 6303
+   91.62  ## PASS EVAC reached HT READY in HV
+   91.62      EVAC sends 6304
+   93.62  ## press LV
+   94.64  control (1 auto, 2 manual) = 2
+   94.64  LV mode = 1
+   94.64      EVAC sends 4404
+   94.66  send 71000002
+   96.12  ## PASS LV board in LV mode
+   96.12  ## host to EVAC: 63FF status poll
+   96.14  LV mode = 0
+   96.14  control (1 auto, 2 manual) = 0
+   96.14      EVAC sends 4402
+   96.14      EVAC sends 6700
+   96.16  send 71040000
+   96.16  send 71010002
+   96.42  ## LV board LV=0, EVAC LV=0
+  100.60      EVAC sends 6302
+  107.28      EVAC sends 6303
+  109.49      EVAC: VV2 ON
+  109.60      EVAC sends 71040082
+  131.02      EVAC sends 6304
+  136.02  ## PASS at HT READY EVAC is in LV, the LV board is not
+
+===== board_dead: LV board disconnected from the bus
+    0.00  manual limit with 800 um = 140
+    0.00      EVAC: FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+    0.02      EVAC sends 6300
+    0.02      EVAC sends 78FF
+    0.16  send 71070007 (7 Pa)
+    0.34  motor connected
+    0.34  orifice (1=800, 2=400) = 1
+    0.34  ## PASS start-up finished
+    0.34  ## (needle search steps not listed)
+    0.34  send 71860000
+   10.06      EVAC sends 71040084
+   10.06      EVAC sends 6302
+   10.06      EVAC sends 6700
+   60.84      EVAC sends 6303
+   91.62  ## PASS EVAC reached HT READY in HV
+   91.62      EVAC sends 6304
+   93.62  ## press LV
+   94.64      EVAC sends 4404
+  102.22      EVAC sends 6302
+  108.98      EVAC sends 6303
+  111.20      EVAC: VV2 ON
+  111.32      EVAC sends 71040082
+  132.74  ## PASS EVAC reached HT READY in LV
+  132.74      EVAC sends 6304
+  164.74  ## PASS no EVAC fault
+  164.74  ## PASS VV2 open anyway
+  164.74  ## PASS nothing regulates

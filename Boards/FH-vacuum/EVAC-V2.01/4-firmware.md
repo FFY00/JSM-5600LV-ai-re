@@ -82,10 +82,12 @@ The full reference for all boards is [the bus between the boards](../../../Commu
 | Address | Board | Source |
 |---|---|---|
 | 20 | **FIS CPU (NM), the bus master** | FIS V1.32 analysis. EVAC's code only shows that 20 is the master (7E44, 8382) |
+| 21 | AUTO (CD) | [bus](../../../Communication/inter-board-bus/README.md); FIS V1.32 expects 21 after 24, and the bus search answers `FB 21` from AUTO |
 | 22 | EOS (CD) | its version reply is EF22 |
 | 24 | HT (BJ) | its version reply is EF24 |
 | 25 | EVAC (FH) | 07C0, version reply EF25 |
 | 31 | LV (FP) | its version reply is EF31 |
+| 32 | OPTION | [bus](../../../Communication/inter-board-bus/README.md); answers in the bus search. EVAC sends it no message |
 
 **Data frame:** `F1`, length, data, checksum. Length to checksum add up to 0. After a good frame EVAC takes the data, after a bad one it answers `F9`.
 

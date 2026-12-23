@@ -96,7 +96,7 @@ Causes in the manual: whisker on the filament, filament off centre, dirty Wehnel
 
 - Bias resistor or motor not at its position. On BJ, TP5 should move with TP6, and TP2 with TP3. [They are not equal](../HT-V1.21/5-expected-voltages.md#at-a-glance).
 - Bias tables back at their defaults after a reset, or LaB6 values in use with a tungsten filament.
-- Leakage or discharge in the gun or cable. This also makes the value jump.
+- Leakage or discharge in the gun or cable. This also makes the value jump. **Two other JSM-5600LVs had a bad high voltage cable.** [Source](../../../Research/high-voltage.md#two-jsm-5600lv-with-a-bad-high-voltage-cable)
 
 ### Load current reads zero, but there is an image
 

@@ -71,6 +71,28 @@ HT stays off for the whole test, and the filament at 0. Untick "switch HT on aut
 
 *[S: 16, 45; F: 2EA0; not tried on a machine]* Step 4 tests the relay by itself. PC1 cannot be tested alone this way. Repeat it now and then, and after any work on FH2 or BJ1.
 
+### Measure +39 V before the first HT ON
+
+**On another JSM-5600LV this supply failed after a thunderstorm, and every new filament burnt at HT ON.** The regulator on this board had shorted, and about 70 V reached the filament circuit. A new regulator died at once. The HT DRIVE board and the oil tank had to be replaced too. [Source](../../../Research/high-voltage.md#a-jsm-5600lv-that-burnt-every-filament)
+
+**It can be measured with HT off,** because +39 V is there whenever the desk has power. *[S: 7, 12, 17]* First fit the ground wires, as above. HT off, filament at 0, "switch HT on automatically" unticked, BJ1 unplugged. **Clip the leads on with the mains plug out,** then switch on and only look.
+
+| Black lead | Red lead | Good | Bad |
+|---|---|---|---|
+| **TM1 on BJ,** the lug of the thick wire from the oil tank. **Not TM2,** which is another ground | BJ4 pin 8, or BJ5 pin 2: **+39 V** | **37.5 to 41 V** *[C: LM317HV 1.20 to 1.30 V, R61, R66 1 %]* | **Above 42 V: do not switch HT on.** Below 37 V: weak supply or a load |
+| The same | BJ7 pin 8: input of the regulator | About 43 to 53 V, highest without load *[S: 7; C]* | Within 1 V of the output: the regulator has shorted |
+
+LD1 only shows that some voltage is there. It is lit with too much voltage too.
+
+**If it is too high:**
+
+1. Mains plug out. Wait until the +43 V has gone, and check with the meter. That can take minutes.
+2. Take out fuse F12 on the AC board (RGLTR-1). It feeds only this supply. *[S: 7]*
+3. **Do not just fit a new regulator.** First measure the resistance from +39 V to TM1, and look for a short in the 50 V capacitors C51 on BJ and C50, C51 on BH, and in transistor TR5 on plug BH12. Everything must be discharged. *[S: 11, 14, 17]*
+4. Leave the filament out until +39 V has stayed right for a while.
+
+**How high it can get.** On a revision C board like this one, about 48 to 53 V. On older boards the supply stands on +15 V, so it reaches about 63 to 68 V. That fits the 70 V of the report. *[S: 7, 17; C]* Both are above the 50 V rating of the capacitors. The filament has its own regulator on BH, which should hold its voltage even then. *[S: 13, 14; I]* So a burnt filament means that TR5 or its driver has failed as well.
+
 ## Files
 
 | File | Contents |

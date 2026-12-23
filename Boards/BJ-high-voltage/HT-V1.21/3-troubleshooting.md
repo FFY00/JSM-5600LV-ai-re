@@ -114,8 +114,12 @@ The load current was above 150 µA. Software 5.26 has switched HT off. *[D]* **W
 - Wrong bias. On BJ, TP5 should move with TP6, and TP2 with TP3. [They are not equal](5-expected-voltages.md#at-a-glance).
 - Bias tables back at their built-in values after a reset.
 - Leakage or discharge in the gun or cable, which also makes the value jump.
+  **On two other JSM-5600LVs the high voltage cable was bad,** once with a cracked end. The value jumped between 15 and 150 µA, also with new filaments. [Source](../../../Research/high-voltage.md#two-jsm-5600lv-with-a-bad-high-voltage-cable)
+- A wrong bias value after a kV change made while the filament was moving, [rare](4-firmware.md#collision-in-the-output-routine). Move the bias one step and back, or choose the kV again. The same cure is in [a manual of the JSM-5800LV](../../../Research/high-voltage.md#load-current-what-is-normal).
 
 ### "FILAMENT BURNT OUT."
+
+**If a new filament burns at once, stop.** Do not try another one. [Measure +39 V](README.md#measure-39-v-before-the-first-ht-on) first.
 
 The board sent 61FF. **HT is still on, so switch it off yourself.** *[E: `open_fil`; D: SEMMGR32 401BEF–401C0A, Jsm5000 4B7482, 5D0A5A, 5D3F9A]*
 
@@ -199,6 +203,7 @@ Go down [this list](README.md#how-to-switch-ht-off-and-what-protects-you-if-that
 | P8.0 stuck low | Firmware misses the loss. Hardware still removes HT, and with it the filament *[I]*. HT comes back by itself with HT READY | LD2 dark, LD3 dark, no 4002 |
 | +15 V lost | All relays on BH drop, and the DAC inputs go to 0. HT and filament requests off *[S: 13, 16; I]* | LD5 dark |
 | −15 V lost | The DACs and TP4 need it. Filament and kV requests about 0, HT relay may stay on *[S: 16; I]* | LD6 dark |
+| **+39 V too high,** regulator U1 shorted | A new filament burns at every HT ON. Has happened on another JSM-5600LV | [Measure it before HT ON](README.md#measure-39-v-before-the-first-ht-on). LD1 looks normal |
 | +39 V lost | No filament heating. The rest works *[S: 14, 17; I]* | LD1 dark, LD3 dark, TP4 right |
 | +30 V lost | No accelerating and detector voltage, and so no filament. 61FF is possible *[S: 11, 14, 17; I]* | LD4 dark, LD3 dark, TP1 right |
 | Detector supply dead (RY8, TR10, TR6, T2) | No detector voltage **and no filament**. 61FF from output 128 *[S: 11, 14; I]* | LD3 dark, TP4 right |

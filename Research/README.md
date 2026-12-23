@@ -12,6 +12,7 @@ Each topic has one page. Add your row when you add a page.
 |---|---|
 | [Parts, spares and missing drawings](parts-and-drawings.md) | Data sheets, replacements, capacitor ageing, fuses, boards for sale |
 | [PC software and the PC](software.md) | JEOL's program on newer computers, SCSI and capture cards, other owners' projects, versions |
+| [High voltage](high-voltage.md) | Real faults of other JSM-5600LVs, high voltage cable, filament and Wehnelt, oil tank, first HT ON after storage |
 | [Vacuum system](vacuum.md) | The FH driver chips (why they overheat), pumping-down faults, pumps, gauges, oil, a JSM-6060 revival log |
 | [H8/338 processor and its ROM](h8-338.md) | The processor, PROM mode, and how to read the chip despite the dead A10 pin |
 | [Operation panel](operation-panel.md) | Panel MP-65150 (OKB), its processor, knobs and joystick, a panel revived on a JSM-6060 |

@@ -35,6 +35,8 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 | [listings/](listings/) | Disassembly, pseudo-C, emulator timelines |
 | [tools/](tools/) | Board model and scenarios for the emulator |
 
+**Before the first HT ON, [measure +39 V](../HT-V1.21/README.md#measure-39-v-before-the-first-ht-on),** with HT off. On another JSM-5600LV a shorted regulator burnt every filament.
+
 ## Which machine this is
 
 This dump is from the **terminus** machine. **Filipe's own machine (FFY00) runs V1.21, not this version.** Versions on other microscopes are in [compatibility.md](../../../compatibility.md).

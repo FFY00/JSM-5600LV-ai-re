@@ -50,3 +50,7 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Someone who recorded an XC17S chip with a logic analyser, or replaced one by an AT17LV | XC17, XC1700, Arduino, dump, replace, Spartan | 2026-12-23 | [A free reader design](logic-chips.md#copying-u29-u65-and-u67), no report of either |
 | A tool that turns an XCS40 file into a circuit | Spartan, XC4000E, bitstream, netlist, decode | 2026-12-23 | [The format is known](logic-chips.md#what-a-copy-would-tell-us), no ready tool |
 | Replacement for MP8775, MB89352A, MSM5416273 | The numbers, equivalent, second source, similar types of other makers | 2026-12-23 | Nothing that fits directly |
+| Inside of the oil tank of the 5600, its oil, repair reports | High voltage tank, oil, leak, repair with the models 5200 to 6400, in six languages, mailing list 1997 to 2020 | 2026-12-23 | [Faults of other machines](high-voltage.md#the-oil-tank-and-its-failures) |
+| New high voltage cable for the 5600 | Models with HT cable, connector, repair | 2026-12-23 | [Two owners needed one](high-voltage.md#two-jsm-5600lv-with-a-bad-high-voltage-cable), no source |
+| Resistance and heating current of a JEOL filament | K-type, ohm, ampere, with the models and makers | 2026-12-23 | Nothing |
+| JEOL's procedure for the first HT ON after storage | Conditioning, storage, first power-on, HT, in English, German, French, Japanese | 2026-12-23 | [Our own order](high-voltage.md#first-ht-on-after-years-of-storage) from general sources |

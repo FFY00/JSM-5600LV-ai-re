@@ -107,7 +107,7 @@ TP1 shows the **requested** voltage. It is there with HT off, and it does not pr
 | BJ7 | 43, 20, 20 and 35 V in, from RGLTR-1 |
 | BJ10 | +5 V in |
 | BJ11 | PMT-ON |
-| BJ12, BJ13 | RS485. R10, 150 Ω, terminates BJ13 |
+| BJ12, BJ13 | RS485. Without an LV board, a plug with a 150 Ω resistor closes the bus at BJ13 *[S: 12]*. The drawing calls that resistor R10 too, but R10 on this board is another part: 10 kΩ in the reset delay *[S: 15]* |
 | BJ15 | Reset in, from the EVAC board FH15 *[S: 12; P]*. Pin 3 is + |
 | BJ14 | Reset out to the LV board, FP4 *[S: 57; P]*. Wired in parallel with BJ15 |
 

@@ -1,0 +1,94 @@
+# HT board knowledge base, firmware V1.21 (JSM-5600)
+
+How the high tension (HT) supply is controlled: accelerating voltage, filament, gun bias and detector voltages. Based on the firmware of the HT I/O board (BJ, chip U21, V1.21, 2001-02-20) and the 1998 schematics.
+
+> ## ⚠ High voltage. Read this before measuring anything
+>
+> - **The oil tank makes up to 30 kV.** Its cable, the gun, and the filament and bias circuits all sit at that voltage. An ordinary meter, probe or glove does not protect you. **Nothing here asks you to measure there, and you should not.**
+> - **The boards around it are dangerous too.** The HT DRIVE board (BH) carries about +550 V, +300 V and −120 V. The detector line and the corona ring are at 10 kV.
+> - **HT OFF does not make it safe.** Capacitors stay charged and the PC can switch HT on again. Isolate the machine from the mains, wait, and discharge with equipment made for this voltage. Without that equipment and training, leave the tank, the cables and the BH board to someone who has them.
+> - **Never defeat the HT READY interlock**, and never run the supply with a tank cable unplugged.
+> - **HT also means X-rays.** Do not run HT with the gun or column open.
+
+## Read this first: the filament can stay at full heat after HT OFF
+
+**A firmware fault.** If HT goes off while the filament setting is still going down, the filament output jumps to its maximum and stays there with HT off. On the schematic, nothing else switches the filament off. It can shorten filament life, and it is worst if the gun is then vented.
+
+**To avoid it: after lowering the filament, lowering the kV, or running an automatic gun function, wait 3 seconds before HT OFF or VENT.**
+
+How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). This was seen in the emulator, not on a machine.
+
+## Files
+
+| File | Contents |
+|---|---|
+| [1-hardware.md](1-hardware.md) | Processor pins and what they drive, interlock, LEDs, test points |
+| [2-operation.md](2-operation.md) | HT on and off, kV, filament, bias, load current |
+| [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, failure modes, safe checks |
+| [4-firmware.md](4-firmware.md) | Messages, routines, variables, **differences from V1.18** |
+| [listings/](listings/) | Disassembly, pseudo-C, emulator timelines |
+| [tools/](tools/) | Extra emulator scenarios for this version |
+
+## Which machine this is
+
+The dump is from **Filipe's own machine, FFY00**: [`HT-BJ-U21-V1.21-PS00010.bin`](../../Firmware/BJ/HT-BJ-U21-V1.21-PS00010.bin). The firmware itself reports version 1.21.
+
+Known firmware sets, **as given by Filipe on 2026-12-23**:
+
+| Microscope | Software version | EOS (CD U17) | EVAC (FH U16) | HT (BJ U21) | LV (FP U9) | ACU (AT U44) |
+|---|---|---|---|---|---|---|
+| aToms | 5.50 | V1.34 | V2.07 | **V1.21** | V1.07 | not listed |
+| FFY00 | 5.26 | V1.34 | V2.07 | **V1.21** | V1.07 | not listed |
+| 55555 | 1.23.0.4 | V1.19 | V1.14 | V1.13 | not listed | not listed |
+| terminus | unknown | V1.23 | V2.01 | V1.18 | V1.04 | V1.08 |
+
+Links to the dumps and notes on this list are in [compatibility.md](../../compatibility.md).
+
+## Key findings
+
+1. **The filament fault above.** HT OFF during a downward ramp left the output at 255 in 99 of 100 tries. *[F: 1DFA, 2E3C–2E62; E: `fil_stuck`, `--sweep`]*
+2. **The HT button of the PC program cannot clear it.** The button sends one HT OFF. Once HT is off, the same button sends HT ON. *[D: Jsm5000.exe 46CD17–46CD4D, _SEM32.DLL FFEA]*
+3. **HT READY cuts HT in hardware**, even if this processor has crashed. The filament supply is not part of that interlock. *[S: 13, 14]*
+4. **Without HT READY, an HT ON command is ignored and not answered.** *[F: 1D90; E: `not_ready`]*
+5. **The board never acts on a high load current.** The PC does: above 150 µA it switches HT off and shows "FILAMENT ABNORMAL.", unless this is disabled in `semmgr.ini` or automatic gun control is running. *[E: `overload`; D: SEMMGR32 406503, Jsm5000 4B7475]* So there is **no overcurrent protection if the PC has stopped**.
+6. **A burnt-out filament does not switch HT off**, on the board or in the PC program. *[E: `open_fil`; D: 4B7482]*
+7. **If the PC or the RS485 bus dies, HT stays on.** Loss of HT READY still switches it off. *[E: `bus_dead`]*
+8. **After a reset the board is set to 30 kV**, so HT ON without a kV command first gives 30 kV. *[F: 1B62–1B6C; E: `on_no_kv`]*
+9. **V1.21 needs PC software that controls the collector voltage.** V1.18 lowered it by itself at 8 kV and below. V1.21 waits for a message. Version 5.26 has that function. *[F: 2B0C; E: `collector`; D: `sem_SetCollectorMode`]*
+10. **With a LaB6 filament, stored bias is interpolated wrongly** toward the next higher kV point. *[F: 28AE, 28E2; E: `store`]*
+
+## How far to trust each statement
+
+| Mark | Meaning |
+|---|---|
+| **F: address** | Proven. Read in this firmware at that ROM address |
+| **S: sheet** | Proven. Drawn on that schematic sheet (PDF page = sheet + 3) |
+| **E: scenario** | Tested. The real firmware did this in an emulator. Its decisions and delays are real, but the gun is invented |
+| **D** | Read in the JEOL PC program. The copy is from a JSM-5610 set, version 5.26 |
+| **C** | Calculated from component values |
+| **P** | Seen in a board photo |
+| **M** | JEOL manual, page of the PDF |
+| **I** | Inferred. Likely, but not proven |
+
+**Nothing here has been measured on a microscope.** The schematic is from 1998 and this firmware from 2001, so the board may differ in details.
+
+## Open questions
+
+None of these needs a measurement on a high voltage point.
+
+| Question | What settles it |
+|---|---|
+| Does the filament really stay heated after the fault? | Compare LD3 or TP4 on BJ, as in [the fault's section](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). **Do not provoke the fault for this with a filament you want to keep** |
+| Does the PC program on this machine send HT OFF only once? | Record the RS485 bus while pressing HT OFF and count the 4000 messages |
+| Is the kV always sent before the first HT ON? | Record the bus from power-on to the first HT ON |
+| Is overcurrent protection enabled? | Look in `semmgr.ini`, section `[HT]`, for `OVERCURRENT`. Missing or `ON` means enabled *[D]* |
+| Does software 1.23.0.4 know the collector message? | Look for `sem_SetCollectorMode` in its `SEM32.DLL` |
+| Which BJ board revision does this machine have? | Read the PP number and chip label on the board, with the machine isolated |
+| Is the load current scale 0.78 µA per count? | Compare 62xx on the bus with the LC value on the screen |
+
+## How this was checked
+
+- **Disassembly:** all 4,810 instructions agree with rizin's H8/300 disassembler.
+- **Comparison with V1.18:** every instruction of both programs was compared after correcting for moved addresses. The result agrees with the separate V1.18 study.
+- **Behaviour:** the 20 scenarios of V1.18 and 8 new ones were run on this dump through the real RS485 protocol. None hit an unknown instruction.
+- **Filament supply:** the path from the output latch to the filament transformer was followed on sheets 11, 13, 14 and 16.

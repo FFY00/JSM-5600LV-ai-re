@@ -7,7 +7,7 @@ The HT I/O board controls the high voltage supply, the filament and the gun bias
 | Version | Date in the firmware | Machine | PC software | Documentation |
 |---|---|---|---|---|
 | 1.18 | 1999-10-26 | terminus | unknown | [V1.18](V1.18/README.md) |
-| 1.21 | 2001-02-20 | FFY00 (Filipe) | 5.26 | In progress. Until then, see [the comparison](V1.18/4-firmware.md#v121-compared-with-this-version) |
+| 1.21 | 2001-02-20 | FFY00 (Filipe) | 5.26 | [V1.21](V1.21/README.md), with [the differences from V1.18](V1.21/4-firmware.md#differences-from-v118) |
 
 Versions on other microscopes are in [compatibility.md](../compatibility.md).
 

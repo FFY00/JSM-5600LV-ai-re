@@ -1,0 +1,100 @@
+# Operation
+
+What the firmware does, in order. Source marks are explained in the [README](README.md#how-far-to-trust-each-statement). Times are from [listings/emulator-timelines.txt](listings/emulator-timelines.txt).
+
+> **⚠** The voltages described here are lethal. See [the warning in the README](README.md).
+
+## At power-on or reset
+
+HT, detector and photomultiplier off, filament 0, SEI, normal collector voltage, high range, kV setting 30 kV, both bias outputs 9A. *[F: 1ADE–1BA0]* The bias tables return to their built-in values, so the PC has to load the stored ones again. *[F: 01EC, 0100–01E9]*
+
+A reset during operation switches HT off.
+
+## HT on (message 4001)
+
+| Time | Action |
+|---|---|
+| 0 | HT READY is checked. **If it is missing, nothing happens and no answer is sent** |
+| 0 | HT-ON, ACC-ON, PMT-ON. Answer 4004 |
+| 0 | Filament starts to ramp up, 1 count per 10 ms |
+| 0.12 s | DET-ON |
+| Setting × 10 ms | Filament setting reached, 81xx sent |
+
+*[F: 1D88–1DCC, 2B6C; E: `on`]* A tungsten filament at setting 200 takes 2.0 s.
+
+## HT off (message 4000, or HT READY lost)
+
+All four outputs go off and the filament latch is set to 0. The board sends 4002 and 6100. After a loss of HT READY it sends 4002 a second time. *[F: 1DD6–1E3E, 2EAE–2EC6; E: `ready_lost`]*
+
+- HT READY is read without a filter. A loss of 2 ms was enough. *[E: `ready_lost`]*
+- HT does not come back by itself.
+- **If the filament was ramping down, its latch ends at 255, not 0.** See [the fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off).
+
+## Changing the kV (messages 00xx, then 6000)
+
+| Time after 6000 | Action |
+|---|---|
+| 0 | Both bias outputs to FF |
+| 1.5 s | New accelerating voltage and range. Sends 80xx. The filament is corrected for the new kV |
+| 2.0 s | Bias from the table for this kV. Sends 82xx and 83xx |
+
+*[F: 1BBE, 2E02; E: `kv_on`]* HT stays on during the change.
+
+## Filament (message 01xx)
+
+The setting (0 to 255) is multiplied by a percentage that depends on the kV: *[F: table 3562, 2B8C–2BA8]*
+
+| kV | % | kV | % |
+|---|---|---|---|
+| 30–15 | 100 | 6–5 | 94 |
+| 14–10 | 98 | 4 | 91 |
+| 9–8 | 96 | 3.0–2.1 | 89 |
+| 7 | 95 | 2.0–0.5 | 87 |
+
+So **lowering the kV also lowers the filament** for a moment. From 30 to 4 kV at setting 200 it takes about 0.2 s. *[E: `kv_on`; F]*
+
+A tungsten filament moves 1 count per 10 ms in both directions. LaB6 heats much more slowly: 0 to 200 takes about 45 s. *[F: 2BCC–2BF6; E: `lab6`]* LaB6 mode is chosen by message 7704 and is lost at reset.
+
+## Filament monitor
+
+Every 0.25 s with HT on, the board checks for filament current. It sends 6101 when current appears and 6100 when it disappears. **61FF means no current for about 1.5 s while the filament output is 128 or more.** HT stays on. *[F: 2CAC, 3282–32A2; E: `open_fil`]*
+
+With HT off nothing is checked, so the board does not notice a filament that is still heated.
+
+## Filament test (61xx)
+
+If the filament is below 128, the board heats it to 160, checks for current, and returns to the old setting. *[F: 33DA, 32BC–3322, 3348; E: `tests`]*
+
+| Request | Good filament | Open filament | PC function that sends it *[D]* |
+|---|---|---|---|
+| 6180 | 4101 | 61FF | `sem_StartAGC` |
+| 6190 | 4191 | 61FF | none found in 5.26 |
+| 61A0 | 41A1 | 61FF | `sem_StartAFS` (automatic filament saturation *[I]*) |
+| 61B0 | 41B1 | 61FF | `sem_StartAGA` (automatic gun alignment *[I]*) |
+
+New filament settings are ignored during the test. If HT goes off in the middle, the test stays pending and finishes only after the next HT ON. *[F: 2F22; E: `test_cut`]*
+
+## Collector voltage (message 69xx)
+
+6901 selects the low collector voltage and 6900 the normal one. It works only in SEI and not in LV mode. The answer shows the state: 6904 = low, 6902 = normal. *[F: 2B0C–2B58; E: `collector`]*
+
+The kV does not change it, and neither does HT OFF. The manual describes the setting. *[M: 224]*
+
+## Bias
+
+Two motors turn the bias resistors, coarse and fine. The board has a table for tungsten and one for LaB6, with a value for every kV.
+
+- 1F02 (tungsten) or 1F0B (LaB6) stores the present bias for this kV and recalculates the values up to the next stored points. *[F: 1F3C, 20A8]*
+- **Storing works only at 30, 25, 20, 15, 10, 5, 3.0, 2.5, 2.0, 1.5 and 1.0 kV.** At 2.0, 1.5 and 1.0 kV it also needs coarse = 0 and fine ≥ 12. Otherwise nothing is stored. *[F: 1FA8–1FC4; E: `store_bad`; M: 107]*
+- **LaB6 fault:** values toward the next higher kV point get the wrong slope, because the tungsten table is used by mistake. *[F: 28AE, 28E2; E: `store`]*
+- The board never checks that the motors reached their position.
+
+## Load current
+
+Measured every 20 ms, averaged over 16 samples, and sent as 62xx every 0.32 s if it changed by more than 2 counts. *[F: 3414–3512]* The PC multiplies the count by 0.78 µA. *[D]*
+
+**The board takes no action at any value.** *[E: `overload`]* The PC program does: *[D: SEMMGR32 4064F0–40654F, Jsm5000 4B745C–4B7475]*
+
+1. It checks the value a short time after each report.
+2. If it is above 150 µA, automatic gun control is not running, and `OVERCURRENT` in `semmgr.ini` is `ON` (the default), it sends HT OFF once.
+3. It shows "FILAMENT ABNORMAL." *[D: Jsm5000 5D0AA1, 5D3BD4]*

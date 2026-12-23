@@ -49,6 +49,8 @@ Fault class decides what the board does. Class 1 latches everything off with bot
 | ~3 min | 2D | 1 | VV1 did not open | VV4 coil, manifold vacuum, VV1 switch/cable |
 | 7 min in PRE EVAC | 05 | 2 | SET-L not reached, then **vents** | leak, RP1 pumping, DP |
 
+> **Fault 08 (and anything in the LV power box):** the box stays live with the main breaker NB1 off — it is fed from TM1 ahead of NB1, and its own 15 A NB1 leaves its input live. **Pull the mains plug**, then discharge C1 (10,000 µF) and C2 (6,800 µF) and check with a meter before opening it.
+
 ## About VV3 and the dead chip pin
 
 Pin 67 of U16, whose PROM-mode A10 input is dead, is the same pin that drives VV3 when the board runs. The two functions could fail apart, so VV3 may be fine. The dumps say VV3 could switch **off** in 2022 (the self-test ran past 5 s). They do not show it switching on.

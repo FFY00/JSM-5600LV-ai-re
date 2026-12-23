@@ -2,7 +2,7 @@
 
 Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
-> **Safety.** The pumps and DP heater run from AC 100 V, and connectors A+1 to A+4 and the LV box carry it. Isolate the machine before touching them. The DP stays hot long after power-off. Do not bypass the cooling water thermostat, and do not force V4 open.
+> **Safety.** The pumps and DP heater run from AC 100 V, and connectors A+1 to A+4 and the LV box carry it. **The LV power box stays live even with the main breaker NB1 off**: it is fed from TM1 *ahead* of NB1 (30 A), and the box's own breaker (also called NB1, 15 A) leaves its input terminals live. So turning NB1 off is **not** enough — to work in the box, **pull the mains plug**, then **discharge C1 (10,000 µF) and C2 (6,800 µF)** and confirm 0 V with a meter. The DP stays hot long after power-off. Do not bypass the cooling water thermostat, and do not force V4 open.
 
 ## First look
 
@@ -189,6 +189,8 @@ All of these show "Vacuum system trouble" on the PC.
 | 0F | 648F | VS1 or VS2 on at rest | Airlock option |
 | 12 / 13 | 6492 / 6493 | V5 / V8 current lost | Coil, FH13 |
 | 14 | 6494 | VV5 signal lost | VV5, LV box, FH12 15/14 |
+
+> **Faults 08 and 14 send you into the LV power box.** Before opening it, follow the box-entry steps in the **Safety** note at the top of this page: pull the mains plug (the box stays live with NB1 off), then discharge C1 (10,000 µF) and C2 (6,800 µF) and check with a meter.
 
 **When these fire (V2.01 emulator, cold start):** 01 and 09 under 1 s; 07, 12 and 13 at ~1.6 s; the self-test group 0B–0F at ~5 s; 08 at ~8 s. The pumping faults come later: 05 after 7 min of PRE EVAC, 31 (VV3) at the start of PRE EVAC (~15 min), 27 (V4) ~3 min into EVAC.
 

@@ -115,7 +115,7 @@ Machine off, key OFF, breaker off, mains plug out. Unplug the cable and measure 
 | CE1 | 5 and 4 | About 21 Ω | CL1 |
 | CE1 | 3 and 2 | About 21 Ω | CL2 |
 
-The values come from [another owner's 5600LV column](../../Research/lens-and-scan.md#coil-resistance), read from a video, so allow about 10 %. **Compare CL1 and CL2 with each other:** they should be nearly equal *[I]*. No reading means an open coil or cable. A much lower one means a short. Also measure from each coil to its shield pin 1 and to bare metal of the column: there should be no connection *[I]*.
+The values come from [another owner's 5600LV column](../../Research/lens-and-scan.md#coil-resistance), read from four videos, so allow about 10 %. **Warm coils read up to 10 % more:** about 20 and 23 Ω after hours of use. **Compare CL1 and CL2 with each other:** they should be nearly equal *[I]*. No reading means an open coil or cable. A much lower one means a short. Also measure from each coil to its shield pin 1 and to bare metal of the column: there should be no connection *[I]*.
 
 ## Adjustments
 

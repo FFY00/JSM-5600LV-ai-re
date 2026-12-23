@@ -8,36 +8,57 @@ What the web says about the lenses, the scan coils and the magnification of this
 |---|---|
 | **Objective coil about 18 Ω, condenser coils about 21 Ω,** on another 5600LV column | [Multimeter check](#coil-resistance) for an open or shorted coil. Our drawings do not give these values |
 | These values fit our drawings | The supplies are high enough for the largest currents that we calculated |
+| **Our focus formulas fit two settings of that column,** at 4 and 8 kV | [First check against a real column](#first-check-of-our-focus-formulas-against-a-real-column) |
 | Reset the lenses after every large change, two or three times | [Lens reset](#lens-reset-and-hysteresis) |
 | A dead lens gives a large spot with a sharp edge that hardly reacts to focus | [Signs of a dead lens](#signs-of-a-dead-lens) |
 | Nobody reports a broken lens or scan coil on this family | [Searches without a result](not-found.md) |
 
 ## Coil resistance
 
-**Source:** [video of a lens supply for a 5600LV column](https://www.youtube.com/watch?v=VugfVdwHwuE), channel 163kaven, 2022-01-24. First-hand, exactly this model. The owner drives the lenses of a 5600LV with a supply made at home. Four panel meters show volts and milliamps. We read them from the picture, from about 0:30 to 1:35. The label on the front gives the order.
+**Source:** videos of channel 163kaven. The owner runs a **5600LV column** with supplies made at home. Panel meters show volts and milliamps for each coil, and in three videos the gun voltage too. First-hand, exactly this model. We read the meters from the picture.
 
-| Meter, by its place | Volts | mA | Resistance *[C]* | What it is |
+| Video | Gun | "Condenser" | "Focus" | "Objective" |
 |---|---|---|---|---|
-| "Condenser" | 0.92 | 44.1 | 20.9 Ω | One condenser coil |
-| "Focus" | 3.10 | 145.6 | 21.3 Ω | **Very probably the other condenser coil**, because the value is the same *[I]*. The autofocus coil is not ruled out |
-| "Objective" | 6.48 | 353.0 to 353.7 | 18.3 to 18.4 Ω | Objective coil |
-| "Stigmator" | 4.56 | 123.1 | 37 Ω | Not usable. How the eight coils are joined there is unknown |
+| [2022-01-24](https://www.youtube.com/watch?v=VugfVdwHwuE), 1:26 | Not shown | 0.92 V, 44.1 mA: **20.9 Ω** | 3.10 V, 145.6 mA: **21.3 Ω** | 6.48 V, 353.0 mA: **18.4 Ω** |
+| [Control panel](https://www.youtube.com/watch?v=CofJRYPUJcQ), 3:05 to 4:30 | 3.89 to 4.03 kV | 1.28 V, 61.0 mA: **21.0 Ω** | 1.06 V, 49.9 mA: **21.2 Ω** | 3.93 V, 212.5 mA: **18.5 Ω** |
+| [Update](https://www.youtube.com/watch?v=TXd188BA8fA), 3:45 to 5:45 | 7.84 kV | 0.97 V, 45.7 mA: **21.2 Ω** | 2.91 V, 135.8 mA: **21.4 Ω** | 5.58 V, 297.6 mA: **18.8 Ω** |
+| [Project update](https://www.youtube.com/watch?v=kJDVgWoJwwM), 4:06 | 20.06 kV | 1.44 V, 64.0 mA: **22.5 Ω** | 5.71 V, 247.2 mA: **23.1 Ω** | 7.37 V, 361.9 mA: **20.4 Ω** |
 
-**How far to trust it:** the values include the cable. Cheap panel meters can be a few percent off, and more at 0.92 V. The coils were in use, so a cold coil reads a little less. We do not know which condenser is CL1.
+- **"Focus" is very probably the second condenser.** It has the same resistance, and in [another video](https://www.youtube.com/watch?v=WeiZ6vTAcpo) the owner points at two such lenses in the column, above the objective. *[I]*
+- **The last row is 8 to 11 % higher in all three coils.** Copper gains 0.4 % per °C, so coils that are 20 to 30 °C warmer explain it *[C, I]*. So a warm coil may read 20 Ω for the objective and 23 Ω for a condenser.
+- The values include the cable. Cheap panel meters can be a few percent off. We do not know which condenser is CL1.
+- The "stigmator" meter gives 36 to 40 Ω. Not usable, because we do not know how the owner joined the eight coils.
 
 **Check against our drawings:**
 
-| Coil | Largest current that we calculated | Voltage for it, with the sense resistor | Supply | Fits? |
+| Coil | Largest current that we calculated | Voltage for it, coil warm, with the sense resistor | Supply | Fits? |
 |---|---|---|---|---|
-| Objective | [0.95 A](../Boards/CE-lens-drive/README.md#check-the-lens-currents) | 17.5 + 1.6 = 19 V | +24 V | Yes, 5 V are left for the transistor |
-| CL1 | 0.42 A | 8.9 + 1.4 = 10.3 V | +15 V | Yes |
-| CL2 | 0.37 A | 7.8 + 1.2 = 9 V | +15 V | Yes |
-
-So the coil values and our calculated currents support each other. The objective current of 353 mA is also in the range that we calculate for normal work, for example 0.39 A at 13 kV and 16 mm. The gun voltage and the distance in this video are unknown, so it proves no more than that. In [another video](https://www.youtube.com/watch?v=3hZE3eUjDeE) of the same column the gun supply reads 13.04 kV. The automatic caption says 30, which is wrong.
+| Objective | [0.95 A](../Boards/CE-lens-drive/README.md#check-the-lens-currents) | 19.4 + 1.6 = 21 V | +24 V | Yes, 3 V are left for the transistor |
+| CL1 | 0.42 A | 9.7 + 1.4 = 11 V | +15 V | Yes |
+| CL2 | 0.37 A | 8.5 + 1.2 = 9.7 V | +15 V | Yes |
 
 **The check on your own machine** is on the [lens board page](../Boards/CE-lens-drive/README.md#coil-check-with-a-multimeter).
 
-**Another first-hand value:** in the [scan coil video](https://www.youtube.com/watch?v=wFzHA8I8MCw) of 2021-05-25 a home-made amplifier on 12 V moved the spot by about 1 cm at 10 kV. No current is given.
+## First check of our focus formulas against a real column
+
+Our formulas say which objective current focuses at which distance. The three readings with a known gun voltage let us test that. The current was scaled with the square root of the voltage to the nearest step of the microscope.
+
+| Gun | Objective current | Current ÷ √kV | Distance by [our formulas](../Boards/CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md) |
+|---|---|---|---|
+| About 3.95 kV | 212.5 mA | 0.1069 | 16 mm |
+| 7.84 kV, "pretty sharp" picture | 297.6 mA | 0.1063 | 17 mm |
+| 20.06 kV | 361.9 mA | 0.0808 | 37 mm |
+
+- **The first two fit well.** Current ÷ √kV is the same within 1 %, as it should be for one distance. The owner gives about 18 mm in [another video](https://www.youtube.com/watch?v=WeiZ6vTAcpo) *[from the automatic caption, which is unclear at that place]*.
+- **The third is possible** but proves nothing. The distance and the sharpness are not shown.
+- A current that is 3 % off moves the calculated distance by about 1.7 mm here.
+- **What it does not prove:** nobody measured the distance together with the current. The owner also sets the condensers by hand, not as EOS does. So this supports the formulas, but your own [TP4 readings](../Boards/CE-lens-drive/README.md#check-the-lens-currents) are still needed.
+
+**Also from these videos:**
+
+- **The picture moved sideways when the focus was changed,** after the column had been taken apart. The column stood a little twisted on the objective. The owner loosened the screws there and turned it until the picture stayed in place. [Video](https://www.youtube.com/watch?v=8Y7CvUdQfoo). So if yours moves with focus and the gun and aperture alignment does not cure it, ask whether the column was ever opened. *[I]*
+- In the [scan coil video](https://www.youtube.com/watch?v=wFzHA8I8MCw) a home-made amplifier on 12 V moved the spot by about 1 cm at 10 kV. No current is given.
+- The automatic captions are not reliable for numbers. In [one video](https://www.youtube.com/watch?v=3hZE3eUjDeE) the caption says 30 kV, but the meter shows 13.04.
 
 ## Lens reset and hysteresis
 

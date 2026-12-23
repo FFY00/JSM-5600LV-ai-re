@@ -10,6 +10,7 @@ From a command, to the number in the DAC, to the voltage at a test point. **Use 
 |---|---|
 | Command to DAC number | **Proven.** A copy of the program's arithmetic gave the same results as the real program for more than 17,000 random settings in each of the two versions, after one correction of a single DAC step. That includes the stigmator and coil alignment tables. *[E: `tools/check_calc.py`]* |
 | DAC number to voltage | **Calculated** from the resistors on the sheets, with ideal parts. Expect a few percent, and up to about 10 % where there is a trimmer. The 2002 settings of Filipe's machine [support the scan part](#check-against-2002) |
+| Objective current to working distance | From the tables in the program. Two settings of [another 5600LV column](../../../Research/lens-and-scan.md#first-check-of-our-focus-formulas-against-a-real-column), at 4 and 8 kV, fit. Read from videos, not measured by us |
 | Measured on a microscope | **Nothing yet** |
 
 All numbers on this page are decimal, except commands. Voltages are against the board's own 0 V.

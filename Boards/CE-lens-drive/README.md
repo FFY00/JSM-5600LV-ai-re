@@ -82,18 +82,20 @@ They come from [regulators AD and AE](../AA-power-supply/3-regulators.md#which-r
 | CE9 | Data from EOS. B8 +5 V, A8 0 V, **B7 beam blanking**, A7 LED, B6 write, A6 address, B5–A2 data, B1 shield | CD6 |
 | CE10 | CL2: 2 drain, 3 gate, 4 source. CL1: 5, 6, 7. OL: 8, 9, 10. 1 shield | TR3, TR2, TR1 |
 
-| CE5 coil | Out | Return | Amplifier |
-|---|---|---|---|
-| 1 | B5 | A5 | U37 |
-| 2 | B6 | A6 | U36 |
-| 3 | A3 | B3 | U36 |
-| 4 | A4 | B4 | U37 |
-| 5 | B1 | A1 | U25 |
-| 6 | B2 | A2 | U23 |
-| 7 | A7 | B7 | U23 |
-| 8 | A8 | B8 | U25 |
+| CE5 coil | Out | Return | Amplifier | Stigmator |
+|---|---|---|---|---|
+| 1 | B5 | A5 | U37 | Y, TP15 |
+| 2 | B6 | A6 | U36 | X, TP17 |
+| 3 | A3 | B3 | U36 | Y, TP15 |
+| 4 | A4 | B4 | U37 | X, TP17 |
+| 5 | B1 | A1 | U25 | Y, TP15 |
+| 6 | B2 | A2 | U23 | X, TP17 |
+| 7 | A7 | B7 | U23 | Y, TP15 |
+| 8 | A8 | B8 | U25 | X, TP17 |
 
-Each stigmator coil has 47 Ω in series and a 34.8 Ω sense resistor from its return pin to 0 V. The voltage on a return pin ÷ 34.8 Ω is the coil current. **All eight should be similar in size.** One at zero while the others work means an open coil or connector, or a dead amplifier (AN17358 "17358"). *[S: 31; C]*
+Each stigmator coil has 47 Ω in series and a 34.8 Ω sense resistor from its return pin to 0 V. The voltage on a return pin ÷ 34.8 Ω is the coil current.
+
+**Compare the four X coils with each other, and the four Y coils with each other, not all eight.** Each return pin should be −0.35 × TP17 for X or −0.35 × TP15 for Y, which is about 10 mA per volt and 25 mA at most. The alignment trimmers move single coils by up to about 20%. With TP17 and TP15 both at 2 V, every return pin is near −0.7 V. One at zero while the others of its group work means an open coil or connector, or a dead amplifier (AN17358 "17358"). A whole group wrong points to TP17 or TP15, or U28, U30 and U32 before them. *[S: 31; C]*
 
 LED LD1 (green) is driven by EOS. See [EOS](../CD-electron-optics/EOS-V1.34/1-hardware.md).
 

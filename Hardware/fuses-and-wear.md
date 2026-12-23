@@ -75,6 +75,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | RY1 to RY6 | TQ2, 5 V | CF | One axis 20 to 25% too large in one range, or ringing. [Which one](../Boards/CF-scan-drive/README.md#ranges) |
 | PC1 to PC6 | AQZ202, solid state | CF | One axis or both far too small in one range |
 | RY1 | TQ2 | CH, DH | Scan speed, picture invert |
+| R51 (a relay, despite its name) | TQ2, 5 V | FP | Needle valve VV6 does not move *[S: 60]* |
 
 ## Resistors that run hot
 
@@ -109,8 +110,8 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 
 | Part | Type | Note |
 |---|---|---|
-| TH1, water thermostat | E-2-204 | Closed when cold |
-| TH2, DP thermostat | MQT8K60XD | Opens when hot |
+| TH1, water thermostat | E-Z-204 | Closed when cold |
+| TH2, DP thermostat | MQT8K60XD, the first 8 may be a B | Opens when hot |
 | Bias motors, needle valve motor | TG-01A and similar, with 10 kΩ pots (22HP10, RA16) | Worn pot track: value jumps |
 | Z sensor | EWS-L7 | Wrong working distance |
 | Key switch | KE320 | Carries mains |

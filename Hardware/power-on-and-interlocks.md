@@ -81,7 +81,7 @@ On BJ and BH, HT READY then has to agree with HT ON from the HT program. Without
 One pair of wires, +5 V and a line that START pulls to 0 V. The +5 V comes from PS3 through filter FL1, so **no PS3 means no reset by key.** *[S: 6, 10]*
 
 ```
-PS CTRL AB2 ─ AF3 ─┬─ A-15 ─ CD2 ═ CD14        EOS and AUTO processors
+PS CTRL AB2 ─ AF3 ─┬─ A-15 ─ CD2 ═ CD14        EOS and AUTO processors. CD14 ─ AT4: ACU, if fitted
                    ├─ A-16 ─ NM8               FIS
                    └─ A-17 ─ FH5 ═ FH15 ─ BJ15 ═ BJ14 ─ FP4 ═ FP5
                               EVAC          HT            LV
@@ -89,11 +89,12 @@ PS CTRL AB2 ─ AF3 ─┬─ A-15 ─ CD2 ═ CD14        EOS and AUTO processo
 
 `═` means two sockets joined on the board.
 
-**The HT board is reset through the vacuum board.** Sheet 12 draws the cable FH15 to BJ15 in orange, red and brown. Both machines have exactly this cable in the photos, at both ends. *[S: 12; P]* Sheets 15 and 18 name CD14 instead, on BJ14. On an LV machine BJ14 is taken by the cable to FP4, so CD14 should be empty there. *[S: 57; I]*
+**The HT board is reset through the vacuum board.** Sheet 12 draws the cable FH15 to BJ15 in orange, red and brown. Both machines have exactly this cable in the photos, at both ends. *[S: 12; P]* Sheets 15 and 18 name CD14 instead, on BJ14. On an LV machine BJ14 is taken by the cable to FP4, so CD14 does not go to BJ there. *[S: 57]* **With an accessory unit (ACU), CD14 resets that unit** through cable W2 to AT4. Without one it is empty. *[S: 61; P]*
 
 | Unplugged | START no longer resets |
 |---|---|
-| A-15 or CD2 | EOS and AUTO |
+| A-15 or CD2 | EOS and AUTO, and the ACU if fitted |
+| CD14 or AT4 | ACU, if fitted |
 | A-16 or NM8 | FIS |
 | A-17 or FH5 | EVAC, HT, LV |
 | FH15 or BJ15 | HT, LV |

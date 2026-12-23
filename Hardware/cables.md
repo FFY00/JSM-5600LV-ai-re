@@ -14,7 +14,7 @@ Mains plugs A-1 to A-9 and low voltage plugs A-10 to A-18, with pins, are on [Di
 
 | From | Wire | To | Carries | Without it |
 |---|---|---|---|---|
-| A-10 | W110 | FH9 | +24 V, +5 V, pump relay | FH dead |
+| A-10 | W110 | FH9. With an accessory unit through its AT6 and AT7 *[S: 61]* | +24 V, +5 V, pump relay | FH dead |
 | A-11 | | Operation panel | +5 V | Panel dead |
 | A-12 | W103 | BJ10 | +5 V | HT processor dead |
 | A-13 | W104 | CD10 | ±5 V | CD dead |

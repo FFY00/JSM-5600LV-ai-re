@@ -19,6 +19,7 @@ reference: [LV board V1.07](../Boards/FP-low-vacuum/LV-V1.07/), [LV board V1.04]
 
 | Source | Who, when | What it says | Reliability and fit |
 |---|---|---|---|
+| [Brochure of the 5000LV series](http://web.archive.org/web/19980628223145/http://www.jeol.co.jp:80/Products/97SM/jsm-5600lv.pdf), in Japanese, saved in June 1998 | JEOL | See [below](#the-brochure-of-1998) | **JEOL document that names the JSM-5600LV** |
 | [Low vacuum SEM, note 886](https://www.jeol.co.jp/solutions/applications/details/886.html) | JEOL Japan | See below | JEOL document. JSM-5610LV, the closest relative |
 | [Note 884](https://www.jeol.co.jp/solutions/applications/details/884.html) | JEOL Japan | Example picture at 45 Pa | JEOL document. JSM-5410LV, older |
 | [US 5,097,134](https://patents.google.com/patent/US5097134A/en) | JEOL Technics, 1990 | A rotary pump, an adjustable leak valve and an orifice. **Choosing LV stops the SE detector automatically** | Patent. Same principle as ours |
@@ -31,6 +32,20 @@ Note 886 in our words:
 - The SE detector cannot be used in LV: its 10 kV would discharge through the gas.
 - The backscatter detector has two halves. Their sum shows composition, their difference shows relief. A third element adds the "shadow" picture.
 - Element analysis is less local in LV, because the gas scatters the beam past its target.
+
+### The brochure of 1998
+
+| Point | Brochure | Our pages | Agree? |
+|---|---|---|---|
+| LV range | About 6 to 270 Pa | [Manual](../Documents/manuals.md): 10 to 270 Pa and a fixed 1 Pa step. The LV program takes 1 Pa and 10 to 270 Pa | **Upper end yes.** The lower end is worded three ways. No target between 1 and 10 Pa exists in the program, so 6 Pa can only be reached by hand *(our reading)* |
+| Foreline trap | Standard, with heater and timer | Trap FT1, relay RY3, timer S2 | Yes. It keeps pump oil out of the chamber |
+| Setting the pressure | Automatic, by a processor | LV board FP | Yes |
+| Orifice | **Separate** from the lens aperture, unlike the JSM-5200LV | 400 or 800 µm, screwed into the lens | Yes. A dirty aperture can be changed without touching the orifice |
+| Backscatter detector | One detector, three pictures: relief, composition, shadow | [Detector pages](../Hardware/options.md) | Yes |
+| Resolution | 5.0 nm in LV, 3.5 nm in high vacuum | Same in the lists below | Yes |
+| Below 10 kV | LV also works there | Manual advises 10 to 20 kV | No conflict |
+
+Its pollen example still charges at 13 Pa and no longer at 60 Pa.
 
 ## Using low vacuum
 
@@ -54,11 +69,11 @@ Handling advice from laboratories. None is for the 5600LV unless the table says 
 
 | Item | JSM-5600LV | Relatives |
 |---|---|---|
-| LV range | 10 to 270 Pa, from a [seller](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600lv/9105934) | 1 to 270 Pa: JSM-5510LV, JSM-6490LV |
+| LV range | **About 6 to 270 Pa, [JEOL 1998](#the-brochure-of-1998)**. 10 to 270 Pa, from a [seller](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600lv/9105934) | 1 to 270 Pa: JSM-5510LV, JSM-6490LV |
 | LV resolution at 30 kV | 5.0 nm in most lists, 4.5 nm in one | 4.5 nm: JSM-5510LV |
 | High vacuum resolution | 3.5 nm | |
 
-No JEOL brochure of the JSM-5600LV was found. These come from universities and sellers.
+Figures without a JEOL source come from universities and sellers.
 
 ## Faults others reported
 
@@ -130,6 +145,7 @@ Kept on Genesis in `downloads/low-vacuum/`, not in the repository.
 | `msu-6610lv.docx` | `0d7cbb9f057b5ab19ab9fb7ea73d61589982bbbe2c70403c0f21355a8318d616` | MSU manual |
 | `nest5800.pdf` | `24a44d821b08a5eced1dd4bcd0fad09d7a590fb72373d1db1965cf47eb1ab046` | Instructions JSM-5800LV |
 | `sendai-5600lv.pdf` | `079e14b4ddf206972eff612ae224f7444f63bfc69066bc5f21894c5d28d70387` | Data JSM-5600LV |
+| `brochure-5600lv-1998.pdf` | `8d2b84f83cd6a134cddb8d494b8fa0c6201076c184e736d0c4a4d6d2e9380631` | JEOL brochure, link above |
 | `spilde-5800lv.pdf` | `8cf93ed1490aae34e988e67a01f3eb6031663b483627aeac82c425b4c26467e0` | Laboratory manual JSM-5800LV |
 | `t330a-maint.pdf` | `773c82a2c01458b5abfeabcdd28f551f1ee5437bd5a8381121d1301fdfb10a0d` | T220A/T330A maintenance manual |
 | `ta7272p.pdf` | `a19fe5748b00e4bbcc0a5eeb8015fa50bdf41925ecb11f3fc72238de51f636cb` | Toshiba |

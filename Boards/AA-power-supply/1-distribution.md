@@ -29,6 +29,12 @@ TM1 (60 A terminal: L black, N white, E green)
             └ A-6  outlets on the FIS panel for PC and monitor (no fuse here)
 ```
 
+**Rating plates of other machines** ([photos](../../Research/parts-and-drawings.md#photos-in-sale-listings)): JSM-5600LV at most 30 A, 70 A at start, 3.0 kVA. JSM-5600 without low vacuum 25 A, 70 A at start, 2.5 kVA.
+
+- NB1 (30 A) fits. The low vacuum box is taken off before NB1, so NB1 carries only the rest, at most about 25 A. *[S: 1; I]*
+- The plate counts the whole machine at 30 A, although 25 A and the box's 10 A make 35 A: the highest loads do not come together. *[I]*
+- Behind a 230 V to 100 V transformer this is about 13 A running and 30 A at start on the 230 V side, without the transformer's own surge. *[C]*
+
 **NF1 and NF2 are noise filters, not breakers.** The [data sheet](../../Research/parts-and-drawings.md#mains-filter-gt-22001v) of GT-22001V says so. Sheet 1 draws them with inputs 1 and 2, outputs 3 and 4, and a terminal E wired to earth. A breaker needs no earth. The real breakers are called NB1, here and in the low vacuum box, and on the photo recorder JEOL gives the names NF1 and NF2 to ferrite rings against noise. *[S: 1, 58, 81]* So **NB1 with its 30 A is the only breaker in this unit.** It is also all that protects the wiring before the fuses, the feeds of PS1 to PS5, and outlet A-5. If only one half is dead, there is no breaker to reset.
 
 All mains relays are type HE2. RY5 is one too: its 100 V coil sits on plug A-1. The rotary pump cable has a second plug that goes there, so RY5 closes only when the pump really gets power. Its contact goes through A-18 to FH16. *[S: 1, 43]* What the program does with it is on the [vacuum page](../FH-vacuum/README.md).

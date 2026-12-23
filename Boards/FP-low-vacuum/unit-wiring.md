@@ -47,6 +47,11 @@ Mains from the main power unit (TM1) ─ breaker NB1, 15 A ─┬─ RY1 ─ fil
 
 **RP2 can be live while the rest of the LV box is dead, and the other way round.**
 
+**Rating plate of another JSM-5600LV:** the low vacuum unit takes at most 10 A, 36 A at start, 1.0 kVA at 100 ± 10 V ([photo in a sale listing](../../Research/parts-and-drawings.md#photos-in-sale-listings)). Checked against our drawing:
+
+- RP2 draws 8.6 A if it is a [G-100D](../../Research/low-vacuum.md#pump-g-100d), the trap heater 0.6 A. The power supplies fit into the rest of the 10 A. *[C]*
+- F1 (10 A) and NB1 (15 A) are right for running. **At start both must stand about 36 A for a moment**, so F1 has to be a slow type. Read the type on the old fuse before replacing it. *[I]*
+
 | Relay | Coil | Job |
 |---|---|---|
 | RY1 | HE2, 100 V AC, from A-4 | Switches the three supplies |

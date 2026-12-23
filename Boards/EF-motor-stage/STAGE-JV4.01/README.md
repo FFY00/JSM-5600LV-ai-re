@@ -4,7 +4,7 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 
 > **⚠ This program does not know where the lens or the detectors are.** It stops at limit switches and at nothing else. Every other protection is in the PC program. Read [who keeps which limit](2-operation.md#who-keeps-which-limit) before sending anything by hand.
 
-**The stage does not move, stops early or runs away? Go to [3-troubleshooting.md](3-troubleshooting.md).**
+**The stage does not move, stops early or runs away? Go to [3-troubleshooting.md](3-troubleshooting.md).** Starting the motors for the first time? Follow the [first motor test](3-troubleshooting.md#first-motor-test).
 
 | File | Contents |
 |---|---|
@@ -66,6 +66,6 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 
 - **Dump:** one read, 64 KB. No stuck data or address line. The start and interrupt addresses are right, and every byte of the program area is accounted for as code or constants. A second read would confirm it.
 - **Disassembly:** 11,797 instructions in 179 routines, each named. Every address between 3000 and AF57 is code or a named constant, and the listing gives back the dump byte for byte.
-- **Emulation:** [56 scenarios](listings/emulator-results.txt), no unknown instruction. They include every single byte value, every byte during a move, 300 random series of commands, stuck inputs and damaged memory. After all 300 series, five CR and `A` stopped the stage.
+- **Emulation:** [57 scenarios](listings/emulator-results.txt), no unknown instruction. They include every single byte value, every byte during a move, 300 random series of commands, stuck inputs and damaged memory. After all 300 series, five CR and `A` stopped the stage.
 - **Both ends of the cable:** the exact bytes of `MS.EXE` were taken from the program itself and fed to the firmware.
 - The files in `Debugging/` were not used.

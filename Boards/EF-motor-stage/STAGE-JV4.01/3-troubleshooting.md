@@ -41,6 +41,40 @@ These four letters never move anything. **Do not try other letters to see what t
 | `1` | EH board not seen: ribbon cable, EH supply |
 | `3` with the link on Z | Both Z limit switches read as active at power-on. Look at the switch connector |
 
+## First motor test
+
+For the first time after a long rest or a repair. *[Order inferred from the firmware and drawings, not tried on a machine]* **Do not switch the microscope on before [Stage A of the measurement plan](../../../open-questions.md#stage-a--power-off-mains-unplugged-safe-several-are-prerequisites) is finished and good.** The supply voltages of its Stage B come before this test too.
+
+> **⚠ HT off, chamber at air, specimen and holder out, backscatter detector out, tilt 0. Pull the stage out if its cables allow it, then it cannot hit the lens.** Keep one hand on the power switch and fingers off the moving parts. If anything is unexpected, switch off.
+
+**A. Power off**
+
+1. Turn the X, Y and Z knobs by hand. They should turn evenly. **If one is stiff, do not run its motor.**
+2. Put X and Y near the middle, and Z far from the lens, about 35 mm.
+3. Take out fuse F2 (24 V for the motors).
+
+**B. Power on, motors dead.** PC software closed, [terminal](#first-look) at 19200 baud, straight cable.
+
+4. Send `C`, `a`, `H` and `c`. Expected: `2`, 23 characters, `S`, `S`.
+5. Turn each knob a little and send `a` after each. **Only that axis may change.** This tests the encoders. No change means a dead encoder.
+6. [Press each limit switch by hand](#check-the-limit-switches). **Do not go on until all six are right.**
+
+**C. Power off, F2 in, power on**
+
+7. Feel the knobs gently. With current in the motors they should feel notched, [as Deben says of its Sprite](../../../Research/motor-stage.md#deben-sprite-manual-jv301). A free knob means that this motor gets no current *[I]*.
+8. Send `P1`, `X20` Enter, and `A` after two seconds. Expected: X rises by 0.02 to 0.4 mm. Then `X-20` in the same way.
+9. The same with `Y20` and `Y-20`.
+10. Z: **first `Z-5`, away from the lens,** `A` after two seconds. `a` must rise by about 0.06 mm and the stage must really move away. Only then `Z5`.
+11. [Test whether the switches also work without the program](#do-the-switches-also-work-without-the-program).
+12. Short moves: read `a`, then use `GX` and `GY` with a number 1 mm higher. Measure with a ruler.
+
+**D. JEOL's software, last**
+
+13. Choose [any holder except SHX](2-operation.md#holder-3-shifts-z-by-10-mm). Wait 5 seconds after the start, because of the [lost letter](2-operation.md#the-lost-letter).
+14. Do the origin search and watch every axis reach its end. **Turning the knobs with the power off has made the old position wrong,** so trust no limit of the PC before this.
+
+Write down what you see. These would be the first real measurements.
+
 ## Do the switches also work without the program?
 
 Not known, and worth testing once. While the program waits for the rest of a command, it does not watch the switches. *[E: `cut_command`]* So a switch that stops the motor then works without the program.
@@ -82,6 +116,34 @@ Two at once give `5` to `8` (X and Y together) or `9` (both ends of one axis). *
 | `H` or `c` gives `X`, `Y`, `M` or `Z` while the stage should move | The program is driving. **Fuses first:** F2 and F1 if all axes are dead, the four 1.6 A fuses of the motor if one is. Then the 24 V supply, the drive and the DAC |
 | Z moves of more than 65 mm | [Creeps, may never arrive](5-serial-protocol.md#moves). Move in two steps |
 | Targets below −99 mm in Z, below −999 mm in X or Y, or above 999 mm | Refused without a message. The position is probably wrong. Do an origin search |
+
+### X or Y does not move at first, and works later
+
+Reported twice on related machines, not yet seen on Filipe's: a JSM-5610 whose X and Y sometimes start only after a while, and a [JSM-6360 whose X motor](../../../Research/owners-and-repairs.md#stuck-x-motor-on-a-jsm-6360) often came back after hours with the power on. A new motor failed there too.
+
+**Our firmware gives no reason for it:**
+
+| Idea | Answer |
+|---|---|
+| A latched limit or stall | **No.** The program remembers neither. After 10 minutes stuck, the axis finished its move by itself as soon as it was free *[E: `stall_free`]* |
+| Lost letter | **Unlikely.** It makes a motor run, not stand still |
+| A limit switch that stays active | Blocks one direction only. **With both ends active, both are dead,** and `H` shows `9`. It works again as soon as the switch opens *[E: `stall_free`]* |
+| Driven too far past the end | The way back stays open for the program *[E]*. The axis may be jammed mechanically *[I]* |
+
+**So look at the hardware** *[I]*: stiff old grease, which the current in the resting motor slowly warms. A weak 24 V supply or an aged capacitor. A bad contact at a plug, fuse or limit switch. None of this is proven.
+
+**Test while it is stuck,** before it recovers. Send `P1`, `X20` Enter, then `H`:
+
+| `H` | Knob, turned gently | Points to |
+|---|---|---|
+| `1`, `2` or `9` | | Limit switch or its plug |
+| `X`, position stands still | Free, no notches | No motor current: F2, the four fuses, 24 V, plug, drive |
+| `X`, position stands still | Notched or stiff | Current is there: stiff mechanics, or one winding missing |
+| `X`, position stands still | The knob is turning by itself | Encoder |
+
+Then send `A`. **While an axis is stuck the program keeps pushing slowly for ever,** so it can start suddenly. Keep your fingers away and stop it before you go. Measure the 24 V cold, and again after an hour.
+
+**Do not swap the X and Y plugs** as the owner of the JSM-6360 did. The program then moves the wrong axis and watches the wrong switches. To free an axis, switch off and turn its knob by hand, then do an origin search.
 
 ### It stops before the target, without a message
 

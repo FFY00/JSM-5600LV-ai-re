@@ -72,7 +72,7 @@ All of them are listed in [6-reference.md](6-reference.md).
 
 ## Emulator
 
-Needs Python 3 and a C compiler. Run from the `Output` folder. All 56 scenarios take about four minutes. Add names to run only some, for example `long_z hunting`.
+Needs Python 3 and a C compiler. Run from the `Output` folder. All 57 scenarios take about four minutes. Add names to run only some, for example `long_z hunting`.
 
 ```bash
 python3 Boards/EF-motor-stage/STAGE-JV4.01/tools/stage_sim.py Firmware/FFY00/EF/JV4.01-EF-IC4.bin

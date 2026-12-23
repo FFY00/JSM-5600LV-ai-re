@@ -663,3 +663,24 @@
    moving? b'H' answer b'S' | after 30 s: speed values (0, 0, 0) still | a b'  5.000   3.000  20.000'
    a time between answer bytes if the serial chip always says ready: min 80 us, one byte takes 521 us
 
+
+== stall_free: An axis is stuck and comes free later: does the program remember anything? Also a switch that stays active, and one with both ends active
+   GX15 stuck from 0 s for 10 s: speed value 4 answer b'  0.000   0.000 X' | 120 s after it came free 15.0 0
+   GX15 stuck from 0 s for 600 s: speed value 4 answer b'  0.000   0.000 X' | 120 s after it came free 15.0 0
+   GX15 stuck from 1 s for 10 s: speed value 4 answer b'  1.095   0.000 X' | 120 s after it came free 15.0 0
+   GX15 stuck from 1 s for 600 s: speed value 4 answer b'  1.095   0.000 X' | 120 s after it came free 15.0 0
+   b'GX15\r'                        ends at [15.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [15.0, 0.0, 0.0]
+      before that: stuck, 60 s, A, answer b'  0.000   0.000 S'
+   X100 while stuck: speed value each second [4, 4, 4, 4, 4] answer b'  0.000   0.000 X'
+   X switch active: largest b'GX5\r' after 2 s 0.0 speed value 0 H b'1' | switch free, GX3 -> 3.0
+   X switch active: largest b'GX-5\r' after 2 s -3.107 speed value 200 H b'1' | switch free, GX3 -> 3.0
+   X switch active: largest b'X20\r' after 2 s 0.0 speed value 0 H b'1' | switch free, GX3 -> 3.0
+   X switch active: largest b'X-20\r' after 2 s -0.659 speed value 40 H b'1' | switch free, GX3 -> 3.0
+   X switch active: smallest b'GX5\r' after 2 s 3.133 speed value 200 H b'2' | switch free, GX3 -> 3.0
+   X switch active: smallest b'GX-5\r' after 2 s 0.0 speed value 0 H b'2' | switch free, GX3 -> 3.0
+   X switch active: smallest b'X20\r' after 2 s 0.663 speed value 40 H b'2' | switch free, GX3 -> 3.0
+   X switch active: smallest b'X-20\r' after 2 s 0.0 speed value 0 H b'2' | switch free, GX3 -> 3.0
+   X switch active: both b'GX5\r' after 2 s 0.0 speed value 0 H b'9' | switch free, GX3 -> 3.0
+   X switch active: both b'GX-5\r' after 2 s 0.0 speed value 0 H b'9' | switch free, GX3 -> 3.0
+   X switch active: both b'X20\r' after 2 s 0.0 speed value 0 H b'9' | switch free, GX3 -> 3.0
+   X switch active: both b'X-20\r' after 2 s 0.0 speed value 0 H b'9' | switch free, GX3 -> 3.0

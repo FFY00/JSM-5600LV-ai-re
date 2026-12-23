@@ -496,8 +496,23 @@ def sprite_driver(s):
     for q in b'a': s.tx(); s.send(bytes([q])); s.run(.6); n = s.int('txn').value; g = [(C.c_double * n).in_dll(s.L, 'txtime')[i] for i in range(n)]; s.say(chr(q), 'time between answer bytes if the serial chip always says ready: min %.0f us, one byte takes 521 us' % min([(y - x) * 1e6 for x, y in zip(g, g[1:])] or [0]))
 
 
+def stall_free(s):
+    """An axis is stuck and comes free later: does the program remember anything? Also a switch that stays active, and one with both ends active"""
+    st = (C.c_int * 3).in_dll(s.L, 'stuck')
+    for t0 in (0, 1):
+        for hold in (10, 600):
+            s.fresh(); st[0] = not t0; s.send(b'GX15\r'); s.run(t0); st[0] = 1; s.run(hold); d = s.dac()[0]; q = s.ask(b'?'); st[0] = 0; s.run(120); s.say('GX15 stuck from %d s for %d s: speed value' % (t0, hold), d, 'answer', q, '| 120 s after it came free', s.where()[0], s.dac()[0])
+    s.fresh(); st[0] = 1; s.send(b'GX15\r'); s.run(60); s.ask(b'A'); a = s.ask(b'?'); st[0] = 0; s.move(b'GX15\r'); s.say('   before that: stuck, 60 s, A, answer', a)
+    s.fresh(); st[0] = 1; s.send(b'X100\r'); r = []
+    for i in range(5): s.run(1); r.append(s.dac()[0])
+    s.say('X100 while stuck: speed value each second', r, 'answer', s.ask(b'?'))
+    for n, m in (('largest', 1), ('smallest', 2), ('both', 3)):
+        for b in (b'GX5\r', b'GX-5\r', b'X20\r', b'X-20\r'):
+            s.fresh(); s.int('force').value = m; s.send(b); s.run(2); w = s.where()[0]; d = s.dac()[0]; q = s.ask(b'H'); s.ask(b'A'); s.int('force').value = -1; s.send(b'GX3\r'); s.run(20); s.say('X switch active:', n, b, 'after 2 s', w, 'speed value', d, 'H', q, '| switch free, GX3 ->', s.where()[0])
+
+
 ALL = [replies, axes_types, moves, path, bad_input, pc_backlash, pc_start, lost_letter, switch_move, jog_signs, jog_switch, pc_silent, cut_command, rescue, new_command, encoder_dead, set_position, power_cycle, origin, speeds, r_stage,
-       every_byte, byte_in_move, refused_number, number_text, wrong_axis, type_changed, long_z, set_details, reply_width, ranges, mag_codes, menus, stuck_switch, power_on_ports, reversed_encoder, power_loss, empty_memory, keypad, overflow, noise, odd_orders, timing, fast_axis, model_number, origin_example, hunting, client, stop_first, empty_baud, r_numbers, first_answer, holder3, range_test, speed_sequence, sprite_driver]
+       every_byte, byte_in_move, refused_number, number_text, wrong_axis, type_changed, long_z, set_details, reply_width, ranges, mag_codes, menus, stuck_switch, power_on_ports, reversed_encoder, power_loss, empty_memory, keypad, overflow, noise, odd_orders, timing, fast_axis, model_number, origin_example, hunting, client, stop_first, empty_baud, r_numbers, first_answer, holder3, range_test, speed_sequence, sprite_driver, stall_free]
 
 
 def job(a):

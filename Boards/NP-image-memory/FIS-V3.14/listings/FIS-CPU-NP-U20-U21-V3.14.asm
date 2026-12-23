@@ -4198,7 +4198,7 @@ loc_F0C4_1417:
   F0C4:1429  2aed           sub ch, ch
   F0C4:142B  0bc1           or ax, cx
   F0C4:142D  50             push ax
-  F0C4:142E  9ab10575f9     lcall set_reg_52
+  F0C4:142E  9ab10575f9     lcall set_reg_52_Scan_rotation
   F0C4:1433  e9ff00         jmp loc_F0C4_1535
 loc_F0C4_1436:
   F0C4:1436  c45e06         les bx, ptr [bp + 6]
@@ -10165,7 +10165,7 @@ get_memory_mode:
   F4CB:053D  cb             retf 
 
 ; ---------------- cdb_D3_fill_bank   linear F51EE
-; D3: fills 256 KB of the image memory
+; D3: fills half of a 256 KB block, the first 32 KB of each 64 KB. Leaves the memory frozen
 ; called from F264:0295
 cdb_D3_fill_bank:
   F4CB:053E  55             push bp
@@ -17460,7 +17460,7 @@ loc_F70C_1B23:
   F70C:1B30  eb48           jmp loc_F70C_1B7A
 loc_F70C_1B32:
   F70C:1B32  ff36ea30       push word ptr [0x30ea]
-  F70C:1B36  9ab10575f9     lcall set_reg_52
+  F70C:1B36  9ab10575f9     lcall set_reg_52_Scan_rotation
   F70C:1B3B  e9c3fd         jmp loc_F70C_1901
 loc_F70C_1B3E:
   F70C:1B3E  ff36e430       push word ptr [0x30e4]
@@ -19567,10 +19567,10 @@ msg_4E_empty:
   F975:05AF  5d             pop bp
   F975:05B0  cb             retf 
 
-; ---------------- set_reg_52   linear F9D01
+; ---------------- set_reg_52_Scan_rotation   linear F9D01
 ; register 52
 ; called from F0C4:142E, F70C:1B36
-set_reg_52:
+set_reg_52_Scan_rotation:
   F975:05B1  55             push bp
   F975:05B2  8bec           mov bp, sp
   F975:05B4  1e             push ds

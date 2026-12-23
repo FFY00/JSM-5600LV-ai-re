@@ -82,7 +82,7 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F1523 | msg_96_Brt | Register 81 | bus_message |
 | F1542 | msg_97_ShadowLevel | Register 84 | bus_message |
 | F1561 | msg_98_Suppress | Register 86 | bus_message |
-| F1580 | msg_94 | Register 52 | bus_message |
+| F1580 | msg_94_Scan_rotation | Register 52 | bus_message |
 | F159F | msg_70_PRD_PHOTO | Register C0 | bus_message |
 | F15E7 | msg_7100_lv | LV mode: byte 3 = 2 shows the last pressure, 4 sets the LV register from word 4 / 4 | bus_message |
 | F1634 | msg_7102_Orifice | Register 05 | bus_message |
@@ -110,10 +110,10 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F1F84 | msg_68_MagRatio | Register 5E | bus_message |
 | F1FA3 | pc_watchdog_start | Clears the counter and starts the watchdog. Called when the PC sends 77E0 | cdb_C0_bus_send_2 |
 | F1FC1 | pc_watchdog_stop | Stops the watchdog. Called when the PC sends 77E1 | cdb_C0_bus_send_2, pc_watchdog_check |
-| F1FD3 | set_required_nodes | Fills the list of boards that must be on the bus: 20 21 22 24 25, or 20 21 on the 5900 family | main |
-| F1FF8 | init_image_board | Image part at power-on: frame interrupt, tables, cleared banks, ports | main |
+| F1FD3 | set_required_nodes | Fills the list of boards that must be on the bus: 20 22 24 21 25. The same for every microscope | main |
+| F1FF8 | init_image_board | At power-on: frame interrupt, scan mode 1, tables, cleared memory, ports, text and own version | main |
 | F20D5 | tick_5ms | Counts the times of all jobs | isr_F8_tick |
-| F2169 | enable_tick | Starts the V50 timer interrupt and the timers of U22 | main |
+| F2169 | enable_tick | Starts the V50 timer interrupt, every 5 ms | main |
 | F2196 | main | Start-up, then the endless main loop | call_main |
 | F223E | cpu_init_unused | Never called. An older set-up of all V50 functions in one piece | **unused** |
 
@@ -124,7 +124,7 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F22F5 | serial_init | V50 serial port for the RS485 bus: 8 data bits, no parity, baud divider 0x40 | cpu_init |
 | F231D | interrupt_controller_init | V50 interrupt controller: vectors F8 to FF, all interrupts off at first | cpu_init |
 | F2345 | timer0_init | Counter 0, mode 3, divider 6000 hex: the 5 ms tick | timers_init |
-| F236F | timer1_init | Counter 1, mode 3, divider 0020: clock of the serial debug port | timers_init |
+| F236F | timer1_init | Counter 1, mode 3, divider 0020: clock of the serial port that the program never uses | timers_init |
 | F238F | timer2_init | Counter 2, mode 3, divider 0020 | timers_init |
 | F23AF | timers_init | The three V50 timers | enable_tick |
 | F23C7 | cpu_init | V50 wait states, chip functions, serial port, interrupts | start |
@@ -144,7 +144,7 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F2656 | isr_unused_2 | Never used | **unused** |
 | F266D | isr_FD_scsi | Interrupt FD, SCSI chip | interrupt |
 | F268F | isr_unused_3 | Never used | **unused** |
-| F26A6 | isr_FF_frame_end | Interrupt FF, end of a frame. Counts the frames for command C1 | interrupt |
+| F26A6 | isr_FF_frame_end | Interrupt FF, end of a frame: sets register D0, so that the PC sees the freeze | interrupt |
 | F26CD | empty_unused_1 | Never used | **unused** |
 | F26DB | empty_unused_2 | Never used | **unused** |
 
@@ -157,8 +157,8 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F27DD | scsi_set_selected | Notes that the PC has selected the board | scsi_interrupt |
 | F27EF | scsi_clear_selected | Command done | scsi_serve |
 | F2800 | scsi_is_selected | 1 = a command waits | scsi_serve |
-| F280F | scsi_interrupt | SCSI interrupt: selection, command bytes, bus reset | isr_FD_scsi |
-| F284D | scsi_get_command | The command bytes received by the chip | scsi_serve |
+| F280F | scsi_interrupt | SCSI interrupt: remembers a selection, and waits for the end of a bus reset | isr_FD_scsi |
+| F284D | scsi_get_command | The message and the 6 or 10 command bytes, one by one with REQ and ACK by hand. No time limit | scsi_serve |
 | F2965 | scsi_bus_free | Lets all SCSI lines go | scsi_serve |
 | F2977 | scsi_send_status | Status phase: sends the status byte | scsi_serve |
 | F29B7 | scsi_set_status | 0 good, 2 check condition | cdb_00_test_ready, cdb_02_anything_new, cdb_03_request_sense, cdb_12_inquiry and 27 more |
@@ -184,7 +184,7 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F3387 | cdb_EA_write_image | EA: writes the image memory | scsi_dispatch |
 | F34FB | cdb_DC_read_port | DC: reads any port | scsi_dispatch |
 | F356B | cdb_DD_write_port | DD: writes any port | scsi_dispatch |
-| F35F5 | cdb_00_test_ready | Code 04 on the 5900 family until the link is up | scsi_dispatch |
+| F35F5 | cdb_00_test_ready | 00: always good, also when the bus stands still | scsi_dispatch |
 | F360B | set_first_poll | Set at start-up | cdb_02_anything_new, main |
 | F361D | is_first_poll | The same, read | cdb_02_anything_new |
 | F362C | cdb_02_anything_new | 02: check condition with sense 6/29 the first time, later 9/80 if a register is new, else good | scsi_dispatch |
@@ -197,7 +197,7 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F3810 | cdb_C0_bus_send_4 | C0 with 4 bytes | scsi_dispatch |
 | F3885 | cdb_C0_bus_send_8 | C0 with 8 bytes | scsi_dispatch |
 | F3927 | cdb_C0_bus_send_n | C0 with another length | scsi_dispatch |
-| F397E | cdb_C2_scan_mode | C2: scan mode, memory mode, exposure meter, mains frequency | scsi_dispatch |
+| F397E | cdb_C2_scan_mode | C2: scan mode, memory mode, exposure meter. C2 00 and unknown C2 do not set a status, so the PC gets the one of the command before | scsi_dispatch |
 | F3AA1 | cdb_C3_image_setting | C3: freeze, scan restart, cursor, text, printer, photo text | scsi_dispatch |
 | F3D53 | photo_start | Printer start pulse | cdb_C3_image_setting |
 | F3D66 | photo_status_check | Main loop: register C1 from the busy signal of the printer | main |
@@ -208,8 +208,8 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F43E2 | cdb_C4_read_vacuum | C4: one register of the vacuum | scsi_dispatch |
 | F44B1 | cdb_C5_read_lv | C5: one register of the low vacuum, or its table | scsi_dispatch |
 | F4629 | cdb_CA_read_auto | CA: one register of the automatic functions | scsi_dispatch |
-| F47B1 | cdb_CC_read_system | CC: exposure meter, size of the register table, model | scsi_dispatch |
-| F4839 | cdb_CE_read_options | CE: options, spot size texts, state of the search curve | scsi_dispatch |
+| F47B1 | cdb_CC_read_system | CC: 02 = exposure meter on or off, 80 = size of the register table | scsi_dispatch |
+| F4839 | cdb_CE_read_options | CE: registers F0, F1, F2, F3, F4, C2 to C5 and D3 | scsi_dispatch |
 | F498D | cdb_DE_read_version | DE: 24 bytes of the version table | scsi_dispatch |
 | F49D4 | cdb_D4_read_lv_table_head | D4: 10 bytes at the start of LV table (byte 1): full, size, step | scsi_dispatch |
 | F4A1B | cdb_D5_read_lv_table | D5: values of LV table (byte 1), 2 bytes each, count in byte 4. 0 = 256 | scsi_dispatch |
@@ -266,7 +266,7 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F50F5 | set_reg_41_StigY | Register 41 | msg_8B_StigY |
 | F5114 | set_reg_50_Mag | Register 50 | msg_8D_mag |
 | F5133 | set_reg_51_ScanSpeed | Register 51 | msg_4B_ScanSpeed |
-| F5152 | set_reg_52 | Register 52, marked new only if the value changes | msg_94 |
+| F5152 | set_reg_52_Scan_rotation | Register 52, marked new only if the value changes | msg_94_Scan_rotation |
 | F517D | set_reg_53_Rrd | Register 53, marked new only if the value changes | msg_4E_Rrd |
 | F51A8 | set_reg_5E_MagRatio | Register 5E | msg_68_MagRatio |
 | F51C7 | set_reg_60_FineShiftX | Register 60, marked new only if the value changes | msg_8E_FineShiftX |
@@ -330,7 +330,7 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F5945 | set_reg_C3_EsitfExt | Register C3 | msg_75 |
 | F5961 | set_reg_C4_EsitfCh | Register C4 | msg_75 |
 | F597D | set_reg_C5_EsitfPort | Register C5 | msg_75 |
-| F5999 | set_reg_C6_EsitfErr | Register C6 | msg_75 |
+| F5999 | set_reg_C6_EsitfErr | Register C6 = 1: the external scan board refused (message 75EF) | msg_75 |
 | F59B5 | set_reg_D4_BcxMode | Register D4 | msg_72_scan |
 | F59D1 | set_reg_D5_BcxPosMode | Register D5 | msg_72_scan |
 | F59ED | set_reg_D6_BcxCh | Register D6 | msg_72_scan |
@@ -377,7 +377,7 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F61F0 | test_ramp | Never used. Test ramp | **unused** |
 | F6290 | set_memory_mode | 0 = running, 1 = frozen (port 218 bit 3) | average_lut_build, cdb_C2_scan_mode, cdb_D2_test_pattern, cdb_D3_fill_bank and 3 more |
 | F62C0 | get_memory_mode | The same, read | average_lut_build, cdb_C2_scan_mode, cdb_E8_read_image |
-| F62CF | cdb_D3_fill_bank | D3: fills 256 KB of the image memory | scsi_dispatch |
+| F62CF | cdb_D3_fill_bank | D3: fills half of a 256 KB block, the first 32 KB of each 64 KB. Leaves the memory frozen | scsi_dispatch |
 | F6383 | cdb_D2_test_pattern | D2: test pattern | scsi_dispatch |
 | F653C | put_char | One character, normal | cdb_C3_image_setting |
 | F6585 | put_char_attr | One character with the present attribute | draw_pressure, msg_61_meter_bars |
@@ -422,8 +422,8 @@ All 502 routines of the program, by source file. A source file is one code segme
 
 | Address | Name | What it does | Called from |
 |---|---|---|---|
-| F6CB3 | photo_text | 26 functions of the text under the picture | cdb_C2_scan_mode, cdb_C3_image_setting, init_image_board, main and 10 more |
-| F6DFA | photo_text_draw | Function 0: draws all | photo_text |
+| F6CB3 | photo_text | 25 functions of the text under the picture | cdb_C2_scan_mode, cdb_C3_image_setting, init_image_board, main and 10 more |
+| F6DFA | photo_text_draw | Function 0: draws all. Only one table of spot sizes | photo_text |
 | F6E0A | photo_text_refresh | Function 1, every 50 ms: draws the values that have changed | photo_text |
 | F6F39 | photo_text_clear_lines | Writes spaces over the four text lines, not inverse | photo_text |
 | F6F9D | photo_text_set_inverse | Changes the text between normal and inverse, clears the lines and draws them again | photo_text |
@@ -489,7 +489,7 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F7D4A | meter_hide | Removes it and puts the old text back | cdb_C2_scan_mode, meter_select |
 | F7D60 | is_meter_on | 1 while the exposure meter is on | bus_message, cdb_C2_scan_mode |
 | F7D6F | meter_select | C2 02: exposure meter on or off | cdb_C2_scan_mode |
-| F7DA6 | get_model_number | Model number set by switch S1, for example 5600 = 15E0 | cdb_C2_scan_mode, cdb_CC_read_system |
+| F7DA6 | get_meter_choice | 1 = the PC wants the exposure meter | cdb_C2_scan_mode, cdb_CC_read_system |
 | F7DB5 | set_meter_wanted | Stores the meter choice of the PC | cdb_C2_scan_mode |
 | F7DC7 | get_meter_wanted_unused | Never called | **unused** |
 | F7DD6 | msg_61_meter_bars | Two marks, -8 to +8 | bus_message |

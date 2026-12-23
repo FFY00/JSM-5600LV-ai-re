@@ -349,3 +349,18 @@ C3 05 02, position 256: 21C=0 (WRONG)
 C3 05 02, position 319: 21C=63 (WRONG)
 C3 05 03, position 100: 214=100 (right)
 C3 05 04, position 100: 212=100 (right)
+
+## status_left_over
+after a refused C0 (status 2): C2 00 00 00 01 00             status 0, scan mode still set: True
+after a refused C0 (status 2): C2 01 00 00 00 00             status 0
+after a refused C0 (status 2): C2 02 00 00 00 00             status 0
+after a refused C0 (status 2): C2 05 00 00 01 00             status 2
+after a refused C0 (status 2): C2 10 00 00 00 00             status 2
+after a refused C0 (status 2): C3 00 00 00 02 00             status 0
+after a refused C0 (status 2): C4 00 00 00 04 00             status 0
+after a refused C0 (status 2): D0 00 00 00 04 00             status 0
+after a refused C0 (status 2): D2 00 00 00 00 00             status 0
+after a refused C0 (status 2): DE 00 00 00 18 00             status 0
+after a refused C0 (status 2): E8 00 00 00 00 00 00 00 04 00 status 0
+after a refused C0 (status 2): 99 00 00 00 00 00             status 0
+

@@ -193,7 +193,7 @@ F4CB:037B lut_hold # F502B averaging table: picture keeps the old value
 F4CB:045F test_ramp # F510F never used. Test ramp
 F4CB:04FF set_memory_mode # F51AF 0 = running, 1 = frozen (port 218 bit 3)
 F4CB:052F get_memory_mode # F51DF the same, read
-F4CB:053E cdb_D3_fill_bank # F51EE D3: fills 256 KB of the image memory
+F4CB:053E cdb_D3_fill_bank # F51EE D3: fills half of a 256 KB block, the first 32 KB of each 64 KB. Leaves the memory frozen
 F4CB:05F2 cdb_D2_test_pattern # F52A2 D2: test pattern
 F4CB:07AB put_char # F545B one character, normal
 F4CB:07F4 put_char_attr # F54A4 one character with the present attribute
@@ -419,7 +419,7 @@ F975:04AA set_image_source # F9BFA register 82, picture source at port 210
 F975:053A get_reg_82_Ims # F9C8A register 82
 F975:0549 set_reg_50_Mag # F9C99 register 50
 F975:05A5 msg_4E_empty # F9CF5 does nothing
-F975:05B1 set_reg_52 # F9D01 register 52
+F975:05B1 set_reg_52_Scan_rotation # F9D01 register 52
 F975:05CD set_reg_70_AfcCurr # F9D1D register 70
 F975:05E9 set_reg_60_FineShiftX # F9D39 register 60
 F975:0605 set_reg_61_FineShiftY # F9D55 register 61
@@ -834,7 +834,7 @@ D:4D12 reg_50_new # register 50, Mag: 1 = new
 D:4D14 reg_50_value
 D:4D16 reg_51_new # register 51, ScanSpeed: 1 = new
 D:4D18 reg_51_value
-D:4D1A reg_52_new # register 52, ?: 1 = new
+D:4D1A reg_52_new # register 52, Scan rotation: 1 = new
 D:4D1C reg_52_value
 D:4D1E reg_53_new # register 53, Rrd: 1 = new
 D:4D20 reg_53_value

@@ -2188,7 +2188,7 @@ LAB_f000_1f9c:
     F_F9DA9_set_reg_81_Brt(CONCAT11(*(undefined1 *)((int)puVar7 + 7),*(undefined1 *)(puVar7 + 3)));
     break;
   case 0xf2057:
-    F_F9D01_set_reg_52(CONCAT11(*(undefined1 *)((int)puVar7 + 7),*(undefined1 *)(puVar7 + 3)));
+    F_F9D01_set_reg_52_Scan_rotation(CONCAT11(*(undefined1 *)((int)puVar7 + 7),*(undefined1 *)(puVar7 + 3)));
     break;
   case 0xf2076:
     F_F99D1_set_reg_20_GunAlinXT((uint)*(byte *)((int)puVar7 + 7));
@@ -9068,7 +9068,7 @@ void __cdecl16far F_F86D4_bus_message(void)
     DAT_0000_5130_reg_63_value = (uint)DAT_0000_34a3;
     goto LAB_f000_8c3a;
   case 0xf8bf2:
-    F_F9D01_set_reg_52(DAT_0000_34ea);
+    F_F9D01_set_reg_52_Scan_rotation(DAT_0000_34ea);
     goto LAB_f000_8c3a;
   case 0xf8bfe:
     F_F9D8D_set_reg_80_Cont(DAT_0000_34e4);
@@ -10334,9 +10334,9 @@ undefined2 __cdecl16far F_F9CF5_msg_4E_empty(void)
 }
 
 
-/* ==== F_F9D01_set_reg_52 f975:05b1 */
+/* ==== F_F9D01_set_reg_52_Scan_rotation f975:05b1 */
 
-void __cdecl16far F_F9D01_set_reg_52(undefined2 param_1)
+void __cdecl16far F_F9D01_set_reg_52_Scan_rotation(undefined2 param_1)
 
 {
   DAT_0000_511a_reg_52_new = 1;

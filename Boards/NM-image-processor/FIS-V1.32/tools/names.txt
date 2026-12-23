@@ -74,7 +74,7 @@ F000:1504 msg_95_Cont # F1504 register 80
 F000:1523 msg_96_Brt # F1523 register 81
 F000:1542 msg_97_ShadowLevel # F1542 register 84
 F000:1561 msg_98_Suppress # F1561 register 86
-F000:1580 msg_94 # F1580 register 52
+F000:1580 msg_94_Scan_rotation # F1580 register 52
 F000:159F msg_70_PRD_PHOTO # F159F register C0
 F000:15E7 msg_7100_lv # F15E7 LV mode: byte 3 = 2 shows the last pressure, 4 sets the LV register from word 4 / 4
 F000:1634 msg_7102_Orifice # F1634 register 05
@@ -102,10 +102,10 @@ F000:1ECB msg_1E10 # F1ECB answers of the gun part: 10, 12 to 16 each set a regi
 F000:1F84 msg_68_MagRatio # F1F84 register 5E
 F000:1FA3 pc_watchdog_start # F1FA3 Clears the counter and starts the watchdog. Called when the PC sends 77E0
 F000:1FC1 pc_watchdog_stop # F1FC1 Stops the watchdog. Called when the PC sends 77E1
-F000:1FD3 set_required_nodes # F1FD3 fills the list of boards that must be on the bus: 20 21 22 24 25, or 20 21 on the 5900 family
-F000:1FF8 init_image_board # F1FF8 image part at power-on: frame interrupt, tables, cleared banks, ports
+F000:1FD3 set_required_nodes # F1FD3 fills the list of boards that must be on the bus: 20 22 24 21 25. The same for every microscope
+F000:1FF8 init_image_board # F1FF8 at power-on: frame interrupt, scan mode 1, tables, cleared memory, ports, text and own version
 F000:20D5 tick_5ms # F20D5 counts the times of all jobs
-F000:2169 enable_tick # F2169 starts the V50 timer interrupt and the timers of U22
+F000:2169 enable_tick # F2169 starts the V50 timer interrupt, every 5 ms
 F000:2196 main # F2196 start-up, then the endless main loop
 F000:223E cpu_init_unused # F223E Never called. An older set-up of all V50 functions in one piece
 
@@ -113,7 +113,7 @@ F000:223E cpu_init_unused # F223E Never called. An older set-up of all V50 funct
 F223:00C5 serial_init # F22F5 V50 serial port for the RS485 bus: 8 data bits, no parity, baud divider 0x40
 F223:00ED interrupt_controller_init # F231D V50 interrupt controller: vectors F8 to FF, all interrupts off at first
 F223:0115 timer0_init # F2345 counter 0, mode 3, divider 6000 hex: the 5 ms tick
-F223:013F timer1_init # F236F counter 1, mode 3, divider 0020: clock of the serial debug port
+F223:013F timer1_init # F236F counter 1, mode 3, divider 0020: clock of the serial port that the program never uses
 F223:015F timer2_init # F238F counter 2, mode 3, divider 0020
 F223:017F timers_init # F23AF the three V50 timers
 F223:0197 cpu_init # F23C7 V50 wait states, chip functions, serial port, interrupts
@@ -130,7 +130,7 @@ F243:01FB isr_mask_int3_unused # F262B never used. Would switch interrupt 3 off
 F243:0226 isr_unused_2 # F2656 never used
 F243:023D isr_FD_scsi # F266D interrupt FD, SCSI chip
 F243:025F isr_unused_3 # F268F never used
-F243:0276 isr_FF_frame_end # F26A6 interrupt FF, end of a frame. Counts the frames for command C1
+F243:0276 isr_FF_frame_end # F26A6 interrupt FF, end of a frame: sets register D0, so that the PC sees the freeze
 F243:029D empty_unused_1 # F26CD never used
 F243:02AB empty_unused_2 # F26DB never used
 
@@ -140,8 +140,8 @@ F26E:00A2 scsi_serve # F2782 main loop: runs a command that has arrived
 F26E:00FD scsi_set_selected # F27DD Notes that the PC has selected the board
 F26E:010F scsi_clear_selected # F27EF command done
 F26E:0120 scsi_is_selected # F2800 1 = a command waits
-F26E:012F scsi_interrupt # F280F SCSI interrupt: selection, command bytes, bus reset
-F26E:016D scsi_get_command # F284D the command bytes received by the chip
+F26E:012F scsi_interrupt # F280F SCSI interrupt: remembers a selection, and waits for the end of a bus reset
+F26E:016D scsi_get_command # F284D the message and the 6 or 10 command bytes, one by one with REQ and ACK by hand. No time limit
 F26E:0285 scsi_bus_free # F2965 Lets all SCSI lines go
 F26E:0297 scsi_send_status # F2977 Status phase: sends the status byte
 F26E:02D7 scsi_set_status # F29B7 0 good, 2 check condition
@@ -164,7 +164,7 @@ F2B8:0693 cdb_E8_read_image # F3213 E8: reads the image memory
 F2B8:0807 cdb_EA_write_image # F3387 EA: writes the image memory
 F2B8:097B cdb_DC_read_port # F34FB DC: reads any port
 F2B8:09EB cdb_DD_write_port # F356B DD: writes any port
-F2B8:0A75 cdb_00_test_ready # F35F5 code 04 on the 5900 family until the link is up
+F2B8:0A75 cdb_00_test_ready # F35F5 00: always good, also when the bus stands still
 F2B8:0A8B set_first_poll # F360B set at start-up
 F2B8:0A9D is_first_poll # F361D the same, read
 F2B8:0AAC cdb_02_anything_new # F362C 02: check condition with sense 6/29 the first time, later 9/80 if a register is new, else good
@@ -177,7 +177,7 @@ F2B8:0C65 bus_send_8_checked # F37E5 The same for 8 bytes
 F2B8:0C90 cdb_C0_bus_send_4 # F3810 C0 with 4 bytes
 F2B8:0D05 cdb_C0_bus_send_8 # F3885 C0 with 8 bytes
 F2B8:0DA7 cdb_C0_bus_send_n # F3927 C0 with another length
-F2B8:0DFE cdb_C2_scan_mode # F397E C2: scan mode, memory mode, exposure meter, mains frequency
+F2B8:0DFE cdb_C2_scan_mode # F397E C2: scan mode, memory mode, exposure meter. C2 00 and unknown C2 do not set a status, so the PC gets the one of the command before
 F2B8:0F21 cdb_C3_image_setting # F3AA1 C3: freeze, scan restart, cursor, text, printer, photo text
 F2B8:11D3 photo_start # F3D53 printer start pulse
 F2B8:11E6 photo_status_check # F3D66 main loop: register C1 from the busy signal of the printer
@@ -188,8 +188,8 @@ F2B8:17A4 cdb_C7_read_lab6 # F4324 C7: gun values of the LaB6 machines, 18 bytes
 F2B8:1862 cdb_C4_read_vacuum # F43E2 C4: one register of the vacuum
 F2B8:1931 cdb_C5_read_lv # F44B1 C5: one register of the low vacuum, or its table
 F2B8:1AA9 cdb_CA_read_auto # F4629 CA: one register of the automatic functions
-F2B8:1C31 cdb_CC_read_system # F47B1 CC: exposure meter, size of the register table, model
-F2B8:1CB9 cdb_CE_read_options # F4839 CE: options, spot size texts, state of the search curve
+F2B8:1C31 cdb_CC_read_system # F47B1 CC: 02 = exposure meter on or off, 80 = size of the register table
+F2B8:1CB9 cdb_CE_read_options # F4839 CE: registers F0, F1, F2, F3, F4, C2 to C5 and D3
 F2B8:1E0D cdb_DE_read_version # F498D DE: 24 bytes of the version table
 F2B8:1E54 cdb_D4_read_lv_table_head # F49D4 D4: 10 bytes at the start of LV table (byte 1): full, size, step
 F2B8:1E9B cdb_D5_read_lv_table # F4A1B D5: values of LV table (byte 1), 2 bytes each, count in byte 4. 0 = 256
@@ -246,7 +246,7 @@ F2B8:2556 set_reg_40_StigX # F50D6 register 40
 F2B8:2575 set_reg_41_StigY # F50F5 register 41
 F2B8:2594 set_reg_50_Mag # F5114 register 50
 F2B8:25B3 set_reg_51_ScanSpeed # F5133 register 51
-F2B8:25D2 set_reg_52 # F5152 register 52, marked new only if the value changes
+F2B8:25D2 set_reg_52_Scan_rotation # F5152 register 52, marked new only if the value changes
 F2B8:25FD set_reg_53_Rrd # F517D register 53, marked new only if the value changes
 F2B8:2628 set_reg_5E_MagRatio # F51A8 register 5E
 F2B8:2647 set_reg_60_FineShiftX # F51C7 register 60, marked new only if the value changes
@@ -310,7 +310,7 @@ F2B8:2DA9 set_reg_C2_EsitfStatus # F5929 register C2
 F2B8:2DC5 set_reg_C3_EsitfExt # F5945 register C3
 F2B8:2DE1 set_reg_C4_EsitfCh # F5961 register C4
 F2B8:2DFD set_reg_C5_EsitfPort # F597D register C5
-F2B8:2E19 set_reg_C6_EsitfErr # F5999 register C6
+F2B8:2E19 set_reg_C6_EsitfErr # F5999 register C6 = 1: the external scan board refused (message 75EF)
 F2B8:2E35 set_reg_D4_BcxMode # F59B5 register D4
 F2B8:2E51 set_reg_D5_BcxPosMode # F59D1 register D5
 F2B8:2E6D set_reg_D6_BcxCh # F59ED register D6
@@ -354,7 +354,7 @@ F5D9:037C lut_hold # F610C Averaging table: always the old value. The picture st
 F5D9:0460 test_ramp # F61F0 never used. Test ramp
 F5D9:0500 set_memory_mode # F6290 0 = running, 1 = frozen (port 218 bit 3)
 F5D9:0530 get_memory_mode # F62C0 the same, read
-F5D9:053F cdb_D3_fill_bank # F62CF D3: fills 256 KB of the image memory
+F5D9:053F cdb_D3_fill_bank # F62CF D3: fills half of a 256 KB block, the first 32 KB of each 64 KB. Leaves the memory frozen
 F5D9:05F3 cdb_D2_test_pattern # F6383 D2: test pattern
 F5D9:07AC put_char # F653C one character, normal
 F5D9:07F5 put_char_attr # F6585 one character with the present attribute
@@ -393,8 +393,8 @@ F6B5:0063 read_long_argument # F6BB3 four bytes of a message as one long word
 F6B5:0123 copy_bytes_unused # F6C73 never used
 
 # File F6CB Text under the picture
-F6CB:0003 photo_text # F6CB3 26 functions of the text under the picture
-F6CB:014A photo_text_draw # F6DFA function 0: draws all
+F6CB:0003 photo_text # F6CB3 25 functions of the text under the picture
+F6CB:014A photo_text_draw # F6DFA function 0: draws all. Only one table of spot sizes
 F6CB:015A photo_text_refresh # F6E0A function 1, every 50 ms: draws the values that have changed
 F6CB:0289 photo_text_clear_lines # F6F39 writes spaces over the four text lines, not inverse
 F6CB:02ED photo_text_set_inverse # F6F9D changes the text between normal and inverse, clears the lines and draws them again
@@ -457,7 +457,7 @@ F7D0:0000 meter_show # F7D00 shows the exposure meter on lines 16 and 17 hex
 F7D0:004A meter_hide # F7D4A removes it and puts the old text back
 F7D0:0060 is_meter_on # F7D60 1 while the exposure meter is on
 F7D0:006F meter_select # F7D6F C2 02: exposure meter on or off
-F7D0:00A6 get_model_number # F7DA6 model number set by switch S1, for example 5600 = 15E0
+F7D0:00A6 get_meter_choice # F7DA6 1 = the PC wants the exposure meter
 F7D0:00B5 set_meter_wanted # F7DB5 Stores the meter choice of the PC
 F7D0:00C7 get_meter_wanted_unused # F7DC7 Never called
 F7D0:00D6 msg_61_meter_bars # F7DD6 two marks, -8 to +8
@@ -570,11 +570,11 @@ D:0043 text_divide
 D:0068 own_version_name # "FIS     "
 D:0071 own_version_number # "Ver1.32 "
 D:007A own_version_date # "99/07/19"
-D:0084 scsi_command_waiting # 1 = the SCSI chip has received a command
+D:0084 scsi_command_waiting # 1 = the SCSI chip was selected by the PC
 D:0085 scsi_status_byte
 D:0086 something_new # 1 = a register is new since the PC last read
-D:0088 sense_key # for command 03: 2, 6 or 9
-D:008A sense_code # 04, 29, 80, 81, 82
+D:0088 sense_key # for command 03: 6 or 9
+D:008A sense_code # 29 = restarted, 80 = new values
 D:008C first_poll # 1 until the first command 02 after start
 D:008E sense_data # answer to command 03
 D:0090 sense_key_copy # byte 2 of the answer to command 03
@@ -653,8 +653,8 @@ D:0D18 cl_value # register 30
 D:0D1A cl_value_high
 D:0D1C spot_column
 D:0D1D spot_row
-D:0D1E spot_limits # kV and condenser steps for the spot size
-D:0D20 spot_table_2
+D:0D1E spot_limits # 100 pairs of limits of register CL, the upper one first. The number of the pair is the spot size shown
+D:0D20 spot_limits_lower # the lower limit of each pair
 D:0EAE signal_or_pressure_column
 D:0EAF signal_or_pressure_row
 D:0EB0 signal_or_pressure # 0 signal, 1 pressure
@@ -701,7 +701,7 @@ D:11EB label_line_3
 D:1214 label_line_4
 D:123E meter_choice # 1 = the PC wants the exposure meter
 D:1240 meter_on # 1 = drawn now
-D:1242 meter_allowed # 1 in scan modes 0 and 15
+D:1242 meter_allowed # 1 in scan mode 0
 D:1244 meter_contrast # -8 to +8
 D:1245 meter_brightness
 D:1246 meter_mark_column_1
@@ -725,7 +725,7 @@ D:1328 flag_5ms # set each tick, only cleared again. No use
 D:132A flag_250ms # job: freeze check
 D:132C flag_50ms # job: photo text
 D:132E flag_500ms # job: answer to EVAC
-D:1330 flag_pc_silent # job: vacuum actions when the PC is silent
+D:1330 flag_pc_silent # job: the PC was silent for 2.5 s, switch the front panel on again
 D:1332 ticks_5ms
 D:1334 ticks_250ms # 50
 D:1336 ticks_50ms # 10
@@ -818,8 +818,8 @@ D:1540 reg_50_new # register 50, Mag: 1 = new
 D:1542 reg_50_value # Mag
 D:1544 reg_51_new # register 51, ScanSpeed: 1 = new
 D:1546 reg_51_value # ScanSpeed
-D:1548 reg_52_new # register 52, ?: 1 = new
-D:154A reg_52_value # ?
+D:1548 reg_52_new # register 52, Scan rotation: 1 = new
+D:154A reg_52_value # Scan rotation
 D:154C reg_53_new # register 53, Rrd: 1 = new
 D:154E reg_53_value # Rrd
 D:1550 reg_60_new # register 60, FineShiftX: 1 = new
@@ -1028,7 +1028,7 @@ D:16E4 reg_1A_new # register 1A, Fila_D_A: 1 = new
 D:16E6 reg_1A_value # Fila_D_A
 D:16E8 reg_5E_new # register 5E, MagRatio: 1 = new
 D:16EA reg_5E_value # MagRatio
-D:16EC line_profile # 640 bytes for commands EC and ED
+D:16EC line_profile # 640 bytes for command EC
 D:196C lv_table_now # table being received, FF = none
 D:196E lv_table_position # next value, up to 256
 D:1970 dc_buffer

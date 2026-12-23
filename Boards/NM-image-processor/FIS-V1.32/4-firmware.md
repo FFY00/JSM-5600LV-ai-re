@@ -12,7 +12,7 @@ The device calls itself `JEOL    PCSEM           0.00`, type 3 (processor). Comm
 |---|---|---|
 | 00 | Test ready. Always good | none |
 | 02 | Anything new? Status 2 = yes | none |
-| 03 | Reason for status 2: key 6 code 29 = restarted, key 9 code 80 = values changed | 18 bytes in |
+| 03 | Reason for status 2: key 6 code 29 = restarted, key 9 code 80 = new values | 18 bytes in |
 | 12 | Identity | 36 bytes in |
 | C0 | Send a bus message. Length byte = message length + 1 | out |
 | C2 00 | Scan mode, in byte 4 | none |
@@ -41,6 +41,8 @@ The device calls itself `JEOL    PCSEM           0.00`, type 3 (processor). Comm
 - **No FA.** Send the scan speed to EOS with `C0`.
 - V1.32 does not erase the memory before Scan 1. The part of a line that Scan 1 does not fill keeps old pixels.
 - The memory chips are ten of 512 KB, 5 MB in all, enough for one 2560 × 1920 picture.
+
+**CC 02** gives the exposure meter setting. V1.32 has no model switch, so it treats every microscope alike. *[F: F47B1, F7DA6]*
 
 **DE numbers:** 0 FIS, 1 AUTO, 2 EOS, 3 PANEL, 4 HT, 5 EVAC, 6 PRD, 7 LV, 8 OPTION, 9 LBG. *[F: table at data offset 0F3A]*
 
@@ -271,6 +273,7 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 
 | Fault | Effect | Proof |
 |---|---|---|
+| **C2 00 gives the status of the command before it** | After one refused command, every scan mode command reports an error too, although it works. Any command other than C2 clears it, for example 00. Ignore the status of C2 00 in your own software | F397E; E: `status_left_over` |
 | **C0 or C3 with length 0** | The SCSI side hangs until FIS is reset: no status, no answer to later commands | E: `odd_lengths` |
 | C3 copies up to 255 bytes into a buffer of 64 | With 70 bytes the program runs into nonsense and stops. C0 checks its length | E: `too_long` |
 | Horizontal cursor position loses its high byte | Positions from pixel 512 on jump to the left side | F67FE, F6811; E: `cursor` |

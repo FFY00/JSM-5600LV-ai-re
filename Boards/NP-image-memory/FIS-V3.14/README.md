@@ -102,7 +102,7 @@ U20 holds the even bytes and U21 the odd ones. The chips look the same, and swap
 - 338 of V1.32's 502 routines were found again in this program. The rest was read by itself, and nothing was filled in from V1.32.
 - The complete firmware runs in an emulator from its first instruction. The other boards on the bus are played by this program's own bus driver.
 - All 76 bus messages were sent with all 256 second bytes and four different contents each, to find which value each one changes.
-- 49 scenarios were recorded: [results](listings/emulator-runs.txt).
+- 50 scenarios were recorded: [results](listings/emulator-runs.txt).
 - The bus was also run with the real programs of the other boards, see [the bus between the boards](../../../Communication/inter-board-bus/README.md).
 
 **Limits of the emulator:** times are good to roughly 10%. The other boards answer at once. The SCSI chip model covers only what this program uses and follows the manual, not measurements. The connection of the JSM-5900 family was read, but not run.

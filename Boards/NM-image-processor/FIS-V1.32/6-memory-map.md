@@ -33,11 +33,11 @@ Offsets in segment 0040. Linear address = offset + 400 (hex). The first part is 
 | 0068 | own_version_name | "FIS     " |  | init_image_board |
 | 0071 | own_version_number | "Ver1.32 " |  | init_image_board |
 | 007A | own_version_date | "99/07/19" |  | init_image_board |
-| 0084 | scsi_command_waiting | 1 = the SCSI chip has received a command | scsi_clear_selected, scsi_set_selected | scsi_is_selected |
+| 0084 | scsi_command_waiting | 1 = the SCSI chip was selected by the PC | scsi_clear_selected, scsi_set_selected | scsi_is_selected |
 | 0085 | scsi_status_byte |  | scsi_set_status | scsi_send_status |
 | 0086 | something_new | 1 = a register is new since the PC last read | clear_new_marks, mark_something_new | is_something_new |
-| 0088 | sense_key | for command 03: 2, 6 or 9 | cdb_02_anything_new, cdb_03_request_sense | cdb_03_request_sense |
-| 008A | sense_code | 04, 29, 80, 81, 82 | cdb_02_anything_new, cdb_03_request_sense | cdb_03_request_sense |
+| 0088 | sense_key | for command 03: 6 or 9 | cdb_02_anything_new, cdb_03_request_sense | cdb_03_request_sense |
+| 008A | sense_code | 29 = restarted, 80 = new values | cdb_02_anything_new, cdb_03_request_sense | cdb_03_request_sense |
 | 008C | first_poll | 1 until the first command 02 after start | set_first_poll | is_first_poll |
 | 008E | sense_data | answer to command 03 |  | cdb_03_request_sense |
 | 0090 | sense_key_copy | byte 2 of the answer to command 03 | cdb_03_request_sense |  |
@@ -116,8 +116,8 @@ Offsets in segment 0040. Linear address = offset + 400 (hex). The first part is 
 | 0D1A | cl_value_high |  | clear_spot_size, set_cl_for_spot_size | clear_spot_size |
 | 0D1C | spot_column |  |  | draw_spot_size |
 | 0D1D | spot_row |  |  | draw_spot_size |
-| 0D1E | spot_limits | kV and condenser steps for the spot size |  | draw_spot_size |
-| 0D20 | spot_table_2 |  |  | draw_spot_size |
+| 0D1E | spot_limits | 100 pairs of limits of register CL, the upper one first. The number of the pair is the spot size shown |  | draw_spot_size |
+| 0D20 | spot_limits_lower | the lower limit of each pair |  | draw_spot_size |
 | 0EAE | signal_or_pressure_column |  |  | blank_signal_or_pressure |
 | 0EAF | signal_or_pressure_row |  |  | blank_signal_or_pressure |
 | 0EB0 | signal_or_pressure | 0 signal, 1 pressure | choose_signal_or_pressure | draw_signal_or_pressure, photo_text_refresh |
@@ -162,9 +162,9 @@ Offsets in segment 0040. Linear address = offset + 400 (hex). The first part is 
 | 11C2 | label_line_2 |  |  | photo_text_show_label |
 | 11EB | label_line_3 |  |  | photo_text_show_label |
 | 1214 | label_line_4 |  |  | photo_text_show_label |
-| 123E | meter_choice | 1 = the PC wants the exposure meter | meter_select | get_model_number |
+| 123E | meter_choice | 1 = the PC wants the exposure meter | meter_select | get_meter_choice |
 | 1240 | meter_on | 1 = drawn now | meter_hide, meter_show | is_meter_on, meter_select |
-| 1242 | meter_allowed | 1 in scan modes 0 and 15 | set_meter_wanted | get_meter_wanted_unused, meter_select |
+| 1242 | meter_allowed | 1 in scan mode 0 | set_meter_wanted | get_meter_wanted_unused, meter_select |
 | 1244 | meter_contrast | -8 to +8 | msg_61_meter_bars | msg_61_meter_bars |
 | 1245 | meter_brightness |  | msg_61_meter_bars | msg_61_meter_bars |
 | 1246 | meter_mark_column_1 |  | msg_61_meter_bars | msg_61_meter_bars |
@@ -188,7 +188,7 @@ Offsets in segment 0040. Linear address = offset + 400 (hex). The first part is 
 | 132A | flag_250ms | job: freeze check | main, tick_5ms | main |
 | 132C | flag_50ms | job: photo text | main, tick_5ms | main |
 | 132E | flag_500ms | job: answer to EVAC | main, tick_5ms | main |
-| 1330 | flag_pc_silent | job: vacuum actions when the PC is silent | main, tick_5ms | main |
+| 1330 | flag_pc_silent | job: the PC was silent for 2.5 s, switch the front panel on again | main, tick_5ms | main |
 | 1332 | ticks_5ms |  | tick_5ms | tick_5ms |
 | 1334 | ticks_250ms | 50 | tick_5ms | tick_5ms |
 | 1336 | ticks_50ms | 10 | tick_5ms | tick_5ms |
@@ -207,7 +207,7 @@ Offsets in segment 0040. Linear address = offset + 400 (hex). The first part is 
 | 1412 | version_LBG |  |  | msg_EF_version |
 | 142A | message | message from the bus, up to 128 bytes. Words from offset 42 are bytes 2 and up, in processor order |  | bus_message |
 | 14AA | scsi_command | the command bytes from the PC | scsi_get_command | scsi_get_command |
-| 16EC | line_profile | 640 bytes for commands EC and ED | line_profile_test_unused, msg_6B_line_profile | cdb_EC_read_line_profile, line_profile_clear, msg_6B_line_profile |
+| 16EC | line_profile | 640 bytes for command EC | line_profile_test_unused, msg_6B_line_profile | cdb_EC_read_line_profile, line_profile_clear, msg_6B_line_profile |
 | 196C | lv_table_now | table being received, FF = none | msg_6E_lv_tables | msg_6E_lv_tables |
 | 196E | lv_table_position | next value, up to 256 | msg_6E_lv_tables | msg_6E_lv_tables |
 | 1970 | dc_buffer |  | cdb_DC_read_port | cdb_DC_read_port |
@@ -311,7 +311,7 @@ Each has 4 bytes: new mark, number, value (low byte first). What they mean: [reg
 | 153C | 41 StigY | set_reg_41_StigY |
 | 1540 | 50 Mag | set_reg_50_Mag |
 | 1544 | 51 ScanSpeed | set_reg_51_ScanSpeed |
-| 1548 | 52 ? | set_reg_52 |
+| 1548 | 52 Scan rotation | set_reg_52_Scan_rotation |
 | 154C | 53 Rrd | set_reg_53_Rrd |
 | 1550 | 60 FineShiftX | set_reg_60_FineShiftX |
 | 1554 | 61 FineShiftY | set_reg_61_FineShiftY |

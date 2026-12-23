@@ -159,6 +159,7 @@ None of these is needed to run the microscope with JEOL's software. They matter 
 | C1 and C3 copy up to 255 bytes into a buffer of 64 | 70 bytes hang the SCSI side until a FIS reset. C0 refuses too much data, and FA took 3,000 bytes without harm | E: `too_long` |
 | Frame counters are not cleared at the start of a capture | [A capture after a broken one ends at the wrong time](7-image-path.md#get-one-finished-picture) | F05E9; E: `capture_interrupted` |
 | Horizontal cursor position loses its high byte | [Right fifth of the picture out of reach](7-image-path.md#cursor-lines) | F5752, F5765; E: `cursor` |
+| C2 10 and unknown C2 commands do not set a status | They report the status of the command before. The setting still works | F3712; E: `status_left_over` |
 | Test picture D2 skips the last byte before each 256 KB border | 257 to 19,474 wrong pixels | E: `test_pictures` |
 | The end of a recording takes about 1.4 s in one piece | The bus stops and starts again | E: `record`, and the [bus with all real programs](../../../Communication/inter-board-bus/README.md) |
 | A message 6B with a block number above 39 writes behind the line profile | None known, the bytes there are unused | F921C |

@@ -14,7 +14,7 @@ FIS makes few decisions about the microscope. It passes commands from the PC to 
 
 1. Processor, SCSI chip (reads the SCSI address), timers and bus driver are set up. *[F: F23C7, F26E9, F89AB]*
 2. The image board is set up. **The program waits here until port 150 bit 7 is 1**, with no time limit. *[F: F1FF8, F6131]*
-3. The main loop starts: serve the PC, then handle one bus message, then the timed jobs. *[F: F2196]*
+3. The main loop starts: handle one bus message, serve the PC, check the printer, then the timed jobs. *[F: F2196]*
 4. The bus starts in the background.
 
 ## Starting the bus
@@ -59,11 +59,11 @@ If the queue is full, the PC gets status 8 (busy). *[E: `queue_full`]*
 
 ## Values from the boards
 
-Boards report new values as bus messages. FIS stores them in a table of 142 registers. If a value is different from before, it is marked as changed. *[F: F0000]*
+Boards report new values as bus messages. FIS stores them in a table of 142 registers. Most are marked as new at every report, even with the same value. 27 of them, for example the gun and gun alignment values, are marked only if the value differs from before. *[F: F0000; [list](5-routines.md)]*
 
 The PC works like this:
 
-1. It repeats command 02. Status 0 means nothing new, status 2 means something changed.
+1. It repeats command 02. Status 0 means nothing new, status 2 means a board reported something.
 2. It then reads all registers with command D0. This also removes the marks.
 
 *[E: `polling`]* The first command 02 after a reset always returns status 2 with code 29, "power on". The PC can use that to notice that FIS restarted.

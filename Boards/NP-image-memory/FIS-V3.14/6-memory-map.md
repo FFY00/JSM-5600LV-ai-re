@@ -321,7 +321,7 @@ Each has 4 bytes: new mark, number, value (low byte first). What they mean: [reg
 | 4D0E | 41 StigY | set_reg_41_StigY |
 | 4D12 | 50 Mag | set_reg_50_Mag |
 | 4D16 | 51 ScanSpeed | msg_4B_scan_mode |
-| 4D1A | 52 ? | set_reg_52 |
+| 4D1A | 52 Scan rotation | set_reg_52_Scan_rotation |
 | 4D1E | 53 Rrd | never |
 | 4D22 | 60 FineShiftX | set_reg_60_FineShiftX |
 | 4D26 | 61 FineShiftY | set_reg_61_FineShiftY |

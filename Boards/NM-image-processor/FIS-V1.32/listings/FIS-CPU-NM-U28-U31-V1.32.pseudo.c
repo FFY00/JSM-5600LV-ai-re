@@ -360,7 +360,7 @@ void __cdecl16far F_F0000_bus_message(void)
         F_F0A37_msg_92_AfcAlinY(&DAT_0000_182a_message);
         break;
       case 0xf067c:
-        F_F1580_msg_94(&DAT_0000_182a_message);
+        F_F1580_msg_94_Scan_rotation(&DAT_0000_182a_message);
         break;
       case 0xf0687:
         F_F1504_msg_95_Cont(&DAT_0000_182a_message);
@@ -1248,10 +1248,10 @@ void __cdecl16far F_F1561_msg_98_Suppress(undefined4 param_1)
   return;
 }
 
-/* ==== F_F1580_msg_94 f000:1580 */
-void __cdecl16far F_F1580_msg_94(undefined4 param_1)
+/* ==== F_F1580_msg_94_Scan_rotation f000:1580 */
+void __cdecl16far F_F1580_msg_94_Scan_rotation(undefined4 param_1)
 {
-  F_F5152_set_reg_52(*(undefined2 *)((int)param_1 + 0x48));
+  F_F5152_set_reg_52_Scan_rotation(*(undefined2 *)((int)param_1 + 0x48));
   F_F5D36_mark_something_new();
   return;
 }
@@ -3173,7 +3173,7 @@ void __cdecl16near F_F397E_cdb_C2_scan_mode(undefined2 param_1,undefined2 param_
     if (param_3 == '\0') {
       F_F7DB5_set_meter_wanted(1);
       iVar2 = F_F7D60_is_meter_on();
-      if ((iVar2 == 0) && (iVar2 = F_F7DA6_get_model_number(), iVar2 == 1)) {
+      if ((iVar2 == 0) && (iVar2 = F_F7DA6_get_meter_choice(), iVar2 == 1)) {
         F_F7D00_meter_show();
       }
     }
@@ -3938,9 +3938,9 @@ void __cdecl16far F_F47B1_cdb_CC_read_system(undefined2 param_1,undefined2 param
   if (param_1._1_1_ == '\x02') {
     DAT_0000_1e36_cc_answer = 0;
     DAT_0000_1e37 = 2;
-    uVar1 = F_F7DA6_get_model_number();
+    uVar1 = F_F7DA6_get_meter_choice();
     DAT_0000_1e38 = (undefined1)((uint)uVar1 >> 8);
-    uVar1 = F_F7DA6_get_model_number();
+    uVar1 = F_F7DA6_get_meter_choice();
     DAT_0000_1e39 = (undefined1)uVar1;
   }
   else if (param_1._1_1_ == -0x80) {
@@ -4549,9 +4549,9 @@ undefined2 __cdecl16far F_F5133_set_reg_51_ScanSpeed(undefined2 param_1)
   return 1;
 }
 
-/* ==== F_F5152_set_reg_52 f2b8:25d2 */
+/* ==== F_F5152_set_reg_52_Scan_rotation f2b8:25d2 */
 /* BRANCH LOST at F2B8:25F7 (other way: sub ax, ax) */
-undefined2 __cdecl16far F_F5152_set_reg_52(undefined2 param_1)
+undefined2 __cdecl16far F_F5152_set_reg_52_Scan_rotation(undefined2 param_1)
 {
   DAT_0000_1948_reg_52_new = 1;
   DAT_0000_1949 = 0x52;
@@ -7297,8 +7297,8 @@ void __cdecl16far F_F7D6F_meter_select(int param_1)
   return;
 }
 
-/* ==== F_F7DA6_get_model_number f7d0:00a6 */
-undefined2 __cdecl16far F_F7DA6_get_model_number(void)
+/* ==== F_F7DA6_get_meter_choice f7d0:00a6 */
+undefined2 __cdecl16far F_F7DA6_get_meter_choice(void)
 {
   return DAT_0000_163e_meter_choice;
 }

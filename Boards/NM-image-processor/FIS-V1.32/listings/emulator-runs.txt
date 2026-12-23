@@ -218,3 +218,17 @@ V1.18, F9           4 ms after the message: message f1 08 ef 24 01 01 08 99 10 2
 V1.18, F9           8 ms after the message: message f1 08 ef 24 01 01 08 99 10 26 0c, then 00 20 00 20 00; next turn: f1 08 ef 24 01 01 08 99 10 26 0c 00
 V1.21, F9           8 ms after the message: message f1 08 ef 24 01 02 01 01 02 20 be, then 00 20 00 20 00; next turn: f1 08 ef 24 01 02 01 01 02 20 be 00
 V1.21, F9           12 ms after the message: message f1 08 ef 24 01 02 01 01 02 20 be, then 00 20 00 20 00; next turn: f1 08 ef 24 01 02 01 01 02 20 be 00
+## status_left_over
+after a refused C0 (status 8): C2 00 00 00 01 00             status 8, scan mode still set: True
+after a refused C0 (status 8): C2 01 00 00 00 00             status 0
+after a refused C0 (status 8): C2 02 00 00 00 00             status 0
+after a refused C0 (status 8): C2 05 00 00 01 00             status 8
+after a refused C0 (status 8): C2 10 00 00 00 00             status 8
+after a refused C0 (status 8): C3 00 00 00 02 00             status 0
+after a refused C0 (status 8): C4 00 00 00 04 00             status 0
+after a refused C0 (status 8): D0 00 00 00 04 00             status 0
+after a refused C0 (status 8): D2 00 00 00 00 00             status 0
+after a refused C0 (status 8): DE 00 00 00 18 00             status 0
+after a refused C0 (status 8): E8 00 00 00 00 00 00 00 04 00 status 0
+after a refused C0 (status 8): 99 00 00 00 00 00             status 0
+

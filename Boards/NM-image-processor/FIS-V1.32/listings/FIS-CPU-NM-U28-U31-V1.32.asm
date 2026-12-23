@@ -878,7 +878,7 @@ loc_F000_067C:
   F000:067F  1e             push ds
   F000:0680  50             push ax
   F000:0681  0e             push cs
-  F000:0682  e8fb0e         call msg_94
+  F000:0682  e8fb0e         call msg_94_Scan_rotation
   F000:0685  eb35           jmp loc_F000_06BC
 loc_F000_0687:
   F000:0687  b82a14         mov ax, 0x142a                         ; message
@@ -2994,10 +2994,10 @@ msg_98_Suppress:
   F000:157E  5d             pop bp
   F000:157F  cb             retf 
 
-; ---------------- msg_94   linear F1580
+; ---------------- msg_94_Scan_rotation   linear F1580
 ; register 52
 ; called from F000:0682
-msg_94:
+msg_94_Scan_rotation:
   F000:1580  55             push bp
   F000:1581  8bec           mov bp, sp
   F000:1583  1e             push ds
@@ -3005,7 +3005,7 @@ msg_94:
   F000:1587  8ed8           mov ds, ax
   F000:1589  c45e06         les bx, ptr [bp + 6]
   F000:158C  26ff7748       push word ptr es:[bx + 0x48]
-  F000:1590  9ad225b8f2     lcall set_reg_52
+  F000:1590  9ad225b8f2     lcall set_reg_52_Scan_rotation
   F000:1595  44             inc sp
   F000:1596  44             inc sp
   F000:1597  9ab631b8f2     lcall mark_something_new
@@ -4324,7 +4324,7 @@ pc_watchdog_stop:
   F000:1FD2  cb             retf 
 
 ; ---------------- set_required_nodes   linear F1FD3
-; fills the list of boards that must be on the bus: 20 21 22 24 25, or 20 21 on the 5900 family
+; fills the list of boards that must be on the bus: 20 22 24 21 25. The same for every microscope
 ; called from F000:21B6
 set_required_nodes:
   F000:1FD3  55             push bp
@@ -4342,7 +4342,7 @@ set_required_nodes:
   F000:1FF7  c3             ret 
 
 ; ---------------- init_image_board   linear F1FF8
-; image part at power-on: frame interrupt, tables, cleared banks, ports
+; at power-on: frame interrupt, scan mode 1, tables, cleared memory, ports, text and own version
 ; called from F000:21AF
 init_image_board:
   F000:1FF8  55             push bp
@@ -4482,7 +4482,7 @@ loc_F000_2166:
   F000:2168  cb             retf 
 
 ; ---------------- enable_tick   linear F2169
-; starts the V50 timer interrupt and the timers of U22
+; starts the V50 timer interrupt, every 5 ms
 ; called from F000:21B3
 enable_tick:
   F000:2169  55             push bp
@@ -4735,7 +4735,7 @@ timer0_init:
   F223:013E  cb             retf 
 
 ; ---------------- timer1_init   linear F236F
-; counter 1, mode 3, divider 0020: clock of the serial debug port
+; counter 1, mode 3, divider 0020: clock of the serial port that the program never uses
 ; called from F223:018D
 timer1_init:
   F223:013F  55             push bp
@@ -5398,7 +5398,7 @@ isr_unused_3:
   F243:0275  cf             iret 
 
 ; ---------------- isr_FF_frame_end   linear F26A6
-; interrupt FF, end of a frame. Counts the frames for command C1
+; interrupt FF, end of a frame: sets register D0, so that the PC sees the freeze
 ; called from nowhere directly
 isr_FF_frame_end:
   F243:0276  55             push bp
@@ -5630,7 +5630,7 @@ scsi_is_selected:
   F26E:012E  cb             retf 
 
 ; ---------------- scsi_interrupt   linear F280F
-; SCSI interrupt: selection, command bytes, bus reset
+; SCSI interrupt: remembers a selection, and waits for the end of a bus reset
 ; called from F243:024B
 scsi_interrupt:
   F26E:012F  55             push bp
@@ -5672,7 +5672,7 @@ loc_F26E_016A:
   F26E:016C  cb             retf 
 
 ; ---------------- scsi_get_command   linear F284D
-; the command bytes received by the chip
+; the message and the 6 or 10 command bytes, one by one with REQ and ACK by hand. No time limit
 ; called from F26E:00BE
 scsi_get_command:
   F26E:016D  55             push bp
@@ -7369,7 +7369,7 @@ loc_F2B8_0A65:
   F2B8:0A74  c3             ret 
 
 ; ---------------- cdb_00_test_ready   linear F35F5
-; code 04 on the 5900 family until the link is up
+; 00: always good, also when the bus stands still
 ; called from F2B8:01FC
 cdb_00_test_ready:
   F2B8:0A75  55             push bp
@@ -7840,7 +7840,7 @@ cdb_C0_bus_send_n:
   F2B8:0DFD  c3             ret 
 
 ; ---------------- cdb_C2_scan_mode   linear F397E
-; C2: scan mode, memory mode, exposure meter, mains frequency
+; C2: scan mode, memory mode, exposure meter. C2 00 and unknown C2 do not set a status, so the PC gets the one of the command before
 ; called from F2B8:0275
 cdb_C2_scan_mode:
   F2B8:0DFE  55             push bp
@@ -7868,7 +7868,7 @@ loc_F2B8_0E10:
   F2B8:0E2E  9a6000d0f7     lcall is_meter_on
   F2B8:0E33  0bc0           or ax, ax
   F2B8:0E35  752a           jne loc_F2B8_0E61
-  F2B8:0E37  9aa600d0f7     lcall get_model_number
+  F2B8:0E37  9aa600d0f7     lcall get_meter_choice
   F2B8:0E3C  3d0100         cmp ax, 1
   F2B8:0E3F  7520           jne loc_F2B8_0E61
   F2B8:0E41  9a0000d0f7     lcall meter_show
@@ -9450,7 +9450,7 @@ loc_F2B8_1BFD:
   F2B8:1C30  cb             retf 
 
 ; ---------------- cdb_CC_read_system   linear F47B1
-; CC: exposure meter, size of the register table, model
+; CC: 02 = exposure meter on or off, 80 = size of the register table
 ; called from F2B8:0325
 cdb_CC_read_system:
   F2B8:1C31  55             push bp
@@ -9470,11 +9470,11 @@ cdb_CC_read_system:
 loc_F2B8_1C4B:
   F2B8:1C4B  c606361a00     mov byte ptr [0x1a36], 0               ; cc_answer
   F2B8:1C50  c606371a02     mov byte ptr [0x1a37], 2
-  F2B8:1C55  9aa600d0f7     lcall get_model_number
+  F2B8:1C55  9aa600d0f7     lcall get_meter_choice
   F2B8:1C5A  8ac4           mov al, ah
   F2B8:1C5C  2ae4           sub ah, ah
   F2B8:1C5E  a2381a         mov byte ptr [0x1a38], al
-  F2B8:1C61  9aa600d0f7     lcall get_model_number
+  F2B8:1C61  9aa600d0f7     lcall get_meter_choice
   F2B8:1C66  eb18           jmp loc_F2B8_1C80
 loc_F2B8_1C68:
   F2B8:1C68  c746fe8e00     mov word ptr [bp - 2], 0x8e
@@ -9512,7 +9512,7 @@ loc_F2B8_1C83:
   F2B8:1CB8  cb             retf 
 
 ; ---------------- cdb_CE_read_options   linear F4839
-; CE: options, spot size texts, state of the search curve
+; CE: registers F0, F1, F2, F3, F4, C2 to C5 and D3
 ; called from F2B8:033D
 cdb_CE_read_options:
   F2B8:1CB9  55             push bp
@@ -10768,10 +10768,10 @@ set_reg_51_ScanSpeed:
   F2B8:25D0  5d             pop bp
   F2B8:25D1  cb             retf 
 
-; ---------------- set_reg_52   linear F5152
+; ---------------- set_reg_52_Scan_rotation   linear F5152
 ; register 52, marked new only if the value changes
 ; called from F000:1590
-set_reg_52:
+set_reg_52_Scan_rotation:
   F2B8:25D2  55             push bp
   F2B8:25D3  8bec           mov bp, sp
   F2B8:25D5  1e             push ds
@@ -11965,7 +11965,7 @@ set_reg_C5_EsitfPort:
   F2B8:2E18  cb             retf 
 
 ; ---------------- set_reg_C6_EsitfErr   linear F5999
-; register C6
+; register C6 = 1: the external scan board refused (message 75EF)
 ; called from F000:1CFD
 set_reg_C6_EsitfErr:
   F2B8:2E19  55             push bp
@@ -13196,7 +13196,7 @@ get_memory_mode:
   F5D9:053E  cb             retf 
 
 ; ---------------- cdb_D3_fill_bank   linear F62CF
-; D3: fills 256 KB of the image memory
+; D3: fills half of a 256 KB block, the first 32 KB of each 64 KB. Leaves the memory frozen
 ; called from F2B8:036C
 cdb_D3_fill_bank:
   F5D9:053F  55             push bp
@@ -14502,7 +14502,7 @@ loc_F6B5_0156:
   F6B5:0162  cb             retf 
 
 ; ---------------- photo_text   linear F6CB3
-; 26 functions of the text under the picture
+; 25 functions of the text under the picture
 ; called from F000:0AC0, F000:0AFE, F000:0CF0, F000:0D0B, F000:1038, F000:109C, F000:12F1, F000:1425, F000:1459, F000:1611, F000:16B4, F000:208E and 9 more
 photo_text:
   F6CB:0003  55             push bp
@@ -14683,7 +14683,7 @@ loc_F6CB_0147:
   F6CB:0149  cb             retf 
 
 ; ---------------- photo_text_draw   linear F6DFA
-; function 0: draws all
+; function 0: draws all. Only one table of spot sizes
 ; called from F6CB:0053
 photo_text_draw:
   F6CB:014A  55             push bp
@@ -16058,7 +16058,7 @@ loc_F6CB_0BAC:
   F6CB:0BBD  8b5ee6         mov bx, word ptr [bp - 0x1a]
   F6CB:0BC0  d1e3           shl bx, 1
   F6CB:0BC2  d1e3           shl bx, 1
-  F6CB:0BC4  8b87200d       mov ax, word ptr [bx + 0xd20]          ; spot_table_2
+  F6CB:0BC4  8b87200d       mov ax, word ptr [bx + 0xd20]          ; spot_limits_lower
   F6CB:0BC8  3b06180d       cmp ax, word ptr [0xd18]               ; cl_value
   F6CB:0BCC  7609           jbe loc_F6CB_0BD7
 loc_F6CB_0BCE:
@@ -16712,10 +16712,10 @@ loc_F7D0_00A3:
   F7D0:00A4  5d             pop bp
   F7D0:00A5  cb             retf 
 
-; ---------------- get_model_number   linear F7DA6
-; model number set by switch S1, for example 5600 = 15E0
+; ---------------- get_meter_choice   linear F7DA6
+; 1 = the PC wants the exposure meter
 ; called from F2B8:0E37, F2B8:1C55, F2B8:1C61
-get_model_number:
+get_meter_choice:
   F7D0:00A6  55             push bp
   F7D0:00A7  8bec           mov bp, sp
   F7D0:00A9  1e             push ds

@@ -205,6 +205,13 @@ def abort():
     m.run(2_000_000); P('waiting at %05X' % m.pc()); i = len(m.bus.log); node(m, 0x22).send([0x8D, 5]); m.run(500_000)
     P('bus bytes in 0.5 s:', len(m.bus.log) - i, '| value of 50 taken in:', m.r(0x14B4 + 4 * 35, 4) != 0 or 50 in m.regs())
     m.ints |= 1; m.run(200_000); P('after a SCSI bus reset: %05X, inquiry:' % m.pc(), m.scsi([0x12, 0, 0, 0, 36, 0], wait=1_000_000)[0])
+def status_left_over():
+    """Which commands give the status of the command before instead of their own?"""
+    m = up(); bad = lambda: m.scsi([0xC0, 0, 0, 0, 200, 0], bytes(200), wait=60_000_000)[0]
+    for c, d in (([0xC2, 0, 0, 0, 1, 0], b''), ([0xC2, 1, 0, 0, 0, 0], b''), ([0xC2, 2, 0, 0, 0, 0], b''), ([0xC2, 5, 0, 0, 1, 0], b''), ([0xC2, 0x10, 0, 0, 0, 0], b''), ([0xC3, 0, 0, 0, 2, 0], bytes((4, 0))), ([0xC4, 0, 0, 0, 4, 0], b''),
+                 ([0xD0, 0, 0, 0, 4, 0], b''), ([0xD2, 0, 0, 0, 0, 0], b''), ([0xDE, 0, 0, 0, 24, 0], b''), ([0xE8, 0, 0, 0, 0, 0, 0, 0, 4, 0], b''), ([0x99, 0, 0, 0, 0, 0], b'')):
+        b = bad(); m.io, m.trace = [], True; s = m.scsi(c, d, wait=60_000_000)[0]; m.trace = False
+        P('after a refused C0 (status %s): %-29s status %s%s' % (b, ' '.join('%02X' % x for x in c), s, ', scan mode still set: %s' % any(p == 0x216 for _, p, _ in m.io) if c[:2] == [0xC2, 0] else ''))
 def np_not_ready():
     m = Machine(FIXED); m.ports[0x150] = 0; m.run(9_000_000)
     P('waiting at %05X, bytes sent on the bus: %d, inquiry:' % (m.pc(), sum(n == 'FIS' for _, n, v in m.bus.log)), m.scsi([0x12, 0, 0, 0, 36, 0], wait=500_000)[0])

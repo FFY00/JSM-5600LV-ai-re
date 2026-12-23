@@ -198,7 +198,7 @@ All 496 routines of the program, by source file. A source file is one code segme
 | F510F | test_ramp | Never used. Test ramp | **unused** |
 | F51AF | set_memory_mode | 0 = running, 1 = frozen (port 218 bit 3) | average_lut_build, cdb_C2_scan_mode, cdb_D2_test_pattern, cdb_D3_fill_bank and 4 more |
 | F51DF | get_memory_mode | The same, read | average_lut_build, cdb_C2_scan_mode, cdb_E8_read_image |
-| F51EE | cdb_D3_fill_bank | D3: fills 256 KB of the image memory | scsi_dispatch |
+| F51EE | cdb_D3_fill_bank | D3: fills half of a 256 KB block, the first 32 KB of each 64 KB. Leaves the memory frozen | scsi_dispatch |
 | F52A2 | cdb_D2_test_pattern | D2: test pattern | scsi_dispatch |
 | F545B | put_char | One character, normal | cdb_C3_image_setting |
 | F54A4 | put_char_attr | One character with the present attribute | draw_pressure, msg_61_meter_bars |
@@ -474,7 +474,7 @@ All 496 routines of the program, by source file. A source file is one code segme
 | F9C8A | get_reg_82_Ims | Register 82 | **unused** |
 | F9C99 | set_reg_50_Mag | Register 50 | bus_message, link_msg_0008_magnification |
 | F9CF5 | msg_4E_empty | Does nothing | link_message, msg_4E |
-| F9D01 | set_reg_52 | Register 52 | bus_message, link_message |
+| F9D01 | set_reg_52_Scan_rotation | Register 52 | bus_message, link_message |
 | F9D1D | set_reg_70_AfcCurr | Register 70 | bus_message, link_message |
 | F9D39 | set_reg_60_FineShiftX | Register 60 | bus_message, link_message |
 | F9D55 | set_reg_61_FineShiftY | Register 61 | bus_message, link_message |

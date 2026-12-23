@@ -95,7 +95,7 @@ The other texts belong to the JSM-5900 family.
 1. Power off. Note all S1 positions. Set only switch 8 to OFF. **Do not touch switches 1 to 4.**
 2. Connect a USB to RS-232 adapter to NM2: pin 1 GND, pin 2 TXD (output of the board), pin 3 RXD. *[S: 49]* Use an adapter for RS-232 levels, not a TTL one.
 3. **Also link pin 4 (RTS) to pin 5 (CTS) on NM2.** The serial chip sends only while CTS is active. *[S: 49; the effect is I]*
-4. 9600 baud, 8 data bits, no parity, 1 stop bit. *[calculated: F: F0243, S: 49]* Lines end with CR only.
+4. 9600 baud, 8 data bits, no parity, 1 stop bit. *[calculated: F: F021B, F0295, S: 49]* Lines end with CR only.
 5. Set the switch back afterwards.
 
 If `Initialize` appears, the processor, U19, U20, U21 and the memory work. That makes it a good first test of a "dead" board.

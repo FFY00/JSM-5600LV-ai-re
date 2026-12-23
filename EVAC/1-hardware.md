@@ -1,0 +1,187 @@
+# EVAC hardware
+
+Board FH, "EVAC. CTRL B.", PK02151, schematic sheets 44–46. Wiring: sheets 43 (standard) and 57–58 (LV). Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+
+## Valves and the MCU
+
+U16 is a Hitachi H8/338 (HD6473388CP, PLCC-84). **Port bit 0 = valve energised = LED on.** The two loads marked "high" are the opposite. *[S: 44–46; F: listings]*
+
+| Valve | Job | Port | MCU pin | Driver | Connector (+ / −) | Current monitor |
+|---|---|---|---|---|---|---|
+| V1 | Manifold to DP backing | P1.0 | 78 | U1 | FH13 7 / 6 | U10 → P3.0 |
+| V2 | Roughing, column side | P1.1 | 77 | U1 | FH13 9 / 8 | U10 → P3.1 |
+| V3 | Roughing, manifold side | P1.2 | 76 | U1 | FH13 11 / 10 | U10 → P3.2 (voltage only) |
+| V6 | Vent, between V2 and V3 | P1.3 | 75 | U3 | FH13 13 / 12 | U10 → P3.4 |
+| V7 | Pilot for V4 | P1.4 | 74 | U3 | FH13 15 / 14 | U10 → P3.5 |
+| **V4** | Main valve, DP to column | none | none | moved by V7 | position switch on FH3 | U4 → P3.3, P3.2 |
+| V5 | Isolates RP1 | none | none | always on with +24V-CTRL | FH13 5 / 4 | U10 → P3.3 |
+| V8 | Vents RP1 at power-off | none | none | always on with +24V-CTRL | FH13 3 / 2 | U10 → P3.6 |
+| FT1 | Foreline trap heater, RP2 | P2.0 | 69 | U5 | FH12 2 / 1 | U8 → P3.0 |
+| VV2 | LV air inlet, before VV6 | P2.1 | 68 | U5 | FH12 4 / 3 | U8 → P3.1 (voltage only) |
+| VV3 | Chamber to RP2 | P2.2 | 67 | U5 | FH12 8 / 7 | U8 → P3.2 |
+| VV4 | Pilot for VV1 | P2.3 | 66 | U5 | FH12 10 / 9 | U8 → P3.3 |
+| **VV1** | Column line to chamber | none | none | moved by VV4 | position switch on FH12 | U8 → P3.5, P3.4 |
+| VV5 | Vents RP2 at power-off | none | none | AC, across the RP2 supply | sensed on FH12 15 / 14 | U8 → P3.7 |
+| VS1, VS2 | Airlock option | P2.4, P2.5 | 65, 63 | U11 | FH11 3 / 2, 5 / 4 | U9 → P3.0, P3.1 |
+| SL1 | "10K OFF" solenoid | P1.5 (high) | 73 | TR12, RY2 | FH12 6 / 5 | not read by firmware |
+| LMP | Lamp option | P1.6 (high) | 72 | TR18, RY6 | FH18, FH19 | not read by firmware |
+
+U1, U3, U5 and U11 are TD62308 low-side drivers. The + side of each coil comes from +24V-CTRL.
+
+**V4 and VV1 are moved by vacuum, not compressed air.** V7 and VV4 connect their pistons to the rotary pump manifold, or to air when off. A poor manifold vacuum therefore shows up as "V4 will not open". *[S: 43, 57]*
+
+## Plumbing
+
+```mermaid
+flowchart LR
+  RP1 --- V5 --- M[Manifold]
+  V8[V8 vents RP1] --- RP1
+  M --- V1 --- DPB[DP backing] --- DP
+  M --- V3 --- N[V2-V3 line] --- V2 --- C[Column line, gauge PI1]
+  V6[V6 vent] --- N
+  M -. pilot vacuum .- V7 -.-> V4
+  DP --- V4 --- C
+  C --- VV1 --- CH[Chamber, gauge PI4]
+  M -. pilot vacuum .- VV4 -.-> VV1
+  CH --- VV3 --- FT1 --- RP2
+  VV5[VV5 vents RP2] --- RP2
+  Air --- VV6[VV6 needle] --- VV2 --- CH
+```
+
+Right half (VV and RP2 parts) exists only with LV. The board has the same layout printed on it, with one LED per part.
+
+## Inputs
+
+Port 3 reads one of five buffers, chosen by P9.0–P9.2 (pins 32, 31, 30) through U13. *[S: 44–46]*
+
+| Group | Buffer | P3.7 | P3.6 | P3.5 | P3.4 | P3.3 | P3.2 | P3.1 | P3.0 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | U6 | S2-1 | S2-2 | S2-3 | S2-4 | S2-5 | S2-6 | S2-7 | S2-8 |
+| 1 | U4 | SET-H | SET-L | EVAC sw | VENT sw | V4 pin 9 | V4 pin 10 | Cooling water | DP hot |
+| 2 | U10 | LOCK sw | V8 | V7 | V6 | V5 | V3 | V2 | V1 |
+| 3 | U8 | VV5 | LV sw | VV1 pin 12 | VV1 pin 13 | VV4 | VV3 | VV2 | FT1 |
+| 4 | U9 | none | ALS sw | none | none | VC1 | VC1 conn. | VS2 | VS1 |
+
+MCU pins for P3.7 to P3.0: 3, 1, 84, 83, 82, 81, 80, 79. All are 0 when active, except DP hot, which is 1 when hot.
+
+| Signal | MCU pin | Connector | Good state |
+|---|---|---|---|
+| RP1 running | P4.0, 52 | FH16 3 / 2 | contact closed, LED RP1 on |
+| RP2 running | P4.1, 53 | FH17 3 / 2 | contact closed, LED RP2 on |
+| Cooling water thermostat TH1 | group 1 | FH3 6 / 5 | closed, LED CW1 on |
+| DP thermostat TH2 | group 1 | FH3 2 / 1 | **open when hot**, LED DP1 on |
+| Pirani gauge PI1 | AN0, 43 | FH1 3 / 2 | see test points |
+| SET-L, SET-H levels | AN1 44, AN2 45 | none | read, but not used to decide |
+
+RP1 running comes from relay RY5 in the LV-PS (sheet 1). Its AC 100 V coil is wired through connector A+1.
+
+**Position switches.** The board is drawn for three wires. The newer wiring sheets (43 note C, 57 note E, both September 1998) show only two: V4 on FH3 pins 9 and 8, VV1 on FH12 pins 12 and 11. The contact opens when the valve is **closed**. S2-7 tells the firmware which type is fitted. *[S: 43, 45, 57; F: 51A0, 5248, 55D4, 567C, 5F6E]*
+
+> The signal names on sheets 45 and 46 ("V4-NO", "V4-NC") are swapped relative to the connector labels. This guide uses pin numbers to avoid the problem.
+
+## DIP switch S2
+
+![Location of S2](dip-switch-s2-location.jpg)
+
+The FH board is at the lower right of the board compartment in the column console, below FP (`Board Mapping/column_overview_1_annotated.jpg`). S2 is in the upper half of the board, just above and left of TP1, between U6 and U4. Position 1 is at the top and ON is to the right.
+
+| Switch | ON means | Project photos |
+|---|---|---|
+| **S2-1** | **LV hardware fitted** | **ON** |
+| S2-2 | Airlock (ALS) option | off |
+| S2-3 | Wait for the host computer's permission at start | off |
+| S2-4, S2-5 | Other airlock and exchange modes | off |
+| S2-6 | LV switch works VV4 by hand. With S2-1 it gives fault 0A | off |
+| **S2-7** | **Two-wire V4 and VV1 switches** | **ON** |
+| S2-8 | Front panel lamp test | off |
+
+*[F: 0E80, 0CB6, 091A; P: FH.jpg]*
+
+![How ON and OFF look](dip-switch-on-off.jpg)
+
+ON connects the input to 0 V, and the firmware treats 0 as ON. *[S: 45; F: 0E92–0EFC]*
+
+### Setting on Filipe's board
+
+![S2 on Filipe's board](dip-switch-filipe-2026-12-23.png)
+
+**Photo from Filipe, 2026-12-23: 1, 5, 6 and 7 ON, 2, 3, 4 and 8 OFF.** This replaces an earlier reading of "all off". The project photos show only 1 and 7 ON.
+
+**In firmware V2.01 this setting cannot pump down.** What each combination does with LV hardware, two-wire switches and no airlock:
+
+| ON | Result |
+|---|---|
+| **1, 5, 6, 7** (Filipe's board) | **Fault 0A at once.** Everything stops when the self-test ends at 10 s |
+| 1, 6, 7 | The same, fault 0A |
+| 1, 5, 7 | Fault 37 at about 10.5 s, because VS2 draws no current |
+| 5, 6, 7 | Fault 37 at about 10.5 s |
+| 1, 7 (project photos) | Normal LV pump-down |
+
+*[F: 0CBC–0CD4, 0DAA–0DFC, 5CA8; E: `dip_*`]*
+
+- **S2-6** and S2-1 are not allowed together. The firmware treats it as a configuration error.
+- **S2-5** turns on an airlock mode. The firmware then expects valves VS1 and VS2 on FH11. It makes sense only if an airlock is fitted.
+
+**The setting changed at some point.** In the video from December 2022, 1, 5 and 7 are ON and 6 is OFF. That run stopped with the timing of fault 37, as V2.01 predicts. See [the case](3-troubleshooting.md#case-the-2022-failed-pump-down).
+
+### Which path is running
+
+With S2-1 ON and a valid setting, LED FT1 lights at 10 s and VV4 at 11 s after power-on. With S2-1 OFF neither ever lights, the LV button does nothing, and VV1 and VV3 stay closed, so an LV chamber is not pumped *[E: `alloff_*`; chamber: I, from sheet 57]*.
+
+The wrong S2-7 setting gives fault 0C at start, or 0E with LV. *[E: `photo_3wire_with_s27_on`, `photo_2wire_with_s27_off`]*
+
+## Test points and gauge
+
+A **higher** voltage means a **better** vacuum.
+
+| Point | Signal | Expected |
+|---|---|---|
+| TP3 | Pirani gauge | Compare with TP1 and TP2. Above about 4.96 V the firmware calls the gauge open |
+| TP1 | SET-H, set by VR1 | 2.34 to 3.40 V possible |
+| TP2 | SET-L, set by VR2 | 1.60 to 2.66 V possible |
+| G1, G2 | Ground | 0 V |
+
+The ranges are calculated from the resistors. Record TP1 and TP2 **before** touching VR1 or VR2.
+
+HT READY leaves the board on FH2 pins 3 and 2. It needs three things in hardware: relay RY1 on, SET-H passed, and gauge below 3.75 V. The last one blocks HT if the gauge is unplugged. *[S: 45]*
+
+## LEDs on the board
+
+| LED | On means |
+|---|---|
+| V1, V2, V6, V7, V5, V8, VV3, VV4, FT1 | Current is really flowing in the coil |
+| V3, VV2 | The driver output is low. **This does not prove the coil is connected** |
+| V4, VV1 | The valve is open |
+| PL1 upper, PL2 lower | SET-H passed, SET-L passed |
+| CW1 | Cooling water thermostat closed (good) |
+| DP1 | DP hot |
+| RP1, RP2 | Pump running signal present |
+| LD1 | Locked |
+| LD2 | HT READY relay on |
+| LD3 | +24V-CTRL chain complete |
+| LD4 | RS485 activity |
+
+**Unplugged coils:** an open V3 coil always reads as ON. An open VV2 coil cannot be detected at all. *[S: 45, 46]*
+
+## Power and safety chain
+
+```
++24 V (LV-PS PS1) ── RY3 contact ── +24V-CTRL ─┬─ all valve coils, V5, V8
+                       │                       ├─ R53 ── FH9 pin 5 ── LV-PS RY1 ─┬─ F2 8 A  ── DP heater (A+2)
+                RY3 coil needs both:           │                                └─ F3 10 A ── RP1 (A+3)
+                  RY4 = cooling water OK       └─ FH10 ── LV power box: RY4 3 s timer, RY2 ── F1 10 A ── RP2, VV5
+                  RY5 = SYS ON from the MCU
+```
+
+*[S: 45 (chain), 10 and 1 (FH9 pins 5 and 4 to the coil of RY1), 58 (LV box)]*
+
+- **Losing +24V-CTRL closes every valve and also stops RP1, RP2 and the DP heater.**
+- Opening the cooling water contact does this directly, with no firmware involved.
+- C1 (22,000 µF) keeps V8 energised for a moment, so V5 closes before RP1 is vented. *[S: 43; purpose I]*
+- RESET (S3 on the board, or the START position of the key switch) also drops +24V-CTRL until the firmware turns it back on. *[S: 44]*
+
+## Front panel connector FH4
+
+1 and 10 = 0 V, 2 VENT switch, 3 EVAC switch, 4 ALS switch, 5 LV switch, 6 VENT lamp, 7 EVAC lamp, 8 ALS lamp, 9 LV lamp. *[S: 45]*
+
+Power connector FH9: 10 = +5 V, 9 = 0 V, 6 to 8 = +24 V, 1 to 3 = 0 V, 5 and 4 = pump and heater relay.

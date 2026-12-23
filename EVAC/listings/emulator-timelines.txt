@@ -1,0 +1,1937 @@
+EVAC firmware V2.01 run in EVAC/tools/evac_sim.py. Seconds since reset. Firmware decisions and delays are real; pump speeds, warm-up and piston times are invented.
+V7 = pilot for V4, VV4 = pilot for VV1, SL = 10K OFF solenoid. 'photo_' runs use the DIP setting in Board Close-ups/FH.jpg.
+
+
+===== cold_nolv (ended at 1087 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+    10.05  send 6301
+    10.05  send 6700
+    11.06  V1 ON
+  1001.03  DP ready = 1
+  1001.03  state = 2 DP BACK LOCK
+  1002.05  V1 off
+  1004.27  state = 3 PRE EVAC
+  1004.27  send 6302
+  1005.28  V2 ON
+  1005.38  V3 ON
+  1050.53  vacuum level = 1
+  1050.54  state = 4 PRE EVAC LOCK
+  1051.55  V3 off
+  1051.65  V2 off
+  1053.77  state = 5 EVAC
+  1053.77  send 6303
+  1056.00  V7 ON
+  1065.21  V1 ON
+  1073.54  vacuum level = 2
+  1083.65  HT permit ON
+  1083.65  HT ready flag = 1
+  1083.65  send 6304
+  1087.00  ## PASS reached HT READY
+
+===== cold_lv (ended at 1090 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+    10.05  FT1 ON
+    10.05  send 6301
+    10.05  send 6700
+    11.06  VV4 ON
+    20.26  V1 ON
+  1001.03  DP ready = 1
+  1001.03  state = 2 DP BACK LOCK
+  1003.06  V1 off
+  1005.18  state = 3 PRE EVAC
+  1005.18  send 6302
+  1006.80  V2 ON
+  1006.90  V3 ON
+  1007.00  VV3 ON
+  1052.04  vacuum level = 1
+  1052.04  state = 4 PRE EVAC LOCK
+  1053.05  VV3 off
+  1053.15  V3 off
+  1053.25  V2 off
+  1055.38  state = 5 EVAC
+  1055.38  send 6303
+  1058.11  V7 ON
+  1067.32  V1 ON
+  1076.04  vacuum level = 2
+  1086.15  HT permit ON
+  1086.15  HT ready flag = 1
+  1086.15  send 6304
+  1090.00  ## PASS reached HT READY
+
+===== cold_nolv_hot_at_600s (ended at 986 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+    10.05  send 6301
+    10.05  send 6700
+    11.06  V1 ON
+   900.03  DP ready = 1
+   900.03  state = 2 DP BACK LOCK
+   901.04  V1 off
+   903.17  state = 3 PRE EVAC
+   903.17  send 6302
+   904.18  V2 ON
+   904.28  V3 ON
+   949.53  vacuum level = 1
+   949.53  state = 4 PRE EVAC LOCK
+   950.54  V3 off
+   950.64  V2 off
+   952.77  state = 5 EVAC
+   952.77  send 6303
+   954.90  V7 ON
+   964.10  V1 ON
+   972.53  vacuum level = 2
+   982.65  HT permit ON
+   982.65  HT ready flag = 1
+   982.65  send 6304
+   986.00  ## PASS reached HT READY
+
+===== hot_nolv (ended at 94 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+
+===== hot_lv (ended at 95 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  send 6302
+    10.04  send 6700
+    11.05  VV4 ON
+    12.17  V2 ON
+    12.27  V3 ON
+    12.37  VV3 ON
+    57.50  vacuum level = 1
+    57.50  state = 4 PRE EVAC LOCK
+    58.51  VV3 off
+    58.61  V3 off
+    58.72  V2 off
+    60.84  state = 5 EVAC
+    60.84  send 6303
+    63.57  V7 ON
+    72.77  V1 ON
+    81.50  vacuum level = 2
+    91.61  HT permit ON
+    91.61  HT ready flag = 1
+    91.61  send 6304
+
+===== vent_nolv (ended at 198 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    94.25  ## press VENT
+    95.26  vent requested = 1
+    95.26  send 4304
+    95.26  HT permit off
+    95.26  HT ready flag = 0
+    95.26  state = 6 EVAC LOCK
+    96.27  V7 off
+    97.38  V1 off
+    99.50  state = 7 VENT
+    99.50  send 6305
+   100.51  V2 ON
+   100.61  V6 ON
+   102.00  vacuum level = 1
+   104.00  vacuum level = 0
+   105.77  V1 ON
+   113.00  ## press EVAC
+   114.01  state = 8 VENT LOCK
+   114.01  vent requested = 0
+   114.01  send 4204
+   115.02  V6 off
+   115.12  V2 off
+   115.22  V1 off
+   117.34  state = 3 PRE EVAC
+   117.34  send 6302
+   119.36  V2 ON
+   119.47  V3 ON
+   162.51  vacuum level = 1
+   162.51  state = 4 PRE EVAC LOCK
+   163.52  V3 off
+   163.62  V2 off
+   165.74  state = 5 EVAC
+   165.74  send 6303
+   167.86  V7 ON
+   177.06  V1 ON
+   186.01  vacuum level = 2
+   196.11  HT permit ON
+   196.11  HT ready flag = 1
+   196.11  send 6304
+
+===== vent_lv (ended at 201 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  send 6302
+    10.04  send 6700
+    11.05  VV4 ON
+    12.17  V2 ON
+    12.27  V3 ON
+    12.37  VV3 ON
+    57.50  vacuum level = 1
+    57.50  state = 4 PRE EVAC LOCK
+    58.51  VV3 off
+    58.61  V3 off
+    58.72  V2 off
+    60.84  state = 5 EVAC
+    60.84  send 6303
+    63.57  V7 ON
+    72.77  V1 ON
+    81.50  vacuum level = 2
+    91.61  HT permit ON
+    91.61  HT ready flag = 1
+    91.61  send 6304
+    94.75  ## press VENT
+    95.76  vent requested = 1
+    95.76  send 4304
+    95.76  HT permit off
+    95.76  HT ready flag = 0
+    95.76  state = 6 EVAC LOCK
+    96.77  V7 off
+    97.88  V1 off
+   100.00  state = 7 VENT
+   100.00  send 6305
+   102.63  V2 ON
+   102.73  V6 ON
+   104.00  vacuum level = 1
+   106.00  vacuum level = 0
+   107.89  V1 ON
+   115.25  ## press EVAC
+   116.26  state = 8 VENT LOCK
+   116.26  vent requested = 0
+   116.26  send 4204
+   117.27  V6 off
+   117.37  V2 off
+   117.47  V1 off
+   119.59  state = 3 PRE EVAC
+   119.59  send 6302
+   121.21  V2 ON
+   121.31  V3 ON
+   121.41  VV3 ON
+   164.51  vacuum level = 1
+   164.51  state = 4 PRE EVAC LOCK
+   165.52  VV3 off
+   165.62  V3 off
+   165.72  V2 off
+   167.84  state = 5 EVAC
+   167.84  send 6303
+   170.57  V7 ON
+   179.77  V1 ON
+   188.51  vacuum level = 2
+   198.61  HT permit ON
+   198.61  HT ready flag = 1
+   198.61  send 6304
+
+===== lvmode (ended at 181 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  send 6302
+    10.04  send 6700
+    11.05  VV4 ON
+    12.17  V2 ON
+    12.27  V3 ON
+    12.37  VV3 ON
+    57.50  vacuum level = 1
+    57.50  state = 4 PRE EVAC LOCK
+    58.51  VV3 off
+    58.61  V3 off
+    58.72  V2 off
+    60.84  state = 5 EVAC
+    60.84  send 6303
+    63.57  V7 ON
+    72.77  V1 ON
+    81.50  vacuum level = 2
+    91.61  HT permit ON
+    91.61  HT ready flag = 1
+    91.61  send 6304
+    94.75  ## press LV
+    95.76  send 4404
+    95.76  HT permit off
+    95.76  HT ready flag = 0
+    95.76  state = 6 EVAC LOCK
+    97.78  VV4 off
+    99.40  V7 off
+   100.61  V1 off
+   102.73  LV mode = 1
+   102.73  state = 13 (LV) EVAC
+   102.73  state = 11 (LV) PRE EVAC
+   102.73  FT1 off
+   102.73  SL ON
+   102.73  send 6302
+   103.74  V2 ON
+   103.84  V3 ON
+   103.95  VV3 ON
+   106.07  state = 12 (LV) PRE EVAC LOCK
+   107.08  V3 off
+   107.18  V2 off
+   107.28  VV3 off
+   109.40  state = 13 (LV) EVAC
+   109.40  send 6303
+   111.53  VV3 ON
+   111.63  VV2 ON
+   111.73  V7 ON
+   120.93  V1 ON
+   135.18  HT permit ON
+   135.18  HT ready flag = 1
+   135.18  send 6304
+   138.25  ## press LV again
+   139.26  send 4402
+   139.26  HT permit off
+   139.26  HT ready flag = 0
+   139.26  state = 14 (LV) EVAC LOCK
+   140.27  V7 off
+   142.89  V1 off
+   143.00  VV2 off
+   143.10  VV3 off
+   145.22  LV mode = 0
+   145.22  state = 5 EVAC
+   145.22  state = 3 PRE EVAC
+   145.22  FT1 ON
+   145.22  SL off
+   145.22  send 6302
+   146.23  VV4 ON
+   147.34  V2 ON
+   147.44  V3 ON
+   147.55  VV3 ON
+   149.67  state = 4 PRE EVAC LOCK
+   150.68  VV3 off
+   150.78  V3 off
+   150.88  V2 off
+   153.00  state = 5 EVAC
+   153.00  send 6303
+   155.83  V7 ON
+   165.03  V1 ON
+   177.26  HT permit ON
+   177.26  HT ready flag = 1
+   177.26  send 6304
+
+===== lvboard_absent_dip_on (ended at 40 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     5.02  FAULT CODE = 0D
+     5.02  fault class = 1
+     5.02  FAULT CODE = 0E
+     5.02  +24V-CTRL request OFF
+     5.02  system on = 0
+     5.02  send 648E
+     5.02  FT1 ON
+     5.02  send 6302
+     5.02  send 6700
+
+===== lvboard_present_dip_off (ended at 94 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+
+===== f_cw (ended at 101 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    96.25  ## inject {'cw_ok': 0}
+    96.50  FAULT CODE = 01
+    96.50  fault class = 1
+    96.50  HT permit off
+    96.50  HT ready flag = 0
+    96.50  +24V-CTRL request OFF
+    96.50  system on = 0
+    96.50  send 6303
+    96.50  send 6401
+
+===== f_rp1 (ended at 102 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    96.25  ## inject {'rp1': 0}
+    98.00  FAULT CODE = 07
+    98.00  fault class = 1
+    98.00  HT permit off
+    98.00  HT ready flag = 0
+    98.00  +24V-CTRL request OFF
+    98.00  system on = 0
+    98.00  send 6303
+    98.00  send 6405
+
+===== f_rp2 (ended at 103 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  send 6302
+    10.04  send 6700
+    11.05  VV4 ON
+    12.17  V2 ON
+    12.27  V3 ON
+    12.37  VV3 ON
+    57.50  vacuum level = 1
+    57.50  state = 4 PRE EVAC LOCK
+    58.51  VV3 off
+    58.61  V3 off
+    58.72  V2 off
+    60.84  state = 5 EVAC
+    60.84  send 6303
+    63.57  V7 ON
+    72.77  V1 ON
+    81.50  vacuum level = 2
+    91.61  HT permit ON
+    91.61  HT ready flag = 1
+    91.61  send 6304
+    96.75  ## inject {'rp2': 0}
+    99.00  FAULT CODE = 08
+    99.00  fault class = 1
+    99.00  HT permit off
+    99.00  HT ready flag = 0
+    99.00  +24V-CTRL request OFF
+    99.00  system on = 0
+    99.00  send 6303
+    99.00  send 6405
+
+===== f_rp2_nolv (ended at 126 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    96.25  ## inject {'rp2': 0}
+
+===== f_pirani_unplug (ended at 106 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    96.25  ## inject {'pir': 5.0, 'pir_force': 255, 'hv': 5.0}
+    96.50  FAULT CODE = 09
+    96.50  fault class = 1
+    96.50  HT permit off
+    96.50  HT ready flag = 0
+    96.50  +24V-CTRL request OFF
+    96.50  system on = 0
+    96.50  send 6303
+    96.50  send 6489
+
+===== f_leak_setl (ended at 470 s)
+     0.00  ## inject {'leak': 1}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.05  send 6302
+    10.05  send 6700
+    11.06  V2 ON
+    11.16  V3 ON
+   435.52  fault class = 2
+   435.52  FAULT CODE = 05
+   435.52  vent requested = 1
+   435.52  state = 4 PRE EVAC LOCK
+   435.52  send 6404
+   436.53  V3 off
+   436.63  V2 off
+   438.75  state = 7 VENT
+   438.76  send 6305
+   439.77  V2 ON
+   439.87  V6 ON
+   445.03  V1 ON
+
+===== f_leak_seth (ended at 1200 s)
+     0.00  ## inject {'leak': 2}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.05  send 6302
+    10.05  send 6700
+    11.06  V2 ON
+    11.16  V3 ON
+    57.00  vacuum level = 1
+    57.00  state = 4 PRE EVAC LOCK
+    58.02  V3 off
+    58.22  V2 off
+    60.34  state = 5 EVAC
+    60.34  send 6303
+    62.47  V7 ON
+    71.67  V1 ON
+
+===== f_dropH (ended at 155 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    96.25  ## inject {'leak': 2}
+   116.25  ## pirani to between SET-L and SET-H
+   116.50  vacuum level = 1
+   117.00  HT ready flag = 2
+   117.00  HT permit off
+   117.00  send 6303
+   136.25  ## leak gone
+   143.00  vacuum level = 2
+   153.11  HT permit ON
+   153.11  HT ready flag = 1
+   153.11  send 6304
+
+===== f_drop_slow (ended at 156 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    96.25  ## inject {'leak': 1}
+    98.00  vacuum level = 1
+    98.50  HT ready flag = 2
+    98.50  HT permit off
+    98.50  send 6303
+   102.50  vacuum level = 0
+   103.00  fault class = 2
+   103.00  FAULT CODE = 06
+   103.00  HT ready flag = 0
+   103.00  vent requested = 1
+   103.00  state = 6 EVAC LOCK
+   103.00  send 6404
+   104.01  V7 off
+   105.13  V1 off
+   107.25  state = 7 VENT
+   107.25  send 6305
+   108.26  V2 ON
+   108.36  V6 ON
+   113.52  V1 ON
+
+===== f_drop_sudden (ended at 156 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    96.25  ## instant loss of vacuum: Pirani to 0.4 V in one step
+    97.00  vacuum level = 0
+
+===== f_v2_dead (ended at 60 s)
+     0.00  ## inject {'mon_stuck': 2, 'pir': 0.4}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.36  FAULT CODE = 23
+    11.36  fault class = 1
+    11.36  send 64A3
+    11.36  +24V-CTRL request OFF
+    11.36  system on = 0
+
+===== f_v4_stuck_closed (ended at 420 s)
+     0.00  ## inject {'v4_stuck': 0}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.05  send 6302
+    10.05  send 6700
+    11.06  V2 ON
+    11.16  V3 ON
+    57.00  vacuum level = 1
+    57.00  state = 4 PRE EVAC LOCK
+    58.02  V3 off
+    58.22  V2 off
+    60.34  state = 5 EVAC
+    60.34  send 6303
+    62.47  V7 ON
+   245.33  FAULT CODE = 27
+   245.33  fault class = 1
+   245.33  +24V-CTRL request OFF
+   245.33  system on = 0
+   245.33  send 64A7
+
+===== f_v4_stuck_open (ended at 15 s)
+     0.00  ## inject {'v4_stuck': 1, 'v4pos': 1.0}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     5.02  FAULT CODE = 0C
+     5.02  fault class = 1
+     5.02  +24V-CTRL request OFF
+     5.02  system on = 0
+     5.02  send 648C
+     5.02  send 6302
+     5.02  send 6700
+
+===== f_vv1_stuck_closed (ended at 420 s)
+     0.00  ## inject {'vv1_stuck': 0}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.05  FT1 ON
+    10.05  send 6302
+    10.05  send 6700
+    11.06  VV4 ON
+   193.93  FAULT CODE = 2D
+   193.93  fault class = 1
+   193.93  +24V-CTRL request OFF
+   193.93  system on = 0
+   193.93  send 64AD
+
+===== f_v5_dead (ended at 15 s)
+     0.00  ## inject {'mon_stuck': 512}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     1.51  FAULT CODE = 12
+     1.51  fault class = 1
+     1.51  +24V-CTRL request OFF
+     1.51  system on = 0
+     1.51  send 6492
+     1.51  send 6302
+     1.51  send 6700
+
+===== f_v8_dead (ended at 15 s)
+     0.00  ## inject {'mon_stuck': 1024}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     1.51  FAULT CODE = 13
+     1.51  fault class = 1
+     1.51  +24V-CTRL request OFF
+     1.51  system on = 0
+     1.51  send 6493
+     1.51  send 6302
+     1.51  send 6700
+
+===== f_v1_on (ended at 15 s)
+     0.00  ## inject {'mon_on': 1}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     5.02  FAULT CODE = 0B
+     5.02  fault class = 1
+     5.02  +24V-CTRL request OFF
+     5.02  system on = 0
+     5.02  send 648B
+     5.02  send 6302
+     5.02  send 6700
+
+===== f_dp_never_hot (ended at 1850 s)
+     0.01  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.01  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.01  +24V-CTRL request OFF, HT permit off
+     0.01  state = 1 DP BACK
+     0.01  +24V-CTRL request ON
+     0.01  system on = 1
+     0.01  send 6300
+     0.01  send 78FF
+    10.06  send 6301
+    10.06  send 6700
+    12.08  V1 ON
+  1800.56  fault class = 3
+  1800.56  FAULT CODE = 03
+  1800.56  send 6403
+
+===== f_dp_drop_recover (ended at 1034 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    96.25  ## inject {'dp_force': 0}
+    97.00  DP ready = 0
+    97.00  fault class = 3
+    97.00  FAULT CODE = 02
+    97.00  HT permit off
+    97.00  HT ready flag = 0
+    97.00  state = 6 EVAC LOCK
+    97.00  send 6402
+    98.01  V7 off
+    99.63  V1 off
+   101.75  state = 1 DP BACK
+   101.75  send 6301
+   102.77  V1 ON
+   156.25  ## DP thermostat hot again
+   997.03  DP ready = 1
+   997.03  fault class = 0
+   997.03  FAULT CODE = 00
+   997.04  state = 2 DP BACK LOCK
+   998.05  V1 off
+  1000.18  state = 3 PRE EVAC
+  1000.18  send 6302
+  1001.19  V2 ON
+  1001.29  V3 ON
+  1003.42  state = 4 PRE EVAC LOCK
+  1004.44  V3 off
+  1004.54  V2 off
+  1006.77  state = 5 EVAC
+  1006.77  send 6303
+  1008.90  V7 ON
+  1018.12  V1 ON
+  1030.37  HT permit ON
+  1030.37  HT ready flag = 1
+  1030.37  send 6304
+
+===== f_dp_drop_forever (ended at 1076 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    96.25  ## inject {'dp_force': 0}
+    97.00  DP ready = 0
+    97.00  fault class = 3
+    97.00  FAULT CODE = 02
+    97.00  HT permit off
+    97.00  HT ready flag = 0
+    97.00  state = 6 EVAC LOCK
+    97.00  send 6402
+    98.01  V7 off
+    99.63  V1 off
+   101.75  state = 1 DP BACK
+   101.75  send 6301
+   102.77  V1 ON
+   997.53  FAULT CODE = 04
+   997.54  send 6403
+
+===== f_dip16 (ended at 20 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     0.00  fault class = 1
+     0.00  FAULT CODE = 0A
+     0.00  send 648A
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  +24V-CTRL request OFF
+    10.04  system on = 0
+    10.04  send 6302
+    10.04  send 6700
+
+===== f_host_missing (ended at 150 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     0.00  send 40FF
+     0.00  send 42FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     1.01  send 40FF
+     1.01  send 42FF
+     2.01  send 40FF
+     2.01  send 42FF
+     3.01  send 40FF
+     3.01  send 42FF
+     4.02  send 40FF
+     4.02  send 42FF
+     5.02  send 40FF
+     5.02  send 42FF
+     6.03  send 40FF
+     6.03  send 42FF
+     7.03  send 40FF
+     7.03  send 42FF
+     8.03  send 40FF
+     8.03  send 42FF
+     9.04  send 40FF
+     9.04  send 42FF
+    10.04  send 40FF
+    10.04  send 42FF
+    10.04  fault class = 2
+    10.04  FAULT CODE = 40
+    10.04  vent requested = 1
+    10.04  send 6302
+    10.04  send 6700
+    10.04  send 6409
+    10.04  state = 4 PRE EVAC LOCK
+    13.28  state = 7 VENT
+    13.28  send 6305
+    14.29  V2 ON
+    14.39  V6 ON
+    19.54  V1 ON
+
+===== f_restart (ended at 146 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    96.25  ## inject {'cw_ok': 0}
+    96.50  FAULT CODE = 01
+    96.50  fault class = 1
+    96.50  HT permit off
+    96.50  HT ready flag = 0
+    96.50  +24V-CTRL request OFF
+    96.50  system on = 0
+    96.50  send 6303
+    96.50  send 6401
+   101.25  ## cooling water back
+   106.25  ## hold EVAC+VENT 4 s
+   109.27  FAULT CODE = 00
+   109.27  fault class = 0
+   109.27  vacuum level = 0
+   109.27  DP ready = 0
+   109.27  state = 0 (LV) ?
+   109.27  V1 off, V7 off
+   109.27  state = 1 DP BACK
+   109.27  +24V-CTRL request ON
+   109.27  system on = 1
+   109.27  send 6300
+   109.27  send 78FF
+   109.77  vacuum level = 2
+   110.27  DP ready = 1
+   110.27  state = 5 EVAC
+   119.31  send 6303
+   119.31  send 6700
+   121.43  V7 ON
+   131.13  V1 ON
+   143.36  HT permit ON
+   143.36  HT ready flag = 1
+   143.36  send 6304
+
+===== photo_cold (ended at 1089 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+    10.05  FT1 ON
+    10.05  send 6301
+    10.05  send 6700
+    11.06  VV4 ON
+    20.26  V1 ON
+  1001.03  DP ready = 1
+  1001.03  state = 2 DP BACK LOCK
+  1002.05  V1 off
+  1004.17  state = 3 PRE EVAC
+  1004.17  send 6302
+  1005.79  V2 ON
+  1005.89  V3 ON
+  1006.00  VV3 ON
+  1051.03  vacuum level = 1
+  1051.04  state = 4 PRE EVAC LOCK
+  1052.05  VV3 off
+  1052.15  V3 off
+  1052.25  V2 off
+  1054.38  state = 5 EVAC
+  1054.38  send 6303
+  1057.11  V7 ON
+  1066.31  V1 ON
+  1075.04  vacuum level = 2
+  1085.15  HT permit ON
+  1085.15  HT ready flag = 1
+  1085.15  send 6304
+  1089.00  ## PASS reached HT READY
+
+===== photo_hot (ended at 95 s)
+     0.00  ## DIP 7D, switch wiring 3, {}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  send 6302
+    10.04  send 6700
+    11.05  VV4 ON
+    12.17  V2 ON
+    12.27  V3 ON
+    12.37  VV3 ON
+    57.50  vacuum level = 1
+    57.50  state = 4 PRE EVAC LOCK
+    58.51  VV3 off
+    58.61  V3 off
+    58.72  V2 off
+    60.84  state = 5 EVAC
+    60.84  send 6303
+    63.67  V7 ON
+    72.87  V1 ON
+    81.50  vacuum level = 2
+    91.61  HT permit ON
+    91.61  HT ready flag = 1
+    91.61  send 6304
+    94.75  ## PASS reached HT READY
+
+===== photo_lvmode (ended at 180 s)
+     0.00  ## DIP 7D, switch wiring 3, {}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  send 6302
+    10.04  send 6700
+    11.05  VV4 ON
+    12.17  V2 ON
+    12.27  V3 ON
+    12.37  VV3 ON
+    57.50  vacuum level = 1
+    57.50  state = 4 PRE EVAC LOCK
+    58.51  VV3 off
+    58.61  V3 off
+    58.72  V2 off
+    60.84  state = 5 EVAC
+    60.84  send 6303
+    63.67  V7 ON
+    72.87  V1 ON
+    81.50  vacuum level = 2
+    91.61  HT permit ON
+    91.61  HT ready flag = 1
+    91.61  send 6304
+    94.75  ## PASS reached HT READY
+    94.75  ## press LV
+    95.76  send 4404
+    95.76  HT permit off
+    95.76  HT ready flag = 0
+    95.76  state = 6 EVAC LOCK
+    97.78  VV4 off
+    98.89  V7 off
+    99.60  V1 off
+   101.72  LV mode = 1
+   101.72  state = 13 (LV) EVAC
+   101.72  state = 11 (LV) PRE EVAC
+   101.72  FT1 off
+   101.72  SL ON
+   101.72  send 6302
+   102.73  V2 ON
+   102.83  V3 ON
+   102.93  VV3 ON
+   107.08  state = 12 (LV) PRE EVAC LOCK
+   108.09  V3 off
+   108.19  V2 off
+   108.39  VV3 off
+   110.51  state = 13 (LV) EVAC
+   110.51  send 6303
+   112.64  VV3 ON
+   112.74  VV2 ON
+   112.84  V7 ON
+   122.04  V1 ON
+   135.28  HT permit ON
+   135.28  HT ready flag = 1
+   135.28  send 6304
+   138.50  ## press LV again
+   139.51  send 4402
+   139.51  HT permit off
+   139.51  HT ready flag = 0
+   139.51  state = 14 (LV) EVAC LOCK
+   141.53  V7 off
+   142.64  V1 off
+   142.74  VV2 off
+   142.84  VV3 off
+   144.96  LV mode = 0
+   144.96  state = 5 EVAC
+   144.96  state = 3 PRE EVAC
+   144.96  FT1 ON
+   144.96  SL off
+   144.96  send 6302
+   145.98  VV4 ON
+   147.09  V2 ON
+   147.19  V3 ON
+   147.29  VV3 ON
+   149.41  state = 4 PRE EVAC LOCK
+   150.42  VV3 off
+   150.53  V3 off
+   150.73  V2 off
+   152.85  state = 5 EVAC
+   152.85  send 6303
+   155.58  V7 ON
+   164.78  V1 ON
+   177.01  HT permit ON
+   177.01  HT ready flag = 1
+   177.01  send 6304
+
+===== photo_vent (ended at 199 s)
+     0.00  ## DIP 7D, switch wiring 3, {}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  send 6302
+    10.04  send 6700
+    11.05  VV4 ON
+    12.17  V2 ON
+    12.27  V3 ON
+    12.37  VV3 ON
+    57.50  vacuum level = 1
+    57.50  state = 4 PRE EVAC LOCK
+    58.51  VV3 off
+    58.61  V3 off
+    58.72  V2 off
+    60.84  state = 5 EVAC
+    60.84  send 6303
+    63.67  V7 ON
+    72.87  V1 ON
+    81.50  vacuum level = 2
+    91.61  HT permit ON
+    91.61  HT ready flag = 1
+    91.61  send 6304
+    94.75  ## PASS reached HT READY
+    94.75  ## press VENT
+    95.76  vent requested = 1
+    95.76  send 4304
+    95.76  HT permit off
+    95.76  HT ready flag = 0
+    95.76  state = 6 EVAC LOCK
+    96.77  V7 off
+    97.37  V1 off
+    99.50  state = 7 VENT
+    99.50  send 6305
+   101.11  V2 ON
+   101.22  V6 ON
+   102.50  vacuum level = 1
+   104.50  vacuum level = 0
+   106.37  V1 ON
+   113.50  ## press EVAC
+   114.51  state = 8 VENT LOCK
+   114.51  vent requested = 0
+   114.51  send 4204
+   115.52  V6 off
+   115.72  V2 off
+   115.82  V1 off
+   117.94  state = 3 PRE EVAC
+   117.94  send 6302
+   119.56  V2 ON
+   119.66  V3 ON
+   119.76  VV3 ON
+   162.51  vacuum level = 1
+   162.51  state = 4 PRE EVAC LOCK
+   163.52  VV3 off
+   163.62  V3 off
+   163.72  V2 off
+   165.84  state = 5 EVAC
+   165.84  send 6303
+   168.57  V7 ON
+   177.77  V1 ON
+   186.51  vacuum level = 2
+   196.61  HT permit ON
+   196.61  HT ready flag = 1
+   196.61  send 6304
+
+===== photo_v4_stuck_closed (ended at 420 s)
+     0.00  ## DIP 7D, switch wiring 3, {'v4_stuck': 0}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.05  FT1 ON
+    10.05  send 6302
+    10.05  send 6700
+    11.06  VV4 ON
+    12.17  V2 ON
+    12.28  V3 ON
+    12.38  VV3 ON
+    57.50  vacuum level = 1
+    57.50  state = 4 PRE EVAC LOCK
+    58.51  VV3 off
+    58.62  V3 off
+    58.72  V2 off
+    60.84  state = 5 EVAC
+    60.84  send 6303
+    63.58  V7 ON
+   246.41  FAULT CODE = 27
+   246.41  fault class = 1
+   246.41  send 64A7
+   246.41  +24V-CTRL request OFF
+   246.41  system on = 0
+
+===== photo_v4_stuck_open (ended at 15 s)
+     0.00  ## DIP 7D, switch wiring 3, {'v4_stuck': 1, 'v4pos': 1.0}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     5.02  FAULT CODE = 0C
+     5.02  fault class = 1
+     5.02  +24V-CTRL request OFF
+     5.02  system on = 0
+     5.02  send 648C
+     5.02  FT1 ON
+     5.02  send 6302
+     5.02  send 6700
+
+===== photo_vv1_stuck_open (ended at 15 s)
+     0.00  ## DIP 7D, switch wiring 3, {'vv1_stuck': 1, 'vv1pos': 1.0}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     5.02  FAULT CODE = 0E
+     5.02  fault class = 1
+     5.02  +24V-CTRL request OFF
+     5.02  system on = 0
+     5.02  send 648E
+     5.02  FT1 ON
+     5.02  send 6302
+     5.02  send 6700
+
+===== photo_v4_cable_off (ended at 420 s)
+     0.00  ## DIP 7D, switch wiring 7, {}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.05  FT1 ON
+    10.05  send 6302
+    10.05  send 6700
+    11.06  VV4 ON
+    12.17  V2 ON
+    12.28  V3 ON
+    12.38  VV3 ON
+    57.50  vacuum level = 1
+    57.50  state = 4 PRE EVAC LOCK
+    58.51  VV3 off
+    58.62  V3 off
+    58.72  V2 off
+    60.84  state = 5 EVAC
+    60.84  send 6303
+    63.58  V7 ON
+    81.50  vacuum level = 2
+   246.39  FAULT CODE = 27
+   246.39  fault class = 1
+   246.39  +24V-CTRL request OFF
+   246.39  system on = 0
+   246.39  send 64A7
+
+===== photo_vv1_cable_off (ended at 420 s)
+     0.00  ## DIP 7D, switch wiring 11, {}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.05  FT1 ON
+    10.05  send 6302
+    10.05  send 6700
+    11.06  VV4 ON
+   193.95  FAULT CODE = 2D
+   193.95  fault class = 1
+   193.95  send 64AD
+   193.95  +24V-CTRL request OFF
+   193.95  system on = 0
+
+===== photo_3wire_with_s27_on (ended at 15 s)
+     0.00  ## DIP 7D, switch wiring 0, {}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     5.02  FAULT CODE = 0C
+     5.02  fault class = 1
+     5.02  FAULT CODE = 0E
+     5.02  +24V-CTRL request OFF
+     5.02  system on = 0
+     5.02  send 648E
+     5.02  FT1 ON
+     5.02  send 6302
+     5.02  send 6700
+
+===== photo_2wire_with_s27_off (ended at 15 s)
+     0.00  ## DIP 7F, switch wiring 3, {}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     5.02  FAULT CODE = 0C
+     5.02  fault class = 1
+     5.02  FAULT CODE = 0E
+     5.02  +24V-CTRL request OFF
+     5.02  system on = 0
+     5.02  send 648E
+     5.02  FT1 ON
+     5.02  send 6302
+     5.02  send 6700
+
+===== photo_v2_wire_off (ended at 60 s)
+     0.00  ## DIP 7D, switch wiring 3, {'mon_stuck': 2, 'pir': 0.4}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  send 6302
+    10.04  send 6700
+    11.05  VV4 ON
+    12.17  V2 ON
+    12.47  FAULT CODE = 23
+    12.47  fault class = 1
+    12.47  send 64A3
+    12.47  +24V-CTRL request OFF
+    12.47  system on = 0
+
+===== photo_vv3_wire_off (ended at 60 s)
+     0.00  ## DIP 7D, switch wiring 3, {'mon_stuck': 128, 'pir': 0.4}
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  send 6302
+    10.04  send 6700
+    11.05  VV4 ON
+    12.17  V2 ON
+    12.27  V3 ON
+    12.37  VV3 ON
+    12.67  FAULT CODE = 31
+    12.67  fault class = 1
+    12.67  +24V-CTRL request OFF
+    12.67  system on = 0
+    12.67  send 64B1
+
+===== alloff_lv_3wire (ended at 106 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    94.25  ## press LV
+   105.75  ## LV mode flag = 0
+
+===== alloff_lv_2wire (ended at 8 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     5.02  FAULT CODE = 0C
+     5.02  fault class = 1
+     5.02  +24V-CTRL request OFF
+     5.02  system on = 0
+     5.02  send 648C
+     5.02  send 6302
+     5.02  send 6700
+
+===== alloff_nolv_3wire (ended at 106 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  send 6302
+    10.04  send 6700
+    11.05  V2 ON
+    11.16  V3 ON
+    56.50  vacuum level = 1
+    56.50  state = 4 PRE EVAC LOCK
+    57.51  V3 off
+    57.61  V2 off
+    59.74  state = 5 EVAC
+    59.74  send 6303
+    62.87  V7 ON
+    72.07  V1 ON
+    81.00  vacuum level = 2
+    91.11  HT permit ON
+    91.11  HT ready flag = 1
+    91.11  send 6304
+    94.25  ## press LV
+   105.75  ## LV mode flag = 0
+
+===== alloff_nolv_2wire (ended at 8 s)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+     5.02  FAULT CODE = 0C
+     5.02  fault class = 1
+     5.02  +24V-CTRL request OFF
+     5.02  system on = 0
+     5.02  send 648C
+     5.02  send 6302
+     5.02  send 6700
+
+===== dip_1567 (ended at 100 s)
+     0.00  ## S2 ON: (1, 5, 6, 7)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     0.00  fault class = 1
+     0.00  FAULT CODE = 0A
+     0.00  send 648A
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  +24V-CTRL request OFF
+    10.04  system on = 0
+    10.04  send 6302
+    10.04  send 6700
+   100.00  ## fault code 0A, HT ready 0
+
+===== dip_157 (ended at 100 s)
+     0.00  ## S2 ON: (1, 5, 7)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.14  VS2 ON
+    10.45  FAULT CODE = 37
+    10.45  fault class = 1
+    10.45  +24V-CTRL request OFF
+    10.45  system on = 0
+    10.45  send 6302
+    10.45  send 6700
+    10.45  send 64B7
+   100.00  ## fault code 37, HT ready 0
+
+===== dip_167 (ended at 100 s)
+     0.00  ## S2 ON: (1, 6, 7)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     0.00  fault class = 1
+     0.00  FAULT CODE = 0A
+     0.00  send 648A
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  +24V-CTRL request OFF
+    10.04  system on = 0
+    10.04  send 6302
+    10.04  send 6700
+   100.00  ## fault code 0A, HT ready 0
+
+===== dip_17 (ended at 100 s)
+     0.00  ## S2 ON: (1, 7)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.04  FT1 ON
+    10.04  send 6302
+    10.04  send 6700
+    11.05  VV4 ON
+    12.17  V2 ON
+    12.27  V3 ON
+    12.37  VV3 ON
+    57.50  vacuum level = 1
+    57.50  state = 4 PRE EVAC LOCK
+    58.51  VV3 off
+    58.61  V3 off
+    58.72  V2 off
+    60.84  state = 5 EVAC
+    60.84  send 6303
+    63.67  V7 ON
+    72.87  V1 ON
+    81.50  vacuum level = 2
+    91.61  HT permit ON
+    91.61  HT ready flag = 1
+    91.61  send 6304
+   100.00  ## fault code 00, HT ready 1
+
+===== dip_567 (ended at 100 s)
+     0.00  ## S2 ON: (5, 6, 7)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+     1.01  DP ready = 1
+     1.01  state = 3 PRE EVAC
+    10.14  VS2 ON
+    10.45  FAULT CODE = 37
+    10.45  fault class = 1
+    10.45  +24V-CTRL request OFF
+    10.45  system on = 0
+    10.45  send 6302
+    10.45  send 6700
+    10.45  send 64B7
+   100.00  ## fault code 37, HT ready 0
+
+===== video_157_cold (ended at 100 s)
+     0.00  ## S2 ON: (1, 5, 7)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+    10.04  FT1 ON
+    10.14  VS2 ON
+    10.45  FAULT CODE = 37
+    10.45  fault class = 1
+    10.45  +24V-CTRL request OFF
+    10.45  system on = 0
+    10.45  send 6301
+    10.45  send 6700
+    10.45  send 64B7
+   100.00  ## fault code 37, HT ready 0
+
+===== video_17_cold (ended at 1300 s)
+     0.00  ## S2 ON: (1, 7)
+     0.00  V1 off, V2 off, V3 off, V6 off, V7 off
+     0.00  FT1 off, VV2 off, VV3 off, VV4 off, VS1 off, VS2 off
+     0.00  +24V-CTRL request OFF, HT permit off
+     0.00  state = 1 DP BACK
+     0.00  +24V-CTRL request ON
+     0.00  system on = 1
+     0.00  send 6300
+     0.00  send 78FF
+    10.04  FT1 ON
+    10.04  send 6301
+    10.04  send 6700
+    11.05  VV4 ON
+    20.25  V1 ON
+   901.53  DP ready = 1
+   901.53  state = 2 DP BACK LOCK
+   902.54  V1 off
+   904.66  state = 3 PRE EVAC
+   904.66  send 6302
+   906.28  V2 ON
+   906.38  V3 ON
+   906.48  VV3 ON
+   951.53  vacuum level = 1
+   951.53  state = 4 PRE EVAC LOCK
+   952.54  VV3 off
+   952.64  V3 off
+   952.74  V2 off
+   954.87  state = 5 EVAC
+   954.87  send 6303
+   957.60  V7 ON
+   966.90  V1 ON
+   975.53  vacuum level = 2
+   985.64  HT permit ON
+   985.64  HT ready flag = 1
+   985.64  send 6304
+  1300.00  ## fault code 00, HT ready 1
+

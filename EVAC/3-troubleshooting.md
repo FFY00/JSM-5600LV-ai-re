@@ -1,0 +1,227 @@
+# Troubleshooting
+
+Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+
+> **Safety.** The pumps and DP heater run from AC 100 V, and connectors A+1 to A+4 and the LV box carry it. Isolate the machine before touching them. The DP stays hot long after power-off. Do not bypass the cooling water thermostat, and do not force V4 open.
+
+## First look
+
+1. **Read the front panel lamps.**
+
+| EVAC lamp | VENT lamp | Meaning |
+|---|---|---|
+| Blinking | off | Pumping down. If it never stops, see [Never reaches HT READY](#never-reaches-ht-ready) |
+| On | off | Warming up the DP, or HT READY. LED LD2 on the FH board tells them apart |
+| off | Blinking, then on after 40 s | Venting. If nobody pressed VENT, it is a class 2 fault |
+| **Blinking together** | **Blinking together** | **Class 1 fault. Everything is shut down** |
+
+*[F: 18BE, 19FC–1A18, 605E, 6B14, 66A4]*
+
+2. **Read the FH board LEDs** ([list](1-hardware.md#leds-on-the-board)). CW1, RP1, V5, V8 and LD3 should always be on. With LV, RP2 and VV5 too.
+3. **Measure TP3, TP2 and TP1** against G1 or G2. Above TP2 means SET-L is passed, above TP1 means SET-H is passed.
+4. **Note when it failed.** The time since power-on often identifies the fault:
+
+| Time | Suspect |
+|---|---|
+| Under 2 s | Cooling water, RP1, V5, V8, gauge |
+| 5 s | A valve reads wrong at rest, or S2-1 or S2-7 is set wrong |
+| 6 to 10 s | RP2 or VV5. Host reply if S2-3 is ON |
+| 10.5 s, just after FT1 lights | 37: S2-2, 4 or 5 ON with no airlock valve on FH11. [Case](#case-the-2022-failed-pump-down) |
+| About 12 s, hot start | V2, V3 or VV3 coil |
+| About 3 min after VV4 or V7 turns on | VV1 or V4 does not open |
+| 7 min after roughing starts | SET-L not reached |
+| 30 min | DP never got hot |
+
+## By symptom
+
+### Nothing runs, no valve LEDs
+
++24V-CTRL is missing. Check in this order:
+
+1. FH9: +5 V on pin 10, +24 V on pins 6 to 8.
+2. LED CW1. If off, check water flow and TH1 at FH3 pins 6 and 5.
+3. LED LD3. If on but no valves are powered, suspect RY3 or its contact.
+4. If CW1 is on and LD3 is off, the firmware has not switched the system on. Both lamps blinking means a latched fault, so [find the code](#reading-the-exact-fault-code).
+
+### V5 and V8 are on, but RP1 and the DP are dead
+
+FH9 pin 5 should be positive with respect to pin 4. If it is, check relay RY1 in the LV-PS, then fuse F3 (RP1, 10 A) and F2 (DP, 8 A). A failed R53 (82 Ω) on the FH board also gives this. RP1 off gives fault 07. A dead heater gives fault 03 after 30 minutes. *[S: 1, 10, 45]*
+
+### Pump-down waits for a long time with V1 open
+
+Normal for 15 minutes after a cold start. After that:
+
+- LED DP1 off: the DP is not hot. Check F2, heater current and TH2.
+- TH2 shorted: the pump is hot, but DP1 never lights. Fault 03.
+
+### PC says "EVACUATION FAILURE"
+
+**Fault 05: SET-L not reached in 7 minutes.** It then vents.
+
+| Check | Points to |
+|---|---|
+| TP3 rises, but stops below TP2 | Leak, wet sample, weak RP1, bad oil |
+| TP3 stays near 0 V | Gauge or cable shorted |
+| V2 and V3 LEDs on, no pumping | Valve stuck, V6 leaking, or a V3 coil that failed since the last start (its LED would still light) |
+| Vacuum is good, TP3 is fine, but PL2 is off | VR2 misadjusted or comparator U2 |
+
+**Fault 06: vacuum was good, then fell below SET-L.** Look for a sudden leak, a stopped DP or a V6 leak.
+
+### Never reaches HT READY
+
+The EVAC lamp keeps blinking and **no fault ever appears**. *[E: `f_leak_seth`]*
+
+1. **PL1 off, TP3 slowly rising:** keep waiting. Outgassing or a small leak.
+2. **PL1 off, TP3 steady below TP1:** leak, poor DP (oil, heater, water), dirty gauge, or VR1 set too high.
+3. **PL1 on, LD2 off for more than 15 s:** the firmware is holding back. HT permission from the host is missing (only with S2-3 ON), or the system is locked (LD1).
+4. **LD2 on, but no HT:** check FH2 pins 3 and 2. If TP3 is above 3.75 V, the hardware blocks HT.
+
+### V4 does not open (fault 27) or VV1 does not open (fault 2D)
+
+Fails about 3 minutes after V7 or VV4 switches on.
+
+1. V7 LED (or VV4 LED) off: coil or cable.
+2. LED on: check that the manifold vacuum is good. The piston is moved by vacuum.
+3. The valve moves, but its V4 or VV1 LED stays off: position switch or cable. **An unplugged switch looks exactly like a valve that will not open.** *[E: `photo_v4_cable_off`]*
+4. The valve does not move: pilot valve, pilot tube, piston seal.
+
+### Fault at 5 to 10 s after someone worked on the machine
+
+- S2-1 and S2-6 both ON: 0A, shutdown at about 10 s. S2-2, 4 or 5 ON without an airlock: 37, just after 10 s.
+- S2-1 ON without LV hardware connected: 0D, then 0E.
+- S2-7 wrong for the switch type: 0C, then 0E.
+- V3 coil connector left off: 0B.
+
+### Vacuum is lost but V4 stays open
+
+See key finding 5. If the vent is very sudden while HT is ready, the firmware may not notice. **Press VENT, or switch the machine off, so that V4 closes.** *[E: `f_drop_sudden`]*
+
+In a test sweep, crossing from TP1 to TP2 in 0.4 s or less was always missed, 0.5 to 0.8 s was sometimes missed, and 1.0 s or more was always caught. Whether the real gauge can fall that fast is unknown.
+
+## Reading the exact fault code
+
+The PC shows only a general message for most class 1 faults. The FH board sends the exact code over RS485.
+
+- **Connect** a USB to RS485 adapter, receive only, to FH6 or FH7: pins 3 and 2 are the data pair, pin 1 is the guard. Swap the pair if you see only garbage.
+- **Settings:** 9600 baud, 8 data bits, no parity, 1 stop bit.
+- **Look for** the bytes `F1 02 64 xx cc`. `xx` is the "Sent" value below without its 64. `cc` makes the bytes from `02` to `cc` add up to 0. V4 failing to open is `F1 02 64 A7 F3`.
+- The code is sent when the fault happens, and only once unless the PC asks. **Start recording before power-on.**
+
+*[S: 44; F: 7DE2, 82A4–8332, 84B2–8886, 74EA. The frame format comes from the code and has not been tried on a real bus]*
+
+If two faults happen together, only the last one is sent.
+
+## Case: the 2022 failed pump-down
+
+Source: `Debugging/JSM-5600LV-failed-evac.mp4`, 14.7 s, file dated 2022-12-11. *[V]* marks what is seen in it.
+
+![LEDs just before the shutdown, and S2 at 3 s](failed-evac-2022-frame.png)
+
+| Seen *[V]* | After LD3 on | Emulator, S2-1, 5, 7 ON |
+|---|---|---|
+| LD3 on, then RP1, V5 and V8 within 0.1 s. CW1 was already on | 0 s | 0 s |
+| RP2 and VV5 on | 3.7 s | LV box timer, about 3 s |
+| FT1 on | 10.06 s | 10.04 s |
+| VS2 LED stays off | | VS2 driven at 10.14 s |
+| LD3, FT1, V5 and V8 off together | 10.46 s | **fault 37 at 10.45 s** |
+| RP1, then RP2 and VV5 off | 10.6 to 11.3 s | |
+
+Clicks on the sound track fit the LEDs: the start, RP2, FT1 and the shutdown.
+
+**Cause: fault 37.** S2-5 is ON, so the firmware opens airlock valve VS2 and stops when no current flows. The code itself is not visible, so this is a match by timing, LEDs and switch setting.
+
+| Other cause | Verdict |
+|---|---|
+| 0A, S2-1 with S2-6 | Ruled out. S2-6 is OFF in the video, and 0A stops at 10.04 s, at the same moment as FT1 lights |
+| Water, RP1, RP2, V5, V8, VV5 | Very unlikely. Their LEDs stay on until the shutdown |
+| Wrong S2-7, or a valve on at rest | Ruled out. That stops at 5 s |
+| V2, V3, VV3, VV4, leaks, DP | Ruled out. Not reached yet |
+| 34, VS1 on when it should be off | Unlikely. Its LED is off |
+
+**It does not depend on vacuum.** The machine stops before it opens any pumping valve, so the video says nothing about leaks or the DP.
+
+**Next step:** with the power off, look at FH11.
+
+- **No airlock:** set S2-5 and S2-6 OFF, leave S2-1 and S2-7 ON. Expect VV4 at 11 s, V1 about 9 s after VV1 opens, and pumping to start after 15 minutes of DP warm-up *[E: `video_17_cold`]*.
+- **Airlock fitted:** keep S2-5, set S2-6 OFF, and check the VS2 coil and cable at FH11 pins 5 and 4.
+
+## Fault codes
+
+| Class | What the machine does |
+|---|---|
+| **1** | HT off, +24V-CTRL off. All valves close, RP1, RP2 and DP heater stop. Latched |
+| **2** | HT off, then vents by itself. Press EVAC to try again |
+| **3** | HT off, V4 closes, waits in DP BACK |
+| 4 to 6 | Status or airlock option only |
+
+### Pump-down and utilities
+
+| Code | Class | Sent | PC message | Cause | When | Check |
+|---|---|---|---|---|---|---|
+| 01 | 1 | 6401 | COOLING WATER FAILURE | Water thermostat open (63BE) | at once | Flow, TH1, FH3 6/5 |
+| 02 | 3 | 6402 | DP TEMPERATURE LOW | DP was hot, now cold (67BC) | 0.5 to 1 s | F2, heater, TH2 |
+| 03 | 3 | 6403 | DP HEATER FAULT | Not hot in 30 min (67A0) | 30 min | F2, heater, TH2 shorted |
+| 04 | 3 | 6403 | DP HEATER FAULT | Did not recover (67FC) | 15 min after 02 | as 03 |
+| 05 | 2 | 6404 | EVACUATION FAILURE | No SET-L in 7 min (6642) | PRE EVAC | [see above](#pc-says-evacuation-failure) |
+| 06 | 2 | 6404 | EVACUATION FAILURE | Vacuum fell below SET-L (6666) | EVAC | Leak, DP |
+| 07 | 1 | 6405 | RP STOPPED | RP1 signal lost (6312) | about 2 s | F3, RP1, A+1, LV-PS RY5, FH16 |
+| 08 | 1 | 6405 | RP STOPPED | RP2 signal lost, LV only (6364) | about 2 s | F1, RP2, LV box RY2, RY4, RY5, FH17 |
+| 09 | 1 | 6489 | Vacuum system trouble | Gauge at 4.96 V or more (667E) | at once | Gauge filament open, FH1 unplugged |
+| 40 | 2 | 6409 | ILLEGAL OPERATION | No host reply, S2-3 ON | 10 s | Bus, or set S2-3 OFF |
+| 41 | 2 | 6409 | ILLEGAL OPERATION | Host sent 77F1 | any | PC side |
+
+### Self-test and valves, all class 1
+
+All of these show "Vacuum system trouble" on the PC.
+
+| Code | Sent | Cause | Check |
+|---|---|---|---|
+| 0A | 648A | S2-1 and S2-6 both ON | S2 |
+| 0B | 648B | V1, V2, V3, V6 or V7 on at rest, or V5 or V8 off | LEDs, **open V3 coil**, shorted driver U1, U3 |
+| 0C | 648C | V4 not closed at rest | V4 stuck open, S2-7, FH3 |
+| 0D | 648D | FT1, VV2, VV3 or VV4 on at rest, or VV5 off | LEDs, driver U5, S2-1 |
+| 0E | 648E | VV1 not closed at rest | VV1 stuck open, S2-7, FH12 |
+| 0F | 648F | VS1 or VS2 on at rest | Airlock option |
+| 12 / 13 | 6492 / 6493 | V5 / V8 current lost | Coil, FH13 |
+| 14 | 6494 | VV5 signal lost | VV5, LV box, FH12 15/14 |
+
+| Valve | Will not close | Will not open | Notes |
+|---|---|---|---|
+| V1 | 20, sent 64A0 | 21, sent 64A1 | |
+| V2 | 22, 64A2 | 23, 64A3 | |
+| V3 | 24, 64A4 | 25, 64A5 | Open coil gives 0B or 24, never 25 |
+| V4 | 26, 64A6 | 27, 64A7 | After about 3 min. On VENT, no air is let in until V4 is confirmed closed |
+| V6 | 28, 64A8 | 29, 64A9 | |
+| V7 | 2A, 64AA | 2B, 64AB | |
+| VV1 | 2C, 64AC | 2D, 64AD | After about 3 min |
+| VV2 | 2E, 64AE | 2F, 64AF | **Open coil gives no fault** |
+| VV3 | 30, 64B0 | 31, 64B1 | |
+| VV4 | 32, 64B2 | 33, 64B3 | |
+| VS1 | 34, 64B4 | 35, 64B5 | Airlock option |
+| VS2 | 36, 64B6 | 37, 64B7 | Airlock option |
+
+**These codes test coil current, not movement**, except for V4 and VV1. A valve with a good coil that is mechanically stuck raises no fault. It shows up only as poor vacuum. Simple valves fail on the third bad check, in under half a second.
+
+Airlock option codes: 15 and 16 (class 2, sent 6407), 17 (class 4, 6407), 18 (class 4, 6408), 19 (class 5, 6407), 42 (6407 or 6409).
+
+PC messages come from the JSM-5610 V5.26 program, so the 5600 wording may differ.
+
+## Faults the firmware cannot see
+
+| Failure | What happens |
+|---|---|
+| Vacuum stuck between SET-L and SET-H | Waits forever |
+| Very fast vacuum loss | V4 stays open |
+| V1, V2, V3, V6 or V7 mechanically stuck | Only poor vacuum, or V4 failing for V7 |
+| Open VV2 coil | LV pressure wrong, no fault |
+| DP thermostat unplugged | Reads hot. Warm-up is skipped and V4 can open over a cold DP |
+| FT1 heater burnt out | Only its relay coil is monitored |
+| RP1 running but pumping badly | Fault 05 at best |
+
+## Restarting after a class 1 fault
+
+Fix the cause first. The firmware restarts everything, including the self-test.
+
+- Both lamps must be blinking together for the panel restart to work.
+- Hold **EVAC and VENT together for about 3 s**, or press **RESET** (S3 on the FH board). *[F: 10E6, 79FA, 7A6C; E: `f_restart`]*
+- If the DP has cooled below its thermostat, the 15 minute wait applies again.

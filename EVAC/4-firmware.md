@@ -1,0 +1,137 @@
+# Firmware reference
+
+For anyone continuing the reverse engineering. Addresses are ROM addresses in `Output/Firmware/FH/EVAC-FH-U16-V2.01-PS00009.bin`. Listings are in [listings/](listings/).
+
+## Processor
+
+| Item | Value |
+|---|---|
+| MCU | Hitachi H8/338, H8/300 core, mode 3 ([hardware manual](https://resources.ampheo.com/static/datasheets/renesas-electronics-corporation/hd6473378cq10.pdf)) |
+| ROM, RAM, registers | 0000–BFFF, F780–FF7F, FF88–FFFF. Code ends near 89A2 |
+| Clock | 19.6608 MHz oscillator, 9.8304 MHz internal |
+| Free-running timer | 100 ms tick, handler 074E |
+| TMR0, TMR1 | 25.1 ms and 10.1 ms counts, handlers 03E6 and 058A |
+| Serial, ADC | 847A receive, 805C transmit, 7A96 ADC |
+
+## Routines
+
+| Address | Purpose |
+|---|---|
+| 07B8 | Main program |
+| 0946, 09EC | Port and RAM setup |
+| 0B9E, 5F54 | Self-test, valve check at rest |
+| 0D6E | FT1 on before pump-down |
+| 0E80 | Reads DIP switches |
+| 0F10 | Front panel switches |
+| 150A, 15E8, 16A4 | EVAC, VENT, HV or LV request |
+| 18BE | Lamps |
+| 1AA6, 1D54, 1E34, 1F60 | HV: evacuate, vent, unlock, lock |
+| 2108, 2332, 2416, 2536 | LV: evacuate, vent, unlock, lock |
+| 200C, 25E2 | LV to HV, HV to LV |
+| 26E0–383C, 3AB6–4330 | States 1 to 8, states 9 to 16 |
+| 448C, 4708–4D64 | Airlock option |
+| 51A0, 5248, 55D4, 567C | V4 closed, V4 open, VV1 closed, VV1 open |
+| 5E52, 5E7E, 5EAA, 5EEC | System off, system on, HT off, HT ready |
+| 605E | 100 ms counters |
+| 621C | Safety monitor, every 0.5 s |
+| 63BE, 6312, 6364, 6400, 66A4 | Water, RP1, RP2, vacuum level, DP temperature |
+| 6B14, 74EA | Fault handling, fault sending |
+| 6C74, 7146, 7D9C | Receive messages, send status, send word |
+
+6840 and 69C2 (tables 897A–89A1) have no callers and are probably unused.
+
+## Main variables
+
+| RAM | Meaning |
+|---|---|
+| F81A, F81B, F817 | State, step, state finished |
+| F838 | DIP switches, 1 = ON. Bits 0 to 4 = S2-1 to S2-5, bit 6 = S2-7 |
+| F83E, F83D | S2-6 and S2-8, 1 = ON |
+| F820 | Vacuum: 0 below SET-L, 1 between, 2 above SET-H |
+| F821 | HT: 0 no, 1 ready, 2 was ready and fell |
+| F81E, F81F | DP temperature state, DP ready |
+| F832, F833 | Fault class, fault code |
+| F834–F836 | Valve retry class, code, count |
+| F804, F806, F808 | 100 ms counts: warm-up, DP recovery, PRE EVAC |
+| F822, F823, F824 | System on, vent requested, LV mode |
+| F826 | Lock state |
+| F82F | Averaged gauge reading |
+| F849, F84A | Host HT permission, host reply |
+
+### Timing constants
+
+| Rule | Value | Address |
+|---|---|---|
+| Warm-up minimum | 9000 × 0.1 s | 6718 |
+| DP not hot | 18000 × 0.1 s | 67AA |
+| DP recovery | 9000 × 0.1 s | 674C, 6808 |
+| PRE EVAC limit | 4200 × 0.1 s | 6642 |
+| V4 and VV1 retries | 360, about 0.5 s apart | 5212, 52BA, 5646, 56EE |
+| Gauge open | FE of FF | 667E |
+
+## Why the fast vacuum loss is missed
+
+Fault 06 needs F821 = 2 ("was ready and fell"). That value is set only when a 0.5 s sample sees the vacuum *between* the set points (6564–657E). If it falls straight through, F820 goes from 2 to 0 while F821 stays 1. Then neither the fault test at 6666 nor the state logic reacts.
+
+## RS485 bus
+
+Addresses: 20 host (EOS board, bus master), 25 EVAC, 31 FP. 9600 baud, 8N1. The bus passes a token using control bytes from F0 up. Data frame: `F1`, length, data, checksum. Length to checksum add up to 0.
+
+| Received by EVAC | Meaning |
+|---|---|
+| 40F4 / 40F2 | HT permitted / not (S2-3 ON) |
+| 4201, 4301 | EVAC, VENT |
+| 4400 / 4401 | HV / LV |
+| 4501, 4601 | Airlock commands |
+| 42F4, 43F4, 44F4, 45F4, 46F4 | Host confirms a request (S2-3 ON) |
+| 63FF, 64FF, 65FF, 6F25 | Ask for status, fault, DIP switches, version |
+| 7400 / 7401 | Allow / inhibit vent |
+| 77E0 / 77E1 | Front panel off / on |
+| 77F1, 77F2 | Force fault 41 or 42, airlock step |
+| 7104, 7185 | From FP: close or open VV2 |
+
+| Sent by EVAC | Meaning |
+|---|---|
+| 6300 | Starting or locked |
+| 6301, 6302, 6303 | DP BACK, PRE EVAC, EVAC |
+| 6304, 6305 | HT READY, VENT |
+| 64xx | Fault, see [fault codes](3-troubleshooting.md#fault-codes). 6400 = none |
+| 6406 | Vent refused |
+| 4402 / 4404 | Now in HV / LV |
+| 4204, 4304 / 4202, 4302 | EVAC, VENT accepted / refused |
+| 6700–6703 | Airlock status |
+| 7731 / 7730 | SET-H passed / not (S2-3 ON) |
+
+## FP board (LV control)
+
+Board PK02213, U9, same processor family, firmware V1.04, sheets 59–60.
+
+- Reads chamber gauge PI4 and drives the VV6 needle valve motor (TA7272 driver, AD7528 DAC, position potentiometer).
+- Starts on 4404 and stops on 4402 from EVAC. Also listens to 6303 to 6305.
+- At its lowest pressure setting it sends 7104 with parameter 1, and EVAC closes VV2. Parameter 0 opens it.
+- EVAC never checks that FP is present. **A dead FP board does not stop pump-down.** It only leaves the LV pressure uncontrolled. *[E: `lvmode` reaches HT READY in LV mode with no FP on the bus; I: effect on pressure]*
+
+## PC messages
+
+Taken from `_Jsm5000.exe` in `Software/JSM-5610LV-software/5610E_Ver526/sem.z`. Message table at 5D5AEE. Codes 80 and above become one general message at 4B6318. To extract the program again, use [`isz_extract.py`](../Tools/README.md#unpack-an-installshield-archive).
+
+## Running the tools
+
+Run from a scratch folder. Nothing is written next to the firmware.
+
+```bash
+gcc -O2 -shared -fPIC -o evac_board.so "Output/EVAC/tools/evac_board.c" -lm
+```
+
+```bash
+python3 -B "Output/EVAC/tools/evac_sim.py" "Output/Firmware/FH/EVAC-FH-U16-V2.01-PS00009.bin" ./evac_board.so photo_cold
+```
+
+Without a scenario name it runs all 57 in under a minute. The gauge, pump and piston behaviour is in `evac_board.c`. Put measured values there to make the timing realistic.
+
+| Script | Use |
+|---|---|
+| `evac_board.c`, `evac_sim.py` | Model of the EVAC board and vacuum system, and the scenarios |
+| `vacuum_loss_sweep.py` | Speed of vacuum loss that is missed |
+
+The disassembler, the pseudo-C tool and the emulator core are generic and live in [`Output/Tools`](../Tools/README.md). `evac_board.c` needs that folder beside `EVAC`.

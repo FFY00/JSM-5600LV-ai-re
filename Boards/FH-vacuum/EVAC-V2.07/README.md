@@ -1,15 +1,21 @@
 # EVAC V2.07 (Filipe's machine): what the damaged dump can and cannot tell
 
-**Half of the program is missing, so V2.07 is not documented yet. The chip must be read again.** This page covers only what the good half shows. Nothing here is filled in from V2.01.
+**Half of the program is missing, so these pages are only half complete. The chip must be read again.** Everything readable is documented. Missing parts are marked, and nothing is filled in from V2.01.
 
-Chip U16, board FH. The version record says 2.07, 2001-04-10.
+| Page | Content |
+|---|---|
+| [1-operation.md](1-operation.md) | States, valve sequences, the new vent option, safety checks, faults |
+| [2-firmware.md](2-firmware.md) | Messages, variables, timers, routine map, what is missing |
+| [listings/](listings/) | Disassembly, pseudo-C, and the comparison with V2.01 |
+
+Chip U16, board FH. The version record says 2.07, 2001-04-10. Nothing here was measured or run in an emulator: it is all read from the code.
 
 ## The dump
 
 - In both reads, every 1 KB block with address bit A10 set (0400–07FF, 0C00–0FFF, ... 9C00–9FFF) is an exact copy of the block below it. A10 stayed at 0 during reading.
 - The two reads are identical from 0000 to BFFF, so they cannot repair each other.
-- The other half looks sound. It disassembles cleanly, and 5,765 of its 6,828 instructions line up with V2.01 when addresses are ignored. Listing: [listings/good-half.asm](listings/good-half.asm), with the copied blocks left out.
-- V2.07 is about 5.5 KB longer than V2.01, so it is not a small update.
+- The other half looks sound. All but 78 of its 20,130 bytes decode as program or tables. Of the 100 routine pieces long enough to compare, 57 are the same as in V2.01, 35 differ, and 8 have no counterpart.
+- V2.07 is about 5.5 KB longer than V2.01.
 
 ## The switch and fault questions
 
@@ -19,7 +25,7 @@ Chip U16, board FH. The version record says 2.07, 2001-04-10.
 |---|---|---|
 | S2-1 = LV fitted | **Proven** where visible. LV steps and LV valve checks depend on this setting | 3076, 328E, 38F8, 39FC, 3B68, 4810, 491C, 4A28, 72DA |
 | S2-2, 4, 5 = airlock modes | **Proven** as a group: any of them runs the airlock routine and the VS1/VS2 check | 08F8–0908, 7326–7354 |
-| S2-3 = wait for the host | Likely the same. It is tested in matching places | 090C, 723C, 8014–81B0 |
+| S2-3 = wait for the host | **Proven** for the EVAC and VENT switches: they send a question instead of acting | 11A8–11C0, 1244–1250 |
 | S2-6 = LV switch works VV4 by hand | The setting is still read by the front panel routine | 105E |
 | S2-7 = two-wire V4 and VV1 switches | **Proven** | 7274–7292, 6906–69BC |
 | Which physical switch sets which setting | **Unknown.** The routine that reads S2 (0EAA) is missing. Likely the same | below |
@@ -27,9 +33,9 @@ Chip U16, board FH. The version record says 2.07, 2001-04-10.
 | S2-5 opens VS2 right after FT1 | **Unknown** in the dump. Likely, from the video | below |
 | S2-1 with S2-6 gives fault 0A | **Unknown.** The V2.01 test falls in a missing block | |
 | Self-test lasts 10 s | **Unknown** in the dump. Likely, from the video | below |
-| Faults 0B, 0C, 0D, 0E, 0F | **Proven**, same tests as V2.01 | 7296–7354 |
+| Faults 0B, 0C, 0D, 0E, 0F | **Proven**, same tests as V2.01 | 7260–7354 |
 | DP: 15 min warm-up, 30 min limit, 15 min recovery | **Proven**, same limits | 7A3C, 7ACE, 7A70, 7B2C |
-| 7 min SET-L limit (fault 05) | **Unknown**, missing | |
+| 7 min SET-L limit (fault 05) | **Proven**, same limit | 795C–7970 |
 | LV board detected automatically | **No sign of it, not ruled out** | below |
 
 **Why the missing start-up code is probably unchanged.** The block 0C00–0FFF holds the self-test, the 0A test, the FT1 and VS2 start and the S2 reader. The code just before and just after it is shifted by the same 2A bytes compared with V2.01, so the total length has not changed. The S2 reader is still called from the same place (0BAE). This does not prove that the contents are the same.
@@ -68,21 +74,44 @@ U16 is read as an HN27C101 through a socket adapter. JEOL's chip is the 84-pin P
 5. Check the file at once:
 
 ```bash
-python3 check_dump.py NEW.bin
+python3 tools/check_dump.py NEW.bin
 ```
 
 Two reads years apart failed in the same way, so suspect this chip's pin or its contact first.
 
 **On the board, pin 67 drives VV3** (chamber valve to RP2). If the pin itself is damaged, VV3 may fail too. There is no evidence of that yet, and it would not explain the 2022 stop, which came before VV3 is used.
 
-## Changes seen so far
+## When a good dump arrives
 
-Only from the good half, and not complete:
+Tested with V2.01 as a stand-in: the tools find the same program as the V2.01 listing, and a simulated A10 fault is caught.
 
-- New state numbers (15, 16, 17, 18 and 20, in hex) and new sequence code around them (2158–2324, 29CE–2B9A).
-- The routine for state 6, EVAC LOCK, is reordered (38D4–3B48).
-- **New vent option** (40B6–436C): VV4, V2, VV3 and VV2 open, then V1. After a wait VV3 closes, after another VV2 closes, then V6 opens. EVAC sends 4311 just before VV2 opens and 4310 just before it closes. The LV board answers by opening its needle valve fully, then moving it back ([LV V1.07](../../FP-low-vacuum/LV-V1.07/2-operation.md)).
-- Messages 4320 and 4321 switch that option off and on, and only with S2-1 ON (8092–80B4, 9058–90CA). Not known: who sends them, and how the sequence is entered.
-- LV V1.07, HT V1.21 and EOS V1.34 start the transmitter again when they pass the turn after a message (driver state F0, then FC). The older programs do not, which was harmless in the HT test. In V2.07 that code is in a missing block, so it is unknown here.
-- New handling of host airlock requests, 78xx (82A8–82C4).
-- V2.01 answers a redundant LV request with 4402 and a redundant HV request with 4404. In V2.07 that code is in a missing block, so this is unknown.
+1. Run `check_dump.py`. It must say "no stuck line found" and show version 2.07.
+2. Compare the readable blocks with the old dump. They must be identical.
+3. Make the full listing:
+
+```bash
+python3 -B tools/make_listings.py NEW.bin listings
+```
+
+4. Compare it with V2.01:
+
+```bash
+python3 -B tools/compare_v201.py listings/evac-v207.asm ../EVAC-V2.01/listings/EVAC-FH-U16-V2.01.asm listings/compare-v201.txt
+```
+
+5. Fill the entries marked "missing" in the two pages, starting with the [open questions](2-firmware.md#open-questions).
+6. To run it in the V2.01 emulator, change the send routine address in `evac_board.c` from 7D9C to 9312. The main state variables have not moved.
+
+## Main changes from V2.01
+
+Only from the readable half:
+
+- **New vent option**, switched by the PC: the chamber is first filled for about 40 s through VV2, and only then V6 opens. [Details](1-operation.md#the-new-vent-option)
+- **Two new lock procedures** (15 and 16). What starts them is missing.
+- **Stage type requests (78xx)** are checked against the S2 settings and accept more types.
+- **Airlock:** two new steps, and the contact must be steady for 10 readings instead of 5.
+- **Message 77F2 is gone.** 77F1 now gives a class 6 fault. In V2.01 it was class 2, which vents.
+- **Reports of VV2 to the LV board** now carry the values 4 and 2, which the LV board looks for. After a valve move, V2.01 sends 84 and 82 instead. *[V2.07 6A6A, 6B0E; V2.01 5764, 5808; LV V1.04 33E0–33F8]*
+- **The same:** the readable steps of normal pump-down and EVAC LOCK, the DP rules, HT READY, the lamps and the at-rest check.
+
+**Weakness that is still there:** a very fast vacuum loss may go unnoticed. Fault 06 still needs "HT was ready and fell" (798A), as in [V2.01](../EVAC-V2.01/4-firmware.md#why-the-fast-vacuum-loss-is-missed). The place that sets it is missing, so this is likely, not proven. To be safe, press VENT or switch off so that V4 closes.

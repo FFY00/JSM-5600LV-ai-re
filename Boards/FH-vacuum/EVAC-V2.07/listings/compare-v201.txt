@@ -1,0 +1,1066 @@
+; V2.07 routines against V2.01. "same" = the same instructions, addresses aside. ">" = only in V2.07, "<" = only in V2.01.
+; Parts in missing blocks are not compared. A pairing is the best match found, so read a routine marked DIFFERS before drawing conclusions.
+
+015e-016e  too short to compare, 6 instructions
+
+0172-01d0  <- 0172  DIFFERS
+   < 0182 mov.w #hf8b1,r1
+   > 0182 mov.w #hf8b6,r1
+
+01d2-01dc  too short to compare, 6 instructions
+
+01de-0262  no counterpart in V2.01, 67 instructions
+
+0264-02a2  <- 0264  same
+
+02a4-02a8  too short to compare, 3 instructions
+
+02aa-02e4  <- 02aa  same
+
+02e6-036a  <- 02e6  same
+
+036c-03e4  <- 036c  same
+
+03e6-03fe  <- 03e6  same, ends in a missing block
+
+0802-0936  <- 07b8  DIFFERS, begins in a missing block
+   < 0834 mov.b r6l,r5l
+   < 0836 mov.b #h0a,r6l
+   < 0838 sub.b r5h,r5h
+   < 083a divxu r6l,r5
+   < 083c cmp.b #h01,r5h
+   > 0834 cmp.b #h01,r6l
+   > 0836 beq h083c
+   > 0838 cmp.b #h0b,r6l
+   < 0846 mov.b @hf826,r6l
+   > 084c cmp.b #h15,r6l
+   > 084e bne h0856
+   > 0854 bra h085e
+   > 0856 cmp.b #h16,r6l
+   > 0858 bne h085e
+   > 085a jsr @h2158
+   > 085e bra h0864
+   > 0860 jsr @h2bae
+   < 0878 mov.b r6l,r5l
+   < 087a mov.b #h0a,r6l
+   < 087c sub.b r5h,r5h
+   < 087e divxu r6l,r5
+   < 0880 cmp.b #h01,r5h
+   > 0884 cmp.b #h01,r6l
+   > 0886 beq h088c
+   > 0888 cmp.b #h0b,r6l
+   < 088a mov.b @hf826,r6l
+   < 0898 jsr @h200c
+   > 089c cmp.b #h15,r6l
+   > 089e bne h08a6
+   > 08a0 jsr @h2abe
+   > 08a4 bra h08ae
+   > 08a6 cmp.b #h16,r6l
+   > 08a8 bne h08ae
+   > 08aa jsr @h29ce
+   > 08ae bra h08b4
+   > 08b0 jsr @h2338
+
+0938-095c  <- 0920  same
+
+095e-0a02  <- 0946  DIFFERS
+   < 09c0 mov.w #h7800,r6
+   > 09d8 mov.w #h7800,r6
+
+0a04-0bc6  <- 09ec  DIFFERS
+   > 0b7c mov.b r6l,@hf84d
+   > 0ba0 sub.b r6l,r6l
+   > 0ba2 mov.b r6l,@hf84e
+   > 0ba6 mov.b r6l,@hf84f
+   > 0baa mov.b r6l,@hf850
+
+0bc8-0bfc  <- 0b9e  same, ends in a missing block
+
+1000-115e  <- 0f10  same, begins in a missing block
+
+1160-11f2  <- 1136  DIFFERS
+   > 11aa mov.b @hf826,r6l
+   > 11ae cmp.b #h15,r6l
+   > 11b0 bne h11bc
+   > 11b2 mov.w #h42ff,r6
+   > 11b6 jsr @h9312
+   > 11ba bra h11c4
+
+11f4-1274  <- 11b8  same
+
+1276-13d4  <- 123a  same
+
+13d6-13fe  <- 139a  same, ends in a missing block
+
+1800-184a  <- 16a4  DIFFERS, begins in a missing block
+   > 181c mov.b r6l,@hf84f
+
+184c-18d8  <- 17b6  same
+
+18da-196c  <- 1844  DIFFERS
+   > 1932 mov.b @hf846,r6l
+   > 1936 cmp.b #h01,r6l
+   > 1938 bne h194c
+   > 193a mov.b @hf84d,r6l
+   > 193e cmp.b #h01,r6l
+   > 1940 bne h194c
+   > 1942 jsr @h71b6
+   > 1946 mov.b #h01,r6l
+   > 1948 mov.b r6l,@hf841
+
+196e-1b54  <- 18be  same
+
+1b56-1bfe  <- 1aa6  DIFFERS, ends in a missing block
+   > 1b76 beq h1b7c
+   > 1b78 cmp.b #h17,r6l
+   < 1b46 mov.b @hf846,r6l
+   < 1b4a cmp.b #h01,r6l
+   > 1bfa mov.b @hf84d,r6l
+   > 1bfe beq h1c0c
+
+2000-209c  <- 1d54  DIFFERS, begins in a missing block
+   < 1dda sub.b r6l,r6l
+   < 1ddc mov.b r6l,@hf817
+   < 1de0 mov.b #h01,r6l
+   < 1de2 mov.b r6l,@hf816
+   > 2000 mov.w @hf80c,r6
+   > 2004 beq h200c
+   > 2006 mov.b #h02,r6l
+   > 2008 mov.b r6l,@hf7f7
+   < 1df2 cmp.b #h02,r6l
+   > 2018 mov.w #h0014,r4
+   > 201c mov.w #h2032,r5
+   > 2020 mov.b @r5+,r6h
+   > 2022 cmp.b r6l,r6h
+   > 2024 beq h202c
+   > 2026 add.b #hfe,r4l
+   > 202a bra h208c
+   > 202c mov.w @(h203a,r4),r4
+   > 2030 jmp @r4
+   < 1dfc cmp.b #h04,r6l
+   < 1dfe bne h1e06
+   > 2056 jsr @h2e96
+   > 205a bra h208e
+   > 205c jsr @h3068
+   > 2060 bra h208e
+   < 1e06 cmp.b #h06,r6l
+   < 1e08 bne h1e10
+   > 2068 jsr @h35a6
+   > 206c bra h208e
+   < 1e10 cmp.b #h07,r6l
+   < 1e12 bne h1e1a
+   < 1e1a cmp.b #h08,r6l
+   < 1e1c bne h1e24
+   > 207a jsr @h3e3c
+   > 207e bra h208e
+   > 2080 jsr @h40b6
+   > 2084 bra h208e
+   > 208a bra h208e
+
+209e-2156  <- 1f60  DIFFERS
+   > 20dc bne h20f4
+   > 20de mov.b @hf83a,r6l
+   > 2138 jsr @h3e3c
+   > 213c bra h2148
+   > 213e cmp.b #h18,r6l
+   > 2140 bne h2146
+   < 1ff8 bra h1ffc
+
+2158-2246  no counterpart in V2.01, 90 instructions
+
+2248-2336  no counterpart in V2.01, 89 instructions
+
+2338-23fa  <- 200c  DIFFERS, ends in a missing block
+   > 23be cmp.b #h17,r6l
+   > 23c0 bne h23d0
+   > 23c2 mov.b @hf850,r6l
+   > 23c6 cmp.b #h01,r6l
+   > 23c8 bne h23d0
+   > 23ca mov.b #h07,r6l
+   > 23cc mov.b r6l,@hf81a
+   > 23d0 mov.b @hf81a,r6l
+
+2800-2910  <- 2332  DIFFERS, begins in a missing block
+   < 2382 mov.b @hf816,r6l
+   > 2800 mov.b #h16,r0l
+   < 23a8 mov.b @hf815,r6l
+   < 23ac cmp.b #h01,r6l
+   > 2824 sub.b r6l,r6l
+   > 2826 mov.b r6l,@hf826
+   > 282a bra h2848
+   > 282c mov.b @hf816,r6l
+   < 23b0 mov.b #h0f,r6l
+   < 23b2 mov.b r6l,@hf81a
+   < 23b6 mov.b #h01,r6l
+   > 2832 mov.b @hf83a,r6l
+   > 2836 bne h2848
+   > 2838 mov.b @hf81b,r6l
+   > 283c inc r6l
+   < 23bc sub.b r6l,r6l
+   < 23be mov.b r6l,@hf817
+   > 2848 mov.b @hf81a,r6l
+   > 284c and #h07,r6l
+   > 284e cmp.b #h03,r6l
+   > 2850 beq h285c
+   > 2852 mov.b @hf81a,r6l
+   > 2856 and #h07,r6l
+   > 2858 cmp.b #h05,r6l
+   > 285a bne h286a
+   > 285c mov.b @hf825,r6l
+   > 2860 bne h286a
+   > 2862 mov.b #h02,r6l
+   > 2864 mov.b r6l,@hf7f6
+   > 2868 bra h2880
+   > 286a mov.b @hf81a,r6l
+   > 286e and #h07,r6l
+   > 2870 cmp.b #h07,r6l
+   > 2872 bne h2880
+   > 2874 mov.w @hf80c,r6
+   > 2878 beq h2880
+   > 287a mov.b #h02,r6l
+   > 287c mov.b r6l,@hf7f7
+   < 23d4 cmp.b #h0a,r6l
+   > 288c mov.w #h0014,r4
+   > 2890 mov.w #h28a6,r5
+   > 2894 mov.b @r5+,r6h
+   > 2896 cmp.b r6l,r6h
+   > 2898 beq h28a0
+   > 289a add.b #hfe,r4l
+   > 289e bra h2900
+   > 28a0 mov.w @(h28ae,r4),r4
+   > 28a4 jmp @r4
+   < 23de cmp.b #h0c,r6l
+   < 23e0 bne h23e8
+   > 28ca jsr @h474a
+   > 28ce bra h2902
+   > 28d0 jsr @h4802
+   > 28d4 bra h2902
+   < 23e8 cmp.b #h0e,r6l
+   < 23ea bne h23f2
+   > 28dc jsr @h4a1a
+   > 28e0 bra h2902
+   < 23f2 cmp.b #h0f,r6l
+   < 23f4 bne h23fc
+   < 23fc cmp.b #h10,r6l
+   < 23fe bne h2406
+   > 28ee jsr @h4f0c
+   > 28f2 bra h2902
+   > 28f4 jsr @h5068
+   > 28f8 bra h2902
+   > 28fe bra h2902
+
+2912-29cc  <- 2536  DIFFERS
+   > 2950 bne h2968
+   > 2952 mov.b @hf83a,r6l
+   > 29ac jsr @h4f0c
+   > 29b0 bra h29be
+   > 29b2 cmp.b #h20,r6l
+   > 29b4 bne h29bc
+
+29ce-2abc  no counterpart in V2.01, 90 instructions
+
+2abe-2bac  no counterpart in V2.01, 89 instructions
+
+2bae-2bfc  <- 200c  same, ends in a missing block
+
+3000-3066  <- 28a4  same, begins in a missing block
+
+3068-327e  <- 2a76  same
+
+3280-33fc  <- 2c8e  same, ends in a missing block
+
+3802-38d2  <- 2fb4  same, begins in a missing block
+
+38d4-3b58  <- 32e2  DIFFERS
+   > 38e2 subs #2,r7
+   > 38e4 sub.b r6l,r6l
+   > 38e6 mov.b r6l,@r7
+   > 38e8 mov.b @hf826,r6l
+   > 38ec cmp.b #h01,r6l
+   > 38ee beq h38f4
+   > 38f0 cmp.b #h0b,r6l
+   > 38f2 bne h38f8
+   > 38f4 mov.b #h01,r6l
+   > 38f6 mov.b r6l,@r7
+   < 3300 mov.b @hf826,r6l
+   > 3908 mov.b @r7,r6l
+   < 3402 mov.b @hf826,r6l
+   < 3406 mov.b #h0a,r5l
+   < 3408 sub.b r6h,r6h
+   < 340a divxu r5l,r6
+   < 340c cmp.b #h01,r6h
+   > 3a08 mov.b @r7,r6l
+   > 3a0a cmp.b #h01,r6l
+   > 3b48 adds #2,r7
+
+3b5a-3bfe  <- 355a  same, ends in a missing block
+
+4000-40b4  <- 383c  same, begins in a missing block
+
+40b6-437a  <- 3e3e  DIFFERS
+   < 3e4c mov.b @hf838,r6l
+   < 3e50 btst #0,r6l
+   < 3e52 bne h3e58
+   < 3e54 jmp @h400c
+   < 3e90 bset #0,@P1DR
+   > 40fc bclr #3,@P2DR
+   < 3ea0 mov.w #h4e10,r6
+   > 410c mov.w #h6d1c,r6
+   < 3ec0 mov.w #h0064,r6
+   > 412c mov.w #h0032,r6
+   < 3ec6 mov.w #h7840,r6
+   > 4132 mov.w #h697c,r6
+   > 414a bne h41b0
+   > 414c mov.b @hf83c,r6l
+   > 4150 cmp.b #h01,r6l
+   > 4152 bne h4184
+   > 4154 mov.b @hf82a,r6l
+   > 4158 cmp.b #h08,r6l
+   > 415a bcc h417c
+   > 415c mov.w #h0001,r6
+   > 4160 mov.w r6,@-r7
+   > 4162 mov.w #h0064,r6
+   > 4166 mov.w r6,@-r7
+   > 4168 mov.w #h8a1c,r6
+   > 416c jsr @h048c
+   > 4170 adds #2,r7
+   > 4172 adds #2,r7
+   > 4174 mov.b #h01,r6l
+   > 4176 mov.b r6l,@hf83a
+   > 417a bra h4182
+   > 417c sub.b r6l,r6l
+   > 417e mov.b r6l,@hf83c
+   > 4182 bra h41ac
+   > 4184 mov.b #h02,r6l
+   > 4186 mov.b r6l,@hf7f7
+   > 418a bclr #1,@P1DR
+   > 418e mov.w #h0001,r6
+   > 4192 mov.w r6,@-r7
+   > 4194 mov.w #h000a,r6
+   > 4198 mov.w r6,@-r7
+   > 419a mov.w #h62f6,r6
+   > 419e jsr @h048c
+   > 41a2 adds #2,r7
+   > 41a4 adds #2,r7
+   > 41a6 mov.b #h01,r6l
+   > 41a8 mov.b r6l,@hf83a
+   > 41ac jmp @h436c
+   > 41b0 cmp.b #h05,r6l
+   < 3f06 cmp.b #h05,r6l
+   > 41da cmp.b #h06,r6l
+   < 3f0a mov.b @hf848,r6l
+   < 3f0e cmp.b #h01,r6l
+   < 3f10 bne h3f16
+   > 41de mov.w #h4311,r6
+   > 41e2 jsr @h9312
+   < 3f38 cmp.b #h06,r6l
+   < 3f3a bne h3f62
+   < 3f3c bclr #4,@P1DR
+   < 3f40 mov.w #h0001,r6
+   < 3f44 mov.w r6,@-r7
+   < 3f46 mov.w #h000a,r6
+   < 3f4a mov.w r6,@-r7
+   < 3f4c mov.w #h54ee,r6
+   < 3f50 jsr @h048c
+   < 3f54 adds #2,r7
+   < 3f56 adds #2,r7
+   < 3f58 mov.b #h01,r6l
+   < 3f5a mov.b r6l,@hf83a
+   < 3f5e jmp @h400c
+   < 3f66 mov.w #h0001,r6
+   < 3f6a mov.w r6,@-r7
+   < 3f6c mov.w #h0032,r6
+   < 3f70 mov.w r6,@-r7
+   < 3f72 mov.w #h5248,r6
+   < 3f76 jsr @h048c
+   < 3f7a adds #2,r7
+   < 3f7c adds #2,r7
+   < 3f7e mov.b #h01,r6l
+   < 3f80 mov.b r6l,@hf83a
+   < 3f84 jmp @h400c
+   < 3f88 cmp.b #h08,r6l
+   < 3f8a bne h3fd8
+   < 3f90 cmp.b #h08,r6l
+   > 4214 cmp.b #h05,r6l
+   > 425e cmp.b #h08,r6l
+   > 4260 bne h42b4
+   > 4262 mov.b @hf84f,r6l
+   > 4266 cmp.b #h0f,r6l
+   > 4268 bcc h428a
+   > 426a mov.w #h0001,r6
+   > 426e mov.w r6,@-r7
+   > 4270 mov.w #h0064,r6
+   > 4274 mov.w r6,@-r7
+   > 4276 mov.w #h8ad0,r6
+   > 427a jsr @h048c
+   > 427e adds #2,r7
+   > 4280 adds #2,r7
+   > 4282 mov.b #h01,r6l
+   > 4284 mov.b r6l,@hf83a
+   > 4288 bra h42b0
+   > 428a bset #2,@P2DR
+   > 428e mov.w #h0001,r6
+   > 4292 mov.w r6,@-r7
+   > 4294 mov.w #h000a,r6
+   > 4298 mov.w r6,@-r7
+   > 429a mov.w #h6b72,r6
+   > 429e jsr @h048c
+   > 42a2 adds #2,r7
+   > 42a4 adds #2,r7
+   > 42a6 mov.b #h01,r6l
+   > 42a8 mov.b r6l,@hf83a
+   > 42ac mov.b r6l,@hf850
+   > 42b0 jmp @h436c
+   > 42b6 bne h430c
+   > 42b8 mov.b @hf84f,r6l
+   > 42bc cmp.b #h14,r6l
+   > 42be bcc h42e0
+   > 42c0 mov.w #h0001,r6
+   > 42c4 mov.w r6,@-r7
+   > 42c6 mov.w #h0064,r6
+   > 42ca mov.w r6,@-r7
+   > 42cc mov.w #h8ad0,r6
+   > 42d0 jsr @h048c
+   > 42d4 adds #2,r7
+   > 42d6 adds #2,r7
+   > 42d8 mov.b #h01,r6l
+   > 42da mov.b r6l,@hf83a
+   > 42de bra h430a
+   > 42e0 mov.w #h4310,r6
+   > 42e4 jsr @h9312
+   > 42e8 bset #1,@P2DR
+   > 42ec mov.w #h0001,r6
+   > 42f0 mov.w r6,@-r7
+   > 42f2 mov.w #h000a,r6
+   > 42f6 mov.w r6,@-r7
+   > 42f8 mov.w #h6a24,r6
+   > 42fc jsr @h048c
+   > 4300 adds #2,r7
+   > 4302 adds #2,r7
+   > 4304 mov.b #h01,r6l
+   > 4306 mov.b r6l,@hf83a
+   > 430a bra h436c
+   > 430c cmp.b #h0a,r6l
+   > 430e bne h4334
+   > 4310 bclr #3,@P1DR
+   > 4314 mov.w #h0001,r6
+   > 4318 mov.w r6,@-r7
+   > 431a mov.w #h000a,r6
+   > 431e mov.w r6,@-r7
+   > 4320 mov.w #h66d6,r6
+   > 4324 jsr @h048c
+   > 4328 adds #2,r7
+   > 432a adds #2,r7
+   > 432c mov.b #h01,r6l
+   > 432e mov.b r6l,@hf83a
+   > 4332 bra h436c
+   > 4334 cmp.b #h0b,r6l
+   < 3ffc cmp.b #h0a,r6l
+   > 4358 cmp.b #h0c,r6l
+   > 4368 mov.b r6l,@hf815
+
+437c-43fe  <- 383c  DIFFERS, ends in a missing block
+   < 384a mov.b @hf838,r6l
+   < 384e btst #0,r6l
+   < 3850 beq h386e
+   < 3852 btst #0,r6l
+   < 3854 bne h385a
+   < 3856 jmp @h3954
+
+4800-4800  too short to compare, 1 instructions, begins in a missing block
+
+4802-490c  <- 3c26  same
+
+490e-4a18  <- 3d32  same
+
+4a1a-4bf6  <- 3e3e  same
+
+4bf8-4bfe  too short to compare, 4 instructions, ends in a missing block
+
+5000-5066  <- 4178  DIFFERS, begins in a missing block
+   < 42c4 bclr #0,@P1DR
+   > 5000 bset #0,@P1DR
+   < 42d4 mov.w #h4eba,r6
+   > 5010 mov.w #h6110,r6
+   < 431c mov.b r6l,@hf815
+
+5068-532c  <- 3e3e  DIFFERS
+   < 3e4c mov.b @hf838,r6l
+   < 3e50 btst #0,r6l
+   < 3e52 bne h3e58
+   < 3e54 jmp @h400c
+   < 3e90 bset #0,@P1DR
+   > 50ae bclr #3,@P2DR
+   < 3ea0 mov.w #h4e10,r6
+   > 50be mov.w #h6d1c,r6
+   < 3ec0 mov.w #h0064,r6
+   > 50de mov.w #h0032,r6
+   < 3ec6 mov.w #h7840,r6
+   > 50e4 mov.w #h697c,r6
+   > 50fc bne h5162
+   > 50fe mov.b @hf83c,r6l
+   > 5102 cmp.b #h01,r6l
+   > 5104 bne h5136
+   > 5106 mov.b @hf82a,r6l
+   > 510a cmp.b #h08,r6l
+   > 510c bcc h512e
+   > 510e mov.w #h0001,r6
+   > 5112 mov.w r6,@-r7
+   > 5114 mov.w #h0064,r6
+   > 5118 mov.w r6,@-r7
+   > 511a mov.w #h8a1c,r6
+   > 511e jsr @h048c
+   > 5122 adds #2,r7
+   > 5124 adds #2,r7
+   > 5126 mov.b #h01,r6l
+   > 5128 mov.b r6l,@hf83a
+   > 512c bra h5134
+   > 512e sub.b r6l,r6l
+   > 5130 mov.b r6l,@hf83c
+   > 5134 bra h515e
+   > 5136 mov.b #h02,r6l
+   > 5138 mov.b r6l,@hf7f7
+   > 513c bclr #1,@P1DR
+   > 5140 mov.w #h0001,r6
+   > 5144 mov.w r6,@-r7
+   > 5146 mov.w #h000a,r6
+   > 514a mov.w r6,@-r7
+   > 514c mov.w #h62f6,r6
+   > 5150 jsr @h048c
+   > 5154 adds #2,r7
+   > 5156 adds #2,r7
+   > 5158 mov.b #h01,r6l
+   > 515a mov.b r6l,@hf83a
+   > 515e jmp @h531e
+   > 5162 cmp.b #h05,r6l
+   < 3f06 cmp.b #h05,r6l
+   > 518c cmp.b #h06,r6l
+   < 3f0a mov.b @hf848,r6l
+   < 3f0e cmp.b #h01,r6l
+   < 3f10 bne h3f16
+   > 5190 mov.w #h4311,r6
+   > 5194 jsr @h9312
+   < 3f38 cmp.b #h06,r6l
+   < 3f3a bne h3f62
+   < 3f3c bclr #4,@P1DR
+   < 3f40 mov.w #h0001,r6
+   < 3f44 mov.w r6,@-r7
+   < 3f46 mov.w #h000a,r6
+   < 3f4a mov.w r6,@-r7
+   < 3f4c mov.w #h54ee,r6
+   < 3f50 jsr @h048c
+   < 3f54 adds #2,r7
+   < 3f56 adds #2,r7
+   < 3f58 mov.b #h01,r6l
+   < 3f5a mov.b r6l,@hf83a
+   < 3f5e jmp @h400c
+   < 3f66 mov.w #h0001,r6
+   < 3f6a mov.w r6,@-r7
+   < 3f6c mov.w #h0032,r6
+   < 3f70 mov.w r6,@-r7
+   < 3f72 mov.w #h5248,r6
+   < 3f76 jsr @h048c
+   < 3f7a adds #2,r7
+   < 3f7c adds #2,r7
+   < 3f7e mov.b #h01,r6l
+   < 3f80 mov.b r6l,@hf83a
+   < 3f84 jmp @h400c
+   < 3f88 cmp.b #h08,r6l
+   < 3f8a bne h3fd8
+   < 3f90 cmp.b #h08,r6l
+   > 51c6 cmp.b #h05,r6l
+   > 5210 cmp.b #h08,r6l
+   > 5212 bne h5266
+   > 5214 mov.b @hf84f,r6l
+   > 5218 cmp.b #h0f,r6l
+   > 521a bcc h523c
+   > 521c mov.w #h0001,r6
+   > 5220 mov.w r6,@-r7
+   > 5222 mov.w #h0064,r6
+   > 5226 mov.w r6,@-r7
+   > 5228 mov.w #h8ad0,r6
+   > 522c jsr @h048c
+   > 5230 adds #2,r7
+   > 5232 adds #2,r7
+   > 5234 mov.b #h01,r6l
+   > 5236 mov.b r6l,@hf83a
+   > 523a bra h5262
+   > 523c bset #2,@P2DR
+   > 5240 mov.w #h0001,r6
+   > 5244 mov.w r6,@-r7
+   > 5246 mov.w #h000a,r6
+   > 524a mov.w r6,@-r7
+   > 524c mov.w #h6b72,r6
+   > 5250 jsr @h048c
+   > 5254 adds #2,r7
+   > 5256 adds #2,r7
+   > 5258 mov.b #h01,r6l
+   > 525a mov.b r6l,@hf83a
+   > 525e mov.b r6l,@hf850
+   > 5262 jmp @h531e
+   > 5268 bne h52be
+   > 526a mov.b @hf84f,r6l
+   > 526e cmp.b #h14,r6l
+   > 5270 bcc h5292
+   > 5272 mov.w #h0001,r6
+   > 5276 mov.w r6,@-r7
+   > 5278 mov.w #h0064,r6
+   > 527c mov.w r6,@-r7
+   > 527e mov.w #h8ad0,r6
+   > 5282 jsr @h048c
+   > 5286 adds #2,r7
+   > 5288 adds #2,r7
+   > 528a mov.b #h01,r6l
+   > 528c mov.b r6l,@hf83a
+   > 5290 bra h52bc
+   > 5292 mov.w #h4310,r6
+   > 5296 jsr @h9312
+   > 529a bset #1,@P2DR
+   > 529e mov.w #h0001,r6
+   > 52a2 mov.w r6,@-r7
+   > 52a4 mov.w #h000a,r6
+   > 52a8 mov.w r6,@-r7
+   > 52aa mov.w #h6a24,r6
+   > 52ae jsr @h048c
+   > 52b2 adds #2,r7
+   > 52b4 adds #2,r7
+   > 52b6 mov.b #h01,r6l
+   > 52b8 mov.b r6l,@hf83a
+   > 52bc bra h531e
+   > 52be cmp.b #h0a,r6l
+   > 52c0 bne h52e6
+   > 52c2 bclr #3,@P1DR
+   > 52c6 mov.w #h0001,r6
+   > 52ca mov.w r6,@-r7
+   > 52cc mov.w #h000a,r6
+   > 52d0 mov.w r6,@-r7
+   > 52d2 mov.w #h66d6,r6
+   > 52d6 jsr @h048c
+   > 52da adds #2,r7
+   > 52dc adds #2,r7
+   > 52de mov.b #h01,r6l
+   > 52e0 mov.b r6l,@hf83a
+   > 52e4 bra h531e
+   > 52e6 cmp.b #h0b,r6l
+   < 3ffc cmp.b #h0a,r6l
+   > 530a cmp.b #h0c,r6l
+   > 531a mov.b r6l,@hf815
+
+532e-53fc  <- 4330  DIFFERS, ends in a missing block
+   < 433e mov.b @hf838,r6l
+   < 4342 btst #0,r6l
+   < 4344 bne h434a
+   < 4346 jmp @h447c
+
+5800-5998  <- 4708  DIFFERS, begins in a missing block
+   < 47d0 mov.b @hf825,r6l
+   < 47d4 cmp.b #h02,r6l
+   < 47d6 bne h47e0
+   < 47d8 mov.b @hf827,r6l
+   < 47dc cmp.b #h01,r6l
+   < 47de bne h47e0
+   > 58ce bra h592c
+   > 58d0 cmp.b #h0b,r6l
+   > 58d2 bne h58ee
+   > 58d4 sub.b r6l,r6l
+   > 58d6 mov.b r6l,@hf841
+   > 58da mov.b #h01,r6l
+   > 58dc mov.b r6l,@hf81b
+   > 58e0 sub.b r6l,r6l
+   > 58e2 mov.b r6l,@hf817
+   > 58e6 mov.b #h01,r6l
+   > 58e8 mov.b r6l,@hf816
+   > 58ec bra h592c
+   > 58ee cmp.b #h0c,r6l
+   > 58f0 bne h592c
+   > 58f2 mov.b @hf826,r6l
+   > 58f6 cmp.b #h0b,r6l
+   > 58f8 bne h5922
+   > 58fa mov.b #h02,r6l
+   > 58fc mov.b r6l,@hf826
+   > 5900 sub.b r6l,r6l
+   > 5902 mov.b r6l,@hf841
+   > 5906 mov.b @hf820,r6l
+   > 590a bne h5920
+   > 590c mov.b @hf824,r6l
+   > 5910 bne h591a
+   > 5912 mov.b #h04,r6l
+   > 5914 mov.b r6l,@hf81a
+   > 5918 bra h5920
+   > 591a mov.b #h0c,r6l
+   > 591c mov.b r6l,@hf81a
+   > 5920 bra h592c
+   > 5922 mov.b r6l,r6l
+   > 5924 bne h592c
+   > 5926 sub.b r6l,r6l
+   > 5928 mov.b r6l,@hf841
+   > 5974 cmp.b #h0b,r6l
+   > 5976 bne h597e
+   > 5978 jsr @h8e3c
+   > 597c bra h598a
+   > 597e cmp.b #h0c,r6l
+   > 5980 bne h5988
+   > 5982 jsr @h8f58
+   > 5986 bra h598a
+
+599a-5ab8  <- 485c  DIFFERS
+   < 4890 bne h48d2
+   > 59ce beq h59d4
+   > 59d0 jmp @h5a62
+   > 59da beq h59e0
+   > 59dc cmp.b #h0b,r6l
+   > 5a16 bra h5a42
+   > 5a18 mov.b r6l,r6l
+   > 5a1a bne h5a42
+   > 5a1c mov.b @hf84d,r6l
+   > 5a20 cmp.b #h01,r6l
+   > 5a22 bne h5a42
+   > 5a24 sub.b r6l,r6l
+   > 5a26 mov.b r6l,@hf84d
+   > 5a2a mov.b #h01,r6l
+   > 5a2c mov.b r6l,@hf81b
+   > 5a30 sub.b r6l,r6l
+   > 5a32 mov.b r6l,@hf817
+   > 5a36 mov.b #h01,r6l
+   > 5a38 mov.b r6l,@hf816
+   > 5a3c mov.b #h02,r6l
+   > 5a3e mov.b r6l,@hf7f6
+   > 5a42 bra h5a60
+   > 5a44 cmp.b #h04,r6l
+   > 5a46 bne h5a60
+   > 5a48 mov.b #h03,r6l
+   > 5a4a mov.b r6l,@hf81c
+   > 5a4e mov.b #h01,r6l
+   > 5a50 mov.b r6l,@hf81d
+   > 5a54 sub.b r6l,r6l
+   > 5a56 mov.b r6l,@hf819
+   > 5a5a mov.b #h01,r6l
+   > 5a5c mov.b r6l,@hf818
+   > 5a9e cmp.b #h04,r6l
+   > 5aa0 bne h5aa8
+   > 5aa2 jsr @h603a
+   > 5aa6 bra h5aaa
+
+5aba-5baa  <- 4920  same
+
+5bac-5bfc  <- 4a12  same, ends in a missing block
+
+6000-6038  <- 4c8e  DIFFERS, begins in a missing block
+   < 4d44 cmp.b #h05,r6l
+   > 601a cmp.b #h06,r6l
+
+603a-610e  <- 4d64  DIFFERS
+   < 4da8 bset #5,@P2DR
+   > 6080 bset #4,@P2DR
+   > 60a8 bset #5,@P2DR
+   > 60ac mov.w #h0001,r6
+   > 60b0 mov.w r6,@-r7
+   > 60b2 mov.w #h000a,r6
+   > 60b6 mov.w r6,@-r7
+   > 60b8 mov.w #h6f26,r6
+   > 60bc jsr @h048c
+   > 60c0 adds #2,r7
+   > 60c2 adds #2,r7
+   > 60c4 mov.b #h01,r6l
+   > 60c6 mov.b r6l,@hf83a
+   > 60ca bra h6100
+   > 60cc cmp.b #h04,r6l
+   > 60ce bne h60f0
+   < 4df0 cmp.b #h04,r6l
+   > 60f0 cmp.b #h05,r6l
+
+6110-61b8  <- 4e10  same
+
+61ba-6268  <- 4eba  same
+
+626a-62f4  <- 4f6a  same
+
+62f6-6386  <- 4ff6  same
+
+6388-63fe  <- 5088  same, ends in a missing block
+
+6800-6878  <- 54ee  same, begins in a missing block
+
+687a-68d2  <- 557a  same
+
+68d4-697a  <- 55d4  same
+
+697c-6a22  <- 567c  same
+
+6a24-6ac4  <- 5724  DIFFERS
+   > 6a42 sub.b r6l,r6l
+   > 6a44 mov.b r6l,@hf84f
+   < 5764 mov.w #h0084,r6
+   > 6a6a mov.w #h0004,r6
+
+6ac6-6b70  <- 57c0  DIFFERS
+   < 5808 mov.w #h0082,r6
+   > 6b0e mov.w #h0002,r6
+
+6b72-6bfe  <- 586c  DIFFERS, ends in a missing block
+   > 6b90 sub.b r6l,r6l
+   > 6b92 mov.b r6l,@hf84f
+
+7000-7040  <- 5ca8  DIFFERS, begins in a missing block
+   < 5cf2 mov.b r6l,@hf834
+   > 7000 mov.b #h34,r0l
+
+7042-715c  <- 5d36  DIFFERS
+   < 5daa cmp.b #h05,r6l
+   > 70b6 cmp.b #h0a,r6l
+   < 5de6 cmp.b #h05,r6l
+   > 70f2 cmp.b #h0a,r6l
+   < 5e12 cmp.b #h05,r6l
+   > 711e cmp.b #h0a,r6l
+
+715e-7188  <- 5e52  same
+
+718a-71b4  <- 5e7e  same
+
+71b6-71f6  <- 5eaa  same
+
+71f8-725e  <- 5eec  same
+
+7260-7368  <- 5f54  same
+
+736a-73fe  <- 605e  same, ends in a missing block
+
+7800-79c6  <- 6400  DIFFERS, begins in a missing block
+   < 64da mov.b r6l,@hf7c5
+   > 7800 mov.b #hc5,r7h
+
+79c8-7b62  <- 66a4  same
+
+7b64-7bfe  <- 6840  same, ends in a missing block
+
+8000-8338  <- 6c74  DIFFERS, begins in a missing block
+   > 808e mov.w @(h0006,r7),r6
+   > 8092 and #hf0,r6l
+   > 8094 and #hff,r6h
+   > 8096 cmp.b #h20,r6l
+   > 8098 subx #h43,r6h
+   > 809a bne h80ba
+   > 809c mov.b @(h0003,r7),r6l
+   > 80a0 mov.b r6l,@(h000a,r7)
+   > 80a4 jsr @h9058
+   > 80a8 mov.b r6l,r5l
+   > 80aa mov.b r6l,@(h000b,r7)
+   > 80ae sub.b r5h,r5h
+   > 80b0 or #h20,r5l
+   > 80b2 or #h43,r5h
+   > 80b4 mov.w r5,r6
+   > 80b6 jsr @h9312
+   < 6f3c mov.b #h02,r6l
+   > 8298 mov.b #h06,r6l
+   < 6f48 mov.w @(h0006,r7),r6
+   < 6f4c cmp.b #hf2,r6l
+   < 6f4e subx #h77,r6h
+   < 6f50 bne h6f6e
+   < 6f52 mov.b @hf838,r6l
+   < 6f56 btst #3,r6l
+   < 6f58 beq h6f6e
+   < 6f5a mov.b @hf846,r6l
+   < 6f5e cmp.b #h01,r6l
+   < 6f60 bne h6f6e
+   < 6f62 mov.b #h02,r6l
+   < 6f64 mov.b r6l,@hf834
+   < 6f68 mov.b #h21,r6l
+   < 6f6a mov.b r6l,@hf835
+   < 6f74 beq h6f7a
+   < 6f76 jmp @h70ac
+   > 82aa bne h82ca
+   < 6f7e bne h6fac
+   < 6f80 mov.b @hf825,r6l
+   < 6f84 bne h6f9e
+   < 6f86 mov.b @hf840,r6l
+   < 6f8a cmp.b #h01,r6l
+   < 6f8c bne h6f9e
+   < 6f8e sub.b r6l,r6l
+   < 6f90 mov.b r6l,@hf846
+   < 6f94 mov.w #h7880,r6
+   < 6f98 jsr @h7d9c
+   < 6f9c bra h6fac
+   < 6f9e mov.b @hf846,r6l
+   < 6fa2 sub.b r6h,r6h
+   < 6fa4 add.b #h80,r6l
+   < 6fa6 addx #h78,r6h
+   < 6fa8 jsr @h7d9c
+   < 6fac mov.b @(h0003,r7),r6l
+   < 6fb0 cmp.b #h01,r6l
+   < 6fb2 bne h6ff8
+   < 6fb4 mov.b @hf825,r6l
+   < 6fb8 bne h6fea
+   < 6fba mov.b @hf840,r6l
+   < 6fbe cmp.b #h01,r6l
+   < 6fc0 bne h6fea
+   < 6fc2 mov.b @hf838,r6l
+   < 6fc6 btst #3,r6l
+   < 6fc8 beq h6fda
+   < 6fca mov.b #h01,r6l
+   < 6fcc mov.b r6l,@hf846
+   < 6fd0 mov.w #h7881,r6
+   < 6fd4 jsr @h7d9c
+   < 6fd8 bra h6fe8
+   < 6fda mov.b @hf846,r6l
+   < 6fde sub.b r6h,r6h
+   < 6fe0 add.b #h80,r6l
+   < 6fe2 addx #h78,r6h
+   < 6fe4 jsr @h7d9c
+   < 6fe8 bra h6ff8
+   < 6fea mov.b @hf846,r6l
+   < 6fee sub.b r6h,r6h
+   < 6ff0 add.b #h80,r6l
+   < 6ff2 addx #h78,r6h
+   < 6ff4 jsr @h7d9c
+   < 6ff8 mov.b @(h0003,r7),r6l
+   < 6ffc cmp.b #h02,r6l
+   < 6ffe bne h702c
+   < 7000 mov.b @hf825,r6l
+   < 7004 bne h701e
+   < 7006 mov.b @hf840,r6l
+   < 700a cmp.b #h01,r6l
+   < 700c bne h701e
+   < 700e mov.b #h02,r6l
+   < 7010 mov.b r6l,@hf846
+   < 7014 mov.w #h7882,r6
+   < 7018 jsr @h7d9c
+   < 701c bra h702c
+   < 701e mov.b @hf846,r6l
+   < 7022 sub.b r6h,r6h
+   < 7024 add.b #h80,r6l
+   < 7026 addx #h78,r6h
+   < 7028 jsr @h7d9c
+   < 702c mov.b @(h0003,r7),r6l
+   < 7030 cmp.b #h03,r6l
+   < 7032 bne h7078
+   < 7034 mov.b @hf825,r6l
+   < 7038 bne h706a
+   < 703a mov.b @hf840,r6l
+   < 703e cmp.b #h01,r6l
+   < 7040 bne h706a
+   < 7042 mov.b @hf838,r6l
+   < 7046 btst #4,r6l
+   < 7048 beq h705a
+   < 704a mov.b #h03,r6l
+   < 704c mov.b r6l,@hf846
+   < 7050 mov.w #h7883,r6
+   < 7054 jsr @h7d9c
+   < 7058 bra h7068
+   < 705a mov.b @hf846,r6l
+   < 705e sub.b r6h,r6h
+   < 7060 add.b #h80,r6l
+   < 7062 addx #h78,r6h
+   < 7064 jsr @h7d9c
+   < 7068 bra h7078
+   < 706a mov.b @hf846,r6l
+   < 706e sub.b r6h,r6h
+   < 7070 add.b #h80,r6l
+   < 7072 addx #h78,r6h
+   < 7074 jsr @h7d9c
+   < 7078 mov.b @(h0003,r7),r6l
+   < 707c cmp.b #h04,r6l
+   < 707e bne h70ac
+   < 7080 mov.b @hf825,r6l
+   < 7084 bne h709e
+   < 7086 mov.b @hf840,r6l
+   < 708a cmp.b #h01,r6l
+   < 708c bne h709e
+   < 708e mov.b #h04,r6l
+   < 7090 mov.b r6l,@hf846
+   < 7094 mov.w #h7884,r6
+   < 7098 jsr @h7d9c
+   < 709c bra h70ac
+   < 709e mov.b @hf846,r6l
+   < 70a2 sub.b r6h,r6h
+   < 70a4 add.b #h80,r6l
+   < 70a6 addx #h78,r6h
+   > 82b0 mov.b r6l,@(h000a,r7)
+   > 82b4 jsr @h90cc
+   > 82b8 mov.b r6l,r5l
+   > 82ba mov.b r6l,@(h000b,r7)
+   > 82be sub.b r5h,r5h
+   > 82c0 or #h80,r5l
+   > 82c2 or #h78,r5h
+   > 82c4 mov.w r5,r6
+   < 7106 mov.w #h000a,r6
+   > 8324 mov.w #h000c,r6
+
+833a-8362  <- 711c  same
+
+8364-83fc  <- 7146  DIFFERS, ends in a missing block
+   < 71a6 mov.b @hf846,r6l
+   > 83c4 mov.b @hf84d,r6l
+   < 71ae mov.b @hf825,r6l
+   < 71b2 cmp.b #h02,r6l
+   > 83cc mov.b @hf840,r6l
+
+8802-895a  <- 74ea  DIFFERS, begins in a missing block
+   > 881e jsr @h9312
+   > 8822 mov.b @hf832,r6l
+   > 8826 cmp.b #h06,r6l
+   > 8828 bne h8832
+   > 882a mov.w #h6409,r6
+   < 766a jsr @h7d9c
+   < 766e bra h768a
+   < 7670 cmp.b #h40,r6l
+   < 7672 beq h7678
+   < 7674 cmp.b #h41,r6l
+   < 7676 bne h7682
+   < 7678 mov.w #h6409,r6
+   > 8930 cmp.b #h06,r6l
+   > 8932 bne h893c
+   > 8934 mov.w #h6409,r6
+   > 8938 jsr @h9312
+   > 893c mov.b @hf832,r6l
+
+895c-8998  <- 7724  DIFFERS
+   < 7732 mov.w #h0520,r6
+   > 896a mov.w #h0410,r6
+   < 7738 mov.w #h0199,r6
+   > 8970 mov.w #h0701,r6
+
+899a-89c4  <- 7762  same
+
+89c6-89ec  <- 778e  same
+
+89ee-8a1a  <- 77b6  same
+
+8a1c-8a48  <- 77e4  same
+
+8a4a-8a76  <- 7812  same
+
+8a78-8aa6  <- 7840  same
+
+8aa8-8ace  <- 7870  same
+
+8ad0-8afc  <- 77b6  DIFFERS
+   < 77c4 mov.b @hf829,r6l
+   > 8ade mov.b @hf84f,r6l
+   < 77ca mov.b r6l,@hf829
+   > 8ae4 mov.b r6l,@hf84f
+
+8afe-8bfe  <- 7898  same, ends in a missing block
+
+9000-9056  no counterpart in V2.01, 34 instructions, begins in a missing block
+
+9058-90ca  no counterpart in V2.01, 50 instructions
+
+90cc-914a  no counterpart in V2.01, 55 instructions
+
+914c-919a  <- 7bd6  same
+
+919c-91ce  <- 7c26  same
+
+91d0-9310  <- 7c5a  same
+
+9312-9356  <- 7d9c  same
+
+9358-93f4  <- 7de2  same
+
+93f6-93fe  too short to compare, 5 instructions, ends in a missing block
+
+9800-99ee  <- 805c  same, begins in a missing block
+
+99f0-9bfe  <- 847a  DIFFERS, ends in a missing block
+   < 8688 bset #7,@SCR0
+   > 9bfe .word h7fda

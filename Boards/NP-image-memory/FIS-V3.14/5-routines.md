@@ -167,7 +167,7 @@ All 496 routines of the program, by source file. A source file is one code segme
 | F428E | cdb_C4_read_vacuum | C4: one register of the vacuum | scsi_dispatch |
 | F4376 | cdb_C5_read_lv | C5: one register of the low vacuum, or its table | scsi_dispatch |
 | F44F0 | cdb_CA_read_auto | CA: one register of the automatic functions | scsi_dispatch |
-| F46DF | cdb_CB_read_stage | CB: stage registers (5900 family) | scsi_dispatch |
+| F46DF | cdb_CB_read_stage | CB: E5 and E7 = that register, E6 = the event list of D1 (5900 family) | scsi_dispatch |
 | F476B | cdb_CC_read_system | CC: exposure meter, size of the register table, model | scsi_dispatch |
 | F482A | cdb_CE_read_options | CE: options, spot size texts, state of the search curve | scsi_dispatch |
 | F4A2D | cdb_ED_read_auto_data | ED: 82 or 84 read the automatic data, others 0. D4 and D5 do not come here, they do nothing | scsi_dispatch |

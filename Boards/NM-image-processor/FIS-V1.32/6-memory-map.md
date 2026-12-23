@@ -233,7 +233,7 @@ Offsets in segment 0040. Linear address = offset + 400 (hex). The first part is 
 | 1C48 | lv_table_1 |  | msg_6E_lv_tables |  |
 | 1E52 | lv_table_2 |  | msg_6E_lv_tables |  |
 | 205C | lv_table_3 |  | msg_6E_lv_tables |  |
-| 2266 | lv_state | 5 bytes, answer to C5 | set_lv_table_entry | cdb_C5_read_lv |
+| 2266 | lv_table | needle table, 100 bytes for command C5 10 | set_lv_table_entry | cdb_C5_read_lv |
 | 22CA | memory_mode | 0 running, 1 frozen | set_memory_mode | get_memory_mode |
 | 22CC | port218_copy |  | port218_bit0_off, port218_bit0_on, port218_bit1_off and 4 more | port218_bit0_off, port218_bit0_on, port218_bit1_off and 4 more |
 | 22CD | port210_copy |  | out_210_bit7, out_210_low | out_210_bit7, out_210_low |

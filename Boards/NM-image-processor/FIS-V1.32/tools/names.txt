@@ -87,7 +87,7 @@ F000:1720 msg_710A_SearchError # F1720 register 0C
 F000:1736 msg_710B_ValveErr # F1736 register 48
 F000:1755 msg_7142_LvValveAdjMode # F1755 register 49
 F000:178C msg_7143_LvMonMode # F178C register 4A
-F000:17C3 msg_71C1_lv_table # F17C3 LV table state, bytes 2 to 4, kept in one register of 5 bytes
+F000:17C3 msg_71C1_lv_table # F17C3 One entry of the needle table: number, gauge code, needle position
 F000:17F5 msg_71CF_LvTableEnd # F17F5 register 4B
 F000:180B msg_7101_SearchStatus # F180B register 0A
 F000:1840 msg_EF_version # F1840 version of a board into the version table
@@ -1054,7 +1054,7 @@ D:1A48 lv_table_values
 D:1C48 lv_table_1
 D:1E52 lv_table_2
 D:205C lv_table_3
-D:2266 lv_state # 5 bytes, answer to C5
+D:2266 lv_table # needle table, 100 bytes for command C5 10
 D:22CA memory_mode # 0 running, 1 frozen
 D:22CC port218_copy
 D:22CD port210_copy

@@ -18,17 +18,20 @@ The device calls itself `JEOL    PCSEM           0.00`. Commands have 6 bytes, o
 | C2 01, 02 | Memory running (byte 4 = 0) or frozen (1), exposure meter | none |
 | C2 10 | Mains 50 or 60 Hz, JSM-5900 family | none |
 | C3 | Image and photo functions: [scan](7-image-path.md#start-a-scan), [cursor](7-image-path.md#cursor-lines), [text](7-image-path.md#text-and-test-pictures). At most 64 bytes | out |
-| C4, C5, C6, C7, C8, CA, CC, CE | Read one register, number in byte 1. Answer: new mark, number, value **high byte first**, unlike D0. [Which command for which register](#registers) | in |
-| **CB** | Read registers E5, E6, E7 | in |
+| C4, C5, C6, C8, CA, CC, CE | Read one register, number in byte 1. Answer: new mark, number, value **high byte first**, unlike D0. [Which command for which register](#registers) | in |
+| C5 10 | [Needle table of the low vacuum](#needle-table-of-the-low-vacuum) | 100 bytes in |
+| C7 00 | Nine values of a LaB6 gun in one answer: switch S2-3 of EVAC (1 = ON, from register 03), then registers 19, E9, EA, EB, EC, ED, EE, EF. 2 bytes each, high byte first, no marks. Other numbers repeat this answer *[E: `block_reads`]* | 18 bytes in |
+| **CB** | E5, E7: read that register. **E6: the event list of D1,** without clearing it, and not register E6 | in |
 | CC 80 | Size of the register table: 608 bytes, 152 registers | 4 bytes in |
 | **CC 81** | Machine model from S1, for example `15 E0` = 5600, high byte first | 4 bytes in |
 | D0 | **All registers**: new mark, number, value (low byte first). Removes the marks | 608 bytes in |
-| **D1** | Event list of the JSM-5900 family. Empty on a JSM-5600 *[I]* | 30 bytes in |
+| **D1** | Event list of the JSM-5900 family: E0 to E4, 6 bytes each. Clears the five marks. Empty on a JSM-5600 *[E: `block_reads`]* | 30 bytes in |
 | D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide, more = undefined size. Leaves the memory frozen, [some pixels are wrong](7-image-path.md#text-and-test-pictures) | none |
 | D3 | Fill half of a 256 KB block. Byte 1 = block, byte 2 = value. Leaves the memory frozen | none |
 | D4, D5 | **Do nothing in V3.14**, and set no status: the PC gets the status of the command before. V1.32 read tables with them | none |
 | CE 83, CE 85 | [Search curve](#search-curve): complete (1) or not (0), and its size in bytes. High byte first | 4 bytes in |
-| CE 80, CE 81 | Spot size texts, and "low vacuum picture complete". JSM-5900 family only | in |
+| CE 80, CE 81 | Spot size texts, and "low vacuum picture complete". JSM-5900 family only, zero on a JSM-5600 | in |
+| **ED 82** | That low vacuum picture. Length in bytes 7 and 8. Zero on a JSM-5600 | in |
 | DC | Read an I/O port. Bytes 2 and 3 = address, high byte first. Byte 1: 0 = one byte, 1 = a word | in |
 | DD | Write an I/O port | out |
 | DE | Version of a board, number in byte 1 | 24 bytes in |
@@ -40,11 +43,23 @@ The device calls itself `JEOL    PCSEM           0.00`. Commands have 6 bytes, o
 | **FA** | Send a bus message, with or without waiting | out |
 | **anything else** | **Ignored, but answered with "good"** | none |
 
-Bold = new since V1.32. *[Checked by running: all except 00, C7 and the parts for the JSM-5900 family]*
+Bold = new since V1.32. *[Checked by running: all. The parts for the JSM-5900 family only as a JSM-5600, where they are empty]*
 
 **DE numbers:** 0 FIS, 1 AUTO, 2 EOS, 3 PANEL, 4 HT, 5 EVAC, 6 PRD, 7 LV, 8 OPTION, 9 LBG.
 
 > **DD can write any port, including the ones that control the processor.** A wrong value can stop FIS.
+
+### Needle table of the low vacuum
+
+The LV board learns the needle position for each pressure. Your own program can save this table at any time, not only when JEOL's software closes:
+
+1. Send `71 41 FF`. The LV board sends its 50 entries, and drops other messages meanwhile.
+2. Repeat `C5 11 00 00 04 00` until the last byte is 01. It took 3.1 s with Filipe's LV program.
+3. Read `C5 10 00 00 64 00`: 100 bytes, 50 pairs of **gauge code and needle position**. This also sets the byte of step 2 back to 00.
+
+Entries 0 to 24 are 10 to 130 Pa in steps of 5, see the [LV board](../../FP-low-vacuum/LV-V1.07/4-firmware.md). 00 00 = nothing learned. To write one entry back: `71 40 entry gauge needle`. *[E: `block_reads`, and with the real LV V1.07 program in the [simulated microscope](../../../Communication/virtual-microscope/README.md); D: SEM32 10014145, 10014179]*
+
+FIS does not check the entry number of the answer. The LV board never sends more than 49. *[F: F91C3]*
 
 ### FA: send to the boards
 

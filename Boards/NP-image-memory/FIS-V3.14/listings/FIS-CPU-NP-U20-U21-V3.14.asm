@@ -8812,7 +8812,7 @@ loc_F264_206B:
   F264:209E  cb             retf 
 
 ; ---------------- cdb_CB_read_stage   linear F46DF
-; CB: stage registers (5900 family)
+; CB: E5 and E7 = that register, E6 = the event list of D1 (5900 family)
 ; called from F264:0230
 cdb_CB_read_stage:
   F264:209F  55             push bp

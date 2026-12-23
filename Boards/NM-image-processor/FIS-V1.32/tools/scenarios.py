@@ -225,6 +225,17 @@ def single_reads():
             if r is not None and r == ask(op, k, 0x5A): found.setdefault(op, []).append((k, r))
     for op, l in found.items(): P('%02X:' % op, ' '.join('%02X' % k if k == r else '%02X=reg%02X' % (k, r) for k, r in l))
     P('only with D0:', ' '.join('%02X' % r for r in sorted(set(at) - {r for l in found.values() for _, r in l})))
+def block_reads():
+    """Commands that read more than one register: C5 10 (needle table of the low vacuum), C7 00, and in V3.14 also CB, D1, CE 80, ED 82."""
+    m = up(); n = node(m, 0x25); g = lambda *c: m.scsi(list(c))[1].hex(' ')
+    P('C5 11 before:', g(0xC5, 0x11, 0, 0, 4, 0))
+    for i in range(50): n.send([0x71, 0xC1, i, 0x40 + i, 0x80 + i]); m.run(60_000)
+    n.send([0x71, 0xCF]); m.run(200_000); P('C5 11 after 50 entries and 71 CF:', g(0xC5, 0x11, 0, 0, 4, 0))
+    P('C5 10:', g(0xC5, 0x10, 0, 0, 100, 0)); P('C5 11 after reading:', g(0xC5, 0x11, 0, 0, 4, 0))
+    for b in (0x04, 0x11, 0x22, 0x31, 0x41, 0x51, 0x61, 0x71): n.send([0x77, b]); m.run(120_000)
+    P('C7 00 after 7704, 7711, 7722, 7731, 7741, 7751, 7761, 7771:', g(0xC7, 0, 0, 0, 18, 0)); P('C7 01:', g(0xC7, 1, 0, 0, 18, 0))
+    for c in ((0xCB, 0xE5, 0, 0, 4, 0), (0xCB, 0xE6, 0, 0, 30, 0), (0xCB, 0xE7, 0, 0, 4, 0), (0xD1, 0, 0, 0, 30, 0), (0xCE, 0x80, 0, 0, 80, 0), (0xCE, 0x81, 0, 0, 4, 0), (0xED, 0x82, 0, 0, 0, 0, 0, 0, 16, 0)):
+        P(' '.join('%02X' % x for x in c) + ':', g(*c) or 'no data')
 def lv_tables():
     """The tables of messages 6E 08 to 6E 0C, and the line profile."""
     m = up(); n = node(m, 0x21)

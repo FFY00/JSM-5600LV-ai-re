@@ -95,7 +95,7 @@ All 502 routines of the program, by source file. A source file is one code segme
 | F1736 | msg_710B_ValveErr | Register 48 | bus_message |
 | F1755 | msg_7142_LvValveAdjMode | Register 49 | bus_message |
 | F178C | msg_7143_LvMonMode | Register 4A | bus_message |
-| F17C3 | msg_71C1_lv_table | LV table state, bytes 2 to 4, kept in one register of 5 bytes | bus_message |
+| F17C3 | msg_71C1_lv_table | One entry of the needle table: number, gauge code, needle position | bus_message |
 | F17F5 | msg_71CF_LvTableEnd | Register 4B | bus_message |
 | F180B | msg_7101_SearchStatus | Register 0A | bus_message |
 | F1840 | msg_EF_version | Version of a board into the version table | bus_message |

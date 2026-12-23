@@ -3331,7 +3331,7 @@ loc_F000_17C0:
   F000:17C2  cb             retf 
 
 ; ---------------- msg_71C1_lv_table   linear F17C3
-; LV table state, bytes 2 to 4, kept in one register of 5 bytes
+; One entry of the needle table: number, gauge code, needle position
 ; called from F000:0549
 msg_71C1_lv_table:
   F000:17C3  55             push bp
@@ -9229,7 +9229,7 @@ loc_F2B8_1A13:
 loc_F2B8_1A2A:
   F2B8:1A2A  b86400         mov ax, 0x64
   F2B8:1A2D  50             push ax
-  F2B8:1A2E  b86622         mov ax, 0x2266                         ; lv_state
+  F2B8:1A2E  b86622         mov ax, 0x2266                         ; lv_table
   F2B8:1A31  1e             push ds
   F2B8:1A32  50             push ax
   F2B8:1A33  2bc0           sub ax, ax
@@ -12513,7 +12513,7 @@ set_lv_table_entry:
   F2B8:319A  2aff           sub bh, bh
   F2B8:319C  d1e3           shl bx, 1
   F2B8:319E  8a4608         mov al, byte ptr [bp + 8]
-  F2B8:31A1  88876622       mov byte ptr [bx + 0x2266], al         ; lv_state
+  F2B8:31A1  88876622       mov byte ptr [bx + 0x2266], al         ; lv_table
   F2B8:31A5  8a5e06         mov bl, byte ptr [bp + 6]
   F2B8:31A8  2aff           sub bh, bh
   F2B8:31AA  d1e3           shl bx, 1

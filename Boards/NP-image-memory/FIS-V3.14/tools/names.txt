@@ -167,7 +167,7 @@ F264:1B90 cdb_C7_read_lab6 # F41D0 C7: gun values of the LaB6 machines, 18 bytes
 F264:1C4E cdb_C4_read_vacuum # F428E C4: one register of the vacuum
 F264:1D36 cdb_C5_read_lv # F4376 C5: one register of the low vacuum, or its table
 F264:1EB0 cdb_CA_read_auto # F44F0 CA: one register of the automatic functions
-F264:209F cdb_CB_read_stage # F46DF CB: stage registers (5900 family)
+F264:209F cdb_CB_read_stage # F46DF CB: E5 and E7 = that register, E6 = the event list of D1 (5900 family)
 F264:212B cdb_CC_read_system # F476B CC: exposure meter, size of the register table, model
 F264:21EA cdb_CE_read_options # F482A CE: options, spot size texts, state of the search curve
 F264:23ED cdb_ED_read_auto_data # F4A2D ED: 82 or 84 read the automatic data, others 0. D4 and D5 do not come here, they do nothing

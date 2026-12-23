@@ -18,7 +18,9 @@ The device calls itself `JEOL    PCSEM           0.00`, type 3 (processor). Comm
 | C2 00 | Scan mode, in byte 4 | none |
 | C2 01, 02 | Memory running (byte 4 = 0) or frozen (1), exposure meter | none |
 | C3 | Image and photo functions, see below | out |
-| C4, C5, C6, C7, C8, CA, CC, CE | Read one register, number in byte 1. Answer: new mark, number, value **high byte first**, unlike D0. [Which command for which register](#registers) | in |
+| C4, C5, C6, C8, CA, CC, CE | Read one register, number in byte 1. Answer: new mark, number, value **high byte first**, unlike D0. [Which command for which register](#registers) | in |
+| C5 10 | [Needle table of the low vacuum](../../NP-image-memory/FIS-V3.14/4-firmware.md#needle-table-of-the-low-vacuum) | 100 bytes in |
+| C7 00 | Nine values of a LaB6 gun in one answer: switch S2-3 of EVAC (1 = ON, from register 03), then registers 19, E9, EA, EB, EC, ED, EE, EF. 2 bytes each, high byte first, no marks. Other numbers repeat this answer *[E: `block_reads`]* | 18 bytes in |
 | CC 80 | Size of the register table: 568 bytes, 142 registers | 4 bytes in |
 | D0 | **All registers**: changed flag, number, value (low byte first). Removes the flags | 568 bytes in |
 | D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide. Leaves the memory frozen, some pixels are wrong | none |

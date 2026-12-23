@@ -4,10 +4,22 @@ All bytes are hexadecimal. Marks are explained in the [README](README.md#how-far
 
 ## SCSI
 
+**On the microscope:**
+
+| Item | Filipe, NP board, FIS V3.14 | terminus, NM board, FIS V1.32 |
+|---|---|---|
+| Connector on the board | NM1. The name stays although the board is NP *[S: 48, 52]* | NM1 *[P]* |
+| Socket on the rear | SCSI, 50 pins *[S: 48]* | Not known, no drawing of this machine |
+| SCSI chip | U8, uPD72611 *[S: 52; P]* | U2, MB89352A *[P, F]* |
+| Address switch | Probably **STATUS** on the rear, connected to NM3, values 1, 2, 4, 8 *[S: 48; its use is I]* | Rear switch on NM3, read only when FIS is reset *[F: F26E9]* |
+| Terminator | Fixed on the board, RB13 to RB18 *[S: 52]* | Not drawn |
+| Fuse F1, 1 A | Feeds **only** the TERMPWR pin of the cable. The terminator on the board works without it *[S: 52]* | Terminator power *[P, I]* |
+| Identity | Starts with `JEOL`, or 5.26 would not find it. The rest is not known *[D]* | `JEOL    PCSEM`, type 3 (processor), LUN 0 *[F: F284D]* |
+
+**On the PC, software 5.26:**
+
 | Item | Value | Source |
 |---|---|---|
-| Identity | `JEOL    PCSEM`, type 3 (processor), LUN 0 | F: F284D |
-| Address of the microscope | Switch on the rear panel, read only when FIS is reset | F: F26E9 |
 | What the PC looks for | Every adapter, address 0 to 7. Takes the first device whose maker name starts with `JEOL` | D: 10022BB9 |
 | Search passes | Up to 10, then "Not found SEM" | D: 10022BB9 |
 | Driver | `WNASPI32.DLL` (ASPI) | D: 10022B51 |
@@ -22,6 +34,8 @@ Commands have 6 bytes, or 10 if the first byte is E0 or higher. Two programs sen
 The boards talk in short messages on the RS485 bus, for example `40 01` for HT on. The PC puts such a message into a SCSI command. **There are two ways, and they do not mix.**
 
 ### New way, `FA`: PC software 5.26
+
+Filipe's microscope runs with 5.26, so its FIS V3.14 should take this form. *[I]*
 
 ```
 FA 00 00 00 00 00 00 LH LL 00      LH LL = length of the data, header included
@@ -52,7 +66,9 @@ FA 00 00 00 00 00 00 00 06 00      data: 02 01 00 02 40 01
 
 The flag is 0 or 1. It is 1 mostly for commands that a board confirms. It could mean "wait for an answer". *[I]* **To be safe, use the same flag as JEOL**, see the number in brackets in the [function list](listings/all-functions-5.26.txt).
 
-### Old way, `C0`: FIS V1.32
+### Old way, `C0`: FIS V1.32 (terminus)
+
+Whether V3.14 still takes `C0` is not known. 5.26 never sends it.
 
 ```
 C0 00 00 00 N 00                   N = length of the message + 1
@@ -65,6 +81,10 @@ On the bus itself every board hears every message in both cases, and picks what 
 
 `SEMMGR32.EXE` 5.26 still contains a routine that sends `C0`, but nothing uses it. *[D: SEMMGR32 405BC4]*
 
+## Live picture
+
+NP3 on the NP board goes to the round socket VIDEO 1 on the rear, and from there a cable goes to the video card in the PC. VIDEO 2 is a BNC socket. *[S: 48]* This is the drawing for Filipe's kind of board. There is none for terminus'.
+
 ## Operation panel
 
 RS-232, 9600 baud, 8N1, one byte for each event. The port is `[OKB] PORT` in `semmgr.ini`, supplied value COM1. All bytes are in the [OKB pages](../../Boards/HJ-operation-panel/OKB-V1.02/4-firmware.md#rs-232-protocol).
@@ -73,7 +93,7 @@ The panel never talks to the microscope directly. The PC receives a key and send
 
 ## Motor stage
 
-**Only on a microscope with a motor stage.** The supplied `semmgr.ini` has `[STAGE] STAGE=OFF`. Then `MS.EXE` is not started and the port stays unused. *[D: SEMMGR32 408122]*
+**Only on a microscope with a motor stage.** Filipe's has Deben driver boards for one (EF, EH). *[P: [photos](../../sem-ffy00-photos.md)]* The supplied `semmgr.ini` has `[STAGE] STAGE=OFF`. Then `MS.EXE` is not started and the port stays unused. *[D: SEMMGR32 408122]*
 
 | Item | Value |
 |---|---|

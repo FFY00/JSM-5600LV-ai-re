@@ -8,6 +8,19 @@ How the JEOL PC software talks to the microscope: the cables, the bytes, every c
 >
 > The PC can switch on up to 30 kV, set the filament, open the vacuum system and drive the stage. **Most checks for these are in the PC program, not in the link.** A command that you send yourself skips them. Read [the dangerous commands](2-commands.md#dangerous-commands) first. The [safe set](3-running.md#a-safe-first-test) only reads.
 
+## Which microscope
+
+The PC talks to the FIS processor. It is on a different board in each of the two microscopes:
+
+| | Filipe (FFY00) | terminus |
+|---|---|---|
+| FIS board | **NP PP02183-1. There is no NM board** | NM PP02181-4 |
+| FIS version | **V3.14, not dumped** | V1.32 |
+| PC software | 5.26 | unknown |
+| What these pages can say | PC side: proven. Cables and parts: from the drawings. **How FIS reacts: not known** | FIS side: proven. PC side: unknown |
+
+**Everything marked V1.32 or F: F... is about terminus' FIS.** It may be different on Filipe's. More: [FIS V3.14](../../Boards/NP-image-memory/FIS-V3.14/README.md).
+
 | File | Contents |
 |---|---|
 | [1-links.md](1-links.md) | The cables and ports, settings, how a command is packed |
@@ -21,24 +34,24 @@ How the JEOL PC software talks to the microscope: the cables, the bytes, every c
 
 | Link | Carries | Needed? |
 |---|---|---|
-| **SCSI** to the FIS processor (NM board) | All commands and values, stored pictures | Yes |
+| **SCSI** to the FIS processor (NP board in Filipe's microscope, NM in terminus') | All commands and values, stored pictures | Yes |
 | **RS-232, 9600 baud** to the [operation panel](../../Boards/HJ-operation-panel/OKB-V1.02/4-firmware.md#rs-232-protocol) | Keys, knobs, joystick, LEDs | Only for the panel |
 | **RS-232, 19200 baud** to the [motor stage](1-links.md#motor-stage) controller | Stage moves and position | Only with a motor stage |
-| Video signal to a capture card | Live picture *[I]* | For the live picture |
+| Video cable from VIDEO 1 on the rear to the video card of the PC | Live picture *[S: 48]* | For the live picture |
 | Network port 22301 | The PC sends out status values. Not a link to the microscope | No |
 
 ```
-PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS (NM) ──> RS485 bus ──> EVAC, HT, EOS, AUTO, LV ...
+PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485 bus ──> EVAC, HT, EOS, AUTO, LV ...
            ──> OKB.EXE ────> RS-232 ─────────> operation panel
            ──> MS.EXE ─────> RS-232 ─────────> motor stage
 ```
 
 ## Key findings
 
-1. **A "good" answer proves nothing.** It means FIS took the command, not that a board did it. The only proof is a changed value in the [value table](3-running.md#reading-values). *[F: F3723; E: `replay.py`]*
-2. **PC software 5.26 starts without any error on FIS V1.32, but controls nothing.** All 413 of its board commands were answered with "good", and none reached the boards. It sends them with SCSI command `FA`, V1.32 knows only `C0`. *[E: `replay.py`]*
+1. **A "good" answer proves nothing.** On V1.32 it means FIS took the command, not that a board did it. *[F: F3723; E: `replay.py`]* Assume the same for V3.14. *[I]* The only proof is a changed value in the [value table](3-running.md#reading-values).
+2. **PC software 5.26 starts without any error on FIS V1.32, but controls nothing.** All 413 of its board commands were answered with "good", and none reached the boards. It sends them with SCSI command `FA`, V1.32 knows only `C0`. *[E: `replay.py`]* **This is not Filipe's combination.** That has V3.14, which should know `FA`, because it is used with 5.26. *[I]*
 3. **The PC software does not check the firmware versions.** It reads them, but starts with any answer. *[D: 10029990; E: `replay.py`]*
-4. **A command can get lost without a message.** If FIS answers "busy" (status 8), the library gives up at once. It repeats only after a "check condition" (status 2). *[D: 10021AEE; E: `replay.py --old`]*
+4. **A command can get lost without a message.** If FIS answers "busy" (status 8), the library gives up at once. V1.32 does answer this way, V3.14 is not known. It repeats only after a "check condition" (status 2). *[D: 10021AEE; E: `replay.py --old`]*
 5. **A damaged picture transfer is not noticed.** The program does not check the result of the single blocks. *[D: 1000F432]*
 6. **Every start sends commands to the column.** Among them filament 0, unblank the beam, kV and lens values. It sends neither HT ON nor a pump or vent command. *[E: [start-up list](listings/start-up-5.26.txt)]*
 7. **The limits that keep the motor stage from hitting something are only in `MS.EXE`.** Bytes sent straight to the stage controller bypass them. *[D: MS 40CB90, 40C5F0; that the controller has no limits of its own is not known]*
@@ -48,13 +61,16 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS (NM) ──> 
 | Mark | Meaning |
 |---|---|
 | **D: address** | Proven. Read in the PC program at that address. `SEM32.DLL` unless another program is named. All version 5.26 |
-| **F: address** | Proven. Read in the firmware of FIS V1.32, or of the board that is named |
+| **F: address** | Proven for that version only. Read in the firmware of FIS V1.32 (terminus), or of the board that is named |
+| **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3). Sheets 48 to 56 show the kind of NP board that Filipe has |
 | **E: tool** | Tested. The real program code did this in an emulator, see [tools](#tools) |
+| **P** | Seen in a board photo |
+| **C** | Calculated |
 | **I** | Inferred. Likely, but not proven |
 
 **Nothing here has been measured or sent to a microscope.**
 
-**The gap in this work:** no firmware that understands `FA` has been dumped. The PC side of `FA` is proven. What a newer FIS does with it is inferred from the PC side and from V1.32.
+**The gap in this work:** no firmware that understands `FA` has been dumped. The PC side of `FA` is proven. What V3.14 does with it is inferred from the PC side.
 
 ## Open questions
 
@@ -88,6 +104,6 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetHT 1
 |---|---|---|
 | `pc_commands.py ... start` | Lists the start-up commands | 2 s |
 | `pc_commands.py ... all` | Calls all 694 functions with several values | 30 s |
-| `replay.py` | Connects `SEM32.DLL` to the real FIS V1.32 firmware. `--old` rewrites `FA` as `C0` | 10 to 20 s |
+| `replay.py` | Connects `SEM32.DLL` to the real FIS V1.32 firmware (terminus). There is no dump of Filipe's V3.14 to do the same. `--old` rewrites `FA` as `C0` | 10 to 20 s |
 | `images.py` | Transfers three test pictures and compares every pixel | 16 s |
 | `stage.py /tmp/sem/_MS.EXE /tmp/windows` | Shows the exact bytes to the motor stage | 2 s |

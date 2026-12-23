@@ -1,6 +1,8 @@
 # Troubleshooting the PC link
 
-> Everything here is on the PC, the NM board and the low-voltage cables. **Do not open the HT boards or the gun for a link problem.** Switch the microscope off before you unplug a SCSI cable or a board.
+> Everything here is on the PC, the FIS board (NP or NM) and the low-voltage cables. **Do not open the HT boards or the gun for a link problem.** Switch the microscope off before you unplug a SCSI cable or a board.
+
+**Filipe's microscope has no NM board.** The FIS processor is on the NP board and runs V3.14. Terminus' has it on the NM board with V1.32. Where the two differ, both are given. See [which microscope](README.md#which-microscope).
 
 Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
@@ -15,11 +17,12 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 | Program opens, **values are empty or never change** | The board bus stands still | [No values](#no-values) |
 | Some commands work, some do not | One board, or lost commands | [Some commands](#only-some-commands-work) |
 | "Disconnected !!" | One read of the values failed or took over 5 s | [Disconnected](#disconnected) |
+| Stored picture is fine, live picture is missing | A different cable | VIDEO 1 on the rear, and the video card. [Live picture](1-links.md#live-picture) |
 | Live picture is fine, stored picture has a wrong stripe or block | A 64 KB block was lost in the transfer. The program does not notice | SCSI cable, terminator |
 | Panel dead, PC works | A different cable | [OKB](../../Boards/HJ-operation-panel/OKB-V1.02/3-troubleshooting.md) |
 | Motor stage dead, the rest works | A different cable | [Stage](#motor-stage) |
 
-**The start list of the SCSI card is the best first check.** It appears when the PC is switched on, before Windows. `JEOL PCSEM` must be in it. If it is, the cable, address and FIS processor are fine and the problem is in Windows.
+**The start list of the SCSI card is the best first check.** It appears when the PC is switched on, before Windows. A device that starts with `JEOL` must be in it. If it is, the cable, address and FIS processor are fine and the problem is in Windows.
 
 ## ASPI
 
@@ -32,41 +35,58 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 In this order:
 
 1. **Is the microscope on, and was it on before the PC?**
-2. **Look at LD1 and LD2 on the NM board,** or on the NP board if there is no NM. Dark: FIS does not run, see [FIS does not start](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#fis-does-not-start). Blinking: go on.
-3. **Address:** the switch on the rear panel must not be the number of the SCSI card (usually 7) or of another device. FIS reads it only at reset, so switch the microscope off and on after a change. *[F: F26E9]*
-4. **Cable and terminator:** both ends of the SCSI chain need one. Fuse F1 (1 A) on the NM board, or on NP if there is no NM, feeds the terminator.
-5. **FIS hangs:** if the PC crashed during a transfer, FIS V1.32 can wait forever while its LEDs still blink. Switch the microscope off and on. *[E: `abort`, [FIS](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#scsi)]*
+2. **Look at the two bus LEDs,** LD1 and LD2, on the FIS board:
+
+   | | Filipe: NP board | terminus: NM board |
+   |---|---|---|
+   | Normal | Blink **slowly**, one blink can take 4 s or longer. Watch for a full minute *[C from S: 49]* | Blink |
+   | Never change, lit or dark | No bus traffic. See the [checks for this board](../../Boards/NP-image-memory/FIS-V3.14/1-hardware.md#checks-without-a-dump) | See [FIS does not start](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#fis-does-not-start) |
+
+3. **Address:** it must not be the number of the SCSI card (usually 7) or of another device.
+   - Filipe: probably the STATUS switch on the rear *[S: 48; I]*. **Note its position before you turn it.**
+   - terminus: the switch on the rear. *[F: F26E9]*
+   - Switch the microscope off and on after a change. V1.32 reads the switch only at a reset, and V3.14 may do the same.
+4. **Cable and terminator:** both ends of the SCSI chain need a terminator, and the microscope should be at one end.
+   - Filipe: the terminator is fixed on the NP board and works without fuse F1. F1 (1 A) only feeds the pin that supplies a terminator at the other end. So a blown F1 matters only if that one has no supply of its own. *[S: 52; the effect is I]*
+   - terminus: F1 (1 A) on the NM board supplies the terminator. *[P, I]*
+5. **FIS hangs:** if the PC crashed during a transfer, switch the microscope off and on.
+   - terminus: V1.32 can wait forever while its LEDs still blink. *[E: `abort`, [FIS V1.32](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#scsi)]*
+   - Filipe: not known, other SCSI chip and other program. Switching off and on is still worth trying.
 
 ## Values show, but nothing reacts
 
 | Check | Result | Cause |
 |---|---|---|
-| FIS version, on the version page of the software or the labels on NM U28 and U31. **On a machine without an NM board, such as Filipe's, NP U20 and U21** | V1.32 or older with software 5.26 | **They do not fit.** The program starts without an error and every command is lost. *[E: `replay.py`]* |
-| | Newer | Go on |
+| FIS version, on the version page of the software or the chip labels. Filipe: NP U20 and U21, **V3.14, which should fit 5.26** *[I]*. terminus: NM U28 and U31, V1.32 | V1.32 or older with software 5.26 | **They do not fit.** The program starts without an error and every command is lost. *[E: `replay.py`]* |
+| | V3.14 with 5.26 | Go on |
 | Do values change when you use the front panel of the microscope? | No | The bus stands still, see [No values](#no-values) |
 | Is the beam blanked, or external scan, photo or an automatic function on? | Yes | Many functions are blocked then |
 
-**This can happen after replacing the NM board or the PC software.** Compare with [compatibility.md](../../compatibility.md).
+**This can happen after replacing the FIS board or the PC software.** Compare with [compatibility.md](../../compatibility.md).
 
 ## No values
 
-The bus starts only if EOS, HT, AUTO and EVAC all answer. One dead or unplugged board stops everything, and the PC still sees a healthy SCSI device. How to find it: [find the board that stops the bus](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#find-the-board-that-stops-the-bus).
+On terminus' V1.32 the bus starts only if EOS, HT, AUTO and EVAC all answer. One dead or unplugged board stops everything, and the PC still sees a healthy SCSI device.
+
+**Whether Filipe's V3.14 needs the same boards is not known.** It is worth checking them all the same, and a recording of the bus would answer it.
+
+Both microscopes: [listen to the bus](../inter-board-bus/5-troubleshooting.md#listen-to-the-bus). The connectors NM6 and NM7 have the same names on both boards. *[S: 48, 49]* The patterns in [find the missing board](../inter-board-bus/5-troubleshooting.md#find-the-missing-board) come from V1.32.
 
 ## Only some commands work
 
 1. **All commands of one board fail:** look at that board. Its version is missing too. Which command belongs to which board is in the [command tables](2-commands.md#board-messages).
-2. **It changes from start to start:** commands may get lost because the queue in FIS is full. After a start with wrong magnification, focus or bias, close the program and start it again. *[I]*
+2. **It changes from start to start:** commands may get lost because the queue in FIS is full. This was seen with V1.32 in the emulator. After a start with wrong magnification, focus or bias, close the program and start it again. *[I]*
 3. **An automatic function ends without effect:** AUTO does not report failure. See [V50-AUTO](../../Boards/CD-electron-optics/V50-AUTO-V1.24/README.md).
 
 ## Disconnected
 
 **HT is not switched off by this message.** Look at the HT lamp on the microscope. If HT is on and the software cannot be started again, use the controls on the microscope or switch it off by its normal procedure.
 
-Then: SCSI cable and plugs, terminator, supply of the NM board. If it happens when a pump or valve switches, suspect supply or grounding. *[I]*
+Then: SCSI cable and plugs, terminator, supply of the FIS board (Filipe: +5 V at TM1 on NP *[S: 48]*). If it happens when a pump or valve switches, suspect supply or grounding. *[I]*
 
 ## Check the versions
 
-The version page of the software shows what each board answered. An empty line means that the board did not answer at the start. PRD, LBG and OPTION are optional, and LV is missing on a microscope without low vacuum. EOS, HT, AUTO and EVAC must be there.
+The version page of the software shows what each board answered. An empty line means that the board did not answer at the start. PRD, LBG and OPTION are optional, and LV is missing on a microscope without low vacuum. EOS, HT, AUTO and EVAC must be there. Filipe's microscope has no OPTION (AT) board, so that line should be empty.
 
 ## See what the PC software does
 

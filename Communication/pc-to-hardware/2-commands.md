@@ -25,16 +25,18 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | **F0 `63 80 ...`** | Valve picture of the service tool: opens and closes single valves | **Air into a hot diffusion pump, oil into the column** | Not known. V2.01 does not list it |
 | F0 `65 nn` | Changes the vacuum system type | Wrong pump sequence. Whether EVAC accepts it is not known | Not known |
 | EVAC `77 F1`, `77 F2` | Force a fault, move the airlock step. No JEOL function sends them | Stops the pump-down | |
-| EVAC `77 E0` | Front panel off | EVAC and VENT buttons do nothing | FIS V1.32 switches it on again after 2.5 s without command 02 |
+| EVAC `77 E0` | Front panel off | EVAC and VENT buttons do nothing | V1.32 switches it on again after 2.5 s without command 02. **V3.14: not known, so do not count on it** |
 | LV `71 01`, `71 06`, `71 16`, `71 42` | Moves the needle valve | Gas into the chamber. `71 01` can move it even in high vacuum | Partly none, see [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#received) |
 | OPTION `73 01` | Moves the probe current detector in | Can hit something under the lens *[I]* | |
 | Stage moves | Drives the stage | **Hits the lens or a detector** | Only `MS.EXE`. See [motor stage](1-links.md#motor-stage) |
-| SCSI `DD` | Writes any port of FIS | Can stop FIS, needs a reset | None |
+| SCSI `DD` | Writes any port of FIS | Can stop FIS, needs a reset. The port addresses of the [V1.32 pages](../../Boards/NM-image-processor/FIS-V1.32/1-hardware.md) do not apply to Filipe's NP board | None |
 | EOS `1C`, `1E`, `1F`, `57`, HT `1F` | Alignment tables and mains frequency | Wrong magnification, position, bias or focus until the next start | The PC sends its own tables at every start |
 
 ## SCSI commands
 
-"New" means that 5.26 uses it and FIS V1.32 does not know it.
+**What 5.26 sends is proven, and that is what Filipe's FIS V3.14 has to handle.** The answers were checked with terminus' V1.32 only. The linked register and scan mode tables are also from V1.32. For V3.14 they are a good guide, because 5.26 uses the same numbers, but not proven. *[I]*
+
+"New" means that 5.26 uses it and FIS V1.32 does not know it. `02`, `03` and `C0` come from V1.32. 5.26 sends `02` only at its start and `03` and `C0` never.
 
 | Command | Meaning | Data |
 |---|---|---|
@@ -68,7 +70,7 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | 02 `00 00 01` | Start the print |
 | 03, 04 | Draw one character, clear the text |
 | 05 | Lines on the picture |
-| 06, 07 | Picture switches in port 218 |
+| 06, 07 | Two picture switches. In V1.32 they are bits of port 218 |
 | 08 | Freeze: 01 = wait for the end of the picture, then freeze *[I]*, 00 = off |
 
 ## Board messages
@@ -88,7 +90,7 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | `77 E1`, `77 E0` | sem_SetEvacOperationMode 0, 1 | Front panel on, off | |
 | `78 nn` | sem_SetStageType | Stage type | |
 
-Vacuum state in register 01: 0 starting or locked, 1 DP BACK, 2 PRE EVAC, 3 EVAC, 4 HT READY, 5 VENT. A refused vent gives fault 6. *[F: [EVAC](../../Boards/FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus)]*
+Vacuum state in register 01: 0 starting or locked, 1 DP BACK, 2 PRE EVAC, 3 EVAC, 4 HT READY, 5 VENT. A refused vent gives fault 6. *[F: [EVAC V2.01](../../Boards/FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus), terminus. For Filipe's V2.07 see [what is known](../../Boards/FH-vacuum/EVAC-V2.07/README.md)]*
 
 If `44` is repeated or blocked, register 00 can show the wrong mode. [Details](../../Boards/FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus)
 
@@ -159,7 +161,7 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetScanSpeed 1
 | `5B 01` | Stop | |
 | `1B nn`, `55 nn` | Target values, options | |
 
-*[F: [V50-AUTO](../../Boards/CD-electron-optics/V50-AUTO-V1.24/4-firmware.md)]* **"Finished" does not mean that it worked.** AUTO does not report failure. The library starts them only with HT on, beam not blanked, and no external scan. *[D: 10002BC2]*
+*[F: [V50-AUTO V1.24](../../Boards/CD-electron-optics/V50-AUTO-V1.24/4-firmware.md), terminus. Filipe's V2.05 is not dumped]* **"Finished" does not mean that it worked.** AUTO does not report failure. The library starts them only with HT on, beam not blanked, and no external scan. *[D: 10002BC2]*
 
 ### Low vacuum (LV)
 
@@ -176,6 +178,8 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetScanSpeed 1
 *[F: [LV V1.07](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#received)]* If EVAC reports a low vacuum machine, the PC sends the `71 40` table entries at every start. They replace the needle table in the board. *[D: 10013A50]* They are not in the start-up list here, because the emulated microscope has no low vacuum.
 
 ### Accessories (OPTION) and photo (PRD)
+
+OPTION is the ACU on the AT board. Filipe's microscope has none, so these commands should do nothing there. *[I]*
 
 | Message | Effect | Proof |
 |---|---|---|

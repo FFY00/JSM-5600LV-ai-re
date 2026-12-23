@@ -114,6 +114,8 @@ Points that matter with C1, all *[E: `capture_frames`, `capture_interrupted`]*:
 - n = 0 means **256** pictures.
 - **Fast scans (modes 0, 1) count from the next frame.** For all others FIS begins to count at its next 250 ms check. In a test it was 207 ms after the command.
 - **Always send `C3 08 00` before a new C1 or a new scan if a capture was not finished.** FIS does not set its counter back. Without this, a capture for 10 pictures that was broken off after 6 froze the next one after 4, and a capture for 3 took 253. JEOL's software sends it at every scan start.
+- **Do not write to the picture memory while a capture runs.** EA, D2 and D3 freeze the memory at once. FIS still counts on and **reports the picture as finished in D0, although it is not whole**. *[E: `capture_disturbed`]*
+- **E8 during a capture also costs lines.** It holds the memory while it sends, so the lines scanned in that time are not stored and show the picture before. Take D0 to wait for the end, and read afterwards. D0, E0 and the cursor do not touch the memory. *[E: `capture_disturbed`; the lost lines are I]*
 - C1 leaves the memory frozen. `C2 01 00 00 00 00` lets it run again.
 - V1.32 does not know C1. It ignores it and answers "good".
 

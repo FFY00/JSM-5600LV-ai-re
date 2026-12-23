@@ -477,3 +477,14 @@ clean line:            bytes hit    0 | from FIS: arrived 60 of 60, twice 0, wro
 1 of 200 bytes bad:    bytes hit   61 | from FIS: arrived 60 of 60, twice 0, wrong 0 | to FIS: in time 55 of 60, wrong value 0 | bus silent 0.6 of 60 s
 1 of 50 bytes bad:     bytes hit  234 | from FIS: arrived 57 of 60, twice 0, wrong 0 | to FIS: in time 55 of 60, wrong value 0 | bus silent 1.4 of 60 s
 1 of 20 bytes bad:     bytes hit  574 | from FIS: arrived 53 of 60, twice 0, wrong 0 | to FIS: in time 54 of 60, wrong value 0 | bus silent 2.7 of 60 s
+
+## capture_disturbed
+no command                     not disturbed, register D0 new
+D0                             not disturbed, register D0 new
+E8, 64 KB                      memory held during the command, register D0 new
+E0, new table                  not disturbed, register D0 new
+C3 06 00, hold live picture    not disturbed, register D0 new
+C3 05, cursor                  not disturbed, register D0 new
+EA, 4 bytes                    memory frozen by the command, register D0 new
+D2 00                          memory frozen by the command, register D0 new
+D3 00                          memory frozen by the command, register D0 new

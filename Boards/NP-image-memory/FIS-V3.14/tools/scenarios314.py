@@ -257,6 +257,19 @@ def capture_interrupted():
     """A capture for 10 frames is given up after 6. What happens to the next one?"""
     for name, c, d, n in (('new capture for 10', None, None, 10), ('new capture for 3', None, None, 3), ('run, C2 01 00', [0xC2, 1, 0, 0, 0, 0], b'', 0), ('new scan mode, C2 00', [0xC2, 0, 0, 0, 1, 0], b'', 0), ('interrupt off first, C3 08 00', [0xC3, 0, 0, 0, 2, 0], b'\x08\0', 0)):
         m = up(); m.scsi([0xC2, 0, 0, 0, 1, 0]); ONE(m, 10); frame(m, 6); m.scsi(c, d) if c else ONE(m, n); P('%-30s frozen at frame %s after it' % (name, frames_to_freeze(m)))
+def capture_disturbed():
+    """A capture for 5 frames is running. After 2 frames the PC sends another command. Is the picture still whole?"""
+    c3 = lambda *b: ([0xC3, 0, 0, 0, len(b), 0], bytes(b))
+    for name, c in (('no command', None), ('D0', ([0xD0, 0, 0, 0, 152, 0], b'')), ('E8, 64 KB', ([0xE8] + [0] * 9, b'')), ('E0, new table', ([0xE0] + [0] * 9, bytes(65536))), ('C3 06 00, hold live picture', c3(6, 0)), ('C3 05, cursor', c3(5, 1, 0, 10, 0)),
+                    ('EA, 4 bytes', ([0xEA, 0, 0, 0, 0, 0, 0, 0, 4, 0], bytes(4))), ('D2 00', ([0xD2, 0, 0, 0, 0, 0], b'')), ('D3 00', ([0xD3, 0, 0, 0, 0, 0], b''))):
+        m = up(); m.scsi([0xC2, 0, 0, 0, 1, 0]); m.scsi([0xD0, 0, 0, 0, 152, 0]); ONE(m, 5); frame(m, 2); n, held = 2, False
+        if c:
+            m.io, m.trace = [], True; b = m.begin(*c)
+            while 'done' not in b: m.run(33_000); m.vblank(); n += 1
+            m.sc = None; m.run(1000); m.trace = False; held = any(p == 0x218 and v & 8 for _, p, v in m.io)
+        early = bool(c) and FROZEN(m)
+        while n < 5: frame(m); n += 1
+        m.run(300_000); P('%-30s %s, register D0 %s' % (name, 'memory frozen by the command' if early else 'memory held during the command' if held else 'not disturbed', 'new' if 0xD0 in m.regs() else 'not new'))
 def record():
     """The recording of the EPSON route: C1 00 01 (frame counts), C1 00 00 (start)."""
     m = up(); m.scsi([0xC2, 0, 0, 0, 1, 0]); m.scsi([0xC1, 0, 0, 0, 8, 0], bytes((0, 1, 0, 4, 3, 2, 0, 0))); r, o = port_log(m, [0xC1, 0, 0, 0, 4, 0], bytes(4)); P('3 frames ahead, 2 to record. Start:', r[0], o)

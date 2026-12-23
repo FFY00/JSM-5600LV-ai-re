@@ -12,7 +12,7 @@ Measure TP1, TP4 and TP7 against **G1 or TM1**, and the bias points against **G2
 
 | Point | Formula | Range | Expected error |
 |---|---|---|---|
-| TP1, kV | +0.0389 V × code | 0 to **+9.96 V** | about 1 %, from the REF01 reference |
+| TP1, kV | +0.0391 V × code (10 V / 256) | 0 to **+9.96 V** | about 1 %, from the REF01 reference |
 | TP4, filament | −0.0260 V × code | 0 to **−6.63 V, negative** | about 1 to 2 % |
 | TP6, bias coarse, wanted | +0.0259 V × code | 0 to +6.61 V | about 5 %, from the 11 V zener D19 |
 | TP3, bias fine, wanted | +0.0259 V × code | 0 to +6.61 V | about 5 % |

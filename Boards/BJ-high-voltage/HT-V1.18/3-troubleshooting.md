@@ -2,7 +2,7 @@
 
 Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
-> **⚠ Check the ground wires before any power-on or HT test,** with the mains plug out: BJ TM1 and TM2, CE TM2 and TM3, and the two thick wires from TM10 (column) to TM9 (desk). On terminus' machine the ones on BJ and CE are fitted, on Filipe's they were missing. [Path and test](../HT-V1.21/1-hardware.md#the-three-grounds-of-this-board)
+> **⚠ Check the ground wires before any power-on or HT test,** with the mains plug out: BJ TM2 (W189), CE TM2 (W188), CE TM3 (W254), and the two thick wires from TM10 (column) to TM9 (desk). On terminus' machine the three on BJ and CE are fitted, on Filipe's they were missing. Also check that BJ TM1 (W312, to the oil tank) is tight. It is fitted on Filipe's machine. [Path and test](../HT-V1.21/1-hardware.md#the-three-grounds-of-this-board)
 
 > ## ⚠ Lethal voltages
 >

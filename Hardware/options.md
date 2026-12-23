@@ -74,7 +74,7 @@ The signals go to BE1 (A), BE2 (B) and BE3 (C): pin 3 signal, pin 1 common. **Al
 | TP1, TP2, TP3 | First amplifier of A, B, C |
 | TP4, TP5, TP6 | After the ×5 stages of A, B, C |
 | TP16, TP12, TP15 | A, B, C after the last gain step |
-| TP9 | Shadow contrast control, from BE13 pin 2 |
+| TP9 | Shadow contrast control, from BE13 pin 2. **Sets the gain of half A in every mode**, see below |
 | TP13 | A after the variable gain (U30) |
 | TP14 | The same, inverted. Goes to both outputs |
 | TP10 | B, plus C in shadow mode |
@@ -86,7 +86,7 @@ The signals go to BE1 (A), BE2 (B) and BE3 (C): pin 3 signal, pin 1 common. **Al
 | Gain line, BE14 | Effect *[S: 70, 71]* |
 |---|---|
 | GAIN-A, GAIN-B (pins 8, 9) | **Speed of the first stages, not the gain.** See below |
-| GAIN-32 (pin 10) | Last stage ×29.4 or ×0.62 |
+| GAIN-32 (pin 10) | Last stage: low = ×29.4, high or open = ×0.62. High also weakens the COMPO brightness and connects the TOPO zero trimmers |
 
 **The gain lines A and B change speed and noise, despite their name.** 150 kΩ (R2) is always in the feedback. The switch U4 either puts 6.19 kΩ beside it and adds two ×5 stages, or leaves 150 kΩ alone and skips them. The total is the same within 1%. *[S: 70; C]*
 
@@ -104,7 +104,15 @@ Values of revision F. Older boards: 21 kΩ × 7.1, the same total. **So if the p
 | VR1, VR2, VR3 (10 kΩ) | Zero of the first stages |
 | VR4, VR5, VR6 | Zero of the second stages |
 | VR9 (500 Ω) | Balance of A against B. TOPO shows a flat specimen without relief when it is right *[I]* |
-| VR7, VR8 (10 kΩ) | Zero of TOPO: VR7 at setting 0, 0, VR8 at the other three *[S: 71]* |
+| VR7, VR8 (10 kΩ) | Zero of TOPO: VR7 at setting 0, 0, VR8 at the other three. **They work only while GAIN-32 is high** *[S: 71]* |
+
+**The shadow contrast changes COMPO and TOPO too.** The voltage at TP9 (0 to about +1.6 V) sets the gain of half A in U30 (AD602), whether shadow is on or not. A and B are equal at about +0.97 V. *[S: 42, 71; C, with the usual AD602 values of 32 dB per volt and 100 Ω input]* So a wrong value there looks like a bad detector half: compare TP9 before turning VR9.
+
+| Missing | Effect *[S: 70, 71; I]* |
+|---|---|
+| BE13 unplugged | TP9 falls to 0 V, half A almost disappears (about 3%), and shadow stays off. COMPO and TOPO then show nearly only half B |
+| BE14 unplugged | The amplifier has no supply. No COMPO and no TOPO |
+| BE11 or BE12 | Only COMPO or only TOPO is missing |
 
 **Find a fault:** compare A and B stage by stage. They are identical, so the first pair of test points that differs strongly on a flat specimen shows the place. *[I]*
 
@@ -174,7 +182,7 @@ scan oscillators U15 on PRD-2 ─ two PK03020 amplifiers ─ yoke VX1
 | +24 V | F5 2 A | 7824, LP8 | LD5 | HV module, shutter |
 | +15 V | F4 2 A | 7815, LP7 | LD4 | Deflection |
 | −15 V | F3 2 A | 7915, LP5 | LD3 | Deflection, tube heater |
-| +5 V analogue | F2 2 A | 7805, LP3 | LD2 | Video |
+| +5 V analogue | F2 2 A | 7805, LP3 | LD2 | Video, tube-on switch, shutter relay |
 | −5 V analogue | F1 2 A | 7905, LP1 | LD1 | Video |
 | +5 V logic | F6, value unclear on the print (5, 6 or 8 A) | 78T05, LP11 | LD6 | PRD-1 |
 
@@ -232,6 +240,14 @@ It resets itself at power-on with a 10 kΩ resistor (R16 or R18, unclear on the 
 
 Large parts that age: six smoothing capacitors 6,800 µF (C22 50 V; C2, C7, C12, C17, C27 35 V), C75, C76, C25 220 µF 50 V. Smaller ones: on LP C15, C20 100 µF 25 V and C5, C10, C30 220 µF 10 V. On PRD-2 C3, C12, C15, C66 220 µF 10 V and eight of 100 µF 25 V.
 
+**At power-on, and when PRD-1 is dead** *[S: 84, 88; I]*
+
+- The tube stays dark. PRD-1 has to drive CRT-ON (LD2 lit). Without it the cathode sits near +120 V.
+- The line for the shutter floats until the program runs, so the shutter may click.
+- The mode registers U44, U45 and U46 have no reset. Speed and mains frequency are random until the program writes them.
+
+**⚠ Nothing on the drawings switches the tube off when the scan stops.** A dead amplifier or a loose LN2 leaves a bright line or spot that can burn the screen. Turn the brightness down or switch off at once. *[S: 88; I]*
+
 **Not read out:** the program in U52, the character ROM U6 and eleven logic chips PA00478 to PA00488 on PRD-1. Without copies a dead one ends the recorder. PRD-1 also has an 8-way switch S1 whose use the drawing does not say. *[S: 84, 85]*
 
 ## Scan rotation SRT
@@ -273,5 +289,7 @@ One cable set that lets other equipment block venting and see HT READY. It needs
 | 7, 6, 5 | VT, BE, GN | VS1 pins 3, 2, 1 | HT READY contact, channel 1 |
 | 4, 3 | YW, OE | VS4 pins 2, 1 | VENT LOCK, channel 2 |
 | 2, 1 | RD, BN | VS3 pins 2, 1 | VENT LOCK, channel 1 |
+
+**⚠ Do not trust the HT READY contact before the first kV command after power-on.** The register behind it (U24 on AT) has no reset and drives the relays directly, so the contacts may be closed by chance until the ACU has started. *[S: 63; start of the ACU: [ACU page](../Boards/AT-accessories/ACU-V1.08/2-operation.md); effect I]*
 
 **A VENT LOCK socket with nothing connected needs its shorting plug (V-1, V-2).** An open loop counts as "locked", and VENT is refused. Details on the [ACU page](../Boards/AT-accessories/ACU-V1.08/5-interfaces.md#vent-lock-at16).

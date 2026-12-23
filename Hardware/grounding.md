@@ -60,12 +60,14 @@ Thickness in mm². Measure each with the mains plug out: well under 1 Ω.
 
 ## Test points that are only ground
 
-These carry a TP number but no signal. Do not look for a voltage there, and do not use them as 0 V for another ground. *[S: 19, 40, 45, 60]*
+These carry a TP number but no signal. Do not look for a voltage there, and do not use them as 0 V for another ground. *[S: 10, 19, 40, 45, 60, 80]*
 
 | Board | Points | Joined to |
 |---|---|---|
 | CD | TP6 to TP10, TP12 | Digital 0 V |
 | DH | TP5, TP7, TP15, TP18 | Chassis ground (GRD) |
+| AF | TP18, TP19, TP22, TP23 | Chassis ground, with GD1 |
+| HJ | TP1 to TP3, TP5 to TP7 | Chassis ground (GRD), with TM1. TP12 is 0 V |
 | FH | TP6 to TP9 | Chassis ground (GRD), with TM1, TM3, TM6 |
 | FP | TP7 to TP10 | Digital 0 V, with TM2, TM3 |
 
@@ -76,3 +78,4 @@ These carry a TP number but no signal. Do not look for a voltage there, and do n
 - Cables must not cross over the boards. *[S: 4, 5]*
 - **Keep the gap between the CE and FH boards free of wires.** JEOL marks it on the drawing. Only the bus cables may pass at its upper right, to FH6 and FH7. *[S: 5]* The likely reason is noise from the valve and relay wires into the lens currents. *[I]*
 - Ferrite rings sit on the cables of options: BCX, PRD, vent interlock.
+- The operation panel cable has two: L1 outside the panel, L2 inside, fixed to the board. The ground wire goes through L2 together with the cable. *[S: 79]*

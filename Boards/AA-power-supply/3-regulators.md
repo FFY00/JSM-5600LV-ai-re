@@ -156,6 +156,20 @@ Sheet 10. Every filter is a BNX002 block. An open one kills everything behind it
 | FL5 | PS5 +12 V | AF14 (PS CTRL) |
 | FL6, FL7, FL8 | PS1 +24 V | AF16 (FH) |
 
+| Input plug | From | Plus | Minus |
+|---|---|---|---|
+| AF17 | PS1, +24 V | 8, 7, 6 | 3, 2, 1. Pins 5 and 4 are joined to 6 and 1 |
+| AF11 | PS2, +5 V | 4, 3 | 2, 1 |
+| AF1 | PS3, +5 V | 4 (to FL1), 3 (to FL2) | 2 (FL1), 1 (FL2) |
+| AF7 | PS4, used as −5 V | 4, 3, which become 0 V | 2, 1, which become −5 V |
+| AF13 | PS5, +12 V | 4, 3 | 2, 1 |
+
+AF11, AF7 and AF13 are the same 4-pin type (XH4) with different voltages. **Mark them before you unplug them.** AF1 is a larger type (VH4). *[S: 10]*
+
+PS3 feeds FL1 and FL2 through separate pins. One bad plus pin in AF1 therefore takes away only part of the +5 V loads: pin 4 the FL1 row, pin 3 the FL2 row. *[S: 10; I]*
+
+AF15 (pins 3 and 1) only passes the coil of RY1 through to AF16 pins 5 and 4. OT2 to OT5 are sockets for an older cable type ("OLD TYPE" on the sheet).
+
 **The labels at OT4 are swapped on the drawing.** They say the opposite of the wiring next to them. By the wiring, pins 4 and 3 are 0 V and pins 2 and 1 are −5 V. Measure before connecting anything there.
 
 ## If you replace capacitors

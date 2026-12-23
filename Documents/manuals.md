@@ -147,7 +147,37 @@ The chart is a general JEOL one. It names no model.
 
 **Objective aperture:** position 1 is 30 µm, 2 is 60 µm, 3 is 120 µm, 0 is none.
 
-**Stage:** X 80 mm, Y 40 mm, Z 5 to 48 mm, tilt −10 to +90°, rotation endless. Centre is X 23, Y 25 mm. With the backscatter detector fitted, stay at 8 mm or more.
+**Stage:** X 80 mm, Y 40 mm, Z 5 to 48 mm, tilt −10 to +90°, rotation endless. Centre is X 23, Y 25 mm. With the backscatter detector inserted, stay at 8 mm or more.
+
+## How far the stage may go
+
+**Outside these limits the stage or the holder can hit the objective lens.** The motor stage controller [knows none of them](../Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md#who-keeps-which-limit), and when you turn the knobs by hand nothing checks them. Z is the working distance. They hold for a specimen that is not higher than its holder *[the BEIW manual says so for its table]*.
+
+Allowed tilt in degrees:
+
+| Z | 10 mm specimen | 32 mm specimen | 10 mm holder, detector in | 32 mm holder, detector in | 51 mm holder, detector in |
+|---|---|---|---|---|---|
+| 6 mm | 0 to 10 | no | no | no | no |
+| 8 mm | 0 to 30 | 0 to 15 | 0 to 10 | 0 to 10 | 0 to 10 |
+| 10 mm | not listed | not listed | 0 to 15 | 0 to 15 | 0 to 10 |
+| 15 mm | −10 to 45 | −10 to 30 | −10 to 30 | −5 to 25 | −5 to 25 |
+| 20 mm | −10 to 55 | −10 to 35 | −10 to 45 | −10 to 35 | −10 to 35 |
+| 30 mm | −10 to 60 | −10 to 45 | −10 to 60 | −10 to 45 | −10 to 45 |
+| 40 mm | −10 to 65 | −10 to 65 | −10 to 65 | −10 to 65 | −10 to 55 |
+| 48 mm | −10 to 90 | −10 to 90 | −10 to 70 | −10 to 70 | −10 to 70 |
+
+*[Manual 2-9, the same in both books; BEIW manual p. 8. "Detector in" is position 1 or 2]* For a Z between two rows, use the row with the smaller Z *[inferred]*.
+
+| Specimen | X | Y |
+|---|---|---|
+| 10 mm | 18 to 28 mm | 20 to 30 mm. Only 20 to 25 mm when tilted more than 70° |
+| 32 mm | 7 to 39 mm | 9 to 40 mm. Only 9 to 25 mm at Z = 48 mm |
+
+- **At 90° tilt, Y moves the specimen up and down,** so it can run into the lens. *[2-8]*
+- **Below 8 mm use only the 10 mm holder.** *[2-8]*
+- **Put the detector at position 3 (out)** before you change to a setting its columns do not allow. *[inferred]*
+- **The large holders of 51 and 76 mm need 10 mm or more.** With the older BEIS detector in, no tilt at all is allowed. *[T330-LGSHL]*
+- Automatic gun alignment does not start while the signal is BEIW. Choose SEI first. *[BEIW manual p. 9]*
 
 ## Scan times
 

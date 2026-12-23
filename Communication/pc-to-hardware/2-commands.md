@@ -175,7 +175,7 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetScanSpeed 1
 | `71 03 00 00` | Release a valve lock | 08 |
 | `71 40`, `71 41`, ⚠ `71 42`, `71 43` | Table write, table read, learning run, time limit | 49 to 4B |
 
-*[F: [LV V1.07](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#received)]* If EVAC reports a low vacuum machine, the PC sends the `71 40` table entries at every start. They replace the needle table in the board. *[D: 10013A50]* They are not in the start-up list here, because the emulated microscope has no low vacuum.
+*[F: [LV V1.07](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#received)]* If EVAC reports a low vacuum machine, the PC sends the `71 40` table entries at every start. They replace the needle table in the board, [with zeros if the PC has no table](3-running.md#start-up-of-pc-software-526). *[D: 10013A50, 1001404B]* They are not in the start-up list here, because the emulated microscope has no low vacuum.
 
 ### Accessories (OPTION) and photo (PRD)
 

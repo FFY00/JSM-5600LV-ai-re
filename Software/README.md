@@ -19,7 +19,7 @@ According to Filipe, the JSM-5610 software was the update to Windows XP, and the
 | Status on port 22301, 120 s start limit | Yes | Yes |
 | Search for the operation panel | **One try** | Up to 16 tries |
 | Extra HT collector command | No | Yes |
-| Network control for EDS (`EDSI.EXE`) | **Included** | Program missing on the disc |
+| Network control for EDS (`EDSI.EXE`) | **Included** | A [newer version](5.26/11-network-control.md) is on the same disc, in another folder. It works *[simulated]* |
 | Settings files | Same names and layout | The same and a few more lines |
 | Backup of the adjustment files | `AdjInst.exe`, restores only. `SysBack.exe` on the floppy also saves | `AdjInst.exe`, restores only |
 | Windows | NT 4 | 98 to XP |

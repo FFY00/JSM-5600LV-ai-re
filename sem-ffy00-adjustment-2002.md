@@ -77,7 +77,7 @@ These are what was set when the software was closed, not adjustments. They show 
 | SEI brightness (steps) | 1909 | 1829 |
 | Stigmator X, Y (0 to 4095, middle 2048) | 1777, 2037 | 1944, 2177 |
 
-**Gun tilt and shift near the middle (128) mean a gun that was mechanically well aligned.** *[I]* If they are now near 0 or 255, look at the filament centring first.
+**Gun tilt and shift do not prove that the gun was well centred.** Automatic gun alignment only searches shift from 112 to 159. **112 is the end of that range**, so on 6 March the right shift Y may have been lower. *[F: [gun alignment](Boards/CD-electron-optics/V50-AUTO-V2.05/6-algorithms.md#gun-alignment); whether these values came from the automatic function is not known]* If the values are at an end today, look at the filament centring first.
 
 ## Other adjustments
 
@@ -104,6 +104,7 @@ The columns are the same in all three sets of this machine unless noted.
 | `[POWERSYNC] FEQ` | Mains frequency | Hz | 50 | 50 |
 | `[VIDEO]` | Capture card, brightness and contrast | | Original 32 and 32, in 2002 120 and 120 | 120 and 120 |
 
+- **⚠ The 5.26 disc installs 2048 for every stigmator setting.** The automatic stigmator only searches 160 steps around the table value, so 27 of the 56 settings of 2002 are out of its reach. **Put the old `stigma.ini` back.** *[C: [table of 2002](Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-table-of-2002)]*
 - **The stigmator was more than 300 steps off the middle at 30 kV and 6 mm (Y 2380).** Much larger corrections today point to a dirty aperture or column. *[I]*
 - **Y 15 in `afcalin.ini` is near the end of the range.** It was so from the beginning, so it is not a new fault.
 
@@ -143,7 +144,7 @@ The dates still say something. The label says the machine was built about Januar
 |---|---|
 | Scan or lens board (CD, CE, CF), or its trimmers | `[MAG]`, `[SLOW]`, `[PHOTO]`, `[BCX]`, `[OLWD]`, `[FINESHIFT]`, `stigma.ini`, `afcalin.ini` |
 | Image board NP | `[MAG]`, `[AUTOVIDEO]`, `[ACBADJ]` |
-| AUTO firmware. **Changed after 2002** | `[AUTOVIDEO]`, `[ACBADJ]`, `[ZSENSOR]`, `[EXP]`. Whether the new version scales them the same way was not checked |
+| AUTO firmware. **Changed after 2002** | `[AUTOVIDEO]`, `[ACBADJ]`, `[ZSENSOR]`, `[EXP]`. V1.24 and V2.05 scale them the same way *[F, from the [AUTO pages](Boards/CD-electron-optics/V50-AUTO-V2.05/README.md)]*, so the old values stay valid for the new version |
 | HT tank, gun, filament type or bias motors | Gun bias, gun tilt and shift |
 | Backscatter detector or its amplifier | `[BEIW1]` to `[BEIW3]`, `[ACBADJ]` for TOPO and COMPO |
 | Gauge PI4, needle valve, RP2, orifice, or trimmers on FP | Low vacuum table |

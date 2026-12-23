@@ -1,0 +1,696 @@
+function	arguments	no. 5.26	no. 4.04	4.04 compared	sends or reads	settings, R read W write	used by (5.26)
+ReadIOByte	i	5	4	same	DC 00		tools: IO32
+ReadIOWord	i	6	5	same	DC 01		tools: IO32
+RS485Dlong	iiii	1	1	same	.. .. .. .. .. .. .. .. ..		tools: RS485_32
+RS485Int	i	2	2	same	FF[0] .. ..		tools: RS485_32
+RS485Long	ii	3	3	same	FF[0] .. .. .. ..		tools: FET1, RS485_32, SWobb32
+RS485LongTest	ii	4		only 5.26	F0[0] .. .. .. ..		
+sem_AdjustStgZ		9	8	same			tools: AdjStgZ32
+sem_BitBlt	-	10	9	not run			Jsm5000, tools: adjAfc32, adjBcx32, adjstig32
+sem_CalcFineShift		11	10	same	C6 11		SEMMGR32
+sem_CalcMagRatio		12	11	same	C8 38; C6 11		SEMMGR32
+sem_CalcWdLinkData		13	12	same	C8 70; C8 32		SEMMGR32
+sem_CallApp	-	14	13	not run			MS
+sem_CancelBcxAdjData		15	14	same		R adjust.ini [BCX] SPOT1HOFF; R adjust.ini [BCX] SPOT1VOFF; R adjust.ini [BCX] SPOT2HOFF; R adjust.ini [BCX] SPOT2VOFF; R adjust.ini [BCX] LINE10HOFF; R adjust.ini [BCX] LINE10VOFF; R adjust.ini [BCX] LINE10VGAIN; R adjust.ini [BCX] LINE80HOFF; R adjust.ini [BCX] LINE80VOFF; R adjust.ini [BCX] LINE80VGAIN	tools: adjAfc32, adjBcx32
+sem_CancelScanMagAdjData	i	16	15	same		R adjust.ini [*] *; R adjust.ini [MAG] *; R adjust.ini [PHOTO2] *	tools (8)
+sem_CancelSrtAdjData		17	16	same	EOS[1] 14 00 0F FF 08 00 08 00 0F FF	R adjust.ini [SRT] *	tools: AdjSrt32
+sem_ChangeSSHolder		18		only 5.26			SEMMGR32
+sem_ChangeXYcurSize		19	17	same	C8 50; C3 < 05 01 00 A0; C3 < 05 02 00 A0; C3 < 05 03 00 78; C3 < 05 04 00 78		SEMMGR32
+sem_CheckAcqEnd		20		only 5.26			SEMMGR32
+sem_CheckAutoFreeze		21	18	same			
+sem_CheckAutoScanFreeze		22	19	same		R seminfo.ini [SCAN] SCAN3SPEED; R seminfo.ini [SCAN] SCAN4SPEED	SEMMGR32
+sem_CheckDate		23	20	same			
+sem_CheckFrameEnd		24		only 5.26			SEMMGR32
+sem_CheckInit		25	21	same			Jsm5000, tools: AdjImage
+sem_CheckMagLink		26	22	same			SEMMGR32
+sem_CheckOLWobb		27	23	same			SEMMGR32
+sem_CheckPhoto		28	24	same		R seminfo.ini [SCAN] PHOTOSPEED	SEMMGR32
+sem_CheckPhotoEnd		29	25	same			SEMMGR32
+sem_CheckPhotoStart		30	26	same			
+sem_CheckScan3Freeze		31	27	same			SEMMGR32
+sem_CheckScan4Freeze		32	28	same			SEMMGR32
+sem_CheckSem		33	29	same			
+sem_CheckStageStatus		34	30	same			
+sem_ClearTextData		35	31	same	C3 < 04 00; PRD[0] 70 38		Jsm5000, SEMMGR32, tools: AdjImage, adjAfc32, adjBcx32, adjstig32
+sem_CloseApp	-	36	32	not run			SEMMGR32, tools: adjAfc32, adjBcx32, adjstig32
+sem_CloseBeiAdjustMode		37	33	same	EOS[0] 1C 00 00 00; EOS[0] 1C 01 00 00; EOS[0] 1C 02 00 00; EOS[0] 1C 03 00 00; EOS[0] 1C 04 00 00; EOS[0] 1C 05 00 00; +17 more		tools (10)
+sem_CloseLv		38	34	same	C4 03		
+sem_CopyAveDib	ii	39	35	same			tools: adjAfc32, adjBcx32, adjstig32
+sem_CopyDib	iii	40	36	same			Jsm5000, tools: AdjImage
+sem_CopyStageFile	p	41	37	same			MS
+sem_CopyStageInfo	p	42	38	same			MS
+sem_CopyStageInfoEx	p	43	39	same			MS
+sem_CorrectBacklashXY		44	40	same			
+sem_CreateDIB	i	45	41	same	E8 00; (more or less with the value)		
+sem_CreateRecipeFile	i	46	42	DIFFERENT	C4 00; C5 04; C5 07; C6 11; C8 20; C8 21; +19 more		Jsm5000
+sem_CreateStageFile	p	47	43	same		R semmgr.ini [USER] PATH	
+sem_CreateUserFile	p	48	44	same		R semmgr.ini [USER] PATH	Jsm5000
+sem_DelCbkAddr		49	45	same			tools (19)
+sem_End		50	46	same	C4 00; C5 04; C5 07; C6 11; C8 32; C8 33; +10 more		SEMMGR32
+sem_GetACB		51	47	same	CA 90		Jsm5000, OKB, tools (11)
+sem_GetAcbAdjCompoBrt		64	58	same		R adjust.ini [ACBADJ] COMPOBRT	tools (8)
+sem_GetAcbAdjCompoCont		65	59	same		R adjust.ini [ACBADJ] COMPOCONT	tools (8)
+sem_GetAcbAdjSeiBrt		66	60	same		R adjust.ini [ACBADJ] SEIBRT	tools (8)
+sem_GetAcbAdjSeiCont		67	61	same		R adjust.ini [ACBADJ] SEICONT	tools (8)
+sem_GetAcbAdjTopoBrt		68	62	same		R adjust.ini [ACBADJ] TOPOBRT	tools (8)
+sem_GetAcbAdjTopoCont		69	63	same		R adjust.ini [ACBADJ] TOPOCONT	tools (8)
+sem_GetACBBrt		52	48	same		R seminfo.ini [ACB] BRIGHTNESS	Jsm5000, tools (11)
+sem_GetACBCont		53	49	same		R seminfo.ini [ACB] CONTRAST	Jsm5000, tools (11)
+sem_GetAccv		70	64	same	C6 11		Jsm5000, tools (17)
+sem_GetAccvAutoMode		71	65	same		R seminfo.ini [ACCV] ACB; R seminfo.ini [ACCV] AFD	Jsm5000, SEMMGR32, tools (11)
+sem_GetAccvDispMode		72	66	same		R seminfo.ini [PHOTODATA] ACCV	Jsm5000, tools (11)
+sem_GetAfc		73	67	same	C8 70		tools (9)
+sem_GetAfcAlinPresetMode		74	68	same			
+sem_GetAfcAlinX		75	69	same	C8 62		tools: adjAfc32, adjBcx32
+sem_GetAfcAlinY		76	70	same	C8 63		tools: adjAfc32, adjBcx32
+sem_GetAfcWobb		77	71	same	C8 71		tools (8)
+sem_GetAFD		54	50	same	CA 92		Jsm5000, OKB, tools (17)
+sem_GetAFDMode		55	51	same		R seminfo.ini [AFD] ACB	Jsm5000, SEMMGR32, tools (17)
+sem_GetAfdThreshold		78	72	same		R adjust.ini [AFDTHRESHOLD] THRESHOLD	tools (8)
+sem_GetAFS		56		only 5.26	CA 9E		Jsm5000
+sem_GetAFTMode		57	52	same	CA 9C		Jsm5000
+sem_GetAGA		58		only 5.26	CA 9F		Jsm5000
+sem_GetAGB		59	53	same	CA 96		tools: BIAS32, FET1, OLWD32, SWobb32, Zsen32, auto_ad32
+sem_GetAGC		60	54	same	CA 93		Jsm5000, SEMMGR32, tools (11)
+sem_GetAGCType		61	55	same	CA 9D		Jsm5000
+sem_GetAlcSeq		79	73	same	C4 04		Jsm5000
+sem_GetAllStatus		80	74	same			
+sem_GetAlsStatus		81	75	same	C4 03		Jsm5000
+sem_GetArrivalPressure		82	76	same	C5 06		Jsm5000
+sem_GetASD		62	56	same	CA 91		Jsm5000, OKB, tools (11)
+sem_GetASDMode		63	57	same		R seminfo.ini [ASD] ACB; R seminfo.ini [ASD] AFD	Jsm5000, SEMMGR32, tools (11)
+sem_GetAutoADAdj		83	77	same	CA 98		tools: BIAS32, FET1, OLWD32, SWobb32, Zsen32, auto_ad32
+sem_GetAutoIncMode		84	78	same		R seminfo.ini [PHOTODATA] AUTOINC	Jsm5000, tools (11)
+sem_GetAutoMode		85	79	same			
+sem_GetAutoVideoGain		86	80	same		R adjust.ini [AUTOVIDEO] GAIN	tools (8)
+sem_GetAutoVideoOffset		87	81	same		R adjust.ini [AUTOVIDEO] OFFSET	tools (8)
+sem_GetAverage	pi	88	82	same		R seminfo.ini [AVERAGE] VIEW; R seminfo.ini [AVERAGE] SCAN1; R seminfo.ini [AVERAGE] SCAN2; R seminfo.ini [AVERAGE] SCAN3	Jsm5000, tools (11)
+sem_GetBackgroundMode		90	84	same		R seminfo.ini [PHOTODATA] BACK	Jsm5000, tools (11)
+sem_GetBackUpInstMag		89	83	same			Jsm5000
+sem_GetBcxAdjCurHor		91	85	same			tools: adjAfc32, adjBcx32
+sem_GetBcxAdjCurVert		92	86	same			tools: adjAfc32, adjBcx32
+sem_GetBcxHorGain		93	87	same			tools: adjAfc32, adjBcx32
+sem_GetBcxHorOffset		94	88	same			tools: adjAfc32, adjBcx32
+sem_GetBcxLineData	p	95	89	same	EC 00		Jsm5000, SEMMGR32
+sem_GetBcxMode		96	90	same			Jsm5000, SEMMGR32
+sem_GetBcxStatus		97	91	same	CE 0B		Jsm5000, SEMMGR32
+sem_GetBcxVertGain		98	92	same			tools: adjAfc32, adjBcx32
+sem_GetBcxVertOffset		99	93	same			tools: adjAfc32, adjBcx32
+sem_GetBeamBlank		100	94	same	C8 24		Jsm5000, SEMMGR32, tools (17)
+sem_GetBeiAdjustMode		101	95	same			tools (10)
+sem_GetBeiBrtMode		102	96	same			Jsm5000, tools (8)
+sem_GetBeiRange		103	97	same			tools (10)
+sem_GetBeiType		104	98	same			SEMMGR32
+sem_GetBrt		105	99	same	C8 82; C8 81		Jsm5000, tools (18)
+sem_GetCheck		109	103	same			Jsm5000, tools: adjAfc32, adjBcx32, adjstig32
+sem_GetCheck2		108	102	same			
+sem_GetCL		106	100	same	C8 30		Jsm5000, tools (18)
+sem_GetCLEx		107	101	same	C8 30		Jsm5000, tools: SVC2_32, adjAfc32, adjBcx32, adjstig32
+sem_GetCollectorMode		110		only 5.26		R seminfo.ini [IMS] COLLECTORVOLTAGE	Jsm5000
+sem_GetCont		111	104	same	C8 82; C8 80		Jsm5000, tools (18)
+sem_GetCruStatus		112	105	same			Jsm5000, SEMMGR32
+sem_GetCurStatus		113	106	same			SEMMGR32
+sem_GetCurUserPath		114	107	same		R semmgr.ini [USER] PATH	
+sem_GetDetector	i	116	109	same		R seminfo.ini [SEI] CONTRAST; R seminfo.ini [SEI] BRIGHTNESS; R seminfo.ini [REF] CONTRAST; R seminfo.ini [REF] BRIGHTNESS; R seminfo.ini [TOPO] CONTRAST; R seminfo.ini [TOPO] BRIGHTNESS; R seminfo.ini [COMPO] CONTRAST; R seminfo.ini [COMPO] SUPPRESS; R seminfo.ini [COMPO] BRIGHTNESS; R seminfo.ini [SHADOW] CONTRAST; R seminfo.ini [SHADOW] SUPPRESS; R seminfo.ini [SHADOW] BRIGHTNESS; R seminfo.ini [BEIW] SHADOWLEVEL; R seminfo.ini [AUX] CONTRAST; R seminfo.ini [AUX] BRIGHTNESS	
+sem_GetDetectorStatus	p	117	110	same		R semmgr.ini [DETECTOR] SED; R semmgr.ini [DETECTOR] REF; R semmgr.ini [DETECTOR] BEIW; R semmgr.ini [DETECTOR] BEIC; R semmgr.ini [DETECTOR] BEIR; R semmgr.ini [DETECTOR] BEIY; R semmgr.ini [DETECTOR] CLD; R semmgr.ini [DETECTOR] CLDIR; R semmgr.ini [DETECTOR] EMF; R semmgr.ini [DETECTOR] LVSE	Jsm5000, SEMMGR32
+sem_GetDfu		118	111	same	C8 36		Jsm5000, tools (11)
+sem_GetDfuLevel		119	112	same	C8 35		Jsm5000, tools (11)
+sem_GetDIBHandle		115	108	same	E8 00		Jsm5000, SEMMGR32, tools (12)
+sem_GetEbsdMode		120		only 5.26	CE 0E		
+sem_GetEbsdStatus		121		only 5.26	CE 0D		
+_sem_GetEdsiHandle@0		122	113	same			SEMMGR32
+sem_GetEmpMode		123	114	same	C8 25		Jsm5000, SEMMGR32
+sem_GetEmpStatus		124	115	same	C7 00	R semmgr.ini [EMP] EMP	Jsm5000
+sem_GetEsitfCh		125	116	same	CE 04		Jsm5000
+sem_GetEsitfExt		126	117	same	CE 03		Jsm5000, OKB
+sem_GetEsitfPortMode	i	127	118	same	..		Jsm5000
+sem_GetEsitfStatus		128	119	same	CE 02		Jsm5000
+sem_GetEvacSystemType		129		only 5.26	C4 06		
+sem_GetExpAdjBrtData		130	120	same		R adjust.ini [EXP] BRIGHTNESS	tools (8)
+sem_GetExpAdjContData		131	121	same		R adjust.ini [EXP] CONTRAST	tools (8)
+sem_GetExpMode		132	122	same	CC 02		Jsm5000, tools: adjAfc32, adjBcx32, adjstig32
+sem_GetFila		133	123	same	C6 12		Jsm5000, tools (18)
+sem_GetFilaDA		134	124	same	C6 17		Jsm5000
+sem_GetFilaLamp		135	125	same	C6 16		
+sem_GetFilter		136	126	same	C8 87		tools (10)
+sem_GetFineShiftPosX		137	127	same			SEMMGR32
+sem_GetFineShiftPosY		138	128	same			SEMMGR32
+sem_GetFineShiftX		139	129	same	C8 60		Jsm5000, tools (18)
+sem_GetFineShiftY		140	130	same	C8 61		Jsm5000, tools (18)
+sem_GetFisScanSpeed		141	131	same			Jsm5000, OKB, tools (13)
+sem_GetFreezeMode		142	132	same			Jsm5000, OKB, SEMMGR32, tools (11)
+sem_GetGain		143	133	same	C8 87		tools: adjAfc32, adjBcx32
+sem_GetGuiHandle		144	134	same			SEMMGR32
+sem_GetGunAlinShiftX		145	135	same	C8 22		Jsm5000, tools (18)
+sem_GetGunAlinShiftY		146	136	same	C8 23		Jsm5000, tools (18)
+sem_GetGunAlinTiltX		147	137	same	C8 20		Jsm5000, tools (18)
+sem_GetGunAlinTiltY		148	138	same	C8 21		Jsm5000, tools (18)
+sem_GetGunBiasCrs		149	139	same	C6 13		Jsm5000, tools (8)
+sem_GetGunBiasFine		150	140	same	C6 14		Jsm5000, tools (8)
+sem_GetGunBiasPresetMode		151	141	same			
+sem_GetHdwType		153	143	same			SEMMGR32
+sem_GetHolderType		154	144	same			Jsm5000, SEMMGR32
+sem_GetHsStatus		155	145	same			Jsm5000, SEMMGR32
+sem_GetHT		152	142	same	C6 10		Jsm5000, tools (20)
+sem_GetHtStatus		156		only 5.26	C6 19		Jsm5000
+sem_GetHtWaitMode		157	146	same			SEMMGR32
+sem_GetHvLvSig	p	158	147	same			
+sem_GetImageDataFlag		159		only 5.26			
+sem_GetIms		160	148	same	C8 82		Jsm5000, SEMMGR32, tools (14)
+sem_GetImsSpotSize	i	161	149	same		R seminfo.ini [CL] *	Jsm5000, tools (9)
+sem_GetInstMagData	i	162	150	same		R seminfo.ini [SCAN] *	Jsm5000, tools (11)
+sem_GetInstMagMode		163	151	same			Jsm5000, OKB, tools (11)
+sem_GetIntegrationMode	p	165		only 5.26		R seminfo.ini [INTEGRATION] VIEW; R seminfo.ini [INTEGRATION] SCAN1; R seminfo.ini [INTEGRATION] SCAN2; R seminfo.ini [INTEGRATION] SCAN3	
+sem_GetIntegThreshold		164		only 5.26		R seminfo.ini [INTEGRATION] THRESHOLD	
+sem_GetLastTimePos	p	166	152	same			
+sem_GetLbgStatus	p	167	153	same	C7 00		Jsm5000, SEMMGR32
+sem_GetLcd	p	168	154	same	CE 80		
+sem_GetLoadCurrent		169	155	same	C6 15		Jsm5000, SEMMGR32, tools (19)
+sem_GetLvStatus		170	156	same	C4 03		Jsm5000
+sem_GetLvTableData		171	157	same	C5 10	W adjust.ini [LV] *	SEMMGR32
+sem_GetLvTableStatus		172	158	same	C5 11		
+sem_GetMag		173	159	same	C8 50		Jsm5000, MS, SEMMGR32, tools (17)
+sem_GetMagDispMode		174	160	same		R seminfo.ini [PHOTODATA] MAG	Jsm5000, tools (11)
+sem_GetMagFreeze		175	161	same			Jsm5000
+sem_GetMagHorGain	i	176	162	same			tools (8)
+sem_GetMagHorOffset	i	177	163	same			tools (8)
+sem_GetMagRange		178	164	same			tools (8)
+sem_GetMagVertGain	i	179	165	same			tools (8)
+sem_GetMagVertOffset	i	180	166	same			tools (8)
+sem_GetManagerHandle		181	167	same			Jsm5000, MS, OKB, tools (8)
+sem_GetMicronDispMode		182	168	same		R seminfo.ini [PHOTODATA] MICRON	Jsm5000, tools (11)
+sem_GetMplMode		183		only 5.26	CE 0F		
+sem_GetMsHandle		184	169	same			SEMMGR32
+sem_GetNote	ip	185	170	same			Jsm5000
+sem_GetNumDispMode		186	171	same		R seminfo.ini [PHOTODATA] NUMBER	Jsm5000, tools (11)
+sem_GetOkbHandle		193	178	same			SEMMGR32
+sem_GetOLCrs		187	172	same	C8 32		Jsm5000, tools (18)
+sem_GetOLCrsRaw		188	173	same	C8 32		
+sem_GetOLFine		189	174	same	C8 33		Jsm5000, tools (18)
+sem_GetOLWDAdj		190	175	same	CA 97		
+sem_GetOLWDOffset		191	176	same		R adjust.ini [OLWD] OFFSET	tools: adjAfc32, adjBcx32
+sem_GetOLWobb		192	177	same	C8 37		Jsm5000, tools (17)
+sem_GetOperationMode		194	179	same			OKB
+sem_GetOrgPos	p	195	180	same			
+sem_GetOrificeDiam		196	181	same	C5 05		Jsm5000
+sem_GetPcdMode		198	183	same	CE 09		Jsm5000
+sem_GetPcdStatus		199	184	same	CE 08		Jsm5000
+sem_GetPHAuto		197	182	same	CA 94		
+sem_GetPhotoAutoMode		200	185	same		R seminfo.ini [PHOTO] ACB; R seminfo.ini [PHOTO] AFD	Jsm5000, SEMMGR32, tools (11)
+sem_GetPhotoMode		201	186	same			Jsm5000, OKB, SEMMGR32, tools (11)
+sem_GetPhotoNumber	p	202	187	same		R seminfo.ini [PHOTODATA] NUMBERDATA	Jsm5000, tools (10)
+sem_GetPhotoNumberEx	pi	203	188	same		R seminfo.ini [PHOTODATA] NUMBERDATA	Jsm5000, tools: adjBcx32
+sem_GetPhotoSpeed		204	189	same		R seminfo.ini [SCAN] PHOTOSPEED	Jsm5000, tools (11)
+sem_GetPixelSize		205	190	same	C8 50		
+sem_GetPolarity		206	191	same			Jsm5000, tools (8)
+sem_GetPrdStatus		207	192	same		R semmgr.ini [PRD] PRD	Jsm5000, OKB, tools (8)
+sem_GetPressureAdjMode		208	193	same	C5 04		Jsm5000
+sem_GetPressureAuto		209	194	same	C5 0B		Jsm5000
+sem_GetPressureManual		210	195	same	C5 07		Jsm5000
+sem_GetPrinterStatus		212	197	same		R semmgr.ini [PRINTER] VPITF	Jsm5000, tools (8)
+sem_GetPrintMode		211	196	same			Jsm5000, tools (8)
+sem_GetRomVersion	ii	213	198	same	DE ..		SEMMGR32
+sem_GetRrd		214	199	same			Jsm5000, MS, SEMMGR32, tools (8)
+sem_GetRrdAngle		215	200	same			Jsm5000, MS, SEMMGR32, tools (8)
+sem_GetRrdStatus		216	201	same			Jsm5000, SEMMGR32
+sem_GetSaveMode		220	202	same			
+sem_GetScan3		221		only 5.26		R seminfo.ini [SCAN] SCAN3SPEED	Jsm5000
+sem_GetScan3FreezeMode		222	203	same		R seminfo.ini [SCAN] SCAN3FREEZE	Jsm5000, tools (11)
+sem_GetScan4		223	204	same		R seminfo.ini [SCAN] SCAN4SPEED	Jsm5000, tools (11)
+sem_GetScan4FreezeMode		224	205	same		R seminfo.ini [SCAN] SCAN4FREEZE	Jsm5000, tools (11)
+sem_GetScanHorGain	ii	225	206	same			tools (8)
+sem_GetScanHorOffset	ii	226	207	same			tools (8)
+sem_GetScanMagAdjCurSize	i	227	208	same			tools (8)
+sem_GetScanMagAdjMode		228	209	same			tools (8)
+sem_GetScanMagAdjPresetCurInfo	p	229	210	same		R semmgr.ini [ADJUST] CUR1MAG; R semmgr.ini [ADJUST] CUR1SIZE; R semmgr.ini [ADJUST] CUR2MAG; R semmgr.ini [ADJUST] CUR2SIZE; R semmgr.ini [ADJUST] CUR3MAG; R semmgr.ini [ADJUST] CUR3SIZE; R semmgr.ini [ADJUST] CUR4MAG; R semmgr.ini [ADJUST] CUR4SIZE	tools (8)
+sem_GetScanningMode		234	215	same			
+sem_GetScanSpeed		230	211	same			Jsm5000, OKB, SEMMGR32, tools (13)
+sem_GetScanSpeedEx		231	212	same			tools (8)
+sem_GetScanVertGain	ii	232	213	same			tools (8)
+sem_GetScanVertOffset	ii	233	214	same			tools (8)
+sem_GetScsMode		235		only 5.26	CE 0C		Jsm5000, SEMMGR32
+sem_GetSearchStatus		236	216	same	C5 0A		Jsm5000
+sem_GetSemStatePtr		237	217	same			
+sem_GetSemStateSize		238	218	same			
+sem_GetSemStatus		239	219	same			
+sem_GetSemType		240	220	same			Jsm5000, MS, SEMMGR32, tools: FET1, Fshift32, SWobb32, adjAfc32, adjBcx32, adjstig32
+sem_GetShadow		241	221	same	C8 83		tools: adjAfc32, adjBcx32
+sem_GetShadowLevel	i	242	222	same	..	R seminfo.ini [BEIW] SHADOWLEVEL	Jsm5000, tools (14)
+sem_GetShicStatus		243		only 5.26			Jsm5000
+sem_GetSpotSize		244	223	same	C8 30		Jsm5000, tools (18)
+sem_GetSrtAdjHor		245	224	same			tools: AdjSrt32
+sem_GetSrtAdjVert		246	225	same			tools: AdjSrt32
+sem_GetSSHandle		217		only 5.26			
+sem_GetSSMinimizeMode		218		only 5.26			SEMMGR32
+sem_GetSSStatus		219		only 5.26			Jsm5000
+sem_GetStageAxisInfo	p	247	226	same			Jsm5000
+sem_GetStageCurPos	p	248	227	same			Jsm5000
+sem_GetStageFilePath	i	249	228	same		R semmgr.ini [STAGE] STDFILEPATH; R semmgr.ini [USER] PATH	
+sem_GetStageGuiHandle		250		only 5.26			SEMMGR32
+sem_GetStageInfo	p	251	229	same			
+sem_GetStageMoveStatus		252	230	same			
+sem_GetStagePosR		253	231	same			Jsm5000, SEMMGR32
+sem_GetStagePosT		254	232	same			Jsm5000, SEMMGR32
+sem_GetStagePosX		255	233	same			Jsm5000, SEMMGR32
+sem_GetStagePosY		256	234	same			Jsm5000, SEMMGR32
+sem_GetStagePosZ		257	235	same			Jsm5000, SEMMGR32
+sem_GetStageTempPos	p	258	236	same			MS
+sem_GetStageType		259	237	same		R seminfo.ini [STAGE] TYPE	Jsm5000
+sem_GetStageZStatus		260	238	same			SEMMGR32
+sem_GetStatusCount		261	239	same			SEMMGR32
+sem_GetStatusSize		262	240	same			SEMMGR32
+sem_GetStigmaPresetMode		267	245	same			
+sem_GetStigX		263	241	same	C8 40		Jsm5000, tools (18)
+sem_GetStigXWobb		264	242	same	CA 9A		tools: BIAS32, FET1, OLWD32, SWobb32, Zsen32, auto_ad32
+sem_GetStigY		265	243	same	C8 41		Jsm5000, tools (18)
+sem_GetStigYWobb		266	244	same	CA 9B		tools: BIAS32, FET1, OLWD32, SWobb32, Zsen32, auto_ad32
+sem_GetSuppress		268	246	same	C8 86		tools (8)
+sem_GetSuppressOff		269	247	same			tools (10)
+sem_GetTitleData	p	270	248	same		R seminfo.ini [PHOTODATA] TITLEDATA	Jsm5000, tools (11)
+sem_GetTitleDispMode		271	249	same		R seminfo.ini [PHOTODATA] TITLE	Jsm5000, tools (11)
+sem_GetTitleDispType		272	250	same		R seminfo.ini [PHOTODATA] TITLETYPE	Jsm5000, tools (11)
+sem_GetTsldStatus		273	251	same			Jsm5000, SEMMGR32
+sem_GetVacuumMode		274	252	same	C4 00		Jsm5000, SEMMGR32, tools (8)
+sem_GetVacuumStatus		275	253	same	C4 01		Jsm5000, tools (17)
+sem_GetValveLockStatus		276	254	same	C5 08		Jsm5000
+sem_GetValvePos		277	255	same	C5 09		
+sem_GetValveStatus	p	278		only 5.26	C4 07		
+sem_GetVentLockMode		279	256	same	CE 01		Jsm5000
+sem_GetVentMode		280		only 5.26	C4 05		Jsm5000
+sem_GetViewMode		281	257	same			Jsm5000, OKB, SEMMGR32, tools (11)
+sem_GetVsitfStatus		282	258	same	CE 00		Jsm5000
+sem_GetWD		283	259	same	C8 38		Jsm5000, tools (18)
+sem_GetWDCorrect		284	260	same		R seminfo.ini [OL] WDCORRECT	Jsm5000, MS, tools (11)
+sem_GetWdLinkAngle		285	261	same			Jsm5000, MS, SEMMGR32
+sem_GetWdLinkMode		286	262	same			Jsm5000, MS, SEMMGR32
+sem_GetZsensor		287	263	same	CA 95		MS
+sem_GetZsensorAdj		288	264	same	CA 99		
+sem_GetZsensorGain		289	265	same		R adjust.ini [ZSENSOR] GAIN	tools (8)
+sem_GetZsensorOffset		290	266	same		R adjust.ini [ZSENSOR] OFFSET	tools (8)
+sem_IncPhotoNumber		291	267	same	C3 < 01 01 30 30 30 31 00; PRD[0] 70 60 30 30 30 31	R seminfo.ini [PHOTODATA] NUMBERDATA	
+sem_Init		292	268	same			
+sem_InitAuto		293	269	same	AUTO[0] 55 00; AUTO[0] 1B 00	R seminfo.ini [ACB] CONTRAST; R seminfo.ini [ACB] BRIGHTNESS; R seminfo.ini [AFD] ACB; R seminfo.ini [ASD] ACB; R seminfo.ini [ASD] AFD; R seminfo.ini [ACCV] ACB; R seminfo.ini [ACCV] AFD; R seminfo.ini [PHOTO] ACB; R seminfo.ini [PHOTO] AFD	
+sem_InitBei		294	270	same	EOS[0] 1C 00 00 00; EOS[0] 1C 01 00 00; EOS[0] 1C 02 00 00; EOS[0] 1C 03 00 00; EOS[0] 1C 04 00 00; EOS[0] 1C 05 00 00; +16 more	R adjust.ini [BEIW1] *; R adjust.ini [STEP] SUPPRESS; R adjust.ini [BEIW3] *; R adjust.ini [BEIW2] *	
+sem_InitCom		295		only 5.26	12 00; CC 81		
+sem_InitCru		296	271	same	C4 03; EVAC[0] 78 00	R semmgr.ini [CRU] CRU; R semmgr.ini [TSLD] TSLD; R semmgr.ini [HS] HS; R semmgr.ini [SHIC] SHIC	
+sem_InitImageShift		297		only 5.26		R adjust.ini [FINESHIFT] YWIDTH; R semmgr.ini [FINESHIFT] ACCVLINK	
+sem_InitIms	i	298	272	same	C4 00		
+sem_InitLv	i	299	273	same	C4 03	R seminfo.ini [LV] ORIFICE; W seminfo.ini [IMS] SIGNAL	
+sem_InitPhotoData		300	274	same	C3 < 01 01 30 30 30 30 00; PRD[0] 70 60 30 30 30 30; C3 < 01 03 31 39 2F 4A 41 4E 2F 30 35 00; PRD[0] 70 62 31 39 2F 4A 41 4E 2F 30 35; PRD[0] 70 50 1F 00	R seminfo.ini [PHOTODATA] NUMBERDATA; R seminfo.ini [PHOTODATA] TITLEDATA; R seminfo.ini [PHOTODATA] ACCV; R seminfo.ini [PHOTODATA] MAG; R seminfo.ini [PHOTODATA] MICRON; R seminfo.ini [PHOTODATA] NUMBER; R seminfo.ini [PHOTODATA] TITLE; R seminfo.ini [PHOTODATA] BACK; R seminfo.ini [PHOTODATA] AUTOINC; R seminfo.ini [PHOTODATA] TITLETYPE	
+sem_InitPowerSync		301	275	same	EOS[1] 57 00	R adjust.ini [POWERSYNC] FEQ	
+sem_InitRrd		302	276	same	C8 70; C8 32	R semmgr.ini [SRT] SRT; R adjust.ini [SRT] *	
+sem_InitStage		303	277	same		R semmgr.ini [PositionControl] ZoomStep; R semmgr.ini [PositionControl] Threshold; R semmgr.ini [STAGE] STAGE; R semmgr.ini [STAGE] AXIS_X; R semmgr.ini [STAGE] AXIS_Y; R semmgr.ini [STAGE] AXIS_T; R semmgr.ini [STAGE] AXIS_Z; R semmgr.ini [STAGE] AXIS_R	SEMMGR32
+sem_InitSystem	-	304	278	not run		R adjust.ini [STEP] CONTFINE; R adjust.ini [STEP] CONTCOARSE; R adjust.ini [STEP] BRTFINE; R adjust.ini [STEP] BRTCOARSE; R adjust.ini [STEP] OLFINE1; R adjust.ini [STEP] OLFINE2; R adjust.ini [STEP] OLFINE3; R adjust.ini [STEP] OLFINE4; R adjust.ini [STEP] OLFINE5; R adjust.ini [STEP] OLFINE6; R adjust.ini [STEP] OLFINE7; R adjust.ini [STEP] OLFINE8; R adjust.ini [STEP] OLFINE9; R adjust.ini [STEP] OLFINE10; R adjust.ini [STEP] OLFINE11; R adjust.ini [STEP] OLFINE12; R adjust.ini [STEP] OLFINE13; R adjust.ini [STEP] OLCOARSE1; R adjust.ini [STEP] OLCOARSE2; R adjust.ini [STEP] OLCOARSE3; R adjust.ini [STEP] OLCOARSE4; R adjust.ini [STEP] OLCOARSE5; R adjust.ini [STEP] OLCOARSE6; R adjust.ini [STEP] OLCOARSE7; R adjust.ini [STEP] OLCOARSE8; R adjust.ini [STEP] OLCOARSE9; R adjust.ini [STEP] OLCOARSE10; R adjust.ini [STEP] OLCOARSE11; R adjust.ini [STEP] OLCOARSE12; R adjust.ini [STEP] OLCOARSE13; R adjust.ini [STEP] CLFINE; R adjust.ini [FINESHIFT] YWIDTH; R semmgr.ini [FINESHIFT] ACCVLINK; R sem.ini [System] Type; R adjust.ini [STEP] STIGFINE1; R adjust.ini [STEP] STIGFINE2; R adjust.ini [STEP] STIGCOARSE1; R adjust.ini [STEP] STIGCOARSE2	SEMMGR32
+sem_InitText		305	279	same	C3 < 04 00; PRD[0] 70 38		
+sem_InitVideo		306	280	same			
+sem_IsAlsEnabled		307	281	same	C4 03		Jsm5000
+sem_IsStandardFile		308	282	same		R semmgr.ini [STAGE] STDFILEHOLDER	
+sem_LoadAdjustData		309	283	same	AUTO[0] 1E 0D 85 35 82 34 82 34; AUTO[0] 1E 0C 02 FF; EOS[1] 09 00 06 FD; EOS[1] 1E 04; AUTO[1] 1E 05 00 82; +19 more	R adjust.ini [EXP] CONTRAST; R adjust.ini [EXP] BRIGHTNESS; R adjust.ini [OLWD] OFFSET; R adjust.ini [ZSENSOR] OFFSET; R adjust.ini [ZSENSOR] GAIN; R adjust.ini [AUTOVIDEO] OFFSET; R adjust.ini [AUTOVIDEO] GAIN; R adjust.ini [ACBADJ] SEICONT; R adjust.ini [ACBADJ] SEIBRT; R adjust.ini [ACBADJ] TOPOCONT; R adjust.ini [ACBADJ] TOPOBRT; R adjust.ini [ACBADJ] COMPOCONT; R adjust.ini [ACBADJ] COMPOBRT; W adjust.ini [EXP] BRIGHTNESS; W adjust.ini [EXP] CONTRAST	tools: adjAfc32, adjBcx32
+sem_LoadAfcAlinData		311	284	same	EOS[1] 1F 03 00 00 00 B3 00 39; EOS[1] 1F 03 00 01 00 A1 00 0F; EOS[1] 1F 03 00 02 00 A1 00 0F; EOS[1] 1F 03 00 10 00 A1 00 0F; EOS[1] 1F 03 00 11 00 A1 00 0F; EOS[1] 1F 03 00 12 00 A1 00 0F; +3 more	R afcalin.ini [30kV] WD6-X; R afcalin.ini [30kV] WD6-Y; R afcalin.ini [30kV] WD20-X; R afcalin.ini [30kV] WD20-Y; R afcalin.ini [30kV] WD48-X; R afcalin.ini [30kV] WD48-Y; R afcalin.ini [5kV] WD6-X; R afcalin.ini [5kV] WD6-Y; R afcalin.ini [5kV] WD20-X; R afcalin.ini [5kV] WD20-Y; R afcalin.ini [5kV] WD48-X; R afcalin.ini [5kV] WD48-Y; R afcalin.ini [1.0kV] WD6-X; R afcalin.ini [1.0kV] WD6-Y; R afcalin.ini [1.0kV] WD20-X; R afcalin.ini [1.0kV] WD20-Y; R afcalin.ini [1.0kV] WD48-X; R afcalin.ini [1.0kV] WD48-Y	tools: adjAfc32
+sem_LoadAfcAlinData2		310		only 5.26	EOS[1] 11 80; EOS[1] 12 80	R afcalin.ini [30kV] WD10-X; R afcalin.ini [30kV] WD10-Y	
+sem_LoadBcxAdjData		312	285	same	OPTION[0] 72 30 00 00 07 E4 08 4F; OPTION[0] 72 30 00 01 0D EA 01 1D; OPTION[0] 72 36 00 01 07 E4 00 00; OPTION[0] 72 36 00 00 08 39 06 E0; OPTION[0] 72 36 00 11 07 9C 00 00; OPTION[0] 72 36 00 10 08 46 06 F3	R adjust.ini [TEST] WAIT; R adjust.ini [BCX] SPOT1HOFF; R adjust.ini [BCX] SPOT1VOFF; R adjust.ini [BCX] SPOT2HOFF; R adjust.ini [BCX] SPOT2VOFF; R adjust.ini [BCX] LINE10HOFF; R adjust.ini [BCX] LINE10VOFF; R adjust.ini [BCX] LINE10VGAIN; R adjust.ini [BCX] LINE80HOFF; R adjust.ini [BCX] LINE80VOFF; R adjust.ini [BCX] LINE80VGAIN	Jsm5000
+sem_LoadDefUserFile		313	286	DIFFERENT	C4 00; CE 03; C8 37; C3 < 08 00; C3 < 07 00; +19 more	R semmgr.ini [USER] PATH; R seminfo.ini [AUTO] AGCTYPE; R seminfo.ini [GUN] TYPE; R semmgr.ini [MPL] MPL; R seminfo.ini [MPL] INSERT; R seminfo.ini [IMS] SIGNAL; R seminfo.ini [OL] WDCORRECT; R seminfo.ini [SCAN] EXPMODE; R seminfo.ini [AVERAGE] SCAN1; R seminfo.ini [AVERAGE] SCAN2; R seminfo.ini [AVERAGE] SCAN3; R seminfo.ini [AVERAGE] VIEW; R semmgr.ini [GUNBIAS] LOAD; R semmgr.ini [STIGMA] LOAD; R semmgr.ini [AFCALIN] LOAD; R seminfo.ini [GUN] FILAMENT; R seminfo.ini [GUNALIN] TILT-X; R seminfo.ini [GUNALIN] TILT-Y; R seminfo.ini [GUNALIN] SHIFT-X; R seminfo.ini [GUNALIN] SHIFT-Y; R seminfo.ini [OL] COARSE; R seminfo.ini [OL] FINE; R seminfo.ini [OL] DFCMODE; R seminfo.ini [OL] DFC; R seminfo.ini [AFC] AFC; R seminfo.ini [SCAN] SRTMODE; R seminfo.ini [SCAN] SRTANGLE; R seminfo.ini [SCAN] WDLINK; R seminfo.ini [FINESHIFT] FINESHIFT-X; R seminfo.ini [FINESHIFT] FINESHIFT-Y; R seminfo.ini [GUN] ACCV; R seminfo.ini [STIGMA] STIG-X; R seminfo.ini [STIGMA] STIG-Y; R seminfo.ini [STAGE] X; R seminfo.ini [STAGE] Y; R seminfo.ini [STAGE] T; R seminfo.ini [STAGE] Z; R seminfo.ini [STAGE] R	Jsm5000, SEMMGR32
+sem_LoadGunBiasData		314	287	same	HT[1] 1F 01 00 00 00 63 00 7D; HT[1] 1F 01 00 05 00 55 00 64; HT[1] 1F 01 00 0A 00 4B 00 5F; HT[1] 1F 01 00 0F 00 37 00 50; HT[1] 1F 01 00 14 00 28 00 35; HT[1] 1F 01 00 19 00 18 00 1E; +5 more		
+sem_LoadLbgGunBiasData		315	288	same	HT[1] 1F 0A 00 00 00 70 00 80; HT[1] 1F 0A 00 05 00 6A 00 80; HT[1] 1F 0A 00 0A 00 50 00 80; HT[1] 1F 0A 00 0F 00 40 00 30; HT[1] 1F 0A 00 14 00 28 00 30; HT[1] 1F 0A 00 19 00 14 00 10; +5 more		
+sem_LoadRecipeFile	ipi	316	289	DIFFERENT	AUTO[0] 55 00; HT[1] 00 00; EOS[1] 04 80; EOS[1] 06 80; EOS[1] 05 80; EOS[1] 07 80; +12 more; (more or less with the value)	W seminfo.ini [CL] *; W seminfo.ini [*] CONTRAST; W seminfo.ini [*] BRIGHTNESS; W seminfo.ini [*] SUPPRESS; R seminfo.ini [CL] *	Jsm5000
+sem_LoadRecipeFileEx	iiii	317	290	DIFFERENT	AUTO[0] 55 00; HT[1] 00 00; .. ..; C3 < .. 00; .. .. ..; +19 more	W seminfo.ini [CL] *; W seminfo.ini [*] CONTRAST; W seminfo.ini [*] BRIGHTNESS; W seminfo.ini [*] SUPPRESS	
+sem_LoadScanMagAdjData		318	291	same	EOS[1] 1E 0A 00 06 AA; EOS[1] 1E 08 00 05 56; EOS[1] 1E 0B 00 07 1C; EOS[1] 1E 09 00 09 E7; EOS[1] 1E 0A 01 06 5C; EOS[1] 1E 08 01 05 96; +19 more	R adjust.ini [TEST] WAIT; R adjust.ini [*] *; R adjust.ini [MAG] *	
+sem_LoadSemData		319	292	same			
+sem_LoadStageFile	ip	320	293	same			
+sem_LoadStigmaData		322	294	same	EOS[1] 1F 06 00 00 08 02 09 4C; EOS[1] 1F 06 00 01 07 9A 08 DF; EOS[1] 1F 06 00 02 07 31 08 72; EOS[1] 1F 06 00 03 06 E1 08 80; EOS[1] 1F 06 00 04 06 E1 08 A8; EOS[1] 1F 06 00 05 06 E0 08 D1; +19 more		
+sem_LoadStigmaData2		321		only 5.26	EOS[1] 1F 06 00 00 08 02 09 4C; EOS[1] 1F 06 00 01 08 00 08 00; EOS[1] 1F 06 00 02 07 31 08 72; EOS[1] 1F 06 00 03 06 E1 08 80; EOS[1] 1F 06 00 04 06 E1 08 A8; EOS[1] 1F 06 00 05 08 00 08 00; +19 more		
+sem_LoadUserFile	p	323	295	DIFFERENT	C4 00; C5 04; C5 07; C6 11; C8 32; C8 33; +19 more	R semmgr.ini [USER] PATH; R seminfo.ini [IMS] SIGNAL; R seminfo.ini [OL] WDCORRECT; R seminfo.ini [SCAN] EXPMODE; R seminfo.ini [AVERAGE] SCAN1; R seminfo.ini [AVERAGE] SCAN2; R seminfo.ini [AVERAGE] SCAN3; R seminfo.ini [AVERAGE] VIEW; R semmgr.ini [GUNBIAS] LOAD; R semmgr.ini [STIGMA] LOAD; R semmgr.ini [AFCALIN] LOAD; R seminfo.ini [GUN] FILAMENT; R seminfo.ini [GUNALIN] TILT-X; R seminfo.ini [GUNALIN] TILT-Y; R seminfo.ini [GUNALIN] SHIFT-X; R seminfo.ini [GUNALIN] SHIFT-Y; R seminfo.ini [OL] COARSE; R seminfo.ini [OL] FINE; R seminfo.ini [OL] DFCMODE; R seminfo.ini [OL] DFC; R seminfo.ini [AFC] AFC; R seminfo.ini [SCAN] SRTMODE; R seminfo.ini [SCAN] SRTANGLE; R seminfo.ini [SCAN] WDLINK; R seminfo.ini [FINESHIFT] FINESHIFT-X; R seminfo.ini [FINESHIFT] FINESHIFT-Y; R seminfo.ini [GUN] ACCV; R seminfo.ini [STIGMA] STIG-X; R seminfo.ini [STIGMA] STIG-Y; R seminfo.ini [STAGE] X; R seminfo.ini [STAGE] Y; R seminfo.ini [STAGE] T; R seminfo.ini [STAGE] Z; R seminfo.ini [STAGE] R	Jsm5000, SEMMGR32
+sem_MoveImage	ip	324		only 5.26	..; (more or less with the value)	R adjust.ini [STAGE] MAGXOFF; R adjust.ini [STAGE] MAGYOFF	Jsm5000
+sem_OLCLReset		325	296	same	EOS[1] 48 01		Jsm5000, tools (14)
+sem_PaletteChanged		326	297	same			Jsm5000
+sem_PresetAfcAlin		327	298	same	EOS[1] 1F 05		tools: adjAfc32, adjBcx32
+sem_PresetBcxAdjData		328	299	same		W adjust.ini [BCX] SPOT1HOFF; W adjust.ini [BCX] SPOT1VOFF; W adjust.ini [BCX] SPOT2HOFF; W adjust.ini [BCX] SPOT2VOFF; W adjust.ini [BCX] LINE10HOFF; W adjust.ini [BCX] LINE10VOFF; W adjust.ini [BCX] LINE10VGAIN; W adjust.ini [BCX] LINE80HOFF; W adjust.ini [BCX] LINE80VOFF; W adjust.ini [BCX] LINE80VGAIN	tools: adjAfc32, adjBcx32
+sem_PresetBeiData		329	300	same		W adjust.ini [BEIW2] *; W adjust.ini [BEIW3] *	tools (10)
+sem_PresetGunBias		330	301	same	HT[0] 1F 02		tools (8)
+sem_PresetGunBiasData	iii	331	302	same	HT[1] 1F 01 00 34 00 .. 00 ..		tools (8)
+sem_PresetLbgGunBias		332	303	same	HT[0] 1F 0B		
+sem_PresetLbgGunBiasData	iii	333	304	same	HT[1] 1F 0A 00 34 00 .. 00 ..		
+sem_PresetOLWDOffset		334	305	same	EOS[1] 1E 04		tools: FET1, OLWD32, SWobb32, adjAfc32, adjBcx32
+sem_PresetScanMagAdjData	i	335	306	same		W adjust.ini [*] *; R adjust.ini [MAG] *; W adjust.ini [MAG] *; W adjust.ini [PHOTO2] *; W adjust.ini [PHOTO1] *; W adjust.ini [PHOTO3] *; R adjust.ini [PHOTO2] *; W adjust.ini [SLOW3] *; W adjust.ini [SLOW1] *	tools (8)
+sem_PresetSrtAdjData		336	307	same		W adjust.ini [SRT] *	tools: AdjSrt32
+sem_PresetStigma		337	308	same	EOS[1] 1F 08		tools: adjAfc32, adjBcx32
+sem_ReleaseValveLock		338	309	same	LV[0] 71 03 00 00		Jsm5000
+sem_ReqLvTableData		339	310	same	LV[0] 71 41 FF		SEMMGR32
+sem_ReqRomVersion		340	311	DIFFERENT	FIS[0] 6F 20; DE 00; AUTO[0] 6F 21; DE 01; EOS[0] 6F 22; DE 02; +14 more		
+sem_ReqVacuumStatus		341	312	same	EVAC[1] 63 FF; EVAC[1] 65 FF; EVAC[1] 64 FF		Jsm5000
+sem_ReqVideoAD		342	313	same	AUTO[1] 1E 07 00 01		tools (8)
+sem_ReqZsensorAD		343	314	same	AUTO[1] 1E 07 00 00		tools (9)
+sem_ResetBcxAdjBeamMode		344	315	same			tools: adjAfc32, adjBcx32
+sem_ResetBcxBeamMode		345	316	same	OPTION[0] 72 00 00 00		Jsm5000, SEMMGR32
+sem_ResetFineShift		346	317	same	EOS[0] 4C 80		Jsm5000, OKB, SEMMGR32, tools (18)
+sem_ResetGunBias		347	318	same	C7 00; HT[0] 1F 82		Jsm5000
+sem_ResetHtWaitMode		348	319	same			SEMMGR32
+sem_ResetStigma		349	320	same	EOS[1] 58 01		Jsm5000, tools: adjAfc32, adjBcx32, adjstig32
+sem_ReviseBeiAcbData		350	321	same	C8 87; C8 82; C8 80; +15 more		SEMMGR32
+sem_ReviseFilterMode		351	322	same			SEMMGR32
+sem_ReviseSuppressData		352	323	same	EOS[1] 18 00 0F FF		SEMMGR32
+sem_SaveAutoData	i	353	324	DIFFERENT	AUTO[0] 6E .. 00 01; CE 83; +19 more		
+sem_SaveBrightness		354	325	same	C8 82; C8 81; +1 more		SEMMGR32
+_sem_SaveBrtFine@0		355	326	same	C8 82		SEMMGR32
+sem_SaveContrast		356	327	same	C8 82; C8 80		SEMMGR32
+sem_SaveDlg	-	357	328	not run		R semmgr.ini [File Dialog] InitDir; R semmgr.ini [File Dialog] DefExt; R semmgr.ini [File Dialog] Title; R semmgr.ini [File Dialog] Filter; R semmgr.ini [File Dialog] FilterIndex; W semmgr.ini [File Dialog] InitDir; W semmgr.ini [File Dialog] Include; R semmgr.ini [File Dialog] CheckBoxText; R semmgr.ini [File Dialog] Include	Jsm5000, tools: adjAfc32, adjBcx32, adjstig32
+sem_SaveSemData		358	329	same	EOS[0] 40 08 0F 02 00 01 42; CE 81; +19 more		
+_sem_SaveSpotSizeData@4	i	359	330	same	C8 82	W seminfo.ini [CL] *	SEMMGR32
+sem_SaveSuppress		360	331	same	C8 82		SEMMGR32
+sem_SendTestCom	p	361		only 5.26			
+sem_SetAbsCommMode		370	340	same			SEMMGR32, tools (11)
+sem_SetAcbAdjCompoBrt	i	371	341	same	AUTO[0] 1E 0D 85 35 82 34 .. 34	W adjust.ini [ACBADJ] COMPOBRT; R adjust.ini [ACBADJ] SEICONT; R adjust.ini [ACBADJ] SEIBRT; R adjust.ini [ACBADJ] TOPOCONT; R adjust.ini [ACBADJ] TOPOBRT; R adjust.ini [ACBADJ] COMPOCONT; R adjust.ini [ACBADJ] COMPOBRT	tools (8)
+sem_SetAcbAdjCompoCont	i	372	342	same	AUTO[0] 1E 0D 85 35 82 34 82 ..	W adjust.ini [ACBADJ] COMPOCONT; R adjust.ini [ACBADJ] SEICONT; R adjust.ini [ACBADJ] SEIBRT; R adjust.ini [ACBADJ] TOPOCONT; R adjust.ini [ACBADJ] TOPOBRT; R adjust.ini [ACBADJ] COMPOCONT; R adjust.ini [ACBADJ] COMPOBRT	tools (8)
+sem_SetAcbAdjSeiBrt	i	373	343	same	AUTO[0] 1E 0D .. 35 82 34 82 34	W adjust.ini [ACBADJ] SEIBRT; R adjust.ini [ACBADJ] SEICONT; R adjust.ini [ACBADJ] SEIBRT; R adjust.ini [ACBADJ] TOPOCONT; R adjust.ini [ACBADJ] TOPOBRT; R adjust.ini [ACBADJ] COMPOCONT; R adjust.ini [ACBADJ] COMPOBRT	tools (8)
+sem_SetAcbAdjSeiCont	i	374	344	same	AUTO[0] 1E 0D 85 .. 82 34 82 34	W adjust.ini [ACBADJ] SEICONT; R adjust.ini [ACBADJ] SEICONT; R adjust.ini [ACBADJ] SEIBRT; R adjust.ini [ACBADJ] TOPOCONT; R adjust.ini [ACBADJ] TOPOBRT; R adjust.ini [ACBADJ] COMPOCONT; R adjust.ini [ACBADJ] COMPOBRT	tools (8)
+sem_SetAcbAdjTopoBrt	i	375	345	same	AUTO[0] 1E 0D 85 35 .. 34 82 34	W adjust.ini [ACBADJ] TOPOBRT; R adjust.ini [ACBADJ] SEICONT; R adjust.ini [ACBADJ] SEIBRT; R adjust.ini [ACBADJ] TOPOCONT; R adjust.ini [ACBADJ] TOPOBRT; R adjust.ini [ACBADJ] COMPOCONT; R adjust.ini [ACBADJ] COMPOBRT	tools (8)
+sem_SetAcbAdjTopoCont	i	376	346	same	AUTO[0] 1E 0D 85 35 82 .. 82 34	W adjust.ini [ACBADJ] TOPOCONT; R adjust.ini [ACBADJ] SEICONT; R adjust.ini [ACBADJ] SEIBRT; R adjust.ini [ACBADJ] TOPOCONT; R adjust.ini [ACBADJ] TOPOBRT; R adjust.ini [ACBADJ] COMPOCONT; R adjust.ini [ACBADJ] COMPOBRT	tools (8)
+sem_SetACBBrtAbs	i	362	332	same	AUTO[0] 1B ..	W seminfo.ini [ACB] BRIGHTNESS; R seminfo.ini [ACB] CONTRAST; R seminfo.ini [ACB] BRIGHTNESS	Jsm5000, tools (11)
+sem_SetACBBrtRel	i	363	333	same	AUTO[0] 1B ..	R seminfo.ini [ACB] BRIGHTNESS; W seminfo.ini [ACB] BRIGHTNESS; R seminfo.ini [ACB] CONTRAST	Jsm5000, tools (11)
+sem_SetACBContAbs	i	364	334	same	AUTO[0] 1B ..	W seminfo.ini [ACB] CONTRAST; R seminfo.ini [ACB] CONTRAST; R seminfo.ini [ACB] BRIGHTNESS	Jsm5000, tools (11)
+sem_SetACBContRel	i	365	335	same	AUTO[0] 1B ..	R seminfo.ini [ACB] CONTRAST; W seminfo.ini [ACB] CONTRAST; R seminfo.ini [ACB] BRIGHTNESS	Jsm5000, tools (11)
+sem_SetAccvAbs	i	377	347	same	HT[1] 00 34		Jsm5000, tools (17)
+sem_SetAccvAutoMode	i	378	348	same	AUTO[0] 55 ..	W seminfo.ini [ACCV] ACB; W seminfo.ini [ACCV] AFD; R seminfo.ini [AFD] ACB; R seminfo.ini [ASD] ACB; R seminfo.ini [ASD] AFD; R seminfo.ini [ACCV] ACB; R seminfo.ini [ACCV] AFD; R seminfo.ini [PHOTO] ACB; R seminfo.ini [PHOTO] AFD	Jsm5000, tools (11)
+sem_SetAccvDispMode	i	379	349	same	PRD[0] 70 50 .. 00	W seminfo.ini [PHOTODATA] ACCV; R seminfo.ini [PHOTODATA] ACCV; R seminfo.ini [PHOTODATA] MAG; R seminfo.ini [PHOTODATA] MICRON; R seminfo.ini [PHOTODATA] NUMBER; R seminfo.ini [PHOTODATA] TITLE; R seminfo.ini [PHOTODATA] BACK; R seminfo.ini [PHOTODATA] AUTOINC; R seminfo.ini [PHOTODATA] TITLETYPE	Jsm5000, SEMMGR32, tools (11)
+sem_SetAccvRel	i	380	350	same	HT[1] 20 ..		Jsm5000, tools (17)
+sem_SetAdj1Rel		381	351	same			
+sem_SetAdj2Rel		382	352	same			
+sem_SetAdj3Rel		383	353	same			
+sem_SetAdjMode	i	384	354	same	EOS[0] 40 81 00 01 00 ..		
+sem_SetAfcAbs	i	385	355	same	EOS[1] 10 00 .. ..		tools (9)
+sem_SetAfcAlinPos	ii	386	356	same	EOS[1] 1F 04 00 ..		tools: adjAfc32, adjBcx32
+sem_SetAfcAlinXAbs	i	387	357	same	EOS[1] 11 ..		tools: adjAfc32, adjBcx32
+sem_SetAfcAlinXRel	i	388	358	same	EOS[1] 31 ..		tools: adjAfc32, adjBcx32
+sem_SetAfcAlinYAbs	i	389	359	same	EOS[1] 12 ..		tools: adjAfc32, adjBcx32
+sem_SetAfcAlinYRel	i	390	360	same	EOS[1] 32 ..		tools: adjAfc32, adjBcx32
+sem_SetAfcRel	i	391	361	same	EOS[1] 30 ..		tools: SVC2_32, adjAfc32, adjBcx32
+sem_SetAfcWobb	i	392	362	same	EOS[1] 4D ..		tools (8)
+sem_SetAFDMode	i	366	336	same	AUTO[0] 55 ..	W seminfo.ini [AFD] ACB; R seminfo.ini [AFD] ACB; R seminfo.ini [ASD] ACB; R seminfo.ini [ASD] AFD; R seminfo.ini [ACCV] ACB; R seminfo.ini [ACCV] AFD; R seminfo.ini [PHOTO] ACB; R seminfo.ini [PHOTO] AFD	Jsm5000, tools (17)
+sem_SetAfdThresholdAbs	i	393	363	same			tools (8)
+sem_SetAfdThresholdAdj	i	394	364	same		W adjust.ini [AFDTHRESHOLD] THRESHOLD; R adjust.ini [AFDSHRESHOLD] THRESHOLD	tools (8)
+sem_SetAfdThresholdRel	i	395	365	same			tools (8)
+sem_SetAFTMode	i	367	337	same	EOS[0] 40 02 02 02 00 .. ..		Jsm5000
+sem_SetAGCType	i	368	338	same	AUTO[0] 6A ..		Jsm5000
+sem_SetASDMode	i	369	339	same	AUTO[0] 55 ..	W seminfo.ini [ASD] ACB; W seminfo.ini [ASD] AFD; R seminfo.ini [AFD] ACB; R seminfo.ini [ASD] ACB; R seminfo.ini [ASD] AFD; R seminfo.ini [ACCV] ACB; R seminfo.ini [ACCV] AFD; R seminfo.ini [PHOTO] ACB; R seminfo.ini [PHOTO] AFD	Jsm5000, tools (11)
+sem_SetAutoIncMode	i	396	366	same	PRD[0] 70 50 1F ..	W seminfo.ini [PHOTODATA] AUTOINC; R seminfo.ini [PHOTODATA] ACCV; R seminfo.ini [PHOTODATA] MAG; R seminfo.ini [PHOTODATA] MICRON; R seminfo.ini [PHOTODATA] NUMBER; R seminfo.ini [PHOTODATA] TITLE; R seminfo.ini [PHOTODATA] BACK; R seminfo.ini [PHOTODATA] AUTOINC; R seminfo.ini [PHOTODATA] TITLETYPE	Jsm5000, SEMMGR32, tools (11)
+sem_SetAutoMode	i	397	367	same			SEMMGR32
+sem_SetAutoScanFreeze		398	368	same	C3 < 06 00; EOS[0] 56 01; C2 01 00 00 01		SEMMGR32
+sem_SetAutoVideoGainAbs	i	399	369	same	AUTO[1] 1E 06 01 ..		tools (8)
+sem_SetAutoVideoGainRel	i	400	370	same	AUTO[1] 1E 06 01 ..	R adjust.ini [AUTOVIDEO] GAIN	tools (8)
+sem_SetAutoVideoOffsetAbs	i	401	371	same	AUTO[1] 1E 06 00 ..		tools (8)
+sem_SetAutoVideoOffsetRel	i	402	372	same	AUTO[1] 1E 06 00 ..	R adjust.ini [AUTOVIDEO] OFFSET	tools (8)
+sem_SetAverage	ii	403	373	DIFFERENT	..; (more or less with the value)	W seminfo.ini [AVERAGE] VIEW; W seminfo.ini [AVERAGE] SCAN1; W seminfo.ini [AVERAGE] SCAN2; W seminfo.ini [AVERAGE] SCAN3; R seminfo.ini [SCAN] SCAN3SPEED; R seminfo.ini [SCAN] SCAN4SPEED	Jsm5000, SEMMGR32, tools (11)
+sem_SetBackgroundMode	i	404	374	same	PRD[0] 70 50 1F ..	W seminfo.ini [PHOTODATA] BACK; R seminfo.ini [PHOTODATA] ACCV; R seminfo.ini [PHOTODATA] MAG; R seminfo.ini [PHOTODATA] MICRON; R seminfo.ini [PHOTODATA] NUMBER; R seminfo.ini [PHOTODATA] TITLE; R seminfo.ini [PHOTODATA] BACK; R seminfo.ini [PHOTODATA] AUTOINC; R seminfo.ini [PHOTODATA] TITLETYPE	Jsm5000, SEMMGR32, tools (11)
+sem_SetBcxAdj	i	405	375	same	.. .. .. 00 00; (more or less with the value)		tools: adjAfc32, adjBcx32
+sem_SetBcxAdjBeamMode		406	376	same			tools: adjAfc32, adjBcx32
+sem_SetBcxAdjCurCenter		407	377	same			tools: adjAfc32, adjBcx32
+sem_SetBcxAdjCurHor	i	408	378	same			tools: adjAfc32, adjBcx32
+sem_SetBcxAdjCurHorWidth	i	409	379	same			tools: adjAfc32, adjBcx32
+sem_SetBcxAdjCurVert	i	410	380	same			tools: adjAfc32, adjBcx32
+sem_SetBcxAdjCurVertWidth	i	411	381	same			tools: adjAfc32, adjBcx32
+sem_SetBcxAdjLineSpeed	i	412	382	same			tools: adjAfc32, adjBcx32
+sem_SetBcxAdjLineType	i	413	383	same			tools: adjAfc32, adjBcx32
+sem_SetBcxAdjPos	i	414	384	same			tools: adjBcx32
+sem_SetBcxAdjSpotPosType	i	415	385	same		R adjust.ini [BCX] SPOT1HOFF; R adjust.ini [BCX] SPOT1VOFF; R adjust.ini [BCX] SPOT2HOFF; R adjust.ini [BCX] SPOT2VOFF	tools: adjAfc32, adjBcx32
+sem_SetBcxAdjType	i	416	386	same	.. .. .. .. ..; C3 < 05 .. 00; (more or less with the value)	R adjust.ini [BCX] SPOT1HOFF; R adjust.ini [BCX] SPOT1VOFF; R adjust.ini [BCX] SPOT2HOFF; R adjust.ini [BCX] SPOT2VOFF; R adjust.ini [BCX] LINE10HOFF; R adjust.ini [BCX] LINE10VOFF; R adjust.ini [BCX] LINE10VGAIN	tools: adjAfc32, adjBcx32
+sem_SetBcxArea	p	417	387	DIFFERENT	C3 < 06 00; C3 < 07 00; C2 00 00 00 01; C8 82; EOS[1] 51 03; +8 more		Jsm5000, SEMMGR32
+sem_SetBcxHorGainAbs	iii	418	388	same			tools: adjAfc32, adjBcx32
+sem_SetBcxHorOffsetAbs	iii	419	389	same			tools: adjAfc32, adjBcx32
+sem_SetBcxLine	p	420	390	same	C3 < 06 00; C3 < 07 00; C2 00 00 00 0D; OPTION[0] 72 04 07 06; OPTION[0] 9A 00 00 02; OPTION[0] 72 01 00 00; +3 more	R adjust.ini [BCX] LINE10HOFF; R adjust.ini [BCX] LINE10VOFF; R adjust.ini [BCX] LINE10VGAIN; R adjust.ini [BCX] LINE80HOFF; R adjust.ini [BCX] LINE80VOFF; R adjust.ini [BCX] LINE80VGAIN	Jsm5000, SEMMGR32
+sem_SetBcxMode	i	421	391	same	..		Jsm5000, SEMMGR32
+sem_SetBcxSpot	p	422	392	same	OPTION[0] 99 00 00 01; OPTION[0] 9A 00 00 02; OPTION[0] 72 01 00 01; OPTION[0] 72 00 00 01		Jsm5000, SEMMGR32
+sem_SetBcxVertGainAbs	iii	423	393	same			tools: adjAfc32, adjBcx32
+sem_SetBcxVertOffsetAbs	iii	424	394	same			tools: adjAfc32, adjBcx32
+sem_SetBeamBlank	i	425	395	same	EOS[1] 47 ..		Jsm5000, SEMMGR32, tools (11)
+sem_SetBeiAdjustMode	i	426	396	same	.. .. 00 .. ..; (more or less with the value)		tools (10)
+sem_SetBeiBrtMode	i	427	397	same			Jsm5000, tools (8)
+sem_SetBeiRange	i	428	398	same	C8 82; EOS[1] 15 00 .. ..		tools (10)
+sem_SetBeiType	i	429	399	same			
+sem_SetBrtAbs	i	430	400	same	C8 82; EOS[1] 16 00 .. ..		Jsm5000, SEMMGR32, tools (18)
+sem_SetBrtCrsRel	i	431	401	same	C8 82; EOS[1] 36 ..		Jsm5000
+sem_SetBrtFineRel	i	432	402	same	EOS[1] 36 ..		Jsm5000, OKB
+sem_SetBrtRel	i	433	403	same	EOS[1] 36 ..		Jsm5000, tools (18)
+sem_SetBuzzer	i	434	404	same			Jsm5000
+sem_SetCbkAddr		440	408	same			tools (19)
+sem_SetCharData	piii	441	409	same	.. .. .. .. .. .. ..; PRD[0] 70 40 00 30 00 .. 00 ..		Jsm5000, tools (11)
+sem_SetCharDataEx	pp	442	410	same	C3 < 03 00 03 01 02; PRD[0] 70 40 00 03 00 01 00 02		SEMMGR32
+sem_SetCLAbs	i	435	405	same	EOS[1] 08 00 .. ..		Jsm5000, tools (18)
+sem_SetCLAbsEx	i	436	406	same	..		Jsm5000, tools (11)
+sem_SetClAlinPos	i	443	411	same	C3 < 05 01 00 A0; C3 < 05 02 00 A0; C3 < 05 03 00 78; C3 < 05 04 00 78		tools: Cursor32
+sem_SetCLCrsRel	i	437		only 5.26	EOS[1] 28 ..		Jsm5000
+sem_SetCLFineRel	i	438		only 5.26	EOS[1] 08 01 .. ..		Jsm5000
+sem_SetCLRel	i	439	407	same	EOS[1] 28 ..		Jsm5000, tools (18)
+sem_SetCmdChr	p	444	412	same	EOS[0] 40 20 0A 03 00 00 01 0D		
+sem_SetCollectorMode	i	445		only 5.26	HT[1] 69 ..	W seminfo.ini [IMS] COLLECTORVOLTAGE	Jsm5000
+sem_SetContAbs	i	446	413	same	C8 82; EOS[1] 15 00 .. ..		Jsm5000, tools (18)
+sem_SetContCrsRel	i	447	414	same	C8 82; EOS[1] 35 ..		Jsm5000
+sem_SetContFineRel	i	448	415	same	C8 82; EOS[1] 35 ..		Jsm5000, OKB
+sem_SetContRel	i	449	416	same	C8 82; EOS[1] 35 ..		Jsm5000, tools (18)
+sem_SetDetector	ii	451	418	same	..; (more or less with the value)	W seminfo.ini [SEI] CONTRAST; W seminfo.ini [SEI] BRIGHTNESS; W seminfo.ini [REF] CONTRAST; W seminfo.ini [REF] BRIGHTNESS; W seminfo.ini [TOPO] CONTRAST; W seminfo.ini [TOPO] BRIGHTNESS; W seminfo.ini [COMPO] CONTRAST; W seminfo.ini [COMPO] SUPPRESS; W seminfo.ini [COMPO] BRIGHTNESS; W seminfo.ini [SHADOW] CONTRAST; W seminfo.ini [SHADOW] SUPPRESS; W seminfo.ini [SHADOW] BRIGHTNESS; W seminfo.ini [BEIW] SHADOWLEVEL; W seminfo.ini [AUX] CONTRAST; W seminfo.ini [AUX] BRIGHTNESS	
+sem_SetDfu	i	452	419	same	EOS[1] 4A ..		Jsm5000, tools (11)
+sem_SetDfuLevelAbs	i	453	420	same	EOS[0] 0C ..		Jsm5000, tools (11)
+sem_SetDfuLevelRel	i	454	421	same	EOS[1] 2C ..		Jsm5000, tools (11)
+sem_SetDIBHandle	i	450	417	same			Jsm5000, SEMMGR32, tools: AdjImage, adjAfc32, adjBcx32, adjstig32
+sem_SetDirDlg	-	455	422	not run			
+_sem_SetEdsiHandle@4	i	456	423	same			
+sem_SetEmpMode	i	457	424	same	LBG[0] 77 ..		Jsm5000, SEMMGR32
+sem_SetEsitfCh	i	458	425	same	..		Jsm5000
+sem_SetEsitfExt	i	459	426	same	..		Jsm5000
+sem_SetEvacOperationMode	i	460	427	same	EVAC[0] 77 ..		Jsm5000, SEMMGR32
+sem_SetEvacSysType	i	461		only 5.26	F0[0] 65 ..		
+sem_SetExpAdjBrtData	i	462	428	same	..	W adjust.ini [EXP] BRIGHTNESS; R adjust.ini [EXP] CONTRAST	tools (8)
+sem_SetExpAdjContData	i	463	429	same	..	W adjust.ini [EXP] CONTRAST; R adjust.ini [EXP] BRIGHTNESS	tools (8)
+sem_SetExpMode	i	464	430	same	C2 02 00 .. ..	W seminfo.ini [SCAN] EXPMODE	Jsm5000, SEMMGR32, tools: adjAfc32, adjBcx32, adjstig32
+sem_SetFilaAbs	i	465	431	same	C7 00; C6 10; HT[1] 01 ..		Jsm5000, tools (18)
+sem_SetFilaMode	i	466	432	DIFFERENT	C4 01		Jsm5000
+sem_SetFilaRel	i	467	433	same	C7 00; C6 10; HT[1] 21 ..		Jsm5000, tools (18)
+sem_SetFilter	i	468	434	same	EOS[1] 51 ..		tools (10)
+sem_SetFineShiftData		469	435	same	C8 60; C8 61		SEMMGR32
+sem_SetFineShiftPoint	ii	470	436	same	EOS[0] 3D .. 00 ..	R adjust.ini [FINESHIFT] ANGLE	Jsm5000, OKB, tools (18)
+sem_SetFineShiftXAbs	i	471	437	same	EOS[1] 0E 00 .. ..		Jsm5000, SEMMGR32, tools (18)
+sem_SetFineShiftXRel	i	472	438	same	EOS[1] 2E ..		Jsm5000, tools (18)
+sem_SetFineShiftXYRel	ff	473	439	DIFFERENT	EOS[1] 0E 01 .. .. .. ..		SEMMGR32
+sem_SetFineShiftYAbs	i	474	440	same	EOS[1] 0F 00 .. ..		Jsm5000, SEMMGR32, tools (18)
+sem_SetFineShiftYRel	i	475	441	same	EOS[1] 2F ..		Jsm5000, tools (18)
+sem_SetFreeze	i	476	442	DIFFERENT	..; (more or less with the value)		Jsm5000, SEMMGR32, tools: adjAfc32, adjBcx32, adjstig32
+sem_SetFreezeEx	ii	477		only 5.26	..; (more or less with the value)		Jsm5000
+sem_SetFreezeMode	i	478	443	DIFFERENT	CE 03; .. ..; .. .. ..; .. .. .. 00; C3 < .. ..; +4 more; (more or less with the value)		Jsm5000, SEMMGR32, tools (11)
+sem_SetGain	i	479	444	DIFFERENT	EOS[1] 51 ..		tools: adjAfc32, adjBcx32
+sem_SetGuiHandle	i	480	445	same			Jsm5000, tools: AdjImage
+sem_SetGunAlinShiftXAbs	i	481	446	same	EOS[1] 05 ..		Jsm5000, tools (18)
+sem_SetGunAlinShiftXRel	i	482	447	same	EOS[1] 25 ..		Jsm5000, tools (18)
+sem_SetGunAlinShiftYAbs	i	483	448	same	EOS[1] 07 ..		Jsm5000, tools (18)
+sem_SetGunAlinShiftYRel	i	484	449	same	EOS[1] 27 ..		Jsm5000, tools (18)
+sem_SetGunAlinTiltXAbs	i	485	450	same	EOS[1] 04 ..		Jsm5000, tools (18)
+sem_SetGunAlinTiltXRel	i	486	451	same	EOS[1] 24 ..		Jsm5000, tools (18)
+sem_SetGunAlinTiltYAbs	i	487	452	same	EOS[1] 06 ..		Jsm5000, tools (18)
+sem_SetGunAlinTiltYRel	i	488	453	same	EOS[1] 26 ..		Jsm5000, tools (18)
+sem_SetGunBiasCrsAbs	i	489	454	same	HT[1] 02 ..		tools (8)
+sem_SetGunBiasCrsRel	i	490	455	same	HT[1] 22 ..		Jsm5000, tools (8)
+sem_SetGunBiasFineAbs	i	491	456	same	HT[1] 03 ..		tools (8)
+sem_SetGunBiasFineRel	i	492	457	same	HT[1] 23 ..		Jsm5000, tools (8)
+_sem_SetHdacAbs@4	i	494		only 5.26			
+sem_SetHolderType	i	495	459	same		W seminfo.ini [STAGE] HOLDER	SEMMGR32
+sem_SetHT	i	493	458	same	HT[1] 40 ..		Jsm5000, tools (20)
+sem_SetHvLvSig	i	496	460	same			
+sem_SetImageDataFlag	i	497		only 5.26			Jsm5000
+sem_SetIms	i	498	461	DIFFERENT	CE 03; C3 < 08 00; C3 < 07 00; (more or less with the value)	W seminfo.ini [IMS] SIGNAL; R seminfo.ini [*] CONTRAST; R seminfo.ini [*] BRIGHTNESS; R seminfo.ini [*] SUPPRESS; R seminfo.ini [BEIW] SHADOWLEVEL; R seminfo.ini [SCAN] SCAN3SPEED; R seminfo.ini [SCAN] SCAN4SPEED; R seminfo.ini [CL] *	SEMMGR32, tools (14)
+sem_SetImsEx	ii	499		only 5.26	CE 03; C3 < 08 00; C3 < 07 00; (more or less with the value)	W seminfo.ini [IMS] SIGNAL; R seminfo.ini [*] CONTRAST; R seminfo.ini [*] BRIGHTNESS; R seminfo.ini [*] SUPPRESS; R seminfo.ini [BEIW] SHADOWLEVEL; R seminfo.ini [SCAN] SCAN3SPEED; R seminfo.ini [SCAN] SCAN4SPEED; R seminfo.ini [CL] *	Jsm5000
+sem_SetInitFlag	i	500		only 5.26			SEMMGR32
+sem_SetInstMagData	ii	501	462	same		W seminfo.ini [SCAN] *	Jsm5000, tools (11)
+sem_SetInstMagMode	i	502	463	same	CE 03; EOS[1] 0D ..	R seminfo.ini [SCAN] MAG; R seminfo.ini [SCAN] INSTMAG5	Jsm5000, OKB, tools (11)
+sem_SetIntegrationMode	ii	504		only 5.26	..; (more or less with the value)	W seminfo.ini [INTEGRATION] VIEW; W seminfo.ini [INTEGRATION] SCAN1; W seminfo.ini [INTEGRATION] SCAN2; W seminfo.ini [INTEGRATION] SCAN3; R seminfo.ini [SCAN] SCAN3SPEED; R seminfo.ini [SCAN] SCAN4SPEED	
+sem_SetIntegThreshold	i	503		only 5.26		W seminfo.ini [INTEGRATION] THRESHOLD	
+sem_SetLastPos	p	505	464	same			
+sem_SetLineScanMode	i	506	465	same	..		SEMMGR32
+sem_SetLogData		507	466	same			
+sem_SetLvAdjTable		508	467	same	LV[0] 71 40 00 11 09; LV[0] 71 40 01 1D 11; LV[0] 71 40 02 2D 1A; LV[0] 71 40 03 35 1F; LV[0] 71 40 04 46 21; LV[0] 71 40 05 52 27; +19 more	R adjust.ini [LV] *	tools: Lvadj32
+sem_SetMagAbs	i	509	468	same	EOS[1] 0D ..		Jsm5000, SEMMGR32, tools (13)
+sem_SetMagData	i	510	469	same			SEMMGR32
+sem_SetMagDispMode	i	511	470	same	PRD[0] 70 50 .. 00	W seminfo.ini [PHOTODATA] MAG; R seminfo.ini [PHOTODATA] ACCV; R seminfo.ini [PHOTODATA] MAG; R seminfo.ini [PHOTODATA] MICRON; R seminfo.ini [PHOTODATA] NUMBER; R seminfo.ini [PHOTODATA] TITLE; R seminfo.ini [PHOTODATA] BACK; R seminfo.ini [PHOTODATA] AUTOINC; R seminfo.ini [PHOTODATA] TITLETYPE	Jsm5000, SEMMGR32, tools (11)
+sem_SetMagHorGainAbs	i	512	471	same			tools (8)
+sem_SetMagHorGainRel	i	513	472	same			tools (8)
+sem_SetMagHorOffsetAbs	i	514	473	same			tools (8)
+sem_SetMagHorOffsetRel	i	515	474	same			tools (8)
+sem_SetMagRange	i	516	475	same			tools (8)
+sem_SetMagRatio	ii	517	476	same			SEMMGR32
+sem_SetMagRel	i	518	477	same	EOS[1] 2D ..		Jsm5000, OKB, SEMMGR32, tools (11)
+sem_SetMagVertGainAbs	i	519	478	same			tools (8)
+sem_SetMagVertGainRel	i	520	479	same			tools (8)
+sem_SetMagVertOffsetAbs	i	521	480	same			tools (8)
+sem_SetMagVertOffsetRel	i	522	481	same			tools (8)
+sem_SetManagerHandle	i	523	482	same			SEMMGR32
+sem_SetManualMode	i	524	483	same			SEMMGR32
+sem_SetMergeMode	i	525	484	same	..; (more or less with the value)		Jsm5000, tools: adjAfc32, adjBcx32, adjstig32
+sem_SetMicronDispMode	i	526	485	same	PRD[0] 70 50 .. 00	W seminfo.ini [PHOTODATA] MICRON; R seminfo.ini [PHOTODATA] ACCV; R seminfo.ini [PHOTODATA] MAG; R seminfo.ini [PHOTODATA] MICRON; R seminfo.ini [PHOTODATA] NUMBER; R seminfo.ini [PHOTODATA] TITLE; R seminfo.ini [PHOTODATA] BACK; R seminfo.ini [PHOTODATA] AUTOINC; R seminfo.ini [PHOTODATA] TITLETYPE	Jsm5000, SEMMGR32, tools (11)
+sem_SetMplMode	i	527		only 5.26	..		
+sem_SetMsHandle	i	528	486	same			MS
+sem_SetNote	ip	529	487	same			Jsm5000
+sem_SetNumDispMode	i	530	488	same	PRD[0] 70 50 .. 00	W seminfo.ini [PHOTODATA] NUMBER; R seminfo.ini [PHOTODATA] ACCV; R seminfo.ini [PHOTODATA] MAG; R seminfo.ini [PHOTODATA] MICRON; R seminfo.ini [PHOTODATA] NUMBER; R seminfo.ini [PHOTODATA] TITLE; R seminfo.ini [PHOTODATA] BACK; R seminfo.ini [PHOTODATA] AUTOINC; R seminfo.ini [PHOTODATA] TITLETYPE	Jsm5000, SEMMGR32, tools (11)
+sem_SetOkbHandle	i	536	494	same			OKB
+sem_SetOLCrsAbs	i	531	489	same	EOS[1] 09 00 .. ..		Jsm5000, tools (18)
+sem_SetOLCrsRel	i	532	490	same	EOS[1] 29 10 .. ..		Jsm5000, OKB, tools (18)
+sem_SetOLFineAbs	i	533	491	same	EOS[1] 09 01 .. ..		Jsm5000, tools (18)
+sem_SetOLFineRel	i	534	492	same	EOS[1] 29 10 .. ..		Jsm5000, OKB, tools (18)
+sem_SetOLWobb	i	535	493	DIFFERENT	.. ..; (more or less with the value)		Jsm5000, SEMMGR32, tools (17)
+sem_SetOperationMode	i	537	495	DIFFERENT	..		Jsm5000, tools: adjAfc32, adjBcx32, adjstig32
+sem_SetOrgPos	i	538	496	same			Jsm5000
+sem_SetOrificeDiam	i	539	497	same	LV[0] 71 02 .. ..		Jsm5000
+sem_SetPcdMode	i	540	498	same	OPTION[1] 73 ..		Jsm5000
+sem_SetPhotoAutoMode	i	541	499	same	AUTO[0] 55 ..	W seminfo.ini [PHOTO] ACB; W seminfo.ini [PHOTO] AFD; R seminfo.ini [AFD] ACB; R seminfo.ini [ASD] ACB; R seminfo.ini [ASD] AFD; R seminfo.ini [ACCV] ACB; R seminfo.ini [ACCV] AFD; R seminfo.ini [PHOTO] ACB; R seminfo.ini [PHOTO] AFD	Jsm5000, tools (11)
+sem_SetPhotoNumber	p	542	500	DIFFERENT	C3 < 01 01 01 00 90 82 04; PRD[0] 70 60 01 00 90 82	W seminfo.ini [PHOTODATA] NUMBERDATA	Jsm5000, SEMMGR32, tools (11)
+sem_SetPhotoSpeed	i	543	501	same		W seminfo.ini [SCAN] PHOTOSPEED	Jsm5000, tools (11)
+sem_SetPnuData	p	544	502	DIFFERENT	C3 < 01 06 FE 80; C3 < 01 05 34 87 0D 00 .. .. .. 00 .. .. ...; PRD[0] 70 70 00 34; PRD[0] 70 71 00 87; PRD[0] 70 72 0D 00 00 00; PRD[0] 70 73 20 20 20 20 20 20 20 20 20 20; +5 more		Jsm5000, SEMMGR32, tools: adjAfc32, adjBcx32, adjstig32
+sem_SetPolarity	i	545	503	same	EOS[1] 5C ..		Jsm5000, tools (8)
+sem_SetPrdCurMode	i	546	504	same	PRD[0] 70 ..; (more or less with the value)		
+sem_SetPrdCurXe	i	547	505	same	PRD[0] 99 01 .. ..		
+sem_SetPrdCurXs	i	548	506	same	PRD[0] 99 00 .. ..		
+sem_SetPrdCurYe	i	549	507	same	PRD[0] 9A 01 .. ..		
+sem_SetPrdCurYs	i	550	508	same	PRD[0] 9A 00 .. ..		
+sem_SetPressureAdjMode	i	551	509	same	LV[0] 71 00 .. ..		Jsm5000
+sem_SetPressureAuto	i	552	510	same	LV[0] 71 05 .. ..		Jsm5000
+sem_SetPressureManual	i	553	511	DIFFERENT	..		Jsm5000
+sem_SetPrintMode	i	554	512	same			SEMMGR32
+sem_SetRrd	i	555	513	same	EOS[1] 14 00 0F FF 08 00 08 00 0F FF		Jsm5000, tools (8)
+sem_SetRrdAngleAbs	i	556	514	same			Jsm5000, tools (8)
+sem_SetRrdAngleRel		557	515	same			Jsm5000, tools (8)
+sem_SetScan3	i	560		only 5.26		W seminfo.ini [SCAN] SCAN3SPEED; R seminfo.ini [SCAN] SCAN3SPEED; R seminfo.ini [SCAN] SCAN4SPEED	Jsm5000
+sem_SetScan3FreezeMode	i	561	516	same		W seminfo.ini [SCAN] SCAN3FREEZE	Jsm5000, tools (11)
+sem_SetScan4	i	562	517	same		W seminfo.ini [SCAN] SCAN4SPEED; R seminfo.ini [SCAN] SCAN3SPEED; R seminfo.ini [SCAN] SCAN4SPEED	Jsm5000, tools (11)
+sem_SetScan4FreezeMode	i	563	518	same		W seminfo.ini [SCAN] SCAN4FREEZE	Jsm5000, tools (11)
+sem_SetScanHorGain	iii	564		only 5.26	EOS[1] 1E 0A .. .. ..		
+sem_SetScanHorGainAbs	i	565	519	same			tools (8)
+sem_SetScanHorGainRel	i	566	520	same			tools (8)
+sem_SetScanHorOffset	iii	567		only 5.26	EOS[1] 1E 08 .. .. ..		
+sem_SetScanHorOffsetAbs	i	568	521	same			tools (8)
+sem_SetScanHorOffsetRel	i	569	522	same			tools (8)
+sem_SetScanMagAdj	i	570	523	same		R adjust.ini [MAG] *; R adjust.ini [*] *; R semmgr.ini [ADJUST] SCAN1PARAM; R semmgr.ini [ADJUST] SCAN2PARAM; R semmgr.ini [ADJUST] SCAN3PARAM; R adjust.ini [PHOTO2] *	tools (8)
+sem_SetScanMagAdjCur	i	571	524	same	C3 < 05 00 00; PRD[0] 70 10		tools (8)
+sem_SetScanMagAdjCurAspectMode	i	572	525	same	..; (more or less with the value)		tools (8)
+sem_SetScanMagAdjCurCenter		573	526	same	C3 < 05 01 00 A0; C3 < 05 02 00 A0; C3 < 05 03 00 78; C3 < 05 04 00 78		tools (8)
+sem_SetScanMagAdjCurHor	i	574	527	same	C3 < 05 01 .. ..; C3 < 05 02 .. ..; C3 < 05 03 00 78; C3 < 05 04 00 78		tools (8)
+sem_SetScanMagAdjCurMode	i	575	528	same	C3 < 05 .. 00; .. .. ..; (more or less with the value)		tools (8)
+sem_SetScanMagAdjCurScaleMode	i	576	529	same	C8 50; C3 < 05 01 00 A0; C3 < 05 02 00 A0; C3 < 05 03 00 78; C3 < 05 04 00 78; +2 more		tools (8)
+sem_SetScanMagAdjCurVert	i	577	530	same	C3 < 05 01 00 A0; C3 < 05 02 00 A0; C3 < 05 03 00 ..; C3 < 05 04 00 ..		tools (8)
+sem_SetScanMagAdjMode	i	578	531	same		R adjust.ini [*] *; R adjust.ini [MAG] *; R adjust.ini [PHOTO2] *	tools (8)
+sem_SetScanMagAdjPrdCurAddr		579	532	same	PRD[0] 99 00 00 00; PRD[0] 99 01 00 00; PRD[0] 9A 00 00 00; PRD[0] 9A 01 00 00		tools: Cursor32, Lvadj32
+sem_SetScanMagAdjPresetCur	i	580	533	same	..; (more or less with the value)	R semmgr.ini [ADJUST] CUR1MAG; R semmgr.ini [ADJUST] CUR1SIZE; R semmgr.ini [ADJUST] CUR2MAG; R semmgr.ini [ADJUST] CUR2SIZE; R semmgr.ini [ADJUST] CUR3MAG; R semmgr.ini [ADJUST] CUR3SIZE; R semmgr.ini [ADJUST] CUR4MAG; R semmgr.ini [ADJUST] CUR4SIZE	tools (8)
+sem_SetScanMagAdjPresetMode		581	534	same		R semmgr.ini [ADJUST] RANGE1MAG; R semmgr.ini [ADJUST] RANGE10MAG; R semmgr.ini [ADJUST] RANGE100MAG; R semmgr.ini [ADJUST] RANGE1000MAG	tools (8)
+sem_SetScanMagAdjXcurAbs	ii	582	535	same	C8 50; C3 < 05 01 00 A0; C3 < 05 02 00 A0; C3 < 05 03 00 78; C3 < 05 04 00 78		tools (8)
+sem_SetScanMagAdjXcurRel	i	583	536	same	..; (more or less with the value)		tools (8)
+sem_SetScanMagAdjYcurAbs	ii	584	537	same	C8 50; C3 < 05 01 00 A0; C3 < 05 02 00 A0; C3 < 05 03 00 78; C3 < 05 04 00 78		tools (8)
+sem_SetScanMagAdjYcurRel	i	585	538	same	..; (more or less with the value)		tools (8)
+sem_SetScanSpeed	i	586	539	DIFFERENT	CE 03; C8 37; (more or less with the value)	R seminfo.ini [SCAN] SCAN3SPEED; R seminfo.ini [SCAN] SCAN4SPEED	Jsm5000, SEMMGR32, tools (13)
+sem_SetScanSpeedEx	i	587	540	DIFFERENT	C8 37; (more or less with the value)	R seminfo.ini [AVERAGE] VIEW; R seminfo.ini [AVERAGE] SCAN1; R seminfo.ini [AVERAGE] SCAN2; R seminfo.ini [AVERAGE] SCAN3	tools (10)
+sem_SetScanVertGain	iii	588		only 5.26	EOS[1] 1E 0B .. .. ..		
+sem_SetScanVertGainAbs	i	589	541	same			tools (8)
+sem_SetScanVertGainRel	i	590	542	same			tools (8)
+sem_SetScanVertOffset	iii	591		only 5.26	EOS[1] 1E 09 .. .. ..		
+sem_SetScanVertOffsetAbs	i	592	543	same			tools (8)
+sem_SetScanVertOffsetRel	i	593	544	same			tools (8)
+sem_SetScsMode	i	594		only 5.26	.. ..; (more or less with the value)		Jsm5000, SEMMGR32
+sem_SetShadow	i	595	545	same	EOS[1] 50 ..		tools: adjAfc32, adjBcx32
+sem_SetShadowLevel	pii	596	546	same	EOS[1] 17 00 .. ..	W seminfo.ini [BEIW] SHADOWLEVEL	Jsm5000, tools (14)
+sem_SetSignal	i	597	547	same	C4 03		SEMMGR32
+sem_SetSnapShotParam	i	598		only 5.26	..		Jsm5000
+sem_SetSpotSize	i	599	548	same	..		
+sem_SetSrtAdj	i	600	549	same	..; (more or less with the value)	R adjust.ini [SRT] *	tools: AdjSrt32
+sem_SetSrtAdjHorRel	f	601	550	same	EOS[1] 14 00 .. .. 08 00 .. .. 0F FF		tools: AdjSrt32
+sem_SetSrtAdjMode	i	602	551	same	EOS[1] 14 00 .. .. .. .. .. .. .. ..		tools: AdjSrt32
+sem_SetSrtAdjVertRel	f	603	552	same	EOS[1] 14 00 0F FF .. .. 08 00 .. ..		tools: AdjSrt32
+sem_SetSSHandle	i	558		only 5.26			SEMMGR32
+sem_SetSSMode	i	559		only 5.26			Jsm5000
+sem_SetStageGuiHandle	i	604		only 5.26			
+sem_SetStageIms		605		only 5.26			SEMMGR32
+sem_SetStagePosAbs	p	606	553	same			SEMMGR32
+sem_SetStagePosRAbs	f	607	554	same			Jsm5000
+sem_SetStagePosRE	fi	608		only 5.26		R adjust.ini [STAGE] XOFF; R adjust.ini [STAGE] YOFF	
+sem_SetStagePosRel	p	610	556	same			
+sem_SetStagePosRRel	i	609	555	same			
+sem_SetStagePosTAbs	f	611	557	same			Jsm5000
+sem_SetStagePosTRel	i	612	558	same			
+sem_SetStagePosXAbs	f	613	559	same			Jsm5000
+sem_SetStagePosXRel	i	614	560	same			
+sem_SetStagePosXYAbs	ii	615	561	same			
+sem_SetStagePosXYRel	ii	616	562	same			Jsm5000, SEMMGR32
+sem_SetStagePosYAbs	f	617	563	same			Jsm5000
+sem_SetStagePosYRel	i	618	564	same			
+sem_SetStagePosZ		619	565	same			SEMMGR32
+sem_SetStagePosZAbs	f	620	566	same			Jsm5000
+sem_SetStagePosZRel	i	621	567	same			
+sem_SetStageType	i	622	568	same	EVAC[0] 78 ..	W seminfo.ini [STAGE] HOLDER; W seminfo.ini [STAGE] TYPE; R seminfo.ini [STAGE] BACKUPHOLDER; W seminfo.ini [STAGE] BACKUPHOLDER	Jsm5000
+sem_SetStgPosData	ii	623	569	same			SEMMGR32
+sem_SetStigmaPos	ii	632	578	same	EOS[1] 1F 07 00 ..		tools: adjAfc32, adjBcx32
+sem_SetStigXAbs	i	624	570	same	EOS[1] 0A 00 .. ..		Jsm5000, tools (18)
+sem_SetStigXCrsRel	i	625	571	same	EOS[1] 2A 02 .. ..		Jsm5000, tools (12)
+sem_SetStigXFineRel	i	626	572	same	EOS[1] 2A 02 .. ..		Jsm5000, OKB, tools (12)
+sem_SetStigXWobb	i	627	573	same	AUTO[0] 1E 15 00 ..		tools: BIAS32, FET1, OLWD32, SWobb32, Zsen32, auto_ad32
+sem_SetStigYAbs	i	628	574	same	EOS[1] 0B 00 .. ..		Jsm5000, tools (18)
+sem_SetStigYCrsRel	i	629	575	same	EOS[1] 2B 02 .. ..		Jsm5000, tools (12)
+sem_SetStigYFineRel	i	630	576	same	EOS[1] 2B 02 .. ..		Jsm5000, OKB, tools (12)
+sem_SetStigYWobb	i	631	577	same	AUTO[0] 1E 16 00 ..		tools: BIAS32, FET1, OLWD32, SWobb32, Zsen32, auto_ad32
+sem_SetSuppress	i	633	579	same	EOS[1] 18 00 .. ..		tools (16)
+sem_SetSuppressOff	i	634	580	same	EOS[1] 18 00 .. ..		tools (10)
+sem_SetTitleData	i	635	581	same	..; (more or less with the value)	W seminfo.ini [PHOTODATA] TITLEDATA	Jsm5000, SEMMGR32, tools (11)
+sem_SetTitleDispMode	i	636	582	same	PRD[0] 70 50 .. 00	W seminfo.ini [PHOTODATA] TITLE; R seminfo.ini [PHOTODATA] ACCV; R seminfo.ini [PHOTODATA] MAG; R seminfo.ini [PHOTODATA] MICRON; R seminfo.ini [PHOTODATA] NUMBER; R seminfo.ini [PHOTODATA] TITLE; R seminfo.ini [PHOTODATA] BACK; R seminfo.ini [PHOTODATA] AUTOINC; R seminfo.ini [PHOTODATA] TITLETYPE	Jsm5000, SEMMGR32, tools (11)
+sem_SetTitleDispType	i	637	583	same	PRD[0] 70 50 1F ..	W seminfo.ini [PHOTODATA] TITLETYPE; R seminfo.ini [PHOTODATA] ACCV; R seminfo.ini [PHOTODATA] MAG; R seminfo.ini [PHOTODATA] MICRON; R seminfo.ini [PHOTODATA] NUMBER; R seminfo.ini [PHOTODATA] TITLE; R seminfo.ini [PHOTODATA] BACK; R seminfo.ini [PHOTODATA] AUTOINC; R seminfo.ini [PHOTODATA] TITLETYPE	Jsm5000, SEMMGR32, tools (11)
+sem_SetTxChr	i	638	584	same	EOS[0] 40 01 00 01 00 ..		
+sem_SetVacuumMode	i	639	585	same	EVAC[1] 44 ..		Jsm5000, tools: Lvadj32
+sem_SetValveAdjMode	i	640	586	same	LV[0] 71 42 .. 00		tools: Lvadj32
+sem_SetValveMonMode	i	641	587	same	LV[0] 71 43 ..		SEMMGR32, tools: Lvadj32
+sem_SetValvePos	i	642	588	same			SEMMGR32
+sem_SetValveStatus	p	643		only 5.26	F0[0] 63 80 00 22 88 03		
+_sem_SetVdacAbs@4	i	644		only 5.26			
+sem_SetVentMode	i	645		only 5.26	EVAC[1] 43 ..		Jsm5000
+sem_SetViewMode	i	646	589	DIFFERENT	CE 03; .. ..; C3 < .. 00; C3 < .. ..; +19 more	R seminfo.ini [SCAN] MAG; R seminfo.ini [SCAN] SCAN3SPEED; R seminfo.ini [SCAN] SCAN4SPEED	Jsm5000, SEMMGR32, tools (11)
+sem_SetWD	i	647	590	same	EOS[0] 1F 09 00 ..; EOS[1] 48 01		Jsm5000, SEMMGR32, tools (10)
+sem_SetWDCorrectAbs	i	648	591	same	..		Jsm5000, tools (11)
+sem_SetWDCorrectRel	i	649	592	same	..		Jsm5000, tools (11)
+sem_SetWdLinkMode	i	650	593	same	EOS[1] 14 00 .. .. .. .. .. .. .. ..		Jsm5000
+sem_SetWindowHandle	ii	651	594	same			MS, OKB
+sem_SetZsensorGainAbs	i	652	595	same	AUTO[1] 1E 05 01 ..		tools (8)
+sem_SetZsensorGainRel	i	653	596	same	AUTO[1] 1E 05 01 ..	R adjust.ini [ZSENSOR] GAIN	tools (8)
+sem_SetZsensorOffsetAbs	i	654	597	same	AUTO[1] 1E 05 00 ..		tools (8)
+sem_SetZsensorOffsetRel	i	655	598	same	AUTO[1] 1E 05 00 ..	R adjust.ini [ZSENSOR] OFFSET	tools (8)
+sem_StartACB		656	599	same	C8 24; CE 03; C6 10		Jsm5000, SEMMGR32, tools (17)
+sem_StartAcqScan		663		only 5.26	CE 03; C8 37; C3 < 08 00; C3 < 07 00; C3 < 06 01; +19 more	R semmgr.ini [EPSON] AcqFrame; R semmgr.ini [EPSON] PreScanFrame	
+sem_StartAFD		657	600	same	C8 24; CE 03; C6 10		Jsm5000, SEMMGR32, tools (17)
+sem_StartAFS		658		only 5.26	C7 00; C8 24; CE 03; C6 10		Jsm5000
+sem_StartAGA		659		only 5.26	C7 00; C8 24; CE 03; C6 10		Jsm5000
+sem_StartAGB	ii	660	601	same	C6 10		tools: BIAS32, FET1, OLWD32, SWobb32, Zsen32, auto_ad32
+sem_StartAGC		661	602	same	C7 00; C8 24; CE 03; C6 10		Jsm5000, SEMMGR32, tools (17)
+sem_StartAlcEvac		664	604	same	EVAC[1] 45 01		Jsm5000, tools (8)
+sem_StartAlcVent		665	605	same	EVAC[1] 46 01		Jsm5000, tools (8)
+sem_StartASD		662	603	same	C8 24; CE 03; C6 10		Jsm5000, SEMMGR32, tools (17)
+sem_StartAutoADAdj		666	606	same	C8 37; AUTO[0] 1E 13 00 01		tools: BIAS32, FET1, OLWD32, SWobb32, Zsen32, auto_ad32
+sem_StartEvac		667	607	same	C7 00; EVAC[1] 42 01		Jsm5000, SEMMGR32, tools (17)
+sem_StartLbgEvac		668	608	same	EVAC[1] 42 01		Jsm5000
+sem_StartLineScan		669	609	same	C3 < 07 01		SEMMGR32
+sem_StartOLWDAdj	i	670	610	same	C8 37; AUTO[0] 1E 12 .. 01		
+sem_StartPHAuto		671	611	same	C6 10		
+sem_StartPhoto		672	612	DIFFERENT	CE 03; C8 37; C3 < 06 01; C3 < 08 00; C3 < 07 00; C2 00 00 00 03; +11 more	R seminfo.ini [PHOTO] AFD; R seminfo.ini [PHOTO] ACB; R seminfo.ini [SCAN] SCAN3SPEED; R seminfo.ini [SCAN] SCAN4SPEED; R seminfo.ini [SCAN] PHOTOSPEED	Jsm5000, SEMMGR32, tools (11)
+sem_StartPrint		673	613	same	C3 < 02 00 00 01		Jsm5000, tools (8)
+sem_StartScan		674	614	same	C3 < 07 01		
+sem_StartScanning	?		615	only 4.04			
+sem_StartSearch		675	616	same	LV[0] 71 01 00 01		Jsm5000
+sem_StartStageR	ii	676	617	same			Jsm5000, OKB
+sem_StartStageT	ii	677	618	same			OKB
+sem_StartStageTZ	iii	678	619	same			OKB
+sem_StartStageX	ii	679	620	same			Jsm5000, OKB
+sem_StartStageXY	iii	680	621	same			Jsm5000, OKB
+sem_StartStageY	ii	681	622	same			Jsm5000, OKB
+sem_StartStageZ	ii	682	623	same			OKB
+sem_StartVent		683	624	same	EVAC[1] 43 01		Jsm5000, tools (17)
+sem_StartZsensorAdj	i	684	625	same	C8 37; AUTO[0] 1E 14 .. 01		tools: BIAS32, FET1, OLWD32, SWobb32, Zsen32, auto_ad32
+sem_StgJoystick	iii	685		only 5.26			
+sem_StopAGB		686	626	same	AUTO[0] 1E 11 00 01		tools: BIAS32, FET1, OLWD32, SWobb32, Zsen32, auto_ad32
+sem_StopAuto		687	627	same	AUTO[0] 5B 01		Jsm5000, SEMMGR32, tools (11)
+sem_StopStage		688	628	same			Jsm5000, OKB
+sem_StopStageR		689	629	same			Jsm5000, OKB
+sem_StopVideoAD		690	630	same	AUTO[0] 1E 07 01 01		tools (8)
+sem_StopZsensorAD		691	631	same	AUTO[0] 1E 07 01 00		tools (9)
+sem_StoreGunBias		692	632	same	C7 00; HT[0] 1F 02; C6 11; C6 14; C6 13	W gunbias.ini [*] VR1; W gunbias.ini [*] VR2; W lbg.ini [*] VR1; W lbg.ini [*] VR2	Jsm5000
+sem_StoreGunBiasData		693	633	same	C6 11; C6 14; C6 13	W gunbias.ini [*] VR1; W gunbias.ini [*] VR2	tools: BIAS32, FET1, SWobb32
+sem_UpdateCurUserFile		694	634	same	C4 00; C5 04; C5 07; C6 11; C8 32; C8 33; +9 more	R semmgr.ini [USER] PATH	
+WriteIOByte	ii	7	6	same	DD 00 < .. 00		tools: IO32
+WriteIOWord	ii	8	7	same	DD 01 < .. ..		tools: IO32

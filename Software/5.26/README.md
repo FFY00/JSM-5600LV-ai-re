@@ -17,6 +17,8 @@ This is the software Filipe's microscope runs, according to Filipe. The copy rea
 | [7-controls-and-commands.md](7-controls-and-commands.md) | What each button sends to the microscope, and how the program measures |
 | [8-file-formats.md](8-file-formats.md) | User files, recipes, stage files, pictures and their text files |
 | [9-other-computers.md](9-other-computers.md) | Running 5.26 and 4.04 on newer or virtual computers |
+| [10-library-functions.md](10-library-functions.md) | All functions of `SEM32.DLL`, both versions compared |
+| **[11-network-control.md](11-network-control.md)** | **Your own programs control the microscope and save pictures, with a JEOL server from the same CD** |
 | [listings/settings.txt](listings/settings.txt) | Every setting with its default and the program that uses it |
 | [checksums.txt](checksums.txt) | Identifies the original files |
 
@@ -51,4 +53,4 @@ This is the software Filipe's microscope runs, according to Filipe. The copy rea
 | [I] | Inferred, not proven |
 | no mark | Read in the settings files, the help file or the program's own texts |
 
-Not worked out: details of the image analysis windows, and the programs that are missing on the disc (`MPS_GUI.EXE`, `LibJED.DLL`). The disc also holds `EXCS_V116` (external control for the JSM-6x60 series) and `MD-100_R7J` (a network camera). Neither is for the JSM-5600.
+Not worked out: details of the image analysis windows, and the programs that are missing on the disc (`MPS_GUI.EXE`, `LibJED.DLL`). The disc also holds `EXCS_V116` ([network control](11-network-control.md), useful) and `MD-100_R7J`, web pages and viewer of a network camera with a Japanese manual. It is not for the JSM-5600.

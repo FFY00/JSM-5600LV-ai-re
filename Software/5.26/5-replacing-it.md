@@ -37,11 +37,11 @@ A summary for someone who wants to write new software. The commands themselves a
 | 6–7 | Register number |
 | 8–11 | Value |
 
-**This is the easiest way to log a working microscope without touching the JEOL software.** *[I, not tried]* It listens on all network connections of the PC, so keep the PC off the open network or block the port.
+**This is the easiest way to log a working microscope without touching the JEOL software.** Tried with the simulated microscope: `HT ON` and 20 kV arrived as register 10 = 1 and register 11 = 20000. It sends only changes, so read the starting values with the network control below. *[E: virtual-sem]* It listens on all network connections of the PC, so keep the PC off the open network or block the port.
 
 ## Control over the network
 
-The older version 4.04 came with a server that takes commands for HT, lenses, detectors and stage on TCP port 22300. **With it, own software could control the microscope while the JEOL programs keep running.** The [command list](../4.04/1-network-control.md) is complete. *[I, not tried]*
+**A JEOL server on the same disc takes about 60 commands, for HT, lenses, detectors, vacuum mode, stage and saving pictures, while the JEOL programs keep running.** It works with 5.26 in the simulation. [How to use it, with a client program](11-network-control.md). **Try this before you write your own software:** the JEOL programs keep doing the safety and start-up work in the next table.
 
 ## What the new software must also do
 

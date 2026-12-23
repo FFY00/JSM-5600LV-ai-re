@@ -176,7 +176,7 @@ class Board:
             s.val[k] = max(0, min(4095 if wide else 255, s.val.get(k, 128) + step)); return ('%02X%04X' if wide else '%02X%02X') % (k + 0x80, s.val[k])
         if c == 0x1E and v < 0x10 and v not in (5, 6, 7, 12, 13, 14, 15): return '1E%02X' % (v + 0x80) + h[4:]
         if c == 0x1F and v in (3, 4, 5, 6, 7, 8): return h
-        if c == 0x1F and v == 9: return ['1F0901', '1F00' + h[4:]]
+        if c == 0x1F and v == 9: return ['1F0901', '1F00%04X' % (int(h[4:8], 16) * 10)]
         if h == '4801': return ['4804', ('4802', 1), ('4702', 1.1)]
         if h == '4811': return ['4814', ('4812', 1)]
         if c in (0x47, 0x49, 0x4A, 0x4D, 0x50, 0x5C, 0x79, 0x57): return s.onoff(d)

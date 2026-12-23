@@ -10,11 +10,11 @@ The main window has menus for spot, line, area and map analysis. **They only pas
 |---|---|---|
 | `LibJED.DLL` | `EnableEdsi` in `HKLM\Software\JEOL\EDSI\SETTINGS`, or `EnableWebs` in `HKLM\Software\JEOL\WEBS\SETTINGS`. The file must be there *[Jsm5000 4B0400–4B0613]* | JEOL JED *[I, from the name]* |
 | `iXrfEDSObjects.ocx` | `EnableIntegrated` in `HKLM\Software\EdsObjects` *[4B1B37]* | IXRF *[I, from the name]* |
-| `EDSI.EXE` | See [network control](../4.04/1-network-control.md) | Any EDS computer on the network |
+| `EDSI.EXE` | See [network control](11-network-control.md) | Any EDS computer on the network |
 
 If none is set, the EDS functions stay off. That is the normal state without an EDS, not a fault.
 
-`EDSI.EXE` is missing on the 5.26 disc, but was found with version 4.04. **Its 39 commands are fully listed there.**
+The installer of 5.26 does not install `EDSI.EXE`. **A version that fits is in another folder of the disc,** see [network control](11-network-control.md).
 
 "Integrated image analysis" needs `MPS_GUI.EXE` and `MPS.DLL`. "Stereo Image Viewer" and "Smile View" need their own programs. All are missing too.
 

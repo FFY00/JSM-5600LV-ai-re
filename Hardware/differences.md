@@ -69,6 +69,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | ACU plug AT10 | 64: "ES4" | 74, 75: ES5 | ES5 |
 | ACU plug AT19 | 61: 5600-DMASW, plug DA4 | 63: 5600-ACT, plug EK8 | Same drawing number, PK02631. [Pins](../Boards/AT-accessories/ACU-V1.08/5-interfaces.md#current-meter-switch-at19) |
 | Photo recorder bus to the ACU | 61: LN17 to AT2 | 62 and 84, by hand: LN15 to AT3 | Either. LN15 and LN17 are joined, and so are AT2 and AT3 |
+| Use of CD4 and CD14 | 21: "OPTION PRD", the photo recorder | 61: the ACU, AT2 and AT4. 81: the recorder is on NM6 and NM8 | 61 and 81. With both options the ACU bus cable goes to the recorder (LN17) instead of CD4 *[S: 61]* |
 | ES1 | 75: "PK02330" | 74: PK02320 | PK02320 |
 | Source of LN18, photo recorder reset | 84: NM5 | 81: NM8 | NM8 |
 | Plugs called F5 and F6 | 43: DP thermostat and V8 capacitor | 58: VV3, and a mains plug marked F6 or F8 | Different plugs with the same name. [How to tell them apart](../Boards/FP-low-vacuum/unit-wiring.md#measure-the-coil-and-the-capacitor) |

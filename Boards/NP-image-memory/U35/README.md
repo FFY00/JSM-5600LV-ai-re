@@ -22,7 +22,7 @@ U35 is a 32 KB EPROM, label "PS00024 5600, FIS B, NP U35, VER 1.01". It works as
 | **D** | Proven from the dumps |
 | **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3). The sheets show this board |
 | **P** | Seen in the board photo |
-| **F: address** | Read in the [FIS program V3.14](../FIS-V3.14/README.md) (U20, U21, upper half only) at that CPU address |
+| **F: address** | Read in the [FIS program V3.14](../FIS-V3.14/README.md) (U20 and U21) at that CPU address |
 | **M** | JEOL manual, PDF page |
 | **I** | Inferred. Likely, but not proven |
 

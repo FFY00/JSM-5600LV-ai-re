@@ -89,13 +89,15 @@ The FH board is at the lower right of the board compartment in the column consol
 |---|---|---|
 | **S2-1** | **LV hardware fitted** | **ON** |
 | S2-2 | Airlock (ALS) option | off |
-| S2-3 | Wait for the host computer's permission at start | off |
+| S2-3 | **LaB6 gun unit (LBG) fitted** — wait for the gun unit's permission for every EVAC/VENT | off |
 | S2-4, S2-5 | Other airlock and exchange modes | off |
 | S2-6 | LV switch works VV4 by hand. With S2-1 it gives fault 0A | off |
 | **S2-7** | **Two-wire V4 and VV1 switches** | **ON** |
 | S2-8 | Front panel lamp test | off |
 
 *[F: 0E80, 0CB6, 091A; P: FH.jpg]*
+
+**Leave S2-3 OFF.** S2-3 ON almost certainly means a **LaB6 gun unit (LBG) is fitted**: the PC function `sem_GetLbgStatus` reads this switch as its first value. With it ON, EVAC does not act on the EVAC/VENT buttons or the PC's 4201 by itself; it puts the request on the bus as a question (42FF) and starts only when it is confirmed with 42F4 (seen by FIS in register F6). On a LaB6 machine the gun unit is believed to send that confirm — inferred, as no LBG-board firmware is known. On Filipe's tungsten-gun machine nothing answers, so a request is never confirmed, and at power-on EVAC gives up after 10 s and goes to VENT. V2.07's readable half gates the EVAC and VENT buttons the same way (it sends 42FF/43FF under S2-3). *[F: V2.01 dispatch; V2.07 11A8–11C0, 8014–806A; P: sem_GetLbgStatus; bus-thread]*
 
 ![How ON and OFF look](dip-switch-on-off.jpg)
 
@@ -149,6 +151,8 @@ The ranges are calculated from the resistors. Record TP1 and TP2 **before** touc
 
 HT READY leaves the board on FH2 pins 3 and 2. It needs three things in hardware: relay RY1 on, SET-H passed, and gauge below 3.75 V. The last one blocks HT if the gauge is unplugged. *[S: 45]*
 
+The HT board sees HT READY **only** through this RY1 contact. If RY1 or its contact sticks closed, EVAC can no longer drop HT READY, so the HT supply stays enabled even once EVAC starts a vent — a hardware fault the firmware cannot catch or report. This is why the [HT OFF before any vent](3-troubleshooting.md) rule matters and why the RY1 contact is worth a continuity check during service. *[S: 45; bus-thread simulation]*
+
 ## LEDs on the board
 
 | LED | On means |
@@ -179,9 +183,9 @@ HT READY leaves the board on FH2 pins 3 and 2. It needs three things in hardware
 
 *[S: 45 (chain), 10 and 1 (FH9 pins 5 and 4 to the coil of RY1), 58 (LV box)]*
 
-- **Losing +24V-CTRL closes every valve and also stops RP1, RP2 and the DP heater.**
+- **Losing +24V-CTRL de-energises every valve coil and also stops RP1, RP2 and the DP heater.** Most valves close, but **V8 is closed when energised**, so losing the supply **opens** V8 and vents RP1. RP2, VV3 and V8 do not drop the instant the supply goes: the capacitors on sheets 43 and 58 hold them for a moment.
 - Opening the cooling water contact does this directly, with no firmware involved.
-- C1 (22,000 µF) keeps V8 energised for a moment, so V5 closes before RP1 is vented. *[S: 43; purpose I]*
+- C1 (22,000 µF) keeps V8 energised for a moment, so V5 closes before V8 opens and RP1 is vented. *[S: 43, 58; purpose I]*
 - RESET (S3 on the board, or the START position of the key switch) also drops +24V-CTRL until the firmware turns it back on. *[S: 44]*
 
 **Fuse values — the documents disagree.** The schematic (sheet 1, rev D) and both printed manuals (page 5-17) give different ratings. The power tree above uses the schematic's.

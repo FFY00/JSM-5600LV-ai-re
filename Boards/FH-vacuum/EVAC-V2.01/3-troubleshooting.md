@@ -25,7 +25,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 |---|---|
 | Under 2 s | Cooling water, RP1, V5, V8, gauge |
 | 5 s | A valve reads wrong at rest, or S2-1 or S2-7 is set wrong |
-| 6 to 10 s | RP2 or VV5. Host reply if S2-3 is ON |
+| 6 to 10 s | RP2 or VV5. LaB6 gun-unit reply if S2-3 is ON |
 | 10.5 s, just after FT1 lights | 37: S2-2, 4 or 5 ON with no airlock valve on FH11. [Case](#case-the-2022-failed-pump-down) |
 | About 12 s, hot start | V2, V3 or VV3 coil |
 | About 3 min after VV4 or V7 turns on | VV1 or V4 does not open |
@@ -73,7 +73,7 @@ The EVAC lamp keeps blinking and **no fault ever appears**. *[E: `f_leak_seth`]*
 
 1. **PL1 off, TP3 slowly rising:** keep waiting. Outgassing or a small leak.
 2. **PL1 off, TP3 steady below TP1:** leak, poor DP (oil, heater, water), dirty gauge, or VR1 set too high.
-3. **PL1 on, LD2 off for more than 15 s:** the firmware is holding back. HT permission from the host is missing (only with S2-3 ON), or the system is locked (LD1).
+3. **PL1 on, LD2 off for more than 15 s:** the firmware is holding back. HT permission from the LaB6 gun unit is missing (only with S2-3 ON, i.e. a LaB6 gun fitted), or the system is locked (LD1).
 4. **LD2 on, but no HT:** check FH2 pins 3 and 2. If TP3 is above 3.75 V, the hardware blocks HT.
 
 ### V4 does not open (fault 27) or VV1 does not open (fault 2D)
@@ -154,7 +154,7 @@ Clicks on the sound track fit the LEDs: the start, RP2, FT1 and the shutdown.
 
 | Class | What the machine does |
 |---|---|
-| **1** | HT off, +24V-CTRL off. All valves close, RP1, RP2 and DP heater stop. Latched |
+| **1** | HT off, +24V-CTRL off. Valves close (except V8, which opens and vents RP1), RP1, RP2 and DP heater stop. Latched |
 | **2** | HT off, then vents by itself. Press EVAC to try again |
 | **3** | HT off, V4 closes, waits in DP BACK |
 | 4 to 6 | Status or airlock option only |
@@ -172,7 +172,7 @@ Clicks on the sound track fit the LEDs: the start, RP2, FT1 and the shutdown.
 | 07 | 1 | 6405 | RP STOPPED | RP1 signal lost (6312) | about 1.6 s | **RP1 motor-protector reset button (on the motor)**, then F3, RP1, A+1, LV-PS RY5, FH16 |
 | 08 | 1 | 6405 | RP STOPPED | RP2 signal lost, LV only (6364) | about 8 s (after the LV-box timer) | **RP2 motor-protector reset button (on the motor)**, then F1, RP2, LV box RY2, RY4, RY5, FH17 |
 | 09 | 1 | 6489 | Vacuum system trouble | Gauge at 4.96 V or more (667E) | at once | Gauge filament open, FH1 unplugged |
-| 40 | 2 | 6409 | ILLEGAL OPERATION | No host reply, S2-3 ON | 10 s | Bus, or set S2-3 OFF |
+| 40 | 2 | 6409 | ILLEGAL OPERATION | No LaB6 gun-unit reply, S2-3 ON | 10 s | Bus, or set S2-3 OFF |
 | 41 | 2 | 6409 | ILLEGAL OPERATION | Host sent 77F1 | any | PC side |
 
 ### Self-test and valves, all class 1

@@ -71,7 +71,7 @@ Faults 26 and 27 (V4) are set inside the V4 checks at 5216/52BE, and 2C and 2D (
 
 **Safety-monitor and self-test checks** (called from the 0.5 s monitor 621C and the self-test 0B9E): 52F0 raises fault 12 (V5 current, debounce F7B4), 557A fault 13 (V8, F7B6), 5A9C fault 14 (F7B8); 5D36 is the stage/airlock evaluator, reading stage type F846 and S2-2 (F838 bit 1) to decide whether the airlock applies.
 
-**HT and host.** 6ADE is the HT-ready / host-permission gate (F821, F849), which calls HT-off (5EAA) when permission drops.
+**HT and the gun unit.** 6ADE is the HT-ready / permission gate (F821, F849), which calls HT-off (5EAA) when permission drops. When S2-3 is ON (a LaB6 gun fitted) that permission is believed to come from the LaB6 gun unit over the bus (inferred); with S2-3 OFF the gate is not used.
 
 **Status and message senders.** 711C sends the periodic status and fault (7146, 74EA); 7762 sends the DIP/switch word; 7724 sends the version record (EF25) via 7FE6; 778E and 77E4 are tick-counter callbacks (F828, F82A).
 
@@ -80,6 +80,8 @@ Faults 26 and 27 (V4) are set inside the V4 checks at 5216/52BE, and 2C and 2D (
 **Mode and input callbacks.** 7B02 evaluates the stage type and mode (F820/F824/F846/F847); 7AD6 clears a fault-retry flag (F847) from the fault path (6BEA).
 
 **Serial ring buffers.** 7BD6 advances the transmit buffer (F85F/F862); 7C26 advances the receive read index (F8AC/F8AD); 7C5A parses a received frame out of F885; 7E9E enqueues a message to transmit (via 7EF6); 7EF6 manages the transmit queue (F84E/F862). These sit under the receive (847A) and transmit (805C) interrupt handlers described below.
+
+**The transmit queue is not interrupt-safe (same hazard as the EOS board).** 7EF6 (its ring-buffer write is at 7F60) updates the shared queue — buffer F84E, write index F862 — without masking interrupts, and it is reached from two kinds of context: the main loop's status and command senders (through 7D9C), and the per-state software-timer callbacks, which run *in interrupt context* when a timer fires (see [Timers and interrupts](#timers-and-interrupts)). The [emulator test](tools/send_race_test.py) ([result](listings/send-queue-race.txt)) shows those interrupt-context sends happen during a **vent** (TMR0 handler 03E6, callbacks at 15CE and 1678) and during an **LV-mode switch** (1726 and 1760); a plain pump-down, cold or hot, makes none. And every main-loop pass through 7EF6 runs with interrupts enabled (the I bit clear, confirmed for all of the instructions executed there). So if a timer fires while the main loop is partway through 7EF6, the callback re-enters the queue and corrupts the write index — the same fault the EOS board shows, after which the board transmits stale or meaningless frames until a reset. The window is only a few dozen instructions per enqueue, so it is rare: in simulation about 580 000 timer interrupts during the vent and LV-mode runs never landed inside it (`IRQ_in_enq` 0). If it ever does happen, it corrupts only the bus traffic; the vacuum control reads none of this queue, so the valves keep sequencing and the vent or pump-down still finishes — EVAC just reports nonsense on the bus until it is reset. A fix would mask interrupts around the 7EF6 critical section (as the EOS fix does). *[E: [`send_race_test`](tools/send_race_test.py); F: 7EF6, 7D9C, 03E6 callbacks]*
 
 ## Timers and interrupts
 
@@ -124,7 +126,7 @@ Everything else in the ROM up to ~89A2 is reached from the reset vector (015E), 
 | F822, F823, F824 | System on, vent requested, LV mode |
 | F826 | Lock state |
 | F82F | Averaged gauge reading |
-| F849, F84A | Host HT permission, host reply |
+| F849, F84A | LaB6 gun-unit HT permission and reply (S2-3 ON) |
 | F816 | Go: set to 1 to start a request, cleared when taken |
 | F83A | Timer busy: 1 while a software timer is armed, 0 when it has fired |
 
@@ -224,13 +226,15 @@ The full reference for all boards is [the bus between the boards](../../../Commu
 
 **The master needs its boards.** According to the FIS V1.32 analysis, FIS starts the bus only after 22, 24, 21 and 25 have answered, in that order. If an optional board such as LV (31) was found once and then stops answering, the whole bus stops until that board returns or FIS is reset. *[F: FIS F8046, F83DA; E: [`optional_dies`](../../../Communication/inter-board-bus/listings/scenarios.txt)]* EVAC itself keeps pumping without the bus, unless S2-3 is ON.
 
+**A brief bus hiccup is not an EVAC fault.** In the bus thread's simulation, a board that switches its RS485 driver off about 80 µs late can make the next board miss its turn; the token recovers on its own after about 0.2 s (seen 6 times in 1600 s of simulation; the real rate is unknown). So an occasional dropped or late reply on the bus, with everything working again a fraction of a second later, points at this timing margin rather than at the EVAC board. See the [bus timing notes](../../../Communication/inter-board-bus/2-protocol.md). *[E: bus-thread simulation]*
+
 | Received by EVAC | Meaning |
 |---|---|
 | 40F4 / 40F2 | HT permitted / not (S2-3 ON) |
 | 4201, 4301 | EVAC, VENT |
 | 4400 / 4401 | HV / LV |
 | 4501, 4601 | Airlock commands |
-| 42F4, 43F4, 44F4, 45F4, 46F4 | Host confirms a request (S2-3 ON) |
+| 42F4, 43F4, 44F4, 45F4, 46F4 | LaB6 gun unit confirms a request (S2-3 ON) |
 | 63FF, 64FF, 65FF, 6F25 | Ask for status, fault, DIP switches, version |
 | 7400 / 7401 | Allow / inhibit vent |
 | 77E0 / 77E1 | Front panel off / on |

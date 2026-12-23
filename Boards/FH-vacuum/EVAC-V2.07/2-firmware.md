@@ -75,6 +75,8 @@ The serial buffers moved up by 4 bytes. Names used in the listings are in [tools
 
 *Inferred:* the timer set-up is the same as in V2.01, but the interrupt code is mostly missing.
 
+**Send-queue race (expected, not confirmable here).** In V2.01 the transmit enqueue is not interrupt-safe, and the per-state software-timer callbacks send messages from interrupt context during a vent and an LV-mode switch, which can corrupt the send queue — the same hazard as the EOS board (see [V2.01 4-firmware](../EVAC-V2.01/4-firmware.md) and its [test](../EVAC-V2.01/tools/send_race_test.py)). V2.07 uses the same architecture and the same enqueue (9312 → the queue manager), so the fault is expected here too, but the vent and LV-mode callbacks that trigger it (V2.01 addresses 15CE, 1678, 1726, 1760) fall in V2.07's **missing** A10=1 blocks, so it cannot be reproduced from this partial dump.
+
 ## Routine map
 
 | Address | Purpose | Readable |

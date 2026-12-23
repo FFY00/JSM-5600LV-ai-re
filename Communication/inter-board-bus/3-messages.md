@@ -158,7 +158,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 87xx | gun shift Y now | EOS, AUTO | EOS | nn | | |
 | 8800 | condenser now | EOS, AUTO | AUTO | vvvv | | |
 | 8900 | objective coarse now | EOS, AUTO | AUTO, EOS | vvvv | | |
-| 8901 | objective fine now | EOS | AUTO | vvvv | | |
+| 8901 | objective fine now | EOS, AUTO | AUTO | vvvv | | AUTO sends it only at the end of service command 1E12 |
 | 8Axx | stigmator X now | EOS, AUTO | AUTO, EOS | vvvv | | |
 | 8Bxx | stigmator Y now | EOS, AUTO | AUTO, EOS | vvvv | | |
 | 8Cxx | dynamic focus amount now | EOS | | nn | | sent with 4A01 |

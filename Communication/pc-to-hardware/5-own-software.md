@@ -93,6 +93,14 @@ with Sem('/dev/sg2') as s:
 
 The 3 s are needed because of a [firmware fault](../../Boards/BJ-high-voltage/HT-V1.21/README.md#read-this-first-the-filament-can-stay-at-full-heat-after-ht-off).
 
+**Send the stigmator table and the stigmators in this order.** In any other order AUTO moves both stigmators to their ends, and every automatic focus misses. *[E: both AUTO versions, [details](../../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#focus-also-moves-the-stigmators)]*
+
+1. The table, all `1F06` messages.
+2. The focus (`08 00`) or the kV. Wait for the report `8900` or `80nn`.
+3. The stigmators, `0A 00` and `0B 00`. Wait for `8A00` and `8B00`.
+
+The start of 5.26 and 4.04 keeps this order. **After a restart of AUTO alone it may be wrong** *[I]*: turn the focus a little, then move both stigmators.
+
 **What is missing for a full replacement:** the tables of this machine, which the JEOL software sends at every start. Without them bias, focus and stigmator are wrong. [The complete list of what a replacement needs](../../Software/5.26/5-replacing-it.md), [rules for your own program](3-running.md#writing-your-own-program).
 
 ## A first session on the real machine

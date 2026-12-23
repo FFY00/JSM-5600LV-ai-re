@@ -119,7 +119,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 87xx	gun shift Y now	EOS, AUTO	EOS	nn			Reports of the column values
 8800	condenser now	EOS, AUTO	AUTO	vvvv			Reports of the column values
 8900	objective coarse now	EOS, AUTO	AUTO, EOS	vvvv			Reports of the column values
-8901	objective fine now	EOS	AUTO	vvvv			Reports of the column values
+8901	objective fine now	EOS, AUTO	AUTO	vvvv		AUTO sends it only at the end of service command 1E12	Reports of the column values
 8Axx	stigmator X now	EOS, AUTO	AUTO, EOS	vvvv			Reports of the column values
 8Bxx	stigmator Y now	EOS, AUTO	AUTO, EOS	vvvv			Reports of the column values
 8Cxx	dynamic focus amount now	EOS		nn		sent with 4A01	Reports of the column values

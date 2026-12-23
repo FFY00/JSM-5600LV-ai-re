@@ -224,8 +224,11 @@ The HT feedback has two wires in parallel, joined at both ends (BH19 pins 5 and 
 |---|---|---|
 | C60, C61, C55, C56 at the BJ7 inputs | C60 47 µF 100 V, the others 220 µF 50 V | Ripple on filament or HT |
 | C48, C49, C50, C51, C53, C58 on BJ | C48 and C49 47 µF 50 V, C50 and C51 220 µF 50 V, C53 and C58 100 µF 25 V | Unstable regulator |
+| C44, C45, C20, C23, C8 on BJ | 100 µF 25 V | Unsteady commands, readings or bias motors. C44 and C45 are on the ±15 V of the bias circuits, C20 and C23 on the ±15 V that comes back from BH, C8 behind U8 (+5 V for the load current reading) *[S: 16; effect I]* |
+| C4 on BJ | 47 µF 25 V | [Reset at power-on](../../Hardware/power-on-and-interlocks.md#resets) too short |
 | C9, C10, C28, C29 (+30 V), C8, C15, C16 (HT), C34, C35 (detector) on BH | 220 µF 50 V | HT or detector ripple, image waves |
 | C50, C51, C58, C59, C75 (filament) on BH | 220 µF 50 V | Unsteady filament current |
+| Eight on the filtered ±15 V of BH, and C22 at oscillator U2 | 10 µF 35 V | Noise on HT, detector or filament *[S: 13, 14; effect I]* |
 | C47 | 220 µF 10 V | Processor restarts |
 | Relays RY1 to RY10 on BH (HD1, RY5 is DB1) | 12 V | Wrong range, missing HT |
 | Bias motors and 10 kΩ pots | TG-01A | Bias stays, noise on TP5 or TP2 |

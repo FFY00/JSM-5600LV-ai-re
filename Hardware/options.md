@@ -132,9 +132,9 @@ What carries over: the meter reads the current that leaves the holder, and the *
 The boards are on the [motor stage pages](../Boards/EF-motor-stage/STAGE-JV4.01/1-hardware.md). The mains side is drawn on sheet 76:
 
 ```
-A-4 (LV-PS) ─ W106 ─ E+8 / EF8 ─ TM1 ─┬─ W107 ─ A+5, passes the mains on
+A-4 (LV-PS) ─ W106 ─ E+8 / EF8 ─ W105 ─ TM1 ─┬─ W107 ─ A+5, passes the mains on
                                        ├─ W108 ─ earth lug
-                                       └─ F1 3 A ─ EF9 / E+9 ─ W110 ─ PS1 (24 V, 6.3 A) ─ F2 5 A ─ E-10 ─ EF6 pin 2
+                                       └─ F1 3 A ─ W109 ─ EF9 / E+9 ─ W110 ─ PS1 (24 V, 6.3 A) ─ F2 5 A ─ W111 ─ EF10 / E-10 ─ EF6 pin 2
 ```
 
 - Plug pins: 3 BK live, 2 GN earth, 1 WE neutral. At PS1: 1 live, 3 neutral, 5 earth.

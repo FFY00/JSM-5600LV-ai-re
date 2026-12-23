@@ -45,7 +45,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | Data cable of CF5 | 32: "PK02131 CD3" | 18, 20: CD5 | CD5 |
 | CE6 partner | 28: "PK02133 CN23" | 18: CH2 | CH2 |
 | CH2 partner | 35: "CW6" | 18: CE6 | CE6 |
-| DH9 pins 3 and 1 | Printed "0V" on 41 | Wiring on 41, and 71 | **+5 V and −5 V** |
+| DH9 pins 3 and 1 | Printed "0V" on 42 | Wiring on 42, and 71 | **+5 V and −5 V** |
 | FH6 source | 44: "CD4" | 43, 48: NM7 | NM7 |
 | Reset + and − | BJ14, BJ15 on 15 | FH5 on 44, CD2 on 18 | Pin 3 is + |
 | RP1 signal | 1: contact of RY5 on pins 2 and 1, white wire on 3 | 44: FH16 needs 3 and 2 | 3 and 2 |

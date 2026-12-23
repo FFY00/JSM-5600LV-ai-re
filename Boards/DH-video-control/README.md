@@ -120,7 +120,7 @@ The four regulators are screwed to the chassis, not to the board. *[S: 39]*
 
 Wires: 1 brown, 2 red, 3 orange. For the 78xx: 1 input, 2 common, 3 output. **For the 79xx: 1 common, 2 input, 3 output.** Do not swap the plugs.
 
-DH5: 8 +20 V, 7 and 6 0 V, 5 −20 V, 4 +10 V, 3 and 2 0 V, 1 −10 V. Sheet 39 says that it comes from AC9 at ±18 and ±8 V. That label is old. It is [AC7](../AA-power-supply/3-regulators.md).
+DH5: 8 +20 V, 7 and 6 0 V, 5 −20 V, 4 +10 V, 3 and 2 0 V, 1 −10 V. Sheets 39 and 40 say that it comes from AC9 at ±18 and ±8 V. These labels are old. It is [AC7](../AA-power-supply/3-regulators.md).
 
 Capacitors: C11–C14 100 µF 25 V at the inputs, C16, C17, C20, C21, C29, C31 220 µF 25 V, C4, C5, C8, C9, C23, C26, C27, C28, C54, C55, C58, C61, C80, C81 220 µF 10 V.
 

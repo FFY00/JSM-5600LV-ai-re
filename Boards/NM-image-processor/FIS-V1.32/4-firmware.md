@@ -1,5 +1,7 @@
 # FIS CPU firmware reference
 
+> **This page is about terminus' NM board (PP02181-4) with V1.32.** Filipe's machine has no NM board. Its FIS CPU is V3.14 on the NP board, see [FIS V3.14](../../NP-image-memory/FIS-V3.14/README.md).
+
 Addresses are linear (F0000–FFFFF). In the [listing](listings/FIS-CPU-NM-U28-U31-V1.32.asm) search for `linear F2D06`, for example. The program is compiled C.
 
 ## SCSI commands

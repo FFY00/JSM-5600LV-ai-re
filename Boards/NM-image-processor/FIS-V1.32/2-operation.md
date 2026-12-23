@@ -1,5 +1,7 @@
 # How the FIS CPU works
 
+> **This page is about terminus' NM board (PP02181-4) with V1.32.** Filipe's machine has no NM board. Its FIS CPU is V3.14 on the NP board, see [FIS V3.14](../../NP-image-memory/FIS-V3.14/README.md).
+
 ```
 PC  <--SCSI-->  FIS CPU (NM)  <--RS485-->  EOS, HT, AUTO, EVAC, LV and options
                     |

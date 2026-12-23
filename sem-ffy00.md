@@ -29,7 +29,7 @@ Versions as given by Filipe on 2026-12-23. The labels in the photos confirm all 
 | HT, BJ U21 | V1.21 | Stored inside, 2001-02-20 | No fault found, one read only | [HT V1.21](Boards/BJ-high-voltage/HT-V1.21/README.md) |
 | LV, FP U9 | V1.07 | Stored inside, 2001-02-09 | No fault found, one read only | [LV V1.07](Boards/FP-low-vacuum/LV-V1.07/README.md) |
 | OKB, HJ U6 | V1.02 | No version found inside | No fault found, one read only | [OKB V1.02](Boards/HJ-operation-panel/OKB-V1.02/README.md) |
-| **FIS, NP U20 and U21** | **V3.14** | Label | **Not dumped** | Only the older [V1.32](Boards/NM-image-processor/FIS-V1.32/README.md), for other hardware |
+| **FIS, NP U20 and U21** | **V3.14** | Label | **Not dumped** | [Board and dump instructions](Boards/NP-image-memory/FIS-V3.14/README.md). The older [V1.32](Boards/NM-image-processor/FIS-V1.32/README.md) is for other hardware |
 | **V50-AUTO, CD U22 and U23** | **V2.05** | Label | **Not dumped** | Only the older [V1.24](Boards/CD-electron-optics/V50-AUTO-V1.24/README.md) |
 
 Tables and logic chips are in the [list of labels](sem-ffy00-photos.md#programmed-chips). None of them was dumped from this machine. Other microscopes are in [compatibility.md](compatibility.md).

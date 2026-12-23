@@ -1,4 +1,4 @@
-# FIS CPU knowledge base, firmware V1.32 (JSM-5600)
+# FIS CPU knowledge base, firmware V1.32 (terminus' NM board)
 
 How the PC, the other boards and the image memory are connected. Based on the firmware of board NM (chips U28 and U31, V1.32, 1999-07-19), its board photo and the wiring drawings.
 
@@ -15,7 +15,9 @@ How the PC, the other boards and the image memory are connected. Based on the fi
 
 ## Which machine this is
 
-This dump is from the **terminus** machine. **Filipe's machine (FFY00) has V3.14, on a different board** ([NP PP02183-1](../../NP-image-memory/README.md#two-different-np-boards)). See [compatibility.md](../../../compatibility.md).
+This dump is from the **terminus** machine. The hardware described here is terminus' NM board, PP02181-4.
+
+**Filipe's machine (FFY00) has no NM board.** It runs V3.14 on a newer NP board with another SCSI chip. [FIS V3.14](../../NP-image-memory/FIS-V3.14/README.md) says what of these pages can be used for it, and what cannot. All versions: [compatibility.md](../../../compatibility.md).
 
 ## Key findings
 
@@ -39,19 +41,19 @@ This dump is from the **terminus** machine. **Filipe's machine (FFY00) has V3.14
 | **D** | Read in the JEOL PC program (SEM32.DLL and SEMMGR of version 5.26) |
 | **I** | Inferred. Likely, but not proven |
 
-**Nothing here has been measured on a microscope.** There is also **no schematic of this board**. Sheets 49–56 show a later redesign. Only the connector names and the cables on sheet 48 were used from the drawings.
+**Nothing here has been measured on a microscope.** There is also **no schematic of this board**. Sheets 49–56 show the newer NP board, the one in Filipe's machine. Only the connector names and the cables on sheet 48 were used from the drawings.
 
 ## Open questions
 
 | Question | What settles it |
 |---|---|
-| What does FIS V3.14, the version in Filipe's machine, do differently? | A dump of NP U20 and U21 |
+| What does FIS V3.14, the version in Filipe's machine, do differently? | A [dump of NP U20 and U21](../../NP-image-memory/FIS-V3.14/README.md#reading-u20-and-u21) |
 | Which PC software belongs to V1.32? | Look in its SEM32.DLL for commands C0 (used by V1.32) or FA (not known to V1.32) |
 | Does the bus really start in this order, and stop without a board? | Record NM6 pins 2 and 3 with an RS485 adapter at 9600 baud, 8N1, during power-on |
 | Do a stopped bus and a running bus look different on LD1 and LD2? | Watch both LEDs in normal operation, then record what they do when the bus is down |
-| What drives port 150 bit 7? | Trace pin 17 of U22 and the data bus buffer next to it. See the [GAL notes](../GALs/README.md) |
+| What drives port 150 bit 7? | On the newer NP board this bit is the signal CPUENA from the image logic *[S: 49]*. For this board, trace pin 17 of U22 and the data bus buffer next to it. See the [GAL notes](../GALs/README.md) |
 | Does the real SCSI chip also leave the program hanging after an abort? | Send a bus reset during a transfer from a test PC, then ask for the version |
-| What does the RS-232C connector NM2 do? | The program never uses it. Trace the USART (U12), or read the later board's drawings |
+| What does the RS-232C connector NM2 do? | The program never uses it. Trace the USART (U12). The newer NP board has the same connector |
 
 ## How this was checked
 

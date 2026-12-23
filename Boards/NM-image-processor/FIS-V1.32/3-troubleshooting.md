@@ -1,5 +1,7 @@
 # Troubleshooting the FIS CPU
 
+> **This page is about terminus' NM board (PP02181-4) with V1.32.** Filipe's machine has no NM board. Its FIS CPU is V3.14 on the NP board, see [FIS V3.14](../../NP-image-memory/FIS-V3.14/README.md).
+
 **Nothing on this page has been tried on a microscope.** It follows from the firmware and the emulator.
 
 > Switch the microscope off before unplugging boards or cables. The checks on this page need only the low-voltage NM board and its cables. **Stay away from the HT boards and the oil tank**, see the [HT warning](../../BJ-high-voltage/HT-V1.18/README.md).
@@ -45,7 +47,7 @@ Then check that board: its supply, its own reset, its bus cable. A broken cable 
 
 **A search that succeeds, but messages answered with `F9` again and again:** a board refuses everything. The AUTO processor does this when its main program hangs, because its bus driver still answers. See the [AUTO notes](../../CD-electron-optics/V50-AUTO-V1.24/README.md).
 
-**Without an adapter:** compare the two bus LEDs. A running bus gives a steady flicker on both. This has not been observed, so treat it as a hint only. *[I]*
+**Without an adapter:** compare the two bus LEDs. Both should change now and then, perhaps only every few seconds. A bus that searches for a board makes them blink too, so the LEDs cannot replace the adapter. *[I]*
 
 **Other boards look faulty too when the bus is dead.** EOS cannot finish its start-up without the bus. See the [EOS notes](../../CD-electron-optics/EOS-V1.23/README.md). Repair the bus first.
 
@@ -60,7 +62,7 @@ Then check that board: its supply, its own reset, its bus cable. A broken cable 
 ## SCSI
 
 1. **Address:** the rear switch is read only at reset. After changing it, reset FIS. *[F: F26E9]* It must differ from the PC's adapter, usually 7.
-2. **Fuse F1 (1 A):** it feeds the terminator. If it is open, transfers may be unreliable. *[P, I]*
+2. **Fuse F1 (1 A):** it supplies the terminator power. If it is open, transfers may be unreliable. Whether it also feeds the terminator on this board is unknown. *[P, I]*
 3. **Hung program:** if the PC was switched off or crashed during a transfer, FIS can wait forever. In the emulator a SCSI bus reset did not free it, only a FIS reset did. *[E: `abort`]*
    - Sign: the bus LEDs still blink, but the PC gets no answer.
 4. The device must answer an inquiry with `JEOL    PCSEM`.
@@ -73,7 +75,7 @@ Expected result: values appear, but no command works.
 
 **This matters when replacing an NM board or changing the PC software.** The list in [compatibility.md](../../../compatibility.md) gives the software of the terminus machine as unknown. Another note in the original folder says 5.50 and 5.26 are compatible. That does not fit V1.32, unless that machine used other software.
 
-Filipe's machine uses 5.26 and has **FIS V3.14**, on NP U20 and U21. That fits: 5.26 goes with a newer FIS. That V3.14 accepts `FA` is inferred until it is dumped.
+Filipe's machine uses 5.26 with **FIS V3.14**, which fits: 5.26 needs a newer FIS than V1.32. That V3.14 accepts `FA` is inferred until it is [dumped](../../NP-image-memory/FIS-V3.14/README.md#reading-u20-and-u21).
 
 ## Image
 

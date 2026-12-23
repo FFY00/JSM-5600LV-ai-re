@@ -1,5 +1,7 @@
 # Hardware of the FIS CPU board (NM, PP02181-4)
 
+> **This page is about terminus' NM board (PP02181-4) with V1.32.** Filipe's machine has no NM board. Its FIS CPU is V3.14 on the NP board, see [FIS V3.14](../../NP-image-memory/FIS-V3.14/README.md).
+
 There is no schematic of this board. This page combines the firmware, the board photo, the GALs and the cable drawings.
 
 ## Main parts
@@ -24,7 +26,7 @@ There is no schematic of this board. This page combines the firmware, the board 
 | LD2, yellow | RS485 TX MONI | FIS is sending on the bus |
 | LD1, green | RS485 RX MONI | Something is received from the bus |
 
-*[P. The meaning is I, from the names.]* Both only show that the bus driver runs. They can keep blinking while the main program is stuck. *[E: `abort`]*
+*[P. The meaning is I, from the names.]* On the newer NP board the LEDs hang on dividers and need seconds for one blink. This board may do the same, so watch for a minute. *[I]* Both only show that the bus driver runs. They can keep blinking while the main program is stuck. *[E: `abort`]*
 
 ## Connectors
 
@@ -39,7 +41,7 @@ There is no schematic of this board. This page combines the firmware, the board 
 | NM9 | Photo printer | 1 GND, 2 PRN ON, 3 PRINT BUSY |
 | NM11 | Magnification code output (port 170) | |
 
-*[S: 48 for the cables, P for the connector names. The pin functions come from the redesigned board, so check before relying on them: I]*
+*[S: 48 for the cables, P for the connector names. The pin functions come from the newer NP board, so check before relying on them: I]*
 
 **SCSI address:** the switch is read only once, at reset. Changing it has no effect until FIS is reset. *[F: F26E9]*
 

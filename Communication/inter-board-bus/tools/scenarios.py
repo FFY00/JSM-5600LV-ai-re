@@ -13,6 +13,7 @@ P = lambda *a: print(*a, flush=True)
 BASE = ('FIS132', 'AUTO124')
 OLD = BASE + ('EOS123', 'HT118', 'EVAC201')                 # terminus' versions
 NEW = BASE + ('EOS134', 'HT121', 'EVAC201')                 # Filipe's, EVAC V2.01 in place of the bad dump
+FFY = ('FIS314', 'AUTO124', 'EOS134', 'HT121', 'EVAC201')    # Filipe's FIS as well. AUTO and EVAC still the old ones
 W = None
 
 
@@ -48,6 +49,10 @@ def decoded(w, t0=0, t1=1e9, every=False):
 def pc(w, *b):
     """A message from the PC, through SCSI command C0 of FIS."""
     m = w['FIS'].m
+    if w['FIS'].name == 'FIS314':       # its SCSI side is not modelled here: put the message in the send queue (FAD3E)
+        i = m.r(0x5004)
+        for x in (len(b),) + b: m.w(0x4F80 + i, x); i = (i + 1) % 128
+        m.w(0x5004, i); return 'queued'
     m.sc = c = {'cdb': [0xC0, 0, 0, 0, len(b) + 1, 0], 'out': bytes(b) + b'\0', 'in': b'', 'took': 0}
     m.ints |= 0x80
     ok = w.run(3, lambda: 'done' in c)
@@ -57,14 +62,14 @@ def pc_alive(w): m = w['FIS'].m; m.sc = c = {'cdb': [2, 0, 0, 0, 0, 0], 'out': b
 
 
 def rounds(w, t0):
-    t = [a for a, b, who in w.tap.out if a > t0 and who[:1] == ('FIS132',) and b not in (0, None) and 0x20 <= b < 0x80]
+    t = [a for a, b, who in w.tap.out if a > t0 and who[:1] in (('FIS132',), ('FIS314',)) and b not in (0, None) and 0x20 <= b < 0x80]
     d = sorted(b - a for a, b in zip(t, t[1:]))
     return 'one round: %.1f ms (median of %d)' % (1000 * d[len(d) // 2], len(d))
 
 
 def searches(w, t0=0):
     """Times at which FIS begins a full search or a short log-in."""
-    b = [(t, v, who) for t, v, who in w.tap.out if v not in (0, None) and who[:1] == ('FIS132',) and t >= t0]
+    b = [(t, v, who) for t, v, who in w.tap.out if v not in (0, None) and who[:1] in (('FIS132',), ('FIS314',)) and t >= t0]
     full = [b[i][0] for i in range(len(b) - 1) if b[i][1] == 0xFB and b[i + 1][1] == 0x22 and (i == 0 or b[i - 1][1] == 0xFA)]
     return full
 
@@ -82,6 +87,11 @@ def start_filipe():
     """Power-on, Filipe's versions of EOS, HT and LV."""
     w = wire(*NEW, 'LV107', secs=14)
     f = next(t for t, b, who in w.tap.out if b == 0xFD); P(text(w, f - .02, f + .1)); P(decoded(w, f, 14)); P(rounds(w, 12.5))
+def start_ffy00():
+    """Power-on with Filipe's FIS V3.14, EOS, HT and LV. AUTO V1.24 and EVAC V2.01 in place of V2.05 and V2.07."""
+    w = wire(*FFY, 'LV107', secs=14)
+    f = next(t for t, b, who in w.tap.out if b == 0xFD); P(text(w, f - .02, f + .1)); P(decoded(w, 0, 14)); P(rounds(w, 12.5))
+    P('drivers of two boards on at the same time after the log-in:', sum(o[0] > f for o in w.overlap))
 def messages_terminus():
     """All messages of the first seconds, decoded."""
     w = wire(*OLD, 'LV104', 'ACU108', secs=14); f = next(t for t, b, who in w.tap.out if b == 0xFD); P(decoded(w, f))
@@ -106,17 +116,32 @@ def missing_eos():
     w = wire(*[n for n in OLD if n != 'EOS123'], secs=9); P(text(w, 8.4, 8.8))
 def missing_auto():
     w = wire(*[n for n in OLD if n != 'AUTO124'], secs=9); P(text(w, 8.4, 8.8))
-def optional_dies():
+def ffy00_missing():
+    """FIS V3.14, each needed board missing in turn."""
+    for n in FFY[1:]:
+        w = wire(*[x for x in FFY if x != n], secs=8.6); P(n, 'missing:'); P(text(w, 8.4, 8.5)); P(decoded(w, 5))
+def ffy00_optional_dies():
+    """FIS V3.14: LV loses power in service, and comes back 4 s later."""
+    optional_dies(FFY + ('LV107',))
+def ffy00_resets():
+    """EVAC restarts, then FIS V3.14 restarts."""
+    board_resets(FFY); fis_resets(FFY)
+def ffy00_requests():
+    """FIS V3.14 sends a request, and a long message."""
+    w = wire(*FFY, secs=13)
+    for m in ((0x6F, 0x22), (0x63, 0xFF), (0x14, 0, 0, 1, 0, 2, 0, 3, 0, 4)):
+        t = w.now; pc(w, *m); w.run(.4); P(text(w, t, t + .06)); P(decoded(w, t))
+def optional_dies(boards=None):
     """LV loses power in service, and comes back 4 s later."""
-    w = wire(*OLD, 'LV104', secs=12); n = w['LV']; n.on = False; t = w.now; w.run(4)
+    w = wire(*(boards or OLD + ('LV104',)), secs=12); n = w['LV']; n.on = False; t = w.now; w.run(4)
     P('LV off at %.2f s' % t); P(text(w, t, t + .5)); P('later:'); P(text(w, t + 3.6, t + 4))
     n.on = True; n.reset(); t = w.now; w.run(5); P('LV on again at %.2f s' % t); P(text(w, t, t + .4)); P(rounds(w, t + 4))
-def board_resets():
+def board_resets(boards=None):
     """EVAC restarts in service, for example by its reset button."""
-    w = wire(*OLD, secs=12); t = w.now; w['EVAC'].reset(); w.run(4); P('EVAC reset at %.2f s' % t); P(decoded(w, t))
-def fis_resets():
+    w = wire(*(boards or OLD), secs=12); t = w.now; w['EVAC'].reset(); w.run(4); P('EVAC reset at %.2f s' % t); P(decoded(w, t))
+def fis_resets(boards=None):
     """FIS restarts, the others keep running."""
-    w = wire(*OLD, secs=12); t = w.now; w['FIS'].reset(); w.run(9); P('FIS reset at %.2f s' % t); P(text(w, t - .05, t + .8)); P(decoded(w, t + 5))
+    w = wire(*(boards or OLD), secs=12); t = w.now; w['FIS'].reset(); w.run(9); P('FIS reset at %.2f s' % t); P(text(w, t - .05, t + .8)); P(decoded(w, t + 5))
 def fis_dead():
     """No FIS at all."""
     w = wire(*OLD[1:], secs=6); P(text(w, 4, 5))
@@ -154,7 +179,7 @@ def _repeats(sender, boards, n=12):
     w = wire(*boards, secs=13); q, bad = TESTS[sender], Counter(); seen = []
     import busdecode as bd
     for k in range(n):
-        t = w.now; st = hurt_once(w, sender, 3 if sender in ('FIS', 'AUTO') else 2); pc(w, *q); w.run(.3 + k * .0021); w.hurt = None
+        t = w.now; st = hurt_once(w, sender, 3 if w[sender].name in ('FIS132', 'AUTO124') else 2); pc(w, *q); w.run(.3 + k * .0021); w.hurt = None
         if not st['done']: bad['no message'] += 1; continue
         d = bd.Decoder([]); it = []
         for a, b, _ in w.tap.out:
@@ -175,12 +200,15 @@ def repeats_eos():
     """EOS's message is damaged for all boards, both versions."""
     _repeats('EOS', OLD); _repeats('EOS', NEW)
 def repeats_fis():
-    """FIS's message is damaged for all boards."""
-    _repeats('FIS', OLD)
-def one_deaf_refuses(sender='FIS'):
+    """FIS's message is damaged for all boards, both versions."""
+    _repeats('FIS', OLD); _repeats('FIS', FFY)
+def ffy00_one_deaf():
+    """FIS V3.14: only one board hears the message badly."""
+    one_deaf_refuses(FFY)
+def one_deaf_refuses(boards=None):
     """Only one board hears the message badly. Do the others carry it out twice?"""
     for sender, msg, reply in (('FIS', (0x6F, 0x22), ''), ('EOS', (0x00, 0x05), '')):
-        w = wire(*OLD, secs=13); t = w.now
+        w = wire(*(boards or OLD), secs=13); t = w.now
         ev = w['EVAC'] ; tick = ev.tick; st = {'n': None, 'done': 0}
         def bad(line):
             o = w.tap.out
@@ -191,9 +219,12 @@ def one_deaf_refuses(sender='FIS'):
                     if w.tap.n >= 20: st['done'] = 1
             tick(line)
         ev.tick = bad; pc(w, *msg); w.run(.6); P('%s sends, only EVAC hears it wrong:' % sender); P(decoded(w, t))
-def hung_auto():
+def ffy00_hung_auto():
+    """FIS V3.14: the AUTO program hangs."""
+    hung_auto(FFY)
+def hung_auto(boards=None):
     """The AUTO program hangs, its bus driver still works."""
-    w = wire(*OLD, secs=13); a = w['AUTO']; t = w.now
+    w = wire(*(boards or OLD), secs=13); a = w['AUTO']; t = w.now
     # an endless loop in place of the main program: interrupts still work
     a.m.mu.mem_write(0x7F00, b'\xEB\xFE')
     from unicorn.x86_const import UC_X86_REG_CS, UC_X86_REG_IP
@@ -218,8 +249,8 @@ def unplugged():
     w = wire(*OLD, secs=12); t = w.now; w['FIS'].on = False; w.run(3); P('FIS off the bus at %.2f s' % t); P(text(w, t - .02, t + .9)); P('later:'); P(text(w, t + 2.5))
 
 
-ALL = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == __name__ and v.__doc__ or k.startswith('missing_')}
-for k in ('wire', 'text', 'decoded', 'pc', 'pc_alive', 'rounds', 'searches', 'hurt_once', 'taken'): ALL.pop(k, None)
+ALL = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == __name__ and v.__doc__ or k.startswith(('missing_', 'ffy00_'))}
+for k in ('_repeats', 'wire', 'text', 'decoded', 'pc', 'pc_alive', 'rounds', 'searches', 'hurt_once', 'taken'): ALL.pop(k, None)
 if __name__ == '__main__':
     a = sys.argv[1:]; cap = None
     if a[:1] == ['--capture']: cap = a[1]; a = a[2:]

@@ -1,6 +1,6 @@
 """Several boards of the microscope on one simulated RS485 wire, each running its own real firmware.
 
-FIS and AUTO (NEC V50) run in Unicorn, the H8/338 boards in Tools/h8338.h. The wire has a level that is
+FIS (V1.32 or V3.14) and AUTO (NEC V50) run in Unicorn, the H8/338 boards in Tools/h8338.h. The wire has a level that is
 worked out four times per bit from what every driver does. Every board has its own serial port, bit by bit.
 What is real:  the firmware, and the wiring of each driver chip (sheets 15, 19, 21, 44, 59, 62).
 What is not:   V50 speed (one instruction = 1 us), the rest of each board (see each board's own tools),
@@ -27,6 +27,14 @@ def load(name, path):
 
 fis = load('fisemu', os.path.join(B, 'NM-image-processor/FIS-V1.32/tools/fisemu.py'))
 auto = load('auto_board', os.path.join(B, 'CD-electron-optics/V50-AUTO-V1.24/tools/board.py'))
+
+S1_PORT = 0x302
+def fis314():
+    """FIS V3.14, NP board U20 (even bytes) and U21: 64 KB at F0000."""
+    a, b = (open(os.path.join(FW, 'FFY00/NP/V50-FIS-NP-%s-V3.14-TR0101-001.bin' % u), 'rb').read() for u in ('U20', 'U21'))
+    r = bytearray(b'\xff' * 0x20000); r[0x10000::2] = a; r[0x10001::2] = b
+    return bytes(r)
+
 
 P2 = '-DPORT=0xFFB3 -DDE=0x40 -DNRE=0x80'
 H8 = {   # name: (address, board file, options, ROM: folder, part of the file name)
@@ -113,16 +121,16 @@ class BitUart:
 
 
 class V50:
-    """FIS (kind 'FIS132') with the full machine of fisemu.py, or AUTO with its ports."""
+    """FIS (V1.32 or V3.14) with the full machine of fisemu.py, or AUTO with its ports."""
     def __init__(s, name):
-        s.name, s.addr, s.on = name, 0x20 if name == 'FIS132' else 0x21, True
+        s.name, s.addr, s.on = name, 0x20 if name.startswith('FIS') else 0x21, True
         s.reset()
     def reset(s):
-        if s.name == 'FIS132': s.m = fis.Machine()
-        else:
-            keep = fis.rom; fis.rom = auto.image
-            try: s.m = AutoCore()
-            finally: fis.rom = keep
+        keep = fis.rom
+        fis.rom = {'FIS132': keep, 'FIS314': fis314}.get(s.name, auto.image)
+        try: s.m = fis.Machine() if s.name.startswith('FIS') else AutoCore()
+        finally: fis.rom = keep
+        if s.name == 'FIS314': s.m.ports[S1_PORT] = 2          # switch S1 as on Filipe's board: model 5600
         s.u = s.m.uart = BitUart(); s.now = 0.0; s.next = 5000; s.debt = 0
         inp, u = s.m.inp, s.u
         s.m.inp = lambda p, n: u.err if p == 0xF812 else inp(p, n)      # error flags, cleared by command bit 4
@@ -178,7 +186,7 @@ class Tap:
 
 class Wire:
     def __init__(s, *names):
-        s.nodes = {n: V50(n) if n in ('FIS132', 'AUTO124') else H8Node(n) for n in names}
+        s.nodes = {n: V50(n) if n in ('FIS132', 'FIS314', 'AUTO124') else H8Node(n) for n in names}
         s.k = 0; s.line = 1; s.tap = Tap(); s.fights = []; s.hurt = None; s.hits = 0; s.down = {}
         s.overlap = []
     now = property(lambda s: s.k * Q)

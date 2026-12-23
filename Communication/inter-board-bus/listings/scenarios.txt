@@ -76,6 +76,65 @@ drivers of two boards on at the same time after the log-in: 0
     10.711  quiet: 608 turns in 3.29 s, order 20 31 25 21 24 22 (3 stray bytes)
 one round: 32.3 ms (median of 45)
 
+## start_ffy00 - Power-on with Filipe's FIS V3.14, EOS, HT and LV. AUTO V1.24 and EVAC V2.01 in place of V2.05 and V2.07.
+   7.3728  f:FB f:7F f:00
+   7.3905  f:FB f:FD f:00
+   7.4082  f:20 f:21 f:00 a:21 a:00 f:21 f:22 f:00 e:00 e:22 f:22 f:24 f:00 h:00 h:24 f:24 f:25 f:00 v:00 v:25 f:25 f:31 f:00 l:00 l:31 f:31 f:FE f:00 f:31 f:00 l:00 l:F1 l:04 l:71 l:07 l:00 l:07 l:7D
+     0.005  log-in wanted (FA), 57 times in 5.66 s (39 stray bytes)
+     5.670  search in 1.70 s: 99 questions, ends at FB 7F. Answered: 21 AUTO, 22 EOS, 24 HT, 25 EVAC, 31 LV
+     7.390  log-in finished: FIS, AUTO, EOS, HT, EVAC, LV
+     7.463  turns: 31
+     7.468  LV    sends 7107 0007  chamber pressure
+     7.493  turns: 25
+     7.497  EVAC  sends 6300  vacuum: starting or locked
+     7.520  turns: 24 22
+     7.528  EOS   sends 4F80  signal chosen
+     7.551  turns: 21
+     7.555  AUTO  sends 3F00  working distance from the Z sensor
+     7.577  turns: 20 31
+     7.587  LV    sends 7186 0000  needle position
+     7.612  turns: 25
+     7.618  EVAC  sends 78FF  stage type, at start-up
+     7.641  turns: 24 22
+     7.651  EOS   sends 8580  gun shift X now
+     7.674  turns: 21 20 31 25 24 22
+     7.705  EOS   sends 8780  gun shift Y now
+     7.728  turns: 21 20 31 25 24 22
+     7.759  EOS   sends 8480  gun tilt X now
+     7.782  turns: 21 20 31 25 24 22
+     7.814  EOS   sends 8680  gun tilt Y now
+     7.836  turns: 21 20 31 25 24 22
+     7.868  EOS   sends 9500 0721  contrast now
+     7.893  turns: 21 20 31 25 24 22
+     7.924  EOS   sends 8800 0800  condenser now
+     7.949  turns: 21 20 31 25 24 22
+     7.980  EOS   sends 8900 097E  objective coarse now
+     8.005  turns: 21 20 31 25 24 22
+     8.036  EOS   sends 8901 0800  objective fine now
+     8.062  turns: 21 20 31 25 24 22
+     8.093  EOS   sends 9000 0800  fast focus coil now
+     8.118  turns: 21 20 31 25 24 22
+     8.149  EOS   sends 772F  EOS start-up finished
+     8.172  quiet: 57 turns in 0.31 s, order 21 20 31 25 24 22 (1 stray bytes)
+     8.485  FIS   sends 7800  stage type request
+     8.506  turns: 31 25
+     8.517  EVAC  sends 7880  stage type
+     8.540  quiet: 218 turns in 1.17 s, order 24 22 21 20 31 25 (1 stray bytes)
+     9.711  EOS   sends 4902  focus wobbler is off
+     9.734  turns: 21 20 31 25 24 22
+     9.766  EOS   sends 4802  lens reset finished
+     9.789  turns: 21 20 31 25 24 22
+     9.822  EOS   sends 4802  lens reset finished (again)
+     9.845  quiet: 40 turns in 0.21 s, order 21 20 31 25 24 22
+    10.059  EVAC  sends 6301  vacuum: DP BACK
+    10.082  turns: 24 22 21 20 31 25
+    10.114  EVAC  sends 6700  airlock state
+    10.137  quiet: 104 turns in 0.57 s, order 24 22 21 20 31 25 (2 stray bytes)
+    10.717  EOS   sends 4702  beam on
+    10.739  quiet: 592 turns in 3.26 s, order 21 20 31 25 24 22 (1 stray bytes)
+one round: 33.3 ms (median of 45)
+drivers of two boards on at the same time after the log-in: 0
+
 ## messages_terminus - All messages of the first seconds, decoded.
      7.448  turns: 32 31
      7.456  LV    sends 7107 0007  chamber pressure
@@ -256,6 +315,148 @@ PC sends 6F32, SCSI status 0
    8.7529  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00
    8.7967  f:FA f:00
 
+## ffy00_missing - FIS V3.14, each needed board missing in turn.
+AUTO124 missing:
+   8.4144  f:FA f:00 f:FB f:21 f:00
+   8.4373  f:FA f:00 f:FB f:21 f:00
+   8.4603  f:FA f:00 f:FB f:21 f:00
+   8.4832  f:FA f:00 f:FB f:21 f:00
+     5.069  log-in wanted (FA), 6 times in 0.60 s (1 stray bytes)
+     5.670  search in 2.91 s, 128 times: 128 questions, ends at FB 21. Answered: none
+     8.598  log-in wanted (FA), 1 times
+EOS134 missing:
+   8.4030  f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00
+   8.4311  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00
+   8.4644  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00
+   8.4978  f:FA f:00
+     5.113  log-in wanted (FA), 6 times in 0.55 s (6 stray bytes)
+     5.670  search in 2.91 s, 88 times: 176 questions, ends at FB 22. Answered: 21 AUTO
+     8.598  log-in wanted (FA), 1 times
+HT121 missing:
+   8.4040  f:FB f:24 f:00
+   8.4217  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.4655  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+     5.033  log-in wanted (FA), 7 times in 0.63 s (5 stray bytes)
+     5.670  search in 2.91 s, 67 times: 201 questions, ends at FB 24. Answered: 21 AUTO, 22 EOS
+     8.597  log-in wanted (FA), 1 times
+EVAC201 missing:
+   8.4009  f:FB f:24 f:00 h:00 h:24 f:FB f:25 f:00
+   8.4290  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:25 f:00
+   8.4832  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22
+     5.026  log-in wanted (FA), 12 times in 0.64 s
+     5.670  search in 2.93 s, 55 times: 217 questions, ends at FB 25. Answered: 21 AUTO, 22 EOS, 24 HT
+
+## ffy00_optional_dies - FIS V3.14: LV loses power in service, and comes back 4 s later.
+LV off at 12.00 s
+  12.0026  h:00 h:22 h:~ e:00 e:21 e:~ a:20 a:00 f:31 f:00
+  12.0363  f:31 f:00
+  12.0530  f:31 f:00
+  12.0696  f:31 f:00
+  12.0863  f:31 f:00
+  12.1030  f:31 f:00
+  12.1196  f:31 f:00
+  12.1363  f:31 f:00
+  12.1530  f:31 f:00
+  12.1696  f:31 f:00
+  12.1863  f:FA f:00 f:20 f:21 f:00 a:21 a:00 f:21 f:22 f:00 e:00 e:22 f:22 f:24 f:00 h:00 h:24 h:~ f:24 f:25 f:00 v:00 v:25 f:25 f:31 f:00
+  12.2957  f:FA f:00 f:20 f:21 f:00 a:21 a:00 f:21 f:22 f:00 e:00 e:22 f:22 f:24 f:00 h:00 h:24 f:24 f:25 f:00 v:00 v:25 f:25 f:31 f:00
+  12.4019  f:FA f:00 f:20 f:21 f:00 a:21 a:00 f:21 f:22 f:00 e:00 e:22 f:22 f:24 f:00 h:00 h:24 f:24 f:25 f:00 v:00 v:25 f:25 f:31 f:00
+later:
+  15.6051  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00
+  15.6696  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00
+  15.7342  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00
+  15.7988  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00
+  15.8634  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00
+  15.9280  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00
+  15.9926  f:FA f:00 f:FB f:21
+LV on again at 16.00 s
+  16.0030  a:21! l:FF f:FB f:21 f:00
+  16.0280  f:FA f:00 f:FB f:21 f:00 a:21 a:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00 l:00 l:31 l:~ f:FB f:21 f:00
+  16.1040  f:FB f:22 f:00
+  16.1217  f:FB f:23 f:00
+  16.1394  f:FB f:24 f:00
+  16.1571  f:FB f:25 f:00
+  16.1748  f:FB f:26 f:00
+  16.1926  f:FB f:27 f:00
+  16.2103  f:FB f:28 f:00
+  16.2280  f:FB f:29 f:00
+  16.2457  f:FB f:2A f:00
+  16.2634  f:FB f:2B f:00
+  16.2811  f:FB f:2C f:00
+  16.2988  f:FB f:2D f:00
+  16.3165  f:FB f:2E f:00
+  16.3342  f:FB f:2F f:00
+  16.3519  f:FB f:30 f:00
+  16.3696  f:FB f:31 f:00
+  16.3873  f:FB f:32 f:00
+one round: 32.3 ms (median of 30)
+
+## ffy00_resets - EVAC restarts, then FIS V3.14 restarts.
+EVAC reset at 12.00 s
+    12.005  log-in wanted (FA), 21 times in 0.88 s. 9 x short log-in BROKE OFF: FIS, AUTO, EOS, HT, EVAC (no answer)
+    12.885  search in 1.71 s: 99 questions, ends at FB 7F. Answered: 21 AUTO, 22 EOS, 24 HT, 25 EVAC
+    14.610  log-in wanted (FA), 1 times in 0.08 s. 1 x log-in BROKE OFF: FIS, AUTO (no answer)
+    14.693  short log-in finished: FIS, AUTO, EOS, HT, EVAC
+    14.737  turns: 25
+    14.742  EVAC  sends 6300  vacuum: starting or locked
+    14.764  turns: 24 22 21 20 25
+    14.787  EVAC  sends 78FF  stage type, at start-up
+    14.810  turns: 24 22 21 20
+    14.831  FIS   sends 7800  stage type request
+    14.852  turns: 25
+    14.857  EVAC  sends 7880  stage type
+    14.880  quiet: 215 turns in 1.12 s, order 24 22 21 20 25
+FIS reset at 12.00 s
+  11.9526  h:00 h:22 e:00 e:21 e:~ a:20 a:00 f:25 f:00 v:00 v:24 v:~ h:00 h:22 h:~ e:00 e:21 a:20 a:00 f:25 f:00 v:00 v:24 v:~ h:00 h:22 h:~ e:00 e:21 a:20 a:00
+  12.0552  a:20 a:00
+  12.0927  a:20 a:00
+  12.1302  a:FA a:00
+  12.1901  h:00! ehv:FA ev:~
+  12.2490  a:FA a:00
+  12.3089  h:00! ehv:BA ev:~
+  12.3677  a:FA a:00
+  12.4276  h:00! ehv:FA ev:~
+  12.4865  a:FA a:00
+  12.5464  h:00! ehv:FA e:~
+  12.6052  a:FA a:00
+  12.6652  h:00! ehv:FA e:~
+  12.7240  a:FA a:00
+  12.7839  h:00! ehv:FA ev:~
+    17.005  log-in wanted (FA), 8 times in 0.66 s (4 stray bytes)
+    17.670  search in 1.74 s, 2 times: 101 questions, ends at FB 22. Answered: 21 AUTO, 22 EOS, 24 HT, 25 EVAC
+    19.430  log-in wanted (FA), 1 times in 0.08 s. 1 x log-in BROKE OFF: FIS, AUTO (no answer)
+    19.512  short log-in finished: FIS, AUTO, EOS, HT, EVAC
+    19.557  quiet: 275 turns in 1.44 s, order 25 24 22 21 20
+
+## ffy00_requests - FIS V3.14 sends a request, and a long message.
+  13.0042  a:20 a:00 f:F1 f:02 f:6F f:22 f:6D f:00
+  13.0301  f:25 f:00 v:00 v:24 h:00 h:22 h:~ e:00 e:F1 e:08 e:EF e:22 e:01 e:03 e:04 e:01 e:10 e:26 e:A8 e:~
+    13.004  turns: 20
+    13.009  FIS   sends 6F22  report your version
+    13.030  turns: 25 24 22
+    13.047  EOS   sends EF22 0103 0401 1026  version
+    13.076  turns: 21
+    13.080  AUTO  sends EF21 0102 0499 0616  version
+    13.108  quiet: 56 turns in 0.29 s, order 20 25 24 22 21
+  13.4000  a:00 f:F1 f:02 f:63 f:FF f:9C f:00
+  13.4248  f:25 f:00 v:00 v:F1 v:02 v:44 v:02 v:B8
+  13.4521  v:00 v:24 h:00 h:22
+    13.404  FIS   sends 63FF  report the vacuum state
+    13.425  turns: 25
+    13.430  EVAC  sends 4402  vacuum mode is high
+    13.453  turns: 24 22 21 20 25
+    13.480  EVAC  sends 6301  vacuum: DP BACK
+    13.503  turns: 24 22 21 20 25
+    13.530  EVAC  sends 6700  airlock state
+    13.553  quiet: 46 turns in 0.24 s, order 24 22 21 20 25
+  13.8018  h:00 h:22 e:00 e:21 e:~ a:20 a:00 f:F1 f:0A f:14 f:00 f:00 f:01 f:00 f:02 f:00 f:03 f:00 f:04 f:D8 f:00
+  13.8478  f:25 f:00 v:00 v:24 h:00 h:22
+    13.803  turns: 22 21 20
+    13.819  FIS   sends 1400 0001 0002 0003 0004  scan rotation, all values
+    13.848  turns: 25 24 22
+    13.865  EOS   sends 9400 0001 0002 0003 0004  scan rotation now
+    13.896  quiet: 57 turns in 0.30 s, order 21 20 25 24 22
+
 ## optional_dies - LV loses power in service, and comes back 4 s later.
 LV off at 12.00 s
   12.0031  a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:31 f:00
@@ -297,7 +498,7 @@ one round: 31.2 ms (median of 30)
 ## board_resets - EVAC restarts in service, for example by its reset button.
 EVAC reset at 12.00 s
     12.005  log-in wanted (FA), 21 times in 0.88 s. 9 x short log-in BROKE OFF: FIS, EOS, HT, AUTO, EVAC (no answer)
-    12.885  search in 1.71 s: 99 questions, last FB 7F. Answered: 22 EOS, 24 HT, 21 AUTO, 25 EVAC
+    12.885  search in 1.71 s: 99 questions, ends at FB 7F. Answered: 22 EOS, 24 HT, 21 AUTO, 25 EVAC
     14.610  log-in wanted (FA), 1 times in 0.08 s. 1 x log-in BROKE OFF: FIS, EOS (no answer)
     14.693  short log-in finished: FIS, EOS, HT, AUTO, EVAC
     14.737  turns: 25
@@ -334,7 +535,7 @@ FIS reset at 12.00 s
   12.7336  e:00! ehv:E0 hv:~
   12.7926  a:FA a:00
     17.010  log-in wanted (FA), 12 times in 0.63 s
-    17.650  search in 1.71 s: 99 questions, last FB 7F. Answered: 22 EOS, 24 HT, 21 AUTO, 25 EVAC
+    17.650  search in 1.71 s: 99 questions, ends at FB 7F. Answered: 22 EOS, 24 HT, 21 AUTO, 25 EVAC
     19.377  log-in wanted (FA), 1 times in 0.08 s. 1 x log-in BROKE OFF: FIS, EOS (no answer)
     19.459  short log-in finished: FIS, EOS, HT, AUTO, EVAC
     19.504  quiet: 288 turns in 1.49 s, order 25 21 24 22 20
@@ -403,8 +604,43 @@ HT    HT121    {'LOST, F9s garbled': 12}
 EOS   EOS123   {'LOST, F9s garbled': 12}
 EOS   EOS134   {'LOST, F9s garbled': 12}
 
-## repeats_fis - FIS's message is damaged for all boards.
+## repeats_fis - FIS's message is damaged for all boards, both versions.
 FIS   FIS132   {'repeated, F9s garbled': 12}
+FIS   FIS314   {'LOST, F9s garbled': 12}
+
+## ffy00_one_deaf - FIS V3.14: only one board hears the message badly.
+FIS sends, only EVAC hears it wrong:
+    13.004  turns: 20
+    13.009  FIS   sends 6F22  report your version
+    13.019  REFUSED (F9)
+    13.024  turns: 25 24 22
+    13.039  EOS   sends EF22 0103 0401 1026  version
+    13.069  turns: 21
+    13.073  AUTO  sends EF21 0102 0499 0616  version
+    13.101  turns: 20
+    13.106  FIS   sends 6F22  report your version
+    13.127  turns: 25 24 22
+    13.144  EOS   sends EF22 0103 0401 1026  version
+    13.173  turns: 21
+    13.178  AUTO  sends EF21 0102 0499 0616  version
+    13.206  quiet: 74 turns in 0.39 s, order 20 25 24 22 21
+EOS sends, only EVAC hears it wrong:
+    13.004  turns: 20
+    13.009  FIS   sends 0005  set kV code
+    13.030  turns: 25 24 22
+    13.047  EOS   sends 4704  beam blanked, kV change going on
+    13.056  REFUSED (F9)
+    13.061  turns: 21 20 25 24 22
+    13.086  EOS   sends 4704  beam blanked, kV change going on (again)
+    13.109  turns: 21 20 25 24 22
+    13.135  EOS   sends 6000  kV change: start
+    13.158  turns: 21 20 25 24 22
+    13.185  EOS   sends 4704  beam blanked, kV change going on
+    13.208  turns: 21 20 25 24 22
+    13.235  EOS   sends 9000 0800  fast focus coil now
+    13.260  turns: 21 20 25 24 22
+    13.287  EOS   sends 4804  lens reset started
+    13.310  quiet: 54 turns in 0.29 s, order 21 20 25 24 22
 
 ## one_deaf_refuses - Only one board hears the message badly. Do the others carry it out twice?
 FIS sends, only EVAC hears it wrong:
@@ -441,6 +677,49 @@ EOS sends, only EVAC hears it wrong:
     13.380  turns: 20 25 21 24 22
     13.406  EOS   sends 8B00 0800  stigmator Y now
     13.431  quiet: 33 turns in 0.17 s, order 20 25 21 24 22
+
+## ffy00_hung_auto - FIS V3.14: the AUTO program hangs.
+AUTO hangs at 13.00 s. First F9 after 42 messages of the PC
+  15.0488  f:25 f:00 v:00 v:24 h:00 h:22 e:00 e:21 e:~ a:20 a:00 f:F1 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:25 f:00 v:00 v:24 v:~ h:00 h:22 h:~ e:00 e:21 e:~ a:20 a:00 f:F1 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:25 f:00 v:00 v:24 v:~ h:00 h:22 h:~ e:00 e:21 a:20 a:00 f:F1 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:25 f:00 v:00 v:24 h:00 h:22 h:~ e:00 e:21 a:20 a:00 f:F1 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:25 f:00 v:00 v:24 v:~ h:00 h:22 e:00 e:21 e:~ a:20 a:00 f:F1 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:25 f:00 v:00 v:24 v:~ h:00 h:22 e:00 e:21 e:~ a:20 a:00 f:F1 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:25 f:00 v:00 v:24 h:00 h:22 h:~ e:00 e:21 a:20 a:00 f:F1 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:25 f:00 v:00 v:24 v:~ h:00 h:22 h:~ e:00 e:21 e:~ a:20 a:00 f:F1 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:25 f:00 v:00 v:24 v:~ h:00 h:22 h:~ e:00 e:21
+    15.388  turns: 20
+    15.393  FIS   sends 6F99  report your version (again)
+    15.401  REFUSED (F9)
+    15.406  turns: 25 24 22 21 20
+    15.432  FIS   sends 6F99  report your version (again)
+    15.441  REFUSED (F9)
+    15.446  turns: 25 24 22 21 20
+    15.472  FIS   sends 6F99  report your version (again)
+    15.481  REFUSED (F9)
+    15.485  turns: 25 24 22 21 20
+    15.511  FIS   sends 6F99  report your version (again)
+    15.520  REFUSED (F9)
+    15.525  turns: 25 24 22 21 20
+    15.551  FIS   sends 6F99  report your version (again)
+    15.560  REFUSED (F9)
+    15.564  turns: 25 24 22 21 20
+    15.590  FIS   sends 6F99  report your version (again)
+    15.599  REFUSED (F9)
+    15.604  turns: 25 24 22 21 20
+    15.630  FIS   sends 6F99  report your version (again)
+    15.639  REFUSED (F9)
+    15.644  turns: 25 24 22 21 20
+    15.670  FIS   sends 6F99  report your version (again)
+    15.679  REFUSED (F9)
+    15.683  turns: 25 24 22 21 20
+    15.709  FIS   sends 6F99  report your version (again)
+    15.718  REFUSED (F9)
+    15.723  turns: 25 24 22 21 20
+    15.749  FIS   sends 6F99  report your version (again)
+    15.758  REFUSED (F9)
+    15.762  turns: 25 24 22 21 20
+    15.788  FIS   sends 6F99  report your version (again)
+    15.797  REFUSED (F9)
+    15.802  turns: 25 24 22 21 20
+    15.828  FIS   sends 6F99  report your version (again)
+    15.837  REFUSED (F9)
+    15.842  turns: 25 24 22 21 20
+    15.868  FIS   sends 6F99  report your version (again)
+    15.876  REFU
 
 ## hung_auto - The AUTO program hangs, its bus driver still works.
 AUTO hangs at 13.00 s. First F9 after 42 messages of the PC

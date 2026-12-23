@@ -1,12 +1,12 @@
 # Versions
 
-The bus itself is the same in all versions that could be read. **Old and new boards of these versions can be mixed on the bus.** Mixing them was simulated: EOS V1.34, HT V1.21 and LV V1.07 log in and run with EVAC V2.01, FIS V1.32 and AUTO V1.24. *[E: `start_filipe`]* Whether they also understand each other's messages is a different question, see below.
+Addresses, speed and message format are the same in all versions that could be read. **Old and new boards of these versions can be mixed on the bus.** Mixing them was simulated: EOS V1.34, HT V1.21 and LV V1.07 log in and run with EVAC V2.01 and AUTO V1.24, with FIS V1.32 and with FIS V3.14. *[E: `start_filipe`, `start_ffy00`]* Whether they also understand each other's messages is a different question, see below.
 
 ## The two known sets
 
 | Board | terminus | Filipe (FFY00) |
 |---|---|---|
-| FIS, master | V1.32, on NM (PP02181-4) | **V3.14, on NP (PP02183-1), not dumped** |
+| FIS, master | V1.32, on NM (PP02181-4) | V3.14, on NP (PP02183-1) |
 | AUTO | V1.24 | **V2.05, not dumped** |
 | EOS | V1.23 | V1.34 |
 | HT | V1.18 | V1.21 |
@@ -14,17 +14,37 @@ The bus itself is the same in all versions that could be read. **Old and new boa
 | LV | V1.04 | V1.07 |
 | ACU (AT board) | V1.08 | No AT board |
 | Boards on the bus | 7 | 6 |
-| Quiet round | 38 ms | 32 ms, if FIS and AUTO behave like the old versions *[I]* |
+| Quiet round | 38 ms | 33 ms *[E: `start_ffy00`, with the old AUTO and EVAC]* |
 
 Filipe's machine has no NM board. Its NP board does both jobs. Sheets 48 to 56 of the schematics show this kind of board: the FIS processor (U1), its bus driver (U17) and the connectors NM6 and NM7 are all on it. *[S: 49, 50; the labels were read on photos of the board]*
 
-**What this means for Filipe's machine:**
+## FIS V1.32 and V3.14
 
-- Everything about EOS, HT and LV here holds.
-- Log-in order, search times, the 5.6 s start and the endless repeats are **inferred** from FIS V1.32 and AUTO V1.24. The programs of the other boards fit this master, so large differences are unlikely. *[I]*
-- A recording at power-on would show it at once: [how to listen](5-troubleshooting.md#listen-to-the-bus).
+Both were run with the other boards. For V3.14 these were EOS V1.34, HT V1.21, LV V1.07, and AUTO V1.24 and EVAC V2.01 in place of Filipe's own. *[E: `ffy00_*`, `start_ffy00`]*
 
-## Bus program
+| | V1.32 (terminus) | V3.14 (Filipe) |
+|---|---|---|
+| Boards that must answer | EOS, HT, AUTO, EVAC | The same *[F: F0011]* |
+| Search order | 22, 24, 21, 25 | **21, 22, 24, 25** |
+| Turn order | 25, 21, 24, 22, 20 | **25, 24, 22, 21, 20** |
+| `00` after `F1` | Yes | **No** |
+| After one `F9` | Repeats at once | **Repeats at its next turn** |
+| After garbled refusals | Repeats | **Message lost** *[F: FA4A7–FA4BC; E: `repeats_fis`, 12 of 12]* |
+| No reaction to the turn | 3 tries | 10 tries |
+| AUTO hangs | Only the repeats are on the bus | The other boards still get turns, but AUTO refuses every message |
+| Optional board dies | Bus stops until it returns or FIS is reset | The same |
+| Room for short messages | | About 42 |
+| 4280 from EVAC without a PC | FIS sends 4201 after 0.5 s | The same |
+| PC silent for 2.5 s | FIS sends 77E1 | The same |
+| How the PC sends a message | SCSI command C0 | FA, with a board number. It can wait for the report of that board. See the [PC link](../pc-to-hardware/README.md) |
+
+*[The last five rows are from the separate study of V3.14, F and E]*
+
+**V3.14 also fits other microscope models.** Switches 1 to 4 of S1 on the NP board choose the model. For models 5900, 5901 and 5950 it needs only AUTO on this bus. The column is then reached through connector NM12. **Filipe's S1 is set to 5600.** With a wrong setting FIS would no longer wait for EOS, HT and EVAC. *[F: F003F, port 302, F0011; P]*
+
+**Still inferred for Filipe's machine:** how AUTO V2.05 behaves, and the missing half of EVAC V2.07. *[I]*
+
+## Bus program of the H8 boards
 
 | | Older: HT V1.18, EOS V1.23, EVAC V2.01, LV V1.04, ACU V1.08 | Newer: HT V1.21, EOS V1.34, LV V1.07 |
 |---|---|---|

@@ -50,7 +50,7 @@ Wire colours in terminus' photos: brown, red, black on NM6, CD3 and FH6. Brown, 
 | Board | Processor | Driver on | Receiver off | Activity LED |
 |---|---|---|---|---|
 | NM (terminus) | V50 | port 202 | port 202 | LD2 send, LD1 receive *[P, I]* |
-| NP with FIS | V50 | U17, U15A | U13B | LD1, LD2 through dividers U16 and U14 *[S: 49]* |
+| NP with FIS | V50 | port 202, through U15A | port 202, through U13B | LD1, LD2 through dividers U16 and U14 *[S: 49]* |
 | CD, AUTO | V50 | port 06 bit 0 | port 06 bit 1 | LD2, orange *[S: 21]* |
 | CD, EOS | H8/338 | P2.6 | P2.7 | |
 | BJ, HT | H8/338 | P2.6 | P2.7 | |

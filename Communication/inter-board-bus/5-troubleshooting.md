@@ -59,7 +59,19 @@ Run it in [`Tools`](../../Tools). It needs `pyserial` and never sends. A termina
 
 ## Find the missing board
 
-Zeros left out. Look at what repeats. *[E: `missing_*`, `optional_dies`]*
+Zeros left out. Look at what repeats. The order depends on the FIS version.
+
+**FIS V3.14, Filipe's machine** *[E: `ffy00_missing`, `ffy00_optional_dies`]*
+
+| Repeats | Every | Missing |
+|---|---|---|
+| `FA FB 21` | 23 ms | **AUTO** (CD board) |
+| `FA FB 21 21 FB 22` | 33 ms | **EOS** (CD board) |
+| `FA FB 21 21 FB 22 22 FB 24` | 44 ms | **HT** (BJ board) |
+| `FA FB 21 21 FB 22 22 FB 24 24 FB 25` | 54 ms | **EVAC** (FH board) |
+| `... FB 25 25 FB 31` | 65 ms | **LV** (FP board), found earlier and now gone |
+
+**FIS V1.32, terminus' machine** *[E: `missing_*`, `optional_dies`]*
 
 | Repeats | Every | Missing |
 |---|---|---|
@@ -68,20 +80,25 @@ Zeros left out. Look at what repeats. *[E: `missing_*`, `optional_dies`]*
 | `FA FB 22 22 FB 24 24 FB 21` | 44 ms | **AUTO** (CD board) |
 | `FA FB 22 22 FB 24 24 FB 21 21 FB 25` | 54 ms | **EVAC** (FH board) |
 | `... FB 25 25 FB 31` | 65 ms | **LV** (FP board), found earlier and now gone |
-| Only `FA`, in two groups, never `FB` | 60 ms | **FIS**, or its cable |
-| `25 21 24 22 20`, also with 31 or 32 in front | 27–38 ms | None, **the bus runs** |
+
+**Both versions**
+
+| Repeats | Every | Meaning |
+|---|---|---|
+| Only `FA`, in two groups, never `FB` | 60 ms | **FIS** is dead, unplugged, or waits for its image memory |
+| `25 21 24 22 20` or `25 24 22 21 20`, also with 31 or 32 in front | 27–38 ms | None missing, **the bus runs** |
 | Nothing at all | | All boards without supply, line shorted, or adapter wrong |
 
 **Rule: the last address after `FB` does not answer.**
 
-**A broken cable can look like a missing board.** Everything behind the break is gone, and only the first missing board in the order 22, 24, 21, 25 is shown:
+**A broken cable can look like a missing board.** Everything behind the break is gone, and only the first missing board in the search order is shown:
 
 | Shown as missing | Cable to check, besides the board |
 |---|---|
-| EOS | NM6 to CD3 |
+| EOS or AUTO | NM6 to CD3 |
 | HT | FH7 to BJ12, and NM7 to FH6 |
 
-To tell the two HT cables apart, listen on FH7. If you see `FB 22` there, NM7 to FH6 is good.
+To tell the two HT cables apart, listen on FH7. If you see `FB` there, NM7 to FH6 is good.
 
 *[I, from the [cable plan](1-wiring.md#cables)]*
 
@@ -93,14 +110,14 @@ Then check that board: supply, reset, processor, and at last its driver chip ADM
 |---|---|---|
 | EOS, HT, AUTO or EVAC missing at start | Search repeats for ever | When the board answers |
 | Optional board missing at start | Nothing special. It is not in the list | Works without it |
-| Optional board dies later | Its address 3 times, then up to 9 short log-ins `FA 20 22 ...` in 1 s, then the search repeats | When it returns, or after a FIS reset |
+| Optional board dies later | Its address 3 times (V3.14: 10 times), then up to 9 short log-ins `FA 20 22 ...` (V3.14: `FA 20 21 ...`) in 1 s, then the search repeats | When it returns, or after a FIS reset |
 | A board restarts | The same, then a full search. 2.7 s for EVAC | By itself |
-| FIS restarts | `20` ten times, then only `FA` for about 5 s, then a normal start | By itself |
+| FIS restarts | `20` ten times, or 3 times if AUTO says it (V3.14), then only `FA` for about 5 s, then a normal start | By itself |
 | FIS dead or unplugged | Only `FA`, never `FB` | No |
-| AUTO program hangs | One message and `F9`, over and over, every 15 ms | No. Reset the CD board |
-| Message damaged for one board | One `F9`, then the message again | By itself |
-| Message damaged for all, sent by FIS or AUTO | Garbage instead of `F9`, the message again at once | By itself |
-| Message damaged for all, sent by an H8 board | Garbage, then the next turn | **The message is lost** |
+| AUTO program hangs | One message and `F9`, over and over. Every 15 ms with V1.32, every round with V3.14 | No. Reset the CD board |
+| Message damaged for one board | One `F9`, then the message again, at once or a round later | By itself |
+| Message damaged for all, sent by FIS V1.32 or AUTO | Garbage instead of `F9`, the message again at once | By itself |
+| Message damaged for all, sent by FIS V3.14 or an H8 board | Garbage, then the next turn | **The message is lost** |
 | Message too long for a board | Nothing | That board ignores it |
 
 *[E: scenarios of the same kind in [scenarios.txt](listings/scenarios.txt)]*

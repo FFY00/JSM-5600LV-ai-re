@@ -127,10 +127,16 @@ def lines(items, every=False, raw=False):
     def fmt(t, x): return ('%10.3f  ' % t if t is not None else '') + x
     def group(i):
         if i.kind in ('search', 'found'): return 'search'
+        if i.kind == 'reset' and kind == 'search': return 'search'      # the search starts again
         if i.kind == 'reset' or i.kind == 'order' and 'BROKE OFF' in i.text: return 'reset'
         return i.kind if i.kind in ('token', 'refused') else 'refused' if i.text.endswith('(again)') and kind == 'refused' else None
     def fold():
-        nonlocal noise
+        nonlocal noise, run, kind
+        if kind == 'search':
+            n = len(run)
+            while run[n - 1].kind == 'reset': n -= 1
+            if n < len(run):                       # FA after the last question is not part of the search
+                rest, run = run[n:], run[:n]; yield from fold(); run, kind = rest, 'reset'
         a, b = run[0].t, run[-1].t
         span = ' in %.2f s' % (b - a) if a is not None and b - a > .005 else ''
         data = [i.data[0] for i in run]; n, noise = noise, 0
@@ -142,8 +148,10 @@ def lines(items, every=False, raw=False):
             x = ('quiet: %d turns%s, order ' % (len(run), span) if len(run) > len(ring) else 'turns: ') + ' '.join('%02X' % x for x in ring)
             if len(run) == len(ring) + 1 or len(run) < 4: x = 'turns: ' + ' '.join('%02X' % x for x in data)
         elif kind == 'search':
-            found = [i.data[0] for i in run if i.kind == 'found']; q = [i.data[1] for i in run if i.kind == 'search']
-            x = 'search%s: %d questions, last FB %02X. Answered: %s' % (span, len(q), q[-1], ', '.join('%02X %s' % (y, board(y)) for y in found) or 'none') if q else run[0].text
+            found = list(dict.fromkeys(i.data[0] for i in run if i.kind == 'found')); tries = 1 + sum(i.kind == 'reset' for i in run)
+            stops = [run[i - 1].data[1] for i in range(1, len(run)) if run[i].kind == 'reset' and run[i - 1].kind == 'search']
+            q = [i.data[1] for i in run if i.kind == 'search']
+            x = 'search%s%s: %d questions, ends at FB %02X. Answered: %s' % (span, ', %d times' % tries if tries > 1 else '', len(q), max(set(stops), key=stops.count) if stops else q[-1], ', '.join('%02X %s' % (y, board(y)) for y in found) or 'none') if q else run[0].text
         elif kind == 'reset':
             bad = [i for i in run if i.kind == 'order']
             x = 'log-in wanted (FA), %d times%s' % (sum(i.kind == 'reset' for i in run), span) + ('. %d x %s' % (len(bad), bad[-1].text) if bad else '')

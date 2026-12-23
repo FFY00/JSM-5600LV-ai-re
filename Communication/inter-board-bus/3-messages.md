@@ -3,7 +3,7 @@
 Every message known on the bus. This page is made from [messages.tsv](messages.tsv), the same table that the [decoder](../../Tools/busdecode.py) uses. Change it there, then run [make_messages.py](tools/make_messages.py).
 
 - **Code:** the first two bytes. `x` or `nn` = any digit, `vvvv` = a second word. Messages have 2 data bytes, or 4 if there is a second word, unless another length is given.
-- **PC** means the PC program. Its commands are put on the bus by FIS, which does not change them.
+- **PC** means the PC program. Its commands are put on the bus by FIS, which does not change them. With FIS V3.14 it can also wait for the board's report, see the [PC link](../pc-to-hardware/README.md).
 - **FIS stores nearly every report** and passes it to the PC, so it is not named each time. See its [register table](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md#registers).
 - **?** means the sender is not known. **(I)** means inferred.
 

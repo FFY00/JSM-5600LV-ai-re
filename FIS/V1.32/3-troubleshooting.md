@@ -1,0 +1,81 @@
+# Troubleshooting the FIS CPU
+
+**Nothing on this page has been tried on a microscope.** It follows from the firmware and the emulator.
+
+> Switch the microscope off before unplugging boards or cables. The checks on this page need only the low-voltage NM board and its cables. **Stay away from the HT boards and the oil tank**, see the [HT warning](../../HT/V1.18/README.md).
+
+## Symptoms
+
+| Symptom | Likely cause | Check |
+|---|---|---|
+| PC does not find the SCSI device, bus LEDs dark | FIS not running: supply, reset held, NP not ready | [FIS does not start](#fis-does-not-start) |
+| PC does not find the device, bus LEDs blink | SCSI address, cable, terminator, or a hung program | [SCSI](#scsi) |
+| PC finds the device, but no value changes and nothing reacts | Bus stopped by a missing board | [Find the board](#find-the-board-that-stops-the-bus) |
+| PC reports "busy" after some commands | Same: the queue is full | [Find the board](#find-the-board-that-stops-the-bus) |
+| Values are displayed correctly, but every command is ignored | PC software does not match the firmware | [Software](#pc-software-that-does-not-match) |
+| All boards stop talking during use | A board died or lost power | [Find the board](#find-the-board-that-stops-the-bus) |
+| It works again only after a reset | An optional board dropped out, or an interrupted SCSI transfer | [Find the board](#find-the-board-that-stops-the-bus), [SCSI](#scsi) |
+| EVAC switch does nothing while the PC is on | PC does not answer the request | Close the PC program or switch the PC off, wait a second and press again *[I]* |
+| Bus works, but no picture | NP board or its cable | [Image](#image) |
+
+## Find the board that stops the bus
+
+FIS needs EOS, HT, AUTO and EVAC. If one is missing, it repeats its search forever. *[E: `missing_*`]*
+
+**What you need:** a USB to RS485 adapter and a terminal program that shows hexadecimal. Set 9600 baud, 8 data bits, no parity, 1 stop bit. Connect it to pins 2 and 3 of NM6 or NM7, in parallel with the cable. **Only listen, do not send.** If you see nonsense, swap the two wires.
+
+| What repeats | Missing board |
+|---|---|
+| `FA FB 22` | **EOS** (CD board) |
+| `FA FB 22 22 FB 24` | **HT** (BJ board) |
+| `FA FB 22 22 FB 24 24 FB 21` | **AUTO** (CD board, V50 processor) |
+| `FA FB 22 22 FB 24 24 FB 21 21 FB 25` | **EVAC** (FH board) |
+| `... FB 25 25 FB 31`, then `FA` | **LV** (FP board). It worked earlier and then stopped. Reset FIS to run without it |
+| `25 21 24 22 20` over and over | None. **The bus is running** |
+| `31 25 21 24 22 20` over and over | None, and LV is present |
+| Nothing at all | FIS is not sending. See [below](#fis-does-not-start) |
+
+Right after a board drops out, you first see up to 9 short log-ins for about a second: `FA 20 22 22 24 24 ...`. They also stop at the missing board.
+
+**Rule:** the last address after `FB`, just before the next `FA`, is the board that does not answer.
+
+Then check that board: its supply, its own reset, its bus cable. A broken cable can hide all boards behind it. If the named board is healthy, suspect its RS485 driver.
+
+**A search that succeeds, but messages answered with `F9` again and again:** a board refuses everything. The AUTO processor does this when its main program hangs, because its bus driver still answers. See the [AUTO notes](../../V50-AUTO/V1.24/README.md).
+
+**Without an adapter:** compare the two bus LEDs. A running bus gives a steady flicker on both. This has not been observed, so treat it as a hint only. *[I]*
+
+**Other boards look faulty too when the bus is dead.** EOS cannot finish its start-up without the bus. See the [EOS notes](../../EOS/V1.23/README.md). Repair the bus first.
+
+## FIS does not start
+
+1. **Supply:** check 5 V at a logic chip on NM.
+2. **Reset:** NM5, NM8 and NM13 are reset inputs. Unplug them one at a time, with the power off, to see if one holds the board in reset. *[S: 48, I]*
+3. **NP board:** the program waits for port 150 bit 7. A dead NP board or a loose cable between NM and NP stops everything. *[F: F6131; E: `np_not_ready`. The link to NP is I]*
+   - Clip a logic probe on pin 17 of U22. Steady pulses that never end mean the program is waiting there.
+4. **ROMs:** U28 and U31 must not be swapped. Compare them with the [dumps](../../Firmware/NM).
+
+## SCSI
+
+1. **Address:** the rear switch is read only at reset. After changing it, reset FIS. *[F: F26E9]* It must differ from the PC's adapter, usually 7.
+2. **Fuse F1 (1 A):** it feeds the terminator. If it is open, transfers may be unreliable. *[P, I]*
+3. **Hung program:** if the PC was switched off or crashed during a transfer, FIS can wait forever. In the emulator a SCSI bus reset did not free it, only a FIS reset did. *[E: `abort`]*
+   - Sign: the bus LEDs still blink, but the PC gets no answer.
+4. The device must answer an inquiry with `JEOL    PCSEM`.
+
+## PC software that does not match
+
+FIS V1.32 receives bus commands with SCSI command **C0**. PC software 5.26 sends them with **FA**, and also uses C1 and D1. *[D]* V1.32 does not know these three. It takes no data and answers "good", so **the PC software sees no error**. *[F: F2D06; E: `newer_commands`]*
+
+Expected result: values appear, but no command works.
+
+**This matters when replacing an NM board or changing the PC software.** The list in [compatibility.md](../../compatibility.md) gives the software of the terminus machine as unknown. Another note in the original folder says 5.50 and 5.26 are compatible. That does not fit V1.32, unless that machine used other software.
+
+To settle it, check the version of U28 and U31 in a machine that works with 5.26, such as Filipe's.
+
+## Image
+
+- Port tests are possible with the PC service program `IO32.EXE`. It reads and writes I/O ports through commands DC and DD. **Do not write to ports you do not know.**
+- `D2 00` draws a test picture without using the detector or the scan. If it is displayed correctly, image memory and display work, and the fault is in the scan or the signal. *[F: F6383; that it separates the two is I]*
+- If the program hangs at picture commands, check port 150 bit 7 as above.
+- More: [NP GAL notes](../../GALs/NP/README.md), [NM GAL notes](../../GALs/NM/README.md#if-a-chip-fails).

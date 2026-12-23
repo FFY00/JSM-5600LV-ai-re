@@ -1,0 +1,310 @@
+# FIS CPU firmware reference
+
+Addresses are linear (F0000–FFFFF). In the [listing](listings/FIS-CPU-NM-U28-U31-V1.32.asm) search for `linear F2D06`, for example. The program is compiled C.
+
+## SCSI commands
+
+The device calls itself `JEOL    PCSEM           0.00`, type 3 (processor). Commands have 6 bytes, or 10 if the first is E0 or higher. *[F: F284D, F2D06]*
+
+| Command | Meaning | Data |
+|---|---|---|
+| 00 | Test ready. Always good | none |
+| 02 | Anything new? Status 2 = yes | none |
+| 03 | Reason for status 2: key 6 code 29 = restarted, key 9 code 80 = values changed | 18 bytes in |
+| 12 | Identity | 36 bytes in |
+| C0 | Send a bus message. Length byte = message length + 1 | out |
+| C2 00 | Scan mode, in byte 4 | none |
+| C2 01, 02 | Displayed memory format, exposure meter | none |
+| C3 | Image and photo functions, see below | out |
+| C4, C5, C6, C7, C8, CA, CC, CE | Read one register, number in byte 1 | in |
+| CC 80 | Size of the register table: 568 bytes, 142 registers | 4 bytes in |
+| D0 | **All registers**: changed flag, number, value (low byte first). Removes the flags | 568 bytes in |
+| D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide | none |
+| D3 | Fill an image memory block | none |
+| D4, D5 | Read the LV tables | in |
+| DC | Read an I/O port. Bytes 2 and 3 = address, high byte first. Byte 1: 0 = one byte, 1 = a word | in |
+| DD | Write an I/O port | out |
+| DE | Version of a board, number in byte 1 | 24 bytes in |
+| E0 | Write a look-up table | out |
+| E8 | Read image memory | in |
+| EA | Write image memory | out |
+| EC | Read the line profile, 640 bytes | in |
+| **anything else** | **Ignored, but answered with "good"** | none |
+
+**E8 and EA:** byte 3 = upper part of the address (each step is 64 KB), bytes 4 and 5 = lower part, bytes 7 and 8 = length. Length 0 means 64 KB. *[F: F3213; E: `images`]*
+
+**DE numbers:** 0 FIS, 1 AUTO, 2 EOS, 3 PANEL, 4 HT, 5 EVAC, 6 PRD, 7 LV, 8 OPTION, 9 LBG. *[F: table at data offset 0F3A]*
+
+> **DD can write any port, including the ones that control the processor.** A wrong value can stop FIS. Reading with DC can also disturb some chips.
+
+**C3 functions** (first data byte): 1 photo text, 2 start print, 3 one character, 4 clear text, 5 registers 21A, 21E, 21C, 214 and 212, 6 and 7 single switches in port 218, 8 freeze. *[F: F3AA1]*
+
+## Scan modes
+
+Values written for `C2 00`, 50 Hz setting, and the 60 Hz timing in brackets. *[E: `scan_modes`]*
+
+| Mode | Port 218 | Port 216 |
+|---|---|---|
+| 0 | E1 | 00 |
+| 1, 9 | 01 | 0C |
+| 2, 12 | 01 | 51 (55) |
+| 3, 7, 13 | 21 | 9A (9E) |
+| 4 | 21 | E2 (E6) |
+| 5, 8 | 61 | EB (EF) |
+| 6 | 81 | 9A (9E) |
+| 10 | 21 | 0A (0E) |
+| 11 | 61 | 0B (0F) |
+
+What each mode looks like is in the [NP line table notes](../../Data-ROMs/NP-U55/README.md).
+
+## RS485 bus
+
+9600 baud, 8N1. FIS is address 20 and the master.
+
+| Address | Board | Needed to start |
+|---|---|---|
+| 20 | FIS | |
+| 21 | AUTO | yes |
+| 22 | EOS | yes |
+| 23 | PANEL | no |
+| 24 | HT | yes |
+| 25 | EVAC | yes |
+| 30 | PRD | no |
+| 31 | LV | no |
+| 32 | OPTION | no |
+| 33 | LBG | no |
+
+*[Names: F, version table. Needed: F: F1FD3. That addresses 23, 30, 32 and 33 belong to these names is I]*
+
+| Byte | Meaning |
+|---|---|
+| F1 | A message follows |
+| F9 | Message refused, checksum wrong |
+| FA | Reset the bus |
+| FB | Search, followed by an address |
+| FD | Address list follows |
+| FE | End of the list, bus runs |
+| 20–7F | This board may send now |
+
+**Message:** `F1`, length, data, checksum. Length, data and checksum add up to 0 (lowest 8 bits). Example: `F1 02 63 01 9A`.
+
+**FIS and the emulator's other boards add a `00` after `F1`** because they run FIS code. The H8 boards (EVAC and others) send no `00`. FIS accepts both forms. *[E: `short_frame`]*
+
+*[F: F8046 sends, F83DA receives, F8A78 takes messages out, F7F4A queues them]*
+
+**A refused message (`F9`) is sent again.** FIS repeats it at once. HT V1.18 and V1.21 give up the turn and repeat it at their next turn. *[E: `damaged_frame`; [h8_refused.py](tools/h8_refused.py) with the real HT programs]*
+
+**`F0` and `FC` never appear on the bus.** They are values of the driver's state variable (`bus_state`): F0 = message sent, waiting for a refusal, FC = give the turn to the next board. In that state the older HT program does not start its transmitter again, but this does no harm, because the transmitter is still running as a clock. *[F: F8046, F83DA; E: `h8_refused.py`]* The programs of the other boards have the same code. It was not run for them.
+
+**Version answers** start with EF and the board's address: EF22 EOS, EF24 HT, EF25 EVAC, EF31 LV. *[F: F1840]*
+
+The commands that the PC program can send are listed in [pc-bus-commands.txt](listings/pc-bus-commands.txt).
+
+## Registers
+
+How to read the message column: `63` = first byte of the message. `4402` = first two bytes. "Byte 2" or "bytes 3-4" = where the value is, high byte first. Where nothing is given, the value depends on the second byte, or was not worked out.
+
+*[Messages: E, from the test of all messages, and F. Names: D. They come from version 5.26, which translates some numbers, so a few may not fit this older firmware.]* "Read with" is the SCSI command. All registers can be read with D0.
+
+| Reg | Name in SEMMGR | Bus message that sets it | Read with |
+|---|---|---|---|
+| 00 | EvacMode | 4402 4404 | C4 |
+| 01 | EvacSeq | 63, byte 2 | C4 |
+| 02 | EvacErr | 64, byte 2 | CC |
+| 03 | EvacAtt | 65, byte 2 | C4 |
+| 04 | PressureAdjMode | 7100 | C5 |
+| 05 | Orifice | 7102 | C5 |
+| 06 | ArrivalPressure | 7108, bytes 3-4 | C5 |
+| 07 | ManualPressure | 7107, bytes 3-4 | C5 |
+| 08 | ValveLockStatus | 7109 | C5 |
+| 09 | ValvePosition | 7186, byte 4 | C5 |
+| 0A | SearchStatus | 7101 | C5 |
+| 0B | AutoPressure | 7185, bytes 3-4 | C5 |
+| 0C | SearchError | 710A | D0 |
+| 0F | AlcSeq | 67, byte 2 | D0 |
+| 10 | HT | 4002 4004 | C6 |
+| 11 | Accv | 80, byte 2 | C6 |
+| 12 | Fila | 77C0; 81, byte 2 | C6 |
+| 13 | GunBiasC | 82, byte 2 | C6 |
+| 14 | GunBiasF | 83, byte 2 | C6 |
+| 15 | LoadCurr | 62, byte 2 | C6 |
+| 16 | FilaLamp | 61, byte 2 | C6 |
+| 19 | FilaMode | 7702 7704 | D0 |
+| 1A | Fila_D_A | 77C0, byte 4 | D0 |
+| 20 | GunAlinXT | 84, byte 2 | C8 |
+| 21 | GunAlinYT | 86, byte 2 | C8 |
+| 22 | GunAlinXS | 85, byte 2 | C8 |
+| 23 | GunAlinYS | 87, byte 2 | C8 |
+| 24 | BeamBlank | 4702 4704 | C8 |
+| 25 | EmpMode | 77D2 77D4 | C8 |
+| 30 | CL | 88, bytes 3-4 | C8 |
+| 32 | OLC | 8900, bytes 3-4 | C8 |
+| 33 | OLF | 8901, bytes 3-4 | C8 |
+| 34 | OLCL_RESET | 4802 4804 4812 4814 | C8 |
+| 35 | DFCLevel | 8C, byte 2 | C8 |
+| 36 | DFC | 4A04 | C8 |
+| 37 | OLWobb | 4904 | C8 |
+| 38 | WD | 1F00, bytes 3-4 | C8 |
+| 40 | StigX | 8A, bytes 3-4 | C8 |
+| 41 | StigY | 8B, bytes 3-4 | C8 |
+| 48 | ValveErr | 710B, bytes 3-4 | D0 |
+| 49 | LvValveAdjMode | 7142 | D0 |
+| 4A | LvMonMode | 7143 | D0 |
+| 4B | LvTableEnd | 71CF | D0 |
+| 50 | Mag | 8D, byte 2 | C8 |
+| 51 | ScanSpeed | 4B80-8F | C8 |
+| 52 | ? | 94, but it always reads 0, see below | C8 |
+| 53 | Rrd | 4E04 | C8 |
+| 5E | MagRatio | 68, bytes 3-4 | D0 |
+| 60 | FineShiftX | 8E, bytes 3-4 | C8 |
+| 61 | FineShiftY | 8F, bytes 3-4 | C8 |
+| 62 | AfcAlinX | 91, byte 2 | C8 |
+| 63 | AfcAlinY | 92, byte 2 | C8 |
+| 64 | FineShiftSpeed | never (its routine F5273 is not called) | C8 |
+| 65 | FineShiftMode | 3D00-FF | C8 |
+| 70 | AfcCurr | 90, bytes 3-4 | C8 |
+| 71 | AfcWobb | 4D04 | C8 |
+| 80 | Cont | 95, bytes 3-4 | C8 |
+| 81 | Brt | 96, bytes 3-4 | C8 |
+| 82 | Ims | 4F, byte 2 | C8 |
+| 83 | Polarity | 5004 | C8 |
+| 84 | ShadowLevel | 97, bytes 3-4 | C8 |
+| 85 | Polarity | 5C04 | C8 |
+| 86 | Suppress | 98, bytes 3-4 | C8 |
+| 87 | GainFilter | 51, byte 2 | C8 |
+| 90 | ACB | 5202 5204 | CA |
+| 91 | ASD | 5402 5404 | CA |
+| 92 | AFD | 5302 5304 | CA |
+| 93 | AGC | 4102 4104 | CA |
+| 94 | PHOTO_AUTO | 5E02 5E04 | CA |
+| 95 | ACCV_AUTO | 5F02 5F04 | D0 |
+| A0 | ? | 1F01, byte 4 | D0 |
+| A2 | ? | 1F01, byte 6 | D0 |
+| A3 | ? | 1F01, byte 8 | D0 |
+| A4 | ? | 1F06 | D0 |
+| A6 | ? | 1F06, bytes 5-6 | D0 |
+| A7 | ? | 1F06, bytes 7-8 | D0 |
+| A8 | ? | 1F03 | D0 |
+| AA | ? | 1F03, byte 6 | D0 |
+| AB | ? | 1F03, byte 8 | D0 |
+| AC | ? | 1F0A, byte 4 | D0 |
+| AE | ? | 1F0A, byte 6 | D0 |
+| AF | ? | 1F0A, byte 8 | D0 |
+| B0 | ? | 1E80, bytes 3-4 | D0 |
+| B1 | ? | 1E81, bytes 3-4 | D0 |
+| B2 | ? | 1E82, bytes 3-4 | D0 |
+| B3 | ? | 1E83, bytes 3-4 | D0 |
+| B4 | OL_WD | 1E84, bytes 3-4 | D0 |
+| B5 | ZsensorOff | 1E85 | D0 |
+| B6 | ZsensorGain | 1E85, byte 4 | D0 |
+| B7 | VideoOff | 1E86 | D0 |
+| B8 | VideoGain | 1E86, byte 4 | D0 |
+| B9 | Zsensor_A_D | 1E87 | D0 |
+| BA | Video_A_D | 1E87, byte 4 | D0 |
+| BB | ? | 1E8E, bytes 3-4 | D0 |
+| BC | ? | 1E8F, bytes 3-4 | D0 |
+| BD | WdZsensor | 3F, byte 2 | D0 |
+| C0 | PRD_PHOTO | 7002 7004 | D0 |
+| C1 | VideoPrinter | set by the FIS itself from port 150 bit 0, print running | D0 |
+| C2 | EsitfStatus | 75FF | D0 |
+| C3 | EsitfExt | 7502 7504 | D0 |
+| C4 | EsitfCh | 7590-92 | D0 |
+| C5 | EsitfPort | 7520-2F | D0 |
+| C6 | EsitfErr | 75EF | D0 |
+| C7 | AGB | 1E10 | D0 |
+| C8 | OLWD_AdjMode | 1E12 | D0 |
+| C9 | AD_AdjMode | 1E13 | D0 |
+| CA | Zsensor_AdjMode | 1E14 | D0 |
+| CB | StigXWobbMode | 1E15 | D0 |
+| CC | StigYWobbMode | 1E16 | D0 |
+| D0 | V_BLK | set by the FIS itself at the end of a frame | D0 |
+| D1 | ? | 6E08 | D0 |
+| D2 | BcxLsp | 5902 5904 | D0 |
+| D3 | BcxStatus | 72FF | D0 |
+| D4 | BcxMode | 7200 | D0 |
+| D5 | BcxPosMode | 7201 | D0 |
+| D6 | BcxCh | 7202 | D0 |
+| D7 | BcxSignal | 7203 | D0 |
+| D8 | BcxTime | 7204, bytes 3-4 | D0 |
+| D9 | BcxLspData_Line | 6B, byte 2 | D0 |
+| DA | BcxHorGain | 7290, bytes 3-4 | D0 |
+| DB | BcxVertGain | 7291, bytes 3-4 | D0 |
+| DC | BcxHorOffset | 7292, bytes 3-4 | D0 |
+| DD | BcxVertOffset | 7293, bytes 3-4 | D0 |
+| E9 | VT1 | 7710-11 | D0 |
+| EA | VT3 | 7720-22 | D0 |
+| EB | ChamberPressure | 7730-31 | D0 |
+| EC | GunPressure | 7740-41 | D0 |
+| ED | SipMode | 7750-51 | D0 |
+| EE | SipPowerMode | 7760-61 | D0 |
+| EF | UHV_ProtectionMode | 7770-71 | D0 |
+| F0 | VsitfStatus | 74FF | D0 |
+| F1 | VentLockMode | 7402 7404 | D0 |
+| F2 | PcdMode | 7302 7304 7314 | D0 |
+| F3 | PcdStatus | 73FF | D0 |
+| F4 | PcdWarning | 73EF | D0 |
+| F6 | EvacPermission | 42F2 42F4 | D0 |
+| F7 | VentPermission | 43F2 43F4 | D0 |
+| F8 | LvPermission | 44F2 44F4 | D0 |
+| F9 | AlcEvacPermission | 45F2 45F4 | D0 |
+| FA | AlcVentPermission | 46F2 46F4 | D0 |
+| FB | EvacSwitch_ON | set by the FIS itself, see [start permission](2-operation.md#who-lets-the-pump-down-start) | D0 |
+| FC | CRU_TSLD_HS_SHIC_StageTyp | 7880-83 | D0 |
+
+**Register 52 is always 0.** The routine for message 94 reads its value from the wrong place in memory. *[F: F1580]* This looks like a programming mistake. No effect on the microscope is known.
+
+## Timed jobs
+
+| Every | Job |
+|---|---|
+| 5 ms | Clock tick *[F: F20D5]* |
+| 50 ms | Photo text |
+| 250 ms | Single freeze |
+| 500 ms | [Pump-down permission](2-operation.md#who-lets-the-pump-down-start) |
+| 2.5 s | [Is the PC alive?](2-operation.md#the-front-panel) |
+
+## Waits without a time limit
+
+| Address | Waits for | If it never comes |
+|---|---|---|
+| F6131 and other image routines | Port 150 bit 7 | No start, or a hang at the next picture command |
+| F284D | SCSI command bytes | Program hangs |
+| F2977, F29C9 | PC takes the status and message bytes | Program hangs |
+| F2B67 | End of a SCSI data transfer | Program hangs |
+
+## Main routines
+
+| Address | Name | Purpose |
+|---|---|---|
+| F2196 | main | Main loop |
+| F2782 | scsi_serve | Handles one command from the PC |
+| F2D06 | scsi_dispatch | Chooses the command routine |
+| F0000 | bus_message | Handles one bus message, 72 types |
+| F68DA | set_scan_mode | Ports 216 and 218 |
+| F6CB3 | photo_text | Text under the photo |
+| F89AB | bus_init | Bus start |
+| F5D36 | mark_something_new | Makes command 02 return status 2 |
+
+About 170 routines are named in [names.txt](tools/names.txt). The rest have only an address.
+
+## Tools
+
+All need Python with `unicorn` and `capstone`. Run them from the `tools` folder.
+
+```bash
+python3 scenarios.py
+```
+
+```bash
+python3 scenarios.py missing_25
+```
+
+The next one also needs `gcc`:
+
+```bash
+python3 h8_refused.py
+```
+
+How to make the listing again is in the [shared tools README](../../Tools/README.md).
+
+**The pseudo-C is only a reading aid.** In 35 places Ghidra dropped a branch. They are marked `BRANCH LOST`. The listing is correct there.

@@ -1,0 +1,285 @@
+# Names for the FIS CPU V1.32 listing, used by Tools/v50dis.py
+# Code: SEG:OFF as the program calls it. The linear address is in the comment
+
+F000:0000 bus_message # F0000 one message from the bus: 72 command codes
+F000:06C3 msg_1E80_gun_bias_adj # F06C3
+F000:0A97 msg_1F00_wd # F0A97
+F000:0ACB msg_63_vacuum_status # F0ACB
+F000:0B33 msg_64_evac_fault # F0B33
+F000:0B55 msg_65_evac_switches # F0B55
+F000:0B11 msg_67_airlock_status # F0B11
+F000:0BBF msg_42_evac_request # F0BBF
+F000:0C0B answer_evac_request # F0C0B 0.5 s after 4280
+F000:0C35 pc_watchdog_check # F0C35 2.5 s after 77E0
+F000:0C97 msg_44_vacuum_mode # F0C97
+F000:0FDD msg_4F_image_signal # F0FDD
+F000:12C2 msg_80_accv # F12C2
+F000:13EA msg_8D_mag # F13EA
+F000:1430 msg_88_spot_size # F1430
+F000:15E7 msg_7100_lv # F15E7
+F000:168B msg_7107_lv_pressure # F168B
+F000:17C3 msg_71C1_lv_table # F17C3
+F000:1840 msg_EF_version # F1840
+F000:1AE2 msg_72_scan # F1AE2
+F000:1CA0 msg_75 # F1CA0
+F000:1D39 msg_77 # F1D39
+F000:1ECB msg_1E10 # F1ECB
+F000:1FA3 pc_watchdog_start # F1FA3
+F000:1FC1 pc_watchdog_stop # F1FC1
+F000:1FD3 set_required_nodes # F1FD3 20 22 24 21 25
+F000:1FF8 init_image_board # F1FF8
+F000:20D5 tick_5ms # F20D5
+F000:2169 enable_tick # F2169
+F000:2196 main # F2196
+F000:223E cpu_init_unused # F223E
+F223:0197 cpu_init # F23C7
+F223:00C5 serial_init # F22F5
+F223:00ED interrupt_controller_init # F231D
+F223:017F timers_init # F23AF
+F243:0009 delay # F2439
+F243:01AB isr_F8_tick # F25DB
+F243:023D isr_FD_scsi # F266D
+F243:0276 isr_FF_frame_end # F26A6
+F26E:0009 scsi_init # F26E9
+F26E:00A2 scsi_serve # F2782
+F26E:00FD scsi_set_selected # F27DD
+F26E:010F scsi_clear_selected # F27EF
+F26E:0120 scsi_is_selected # F2800
+F26E:012F scsi_interrupt # F280F
+F26E:016D scsi_get_command # F284D
+F26E:0285 scsi_bus_free # F2965
+F26E:0297 scsi_send_status # F2977
+F26E:02D7 scsi_set_status # F29B7
+F26E:02E9 scsi_send_message # F29C9
+F26E:0328 dma_setup # F2A08
+F26E:03A5 dma_setup_2 # F2A85
+F26E:0422 scsi_data_phase # F2B02
+F26E:0454 scsi_data_phase_long # F2B34
+F26E:0487 scsi_run_transfer # F2B67 waits for the end with no time limit
+F2B8:0009 msg_6E_lv_tables # F2B89
+F2B8:0186 scsi_dispatch # F2D06
+F2B8:0458 line_profile_clear # F2FD8
+F2B8:04AB msg_6B_line_profile # F302B
+F2B8:057F cdb_EC_read_line_profile # F30FF
+F2B8:05CC cdb_E0_write_lut # F314C
+F2B8:0693 cdb_E8_read_image # F3213
+F2B8:0807 cdb_EA_write_image # F3387
+F2B8:097B cdb_DC_read_port # F34FB
+F2B8:09EB cdb_DD_write_port # F356B
+F2B8:0A75 cdb_00_test_ready # F35F5
+F2B8:0A8B set_first_poll # F360B
+F2B8:0A9D is_first_poll # F361D
+F2B8:0AAC cdb_02_anything_new # F362C
+F2B8:0B03 cdb_03_request_sense # F3683
+F2B8:0B58 cdb_12_inquiry # F36D8
+F2B8:0BA3 cdb_C0_bus_send_2 # F3723
+F2B8:0C1F bus_send_2_checked # F379F
+F2B8:0C40 bus_send_4_checked # F37C0
+F2B8:0C65 bus_send_8_checked # F37E5
+F2B8:0C90 cdb_C0_bus_send_4 # F3810
+F2B8:0D05 cdb_C0_bus_send_8 # F3885
+F2B8:0DA7 cdb_C0_bus_send_n # F3927
+F2B8:0DFE cdb_C2_scan_mode # F397E
+F2B8:0F21 cdb_C3_image_setting # F3AA1
+F2B8:11D3 photo_start # F3D53
+F2B8:11E6 photo_status_check # F3D66
+F2B8:121C cdb_D0_read_all_registers # F3D9C
+F2B8:1265 cdb_C8_read_optics # F3DE5
+F2B8:1685 cdb_C6_read_gun # F4205
+F2B8:17A4 cdb_C7_read_lab6 # F4324
+F2B8:1862 cdb_C4_read_vacuum # F43E2
+F2B8:1931 cdb_C5_read_lv # F44B1
+F2B8:1AA9 cdb_CA_read_auto # F4629
+F2B8:1C31 cdb_CC_read_system # F47B1
+F2B8:1CB9 cdb_CE_read_options # F4839
+F2B8:1E0D cdb_DE_read_version # F498D
+F2B8:1E54 cdb_D4_read_lv_table_head # F49D4
+F2B8:1E9B cdb_D5_read_lv_table # F4A1B
+F2B8:1F80 set_FB_evac_request # F4B00
+F2B8:318E set_lv_table_entry # F5D0E
+F2B8:31B6 mark_something_new # F5D36
+F2B8:31C7 is_something_new # F5D47
+F2B8:31D8 clear_new_marks # F5D58
+F5D9:0008 palette_init # F5D98
+F5D9:00BD average_lut_build # F5E4D
+F5D9:0253 lut_identity # F5FE3
+F5D9:0329 char_ram_clear # F60B9
+F5D9:037C lut_wide # F610C
+F5D9:0460 test_ramp # F61F0
+F5D9:0500 set_memory_mode # F6290
+F5D9:0530 get_memory_mode # F62C0
+F5D9:053F cdb_D3_fill_bank # F62CF
+F5D9:05F3 cdb_D2_test_pattern # F6383
+F5D9:07AC put_char # F653C
+F5D9:07F5 put_char_attr # F6585
+F5D9:0849 put_string # F65D9
+F5D9:08DC put_chars # F666C
+F5D9:0969 set_text_attribute # F66F9
+F5D9:097B clear_text_area # F670B
+F5D9:09E5 frame_interrupt_on # F6775
+F5D9:09FB frame_interrupt_off # F678B
+F5D9:0A11 freeze_pending_check # F67A1
+F5D9:0A36 set_freeze_pending # F67C6
+F5D9:0A48 select_bank # F67D8
+F5D9:0A5B out_21A # F67EB
+F5D9:0A6E out_21E # F67FE
+F5D9:0A81 out_21C # F6811
+F5D9:0A94 out_214 # F6824
+F5D9:0AA7 out_212 # F6837
+F5D9:0ABA port218_bit0_on # F684A
+F5D9:0AD2 port218_bit0_off # F6862
+F5D9:0AEA port218_bit1_off # F687A
+F5D9:0B02 port218_bit1_on # F6892
+F5D9:0B1A port218_bit3_on # F68AA
+F5D9:0B32 port218_bit3_off # F68C2
+F5D9:0B4A set_scan_mode # F68DA
+F5D9:0C9F out_210_low # F6A2F
+F5D9:0CC0 out_210_bit7 # F6A50
+F5D9:0CE5 clear_banks # F6A75
+F5D9:0D91 set_mains_60Hz # F6B21
+F5D9:0DA3 is_mains_60Hz # F6B33
+F5D9:0DB2 out_170_mag_code # F6B42
+F6B5:0028 read_word_argument # F6B78
+F6B5:0063 read_long_argument # F6BB3
+F6CB:0003 photo_text # F6CB3
+F6CB:014A photo_text_draw # F6DFA
+F6CB:015A photo_text_refresh # F6E0A
+F7D0:0000 meter_show # F7D00
+F7D0:004A meter_hide # F7D4A
+F7D0:00D6 msg_61_meter_bars # F7DD6
+F7D0:019C meter_save_text # F7E9C
+F7D0:01F3 meter_restore_text # F7EF3
+F7F4:000A bus_queue # F7F4A
+F7FF:000D bus_queue_room # F7FFD
+F7FF:0056 isr_F9_bus_send # F8046
+F7FF:03EA isr_FE_bus_receive # F83DA
+F88E:0008 bus_send_8 # F88E8
+F893:000D bus_send_4 # F893D
+F897:000A bus_send_2 # F897A
+F89A:000B bus_init # F89AB
+F8A7:0008 bus_get_message # F8A78
+F8B8:0009 bus_is_empty # F8B89
+F8BA:000D itoa # F8BAD
+F8BA:0048 strcpy # F8BE8
+F8BA:0074 lmul # F8C14
+F8BA:00BA ldiv # F8C5A
+F8BA:02E8 strlen # F8E88
+F8BA:02FD memset # F8E9D
+F8BA:0327 start # F8EC7
+F8BA:04A6 strncpy # F9046
+F8BA:04DD memcpy # F907D
+F911:0008 call_main # F9118
+F993:000E copy_initial_data # F993E
+
+# Data: offset in segment 0040
+D:0C pc_polled
+D:84 scsi_selected
+D:85 scsi_status
+D:86 something_new
+D:88 sense_key
+D:8A sense_code
+D:8C first_poll
+D:8E sense_data
+D:A0 inquiry_data
+D:C4 inquiry_other_lun
+D:F8 text_attribute
+D:F3A version_table
+D:12EC line_profile
+D:1322 evac_request_waiting
+D:1324 pc_watchdog_on
+D:1326 pc_watchdog_count
+D:1328 flag_5ms
+D:132A flag_250ms
+D:132C flag_50ms
+D:132E flag_500ms
+D:1330 flag_2500ms
+D:142A bus_message_in
+D:14AA cdb
+D:14B4 registers
+D:1970 port_value_in
+D:1972 port_value_out
+D:1974 bus_send_buffer_2
+D:197A bus_send_buffer_4
+D:1984 bus_send_buffer_8
+D:198E bus_send_buffer_n
+D:1A3E lv_tables
+D:1E66 lv_table
+D:22CA memory_mode
+D:22CC port_218_copy
+D:22CD port_210_copy
+D:22CE freeze_pending
+D:22D0 mains_60Hz
+D:22D2 saved_text
+D:2554 bus_tx_ring
+D:2952 bus_tx_write
+D:2953 bus_tx_char_number
+D:29D4 bus_timing_only
+D:29D6 bus_nodes
+D:29F6 bus_tx_position
+D:29F7 bus_tx_read
+D:29F8 bus_node_index
+D:29FA bus_rx_left
+D:29FB bus_rx_room
+D:29FC bus_rx_read
+D:29FD bus_char_count
+D:29FE bus_waiting_for_token
+D:2A00 bus_rx_ring
+D:2A80 bus_retries
+D:2A81 bus_checksum
+D:2A82 bus_own_address
+D:2A83 bus_rx_position
+D:2A84 bus_scan_node
+D:2A85 bus_last_node
+D:2A86 bus_rx_length
+D:2A87 bus_rx_write
+D:2A88 bus_state
+
+# I/O ports
+P:0100 BANK_SELECT
+P:0120 SPC_BDID
+P:0122 SPC_SCTL
+P:0124 SPC_SCMD
+P:0128 SPC_INTS
+P:012A SPC_PSNS
+P:012C SPC_SSTS
+P:0130 SPC_PCTL
+P:0136 SPC_TEMP
+P:0138 SPC_TCH
+P:013A SPC_TCM
+P:013C SPC_TCL
+P:0150 NP_STATUS
+P:0160 PHOTO_START
+P:0170 MAG_CODE
+P:0200 SCSI_ID_SWITCH
+P:0202 RS485_DRIVER
+P:0210 NP_210
+P:0212 NP_212
+P:0214 NP_214
+P:0216 SCAN_TIMING
+P:0218 NP_CONTROL
+P:021A NP_21A
+P:021C NP_21C
+P:021E NP_21E
+P:0220 DAC_ADDRESS
+P:0222 DAC_DATA
+P:0224 DAC_MASK
+P:0228 OVERLAY_ADDRESS
+P:022A OVERLAY_DATA
+P:F800 ICU_COMMAND
+P:F802 ICU_MASK
+P:F808 TIMER0
+P:F80A TIMER1
+P:F80C TIMER2
+P:F80E TIMER_MODE
+P:F810 SERIAL_DATA
+P:F812 SERIAL_COMMAND
+P:F814 SERIAL_MODE
+P:F816 SERIAL_INT_MASK
+P:F820 DMA_INIT
+P:F821 DMA_CHANNEL
+P:F822 DMA_COUNT
+P:F824 DMA_ADDRESS
+P:F826 DMA_ADDRESS_HIGH
+P:F828 DMA_DEVICE
+P:F82A DMA_MODE
+P:F82F DMA_MASK

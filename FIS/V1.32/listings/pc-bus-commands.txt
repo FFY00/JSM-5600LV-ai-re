@@ -1,0 +1,197 @@
+Bus commands that the PC program SEM32.DLL (V5.26) builds, by first and second byte.
+Extracted automatically from the decompiled DLL and not checked one by one. A row lists the DLL functions that send the command.
+"value" = the second byte carries a value. V5.26 wraps these in SCSI command FA, which FIS V1.32 ignores.
+
+00 00     StartAcqScan
+00 01     StartAcqScan
+00 value  SetAccvAbs
+01 value  SetFilaAbs
+02 value  SetGunBiasCrsAbs
+03 value  SetGunBiasFineAbs
+04 value  SetGunAlinTiltXAbs
+05 value  SetGunAlinShiftXAbs
+06 value  SetGunAlinTiltYAbs
+07 value  SetGunAlinShiftYAbs
+08 00     SetCLAbs
+08 01     SetCLFineRel
+09 00     SetOLCrsAbs
+09 01     SetOLFineAbs
+0A 00     SetStigXAbs
+0B 00     SetStigYAbs
+0C value  SetDfuLevelAbs
+0D value  SetMagAbs
+0E 00     SetFineShiftXAbs
+0E 01     SetFineShiftXYRel
+0F 00     SetFineShiftYAbs
+10 00     SetAfcAbs
+11 value  SetAfcAlinXAbs
+12 value  SetAfcAlinYAbs
+14 00     CalcWdLinkData, CancelSrtAdjData, SetRrd, SetRrdAngleAbs, SetSrtAdjHorRel, SetSrtAdjMode, SetSrtAdjVertRel, SetWdLinkMode
+15 00     SetContAbs
+16 00     SetBrtAbs
+17 00     SetIms, SetImsEx, SetShadowLevel
+18 00     ReviseFilterMode, ReviseSuppressData, SetBeiAdjustMode, SetBrtAbs, SetContAbs, SetSuppress, SetSuppressOff
+1B value  InitAuto, SetACBBrtAbs, SetACBBrtRel, SetACBContAbs, SetACBContRel
+1C value  InitBei
+1D value  SetWDCorrectAbs
+1E 00     CancelScanMagAdjData, LoadScanMagAdjData, PresetScanMagAdjData, SetMagHorOffsetAbs, SetMagHorOffsetRel, SetScanMagAdj, SetScanMagAdjMode
+1E 01     CancelScanMagAdjData, LoadScanMagAdjData, PresetScanMagAdjData, SetMagVertOffsetAbs, SetMagVertOffsetRel, SetScanMagAdj, SetScanMagAdjMode
+1E 02     CancelScanMagAdjData, LoadScanMagAdjData, PresetScanMagAdjData, SetMagHorGainAbs, SetMagHorGainRel, SetScanMagAdj, SetScanMagAdjMode
+1E 03     CancelScanMagAdjData, LoadScanMagAdjData, PresetScanMagAdjData, SetMagVertGainAbs, SetMagVertGainRel, SetScanMagAdj, SetScanMagAdjMode
+1E 04     PresetOLWDOffset
+1E 05     SetZsensorGainAbs, SetZsensorOffsetAbs
+1E 06     SetAutoVideoGainAbs, SetAutoVideoOffsetAbs
+1E 07     ReqVideoAD, ReqZsensorAD, StopVideoAD, StopZsensorAD
+1E 08     CancelScanMagAdjData, LoadScanMagAdjData, PresetScanMagAdjData, SetScanHorOffset, SetScanHorOffsetAbs, SetScanHorOffsetRel, SetScanMagAdj, SetScanMagAdjMode
+1E 09     CancelScanMagAdjData, LoadScanMagAdjData, PresetScanMagAdjData, SetScanMagAdj, SetScanMagAdjMode, SetScanVertOffset, SetScanVertOffsetAbs, SetScanVertOffsetRel
+1E 0A     CancelScanMagAdjData, LoadScanMagAdjData, PresetScanMagAdjData, SetScanHorGain, SetScanHorGainAbs, SetScanHorGainRel, SetScanMagAdj, SetScanMagAdjMode
+1E 0B     CancelScanMagAdjData, LoadScanMagAdjData, PresetScanMagAdjData, SetScanMagAdj, SetScanMagAdjMode, SetScanVertGain, SetScanVertGainAbs, SetScanVertGainRel
+1E 0C     LoadAdjustData, SetExpAdjBrtData, SetExpAdjContData
+1E 0D     LoadAdjustData, SetAcbAdjCompoBrt, SetAcbAdjCompoCont, SetAcbAdjSeiBrt, SetAcbAdjSeiCont, SetAcbAdjTopoBrt, SetAcbAdjTopoCont
+1E 0E     SetAfdThresholdAbs
+1E 10     SetHdacAbs, StartAGB
+1E 11     SetVdacAbs, StopAGB
+1E 12     StartOLWDAdj
+1E 13     StartAutoADAdj
+1E 14     StartZsensorAdj
+1E 15     SetStigXWobb
+1E 16     SetStigYWobb
+1F 01     LoadGunBiasData, PresetGunBiasData
+1F 02     PresetGunBias, StoreGunBias
+1F 03     LoadAfcAlinData
+1F 04     SetAfcAlinPos
+1F 05     PresetAfcAlin
+1F 06     LoadStigmaData, LoadStigmaData2
+1F 07     SetStigmaPos
+1F 08     PresetStigma
+1F 09     SetWD
+1F 0A     LoadLbgGunBiasData, PresetLbgGunBiasData
+1F 0B     PresetLbgGunBias, StoreGunBias
+1F 82     ResetGunBias
+20 value  SetAccvRel
+21 value  SetFilaRel
+22 value  SetGunBiasCrsRel
+23 value  SetGunBiasFineRel
+24 value  SetGunAlinTiltXRel
+25 value  SetGunAlinShiftXRel
+26 value  SetGunAlinTiltYRel
+27 value  SetGunAlinShiftYRel
+28 value  SetCLRel
+29 11     SetOLCrsRel, SetOLFineRel
+2A 02     SetStigXCrsRel, SetStigXFineRel
+2B 02     SetStigYCrsRel, SetStigYFineRel
+2C value  SetDfuLevelRel
+2D value  SetMagRel
+2E value  SetFineShiftXRel
+2F value  SetFineShiftYRel
+30 value  SetAfcRel
+31 value  SetAfcAlinXRel
+32 value  SetAfcAlinYRel
+36 value  SetBrtCrsRel, SetBrtFineRel, SetBrtRel
+3D value  SetFineShiftPoint
+3E 04     InitSystem
+3E 83     InitSystem
+40 value  SetHT
+42 01     StartEvac, StartLbgEvac
+42 32     SetOLCrsRel
+42 33     SetMagRel
+42 35     SetBrtCrsRel, SetBrtFineRel, SetBrtRel
+42 36     SetBrtFineRel
+42 37     SetOLFineRel
+42 39     SetCLRel
+42 3A     SetStigXCrsRel, SetStigXFineRel
+42 3B     SetStigYCrsRel, SetStigYFineRel
+42 3D     SetCLFineRel
+42 3E     SetFineShiftXRel
+42 3F     SetFineShiftYRel
+43 01     StartVent
+43 21     SetVentMode
+44 value  SetVacuumMode
+45 01     StartAlcEvac
+46 01     StartAlcVent
+47 value  SetBeamBlank
+48 01     OLCLReset
+49 01     CheckOLWobb
+49 value  SetOLWobb
+4A value  SetDfu
+4B value  CheckPhoto, SetBcxAdjBeamMode, SetBcxArea, SetScanSpeedEx, StartAcqScan, StartPhoto
+4C 80     ResetFineShift
+4D value  SetAfcWobb
+4F value  LoadDefUserFile, LoadUserFile, SetIms, SetImsEx
+50 value  SetShadow
+51 value  SetContAbs, SetFilter, SetGain
+52 01     StartACB
+53 01     StartAFD
+54 01     StartASD
+55 value  InitAuto, SetAFDMode, SetASDMode, SetAccvAutoMode, SetPhotoAutoMode
+56 value  CheckAcqEnd, CheckAutoScanFreeze, CheckFrameEnd, CheckPhotoEnd, CheckScan3Freeze, CheckScan4Freeze, SetAutoScanFreeze, SetFreeze, SetFreezeMode, StartAcqScan
+57 01     InitPowerSync
+57 04     InitPowerSync
+58 01     ResetStigma
+59 00     ResetBcxAdjBeamMode, ResetBcxBeamMode
+59 01     SetBcxAdjBeamMode, SetBcxLine
+5B 01     StopAuto
+5C value  SetIms, SetImsEx, SetPolarity
+5E 01     StartPHAuto
+61 80     StartAGC
+61 A0     StartAFS
+61 B0     StartAGA
+63 80     SetValveStatus
+63 FF     ReqVacuumStatus
+64 FF     ReqVacuumStatus
+65 FF     ReqVacuumStatus
+65 value  SetEvacSysType
+69 value  SetCollectorMode
+6A value  SetAGCType
+6E 0A     SaveAutoData
+6F value  InitSystem, ReqRomVersion
+70 00     CheckPhoto, CheckPhotoStart, SetScanSpeed, SetScanSpeedEx, SetViewMode, StartPhoto
+70 01     CheckPhoto, CheckPhotoStart, SetScanSpeed, SetScanSpeedEx, SetViewMode, StartPhoto
+70 10     SetPrdCurMode
+70 11     SetPrdCurMode
+70 31     CheckAcqEnd, CheckFrameEnd, CheckPhotoEnd, CheckScan3Freeze, CheckScan4Freeze, SetFreeze, SetFreezeMode, SetMergeMode
+70 38     ClearTextData, InitText
+70 40     SetCharData, SetCharDataEx
+70 50     InitPhotoData, SetAccvDispMode, SetAutoIncMode, SetBackgroundMode, SetMagDispMode, SetMicronDispMode, SetNumDispMode, SetTitleDispMode, SetTitleDispType
+70 60     InitPhotoData, SetPhotoNumber
+70 70     SetPnuData
+70 71     SetPnuData
+70 72     SetPnuData
+70 75     SetPnuData
+70 76     SetPnuData
+70 77     SetPnuData
+70 78     SetPnuData
+70 value  SetPrdCurMode
+71 00     SetPressureAdjMode
+71 01     StartSearch
+71 02     SetOrificeDiam
+71 03     ReleaseValveLock
+71 05     SetPressureAuto
+71 16     SetPressureManual
+71 40     SetLvAdjTable
+71 41     ReqLvTableData
+71 42     SetValveAdjMode
+71 43     SetValveMonMode
+72 00     ResetBcxAdjBeamMode, ResetBcxBeamMode, SetBcxAdjBeamMode, SetBcxArea, SetBcxLine, SetBcxSpot, SetLineScanMode
+72 01     SetBcxAdjBeamMode, SetBcxArea, SetBcxLine, SetBcxSpot
+72 03     SetBcxAdjBeamMode, SetBcxLine
+72 04     SetBcxAdjBeamMode, SetBcxLine
+72 10     SetBcxHorGainAbs
+72 11     CancelBcxAdjData, SetBcxVertGainAbs
+72 12     CancelBcxAdjData, SetBcxAdjType, SetBcxHorOffsetAbs
+72 13     CancelBcxAdjData, SetBcxAdjType, SetBcxVertOffsetAbs
+72 30     LoadBcxAdjData
+72 31     CancelBcxAdjData, PresetBcxAdjData
+72 32     CancelBcxAdjData, PresetBcxAdjData
+72 36     LoadBcxAdjData
+72 38     CancelBcxAdjData, PresetBcxAdjData
+73 value  SetPcdMode
+75 value  SetEsitfCh, SetEsitfExt
+77 E0     SetEvacOperationMode
+77 value  LoadDefUserFile, SetEmpMode, SetFilaMode
+78 value  SetStageType
+79 value  SetScsMode
+99 00     SetBcxAdjBeamMode, SetBcxArea, SetBcxSpot, SetPrdCurXs
+99 01     SetBcxAdjBeamMode, SetBcxArea, SetPrdCurXe
+9A 00     SetBcxAdjBeamMode, SetBcxArea, SetBcxLine, SetBcxSpot, SetPrdCurYs
+9A 01     SetBcxAdjBeamMode, SetBcxArea, SetPrdCurYe

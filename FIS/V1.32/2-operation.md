@@ -1,0 +1,92 @@
+# How the FIS CPU works
+
+```
+PC  <--SCSI-->  FIS CPU (NM)  <--RS485-->  EOS, HT, AUTO, EVAC, LV and options
+                    |
+                image memory (NP)
+```
+
+FIS makes few decisions about the microscope. It passes commands from the PC to the boards, collects what the boards report, and lets the PC read it.
+
+## Start-up
+
+1. Processor, SCSI chip (reads the SCSI address), timers and bus driver are set up. *[F: F23C7, F26E9, F89AB]*
+2. The image board is set up. **The program waits here until port 150 bit 7 is 1**, with no time limit. *[F: F1FF8, F6131]*
+3. The main loop starts: serve the PC, then handle one bus message, then the timed jobs. *[F: F2196]*
+4. The bus starts in the background.
+
+## Starting the bus
+
+FIS (address 20) asks each board in turn and waits for its answer. All bytes are at 9600 baud, 8N1.
+
+| Step | FIS sends | Answer |
+|---|---|---|
+| 1 | `FA` (reset) | none |
+| 2 | `FB 22` | `22` from EOS |
+| 3 | `FB 24` | `24` from HT |
+| 4 | `FB 21` | `21` from AUTO |
+| 5 | `FB 25` | `25` from EVAC |
+| 6 | `FB 21` to `FB 7F`, looking for optional boards | from those present |
+| 7 | `FB FD`, `20`, then every address found | each board repeats its own |
+| 8 | `FE`, then the first turn is given | |
+
+- **If a board in steps 2 to 5 does not answer, FIS goes back to step 1**, and does so forever. *[F: F1FD3; E: `missing_*`]*
+- After that, the right to send passes from the highest address down to 20 and starts again. With five boards one round takes about 28 ms. *[E: `bus_start`]*
+- A board switched on later is not noticed until the next search. *[E: `optional_late`]*
+
+**Restart after a fault.** FIS uses two forms, in this order: *[F: F8046; E: `restart_order`]*
+
+1. **Short log-in, up to 9 times:** `FA`, `20`, then each known address, answered by its board, then `FE`. There is no `FB` and no `FD`. This takes about 1 s in total.
+2. **Full search**, steps 1 to 8 above, repeated until it succeeds.
+
+A board that was reset in the meantime cannot join a short log-in, because it first waits for `FB` or `FD`. It comes back only with the full search. *[F: F83DA, for boards that run the same bus code]* The very first start after a reset of FIS is always a full search.
+
+| Event | What happens | Scenario |
+|---|---|---|
+| A board falls silent | New search after about 1 s | `optional_dies` |
+| It answers again | Bus runs again about 1.7 s later | `back_again` |
+| An optional board stays silent after it was found | No bus until FIS is reset. It then runs without that board | `optional_dies` |
+| A board loses power in the middle of a message | The same: new search | `dies_talking` |
+| One damaged message | All boards refuse it, short restart, then it is sent again | `damaged_frame` |
+
+## Commands from the PC
+
+The PC puts a bus message into SCSI command C0. FIS places it in a queue and sends it when it has its turn. Every board hears every message. The answer to the PC means only "queued", not "done". *[F: F3723, F7F4A]*
+
+If the queue is full, the PC gets status 8 (busy). *[E: `queue_full`]*
+
+## Values from the boards
+
+Boards report new values as bus messages. FIS stores them in a table of 142 registers. If a value is different from before, it is marked as changed. *[F: F0000]*
+
+The PC works like this:
+
+1. It repeats command 02. Status 0 means nothing new, status 2 means something changed.
+2. It then reads all registers with command D0. This also removes the marks.
+
+*[E: `polling`]* The first command 02 after a reset always returns status 2 with code 29, "power on". The PC can use that to notice that FIS restarted.
+
+## Who lets the pump-down start
+
+When the EVAC switch is pressed, EVAC asks for permission with message `4280`. FIS handles it in one of two ways:
+
+| Is the PC asking for news (command 02)? | What FIS does |
+|---|---|
+| No, for 0.5 s | Sends `4201` itself, and the pump-down starts |
+| Yes | Sets register FB and leaves the answer to the PC |
+
+*[F: F0BBF, F0C0B; E: `evac_no_pc`, `evac_with_pc`]*
+
+**So if the PC program is running but does not answer, the EVAC switch does nothing.** With the PC off, the switch works. *[I, from the above]*
+
+## The front panel
+
+The PC can switch the front panel off with `77E0`. FIS then checks that the PC is alive. If a period of about 2.5 s passes without command 02, FIS sends `77E1`, which switches the panel on again. *[F: F1FA3, F0C35; E: `pc_stops`, `pc_polls_once`]*
+
+## Images
+
+- **Scan format:** command C2 selects one of 14 modes. FIS writes port 218 (format) and port 216 (timing). Six of the timing values change with the 50/60 Hz setting, which arrives as bus message 57. *[F: F68DA; E: `scan_modes`]* See the [table](4-firmware.md#scan-modes).
+- **Freeze:** FIS waits for the end-of-frame interrupt, then marks register D0. *[F: F26A6, F67A1]*
+- **Picture transfer:** the PC reads the image memory with command E8 and writes it with EA. *[E: `images`]*
+- **Photo text:** kV, magnification, scale bar, number, title and date are drawn into the text memory by FIS from the register values. *[F: F6CB3]* The characters are in [ROM U66](../../Data-ROMs/NP-U66).
+- **Photo:** port 160 starts the printer. FIS watches port 150 bit 0 and reports it as register C1. *[F: F3D53, F3D66]*

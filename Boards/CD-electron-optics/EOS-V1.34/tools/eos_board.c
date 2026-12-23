@@ -16,6 +16,7 @@ int eos_rxleft(void){ return rxt-rxh; }
 /* Bus master, just enough of it: log in node 22 behind node 20, then answer each token that EOS
    passes to 20 with the next one, 4 ms later, or after 20 ms of silence. The login bytes are 5 ms apart, so that the node can echo its address. A frame from the host goes out instead of the token. */
 static u64 busy; static int master,last2,infr; static u8 frq[64][16]; static int frh,frt;
+int turn_end=0;   /* 1: end each host message as on the real bus, with 00 and the turn for node 21. Needed when messages come less than 40 ms apart */
 static const u8 login[]={0xfa,0xfb,0x22,0xfd,0x20,0x22,0xfe}; static int li,known;
 /* on: 0 no master, 1 log in (a node that was in the ring before gets the short login without the address scan), 2 always the full login, 3 carry on without a login */
 void eos_master(int on){ master=on; li=on==3?7:0; if(on==2) known=0; }
@@ -42,5 +43,5 @@ static void board_step(void){
     M[0xFFDD]=rxq[rxh++&4095]; lg(5,M[0xFFDD],0); busy=cyc; M[0xFFDC]|=0x40; rxnext=cyc+rx_gap; irq(28); } }
 static void board_time(void){ if(master && rxh==rxt && cyc>busy+(li<7?50000:last2==0x2000?40000:200000)){
     if(li<7){ if(li==1&&known) li=3; eos_rx(login[li++]); if(li==7) known=1; }
-    else if(frh!=frt){ u8*f=frq[frh++&63]; for(int i=1;i<=f[0];i++) eos_rx(f[i]); } else eos_rx(0x22); busy=cyc; last2=0; } }
+    else if(frh!=frt){ u8*f=frq[frh++&63]; for(int i=1;i<=f[0];i++) eos_rx(f[i]); if(turn_end){eos_rx(0);eos_rx(0x21);eos_rx(0);} } else eos_rx(0x22); busy=cyc; last2=0; } }
 static int board_adc(int ch){return 0;}

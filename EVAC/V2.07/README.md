@@ -36,7 +36,7 @@ Chip U16, board FH. The version record says 2.07, 2001-04-10.
 
 **What the 2022 video adds.** It shows Filipe's own machine, with S2-1, 5 and 7 ON. FT1 lights at 10.06 s and everything stops at 10.46 s. V2.01 in the emulator gives 10.04 and 10.45 s with fault 37. If U16 was already V2.07 in 2022, this is good evidence that V2.07 has the same self-test time and the same reaction to S2-5. The code itself was not seen.
 
-**LV detection.** The visible code clears the S2 settings once (0AB6) and never sets the LV one. All visible LV decisions read that setting. A detector would have to be in a missing block.
+**LV detection.** The visible code clears the S2 settings once (0AB6) and never sets the LV one. All visible LV decisions read that setting. The readable receive code acts on only two messages from the LV board, 7104 and 7185, which close or open VV2 (82CE–8324). A detector would have to be in a missing block.
 
 ## Does the switch advice hold?
 
@@ -79,6 +79,8 @@ Only from the good half, and not complete:
 
 - New state numbers (15, 16, 17, 18 and 20, in hex) and new sequence code around them (2158–2324, 29CE–2B9A).
 - The routine for state 6, EVAC LOCK, is reordered (38D4–3B48).
-- The routine that matches V2.01's state 7, VENT, now opens VV3, then VV2, and sends a message V2.01 does not have there, 4311 (41B4–41FA).
-- New handling of host requests for LV or HV (809C) and for the airlock (82AC).
+- **New vent option** (40B6–436C): VV4, V2, VV3 and VV2 open, then V1. After a wait VV3 closes, after another VV2 closes, then V6 opens. EVAC sends 4311 just before VV2 opens and 4310 just before it closes. The LV board answers by opening its needle valve fully, then moving it back ([LV V1.07](../../LV/V1.07/2-operation.md)).
+- Messages 4320 and 4321 switch that option off and on, and only with S2-1 ON (8092–80B4, 9058–90CA). Not known: who sends them, and how the sequence is entered.
+- LV V1.07, HT V1.21 and EOS V1.34 answer control byte F0 with FC. The V2.01 code that handles F0 has its counterpart in missing blocks, so this is unknown for EVAC V2.07.
+- New handling of host airlock requests, 78xx (82A8–82C4).
 - V2.01 answers a redundant LV request with 4402 and a redundant HV request with 4404. In V2.07 that code is in a missing block, so this is unknown.

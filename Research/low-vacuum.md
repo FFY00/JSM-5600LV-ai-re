@@ -114,7 +114,10 @@ This is the pump a [restored 5600LV](vacuum.md) carries. Read the plate on Filip
 
 - 100 L/min at 50 Hz, 120 L/min at 60 Hz. Two stages. Best vacuum 0.067 Pa, or 6.7 Pa with the gas ballast open.
 - A Pirani gauge shows five to ten times more than the figure in the manual.
-- 400 W motor, 8.6 A at 100 V and 50 Hz. F1 with 10 A fits. **The motor has a thermal protector that must be reset by hand.**
+- Motor 400 W, single phase, capacitor start. The manual calls **8.6 A (50 Hz) or 7.7 A (60 Hz) at 100 V the "full load current"**. It is not the starting current, and the manual gives none.
+- 400 W is the motor's size. The manual does not say whether it means power taken in or given out. Motors are normally rated by the power at the shaft, so 860 VA from the mains is plausible: for example 65 % efficiency and a power factor of 0.7. *(our reading)* With a light load the pump draws less than 8.6 A.
+- So F1 with 10 A covers continuous running with 14 % to spare. For the start see the [rating plate](../Boards/FP-low-vacuum/unit-wiring.md#power-box-w1).
+- **The motor has a thermal protector that must be reset by hand.** Its table gives 34.5 A at 25 °C, without a time.
 - Oil SMR-100, 800 mL. Change every 3,000 hours or 6 months, and when it is reddish brown, dark or cloudy. A body of 70 to 80 °C is normal.
 - **After long storage with an open inlet the vanes take up water and the pump can seize.** Our advice: check that it turns freely before the first start.
 

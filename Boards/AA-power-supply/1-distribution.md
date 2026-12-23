@@ -58,8 +58,8 @@ There is no F1, F5 or F6 on this drawing. The other fuses are on the [regulator 
 
 | Supply | Type | Output | Feeds |
 |---|---|---|---|
-| PS1 | LDA100-24 | +24 V 4.3 A | FH only |
-| PS2 | LDA10-05 | +5 V 2 A | FH only |
+| PS1 | LDA100-24 | +24 V 4.3 A | FH. Also the [accessory unit](../AT-accessories/README.md), if fitted *[S: 61, 65]* |
+| PS2 | LDA10-05 | +5 V 2 A | FH. Also the processor of the accessory unit, if fitted *[S: 61, 65]* |
 | PS3 | LDA50-05 | +5 V 10 A | CD, BJ, NP, operation panel, reset lines |
 | PS4 | LDA10-05, connected in reverse | −5 V 2 A | CD, NP |
 | PS5 | LDA10-12 | +12 V 0.9 A | PS CTRL and the coils of RY2, RY3, RY4 |
@@ -71,7 +71,7 @@ Mains input plug of each: 1 live (black), 3 neutral (white), 5 earth (green). Th
 | Dead | Stops | Goes on |
 |---|---|---|
 | PS1 | All valves, RP1, RP2, DP heater. The HT READY relay itself runs on +5 V, so HT READY goes only when the program or the gauge sees the fault | FH processor, everything on NF2 |
-| PS2 | FH processor and all its relays: the same loads as PS1, and HT READY at once | Everything on NF2 |
+| PS2 | FH processor and all its relays: the same loads as PS1, and HT READY at once. The accessory unit too, if fitted | Everything on NF2 |
 | PS3 | Bus, EOS, AUTO, HT, image board, operation panel, reset by key | **The vacuum system.** The lens board keeps its own supplies, so its currents probably stay as they were |
 | PS4 | The automatic functions (scan outputs and references on CD, sheet 23) and the video input of NP. The live picture has no detail | Everything else |
 | PS5 | Everything. RY2, RY3 and RY4 drop | PS CTRL board, live mains up to NF1 and NF2 |

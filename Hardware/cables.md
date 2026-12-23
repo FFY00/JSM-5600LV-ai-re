@@ -52,7 +52,7 @@ Pins are in the connector table of each board page.
 
 More about RS485: [bus wiring](../Communication/inter-board-bus/1-wiring.md).
 
-**The four 16-way cables fit each other.** Only CD6 has beam blanking (B7). Swapping them sends commands to the wrong board. Mark them before unplugging. *[S: 20; I]* A useful test: two boards have the same kind of socket, so a suspected cable can be exchanged for a good one. *[I]*
+**The four 16-way cables fit each other.** Only CD6 has beam blanking (B7). Swapping them sends commands to the wrong board. Mark them before unplugging. *[S: 20; I]* **CD has a fifth socket of the same kind, CD8,** for an option. It stays empty. A board plugged in there gets +5 V but no commands meant for it. *[S: 20]* A useful test: two boards have the same kind of socket, so a suspected cable can be exchanged for a good one. *[I]*
 
 | 16-way pin | Signal |
 |---|---|

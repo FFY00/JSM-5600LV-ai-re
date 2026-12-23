@@ -99,6 +99,27 @@ An open adjust wire on BJ5 or BJ6 sends the full input voltage to the output. *[
 | BH9 | 5 +550 V, 3 −120 V, 1 0 V | Tank |
 | BH17, BH14, BH11 | Transformer drive: HT, detector, filament | Tank |
 
+### Cables from BH to the tank
+
+The tank has four sockets, BF1 to BF4. The cable plugs are marked BF101 to BF104. *[S: 11]*
+
+| BH plug | Tank plug | Wires, BH pin to tank pin |
+|---|---|---|
+| BH17, HT drive | BF101 | 5 GN, 4 YW, 2 RD, 1 BN, each to the same number |
+| BH7, load current | BF102 | 3 to 10, shield 1 to 9 |
+| BH19, HT feedback | BF102 | 5 GY to 8, 4 VT to 7, 2 BE to 6, 1 GN to 5 |
+| BH20, detector feedback | BF102 | 3 to 2, shield 1 to 1 |
+| BH14, detector drive | BF104 | 3 to 10, shield 1 to 9 |
+| BH11, filament drive | BF104 | 1 RD to 8, 5 BE to 7, 10 BK to 6 |
+| BH11, filament drive | BF104 | 3 BK to 4, 7 BE to 3, 8 RD to 2. Shields on tank pins 5 and 1 |
+| BH9, collector supplies | BF103 | 5 GN +550 V, 3 OE −120 V, 1 BN 0 V, each to the same number |
+
+**BF102 and BF104 are both 10-pin plugs of the same type, and BF101 and BF103 both 5-pin.** Label them before unplugging. *[S: 11]*
+
+With the mains plug out and everything discharged, at the tank sockets: BF2 pin 10 to 9 about 100 kΩ (R401), pin 2 to 1 about 1 MΩ (R402), pin 8 to 7 and pin 6 to 5 joined. *[C]*
+
+The HT feedback has two wires in parallel, joined at both ends (BH19 pins 5 and 4, tank pins 8 and 7). Its 0 V also has two. One broken wire does not open the feedback. *[S: 11, 14]*
+
 **Which motor is coarse?** Sheet 16 gives the coarse circuit motor 8/7 with pot 6/5/4, and the fine circuit motor 10/9 with pot 3/2/1. Sheet 12 has the motors and pots the other way together: motor 10/9 (M1) turns pot 6/5/4, and motor 8/7 (M2) turns pot 3/2/1. It does not say which is coarse. Both cannot be true, because each circuit must read the pot that its own motor turns. **Unknown** which sheet has the mistake. On the machine, TP5 must move when a new coarse value is set, and TP2 with a new fine value. *[S: 12, 16; I]*
 
 ## Parts that age

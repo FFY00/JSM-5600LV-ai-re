@@ -100,7 +100,19 @@ Left number is the pin at the supply. Where the far end differs, it is given.
 
 NP gets its +5 V twice: the main current through the screw terminal TM1, and a smaller feed through NP8.
 
-A-20 to A-26 are the transformer outputs. They are in the [regulator table](3-regulators.md#transformers).
+A-20 to A-26 are the transformer outputs. The windings are in the [regulator table](3-regulators.md#transformers).
+
+| Plug | From | To | Rails |
+|---|---|---|---|
+| A-20 | T2 | AC2 | +15, ±5 V scan boards |
+| A-21 | T2 | AD2, AD4 | ±15 V image shift, ±48 V vertical |
+| A-22 | T2 | AC5, AD10 | ±20 V HT, ±48 V horizontal |
+| A-23 | T2 | AC5, AD8 | +43 and +35 V HT, option regulator D |
+| A-24 (12 pins) | T1 | AC3 | ±20, ±10 V detector, mains sync |
+| A-25 | T1 | AE2, AE6 | ±15, ±5 V lens electronics |
+| A-26 | T1 | AD6, AD12, AE4 | ±6 V gun alignment, +24 and +15 V lenses |
+
+*[S: 2, 8, 9]* **All except A-24 are the same 8-pin type.** Label them before unplugging. A swapped plug can put up to 42 V AC into a 5 V regulator.
 
 ## Not on the drawing
 

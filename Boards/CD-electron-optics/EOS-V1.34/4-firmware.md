@@ -50,7 +50,7 @@ The first byte is the command. For a 2-byte command, the second byte is the valu
 | 0800, **0801** | 4 | CL1. 0801 adds a signed number, limited to 0–FFF | 95, 88 |
 | 0900, 0901 | 4 | Objective coarse, fine | 8900, 8901 |
 | 0A, 0B | 4 | Stigmators | 8A, 8B |
-| 0C | 2 | Dynamic focus amount | |
+| 0C | 2 | Dynamic focus amount | **8C** |
 | 0D | 2 | Magnification code | 8D |
 | 0E, 0F | 4 | Image shift | 8E, 8F |
 | 0E01 | 6 | Both image shifts | 8E, 8F |
@@ -66,7 +66,7 @@ The first byte is the command. For a 2-byte command, the second byte is the valu
 
 | Command | Bytes | Meaning | Reply |
 |---|---|---|---|
-| 3D | 4 | Image shift at an angle, 0–359 degrees | 8E, 8F for each step, 3DFF when it stops |
+| 3D | 4 | Image shift at an angle, 0–359 degrees. 0 lowers Y (8F), 90 raises X (8E) | 8E, 8F for each step, 3DFF when it stops |
 | 3E00 / 3E01 | 2 | kV change with ACC ramp / with objective ramp. Blanked in both cases | 3E80 / 3E81 |
 
 ## Commands with a function
@@ -150,6 +150,7 @@ These are errors in the original program.
 | **A command can be carried out twice.** If another board refuses a message (F9) that EOS already accepted, the sender repeats it, and EOS takes the copy as new | Harmless for a value. A step command (29, 2A, 2B, 2D, 35, 36) moves two steps | 19E4; E: tested |
 | A copy that follows with no F9 and no turn in between is skipped, but EOS still reads its bytes. FA in it looks like the start of a log-in | EOS is silent until the next log-in, which the bus starts by itself. Not seen with normal bus traffic, in 3,000 random command series | 1A28, 17A0; E: tested |
 | A coil alignment value sent with 11 or 12 without opening its table entry is lost | The next focus, magnification, scan mode or kV command puts the table value back | 23D0; E: tested |
+| 3D with an angle above 720 is not refused. 360 to 720 works as angle - 360 | The image shift jumps to leftover numbers. The PC sends 0 to 359 (I) | 989E, 99C8; E: tested |
 | A kV code above 36 is not refused | EOS reads past its tables. The ACC reference gets a wrong value, for example 1000 for code 37 and 1 for 7F. The PC never sends such a code | 1DBC |
 | 4900 followed by 4901 within 2 s | The wobbler stops anyway, 1.5 to 2 s later | 93A6, 9582 |
 | 4701 before or during a kV change or lens reset | The beam stays blanked and 4702 never comes. A program that waits for 4702 waits for ever. 4700 during the ramp unblanks at once, with the lenses still moving | 2B94, 2C3A |

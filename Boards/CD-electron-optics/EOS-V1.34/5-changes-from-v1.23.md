@@ -2,7 +2,7 @@
 
 V1.23 is dated 1999-07-19 and V1.34 is dated 2001-10-26. About 94 % of the code is the same once moved addresses are allowed for. All data tables are identical: kV, magnification, working distance and contrast. Commands are hexadecimal, and code addresses are V1.34.
 
-Both versions were run in the emulator with the same commands. Effects marked I are what the change should mean on the machine. None has been seen on one.
+Both versions were run in the emulator with the same commands. Effects marked I are what the change should mean on the machine. None has been seen on one. The list was also checked by sending the same 6,000 random commands to both versions and comparing every output and reply.
 
 ## What you may notice
 
@@ -30,6 +30,9 @@ Both versions were run in the emulator with the same commands. Effects marked I 
 | **Raster calibration, 1E08 to 1E0B** | No reply | Replies 1E88 to 1E8B. New targets 6 and 7 for EMP *[F: 77B6; E: `calraster`]* |
 | **Calibration sent during start-up** | Lost | 1E00 to 1E03 and 1E09 to 1E0B kept, 1E08 lost *[F: 970E; E: `startup_cal`]* |
 | **4700 while blanking is locked** | Undefined answer | 4704, still blanked *[F: 2C0E; E: `blank`]* |
+| **4701 while blanking is locked** | Undefined answer | No answer *[E: tested]* |
+| **Dynamic focus amount, 0C** | No reply | Replies 8C and the amount *[E: tested]* |
+| **89 and 90 from the V50** | Sends 1F00, 8A and 8B | Sends only 1F00 *[E: tested]* |
 | **4D00 with no sweep running** | No reply | 4D02 |
 | **Signals 14 to 16** | Set default contrast or brightness | Keep the stored values |
 | **kV change with the bus blocked** | Waits for ever | Gives up after about 7 tries *[F: 1E5C]* |

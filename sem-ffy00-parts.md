@@ -94,5 +94,5 @@ On terminus' AC board, F9 (2 A, +35 V for HT) is a plain straight-wire fuse. All
 ## What the codes say
 
 - **Terminus' machine was built in or after about September 1999.** Newest parts: 9936 and 9J1. Its HT firmware is dated 1999-10-26, and the extra schematics for scan rotation, an option it has, are stamped 1999-11-04. **So it was probably finished around November 1999 or a little later.** *[inferred; nobody has confirmed that those sheets came with it]*
-- **Filipe's was built in or after about October 2000.** Newest parts that look original: 0040, and W 043 on the CE resistors. That fits JEOL's label "2001 1". *[inferred]*
+- **Filipe's was built in or after about October 2000.** Newest parts that look original: 0040, and W 043 on the CE resistors. That fits JEOL's label "2001 1". The CH board agrees: its chip U35 is version C, which the drawing has only since 2000-08-11. *[inferred]*
 - **Four processors on Filipe's machine are newer than the machine.** See the [history](sem-ffy00-history.md#about-2004-or-2005-a-large-upgrade).

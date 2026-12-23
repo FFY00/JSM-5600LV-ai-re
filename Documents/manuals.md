@@ -47,7 +47,7 @@ F4 (3 A) and F8 (5 A) are the same in both.
 
 *[2-11]* After pressing VENT, wait about 30 s before pulling out the stage. *[3-13]*
 
-**After a water failure** let the water run for 5 minutes before starting again. *[3-5]*
+**When the cooling water fails, the main power switches off by itself.** *[safety pages]* **After a water failure** let the water run for 5 minutes before starting again. *[3-5]*
 
 ## Safety warnings that matter for the repair
 
@@ -155,7 +155,7 @@ The chart is a general JEOL one. It names no model.
 | Power | 100 V ±10 %, 3.0 kVA. The voltage may drop by at most 3 % under load | 2.5 kVA |
 | Weight, all parts | 536 kg | 483 kg |
 | Beam current | 10⁻¹² to 10⁻⁶ A | |
-| Magnification, voltage | ×18 to ×300,000 in 136 steps, 0.5 to 30 kV in 53 steps | Same |
+| Magnification, voltage | ×18 to ×300,000 in 136 steps, 0.5 to 30 kV in 53 steps (0.1 kV steps up to 3 kV, 1 kV above) | Same |
 | Fine image shift | About ±10 µm at 30 kV and 20 mm | Same |
 
 | Supply | Needed |
@@ -196,12 +196,16 @@ The chart is a general JEOL one. It names no model.
 |---|---|---|---|---|---|
 | Lowest magnification | ×70 | ×50 | ×35 | ×25 | ×18 |
 
-**Low vacuum:** 10 to 20 kV, working distance 10 to 15 mm. Dry specimens 20 to 30 Pa, wet ones 50 to 70 Pa.
+**Low vacuum:** 10 to 20 kV, working distance 10 to 15 mm. Dry specimens 20 to 30 Pa, wet ones 50 to 70 Pa. Magnification up to about ×5,000, aperture 2. *[3-55, 3-56]*
+
+Order of work: align the gun and find the specimen in **high vacuum with SEI**, HT off, switch to low vacuum, set the pressure, detector to position 1, HT on. For a wet specimen do all of this with a dry dummy first, then vent and put the wet one in. More pressure means less charging but a darker picture.
 
 | Orifice | Range |
 |---|---|
-| 400 µm | 1 to about 270 Pa |
+| 400 µm, kept in the tool box. Needed for 130 Pa and more | 1 to about 270 Pa |
 | 800 µm, fitted at the factory | 1 to about 130 Pa |
+
+**Changing the orifice:** detector to position 3, vent, pull out the stage, turn the orifice counterclockwise seen from below with its tool. *[3-58]* Then choose the same orifice in the program. *[3-57]* A dirty orifice gives astigmatism or a dark picture, like a dirty aperture. *[4-18]*
 
 **Backscatter picture:** working distance 10 to 20 mm, 15 to 25 kV, spot size 20 to 30, aperture 1 or 2. *[BEIW manual p. 9]*
 
@@ -301,13 +305,14 @@ What the program lets a user set. The commands behind it are on the [PC link pag
 - Reports made before program version 3.00 need `Conv.exe` from the CD. The report function gives an error if no Windows printer driver is installed, even when there is no printer. *[3-91]*
 - The books print 640 × 320 for the full picture and 320 × 160 for half size. The scan table and the brochure say 640 × 480, so this is a misprint.
 - External scan: TTL high is off, low is on. *[2-34]*
+- In low vacuum the data line shows the chamber pressure in place of the image type. *[1-6]*
 
 ## Maintenance
 
 | What | When or how |
 |---|---|
 | Rotary pump oil | Check level and colour every 3 months. *[3-1]* |
-| **Foreline trap** | **Bake every 72 hours of MAIN POWER time.** High vacuum only, timer at 30 min, then 30 min cooling. Do not switch to low vacuum meanwhile. *[4-20]* |
+| **Foreline trap** | **Bake every 72 hours of MAIN POWER time.** High vacuum only, timer at 30 min, then 30 min cooling. Do not switch to low vacuum meanwhile. It keeps oil mist from the chamber's rotary pump out. A smell while it heats is normal. *[4-20]* |
 | Anode, column liner | Clean every 1 to 2 years |
 | Diffusion pump heater | It is near 300 °C. Water for at least 30 min after a failure. Power off, unplug it, measure between the pins for an open heater. *[5-14]* |
 | Fuses F2 to F9 | Behind the rear cover of the desk. Key and breaker off first. *[5-17]* Both books and the drawing agree on what each one feeds, only the values differ |
@@ -324,6 +329,7 @@ What the program lets a user set. The commands behind it are on the [PC link pag
 | Aperture foil | Knob to 0 before taking the aperture out. The notch of the foil goes to the top. *[4-16, 4-17]* |
 | Detector after refitting | Loosen the cap, push the photomultiplier socket in until the light pipe goes no further, close the cap. Do not cut lead wire B. *[5-11, 5-13]* |
 | Diffusion pump heater, refitting | Nut A finger tight only, no tool. *[5-15]* |
+| Cleaning column parts | Film gloves. Lint-free gauze or cotton sticks with cleaning liquid. Metal polish only where the liquid fails, never on threads or fine parts. Tighten several screws a little at a time, in turn. *[4-1 to 4-6]* |
 | O-rings | Clean, very little vacuum grease, not twisted. Check that the gun's O-ring has not slipped when you close it. *[4-12]* |
 
 ## Options

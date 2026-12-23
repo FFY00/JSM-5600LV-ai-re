@@ -66,7 +66,7 @@ Nothing here has been measured on the microscope. The schematics carry handwritt
 
 - **Disassembly:** all 5,766 instructions match rizin's H8/300 disassembler in operation, registers and branch targets. Apart from vectors and tables, only a few bytes of the arithmetic library are never reached.
 - **Pins and addresses:** the MCU ports, the GAL equations and the firmware's bus addresses agree with each other and with the drawing.
-- **Behaviour:** 19 emulator scenarios and [122 pass or fail checks](listings/checks.txt), among them every order of the vent lock, external scan and PCD events up to a fixed length. None met an unknown instruction. The emulator follows the GAL equations, but has no analog parts.
+- **Behaviour:** 19 emulator scenarios and [138 pass or fail checks](listings/checks.txt), among them every order of the vent lock, external scan and PCD events up to a fixed length. None met an unknown instruction. The emulator follows the GAL equations, but has no analog parts.
 - **With the other boards:** [one simulated wire](listings/real-bus.txt) with the real programs of FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21 and EVAC V2.01.
 - **Completeness:** every routine, table and variable has a name and a purpose.
 - **Names:** the BCX calibration names come from the PC file `ADJUST.INI`, whose ten entries have values close to the ten firmware defaults.

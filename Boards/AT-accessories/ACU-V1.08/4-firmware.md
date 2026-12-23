@@ -10,7 +10,7 @@ Every routine, table and variable is named in [tools/symbols.txt](tools/symbols.
 |---|---|
 | MCU | Hitachi H8/338, mode 3, 9.8304 MHz internal clock |
 | Code | 0104–3D4D. The rest of the first 32 KB is empty (FF). The dump beyond C000 is filler |
-| Stack, RAM | Stack from FF80 down. Variables F780–F927, cleared at reset by 0118 |
+| Stack, RAM | Stack from FF80 down. Variables F780–F927. At reset 0118 clears F784–F927 and loads F780–F783 with 00 00 FF FF from ROM 0100 |
 | TMR1 | One count every 104 µs, cleared by compare B at F0: **25.1 ms**. Compare A calls 3260. This is the only timer in use |
 | TMR0, free-running timer | Set up at 2E34, never started |
 | Serial | SCI0, 9600 baud, 8N1 |
@@ -20,7 +20,7 @@ Every routine, table and variable is named in [tools/symbols.txt](tools/symbols.
 
 | Address | Contents |
 |---|---|
-| 0000–0103 | Vectors. Used: reset 0104, serial receive 1348, serial transmit 0F2A, TMR1 compare A 0786 |
+| 0000–0103 | Vectors, and at 0100 the start values of F780–F783. Used: reset 0104, serial receive 1348, serial transmit 0F2A, TMR1 compare A 0786 |
 | 0104, 0118 | Reset, clear the RAM |
 | 0190–0353 | Arithmetic: 16 × 16 multiply, 32 / 16 divide, signed and unsigned |
 | 035A–0C61 | Timer library, six equal channels. Five are never started |
@@ -126,13 +126,14 @@ Bus address 32. The [bus reference](../../../Communication/inter-board-bus/READM
 | 7202 + 0, 1 | host | X-ray input 1, 2 |
 | 7203 + 0, 1, 2 | host | Video, ratemeter |
 | 7204 + 0, 1 | host | LINE10, LINE80 setting |
-| 7210–7213 + n | host | Set hor gain, vert gain, hor offset, vert offset |
+| 7210–7213 + n | host | Set hor gain, vert gain, hor offset, vert offset. Above 0FFF only the low 12 bits count *[E: `dac_values_too_large`]* |
 | 7220–7223 + n | host | Change the same by a signed byte |
 | 7230 + n, H, V | host | Set SPOT1 (0) or SPOT2 (1) |
-| 7231, 7232 | host | Choose a spot, store the current offsets for it |
-| 7233, 7235 | host | Set or store two gain presets (used only by unused code) |
-| 7236 + n, ... | host | Set LINE10 (0, 1) or LINE80 (10, 11) |
-| 7238 | host | Store the current line setting |
+| 7231 + n | host | Choose SPOT1 (0) or SPOT2 (1) for 7232 |
+| 7232 | host | Store the present offsets for that spot. **Store SPOT1 first, then SPOT2:** the steps per pixel are calculated only when SPOT2 is stored, or by 7230 |
+| 7233 + n, H, V | host | Set two gain presets. Used only by unused code. 7235 stores the present gains there |
+| 7236 + 0, V, gain | host | Set LINE10. 7236 + 1, H sets its horizontal offset. 10 and 11 (hexadecimal) do the same for LINE80 |
+| 7238 | host | Store the present offsets and vertical gain for LINE10 or LINE80, whichever 7204 chose last |
 | 7300 / 7301 | host | Cup out / in |
 | 7500 / 7501 | host | External scan off / on |
 | 7510–7512 | host | External scan channel 1 to 3 |
@@ -158,6 +159,8 @@ Bus address 32. The [bus reference](../../../Communication/inter-board-bus/READM
 "host" means a request from the PC, sent on by FIS unchanged. EOS also sends 7202 itself, for signals 05 and 06. *[F: EOS V1.23 4DCE, 4DEE]*
 
 **The PC program 5.26 has functions for 72xx, 73xx, 75xx, 99xx and 9Axx, but none for 74xx or 76xx.** So DMASW can be switched only with the general function `sem_SendTestCom`, or by the ACU itself together with the PCD. *[PC: all functions]*
+
+Messages 7204, 7230 to 7238, 99xx and 9Axx are not answered. *[E: `bcx_steps_and_store`]*
 
 ### Missing and wrong values
 

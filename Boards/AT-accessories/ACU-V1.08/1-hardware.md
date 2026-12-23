@@ -85,8 +85,8 @@ Bits 1 and 7 are not connected. An input must read the same three times, 25 ms a
 
 | Connector | Goes to | Pins | Photo |
 |---|---|---|---|
-| AT2, AT3 | RS485: EOS board CD4, next board | 3 and 2 data, 1 guard | AT2 used |
-| AT4, AT5 | Reset, from EOS CD14. Without an AT board, CD14 feeds BJ14, so that cable probably goes to AT5 *[I]* | 3 and 2 | AT4 used |
+| AT2, AT3 | RS485: EOS board CD4, next board (handwritten: LN15). Driver U43, ADM485: pin 3 = B, pin 2 = A | 3 and 2 data, 1 digital 0 V | AT2 used |
+| AT4, AT5 | Reset, from EOS CD14 to AT4. AT5 is joined to it and free. [Reset wiring](../README.md#reset) | 3 +5 V, 2 reset (pulled to 0 V) | AT4 used, AT5 empty |
 | AT6 | LV-PS A-10 | 10 +5 V, 9 0 V, 6–8 +24 V, 1–3 0 V, 4–5 pump relay | used |
 | AT7 | EVAC board FH9 | same, straight through | **empty** |
 | AT8, AT20 | Regulator board AC10, ±5 V | 3 +5 V, 1 −5 V, 2 0 V. The two are in parallel | one used |
@@ -118,6 +118,8 @@ Bits 1 and 7 are not connected. An input must read the same three times, 25 ms a
 | 8, 9, 10 | HT READY CH2: same order |
 
 The cable ends in four round connectors, VS1 to VS4. **An unused VENT LOCK channel needs its shorting plug, V-1 or V-2.**
+
+**The board has two halves.** AT6 feeds the MCU and the bus. **The +5 V of AT8 or AT20 feeds S1, all option inputs and outputs, RY1 and RY2 as well as the analog part.** Optocouplers join the two. *[S: 62, 63, 65]* Without the second supply the MCU reads every input and switch as open.
 
 **AT6 power** comes from two supplies: +5 V, 2 A, and +24 V, 4.3 A. *[S: 1]* BNX002 filters follow the connector. *[S: 65]*
 
@@ -156,8 +158,8 @@ If the amplifier is missing, LSP_EN does nothing, and BCX line scans are 2.2 tim
 | TP5 | Ratemeter or video to AT12 |
 | TP7 | +2.5 V reference |
 | TP9 | X-ray dot signal |
-| AG1, AG2 | Analog 0 V |
-| DG1, LG1 | Digital 0 V, +24 V return |
+| AG1, AG2 | Analog 0 V. Also for S1, the option inputs and outputs, and relays RY1 and RY2 |
+| DG1, LG1 | Digital 0 V (MCU, bus, LEDs), +24 V return |
 
 | LED | Meaning |
 |---|---|

@@ -41,6 +41,22 @@ def main():
     step(w, 'PC changes the scan mode (4B01)', lambda: S.pc(w, 0x4B, 1)); P(ch(), ' <- EOS has left external scan without a message')
     step(w, 'PC sends 7501', lambda: S.pc(w, 0x75, 1))
     step(w, 'device lets go', lambda: var('inputs', 0xFF)); P(ch())
+    P('\nTimes of external scan, 12 requests at different moments')
+    on, off = [], []
+    for i in range(12):
+        w.run(.5 + i * .0137); t = w.now; var('inputs', 0xEF); w.run(.8); on += [x - t for x, a, m in frames(w, t) if m == '5A04'][:1]
+        t = w.now; var('inputs', 0xFF); w.run(.8); off += [x - t for x, a, m in frames(w, t) if m == '5A02'][:1]
+    P('line low to 5A04 from EOS:  %d answers, %.0f to %.0f ms' % (len(on), min(on) * 1e3, max(on) * 1e3)); P('line high to 5A02 from EOS: %d answers, %.0f to %.0f ms' % (len(off), min(off) * 1e3, max(off) * 1e3))
+    P('Line released only shortly, then low again: is the beam given again?')
+    for d in (.05, .1, .15, .2, .3, .5):
+        n = 0
+        for i in range(5):
+            var('inputs', 0xEF); w.run(.8 + i * .0171); var('inputs', 0xFF); w.run(d); var('inputs', 0xEF); w.run(1); n += acu.peek(0xF85B) == 1
+            var('inputs', 0xFF); w.run(.8)
+        P('  released for %3.0f ms: %d of 5' % (d * 1e3, n))
+    P('\nFIS restarts alone (the ACU keeps running)')
+    k = w.now; w['FIS'].reset(); w.run(12); step(w, 'kV change after it', lambda: S.pc(w, 0, 0x09), 3)
+    P('ACU messages since the restart of FIS:', ' '.join(m for _, a, m in frames(w, k) if a == 'ACU') or 'none', '  <- the options are not announced again')
     P('\nACU board fails or is unplugged while running')
     t = w.now; acu.on = False; w.run(3); b = [x for x in w.tap.out if x[0] > t + 1]; P('bytes on the wire from 1 to 3 s after:', len(b), 'senders', sorted({n for x in b for n in x[2]}))
     k = [m for _, a, m in frames(w, t + .5)]; P('data messages in that time:', len(k)); t = w.now; S.pc(w, 0x6F, 0x25); w.run(1); P('version request to EVAC is answered:', any(m.startswith('EF25') for _, a, m in frames(w, t)))

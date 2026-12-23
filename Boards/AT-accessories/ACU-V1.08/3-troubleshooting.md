@@ -2,6 +2,14 @@
 
 Source marks are explained in the [README](README.md#how-far-to-trust-each-statement). Expected values come from the drawing and the firmware. None was measured.
 
+> **Use the right ground.** The board has separate grounds. A wrong one gives false readings. *[S: 62–65]*
+>
+> | Measure | Against |
+> |---|---|
+> | U44, bus, LEDs (+5 V from AT6) | DG1 |
+> | S1, U20 to U29, relays RY1 and RY2, scan, video, AT17 (±5 V from AT8 or AT20) | AG1 or AG2 |
+> | AT16 pin 1 to 4, AT18, AT19 (+24 V) | LG1 |
+
 > **Safety.** AT6, AT7, AT16, AT18 and AT19 carry +24 V. The vent interlock may protect an expensive detector window: find out what is connected to AT16 before you defeat it. **Plug cables and change S1 only with the power off and the mains unplugged.** S1 is read only at the start.
 
 | Symptom | Go to |
@@ -11,6 +19,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 | HT READY never reaches the external unit | [HT READY](#ht-ready-does-not-arrive) |
 | No image, frozen image, one point or one line | [Image](#no-image-or-a-strange-image) |
 | External scan does not start or stops by itself | [External scan](#external-scan-does-not-work) |
+| The option is missing or grey in the PC | [PC](#the-option-is-grey-in-the-pc) |
 | Every option is dead | [Board](#every-option-is-dead) |
 | **No board reacts any more, the PC gets no answers** | [Bus](#the-whole-bus-has-stopped) |
 | EVAC board has no power, or RP1 does not start | [EVAC power](#evac-board-has-no-power) |
@@ -26,8 +35,9 @@ Pattern of this interlock: venting works before the first HT READY, and is refus
 | 2 | AT16 pin 2 to pin 1 | Near 0 V | About 24 V: channel 1 is open. External unit off, cable, or **shorting plug V-1 missing** |
 | 3 | AT16 pin 4 to pin 3 | Near 0 V | About 24 V: channel 2 is open. Shorting plug V-2 missing |
 | 4 | AT6 pins 6 to 8 to pins 1 to 3 | +24 V | No +24 V: the relays cannot pull in, although both pins read 0 V |
-| 5 | U29 inputs for RY3 and RY4 | Low | High with steps 2 to 4 good: relay RY3 or RY4 |
-| 6 | Set the kV once more in the PC, wait for HT READY in high vacuum mode | `74 00` on the bus | The release was missed. See below |
+| 5 | AT20 or AT8 pin 3 to pin 2 | +5 V | Lost after the start: the ACU reads every input as open and blocks venting. (Missing from the start: it finds no option and never blocks.) Regulator board, AC10 |
+| 6 | U29 pins 4 (RY3) and 5 (RY4) to AG1 | Low | High with steps 2 to 5 good: relay RY3 or RY4 |
+| 7 | Set the kV once more in the PC, wait for HT READY in high vacuum mode | `74 00` on the bus | The release was missed. See below |
 
 **The lock was released, but EVAC still refuses.** The ACU sends a release only at HT READY in high vacuum mode. Go to HV mode and wait for HT READY. If that is impossible, press RESET on the EVAC board. That closes the valves, restarts its self-test **and removes the block for good, even if the unit is locked.** *[E: `real_bus`]*
 
@@ -52,7 +62,7 @@ On the bus: `F1 02 74 01 89` is the block, `F1 02 74 00 8A` the release, and EVA
 |---|---|---|
 | Mode | High vacuum. In low vacuum mode the contacts stay open | |
 | AT16 pin 5 to 6, power on, external unit unplugged | Connected | Go on |
-| Coil of RY1 | +5 V across it | No: U24, or the ACU has not started. Yes: relay contact |
+| Coil of RY1, pin 1 to 10 | +5 V across it | No: the +5 V of AT20 or AT8, U24, U26, TR1, or the ACU has not started. Yes: relay contact |
 | Bus | `63 04` from EVAC after the ACU has started | PC started after HT READY: wait for the next one |
 
 ## No image, or a strange image
@@ -87,11 +97,25 @@ Go down the table and stop at the first wrong value. Let the device hold pin 6 l
 | Behaviour | Reason |
 |---|---|
 | It stops when somebody changes the scan mode, and the PC still shows it as on | Normal. Let go and ask again |
-| The second device gets nothing after the first stops | Normal. It must let go and ask again |
+| The second device gets nothing after the first stops | Normal. It must let go for 0.5 s and ask again |
+| A device asks, `75 21` is on the bus, but no `5A 01` follows | It let go too shortly, or external scan was still ending. Let go for 0.5 s |
 | The PC shows an error when switching it on (`75 EF`) | No device asks. The PC cannot start it alone |
 | "EXT SCAN UNABLE" in the PC | The same *[PC; I]* |
 | Picture is half or twice the size | Gain of the ES board: 0.5 or, before the change of 1997, 1.0 |
 | Picture mirrored or turned | Exchange or invert the voltages in the device |
+
+## The option is grey in the PC
+
+The PC software looks for the options only once, about 5 s after it has set the kV.
+
+| Step | Do | Result |
+|---|---|---|
+| 1 | Close JEOL's software and start it again, with the machine left on | Active: the ACU had announced itself too late |
+| 2 | Check the S1 switch of that option, with the power off | |
+| 3 | Switch the whole machine off and on, then start the software. (START alone is enough if W2 is fitted *[I]*) | Active: FIS had restarted alone. The ACU does not announce itself twice |
+| 4 | Still grey | [Every option is dead](#every-option-is-dead) |
+
+The vent interlock has no button. It works although nothing is shown. *[PC, I]*
 
 ## Every option is dead
 
@@ -99,10 +123,10 @@ Go down the table and stop at the first wrong value. Let the device hold pin 6 l
 |---|---|---|---|
 | 1 | PC program running and the kV set | | The ACU starts only then. Change the kV once |
 | 2 | AT6 pin 10 to 9 | +5 V | Supply or cable |
-| 3 | AT20 or AT8, pins 3 and 1 to 2 | +5 V, −5 V | Regulator board, AC10 |
+| 3 | AT20 or AT8, pins 3 and 1 to 2 | +5 V, −5 V | Regulator board, AC10. **Without this +5 V the ACU still runs and answers the version request, but it reads S1 as all OFF and finds no option** *[S: 62, 63, 65; E: inputs all open]* |
 | 4 | U44 pin 12 (reset) | High | Reset cable AT4, U41 |
 | 5 | LD2 INT in a dark room | A very faint glow after the start | Dark: waiting for 6000, or not running |
-| 6 | Bus | The ACU takes its turns: byte `32` is followed by an answer | A single `FA` every 0.11 s: not accepted, or it hears nothing. Cable AT2–CD4, RS485 driver |
+| 6 | Bus | The ACU takes its turns: byte `32` is followed by an answer | A single `FA` every 0.11 s: not accepted, or it hears nothing. Cable AT2–CD4, RS485 driver U43 |
 | 7 | Bus, after a kV change | `F1 02 74 FF 8B`, `F1 02 75 FF 8A` for the options on S1 | S1, U27 |
 
 A single dead option with the others working: its S1 switch.
@@ -163,7 +187,8 @@ As a test, plug the A-10 cable straight into FH9. A machine without an ACU is wi
 | EVAC has forgotten the block | Not noticed |
 | EOS has left external scan | Not noticed |
 | Cup stuck half way | Nothing sent |
-| DAC, analog switch or ±5 V failure | Never checked |
+| DAC, analog switch or −5 V failure | Never checked |
+| +5 V from AT20 or AT8 lost while running | All inputs read as open: `73 02`, `75 20`, `5A 00`, and at HT READY `74 01`. Looks as if every external unit had been unplugged at once *[S; E]* |
 | Its own message was lost because the queue was full | Not noticed. Needs six messages without a turn |
 | RS485 lost while running | After 0.11 s of silence it tries to join again. Outputs keep their last state. Inputs still act on its own switches. Waiting messages are sent later *[E: `bus_lost_and_back`]* |
 

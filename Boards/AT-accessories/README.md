@@ -25,7 +25,7 @@ The board belongs to an add-on kit, "5600-ACU" (PK02590), with its own cables W1
 | **EVAC power and pump relay** | **Cable W110: A-10 straight to FH9** *[S: 1, 43]* | W3 and W4: A-10 to AT6, AT7 to FH9 |
 | EVAC RS485 | From the FIS board, NM7 to FH6 *[S: 43]* | The same. AT is not in this path |
 | RS485 at EOS | CD3 to NM6. CD4 is a parallel option socket, left empty *[S: 21]* | AT2 plugs into CD4 |
-| Reset | EOS and EVAC each have their own cable from the LV-PS. **CD14 passes the reset on to the high voltage board, BJ14** *[S: 1, 15, 21]* | AT4 plugs into CD14. The BJ14 cable moves to AT5 *[I]* |
+| Reset | EOS and EVAC each have their own cable from the LV-PS. EVAC passes it on to the high voltage board (FH15 to BJ15), and that to the LV board (BJ14 to FP4). **CD14 is a free socket for options** *[S: 1, 12, 21, 57; P]* | One cable, AT4 to CD14. AT5 stays empty *[S: 61; P]* |
 | Scan | Made and switched inside the CH board. CH5 and CH14 are option sockets, left empty *[S: 37]* | AT15 to CH5, AT14 to CH14 |
 | Video to EOS (automatic functions) | DH13 straight to CD11 *[S: 39]* | The same, or AT12 to CD11 with the X-ray option |
 | Regulator output AC10 | Empty *[S: 2]* | AT20 or AT8 |
@@ -42,7 +42,7 @@ The board belongs to an add-on kit, "5600-ACU" (PK02590), with its own cables W1
 | HT V1.21, LV V1.07 | No use of ACU messages found *[F: search for 72xx to 76xx]* |
 | FIS V1.32 (terminus) | The ACU's address, 32, is optional. The bus starts without it. [Details](../NM-image-processor/FIS-V1.32/README.md) *[F]* |
 | FIS V3.14 (Filipe) | The same *[F, E: [FIS V3.14](../NP-image-memory/FIS-V3.14/4-firmware.md)]* |
-| PC software 5.26 | Asks address 32 for its version and goes on without an answer. The option menus depend on the announcements of the ACU *[PC; I: menus]* |
+| PC software 5.26 | Asks address 32 for its version and goes on without an answer. The option menus depend on the announcements of the ACU *[PC: run with a simulated microscope]* |
 
 ### Could it cause the failed pump-down?
 
@@ -65,10 +65,9 @@ The only two places where a removed ACU could leave a gap are the ones it was pl
 | **FH9** on the EVAC board | One 10-wire cable, straight to A-10 on the power supply, firmly seated | A joint in the cable, or a cable from A-10 labelled W3, means the ACU was once fitted. W3 has the same plug and pin order as W110, so it can go straight into FH9 *[S: 1, 61]* |
 | Continuity, both plugs disconnected | A-10 pin 1 to FH9 pin 1, and so on up to 10. A-10 pins 11 and 12 are unused | Repair the cable |
 | **CD11** on the EOS board | Cable to the round socket DH13 on the video board | Automatic focus, contrast and brightness get no picture signal *[S: 39; I: effect]* |
-| **CD14** on the EOS board | Cable to BJ14 on the high voltage board | The high voltage board is not reset together with the others *[S: 15; I: effect]* |
-| CD4, CH5, CH14, AC10 | Empty, or used by another option | A loose cable end from these can short out. AC10 carries +15 V and ±5 V. Unplug it at the live end *[S: 7, 21, 37]* |
+| CD4, CD14, CH5, CH14, AC10 | Empty, or used by another option | A loose cable end from these can short out. AC10 carries +15 V and ±5 V. Unplug it at the live end *[S: 7, 21, 37]* |
 
-**Photos of 2026-12-23:** CD4, CH5 and CH14 are empty and CD11 has its cable. A connector is partly visible at the place of CD14. The place of the AT board, above the CH board, is empty. FH9's cable marking and AC10 cannot be seen. So far nothing points to a removed ACU.
+**Photos of 2026-12-23:** CD4, CH5 and CH14 are empty and CD11 has its cable. The socket CD14 is mostly hidden behind cables, and no wire can be seen going into it. BJ14 and BJ15 have the cables of a normal LV machine. The place of the AT board, above the CH board, is empty. FH9's cable marking and AC10 cannot be seen. So far nothing points to a removed ACU.
 
 If all standard cables are original and no option socket has a cable, the ACU was most likely never fitted. *[I]*
 
@@ -88,7 +87,7 @@ You can still [record images with your own digitiser](ACU-V1.08/5-interfaces.md#
 |---|---|
 | Board | "ATT CPU B.", PK02591. Label on terminus' machine: MP-66230 |
 | Chips on it | U44 labelled PS00021 (ACU), the GALs U22, U23, U36, U37. All are dumped, so a board with missing chips can be repaired |
-| Cables, kit PK02590 | See the table below. W3 and W4 are not strictly needed: AT6 only needs power, and FH9 can keep its cable if the board gets +5 V and +24 V in another way *[I]* |
+| Cables, kit PK02590 | See the table below. W3 and W4 are not strictly needed: AT6 only needs power, and FH9 can keep its cable if the board gets +5 V and +24 V in another way *[I]*. **W5 is always needed:** without it the ACU finds no option *[S: 63, 65]* |
 | For external scan | The ES board PK02321 with its rear panel (kit PK02320), and cables AT10–ES5, AT17–ES4, AT21–ES6 |
 | For the vent interlock | Cable 5600-VSITF, PK02340, with its **two shorting plugs** |
 | Mounting | terminus' board sits above the CH board and to the right of the CD board. In Filipe's photo this place is empty and has four holes that seem to fit *[P; I]* |
@@ -96,7 +95,7 @@ You can still [record images with your own digitiser](ACU-V1.08/5-interfaces.md#
 | Cable | From | To | Pins |
 |---|---|---|---|
 | W1 | AT2 | CD4 (RS485) | 3, 2, 1 shield |
-| W2 | AT4 | CD14 (reset). Plug the old CD14 cable into AT5 *[I]* | 3, 2 |
+| W2 | AT4 | CD14 (reset). [Nothing else moves](#reset) | 3, 2, 1 shield |
 | W3 | AT6 | A-10 on the power supply | 10-way, straight |
 | W4 | AT7 | FH9 on the EVAC board | 10-way, straight |
 | W5 | AT20 | AC10 (±5 V) | 5-way, straight |
@@ -106,17 +105,34 @@ You can still [record images with your own digitiser](ACU-V1.08/5-interfaces.md#
 
 *[S: 61]*
 
+### Reset
+
+**Plug W2 between AT4 and CD14, and leave every other reset cable where it is.** terminus' machine, also an LV with an AT board, is wired exactly so: grey cable from CD14 to AT4, AT5 empty, FH15's coloured cable on BJ15, a grey cable on BJ14. *[P: AT, CD, BJ]*
+
+```
+START ─ LV-PS ─┬─ A-15 ─ CD2 ═ CD14 ─ W2 ─ AT4 ═ AT5 (free)
+               ├─ A-16 ─ image memory
+               └─ A-17 ─ FH5 ═ FH15 ─ BJ15 ═ BJ14 ─ FP4      unchanged
+```
+
+- `═` means joined on the board, so START then resets the ACU together with the others. *[S: 6, 10, 21, 62]*
+- Sheets 15 and 18 name CD14 on BJ14. That does not fit an LV machine, where BJ14 goes to FP4. *[S: 57]*
+- **Home-made cable:** 3 to 3 (+5 V), 2 to 2 (reset), shield on pin 1. **Do not reverse it:** diode D16 would then short the +5 V of PS3 for as long as START is held. *[S: 6, 10, 62]*
+- **Test, power off, mains unplugged:** CD2 pin 2 to AT4 pin 2 and CD2 pin 3 to AT4 pin 3 read about 0 Ω. Pin 2 to pin 3 is not shorted.
+- **Without W2** the ACU still starts at power-on, through U41. But START no longer resets it. The image memory restarts and the ACU does not, so the options are probably missing in the PC until the power goes off and on. *[S: 62; E: `real_bus`; I: PC]*
+- While START is held, the lamp of optocoupler PC17 gets about 80 mA through R67, 47 Ω *[C; P: R67]*. That is a lot for this small part, so do not hold START for longer than needed. *[I]*
+
 **Steps:**
 
 1. Photograph every plug, then switch off and unplug the mains.
 2. **Set S1 before the first start:** ON only for what is really connected. S1-3 (vent interlock) ON without the cable and both shorting plugs blocks venting from the first HT READY.
 3. Before plugging AT6, check that +5 V and +24 V are not shorted to 0 V on the board.
-4. Connect W1, W2, power and W5 first, with S1 all OFF. Start the machine and the PC program. Ask for the version of address 32. The answer is 1.08. PC software 4.04 asks too early after a cold start: close and start it once more.
+4. Connect W1, W2, power and W5 first, with S1 all OFF. Start the machine and the PC program. Ask for the version of address 32. The answer is 1.08. PC software 4.04 asks too early after a cold start: close and start it once more. A missing answer only leaves the version empty in the program *[PC]*.
 5. Then switch on one option after another.
 
 **Two things to accept:** once the board has been found on the bus, the bus stops if the board fails or is unplugged. And the vent block has [gaps](ACU-V1.08/5-interfaces.md#vent-lock-at16).
 
-**No other setting is needed in the PC software, as far as its files show.** *[PC; I]*
+**No setting is needed in the PC software.** It reads once, about 5 s after its start-up kV, which options are there, and makes their menus active. *[PC: 5.26 run with a simulated microscope]*
 
 ## Firmware sets and PC software
 

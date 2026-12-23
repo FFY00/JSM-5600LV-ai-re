@@ -109,6 +109,26 @@
    pass HT READY with the lock set: 7401
    pass after an EVAC restart and a new HT READY nothing is sent: venting is allowed although the lock is set
    pass only a change of the lock input sends it again
+== acu_restarts_alone   EVAC is blocked (7401), the ACU restarts, and the lock is released before the ACU starts again
+   pass the first HT READY after the start sends the lock state once, so EVAC is released
+   pass opening and closing the lock at HT READY sends 7400
+== dac_values_too_large   7210 and 7212 with a value above 0FFF
+   pass 7210 1000 is accepted and the D/A gets 0
+   pass 7212 1FFF gives 0FFF
+== bcx_steps_and_store   721x set, 722x change by a signed byte, 7231/7232/7238 store the present settings, 7233 to 7235 and 7237
+   pass steps stop at 4095
+   pass step of FB (-5): horizontal +251, vertical -5
+   pass 7231 0, 7232: SPOT1 takes the present offsets
+   pass the step size is NOT calculated again
+   pass 7231 1, 7232: SPOT2, and the step size is calculated
+   pass 7204 0, 7238: stores the line setting
+   pass 7204 1, 7238: stores the line setting
+   pass 7233, 7234, 7235, 7237 change no calibration
+   pass none of these messages is answered
+== esitf_other_channels_at_start
+   pass inputs DF at the start: lowest channel gets the beam
+   pass inputs BF at the start: lowest channel gets the beam
+   pass inputs 9F at the start: lowest channel gets the beam
 == ht_relays
    pass only 6304 closes RY1 and RY2, all other 63xx open them
    pass LV selected while closed: they stay closed
@@ -148,4 +168,4 @@
    pass positions are still accepted while off
    pass off a second time: no 7200 answer
 
-122 checks in 28 groups, 0 failed
+138 checks in 32 groups, 0 failed

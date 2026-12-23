@@ -21,6 +21,8 @@ flowchart TD
 - **If the machine is already at HT READY when the PC program starts, the ACU does not learn it.** The PC asks for the vacuum state before it sends the kV, and EVAC reports only changes. The HT READY contacts stay open, and venting is not blocked, until EVAC reports HT READY again. *[E: `real_bus`]*
 - **PC software 4.04 asks for the ACU's version before it sends the kV,** so after a cold start it gets no answer from a healthy board. Version 5.26 asks after it. *[[start-up 4.04](../../../Communication/pc-to-hardware/listings/start-up-4.04.txt), lines 15 and 342; [5.26](../../../Communication/pc-to-hardware/listings/start-up-5.26.txt), lines 331 and 353]*
 - If only the ACU restarts later, it stays dead until the next kV change. A second 6000 does nothing to a running ACU. *[E: `real_bus`, `start_message_again`]*
+- **The PC software reads the announcements only once,** when its main window starts, about 5 s after the kV. 73FF makes the PCD button and menu active, and with all five sent "Setup Ext Scan" is active too, most likely by 75FF. A later announcement leaves them grey until the software is restarted. No setting in the PC is needed. *[PC: 5.26 run against a [simulated microscope](../../../Software/tools/virtual-sem/README.md); I: 75FF]*
+- **If FIS restarts alone, the ACU does not announce its options again.** FIS then probably no longer knows them, and only a restart of both brings them back: power off and on, or START if the [reset cable](../README.md#reset) is fitted. *[E: `real_bus`; I: FIS]*
 - S1 is read only during the start. *[E: `switch_changed_while_running`]*
 - Setting up takes 7 ms with one option, and about 0.13 s with all five, because the message queue is small. *[E: `before_and_during_start`]*
 - **Outputs of options that are switched OFF are never written.** U20 and U24 then keep whatever they had at power-on, so do not connect anything to an option whose switch is OFF. *[F: 309C, 30E4, 2D30; I: random state at power-on]*
@@ -40,7 +42,7 @@ Two jobs, both for an external analyser that must be protected from air or high 
 
 *[F: 337A–33AA, 2944–295A; EVAC V2.01 1622–1686, 16FC, 17D2, 1860]*
 
-The message goes out only when **all** of this is true: the input changed, or was open at start-up. HT READY was reached. The machine is not in LV mode. Otherwise it waits. *[F: 292E–2964]*
+The message goes out only when **all** of this is true: the input changed, or the ACU has not yet sent its state since its start. HT READY was reached. The machine is not in LV mode. Otherwise it waits. *[F: 292E–2964]*
 
 | Situation | Result |
 |---|---|
@@ -67,6 +69,7 @@ The PC can do the same: 7501 on, 7500 off, 7510 to 7512 select the channel.
 | Case | What happens |
 |---|---|
 | PC asks for external scan, but no device pulls its line low | Refused with 75EF *[F: 2A66–2ABE; E: `esitf_from_pc`]* |
+| A device lets go for only about 0.1 s | It may get no beam although it asks again. [Pause at least 0.5 s](5-interfaces.md#external-scan) *[E: `real_bus`]* |
 | Two devices ask together | The lowest channel wins |
 | The winner stops, the other still asks | External scan **ends**. The other must release and ask again *[F: 347A–348E, 34DC–34FE; E: `esitf_two_channels`]* |
 | A device already asks at start-up | It gets the beam at once *[E: `esitf_active_at_boot`]* |
@@ -128,9 +131,9 @@ For an X-ray analyser connected by BNC: X-ray pulses for dot maps, ratemeter sig
 | LINE10 | 2040, 2127 (1793) | 2038, 2044 (1836) | 2020, 2105 (1760) |
 | LINE80 | 2040, 2127 (1793) | 2035, 2055 (1856) | 1948, 2118 (1779) |
 
-LINE10 and LINE80 are lines of 10 and 80 seconds, scan modes 2 and 3 of the automatic line scan. *[E: EOS; F: FIS scan table]*
+The PC uses LINE10 with scan mode 0C and LINE80 with 0D. EOS then makes the 10 s and the 80 s scan, so the names most likely mean seconds. *[PC: SEM32 100048CC; E: EOS; I: names]*
 
-**Filipe's file has its own values, although the machine has no AT board.** They may be the values of another machine or of JEOL's test, or a sign that a board was once fitted. The file alone cannot tell. *[I]*
+**Filipe's file has its own values, although the machine has no AT board.** They were already on the original floppy disk, so they are probably factory values and not a sign that a board was once fitted. *[I]*
 
 The PC sends the SPOT and LINE values when it loads them. A bad value cannot stop the program: with two equal points every spot lands on that point. *[E: `bcx_equal_points`]*
 

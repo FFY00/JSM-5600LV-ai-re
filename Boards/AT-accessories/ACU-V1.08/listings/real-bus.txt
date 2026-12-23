@@ -26,8 +26,23 @@ PC sends 7501                                                  FIS:7501   ACU:5A
 device lets go                                                 ACU:7520   ACU:5A00   EOS:5A02   ACU:7590   ACU:7502
 ACU switch external = 1
 
+Times of external scan, 12 requests at different moments
+line low to 5A04 from EOS:  12 answers, 219 to 245 ms
+line high to 5A02 from EOS: 12 answers, 157 to 214 ms
+Line released only shortly, then low again: is the beam given again?
+  released for  50 ms: 5 of 5
+  released for 100 ms: 0 of 5
+  released for 150 ms: 4 of 5
+  released for 200 ms: 5 of 5
+  released for 300 ms: 5 of 5
+  released for 500 ms: 5 of 5
+
+FIS restarts alone (the ACU keeps running)
+kV change after it                                             FIS:0009   EOS:4704   EOS:6000   EOS:4704   EOS:90000800   EOS:4804   EOS:1F0000C7   EOS:68002784   EOS:8A000800   EOS:8B000800   HT:8009   EOS:4802   HT:8271   EOS:4802   HT:8371
+ACU messages since the restart of FIS: none   <- the options are not announced again
+
 ACU board fails or is unplugged while running
-bytes on the wire from 1 to 3 s after: 750 senders ['AUTO205', 'EOS134', 'EVAC201', 'FIS314', 'HT121']
+bytes on the wire from 1 to 3 s after: 752 senders ['AUTO205', 'EOS134', 'EVAC201', 'FIS314', 'HT121']
 data messages in that time: 0
 version request to EVAC is answered: False
 after the ACU is back: True   options: [0, 0, 0, 0, 0]

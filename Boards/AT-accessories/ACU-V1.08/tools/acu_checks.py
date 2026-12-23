@@ -249,6 +249,38 @@ def evac_restarts_alone(r,so):
     """EVAC forgets the block when it restarts. Does the ACU tell it again?"""
     s=up(r,so,3); s.eq(s.do(0x63,4),['7401'],'HT READY with the lock set: 7401'); k=len(s.all); s.do(0x63,1); s.do(0x63,2); s.do(0x63,4); s.token(50); s.eq(s.all[k:],[],'after an EVAC restart and a new HT READY nothing is sent: venting is allowed although the lock is set'); s.pins(0xf3); s.eq(s.pins(0xff),['7401'],'only a change of the lock input sends it again'); return s
 @ck
+def acu_restarts_alone(r,so):
+    """EVAC is blocked (7401), the ACU restarts, and the lock is released before the ACU starts again"""
+    s=M(r,so,(3,),0xf3); s.start(); s.token(6); k=len(s.all); s.do(0x63,4); s.do(0x63,1); s.do(0x63,4); s.token(50); s.eq(s.all[k:],['7400'],'the first HT READY after the start sends the lock state once, so EVAC is released')
+    s.pins(0xff); s.eq(s.pins(0xf3)[-1:],['7400'],'opening and closing the lock at HT READY sends 7400'); return s
+@ck
+def dac_values_too_large(r,so):
+    """7210 and 7212 with a value above 0FFF"""
+    s=up(r,so,1); s.eq((s.do(0x72,0x10,0x10,0),dac(s)[0]),(['72901000'],0),'7210 1000 is accepted and the D/A gets 0'); s.eq((s.do(0x72,0x12,0x1f,0xff),dac(s)[1]),(['72921FFF'],4095),'7212 1FFF gives 0FFF'); return s
+@ck
+def bcx_steps_and_store(r,so):
+    """721x set, 722x change by a signed byte, 7231/7232/7238 store the present settings, 7233 to 7235 and 7237"""
+    s=up(r,so,1); R=[]
+    for k in range(4):
+        q=[]
+        for c in ((0x10,0x0f,0xf0),(0x20,0,0x7f),(0x10,0,5),(0x20,0,0xfb)): s.do(0x72,c[0]+k,*c[1:]); q.append(dac(s)[k] if k in (0,3) else dac(s)[3-k])
+        R.append(q)
+    s.ok(all(q[1]==4095 for q in (R[0],R[3])),'steps stop at 4095'); d=[]
+    for k,n in ((0,'hor gain'),(1,'vert gain'),(2,'hor offset'),(3,'vert offset')):
+        s.do(0x72,0x10+k,1,0); x=s.do(0x72,0x20+k,0,0xfb); d.append((n,int(x[0][4:],16)-256))
+    s.eq(d,[('hor gain',251),('vert gain',-5),('hor offset',251),('vert offset',-5)],'step of FB (-5): horizontal +251, vertical -5')
+    for n,v in enumerate((1000,1100,1200,1300)): s.do(0x72,0x10+n,*pt(v))
+    kh=s.w(0xf852); a=s.do(0x72,0x31,0,0)+s.do(0x72,0x32,0,0); s.eq((s.w(0xf83e),s.w(0xf840)),(1200,1300),'7231 0, 7232: SPOT1 takes the present offsets'); s.eq(s.w(0xf852),kh,'the step size is NOT calculated again')
+    s.do(0x72,0x12,*pt(2600)); s.do(0x72,0x13,*pt(400)); a+=s.do(0x72,0x31,0,1)+s.do(0x72,0x32,0,1); s.eq((s.w(0xf84e),s.w(0xf850),s.w(0xf852)),(2600,400,500),'7231 1, 7232: SPOT2, and the step size is calculated')
+    for v,b in ((0,0xf842),(1,0xf848)): a+=s.do(0x72,4,0,v)+s.do(0x72,0x38,0,0); s.eq([s.w(b+i) for i in (0,2,4)],[2600,400,1100],'7204 %d, 7238: stores the line setting'%v)
+    b=[s.w(x) for x in range(0xf83e,0xf856,2)]; a+=s.do(0x72,0x33,0,0,0,7,0,9)+s.do(0x72,0x34,0,0)+s.do(0x72,0x37,0,0)+s.do(0x72,0x35,0,0); s.eq([s.w(x) for x in range(0xf83e,0xf856,2)],b,'7233, 7234, 7235, 7237 change no calibration'); s.eq(a,[],'none of these messages is answered'); return s
+@ck
+def esitf_other_channels_at_start(r,so):
+    R=[]
+    for v,w,l in ((0xdf,'7522 5A00 7591 7591 7522 7591 5A01',2),(0xbf,'7524 5A00 7592 7592 7524 7592 5A01',1),(0x9f,'7526 5A00 7591 7591 7526 7591 5A01',2)):
+        s=M(r,so,(4,),v); s.eos=False; s.start(); s.token(12); s.eq((' '.join(s.all[1:]),s.L.acu_latch(2)>>2&3),(w,l),'inputs %02X at the start: lowest channel gets the beam'%v); R+=s.res
+    s.res=R; return s
+@ck
 def ht_relays(r,so):
     s=up(r,so,3); R=lambda: s.L.acu_latch(2)&3
     for v in range(0,16):

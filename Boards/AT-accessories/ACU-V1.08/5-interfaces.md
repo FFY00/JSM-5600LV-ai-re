@@ -2,7 +2,7 @@
 
 How each interface works electrically and in time, so that you can connect or build your own. Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
-> **Nothing here has been measured.** The drawing is a poor scan with later changes by hand. Before you connect anything, check each pin with a meter against this page. **Switch off and unplug the mains before plugging or unplugging any cable.** AT6, AT7, AT8, AT16, AT18 and AT19 carry supply voltages, up to +24 V.
+> **Nothing here has been measured.** The drawing is a poor scan with later changes by hand. Before you connect anything, check each pin with a meter against this page. The three grounds (digital, analog, +24 V) are separate: use the ground pin named with each signal, and do not join them in your device. **Switch off and unplug the mains before plugging or unplugging any cable.** AT6, AT7, AT8, AT16, AT18 and AT19 carry supply voltages, up to +24 V.
 
 **Which part do you want?**
 
@@ -88,14 +88,15 @@ A device pulls one line low and then moves the beam with two voltages. It gets t
 | If your board has the older gain of 1.0 | Half of these voltages |
 | Direction | Positive = right, positive = down *[I]* |
 | EXT SCAN ENA | 10 kΩ to +5 V, so 0.5 mA to ground |
-| Request to answer | 0.05 to 0.075 s to the ACU's switch *[E]*, then one or two turns on the bus until EOS switches: together about 0.1 to 0.2 s *[I]*. **Wait 0.5 s before you use the picture** |
+| Request to answer | The ACU's own switch follows after 0.05 to 0.075 s *[E: `input_bounce`]*. EOS answers 0.22 to 0.25 s after the request, and 0.16 to 0.21 s after the release *[E: `real_bus`, 12 requests]*. **Wait 0.5 s before you use the picture** |
+| **Shortest pause between two requests** | **0.5 s.** A device that lets go for only about 0.1 s can be locked out: it asks again before EOS has confirmed the end, and the ACU ignores it. In the test 100 ms failed 5 of 5 times, 150 ms 1 of 5, 200 ms and more never. 50 ms is not seen as a release at all *[E: `real_bus`]* |
 | Video out | 75 Ω. Into 75 Ω the signal is the same size and polarity as at DH11. Into a high resistance it is twice as large |
 
 **Rules of the firmware:**
 
 1. The first device to ask gets the beam. If several ask at the same moment, the lowest channel wins.
 2. When it lets go, external scan ends. **A second device that is still asking gets nothing.** It must let go and ask again. In 96 of the 243 tested orders, somebody was left waiting. *[E: `esitf_all_orders`]*
-3. **Any change of the scan mode at the microscope ends external scan without telling the ACU or your device.** TV, slow scan, photo, and focus aid all do this. The PC and the ACU still show it as on. Release the line and pull it low again, or send 7501. *[E: `real_bus`; EOS V1.23 and V1.34 tested]*
+3. **Any change of the scan mode at the microscope ends external scan without telling the ACU or your device.** TV, slow scan, photo, and focus aid all do this. The PC and the ACU still show it as on. Release the line for 0.5 s and pull it low again, or send 7501. *[E: `real_bus`; EOS V1.23 and V1.34 tested]*
 4. The magnification still counts. ±4.5 V is always the full picture width at the set magnification.
 5. External scan does not switch on a beam that is blanked.
 
@@ -188,7 +189,7 @@ A pulse shorter than the logic needs may be missed. 50 ns or longer is safe. *[I
 
 ## RS485 bus, AT2 and AT3
 
-9600 baud, 8N1, pins 3 and 2 data, 1 guard. AT3 is a second socket for one more board. See the [bus reference](../../../Communication/inter-board-bus/README.md). A device of your own should only listen, unless it follows the turn rules.
+9600 baud, 8N1. Pin 3 = B, pin 2 = A (ADM485), pin 1 = digital 0 V. *[S: 62]* AT3 is a second socket for one more board. See the [bus reference](../../../Communication/inter-board-bus/README.md). A device of your own should only listen, unless it follows the turn rules.
 
 ## Expansion bus, AT1
 
@@ -212,7 +213,7 @@ The ACU is a small device: a bus node with address 32, a few inputs and relays. 
 | Must do | Detail |
 |---|---|
 | Join the bus | Answer as address 32 and pass the turn on every time. **If it stops after it was found once, the whole bus stops** until it is back *[E: `real_bus`]* |
-| Announce itself | After 6000 from EOS: 74FF for the vent interlock, 75FF and 7520 for external scan |
+| Announce itself | After 6000 from EOS: 74FF for the vent interlock, 75FF and 7520 for external scan. The PC software reads this once, about 5 s after the kV. **Better than JEOL's:** announce again when FIS has restarted |
 | Vent lock | 7401 to block, 7400 to allow. EVAC answers 7404 and 7402. **Better than JEOL's:** send it again whenever EVAC sends 6300, its restart message |
 | External scan | 5A01 and 5A00 to EOS. **Better than JEOL's:** treat 4Bxx from anybody as "external scan has ended" |
 | Not needed | BCX, PCD and DMASW, unless wanted. Nothing waits for them |

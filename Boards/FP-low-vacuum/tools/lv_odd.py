@@ -96,6 +96,16 @@ def odd_targets(b):
     b.lv(); r=[]; b.host('71020001'); t=0x3E44 if b.new else 0x3ADE
     for start,pa in ((0,136),(40,136),(40,183),(100,183),(200,136),(200,175)):
         b.host('7106%04X'%start); b.run(25); g=b.m(0xF83E); now=b.rom[t+2*g]<<8|b.rom[t+2*g+1]; b.auto(pa); b.run(0.2); b.say('needle %d (%d Pa), target %d Pa: needle to %d'%(start,now,pa,b.pos)); b.host('71000000')
+def pc_list(b):
+    "Every pressure of the PC 5.26 list: is it in the position table, and is the first needle position always the same?"
+    t=0x4044 if b.new else 0x3CDE; tab=[b.rom[t+2*i]<<8|b.rom[t+2*i+1] for i in range(256)]; pas=list(range(10,131))+list(range(140,271,10)); b.lv(); b.host('71020001')
+    miss=[p for p in pas if p not in tab]; b.say('%d pressures from 10 up, not in the position table: %s'%(len(pas),miss or 'none')); r={}
+    b.P.tau=.2; b.P.slew=2000
+    for start in (0,250):
+        for pa in pas:
+            b.host('710600%02X'%start); b.run(2); b.auto(pa); b.run(.1); r.setdefault(pa,[]).append(b.pos); b.host('71000000')
+    diff=[(p,q) for p,q in r.items() if q[0]!=q[1] and p>=14]; b.say('first position from needle 0 and from 250 differs for: %s'%(diff or 'none (14 Pa and up)'))
+    bad=[(p,q[1],tab[q[1]]) for p,q in r.items() if p>=14 and tab[q[1]]!=p]; b.say('first position does not carry the target in the table for: %s'%(bad or 'none')); b.say('10 to 13 Pa: %s'%{p:r[p] for p in range(10,14)})
 def first_jump(b):
     "First needle position: learned entries, targets between them, and targets under 14 Pa"
     b.lv(); t=0x3E44 if b.new else 0x3ADE; code=lambda pa:min(range(5,256),key=lambda g:abs((b.rom[t+2*g]<<8|b.rom[t+2*g+1])-pa)); g=code(33)

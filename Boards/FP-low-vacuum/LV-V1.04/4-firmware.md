@@ -46,7 +46,8 @@ Bus address 31. The driver is of the same family as [EVAC's](../../FH-vacuum/EVA
 - **F0 and FC are states of the bus driver, not bytes on the bus.** F0 means the message was sent and could still be refused. FC means pass the turn. When it goes from F0 to FC, the firmware does not start the transmitter again. The [FIS analysis](../../NM-image-processor/FIS-V1.32/4-firmware.md) found this harmless, because the transmitter is still running, but tested it only with HT V1.18 and V1.21. *[F: 1530–1544, compare 14A0–14A2; that it is harmless here is I]*
 
 - **Send in this order:** 7100 0001, 7105, 7101 0001. A target sent before automatic is ignored, one sent after the start needs a new 7101 0001. Software 5.26 keeps to it. *[E: `order_target_first`, `target_midway`; D: Jsm5000 5284C0]*
-- **Use only the targets of the PC software:** 1, 10 to 130 in steps of 5, 140 to 270 in steps of 10. Some others send the needle to an [arbitrary position](../code-reference.md#one-control-step) first.
+- **To stop,** send 7100 0000. The needle stays where it is and the board no longer holds the pressure. The Stop button and the arrows of software 5.26 do this. *[D: [controls](../../../Software/5.26/7-controls-and-commands.md#low-vacuum); F]*
+- **Use only the targets of the PC software:** 1 Pa, every single Pa from 10 to 130, and 140 to 270 in steps of 10 (those only with the 400 µm orifice). All were tested *[E: `lv_odd.py` pc_list]*. Some others send the needle to an [arbitrary position](../code-reference.md#one-control-step) first.
 - **In steps by hand, stop at 255.** With the 800 µm orifice the board only checks whether the needle is exactly at its limit. If automatic left it above, for example with a blocked inlet, one step more at 255 goes to 0. *[E: `wrap_blocked`]*
 
 ### Sent
@@ -152,7 +153,7 @@ All names are in [`listings/names.txt`](listings/names.txt) and are used in the 
 | F780, F781 | Reversals, last direction |
 | F853–F884, F885–F8B6 | Learned table, 50 entries each: gauge codes, needle positions |
 
-**Learned table entries:** 0 to 24 are 10 to 130 Pa in steps of 5. 25 to 38 are 140 to 270 Pa in steps of 10. 39 to 49 hold the last results at other pressures. *[F: 3178–31AE, 31CA–32DC]*
+**Learned table entries:** 0 to 24 are 10 to 130 Pa in steps of 5. 25 to 38 are 140 to 270 Pa in steps of 10. 39 to 49 hold the last results at other pressures, such as 33 or 48 Pa. The PC list has every single Pa, so these entries are used in practice. *[F: 3178–31AE, 31CA–32DC]*
 
 ## Constants
 

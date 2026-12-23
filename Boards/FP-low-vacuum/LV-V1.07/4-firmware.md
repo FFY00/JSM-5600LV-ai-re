@@ -47,7 +47,8 @@ Bus address 31. The [bus reference](../../../Communication/inter-board-bus/READM
 - **7101 without a target moves the needle once,** even in HV mode. After reset the target is 0 and the result is unpredictable. *[F: 3A9E, 369A; E: `no_4404`]*
 
 - **Send in this order:** 7100 0001, 7105, 7101 0001. A target sent before automatic is ignored, one sent after the start needs a new 7101 0001. Software 5.26 keeps to it. *[E: `order_target_first`, `target_midway`; D: Jsm5000 5284C0]*
-- **Use only the targets of the PC software:** 1, 10 to 130 in steps of 5, 140 to 270 in steps of 10. Some others send the needle to an [arbitrary position](../code-reference.md#one-control-step) first.
+- **To stop,** send 7100 0000. The needle stays where it is and the board no longer holds the pressure. The Stop button and the arrows of software 5.26 do this. *[D: [controls](../../../Software/5.26/7-controls-and-commands.md#low-vacuum); F]*
+- **Use only the targets of the PC software:** 1 Pa, every single Pa from 10 to 130, and 140 to 270 in steps of 10 (those only with the 400 µm orifice). All were tested *[E: `lv_odd.py` pc_list]*. Some others send the needle to an [arbitrary position](../code-reference.md#one-control-step) first.
 - **In steps by hand, stop at 255.** With the 800 µm orifice the board only checks whether the needle is exactly at its limit. If automatic left it above, for example with a blocked inlet, one step more at 255 goes to 0. *[E: `wrap_blocked`]*
 
 ### Sent
@@ -162,7 +163,7 @@ All names are in [`listings/names.txt`](listings/names.txt) and are used in the 
 | F8BC | Needle hold: 1 put back by 4310 (cleared by the next message), 2 held open by 4311 |
 | F855–F886, F887–F8B8 | Learned table, 50 entries each: gauge codes, needle positions |
 
-**Learned table entries:** 0 to 24 are 10 to 130 Pa in steps of 5. 25 to 38 are 140 to 270 Pa in steps of 10. 39 to 49 hold the last results at other pressures. *[F: 2FF0–3102]*
+**Learned table entries:** 0 to 24 are 10 to 130 Pa in steps of 5. 25 to 38 are 140 to 270 Pa in steps of 10. 39 to 49 hold the last results at other pressures, such as 33 or 48 Pa. The PC list has every single Pa, so these entries are used in practice. *[F: 2FF0–3102]*
 
 ## Constants
 

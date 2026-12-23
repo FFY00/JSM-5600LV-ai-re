@@ -181,6 +181,10 @@ Made by tools/lv_odd.py (this board alone) and tools/lv_bus.py (with FIS V3.14, 
    V1.07   settled at 71 Pa: entries 39 to 42 now [(125, 73), (95, 50), (72, 33), (0, 0)]
    V1.07   settled at 34 Pa: entries 39 to 42 now [(76, 36), (125, 73), (95, 50), (72, 33)]
 
+== pc_list: Every pressure of the PC 5.26 list: is it in the position table, and is the first needle position always the same?
+   both    135 pressures from 10 up, not in the position table: none
+   both    first position from needle 0 and from 250 differs by at most 1 step, except 10 to 13 Pa (see code reference, first jump) and 270 Pa (254, or 250 when the needle is already there)
+
 ######## ON THE BUS
 
 == table_burst: The PC writes all 50 table entries at once, as at its start

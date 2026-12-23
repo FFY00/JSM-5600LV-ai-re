@@ -98,11 +98,11 @@ The rules hold for all orders of up to four commands and movements. *[E: `pcd_al
 
 **There is no timeout.** If the cup never arrives, or never leaves, nothing further is sent. *[E: `pcd_stuck`]*
 
-When PCD and DMASW are both enabled, the DMASW line goes low when the cup arrives and high when it leaves. This probably switches the current meter from specimen to cup. *[F: 335E–3376; I: purpose, from the older JSM-5800 circuit on sheet 73]*
+When PCD and DMASW are both enabled, the DMASW line goes low when the cup arrives and high when it leaves. This probably connects the current meter while the cup is in. *[F: 335E–3376; I]* On the older JSM-5800 the choice between cup and holder is made by two other relays, RY1 and RY2, which follow the cup. *[S: 73]*
 
 ## DMASW: specimen current switch (S1-5)
 
-7601 sets the line high, 7600 low. It starts high. No feedback. *[F: 1A54, 2AE0; E: `dmasw`]*
+7601 sets the line high, 7600 low. It starts high. No feedback. *[F: 1A54, 2AE0; E: `dmasw`]* Low probably leads the holder to the meter, high to ground. [Why](5-interfaces.md#current-meter-switch-at19) *[I]*
 
 ## BCX: X-ray and beam position (S1-1)
 

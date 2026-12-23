@@ -173,7 +173,7 @@ Drawn for the kit 5600-ACT, PK02631. The firmware and sheet 61 call it DMASW. *[
 | 3 | Drive, open collector, 10 kΩ to +24 V |
 | 4 | +24 V |
 
-High = specimen current to the meter, low = holder to ground. *[I: from sheet 72 of the JSM-5800]* If the PCD option is on too, the line goes low when the cup arrives and high when it leaves. The PC program has no button for it.
+**Low = holder to the meter, high = holder to ground.** The line starts high, so the meter would show nothing until 7600 is sent. *[I: from the relay board of the JSM-5800, sheets 72 and 73. Its plug EK8 has +24 V, the line and 0 V on the same pins. High pulls in RY5, which releases RY3 (meter) and closes RY4 to pin 1. On AT19 pin 1 is 0 V. The 5600 drawing PK02631 is not in the book]* If the PCD option is on too, the line goes low when the cup arrives and high when it leaves. The PC program has no button for it.
 
 ## X-ray and ratemeter inputs, AT9
 

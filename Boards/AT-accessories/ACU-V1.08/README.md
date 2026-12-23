@@ -56,7 +56,7 @@ Nothing here has been measured on the microscope. The schematics carry handwritt
 | What unit is connected through AT16 on the terminus machine? | Follow the cable to the round plugs VS1 to VS4. Shorting plugs V-1 and V-2 there mean nothing is connected |
 | Is that unit still in use? | If not, S1-3 can be OFF. See [the check](3-troubleshooting.md#vent-is-refused) |
 | Is the video cable to AT13 missing, or only unplugged for the photo? | Look for a loose cable from DH11 on the video board |
-| What does the DMASW line switch exactly? The drawing (PK02631) is not in the PDF. By the older JSM-5800 circuit, high = specimen to the meter | Find board DA, or check AT19 pin 3 while the cup moves |
+| What does the DMASW line switch exactly? The drawing (PK02631) is not in the PDF. By the older JSM-5800 circuit, low = holder to the meter, high = holder to ground *[S: 72; I]* | Find board DA, or check AT19 pin 3 while the cup moves |
 | Which way do the BCX axes and positions move on screen? | Needs the BCX option. Send 7230 and look |
 | Does EVAC clear the inhibit in any other way? | In V2.01 only 7400 and a restart do *[F: 0B4C, 6EA8; E]*. In V2.07 the same two were found, in the readable half |
 | Are the scan voltages at CH4, CH5 and the D-sub sockets as calculated? | Measure TP4 and TP3 with an oscilloscope while a device scans a full picture |

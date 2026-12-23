@@ -67,17 +67,17 @@ CROSS here is a signal from EOS. It is not the switch S2, which also has a CROSS
 
 Multiplexer U44 picks one path for each scan speed. All values come after the hand corrections on sheet 36.
 
-| Speed | Mains | Resistors |
-|---|---|---|
-| SLOW1 | both | R75 23.2 kΩ (first 9.09, then 21.5). R74, about 78.7 kΩ, is added in EMP mode |
-| SLOW2 | 50 Hz | R71 84.5 kΩ (was 66.5) + R102 1.3 kΩ |
-| SLOW2 | 60 Hz | R94 66.5 kΩ |
-| PHOTO1 | 50 Hz | R73 464 kΩ + R90 36.5 kΩ + R91 100 kΩ |
-| PHOTO1 | 60 Hz | R95 392 kΩ + R96 7.68 kΩ |
-| PHOTO2 | 50 Hz | R72 464 kΩ + R92 15.4 kΩ (hard to read) + R93 121 kΩ |
-| PHOTO2 | 60 Hz | R72 464 kΩ + R92 15.4 kΩ + R98 1 kΩ |
+| Name on the sheet | [EOS scan mode](../CD-electron-optics/EOS-V1.34/2-operation.md#scan-modes) | Mains | Resistors |
+|---|---|---|---|
+| SL1 | SLOW1 and SLOW2 | both | R75 23.2 kΩ (first 9.09, then 21.5). R74, about 78.7 kΩ, is added in EMP mode |
+| SL2 | SLOW3 | 50 Hz | R71 84.5 kΩ (was 66.5) + R102 1.3 kΩ |
+| SL2 | SLOW3 | 60 Hz | R94 66.5 kΩ |
+| PH1 | PHOTO1 and PHOTO3 | 50 Hz | R73 464 kΩ + R90 36.5 kΩ + R91 100 kΩ |
+| PH1 | PHOTO1 and PHOTO3 | 60 Hz | R95 392 kΩ + R96 7.68 kΩ |
+| PH2 | PHOTO2 | 50 Hz | R72 464 kΩ + R92 15.4 kΩ (hard to read) + R93 121 kΩ |
+| PH2 | PHOTO2 | 60 Hz | R72 464 kΩ + R92 15.4 kΩ + R98 1 kΩ |
 
-The speed names are those printed on the sheet (SL1, SL2, PH1, PH2). EOS calls some of them differently, see the [EOS page](../CD-electron-optics/EOS-V1.34/1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538).
+**SL2 on the sheet is not SLOW2.** The rest of this page uses the names of EOS and the PC. The match follows from bits 2 and 3 of address 80, see the [EOS page](../CD-electron-optics/EOS-V1.34/1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538).
 
 Relay RY1 (TQ2) changes the ramp capacitor. C95, 0.01 µF, is always in circuit. At rest the relay adds C88 and C89, 0.1 µF each, so the total is 0.21 µF, and its second contact bridges R77 (47.5 kΩ). When it pulls, only C95 is left and R77 is in circuit. *[S: 36]* A bad contact 8–9 therefore makes the ramp about 20 times too fast at the speeds that need the large capacitors. *[C]*
 
@@ -89,7 +89,7 @@ Relay RY1 (TQ2) changes the ramp capacitor. C95, 0.01 µF, is always in circuit.
 2. H-SYNC low resets timer U43. It discharges the capacitor through R76, 1.47 kΩ. R78 to +12 V holds the voltage just above 4 V while the capacitors C88 and C89 are in use.
 3. H-SYNC high cuts R78 off and lets the timer go. The timer goes on discharging until 4 V, then the next line starts.
    - **SLOW3 and photo scans** (relay at rest) therefore always start at 4 V.
-   - **SLOW1 and SLOW2** (relay pulled) hold much lower, near 0.3 V, because R77 is then in series with R78. They start at 4 V only if H-SYNC is low for less than about 10 µs. A longer pulse gives a lower start. **Unknown** which is true: the length of the pulse is not on the drawings. Measure CH8 pin 8 and U30 pin 1.
+   - **SLOW1 and SLOW2** (relay pulled) hold much lower, near 0.3 V, because R77 is then in series with R78. They start at 4 V only if H-SYNC is low for less than about 10 µs. A longer pulse gives a lower start. The length of the pulse is not on the drawings. The picture position set on Filipe's machine up to 2002 points to about 10 to 12 µs, so a start near 3.5 V, half a volt lower than in SLOW3 *[I; [how it was estimated](GALs/README.md#horizontal-timing-u29)]*. To settle it, measure CH8 pin 8 and U30 pin 1.
 4. If no H-SYNC comes, the timer ends the ramp by itself at about 8 V and starts again. **So the horizontal ramp also runs without H-SYNC**, but not in step with the picture.
 
 U30 then takes 6 V away, so U30 pin 7 starts near −2 V for a ramp that starts at 4 V. In EMP mode SCAN12 closes U48, the reference at U26 pin 1 falls from +3 to +1 V, and U30 takes away only 2 V.
@@ -147,6 +147,6 @@ There is no −15 V. *[S: 35]*
 | G | 2000-05-12 | EMP function added |
 | H | 2000-06-14 | R99 1.5 kΩ to U5, sheet 37 |
 | I | 2000-08-11 | R102 added in series with R71, R78 2.87 → 2.67 kΩ, U35 PA00498C |
-| J | 2000-09-07 | R101 → 6.04 kΩ |
+| J | 2000-09-07 | R101 11.5 → 6.04 kΩ. The first digit looks like a 5, but 5.04 kΩ is not a standard 1% value and 6.04 kΩ is *[I]* |
 
 Filipe's board carries two stacked resistors at R71, and R75 23.2 kΩ and R78 2.67 kΩ, so it has at least revision I. Terminus' board has R75 9.09 kΩ and R78 2.87 kΩ, from before revision E. *[P; S: 36]* [All changes and photos](../../Documents/drawing-revisions.md)

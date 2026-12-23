@@ -7,6 +7,7 @@ Numbers are decimal. zero = OFFSET in ADJUST.INI [OLWD], minus 141. The digital 
 real program in the emulator. The analogue half (volts) is calculated from the resistors on the schematic sheets. Nothing is measured."""
 import struct,sys
 def f32(x): return struct.unpack('f',struct.pack('f',x))[0]
+def cut(n): k=max(0,n.bit_length()-24); return float(n>>k<<k)                # whole number to float as in the program (07EA): surplus bits are cut off, not rounded
 KVLIST=[30-c if c<28 else round(3-(c-27)*.1,1) for c in range(55)]           # kV of each code
 class Digital:
     def __init__(s,rom):
@@ -28,7 +29,7 @@ class Digital:
         return ((a+b) if n==8 else (a-b))&0xffffffff
     def wd(s,kv,ol,afc=2048,zero=0):
         """working distance in 0.1 mm, and the raw value of message 6800"""
-        v=int(f32(f32(f32(s.strength(kv,ol,afc,zero))*f32(1e-7))*10000)); i,d=256,128
+        v=int(f32(f32(cut(s.strength(kv,ol,afc,zero))*f32(1e-7))*10000)); i,d=256,128
         while d: i+= d if s.w(0xa31c+2*i)>v else -d; d>>=1
         return i+30,v
     def ol_for(s,kv,wd):
@@ -54,7 +55,7 @@ class Digital:
                 if g<3: g+=1
                 else: g=3; break
             elif d<4095: break
-        c=int(f32(f32(s.w(0xa1aa+2*kv)*1950//1000)*f32(f32(st)*f32(1e-7))))&0xffff
+        c=int(f32(f32(s.w(0xa1aa+2*kv)*1950//1000)*f32(cut(st)*f32(1e-7))))&0xffff
         if c>4095: g-=1; c//=10
         if c<192 and g<3: g+=1; c*=10
         if d*c>9242331: g-=1; d//=10

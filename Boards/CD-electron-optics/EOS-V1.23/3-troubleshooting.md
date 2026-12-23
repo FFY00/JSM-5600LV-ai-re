@@ -57,7 +57,7 @@ They tell in a few minutes which board to look at. Set 30 kV on the PC, with the
 
 | # | Do | Measure | Expect | If not, suspect |
 |---|---|---|---|---|
-| 1 | Nothing | CE TP5, TP2 | -2.5 V, +2.5 V | Reference or ±15 V supply of CE |
+| 1 | Nothing | CE TP5, TP2 | -2.5 V, +2.5 V | Reference U1 or the ±5 V supply of CE (CE8 pin 3 +5 V, pin 1 -5 V, pin 2 is 0 V) |
 | 2 | 30 kV, then 5 kV | CE TP16 | 2.50 V, then 0.99 V | U8 on CE. If CE LED LD1 does not react: cable CD6 to CE9, U11 on CD |
 | 3 | 30 kV | CE TP1 | 1.22 V | CL2 driver or coil. It needs only TP16 |
 | 4 | Change the probe current | CE TP3 | 0.34 to 1.40 V at 30 kV | U7 or the CL1 driver |

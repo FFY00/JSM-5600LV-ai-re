@@ -8,7 +8,7 @@ From a command, to the number in the DAC, to the voltage at a test point. **Use 
 
 | Part | Status |
 |---|---|
-| Command to DAC number | **Proven.** A copy of the program's arithmetic gave the same results as the real program for more than 7,500 random settings in each of the two versions. That includes the stigmator and coil alignment tables. *[E: `tools/check_calc.py`]* |
+| Command to DAC number | **Proven.** A copy of the program's arithmetic gave the same results as the real program for more than 17,000 random settings in each of the two versions, after one correction of a single DAC step. That includes the stigmator and coil alignment tables. *[E: `tools/check_calc.py`]* |
 | DAC number to voltage | **Calculated** from the resistors on the sheets, with ideal parts. Expect a few percent, and up to about 10 % where there is a trimmer. The 2002 settings of Filipe's machine [support the scan part](#check-against-2002) |
 | Measured on a microscope | **Nothing yet** |
 

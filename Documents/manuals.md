@@ -43,6 +43,7 @@ F4 (3 A) and F8 (5 A) are the same in both.
 - **Never remove a ground wire or move it to another place. Risk of electric shock.** Three are [missing on Filipe's machine](../sem-ffy00.md#three-ground-wires-are-missing).
 - **Never pull the hose off the rotary pump while it runs.** Diffusion pump oil would flow back into the column and cause serious damage.
 - The scintillator ring carries 10 kV. Skin oil or cotton fibres on it cause discharges.
+- **Do not use the outlets on the microscope for other equipment.**
 - Properly installed, the machine makes no unusual noise. If it does, stop it.
 
 ## Alarms
@@ -200,11 +201,16 @@ Slow scans follow the mains. If scan 1 and 2 work and scan 3 and 4 do not, suspe
 | **Foreline trap** | **Bake every 72 hours of MAIN POWER time.** High vacuum only, timer at 30 min, then 30 min cooling. Do not switch to low vacuum meanwhile. *[4-20]* |
 | Anode, column liner | Clean every 1 to 2 years |
 | Diffusion pump heater | It is near 300 °C. Water for at least 30 min after a failure. Power off, unplug it, measure between the pins for an open heater. *[5-14]* |
-| Fuses | Behind the rear cover of the desk. Key and breaker off first. *[5-17]* |
-| Stage removal | First X 0, Y 0, R 0, T 0, Z 35 |
+| Fuses F2 to F9 | Behind the rear cover of the desk. Key and breaker off first. *[5-17]* Both books and the drawing agree on what each one feeds, only the values differ |
+| Outlet fuses | Two on the rear panel with the PC outlets, 8 A and 5 A, one for each pair of outlets. *[5-18]* |
+| Foreline trap fuse | 10 A, under the trap's cover, below its own breaker. The timer knob comes off with the cover. *[5-19]* |
+| Stage removal | First X 0, Y 0, R 0, T 0, Z 35. Unplug the Z sensor cable. Do not lift it by the X and Y shafts |
 | Z sensor cable | Connect only with the power off |
 | Detector | 10 kV on the scintillator ring. After work on it, stay at HT Ready for 30 min before using it |
-| Taking the column apart | Vent first, then switch off |
+| Light pipe of the detector | Clean with alcohol only. Never blow air straight at the scintillator tip, its metal layer comes off. *[5-11, 5-12]* |
+| Taking the column apart | Vent first, **then switch off, before pulling the pole piece**. With the power on it is "very heavy" and can break. *[5-2; the lens magnet pulls on it, inferred]* |
+| **Hissing that does not stop after assembly** | An air leak. Tighten the screws of the gun chamber and the evacuation pipes again. *[5-5, 5-9]* |
+| O-rings | Clean, very little vacuum grease, not twisted. Check that the gun's O-ring has not slipped when you close it. *[4-12]* |
 
 ## Options
 

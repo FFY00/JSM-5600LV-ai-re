@@ -111,9 +111,9 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 
 | Pattern | Points (decimal) | N (hex) | Used for |
 |---|---|---|---|
-| BA | 256 | 28, 3C, 50, 64, 78, C8, 140 | Contrast, brightness, wide and fine focus |
+| BA | 256 | 28, 3C, 50, 64, 78, C8, 140 (LVSE focus: 113) | Contrast, brightness, wide and fine focus |
 | FC | 512 | 82, C8, FA, 46, 78 | Stigmator, finest focus |
-| 00 | 128 | 28, 3C, 50 | Height sensor, gun alignment, medium and full focus |
+| 00 | 128 | 28, 3C, 50 (LVSE focus: 113) | Height sensor, gun alignment, medium and full focus |
 | 96 | 512 | 46, 78, B4, E6 | Focus below ×2000 |
 
 *[F: E0412 and its callers. Points: E2238, Boards/CD-electron-optics/U65]*. Each combination with its length and frequencies: [CD-U65](../U65/README.md#what-an-oscilloscope-should-show). While no function runs, three passes repeat all the time: [between functions](6-algorithms.md#between-functions).
@@ -124,7 +124,7 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 |---|---|---|---|
 | 0 | CD6 → CE9 | Lens CE | Objective coarse 04 and fine 00, condenser 05, fast focus coil 08, dynamic focus 09, stigmators 0C and 0D, gun shift 30 and 34, gun tilt 31 and 35 |
 | 1 | CD5 → CF5 | Scan drive CF | **In every pass:** size 40 and 41, range 50, offset and gain 54, 55, 58, 59, focus coil alignment 74 and 75 |
-| 2 | CD7 → DH8 | Video DH | PMT voltage A4 and A8, gain AC, brightness AD, backscatter gain B0, option detector B4 and B8. **New: low vacuum detector, contrast BC and brightness BD (inverted), relay bit 6 of A0** |
+| 2 | CD7 → DH8 | Video DH | PMT voltage A4 and A8, gain AC, brightness AD, backscatter gain B0, option detector B4 and B8, COMPO brightness BD. **In every pass:** A0, signal input, noise filter and inversion. **New: low vacuum detector, contrast BC and brightness BD (inverted), bit 6 of A0,** which [goes nowhere on the drawing](../EOS-V1.34/1-hardware.md) |
 | 3 | CD9 → CH10 | Scan generator CH | 84: bit 5 AUTO. 88: dynamic focus. **In every pass:** scan mode 80, size and position 8C, 8D, 90, 91, size correction 94, 95 |
 | 4 | CD8 | Option | |
 

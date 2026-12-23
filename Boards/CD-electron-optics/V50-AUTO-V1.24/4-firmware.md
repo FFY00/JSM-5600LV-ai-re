@@ -146,6 +146,8 @@ The program never asks for these. It uses whatever was sent last.
 | 5D01, 5D00 | Ask for the outputs, give them back |
 | xx04, xx02 | Function started, finished: 5204 and 5202 for 5201, and so on. After a kV change 5F04 and 5F02 |
 | 8900, 9000 | Objective, fast focus coil |
+| 8901 | Objective, fine part. Only at the end of 1E12 *[F; E: tried by hand]* |
+| 8800 | Condenser, back to its old value. Only at the end of a gun alignment, before 5D00 *[F; E: tried by hand]* |
 | 8A00, 8B00 | Stigmators, as set |
 | 0A00, 0B00 | Stigmators, as a request to EOS. After 5401, and during the wobble *[F: E0CAE; E: `wobble`, `service_searches`]* |
 | 9500, 9600, 9800, 518x | Contrast, brightness, brightness for COMPO, backscatter gain |

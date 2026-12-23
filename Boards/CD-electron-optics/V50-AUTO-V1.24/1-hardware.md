@@ -124,7 +124,7 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 |---|---|---|---|
 | 0 | CD6 → CE9 | Lens CE | Objective coarse 04 and fine 00, condenser 05, fast focus coil 08, dynamic focus 09, stigmators 0C and 0D, gun shift 30 and 34, gun tilt 31 and 35 |
 | 1 | CD5 → CF5 | Scan drive CF | **In every pass:** size 40 and 41, range 50, offset and gain 54, 55, 58, 59, focus coil alignment 74 and 75 |
-| 2 | CD7 → DH8 | Video DH | PMT voltage A4 and A8, gain AC, brightness AD, backscatter gain B0, option detector B4 and B8 |
+| 2 | CD7 → DH8 | Video DH | PMT voltage A4 and A8, gain AC, brightness AD, backscatter gain B0, option detector B4 and B8, COMPO brightness BD. **In every pass:** A0, signal input, noise filter and inversion |
 | 3 | CD9 → CH10 | Scan generator CH | 84: bit 5 AUTO. 88: dynamic focus. **In every pass:** scan mode 80, size and position 8C, 8D, 90, 91, size correction 94, 95 |
 | 4 | CD8 | Option | |
 

@@ -156,7 +156,7 @@ The sharpness score is the sum of the distances between each sample and a **stor
 | Z sensor and EOS (1F00) disagree by 6 mm or more, or one is out of range | Full |
 | **Z sensor distance changed by 0.3 mm or more. One step of the sensor is 0.32 mm** | Full |
 
-**HT off and on, another vacuum mode, another detector and a lens reset do not cause a full search,** although the program tries to. They set the level to "full", but the next focus calculates it again. If the objective was not moved, it even gets the *narrowest* search. *[F: EC15C, EB3C2; E: `level_messages`]* **If the picture is far out of focus after one of these, turn the focus by 8 objective steps or more, then press AFD.**
+**HT off and on, another vacuum mode, another detector and a lens reset do not cause a full search,** although the program tries to. They set the level to "full", but the next focus calculates it again. If the objective was not moved, it even gets the *narrowest* search. *[F: EC16C, EB3C2; E: `level_messages`]* **If the picture is far out of focus after one of these, turn the focus by 8 objective steps or more, then press AFD.**
 
 The fine search does not use the objective lens. It uses the **fast focus coil** (AFC, lens board address 08), because that reacts faster (I). It then moves the objective so that the coil returns to its middle. One objective step equals 19 to 28 coil steps (decimal), depending on the working distance. *[F: E35E6, E284C]* Both 9000 (coil) and 8900 (objective) are sent.
 

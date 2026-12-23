@@ -93,7 +93,7 @@ DH13 → CD11 → filter → **U64** (selects video or Z sensor, AC or DC) → U
 - The program raises the brightness code while the number is too high. *[F: E66DB]* Its gun alignment takes the lowest number as the brightest. *[F: E8356]*
 - The image board gets the same signal from DH12, twice as large. It does not turn it over before its own A/D converter. *[S: sheets 41 and 53]* So a bright picture is a high number there and a low number here.
 
-**An inverted picture (5C00) turns the signal over on the DH board,** at relay RY1. *[S: sheet 41]* The program takes care of this only for the brightness of COMPO and SHADOW. *[F: E555C, F1144, F128E, F13E8]*
+**An inverted picture (5C00) turns the signal over on the DH board,** at relay RY1. *[S: sheet 41]* The program takes care of this only for the brightness of COMPO and SHADOW. *[F: E555C, F0FA6, F128E]*
 
 | Signal | What PC software 5.26 sends | If the picture is inverted |
 |---|---|---|

@@ -159,7 +159,7 @@ What FIS does when the PC crashes, is switched off or loses its cable. V3.14 is 
 | Command 02 | Expected regularly | Marks the PC as present, see [above](#if-the-pc-goes-silent) | Only at the start |
 | Reading values, pictures, versions, brightness tables | Same | Same commands | Same |
 
-**So 5.26 fits Filipe's V3.14 and not V1.32.** *[E: `replay314.py`, `replay.py`]* Software for V1.32 must be older than 5.26. Its library sends `C0`. *[I]*
+**So 5.26 fits Filipe's V3.14 and not V1.32.** *[E: `replay314.py`, `replay.py`]* **4.04 behaves the same:** on V3.14 its start works, on V1.32 every message is lost. *[E: the same tools, [results](listings/start-4.04-with-fis.txt)]* So the software for V1.32 is another one, probably older than 4.04, with a library that sends `C0`. *[I]*
 
 **Check a `SEM32.DLL` before you install it.** This shows `FA` or another command for a known message:
 
@@ -167,7 +167,25 @@ What FIS does when the PC crashes, is switched off or loses its cable. V3.14 is 
 python3 tools/pc_commands.py /path/to/SEM32.DLL /tmp/windows sem_ReqVacuumStatus
 ```
 
-It was tested with 5.26 only. An older library may need changes in the tool.
+It was tested with 5.26 and 4.04. Other versions may need changes in the tool.
+
+### PC software 4.04
+
+The [original JSM-5600 version](../../Software/4.04/README.md) of 2000, found in a disk backup from 2002. **It uses the link in the same way as 5.26, so everything on these pages holds, except:**
+
+| | 4.04 | 5.26 |
+|---|---|---|
+| Version requests `6F` at the start | **First, before all other board messages.** The answers are not fetched | Last. Each answer is fetched with `DE` |
+| If the first version request fails | Skips the others *[D 4.04: 100231A2]* | Asks each board anyway |
+| HT `69 00`, `69 01` (collector voltage) | Never | At the start and at some signal changes |
+| `61 A0`, `61 B0` (parts of the gun alignment) | Never. Only the complete one, `61 80` | From the filament window |
+| LV `71 16 00 00` (needle step 0) | Sent. **The effect was not checked** | Left out. *[D: 10013E48]* |
+| EOS `51` (backscatter segments and gain) with the settings of the 2002 disk | `51 01` | `51 03` |
+| EVAC `43 20`, `43 21` (vent option), EOS `79` | Never | From its windows |
+| Search data from AUTO | `40 20` with a text | `6E 08`, `6E 09`, `6E 0A` |
+| Start-up commands with the same settings | 348, [list](listings/start-up-4.04.txt) | 357 |
+
+*[E: `pc_commands.py start` and `all` with both libraries and the same settings files]* The same are: `FA` with its flags, 8 tries, the 5 s limit, the 100 ms pause after codes 81 and 82, reading the values, and the picture transfer commands. *[D 4.04: 1001D680, 1001D34E]*
 
 Firmware and software of the known microscopes: [compatibility.md](../../compatibility.md).
 

@@ -66,7 +66,6 @@ Part numbers: EOS PS00011, EVAC PS00009, HT PS00010, LV PS00015, ACU PS00021.
 | Is TP1 set above 4.7 V? If not, high pressures with the 400 µm orifice trip the motor cut-off | Measure TP1 |
 | Does start-up sometimes miss the needle and drive it to 0? By calculation about 1 position in 8 can be missed | Note how long LD1 stays on at each power-on. About 35 s, with the needle not near 255, means a miss |
 | What happens mechanically with the FP1 plug off? By calculation the motor is driven with no cut-off | Do not test. Check the end stops or a slip clutch on VV6 by eye |
-| Do the 5600 PC messages match? The text comes from the manual and the 5610 program | Compare with a real message and a bus recording |
 
 ## How this was checked
 

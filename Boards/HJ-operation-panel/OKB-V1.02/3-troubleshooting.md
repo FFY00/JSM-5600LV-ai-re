@@ -24,7 +24,7 @@ If all of this works, the fault is in the PC settings or software.
 
 1. **Are the green CONT and BRT LEDs on after power-on?** They come on without the PC. If they are, the MCU runs. *[F: 0AA6]*
 2. If not, measure +5 V on HJ1 pins 13–15 against 1–3. If it is there, check reset (U6 pin 12 should be high) and clock X1.
-3. If they are on, restart the PC software with the panel already powered. It looks for the panel only when it starts. *[D: 402C70]*
+3. If they are on, restart the PC software with the panel already powered. It looks for the panel only when it starts. *[D: 402C70]* With software 4.04 this matters more, because it asks only once.
 4. Check `[OKB] OKB=ON` and `PORT` in `semmgr.ini`.
 5. Use the terminal test. If `FF` gets no answer, check RXD and TXD (HJ1 pins 5, 6) and U9.
 

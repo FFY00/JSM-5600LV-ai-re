@@ -27,6 +27,8 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
 ### PC says "VALVE CONTROL FAILURE"
 
+Software 5.26 and the original JSM-5600 software 4.04 both show it, for the same two reports of this board (registers 08 and 0C). *[D 4.04: JSM5000 4E90BD, 4E9205]*
+
 The motor cut-off tripped and the position was out of range (7109 0001). *[F: 2182; that this message shows that text is I, from M]*
 
 1. Note TP2 **before** you click OK. Clicking OK releases the lock and moves the needle to about 100 Pa or 250 Pa. *[M; F: 376A]*

@@ -148,7 +148,7 @@ Board PK02213, U9, same processor family, firmware V1.04, sheets 59–60.
 
 ## PC messages
 
-Taken from `_Jsm5000.exe` in `Software/JSM-5610LV-software/5610E_Ver526/sem.z`. Message table at 5D5AEE. Codes 80 and above become one general message at 4B6318. To extract the program again, use [`isz_extract.py`](../../../Tools/README.md#unpack-an-installshield-archive).
+Taken from `_Jsm5000.exe` in `Software/JSM-5610LV-software/5610E_Ver526/sem.z`. Message table at 5D5AEE. Codes 80 and above become one general message at 4B6318. Software 4.04 does the same: table at 54C3B3 for codes 1 to 0A, the general message at 4E8081. To extract the program again, use [`isz_extract.py`](../../../Tools/README.md#unpack-an-installshield-archive).
 
 ## Running the tools
 

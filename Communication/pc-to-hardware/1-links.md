@@ -52,7 +52,7 @@ Commands have 6 bytes, or 10 if the first byte is E0 or higher. Two programs sen
 
 The boards talk in short messages on the RS485 bus, for example `40 01` for HT on. The PC puts such a message into a SCSI command. **There are two ways, and they do not mix.**
 
-### New way, `FA`: PC software 5.26
+### New way, `FA`: PC software 4.04 and 5.26
 
 This is what Filipe's microscope uses. FIS V3.14 takes it. *[F 3.14: F29C7; E 3.14]*
 
@@ -109,7 +109,7 @@ The report that FIS waits for:
 
 ### Old way, `C0`: FIS V1.32 (terminus)
 
-V3.14 still takes `C0` too. *[E 3.14]* 5.26 never sends it.
+V3.14 still takes `C0` too. *[E 3.14]* Neither 5.26 nor 4.04 sends it.
 
 ```
 C0 00 00 00 N 00                   N = length of the message + 1

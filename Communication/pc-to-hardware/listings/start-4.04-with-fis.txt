@@ -1,0 +1,26 @@
+SEM32.DLL of PC software 4.04 started against the two real FIS programs, all in an emulator, with the settings files of the 2002 disk backup.
+
+FIS V1.32 (terminus), tools/replay.py: every board message is answered with "good", none reaches the bus
+
+sem_InitSystem returned 1 | message boxes: [] | model: 0 | hardware type: 0
+commands and SCSI status: 02:2 x1, 12:0 x1, C2:0 x5, C3:0 x21, C4:0 x4, C6:0 x1, C7:0 x2, C8:0 x22, CC:0 x2, CE:0 x2, E0:0 x6, FA:0 x277
+messages on the board bus: none
+   no messages
+first commands (command | data | status | bytes read | bytes taken):
+   12 00 00 00 24 00 |  | 0 | 36 | 0
+   cc 80 00 00 04 00 |  | 0 | 4 | 0
+   cc 81 00 00 04 00 |  | 0 | 4 | 0
+   fa 00 00 00 00 00 00 00 06 00 | 00 00 00 02 6f 20 | 0 | 0 | 0
+   fa 00 00 00 00 00 00 00 06 00 | 04 00 00 02 6f 21 | 0 | 0 | 0
+   fa 00 00 00 00 00 00 00 06 00 | 03 00 00 02 6f 22 | 0 | 0 | 0
+   fa 00 00 00 00 00 00 00 06 00 | ff 00 00 02 6f 23 | 0 | 0 | 0
+   fa 00 00 00 00 00 00 00 06 00 | 02 00 00 02 6f 24 | 0 | 0 | 0
+
+FIS V3.14 (Filipe), tools/replay314.py ... normal: the start works, no message is lost
+
+normal: sem_InitSystem returned 1 after 24 s of microscope time | message boxes: none
+   commands and answers: 02: 2 code 29 x1, 12: 0 x1, C2: 0 x5, C3: 0 x21, C4: 0 x6, C5: 0 x1, C6: 0 x1, C7: 0 x3, C8: 0 x22, CC: 0 x2, CE: 0 x2, E0: 0 x6, FA flag 0: 0 x103, FA flag 0: 2 code 81 x16, FA flag 1: 0 x236, FA flag 1: 2 code 81 x1, FA flag 1: 2 code 82 x1
+   given up after 8 tries: 0 
+   messages from FIS on the bus: 336, slowest command 1.00 s
+   first: 0.02 s FIS sends 6f21; 0.07 s FIS sends 6f22; 0.12 s FIS sends 6f23; 0.17 s FIS sends 6f24; 0.21 s FIS sends 6f25
+   model type 0 | hardware type 0

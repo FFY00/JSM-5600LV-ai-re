@@ -53,15 +53,16 @@ They work together in the [same way as in 5.26](../5.26/1-programs.md#overview).
 
 | | |
 |---|---|
-| Bus messages use the SCSI command **FA**, not C0 | *[SEM32 1001D680]* So 4.04 also needs a FIS that knows FA, such as V3.14, and does not fit V1.32 *[I]* |
+| Bus messages use the SCSI command **FA**, not C0 | *[SEM32 1001D680]* So 4.04 fits FIS V3.14 and not V1.32: with V3.14 all 336 start messages reach the bus, with V1.32 none. *[Both FIS programs run in an emulator]* |
 | 8 tries per message, 5 s limit, 0.1 s pause when the bus is full or a board does not answer | *[SEM32 1001D34E; 5.26: 10021AEE]* |
 | HT off above 150 µA, 5 s after HT on or 0.5 s after a change | *[SEMMGR32 405F60]* Also depends on the main window |
 | Start fails without a message after 120 s | *[JSM5000 44A049]* |
+| Vacuum error numbers 1 to 0A and 80 and above, with the same headings | *[JSM5000 54C3B3, 4E8081]* |
 | Status for anyone on TCP port 22301 | *[SEMMGR32 409AB0]* |
-| `MS.EXE` announces a backlash correction, but its move routine does not wait for it | *[MS 406620]* What the main window does with it was not checked |
+| `MS.EXE` announces a backlash correction, but its move routine does not wait for it | *[MS 406620]* The main window ignores it. *[JSM5000 53F5F8]* [Danger with a motor stage](../../Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md#the-lost-letter) |
 | All settings names | 5.26 reads the files of 4.04 and has a few more settings |
 
-**Commands compared one by one:** both libraries ran in the [emulator](../../Communication/pc-to-hardware/tools) with the settings of this microscope. Of 396 functions, **339 send exactly the same bytes**. Most of the other 57 do not exist in 4.04. In the rest, the main differences are the ones above, a different code for the image gain (`51 01` in 4.04, `51 03` in 5.26 with these settings) and another order of the same messages.
+**Commands compared one by one:** both libraries ran in the [emulator](../../Communication/pc-to-hardware/tools) with the settings of this microscope. Of 396 functions, **339 send exactly the same bytes**. Most of the other 57 do not exist in 4.04. In the rest, the main differences are the ones above, a different code for the backscatter gain (`51 01` in 4.04, `51 03` in 5.26 with these settings) and another order of the same messages.
 
 Settings that only 5.26 reads: `adjust.ini` `[FINESHIFT] ANGLE`, `[STAGE] MAGXOFF, MAGYOFF`, `[STEP] CLFINE`; `semmgr.ini` `[AFCALIN]`, `[GUNBIAS]` and `[STIGMA] LOAD`, `[DETECTOR] LVSE`, `[FINESHIFT] ACCVLINK`, `[STAGE] RBACKLASH`, `[MPL]`, `[SHIC]`, `[EPSON]`; `seminfo.ini` `[INTEGRATION]`, `[MPL]`, `[SCAN] SCAN3SPEED`. *[library and helpers compared, the main window not]*
 

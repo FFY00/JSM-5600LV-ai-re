@@ -209,7 +209,7 @@ All of these show "Vacuum system trouble" on the PC.
 
 Airlock option codes: 15 and 16 (class 2, sent 6407), 17 (class 4, 6407), 18 (class 4, 6408), 19 (class 5, 6407), 42 (6407 or 6409).
 
-PC messages come from the JSM-5610 V5.26 program, so the 5600 wording may differ.
+The PC messages are from software 5.26. **The original JSM-5600 software 4.04 uses the same numbers and headings.** *[D 4.04: 54C3B3, 4E8081]* Only the turbo pump messages are missing there.
 
 ## Faults the firmware cannot see
 

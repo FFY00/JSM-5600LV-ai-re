@@ -19,7 +19,7 @@ Which firmware versions and PC software go together: [firmware sets](../README.m
 
 1. **The panel makes no decisions.** A key sends one byte to the PC. An LED changes only when the PC says so. *[F: 0CF8, 0F12]* If a key's code arrives but its LED stays off, the panel's input side is fine.
 2. **It is not on the internal RS485 bus.** Its only link is RS-232 to the PC, 9600 baud, 8N1, one byte per event. *[S: 78–80; F: 0B26, 0846]*
-3. **`OKB.EXE` looks for the panel only when it starts.** If the panel is off or unplugged then, it stays dead until that program is restarted. *[D: 402C70]*
+3. **`OKB.EXE` looks for the panel only when it starts.** If the panel is off or unplugged then, it stays dead until that program is restarted. *[D: 402C70]* Software 5.26 tries 16 times, [the older 4.04](../../../Software/4.04/README.md) only once.
 4. **The PC starts it only if `semmgr.ini` has `[OKB] OKB=ON`.** The port is set in the same section. *[D]*
 5. **Joystick movement runs until a stop byte (40) arrives.** If the cable or panel supply fails while the joystick is held over, the stop is lost and the PC goes on moving the image or the stage. *[F: 0DE0; D: 401630]*
 6. **While the joystick is off centre, the PC ignores the PHOTO, ACB, auto and stage keys.** A joystick that does not return to centre looks like several dead keys. *[D]*

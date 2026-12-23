@@ -58,7 +58,7 @@ It checks 5 s after HT ON and 0.5 s after each change of the load current. Then 
 
 **The software shows what the microscope reports, not what you clicked.** If values are shown but no button has an effect:
 
-- **Only on machines like terminus', with an NM board:** the FIS firmware may be too old. V1.32 ignores the commands of 5.26 and answers "good", so no error appears. **This is not the cause on Filipe's machine:** V3.14 accepts them. *[[from its dump](../../Communication/pc-to-hardware/1-links.md#new-way-fa-pc-software-526)]* See [FIS V1.32](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#pc-software-that-does-not-match).
+- **Only on machines like terminus', with an NM board:** the FIS firmware may be too old. V1.32 ignores the commands of 5.26 and answers "good", so no error appears. **This is not the cause on Filipe's machine:** V3.14 accepts them. *[[from its dump](../../Communication/pc-to-hardware/1-links.md#new-way-fa-pc-software-404-and-526)]* See [FIS V1.32](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#pc-software-that-does-not-match).
 - The board for that function may not answer on the internal bus. The PC then tries up to 8 times and gives up **without a message**. *[SEM32 10021AEE]* With V3.14 that can take about 9 s for each command. V1.32 answers "good" at once.
 - The automatic functions do nothing, without a message, during beam blanking, external scan, a photo, or another automatic function. *[SEM32 10002BC2]*
 

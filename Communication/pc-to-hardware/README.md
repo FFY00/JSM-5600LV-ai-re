@@ -1,6 +1,6 @@
 # PC to microscope communication
 
-How the JEOL PC software talks to the microscope: the cables, the bytes, every command, the picture transfer and the start-up. Read from both ends, the PC software 5.26 and the board firmware.
+How the JEOL PC software talks to the microscope: the cables, the bytes, every command, the picture transfer and the start-up. Read from both ends, the PC software 5.26 and the board firmware. What the older 4.04 does differently is in [its own section](3-running.md#pc-software-404).
 
 **The PC does not connect, or connects and nothing reacts? Go to [4-troubleshooting.md](4-troubleshooting.md).**
 
@@ -27,7 +27,7 @@ The PC talks to the FIS processor. It is on a different board in each of the two
 | [2-commands.md](2-commands.md) | Every command: bytes, effect, how to see that it worked, dangers |
 | [3-running.md](3-running.md) | Start-up, reading values, pictures, errors, versions, writing your own program |
 | [4-troubleshooting.md](4-troubleshooting.md) | Symptoms and checks |
-| [listings/](listings/) | All 356 start-up commands, the commands of every library function, the stage bytes |
+| [listings/](listings/) | All start-up commands of 5.26 and 4.04, the commands of every library function, the stage bytes |
 | [tools/](tools/) | Run the PC library without a microscope and see what it sends |
 
 ## The links
@@ -64,7 +64,7 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 
 | Mark | Meaning |
 |---|---|
-| **D: address** | Proven. Read in the PC program at that address. `SEM32.DLL` unless another program is named. All version 5.26 |
+| **D: address** | Proven. Read in the PC program at that address. `SEM32.DLL` unless another program is named. Version 5.26, unless 4.04 is named |
 | **F: address** | Proven for that version only. Read in the firmware of FIS V1.32 (terminus), or of the board that is named |
 | **F 3.14**, **E 3.14** | The same for V3.14, Filipe's FIS. Most were found in the [FIS V3.14 work](../../Boards/NP-image-memory/FIS-V3.14/README.md) and are taken over from there. Address F29C7 was also read for these pages |
 | **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3). Sheets 48 to 56 show the kind of NP board that Filipe has |
@@ -82,7 +82,7 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 | Question | What settles it |
 |---|---|
 | Does EVAC act on the valve command `63 80`? It is not in the table of V2.01 | Read the service part of a complete V2.07 dump. **Do not try it on a running microscope** |
-| What does software 5.50 or 1.23 send? | Its `SEM32.DLL` |
+| What does software 5.50 or 1.23 send? Which version belongs to FIS V1.32, which needs `C0`? 4.04 and 5.26 do not | Their `SEM32.DLL` |
 
 ## Tools
 
@@ -104,6 +104,7 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetHT 1
 | Tool | What it does | Time |
 |---|---|---|
 | `pc_commands.py ... start` | Lists the start-up commands | 2 s |
+| `pc_commands.py`, `replay.py`, `replay314.py` with 4.04 | They also run its `SEM32.DLL`, without changes | |
 | `pc_commands.py ... all` | Calls all 694 functions with several values | 30 s |
 | `replay.py` | Connects `SEM32.DLL` to the real FIS V1.32 firmware (terminus). `--old` rewrites `FA` as `C0` | 10 to 20 s |
 | `replay314.py` | The same with Filipe's FIS V3.14 and simple stand-ins for the boards. Also with a stopped bus or a silent board. [Results](listings/start-with-fis-v314.txt) | 30 to 90 s each |

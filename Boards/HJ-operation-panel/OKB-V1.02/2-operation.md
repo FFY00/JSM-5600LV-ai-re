@@ -26,6 +26,7 @@ sequenceDiagram
 ```
 
 - The panel must answer an `FF` within 500 ms. If none of the 16 is answered, `OKB.EXE` ignores the panel until it is restarted. *[D: 402C70]*
+- **The older `OKB.EXE` of software 4.04 sends only one `FF`** and waits 0.5 s. *[D: 402CC0 in that file]* With it, a panel that is not ready at that moment stays dead.
 - `OKB.EXE` only shows the version. It accepts any. *[D]*
 - If only the panel is switched off and on later, its keys work again, but its LEDs are wrong until each state changes. *[D, F: 0A48; I]*
 - No handshake lines are used. *[D: 404270; F]*

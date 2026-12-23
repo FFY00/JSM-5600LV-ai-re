@@ -104,7 +104,7 @@ If `44` is repeated or blocked, register 00 can show the wrong mode. [Details](.
 | ⚠ `01 nn`, relative `21` | sem_SetFilaAbs, Rel | Filament | 12, current 15 |
 | `02 nn`, `03 nn` | sem_SetGunBias... | Gun bias coarse, fine | 13, 14 |
 | `22 01`, `22 00`, `23 01`, `23 00` | sem_SetGunBias...Rel | One step up, down | 13, 14 |
-| `69 00`, `69 01` | sem_SetCollectorMode | Collector voltage normal, low | |
+| `69 00`, `69 01` | sem_SetCollectorMode | Collector voltage normal, low. Not in software 4.04 | |
 | `1F 01`, `1F 0A` + entry | at start-up | Gun bias table, tungsten or LaB6 | A0 to A3 |
 
 The EOS board also hears `00 nn` and adapts the lenses. The kV change ends with the message `60 00` between the boards. *[F: [HT](../../Boards/BJ-high-voltage/HT-V1.21/4-firmware.md#received), [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#commands-with-a-value)]*
@@ -174,8 +174,8 @@ TEI has a name in the library but no number, so 09 is never sent. Neither are 0D
 | Message | Function | Proof |
 |---|---|---|
 | ⚠ `61 80` | Complete gun alignment. Changes filament, tilt and shift | 93 |
-| ⚠ `61 A0` | Filament only | 97, FIS V3.14 only |
-| `61 B0` | Tilt and shift only | 98, FIS V3.14 only |
+| ⚠ `61 A0` | Filament only. Not in software 4.04 | 97, FIS V3.14 only |
+| `61 B0` | Tilt and shift only. Not in software 4.04 | 98, FIS V3.14 only |
 | `52 01` | Contrast and brightness. Button ACB | 90 |
 | `53 01` | Focus. Button AUTO FOCUS | 92 |
 | `54 01` | Stigmator. Button AUTO STIG | 91 |

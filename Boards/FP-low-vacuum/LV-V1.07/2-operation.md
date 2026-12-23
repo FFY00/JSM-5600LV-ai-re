@@ -57,7 +57,7 @@ sequenceDiagram
 | Does EVAC check that this board exists? | **No sign of it.** V2.01 does not. The readable half of V2.07 acts only on 7104 and 7185 from this board, and ignores its answers 4312 and 4314 *[F: EVAC V2.07 8048–8324]* |
 | Does this board tell EVAC it is there? | No message is meant for that. EVAC acts only on 7104 and 7185. The bus master does know which boards answer, see [below](#the-bus-itself) |
 | What enables LV on EVAC? | DIP switch S2-1, as found in the [EVAC analysis](../../FH-vacuum/EVAC-V2.01/README.md) |
-| Can the PC detect this board? | It could. The board answers a version request (6F31) with its version. PC software 5.26 asks at every start, and shows the answer on its version page *[D: SEM32 10029990]* |
+| Can the PC detect this board? | It could. The board answers a version request (6F31) with its version. PC software 5.26 asks at every start, and shows the answer on its version page *[D: SEM32 10029990]*. Software 4.04 asks too |
 | Does this board check for EVAC? | No. It stays idle until it hears 4404 |
 
 **Effect of each EVAC message**

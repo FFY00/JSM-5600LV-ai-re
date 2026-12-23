@@ -112,7 +112,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 77D1 | EMP mode on | PC | EOS | | 77D4 | |
 | 77D2 | EMP mode is off | EOS | | | | |
 | 77D4 | EMP mode is on | EOS | | | | |
-| 790x | chamber scope | PC | EOS | 0 off, 1 on | 7902, 7904 | only V1.34 |
+| 790x | chamber scope | PC | EOS | 0 off, 1 on | 7902, 7904 | only V1.34. PC software 4.04 never sends it |
 | 7902 | chamber scope is off | EOS | | | | only V1.34 |
 | 7904 | chamber scope is on | EOS | | | | only V1.34 |
 
@@ -172,11 +172,11 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 6101 | filament current present | HT | | | | |
 | 6180 | filament test | PC | HT | | 4101 or 61FF | |
 | 6190 | filament test, second kind | PC | HT | | 4191 or 61FF | only V1.21 |
-| 61A0 | filament test, third kind | PC | HT | | 41A1 or 61FF | only V1.21 |
-| 61B0 | filament test, fourth kind | PC | HT | | 41B1 or 61FF | only V1.21 |
+| 61A0 | filament test, third kind | PC | HT | | 41A1 or 61FF | only V1.21. PC software 4.04 never sends it |
+| 61B0 | filament test, fourth kind | PC | HT | | 41B1 or 61FF | only V1.21. PC software 4.04 never sends it |
 | 61FF | filament open | HT | | | | |
 | 62xx | load current | HT | AUTO | nn | | |
-| 690x | collector voltage | PC | HT | 0 normal, 1 low | 6902, 6904 | only V1.21 |
+| 690x | collector voltage | PC | HT | 0 normal, 1 low | 6902, 6904 | only V1.21. PC software 4.04 never sends it |
 | 6902 | collector voltage normal | HT | | | | only V1.21 |
 | 6904 | collector voltage low | HT | | | | only V1.21 |
 | 6A0x | full gun alignment below 5 kV | PC | AUTO | 0 at 30 kV, 1 at 5 kV | 6A8x | only V2.05 |
@@ -206,8 +206,8 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 4311 | VV2 is about to open | EVAC | LV | | 4314 | only EVAC V2.07 and LV V1.07 |
 | 4312 | needle put back | LV | | | | only V1.07 |
 | 4314 | needle opened for the vent option | LV | | | | only V1.07 |
-| 4320 | vent option off | PC | EVAC | | 4322 | only EVAC V2.07. A box in the specimen window |
-| 4321 | vent option on | PC | EVAC | | 4324 | only EVAC V2.07. A box in the specimen window |
+| 4320 | vent option off | PC | EVAC | | 4322 | only EVAC V2.07. A box in the specimen window. Not in PC software 4.04 |
+| 4321 | vent option on | PC | EVAC | | 4324 | only EVAC V2.07. A box in the specimen window. Not in PC software 4.04 |
 | 4322 | vent option is off | EVAC | LV | | | only EVAC V2.07 and LV V1.07 |
 | 4324 | vent option is on | EVAC | LV | | | only EVAC V2.07 and LV V1.07 |
 | 43F2 | host: vent not permitted | PC | EVAC | | | |
@@ -271,7 +271,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 7109 | needle motor cut off | LV | | 1 cut off, 0 cleared | | |
 | 710A | automatic control timed out | LV | | | | |
 | 710B | too many reversals | LV | | vvvv = target | | |
-| 7116 | needle one step | PC | LV | 0001 up, 00FF down | 7186 | |
+| 7116 | needle one step | PC | LV | 0001 up, 00FF down | 7186 | PC software 4.04 also sends 0000 |
 | 7140 | write a table entry | PC | LV | entry, gauge code, needle | | |
 | 7141 | read the table | PC | LV | entry, FF = all | 71C1, 71CF | |
 | 7142 | learning run | PC, LV | LV | 01 on, 00 off. From LV: 04, 02 | 7142 | |
@@ -316,9 +316,9 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 5E04 | photo functions started | AUTO | | | | |
 | 6Bxx | line scan data | AUTO | | line, block, 16 samples | | 18 or more bytes |
 | 6E01 | dump of internal values | PC | AUTO | | 6Exx | only V1.24 |
-| 6E08 | last focus search curve | PC, AUTO | AUTO | 0001 = send it | 6E08 to 6E12 | only V2.05. 0004 start and 0002 end come from AUTO |
-| 6E09 | last stigmator search curve | PC, AUTO | AUTO | 0001 = send it | 6E08 to 6E12 | only V2.05. 0004 start and 0002 end come from AUTO |
-| 6E0A | last contrast search curve | PC, AUTO | AUTO | 0001 = send it | 6E08 to 6E12 | only V2.05. 0004 start and 0002 end come from AUTO |
+| 6E08 | last focus search curve | PC, AUTO | AUTO | 0001 = send it | 6E08 to 6E12 | only V2.05. 0004 start and 0002 end come from AUTO. PC software 4.04 never sends it |
+| 6E09 | last stigmator search curve | PC, AUTO | AUTO | 0001 = send it | 6E08 to 6E12 | only V2.05. 0004 start and 0002 end come from AUTO. PC software 4.04 never sends it |
+| 6E0A | last contrast search curve | PC, AUTO | AUTO | 0001 = send it | 6E08 to 6E12 | only V2.05. 0004 start and 0002 end come from AUTO. PC software 4.04 never sends it |
 | 6Exx | dump of internal values | PC, AUTO | AUTO | | | |
 
 ## Calibration
@@ -380,7 +380,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 
 | Code | Meaning | From | Acted on by | Value | Answer | Remarks |
 |---|---|---|---|---|---|---|
-| 6F00 | report your version (AUTO) | PC | AUTO | | EF21 | |
+| 6F00 | report your version (AUTO) | PC | AUTO | | EF21 | PC software 5.26 asks all versions last at its start, 4.04 first |
 | 6F22 | report your version | PC | EOS | | EF22 | |
 | 6F24 | report your version | PC | HT | | EF24 | |
 | 6F25 | report your version | PC | EVAC | | EF25 | |

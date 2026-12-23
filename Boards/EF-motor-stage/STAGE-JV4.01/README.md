@@ -47,7 +47,6 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 |---|---|
 | Do the limit switches also stop the drive directly, without the program? The drawings and photos do not show it, see [limit switches](1-hardware.md#limit-switches) | [Test with a switch pressed by hand](3-troubleshooting.md#do-the-switches-also-work-without-the-program) |
 | Is a motor stage really attached to Filipe's machine, and is it XYZ? The link on EH says Z | Send `C`. Expected answer: `2` |
-| Does the older main program of the JSM-5600 block moves during a backlash correction? The 5.26 version does not | That program. It is not in the project |
 | Are the [calculated speeds](2-operation.md#expected-speeds) right? | Watch the position while the stage runs far from everything |
 
 ## How this was checked

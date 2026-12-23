@@ -97,13 +97,21 @@ During any movement, the letters `G`, `g`, `k` and `A` stop it. After a normal m
 - **During the backlash correction of the PC software.** `MS.EXE` accepts a new move meanwhile. *[D: 402E10 does not look at 41CC1C]* See the table below.
 - **Right after the PC software has started,** with an XYZ stage. The PC then sends `F5` and `5`, meant as "rotation backlash 5°". Without a rotation axis the controller ignores `F5` and takes the `5` as `L`. *[F: 6026; E: `pc_start`]*
 
-**Does the rest of the PC software 5.26 prevent it?** `MS.EXE` reports "correction running" (message E6) to the other programs. *[D: 4040D0]* This is the JSM-5610 version. The JSM-5600 program may differ.
+**Does the rest of the PC software 5.26 prevent it?** `MS.EXE` reports "correction running" (message E6) to the other programs. *[D: 4040D0]* **The original JSM-5600 software 4.04 does not prevent it either,** see below the table.
 
 | Program | What it does with the report |
 |---|---|
 | Main program `Jsm5000.exe` | **Ignores it.** Its stage position boxes and image moves stay usable *[D: Jsm5000 4B4CD3, case E6 is the empty default 4CB638]* |
 | `SEM32.DLL`, which passes the moves on | No check *[D: SEM32 100258B1, 10025385]* |
 | Stage window `941Stage.exe`, where the correction is started | **Hides its own move buttons and shows only Stop until the end** *[D: 941Stage 409B5F, 409E19, 40971A]*. Its map and other controls were not all checked |
+
+Software 4.04, checked in the same places:
+
+| Program | What it does with the report |
+|---|---|
+| Main program `JSM5000.exe` | **Ignores it.** Its stage handler knows only E0 to E4 *[D 4.04: 53F5F8]* |
+| `MS.EXE` | Sends the report, but its own move routine does not look at it *[D 4.04: 406620, 4042C0]* |
+| Stage window `941Stage.exe` | The same as in 5.26: hides its move buttons and shows Stop until the end *[D 4.04: 408BBB, 409197]* |
 
 So during a correction, do not touch the stage controls of the main window. **The correction that comes with the program start is not reported at all.** *[D: 401010]*
 

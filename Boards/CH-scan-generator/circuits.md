@@ -32,7 +32,7 @@ Vertical:   line counter U40, U35, U34 → DAC U32 → size and position U24 →
 | TP4, TP3 | The same, after the spot switch. At rest both are 0 V in spot mode |
 | TP5 | Wobbler or dynamic focus signal to CE (CH2 pin 5) |
 | TP2 | Autofocus signal from CE (CH2 pin 3), passed on to CF |
-| TP1 | Wobbler oscillator, filtered |
+| TP1 | Wobbler and dynamic focus together, before the output switch U5. If TP1 has a signal and TP5 has none, the output is switched off (EXOUT-ON) *[S: 37]* |
 
 References: U20 gives +2.5 V, U21 makes +3.0 V and −3.0 V from it. They were ±3.75 V before revision C, so an older board shows that. *[S: 36]*
 

@@ -136,7 +136,7 @@ U1 and U2 are PA45 on their own heat sinks, next to the board. *[S: 18; P: termi
 
 **CF12 and CF13 differ in connector type.** Sheet 18 shows the older CF12, sheet 2 the change to CF13 (revision D).
 
-Small capacitors: C100 100 µF 25 V, C101, C82, C102, C109 220 µF 10 V, C94, C96 220 µF 25 V.
+Small capacitors: C100 100 µF 25 V, C101, C62, C102, C109 220 µF 10 V, C94, C96 220 µF 25 V.
 
 ## Image shift
 

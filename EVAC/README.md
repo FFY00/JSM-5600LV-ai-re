@@ -6,8 +6,8 @@ The EVAC controller runs the pumps, valves and vacuum safety. The documentation 
 |---|---|---|---|---|
 | 2.01 | 1999-05-20 | terminus | unknown | [V2.01](V2.01/README.md) |
 | 2.07 | 2001-04-10 | FFY00 (Filipe) | 5.26 | `V2.07`, in progress |
-| 2.07 | | aToms | 5.50 | no dump here |
-| 1.14 | | 55555 | 1.23.0.4 | no dump here |
+
+Versions on other microscopes are in [compatibility.md](../compatibility.md).
 
 **Both V2.07 dumps are incomplete.** In each one, every 1 KB block from 0000 to BFFF is repeated in the next block, so address line A10 was stuck at 0 while the chip was read. Everything at an address with bit 10 set (0400–07FF, 0C00–0FFF and so on) is missing. The chip has to be read again.
 

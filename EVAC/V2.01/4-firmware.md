@@ -97,12 +97,26 @@ Addresses: 20 host (EOS board, bus master), 25 EVAC, 31 FP. 9600 baud, 8N1. The 
 | 6304, 6305 | HT READY, VENT |
 | 64xx | Fault, see [fault codes](3-troubleshooting.md#fault-codes). 6400 = none |
 | 6406 | Vent refused |
-| 4402 / 4404 | Now in HV / LV |
+| 4402 / 4404 | HV / LV. Sent at the start of a change and as the answer to 63FF. **A repeated or blocked request can get the opposite word**, see below |
 | 4204, 4304 / 4202, 4302 | EVAC, VENT accepted / refused |
 | 6700–6703 | Airlock status |
 | 7731 / 7730 | SET-H passed / not (S2-3 ON) |
 
+**4402 and 4404 do not always give the real mode:**
+
+| Request | State | Answer | Mode afterwards |
+|---|---|---|---|
+| LV | HV | 4404 | changes to LV |
+| LV | already LV | **4402** | stays LV |
+| HV | LV | 4402 | changes to HV |
+| HV | already HV | **4404** | stays HV |
+| LV / HV | blocked by F83F | 4402 / 4404 | unchanged |
+
+The LV board believes these words, so a repeated request can leave the two boards in different modes. *[F: 16FC–17A2]*
+
 ## FP board (LV control)
+
+This is a summary. The board has its own documentation in [LV/V1.04](../../LV/V1.04/README.md), with the listing.
 
 Board PK02213, U9, same processor family, firmware V1.04, sheets 59–60.
 

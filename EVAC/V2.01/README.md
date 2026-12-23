@@ -14,7 +14,7 @@ This is the **terminus** set: the firmware dumps and the board photos in the pro
 | [2-pump-down.md](2-pump-down.md) | The pump-down sequence with and without LV, vent, LV mode, comparison with the JEOL diagram |
 | [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, fault codes, failure modes, how to restart |
 | [4-firmware.md](4-firmware.md) | Memory map, routines, RS485 messages, FP board |
-| [listings/](listings/) | Disassembly, pseudo-C and emulator timelines |
+| [listings/](listings/) | Disassembly, pseudo-C and emulator timelines for EVAC. The LV listing is in [LV/V1.04](../../LV/V1.04/listings/) |
 | [tools/](tools/) | EVAC board model and scenarios for the emulator. The generic tools are in [../../Tools/](../../Tools/README.md) |
 
 ## Key findings

@@ -13,7 +13,7 @@ Both versions were run in the emulator. Effects marked I are what the change sho
 | **Low vacuum detector, 0C and 17** | Focus, stigmator, contrast did nothing | All work *[F: E7446; E: `lvse`]* | Automatic functions with LVSE |
 | **Automatic focus after a kV change** | Started after 2.5 s even with the beam blanked | Not started, sends 5F02 only. After 3E01 as before *[E: `after_kv_blanked`]* | No nonsense focus on a black screen |
 | **Contrast or brightness search fails** | Result could be undefined | Other methods, or a fixed value *[F: E6BD0]*. At most 20 steps when halving | Fewer strange results (I) |
-| **Z sensor type 7804** | Unknown, sensor used as it is | 12.5 mm subtracted *[E: `z_offset`]* | For another sensor position (I) |
+| **Z sensor type 7804** | Unknown, sensor used as it is | 12.5 mm subtracted *[E: `z_offset`]* | For another sensor position (I). PC software 5.26 never sends it |
 | **Search curves** | 6E01 | 6E08, 6E09, 6E0A *[E: `curves`]* | [Diagnosis](4-firmware.md#search-curves) |
 
 ## What matters on the bus

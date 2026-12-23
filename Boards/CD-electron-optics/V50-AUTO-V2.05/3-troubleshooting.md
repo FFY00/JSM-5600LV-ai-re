@@ -8,6 +8,8 @@
 2. **Look at LD2 (orange) on board CD.** Blinking: the V50 runs and the bus is working. Dark or steady: see [the V50 is dead](#the-v50-is-dead).
 3. **Record the RS485 bus** (CD3 pins 2 and 3, 9600 baud, 8N1) while starting the function, and use the table below.
 
+**Only a beep, and nothing on the bus?** The PC is still [waiting for an earlier function](2-auto-functions.md#what-the-pc-does).
+
 | On the bus after 5301 (focus) | Meaning |
 |---|---|
 | Nothing | The V50 did not get the message, or it is hung |
@@ -38,7 +40,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 
 **Cause:** the program waits for AUTO_OFF, which says that sampling is finished. There is no time limit. *[F: E0762; E: `no_sampling_end`]* The main loop also samples the Z sensor, so with this fault **it hangs at power-up**. It still logs in on the bus, so the bus starts, runs for about 40 messages and then stops working. *[F: E00A6, EA48A; E: `no_sampling_at_start`]*
 
-**To recover:** power-cycle the electronics. Restarting only the PC program does not reset the V50 (I), and EOS waits for 5D00 or a reset.
+**To recover:** power-cycle the electronics. Restarting only the PC program does not reset the V50 (I), and EOS waits for 5D00 or a reset. **Restart the JEOL software too,** because it still [waits for the end of the function](2-auto-functions.md#what-the-pc-does) (I).
 
 | Check, board CD | Expect during sampling |
 |---|---|
@@ -62,6 +64,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Stigmator gets worse than the manual setting | It starts from its table, not your setting, and only moves ±A0 | Set 1F06 table through the PC's calibration, or correct by hand |
 | Stigmator jumps to an extreme value | Perfectly constant video, for example CD11 unplugged. The program then sends an uninitialised value | CD TP2. Set the stigmators by hand afterwards *[F: E763A; E: `asd_no_signal`]* |
 | Brightness runs to its end, focus fails and gun alignment goes to a dark corner | The picture is inverted while SEI is selected | 5C00 on the bus. Send 5C01, or select SEI again in the PC. [Why](1-hardware.md#direction-of-the-video-signal) *[E: `inverted`]* |
+| Only gun alignment goes to a dark corner | An inverted backscatter picture is selected | Select SEI, then repeat it. [Why](1-hardware.md#direction-of-the-video-signal) |
 | Contrast goes to maximum | No signal from the detector | PMT voltage at DH TP2, detector, beam |
 | **Gun alignment only changes the filament** | The PC sent 3E01, because `sem.ini` names another model | `Type` in `sem.ini`, [details](2-auto-functions.md#the-model-name-in-the-pc-decides). 3E00 or 3E01 on the bus at start-up |
 | Gun alignment does not start | Filament open or cold. HT sends 61FF | [HT filament test](../../BJ-high-voltage/HT-V1.21/2-operation.md#filament-test-61xx) |

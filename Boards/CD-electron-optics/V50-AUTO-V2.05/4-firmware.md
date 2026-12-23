@@ -52,7 +52,7 @@ During a line scan only F1FA4 and the message reading run. **Automatic functions
 | 6F00 | Version | EF21 0200 0502 0805 |
 | 72, second word | Two settings, use not known | |
 | 7801–7803 | Fixed working distance of 20 mm | |
-| **7804** | Z sensor, less 12.5 mm | |
+| **7804** | Z sensor, less 12.5 mm. Not sent by PC software 5.26 | |
 
 ### Received: state of the microscope
 

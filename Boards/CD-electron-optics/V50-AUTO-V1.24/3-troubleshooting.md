@@ -62,6 +62,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Stigmator gets worse than the manual setting | It starts from its table, not your setting, and only moves ±A0 | Set 1F06 table through the PC's calibration, or correct by hand |
 | Stigmator jumps to an extreme value | Perfectly constant video, for example CD11 unplugged. The program then sends an uninitialised value | CD TP2. Set the stigmators by hand afterwards *[F: E7326; E: `asd_no_signal`]* |
 | Brightness runs to its end, focus fails and gun alignment goes to a dark corner | The picture is inverted while SEI is selected | 5C00 on the bus. Send 5C01, or select SEI again in the PC. [Why](1-hardware.md#direction-of-the-video-signal) *[E: `inverted`]* |
+| Only gun alignment goes to a dark corner | An inverted backscatter picture is selected | Select SEI, then repeat it. [Why](1-hardware.md#direction-of-the-video-signal) |
 | Contrast goes to maximum | No signal from the detector | PMT voltage at DH TP2, detector, beam |
 | Works in SEI, does nothing for another detector | Signal not supported | [Table](2-auto-functions.md#which-signals-are-supported) |
 | Works in high vacuum, not in low vacuum | A different focus method is used | Compare with 4402 and 4404 on the bus |

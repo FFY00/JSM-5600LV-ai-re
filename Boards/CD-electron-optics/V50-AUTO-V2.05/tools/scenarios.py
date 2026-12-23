@@ -298,8 +298,15 @@ def gun_model_5610():
         check('%04X: only the filament, no alignment' % w, w + 3 in o and w + 1 in o and m.fils and not {x >> 8 for x in o} & {0x84, 0x85, 0x86, 0x87})
 
 
-def signal_run(sig, vac, words, end):
-    m = ready(specimen=Specimen(ol=0x880)); m.signal = sig; m.reg[2].update({0xBC: 0, 0xBE: 8, 0xBD: 0, 0xBF: 8})
+def polarity(m, inverted):
+    "5C from the PC and the answer of EOS, which also sets the relay"
+    m.reg[2][0xA0] = m.reg[2].get(0xA0, 0) & 0x7F | (0x80 if inverted else 0)
+    m.queue += [[0x5C00], [0x5C02]] if inverted else [[0x5C01], [0x5C04]]
+
+
+def signal_run(sig, vac, words, end, inverted=None):
+    """PC software 5.26 sends 5C00 for LVSE and 5C01 for most other signals."""
+    m = ready(specimen=Specimen(ol=0x880)); polarity(m, sig in (0x0C, 0x17) if inverted is None else inverted); m.signal = sig; m.reg[2].update({0xBC: 0, 0xBE: 8, 0xBD: 0, 0xBF: 8})
     m.queue += [[0x4400 | vac], [0x4F80 | sig]]; m.run(seconds=0.3)
     p = m.passes; o = heads(go(m, words, end)); return m, o, m.passes - p
 
@@ -322,6 +329,28 @@ def backscatter():
             o2 = heads(go(m, [[0x5301]], 0x5302))
             print('    signal %02X, 440%d: gain %03X, brightness %03X, best focus 880, found %03X' % (sig, vac, *g, round(ol(m))))
             check('both functions run and end', p > 10 and 0x5204 in o and 0x5304 in o2)
+
+
+def inverted_backscatter():
+    "5C00 with the backscatter signals 02 and 03: contrast and brightness, focus, then gun alignment"
+    for sig in (2, 3):
+        m, o, p = signal_run(sig, 2, [[0x5201]], 0x5202, inverted=True)
+        m.sp.prepare(m); level = round(0x90 - m.sp.gain - m.sp.level)
+        go(m, [[0x5301]], 0x5302)
+        print('    signal %02X: average number about %02X (target 80), best focus 880, found %03X' % (sig, level, round(ol(m))))
+        check('contrast, brightness and focus still work', 0x60 <= level <= 0xA0 and abs(ol(m) - 0x880) <= 10)
+        m = ready(); gun_host(m); m.signal = sig; polarity(m, True); m.queue += [[0x4402], [0x4F80 | sig]]; m.run(seconds=0.3)
+        go(m, [[0x4101]], 0x4102); r = m.reg[0]; got = [r[a] for a in (0x31, 0x35, 0x30, 0x34)]
+        print('    tilt X/Y, shift X/Y: ' + ' '.join('%02X' % x for x in got) + ', best 98 70 88 78, filament %02X' % m.fil)
+        check('gun tilt is wrong, but 4102 is sent', abs(got[0] - 0x98) > 0x40)
+
+
+def gun_lvse():
+    "4101 with LVSE and 5C00, as the PC sets it"
+    m = ready(); gun_host(m); m.signal = 0x0C; polarity(m, True); m.queue += [[0x4404], [0x4F8C]]; m.run(seconds=0.3)
+    go(m, [[0x4101]], 0x4102); r = m.reg[0]; got = [r[a] for a in (0x31, 0x35, 0x30, 0x34)]
+    print('    tilt X/Y, shift X/Y: ' + ' '.join('%02X' % x for x in got))
+    check('finds the invented alignment within 8', all(abs(a - b) <= 8 for a, b in zip(got, (0x98, 0x70, 0x88, 0x78))))
 
 
 def after_kv_blanked():
@@ -394,7 +423,7 @@ def refused():
 
 ALL = [version, acb, afd, asd, asd_own_start, asd_no_signal, acb_around_focus, after_kv, gun, gun_no_beam, inverted, line_scan, video_zero, working_distance,
        ht_off, bus_refused, signal_05, black, no_calibration, no_sampling_end, no_sampling_at_start, hung_blocks_bus, no_bus,
-       gun_filament, gun_align, gun_4191, gun_5kv, gun_model_5610, lvse, backscatter, after_kv_blanked, curves, z_offset, lost_turn, refused]
+       gun_filament, gun_align, gun_4191, gun_5kv, gun_model_5610, lvse, backscatter, inverted_backscatter, gun_lvse, after_kv_blanked, curves, z_offset, lost_turn, refused]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

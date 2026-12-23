@@ -73,9 +73,13 @@ class Specimen:
         if m.signal in (0x0C, 0x17):                    # low vacuum detector: BC contrast, BD brightness inverted
             s.gain = (m.dac(2, 0xBC, 0x800) / 0x800) ** 4 * 40 * s.beam
             s.level = ((~m.dac(2, 0xBD, 0x7FF) & 0xFFF) - 0x800) / 4
-        if m.reg[2].get(0xA0, 0) & 0x80:                # inverted picture: relay RY1 on DH (sheet 41)
-            s.gain = -s.gain
-            if m.signal not in (2, 3, 4): s.level = -s.level    # their brightness is added after the relay
+        turned = bool(m.reg[2].get(0xA0, 0) & 0x80)     # inverted picture: relay RY1 on DH (sheet 41)
+        if m.signal in (0x0C, 0x17): turned = not turned    # the PC sends 5C00 for it, so its signal must be opposite
+        if turned: s.gain = -s.gain
+        if m.signal in (3, 4):                          # COMPO: BD acts on the detector board, before the relay
+            v = (m.dac(2, 0xBD, 0x800) - 0x800) / 4
+            s.level += -v if turned else v
+        elif m.signal != 2 and turned: s.level = -s.level   # TOPO: AD is added after the relay
 
     def line(s, points, dc):
         """ADC bytes for one pass. Without DC-ON the average is removed."""

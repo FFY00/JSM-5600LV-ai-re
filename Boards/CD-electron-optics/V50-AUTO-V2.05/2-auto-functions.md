@@ -40,6 +40,19 @@ The program checks these before it starts. If one fails, it sends xx02 without x
 - No line scan is going on (59xx).
 - EOS answered 5D01 with 5D04. The V50 looks 4096 times, about 0.2 s in the emulator.
 
+### What the PC does
+
+This is PC software 5.26. *[D: `SEM32.DLL` 10002BC2–10002DBE and 100189CA, `Jsm5000` 46BFC0, `SEMMGR32` 401375; [PC pages](../../../Communication/pc-to-hardware/3-running.md#automatic-functions)]*
+
+| Button | Sends |
+|---|---|
+| ACB | 5201 |
+| AUTO FOCUS | 5301 |
+| AUTO STIG | 5401 |
+
+- **It does not notice a missing xx04.** A skipped function looks finished.
+- **It waits for xx02 without a time limit.** Until then it refuses every automatic function and every change of scan speed, with only a beep. Closing the JEOL software completely and starting it again should clear this (I).
+
 ### Chains
 
 Message 55 chooses extra steps. *[F: E0AE6, E0B60, EF6F6; E: `acb_around_focus`, `after_kv`]*
@@ -212,7 +225,7 @@ The main loop samples the Z sensor all the time and sends **3Fxx**, the distance
 |---|---|---|---|---|---|---|---|
 | Distance, mm | 0 | 48 | 37 | 27 | 17 | 6 | 0 |
 
-Usable readings are limited to 5–48 mm. A reading outside the sensor's range gives 0. **7801, 7802 or 7803 makes the program use a fixed 20 mm for its own searches.** New: 7804 uses the sensor and subtracts 12.5 mm. *[F: EA584, EA6BA; E: `z_offset`]* This is not the distance that EOS sends as 1F00, which is calculated from the lens current.
+Usable readings are limited to 5–48 mm. A reading outside the sensor's range gives 0. **7801, 7802 or 7803 makes the program use a fixed 20 mm for its own searches.** New: 7804 uses the sensor and subtracts 12.5 mm. *[F: EA584, EA6BA; E: `z_offset`]* PC software 5.26 sends the type at start-up, from `TYPE` under `[STAGE]` in `seminfo.ini`: STD 7800, CRU 7801, TSLD 7802, HS 7803. It never sends 7804. *[D: `SEM32.DLL` 1000966C, 10009370]* This is not the distance that EOS sends as 1F00, which is calculated from the lens current.
 
 ## Line scan
 

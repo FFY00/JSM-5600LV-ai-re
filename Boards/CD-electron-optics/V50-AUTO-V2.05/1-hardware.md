@@ -93,7 +93,17 @@ DH13 → CD11 → filter → **U64** (selects video or Z sensor, AC or DC) → U
 - The program raises the brightness code while the number is too high. *[F: E61B0]* Its gun alignment takes the lowest number as the brightest. *[F: E86C4]*
 - The image board gets the same signal from DH12, twice as large. It does not turn it over before its own A/D converter. *[S: sheets 41 and 53]* So a bright picture is a high number there and a low number here.
 
-**An inverted picture (5C00) turns the signal over on the DH board,** at relay RY1. *[S: sheet 41]* The searches for SEI and gun alignment do not allow for it. In the emulator, brightness then ran to its end, focus failed, and gun alignment went to a dark corner. *[E: `inverted`]* PC software 5.26 sends 5C01 (normal) whenever SEI or REF is selected, so this should not happen in normal use. *[F: `SEM32.DLL` 100118A4]* Check for it if another program or a test tool sends commands.
+**An inverted picture (5C00) turns the signal over on the DH board,** at relay RY1. *[S: sheet 41]* The program takes care of this only for the brightness of COMPO and SHADOW. *[F: E4EB6, F1602, F1790]*
+
+| Signal | What PC software 5.26 sends | If the picture is inverted |
+|---|---|---|
+| SEI, REF | 5C01, always normal | Brightness runs to its end, focus and gun alignment fail *[E: `inverted`]* |
+| TOPO, COMPO, SHADOW | The stored setting | Contrast, brightness and focus work. **Gun alignment goes to a dark corner** *[E: `inverted_backscatter`]* |
+| LVSE | **5C00, always inverted.** This is normal here | All functions work, if the detector signal is opposite to the PMT (I) *[E: `lvse`, `gun_lvse`]* |
+
+*[F: `SEM32.DLL` 100117BA]*
+
+**Check the polarity before a full gun alignment.** It takes the lowest number as the brightest, for every signal. With an inverted backscatter picture it finds the darkest place instead, sets the filament to its lowest value and still reports "finished". Neither AUTO nor the PC checks this. Select SEI first. No button for the inverted picture was found in 5.26, so this needs an old stored setting, a test tool or other software.
 
 ## Scan pattern, sheet 23
 

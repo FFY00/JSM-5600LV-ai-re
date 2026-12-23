@@ -236,6 +236,28 @@ def soak():
         else: joy=not joy; E.okb_joy(random.choice((0,70,180,255)) if joy else 128,128); tj=t+random.uniform(.2,1)
     run(.2); r=tx(m); got=[r.count(i) for i in range(0x30)]
     print('       %d keys and knob steps: %d bytes too many, %d missing'%(sum(want),sum(max(g-w,0) for g,w in zip(got,want)),sum(max(w-g,0) for g,w in zip(got,want))))
+def queuebreak():
+    """an interrupt queues a byte while the main program queues a key code or the version answer: does the queue still work afterwards?"""
+    for nm,start,want,rep in (('key code',lambda:E.okb_key(0,0,1),[4],1),('version answer',lambda:E.okb_rx(255),[0xff]+list(b'102971202'),10)):
+        hit=wrong=dead=0
+        for pc in insns(0x990,0x9ec):
+            for k in range(10):
+                for sk in range(0,rep,3):
+                    prep(k); n=E.emu_nev(); E.okb_inject(pc,sk,0,1); start(); run(.12); E.okb_key(0,0,0); run(.1)
+                    if not E.okb_injected(): continue
+                    hit+=1; wrong+=sorted(tx(n))!=sorted(want+[0x26]); n=E.emu_nev(); E.okb_key(0,1,1); run(.12); E.okb_key(0,1,0); run(.1); E.okb_rx(255); run(.03)
+                    dead+=tx(n)!=[5]+[0xff]+list(b'102971202')
+        print('       knob step during %s: %d cases, %d with wrong bytes'%(nm,hit,wrong)); ck('queue works again afterwards',dead==0,'%d of %d cases stay broken'%(dead,hit))
+def outrace():
+    """every interrupt at every instruction of an LED command: is the right LED switched, and nothing else?"""
+    P=lambda:tuple(E.emu_peek(a) for a in (0xFFB2,0xFFB3,0xFFB6)); n=bad=0
+    for c in range(0x22):
+        boot(); E.okb_rx(c^1); run(.01); E.okb_rx(c); run(.01); good=P()
+        for pc in insns(0xa2c,0xa44)+insns(0xf12,0x1034):
+            for what in (0,1,2,3):
+                E.okb_rx(c^1); run(.003); E.okb_inject(pc,0,what,0x22 if what==3 else 1); E.okb_rx(c); run(.004)
+                if E.okb_injected(): n+=1; bad+=P()!=good
+    ck('LED outputs with an interrupt inside the command',bad==0 and n>1000,'%d wrong of %d cases'%(bad,n))
 def coverage():
     for f in (version,keys,knobs,joystick,leds,errors,overflow):
         with open(os.devnull,'w') as z:
@@ -248,7 +270,7 @@ def coverage():
         if g and al.index(g[-1][1])==i-1: g[-1][1]=a
         else: g.append([a,a])
     print('       %d of %d instructions executed. Never: %s'%(len(al)-len(un),len(al),' '.join('%04X-%04X'%tuple(x) if x[0]!=x[1] else '%04X'%x[0] for x in g)))
-ALL=[power,version,keys,twokeys,short,knobs,fast,joystick,leds,burst,stuck,txrace,replay,overflow,cause,timing,rollover,putrace,limits,errors,bounce,stoploss,edge,soak,coverage]
+ALL=[power,version,keys,twokeys,short,knobs,fast,joystick,leds,burst,stuck,txrace,replay,overflow,cause,timing,rollover,putrace,limits,errors,bounce,stoploss,edge,soak,queuebreak,outrace,coverage]
 want=sys.argv[3:]
 for f in ALL:
     if want and f.__name__ not in want: continue

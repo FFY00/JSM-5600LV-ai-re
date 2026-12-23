@@ -164,6 +164,17 @@ The main program and the interrupts share `tx_put` without protection. *[E: `put
 
 The window is only a few microseconds long, so this is rare. In two runs of ten minutes with very busy random use, one key was lost in total. *[E: `soak`]* A lost joystick stop would be the worst case.
 
+**The queue does not break for good.** This is the same mistake as in the [ACU](../../AT-accessories/ACU-V1.08/4-firmware.md#two-timing-faults), where the queue can stay broken until a reset. Here a knob step was placed at every instruction of `tx_put`, with all ten queue positions. *[E: `queuebreak`]*
+
+| The main program was queueing | Cases | Wrong bytes at that moment | Queue still wrong afterwards |
+|---|---|---|---|
+| A key code | 274 | 54 | **0** |
+| The version answer | 1150 | 222 | **0** |
+
+The reason is that each entry here is a single byte. In the ACU a message has several bytes, so its parts can get mixed. *[I]*
+
+**The second ACU fault, an output that lands in the wrong place, does not exist here.** The panel has no address bus for its outputs. Each LED has its own pin and is switched by one instruction that cannot be interrupted, and the interrupts write only to the key columns (port 8). *[F: 0F1A–1032, 0BCA–0C3A]* Every kind of interrupt was tried inside the LED commands: 0 wrong LEDs in 1916 cases. *[E: `outrace`]*
+
 ### 6. The joystick zones have no dead band
 
 A new code is sent every time the average crosses a zone border, however little. *[F: 0DE0]* A joystick that rests exactly on a border, with 20 mV of noise, sends about 20 codes per second. *[E: `edge`]* Each one makes `OKB.EXE` ignore the rest of the panel for 100 ms. **With `OKB.EXE` 5.26 only 10 of 25 key presses and 62 of 200 knob steps then arrived.** *[E: `edge` in the PC results]* 50 mV away from the border nothing happens.
@@ -208,7 +219,7 @@ gcc -O2 -w -shared -fPIC -o tools/okb_board.so tools/okb_board.c -lm
 python3 tools/okb_sim.py ../../../Firmware/FFY00/HJ/OKB-HJ-U6-V1.02-PS00014.bin tools/okb_board.so
 ```
 
-Add scenario names to run only some: `power version keys twokeys short knobs fast joystick leds burst stuck txrace replay overflow cause timing rollover putrace limits errors bounce stoploss edge soak coverage`. All together take several minutes. They are independent, so they can run side by side. Results are in [emulator-timelines.txt](listings/emulator-timelines.txt).
+Add scenario names to run only some: `power version keys twokeys short knobs fast joystick leds burst stuck txrace replay overflow cause timing rollover putrace limits errors bounce stoploss edge soak queuebreak outrace coverage`. All together take several minutes. They are independent, so they can run side by side. Results are in [emulator-timelines.txt](listings/emulator-timelines.txt).
 
 JEOL's own `OKB.EXE` can run against the emulated panel, without Windows (needs `unicorn` and `pefile`):
 

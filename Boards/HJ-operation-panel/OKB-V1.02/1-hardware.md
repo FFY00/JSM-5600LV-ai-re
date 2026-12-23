@@ -16,7 +16,7 @@ flowchart LR
 U6 is a Hitachi H8/330 (HD6473308) with program memory inside. *[S: 80]* The sheet shows an H8/338 crossed out in revision D (1998-01-21). The program fits the H8/330: its RAM starts at FD80 and the A/D interrupt uses vector 30. *[F: 003C, 119A]*
 
 - **Clock:** X1, 19.6608 MHz. The MCU runs at half of that, 9.8304 MHz. *[S: 80]*
-- **Reset:** R4 (10 kΩ) and C16 (47 µF) through U7 to pin 12. The panel starts roughly half a second after its supply comes on. *[C]* Shorting HJ3 pins 1 and 3 (TP11, TP12) resets it. *[S: 80]*
+- **Reset:** R4 (10 kΩ) and a 47 µF 25 V capacitor (C16 or C18, the number is blurred on the sheet) through U7 to pin 12. The panel starts roughly half a second after its supply comes on. *[C]* Shorting HJ3 pins 1 and 3 (TP11, TP12) resets it. *[S: 80]*
 - **No watchdog is used.** A hung program stays hung until reset or power-off. *[F: 0AD2]*
 
 ## Pins

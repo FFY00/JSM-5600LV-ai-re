@@ -28,7 +28,7 @@ Work from top to bottom. Stop at the first wrong value. All voltages are against
 |---|---|---|---|
 | 1 | Green CONT and BRT LEDs after power-on. They need no PC *[F: 0AA6]* | On | Go to 2. If on, go to 6 |
 | 2 | HJ1 pins 13–15 | 4.75 to 5.25 V | Cable, plug Q-8, filter board AF10, PS3. If it is low only with the panel plugged in: a short on HJ, D18 or C22 |
-| 3 | U6 pin 12 (reset) | Near 5 V | C16, U7, or HJ3 shorted |
+| 3 | U6 pin 12 (reset) | Near 5 V | The 47 µF 25 V capacitor at R4 (C16 or C18), U7, or HJ3 shorted |
 | 4 | X1 pin 8 | 19.66 MHz | X1 |
 | 5 | U6 pin 5, 6 or 7 (oscilloscope) | A 2 µs low pulse every 26.7 ms | U6 if 2 to 4 are good. LD2, LD4, R2 or U2 if the pulses are there but the LEDs are dark |
 | 6 | HJ1 pin 5 against 0 V, PC on | −3 to −12 V | PC port, cable, Q+7 pin 3 |

@@ -231,6 +231,15 @@ errors
 soak
        15513 keys and knob steps: 383 bytes too many, 0 missing
 
+queuebreak
+       knob step during key code: 274 cases, 54 with wrong bytes
+  ok   queue works again afterwards: 0 of 274 cases stay broken
+       knob step during version answer: 1150 cases, 222 with wrong bytes
+  ok   queue works again afterwards: 0 of 1150 cases stay broken
+
+outrace
+  ok   LED outputs with an interrupt inside the command: 0 wrong of 1916 cases
+
 coverage
        1073 of 1552 instructions executed. Never: 0146-014E 0180-0190 019C-01F4 021A-022A 0286-028E 02C0-02D2 02DC-0332 0358-0368 0392-0844 09FE 0A12 0D1C 0DF2
 

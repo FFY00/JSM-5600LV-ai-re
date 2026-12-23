@@ -82,6 +82,65 @@ Everything else in the ROM up to ~89A2 is reached from the reset vector (015E), 
 | F826 | Lock state |
 | F82F | Averaged gauge reading |
 | F849, F84A | Host HT permission, host reply |
+| F816 | Go: set to 1 to start a request, cleared when taken |
+| F83A | Timer busy: 1 while a software timer is armed, 0 when it has fired |
+
+Everything below was read from the code in this round. The serial block is taken straight from the interrupt handlers (proven); the single flags are named from how they are set and tested, and are marked inferred.
+
+### Serial driver (RS485)
+
+The token-bus driver uses two ring buffers and a small state, serviced by the receive handler at 847A and the transmit handler at 805C.
+
+| RAM | Meaning |
+|---|---|
+| F864[] | Transmit buffer (bytes to send) |
+| F85F, F861 | Transmit write index, and its saved start (F85F := F861 to rewind a frame) |
+| F860 | Transmit read index into F864 |
+| F862 | Transmit tail index; F85F ≤ F862 means nothing to send |
+| F863 | Transmit retry/timeout count |
+| F85E | Transmit active: 1 while a frame is going out |
+| F885[] | Receive buffer; the receive handler stores `RDR0` into F885[F8A5] |
+| F8A5 | Receive write index |
+| F8AC, F8AD | Receive read index, and the frame-start index |
+| F8A7 | Running checksum of the frame being received |
+| F8A8 | Receive byte count (limit ~0x5F) |
+| F8A9 | Node address of the current frame (0x20 = the master) |
+| F8AA | Byte countdown while sending, byte count while receiving |
+| F8AB | Current bus control byte: F0 token, FC/FA frame markers, F3 keep-alive |
+| F8AE | Keep-alive/frame counter, wraps at 10 |
+| F884 | Frame-ready flag, FF = idle |
+
+*[Proven: these are read and written only in the 847A, 805C, 6C74 and 7146 serial routines. The control-byte values match [the bus protocol](../../../Communication/inter-board-bus/README.md).]*
+
+### Counters
+
+| RAM | Meaning |
+|---|---|
+| F803 | Lamp blink phase, used as `(F803 / 5) & 1` by the lamp routine 18BE |
+| F825 | Sub-sequence counter, used as `F825 / 3` |
+| F80C, F80E | 16-bit time counters (F80E is compared against 300) |
+| F828, F7B0 | A 0–20 index and its saved copy |
+| F829, F82A, F82B | Tick counters incremented by the three timer callbacks (77B6, 7812, …) |
+
+### Plant inputs
+
+| RAM | Meaning |
+|---|---|
+| F840 | Airlock contact: 1 = closed (P3.3 low), read only when an airlock switch is enabled |
+| F846 | Stage type, values 0 to 4, set from a bus message in the 6F90–7090 handler |
+
+### Sequencing flags *[inferred from set/test sites]*
+
+Small flags that step the request and transition routines. Named from context, not proven.
+
+| RAM | Where | Likely meaning |
+|---|---|---|
+| F814, F815 | 150A request handler | request pending / request accepted |
+| F818, F819, F81D | 0D–0E pump-down | pump-down sub-steps (F81D counts up) |
+| F81C | 1B, 45 transitions | HV/LV phase, values 2 and 3 |
+| F827, F839, F841 | 08, 0F panel/edge | one-shot edge flags |
+| F7FA | 13 request | transition phase, values 0 to 2 |
+| F7F6, F7F7 | 18BE lamps | lamp sub-state |
 
 ### Timing constants
 

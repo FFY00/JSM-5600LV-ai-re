@@ -4,7 +4,7 @@ What owners of a JSM-5600, or of a close relative, reported on the web: faults, 
 
 **Most useful for this microscope:**
 
-1. **The diffusion pump heater is a plate of 100 V, 600 W, 10.5 cm.** That is 6 A and about 16.7 Ω *[calculated]*, so 8 A is enough for fuse F2. [Details](#diffusion-pump-heater)
+1. **The diffusion pump heater is a plate of 100 V, 600 W, 10.5 cm.** That is 6 A and about 16.7 Ω *[calculated]*, so 8 A is enough for fuse F2. A JSM-6360 paper measured **16 Ω** on a good one. [Details](#diffusion-pump-heater)
 2. **A JSM-5600LV that stayed in EVAC for an hour had a few dust fibres on the O-ring of the chamber.** Clean that ring before anything is taken apart. [Details](#it-never-becomes-ready)
 3. **On a healthy one, PRE EVAC and EVAC took 2 minutes each.**
 4. **Real values for the two vacuum set points exist,** from a JSM-5800LV: TP1 2.754, TP2 1.584. [Details](#set-points-tp1-and-tp2)
@@ -45,6 +45,26 @@ JEOL's service report for the JSM-5800LV gave "TP1 set to 2.754, TP2 set to 1.58
 
 TP1 lies inside our range. TP2 lies 0.016 V below it, which resistor tolerance can explain. So the board of the 5800LV very probably works the same way. *[I]* **These are values to compare with, not values to set:** each gauge differs, and turning a set point hides a leak. Write down [your own TP1, TP2 and TP3](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) first.
 
+### Filaments burning out after a new PC
+
+From the [JSM-6360 paper](https://m.anytesting.com/news/1950050.html). *[relative, first-hand]*
+
+- After the PC was replaced, new filaments burned out at once. At each start the program set the filament to its **maximum, more than 130 µA** load current.
+- The cause was the settings of the new PC. Setting it up to match the microscope cured it.
+- Until then they turned the heating down by hand at every start, to under 80 µA. They say that a filament then lasts up to 500 hours instead of about 100.
+
+**For us:** after changing the PC or its files, look at the load current as soon as HT is on, and be ready to turn the heating down. *[I]*
+
+### Stuck X motor on a JSM-6360
+
+From the same paper. *[relative, first-hand]*
+
+- The X motor stopped obeying the program, and a new one failed the same way later. They blame jumps by double click that run past the end of travel.
+- It often came back after hours with the power on. If not, they swapped the X and Y plugs at the back, moved the axis out of the bad place, swapped them back and initialised all axes.
+- **Do not copy the swap** without checking the plugs and limit switches first. With swapped plugs the program moves the wrong axis. *[I]*
+- Their prevention: move with the arrows at the picture's edge, and go to the centre before switching off.
+- Turn Z with the chamber open to air. Under vacuum it is stiffer, and the circlip of its drive came off.
+
 ### Diffusion pump heater
 
 | Date and subject | Machine | What it says |
@@ -54,7 +74,8 @@ TP1 lies inside our range. TP2 lies 0.016 V below it, which resistor tolerance c
 | [20 Aug 2012](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive12.txt), "jet assembly" | 6060 | A 4-inch JEOL pump. Its aluminium screws seized in the jet stack when it was taken apart. Later filled with 100 ml of Santovac 5 |
 | [19 Jul 2017](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive17.txt), "JEOL 840A help needed" | 840A, advice | **Heaters often short to earth when water keeps running after switching off.** The cold pump gathers dew, and it drips on the heater. Test: plug out, measure from each heater pin to earth |
 
-- 600 W at 100 V is **6 A and 16.7 Ω** when hot. *[C]* Cold it can read less. Nearly open, or a low value to earth, means a broken heater.
+- A [paper on a JSM-6360](https://m.anytesting.com/news/1950050.html) gives **16 Ω** for a good heater and **100 V** at its plug. Theirs had failed, read 0 Ω, and the PC showed "DP HEATER FAULT". They measured with the pump at room temperature and the white ceramic plug pulled.
+- 600 W at 100 V is **6 A and 16.7 Ω** when hot. *[C]* The two agree. Cold it can read less. Nearly open, or a low value to earth, means a broken heater.
 - **Fuse F2:** the drawing says 8 A, the manual 10 A. 6 A fits the [lower value](../Boards/AA-power-supply/1-distribution.md#fuses-in-the-unit) well. The heater alone gives no reason to fit 10 A.
 - The 6400 part has nearly the same size and the same power, but **needs 200 V. At 100 V it gives only a quarter of the heat,** and the pump would not get hot. *[C]*
 - A Chinese forum report on a JSM-5610 tells of a home-made heater. [See below](#other-reports-from-the-web).
@@ -169,7 +190,8 @@ A 5600LV column, gun, sample chamber and detector that work with supplies made b
 |---|---|---|---|
 | [Chinese instrument forum](https://bbs.instrument.com.cn/topic/2041198) | 5610 | Breaker tripped at switch-on because the DP heater had burnt. After a home-made heater was fitted: "DP HEATER FAULT", noisy picture, load current 23 to 25 µA where 65 to 75 µA was usual. A reply claims that the heater is a PTC type | Search result text only, the site refuses automatic reading. The PTC claim is **not supported** by the plate marking above |
 | [Paper on faults of a JSM-5600LV](https://faculty.dlut.edu.cn/2001011058/zh_CN/lwcg/740402/content/147026.htm), Dalian University of Technology, 2013 | **5600LV** | Upkeep and common faults. 实验室科学 vol. 16 no. 4, pages 180 to 182 | Abstract only. **The best paper still to get,** for example through a library |
-| [Paper on faults of a JSM-6360](https://search.napstic.cn/literature/periodical/010lhjy-wl202408016), 2024 | 6360 | Filaments burning too early, X and Y motors not turning, circlip of the Z rotation falling off, damaged DP heater | Abstract only |
+| [Paper on faults of a JSM-6360](https://m.anytesting.com/news/1950050.html), 2024, full text on a news site ([journal page](https://www.mat-test.com/cn/article/id/1020deca-cf5f-41d7-89cd-a41ed31aa5b2)) | 6360 | [Filaments that burn out at once](#filaments-burning-out-after-a-new-pc), [stuck X motor](#stuck-x-motor-on-a-jsm-6360), [dead pump heater](#diffusion-pump-heater), loose circlip on the Z drive | First-hand, read |
+| Paper on daily care and faults of a **JSM-5610LV**, 2008, 分析测试技术与仪器, vol. 14 no. 2, pages 125 to 126 | 5610LV | Not known | Title only, from the [reference list of another paper](http://dianda.cqvip.com/Qikan/Article/Detail?id=7102890463). Ask a library |
 | [Paper on a JSM-35C](https://www.sciengine.com/parse/pdf/1006-3757/6588159671824AE192238811224B6C1E.pdf), 2003 | 35C, much older | Stopped 30 minutes after each start. A broken contact in the thermostat of the diffusion pump. Also a slipping pump belt, and a dead transistor in the photomultiplier supply | First-hand, read |
 
 ## Machines for sale

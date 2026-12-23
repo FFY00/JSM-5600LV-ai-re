@@ -18,6 +18,9 @@ What JEOL published about the JSM-5600 and its relatives, and what can be read f
 | JEOL Europe: [5600](http://web.archive.org/web/20010513065526/http://www.jeoleuro.com:80/instr/sem/consem.htm) and [5600LV](http://web.archive.org/web/20010513211958/http://www.jeoleuro.com:80/instr/sem/lwsem.htm) | JEOL Europe, 1999-12-30 | Main data. Beam alignment is electronic on the 5600 and mechanical on the 5500. The motor stage is an option | JEOL documents |
 | [Product page JSM-5610/5610LV](http://web.archive.org/web/20020110054850/http://www.jeol.co.jp:80/hi-performance/sem/jsm5600.html), in Japanese | JEOL, archived 2002-01-10, unchanged until October 2002, gone by August 2003 | 3.0 nm, 4.5 nm in low vacuum. 0.5 to 30 kV in 53 steps. ×18 to ×300,000. Stage X 80, Y 40, Z 5 to 48 mm, tilt −10 to 90°. Windows 2000, network | JEOL document. Successor. The kV steps, magnification and stage [are ours](../Documents/manuals.md#speed-and-limits) |
 | [User manual JSM-5600](https://www.msre.kumamoto-u.ac.jp/wp/wp-content/uploads/2021/08/sem_jsm5600.pdf), in Japanese | Kumamoto University, 2005-08-01 | [Compared below](#the-kumamoto-manual-against-ours) | First-hand. **Same model without low vacuum** |
+| [Operating manual](https://www2.kanazawa-it.ac.jp/eco/jsm5610.pdf) and [filament change](https://www2.kanazawa-it.ac.jp/eco/filament.pdf) of a JSM-5610, 5 and 7 scanned pages with photos, in Japanese | Laboratory at Kanazawa Institute of Technology, 2012, scanned in 2024 | [Details below](#the-kanazawa-manual-jsm-5610) | First-hand. Successor, nearly the same machine and program |
+| Japanese product page of 2001, and Analytical News 41 to 67 | JEOL | [Details on the parts page](parts-and-drawings.md). In March 2001 JEOL gave the **5600LV 4.5 nm** in low vacuum. No article about the 5600 in any issue | JEOL document |
+| [Filament change tool](https://www.jeol.co.jp/products/supplies/32_filament_exchangetool.html), part 781186714, and [cap remover](https://www.jeol.co.jp/products/supplies/35_wehnelt_tool.html), part 783119682 | JEOL, read 2026 | Both name the 5600. **Cap and filament are the same from the T series and 5000 series up to the IT500** | JEOL document. So filaments for new small JEOL SEMs should fit *[I]* |
 | "Circuit Diagrams" for the 5500, 5510, 5600 and 5610 | JEOL, printed book | Only [a photo in an advert](parts-and-drawings.md#photos-in-sale-listings) | It exists. No scan found |
 
 ### JEOL's brochure and pages against our manual
@@ -25,7 +28,7 @@ What JEOL published about the JSM-5600 and its relatives, and what can be read f
 | Point | JEOL's papers | [Our manual](../Documents/manuals.md#speed-and-limits) | Result |
 |---|---|---|---|
 | Resolution | 3.5 nm | 3.5 nm | Agree |
-| Resolution in low vacuum | 5.5 nm in October 1997, **5.0 nm** from November 1997 on | 5.0 nm | Agree. The 5.5 nm was early |
+| Resolution in low vacuum | 5.5 nm in October 1997, **5.0 nm** from November 1997, 4.5 nm in Japan in 2001 | 5.0 nm | JEOL changed the figure over the years |
 | Working distance for these values | 8 mm high vacuum, 5 mm low vacuum | 6 mm and 8 mm | Differ, no effect on repair |
 | Low vacuum | About 6 to 270 Pa in the brochure, 1 to 270 Pa at JEOL Europe | 10 to 270 Pa, and a fixed 1 Pa | Different ways to count |
 | Voltage | 0.1 kV steps to 3 kV, then 1 kV | Same, 53 steps | Agree. One European page says 0.3 kV for the 5600. The others say 0.5 |
@@ -57,6 +60,19 @@ What JEOL published about the JSM-5600 and its relatives, and what can be read f
 | Water failure | **Nothing** | [Contradicts itself](cooling-water.md) | Not settled here |
 | Mains | Breaker always on, one phase 100 V | 100 V | Agree |
 | MO disk | Saving straight to it can crash the PC. Save on the hard disk, then copy | | New |
+
+### The Kanazawa manual, JSM-5610
+
+What it adds to our manuals:
+
+- **The PC does not start unless the microscope is on.**
+- Water first, then the wall switch, then the key. Ready after about 20 minutes. **After switching off, let the water run for about 20 minutes.**
+- Motor stage: sometimes X and Y do not move at first, and begin to move after some time. Until then they turn the knobs by hand. A [JSM-6360 did the same](owners-and-repairs.md#stuck-x-motor-on-a-jsm-6360).
+- **Filament change:** wait 30 to 60 minutes after it burns out. Wipe the O-ring of the gun with ethanol, **never with acetone.** The metal cap may be cleaned with acetone or methanol. The cap fits in one position only.
+- **Heating:** there are two bright points. Stop a little before the second. At the yellow bar it is too much. This agrees with [our manual](../Documents/manuals.md).
+- **Alignment:** tilt X, Y, X at spot size 30. Then shift X, Y, X at spot size 90. Then tilt again at 30.
+- The automatic alignment works, but the picture is poorer than after doing it by hand. *[their experience]*
+- A screen picture shows a load current of **48 µA** with the heating set.
 
 ## Relatives, same family
 
@@ -106,4 +122,6 @@ In `Research/downloads/jeol-documents/`, not in the repository. The sources are 
 | `uow.pdf` | Brochure JSM-6490 | `e3978dae5424b817c724227f1034473e3e7833dfc605dd9b80dece6b0e403433` |
 | `m7100.pdf` | Manual JSM-7100F | `e36518eac99a982332235a2d06007e7e0c421dfda058141b2ce8fc9f0eb7c210` |
 | `t220.pdf` | Manual JSM-T220A/T330A | `773c82a2c01458b5abfeabcdd28f551f1ee5437bd5a8381121d1301fdfb10a0d` |
+| `jsm5610.pdf` | Kanazawa, operating manual | `8c774a7faf533de1fb9edda0b0855542bb32396f73c79a953f904929c7a47ac1` |
+| `filament.pdf` | Kanazawa, filament change | `7742edc697759f79d4e7e78b7d60a10ad5daf01e936ec46ecbca9f49c16383a8` |
 | `sc.pdf` | [Paper on a JSM-35C](owners-and-repairs.md#other-reports-from-the-web) | `6f74dcf5924e4155b1c60255b227a0b77a30eaf024d73cae0cc6e153620535cd` |

@@ -79,6 +79,23 @@ python3 tools/check_dump.py NEW.bin
 
 Two reads years apart failed in the same way, so suspect this chip's pin or its contact first.
 
+### Finding a pin on the chip
+
+With the lettering upright and seen from above, the pin 1 dot is at the top centre and the numbers run counter-clockwise. **A10 (67) is the 8th pin from the top on the right side.** On the board the chip sits turned 90° clockwise. *[Manual, figure 1-3; photo of the FH board]*
+
+| Corner, lettering upright | Pin | In the read | On the FH board (sheet 44) | Worked in both reads? |
+|---|---|---|---|---|
+| Top left | 11 | not used | ALS lamp | not tested |
+| | **12** | VPP | **CPU reset** | likely, not proven |
+| Bottom left | 32 | A16 | lowest select bit of the input groups | yes |
+| | 33 | not used | not connected | not tested |
+| Bottom right | 53 | not used | RP2 running | not tested |
+| | 54 | not used | SL1 monitor | not tested |
+| Top right | 74 | A4 | V7 driver | yes |
+| | 75 | A3 | V6 driver | yes |
+
+No corner pin can cause the A10 fault.
+
 ### With a pull-up resistor on A10
 
 **Idea:** the lower half is already known, so one read with A10 held high gives the other half. Not tried yet.

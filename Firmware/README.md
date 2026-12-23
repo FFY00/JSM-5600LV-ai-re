@@ -30,6 +30,7 @@ The `.HEX` files in `Firmware (terminus)/` are not copied, because each one hold
 | [BJ](#board-bj) | HT I/O B. | PP02122-4 | 15–17 (PDF page 18) | [column_overview_1](../../Documentation/Board%20Mapping/column_overview_1_annotated.jpg) |
 | [CD](#board-cd) | EOS I/O B. | PP02161-2 | 19–23 (PDF page 22) | [operation_overview_1](../../Documentation/Board%20Mapping/operation_overview_1_annotated.jpg) |
 | [CH](#board-ch) | SCAN GEN. B. | PP02134-3 | 35–38 (PDF page 38) | [operation_overview_1](../../Documentation/Board%20Mapping/operation_overview_1_annotated.jpg) |
+| [EF](#board-ef) | Motor stage board (Deben), Filipe's machine only | PP02146-2 | 76–77 (PDF page 79) | [Overview EF EH CF](../../Documentation/Board%20Close-ups%20%28FFY00%29/Overview%20EF%20EH%20CF.jpg) |
 | [ES](#board-es) | ESITF CTRL B. (ESITF option) | PP02321-0 | 75 (PDF page 78) | [operation_overview_3](../../Documentation/Board%20Mapping/operation_overview_3_annotated.jpg) |
 | [FH](#board-fh) | EVAC. CTRL B. | PP02151-6 | 44–46 (PDF page 47) | [column_overview_1](../../Documentation/Board%20Mapping/column_overview_1_annotated.jpg) |
 | [FP](#board-fp) | LV CTRL B. | PP02213-3 | 59–60 (PDF page 62) | [column_overview_1](../../Documentation/Board%20Mapping/column_overview_1_annotated.jpg) |
@@ -37,7 +38,7 @@ The `.HEX` files in `Firmware (terminus)/` are not copied, because each one hold
 | [NM](#board-nm) | FIS CPU (from its chip labels) | PP02181-4 | not listed in the contents | [operation_overview_1](../../Documentation/Board%20Mapping/operation_overview_1_annotated.jpg) |
 | [NP](#board-np) | FIS B. | PP02182-3 | 49–56 (PDF page 52) | [operation_overview_1](../../Documentation/Board%20Mapping/operation_overview_1_annotated.jpg) |
 
-Names and sheets come from the contents pages of the 1998 schematics PDF in `Documentation/`. The numbers in the table are from terminus. **Filipe's machine differs:** NP is PP02183-1, the board on sheets 49–56, and there is no NM. See [the photo page](../sem-ffy00-photos.md#boards).
+Names and sheets come from the contents pages of the 1998 schematics PDF in `Documentation/`. The numbers in the table are from terminus, except EF. **Filipe's machine differs:** NP is PP02183-1, the board on sheets 49–56, and there is no NM. See [the photo page](../sem-ffy00-photos.md#boards).
 
 ## Things to know
 
@@ -51,6 +52,7 @@ Names and sheets come from the contents pages of the 1998 schematics PDF in `Doc
 - **The font dump (NP U70) has a doubtful start:** in 0x0000–0x00D7, data line D5 is always 1. In 181 of these bytes terminus U66 has a 0 there, and that is the only difference between the two files. The inverted copy of the same characters at 0x0400 does not show the change either. So this is most likely a bad contact at the start of the read, affecting character codes 00–1A. Read the chip again. Until then, `terminus/NP/FIS-FONT-NP-U66-V1.00-TR0101-003.bin` very likely has the right bytes.
 - **V50-AUTO V2.05 (CD U22 and U23) is complete, with a small doubtful start in U23:** both files are 64 KB, and joined with U22 first (E0000–FFFFF) the start jump at FFFF0 leads to FAD50. In the first 37 bytes of U23, data line D5 is always 1, the same fault as in the NP U70 dump. It only garbles the text at the start (`19 aPr 2002`, `AuTo fUnCtIoN` instead of capitals). The program code starts later, at offset 0x78 of the joined file, so it can be used as it is.
 - **V50-AUTO V2.05 calls itself 2.03:** the text inside reads `19 APR 2002`, `JSM-5610` and `Version  2.03`, but both labels say 2.05. The last digit is in U22, which reads well there, so it is probably what the chip really holds. Why it differs is unknown.
+- **JV4.01 (EF IC4) is 6809-type code:** the start address at FFFE is 3000, and the first instructions there set up the stack at 2FFF. 68 of the 80 routines that are called more than once start right after a return instruction, which a bad read would break. The file covers the whole 64 KB address range. Only 1000–1016 (zeros), 3000–AF57 and the vectors at the end are used. The rest reads FF.
 
 ## Version records inside the programs
 
@@ -122,6 +124,17 @@ SCAN GEN. B. Labels are visible in [CH.jpg](../../Documentation/Board%20Close-up
 | [CH-U29-PA00422A.jed](terminus/CH/CH-U29-PA00422A.jed) | terminus | [CH-U29.JED](../../Firmware%20%28terminus%29/CH-U29.JED) | CH U29 PA00422A | GAL16V8D logic chip |  |
 | [CH-U34-PA00497A.jed](terminus/CH/CH-U34-PA00497A.jed) | terminus | [CH-U34.JED](../../Firmware%20%28terminus%29/CH-U34.JED) | CH U34 PA00497A | GAL16V8D logic chip |  |
 | [CH-U35-PA00498A.jed](terminus/CH/CH-U35-PA00498A.jed) | terminus | [CH-U35.JED](../../Firmware%20%28terminus%29/CH-U35.JED) | CH U35 PA00498A | GAL16V8D logic chip |  |
+
+## Board EF
+
+- Name on schematic: motor stage board, made by Deben. Filipe's machine only, there is no terminus photo or dump
+- Circuit board number: PP02146-2, with EH (PP02147-1) mounted on it
+- Schematic sheets: 76–77 (PDF page 79)
+- Photos: [EF EH](../../Documentation/Board%20Close-ups%20%28FFY00%29/EF%20EH.jpg) (board), [Overview EF EH CF](../../Documentation/Board%20Close-ups%20%28FFY00%29/Overview%20EF%20EH%20CF.jpg) (where it is)
+
+| File | Source | Original | Label text | Chip | Note |
+|---|---|---|---|---|---|
+| [JV4.01-EF-IC4.bin](FFY00/EF/JV4.01-EF-IC4.bin) | FFY00 | [JV4.01.bin](../../Firmware%20%28FFY00%29/JV4.01.bin) | JV4.01 | EPROM, 64 KB (28 pins, type hidden by the label) | Program for a 6809-type processor, no sign of a bad read, see Things to know. Label and position confirmed by photo. |
 
 ## Board ES
 

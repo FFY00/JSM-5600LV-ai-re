@@ -1,0 +1,31 @@
+== ACU-AT-U22-PA00490  (simple mode)
+!nWR_U21     = !nCD1 & !nWE & !A7 & !A6 & A5 & !A4 & A3 & !A2
+!nVERT_CS    = !nCD1 & !nWE & !A7 & !A6 & A5 & !A4 & !A3 & !A2
+!nHOR_CS     = !nCD1 & !nWE & !A7 & !A6 & !A5 & A4 & !A3 & !A2
+!nVERT_UPD   = !nCD1 & !A7 & !A6 & A5 & !A4 & A3 & !A2
+!nHOR_UPD    = !nCD1 & !A7 & !A6 & !A5 & A4 & A3 & !A2
+
+== ACU-AT-U23-PA00491  (simple mode)
+!nWR_RELAYS  = !nCD2 & !nWE & !A7 & !A6 & !A5 & !A4 & !A3 & !A2
+!nRD_STATUS  = !nCD2 & !nRD & A7 & !A6 & !A5 & !A4 & !A3 & !A2
+!nRD_DIPSW   = !nRD & !A7 & !A6 & !A5 & !A4 & !A3 & !A2 & !nCD0
+!nWR_24V     = !nWE & A7 & !A6 & !A5 & !A4 & !A3 & !A2 & !nCD0
+
+== ACU-AT-U36-PA00492  (simple mode)
+!nEXT_RD     = EXT & !nRD
+!nEXT_WE     = EXT & !nWE
+!nEXT_AL     = EXT & !nAL
+!nINT_RD     = !EXT & !nRD
+!nINT_WE     = !EXT & !nWE
+!nINT_AL     = !EXT & !nAL
+!nEXT_CD     = EXT & !ADD3 & ADD2 & ADD1 & ADD0
+!nINT_ENA    = !EXT & !ADD3 & !ADD0
+             # !EXT & !ADD3 & !ADD1
+             # !EXT & !ADD3 & !ADD2
+
+== ACU-AT-U37-PA00493  (simple mode)
+!nCD3        = !ADD3 & !ADD2 & ADD1 & ADD0 & !nINT_ENA
+!nCD2        = !ADD3 & !ADD2 & ADD1 & !ADD0 & !nINT_ENA
+!nCD1        = !ADD3 & !ADD2 & !ADD1 & ADD0 & !nINT_ENA
+!nCD0        = !ADD3 & !ADD2 & !ADD1 & !ADD0 & !nINT_ENA
+

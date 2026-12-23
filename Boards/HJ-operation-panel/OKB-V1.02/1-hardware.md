@@ -16,14 +16,14 @@ flowchart LR
 U6 is a Hitachi H8/330 (HD6473308) with program memory inside. *[S: 80]* The sheet shows an H8/338 crossed out in revision D (1998-01-21). The program fits the H8/330: its RAM starts at FD80 and the A/D interrupt uses vector 30. *[F: 003C, 119A]*
 
 - **Clock:** X1, 19.6608 MHz. The MCU runs at half of that, 9.8304 MHz. *[S: 80]*
-- **Reset:** R4 and C16 through U7 to pin 12. Shorting HJ3 pins 1 and 3 (TP11, TP12) resets the panel. *[S: 80]*
+- **Reset:** R4 (10 kΩ) and C16 (47 µF) through U7 to pin 12. The panel starts roughly half a second after its supply comes on. *[C]* Shorting HJ3 pins 1 and 3 (TP11, TP12) resets it. *[S: 80]*
 - **No watchdog is used.** A hung program stays hung until reset or power-off. *[F: 0AD2]*
 
 ## Pins
 
 ### LEDs
 
-A low pin lights the LED, through buffers U1–U4. *[S: 80; F: 0F12; E: `leds`]*
+A low pin lights the LED, through buffers U1–U4. *[S: 80; F: 0F12; E: `leds`]* All of them light for about 0.2 ms at reset, too short to see. *[E: `errors`]*
 
 | LED | Port | Pin | | LED | Port | Pin |
 |---|---|---|---|---|---|---|
@@ -53,11 +53,13 @@ The MCU pulls one column low at a time and reads six rows. A pressed key reads l
 | R5 | P4.4, 56 | SCAN4 (S7, D7) `08` | AUTO STIG (S4, D4) `0F` | PHOTO (S1, D2) `0A` |
 | R6 | P4.5, 57 | FREEZE (S6, D6) `09` | AUTO FOCUS (S5, D5) `10` | none |
 
+Each scan pulls a column low for only about 2 µs, once every 26.7 ms. With a key held in that column it lasts about 10 µs, because the firmware reads the rows twice and drops the column if the readings differ. *[F: 0BC2; E]* A meter cannot see these pulses. Use an oscilloscope.
+
 The number in code style is the byte sent to the PC, in hex. *[F: 0D20–0DC8; E: `keys`]* S6, S16 and S18 are hard to read on the scan. Check them on the board before ordering or removing parts.
 
 ### Knobs
 
-Each knob is an RE20F encoder with two outputs, A and B. Both have a 10 kΩ pull-up (RB9, RB11), a 1 kΩ and 0.1 µF filter, and an inverter (U5, U8). A falling edge of A at the MCU causes an interrupt, which then reads B for the direction. *[S: 80; F: 0B1C, 0B62, 0B92, 0C98, 0CC8]*
+Each knob is an RE20F encoder with two outputs, A and B. Both have a 10 kΩ pull-up (RB9, RB11), a 1 kΩ and 0.1 µF filter, and an inverter (U5, U8). A falling edge of A at the MCU (rising at the encoder) causes an interrupt, which then reads B for the direction. *[S: 80; F: 0B1C, 0B62, 0B92, 0C98, 0CC8]*
 
 | Knob | Part | A | B | B high | B low |
 |---|---|---|---|---|---|
@@ -66,6 +68,9 @@ Each knob is an RE20F encoder with two outputs, A and B. Both have a 10 kΩ pull
 | Magnification | S17 | P9.0 / IRQ2, pin 32 | P6.2, pin 35 | `24` | `25` |
 | Focus | S10 | P9.1 / IRQ1, pin 31 | P6.3, pin 36 | `26` | `27` |
 
+- The encoders have their own +5 V pin, so they are probably electronic (optical or magnetic) and not plain contacts. *[I]*
+- If their outputs can only pull low, the filter rises about ten times slower than it falls (1.1 ms against 0.1 ms). Above very roughly 300 to 700 steps per second, one direction could then be read as the other. *[C, I]*
+
 ### Joystick
 
 VR1 (RKJXB12D-A, 10 kΩ) on HJ2. *[S: 80]*
@@ -73,11 +78,12 @@ VR1 (RKJXB12D-A, 10 kΩ) on HJ2. *[S: 80]*
 | HJ2 pin | Signal | MCU |
 |---|---|---|
 | 5 | +5 V | |
-| 4 | Wiper | AN1, pin 44 |
-| 3, 2 | Wiper | AN0, pin 43 |
+| 4 | Wiper, yellow wire | AN1, pin 44 |
+| 3 | Not connected on the board | |
+| 2 | Wiper, red wire | AN0, pin 43 |
 | 1 | 0 V | |
 
-By how the PC uses the codes, AN0 is left/right and AN1 is front/back. *[D]* The sheet labels pin 2 IMAGE-Y, which does not fit. [Open question 1](3-troubleshooting.md#open-questions) settles it.
+By how the PC uses the codes, AN0 is left/right and AN1 is front/back. *[D]* The sheet has four labels for five pins, and the one nearest pin 2 is IMAGE-Y, which does not fit. [Open question 1](3-troubleshooting.md#open-questions) settles it.
 
 ### Serial port
 
@@ -92,7 +98,28 @@ U9 is a MAX238. *[S: 80]*
 | DSR | P3.5, pin 84 | **from U9** | **Driven low** |
 | CTS | P3.6, pin 1 | **from U9** | **Driven low** |
 
-**DSR and CTS have two drivers.** All of port 3 is set as output. *[F: 0AE2; E: `power`]* U9 outputs a high there when the PC line is inactive or unplugged. `OKB.EXE` switches those lines off, so this is probably the normal state. *[D: 404270; I]* The firmware never reads them, so it works anyway. A failed U6 or U9 could be a result, but there is no evidence of one. *[I]*
+**DSR and CTS have two drivers.** All of port 3 is set as output. *[F: 0AE2; E: `power`]* U9 outputs a high there when the PC line is inactive or unplugged. `OKB.EXE` 5.26 switches those lines off, so with it this is probably the normal state. *[D: 404270; I]* Version 4.04 leaves them at the Windows default, probably on. The two chips then agree. *[D: 404180 in 4.04; I]* The firmware never reads them, so it works anyway. A failed U6 or U9 could be a result, but there is no evidence of one. *[I]*
+
+## Expected voltages
+
+All against 0 V (HJ1 pins 1–3). Calculated or typical for the part, not measured. *[C, I]*
+
+| Point | Expected |
+|---|---|
+| HJ1 pins 13–15 | 4.75 to 5.25 V |
+| U6 pin 12 (reset) | Near 5 V, low only for the first half second |
+| X1 pin 8 | 19.66 MHz square wave |
+| U9 pin 11 / pin 15 | About +7 to +10 V / −7 to −10 V |
+| HJ1 pin 6 (TXD), panel idle | −5 to −10 V. Pulses positive for 1 ms for each byte |
+| HJ1 pin 5 (RXD), PC connected, idle | −3 to −12 V. Near 0 V means no PC or a broken wire |
+| U6 pins 22 and 21 (TXD, RXD), idle | Near 5 V |
+| U6 port pin of an LED | On: below 0.5 V. Off: above 4 V |
+| Buffer output of an LED | On: below 0.5 V. Off: about 1 to 2 V, because of the 2.2 kΩ |
+| Across the 47 Ω of a lit key | About 0.5 to 1 V |
+| U6 row pins 52–57 | Near 5 V. Pulses down to about 0.7 V while a key in that row is held |
+| Encoder outputs A and B, turned slowly | Change between below 0.5 V and above 4 V |
+| HJ2 pins 2 and 4, joystick at rest | 2.0 to 3.0 V, best 2.5 V |
+| HJ2 pins 2 and 4, at the ends | Below 1.0 V and above 4.0 V, otherwise the fast speed is never reached |
 
 ## Cable and supply
 

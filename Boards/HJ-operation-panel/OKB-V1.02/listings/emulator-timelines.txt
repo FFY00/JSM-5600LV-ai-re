@@ -1,10 +1,14 @@
+Results of tools/okb_sim.py, one block per scenario.
+
 power
   sent: 5.2 ms 3C, 20.2 ms 34, 40.2 ms 40
   ok   start-up bytes: 3C 34 40
   ok   LEDs: all keys off, green pair on
   ok   port 3: P3.7 and P3.4 high, P3.6 and P3.5 driven low (9F)
+
 version
   ok   reply to FF: FF 31 30 32 39 37 31 32 30 32  longest queue 8 of 9
+
 keys
   ok   VIEW: 04 after 74 ms
   ok   SCAN1: 05 after 74 ms
@@ -23,11 +27,13 @@ keys
   ok   R: 02 after 74 ms
   ok   F_SFT: 03 after 74 ms
   ok   PHOTO: 0A after 74 ms
+
 twokeys
   ok   same column: (nothing)
        then one released: 05
   ok   two columns: last scanned wins: 00
        INST_MAG stuck, then VIEW, then INST_MAG released: 0C 04
+
 short
        pressed  20 ms: seen 0 of 20
        pressed  50 ms: seen 0 of 20
@@ -36,11 +42,24 @@ short
        pressed  80 ms: seen 20 of 20
        pressed  90 ms: seen 20 of 20
        pressed 100 ms: seen 20 of 20
+
+bounce
+       contact opens for  1 ms: VIEW sent twice in 2 of 40
+       contact opens for  5 ms: VIEW sent twice in 8 of 40
+       contact opens for 13 ms: VIEW sent twice in 19 of 40
+       contact opens for 27 ms: VIEW sent twice in 40 of 40
+       contact opens for 40 ms: VIEW sent twice in 40 of 40
+
+rollover
+       900 times: sent 00: 838, sent 04: 62
+  ok   wrong key only if the scan ends at: 0CFC 0D00 0D02 0D04 0D06
+
 knobs
   ok   STG-X: B high, then B low: 20 21
   ok   STG-Y: B high, then B low: 22 23
   ok   MAG: B high, then B low: 24 25
   ok   FOCUS: B high, then B low: 26 27
+
 fast
        FOCUS  200 steps/s: 110 of 100 reached the PC
        FOCUS  500 steps/s: 260 of 250 reached the PC
@@ -48,6 +67,7 @@ fast
        FOCUS 1000 steps/s: 486 of 500 reached the PC
        FOCUS 1500 steps/s: 485 of 750 reached the PC
        FOCUS 3000 steps/s: 490 of 1500 reached the PC
+
 joystick
   ok   AN0=  0 AN1=128: 30 38  back to centre: 30 40
   ok   AN0= 70 AN1=128: 30  back to centre: 40
@@ -70,6 +90,7 @@ joystick
   ok   AN0=255 AN1=180: 31 37 39  back to centre: 37 31 40
   ok   AN0=180 AN1=255: 33 37 3B  back to centre: 37 33 40
        AN0 changes code at (of 255): [(51, '30'), (102, '40'), (154, '31'), (205, '39')]
+
 leds
   ok   XY: 01 on, 00 off
   ok   TZ: 03 on, 02 off
@@ -89,8 +110,10 @@ leds
   ok   AT_STIG: 1F on, 1E off
   ok   AT_FC: 21 on, 20 off
   ok   22 to FE: ignored
+
 burst
   ok   600 bytes without a pause: 600 LED changes, 0 overruns
+
 stuck
        SCAN1 stuck, XY pressed: 00, released: 05
        SCAN1 stuck, VIEW pressed: (nothing), released: 05
@@ -98,27 +121,125 @@ stuck
        INST_MAG stuck, XY pressed: 00, released: 0C
        XY stuck, SCAN1 pressed: (nothing), released: (nothing)
        XY stuck, STIG pressed: (nothing), released: (nothing)
+
 txrace
        transmitter takes over the byte after    0 clocks (0.0 us): VIEW sends 04 04 00 00 00 00 00 3C 34 40 04
        transmitter takes over the byte after   16 clocks (1.6 us): VIEW sends 04 04 00 00 00 00 00 3C 34 40 04
-       transmitter takes over the byte after   32 clocks (3.3 us): VIEW sends 04 04 00 00 00 00 00 3C 34 40 04
-       transmitter takes over the byte after   48 clocks (4.9 us): VIEW sends 04 04
+       transmitter takes over the byte after   32 clocks (3.3 us): VIEW sends 04
+       transmitter takes over the byte after   48 clocks (4.9 us): VIEW sends 04
        transmitter takes over the byte after   64 clocks (6.5 us): VIEW sends 04
        transmitter takes over the byte after   80 clocks (8.1 us): VIEW sends 04
        transmitter takes over the byte after   96 clocks (9.8 us): VIEW sends 04
        transmitter takes over the byte after  128 clocks (13.0 us): VIEW sends 04
        transmitter takes over the byte after 1024 clocks (104.2 us): VIEW sends 04
+
 replay
        takeover after  128 clocks ( 13 us): 8000 steps, 15095 bytes, about 755 replays
        takeover after  256 clocks ( 26 us): 8000 steps, 8242 bytes, about 25 replays
        takeover after  512 clocks ( 52 us): 8000 steps, 8183 bytes, about 21 replays
        takeover after 1024 clocks (104 us): 8000 steps, 8183 bytes, about 21 replays
        example, one FOCUS step (26) after steps of the other knobs: 26 26 22 24 22 20 24 20 22 24 26
+
 overflow
        1 knob steps during the version reply: bytes lost in 1 of 10 queue positions, fewest sent 10 of 11
        2 knob steps during the version reply: bytes lost in 10 of 10 queue positions, fewest sent 2 of 12
        3 knob steps during the version reply: bytes lost in 10 of 10 queue positions, fewest sent 2 of 13
        4 knob steps during the version reply: bytes lost in 10 of 10 queue positions, fewest sent 3 of 14
        6 knob steps during the version reply: bytes lost in 10 of 10 queue positions, fewest sent 5 of 16
-lowest RAM address written: FD80
-all checks passed
+
+stoploss
+       FF sent around the release, 0 knob steps at the same time: stop code lost in 0 of 120
+       FF sent around the release, 1 knob steps at the same time: stop code lost in 0 of 120
+       FF sent around the release, 2 knob steps at the same time: stop code lost in 4 of 120
+
+cause
+       joystick task at 093A-094C: queue sent again 10 of 10  e.g. 26 26 24 20 22 24 20 22 24 20 26
+       joystick task at 094E-0952: correct 10 of 10
+       joystick task at 0954-096E: queue sent again 10 of 10  e.g. 26 26 24 20 22 24 20 22 24 20 26
+       joystick task at 0972-0976: doubled 10 of 10
+       joystick task at 0978-097E: correct 9 of 10, wrong byte 26 00 1 of 10
+       joystick task at 0980-0980: wrong byte 26 00 1 of 10
+       joystick task at 0982-0982: correct 1 of 10
+       joystick task at 0986-098E: correct 10 of 10
+       key scan at 093A-094C: correct 8 of 10, queue sent again 2 of 10  e.g. 26 26 24 20 22 24 20 22 24 20 26
+       key scan at 094E-0952: correct 10 of 10
+       key scan at 0954-096E: correct 8 of 10, queue sent again 2 of 10  e.g. 26 26 24 20 22 24 20 22 24 20 26
+       key scan at 0972-0976: correct 8 of 10, doubled 2 of 10
+       key scan at 0978-097E: correct 10 of 10
+       key scan at 0980-0982: correct 1 of 10
+       key scan at 0986-098E: correct 10 of 10
+       second FOCUS step at 093A-096E: correct 10 of 10
+       second FOCUS step at 0972-0976: correct 8 of 10, doubled 2 of 10
+       second FOCUS step at 0978-097E: correct 10 of 10
+       second FOCUS step at 0980-0982: correct 1 of 10
+       second FOCUS step at 0986-098E: correct 10 of 10
+
+timing
+       take-over after 64 clocks                   300 keys: 33 wrong. 1200 knob steps: 4 doubled, 118 replays
+       take-over after 128 clocks                  300 keys: 27 wrong. 1200 knob steps: 8 doubled, 136 replays
+       take-over after half a bit                  300 keys: 0 wrong. 1200 knob steps: 0 doubled, 2 replays
+       take-over after one bit                     300 keys: 0 wrong. 1200 knob steps: 0 doubled, 2 replays
+       take-over after next edge of the bit clock  300 keys: 0 wrong. 1200 knob steps: 9 doubled, 114 replays
+       take-over after next edge of the 16x clock  300 keys: 152 wrong. 1200 knob steps: 147 doubled, 457 replays
+
+putrace
+       at 09C2: key replaced by an old code 10 of 10
+       at 09C6: key replaced by an old code 10 of 10
+       at 09C8: key replaced by an old code 10 of 10
+       at 09CC: key lost 10 of 10
+       at 09D0: key lost 10 of 10
+       at 09D2: correct 9 of 10, step lost, receive buffer overwritten 1 of 10
+       at 09D6: correct 9 of 10, step lost, receive buffer overwritten 1 of 10
+       at 09D8: correct 9 of 10, step lost, receive buffer overwritten 1 of 10
+       at 09DA: step lost, receive buffer overwritten 1 of 1
+
+limits
+       interrupts off for at most 126 us (routine at 0336), knob direction read at most 115 us after the step
+  ok   stack: lowest FEC8, variables end at FE18
+       all knobs chattering,   500 edges/s: XY LED command done, VIEW sent, lowest stack FED4
+       all knobs chattering,  1000 edges/s: XY LED command done, VIEW sent, lowest stack FED6
+       all knobs chattering,  2000 edges/s: XY LED command done, VIEW NOT sent, lowest stack FED4
+       all knobs chattering, 10000 edges/s: XY LED command done, VIEW NOT sent, lowest stack FEC4
+       all knobs chattering, 30000 edges/s: XY LED command done, VIEW NOT sent, lowest stack FEA8
+       all knobs chattering, 50000 edges/s: XY LED command NOT done, VIEW NOT sent, lowest stack FDFA
+
+errors
+  ok   framing error: damaged 01 ignored, next 01 works
+  ok   receive line stuck low for 0.5 s: keys go on, LEDs work again afterwards
+       FF sent 1 times without a pause: FF 31 30 32 39 37 31 32 30 32
+       FF sent 2 times without a pause: FF 31 30 32 39 37 31 32 30 32 FF
+       FF sent 3 times without a pause: FF 31 30 32 39 37 31 32 30 32 FF FF
+  ok   second FF after 12 ms: 20 bytes
+       switched on with the joystick held: 3C 3A 32 36 39
+       switched on with VIEW held: 3C 34 40 04
+       all LEDs lit from reset until 0.23 ms
+
+coverage
+       1073 of 1552 instructions executed. Never: 0146-014E 0180-0190 019C-01F4 021A-022A 0286-028E 02C0-02D2 02DC-0332 0358-0368 0392-0844 09FE 0A12 0D1C 0DF2
+
+===== With the four bytes at 096E replaced by 00
+
+cause
+       joystick task at 093A-097E: correct 10 of 10
+       joystick task at 0980-0982: correct 1 of 10
+       joystick task at 0986-098E: correct 10 of 10
+       key scan at 093A-097E: correct 10 of 10
+       key scan at 0980-0982: correct 1 of 10
+       key scan at 0986-098E: correct 10 of 10
+       second FOCUS step at 093A-097E: correct 10 of 10
+       second FOCUS step at 0980-0982: correct 1 of 10
+       second FOCUS step at 0986-098E: correct 10 of 10
+
+timing
+       take-over after 64 clocks                   300 keys: 0 wrong. 1200 knob steps: 0 doubled, 0 replays
+       take-over after 128 clocks                  300 keys: 0 wrong. 1200 knob steps: 0 doubled, 0 replays
+       take-over after half a bit                  300 keys: 0 wrong. 1200 knob steps: 0 doubled, 0 replays
+       take-over after one bit                     300 keys: 0 wrong. 1200 knob steps: 0 doubled, 0 replays
+       take-over after next edge of the bit clock  300 keys: 0 wrong. 1200 knob steps: 0 doubled, 0 replays
+       take-over after next edge of the 16x clock  300 keys: 0 wrong. 1200 knob steps: 0 doubled, 0 replays
+
+replay
+       takeover after  128 clocks ( 13 us): 8000 steps, 8000 bytes, about 0 replays
+       takeover after  256 clocks ( 26 us): 8000 steps, 8000 bytes, about 0 replays
+       takeover after  512 clocks ( 52 us): 8000 steps, 8000 bytes, about 0 replays
+       takeover after 1024 clocks (104 us): 8000 steps, 8000 bytes, about 0 replays

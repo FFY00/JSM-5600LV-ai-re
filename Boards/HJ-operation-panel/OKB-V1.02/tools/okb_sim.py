@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Run the OKB V1.02 firmware in the emulator and check the documented behaviour.
-usage: okb_sim.py ROM.bin okb_board.so [scenario ...]      exit code 1 if a check fails"""
-import ctypes as C,random,sys
+usage: okb_sim.py ROM.bin okb_board.so [scenario ...]      exit code 1 if a check fails
+Scenarios are independent, so they can run side by side."""
+import ctypes as C,os,random,re,sys
 class Ev(C.Structure): _fields_=[('t',C.c_double),('kind',C.c_int),('a',C.c_int),('b',C.c_int)]
 rom=open(sys.argv[1],'rb').read()[:0x4000]
-E=C.CDLL(sys.argv[2]); E.emu_run.argtypes=[C.c_double]; E.emu_run.restype=E.emu_now.restype=C.c_double; E.emu_ev.restype=C.POINTER(Ev)
+E=C.CDLL(os.path.abspath(sys.argv[2])); E.emu_run.argtypes=[C.c_double]; E.emu_run.restype=E.emu_now.restype=E.okb_imax.restype=E.okb_latency.restype=C.c_double; E.emu_ev.restype=C.POINTER(Ev)
 KEYS={'VIEW':(0,0,4),'SCAN1':(0,1,5),'SCAN2':(0,2,6),'SCAN3':(0,3,7),'SCAN4':(0,4,8),'FREEZE':(0,5,9),
  'INST_MAG':(1,0,12),'COARSE':(1,1,13),'STIG':(1,2,11),'ACB':(1,3,14),'AT_STIG':(1,4,15),'AT_FC':(1,5,16),
  'XY':(2,0,0),'TZ':(2,1,1),'R':(2,2,2),'F_SFT':(2,3,3),'PHOTO':(2,4,10)}
@@ -76,19 +77,19 @@ def burst():
     run(.8); ck('600 bytes without a pause',len(ev(2,n))==600 and not ev(3,n),'%d LED changes, %d overruns'%(len(ev(2,n)),len(ev(3,n))))
 def txrace():
     for c in (0,16,32,48,64,80,96,128,1024):
-        E.okb_txdelay(c); boot(); n=E.emu_nev(); E.okb_key(*KEYS['VIEW'][:2],1); run(.3)
+        E.okb_tx(c,0); boot(); n=E.emu_nev(); E.okb_key(*KEYS['VIEW'][:2],1); run(.3)
         print('       transmitter takes over the byte after %4d clocks (%.1f us): VIEW sends %s'%(c,c/9.8304,hx(tx(n))))
-    E.okb_txdelay(1024)
+    E.okb_tx(1024,0)
 def replay():
     """single knob steps at random moments; more bytes than steps means the transmit queue was replayed"""
     for c in (128,256,512,1024):
-        random.seed(2); boot(); E.okb_txdelay(c); n=E.emu_nev(); N=8000; sent=0; events=0; last=n
+        random.seed(2); boot(); E.okb_tx(c,0); n=E.emu_nev(); N=8000; sent=0; events=0; last=n
         for i in range(N//100):
             for _ in range(100): E.okb_edge(1,3,1); run(random.uniform(.003,.015))
             r=tx(last); last=E.emu_nev(); sent+=len(r)
             if len(r)>100: events+=(len(r)-100)//9 or 1
         print('       takeover after %4d clocks (%3.0f us): %d steps, %d bytes, about %d replays'%(c,c/9.8304,N,sent,events))
-    E.okb_txdelay(1024)
+    E.okb_tx(1024,0)
     for i in range(3000):
         if i%300==0: boot()
         for k in ('STG-X','STG-Y','MAG','STG-Y','STG-X','MAG','STG-X','STG-Y','MAG'): E.okb_edge(*KNOBS[k][:2],1); run(random.uniform(.003,.005))
@@ -109,7 +110,125 @@ def overflow():
             run(.05); r=len(tx(n)); worst=min(worst,r)
             if r!=10+burst: lost.append(k)
         print('       %d knob steps during the version reply: bytes lost in %d of 10 queue positions, fewest sent %d of %d'%(burst,len(lost),worst,10+burst))
-ALL=[power,version,keys,twokeys,short,knobs,fast,joystick,leds,burst,stuck,txrace,replay,overflow]
+LIST=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../listings/OKB-HJ-U6-V1.02.asm')
+def insns(a,b): return [x for x in (int(l[1:5],16) for l in open(LIST) if re.match(r'[ *][0-9a-f]{4}: ',l)) if a<=x<=b]
+def prep(k):
+    """fill the send queue with known old codes; k moves the queue position"""
+    boot()
+    for q in ('STG-X','STG-Y','MAG')*3+('STG-X',)+('MAG',)*k: E.okb_edge(*KNOBS[q][:2],1); run(.004)
+def cause():
+    """one FOCUS step; another interrupt is forced while the send interrupt 093A runs"""
+    for what,nm in ((1,'joystick task'),(2,'key scan'),(0,'second FOCUS step')):
+        last=None; first=0
+        for pc in insns(0x93a,0x98e)+[0xffff]:
+            kinds={}; ex=''
+            for k in range(10 if pc<0xffff else 0):
+                prep(k); n=E.emu_nev(); E.okb_inject(pc,0,what,1); E.okb_edge(1,3,1); run(.03); r=tx(n); w=1+(what==0)
+                if not E.okb_injected(): t='not reached'
+                elif r==[0x26]*w: t='correct'
+                elif len(r)>w+1: t='queue sent again'; ex=ex or hx(r)
+                elif len(r)<w: t='byte lost'
+                else: t='doubled' if set(r)=={0x26} else 'wrong byte '+hx(r)
+                kinds[t]=kinds.get(t,0)+1
+            s=', '.join('%s %d of 10'%x for x in sorted(kinds.items()) if x[0]!='not reached')+('  e.g. '+ex if ex else '')
+            if s!=last:
+                if last: print('       %s at %04X-%04X: %s'%(nm,first,prev,last))
+                last,first=s,pc
+            prev=pc
+def timing():
+    """how often the faults hit for different take-over times of the serial chip"""
+    random.seed(7)
+    for nm,d,g in (('64 clocks',64,0),('128 clocks',128,0),('half a bit',512,0),('one bit',1024,0),('next edge of the bit clock',0,1024),('next edge of the 16x clock',0,64)):
+        E.okb_tx(d,g); bad=dup=rep=0; N=1200
+        for i in range(300):
+            if i%100==0: boot()
+            n=E.emu_nev(); E.okb_key(0,0,1); run(random.uniform(.09,.12)); E.okb_key(0,0,0); run(random.uniform(.06,.09)); bad+=tx(n)!=[4]
+        for i in range(N):
+            if i%300==0: boot()
+            n=E.emu_nev(); E.okb_edge(1,3,1); run(random.uniform(.013,.03)); r=len(tx(n)); dup+=r==2; rep+=r>2
+        print('       take-over after %-27s 300 keys: %d wrong. %d knob steps: %d doubled, %d replays'%(nm,bad,N,dup,rep))
+    E.okb_tx(1024,0)
+def rollover():
+    """VIEW held, then XY pressed as well"""
+    random.seed(5); c={}; N=900
+    for i in range(N):
+        if i%30==0: boot()
+        E.okb_key(0,0,1); run(random.uniform(.12,.15)); n=E.emu_nev(); E.okb_key(2,0,1); run(random.uniform(.12,.14)); r=hx(tx(n)); c[r]=c.get(r,0)+1; E.okb_key(0,0,0); E.okb_key(2,0,0); run(.1)
+    print('       %d times: %s'%(N,', '.join('sent %s: %d'%x for x in c.items())))
+    bad=[]
+    for pc in insns(0xa2c,0xa44)+insns(0x896,0x8c2)+insns(0xcf8,0xdde)+insns(0x11cc,0x11f6):
+        boot(); E.okb_key(0,0,1); run(.2); n=E.emu_nev(); E.okb_key(2,0,1)
+        while E.emu_peek(0xFE02)<<8|E.emu_peek(0xFE03)!=0x23e: run(.0005)
+        E.okb_inject(pc,0,2,0); run(.2)
+        if E.okb_injected() and tx(n)!=[0]: bad.append('%04X'%pc)
+    ck('wrong key only if the scan ends at',bad==['0CFC','0D00','0D02','0D04','0D06'],' '.join(bad))
+def putrace():
+    """a FOCUS step lands while the main program queues the code of VIEW (04)"""
+    last=None
+    for pc in insns(0x990,0x9ec):
+        res={}
+        for k in range(10):
+            prep(k); E.okb_rx(0x55); run(.01); n=E.emu_nev(); E.okb_key(0,0,1); E.okb_inject(pc,0,0,1); run(.12); r=tx(n)
+            if not E.okb_injected(): continue
+            t='correct' if sorted(r)==[4,0x26] else 'step lost' if r==[4] else 'key lost' if r==[0x26] else 'key replaced by an old code'
+            if E.emu_peek(0xFDBA)!=0x55: t+=', receive buffer overwritten'
+            res[t]=res.get(t,0)+1
+        if res and list(res)!=['correct']: print('       at %04X: %s'%(pc,', '.join('%s %d of %d'%(a,b,sum(res.values())) for a,b in res.items())))
+def limits():
+    random.seed(9); boot(); E.okb_key(1,2,1)
+    for i in range(4000):
+        E.okb_edge(1,3,1); run(random.uniform(.002,.006))
+        if i%50==0: E.okb_joy(random.choice((0,70,128,200,255)),random.choice((0,70,128,200,255)))
+        if i%7==0: E.okb_rx(random.choice((1,0,255)))
+    print('       interrupts off for at most %.0f us (routine at %04X), knob direction read at most %.0f us after the step'%(E.okb_imax()*1e6,E.okb_imaxpc(),E.okb_latency()*1e6))
+    ck('stack',E.okb_lowsp()>0xFE19,'lowest %04X, variables end at FE18'%E.okb_lowsp())
+    for hz in (500,1000,2000,10000,30000,50000):
+        boot(); n=E.emu_nev(); E.okb_rx(1); E.okb_key(0,0,1); t=E.emu_now(); i=0
+        while E.emu_now()-t<.4: k=list(KNOBS.values())[i%4]; i+=1; E.okb_edge(k[0],k[1],1); run(random.uniform(.8,1.2)/hz)
+        print('       all knobs chattering, %5d edges/s: XY LED command %s, VIEW %s, lowest stack %04X'%(hz,'done' if 'XY' in lit() else 'NOT done','sent' if 4 in tx(n) else 'NOT sent',E.okb_lowsp()))
+def errors():
+    boot(); E.okb_rx(0x101); run(.01); a=lit(); E.okb_rx(1); run(.01); ck('framing error',a==[] and lit()==['XY'],'damaged 01 ignored, next 01 works')
+    for i in range(500): E.okb_rx(0x100)
+    n=E.emu_nev(); E.okb_key(0,0,1); run(.4); E.okb_rx(3); run(.3); ck('receive line stuck low for 0.5 s',tx(n)==[4] and lit()==['XY','TZ'],'keys go on, LEDs work again afterwards')
+    for k in (1,2,3):
+        boot(); n=E.emu_nev(); [E.okb_rx(255) for _ in range(k)]; run(.1); print('       FF sent %d times without a pause: %s'%(k,hx(tx(n))))
+    boot(); n=E.emu_nev(); E.okb_rx(255); run(.012); E.okb_rx(255); run(.05); ck('second FF after 12 ms',len(tx(n))==20,'%d bytes'%len(tx(n)))
+    E.emu_init(rom,len(rom)); E.okb_joy(255,128); run(.3); print('       switched on with the joystick held:',hx(tx()))
+    E.emu_init(rom,len(rom)); E.okb_key(0,0,1); run(.3); print('       switched on with VIEW held:',hx(tx()))
+    E.emu_init(rom,len(rom)); t=None
+    while E.emu_now()<.01 and t is None:
+        run(.00001); t=E.emu_now() if E.emu_peek(0xFFB2)==255 and E.emu_peek(0xFFB6)&15==15 else None
+    print('       all LEDs lit from reset until %.2f ms'%(t*1e3))
+def bounce():
+    """the contact of a held key opens for a moment"""
+    for ms in (1,5,13,27,40):
+        n=0
+        for i in range(40):
+            boot(); m=E.emu_nev(); E.okb_key(0,0,1); run(.2+i*.0013); E.okb_key(0,0,0); run(ms/1e3); E.okb_key(0,0,1); run(.12); n+=tx(m)==[4,4]
+        print('       contact opens for %2d ms: VIEW sent twice in %d of 40'%(ms,n))
+def stoploss():
+    """version request while the joystick is being released: does the stop code 40 arrive?"""
+    for knob in (0,1,2):
+        lost=n=0
+        for k in range(10):
+            for ph in range(12):
+                prep(k); E.okb_joy(180,128); run(.1); m=E.emu_nev(); E.okb_joy(128,128); run(.015+ph*.0025); E.okb_rx(255)
+                for _ in range(knob): E.okb_edge(1,3,1); run(.001)
+                run(.15); n+=1; lost+=0x40 not in tx(m)
+        print('       FF sent around the release, %d knob steps at the same time: stop code lost in %d of %d'%(knob,lost,n))
+def coverage():
+    for f in (version,keys,knobs,joystick,leds,errors,overflow):
+        with open(os.devnull,'w') as z:
+            o,sys.stdout=sys.stdout,z
+            try: f()
+            finally: sys.stdout=o
+    un=[a for a in insns(0,0x1201) if not E.okb_covered(a)]; al=insns(0,0x1201); g=[]
+    for a in un:
+        i=al.index(a)
+        if g and al.index(g[-1][1])==i-1: g[-1][1]=a
+        else: g.append([a,a])
+    print('       %d of %d instructions executed. Never: %s'%(len(al)-len(un),len(al),' '.join('%04X-%04X'%tuple(x) if x[0]!=x[1] else '%04X'%x[0] for x in g)))
+ALL=[power,version,keys,twokeys,short,knobs,fast,joystick,leds,burst,stuck,txrace,replay,overflow,cause,timing,rollover,putrace,limits,errors,bounce,stoploss,coverage]
 want=sys.argv[3:]
 for f in ALL:
     if want and f.__name__ not in want: continue

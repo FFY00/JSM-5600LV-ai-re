@@ -1,0 +1,147 @@
+Results of tools/okb_pc.py: JEOL's OKB.EXE running against the emulated panel.
+Program 5.26 first. For 4.04 only the scenarios that differ are listed.
+
+===== OKB.EXE 5.26
+start
+   ['open COM2', 'version text "OKB     Ver1.02 97/12/02"', '"started"']
+   LEDs: ['F_SFT', 'SCAN1']  flags 0001: DTR off, RTS off ['check okb connection\n', 'okb connection ok\n']
+   FF sent: 1
+late
+   panel on after  0.0 s: found, LEDs ['F_SFT', 'SCAN2'], SCAN2 gives ['message 4CB 15 1']
+   panel on after  0.3 s: found, LEDs ['F_SFT', 'SCAN2'], SCAN2 gives ['message 4CB 15 1']
+   panel on after  0.9 s: found, LEDs ['F_SFT', 'SCAN2'], SCAN2 gives ['message 4CB 15 1']
+   panel on after  3.2 s: found, LEDs ['F_SFT', 'SCAN2'], SCAN2 gives ['message 4CB 15 1']
+   panel on after 15.0 s: found, LEDs ['F_SFT', 'SCAN2'], SCAN2 gives ['message 4CB 15 1']
+   panel on after 17.0 s: NOT found, LEDs [], SCAN2 gives []
+keys
+   VIEW      ['message 4CB 4D 1']                 LEDs ['F_SFT', 'VIEW']; again: ['message 4CB 4D 1'] LEDs ['F_SFT', 'VIEW']
+   SCAN1     ['message 4CB 15 0']                 LEDs ['F_SFT', 'SCAN1']; again: ['message 4CB 15 0'] LEDs ['F_SFT', 'SCAN1']
+   SCAN2     ['message 4CB 15 1']                 LEDs ['F_SFT', 'SCAN2']; again: ['message 4CB 15 1'] LEDs ['F_SFT', 'SCAN2']
+   SCAN3     ['message 4CB 15 2']                 LEDs ['F_SFT', 'SCAN3']; again: ['message 4CB 15 2'] LEDs ['F_SFT', 'SCAN3']
+   SCAN4     ['message 4CB 15 3']                 LEDs ['F_SFT', 'SCAN4']; again: ['message 4CB 15 3'] LEDs ['F_SFT', 'SCAN4']
+   FREEZE    ['message 4CD 6 10001']              LEDs ['F_SFT', 'FREEZE']; again: ['message 4CD 6 10001'] LEDs ['F_SFT', 'FREEZE']
+   INST_MAG  ['SetInstMagMode(1)']                LEDs ['F_SFT', 'SCAN1', 'INST_MAG']; again: ['SetInstMagMode(1)'] LEDs ['F_SFT', 'SCAN1', 'INST_MAG']
+   COARSE    []                                   LEDs ['F_SFT', 'SCAN1', 'COARSE']; again: [] LEDs ['F_SFT', 'SCAN1']
+   STIG      []                                   LEDs ['F_SFT', 'SCAN1', 'STIG']; again: [] LEDs ['F_SFT', 'SCAN1']
+   ACB       ['message 4CC 2 0']                  LEDs ['F_SFT', 'SCAN1']; again: ['message 4CC 2 0'] LEDs ['F_SFT', 'SCAN1']
+   AT_STIG   ['message 4CC 1 0']                  LEDs ['F_SFT', 'SCAN1']; again: ['message 4CC 1 0'] LEDs ['F_SFT', 'SCAN1']
+   AT_FC     ['message 4CC 0 0']                  LEDs ['F_SFT', 'SCAN1']; again: ['message 4CC 0 0'] LEDs ['F_SFT', 'SCAN1']
+   XY        []                                   LEDs ['XY', 'SCAN1']; again: [] LEDs ['XY', 'SCAN1']
+   TZ        []                                   LEDs ['TZ', 'SCAN1']; again: [] LEDs ['TZ', 'SCAN1']
+   R         []                                   LEDs ['R', 'SCAN1']; again: [] LEDs ['R', 'SCAN1']
+   F_SFT     ['ResetFineShift()']                 LEDs ['F_SFT', 'SCAN1']; again: ['ResetFineShift()'] LEDs ['F_SFT', 'SCAN1']
+   PHOTO     ['message 4CB 31 0']                 LEDs ['F_SFT', 'PHOTO']; again: ['message 4CB 31 0'] LEDs ['F_SFT', 'PHOTO']
+blocked
+   stage off in semmgr.ini  ignored: XY, TZ, R
+   joystick held            ignored: ACB, AT_STIG, AT_FC, XY, TZ, R, F_SFT, PHOTO
+   auto focus running       ignored: VIEW, SCAN1, SCAN2, SCAN3, SCAN4, FREEZE, INST_MAG, ACB, AT_STIG, AT_FC, PHOTO, CONT knob, BRT knob, FOCUS knob
+   photo running            ignored: FREEZE, INST_MAG, ACB, AT_STIG, AT_FC
+   external scan            ignored: VIEW, SCAN1, SCAN2, SCAN3, SCAN4, FREEZE, INST_MAG, ACB, AT_STIG, AT_FC, PHOTO
+   operation mode 1         ignored: VIEW, SCAN1, SCAN2, SCAN3, SCAN4, FREEZE, INST_MAG, PHOTO
+   no photo device          ignored: PHOTO
+   frozen in SCAN1          ignored: PHOTO
+knobs
+   CONT  B high ['SetContFineRel(1)'], B low ['SetContFineRel(-1)']
+   BRT   B high ['SetBrtFineRel(1)'], B low ['SetBrtFineRel(-1)']
+   MAG   B high ['SetMagRel(1)'], B low ['SetMagRel(-1)']
+   FOCUS B high ['SetOLFineRel(1)'], B low ['SetOLFineRel(-1)']
+   STIG, COARSE on: CONT  B high ['SetStigXFineRel(1)'], B low ['SetStigXFineRel(-1)']
+   STIG, COARSE on: BRT   B high ['SetStigYFineRel(1)'], B low ['SetStigYFineRel(-1)']
+   STIG, COARSE on: MAG   B high ['SetMagRel(1)'], B low ['SetMagRel(-1)']
+   STIG, COARSE on: FOCUS B high ['SetOLCrsRel(1)'], B low ['SetOLCrsRel(-1)']
+   10 fast FOCUS steps: ['SetOLFineRel(10)']
+joystick
+   F_SFT AN0= 70 AN1=128: ['SetFineShiftPoint(3,0)'], released: ['SetFineShiftPoint(0,0)']
+   F_SFT AN0=180 AN1=128: ['SetFineShiftPoint(7,0)'], released: ['SetFineShiftPoint(0,0)']
+   F_SFT AN0=128 AN1= 70: ['SetFineShiftPoint(1,0)'], released: ['SetFineShiftPoint(0,0)']
+   F_SFT AN0=128 AN1=180: ['SetFineShiftPoint(5,0)'], released: ['SetFineShiftPoint(0,0)']
+   F_SFT AN0= 70 AN1= 70: ['SetFineShiftPoint(2,0)'], released: ['SetFineShiftPoint(0,0)']
+   F_SFT AN0= 70 AN1=180: ['SetFineShiftPoint(4,0)'], released: ['SetFineShiftPoint(0,0)']
+   F_SFT AN0=180 AN1= 70: ['SetFineShiftPoint(8,0)'], released: ['SetFineShiftPoint(0,0)']
+   F_SFT AN0=180 AN1=180: ['SetFineShiftPoint(6,0)'], released: ['SetFineShiftPoint(0,0)']
+   F_SFT AN0=  0 AN1=128: ['SetFineShiftPoint(3,1)'], released: ['SetFineShiftPoint(0,0)']
+   XY    AN0= 70 AN1=128: ['StartStageX(0,1)'], released: ['StopStage()']
+   XY    AN0=180 AN1=128: ['StartStageX(0,0)'], released: ['StopStage()']
+   XY    AN0=128 AN1= 70: ['StartStageY(0,1)'], released: ['StopStage()']
+   XY    AN0=128 AN1=180: ['StartStageY(0,0)'], released: ['StopStage()']
+   XY    AN0= 70 AN1= 70: ['StartStageXY(0,1,1)'], released: ['StopStage()']
+   XY    AN0= 70 AN1=180: ['StartStageXY(0,1,0)'], released: ['StopStage()']
+   XY    AN0=180 AN1= 70: ['StartStageXY(0,0,1)'], released: ['StopStage()']
+   XY    AN0=180 AN1=180: ['StartStageXY(0,0,0)'], released: ['StopStage()']
+   XY    AN0=  0 AN1=128: ['StartStageX(1,1)'], released: ['StopStage()']
+   TZ    AN0= 70 AN1=128: ['StartStageT(0,1)'], released: ['StopStage()']
+   TZ    AN0=180 AN1=128: ['StartStageT(0,0)'], released: ['StopStage()']
+   TZ    AN0=128 AN1= 70: ['StartStageZ(0,1)'], released: ['StopStage()']
+   TZ    AN0=128 AN1=180: ['StartStageZ(0,0)'], released: ['StopStage()']
+   TZ    AN0= 70 AN1= 70: ['StartStageTZ(0,1,1)'], released: ['StopStage()']
+   TZ    AN0= 70 AN1=180: ['StartStageTZ(0,1,0)'], released: ['StopStage()']
+   TZ    AN0=180 AN1= 70: ['StartStageTZ(0,0,1)'], released: ['StopStage()']
+   TZ    AN0=180 AN1=180: ['StartStageTZ(0,0,0)'], released: ['StopStage()']
+   TZ    AN0=  0 AN1=128: ['StartStageT(1,1)'], released: ['StopStage()']
+   R     AN0= 70 AN1=128: ['StartStageR(0,1)'], released: ['StopStageR()']
+   R     AN0=180 AN1=128: ['StartStageR(0,0)'], released: ['StopStageR()']
+   R     AN0=128 AN1= 70: ['StopStageR()'], released: ['StopStageR()']
+   R     AN0=128 AN1=180: ['StopStageR()'], released: ['StopStageR()']
+   R     AN0= 70 AN1= 70: ['StartStageR(0,1)'], released: ['StopStageR()']
+   R     AN0= 70 AN1=180: ['StartStageR(0,1)'], released: ['StopStageR()']
+   R     AN0=180 AN1= 70: ['StartStageR(0,0)'], released: ['StopStageR()']
+   R     AN0=180 AN1=180: ['StartStageR(0,0)'], released: ['StopStageR()']
+   R     AN0=  0 AN1=128: ['StartStageR(1,1)'], released: ['StopStageR()']
+nudge
+   joystick over for  30 ms: image moves for 0 to 0 ms
+   joystick over for  50 ms: image moves for 0 to 0 ms
+   joystick over for  80 ms: image moves for 0 to 0 ms
+   joystick over for 100 ms: image moves for 0 to 0 ms
+   joystick over for 120 ms: image moves for 123 to 123 ms
+   joystick over for 150 ms: image moves for 145 to 156 ms
+   joystick over for 200 ms: image moves for 200 to 200 ms
+   joystick over for 300 ms: image moves for 299 to 299 ms
+lostkeys
+   MAG steps 10 ms apart while the joystick is moved once: 500 of 600 arrive
+   VIEW pressed 20 ms before to 58 ms after moving the joystick: 0 of 40 arrive
+   STIG pressed 20 ms before to 58 ms after moving the joystick: 0 of 40 arrive
+unplug
+   joystick over: ['StartStageX(1,1)']
+   cable out, joystick released, 3 s later: no stop
+   cable back: still no stop
+   joystick touched again: ['StartStageX(0,0)', 'StopStage()']
+   panel reset during movement: ['StopStage()'] LEDs []
+replayed
+   one FOCUS step, fault forced: ['SetOLFineRel(3)', 'SetFineShiftPoint(1,0)']
+   ACB pressed afterwards: ignored
+   after moving the joystick once: ['message 4CC 2 0']
+stray
+   all other bytes are ignored
+
+===== OKB.EXE 4.04
+start
+   ['open COM2', 'version text "OKB     Ver1.02 97/12/02"', '"started"']
+   LEDs: ['F_SFT', 'SCAN1']  flags 1011: DTR on, RTS on []
+   FF sent: 1
+late
+   panel on after  0.0 s: found, LEDs ['F_SFT', 'SCAN2'], SCAN2 gives ['message 4CB 15 1']
+   panel on after  0.3 s: NOT found, LEDs [], SCAN2 gives []
+   panel on after  0.9 s: NOT found, LEDs [], SCAN2 gives []
+   panel on after  3.2 s: NOT found, LEDs [], SCAN2 gives []
+   panel on after 15.0 s: NOT found, LEDs [], SCAN2 gives []
+   panel on after 17.0 s: NOT found, LEDs [], SCAN2 gives []
+keys: same as 5.26
+blocked: same as 5.26
+knobs: same as 5.26
+joystick: same as 5.26
+nudge
+   joystick over for  30 ms: image moves for 0 to 0 ms
+   joystick over for  50 ms: image moves for 0 to 0 ms
+   joystick over for  80 ms: image moves for 0 to 0 ms
+   joystick over for 100 ms: image moves for 0 to 0 ms
+   joystick over for 120 ms: image moves for 120 to 120 ms
+   joystick over for 150 ms: image moves for 150 to 150 ms
+   joystick over for 200 ms: image moves for 200 to 200 ms
+   joystick over for 300 ms: image moves for 300 to 300 ms
+lostkeys: same as 5.26
+unplug: same as 5.26
+replayed
+   one FOCUS step, fault forced: ['SetOLFineRel(2)', 'SetFineShiftPoint(1,0)']
+   ACB pressed afterwards: ignored
+   after moving the joystick once: ['message 4CC 2 0']
+stray: same as 5.26

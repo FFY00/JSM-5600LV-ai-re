@@ -8,7 +8,7 @@ From a command, to the number in the DAC, to the voltage at a test point. **Use 
 
 | Part | Status |
 |---|---|
-| Command to DAC number | **Proven.** A copy of the program's arithmetic gave the same results as the real program for 1,728 random settings, and for 816 more with the stigmator and coil alignment tables, in each of the two versions. *[E: `tools/check_calc.py`]* |
+| Command to DAC number | **Proven.** A copy of the program's arithmetic gave the same results as the real program for more than 7,500 random settings in each of the two versions. That includes the stigmator and coil alignment tables. *[E: `tools/check_calc.py`]* |
 | DAC number to voltage | **Calculated** from the resistors on the sheets, with ideal parts. Expect a few percent, and up to about 10 % where there is a trimmer. The 2002 settings of Filipe's machine [support the scan part](#check-against-2002) |
 | Measured on a microscope | **Nothing yet** |
 
@@ -211,7 +211,7 @@ In Filipe's file only the entry for 30 kV and 6 mm is different (179, 57). All o
 | TP6 (H), TP8 (V) | -TP5 or -TP7 × magnification DAC / 4096 |
 | TP3 (H), TP4 (V) | 15 × TP6 × (0.0826 + gain / 4045) + 37.5 × (offset / 59392 - 1 / 464) |
 | TP1 (H), TP2 (V) | TP3 or TP4 × (1 + Rf / 7500) |
-| Coil current | TP1 / Rs |
+| Coil current | TP1 / Rs + TP1 / (7500 + Rf). The second part is the current of the feedback resistors. It adds 15 % in ×1000, 1.4 % in ×100 and almost nothing below |
 
 | Range | Rf | Rs | Coil current for 1 V at TP6, gain 128 |
 |---|---|---|---|
@@ -239,7 +239,7 @@ Four settings in the 2002 files confirm the formulas for CF. If the picture is t
 | ×10 to ×100 | 81, 95 | 10.08 | 79, 93 | 10.07 |
 | ×100 to ×1000 | 95, 64 | 10.03 | 93, 65 | 9.96 |
 
-The first step is 5 % off. About 0.05 Ω more in the ×1 range would explain it. The likely source is the solid state relays PC1 and PC2, which switch the sense resistors of that range. *[C, I; values from [2002](../../../sem-ffy00-adjustment-2002.md)]* **These gains are what a healthy scan board needs. If the picture size today needs very different gains in one range, suspect the solid state relay (PC1 to PC6) or Rs of that range.** The [table of the CF board](../../CF-scan-drive/README.md#ranges) tells which one.
+The first step is 5 % off. About 0.05 Ω more in the ×1 range would explain it. The likely source is the solid state relays PC1 and PC2, which switch the sense resistors of that range. *[C, I; values from [2002](../../../sem-ffy00-adjustment-2002.md)]* JEOL's own scan calibration confirms the absolute values too: with 1.2 V DC at CF1, magnification DAC 552 and these gains, the formulas give 262, 25.1, 2.49 and 0.248 mA (H). JEOL's goals are 250, 25.0, 2.50 and 0.25 mA ([CF ranges](../../CF-scan-drive/README.md#jeols-test-of-the-ranges)). **These gains are what a healthy scan board needs. If the picture size today needs very different gains in one range, suspect the solid state relay (PC1 to PC6) or Rs of that range.** The [table of the CF board](../../CF-scan-drive/README.md#ranges) tells which one.
 
 ## Raster, board CH
 

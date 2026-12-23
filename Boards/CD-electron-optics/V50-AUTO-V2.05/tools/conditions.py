@@ -135,6 +135,18 @@ def stig_grid():
     check('out of reach: stays on the grid, at most A0 from the stored value', all(0x40 <= abs(x - 0x800) <= 0xA0 for x in r[(0x940, 0x6C0)]))
 
 
+def stig_magnifications():
+    "5401 at several magnifications: right setting on a grid point (860/7A0) and between (810/7F0), focus exact and 10 steps off"
+    r = {}
+    for mag in (0x18, 0x30, 0x38, 0x50, 0x60, 0x72, 0x80, 0x87):
+        for best in ((0x860, 0x7A0), (0x810, 0x7F0)):
+            for off in (0, 10): m = scene(20, mag=mag, stig=best); eos(m, sx=best[0], sy=best[1], ol=round(m.sp.ol) + off); command(m, 0x5401); r[mag, best[0], off] = max(abs(m.dac(0, 0xD, 0) - best[0]), abs(m.dac(0, 0xC, 0) - best[1]))
+        print('    code %02X (x%d): on the grid %d, focus off %d. Between %d, focus off %d' % (mag, magnification(mag), *(r[mag, b, o] for b in (0x860, 0x810) for o in (0, 10))))
+    check('focus exact, on a grid point: found at every magnification', all(v == 0 for (g, b, o), v in r.items() if b == 0x860 and o == 0))
+    check('codes 30 and 38: at most 16 wrong, also with focus 10 steps off', all(v <= 16 for (g, b, o), v in r.items() if g in (0x30, 0x38)))
+    check('codes 80 and 87: more than 100 wrong between grid points, with exact focus', all(r[g, 0x810, 0] > 100 for g in (0x80, 0x87)))
+
+
 def stig_2002():
     "20 kV and 20 mm: right setting 1809/2160 (Filipe's microscope in 2002), with the 2002 table and with the table of the 5.26 disc"
     r = {}
@@ -391,6 +403,29 @@ def dead_sensor():
     check('below 42 and from 72 up: all but the first end far too high', all(min(e[1:]) > 200 for (z, g), e in r.items() if not 0x42 <= g <= 0x71))
 
 
+def sensor_error():
+    "Second focus when the height sensor is wrong by a few mm, at three magnifications"
+    r = {}
+    for mag in (0x50, 0x60, 0x80):
+        for mm in (10, 20):
+            for x in (-12, -8, -3, 3, 8, 12):
+                if mm + x >= 5: m = scene(mm, mag=mag, zerr=x); focus(m); r[mag, mm, x] = focus(m)[0]
+            print('    code %02X (x%d), %d mm: %s' % (mag, magnification(mag), mm, '  '.join('%+d mm: %+.0f' % (k[2], v) for k, v in r.items() if k[:2] == (mag, mm))))
+    ok = lambda f: all(abs(v) < 3 for k, v in r.items() if f(*k))
+    check('3 mm wrong: right at every magnification', ok(lambda g, d, x: abs(x) == 3))
+    check('8 mm wrong: right up to code 60', ok(lambda g, d, x: abs(x) == 8 and g <= 0x60))
+    check('12 mm wrong: right at code 50, not at 80', ok(lambda g, d, x: g == 0x50) and all(abs(v) > 100 for (g, d, x), v in r.items() if g == 0x80 and abs(x) == 12))
+
+
+def dead_sensor_backscatter():
+    "Focus with COMPO (signal 03) and the height sensor at 00: there is no wide first search"
+    r = {}
+    for mag in (0x41, 0x50, 0x80):
+        m = scene(20, mag=mag); m.signal = 3; m.reg[2].update({0xBD: 0, 0xBF: 8}); eos(m, ol=round(m.sp.ol) + 40); send(m, [0x5C01], [0x5C04], [0x4402], [0x4F83], [0x8800, 0x300]); m.z = 0; m.run(seconds=1); command(m, 0x5201)
+        r[mag] = [focus(m)[0] for _ in range(3)]; print('    code %02X (x%d): %s' % (mag, magnification(mag), '  '.join('%+.0f' % x for x in r[mag])))
+    check('code 50: not above the focus. 41 and 80: far too high from the first focus on', all(x < 3 for x in r[0x50]) and all(x > 200 for g in (0x41, 0x80) for x in r[g]))
+
+
 def bias_no_current():
     "1E10 when the load current reading is missing, always 0, or always full"
     r = {}
@@ -590,8 +625,8 @@ def faults():
     check('no video: contrast and brightness at their ends, stigmator off the grid', r['no video, constant input'][3][0] > 0xFD0 and r['no video, constant input'][3][1] > 0xFD0 and abs(r['no video, constant input'][1][1] - 0x800) > 0xA0)
 
 
-ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, signals, idle, lvse_clock,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, bias_no_current, stigmator_chains, z_wrong_place, faults]
+ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_magnifications, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, signals, idle, lvse_clock,
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, sensor_error, dead_sensor_backscatter, bias_no_current, stigmator_chains, z_wrong_place, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

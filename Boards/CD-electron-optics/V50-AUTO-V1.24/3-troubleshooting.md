@@ -67,10 +67,11 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Nothing happens before a photo, only 5E04 and 5E02 | Bits 01 and 02 of 55xx are 0 | Settings `[PHOTO] AFD` and `ACB`, and the last 55xx on the bus *[E: `photo_chain`]* |
 | **COMPO or SHADOW: the picture disappears after ACB, contrast is 0** | The picture was too weak, and the video reference is not near 80 | More beam current. Look at 1E87 01rr on the bus: rr should be 7A to 86. V2.05 does not have this fault *[E: `weak_backscatter`]* |
 | Stigmators jump to an end (FFF or 000) when focus runs | EOS did not report 8A00 and 8B00 after the table was loaded | Move both stigmators once, then focus. Look for 8A00 and 8B00 on the bus *[E: `stig_follows`]* |
-| Focus far off every time, first one after power-up right | Height sensor gives a wrong distance | Compare 3Fxx with the real distance *[E: `distances_and_kv`]* |
+| Focus far off every time, first one after power-up right | Height sensor gives a wrong distance | Compare 3Fxx with the real distance. Up to 3 mm of difference does no harm *[E: `distances_and_kv`, `sensor_error`]* |
 | The same, but right between ×2,000 and ×70,000 | **Height sensor dead** or disconnected | CD TP3. Until it is repaired, focus between ×2,000 and ×70,000 *[E: `dead_sensor`]* |
 | **First focus after power-up is far off, the second is right** | Noise stopped the first, wide search too early | Normal for this program. Focus twice, or use a slower beam or more contrast *[E: `first_focus`]* |
 | Focus also changes contrast and brightness | Contrast is below 4C0 (strong beam), or the average is far from the target | Normal. Use a smaller spot size |
+| Stigmator gives a different result each time, or fails at high magnification | Focus slightly off, or the peak is narrower than one step of the search | Focus first, then run the stigmator at about ×1,000, and do the last correction by hand *[E: `stig_magnifications`]* |
 | Stigmator makes a good picture slightly worse | It never tries the table value itself, only 20 beside it | Normal for this program. Correct by hand *[E: `stig_grid`]* |
 | **Stigmator is far off, always in the same way** | The right setting is more than A0 from the table | The 1F06 messages at start-up, or `stigma.ini` on the PC. [Values of 2002](../V50-AUTO-V2.05/2-auto-functions.md#the-table-of-2002) *[E: `stig_2002`]* |
 | Focus and stigmator never agree | Focus settles on one line focus when the stigmators are wrong | Do focus, stigmator, focus *[E: `focus_before_stigmator`]* |

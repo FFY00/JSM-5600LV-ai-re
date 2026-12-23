@@ -38,6 +38,18 @@ stig_grid: 5401 with the best setting at the stored value, between grid points, 
     PASS  a perfect setting at the stored value becomes 20h wrong on both axes
     PASS  grid points are found exactly
     PASS  out of reach: stays on the grid, at most A0 from the stored value
+stig_magnifications: 5401 at several magnifications: right setting on a grid point (860/7A0) and between (810/7F0), focus exact and 10 steps off
+    code 18 (x100): on the grid 0, focus off 64. Between 16, focus off 16
+    code 30 (x556): on the grid 0, focus off 0. Between 16, focus off 16
+    code 38 (x1000): on the grid 0, focus off 0. Between 16, focus off 16
+    code 50 (x5770): on the grid 0, focus off 64. Between 16, focus off 48
+    code 60 (x18165): on the grid 0, focus off 64. Between 16, focus off 48
+    code 72 (x70000): on the grid 0, focus off 64. Between 48, focus off 48
+    code 80 (x184691): on the grid 0, focus off 64. Between 144, focus off 48
+    code 87 (x300000): on the grid 0, focus off 64. Between 176, focus off 48
+    PASS  focus exact, on a grid point: found at every magnification
+    PASS  codes 30 and 38: at most 16 wrong, also with focus 10 steps off
+    PASS  codes 80 and 87: more than 100 wrong between grid points, with exact focus
 stig_2002: 20 kV and 20 mm: right setting 1809/2160 (Filipe's microscope in 2002), with the 2002 table and with the table of the 5.26 disc
     2002 table  set to 1841/2192
     5.26 disc   set to 1888/2144
@@ -312,6 +324,21 @@ dead_sensor: Four focus runs in a row with the height sensor stuck at 00 or FF, 
     sensor FF, code 80 (x184691), 20 mm: -572  +1139  +815  +1260
     PASS  codes 42 to 71: never far beyond the focus, too low at most 4 times in 16 (weak wide search)
     PASS  below 42 and from 72 up: all but the first end far too high
+sensor_error: Second focus when the height sensor is wrong by a few mm, at three magnifications
+    code 50 (x5770), 10 mm: -3 mm: -0  +3 mm: +0  +8 mm: +0  +12 mm: +0
+    code 50 (x5770), 20 mm: -12 mm: -0  -8 mm: +0  -3 mm: +0  +3 mm: +0  +8 mm: -0  +12 mm: -0
+    code 60 (x18165), 10 mm: -3 mm: -0  +3 mm: -0  +8 mm: +0  +12 mm: -313
+    code 60 (x18165), 20 mm: -12 mm: +738  -8 mm: +0  -3 mm: +0  +3 mm: -0  +8 mm: -0  +12 mm: -392
+    code 80 (x184691), 10 mm: -3 mm: -0  +3 mm: +0  +8 mm: -587  +12 mm: -734
+    code 80 (x184691), 20 mm: -12 mm: +652  -8 mm: +386  -3 mm: +0  +3 mm: +0  +8 mm: +0  +12 mm: -356
+    PASS  3 mm wrong: right at every magnification
+    PASS  8 mm wrong: right up to code 60
+    PASS  12 mm wrong: right at code 50, not at 80
+dead_sensor_backscatter: Focus with COMPO (signal 03) and the height sensor at 00: there is no wide first search
+    code 41 (x1866): +1041  +1037  +1037
+    code 50 (x5770): +0  -0  -716
+    code 80 (x184691): +1171  +878  +1437
+    PASS  code 50: not above the focus. 41 and 80: far too high from the first focus on
 bias_no_current: 1E10 when the load current reading is missing, always 0, or always full
     no 62xx   lowest coarse 00, lowest fine 00, reported FF FF
     always 0  lowest coarse 00, lowest fine 00, reported FF FF
@@ -344,4 +371,4 @@ faults: Faults of the scan pattern chips, the scan and the video input. Right va
     PASS  no scan: focus is wrong
     PASS  no video: contrast and brightness at their ends, stigmator off the grid
 
-45 run, all checks pass
+48 run, all checks pass

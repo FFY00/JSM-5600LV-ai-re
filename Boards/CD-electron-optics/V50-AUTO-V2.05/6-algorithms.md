@@ -210,7 +210,7 @@ The 9000 that is sent at the end is the last AFC value. It does not have to be 8
 
 *[F: F1B40] (low vacuum) [F: F1CCE] (high vacuum)*
 
-Same parts, with other limits for the level: OL moved 6 or more: 0. 4–5: 1. 2–3: 2. Below 2: 3. The change from level 3 to 2 happens only if OL did not move at all. There is no wide first search, so the noise problem above does not occur here.
+Same parts, with other limits for the level: OL moved 6 or more: 0. 4–5: 1. 2–3: 2. Below 2: 3. The change from level 3 to 2 happens only if OL did not move at all. There is no wide first search, so the noise problem above does not occur here. But without a sensor distance even the first focus misses, except from code 42 to 71. *[E: `dead_sensor_backscatter`]*
 
 ### How good it is
 
@@ -236,8 +236,8 @@ set the pair with the highest score.  The first one wins if two are equal
 ```
 
 - **The table value itself is never tried.** The grid lies at −20 and +20 around it. If the stigmators are already perfect, ASD makes them wrong by 20 on both axes. *[E: `stig_grid`]*
-- The final error is at most 20 on each axis if the right setting is within C0 of the table, and larger if not.
-- Focus must be right first. A focus error of 20 counts (decimal) moves the result by one grid step.
+- **Up to about ×18,000 and with exact focus,** the final error is at most 20 on each axis if the right setting is within C0 of the table, and larger if not. At higher magnification the peak becomes narrower than the grid of 40. If the right setting then lies between the grid points, a wrong point can win: 112 to 176 off (decimal) from ×185,000 up. *[E: `stig_magnifications`]*
+- Focus must be right first. A focus error of 10 counts (decimal, 0.26 mm at 20 mm) already moved the result by one grid step from ×1,900 up, and also at ×100. At ×560 and ×1,000 it did not. *[E: `stig_magnifications`]*
 - **The table decides everything.** With Filipe's 2002 table, the setting for 20 kV and 20 mm is reached within 32 (decimal). With the table that 5.26 installs, 2048 everywhere, X cannot be reached. *[E: `stig_2002`]* [Which entries are out of reach](2-auto-functions.md#the-table-of-2002)
 
 ## Gun alignment

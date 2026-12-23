@@ -165,11 +165,19 @@ The magnification limits of the full search are codes 42 (×2000) and 72 (×70,0
 | Magnification | What happens |
 |---|---|
 | ×2,000 to just below ×70,000 (codes 42 to 71) | Every focus is the wide search over the whole range. Slow. Mostly right, but it can stop too early on a noisy picture, like the first focus after power-up |
-| Below ×2,000, and from ×70,000 up | **Every focus except the first after power-up misses.** It ends 270 to 1500 objective steps too high at 20 mm. The first is the wide search, so it is as good as without the fault. The program searches around the setting for 0 mm. It still reports success |
+| Below ×2,000, and from ×70,000 up | **Every focus except the first after power-up misses.** It ends 270 to 1500 objective steps too high at 20 mm. The first is the wide search, so it is as good as without the fault. **With a backscatter detector there is no such first search, and every focus misses** *[E: `dead_sensor_backscatter`]*. The program searches around the setting for 0 mm. It still reports success |
 
 The cause is a programming fault. "No distance" is stored as −1 and should start the wide search, but the comparison takes −1 as a large number and starts the normal full search. **Until the sensor is repaired, use automatic focus between ×2,000 and ×70,000,** or focus by hand.
 
-**A sensor that gives a believable but wrong distance also makes focus miss:** with 55 mm shown and 10 mm real, focus ended far off each time after the first. *[E: `distances_and_kv`]* To check, compare the reported height 3Fxx with the real distance. What the program reads with the sensor cable (CD12) unplugged is not known.
+**A sensor that gives a believable but wrong distance also makes focus miss:** with 55 mm shown and 10 mm real, focus ended far off each time after the first. *[E: `distances_and_kv`]* How much error it accepts depends on the magnification: *[E: `sensor_error`]*
+
+| Height sensor wrong by | Focus at 10 and 20 mm |
+|---|---|
+| 3 mm | Right at every magnification |
+| 8 mm | Right up to ×18,000, not certain above |
+| 12 mm | Right at ×5,800, wrong at ×185,000 |
+
+To check, compare the reported height 3Fxx with the real distance. What the program reads with the sensor cable (CD12) unplugged is not known.
 
 ### Magnification matters
 
@@ -208,6 +216,7 @@ Unchanged from V1.24.
 
 - There is no finer search. The result is always one of the 36 grid points, so it can be up to half a step (20) off.
 - **It never tries the table value itself,** only 20 above and below it. Stigmators that were already right get 20 worse on both axes. *[E: `stig_grid`]* Use it to correct a visible error, not to improve a good picture.
+- **It is most reliable at about ×500 to ×1,000.** There the result was at most 16 off, even with the focus 10 objective steps wrong. At ×185,000 and more it can end more than 100 off with perfect focus, because the peak is narrower than one step of the search. The sample in the emulator is invented, so the exact limits will differ on a real one. *[E: `stig_magnifications`]*
 - It does not focus. Focus first.
 - The PC loads the table with 1F06. It is empty after power-up. *[F: EE24E]*
 

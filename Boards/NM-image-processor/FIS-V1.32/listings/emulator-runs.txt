@@ -241,3 +241,11 @@ CA: 90 91 92 93 94 95=regBD 96=regC7 97=regC8 98=regC9 99=regCA 9A=regCB 9B=regC
 CE: 00=regF0 01=regF1 02=regC2 03=regC3 04=regC4 05=regC5 08=regF3 09=regF2 0A=regF4 0B=regD3
 only with D0: 0C 19 48 49 4A 5E 95 A0 A2 A3 A4 A6 A7 A8 AA AB AC AE AF B0 B1 B2 B3 B4 B5 B6 B7 B8 B9 BA BB BC C0 C1 C6 D0 D1 D2 D4 D5 D6 D7 D8 D9 DA DB DC DD E9 EA EB EC ED EE EF F6 F7 F8 F9 FA FB FC
 
+## lv_tables
+table 0: head 00 00 00 00 00 00 00 00 00 00, values 00 00 00 00 00 00 00 00
+table 1: head 01 00 11 01 22 02 33 03 44 04, values 00 50 01 51 02 52 03 53
+table 2: head 00 00 00 00 00 00 00 00 00 00, values 00 00 00 00 00 00 00 00
+table 3: head 00 00 00 00 00 00 00 00 00 00, values 00 00 00 00 00 00 00 00
+line profile: 640 bytes, first 10, last AA
+  after 20 with averaging: first 18
+

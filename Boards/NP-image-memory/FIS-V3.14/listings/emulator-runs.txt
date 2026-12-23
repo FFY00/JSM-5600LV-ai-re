@@ -379,3 +379,23 @@ CA: 90 91 92 93 94 95=regBD 96=regC7 97=regC8 98=regC9 99=regCA 9A=regCB 9B=regC
 CE: 00=regF0 01=regF1 02=regC2 03=regC3 04=regC4 05=regC5 08=regF3 09=regF2 0A=regF4 0B=regD3 0C=regBE
 only with D0: 0C 19 48 49 4A 5E 95 A0 A2 A3 A4 A6 A7 A8 AA AB AC AE AF B0 B1 B2 B3 B4 B5 B6 B7 B8 B9 BA BB BC C0 C1 C6 D0 D1 D2 D4 D5 D6 D7 D8 D9 DA DB DC DD E5 E6 E7 E9 EA EB EC ED EE EF F6 F7 F8 F9 FA FB FC
 
+## curve_and_profile
+before: complete 0, size 0
+after 6E08 0004: complete 0, size 2
+after 6E09 with 3 words: complete 0, size 2
+after 6E0A with 3 words: complete 0, size 2
+after 6E0B with 3 words: complete 0, size 8
+after 6E0C with 3 words: complete 0, size 10
+after 6E0D with 3 words: complete 0, size 12
+after 6E0E with 3 words: complete 0, size 12
+after 6E0F with 3 words: complete 0, size 18
+after 6E10 with 3 words: complete 0, size 20
+after 6E11 with 3 words: complete 0, size 22
+after 6E12 with 3 words: complete 0, size 24
+after 6E08 0002: complete 1, size 26
+ED 84: 0001 0B01 0B02 0B03 0C01 0D01 0F01 0F02 0F03 1001 1101 1201 0002
+after reading: complete 0, size 26
+D4 after status 0: status 0, 0 bytes. D5 after status 2: status 2, 0 bytes
+line profile: 640 bytes, first 10, last AA
+  after 20 with averaging: first 18
+

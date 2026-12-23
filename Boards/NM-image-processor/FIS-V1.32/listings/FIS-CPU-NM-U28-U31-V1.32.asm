@@ -6129,7 +6129,7 @@ loc_F26E_0497:
   F26E:04A8  cb             retf 
 
 ; ---------------- msg_6E_lv_tables   linear F2B89
-; Receives the four LV tables from LV: 6E 08 start or clear, 09 choose, 0A size, 0B step, 0C one value
+; Receives four LV tables: 6E 08 start or clear, 09 choose, 0A size, 0B step, 0C one value
 ; called from F000:0460
 msg_6E_lv_tables:
   F2B8:0009  55             push bp
@@ -6829,7 +6829,7 @@ loc_F2B8_0553:
   F2B8:057E  cb             retf 
 
 ; ---------------- cdb_EC_read_line_profile   linear F30FF
-; EC and ED: line profile
+; EC: line profile. Length in bytes 7 and 8
 ; called from F2B8:03FB
 cdb_EC_read_line_profile:
   F2B8:057F  55             push bp

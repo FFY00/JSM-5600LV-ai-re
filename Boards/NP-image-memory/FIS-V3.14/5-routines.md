@@ -170,7 +170,7 @@ All 496 routines of the program, by source file. A source file is one code segme
 | F46DF | cdb_CB_read_stage | CB: stage registers (5900 family) | scsi_dispatch |
 | F476B | cdb_CC_read_system | CC: exposure meter, size of the register table, model | scsi_dispatch |
 | F482A | cdb_CE_read_options | CE: options, spot size texts, state of the search curve | scsi_dispatch |
-| F4A2D | cdb_D4_D5_read_buffer | D4 and D5: 82 or 84 read the automatic data, others the buffer at 29F0 | scsi_dispatch |
+| F4A2D | cdb_ED_read_auto_data | ED: 82 or 84 read the automatic data, others 0. D4 and D5 do not come here, they do nothing | scsi_dispatch |
 | F4AC2 | cdb_DE_read_version | DE: 24 bytes of the version table | scsi_dispatch |
 | F4B1C | set_FB_evac_request | Register FB | answer_evac_request |
 | F4B3B | set_reg_07_quietly | Chamber pressure, without the new mark | set_reg_01_EvacSeq |
@@ -402,7 +402,7 @@ All 496 routines of the program, by source file. A source file is one code segme
 |---|---|---|---|
 | F91FC | line_profile_clear | Clears the 640 bytes | cdb_C2_scan_mode, msg_6B_line_profile |
 | F921C | msg_6B_line_profile | 16 samples of the line profile, taken as they are or averaged with the old ones | bus_message |
-| F92C9 | cdb_EC_read_line_profile | EC and ED: line profile | scsi_dispatch |
+| F92C9 | cdb_EC_read_line_profile | EC: line profile. Length in bytes 7 and 8 | scsi_dispatch |
 
 ## F931: Search curves and spot size texts
 
@@ -411,13 +411,13 @@ All 496 routines of the program, by source file. A source file is one code segme
 | F9316 | link_msg_0080_spot_texts | Message 0080 of NM12: one of the four spot size texts for CE 80 | link_message |
 | F9356 | cdb_CE_80_spot_texts | CE 80: the texts | cdb_CE_read_options |
 | F9393 | link_msg_0F08_lv_picture | Block of 643 bytes from the link | link_message |
-| F945F | cdb_D5_82_read_auto_data | D4 or D5 with 82 | cdb_D4_D5_read_buffer |
-| F94B5 | set_semdata_ready |  | cdb_D5_82_read_auto_data, link_msg_0F08_lv_picture |
+| F945F | cdb_ED_82_read_lv_picture | ED 82: the same buffer after a message 0F08 of NM12 (5900 family) | cdb_ED_read_auto_data |
+| F94B5 | set_semdata_ready |  | cdb_ED_82_read_lv_picture, link_msg_0F08_lv_picture |
 | F94C7 | get_semdata_ready |  | cdb_CE_read_options |
 | F94D8 | link_msg_0811_auto_data | Automatic function data from the link | link_message |
-| F9636 | set_autodata_ready |  | cdb_D5_84_read_auto_data, link_msg_0811_auto_data, msg_6E_search_curve |
+| F9636 | set_autodata_ready |  | cdb_ED_84_read_curve, link_msg_0811_auto_data, msg_6E_search_curve |
 | F9648 | get_autodata_ready |  | cdb_CE_read_options |
-| F9659 | cdb_D5_84_read_auto_data | D4 or D5 with 84: the search curve | cdb_D4_D5_read_buffer |
+| F9659 | cdb_ED_84_read_curve | ED 84: the search curve. Then CE 83 reads 0 again | cdb_ED_read_auto_data |
 | F96AF | set_autodata_size | In bytes | autodata_add_word, link_msg_0811_auto_data, msg_6E_search_curve |
 | F96C1 | get_autodata_size |  | cdb_CE_read_options |
 | F96D0 | set_autodata_position |  | msg_6E_search_curve |

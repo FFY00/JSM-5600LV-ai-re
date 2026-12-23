@@ -173,12 +173,12 @@ All 502 routines of the program, by source file. A source file is one code segme
 
 | Address | Name | What it does | Called from |
 |---|---|---|---|
-| F2B89 | msg_6E_lv_tables | Receives the four LV tables from LV: 6E 08 start or clear, 09 choose, 0A size, 0B step, 0C one value | bus_message |
+| F2B89 | msg_6E_lv_tables | Receives four LV tables: 6E 08 start or clear, 09 choose, 0A size, 0B step, 0C one value | bus_message |
 | F2D06 | scsi_dispatch | Finds the routine for the SCSI command. An unknown command gives good status and does nothing | scsi_serve |
 | F2FD8 | line_profile_clear | Clears the 640 bytes | cdb_C2_scan_mode, msg_6B_line_profile |
 | F2FF8 | line_profile_test_unused | Never called. Fills the line profile with a ramp | **unused** |
 | F302B | msg_6B_line_profile | 16 samples of the line profile, taken as they are or averaged with the old ones | bus_message |
-| F30FF | cdb_EC_read_line_profile | EC and ED: line profile | scsi_dispatch |
+| F30FF | cdb_EC_read_line_profile | EC: line profile. Length in bytes 7 and 8 | scsi_dispatch |
 | F314C | cdb_E0_write_lut | E0: writes half of the averaging table | scsi_dispatch |
 | F3213 | cdb_E8_read_image | E8: reads the image memory | scsi_dispatch |
 | F3387 | cdb_EA_write_image | EA: writes the image memory | scsi_dispatch |

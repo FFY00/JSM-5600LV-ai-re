@@ -26,19 +26,21 @@ The device calls itself `JEOL    PCSEM           0.00`. Commands have 6 bytes, o
 | **D1** | Event list of the JSM-5900 family. Empty on a JSM-5600 *[I]* | 30 bytes in |
 | D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide, more = undefined size. Leaves the memory frozen, [some pixels are wrong](7-image-path.md#text-and-test-pictures) | none |
 | D3 | Fill half of a 256 KB block. Byte 1 = block, byte 2 = value. Leaves the memory frozen | none |
-| D4, D5 | Read a list that CE prepared: search curves of the automatic functions or LV tables | in |
-| CE 80 to 85 | Texts, and size and end mark of the collected curves | in |
+| D4, D5 | **Do nothing in V3.14**, and set no status: the PC gets the status of the command before. V1.32 read tables with them | none |
+| CE 83, CE 85 | [Search curve](#search-curve): complete (1) or not (0), and its size in bytes. High byte first | 4 bytes in |
+| CE 80, CE 81 | Spot size texts, and "low vacuum picture complete". JSM-5900 family only | in |
 | DC | Read an I/O port. Bytes 2 and 3 = address, high byte first. Byte 1: 0 = one byte, 1 = a word | in |
 | DD | Write an I/O port | out |
 | DE | Version of a board, number in byte 1 | 24 bytes in |
 | E0 | Write half of the mixing table, [for averaging](7-image-path.md#averaging-the-mixing-table) | out |
 | E8 | Read image memory, [any address and length](7-image-path.md#read-e8-write-ea) | in |
 | EA | Write image memory. Leaves it frozen | out |
-| EC, **ED** | Read the line profile, 640 bytes | in |
+| EC | Read the line profile of an X-ray line scan, 640 bytes. Length in bytes 7 and 8 | in |
+| **ED 84** | Read the [search curve](#search-curve). Length in bytes 7 and 8 | in |
 | **FA** | Send a bus message, with or without waiting | out |
 | **anything else** | **Ignored, but answered with "good"** | none |
 
-Bold = new since V1.32. *[Checked by running: C0, C1, C2, D0, D1, CC, DE, DC, D2, E8, EA, FA, 02, 03, 12. The others were read only]*
+Bold = new since V1.32. *[Checked by running: all except 00, C7 and the parts for the JSM-5900 family]*
 
 **DE numbers:** 0 FIS, 1 AUTO, 2 EOS, 3 PANEL, 4 HT, 5 EVAC, 6 PRD, 7 LV, 8 OPTION, 9 LBG.
 
@@ -83,6 +85,26 @@ FA 00 00 00 00 00 00 LH LL 00     L = number of data bytes
 *[F: FA2A4, F05E9; D: SEM32 1001A8DC, 100323DD, 10032487; E: `capture_frames`, `capture_interrupted`, `record`]*
 
 How to use it and its traps: [taking pictures](7-image-path.md#get-one-finished-picture).
+
+### Search curve
+
+AUTO V2.05 can send the points of its last focus, stigmator or contrast search. FIS collects them, and the PC reads them in one piece. What the numbers mean: [AUTO](../../CD-electron-optics/V50-AUTO-V2.05/4-firmware.md#search-curves).
+
+| Step | Command | Answer |
+|---|---|---|
+| 1 | Send `6E08 0001` (focus), `6E09 0001` (stigmator) or `6E0A 0001` (contrast) with `FA` | |
+| 2 | Repeat `CE 83 00 00 04 00` until the last byte is 1 | `00 00 00 01` |
+| 3 | `CE 85 00 00 04 00` | Size in bytes, in the last two bytes |
+| 4 | `ED 84 00 00 00 00 00 LH LL 00` | The words, **low byte first** |
+
+- After step 4 the mark is 0 again. *[E: `curve_and_profile`; D: SEM32 at 10002716]*
+- Every curve ends with the word 0002. The first word is 0001.
+- For messages 6E0B, 6E0F: FIS stores all three words. Of 6E0C, 6E0D, 6E10, 6E11 and 6E12 it stores only the first, of 6E09, 6E0A and 6E0E nothing. The message number itself is not stored.
+- **There is room for 3,072 words, without a check.** Longer lists overwrite the size and position. The curves of AUTO are far shorter.
+
+### Line profile
+
+Message `6B aa bb` + 16 samples fills block bb (00 to 27) of the 640 samples. aa = 00 stores them, any other value takes the average of old and new. Block 00 with aa = 00 clears the profile first. *[F: F921C; E: `curve_and_profile`]*
 
 ### Error codes
 
@@ -159,7 +181,7 @@ None of these is needed to run the microscope with JEOL's software. They matter 
 | C1 and C3 copy up to 255 bytes into a buffer of 64 | 70 bytes hang the SCSI side until a FIS reset. C0 refuses too much data, and FA took 3,000 bytes without harm | E: `too_long` |
 | Frame counters are not cleared at the start of a capture | [A capture after a broken one ends at the wrong time](7-image-path.md#get-one-finished-picture) | F05E9; E: `capture_interrupted` |
 | Horizontal cursor position loses its high byte | [Right fifth of the picture out of reach](7-image-path.md#cursor-lines) | F5752, F5765; E: `cursor` |
-| C2 10 and unknown C2 commands do not set a status | They report the status of the command before. The setting still works | F3712; E: `status_left_over` |
+| C2 10, unknown C2 commands, D4 and D5 do not set a status | They report the status of the command before. The setting still works | F3712; E: `status_left_over` |
 | Test picture D2 skips the last byte before each 256 KB border | 257 to 19,474 wrong pixels | E: `test_pictures` |
 | The end of a recording takes about 1.4 s in one piece | The bus stops and starts again | E: `record`, and the [bus with all real programs](../../../Communication/inter-board-bus/README.md) |
 | A message 6B with a block number above 39 writes behind the line profile | None known, the bytes there are unused | F921C |

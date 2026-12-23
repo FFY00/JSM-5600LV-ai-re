@@ -170,7 +170,7 @@ F264:1EB0 cdb_CA_read_auto # F44F0 CA: one register of the automatic functions
 F264:209F cdb_CB_read_stage # F46DF CB: stage registers (5900 family)
 F264:212B cdb_CC_read_system # F476B CC: exposure meter, size of the register table, model
 F264:21EA cdb_CE_read_options # F482A CE: options, spot size texts, state of the search curve
-F264:23ED cdb_D4_D5_read_buffer # F4A2D D4 and D5: 82 or 84 read the automatic data, others the buffer at 29F0
+F264:23ED cdb_ED_read_auto_data # F4A2D ED: 82 or 84 read the automatic data, others 0. D4 and D5 do not come here, they do nothing
 F264:2482 cdb_DE_read_version # F4AC2 DE: 24 bytes of the version table
 F264:24DC set_FB_evac_request # F4B1C register FB
 F264:24FB set_reg_07_quietly # F4B3B chamber pressure, without the new mark
@@ -362,17 +362,17 @@ F91C:0003 set_lv_table_entry # F91C3 one entry of the low vacuum table
 F91C:002B lv_table_ptr # F91EB address of the low vacuum table
 F91F:000C line_profile_clear # F91FC clears the 640 bytes
 F91F:002C msg_6B_line_profile # F921C 16 samples of the line profile, taken as they are or averaged with the old ones
-F91F:00D9 cdb_EC_read_line_profile # F92C9 EC and ED: line profile
+F91F:00D9 cdb_EC_read_line_profile # F92C9 EC: line profile. Length in bytes 7 and 8
 F931:0006 link_msg_0080_spot_texts # F9316 message 0080 of NM12: one of the four spot size texts for CE 80
 F931:0046 cdb_CE_80_spot_texts # F9356 CE 80: the texts
 F931:0083 link_msg_0F08_lv_picture # F9393 block of 643 bytes from the link
-F931:014F cdb_D5_82_read_auto_data # F945F D4 or D5 with 82
+F931:014F cdb_ED_82_read_lv_picture # F945F ED 82: the same buffer after a message 0F08 of NM12 (5900 family)
 F931:01A5 set_semdata_ready # F94B5
 F931:01B7 get_semdata_ready # F94C7
 F931:01C8 link_msg_0811_auto_data # F94D8 automatic function data from the link
 F931:0326 set_autodata_ready # F9636
 F931:0338 get_autodata_ready # F9648
-F931:0349 cdb_D5_84_read_auto_data # F9659 D4 or D5 with 84: the search curve
+F931:0349 cdb_ED_84_read_curve # F9659 ED 84: the search curve. Then CE 83 reads 0 again
 F931:039F set_autodata_size # F96AF in bytes
 F931:03B1 get_autodata_size # F96C1
 F931:03C0 set_autodata_position # F96D0
@@ -715,7 +715,7 @@ D:29E0 ca_answer
 D:29E4 cb_answer
 D:29E8 cc_answer
 D:29EC ce_answer
-D:29F0 d4_d5_answer
+D:29F0 ed_answer # for ED with a number other than 82 and 84. Always 0, nothing writes here
 D:29F4 link_events # 5 x 6 bytes for command D1
 D:2A12 memory_mode # 0 running, 1 frozen
 D:2A14 scan_mode
@@ -746,13 +746,13 @@ D:313A freeze_ticks # to 50
 D:313C photo_text_ticks # to 10
 D:313E evac_request_ticks # to 100
 D:3140 lv_table # 100 bytes for command C5 10
-D:31A4 line_profile # 640 bytes for commands EC and ED
+D:31A4 line_profile # 640 bytes for command EC
 D:3424 lv_picture_blocks
 D:3426 lv_picture_block_number
 D:3428 lv_picture_position
 D:342A auto_data_position
 D:342C spot_strings # 4 x 20 bytes for command CE 80
-D:347C auto_data # search curve, for command D5 84
+D:347C auto_data # search curve, for command ED 84. Room for 3,072 words, the program does not check
 D:4C7C semdata_ready
 D:4C7D autodata_ready
 D:4C7E autodata_size

@@ -153,12 +153,12 @@ F26E:0454 scsi_data_phase_long # F2B34 starts the SCSI data phase, length up to 
 F26E:0487 scsi_run_transfer # F2B67 waits for the end with no time limit
 
 # File F2B8 SCSI commands, low vacuum table, line profile, photo capture, registers
-F2B8:0009 msg_6E_lv_tables # F2B89 Receives the four LV tables from LV: 6E 08 start or clear, 09 choose, 0A size, 0B step, 0C one value
+F2B8:0009 msg_6E_lv_tables # F2B89 Receives four LV tables: 6E 08 start or clear, 09 choose, 0A size, 0B step, 0C one value
 F2B8:0186 scsi_dispatch # F2D06 finds the routine for the SCSI command. An unknown command gives good status and does nothing
 F2B8:0458 line_profile_clear # F2FD8 clears the 640 bytes
 F2B8:0478 line_profile_test_unused # F2FF8 Never called. Fills the line profile with a ramp
 F2B8:04AB msg_6B_line_profile # F302B 16 samples of the line profile, taken as they are or averaged with the old ones
-F2B8:057F cdb_EC_read_line_profile # F30FF EC and ED: line profile
+F2B8:057F cdb_EC_read_line_profile # F30FF EC: line profile. Length in bytes 7 and 8
 F2B8:05CC cdb_E0_write_lut # F314C E0: writes half of the averaging table
 F2B8:0693 cdb_E8_read_image # F3213 E8: reads the image memory
 F2B8:0807 cdb_EA_write_image # F3387 EA: writes the image memory

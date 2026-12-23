@@ -225,6 +225,18 @@ def single_reads():
             if r is not None and r == ask(op, k, 0x5A): found.setdefault(op, []).append((k, r))
     for op, l in found.items(): P('%02X:' % op, ' '.join('%02X' % k if k == r else '%02X=reg%02X' % (k, r) for k, r in l))
     P('only with D0:', ' '.join('%02X' % r for r in sorted(set(at) - {r for l in found.values() for _, r in l})))
+def lv_tables():
+    """The tables of messages 6E 08 to 6E 0C, and the line profile."""
+    m = up(); n = node(m, 0x21)
+    def snd(*b): n.send(list(b)); m.run(150_000)
+    snd(0x6E, 8, 0, 4); snd(0x6E, 9, 0, 2); snd(0x6E, 0xA, 1, 0x11, 2, 0x22, 3, 0x33); snd(0x6E, 0xB, 4, 0x44)
+    for k in range(4): snd(0x6E, 0xC, 0x50 + k, k)
+    for t in range(4): P('table %d: head %s, values %s' % (t, m.scsi([0xD4, t, 0, 0, 10, 0])[1].hex(' '), m.scsi([0xD5, t, 0, 0, 4, 0])[1].hex(' ')))
+    profile(m, n)
+def profile(m, n):
+    ec = lambda: m.scsi([0xEC, 0, 0, 0, 0, 0, 0, 2, 0x80, 0])[1]
+    n.send([0x6B, 0, 0] + [0x10] * 16); m.run(150_000); n.send([0x6B, 0, 39] + [0xAA] * 16); m.run(150_000); r = ec()
+    P('line profile: %d bytes, first %02X, last %02X' % (len(r), r[0], r[-1])); n.send([0x6B, 1, 0] + [0x20] * 16); m.run(150_000); P('  after 20 with averaging: first %02X' % ec()[0])
 def np_not_ready():
     m = Machine(FIXED); m.ports[0x150] = 0; m.run(9_000_000)
     P('waiting at %05X, bytes sent on the bus: %d, inquiry:' % (m.pc(), sum(n == 'FIS' for _, n, v in m.bus.log)), m.scsi([0x12, 0, 0, 0, 36, 0], wait=500_000)[0])

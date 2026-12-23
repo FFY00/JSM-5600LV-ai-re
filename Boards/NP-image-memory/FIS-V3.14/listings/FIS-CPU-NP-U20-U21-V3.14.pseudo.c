@@ -2745,7 +2745,7 @@ F_F26B1_scsi_dispatch(uint param_1,uint param_2,uint param_3,undefined2 param_4,
       F_F92C9_cdb_EC_read_line_profile();
       break;
     case 0xf296b:
-      F_F4A2D_cdb_D4_D5_read_buffer(param_1,param_2,param_3,param_4,param_5);
+      F_F4A2D_cdb_ED_read_auto_data(param_1,param_2,param_3,param_4,param_5);
       break;
     case 0xf2983:
       F_F4AC2_cdb_DE_read_version(param_1,param_2,(byte)param_3);
@@ -4638,18 +4638,18 @@ F_F482A_cdb_CE_read_options(undefined2 param_1,undefined2 param_2,uint param_3,u
 }
 
 
-/* ==== F_F4A2D_cdb_D4_D5_read_buffer f264:23ed */
+/* ==== F_F4A2D_cdb_ED_read_auto_data f264:23ed */
 
 void __cdecl16far
-F_F4A2D_cdb_D4_D5_read_buffer(undefined2 param_1,undefined2 param_2,undefined2 param_3,undefined2 param_4,
+F_F4A2D_cdb_ED_read_auto_data(undefined2 param_1,undefined2 param_2,undefined2 param_3,undefined2 param_4,
        undefined2 param_5)
 
 {
   if (param_1._1_1_ == -0x7e) {
-    F_F945F_cdb_D5_82_read_auto_data();
+    F_F945F_cdb_ED_82_read_lv_picture();
   }
   else if (param_1._1_1_ == -0x7c) {
-    F_F9659_cdb_D5_84_read_auto_data();
+    F_F9659_cdb_ED_84_read_curve();
   }
   else {
     F_F245C_dma_setup(0,0x29f0,0x40,CONCAT11(param_4._1_1_,(undefined1)param_5));
@@ -9592,9 +9592,9 @@ void __cdecl16far F_F9393_link_msg_0F08_lv_picture(undefined4 param_1)
 }
 
 
-/* ==== F_F945F_cdb_D5_82_read_auto_data f931:014f */
+/* ==== F_F945F_cdb_ED_82_read_lv_picture f931:014f */
 
-void __cdecl16far F_F945F_cdb_D5_82_read_auto_data(void)
+void __cdecl16far F_F945F_cdb_ED_82_read_lv_picture(void)
 
 {
   undefined1 in_stack_0000000b;
@@ -9703,9 +9703,9 @@ undefined1 __cdecl16far F_F9648_get_autodata_ready(void)
 }
 
 
-/* ==== F_F9659_cdb_D5_84_read_auto_data f931:0349 */
+/* ==== F_F9659_cdb_ED_84_read_curve f931:0349 */
 
-void __cdecl16far F_F9659_cdb_D5_84_read_auto_data(void)
+void __cdecl16far F_F9659_cdb_ED_84_read_curve(void)
 
 {
   undefined1 in_stack_0000000b;

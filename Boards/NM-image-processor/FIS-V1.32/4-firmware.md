@@ -23,7 +23,8 @@ The device calls itself `JEOL    PCSEM           0.00`, type 3 (processor). Comm
 | D0 | **All registers**: changed flag, number, value (low byte first). Removes the flags | 568 bytes in |
 | D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide. Leaves the memory frozen, some pixels are wrong | none |
 | D3 | Fill half of a 256 KB block. Byte 1 = block, byte 2 = value. Leaves the memory frozen | none |
-| D4, D5 | Read the LV tables, collected from the messages 6E 08 to 6E 0C | in |
+| D4 | Head of LV table 0 to 3 (byte 1): complete, 3 size words, step. Low byte first. Length in byte 4, 10 bytes | in |
+| D5 | Values of LV table 0 to 3 (byte 1), low byte first. Byte 4 = number of values, 2 bytes each, 0 = 256. The tables come from the messages 6E 08 to 6E 0C. Which board sends them is not known: AUTO V1.24 sends only a start and an end *[E: `lv_tables`]* | in |
 | DC | Read an I/O port. Bytes 2 and 3 = address, high byte first. Byte 1: 0 = one byte, 1 = a word | in |
 | DD | Write an I/O port | out |
 | DE | Version of a board, number in byte 1 | 24 bytes in |

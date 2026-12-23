@@ -204,7 +204,7 @@ Offsets in segment 0040. Linear address = offset + 400 (hex). The first part is 
 | 29E4 | cb_answer |  | cdb_CB_read_stage | cdb_CB_read_stage |
 | 29E8 | cc_answer |  | cdb_CC_read_system | cdb_CC_read_system |
 | 29EC | ce_answer |  | cdb_CE_read_options | cdb_CE_read_options |
-| 29F0 | d4_d5_answer |  |  | cdb_D4_D5_read_buffer |
+| 29F0 | ed_answer | for ED with a number other than 82 and 84. Always 0, nothing writes here |  | cdb_ED_read_auto_data |
 | 29F4 | link_events | 5 x 6 bytes for command D1 | cdb_D1_read_events, link_msg_000A_events | cdb_D1_read_events, link_msg_000A_events |
 | 2A12 | memory_mode | 0 running, 1 frozen | set_memory_mode | get_memory_mode |
 | 2A14 | scan_mode |  | set_scan_mode | get_scan_mode |
@@ -235,13 +235,13 @@ Offsets in segment 0040. Linear address = offset + 400 (hex). The first part is 
 | 313C | photo_text_ticks | to 10 | tick_5ms | tick_5ms |
 | 313E | evac_request_ticks | to 100 | tick_5ms | tick_5ms |
 | 3140 | lv_table | 100 bytes for command C5 10 | set_lv_table_entry | lv_table_ptr |
-| 31A4 | line_profile | 640 bytes for commands EC and ED | msg_6B_line_profile | cdb_EC_read_line_profile, line_profile_clear, msg_6B_line_profile |
+| 31A4 | line_profile | 640 bytes for command EC | msg_6B_line_profile | cdb_EC_read_line_profile, line_profile_clear, msg_6B_line_profile |
 | 3424 | lv_picture_blocks |  | link_msg_0F08_lv_picture | link_msg_0F08_lv_picture |
 | 3426 | lv_picture_block_number |  | link_msg_0F08_lv_picture | link_msg_0F08_lv_picture |
 | 3428 | lv_picture_position |  | link_msg_0F08_lv_picture | link_msg_0F08_lv_picture |
 | 342A | auto_data_position |  | link_msg_0811_auto_data | link_msg_0811_auto_data |
 | 342C | spot_strings | 4 x 20 bytes for command CE 80 |  | cdb_CE_80_spot_texts |
-| 347C | auto_data | search curve, for command D5 84 |  | cdb_D5_82_read_auto_data, cdb_D5_84_read_auto_data |
+| 347C | auto_data | search curve, for command ED 84. Room for 3,072 words, the program does not check |  | cdb_ED_82_read_lv_picture, cdb_ED_84_read_curve |
 | 4C7C | semdata_ready |  | set_semdata_ready | get_semdata_ready |
 | 4C7D | autodata_ready |  | set_autodata_ready | get_autodata_ready |
 | 4C7E | autodata_size |  | set_autodata_size | get_autodata_size |

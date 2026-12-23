@@ -61,6 +61,6 @@ This dump is from the **terminus** machine. The hardware described here is termi
 - The disassembly covers 16,319 instructions in 502 routines. A second disassembler (ndisasm) decoded every one of them the same way.
 - The complete firmware runs in an emulator from its first instruction. The other boards on the bus are played by this same program's bus driver, set to other addresses.
 - All 72 bus commands were sent with all 256 second bytes and four different contents each, to find which value each one changes.
-- In 34 scenarios the answers, delays and bus traffic were recorded. [Results](listings/emulator-runs.txt)
+- In 35 scenarios the answers, delays and bus traffic were recorded. [Results](listings/emulator-runs.txt)
 
 **Limits of the emulator:** it is not cycle accurate, so times are good to roughly 10%. The other boards answer at once, unlike the real ones. The SCSI chip model covers only what this program uses. The image memory is plain RAM.

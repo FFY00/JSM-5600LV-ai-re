@@ -141,6 +141,16 @@ def refused_message():
 def fa_destination():
     for d in (0, 1, 2, 3, 0x20, 0xFF):
         m = up(); t = m.now; r = finish(m, fa(m, [0x42, 1], send=d)); m.run(200_000); P('data byte 0 = %02X: %s, on the bus: %s' % (d, r, frames(m, t)))
+def curve_and_profile():
+    """Search curve from AUTO, read with ED 84. D4 and D5 do nothing."""
+    m = up(); n = node(m, 0x21); s = lambda c: m.scsi(c)
+    def snd(*b): n.send(list(b)); m.run(150_000)
+    def show(x): P('%s: complete %d, size %d' % (x, s([0xCE, 0x83, 0, 0, 4, 0])[1][3], s([0xCE, 0x85, 0, 0, 4, 0])[1][3]))
+    show('before'); snd(0x6E, 8, 0, 4); show('after 6E08 0004')
+    for k in range(9, 0x13): snd(0x6E, k, k, 1, k, 2, k, 3); show('after 6E%02X with 3 words' % k)
+    snd(0x6E, 8, 0, 2); show('after 6E08 0002'); r = s([0xED, 0x84, 0, 0, 0, 0, 0, 0, 26, 0])[1]; P('ED 84:', ' '.join('%04X' % (r[i] | r[i + 1] << 8) for i in range(0, len(r), 2))); show('after reading')
+    s([3, 0, 0, 0, 18, 0]); a = s([0x12, 0, 0, 0, 36, 0])[0], s([0xD4, 0, 0, 0, 8, 0]); b = s([2])[0], s([0xD5, 0, 0, 0, 8, 0]); P('D4 after status %d: status %d, %d bytes. D5 after status %d: status %d, %d bytes' % (a[0], a[1][0], len(a[1][1]), b[0], b[1][0], len(b[1][1])))
+    old.profile(m, n)
 def code_ff():
     """First byte FF, or 1E FF, equals the program's own mark for 'waiting for nothing'. Register 13 shows whether values arrive."""
     reg = lambda: m.scsi([0xC6, 0x13, 0, 0, 4, 0])
@@ -244,7 +254,7 @@ def too_long():
 
 
 ALL = {k: v for k, v in {**old.ALL, **globals()}.items() if callable(v) and getattr(v, '__module__', '') in (__name__, 'scenarios')
-       and v.__code__.co_argcount == 0 and k not in ('P', 'reset', 'ONE', 'optional_late')}   # cable_out replaces optional_late
+       and v.__code__.co_argcount == 0 and k not in ('P', 'reset', 'ONE', 'optional_late', 'lv_tables')}   # cable_out replaces optional_late
 if __name__ == '__main__':
     if len(sys.argv) == 2: P('##', sys.argv[1]); ALL[sys.argv[1]](); P()
     else:

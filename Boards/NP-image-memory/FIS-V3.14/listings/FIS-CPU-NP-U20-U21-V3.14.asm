@@ -5449,7 +5449,7 @@ loc_F264_032B:
   F264:033A  a5             movsw word ptr es:[di], word ptr [si]
   F264:033B  a5             movsw word ptr es:[di], word ptr [si]
   F264:033C  0e             push cs
-  F264:033D  e8ad20         call cdb_D4_D5_read_buffer
+  F264:033D  e8ad20         call cdb_ED_read_auto_data
   F264:0340  e9e5fd         jmp loc_F264_0128
 loc_F264_0343:
   F264:0343  83ec0a         sub sp, 0xa
@@ -9170,10 +9170,10 @@ loc_F264_23E8:
   F264:23EB  5d             pop bp
   F264:23EC  cb             retf 
 
-; ---------------- cdb_D4_D5_read_buffer   linear F4A2D
-; D4 and D5: 82 or 84 read the automatic data, others the buffer at 29F0
+; ---------------- cdb_ED_read_auto_data   linear F4A2D
+; ED: 82 or 84 read the automatic data, others 0. D4 and D5 do not come here, they do nothing
 ; called from F264:033D
-cdb_D4_D5_read_buffer:
+cdb_ED_read_auto_data:
   F264:23ED  55             push bp
   F264:23EE  8bec           mov bp, sp
   F264:23F0  1e             push ds
@@ -9200,7 +9200,7 @@ loc_F264_2407:
   F264:2415  a5             movsw word ptr es:[di], word ptr [si]
   F264:2416  a5             movsw word ptr es:[di], word ptr [si]
   F264:2417  a5             movsw word ptr es:[di], word ptr [si]
-  F264:2418  9a4f0131f9     lcall cdb_D5_82_read_auto_data
+  F264:2418  9a4f0131f9     lcall cdb_ED_82_read_lv_picture
 loc_F264_241D:
   F264:241D  83c40a         add sp, 0xa
   F264:2420  eb5b           jmp loc_F264_247D
@@ -9216,7 +9216,7 @@ loc_F264_2422:
   F264:2430  a5             movsw word ptr es:[di], word ptr [si]
   F264:2431  a5             movsw word ptr es:[di], word ptr [si]
   F264:2432  a5             movsw word ptr es:[di], word ptr [si]
-  F264:2433  9a490331f9     lcall cdb_D5_84_read_auto_data
+  F264:2433  9a490331f9     lcall cdb_ED_84_read_curve
   F264:2438  ebe3           jmp loc_F264_241D
 loc_F264_243A:
   F264:243A  8a460d         mov al, byte ptr [bp + 0xd]
@@ -9226,7 +9226,7 @@ loc_F264_243A:
   F264:2444  2aed           sub ch, ch
   F264:2446  0bc1           or ax, cx
   F264:2448  50             push ax
-  F264:2449  b8f029         mov ax, 0x29f0                         ; d4_d5_answer
+  F264:2449  b8f029         mov ax, 0x29f0                         ; ed_answer
   F264:244C  1e             push ds
   F264:244D  50             push ax
   F264:244E  2bc0           sub ax, ax
@@ -18114,7 +18114,7 @@ loc_F91F_00D4:
   F91F:00D8  cb             retf 
 
 ; ---------------- cdb_EC_read_line_profile   linear F92C9
-; EC and ED: line profile
+; EC: line profile. Length in bytes 7 and 8
 ; called from F264:0323
 cdb_EC_read_line_profile:
   F91F:00D9  55             push bp
@@ -18316,10 +18316,10 @@ loc_F931_0148:
   F931:014D  5d             pop bp
   F931:014E  cb             retf 
 
-; ---------------- cdb_D5_82_read_auto_data   linear F945F
-; D4 or D5 with 82
+; ---------------- cdb_ED_82_read_lv_picture   linear F945F
+; ED 82: the same buffer after a message 0F08 of NM12 (5900 family)
 ; called from F264:2418
-cdb_D5_82_read_auto_data:
+cdb_ED_82_read_lv_picture:
   F931:014F  55             push bp
   F931:0150  8bec           mov bp, sp
   F931:0152  1e             push ds
@@ -18572,10 +18572,10 @@ get_autodata_ready:
   F931:0347  5d             pop bp
   F931:0348  cb             retf 
 
-; ---------------- cdb_D5_84_read_auto_data   linear F9659
-; D4 or D5 with 84: the search curve
+; ---------------- cdb_ED_84_read_curve   linear F9659
+; ED 84: the search curve. Then CE 83 reads 0 again
 ; called from F264:2433
-cdb_D5_84_read_auto_data:
+cdb_ED_84_read_curve:
   F931:0349  55             push bp
   F931:034A  8bec           mov bp, sp
   F931:034C  1e             push ds

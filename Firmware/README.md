@@ -127,6 +127,7 @@ SCAN GEN. B. Labels are visible in [CH.jpg](../../Documentation/Board%20Close-up
 | [CH-U34-PA00497A.jed](terminus/CH/CH-U34-PA00497A.jed) | terminus | [CH-U34.JED](../../Firmware%20%28terminus%29/CH-U34.JED) | CH U34 PA00497A | GAL16V8D logic chip |  |
 | [CH-U34-PA00497B.jed](FFY00/CH/CH-U34-PA00497B.jed) | FFY00 | [CH-U34-PA00497B.jed](../../Firmware%20%28FFY00%29/CH-U34-PA00497B.jed) | CH U34 PA00497B | GAL16V8D logic chip | Second read, looks good: unused rows are all zeros, and fuse columns 1–31 are the same in both reads. Column 0 comes from the second read only. Label and chip type confirmed by photo. |
 | [CH-U35-PA00498A.jed](terminus/CH/CH-U35-PA00498A.jed) | terminus | [CH-U35.JED](../../Firmware%20%28terminus%29/CH-U35.JED) | CH U35 PA00498A | GAL16V8D logic chip |  |
+| [CH-U35-PA00498C.jed](FFY00/CH/CH-U35-PA00498C.jed) | FFY00 | [CH-U35-PA00498C.jed](../../Firmware%20%28FFY00%29/CH-U35-PA00498C.jed) | CH U35 PA00498C | GAL16V8D logic chip | Second read, looks good: unused rows are all zeros, and fuse columns 1–31 are the same in both reads. Column 0 comes from the second read only. Label and chip type confirmed by photo. |
 
 ## Board EF
 

@@ -12,6 +12,8 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../../Firmware/terminus/CD/EOS-CD-
 | [2-operation.md](2-operation.md) | Start-up, kV, focus, magnification, scan, detectors, calibration |
 | [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, what to check, how to tell EOS from other boards |
 | [4-firmware.md](4-firmware.md) | RS485 commands, replies, memory map, routines, tables |
+| [5-routines-and-variables.md](5-routines-and-variables.md) | Every routine and variable |
+| [Formulas and expected voltages](../EOS-V1.34/6-formulas-and-voltages.md) | **From a command to the voltage at a test point.** Written for V1.34, valid for this version too |
 | [listings/](listings/) | Disassembly, pseudo-C, symbol names, emulator timelines |
 | [tools/](tools/) | Board model and test scenarios for the emulator |
 
@@ -26,6 +28,9 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../../Firmware/terminus/CD/EOS-CD-
 7. **EOS is RS485 node 22, not the bus master.** Node 20 is the FIS CPU on the NM board. It starts the bus only after nodes 22 (EOS), 24 (HT), 21 (AUTO, the V50 on CD) and 25 (EVAC) have answered, so **one dead node can also stop EOS**. *[F: 3F1E, 1208; E: `boot`; the FIS part comes from the separate analysis of the FIS program, F8046 and F83DA]*
 8. **The CD board has a second processor on the same outputs.** Command 5D gives the outputs to the V50 (U14, automatic functions). Until EOS gets them back, it ignores normal commands. *[F: 2B18, 3F42; S: sheets 19, 21; E: `video_v50`]*
 
+9. **After a kV change right after an objective reset, the objective lens can stay off** without any message. Touch the focus once. *[E: `ramp_cut`]*
+10. **EOS can hang if the bus is interrupted within 2 s of switching the wobbler off.** Then only a power cycle helps. *[E: `wobbler_hang`]*
+
 ## How far to trust each statement
 
 | Mark | Meaning |
@@ -36,16 +41,16 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../../Firmware/terminus/CD/EOS-CD-
 | **E: scenario** | Tested. The real firmware did this in an emulator (see [timelines](listings/emulator-timelines.txt)). Bus traffic, DAC codes and delays are real. Lenses, beam and video are not modelled |
 | **P** | Seen in a board photo |
 | **I** | Inferred. Likely, but not proven |
+| **C** | Calculated from the drawings or the program |
 
-**Nothing here has been measured on a microscope.** Voltages and currents are not given unless a sheet states them. The schematics are from 1998 with later revisions, so the machine may differ.
+**Nothing here has been measured on a microscope.** The schematics are from 1998 with later revisions, so the machine may differ.
 
 ## Open questions
 
 | Question | What settles it |
 |---|---|
-| Which lens board is fitted, PK02132 or PK02137? Only PK02132 has electronic gun alignment | Read the number printed on board CE. There is no photo of terminus' board. Filipe's is PP02132-2 |
 | What does lens board address 14 do? Commands 77D0 and 77D1 write it. The PC uses them for the emission pattern (EMP), a view for aligning a LaB6 gun *[D: SEM32 10011436, 100114F5]*. Neither drawing connects it | Look for a chip or wire on decoder output 14 on board CE |
-| What are normal lens test point voltages? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. This is the most useful baseline |
+| Are the [calculated test point voltages](../EOS-V1.34/6-formulas-and-voltages.md) right? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. This is the most useful baseline |
 | Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
 | Does the ramp at each kV change really demagnetise the lenses? | Compare focus after a kV change with and without it (command 3E01 replaces the blanked ACC ramp with an objective ramp) |
 
@@ -54,5 +59,7 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../../Firmware/terminus/CD/EOS-CD-
 - **Disassembly:** all 13,920 instructions agree with rizin's H8/300 disassembler, including branch targets.
 - **Emulator:** 25 scenarios, none hit an unknown instruction, address or strobe. They use the real serial protocol, including log-in and checksums.
 - **Pins:** the emulator decodes the actual port signals. Every address the firmware writes was then found on a sheet, except lens address 14 and C8, which only reaches an option connector.
+- **Newer tests:** the scenarios `ramp_cut`, `wobbler_hang`, `write_race` and `odd_values` are in the [V1.34 test program](../EOS-V1.34/tools/eos_sim.py). It also runs with this ROM.
+- **Formulas:** a copy of the arithmetic gives the same numbers as the real program for 1,728 random settings.
 - **Tables:** all 55 kV codes were sent and the final DAC value compared with the table.
 - **Not checked:** the older and newer firmware versions. See [V1.34](../EOS-V1.34/) for the version in Filipe's own microscope.

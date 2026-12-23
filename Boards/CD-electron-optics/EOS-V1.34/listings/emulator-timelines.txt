@@ -2974,4 +2974,48 @@
      0.005  I/O bus to V50
      0.034  send 5D 04
 
-34 scenarios, 0 failed checks
+=== ramp_cut
+            objective DAC at the end    0 after 4811 for 0.8 s, 0014 for 6.0 s
+            objective DAC at the end    0 after 4811 for 0.5 s, 4801 for 6.0 s
+            objective DAC at the end    0 after 3E01 for 0.3 s, 0014 for 0.8 s, 3E00 for 0.2 s, 0005 for 6.0 s
+            objective DAC at the end 2430 after 4811 for 0.5 s, 4811 for 6.0 s
+            objective DAC at the end 2430 after 4801 for 0.5 s, 4811 for 6.0 s
+            objective DAC at the end 2304 after 4811 for 0.5 s, 09000900 for 6.0 s
+            PASS an ACC ramp that starts during an objective ramp leaves the objective DAC where it was
+            PASS a new objective ramp or focus command repairs it
+
+=== wobbler_hang
+            PASS bus silent for 6 s after 4900 alone, or during a repeated image shift alone: EOS comes back
+            PASS image shift and 4900 together: the send queue is full when the wobbler timer fires, and EOS never answers again
+            PASS the same with a kV change and 4900
+
+=== write_race
+            64 of 94 timings: stig B = 923
+            16 of 94 timings: WRONG ADDRESS FF = 23
+            14 of 94 timings: WRONG ADDRESS FF = 9, stig B = 823
+            PASS a timer step in the middle of a write sends one byte to address FF
+
+=== odd_values
+            5A02   CH mode = B4, 0302
+            4A02   CH mode = 0, CH wobbler = 3, 0129
+            5D02   0129
+            5105   BEI latch = 85, 5185
+            5002   nothing
+            5702   nothing
+            5902   CH mode = 0
+            5C02   nothing
+            4902   nothing
+            4D02   nothing
+            4702   nothing
+            3E02   nothing
+            7730   nothing
+            7902   nothing
+            4005   nothing
+            4805   nothing
+            1F0A   nothing
+            1E0C01 nothing
+            1300   nothing
+            3300   nothing
+            PASS 5A, 4A and 5D with an undefined value send leftover words
+
+38 scenarios, 0 failed checks

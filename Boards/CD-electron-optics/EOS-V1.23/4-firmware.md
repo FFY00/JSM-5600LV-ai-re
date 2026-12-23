@@ -62,7 +62,7 @@ The first byte is the command. For a 2-byte command, the second byte is the valu
 | 16 | 4 | Brightness | 96 |
 | 17, 18 | 4 | Shadow contrast, COMPO brightness | 97, 98 |
 
-**Add 20 for a relative step**, except for CL1. 2D01 is one step up and 2DFF is one down. For the objective, 2910 and 2911 give a single step. *[F: 3FE2–401C, table 93BE; E: `kv`, `ol`, `mag`, `relative`]*
+**Add 20 for a relative step**, except for CL1. 2D01 is one step up and 2DFF is one down. The commands for the objective, 29, and for the stigmators, 2A and 2B, have the number of steps in the last two bytes, for example 2900 0001. [Size of a step](2-operation.md#step-sizes). *[F: 3FE2–401C, table 93BE; E: `kv`, `ol`, `mag`, `relative`]*
 
 | Command | Bytes | Meaning | Reply |
 |---|---|---|---|
@@ -82,7 +82,7 @@ All have 2 bytes. *[F: table 93FE]*
 | 4900 / 4901 | Wobbler off / on | 4902 after 2 s / 4904 |
 | 4A00 / 4A01 | Dynamic focus off / on | 4A02 / 4A04 |
 | 4B00–4B05 | Scan mode. 06 and higher act like 04 | 4B80 + mode |
-| 4C | Move the image. Low digit is direction (0, 2, 4 to E), bit 4 fast, bit 5 repeat. 4C80 centres but does not end a repeat. Only 4C00 stops it | 8E, 8F, 4CFF |
+| 4C | Move the image. Low digit is direction (0, 2, 4 to E), bit 4 fast. **Bit 5 must be set, or the image does not move and the command only stops.** 4C80 centres but does not end a repeat. Only 4C00 stops it | 8E, 8F, 4CFF |
 | 4D00 / 4D01 | Autofocus coil sweep stop / start | 4D02 / 4D04 |
 | 4F00–4F17 | Signal | 4F80 + signal |
 | 5000 / 5001 | Backscatter shadow off / on | 5002 / 5004 |
@@ -107,7 +107,7 @@ One more has 4 bytes: 7204 with 0000 or 0001 chooses the variant of 5901. *[F: 5
 |---|---|---|---|
 | 1E00, 1E01 | 4 | H offset, V offset, per range | 1E80, 1E81 |
 | 1E02, 1E03 | 4 | H gain, V gain, per range | 1E82, 1E83 |
-| 1E04 | 2 | Objective zero from the present focus | 1E84, only if accepted |
+| 1E04 | 2 | Objective zero from the present focus. [How the PC uses it](../EOS-V1.34/6-formulas-and-voltages.md#the-zero-point-comes-from-the-pc) | 1E84 and the focus, only if accepted |
 | 1E08, 1E09 | 5 | H position, V position | None |
 | 1E0A, 1E0B | 5 | H size, V size | None |
 | 1F03–1F05 | | Autofocus alignment table | 1F03–1F05 |
@@ -138,6 +138,15 @@ These are errors in the original program.
 | Signals 05, 06, 08, 0C–0F and 17 write brightness and gain from memory that was never set | Unpredictable image levels. The emulator got ADE for both | 4D54, 5064; E: `signal` |
 | 4702 and 4704, sent as commands, return an undefined word. So does 4700 while blanking is locked | Harmless, but confusing on a bus trace | 2B76; E: `blank` |
 | The relative CL1 command (28xx) can never run. The program turns the command into 0 or 1 first, then compares it with 2800 | CL1 can only be set absolutely | 2FDE–2FF2; E: `relative` |
+| **The objective lens stays off.** An ACC ramp that starts while the objective lens ramps (a kV change or 4801 within about 2 s of 4811, or of a kV change after 3E01) takes over the ramp timer. The objective DAC stays at 0, but EOS keeps the old focus number | No focus, and no message about it. Any focus command, or 4811 again, repairs it. The other order is harmless | 68CE, 69E4; E: `ramp_cut` |
+| **EOS can hang for ever 2 s after 4900 (wobbler off).** The timer routine waits for room in the send queue. If the bus is silent and the queue is full, nothing can empty it, because the wait is inside an interrupt | EOS leaves the bus and the outputs freeze. Only a reset or power-off helps. Needs a bus interruption within those 2 s and other replies waiting, for example during a repeated image shift or a kV change | 899C; E: `wobbler_hang` |
+| A timer interrupt between the address and the data of a write sends one byte to address FF | One value is wrong in the hardware, while EOS replies with the right one. The gap is about 0.05 ms, so it is rare, and only happens while the coil sweep, an image shift or a lens ramp runs. In 50,000 random commands during sweeps it happened 101 times, without a sweep never. Sending the value again repairs it | 41B4; E: `write_race` |
+| A kV code above 36 is not refused | EOS reads past its tables. The ACC reference gets a wrong value, for example 1000 for code 37 and 1 for 7F. The PC never sends such a code | 1DA0 |
+| 4900 followed by 4901 within 2 s | The wobbler stops anyway, 1.5 to 2 s later | 87C0, 899C |
+| 4701 before or during a kV change or lens reset | The beam stays blanked and 4702 never comes. A program that waits for 4702 waits for ever. 4700 during the ramp unblanks at once, with the lenses still moving | 2B76, 2BF0 |
+| 5A with a value other than 00 or 01, and 4A, 5D and 47 with 02 or higher, send a word of leftover memory. 5A also writes leftovers to CH address 84 | A false message on the bus, such as 0302 or 01FF, and a wrong scan until the next scan command. The PC never sends these | 4532, 3E4C, 2B18; E: `odd_values` |
+| CL1 values above 0FFF are used with their low 12 bits or as 0FFF, but the reply repeats the wrong number | 08008000 gives 0 and 0800FFFF gives 4095 | 2FCC |
+| A message with length 0 makes the receiver swallow about 256 bytes | EOS drops off the bus and comes back after a new log-in | 16E2 |
 | No limit on waiting for the send queue | EOS stops if the bus stops while it has many replies to send | 66AA, 670C; E: `nobus` |
 | Objective zero outside the accepted range gives no reply | The PC side cannot tell why calibration failed | 6AF8; E: `cal` |
 
@@ -181,19 +190,31 @@ These are errors in the original program.
 
 ## Tables
 
-| Address | Content |
-|---|---|
-| 93BE, 93FE, 943E, 9452 | Command routines |
-| 946A, 9490, 94B6, 94CA | Contrast against CL1 |
-| 94DE | Magnification steps |
-| 94FE | ACC reference per kV code, 55 values |
-| 956C | 1000 × √(kV/30), 55 values |
-| 9628 | Sine |
-| 96DE | Working distance against lens strength |
+All constant data after the program. They are the same as in V1.34, which has them 0C3E higher.
+
+| Address | Entries | Content |
+|---|---|---|
+| 93BE | 32 words | Routine for commands 00 to 1F, also 20 to 3F |
+| 93FE | 32 words | Routine for commands 40 to 5F |
+| 943E | 10 words | Routine for 1F00 to 1F09 |
+| 9452 | 12 words | Routine for 1E00 to 1E0B |
+| 946A | 19 words | Contrast for each point of the CL1 curve |
+| 9490 | 19 words | CL1 values of that curve, falling from 4095 to 0 |
+| 94B6, 94CA | 20 bytes each | How strongly the user's own contrast change is kept, in percent. For the PMT, and for the second detector |
+| 94DE | 32 bytes | Magnification steps, 18 to 170 |
+| 94FE | 55 words | ACC DAC for each kV code |
+| 956C | 55 words | 1000 × √(kV / 30) for each kV code |
+| 95DA, 95F4 | 13 words, 13 long words | Slope and offset of the 13 lines for the lens strength |
+| 9628 | 91 words | Sine, 10000 × cos of 0 to 90 degrees in steps of 1 |
+| 96DE | 512 words | Lens strength for each 0.1 mm of working distance, falling from 23175 to 4522 |
+
+The start values of the RAM are at 0100 to 014B. They are listed with the [variables](5-routines-and-variables.md#variables).
 
 ## Unused routines
 
 2726, 27F8, 2ADC, 5E0E, 43AE, 12A6, 0854, 0A44, 0B68, 0CD0 and 0F16 are never called. The code from 7F46 to 80B4 is data in the listing. It is a jump table and the short routines behind it, used by 7F14.
+
+The full list of routines and variables: [5-routines-and-variables.md](5-routines-and-variables.md).
 
 ## Repeating the tests
 

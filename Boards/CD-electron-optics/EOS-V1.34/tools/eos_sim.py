@@ -194,6 +194,38 @@ def sc_v50_gun(r,so):
     s=Sim(r,so); s.cmd('0005',4,0); s.cmd('5D01'); a=s.cmd('0000',4,0); s.ok(not io(a,'ACC ref') and '6000' not in tx(a),'while the V50 owns the outputs, a kV code is ignored')
     s.cmd('5D00'); a=s.cmd('0000',4,0); s.ok('6000' in tx(a) and io(a,'ACC ref')[-1]==T(r,0xa13c,55)[0],'after 5D00, 0000 is accepted: 6000 is sent and the lenses go to the 30 kV setting')
     s.note('4702 at %.2f s'%([x[0] for x in a if x[1]=='tx' and x[2].hex()=='4702'][0]-a[0][0])); s.cmd('5D01'); return s
+# The next four scenarios read only bus messages and DAC writes, so they also run with the ROM of V1.23 and the board file of V1.34.
+def sc_ramp_cut(r,so):
+    def go(seq):
+        s=Sim(r,so); d={}
+        for c,t in seq:
+            for x in s.cmd(c,t,0):
+                if x[1]=='io': d[x[2]]=x[3]
+        return s,d.get('OL coarse',2430)
+    out=[]; res={}
+    for seq in ([('4811',.8),('0014',6)],[('4811',.5),('4801',6)],[('3E01',.3),('0014',.8),('3E00',.2),('0005',6)],[('4811',.5),('4811',6)],[('4801',.5),('4811',6)],[('4811',.5),('09000900',6)]):
+        s,v=go(seq); k=', '.join('%s for %.1f s'%x for x in seq); out.append('            objective DAC at the end %4d after %s'%(v,k)); res[seq[0][0],seq[1][0]]=v
+    s.out=out; s.ok(res['4811','0014']!=2430 and res['4811','4801']!=2430,'an ACC ramp that starts during an objective ramp leaves the objective DAC where it was'); s.ok(res['4811','4811']==res['4801','4811']==2430 and res['4811','09000900']==2304,'a new objective ramp or focus command repairs it'); return s
+def sc_wobbler_hang(r,so):
+    def go(seq,sil):
+        s=Sim(r,so)
+        for c in seq: s.cmd(c,.05,0)
+        s.L.eos_master(0); s.run(sil); s.L.eos_master(1); s.run(4); s.take(); s.fr=[]; return s,[t for t in tx(s.cmd('6F22',1,0)) if t[:2]=='EF']!=[]
+    s0,a=go(['4900'],6); s1,b=go(['4C20'],6); s,c=go(['4C20','4900'],6); s2,d=go(['0014','4900'],6)
+    s.ok(a and b,'bus silent for 6 s after 4900 alone, or during a repeated image shift alone: EOS comes back'); s.ok(not c,'image shift and 4900 together: the send queue is full when the wobbler timer fires, and EOS never answers again'); s.ok(not d,'the same with a kV change and 4900'); return s
+def sc_write_race(r,so):
+    res={}
+    for d,k in [(d,k) for d in (.0364,.042) for k in range(0,140,3)]:
+        s=Sim(r,so,boot=4); s.cmd('4D01',.1,0); s.run(d); C.c_int.in_dll(s.L,'rx_gap').value=10240+k; ev=s.cmd('0A000923',.13,0)
+        w=[('%s = %X'%(x[2],x[3])) if x[1]=='io' else 'WRONG ADDRESS %s = %X'%(x[2][-2:],x[3]) for x in ev if x[1] in('io','bad')]; i=[j for j,x in enumerate(w) if 'stig' in x or 'WRONG' in x]
+        res.setdefault(', '.join(w[j] for j in i),[]).append(k)
+    for a,b in res.items(): s.note('%2d of %d timings: %s'%(len(b),sum(map(len,res.values())),a))
+    s.ok(any('WRONG' in a for a in res),'a timer step in the middle of a write sends one byte to address FF'); return s
+def sc_odd_values(r,so):
+    out=[]; hit={}
+    for c in ('5A02','4A02','5D02','5105','5002','5702','5902','5C02','4902','4D02','4702','3E02','7730','7902','4005','4805','1F0A','1E0C01','1300','3300'):
+        s=Sim(r,so); a=s.cmd(c,.5,0); hit[c]=[x[2].hex() if x[1]=='tx' else '%s = %X'%x[2:4] for x in a if x[1] in('tx','io')]; out.append('            %-6s %s'%(c,', '.join(hit[c]) or 'nothing'))
+    s.out=out; s.ok(hit['5A02'] and hit['4A02'] and hit['5D02'],'5A, 4A and 5D with an undefined value send leftover words'); return s
 ALL={k[3:]:v for k,v in list(globals().items()) if k.startswith('sc_')}
 def one(a):
     n,rom,so=a; s=ALL[n](rom,so)

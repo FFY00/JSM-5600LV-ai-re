@@ -4,6 +4,29 @@ EOS reports no faults. A correct reply only proves that EOS received the command
 
 **The EHT supply, the scan amplifiers (±48 V) and the detector supply carry dangerous voltages.** Test points TP1 and TP2 on board CF sit in the ±48 V scan circuit.
 
+## Before power-on
+
+**Filipe's machine: do not switch it on yet.** Three thick green ground wires are missing. *[P: CE, BJ; S: sheet 3; [details](../../../sem-ffy00.md#three-ground-wires-are-missing)]*
+
+With the mains plug out:
+
+1. **Fit the wires** from CE TM2 (W188) and CE TM3 (W254) to the ground bar TM2 in the desk, second screw. Fit the third, from BJ TM2 (W189), to the fourth screw.
+2. **Check the ground of the column.** The two thick wires W184 and W185 go from TM10 at the column to TM9 in the desk. Measure from bare metal of the column to TM9. It must be well under 1 Ω. **These two protect you from shock.**
+3. Measure from CE TM3 and from CE TM2 to TM2 in the desk. Expect well under 1 Ω.
+
+What the lens board does without its two wires:
+
+| Effect | Why | Status |
+|---|---|---|
+| The lens currents stay nearly right | Each driver compares the voltage over its sense resistor with a reference on the same board. The missing wires are outside that loop | I |
+| Up to about 1.7 A returns through thin wires | Objective 0.95 A, CL1 0.42 A and CL2 0.37 A, plus gun coils. They are left with the 0 V pins of the supply connectors CE3 and CE8, and the path over the jumper from TM2 to TM1 and the mounting screws | C, sheets 28–31 |
+| 0 V of CE moves by some tens of millivolts against the other boards | That current in thin wires | I |
+| Focus wobble, dynamic focus and AFC alignment can be slightly off, or carry hum | They reach the other boards as plain voltages, on CE6 | I |
+| Commands still arrive | The control bus enters CE through optocouplers PC1 to PC6 | S: sheet 28 |
+| **A high voltage discharge in the column can destroy parts** | It has no short way to ground from this board | I |
+
+So a lens board that seems to work without the wires proves nothing. Fit them first, then measure.
+
 ## Start here
 
 1. Look at LED LD1 (green) on board CD.
@@ -39,6 +62,26 @@ If the bus fails later, EOS keeps the last settings and LD1 stays lit. It leaves
 | A contact opened for 0.05 s | 0.2 s |
 
 If EOS stays away longer than about 10 s, look for a fault: supply, clock, bus wiring, or another board that does not answer.
+
+## Measure these eight points first
+
+They tell in a few minutes which board to look at. Set 30 kV on the PC, with the **HT off**. All values are calculated, not measured ([formulas and more tables](6-formulas-and-voltages.md)).
+
+| # | Do | Measure | Expect | If not, suspect |
+|---|---|---|---|---|
+| 1 | Nothing | CE TP5, TP2 | -2.5 V, +2.5 V | Reference or ±15 V supply of CE |
+| 2 | 30 kV, then 5 kV | CE TP16 | 2.50 V, then 0.99 V | U8 on CE. If CE LED LD1 does not react: cable CD6 to CE9, U11 on CD |
+| 3 | 30 kV | CE TP1 | 1.22 V | CL2 driver or coil. It needs only TP16 |
+| 4 | Change the probe current | CE TP3 | 0.34 to 1.40 V at 30 kV | U7 or the CL1 driver |
+| 5 | Change the focus | CE TP4 | 0.68 V at 48 mm to 1.24 V at 8 mm | U7 or the objective driver |
+| 6 | Send 4701 (blank) | CE TP11, TP9 and TP8, TP10 | -1.11 V and +0.72 V | Blanking, or a gun coil driver. PK02132 only |
+| 7 | Nothing | CF TP10 | +1.25 V | Reference or supply of CF |
+| 8 | Select SEI | DH TP10 | +0.34 V | U22 or the reference of DH |
+
+- **TP right, no effect in the image:** the fault is after the test point. Measure the coil and its plug, power off.
+- **TP wrong on one point only:** that DAC channel, its amplifier or its trimmer.
+- **All points of one board wrong:** supply, reference, or the cable from CD.
+- CE has a green monitor LED (LD1) and CF a red one (LD1). They react when EOS writes to that board. *[S: sheets 28, 32]*
 
 ## No image, screen is dark
 
@@ -91,6 +134,17 @@ If EOS stays away longer than about 10 s, look for a fault: supply, clock, bus w
 | Image size changes with kV or focus | Correction DAC U14 on CH |
 | Everything wrong after power-on, right on an earlier day | Calibration was not sent. EOS starts with mid-scale values |
 | Magnification right, but no scan at all | Scan generator CH, or ±48 V |
+
+## The setting is accepted, but the hardware does something else
+
+EOS answers with the value in its memory, not with what it wrote. These are [faults of the program](4-firmware.md#firmware-faults), found in the emulator.
+
+| Symptom | Cause | Test | Repair |
+|---|---|---|---|
+| **No focus after a kV change or lens reset.** The focus number is normal, CE TP4 is about 0 V | A second kV change or lens reset came within about 2 s of an objective reset. The objective DAC stayed at 0 | TP4 against the [table](6-formulas-and-voltages.md#objective-focus-code-and-tp4-for-each-working-distance) | Move the focus one step, or reset the objective again |
+| **EOS stops answering for ever**, and the image stays as it is, or black | The bus was interrupted within 2 s of switching the wobbler off | LD1 does not react, and EOS is missing in the log-in | Switch off and on. Nothing else helps |
+| One stigmator, alignment or shift value is clearly off, for no reason | A timer interrupted a write. Rare, and only while the coil sweep or an image shift runs | Test point against the formula | Send the same setting again |
+| Image black after a kV change | 4701 (blank) was active before or during the change. EOS then never unblanks | U17 pin 38 is low, no 4702 was sent | Unblank from the PC (4700) |
 
 ## Settings do nothing
 

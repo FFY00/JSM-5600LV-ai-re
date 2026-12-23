@@ -6,6 +6,8 @@ What the EOS processor controls, how it behaves, how it can fail and what to mea
 
 Firmware: [`EOS-CD-U17-V1.34-PS00011.bin`](../../../Firmware/FFY00/CD/EOS-CD-U17-V1.34-PS00011.bin). It reports version 1.34, dated 2001-10-26. *[F: 4300; E: `version`; the split into version and date is I]*
 
+> **⚠ Before the machine is switched on:** [three ground wires are missing](3-troubleshooting.md#before-power-on), two of them at the lens board.
+
 **No image, or the image is wrong? Go to [3-troubleshooting.md](3-troubleshooting.md).**
 
 | File | Contents |
@@ -15,6 +17,8 @@ Firmware: [`EOS-CD-U17-V1.34-PS00011.bin`](../../../Firmware/FFY00/CD/EOS-CD-U17
 | [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, what to check, how to tell EOS from other boards |
 | [4-firmware.md](4-firmware.md) | RS485 commands, replies, memory map, routines, tables, firmware faults |
 | [5-changes-from-v1.23.md](5-changes-from-v1.23.md) | Differences from V1.23, and what they mean on the machine |
+| [6-formulas-and-voltages.md](6-formulas-and-voltages.md) | **From a command to the voltage at a test point,** with tables, and what Filipe's machine should show |
+| [7-routines-and-variables.md](7-routines-and-variables.md) | Every routine and variable |
 | [listings/](listings/) | Disassembly, pseudo-C, symbol names, emulator timelines |
 | [tools/](tools/) | Board model and test scenarios for the emulator |
 
@@ -33,6 +37,9 @@ Firmware: [`EOS-CD-U17-V1.34-PS00011.bin`](../../../Firmware/FFY00/CD/EOS-CD-U17
 11. **One dead board can stop EOS.** EOS is node 22. The FIS CPU (node 20) starts the bus only after EOS, HT, AUTO and EVAC have answered. *[F: 40E0; E: `boot`; the rest is from the [FIS notes](../../NM-image-processor/FIS-V1.32/README.md), made from another microscope's FIS version]*
 12. **The CD board has a second processor on the same outputs.** Command 5D gives them to the V50 (U14, automatic functions). Until EOS gets them back, it ignores normal commands. *[F: 2B36, 410E; S: sheets 19, 21; E: `video_v50`]*
 
+13. **After a kV change right after an objective reset, the objective lens can stay off** without any message. Touch the focus once. *[E: `ramp_cut`]*
+14. **EOS can hang if the bus is interrupted within 2 s of switching the wobbler off.** Then only a power cycle helps. *[E: `wobbler_hang`]*
+
 ## How far to trust each statement
 
 | Mark | Meaning |
@@ -43,8 +50,9 @@ Firmware: [`EOS-CD-U17-V1.34-PS00011.bin`](../../../Firmware/FFY00/CD/EOS-CD-U17
 | **W: function** | Read in the PC program, SEM32.DLL of JSM-5610 software V5.26. It shows what the PC sends and what it calls it |
 | **P: board** | Seen in a photo of Filipe's board. Only the component side is visible, and the solder side was never photographed |
 | **I** | Inferred. Likely, but not proven |
+| **C** | Calculated from the drawings or the program |
 
-**Nothing here has been measured on a microscope.** Voltages and currents are not given unless a sheet states them. The schematics are from 1997 and 1998 with some later revisions, and this firmware is from 2001, so the machine may differ.
+**Nothing here has been measured on a microscope.** The schematics are from 1997 and 1998 with some later revisions, and this firmware is from 2001, so the machine may differ.
 
 ## Firmware per microscope
 
@@ -67,15 +75,16 @@ As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../../co
 | What does lens board address 14 do? EOS writes it only for EMP, and EMP is only for LaB6 guns | The photo shows nothing added at U34 pin 10 on board CE. Look at the solder side. **Not important with a tungsten filament** |
 | Is DH latch bit 6 wired, for the LVSE detector? | The 1997 drawing shows nothing at U9 pin 18, and the photo shows no added wire. Look at the solder side of board DH |
 | Is an LVSE detector fitted? Its signal comes in at AUX, and **DH16 (AUX) had no cable** in the photo | Look for a cable marked for DH16, or for the detector on the column |
-| What are normal lens test point voltages? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. **This is the most useful baseline** |
+| Are the [calculated test point voltages](6-formulas-and-voltages.md) right? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. **This is the most useful baseline** |
 | Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
 
 ## How this was checked
 
 - **Dump:** 48 KB of content, SHA-256 of the file starts with `f35023da`. It disassembles with no invalid instruction, so there is no sign of damage.
 - **Disassembly:** all 15,131 instructions agree with rizin's H8/300 disassembler, including the 2,140 branch and call targets.
-- **Emulator:** 34 scenarios, all checks pass. None hit an unknown instruction, address or strobe. They use the real serial protocol, including log-in and checksums.
+- **Emulator:** 38 scenarios, all checks pass. None hit an unknown instruction, address or strobe. They use the real serial protocol, including log-in and checksums.
 - **Bus with the other boards:** EOS V1.34 ran on one simulated wire with FIS V3.14, AUTO V2.05, HT V1.21, EVAC V2.01 and LV V1.07. It came back by itself after every interruption, 18 of 18 runs. *[`rejoin_eos` in the [bus tools](../../../Communication/inter-board-bus/tools/)]*
+- **Formulas:** a copy of the arithmetic gives the same numbers as the real program for 1,728 random settings.
 - **Tables:** all 55 kV codes were sent and the final DAC value compared with the table.
 - **V1.23 notes:** used as a starting point. Addresses were matched routine by routine, and the behaviour was tested again on this dump.
 - **PC program:** read, not run. It is the JSM-5610 version of the software. The 5600 version may differ.

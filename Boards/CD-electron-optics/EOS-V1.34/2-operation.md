@@ -84,6 +84,30 @@ The lowest magnification depends on the working distance. EOS raises a lower req
 
 For each change EOS sets the range relays, the magnification DAC, a size correction for kV and lens current, the offset and gain for that range, and the raster size and position. When the range changes, it first sets the scan to zero, which protects the relays from switching under load (I).
 
+## Step sizes
+
+For the relative commands and for moving the image. The steps shrink at high magnification, so that one step looks about the same on the screen. *[F: 69B8, 4864, 4A90, 874C; E: tested at nine magnifications in both versions]*
+
+**Focus,** in DAC steps. One coarse step is 4096 fine steps.
+
+| Magnification up to | ×95 | ×160 | ×270 | ×500 | ×950 | ×1,600 | ×2,700 | ×5,000 | More |
+|---|---|---|---|---|---|---|---|---|---|
+| Coarse, 2900 | 20 | 15 | 10 | 6 | 4 | 3 | 2 | 2 | 1 |
+| Fine, 2901 | 1 coarse | 3000 | 2000 | 1200 | 800 | 600 | 400 | 300 | 200 |
+
+2910 and 2911 move the coarse and the fine DAC by exactly the number given.
+
+**Image shift,** in DAC steps:
+
+| Magnification up to | ×5,000 | ×9,500 | ×16,000 | ×27,000 | ×50,000 | ×95,000 | ×160,000 | More |
+|---|---|---|---|---|---|---|---|---|
+| 4C and 3D, slow | 67 | 33 | 17 | 10 | 6 | 3 | 2 | 1 |
+| 4C and 3D, fast | 200 | 100 | 50 | 30 | 17 | 9 | 5 | 3 |
+
+2E and 2F step by 10 up to ×5,000, 5 up to ×10,000, 4 up to ×27,000 and 2 above. The program contains a step of 1 for the highest magnifications, but overwrites it with 2.
+
+**Others:** stigmators 2A and 2B step by 8 up to ×27,000 and by 4 above. CL1 (28) steps by 1 up to 32, by 8 up to 222 and by 16 above. A step of 4 is also in the program, but is overwritten. All others step by 1.
+
 ## Scan modes
 
 | Mode (4B) | PC name | CH address 80 | Video filter | |
@@ -171,9 +195,23 @@ The PC side sends these after start-up. EOS keeps them only in RAM. *[F: 5498, 4
 | H and V size and position of the raster | 6 scan modes × 4, and one each for the 2 EMP modes | 800. EMP as [listed above](#emp-mode) |
 | Stigmator table | 8 × 7 pairs | 800 |
 | Autofocus coil alignment | 3 × 3 pairs | 80 |
-| Objective zero, F7C4 | 1 | See 6AD8 |
+| Objective zero, F7C4 | 1 | 0 |
 
-Objective zero is taken from the current focus by 1E04, but only if the coarse DAC is between 1720 and 1844 (decimal). Outside that range the command is ignored without any reply. *[F: 70FE]*
+The PC sets the focus to 1638 + `OFFSET` (ADJUST.INI, `[OLWD]`) and then sends 1E04 ([formula](6-formulas-and-voltages.md#the-zero-point-comes-from-the-pc)). Objective zero is taken from the current focus by 1E04, but only if the coarse DAC is between 1720 and 1844 (decimal). Outside that range the command is ignored without any reply. *[F: 70FE]*
+
+### Adjusting a table entry by hand
+
+Both tables can be adjusted at the machine. *[F: 84D4, 2066, 1E16; E: tested in both versions]*
+
+| Step | Stigmator | AFC alignment |
+|---|---|---|
+| 1. Open an entry | 1F0700 *zone, distance* | 1F0400 *zone, distance* |
+| 2. Set the value | 0A, 0B | 11, 12 |
+| 3. Store and close | 1F08. EOS answers 1F06 with the new values | 1F05. EOS answers 1F03 |
+
+- *Zone, distance* is one byte: the high digit is the kV zone (0 to 7, or 0 to 2), the low digit the distance (0 to 6, or 0 to 2).
+- While an entry is open, EOS does not change these settings by itself. If it is never closed, the automatic stigmator stays off.
+- **A kV change closes the entry without saving.**
 
 ## Handing the outputs to the V50
 

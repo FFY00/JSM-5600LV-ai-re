@@ -40830,7 +40830,7 @@ loc_F528_02A2:
   F528:02B5  cb             retf 
 
 ; ---------------- write_scan_fine_tables_hw   linear F5536
-; Writes the scan size and offset DACs on the scan board
+; EOS copy, writes to the boards: raster size and position, CH 8C, 8D, 90, 91, from the 1E08 to 1E0B tables. Used in every pass and objective step
 ; called from E143:1010, E143:1046, F528:0072, F58B:02FD, F68B:00C9, F6E9:01BF, F6E9:021A, F7C8:0071, F7C8:0177
 write_scan_fine_tables_hw:
   F553:0006  55             push bp
@@ -40950,7 +40950,7 @@ loc_F553_00E6:
   F553:00F3  cb             retf 
 
 ; ---------------- write_scan_offsets_hw   linear F5624
-; EOS copy: writes scan offsets. Not used here
+; EOS copy, writes to the boards: scan offset and gain, CF 54, 55, 58, 59, from the 1E00 to 1E03 tables. Used in every pass and objective step
 ; called from E143:100B, E143:1041, F528:006D, F58B:02F8, F68B:00C4, F6E9:01BA, F6E9:0215, F7C8:006C, F7C8:0172
 write_scan_offsets_hw:
   F562:0004  55             push bp
@@ -43061,7 +43061,7 @@ loc_F642_047E:
   F642:0493  cb             retf 
 
 ; ---------------- set_scan_mode_hw   linear F68B4
-; Scan mode relays on the lens board
+; Scan mode on the scan generator, CH 80 and 84, and the noise filter, DH A0. Then range, size, offset and alignment
 ; called from E143:15A8, E143:1607, E405:03E6, E405:0447, EF9C:1A5A, F313:06C9
 set_scan_mode_hw:
   F68B:0004  55             push bp
@@ -43312,7 +43312,7 @@ get_scan_mode_number:
   F6AA5  .data ff                                               .
 
 ; ---------------- eos_dynamic_focus_onoff_hw   linear F6AA6
-; EOS routine with hardware writes. Not called here
+; EOS copy, writes to the boards: dynamic focus on or off. Used after a function, in scan modes 1 and 4
 ; called from E079:002D
 eos_dynamic_focus_onoff_hw:
   F6AA:0006  55             push bp
@@ -43414,7 +43414,7 @@ loc_F6AA_00DC:
   F6B81  .data ff                                               .
 
 ; ---------------- eos_dynamic_focus_amount_hw   linear F6B82
-; EOS routine with hardware writes. Not called here
+; EOS copy, writes to the boards: dynamic focus amount, CE 09 and 10
 ; called from F6AA:0035
 eos_dynamic_focus_amount_hw:
   F6B8:0002  55             push bp
@@ -45671,7 +45671,7 @@ empty_F8084:
   F807:001F  cb             retf 
 
 ; ---------------- eos_AFC_alignment_hw   linear F8090
-; EOS routine with hardware writes. Not called here
+; EOS copy, writes to the boards: alignment of the focus coil, CF 74 and 75, from the 1F03 table. Used in every pass and objective step
 ; called from E143:1015, E143:1050, F528:0077, F58B:0307, F68B:00CE, F6E9:01C9, F6E9:0224, F7C8:0181
 eos_AFC_alignment_hw:
   F809:0000  55             push bp
@@ -45824,7 +45824,7 @@ loc_F809_013D:
   F809:0141  cb             retf 
 
 ; ---------------- eos_stig_rotation_hw   linear F81D2
-; EOS routine with hardware writes. Not called here
+; EOS copy, writes to the boards: stigmators, CE 0C and 0D, from the 1F06 table. Used at every objective step
 ; called from E143:101A, E143:104B, F528:007C, F58B:0302, F6E9:01C4, F6E9:021F, F7C8:017C
 eos_stig_rotation_hw:
   F81D:0002  55             push bp
@@ -46668,7 +46668,7 @@ loc_F81D_0944:
   F8B19  .data ff                                               .
 
 ; ---------------- eos_magnification_limits_hw   linear F8B1A
-; EOS routine with hardware writes. Not called here
+; EOS copy, writes to the boards: scan range and size, CF 40, 41, 50 and CH 94, 95. Used in every pass and objective step
 ; called from E143:1006, F528:0068, F68B:00BF, F6E9:01B5, F7C8:0067, F7C8:016D
 eos_magnification_limits_hw:
   F8B1:000A  55             push bp
@@ -47050,7 +47050,7 @@ loc_F8B1_0399:
   F8B1:03A9  cb             retf 
 
 ; ---------------- eos_lens_currents_hw   linear F8EBA
-; EOS routine with hardware writes. Not called here
+; EOS copy: scan width factor for the kV and the lens setting. Used at every objective step
 ; called from E143:1039, F50E:015F, F58B:024E, F58B:02EE, F6E9:01AB, F6E9:020B, F7C8:0163, F7E9:0042
 eos_lens_currents_hw:
   F8EB:000A  55             push bp

@@ -32,6 +32,8 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 12. **Settings changed while a function runs are lost.** HT, kV, detector, magnification and vacuum messages are thrown away, and the program goes on with the old values. *[F: E0A9E; E: `lost_state`]*
 13. **The first focus after power-up can stop far too early on a noisy picture.** The second is right. *[E: `focus_distances`, `first_focus`]*
 14. **A height sensor that flickers by one step makes every focus slow.** *[E: `focus_levels`]*
+15. **A height sensor that gives a believable but wrong distance makes focus miss.** A dead one (code 00 or FF) only makes it slow. *[E: `distances_and_kv`]*
+16. **During a function this program also sets the scan drive and scan generator,** from its own copy of the PC tables, not from EOS. *[F, E: `raster`]* [Details](1-hardware.md#the-shared-bus-to-the-other-boards-sheets-20-and-21)
 
 ## How far to trust each statement
 
@@ -64,7 +66,7 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 
 - **Disassembly:** all 43,967 instructions agree with `ndisasm` in length, operation and branch targets.
 - **Emulator:** 23 scenarios with 32 checks, all pass. They run the real program with the real scan tables from U65 and U75.
-- **Difficult conditions:** 24 more tests with 39 checks, all pass: samples, noise, distances, faults, stops and lost messages.
+- **Difficult conditions:** 35 more tests with 73 checks, all pass: samples, noise, distances, faults, stops and lost messages.
 - **Ports:** every port the program uses matches GAL U53 and sheet 21. Every register it writes on another board was found on that board's sheet.
 - **Tables:** the kV codes match the tables in EOS and HT. The magnification codes come from the PC program's `_MAG.DAT`.
 - **Not checked:** the LaB6 case.

@@ -234,7 +234,7 @@ It is probably the "normal again" partner of 5B01, the PC's stop command, left o
 | ECD34 | cmd_6E | Search curves |
 | F94E0, F916E | isr_serial_rx, isr_serial_tx | RS485 protocol |
 
-The program also contains a second copy of the EOS lens and scan code. Its hardware writes have no callers, only the versions that track the state are used. *[F: no references to F7AE2, F5EDC, F6E53, F7BEE, F7C7A]* In total 725 of the 1,056 routines can be reached from the start of the program, an interrupt or a message table. The other 331 are never used.
+The program also contains a second copy of the EOS lens and scan code, in two forms. The routines ending in `_shadow` follow the messages and only keep the numbers. **Of those ending in `_hw`, which write to the boards, 9 are used:** they set the [raster](1-hardware.md#the-shared-bus-to-the-other-boards-sheets-20-and-21), the stigmators and the dynamic focus during a function. The others, for example for a new kV or magnification, are dead code. *[F: `status` in [routines.tsv](listings/routines.tsv)]* In total 725 of the 1,056 routines can be reached from the start of the program, an interrupt or a message table. The other 331 are never used.
 
 The table marks each one as `active` (660), `library` (65, the compiler's own, in use), `dead code` (290) or `dead library` (41). Dead means that nothing calls it, or only other dead code. **All routines with "old" or "older" in their name are dead code,** left from earlier versions.
 

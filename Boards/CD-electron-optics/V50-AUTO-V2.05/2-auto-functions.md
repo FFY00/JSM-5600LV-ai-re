@@ -158,7 +158,7 @@ The magnification limits of the full search are codes 42 (×2000) and 72 (×70,0
 
 ### Wrong height sensor
 
-**A dead sensor does little harm.** With the code stuck at 00 or FF the program searches the whole range and was right in every test. **A sensor that gives a believable but wrong distance does:** with 55 mm shown and 10 mm real, focus ended far off each time after the first. *[E: `distances_and_kv`]* To check, compare the reported height 3Fxx with the real distance. What the program reads with the sensor cable (CD12) unplugged is not known.
+**A dead sensor does little harm.** With the code stuck at 00 or FF the program searches the whole range every time, which is slow, and was right in every test. **A sensor that gives a believable but wrong distance does:** with 55 mm shown and 10 mm real, focus ended far off each time after the first. *[E: `distances_and_kv`]* To check, compare the reported height 3Fxx with the real distance. What the program reads with the sensor cable (CD12) unplugged is not known.
 
 ### Magnification matters
 

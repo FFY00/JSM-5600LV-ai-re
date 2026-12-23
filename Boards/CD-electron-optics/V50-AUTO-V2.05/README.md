@@ -42,6 +42,8 @@ One program split over two EPROMs, labelled TR0105-002, version 2.05: [U22](../.
 15. **The first focus after power-up can stop far too early on a noisy picture.** The second is right. *[E: `first_focus`]*
 16. **A height sensor that flickers by one step makes every focus slow.** *[E: `focus_levels`]*
 17. **After a stopped gun alignment nothing is restored,** and the filament can stay at the highest value of the search. *[E: `gun_stop`]*
+18. **A height sensor that gives a believable but wrong distance makes focus miss.** A dead one (code 00 or FF) only makes it slow. *[E: `distances_and_kv`]*
+19. **During a function this program also sets the scan drive and scan generator,** from its own copy of the PC tables, not from EOS. *[F, E: `raster`]* [Details](1-hardware.md#the-shared-bus-to-the-other-boards-sheets-20-and-21)
 
 ## How far to trust each statement
 
@@ -80,7 +82,7 @@ One program split over two EPROMs, labelled TR0105-002, version 2.05: [U22](../.
 - **Comparison:** all 1,083 routines of V1.24 were matched with the 1,056 of V2.05. 841 are identical apart from addresses. The changed ones were read.
 - **Disassembly:** all 44,080 instructions agree with `ndisasm` in length, operation and branch targets.
 - **Emulator:** 37 scenarios with 65 checks, all pass. They run the real program with the real scan tables from Filipe's U65 and U75. The 23 scenarios of V1.24 are all included.
-- **Difficult conditions:** 25 more tests with 40 checks, all pass: samples, noise, distances, faults, stops, lost messages and the values of 2002.
+- **Difficult conditions:** 36 more tests with 73 checks, all pass: samples, noise, distances, faults, stops, lost messages and the values of 2002.
 - **The complete start-up of the PC,** with the values of 2002 and with those of 5.26, was sent to the program. It accepted every message.
 - **PC side:** the start-up of `SEM32.DLL` 5.26 was run with four model names.
 - **Ports:** every port the program uses matches GAL U53 and sheet 21. Every register it writes on another board was found on that board's sheet.

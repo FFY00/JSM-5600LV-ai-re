@@ -123,12 +123,25 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 | Group | Cable | Board | The V50 sets there |
 |---|---|---|---|
 | 0 | CD6 → CE9 | Lens CE | Objective coarse 04 and fine 00, condenser 05, fast focus coil 08, dynamic focus 09, stigmators 0C and 0D, gun shift 30 and 34, gun tilt 31 and 35 |
-| 1 | CD5 → CF5 | Scan drive CF | Nothing during the normal functions |
+| 1 | CD5 → CF5 | Scan drive CF | **In every pass:** size 40 and 41, range 50, offset and gain 54, 55, 58, 59, focus coil alignment 74 and 75 |
 | 2 | CD7 → DH8 | Video DH | PMT voltage A4 and A8, gain AC, brightness AD, backscatter gain B0, option detector B4 and B8 |
-| 3 | CD9 → CH10 | Scan generator CH | 84: bit 5 AUTO. 88: dynamic focus |
+| 3 | CD9 → CH10 | Scan generator CH | 84: bit 5 AUTO. 88: dynamic focus. **In every pass:** scan mode 80, size and position 8C, 8D, 90, 91, size correction 94, 95 |
 | 4 | CD8 | Option | |
 
 *[F: F91D6 and its callers; S: sheets 28–42]*. The addresses, chips and test points are the same as for EOS, so use the tables in [EOS 1-hardware](../EOS-V1.23/1-hardware.md#how-eos-writes-to-a-board).
+
+**The V50 sets the raster itself.** Before each sampling pass, and at each step of the objective, it writes size, range, offset and alignment again. It does not read them from EOS. It calculates them with its own copy of the EOS routines, from what the PC and EOS sent on the bus: *[F: F68B4, E2454, F8B1A; E: `raster`]*
+
+| Registers | Come from |
+|---|---|
+| CF 40, 41, 50 and CH 94, 95 | Magnification 8Dxx, kV 80xx, objective 8900 |
+| CF 54, 55, 58, 59 | Tables 1E00 to 1E03 |
+| CH 8C, 8D, 90, 91 | Tables 1E08 to 1E0B |
+| CF 74, 75 | Table 1F03 |
+
+- **Image shift (CF 44, 45) and scan rotation (CH 98 to 9D) are not touched.** They stay as EOS left them.
+- **All these tables are 0 until the PC sends them.** The V50 then writes 00 for offset, gain and position. Whether the beam still scans with gain 00 is not known.
+- EOS writes its own values again after the function, when it gets 8900.
 
 **EOS has priority in hardware.** U34 lets the V50 drive the bus only while H8-ENA_ is high. The V50 asks for the bus with message 5D01, and gives it back with 5D00. *[S: sheet 21; G: U34; F: E0A34, E0A9E]* **U17 pin 71 is high while the V50 has the bus.** *[S: sheet 19; [EOS](../EOS-V1.23/3-troubleshooting.md)]*
 

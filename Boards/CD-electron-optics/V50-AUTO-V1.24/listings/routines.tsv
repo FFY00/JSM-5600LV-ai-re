@@ -897,9 +897,9 @@ F5371	F528:00F1	calc_focus_distance_c	no	svc_1F09_OL_WD_hw	EOS copy: focus dista
 F53DC	F528:015C	calc_focus_distance	yes	now_80_kV, now_89_OL, rx_80_kV, rx_89_OL, svc_1E04_WD_zero, tbl_1F09_OL_WD, and 3 more	Distance from the lens current by halving table 020E, in 0.1 mm. No hardware writes	active
 F5460	F528:01E0	calc_focus_distance_d	no		Not used	dead code
 F54CB	F528:024B	calc_focus_distance_e	yes	tbl_1F09_OL_WD	EOS copy: the same	active
-F5536	F553:0006	write_scan_fine_tables_hw	yes	update_focus_distance, set_OL, set_scan_mode_hw, calc_focus_distance_hw, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, and 2 more	Writes the scan size and offset DACs on the scan board	active
+F5536	F553:0006	write_scan_fine_tables_hw	yes	update_focus_distance, set_OL, set_scan_mode_hw, calc_focus_distance_hw, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, and 2 more	EOS copy, writes to the boards: raster size and position, CH 8C, 8D, 90, 91, from the 1E08 to 1E0B tables. Used in every pass and objective step	active
 F55F9	F553:00C9	empty_F55F9	yes	calc_focus_distance, tbl_1F09_OL_WD, set_scan_mode_shadow, eos_magnification_shadow, eos_kV_shadow, eos_image_shift_X_shadow	Shadow version: nothing to write	active
-F5624	F562:0004	write_scan_offsets_hw	yes	update_focus_distance, set_OL, set_scan_mode_hw, calc_focus_distance_hw, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, and 2 more	EOS copy: writes scan offsets. Not used here	active
+F5624	F562:0004	write_scan_offsets_hw	yes	update_focus_distance, set_OL, set_scan_mode_hw, calc_focus_distance_hw, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, and 2 more	EOS copy, writes to the boards: scan offset and gain, CF 54, 55, 58, 59, from the 1E00 to 1E03 tables. Used in every pass and objective step	active
 F56BA	F562:009A	empty_F56BA	yes	calc_focus_distance, tbl_1F09_OL_WD, set_scan_mode_shadow, eos_magnification_shadow, eos_kV_shadow, eos_image_shift_X_shadow	Shadow version: nothing to write	active
 F56E4	F56E:0004	svc_1E03_scan_offset_hw	no		EOS routine with hardware writes	dead code
 F573B	F56E:005B	svc_1E03_scan_offset_shadow	yes	message 1E03	Same as EOS, without hardware writes. Keeps the numbers in step	active
@@ -923,7 +923,7 @@ F63B2	F63B:0002	eos_shadow_switch_hw	no	select_signal	EOS routine with hardware 
 F6402	F63B:0052	eos_shadow_switch_shadow	yes	rx_50_shadow, select_signal_shadow	Same as EOS, without hardware writes. Keeps the numbers in step	active
 F6424	F642:0004	select_signal	no		Video input for the signal of 4Fxx	dead code
 F6713	F642:02F3	select_signal_shadow	yes	rx_4F_signal	The same with the shadow setting	active
-F68B4	F68B:0004	set_scan_mode_hw	yes	scan_auto_AC, scan_auto_off, scan_auto_DC, scan_restore, start_video_calibration, COMPO_brightness_fine_old_unused	Scan mode relays on the lens board	active
+F68B4	F68B:0004	set_scan_mode_hw	yes	scan_auto_AC, scan_auto_off, scan_auto_DC, scan_restore, start_video_calibration, COMPO_brightness_fine_old_unused	Scan mode on the scan generator, CH 80 and 84, and the noise filter, DH A0. Then range, size, offset and alignment	active
 F698E	F68B:00DE	set_scan_mode_shadow	yes	rx_4B_scan_mode	Stores the scan mode, no hardware write	active
 F6A34	F68B:0184	get_detector_relays	no		Not used	dead code
 F6A45	F68B:0195	get_scan_range	no		Not used	dead code
@@ -931,9 +931,9 @@ F6A56	F68B:01A6	get_scan_mode_hw	no		Not used	dead code
 F6A67	F68B:01B7	get_scan_mode_relays	no		Not used	dead code
 F6A78	F68B:01C8	get_scan_widths	no		Not used	dead code
 F6A94	F68B:01E4	get_scan_mode_number	yes	send_scan_speed, scan_auto_off, scan_restore, slow_scan_gain_relay, end_video_calibration	Returns scan mode number	active
-F6AA6	F6AA:0006	eos_dynamic_focus_onoff_hw	yes	restore_dynamic_focus	EOS routine with hardware writes. Not called here	active
+F6AA6	F6AA:0006	eos_dynamic_focus_onoff_hw	yes	restore_dynamic_focus	EOS copy, writes to the boards: dynamic focus on or off. Used after a function, in scan modes 1 and 4	active
 F6B31	F6AA:0091	eos_dynamic_focus_onoff_shadow	yes	rx_4A_dynamic_focus	Same as EOS, without hardware writes. Keeps the numbers in step	active
-F6B82	F6B8:0002	eos_dynamic_focus_amount_hw	yes	eos_dynamic_focus_onoff_hw	EOS routine with hardware writes. Not called here	active
+F6B82	F6B8:0002	eos_dynamic_focus_amount_hw	yes	eos_dynamic_focus_onoff_hw	EOS copy, writes to the boards: dynamic focus amount, CE 09 and 10	active
 F6D22	F6B8:01A2	eos_dynamic_focus_amount_shadow	yes	rx_0C_dyn_focus_amount, rx_2C_dyn_focus_amount, rx_8C_dyn_focus_amount, eos_dynamic_focus_onoff_shadow	Same as EOS, without hardware writes. Keeps the numbers in step	active
 F6E9C	F6E9:000C	store_focus_distance	yes	rx_1F_tables	1F00	active
 F6EAE	F6E9:001E	get_focus_distance	yes	zsensor_minus_EOS_distance	Returns focus distance	active
@@ -959,13 +959,13 @@ F8060	F806:0000	empty_F8060	no	eos_lens_reset_hw	Empty	dead code
 F806C	F806:000C	empty_F806C	yes	eos_lens_reset_shadow	Empty	active
 F8078	F807:0008	empty_F8078	no	eos_kV_hw, eos_lens_reset_hw	Empty	dead code
 F8084	F807:0014	empty_F8084	yes	eos_kV_shadow, eos_lens_reset_shadow	Empty	active
-F8090	F809:0000	eos_AFC_alignment_hw	yes	update_focus_distance, set_OL, set_scan_mode_hw, calc_focus_distance_hw, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, and 1 more	EOS routine with hardware writes. Not called here	active
+F8090	F809:0000	eos_AFC_alignment_hw	yes	update_focus_distance, set_OL, set_scan_mode_hw, calc_focus_distance_hw, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, and 1 more	EOS copy, writes to the boards: alignment of the focus coil, CF 74 and 75, from the 1F03 table. Used in every pass and objective step	active
 F8148	F809:00B8	eos_AFC_alignment_shadow	yes	now_80_kV, now_89_OL, rx_80_kV, rx_89_OL, calc_focus_distance, tbl_1F09_OL_WD, and 3 more	Same as EOS, without hardware writes. Keeps the numbers in step	active
-F81D2	F81D:0002	eos_stig_rotation_hw	yes	update_focus_distance, set_OL, calc_focus_distance_hw, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, eos_kV_hw	EOS routine with hardware writes. Not called here	active
+F81D2	F81D:0002	eos_stig_rotation_hw	yes	update_focus_distance, set_OL, calc_focus_distance_hw, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, eos_kV_hw	EOS copy, writes to the boards: stigmators, CE 0C and 0D, from the 1F06 table. Used at every objective step	active
 F868A	F81D:04BA	eos_stig_rotation_shadow	yes	now_80_kV, now_89_OL, rx_80_kV, rx_89_OL, calc_focus_distance, tbl_1F09_OL_WD, and 2 more	Same as EOS, without hardware writes. Keeps the numbers in step	active
-F8B1A	F8B1:000A	eos_magnification_limits_hw	yes	update_focus_distance, set_scan_mode_hw, calc_focus_distance_hw, eos_image_shift_X_hw, eos_magnification_hw, eos_kV_hw	EOS routine with hardware writes. Not called here	active
+F8B1A	F8B1:000A	eos_magnification_limits_hw	yes	update_focus_distance, set_scan_mode_hw, calc_focus_distance_hw, eos_image_shift_X_hw, eos_magnification_hw, eos_kV_hw	EOS copy, writes to the boards: scan range and size, CF 40, 41, 50 and CH 94, 95. Used in every pass and objective step	active
 F8D18	F8B1:0208	eos_magnification_limits_shadow	yes	now_80_kV, now_89_OL, rx_80_kV, rx_89_OL, calc_focus_distance, set_scan_mode_shadow, and 3 more	Same as EOS, without hardware writes. Keeps the numbers in step	active
-F8EBA	F8EB:000A	eos_lens_currents_hw	yes	set_OL, write_1E04_WD_zero, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, eos_kV_hw, eos_lens_reset_hw	EOS routine with hardware writes. Not called here	active
+F8EBA	F8EB:000A	eos_lens_currents_hw	yes	set_OL, write_1E04_WD_zero, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, eos_kV_hw, eos_lens_reset_hw	EOS copy: scan width factor for the kV and the lens setting. Used at every objective step	active
 F902D	F8EB:017D	eos_lens_currents_shadow	yes	now_80_kV, now_89_OL, rx_80_kV, rx_89_OL, svc_1E04_WD_zero, tbl_1F09_OL_WD, and 3 more	Same as EOS, without hardware writes. Keeps the numbers in step	active
 F91A0	F91A:0000	pmt_law	yes	set_contrast_PMT, select_signal_shadow, select_signal	Contrast setting to the two detector D/A values	active
 F91D6	F91D:0006	io_board_write	yes	set_OL, set_OL_fine, set_AFC, scan_auto_AC, scan_auto_off, bus_end_of_block, and 53 more	Writes a word on the I/O bus of the column boards	active

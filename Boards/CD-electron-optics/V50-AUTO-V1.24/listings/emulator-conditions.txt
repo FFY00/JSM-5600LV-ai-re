@@ -237,6 +237,14 @@ service_searches: 1E12 (narrow focus sweep), 1E14 3001 (check of the Z sensor) a
     PASS  1E14 3001 only answers 3004 and 3002
     1E16: 4CC to AB4, stops at 7C0
     PASS  1E16 swings 2F4 to both sides and stops where it began
+raster: What the V50 writes to the scan drive (group 1) and the scan generator (group 3) during focus, with empty and with loaded tables
+    tables empty, magnification code 50: CF 40=99 CF 41=99 CF 50=03 CF 54=00 CF 55=00 CF 58=00 CF 59=00 CF 74=00 CF 75=00 CH 80=0C CH 8C=00 CH 8D=00 CH 90=00 CH 91=00 CH 94=1E CH 95=1E
+    tables loaded, magnification code 50: CF 40=99 CF 41=99 CF 50=03 CF 54=22 CF 55=44 CF 58=11 CF 59=33 CF 74=00 CF 75=00 CH 80=0C CH 8C=77 CH 8D=55 CH 90=88 CH 91=66 CH 94=1E CH 95=1E
+    tables loaded, x100, magnification code 18: CF 40=28 CF 41=28 CF 50=01 CF 54=22 CF 55=44 CF 58=11 CF 59=33 CF 74=00 CF 75=00 CH 80=0C CH 8C=77 CH 8D=55 CH 90=88 CH 91=66 CH 94=12 CH 95=12
+    PASS  all of them are written, image shift and rotation are not
+    PASS  empty tables give 00
+    PASS  the tables of the PC arrive in the registers
+    PASS  range and size follow the magnification
 scan_lines: 7204, second word: high byte = number of lines
     0100: 40 blocks, 0.1 s
     0300: 120 blocks, 0.1 s
@@ -266,4 +274,4 @@ faults: Faults of the scan pattern chips, the scan and the video input. Right va
     PASS  no scan: focus is wrong
     PASS  no video: contrast and brightness at their ends, stigmator off the grid
 
-34 run, all checks pass
+35 run, all checks pass

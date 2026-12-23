@@ -81,6 +81,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Only gun alignment goes to a dark corner | An inverted backscatter picture is selected | Select SEI, then repeat it. [Why](1-hardware.md#direction-of-the-video-signal) |
 | Contrast **and** brightness go to maximum (above FD0), ACB takes over 6 s | No video at the converter: the signal is constant | CD TP2 during ACB. Then CD11, DH13. Normal: about 2 s *[E: `faults`]* |
 | Contrast goes high, brightness does not | Weak signal, or a sample without detail | PMT voltage at DH TP2, detector, beam *[E: `acb_samples`]* |
+| Automatic functions wrong, normal picture and TP11, TP13 good | The V50 has other scan values than EOS: a table (1E00 to 1E03, 1E08 to 1E0B, 1F03) or the magnification did not reach it, for example because a function was running | Change the magnification once. If that does not help, restart the PC software, which sends the tables again (I). [Why](1-hardware.md#the-shared-bus-to-the-other-boards-sheets-20-and-21) *[E: `raster`]* |
 | Focus and stigmator wrong, contrast right but higher than usual | The beam does not follow the scan pattern | TP11 and TP13, cable CD13–CH11, AUTO bit on CH *[E: `faults`]* |
 | Works in SEI, does nothing for another detector | Signal not supported | [Table](2-auto-functions.md#which-signals-are-supported) |
 | Works in high vacuum, not in low vacuum | A different focus method is used | Compare with 4402 and 4404 on the bus |
@@ -114,6 +115,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Five falling scores stop the wide search | The first focus on a noisy picture can end far off *[E: `first_focus`]* | E34AE |
 | The stigmator grid leaves out its centre | A perfect setting becomes 20 worse | E75F6 |
 | Third tilt grid scaled by 2 instead of 8 | None, the lines after it repair it | E85B6 |
+| The stigmator table starts with zeros, not 800 | Stigmators go to an end if focus runs with the stigmator, or before EOS reported them *[E: `stig_with_focus`, `stig_follows`]* | EEF86, EEFE0 |
 | Stop of the gun alignment restores nothing | Filament can stay at C8 *[E: `gun_stop`]* | E91FE |
 | 1E14 1401 does not check the stage position | Offset 00 is stored *[E: `z_wrong_place`]* | F34B0 |
 | 1E14 3001 looks in an empty list | It never corrects anything | F3626 |

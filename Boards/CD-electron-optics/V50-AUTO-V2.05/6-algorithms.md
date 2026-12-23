@@ -27,6 +27,8 @@ Enough detail to write these functions again, or to predict what the program doe
 
 **Outputs used:** contrast (PMT voltage), brightness, objective OL, focus coil AFC, stigmators, condenser CL, gun tilt and shift. Addresses are in [1-hardware.md](1-hardware.md#the-shared-bus-to-the-other-boards-sheets-20-and-21). OL is always kept inside 666…FFF.
 
+**Each step of OL sets more than OL.** The program calculates the lens distance from OL, and from that it writes the stigmators ([how](2-auto-functions.md#focus-also-moves-the-stigmators)), the raster size, range and offset, and the alignment of the focus coil. This is the same as EOS does. A copy of these functions that moves only OL would see the picture change in size and shift during the search. *[F: [F: E1C7E]; E: `stig_follows`, `raster`]*
+
 ## Contrast and brightness (ACB)
 
 ### Targets

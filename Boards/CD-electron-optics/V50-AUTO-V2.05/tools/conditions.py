@@ -457,6 +457,20 @@ def service_searches():
     print('    1E16: %03X to %03X, stops at %03X' % (min(w), max(w), w[-1])); check('1E16 swings 2F4 to both sides and stops where it began', (min(w), max(w), w[-1]) == (0x7C0 - 0x2F4, 0x7C0 + 0x2F4, 0x7C0))
 
 
+def raster():
+    "What the V50 writes to the scan drive (group 1) and the scan generator (group 3) during focus, with empty and with loaded tables"
+    tables = [[0x1E00 | t, r << 8 | x] for t, x in ((0, 0x11), (1, 0x22), (2, 0x33), (3, 0x44)) for r in range(4)] + [[0x1E00 | t, row << 12 | r << 8 | x >> 8, (x & 255) << 8] for t, x in ((8, 0x155), (9, 0x266), (10, 0x377), (11, 0x488)) for row in range(6) for r in range(4)]
+    keys = [(1, k) for k in (0x40, 0x41, 0x50, 0x54, 0x55, 0x58, 0x59, 0x74, 0x75)] + [(3, k) for k in (0x80, 0x8C, 0x8D, 0x90, 0x91, 0x94, 0x95)]; r = []
+    for name, t, mag in (('empty', [], 0x50), ('loaded', tables, 0x50), ('loaded, x100', tables, 0x18)):
+        m = scene(20, mag=mag); send(m, *t); m.reg[1].clear(); m.reg[3].clear(); command(m, 0x5301); d = {k: m.reg[k[0]].get(k[1]) for k in keys}; r.append(d)
+        print('    tables %s, magnification code %02X: ' % (name, mag) + ' '.join('%s%02X=%s' % ('CF ' if g == 1 else 'CH ', k, '--' if x is None else '%02X' % x) for (g, k), x in d.items()))
+        s = [k for k in (0x44, 0x45) if k in m.reg[1]] + [k for k in (0x98, 0x99, 0x9C, 0x9D) if k in m.reg[3]]
+    check('all of them are written, image shift and rotation are not', all(None not in d.values() for d in r) and not s)
+    check('empty tables give 00', all(r[0][1, k] == 0 for k in (0x54, 0x55, 0x58, 0x59, 0x74, 0x75)) and all(r[0][3, k] == 0 for k in (0x8C, 0x8D, 0x90, 0x91)))
+    check('the tables of the PC arrive in the registers', {r[1][1, k] for k in (0x54, 0x55, 0x58, 0x59)} == {0x11, 0x22, 0x33, 0x44} and {r[1][3, k] for k in (0x8C, 0x8D, 0x90, 0x91)} == {0x55, 0x66, 0x77, 0x88})
+    check('range and size follow the magnification', r[1][1, 0x50] != r[2][1, 0x50] and r[1][1, 0x40] != r[2][1, 0x40])
+
+
 # ---- faults in the video and scan path
 
 def faults():
@@ -477,7 +491,7 @@ def faults():
 
 
 ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, signals, idle, lvse_clock,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, magnifications, reports, wobble, service_searches, scan_lines, bias, z_wrong_place, faults]
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, z_wrong_place, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

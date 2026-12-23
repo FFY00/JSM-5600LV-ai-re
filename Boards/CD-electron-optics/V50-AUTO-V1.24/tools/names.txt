@@ -897,9 +897,9 @@ F528:00F1 calc_focus_distance_c # EOS copy: focus distance from the lens current
 F528:015C calc_focus_distance # Distance from the lens current by halving table 020E, in 0.1 mm. No hardware writes
 F528:01E0 calc_focus_distance_d # Not used
 F528:024B calc_focus_distance_e # EOS copy: the same
-F553:0006 write_scan_fine_tables_hw # Writes the scan size and offset DACs on the scan board
+F553:0006 write_scan_fine_tables_hw # EOS copy, writes to the boards: raster size and position, CH 8C, 8D, 90, 91, from the 1E08 to 1E0B tables. Used in every pass and objective step
 F553:00C9 empty_F55F9 # Shadow version: nothing to write
-F562:0004 write_scan_offsets_hw # EOS copy: writes scan offsets. Not used here
+F562:0004 write_scan_offsets_hw # EOS copy, writes to the boards: scan offset and gain, CF 54, 55, 58, 59, from the 1E00 to 1E03 tables. Used in every pass and objective step
 F562:009A empty_F56BA # Shadow version: nothing to write
 F56E:0004 svc_1E03_scan_offset_hw # EOS routine with hardware writes (not used)
 F56E:005B svc_1E03_scan_offset_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
@@ -923,7 +923,7 @@ F63B:0002 eos_shadow_switch_hw # EOS routine with hardware writes (not used)
 F63B:0052 eos_shadow_switch_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
 F642:0004 select_signal # Video input for the signal of 4Fxx (not used)
 F642:02F3 select_signal_shadow # The same with the shadow setting
-F68B:0004 set_scan_mode_hw # Scan mode relays on the lens board
+F68B:0004 set_scan_mode_hw # Scan mode on the scan generator, CH 80 and 84, and the noise filter, DH A0. Then range, size, offset and alignment
 F68B:00DE set_scan_mode_shadow # Stores the scan mode, no hardware write
 F68B:0184 get_detector_relays # Not used
 F68B:0195 get_scan_range # Not used
@@ -931,9 +931,9 @@ F68B:01A6 get_scan_mode_hw # Not used
 F68B:01B7 get_scan_mode_relays # Not used
 F68B:01C8 get_scan_widths # Not used
 F68B:01E4 get_scan_mode_number # Returns scan mode number
-F6AA:0006 eos_dynamic_focus_onoff_hw # EOS routine with hardware writes. Not called here
+F6AA:0006 eos_dynamic_focus_onoff_hw # EOS copy, writes to the boards: dynamic focus on or off. Used after a function, in scan modes 1 and 4
 F6AA:0091 eos_dynamic_focus_onoff_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
-F6B8:0002 eos_dynamic_focus_amount_hw # EOS routine with hardware writes. Not called here
+F6B8:0002 eos_dynamic_focus_amount_hw # EOS copy, writes to the boards: dynamic focus amount, CE 09 and 10
 F6B8:01A2 eos_dynamic_focus_amount_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
 F6E9:000C store_focus_distance # 1F00
 F6E9:001E get_focus_distance # Returns focus distance
@@ -959,13 +959,13 @@ F806:0000 empty_F8060 # Empty (not used)
 F806:000C empty_F806C # Empty
 F807:0008 empty_F8078 # Empty (not used)
 F807:0014 empty_F8084 # Empty
-F809:0000 eos_AFC_alignment_hw # EOS routine with hardware writes. Not called here
+F809:0000 eos_AFC_alignment_hw # EOS copy, writes to the boards: alignment of the focus coil, CF 74 and 75, from the 1F03 table. Used in every pass and objective step
 F809:00B8 eos_AFC_alignment_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
-F81D:0002 eos_stig_rotation_hw # EOS routine with hardware writes. Not called here
+F81D:0002 eos_stig_rotation_hw # EOS copy, writes to the boards: stigmators, CE 0C and 0D, from the 1F06 table. Used at every objective step
 F81D:04BA eos_stig_rotation_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
-F8B1:000A eos_magnification_limits_hw # EOS routine with hardware writes. Not called here
+F8B1:000A eos_magnification_limits_hw # EOS copy, writes to the boards: scan range and size, CF 40, 41, 50 and CH 94, 95. Used in every pass and objective step
 F8B1:0208 eos_magnification_limits_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
-F8EB:000A eos_lens_currents_hw # EOS routine with hardware writes. Not called here
+F8EB:000A eos_lens_currents_hw # EOS copy: scan width factor for the kV and the lens setting. Used at every objective step
 F8EB:017D eos_lens_currents_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
 F91A:0000 pmt_law # Contrast setting to the two detector D/A values
 F91D:0006 io_board_write # Writes a word on the I/O bus of the column boards

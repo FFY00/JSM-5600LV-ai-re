@@ -39925,7 +39925,7 @@ loc_F4D3_02AA:
   F4D3:02BD  cb             retf 
 
 ; ---------------- write_scan_fine_tables_hw   linear F4FEE
-; Writes the scan size and offset DACs on the scan board
+; EOS copy, writes to the boards: raster size and position, CH 8C, 8D, 90, 91, from the 1E08 to 1E0B tables. Used in every pass and objective step
 ; called from E0C5:101A, E0C5:1050, F4D3:007A, F536:0305, F64B:00CD, F6BF:01B9, F6BF:0214, F79D:007B, F79D:0181
 write_scan_fine_tables_hw:
   F4FE:000E  55             push bp
@@ -40045,7 +40045,7 @@ loc_F4FE_00EE:
   F4FE:00FB  cb             retf 
 
 ; ---------------- write_scan_offsets_hw   linear F50DC
-; EOS copy: writes scan offsets. Not used here
+; EOS copy, writes to the boards: scan offset and gain, CF 54, 55, 58, 59, from the 1E00 to 1E03 tables. Used in every pass and objective step
 ; called from E0C5:1015, E0C5:104B, F4D3:0075, F536:0300, F64B:00C8, F6BF:01B4, F6BF:020F, F79D:0076, F79D:017C
 write_scan_offsets_hw:
   F50D:000C  55             push bp
@@ -42284,7 +42284,7 @@ loc_F5ED_05D2:
   F5ED:05E7  cb             retf 
 
 ; ---------------- set_scan_mode_hw   linear F64B8
-; Scan mode relays on the lens board
+; Scan mode on the scan generator, CH 80 and 84, and the noise filter, DH A0. Then range, size, offset and alignment
 ; called from E0C5:157C, E0C5:15DB, E38E:04AC, E38E:050D, F217:06CC
 set_scan_mode_hw:
   F64B:0008  55             push bp
@@ -42535,7 +42535,7 @@ get_scan_mode_number:
   F66A9  .data 46                                               F
 
 ; ---------------- eos_dynamic_focus_onoff_hw   linear F66AA
-; EOS routine with hardware writes. Not called here
+; EOS copy, writes to the boards: dynamic focus on or off. Used after a function, in scan modes 1 and 4
 ; called from E07D:0039
 eos_dynamic_focus_onoff_hw:
   F66A:000A  55             push bp
@@ -42637,7 +42637,7 @@ loc_F66A_00E0:
   F6785  .data cf                                               .
 
 ; ---------------- eos_dynamic_focus_amount_hw   linear F6786
-; EOS routine with hardware writes. Not called here
+; EOS copy, writes to the boards: dynamic focus amount, CE 09 and 10
 ; called from F66A:0039
 eos_dynamic_focus_amount_hw:
   F678:0006  55             push bp
@@ -43085,7 +43085,7 @@ loc_F678_0407:
   F678:040B  cb             retf 
 
 ; ---------------- lvse_follow_HT   linear F6B8C
-; EOS copy for low vacuum. Not used here
+; Relay bit 6 of DH A0 follows the HT for signals 0C and 17. Written at the next pass
 ; called from EBFB:0896
 lvse_follow_HT:
   F6AA:00EC  55             push bp
@@ -45062,7 +45062,7 @@ empty_F7DDE:
   F7DD:0019  cb             retf 
 
 ; ---------------- eos_AFC_alignment_hw   linear F7DEA
-; EOS routine with hardware writes. Not called here
+; EOS copy, writes to the boards: alignment of the focus coil, CF 74 and 75, from the 1F03 table. Used in every pass and objective step
 ; called from E0C5:101F, E0C5:105A, F4D3:007F, F536:030F, F64B:00D2, F6BF:01C3, F6BF:021E, F79D:018B
 eos_AFC_alignment_hw:
   F7DE:000A  55             push bp
@@ -45215,7 +45215,7 @@ loc_F7DE_0147:
   F7DE:014B  cb             retf 
 
 ; ---------------- eos_stig_rotation_hw   linear F7F2C
-; EOS routine with hardware writes. Not called here
+; EOS copy, writes to the boards: stigmators, CE 0C and 0D, from the 1F06 table. Used at every objective step
 ; called from E0C5:1024, E0C5:1055, F4D3:0084, F536:030A, F6BF:01BE, F6BF:0219, F79D:0186
 eos_stig_rotation_hw:
   F7F2:000C  55             push bp
@@ -46059,7 +46059,7 @@ loc_F7F2_094E:
   F8873  .data d1                                               .
 
 ; ---------------- eos_magnification_limits_hw   linear F8874
-; EOS routine with hardware writes. Not called here
+; EOS copy, writes to the boards: scan range and size, CF 40, 41, 50 and CH 94, 95. Used in every pass and objective step
 ; called from E0C5:1010, F4D3:0070, F64B:00C3, F6BF:01AF, F79D:0071, F79D:0177
 eos_magnification_limits_hw:
   F887:0004  55             push bp
@@ -46441,7 +46441,7 @@ loc_F887_0393:
   F887:03A3  cb             retf 
 
 ; ---------------- eos_lens_currents_hw   linear F8C14
-; EOS routine with hardware writes. Not called here
+; EOS copy: scan width factor for the kV and the lens setting. Used at every objective step
 ; called from E0C5:1043, F4B9:0167, F536:0256, F536:02F6, F6BF:01A5, F6BF:0205, F79D:016D, F7BE:004C
 eos_lens_currents_hw:
   F8C1:0004  55             push bp

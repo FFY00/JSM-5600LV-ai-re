@@ -61,6 +61,9 @@ class Specimen:
         code = (~m.reg[2].get(0xA8, 0xFF) & 15) << 8 | (~m.reg[2].get(0xA4, 0xFF) & 255)
         s.gain = (code / 0x800) ** 6 * 40 * s.beam
         s.level = (m.dac(2, 0xAD, 0x800) - 0x800) / 4
+        if m.reg[2].get(0xA0, 0) & 0x80:                # inverted picture: relay RY1 on DH (sheet 41)
+            s.gain = -s.gain
+            if getattr(m, "signal", 0) not in (2, 3, 4): s.level = -s.level    # their brightness is added after the relay
 
     def line(s, points, dc):
         """ADC bytes for one pass. Without DC-ON the average is removed."""

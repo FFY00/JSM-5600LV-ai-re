@@ -118,7 +118,7 @@ The magnification code selects the longer scan patterns. Codes below 42 are belo
 | 9500, 9600, 518x | Contrast, brightness, backscatter gain |
 | 84xx, 86xx, 85xx, 87xx | Gun tilt X, tilt Y, shift X, shift Y |
 | 00xx, 01xx | kV code and filament setting, during gun alignment |
-| 5B04 | At the end of gun alignment. Meaning open |
+| 5B04 | At the end of gun alignment. [No board uses it](#message-5b04) |
 | 6A8x, 6E08–6E12 | Answers, see above |
 | 3Fxx | Working distance from the Z sensor, mm |
 | 4B0x | Present scan mode, after every function |
@@ -145,6 +145,12 @@ The magnification code selects the longer scan patterns. Codes below 42 are belo
 | 6E08, 6E09, 6E0A 0002 | End |
 
 A curve with one clear peak is a good run. A flat or jagged curve means no detail, no video or too much noise. *[I]* 6E01 from V1.24 is gone. The curves are only in memory, so ask before the next run and before switching off.
+
+### Message 5B04
+
+**It has no effect.** EOS V1.34 has only an empty routine for 5B (4354), as has V1.23. FIS V3.14 and V1.32 do not have it in their message lists. HT, EVAC, LV and ACU do not react to it either. *[F; E: every 5Bxx message was sent to those programs, see the [probe lists](../../../Communication/inter-board-bus/listings/probe/)]* This program ignores a 5B04 it receives. *[F]*
+
+It is probably the "normal again" partner of 5B01, the PC's stop command, left over from another version (I). The new alignment values travel in 84 to 87, not here. If 5B04 is missing on the bus, look at those instead.
 
 ## Main variables
 

@@ -141,6 +141,21 @@ def gun_no_beam():
     check('ends normally with 4102 and sends an alignment', {0x84, 0x85, 0x86, 0x87} <= {x >> 8 for x in o})
 
 
+def inverted():
+    "5C00, inverted picture with SEI: contrast and brightness, focus, then gun alignment"
+    def ready_inverted():
+        m = ready(); m.reg[2][0xA0] = 0x80; m.queue += [[0x5C00], [0x5C02]]; m.run(seconds=0.3); return m   # PC, then EOS
+    m = ready_inverted(); go(m, [[0x5201]], 0x5202); b = m.dac(2, 0xAD, 0)
+    print('    relay bit %02X, brightness %03X' % (m.reg[2][0xA0], b))
+    check('brightness runs to its end', b >= 0xFF0)
+    m = ready_inverted(); go(m, [[0x5301]], 0x5302); print('    best focus A80, found %03X' % round(ol(m)))
+    check('focus is not found, but 5302 is sent', abs(ol(m) - 0xA80) > 0x100)
+    m = ready_inverted(); gun_host(m); go(m, [[0x4101]], 0x4102)
+    r = m.reg[0]; got = [r[a] for a in (0x31, 0x35, 0x30, 0x34)]
+    print('    tilt X/Y, shift X/Y: ' + ' '.join('%02X' % x for x in got) + ', best 98 70 88 78')
+    check('gun tilt is wrong, but 4102 is sent', abs(got[0] - 0x98) > 0x40)
+
+
 def line_scan():
     "5901, line capture for the PC"
     m = ready(); o = go(m, [[0x5901]], 0x5902)
@@ -377,7 +392,7 @@ def refused():
     check('after a damaged answer the message is lost', 0xF1 not in r['damaged'][2])
 
 
-ALL = [version, acb, afd, asd, asd_own_start, asd_no_signal, acb_around_focus, after_kv, gun, gun_no_beam, line_scan, video_zero, working_distance,
+ALL = [version, acb, afd, asd, asd_own_start, asd_no_signal, acb_around_focus, after_kv, gun, gun_no_beam, inverted, line_scan, video_zero, working_distance,
        ht_off, bus_refused, signal_05, black, no_calibration, no_sampling_end, no_sampling_at_start, hung_blocks_bus, no_bus,
        gun_filament, gun_align, gun_4191, gun_5kv, gun_model_5610, lvse, backscatter, after_kv_blanked, curves, z_offset, lost_turn, refused]
 

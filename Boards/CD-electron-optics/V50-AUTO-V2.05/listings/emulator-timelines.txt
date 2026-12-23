@@ -176,6 +176,63 @@ gun_no_beam: 4101 with no beam at all
     done after 40.3 s, 2662 passes
     tilt X/Y, shift X/Y: 0F 0F 87 87 filament 6A
     PASS  ends normally with 4102 and sends an alignment
+inverted: 5C00, inverted picture with SEI: contrast and brightness, focus, then gun alignment
+    in: 5201
+       0.00 s  5D01
+       0.00 s  5204
+       2.48 s  9500 0A10
+       2.48 s  9600 0FFE
+       2.48 s  9500 0A10
+       2.48 s  9600 0FFE
+       2.48 s  5D00
+       2.48 s  4B01
+       2.48 s  5202
+    done after 2.5 s, 73 passes
+    relay bit 80, brightness FFE
+    PASS  brightness runs to its end
+    in: 5301
+       0.00 s  5D01
+       0.00 s  5304
+       6.85 s  9500 0BA0
+       6.85 s  9600 0FFE
+       6.85 s  9500 0BA0
+       6.85 s  9600 0FFE
+       6.85 s  5D00
+       6.85 s  8900 0666
+       6.85 s  4B01
+       6.85 s  5302
+    done after 6.9 s, 147 passes
+    best focus A80, found 636
+    PASS  focus is not found, but 5302 is sent
+    in: 4101
+       0.00 s  5D01
+       0.00 s  4104
+       0.00 s  5D00
+       0.01 s  0000
+       0.03 s  5D01
+       0.99 s  01C8
+      27.25 s  01C8
+      27.34 s  01C6
+      27.43 s  01C4
+      27.52 s  01C2
+      27.61 s  01C0
+      27.70 s  01BE
+    ...
+      32.14 s  5D01
+      32.15 s  5B04
+      32.15 s  840F
+      32.16 s  860F
+      32.17 s  8587
+      32.18 s  8787
+      32.19 s  9600 0800
+      32.19 s  9500 0800
+      32.20 s  8800 0300
+      32.20 s  5D00
+      32.20 s  4B01
+      32.20 s  4102
+    done after 32.2 s, 727 passes
+    tilt X/Y, shift X/Y: 0F 0F 87 87, best 98 70 88 78
+    PASS  gun tilt is wrong, but 4102 is sent
 line_scan: 5901, line capture for the PC
     in: 5901
        0.00 s  5904
@@ -205,7 +262,6 @@ line_scan: 5901, line capture for the PC
        0.00 s  5902
     done after 0.0 s, 0 passes
     PASS  40 blocks of 16 samples, then 5902
-
 video_zero: 1E13, the PC asks for a video offset adjustment
     1E13 0004
     5D01
@@ -283,7 +339,6 @@ no_calibration: 5301 when the PC never sent 1E06 or 1E13
 no_sampling_end: 5301, the end-of-sampling interrupt never comes
     sent 5D01 5304, then still waiting for the end of sampling
     PASS  hangs with the bus taken: no 5D00, no 5302
-
 no_sampling_at_start: Power-up when the end-of-sampling interrupt never comes
     sent [], then still waiting for the end of sampling
     the bus master sends FB 21, the V50 answers 21 00
@@ -428,7 +483,6 @@ gun_5kv: 6A01, then 4101 at 20 kV and at 2 kV
     done after 37.4 s, 1747 passes
     kV codes sent: 19 26, filament settings sent: 49
     PASS  at 2 kV it goes to 5 kV (code 19), not 30 kV
-
 gun_model_5610: 3E01, which PC software 5.26 sends at start-up for a JSM-5610 or 5510, then the three gun commands
     in: 4101
        0.00 s  5D01
@@ -704,3 +758,4 @@ refused: A message that the other boards refuse with F9, or answer with a damage
     PASS  after F9 it hands on the turn and repeats at its next turn
     PASS  after a damaged answer the message is lost
 
+35 scenarios, all checks pass

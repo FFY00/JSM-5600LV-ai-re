@@ -168,6 +168,59 @@ gun_no_beam: 4101 with no beam at all
     done after 48.4 s, 4606 passes
     tilt X/Y, shift X/Y: 0F 0F 87 87 filament C6
     PASS  ends normally with 4102 and sends an alignment
+inverted: 5C00, inverted picture with SEI: contrast and brightness, focus, then gun alignment
+    in: 5201
+       0.00 s  5D01
+       0.00 s  5204
+       2.48 s  9500 0A10
+       2.48 s  9600 0FFE
+       2.48 s  5D00
+       2.48 s  4B01
+       2.48 s  5202
+    done after 2.5 s, 73 passes
+    relay bit 80, brightness FFE
+    PASS  brightness runs to its end
+    in: 5301
+       0.00 s  5D01
+       0.00 s  5304
+       6.85 s  9500 0BA0
+       6.85 s  9600 0FFE
+       6.85 s  5D00
+       6.85 s  8900 0666
+       6.85 s  4B01
+       6.85 s  5302
+    done after 6.9 s, 147 passes
+    best focus A80, found 636
+    PASS  focus is not found, but 5302 is sent
+    in: 4101
+       0.00 s  5D01
+       0.00 s  4104
+       0.00 s  5D00
+       0.01 s  0000
+       0.03 s  5D01
+       0.99 s  01C8
+      27.25 s  01C8
+      27.34 s  01C6
+      27.43 s  01C4
+      27.52 s  01C2
+      27.61 s  01C0
+      27.70 s  01BE
+    ...
+      32.14 s  5D01
+      32.15 s  5B04
+      32.15 s  840F
+      32.16 s  860F
+      32.17 s  8587
+      32.18 s  8787
+      32.19 s  9600 0800
+      32.19 s  9500 0800
+      32.20 s  8800 0300
+      32.20 s  5D00
+      32.20 s  4B01
+      32.20 s  4102
+    done after 32.2 s, 727 passes
+    tilt X/Y, shift X/Y: 0F 0F 87 87, best 98 70 88 78
+    PASS  gun tilt is wrong, but 4102 is sent
 line_scan: 5901, line capture for the PC
     in: 5901
        0.00 s  5904
@@ -284,3 +337,5 @@ hung_blocks_bus: While the V50 hangs in 5301, other boards keep talking on RS485
 no_bus: 5901, but the RS485 bus never takes a message (as when the master stops)
     stuck: transmit queue full
     PASS  stops for ever when the queue is full
+
+23 scenarios, all checks pass

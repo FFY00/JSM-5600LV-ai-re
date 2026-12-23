@@ -55,22 +55,25 @@ One program split over two EPROMs, labelled TR0105-002, version 2.05: [U22](../.
 | Question | What settles it |
 |---|---|
 | **Which model does Filipe's PC name?** It decides whether gun alignment works | Open `sem.ini` in the Windows folder, section `[System]`, line `Type` |
-| Does the video signal really fall at the A/D converter when the picture gets brighter? The search directions need this | Scope CD TP2 while changing the brightness |
 | What is a normal video reference? | Watch for the 1E87 01xx message during start-up, on a healthy machine |
 | How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives about 8 s for the first focus and 5 s for later ones |
 | What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
 | Which button sends which message? | Watch the bus while pressing ACB, AUTO FOCUS and AUTO STIG |
-| What is message 5B04, sent at the end of gun alignment? | Watch what the other boards do after it. It may tell EOS to clear its own alignment offset (I) |
-| Do X and Y of the stigmator and gun match the names used here? | Send one command and watch the picture |
 | What are search curves on a healthy machine like? | Send 6E08 0001 after a good focus and keep the answer |
 | Which sensor needs 7804? It subtracts 12.5 mm | Which stage type the PC sends. 5.26 sent 7800 in the recorded start-up |
 | Does the PC program notice a missing 5304? | Read its handling of 52xx to 54xx, or start a function with HT off |
+
+**Settled from the programs and drawings, without a measurement:**
+
+- [A brighter picture gives a lower number](1-hardware.md#direction-of-the-video-signal) at the A/D converter.
+- [The X and Y names](1-hardware.md#x-and-y-of-the-stigmator-and-gun) of the stigmator and gun match EOS and the drawings.
+- [Message 5B04](4-firmware.md#message-5b04) is ignored by every board.
 
 ## How this was checked
 
 - **Comparison:** all 1,082 routines of V1.24 were matched with the 1,059 of V2.05. 841 are identical apart from addresses. The changed ones were read.
 - **Disassembly:** all 44,080 instructions agree with `ndisasm` in length, operation and branch targets.
-- **Emulator:** 34 scenarios with 57 checks, all pass. They run the real program with the real scan tables from Filipe's U65 and U75. The 22 scenarios of V1.24 are all included.
+- **Emulator:** 35 scenarios with 60 checks, all pass. They run the real program with the real scan tables from Filipe's U65 and U75. The 23 scenarios of V1.24 are all included.
 - **PC side:** the start-up of `SEM32.DLL` 5.26 was run with four model names.
 - **Ports:** every port the program uses matches GAL U53 and sheet 21. Every register it writes on another board was found on that board's sheet.
 - **Tables:** the kV codes match the tables in EOS and HT. The magnification codes come from the PC program's `_MAG.DAT`.

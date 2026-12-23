@@ -65,7 +65,7 @@ DH13 → CD11 → filter → **U64** (selects video or Z sensor, AC or DC) → U
 
 - **AC mode** (bit 3 of port 04 off) removes the average level. It is used for focus, stigmator and contrast. **DC mode** is used for brightness and gun alignment. *[F: E21B8, E3D70]*
 - U59 sets the gain and offset of the A/D converter. The PC sends both values, or the program finds the offset. *[F: EDFC0, F2970]*
-- The program works as if **a brighter picture gives a lower number**. *[I: contrast is raised until the average falls to a target (E69E7), gun alignment looks for the lowest average (E86C4), and the higher brightness levels have lower targets (E4216)]*
+- **A brighter picture gives a lower number.** [Why](#direction-of-the-video-signal)
 
 | Test point (board CD) | Signal |
 |---|---|
@@ -76,6 +76,24 @@ DH13 → CD11 → filter → **U64** (selects video or Z sensor, AC or DC) → U
 | TP11, TP13 | Scan pattern H, V. See [CD-U65](../U65/README.md#expected-signals) |
 
 *[S: sheets 22, 23]*
+
+### Direction of the video signal
+
+**The drawings and the program agree: brighter means a lower number.** Nothing was measured.
+
+| Step | Turns the signal over? | Sheet |
+|---|---|---|
+| Higher brightness code, DH TP9 goes up | | 41 |
+| DH13, the output to CD11, goes up | Twice, so no | 41 |
+| CD TP1, filters and U64 | No | 22 |
+| **U61, CD TP2 goes down** | **Yes, once** | 22 |
+| U58, the number goes down | No | 22 |
+
+- U61 gives about: TP2 = 2.5 V − video − 0.5 × TP4. *[S: sheet 22, R22 to R26]*
+- The program raises the brightness code while the number is too high. *[F: E61B0]* Its gun alignment takes the lowest number as the brightest. *[F: E86C4]*
+- The image board gets the same signal from DH12, twice as large. It does not turn it over before its own A/D converter. *[S: sheets 41 and 53]* So a bright picture is a high number there and a low number here.
+
+**An inverted picture (5C00) turns the signal over on the DH board,** at relay RY1. *[S: sheet 41]* The searches for SEI and gun alignment do not allow for it. In the emulator, brightness then ran to its end, focus failed, and gun alignment went to a dark corner. *[E: `inverted`]* PC software 5.26 sends 5C01 (normal) whenever SEI or REF is selected, so this should not happen in normal use. *[F: `SEM32.DLL` 100118A4]* Check for it if another program or a test tool sends commands.
 
 ## Scan pattern, sheet 23
 
@@ -106,6 +124,21 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 Filipe's lens board is PP02132-2, which has the gun alignment circuit. The other one, PK02137, has none: with it, gun alignment runs but cannot change anything. *[S: sheets 24–31; I: effect]*
 
 **The low vacuum detector follows the HT.** With signal 0C or 17 the relay bit goes on when HT reports 4004 and off at 4002. *[F: F6B8C]* The 1997 drawing of board DH shows nothing on that bit, see [EOS](../EOS-V1.34/README.md#open-questions).
+
+### X and Y of the stigmator and gun
+
+**The names agree in this program, in EOS and on the drawings.** Which way the picture moves is not known.
+
+| Name | Address on CE | Message | DAC | Test point | Connector |
+|---|---|---|---|---|---|
+| Stigmator X | 0D | 8A00 | U32 B | TP17 | CE5 |
+| Stigmator Y | 0C | 8B00 | U32 A | TP15 | CE5 |
+| Gun tilt X | 31 | 84 | U15 B | TP7, output TP11 | CE4 pins 1, 2 |
+| Gun tilt Y | 35 | 86 | U21 B | TP13, output TP9 | CE4 pins 5, 6 |
+| Gun shift X | 30 | 85 | U15 A | TP6, output TP8 | CE4 pins 3, 4 |
+| Gun shift Y | 34 | 87 | U21 A | TP12, output TP10 | CE4 pins 7, 8 |
+
+*[S: sheets 29 and 31. The gun names are handwritten beside CE4. F: EOS commands 04 to 07, 0A and 0B]*. **X is at the higher address for the stigmator,** so do not assume A = X. Sheet 29 is the PK02132 board. PK02137 has no gun alignment.
 
 ## Connectors on CD that matter here
 

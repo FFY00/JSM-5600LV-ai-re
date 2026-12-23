@@ -114,10 +114,16 @@ The program never asks for these. It uses whatever was sent last.
 | 9500, 9600, 518x | Contrast, brightness, backscatter gain |
 | 84xx, 86xx, 85xx, 87xx | Gun tilt X, tilt Y, shift X, shift Y |
 | 00xx, 01xx | kV code and filament setting, during gun alignment |
-| 5B04 | At the end of gun alignment. Meaning open |
+| 5B04 | At the end of gun alignment. [No board uses it](#message-5b04) |
 | 3Fxx | Working distance from the Z sensor, mm |
 | 4B0x | Present scan mode, after every function |
 | 6Bxx | Line scan data: line, block number, 16 samples |
+
+### Message 5B04
+
+**It has no effect.** EOS V1.23 has only an empty routine for 5B (4178), as has V1.34. FIS V1.32 and V3.14 do not have it in their message lists. HT, EVAC, LV and ACU do not react to it either. *[F; E: every 5Bxx message was sent to those programs, see the [probe lists](../../../Communication/inter-board-bus/listings/probe/)]* This program ignores a 5B04 it receives. *[F]*
+
+It is probably the "normal again" partner of 5B01, the PC's stop command, left over from another version (I). The new alignment values travel in 84 to 87, not here. If 5B04 is missing on the bus, look at those instead.
 
 ## Main variables
 

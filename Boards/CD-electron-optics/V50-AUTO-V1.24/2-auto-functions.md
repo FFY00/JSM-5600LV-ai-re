@@ -82,7 +82,7 @@ After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS, then starts a
 | Peak-to-peak | 16 | 1D | 24 | 2B | 32 | 39 | 40 | 47 | 4E |
 | Average | B0 | A4 | 98 | 8C | 80 | 74 | 68 | 5C | 50 |
 
-A brighter level has a lower number, which fits the inverted A/D input. Backscatter signals have their own tables. The PC can move the middle value with 1E0D. *[F: E456E]*
+A brighter level has a lower number, because [the A/D input is inverted](1-hardware.md#direction-of-the-video-signal). Backscatter signals have their own tables. The PC can move the middle value with 1E0D. *[F: E456E]*
 
 For SEI, contrast is the PMT high voltage and the video gain stays at 400. *[F: E4120]*
 
@@ -134,7 +134,7 @@ The magnification limits of the full search are codes 42 (×2000) and 72 (×70,0
 3. **Tilt:** a 16 × 16 grid over the whole range, then two finer 8 × 8 grids, then single lines. Lowest A/D average (brightest picture) wins.
 4. **Shift:** condenser 065, then lines in X, Y and X again.
 5. **Filament:** lowered from C8 by 2, 47 times, down to 6C. The program picks the saturation point from the brightness curve.
-6. Back to the old kV. Sends 5B04, then 84, 86 (tilt X, Y), 85, 87 (shift X, Y), brightness, contrast and condenser.
+6. Back to the old kV. Sends 5B04 ([no effect](4-firmware.md#message-5b04)), then 84, 86 (tilt X, Y), 85, 87 (shift X, Y), brightness, contrast and condenser.
 
 With 3E01 active, only step 5 runs, at the present kV with condenser 297, followed by ACB. *[F: E95F8, E916C]*
 

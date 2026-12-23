@@ -1,281 +1,1465 @@
-# Names for v50dis.py, V50-AUTO V2.05. Code is SEG:OFF, data (D:) is the offset in segment 0040, P: is a port.
-E008:0026 main
-E01B:01AA init_v50
-E01B:0262 set_sample_clock
-E046:0002 delay_100us_units
-E046:01A4 isr_timer0_report
-E046:01E0 isr_timer1_report
-E046:0220 isr_sampling_done
-E046:029A isr_timer0_countdown
-E073:0020 clear_sampling_done
-E073:0032 sampling_done
-E07D:0044 run_auto_function
-E07D:0076 send_started
-E07D:00A4 send_finished
-E07D:00D2 send_scan_speed
-E07D:0108 request_io_bus
-E07D:0172 release_io_bus
-E07D:01DC auto_allowed
-E07D:022C cmd_4101_auto_gun
-E07D:029E cmd_5201_acb
-E07D:0316 cmd_5301_afd
-E07D:0390 cmd_5401_asd
-E0C5:102E set_OL
-E0C5:1082 set_OL_fine
-E0C5:115C OL_from_working_distance
-E0C5:13AA clamp_OL_666_FFF
-E0C5:13F0 move_AFC_offset_into_OL
-E0C5:153C set_AFC
-E0C5:1568 scan_auto_AC
-E0C5:15B2 scan_auto_off
-E0C5:15E8 set_scan_pattern
-E0C5:15FA start_sampling
-E0C5:161C set_video_adc_dacs
-E0C5:1636 sharpness
-E0C5:16B2 sharpness_while_sampling
-E0C5:1EEE sweep_OL_wide
-E0C5:206E sweep_OL
-E0C5:21C0 sweep_AFC
-E0C5:28F6 send_OL
-E0C5:2928 send_AFC
-E0C5:2BE6 auto_focus_by_signal
-E38E:0046 set_brightness
-E38E:011A set_contrast_PMT
-E38E:0298 set_gain
-E38E:03E4 set_CL
-E38E:0462 mode_DC_on
-E38E:0490 scan_auto_DC
-E38E:04E4 scan_restore
-E38E:157C send_contrast_brightness
-E38E:1678 average_level
-E38E:1782 mean_peak_to_peak
-E38E:1C5A bisect_brightness_BEI
-E38E:24C5 step_contrast_to_average
-E38E:2757 step_brightness
-E38E:28D0 bisect_brightness
-E38E:2AFF step_contrast_to_peak
-E38E:2CBD step_contrast_wide
-E38E:2E1E brightness_search_BEI
-E38E:2EC3 gain_search
-E38E:2FCF gain_search_coarse
-E38E:30E1 gain_search_all
-E38E:3107 quick_contrast_DC
-E38E:316B fine_brightness
-E38E:321D fine_contrast
-E38E:32F0 full_brightness
-E38E:3487 fine_brightness_BEI
-E38E:3601 full_contrast
-E38E:369F contrast_search_BEI
-E38E:3753 fine_contrast_BEI
-E38E:3839 acb_already_good
-E38E:3A01 acb_mode2
-E38E:3A3D acb_mode1
-E38E:3A8A wait_load_current
-E38E:3AE1 acb_standard
-E38E:3B66 acb_BEI_signals
-E38E:3BC9 auto_contrast_brightness
-E752:001E set_stig_Y
-E752:004A set_stig_X
-E752:00C8 send_stigmators
-E752:011A pick_best_stig
-E752:02FC stig_grid
-E752:03FA auto_stig_grid
-E752:056E auto_stigmator
-E7AF:0002 set_filament_and_wait
-E7AF:007E measure_average
-E7AF:0100 find_filament_saturation
-E7AF:0BD4 gun_tilt_pass1
-E7AF:0CE0 gun_tilt_pass2
-E7AF:0E34 gun_tilt_pass3
-E7AF:0FBA gun_line_tilt_X
-E7AF:1172 gun_line_tilt_Y
-E7AF:132A gun_tilt_search
-E7AF:1442 gun_line_shift_X
-E7AF:15C0 gun_line_shift_Y
-E7AF:173E gun_shift_search
-E7AF:18AE agun_release_bus
-E7AF:1914 agun_request_bus
-E7AF:197A agun_set_kV_and_wait
-E7AF:19EA auto_filament
-E7AF:1AF6 auto_gun_full
-E7AF:1EEC auto_gun_align_only
-E7AF:21E8 auto_gun
-E7AF:2218 gun_tilt_then_shift
-E7AF:2260 auto_gun_dispatch
-E9DB:0384 get_kV_code
-E9DB:0414 get_CL
-E9DB:0424 get_OL
-E9DB:0434 get_stig_X
-E9DB:0454 get_stig_Y
-E9DB:0476 get_magnification
-E9DB:04FE get_contrast
-E9DB:0586 get_brightness
-EA44:004A sample_zsensor
-EA44:0144 working_distance_mm
-EA44:031E report_working_distance
-EA7B:05E8 contrast_usable
-EA7B:06FE set_afd_level
-EA7B:0710 get_afd_level
-EA7B:0F38 afd_fine
-EA7B:0FE4 afd_AFC_loop
-EA7B:1076 afd_medium
-EA7B:10D8 afd_AFC_then_medium
-EA7B:1136 afd_full_by_mag
-EA7B:12CA afd_secondary
-EBC2:000E delay_1000
-EBC2:003C delay_100
-EBC2:006A delay_10
-EBCB:0008 dispatch_message
-EBCB:020C get_message
-EBFB:032C cmd_1E_service
-EBFB:088A cmd_40_HT_state
-EBFB:08B0 cmd_41_gun
-EBFB:0B52 cmd_59_line_scan
-EBFB:0D06 cmd_6A_gun_kV_option
-EBFB:0D84 cmd_6E
-EBFB:0E0A cmd_6F_version
-EBFB:1604 get_kV_change_mode
-EBFB:1614 get_HT_state
-EBFB:1626 get_41
-EBFB:165C get_vacuum_mode
-EBFB:1692 get_kV_change_state
-EBFB:16C8 get_scan_mode
-EBFB:1722 get_signal
-EBFB:178E get_55_options
-EBFB:17D6 get_line_scan_state
-EBFB:18A6 get_gun_kV_option
-EDDD:0008 report_calibration
-EDDD:0074 set_video_zero
-EDDD:0086 get_video_zero
-EDDD:011E measure_video_zero
-EDDD:01F0 svc_1E06_video_dac
-EDDD:02C2 svc_1E05_z_dac
-EDDD:047E set_stig_default
-EDDD:04EA stig_default_for_kV_WD
-EDDD:099E svc_1E0F_measure
-EE82:001E timeout_running
-EE82:002E start_timeout
-EE82:00AE stop_timeout
-EE95:0000 report_contrast_brightness
-EE95:0216 idle_contrast
-EE95:0266 idle_brightness
-EE95:0AD4 svc_1E0C_report_scale
-EF4A:0256 after_kv_change
-EF4A:04E0 cmd_5E_chain
-EFA1:002A afd_wide_search
-F043:14A8 acb_mode3_4
-F1B4:0000 auto_focus_BEI_a
-F1CC:000E auto_focus_BEI_b
-F1E5:0154 line_scan_block
-F217:0384 svc_1E14_z_table
-F217:04FA svc_1E14_z_check
-F217:0800 svc_1E13_video_offset
-F217:0B48 svc_1E12_OL_WD
-F2D1:05FA svc_1E10_gun_bias
-F33B:005C stig_X_wobble
-F33B:0214 stig_Y_wobble
-F377:0008 keep_result
-F377:002E get_result
-F377:0050 set_focus_method
-F377:006E get_focus_method
-F377:007E keep_focus_curve
-F377:01EA send_focus_curve
-F377:02FC dump_focus_curves
-F377:041E set_stig_method
-F377:0430 get_stig_method
-F377:0440 keep_stig_curve
-F377:04B2 send_stig_curve
-F377:05C4 dump_stig_curve
-F377:0646 set_contrast_method
-F377:0658 get_contrast_method
-F377:0668 keep_contrast_curve
-F377:07F2 send_contrast_curve
-F377:0904 dump_contrast_curves
-F377:0A6C set_curve_pass
-F377:0A7E get_curve_pass
-F540:02A7 tbl_1F09_OL_WD
-F5E6:007C select_signal
-F5ED:03E1 select_signal_shadow
-F678:0320 lvse_relay_and_pmt
-F6AA:00EC lvse_follow_HT
-F7C7:000A set_ACC_REF_from_kV_unused
-F8EF:000A pmt_law
-F8F3:0000 io_board_write
-F907:0000 queue_message
-F912:004E isr_serial_tx
-F912:03C0 isr_serial_rx
-F99A:0006 message_waiting
-F99C:000A send_4_words
-F9A2:0000 send_2_words
-F9A5:000E receive_message
-F9B7:0000 send_1_word
-F9BA:0002 init_rs485
-F9C6:0034 fp_load_int
-F9C6:0F2C fp_to_int
-D:000C first_afd_done
-D:0012 sampling_done_flag
-D:004A sample_clock_from_scan
-D:004C target_peak_to_peak
-D:0050 target_average
-D:017C lvse_contrast_wait
-D:017E lvse_brightness_wait
-D:0196 result_tilt_X
-D:0197 result_tilt_Y
-D:0198 result_shift_X
-D:0199 result_shift_Y
-D:019E stop_word
-D:01A2 scan_rotation_deg
-D:01A4 OL
-D:01A6 OL_fine
-D:01A8 CL
-D:01AA stig_X
-D:01AC stig_Y
-D:01AE brightness
-D:01B0 contrast
-D:01C6 AFC
-D:01C8 magnification
-D:01D3 signal_now
-D:01DE lvse_contrast
-D:01E0 lvse_brightness
-D:02F0 afd_level
-D:02F2 kV_run_pending
-D:036E st_3E_kV_mode
-D:0370 st_40_HT
-D:0372 st_41
-D:0378 st_44_vacuum_mode
-D:037E st_47_kV_change
-D:038E st_4F_signal
-D:039A st_55_options
-D:03A2 st_59_line_scan
-D:03A6 st_5C_polarity
-D:03C2 gun_kV_option
-D:0422 st_78_zsensor_type
-D:08EC z_dac_offset
-D:08ED z_dac_gain
-D:08EE video_dac_offset
-D:08EF video_dac_gain
-D:0980 focus_method
-D:0982 stig_method
-D:0984 contrast_method
-D:0A8A bus_reply
-D:469C kV_index
-D:469D detector_relays
-D:46A0 working_distance_fp
-D:4708 video_zero
-D:5260 result_setting
-D:5262 result_setting_2
-D:5264 result_level_lo
-D:5266 result_level_hi
-D:5268 curve_pass
-D:542E focus_distance
-D:5430 HT_on_flag
-D:54B9 tx_read
-D:54BC tx_write
-D:54E2 rx_ring
-D:5566 my_address
-D:5568 bus_state
-D:5569 rx_read
-D:556A rx_write
+# Names for v50dis.py, V50-AUTO V2.05. Code is SEG:OFF, data (D:) is the offset in segment 0040, P: is a port. The text after a further # on a line says what it is.
+E007:0008 empty_E0078 # Empty, returns 40 (not used)
+E008:0004 get_first_afd_done # 0 until the first focus after power-up
+E008:0014 set_first_afd_done # Remembers that a focus has been done
+E008:0026 main # Start-up, log-in on the bus, then the endless loop: one message, then one of the idle measurements
+E008:013E init_v50_other # Another set-up of the processor's built-in units. Start-up uses init_v50 (not used)
+E01B:00C6 init_serial_unit # Serial unit: 8N1, receiver interrupt off
+E01B:00EE init_interrupt_unit # Interrupt controller: vectors from F8, all masked
+E01B:0116 set_timer0 # Timer 0, mode 3, 16-bit divisor
+E01B:0138 set_timer1 # Timer 1, mode 3
+E01B:015A set_timer2 # Timer 2, mode 3. Its output is the sample clock
+E01B:017C init_timers # Timers 0, 1 and 2 at start-up
+E01B:01AA init_v50 # Set-up of the processor's built-in units: wait states, addresses of timers, serial and interrupt units
+E01B:021E load_timer0 # Timer 0 with a new divisor
+E01B:0240 load_timer1 # Timer 1 with a new divisor
+E01B:0262 set_sample_clock # Divisor of the sample clock (timer 2)
+E046:0002 delay_100us_units # Waits by counting loops. The base of the three delays
+E046:0011 delay_loop_empty # Loop around an empty routine, a remainder (not used)
+E046:0024 empty_E0484 # Empty
+E046:0194 empty_E05F4 # Empty (not used)
+E046:01A4 isr_timer0_report # Timer 0: calibration readings, when 1E07 switched them on
+E046:01C8 isr_unused_1 # Interrupt routine that only acknowledges. Not installed (not used)
+E046:01E0 isr_timer1_report # Timer 1: 4B report of contrast and brightness
+E046:0204 empty_E0664 # Empty (not used)
+E046:0212 empty_E0672 # Empty
+E046:0220 isr_sampling_done # AUTO_OFF: end of a scan pattern, sets the flag
+E046:0244 isr_unused_2 # Interrupt routine that only acknowledges. Not installed (not used)
+E046:025C isr_unused_3 # Interrupt routine that only acknowledges. Not installed (not used)
+E046:0274 isr_unused_4 # Interrupt routine that only acknowledges. Not installed (not used)
+E046:028C empty_E06EC # Empty (not used)
+E046:029A isr_timer0_countdown # Timer 0: time-out counter
+E073:000E set_sampling_done # Sets the flag that sampling_done reads
+E073:0020 clear_sampling_done # Clears the flag of isr_sampling_done
+E073:0032 sampling_done # Reads the flag of isr_sampling_done
+E073:0042 set_flag_unused_a # Sets a flag nobody reads (not used)
+E073:0054 get_flag_unused_a # Reads that flag (not used)
+E073:0064 clear_flag_unused_a # Clears that flag (not used)
+E073:0076 init_sampling # A/D gain 68 and offset 34, installs the AUTO_OFF interrupt
+E07D:000C auto_nothing # Function 0 of run_auto_function: does nothing
+E07D:0018 restore_dynamic_focus # Switches dynamic focus on again if 4A01 or 4A04 was the last word
+E07D:0044 run_auto_function # Calls one of nine functions through the table at 0014
+E07D:0076 send_started # Sends xx04 0000
+E07D:00A4 send_finished # Sends xx02 0000
+E07D:00D2 send_scan_speed # Puts the last 56xx word on the bus again
+E07D:0108 request_io_bus # 5D01 until 5D02 0021 is heard
+E07D:0172 release_io_bus # 5D03
+E07D:01DC auto_allowed # 1 if HT is on and no scan mode forbids it
+E07D:022C cmd_4101_auto_gun # 4101: automatic gun alignment
+E07D:029E cmd_5201_acb # 5201: automatic contrast and brightness
+E07D:0316 cmd_5301_afd # 5301: automatic focus
+E07D:0390 cmd_5401_asd # 5401: automatic stigmator
+E07D:1084 WD_to_raw_unused # Objective setting for the working distance, scaled by 100 (not used)
+E07D:11E0 set_scan_width_EOS_copy # Scan width for magnification and distance. EOS code (not used)
+E0C5:0FA0 update_focus_distance # Working distance from the lens current, by halving the table 020E. Then the settings that follow from it
+E0C5:102E set_OL # Objective, coarse
+E0C5:1082 set_OL_fine # Objective, fine
+E0C5:10AE delay_300_units # Three delays of 100 units (not used)
+E0C5:10D8 kV_row_and_WD # kV code as table row (1B to 1D for 2.9 to 0.5 kV) and Z sensor distance
+E0C5:115C OL_from_working_distance # Looks up the objective setting for the kV and the Z sensor distance
+E0C5:1192 set_OL_from_WD # Objective to the setting for the Z sensor distance, waits 3.5 units of 1000 (not used)
+E0C5:11CE ramp_OL_to_WD # The same in steps of 8 (not used)
+E0C5:1266 ramp_OL_up_to_WD # From 666 upwards in steps of 4 to the setting for the Z sensor distance (not used)
+E0C5:12EC focus_from_WD # Objective to 666, then to the setting for the Z sensor distance. No search
+E0C5:1330 send_table_value # Sends one entry of the lens table on the bus, a test aid (not used)
+E0C5:13AA clamp_OL_666_FFF # Limits an objective setting
+E0C5:13D4 clamp_FFF # Limits a setting to FFF (not used)
+E0C5:13F0 move_AFC_offset_into_OL # Moves the offset of the fine focus coil into the objective and sets the coil to 800
+E0C5:153C set_AFC # Fine focus coil
+E0C5:1568 scan_auto_AC # AUTO scan on, video AC coupled
+E0C5:15B2 scan_auto_off # AUTO scan off
+E0C5:15E8 set_scan_pattern # Number of the scan pattern (U65 and U75)
+E0C5:15FA start_sampling # Starts one pass of the pattern and the A/D
+E0C5:160C select_video_input # A/D converter input: video (port 04 = 0)
+E0C5:161C set_video_adc_dacs # Gain and offset of the video A/D
+E0C5:1636 sharpness # Sum of the distances of the samples from the video zero
+E0C5:16B2 sharpness_while_sampling # The same, calculated while the next pass runs
+E0C5:1746 sum_of_block_swings # Sum of maximum minus minimum over 4 blocks of 40 to 100 samples (not used)
+E0C5:1860 reset_peak_watch # Clears the five-falling-scores counter
+E0C5:1882 peak_passed_mag # Peak test that only works between magnification codes 4E and 67 (not used)
+E0C5:1900 peak_not_passed # Returns 0 when the score has fallen N times in a row
+E0C5:1978 scan_AFC_all # Fast coil from start to end in steps, score at every step. New value is set while the old picture is still being scored
+E0C5:1A34 scan_OL_all # The same with the objective
+E0C5:1B02 scan_AFC_until_peak # Like scan_AFC_all, stops after N falling scores
+E0C5:1BE2 scan_OL_until_peak # Like scan_OL_all, stops after N falling scores (not used)
+E0C5:1CD6 scan_OL_wide_until_peak # Objective, half steps below 800, stops after N falling scores (not used)
+E0C5:1DF4 scan_OL_wide_all # Objective, half steps below 800, to the end (not used)
+E0C5:1EEE sweep_OL_wide # Objective sweep that stops after 5 falling scores
+E0C5:206E sweep_OL # Objective sweep
+E0C5:21C0 sweep_AFC # Coil sweep
+E0C5:22F0 sweep_AFC_slow # Like sweep_AFC with 5 instead of 2 delay units (not used)
+E0C5:2420 set_best_AFC # Fast coil to the setting with the highest score
+E0C5:24D0 set_best_OL # Objective to the setting with the highest score
+E0C5:2584 find_AFC_all # Coil to 800, scan_AFC_all, set_best_AFC
+E0C5:25D6 find_OL_all # scan_OL_all, set_best_OL
+E0C5:2628 find_OL_wide_all # scan_OL_wide_all, set_best_OL (not used)
+E0C5:267A find_OL_wide_until_peak # scan_OL_wide_until_peak, set_best_OL (not used)
+E0C5:26CE find_AFC_until_peak # scan_AFC_until_peak, set_best_AFC
+E0C5:2722 find_OL_until_peak # scan_OL_until_peak, set_best_OL (not used)
+E0C5:2776 find_AFC_sweep # Coil to 800, sweep_AFC
+E0C5:27AC find_AFC_sweep_slow # Coil to 800, sweep_AFC_slow (not used)
+E0C5:27E2 find_OL_sweep # Coil to 800, sweep_OL
+E0C5:2818 find_OL_sweep_wide # Coil to 800, sweep_OL_wide
+E0C5:284E AFC_range_by_mag # Coil range and step by magnification: 600-A40 step 40 or 700-940 step 20 (not used)
+E0C5:28A4 send_focus_debug # Sends coil, objective and distance as 00xx words, a test aid
+E0C5:28F6 send_OL # Tells the other boards the new objective setting
+E0C5:2928 send_AFC # Tells the other boards the new coil setting
+E0C5:295A send_distance_debug # Sends the working distance as a 00xx word, a test aid (not used)
+E0C5:2990 bus_end_of_block # Writes FF to all board addresses, releases the I/O bus lines
+E0C5:29AE min_magnification_18 # Magnification at least code 18 (x100) during a search (not used)
+E0C5:29EC restore_magnification # Magnification back (not used)
+E0C5:2A10 save_magnification # Remembers the magnification
+E0C5:2A26 get_saved_magnification # Returns saved magnification (not used)
+E0C5:2A36 save_contrast # Remembers the contrast (not used)
+E0C5:2A4A get_saved_contrast # Returns saved contrast (not used)
+E0C5:2A5A restore_magnification_if_changed # Puts back the magnification that the focus changed (not used)
+E0C5:2A96 restore_contrast_if_changed # Puts back the contrast that the focus changed (not used)
+E0C5:2ABE save_WD_mm # Remembers the Z sensor distance at the last focus
+E0C5:2AD8 get_saved_WD_mm # Returns saved WD mm
+E0C5:2AF4 contrast_into_600_E00 # Moves the contrast into 600 to E00 (not used)
+E0C5:2B44 restore_contrast # Puts back the contrast (not used)
+E0C5:2B60 contrast_FF00_loop # Not used, and faulty: sets contrast FF00
+E0C5:2BE6 auto_focus_by_signal # SEI: afd by level. Other signals: the BEI focus
+E38E:0000 add_max_FFF # Sum, at most FFF
+E38E:0022 sub_min_0 # Difference, at least 0
+E38E:0046 set_brightness # Brightness of the present signal
+E38E:011A set_contrast_PMT # Contrast as detector voltage of the present signal
+E38E:0298 set_gain # Gain of the BEI amplifier
+E38E:0312 set_brightness_by_signal # Brightness to the register of the signal. Stores it under TOPO, COMPO, SHADOW or SEI
+E38E:038C set_shadow_contrast # Shadow contrast, register F2 BC (not used)
+E38E:03B8 set_COMPO_brightness # Shadow and COMPO brightness, register F2 BD
+E38E:03E4 set_CL # Condenser
+E38E:0406 set_BEI_gain_relays # Backscatter gain 0 to 7, register F2 B0
+E38E:044A get_BEI_gain_relays # Returns BEI gain relays
+E38E:0462 mode_DC_on # Video DC coupled
+E38E:0474 set_video_adc_dacs_minus_20 # A/D gain and offset, offset 20 lower (not used)
+E38E:0490 scan_auto_DC # AUTO scan on, video DC coupled
+E38E:04E4 scan_restore # Puts back the scan mode of the operator
+E38E:051A slow_scan_gain_relay # In slow scan modes gain relay 3 or 7
+E38E:0562 target_minus # Target minus a step, at least 4
+E38E:05AC target_plus # Target plus a step, at most FF
+E38E:05E4 svc_1E0D_targets # 1E0D: rebuilds the targets of SEI, TOPO and COMPO around the three given middle values
+E38E:0936 set_targets_SEI # Targets for SEI from the levels of 1Bcb
+E38E:0BAC set_targets_PMT2 # Targets for signal 01
+E38E:0E22 set_targets_TOPO # Targets for TOPO
+E38E:10A2 set_targets_COMPO # Targets for COMPO and SHADOW
+E38E:1318 set_targets_other # Targets for the other signals
+E38E:14F6 set_targets # Targets for the signal, called after 1B, 4F, 50 and 5C
+E38E:157C send_contrast_brightness # Tells the other boards contrast and brightness
+E38E:15D6 send_COMPO_brightness # Sends 98vv, turned round if the picture is inverted
+E38E:1636 send_BEI_gain # Sends 518x
+E38E:1678 average_level # Sum of the samples
+E38E:16F1 mean_distance_from_zero # Average distance of the samples from 80
+E38E:1782 mean_peak_to_peak # Sum of the peak-to-peak of each block of samples
+E38E:187E peak_to_peak_while_sampling # Block swings, read while sampling still runs (not used)
+E38E:199C sort_samples # Shell sort of the samples (not used)
+E38E:1AEA step_brightness_down_to_target # Brightness in steps until the average reaches its target
+E38E:1C5A bisect_brightness_BEI # BEI brightness by halving
+E38E:1E8C step_BEI_gain_5 # Contrast for BEI with gain relay 5, until the swing reaches its target
+E38E:2005 step_BEI_gain_1_3 # The same with relay 1, from 800 on with relay 3
+E38E:21A1 step_BEI_gain_5_LV # step_BEI_gain_5 for low vacuum
+E38E:231A step_BEI_gain_1_3_LV # step_BEI_gain_1_3 for low vacuum
+E38E:24B6 get_BEI_gain_total # Gain on one scale over all relays (not used)
+E38E:24C5 step_contrast_to_average # Contrast in steps until the average reaches its target
+E38E:25A6 bisect_contrast # Contrast by halving (not used)
+E38E:2757 step_brightness # Brightness in steps until the average reaches its target
+E38E:28D0 bisect_brightness # Brightness by halving
+E38E:2AFF step_contrast_to_peak # Contrast in steps until the peak-to-peak reaches its target
+E38E:2CBD step_contrast_wide # The same with longer blocks of samples
+E38E:2E1E brightness_search_BEI # BEI brightness, whole range
+E38E:2EC3 gain_search # BEI gain: relay 5, then relays 1 and 3
+E38E:2FCF gain_search_coarse # The same with longer blocks of samples
+E38E:30E1 gain_search_all # gain_search, then gain_search_coarse if it fails
+E38E:3107 quick_contrast_DC # Fixed brightness, then contrast until the average is at its target
+E38E:316B fine_brightness # Brightness near the present value
+E38E:321D fine_contrast # Contrast near the present value
+E38E:32F0 full_brightness # Brightness, whole range
+E38E:338F brightness_first_guess_a # Unused start value for brightness (not used)
+E38E:340F brightness_first_guess_b # Unused start value for brightness (not used)
+E38E:3487 fine_brightness_BEI # BEI brightness near the present value
+E38E:3551 brightness_first_guess_c # Unused fine step for brightness (not used)
+E38E:3601 full_contrast # Contrast, whole range
+E38E:369F contrast_search_BEI # BEI contrast, whole range
+E38E:3753 fine_contrast_BEI # BEI contrast near the present value
+E38E:3807 set_flag_unused_b # Sets a flag that nothing needs (not used)
+E38E:3819 clear_flag_unused_b # Clears a flag that nothing needs (not used)
+E38E:382A get_flag_unused_b # Returns flag 018E (not used)
+E38E:3839 acb_already_good # 1 if average and peak-to-peak are near their targets
+E38E:3A01 acb_mode2 # Contrast and brightness, mode 2
+E38E:3A3D acb_mode1 # Contrast and brightness, mode 1
+E38E:3A8A wait_load_current # Waits for a steady load current
+E38E:3AE1 acb_standard # Contrast and brightness with the SEI detector
+E38E:3B66 acb_BEI_signals # Contrast and brightness for the BEI signals
+E38E:3BC9 auto_contrast_brightness # Chooses the contrast and brightness function by signal
+E752:001E set_stig_Y # Stigmator Y
+E752:004A set_stig_X # Stigmator X
+E752:0076 set_OL_again_unused # Writes the present objective setting again (not used)
+E752:00C8 send_stigmators # Tells the other boards both stigmators
+E752:011A pick_best_stig # Point of the grid with the highest score
+E752:01E0 stig_grid_with_arguments # As stig_grid, with the limits as arguments (not used)
+E752:02DA stig_or_middle # A table entry above FFF or below 40 counts as 800
+E752:02FC stig_grid # Sharpness at 6 x 6 settings
+E752:03FA auto_stig_grid # 6 x 6 grid around the table value, step 40
+E752:04BE set_flag_unused_c # Sets a flag that nothing needs (not used)
+E752:04D0 clear_flag_unused_c # Clears a flag that nothing needs (not used)
+E752:04E2 get_flag_unused_c # Returns flag 0192 (not used)
+E752:04F2 auto_stig_plain # Stigmator grid without contrast check, for signals other than SEI
+E752:0510 auto_stig_SEI # Quick contrast if needed, stigmator grid, contrast back
+E752:056E auto_stigmator # Chooses the stigmator function by signal
+E7AF:0002 set_filament_and_wait # Sends 01xx and waits for 81xx
+E7AF:007E measure_average # One pass with pattern 00 and its average
+E7AF:00E4 empty_E7BD4 # Empty (not used)
+E7AF:0100 find_filament_saturation # Filament from C8 down to 6C, finds the knee
+E7AF:044C find_filament_old_a # Older filament search (not used)
+E7AF:07EC find_filament_old_b # Older filament search (not used)
+E7AF:0B22 gun_tilt_set_X # Sets tilt X for one row of the grid and clears the line minimum
+E7AF:0B60 gun_tilt_row # One row of the tilt grid: sets tilt Y, waits, averages, keeps the lowest average and its place
+E7AF:0BD4 gun_tilt_pass1 # Tilt grid 16 x 16, step 10
+E7AF:0CE0 gun_tilt_pass2 # Tilt grid 8 x 8, step 8
+E7AF:0E34 gun_tilt_pass3 # Tilt grid 8 x 8. Sets the tilt in steps of 8 but calculates the result with steps of 2
+E7AF:0FBA gun_line_tilt_X # Line of tilt X, step 1
+E7AF:1172 gun_line_tilt_Y # Line of tilt Y, step 1
+E7AF:132A gun_tilt_search # The three grids, then lines X, Y, X
+E7AF:1442 gun_line_shift_X # Line of shift X, 70 to 9F
+E7AF:15C0 gun_line_shift_Y # Line of shift Y, 70 to 9F
+E7AF:173E gun_shift_search # Shift lines X, Y, X
+E7AF:18AE agun_release_bus # End of a gun function: gives the bus back, sends the results
+E7AF:1914 agun_request_bus # Start of a gun function
+E7AF:197A agun_set_kV_and_wait # Changes the kV and waits
+E7AF:19EA auto_filament # Filament only
+E7AF:1AF6 auto_gun_full # kV down, alignment, filament, kV back
+E7AF:1EEC auto_gun_align_only # Alignment without filament
+E7AF:21E8 auto_gun # Chooses between auto_filament and auto_gun_full (not used)
+E7AF:2218 gun_tilt_then_shift # Tilt, then shift
+E7AF:2260 auto_gun_dispatch # Function 1: chooses by 3Exx and 6Axx
+E9DB:0006 now_80_kV # Message 80xx: stores the value that the board reports
+E9DB:0040 now_81_filament # Message 81xx: stores the value that the board reports
+E9DB:0052 now_82_bias_coarse # Message 82xx: stores the value that the board reports
+E9DB:0064 now_83_bias_fine # Message 83xx: stores the value that the board reports
+E9DB:0076 now_84_tilt_X # Message 84xx: stores the value that the board reports
+E9DB:0088 now_85_shift_X # Message 85xx: stores the value that the board reports
+E9DB:009A now_86_tilt_Y # Message 86xx: stores the value that the board reports
+E9DB:00AC now_87_shift_Y # Message 87xx: stores the value that the board reports
+E9DB:00BE now_88_CL # Message 88xx: stores the value that the board reports
+E9DB:00D0 now_89_OL # Message 89xx: stores the value that the board reports
+E9DB:0118 now_8A_stig_X # Message 8Axx: stores the value that the board reports
+E9DB:012A now_8B_stig_Y # Message 8Bxx: stores the value that the board reports
+E9DB:013C now_8C_dyn_focus_amount # Message 8Cxx: stores the value that the board reports
+E9DB:014E now_8D_magnification # Message 8Dxx: stores the value that the board reports
+E9DB:0160 now_8E_image_shift_X # Message 8Exx: stores the value that the board reports
+E9DB:0172 now_8F_image_shift_Y # Message 8Fxx: stores the value that the board reports
+E9DB:0184 now_90_AFC # Message 90xx: stores the value that the board reports
+E9DB:0196 now_91_AFC_align_X # Message 91xx: stores the value that the board reports
+E9DB:01A8 now_92_AFC_align_Y # Message 92xx: stores the value that the board reports
+E9DB:01BA now_93_none # Message 93xx: stores the value that the board reports
+E9DB:01C6 now_94_scan_rotation # Message 94xx: stores the value that the board reports
+E9DB:01D8 now_95_contrast # Message 95xx: stores the value that the board reports
+E9DB:0272 now_96_brightness # Message 96xx: stores the value that the board reports
+E9DB:030C now_97_shadow_contrast # Message 97xx: stores the value that the board reports
+E9DB:031E now_98_COMPO_brightness # Message 98xx: stores the value that the board reports
+E9DB:0330 now_99_area_X # Message 99xx: stores the value that the board reports
+E9DB:033C now_9A_area_Y # Message 9Axx: stores the value that the board reports
+E9DB:0348 now_9B_none # Message 9Bxx: stores the value that the board reports
+E9DB:0354 now_9C_none # Message 9Cxx: stores the value that the board reports
+E9DB:0360 now_9D_none # Message 9Dxx: stores the value that the board reports
+E9DB:036C now_9E_none # Message 9Exx: stores the value that the board reports
+E9DB:0378 now_9F_none # Message 9Fxx: stores the value that the board reports
+E9DB:0384 get_kV_code # Returns kV code
+E9DB:0396 get_now_81_filament # Returns the last 81xx (not used)
+E9DB:03A8 get_now_82_bias_coarse # Returns the last 82xx (not used)
+E9DB:03BA get_now_83_bias_fine # Returns the last 83xx (not used)
+E9DB:03CC get_now_84_tilt_X # Returns the last 84xx (not used)
+E9DB:03DE get_now_85_shift_X # Returns the last 85xx (not used)
+E9DB:03F0 get_now_86_tilt_Y # Returns the last 86xx (not used)
+E9DB:0402 get_now_87_shift_Y # Returns the last 87xx (not used)
+E9DB:0414 get_CL # Returns CL
+E9DB:0424 get_OL # Returns OL
+E9DB:0434 get_stig_X # Returns stig X
+E9DB:0444 get_OL_fine # Returns OL fine
+E9DB:0454 get_stig_Y # Returns stig Y
+E9DB:0464 get_dynamic_focus # Returns dynamic focus (not used)
+E9DB:0476 get_magnification # Returns magnification
+E9DB:0488 get_now_8E_image_shift_X # Returns the last 8Exx (not used)
+E9DB:049A get_now_8F_image_shift_Y # Returns the last 8Fxx (not used)
+E9DB:04AC get_AFC # Returns AFC
+E9DB:04BC get_now_91_AFC_align_X # Returns the last 91xx (not used)
+E9DB:04CE get_now_92_AFC_align_Y # Returns the last 92xx (not used)
+E9DB:04E0 empty_EA290 # Returns 0 (not used)
+E9DB:04EE get_scan_rotation_deg # Returns scan rotation deg (not used)
+E9DB:04FE get_contrast # Returns contrast
+E9DB:0586 get_brightness # Returns brightness
+E9DB:060E get_now_97_shadow_contrast # Returns the last 97xx (not used)
+E9DB:061E get_now_98_COMPO_brightness # Returns the last 98xx (not used)
+E9DB:062E empty_EA3DE # Returns 1 (not used)
+E9DB:063E empty_EA3EE # Returns 1 (not used)
+E9DB:064E empty_EA3FE # Returns 1 (not used)
+E9DB:065E empty_EA40E # Returns 1 (not used)
+E9DB:066E empty_EA41E # Returns 1 (not used)
+E9DB:067E empty_EA42E # Returns 1 (not used)
+E9DB:068E empty_EA43E # Returns 1 (not used)
+EA44:000E select_zsensor_input # A/D converter input: Z sensor (port 04 = 2)
+EA44:0020 set_zsensor_adc_dacs # A/D gain and offset for the Z sensor
+EA44:004A sample_zsensor # 256 samples of the Z sensor, distance in mm
+EA44:0144 working_distance_mm # Z sensor distance less the correction of 1Dxx, 5 to 48 mm
+EA44:027A zsensor_mm_limited # Z sensor distance limited to 5 to 48 mm, 0 if there is none
+EA44:031E report_working_distance # Sends 3Fxx when the distance changed
+EA7B:000C clear_focus_curves # Clears the score tables of the last focus
+EA7B:00EA save_OL_last_focus # Objective at the end of this focus
+EA7B:00FE get_OL_last_focus # Returns OL last focus
+EA7B:010E save_mag_last_focus # Remembers the magnification for the next choice of level
+EA7B:0122 get_mag_last_focus # Returns mag last focus
+EA7B:0132 save_CL_last_focus # Remembers the condenser
+EA7B:0146 get_CL_last_focus # Returns CL last focus
+EA7B:0156 save_kV_last_focus # Remembers the kV
+EA7B:016A get_kV_last_focus # Returns kV last focus
+EA7B:017A OL_change # Distance between the present objective setting and that of the last focus
+EA7B:01BA mag_changed # 1 if the magnification differs from the last focus
+EA7B:01F6 CL_changed # 1 if the condenser differs from the last focus
+EA7B:0232 kV_changed # 1 if the kV code differs from the last focus
+EA7B:026E WD_changed_mm # Difference between the Z sensor distance now and at the last focus
+EA7B:029E read_kV_unused # Reads the kV and does nothing (not used)
+EA7B:02B0 swing_now # Peak-to-peak value now
+EA7B:02C0 clock_by_kV_mag # Sample clock 3C or 50 (not used)
+EA7B:02F4 pattern_1C_24_by_WD # Pattern number 1C or 24 (not used)
+EA7B:0354 min_swing_for_focus # Contrast needed for a small search: target less 0E, or 20 if the target is below 14
+EA7B:0398 settle_video # Waits for the video after a change of coupling (not used)
+EA7B:03BA measure_swing # One picture, mean peak-to-peak
+EA7B:044E measure_swing_raw # One picture, block swings (not used)
+EA7B:04D6 zsensor_minus_EOS_distance # Difference between Z sensor and EOS distance (1F00) in mm, FFFF if either is out of range
+EA7B:056E WD_change_abs # Size of the change in the Z sensor distance
+EA7B:05E8 contrast_usable # 1 if contrast is at least 4C0 and the average within 31 of its target
+EA7B:06FE set_afd_level # Focus level 0 to 3
+EA7B:0710 get_afd_level # Returns afd level
+EA7B:0720 AFC_result_zone # 0: coil near its end, 1: near the middle (400 to C00), 2: closer still (600 to A00)
+EA7B:0772 AFC_in_600_A00 # 1 if the coil is between 600 and A00
+EA7B:07B0 AFC_in_700_900 # 1 if the coil is between 700 and 900 (not used)
+EA7B:07EE AFC_full_range # Coil 000-FFF, step C0, pattern 00
+EA7B:085E AFC_full_range_low_mag # Coil 000-FFF, step 100, pattern BA
+EA7B:08D0 AFC_medium # Coil 400-C00, step 40, pattern 00
+EA7B:0940 AFC_medium_pattern21 # The same with pattern 21 (not used)
+EA7B:09B2 AFC_medium_low_mag # Coil 400-C00, pattern 96, slower clock at low magnification
+EA7B:0A32 AFC_medium_again # Coil 400-C00, step 40, pattern BA
+EA7B:0AA4 AFC_medium_low_mag_again # Coil 400-C00, pattern FC
+EA7B:0B2A AFC_fine_WD_below_40 # Coil around its setting, width by magnification, pattern BA
+EA7B:0C92 AFC_fine_WD_from_40 # Coil around its setting for long distances
+EA7B:0D8C AFC_finest # Coil -18 to +18, step 8, pattern FC
+EA7B:0E2A AFC_fine_low_mag # Coil -100 to +100, step 18, pattern 96
+EA7B:0ECA AFC_fine # Chooses the fine search by magnification and distance
+EA7B:0F38 afd_fine # Fine coil sweep, and a finest one where needed
+EA7B:0FE4 afd_AFC_loop # Up to 5 full coil sweeps, each moved into the objective
+EA7B:1076 afd_medium # Medium coil sweep
+EA7B:10D8 afd_AFC_then_medium # Loop, medium and fine sweeps
+EA7B:10EC move_OL_and_AFC_again # Coil offset into the objective, medium search again
+EA7B:1136 afd_full_by_mag # Chooses the objective sweep by magnification and distance
+EA7B:11E0 afd_level_by_WD_unused # Stores a level at 02F1 that nothing uses (not used)
+EA7B:1232 get_unused_level # Reads a level that no used routine sets: always 0 (not used)
+EA7B:1242 set_kV_run_pending # Never called, so the flag below stays 0 (not used)
+EA7B:1254 clear_kV_run_pending # Clears the flag that is never set
+EA7B:1266 get_kV_run_pending # Reads the flag that is never set
+EA7B:1276 afd_old_sequence # Older focus sequence (not used)
+EA7B:12CA afd_secondary # Focus: chooses the level, then runs it
+EBC2:000E delay_1000 # Wait in units of 1000
+EBC2:003C delay_100 # Wait in units of 100
+EBC2:006A delay_10 # Wait in units of 10
+EBCB:0008 dispatch_message # Calls the routine for a message
+EBCB:020C get_message # Returns message
+EBFB:0008 rx_00_kV # Message 00xx: stores the word
+EBFB:0030 rx_01_filament # Message 01xx: stores the word
+EBFB:0042 rx_02_bias_coarse # Message 02xx: stores the word
+EBFB:0054 rx_03_bias_fine # Message 03xx: stores the word
+EBFB:0066 rx_04_tilt_X # Message 04xx: stores the word
+EBFB:0078 rx_05_shift_X # Message 05xx: stores the word
+EBFB:008A rx_06_tilt_Y # Message 06xx: stores the word
+EBFB:009C rx_07_shift_Y # Message 07xx: stores the word
+EBFB:00AE rx_08_CL # Message 08xx: stores the word
+EBFB:00CC rx_09_OL # Message 09xx: stores the word
+EBFB:00F4 rx_0A_stig_X # Message 0Axx: stores the word
+EBFB:0106 rx_0B_stig_Y # Message 0Bxx: stores the word
+EBFB:0118 rx_0C_dyn_focus_amount # Message 0Cxx: stores the word
+EBFB:0138 rx_0D_magnification # Message 0Dxx: stores the word
+EBFB:0158 rx_0E_image_shift_X # Message 0Exx: stores the word
+EBFB:016A rx_0F_image_shift_Y # Message 0Fxx: stores the word
+EBFB:017C rx_10_AFC # Message 10xx: stores the word
+EBFB:018E rx_11_AFC_align_X # Message 11xx: stores the word
+EBFB:01A0 rx_12_AFC_align_Y # Message 12xx: stores the word
+EBFB:01B2 rx_13_none # Message 13xx: stores the word
+EBFB:01BE rx_14_scan_rotation # Message 14xx: stores the word
+EBFB:01DE rx_15_contrast # Message 15xx: stores the word
+EBFB:01F0 rx_16_brightness # Message 16xx: stores the word
+EBFB:0202 rx_17_shadow_contrast # Message 17xx: stores the word
+EBFB:0214 rx_18_COMPO_brightness # Message 18xx: stores the word
+EBFB:0226 rx_19_area_X # Message 19xx: stores the word
+EBFB:0246 rx_1A_area_Y # Message 1Axx: stores the word
+EBFB:0266 rx_1B_ACB_target # Message 1Bxx: stores the word
+EBFB:028A cmd_1C_BEI_tables # 1C00-1C15: 22 words from [BEIW1], [BEIW2] and [BEIW3] of adjust.ini
+EBFB:0318 rx_1D_WD_correction # Message 1Dxx: stores the word
+EBFB:032C cmd_1E_service # 1Exx: service functions
+EBFB:0588 rx_1F_tables # Message 1Fxx: stores the word
+EBFB:0622 rx_20_kV # Message 20xx: stores the word
+EBFB:064A rx_21_filament # Message 21xx: stores the word
+EBFB:065C rx_22_bias_coarse # Message 22xx: stores the word
+EBFB:066E rx_23_bias_fine # Message 23xx: stores the word
+EBFB:0680 rx_24_tilt_X # Message 24xx: stores the word
+EBFB:0692 rx_25_shift_X # Message 25xx: stores the word
+EBFB:06A4 rx_26_tilt_Y # Message 26xx: stores the word
+EBFB:06B6 rx_27_shift_Y # Message 27xx: stores the word
+EBFB:06C8 rx_28_CL # Message 28xx: stores the word
+EBFB:06DA rx_29_OL # Message 29xx: stores the word
+EBFB:06FA rx_2A_stig_X # Message 2Axx: stores the word
+EBFB:070C rx_2B_stig_Y # Message 2Bxx: stores the word
+EBFB:071E rx_2C_dyn_focus_amount # Message 2Cxx: stores the word
+EBFB:073E rx_2D_magnification # Message 2Dxx: stores the word
+EBFB:075E rx_2E_image_shift_X # Message 2Exx: stores the word
+EBFB:0770 rx_2F_image_shift_Y # Message 2Fxx: stores the word
+EBFB:0782 rx_30_AFC # Message 30xx: stores the word
+EBFB:0794 rx_31_AFC_align_X # Message 31xx: stores the word
+EBFB:07A6 rx_32_AFC_align_Y # Message 32xx: stores the word
+EBFB:07B8 rx_33_none # Message 33xx: stores the word
+EBFB:07C4 rx_34_scan_rotation # Message 34xx: stores the word
+EBFB:07E4 rx_35_contrast # Message 35xx: stores the word
+EBFB:07F6 rx_36_brightness # Message 36xx: stores the word
+EBFB:0808 rx_37_shadow_contrast # Message 37xx: stores the word
+EBFB:081A rx_38_COMPO_brightness # Message 38xx: stores the word
+EBFB:082C rx_39_none # Message 39xx: stores the word
+EBFB:0838 rx_3A_none # Message 3Axx: stores the word
+EBFB:0844 rx_3B_none # Message 3Bxx: stores the word
+EBFB:0850 rx_3C_none # Message 3Cxx: stores the word
+EBFB:085C rx_3D_image_move # Message 3Dxx: stores the word
+EBFB:0868 rx_3E_kV_mode # Message 3Exx: stores the word
+EBFB:087E rx_3F_WD_zsensor # Message 3Fxx: stores the word
+EBFB:088A cmd_40_HT_state # 40xx: HT on or off
+EBFB:08B0 cmd_41_gun # 41xx: automatic gun functions
+EBFB:08D2 rx_42_pump # Message 42xx: stores the word
+EBFB:08E4 rx_43_vent # Message 43xx: stores the word
+EBFB:08F6 rx_44_vacuum_mode # Message 44xx: stores the word
+EBFB:0912 rx_45_airlock_pump # Message 45xx: stores the word
+EBFB:0924 rx_46_airlock_vent # Message 46xx: stores the word
+EBFB:0936 rx_47_kV_change # Message 47xx: stores the word
+EBFB:0948 rx_48_lens_reset # Message 48xx: stores the word
+EBFB:0964 rx_49_focus_wobbler # Message 49xx: stores the word
+EBFB:0976 rx_4A_dynamic_focus # Message 4Axx: stores the word
+EBFB:0994 rx_4B_scan_mode # Message 4Bxx: stores the word
+EBFB:09EC rx_4C_image_move # Message 4Cxx: stores the word
+EBFB:09FE rx_4D_AFC_sweep # Message 4Dxx: stores the word
+EBFB:0A10 rx_4E_4E # Message 4Exx: stores the word
+EBFB:0A22 rx_4F_signal # Message 4Fxx: stores the word
+EBFB:0A52 rx_50_shadow # Message 50xx: stores the word
+EBFB:0A7A rx_51_BEI_gain # Message 51xx: stores the word
+EBFB:0A9A rx_52_acb # Message 52xx: stores the word
+EBFB:0ABC rx_53_afd # Message 53xx: stores the word
+EBFB:0AE4 rx_54_asd # Message 54xx: stores the word
+EBFB:0B06 rx_55_chain_options # Message 55xx: stores the word
+EBFB:0B18 rx_56_freeze # Message 56xx: stores the word
+EBFB:0B2A rx_57_mains # Message 57xx: stores the word
+EBFB:0B40 rx_58_stig_reset # Message 58xx: stores the word
+EBFB:0B52 cmd_59_line_scan # 59xx: line scan on and off
+EBFB:0BDE rx_5A_external_scan # Message 5Axx: stores the word
+EBFB:0BF0 rx_5B_stop_gun # Message 5Bxx: stores the word
+EBFB:0BFC rx_5C_polarity # Message 5Cxx: stores the word
+EBFB:0C20 rx_5D_io_bus # Message 5Dxx: stores the word
+EBFB:0C2C rx_5E_chain # Message 5Exx: stores the word
+EBFB:0C46 rx_5F_after_kV # Message 5Fxx: stores the word
+EBFB:0C52 rx_60_kV_start # Message 60xx: stores the word
+EBFB:0C64 rx_61_filament_test # Message 61xx: stores the word
+EBFB:0C76 rx_62_load_current # Message 62xx: stores the word
+EBFB:0C88 rx_63_vacuum_state # Message 63xx: stores the word
+EBFB:0C9A rx_64_vacuum_fault # Message 64xx: stores the word
+EBFB:0CAC rx_65_switches # Message 65xx: stores the word
+EBFB:0CBE rx_66_66 # Message 66xx: stores the word
+EBFB:0CD0 rx_67_airlock_state # Message 67xx: stores the word
+EBFB:0CE2 rx_68_WD_raw # Message 68xx: stores the word
+EBFB:0CF4 rx_69_collector # Message 69xx: stores the word
+EBFB:0D06 cmd_6A_gun_kV_option # 6Axx: stay at the present kV or go to 5 kV
+EBFB:0D4E rx_6B_line_data # Message 6Bxx: stores the word
+EBFB:0D60 rx_6C_6C # Message 6Cxx: stores the word
+EBFB:0D72 rx_6D_6D # Message 6Dxx: stores the word
+EBFB:0D84 cmd_6E # 6Exx: sends stored curves
+EBFB:0E0A cmd_6F_version # 6Fxx: version
+EBFB:0E48 rx_70_70 # Message 70xx: stores the word
+EBFB:0E54 rx_71_LV # Message 71xx: stores the word
+EBFB:0E60 rx_72_line_scan_speed # Message 72xx: stores the word
+EBFB:0E98 rx_73_PCD # Message 73xx: stores the word
+EBFB:0EA4 rx_74_74 # Message 74xx: stores the word
+EBFB:0EB0 rx_75_ext_scan_unit # Message 75xx: stores the word
+EBFB:0EBC rx_76_DMASW # Message 76xx: stores the word
+EBFB:0EC8 rx_77_77 # Message 77xx: stores the word
+EBFB:0ED4 rx_78_stage_type # Message 78xx: stores the word
+EBFB:0EEA rx_79_none # Message 79xx: stores the word
+EBFB:0EF6 rx_7A_none # Message 7Axx: stores the word
+EBFB:0F02 rx_7B_none # Message 7Bxx: stores the word
+EBFB:0F0E rx_7C_none # Message 7Cxx: stores the word
+EBFB:0F1A rx_7D_none # Message 7Dxx: stores the word
+EBFB:0F26 rx_7E_none # Message 7Exx: stores the word
+EBFB:0F32 rx_7F_none # Message 7Fxx: stores the word
+EBFB:0F3E rx_80_kV # Message 80xx: stores the word
+EBFB:0F84 rx_81_filament # Message 81xx: stores the word
+EBFB:0F96 rx_82_bias_coarse # Message 82xx: stores the word
+EBFB:0FA8 rx_83_bias_fine # Message 83xx: stores the word
+EBFB:0FBA rx_84_tilt_X # Message 84xx: stores the word
+EBFB:0FCC rx_85_shift_X # Message 85xx: stores the word
+EBFB:0FDE rx_86_tilt_Y # Message 86xx: stores the word
+EBFB:0FF0 rx_87_shift_Y # Message 87xx: stores the word
+EBFB:1002 rx_88_CL # Message 88xx: stores the word
+EBFB:1020 rx_89_OL # Message 89xx: stores the word
+EBFB:1064 rx_8A_stig_X # Message 8Axx: stores the word
+EBFB:1076 rx_8B_stig_Y # Message 8Bxx: stores the word
+EBFB:1088 rx_8C_dyn_focus_amount # Message 8Cxx: stores the word
+EBFB:10A8 rx_8D_magnification # Message 8Dxx: stores the word
+EBFB:10BA rx_8E_image_shift_X # Message 8Exx: stores the word
+EBFB:10CC rx_8F_image_shift_Y # Message 8Fxx: stores the word
+EBFB:10DE rx_90_AFC # Message 90xx: stores the word
+EBFB:10F0 rx_91_AFC_align_X # Message 91xx: stores the word
+EBFB:1102 rx_92_AFC_align_Y # Message 92xx: stores the word
+EBFB:1114 rx_93_none # Message 93xx: stores the word
+EBFB:1120 rx_94_scan_rotation # Message 94xx: stores the word
+EBFB:1140 rx_95_contrast # Message 95xx: stores the word
+EBFB:11DA rx_96_brightness # Message 96xx: stores the word
+EBFB:1274 rx_97_shadow_contrast # Message 97xx: stores the word
+EBFB:1326 rx_98_COMPO_brightness # Message 98xx: stores the word
+EBFB:1338 rx_99_area_X # Message 99xx: stores the word
+EBFB:1358 rx_9A_area_Y # Message 9Axx: stores the word
+EBFB:1378 rx_9B_none # Message 9Bxx: stores the word
+EBFB:1384 rx_9C_none # Message 9Cxx: stores the word
+EBFB:1390 rx_9D_none # Message 9Dxx: stores the word
+EBFB:139C rx_9E_none # Message 9Exx: stores the word
+EBFB:13A8 rx_9F_none # Message 9Fxx: stores the word
+EBFB:13B4 get_rx_55_chain_options # Returns the last 55xx
+EBFB:13C4 get_rx_00_kV # Returns the last 00xx (not used)
+EBFB:13D6 get_rx_01_filament # Returns the last 01xx (not used)
+EBFB:13E8 get_rx_02_bias_coarse # Returns the last 02xx (not used)
+EBFB:13FA get_rx_03_bias_fine # Returns the last 03xx (not used)
+EBFB:140C get_rx_04_tilt_X # Returns the last 04xx (not used)
+EBFB:141E get_rx_05_shift_X # Returns the last 05xx (not used)
+EBFB:1430 get_rx_06_tilt_Y # Returns the last 06xx (not used)
+EBFB:1442 get_rx_07_shift_Y # Returns the last 07xx (not used)
+EBFB:1454 get_rx_08_CL # Returns the last 08xx (not used)
+EBFB:1464 get_rx_09_OL # Returns the last 09xx (not used)
+EBFB:1474 get_rx_0A_stig_X # Returns the last 0Axx (not used)
+EBFB:1484 get_rx_0B_stig_Y # Returns the last 0Bxx (not used)
+EBFB:1494 get_rx_0C_dyn_focus_amount # Returns the last 0Cxx (not used)
+EBFB:14A6 get_rx_0D_magnification # Returns the last 0Dxx (not used)
+EBFB:14B8 get_rx_0E_image_shift_X # Returns the last 0Exx (not used)
+EBFB:14CA get_rx_0F_image_shift_Y # Returns the last 0Fxx (not used)
+EBFB:14DC get_rx_10_AFC # Returns the last 10xx (not used)
+EBFB:14EC get_rx_11_AFC_align_X # Returns the last 11xx (not used)
+EBFB:14FE get_rx_12_AFC_align_Y # Returns the last 12xx (not used)
+EBFB:1510 empty_ED4C0 # Returns 0 (not used)
+EBFB:151E get_rx_14_scan_rotation # Returns the last 14xx (not used)
+EBFB:152E get_rx_15_contrast # Returns the last 15xx (not used)
+EBFB:153E get_rx_16_brightness # Returns the last 16xx (not used)
+EBFB:154E get_rx_17_shadow_contrast # Returns the last 17xx (not used)
+EBFB:155E get_rx_18_COMPO_brightness # Returns the last 18xx (not used)
+EBFB:156E get_rx_19_area_X # Returns the last 19xx (not used)
+EBFB:157E get_rx_1A_area_Y # Returns the last 1Axx (not used)
+EBFB:158E get_rx_1B_ACB_target # Returns the last 1Bxx
+EBFB:15A4 empty_ED554 # Returns 0 (not used)
+EBFB:15B2 get_BEI_tables # Copies the 22 words of 1Cxx
+EBFB:15D4 get_rx_1D_WD_correction # Returns the last 1Dxx
+EBFB:15E4 get_rx_1E # Returns rx 1E
+EBFB:15F4 get_rx_1F # Returns rx 1F (not used)
+EBFB:1604 get_kV_change_mode # Returns kV change mode
+EBFB:1614 get_HT_state # Returns HT state
+EBFB:1626 get_41 # Returns 41
+EBFB:1638 get_rx_42_pump # Returns the last 42xx (not used)
+EBFB:164A get_rx_43_vent # Returns the last 43xx (not used)
+EBFB:165C get_vacuum_mode # Returns vacuum mode
+EBFB:166E get_rx_45_airlock_pump # Returns the last 45xx (not used)
+EBFB:1680 get_rx_46_airlock_vent # Returns the last 46xx (not used)
+EBFB:1692 get_kV_change_state # Returns kV change state
+EBFB:16A4 get_rx_48_lens_reset # Returns the last 48xx (not used)
+EBFB:16B6 get_rx_49_focus_wobbler # Returns the last 49xx (not used)
+EBFB:16C8 get_scan_mode # Returns scan mode
+EBFB:16DA get_rx_4B_scan_mode # Returns the last 4Bxx (not used)
+EBFB:16EC get_rx_4C_image_move # Returns the last 4Cxx (not used)
+EBFB:16FE get_rx_4D_AFC_sweep # Returns the last 4Dxx (not used)
+EBFB:1710 get_rx_4E_4E # Returns the last 4Exx (not used)
+EBFB:1722 get_signal # Returns signal
+EBFB:1734 get_rx_50_shadow # Returns the last 50xx (not used)
+EBFB:1746 get_rx_51_BEI_gain # Returns the last 51xx (not used)
+EBFB:1758 get_rx_52_acb # Returns the last 52xx (not used)
+EBFB:176A get_rx_53_afd # Returns the last 53xx (not used)
+EBFB:177C get_rx_54_asd # Returns the last 54xx (not used)
+EBFB:178E get_55_options # Returns 55 options (not used)
+EBFB:17A0 get_rx_56_freeze # Returns the last 56xx (not used)
+EBFB:17B2 get_rx_57_mains # Returns the last 57xx
+EBFB:17C4 get_rx_58_stig_reset # Returns the last 58xx (not used)
+EBFB:17D6 get_line_scan_state # Returns line scan state
+EBFB:17E8 get_rx_5A_external_scan # Returns the last 5Axx (not used)
+EBFB:17FA empty_ED7AA # Returns 0 (not used)
+EBFB:1808 get_rx_5C_polarity # Returns the last 5Cxx
+EBFB:181A empty_ED7CA # Returns 1 (not used)
+EBFB:182A get_rx_5E_chain # Returns the last 5Exx (not used)
+EBFB:183C empty_ED7EC # Returns 1 (not used)
+EBFB:184C get_rx_60_kV_start # Returns the last 60xx (not used)
+EBFB:185E get_rx_61_filament_test # Returns the last 61xx (not used)
+EBFB:1870 get_rx_62_load_current # Returns the last 62xx (not used)
+EBFB:1882 get_rx_63_vacuum_state # Returns the last 63xx (not used)
+EBFB:1894 get_rx_64_vacuum_fault # Returns the last 64xx (not used)
+EBFB:18A6 get_gun_kV_option # Returns gun kV option
+EBFB:18B8 empty_ED868 # Returns 1 (not used)
+EBFB:18C8 empty_ED878 # Returns 1 (not used)
+EBFB:18D8 empty_ED888 # Returns 1 (not used)
+EBFB:18E8 get_rx_72_line_scan_speed # Returns the last 72xx (not used)
+EBFB:18F8 get_line_scan_speed # Word of 7204: speed and number of lines
+EBFB:1908 get_rx_72_other # Not used
+EBFB:1918 empty_ED8C8 # Returns 1 (not used)
+EBFB:1928 empty_ED8D8 # Returns 1 (not used)
+EBFB:1938 empty_ED8E8 # Returns 1 (not used)
+EBFB:1948 empty_ED8F8 # Returns 1 (not used)
+EBFB:1958 empty_ED908 # Returns 1 (not used)
+EBFB:1968 get_rx_78_stage_type # Returns the last 78xx
+EBFB:197A empty_ED92A # Returns 1 (not used)
+EBFB:198A empty_ED93A # Returns 1 (not used)
+EBFB:199A empty_ED94A # Returns 1 (not used)
+EBFB:19AA empty_ED95A # Returns 1 (not used)
+EBFB:19BA empty_ED96A # Returns 1 (not used)
+EBFB:19CA empty_ED97A # Returns 1 (not used)
+EBFB:19DA empty_ED98A # Returns 1 (not used)
+EBFB:19EA get_rx_80_kV # Returns the last 80xx
+EBFB:19FC get_rx_81_filament # Returns the last 81xx (not used)
+EBFB:1A0E get_rx_82_bias_coarse # Returns the last 82xx (not used)
+EBFB:1A20 get_rx_83_bias_fine # Returns the last 83xx (not used)
+EBFB:1A32 get_rx_84_tilt_X # Returns the last 84xx (not used)
+EBFB:1A44 get_rx_85_shift_X # Returns the last 85xx (not used)
+EBFB:1A56 get_rx_86_tilt_Y # Returns the last 86xx (not used)
+EBFB:1A68 get_rx_87_shift_Y # Returns the last 87xx (not used)
+EBFB:1A7A get_rx_88_CL # Returns the last 88xx (not used)
+EBFB:1A8A get_rx_89_OL # Returns the last 89xx (not used)
+EBFB:1A9A get_rx_8A_stig_X # Returns the last 8Axx (not used)
+EBFB:1AAA get_rx_8B_stig_Y # Returns the last 8Bxx (not used)
+EBFB:1ABA get_rx_8C_dyn_focus_amount # Returns the last 8Cxx (not used)
+EBFB:1ACC get_rx_8D_magnification # Returns the last 8Dxx (not used)
+EBFB:1ADE get_rx_8E_image_shift_X # Returns the last 8Exx (not used)
+EBFB:1AF0 get_rx_8F_image_shift_Y # Returns the last 8Fxx (not used)
+EBFB:1B02 get_rx_90_AFC # Returns the last 90xx (not used)
+EBFB:1B12 get_rx_91_AFC_align_X # Returns the last 91xx (not used)
+EBFB:1B24 get_rx_92_AFC_align_Y # Returns the last 92xx (not used)
+EBFB:1B36 empty_EDAE6 # Returns 0 (not used)
+EBFB:1B44 get_rx_94_scan_rotation # Returns the last 94xx (not used)
+EBFB:1B54 get_rx_95_contrast # Returns the last 95xx (not used)
+EBFB:1BD6 get_rx_96_brightness # Returns the last 96xx (not used)
+EBFB:1C58 get_rx_97_shadow_contrast # Returns the last 97xx (not used)
+EBFB:1C68 get_shadow_level # Row 0 to 9 of the shadow contrast
+EBFB:1C7A get_rx_98_COMPO_brightness # Returns the last 98xx (not used)
+EBFB:1C8A get_rx_99_area_X # Returns the last 99xx (not used)
+EBFB:1C9A empty_EDC4A # Returns 0 (not used)
+EBFB:1CA8 empty_EDC58 # Returns 0 (not used)
+EBFB:1CB6 empty_EDC66 # Returns 0 (not used)
+EBFB:1CC4 empty_EDC74 # Returns 0 (not used)
+EBFB:1CD2 empty_EDC82 # Returns 0 (not used)
+EBFB:1CE0 get_rx_9A_area_Y # Returns the last 9Axx (not used)
+EBFB:1CF0 svc_1F00_empty # Message 1F00: does nothing
+EBFB:1CFC svc_1F01_empty # Message 1F01: does nothing
+EBFB:1D08 svc_1F02_empty # Message 1F02: does nothing
+EBFB:1D14 empty_EDCC4 # Returns 40 (not used)
+EBFB:1D20 empty_EDCD0 # Returns 40 (not used)
+EBFB:1D2C empty_EDCDC # Returns 40 (not used)
+EBFB:1D38 empty_EDCE8 # Returns 40 (not used)
+EBFB:1D44 empty_EDCF4 # Returns 40 (not used)
+EBFB:1D50 empty_EDD00 # Returns 40 (not used)
+EBFB:1D5C empty_EDD0C # Returns 40 (not used)
+EBFB:1D68 empty_EDD18 # Returns 40 (not used)
+EBFB:1D74 empty_EDD24 # Returns 40 (not used)
+EBFB:1D80 empty_EDD30 # Returns 40 (not used)
+EBFB:1D8C empty_EDD3C # Returns 40 (not used)
+EBFB:1D98 empty_EDD48 # Returns 40 (not used)
+EBFB:1DA4 svc_1E05_empty # Message 1E05: does nothing
+EBFB:1DB0 svc_1E06_empty # Message 1E06: does nothing
+EBFB:1DBC svc_1E07_empty # Message 1E07: does nothing
+EBFB:1DC8 empty_EDD78 # Returns 40 (not used)
+EBFB:1DD4 empty_EDD84 # Returns 40 (not used)
+EBFB:1DE0 empty_EDD90 # Returns 40 (not used)
+EBFB:1DEC empty_EDD9C # Returns 40 (not used)
+EBFB:1DF8 svc_1E0C_empty # Message 1E0C: does nothing
+EBFB:1E04 svc_1E0D_empty # Message 1E0D: does nothing
+EBFB:1E10 svc_1E0E_empty # Message 1E0E: does nothing
+EBFB:1E1C svc_1E0F_empty # Message 1E0F: does nothing
+EDDD:0008 report_calibration # 1E87: average and distance while 1E07 is on
+EDDD:0074 set_video_zero # Video zero level
+EDDD:0086 get_video_zero # Returns video zero
+EDDD:0096 store_video_offset # A/D offset of the video
+EDDD:00A8 get_video_offset # Returns video offset
+EDDD:00B8 store_video_gain # A/D gain of the video
+EDDD:00CA get_video_gain # Returns video gain
+EDDD:00DA store_zsensor_offset # A/D offset of the Z sensor
+EDDD:00EC get_zsensor_offset # Returns zsensor offset
+EDDD:00FC store_zsensor_gain # A/D gain of the Z sensor
+EDDD:010E get_zsensor_gain # Returns zsensor gain
+EDDD:011E measure_video_zero # Average with the input grounded
+EDDD:01F0 svc_1E06_video_dac # 1E06: A/D offset and gain for the video
+EDDD:02C2 svc_1E05_z_dac # 1E05: A/D offset and gain for the Z sensor
+EDDD:03AA get_1E07_running # Returns 1E07 running
+EDDD:03BA svc_1E07_reports # Starts or stops the 1E87 reports
+EDDD:03F8 store_AFC_alignment_default # Coil alignment of one kV and distance
+EDDD:047E set_stig_default # 1F06: one entry of the stigmator table
+EDDD:04EA stig_default_for_kV_WD # Entry of the stigmator table for kV and distance
+EDDD:066E measure_swing_4 # Peak-to-peak, mean of four pictures. For 1E0F
+EDDD:08AA measure_average_4 # Average, mean of four pictures. For 1E0F
+EDDD:099E svc_1E0F_measure # 1E0F: average of four readings of the video
+EDDD:09E6 scan_until_1E20 # Scans until 1E20 comes. Test loop (not used)
+EE82:000C set_timeout_left # Sets the time-out counter
+EE82:001E timeout_running # Reads the time-out counter
+EE82:002E start_timeout # Installs the time-out interrupt
+EE82:0072 start_timer0_reports # Timer 0 interrupt every 5 ms for the 1E87 and 4B reports
+EE82:00AE stop_timeout # Removes it
+EE82:00D1 start_timer1_reports # Timer 1 interrupt for contrast and brightness reports
+EE82:010D stop_timer1_reports # Stops the 4B reports
+EE95:0000 report_contrast_brightness # 4B report: contrast and brightness level
+EE82:0176 idle_swing_old # Not used
+EE95:00E0 idle_swing_measure # One picture of pattern FC, mean distance from the middle
+EE95:0176 idle_average_measure # One picture of pattern BA, average
+EE95:0216 idle_contrast # Contrast measurement of the main loop
+EE95:0266 idle_brightness # Brightness measurement of the main loop
+EE95:02B6 get_idle_contrast # Returns idle contrast (not used)
+EE95:02C6 idle_brightness_level_old # Not used
+EE95:032E idle_brightness_level # Average as a level F8 to 08 by the table 091C
+EE95:0470 idle_contrast_level # Contrast as a level F8 to 08 by the table 08F6
+EE95:05A8 sub_min_0_b # a - b, not below 0
+EE95:05CC add_max_FF # a + b, not above FF
+EE95:05EE add_max_80 # a + b, not above 80
+EE95:0610 sub_min_1 # a - b, not below 1
+EE95:0638 build_brightness_levels # The 19 thresholds at 091C, moved by 0B for each step
+EE95:0888 build_contrast_levels # The 19 thresholds at 08F6, moved by 2 for each step
+EE95:0AD4 svc_1E0C_report_scale # 1E0C: shifts the nine limits of the 4B report
+EE95:0B46 get_report_scale # Returns report scale (not used)
+EF4A:0006 before_chain # Quick contrast or gain set-up by signal, before focus or stigmator
+EF4A:00A8 after_chain # Contrast and brightness after focus or stigmator
+EF4A:0114 chain_focus # Function 5: contrast, focus, contrast
+EF4A:0134 chain_stig # Function 6: contrast, stigmator, contrast
+EF4A:014C chain_focus_stig_fine # Function 7: table stigmator, focus, stigmator, fine focus again
+EF4A:01A6 chain_focus_stig # Function 8: contrast, table stigmator, focus, stigmator, contrast
+EF4A:01FE chain_all_old # Not used
+EF4A:0256 after_kv_change # 80xx: starts what waited for the kV
+EF4A:0390 wait_beam_on # Waits up to FA timer ticks (2.5 s) for 4702
+EF4A:048E run_after_kV # After 80xx: the chain chosen by bits 04 and 08 of 55xx
+EF4A:04E0 cmd_5E_chain # 5E01: contrast, stigmator and focus in one run
+EF4A:057E set_clock_3C # Not used
+EFA1:002A afd_wide_search # Objective sweep over the whole range
+EFA1:00EE OL_sweep_older # Older full search, used only by afd_old_sequence (not used)
+EFA1:02C0 OL_sweep_by_WD_below_40 # Full search by distance, magnification codes 42 to 71
+EFA1:04E4 OL_sweep_WD_40_60 # Full search, 40 to 60 mm
+EFA1:0630 OL_sweep_high_mag # Full search, magnification code 72 and up
+EFA1:082A OL_sweep_low_mag # Full search, magnification below code 42
+F043:0004 sub_min_0_c # a - b, not below 0
+F043:0026 add_max_FFF_b # a + b, not above FFF
+F043:0048 get_COMPO_brightness # Returns COMPO brightness
+F043:0058 set_COMPO_brightness_gain # COMPO brightness with a correction for the gain relays, turned round if inverted
+F043:0228 step_COMPO_brightness # Steps until the average reaches its target
+F043:038E step_COMPO_brightness_b # As step_COMPO_brightness, for the fine setting
+F043:04F4 bisect_COMPO_brightness # By halving, at most 14 steps, stops within 2
+F043:0716 bisect_COMPO_brightness_b # As bisect_COMPO_brightness, for the fine setting
+F043:0938 lower_target_at_low_current # Contrast target less 0C with condenser below 1E4
+F043:098C COMPO_gain_relay5 # Raises the gain with relay 5
+F043:0B38 COMPO_gain_relay1_3 # Raises the gain with relay 1, above 7FF with relay 3
+F043:0D0E get_COMPO_gain_total # Returns COMPO gain total (not used)
+F043:0D1E COMPO_contrast_search # Relay 5 from 000 to DE0, then relays 1 and 3
+F043:0E82 COMPO_keep_average # Brightness correction if the average leaves 60 to A0
+F043:0F12 COMPO_brightness_search # First search, start and step by condenser
+F043:105C COMPO_brightness_medium # Not used
+F043:11D2 COMPO_brightness_fine # By halving, +-80 to +-20 by condenser
+F043:1360 COMPO_brightness_100 # By halving, +-100
+F043:143C COMPO_start_gain # Brightness 800, gain relay and gain by condenser
+F043:14A8 acb_mode3_4 # Contrast and brightness for COMPO and SHADOW
+F043:14FE step_contrast_down # Contrast in steps until the average falls below a limit (not used)
+F043:15BC quick_contrast_AC_old # Not used
+F043:1620 quick_contrast_average # Contrast until the average is at its target (not used)
+F192:017E quick_COMPO # Start gain and first brightness search
+F192:019A fine_COMPO # Contrast, then fine brightness, then sends the results
+F192:01DC quick_contrast_brightness_old # Not used
+F192:0206 quick_contrast_if_needed # The same, only if the contrast is not usable
+F1B4:0000 auto_focus_BEI_a # Focus for the BEI signals in vacuum mode 4 (low vacuum)
+F1CC:000E auto_focus_BEI_b # Focus for the BEI signals in the other vacuum modes
+F1CC:019C set_flag_unused_d # Not used
+F1CC:01AE clear_flag_unused_d # Not used
+F1CC:01C0 get_flag_unused_d # Not used
+F1CC:01D0 install_line_interrupt # Not used
+F1CC:01FC mask_line_interrupt # Not used
+F1E5:008F start_line_mode # Port 04 = 9: free running scan for the line scan
+F1E5:00A0 start_line_mode_b # Port 04 = D (not used)
+F1E5:00B1 read_sample_count # Not used
+F1E5:00C2 reset_line_scan # Line and block counters to the start
+F1E5:00EB set_line_scan_clock # Divisor by mains frequency (5702, 5704) and speed (7204)
+F1E5:0154 line_scan_block # Reads 16 samples of the line scan and sends them as 6B
+F1E5:027A send_line_test_pattern # Sends invented line data (not used)
+F217:0016 zsensor_average # One Z sensor sample with the present offset and gain
+F217:0102 zsensor_result_mm # Distance limited to 5 to 50 mm
+F217:017C clear_z_bins # Empties the store of 1E14
+F217:01A6 store_z_bin # Files an offset under the distance it gave, 18 to 22 mm
+F217:0294 offset_for_distance # Middle one of the stored offsets that give the wanted distance
+F217:0384 svc_1E14_z_table # 1E14 1401: searches the Z sensor offset with the stage at 20 mm
+F217:04FA svc_1E14_z_check # 1E14 3001: checks that offset with the stage at 48 mm
+F217:06A8 start_video_calibration # Takes the outputs, scan mode, contrast and detector off
+F217:0702 end_video_calibration # Gives the outputs back, sends the scan mode
+F217:073E video_average_once # One pass and its average, for 1E13
+F217:0800 svc_1E13_video_offset # 1E13: searches the video A/D offset for the average 80
+F217:0932 send_1F01_OL_fine # 1F01 with the fine objective
+F217:0964 OL_sweep_C0 # Objective +-C0 in steps of 2 around the setting for the distance
+F217:0A56 OL_sweep_20 # Not used
+F217:0B48 svc_1E12_OL_WD # 1E12: focuses and reports objective setting and distance
+F2D1:000A send_bias_coarse # Sends 02xx
+F2D1:0042 send_bias_fine # Sends 03xx
+F2D1:007A send_1E10_started # 1E10 0004
+F2D1:00B0 send_1E10_finished # 1E10 0002
+F2D1:00E6 send_1E11_stopped # 1E11 0004
+F2D1:0116 get_load_current_seen # Returns load current seen
+F2D1:0126 get_load_current_target # Returns load current target
+F2D1:0136 bias_to_maximum # Both bias motors to FF, after a failed search
+F2D1:0170 load_current_reached # Compares the load current with the target of 1E10
+F2D1:0190 set_kV_and_wait_4702 # kV for 1E10
+F2D1:023C send_bias_result # Sends 02 and 01 with kV, coarse and fine bias
+F2D1:028C bias_start_values # Start values by kV: FF, B4, A0, 8C, 64, 50, 3C or 1E coarse, C8 or FA fine
+F2D1:035C bias_coarse_search # Lowers 02xx until the load current reaches its target less 6
+F2D1:04AE bias_fine_search # Lowers 03xx until the load current reaches its target
+F2D1:05FA svc_1E10_gun_bias # 1E10: searches the bias for the wanted load current at each kV
+F33B:000A reset_wobble_angle # Stigmator wobble: angle 0
+F33B:001C save_stig_for_wobble # Remembers both stigmators
+F33B:0038 get_stig_before_wobble # Returns stig before wobble
+F33B:005C stig_X_wobble # One step of the X wobble
+F33B:0214 stig_Y_wobble # One step of the Y wobble
+F377:0008 keep_result # Setting and score of the last search
+F377:002E get_result # Returns result
+F377:0050 set_focus_method # Number of the focus method, for 6E08
+F377:006E get_focus_method # Returns focus method
+F377:007E keep_focus_curve # Files a focus sweep for 6E08
+F377:01EA send_focus_curve # Sends a focus sweep
+F377:02FC dump_focus_curves # Answer to 6E08
+F377:041E set_stig_method # Number of the stigmator method, for 6E09
+F377:0430 get_stig_method # Returns stig method
+F377:0440 keep_stig_curve # Files the stigmator grid for 6E09
+F377:04B2 send_stig_curve # Sends the stigmator grid
+F377:05C4 dump_stig_curve # Answer to 6E09
+F377:0646 set_contrast_method # Number of the contrast method, for 6E0A
+F377:0658 get_contrast_method # Returns contrast method
+F377:0668 keep_contrast_curve # Files a contrast or brightness sweep for 6E0A
+F377:07F2 send_contrast_curve # Sends a sweep
+F377:0904 dump_contrast_curves # Answer to 6E0A
+F377:0A6C set_curve_pass # First or second pass
+F377:0A7E get_curve_pass # Returns curve pass
+F377:108E svc_1E0B_scan_table_hw # EOS routine with hardware writes (not used)
+F47F:00BE svc_1E0B_scan_table_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F47F:0142 svc_1E0A_scan_table_hw # EOS routine with hardware writes (not used)
+F493:00B2 svc_1E0A_scan_table_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F493:0136 svc_1E09_scan_table_hw # EOS routine with hardware writes (not used)
+F4A6:00B6 svc_1E09_scan_table_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F4A6:013A svc_1E08_scan_table_hw # EOS routine with hardware writes (not used)
+F4B9:00BA svc_1E08_scan_table_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F4B9:013E write_1E04_WD_zero # Copy with hardware writes (not used)
+F4CC:0044 svc_1E04_WD_zero # Lens current offset for the working distance, if the objective is 6B8 to 734
+F4D3:000A calc_focus_distance_hw # Distance from the lens current, with hardware writes (not used)
+F4CC:00FE calc_focus_distance_b # Not used
+F4CC:0169 calc_focus_distance_c # EOS copy: focus distance from the lens current (not used)
+F4D3:0164 calc_focus_distance # Distance from the lens current by halving table 020E, in 0.1 mm. No hardware writes
+F4D3:01E8 calc_focus_distance_d # Not used
+F4D3:0253 calc_focus_distance_e # EOS copy: the same
+F4FE:000E write_scan_fine_tables_hw # Writes the scan size and offset DACs on the scan board
+F4FE:00D1 empty_F50B1 # Shadow version: nothing to write
+F50D:000C write_scan_offsets_hw # EOS copy: writes scan offsets. Not used here
+F50D:00A2 empty_F5172 # Shadow version: nothing to write
+F50D:00CC svc_1E03_scan_offset_hw # EOS routine with hardware writes (not used)
+F519:0063 svc_1E03_scan_offset_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F519:00A6 svc_1E02_scan_offset_hw # EOS routine with hardware writes (not used)
+F523:005D svc_1E02_scan_offset_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F523:00A0 svc_1E01_scan_offset_hw # EOS routine with hardware writes (not used)
+F52D:0057 svc_1E01_scan_offset_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F52D:009A svc_1E00_scan_offset_hw # EOS routine with hardware writes (not used)
+F536:0061 svc_1E00_scan_offset_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F536:00A4 svc_1F09_OL_WD_hw # With hardware writes (not used)
+F540:02A7 tbl_1F09_OL_WD # 1F09: objective table of the EOS copy
+F540:0522 svc_1F06_stig_table_hw # EOS routine with hardware writes (not used)
+F592:011C svc_1F06_stig_table_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F592:0236 svc_1F03_AFC_alignment_hw # EOS routine with hardware writes (not used)
+F5B5:0109 svc_1F03_AFC_alignment_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F5B5:020C eos_detector_polarity_hw # EOS routine with hardware writes (not used)
+F5D5:005C eos_detector_polarity_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F5D5:007E eos_BEI_gain_hw # EOS routine with hardware writes (not used)
+F5DC:0069 eos_BEI_gain_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F5DC:00AA eos_shadow_switch_hw # EOS routine with hardware writes (not used)
+F5E6:005A eos_shadow_switch_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F5E6:007C select_signal # Video input for the signal of 4Fxx (not used)
+F5ED:03E1 select_signal_shadow # The same with the shadow setting
+F64B:0008 set_scan_mode_hw # Scan mode relays on the lens board
+F64B:00E2 set_scan_mode_shadow # Stores the scan mode, no hardware write
+F64B:0188 get_detector_relays # Not used
+F64B:0199 get_scan_range # Not used
+F64B:01AA get_scan_mode_hw # Not used
+F64B:01BB get_scan_mode_relays # Not used
+F64B:01CC get_scan_widths # Not used
+F64B:01E8 get_scan_mode_number # Returns scan mode number
+F66A:000A eos_dynamic_focus_onoff_hw # EOS routine with hardware writes. Not called here
+F66A:0095 eos_dynamic_focus_onoff_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F678:0006 eos_dynamic_focus_amount_hw # EOS routine with hardware writes. Not called here
+F678:01A6 eos_dynamic_focus_amount_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F678:0320 lvse_relay_and_pmt # EOS copy for low vacuum (not used)
+F6AA:00EC lvse_follow_HT # EOS copy for low vacuum. Not used here
+F6BF:0006 store_focus_distance # 1F00
+F6BF:0018 get_focus_distance # Returns focus distance
+F6BF:0027 eos_image_shift_X_hw # EOS routine with hardware writes (not used)
+F6BF:0263 eos_image_shift_X_shadow # Same as EOS, without hardware writes. Keeps the numbers in step (not used)
+F6BF:044E eos_scan_rotation_hw # EOS routine with hardware writes (not used)
+F703:0482 eos_scan_rotation_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F703:08B6 get_rotation_XX # Scan rotation matrix value (not used)
+F703:08C5 get_rotation_XY # Returns rotation XY (not used)
+F703:08D4 get_rotation_YX # Returns rotation YX (not used)
+F703:08E3 get_rotation_YY # Returns rotation YY (not used)
+F703:08F2 write_rotation_hw # Not used
+F703:0951 write_no_rotation_hw # Not used
+F79D:000C eos_magnification_hw # EOS routine with hardware writes (not used)
+F79D:008F eos_magnification_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F79D:0112 eos_kV_hw # EOS routine with hardware writes (not used)
+F7AE:0088 eos_kV_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F7BE:000E eos_lens_reset_hw # EOS routine with hardware writes (not used)
+F7BE:005E eos_lens_reset_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F7C7:000A set_ACC_REF_from_kV_unused # EOS copy (not used)
+F7C7:00B4 count_lens_resets # Counts lens resets
+F7DB:000A empty_F7DBA # Empty (not used)
+F7DB:0016 empty_F7DC6 # Empty
+F7DD:0002 empty_F7DD2 # Empty (not used)
+F7DD:000E empty_F7DDE # Empty
+F7DE:000A eos_AFC_alignment_hw # EOS routine with hardware writes. Not called here
+F7DE:00C2 eos_AFC_alignment_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F7F2:000C eos_stig_rotation_hw # EOS routine with hardware writes. Not called here
+F7F2:04C4 eos_stig_rotation_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F887:0004 eos_magnification_limits_hw # EOS routine with hardware writes. Not called here
+F887:0202 eos_magnification_limits_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F8C1:0004 eos_lens_currents_hw # EOS routine with hardware writes. Not called here
+F8C1:0177 eos_lens_currents_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F8EF:000A pmt_law # Contrast setting to the two detector D/A values
+F8F3:0000 io_board_write # Writes a word on the I/O bus of the column boards
+F907:0000 queue_message # Puts a message in the ring for sending
+F912:0004 tx_space # Free bytes in the send queue
+F912:004E isr_serial_tx # RS485: next byte of a frame
+F912:03C0 isr_serial_rx # RS485: receives frames, takes and gives the token
+F99A:0006 message_waiting # 0 while a received message waits, FF if there is none
+F99C:000A send_4_words # Queues four words
+F9A2:0000 send_2_words # Queues two words
+F9A5:000E receive_message # Takes a received message, 0 if none
+F9B7:0000 send_1_word # Queues one word
+F9BA:0002 init_rs485 # Log-in on the bus
+F9C6:000D fp_long_to_double_mem # Whole number in memory to double (not used)
+F9C6:0034 fp_load_int # Floating point library: loads an integer
+F9C6:01EB fp_add_core_d # Floating point library: addition, double
+F9C6:036C fp_long_to_double_core # Floating point library: long to double
+F9C6:03BC fp_double_to_long_core # Floating point library: double to long
+F9C6:0441 fp_double_to_long_round # Floating point library: the same, rounded
+F9C6:05B5 fp_exponents_d # Floating point library: exponents, double
+F9C6:0689 fp_status_d # Floating point library: compare, double
+F9C6:0699 fp_sub_mem_f # Float on the stack minus float in memory
+F9C6:0803 fp_add_core_f # Floating point library: addition, float
+F9C6:0A64 fp_exponents_f # Floating point library: exponents, float
+F9C6:0AB9 fp_status_f # Floating point library: compare, float
+F9C6:0ACD fp_store_f # Stores a float
+F9C6:0ADB fp_rsub_mem_f # Float in memory minus float on the stack
+F9C6:0B04 fp_test_f # Compares a float with 0
+F9C6:0B0E fp_compare_f # Compares two floats
+F9C6:0BA7 fp_load_f_to_d # Float in memory to double
+F9C6:0BD1 fp_pack_f # Floating point library: packs a float
+F9C6:0C34 fp_unpack_f # Floating point library: unpacks a float
+F9C6:0C88 fp_double_to_float # Floating point library: double to float
+F9C6:0CB2 fp_sub_d # Floating point library: a - b
+F9C6:0CB6 fp_add_d # Floating point library: a + b
+F9C6:0CDC fp_sub_mem_d # Floating point library: a - b, b in memory
+F9C6:0D17 fp_ulong_to_double # Floating point library: unsigned long to double
+F9C6:0D31 fp_mul_f # Floating point library: a x b, float
+F9C6:0D36 fp_div_f # Floating point library: a / b, float
+F9C6:0D85 fp_int_to_float_mem # Floating point library: integer to float
+F9C6:0D96 fp_double_to_ulong # Floating point library: double to unsigned long
+F9C6:0DD5 fp_test_d # Floating point library: compares with 0 (not used)
+F9C6:0DE1 fp_compare_d # Floating point library: compares two doubles
+F9C6:0E7A fp_mul_local_d # Factor in a local variable (not used)
+F9C6:0E7E fp_mul_mem_d # Floating point library: a x b, b in memory
+F9C6:0E89 fp_div_mem_d # Floating point library: a / b, b in memory (not used)
+F9C6:0E90 fp_op_local_d # Floating point library: operation with a local double (not used)
+F9C6:0EBF fp_ulong_to_double_b # For numbers above 7FFFFFFF too
+F9C6:0F08 fp_long_to_float # Floating point library: long to float
+F9C6:0F2C fp_to_int # Floating point library: to integer
+F9C6:0F7A fp_store_f_local # Floating point library: stores a float
+F9C6:0F94 fp_mul_data_f # Floating point library: a x constant
+F9C6:0F96 fp_mul_mem_f # Floating point library: a x b, float in memory
+F9C6:0FCF fp_ulong_to_float # Floating point library: unsigned long to float
+F9C6:1024 fp_int_to_float_local # Floating point library: local integer to float (not used)
+F9C6:103E fp_long_to_float_mem # Floating point library: long in memory to float (not used)
+F9C6:105A store_double_stack # Stores a double (not used)
+F9C6:105E store_double # Stores a double (not used)
+F9C6:1074 load_double # Loads a double (not used)
+F9C6:1078 load_double_b # Loads a double (not used)
+F9C6:109A empty_FACFA # Start-up hook, empty (not used)
+F9C6:109E empty_FACFE # Start-up hook, empty (not used)
+F9C6:10B4 fp_sub_local_d # Floating point library: a - local (not used)
+F9C6:10B8 fp_add_local_d # Floating point library: a + local (not used)
+F9C6:10E5 run_time_error_stop # Calls the error handler and stays there. An endless loop: the board hangs
+F9C6:10F0 reset_entry # Start after reset: stack, variables from ROM, main
+F9C6:11BF empty_FAE1F # Empty
+F9C6:11FE find_error_text # C library: text of a run-time error
+F9C6:1220 copy_words # Copies words
+F9C6:1241 return_3 # Returns 3
+F9C6:1249 return_init_table # C library: address of the start values
+F9C6:1254 endless_loop # Loops for ever. Never reached from the bus (not used)
+F9C6:125A long_divide_signed # 32-bit division
+F9C6:12A4 long_remainder_signed # 32-bit remainder (not used)
+F9C6:12EF long_divide_unsigned # 32-bit division, unsigned
+F9C6:1315 long_remainder_unsigned # 32-bit remainder, unsigned
+F9C6:13F0 long_divide_assign # 32-bit division in memory
+F9C6:1454 long_divide_core # Core of the 32-bit division
+F9C6:1488 long_multiply # 32-bit multiplication
+F9C6:14AA long_multiply_assign # 32-bit multiplication in memory
+F9C6:14CE lib_long_to_text # C library: long to text (not used)
+F9C6:1521 lib_append_text # C library: append text (not used)
+F9C6:154E lib_atof # C library: atof (not used)
+FB21:004A lib_strtod_core # C library: strtod core (not used)
+F9C6:18A7 lib_strtod # C library: strtod (not used)
+FB21:0332 lib_text_to_double # C library: text to double (not used)
+F9C6:19A6 lib_ecvt # C library: ecvt (not used)
+FBD5:000C lib_frexp_like # C library: frexp like (not used)
+FBDD:000E lib_init_heap_and_files # C library: init heap and files
+FBE5:000E lib_exit_flush # C library: exit flush
+FBE9:0006 lib_fclose # C library: fclose
+FBF3:0000 empty_FBF30 # Empty
+FBF3:0004 lib_far_to_linear # C library: far to linear
+FBF3:0024 lib_linear_to_far # C library: linear to far
+FBF3:004E lib_malloc # C library: malloc (not used)
+FBF3:01E7 lib_free # C library: free
+FB07:122B lib_heap_step # C library: heap step (not used)
+FC48:000E lib_sbrk # C library: sbrk (not used)
+FC50:000E lib_fflush # C library: fflush
+FC58:000E empty_FC58E # Empty
+FC58:001C lib_atexit # C library: atexit (not used)
+FC59:0039 lib_run_atexit # C library: run atexit
+FC5E:0008 lib_init_variables # Copies start values and clears the rest, by the table from FE006
+FC5E:00B2 lib_init_block_a # C library: init block a
+FC5E:00FF lib_init_block_b # C library: init block b
+FC5E:0152 lib_init_next # C library: init next
+FC5E:01F2 lib_init_pattern # C library: init pattern
+FC5E:0351 lib_init_zero # C library: init zero
+FC5E:039C lib_init_read_entry # C library: init read entry
+FC5E:0466 lib_make_pointer # C library: make pointer
+FC5E:04B5 lib_set_pointer # C library: set pointer
+FC5E:04D9 lib_long_shift # C library: long shift
+FC5E:0501 lib_normalise_pointer # C library: normalise pointer
+FC5E:054C lib_return_1 # C library: return 1 (not used)
+FCB5:0000 lib_assert # C library: assert
+FCB5:0D30 old_lib_sbrk # Second copy of the C library, left over from another link (not used)
+FCB5:0DB0 old_lib_fflush # Second copy of the C library, left over from another link (not used)
+FD98:0000 empty_FD980 # Second copy of the C library, left over from another link (not used)
+FCB5:0E3E old_lib_atexit # Second copy of the C library, left over from another link (not used)
+FCB5:0E6B old_lib_run_atexit # Second copy of the C library, left over from another link (not used)
+FCB5:0E8A old_lib_init_variables # Second copy of the C library, left over from another link (not used)
+FCB5:0F34 old_lib_init_block_a # Second copy of the C library, left over from another link (not used)
+FCB5:0F81 old_lib_init_block_b # Second copy of the C library, left over from another link (not used)
+FCB5:0FD4 old_lib_init_next # Second copy of the C library, left over from another link (not used)
+FCB5:1074 old_lib_init_pattern # Second copy of the C library, left over from another link (not used)
+FCB5:11D3 old_lib_init_zero # Second copy of the C library, left over from another link (not used)
+FCB5:121E old_lib_init_read_entry # Second copy of the C library, left over from another link (not used)
+FCB5:12E8 old_lib_make_pointer # Second copy of the C library, left over from another link (not used)
+FCB5:1337 old_lib_set_pointer # Second copy of the C library, left over from another link (not used)
+FCB5:135B old_lib_long_shift # Second copy of the C library, left over from another link (not used)
+FCB5:1383 old_lib_normalise_pointer # Second copy of the C library, left over from another link (not used)
+FCB5:13CE old_lib_return_1 # Second copy of the C library, left over from another link (not used)
+FCB5:13F2 old_lib_assert # Second copy of the C library, left over from another link (not used)
+D:0002 lib_variables # C library
+D:000C first_afd_done # 0 until the first focus after power-up
+D:000E clock_factor # For a sample clock derived from the scan speed. Always 0 here
+D:0010 flag_unused_a # Set and cleared, never used
+D:0012 sampling_done_flag # Set by the AUTO_OFF interrupt
+D:0014 table_auto_functions # Nine far pointers for run_auto_function
+D:0038 watch_best # Highest score so far in this sweep
+D:003C watch_last # Score of the step before
+D:0040 watch_falls # How many times in a row the score has fallen
+D:0042 saved_magnification # Stored by a part of the focus that is not used
+D:0044 saved_contrast # The same for the contrast
+D:0046 saved_WD_mm # Z sensor distance at the last focus, floating point
+D:004A sample_clock_from_scan # 1 = sample clock from the scan speed
+D:004C target_peak_to_peak # Contrast target of the running search
+D:0050 target_average # Brightness target of the running search
+D:0054 report_target_contrast # Copied from the report table, never read
+D:0058 report_target_brightness # Copied from the report table, never read
+D:005C targets_avg_SEI # Average target for the levels +4 to -4, SEI. Middle value from 1E0D
+D:0080 targets_pp_SEI # Peak-to-peak target for the levels -4 to +4, SEI
+D:00A4 targets_avg_TOPO # The same for TOPO
+D:00C8 targets_pp_TOPO # Peak-to-peak target for TOPO
+D:00EC targets_avg_COMPO # The same for COMPO, SHADOW and other detectors
+D:0110 targets_pp_COMPO # Peak-to-peak target for COMPO, SHADOW and other detectors
+D:017C lvse_contrast_wait # Contrast that waits for HT on
+D:017E lvse_brightness_wait # Brightness that waits for HT on
+D:0180 last_1E0D # The three words of the last 1E0D
+D:0186 sent_brightness # Last value sent as 9600
+D:0188 sent_COMPO_brightness # Last value sent as 9800
+D:018A sent_BEI_gain # Last value sent as 518x
+D:018C BEI_gain_total # Gain on one scale over all relays: relay 5 000-FFF, relays 1 and 3 from C00
+D:018E flag_unused_b # Unused
+D:0192 flag_unused_c # Unused
+D:0194 tilt_index_first # Place of the first minimum in a tilt grid
+D:0195 tilt_index_last # Place of the last minimum
+D:0196 result_tilt_X # Gun tilt X found so far. Sent as 04xx
+D:0197 result_tilt_Y # Gun tilt Y found so far. Sent as 06xx
+D:0198 result_shift_X # Gun shift X found so far. Sent as 05xx
+D:0199 result_shift_Y # Gun shift Y found so far. Sent as 07xx
+D:019A tilt_X_last_minimum # Place of the last minimum of a line. The result is the middle between first and last
+D:019B tilt_Y_last_minimum # The same for tilt Y
+D:019C shift_X_last_minimum # The same for shift X
+D:019D shift_Y_last_minimum # The same for shift Y
+D:019E stop_word # Word that ends a gun function
+D:01A0 end_word_5B04 # Sent at the end of a gun alignment
+D:01A2 scan_rotation_deg # Scan rotation in degrees
+D:01A4 OL # Objective setting, coarse
+D:01A6 OL_fine # Objective setting, fine
+D:01A8 CL # Condenser setting
+D:01AA stig_X # Stigmator X
+D:01AC stig_Y # Stigmator Y
+D:01AE brightness # SEI brightness
+D:01B0 contrast # SEI contrast
+D:01B2 contrast_PMT2 # Contrast of signal 01
+D:01B4 brightness_PMT2 # Brightness of signal 01
+D:01B6 shadow_contrast # From 97xx
+D:01B8 brightness_TOPO # Brightness of signal 02
+D:01BA contrast_TOPO # Contrast of signal 02
+D:01BC brightness_COMPO # Brightness of signal 03
+D:01BE contrast_COMPO # Contrast of signal 03
+D:01C0 brightness_other # Detectors 05 and up
+D:01C2 contrast_other # Contrast of detectors 05 and up
+D:01C4 COMPO_brightness_now # Last 98xx
+D:01C6 AFC # Fine focus coil setting
+D:01C8 magnification # Magnification code
+D:01C9 val_85_shift_X # Last 85xx from another board
+D:01CA val_87_shift_Y # Last 87xx from another board
+D:01CB val_84_tilt_X # Last 84xx from another board
+D:01CC val_86_tilt_Y # Last 86xx from another board
+D:01CD val_8E # Last 8Exx from another board
+D:01CE val_8F # Last 8Fxx from another board
+D:01CF val_91_AFC_align_X # Last 91xx from another board
+D:01D0 val_92_AFC_align_Y # Last 92xx from another board
+D:01D1 scan_mode_relays # Copy of the scan mode register
+D:01D3 signal_now # Signal in use
+D:01D4 dynamic_focus # Low byte amount, high byte on or off
+D:01D6 val_81_filament # Last 81xx from another board
+D:01D7 val_82_bias_coarse # Last 82xx from another board
+D:01D8 val_83_bias_fine # Last 83xx from another board
+D:01D9 BEI_gain_relays # Bits 0-2 gain relays, bit 7 shadow
+D:01DA contrast_SHADOW # Contrast of signal 04
+D:01DC brightness_SHADOW # Brightness of signal 04
+D:01DE LVSE_contrast # Contrast of the LVSE detector
+D:01E0 LVSE_brightness # Brightness of the LVSE detector
+D:02E2 sent_WD # Last value sent as 3Fxx
+D:02E4 OL_last_focus # Objective setting after the last focus
+D:02E6 mag_last_focus # Magnification code at the last focus
+D:02E8 CL_last_focus # Condenser at the last focus
+D:02EA kV_last_focus # kV code at the last focus
+D:02EE swing_result # Peak-to-peak of measure_swing
+D:02F0 afd_level # Focus level 0 to 3
+D:02F1 unused_level # Unused
+D:02F2 kV_run_pending # A chain waits for 80xx
+D:02F4 word_00_kV # Last 00xx
+D:02F6 word_01_filament # Last 01xx
+D:02F8 word_02_bias_coarse # Last 02xx
+D:02FA word_03_bias_fine # Last 03xx
+D:02FC word_04_tilt_X # Last 04xx
+D:02FE word_05_shift_X # Last 05xx
+D:0300 word_06_tilt_Y # Last 06xx
+D:0302 word_07_shift_Y # Last 07xx
+D:0304 word_08_CL # Last 08xx
+D:0306 word_09_OL # Last 09xx
+D:0308 word_0901_OL_fine # Last 09xx
+D:030A word_0A_stig_X # Last 0Axx
+D:030C word_0B_stig_Y # Last 0Bxx
+D:030E word_0C_dyn_focus_amount # Last 0Cxx
+D:0310 word_0D_magnification # Last 0Dxx
+D:0312 word_0E_image_shift_X # Last 0Exx
+D:0314 word_0F_image_shift_Y # Last 0Fxx
+D:0316 word_10_AFC # Last 10xx
+D:0318 word_11_AFC_align_X # Last 11xx
+D:031A word_12_AFC_align_Y # Last 12xx
+D:031C word_14_scan_rotation # Last 14xx
+D:031E word_15_contrast # Last 15xx
+D:0320 word_16_brightness # Last 16xx
+D:0322 word_17_shadow_contrast # Last 17xx
+D:0324 word_18_COMPO_brightness # Last 18xx
+D:0326 word_19_area_X # Last 19xx
+D:0328 word_1901 # Last 19xx
+D:032A word_1A_area_Y # Last 1Axx
+D:032C word_1A01 # Last 1Axx
+D:032E word_1E_service # Last 1Exx
+D:0330 word_1F_tables # Last 1Fxx
+D:0332 word_1B_ACB_target # Last 1Bxx
+D:0334 word_1B_brightness_level # Last 1Bxx
+D:033A word_1D_WD_correction # Last 1Dxx
+D:033C word_20_kV # Last 20xx
+D:033E word_21_filament # Last 21xx
+D:0340 word_22_bias_coarse # Last 22xx
+D:0342 word_23_bias_fine # Last 23xx
+D:0344 word_24_tilt_X # Last 24xx
+D:0346 word_25_shift_X # Last 25xx
+D:0348 word_26_tilt_Y # Last 26xx
+D:034A word_27_shift_Y # Last 27xx
+D:034C word_28_CL # Last 28xx
+D:034E word_29_OL # Last 29xx
+D:0350 word_2901_OL_fine # Last 29xx
+D:0352 word_2A_stig_X # Last 2Axx
+D:0354 word_2B_stig_Y # Last 2Bxx
+D:0356 word_2C_dyn_focus_amount # Last 2Cxx
+D:0358 word_2D_magnification # Last 2Dxx
+D:035A word_2E_image_shift_X # Last 2Exx
+D:035C word_2F_image_shift_Y # Last 2Fxx
+D:035E word_30_AFC # Last 30xx
+D:0360 word_31_AFC_align_X # Last 31xx
+D:0362 word_32_AFC_align_Y # Last 32xx
+D:0364 word_34_scan_rotation # Last 34xx
+D:0366 word_35_contrast # Last 35xx
+D:0368 word_36_brightness # Last 36xx
+D:036A word_37_shadow_contrast # Last 37xx
+D:036C word_38_COMPO_brightness # Last 38xx
+D:036E st_3E_kV_mode # Last 3Exx
+D:0370 st_40_HT # Last 40xx
+D:0372 st_41 # Last 41xx
+D:0374 word_42_pump # Last 42xx
+D:0376 word_43_vent # Last 43xx
+D:0378 st_44_vacuum_mode # Last 44xx
+D:037A word_45_airlock_pump # Last 45xx
+D:037C word_46_airlock_vent # Last 46xx
+D:037E st_47_kV_change # Last 47xx
+D:0380 word_48_lens_reset # Last 48xx
+D:0382 word_49_focus_wobbler # Last 49xx
+D:0384 word_4A_dynamic_focus # Last 4Axx
+D:0386 word_4B_scan_mode # Last 4Bxx
+D:0388 word_4C_image_move # Last 4Cxx
+D:038A word_4D_AFC_sweep # Last 4Dxx
+D:038C word_4E_4E # Last 4Exx
+D:038E st_4F_signal # Last 4Fxx
+D:0390 word_50_shadow # Last 50xx
+D:0392 word_51_BEI_gain # Last 51xx
+D:0394 word_52_acb # Last 52xx
+D:0396 word_53_afd # Last 53xx
+D:0398 word_54_asd # Last 54xx
+D:039A st_55_options # Last 55xx
+D:039C word_56_freeze # Last 56xx
+D:039E word_57_mains # Last 57xx
+D:03A0 word_58_stig_reset # Last 58xx
+D:03A2 st_59_line_scan # Last 59xx
+D:03A4 word_5A_external_scan # Last 5Axx
+D:03A6 st_5C_polarity # Last 5Cxx
+D:03A8 word_5E_chain # Last 5Exx
+D:03AA word_60_kV_start # Last 60xx
+D:03AC word_61_filament_test # Last 61xx
+D:03AE word_62_load_current # Last 62xx
+D:03B0 word_63_vacuum_state # Last 63xx
+D:03B2 word_64_vacuum_fault # Last 64xx
+D:03B4 word_65_switches # Last 65xx
+D:03B6 word_66_66 # Last 66xx
+D:03B8 word_67_airlock_state # Last 67xx
+D:03BA word_68_WD_raw # Last 68xx
+D:03BC word_69_collector # Last 69xx
+D:03BE word_6A_gun_kV_option # Last 6Axx
+D:03C0 word_6B_line_data # Last 6Bxx
+D:03C2 gun_kV_option # Last 6Axx, low digit
+D:03C4 word_6C_6C # Last 6Cxx
+D:03C6 word_6D_6D # Last 6Dxx
+D:03C8 word_6E_curves # Last 6Exx
+D:03CA word_6F_version # Last 6Fxx
+D:03CC word_80_kV # Last 80xx
+D:03CE word_81_filament # Last 81xx
+D:03D0 word_82_bias_coarse # Last 82xx
+D:03D2 word_83_bias_fine # Last 83xx
+D:03D4 word_84_tilt_X # Last 84xx
+D:03D6 word_85_shift_X # Last 85xx
+D:03D8 word_86_tilt_Y # Last 86xx
+D:03DA word_87_shift_Y # Last 87xx
+D:03DC word_88_CL # Last 88xx
+D:03DE word_89_OL # Last 89xx
+D:03E0 word_8901_OL_fine # Last 89xx
+D:03E2 word_8A_stig_X # Last 8Axx
+D:03E4 word_8B_stig_Y # Last 8Bxx
+D:03E6 word_8C_dyn_focus_amount # Last 8Cxx
+D:03E8 word_8D_magnification # Last 8Dxx
+D:03EA word_8E_image_shift_X # Last 8Exx
+D:03EC word_8F_image_shift_Y # Last 8Fxx
+D:03EE word_90_AFC # Last 90xx
+D:03F0 word_91_AFC_align_X # Last 91xx
+D:03F2 word_92_AFC_align_Y # Last 92xx
+D:03F4 word_94_scan_rotation # Last 94xx
+D:03F6 word_95_by_signal # 9500 for each kind of signal
+D:03F8 word_95_contrast # Last 95xx
+D:0402 word_96_by_signal # 9600 for each kind of signal
+D:0404 word_96_brightness # Last 96xx
+D:040C word_97_shadow_contrast # Last 97xx
+D:040E word_98_COMPO_brightness # Last 98xx
+D:0410 word_96_other # Last 96xx
+D:0412 word_99_area_X # Last 99xx
+D:0414 word_9901 # Last 99xx
+D:0416 word_9A_area_Y # Last 9Axx
+D:0418 word_9A01 # Last 9Axx
+D:041A word_9700_level # Entry of the shadow level table, found from the shadow contrast
+D:041C word_7200_X_ray_scan # Low byte. Never used
+D:041E word_7204_line_scan # Low byte: speed 0 or 1. High byte: number of lines, 0 = without end
+D:0420 word_72_other # Never set
+D:0422 st_78_zsensor_type # Last 78xx
+D:0424 table_rx # Far pointers: routine for each message 00-9F
+D:0884 table_1F # Far pointers for 1F00-1F09
+D:08AC table_1E # Far pointers for 1E00-1E0F of the EOS code
+D:08EC z_dac_offset # A/D offset for the Z sensor
+D:08ED z_dac_gain # A/D gain for the Z sensor
+D:08EE video_dac_offset # A/D offset for the video
+D:08EF video_dac_gain # A/D gain for the video
+D:08F0 report_ticks_1E07 # Counts 46 ticks down to the next 1E87
+D:08F2 report_1E07_on # 1 while 1E07 0001 is active
+D:08F4 timeout_left # Ticks of 10 ms
+D:08F6 levels_contrast # 19 limits for the contrast level in the 4B report
+D:091C levels_brightness # 19 limits for the brightness level
+D:0942 report_ticks_4B # Counts 46 ticks down to the next 4B report
+D:0944 idle_contrast_value # Measured by the main loop
+D:0946 idle_brightness_value # Measured by the main loop
+D:0948 report_scale # Word of the last 1E0C
+D:094A COMPO_brightness_set # Without correction
+D:094C COMPO_brightness_out # With the correction for gain, as sent to the board
+D:0950 COMPO_gain_total # Gain on one scale over all relays
+D:0952 COMPO_relay3 # 1 after the change from relay 1 to 3
+D:0954 saved_AFC # Coil setting before a COMPO brightness search
+D:0956 flag_unused_d # Unused
+D:0958 sample_count_copy # Unused
+D:095A line_read # Next sample to read
+D:095C line_block_limit # Last block of a line
+D:095E line_number # Lines sent so far
+D:0960 line_block # Block 0-27 in the line
+D:0962 line_test_value # Start value of the unused test pattern
+D:0966 line_mains # 2 = 50 Hz, 4 = 60 Hz
+D:0968 line_speed # 0 slow, 1 fast, from 72xx
+D:096A send_state # Result of queueing a line message
+D:096B line_sample # Sample to put in the message
+D:096C line_samples_ready # Samples taken so far
+D:096E line_count_wanted # Number of lines from 7204, 0 = without end
+D:0970 z_bin_counts # Number of offsets stored for 5 distances
+D:097A wobble_angle # 0 to 359 degrees
+D:097C wobble_saved_X # Stigmator X before the wobble
+D:097E wobble_saved_Y # Stigmator Y before the wobble
+D:0980 focus_method # For 6E08
+D:0982 stig_method # For 6E09
+D:0984 contrast_method # For 6E0A
+D:0986 scan_range_row # EOS copy
+D:0988 stig_table_word_1 # EOS copy
+D:098A stig_table_word_2 # EOS copy
+D:098C stig_table_lock # EOS copy: FF = use the table
+D:098D AFC_table_lock # EOS copy: FF = use the table
+D:098E WD_zero_offset # Set by 1E04
+D:0990 scan_mode_hw # EOS copy
+D:0991 scan_mode_number # 4Bxx and 4B8x
+D:0992 rotation_matrix # Scan rotation, four values
+D:09A0 lib_stack_limit # C library: memory limits
+D:0A42 zsensor_now # Z sensor distance of the main loop
+D:0A4A bus_reply_text # Last received message as bytes
+D:0A8A bus_reply # The same message as words
+D:0ACA sweep_table # 128 entries of 6 bytes: score, setting
+D:0DCA curve_AFC_full # Scores of the full coil sweep
+D:0F4A curve_AFC_medium # Scores of the medium coil sweep
+D:10CA curve_AFC_fine # Scores of the fine coil sweep
+D:124A curve_AFC_finest # Scores of the finest coil sweep
+D:12CA average_parts # Work area of average_level
+D:12D0 distance_parts # Work area of mean_distance_from_zero
+D:12D6 swing_parts # Work area of mean_peak_to_peak
+D:12E2 acb_work # Work areas of the contrast and brightness searches: sum, setting
+D:1376 load_message # Message buffer of wait_load_current
+D:13B6 curve_contrast_1 # Contrast curve, first pass
+D:1BB6 curve_brightness_1 # Brightness curve, first pass
+D:23B6 curve_contrast_2 # Contrast curve, second pass
+D:27B6 curve_brightness_2 # Brightness curve, second pass
+D:2BB6 curve_brightness_3 # Brightness curve, other searches
+D:2FB6 block_swings # Peak-to-peak of each block of samples
+D:3146 stig_points # Score, X, Y of the 36 stigmator points
+D:3946 curve_stig # Scores of the 36 points
+D:3B46 stig_X_first # Stigmator grid: first X
+D:3B48 stig_Y_first # Stigmator grid: first Y
+D:3B4A stig_X_last # Stigmator grid: last X
+D:3B4C stig_Y_last # Stigmator grid: last Y
+D:3B4E stig_samples # Stigmator grid: samples for each point
+D:3B50 stig_step # Stigmator grid: step
+D:3B52 gun_reading # Result of measure_average. Also minimum of the filament curve
+D:3B58 gun_best_line # Lowest average in a line scan. Also maximum of the filament curve
+D:3B5E gun_best_grid # Lowest average in a grid. Also threshold of the filament curve
+D:3B70 gun_message # Message buffer during gun functions
+D:3B98 filament_word # 01xx sent now
+D:3B9A filament_answer # Answer of set_filament_and_wait
+D:3B9C filament_curve # 47 brightness readings, index 1 = 6C
+D:3C5C gun_line_curve # Readings of a line scan
+D:3D1C filament_differences # Calculated, never used
+D:3DDC filament_smooth # Smoothed filament curve
+D:3E98 gun_line_smooth # Smoothed line
+D:429C gun_grid # Readings of the tilt grids
+D:469C kV_index # EOS copy: row for the kV
+D:469D detector_relays # EOS copy: detector relays
+D:469E lens_reset_count # EOS copy
+D:46A0 working_distance_fp # EOS copy: working distance, floating point
+D:46A4 swing_reading # Work area of measure_swing: sum, setting
+D:46AA usable_reading # Work area of contrast_usable: sum, setting
+D:46B0 BEI_tables # 1C00-1C15: offsets from [BEIW1] to [BEIW3] of adjust.ini
+D:46DC BEI_levels_2 # Second copy of 1C0C-1C15
+D:46F0 four_readings # For 1E0F
+D:4708 video_zero # Average of the grounded input
+D:47EA AFC_align_table_X # Coil alignment by kV and distance
+D:47F4 AFC_align_table_Y # The same for Y
+D:47FE AFC_align_last_X # Last entry of the two tables above
+D:4808 AFC_align_last_Y
+D:4812 idle_reading_old # Work area of an unused routine
+D:4818 idle_contrast_reading # Work area of idle_contrast
+D:481E idle_brightness_reading # Work area of idle_brightness
+D:4824 chain_message # Message buffer while a chain waits for 4702
+D:484C curve_OL # Scores of the objective sweep
+D:4E4C BEI_tables_copy # Copy handed out by get_BEI_tables
+D:4E78 COMPO_work # Work areas of the COMPO searches
+D:4EB0 line_message # 6B, line, block, 16 samples
+D:4ED8 line_message_index # Next word in line_message
+D:4EDA z_bins # Offsets that gave 18 to 22 mm
+D:50CA z_result # Distance, offset, gain
+D:50D0 video_result # Reference, offset, gain
+D:50D4 bias_message # Message buffer of 1E10
+D:517C load_current_seen # Load current of the last 62xx during 1E10
+D:517E load_current_target # Wanted load current for this kV
+D:5180 bias_coarse_now # Coarse bias sent by 1E10
+D:5182 bias_fine_now # Fine bias sent by 1E10
+D:5184 dump_focus # Five records: first, last, step, points, setting, score, curve
+D:51E8 dump_stig # One record
+D:51FC dump_contrast # Five records
+D:5260 result_setting # Setting of the last search
+D:5262 result_setting_2 # Y setting of the last stigmator search
+D:5264 result_level_lo # Score of the last search
+D:5266 result_level_hi # High word of the score
+D:5268 curve_pass # 0 or 1
+D:526C scan_table_1E08 # EOS copy, 1E08
+D:529C scan_table_1E0A # EOS copy, 1E0A
+D:52CC scan_table_1E09 # EOS copy, 1E09
+D:52FC scan_table_1E0B # EOS copy, 1E0B
+D:532C stig_table # 1F06: 8 kV ranges x 7 distances, X and Y
+D:540C AFC_align_table # 1F03
+D:541E scan_offsets_1E00 # 1E00
+D:5422 scan_offsets_1E02 # 1E02
+D:5426 scan_offsets_1E01 # 1E01
+D:542A scan_offsets_1E03 # 1E03
+D:542E focus_distance # Focus distance from the lens current, 0.1 mm
+D:5430 HT_on_flag # 1 while HT is on
+D:5432 scan_range # EOS copy: range relay for the magnification
+D:5434 scan_widths # EOS copy: scan width X and Y
+D:5438 tx_ring # Ring of bytes to send: length, then the message
+D:54B8 bus_timer_on # 1 while the bus clock counts a time-out
+D:54B9 tx_read # Read position in the ring for sending
+D:54BA bus_index # Bytes left in the frame, or place in the member table
+D:54BB bus_index_2 # Read position of the frame being sent
+D:54BC tx_write # Write position
+D:54BD bus_byte_number # Byte number in the bytes being sent
+D:54BE bus_members # Boards that answered at log-in
+D:54DE rx_space # Free bytes in the ring for receiving
+D:54DF rx_left # Bytes left in this frame
+D:54E0 rx_full # 1 if a frame did not fit. It is refused
+D:54E1 rx_length # FF = no frame
+D:54E2 rx_ring # Ring of received bytes: length, then the message
+D:5562 rx_index # Place for the next received byte
+D:5563 bus_next # Board that gets the token next
+D:5564 checksum # Sum of the frame. 0 at its end if correct
+D:5565 bus_candidate # Address being polled at log-in
+D:5566 my_address # 21
+D:5567 bus_ticks # Time-out counter of the bus
+D:5568 bus_state # FA to F0: step of the bus protocol
+D:5569 rx_read # Read position in the ring for receiving
+D:556A rx_write # Write position
+D:556B bus_retries # Attempts, given up at 11
+D:556C fp_error # Error number of the floating point library
+D:5572 lib_files # C library
+D:5748 lib_buffer # C library
+D:6370 stack_low # Stack, grows down
 P:0000 SCAN_PATTERN
 P:0002 SAMPLE_COUNT
 P:0004 SAMPLE_MODE

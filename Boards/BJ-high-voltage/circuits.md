@@ -28,8 +28,8 @@ Oscillator U2 (555 type) drives the first two. It runs only while HT ON and HT R
 | D101–D106, C101–C106 | SHV20, 750 pF 15 kV | HT multiplier |
 | R3, R4, C1–C4 | 680 kΩ, 1000 pF 30 kV | Filter |
 | R1 + R2 | 2 × 500 MΩ | Feedback divider, 1000 MΩ, to BH19 |
-| R11 | 750 kΩ | To the BNC socket for checking the voltage. Added in revision F (1998-12-15) |
-| V1 | Y08U-90 | Discharge tube. Added in revision G (1999-07-26) |
+| C5, C6, R11 | 2 × 1000 pF 30 kV, 750 kΩ | From the high voltage through C6 and C5 to the BNC socket, with R11 to ground. [More below](#the-bnc-socket-on-the-tank). R11 and the socket were added in revision A (1998-08-13). The first value of R11 was probably 1.96 MΩ, 750 kΩ came with revision F (1998-12-15) |
+| V1 | Y08U-90 | Discharge tube from the foot of the feedback divider to ground. Protects the feedback input *[I]*. Added in revision A with another type, changed in revision G (1999-07-26) |
 | VR1, VR2 | 5 MΩ, 25 MΩ | Gun bias, fine and coarse, turned by motors |
 | T201, D201, D202, C201, C202 | RG3K, 4.7 µF 200 V, 10 µF 100 V | Filament supply |
 | R201, R202 | 82 Ω 5 W | In series with the filament supply |
@@ -38,7 +38,12 @@ Oscillator U2 (555 type) drives the first two. It runs only while HT ON and HT R
 | R5, C7 | 200 kΩ, 2200 pF 8 kV | Smallest gun bias resistance, and smoothing across it |
 | D307, D303 | | −120 V and +550 V for the collector |
 | R100 | 1.96 MΩ ½ W | In series with the +550 V. 1.5 MΩ before revision A (1998-08-13) |
-| C5, C6 | 1000 pF 30 kV | Beside the feedback divider |
+
+### The BNC socket on the tank
+
+**It shows only ripple and fast changes of the high voltage, never its value.** Two capacitors in series (500 pF together) stand between the high voltage and the socket, so no steady voltage gets through. Slow changes below about 400 Hz are weakened too. *[S: 11; C]* Its likely use is to look at HT ripple or small flashovers with an oscilloscope. The drawing does not say so. *[I]*
+
+> **⚠ A reading of 0 V at this socket does not mean that the high voltage is off.** Do not touch the centre contact. When the HT switches or flashes over, a high pulse can appear there, and R11 is the only part that holds it near ground.
 
 VR1 was 2 MΩ and VR2 20 MΩ before revision E (1998-12-01). A machine with an older tank has a smaller bias range.
 

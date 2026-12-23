@@ -1,0 +1,495 @@
+## start_terminus - Power-on, terminus' versions with LV and ACU.
+before FIS is ready (0 to 0.5 s):
+   0.0038  l:00! ehvlo:FA e:~
+   0.0388  a:FA a:00
+   0.0982  e:00! ehvlo:FB
+   0.1575  a:00 a:FA a:00
+   0.2180  e:00! ehvlo:FB
+   0.2784  a:FA a:00
+   0.3378  e:00! ehvlo:EF
+   0.3982  a:FA a:00
+   0.4577  e:00! ehvlo:F3
+search:
+   0.0982  e:00! ehvlo:FB
+   0.1575  a:00 a:FA a:00
+  ... up to FB 7F ...
+   7.3467  f:FB f:7F f:00
+   7.3644  f:FB f:FD f:00
+   7.3821  f:20 f:22 f:00 e:00 e:22 f:22 f:24 f:00 h:00 h:24 f:24 f:21 f:00 a:21 a:00 f:21 f:25 f:00 v:00 v:25 f:25 f:31 f:00 l:00 l:31 l:FF f:31 f:32 f:00 o:00 o:32 f:32 f:FE f:00 f:32 f:00 o:00 o:31 l:00 l:F1 l:04 l:71 l:07 l:00 l:07 l:7D
+running:
+  13.0041  h:00 h:22 h:~ e:00 e:20 e:~ f:32 f:00 o:00 o:31 o:~ l:00 l:25 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 f:32 f:00 o:00 o:31 o:~ l:00 l:25 l:~ v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 f:32 f:00 o:00 o:31 l:00 l:25 v:00 v:21 v:~ a:24 a:00 h:00 h:22
+one round: 37.5 ms (median of 51)
+drivers of two boards on at the same time after the log-in: 0
+
+## start_filipe - Power-on, Filipe's versions of EOS, HT and LV.
+   7.3529  f:FB f:7F f:00
+   7.3707  f:FB f:FD f:00
+   7.3884  f:20 f:22 f:00 e:00 e:22 f:22 f:24 f:00 h:00 h:24 f:24 f:21 f:00 a:21 a:00 f:21 f:25 f:00 v:00 v:25 f:25 f:31 f:00 l:00 l:31 f:31 f:FE f:00 f:31 f:00 l:00 l:F1 l:04 l:71 l:07 l:00 l:07 l:7D l:FF
+     7.444  turns: 31
+     7.448  LV    sends 7107 0007  chamber pressure
+     7.473  turns: 25 (1 stray bytes)
+     7.477  EVAC  sends 6300  vacuum: starting or locked
+     7.500  turns: 21
+     7.504  AUTO  sends 3F00  working distance from the Z sensor
+     7.526  turns: 24 22
+     7.534  EOS   sends 4F80  signal chosen
+     7.557  turns: 20 31
+     7.568  LV    sends 7186 0000  needle position
+     7.593  turns: 25
+     7.598  EVAC  sends 78FF  stage type, at start-up
+     7.621  turns: 21 24 22
+     7.636  EOS   sends 8580  gun shift X now
+     7.659  turns: 20 31 25 21 24 22
+     7.691  EOS   sends 8780  gun shift Y now
+     7.714  turns: 20 31 25 21 24 22
+     7.745  EOS   sends 8480  gun tilt X now
+     7.768  turns: 20 31 25 21 24 22
+     7.799  EOS   sends 8680  gun tilt Y now
+     7.822  turns: 20 31 25 21 24 22
+     7.853  EOS   sends 9500 0721  contrast now
+     7.878  turns: 20 31 25 21 24 22
+     7.909  EOS   sends 8800 0800  condenser now
+     7.934  turns: 20 31 25 21 24 22
+     7.966  EOS   sends 8900 097E  objective coarse now
+     7.991  turns: 20 31 25 21 24 22
+     8.022  EOS   sends 8901 0800  objective fine now
+     8.047  turns: 20 31 25 21 24 22
+     8.078  EOS   sends 9000 0800  fast focus coil now
+     8.103  turns: 20 31 25 21 24 22
+     8.134  EOS   sends 772F  EOS start-up finished
+     8.157  quiet: 61 turns in 0.31 s, order 20 31 25 21 24 22
+     8.475  FIS   sends 7800  stage type request
+     8.497  turns: 31 25
+     8.507  EVAC  sends 7880  stage type
+     8.530  quiet: 231 turns in 1.20 s, order 21 24 22 20 31 25 (1 stray bytes)
+     9.734  EOS   sends 4902  focus wobbler is off
+     9.757  turns: 20 31 25 21 24 22
+     9.789  EOS   sends 4802  lens reset finished
+     9.812  turns: 20 31 25 21 24 22
+     9.845  EOS   sends 4802  lens reset finished (again)
+     9.867  quiet: 39 turns in 0.20 s, order 20 31 25 21 24 22
+    10.077  EVAC  sends 6301  vacuum: DP BACK
+    10.100  turns: 21 24 22 20 31 25
+    10.133  EVAC  sends 6700  airlock state
+    10.156  quiet: 99 turns in 0.53 s, order 21 24 22 20 31 25
+    10.688  EOS   sends 4702  beam on
+    10.711  quiet: 608 turns in 3.29 s, order 20 31 25 21 24 22 (3 stray bytes)
+one round: 32.3 ms (median of 45)
+
+## messages_terminus - All messages of the first seconds, decoded.
+     7.448  turns: 32 31
+     7.456  LV    sends 7107 0007  chamber pressure
+     7.481  turns: 25
+     7.485  EVAC  sends 6300  vacuum: starting or locked
+     7.508  turns: 21
+     7.512  AUTO  sends 3F00  working distance from the Z sensor
+     7.534  turns: 24 22
+     7.543  EOS   sends 4F80  signal chosen
+     7.566  turns: 20 32 31
+     7.581  LV    sends 7186 0028  needle position
+     7.606  turns: 25
+     7.611  EVAC  sends 78FF  stage type, at start-up
+     7.634  turns: 21 24 22
+     7.650  EOS   sends 8580  gun shift X now
+     7.673  turns: 20 32 31 25 21 24 22
+     7.709  EOS   sends 8780  gun shift Y now
+     7.732  turns: 20 32 31 25 21 24 22
+     7.769  EOS   sends 8480  gun tilt X now
+     7.792  turns: 20 32 31 25 21 24 22
+     7.828  EOS   sends 8680  gun tilt Y now
+     7.851  turns: 20 32 31 25 21 24 22
+     7.888  EOS   sends 9500 0721  contrast now
+     7.913  turns: 20 32 31 25 21 24 22
+     7.949  EOS   sends 8800 0800  condenser now
+     7.974  turns: 20 32 31 25 21 24 22
+     8.011  EOS   sends 8A00 0800  stigmator X now
+     8.036  turns: 20 32 31 40 25 21 24 22 (1 stray bytes)
+     8.091  EOS   sends 8900 097E  objective coarse now
+     8.116  turns: 20 32 31 25 21 24 22
+     8.152  EOS   sends 8901 0800  objective fine now
+     8.177  turns: 20 32 31 25 21 24 22
+     8.214  EOS   sends 6000  kV change: start
+     8.237  turns: 20 32 31 25 21 24 22
+     8.273  EOS   sends 4804  lens reset started
+     8.296  turns: 20 32 31 25 21 24 22
+     8.332  EOS   sends 9000 0800  fast focus coil now
+     8.357  turns: 20 32 31 25 21 24 22
+     8.394  EOS   sends 772F  EOS start-up finished
+     8.417  turns: 20 32 31 25 21 24 22 20
+     8.458  FIS   sends 7800  stage type request
+     8.480  turns: 32 31 25
+     8.496  EVAC  sends 7880  stage type
+     8.519  quiet: 24 turns in 0.12 s, order 21 24 22 20 32 31 25
+     8.644  EOS   sends 1F00 00C9  working distance
+     8.669  turns: 20 32 31 25 21 24 22
+     8.706  EOS   sends 6800 2781  raw value behind the working distance
+     8.731  turns: 20 32 31 25 21 24 22
+     8.767  EOS   sends 8A00 0800  stigmator X now
+     8.792  turns: 20 32 31 25 21 24 22
+     8.829  EOS   sends 8B00 0800  stigmator Y now
+     8.854  quiet: 167 turns in 0.88 s, order 20 32 31 25 21 24 22 (2 stray bytes)
+     9.743  HT    sends 8000  kV code now
+     9.766  quiet: 15 turns in 0.07 s, order 22 20 32 31 25 21 24
+     9.844  EOS   sends 4802  lens reset finished
+     9.867  turns: 20 32 31 25 21 24 22
+     9.905  EOS   sends 4802  lens reset finished (again)
+     9.928  turns: 20 32 31 25 21 24 22
+     9.964  EOS   sends 4902  focus wobbler is off
+     9.987  quiet: 18 turns in 0.09 s, order 20 32 31 25 21 24 22
+    10.084  EVAC  sends 6301  vacuum: DP BACK
+    10.107  turns: 21 24 22 20 32 31 25
+    10.144  EVAC  sends 6700  airlock state
+    10.167  quiet: 16 turns in 0.08 s, order 21 24 22 20 32 31 25
+    10.253  HT    sends 829A  bias coarse now
+    10.276  turns: 22 20 32 31 25 21 24
+    10.313  HT    sends 839A  bias fine now
+    10.336  quiet: 92 turns in 0.50 s, order 22 20 32 31 25 21 24
+    10.842  EOS   sends 4702  beam on
+    10.864  quiet: 574 turns in 3.13 s, order 20 32 31 25 21 24 22 (1 stray bytes)
+
+## round_time - Length of a quiet round for different sets of boards.
+5 boards, one round: 27.1 ms (median of 35)
+6 boards, one round: 32.3 ms (median of 30)
+7 boards, one round: 38.5 ms (median of 25)
+
+## request - Version requests from the PC: how fast is the answer?
+PC sends 6F22, SCSI status 0
+    13.005  turns: 22 20
+    13.015  FIS   sends 6F22  report your version
+    13.037  turns: 32 31 25 21
+    13.058  AUTO  sends EF21 0102 0499 0616  version
+    13.086  turns: 24 22
+    13.098  EOS   sends EF22 0102 0399 0719  version
+    13.127  quiet: 52 turns in 0.27 s, order 20 32 31 25 21 24 22
+PC sends 6F24, SCSI status 0
+    13.405  turns: 25 21 24 22 20
+    13.432  FIS   sends 6F24  report your version
+    13.454  turns: 32 31 25 21
+    13.476  AUTO  sends EF21 0102 0499 0616  version
+    13.504  turns: 24
+    13.509  HT    sends EF24 0101 0899 1026  version
+    13.538  quiet: 50 turns in 0.26 s, order 22 20 32 31 25 21 24
+PC sends 6F00, SCSI status 0
+    13.807  turns: 20
+    13.811  FIS   sends 6F00  report your version
+    13.833  turns: 32 31 25 21
+    13.855  AUTO  sends EF21 0102 0499 0616  version
+    13.883  quiet: 60 turns in 0.32 s, order 24 22 20 32 31 25 21
+PC sends 6F25, SCSI status 0
+    14.210  turns: 25 21 24 22 20
+    14.236  FIS   sends 6F25  report your version
+    14.258  turns: 32 31 25 (1 stray bytes)
+    14.275  EVAC  sends EF25 0200 0199 0520  version
+    14.304  turns: 21
+    14.309  AUTO  sends EF21 0102 0499 0616  version
+    14.337  quiet: 51 turns in 0.27 s, order 24 22 20 32 31 25 21
+PC sends 6F31, SCSI status 0
+    14.611  turns: 20
+    14.615  FIS   sends 6F31  report your version
+    14.637  turns: 32 31
+    14.648  LV    sends EF31 0100 0499 0818  version
+    14.677  turns: 25 21
+    14.689  AUTO  sends EF21 0102 0499 0616  version
+    14.717  quiet: 55 turns in 0.29 s, order 24 22 20 32 31 25 21
+PC sends 6F32, SCSI status 0
+    15.012  turns: 21 24 22 20
+    15.032  FIS   sends 6F32  report your version
+    15.054  turns: 32
+    15.060  OPTION sends EF32 0100 0898 1023  version
+    15.089  turns: 31 25 21
+    15.105  AUTO  sends EF21 0102 0499 0616  version
+    15.133  quiet: 52 turns in 0.27 s, order 24 22 20 32 31 25 21
+
+## missing_board - HT has no power at the start.
+   8.4123  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.4457  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.4790  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.5123  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.5457  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.5790  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.6123  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.6457  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.6790  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.7123  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.7457  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+   8.7790  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00
+
+## missing_evac - 
+   8.4092  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00
+   8.4634  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00
+   8.5175  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00
+   8.5717  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00
+   8.6259  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00
+   8.6800  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00
+   8.7342  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00
+   8.7884  f:FA f:00 f:FB f:22 f:00 e:00 e:22
+
+## missing_eos - 
+   8.4009  f:22 f:00
+   8.4175  f:FA f:00 f:FB f:22 f:00
+   8.4404  f:FA f:00 f:FB f:22 f:00
+   8.4634  f:FA f:00 f:FB f:22 f:00
+   8.4863  f:FA f:00 f:FB f:22 f:00
+   8.5092  f:FA f:00 f:FB f:22 f:00
+   8.5321  f:FA f:00 f:FB f:22 f:00
+   8.5550  f:FA f:00 f:FB f:22 f:00
+   8.5779  f:FA f:00 f:FB f:22 f:00
+   8.6009  f:FA f:00 f:FB f:22 f:00
+   8.6238  f:FA f:00 f:FB f:22 f:00
+   8.6467  f:FA f:00 f:FB f:22 f:00
+   8.6696  f:FA f:00 f:FB f:22 f:00
+   8.6925  f:FA f:00 f:FB f:22 f:00
+   8.7154  f:FA f:00 f:FB f:22 f:00
+   8.7384  f:FA f:00 f:FB f:22 f:00
+   8.7613  f:FA f:00 f:FB f:22 f:00
+   8.7842  f:FA f:00 f:FB f:22 f:00
+
+## missing_auto - 
+   8.4029  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00
+   8.4467  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00
+   8.4904  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00
+   8.5342  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00
+   8.5779  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00
+   8.6217  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00
+   8.6654  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00
+   8.7092  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00
+   8.7529  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00
+   8.7967  f:FA f:00
+
+## optional_dies - LV loses power in service, and comes back 4 s later.
+LV off at 12.00 s
+  12.0031  a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:31 f:00
+  12.0571  f:31 f:00
+  12.0946  f:31 f:00
+  12.1321  f:FA f:00 f:20 f:22 f:00 e:00 e:22 f:22 f:24 f:00 h:00 h:24 h:~ f:24 f:21 f:00 a:21 a:00 f:21 f:25 f:00 v:00 v:25 f:25 f:31 f:00
+  12.2415  f:FA f:00 f:20 f:22 f:00 e:00 e:22 f:22 f:24 f:00 h:00 h:24 f:24 f:21 f:00 a:21 a:00 f:21 f:25 f:00 v:00 v:25 f:25 f:31 f:00
+  12.3477  f:FA f:00 f:20 f:22 f:00 e:00 e:22 f:22 f:24 f:00 h:00 h:24 f:24 f:21 f:00 a:21 a:00 f:21 f:25 f:00 v:00 v:25 f:25 f:31 f:00
+  12.4540  f:FA f:00 f:20 f:22 f:00 e:00 e:22 f:22 f:24 f:00 h:00 h:24 f:24 f:21 f:00 a:21 a:00 f:21 f:25 f:00 v:00 v:25
+later:
+  15.6154  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00
+  15.6800  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00
+  15.7446  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00
+  15.8092  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00
+  15.8738  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00
+  15.9384  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00 v:00 v:25 v:~ f:FB f:31 f:00
+LV on again at 16.00 s
+  16.0029  f:7A! l:FF f:FB f:22 f:00
+  16.0259  f:FA f:00 f:FB f:22 f:00 e:00 e:22 f:FB f:24 f:00 h:00 h:24 f:FB f:21 f:00 a:21 a:00 f:FB f:25 f:00 v:00 v:25 f:FB f:31 f:00 l:00 l:31 l:~ f:FB f:21 f:00
+  16.1019  f:FB f:22 f:00
+  16.1196  f:FB f:23 f:00
+  16.1373  f:FB f:24 f:00
+  16.1550  f:FB f:25 f:00
+  16.1727  f:FB f:26 f:00
+  16.1904  f:FB f:27 f:00
+  16.2082  f:FB f:28 f:00
+  16.2259  f:FB f:29 f:00
+  16.2436  f:FB f:2A f:00
+  16.2613  f:FB f:2B f:00
+  16.2790  f:FB f:2C f:00
+  16.2967  f:FB f:2D f:00
+  16.3144  f:FB f:2E f:00
+  16.3321  f:FB f:2F f:00
+  16.3498  f:FB f:30 f:00
+  16.3675  f:FB f:31 f:00
+  16.3852  f:FB f:32 f:00
+one round: 31.2 ms (median of 30)
+
+## board_resets - EVAC restarts in service, for example by its reset button.
+EVAC reset at 12.00 s
+    12.005  log-in wanted (FA), 21 times in 0.88 s. 9 x short log-in BROKE OFF: FIS, EOS, HT, AUTO, EVAC (no answer)
+    12.885  search in 1.71 s: 99 questions, last FB 7F. Answered: 22 EOS, 24 HT, 21 AUTO, 25 EVAC
+    14.610  log-in wanted (FA), 1 times in 0.08 s. 1 x log-in BROKE OFF: FIS, EOS (no answer)
+    14.693  short log-in finished: FIS, EOS, HT, AUTO, EVAC
+    14.737  turns: 25
+    14.742  EVAC  sends 6300  vacuum: starting or locked
+    14.764  turns: 21 24 22 20 25
+    14.787  EVAC  sends 78FF  stage type, at start-up
+    14.810  turns: 21 24 22 20
+    14.831  FIS   sends 7800  stage type request
+    14.853  turns: 25
+    14.858  EVAC  sends 7880  stage type
+    14.881  quiet: 215 turns in 1.11 s, order 21 24 22 20 25
+
+## fis_resets - FIS restarts, the others keep running.
+FIS reset at 12.00 s
+  11.9541  a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 e:~
+  12.0377  e:00 e:20 e:~
+  12.0565  e:00 e:20 e:~
+  12.0752  e:00 e:20
+  12.0940  e:00 e:20
+  12.1127  e:00 e:20
+  12.1315  e:00 e:20 e:~
+  12.1502  e:00 e:20 e:~
+  12.1690  e:00 e:20 e:~
+  12.1877  e:00 e:20 e:~
+  12.2065  e:00 e:FA e:~
+  12.2655  a:3A!
+  12.3201  e:00 e:FA e:~ a:FA a:00
+  12.3846  e:00! ehv:F0 h:~
+  12.4437  a:FA a:00
+  12.5034  e:00! ehv:~ hv:~
+  12.5551  a:FA a:00
+  12.6149  e:00! ehv:E0 hv:~ h:~
+  12.6739  a:FA a:00
+  12.7336  e:00! ehv:E0 hv:~
+  12.7926  a:FA a:00
+    17.010  log-in wanted (FA), 12 times in 0.63 s
+    17.650  search in 1.71 s: 99 questions, last FB 7F. Answered: 22 EOS, 24 HT, 21 AUTO, 25 EVAC
+    19.377  log-in wanted (FA), 1 times in 0.08 s. 1 x log-in BROKE OFF: FIS, EOS (no answer)
+    19.459  short log-in finished: FIS, EOS, HT, AUTO, EVAC
+    19.504  quiet: 288 turns in 1.49 s, order 25 21 24 22 20
+
+## fis_dead - No FIS at all.
+   4.0035  h:00! ehv:EA
+   4.0627  a:FA a:00
+   4.1223  h:00! ehv:FA
+   4.1815  a:FA a:00
+   4.2410  h:00! ehv:EA e:~
+   4.3002  a:FA a:00
+   4.3598  h:00! ehv:FA
+   4.4190  a:FA a:00
+   4.4785  h:00! ehv:FA
+   4.5377  a:FA a:00
+   4.5973  h:00! ehv:FA e:~
+   4.6565  a:FA a:00
+   4.7161  h:00! ehv:FA e:~
+   4.7752  a:FA a:00
+   4.8348  h:00! ehv:FA
+   4.8940  a:FA a:00
+   4.9536  h:00! ehv:FA e:~
+who sends, last 5 s: {('EOS123',): 11, ('AUTO124',): 42, ('EOS123', 'HT118', 'EVAC201'): 39, ('HT118', 'EVAC201'): 2, ('HT118',): 30, ('EOS123', 'EVAC201'): 1}
+bytes seen by the adapter: {'00': 84, 'FA': 64, 'F0': 3, 'FF': 9, 'FD': 1, 'F9': 1, 'FB': 1, 'EA': 2, 'F2': 2}
+
+## damaged_h8 - A message of EVAC is damaged on the way.
+  13.0009  f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:F1 f:00 f:02 f:63 f:FF f:9C f:00
+  13.0477  f:25 f:00 v:00 v:F1 v:02 v:44 v:0A v:B8 v:~ h:00!
+  13.0759  v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:F1 v:02 v:63 v:01 v:9A v:~
+  13.1217  v:00 v:21 a:24 a:00 h:00 h:22 e:00 e:20 e:~ f:25 f:00 v:00 v:F1 v:02 v:67 v:00 v:97
+  13.1717  v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00
+    13.005  turns: 21 24 22 20
+    13.026  FIS   sends 63FF  report the vacuum state
+    13.048  turns: 25
+    13.053  DAMAGED message: 440A
+    13.077  turns: 21 24 22 20 25
+    13.100  EVAC  sends 6301  vacuum: DP BACK
+    13.123  turns: 21 24 22 20 25
+    13.150  EVAC  sends 6700  airlock state
+    13.173  quiet: 117 turns in 0.62 s, order 21 24 22 20 25
+drivers of several boards on at once: [(13.0614, ('AUTO124', 'HT118'), 'fight')]
+
+## damaged_fis - A message of FIS is damaged on the way.
+  13.0009  f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:F1 f:00 f:02 f:6F f:2A f:6D f:00 v:00! aeh:~ e:~ f:F1 f:00 f:02 f:6F f:22 f:6D f:00
+  13.0613  f:25 f:00 v:00 v:21 a:F1 a:00 a:08 a:EF a:21 a:01 a:02 a:04 a:99 a:06 a:16 a:2C a:00
+  13.0978  a:24 a:00 h:00 h:22 e:00 e:F1 e:08 e:EF e:22 e:01 e:02 e:03 e:99 e:07 e:19 e:28
+  13.1343  e:00 e:20 f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00
+    13.005  turns: 21 24 22 20
+    13.026  DAMAGED message: 6F2A
+    13.039  FIS   sends 6F22  report your version
+    13.061  turns: 25 21
+    13.070  AUTO  sends EF21 0102 0499 0616  version
+    13.098  turns: 24 22
+    13.106  EOS   sends EF22 0102 0399 0719  version
+    13.135  quiet: 71 turns in 0.36 s, order 20 25 21 24 22
+drivers of several boards on at once: [(13.0353, ('HT118', 'EVAC201'), 'fight')]
+
+## repeats_evac - EVAC's message is damaged for all boards, 12 times.
+EVAC  EVAC201  {'LOST, F9s garbled': 12}
+
+## repeats_ht - HT's message is damaged for all boards, both versions.
+HT    HT118    {'LOST, F9s garbled': 12}
+HT    HT121    {'LOST, F9s garbled': 12}
+
+## repeats_eos - EOS's message is damaged for all boards, both versions.
+EOS   EOS123   {'LOST, F9s garbled': 12}
+EOS   EOS134   {'LOST, F9s garbled': 12}
+
+## repeats_fis - FIS's message is damaged for all boards.
+FIS   FIS132   {'repeated, F9s garbled': 12}
+
+## one_deaf_refuses - Only one board hears the message badly. Do the others carry it out twice?
+FIS sends, only EVAC hears it wrong:
+    13.005  turns: 21 24 22 20
+    13.026  FIS   sends 6F22  report your version
+    13.036  REFUSED (F9) 1 times, repeated each time: 6F22  report your version (again)
+    13.062  turns: 25 21
+    13.071  AUTO  sends EF21 0102 0499 0616  version
+    13.099  turns: 24 22
+    13.110  EOS   sends EF22 0102 0399 0719  version
+    13.139  turns: 20 25 21
+    13.153  AUTO  sends EF21 0102 0499 0616  version
+    13.181  turns: 24 22
+    13.192  EOS   sends EF22 0102 0399 0719  version
+    13.221  quiet: 73 turns in 0.37 s, order 20 25 21 24 22
+EOS sends, only EVAC hears it wrong:
+    13.005  turns: 21 24 22 20
+    13.026  FIS   sends 0005  set kV code
+    13.048  turns: 25 21 24 22
+    13.069  EOS   sends 4704  beam blanked, kV change going on
+    13.079  REFUSED (F9)
+    13.085  turns: 20 25 21 24 22
+    13.109  EOS   sends 4704  beam blanked, kV change going on (again)
+    13.132  turns: 20 25 21 24 22
+    13.157  EOS   sends 6000  kV change: start
+    13.180  turns: 20 25 21 24 22
+    13.206  EOS   sends 4704  beam blanked, kV change going on
+    13.229  turns: 20 25 21 24 22
+    13.255  EOS   sends 9000 0800  fast focus coil now
+    13.280  turns: 20 25 21 24 22
+    13.306  EOS   sends 4804  lens reset started
+    13.329  turns: 20 25 21 24 22
+    13.355  EOS   sends 8A00 0800  stigmator X now
+    13.380  turns: 20 25 21 24 22
+    13.406  EOS   sends 8B00 0800  stigmator Y now
+    13.431  quiet: 33 turns in 0.17 s, order 20 25 21 24 22
+
+## hung_auto - The AUTO program hangs, its bus driver still works.
+AUTO hangs at 13.00 s. First F9 after 42 messages of the PC
+  15.1123  f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 e:~ f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F f:99 f:F6 f:00 a:F9 a:00 f:F1 f:00 f:02 f:6F
+    15.454  REFUSED (F9) 50 times in 0.71 s, repeated each time: 6F99  report your version (again)
+
+## long_message - 1400 with 10 bytes: only boards with room for it take part.
+status 0
+  13.0009  f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:F1 f:00 f:0A f:14 f:00 f:00 f:01 f:00 f:02 f:00 f:03 f:00 f:04 f:D8 f:00
+  13.0561  f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:F1 e:0A e:94 e:00 e:00 e:01 e:00 e:02 e:00 e:03 e:00 e:04 e:58
+  13.1066  e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 h:~ e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00 h:00 h:22 e:00 e:20 f:25 f:00 v:00 v:21 a:24 a:00
+    13.005  turns: 21 24 22 20
+    13.026  FIS   sends 1400 0001 0002 0003 0004  scan rotation, all values
+    13.056  turns: 25 21 24 22
+    13.076  EOS   sends 9400 0001 0002 0003 0004  scan rotation now
+    13.108  quiet: 78 turns in 0.39 s, order 20 25 21 24 22
+
+## unplugged - The cable between FIS and the rest is pulled: every board on its own.
+FIS off the bus at 12.00 s
+  11.9812  a:24 a:00 h:00 h:22 e:00 e:20 e:~ f:25 f:00 v:00 v:21 v:~ a:24 a:00 h:00 h:22 e:00 e:20 e:~
+  12.0377  e:00 e:20 e:~
+  12.0565  e:00 e:20 e:~
+  12.0752  e:00 e:20
+  12.0940  e:00 e:20
+  12.1127  e:00 e:20
+  12.1315  e:00 e:20 e:~
+  12.1502  e:00 e:20 e:~
+  12.1690  e:00 e:20 e:~
+  12.1877  e:00 e:20 e:~
+  12.2065  e:00 e:FA e:~
+  12.2655  a:3A!
+  12.3201  e:00 e:FA e:~ a:FA a:00
+  12.3846  e:00! ehv:F0 h:~
+  12.4437  a:FA a:00
+  12.5034  e:00! ehv:~ hv:~
+  12.5551  a:FA a:00
+  12.6149  e:00! ehv:E0 hv:~ h:~
+  12.6739  a:FA a:00
+  12.7336  e:00! ehv:E0 hv:~
+  12.7926  a:FA a:00
+  12.8524  e:00! ehv:FA h:~
+later:
+  14.5146  h:00! ehv:FA
+  14.5739  a:FA a:00
+  14.6333  h:00! ehv:FA
+  14.6926  a:FA a:00
+  14.7521  h:00! ehv:FA e:~
+  14.8114  a:FA a:00
+  14.8709  h:00! ehv:FA e:~
+  14.9301  a:FA a:00
+  14.9896  h:00! ehv:FA
+

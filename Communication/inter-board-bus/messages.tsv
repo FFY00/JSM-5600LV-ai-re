@@ -1,0 +1,330 @@
+# Messages on the RS485 bus between the boards. Tab separated: code	name	sender	boards that act on it	parameters	answer	remarks
+# code: first two bytes, x = any digit. The most exact code wins. PC = the PC program, sent for it by FIS. FIS stores nearly every report for the PC.
+# nn = value in the second byte, vvvv = second word. Versions in the remarks: e old/new = EOS V1.23/V1.34, HT V1.18/V1.21, LV V1.04/V1.07.
+## Requests to EOS (column, scan, detectors)
+00xx	set kV code	PC, AUTO	EOS, HT	nn = kV code	EOS: 4704, 6000, then lens reset	HT only stores it and changes at 6000
+04xx	gun tilt X	PC	EOS	nn	84nn	
+05xx	gun shift X	PC	EOS	nn	85nn	
+06xx	gun tilt Y	PC	EOS	nn	86nn	
+07xx	gun shift Y	PC	EOS	nn	87nn	
+0800	condenser CL1	PC	EOS	vvvv	8800	
+0801	condenser CL1, relative	PC	EOS	vvvv signed	8800	only V1.34 acts
+0900	objective, coarse	PC	EOS	vvvv	8900	
+0901	objective, fine	PC	EOS	vvvv	8901	
+0A00	stigmator X	PC	EOS	vvvv	8A00	
+0B00	stigmator Y	PC	EOS	vvvv	8B00	
+0Cxx	dynamic focus amount	PC	EOS	nn		
+0Dxx	magnification code	PC	EOS	nn = 00-87	8Dnn	
+0E00	image shift X	PC	EOS	vvvv	8E00	
+0E01	image shift X and Y	PC	EOS	two words	8E00, 8F00	6 bytes
+0F00	image shift Y	PC	EOS	vvvv	8F00	
+1000	fast focus coil	PC	EOS	vvvv	9000	
+11xx	focus coil alignment X	PC	EOS	nn	91nn	
+12xx	focus coil alignment Y	PC	EOS	nn	92nn	
+1400	scan rotation, all values	PC	EOS	four words	9400	10 bytes
+140x	scan rotation, one value	PC	EOS	vvvv	940x	1401-1404
+15xx	contrast	PC	EOS	vvvv	9500	
+16xx	brightness	PC	EOS	vvvv	9600	
+17xx	shadow contrast	PC	EOS	vvvv	9700	
+18xx	COMPO brightness	PC	EOS	vvvv	9800	
+2xxx	change by a step	PC	EOS	nn signed	same as without the 2	first digit 0 + 2. HT acts on 22 and 23
+30xx	change by a step, 10	PC	EOS	nn signed	90vvvv	first digit 1 + 2
+31xx	change by a step, 11	PC	EOS	nn signed	91	
+32xx	change by a step, 12	PC	EOS	nn signed	92	
+35xx	change by a step, 15	PC	EOS	nn signed	95	
+36xx	change by a step, 16	PC	EOS	nn signed	96	
+37xx	change by a step, 17	PC	EOS	nn signed	97	
+38xx	change by a step, 18	PC	EOS	nn signed	98	
+22xx	bias coarse, one step	PC	HT	00 down, 01 up	82nn	
+23xx	bias fine, one step	PC	HT	00 down, 01 up	83nn	
+3Dxx	move the image at an angle	PC	EOS	vvvv = degrees	8E00, 8F00, 3DFF	
+3DFF	image move ended	EOS				
+3Exx	how to change kV	PC	EOS, AUTO	00 or 01	3E80, 3E81	
+3E8x	kV change method set	EOS				
+47xx	blank the beam	PC	EOS	00 unblank, 01 blank	4702, 4704	
+4702	beam on	EOS	AUTO			
+4704	beam blanked, kV change going on	EOS	AUTO			
+4801	reset all lenses	PC	EOS		4804, 4802, 4702	
+4811	reset the objective	PC	EOS		4814, 4812	V1.34 also 4702
+4802	lens reset finished	EOS				
+4804	lens reset started	EOS				
+4812	objective reset finished	EOS				
+4814	objective reset started	EOS				
+4900	focus wobbler off	PC	EOS		4902 after 2 s	
+4901	focus wobbler on	PC	EOS		4904	
+4902	focus wobbler is off	EOS				
+4904	focus wobbler is on	EOS				
+4A0x	dynamic focus	PC	EOS	0 off, 1 on	4A02, 4A04	
+4A02	dynamic focus is off	EOS				
+4A04	dynamic focus is on	EOS				
+4B0x	scan mode	PC, AUTO	EOS, AUTO, OPTION	0-5	4B80 + mode	V1.34 also 8 and 9
+4B8x	scan mode set	EOS	AUTO	low digit = mode		
+4Cxx	move the image	PC	EOS	direction, speed. 00 = stop	8E00, 8F00, 4CFF	
+4CFF	image move ended	EOS				
+4D0x	focus coil sweep	PC	EOS	0 off, 1 on	4D02, 4D04	
+4D02	focus coil sweep is off	EOS				
+4D04	focus coil sweep is on	EOS				
+4F0x	choose the signal	PC	EOS	signal	4F80 + signal	
+4F1x	choose an option signal	PC	EOS	signal	4F80 + signal	
+4F8x	signal chosen	EOS	HT, AUTO	low digit = signal		4F80 = secondary electrons
+4F9x	option signal chosen	EOS	HT, AUTO			
+500x	backscatter shadow	PC	EOS	0 off, 1 on	5002, 5004	
+5002	backscatter shadow is off	EOS				
+5004	backscatter shadow is on	EOS				
+510x	backscatter segments and gain	PC	EOS	0-7	5180 + value	
+518x	backscatter gain set	EOS, AUTO	EOS			EOS stores it only while AUTO has the outputs
+570x	mains frequency	PC	EOS	0 = 50 Hz, 1 = 60 Hz	5702, 5704	V1.23 only answers
+5702	mains 50 Hz set	EOS	FIS			
+5704	mains 60 Hz set	EOS	FIS			
+5801	stigmators to the table value	PC	EOS		5804	
+5804	stigmators reset	EOS				
+5A00	external scan off	OPTION, PC	EOS		5A02	
+5A01	external scan on	OPTION, PC	EOS		5A04	
+5A02	external scan is off	EOS	OPTION			
+5A04	external scan is on	EOS	OPTION			
+5C0x	picture polarity	PC	EOS, AUTO	0 inverted, 1 normal	5C02, 5C04	
+5C02	polarity inverted	EOS	AUTO			
+5C04	polarity normal	EOS	AUTO			
+6000	kV change: start	EOS	HT, OPTION		HT: 80nn, 82nn, 83nn	OPTION uses it as "EOS has started"
+6800	raw value behind the working distance	EOS		vvvv		
+7202	X-ray input	PC, EOS	OPTION	vvvv = 0, 1. EOS sends it for signal 05 or 06	7202	
+7204	automatic scan variant	PC	EOS, OPTION	vvvv = 0, 1		
+772F	EOS start-up finished	EOS				
+7720	blank and lock	PC	EOS		4704	
+7721	unlock the blanking	PC	EOS			
+7722	blank and lock	PC	EOS		4704	
+77D0	EMP mode off	PC	EOS		77D2	
+77D1	EMP mode on	PC	EOS		77D4	
+77D2	EMP mode is off	EOS				
+77D4	EMP mode is on	EOS				
+790x	chamber scope	PC	EOS	0 off, 1 on	7902, 7904	only V1.34
+7902	chamber scope is off	EOS				only V1.34
+7904	chamber scope is on	EOS				only V1.34
+## Reports of the column values
+84xx	gun tilt X now	EOS, AUTO	EOS	nn		
+85xx	gun shift X now	EOS, AUTO	EOS	nn		
+86xx	gun tilt Y now	EOS, AUTO	EOS	nn		
+87xx	gun shift Y now	EOS, AUTO	EOS	nn		
+8800	condenser now	EOS	AUTO	vvvv		
+8900	objective coarse now	EOS, AUTO	AUTO, EOS	vvvv		
+8901	objective fine now	EOS	AUTO	vvvv		
+8Axx	stigmator X now	EOS, AUTO	AUTO, EOS	vvvv		
+8Bxx	stigmator Y now	EOS, AUTO	AUTO, EOS	vvvv		
+8Cxx	dynamic focus amount now	EOS		nn		sent with 4A01
+8Dxx	magnification now	EOS	AUTO	nn		
+8Exx	image shift X now	EOS		vvvv		
+8Fxx	image shift Y now	EOS		vvvv		
+90xx	fast focus coil now	EOS, AUTO	AUTO, EOS	vvvv		
+91xx	focus coil alignment X now	EOS		nn		
+92xx	focus coil alignment Y now	EOS		nn		
+94xx	scan rotation now	EOS				
+95xx	contrast now	EOS, AUTO	AUTO, EOS	vvvv		
+96xx	brightness now	EOS, AUTO	AUTO, EOS	vvvv		
+97xx	shadow contrast now	EOS		vvvv		
+98xx	COMPO brightness now	EOS		vvvv		
+1F00	working distance	EOS	AUTO	vvvv = 0.1 mm		
+## High voltage and filament
+01xx	filament setting	PC, AUTO	HT	nn	81nn	
+02xx	bias coarse	PC, AUTO	HT	nn	82nn	
+03xx	bias fine	PC, AUTO	HT	nn	83nn	
+4000	HT OFF	PC	HT		4002	
+4001	HT ON, up to 30 kV	PC	HT		4004	dangerous
+4002	HT is off	HT	EOS, AUTO			
+4004	HT is on	HT	EOS, AUTO			
+40F2	host: HT not permitted	PC	EVAC			only with S2-3 ON
+40F4	host: HT permitted	PC	EVAC			only with S2-3 ON
+4101	start gun alignment	PC	AUTO		4104, 4102	HT also sends 4101, see 6180
+4102	gun alignment finished	AUTO				
+4104	gun alignment started	AUTO				
+4191	filament good, answer to 6190	HT				only V1.21
+41A1	filament good, answer to 61A0	HT				only V1.21
+41B1	filament good, answer to 61B0	HT				only V1.21
+6100	no filament current	HT				
+6101	filament current present	HT				
+6180	filament test	PC	HT		4101 or 61FF	
+6190	filament test, second kind	PC	HT		4191 or 61FF	only V1.21
+61A0	filament test, third kind	PC	HT		41A1 or 61FF	only V1.21
+61B0	filament test, fourth kind	PC	HT		41B1 or 61FF	only V1.21
+61FF	filament open	HT				
+62xx	load current	HT	AUTO	nn		
+690x	collector voltage	PC	HT	0 normal, 1 low	6902, 6904	only V1.21
+6902	collector voltage normal	HT				only V1.21
+6904	collector voltage low	HT				only V1.21
+7702	tungsten filament	PC	HT			
+7704	LaB6 filament	PC	HT			
+77C0	LaB6 heating	HT		00nn progress, 01nn reached, 02nn accepted		
+80xx	kV code now	HT	AUTO	nn		
+81xx	filament setting reached	HT	AUTO	nn		V1.21 also sends it when the setting arrives
+82xx	bias coarse now	HT		nn		
+83xx	bias fine now	HT		nn		
+## Vacuum
+4201	start pump-down (EVAC)	PC, FIS	EVAC		4204, 4202	FIS sends it when no PC answers a 4280
+4202	pump-down refused	EVAC				
+4204	pump-down accepted	EVAC				
+4280	may I pump down?	EVAC	FIS		4201 from the PC or FIS	
+42F2	host: pump-down not permitted	PC	EVAC			
+42F4	host: pump-down permitted	PC	EVAC			
+4301	start venting (VENT)	PC	EVAC		4304, 4302	dangerous
+4302	vent refused	EVAC				
+4304	vent accepted	EVAC	LV			LV V1.07 acts, V1.04 does not
+4310	VV2 is about to close	EVAC	LV		4312	only EVAC V2.07 and LV V1.07
+4311	VV2 is about to open	EVAC	LV		4314	only EVAC V2.07 and LV V1.07
+4312	needle put back	LV				only V1.07
+4314	needle opened for the vent option	LV				only V1.07
+4320	vent option off	?	EVAC		4322 (I)	only EVAC V2.07, sender not known
+4321	vent option on	PC	EVAC		4324 (I)	only EVAC V2.07. PC: SetVentMode
+4322	vent option is off	EVAC	LV			only EVAC V2.07 (I) and LV V1.07
+4324	vent option is on	EVAC	LV			only EVAC V2.07 (I) and LV V1.07
+43F2	host: vent not permitted	PC	EVAC			
+43F4	host: vent permitted	PC	EVAC			
+4400	high vacuum mode	PC	EVAC		4402	
+4401	low vacuum mode	PC	EVAC		4404	
+4402	vacuum mode is high	EVAC	HT, LV, AUTO, OPTION			
+4404	vacuum mode is low	EVAC	HT, LV, AUTO, OPTION			
+44F2	host: low vacuum not permitted	PC	EVAC			
+44F4	host: low vacuum permitted	PC	EVAC			
+4501	airlock: pump	PC	EVAC		4504	
+4502	airlock pumping refused	EVAC				
+4504	airlock pumping accepted	EVAC				
+45Fx	host: airlock pumping permission	PC	EVAC	2 no, 4 yes		
+4601	airlock: vent	PC	EVAC			
+4602	airlock vent refused	EVAC				
+4604	airlock vent accepted	EVAC				
+46Fx	host: airlock vent permission	PC	EVAC	2 no, 4 yes		
+6300	vacuum: starting or locked	EVAC	OPTION			
+6301	vacuum: DP BACK	EVAC	OPTION			
+6302	vacuum: PRE EVAC	EVAC	OPTION			
+6303	vacuum: EVAC	EVAC	LV, OPTION			
+6304	vacuum: HT READY	EVAC	LV, OPTION			
+6305	vacuum: VENT	EVAC	LV, OPTION			
+63FF	report the vacuum state	PC	EVAC		4402 or 4404, 630x, 670x	
+6400	no vacuum fault	EVAC				
+64FF	report the vacuum fault	PC	EVAC		64nn	
+64xx	vacuum fault	EVAC		nn = fault code		
+65FF	report the switches S2	PC	EVAC		65nn	
+65xx	switches S2	EVAC		nn, 1 = ON		
+670x	airlock state	EVAC		0-3		
+7400	venting allowed	OPTION, PC	EVAC		7402	
+7401	venting blocked	OPTION, PC	EVAC		7404	
+7402	venting is allowed	EVAC				
+7404	venting is blocked	EVAC				
+7730	SET-H not reached	EVAC				
+7731	SET-H reached	EVAC				
+773F	report SET-H	PC	EVAC		7730, 7731	
+77E0	EVAC front panel off	PC	EVAC			
+77E1	EVAC front panel on	PC, FIS	EVAC			FIS sends it when the PC falls silent
+77F1	force fault 41 or 42	?	EVAC		64nn	dangerous
+77F2	airlock step	?	EVAC			
+780x	stage type request	FIS, PC	EVAC		7880 + type	FIS sends 7800 once after start
+788x	stage type	EVAC				
+78FF	stage type, at start-up	EVAC				
+## Low vacuum pressure
+7100	pressure control manual or automatic	PC, LV	LV	to LV: 0 manual, 1 automatic. From LV: 2, 4	7100	
+7101	pressure search	PC, LV	LV	to LV: 1 start. From LV: 2 stopped, 4 started	7101	
+7102	orifice	PC, LV	LV	to LV: 0 = 800, 1 = 400 um. From LV: 2, 4	7102	
+7103	release a valve lock	PC	LV		7183, 7109	
+7104	air inlet valve VV2	LV, EVAC	EVAC, LV	LV asks: 0 open, 1 close. EVAC reports: 2 open, 4 closed	7104	
+7105	target pressure	PC	LV	vvvv = Pa	7185	
+7106	needle to a position	PC	LV	00nn	7186	
+7107	chamber pressure	LV		vvvv = Pa		
+7108	pressure direction	LV		0001 up, FFFF down, 0000 settled		
+7109	needle motor cut off	LV		1 cut off, 0 cleared		
+710A	automatic control timed out	LV				
+710B	too many reversals	LV		vvvv = target		
+7116	needle one step	PC	LV	0001 up, 00FF down	7186	
+7140	write a table entry	PC	LV	entry, gauge code, needle		
+7141	read the table	PC	LV	entry, FF = all	71C1, 71CF	
+7142	learning run	PC, LV	LV	01 on, 00 off. From LV: 04, 02	7142	
+7143	time limit off	PC, LV	LV	01 off, 00 on. From LV: 04, 02	7143	
+7183	valve lock released	LV				
+7185	target pressure accepted	LV	EVAC	vvvv. 1 keeps VV2 closed		
+7186	needle position	LV		00nn		
+71C1	table entry	LV		entry, gauge code, needle		
+71CF	end of the table	LV				
+## Automatic functions
+1Bxx	contrast and brightness target	PC	AUTO			
+1Dxx	working distance correction	PC	AUTO	nn, mm (I)		
+3Fxx	working distance from the Z sensor	AUTO		nn = mm		
+5201	automatic contrast and brightness	PC	AUTO		5204, 5202	
+5202	automatic contrast finished	AUTO				
+5204	automatic contrast started	AUTO				
+5301	automatic focus	PC	AUTO		5304, 5302	
+5302	automatic focus finished	AUTO				
+5304	automatic focus started	AUTO				
+5401	automatic stigmator	PC	AUTO		5404, 5402	
+5402	automatic stigmator finished	AUTO				
+5404	automatic stigmator started	AUTO				
+55xx	options for automatic chains	PC	AUTO			
+56xx	picture freeze	PC		handled by FIS (I)		
+5900	line scan off	PC	AUTO		5902	
+5901	line scan on	PC	AUTO, EOS		5904, 6Bnn	EOS prepares the automatic scan
+5902	line scan is off	AUTO, PC	EOS			
+5904	line scan is on	AUTO				
+59FF	line scan: next block	PC	AUTO		6Bnn	
+5B01	stop gun alignment	PC	AUTO			
+5B04	end of gun alignment	AUTO				meaning open
+5D00	give the outputs back	AUTO	EOS		5D02	
+5D01	give me the outputs	AUTO	EOS		5D04	
+5D02	EOS has the outputs	EOS	AUTO			AUTO waits for this
+5D04	AUTO has the outputs	EOS	AUTO			AUTO waits for this
+5E0x	automatic functions before a photo	PC	AUTO	1 focus, 2 contrast, 3 both	5E04, 5E02	
+5E02	photo functions finished	AUTO				same code as a request
+5E04	photo functions started	AUTO				
+6Bxx	line scan data	AUTO		line, block, 16 samples		18 or more bytes
+6Exx	dump of internal values	PC, AUTO	AUTO			
+## Calibration
+1E0x	calibration value	PC	EOS, AUTO	EOS 00-04 and 08-0B, AUTO 05-07 and 0C-0F	1E8x	V1.34 also answers 08-0B
+1E1x	calibration run	PC	AUTO	10 bias, 12 focus, 13 video, 14 Z sensor, 15 and 16 wobble	1E1x	
+1E8x	calibration value set	EOS, AUTO				
+1F01	bias table entry, tungsten	PC, HT	HT, AUTO	three words	1F01	8 bytes
+1F02	store the bias, tungsten	PC	HT		1F01	
+1F0A	bias table entry, LaB6	PC, HT	HT	three words	1F0A	8 bytes
+1F0B	store the bias, LaB6	PC	HT		1F0A	
+1F03	focus coil alignment table	PC, EOS	EOS, AUTO		1F03	
+1F04	focus coil alignment position	PC, EOS	EOS, AUTO		1F04	
+1F05	focus coil alignment, store	PC, EOS	EOS, AUTO		1F05	
+1F06	stigmator table	PC, EOS	EOS, AUTO		1F06	
+1F07	stigmator table position	PC, EOS	EOS, AUTO		1F07	
+1F08	stigmator table, store	PC, EOS	EOS, AUTO		1F08	
+1F09	set the working distance	PC	EOS, AUTO	vvvv = mm	1F09 01	
+1F82	bias from the table, tungsten	PC	HT		82nn, 83nn	
+1F8B	bias from the table, LaB6	PC	HT		82nn, 83nn	
+## Accessories (ACU board, address 32)
+7200	X-ray and beam position scan	PC, OPTION	OPTION	0 off, 1 on. Answer 2, 4	7200, 5A01	
+7201	scan shape	PC, OPTION	OPTION	0 line, 1 spot, 2 area. Answer 80-82	7201	
+7203	scan signal	PC, OPTION	OPTION	0-2. Answer 80-82	7203	
+721x	scan gain or offset, set	PC	OPTION	vvvv	729x	0-3: gain H, V, offset H, V
+722x	scan gain or offset, change	PC	OPTION	signed byte	729x	
+723x	scan positions	PC	OPTION			
+729x	scan gain or offset now	OPTION		vvvv		
+7300	probe current cup out	PC	OPTION		7302	
+7301	probe current cup in	PC	OPTION		7304	
+7302	probe current cup is out	OPTION				
+7304	probe current cup is in	OPTION				
+7314	probe current cup put in by hand	OPTION				
+73EF	probe current cup warning	OPTION				
+7500	external scan unit off	PC	OPTION		5A00, 7502	
+7501	external scan unit on	PC	OPTION		5A01, 7504	
+7502	external scan unit is off	OPTION				
+7504	external scan unit is on	OPTION				
+751x	external scan channel	PC	OPTION	0-2	759x	
+752x	external channels asking	OPTION		bits		
+759x	external channel chosen	OPTION				
+75EF	external scan refused	OPTION				
+760x	DMASW line	PC	OPTION	0 low, 1 high		
+72FF	option present: BCX	OPTION				
+73FF	option present: PCD	OPTION				
+74FF	option present: VSITF	OPTION				
+75FF	option present: ESITF	OPTION				
+76FF	option present: DMASW	OPTION				
+990x	area X limits	PC	OPTION	vvvv		
+9A0x	area Y limits	PC	OPTION	vvvv		
+## Versions
+6F00	report your version	PC	AUTO		EF21	
+6F22	report your version	PC	EOS		EF22	
+6F24	report your version	PC	HT		EF24	
+6F25	report your version	PC	EVAC		EF25	
+6F31	report your version	PC	LV		EF31	
+6F32	report your version	PC	OPTION		EF32	
+6Fxx	report your version	PC				AUTO seems to answer every 6F
+EFxx	version	all		nn = address, version, date		8 bytes

@@ -5,6 +5,9 @@
    phi/1024 (define TMR_FULL before including for compare A and B, all internal clocks and both
    clear modes), FRT compare A at phi/32, SCI0 transmit timing, A/D scan. No SCI receive, no SCI1,
    no external interrupts, no watchdog. Cycle counts are approximate.
+   Define SCI_FULL for SCI0 at bit level: double-buffered transmitter, receiver with overrun and
+   framing errors, speed from SMR and BRR. A wrapper around the board file sets sci_rxd to the level
+   on pin RxD and reads sci_txd() for pin TxD (see Communication/inter-board-bus/tools/node.c).
 
    The board file must define these, all static:
      void board_reset(void);              called at the end of emu_init
@@ -31,10 +34,31 @@ typedef struct {double t; int kind,a,b;} Ev; Ev ev[NL]; int nev;
 static double now(void){return cyc/PHI;}
 static void lg(int k,int a,int b){ if(nev<NL){ev[nev].t=now();ev[nev].kind=k;ev[nev].a=a;ev[nev].b=b;nev++;} }
 static u16 ocra=0xffff; static u64 t0base,t1base,frbase,txdone,addone; static int t0run,t1run; static u8 tseen[2]; /* compare matches already flagged in this period */
+#ifdef SCI_FULL
+int sci_rxd=1; static int tsr,tdre,rbit,rsr,sflag; static u64 tstart,rnext;   /* sflag: RDRF 40, ORER 20, FER 10; tsr -1 = idle */
+static u64 sci_bit(void){ return (u64)(32*(M[0xFFD9]+1))<<2*(M[0xFFD8]&3); }  /* cycles per bit */
+int sci_txd(void){ if(tsr<0) return 1; int n=(cyc-tstart)/sci_bit(); return n==0?0:n<9?tsr>>(n-1)&1:1; }
+static void sci_tick(void){ u64 b=sci_bit();
+  if(tsr>=0&&cyc>=tstart+10*b) tsr=-1;
+  if(tsr<0&&!tdre&&(M[0xFFDA]&0x20)){ tsr=M[0xFFDB]; tdre=1; tstart=cyc; }
+  if(!(M[0xFFDA]&0x10)){ rbit=-1; return; }
+  if(rbit==-1){ if(!sci_rxd){ rbit=0; rsr=0; rnext=cyc+b/2; } return; }
+  if(rbit==-2){ if(sci_rxd) rbit=-1; return; }                                /* after a missing stop bit: wait for idle */
+  if(cyc<rnext) return;
+  rnext+=b;
+  if(rbit==0) rbit=sci_rxd?-1:1;
+  else if(rbit<9) rsr|=sci_rxd<<(rbit++-1);
+  else { rbit=sci_rxd?-1:-2;
+    if(sflag&0x40) sflag|=0x20; else { M[0xFFDD]=rsr; sflag|=sci_rxd?0x40:0x10; } } }
+#endif
 static u8 rd8(u16 a){
   if(a<0xFF88) return M[a];
   switch(a){
+#ifdef SCI_FULL
+   case 0xFFDC: return (M[a]&3)|(tdre?0x80:0)|sflag|(tsr<0&&tdre?4:0);
+#else
    case 0xFFDC: return (M[a]&0x7f)|(cyc>=txdone?0x80:0)|4;
+#endif
    case 0xFFCC: return t0run?(u8)((cyc-t0base)/1024):M[a];
    case 0xFFD4: return (u8)((cyc-t1base)/1024);
   } return board_read(a,M[a]); }
@@ -48,7 +72,11 @@ static void wr8(u16 a,u8 v){
    case 0xFF94: if(!(M[0xFF97]&0x10))ocra=(ocra&0xff)|v<<8; break; /* OCRS selects OCRA/OCRB at the same address */
    case 0xFF95: if(!(M[0xFF97]&0x10))ocra=(ocra&0xff00)|v; break;
    case 0xFFDB: txdone=cyc+10240; break;
+#ifdef SCI_FULL
+   case 0xFFDC: if(!(v&0x80))tdre=0; sflag&=v; break;
+#else
    case 0xFFDC: v=(v&M[a])|(v&7); break;
+#endif
    case 0xFFE8: if((v&0x20)&&!(M[a]&0x20))addone=cyc+122*4; v=(v&0x7f)|(M[a]&v&0x80); break;
   } M[a]=v; }
 static u16 rd16(u16 a){a&=~1;return rd8(a)<<8|rd8(a+1);} static void wr16(u16 a,u16 v){a&=~1;wr8(a,v>>8);wr8(a+1,v);}
@@ -119,6 +147,9 @@ static void irq(int vec){push(pc);push(getccr()<<8|getccr());I_=1;pc=M[2*vec]<<8
 void emu_init(const u8*rom,int n){memset(M,0xff,0xC000);memcpy(M,rom,n>0xC000?0xC000:n);memset(M+0xC000,0,0x4000);memset(R,0,sizeof R);
   M[0xFFC9]=0x10;M[0xFFD1]=0x10;M[0xFFDC]=0x84;M[0xFFD9]=0xff;M[0xFFCA]=M[0xFFCB]=0xff;
   nev=0;cyc=0;icount=0;bad=0;t0base=t1base=frbase=0;txdone=0;addone=0;I_=1;pc=M[0]<<8|M[1];
+#ifdef SCI_FULL
+  tsr=rbit=-1;tdre=1;sflag=0;sci_rxd=1;
+#endif
   board_reset();}
 #ifdef TMR_FULL /* t = address of TCR; assumes STCR = 0 */
 static void tmr(u16 t,u64*base){ static const int pre[8]={0,8,64,1024}; int p=pre[M[t]&7],clr=M[t]>>3&3; if(!p)return;
@@ -135,11 +166,20 @@ double emu_run(double secs){ u64 endc=cyc+(u64)(secs*PHI);
       else if((M[0xFFC8]&0x80)&&(M[0xFFC9]&0x80))irq(20);
       else if((M[0xFFD0]&0x40)&&(M[0xFFD1]&0x40))irq(22);
       else if((M[0xFFD0]&0x80)&&(M[0xFFD1]&0x80))irq(23);
+#ifdef SCI_FULL
+      else if((M[0xFFDA]&0x40)&&(sflag&0x30))irq(27);
+      else if((M[0xFFDA]&0x40)&&(sflag&0x40))irq(28);
+      else if((M[0xFFDA]&0x80)&&tdre)irq(29);
+#else
       else if((M[0xFFDA]&0x80)&&cyc>=txdone)irq(29);
+#endif
       else if((M[0xFFE8]&0xC0)==0xC0)irq(35);
     }
     board_step();
     cyc+=(u64)step()*speed;
+#ifdef SCI_FULL
+    sci_tick();
+#endif
 #ifdef TMR_FULL
     tmr(0xFFC8,&t0base); tmr(0xFFD0,&t1base);
 #else

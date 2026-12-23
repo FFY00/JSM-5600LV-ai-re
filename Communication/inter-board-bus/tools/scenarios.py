@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Situations on the bus, played with several real firmwares on one wire (cobus.py).
+
+  scenarios.py             run all, several at a time (about a minute)
+  scenarios.py NAME ...    run these
+  scenarios.py --capture FILE NAME    also write what a listening adapter receives, for Tools/busdecode.py
+"""
+import os, subprocess, sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'Tools')]
+P = lambda *a: print(*a, flush=True)
+BASE = ('FIS132', 'AUTO124')
+OLD = BASE + ('EOS123', 'HT118', 'EVAC201')                 # terminus' versions
+NEW = BASE + ('EOS134', 'HT121', 'EVAC201')                 # Filipe's, EVAC V2.01 in place of the bad dump
+W = None
+
+
+def wire(*names, until=None, secs=9):
+    global W
+    import cobus
+    W = cobus.Wire(*names)
+    W.run(secs)
+    return W
+
+
+def text(w, t0, t1=1e9, marks=True):
+    """Bytes as an adapter sees them, a new line after 6 ms of silence. The sender's letter is in front."""
+    L = {'FIS': 'f', 'AUT': 'a', 'EOS': 'e', 'HT1': 'h', 'EVA': 'v', 'LV1': 'l', 'ACU': 'o'}
+    out, last, line = [], None, ''
+    for t, b, who in w.tap.out:
+        if not t0 <= t < t1: continue
+        if last is None or t - last > .006: out.append(line); line = '%9.4f ' % t
+        s = '~' if b is None else '%02X' % b if b >= 0 else '%02X!' % (-b - 1)
+        line += ' ' + (''.join(L[x[:3]] for x in who) + ':' if marks else '') + s; last = t
+    return '\n'.join(out[1:] + [line])
+
+
+def decoded(w, t0=0, t1=1e9, every=False):
+    import busdecode as bd
+    d, items = bd.Decoder(), []
+    for t, b, _ in w.tap.out:
+        if b is not None: items += d.feed(t, b if b >= 0 else -b - 1)
+    items += d.flush()
+    return '\n'.join(bd.lines([i for i in items if t0 <= (i.t or 0) < t1], every))
+
+
+def pc(w, *b):
+    """A message from the PC, through SCSI command C0 of FIS."""
+    m = w['FIS'].m
+    m.sc = c = {'cdb': [0xC0, 0, 0, 0, len(b) + 1, 0], 'out': bytes(b) + b'\0', 'in': b'', 'took': 0}
+    m.ints |= 0x80
+    ok = w.run(3, lambda: 'done' in c)
+    m.sc = None
+    return c.get('status') if ok else 'no answer'
+def pc_alive(w): m = w['FIS'].m; m.sc = c = {'cdb': [2, 0, 0, 0, 0, 0], 'out': b'', 'in': b'', 'took': 0}; m.ints |= 0x80; w.run(1, lambda: 'done' in c); m.sc = None
+
+
+def rounds(w, t0):
+    t = [a for a, b, who in w.tap.out if a > t0 and who[:1] == ('FIS132',) and b not in (0, None) and 0x20 <= b < 0x80]
+    d = sorted(b - a for a, b in zip(t, t[1:]))
+    return 'one round: %.1f ms (median of %d)' % (1000 * d[len(d) // 2], len(d))
+
+
+def searches(w, t0=0):
+    """Times at which FIS begins a full search or a short log-in."""
+    b = [(t, v, who) for t, v, who in w.tap.out if v not in (0, None) and who[:1] == ('FIS132',) and t >= t0]
+    full = [b[i][0] for i in range(len(b) - 1) if b[i][1] == 0xFB and b[i + 1][1] == 0x22 and (i == 0 or b[i - 1][1] == 0xFA)]
+    return full
+
+
+# ---- normal running
+def start_terminus():
+    """Power-on, terminus' versions with LV and ACU."""
+    w = wire(*OLD, 'LV104', 'ACU108', secs=14)
+    P('before FIS is ready (0 to 0.5 s):'); P(text(w, 0, .5))
+    t = next(t for t, b, who in w.tap.out if b == 0xFB); f = next(t for t, b, who in w.tap.out if b == 0xFD)
+    P('search:'); P(text(w, t - .02, t + .07)); P('  ... up to FB 7F ...'); P(text(w, f - .02, f + .1))
+    P('running:'); P(text(w, 13, 13.12)); P(rounds(w, 12))
+    P('drivers of two boards on at the same time after the log-in:', sum(o[0] > f for o in w.overlap))
+def start_filipe():
+    """Power-on, Filipe's versions of EOS, HT and LV."""
+    w = wire(*NEW, 'LV107', secs=14)
+    f = next(t for t, b, who in w.tap.out if b == 0xFD); P(text(w, f - .02, f + .1)); P(decoded(w, f, 14)); P(rounds(w, 12.5))
+def messages_terminus():
+    """All messages of the first seconds, decoded."""
+    w = wire(*OLD, 'LV104', 'ACU108', secs=14); f = next(t for t, b, who in w.tap.out if b == 0xFD); P(decoded(w, f))
+def round_time():
+    """Length of a quiet round for different sets of boards."""
+    for s in (OLD, OLD + ('LV104',), OLD + ('LV104', 'ACU108')):
+        w = wire(*s, secs=13); P(len(s), 'boards,', rounds(w, 12))
+def request():
+    """Version requests from the PC: how fast is the answer?"""
+    w = wire(*OLD, 'LV104', 'ACU108', secs=13)
+    for a in (0x22, 0x24, 0x21, 0x25, 0x31, 0x32):
+        t = w.now; P('PC sends 6F%02X, SCSI status %s' % (a if a != 0x21 else 0, pc(w, 0x6F, a if a != 0x21 else 0))); w.run(.4); P(decoded(w, t))
+
+
+# ---- faults
+def missing_board():
+    """HT has no power at the start."""
+    w = wire(*[n for n in OLD if n != 'HT118'], secs=9); P(text(w, 8.4, 8.8))
+def missing_evac():
+    w = wire(*[n for n in OLD if n != 'EVAC201'], secs=9); P(text(w, 8.4, 8.8))
+def missing_eos():
+    w = wire(*[n for n in OLD if n != 'EOS123'], secs=9); P(text(w, 8.4, 8.8))
+def missing_auto():
+    w = wire(*[n for n in OLD if n != 'AUTO124'], secs=9); P(text(w, 8.4, 8.8))
+def optional_dies():
+    """LV loses power in service, and comes back 4 s later."""
+    w = wire(*OLD, 'LV104', secs=12); n = w['LV']; n.on = False; t = w.now; w.run(4)
+    P('LV off at %.2f s' % t); P(text(w, t, t + .5)); P('later:'); P(text(w, t + 3.6, t + 4))
+    n.on = True; n.reset(); t = w.now; w.run(5); P('LV on again at %.2f s' % t); P(text(w, t, t + .4)); P(rounds(w, t + 4))
+def board_resets():
+    """EVAC restarts in service, for example by its reset button."""
+    w = wire(*OLD, secs=12); t = w.now; w['EVAC'].reset(); w.run(4); P('EVAC reset at %.2f s' % t); P(decoded(w, t))
+def fis_resets():
+    """FIS restarts, the others keep running."""
+    w = wire(*OLD, secs=12); t = w.now; w['FIS'].reset(); w.run(9); P('FIS reset at %.2f s' % t); P(text(w, t - .05, t + .8)); P(decoded(w, t + 5))
+def fis_dead():
+    """No FIS at all."""
+    w = wire(*OLD[1:], secs=6); P(text(w, 4, 5))
+    c = Counter(who for t, b, who in w.tap.out if b not in (None, 0) and t > 1); P('who sends, last 5 s:', dict(c))
+    P('bytes seen by the adapter:', dict(Counter('%02X' % (b if b >= 0 else -b - 1) for t, b, who in w.tap.out if b is not None and t > 1)))
+
+
+def hurt_once(w, sender, nth):
+    """Invert the 4th data bit of the nth byte after the next F1 of this sender."""
+    st = {'n': None, 'done': False, 'prev': 1, 'k0': 0}
+    def f(w, line, who):
+        if st['done'] or who[:1] != [w[sender].name]: return line
+        o = w.tap.out
+        if st['n'] is None:
+            if o and o[-1][1] == 0xF1 and w.now - o[-1][0] < .0012: st['n'] = len(o)
+            else: return line
+        if len(o) == st['n'] + nth and w.tap.n is not None:
+            if 16 <= w.tap.n < 20: line ^= 1
+            if w.tap.n >= 20: st['done'] = True; st['t'] = w.now
+        return line
+    w.hurt = f; return st
+def damaged_h8():
+    """A message of EVAC is damaged on the way."""
+    w = wire(*OLD, secs=13); st = hurt_once(w, 'EVAC', 2); t = w.now
+    pc(w, 0x63, 0xFF); w.run(.8); P(text(w, t, t + .8)); P(decoded(w, t))
+    P('drivers of several boards on at once:', [(round(a, 4), who, 'fight' if x else 'same level') for a, b, who, x in w.overlap if a > t])
+def damaged_fis():
+    """A message of FIS is damaged on the way."""
+    w = wire(*OLD, secs=13); st = hurt_once(w, 'FIS', 3); t = w.now
+    pc(w, 0x6F, 0x22); w.run(.5); P(text(w, t, t + .5)); P(decoded(w, t))
+    P('drivers of several boards on at once:', [(round(a, 4), who, 'fight' if x else 'same level') for a, b, who, x in w.overlap if a > t])
+TESTS = {'EVAC': (0x64, 0xFF), 'HT': (0x02, 0x55), 'EOS': (0x47, 0x00), 'FIS': (0x6F, 0x77), 'AUTO': (0x4B, 0x80)}
+def _repeats(sender, boards, n=12):
+    'A two-byte message of this sender is damaged for every board, n times. How often is it repeated?'
+    w = wire(*boards, secs=13); q, bad = TESTS[sender], Counter(); seen = []
+    import busdecode as bd
+    for k in range(n):
+        t = w.now; st = hurt_once(w, sender, 3 if sender in ('FIS', 'AUTO') else 2); pc(w, *q); w.run(.3 + k * .0021); w.hurt = None
+        if not st['done']: bad['no message'] += 1; continue
+        d = bd.Decoder([]); it = []
+        for a, b, _ in w.tap.out:
+            if a > t and b is not None: it += d.feed(a, b if b >= 0 else -b - 1)
+        i = next((i for i, x in enumerate(it) if x.text.startswith('DAMAGED')), None)
+        if i is None: bad['?'] += 1; continue
+        hit = it[i].data; want = list(hit); want[-2] ^= 8
+        again = any(x.kind == 'message' and list(x.data) == want for x in it[i + 1:]); f9 = any(x.kind == 'refused' for x in it[i + 1:])
+        bad[('repeated' if again else 'LOST') + (', F9 readable' if f9 else ', F9s garbled')] += 1
+    P('%-5s %-8s' % (sender, w[sender].name), dict(bad))
+def repeats_evac():
+    """EVAC's message is damaged for all boards, 12 times."""
+    _repeats('EVAC', OLD)
+def repeats_ht():
+    """HT's message is damaged for all boards, both versions."""
+    _repeats('HT', OLD); _repeats('HT', NEW)
+def repeats_eos():
+    """EOS's message is damaged for all boards, both versions."""
+    _repeats('EOS', OLD); _repeats('EOS', NEW)
+def repeats_fis():
+    """FIS's message is damaged for all boards."""
+    _repeats('FIS', OLD)
+def one_deaf_refuses(sender='FIS'):
+    """Only one board hears the message badly. Do the others carry it out twice?"""
+    for sender, msg, reply in (('FIS', (0x6F, 0x22), ''), ('EOS', (0x00, 0x05), '')):
+        w = wire(*OLD, secs=13); t = w.now
+        ev = w['EVAC'] ; tick = ev.tick; st = {'n': None, 'done': 0}
+        def bad(line):
+            o = w.tap.out
+            if not st['done'] and w.line == line and o:
+                if st['n'] is None and o[-1][1] == 0xF1 and w.now - o[-1][0] < .0012 and o[-1][2] == (w[sender].name,): st['n'] = len(o)
+                if st['n'] is not None and len(o) == st['n'] + 3 and w.tap.n is not None:
+                    if 16 <= w.tap.n < 20: line ^= 1
+                    if w.tap.n >= 20: st['done'] = 1
+            tick(line)
+        ev.tick = bad; pc(w, *msg); w.run(.6); P('%s sends, only EVAC hears it wrong:' % sender); P(decoded(w, t))
+def hung_auto():
+    """The AUTO program hangs, its bus driver still works."""
+    w = wire(*OLD, secs=13); a = w['AUTO']; t = w.now
+    # an endless loop in place of the main program: interrupts still work
+    a.m.mu.mem_write(0x7F00, b'\xEB\xFE')
+    from unicorn.x86_const import UC_X86_REG_CS, UC_X86_REG_IP
+    w.run(.5, lambda: a.m.pc() >> 12 not in (0xF,) or not a.u.rx_int)
+    a.m.jump(0, 0x7F00)
+    n = 0
+    while n < 60 and not any(b == 0xF9 for t1, b, _ in w.tap.out if t1 > t): pc(w, 0x6F, 0x99); w.run(.05); n += 1
+    P('AUTO hangs at %.2f s. First F9 after %d messages of the PC' % (t, n)); q = next((x for x, b, _ in w.tap.out if x > t and b == 0xF9), w.now)
+    w.run(1); P(text(w, q - .05, q + .3)); P(decoded(w, q + .3)[:1500])
+def long_message():
+    """1400 with 10 bytes: only boards with room for it take part."""
+    w = wire(*OLD, secs=13); t = w.now; P('status', pc(w, 0x14, 0, 0, 1, 0, 2, 0, 3, 0, 4)); w.run(.5); P(text(w, t, t + .3)); P(decoded(w, t))
+def front_panel():
+    """VENT is pressed on the EVAC panel while the PC is off, then EVAC."""
+    import cobus, ctypes as C
+    w = cobus.Wire(*OLD, 'LV104'); D = C.c_double
+    class Plant(C.Structure): _fields_ = [(n, D) for n in 'pir setl seth t_open rough hv tau_rough tau_hv t_heat v4pos vv1pos piston'.split()] + [('dip', C.c_int), ('sw', C.c_int)]
+    p = Plant.in_dll(w['EVAC'].L, 'P'); p.t_heat = 0
+    w.run(75); t = w.now; p.sw = 2; w.run(1.5); p.sw = 0; w.run(12); P(decoded(w, 12, t)); P('VENT pressed at %.2f s' % t); P(decoded(w, t))
+def unplugged():
+    """The cable between FIS and the rest is pulled: every board on its own."""
+    w = wire(*OLD, secs=12); t = w.now; w['FIS'].on = False; w.run(3); P('FIS off the bus at %.2f s' % t); P(text(w, t - .02, t + .9)); P('later:'); P(text(w, t + 2.5))
+
+
+ALL = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == __name__ and v.__doc__ or k.startswith('missing_')}
+for k in ('wire', 'text', 'decoded', 'pc', 'pc_alive', 'rounds', 'searches', 'hurt_once', 'taken'): ALL.pop(k, None)
+if __name__ == '__main__':
+    a = sys.argv[1:]; cap = None
+    if a[:1] == ['--capture']: cap = a[1]; a = a[2:]
+    if len(a) == 1:
+        P('##', a[0], '-', (ALL[a[0]].__doc__ or '').strip()); ALL[a[0]](); P()
+        if cap:
+            with open(cap, 'w') as f:
+                f.write('# Simulated, scenario %s. What a listening adapter receives: time in s, byte\n' % a[0])
+                f.writelines('%.4f %02X\n' % (t, b if b >= 0 else -b - 1) for t, b, _ in W.tap.out if b is not None)
+    else:
+        with ThreadPoolExecutor(max(1, os.cpu_count() // 2)) as ex:
+            run = lambda n: subprocess.run([sys.executable, '-B', __file__, n], capture_output=True, text=True)
+            for r in ex.map(run, a or ALL): print(r.stdout, r.stderr[-900:], sep='', end='', flush=True)

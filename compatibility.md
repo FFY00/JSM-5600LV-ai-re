@@ -9,11 +9,11 @@ Which firmware each known microscope has, and which PC software version it goes 
 | 55555 | 1.23.0.4 | V1.19 | V1.14 | V1.13 | not listed | not listed |
 | terminus | unknown | [V1.23](Firmware/terminus/CD/EOS-CD-U17-V1.23-PS00011.bin) | [V2.01](Firmware/terminus/FH/EVAC-FH-U16-V2.01-PS00009.bin) | [V1.18](Firmware/terminus/BJ/HT-BJ-U21-V1.18-PS00010.bin) | [V1.04](Firmware/terminus/FP/LV-FP-U9-V1.04-PS00015.bin) | [V1.08](Firmware/terminus/AT/ACU-AT-U44-V1.08-PS00021.bin) |
 
-The two programs on V50 processors, from the chip labels in the photos:
+The two programs on V50 processors, from the chip labels in the photos. The FIS V3.14 dump confirms its label with the text `Ver3.14 01/11/28`:
 
 | Microscope | FIS (TR0101-001) | V50-AUTO (CD U22 and U23) | Image boards |
 |---|---|---|---|
-| FFY00 (Filipe) | **V3.14, on NP U20 and U21**, no dump | **V2.05** (TR0105-002), no dump | NP PP02183-1 only, **no NM board** |
+| FFY00 (Filipe) | **V3.14**, on NP [U20](Firmware/FFY00/NP/V50-FIS-NP-U20-V3.14-TR0101-001.bin) and [U21](Firmware/FFY00/NP/V50-FIS-NP-U21-V3.14-TR0101-001.bin) (half read), 2001-11-28 | **V2.05** (TR0105-002), no dump | NP PP02183-1 only, **no NM board** |
 | terminus | V1.32, on NM U28 and U31 | V1.24 (TR0101-002) | NM PP02181-4 and NP PP02182-3 |
 | aToms, 55555 | not listed | not listed | unknown |
 

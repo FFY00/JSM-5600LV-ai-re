@@ -41,12 +41,12 @@ All clear in the pictures.
 | BJ U21 | PS00010 55/56, HT, 1.21 | Yes | 1.18 |
 | CD U17 | PS00011 55/56, EOS, 1.34 | Yes | 1.23 |
 | FP U9 | PS00015 55/56, LV, 1.07 | Yes | 1.04 |
-| **NP U20, U21** | **TR0101-001 55/56, V50-FIS, 3.14** | **No** | 1.32, on NM U28 and U31 |
+| **NP U20, U21** | **TR0101-001 55/56, V50-FIS, 3.14** | **Half of each chip** | 1.32, on NM U28 and U31 |
 | **CD U22, U23** | **TR0105-002 55/56, V50-AUTO, 2.05** | **No** | TR0101-002, 1.24 |
 | CD U65, U75 | TR0101-004 5600, 8-SCAN, 1.00 | No | Same label |
-| NP U33, U34 | PS00023 5600, FIS B, 1.01 | No | 1.00, other positions |
-| NP U35, U36 | PS00024 5600, FIS B, 1.01 | No | 1.00, other positions |
-| NP U70 | TR0101-003 5600, FIS FONT, 1.00 | No | On U66 |
+| NP U33, U34 | PS00023 5600, FIS B, 1.01 | Yes | 1.00, other positions |
+| NP U35, U36 | PS00024 5600, FIS B, 1.01 | Yes | 1.00, other positions |
+| NP U70 | TR0101-003 5600, FIS FONT, 1.00 | Yes, but the first 216 bytes are doubtful | On U66 |
 | NP U29, U65 | 10000B, 10002A. Start-up memories of the two large logic chips *[sheets 50, 51]* | No | Not on that board |
 | NP U67 | 10003A, on an XC95144XL logic chip | No | Not on that board |
 | CD GALs U19, U31, U34, U38, U49, U53 | PA00424A, 425, 426, 427A, 428A, 429 | No | Same labels |
@@ -54,7 +54,7 @@ All clear in the pictures.
 | CH U29, U34, U35 | PA00422B, PA00497B, PA00498C | No | 422A, 497A, 498A |
 | EF, EH | JV4.01, B032, B3001. Others are partly hidden | No | |
 
-**Dump these first: NP U20 and U21, then CD U22 and U23.** They are 64 KB M27C512 chips in sockets. No dump of these versions exists in this project.
+**Still to dump: CD U22 and U23 first, then NP U20 and U21 again.** They are 64 KB M27C512 chips in sockets, so choose M27C512 in the programmer. The first read of U20 and U21 has only the upper 32 KB of each. There is no dump of CD V2.05 yet. FH U16 and NP U70 also need [a new read](Firmware/README.md#things-to-know).
 
 ![EOS and V50-AUTO labels on the CD board](sem-ffy00-photos/cd-u17-u22-u23.jpg)
 

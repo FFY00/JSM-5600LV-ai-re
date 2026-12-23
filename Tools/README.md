@@ -9,7 +9,8 @@ Tools that are not tied to one board. Board-specific parts live with the board, 
 | `h8dis_check.py` | Compares a listing with rizin's H8/300 disassembler |
 | `h8338.h` | H8/338 emulator core, in C. Needs a small board file |
 | `busdecode.py` | Turns a recording of the RS485 bus between the boards into readable lines, or listens live |
-| `v50dis.py` | Disassembler for NEC V50 programs (NM board FIS CPU, AT board AUTO CPU). Joins the two EPROMs too |
+| `v50dis.py` | Disassembler for NEC V50 programs (NM board FIS CPU, CD board AUTO CPU). Joins the two EPROMs too |
+| `v50join.py` | Checks a new pair of V50 program dumps for reading faults, then joins them |
 | `v50boot.py` | Runs a V50 program's start-up and saves the memory, so `v50dis.py` can show variables and strings |
 | `v50dis_check.py` | Compares a V50 listing with `ndisasm` |
 | `galdis.py` | Turns GAL16V8 fuse maps (`.jed`) into logic equations or Verilog, and checks dumps for damage |
@@ -73,7 +74,7 @@ python3 v50dis.py --ds 40 --ram /tmp/fis.ram --names ../Boards/NM-image-processo
 | Program | Instructions | Routines | Places to check |
 |---|---|---|---|
 | FIS CPU V1.32 (NM U28, U31) | 16,319 | 502 | 0 |
-| V50-AUTO (AT board) | 43,471 | 1,082 | 9 |
+| V50-AUTO (CD board) | 43,471 | 1,082 | 9 |
 
 The two programs come from the same Microsoft C compiler, and the switch table search depends on that.
 

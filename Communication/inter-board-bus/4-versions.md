@@ -40,7 +40,7 @@ Both were run with the other boards. For V3.14 these were EOS V1.34, HT V1.21, L
 
 *[The last five rows are from the separate study of V3.14, F and E]*
 
-**V3.14 also fits other microscope models.** Switches 1 to 4 of S1 on the NP board choose the model. For models 5900, 5901 and 5950 it needs only AUTO on this bus. The column is then reached through connector NM12. **Filipe's S1 is set to 5600.** With a wrong setting FIS would no longer wait for EOS, HT and EVAC. *[F: F003F, port 302, F0011; P]*
+**V3.14 also fits other microscope models.** Switches 1 to 4 of S1 on the NP board choose the model. For models 5900, 5901 and 5950 it needs only AUTO on this bus. The column is then reached through connector NM12. **Filipe's S1 is set to 5600.** Set to one of those three by mistake, FIS would not wait for EOS, HT and EVAC. *[F: F003F, port 302, F0011; P]*
 
 **Still inferred for Filipe's machine:** how AUTO V2.05 behaves, and the missing half of EVAC V2.07. *[I]*
 

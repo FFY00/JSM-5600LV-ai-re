@@ -138,6 +138,7 @@ seminfo.ini	GUNALIN	SHIFT-X	128	128	R SEM32.DLL	same	Gun tilt and shift
 seminfo.ini	GUNALIN	SHIFT-Y	128	128	R SEM32.DLL	same	Gun tilt and shift
 seminfo.ini	GUNALIN	TILT-X	128	128	R SEM32.DLL	same	Gun tilt and shift
 seminfo.ini	GUNALIN	TILT-Y	128	128	R SEM32.DLL	same	Gun tilt and shift
+seminfo.ini	IMS	COLLECTORVOLTAGE	NORMAL		R SEM32.DLL W SEM32.DLL	not in 4.04	Collector voltage mode, NORMAL or other. Set by sem_SetCollectorMode
 seminfo.ini	IMS	SIGNAL	SEI	SEI	R SEM32.DLL W SEM32.DLL, SEMMGR32.EXE	same	Signal shown
 seminfo.ini	INTEGRATION	SCAN1	OFF		R SEM32.DLL W SEM32.DLL	not in 4.04	Adds up pictures instead of averaging, only with the CL signal. THRESHOLD: darker points are not added. No program of the disc sets it
 seminfo.ini	INTEGRATION	SCAN2	OFF		R SEM32.DLL W SEM32.DLL	not in 4.04	Adds up pictures instead of averaging, only with the CL signal. THRESHOLD: darker points are not added. No program of the disc sets it
@@ -177,6 +178,7 @@ seminfo.ini	SCAN	SCAN3FREEZE	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Freeze after S
 seminfo.ini	SCAN	SCAN3SPEED	0		R SEM32.DLL W SEM32.DLL	not in 4.04	Speed of Scan 3
 seminfo.ini	SCAN	SCAN4FREEZE	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Freeze after Scan 4
 seminfo.ini	SCAN	SCAN4SPEED	0	0	R SEM32.DLL W SEM32.DLL	same	Speed of Scan 4
+seminfo.ini	SCAN	SCANSPEED			W SEMMGR32.EXE	same	Last scan speed. Only written
 seminfo.ini	SCAN	SRTANGLE	0	0	R SEM32.DLL W SEM32.DLL	same	Scan rotation angle
 seminfo.ini	SCAN	SRTMODE	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Scan rotation on
 seminfo.ini	SCAN	WDLINK	OFF		R SEM32.DLL W SEM32.DLL	same	Rotation corrected for the working distance [I]

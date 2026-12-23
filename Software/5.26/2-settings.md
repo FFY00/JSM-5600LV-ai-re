@@ -13,7 +13,7 @@ All settings are plain text files in the Windows folder. **Copy them before you 
 | `seminfo.ini` | The last state of the microscope. Written all the time | nothing to keep |
 | `C:\SEM\USER\*.usr` | One file per user, for example `General.usr` | the users |
 
-**All 383 settings, with default, supplied value, effect and the difference to 4.04,** are in [listings/settings.tsv](listings/settings.tsv).
+**All 385 settings, with default, supplied value, effect and the difference to 4.04,** are in [listings/settings.tsv](listings/settings.tsv).
 
 ## Settings that solve problems
 

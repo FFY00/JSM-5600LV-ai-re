@@ -65,6 +65,7 @@ They work together in the [same way as in 5.26](../5.26/1-programs.md#overview).
 | **High load current during automatic alignment** | **No HT OFF and no message while it runs,** as in 5.26. The message comes after the end, and HT OFF only after its OK |
 | Freeze | View, Scan 2: the picture is fetched. **Scan 1: the screen stays empty,** as in 5.26 |
 | Setup, Low Vacuum Mode | Choosing the orifice sends `71 02` at once, before OK (400 µm: `71 02 00 01`), also in high vacuum |
+| Image, after a freeze | Look-up Table, Dual Split Screen, Digital Zoom (x2, x4), Scaler (X, Y, R) and Multi Point Measurement (Line, Circle) open. Quad Split Screen was not tried. The Scaler uses the same rule as 5.26: pixels × 200 µm ÷ magnification |
 | Setup, others | Auto Functions, Frame Store and Photo Data have the same settings as the tabs of 5.26. Opening them sends nothing |
 
 ## What is the same
@@ -98,5 +99,4 @@ The backups hold no firmware versions and no log. 4.04 shows the versions on a p
 
 - Whether 4.04 runs on newer Windows. It runs under Wine, see [other computers](../5.26/9-other-computers.md).
 - What the installation disks looked like. The backups hold an installed copy, not the installer.
-- The windows for image measurement, look-up tables and split screens in 4.04. They exist in the menu Image but were not operated.
 - Whether the saved holder number means the same holder as in 5.26. Both draw the same holder for 3.

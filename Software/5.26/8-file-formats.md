@@ -91,3 +91,15 @@ Text with sections, like the `.ini` files.
 | `STAGE` | Last position |
 
 5.26 adds `Recipe`, `AutoSave`, `SetupWin`, `SpecWin` and `LVSE`. **The program rewrites the file of the current user when it closes.** A user file can restore gun bias and stigmator values if the `.ini` files are lost. *[I]*
+
+**JEOL's own recipes in `JEOL\RECIPE` are shorter.** The library loads and writes this form too (`sem_LoadRecipeFileEx`, `sem_CreateRecipeFile`), so it is the easiest one to write by hand for the [network command `XRFX`](11-network-control.md): *[files on the disc; `Powder.rec` and `MetalEDS.rec` loaded in virtual-sem]*
+
+| Section | Lines |
+|---|---|
+| `VACUUM` | `MODE` (HV), `LVMODE` (MANU), `PRESS` |
+| `GUN` | `ACCV` in volts |
+| `LENS` | `SPOTSIZE`, `CL`, `OLC` and `OLF` (focus coarse and fine), `DFCMODE`, `DFC`, `AFC` |
+| `SCAN` | `SRTMODE`, `SRTANGLE`, `MAG`, `FINESHIFT-X`, `FINESHIFT-Y` |
+| `STIGMA` | `STIG-X`, `STIG-Y` |
+| `SED` | `CONTRAST`, `BRIGHTNESS` |
+| `SIGNAL` | `SIGNAL` |

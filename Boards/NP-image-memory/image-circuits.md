@@ -62,7 +62,7 @@ Two filter stages in series, U84 and U48, with the same corner frequency but dif
 | NP3, NP9 | 2 video, 1 0 V. Both carry the same picture from two outputs of U61 | NP3 to VIDEO 1, a round four-contact socket, for the PC. NP9 to VIDEO 2, a BNC socket, added in revision A (2000-05-12). At VIDEO 1 the other two contacts only have a 75 Ω resistor, R1. It looks like an S-video socket with the picture on one pair *[S: 48; I]* |
 | NP4 | 10 +5 V out, 8 X-ray dots in, 6 X-ray clock out, 1 0 V | ACU AT11 or external analyser |
 | NP5 | Video in, 75 Ω | DH12 |
-| NP6 | A1–A16 stored image data, A17 V blank, B13 ADC clock, B14 spare, B15 H blank, B16 V scan, B17 H scan, rest 0 V | Photo recorder |
+| NP6 | A1–A16 stored image data, A17 V blank, B13 ADC clock, B14 a line named NC16, which the photo recorder calls PHOTO *[S: 56, 85]*, B15 H blank, B16 V scan, B17 H scan, rest 0 V | Photo recorder |
 | NP7 | 10 +5 V out, 9 vertical clock, 8 H scan, 7 V scan, 6 H blank, 5 V blank, 4 ADC clock, 3 and 2 0 V, 1 not connected on the board | CH8 |
 | NP8 | 3 +5 V, 2 0 V, 1 −5 V, analogue supply | A-14 |
 | NP11 | 64 pins: image data and memory addresses out, +5 V on A32 and B32 | Option |

@@ -3,7 +3,7 @@
 Every sheet of the JEOL circuit diagram book for the JSM-5500, 5600 and 5600LV, and the page here that explains it. **PDF page = sheet number + 3.** The drawings themselves are not in this repository.
 
 - Drawings are called PK, boards PP, with the same digits. Two letters mark the board and start its connector names.
-- "Last revision" is the newest one written on the sheet with a readable date. An empty field means none is written there. Smaller notes without a letter are left out. A multi-page drawing often lists the revisions on its first sheet only.
+- "Last revision" is the newest one written on the sheet with a readable date. An empty field means none is written there. Smaller notes without a letter are left out. A multi-page drawing often lists the revisions on its first sheet only, **so look there for the state of the whole drawing.** The later sheets can carry changes of those revisions without a date.
 - What each revision letter changed: [drawing revisions](../Documents/drawing-revisions.md).
 - JEOL's own notice in the book: circuits may differ a little from the delivered instrument.
 
@@ -33,28 +33,28 @@ Every sheet of the JEOL circuit diagram book for the JSM-5500, 5600 and 5600LV, 
 | 22 | CD | EOS I/O 4/5: video input, Z sensor | PK02161 | 1995-05-11 |  | [Page](../Boards/CD-electron-optics/EOS-V1.34/1-hardware.md) |
 | 23 | CD | EOS I/O 5/5: scan of the automatic functions | PK02161 | 1995-05-11 |  | [Page](../Boards/CD-electron-optics/EOS-V1.34/1-hardware.md) |
 | 24 | CE | LENS DRIVE for JSM-5500 1/4: interface, connectors | PK02137 | 1998-03-19 | A 1999-02-23 | [Page](../Boards/CE-lens-drive/README.md) |
-| 25 | CE | LENS DRIVE for JSM-5500 2/4: dynamic focus | PK02137 | 1998-03-19 | A 1999-02-23 | [Page](../Boards/CE-lens-drive/README.md) |
-| 26 | CE | LENS DRIVE for JSM-5500 3/4: lens currents | PK02137 | 1998-03-19 | A 1999-02-23 | [Page](../Boards/CE-lens-drive/README.md) |
-| 27 | CE | LENS DRIVE for JSM-5500 4/4: stigmators | PK02137 | 1998-03-19 | A 1999-02-23 | [Page](../Boards/CE-lens-drive/README.md) |
+| 25 | CE | LENS DRIVE for JSM-5500 2/4: dynamic focus | PK02137 | 1998-03-18 |  | [Page](../Boards/CE-lens-drive/README.md) |
+| 26 | CE | LENS DRIVE for JSM-5500 3/4: lens currents | PK02137 | 1998-03-19 |  | [Page](../Boards/CE-lens-drive/README.md) |
+| 27 | CE | LENS DRIVE for JSM-5500 4/4: stigmators | PK02137 | 1998-03-19 |  | [Page](../Boards/CE-lens-drive/README.md) |
 | 28 | CE | LENS DRIVE for JSM-5600 1/4: interface, connectors | PK02132 | 1994-03-07 | E 1999-02-28 | [Page](../Boards/CE-lens-drive/README.md) |
-| 29 | CE | LENS DRIVE for JSM-5600 2/4: gun alignment | PK02132 | 1994-03-07 | E 1999-02-28 | [Page](../Boards/CE-lens-drive/README.md) |
-| 30 | CE | LENS DRIVE for JSM-5600 3/4: lens currents | PK02132 | 1994-03-07 | E 1999-02-28 | [Page](../Boards/CE-lens-drive/README.md) |
-| 31 | CE | LENS DRIVE for JSM-5600 4/4: stigmators | PK02132 | 1994-03-07 | E 1999-02-28 | [Page](../Boards/CE-lens-drive/README.md) |
+| 29 | CE | LENS DRIVE for JSM-5600 2/4: gun alignment | PK02132 | 1994-03-07 |  | [Page](../Boards/CE-lens-drive/README.md) |
+| 30 | CE | LENS DRIVE for JSM-5600 3/4: lens currents | PK02132 | 1994-03-07 |  | [Page](../Boards/CE-lens-drive/README.md) |
+| 31 | CE | LENS DRIVE for JSM-5600 4/4: stigmators | PK02132 | 1994-03-07 |  | [Page](../Boards/CE-lens-drive/README.md) |
 | 32 | CF | SCAN DRIVE 1/3: interface, image shift, connectors | PK02133 | 1994-03-07 | D, date unreadable | [Page](../Boards/CF-scan-drive/README.md) |
-| 33 | CF | SCAN DRIVE 2/3: magnification | PK02133 | 1994-03-07 | D, date unreadable | [Page](../Boards/CF-scan-drive/README.md) |
-| 34 | CF | SCAN DRIVE 3/3: amplifiers, ranges | PK02133 | 1994-03-07 | D, date unreadable | [Page](../Boards/CF-scan-drive/README.md) |
+| 33 | CF | SCAN DRIVE 2/3: magnification | PK02133 | 1994-03-07 |  | [Page](../Boards/CF-scan-drive/README.md) |
+| 34 | CF | SCAN DRIVE 3/3: amplifiers, ranges | PK02133 | 1994-03-07 |  | [Page](../Boards/CF-scan-drive/README.md) |
 | 35 | CH | SCAN GEN 1/4: connectors, supplies | PK02134 | 1994-06-24 | J 2000-09-07 | [Page](../Boards/CH-scan-generator/circuits.md) |
-| 36 | CH | SCAN GEN 2/4: ramp and vertical counter | PK02134 | 1994-06-24 | J 2000-09-07 | [Page](../Boards/CH-scan-generator/circuits.md) |
-| 37 | CH | SCAN GEN 3/4: source switches, wobbler | PK02134 | 1994-06-24 | J 2000-09-07 | [Page](../Boards/CH-scan-generator/circuits.md) |
-| 38 | CH | SCAN GEN 4/4: rotation socket, outputs | PK02134 | 1994-06-24 | J 2000-09-07 | [Page](../Boards/CH-scan-generator/circuits.md) |
+| 36 | CH | SCAN GEN 2/4: ramp and vertical counter | PK02134 | 1994-06-24 |  | [Page](../Boards/CH-scan-generator/circuits.md) |
+| 37 | CH | SCAN GEN 3/4: source switches, wobbler | PK02134 | 1994-06-24 |  | [Page](../Boards/CH-scan-generator/circuits.md) |
+| 38 | CH | SCAN GEN 4/4: rotation socket, outputs | PK02134 | 1994-06-24 |  | [Page](../Boards/CH-scan-generator/circuits.md) |
 | 39 | DD | DETECTOR: photomultiplier, regulators | PK02140 | 1994-07-06 | B 2000-04-25 | [Page](../Boards/DH-video-control/README.md#detector-unit-dd) |
 | 40 | DH | VIDEO CTRL 1/3: interface, supplies | PK02143 | 1994-07-04 | D 1998-12 | [Page](../Boards/DH-video-control/README.md) |
-| 41 | DH | VIDEO CTRL 2/3: control voltages | PK02143 | 1994-07-04 | D 1998-12 | [Page](../Boards/DH-video-control/README.md) |
-| 42 | DH | VIDEO CTRL 3/3: video path | PK02143 | 1994-07-04 | D 1998-12 | [Page](../Boards/DH-video-control/README.md) |
+| 41 | DH | VIDEO CTRL 2/3: control voltages | PK02143 | 1994-07-04 |  | [Page](../Boards/DH-video-control/README.md) |
+| 42 | DH | VIDEO CTRL 3/3: video path | PK02143 | 1994-07-04 |  | [Page](../Boards/DH-video-control/README.md) |
 | 43 | FF | EVAC: valves, pipes, cables | PK02150 | 1994-03-22 | D 1999-12-27 | [Page](cables.md#vacuum) |
 | 44 | FH | EVAC CTRL 1/3: processor, resets | PK02151 | 1994-03-23 | C 2000-04-11 | [Page](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) |
-| 45 | FH | EVAC CTRL 2/3: valve drivers, HT READY | PK02151 | 1994-03-23 | C 2000-04-11 | [Page](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) |
-| 46 | FH | EVAC CTRL 3/3: low vacuum and airlock outputs | PK02151 | 1994-03-23 | C 2000-04-11 | [Page](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) |
+| 45 | FH | EVAC CTRL 2/3: valve drivers, HT READY | PK02151 | 1994-03-23 |  | [Page](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) |
+| 46 | FH | EVAC CTRL 3/3: low vacuum and airlock outputs | PK02151 | 1994-03-23 |  | [Page](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) |
 | 47 | FK | EVAC SW: front panel switches | PK02152 | 1996-11-05 |  | [Page](power-on-and-interlocks.md#front-panel-switches-fk) |
 | 48 | NN | FIS: panel and cables of NP | PK02180 | 1994-07-07 | B 2000-08-11 | [Page](cables.md) |
 | 49 | NP | FIS B. 1/8: FIS processor | PK02183 | 2000-05-30 | A 2000-08-11 | [Page](../Boards/NP-image-memory/image-circuits.md) |
@@ -71,9 +71,9 @@ Every sheet of the JEOL circuit diagram book for the JSM-5500, 5600 and 5600LV, 
 | 60 | FP | LV CTRL 2/2: gauge, motor | PK02213 | 1996-09-09 |  | [Page](../Boards/FP-low-vacuum/LV-V1.07/1-hardware.md) |
 | 61 | AT | 5600-ACU: cables | PK02590 | 1997-03-31 |  | [Page](../Boards/AT-accessories/README.md) |
 | 62 | AT | ATT CPU 1/4: processor, bus, reset | PK02591 | 1997-04-16 | F 2000-01-12 | [Page](../Boards/AT-accessories/README.md) |
-| 63 | AT | ATT CPU 2/4: isolation, switch S1, option plugs | PK02591 | 1997-04-16 | F 2000-01-12 | [Page](../Boards/AT-accessories/README.md) |
-| 64 | AT | ATT CPU 3/4: scan, video, X-ray signals | PK02591 | 1997-04-16 | F 2000-01-12 | [Page](../Boards/AT-accessories/README.md) |
-| 65 | AT | ATT CPU 4/4: supplies | PK02591 | 1997-04-16 | F 2000-01-12 | [Page](../Boards/AT-accessories/README.md) |
+| 63 | AT | ATT CPU 2/4: isolation, switch S1, option plugs | PK02591 | 1997-04-16 |  | [Page](../Boards/AT-accessories/README.md) |
+| 64 | AT | ATT CPU 3/4: scan, video, X-ray signals | PK02591 | 1997-04-16 |  | [Page](../Boards/AT-accessories/README.md) |
+| 65 | AT | ATT CPU 4/4: supplies | PK02591 | 1997-04-16 |  | [Page](../Boards/AT-accessories/README.md) |
 | 66 | AL | 5600-ALS: airlock | PK02230 | 1997-04-14 | A 1997-11-21 | [Page](options.md#airlock-als) |
 | 67 | BX | 5600-BCX 1/2: cables | PK02620 | 1997-03-31 | A 1999-11-18 | [Page](options.md#beam-and-x-ray-interface-bcx) |
 | 68 | BX | 5600-BCX 2/2: cable routes | PK02620 | 1997-03-31 |  | [Page](options.md#beam-and-x-ray-interface-bcx) |
@@ -90,8 +90,8 @@ Every sheet of the JEOL circuit diagram book for the JSM-5500, 5600 and 5600LV, 
 | 79 | HH | OP PANEL 2/2: ferrite rings | PK02155 | 1994-07-07 |  | [Page](../Boards/HJ-operation-panel/README.md) |
 | 80 | HJ | OP B.: panel processor | PK02156 | 1994-06-14 | D 1998-01-21 | [Page](../Boards/HJ-operation-panel/README.md) |
 | 81 | LL | 5600-PRD 1/3: photo recorder | PK02175 | 1994-08-17 | C 2000-07-07 | [Page](options.md#photo-recorder-prd) |
-| 82 | LL | 5600-PRD 2/3: cable routes | PK02175 | 1994-08-17 |  | [Page](options.md#photo-recorder-prd) |
-| 83 | LL | 5600-PRD 3/3: cable routes | PK02175 | 1994-08-17 |  | [Page](options.md#photo-recorder-prd) |
+| 82 | LL | 5600-PRD 2/3: cable routes | PK02175 | 1994-08-17 | A 1997-12-05 | [Page](options.md#photo-recorder-prd) |
+| 83 | LL | 5600-PRD 3/3: cable routes | PK02175 | 1994-08-17 | A 1997-12-05 | [Page](options.md#photo-recorder-prd) |
 | 84 | LN | PRD B.-1 1/3: processor | PK02177 | 1994-08-11 | C 2000-09-07 | [Page](options.md#photo-recorder-prd) |
 | 85 | LN | PRD B.-1 2/3: stored image | PK02177 | 1994-08-11 |  | [Page](options.md#photo-recorder-prd) |
 | 86 | LN | PRD B.-1 3/3: supply, links | PK02177 | 1994-08-11 |  | [Page](options.md#photo-recorder-prd) |

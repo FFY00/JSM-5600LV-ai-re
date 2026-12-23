@@ -118,7 +118,7 @@ Set by `C2 00`. Port values are for 50 Hz mains, 60 Hz in brackets. *[ports E: `
 | **16** | 01 | 3C | 0 | **Scan 2 with the LVSE detector** |
 
 - **5.26 does not use modes 14, 15 and 16 on a JSM-5600.** It shows the 20 s choice only for the JSM-6060, 6360 and 6460. It skips 15 and 16 if `sem.ini` says JSM-5500, 5510, 5600 or 5610. *[D: Jsm5000 54538A; SEM32 1001999D, 1002A157]* All three are new since V1.32.
-- **In EMP mode** (register 25 on) mode 0 uses 30 and mode 1 uses 3C, the same as modes 15 and 16. The other modes do not change. *[E]*
+- **In EMP mode** (register 25 on; the emission pattern view for [LaB6 guns](../../../Communication/pc-to-hardware/2-commands.md#scan-modes-and-signals)) mode 0 uses 30 and mode 1 uses 3C, the same as modes 15 and 16. The other modes do not change. *[E]*
 - **Modes 6 to 11 work with a picture that is already stored.** FIS erases the image memory before modes 0 to 5 and 14 to 16, but not before these. *[F: F3712]*
 - **The 60 Hz value** is used after bus message `5704`, the EOS answer to the PC's mains setting. `5702` returns to 50 Hz. *[F: F8964; D: sem_InitPowerSync]*
 - **Low digit of port 216:** 0 = 240 lines, C = 480, 1 or 5 = 480, A or E = 960, B or F = 1920. The high digit goes with the speed. *[from the table; that the hardware decodes it this way is I]*

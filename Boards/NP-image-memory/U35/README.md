@@ -122,7 +122,7 @@ The program sets the scan with ports 218 and 216. *[F: F583D]* No port of the pr
 | Setting | Used for |
 |---|---|
 | 216 = 00 | Scan 1 |
-| 216 = 30 | Scan 1 in EMP mode, or with the LVSE detector on newer models (mode 15). A slower scan *[I]* |
+| 216 = 30 | Scan 1 in EMP mode (for LaB6 guns), or with the LVSE detector on newer models (mode 15). A slower scan *[I]* |
 
 *[F: F583D; D: PC, 1001999D]*
 

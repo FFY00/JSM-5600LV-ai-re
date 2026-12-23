@@ -96,6 +96,20 @@ Every one of these has a tool, see [service tools](4-service-tools.md).
 | `[STAGE] Origin_Z, XOFF, YOFF` | Stage reference |
 | `[STEP]` | Step sizes of the focus, stigmator, contrast and other controls. Not in the supplied file, built-in values are used |
 
+## Which voltage is used at the start
+
+**⚠ After a crash the restarted software can raise the voltage while HT is on.**
+
+| | |
+|---|---|
+| Voltage sent at the start | The one of the **last normal exit**, from `GENERAL.USR`. Not the last one used *[SEM32 1002AEB4, 1002AA50]* |
+| After a crash of the PC, or if `SEMMGR32.EXE` ended too | HT stays on, the start does not switch it off, and the stored voltage is sent. Seen: HT on at 7 kV, all killed, restarted: **30 kV with HT on** *[E: virtual-sem]* |
+| If only the main window crashed | Nothing is sent. Voltage and HT stay as they were *[E: virtual-sem]* |
+| Version 4.04 | The same. From 14 kV to the stored 12 kV *[E; SEM32 10023B52, 10023750]* |
+| Filament type | From `seminfo.ini` |
+
+**So after a PC crash, expect the voltage of the last normal exit, and switch HT off as soon as the window opens.** If your sample or detector cannot stand that voltage, do not start the software with HT on. Without the software only the hardware ends HT: VENT takes HT READY away, and so does the main switch *[I, from the EVAC firmware and the drawings]*. The operation panel does not help, because it works through the PC.
+
 ## Settings that do nothing
 
 These lines are in the supplied files, but no program of 5.26 contains their names: `[LOGFILE]`, `[BACKUPDATA]`, `[ABSCOMM]`, `[TIMER]`, `[ADJUST] SCANMAG`, and all `SAVE` lines in `[GUNBIAS]`, `[AFCALIN]` and `[STIGMA]`. **Setting `[LOGFILE] SAVE=ON` gives no log file.** Use `dbmon.exe` instead.

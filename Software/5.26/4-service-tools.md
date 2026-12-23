@@ -15,7 +15,7 @@ They need the software to be running, because they take the microscope status fr
 | `Lvadj32.exe` | LV valve positions, 10 to 270 Pa |
 | `adjAfc32.exe` | Focus alignment for each kV and working distance |
 | `adjstig32.exe`, `SWobb32.exe` | Stigmator start values, stigmator alignment with wobble |
-| `scanmag2_32.exe`, `Scanmag4_32.exe` | Picture size and position for every scan and range |
+| `scanmag2_32.exe`, `Scanmag4_32.exe` | Picture size and position for every scan and range. **[JEOL's 11 steps](12-scan-calibration.md)** |
 | `Cursor32.exe` | Measuring lines for the magnification adjustment |
 | `Fshift32.exe` | Fine shift width |
 | `AdjSrt32.exe` | Scan rotation |
@@ -29,6 +29,24 @@ They need the software to be running, because they take the microscope status fr
 | `SVC2_32.exe` | Shows lens and gun values |
 | `RS485_32.EXE` | Sends a message you type to a board on the internal bus |
 | `IO32.EXE` | Reads and writes ports of the FIS processor. **Can stop it** |
+
+### What they do as soon as they open
+
+All 25 open in the simulator. **Some change the microscope before you press anything:** *[E: virtual-sem]*
+
+| Tool | On opening |
+|---|---|
+| **`adjAfc32.exe`, `adjstig32.exe`** | **Choose 30 kV.** With HT on, the voltage goes up at once. **Switch HT off first** |
+| `scanmag2_32.exe`, `Scanmag4_32.exe` | Choose Scan 2 |
+| `SWobb32.exe` | Sets the lens and Scan 2 |
+| `beiwadj32.exe` | Sends all offsets of the backscatter detector again |
+| `adjBcx32.exe`, `AdjSrt32.exe`, `Cursor32.exe` | Change the measuring cursor or the scan rotation |
+| `Zsen32.exe`, `OLWD32.EXE`, `auto_ad32.exe`, `BIAS32.EXE` | Send a setting to the V50 processor or the HT board |
+| The others | Nothing |
+
+`SWobb32.exe` also names the conditions for the stigmator alignment: 30 kV, working distance 10 mm, spot 30, ×10000, Scan 2, zinc oxide sample.
+
+`Zsen32`, `OLWD32`, `auto_ad32` and `BIAS32` write their results to a text file on drive `A:`, so they need a diskette or a drive with that letter.
 
 ## Factory acceptance values
 
@@ -78,7 +96,7 @@ Slower than this points to a leak, a tired pump or an oil problem. *[I]*
 |---|---|---|
 | Start and stop the helpers | Menu of the SEMMGR32 icon next to the clock | Read in the code *[SEMMGR32 407529]* |
 | Debug text | `C:\SEM\JEOL\ADJUST\dbmon.exe`. Shows every value that changes, by name. [How to read it](3-messages-and-troubleshooting.md#see-what-happens-inside-dbmonexe) | Works *[E: virtual-sem]* |
-| Main window without a microscope | `semgui.ini` `[Debug] Emulation=ON` | Read in the code, not tried |
+| Main window without a microscope | `semgui.ini` `[Debug] Emulation=ON` | Works *[E: virtual-sem]*. Opens without `SEMMGR32.EXE` and sends nothing. The values shown are meaningless and HT is grey. Good for looking at the menus |
 | Menu Debug with [Setup Video](7-controls-and-commands.md#pictures): position of the live picture | `semgui.ini` `[Debug] Debug=ON` | Works *[E: virtual-sem]* |
 | Own program on the report button | `sem.ini` `[System] UserMode` not 0, and the program in `semgui.ini` `[Expert] AppName` | Read in the code, not tried *[Jsm5000 4734CA, 46E39A]* |
 | Disable the 150 µA switch-off | `semmgr.ini` `[HT] OVERCURRENT` | **Do not use** |

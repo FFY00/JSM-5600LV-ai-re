@@ -44,7 +44,7 @@ The live picture does not come over SCSI. It has its own cable: NP3 on the NP bo
 
 ## What happens at the end
 
-The main window stops external scan and switches HT off. *[Jsm5000 475E90]* It does so in every vacuum state, also when the HT button does nothing. *[E: virtual-sem]* This runs only on a normal exit. **If the main window crashes, HT stays on,** and the switch-off above 150 µA no longer works, although `SEMMGR32.EXE` keeps running. *[E: virtual-sem]* Then start the program again and close it normally, or use the switches of the microscope.
+The main window stops external scan and switches HT off. *[Jsm5000 475E90]* It does so in every vacuum state, also when the HT button does nothing. *[E: virtual-sem]* This runs only on a normal exit. **If the main window crashes, HT stays on,** and the switch-off above 150 µA no longer works, although `SEMMGR32.EXE` keeps running. *[E: virtual-sem]* Then start the program again and close it normally. **If the whole PC crashed, that start can [raise the voltage](2-settings.md#which-voltage-is-used-at-the-start).**
 
 ## Helpers
 

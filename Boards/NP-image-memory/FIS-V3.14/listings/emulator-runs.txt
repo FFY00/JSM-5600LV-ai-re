@@ -276,10 +276,16 @@ data byte 0 = 20: status 0 after 1 ms, on the bus: 0.02 s FIS sends 4201
 data byte 0 = FF: status 0 after 1 ms, on the bus: 0.02 s FIS sends 4201
 
 ## code_ff
-main program waiting at F2609
+after 1E FF 00 01: main program waiting at F2609
   inquiry 1: status 0, 0 bytes
   inquiry 2: status 0, 36 bytes
   inquiry 3: status 0, 36 bytes
+after FF 01: main program waiting at F2608
+  inquiry 1: status 0, 0 bytes
+  inquiry 2: status 0, 36 bytes
+  inquiry 3: status 0, 36 bytes
+5 values sent during the wait, the last is 5. Register 13 after PC command 1, 2, 3: 0 5 5
+60 values sent during the wait, the last is 60. Register 13 after PC command 1, 2, 3: 0 60 60
 
 ## board_names
 address 21 sent version byte 20: AUTO    VerP.01 01/00/01

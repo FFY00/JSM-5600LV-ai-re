@@ -74,7 +74,7 @@ A 2560 × 1920 picture ends in bank 12 hex, so nothing is lost by this.
 | Table choice, live picture | port 216 low digit | MD0–2 (206, 205, 203) | 240 lines to bank 3, 480 to 0, 960 to 1, 1920 to 2 *[I, [reasons](../U35/README.md#which-scan-uses-which-bank)]* |
 | Place in the picture memory | S0–S15 from U33, U34 | IMA0–12, CAS0 H/L, IRAS, IWE, IRD | Byte address = table × 128 + pixel. The memory lines are shared with U19 |
 | Place in the live memory | DWALD D0–D15 from U35, U36 | DWA0–19, MDA0–8, DRAS, DCAS H/L, DWE | Pixel address = table × 32 + pixel *[I]* |
-| Scan signals | speed, port 216 | EOS VCLK (130), H SCAN (3), V SCAN (4), HBLK SUB, VBLK SUB | To CH through NP7. **Without them the beam stands still** |
+| Scan signals | speed, port 216 | EOS VCLK (130), H SCAN (3), V SCAN (4), HBLK SUB, VBLK SUB | To CH through NP7. **Without them the beam does not stop, it draws one bright horizontal line.** The horizontal ramp on CH then runs by itself and the vertical count stands. Only an H SCAN stuck low stops the horizontal scan *[S: 36, see [CH scan generator](../../CH-scan-generator/circuits.md)]* |
 | Sampling | | AD CLK (128), ID LAT (133), XRAY CLK (132) | |
 | Input and filter | port 210 bit 7 | X ON (218) | 1 = X-ray dots instead of video |
 | | port 216 or 218 *[I]* | FIL0, FIL1 (217, 216) | Noise filter U50 to U52. EOS sets its own filter on CH too |
@@ -148,7 +148,7 @@ old values ID0–15 ─ U40, U41 ──────► high address of both
 |---|---|---|
 | No SCSI answer, LEDs LD1 and LD2 never change | U29, U19 | U29 pin 4 (DONE): high within a second. U19 pin 208: pulses |
 | FIS answers, no video signal at NP3 at all | U65, U32 | DONE of U32 (pin 120): high. U32 pin 102 (TV SYNC): 15.75 kHz |
-| TV picture stands, but the beam does not scan | NP7, U79, U32 | U32 pin 130 (EOS VCLK) during a scan |
+| TV picture stands, but the beam draws only one bright horizontal line | NP7, U79, U32 | U32 pin 130 (EOS VCLK) and pin 4 (V SCAN) during a scan. If the line is vertical or a dot, see [CH scan generator](../../CH-scan-generator/circuits.md) |
 | Scan 1 and 2 good, slow scans never end | AC SYNC missing | U32 pin 12: 50 or 60 Hz. From NP2 through U25 |
 | Stored picture bad, live picture good | U33, U34, U67, U37 | [U33 page](../U33/README.md#what-a-fault-would-look-like) |
 | Live picture bad, stored picture good | U35, U36, U58 | [U35 page](../U35/README.md#what-a-fault-looks-like) |

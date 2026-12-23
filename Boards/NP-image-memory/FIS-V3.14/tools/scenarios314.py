@@ -142,9 +142,17 @@ def fa_destination():
     for d in (0, 1, 2, 3, 0x20, 0xFF):
         m = up(); t = m.now; r = finish(m, fa(m, [0x42, 1], send=d)); m.run(200_000); P('data byte 0 = %02X: %s, on the bus: %s' % (d, r, frames(m, t)))
 def code_ff():
-    """1E FF equals the program's own mark for 'waiting for nothing'."""
-    m = up(); node(m, 0x25).send([0x1E, 0xFF, 0, 1]); m.run(1_000_000); P('main program waiting at %05X' % m.pc())
-    for k in range(3): r = m.scsi([0x12, 0, 0, 0, 36, 0]); P('  inquiry %d: status %s, %d bytes' % (k + 1, r[0], len(r[1])))
+    """First byte FF, or 1E FF, equals the program's own mark for 'waiting for nothing'. Register 13 shows whether values arrive."""
+    reg = lambda: m.scsi([0xC6, 0x13, 0, 0, 4, 0])
+    for msg in ([0x1E, 0xFF, 0, 1], [0xFF, 1]):
+        m = up(); n = node(m, 0x25); n.send(msg); m.run(1_000_000); P('after %s: main program waiting at %05X' % (bytes(msg).hex(' ').upper(), m.pc()))
+        for k in range(3): r = m.scsi([0x12, 0, 0, 0, 36, 0]); P('  inquiry %d: status %s, %d bytes' % (k + 1, r[0], len(r[1])))
+    a = next(int(x[1], 16) for x in re.finditer(r'(?m)^D:(\w{4}) reg_13_value', open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'names.txt')).read())) + 0x400
+    for count in (5, 60):
+        m = up(); n = node(m, 0x25); n.send([0xFF, 1]); m.run(500_000); got = []
+        for k in range(count): n.send([0x82, k + 1]); m.run(100_000)
+        for k in range(3): m.scsi([0x12, 0, 0, 0, 36, 0]); m.run(1_000_000); got.append(m.mu.mem_read(a, 1)[0])
+        P('%d values sent during the wait, the last is %d. Register 13 after PC command 1, 2, 3:' % (count, count), *got)
 def queue_full():
     m = up([0x22, 0x24, 0x21]); r = [finish(m, fa(m, [0x42, 1])).split()[1] for _ in range(50)]
     P('status of 50 FA sends while EVAC is missing:', *r); P(sense(m)); P('C0:', pc_send(m, 0x42, 1), sense(m))

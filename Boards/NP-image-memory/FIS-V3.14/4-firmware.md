@@ -164,7 +164,12 @@ None of these is needed to run the microscope with JEOL's software. They matter 
 | The end of a recording takes about 1.4 s in one piece | The bus stops and starts again | E: `record`, and the [bus with all real programs](../../../Communication/inter-board-bus/README.md) |
 | A message 6B with a block number above 39 writes behind the line profile | None known, the bytes there are unused | F921C |
 
-**A small trap:** the message `1E FF` makes the main program wait until the next PC command, which then gets a wrong, empty answer. FF is its own mark for "waiting for nothing". No board is known to send this. *[F: F86D4; E: `code_ff`]*
+**A small trap:** a message whose first byte is `FF`, or `1E FF`, makes the main program wait for the PC. FF is its own mark for "waiting for nothing", so it takes such a message for an awaited answer. *[F: F86D4; E: `code_ff`]*
+
+- Until then no value from the boards is stored, while the bus runs normally.
+- The next PC command gets a wrong, empty answer with status "good". The one after it is served normally.
+- Then the waiting messages are handled too. In the test 60 of them were kept.
+- A running PC program asks all the time, so it would hardly be noticed. No board is known to send such a message.
 
 ## Registers
 

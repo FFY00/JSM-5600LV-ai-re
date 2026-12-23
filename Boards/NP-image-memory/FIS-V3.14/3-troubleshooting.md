@@ -116,7 +116,7 @@ If `Initialize` appears, the processor, U19, U20, U21 and the memory work. That 
 | Symptom | Next measurement | Expected | Suspect |
 |---|---|---|---|
 | Test 2 ends with "the picture did not end" | U32 pin 120 (DONE) | High | Low: U65 or U32 |
-| | U32 pin 130 (EOS VCLK) during scan 2 | Pulses, in step with the scan lines (3.9 kHz or a multiple of it) *[calculated from 0.256 ms per line; the exact ratio is not known]* | None: U32. Present, but the beam stands still: NP7, cable to CH8 |
+| | U32 pin 130 (EOS VCLK) during scan 2 | Pulses, in step with the scan lines (3.9 kHz or a multiple of it) *[calculated from 0.256 ms per line; the exact ratio is not known]* | None: U32. Present, but the beam draws only one horizontal line: NP7, cable to CH8 |
 | Only slow scans never end | U32 pin 12 (AC SYNC) | 50 or 60 Hz | NP2, U25, cable from AC1 |
 | Every picture is the old one | Load a new table with E0, or restart the software | The picture follows again | The table is "hold", for example after a recording |
 | Even and odd columns differ | Table with a constant value, then read | All pixels equal | Unequal: U46 against U47. Equal: U38 against U39 |

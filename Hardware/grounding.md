@@ -63,7 +63,7 @@ Thickness in mm². Measure each with the mains plug out: well under 1 Ω.
 
 ## Which lug is 0 V, and which is the shield
 
-For the black lead of the meter use a 0 V lug, not a shield lug. **The numbers do not mean the same on every board: on CH, TM1 is 0 V and TM2 is the shield, the reverse of CE, CF, DH and FH.**
+For the black lead of the meter use a 0 V lug, not a shield lug. **The numbers do not mean the same on every board: on CH and FK, TM1 is 0 V and TM2 is the shield, the reverse of CE, CF, DH and FH.**
 
 | Board | 0 V | Shield and chassis |
 |---|---|---|
@@ -77,10 +77,14 @@ For the black lead of the meter use a 0 V lug, not a shield lug. **The numbers d
 | BH | TM1 | |
 | FP | TM1 analogue. TM2, TM3 digital | |
 | NP (Filipe) | TM2 analogue. TM3 digital. TM1 is the +5 V terminal, not a lug | |
+| FK, front switches | TM1 | TM2 |
+| HJ, operation panel | TM2 | TM1 |
+| AT, accessory unit | TM4 digital. TM2 analogue. TM1 of the +24 V side | TM3 |
+| ES, external scan | TM2 | TM1 |
 
-*[S: 13, 17, 19, 21, 22, 28, 31, 32, 35, 40, 45, 53, 60]*
+*[S: 13, 17, 19, 21, 22, 28, 31, 32, 35, 40, 45, 47, 53, 60, 65, 75, 80]*
 
-- **Two labels are misleading.** Sheet 31 prints "GRD" at CE TM2, but its wiring is 0 V. Sheet 18 calls CH TM1 the guard and TM2 the ground, but sheet 35, the drawing of the board itself, has it the other way.
+- **Some labels are misleading.** Sheet 31 prints "GRD" at CE TM2, but its wiring is 0 V. Sheet 18 calls CH TM1 the guard and TM2 the ground, but sheet 35, the drawing of the board itself, has it the other way. Sheet 39 does the same with DH: it calls TM1 a ground and TM3 the guard, and sheet 40, the board drawing, has the reverse. On AT and ES every lug is printed "GRD", also the 0 V ones. The table follows the wiring. *[S: 18, 31, 35, 39, 40, 65, 75]*
 - With the TM1 to TM2 link fitted, both lugs of CE, CF, CH and DH are joined, so either one works. Without the link only the 0 V lug does.
 
 ## Test points that are only ground

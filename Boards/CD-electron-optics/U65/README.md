@@ -17,9 +17,9 @@ This page covers the shared circuit, patterns, use and measurements. The [U75 pa
 
 **Filipe's chip (FFY00) is identical to terminus', so this page applies to both microscopes.** All 32,768 bytes match, for U65 and for U75. *[D]*
 
-- Filipe's file is `8-SCAN-CD-U65-V1.00-TR0101-004-5600.bin`. Both of his chips are ST M27C256B, 32 KB, so the files are full reads. *[P: Filipe's CD board]*
-- Filipe's V50-AUTO is V2.05, not V1.24. It selects patterns with the same codes: BA, 00, FC, 96 and 21. *[F, V2.05: 2238 and its callers]*
-- The program addresses below are for V1.24. Which V2.05 function uses which pattern, and when it changes with magnification, has not been checked here.
+- Filipe's file is `8-SCAN-CD-U65-V1.00-TR0101-004-5600.bin`. Both of Filipe's chips are ST M27C256B, 32 KB, so the files are full reads. *[P: Filipe's CD board]*
+- Filipe's V50-AUTO is V2.05, not V1.24. It selects patterns with the same codes: BA, 00, FC, 96 and 21. *[F, V2.05: 2238 and its callers]* See the [V50-AUTO V2.05 pages](../V50-AUTO-V2.05/README.md).
+- The program addresses below are for V1.24. **V2.05 uses the patterns in the same way:** BA for contrast and brightness, FC for the stigmator, 00 for averages, gun alignment and the Z sensor. Focus changes pattern at the same magnification, code 42 hex (×2000). *[F, V2.05: B6E8, B826, B8E6, 791A, 7B6E]* New is contrast for the low vacuum detector, with BA and 00. *[F, V2.05: 6F7F, 7033, 6D67]* [Table for V2.05](../V50-AUTO-V2.05/1-hardware.md#scan-pattern-sheet-23)
 
 ## Key findings
 

@@ -135,7 +135,7 @@ python3 tools/check_dump.py NEW1.bin NEW2.bin
 
 | Verdict | Meaning |
 |---|---|
-| no stuck line found | A complete dump. Go to [the next section](#when-a-good-dump-arrives) |
+| no stuck line found | A complete dump. Go to [the next section](#when-a-good-dump-arrives-step-by-step) |
 | BAD: A10, lower half | Nothing gained, A10 is still at 0 |
 | BAD: A10, **UPPER half** | **The missing half.** Join it with the old dump |
 
@@ -155,26 +155,53 @@ The drive is **active low**: P2.2 low energises VV3, P2.2 high (the rest state) 
 
 What the dumps do and do not show: in the 2022 video the self-test ran past 5 s with S2-1 ON, which a VV3-stuck-on fault (0D) would have stopped, so VV3 could switch **off**; nothing in the dumps shows it switching **on**. To separate the chip output from the downstream circuit before the warm-up, and to read the fault, see [the VV3 drive test](4-pump-down-test.md#the-vv3-drive-test). Watch the VV3 LED: off during the self-test, on in PRE EVAC. Fault 0D or 30 = stuck on; fault 31 (V2.01 numbering) = will not switch on.
 
-## When a good dump arrives
+## When a good dump arrives (step by step)
 
-Tested with V2.01 as a stand-in: the tools find the same program as the V2.01 listing, and a simulated A10 fault is caught.
+The tools are tested with V2.01 as a stand-in: they find the same program as the V2.01 listing, and a simulated A10 fault is caught. Run everything from the `EVAC-V2.07/` folder. The new dump is untrusted data, so pass it as an argument and never run a tool from its folder.
 
-1. Run `check_dump.py`. It must say "no stuck line found" and show version 2.07.
-2. Compare the readable blocks with the old dump. They must be identical.
-3. Make the full listing:
+**Step 1 — check what arrived.** Copy the new file in (say `NEW.bin`) and run:
 
 ```bash
-python3 -B tools/make_listings.py NEW.bin listings
+python3 -B tools/check_dump.py NEW.bin Firmware/FFY00/FH/EVAC-FH-U16-V2.07-*.bin
 ```
 
-4. Compare it with V2.01:
+It reports, for each file, the version string and any stuck address line. Three outcomes:
+- **"no stuck line found", version 2.07** — a complete dump. Use `NEW.bin` directly as `FULL.bin` and skip to step 3.
+- **stuck at A10, reads 0x01 0x5E at the start** — the same fault as Filipe's chip (A10 low, lower blocks good). It adds nothing on its own; it would only help if a second read has A10 high.
+- **stuck at A10 but the opposite half** (upper blocks good) — it completes Filipe's read. Go to step 2.
+
+**Step 2 — join the two halves (only if needed).** With Filipe's read (A10 low, lower blocks) and the new read (A10 high, upper blocks):
 
 ```bash
+python3 -B tools/join_halves.py Firmware/FFY00/FH/EVAC-FH-U16-V2.07-PS00008.bin NEW.bin FULL.bin
+```
+
+It refuses unless one file is stuck-low and one stuck-high, and it prints how well the halves fit (calls that land on a routine start across the join, border instructions, bad ones). A clean fit means the join is sound. `FULL.bin` is the complete image.
+
+**Step 3 — confirm the readable half is unchanged.** The blocks that were always readable must match Filipe's old dump exactly, so the join or the new chip did not change the program:
+
+```bash
+python3 -B tools/verify_readable.py FULL.bin Firmware/FFY00/FH/EVAC-FH-U16-V2.07-PS00008.bin
+```
+
+It compares only the blocks Filipe could already read (A10 = 0) and must print "OK: all readable blocks ... match".
+
+**Step 4 — make the full listing and compare with V2.01:**
+
+```bash
+python3 -B tools/make_listings.py FULL.bin listings
 python3 -B tools/compare_v201.py listings/evac-v207.asm ../EVAC-V2.01/listings/EVAC-FH-U16-V2.01.asm listings/compare-v201.txt
 ```
 
-5. Fill the entries marked "missing" in the two pages, starting with the [open questions](2-firmware.md#open-questions).
-6. To run it in the V2.01 emulator, change the send routine address in `evac_board.c` from 7D9C to 9312. The main state variables have not moved.
+**Step 5 — check the reconstruction against the truth.** Open [5-missing-half.md](5-missing-half.md): every block it predicted should now have real code, the fault handlers 20–35 (including 31 = VV3) should sit where it placed them, and the V2.07-only blocks should hold the vent option and the locks. Note every place the dump differs from the prediction — those are the real discoveries.
+
+**Step 6 — document, in this order:**
+1. Fill the entries marked "missing" in [2-firmware.md](2-firmware.md) and answer its [open questions](2-firmware.md#open-questions): the fault 0A test, the self-test at-rest checks, the LV sequence, the new vent option and the locks.
+2. Extend the V2.01 [complete routine map](../EVAC-V2.01/4-firmware.md#complete-routine-map) note with anything V2.07 does differently.
+3. Replace 5-missing-half.md's predictions with what was actually found, or mark it "confirmed by the DATE dump".
+4. Re-check the [switch advice](README.md#does-the-switch-advice-hold) and the [VV3 drive test](4-pump-down-test.md) now that the whole program can be read.
+
+**Step 7 — run it in the V2.01 emulator.** Change the send-routine address in `../EVAC-V2.01/tools/evac_board.c` from 7D9C to 9312 (the main state variables have not moved), rebuild, and re-run the pump-down scenarios to confirm the timings and faults on the real V2.07 code.
 
 ## Main changes from V2.01
 

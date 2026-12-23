@@ -56,4 +56,4 @@ Readable V2.07 code calls or branches to 99 addresses that lie in missing blocks
 - **The 048C timer** is called from dozens of sites in the missing state code (3000–53xx), confirming the same timer-driven state engine as V2.01.
 - **955C, 9414, 872A** — the version-record, send-with-value and fault-send helpers, called from the readable dispatch, matching V2.01's 7724/7414/74EA.
 
-When a good dump arrives, [the tools](README.md#when-a-good-dump-arrives) will disassemble the whole program and [compare_v201.py](tools/compare_v201.py) will pair it routine-by-routine; this page is the prediction to check it against.
+When a good dump arrives, [the tools](README.md#when-a-good-dump-arrives-step-by-step) will disassemble the whole program and [compare_v201.py](tools/compare_v201.py) will pair it routine-by-routine; this page is the prediction to check it against.

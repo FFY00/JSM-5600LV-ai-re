@@ -44,11 +44,11 @@ p15          = p11
 
 == NP-U2-PA00441  (simple mode)
 p13          = p8
-p14          = !p9 & !p11
-p15          = !p3 & !p4 & !p5
-             # p9
+p14          = !SYNC_GAP & !p11
+nCSYNC       = !SYNC_LINE & !SYNC_EQ & !VSYNC
+             # SYNC_GAP
 p19          = p7 & !p8
-             # p7 & !p9
+             # p7 & !SYNC_GAP
 
 == NP-U31-PA00447  (simple mode)
 p14          = p1 & p7
@@ -58,12 +58,12 @@ p15          = p3 & p4
 p17          = p1 & p7
 
 == NP-U32-PA00458  (simple mode)
-!p13         = p2 & p3 & !p4 & p5 & p6 & p7 & !p9
-!p14         = p2 & p3 & !p4 & p5 & p6 & p7
-p15          = p2 & p3 & !p4 & p5 & p6 & p7
-!p16         = p2 & p3 & !p4 & p5 & p6 & p7 & !p8
-!p17         = p3 & !p4 & p5 & p6 & p7
-p19          = p2 & p3 & !p4 & p5 & p6 & p7
+!p13         = C1 & C2 & !C4 & C8 & C16 & C32 & !p9
+!nCOUNT_59   = C1 & C2 & !C4 & C8 & C16 & C32
+COUNT_59     = C1 & C2 & !C4 & C8 & C16 & C32
+!p16         = C1 & C2 & !C4 & C8 & C16 & C32 & !p8
+!nCOUNT_58_59 = C2 & !C4 & C8 & C16 & C32
+COUNT_59b    = C1 & C2 & !C4 & C8 & C16 & C32
 
 == NP-U74-PA00448  (simple mode)
 !nWR_21A     = A1 & !A2 & A3 & A4 & !A5_7_a & !A5_7_b & !A5_7_c & SEL8 & !nIOWR & SEL11
@@ -152,57 +152,57 @@ p17          = !p1 & !p6 & !p9 & p12
 p18          = p5
 
 == NP-U96-PA00450  (simple mode)
-p12          = p1
-p13          = p2
-!p14         = p2
+p12          = STATE0
+p13          = STATE1
+!p14         = STATE1
 p15          = 0
 p16          = p11
              # p7
 p17          = p8 & !p9
-             # !p1 & p2 & p3 & !p4 & p8 & p9
-             # !p3 & !p4 & p8 & p9
-             # !p2 & p3 & !p4 & p8 & p9
-!p18         = p2
-             # p1
+             # !STATE0 & STATE1 & STATE2 & !ACCESS & p8 & p9
+             # !STATE2 & !ACCESS & p8 & p9
+             # !STATE1 & STATE2 & !ACCESS & p8 & p9
+!p18         = STATE1
+             # STATE0
              # p8 & !p9
-!p19         = !p1 & p2 & p3 & !p4 & p9
-             # !p2 & p3 & !p4 & p9
-             # !p3 & !p4 & p9
+!nREFRESH    = !STATE0 & STATE1 & STATE2 & !ACCESS & p9
+             # !STATE1 & STATE2 & !ACCESS & p9
+             # !STATE2 & !ACCESS & p9
 
 == NP-U99-PA00451  (complex mode)
-p12          = !p3
-             # !p1 & !p2
-             # p1 & p2
+p12          = !STATE2
+             # !STATE0 & !STATE1
+             # STATE0 & STATE1
              # !p4
              # p8
-!p13         = p2
-             # !p2 & p3
-p13.oe       = p9
-!p14         = p1 & p2
-             # !p2 & p3
-             # !p1 & p2 & p3
-p15          = !p3
-p15.oe       = p9
-p16          = !p3
-p16.oe       = p9
+!nRAS        = STATE1
+             # !STATE1 & STATE2
+nRAS.oe      = DRIVE
+!nROW_COL    = STATE0 & STATE1
+             # !STATE1 & STATE2
+             # !STATE0 & STATE1 & STATE2
+nCAS_a       = !STATE2
+nCAS_a.oe    = DRIVE
+nCAS_b       = !STATE2
+nCAS_b.oe    = DRIVE
 !p17         = p7
 !p18         = p8
 
 == NP-V13-PA00452  (simple mode)
 p13          = p11
-p14          = !p3 & !p4 & p6
-p15          = p1 & p8
-             # p1 & p5
-             # p2 & p8
-             # p2 & p5
-p16          = !p1 & !p2 & p4 & p7
-             # !p1 & !p2 & p4 & p9
-             # !p1 & !p2 & p3 & p7
-             # !p1 & !p2 & p3 & p9
+SYNC_LINE    = !VWIN9_F1 & !VWIN9_F2 & HSYNC
+SYNC_GAP     = VSYNC_F1 & SERR_2
+             # VSYNC_F1 & SERR_1
+             # VSYNC_F2 & SERR_2
+             # VSYNC_F2 & SERR_1
+SYNC_EQ      = !VSYNC_F1 & !VSYNC_F2 & VWIN9_F2 & EQ_1
+             # !VSYNC_F1 & !VSYNC_F2 & VWIN9_F2 & EQ_2
+             # !VSYNC_F1 & !VSYNC_F2 & VWIN9_F1 & EQ_1
+             # !VSYNC_F1 & !VSYNC_F2 & VWIN9_F1 & EQ_2
 !p17         = p12
              # p11
-p18          = p1
-             # p2
+VSYNC        = VSYNC_F1
+             # VSYNC_F2
 
 == NP-V14-PA00461  (simple mode)
 SERR_1       = C8 & C16 & C32 & C64 & !C128 & !C256
@@ -225,98 +225,98 @@ MIDLINE      = C8 & C16 & !C64 & C128 & !C256
              # IN11
 
 == NP-V15-PA00462  (complex mode)
-nRAS3        = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+nCAS3a       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # BANK2 & ACCESS
              # !BANK1 & ACCESS
              # !BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS3.oe     = !nENABLE
-nRAS3x       = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS3a.oe    = !nENABLE
+nCAS3b       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # BANK2 & ACCESS
              # !BANK1 & ACCESS
              # !BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS3x.oe    = !nENABLE
-nRAS2        = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS3b.oe    = !nENABLE
+nCAS2a       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # BANK2 & ACCESS
              # !BANK1 & ACCESS
              # BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS2.oe     = !nENABLE
-nRAS2x       = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS2a.oe    = !nENABLE
+nCAS2b       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # BANK2 & ACCESS
              # !BANK1 & ACCESS
              # BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS2x.oe    = !nENABLE
-nRAS1        = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS2b.oe    = !nENABLE
+nCAS1a       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # BANK2 & ACCESS
              # BANK1 & ACCESS
              # !BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS1.oe     = !nENABLE
-nRAS1x       = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS1a.oe    = !nENABLE
+nCAS1b       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # BANK2 & ACCESS
              # BANK1 & ACCESS
              # !BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS1x.oe    = !nENABLE
-nRAS0        = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS1b.oe    = !nENABLE
+nCAS0a       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # BANK2 & ACCESS
              # BANK1 & ACCESS
              # BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS0.oe     = !nENABLE
-nRAS0x       = STATE_a & STATE_b & STATE_c & !ACCESS
-             # !STATE_a & !STATE_b & !STATE_c
+             # !STATE2 & ACCESS
+nCAS0a.oe    = !nENABLE
+nCAS0b       = STATE0 & STATE1 & STATE2 & !ACCESS
+             # !STATE0 & !STATE1 & !STATE2
              # BANK3 & ACCESS
              # BANK2 & ACCESS
              # BANK1 & ACCESS
              # BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS0x.oe    = !nENABLE
+             # !STATE2 & ACCESS
+nCAS0b.oe    = !nENABLE
 
 == NP-V1-PA00459  (complex mode)
-!p13         = p1 & p2 & p4 & p5
-             # !p1 & p2 & p3 & p4 & p5
-             # !p2 & p3 & p4 & p5
-p14          = !p5
-             # p8
-p15          = !p5
-             # p8
-p16          = p4 & !p5
-             # p1 & p2 & p3 & !p5
-             # p4 & p6 & p7
-             # p1 & p2 & p3 & p6 & p7
-             # p1 & p2 & p3 & !p4
-             # !p3 & p4
-             # !p1 & !p2 & !p3
-p16.oe       = !p8
-p17          = p4 & !p5
-             # p1 & p2 & p3 & !p5
-             # p4 & !p6 & p7
-             # p1 & p2 & p3 & !p6 & p7
-             # p1 & p2 & p3 & !p4
-             # !p3 & p4
-             # !p1 & !p2 & !p3
-p17.oe       = !p8
-!p18         = p2
-             # !p2 & p3
-p18.oe       = !p8
+!p13         = STATE0 & STATE1 & ACCESS & ENABLE
+             # !STATE0 & STATE1 & STATE2 & ACCESS & ENABLE
+             # !STATE1 & STATE2 & ACCESS & ENABLE
+p14          = !ENABLE
+             # nDRIVE
+p15          = !ENABLE
+             # nDRIVE
+nCAS_a       = ACCESS & !ENABLE
+             # STATE0 & STATE1 & STATE2 & !ENABLE
+             # ACCESS & BYTE & BYTE_MODE
+             # STATE0 & STATE1 & STATE2 & BYTE & BYTE_MODE
+             # STATE0 & STATE1 & STATE2 & !ACCESS
+             # !STATE2 & ACCESS
+             # !STATE0 & !STATE1 & !STATE2
+nCAS_a.oe    = !nDRIVE
+nCAS_b       = ACCESS & !ENABLE
+             # STATE0 & STATE1 & STATE2 & !ENABLE
+             # ACCESS & !BYTE & BYTE_MODE
+             # STATE0 & STATE1 & STATE2 & !BYTE & BYTE_MODE
+             # STATE0 & STATE1 & STATE2 & !ACCESS
+             # !STATE2 & ACCESS
+             # !STATE0 & !STATE1 & !STATE2
+nCAS_b.oe    = !nDRIVE
+!nRAS        = STATE1
+             # !STATE1 & STATE2
+nRAS.oe      = !nDRIVE
 
 == NP-V21-PA00453  (simple mode)
 VSYNC_F1     = !C2048 & !C2 & !C4 & !C8 & !C16 & C32 & C64 & C128 & C256 & !C1 & C512 & !C1024
@@ -357,70 +357,70 @@ HTAIL        = C128 & C256 & !C512 & C1024
              # !C8 & !C16 & !C32 & !C64 & !C128 & C256 & C512 & !C1024
 
 == NP-V24-PA00464  (complex mode)
-nRAS4        = STATE_a & STATE_b & STATE_c & !ACCESS
-             # !STATE_a & !STATE_b & !STATE_c
+nCAS4a       = STATE0 & STATE1 & STATE2 & !ACCESS
+             # !STATE0 & !STATE1 & !STATE2
              # BANK3 & ACCESS
              # !BANK2 & ACCESS
              # BANK1 & ACCESS
              # BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS4.oe     = !nENABLE
-nRAS4x       = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS4a.oe    = !nENABLE
+nCAS4b       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # !BANK2 & ACCESS
              # BANK1 & ACCESS
              # BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS4x.oe    = !nENABLE
-nRAS5        = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS4b.oe    = !nENABLE
+nCAS5a       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # !BANK2 & ACCESS
              # BANK1 & ACCESS
              # !BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS5.oe     = !nENABLE
-nRAS5x       = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS5a.oe    = !nENABLE
+nCAS5b       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # !BANK2 & ACCESS
              # BANK1 & ACCESS
              # !BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS5x.oe    = !nENABLE
-nRAS7        = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS5b.oe    = !nENABLE
+nCAS7a       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # !BANK2 & ACCESS
              # !BANK1 & ACCESS
              # !BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS7.oe     = !nENABLE
-nRAS7x       = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS7a.oe    = !nENABLE
+nCAS7b       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # !BANK2 & ACCESS
              # !BANK1 & ACCESS
              # !BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS7x.oe    = !nENABLE
-nRAS6        = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS7b.oe    = !nENABLE
+nCAS6a       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # !BANK2 & ACCESS
              # !BANK1 & ACCESS
              # BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS6.oe     = !nENABLE
-nRAS6x       = !STATE_a & !STATE_b & !STATE_c
-             # STATE_a & STATE_b & STATE_c & !ACCESS
+             # !STATE2 & ACCESS
+nCAS6a.oe    = !nENABLE
+nCAS6b       = !STATE0 & !STATE1 & !STATE2
+             # STATE0 & STATE1 & STATE2 & !ACCESS
              # BANK3 & ACCESS
              # !BANK2 & ACCESS
              # !BANK1 & ACCESS
              # BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS6x.oe    = !nENABLE
+             # !STATE2 & ACCESS
+nCAS6b.oe    = !nENABLE
 
 == NP-V25-PA00439  (registered mode)
 p13          := p4
@@ -482,59 +482,59 @@ LINE_HALVES  = !C2 & !C4 & !C8 & !C16 & !C64 & !C128 & !C256 & !C512 & !C1024
 !nLINE_END   = C1 & C2 & C4 & C8 & C16 & C32 & C64 & C128 & C256 & !C512 & C1024
 
 == NP-V2-PA00460  (complex mode)
-p12          = p3
-             # p2
-!p13         = p3 & p8
-             # p2 & p8
-p14          = p7
-             # p5
-!p16         = p5 & !p11
-p16.oe       = !p11
-!p17         = p3 & !p11
-             # p2 & !p11
-p17.oe       = !p11
-!p18         = p7 & !p11
-p18.oe       = !p11
-p19          = p7 & p9
-             # p5 & p9
+p12          = STATE2
+             # STATE1
+!p13         = STATE2 & p8
+             # STATE1 & p8
+p14          = CAS_b
+             # CAS_a
+!nCAS_a      = CAS_a & !nDRIVE
+nCAS_a.oe    = !nDRIVE
+!nRAS        = STATE2 & !nDRIVE
+             # STATE1 & !nDRIVE
+nRAS.oe      = !nDRIVE
+!nCAS_b      = CAS_b & !nDRIVE
+nCAS_b.oe    = !nDRIVE
+p19          = CAS_b & p9
+             # CAS_a & p9
 
 == NP-V30-PA00466  (complex mode)
-nRAS9        = STATE_a & STATE_b & STATE_c & !ACCESS
-             # !STATE_a & !STATE_b & !STATE_c
+nCAS9a       = STATE0 & STATE1 & STATE2 & !ACCESS
+             # !STATE0 & !STATE1 & !STATE2
              # !BANK3 & ACCESS
              # BANK2 & ACCESS
              # BANK1 & ACCESS
              # !BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS9.oe     = !nENABLE
-nRAS9x       = STATE_a & STATE_b & STATE_c & !ACCESS
-             # !STATE_a & !STATE_b & !STATE_c
+             # !STATE2 & ACCESS
+nCAS9a.oe    = !nENABLE
+nCAS9b       = STATE0 & STATE1 & STATE2 & !ACCESS
+             # !STATE0 & !STATE1 & !STATE2
              # !BANK3 & ACCESS
              # BANK2 & ACCESS
              # BANK1 & ACCESS
              # !BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS9x.oe    = !nENABLE
-nRAS8        = STATE_a & STATE_b & STATE_c & !ACCESS
-             # !STATE_a & !STATE_b & !STATE_c
+             # !STATE2 & ACCESS
+nCAS9b.oe    = !nENABLE
+nCAS8a       = STATE0 & STATE1 & STATE2 & !ACCESS
+             # !STATE0 & !STATE1 & !STATE2
              # !BANK3 & ACCESS
              # BANK2 & ACCESS
              # BANK1 & ACCESS
              # BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS8.oe     = !nENABLE
-nRAS8x       = STATE_a & STATE_b & STATE_c & !ACCESS
-             # !STATE_a & !STATE_b & !STATE_c
+             # !STATE2 & ACCESS
+nCAS8a.oe    = !nENABLE
+nCAS8b       = STATE0 & STATE1 & STATE2 & !ACCESS
+             # !STATE0 & !STATE1 & !STATE2
              # !BANK3 & ACCESS
              # BANK2 & ACCESS
              # BANK1 & ACCESS
              # BANK0 & ACCESS
-             # !STATE_c & ACCESS
-nRAS8x.oe    = !nENABLE
+             # !STATE2 & ACCESS
+nCAS8b.oe    = !nENABLE
 
 == NP-V32-PA00474  (complex mode)
-!nBANK_15    = BANK0 & BANK1 & BANK2 & BANK3 & !nSTROBE_15
-nBANK_15.oe  = !nENABLE
+!nSEL_TABLE  = BANK0 & BANK1 & BANK2 & BANK3 & !nSTROBE
+nSEL_TABLE.oe = !nENABLE
 nCAS9a       = nCAS_a & nREFRESH
              # !BANK3 & nREFRESH
              # BANK2 & nREFRESH
@@ -573,20 +573,20 @@ nCAS8a       = nCAS_a & nREFRESH
 nCAS8a.oe    = !nENABLE
 
 == NP-V35-PA00444A  (simple mode)
-p13          = p9
-p14          = p1 & !p2 & p3 & p5 & !p8 & p12 & !p19
-             # !p1 & !p2 & p5 & p12 & p19
-             # p5 & !p9
-p15          = p1 & p9
-             # p4
-p16          = !p1 & p9
-             # p4
+p13          = FMT_b1
+p14          = FMT_b0 & !p2 & p3 & p5 & !p8 & p12 & !p19
+             # !FMT_b0 & !p2 & p5 & p12 & p19
+             # p5 & !FMT_b1
+BANK_A13     = FMT_b0 & FMT_b1
+             # LINES_240
+BANK_A12     = !FMT_b0 & FMT_b1
+             # LINES_240
 p17          = !p2 & p5 & !p6 & !p7 & !p8 & p12 & !p19
-             # !p1 & !p2 & p5 & !p6 & !p7 & p12
-             # p5 & !p6 & !p7 & !p9
-p18          = p1 & !p2 & p3 & p5 & !p8 & p12 & !p19
-             # !p1 & !p2 & p5 & p12 & p19
-             # p5 & !p9
+             # !FMT_b0 & !p2 & p5 & !p6 & !p7 & p12
+             # p5 & !p6 & !p7 & !FMT_b1
+p18          = FMT_b0 & !p2 & p3 & p5 & !p8 & p12 & !p19
+             # !FMT_b0 & !p2 & p5 & p12 & p19
+             # p5 & !FMT_b1
 
 == NP-V37-PA00455  (simple mode)
 p13          = p6
@@ -599,14 +599,14 @@ p17          = !p1 & p3 & !p12 & !p19
 !p18         = p4
 
 == NP-V39-PA00467  (simple mode)
-!p14         = p2
+!p14         = C2
 !p15         = p7 & !p8 & !p9 & !p12
              # !p7 & p12
              # !p7 & p9
              # !p7 & p8
-!p16         = p3
-p17          = p3
-p18          = p1 & p2 & p3 & p4 & p5 & p6
+!p16         = C4
+p17          = C4
+COUNT_63     = C1 & C2 & C4 & C8 & C16 & C32
 
 == NP-V40-PA00468A  (simple mode)
 p13          = p1 & p2 & p4 & p5 & !p6 & p9 & !p12
@@ -637,62 +637,62 @@ p18          = p1 & p2 & p4 & p5 & p9 & !p12
              # !p11 & !p12
 
 == NP-V42-PA00440  (simple mode)
-!p15         = p1 & p2 & p3 & !p11 & !p12 & !p13 & !p19
-             # p2 & p3 & p4 & !p11 & p12 & !p19
-             # p2 & p3 & p4 & !p11 & !p12 & p13 & !p19
-             # p4 & p5 & p6 & !p11 & !p12 & p19
-             # p6 & p7 & p8 & !p11 & p12 & p19
+!nDIV_END    = DIV128 & DIV64 & DIV32 & !nENABLE & !SPEED_b & !SPEED_c & !SPEED_a
+             # DIV64 & DIV32 & DIV16 & !nENABLE & SPEED_b & !SPEED_a
+             # DIV64 & DIV32 & DIV16 & !nENABLE & !SPEED_b & SPEED_c & !SPEED_a
+             # DIV16 & DIV8 & DIV4 & !nENABLE & !SPEED_b & SPEED_a
+             # DIV4 & DIV2 & DIV1 & !nENABLE & SPEED_b & SPEED_a
 p16          = p14 & p18
 
 == NP-V44-PA00445  (simple mode)
-p13          = !p2 & !p3 & !p4 & !p5 & !p6 & !p7 & !p8 & !p12 & !p19
-p14          = p1 & p2 & !p3 & !p4 & p5 & p6 & p7 & p8 & p9 & !p12 & p19
-             # !p1 & p2 & p3 & p4 & !p5 & !p6 & !p7 & !p8 & !p9 & !p11 & !p12 & p19
-             # !p1 & !p2 & !p3 & !p4 & !p5 & !p6 & !p7 & !p8 & !p9 & !p11 & !p12 & !p19
-             # !p1 & !p2 & p3 & p4 & !p5 & p6 & p7 & !p8 & p9 & !p12 & p19
-             # p1 & p2 & !p3 & !p4 & p5 & !p6 & !p7 & !p8 & p9 & !p12 & !p19
-             # !p1 & !p2 & !p3 & p4 & !p5 & !p6 & !p7 & !p8 & p9 & !p12 & !p19
-p15          = !p2 & !p3 & !p4 & !p5 & !p6 & !p7 & !p8 & p9 & !p12 & !p19
-             # !p1 & p2 & p3 & p4 & !p5 & !p6 & !p7 & !p8 & !p9 & !p11 & !p12 & p19
-             # p2 & p3 & p4 & !p5 & p6 & !p7 & !p8 & !p9 & p11 & !p12 & p19
-             # p1 & p2 & p3 & p4 & !p5 & p6 & !p7 & !p8 & !p9 & !p12 & p19
-p16          = p1 & !p2 & p3 & !p4 & p5 & p6 & p7 & p8 & p9 & !p12 & p19
-             # !p1 & p2 & p3 & p4 & p5 & !p6 & !p7 & !p8 & !p9 & !p11 & !p12 & p19
-             # p2 & p3 & p4 & !p5 & p6 & !p7 & !p8 & !p9 & p11 & !p12 & p19
-             # !p1 & p2 & p3 & !p4 & !p5 & p6 & p7 & !p8 & p9 & !p12 & p19
-             # p1 & p2 & p3 & p4 & !p5 & p6 & !p7 & !p8 & !p9 & !p12 & p19
-p17          = p1 & p2 & p3 & !p4 & p5 & p6 & p7 & !p8 & p9 & !p12 & p19
-             # !p1 & p2 & p3 & p4 & p5 & !p6 & !p7 & !p8 & !p9 & !p11 & !p12 & !p19
-             # !p1 & p2 & p3 & p4 & !p5 & p6 & !p7 & !p8 & p9 & !p12 & p19
-             # p2 & p3 & p4 & p5 & !p6 & !p7 & !p8 & !p9 & p11 & !p12 & p19
-             # p1 & p2 & p3 & p4 & p5 & !p6 & !p7 & !p8 & !p9 & !p12 & p19
-p18          = !p2 & !p3 & !p4 & p5 & !p6 & !p7 & !p8 & !p9 & p11 & !p12 & !p19
-             # p2 & p3 & !p4 & p5 & p6 & !p7 & !p8 & !p9 & p11 & !p12 & p19
-             # p1 & !p2 & !p3 & !p4 & p5 & !p6 & !p7 & !p8 & !p9 & !p12 & !p19
-             # p1 & p2 & p3 & !p4 & p5 & p6 & !p7 & !p8 & !p9 & !p12 & p19
+FRAME_TOP    = !V32 & !V64 & !V16 & !V8 & !V256 & !V512 & !V1024 & !V2048 & !V128
+GATE_EDGE    = FMT_b0 & V32 & !V64 & !V16 & V8 & V256 & V512 & V1024 & FMT_b1 & !V2048 & V128
+             # !FMT_b0 & V32 & V64 & V16 & !V8 & !V256 & !V512 & !V1024 & !FMT_b1 & !FMT_b3_or_b2 & !V2048 & V128
+             # !FMT_b0 & !V32 & !V64 & !V16 & !V8 & !V256 & !V512 & !V1024 & !FMT_b1 & !FMT_b3_or_b2 & !V2048 & !V128
+             # !FMT_b0 & !V32 & V64 & V16 & !V8 & V256 & V512 & !V1024 & FMT_b1 & !V2048 & V128
+             # FMT_b0 & V32 & !V64 & !V16 & V8 & !V256 & !V512 & !V1024 & FMT_b1 & !V2048 & !V128
+             # !FMT_b0 & !V32 & !V64 & V16 & !V8 & !V256 & !V512 & !V1024 & FMT_b1 & !V2048 & !V128
+FRAME_PULSE  = !V32 & !V64 & !V16 & !V8 & !V256 & !V512 & !V1024 & FMT_b1 & !V2048 & !V128
+             # !FMT_b0 & V32 & V64 & V16 & !V8 & !V256 & !V512 & !V1024 & !FMT_b1 & !FMT_b3_or_b2 & !V2048 & V128
+             # V32 & V64 & V16 & !V8 & V256 & !V512 & !V1024 & !FMT_b1 & FMT_b3_or_b2 & !V2048 & V128
+             # FMT_b0 & V32 & V64 & V16 & !V8 & V256 & !V512 & !V1024 & !FMT_b1 & !V2048 & V128
+RETRACE      = FMT_b0 & !V32 & V64 & !V16 & V8 & V256 & V512 & V1024 & FMT_b1 & !V2048 & V128
+             # !FMT_b0 & V32 & V64 & V16 & V8 & !V256 & !V512 & !V1024 & !FMT_b1 & !FMT_b3_or_b2 & !V2048 & V128
+             # V32 & V64 & V16 & !V8 & V256 & !V512 & !V1024 & !FMT_b1 & FMT_b3_or_b2 & !V2048 & V128
+             # !FMT_b0 & V32 & V64 & !V16 & !V8 & V256 & V512 & !V1024 & FMT_b1 & !V2048 & V128
+             # FMT_b0 & V32 & V64 & V16 & !V8 & V256 & !V512 & !V1024 & !FMT_b1 & !V2048 & V128
+HALF_FRAME   = FMT_b0 & V32 & V64 & !V16 & V8 & V256 & V512 & !V1024 & FMT_b1 & !V2048 & V128
+             # !FMT_b0 & V32 & V64 & V16 & V8 & !V256 & !V512 & !V1024 & !FMT_b1 & !FMT_b3_or_b2 & !V2048 & !V128
+             # !FMT_b0 & V32 & V64 & V16 & !V8 & V256 & !V512 & !V1024 & FMT_b1 & !V2048 & V128
+             # V32 & V64 & V16 & V8 & !V256 & !V512 & !V1024 & !FMT_b1 & FMT_b3_or_b2 & !V2048 & V128
+             # FMT_b0 & V32 & V64 & V16 & V8 & !V256 & !V512 & !V1024 & !FMT_b1 & !V2048 & V128
+GATE_EDGE_480 = !V32 & !V64 & !V16 & V8 & !V256 & !V512 & !V1024 & !FMT_b1 & FMT_b3_or_b2 & !V2048 & !V128
+             # V32 & V64 & !V16 & V8 & V256 & !V512 & !V1024 & !FMT_b1 & FMT_b3_or_b2 & !V2048 & V128
+             # FMT_b0 & !V32 & !V64 & !V16 & V8 & !V256 & !V512 & !V1024 & !FMT_b1 & !V2048 & !V128
+             # FMT_b0 & V32 & V64 & !V16 & V8 & V256 & !V512 & !V1024 & !FMT_b1 & !V2048 & V128
 
 == NP-V46-PA00456  (simple mode)
-p13          = !p1 & !p2 & p3 & !p4 & p5 & !p6 & !p7 & p8 & p9 & !p12 & !p19
-!p14         = p1 & p2 & !p3 & !p4 & !p5 & p6 & p7 & p8 & p9 & !p11 & p12 & p19
-             # !p1 & p2 & !p3 & !p4 & !p5 & p6 & p7 & !p8 & !p9 & p11 & p12 & !p19
-             # p1 & !p2 & !p3 & p4 & p5 & p6 & !p7 & p8 & !p9 & !p11 & p12 & p19
-             # !p1 & !p2 & !p3 & !p4 & p5 & p6 & !p7 & !p8 & !p9 & p11 & p12 & !p19
-             # !p1 & !p3 & p4 & p5 & !p6 & !p7 & p8 & !p9 & !p12 & p19
-p15          = !p1 & !p2 & !p3 & p4 & !p5 & p6 & !p7 & p8 & p9 & p12 & !p19
-             # p1 & p2 & p3 & !p4 & p5 & !p6 & p7 & !p8 & !p9 & p12 & !p19
-             # !p1 & !p2 & p3 & !p4 & p5 & !p6 & !p7 & p8 & p9 & !p12 & !p19
-             # p1 & p2 & !p3 & !p4 & !p5 & !p6 & !p7 & !p8 & !p9 & !p12 & p19
-             # p1 & p2 & p3 & !p4 & p5 & !p6 & !p7 & !p8 & !p9 & !p12 & p19
-             # !p1 & !p2 & !p3 & !p4 & !p5 & !p6 & !p7 & p8 & p9 & !p19
-             # p1 & p2 & p3 & !p4 & !p5 & !p6 & !p7 & !p8 & !p9 & p12 & !p19
-p16          = p1 & !p2 & p3 & p4 & !p5 & p6 & !p7 & !p8 & !p9 & p12 & !p19
-             # !p1 & p2 & p3 & !p4 & p5 & !p6 & !p7 & p8 & p9 & !p12 & !p19
-             # !p1 & p2 & !p3 & p4 & p5 & !p6 & p7 & !p8 & p9 & p12 & !p19
-p17          = !p1 & p2 & p3 & p4 & !p5 & !p6 & !p7 & p8 & !p9 & !p12 & !p19
-             # p1 & !p2 & !p3 & p4 & p5 & !p6 & !p7 & !p8 & !p9 & p12 & !p19
-             # !p1 & p2 & !p3 & !p4 & p5 & p6 & !p7 & !p8 & p9 & p12 & !p19
-             # !p1 & !p2 & p3 & !p4 & p5 & !p6 & !p7 & !p8 & p9 & !p12 & !p19
-p18          = !p1 & !p3 & !p4 & !p5 & !p6 & !p7 & !p8 & !p9 & !p19
+p13          = !C1 & !C2 & C4 & !C8 & C16 & !C32 & !C64 & C128 & C256 & !C512 & !C1024
+!p14         = C1 & C2 & !C4 & !C8 & !C16 & C32 & C64 & C128 & C256 & !C2048_or_mode & C512 & C1024
+             # !C1 & C2 & !C4 & !C8 & !C16 & C32 & C64 & !C128 & !C256 & C2048_or_mode & C512 & !C1024
+             # C1 & !C2 & !C4 & C8 & C16 & C32 & !C64 & C128 & !C256 & !C2048_or_mode & C512 & C1024
+             # !C1 & !C2 & !C4 & !C8 & C16 & C32 & !C64 & !C128 & !C256 & C2048_or_mode & C512 & !C1024
+             # !C1 & !C4 & C8 & C16 & !C32 & !C64 & C128 & !C256 & !C512 & C1024
+p15          = !C1 & !C2 & !C4 & C8 & !C16 & C32 & !C64 & C128 & C256 & C512 & !C1024
+             # C1 & C2 & C4 & !C8 & C16 & !C32 & C64 & !C128 & !C256 & C512 & !C1024
+             # !C1 & !C2 & C4 & !C8 & C16 & !C32 & !C64 & C128 & C256 & !C512 & !C1024
+             # C1 & C2 & !C4 & !C8 & !C16 & !C32 & !C64 & !C128 & !C256 & !C512 & C1024
+             # C1 & C2 & C4 & !C8 & C16 & !C32 & !C64 & !C128 & !C256 & !C512 & C1024
+             # !C1 & !C2 & !C4 & !C8 & !C16 & !C32 & !C64 & C128 & C256 & !C1024
+             # C1 & C2 & C4 & !C8 & !C16 & !C32 & !C64 & !C128 & !C256 & C512 & !C1024
+p16          = C1 & !C2 & C4 & C8 & !C16 & C32 & !C64 & !C128 & !C256 & C512 & !C1024
+             # !C1 & C2 & C4 & !C8 & C16 & !C32 & !C64 & C128 & C256 & !C512 & !C1024
+             # !C1 & C2 & !C4 & C8 & C16 & !C32 & C64 & !C128 & C256 & C512 & !C1024
+p17          = !C1 & C2 & C4 & C8 & !C16 & !C32 & !C64 & C128 & !C256 & !C512 & !C1024
+             # C1 & !C2 & !C4 & C8 & C16 & !C32 & !C64 & !C128 & !C256 & C512 & !C1024
+             # !C1 & C2 & !C4 & !C8 & C16 & C32 & !C64 & !C128 & C256 & C512 & !C1024
+             # !C1 & !C2 & C4 & !C8 & C16 & !C32 & !C64 & !C128 & C256 & !C512 & !C1024
+p18          = !C1 & !C4 & !C8 & !C16 & !C32 & !C64 & !C128 & !C256 & !C1024
 
 == NP-V49-PA00469  (simple mode)
 !p13         = p1 & p2 & p3 & p4 & p5 & p6 & p9
@@ -721,9 +721,9 @@ nCAS4b       = nCAS_b & nREFRESH
              # BANK1 & nREFRESH
              # BANK0 & nREFRESH
 nCAS4b.oe    = !nENABLE
-!nBANK_15    = BANK0 & BANK1 & BANK2 & BANK3 & !nSTROBE_15
-nBANK_15.oe  = !nENABLE
-!nBANK_10_14 = !BANK0 & BANK1 & BANK2 & BANK3
+!nSEL_TABLE  = BANK0 & BANK1 & BANK2 & BANK3 & !nSTROBE
+nSEL_TABLE.oe = !nENABLE
+!nSEL_TEXT   = !BANK0 & BANK1 & BANK2 & BANK3
              # BANK1 & !BANK2 & BANK3
              # !BANK1 & BANK2 & BANK3
 nCAS5b       = nCAS_b & nREFRESH
@@ -797,7 +797,7 @@ p13          = p8 & !p9 & p11 & p19
              # !p7 & !p9 & p11 & p12 & p19
              # p8 & p11 & !p12 & p19
              # p8 & !p9 & !p12
-!p14         = p1 & p2 & p3 & p4 & p5 & p6
-p15          = p1 & p2 & !p3 & p4 & p5 & p6
-p16          = p1 & p2 & p3 & p4 & p5 & p6
+!nCOUNT_63   = C1 & C2 & C4 & C8 & C16 & C32
+COUNT_59     = C1 & C2 & !C4 & C8 & C16 & C32
+COUNT_63     = C1 & C2 & C4 & C8 & C16 & C32
 

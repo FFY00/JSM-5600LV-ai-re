@@ -8,7 +8,7 @@ The CH board makes the scan waveforms. It has no program, only [three logic chip
 |---|---|---|---|
 | U29 | PA00422B | PA00422A | No |
 | U34 | PA00497B | PA00497A | Yes |
-| U35 | PA00498C | PA00498A | Yes, for imaging |
+| U35 | PA00498C | PA00498A | Only as a stopgap |
 
 A new GAL16V8D programmed with Filipe's own dump is better in every case. [Why, and what changed](GALs/README.md#can-the-other-version-serve-as-a-spare).
 

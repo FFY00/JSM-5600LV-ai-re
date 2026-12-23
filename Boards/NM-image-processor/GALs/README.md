@@ -2,6 +2,8 @@
 
 The NM board carries the NEC V50 processor that runs the image system. Its GALs choose which chip the processor talks to, and time the 512 KB of working memory.
 
+> **Only terminus' machine has this board.** On Filipe's machine the same work is done by U19 on the [NP board](../../NP-image-memory/GALs/README.md#what-this-means-for-filipes-board).
+
 **There is no schematic of this board.** The photo shows PP02181-4. Sheets 49 and 50 draw a later redesign. Pin names here come from the logic itself, from the ports the CPU program uses, and from signal names on those later sheets where the function is the same. Marks (D, F, P, S, I) are explained in the [index](../../GALs.md#how-far-to-trust-each-statement).
 
 Full equations: [equations.txt](equations.txt). Pin names: [pins.json](pins.json).
@@ -22,7 +24,7 @@ Every port the program uses falls inside a decoded address, and no decoded port 
 
 | Port | Direction | Chip, pin | Goes to |
 |---|---|---|---|
-| 100 | write | U22-16 | Mode latch that selects what the video memory window shows. Values 80, 1E, 1F, 9D, 00 *[F]* |
+| 100 | write | U22-16 | Mode latch that selects what the video memory window shows. Values 00–13 (memory chip), 1E, 1F (look-up tables), 9D (text), 80 (off) *[F]*. [What each selects](../../NP-image-memory/GALs/README.md#which-chip-number-is-which-memory-chip) |
 | 120–13E | read, write | U22-18 | SCSI controller MB89352. 13F is left out |
 | 140–142 | read, write | U22-13 | Serial port µPD71051 |
 | 150 | read | U22-17 | Status. Bit 7 is polled before each video memory access *[F]*, bit 0 is probably printer busy *[I]* |
@@ -34,7 +36,7 @@ Every port the program uses falls inside a decoded address, and no decoded port 
 
 - U25 needs A10–A15 low, so the map does not repeat above 3FF.
 - U22 does not look at A7. Ports 100–17F therefore also answer at 180–1FF. The program does not use the copies.
-- U10 has only six address inputs besides A1, one short of the seven it would need to tell every address apart. One address bit is therefore ignored.
+- U10 has only six address inputs besides A1, one short of the seven it would need to tell every address apart. One address bit is therefore ignored. It cannot be A4 or A5, because writes to 212 and 222 would then also reach port 202. **A7 is most likely,** as in U22 beside it. *[D, F; I]*
 - U22 pin 1 must be high for every port except SCSI. It is taken to be DMAAK, the processor's DMA acknowledge: during DMA the address bus carries a memory address that must not look like a port. SCSI is the exception because it is the device doing the DMA. *[I, strong]*
 
 ## Memory map
@@ -85,7 +87,7 @@ The logic fits standard DRAM timing. Which refresh and memory signals feed the p
 | Question | What settles it |
 |---|---|
 | Is pin 1 of U22 and U26 DMAAK? | Power off, continuity to the V50's DMAAK pins |
-| Is U10 pin 12 DMAAK or memory read? Pin 14 also goes low when pin 12 is low and pin 13 is high. If pin 12 is memory read and pin 13 is U26 pin 12, that term is "read from the video window" | Continuity from U10 pins 12 and 13 to U26 pins 1 and 12 |
+| Is U10 pin 12 DMAAK or memory read? **DMAAK is more likely:** ports 200 and 202 need the pin high, exactly as U22 needs its pin 1. Pin 14 then goes low for a read from the image system by a port, or by DMA. In the emulator the program never read image memory itself, only the SCSI DMA did *[E, V1.32]* | Continuity from U10 pins 12 and 13 to U26 pins 1 and 12 |
 | Does U10 invert its own select (pin 19 in, pin 16 out, back to pin 18)? | Continuity between U10 pins 16 and 18 |
 | What does U17 do? Pin 15 goes low for (pin 2 low, 5 high, 8 high) or (pin 6 high, 9 low) | Continuity to the V50's READY, HLDRQ and interrupt pins |
-| Which address bit does U10 ignore? | Continuity from U10 pins 1–5 and 7 to the address bus |
+| Is A7 the address bit that U10 ignores? | Continuity from U10 pins 1–5 and 7 to the address bus |

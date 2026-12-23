@@ -15,6 +15,18 @@ These are terminus' chips, plus the three on Filipe's CH board, which are other 
 | [ES](ES-external-scan/GALs/README.md) | 1 | External scan request, three inverters | Sheet 75 |
 | [NP](NP-image-memory/GALs/README.md) | 38 | Image system: image memory, TV timing, ports | Partly inferred, no schematic |
 
+
+**Which of this applies to Filipe's machine?**
+
+| Board | Filipe's version |
+|---|---|
+| NM | Not fitted |
+| NP | Another board without GALs. Its logic is in [three chips that nobody has read](NP-image-memory/GALs/README.md#what-this-means-for-filipes-board) |
+| CD | Same labels on all seven *[P; U7 read on the chip by Filipe]*, so probably the same contents. Not dumped |
+| CH | Other versions, dumped and [described](CH-scan-generator/GALs/README.md) |
+| AT, ES | Options. Not known to be fitted |
+| EF, EH | At least two GALs, B032 and B3001, [not dumped](#filipes-undumped-gals) |
+
 BJ (HT), FP (LV) and FH (EVAC) have no GALs among the dumps.
 
 Each `GALs` folder has a `README.md`, the equations in `equations.txt` (CH: one file per machine) and the pin names in `pins.json`.
@@ -22,10 +34,12 @@ Each `GALs` folder has a `README.md`, the equations in `equations.txt` (CH: one 
 ## Findings useful for repair
 
 1. **DIP switch S1 on the CH board must be all OFF.** Any switch ON stops the vertical scan and leaves the beam on one line. The photos of both machines show all four OFF. See [CH](CH-scan-generator/GALs/README.md#vertical-position-u34-u35).
-2. **Each stored-image fault band points to one memory chip.** The [strobe table](NP-image-memory/GALs/README.md#image-memory) says which pins to probe.
-3. **The live picture is a fixed 525-line, 60 Hz signal** at 15.75 kHz, whatever the mains frequency. Four [test points](NP-image-memory/GALs/README.md#tv-timing) show whether it is healthy. *[I]*
-4. **Automatic functions and manual control share one bus.** A bad CD-U34 can upset lens settings at random. See [CD](CD-electron-optics/GALs/README.md#shared-control-bus-u34).
-5. **The EVAC, LV and HT boards have no GALs among the dumps.** For pump-down faults go to [EVAC](FH-vacuum/README.md).
+2. **terminus' NP board only: each band of faults in a stored image points to one memory chip.** The [chip number table](NP-image-memory/GALs/README.md#which-chip-number-is-which-memory-chip) says which pins to probe. Filipe's NP board has a single memory chip, U37. For bands there, start with the [line table U33/U34](NP-image-memory/U33/README.md).
+3. **The live picture is a fixed 525-line, 60 Hz signal** at 15.75 kHz, whatever the mains frequency. Five of the GALs, run together from their dumps, produce exactly this signal. The [test points](NP-image-memory/GALs/README.md#tv-timing) are on terminus' board. On Filipe's board the same job is inside U32, so check the [live line table U35/U36](NP-image-memory/U35/README.md) instead. *[I]*
+4. **Automatic functions and manual control share one bus.** A bad CD-U34 can upset lens settings at random. Taken from terminus' dump. Filipe's chip has the same label. See [CD](CD-electron-optics/GALs/README.md#shared-control-bus-u34).
+5. **Boards CH and NP must match.** terminus' pair counts about 2000 steps per frame, Filipe's about 4000. See [CH](CH-scan-generator/GALs/README.md#what-changed). *[I, strong]*
+6. **Filipe should have the start-up memories NP U29 and U65 copied while they work.** Nobody has a copy, and the NP board is dead without them. See [how](NP-image-memory/GALs/README.md#save-u29-and-u65-while-they-work).
+7. **The EVAC, LV and HT boards have no GALs among the dumps.** For pump-down faults go to [EVAC](FH-vacuum/README.md).
 
 ## Reading the equations
 
@@ -48,6 +62,8 @@ Each `GALs` folder has a `README.md`, the equations in `equations.txt` (CH: one 
 | **S: sheet** | Proven. Drawn on that schematic sheet (PDF page = sheet + 3) |
 | **F: address** | Proven. Read in the CPU program at that address |
 | **P** | Seen in a board photo |
+| **M** | Stated in a JEOL manual |
+| **E** | Seen while running the program in an emulator |
 | **I** | Inferred. Likely, but not proven |
 
 **Logic is always D.** What can be wrong is the name of a pin or the purpose of a chip. Nothing has been measured on the machine.
@@ -65,6 +81,8 @@ A chip can read correctly and still fail in use, because a programmer tests it s
 
 - **Checksums:** the fuse checksum is right in all 63 files. In the 60 terminus files, the second checksum, over the file text, looks wrong, but one formula explains every one: the programmer software writes line ends that it does not count.
 - **Decoder:** [`galdis.py`](../Tools/README.md) uses the same fuse-to-pin map as MAME's `jedutil` in all three GAL modes.
+- **Second decoder:** [`galcheck.py`](../Tools/README.md) follows the data sheet with separate code and compares every output for every possible input. **63 chips, no difference.** To test the test, I changed 30,016 fuses one at a time: 28,600 changes were noticed, and the other 1,416 do not alter what the chip does.
+- **Groups:** NP chips were [run together](NP-image-memory/GALs/README.md#how-this-was-checked). They give a standard TV signal and the frame lengths found in the data chips.
 - **Export:** all 63 were converted to Verilog, and Icarus Verilog compiled them without errors.
 - **Against the CPU programs:** the ports decoded on CD, NM and NP are the ports that the V50-AUTO and FIS CPU programs use.
 - **Against the schematics:** on CD, AT, CH and ES every pin used in the equations is wired to a signal on the sheets.
@@ -76,12 +94,29 @@ To rebuild a listing, from the `Output` folder:
 python3 Tools/galdis.py --pins Boards/CD-electron-optics/GALs/pins.json Firmware/terminus/CD/*.jed
 ```
 
+## Filipe's undumped GALs
+
+**B032 is IC7 on EF, the motor stage board.** It is probably the address decoder. The [stage program](EF-motor-stage/STAGE-JV4.01/1-hardware.md#address-map) shows what it must select: *[F for the addresses; job I]*
+
+| Address | Must select |
+|---|---|
+| 0200–0203 | Serial chip IC6 |
+| 0800, 0A00 | Keypad and display |
+| 0E00–0E1F | Limit switches, counters, speed converters and latches. A second decoder probably splits these |
+| 1000–2FFF | Position memory IC5 |
+| 3000–FFFF | Program IC4 |
+
+If it fails, the stage program cannot run and the PC finds no stage. **A replacement could be written from this table,** but the pin numbers would have to be traced first.
+
+**B3001 is on EF or EH.** The photos do not show its connections, so its job is unknown. EH has three GALs next to the counter, the speed converter and the motor drive. Steps and direction for the motor drive are the likely work. *[I, weak]* If a GAL there also stops the motor at a limit switch, this chip would hold that answer, so it is worth reading.
+
 ## Open questions
 
 The board pages list their own. These matter most:
 
 | Question | What settles it |
 |---|---|
+| What is in Filipe's undumped chips? | Read NP U29, U65 and the EF and EH GALs |
 | Is the NP bank select in V35? | Continuity from V35 pins 16 and 15 to U63 pins 2 and 26 |
 | Is the NP TV timing as calculated? | Scope V29 pin 16: 15.75 kHz |
 | Are the NM names right? | Continuity from U22 and U26 pin 1 to the V50's DMAAK pins |

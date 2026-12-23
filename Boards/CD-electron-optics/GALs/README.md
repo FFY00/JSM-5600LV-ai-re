@@ -72,6 +72,16 @@ U31 compares the counters with its output on pin 16, wired back into pin 1. *[S]
 
 Unused logic: U38 pin 18 is always low and not connected. Inputs Z_SENCE and MULTI reach U38 but its equations ignore them. *[D, S]*
 
+### How long a scan takes
+
+Calculated from the [V50-AUTO V2.05 settings](../V50-AUTO-V2.05/1-hardware.md#scan-pattern-sheet-23), not measured:
+
+| Pattern | Points | Time |
+|---|---|---|
+| Focus, contrast, brightness (BA) | 256 | 16.7 or 8.3 ms |
+| Stigmator (FC) | 512 | 54 ms |
+| Average brightness, gun alignment, Z sensor (00) | 128 | 6.3 or 4.2 ms |
+
 ## If a chip fails *[I]*
 
 | Chip | Expected effect |
@@ -99,4 +109,5 @@ Unused logic: U38 pin 18 is always low and not connected. Inputs Z_SENCE and MUL
 | Question | What settles it |
 |---|---|
 | What changed from PA00424, 427 and 428 to the A versions? | Only a dump of an older chip can tell |
-| How long is a normal scan? | Scope U38 pin 5: high for the whole scan |
+| Is a normal scan as long as calculated? | Scope U38 pin 5: high for the whole scan. The program sets [4 to 54 ms](#how-long-a-scan-takes) |
+| Are Filipe's seven chips the same inside? They have the same labels *[P; U7 read on the chip by Filipe]* | Dump them. None of terminus' is read-protected |

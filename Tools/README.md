@@ -14,6 +14,7 @@ Tools that are not tied to one board. Board-specific parts live with the board, 
 | `v50boot.py` | Runs a V50 program's start-up and saves the memory, so `v50dis.py` can show variables and strings |
 | `v50dis_check.py` | Compares a V50 listing with `ndisasm` |
 | `galdis.py` | Turns GAL16V8 fuse maps (`.jed`) into logic equations or Verilog, and checks dumps for damage |
+| `galcheck.py` | Checks `galdis.py` with a second, separately written model of the chip, for every input. Needs `numpy` |
 | `m6809dis.py` | Disassembler for Motorola 6809 programs (EF motor stage board) |
 | `m6809.h` | 6809 emulator core, in C. Needs a small board file |
 | `isz_extract.py` | Unpacks InstallShield 3 archives (`.z`), as used by the JEOL PC software |

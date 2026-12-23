@@ -19,16 +19,16 @@ Equations: [Filipe](equations-ffy00.txt), [terminus](equations-terminus.txt). Pi
 | Socket on Filipe's board | terminus' chip | Why |
 |---|---|---|
 | U34 | **Yes** | Identical with S1 all OFF |
-| U35 | **Yes, for imaging** | Identical with S1 all OFF, up to line count 3903. Above that the beam does not return to the top early |
+| U35 | **Only as a stopgap** | The scan works, but the beam no longer returns to the top early. The first lines of the picture may be distorted, most likely in the fast scans *[I]* |
 | U29 | **No** | It does not drive pin 18, so SCAN12 floats. The horizontal scan would probably be wrong in every normal scan *[I]* |
 
 The dumps of Filipe's own chips are good, so **a new GAL16V8D programmed with the matching `FFY00` file is the better spare**. It behaves the same in every case.
 
-U34 and U35 of different versions can be mixed for imaging, but the S1 test positions are then wrong. *[D]*
+With a mix of versions the S1 test positions are wrong. *[D]*
 
 ## Vertical position (U34, U35)
 
-Counter U40 counts scan lines. Its 12 bits go through U34 and U35 to the 12-bit D/A converter U32 (AD7541). DIP switch S1 can replace the count with a fixed value. I calculated all 16 settings for every count, and [`positions.py`](positions.py) repeats it. *[D]*
+**Counter U40 counts V_CLK pulses from the NP board, not lines.** V-SYNC sets it back to 0. *[S: 36]* Its 12 bits go through U34 and U35 to the 12-bit D/A converter U32 (AD7541). DIP switch S1 can replace the count with a fixed value. I calculated all 16 settings for every count, and [`positions.py`](positions.py) repeats it. *[D]*
 
 | S1 switches ON | Filipe (497B, 498C) | terminus (497A, 498A) | Probably *[I]* |
 |---|---|---|---|
@@ -43,8 +43,34 @@ The switches look like adjustment positions: park the beam at the top, middle or
 
 ### What changed
 
-1. **The frame is about twice as many counts tall.** The bottom position moved from 1992 to 3995, and the middle from 996 to 1948. This suggests that Filipe's board counts to about 4000 per frame, and the older one to about 2000. The sheet fits: revision F raised R51 (from about 2.4 kΩ to 4.22 kΩ) and R68 (from 6.25 kΩ to 10 kΩ). Both reduce the vertical gain, as a taller count needs. *[D for the values, S: 36; the reason is I]*
-2. **The beam returns to the top early.** From count 3904, U35 sends 0 for the upper bits. If a frame has 4000 counts, that is the last 96, after the image is finished. This gives the beam more time to settle before the next frame. *[D; I]*
+**1. A frame has about 4000 steps on Filipe's machine and about 2000 on terminus'.** *[I, strong]*
+
+The picture must be equally tall in every scan, so every scan needs the same number of steps. Fast scans with few lines get several steps per line:
+
+| Lines in the picture | Lines in all *[M]* | Steps per line, terminus | Steps per line, Filipe |
+|---|---|---|---|
+| 240 | 250 | 8 | 16 |
+| 480 | 500 | 4 | 8 |
+| 960 | 1000 | 2 | 4 |
+| 1920 | 2000 | 1 | 2 |
+
+*[I: total steps divided by lines]*
+
+- **terminus:** GAL V44 on the NP board marks line 1992 as the end of a 1920-line frame. That is exactly the bottom position of S1. *[D: [V44](../../NP-image-memory/GALs/README.md#scan-lines-v44)]*
+- **Filipe:** the middle position 1948 is step 1948 ÷ 2 = line 974 of 2000. The centre of the picture is line 975 (lines 16 to 1935). *[D: [U35 table](../../NP-image-memory/U35/README.md#contents)]*
+
+**2. The beam returns to the top as soon as the picture is finished.** From step 3904, U35 sends 0 for the upper bits. *[D]* With the step numbers above, that is just after the last picture line in **all four** formats:
+
+| Lines | Last picture line on Filipe's board *[D: U35 table]* | Beam returns at line |
+|---|---|---|
+| 240 | 241 | 244 |
+| 480 | 483 | 488 |
+| 960 | 967 | 976 |
+| 1920 | 1935 | 1952 |
+
+This fourfold match also confirms the 4000 steps. The purpose is time: in Scan 2 the beam gets about 16 lines (4 ms) to settle at the top, instead of 4 lines (1 ms). *[I]*
+
+**CH and NP belong together.** An NP board that sends 2000 steps would give a picture of half the height on a CH board made for 4000. Never exchange only one of them between the two machines. *[I]*
 
 H-SM0 and H-SM1 are wired to U34 and U35, but both versions ignore them.
 
@@ -72,12 +98,13 @@ Pins 1 (50/60HZ) and 7 (CK3) are wired but ignored in both versions. terminus' c
 |---|---|
 | U35, one output stuck | Image cut into large horizontal blocks that repeat or swap |
 | U34, one output stuck | Fine vertical steps, lines doubled in small groups |
+| U34 and U35 good, but no V_CLK from NP | The beam stays at the top. One bright line, like a wrong S1 |
 | U34 or U35 missing | Large jumps or no vertical scan. A single bright line |
 | U29 pin 19 | RY1 never clicks. SLOW1 and SLOW2 are wrong, SLOW3 and photo are good, or the other way round if it is stuck on |
 | U29 pin 18 (Filipe) | Horizontal size or position wrong in every scan, or EMP mode has the wrong picture |
 | U29 pin 17 | The function that uses WOB_CLK fails. Normal imaging is not affected |
 
-**A repeated single line or no vertical scan? Check S1 first.** Then scope U32's output, measured at U31 pin 7: it should be a clean staircase ramp.
+**A repeated single line or no vertical scan? Check S1 first.** Then check V_CLK and V-SYNC at CH8 pins 9 and 7, and scope U32's output, measured at U31 pin 7: it should be a clean staircase ramp.
 
 ## How this was checked
 
@@ -89,6 +116,7 @@ Pins 1 (50/60HZ) and 7 (CK3) are wired but ignored in both versions. terminus' c
 
 | Question | What settles it |
 |---|---|
-| Does Filipe's board really count to about 4000? | Scope U40 pin 1 (the highest bit) in SLOW3. It should go high halfway through the frame |
+| Does Filipe's board really count to about 4000? | Scope U40 pin 1 (the highest bit). It should go high halfway through every frame, in all scans |
+| Is it 16, 8, 4 and 2 steps per line? | Count the pulses on CH8 pin 9 (V_CLK) between two pulses on pin 8 (H-SYNC) |
 | Are the S1 positions top, middle and bottom? | Measure TP9 (V-SCAN) with S1 at each setting and the beam off |
 | What does SCAN12 do to the picture? | Measure U48 pin 6 and TP10 (H-SCAN) with EMP off and on |

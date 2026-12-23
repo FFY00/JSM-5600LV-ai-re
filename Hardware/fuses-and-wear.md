@@ -100,8 +100,11 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | 2SK405 | CE TR1 to TR3 | N-channel MOSFET. Must conduct fully at about 4 V gate voltage *[I]* |
 | TA7272 | CE, CF, FP, BJ | Dual power op amp |
 | HD6473388CP | CD, FH, BJ, FP, AT | Processor with the program inside. A replacement must be programmed with [the dump](../Firmware/README.md) |
+| HD6473308 | HJ, operation panel | The same, with [its own dump](../Firmware/README.md). Before revision D (1998-01-21) the board had an HD6473388 *[S: 80]* |
+| HD6473388 U52 | PRD-1, photo recorder | **No copy exists** *[S: 84]* |
 | 2SD718, 2SD381, 2SC4467 | AD, BH | Power transistors: same voltage, current, gain and case or better |
 | PST518 | FH, CD, AT | Reset chip, about 4.2 V *[I]* |
+| PST600, last digits blurred | NP U83 | Reset chip. The letter after the number is not on the drawing, so read the fitted part *[S: 49]* |
 | MP8775, AD602, DAC8248, ADV478 | CD, CE, CF, CH, DH, CJ, AT, NP | Buy only the exact part |
 | BNX002 | AF, FH, BJ, FP, AT, NP, PRD-1 | Filter block. In an emergency a wire can bridge it for a test *[I]* |
 | LDA100-24, LDA50-05, LDA10-05, LDA10-12, LDA150-24 | Supplies | Isolated supply of the same voltage and at least the same current |

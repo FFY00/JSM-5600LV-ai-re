@@ -24,7 +24,7 @@ According to Filipe, the JSM-5610 software was the update to Windows XP, and the
 | Backup of the adjustment files | `AdjInst.exe`, restores only. `SysBack.exe` on the floppy also saves | `AdjInst.exe`, restores only |
 | Windows | NT 4 | 98 to XP |
 
-The full list is in the [4.04 pages](4.04/README.md#differences-that-matter). **Other versions can still differ,** so check before relying on a detail.
+The full list is in the [4.04 pages](4.04/README.md#differences-that-matter). **Other versions can still differ,** such as [2.05](../Research/software.md#versions-of-the-software), known only from another owner's CD. So check before relying on a detail.
 
 Two more versions are named in this project, 1.23.0.4 and 5.50. They were not found in the files. The change list on the 5.26 disc starts at 5.00 (May 2001).
 

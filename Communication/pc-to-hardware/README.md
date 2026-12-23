@@ -85,7 +85,7 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 | Question | What settles it |
 |---|---|
 | Does EVAC act on the valve command `63 80`? It is not in the table of V2.01 | Read the service part of a complete V2.07 dump. **Do not try it on a running microscope** |
-| What does software 5.50 or 1.23 send? Which version belongs to FIS V1.32, which needs `C0`, and to V1.21? 4.04 and 5.26 do not | Their `SEM32.DLL` |
+| What does software 5.50 or 1.23 send? Which version belongs to FIS V1.32, which needs `C0`, and to V1.21? 4.04 and 5.26 do not. An older [version 2.05](../../Research/software.md#versions-of-the-software) exists and is a candidate *[I]* | Their `SEM32.DLL` |
 
 ## Tools
 

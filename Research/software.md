@@ -111,6 +111,7 @@ For Filipe the 32-bit Windows 7 way is better proven today. The Linux way needs 
 
 | Version | Known from | Notes |
 |---|---|---|
+| **2.05** | The installation CD of another JSM-5600LV owner, [post of December 2007](owners-and-repairs.md) | **Older than 4.04** *[I, from the number]*. Still used by that owner in 2020. It may be the kind that fits an old FIS such as V1.32, because 4.04 and 5.26 do not. **That is only a guess:** nobody has looked at its files |
 | 4.04 | Filipe's disk backups | JSM-5600, Windows NT 4 |
 | **5.26** | Filipe's disc, and [Internet Archive](https://archive.org/details/jeol-jsm-5610-e-ver-526.tar) since 2022 | JSM-5600, 5600LV, 5610, 5610LV. Not downloaded, so not compared |
 | 8.20 | [ResearchGate question](https://www.researchgate.net/post/Jeol_software_for_jsm_6390_scanning_electron_microscope_ver_820_does_not_start_on_windows_XP), seen only in search results | JSM-6390. The program is still called `jsm5000.exe`. A bad hard disk was the cause of the trouble there |
@@ -214,6 +215,7 @@ Local copy of the manual, not published: `downloads/flashpoint-3d-user-manual-20
 
 | Question | Who could answer |
 |---|---|
+| Does version 2.05 send board messages with `C0`? | Its `SEM32.DLL` |
 | Versions between 5.26 and 8.20, and what changed | Owners of a JSM-6x60 or 6390 |
 | Does the replacement `FP3D32.DLL` work with 5.26? | The JSM-6060 owner, or a test |
 | Do 5.26 and iMekugi work together? | A test with the [simulator](../Software/tools/virtual-sem/README.md) |

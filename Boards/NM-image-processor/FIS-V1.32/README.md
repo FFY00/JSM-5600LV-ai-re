@@ -49,7 +49,7 @@ This dump is from the **terminus** machine. The hardware described here is termi
 
 | Question | What settles it |
 |---|---|
-| Which PC software belongs to V1.32? **Not 5.26 and not [4.04](../../../Software/4.04/README.md)** (2000): with both, no message reaches the boards *[tested in an [emulator](../../../Communication/pc-to-hardware/listings/start-4.04-with-fis.txt)]*. Probably an older one *[I]* | Look in its SEM32.DLL for commands C0 (used by V1.32) or FA (not known to V1.32) |
+| Which PC software belongs to V1.32? **Not 5.26 and not [4.04](../../../Software/4.04/README.md)** (2000): with both, no message reaches the boards *[tested in an [emulator](../../../Communication/pc-to-hardware/listings/start-4.04-with-fis.txt)]*. Probably an older one *[I]*. [Version 2.05](../../../Research/software.md#versions-of-the-software) exists, its files are not known | Look in its SEM32.DLL for commands C0 (used by V1.32) or FA (not known to V1.32) |
 | Does the bus really start in this order, and stop without a board? | Record NM6 pins 2 and 3 with an RS485 adapter at 9600 baud, 8N1, during power-on |
 | Do a stopped bus and a running bus look different on LD1 and LD2? | Watch both LEDs in normal operation, then record what they do when the bus is down |
 | What drives port 150 bit 7? | On the newer NP board this bit is the signal CPUENA from the image logic *[S: 49]*. For this board, trace pin 17 of U22 and the data bus buffer next to it. See the [GAL notes](../GALs/README.md) |

@@ -1652,10 +1652,18 @@ unknown instructions: none
     6.733 s  COLL-LOW on
     6.743 s  HT -> PC/EOS  6904
     8.041 s  ** state: HT-ON DET-ON HIGH-RANGE COLL-LOW PMT-ON; ACC AA, FIL 200, bias 6C/6C
-  617.742 s  ** 600 s later, output changes: 0
-  617.742 s  ** state: HT-ON DET-ON HIGH-RANGE COLL-LOW PMT-ON; ACC AA, FIL 200, bias 6C/6C
-  617.742 s  ** HT READY lost
-  618.762 s  ** state: HIGH-RANGE COLL-LOW; ACC AA, FIL 0, bias 6C/6C
+  612.427 s  ** 600 s later, output changes: 0
+  612.427 s  ** state: HT-ON DET-ON HIGH-RANGE COLL-LOW PMT-ON; ACC AA, FIL 200, bias 6C/6C
+  612.427 s  ** HT READY lost
+  612.428 s  HT-ON off
+  612.428 s  ACC-ON off
+  612.428 s  DET-ON off
+  612.428 s  PMT-ON off
+  612.428 s  filament latch 200 -> 0 (ended here)
+  612.446 s  HT -> PC/EOS  4002
+  612.479 s  HT -> PC/EOS  6100
+  612.512 s  HT -> PC/EOS  4002
+  613.429 s  ** state: HIGH-RANGE COLL-LOW; ACC AA, FIL 0, bias 6C/6C
 unknown instructions: none
 
 ==== bus_silent: The bus stops completely for 10 minutes
@@ -1698,6 +1706,11 @@ unknown instructions: none
   608.041 s  ** 600 s later, output changes: 0
   608.041 s  ** state: HT-ON DET-ON HIGH-RANGE COLL-LOW PMT-ON; ACC AA, FIL 200, bias 6C/6C
   608.041 s  ** HT READY lost
+  608.041 s  HT-ON off
+  608.041 s  ACC-ON off
+  608.041 s  DET-ON off
+  608.041 s  PMT-ON off
+  608.041 s  filament latch 200 -> 0 (ended here)
   609.041 s  ** state: HIGH-RANGE COLL-LOW; ACC AA, FIL 0, bias 6C/6C
 unknown instructions: none
 
@@ -1741,6 +1754,11 @@ unknown instructions: none
   608.041 s  ** 600 s later, output changes: 0
   608.041 s  ** state: HT-ON DET-ON HIGH-RANGE COLL-LOW PMT-ON; ACC AA, FIL 200, bias 6C/6C
   608.041 s  ** HT READY lost
+  608.041 s  HT-ON off
+  608.041 s  ACC-ON off
+  608.041 s  DET-ON off
+  608.041 s  PMT-ON off
+  608.041 s  filament latch 200 -> 0 (ended here)
   609.041 s  ** state: HIGH-RANGE COLL-LOW; ACC AA, FIL 0, bias 6C/6C
 unknown instructions: none
 
@@ -1783,10 +1801,18 @@ unknown instructions: none
     7.080 s  HT -> PC/EOS  6276
     7.398 s  HT -> PC/EOS  62F5
     8.040 s  ** state: HT-ON DET-ON HIGH-RANGE COLL-LOW PMT-ON; ACC AA, FIL 200, bias 6C/6C
-  617.741 s  ** 600 s later, output changes: 0
-  617.741 s  ** state: HT-ON DET-ON HIGH-RANGE COLL-LOW PMT-ON; ACC AA, FIL 200, bias 6C/6C
-  617.741 s  ** HT READY lost
-  618.762 s  ** state: HIGH-RANGE COLL-LOW; ACC AA, FIL 0, bias 6C/6C
+  612.427 s  ** 600 s later, output changes: 0
+  612.427 s  ** state: HT-ON DET-ON HIGH-RANGE COLL-LOW PMT-ON; ACC AA, FIL 200, bias 6C/6C
+  612.427 s  ** HT READY lost
+  612.427 s  HT-ON off
+  612.427 s  ACC-ON off
+  612.427 s  DET-ON off
+  612.427 s  PMT-ON off
+  612.427 s  filament latch 200 -> 0 (ended here)
+  612.446 s  HT -> PC/EOS  4002
+  612.479 s  HT -> PC/EOS  6100
+  612.512 s  HT -> PC/EOS  4002
+  613.429 s  ** state: HIGH-RANGE COLL-LOW; ACC AA, FIL 0, bias 6C/6C
 unknown instructions: none
 
 ==== silent_then_off: HT OFF after silence: PC silent, bus stopped, bus stopped and logged in again

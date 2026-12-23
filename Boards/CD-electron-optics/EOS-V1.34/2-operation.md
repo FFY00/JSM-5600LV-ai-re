@@ -180,7 +180,7 @@ For LVSE, brightness goes to DH address BD, inverted, and video gain stays at 40
 
 | Function | Command | Behaviour |
 |---|---|---|
-| Wobbler | 49 | 01 on, 00 off. After 00 it runs on for 2.0 s. **Do not move the image in that time,** or [EOS can hang](4-firmware.md#firmware-faults). *[F: 93A6; E: `wobbler`]* |
+| Wobbler | 49 | 01 on, 00 off. After 00 it runs on for 2.0 s. **Do not move the image in that time, and do not change the kV or reset the lenses while it is on,** or [EOS can hang](4-firmware.md#firmware-faults). *[F: 93A6; E: `wobbler`]* |
 | Dynamic focus | 4A, amount 0C | Depends on kV, working distance and magnification. *[F: 3DDA]* |
 | Autofocus coil sweep | 4D | A sine wave, 72 steps of 14.3 ms, about 1.0 s for each wave. It repeats until 4D00, and then finishes the wave. *[F: 2584; E: `wobbler`]* |
 | Lens reset | 48 | 01 ramps all lenses, 11 ramps the objective only. **Both blank the beam for 3.0 s.** *[F: 6D30; E: `reset`]* |

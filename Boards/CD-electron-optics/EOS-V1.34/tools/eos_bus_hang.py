@@ -5,6 +5,9 @@ usage: eos_bus_hang.py filipe|terminus TEST [tries]
   shift_stopped        the same, but the shift ends before the wobbler does (2 s after its off command)
   wait_3s              wobbler off, 3 s pause, then the image shift
   no_wobbler           image shift alone
+  reset_wobbling       wobbler on and image shift running, then a lens reset (4801). The reset stops the wobbler for a while
+  kv_wobbling          the same with a kV change
+  reset_no_wobbler     image shift running, wobbler off, lens reset
   empty_queue          a send queue broken as it was found in a random test: EOS sends only empty messages. Put into its memory by hand
 Needs what Communication/inter-board-bus/tools/cobus.py needs. Not real: beam, lenses, and EVAC V2.01 stands in for Filipe's V2.07."""
 import os,sys
@@ -30,6 +33,9 @@ for k in range(N):
         w.run(j)
         for i,v in enumerate(Q): n.poke(0xF80E-D+i,v)
         n.poke(0xF82F-D,22); n.poke(0xF832-D,19); w.run(3)
+    elif test in('reset_wobbling','kv_wobbling','reset_no_wobbler'):
+        if test!='reset_no_wobbler': send('4901'); w.run(.5)
+        send('3D20005A'); w.run(.5+j); send('0005' if test=='kv_wobbling' else '4801'); w.run(4)
     else:
         if test!='no_wobbler': send('4901'); w.run(1); send('4900')
         w.run((3 if test=='wait_3s' else .5)+j); send('3D20005A'); w.run(.7 if test=='shift_stopped' else 3)

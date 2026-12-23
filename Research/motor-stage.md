@@ -15,7 +15,7 @@ What the web says about the Deben stage controller, boards EF and EH, firmware J
 | IC5 saves itself with energy from a capacitor beside it | An old capacitor can cause ["position is zero"](../Boards/EF-motor-stage/STAGE-JV4.01/3-troubleshooting.md#position-is-zero-in-all-axes-after-every-power-on) |
 | The motor stage of a JSM-6060 worked with a straight cable | [Same as our wiring drawing](#a-jsm-6060-stage-brought-back-to-life) |
 
-**Still open:** the processor clock, the contents of the chips B032, B3001, B300. and "B30..", whether the switches cut the drive directly, and whether a stage is fitted to this machine. The web has nothing on them.
+**Still open:** the processor clock, the contents of the chips B032, B3001, B300. and "B30..", and whether the switches cut the drive directly. The web has nothing on them.
 
 ## Deben Sprite manual, "JV3.01"
 
@@ -95,7 +95,7 @@ Deben's motorised aperture for the JSM-5400 and 5600 is another product, with DC
 | [Used JSM-5600LV](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600lv/293767930), CAE | X and Y automatic, **Z by hand** | Seller's text |
 | Used JSM-6360LV, several sellers | Two-axis motor stage 61090(MS), 80 × 40 mm | Seller's text |
 
-So stages with two motors existed too. Our EH board is set to Z, which means three. **Look at the column:** a drive unit for Z must be there.
+So stages with two motors existed too. Our EH board is set to Z, which means three. Motors are fitted to this machine (Filipe, 2026-12-23), which axes was not said. **Look for a third drive unit,** for Z.
 
 ## Spare chips
 

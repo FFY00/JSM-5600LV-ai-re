@@ -56,7 +56,7 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 | Question | What settles it |
 |---|---|
 | Do the limit switches also stop the drive directly, without the program? The drawings and photos do not show it, see [limit switches](1-hardware.md#limit-switches) | [Test with a switch pressed by hand](3-troubleshooting.md#do-the-switches-also-work-without-the-program) |
-| Is a motor stage really attached to Filipe's machine, and is it XYZ? The link on EH says Z | Send `C`. Expected answer: `2` |
+| Is the stage XYZ? **Motors are fitted to Filipe's machine** (Filipe, 2026-12-23), and the link on EH says Z. Which axes have a motor was not said | Look for a third drive unit, for Z. Send `C`. Expected answer: `2` |
 | What is the processor clock, and how fast is Z really? They decide whether Z can [move to and fro](3-troubleshooting.md#z-moves-to-and-fro-around-the-target) at the end of a move | Time a slow and a fast Z move. Read the crystals |
 | What is in the 28-pin chip and the GALs of EH, and what is hidden under EH? | Read the chips, photograph the boards apart |
 | What is in IC5 at 11E0? A 7, 8 or 10 there would [change the program](6-reference.md#stage-types-the-program-knows) | Read IC5 |

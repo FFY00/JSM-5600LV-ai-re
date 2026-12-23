@@ -18,7 +18,7 @@ Photos of its boards are in `Documentation/Board Close-ups (FFY00)`. What they s
 | ACU board (AT, chip U44) | Missing. No sign that it was ever fitted: CD4, CH5 and CH14 are empty | Filipe, and [photos](sem-ffy00-photos.md#other-boards) |
 | **FIS CPU board (NM)** | **Not fitted. The NP board, PP02183-1, does its job** | Filipe, and [photos](sem-ffy00-photos.md#there-is-no-nm-board) |
 | Lens board (CE) | PP02132-2, the one with electronic gun alignment | [Photo](sem-ffy00-photos.md#boards) |
-| Motor stage | Not fitted in 2002, its setting was OFF. Now has the Deben [driver boards](Boards/EF-motor-stage/README.md), EF PP02146-2 and EH PP02147-1. The link on EH is set to Z, so an XYZ stage is expected. Not confirmed. The boards were built in or after November 2004 | Photo, [history](sem-ffy00-history.md#about-2004-or-2005-a-large-upgrade) |
+| Motor stage | Not fitted in 2002, its setting was OFF. Now has the Deben [driver boards](Boards/EF-motor-stage/README.md), EF PP02146-2 and EH PP02147-1. The link on EH is set to Z, so an XYZ stage is expected. **The motors are fitted** (Filipe, 2026-12-23), which axes is not confirmed. The boards were built in or after November 2004 | Photo, [history](sem-ffy00-history.md#about-2004-or-2005-a-large-upgrade) |
 
 ## Firmware
 

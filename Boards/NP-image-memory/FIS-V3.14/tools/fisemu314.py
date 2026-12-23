@@ -6,7 +6,7 @@ the RS485 bus and the memory window, and adds what is different on this board:
   - the uPD72611 SCSI controller at ports 122-128, as far as this program uses it
   - switch S1 at port 302 (default 2: only switch 2 OFF, as in Filipe's machine)
   - the addresses of this program's bus driver, so that other boards can be played by it
-Only the upper half of U20 and U21 was dumped. The lower half is filled with FF here.
+The two 64 KB dumps are joined to E0000-FFFFF. The program is in F0000-FFFFF, the rest is empty.
 
 The SCSI model follows NEC's preliminary manual (February 1991) for the parts used here. It shows how the program decides, not how the
 real chip reacts to faults. Limits otherwise as in fisemu.py.
@@ -25,7 +25,8 @@ def rom():
     names = sorted(os.listdir(FW))
     a, b = (open(os.path.join(FW, next(n for n in names if 'FIS' in n and 'NP-' + u in n)), 'rb').read() for u in ('U20', 'U21'))
     r = bytearray(len(a) + len(b)); r[0::2] = a; r[1::2] = b
-    return bytes(0x20000 - len(r)).replace(b'\0', b'\xff') + bytes(r)
+    assert len(r) == 0x20000, 'U20 and U21 must have 64 KB each'
+    return bytes(r)
 
 
 fisemu.rom = rom

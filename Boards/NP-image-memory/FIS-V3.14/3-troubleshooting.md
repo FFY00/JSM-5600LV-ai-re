@@ -65,7 +65,7 @@ How software 5.26 handles it: [PC to hardware](../../../Communication/pc-to-hard
 Follow the [checks for this board](1-hardware.md#checks-without-the-program). The program adds this:
 
 - **Is it waiting for the image logic?** It stops at start-up until port 150 bit 7 (CPUENA, from U19) is 1. In this state there is no SCSI answer and nothing on the bus. *[F: F5053; E: `np_not_ready`]*
-- **Compare U20 and U21** with the [dumps](../../../Firmware/FFY00/NP). A 64 KB read must contain the 32 KB file in its upper half.
+- **Compare U20 and U21** with the [dumps](../../../Firmware/FFY00/NP). A good read is identical.
 
 ## SCSI
 

@@ -74,7 +74,7 @@ python3 v50dis.py --ds 40 --ram /tmp/fis.ram --names ../Boards/NM-image-processo
 | Program | Instructions | Routines | Places to check |
 |---|---|---|---|
 | FIS CPU V1.32 (NM U28, U31) | 16,319 | 502 | 0 |
-| FIS CPU V3.14 (NP U20, U21), upper half | 19,497 (2 not compared) | 496 | 0 |
+| FIS CPU V3.14 (NP U20, U21) | 19,497 (2 not compared) | 496 | 0 |
 | V50-AUTO (CD board) | 43,471 | 1,082 | 9 |
 
 The two programs come from the same Microsoft C compiler, and the switch table search depends on that.

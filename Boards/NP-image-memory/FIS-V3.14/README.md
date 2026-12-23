@@ -60,31 +60,28 @@ The FIS CPU connects the PC to the microscope and is the master of the bus betwe
 
 **Nothing here has been measured on a microscope.**
 
-## The dump covers half of each chip
+## The dump
 
-U20 and U21 are M27C512 chips with 64 KB each. The files have 32 KB each, which is the upper half. A programmer set to 27C256 gives exactly this.
+U20 and U21 are M27C512 chips with 64 KB each. Both were read completely on 2026-12-23.
 
-- **The program itself is complete.** Every call and jump that was found stays inside the dumped half, F0000–FFFFF. The start address, version text and all tables are there.
-- The lower halves (E0000–EFFFF) are probably empty, as in V1.32. *[I]*
-- Each chip was read only once. No fault was found: all address and data lines work, and all 19,497 instructions decode without a conflict.
+- **The program fills only the upper half of each chip**, F0000–FFFFF in the joined image. The lower half (E0000–EFFFF) is empty, all FF.
+- **The program half was read twice with the same result.** The first read had only this half.
+- No fault was found: all address and data lines work, and all 19,497 instructions decode without a conflict.
 
-**When the chips are out again, read them as ST M27C512**, twice each. A spare chip burned from these files needs the 32 KB in the upper half and FF in the lower half. *[I]* Check the reads in `Tools`:
+**No new read is needed.** The files can be used to burn spare chips.
 
-```bash
-python3 v50join.py first-U20.bin first-U21.bin fis314.bin
-```
+To check another read or a spare chip, run this in `Tools`:
 
 ```bash
-python3 v50join.py --again first-U20.bin second-U20.bin
+python3 v50join.py U20.bin U21.bin fis314.bin
 ```
 
-Take a picture before you lift the chips. They look the same, and swapped chips do not run. Leave the labels on, because light can erase the chips.
+U20 holds the even bytes and U21 the odd ones. The chips look the same, and swapped chips do not run. Take a picture before you lift them, and leave the labels on, because light can erase the chips.
 
 ## Open questions
 
 | Question | What settles it |
 |---|---|
-| Are the lower halves of U20 and U21 empty? | A new read as M27C512 |
 | Does the real bus behave like this? | Record NM6 pins 2 and 3 with an RS485 adapter at 9600 baud, 8N1, during power-on |
 | Does a SCSI bus reset free the real board too? | Break off a transfer from a test PC, reset the SCSI bus, then ask for the version |
 | What does FIS do if the image logic is not ready? | The program waits without a limit. Measure U10 bit 7 (CPUENA) when the board does not start |

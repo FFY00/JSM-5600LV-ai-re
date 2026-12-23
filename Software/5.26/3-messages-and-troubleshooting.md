@@ -130,6 +130,10 @@ Automatic gun alignment reports "finished", but tilt and shift stay as they were
 | NO ATTACHMENT INSTALLED. | An attachment (register FE) is reported as missing |
 | ILLEGAL INSTALLATION OF THE SCU | Register FD |
 | Touch Sensor detected Stage collision. | The stage program reports a collision |
+| Please remove the specimen holder before press the Start button. | Stage Initialize. **Do it,** see [the origin search](../../Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md) |
+| File not found, File not exist, Parameter file is not found, Please change a file name | Loading or saving a file |
+| Insert backup diskette in Drive A: | Install Users File in the menu File |
+| Sorry, unexpected error occurred | The program's own text for any fault it did not expect. Also in `DTP.exe` and `Image.exe` *[I]* |
 
 **Other programs.** `SEM32.DLL` and `SEMMGR32.EXE` only have the three messages in [start problems](#start-problems). `OKB.EXE` and `MS.EXE` have none: **a missing panel or stage gives no message.** The report and album programs only show standard Windows messages. *[all calls of `MessageBox`]*
 

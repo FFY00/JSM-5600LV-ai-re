@@ -50,7 +50,7 @@ All clear in the pictures.
 | NP U29, U65 | 10000B, 10002A. Start-up memories of the two large logic chips *[sheets 50, 51]* | No | Not on that board |
 | NP U67 | 10003A, on an XC95144XL logic chip | No | Not on that board |
 | CD GALs U19, U31, U34, U38, U49, U53 | PA00424A, 425, 426, 427A, 428A, 429 | No | Same labels |
-| CD U7 | Hidden by cables | No | PA00423 |
+| CD U7 | PA00423. Hidden by cables in the photo, read on the chip by Filipe (2026-12-23) | No | Same label |
 | CH U29, U34, U35 | PA00422B, PA00497B, PA00498C | No | 422A, 497A, 498A |
 | EF, EH | JV4.01 (EF IC4), B032, B3001. Others are partly hidden | Only JV4.01 | |
 
@@ -95,7 +95,7 @@ None of this proves why the machine did not pump down. The repair could be older
 | Type plate of the microscope | Model and serial number |
 | FH: U11, R53 with D8, and U18, U20, TR21, each close up from the side | The repair, the brown spot, touching leads |
 | FH3 and the V4 and VV1 switches, with their wires | Whether S2-7 is right |
-| CD: U7 and CD14, with the cables held aside | The last logic chip, any ACU cable |
+| CD: CD14, with the cables held aside | Any ACU cable |
 | CH: around R70 and U44 | The EMP change |
 | HJ, the operation panel board | Chip label and board number |
 

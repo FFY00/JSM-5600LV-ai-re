@@ -45,6 +45,8 @@ Addresses are ROM addresses in `Output/Firmware/FFY00/FH/EVAC-FH-U16-V2.07-PS000
 
 **Repeated HV or LV requests:** V2.01 can answer with the opposite word. The start of this routine (1736) is missing here, so it is unknown whether V2.07 still does it.
 
+**A 63FF status reply can mislead the LV board about VV2.** When EVAC answers the LV board's 63FF status poll with the **4404 (LV-mode)** word while VV2 is in fact **closed**, the LV board reads VV2 as **open**. This is a cross-board mismatch between what EVAC reports and VV2's real state, not a fault EVAC raises. The LV side of it is worked through in [FP-low-vacuum/code-reference.md](../../FP-low-vacuum/code-reference.md). *[From the LV thread; not measured.]*
+
 **Transmitter restart:** LV V1.07, HT V1.21 and EOS V1.34 start the transmitter again when they pass the turn after a message (driver state F0, then FC). V2.07 sends F0 after F1 (99A4), but the FC part is in a missing block.
 
 ## Variables

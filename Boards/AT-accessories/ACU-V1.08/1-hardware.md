@@ -71,6 +71,8 @@ The DACs take two bytes. Address bit 0 selects gain (0) or offset (1), and bit 1
 
 *[S: 63, 64]*
 
+**U20 and U24 have no reset.** Until the program writes them after the first 6000, they hold a chance value after power-on, or the old value after a reset. [Consequence for HT READY](5-interfaces.md#ht-ready-at16). *[S: 63; F]*
+
 ### Inputs (U29)
 
 | Bit | Signal | 0 means |

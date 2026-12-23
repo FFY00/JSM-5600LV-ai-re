@@ -57,12 +57,16 @@ Two change-over contacts without voltage (relays RY1 and RY2, TQ2-5V). *[S: 63; 
 | 7 | CH1, open at HT READY | pin 3 |
 | 8, 9, 10 | CH2, the same order | VS2: pins 1, 2, 3 |
 
-| It means | It does not mean |
+> **⚠ Do not trust this contact between power-on and the first kV command of the PC program.** The ACU does not set the relays before then, and the latch that drives them (U24) has no reset. **The contact can show "ready" by chance, with air in the chamber.** After a reset with the power on (START), it can keep an old "ready". *[S: 63; F: 30E4, 3142; E: `ht_relays_before_start`; I: chance at power-on]*
+>
+> It can also stay at "ready" if the ACU stops, or loses the bus, while it is closed. **Never let this contact alone switch on a detector's high voltage or open its window.** Add a vacuum gauge of your own, or a switch that the operator sets only after the PC program has started and HT READY has come once.
+
+| It means, after the first kV command | It does not mean |
 |---|---|
 | EVAC reported state 4, HT READY, in high vacuum mode | That the high voltage is on |
 
 - In low vacuum mode the contact stays open. If low vacuum mode is chosen while it is closed, it stays closed until the next report. *[E: `ht_relays`]*
-- With the board off, the contact is in the "not ready" position.
+- With the board without power, the contact is in the "not ready" position.
 - Keep the load small: a logic input or a small relay. The relay type is rated for about 1 A at 30 V DC. *[I]*
 
 ## External scan
@@ -149,7 +153,7 @@ One output to move the cup, one input to see it. *[S: 63; F: 3194, 32FA]*
 | Pin | Function |
 |---|---|
 | 1 | 0 V |
-| 2 | Drive, open collector (C1815), 10 kΩ to +24 V. **Low = cup in** |
+| 2 | Drive, open collector (C1815), 10 kΩ to +24 V. **Low = cup in.** Not defined between power-on and the first kV command, so the cup may move in *[S; I]* |
 | 3 | Sense. Pull to 0 V when the cup is in. About 2.3 mA (LED of an optocoupler through 10 kΩ from +24 V) |
 | 4 | +24 V |
 

@@ -16,7 +16,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 |---|---|
 | VENT is refused, or HV and LV cannot be changed | [Vent](#vent-is-refused) |
 | Venting works although the external unit is locked | [Interlock does not block](#the-interlock-does-not-block) |
-| HT READY never reaches the external unit | [HT READY](#ht-ready-does-not-arrive) |
+| HT READY never reaches the external unit, or is there too early | [HT READY](#ht-ready-does-not-arrive) |
 | No image, frozen image, one point or one line | [Image](#no-image-or-a-strange-image) |
 | External scan does not start or stops by itself | [External scan](#external-scan-does-not-work) |
 | The option is missing or grey in the PC | [PC](#the-option-is-grey-in-the-pc) |
@@ -64,6 +64,13 @@ On the bus: `F1 02 74 01 89` is the block, `F1 02 74 00 8A` the release, and EVA
 | AT16 pin 5 to 6, power on, external unit unplugged | Connected | Go on |
 | Coil of RY1, pin 1 to 10 | +5 V across it | No: the +5 V of AT20 or AT8, U24, U26, TR1, or the ACU has not started. Yes: relay contact |
 | Bus | `63 04` from EVAC after the ACU has started | PC started after HT READY: wait for the next one |
+
+**The opposite: the unit sees HT READY although HT is not ready.**
+
+| When | Reason |
+|---|---|
+| After power-on or START, before the PC program has set the kV | [Known weakness of the board](5-interfaces.md#ht-ready-at16), not a defect. Start the PC program. The contacts must open at the first kV command |
+| After the first kV command, before HT READY | U24, U26, TR1, TR2, or a welded contact. AT16 pin 5 to 6 must be open |
 
 ## No image, or a strange image
 

@@ -289,6 +289,12 @@ def ht_relays(r,so):
     s.ok(1,'only 6304 closes RY1 and RY2, all other 63xx open them'); s.do(0x63,4); s.do(0x44,4); s.ok(R()==3,'LV selected while closed: they stay closed'); s.do(0x63,4); s.ok(R()==0,'the next 63xx in LV opens them, also 6304'); s.do(0x44,2); s.ok(R()==0,'back to HV alone does not close them'); s.do(0x63,4); s.ok(R()==3,'6304 does')
     s.do(0x63,0x84); s.ok(R()==0,'6384 (EVAC reports with bit 7 set) does not count as ready'); return s
 @ck
+def ht_relays_before_start(r,so):
+    """U24 (RY1, RY2) has no reset input: does the program set it before 6000? -1 = never written"""
+    s=M(r,so,(3,)); s.run(1); s.join(); s.token(2); s.do(0x63,1); s.do(0x63,4); s.token(300)
+    s.eq((s.L.acu_latch(0),s.L.acu_latch(1),s.L.acu_latch(2)),(-1,0,-1),'before 6000 only U21 is written. U24 and U20 keep what they had, also over 6301 and 6304')
+    s.do(0x60,0); s.eq(s.L.acu_latch(2),0,'after 6000 U24 is 00: both HT READY contacts open'); return s
+@ck
 def outputs_when_off(r,so):
     s=up(r,so); s.eq([s.L.acu_latch(i) for i in range(3)],[-1,0,-1],'all options off: only U21 is written, U20 and U24 never'); 
     for on in (1,2,3,4,5): s=up(r,so,on); C_=[s.L.acu_latch(i) for i in range(3)]; s.ok(1,'only S1-%d on: U20 %s, U21 %02X, U24 %s'%(on,'never' if C_[0]<0 else '%02X'%C_[0],C_[1],'never' if C_[2]<0 else '%02X'%C_[2])); up.r=getattr(up,'r',[])+s.res; 

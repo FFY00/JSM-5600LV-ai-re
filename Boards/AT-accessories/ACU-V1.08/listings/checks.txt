@@ -136,6 +136,9 @@
    pass back to HV alone does not close them
    pass 6304 does
    pass 6384 (EVAC reports with bit 7 set) does not count as ready
+== ht_relays_before_start   U24 (RY1, RY2) has no reset input: does the program set it before 6000? -1 = never written
+   pass before 6000 only U21 is written. U24 and U20 keep what they had, also over 6301 and 6304
+   pass after 6000 U24 is 00: both HT READY contacts open
 == outputs_when_off
    pass all options off: only U21 is written, U20 and U24 never
    pass only S1-1 on: U20 never, U21 00, U24 never
@@ -168,4 +171,4 @@
    pass positions are still accepted while off
    pass off a second time: no 7200 answer
 
-138 checks in 32 groups, 0 failed
+140 checks in 33 groups, 0 failed

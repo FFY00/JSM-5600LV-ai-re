@@ -25,11 +25,12 @@ The ACU ("attachment CPU") is the interface board for **optional equipment**: ex
 5. **The interlock has gaps.** If EVAC restarts alone, it forgets the block and the ACU does not send it again. There is also no block until the PC program has set the kV. *[E: `evac_restarts_alone`, `real_bus`]*
 6. **The inhibit can outlast its cause.** The ACU sends a change only while the machine is at HT READY in HV mode. If the external unit releases the lock at any other time, EVAC stays inhibited until the next HT READY. *[F: 292E–2964, 3C1A; E: `vent_lock_lv`]*
 7. **The ACU does nothing until the EOS board sends message 6000, at the first kV change.** The PC program causes it during its start. There is no timeout. *[F: 2F3E–2F5C; E: `bus_dead`, `real_bus`]*
-8. **An external device that holds its "EXT SCAN ENA" line low takes over the beam at once, even at start-up**, without asking the operator. *[F: 347A–34D8; E: `esitf_active_at_boot`]*
-9. **Any change of the scan mode ends external scan silently.** EOS does not tell the ACU, so the PC still shows it as on. *[E: `real_bus`]*
-10. **If the board dies while running, the whole bus stops,** and with it every command to the microscope, until it is back. *[E: `real_bus`]*
-11. **Where the board is wired as drawn, EVAC gets its power through it.** Sheet 61 routes LV-PS A-10 to AT6, and AT7 on to the EVAC board. A bad contact at AT6 or AT7 looks like a dead EVAC board. In the photo AT7 is empty. *[S: 61, 65; P]*
-12. **In the photo AT13 is empty.** That is the video input for external scan. As drawn, an external system could then move the beam but would receive no image. *[P; S: 61, 64]*
+8. **⚠ From power-on until that first kV change, the HT READY contacts for external equipment can be closed by chance.** [Do not rely on them alone](5-interfaces.md#ht-ready-at16). *[S: 63; F: 30E4, 3142; E: `ht_relays_before_start`; I: chance]*
+9. **An external device that holds its "EXT SCAN ENA" line low takes over the beam at once, even at start-up**, without asking the operator. *[F: 347A–34D8; E: `esitf_active_at_boot`]*
+10. **Any change of the scan mode ends external scan silently.** EOS does not tell the ACU, so the PC still shows it as on. *[E: `real_bus`]*
+11. **If the board dies while running, the whole bus stops,** and with it every command to the microscope, until it is back. *[E: `real_bus`]*
+12. **Where the board is wired as drawn, EVAC gets its power through it.** Sheet 61 routes LV-PS A-10 to AT6, and AT7 on to the EVAC board. A bad contact at AT6 or AT7 looks like a dead EVAC board. In the photo AT7 is empty. *[S: 61, 65; P]*
+13. **In the photo AT13 is empty.** That is the video input for external scan. As drawn, an external system could then move the beam but would receive no image. *[P; S: 61, 64]*
 
 ## How far to trust each statement
 
@@ -66,7 +67,7 @@ Nothing here has been measured on the microscope. The schematics carry handwritt
 
 - **Disassembly:** all 5,766 instructions match rizin's H8/300 disassembler in operation, registers and branch targets. Apart from vectors and tables, only a few bytes of the arithmetic library are never reached.
 - **Pins and addresses:** the MCU ports, the GAL equations and the firmware's bus addresses agree with each other and with the drawing.
-- **Behaviour:** 19 emulator scenarios and [138 pass or fail checks](listings/checks.txt), among them every order of the vent lock, external scan and PCD events up to a fixed length. None met an unknown instruction. The emulator follows the GAL equations, but has no analog parts.
+- **Behaviour:** 19 emulator scenarios and [140 pass or fail checks](listings/checks.txt), among them every order of the vent lock, external scan and PCD events up to a fixed length. None met an unknown instruction. The emulator follows the GAL equations, but has no analog parts.
 - **With the other boards:** [one simulated wire](listings/real-bus.txt) with the real programs of FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21 and EVAC V2.01.
 - **Completeness:** every routine, table and variable has a name and a purpose.
 - **Names:** the BCX calibration names come from the PC file `ADJUST.INI`, whose ten entries have values close to the ten firmware defaults.

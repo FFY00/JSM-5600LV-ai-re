@@ -68,7 +68,7 @@ As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../compa
 | Which lens board is fitted, PK02132 or PK02137? Only PK02132 has electronic gun alignment | Read the number printed on board CE |
 | What are normal lens test point voltages? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. **This is the most useful baseline** |
 | Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
-| Does EOS rejoin the bus if only the FIS CPU restarts? With the simple test master it came back after a short log-in but not after one with a new address search | Reset only the FIS CPU and see if EOS answers. If not, reset the CD board too |
+| Does EOS rejoin the bus after a full search? FIS V1.32 first tries up to 9 short log-ins, about 1 s in total, then repeats the full search until it works. After its own reset it always starts with the full search ([FIS](../../FIS/V1.32/2-operation.md)). With the simple test master, EOS came back after a short log-in but not after a full search. So it is open whether EOS returns when FIS was reset or the short log-ins failed. The test master may be the cause. FIS in this machine may be another version | Reset only the FIS CPU and see if EOS answers. If not, reset the CD board too |
 | Does the PC ever send scan mode 0A, which this firmware does not handle? | Watch the bus while taking photos with each photo speed |
 
 ## How this was checked

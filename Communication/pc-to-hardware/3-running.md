@@ -200,7 +200,7 @@ The [original JSM-5600 version](../../Software/4.04/README.md) of 2000, found in
 | LV `71 16 00 00` (needle step 0) | Sent. **The needle runs to an unpredictable position.** In one test it went from 81 to 5 and in another from 80 to 113 *[E: LV V1.07]* | Left out. *[D: 10013E48]* |
 | EOS `51` (backscatter segments and gain) with the settings of the 2002 disk | `51 01` | `51 03` |
 | EVAC `43 20`, `43 21` (vent option), EOS `79` | Never | From its windows |
-| Search data from AUTO | `40 20` with a text | `6E 08`, `6E 09`, `6E 0A` |
+| Search data from AUTO | `40 20` with a text. **AUTO V2.05 does not answer it, so the search data cannot be saved with 4.04.** *[E: bus emulator]* | `6E 08`, `6E 09`, `6E 0A`. Works |
 | Start-up commands with the same settings | 348, [list](listings/start-up-4.04.txt) | 357 |
 
 *[E: `pc_commands.py start` and `all` with both libraries and the same settings files]* The same are: `FA` with its flags, 8 tries, the 5 s limit, the 100 ms pause after codes 81 and 82, reading the values, and the picture transfer commands. *[D 4.04: 1001D680, 1001D34E]*

@@ -110,6 +110,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 4D02 | focus coil sweep is off | EOS | | | | |
 | 4D04 | focus coil sweep is on | EOS | | | | |
 | 4F0x | choose the signal | PC | EOS | 0 SEI, 1 REF, 2 TOPO, 3 COMPO, 4 SHADOW, 5 XR1, 6 XR2, 7 CLI, 8 EMF, A AUX, B BEI, C LVSE | 4F80 + signal | 5.26 never sends 9, D, E, F |
+| 4E04 | no meaning known, name Rrd | no known board | FIS | | | FIS V1.32 stores it in register 53. V3.14 accepts it without effect |
 | 4F1x | choose an option signal | PC | EOS | 0 BEIC, 1 BEIR, 2 BEIY, 3 CLI, 4 EMF, 5 or 6 AUX, 7 LVSE | 4F80 + signal | only with the optional signal switch (SSU) |
 | 4F8x | signal chosen | EOS | HT, AUTO | low digit = signal | | 4F80 = secondary electrons |
 | 4F9x | option signal chosen | EOS | HT, AUTO | | | |
@@ -130,6 +131,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 5C0x | picture polarity | PC | EOS, AUTO | 0 inverted, 1 normal | 5C02, 5C04 | |
 | 5C02 | polarity inverted | EOS | AUTO | | | |
 | 5C04 | polarity normal | EOS | AUTO | | | |
+| 5F0x | automatic kV, name ACCV_AUTO | no known board | FIS | 02 off, 04 on | | FIS register 95. V3.14 only on models outside the 5900 family. Meaning of the values inferred |
 | 6000 | kV change: start | EOS | HT, OPTION | | HT: 80nn, 82nn, 83nn | EOS sends it only after a kV command, not at power-on. The ACU starts its options at the first one |
 | 6800 | raw value behind the working distance | EOS | | vvvv | | |
 | 7202 | X-ray input | PC, EOS | OPTION | vvvv = 0, 1. EOS sends it for signal 05 or 06 | 7202 | |
@@ -184,7 +186,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | **4001** | HT ON, up to 30 kV | PC | HT | | 4004 | dangerous. HT V1.21 accepts it only with 2 bytes |
 | 4002 | HT is off | HT | EOS, AUTO | | | AUTO V2.05 also switches the LVSE relay off |
 | 4004 | HT is on | HT | EOS, AUTO | | | AUTO V2.05 also switches the LVSE relay on |
-| 4008 | data for EOS | PC | | | | also 4020 and 4081, with more bytes. EOS V1.23 and V1.34 and all other programs ignore them |
+| 4008 | data for EOS | PC | | | | also 4020 and 4081, with more bytes. EOS V1.23 and V1.34 ignore them. PC software 4.04 sends 4020 with a text to AUTO to fetch search data. AUTO V2.05 does not answer it, and counts every 40xx other than 4000 and 4002 as HT on |
 | 40FF | HT permitted? asks the gun unit | EVAC | LBG? | | 40F4, 40F2 | only with S2-3 ON, once a second at the start. Without an LBG nobody answers |
 | 40F2 | answer of the gun unit: HT not permitted | LBG? | EVAC | | | only with S2-3 ON |
 | 40F4 | answer of the gun unit: HT permitted | LBG? | EVAC | | | only with S2-3 ON |

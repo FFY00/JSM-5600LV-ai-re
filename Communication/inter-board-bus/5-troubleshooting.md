@@ -146,6 +146,8 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 | AUTO program hangs | One message and `F9`, over and over. Every 15 ms with V1.32, every round with V3.14 | No. Reset the CD board |
 | LV program hangs | The same as for AUTO: it blocks all boards *[E: LV V1.07]* | No. Press S1 on the FP board |
 | A report from a timer falls into a reply that is just being stored, in EOS or LV (rare) | EOS: the same old or meaningless messages at every turn of `22`, with no question before them. LV: pieces of old messages at the turn of `31`. *[E: [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults), [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#a-pressure-report-can-break-the-send-queue)]* | EOS: no. HT off, then reset or restart the microscope. LV: by itself after 1 to 3 s |
+| The same fault in the HT board (V1.18 and V1.21, dangerous time below 0.1 ms) | HT reports are missing or wrong. **`4002` can be lost, so the PC keeps showing HT on.** HT OFF was carried out in every case tried. *[E: [HT](../../Boards/BJ-high-voltage/HT-V1.21/4-firmware.md#can-the-send-queue-get-stuck-for-good)]* | Usually with the next commands, always by a reset |
+| The same fault in EVAC, only during a VENT or a switch of the LV mode | EVAC reports are wrong, the valves carry on. V2.01: the path is confirmed, but it never happened in about 580 000 timer interrupts. V2.07: expected to be the same *[I]*. *[[EVAC](../../Boards/FH-vacuum/EVAC-V2.01/listings/send-queue-race.txt)]* | By a reset |
 | HT board queues two reports at once (rare) | One wrong message `nn 02`, sometimes one of 131 bytes. [Details](3-messages.md#wrong-messages-from-the-ht-board) | By itself |
 | Message damaged for one board | One `F9`, then the message again, at once or a round later | By itself |
 | Message damaged for all, sent by FIS V1.32 or AUTO V1.24 | Garbage instead of `F9`, the message again at once | By itself |
@@ -171,7 +173,7 @@ Why: FIS starts with every value at 0, and the boards report HT and kV only when
 
 **So switch HT off like this: start the program, press HT, wait 3 s until it shows ON, press HT again.** If the filament is on, lower it to 0 and wait 3 s before the last press, because of a [fault of the HT board](../../Boards/BJ-high-voltage/HT-V1.21/README.md#read-this-first-the-filament-can-stay-at-full-heat-after-ht-off). The button needs the vacuum state from EVAC. The program asks for it at its start (`63FF`), so in the test the button worked. **If the button does nothing, or the program does not start, turn the key switch to START.** This resets the HT board, and HT is off after that. *[S: 6, 15; E: reset of the HT board alone]* The main switch works too.
 
-After START the HT board is back at 30 kV. **Before you reset or unplug FIS yourself, switch HT off.**
+START resets FIS, EVAC, EOS, AUTO, LV and the ACU too, but not the operation panel. *[S: 6, 12, 78, 80; [details](../../Hardware/power-on-and-interlocks.md#resets)]* So start the program again after it. The HT board is then back at 30 kV until the program sends a kV. **Before you reset or unplug FIS yourself, switch HT off.**
 
 ## An HT board that restarts does not say so
 

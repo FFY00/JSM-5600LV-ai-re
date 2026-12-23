@@ -73,7 +73,7 @@ None of these need a measurement on a high voltage point.
 
 | Question | What settles it |
 |---|---|
-| Is the filament really without power when HT is off? | If the fault happens: TP4 on BJ at −6.63 V **and** LD3 dark proves it. LD3 lit disproves it. **Do not provoke the fault with a filament you want to keep** |
+| Is the filament really without power when HT is off? | If the fault happens: TP4 on BJ at −6.63 V **and** LD3 dark supports it, if the same LD3 was lit in normal use just before and lights again afterwards. LD3 lit disproves it. Dark alone is weak evidence: LD3 needs about 0.4 A, and it is also dark with a broken filament or a faulty monitor circuit *[S: 14, 16; C]*. **Do not provoke the fault with a filament you want to keep** |
 | Does the PC software of this machine also send the kV before the first HT ON? 5.26 does, but it does not fit this machine's FIS V1.32 | Record the bus from power-on to the first HT ON |
 | Are the [calculated values for TP1 to TP7](../HT-V1.21/5-expected-voltages.md) right? | Record them on a healthy machine at a few kV settings, on the BJ board only |
 | Does the filament monitor work at low filament settings? | Note the setting at which LD3 lights |

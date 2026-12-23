@@ -136,7 +136,7 @@ None of these needs a measurement on a high voltage point.
 
 | Question | What settles it |
 |---|---|
-| Is the filament really without power when HT is off? | If the fault happens: TP4 at −6.63 V **and** LD3 dark proves it. LD3 lit disproves it. LD3 dark with TP4 at 0 V proves nothing. See [the fault's section](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). **Do not provoke the fault for this with a filament you want to keep** |
+| Is the filament really without power when HT is off? | If the fault happens: TP4 at −6.63 V **and** LD3 dark supports it, if the same LD3 was lit in normal use just before and lights again afterwards. LD3 lit disproves it. Dark alone is weak evidence: LD3 needs about 0.4 A, and it is also dark with a broken filament or a faulty monitor circuit *[S: 14, 16; C]*. LD3 dark with TP4 at 0 V proves nothing. See [the fault's section](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). **Do not provoke the fault for this with a filament you want to keep** |
 | Is overcurrent protection enabled? | Look in `semmgr.ini`, section `[HT]`, for `OVERCURRENT`. Missing or `ON` means enabled *[D]* |
 | Does software 1.23.0.4 know the collector message? | Look for `sem_SetCollectorMode` in its `SEM32.DLL` |
 | Does the low collector setting do anything on this machine? | With the machine isolated and discharged by someone equipped for it, see whether R102 is fitted on BH. Without that, compare images at low kV with both settings |

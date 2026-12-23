@@ -91,7 +91,7 @@ TP1 shows the **requested** voltage. It is there with HT off, and it does not pr
 | LED | Meaning |
 |---|---|
 | BJ LD2 | Current in the whole HT READY loop: BH, BJ2, BJ1, contact on FH2 |
-| BJ LD3 | Current flows into the filament transistors. It should be dark with HT off. **Lit with HT off means the filament is being heated, against the drawing. Please report it** *[I]* |
+| BJ LD3 | More than about 0.4 A flows into the filament transistors (0.6 V over R99, 1.5 Ω, switches TR12 on) *[S: 14; C]*. It should be dark with HT off. **Lit with HT off means the filament is being heated, against the drawing. Please report it** *[I]* |
 | BJ LD1, LD4, LD5, LD6, LD7 | +39 V, +30 V, +15 V, −15 V, +5 V present |
 | BH LD1 | HT READY reached the drive board |
 

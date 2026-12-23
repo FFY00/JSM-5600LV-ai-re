@@ -152,7 +152,7 @@ Relays RY10 and RY9 choose what BH8 delivers to the detector collector: *[S: 13,
 | LED | Meaning |
 |---|---|
 | LD2, "HT READY" | Current flows in the whole HT READY loop: +15 V on BH, BJ2, BJ1, the contact on FH2, and back |
-| LD3, "FIL MONI" | Current flows into the filament transistors. It should be dark with HT off. **Lit with HT off means the filament is being heated, and that the drawing was misread. Please report it** *[I]* |
+| LD3, "FIL MONI" | More than about 0.4 A flows into the filament transistors (0.6 V over R99, 1.5 Ω, switches TR12 on) *[S: 14; C]*. It should be dark with HT off. **Lit with HT off means the filament is being heated, and that the drawing was misread. Please report it** *[I]* |
 | LD1, LD4, LD5, LD6, LD7 | +39 V, +30 V, +15 V, −15 V, +5 V present |
 
 *[S: 14–17; P]* **No LED shows that high voltage is present or absent.**

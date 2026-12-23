@@ -1,0 +1,112 @@
+# Messages and troubleshooting
+
+## Start here
+
+| Symptom | Go to |
+|---|---|
+| The main window does not open, or closes by itself | [Start problems](#start-problems) |
+| The operation panel does nothing | [Panel](#operation-panel-does-nothing) |
+| HT will not switch on, or switches off | [HT](#ht) |
+| A message is on the screen | [Messages](#messages) |
+| Values show, but buttons do nothing | [Buttons](#buttons-do-nothing) |
+| Live picture is missing, everything else works | The video capture card or its cable, not SCSI. *[I]* |
+
+## Start problems
+
+| What you see | Cause | Check |
+|---|---|---|
+| "ASPI for windows failed init" | The ASPI driver is missing or does not start | Install `ASPI32.EXE` from the `SCSI` folder of the disc. Is a SCSI card listed in Windows? |
+| "Not found SEM" | No SCSI device calls itself `JEOL` | Is the microscope on, and was it on **before** the software? Then cable, terminator, SCSI address. The device should show in the start list of the SCSI card. Then the [NM board](../../Boards/NM-image-processor/README.md) |
+| Splash picture, then nothing after about 2 minutes | `SEMMGR32.EXE` was not ready within 120 s | Is a message box hidden behind the splash picture? Is an old `SEMMGR32.EXE` still running? End it and start again |
+| "Disconnected !!" during use | One poll failed. SCSI answers must come within 5 s | Microscope power, SCSI cable, NM board restarted. The software must be started again |
+
+**"Disconnected !!" closes the PC programs. It does not switch HT off,** because the connection is gone. *[SEMMGR32 406743, timer 1; I]* Check the state on the microscope itself.
+
+## Operation panel does nothing
+
+1. Is `[OKB] OKB=ON` in `semmgr.ini`? It is missing after a standard installation.
+2. Is `[OKB] PORT` the right port? The supplied value is `COM1`.
+3. Was the panel on and plugged in when the software started? If not, restart the software, or only `OKB.EXE` from the menu of the SEMMGR32 icon next to the clock.
+4. Still nothing: test the panel alone with a serial terminal, see [OKB troubleshooting](../../Boards/HJ-operation-panel/OKB-V1.02/3-troubleshooting.md).
+
+`dbmon.exe` shows "okb connection error" if the panel did not answer. *[OKB 402C70]*
+
+## HT
+
+**The HT button only works when the vacuum status is Ready.** Otherwise the PC beeps and sends nothing. *[Jsm5000 46CC00]* So a beep means: look at the vacuum, not at the HT board.
+
+**The PC switches HT off once** when all of this is true: *[SEMMGR32 4064F0; Jsm5000 4B7475]*
+
+- the load current is above 150 µA
+- automatic gun control is not running
+- `[HT] OVERCURRENT` is ON
+
+It checks 5 s after HT ON and 0.5 s after each change of the load current. Then "FILAMENT ABNORMAL." appears. See [HT V1.21 troubleshooting](../../Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md) for causes.
+
+## Buttons do nothing
+
+**The software shows what the microscope reports, not what you clicked.** If values are shown but no button has an effect:
+
+- The FIS firmware may be too old. V1.32 ignores the commands of 5.26 and answers "good", so no error appears. See [FIS V1.32](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#pc-software-that-does-not-match).
+- The board for that function may not answer on the internal bus. The PC then tries up to 8 times and gives up **without a message**. *[SEM32 10021AEE]*
+- The automatic functions do nothing, without a message, during beam blanking, external scan, a photo, or another automatic function. *[SEM32 10002BC2]*
+
+## Messages
+
+"Code" is the vacuum error number that the EVAC board reports. The causes on the board side are in the [FH pages](../../Boards/FH-vacuum/README.md).
+
+### Vacuum
+
+| Message | Code | Trigger |
+|---|---|---|
+| COOLING WATER FAILURE. | 1 | EVAC |
+| DP TEMPERATURE LOW. | 2 | EVAC |
+| DP HEATER FAULT. | 3 | EVAC |
+| EVACUATION FAILURE. | 4 | EVAC. The text points to the O-rings of gun and stage |
+| RP STOPPED. | 5 | EVAC |
+| VENT UNABLE. | 6 | EVAC. The vent lock signal of an accessory is on, see [AT board](../../Boards/AT-accessories/README.md) |
+| Please close the airlock valve. | 7 | EVAC |
+| Airlock chamber evacuation suspended | 8 | EVAC |
+| ILLEGAL OPERATION | 9 | EVAC, about valves or ion pump. Other gun types |
+| Turn off the CRUE and close the airlock valve | 0A | EVAC, cryo unit |
+| TURBO PUMP TROUBLE, ROTATION SPEED LOW | 10, 11 (hex) | EVAC. Machines with turbo pump. Code 12 closes the second one |
+| Vacuum system trouble. | 80 (hex) and above | EVAC. The window shows the error code. **Write it down** |
+| VALVE CONTROL FAILURE. | | LV board: valve lock (register 08) or pressure search failed (0C). See [FP pages](../../Boards/FP-low-vacuum/README.md) |
+| Switch to High / Low vacuum mode. | | Question after a click on the vacuum mode |
+
+*[Jsm5000: numbers 4B61F7, 4B658F, 4B66D7; texts 5D09C5]*
+
+### HT and filament
+
+| Message | Trigger |
+|---|---|
+| FILAMENT ABNORMAL. | Load current above 150 µA. HT has been switched off |
+| FILAMENT BURNT OUT. | The microscope reports filament state FF. HT is not switched off by this. Automatic gun control is stopped. *[SEMMGR32 401375, register 17]* |
+| HT OFF. | An automatic function was started while HT is off. *[SEM32 10002BC2 and others]* |
+| Insufficient Filament Heating | Automatic gun alignment was started, but the filament is not at its working point. *[SEM32 1000315A]* |
+| Do you switch the filament mode? | Change between W and LaB6 |
+| Current filament mode is set for LaB6 / W | Reported by the LaB6 gun option |
+| Please wait for the gun chamber pressure | HT with the LaB6 gun before its vacuum is good |
+| EVAC UNABLE | LaB6 gun option, valve or ion pump |
+
+### Others
+
+| Message | Trigger |
+|---|---|
+| SETTING UP MICROSCOPE. | A user file or recipe is being loaded. Normal |
+| EXT SCAN RUNNING. | Exit during external scan |
+| EXT SCAN UNABLE. | The text exists, but no place that shows it was found |
+| NO ATTACHMENT INSTALLED. | An attachment (register FE) is reported as missing |
+| ILLEGAL INSTALLATION OF THE SCU | Register FD |
+| Touch Sensor detected Stage collision. | The stage program reports a collision |
+
+The program looks for the vacuum code on every change, so **a message can come back after you close it** if the fault remains. *[I]*
+
+## Before you change a working PC
+
+1. Copy `adjust.ini`, `gunbias.ini`, `Lbg.ini`, `stigma.ini`, `afcalin.ini`, `semmgr.ini`, `sem.ini`, `semgui.ini` from the Windows folder, and `C:\SEM\USER`.
+2. Better: make an image of the whole disk.
+3. After a new installation, put the first five back. `AdjInst.exe` does this from a diskette in drive A. It copies `Adjust.ini`, `Afcalin.ini`, `Gunbias.ini`, `Stigma.ini`, `Lbg.ini` and `General.usr`.
+4. Run `Option.exe`, `ComPort.exe` and `PwrSync2.exe`, or compare `semmgr.ini` and `adjust.ini` with the old ones.
+
+**If these files are lost, magnification, picture position, gun bias, focus and stigmator alignment must be adjusted again.** The microscope boards do not keep a copy. *[I: the PC sends the values at every start]*

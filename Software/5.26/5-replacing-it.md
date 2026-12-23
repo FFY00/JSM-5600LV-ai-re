@@ -1,0 +1,63 @@
+# What replacement software would need
+
+A summary for someone who wants to write new software. The commands themselves are documented separately in the PC to hardware pages (`Communication`, in progress) and in the [FIS pages](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md).
+
+## The link
+
+- SCSI through ASPI, one device that calls itself `JEOL`. On a modern system the same commands can be sent with a SCSI pass-through driver. *[I]*
+- Everything goes to the FIS processor on the NM board. It forwards messages to the other boards.
+- The picture is a separate video signal to a capture card. *[I]*
+
+## How the software sends
+
+`SEM32.DLL` picks the SCSI command from the message. *[SEM32 10021AEE]*
+
+| Message | SCSI command |
+|---|---|
+| To a board on the internal bus | FA, 10 bytes. Data = 4 header bytes, then the bus message. Length in bytes 7 and 8 |
+| Header starts with 80 | C1, data without the header |
+| Scan mode and similar (first byte 00–02, 10) | C2 |
+| Image and photo functions (03–0A) | C3, with 2 subtracted from the first byte |
+| Write a port of FIS (0D) | DD |
+
+**Errors:** if the answer is "check condition" with key 9 and code 81 (bus buffer full) or 82 (no reply from the board), it waits 100 ms and tries again, 8 times at most. Each SCSI command may take 5 s. After that the function fails, and most callers ignore it.
+
+## How it reads
+
+`SEMMGR32.EXE` sends **D0** every 10 ms and gets the whole register table, 4 bytes per register: changed flag, number, value with the low byte first. *[SEMMGR32 40113E, 4057AF]* D1 is used in addition only on the JSM-5900 family. The register names are in the [FIS pages](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md#registers).
+
+## Status over the network
+
+`SEMMGR32.EXE` accepts up to 20 connections on TCP port 22301. For every change it sends 12 bytes, high byte first: *[SEMMGR32 40A3B0, 40A9F4]*
+
+| Bytes | Contents |
+|---|---|
+| 0–1 | Length, always 12 |
+| 2–5 | `STAT` |
+| 6–7 | Register number |
+| 8–11 | Value |
+
+**This is the easiest way to log a working microscope without touching the JEOL software.** *[I, not tried]* It listens on all network connections of the PC, so keep the PC off the open network or block the port.
+
+## What the new software must also do
+
+The boards do not do these things by themselves. The JEOL software does.
+
+| Task | Where it is now |
+|---|---|
+| Switch HT off above 150 µA load current | `SEMMGR32.EXE` and main window |
+| Allow HT ON only when the vacuum is Ready | Main window |
+| Switch HT off at exit | Main window |
+| Send model, mains frequency, step sizes, backscatter, LV and alignment values at every start | `SEM32.DLL` |
+| Look up gun bias, stigmator and focus alignment for the kV and working distance | `SEM32.DLL` with the tables of this microscope |
+| Forward panel keys and light its LEDs | `OKB.EXE` |
+| Move the motor stage | `MS.EXE` |
+
+Whether the HT and EVAC boards also block HT by themselves is in their own pages.
+
+## Other useful points
+
+- `SEM32.DLL` can be called by other programs. JEOL's service tools do this. It is the shortest way to add a function next to the JEOL software. *[I]*
+- For unknown messages it has raw functions: `RS485Int`, `RS485Long`, `RS485Dlong`, `ReadIOByte`, `WriteIOByte`.
+- Saved pictures have a text file next to them with the microscope settings, in lines that start with `$CM_` or `$$SM_`.
+- The programs are 32-bit, for Windows 98 to XP. ASPI is the main obstacle on newer Windows. *[I]*

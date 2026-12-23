@@ -33,6 +33,8 @@ Dates close to terminus' machine, so either is possible there: AC revision C (19
 
 **If you repair from the drawings:** a part on terminus' boards that differs from the sheet may simply be the older value, listed below.
 
+**A newer drawing book exists, but no scan of it was found.** A [JSM-5610LV for sale](../Research/parts-and-drawings.md#photos-in-sale-listings) came with a printed "Circuit Diagrams" book for the JSM-5500, 5510, 5600 and 5610. It may hold later revisions, or sheets missing from ours. *[I]*
+
 ## Power supply
 
 | Sheet | Revision | Date | Change |

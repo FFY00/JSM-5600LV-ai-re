@@ -12,7 +12,7 @@
 | **F: address** | Proven. Read in the FIS CPU program (NM U28 and U31, V1.32) at that CPU address. The two chips are interleaved and start at E0000 |
 | **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3), **but for a later board, see below** |
 | **P** | Seen in the board photo `NP.jpg` |
-| **M** | JEOL manual, scan speed table |
+| **M** | JEOL manual, scan speed table, and MP-65270 (image memory expansion), p. 1 |
 | **I** | Inferred. Likely, but not proven |
 
 Nothing here has been measured on the microscope.
@@ -74,10 +74,11 @@ U63 steps up by one about every 26 scan lines in bank 0. Its highest value is 25
    | SCAN2 | 640 × 480 | 128 / 0.256 = 500 | 0 | 487 |
    | SCAN3 | 640 × 480 | 10 s / 20 ms = 500 | 0 | 487 |
    | SCAN4, PHOTO | 1280 × 960 | 80 s / 80 ms = 1000 | 1 | 979 |
+   | SCAN4, PHOTO with MP-65270 | 2560 × 1920 | 160 s / 80 ms = 2000 | 2 | 1959 |
 
-2. **The CPU program knows the same three sizes:** 640 × 480, 1280 × 960 and 2560 × 1920. *[F: F63DD, F63E9, F63F5]* The manual does not list the largest, which would use bank 2.
+2. **The CPU program knows the same three sizes:** 640 × 480, 1280 × 960 and 2560 × 1920. *[F: F63DD, F63E9, F63F5]* The largest needs the MP-65270 option, whose manual gives the display size as 640 × 480 "averaged". *[M]*
 3. **The frame fits the display memory.** At 16 words per step it needs 153,600 words, and the TMS55160 video memory on the board holds 262,144. *[P, I]*
-4. **The larger images cannot be stored through this table.** Every bank ends within the same 640 × 480 frame. Several scan lines go to one row, so a fine scan is only previewed here. The full image needs the U55/U81 table, whose bank 3 spans far more than the video memory. *[D, I]*
+4. **The larger images cannot be stored through this table.** Every bank ends within the same 640 × 480 frame. Several scan lines go to one row, so a fine scan is only previewed here. The full image needs the [U55/U81 table](../NP-U55/README.md), whose bank 3 spans far more than the video memory. *[D, I]*
 5. **The parts beside the chips fit.** Five 74F163 counters (U45–U49) sit next to U63 and U64, giving 20 bits: 16 loaded from the table plus 4 counted below them. The newer board also uses a 20-bit address, DWA0–DWA19. *[P, S: 51; the wiring is I]*
 
 ## What selects the bank
@@ -137,7 +138,8 @@ It lists the first wrong entries by bank and line. Add `--out FOLDER` to redraw 
 | Do A0–A11 carry the scan line? | Scope pin 10 (A0). It should change once per scanned line, every 0.256 ms in SCAN2 |
 | Do the outputs load U45–U49? | Power off, check continuity from U63 and U64 pins 11–13 and 15–19 to pins 3–6 of those counters |
 | Which part turns the port 218 code into the bank? | Continuity from U63 pins 2 and 26 back to a GAL |
-| Is bank 2 used on this machine? | Look for pins 26 and 2 = 1 0 during the highest-resolution photo scan |
+| Is bank 2 used on this machine? | Only if the MP-65270 option is installed. Look for pins 26 and 2 = 1 0 during a 2560 × 1920 scan |
+| Are the lines that share a row averaged, or does the last one win? MP-65270 says averaged. The simulation keeps the last one | Compare the live and saved image of a fine horizontal pattern in SCAN4 |
 | Is the memory written outside the active lines? Those entries point to the first row | Scope the video memory write pulse during vertical blanking |
 
 ## Files

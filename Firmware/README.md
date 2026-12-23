@@ -55,6 +55,7 @@ The H8/338 programs answer a version request with a fixed record: message code, 
 | EVAC-FH-U16-V2.01 | EF25 | 0200 0199 0520 | 2.01 | 1999-05-20 | 7732 |
 | LV-FP-U9-V1.04 | EF31 | 0100 0499 0818 | 1.04 | 1999-08-18 | 1D3A |
 | EOS-CD-U17-V1.34 | EF22 | 0103 0401 1026 | 1.34 | 2001-10-26 | 42EA |
+| HT-BJ-U21-V1.21 | EF24 | 0102 0101 0220 | 1.21 | 2001-02-20 | 323E |
 
 ## Board AT
 
@@ -75,6 +76,7 @@ HT I/O B. Labels are visible in [BJ.jpg](../../Documentation/Board%20Close-ups/B
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
 | [HT-BJ-U21-V1.18-PS00010.bin](BJ/HT-BJ-U21-V1.18-PS00010.bin) | terminus | [BJ-U21.BIN](../../Firmware%20%28terminus%29/BJ-U21.BIN) | PS00010 5600 / HT BJ U21 / VER 1.18 | H8/338 microcontroller (HD6473388CP10) |  |
+| [HT-BJ-U21-V1.21-PS00010.bin](BJ/HT-BJ-U21-V1.21-PS00010.bin) | FFY00 | [HT-BJ-U21-V1.21-PS00010.bin](../../Firmware%20%28FFY00%29/HT-BJ-U21-V1.21-PS00010.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
 
 ## Board CD
 

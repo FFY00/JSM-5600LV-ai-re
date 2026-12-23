@@ -174,6 +174,6 @@ AF15 (pins 3 and 1) only passes the coil of RY1 through to AF16 pins 5 and 4. OT
 
 ## If you replace capacitors
 
-These have run warm since about 2000 and are the first suspects for ripple. *[I]* All large ones are listed above. The small ones are 47 µF 50 V, 47 µF 100 V, 100 µF 25 V, 220 µF 10 V and 220 µF 50 V. The full list for the machine is in [fuses and wear](../../Hardware/fuses-and-wear.md).
+These have run warm since about 2000 and are the first suspects for ripple. *[I]* All large ones are listed above. The small ones are 47 µF 50 V, 47 µF 100 V, 100 µF 25 V and 220 µF 10 V. The full list for the machine is in [fuses and wear](../../Hardware/fuses-and-wear.md).
 
 Signs: hum bars or a wavy edge at mains frequency, an LED that flickers, a regulator that drops out when the lens or scan current rises. Those bars stand still in the picture when the scan is locked to the mains. *[I]*

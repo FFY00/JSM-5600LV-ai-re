@@ -45,9 +45,9 @@ That SVC is contact 1 of S1 is the only reading that fits the names. The drawing
 
 ## AB6 and the board relay RY3 are not used here
 
-The older machine switched its vacuum half through the board relay RY3, a thermostat ("OFF > 60 °C") on AB6 pins 5 and 4, and AB4 pin 2. In this machine the main relay RY2 is wired to AB4 pins 3 and 1, which skips all of it. *[S: 1 shows an orange and a brown wire, and nothing on AB6 or AB8]* So an empty AB6 is normal, and **there is no over-temperature switch-off in this supply**. *[I]*
+The older machine switched its vacuum half through the board relay RY3, a thermostat ("OFF > 60 °C") on AB6 pins 5 and 4, and AB4 pin 2. In this machine the main relay RY2 is wired to AB4 pins 3 and 1, which skips all of it. *[S: 1 shows an orange and a brown wire to the coil, and nothing on AB6 or AB8]* So an empty AB6 is normal, and **there is no over-temperature switch-off in this supply**. *[I]*
 
-If your machine has a wire in AB4 pin 2, it is wired the old way, and AB6 pins 5 and 4 must then be joined. Please report it.
+**A red wire in pin 2 of AB4 and of AB5 is normal.** The drawing shows it as a short end that goes nowhere. *[S: 1]* Only if the red wire of AB4 goes to the coil of main relay RY2 is the machine wired the old way. AB6 pins 5 and 4 must then be joined. Please report it.
 
 ## Connectors
 

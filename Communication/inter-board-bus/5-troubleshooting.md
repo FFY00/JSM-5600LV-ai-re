@@ -36,7 +36,7 @@
    | D− (often B) | Pin 3 |
    | GND | Pin 1 |
 
-   Good places: **FP7** (free socket on the FP board), **AT3** (free, on the AT board), **CD4** when no AT board is fitted. No cable has to be removed there.
+   Good places: **FP7** (free socket on the FP board), **AT3** (free, on the AT board), **CD4** when no AT board is fitted. No cable has to be removed there. **At CD4 [check pin 1 first](1-wiring.md#pin-1). Never use the reset plugs FP4 and FP5,** their pin 1 is no ground.
 4. Start recording, then switch on.
 
 ```bash

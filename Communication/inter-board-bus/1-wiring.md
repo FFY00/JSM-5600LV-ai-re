@@ -22,15 +22,32 @@ PC ── SCSI ── FIS board ── NM6 ─── CD3  CD board (EOS and AUTO
 
 ## Pins
 
-Every bus connector has 3 pins, and all boards are wired the same way. *[S: 15, 19, 21, 44, 49, 59, 62]*
+Every bus connector has 3 pins. Pins 2 and 3 are the same on all boards, **pin 1 is not.** *[S: 15, 19, 21, 44, 49, 59, 62]*
 
 | Pin | Driver chip ADM485 | JEOL's name | At rest | USB adapter |
 |---|---|---|---|---|
-| 1 | Ground | Guard | 0 V | GND |
+| 1 | [Depends on the board](#pin-1) | GUARD or GND | 0 V | GND |
 | 2 | A (pin 6) | − | higher | A, or D+ |
 | 3 | B (pin 7) | + | lower | B, or D− |
 
 **Go by the pin number, not by + and −.** On the adapter go by D+ and D−. Some makers swap the letters A and B, FTDI for one. The wrong way round does no harm, it only shows nonsense. Swap the two wires then.
+
+### Pin 1
+
+| Connectors | Printed name | Joined to, on the board | Sheet |
+|---|---|---|---|
+| **FP6, FP7** | GND | **0 V** | 59 |
+| **FH6, FH7** | GUARD | **0 V** | 44 |
+| **AT2, AT3** | none | **0 V** | 62 |
+| CD3, CD4 | GUARD | Shield, lug TM2. **Not 0 V** | 21 |
+| BJ12, BJ13 | GUARD | Shield. **Not 0 V** | 15 |
+| NM6, NM7 on Filipe's NP | none | **Only to each other** | 49 |
+
+*[S]* Terminus' NM is not in the book.
+
+**The cables join all these pins.** So CD4 pin 1 reaches 0 V only through the cables CD3 to NM6 and NM7 to FH6. *[I]* Check it with an ohmmeter before you use it as a ground, against lug TM1 of the CD board.
+
+**⚠ The reset plugs look the same but are no ground.** On FP4 and FP5 pin 1 runs only from plug to plug, not to the 0 V of the FP board. *[S: 60]* On BJ14 and BJ15 it is the shield. *[S: 15]*
 
 Wire colours in terminus' photos: brown, red, black on NM6, CD3 and FH6. Brown, white, black on CD4, AT2, FH7, BJ12 and FP6. *[P]*
 

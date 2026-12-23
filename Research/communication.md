@@ -56,13 +56,17 @@ Calculated with the bias of BJ and NP and six receivers of 12 kΩ, all boards po
 
 | Bus socket | Signal | Adapter |
 |---|---|---|
-| Pin 1 | Ground | GND |
+| Pin 1 | Ground, [not on every board](../Communication/inter-board-bus/1-wiring.md#pin-1) | GND |
 | Pin 2, higher at rest | driver chip A | **D+** |
 | Pin 3, lower at rest | driver chip B | **D−** |
 
 **Do not trust the letters A and B.** This edition of the FTDI data sheet calls Data+ (orange) "B" and Data− (yellow) "A", the reverse of the ADM485. The wrong way round shows nonsense and does no harm. Swap the wires.
 
-**Where:** FP7 on the low vacuum board is free and the best place. Otherwise AT3, or CD4 without an AT board. [Details](../Communication/inter-board-bus/1-wiring.md).
+**Where:** FP7 on the low vacuum board is free and the best place, its pin 1 is 0 V. Otherwise AT3, also 0 V.
+
+**CD4 only as a last choice,** without an AT board. Its pin 1 is the shield, which reaches 0 V only through the other bus cables. With everything off, check for a few ohms at most between CD4 pin 1 and lug TM1 of the CD board. If not, take the ground from TM1.
+
+**⚠ Never use the reset plugs FP4 and FP5 beside FP7, not even for the ground.** They have the same 3 pins, but their pin 1 is not connected to the board's 0 V. Read the name printed at the plug, on the board it is "EP4" and "EP5".
 
 **Keep the bus cables plugged in and join in parallel.** Short wires are good practice, but at this speed not critical: TI allows 11 m for a branch at 200 kbit/s with a slow driver, and the bus is 20 times slower. *[SLLA272, table 6-1]* The ADM485 is a fast driver, so stay below 2 m. *[I]*
 

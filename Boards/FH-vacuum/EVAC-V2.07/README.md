@@ -8,6 +8,7 @@
 | [2-firmware.md](2-firmware.md) | Messages, variables, timers, routine map, what is missing |
 | [3-reading-while-it-runs.md](3-reading-while-it-runs.md) | Whether the live chip can send out its own ROM (no) |
 | [4-pump-down-test.md](4-pump-down-test.md) | What the pump-down should do with S2-1, S2-7 ON, and every fault it can give |
+| [5-missing-half.md](5-missing-half.md) | A reconstruction (not a dump) of what the unreadable half most likely contains |
 | [listings/](listings/) | Disassembly, pseudo-C, and the comparison with V2.01 |
 
 Chip U16, board FH. The version record says 2.07, 2001-04-10. Nothing here was measured or run in an emulator: it is all read from the code.

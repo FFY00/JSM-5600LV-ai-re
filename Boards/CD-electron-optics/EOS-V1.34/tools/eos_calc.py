@@ -30,7 +30,7 @@ class Digital:
     def wd(s,kv,ol,afc=2048,zero=0):
         """working distance in 0.1 mm, and the raw value of message 6800"""
         v=int(f32(f32(cut(s.strength(kv,ol,afc,zero))*f32(1e-7))*10000)); i,d=256,128
-        while d: i+= d if s.w(0xa31c+2*i)>v else -d; d>>=1
+        while d: i+= d if s.w(0xa31c+2*i)>v&0xffff else -d; d>>=1
         return i+30,v
     def ol_for(s,kv,wd):
         """coarse focus code that command 1F09 chooses for a distance in 0.1 mm (AFC centred, zero 0)"""

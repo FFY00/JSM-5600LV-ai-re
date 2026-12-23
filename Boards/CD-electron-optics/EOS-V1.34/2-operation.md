@@ -56,7 +56,7 @@ The objective lens has a coarse and a fine DAC, 12 bits each.
 - After a change, EOS calculates the working distance at once, and corrects magnification, scan and stigmators for it. It sends the distance as 1F00, in units of 0.1 mm, 0.75 s later. *[F: 8D68, 8F52; E: `ol`]*
 - A change of the autofocus coil (10) is recalculated after 0.75 s but **not reported**. *[F: 254C; E: `startup_reports`]*
 
-The calculation uses kV, objective current and the autofocus coil. The result is always between 3.0 and 54.1 mm. A value stuck at 54.1 mm means the lens is set very weak. *[F: 1E88, 8D68; table A31C; E: `wd`]*
+The calculation uses kV, objective current and the autofocus coil. The result is always between 3.1 and 54.1 mm. 54.1 mm means the lens is set very weak. **3.1 mm means it is set very strong, or nearly off** ([limits](6-formulas-and-voltages.md#working-distance)). *[F: 1E88, 8D68; table A31C; E: `wd`]*
 
 **At 30 kV:**
 

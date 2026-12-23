@@ -107,7 +107,7 @@ They tell in a few minutes which board to look at. Set 30 kV on the PC, with the
 | TP4 does not follow | DAC U7, the CD6 to CE9 cable, or EOS |
 | No working distance shown after power-on | Normal for V1.34. Change the focus once |
 | Displayed working distance is wrong but the image is sharp | Objective current differs from the DAC setting, kV is wrong, or the zero value F7C4 is wrong |
-| Working distance stuck at 54.1 mm or 3.0 mm | The setting is outside the calculated range. This is a limit, not a measurement |
+| Working distance stuck at 54.1 mm or 3.1 mm | The setting is outside the calculated range. This is a limit, not a measurement. 54.1 mm: the lens is set very weak. 3.1 mm: it is set very strong, **or nearly off** (coarse code below 1125 from 5 kV up). CE TP4 tells which |
 | Image keeps moving in and out of focus | Wobbler left on, send 4900. It stops after 2.0 s |
 | Image disappears for 3 s at each kV change | Normal |
 | Focus drifts slowly after a kV change | Lens hysteresis or temperature (I) |

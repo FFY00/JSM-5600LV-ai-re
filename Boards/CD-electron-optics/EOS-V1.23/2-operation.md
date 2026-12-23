@@ -51,7 +51,7 @@ The objective lens has a coarse and a fine DAC, 12 bits each.
 - Steps are larger at low magnification: 20 coarse units at ×25, 1 or less at high magnification. *[F: 63C4–649A]*
 - 0.75 s after a change, EOS calculates the working distance and sends it as 1F00, in units of 0.1 mm. *[F: 81D6]*
 
-The calculation uses kV, objective current and the autofocus coil. The result is always between 3.0 and 54.1 mm. A value stuck at 54.1 mm means the lens is set very weak. *[F: 1E7E, 81D6; table 96DE; E: `wd`]*
+The calculation uses kV, objective current and the autofocus coil. The result is always between 3.1 and 54.1 mm. 54.1 mm means the lens is set very weak. **3.1 mm means it is set very strong, or nearly off** ([limits](../EOS-V1.34/6-formulas-and-voltages.md#working-distance)). *[F: 1E7E, 81D6; table 96DE; E: `wd`]*
 
 **At 30 kV:**
 

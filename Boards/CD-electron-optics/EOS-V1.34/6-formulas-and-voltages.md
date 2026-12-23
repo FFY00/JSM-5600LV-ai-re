@@ -96,7 +96,17 @@ EOS calculates it in four steps. *[F: 1E88, 8D68]*
 3. **Strength = slope × c - offset,** from tables A218 and A232.
 4. It searches table A31C for that strength. The place in the table, plus 30, is the distance in 0.1 mm.
 
-Message 6800 carries strength × 10,000. If the coarse code is below about 1064, the strength is negative and 6800 means nothing.
+Message 6800 carries strength × 10,000.
+
+**A lens that is nearly off shows 3.1 mm, not a long distance.** Below the coarse codes in this table the strength is negative, and the program takes it for a very large number. 6800 then means nothing. The codes are for the autofocus coil in the middle. *[E: tested in both versions]*
+
+| kV | Shows 3.1 mm up to code | Shows 54.1 mm from code |
+|---|---|---|
+| 5 to 30 | 1124 | 1125 |
+| 1.5 to 4 | 1072 | 1073 |
+| 0.3 to 1.4 | 1016 | 1017 |
+
+If the autofocus coil makes c itself negative (coarse code below 86), the result can be either limit.
 
 ### The lines
 

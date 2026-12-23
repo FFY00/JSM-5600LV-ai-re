@@ -470,7 +470,7 @@ unknown instructions: none
     7.847 s  HT -> PC/EOS  4004
     7.957 s  DET-ON on
     8.099 s  HT -> PC/EOS  6101
-    8.170 s  HT -> PC/EOS  6277
+    8.170 s  HT -> PC/EOS  6248
     8.488 s  HT -> PC/EOS  6267
     8.815 s  HT -> PC/EOS  6258
     9.133 s  HT -> PC/EOS  6248
@@ -631,7 +631,7 @@ unknown instructions: none
     7.847 s  HT -> PC/EOS  4004
     7.957 s  DET-ON on
     8.099 s  HT -> PC/EOS  6101
-    8.170 s  HT -> PC/EOS  6277
+    8.170 s  HT -> PC/EOS  6248
     8.488 s  HT -> PC/EOS  6267
     8.815 s  HT -> PC/EOS  6258
     9.133 s  HT -> PC/EOS  6248
@@ -812,16 +812,15 @@ unknown instructions: none
     8.942 s  HT -> PC/EOS  4004
     9.048 s  DET-ON on
     9.193 s  HT -> PC/EOS  6101
-    9.264 s  HT -> PC/EOS  6277
-    9.582 s  HT -> PC/EOS  6267
-    9.901 s  HT -> PC/EOS  6258
-   10.219 s  HT -> PC/EOS  6248
-   10.546 s  HT -> PC/EOS  6239
-   10.864 s  HT -> PC/EOS  6229
+    9.578 s  HT -> PC/EOS  6267
+    9.906 s  HT -> PC/EOS  6258
+   10.224 s  HT -> PC/EOS  6248
+   10.542 s  HT -> PC/EOS  6238
+   10.860 s  HT -> PC/EOS  6229
    11.028 s  filament latch 255 -> 50 (ended here)
-   11.040 s  HT -> PC/EOS  8132
-   11.187 s  HT -> PC/EOS  621B
-   11.933 s  ** state: HT-ON DET-ON HIGH-RANGE PMT-ON; ACC AA, FIL 50, bias 6C/6C
+   11.045 s  HT -> PC/EOS  8132
+   11.183 s  HT -> PC/EOS  621B
+   11.929 s  ** state: HT-ON DET-ON HIGH-RANGE PMT-ON; ACC AA, FIL 50, bias 6C/6C
 unknown instructions: none
 
 ==== lab6: LaB6 mode: slow heating

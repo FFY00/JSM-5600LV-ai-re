@@ -76,11 +76,15 @@ HT READY is a contact on the EVAC board that comes in on BJ1. *[S: 15]*
 |---|---|---|---|
 | Accelerating voltage | **Yes**, PC1 and RY3 | **Yes** | ACC latch |
 | Detector 10 kV | **Yes**, RY3 stops its oscillator | **Yes** | Fixed |
-| **Filament** | **No** | **No** | **Filament latch only** |
+| **Filament** | **Yes, through the detector supply** *[I]* | **Yes, the same way** *[I]* | Filament latch |
 
-*[S: 13, 14]*
+*[S: 11, 13, 14]*
 
-The filament supply takes +39 V through regulator TR14 to its own self-oscillating transistor pair, on BH10 and BH11. Oscillator U2, relay RY3 and optocoupler PC1 are not in that path. The +39 V itself comes from the mains transformer through fuse F12, a rectifier and regulator U1 on BJ, with no switch or relay. *[S: 7, 17]* **So the filament goes out only because the firmware writes 0 to its latch.** This is why the [filament fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) matters. *[S: 14; the conclusion is I]*
+**The filament supply cannot run without the detector supply.** Its transistors TR3 and TR1 (BH10) have no oscillator of their own. Their bases are driven, through R100 and R101 and BH11 pins 3 and 8, by two windings of the detector transformer T2 in the tank. There is no starting resistor, and the filament transformer T201 has no feedback winding. *[S: 11, 14]* T2 is driven by TR10 and TR6, clocked by U2. U2 is held still by RY3 without HT READY or HT-ON, and RY8 blocks TR10 without DET-ON. *[S: 13, 14]*
+
+So with HT off the filament should get no power, **even with its latch at 255.** Only the direct voltage in front of the pair stays. With the latch at 255, full power comes as soon as the detector supply runs again, 0.12 s after the next HT ON. That is what the [filament fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) then does. *[I; F: 1D88–1DCC]* **Nobody has measured this,** so keep the precautions there. Parts and pins: [circuits](../circuits.md#the-filament-needs-the-detector-supply).
+
+> **Correction (2026-12-23):** earlier editions said that the filament pair oscillates by itself and stays powered with HT off. The drawings say otherwise.
 
 The filament regulator controls voltage. I found no current limit below the full setting: a latch value of 255 is the same as the highest filament setting a user can choose. *[S: 14; F: 2B8C–2BA8]*
 
@@ -147,8 +151,8 @@ Relays RY10 and RY9 choose what BH8 delivers to the detector collector: *[S: 13,
 
 | LED | Meaning |
 |---|---|
-| LD2, "HT READY" | The EVAC contact is closed |
-| LD3, "FIL MONI" | Filament current flows. **It works with HT off too**, so lit with HT off means the filament is being heated |
+| LD2, "HT READY" | Current flows in the whole HT READY loop: +15 V on BH, BJ2, BJ1, the contact on FH2, and back |
+| LD3, "FIL MONI" | Current flows into the filament transistors. It should be dark with HT off. **Lit with HT off means the filament is being heated, and that the drawing was misread. Please report it** *[I]* |
 | LD1, LD4, LD5, LD6, LD7 | +39 V, +30 V, +15 V, −15 V, +5 V present |
 
 *[S: 14–17; P]* **No LED shows that high voltage is present or absent.**

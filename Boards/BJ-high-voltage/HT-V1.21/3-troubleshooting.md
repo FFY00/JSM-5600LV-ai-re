@@ -14,7 +14,11 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 
 ## Filament stays at maximum after HT OFF
 
-**A firmware fault, also present in V1.18.** The filament moves in small timed steps. HT OFF sets the output to 0 but forgets to cancel the next step. If the filament was going down, that step calculates 0 − 1, which becomes 255, the maximum. Nothing corrects it, and with HT off [no hardware switches the filament off](1-hardware.md#what-ht-ready-and-ht-on-switch-off-and-what-they-do-not). *[F: 1DFA, 2E3C–2E62; E: `fil_stuck`; hardware part is I]*
+**A firmware fault, also present in V1.18.** The filament moves in small timed steps. HT OFF sets the output to 0 but forgets to cancel the next step. If the filament was going down, that step calculates 0 − 1, which becomes 255, the maximum. Nothing corrects it while HT is off. *[F: 1DFA, 2E3C–2E62; E: `fil_stuck`]*
+
+**What it does:** with HT off, the filament should get no power in spite of this, because [its supply needs the detector supply](1-hardware.md#what-ht-ready-and-ht-on-switch-off-and-what-they-do-not). *[S: 11, 14; I]* **At the next HT ON it gets full power at once** and then falls to its setting by 1 count per 10 ms: about 0.5 s from 255 to 200, 2.5 s to 0. *[F: 2B6C; E: `clear_on_off`]* A cold or new filament suffers most. *[I]* The PC can send that HT ON by itself after a pump-down.
+
+**Not checked on a machine. Until someone has, treat the filament as hot after HT OFF.**
 
 **When it can happen.** HT goes off for any reason, including a vacuum trip or VENT, during one of these:
 
@@ -30,8 +34,8 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 
 **To notice it:**
 
-- LD3 "FIL MONI" on BJ stays lit with HT off. Look only if it can be seen without removing a protective cover. *[S, I]*
-- TP4 on BJ shows −6.63 V instead of 0 V. *[S: 16; C]*
+- **TP4 on BJ shows −6.63 V instead of 0 V** with HT off. This is the only sure sign. *[S: 16; C]*
+- LD3 "FIL MONI" on BJ should be dark all the same. If it is lit, the filament is hot: switch the machine off, and please report it. Look only if it can be seen without removing a protective cover. *[S: 11, 14; I]*
 - At the next HT ON, the filament starts too hot and settles over about 2 s. *[E: `clear_on_off`]*
 - The PC program shows nothing. The board even reports 6100, "no filament current". *[E]*
 
@@ -39,14 +43,14 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 
 | Action | Works? |
 |---|---|
-| HT ON, wait 4 s, HT OFF, without touching the filament or kV | **Yes**, if the vacuum is ready *[E: `clear_on_off`]* |
+| HT ON, wait 4 s, HT OFF, without touching the filament or kV | **Yes**, if the vacuum is ready, but this HT ON gives the filament the full power once *[E: `clear_on_off`]* |
 | Switch the machine off, or turn the key switch to START | **Yes** *[F: 1B8E–1B94; S: 6, 15]* START also [resets the other boards and the vacuum system](2-operation.md#when-the-pc-or-the-bus-goes-silent) |
 | Restart the PC, or press RESET (S3) on the EVAC board | No. Neither [resets this board](1-hardware.md#what-can-reset-this-board) *[S: 15, 44]* |
 | Move the filament slider or change the kV with HT off | No *[E: `clear_slider`]* |
 | Press the HT button again | Not by itself. It sends HT ON, not a second HT OFF *[D]* |
 | A second HT OFF message, 1 s after the first | **Yes**, in 100 of 100 tries *[E: `off_repeat`, `--sweep`]* But the PC does not send it: it repeats HT OFF only if no report comes within 1 s, and this board reports at once *[D; E]* |
 
-**Before opening the gun, if you suspect it:** if HT READY is already gone, HT ON does not work. Switch the machine off so that the filament goes out. A filament at full heat in air will probably burn out at once. *[I]*
+**Before opening the gun, if you suspect it:** if HT READY is already gone, HT ON does not work. Switch the machine off. This clears the fault, and it is safe even if the filament has power after all. In air, a hot filament burns out at once. *[I]*
 
 ## Quick finder
 
@@ -54,9 +58,10 @@ Voltages are against ground on BJ, for the settings shown on the PC. Full tables
 
 | Symptom | Likely cause | Measure or check next | Expected | If not, suspect |
 |---|---|---|---|---|
-| HT ON does nothing | No HT READY | LD2 | On | EVAC, cable BJ1, FH2 |
+| HT ON does nothing | No HT READY | LD2 on BJ, then LD2 and PL1 on FH | All on | One dark on FH: [vacuum](../../FH-vacuum/README.md). Both on, BJ dark: cable, FH2, BJ1, BJ2, BJ4, +15 V on BH, optocoupler |
 | | Command not received | 4004 on the bus | Within 0.1 s | +5 V, BJ12/BJ13, reset line, U21, U27 |
-| HT on, no beam, load current 0 | Filament cold or broken | LD3, then TP4 | On, −0.026 V × output | TP4 right and LD3 dark: filament, its contacts, BH. TP4 wrong: U17, U11, U4, U5 |
+| HT on, no beam, load current 0 | Filament cold or broken | LD3, then TP4 | On, −0.026 V × output | TP4 right and LD3 dark: filament, its contacts, BH, **or the detector supply, next row**. TP4 wrong: U17, U11, U4, U5 |
+| **No secondary electron image and no filament current together,** perhaps with "FILAMENT BURNT OUT." | One fault in the detector supply, which also drives the filament *[S: 11, 14; I]* | LD4 (+30 V), then LD3 | LD4 on, LD3 on | U2, RY8, TR10, TR6 or T2 on BH, the chassis and in the tank. **High voltage work.** If kV works, U2 is good |
 | Beam at one kV range only | Range relay | TP1 | As in the table, the same at 3 and 30 kV | TP1 right: P9.3, RY5 on BH. TP1 wrong: U16, U10, U9 |
 | Wrong only at 0.9 kV and below | Series/parallel relays | TP1 at 0.9 kV | 3.01 V | TP1 right: P9.2, RY1, RY2 on BH |
 | **PC shows one kV, picture looks like another** | [Two quick kV choices](2-operation.md#changing-the-kv-messages-00xx-then-6000), or [a rare collision](4-firmware.md#collision-in-the-output-routine) | Choose the kV again, wait 3 s, TP1 | As in the table | TP1 still wrong: U16, U10 |
@@ -69,13 +74,13 @@ Voltages are against ground on BJ, for the settings shown on the PC. Full tables
 | "FILAMENT ABNORMAL." | Emission above 150 µA | TP7, TP6, TP3 | Below 7.9 V, bias as above | Wehnelt, centring, leakage |
 | **Filament slider has no effect** | [Stuck filament test](#filament-setting-is-ignored) | 81xx on the bus after moving it | Within 0.1 s | None: reset. No part is broken |
 | No picture, no message, load current 0 at low kV | [Broken filament not reported](#a-broken-filament-is-not-reported) | LD3 | On | Filament |
-| LD3 lit with HT off | [Filament fault](#filament-stays-at-maximum-after-ht-off) | TP4 | 0 V | −6.63 V: the firmware fault. 0 V: monitor circuit |
+| LD3 lit with HT off | [Filament fault](#filament-stays-at-maximum-after-ht-off) | TP4 | 0 V | −6.63 V: the firmware fault, and the filament has power with HT off, against the drawing. 0 V: monitor circuit |
 
 ## First look
 
 0. **Ground wires.** On this machine [three were missing](README.md#-do-not-switch-this-machine-on-yet-ground-wires-are-missing) on 2026-12-23. Do not start before they are fitted and checked.
 1. **LD1, LD4, LD5, LD6, LD7 on BJ** should all be on. One dark means a missing supply.
-2. **LD2 (HT READY).** Dark means the problem is in the vacuum system or the wire to BJ1. See [the EVAC documents](../../FH-vacuum/README.md).
+2. **LD2 (HT READY).** Dark means the loop is open. First look at the FH board: LD2 there shows only relay RY1, and PL1 shows the gauge contact PC1. **Both must be lit before you rule out the vacuum side.** Then suspect the cable, BJ1, BJ2, BJ4, the +15 V on BH, or an optocoupler. *[S: 14, 16, 45]* See [the EVAC documents](../../FH-vacuum/README.md).
 3. **LD3 (filament)** should light soon after HT ON and go out after HT OFF.
 
 ## By symptom
@@ -111,7 +116,8 @@ The load current was above 150 µA. Software 5.26 has switched HT off. *[D]* **W
 The board sent 61FF. **HT is still on, so switch it off yourself.** *[E: `open_fil`; D: SEMMGR32 401BEF–401C0A, Jsm5000 4B7482, 5D0A5A, 5D3F9A]*
 
 1. Most likely the filament is broken. Replace it as in the manual, after the Wehnelt has cooled.
-2. If the filament is good, suspect its contacts, the HT cable or the monitor circuit. All of these need high voltage precautions.
+2. If the filament is good, the detector supply may be dead, because it drives the filament too. *[S: 11, 14; I]* Check that LD4 (+30 V) is lit.
+3. Otherwise suspect the filament's contacts, the HT cable or the monitor circuit. All of these need high voltage precautions.
 
 ### A broken filament is not reported
 
@@ -171,18 +177,19 @@ Go down [this list](README.md#how-to-switch-ht-off-and-what-protects-you-if-that
 | Failure | Result | Seen as |
 |---|---|---|
 | HT READY contact open | HT off in hardware and firmware | LD2 dark, 4002 twice |
-| P8.0 stuck low | Firmware misses the loss, so the filament stays heated. Hardware still removes HT | LD2 dark, LD3 lit, no 4002 |
+| P8.0 stuck low | Firmware misses the loss. Hardware still removes HT, and with it the filament *[I]*. HT comes back by itself with HT READY | LD2 dark, LD3 dark, no 4002 |
 | +15 V lost | All relays on BH drop, and the DAC inputs go to 0. HT and filament requests off *[S: 13, 16; I]* | LD5 dark |
 | −15 V lost | The DACs and TP4 need it. Filament and kV requests about 0, HT relay may stay on *[S: 16; I]* | LD6 dark |
 | +39 V lost | No filament heating. The rest works *[S: 14, 17; I]* | LD1 dark, LD3 dark, TP4 right |
-| +30 V lost | No accelerating and detector voltage *[S: 14, 17; I]* | LD4 dark, TP1 right |
+| +30 V lost | No accelerating and detector voltage, and so no filament. 61FF is possible *[S: 11, 14, 17; I]* | LD4 dark, LD3 dark, TP1 right |
+| Detector supply dead (RY8, TR10, TR6, T2) | No detector voltage **and no filament**. 61FF from output 128 *[S: 11, 14; I]* | LD3 dark, TP4 right |
 | +5 V or its ground lost, ±15 V still there | HT relay, filament, kV and bias requests all go to 0. This is the safe direction. *[S: 16; I]* [Why](1-hardware.md#what-the-missing-wire-does) | LD7 dark, or TP1 and TP4 at 0 V, HT off the bus |
 | P8.0 stuck high | HT ON is ignored | LD2 on, no 4004 |
 | Filament monitor stuck "current" | A broken filament is never reported | LD3 lit with HT off, TP4 at 0 V |
 | Filament latch wrong or stuck | Filament heated or cold whatever is set | TP4 does not follow the setting |
 | Filament monitor stuck "no current" | False 61FF at output 128 and above | LD3 dark with an image |
 | RS485 lost | HT stays as it is. No overcurrent protection | No answers |
-| Processor hangs | HT and filament stay as they are. No watchdog is used. HT READY removes HT but not the filament | No answers |
+| Processor hangs | HT and filament stay as they are. No watchdog is used. HT READY still removes HT, and with it the filament *[I]* | No answers |
 | Bias motor or position sensor | Wrong bias, never reported | TP5 does not move with TP6, or TP2 with TP3 |
 | ADC U14 | Wrong load current, so the PC limit may not work | TP7 and display differ |
 

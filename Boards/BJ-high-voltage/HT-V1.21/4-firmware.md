@@ -203,7 +203,7 @@ It saves R5, sets direction (F902) and output (F903) to 0 in this order, restore
 
 The other scenarios gave the same timelines, except those that contain this fault or HT OFF during a ramp. In V1.18 one line of one more scenario moved by 1 ms. *[E: `--patch`]*
 
-**Order matters.** Clearing only F902, or clearing it after F903, leaves a gap in which a step can still set F903 to 255. The correction does not touch the other faults below. A stuck transistor, or a stopped processor, would still leave the filament on. *[F, S]*
+**Order matters.** Clearing only F902, or clearing it after F903, leaves a gap in which a step can still set F903 to 255. The correction does not touch the other faults below. A stuck transistor, or a processor that stops with HT on, would still leave the filament on. *[F, S]*
 
 ## Other faults in detail
 

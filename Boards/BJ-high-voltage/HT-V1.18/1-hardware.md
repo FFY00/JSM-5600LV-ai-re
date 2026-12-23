@@ -23,7 +23,7 @@ HT READY is a contact on the EVAC board (FH2) wired to BJ1 pins 3 and 2. *[S: 16
 
 With the contact open, the HT and the detector supply cannot run, whatever the firmware does.
 
-**The filament supply is not in the interlock.** It takes +39 V through regulator TR14 to its own self-oscillating transistor pair (BH10, BH11). RY3, RY4, PC1 and U2 are not in that path. The +39 V comes from BJ and RGLTR-1 through fuses and regulators only, with no switch. *[S: 7, 14, 17]* **So with the machine on, the filament goes out only because the firmware writes 0 to its DAC.** *[I]* This is why the [filament fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) matters.
+**The filament should stop too,** because its transistors TR3 and TR1 are driven from the detector transformer T2 and cannot run by themselves. *[S: 11, 14; I, not measured]* [How](../HT-V1.21/1-hardware.md#what-ht-ready-and-ht-on-switch-off-and-what-they-do-not). Earlier editions said the opposite. After the [filament fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off), full power comes at the next HT ON.
 
 ## MCU pins (U21, H8/338)
 
@@ -90,8 +90,8 @@ TP1 shows the **requested** voltage. It is there with HT off, and it does not pr
 
 | LED | Meaning |
 |---|---|
-| BJ LD2 | HT READY contact closed |
-| BJ LD3 | Filament current flows. **It works with HT off too**, so lit with HT off means the filament is being heated |
+| BJ LD2 | Current in the whole HT READY loop: BH, BJ2, BJ1, contact on FH2 |
+| BJ LD3 | Current flows into the filament transistors. It should be dark with HT off. **Lit with HT off means the filament is being heated, against the drawing. Please report it** *[I]* |
 | BJ LD1, LD4, LD5, LD6, LD7 | +39 V, +30 V, +15 V, −15 V, +5 V present |
 | BH LD1 | HT READY reached the drive board |
 

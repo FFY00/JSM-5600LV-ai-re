@@ -19,13 +19,17 @@ How the high tension (HT) supply is controlled: accelerating voltage, filament, 
 > - **Never defeat the HT READY interlock**, and never run the supply with a tank cable unplugged.
 > - **HT also means X-rays.** Do not run HT with the gun or column open.
 
-## Read this first: the filament can stay at full heat after HT OFF
+## Read this first: after HT OFF, the filament command can stay at maximum
 
-**A firmware fault.** If HT goes off while the filament setting is still going down, the filament output jumps to its maximum and stays there with HT off. On the schematic, nothing else switches the filament off. It can shorten filament life, and it is worst if the gun is then vented.
+**A firmware fault.** If HT goes off while the filament setting is still going down, the filament output jumps to its maximum and stays there with HT off. *[E]*
+
+- **With HT off the filament should still be cold,** because its supply needs the detector supply, which stops with HT. *[S: 11, 14; I]*
+- **At the next HT ON it gets full power at once,** instead of the slow rise, for up to about 2.5 s with tungsten. That can shorten the life of a filament, also of a new one. *[E: `clear_on_off`; the effect is I]*
+- **Nobody has checked this on a machine.** Until then, treat the filament as hot after HT OFF.
 
 **To avoid it: after lowering the filament, lowering the kV, or running an automatic gun function, wait 3 seconds before HT OFF or VENT.**
 
-How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). This was seen in the emulator, not on a machine.
+How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off).
 
 ## How to switch HT off, and what protects you if that fails
 
@@ -36,7 +40,7 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 | 1. HT button on the PC | The PC, the bus and this board run, **and the PC shows vacuum ready** (state 4). Otherwise the button does nothing, also for switching off *[D: Jsm5000 46CCA0–46CCBE]* | |
 | 2. Close the JEOL program normally | The PC and the bus run. It sends HT OFF even while the vacuum is not ready and the button does nothing *[D: Jsm5000 4763DD–476425; E: software 5.26 and 4.04 on the simulated microscope]* | Useless if the program has crashed |
 | 3. **Key switch to START** | Always, if the reset cable FH5, FH15, BJ15 is plugged in *[S: 6, 12, 15]* | It also resets the vacuum system. Next HT ON is 30 kV: [restart the PC software](2-operation.md#if-only-this-board-restarts) |
-| 4. **Main switch** | Always | The only sure way to stop the filament too. Charge remains in the tank |
+| 4. **Main switch** | Always | The surest way, also for the filament. Charge remains in the tank |
 
 **Do not use VENT to switch HT off.** VENT does remove HT, but the PC sends no HT OFF first. It relies on the single HT READY line below. *[E: PC software 5.26 on the simulated microscope]*
 
@@ -60,7 +64,7 @@ HT stays off for the whole test, and the filament at 0. Untick "switch HT on aut
 |---|---|---|
 | 1. Chamber vented | Dark | **Lit: the line is shorted, or both parts stick. Do not use HT** |
 | 2. Pumping, before the vacuum is ready | Dark | Lit: RY1 sticks, or a short |
-| 3. Vacuum ready | Lit, like LD2 on FH | Dark: cable, BJ1, FH2 or LED. HT will not start |
+| 3. Vacuum ready | Lit, like LD2 **and** PL1 on FH | LD2 or PL1 on FH dark: vacuum side. Both lit: cable, FH2, BJ1, BJ2, BJ4, +15 V on BH, or an optocoupler. HT will not start |
 | 4. Press VENT. Watch the first seconds, before air comes in | **Dark at once,** together with LD2 on FH, while PL1 on FH is still lit | Goes dark only later: RY1 sticks. **Do not use HT until it is replaced** |
 
 *[S: 16, 45; F: 2EA0; not tried on a machine]* Step 4 tests the relay by itself. PC1 cannot be tested alone this way. Repeat it now and then, and after any work on FH2 or BJ1.
@@ -96,7 +100,7 @@ Links to the dumps and notes on this list are in [compatibility.md](../../../com
 
 1. **The filament fault above.** HT OFF during a downward ramp left the output at 255 in 99 of 100 tries. *[F: 1DFA, 2E3C–2E62; E: `fil_stuck`, `--sweep`]*
 2. **The HT button of the PC program cannot clear it.** One click sends one HT OFF. Once HT is off, the same button sends HT ON. *[D: Jsm5000.exe 46CC00, 46CD17–46CD4D, _SEM32.DLL FFEA]* A second HT OFF would clear it, but the PC library repeats HT OFF only if no 40xx report comes within 1 s, and in the fault the report comes at once. *[E: `off_repeat`; D]*
-3. **HT READY cuts HT in hardware**, even if this processor has crashed. The filament supply is not part of that interlock. *[S: 13, 14]*
+3. **HT READY cuts HT in hardware**, even if this processor has crashed. It should stop the filament too, through the detector supply. *[S: 11, 13, 14; the filament part is I]*
 4. **Without HT READY, an HT ON command is ignored and not answered.** *[F: 1D90; E: `not_ready`]*
 5. **The board never acts on a high load current.** PC software 5.26 does (4.04 only after someone presses OK): above 150 µA it switches HT off and shows "FILAMENT ABNORMAL.", unless this is disabled in `semmgr.ini` or automatic gun control is running. *[E: `overload`; D: SEMMGR32 406503, Jsm5000 4B7475]* So there is **no overcurrent protection if the PC has stopped**.
 6. **A burnt-out filament does not switch HT off**, on the board or in the PC program. *[E: `open_fil`; D: 4B7482]*
@@ -130,7 +134,7 @@ None of these needs a measurement on a high voltage point.
 
 | Question | What settles it |
 |---|---|
-| Does the filament really stay heated after the fault? | Compare LD3 or TP4 on BJ, as in [the fault's section](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). **Do not provoke the fault for this with a filament you want to keep** |
+| Is the filament really without power when HT is off? | If the fault happens: TP4 at −6.63 V **and** LD3 dark proves it. LD3 lit disproves it. LD3 dark with TP4 at 0 V proves nothing. See [the fault's section](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). **Do not provoke the fault for this with a filament you want to keep** |
 | Is overcurrent protection enabled? | Look in `semmgr.ini`, section `[HT]`, for `OVERCURRENT`. Missing or `ON` means enabled *[D]* |
 | Does software 1.23.0.4 know the collector message? | Look for `sem_SetCollectorMode` in its `SEM32.DLL` |
 | Does the low collector setting do anything on this machine? | With the machine isolated and discharged by someone equipped for it, see whether R102 is fitted on BH. Without that, compare images at low kV with both settings |
@@ -143,4 +147,4 @@ None of these needs a measurement on a high voltage point.
 - **Unusual orders and failures:** 19 more scenarios, 60 moments for a second kV command, interrupts placed inside the output routine, and 3600 random series of 40 commands per version, 1000 of them with LaB6 commands. Every deviation belonged to a fault listed here. *[E: `ht_extra.py`]*
 - **Timers:** all scenarios were repeated with a fuller model of the processor's timers. The decisions were the same. Only times moved, by about 1 %, and the counts of the timing sweeps by 1 to 5 in 100.
 - **Reset line:** followed on sheets 1, 6, 10, 12, 15, 21, 44, 49 and 57, and checked against the cables in the photos.
-- **Filament supply:** the path from the output latch to the filament transformer was followed on sheets 11, 13, 14 and 16, and its +39 V supply on sheets 7 and 17.
+- **Filament supply:** followed on sheets 7, 11, 13, 14, 16 and 17. The base drive was traced again on enlarged scans of sheets 11 and 14, which corrected this page. All timelines were run again with this wiring in the board model: the firmware decided the same everywhere.

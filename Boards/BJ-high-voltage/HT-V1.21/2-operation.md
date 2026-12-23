@@ -83,7 +83,7 @@ A tungsten filament moves 1 count per 10 ms in both directions. LaB6 heats much 
 
 Every 0.25 s with HT on, the board checks for filament current. It sends 6101 when current appears and 6100 when it disappears. **61FF means no current for about 1.5 s while the filament output is 128 or more.** It is sent once. HT stays on. The output is [smaller than the setting](5-expected-voltages.md#by-kv) below 15 kV: at 3 kV it takes a setting of 144. *[F: 2CAC, 3282–32A2; E: `open_fil`]*
 
-With HT off nothing is checked, so the board does not notice a filament that is still heated.
+With HT off nothing is checked.
 
 ## Filament test (61xx)
 

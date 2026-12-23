@@ -50,8 +50,8 @@ First-hand recordings. The explanations were partly written by an AI and are par
 |---|---|
 | FIS answers **Ver1.21** | A version we did not know. Terminus has 1.32, Filipe 3.14 |
 | `CC 80` and `CC 81` give the same answer, `02 00 00 80` | **Confirms our reading of V1.32:** old FIS versions do not know `CC 81` and repeat the table size. 128 values here, 142 in V1.32, 152 in V3.14 |
-| Voltage, HT, vent and evacuate all "succeed" and nothing happens | **As [we predicted](../Communication/pc-to-hardware/README.md) for old FIS versions.** 5.26 sends with `FA`, they know only `C0` |
-| After switching on, the first command fails with sense key 6, code 29 | The normal "power on" message. The replacement DLL must pass it on, or the program never asks for the vacuum state |
+| Voltage, HT, vent and evacuate all "succeed" and nothing happens | **As [we predicted](../Communication/pc-to-hardware/README.md) for old FIS versions.** 5.26 sends with `FA`. V1.32 answers "good" and drops it *[tested in the emulator]*, V1.21 probably does the same *[I]*. In the recording of 1 February the bridge may not have passed on the data of `FA` either |
+| After switching on, the first command fails with sense key 6, code 29 | The normal "power on" message. The program must see it, or it never asks for the vacuum state. **Only the excerpt in the project's report is a real recording of it.** The later bridge makes this answer up itself, because Linux takes the real one away, by its comments |
 | Vacuum state 5, then 2 after 109 s, then 3 after another 96 s | Vent, first pumping stage, second stage. **The only pumping times from a real machine so far** |
 
 #### How it works, compared with our simulator
@@ -73,13 +73,19 @@ First-hand recordings. The explanations were partly written by an AI and are par
 |---|---|
 | Linux PC reaches FIS through a SCSI card | Shown on a real JSM-5600 |
 | JEOL's program starts and reads values | Shown on a real JSM-5600 |
-| It controls HT, vacuum and lenses | **Not shown.** Failed there because of the old FIS. Filipe's V3.14 takes these commands in our [firmware test](../Communication/pc-to-hardware/README.md) |
+| It controls HT, vacuum and lenses | **Not shown.** Failed there, most likely because of the old FIS. Filipe's V3.14 takes these commands in our [firmware test](../Communication/pc-to-hardware/README.md) |
 | Frozen pictures, long transfers | Not shown |
 | Live picture by USB adapter | Written, no proof of a real picture. Works on the [JSM-6060](#1-a-jsm-6060-back-to-life-on-windows-7) under Windows |
 
 For Filipe the 32-bit Windows 7 way is better proven today. The Linux way needs no old Windows and records everything. Both need a SCSI card and leave the old PC untouched as a fallback.
 
-**The authors blame the lost "power on" message.** That fault was real, but by our analysis it is not the main one *[I]*. The last published version sends the contents of `FA` as commands of their own. The way that works in our firmware test is to send the same bytes with `C0`.
+**The authors blame the lost "power on" message.** That fault was real, but by our analysis it is not the main one *[I]*. The larger cause is `FA`, see the [comparison with V1.32](../Boards/NM-image-processor/FIS-V1.32/2-operation.md#compared-with-a-real-jsm-5600).
+
+| Way to reach the boards of an old FIS | Result with V1.32 in the emulator |
+|---|---|
+| Contents of `FA` sent as SCSI commands of their own, as the last published version does | **Nothing reaches the boards** |
+| The same message, followed by `00`, sent with `C0` | Works |
+| Software 4.04 instead of 5.26 | Does not help, it uses `FA` too |
 
 **For us it answers a question:** a bridge between `wnaspi32.dll` and a Linux SCSI device is fast enough for the start and for minutes of reading values. Pictures are not proven.
 

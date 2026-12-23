@@ -38,6 +38,13 @@ F4 (3 A) and F8 (5 A) are the same in both.
 
 **After a water failure** let the water run for 5 minutes before starting again. *[3-5]*
 
+## Safety warnings that matter for the repair
+
+- **Never remove a ground wire or move it to another place. Risk of electric shock.** Three are [missing on Filipe's machine](../sem-ffy00.md#three-ground-wires-are-missing).
+- **Never pull the hose off the rotary pump while it runs.** Diffusion pump oil would flow back into the column and cause serious damage.
+- The scintillator ring carries 10 kV. Skin oil or cotton fibres on it cause discharges.
+- Properly installed, the machine makes no unusual noise. If it does, stop it.
+
 ## Alarms
 
 | Message | What the manual says |
@@ -45,7 +52,7 @@ F4 (3 A) and F8 (5 A) are the same in both.
 | DP HEATER FAULT | Call JEOL. The heater test is below |
 | COOLING WATER FAILURE | Check the water, run it for 5 minutes, restart |
 | RP FAULT | Call JEOL. Both lamps flash. Thermal protector or fuse |
-| VALVE CONTROL FAILURE | The automatic pressure search did not finish in 5 minutes |
+| VALVE CONTROL FAILURE | Two causes. The automatic pressure search did not finish in 5 minutes, or the needle valve locked during the search. After a lock, closing the message frees the valve and the pressure ends at about 100 Pa (800 µm orifice) or 250 Pa (400 µm). *[3-61]* |
 
 What they really mean inside is on the [vacuum](../Boards/FH-vacuum/README.md), [low vacuum](../Boards/FP-low-vacuum/README.md) and [PC message](../Software/5.26/3-messages-and-troubleshooting.md) pages.
 
@@ -119,10 +126,11 @@ The chart is a general JEOL one. It names no model.
 |---|---|---|---|---|---|---|
 | µA, about | 85 | 75 | 60 | 50 | 45 | 40 |
 
-- Above 150 µA the program shows a warning.
+- Above 150 µA the program shows a warning. A broken filament gives the same message.
 - Coarse bias cannot be changed at 2 kV or less.
-- **Filament tip:** about 0.2 mm behind the Wehnelt surface. Spacers with 2, 3 and 4 lines are 2.0, 2.1 and 2.2 mm. The factory fits 3 lines.
-- After cleaning the Wehnelt, leave the vacuum for 1 hour before using HT.
+- **Filament tip:** about 0.2 mm behind the Wehnelt surface. Spacers with 2, 3 and 4 lines are 2.0, 2.1 and 2.2 mm. The factory fits 3 lines. A thinner spacer gives a brighter beam and a shorter filament life. *[4-11]*
+- **The Wehnelt is very hot after use.** Wait about 1 hour before touching it. *[4-7]*
+- An unstable load current can come from a whisker on the filament, a dirty Wehnelt, or one that was just cleaned. *[3-117, 4-9]*
 - Automatic gun alignment works only with the SEI signal and in high vacuum.
 - Spot size runs from 0 to 99. About 20 is normal, about 30 in low vacuum.
 

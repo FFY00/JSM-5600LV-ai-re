@@ -27,6 +27,7 @@ The PC talks to the FIS processor. It is on a different board in each of the two
 | [2-commands.md](2-commands.md) | Every command: bytes, effect, how to see that it worked, dangers |
 | [3-running.md](3-running.md) | Start-up, reading values, pictures, errors, versions, writing your own program |
 | [4-troubleshooting.md](4-troubleshooting.md) | Symptoms and checks |
+| [5-own-software.md](5-own-software.md) | **Listening and controlling with your own software, from the safest way to the most powerful** |
 | [listings/](listings/) | All start-up commands of 5.26 and 4.04, the commands of every library function, the stage bytes |
 | [tools/](tools/) | Run the PC library without a microscope and see what it sends |
 
@@ -75,7 +76,7 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 
 **Nothing here has been measured or sent to a microscope.**
 
-**The gap in this work:** the programs were run together, but the boards behind FIS were only simple stand-ins, and no real SCSI bus or Windows was involved.
+**Whole sessions with all real board programs** were run later on the [virtual microscope](../virtual-microscope/README.md). **The gap that remains:** the SCSI bus, the pumps, the gun and the picture are models.
 
 ## Open questions
 

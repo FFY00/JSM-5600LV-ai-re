@@ -252,6 +252,7 @@ If the version of EVAC appears, the whole chain works: PC, SCSI, FIS, bus and EV
 5. **Build in the protections that the JEOL program has:** no HT unless register 01 is 4, HT off above 150 µA, HT off at exit, 3 s between lowering the filament and HT off, stage limits.
 6. Either send command `02` regularly and answer register FB, or never send it. See [if the PC goes silent](#if-the-pc-goes-silent).
 7. **If your program crashes, HT stays on.** *[E 3.14]* Plan for it, and never leave the microscope alone with HT on. The HT board has no current limit of its own either.
-8. **Never send the message `1E FF`.** FIS V3.14 then waits until the next PC command and answers that one wrongly. *[F 3.14: F86D4; E 3.14]*
+8. **Never send a message that starts with `1E FF` or `FF`.** FIS V3.14 then takes no more values from the boards until the next PC command, and answers that one wrongly. *[F 3.14: F86D4; E 3.14]*
+9. **Send exactly the right length with `C0`, `C1` and `C3`: at least 1 byte, at most 64.** Longer `C1` or `C3` data hangs the SCSI side of V3.14 until FIS is reset. V1.32 hangs with length 0 and crashes with 70 bytes in `C3`. *[E: `too_long` on the FIS pages of both versions]*
 
 More on the PC side: [what a replacement needs](../../Software/5.26/5-replacing-it.md).

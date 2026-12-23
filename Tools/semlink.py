@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Talk to the microscope over SCSI, without JEOL's software. Reading is the default, sending has to be switched on.
 
-  semlink.py DEVICE info                 who is there: identity, model, versions of all boards
+  semlink.py DEVICE info                 who is there: FIS, model, versions of all boards
   semlink.py DEVICE values               all values, with names
   semlink.py DEVICE watch [SECONDS]      every value that changes, with the time. Good for a log
   semlink.py DEVICE send 0D 05 --allow   one message to a board. Only harmless ones, see SAFE
@@ -33,6 +33,7 @@ SET = {'magnification': (EOS, '0D', 1, 0, 0x87, 0x50), 'focus coarse': (EOS, '09
        'stigmator X': (EOS, '0A00', 2, 0, 0xFFF, 0x40), 'stigmator Y': (EOS, '0B00', 2, 0, 0xFFF, 0x41), 'image shift X': (EOS, '0E00', 2, 0, 0xFFF, 0x60), 'image shift Y': (EOS, '0F00', 2, 0, 0xFFF, 0x61),
        'contrast': (EOS, '1500', 2, 0, 0xFFF, 0x80), 'brightness': (EOS, '1600', 2, 0, 0xFFF, 0x81), 'beam blanked': (EOS, '47', 1, 0, 1, 0x24)}
 SAFE = {v[1]: v for v in SET.values()}                                        # send() takes these and the three questions below
+BOARDS = {'AUTO': (1, 4), 'EOS': (2, 3), 'HT': (4, 2), 'EVAC': (5, 1), 'PRD': (6, 6), 'LV': (7, 5), 'OPTION': (8, 8), 'LBG': (9, 7)}      # number for DE, number for FA
 ASK = {'63FF': EVAC, '64FF': EVAC, '65FF': EVAC}
 
 
@@ -96,10 +97,16 @@ class Sem:
         """All values. A dict number: value. s.new = the numbers that changed since the last call."""
         r = s.cmd(bytes([0xD0, 0, 0, 0, s.regs, 0]), n=4 * s.regs); s.new = [r[i + 1] for i in range(0, len(r) - 3, 4) if r[i] & 1]
         s.v = {r[i + 1]: r[i + 2] | r[i + 3] << 8 for i in range(0, len(r) - 3, 4)}; return s.v
+    def versions(s):
+        """Asks every board for its version (message 6F, changes nothing) and reads the answers. Not possible with FIS V1.32: there only what was asked before."""
+        if not s.old:
+            for n, b in BOARDS.values(): s.message(b, bytes([0x6F, 0x20 + n if n < 6 else {6: 0x30, 7: 0x31, 8: 0x32, 9: 0x33}[n]]), 0, True)
+            time.sleep(1)
+        return {k: s.version(n) for k, (n, b) in BOARDS.items()}
     # ---- sending
-    def message(s, board, m, flag):
+    def message(s, board, m, flag, harmless=False):
         if s.old: raise SemError('FIS %s: this program sends only to V3.14' % s.fis)
-        if not s.allow: raise SemError('sending is off. Set allow, and know what the message does')
+        if not s.allow and not harmless: raise SemError('sending is off. Set allow, and know what the message does')
         s.cmd(bytes([0xFA, 0, 0, 0, 0, 0, 0, 0, 4 + len(m), 0]), bytes([board, flag, 0, len(m)]) + m); time.sleep(.06)
     def send(s, m):
         m = bytes(m); h = m.hex().upper()
@@ -158,8 +165,8 @@ def main():
     with Sem(o.device) as s:
         s.allow = o.allow
         if o.what == 'info':
-            print('FIS:', s.fis, '' if not s.old else '  (read only with this program)'); print('model:', int.from_bytes(s.cmd(b'\xcc\x81\0\0\x04\0', n=4)[:2], 'big'))
-            for i, n in enumerate('EVAC HT EOS AUTO LV PRD LBG OPTION'.split(), 1): print('%s: %s' % (n, s.version(i) or 'not asked yet, or not there'))
+            print('FIS:', s.fis, '' if not s.old else '  (read only with this program)'); print('model:', int.from_bytes(s.cmd(b'\xcc\x81\0\0\x04\0', n=4)[2:4], 'big'))
+            for n, v in s.versions().items(): print('%s: %s' % (n, v or 'no answer'))
         if o.what == 'values': print(*(text(*x) for x in s.values().items()), sep='\n')
         if o.what == 'send': s.send(bytes.fromhex(''.join(o.rest))); time.sleep(.3); s.values(); print(*(text(k, s.v[k]) for k in s.new), sep='\n')
         if o.what == 'watch':

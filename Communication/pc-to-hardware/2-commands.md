@@ -46,14 +46,14 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | `03` | Reason for the last status 2 | 18 bytes in |
 | **`D0 00 00 00 nn 00`** | **All values.** nn = number of values: 98 (152) on V3.14, 8E (142) on V1.32 | 4 bytes for each value |
 | `CC 80`, `CC 81` + `00 00 04 00` | Size of the table and number of values / model number | 4 bytes in |
-| `C4`, `C5`, `C6`, `C7`, `C8`, `CA`, `CC`, `CE` + `rr 00 00 04 00` | One value, register rr. Which command for which register: [V3.14](../../Boards/NP-image-memory/FIS-V3.14/4-firmware.md#registers), [V1.32](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md#registers) | 4 bytes in. `C7`: 18 bytes |
+| `C4`, `C5`, `C6`, `C7`, `C8`, `CA`, `CC`, `CE` + `rr 00 00 04 00` | One value. **rr is not always the register number:** `CE 02` reads register C2. For an unknown rr the command repeats its last answer and says "good", so compare the register number in byte 1 of the answer. Which command for which register: [V3.14](../../Boards/NP-image-memory/FIS-V3.14/4-firmware.md#registers), [V1.32](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md#registers) | 4 bytes in. `C7`: 18 bytes |
 | `DE nn 00 00 18 00` | Version of a board. 0 FIS, 1 AUTO, 2 EOS, 3 PANEL, 4 HT, 5 EVAC, 6 PRD, 7 LV, 8 OPTION, 9 LBG | 24 bytes in |
 | `FA` (new), `C0` (old) | [Message to a board](1-links.md#packing-a-board-message) | out |
 | `C2 00 00 00 nn 00` | Scan mode. Tables: [V3.14](../../Boards/NP-image-memory/FIS-V3.14/4-firmware.md#scan-modes), [V1.32](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md#scan-modes) | |
 | `C2 01 00 00 nn 00` | Picture memory: 0 running, 1 frozen | |
 | `C2 02` | Exposure meter | |
-| `C3 00 00 00 nn 00` | Photo and picture functions, see below | nn bytes out |
-| `C1 00 00 00 nn 00` (new) | Freeze or record after a number of frames, see [FIS V3.14](../../Boards/NP-image-memory/FIS-V3.14/4-firmware.md#c1-capture-after-n-frames) | nn bytes out |
+| `C3 00 00 00 nn 00` | Photo and picture functions, see below | nn bytes out, **1 to 64** |
+| `C1 00 00 00 nn 00` (new) | Freeze or record after a number of frames, see [FIS V3.14](../../Boards/NP-image-memory/FIS-V3.14/4-firmware.md#c1-capture-after-n-frames) | nn bytes out, **1 to 64** |
 | `E0 00 tt 00 ...` | Brightness table tt, 0 or 1 | 64 KB out |
 | `E8`, `EA` | [Read or write the picture](3-running.md#pictures) | |
 | `EC 00 00 00 00 00 00 02 80 00` | Line profile | 640 bytes in |

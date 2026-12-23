@@ -15,6 +15,7 @@ The circuit boards of the microscope talk over one shared RS485 line. This is th
 | [3-messages.md](3-messages.md) | Every message: who sends it, who acts on it, value, answer |
 | [4-versions.md](4-versions.md) | Differences between firmware versions, terminus' set and Filipe's set |
 | [5-troubleshooting.md](5-troubleshooting.md) | What each failure looks like, and how to listen |
+| [6-normal-recording.md](6-normal-recording.md) | **What a healthy recording looks like**, situation by situation |
 | [listings/](listings/) | Results of the simulations and a sample recording |
 | [tools/](tools/) | The simulated bus. The decoder is [`Tools/busdecode.py`](../../Tools/busdecode.py) |
 
@@ -72,7 +73,8 @@ The circuit boards of the microscope talk over one shared RS485 line. This is th
 | Question | What settles it |
 |---|---|
 | Where is the terminator when an LV board is fitted? | Look for a resistor on the plugs of FP6 and FP7. Power off, measure pin 2 to pin 3 |
-| How often are messages refused in practice? | Count `F9` in a long recording |
+| How often are messages refused in practice? In the simulation: 103 times in 939 messages while the PC loads its tables, never in about 300 messages of normal work after it | Count `F9` in a long recording |
+| How often does a board [lose its turn](6-normal-recording.md#short-interruptions)? | Count `FA` in a long recording |
 
 ## Run the simulation
 

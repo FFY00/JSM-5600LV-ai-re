@@ -25,7 +25,7 @@ offset	bytes	name	used by	meaning
 013C	2	sent_brightness	send_contrast_brightness	Last value sent as 9600
 013E	2	sent_COMPO_brightness	send_COMPO_brightness	Last value sent as 9800
 0140	2	sent_BEI_gain	send_BEI_gain	Last value sent as 518x
-0142	2	BEI_gain_total	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_LV, step_BEI_gain_1_3_LV, get_BEI_gain_total (not used)	Gain on one scale over all relays: relay 5 000-FFF, relays 1 and 3 from C00
+0142	2	BEI_gain_total	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, get_BEI_gain_total (not used)	Gain on one scale over all relays: relay 5 000-FFF, relays 1 and 3 from C00
 0144	2	flag_unused_b	set_flag_unused_b (not used), clear_flag_unused_b (not used), get_flag_unused_b (not used)	Unused
 0146	2	flag_unused_c	set_flag_unused_c (not used), clear_flag_unused_c (not used), get_flag_unused_c (not used)	Unused
 0148	1	tilt_index_first	gun_tilt_row, gun_tilt_pass1, gun_tilt_pass2, gun_tilt_pass3	Place of the first minimum in a tilt grid

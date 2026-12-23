@@ -1368,7 +1368,7 @@ run_auto_function:
   E07D:0075  cb             retf 
 
 ; ---------------- send_started   linear E0846
-; Sends xx04 0000
+; Sends the word it is given and repeats until the queue takes it. Used for xx04, started
 ; called from E07D:0275, E07D:02DA, E07D:0363, E07D:03FC, EF4A:0340, EF4A:0443, EF4A:0549, F217:0B7E
 send_started:
   E07D:0076  55             push bp
@@ -1397,7 +1397,7 @@ loc_E07D_0098:
   E0873  .data 90                                               .
 
 ; ---------------- send_finished   linear E0874
-; Sends xx02 0000
+; Sends the word it is given and repeats until the queue takes it. Used for xx02, finished. Same instructions as send_started
 ; called from E07D:0293, E07D:030C, E07D:0386, E07D:0481, EF4A:0381, EF4A:047F, EF4A:0571, F217:0B9E
 send_finished:
   E07D:00A4  55             push bp
@@ -9642,10 +9642,10 @@ loc_E38E_2188:
   E38E:219F  5d             pop bp
   E38E:21A0  c3             ret 
 
-; ---------------- step_BEI_gain_5_LV   linear E5A81
-; step_BEI_gain_5 for low vacuum
+; ---------------- step_BEI_gain_5_long   linear E5A81
+; step_BEI_gain_5 with blocks of 40 samples instead of 20 (hex)
 ; called from E38E:301F
-step_BEI_gain_5_LV:
+step_BEI_gain_5_long:
   E38E:21A1  55             push bp
   E38E:21A2  8bec           mov bp, sp
   E38E:21A4  83ec06         sub sp, 6
@@ -9802,10 +9802,10 @@ loc_E38E_2301:
   E38E:2318  5d             pop bp
   E38E:2319  c3             ret 
 
-; ---------------- step_BEI_gain_1_3_LV   linear E5BFA
-; step_BEI_gain_1_3 for low vacuum
+; ---------------- step_BEI_gain_1_3_long   linear E5BFA
+; step_BEI_gain_1_3 with blocks of 40 samples instead of 20 (hex)
 ; called from E38E:3057
-step_BEI_gain_1_3_LV:
+step_BEI_gain_1_3_long:
   E38E:231A  55             push bp
   E38E:231B  8bec           mov bp, sp
   E38E:231D  83ec08         sub sp, 8
@@ -11213,7 +11213,7 @@ gain_search_coarse:
   E38E:3016  ff76f4         push word ptr [bp - 0xc]
   E38E:3019  ff76f6         push word ptr [bp - 0xa]
   E38E:301C  ff76f8         push word ptr [bp - 8]
-  E38E:301F  e87ff1         call step_BEI_gain_5_LV
+  E38E:301F  e87ff1         call step_BEI_gain_5_long
   E38E:3022  83c40e         add sp, 0xe
   E38E:3025  8946fc         mov word ptr [bp - 4], ax
   E38E:3028  837efcff       cmp word ptr [bp - 4], -1
@@ -11232,7 +11232,7 @@ loc_E38E_303B:
   E38E:304E  ff76f4         push word ptr [bp - 0xc]
   E38E:3051  ff76f6         push word ptr [bp - 0xa]
   E38E:3054  ff76f8         push word ptr [bp - 8]
-  E38E:3057  e8c0f2         call step_BEI_gain_1_3_LV
+  E38E:3057  e8c0f2         call step_BEI_gain_1_3_long
   E38E:305A  83c408         add sp, 8
   E38E:305D  8946fc         mov word ptr [bp - 4], ax
   E38E:3060  837efcff       cmp word ptr [bp - 4], -1
@@ -34471,7 +34471,7 @@ loc_F192_021D:
   F192:021F  cb             retf 
 
 ; ---------------- auto_focus_BEI_a   linear F1B40
-; Focus for the BEI signals in vacuum mode 4 (low vacuum)
+; Focus for the BEI signals in vacuum mode 4 (low vacuum). The same instructions as auto_focus_BEI_b
 ; called from E0C5:2C72, E0C5:2C81
 auto_focus_BEI_a:
   F1B4:0000  55             push bp
@@ -34632,7 +34632,7 @@ loc_F1B4_016F:
   F1CCD  .data 90                                               .
 
 ; ---------------- auto_focus_BEI_b   linear F1CCE
-; Focus for the BEI signals in the other vacuum modes
+; Focus for the BEI signals in the other vacuum modes. The same instructions as auto_focus_BEI_a
 ; called from E0C5:2C5C
 auto_focus_BEI_b:
   F1CC:000E  55             push bp
@@ -40976,7 +40976,7 @@ loc_F540_051C:
   F5921  .data 8b                                               .
 
 ; ---------------- svc_1F06_stig_table_hw   linear F5922
-; EOS routine with hardware writes (not used)
+; Stores the stigmator table in the unused half of the EOS copy. Writes no output, same instructions as the _shadow routine (not used)
 ; called from nowhere directly
 svc_1F06_stig_table_hw:
   F540:0522  55             push bp
@@ -41213,7 +41213,7 @@ loc_F592_0231:
   F592:0235  cb             retf 
 
 ; ---------------- svc_1F03_AFC_alignment_hw   linear F5B56
-; EOS routine with hardware writes (not used)
+; Stores the focus coil alignment in the unused half of the EOS copy. Writes no output, same instructions as the _shadow routine (not used)
 ; called from nowhere directly
 svc_1F03_AFC_alignment_hw:
   F592:0236  55             push bp
@@ -46441,7 +46441,7 @@ loc_F887_0393:
   F887:03A3  cb             retf 
 
 ; ---------------- eos_lens_currents_hw   linear F8C14
-; EOS copy: scan width factor for the kV and the lens setting. Used at every objective step
+; EOS copy: scan width factor for the kV and the lens setting. Used at every objective step. Writes no output, same instructions as eos_lens_currents_shadow
 ; called from E0C5:1043, F4B9:0167, F536:0256, F536:02F6, F6BF:01A5, F6BF:0205, F79D:016D, F7BE:004C
 eos_lens_currents_hw:
   F8C1:0004  55             push bp
@@ -46586,7 +46586,7 @@ loc_F8C1_014C:
   F8C1:0176  cb             retf 
 
 ; ---------------- eos_lens_currents_shadow   linear F8D87
-; Same as EOS, without hardware writes. Keeps the numbers in step
+; EOS copy: scan width factor for the kV and the lens setting. Used when messages arrive. Writes no output
 ; called from E9DB:001F, E9DB:00E6, EBFB:0F63, EBFB:1042, F4CC:006D, F540:0459, F540:04F9, F6BF:03E1, F6BF:0418, F7AE:00E3, F7BE:0088
 eos_lens_currents_shadow:
   F8C1:0177  55             push bp

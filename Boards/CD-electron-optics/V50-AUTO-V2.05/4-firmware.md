@@ -86,7 +86,7 @@ The program never asks for these. It uses whatever was sent last.
 |---|---|---|
 | 1F00 | Working distance calculated by EOS, 0.1 mm | |
 | 40xx | HT: 4002 off, 4004 on | 0370 |
-| 44xx | Vacuum mode: 4402 high, 4404 low | 0378 |
+| 44xx | Vacuum mode: 4402 high, 4404 low. Stored, but it changes nothing | 0378 |
 | 47xx | kV change: 4704 going on, 4702 finished | 037E |
 | 4Fxx | Signal | 038E |
 | 5Cxx | Polarity | 03A6 |

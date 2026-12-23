@@ -204,7 +204,7 @@ The 9000 that is sent at the end is the last AFC value. It does not have to be 8
 
 ### Backscatter and other signals
 
-*[F: F2584] (low vacuum) [F: F2C9C] (high vacuum)*
+*[F: F2584 and F2C9C, two routines with the same instructions]*
 
 Same parts, with other limits for the level: OL moved 6 or more: 0. 4–5: 1. 2–3: 2. Below 2: 3. The change from level 3 to 2 happens only if OL did not move at all. There is no wide first search, so the noise problem above does not occur here. But without a sensor distance even the first focus misses, except from code 42 to 71. *[E: `dead_sensor_backscatter`]*
 

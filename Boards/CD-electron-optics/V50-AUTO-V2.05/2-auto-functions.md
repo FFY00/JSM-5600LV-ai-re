@@ -106,12 +106,12 @@ After focus + stigmator the objective ends 2 to 7 counts away from the place whe
 | 02 Backscatter TOPO | BEI method | Yes | Own method |
 | 03, 04 Backscatter COMPO | BEI method | Yes | Own method |
 | 07, 0A, 0B, 10–13, 15 | BEI method | Yes | Yes |
-| **0C, 17 LVSE, low vacuum detector** | BEI method for low vacuum | Yes | Own method. **New** |
+| **0C, 17 LVSE, low vacuum detector** | BEI method, with a slow clock | Yes | Own method. **New** |
 | 05, 06, 08, 09, 0D–0F, 14, 16 | **Nothing** | **Nothing** | **Nothing** |
 
 One exception for the last row: with bit 10 of 55xx, 5401 still runs the fine search of the focus coil (17 passes, 1 s). *[F; E: `chain_signals`]*
 
-*[F: jump tables at E3836, E7A8E, E74A9; E: `signal_05`, `lvse`, `backscatter`]*. The BEI focus method for signals 02 to 15 depends on the vacuum mode: 4402 high vacuum, 4404 low vacuum. Signal 01 always uses the high vacuum method. *[F: E3836; the meaning of 44 is from [HT](../../BJ-high-voltage/HT-V1.21/4-firmware.md)]* The signal names are from [EOS](../EOS-V1.34/2-operation.md#detectors-contrast-and-brightness).
+*[F: jump tables at E3836, E7A8E, E74A9; E: `signal_05`, `lvse`, `backscatter`]*. **The vacuum mode makes no difference.** The program does pick one of two focus routines for signals 02 to 15, one for 4404 and one for all other modes, but the two have the same instructions. It uses the mode nowhere else. *[F: E3836, F1B40, F1CCE; E: tried by hand, same steps in both modes; the meaning of 44 is from [HT](../../BJ-high-voltage/HT-V1.21/4-firmware.md)]* The signal names are from [EOS](../EOS-V1.34/2-operation.md#detectors-contrast-and-brightness).
 
 ## ACB, contrast and brightness
 

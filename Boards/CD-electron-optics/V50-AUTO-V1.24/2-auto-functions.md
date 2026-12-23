@@ -97,7 +97,7 @@ After focus + stigmator the objective ends 2 to 7 counts away from the place whe
 
 One exception for the last row: with bit 10 of 55xx, 5401 still runs the fine search of the focus coil (17 passes, 1 s). *[F; E: `chain_signals`]*
 
-*[F: jump tables at E3FB4, E7724, E71A0; E: `signal_05`]*. The BEI focus method depends on the vacuum mode: 4402 high vacuum, 4404 low vacuum. *[F: E3FB4; the meaning of 44 is from [HT](../../BJ-high-voltage/HT-V1.18/4-firmware.md)]* The signal names are from [EOS](../EOS-V1.23/2-operation.md#detectors-contrast-and-brightness).
+*[F: jump tables at E3FB4, E7724, E71A0; E: `signal_05`]*. **The vacuum mode makes no difference.** The program does pick one of two focus routines for the BEI signals, one for 4404 and one for all other modes, but the two have the same instructions. It uses the mode nowhere else. *[F: E3FB4, F2584, F2C9C; E: tried by hand, same steps in both modes; the meaning of 44 is from [HT](../../BJ-high-voltage/HT-V1.18/4-firmware.md)]* The signal names are from [EOS](../EOS-V1.23/2-operation.md#detectors-contrast-and-brightness).
 
 ## ACB, contrast and brightness
 

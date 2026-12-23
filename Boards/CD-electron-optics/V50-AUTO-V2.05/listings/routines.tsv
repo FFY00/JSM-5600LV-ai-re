@@ -39,8 +39,8 @@ E07A6	E073:0076	init_sampling	yes	main	A/D gain 68 and offset 34, installs the A
 E07DC	E07D:000C	auto_nothing	yes	function 0	Function 0 of run_auto_function: does nothing	active
 E07E8	E07D:0018	restore_dynamic_focus	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, after_kv_change, wait_beam_on, and 1 more	Switches dynamic focus on again if 4A01 or 4A04 was the last word	active
 E0814	E07D:0044	run_auto_function	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, after_kv_change, wait_beam_on, and 1 more	Calls one of nine functions through the table at 0014	active
-E0846	E07D:0076	send_started	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, after_kv_change, wait_beam_on, and 2 more	Sends xx04 0000	active
-E0874	E07D:00A4	send_finished	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, after_kv_change, wait_beam_on, and 2 more	Sends xx02 0000	active
+E0846	E07D:0076	send_started	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, after_kv_change, wait_beam_on, and 2 more	Sends the word it is given and repeats until the queue takes it. Used for xx04, started	active
+E0874	E07D:00A4	send_finished	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, after_kv_change, wait_beam_on, and 2 more	Sends the word it is given and repeats until the queue takes it. Used for xx02, finished. Same instructions as send_started	active
 E08A2	E07D:00D2	send_scan_speed	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, measure_swing_4, measure_average_4, and 5 more	Puts the last 56xx word on the bus again	active
 E08D8	E07D:0108	request_io_bus	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, measure_swing_4, measure_average_4, and 6 more	Sends 5D01, then waits for 5D04, at most 4096 looks. Returns 1 if it came	active
 E0942	E07D:0172	release_io_bus	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, measure_swing_4, measure_average_4, and 6 more	Sends 5D00 until sent, then waits for 5D02	active
@@ -66,7 +66,7 @@ E1FFA	E0C5:13AA	clamp_OL_666_FFF	yes	focus_from_WD, move_AFC_offset_into_OL, afd
 E2024	E0C5:13D4	clamp_FFF	no		Limits a setting to FFF	dead code
 E2040	E0C5:13F0	move_AFC_offset_into_OL	yes	afd_AFC_loop, move_OL_and_AFC_again	Moves the offset of the fine focus coil into the objective and sets the coil to 800	active
 E218C	E0C5:153C	set_AFC	yes	move_AFC_offset_into_OL, scan_AFC_all, scan_OL_all, scan_AFC_until_peak, sweep_OL_wide, sweep_OL, and 18 more	Fine focus coil	active
-E21B8	E0C5:1568	scan_auto_AC	yes	step_BEI_gain_5, step_BEI_gain_5_LV, step_contrast_to_peak, step_contrast_wide, gain_search, gain_search_coarse, and 24 more	AUTO scan on, video AC coupled	active
+E21B8	E0C5:1568	scan_auto_AC	yes	step_BEI_gain_5, step_BEI_gain_5_long, step_contrast_to_peak, step_contrast_wide, gain_search, gain_search_coarse, and 24 more	AUTO scan on, video AC coupled	active
 E2202	E0C5:15B2	scan_auto_off	yes	measure_video_zero	AUTO scan off	active
 E2238	E0C5:15E8	set_scan_pattern	yes	brightness_search_BEI, gain_search, gain_search_coarse, quick_contrast_DC, fine_brightness, fine_contrast, and 55 more	Number of the scan pattern (U65 and U75)	active
 E224A	E0C5:15FA	start_sampling	yes	scan_AFC_all, scan_OL_all, scan_AFC_until_peak, sweep_OL_wide, sweep_OL, sweep_AFC, and 41 more	Starts one pass of the pattern and the A/D	active
@@ -124,12 +124,12 @@ E38E0	E38E:0000	add_max_FFF	yes	fine_brightness, fine_contrast, fine_brightness_
 E3902	E38E:0022	sub_min_0	yes	fine_brightness, fine_contrast, fine_brightness_BEI, fine_contrast_BEI, brightness_first_guess_c	Difference, at least 0	active
 E3926	E38E:0046	set_brightness	yes	step_brightness, bisect_brightness, quick_contrast_DC, contrast_search_BEI, acb_mode1, acb_standard, and 2 more	Brightness of the present signal	active
 E39FA	E38E:011A	set_contrast_PMT	yes	step_contrast_to_average, step_contrast_to_peak, step_contrast_wide, auto_gun_full, restore_contrast_if_changed, contrast_into_600_E00, and 4 more	Contrast as detector voltage of the present signal	active
-E3B78	E38E:0298	set_gain	yes	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_LV, step_BEI_gain_1_3_LV, gain_search, gain_search_coarse, and 6 more	Gain of the BEI amplifier	active
+E3B78	E38E:0298	set_gain	yes	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, gain_search, gain_search_coarse, and 6 more	Gain of the BEI amplifier	active
 E3BF2	E38E:0312	set_brightness_by_signal	yes	step_brightness_down_to_target, bisect_brightness_BEI, acb_mode2, before_chain, COMPO_start_gain	Brightness to the register of the signal. Stores it under TOPO, COMPO, SHADOW or SEI	active
 E3C6C	E38E:038C	set_shadow_contrast	no		Shadow contrast, register F2 BC	dead code
 E3C98	E38E:03B8	set_COMPO_brightness	yes	set_COMPO_brightness_gain	Shadow and COMPO brightness, register F2 BD	active
 E3CC4	E38E:03E4	set_CL	yes	auto_filament, auto_gun_full, auto_gun_align_only, gun_tilt_then_shift	Condenser	active
-E3CE6	E38E:0406	set_BEI_gain_relays	yes	slow_scan_gain_relay, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_LV, step_BEI_gain_1_3_LV, gain_search, and 6 more	Backscatter gain 0 to 7, register F2 B0	active
+E3CE6	E38E:0406	set_BEI_gain_relays	yes	slow_scan_gain_relay, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, gain_search, and 6 more	Backscatter gain 0 to 7, register F2 B0	active
 E3D2A	E38E:044A	get_BEI_gain_relays	yes	slow_scan_gain_relay, send_BEI_gain, set_COMPO_brightness_gain	Returns BEI gain relays	active
 E3D42	E38E:0462	mode_DC_on	yes	scan_auto_DC, idle_average_measure	Video DC coupled	active
 E3D54	E38E:0474	set_video_adc_dacs_minus_20	no		A/D gain and offset, offset 20 lower	dead code
@@ -150,15 +150,15 @@ E4EB6	E38E:15D6	send_COMPO_brightness	yes	acb_mode3_4, fine_COMPO	Sends 98vv, tu
 E4F16	E38E:1636	send_BEI_gain	yes	acb_mode2, acb_mode3_4, fine_COMPO	Sends 518x	active
 E4F58	E38E:1678	average_level	yes	step_brightness_down_to_target, bisect_brightness_BEI, step_contrast_to_average, step_brightness, bisect_brightness, acb_already_good, and 11 more	Sum of the samples	active
 E4FD1	E38E:16F1	mean_distance_from_zero	yes	idle_swing_measure	Average distance of the samples from 80	active
-E5062	E38E:1782	mean_peak_to_peak	yes	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_LV, step_BEI_gain_1_3_LV, step_contrast_to_peak, step_contrast_wide, and 6 more	Sum of the peak-to-peak of each block of samples	active
+E5062	E38E:1782	mean_peak_to_peak	yes	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, step_contrast_to_peak, step_contrast_wide, and 6 more	Sum of the peak-to-peak of each block of samples	active
 E515E	E38E:187E	peak_to_peak_while_sampling	no		Block swings, read while sampling still runs	dead code
 E527C	E38E:199C	sort_samples	no		Shell sort of the samples	dead code
 E53CA	E38E:1AEA	step_brightness_down_to_target	yes	brightness_search_BEI	Brightness in steps until the average reaches its target	active
 E553A	E38E:1C5A	bisect_brightness_BEI	yes	brightness_search_BEI	BEI brightness by halving	active
 E576C	E38E:1E8C	step_BEI_gain_5	yes	gain_search	Contrast for BEI with gain relay 5, until the swing reaches its target	active
 E58E5	E38E:2005	step_BEI_gain_1_3	yes	gain_search	The same with relay 1, from 800 on with relay 3	active
-E5A81	E38E:21A1	step_BEI_gain_5_LV	yes	gain_search_coarse	step_BEI_gain_5 for low vacuum	active
-E5BFA	E38E:231A	step_BEI_gain_1_3_LV	yes	gain_search_coarse	step_BEI_gain_1_3 for low vacuum	active
+E5A81	E38E:21A1	step_BEI_gain_5_long	yes	gain_search_coarse	step_BEI_gain_5 with blocks of 40 samples instead of 20 (hex)	active
+E5BFA	E38E:231A	step_BEI_gain_1_3_long	yes	gain_search_coarse	step_BEI_gain_1_3 with blocks of 40 samples instead of 20 (hex)	active
 E5D96	E38E:24B6	get_BEI_gain_total	no		Gain on one scale over all relays	dead code
 E5DA5	E38E:24C5	step_contrast_to_average	yes	quick_contrast_DC	Contrast in steps until the average reaches its target	active
 E5E86	E38E:25A6	bisect_contrast	no		Contrast by halving	dead code
@@ -286,7 +286,7 @@ EA26C	E9DB:04BC	get_now_91_AFC_align_X	no		Returns the last 91xx	dead code
 EA27E	E9DB:04CE	get_now_92_AFC_align_Y	no		Returns the last 92xx	dead code
 EA290	E9DB:04E0	empty_EA290	no		Returns 0	dead code
 EA29E	E9DB:04EE	get_scan_rotation_deg	no		Returns scan rotation deg	dead code
-EA2AE	E9DB:04FE	get_contrast	yes	send_contrast_brightness, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_LV, step_BEI_gain_1_3_LV, step_contrast_to_average, and 13 more	Returns contrast	active
+EA2AE	E9DB:04FE	get_contrast	yes	send_contrast_brightness, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, step_contrast_to_average, and 13 more	Returns contrast	active
 EA336	E9DB:0586	get_brightness	yes	send_contrast_brightness, step_brightness_down_to_target, step_brightness, fine_brightness, fine_brightness_BEI, auto_gun_full, and 1 more	Returns brightness	active
 EA3BE	E9DB:060E	get_now_97_shadow_contrast	no		Returns the last 97xx	dead code
 EA3CE	E9DB:061E	get_now_98_COMPO_brightness	no		Returns the last 98xx	dead code
@@ -767,8 +767,8 @@ F1A9E	F192:017E	quick_COMPO	yes	before_chain	Start gain and first brightness sea
 F1ABA	F192:019A	fine_COMPO	yes	after_chain	Contrast, then fine brightness, then sends the results	active
 F1AFC	F192:01DC	quick_contrast_brightness_old	no		Not used	dead code
 F1B26	F192:0206	quick_contrast_if_needed	yes	before_chain	The same, only if the contrast is not usable	active
-F1B40	F1B4:0000	auto_focus_BEI_a	yes	auto_focus_by_signal	Focus for the BEI signals in vacuum mode 4 (low vacuum)	active
-F1CCE	F1CC:000E	auto_focus_BEI_b	yes	auto_focus_by_signal	Focus for the BEI signals in the other vacuum modes	active
+F1B40	F1B4:0000	auto_focus_BEI_a	yes	auto_focus_by_signal	Focus for the BEI signals in vacuum mode 4 (low vacuum). The same instructions as auto_focus_BEI_b	active
+F1CCE	F1CC:000E	auto_focus_BEI_b	yes	auto_focus_by_signal	Focus for the BEI signals in the other vacuum modes. The same instructions as auto_focus_BEI_a	active
 F1E5C	F1CC:019C	set_flag_unused_d	no		Not used	dead code
 F1E6E	F1CC:01AE	clear_flag_unused_d	no		Not used	dead code
 F1E80	F1CC:01C0	get_flag_unused_d	no		Not used	dead code
@@ -834,7 +834,7 @@ F3DD8	F377:0668	keep_contrast_curve	yes	brightness_search_BEI, gain_search, gain
 F3F62	F377:07F2	send_contrast_curve	yes	dump_contrast_curves	Sends a sweep	active
 F4074	F377:0904	dump_contrast_curves	yes	cmd_6E	Answer to 6E0A	active
 F41DC	F377:0A6C	set_curve_pass	yes	acb_mode2, acb_mode1, acb_standard, acb_BEI_signals, acb_mode3_4	First or second pass	active
-F41EE	F377:0A7E	get_curve_pass	yes	step_brightness_down_to_target, bisect_brightness_BEI, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_LV, step_BEI_gain_1_3_LV, and 12 more	Returns curve pass	active
+F41EE	F377:0A7E	get_curve_pass	yes	step_brightness_down_to_target, bisect_brightness_BEI, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, and 12 more	Returns curve pass	active
 F47FE	F377:108E	svc_1E0B_scan_table_hw	no		EOS routine with hardware writes	dead code
 F48AE	F47F:00BE	svc_1E0B_scan_table_shadow	yes	message 1E0B	Same as EOS, without hardware writes. Keeps the numbers in step	active
 F4932	F47F:0142	svc_1E0A_scan_table_hw	no		EOS routine with hardware writes	dead code
@@ -865,9 +865,9 @@ F536A	F52D:009A	svc_1E00_scan_offset_hw	no		EOS routine with hardware writes	dea
 F53C1	F536:0061	svc_1E00_scan_offset_shadow	yes	message 1E00	Same as EOS, without hardware writes. Keeps the numbers in step	active
 F5404	F536:00A4	svc_1F09_OL_WD_hw	no		With hardware writes	dead code
 F56A7	F540:02A7	tbl_1F09_OL_WD	yes	message 1F09	1F09: objective table of the EOS copy	active
-F5922	F540:0522	svc_1F06_stig_table_hw	no		EOS routine with hardware writes	dead code
+F5922	F540:0522	svc_1F06_stig_table_hw	no		Stores the stigmator table in the unused half of the EOS copy. Writes no output, same instructions as the _shadow routine	dead code
 F5A3C	F592:011C	svc_1F06_stig_table_shadow	yes	message 1F06, message 1F07, message 1F08	Same as EOS, without hardware writes. Keeps the numbers in step	active
-F5B56	F592:0236	svc_1F03_AFC_alignment_hw	no		EOS routine with hardware writes	dead code
+F5B56	F592:0236	svc_1F03_AFC_alignment_hw	no		Stores the focus coil alignment in the unused half of the EOS copy. Writes no output, same instructions as the _shadow routine	dead code
 F5C59	F5B5:0109	svc_1F03_AFC_alignment_shadow	yes	message 1F03, message 1F04, message 1F05	Same as EOS, without hardware writes. Keeps the numbers in step	active
 F5D5C	F5B5:020C	eos_detector_polarity_hw	no		EOS routine with hardware writes	dead code
 F5DAC	F5D5:005C	eos_detector_polarity_shadow	yes	rx_5C_polarity	Same as EOS, without hardware writes. Keeps the numbers in step	active
@@ -921,8 +921,8 @@ F7F2C	F7F2:000C	eos_stig_rotation_hw	yes	update_focus_distance, set_OL, calc_foc
 F83E4	F7F2:04C4	eos_stig_rotation_shadow	yes	now_80_kV, now_89_OL, rx_80_kV, rx_89_OL, calc_focus_distance, tbl_1F09_OL_WD, and 2 more	Same as EOS, without hardware writes. Keeps the numbers in step	active
 F8874	F887:0004	eos_magnification_limits_hw	yes	update_focus_distance, set_scan_mode_hw, calc_focus_distance_hw, eos_image_shift_X_hw, eos_magnification_hw, eos_kV_hw	EOS copy, writes to the boards: scan range and size, CF 40, 41, 50 and CH 94, 95. Used in every pass and objective step	active
 F8A72	F887:0202	eos_magnification_limits_shadow	yes	now_80_kV, now_89_OL, rx_80_kV, rx_89_OL, calc_focus_distance, set_scan_mode_shadow, and 3 more	Same as EOS, without hardware writes. Keeps the numbers in step	active
-F8C14	F8C1:0004	eos_lens_currents_hw	yes	set_OL, write_1E04_WD_zero, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, eos_kV_hw, eos_lens_reset_hw	EOS copy: scan width factor for the kV and the lens setting. Used at every objective step	active
-F8D87	F8C1:0177	eos_lens_currents_shadow	yes	now_80_kV, now_89_OL, rx_80_kV, rx_89_OL, svc_1E04_WD_zero, tbl_1F09_OL_WD, and 3 more	Same as EOS, without hardware writes. Keeps the numbers in step	active
+F8C14	F8C1:0004	eos_lens_currents_hw	yes	set_OL, write_1E04_WD_zero, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, eos_kV_hw, eos_lens_reset_hw	EOS copy: scan width factor for the kV and the lens setting. Used at every objective step. Writes no output, same instructions as eos_lens_currents_shadow	active
+F8D87	F8C1:0177	eos_lens_currents_shadow	yes	now_80_kV, now_89_OL, rx_80_kV, rx_89_OL, svc_1E04_WD_zero, tbl_1F09_OL_WD, and 3 more	EOS copy: scan width factor for the kV and the lens setting. Used when messages arrive. Writes no output	active
 F8EFA	F8EF:000A	pmt_law	yes	set_contrast_PMT, select_signal_shadow, lvse_follow_HT, select_signal, lvse_relay_and_pmt	Contrast setting to the two detector D/A values	active
 F8F30	F8F3:0000	io_board_write	yes	set_OL, set_OL_fine, set_AFC, scan_auto_AC, scan_auto_off, bus_end_of_block, and 54 more	Writes a word on the I/O bus of the column boards	active
 F9070	F907:0000	queue_message	yes	line_scan_block, send_4_words, send_2_words, send_1_word, send_line_test_pattern	Puts a message in the ring for sending	active
@@ -998,7 +998,7 @@ FAEBA	F9C6:125A	long_divide_signed	yes	set_COMPO_brightness_gain, eos_image_shif
 FAF04	F9C6:12A4	long_remainder_signed	no	eos_image_shift_X_hw, eos_image_shift_X_shadow	32-bit remainder	dead library
 FAF4F	F9C6:12EF	long_divide_unsigned	yes	bisect_brightness_BEI, bisect_brightness, bisect_COMPO_brightness, bisect_COMPO_brightness_b, stig_X_wobble, stig_Y_wobble, and 9 more	32-bit division, unsigned	library
 FAF75	F9C6:1315	long_remainder_unsigned	yes	eos_scan_rotation_shadow, eos_scan_rotation_hw	32-bit remainder, unsigned	library
-FB050	F9C6:13F0	long_divide_assign	yes	step_brightness_down_to_target, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_LV, step_BEI_gain_1_3_LV, step_contrast_to_average, and 10 more	32-bit division in memory	library
+FB050	F9C6:13F0	long_divide_assign	yes	step_brightness_down_to_target, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, step_contrast_to_average, and 10 more	32-bit division in memory	library
 FB0B4	F9C6:1454	long_divide_core	yes	long_divide_signed, long_divide_unsigned, long_remainder_unsigned, long_divide_assign, long_remainder_signed	Core of the 32-bit division	library
 FB0E8	F9C6:1488	long_multiply	yes	set_COMPO_brightness_gain, stig_X_wobble, stig_Y_wobble, tbl_1F09_OL_WD, eos_dynamic_focus_amount_hw, eos_dynamic_focus_amount_shadow, and 12 more	32-bit multiplication	library
 FB10A	F9C6:14AA	long_multiply_assign	yes	tbl_1F09_OL_WD, svc_1F09_OL_WD_hw	32-bit multiplication in memory	library

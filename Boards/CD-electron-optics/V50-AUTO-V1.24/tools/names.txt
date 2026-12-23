@@ -48,8 +48,8 @@ E079:01B4 set_AFC_800_b_unused # Fine focus coil to 800 (not used)
 E079:01CC set_AFC_500_unused # Fine focus coil to 500 (not used)
 E079:01E4 set_AFC_B00_unused # Fine focus coil to B00 (not used)
 E079:01FC set_AFC_0_unused # Fine focus coil to 0 (not used)
-E079:0212 send_started # Sends xx04 0000
-E079:0240 send_finished # Sends xx02 0000
+E079:0212 send_started # Sends the word it is given and repeats until the queue takes it. Used for xx04, started
+E079:0240 send_finished # Sends the word it is given and repeats until the queue takes it. Used for xx02, finished. Same instructions as send_started
 E079:026E send_scan_speed # Puts the last 56xx word on the bus again
 E079:02A4 request_io_bus # Sends 5D01, then waits for 5D04, at most 4096 looks. Returns 1 if it came
 E079:030E release_io_bus # Sends 5D00 until sent, then waits for 5D02
@@ -180,8 +180,8 @@ E405:1A20 step_brightness_down_to_target # Raises the BEI brightness in steps un
 E405:1B4B bisect_brightness_BEI # BEI brightness by halving
 E405:1CDB step_BEI_gain_5 # Raises the BEI gain with relay 5 until the peak-to-peak reaches its target
 E405:1E33 step_BEI_gain_1_3 # The same with relay 1, above 7FF with relay 3
-E405:1FAE step_BEI_gain_5_LV # As step_BEI_gain_5 with blocks of 64 samples and a mean of 8
-E405:2106 step_BEI_gain_1_3_LV # As step_BEI_gain_1_3 with blocks of 64 samples and a mean of 8
+E405:1FAE step_BEI_gain_5_long # As step_BEI_gain_5 with blocks of 64 samples and a mean of 8
+E405:2106 step_BEI_gain_1_3_long # As step_BEI_gain_1_3 with blocks of 64 samples and a mean of 8
 E405:2281 get_BEI_gain_total # Gain on one scale over all relays (not used)
 E405:2290 step_contrast_to_average # Contrast in steps until the average reaches its target
 E405:23BE bisect_contrast # Contrast by halving (not used)
@@ -191,7 +191,7 @@ E405:2817 step_contrast_to_peak # Contrast in steps until the peak-to-peak reach
 E405:2953 step_contrast_wide # As step_contrast_to_peak with blocks of 64 samples and a mean of 8
 E405:2A8F brightness_search_BEI # BEI brightness by halving, or by steps if that fails
 E405:2AE0 gain_search # Relay 5, then relays 1 and 3. Returns 0 if the target was not reached
-E405:2B7A gain_search_LV # The same with the longer blocks
+E405:2B7A gain_search_long # The same with the longer blocks
 E405:2C14 gain_search_all # gain_search, then gain_search_coarse if it fails
 E405:2C3A quick_contrast_DC # Fixed brightness, then contrast until the average is at its target
 E405:2C85 fine_brightness # Brightness near the present value
@@ -817,7 +817,7 @@ F1FB:050E get_contrast_method # Returns contrast method (not used)
 F1FB:051E old_AFC_centre_loop_a_unused # Older version (not used)
 F1FB:0566 old_AFC_medium_then_fine_a_unused # Older version (not used)
 F1FB:05C0 old_afd_by_AFC_a_unused # Older complete focus with the coil, first set (not used)
-F1FB:05D4 auto_focus_BEI_a # Focus for the BEI signals in vacuum mode 4 (low vacuum)
+F1FB:05D4 auto_focus_BEI_a # Focus for the BEI signals in vacuum mode 4 (low vacuum). The same instructions as auto_focus_BEI_b
 F270:0002 old_contrast_usable_unused # Average between 50 and B0 (not used)
 F270:00D2 AFC_in_400_C00_b_unused # 1 if the coil setting is inside this range (not used)
 F270:0110 AFC_in_600_A00_b_unused # 1 if the coil setting is inside this range (not used)
@@ -833,7 +833,7 @@ F270:04C2 get_stig_method # Returns stig method (not used)
 F270:04D4 old_AFC_centre_loop_b_unused # Older version (not used)
 F270:052A old_AFC_medium_then_fine_b_unused # Older version (not used)
 F270:0588 old_afd_by_AFC_b_unused # Older complete focus with the coil, second set (not used)
-F270:059C auto_focus_BEI_b # Focus for the BEI signals in the other vacuum modes
+F270:059C auto_focus_BEI_b # Focus for the BEI signals in the other vacuum modes. The same instructions as auto_focus_BEI_a
 F2E1:000A set_flag_unused_d # Not used
 F2E1:001C clear_flag_unused_d # Not used
 F2E1:002E get_flag_unused_d # Not used
@@ -911,9 +911,9 @@ F58B:0002 svc_1E00_scan_offset_hw # EOS routine with hardware writes (not used)
 F58B:0059 svc_1E00_scan_offset_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
 F594:000C svc_1F09_OL_WD_hw # With hardware writes (not used)
 F594:02AF tbl_1F09_OL_WD # 1F09: objective table of the EOS copy
-F5E6:000A svc_1F06_stig_table_hw # EOS routine with hardware writes (not used)
+F5E6:000A svc_1F06_stig_table_hw # Stores the stigmator table in the unused half of the EOS copy. Writes no output, same instructions as the _shadow routine (not used)
 F5E6:0124 svc_1F06_stig_table_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
-F609:000E svc_1F03_AFC_alignment_hw # EOS routine with hardware writes (not used)
+F609:000E svc_1F03_AFC_alignment_hw # Stores the focus coil alignment in the unused half of the EOS copy. Writes no output, same instructions as the _shadow routine (not used)
 F609:0111 svc_1F03_AFC_alignment_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
 F62A:0004 eos_detector_polarity_hw # EOS routine with hardware writes (not used)
 F62A:0054 eos_detector_polarity_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
@@ -965,8 +965,8 @@ F81D:0002 eos_stig_rotation_hw # EOS copy, writes to the boards: stigmators, CE 
 F81D:04BA eos_stig_rotation_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
 F8B1:000A eos_magnification_limits_hw # EOS copy, writes to the boards: scan range and size, CF 40, 41, 50 and CH 94, 95. Used in every pass and objective step
 F8B1:0208 eos_magnification_limits_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
-F8EB:000A eos_lens_currents_hw # EOS copy: scan width factor for the kV and the lens setting. Used at every objective step
-F8EB:017D eos_lens_currents_shadow # Same as EOS, without hardware writes. Keeps the numbers in step
+F8EB:000A eos_lens_currents_hw # EOS copy: scan width factor for the kV and the lens setting. Used at every objective step. Writes no output, same instructions as eos_lens_currents_shadow
+F8EB:017D eos_lens_currents_shadow # EOS copy: scan width factor for the kV and the lens setting. Used when messages arrive. Writes no output
 F91A:0000 pmt_law # Contrast setting to the two detector D/A values
 F91D:0006 io_board_write # Writes a word on the I/O bus of the column boards
 F91D:0146 old_brightness_word_unused # Handles 9600, 1600 and 36xx for each kind of signal and writes the D/A (not used)

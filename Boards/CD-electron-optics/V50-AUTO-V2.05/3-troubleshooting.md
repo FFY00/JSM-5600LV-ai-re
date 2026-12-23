@@ -91,9 +91,9 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Focus and stigmator wrong, contrast right but higher than usual | The beam does not follow the scan pattern | TP11 and TP13, cable CD13–CH11, AUTO bit on CH *[E: `faults`]* |
 | **Gun alignment only changes the filament** | The PC sent 3E01, because `sem.ini` names another model | `Type` in `sem.ini`, [details](2-auto-functions.md#the-model-name-in-the-pc-decides). 3E00 or 3E01 on the bus at start-up |
 | Gun alignment does not start | Filament open or cold. HT sends 61FF | [HT filament test](../../BJ-high-voltage/HT-V1.21/2-operation.md#filament-test-61xx) |
-| Low vacuum detector black after ACB | Relay bit is off until HT reports 4004 | DH address A0 bit 6, BC and BD |
+| Low vacuum detector stays black after ACB | HT off: then ACB does nothing. Otherwise no signal arrives at input AUX of board DH | HT off: 5202 comes without 5204. HT on: cable at DH16, then the detector and its supply. The order of detector and HT ON does not matter *[E: tried by hand; [EOS](../EOS-V1.34/3-troubleshooting.md)]* |
 | Works in SEI, does nothing for another detector | Signal not supported | [Table](2-auto-functions.md#which-signals-are-supported) |
-| Works in high vacuum, not in low vacuum | A different focus method is used | Compare with 4402 and 4404 on the bus |
+| Works in high vacuum, not in low vacuum | Not the vacuum mode itself: 4402 and 4404 change nothing in this program. The picture is weaker or noisier, or another detector is selected | Compare contrast and noise in both modes with the same detector. Then as for a weak or noisy picture *[F: F1B40, F1CCE; E: tried by hand, same steps in both modes]* |
 | **Shift ends at exactly 70 or 9F** | The search only covers 70 to 9F, the right value is outside | Set shift by hand. Check the mechanical gun alignment. In 2002 Filipe's shift Y was 70 *[E: `gun_positions`; D]* |
 | Filament or alignment is strange after a stopped alignment | Nothing is restored after 5B01 | Set filament, tilt and shift by hand. **The filament may be at C8** *[E: `gun_stop`]* |
 | Gun alignment makes the picture darker or black | No beam or no video while it ran. It still stores the result | Restore the old alignment by hand. Check emission first *[E: `gun_no_beam`]* |

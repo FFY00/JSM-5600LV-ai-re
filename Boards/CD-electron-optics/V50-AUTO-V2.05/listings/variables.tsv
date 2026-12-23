@@ -28,7 +28,7 @@ offset	bytes	name	used by	meaning
 0186	2	sent_brightness	send_contrast_brightness	Last value sent as 9600
 0188	2	sent_COMPO_brightness	send_COMPO_brightness	Last value sent as 9800
 018A	2	sent_BEI_gain	send_BEI_gain	Last value sent as 518x
-018C	2	BEI_gain_total	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_LV, step_BEI_gain_1_3_LV, get_BEI_gain_total (not used)	Gain on one scale over all relays: relay 5 000-FFF, relays 1 and 3 from C00
+018C	2	BEI_gain_total	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, get_BEI_gain_total (not used)	Gain on one scale over all relays: relay 5 000-FFF, relays 1 and 3 from C00
 018E	2	flag_unused_b	set_flag_unused_b (not used), clear_flag_unused_b (not used), get_flag_unused_b (not used)	Unused
 0192	2	flag_unused_c	set_flag_unused_c (not used), clear_flag_unused_c (not used), get_flag_unused_c (not used)	Unused
 0194	1	tilt_index_first	gun_tilt_row, gun_tilt_pass1, gun_tilt_pass2, gun_tilt_pass3	Place of the first minimum in a tilt grid
@@ -296,11 +296,11 @@ offset	bytes	name	used by	meaning
 12CA	6	average_parts	average_level	Work area of average_level
 12D0	6	distance_parts	mean_distance_from_zero	Work area of mean_distance_from_zero
 12D6	12	swing_parts	mean_peak_to_peak, peak_to_peak_while_sampling (not used)	Work area of mean_peak_to_peak
-12E2	82	acb_work	step_brightness_down_to_target, bisect_brightness_BEI, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_LV, step_BEI_gain_1_3_LV, and 7 more	Work areas of the contrast and brightness searches: sum, setting
+12E2	82	acb_work	step_brightness_down_to_target, bisect_brightness_BEI, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, and 7 more	Work areas of the contrast and brightness searches: sum, setting
 1376	64	load_message	wait_load_current	Message buffer of wait_load_current
-13B6	2048	curve_contrast_1	set_targets_other, set_targets, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_LV, step_BEI_gain_1_3_LV, and 5 more	Contrast curve, first pass
+13B6	2048	curve_contrast_1	set_targets_other, set_targets, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, and 5 more	Contrast curve, first pass
 1BB6	2048	curve_brightness_1	step_brightness_down_to_target, bisect_brightness_BEI, step_brightness, bisect_brightness, step_COMPO_brightness, step_COMPO_brightness_b, and 2 more	Brightness curve, first pass
-23B6	1024	curve_contrast_2	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_LV, step_BEI_gain_1_3_LV, step_contrast_to_peak, step_contrast_wide, and 3 more	Contrast curve, second pass
+23B6	1024	curve_contrast_2	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, step_contrast_to_peak, step_contrast_wide, and 3 more	Contrast curve, second pass
 27B6	1024	curve_brightness_2	step_brightness_down_to_target, bisect_brightness_BEI, step_brightness, bisect_brightness, step_COMPO_brightness, step_COMPO_brightness_b, and 3 more	Brightness curve, second pass
 2BB6	1024	curve_brightness_3	auto_focus_by_signal, step_brightness_down_to_target, bisect_brightness_BEI, step_brightness, bisect_brightness, keep_contrast_curve	Brightness curve, other searches
 2FB6	400	block_swings	mean_peak_to_peak, sum_of_block_swings (not used), peak_to_peak_while_sampling (not used)	Peak-to-peak of each block of samples

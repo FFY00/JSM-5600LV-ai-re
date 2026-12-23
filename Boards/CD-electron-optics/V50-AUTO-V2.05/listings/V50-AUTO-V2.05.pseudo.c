@@ -2843,8 +2843,8 @@ LAB_e000_5a68:
  keep_result(uVar3,0,acb_work_p12,acb_work_p14);
  BEI_gain_total = BEI_gain_total - param_3;
  return local_6;
-/* ==== E5A81 E38E:21A1 step_BEI_gain_5_LV */
-int near step_BEI_gain_5_LV(uint param_1,uint param_2,int param_3,uint param_4)
+/* ==== E5A81 E38E:21A1 step_BEI_gain_5_long */
+int near step_BEI_gain_5_long(uint param_1,uint param_2,int param_3,uint param_4)
  
  local_6 = 0;
  scan_auto_AC();
@@ -2891,8 +2891,8 @@ LAB_e000_5be1:
  set_gain(local_4 - param_3);
  uVar2 = local_4 - param_3;
  goto LAB_e000_5be1;
-/* ==== E5BFA E38E:231A step_BEI_gain_1_3_LV */
-int near step_BEI_gain_1_3_LV(uint param_1,uint param_2,int param_3,uint param_4)
+/* ==== E5BFA E38E:231A step_BEI_gain_1_3_long */
+int near step_BEI_gain_1_3_long(uint param_1,uint param_2,int param_3,uint param_4)
  
  local_6 = 0;
  bVar1 = false;
@@ -3307,11 +3307,11 @@ undefined2 gain_search_coarse(void)
  local_a = 0x100;
  local_c = 0xe00;
  local_e = 0x40;
- iVar1 = step_BEI_gain_5_LV(0x100,0xe00,0x40,0x200);
+ iVar1 = step_BEI_gain_5_long(0x100,0xe00,0x40,0x200);
  if (iVar1 != -1) {
   local_7 = 1;
   goto LAB_e000_69a8; }
- local_6 = step_BEI_gain_1_3_LV(0x200,0xf80,0x40,0x200);
+ local_6 = step_BEI_gain_1_3_long(0x200,0xf80,0x40,0x200);
  if (local_6 == 0xffff) {
   local_7 = 0;
   local_a = 0xe00;

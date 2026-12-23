@@ -1577,7 +1577,7 @@ set_AFC_0_unused:
   E079:0211  cb             retf 
 
 ; ---------------- send_started   linear E09A2
-; Sends xx04 0000
+; Sends the word it is given and repeats until the queue takes it. Used for xx04, started
 ; called from E079:0404, E079:0468, E079:04F1, E079:058A, E079:06F1, E079:07DA, E079:08D7, E079:0A60, E079:0C7A, F313:0B7B
 send_started:
   E079:0212  55             push bp
@@ -1606,7 +1606,7 @@ loc_E079_0234:
   E09CF  .data 90                                               .
 
 ; ---------------- send_finished   linear E09D0
-; Sends xx02 0000
+; Sends the word it is given and repeats until the queue takes it. Used for xx02, finished. Same instructions as send_started
 ; called from E079:0422, E079:049A, E079:0514, E079:060F, E079:072D, E079:0811, E079:08FA, E079:0A7E, E079:0C98, F313:0B9B
 send_finished:
   E079:0240  55             push bp
@@ -10429,10 +10429,10 @@ loc_E405_1F97:
   E405:1FAC  5d             pop bp
   E405:1FAD  c3             ret 
 
-; ---------------- step_BEI_gain_5_LV   linear E5FFE
+; ---------------- step_BEI_gain_5_long   linear E5FFE
 ; As step_BEI_gain_5 with blocks of 64 samples and a mean of 8
 ; called from E405:2BBE
-step_BEI_gain_5_LV:
+step_BEI_gain_5_long:
   E405:1FAE  55             push bp
   E405:1FAF  8bec           mov bp, sp
   E405:1FB1  83ec0a         sub sp, 0xa
@@ -10576,10 +10576,10 @@ loc_E405_20EF:
   E405:2104  5d             pop bp
   E405:2105  c3             ret 
 
-; ---------------- step_BEI_gain_1_3_LV   linear E6156
+; ---------------- step_BEI_gain_1_3_long   linear E6156
 ; As step_BEI_gain_1_3 with blocks of 64 samples and a mean of 8
 ; called from E405:2BDF
-step_BEI_gain_1_3_LV:
+step_BEI_gain_1_3_long:
   E405:2106  55             push bp
   E405:2107  8bec           mov bp, sp
   E405:2109  83ec0c         sub sp, 0xc
@@ -11780,10 +11780,10 @@ loc_E405_2B72:
   E405:2B78  5d             pop bp
   E405:2B79  cb             retf 
 
-; ---------------- gain_search_LV   linear E6BCA
+; ---------------- gain_search_long   linear E6BCA
 ; The same with the longer blocks
 ; called from E405:2C26
-gain_search_LV:
+gain_search_long:
   E405:2B7A  55             push bp
   E405:2B7B  8bec           mov bp, sp
   E405:2B7D  83ec06         sub sp, 6
@@ -11810,7 +11810,7 @@ gain_search_LV:
   E405:2BB9  50             push ax
   E405:2BBA  b80001         mov ax, 0x100
   E405:2BBD  50             push ax
-  E405:2BBE  e8edf3         call step_BEI_gain_5_LV
+  E405:2BBE  e8edf3         call step_BEI_gain_5_long
   E405:2BC1  83c40e         add sp, 0xe
   E405:2BC4  3dffff         cmp ax, 0xffff
   E405:2BC7  7406           je loc_E405_2BCF
@@ -11826,7 +11826,7 @@ loc_E405_2BCF:
   E405:2BDA  50             push ax
   E405:2BDB  b80002         mov ax, 0x200
   E405:2BDE  50             push ax
-  E405:2BDF  e824f5         call step_BEI_gain_1_3_LV
+  E405:2BDF  e824f5         call step_BEI_gain_1_3_long
   E405:2BE2  83c408         add sp, 8
   E405:2BE5  8946fc         mov word ptr [bp - 4], ax
   E405:2BE8  3dffff         cmp ax, 0xffff
@@ -11866,7 +11866,7 @@ gain_search_all:
   E405:2C21  0ac0           or al, al
   E405:2C23  7512           jne loc_E405_2C37
   E405:2C25  0e             push cs
-  E405:2C26  e851ff         call gain_search_LV
+  E405:2C26  e851ff         call gain_search_long
   E405:2C29  0ac0           or al, al
   E405:2C2B  750a           jne loc_E405_2C37
   E405:2C2D  b80008         mov ax, 0x800
@@ -36001,7 +36001,7 @@ old_afd_by_AFC_a_unused:
   F1D6:0823  cb             retf 
 
 ; ---------------- auto_focus_BEI_a   linear F2584
-; Focus for the BEI signals in vacuum mode 4 (low vacuum)
+; Focus for the BEI signals in vacuum mode 4 (low vacuum). The same instructions as auto_focus_BEI_b
 ; called from E143:2C02
 auto_focus_BEI_a:
   F1FB:05D4  55             push bp
@@ -36810,7 +36810,7 @@ old_afd_by_AFC_b_unused:
   F1FB:0CEB  cb             retf 
 
 ; ---------------- auto_focus_BEI_b   linear F2C9C
-; Focus for the BEI signals in the other vacuum modes
+; Focus for the BEI signals in the other vacuum modes. The same instructions as auto_focus_BEI_a
 ; called from E143:2C18
 auto_focus_BEI_b:
   F270:059C  55             push bp
@@ -41881,7 +41881,7 @@ loc_F594_0524:
   F5E69  .data ff                                               .
 
 ; ---------------- svc_1F06_stig_table_hw   linear F5E6A
-; EOS routine with hardware writes (not used)
+; Stores the stigmator table in the unused half of the EOS copy. Writes no output, same instructions as the _shadow routine (not used)
 ; called from nowhere directly
 svc_1F06_stig_table_hw:
   F594:052A  55             push bp
@@ -42118,7 +42118,7 @@ loc_F5E6_0239:
   F5E6:023D  cb             retf 
 
 ; ---------------- svc_1F03_AFC_alignment_hw   linear F609E
-; EOS routine with hardware writes (not used)
+; Stores the focus coil alignment in the unused half of the EOS copy. Writes no output, same instructions as the _shadow routine (not used)
 ; called from nowhere directly
 svc_1F03_AFC_alignment_hw:
   F5E6:023E  55             push bp
@@ -47050,7 +47050,7 @@ loc_F8B1_0399:
   F8B1:03A9  cb             retf 
 
 ; ---------------- eos_lens_currents_hw   linear F8EBA
-; EOS copy: scan width factor for the kV and the lens setting. Used at every objective step
+; EOS copy: scan width factor for the kV and the lens setting. Used at every objective step. Writes no output, same instructions as eos_lens_currents_shadow
 ; called from E143:1039, F50E:015F, F58B:024E, F58B:02EE, F6E9:01AB, F6E9:020B, F7C8:0163, F7E9:0042
 eos_lens_currents_hw:
   F8EB:000A  55             push bp
@@ -47195,7 +47195,7 @@ loc_F8EB_0152:
   F8EB:017C  cb             retf 
 
 ; ---------------- eos_lens_currents_shadow   linear F902D
-; Same as EOS, without hardware writes. Keeps the numbers in step
+; EOS copy: scan width factor for the kV and the lens setting. Used when messages arrive. Writes no output
 ; called from E962:0021, E962:00E8, EB8E:0ECF, EB8E:0FAE, F521:0065, F594:0461, F594:0501, F6E9:03E7, F6E9:041E, F7D8:00E9, F7E9:007E
 eos_lens_currents_shadow:
   F8EB:017D  55             push bp

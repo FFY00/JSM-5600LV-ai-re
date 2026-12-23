@@ -29,7 +29,7 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../../Firmware/terminus/CD/EOS-CD-
 8. **The CD board has a second processor on the same outputs.** Command 5D gives the outputs to the V50 (U14, automatic functions). Until EOS gets them back, it ignores normal commands. *[F: 2B18, 3F42; S: sheets 19, 21; E: `video_v50`]*
 
 9. **After a kV change right after an objective reset, the objective lens can stay off** without any message. Touch the focus once. *[E: `ramp_cut`]*
-10. **EOS can hang if the bus is interrupted within 2 s of switching the wobbler off.** Then only a power cycle helps. *[E: `wobbler_hang`]*
+10. **EOS can hang, and then HT OFF from the PC no longer works,** if the image is being moved with the joystick 2 s after the wobbler was switched off. In a simulation this happened in 12 of 32 tries. **Wait 3 s after switching the wobbler off.** [What to do](3-troubleshooting.md#the-setting-is-accepted-but-the-hardware-does-something-else). *[E: `wobbler_hang`, [`eos_bus_hang.py`](../EOS-V1.34/tools/eos_bus_hang.py)]*
 11. **EOS can, rarely, stop answering while the picture still reacts to commands.** Its send queue breaks if a command arrives within 0.1 ms of an automatic report. [How often, and how to recognise it](4-firmware.md#firmware-faults). *[E: `queue_race`]*
 
 ## How far to trust each statement

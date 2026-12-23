@@ -149,7 +149,7 @@ When CL1 changes with signal 00, EOS moves the PMT voltage too, to keep the brig
 
 | Function | Command | Behaviour |
 |---|---|---|
-| Wobbler | 49 | 01 on, 00 off. After 00 it runs on for 2.0 s. *[F: 87C0; E: `wobbler`]* |
+| Wobbler | 49 | 01 on, 00 off. After 00 it runs on for 2.0 s. **Do not move the image in that time,** or [EOS can hang](4-firmware.md#firmware-faults). *[F: 87C0; E: `wobbler`]* |
 | Dynamic focus | 4A, amount 0C | Depends on kV, working distance and magnification. *[F: 3C0E]* |
 | Autofocus coil sweep | 4D | A sine wave, 72 steps of 14.3 ms, about 1.0 s for each wave. It repeats until 4D00, and then finishes the wave. *[F: 257A; E: `wobbler`]* |
 | Lens reset | 48 | 01 ramps all lenses with the beam blanked, 11 ramps the objective only. *[F: 6726; E: `reset`]* |

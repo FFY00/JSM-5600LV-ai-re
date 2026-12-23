@@ -2,6 +2,8 @@
 
 These are copies of the chip dumps in the project's original firmware folders. The contents are unchanged. There is one folder per circuit board, and different versions of the same chip sit next to each other.
 
+Which versions belong to which microscope and software version is in [compatibility.md](../compatibility.md).
+
 ## Sources
 
 | Source | Original folder | Whose dump | Where the names come from |

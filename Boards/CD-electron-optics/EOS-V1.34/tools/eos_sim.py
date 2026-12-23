@@ -194,7 +194,7 @@ def sc_v50_gun(r,so):
     s=Sim(r,so); s.cmd('0005',4,0); s.cmd('5D01'); a=s.cmd('0000',4,0); s.ok(not io(a,'ACC ref') and '6000' not in tx(a),'while the V50 owns the outputs, a kV code is ignored')
     s.cmd('5D00'); a=s.cmd('0000',4,0); s.ok('6000' in tx(a) and io(a,'ACC ref')[-1]==T(r,0xa13c,55)[0],'after 5D00, 0000 is accepted: 6000 is sent and the lenses go to the 30 kV setting')
     s.note('4702 at %.2f s'%([x[0] for x in a if x[1]=='tx' and x[2].hex()=='4702'][0]-a[0][0])); s.cmd('5D01'); return s
-# The next five scenarios read only bus messages and DAC writes, so they also run with the ROM of V1.23 and the board file of V1.34.
+# The next six scenarios read only bus messages and DAC writes, so they also run with the ROM of V1.23 and the board file of V1.34.
 def sc_ramp_cut(r,so):
     def go(seq):
         s=Sim(r,so); d={}
@@ -235,6 +235,19 @@ def sc_focus_aids(r,so):
     s2,d,t=go(('5901',1),('5901',1),('5902',1)); s.ok('4B82' in t,'5901 twice: 5902 goes to scan mode 2, not back to mode 1')
     for c in ('4A00','4B01'): s2,d,t=go(('5A01',1),(c,1)); s.ok(d['CH mode']==0 and '5A02' not in t,'external scan ends with %s, without 5A02'%c)
     return s
+def sc_queue_race(r,so):
+    """a timer report exactly while the main program queues a 2-byte reply. The random numbers were found by a search of 40,000 commands"""
+    import random
+    v34=tx(Sim(r,so,boot=4).cmd('6F22',.3,0))==['EF22010304011026']; R=random.Random(161 if v34 else 257); s=Sim(r,so,boot=4); C.c_int.in_dll(s.L,'turn_end').value=1; G=C.c_int.in_dll(s.L,"rx_gap"); G.value=10240
+    for n in range(40):
+        s.cmd('0900%04X'%R.randrange(1500,3500),.74+R.random()*.02,0); c='0D%02X'%R.randrange(0x20,0x88)
+        if v34: G.value=10240+R.randrange(3000)
+        else: G.value=10240+R.choice([R.randrange(6000),R.randrange(20000)]); s.run(R.random()*.03)
+        s.cmd(c,.1,0)
+        if v34: G.value=10240
+        s.run(.2)
+        if not any(x.startswith('EF22') for x in tx(s.cmd('6F22',.4,0))): break
+    G.value=10240; C.c_int.in_dll(s.L,'turn_end').value=0; s.take(); s.run(1); t=tx(s.take()); s.note('try %d, then without any command: %s'%(n+1,', '.join(t[:6]))); s.ok(n<39 and len(t)>3,'send queue broken: EOS repeats old messages without end and does not answer'); return s
 def sc_odd_values(r,so):
     out=[]; hit={}
     for c in ('5A02','4A02','5D02','5105','5002','5702','5902','5C02','4902','4D02','4702','3E02','7730','7902','4005','4805','1F0A','1E0C01','1300','3300'):

@@ -184,6 +184,6 @@ Both tables can be adjusted at the machine. *[F: 795C, 205C, 1DF8; E: tested in 
 
 ## Handing the outputs to the V50
 
-5D01 gives the bus to the V50. EOS then only accepts 5D, and 83 to 98, which tell it what the V50 has set. It stores those values without writing them. After 89 (objective) and 90 (autofocus coil) it also works out the working distance, magnification and stigmators again and writes them. While the V50 has the bus these writes do not reach the boards. So the V50 first sends 5D00, and then its new values. 5D00 takes the bus back, but writes nothing. *[F: 2B18, 3F42, 40BC, 7D84; E: `video_v50`]*
+5D01 gives the bus to the V50. EOS then only accepts 5D, and 83 to 98, which tell it what the V50 has set. It stores those values without writing them. After 89 (objective) and 90 (autofocus coil) it also works out the working distance, magnification and stigmators again and writes them. While the V50 has the bus these writes do not reach the boards. So the V50 first sends 5D00, and then its new values. 5D00 takes the bus back, but writes nothing. The V50 also sets the scan boards CF and CH itself while it measures, from its own copy of the calibration values. The 8900 that it sends after a focus function makes EOS write its own values again ([V50 notes](../V50-AUTO-V2.05/4-firmware.md)). *[F: 2B18, 3F42, 40BC, 7D84; E: `video_v50`]*
 
 **If the V50 fails while it has the bus, EOS ignores lens, scan and detector commands until it receives 5D00 or is reset.** EOS has no time limit for this. *[F: 2B18, 3F42; I: consequence]*

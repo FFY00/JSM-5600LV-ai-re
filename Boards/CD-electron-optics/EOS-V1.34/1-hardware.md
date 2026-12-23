@@ -75,14 +75,14 @@ All addresses and values below are hexadecimal.
 | 08 / 28 | U42 A | Autofocus coil (AFC), output CE7 | TP14 |
 | 09 / 28 | U42 B | Focus wobbler or dynamic focus amplitude | |
 | 0C, 0D / 2C | U32 A, B | Stigmators | TP15, TP17 |
-| 10 | U22 | Bit 0 wobbler, 1 EMP, 2–4 dynamic focus range | |
+| 10 | U22 | Bit 0: 0 wobbler, 1 dynamic focus, 1 EMP, 2–4 dynamic focus range | The wobbler reaches only the objective lens. *[S: sheets 28, 29]* |
 | 30, 34 | U15 A, U21 A | Gun shift X, Y. **PK02132 only** | |
 | 31, 35 | U15 B, U21 B | Gun tilt X, Y. **PK02132 only** | |
 | 14 | None found | Bit 7 is 1 while EMP mode is on (77D1). The address decodes to U34 pin 10, which is not connected on sheet 28. The photo shows nothing added there | |
 
 The second condenser, CL2, has no DAC. It follows the ACC reference alone.
 
-**Two lens boards exist. Filipe's machine has PP02132-2, with gun alignment** ([photo](../../../sem-ffy00-photos/ce-number.jpg)). PK02137 (sheets 24–27) has no gun alignment circuit. On that board EOS still accepts gun alignment commands and answers as if they worked.
+**Two versions of the lens board exist, with the same number PP02132-2.** PK02132 (sheets 28–31, JSM-5600) has gun alignment. PK02137 (sheets 24–27, JSM-5500) has not. Look for plug CE4 and the four 2.2 Ω resistors R20, R30, R40 and R50. Filipe's board has them ([photo of all boards](../../../sem-ffy00-photos.md#boards)). *[S: sheet 24; P]* On PK02137, EOS still accepts gun alignment commands and answers as if they worked, and it cannot blank the beam with 4701, because the switches for it are not connected. *[S: sheet 25]*
 
 ### Scan drive, board CF (group 1), PK02133, sheets 32–34
 

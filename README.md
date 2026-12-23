@@ -12,6 +12,7 @@ This microscope is being repaired and **has not been switched on.** If you are a
 | Follow the **safe order of checks** | The [measurement plan](open-questions.md#measurement-plan-for-filipe) — [Stage A](open-questions.md#stage-a--power-off-mains-unplugged-safe-several-are-prerequisites) (power off), [Stage B](open-questions.md#stage-b--powered-ht-disabled-bj1-out-cooling-water-on) (powered, HT disabled), [Stage C](open-questions.md#stage-c--ht-on-only-after-the-ground-wires-are-fitted-and-pump-down-works) (HT on). Unplug at the wall first: part of the machine stays live with the switch off |
 | Fix the **vacuum** (the machine's actual fault) and **watch a pump-down** | [FH, the vacuum board](Boards/FH-vacuum/README.md), then the [pump-down watch](open-questions.md#stage-b--powered-ht-disabled-bj1-out-cooling-water-on) in Stage B |
 | Set up a **new or restored PC** before the first HT ON | [The filament-slider check](Software/5.26/15-first-ht-on.md) — a wrong settings file can burn a filament |
+| **HT is on and the PC doesn't answer** (emergency) | Turn the **key to START for 1 to 2 s and close the PC program at once** — this switches HT off in hardware, two ways, without the bus. If anything is unclear, or before anyone touches the machine, **key to OFF, breaker off, plug out. Never VENT for this.** [How and why](Hardware/power-on-and-interlocks.md#switching-ht-off-with-the-key) |
 | See **every open question** and what would answer it | [open-questions.md](open-questions.md) |
 
 If instead you are chasing a symptom, use the table below.

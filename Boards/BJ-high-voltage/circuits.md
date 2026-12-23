@@ -81,8 +81,8 @@ What follows from this: *[I; nobody has measured it]*
 | C5, C6, R11 | 2 × 1000 pF 30 kV, 750 kΩ | From the high voltage through C6 and C5 to the BNC socket, with R11 to ground. [More below](#the-bnc-socket-on-the-tank). R11 and the socket were added in revision A (1998-08-13). The first value of R11 was probably 1.96 MΩ, 750 kΩ came with revision F (1998-12-15) |
 | V1 | Y08U-90 | Discharge tube from the foot of the feedback divider to ground. Protects the feedback input *[I]*. Added in revision A with another type, changed in revision G (1999-07-26) |
 | VR1, VR2 | 5 MΩ, 25 MΩ | Gun bias, fine and coarse, turned by motors |
-| T201, D201, D202, C201, C202 | RG3K, 4.7 µF 200 V, 10 µF 100 V | Filament supply |
-| R201, R202 | 82 Ω 5 W | In series with the filament supply |
+| T201, D201, D202, C201, L201, C202 | RG3K, 4.7 µF 200 V, SN12-50, 10 µF 100 V | Filament supply: rectifier and filter |
+| R201, R202 | 82 Ω 5 W each | **Across the filament,** one after the other, 164 Ω together. Their middle is the electrical centre of the filament. The bias chain VR2, VR1, R5 and the feedback divider R2, R1 both start there |
 | R7 | 500 MΩ | Detector feedback, to BH20 |
 | R6, R8 | 100 MΩ, 680 kΩ | R6 is in series with the detector output. A changeover contact puts the output on R6, or on R8 to ground. The drawing does not say what moves this contact |
 | R5, C7 | 200 kΩ, 2200 pF 8 kV | Smallest gun bias resistance, and smoothing across it |
@@ -106,9 +106,14 @@ VR1 was 2 MΩ and VR2 20 MΩ before revision E (1998-12-01). A machine with an o
 | Each power transistor of BH (on the chassis: TR1 and TR3 on BH10, TR5 on BH12, TR6 on BH13, TR7 on BH15, TR8 on BH16, TR9 on BH18), collector to emitter | No short in either direction except a diode | Shorted transistor. The most likely failure in this unit *[I]* |
 | BJ7, BJ4 pins to 0 V | No short | Shorted capacitor or regulator |
 | BH11 plug, ends of each filament transformer winding | A few Ω or less | Open primary |
-| Gun filament, at the gun socket | About 1 Ω or less *[I]* | Broken filament |
+| Gun filament, its two contacts, with the filament assembly taken out of the gun | About 1 Ω or less *[I]* | Broken filament |
+| The same two contacts on the tank side, without the filament | About 164 Ω *[S: 11; C]* | R201 or R202 open, or a break in the gun cable |
 
 Power transistors: 2SC4467 since revision E of the tank drawing, 2SD718 before. Check the type fitted before ordering.
+
+**A broken filament does not read as open while it is connected to the tank.** R201 and R202 stay across it, so the meter shows about 164 Ω. *[S: 11; C]*
+
+**The kV value belongs to the filament, not to the Wehnelt.** The feedback is taken from the middle of R201 and R202. The Wehnelt is more negative by the bias voltage, which the current through R5, VR1 and VR2 makes. *[S: 11; I]*
 
 ## BH: settings that must not be touched
 

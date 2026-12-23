@@ -5,7 +5,7 @@ What JEOL published about the JSM-5600 and its relatives, and what can be read f
 **Short answer**
 
 - **No service, installation or parts manual of the JSM-5600 is openly available.** Our two instruction manuals and the drawings remain the best sources.
-- JEOL's own product page of the successor JSM-5610 is in the Internet Archive. Its numbers agree with our books, with one difference: **3.0 nm** instead of 3.5 nm.
+- **JEOL's brochure of the JSM-5600LV (November 1997) is in the Internet Archive,** and so are its product pages from Japan, the USA and Europe. They agree with our manual almost everywhere. [The differences](#jeols-brochure-and-pages-against-our-manual)
 - The Kumamoto University manual for a JSM-5600 agrees with our two manuals and adds small practical points.
 - A newer JEOL brochure asks for the same mains, water and earth as ours.
 
@@ -13,9 +13,34 @@ What JEOL published about the JSM-5600 and its relatives, and what can be read f
 
 | Document | Who and when | What it says | Reliability, fit |
 |---|---|---|---|
+| [Brochure "JSM-5000LV Series"](http://web.archive.org/web/19980628223145/http://www.jeol.co.jp:80/Products/97SM/jsm-5600lv.pdf), 4 pages, in Japanese | JEOL, made 1997-11-11, archived 1998-06-28 | Compares JSM-5800LV, **5600LV,** 5410LV, 5310LV and 5200LV. [Details below](#jeols-brochure-and-pages-against-our-manual) | **JEOL document for this very model** |
+| Product pages of JEOL USA: [5600LV, October 1997](http://web.archive.org/web/19971018231246/http://www.jeol.com:80/sem/5600lv.html), [5600, January 2001](http://web.archive.org/web/20010128164300/http://www.jeol.com:80/sem/5600.html), [5600LV, March 2001](http://web.archive.org/web/20010305111416/http://www.jeol.com:80/sem/jsm_5600lv.html) | JEOL USA | Main data only | JEOL documents |
+| JEOL Europe: [5600](http://web.archive.org/web/20010513065526/http://www.jeoleuro.com:80/instr/sem/consem.htm) and [5600LV](http://web.archive.org/web/20010513211958/http://www.jeoleuro.com:80/instr/sem/lwsem.htm) | JEOL Europe, 1999-12-30 | Main data. Beam alignment is electronic on the 5600 and mechanical on the 5500. The motor stage is an option | JEOL documents |
 | [Product page JSM-5610/5610LV](http://web.archive.org/web/20020110054850/http://www.jeol.co.jp:80/hi-performance/sem/jsm5600.html), in Japanese | JEOL, archived 2002-01-10, unchanged until October 2002, gone by August 2003 | 3.0 nm, 4.5 nm in low vacuum. 0.5 to 30 kV in 53 steps. ×18 to ×300,000. Stage X 80, Y 40, Z 5 to 48 mm, tilt −10 to 90°. Windows 2000, network | JEOL document. Successor. The kV steps, magnification and stage [are ours](../Documents/manuals.md#speed-and-limits) |
 | [User manual JSM-5600](https://www.msre.kumamoto-u.ac.jp/wp/wp-content/uploads/2021/08/sem_jsm5600.pdf), in Japanese | Kumamoto University, 2005-08-01 | [Compared below](#the-kumamoto-manual-against-ours) | First-hand. **Same model without low vacuum** |
 | "Circuit Diagrams" for the 5500, 5510, 5600 and 5610 | JEOL, printed book | Only [a photo in an advert](parts-and-drawings.md#photos-in-sale-listings) | It exists. No scan found |
+
+### JEOL's brochure and pages against our manual
+
+| Point | JEOL's papers | [Our manual](../Documents/manuals.md#speed-and-limits) | Result |
+|---|---|---|---|
+| Resolution | 3.5 nm | 3.5 nm | Agree |
+| Resolution in low vacuum | 5.5 nm in October 1997, **5.0 nm** from November 1997 on | 5.0 nm | Agree. The 5.5 nm was early |
+| Working distance for these values | 8 mm high vacuum, 5 mm low vacuum | 6 mm and 8 mm | Differ, no effect on repair |
+| Low vacuum | About 6 to 270 Pa in the brochure, 1 to 270 Pa at JEOL Europe | 10 to 270 Pa, and a fixed 1 Pa | Different ways to count |
+| Voltage | 0.1 kV steps to 3 kV, then 1 kV | Same, 53 steps | Agree. One European page says 0.3 kV for the 5600. The others say 0.5 |
+| Working distance range | 5 to 48 mm | [Stage limits](../Documents/manuals.md) | Agree |
+| Power | 100 V ± 10 %, 3 kVA, at most 3 % drop | Same | Agree |
+| Weight | About **513 kg** | 536 kg | The brochure may leave out some part *[I]* |
+| Room | 20 ± 5 °C, 60 %, 0.3 µT, 2 µm, 2.5 × 2.5 × 1.8 m | Same | Agree |
+| Foreline trap | Standard, **with heater and timer** | [Bake it every 72 hours](../Documents/manuals.md) | Agree |
+
+**What the brochure adds about the design of the low vacuum:**
+
+- The small opening that separates the pressures and the aperture of the objective lens are **two different parts**. In the JSM-5200LV they are one part. So a dirty orifice does not change the aperture.
+- The low vacuum works below 10 kV too.
+- The pressure sets itself. Only the 5200LV is set by hand.
+- One backscatter detector gives three kinds of picture. The patent was "applied for".
 
 ### The Kumamoto manual against ours
 
@@ -38,7 +63,9 @@ What JEOL published about the JSM-5600 and its relatives, and what can be read f
 | Document | What it says | Use for us |
 |---|---|---|
 | [JSM-5800LV](http://web.archive.org/web/19970503/http://www.jeol.com/low/sem/5800lv.html), JEOL USA, 1997 | 3.5 nm, 5.5 nm in low vacuum, 0.3 to 30 kV, 136 steps of magnification, three aperture positions | The machine before ours. The 136 steps are the same |
-| [Parts list JSM-5800](http://web.archive.org/web/19990830/http://www.jeol.com/parts/5800_parts.html), JEOL USA, 1999 | Sample holders only: 613756 base, 613781 dovetail adaptor, 613755 vise, 613779 holder with two heights, 613769 for 26 Cambridge stubs, 613780 thin sections | Part numbers to search for. Whether they fit the 5600 is not said |
+| [Parts list JSM-5800](http://web.archive.org/web/19990830/http://www.jeol.com/parts/5800_parts.html), JEOL USA, 1999 | Sample holders only: 613756 base, 613781 dovetail adaptor, 613755 vise, 613779 holder with two heights, 613769 for 26 Cambridge stubs, 613780 thin sections | **Probably wrong for the 5600.** See the next row |
+| [Sample holder menu](http://web.archive.org/web/20030408061742/http://www.jeol.com:80/parts/catalogue_new.html), JEOL USA, 2003 | Which microscopes share one list of holders. **The 5600 is in one group with the 5200 to 5510, 5610, 6360 and T220 to T330A.** The 5800, 5900, 6400 and 840 are in the other | **Buy holders sold for the first group** *[I]* |
+| [Parts list 5000 series](http://web.archive.org/web/19990830213657/http://www.jeol.com:80/parts/5000_series.html), JEOL USA, 1999 | Holders 613155 for 10 mm, 780106946 for 32 mm, 780106954 for 51 mm. Stubs: 600154289 and 600154297 brass 10 mm, 780101278 and 780101286 aluminium 32 mm | Lists the 5200 to 5410 only, because it is older. By the row above they should fit the 5600 *[I]*. Compare with the fitted holder before buying |
 | [JSM-5510](http://web.archive.org/web/20031227/http://www.jeol.co.jp/english/products/product/jsm-5510/index.htm) and [5510LV](http://web.archive.org/web/20031227014217/http://www.jeol.co.jp:80/english/products/product/jsm-lv-series/jsm-5510lv/index.htm), JEOL, 2003 | 3.5 nm, 4.5 nm in low vacuum. Gun aligned by hand. 1 diffusion pump, 1 or 2 rotary pumps. Low vacuum 1 to 270 Pa | The small sister. **2 rotary pumps for LV** is our arrangement too |
 | [JSM-5910/5910LV](http://web.archive.org/web/20020110055232/http://www.jeol.co.jp:80/hi-performance/sem/jsm5900.html), JEOL, 2002, in Japanese | 3.0 nm, 0.3 to 30 kV in 55 steps, samples to 203 mm, stage 125 × 100 mm | The large sister |
 | [Press release JSM-6360 and 6460](http://web.archive.org/web/2002/http://www.jeol.co.jp/english/newsroom/jsm-6460_6360releasee2.pdf), JEOL, 2002-04-05 | New chamber with 8 ports instead of 5, lowest magnification ×5 instead of ×18, 3.0 nm | From here on the chamber differs. Be careful with parts of a 6360 |
@@ -74,6 +101,7 @@ In `Research/downloads/jeol-documents/`, not in the repository. The sources are 
 
 | File | Document | SHA-256 |
 |---|---|---|
+| `b.pdf` | Brochure JSM-5000LV series | `8d2b84f83cd6a134cddb8d494b8fa0c6201076c184e736d0c4a4d6d2e9380631` |
 | `ku.pdf` | Kumamoto, JSM-5600 | `b47139a88734caa7b84247bf768cd1a54ed13a4fc6db74b18fd21ce65cf1b263` |
 | `uow.pdf` | Brochure JSM-6490 | `e3978dae5424b817c724227f1034473e3e7833dfc605dd9b80dece6b0e403433` |
 | `m7100.pdf` | Manual JSM-7100F | `e36518eac99a982332235a2d06007e7e0c421dfda058141b2ce8fc9f0eb7c210` |

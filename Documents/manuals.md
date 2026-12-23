@@ -12,7 +12,7 @@ Facts from the JSM-5600LV instruction manual (1999) that matter for repair and u
 | Pressure search gives up | After 5 minutes | 315 s in the [LV firmware](../Boards/FP-low-vacuum/LV-V1.07/2-operation.md) | Agree |
 | Live picture | 15.75 kHz lines, 60 Hz, black and white, 1 V, 75 Ω *[JSM-5600 manual 1-7]* | The same, calculated from the [GAL chips](../Boards/NP-image-memory/GALs/README.md) | Agree |
 | **Fuses F2, F3, F7, F9** | 10, 8, 8 and 3 A, 5-17 | Drawing PK02100 says 8, 10, 3 and 2 A | **Disagree, not settled.** In terminus' photo the panel shows only the names F7 to F9, no values. For F2 an owner's report supports the drawing: the heater is [100 V, 600 W](../Research/owners-and-repairs.md#diffusion-pump-heater), so 6 A. **The drawing is more likely right:** its sheet was checked again on 2000-08-14, after the manual of 1999 *[stamp on sheet 1; inferred]*. Read the value on the fuse that is in the machine, and do not fit a larger one than the lower of the two until this is settled |
-| Resolution in low vacuum | 5.0 nm | Brochure says 4.5 nm | Disagree, no effect on repair |
+| Resolution in low vacuum | 5.0 nm | The brochure in our files says 4.5 nm. [JEOL's brochure of 1997](../Research/jeol-documents.md#jeols-brochure-and-pages-against-our-manual) says 5.0 nm | 5.0 nm for this model. 4.5 nm is the later JSM-5610LV |
 | Lowest pressure in low vacuum | 10 to 270 Pa adjustable, and a fixed 1 Pa mode | Brochure says 1 to 270 Pa | Same thing, worded differently |
 
 F4 (3 A) and F8 (5 A) are the same in both.
@@ -169,7 +169,7 @@ The chart is a general JEOL one. It names no model.
 | Best pressure in the gun | 10⁻⁴ Pa range, 10⁻³ Pa range with 27 Pa in the chamber | 10⁻⁴ Pa range |
 | Guaranteed resolution | 3.5 nm at 30 kV and 6 mm (SEI), 5.0 nm at 30 kV and 8 mm in low vacuum | |
 | Power | 100 V ±10 %, 3.0 kVA. The voltage may drop by at most 3 % under load | 2.5 kVA |
-| Weight, all parts | 536 kg | 483 kg |
+| Weight, all parts | 536 kg. [JEOL's 1997 brochure](../Research/jeol-documents.md#jeols-brochure-and-pages-against-our-manual) says about 513 kg | 483 kg |
 | Beam current | 10⁻¹² to 10⁻⁶ A | |
 | Magnification, voltage | ×18 to ×300,000 in 136 steps, 0.5 to 30 kV in 53 steps (0.1 kV steps up to 3 kV, 1 kV above) | Same |
 | Fine image shift | About ±10 µm at 30 kV and 20 mm | Same |

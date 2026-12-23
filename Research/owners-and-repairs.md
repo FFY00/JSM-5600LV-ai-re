@@ -129,11 +129,27 @@ About the narrow picture: size and position are set on the scan board, [separate
 | [Garage SEM](https://www.williamivy.com/posts/garage-sem/) | 5600LV | [Pumps and cooling](vacuum.md), [PC](software.md) |
 | [Linux project from Taiwan](software.md#2-linux-connected-to-a-real-jsm-5600) | 5600 | Talking to the real microscope |
 | [JSM-6060 log](https://wiki.recessim.com/view/JEOL_JSM-6060) | 6060 | [Vacuum](vacuum.md), [panel](operation-panel.md), [PC](software.md) |
-| [Channel 163kaven](https://www.youtube.com/watch?v=PUhAYcHy2C4), 2020 to 2022 | 5600LV | A **5600LV column with home-made electronics**. 19 videos: [gun test](https://www.youtube.com/watch?v=WLzJ4bOejYc), [scan coils](https://www.youtube.com/watch?v=wFzHA8I8MCw), [detector](https://www.youtube.com/watch?v=KOc-4NWyIzE), [first picture](https://www.youtube.com/watch?v=PUhAYcHy2C4), [lenses](https://www.youtube.com/watch?v=3hZE3eUjDeE), [lens supply](https://www.youtube.com/watch?v=VugfVdwHwuE), [new detector amplifier](https://www.youtube.com/watch?v=wu3cTJWki3A). Titles and descriptions only were read, no values in them |
+| [Channel 163kaven](https://www.youtube.com/watch?v=PUhAYcHy2C4), 2020 to 2022 | 5600LV | A **5600LV column with home-made electronics**. 19 videos: [gun test](https://www.youtube.com/watch?v=WLzJ4bOejYc), [scan coils](https://www.youtube.com/watch?v=wFzHA8I8MCw), [detector](https://www.youtube.com/watch?v=KOc-4NWyIzE), [first picture](https://www.youtube.com/watch?v=PUhAYcHy2C4), [lenses](https://www.youtube.com/watch?v=3hZE3eUjDeE), [lens supply](https://www.youtube.com/watch?v=VugfVdwHwuE), [new detector amplifier](https://www.youtube.com/watch?v=wu3cTJWki3A). [Values from them](#values-from-the-rebuild-videos) |
 | [21ic article](https://www.21ic.com/article/854170.html), 2020, in Chinese | 5600LV | A column without electronics, given away. Shows its EDS detector |
 | [JSM-T330A of a hackerspace](#jsm-t330a-with-a-new-vacuum-controller) | T330A | Vacuum controller, digital pictures |
 | [JSM-5900LV simulator](https://github.com/nickstergis/sem-simulator) | 5900LV | Magnification × field width = 120.8 mm there |
 | [JSM-5200 saved from the trash](https://hackaday.com/2024/12/13/saving-an-electron-microscope-from-the-trash/) | 5200 | [Causes found](parts-and-drawings.md#another-repaired-jeol) |
+
+### Values from the rebuild videos
+
+A 5600LV column, gun, sample chamber and detector that work with supplies made by the owner. Read from the automatic captions of 14 videos, not watched. **Such captions contain mistakes,** and the values are the owner's settings, not JEOL's.
+
+| Part | Owner's value | Ours |
+|---|---|---|
+| Filament | [About 1.8 A](https://www.youtube.com/watch?v=WLzJ4bOejYc), about 2 A in another video | No measured value. **A first real number to compare with** |
+| Load current | 15 to 130 µA, 10 to 11 kV at first | [Expected values](../Documents/manuals.md) |
+| Scintillator | About 10 kV | [10 kV](../Boards/BJ-high-voltage/HT-V1.21/1-hardware.md) |
+| Collector | +250 to +270 V | [About +300 V](../Boards/BJ-high-voltage/HT-V1.21/1-hardware.md#collector-voltage) |
+| Photomultiplier | −900 to −1000 V | [Tube type](accessories-and-detectors.md#photomultiplier) |
+| Vacuum | About 9 × 10⁻⁶ Torr, with a turbo pump | Better than the original needs |
+
+- The picture was blurred by a fan on the turbo pump. A quieter fan cured it. **Touching or shaking the column is visible at ×20,000.**
+- After the column had been taken apart, the picture was turned a little. The owner turned the upper part of the column against the lens to correct it. The same could explain the [3° of another owner](#picture). *[I]*
 
 ### JSM-T330A with a new vacuum controller
 

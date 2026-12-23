@@ -26,6 +26,8 @@
 2. When the water is back, let it run for 5 minutes before starting. If the heater was involved, 30 minutes. *[manual 3-5, 5-14]*
 3. **After every normal stop, close the water after about 15 minutes.** Water that keeps running makes the cold pump wet, and that [can short the heater](owners-and-repairs.md#diffusion-pump-heater).
 
+A much newer JSM-6010LA [closes its water by itself](https://www.usna.edu/RadiationSafety/_files/documents/22AUGR24_MATHSCIDIVSOP5104.7-PhysSEM_RSCapproved_final.pdf) when the main power goes off. Ours does not: the manual tells you to close it.
+
 **Water needed:** 2 l/min, 0.05 to 0.2 MPa, 15 to 25 °C. JEOL's [JSM-6490 brochure](jeol-documents.md#relatives-same-family) gives the same. The owner of another 5600LV uses a [CW-5200 chiller](vacuum.md#5-first-hand-restoring-a-jsm-5600lv-william-ivys-garage-sem). Low flow comes more often from a clogged pipe than from low pressure. Advice for a JSM-840: rinse the pipes backwards, do not raise the pressure ([mailing list](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive07.txt), 20 Apr 2007).
 
 ## The test that would settle it

@@ -135,7 +135,7 @@ One step of OFFSET changes the displayed distance by about 0.02 mm at 10 mm, 0.0
 
 ## Gun alignment, board CE (PK02132)
 
-n is the value 0 to 255. **b(n) = A × (n / 128 - 1)**, so 128 is zero, and the voltages scale with the kV. *[S: sheet 30; C]*
+n is the value 0 to 255. **b(n) = A × (n / 128 - 1)**, so 128 is zero, and the voltages scale with the kV. *[S: sheet 29; C]*
 
 | Point | Formula |
 |---|---|
@@ -249,7 +249,7 @@ With the 2002 values the calculated raster is centred within 0.13 V, and is abou
 
 ## Image shift, board CF
 
-**TP9 (H) and TP11 (V) = -4.56 × (n / 2048 - 1),** plus a small part from the autofocus coil alignment, which is 0 when the coil is centred. Current through 806 Ω. *[S: sheet 33; C]*
+**TP9 (H) and TP11 (V) = -4.56 × (n / 2048 - 1),** plus a small part from the autofocus coil alignment, which is 0 when the coil is centred. Current through 806 Ω. *[S: sheet 32; C]*
 
 | n | 0 | 1024 | 2048 | 3072 | 4095 |
 |---|---|---|---|---|---|

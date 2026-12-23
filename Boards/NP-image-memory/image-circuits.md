@@ -32,9 +32,9 @@ AG1 is analogue ground. DG1, DG2 and DG4 are digital ground.
 
 ## Noise filter
 
-Two identical filter stages in series. The processor sets both with FIL0 and FIL1.
+Two filter stages in series, U84 and U48, with the same corner frequency but different capacitors: 510 pF (180 + 330) and 430 pF (C10, C11) in the first, 1,200 pF (C12) and 180 pF (C13) in the second. Together they make one steep fourth-order filter, so their waveforms are not equal. The processor sets both with FIL0 and FIL1. *[S: 53; C]*
 
-| Setting | Resistors | First stage, corner about *[C]* | Offset trimmer |
+| Setting | Resistors | Corner about *[C]* | Offset trimmer |
 |---|---|---|---|
 | 0 | 75 Ω | Widest | none |
 | 1 | 10 kΩ | 34 kHz | VR1, 10 kΩ |

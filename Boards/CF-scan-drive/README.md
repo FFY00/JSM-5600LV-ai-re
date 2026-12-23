@@ -30,7 +30,7 @@ The amplifier compares its input with the voltage on the sense resistor, so that
 | Deflection wrong in one magnification range only | The switch or relay of that range, [below](#ranges) |
 | Picture jumps in size or position when passing a range limit | Solid state switch, sense resistor or feedback relay of one range |
 | Wrong shape at one range, ringing at the left edge | The trimmer and capacitor of that range |
-| Both axes wrong | CF1 and CH, ±5 V, +15 V, reference TP and U5 |
+| Both axes wrong | CF1 and CH, ±5 V, +15 V, and the 2.5 V reference U5 (half of it is on TP10) |
 | Image shift does nothing or drifts | U24, U21, U22, TP9, TP11, and the ±15 V on CF13 |
 
 ## Ranges

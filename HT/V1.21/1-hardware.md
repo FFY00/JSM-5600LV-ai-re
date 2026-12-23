@@ -57,7 +57,7 @@ HT READY is a contact on the EVAC board that comes in on BJ1. *[S: 15]*
 
 *[S: 13, 14]*
 
-The filament supply takes +39 V through regulator TR14 to its own self-oscillating transistor pair, on BH10 and BH11. Oscillator U2, relay RY3 and optocoupler PC1 are not in that path. **So the filament goes out only because the firmware writes 0 to its latch.** This is why the [filament fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) matters. *[S: 14; the conclusion is I]*
+The filament supply takes +39 V through regulator TR14 to its own self-oscillating transistor pair, on BH10 and BH11. Oscillator U2, relay RY3 and optocoupler PC1 are not in that path. The +39 V itself comes from the mains transformer through fuse F12, a rectifier and regulator U1 on BJ, with no switch or relay. *[S: 7, 17]* **So the filament goes out only because the firmware writes 0 to its latch.** This is why the [filament fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) matters. *[S: 14; the conclusion is I]*
 
 The filament regulator controls voltage. I found no current limit below the full setting: a latch value of 255 is the same as the highest filament setting a user can choose. *[S: 14; F: 2B8C–2BA8]*
 

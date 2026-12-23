@@ -92,4 +92,4 @@ None of these needs a measurement on a high voltage point.
 - **Disassembly:** all 4,810 instructions agree with rizin's H8/300 disassembler.
 - **Comparison with V1.18:** every instruction of both programs was compared after correcting for moved addresses. The result agrees with the separate V1.18 study.
 - **Behaviour:** the 20 scenarios of V1.18 and 8 new ones were run on this dump through the real RS485 protocol. None hit an unknown instruction.
-- **Filament supply:** the path from the output latch to the filament transformer was followed on sheets 11, 13, 14 and 16.
+- **Filament supply:** the path from the output latch to the filament transformer was followed on sheets 11, 13, 14 and 16, and its +39 V supply on sheets 7 and 17.

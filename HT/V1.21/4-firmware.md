@@ -144,7 +144,7 @@ I found no wait between a filament change and HT OFF in the HT button code.
 
 ## Emulator
 
-Needs `gcc` and Python 3. Run from [tools/](tools/). The board model and the 20 common scenarios are those of [V1.18](../V1.18/tools).
+Needs `gcc` and Python 3. Run from [tools/](tools/). The board model and the common scenarios are those of [V1.18](../V1.18/tools).
 
 ```bash
 python3 -B ht_v121.py

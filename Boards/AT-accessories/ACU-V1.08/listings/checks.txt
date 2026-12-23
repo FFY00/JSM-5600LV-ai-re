@@ -1,0 +1,151 @@
+== all_32_switch_settings   every setting of S1-1 to S1-5: exactly the enabled options announce themselves, in switch order
+   pass 32 settings announce exactly the enabled options
+   pass start-up messages with all off: none
+   pass start-up messages with S1-1 BCX: 72FF 720202 72030080 72000002
+   pass start-up messages with S1-2 PCD: 73FF 7302
+   pass start-up messages with S1-3 VSITF: 74FF
+   pass start-up messages with S1-4 ESITF: 75FF 7520 5A00 7590 7590
+   pass start-up messages with S1-5 DMASW: 76FF
+   pass start-up messages with all on: 72FF 720202 72030080 72000002 73FF 7302 74FF 75FF 7590 76FF
+   pass S1-6, 7 and 8 do nothing
+== before_and_during_start   commands before 6000 are thrown away; other 60xx values do not start it
+   pass nothing is answered before 6000, not even the version request (6F32)
+   pass 6001 and 60FF do not start it
+   pass 6000 starts it
+   pass 7301 right behind 6000 (7 ms later) is already obeyed: the start is over before it arrives
+   pass time from 6000 to ready: 6.6 ms with all off, 7.8 ms with BCX, 130 ms with all five on (it has to wait for a turn, because the queue is full)
+== start_message_again
+   pass a second 6000 (sent at every kV change) is ignored: no new announcement, no reset of outputs
+== switch_changed_while_running
+   pass S1 changed while running has no effect until the next start
+== switch_bounce_at_start
+   pass while S1 keeps changing the start waits
+   pass it goes on after 100 equal readings
+== damaged_frames
+   pass 7600 is not answered
+   pass DMASW line went low (U20 = 01)
+   pass wrong checksum: the ACU sends F9 (refused)
+   pass and does not act
+   pass 9-byte frame is skipped
+   pass without a refusal
+   pass 8 bytes is the longest frame it accepts; extra bytes are ignored
+   pass after a frame that breaks off it logs in again and works
+== short_messages   parameters left out
+   pass 72 alone: answers 72030080 5A00
+   pass 73 alone: answers nothing
+   pass 75 alone: answers nothing
+   pass 76 alone: answers nothing
+   pass 7200 without a value: answers 72030080 5A00
+   pass 7201 without a value: answers 729207F8 72910701 7293084F 72010080
+   pass 7203 without a value: answers 72030080
+   pass 7210 without a value: answers 72900000
+   pass 9900 without a value: answers nothing
+   pass horizontal gain after 7210 without a value: 0
+   pass X start after 9900 without a value: 0
+== unknown_values   values outside the list: no answer and no change
+   pass 32 messages with unused values change nothing
+   pass exception, 7201 with 3: answers 7201024E and writes leftovers to the D/A: hor gain, hor offset, vert gain, vert offset = [3406, 3406, 1284, 3328]
+== lost_messages   no turn on the bus for a while: the queue holds 30 bytes, the rest is lost without notice
+   pass 10 commands within 0.3 s without a turn: 6 answers arrive, 4 are lost
+   pass the last command was carried out all the same
+== flood   frames back to back with no pause
+   pass 40 frames with only a turn byte between: none refused
+   pass the last one was obeyed
+   pass a second frame without a turn byte between is taken for a repeat and skipped
+== bus_lost_and_back
+   pass 1 s of silence: it sends FA 8 times
+   pass a request during the outage still switches the AT board
+   pass the messages wait and go out after the new log-in
+== bus_dies_during_start
+   pass no turn for 1 s after 6000: start-up finished False, options found [1, 1, 1, 1, 0]
+   pass when the bus returns the start finishes
+   pass and all announcements arrive
+== turn_refused   another board answers F9 to the ACU's message
+   pass a refused message is sent again: 7314 7314
+== input_bounce
+   pass request pulses of 30 ms are ignored
+   pass a pulse of 120 ms counts
+   pass reaction time from the pin to the switch, 12 starts: 52 to 75 ms
+== esitf_all_orders   three devices, every order of up to 5 changes (press or release one of the three lines)
+   pass 1215 changes: the first to ask gets the beam, it ends when that one lets go
+   pass 96 of 243 orders end with somebody still asking and getting nothing
+== esitf_no_answer_from_eos
+   pass without 5A04 no 7504 follows
+   pass and it never asks again (6 s)
+   pass its own switch is already on external
+   pass a late 5A04 is accepted
+   pass 5A04 twice gives 7504 twice
+   pass off
+   pass a second 5A02 is ignored
+== eos_ends_scan_alone   EOS drops external scan at every scan mode command, without a message (tested in the EOS programs). What the ACU then thinks:
+   pass 4B81 from EOS: the ACU does nothing
+   pass and still believes external scan is on
+   pass 7501 from the PC repairs it
+== pc_and_device
+   pass 7501 with no device asking: refused
+   pass device on
+   pass PC takes the beam back with 7500 while the device still asks
+   pass the device does not get it again by itself
+   pass PC gives it back
+   pass PC selects channel 2 while channel 1 asks
+   pass the switch follows, so the beam gets the signal of channel 2
+== bcx_and_esitf   both options on one board: they share the scan switch
+   pass BCX on
+   pass switch: own D/A
+   pass device takes over
+   pass BCX is switched off without a 7200 message
+   pass BCX takes it back, no 7502 is sent for the device
+   pass switch back to own D/A
+   pass device lets go: no 5A00, BCX keeps running
+   pass after a device used it the switch stays on external
+   pass BCX off also resets the signal to video
+== pcd_all_orders   every order of up to 4 of: command in, command out, cup sensor in, sensor out
+   pass 1252 steps agree with the rules in 2-operation.md
+== vent_all_orders   every order of 4 of: HT READY, not ready, LV, HV, lock released, lock set. What EVAC was told last against the real lock
+   pass 5184 steps in 1296 orders agree with the rule
+   pass 445 orders end with the lock set but EVAC not told (no HT READY in HV mode since)
+   pass 28 orders end with the lock released but EVAC still blocked, for example HRLU HRNU KRLU KRNU
+== evac_restarts_alone   EVAC forgets the block when it restarts. Does the ACU tell it again?
+   pass HT READY with the lock set: 7401
+   pass after an EVAC restart and a new HT READY nothing is sent: venting is allowed although the lock is set
+   pass only a change of the lock input sends it again
+== ht_relays
+   pass only 6304 closes RY1 and RY2, all other 63xx open them
+   pass LV selected while closed: they stay closed
+   pass the next 63xx in LV opens them, also 6304
+   pass back to HV alone does not close them
+   pass 6304 does
+   pass 6384 (EVAC reports with bit 7 set) does not count as ready
+== outputs_when_off
+   pass all options off: only U21 is written, U20 and U24 never
+   pass only S1-1 on: U20 never, U21 00, U24 never
+   pass only S1-2 on: U20 01, U21 00, U24 never
+   pass only S1-3 on: U20 never, U21 00, U24 00
+   pass only S1-4 on: U20 never, U21 00, U24 00
+   pass only S1-5 on: U20 03, U21 00, U24 never
+== bcx_calibration   7230 to 7238: reference points stored and used
+   pass 7230 stores both points
+   pass steps per 100 pixels: 571 and 830
+   pass spot at 599,29 gives offsets 3622, 270
+   pass 7231 chooses SPOT2
+   pass 7232 is not answered
+   pass 7232 stores the present offsets for that point
+   pass 7236 with 0, 1, 10, 11 stores the line settings
+   pass 7238 stores the present vertical gain for LINE80
+== bcx_equal_points   both reference points the same, or exchanged
+   pass equal points: every spot lands on that point ([0, 2000, 0, 2000]), no crash
+   pass exchanged points: steps 23049, 30398, offsets at pixel 0,0: [0, 3202, 0, 1377]
+== bcx_wrap   spot positions: the formula of 3A66 against the D/A values the program writes, then every pixel with the formula
+   pass firmware defaults: 12 points as calculated
+   pass    steps 570, 867 per 100 pixels. X 0 to 639 = 339 to 3981, wrong at none. Y 0 to 479 = 40 to 4192, wrong at 468-479
+   pass 5610 file: 12 points as calculated
+   pass    steps 571, 830 per 100 pixels. X 0 to 639 = 203 to 3851, wrong at none. Y 0 to 479 = 30 to 4005, wrong at none
+   pass Filipe's file: 12 points as calculated
+   pass    steps 551, 877 per 100 pixels. X 0 to 639 = 263 to 3783, wrong at none. Y 0 to 479 = 31 to 4231, wrong at 464-479
+== bcx_off_and_on
+   pass BCX off
+   pass the D/A keeps the last position
+   pass positions are still accepted while off
+   pass off a second time: no 7200 answer
+
+122 checks in 28 groups, 0 failed

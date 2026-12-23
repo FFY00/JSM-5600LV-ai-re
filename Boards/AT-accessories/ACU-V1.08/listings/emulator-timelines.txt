@@ -2,65 +2,65 @@
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.440  ## start-up finished
+   1.330  ## receive 6000
+   1.410  ## start-up finished
 unknown instruction: none
 
 ===== boot_photo_dip_3_4
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 74FF
-   1.366  vent locked = 1
-   1.366  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   1.366  send 75FF
-   1.366  send 7520
-   1.366  send 5A00
-   1.366  ESITF channel = 1
-   1.367  send 7590 (tried 2 times, queue full)
-   1.440  ## start-up finished
+   1.330  ## receive 6000
+   1.348  send 74FF
+   1.348  vent locked = 1
+   1.348  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   1.348  send 75FF
+   1.348  send 7520
+   1.348  send 5A00
+   1.348  ESITF channel = 1
+   1.349  send 7590 (tried 2 times, queue full)
+   1.410  ## start-up finished
 unknown instruction: none
 
 ===== boot_all_on
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 72FF
-   1.366  DAC hor gain    0
-   1.366  DAC hor offset  2048
-   1.366  DAC hor gain    4095
-   1.366  DAC vert offset 2048
-   1.366  DAC vert gain   4095
-   1.366  send 720202
-   1.366  send 72030080
-   1.367  send 72000002
-   1.367  F857 = 1
-   1.367  send 73FF
-   1.367  send 7302
-   1.367  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
-   1.367  send 74FF
-   1.367  vent locked = 1
-   1.367  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   1.367  send 75FF
-   1.367  send 7520
-   1.368  send 5A00
-   1.368  ESITF channel = 1
-   1.404  send 7590 (tried 682 times, queue full)
-   1.465  send 76FF (tried 1187 times, queue full)
-   1.465  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
-   1.500  ## start-up finished
+   1.330  ## receive 6000
+   1.348  send 72FF
+   1.348  DAC hor gain    0
+   1.348  DAC hor offset  2048
+   1.348  DAC hor gain    4095
+   1.348  DAC vert offset 2048
+   1.348  DAC vert gain   4095
+   1.348  send 720202
+   1.348  send 72030080
+   1.349  send 72000002
+   1.349  F857 = 1
+   1.349  send 73FF
+   1.349  send 7302
+   1.349  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
+   1.349  send 74FF
+   1.349  vent locked = 1
+   1.349  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   1.349  send 75FF
+   1.350  send 7520
+   1.350  send 5A00
+   1.350  ESITF channel = 1
+   1.384  send 7590 (tried 642 times, queue full)
+   1.435  send 76FF (tried 1002 times, queue full)
+   1.436  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
+   1.460  ## start-up finished
 unknown instruction: none
 
 ===== version
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.440  ## start-up finished
-   1.680  ## receive 6F32
-   1.695  send EF32010008981023
+   1.330  ## receive 6000
+   1.410  ## start-up finished
+   1.610  ## receive 6F32
+   1.622  send EF32010008981023
 unknown instruction: none
 
 ===== bus_dead
@@ -74,587 +74,587 @@ unknown instruction: none
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 74FF
-   1.366  vent locked = 1
-   1.366  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   1.440  ## start-up finished
-   1.680  ## external unit not connected, both inputs open
-   1.680  ## receive 6301
-   2.070  ## receive 6304
-   2.079  HT ready = 1
-   2.079  U24 = 03  RY1=1 RY2=1 ES0=0 ES1=0
-   2.079  send 7401
-   2.460  ## inputs F7: RY4 only
-   2.495  send 7401
-   2.880  ## inputs FB: RY3 only
-   2.912  send 7401
-   3.300  ## inputs F3: both VENT LOCK inputs pulled to 0 V
-   3.328  vent locked = 0
-   3.328  send 7400
-   3.720  ## inputs FF: open again
-   3.758  vent locked = 1
-   3.758  send 7401
-   4.140  ## receive 6305
-   4.155  HT ready = 0
-   4.155  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   1.330  ## receive 6000
+   1.348  send 74FF
+   1.348  vent locked = 1
+   1.348  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   1.410  ## start-up finished
+   1.610  ## external unit not connected, both inputs open
+   1.610  ## receive 6301
+   1.940  ## receive 6304
+   1.952  HT ready = 1
+   1.952  U24 = 03  RY1=1 RY2=1 ES0=0 ES1=0
+   1.952  send 7401
+   2.270  ## inputs F7: RY4 only
+   2.341  send 7401
+   2.620  ## inputs FB: RY3 only
+   2.692  send 7401
+   2.970  ## inputs F3: both VENT LOCK inputs pulled to 0 V
+   3.044  vent locked = 0
+   3.044  send 7400
+   3.320  ## inputs FF: open again
+   3.395  vent locked = 1
+   3.395  send 7401
+   3.670  ## receive 6305
+   3.681  HT ready = 0
+   3.681  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
 unknown instruction: none
 
 ===== vent_lock_safe_at_boot
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 74FF
-   1.366  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   1.440  ## start-up finished
-   1.680  ## receive 6304
-   1.690  HT ready = 1
-   1.690  U24 = 03  RY1=1 RY2=1 ES0=0 ES1=0
-   1.690  send 7400
+   1.330  ## receive 6000
+   1.348  send 74FF
+   1.348  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   1.410  ## start-up finished
+   1.610  ## receive 6304
+   1.622  HT ready = 1
+   1.622  U24 = 03  RY1=1 RY2=1 ES0=0 ES1=0
+   1.622  send 7400
 unknown instruction: none
 
 ===== vent_lock_lv
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 74FF
-   1.366  vent locked = 1
-   1.366  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   1.440  ## start-up finished
-   1.680  ## receive 6304
-   1.690  HT ready = 1
-   1.690  U24 = 03  RY1=1 RY2=1 ES0=0 ES1=0
-   1.690  send 7401
-   2.070  ## receive 4404
-   2.085  LV mode = 1
-   2.460  ## inputs F3: both VENT LOCK inputs pulled to 0 V in LV mode
-   2.495  vent locked = 0
-   2.880  ## receive 6301
-   2.895  HT ready = 0
-   2.895  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   3.270  ## receive 6304
-   3.660  ## receive 4402
-   3.670  LV mode = 0
-   4.050  ## receive 6304
-   4.059  HT ready = 1
-   4.059  U24 = 03  RY1=1 RY2=1 ES0=0 ES1=0
-   4.059  send 7400
+   1.330  ## receive 6000
+   1.348  send 74FF
+   1.348  vent locked = 1
+   1.348  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   1.410  ## start-up finished
+   1.610  ## receive 6304
+   1.622  HT ready = 1
+   1.622  U24 = 03  RY1=1 RY2=1 ES0=0 ES1=0
+   1.622  send 7401
+   1.940  ## receive 4404
+   1.952  LV mode = 1
+   2.270  ## inputs F3: both VENT LOCK inputs pulled to 0 V in LV mode
+   2.341  vent locked = 0
+   2.620  ## receive 6301
+   2.631  HT ready = 0
+   2.631  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   2.950  ## receive 6304
+   3.280  ## receive 4402
+   3.291  LV mode = 0
+   3.610  ## receive 6304
+   3.621  HT ready = 1
+   3.621  U24 = 03  RY1=1 RY2=1 ES0=0 ES1=0
+   3.621  send 7400
 unknown instruction: none
 
 ===== esitf
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 75FF
-   1.366  send 7520
-   1.366  send 5A00
-   1.366  ESITF channel = 1
-   1.366  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   1.366  send 7590 (tried 2 times, queue full)
-   1.440  ## start-up finished
-   1.680  ## inputs EF: CH1 asks for external scan
-   1.716  send 7521
-   1.716  send 7590
-   1.716  ESITF external scan = 1
-   1.716  U21 = 08  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=1 LSP_EN=0
-   1.716  send 5A01
-   2.100  ## receive 5A04
-   2.115  send 7504
-   2.490  ## inputs FF: CH1 released
-   2.522  send 7520
-   2.522  send 5A00
-   2.522  send 7590
-   2.910  ## receive 5A02
-   2.925  ESITF external scan = 0
-   2.925  send 7502
-   3.300  ## inputs DF: CH2 asks
-   3.328  send 7522
-   3.328  ESITF channel = 2
-   3.329  U24 = 08  RY1=0 RY2=0 ES0=0 ES1=1
-   3.329  send 7591
-   3.329  ESITF external scan = 1
-   3.329  send 5A01
-   3.720  ## receive 5A04
-   3.735  send 7504
-   4.110  ## inputs FF: CH2 released
-   4.148  send 7520
-   4.148  send 5A00
-   4.148  ESITF channel = 1
-   4.148  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   4.148  send 7590
-   4.530  ## receive 5A02
-   4.544  ESITF external scan = 0
-   4.544  send 7502
-   4.920  ## inputs BF: CH3 asks
-   4.954  send 7524
-   4.954  ESITF channel = 3
-   4.954  U24 = 04  RY1=0 RY2=0 ES0=1 ES1=0
-   4.954  send 7592
-   4.955  ESITF external scan = 1
-   4.955  send 5A01
-   5.340  ## receive 5A04
-   5.355  send 7504
-   5.730  ## inputs FF: released
-   5.761  send 7520
-   5.761  send 5A00
-   5.761  ESITF channel = 1
-   5.761  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   5.761  send 7590
-   6.150  ## receive 5A02
-   6.164  ESITF external scan = 0
-   6.165  send 7502
+   1.330  ## receive 6000
+   1.348  send 75FF
+   1.348  send 7520
+   1.348  send 5A00
+   1.348  ESITF channel = 1
+   1.348  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   1.348  send 7590 (tried 2 times, queue full)
+   1.410  ## start-up finished
+   1.610  ## inputs EF: CH1 asks for external scan
+   1.663  send 7521
+   1.663  send 7590
+   1.663  ESITF external scan = 1
+   1.663  U21 = 08  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=1 LSP_EN=0
+   1.663  send 5A01
+   1.960  ## receive 5A04
+   1.972  send 7504
+   2.290  ## inputs FF: CH1 released
+   2.341  send 7520
+   2.341  send 5A00
+   2.341  send 7590
+   2.640  ## receive 5A02
+   2.651  ESITF external scan = 0
+   2.651  send 7502
+   2.970  ## inputs DF: CH2 asks
+   3.044  send 7522
+   3.044  ESITF channel = 2
+   3.044  U24 = 08  RY1=0 RY2=0 ES0=0 ES1=1
+   3.044  send 7591
+   3.044  ESITF external scan = 1
+   3.044  send 5A01
+   3.320  ## receive 5A04
+   3.331  send 7504
+   3.650  ## inputs FF: CH2 released
+   3.722  send 7520
+   3.722  send 5A00
+   3.722  ESITF channel = 1
+   3.722  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   3.722  send 7590
+   4.000  ## receive 5A02
+   4.012  ESITF external scan = 0
+   4.012  send 7502
+   4.330  ## inputs BF: CH3 asks
+   4.399  send 7524
+   4.400  ESITF channel = 3
+   4.400  U24 = 04  RY1=0 RY2=0 ES0=1 ES1=0
+   4.400  send 7592
+   4.400  ESITF external scan = 1
+   4.400  send 5A01
+   4.680  ## receive 5A04
+   4.691  send 7504
+   5.010  ## inputs FF: released
+   5.077  send 7520
+   5.077  send 5A00
+   5.077  ESITF channel = 1
+   5.077  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   5.078  send 7590
+   5.360  ## receive 5A02
+   5.372  ESITF external scan = 0
+   5.372  send 7502
 unknown instruction: none
 
 ===== esitf_two_channels
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 75FF
-   1.366  send 7520
-   1.366  send 5A00
-   1.366  ESITF channel = 1
-   1.366  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   1.366  send 7590 (tried 2 times, queue full)
-   1.440  ## start-up finished
-   1.680  ## inputs CF: CH1 and CH2 ask together
-   1.716  send 7523
-   1.716  send 7590
-   1.716  ESITF external scan = 1
-   1.716  U21 = 08  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=1 LSP_EN=0
-   1.716  send 5A01
-   2.100  ## receive 5A04
-   2.115  send 7504
-   2.490  ## inputs DF: CH1 released, CH2 still asks
-   2.522  send 7522
-   2.522  send 5A00
-   2.522  ESITF channel = 2
-   2.522  U24 = 08  RY1=0 RY2=0 ES0=0 ES1=1
-   2.522  send 7591
-   2.910  ## receive 5A02
-   2.925  ESITF external scan = 0
-   2.925  send 7502
+   1.330  ## receive 6000
+   1.348  send 75FF
+   1.348  send 7520
+   1.348  send 5A00
+   1.348  ESITF channel = 1
+   1.348  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   1.348  send 7590 (tried 2 times, queue full)
+   1.410  ## start-up finished
+   1.610  ## inputs CF: CH1 and CH2 ask together
+   1.663  send 7523
+   1.663  send 7590
+   1.663  ESITF external scan = 1
+   1.663  U21 = 08  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=1 LSP_EN=0
+   1.663  send 5A01
+   1.960  ## receive 5A04
+   1.972  send 7504
+   2.290  ## inputs DF: CH1 released, CH2 still asks
+   2.341  send 7522
+   2.341  send 5A00
+   2.341  ESITF channel = 2
+   2.341  U24 = 08  RY1=0 RY2=0 ES0=0 ES1=1
+   2.341  send 7591
+   2.640  ## receive 5A02
+   2.651  ESITF external scan = 0
+   2.651  send 7502
 unknown instruction: none
 
 ===== esitf_from_pc
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 75FF
-   1.366  send 7520
-   1.366  send 5A00
-   1.366  ESITF channel = 1
-   1.366  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   1.366  send 7590 (tried 2 times, queue full)
-   1.440  ## start-up finished
-   1.680  ## receive 7501
-   1.690  send 5A00
-   1.690  send 75EF
-   2.070  ## receive 7511
-   2.079  ESITF channel = 2
-   2.079  U24 = 08  RY1=0 RY2=0 ES0=0 ES1=1
-   2.079  send 7591
-   2.460  ## inputs DF: CH2 asks
-   2.495  send 7522
-   2.495  send 7591
-   2.495  ESITF external scan = 1
-   2.496  U21 = 08  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=1 LSP_EN=0
-   2.496  send 5A01
-   2.880  ## receive 5A04
-   2.895  send 7504
-   3.270  ## receive 7512
-   3.284  ESITF channel = 3
-   3.285  U24 = 04  RY1=0 RY2=0 ES0=1 ES1=0
-   3.285  send 7592
-   3.660  ## receive 7500
-   3.675  send 5A00
-   4.050  ## receive 5A02
-   4.064  ESITF external scan = 0
-   4.064  send 7502
-   4.440  ## receive 7501
-   4.455  ESITF external scan = 1
-   4.455  send 5A01
-   4.830  ## receive 5A04
-   4.845  send 7504
+   1.330  ## receive 6000
+   1.348  send 75FF
+   1.348  send 7520
+   1.348  send 5A00
+   1.348  ESITF channel = 1
+   1.348  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   1.348  send 7590 (tried 2 times, queue full)
+   1.410  ## start-up finished
+   1.610  ## receive 7501
+   1.621  send 5A00
+   1.621  send 75EF
+   1.940  ## receive 7511
+   1.951  ESITF channel = 2
+   1.951  U24 = 08  RY1=0 RY2=0 ES0=0 ES1=1
+   1.951  send 7591
+   2.270  ## inputs DF: CH2 asks
+   2.341  send 7522
+   2.341  send 7591
+   2.341  ESITF external scan = 1
+   2.341  U21 = 08  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=1 LSP_EN=0
+   2.341  send 5A01
+   2.620  ## receive 5A04
+   2.632  send 7504
+   2.950  ## receive 7512
+   2.962  ESITF channel = 3
+   2.962  U24 = 04  RY1=0 RY2=0 ES0=1 ES1=0
+   2.962  send 7592
+   3.280  ## receive 7500
+   3.291  send 5A00
+   3.610  ## receive 5A02
+   3.621  ESITF external scan = 0
+   3.621  send 7502
+   3.940  ## receive 7501
+   3.951  ESITF external scan = 1
+   3.951  send 5A01
+   4.270  ## receive 5A04
+   4.281  send 7504
 unknown instruction: none
 
 ===== esitf_active_at_boot
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 75FF
-   1.366  send 7521
-   1.366  send 5A00
-   1.366  ESITF channel = 1
-   1.366  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
-   1.366  send 7590 (tried 2 times, queue full)
-   1.393  send 7521
-   1.394  send 7590
-   1.394  ESITF external scan = 1
-   1.394  U21 = 08  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=1 LSP_EN=0
-   1.394  send 5A01
-   1.440  ## start-up finished
-   1.680  ## CH1 was already asking at start-up
+   1.330  ## receive 6000
+   1.348  send 75FF
+   1.348  send 7521
+   1.348  send 5A00
+   1.348  ESITF channel = 1
+   1.348  U24 = 00  RY1=0 RY2=0 ES0=0 ES1=0
+   1.348  send 7590 (tried 2 times, queue full)
+   1.387  send 7521
+   1.387  send 7590
+   1.387  ESITF external scan = 1
+   1.387  U21 = 08  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=1 LSP_EN=0
+   1.387  send 5A01
+   1.410  ## start-up finished
+   1.610  ## CH1 was already asking at start-up
 unknown instruction: none
 
 ===== pcd
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 73FF
-   1.366  send 7302
-   1.366  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
-   1.366  send 76FF
-   1.366  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
-   1.440  ## start-up finished
-   1.680  ## receive 7301
-   1.690  U20 = 02  PCD relay off (cup out)=0 DMASW line high=1
-   2.070  ## inputs FE: cup reports in
-   2.105  send 7304
-   2.106  PCD state = 2
-   2.106  U20 = 00  PCD relay off (cup out)=0 DMASW line high=0
-   2.490  ## receive 7300
-   2.505  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
-   2.509  send 7314
-   2.509  send 73EF
-   2.509  PCD state = 1
-   2.880  ## inputs FF: cup reports out
-   2.912  send 7302
-   2.912  PCD state = 0
-   2.912  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
-   3.300  ## inputs FE: cup moved in by hand
-   3.328  send 7314
-   3.328  PCD state = 1
-   3.328  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
-   3.720  ## receive 7301
-   3.735  send 73EF
-   4.110  ## inputs FF: cup out
-   4.148  send 7302
-   4.148  PCD state = 0
-   4.148  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
+   1.330  ## receive 6000
+   1.348  send 73FF
+   1.348  send 7302
+   1.348  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
+   1.348  send 76FF
+   1.348  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
+   1.410  ## start-up finished
+   1.610  ## receive 7301
+   1.622  U20 = 02  PCD relay off (cup out)=0 DMASW line high=1
+   1.940  ## inputs FE: cup reports in
+   2.014  send 7304
+   2.015  PCD state = 2
+   2.015  U20 = 00  PCD relay off (cup out)=0 DMASW line high=0
+   2.290  ## receive 7300
+   2.302  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
+   2.316  send 7314
+   2.316  send 73EF
+   2.316  PCD state = 1
+   2.620  ## inputs FF: cup reports out
+   2.692  send 7302
+   2.692  PCD state = 0
+   2.692  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
+   2.970  ## inputs FE: cup moved in by hand
+   3.044  send 7314
+   3.044  PCD state = 1
+   3.044  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
+   3.320  ## receive 7301
+   3.331  send 73EF
+   3.650  ## inputs FF: cup out
+   3.722  send 7302
+   3.722  PCD state = 0
+   3.722  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
 unknown instruction: none
 
 ===== pcd_stuck
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 73FF
-   1.366  send 7302
-   1.366  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
-   1.366  send 76FF
-   1.366  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
-   1.440  ## start-up finished
-   1.680  ## receive 7301
-   1.690  U20 = 02  PCD relay off (cup out)=0 DMASW line high=1
-   2.070  ## cup never reports in, 20 s
-  21.870  ## inputs FE: cup in
-  21.899  send 7304
-  21.899  PCD state = 2
-  21.899  U20 = 00  PCD relay off (cup out)=0 DMASW line high=0
-  22.290  ## receive 7300
-  22.305  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
-  22.315  send 7314
-  22.316  send 73EF
-  22.316  PCD state = 1
-  22.680  ## cup stays in, 20 s
+   1.330  ## receive 6000
+   1.348  send 73FF
+   1.348  send 7302
+   1.348  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
+   1.348  send 76FF
+   1.348  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
+   1.410  ## start-up finished
+   1.610  ## receive 7301
+   1.622  U20 = 02  PCD relay off (cup out)=0 DMASW line high=1
+   1.940  ## cup never reports in, 20 s
+  18.440  ## inputs FE: cup in
+  18.508  send 7304
+  18.508  PCD state = 2
+  18.508  U20 = 00  PCD relay off (cup out)=0 DMASW line high=0
+  18.790  ## receive 7300
+  18.802  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
+  18.809  send 7314
+  18.809  send 73EF
+  18.809  PCD state = 1
+  19.120  ## cup stays in, 20 s
 unknown instruction: none
 
 ===== dmasw
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 76FF
-   1.366  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
-   1.440  ## start-up finished
-   1.680  ## receive 7600
-   1.689  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
-   2.070  ## receive 7601
-   2.079  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
+   1.330  ## receive 6000
+   1.348  send 76FF
+   1.348  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
+   1.410  ## start-up finished
+   1.610  ## receive 7600
+   1.622  U20 = 01  PCD relay off (cup out)=1 DMASW line high=0
+   1.940  ## receive 7601
+   1.952  U20 = 03  PCD relay off (cup out)=1 DMASW line high=1
 unknown instruction: none
 
 ===== bcx_modes
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 72FF
-   1.366  DAC hor gain    0
-   1.366  DAC hor offset  2048
-   1.366  DAC hor gain    4095
-   1.366  DAC vert offset 2048
-   1.366  DAC vert gain   4095
-   1.366  send 720202
-   1.366  send 72030080
-   1.367  send 72000002
-   1.367  F857 = 1
-   1.440  ## start-up finished
-   1.680  ## receive 72000001
-   1.699  self-requested scan (F831) = 1
-   1.699  send 5A01
-   2.070  ## receive 5A04
-   2.085  send 72000004
-   2.460  ## receive 72010001
-   2.479  send 7292086D
-   2.479  send 72930840
-   2.480  DAC hor offset  2157
-   2.480  DAC hor gain    0
-   2.480  DAC vert offset 2112
-   2.480  DAC vert gain   0
-   2.480  send 72010081
-   2.850  ## receive 72010000
-   2.869  send 729207F8
-   2.869  send 72910701
-   2.869  send 7293084F
-   2.869  U21 = 10  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=1
-   2.869  DAC hor offset  2040
-   2.870  DAC vert offset 2127
-   2.870  DAC vert gain   1793
-   2.870  send 72010080
-   3.240  ## receive 72010002
-   3.254  send 72900005
-   3.254  send 7292086D
-   3.254  send 72910007
-   3.254  send 72930840
-   3.254  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   3.254  DAC hor offset  2157
-   3.254  DAC hor gain    5
-   3.255  DAC vert offset 2112
-   3.255  DAC vert gain   7
-   3.255  send 72010082
-   3.630  ## receive 72020001
-   3.649  U21 = 01  XRAY1_2=1 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   3.649  send 720204
-   4.020  ## receive 72020000
-   4.039  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   4.039  send 720202
-   4.410  ## receive 72030001
-   4.429  U21 = 06  XRAY1_2=0 RM1_2=1 LSP=1 EXT_SCAN=0 LSP_EN=0
-   4.429  send 72030081
-   4.800  ## receive 72030002
-   4.819  U21 = 04  XRAY1_2=0 RM1_2=0 LSP=1 EXT_SCAN=0 LSP_EN=0
-   4.819  send 72030082
-   5.190  ## receive 72030000
-   5.209  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   5.209  send 72030080
-   5.580  ## receive 72000000
-   5.599  send 72030080
-   5.599  send 5A00
-   5.970  ## receive 5A02
-   5.979  self-requested scan (F831) = 0
-   5.979  send 72000002
+   1.330  ## receive 6000
+   1.348  send 72FF
+   1.348  DAC hor gain    0
+   1.348  DAC hor offset  2048
+   1.348  DAC hor gain    4095
+   1.348  DAC vert offset 2048
+   1.348  DAC vert gain   4095
+   1.348  send 720202
+   1.348  send 72030080
+   1.349  send 72000002
+   1.349  F857 = 1
+   1.410  ## start-up finished
+   1.610  ## receive 72000001
+   1.626  self-requested scan (F831) = 1
+   1.626  send 5A01
+   1.940  ## receive 5A04
+   1.951  send 72000004
+   2.270  ## receive 72010001
+   2.286  send 7292086D
+   2.286  send 72930840
+   2.286  DAC hor offset  2157
+   2.286  DAC hor gain    0
+   2.287  DAC vert offset 2112
+   2.287  DAC vert gain   0
+   2.287  send 72010081
+   2.600  ## receive 72010000
+   2.615  send 729207F8
+   2.616  send 72910701
+   2.616  send 7293084F
+   2.616  U21 = 10  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=1
+   2.616  DAC hor offset  2040
+   2.616  DAC vert offset 2127
+   2.616  DAC vert gain   1793
+   2.616  send 72010080
+   2.930  ## receive 72010002
+   2.946  send 72900005
+   2.946  send 7292086D
+   2.947  send 72910007
+   2.947  send 72930840
+   2.947  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
+   2.947  DAC hor offset  2157
+   2.947  DAC hor gain    5
+   2.947  DAC vert offset 2112
+   2.947  DAC vert gain   7
+   2.947  send 72010082
+   3.260  ## receive 72020001
+   3.276  U21 = 01  XRAY1_2=1 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
+   3.276  send 720204
+   3.590  ## receive 72020000
+   3.606  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
+   3.606  send 720202
+   3.920  ## receive 72030001
+   3.936  U21 = 06  XRAY1_2=0 RM1_2=1 LSP=1 EXT_SCAN=0 LSP_EN=0
+   3.936  send 72030081
+   4.250  ## receive 72030002
+   4.266  U21 = 04  XRAY1_2=0 RM1_2=0 LSP=1 EXT_SCAN=0 LSP_EN=0
+   4.266  send 72030082
+   4.580  ## receive 72030000
+   4.595  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
+   4.595  send 72030080
+   4.910  ## receive 72000000
+   4.926  send 72030080
+   4.926  send 5A00
+   5.240  ## receive 5A02
+   5.252  self-requested scan (F831) = 0
+   5.252  send 72000002
 unknown instruction: none
 
 ===== bcx_geometry
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 72FF
-   1.366  DAC hor gain    0
-   1.366  DAC hor offset  2048
-   1.366  DAC hor gain    4095
-   1.366  DAC vert offset 2048
-   1.366  DAC vert gain   4095
-   1.366  send 720202
-   1.366  send 72030080
-   1.367  send 72000002
-   1.367  F857 = 1
-   1.440  ## start-up finished
-   1.680  ## receive 72000001
-   1.699  self-requested scan (F831) = 1
-   1.699  send 5A01
-   2.070  ## receive 5A04
-   2.085  send 72000004
-   2.460  ## spot at pixel 319,239 (centre)
-   2.460  ## receive 9900013F
-   2.850  ## receive 9901013F
-   3.240  ## receive 9A0000EF
-   3.630  ## receive 9A0100EF
-   4.020  ## receive 72010001
-   4.034  send 7292086D
-   4.034  send 72930840
-   4.034  DAC hor offset  2157
-   4.034  DAC hor gain    0
-   4.034  DAC vert offset 2112
-   4.034  DAC vert gain   0
-   4.034  send 72010081
-   4.410  ## spot at pixel 0,0 (top left)
-   4.410  ## receive 99000000
-   4.800  ## receive 99010000
-   5.190  ## receive 9A000000
-   5.580  ## receive 9A010000
-   5.970  ## receive 72010001
-   5.984  send 72920153
-   5.984  send 72930028
-   5.984  DAC hor offset  339
-   5.985  DAC vert offset 40
-   5.985  send 72010081
-   6.360  ## spot at pixel 639,479 (bottom right)
-   6.360  ## receive 9900027F
-   6.750  ## receive 9901027F
-   7.140  ## receive 9A0001DF
-   7.530  ## receive 9A0101DF
-   7.920  ## receive 72010001
-   7.933  send 72920F8D
-   7.934  send 72931060
-   7.934  DAC hor offset  3981
-   7.934  DAC vert offset 96
-   7.934  send 72010081
-   8.310  ## area x 0-639, y 0-479
-   8.310  ## receive 99000000
-   8.700  ## receive 9901027F
-   9.090  ## receive 9A000000
-   9.480  ## receive 9A0101DF
-   9.870  ## receive 72010002
-   9.884  send 72900D48
-   9.884  send 72920872
-   9.884  send 72910ED8
-   9.884  send 72930848
-   9.885  DAC hor offset  2162
-   9.885  DAC hor gain    3400
-   9.885  DAC vert offset 2120
-   9.885  DAC vert gain   3800
-   9.885  send 72010082
-  10.260  ## area x 160-479, y 120-359
-  10.260  ## receive 990000A0
-  10.650  ## receive 990101DF
-  11.040  ## receive 9A000078
-  11.430  ## receive 9A010167
-  11.820  ## receive 72010002
-  11.834  send 729006A4
-  11.834  send 72920872
-  11.834  send 7291076C
-  11.834  send 72930848
-  11.834  DAC hor gain    1700
-  11.835  DAC vert gain   1900
-  11.835  send 72010082
-  12.210  ## area x 0-319, y 0-239
-  12.210  ## receive 99000000
-  12.600  ## receive 9901013F
-  12.990  ## receive 9A000000
-  13.380  ## receive 9A0100EF
-  13.770  ## receive 72010002
-  13.784  send 729006A4
-  13.784  send 729204E3
-  13.784  send 7291076C
-  13.784  send 72930439
-  13.784  DAC hor offset  1251
-  13.784  DAC vert offset 1081
-  13.784  send 72010082
-  14.160  ## line at y 0
-  14.160  ## receive 9A000000
-  14.550  ## receive 72010000
-  14.564  send 7292FFE0
-  14.564  send 72910701
-  14.564  send 7293084F
-  14.564  U21 = 10  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=1
-  14.564  DAC hor offset  4064
-  14.564  DAC hor gain    0
-  14.564  DAC vert offset 2127
-  14.564  DAC vert gain   1793
-  14.564  send 72010080
-  14.940  ## line at y 239
-  14.940  ## receive 9A0000EF
-  15.330  ## receive 72010000
-  15.344  send 729207F8
-  15.344  send 72910701
-  15.344  send 7293084F
-  15.344  DAC hor offset  2040
-  15.345  send 72010080
-  15.720  ## line at y 479
-  15.720  ## receive 9A0001DF
-  16.110  ## receive 72010000
-  16.124  send 72921018
-  16.124  send 72910701
-  16.124  send 7293084F
-  16.124  DAC hor offset  24
-  16.125  send 72010080
-  16.500  ## receive 72040001
-  16.514  line speed set = 1
-  16.890  ## receive 72010000
-  16.903  send 72921018
-  16.903  send 72910701
-  16.903  send 7293084F
-  16.904  send 72010080
+   1.330  ## receive 6000
+   1.348  send 72FF
+   1.348  DAC hor gain    0
+   1.348  DAC hor offset  2048
+   1.348  DAC hor gain    4095
+   1.348  DAC vert offset 2048
+   1.348  DAC vert gain   4095
+   1.348  send 720202
+   1.348  send 72030080
+   1.349  send 72000002
+   1.349  F857 = 1
+   1.410  ## start-up finished
+   1.610  ## receive 72000001
+   1.626  self-requested scan (F831) = 1
+   1.626  send 5A01
+   1.940  ## receive 5A04
+   1.951  send 72000004
+   2.270  ## spot at pixel 319,239 (centre)
+   2.270  ## receive 9900013F
+   2.600  ## receive 9901013F
+   2.930  ## receive 9A0000EF
+   3.260  ## receive 9A0100EF
+   3.590  ## receive 72010001
+   3.606  send 7292086D
+   3.606  send 72930840
+   3.607  DAC hor offset  2157
+   3.607  DAC hor gain    0
+   3.607  DAC vert offset 2112
+   3.607  DAC vert gain   0
+   3.607  send 72010081
+   3.920  ## spot at pixel 0,0 (top left)
+   3.920  ## receive 99000000
+   4.250  ## receive 99010000
+   4.580  ## receive 9A000000
+   4.910  ## receive 9A010000
+   5.240  ## receive 72010001
+   5.256  send 72920153
+   5.256  send 72930028
+   5.256  DAC hor offset  339
+   5.256  DAC vert offset 40
+   5.257  send 72010081
+   5.570  ## spot at pixel 639,479 (bottom right)
+   5.570  ## receive 9900027F
+   5.900  ## receive 9901027F
+   6.230  ## receive 9A0001DF
+   6.560  ## receive 9A0101DF
+   6.890  ## receive 72010001
+   6.906  send 72920F8D
+   6.906  send 72931060
+   6.906  DAC hor offset  3981
+   6.906  DAC vert offset 96
+   6.906  send 72010081
+   7.220  ## area x 0-639, y 0-479
+   7.220  ## receive 99000000
+   7.550  ## receive 9901027F
+   7.880  ## receive 9A000000
+   8.210  ## receive 9A0101DF
+   8.540  ## receive 72010002
+   8.556  send 72900D48
+   8.557  send 72920872
+   8.557  send 72910ED8
+   8.557  send 72930848
+   8.557  DAC hor offset  2162
+   8.557  DAC hor gain    3400
+   8.557  DAC vert offset 2120
+   8.557  DAC vert gain   3800
+   8.557  send 72010082
+   8.870  ## area x 160-479, y 120-359
+   8.870  ## receive 990000A0
+   9.200  ## receive 990101DF
+   9.530  ## receive 9A000078
+   9.860  ## receive 9A010167
+  10.190  ## receive 72010002
+  10.206  send 729006A4
+  10.206  send 72920872
+  10.206  send 7291076C
+  10.206  send 72930848
+  10.206  DAC hor gain    1700
+  10.206  DAC vert gain   1900
+  10.206  send 72010082
+  10.520  ## area x 0-319, y 0-239
+  10.520  ## receive 99000000
+  10.850  ## receive 9901013F
+  11.180  ## receive 9A000000
+  11.510  ## receive 9A0100EF
+  11.840  ## receive 72010002
+  11.856  send 729006A4
+  11.856  send 729204E3
+  11.856  send 7291076C
+  11.856  send 72930439
+  11.856  DAC hor offset  1251
+  11.856  DAC vert offset 1081
+  11.856  send 72010082
+  12.170  ## line at y 0
+  12.170  ## receive 9A000000
+  12.500  ## receive 72010000
+  12.516  send 7292FFE0
+  12.516  send 72910701
+  12.516  send 7293084F
+  12.517  U21 = 10  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=1
+  12.517  DAC hor offset  4064
+  12.517  DAC hor gain    0
+  12.517  DAC vert offset 2127
+  12.517  DAC vert gain   1793
+  12.517  send 72010080
+  12.830  ## line at y 239
+  12.830  ## receive 9A0000EF
+  13.160  ## receive 72010000
+  13.176  send 729207F8
+  13.176  send 72910701
+  13.176  send 7293084F
+  13.176  DAC hor offset  2040
+  13.177  send 72010080
+  13.490  ## line at y 479
+  13.490  ## receive 9A0001DF
+  13.820  ## receive 72010000
+  13.835  send 72921018
+  13.836  send 72910701
+  13.836  send 7293084F
+  13.836  DAC hor offset  24
+  13.836  send 72010080
+  14.150  ## receive 72040001
+  14.166  line speed set = 1
+  14.480  ## receive 72010000
+  14.496  send 72921018
+  14.496  send 72910701
+  14.496  send 7293084F
+  14.497  send 72010080
 unknown instruction: none
 
 ===== bcx_adjust
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.366  send 72FF
-   1.366  DAC hor gain    0
-   1.366  DAC hor offset  2048
-   1.366  DAC hor gain    4095
-   1.366  DAC vert offset 2048
-   1.366  DAC vert gain   4095
-   1.366  send 720202
-   1.366  send 72030080
-   1.367  send 72000002
-   1.367  F857 = 1
-   1.440  ## start-up finished
-   1.680  ## receive 72000001
-   1.699  self-requested scan (F831) = 1
-   1.699  send 5A01
-   2.070  ## receive 5A04
-   2.085  send 72000004
-   2.460  ## receive 721003E8
-   2.479  DAC hor gain    1000
-   2.479  send 729003E8
-   2.850  ## receive 72200005
-   2.869  DAC hor gain    1005
-   2.869  send 729003ED
-   3.240  ## receive 722000FB
-   3.259  DAC hor gain    1256
-   3.259  send 729004E8
-   3.630  ## receive 721103E8
-   3.649  DAC vert gain   1000
-   3.649  send 729103E8
-   4.020  ## receive 72210005
-   4.040  DAC vert gain   1005
-   4.040  send 729103ED
-   4.410  ## receive 722100FB
-   4.429  DAC vert gain   1000
-   4.429  send 729103E8
-   4.800  ## receive 721207D0
-   4.820  DAC hor offset  2000
-   4.820  send 729207D0
-   5.190  ## receive 722200FB
-   5.209  DAC hor offset  2251
-   5.209  send 729208CB
-   5.580  ## receive 72130834
-   5.600  DAC vert offset 2100
-   5.600  send 72930834
-   5.970  ## receive 722300FB
-   5.989  DAC vert offset 2095
-   5.989  send 7293082F
-   6.360  ## receive 72101388
-   6.379  DAC hor gain    904
-   6.379  send 72901388
-   6.750  ## receive 7210FFF0
-   6.769  DAC hor gain    4080
-   6.769  send 7290FFF0
+   1.330  ## receive 6000
+   1.348  send 72FF
+   1.348  DAC hor gain    0
+   1.348  DAC hor offset  2048
+   1.348  DAC hor gain    4095
+   1.348  DAC vert offset 2048
+   1.348  DAC vert gain   4095
+   1.348  send 720202
+   1.348  send 72030080
+   1.349  send 72000002
+   1.349  F857 = 1
+   1.410  ## start-up finished
+   1.610  ## receive 72000001
+   1.626  self-requested scan (F831) = 1
+   1.626  send 5A01
+   1.940  ## receive 5A04
+   1.951  send 72000004
+   2.270  ## receive 721003E8
+   2.286  DAC hor gain    1000
+   2.286  send 729003E8
+   2.600  ## receive 72200005
+   2.616  DAC hor gain    1005
+   2.616  send 729003ED
+   2.930  ## receive 722000FB
+   2.945  DAC hor gain    1256
+   2.945  send 729004E8
+   3.260  ## receive 721103E8
+   3.276  DAC vert gain   1000
+   3.276  send 729103E8
+   3.590  ## receive 72210005
+   3.606  DAC vert gain   1005
+   3.606  send 729103ED
+   3.920  ## receive 722100FB
+   3.936  DAC vert gain   1000
+   3.936  send 729103E8
+   4.250  ## receive 721207D0
+   4.266  DAC hor offset  2000
+   4.266  send 729207D0
+   4.580  ## receive 722200FB
+   4.596  DAC hor offset  2251
+   4.596  send 729208CB
+   4.910  ## receive 72130834
+   4.926  DAC vert offset 2100
+   4.926  send 72930834
+   5.240  ## receive 722300FB
+   5.256  DAC vert offset 2095
+   5.256  send 7293082F
+   5.570  ## receive 72101388
+   5.586  DAC hor gain    904
+   5.586  send 72901388
+   5.900  ## receive 7210FFF0
+   5.916  DAC hor gain    4080
+   5.916  send 7290FFF0
 unknown instruction: none
 
 ===== messages_ignored_when_switch_off
    0.001  DAC vert gain   0
    0.001  DAC vert offset 0
    0.001  U21 = 00  XRAY1_2=0 RM1_2=0 LSP=0 EXT_SCAN=0 LSP_EN=0
-   1.350  ## receive 6000
-   1.440  ## start-up finished
-   1.680  ## receive 72000001
-   2.070  ## receive 7301
-   2.460  ## receive 6304
-   2.850  ## receive 7501
-   3.240  ## receive 7601
+   1.330  ## receive 6000
+   1.410  ## start-up finished
+   1.610  ## receive 72000001
+   1.940  ## receive 7301
+   2.270  ## receive 6304
+   2.600  ## receive 7501
+   2.930  ## receive 7601
 unknown instruction: none
 

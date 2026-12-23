@@ -1,0 +1,35 @@
+9 s after power-on: 6000 sent by EOS: False   ACU started: False
+HT READY is reported before the PC program has started         FIS:6304   EOS:4802   EOS:4902   EOS:4802
+PC sends the kV (0000 with code 0A), as at its start           FIS:000A   EOS:4704   EVAC:6301   EOS:6000   ACU:74FF   EVAC:6700   EOS:4704   ACU:75FF   EOS:90000800   ACU:7520   EOS:4804   ACU:5A00   EOS:5A02   ACU:7590   ACU:7590   EOS:1F0000C7   EOS:68002788   EOS:8A000800   EOS:8B000800   HT:800A   EOS:4802   EOS:4802   HT:826C   HT:836C   EOS:4702
+Start: options found (BCX, PCD, VSITF, ESITF, DMASW): [0, 0, 1, 1, 0]
+
+Vent lock (EVAC keeps the block in F83F)
+EVAC vent block = 0
+HT READY contacts closed: 0   <- 6304 came before the ACU had started: no block and no HT READY contact until the next 6304
+HT READY, lock inputs open                                     FIS:6304   ACU:7401   EVAC:7404
+EVAC vent block = 1
+external unit releases the lock                                ACU:7400   EVAC:7402
+EVAC vent block = 0
+external unit locks again                                      ACU:7401   EVAC:7404
+EVAC vent block = 1
+RESET pressed on the EVAC board                                EVAC:6300   EVAC:78FF   FIS:7800   EVAC:7880
+EVAC vent block = 0
+HT READY again                                                 FIS:6304
+EVAC vent block = 0  <- the lock is still set at AT16
+
+External scan
+device on CH1 pulls EXT SCAN ENA low                           ACU:7521   ACU:7590   ACU:5A01   EOS:5A04   ACU:7504
+ACU switch external = 1
+PC changes the scan mode (4B01)                                FIS:4B01   EOS:4B81
+ACU switch external = 1  <- EOS has left external scan without a message
+PC sends 7501                                                  FIS:7501   ACU:5A01   EOS:5A04   ACU:7504
+device lets go                                                 ACU:7520   ACU:5A00   EOS:5A02   ACU:7590   ACU:7502
+ACU switch external = 1
+
+ACU board fails or is unplugged while running
+bytes on the wire from 1 to 3 s after: 750 senders ['AUTO205', 'EOS134', 'EVAC201', 'FIS314', 'HT121']
+data messages in that time: 0
+version request to EVAC is answered: False
+after the ACU is back: True   options: [0, 0, 0, 0, 0]
+next kV change                                                 FIS:000B   EOS:4704   EOS:6000   ACU:74FF   EOS:4704   ACU:75FF   EOS:90000800   ACU:7520   EOS:4804   ACU:5A00   EOS:5A02   ACU:7590   ACU:7590   EOS:1F0000C7   EOS:68002788   EOS:8A000800   EOS:8B000800   HT:800B
+options: [0, 0, 1, 1, 0]

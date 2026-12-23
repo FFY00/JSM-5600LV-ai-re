@@ -5,6 +5,7 @@
 #ifdef BUSLOG
 #include <stdio.h>
 #endif
+#define TMR_FULL   /* TMR1 is cleared by compare B (TCR = 13), so the full timer model is needed */
 #include "../../../../Tools/h8338.h"
 int dip=0xff;        /* S1 as read, bit n = switch n+1, 0 = ON */
 int inputs=0xff;     /* U29: bit0 PCD in, bit2 RY3, bit3 RY4, bits 4-6 ES_SL0-2, 0 = active */

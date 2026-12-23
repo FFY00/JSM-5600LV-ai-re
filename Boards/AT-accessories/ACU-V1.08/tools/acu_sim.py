@@ -27,10 +27,14 @@ class Sim:
         """bus start-up as the slave firmware expects it from address 20"""
         s.bus(0xfa,wait=.05); s.bus(0xfb); s.bus(0x32); s.bus(0xfd); s.bus(0x32); s.bus(0x20); s.bus(0xfe)
     def token(s,n=1):
-        for _ in range(n): s.bus(0x32,wait=.06)
+        """give the ACU its turn; when it passes the turn on (state F3 again), the next board answers with 21"""
+        for _ in range(n):
+            t=s.L.emu_now(); s.L.acu_rx(0x32); s.run(.003)
+            while s.m(0xf821)!=0xf3 and s.L.emu_now()-t<.045: s.run(.0005)
+            s.L.acu_rx(0x21); s.run(max(.003,t+.05-s.L.emu_now()))
     def msg(s,*d,t=6):
         """data frame, as bytes; then give the ACU the token t times so that it can answer"""
-        s.note('receive '+bytes(d).hex().upper()); q=[len(d)]+list(d); s.bus(0xf1,*q,-sum(q)&255); s.token(t)
+        s.note('receive '+bytes(d).hex().upper()); q=[len(d)]+list(d); s.L.acu_rx(0x21); s.bus(0xf1,*q,-sum(q)&255); s.token(t)
     def inp(s,v,why): s.note('inputs %02X: %s'%(v,why)); s.set('inputs',v); s.token(7)
     def start(s):
         s.run(1); s.join(); s.token(2); s.msg(0x60,0x00,t=0)

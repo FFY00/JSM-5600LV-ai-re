@@ -1,6 +1,6 @@
 
 // ==== 0104 reset vec_RESET  callers: NONE
-    0108: r6 = sub_0354(r6)
+    0108: r6 = lowlevel_init_stub(r6)
     010e: if (r6l == 0) goto L0114
     0110: r6 = init_ram({r6h:r6l})
   L0114:
@@ -34,7 +34,7 @@
   L018e:
     018e: return
 
-// ==== 0190 sub_0190  callers: 39be 39da
+// ==== 0190 mul16_low  callers: 39be 39da
     01a2: return
 
 // ==== 01a4 mul16  callers: 3a98 3ace 397a 399e 3830 35c2 35e6 3618 364c 2c38 2c56 2c92 2cb0 21a6 21c2 21fc 2218 2072 208e 20c8 20e4
@@ -45,7 +45,7 @@
     0206: return
 
 // ==== 0214 sdiv32_16  callers: 3aa2 3ad8 383a 3622 3656
-    0216: r6 = sub_026a(r6)
+    0216: r6 = sdiv_make_positive(r6)
     0218: r6 = udiv32_16(r6)
     0222: if (L2.bit7 == 0) goto L0234
     0234: r6l = not(r6l) + 0x1
@@ -53,7 +53,7 @@
   L0234:
     0234: return
 
-// ==== 026a sub_026a  callers: 0216
+// ==== 026a sdiv_make_positive  callers: 0216
     026a: if (? >=s0: ?) goto L027c
   L027c:
     027e: if (r3h.bit7 == 0) goto L029e
@@ -96,7 +96,7 @@
     0340: if (r5l - 1 != 0) goto L0324
     0352: return
 
-// ==== 0354 sub_0354  callers: 0108
+// ==== 0354 lowlevel_init_stub  callers: 0108
     0356: return
 
 // ==== 035a tmr0_setup  callers: 2e78
@@ -107,135 +107,135 @@
     0384: TMR0_TCORB = B3l
     0394: return
 
-// ==== 0396 sub_0396  callers: NONE
+// ==== 0396 tmr0a_start  callers: NONE
     03a8: L16 = 0x0
     03ae: if (B1 == 0) goto L03f2
-    03b4: if (mf788.w == 0) goto L03bc
-    03ba: if (w:mf788.w != 255) goto L03f0
+    03b4: if (tmr0a_repeats.w == 0) goto L03bc
+    03ba: if (w:tmr0a_repeats.w != 255) goto L03f0
   L03bc:
     03be: L16 = 0x1
     03c0: asm: orc #h80,ccr
     03c2: TMR0_TCR.6 = 0
     03c6: asm: andc #h7f,ccr
-    03cc: mf784.w = B0
-    03d4: mf786.w = 0x1
-    03dc: mf788.w = B1
-    03e4: mf78a.w = A
+    03cc: tmr0a_period.w = B0
+    03d4: tmr0a_tick.w = 0x1
+    03dc: tmr0a_repeats.w = B1
+    03e4: tmr0a_callback.w = A
     03ea: TMR0_TCNT = 0x0
     03ec: TMR0_TCR.6 = 1
   L03f0:
     03f0: goto L0404
   L03f2:
     03f4: L16 = 0x1
-    03f8: mf788.w = 0x0
+    03f8: tmr0a_repeats.w = 0x0
     03fc: asm: orc #h80,ccr
     03fe: TMR0_TCR.6 = 0
     0402: asm: andc #h7f,ccr
   L0404:
     0416: return
 
-// ==== 0418 sub_0418  callers: NONE
+// ==== 0418 tmr0a_restart  callers: NONE
     042a: L16 = 0x0
     0430: if (B1 == 0) goto L0468
     0434: L16 = 0x1
     0436: asm: orc #h80,ccr
     0438: TMR0_TCR.6 = 0
     043c: asm: andc #h7f,ccr
-    0442: mf784.w = B0
-    044a: mf786.w = 0x1
-    0452: mf788.w = B1
-    045a: mf78a.w = A
+    0442: tmr0a_period.w = B0
+    044a: tmr0a_tick.w = 0x1
+    0452: tmr0a_repeats.w = B1
+    045a: tmr0a_callback.w = A
     0460: TMR0_TCNT = 0x0
     0462: TMR0_TCR.6 = 1
     0466: goto L047a
   L0468:
     046a: L16 = 0x1
-    046e: mf788.w = 0x0
+    046e: tmr0a_repeats.w = 0x0
     0472: asm: orc #h80,ccr
     0474: TMR0_TCR.6 = 0
     0478: asm: andc #h7f,ccr
   L047a:
     048c: return
 
-// ==== 048e sub_048e vec_CMI0A  callers: NONE
-    04a8: if (mf784.w >s mf786.w) goto L04d8
-    04ae: r6 = *mf78a.w(mf78a.w)
-    04b8: if (w:mf788.w >=s 255) goto L04ce
-    04c0: mf788.w = mf788.w - 1
-    04c6: if (mf788.w - 1 != 0) goto L04ce
+// ==== 048e tmr0a_irq vec_CMI0A  callers: NONE
+    04a8: if (tmr0a_period.w >s tmr0a_tick.w) goto L04d8
+    04ae: r6 = *tmr0a_callback.w(tmr0a_callback.w)
+    04b8: if (w:tmr0a_repeats.w >=s 255) goto L04ce
+    04c0: tmr0a_repeats.w = tmr0a_repeats.w - 1
+    04c6: if (tmr0a_repeats.w - 1 != 0) goto L04ce
     04c8: asm: orc #h80,ccr
     04ca: TMR0_TCR.6 = 0
   L04ce:
-    04d2: mf786.w = 0x1
+    04d2: tmr0a_tick.w = 0x1
     04d6: goto L04de
   L04d8:
-    04da: mf786.w = r5 + 1
+    04da: tmr0a_tick.w = r5 + 1
   L04de:
     04de: asm: orc #h80,ccr
     04e0: TMR0_TCSR.6 = 0
     04e4: asm: andc #h7f,ccr
     04f6: return
 
-// ==== 04f8 sub_04f8  callers: NONE
+// ==== 04f8 tmr0b_start  callers: NONE
     050a: L16 = 0x0
     0510: if (B1 == 0) goto L0550
-    0516: if (mf790.w == 0) goto L051e
-    051c: if (w:mf790.w != 255) goto L054e
+    0516: if (tmr0b_repeats.w == 0) goto L051e
+    051c: if (w:tmr0b_repeats.w != 255) goto L054e
   L051e:
     0520: L16 = 0x1
     0522: asm: orc #h80,ccr
     0524: TMR0_TCR.7 = 0
     0528: asm: andc #h7f,ccr
-    052e: mf78c.w = B0
-    0536: mf78e.w = 0x1
-    053e: mf790.w = B1
-    0546: mf792.w = A
+    052e: tmr0b_period.w = B0
+    0536: tmr0b_tick.w = 0x1
+    053e: tmr0b_repeats.w = B1
+    0546: tmr0b_callback.w = A
     054a: TMR0_TCR.7 = 1
   L054e:
     054e: goto L0562
   L0550:
     0552: L16 = 0x1
-    0556: mf790.w = 0x0
+    0556: tmr0b_repeats.w = 0x0
     055a: asm: orc #h80,ccr
     055c: TMR0_TCR.7 = 0
     0560: asm: andc #h7f,ccr
   L0562:
     0574: return
 
-// ==== 0576 sub_0576  callers: NONE
+// ==== 0576 tmr0b_restart  callers: NONE
     0588: L16 = 0x0
     058e: if (B1 == 0) goto L05c2
     0592: L16 = 0x1
     0594: asm: orc #h80,ccr
     0596: TMR0_TCR.7 = 0
     059a: asm: andc #h7f,ccr
-    05a0: mf78c.w = B0
-    05a8: mf78e.w = 0x1
-    05b0: mf790.w = B1
-    05b8: mf792.w = A
+    05a0: tmr0b_period.w = B0
+    05a8: tmr0b_tick.w = 0x1
+    05b0: tmr0b_repeats.w = B1
+    05b8: tmr0b_callback.w = A
     05bc: TMR0_TCR.7 = 1
     05c0: goto L05d4
   L05c2:
     05c4: L16 = 0x1
-    05c8: mf790.w = 0x0
+    05c8: tmr0b_repeats.w = 0x0
     05cc: asm: orc #h80,ccr
     05ce: TMR0_TCR.7 = 0
     05d2: asm: andc #h7f,ccr
   L05d4:
     05e6: return
 
-// ==== 05e8 sub_05e8 vec_CMI0B  callers: NONE
-    0602: if (mf78c.w >s mf78e.w) goto L0628
-    0608: r6 = *mf792.w(mf792.w)
-    0612: if (w:mf790.w >=s 255) goto L061e
-    061a: mf790.w = mf790.w - 1
+// ==== 05e8 tmr0b_irq vec_CMI0B  callers: NONE
+    0602: if (tmr0b_period.w >s tmr0b_tick.w) goto L0628
+    0608: r6 = *tmr0b_callback.w(tmr0b_callback.w)
+    0612: if (w:tmr0b_repeats.w >=s 255) goto L061e
+    061a: tmr0b_repeats.w = tmr0b_repeats.w - 1
   L061e:
-    0622: mf78e.w = 0x1
+    0622: tmr0b_tick.w = 0x1
     0626: goto L062e
   L0628:
-    062a: mf78e.w = r5 + 1
+    062a: tmr0b_tick.w = r5 + 1
   L062e:
-    0632: if (mf790.w != 0) goto L063a
+    0632: if (tmr0b_repeats.w != 0) goto L063a
     0634: asm: orc #h80,ccr
     0636: TMR0_TCR.7 = 0
   L063a:
@@ -255,23 +255,23 @@
 // ==== 0690 tmr1a_start  callers: 307e
     06a2: L16 = 0x0
     06a8: if (B1 == 0) goto L06ec
-    06ae: if (mf798.w == 0) goto L06b6
-    06b4: if (w:mf798.w != 255) goto L06ea
+    06ae: if (tmr1a_repeats.w == 0) goto L06b6
+    06b4: if (w:tmr1a_repeats.w != 255) goto L06ea
   L06b6:
     06b6: asm: orc #h80,ccr
     06b8: TMR1_TCR.6 = 0
     06bc: asm: andc #h7f,ccr
-    06c2: mf794.w = B0
-    06ca: mf796.w = 0x1
-    06d2: mf798.w = B1
-    06da: mf79a.w = A
+    06c2: tmr1a_period.w = B0
+    06ca: tmr1a_tick.w = 0x1
+    06d2: tmr1a_repeats.w = B1
+    06da: tmr1a_callback.w = A
     06e0: TMR1_TCNT = 0x0
     06e2: TMR1_TCR.6 = 1
     06e8: L16 = 0x1
   L06ea:
     06ea: goto L06fe
   L06ec:
-    06ee: mf798.w = 0x0
+    06ee: tmr1a_repeats.w = 0x0
     06f2: asm: orc #h80,ccr
     06f4: TMR1_TCR.6 = 0
     06f8: asm: andc #h7f,ccr
@@ -279,23 +279,23 @@
   L06fe:
     0710: return
 
-// ==== 0712 sub_0712  callers: NONE
+// ==== 0712 tmr1a_restart  callers: NONE
     0724: L16 = 0x0
     072a: if (B1 == 0) goto L0762
     072c: asm: orc #h80,ccr
     072e: TMR1_TCR.6 = 0
     0732: asm: andc #h7f,ccr
-    0738: mf794.w = B0
-    0740: mf796.w = 0x1
-    0748: mf798.w = B1
-    0750: mf79a.w = A
+    0738: tmr1a_period.w = B0
+    0740: tmr1a_tick.w = 0x1
+    0748: tmr1a_repeats.w = B1
+    0750: tmr1a_callback.w = A
     0756: TMR1_TCNT = 0x0
     0758: TMR1_TCR.6 = 1
     075e: L16 = 0x1
     0760: r6l = 0x1
     0760: goto L0774
   L0762:
-    0764: mf798.w = 0x0
+    0764: tmr1a_repeats.w = 0x0
     0768: asm: orc #h80,ccr
     076a: TMR1_TCR.6 = 0
     076e: asm: andc #h7f,ccr
@@ -306,44 +306,44 @@
     0784: return
 
 // ==== 0786 tmr1a_irq vec_CMI1A  callers: NONE
-    07a0: if (mf794.w >s mf796.w) goto L07d0
-    07a6: r6 = *mf79a.w(mf79a.w)
-    07b0: if (w:mf798.w >=s 255) goto L07c6
-    07b8: mf798.w = mf798.w - 1
-    07be: if (mf798.w - 1 != 0) goto L07c6
+    07a0: if (tmr1a_period.w >s tmr1a_tick.w) goto L07d0
+    07a6: r6 = *tmr1a_callback.w(tmr1a_callback.w)
+    07b0: if (w:tmr1a_repeats.w >=s 255) goto L07c6
+    07b8: tmr1a_repeats.w = tmr1a_repeats.w - 1
+    07be: if (tmr1a_repeats.w - 1 != 0) goto L07c6
     07c0: asm: orc #h80,ccr
     07c2: TMR1_TCR.6 = 0
   L07c6:
-    07ca: mf796.w = 0x1
+    07ca: tmr1a_tick.w = 0x1
     07ce: goto L07d6
   L07d0:
-    07d2: mf796.w = r5 + 1
+    07d2: tmr1a_tick.w = r5 + 1
   L07d6:
     07d6: asm: orc #h80,ccr
     07d8: TMR1_TCSR.6 = 0
     07dc: asm: andc #h7f,ccr
     07ee: return
 
-// ==== 07f0 sub_07f0  callers: NONE
+// ==== 07f0 tmr1b_start  callers: NONE
     0802: L16 = 0x0
     0808: if (B1 == 0) goto L084c
-    080e: if (mf7a0.w == 0) goto L0816
-    0814: if (w:mf7a0.w != 255) goto L084a
+    080e: if (tmr1b_repeats.w == 0) goto L0816
+    0814: if (w:tmr1b_repeats.w != 255) goto L084a
   L0816:
     0816: asm: orc #h80,ccr
     0818: TMR1_TCR.7 = 0
     081c: asm: andc #h7f,ccr
-    0822: mf79c.w = B0
-    082a: mf79e.w = 0x1
-    0832: mf7a0.w = B1
-    083a: mf7a2.w = A
+    0822: tmr1b_period.w = B0
+    082a: tmr1b_tick.w = 0x1
+    0832: tmr1b_repeats.w = B1
+    083a: tmr1b_callback.w = A
     0840: TMR1_TCNT = 0x0
     0842: TMR1_TCR.7 = 1
     0848: L16 = 0x1
   L084a:
     084a: goto L085e
   L084c:
-    084e: mf7a0.w = 0x0
+    084e: tmr1b_repeats.w = 0x0
     0852: asm: orc #h80,ccr
     0854: TMR1_TCR.7 = 0
     0858: asm: andc #h7f,ccr
@@ -351,23 +351,23 @@
   L085e:
     0870: return
 
-// ==== 0872 sub_0872  callers: NONE
+// ==== 0872 tmr1b_restart  callers: NONE
     0884: L16 = 0x0
     088a: if (B1 == 0) goto L08c2
     088c: asm: orc #h80,ccr
     088e: TMR1_TCR.7 = 0
     0892: asm: andc #h7f,ccr
-    0898: mf79c.w = B0
-    08a0: mf79e.w = 0x1
-    08a8: mf7a0.w = B1
-    08b0: mf7a2.w = A
+    0898: tmr1b_period.w = B0
+    08a0: tmr1b_tick.w = 0x1
+    08a8: tmr1b_repeats.w = B1
+    08b0: tmr1b_callback.w = A
     08b6: TMR1_TCNT = 0x0
     08b8: TMR1_TCR.7 = 1
     08be: L16 = 0x1
     08c0: r6l = 0x1
     08c0: goto L08d4
   L08c2:
-    08c4: mf7a0.w = 0x0
+    08c4: tmr1b_repeats.w = 0x0
     08c8: asm: orc #h80,ccr
     08ca: TMR1_TCR.7 = 0
     08ce: asm: andc #h7f,ccr
@@ -377,19 +377,19 @@
   L08d4:
     08e4: return
 
-// ==== 08e6 sub_08e6 vec_CMI1B  callers: NONE
-    0900: if (mf79c.w >s mf79e.w) goto L0930
-    0906: r6 = *mf7a2.w(mf7a2.w)
-    0910: if (w:mf7a0.w >=s 255) goto L0926
-    0918: mf7a0.w = mf7a0.w - 1
-    091e: if (mf7a0.w - 1 != 0) goto L0926
+// ==== 08e6 tmr1b_irq vec_CMI1B  callers: NONE
+    0900: if (tmr1b_period.w >s tmr1b_tick.w) goto L0930
+    0906: r6 = *tmr1b_callback.w(tmr1b_callback.w)
+    0910: if (w:tmr1b_repeats.w >=s 255) goto L0926
+    0918: tmr1b_repeats.w = tmr1b_repeats.w - 1
+    091e: if (tmr1b_repeats.w - 1 != 0) goto L0926
     0920: asm: orc #h80,ccr
     0922: TMR1_TCR.7 = 0
   L0926:
-    092a: mf79e.w = 0x1
+    092a: tmr1b_tick.w = 0x1
     092e: goto L0936
   L0930:
-    0932: mf79e.w = r5 + 1
+    0932: tmr1b_tick.w = r5 + 1
   L0936:
     0936: asm: orc #h80,ccr
     0938: TMR1_TCSR.7 = 0
@@ -408,26 +408,26 @@
     0994: FRT_TOCR = B5l
     09a4: return
 
-// ==== 09a6 sub_09a6  callers: NONE
+// ==== 09a6 frt_a_start  callers: NONE
     09b8: L16 = 0x0
     09be: if (B1 == 0) goto L0a04
-    09c4: if (mf7a8.w == 0) goto L09cc
-    09ca: if (w:mf7a8.w != 255) goto L0a02
+    09c4: if (frt_a_repeats.w == 0) goto L09cc
+    09ca: if (w:frt_a_repeats.w != 255) goto L0a02
   L09cc:
     09cc: asm: orc #h80,ccr
     09ce: FRT_TIER.3 = 0
     09d2: asm: andc #h7f,ccr
-    09d8: mf7a4.w = B0
-    09e0: mf7a6.w = 0x1
-    09e8: mf7a8.w = B1
-    09f0: mf7aa.w = A
+    09d8: frt_a_period.w = B0
+    09e0: frt_a_tick.w = 0x1
+    09e8: frt_a_repeats.w = B1
+    09f0: frt_a_callback.w = A
     09f6: FRCH.w = 0x0
     09fa: FRT_TIER.3 = 1
     0a00: L16 = 0x1
   L0a02:
     0a02: goto L0a16
   L0a04:
-    0a06: mf7a8.w = 0x0
+    0a06: frt_a_repeats.w = 0x0
     0a0a: asm: orc #h80,ccr
     0a0c: FRT_TIER.3 = 0
     0a10: asm: andc #h7f,ccr
@@ -435,23 +435,23 @@
   L0a16:
     0a28: return
 
-// ==== 0a2a sub_0a2a  callers: NONE
+// ==== 0a2a frt_a_restart  callers: NONE
     0a3c: L16 = 0x0
     0a42: if (B1 == 0) goto L0a7c
     0a44: asm: orc #h80,ccr
     0a46: FRT_TIER.3 = 0
     0a4a: asm: andc #h7f,ccr
-    0a50: mf7a4.w = B0
-    0a58: mf7a6.w = 0x1
-    0a60: mf7a8.w = B1
-    0a68: mf7aa.w = A
+    0a50: frt_a_period.w = B0
+    0a58: frt_a_tick.w = 0x1
+    0a60: frt_a_repeats.w = B1
+    0a68: frt_a_callback.w = A
     0a6e: FRCH.w = 0x0
     0a72: FRT_TIER.3 = 1
     0a78: L16 = 0x1
     0a7a: r6l = 0x1
     0a7a: goto L0a8e
   L0a7c:
-    0a7e: mf7a8.w = 0x0
+    0a7e: frt_a_repeats.w = 0x0
     0a82: asm: orc #h80,ccr
     0a84: FRT_TIER.3 = 0
     0a88: asm: andc #h7f,ccr
@@ -461,44 +461,44 @@
   L0a8e:
     0a9e: return
 
-// ==== 0aa0 sub_0aa0 vec_OCIA  callers: NONE
-    0aba: if (mf7a4.w >s mf7a6.w) goto L0aea
-    0ac0: r6 = *mf7aa.w(mf7aa.w)
-    0aca: if (w:mf7a8.w >=s 255) goto L0ae0
-    0ad2: mf7a8.w = mf7a8.w - 1
-    0ad8: if (mf7a8.w - 1 != 0) goto L0ae0
+// ==== 0aa0 frt_a_irq vec_OCIA  callers: NONE
+    0aba: if (frt_a_period.w >s frt_a_tick.w) goto L0aea
+    0ac0: r6 = *frt_a_callback.w(frt_a_callback.w)
+    0aca: if (w:frt_a_repeats.w >=s 255) goto L0ae0
+    0ad2: frt_a_repeats.w = frt_a_repeats.w - 1
+    0ad8: if (frt_a_repeats.w - 1 != 0) goto L0ae0
     0ada: asm: orc #h80,ccr
     0adc: FRT_TIER.3 = 0
   L0ae0:
-    0ae4: mf7a6.w = 0x1
+    0ae4: frt_a_tick.w = 0x1
     0ae8: goto L0af0
   L0aea:
-    0aec: mf7a6.w = r5 + 1
+    0aec: frt_a_tick.w = r5 + 1
   L0af0:
     0af0: asm: orc #h80,ccr
     0af2: FRT_TCSR.3 = 0
     0af6: asm: andc #h7f,ccr
     0b08: return
 
-// ==== 0b0a sub_0b0a  callers: NONE
+// ==== 0b0a frt_b_start  callers: NONE
     0b1c: L16 = 0x0
     0b22: if (B1 == 0) goto L0b62
-    0b28: if (mf7b0.w == 0) goto L0b30
-    0b2e: if (w:mf7b0.w != 255) goto L0b60
+    0b28: if (frt_b_repeats.w == 0) goto L0b30
+    0b2e: if (w:frt_b_repeats.w != 255) goto L0b60
   L0b30:
     0b30: asm: orc #h80,ccr
     0b32: FRT_TIER.2 = 0
     0b36: asm: andc #h7f,ccr
-    0b3c: mf7ac.w = B0
-    0b44: mf7ae.w = 0x1
-    0b4c: mf7b0.w = B1
-    0b54: mf7b2.w = A
+    0b3c: frt_b_period.w = B0
+    0b44: frt_b_tick.w = 0x1
+    0b4c: frt_b_repeats.w = B1
+    0b54: frt_b_callback.w = A
     0b58: FRT_TIER.2 = 1
     0b5e: L16 = 0x1
   L0b60:
     0b60: goto L0b74
   L0b62:
-    0b64: mf7b0.w = 0x0
+    0b64: frt_b_repeats.w = 0x0
     0b68: asm: orc #h80,ccr
     0b6a: FRT_TIER.2 = 0
     0b6e: asm: andc #h7f,ccr
@@ -506,22 +506,22 @@
   L0b74:
     0b86: return
 
-// ==== 0b88 sub_0b88  callers: NONE
+// ==== 0b88 frt_b_restart  callers: NONE
     0b9a: L16 = 0x0
     0ba0: if (B1 == 0) goto L0bd4
     0ba2: asm: orc #h80,ccr
     0ba4: FRT_TIER.2 = 0
     0ba8: asm: andc #h7f,ccr
-    0bae: mf7ac.w = B0
-    0bb6: mf7ae.w = 0x1
-    0bbe: mf7b0.w = B1
-    0bc6: mf7b2.w = A
+    0bae: frt_b_period.w = B0
+    0bb6: frt_b_tick.w = 0x1
+    0bbe: frt_b_repeats.w = B1
+    0bc6: frt_b_callback.w = A
     0bca: FRT_TIER.2 = 1
     0bd0: L16 = 0x1
     0bd2: r6l = 0x1
     0bd2: goto L0be6
   L0bd4:
-    0bd6: mf7b0.w = 0x0
+    0bd6: frt_b_repeats.w = 0x0
     0bda: asm: orc #h80,ccr
     0bdc: FRT_TIER.2 = 0
     0be0: asm: andc #h7f,ccr
@@ -531,19 +531,19 @@
   L0be6:
     0bf6: return
 
-// ==== 0bf8 sub_0bf8 vec_OCIB  callers: NONE
-    0c12: if (mf7ac.w >s mf7ae.w) goto L0c42
-    0c18: r6 = *mf7b2.w(mf7b2.w)
-    0c22: if (w:mf7b0.w >=s 255) goto L0c38
-    0c2a: mf7b0.w = mf7b0.w - 1
-    0c30: if (mf7b0.w - 1 != 0) goto L0c38
+// ==== 0bf8 frt_b_irq vec_OCIB  callers: NONE
+    0c12: if (frt_b_period.w >s frt_b_tick.w) goto L0c42
+    0c18: r6 = *frt_b_callback.w(frt_b_callback.w)
+    0c22: if (w:frt_b_repeats.w >=s 255) goto L0c38
+    0c2a: frt_b_repeats.w = frt_b_repeats.w - 1
+    0c30: if (frt_b_repeats.w - 1 != 0) goto L0c38
     0c32: asm: orc #h80,ccr
     0c34: FRT_TIER.2 = 0
   L0c38:
-    0c3c: mf7ae.w = 0x1
+    0c3c: frt_b_tick.w = 0x1
     0c40: goto L0c48
   L0c42:
-    0c44: mf7ae.w = r5 + 1
+    0c44: frt_b_tick.w = r5 + 1
   L0c48:
     0c48: asm: orc #h80,ccr
     0c4a: FRT_TCSR.2 = 0
@@ -551,12 +551,12 @@
     0c60: return
 
 // ==== 0c62 tx_free  callers: 18ea
-    0c7a: if (mf7d5 <=u mf7d8) goto L0c82
-    0c7e: A = mf7d5 - mf7d8
-    0c80: r6l = mf7d5 - mf7d8
+    0c7a: if (tx_read <=u tx_write) goto L0c82
+    0c7e: A = tx_read - tx_write
+    0c80: r6l = tx_read - tx_write
     0c80: goto L0c8a
-    0c82: r6l = mf7d5 - mf7d8
-    0c82: r5l = mf7d8
+    0c82: r6l = tx_read - tx_write
+    0c82: r5l = tx_write
   L0c82:
     0c88: A = 0x20 - (r5l - r6l)
     0c8a: r6l = 0x20 - (r5l - r6l)
@@ -576,7 +576,7 @@
 
 // ==== 0cb2 rx_empty  callers: 2f48 0cfc 2fa2 2fca 2ff0 3016 303c 26ba
     0cc2: A = 0xff
-    0cce: if (mf822 == mf823) goto L0cd4
+    0cce: if (rx_read == rx_write) goto L0cd4
     0cd2: A = 0x0
   L0cd4:
     0ce4: return
@@ -588,21 +588,21 @@
     0d06: if (r6l == 0) goto L0d0c
     0d08: goto L0dce
   L0d0c:
-    0d16: L17 = mf7fb[mf822]
+    0d16: L17 = rx_ring[rx_read]
   L0d1a:
     0d22: if (L18 >=u L17) goto L0d5e
-    0d2e: if (mf822 == mf823) goto L0d5e
-    0d32: mf822 = mf822 + 1
-    0d38: if (mf822 + 1 != 0x20) goto L0d40
-    0d3c: mf822 = 0x0
+    0d2e: if (rx_read == rx_write) goto L0d5e
+    0d32: rx_read = rx_read + 1
+    0d38: if (rx_read + 1 != 0x20) goto L0d40
+    0d3c: rx_read = 0x0
   L0d40:
-    0d54: *({hi(A) + 0x0 +C:lo(A) + L18}) = mf7fb[mf822]
+    0d54: *({hi(A) + 0x0 +C:lo(A) + L18}) = rx_ring[rx_read]
     0d5a: L18 = L18 + 1
     0d5c: goto L0d1a
   L0d5e:
-    0d64: mf822 = mf822 + 1
-    0d6a: if (mf822 + 1 != 0x20) goto L0d72
-    0d6e: mf822 = 0x0
+    0d64: rx_read = rx_read + 1
+    0d6a: if (rx_read + 1 != 0x20) goto L0d72
+    0d6e: rx_read = 0x0
   L0d72:
     0d74: L18 = 0x1
     0d78: L16 = 0x0
@@ -640,43 +640,43 @@
 
 // ==== 0e6e bus_setup  callers: 26b2
     0e7c: asm: orc #h80,ccr
-    0e82: mf81f = Al
-    0e88: mf81e = 0x0
+    0e82: own_address = Al
+    0e88: next_address = 0x0
     0e8e: SMR0 = 0x2
     0e92: BRR0 = 0x1
     0e98: if (SSR0 & 0xf8 == 0) goto L0ea4
     0e9c: Al = RDR0
     0ea2: SSR0 = 0x87
   L0ea4:
-    0ea6: mf81b = 0x0
-    0eaa: mf7d7 = 0x0
-    0eae: mf822 = 0x0
-    0eb2: mf823 = 0x0
-    0eb6: mf7d5 = 0x0
-    0eba: mf7d8 = 0x0
-    0ec0: mf7fa = 0xff
+    0ea6: rx_write_pending = 0x0
+    0eaa: tx_read_pending = 0x0
+    0eae: rx_read = 0x0
+    0eb2: rx_write = 0x0
+    0eb6: tx_read = 0x0
+    0eba: tx_write = 0x0
+    0ec0: rx_length = 0xff
     0ec6: bus_state = 0xfa
-    0ed0: if (mf81f != 0x20) goto L0ee6
+    0ed0: if (own_address != 0x20) goto L0ee6
     0ed8: P6DR = (P6DR & 0xfc) | 0x1
-    0edc: mf7d4 = 0x0
+    0edc: tx_mode = 0x0
     0ee0: bus_count = 0x0
     0ee4: goto L0ef6
   L0ee6:
     0eea: P6DR = P6DR & 0xfc
-    0eee: mf7d4 = 0x1
+    0eee: tx_mode = 0x1
     0ef2: bus_count = 0x1
   L0ef6:
     0ef8: SCR0 = 0xf0
     0efa: asm: andc #h7f,ccr
     0f0a: return
 
-// ==== 0f0c sub_0f0c  callers: NONE
+// ==== 0f0c empty_0f0c  callers: NONE
     0f28: return
 
 // ==== 0f2a bus_tx_irq vec_TXI0  callers: NONE
     0f3c: L16 = 0x0
     0f3e: SCR0.7 = 0
-    0f46: if (mf7d4 != 0) goto L0f4c
+    0f46: if (tx_mode != 0) goto L0f4c
     0f48: goto L103e
   L0f4c:
     0f50: P6DR = P6DR & 0xfc
@@ -685,9 +685,9 @@
     0f62: if (bus_count - 1 == 0) goto L0f68
     0f64: goto L1032
   L0f68:
-    0f6a: mf7d4 = 0x0
+    0f6a: tx_mode = 0x0
     0f74: if (bus_state != 0xf0) goto L0f88
-    0f7a: mf7d5 = mf7d7
+    0f7a: tx_read = tx_read_pending
     0f80: bus_state = 0xfc
     0f84: goto L101e
     0f88: r6l = 0xfc
@@ -698,10 +698,10 @@
     0f96: r6l = 0xfa
   L0f96:
     0f98: if (r6l != 0xf3) goto L0fbe
-    0fa0: mf824 = mf824 + 1
-    0fa6: if (mf824 + 1 <=u 0xa) goto L0fb6
+    0fa0: retry_count = retry_count + 1
+    0fa6: if (retry_count + 1 <=u 0xa) goto L0fb6
     0faa: bus_state = 0xfa
-    0fb0: mf824 = 0x1
+    0fb0: retry_count = 0x1
     0fb4: goto L0fbc
   L0fb6:
     0fb8: bus_state = 0xfc
@@ -709,32 +709,32 @@
     0fbc: goto L101e
   L0fbe:
     0fc0: if (r6l != 0xfb) goto L1004
-    0fc8: if (mf81e <=u 0x5f) goto L0fe4
+    0fc8: if (next_address <=u 0x5f) goto L0fe4
     0fcc: bus_state = 0xfe
-    0fd2: mf81e = 0x0
-    0fd8: mf824 = 0x1
-    0fde: mf7d6 = 0x0
+    0fd2: next_address = 0x0
+    0fd8: retry_count = 0x1
+    0fde: tx_index = 0x0
     0fe2: goto L1002
     0fe4: r6l = 0x0
   L0fe4:
     0fe6: if (r6l != 0) goto L1002
-    0fea: mf81c = 0xff
+    0fea: tx_checksum = 0xff
     0ff0: bus_state = 0xfa
-    0ff6: mf81e = 0x0
-    0ffa: mf7d6 = 0x0
-    0ffe: mf7d7 = 0x0
+    0ff6: next_address = 0x0
+    0ffa: tx_index = 0x0
+    0ffe: tx_read_pending = 0x0
   L1002:
     1002: goto L101e
   L1004:
-    1006: mf81c = 0xff
+    1006: tx_checksum = 0xff
     100c: bus_state = 0xfa
-    1012: mf81e = 0x0
-    1016: mf7d6 = 0x0
-    101a: mf7d7 = 0x0
+    1012: next_address = 0x0
+    1016: tx_index = 0x0
+    101a: tx_read_pending = 0x0
   L101e:
-    1020: mf7fa = 0xff
-    1028: mf81b = mf823
-    102e: mf81d = 0x0
+    1020: rx_length = 0xff
+    1028: rx_write_pending = rx_write
+    102e: rx_checksum = 0x0
   L1032:
     1034: TDR0 = L16
     1036: SCR0.7 = 1
@@ -742,7 +742,7 @@
   L103e:
     1042: if (bus_count != 0) goto L1064
     1044: SCR0.4 = 0
-    104a: mf7d9 = 0x0
+    104a: item_state = 0x0
     1054: bus_count = bus_count + 1
     105a: TDR0 = L16
     105c: SCR0.7 = 1
@@ -757,50 +757,50 @@
   L1074:
     107a: P6DR = (P6DR & 0xfc) | 0x1
     1082: if (bus_state != 0xfe) goto L10e6
-    108e: L16 = mf7da[mf7d6]
-    1098: mf81c = mf7da[mf7d6]
-    10a4: if (mf7da[mf7d6] != 0) goto L10be
+    108e: L16 = board_list[tx_index]
+    1098: tx_checksum = board_list[tx_index]
+    10a4: if (board_list[tx_index] != 0) goto L10be
     10a8: L16 = 0xfe
     10ac: bus_state = 0xfc
     10b2: bus_count = 0x0
-    10b8: mf824 = 0x1
+    10b8: retry_count = 0x1
     10bc: goto L10e2
   L10be:
-    10c2: if (mf7d9 != 0) goto L10d8
+    10c2: if (item_state != 0) goto L10d8
     10ca: bus_count = bus_count - 1
-    10d4: mf7d6 = mf7d6 + 1
+    10d4: tx_index = tx_index + 1
   L10d8:
-    10de: mf7d9 = mf7d9 + 1
+    10de: item_state = item_state + 1
   L10e2:
     10e2: goto L1218
   L10e6:
     10e8: if (r6l != 0xfb) goto L1146
-    10ee: if (mf7d9 != 0) goto L1100
+    10ee: if (item_state != 0) goto L1100
     10f6: bus_count = bus_count - 1
     10fc: L16 = 0xfb
     10fe: goto L1138
   L1100:
-    110a: if (mf7da[mf7d6] != 0) goto L1128
-    1112: L16 = mf81e + 0x21
-    111a: mf81e = mf81e + 1
-    1120: if (mf81e + 1 <=u 0x5f) goto L1126
+    110a: if (board_list[tx_index] != 0) goto L1128
+    1112: L16 = next_address + 0x21
+    111a: next_address = next_address + 1
+    1120: if (next_address + 1 <=u 0x5f) goto L1126
     1124: L16 = 0xfd
   L1126:
     1126: goto L1138
   L1128:
-    1130: L16 = mf7da[r6l]
-    1134: mf7d6 = r6l + 1
+    1130: L16 = board_list[r6l]
+    1134: tx_index = r6l + 1
   L1138:
-    113e: mf7d9 = mf7d9 + 1
+    113e: item_state = item_state + 1
     1142: goto L1218
-    1146: r6l = mf7d9 + 1
+    1146: r6l = item_state + 1
   L1146:
     1148: if (r6l == 0xfd) goto L114e
     114c: if (r6l != 0xf5) goto L1158
   L114e:
-    1152: L16 = mf81f
+    1152: L16 = own_address
     1154: goto L1218
-    1158: r6l = mf81f
+    1158: r6l = own_address
   L1158:
     115a: if (r6l != 0xfa) goto L1164
     115e: L16 = 0xfa
@@ -808,37 +808,37 @@
     1164: r6l = 0xfa
   L1164:
     1166: if (r6l != 0xfc) goto L1172
-    116c: L16 = mf81e
+    116c: L16 = next_address
     116e: goto L1218
-    1172: r6l = mf81e
+    1172: r6l = next_address
   L1172:
     1174: if (r6l == 0xf1) goto L117a
     1176: goto L1210
   L117a:
     1180: bus_count = bus_count - 1
-    1188: if (mf7d9 != 0) goto L11aa
+    1188: if (item_state != 0) goto L11aa
     118c: L16 = 0xf1
-    119a: mf7d6 = mf7b4[mf7d5] + 0x2
-    119e: mf7d7 = mf7d5
-    11a4: mf81d = 0x0
+    119a: tx_index = tx_ring[tx_read] + 0x2
+    119e: tx_read_pending = tx_read
+    11a4: rx_checksum = 0x0
     11a8: goto L11fa
   L11aa:
-    11ae: if (mf7d6 == 0) goto L11e4
-    11c0: mf81d = mf7b4[mf7d7] + mf81d
-    11cc: L16 = mf7b4[mf7d7]
-    11d4: mf7d7 = mf7d7 + 1
-    11da: if (mf7d7 + 1 <u 0x20) goto L11e2
-    11de: mf7d7 = 0x0
+    11ae: if (tx_index == 0) goto L11e4
+    11c0: rx_checksum = tx_ring[tx_read_pending] + rx_checksum
+    11cc: L16 = tx_ring[tx_read_pending]
+    11d4: tx_read_pending = tx_read_pending + 1
+    11da: if (tx_read_pending + 1 <u 0x20) goto L11e2
+    11de: tx_read_pending = 0x0
   L11e2:
     11e2: goto L11fa
   L11e4:
-    11ee: L16 = 0x0 - mf81d
+    11ee: L16 = 0x0 - rx_checksum
     11f6: bus_count = bus_count + 1
   L11fa:
-    1200: mf7d9 = mf7d9 + 1
-    120a: mf7d6 = mf7d6 - 1
+    1200: item_state = item_state + 1
+    120a: tx_index = tx_index - 1
     120e: goto L1218
-    1210: r6l = mf7d6 - 1
+    1210: r6l = tx_index - 1
   L1210:
     1212: if (r6l != 0xf9) goto L1218
     1216: L16 = 0xf9
@@ -855,50 +855,50 @@
   L123c:
     1240: P6DR = P6DR & 0xfc
     1248: if (bus_state != 0xfa) goto L12a8
-    1250: if (mf81f != 0x20) goto L1290
+    1250: if (own_address != 0x20) goto L1290
     1254: bus_count = 0x0
-    1258: mf7d4 = 0x0
-    1260: if (mf824 != 0) goto L1270
+    1258: tx_mode = 0x0
+    1260: if (retry_count != 0) goto L1270
     1264: bus_state = 0xfb
-    126a: mf7d6 = 0x1
+    126a: tx_index = 0x1
     126e: goto L128e
     1270: r6l = 0x1
   L1270:
-    1272: mf824 = r6l + 1
+    1272: retry_count = r6l + 1
     1278: if (r6l + 1 <=u 0xa) goto L1282
-    127c: mf824 = 0x0
+    127c: retry_count = 0x0
     1280: goto L128e
   L1282:
     1284: bus_state = 0xfe
-    128a: mf7d6 = 0x0
+    128a: tx_index = 0x0
   L128e:
     128e: goto L129c
   L1290:
-    1292: mf7d4 = 0x1
+    1292: tx_mode = 0x1
     1298: bus_count = 0x66
   L129c:
-    129e: mf81e = 0x0
+    129e: next_address = 0x0
     12a2: SCR0.7 = 1
     12a6: goto L1320
     12a8: r6l = 0x0
   L12a8:
     12aa: if (r6l != 0xfb) goto L12be
     12ae: bus_count = 0xc
-    12b4: mf7d4 = 0x1
+    12b4: tx_mode = 0x1
     12b8: SCR0.7 = 1
     12bc: goto L1320
     12be: r6l = 0x1
   L12be:
     12c0: if (r6l != 0xfe) goto L12d4
     12c4: bus_count = 0x34
-    12ca: mf7d4 = 0x1
+    12ca: tx_mode = 0x1
     12ce: SCR0.7 = 1
     12d2: goto L1320
     12d4: r6l = 0x1
   L12d4:
     12d6: if (r6l != 0xfc) goto L12f0
     12da: bus_state = 0xf3
-    12e0: mf7d4 = 0x1
+    12e0: tx_mode = 0x1
     12e6: bus_count = 0xc
     12ea: SCR0.7 = 1
     12ee: goto L1320
@@ -907,7 +907,7 @@
     12f2: if (r6l != 0xf1) goto L130c
     12f6: bus_count = 0xc
     12fc: bus_state = 0xf0
-    1302: mf7d4 = 0x1
+    1302: tx_mode = 0x1
     1306: SCR0.7 = 1
     130a: goto L1320
     130c: r6l = 0x1
@@ -931,43 +931,43 @@
     1346: return
 
 // ==== 1348 bus_rx_irq vec_ERI0  callers: NONE
-    135e: mf7fb[mf81b] = RDR0
+    135e: rx_ring[rx_write_pending] = RDR0
     1366: if (SSR0 & 0x38 == 0) goto L1380
     136c: SSR0 = SSR0 & 0xc7
-    1374: mf81b = mf823
-    137c: mf7fb[mf823] = 0x0
+    1374: rx_write_pending = rx_write
+    137c: rx_ring[rx_write] = 0x0
   L1380:
     1380: SSR0.6 = 0
-    1392: mf81d = mf7fb[{r6h:mf81b}] + mf81d
-    139a: if (mf7d4 == 0) goto L13a6
+    1392: rx_checksum = rx_ring[{r6h:rx_write_pending}] + rx_checksum
+    139a: if (tx_mode == 0) goto L13a6
     13a2: bus_count = bus_count + 1
   L13a6:
-    13b0: if (mf81b == mf823) goto L13b6
+    13b0: if (rx_write_pending == rx_write) goto L13b6
     13b2: goto L172a
   L13b6:
-    13bc: if (mf7fa == 0xff) goto L13c2
+    13bc: if (rx_length == 0xff) goto L13c2
     13be: goto L172a
   L13c2:
-    13ca: if (mf7fb[{r6h:mf81b}] != 0) goto L13d0
+    13ca: if (rx_ring[{r6h:rx_write_pending}] != 0) goto L13d0
     13cc: goto L172a
   L13d0:
-    13d2: mf81d = 0x0
+    13d2: rx_checksum = 0x0
     13d8: bus_count = 0x34
-    13de: mf7d4 = 0x1
-    13ec: if (mf7fb[{r6h:mf81b}] != 0xfa) goto L143e
+    13de: tx_mode = 0x1
+    13ec: if (rx_ring[{r6h:rx_write_pending}] != 0xfa) goto L143e
     13f4: if (bus_state == 0xf4) goto L143e
-    13f8: mf81e = 0x0
-    13fc: mf7d6 = 0x0
-    1400: mf7d7 = 0x0
-    140a: if (mf81f != 0x20) goto L1426
+    13f8: next_address = 0x0
+    13fc: tx_index = 0x0
+    1400: tx_read_pending = 0x0
+    140a: if (own_address != 0x20) goto L1426
     140e: bus_count = 0x0
-    1412: mf7d4 = 0x0
+    1412: tx_mode = 0x0
     1418: bus_state = 0xfa
     141e: TDR0 = 0x0
     1420: SCR0.7 = 1
     1424: goto L143a
   L1426:
-    142a: if (mf824 != 0) goto L1434
+    142a: if (retry_count != 0) goto L1434
     142e: bus_state = 0xf5
     1432: goto L143a
   L1434:
@@ -976,133 +976,133 @@
     143a: goto L172a
   L143e:
     1444: if (bus_state != 0xf3) goto L149e
-    1454: if (mf7fb[{r6h:mf81b}] != mf81f) goto L1482
-    1460: if (mf7d5 != mf7d8) goto L146a
+    1454: if (rx_ring[{r6h:rx_write_pending}] != own_address) goto L1482
+    1460: if (tx_read != tx_write) goto L146a
     1464: bus_state = 0xfc
     1468: goto L1470
   L146a:
     146c: bus_state = 0xf1
   L1470:
     1472: bus_count = 0x0
-    1476: mf7d4 = 0x0
+    1476: tx_mode = 0x0
     147a: TDR0 = 0x0
     147c: SCR0.7 = 1
     1480: goto L1494
   L1482:
-    148c: if (mf7fb[{r6h:mf81b}] != 0xf1) goto L1494
+    148c: if (rx_ring[{r6h:rx_write_pending}] != 0xf1) goto L1494
     1490: bus_state = 0xf4
   L1494:
-    1496: mf824 = 0x1
+    1496: retry_count = 0x1
     149a: goto L172a
     149e: r6l = 0x1
   L149e:
     14a0: if (r6l != 0xfd) goto L1504
-    14b0: if (mf7fb[{r6h:mf81b}] != mf81f) goto L14d4
-    14bc: if (mf7d7 == mf81f) goto L14d2
+    14b0: if (rx_ring[{r6h:rx_write_pending}] != own_address) goto L14d4
+    14bc: if (tx_read_pending == own_address) goto L14d2
     14c0: bus_count = 0x0
-    14c4: mf7d4 = 0x0
-    14c8: mf7d7 = mf81f
+    14c4: tx_mode = 0x0
+    14c8: tx_read_pending = own_address
     14cc: TDR0 = 0x0
     14ce: SCR0.7 = 1
   L14d2:
     14d2: goto L1500
   L14d4:
-    14de: if (mf7fb[{r6h:mf81b}] != 0xfe) goto L14e8
+    14de: if (rx_ring[{r6h:rx_write_pending}] != 0xfe) goto L14e8
     14e2: bus_state = 0xf3
     14e6: goto L1500
   L14e8:
-    14f2: if (mf7d7 == mf81f) goto L1500
-    14fc: mf81e = mf7fb[{r6h:mf81b}]
+    14f2: if (tx_read_pending == own_address) goto L1500
+    14fc: next_address = rx_ring[{r6h:rx_write_pending}]
   L1500:
     1500: goto L172a
   L1504:
     1506: if (r6l != 0xf5) goto L1576
-    1512: if (mf7fb[{r6h:mf81b}] != 0xfb) goto L1524
-    151a: if (mf7d6 == 0xfd) goto L1524
-    151e: mf7d6 = 0xfb
+    1512: if (rx_ring[{r6h:rx_write_pending}] != 0xfb) goto L1524
+    151a: if (tx_index == 0xfd) goto L1524
+    151e: tx_index = 0xfb
     1522: goto L155a
   L1524:
-    152a: if (mf7d6 != 0xfb) goto L155a
-    152e: mf7d6 = 0x0
-    1540: if (mf7fb[{r6h:mf81b}] != mf81f) goto L155a
+    152a: if (tx_index != 0xfb) goto L155a
+    152e: tx_index = 0x0
+    1540: if (rx_ring[{r6h:rx_write_pending}] != own_address) goto L155a
     1544: bus_count = 0x0
-    1548: mf7d4 = 0x0
-    154e: mf7d6 = 0xfd
+    1548: tx_mode = 0x0
+    154e: tx_index = 0xfd
     1554: TDR0 = 0x0
     1556: SCR0.7 = 1
   L155a:
-    1564: if (mf7fb[{r6h:mf81b}] != 0xfd) goto L1572
+    1564: if (rx_ring[{r6h:rx_write_pending}] != 0xfd) goto L1572
     1568: bus_state = 0xfd
-    156e: mf824 = 0x1
+    156e: retry_count = 0x1
   L1572:
     1572: goto L172a
   L1576:
     1578: if (r6l != 0xfb) goto L15e4
-    157e: if (mf81e == 0) goto L15b8
-    1594: if ({r6h:mf7fb[{r6h:mf81b}]} != {0x0 + 0x0 +C:mf81e + 0x20}) goto L15b6
-    15a4: mf7da[{r6h:mf7d6}] = mf7fb[mf81b]
-    15ac: mf7d6 = mf7d6 + 1
-    15b2: mf7da[mf7d6 + 1] = 0x0
+    157e: if (next_address == 0) goto L15b8
+    1594: if ({r6h:rx_ring[{r6h:rx_write_pending}]} != {0x0 + 0x0 +C:next_address + 0x20}) goto L15b6
+    15a4: board_list[{r6h:tx_index}] = rx_ring[rx_write_pending]
+    15ac: tx_index = tx_index + 1
+    15b2: board_list[tx_index + 1] = 0x0
   L15b6:
     15b6: goto L15d6
   L15b8:
-    15ca: if (mf7d9[{r6h:mf7d6}] == mf7fb[{r6h:mf81b}]) goto L15d6
-    15d2: mf7d6 = mf7d6 - 1
+    15ca: if (item_state[{r6h:tx_index}] == rx_ring[{r6h:rx_write_pending}]) goto L15d6
+    15d2: tx_index = tx_index - 1
   L15d6:
     15d8: bus_count = 0x0
-    15dc: mf7d4 = 0x0
+    15dc: tx_mode = 0x0
     15e0: goto L172a
     15e4: r6l = 0x0
   L15e4:
     15e6: if (r6l != 0xf0) goto L15fc
     15ea: bus_state = 0xfc
     15f0: bus_count = 0x0
-    15f4: mf7d4 = 0x0
+    15f4: tx_mode = 0x0
     15f8: goto L172a
     15fc: r6l = 0x0
   L15fc:
     15fe: if (r6l != 0xf4) goto L162a
-    160a: mf826 = mf7fb[{r6h:mf81b}] + 0x1
-    1616: mf7fa = mf7fb[mf81b]
-    1622: mf81d = mf7fb[mf81b] + mf81d
+    160a: rx_left = rx_ring[{r6h:rx_write_pending}] + 0x1
+    1616: rx_length = rx_ring[rx_write_pending]
+    1622: rx_checksum = rx_ring[rx_write_pending] + rx_checksum
     1626: goto L172a
-    162a: r6l = mf7fb[mf81b] + mf81d
-    162a: r6h = mf7fb[mf81b]
+    162a: r6l = rx_ring[rx_write_pending] + rx_checksum
+    162a: r6h = rx_ring[rx_write_pending]
   L162a:
     162c: if (r6l == 0xf2) goto L1632
     162e: goto L16ec
   L1632:
-    163c: if (mf7fb[{r6h:mf81b}] != 0xf1) goto L1650
-    1644: if (mf7d9 == 0xf4) goto L1650
-    1648: mf7d9 = 0xf1
+    163c: if (rx_ring[{r6h:rx_write_pending}] != 0xf1) goto L1650
+    1644: if (item_state == 0xf4) goto L1650
+    1648: item_state = 0xf1
     164c: goto L16ea
   L1650:
-    1656: if (mf7d9 != 0xf1) goto L166e
-    165a: mf7d9 = 0xf4
-    1668: mf826 = mf7fb[{r6h:mf81b}] + 0x1
+    1656: if (item_state != 0xf1) goto L166e
+    165a: item_state = 0xf4
+    1668: rx_left = rx_ring[{r6h:rx_write_pending}] + 0x1
     166c: goto L16ea
-    166e: r6l = mf81b
+    166e: r6l = rx_write_pending
   L166e:
     1670: if (r6l != 0xf4) goto L16a8
-    1676: if (mf826 != 0) goto L169c
-    167a: mf7fa = 0xff
-    1682: mf81b = mf823
-    1688: mf81d = 0x0
-    1692: mf7fb[{r6h:mf823}] = 0x0
-    1698: mf7d9 = 0x0
+    1676: if (rx_left != 0) goto L169c
+    167a: rx_length = 0xff
+    1682: rx_write_pending = rx_write
+    1688: rx_checksum = 0x0
+    1692: rx_ring[{r6h:rx_write}] = 0x0
+    1698: item_state = 0x0
   L169c:
-    16a2: mf826 = mf826 - 1
+    16a2: rx_left = rx_left - 1
     16a6: goto L16ea
   L16a8:
-    16b6: if (mf7fb[{r6h:mf81b}] != mf81f) goto L16e4
-    16c2: if (mf7d5 != mf7d8) goto L16cc
+    16b6: if (rx_ring[{r6h:rx_write_pending}] != own_address) goto L16e4
+    16c2: if (tx_read != tx_write) goto L16cc
     16c6: bus_state = 0xfc
     16ca: goto L16d2
   L16cc:
     16ce: bus_state = 0xf1
   L16d2:
     16d4: bus_count = 0x0
-    16d8: mf7d4 = 0x0
+    16d8: tx_mode = 0x0
     16dc: TDR0 = 0x0
     16de: SCR0.7 = 1
     16e2: goto L16ea
@@ -1113,68 +1113,68 @@
   L16ec:
     16ee: if (r6l != 0xfe) goto L172a
     16f2: bus_count = 0x0
-    16f6: mf7d4 = 0x0
-    1702: mf81e = mf7fb[{r6h:mf81b}]
-    1718: if (mf7fb[mf81b] == mf7da[mf7d6]) goto L172a
+    16f6: tx_mode = 0x0
+    1702: next_address = rx_ring[{r6h:rx_write_pending}]
+    1718: if (rx_ring[rx_write_pending] == board_list[tx_index]) goto L172a
     171c: bus_state = 0xfa
-    1722: mf81e = 0x0
-    1726: mf7d7 = 0x0
+    1722: next_address = 0x0
+    1726: tx_read_pending = 0x0
   L172a:
-    1730: if (mf7fa >u 0x8) goto L179a
-    1736: if (mf826 != 0) goto L178e
-    173c: if (mf81d != 0) goto L1756
-    1744: if (mf825 <=u 0x3) goto L1756
-    174a: mf823 = mf81b
+    1730: if (rx_length >u 0x8) goto L179a
+    1736: if (rx_left != 0) goto L178e
+    173c: if (rx_checksum != 0) goto L1756
+    1744: if (rx_free <=u 0x3) goto L1756
+    174a: rx_write = rx_write_pending
     1750: bus_state = 0xf2
     1754: goto L176e
   L1756:
     1758: bus_count = 0x0
     175e: bus_state = 0xf9
-    1764: mf7d4 = 0x0
+    1764: tx_mode = 0x0
     1768: TDR0 = 0x0
     176a: SCR0.7 = 1
   L176e:
-    1770: mf7fa = 0xff
-    1778: mf81b = mf823
-    177e: mf81d = 0x0
-    178a: mf7fb[mf823] = 0x0
+    1770: rx_length = 0xff
+    1778: rx_write_pending = rx_write
+    177e: rx_checksum = 0x0
+    178a: rx_ring[rx_write] = 0x0
   L178e:
-    1794: mf826 = mf826 - 1
+    1794: rx_left = rx_left - 1
     1798: goto L17d4
-    179a: r6l = mf826 - 1
+    179a: r6l = rx_left - 1
   L179a:
     179c: if (r6l == 0xff) goto L17d4
-    17a2: if (mf826 != 0) goto L17ca
-    17a6: mf7fa = 0xff
-    17ae: mf81b = mf823
-    17b4: mf81d = 0x0
-    17c0: mf7fb[mf823] = 0x0
+    17a2: if (rx_left != 0) goto L17ca
+    17a6: rx_length = 0xff
+    17ae: rx_write_pending = rx_write
+    17b4: rx_checksum = 0x0
+    17c0: rx_ring[rx_write] = 0x0
     17c6: bus_state = 0xf2
   L17ca:
-    17d0: mf826 = mf826 - 1
+    17d0: rx_left = rx_left - 1
   L17d4:
-    17da: if (mf7fa >u 0x8) goto L1836
-    17e6: if (mf822 <=u mf81b) goto L17f0
-    17ea: mf825 = mf822 - mf81b
-    17ee: r6l = mf822 - mf81b
+    17da: if (rx_length >u 0x8) goto L1836
+    17e6: if (rx_read <=u rx_write_pending) goto L17f0
+    17ea: rx_free = rx_read - rx_write_pending
+    17ee: r6l = rx_read - rx_write_pending
     17ee: goto L17fa
-    17f0: r6l = mf822 - mf81b
-    17f0: r5l = mf81b
+    17f0: r6l = rx_read - rx_write_pending
+    17f0: r5l = rx_write_pending
   L17f0:
-    17f6: mf825 = 0x20 - (r5l - r6l)
+    17f6: rx_free = 0x20 - (r5l - r6l)
     17fa: r6l = 0x20 - (r5l - r6l)
   L17fa:
     17fc: if (r6l != 0) goto L1804
-    1800: mf825 = 0x1f
+    1800: rx_free = 0x1f
   L1804:
-    180a: if (mf825 <=u 0x2) goto L1822
-    1812: mf81b = mf81b + 1
-    1818: if (mf81b + 1 != 0x20) goto L1820
-    181c: mf81b = 0x0
+    180a: if (rx_free <=u 0x2) goto L1822
+    1812: rx_write_pending = rx_write_pending + 1
+    1818: if (rx_write_pending + 1 != 0x20) goto L1820
+    181c: rx_write_pending = 0x0
   L1820:
     1820: goto L1836
   L1822:
-    1832: mf81d = mf81d - mf7fb[mf81b]
+    1832: rx_checksum = rx_checksum - rx_ring[rx_write_pending]
   L1836:
     1836: asm: andc #h7f,ccr
     1846: return
@@ -1191,12 +1191,12 @@
 
 // ==== 18a0 queue_message  callers: 1a38 1884 0e52 19e8
     18b4: L18 = 0xff
-    18c0: if (mf822 <=u mf823) goto L18ca
-    18c4: L17 = mf822 - mf823
-    18c8: r6l = mf822 - mf823
+    18c0: if (rx_read <=u rx_write) goto L18ca
+    18c4: L17 = rx_read - rx_write
+    18c8: r6l = rx_read - rx_write
     18c8: goto L18d4
-    18ca: r6l = mf822 - mf823
-    18ca: r5l = mf823
+    18ca: r6l = rx_read - rx_write
+    18ca: r5l = rx_write
   L18ca:
     18d0: L17 = 0x20 - (r5l - r6l)
     18d4: r6l = 0x20 - (r5l - r6l)
@@ -1210,8 +1210,8 @@
     18ea: r6 = tx_free(r6)
     18f2: L17 = r6l
     18f8: if (Al >u r6l) goto L1974
-    1900: L17 = mf7d8
-    190a: mf7b4[mf7d8] = Al
+    1900: L17 = tx_write
+    190a: tx_ring[tx_write] = Al
     1910: L16 = 0x0
   L1914:
     191e: if (Al <=u L16) goto L1954
@@ -1219,7 +1219,7 @@
     192c: if (L17 + 1 != 0x20) goto L1934
     1930: L17 = 0x0
   L1934:
-    1944: mf7b4[r6l] = *({hi(B0) + 0x0 +C:lo(B0) + L16})
+    1944: tx_ring[r6l] = *({hi(B0) + 0x0 +C:lo(B0) + L16})
     194e: L16 = L16 + 1
     1952: goto L1914
   L1954:
@@ -1228,7 +1228,7 @@
     1964: L17 = 0x0
   L1968:
     196a: L18 = 0x0
-    1970: mf7d8 = L17
+    1970: tx_write = L17
   L1974:
     1974: goto L197a
   L1976:
@@ -1271,16 +1271,16 @@
     1ac6: return
 
 // ==== 1ac8 bcx_7233_set_gain_preset  callers: NONE
-    1ada: mf83a.w = B6
-    1ae2: mf83c.w = B7
+    1ada: gain_preset_hor.w = B6
+    1ae2: gain_preset_vert.w = B7
     1af4: return
 
-// ==== 1af6 sub_1af6  callers: NONE
+// ==== 1af6 bcx_7234_empty  callers: NONE
     1b12: return
 
 // ==== 1b14 bcx_7235_store_gains  callers: NONE
-    1b26: mf83a.w = hor_gain.w
-    1b2e: mf83c.w = vert_gain.w
+    1b26: gain_preset_hor.w = hor_gain.w
+    1b2e: gain_preset_vert.w = vert_gain.w
     1b40: return
 
 // ==== 1b42 bcx_7210_hor_gain  callers: NONE
@@ -1338,7 +1338,7 @@
   L1ce2:
     1cf0: return
 
-// ==== 1cf2 sub_1cf2  callers: NONE
+// ==== 1cf2 bcx_7237_empty  callers: NONE
     1d0e: return
 
 // ==== 1d10 bcx_7238_store_line  callers: NONE
@@ -1710,8 +1710,8 @@
   L26e8:
     26ee: if (B1l >=u 0x4) goto L270a
     26f2: L0 = B1l
-    26fc: B0 = m3d2c[B1l + B1l].w
-    2708: r6 = *{hi(m3d2c[B1l + B1l].w):B2l}({hi(m3d2c[B1l + B1l].w):B2l})
+    26fc: B0 = bcx_handlers_720x[B1l + B1l].w
+    2708: r6 = *{hi(bcx_handlers_720x[B1l + B1l].w):B2l}({hi(bcx_handlers_720x[B1l + B1l].w):B2l})
   L270a:
     2710: if (B1l != 0x4) goto L271a
     2716: r6 = bcx_7204_line_speed({r6h:B2l})
@@ -1720,14 +1720,14 @@
     2724: if (B1l >=u 0x24) goto L2748
     2728: L0 = B1l & 0xf
     272c: if (B1l & 0xf >=u 0x4) goto L2748
-    2740: B0 = m3d34[(B1l & 0xf) + (B1l & 0xf)].w
+    2740: B0 = bcx_handlers_721x[(B1l & 0xf) + (B1l & 0xf)].w
     2744: r6 = *B5(B5)
   L2748:
     274e: if (B1l <u 0x30) goto L2782
     2752: if (B1l >=u 0x39) goto L2782
     2756: L0 = B1l & 0xf
     275a: if (B1l & 0xf >=u 0x9) goto L2782
-    276c: r5 = m3d3c[(B1l & 0xf) + (B1l & 0xf)].w
+    276c: r5 = bcx_handlers_723x[(B1l & 0xf) + (B1l & 0xf)].w
     276c: r6h = hi(r7) + 0x0 +C
     276c: r6l = lo(r7) + 0x14
   L276c:
@@ -1813,7 +1813,7 @@
   L2964:
     2964: goto L26ba
 
-// ==== 2968 sub_2968  callers: NONE
+// ==== 2968 empty_2968  callers: NONE
     2984: return
 
 // ==== 2986 esitf_select_channel  callers: 349a 34fe 2df2 28e2
@@ -1922,9 +1922,9 @@
     2cea: line80_hor.w = 0x7f8
     2cf2: line80_vert.w = 0x84f
     2cfa: line80_gain.w = 0x701
-    2d02: mf83a.w = 0x10
-    2d06: mf83c.w = 0x10
-    2d0c: mf857 = 0x1
+    2d02: gain_preset_hor.w = 0x10
+    2d06: gain_preset_vert.w = 0x10
+    2d0c: msg_4b_value = 0x1
     2d12: line_speed = 0x0
     2d16: spot_number = 0x0
     2d1e: sp op
@@ -2292,7 +2292,7 @@
     352e: return
 
 // ==== 3530 store_4bxx  callers: 2790
-    3544: mf857 = Al & 0xf
+    3544: msg_4b_value = Al & 0xf
     3556: return
 
 // ==== 3558 bcx_calc_area  callers: 1ecc
@@ -2327,7 +2327,7 @@
     36aa: sp op
     36ba: return
 
-// ==== 36bc sub_36bc  callers: NONE
+// ==== 36bc unused_set_table_f898  callers: NONE
     36e2: L19 = shlr(shlr(shlr(shlr(B1))))
     36e6: L20 = B1 & 0xf
     36ea: if (B1 & 0xf >=u 0x4) goto L3726
@@ -2337,12 +2337,12 @@
     3710: r6h = 0x0
   L3710:
     3714: if (r4l - 1 != 0) goto L3710
-    371e: mf898[(r6 + r6) + (L20 + L20)].w = r5
+    371e: unused_table_f898[(r6 + r6) + (L20 + L20)].w = r5
     3722: L16 = r5
   L3726:
     373a: return
 
-// ==== 373c sub_373c  callers: NONE
+// ==== 373c unused_set_table_f868  callers: NONE
     3762: L19 = shlr(shlr(shlr(shlr(B1))))
     3766: L20 = B1 & 0xf
     376a: if (B1 & 0xf >=u 0x4) goto L37a6
@@ -2352,7 +2352,7 @@
     3790: r6h = 0x0
   L3790:
     3794: if (r4l - 1 != 0) goto L3790
-    379e: mf868[(r6 + r6) + (L20 + L20)].w = r5
+    379e: unused_table_f868[(r6 + r6) + (L20 + L20)].w = r5
     37a2: L16 = r5
   L37a6:
     37ba: return
@@ -2384,21 +2384,21 @@
     388a: sp op
     389a: return
 
-// ==== 389c unused_scale  callers: NONE
+// ==== 389c unused_area_calc  callers: NONE
     38ae: sp op
-    38b6: if (mf857 != 0x1) goto L38d8
+    38b6: if (msg_4b_value != 0x1) goto L38d8
     38bc: L4 = 0x7df
     38c4: L2 = 0x6
     38cc: L0 = 0x7ee
     38d4: B0 = 0x8
   L38d8:
-    38de: if (mf857 != 0x2) goto L3900
+    38de: if (msg_4b_value != 0x2) goto L3900
     38e4: L4 = 0x7bc
     38ec: L2 = 0x6
     38f4: L0 = 0x7f7
     38fc: B0 = 0x8
   L3900:
-    3906: if (mf857 <u 0x3) goto L3928
+    3906: if (msg_4b_value <u 0x3) goto L3928
     390c: L4 = 0x7bc
     3914: L2 = 0x6
     391c: L0 = 0x7f7
@@ -2408,15 +2408,15 @@
     3964: L12 = (x_end.w - x_start.w) + 1
     396e: L6 = ({shlr(hi((y_end.w - y_start.w) + 1)):rotxr(lo((y_end.w - y_start.w) + 1))}) + y_start.w
     3974: L8 = ({shlr(hi((x_end.w - x_start.w) + 1)):rotxr(lo((x_end.w - x_start.w) + 1))}) + x_start.w
-    397a: r6 = mul16(mf83a.w)
+    397a: r6 = mul16(gain_preset_hor.w)
     3984: r6 = udiv32_16(r6)
     3992: hor_gain.w = r6
-    399e: r6 = mul16(mf83c.w)
+    399e: r6 = mul16(gain_preset_vert.w)
     39a8: r6 = udiv32_16(r6)
     39b4: vert_gain.w = r6
-    39be: r6 = sub_0190({hi(L8) + 0xfe +C:lo(L8) + 0xc0})
+    39be: r6 = mul16_low({hi(L8) + 0xfe +C:lo(L8) + 0xc0})
     39d0: hor_offset.w = r6 + L4
-    39da: r6 = sub_0190({hi(L6) + 0xff +C:lo(L6) + 0x10})
+    39da: r6 = mul16_low({hi(L6) + 0xff +C:lo(L6) + 0x10})
     39ec: vert_offset.w = r6 + L0
     39f8: r6 = bus_write({hi(r6 + L0):0x71}, {hi(r6 + L0):0x11}, {hi(hor_offset.w):0x18}, hor_offset.w)
     3a12: r6 = bus_write({hi(vert_offset.w):0x71}, {hi(vert_offset.w):0x21}, {hi(vert_offset.w):0x28}, vert_offset.w)
@@ -2443,7 +2443,7 @@
     3b02: r6 = send_word_param(0x7293, vert_offset.w)
     3b18: return
 
-// ==== 3b1a sub_3b1a  callers: NONE
+// ==== 3b1a unused_set_table_f8f8  callers: NONE
     3b40: L19 = shlr(shlr(shlr(shlr(B1))))
     3b44: L20 = B1 & 0xf
     3b48: if (B1 & 0xf >=u 0x4) goto L3b84
@@ -2453,12 +2453,12 @@
     3b6e: r6h = 0x0
   L3b6e:
     3b72: if (r4l - 1 != 0) goto L3b6e
-    3b7c: mf8f8[(r6 + r6) + (L20 + L20)].w = r5
+    3b7c: unused_table_f8f8[(r6 + r6) + (L20 + L20)].w = r5
     3b80: L16 = r5
   L3b84:
     3b98: return
 
-// ==== 3b9a sub_3b9a  callers: NONE
+// ==== 3b9a unused_set_table_f8c8  callers: NONE
     3bc0: L19 = shlr(shlr(shlr(shlr(B1))))
     3bc4: L20 = B1 & 0xf
     3bc8: if (B1 & 0xf >=u 0x4) goto L3c04
@@ -2468,7 +2468,7 @@
     3bee: r6h = 0x0
   L3bee:
     3bf2: if (r4l - 1 != 0) goto L3bee
-    3bfc: mf8c8[(r6 + r6) + (L20 + L20)].w = r5
+    3bfc: unused_table_f8c8[(r6 + r6) + (L20 + L20)].w = r5
     3c00: L16 = r5
   L3c04:
     3c18: return

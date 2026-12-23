@@ -92,7 +92,17 @@ Calculated from the resistors on sheet 36, not measured ([more on this circuit](
 |---|---|---|
 | U26 pin 1 | +3 V | +1 V: R56 (15 kΩ) takes away 2 V |
 | Shift that U30 adds to the ramp (gain −2, R62 and R61) | −6 V | −2 V |
-| Start of the ramp at U30 pin 7 | About −2 V | About +2 V |
+| Start of the ramp at U30 pin 7, SLOW3 and photo scans | About −2 V | Not used in EMP mode |
+| The same, SLOW1 and SLOW2 | −2 V or a little lower, see below | 4 V higher than without EMP |
+
+**In SLOW1 and SLOW2 the start depends on how long H-SYNC is low.** Relay RY1 is pulled, so the capacitor discharges towards 0.34 V instead of 4 V. After about 10 µs the ramp starts lower than −2 V, at worst near −5.7 V. *[S: 36, calculated]*
+
+**The pulse is probably about 10 µs, and hardly longer than 15 µs.** *[I]* No program or GAL gives its length: the program only writes a speed code, and the pulse is made inside [U32](../../NP-image-memory/FIS-V3.14/8-image-logic.md), which nobody has read. But the picture position that was [set on Filipe's machine](../../../sem-ffy00-adjustment-2002.md) up to 2002 gives a clue. The position converter U28 must have centred the picture:
+
+- From the H size and H position of that time, the middle of the ramp in SLOW2 was only about 0.5 V lower than in SLOW3. SLOW3 always starts at −2 V. The ramp should be equally high in both, so SLOW2 started near −2.5 V, which takes 10 to 12 µs.
+- With a start near −5.7 V the picture could not have been centred. Even position 0 would not reach it.
+- Assumed: line times of 0.256 and 20 ms, a centred picture, and the revised resistors. R101 is hard to read on the sheet, but the 0.5 V comes out the same with 5.04, 6.04 or 11.5 kΩ.
+
 
 **Keep program and chip together.** EOS V1.23 never sets the EMP bit, so with PA00422B the board would always be in EMP mode. *[D, F; I]*
 
@@ -127,4 +137,5 @@ Pins 1 (50/60HZ) and 7 (CK3) are wired but ignored in both versions. terminus' c
 | Does Filipe's board really count to about 4000? | Scope U40 pin 1 (the highest bit). It should go high halfway through every frame, in all scans |
 | Is it 16, 8, 4 and 2 steps per line? | Count the pulses on CH8 pin 9 (V_CLK) between two pulses on pin 8 (H-SYNC) |
 | Are the S1 positions top, middle and bottom? | Measure TP9 (V-SCAN) with S1 at each setting and the beam off |
+| Is H-SYNC about 10 µs long in SLOW1 and SLOW2? | Scope CH8 pin 8 (low time), and U30 pin 1: the ramp should start at about 3.5 to 4 V |
 | Does SCAN12 shift the ramp by 4 V as calculated, and what does that do to the picture? | Measure U26 pin 1 (+3 or +1 V), U30 pin 7 and TP10 (H-SCAN) with EMP off and on |

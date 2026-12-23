@@ -218,5 +218,5 @@ After switching off with a hot DP, **keep the cooling water running** until the 
 |---|---|
 | Does the original pump down with S2-1 and S2-7 ON? | Part 2 of the test |
 | What is in the missing half of V2.07? | A complete dump, from this chip or from aToms |
-| Which EVAC version did this microscope start with? | A record in the old PC backups, or a service report |
+| Which EVAC version did this microscope start with? | A service report or an old photo of U16. The PC backups of 2002 do not say |
 | Can Filipe's programmer and adapter program this chip? | The programmer's model, then a trial on a spare blank chip |

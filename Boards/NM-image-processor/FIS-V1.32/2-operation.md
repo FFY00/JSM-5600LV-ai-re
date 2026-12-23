@@ -142,4 +142,6 @@ Later versions of that project take the data out of FA and send it as if it were
 | `D0`, 512 bytes | about 3 ms | |
 
 - **The real SCSI connection carries about 0.9 MB/s to FIS,** or a little more, because the time includes the Linux program. A 1280 × 960 picture should take about 1.3 s to read. *[calculated; reading was not recorded]*
-- **The real processor is about twice as fast as the emulator,** which counts 1 µs for each instruction. Times of long routines on these pages, marked E, are therefore upper limits. *[from the one value above]*
+- **Filling memory is about twice as fast as in the emulator.** Nearly all of the 150 ms goes into erasing 262,144 words, so one word takes about 0.57 µs. The emulator counts 1 µs. *[calculated; F: F6ACC, F6ADE, F6AF0, F6B02]*
+- **This says nothing about ordinary program code.** How far its times in the emulator differ from the real ones is not known.
+- More from the same recording: [start-up list and times](../../../Communication/pc-to-hardware/6-real-recording.md).

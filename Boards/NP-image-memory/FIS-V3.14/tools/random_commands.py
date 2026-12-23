@@ -4,7 +4,7 @@
   random_commands.py 3.14|1.32 [SEED [COUNT]]
 
 Left out, because they are known to stop it or can: DD (writes to any port), C0, C1 and C3 with length 0 or more than 64 bytes,
-and bus messages that start with FF. After every tenth command the bus must still be running.
+D2 with a size above 2, and bus messages that start with FF. After every tenth command the bus must still be running.
 """
 import os, random, sys
 V = sys.argv[1] if len(sys.argv) > 1 else '3.14'
@@ -27,10 +27,11 @@ def message(): return [random.randrange(1, 0xF0)] + some(pick([1, 2, 3, 4, 7]))
 def command():
     o = pick(OPS)
     if o == 0xFA: b = message(); b = [pick([0, 1, 2, 3]), pick([0, 0, 0, 1]), 0, len(b)] + b; return [o] + [0] * 7 + [len(b), 0], b
-    if o == 0xC0: b = [0] + message(); return [o, 0, 0, 0, len(b), 0], b
+    if o == 0xC0: b = message() + [0]; return [o, 0, 0, 0, len(b), 0], b
     if o == 0xC1: b = [byte() % 8 for _ in range(random.randrange(2, 65))]; return [o, 0, 0, 0, len(b), 0], b
     if o == 0xC2: return [o, pick([0, 1, 2, 0x10, byte()]), 0, 0, pick([0, 1, byte() % 20]), 0], []
     if o == 0xC3: b = [random.randrange(10), byte() % 7] + some(random.randrange(63)); return [o, 0, 0, 0, len(b), 0], b
+    if o == 0xD2: return [o, byte() % 3, 0, 0, 0, 0], []
     if o >= 0xE0:
         n = pick([2, 4, 16, 64, 256, 640, 2048]); size = [n >> 8, n & 255, 0]
         if o == 0xE0: return [o, 0, byte() % 2, 0, 0, 0, 0] + size, some(n)

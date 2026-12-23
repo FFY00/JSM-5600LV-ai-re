@@ -352,6 +352,59 @@ def random_messages():
     check('every message is survived', lost == 0); check('focus still runs', any(w[0] == 0x5304 for w in a[2]) and any(w[0] == 0x5302 for w in a[2]))
 
 
+def photo_chain():
+    "5E0x runs what bits 01 and 02 of 55xx say. Its own number is not used"
+    for pre, want in ((0x5500, 0), (0x5501, 1), (0x5502, 2), (0x5503, 3)):
+        r = []
+        for cmd in (0x5E01, 0x5E02):
+            m = scene(20); focus(m); send(m, [pre]); k = len(m.sent); m.queue.append([cmd]); m.run(until=lambda m: any(w[0] == 0x5E02 for _, w in m.sent[k:]), seconds=60)
+            h = [w[0] for _, w in m.sent[k:]]; r.append((0x9000 in h) + 2 * (0x9500 in h)); print('    %04X, then %04X: %s' % (pre, cmd, ' '.join('%04X' % x for x in h)))
+        check('%04X: %s, for 5E01 and 5E02' % (pre, ('nothing', 'focus', 'contrast and brightness', 'both')[want]), r == [want, want])
+
+
+def stig_with_focus():
+    "Stigmator with focus (5510) before and after the PC has loaded the stigmator table (1F06). Right: 820/7E0"
+    r = []
+    for table in (0, 1):
+        m = scene(20, stig=(0x820, 0x7E0))
+        if table: send(m, *([0x1F06, k << 4 | w, 0x800, 0x800] for k in range(8) for w in range(7)))
+        focus(m); command(m, 0x5201); send(m, [0x5510]); command(m, 0x5401); r.append((m.dac(0, 0xD, 0), m.dac(0, 0xC, 0), m.sp.error(m))); print('    table %s: stigmator %03X/%03X, focus error %.0f' % (('empty', 'loaded')[table], *r[-1]))
+    check('table empty: stigmator and focus wrong', abs(r[0][2]) > 20 and r[0][:2] != (0x820, 0x7E0)); check('table loaded: both right', r[1][:2] == (0x820, 0x7E0) and abs(r[1][2]) < 3)
+
+
+def magnifications():
+    "Focus error of the first, the second and a full search, at magnification codes 18 to 87"
+    r = {}
+    for mag in (0x18, 0x41, 0x60, 0x72, 0x80, 0x87):
+        for mm in (10, 20):
+            m = scene(mm, mag=mag); e = [focus(m)[0], focus(m)[0]]; send(m, [0x800A], [0x4702]); e.append(focus(m)[0]); r[mag, mm] = e; print('    code %02X (x%d), %d mm: %s' % (mag, magnification(mag), mm, '  '.join('%+.1f' % x for x in e)))
+    check('codes 41 to 80: second and full search within 2', all(abs(x) < 2 for (g, d), e in r.items() if 0x41 <= g <= 0x80 for x in e[1:]))
+    check('the first search is far off at 10 mm and code 72 or more', all(abs(r[g, 10][0]) > 500 for g in (0x72, 0x80, 0x87)))
+    check('x300,000 at 10 mm: never right', all(abs(x) > 100 for x in r[0x87, 10]))
+
+
+def reports():
+    "Exposure marker (66cc bb00 in scan mode 0), its scale 1E0C, and the measurement 1E0F"
+    m = scene(20); command(m, 0x5201); r = {}
+    def ask(*w, s=1.7): k = len(m.sent); send(m, *w, s=s); o = [x for _, x in m.sent[k:]]; print('    %s: %s' % (' '.join('%04X' % x for x in w[-1]), ' | '.join(' '.join('%04X' % x for x in y) for y in o) or 'nothing')); return o
+    a = ask([0x4B80]); b = ask([0x1E0C, 0x02FF]); c = ask([0x4B81]); d = ask([0x1E0F, 0], s=3)
+    check('reports only in scan mode 0', any(x[0] >> 8 == 0x66 for x in a) and not any(x[0] >> 8 == 0x66 for x in c[1:]))
+    check('1E0C is confirmed with 1E8C', [0x1E8C, 0x02FF] in b)
+    check('1E8F: contrast about 30, average about 80', any(x[0] == 0x1E8F and 0x28 < x[1] >> 8 < 0x3C and 0x70 < x[1] & 255 < 0x90 for x in d))
+
+
+def weak_backscatter():
+    "ACB on a backscatter picture that is too weak for the target. The gain relays are not modelled"
+    def low(m, n): old = m.sp.line; m.sp.line = lambda p, dc: bytearray(max(0, b - n) for b in old(p, dc))
+    r = {}
+    for sig, name in ((3, 'COMPO'), (2, 'TOPO')):
+        for ref in (0x90, 0x80):
+            m = scene(20); m.signal = sig; m.beam = lambda m: 0.1; low(m, 0x90 - ref); send(m, [0x5C01], [0x4F80 | sig], [0x8800, 0x250]); command(m, 0x5201)
+            r[sig, ref] = m.dac(2, 0xAC, 0), m.reg[2].get(0xB0, 0) & 7; print('    %s, A/D rests at %02X: gain ends at %03X with relays %d' % (name, ref, *r[sig, ref]))
+    check('COMPO: gain 000 if the A/D rests at 90, A00 if it rests at 80', r[3, 0x90] == (0, 5) and r[3, 0x80] == (0xA00, 3))
+    check('TOPO ends at gain 800 with relays 3', r[2, 0x90] == r[2, 0x80] == (0x800, 3))
+
+
 # ---- faults in the video and scan path
 
 def faults():
@@ -371,8 +424,8 @@ def faults():
     check('no video: contrast and brightness at their ends, stigmator off the grid', r['no video, constant input'][3][0] > 0xFD0 and r['no video, constant input'][3][1] > 0xFD0 and abs(r['no video, constant input'][1][1] - 0x800) > 0xA0)
 
 
-ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_2002, acb_samples, acb_targets, bei_brightness, signals, idle,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, wobble, scan_lines, bias, z_wrong_place, faults]
+ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, signals, idle,
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, magnifications, reports, wobble, scan_lines, bias, z_wrong_place, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

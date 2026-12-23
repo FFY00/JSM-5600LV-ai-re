@@ -24,6 +24,8 @@ sequenceDiagram
 
 **What PC software 5.26 does:** ACB sends 5201, AUTO FOCUS 5301, AUTO STIG 5401. *[D: Jsm5000 46BFC0, SEM32 10002BC2–10002DBE]* It checks HT, blanking and external scan first. **It does not notice a missing xx04, and it waits for xx02 without a limit.** Until xx02 arrives it refuses every automatic function and scan speed change, with only a beep. *[D: SEMMGR32 401375, SEM32 100189CA]* [More](../../../Communication/pc-to-hardware/3-running.md#automatic-functions)
 
+**The objective is sent after the outputs are given back.** EOS also writes magnification, raster and stigmators when it gets 8900 or 9000, and those writes are lost while the V50 owns the outputs. 9000, 8A00 and 8B00 are sent *before* 5D00, but every function that changes the focus sends 8900 once more *after* 5D02. So EOS brings everything up to date then. *[F: E0A9E, E3CC4; E: order of messages in all functions]*
+
 The order of the last messages varies a little. *[F: E0B58–E0DAA; E: `acb`, `afd`, `gun`]*
 
 | Message | Function | Emulator time |
@@ -50,15 +52,23 @@ The program checks these before it starts. If one fails, it sends xx02 without x
 
 Message 55 chooses extra steps. *[F: E0C34, E0CAE, E0DAA; E: `acb_around_focus`, `after_kv`]*
 
-| Bits in 55xx | Effect |
-|---|---|
-| 80 | Focus also does contrast and brightness, before and after |
-| 10, 20, 30 | Stigmator is combined with focus or contrast |
-| 04 | After a kV change: focus |
-| 08 | After a kV change: contrast and brightness |
-| 0C | After a kV change: both. Sends 5F04 and 5F02 |
+| Bits in 55xx | Effect | Line in the PC's `seminfo.ini` |
+|---|---|---|
+| 80 | Focus (5301) also does contrast and brightness, before and after | `[AFD] ACB` |
+| 10 | Stigmator (5401): focus first, then the stigmator, then a fine focus | `[ASD] AFD` |
+| 20 | Stigmator (5401) with contrast and brightness | `[ASD] ACB` |
+| 04 | After a kV change: focus. Sends 5F04 and 5F02 | `[ACCV] AFD` |
+| 08 | After a kV change: contrast and brightness | `[ACCV] ACB` |
+| 01 | At 5E0x, before a photo: focus. Sends 5E04 and 5E02 | `[PHOTO] AFD` |
+| 02 | At 5E0x, before a photo: contrast and brightness | `[PHOTO] ACB` |
 
-After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS, then starts anyway. *[F: E0DAA]* Message 5E01, 5E02 or 5E03 runs a chain once. *[F: E1000]*
+The bits can be added. The PC sends 55xx at start-up and at each change of these settings. All are OFF by default. *[D: `SEM32.DLL` 10003CA6]*
+
+**The number in 5E01, 5E02 and 5E03 is not used.** Only bits 01 and 02 of the last 55xx decide. With both 0, 5E0x runs nothing and still sends 5E04 and 5E02. *[F: E1000; E: `photo_chain`]*
+
+**Do not combine the stigmator with focus (bit 10) before the PC has loaded the stigmator table (1F06).** The program sets the stigmators to the table value before it focuses. An empty entry is 0 here, not the middle as in the plain stigmator function. In the emulator stigmators and focus were then both wrong, and it still reported "finished". With the table loaded it works. *[F: EEF86, EEFE0; E: `stig_with_focus`]*
+
+After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS, then starts anyway. *[F: E0DAA]*
 
 **Several kV changes in a row run the chain several times.** Each 80xx that arrives while the program still waits for 4702 starts its own chain, and they all run one after the other. Three changes give three times 5F04 and 5F02. Wait until the last 5F02. *[E: `kv_in_a_row`]*
 
@@ -122,6 +132,31 @@ A separate, wider search was planned for a sensor out of range, but a comparison
 In the emulator the finest search takes about 1.6 s and the full one 2.2 to 4 s. *[E: `focus_levels`]* A detector other than SEI has slightly different limits, and no wide first search.
 
 The magnification limits of the full search are codes 42 (×2000) and 72 (×70,000). *[F: EB22E; D: `_MAG.DAT`]*
+
+### Magnification matters
+
+Focus error in objective steps in the emulator. The sample is invented, so take the pattern, not the numbers. *[E: `magnifications`]*
+
+| Magnification (code) | Distance | First focus | Second | Full search after a kV change |
+|---|---|---|---|---|
+| ×100 (18) | 10 mm | 10 | -4 | 0 |
+| ×100 (18) | 20 mm | 1 | 4 | 4 |
+| ×1,900 (41) | 10 mm | 0 | 0 | 0 |
+| ×1,900 (41) | 20 mm | 0 | 0 | 0 |
+| ×18,200 (60) | 10 mm | **-1130** | 0 | 0 |
+| ×18,200 (60) | 20 mm | **-606** | 0 | 0 |
+| ×70,000 (72) | 10 mm | **-1111** | 0 | 0 |
+| ×70,000 (72) | 20 mm | **-586** | 0 | 0 |
+| ×184,700 (80) | 10 mm | **-1111** | 0 | 0 |
+| ×184,700 (80) | 20 mm | **-586** | 0 | 0 |
+| ×300,000 (87) | 10 mm | **-1111** | **-196** | **-190** |
+| ×300,000 (87) | 20 mm | **-586** | 0 | 0 |
+
+- **Below about ×1,000 the focus is only rough,** because the depth of focus is large.
+- **At high magnification the first focus after power-up can fail, here from ×18,000.** Far from focus nothing is visible, and five falling scores stop the search. The second one was right up to code 80.
+- **At ×300,000 and a short distance no search was right.** The peak is probably narrower than one step (I).
+
+**Focus first at about ×2,000 to ×10,000, then at the final magnification** (I).
 
 ## ASD, stigmator
 

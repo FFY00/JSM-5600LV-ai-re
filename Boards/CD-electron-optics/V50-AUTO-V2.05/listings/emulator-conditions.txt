@@ -65,6 +65,12 @@ bei_brightness: Offsets 1C00-1C15 for COMPO and SHADOW: the program against bei_
     inverted relays 5: 000 2C0 400 800 B00 C00 FFF become 886 75E 6D7 527 3E3 377 1C8
     112 cases, 0 differ from the formula []
     PASS  the formula is exact
+weak_backscatter: ACB on a backscatter picture that is too weak for the target. The gain relays are not modelled
+    COMPO, A/D rests at 90: gain ends at F40 with relays 3
+    COMPO, A/D rests at 80: gain ends at F40 with relays 3
+    TOPO, A/D rests at 90: gain ends at 800 with relays 3
+    TOPO, A/D rests at 80: gain ends at 800 with relays 3
+    PASS  COMPO ends at gain F40, TOPO at 800, both with relays 3
 signals: 5201 and 5301 with every signal that the program supports except SEI and LVSE, high and low vacuum
     signal 01, 4402: 5201 1.9 s, 49 passes. Focus error 0.1, 2.2 s
     signal 02, 4402: 5201 1.1 s, 27 passes. Focus error 0.1, 2.2 s
@@ -136,6 +142,48 @@ random_messages: 500 random messages of 1 to 5 words, except the commands that s
     0 of 500 without an answer. 5301 afterwards: 13.3 s, 5D01 5304 9500 9600 9500 9600 5D00 8900 4B01 5302
     PASS  every message is survived
     PASS  focus still runs
+photo_chain: 5E0x runs what bits 01 and 02 of 55xx say. Its own number is not used
+    5500, then 5E01: 5D01 5E04 5D00 8900 4B01 5E02
+    5500, then 5E02: 5D01 5E04 5D00 8900 4B01 5E02
+    PASS  5500: nothing, for 5E01 and 5E02
+    5501, then 5E01: 5D01 5E04 9000 5D00 8900 4B01 5E02
+    5501, then 5E02: 5D01 5E04 9000 5D00 8900 4B01 5E02
+    PASS  5501: focus, for 5E01 and 5E02
+    5502, then 5E01: 5D01 5E04 9500 9600 5D00 8900 4B01 5E02
+    5502, then 5E02: 5D01 5E04 9500 9600 5D00 8900 4B01 5E02
+    PASS  5502: contrast and brightness, for 5E01 and 5E02
+    5503, then 5E01: 5D01 5E04 9000 9500 9600 5D00 8900 4B01 5E02
+    5503, then 5E02: 5D01 5E04 9000 9500 9600 5D00 8900 4B01 5E02
+    PASS  5503: both, for 5E01 and 5E02
+stig_with_focus: Stigmator with focus (5510) before and after the PC has loaded the stigmator table (1F06). Right: 820/7E0
+    table empty: stigmator 760/8A0, focus error 56
+    table loaded: stigmator 820/7E0, focus error 0
+    PASS  table empty: stigmator and focus wrong
+    PASS  table loaded: both right
+magnifications: Focus error of the first, the second and a full search, at magnification codes 18 to 87
+    code 18 (x100), 10 mm: +1.8  -8.0  +1.0
+    code 18 (x100), 20 mm: +1.9  -1.8  -6.3
+    code 41 (x1866), 10 mm: +0.4  +0.3  +0.6
+    code 41 (x1866), 20 mm: +0.2  -0.6  -0.3
+    code 60 (x18165), 10 mm: -0.3  -0.2  +0.1
+    code 60 (x18165), 20 mm: +0.1  +0.1  +0.1
+    code 72 (x70000), 10 mm: -1079.4  +0.0  +0.2
+    code 72 (x70000), 20 mm: +0.1  +0.1  -0.1
+    code 80 (x184691), 10 mm: -1079.4  +0.0  -0.2
+    code 80 (x184691), 20 mm: +0.1  +0.1  -0.1
+    code 87 (x300000), 10 mm: -1079.4  -195.8  -190.5
+    code 87 (x300000), 20 mm: -554.4  -0.2  -0.1
+    PASS  codes 41 to 80: second and full search within 2
+    PASS  the first search is far off at 10 mm and code 72 or more
+    PASS  x300,000 at 10 mm: never right
+reports: Exposure marker (66cc bb00 in scan mode 0), its scale 1E0C, and the measurement 1E0F
+    4B80: 6606 FF00 | 6606 FF00
+    1E0C 02FF: 1E8C 02FF | 6606 0000 | 6606 0000
+    4B81: nothing
+    1E0F 0000: 5D01 | 5D00 | 4B01 | 5D01 | 5D00 | 4B01 | 1E8F 337E
+    PASS  reports only in scan mode 0
+    PASS  1E0C is confirmed with 1E8C
+    PASS  1E8F: contrast about 30, average about 80
 wobble: 1E15, stigmator X wobble, on and off, and 5301 while it runs
     first at 1.03 s, from 54C to B34, one value every 92 ms
     86 more values during 5301. After 1E15 0000 it stops at 840
@@ -169,4 +217,4 @@ faults: Faults of the scan pattern chips, the scan and the video input. Right va
     PASS  no scan: focus is wrong
     PASS  no video: contrast and brightness at their ends, stigmator off the grid
 
-27 run, all checks pass
+32 run, all checks pass

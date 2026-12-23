@@ -47,11 +47,11 @@ The stack starts at 0040:6370 and grows down. The C library allows it 3,072 byte
 | 4101, **4191** | Full gun alignment | 4104, 4102; 4194, 4192 |
 | **41A1** | Filament only | 41A4, 41A2 |
 | **41B1** | Gun tilt and shift only | 41B4, 41B2 |
-| 4B80 / other 4Bxx | Start / stop contrast and brightness reports, about every 0.7 s | |
+| 4B80 / other 4Bxx | Scan mode 0 active: starts the reports for the exposure marker, about every 0.7 s. Any other mode stops them | 66cc bb00 |
 | 5201, 5301, 5401 | Contrast and brightness, focus, stigmator | xx04, xx02 |
 | 55xx | Chain options, [see here](2-auto-functions.md#chains) | |
 | 5901, 59FF, 5900 | Line scan start, continue, stop | 5904, 6Bxx, 5902 |
-| 5E01–5E03 | Focus; contrast; both | 5E04, 5E02 |
+| 5E0x | Functions before a photo. Bits 01 and 02 of 55xx choose, [see here](2-auto-functions.md#chains). The number x is not used | 5E04, 5E02 |
 | **6A0x** | Gun alignment below 5 kV: 1 = at 5 kV, 0 = at 30 kV | 6A8x |
 | **6E08, 6E09, 6E0A**, second word 0001 | The last focus, stigmator, contrast [search curve](#search-curves) | 6E08 to 6E12 |
 | 6F00 | Version | EF21 0200 0502 0805 |
@@ -90,6 +90,17 @@ The magnification code selects the longer scan patterns. Codes below 42 are belo
 
 *[D: `_MAG.DAT`, line number = code]*
 
+**Values from the PC are used without any scaling that depends on the version.** V1.24 and V2.05 have the same routines with the same constants, so values stored for one are right for the other: *[F]*
+
+| `adjust.ini` | Message | Scale | Routine here |
+|---|---|---|---|
+| `[AUTOVIDEO] OFFSET, GAIN` | 1E06 | Written unchanged to the converters at ports 12 and 10 | EDFC0 |
+| `[ZSENSOR] OFFSET, GAIN` | 1E05 | Written unchanged to ports 12 and 10. Then distance = 55 − (code − 43) × 0.3235 | EE092 |
+| `[ACBADJ]` | 1E0D | A/D counts of the middle level. [Steps for the other levels](6-algorithms.md#targets) | E3EC4 |
+| `[EXP]` | 1E0C | Marker steps: 0B counts of average, 2 counts of contrast for each | EF424 |
+| `[BEIW1]` to `[BEIW3]` | 1C00–1C15 | [Formula](6-algorithms.md#compo-and-shadow-signals-03-04) | EC23A |
+| `stigma.ini` | 1F06 | 000 to FFF, used unchanged as the start value | EE24E |
+
 ### Received: calibration and service
 
 | Message | Effect | Answer |
@@ -97,9 +108,9 @@ The magnification code selects the longer scan patterns. Codes below 42 are belo
 | 1E05 00xx, 01xx | Z sensor offset, gain | 1E85, then 1E87 with the distance |
 | **1E06 00xx, 01xx** | **Video offset, gain. Measures the reference** | 1E86, then 1E87 01rr, rr = reference |
 | 1E07 00xx / 01xx | Start / stop sending 1E87 values every 0.7 s | 1E87 |
-| 1E0C | Scale of the contrast and brightness reports | 1E8C |
+| 1E0C bbcc | Zero point of the exposure marker, brightness and contrast, −8 to +8. `[EXP]` of `adjust.ini` | 1E8C |
 | 1E0D | Middle values of the contrast and brightness targets, for three groups of signals | 1E8D |
-| 1E0F | Measure the contrast now | 1E8F |
+| 1E0F | Measure contrast (cc) and average (aa) now. After a good ACB about 32 and 80 | 1E8F ccaa |
 | 1E10 0001 kkuu | [Gun bias search](6-algorithms.md#service-searches): kk = kV code, uu = wanted load current in µA. 1E11 stops it | 1E10 0004, 1F01, 02xx, 03xx, 1F02, 1F01, 1E10 0002 |
 | 1E12 xxx1 | ACB, then a narrow objective sweep around the expected setting | 5304, 8900, 1F01, 5302 |
 | 1E13 xxx1 | Find the video offset: raises it from 64 to C7 until the average is 80 | 1E13 0004, 1E86 twice, 1E87, 1E13 0002 |
@@ -128,6 +139,7 @@ The magnification code selects the longer scan patterns. Codes below 42 are belo
 | 6A8x, 6E08–6E12 | Answers, see above |
 | 3Fxx | Working distance from the Z sensor, mm |
 | 4B0x | Present scan mode, after every function |
+| 66cc bb00 | Exposure marker: contrast cc and brightness bb, −8 (F8) to +8. Only in scan mode 0 *[E: `reports`]* |
 | 6Bxx | Line scan data: line, block number, 16 samples |
 
 ### Search curves

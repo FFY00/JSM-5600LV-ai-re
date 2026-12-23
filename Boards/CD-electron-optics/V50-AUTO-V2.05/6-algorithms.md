@@ -78,7 +78,7 @@ The condenser CL decides the start, because it sets the beam current:
 | 703 and up | relays 1, 400 | 2C0…4C0 | 2 |
 
 1. Defocus on purpose: AFC to FFF. Search the brightness, then AFC back.
-2. Gain with relays 5: 000…DE0 /40, else relays 1 and 3: 200…F80 /40, first with groups of 20, then of 40 samples. With relays 1 and 3, each step first corrects the brightness by up to ±100 if the average has left 60…A0. *[F: F12B2]* Below CL 1E4 the swing target is 0C lower.
+2. Gain with relays 5: 000…DE0 /40, else relays 1 and 3: 200…F80 /40, first with groups of 20, then of 40 samples. If all fail, the gain ends at F40 with relays 3. *[E: `weak_backscatter`]* With relays 1 and 3, each step first corrects the brightness by up to ±100 if the average has left 60…A0. *[F: F12B2]* Below CL 1E4 the swing target is 0C lower.
 3. Fine brightness: ±80 below CL 1E3, ±50 below 369, ±30 below 942, else ±20. Clock 78.
 
 **The brightness that reaches the detector board is not the number that is sent as 98.** With relays 5 or 7 the program first bends the scale, with values that the PC loads as 1C00 to 1C15 (`[BEIW1]` to `[BEIW3]` of `adjust.ini`): *[F: F0488] [E: `bei_brightness`, exact in 112 cases]*

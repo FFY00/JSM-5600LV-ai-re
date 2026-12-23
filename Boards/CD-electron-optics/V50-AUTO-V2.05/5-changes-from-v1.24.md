@@ -15,6 +15,7 @@ Both versions were run in the emulator. Effects marked I are what the change sho
 | **Contrast or brightness search fails** | Result could be undefined | Other methods, or a fixed value *[F: E6BD0]*. At most 20 steps when halving | Fewer strange results (I) |
 | **Gun alignment stopped during the search** | Filament stays at C8, its highest search value | The filament search still runs, except when the stop comes before the first search *[E: `gun_stop`]* | Less risk of an overheated filament |
 | **Gun alignment on a black picture** | Filament goes to **C6**, almost the highest value of the search | Filament goes to 6A, the lowest *[F: E7F12, jump `jae` changed to `ja`; E: `gun_no_picture`]* | Less risk of an overheated filament |
+| **COMPO or SHADOW too weak for the target** | Last search uses the fixed value 80. If the A/D does not rest near 80, contrast ends at 000 *[F: F0D6E]* | That search is gone. Gain ends at F40 *[E: `weak_backscatter`]* | The picture no longer disappears after ACB |
 | **COMPO contrast search** | Brightness fixed while the gain rises | Brightness is corrected at each step *[F: F12B2]* | Search does not run into white or black (I) |
 | **Brightness by halving** | Ends within 1 of the target | Ends within 2 *[F: E61B0]* | Not noticeable |
 | **Quick contrast before focus and gun alignment** | Brightness 620, contrast steps of 8 | Brightness 680, steps of 10 *[F: E69E7]* | Gun alignment takes 36 s instead of 41 s in the emulator |

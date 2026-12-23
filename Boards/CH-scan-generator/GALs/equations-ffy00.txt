@@ -1,0 +1,54 @@
+== CH-U29-PA00422B  (simple mode)
+WOB_CLK      = CK2 & CK1 & CK0
+SCAN12       = !EMP
+RY1_ON       = H_SM1 & H_SM0
+
+== CH-U34-PA00497B  (simple mode)
+DAC5         = QF & nS1_1 & nS1_4 & nS1_2 & nS1_3
+DAC4         = nS1_1 & nS1_4 & nS1_2 & !nS1_3
+             # !nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # QE & nS1_4 & nS1_2 & nS1_3
+DAC3         = nS1_1 & nS1_4 & nS1_2 & !nS1_3
+             # !nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # QD & nS1_4 & nS1_2 & nS1_3
+DAC2         = nS1_1 & nS1_4 & nS1_2 & !nS1_3
+             # QC & nS1_1 & nS1_4 & nS1_2
+DAC1         = !nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # QB & nS1_4 & nS1_2 & nS1_3
+DAC0         = !nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # QA & nS1_4 & nS1_2 & nS1_3
+
+== CH-U35-PA00498C  (simple mode)
+DAC6         = !QK & QG & nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # !QL & QG & nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # QG & !QI & nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # !QJ & QG & nS1_1 & nS1_4 & nS1_2 & nS1_3
+!DAC7        = !nS1_1 & !nS1_3
+             # !nS1_2
+             # !nS1_4
+             # QL & QK & QJ & QI & nS1_1 & nS1_3
+             # !QH & nS1_1 & nS1_3
+DAC8         = nS1_1 & nS1_4 & nS1_2 & !nS1_3
+             # !nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # !QH & !QG & QI & nS1_4 & nS1_2 & nS1_3
+             # !QJ & QI & nS1_4 & nS1_2 & nS1_3
+             # !QK & QI & nS1_1 & nS1_4 & nS1_2
+             # !QL & QI & nS1_4 & nS1_2 & nS1_3
+DAC9         = nS1_1 & nS1_4 & nS1_2 & !nS1_3
+             # !nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # QJ & !QH & !QG & nS1_4 & nS1_2 & nS1_3
+             # QJ & !QI & nS1_1 & nS1_4 & nS1_2
+             # !QK & QJ & nS1_1 & nS1_4 & nS1_2
+             # !QL & QJ & nS1_4 & nS1_2 & nS1_3
+DAC10        = nS1_1 & nS1_4 & nS1_2 & !nS1_3
+             # !nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # QK & !QH & !QG & nS1_4 & nS1_2 & nS1_3
+             # QK & !QI & nS1_1 & nS1_4 & nS1_2
+             # !QL & QK & nS1_4 & nS1_2 & nS1_3
+             # QK & !QJ & nS1_4 & nS1_2 & nS1_3
+DAC11        = QL & !QH & !QG & nS1_4 & nS1_2 & nS1_3
+             # QL & !QJ & nS1_4 & nS1_2 & nS1_3
+             # QL & !QK & nS1_4 & nS1_2 & nS1_3
+             # !nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # QL & !QI & nS1_4 & nS1_2 & nS1_3
+

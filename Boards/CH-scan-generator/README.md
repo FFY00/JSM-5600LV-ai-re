@@ -2,6 +2,14 @@
 
 The CH board makes the scan waveforms. It has no program, only [three logic chips](GALs/README.md).
 
-**Filipe's board is PP02134-3A and has newer logic chips** than the terminus dumps: PA00422B, PA00497B and PA00498C. They are the ones drawn on the schematic, and nobody has dumped them. Do not replace them with the terminus files.
+**Filipe's board (PP02134-3A) and terminus' board (PP02134-3) have different versions of these chips.** Both sets are dumped.
+
+| Socket | Filipe | terminus | terminus' chip as a spare for Filipe |
+|---|---|---|---|
+| U29 | PA00422B | PA00422A | No |
+| U34 | PA00497B | PA00497A | Yes |
+| U35 | PA00498C | PA00498A | Yes, for imaging |
+
+A new GAL16V8D programmed with Filipe's own dump is better in every case. [Why, and what changed](GALs/README.md#can-the-other-version-serve-as-a-spare).
 
 **DIP switch S1 must be all OFF.** Any switch ON stops the vertical scan and leaves the beam on one line. See [vertical position](GALs/README.md#vertical-position-u34-u35).

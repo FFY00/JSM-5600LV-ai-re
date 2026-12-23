@@ -53,6 +53,7 @@ F4 (3 A) and F8 (5 A) are the same in both.
 
 - **Never remove a ground wire or move it to another place. Risk of electric shock.** Three are [missing on Filipe's machine](../sem-ffy00.md#three-ground-wires-are-missing).
 - **Never pull the hose off the rotary pump while it runs.** Diffusion pump oil would flow back into the column and cause serious damage.
+- **People with a pacemaker must keep well away,** because of the magnetic fields.
 - The scintillator ring carries 10 kV. Skin oil or cotton fibres on it cause discharges.
 - **Do not use the outlets on the microscope for other equipment.**
 - Properly installed, the machine makes no unusual noise. If it does, stop it.
@@ -131,7 +132,8 @@ The chart is a general JEOL one. It names no model.
 | Rotary pumps | Two, 100 l/min each | One |
 | Diffusion pump | 420 l/s | |
 | Best pressure in the gun | 10⁻⁴ Pa range, 10⁻³ Pa range with 27 Pa in the chamber | 10⁻⁴ Pa range |
-| Power | 100 V ±10 %, 3.0 kVA | 2.5 kVA |
+| Guaranteed resolution | 3.5 nm at 30 kV and 6 mm (SEI), 5.0 nm at 30 kV and 8 mm in low vacuum | |
+| Power | 100 V ±10 %, 3.0 kVA. The voltage may drop by at most 3 % under load | 2.5 kVA |
 | Weight, all parts | 536 kg | 483 kg |
 
 | Supply | Needed |

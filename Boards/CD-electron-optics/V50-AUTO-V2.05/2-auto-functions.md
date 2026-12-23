@@ -35,6 +35,23 @@ The order of the last messages varies a little. *[F: E09FC, E0A6E, EF6F6; E: `ac
 | 41A1 | Filament only | 12 s |
 | 41B1 | Gun tilt and shift only | 32 s |
 
+### How exact these times are
+
+**No real time has been measured. Expect the real functions to take somewhat longer, up to about a third.** The emulator counts the sampling and the waiting, but not the computing in between.
+
+| One run, sample at 20 mm | Emulator | Of it delays | Of it sampling and waiting for answers | Computing, not counted |
+|---|---|---|---|---|
+| Contrast, 5201 | 2.4 s | 1.3 s | 1.0 s | about 0.5 s |
+| Focus, first time | 7.8 s | 3.9 s | 3.9 s | about 2.2 s |
+| Focus, again | 2.2 s | 1.0 s | 1.2 s | about 0.7 s |
+| Stigmator, 5401 | 2.4 s | 0.4 s | 2.0 s | about 0.8 s |
+| Full gun alignment | 36.5 s | 27.7 s | 8.8 s | about 0.3 s |
+
+- **Sampling** is set by the timer crystal, so it is exact for the clocks in the listing. *[C]*
+- **Delays** are counting loops at E0462. One unit is 0.095 ms at 9.83 MHz. The program sets no wait states for memory (port FFF5 = 00). If the board adds some, the delays get longer. *[C; F]*
+- **Computing** is estimated from the instructions that ran, at about 9 clocks each. It may be wrong by half. *[C, rough]*
+- **Answers** of the other boards are simulated and come quickly. Slow boards add time.
+
 ### When a function is skipped
 
 The program checks these before it starts. If one fails, it sends xx02 without xx04. *[F: E08D8, E09AC]*
@@ -46,7 +63,7 @@ The program checks these before it starts. If one fails, it sends xx02 without x
 
 ### What must not change while a function runs
 
-**HT, kV, detector, magnification and vacuum changes are ignored during a function.** The program throws those messages away and goes on with the old values, also afterwards. A second command (52, 53, 54) is lost too, and the PC then waits for its end. *[F: E0942; E: `lost_state`, `lost_command`]* **Wait for the end, then change the setting. If it already happened, change it once more.**
+**HT, kV, detector, magnification and vacuum changes are ignored during a function.** The program throws those messages away and goes on with the old values, also afterwards. A second command (52, 53, 54) is lost too, and the PC then waits for its end. **A version request (6F00) sent meanwhile gets no answer.** The next one after the end does, so ask again before you call the board dead *[E: tried by hand, 0 to 3 s after 5301]*. *[F: E0942; E: `lost_state`, `lost_command`]* **Wait for the end, then change the setting. If it already happened, change it once more.**
 
 ### What the PC does
 

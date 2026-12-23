@@ -53,7 +53,7 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 | Question | What settles it |
 |---|---|
 | What is a normal video reference? The calibration 1E13 aims at exactly **80**, so a value near 80 is expected *[F: F392C; I]*. In 2002 Filipe's PC stored OFFSET 151 (97h) and GAIN 128 (80h) *[D: [2002 values](../../../sem-ffy00-adjustment-2002.md)]*. That is one machine, not a norm, and the reference it gave was not recorded | Watch for the 1E87 01xx message during start-up, on a healthy machine |
-| How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives 7 to 12 s for the first focus and 1.6 to 4 s for later ones |
+| How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives 7 to 12 s for the first focus and 1.6 to 4 s for later ones. It leaves out the computing, see [how exact these times are](2-auto-functions.md#how-exact-these-times-are) |
 | What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
 
 **Settled from the programs and drawings, without a measurement:**

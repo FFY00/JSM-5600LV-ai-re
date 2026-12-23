@@ -35,6 +35,7 @@ It can happen when HT goes off for any reason, including a vacuum trip or VENT, 
 | HT ON, wait 4 s without touching filament or kV, HT OFF | **Yes**, if HT READY is present *[E: `clear_on_off`]* |
 | Change the filament or the kV with HT off | No *[E: `clear_slider`]* |
 | Press the HT button again | Not by itself. PC program 5.26 then sends HT ON, not a second HT OFF *[D: Jsm5000 46CD17–46CD4D]* |
+| A second HT OFF message | **Yes** *[E: `off_twice`]* But with FIS V1.32 the PC sends HT OFF only once *[D, E: [PC link](../../../Communication/pc-to-hardware/3-running.md#when-the-pc-switches-ht)]* |
 
 **Before opening the gun, if you suspect it, switch the machine off.** Without HT READY, HT ON does not work, so it cannot clear the fault. A filament at full heat in air will probably burn out at once. *[I]*
 

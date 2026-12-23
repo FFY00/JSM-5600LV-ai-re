@@ -4,7 +4,7 @@
   python3 -B ht_v121.py                the extra scenarios below
   python3 -B ht_v121.py fil_stuck      one of them
   python3 -B ht_v121.py --sweep        filament fault: HT OFF at 100 different moments of a ramp
-The 20 common scenarios: python3 -B ../../HT-V1.18/tools/ht_sim.py --rom <V1.21 dump>"""
+The 24 common scenarios: python3 -B ../../HT-V1.18/tools/ht_sim.py --rom <V1.21 dump>"""
 import multiprocessing as mp, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../HT-V1.18/tools'))
@@ -83,8 +83,19 @@ def silent_then_off(s):
     for part in ([0xfa, 0xfb, 0x24, 0xfd], [0x20], [0x24], [0xfe]): s.put(part); s.run(.012)
     s.send(0x4000, after=1); s.at('after a new log-in and 4000'); s.state()
 
+def off_repeat(s):
+    """Fault, then HT OFF again 1 s later, as the PC library does when no 40xx report arrives"""
+    fault(s); s.state(); s.send(0x4000, after=1); s.at('after the second HT OFF'); s.state(); s.bus(10); s.at('10 s later'); s.state()
+def restart(s):
+    """Only this board restarts at 20 kV, filament 200, HT on. The PC sends nothing. Then HT ON"""
+    s.volt(10); s.send(0x01c8); s.send(0x4001, after=3.5); s.state(); s.flush()
+    t = s.L.emu_now(); r = open(ROM, 'rb').read(); s.L.emu_init(r, len(r)); s.seen = 0; s.tx = []; s.t0 -= t - s.L.emu_now()
+    s.at('board restarted'); s.run(.05)
+    for part in ([0xfa, 0xfb, 0x24, 0xfd], [0x20], [0x24], [0xfe]): s.put(part); s.run(.012)
+    s.bus(5); s.at('logged in again, 5 s later'); s.state(); s.send(0x4001, after=3); s.state()
 
-ALL = [fil_stuck, fil_wait, clear_on_off, clear_slider, fault_kv, fault_evac, collector, tests, pc_silent, bus_silent, bus_cut_frame, silent_overload, silent_then_off]
+
+ALL = [fil_stuck, fil_wait, clear_on_off, clear_slider, fault_kv, fault_evac, collector, tests, pc_silent, bus_silent, bus_cut_frame, silent_overload, silent_then_off, off_repeat, restart]
 
 
 def one(n):
@@ -94,8 +105,8 @@ def one(n):
 
 def sweep(i):
     s = H.Sim(open(ROM, 'rb').read(), ''); s.volt(10); s.send(0x01c8); s.send(0x4001, after=3.5); s.send(0x0100, after=.05 + i * .0185)
-    before = fil(s); s.send(0x4000, after=.5)
-    return i, before, fil(s)
+    before = fil(s); s.send(0x4000, after=1); first = fil(s); s.send(0x4000, after=1)
+    return i, before, first, fil(s)
 
 
 if __name__ == '__main__':
@@ -106,6 +117,7 @@ if __name__ == '__main__':
             r = p.map(sweep, range(100)); mov = [x for x in r if x[1]]
             print('HT OFF during the ramp: %d tries, filament latch left at 255 in %d' % (len(mov), sum(x[2] == 255 for x in mov)))
             print('HT OFF after the ramp:  %d tries, left at 255 in %d' % (len(r) - len(mov), sum(x[2] == 255 for x in r if not x[1])))
+            print('after a second HT OFF 1 s later: left at 255 in %d of %d' % (sum(x[3] == 255 for x in r), len(r)))
             print('exceptions:', [x for x in r if (x[2] == 255) != (x[1] > 0)])
         else:
             for t in p.imap(one, a or [f.__name__ for f in ALL]): print(t)

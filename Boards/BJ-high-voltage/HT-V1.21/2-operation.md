@@ -10,7 +10,22 @@ HT, detector and photomultiplier off, filament 0, SEI, normal collector voltage,
 
 A reset during operation switches HT off. Only the key switch in START, or power, [can reset this board](1-hardware.md#what-can-reset-this-board).
 
+### If only this board restarts
+
+> **⚠ The next HT ON gives 30 kV, whatever the PC shows.**
+
+This can happen after a dip of the +5 V supply, or after the key switch was turned to START, while the PC software kept running.
+
+- The board starts at 30 kV with filament 0 and logs in to the bus. **It sends nothing about the restart or its kV.** At the next HT ON it reports only 4004 and 8100. *[E: `restart`]*
+- Only message 00xx changes the kV code. *[F: 2F18 is the only write besides the reset at 1B62]*
+- The PC sends the kV when its software starts. *[D: SEM32 1002F569, 1001012B]* No code was found that sends it again later, so the PC may still show the old kV, and even HT on. *[I]*
+- With the box for automatic HT ON ticked, the PC could then switch on 30 kV by itself after the vacuum recovers. *[I, from D: Jsm5000 4B5AE5]*
+
+**What to do: after START or an unexplained loss of HT, close the PC software and start it again before switching HT on.** *[D; not tried]*
+
 ## HT on (message 4001)
+
+The PC sends it for the HT button, and also **by itself** when the vacuum becomes ready, if that box is ticked. [When the PC switches HT](../../../Communication/pc-to-hardware/3-running.md#when-the-pc-switches-ht)
 
 | Time | Action |
 |---|---|
@@ -26,6 +41,8 @@ A reset during operation switches HT off. Only the key switch in START, or power
 
 All four outputs go off and the filament latch is set to 0. The board sends 4002 and 6100. After a loss of HT READY it sends 4002 a second time. *[F: 1DD6–1E3E, 2EAE–2EC6; E: `ready_lost`]*
 
+- The PC sends 4000 for the HT button, above 150 µA, when its program is closed with HT on, and when the chamber scope is switched on. *[D: Jsm5000 46CC00, 4B7475, 476425; SEM32 100201F0]*
+- **One click is one 4000.** With FIS V3.14, the PC library repeats it if no 40xx report comes within 1 s, up to 8 times in about 9 s, and then beeps. *[D: 1000FFEA, 10021AEE; [details](../../../Communication/pc-to-hardware/3-running.md#when-the-pc-switches-ht)]* This board accepts 4000 with HT already off, sets everything to off again and answers 4002 again. *[F: 1DD2–1E3E; E: `off_repeat`]*
 - HT READY is read without a filter. A loss of 2 ms was enough. *[E: `ready_lost`]*
 - HT does not come back by itself.
 - **If the filament was ramping down, its latch ends at 255, not 0.** See [the fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off).
@@ -96,7 +113,7 @@ Measured every 20 ms, averaged over 16 samples, and sent as 62xx every 0.32 s if
 **The board takes no action at any value.** *[E: `overload`]* The PC program does: *[D: SEMMGR32 4064F0–40654F, Jsm5000 4B745C–4B7475]*
 
 1. It checks the value a short time after each report.
-2. If it is above 150 µA, automatic gun control is not running, and `OVERCURRENT` in `semmgr.ini` is `ON` (the default), it sends HT OFF once.
+2. If it is above 150 µA, automatic gun control is not running, and `OVERCURRENT` in `semmgr.ini` is `ON` (the default), it sends HT OFF.
 3. It shows "FILAMENT ABNORMAL." *[D: Jsm5000 5D0AA1, 5D3BD4]*
 
 ## When the PC or the bus goes silent

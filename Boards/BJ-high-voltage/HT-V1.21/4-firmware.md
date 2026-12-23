@@ -134,10 +134,14 @@ Read in version 5.26 files of a JSM-5610 set. `Jsm5000.exe` is the main program,
 
 | Action | Code |
 |---|---|
-| HT button: HT on → one 4000, HT off → one 4001 | Jsm5000 46CD17–46CD4D, DLL FFEA |
+| HT button: HT on → one 4000, HT off → one 4001. Repeated only without a 40xx report within 1 s, on FIS V3.14 | Jsm5000 46CC00, 46CD17–46CD4D, DLL FFEA, 21AEE |
+| Vacuum becomes ready, automatic HT ON ticked: 4001 without a click | Jsm5000 4B5AE5 |
+| Program closed with HT on: 4000 | Jsm5000 476425, 476562 |
+| Chamber scope switched on: 4000 first | DLL 201F0 |
+| Start of the program: kV from `seminfo.ini`, line `ACCV` | DLL 2F569, 1012B |
 | Filament slider: 01xx | DLL 10298 |
 | Collector: 6900 or 6901 | DLL 12018 |
-| Load current above 150 µA: one 4000 | SEMMGR32 4064F0, Jsm5000 4B7475 |
+| Load current above 150 µA: 4000 | SEMMGR32 4064F0, Jsm5000 4B7475 |
 | 61FF: message only, no 4000 | SEMMGR32 401BEF, Jsm5000 4B7482 |
 
 I found no wait between a filament change and HT OFF in the HT button code.

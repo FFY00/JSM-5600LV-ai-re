@@ -7,6 +7,7 @@ How the high tension (HT) supply is controlled: accelerating voltage, filament, 
 > - **The oil tank makes up to 30 kV.** Its cable, the gun, and the filament and bias circuits all sit at that voltage. An ordinary meter, probe or glove does not protect you. **Nothing here asks you to measure there, and you should not.**
 > - **The boards around it are dangerous too.** The HT DRIVE board (BH) carries about +550 V, +300 V and −120 V. The detector line and the corona ring are at 10 kV.
 > - **HT OFF does not make it safe.** Capacitors stay charged and the PC can switch HT on again. Isolate the machine from the mains, wait, and discharge with equipment made for this voltage. Without that equipment and training, leave the tank, the cables and the BH board to someone who has them.
+> - **The PC can switch HT on without a click.** In software 5.26, if the box for switching HT on automatically after the pump-down is ticked, it does so as soon as the vacuum is ready. Untick it before any work on the machine. *[D: Jsm5000 4B5AE5]*
 > - **Never defeat the HT READY interlock**, and never run the supply with a tank cable unplugged.
 > - **HT also means X-rays.** Do not run HT with the gun or column open.
 
@@ -47,13 +48,13 @@ Links to the dumps and notes on this list are in [compatibility.md](../../../com
 ## Key findings
 
 1. **The filament fault above.** HT OFF during a downward ramp left the output at 255 in 99 of 100 tries. *[F: 1DFA, 2E3C–2E62; E: `fil_stuck`, `--sweep`]*
-2. **The HT button of the PC program cannot clear it.** The button sends one HT OFF. Once HT is off, the same button sends HT ON. *[D: Jsm5000.exe 46CD17–46CD4D, _SEM32.DLL FFEA]*
+2. **The HT button of the PC program cannot clear it.** One click sends one HT OFF. Once HT is off, the same button sends HT ON. *[D: Jsm5000.exe 46CC00, 46CD17–46CD4D, _SEM32.DLL FFEA]* A second HT OFF would clear it, but the PC library repeats HT OFF only if no 40xx report comes within 1 s, and in the fault the report comes at once. *[E: `off_repeat`; D]*
 3. **HT READY cuts HT in hardware**, even if this processor has crashed. The filament supply is not part of that interlock. *[S: 13, 14]*
 4. **Without HT READY, an HT ON command is ignored and not answered.** *[F: 1D90; E: `not_ready`]*
 5. **The board never acts on a high load current.** The PC does: above 150 µA it switches HT off and shows "FILAMENT ABNORMAL.", unless this is disabled in `semmgr.ini` or automatic gun control is running. *[E: `overload`; D: SEMMGR32 406503, Jsm5000 4B7475]* So there is **no overcurrent protection if the PC has stopped**.
 6. **A burnt-out filament does not switch HT off**, on the board or in the PC program. *[E: `open_fil`; D: 4B7482]*
 7. **If the PC or the RS485 bus dies, HT, the filament and the detector voltage stay on, with no time limit.** The program has no timeout for it, and nothing changed in 10 minutes in the emulator. Only an HT OFF message, loss of HT READY, a processor reset or loss of power switches HT off. **Restarting the PC or FIS does not reset this board. The key switch in START does.** *[S: 6, 15, 49]* *[F: 2EBE, 2FEC; E: `pc_silent`, `bus_silent`]* [Details](2-operation.md#when-the-pc-or-the-bus-goes-silent)
-8. **After a reset the board is set to 30 kV**, so HT ON without a kV command first gives 30 kV. *[F: 1B62–1B6C; E: `on_no_kv`]*
+8. **After a reset the board is set to 30 kV**, so HT ON without a kV command first gives 30 kV. *[F: 1B62–1B6C; E: `on_no_kv`]* The PC sends the kV at every start of its software, before HT can be switched on. *[D: SEM32 1002F569, 1001012B]* **But if this board restarts while the PC software keeps running, the next HT ON gives 30 kV.** The board does not report the restart or the new kV. *[E: `restart`]* That the PC does not send it again is *[I]*. [What to do](2-operation.md#if-only-this-board-restarts)
 9. **V1.21 needs PC software that controls the collector voltage.** V1.18 lowered it by itself at 8 kV and below. V1.21 waits for a message. Version 5.26 has that function. *[F: 2B0C; E: `collector`; D: `sem_SetCollectorMode`]*
 10. **With a LaB6 filament, stored bias is interpolated wrongly** toward the next higher kV point. *[F: 28AE, 28E2; E: `store`]*
 
@@ -79,8 +80,6 @@ None of these needs a measurement on a high voltage point.
 | Question | What settles it |
 |---|---|
 | Does the filament really stay heated after the fault? | Compare LD3 or TP4 on BJ, as in [the fault's section](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). **Do not provoke the fault for this with a filament you want to keep** |
-| Does the PC program on this machine send HT OFF only once? | Record the RS485 bus while pressing HT OFF and count the 4000 messages |
-| Is the kV always sent before the first HT ON? | Record the bus from power-on to the first HT ON |
 | Is overcurrent protection enabled? | Look in `semmgr.ini`, section `[HT]`, for `OVERCURRENT`. Missing or `ON` means enabled *[D]* |
 | Does software 1.23.0.4 know the collector message? | Look for `sem_SetCollectorMode` in its `SEM32.DLL` |
 | Does the low collector setting do anything on this machine? | With the machine isolated and discharged by someone equipped for it, see whether R102 is fitted on BH. Without that, compare images at low kV with both settings |
@@ -89,6 +88,6 @@ None of these needs a measurement on a high voltage point.
 
 - **Disassembly:** all 4,810 instructions agree with rizin's H8/300 disassembler.
 - **Comparison with V1.18:** every instruction of both programs was compared after correcting for moved addresses. The result agrees with the separate V1.18 study.
-- **Behaviour:** the 20 scenarios of V1.18 and 8 new ones were run on this dump, and later 5 more about a silent PC or bus, through the real RS485 protocol. None hit an unknown instruction.
+- **Behaviour:** the 24 scenarios of V1.18 and 8 new ones were run on this dump, and later 5 more about a silent PC or bus and 2 about a repeated HT OFF and a restart, through the real RS485 protocol. None hit an unknown instruction.
 - **Reset line:** followed on sheets 1, 6, 10, 15, 21, 44, 49 and 57.
 - **Filament supply:** the path from the output latch to the filament transformer was followed on sheets 11, 13, 14 and 16, and its +39 V supply on sheets 7 and 17.

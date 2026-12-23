@@ -24,7 +24,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 
 *[F: 2B6C, 33F8; E: `off_in_ramp`, `fault_kv`, `fault_evac`, `lost_in_ramp`]* The filament exchange and gun alignment procedures in the manual turn the slider down, so moving it to the left end and pressing HT OFF at once is a likely way to meet it.
 
-**To avoid it:** wait **3 seconds** after any of these before HT OFF or VENT. *[E: `fil_wait`]*
+**To avoid it:** wait **3 seconds** after any of these before HT OFF or VENT. *[E: `fil_wait`]* Wait as well before closing the PC program with HT on, or switching on the chamber scope. Both send HT OFF. *[D: Jsm5000 476425, SEM32 100201F0]*
 
 **To notice it:**
 
@@ -41,6 +41,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 | Restart the PC, or press RESET (S3) on the EVAC board | No. Neither [resets this board](1-hardware.md#what-can-reset-this-board) *[S: 15, 44]* |
 | Move the filament slider or change the kV with HT off | No *[E: `clear_slider`]* |
 | Press the HT button again | Not by itself. It sends HT ON, not a second HT OFF *[D]* |
+| A second HT OFF message, 1 s after the first | **Yes**, in 100 of 100 tries *[E: `off_repeat`, `--sweep`]* But the PC does not send it: it repeats HT OFF only if no report comes within 1 s, and this board reports at once *[D; E]* |
 
 **Before opening the gun, if you suspect it:** if HT READY is already gone, HT ON does not work. Switch the machine off so that the filament goes out. A filament at full heat in air will probably burn out at once. *[I]*
 
@@ -66,7 +67,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 |---|---|
 | 4002, 6100, **4002** | HT READY was lost, perhaps for milliseconds. Suspect the vacuum, the EVAC board, or a bad contact at BJ1 or FH2 |
 | 4000 to HT, then 4002, 6100 | The PC switched it off. With "FILAMENT ABNORMAL." the load current was above 150 µA |
-| Nothing, then HT logs in to the bus again | Processor reset. Suspect +5 V or the reset lines *[I]* |
+| Nothing, then HT logs in to the bus again | Processor reset. Suspect +5 V or the reset lines *[I]* **The board is now at 30 kV.** [Restart the PC software before HT ON](2-operation.md#if-only-this-board-restarts) |
 
 *[E: `ready_lost`, `on`; D]*
 

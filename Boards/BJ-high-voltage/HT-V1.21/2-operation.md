@@ -12,6 +12,29 @@ HT, detector and photomultiplier off, filament 0, SEI, normal collector voltage,
 
 A reset during operation switches HT off. Only the key switch in START, or power, [can reset this board](1-hardware.md#what-can-reset-this-board).
 
+### The bias motors may move for a moment at power-on
+
+The four output latches (kV, filament, two bias) have no reset input, so their contents are random until the program writes them. The kV and filament do nothing then, because HT is off. **The two bias motors need only ±15 V, so they can start toward a random position.** *[S: 16; I, not observed]*
+
+| Time | Bias command | Motors |
+|---|---|---|
+| Power on, +5 V not there yet | 0, because the optocouplers are dark | Toward 0 *[S: 16; I]* |
+| +5 V there, processor still in reset, about 0.4 s | **Random** | Toward any position *[S: 15, 16; C; I]* |
+| 0.9 ms after the program starts | 0, for less than 0.1 ms | Too short to matter |
+| 1.0 ms after the program starts | **9A (154), both** | To the start position: TP6 and TP3 at 3.99 V |
+| PC sends the kV at its start | FF for 2 s, then the table value | To the normal position |
+
+*[F: 1A60, 1AFA, 1BA8, in V1.18 1A5C, 1AF6 and 1B96; E: port timing in both versions]*
+
+**What follows: nothing lasting.** *[I]*
+
+- The final position does not depend on where the motors were. Each motor follows its own position resistor until it matches the command. *[S: 16]*
+- A random command is never outside the normal range. Every kV change sends FF, the highest one, on purpose. *[F: 1BF4]*
+- HT cannot be on yet, because the vacuum is not ready.
+- **A short motor noise at power-on is therefore normal.** A motor that keeps running after a few seconds is not: check TP5 and TP2. If one stays near 0 V, its position wire at BJ3 may be open. *[S: 16; I]*
+
+With the key switch at START the latches keep their old values, so the motors stay until the program starts. Then both go to 9A and stay there until the PC sends a kV, [as below](#if-only-this-board-restarts).
+
 ### If only this board restarts
 
 > **⚠ The next HT ON gives 30 kV, whatever the PC shows.**

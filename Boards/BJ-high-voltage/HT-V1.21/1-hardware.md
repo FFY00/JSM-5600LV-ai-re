@@ -66,7 +66,7 @@ The reset line is one pair of wires, +5 V and RES. Every board on it has only th
 - **An unplugged FH5, FH15 or BJ15 cable means START no longer resets this board or the LV board.** *[S: 12, 44, 57]* EOS and FIS have their own cables.
 - **Pin 3 is +, pin 2 is the line that START pulls to 0 V,** although sheet 15 prints the signs the other way round. The LED of PC13 lights only this way. *[S: 15, 44]*
 - **RESET button S3 on the EVAC board does not reach this board's reset.** It resets EVAC and removes HT READY, so HT goes off that way. *[S: 44; F: 2EBE]*
-- **While the reset lasts, the output latches keep their last values.** They have no reset input. The filament output is set to 0 only when the program starts again, about 0.4 s after the key is released. *[S: 15, 16; F: 1B8E–1B94; C]*
+- **While the reset lasts, the output latches keep their last values.** They have no reset input. At power-on their contents are random, and [the bias motors may move](2-operation.md#the-bias-motors-may-move-for-a-moment-at-power-on). The filament output is set to 0 only when the program starts again, about 0.4 s after the key is released. *[S: 15, 16; F: 1B8E–1B94; C]*
 
 ## What HT READY and HT-ON switch off, and what they do not
 

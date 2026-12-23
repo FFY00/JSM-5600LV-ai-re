@@ -6,7 +6,7 @@ What the firmware does, in order. Source marks are explained in the [README](REA
 
 ## At power-on or reset
 
-HT, ACC, detector and PMT off, filament 0, SEI, kV setting 30 kV, both bias DACs 9A. *[F: 1ADA–1B96]* The board then waits for its turn on the RS485 bus.
+HT, ACC, detector and PMT off, filament 0, SEI, kV setting 30 kV, both bias DACs 9A. *[F: 1ADA–1B96]* The board then waits for its turn on the RS485 bus. Before the program's first write, the bias commands are random, so [the bias motors may move for a moment](../HT-V1.21/2-operation.md#the-bias-motors-may-move-for-a-moment-at-power-on). Same in this version. *[S: 16; E; I]*
 
 **A reset during operation switches HT off.** The outputs return to the off state, and the board does not remember that HT was on. *[F: 1AFC–1B1A, 1B2C]* The filament output is set to 0 too, when the program starts again. *[F: 1B7C–1B82]* Only the key switch in START, or power, [resets the board](../HT-V1.21/1-hardware.md#what-can-reset-this-board). **Restarting the PC does not.**
 

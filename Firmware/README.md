@@ -148,7 +148,7 @@ OP B. (OKB option, operation panel). No photo of this board.
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [OKB-HJ-U6-V1.02-PS00014.bin](HJ/OKB-HJ-U6-V1.02-PS00014.bin) | FFY00 | [OKB-HJ-U6-V1.02-PS00014.bin](../../Firmware%20%28FFY00%29/OKB-HJ-U6-V1.02-PS00014.bin) | no photo | H8/330 microcontroller (HD6473308) per the 1998 schematic, not checked on the board | Version as given by Filipe; no version record found in the program. |
+| [OKB-HJ-U6-V1.02-PS00014.bin](HJ/OKB-HJ-U6-V1.02-PS00014.bin) | FFY00 | [OKB-HJ-U6-V1.02-PS00014.bin](../../Firmware%20%28FFY00%29/OKB-HJ-U6-V1.02-PS00014.bin) | no photo | H8/330 microcontroller (HD6473308) per the 1998 schematic, not checked on the board | Version confirmed by the program: it answers "102" and "971202" (1997-12-02). See [OKB V1.02](../OKB/V1.02/README.md). |
 
 ## Board NM
 

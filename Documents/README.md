@@ -11,7 +11,7 @@ Every source file that is not firmware, software or the main schematics, what it
 | File | What it is | Pages | Notes |
 |---|---|---|---|
 | `JEOL JSM-5600LV Manual.pdf` | **Instruction manual of the JSM-5600LV**, No. ISM5600LV-6, © 1999, Windows 98 | 234 | Complete. The one to use for Filipe's machine |
-| `JEOL-5600-manual-incomplete.pdf` | **A different book:** the plain JSM-5600, No. ISM5600-4, Windows 95 | 194 | Nearly complete. Pages 3-63 and 3-64 are missing, 3-61 is there twice. The last 9 PDF pages are the start of the BEIW detector manual |
+| `JEOL-5600-manual-incomplete.pdf` | **A different book:** the plain JSM-5600, No. ISM5600-4, Windows 95 | 194 | Nearly complete. Page 3-63 is missing, 3-61 is there twice. The last 9 PDF pages are the start of the BEIW detector manual |
 | `jeol jsm-5600lv brochure.pdf` | Page 15 of a brochure for both models: specifications, options, room plan | 1 | |
 | `jeol 5600lv advertisement.pdf` | US advertisement: under $80,000 | 1 | Nothing technical |
 | `MP-60050 (SRT) Scan Rotation.pdf` | Scan rotation option | 5 | |
@@ -21,14 +21,25 @@ Every source file that is not firmware, software or the main schematics, what it
 | `T330-LGSHL Large Specimen Holder.pdf` | 51 and 76 mm holders | 4 | Swap X and Y on a JSM-5600LV. Not with an airlock |
 | `common-jeol-pump-down-diagram.png` | Flow chart of a pump-down | 1 | Agrees with the valve tables, [details](manuals.md#pump-down) |
 
+**Handwriting and stamps:** none in the manuals. The rough circles around the image size button are printed, because they are the same in both books. The only stamps are the issue dates on the extra schematics and JEOL's approval stamps on the drawings.
+
 The JEOL **service manual** ("SVC manual") is mentioned in the user manual and is **not** among the files. It would hold the adjustment procedures.
 
 ## Schematics
 
 | File | Notes |
 |---|---|
-| `JSM-5500-…-schematics-….pdf` | 96 pages. Used on all board pages. Someone traced the **VV3** valve circuit by hand in colour on PDF pages 49 and 60, the only such marks in the book. Whoever did it was looking for a VV3 fault |
-| `Additional schematics.pdf` | Three option sheets of 1997 and 1998: scan rotation PK02600 and PK02601 (MP-60050), and the vent interlock VSITF PK02340 (MP-Z2456) |
+| `JSM-5500-…-schematics-….pdf` | 96 pages. Used on all board pages. **Not a 1998 book, although its file name says so:** many sheets were drawn in 1998, but JEOL changed them until **2000-09-07** (sheets 35 and 84), so it was printed after that *[inferred]*. That is after terminus' machine and shortly before Filipe's. The handwritten notes beside the title blocks are JEOL's own changes. The cover says TS248021, the file name TS248031. Someone traced the **VV3** valve circuit by hand in colour on PDF pages 49 and 60, the only such marks in the book. Whoever did it was looking for a VV3 fault |
+| `Additional schematics.pdf` | Three option sheets of 1997, stamped as issued on 1999-11-04 and 1999-11-19: scan rotation PK02600 and PK02601 (MP-60050), and the vent interlock VSITF PK02340 (MP-Z2456) |
+
+**Changes in the drawings that fall between the two machines.** A machine built before the date may be wired the older way.
+
+| Date | Sheet | Change |
+|---|---|---|
+| 1999-12-27 | 1 and 43 | Connector A+1 / A-1, which carries the running signal of rotary pump 1. What it was before is not shown |
+| 2000-04-11 | 44 | The SYS-ON transistor on FH is TR17. The sheet said another number before |
+| 2000-05-30 | 49 to 56 | The larger NP board of Filipe's machine |
+| 2000-08-11 | 36 | R102 added on CH |
 
 ## Photos and pictures
 

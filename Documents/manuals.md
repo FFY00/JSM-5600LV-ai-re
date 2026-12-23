@@ -11,7 +11,7 @@ Facts from the JSM-5600LV instruction manual (1999) that matter for repair and u
 | VENT and EVAC lamps both flash | Rotary pump failure, 3-6 | Same in the firmware | Agree |
 | Pressure search gives up | After 5 minutes | 315 s in the [LV firmware](../Boards/FP-low-vacuum/LV-V1.07/2-operation.md) | Agree |
 | Live picture | 15.75 kHz lines, 60 Hz, black and white, 1 V, 75 Ω *[JSM-5600 manual 1-7]* | The same, calculated from the [GAL chips](../Boards/NP-image-memory/GALs/README.md) | Agree |
-| **Fuses F2, F3, F7, F9** | 10, 8, 8 and 3 A, 5-17 | Drawing PK02100 says 8, 10, 3 and 2 A | **Disagree, not settled.** In terminus' photo the panel shows only the names F7 to F9, no values. Read the value on the fuse that is in the machine, and do not fit a larger one than the lower of the two until this is settled |
+| **Fuses F2, F3, F7, F9** | 10, 8, 8 and 3 A, 5-17 | Drawing PK02100 says 8, 10, 3 and 2 A | **Disagree, not settled.** In terminus' photo the panel shows only the names F7 to F9, no values. **The drawing is more likely right:** its sheet was checked again on 2000-08-14, after the manual of 1999 *[stamp on sheet 1; inferred]*. Read the value on the fuse that is in the machine, and do not fit a larger one than the lower of the two until this is settled |
 | Resolution in low vacuum | 5.0 nm | Brochure says 4.5 nm | Disagree, no effect on repair |
 | Lowest pressure in low vacuum | 10 to 270 Pa adjustable, and a fixed 1 Pa mode | Brochure says 1 to 270 Pa | Same thing, worded differently |
 
@@ -53,7 +53,8 @@ F4 (3 A) and F8 (5 A) are the same in both.
 
 - **Never remove a ground wire or move it to another place. Risk of electric shock.** Three are [missing on Filipe's machine](../sem-ffy00.md#three-ground-wires-are-missing).
 - **Never pull the hose off the rotary pump while it runs.** Diffusion pump oil would flow back into the column and cause serious damage.
-- **People with a pacemaker must keep well away,** because of the magnetic fields.
+- **With the optional ion pump, people with a pacemaker must keep well away,** because of its magnetic field. The books give this warning only for that option.
+- **Do not turn the four alignment screws at the foot of the column.** *[3-43, 5-2]* Putting them right needs the service manual.
 - The scintillator ring carries 10 kV. Skin oil or cotton fibres on it cause discharges.
 - **Do not use the outlets on the microscope for other equipment.**
 - Properly installed, the machine makes no unusual noise. If it does, stop it.
@@ -85,12 +86,30 @@ What the manual lists, shortened. *[3-118, 3-119]*
 
 Astigmatism that comes back after every correction means a worn aperture foil or a dirty column. *[3-46]*
 
-**Aligning the gun by hand,** when the automatic does not work *[3-39]*:
+## Aligning the column
+
+Order: gun, objective aperture, astigmatism. *[inferred from what each step needs]*
+
+**1. The gun by hand,** when the automatic does not work *[3-39]*:
 
 1. Tilt and shift X and Y to the middle.
 2. Heating just below the orange area. Adjust **tilt** for the brightest picture.
 3. Heating to the left end, then slowly up. Near the middle there is a first, short bright peak. Go on until the brightness no longer rises, then **a little back**. More only shortens the life of the filament.
 4. For spot sizes above 50 also: *Tools, Lens Reset*, then **shift**, then **tilt** for the brightest picture. Repeat a few times.
+
+**2. The objective aperture** *[3-43, 3-44]*. Check it after changing the aperture, or after a large change of kV, working distance or spot size.
+
+1. About ×10,000, and focus.
+2. *Tools, OL Wobbler*. The focus now swings and scan 1 starts.
+3. If the picture moves sideways, turn the X and Y knobs of the aperture until it moves least.
+4. Wobbler off, then *Tools, Lens Reset*. The picture goes away for about 2 s.
+5. Repeat once. If the picture stays unsharp, the foil is old or the column is dirty.
+
+**3. Astigmatism** *[3-45, 3-46]*. Use a magnification a little above the one you need, at least ×5,000 to ×10,000. Focus, set *Stigm X* and *Stigm Y* for the sharpest picture, *Lens Reset*, and repeat. If the picture smears in one direction below focus and in another above it, there is still astigmatism.
+
+**The aperture knob:** clockwise goes 0, 1, 2, 3. To go back, pull it, turn it counterclockwise to the stop, then step forward again. *[2-4]* JEOL aligns position 2 at the factory.
+
+**Bias:** coarse and fine each run from 0 to 255. It can be stored only at 30, 25, 20, 15, 10, 5, 3, 2.5, 2, 1.5 and 1 kV. *[3-41, 3-42]*
 
 ## Pump-down
 
@@ -135,6 +154,9 @@ The chart is a general JEOL one. It names no model.
 | Guaranteed resolution | 3.5 nm at 30 kV and 6 mm (SEI), 5.0 nm at 30 kV and 8 mm in low vacuum | |
 | Power | 100 V ±10 %, 3.0 kVA. The voltage may drop by at most 3 % under load | 2.5 kVA |
 | Weight, all parts | 536 kg | 483 kg |
+| Beam current | 10⁻¹² to 10⁻⁶ A | |
+| Magnification, voltage | ×18 to ×300,000 in 136 steps, 0.5 to 30 kV in 53 steps | Same |
+| Fine image shift | About ±10 µm at 30 kV and 20 mm | Same |
 
 | Supply | Needed |
 |---|---|
@@ -181,6 +203,16 @@ The chart is a general JEOL one. It names no model.
 | 400 µm | 1 to about 270 Pa |
 | 800 µm, fitted at the factory | 1 to about 130 Pa |
 
+**Backscatter picture:** working distance 10 to 20 mm, 15 to 25 kV, spot size 20 to 30, aperture 1 or 2. *[BEIW manual p. 9]*
+
+| Detector position | Use |
+|---|---|
+| 1 | Composition, topography, shadow |
+| 2 | Shadow only, stronger relief |
+| 3 | Out |
+
+Composition is A + B, topography A − B, shadow A + B + C, where A, B and C are the three detector elements. *[BEIW manual p. 2, 3]* So if only the shadow picture is wrong, suspect element C or its amplifier. If topography is flat but composition is good, A and B may be giving the same signal. *[inferred]* In a good composition picture heavy elements are bright. In a shadow picture the light seems to come from the right.
+
 **Objective aperture:** position 1 is 30 µm, 2 is 60 µm, 3 is 120 µm, 0 is none.
 
 **Stage:** X 80 mm, Y 40 mm, Z 5 to 48 mm, tilt −10 to +90°, rotation endless. Centre is X 23, Y 25 mm. With the backscatter detector inserted, stay at 8 mm or more. The specification page allows 32 mm holders from 6 mm *[1-3]*, but the table on 2-9 starts at 8 mm. **Use 8 mm.**
@@ -215,6 +247,22 @@ Allowed tilt in degrees:
 - **Below 8 mm use only the 10 mm holder.** *[2-8]*
 - **Put the detector at position 3 (out)** before you change to a setting its columns do not allow. *[inferred]*
 - **The large holders of 51 and 76 mm need 10 mm or more.** With the older BEIS detector in, no tilt at all is allowed. *[T330-LGSHL]*
+
+**Large holders, 51 and 76 mm, no detector in.** The leaflet is for an older stage. X and Y are already swapped here, as it asks for the JSM-5600LV.
+
+| Z | Tilt at X 0 to 10 mm | Tilt at X 10 to 80 mm |
+|---|---|---|
+| 10 to 14 mm | 0 to 20° | 0 to 20° |
+| 15 to 19 mm | 0 to 25° | 0 to 30° |
+| 20 to 24 mm | 0 to 25° | 0 to 35° |
+| 25 to 29 mm | 0 to 25° | 0 to 40° |
+| 30 to 34 mm | −10 to 25° | −10 to 45° |
+| 35 to 39 mm | −10 to 25° | −10 to 50°, up to 60° at Y 0 to 10 mm |
+| 40 to 47 mm | −10 to 25° | −10 to 55°, up to 90° at Y 0 to 10 mm |
+| 48 mm | −10 to 25° | −10 to 60°, up to 90° at Y 0 to about 10 mm |
+
+The BEIW table above is stricter for the 51 mm holder at some distances. Use the stricter one when that detector is in.
+
 - Automatic gun alignment does not start while the signal is BEIW. Choose SEI first. *[BEIW manual p. 9]*
 
 ## Scan times
@@ -229,6 +277,30 @@ At 50 Hz mains. At 60 Hz, scans 3 and 4 are faster by 5/6.
 | 4 and photo | 80 or 160 ms | 80 or 160 s | 1280 × 960 |
 
 Slow scans follow the mains. If scan 1 and 2 work and scan 3 and 4 do not, suspect the mains sync. *[inferred from the line times]*
+
+## For writing software
+
+What the program lets a user set. The commands behind it are on the [PC link pages](../Communication/pc-to-hardware/README.md).
+
+| Item | Range |
+|---|---|
+| Spot size | 0 to 99 |
+| Bias, coarse and fine | 0 to 255 |
+| Averaging for view and scans 1 to 3 | 1 to 255 pictures |
+| Automatic contrast and brightness level | −4 to +4 |
+| Specimen height | 0 to 43 mm |
+| Shadow level of the backscatter picture | 1 to 10 |
+| Scan rotation | −180 to +180° |
+| Working distance list | 6, 8, 10, 20 and 48 mm |
+| Signals | SEI, BEIW, XR1, XR2, REF, AUX |
+| Users, names, recipes | 20, up to 8 characters, 100 recipes each |
+
+- *View* means lowest magnification for this working distance and scan 2. *[3-27 in the JSM-5600 manual]*
+- Freeze stops scans 1, 2 and view at once. Scan 3 finishes its picture first. Scan 4 and photo freeze by themselves. *[3-29, same]*
+- With *Merge text* the data line becomes part of the saved picture. Without it, the data goes to a separate file.
+- Reports made before program version 3.00 need `Conv.exe` from the CD. The report function gives an error if no Windows printer driver is installed, even when there is no printer. *[3-91]*
+- The books print 640 × 320 for the full picture and 320 × 160 for half size. The scan table and the brochure say 640 × 480, so this is a misprint.
+- External scan: TTL high is off, low is on. *[2-34]*
 
 ## Maintenance
 
@@ -247,6 +319,11 @@ Slow scans follow the mains. If scan 1 and 2 work and scan 3 and 4 do not, suspe
 | Light pipe of the detector | Clean with alcohol only. Never blow air straight at the scintillator tip, its metal layer comes off. *[5-11, 5-12]* |
 | Taking the column apart | Vent first, **then switch off, before pulling the pole piece**. With the power on it is "very heavy" and can break. *[5-2; the lens magnet pulls on it, inferred]* |
 | **Hissing that does not stop after assembly** | An air leak. Tighten the screws of the gun chamber and the evacuation pipes again. *[5-5, 5-9]* |
+| Scan coil | **Mark its position with ink before taking it out,** and refit it to the mark. Two screws of the condenser section fit its threaded holes and lift it about 10 mm, then pull it straight up. Refit the teflon sheet at the electrode and do not trap the wires. Afterwards JEOL asks for an alignment from the service manual. *[5-7 to 5-9]* |
+| Pole piece | Note which way parts A, B and the spacers face. Fit a new aperture foil. *[5-4, 5-5]* |
+| Aperture foil | Knob to 0 before taking the aperture out. The notch of the foil goes to the top. *[4-16, 4-17]* |
+| Detector after refitting | Loosen the cap, push the photomultiplier socket in until the light pipe goes no further, close the cap. Do not cut lead wire B. *[5-11, 5-13]* |
+| Diffusion pump heater, refitting | Nut A finger tight only, no tool. *[5-15]* |
 | O-rings | Clean, very little vacuum grease, not twisted. Check that the gun's O-ring has not slipped when you close it. *[4-12]* |
 
 ## Options

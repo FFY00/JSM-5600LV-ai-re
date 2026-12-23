@@ -1,6 +1,6 @@
 # NP U63: display line address table, high byte
 
-`FIS-B-NP-U63-V1.00-PS00024.bin`, a 32 KB EPROM (AM27C256-120) on the FIS board (NP). It works as a pair with [U64](../NP-U64/README.md), which holds the low byte. This page explains the pair; the U64 page covers only what is specific to that chip.
+`FIS-B-NP-U63-V1.00-PS00024.bin`, a 32 KB EPROM (AM27C256-120) on the FIS board (NP). It works as a pair with [U64](../U64/README.md), which holds the low byte. This page explains the pair; the U64 page covers only what is specific to that chip.
 
 **In short:** for every line the beam scans, the pair gives the place in display memory where that line of the live image starts. It is a pure data table. It holds no program code, text, calibration or checksum.
 
@@ -78,7 +78,7 @@ U63 steps up by one about every 26 scan lines in bank 0. Its highest value is 25
 
 2. **The CPU program knows the same three sizes:** 640 × 480, 1280 × 960 and 2560 × 1920. *[F: F63DD, F63E9, F63F5]* The largest needs the MP-65270 option, whose manual gives the display size as 640 × 480 "averaged". *[M]*
 3. **The frame fits the display memory.** At 16 words per step it needs 153,600 words, and the TMS55160 video memory on the board holds 262,144. *[P, I]*
-4. **The larger images cannot be stored through this table.** Every bank ends within the same 640 × 480 frame. Several scan lines go to one row, so a fine scan is only previewed here. The full image needs the [U55/U81 table](../NP-U55/README.md), whose bank 3 spans far more than the video memory. *[D, I]*
+4. **The larger images cannot be stored through this table.** Every bank ends within the same 640 × 480 frame. Several scan lines go to one row, so a fine scan is only previewed here. The full image needs the [U55/U81 table](../U55/README.md), whose bank 3 spans far more than the video memory. *[D, I]*
 5. **The parts beside the chips fit.** Five 74F163 counters (U45–U49) sit next to U63 and U64, giving 20 bits: 16 loaded from the table plus 4 counted below them. The newer board also uses a 20-bit address, DWA0–DWA19. *[P, S: 51; the wiring is I]*
 
 ## What selects the bank
@@ -138,7 +138,7 @@ Because the table only says where each line is stored, a fault moves whole lines
 Reseat the chip first: it is socketed. Then read it and compare. A good U63 has SHA-256 `709bc7602a81a47b51ca1857266d6b2e8a112c7e5a1def2a060b757712d487bf`. A replacement can be programmed from the dump.
 
 ```bash
-python3 "Output/Data-ROMs/NP-U63/line_table.py" U63.bin U64.bin
+python3 "Output/Boards/NP-image-memory/U63/line_table.py" U63.bin U64.bin
 ```
 
 It lists the first wrong entries by bank and line. Add `--out FOLDER` to redraw the plots and the CSV.

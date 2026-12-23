@@ -1,6 +1,6 @@
 # Firmware reference
 
-Addresses are ROM addresses in `Output/Firmware/AT/ACU-AT-U44-V1.08-PS00021.bin`.
+Addresses are ROM addresses in `Output/Firmware/terminus/AT/ACU-AT-U44-V1.08-PS00021.bin`.
 
 ## Processor
 
@@ -52,7 +52,7 @@ The full list is in [tools/symbols.txt](tools/symbols.txt).
 
 ## RS485 messages
 
-Bus address 32. The frame is described in the [EVAC reference](../../EVAC/V2.01/4-firmware.md#rs485-bus). Data frames carry no address, so every board sees every message. Values are hexadecimal. "+ n" is a 16-bit value after the message.
+Bus address 32. The frame is described in the [EVAC reference](../../FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus). Data frames carry no address, so every board sees every message. Values are hexadecimal. "+ n" is a 16-bit value after the message.
 
 | Received | From | Meaning |
 |---|---|---|
@@ -104,11 +104,11 @@ The PC program has log texts for the same items (`BcxMode`, `PcdWarning`, `Esitf
 Run from the project folder. `acu_board.c` uses the emulator core in `Output/Tools`.
 
 ```bash
-gcc -O2 -shared -fPIC -o /tmp/acu_board.so "Output/ACU/V1.08/tools/acu_board.c" -lm
+gcc -O2 -shared -fPIC -o /tmp/acu_board.so "Output/Boards/AT-accessories/ACU-V1.08/tools/acu_board.c" -lm
 ```
 
 ```bash
-python3 -B "Output/ACU/V1.08/tools/acu_sim.py" "Output/Firmware/AT/ACU-AT-U44-V1.08-PS00021.bin" /tmp/acu_board.so vent_lock
+python3 -B "Output/Boards/AT-accessories/ACU-V1.08/tools/acu_sim.py" "Output/Firmware/terminus/AT/ACU-AT-U44-V1.08-PS00021.bin" /tmp/acu_board.so vent_lock
 ```
 
 Without a scenario name it runs all 19 in a few seconds. The shared emulator core has no serial receive, so `acu_board.c` adds it.

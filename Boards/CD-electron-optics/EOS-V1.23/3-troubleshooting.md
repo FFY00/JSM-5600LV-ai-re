@@ -38,7 +38,7 @@ If the bus fails later, EOS keeps the last settings and LD1 stays lit. *[F: the 
 | DH TP2, PMT control voltage | It should follow the contrast setting. If it is 0, check *PMT_ON on DH20. That comes from the HT board, not EOS. EOS also holds this voltage at 0 after the HT board reports HT off (4002), until it reports HT on (4004) |
 | DH TP9 and TP10 | Brightness and video gain. With the PMT the gain must not change with contrast |
 | Image went flat after using an option detector signal (4F10 to 4F16)? | [Firmware fault](4-firmware.md#firmware-faults). Change the contrast once |
-| Emission, HT and vacuum | Not EOS. See the HT and [EVAC](../../EVAC/V2.01/README.md) documents |
+| Emission, HT and vacuum | Not EOS. See the HT and [EVAC](../../FH-vacuum/EVAC-V2.01/README.md) documents |
 
 ## Image is out of focus, or cannot be focused
 

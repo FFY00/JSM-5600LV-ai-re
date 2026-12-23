@@ -4,13 +4,13 @@ The EVAC controller runs the pumps, valves and vacuum safety. The documentation 
 
 | Version | Date in the firmware | Machine | PC software | Documentation |
 |---|---|---|---|---|
-| 2.01 | 1999-05-20 | terminus | unknown | [V2.01](V2.01/README.md) |
-| 2.07 | 2001-04-10 | FFY00 (Filipe) | 5.26 | [V2.07](V2.07/README.md), waiting for a new read of the chip |
+| 2.01 | 1999-05-20 | terminus | unknown | [V2.01](EVAC-V2.01/README.md) |
+| 2.07 | 2001-04-10 | FFY00 (Filipe) | 5.26 | [V2.07](EVAC-V2.07/README.md), waiting for a new read of the chip |
 
-Versions on other microscopes are in [compatibility.md](../compatibility.md).
+Versions on other microscopes are in [compatibility.md](../../compatibility.md).
 
 **Both V2.07 dumps are incomplete.** In each one, every 1 KB block from 0000 to BFFF is repeated in the next block, so address line A10 was stuck at 0 while the chip was read. Everything at an address with bit 10 set (0400–07FF, 0C00–0FFF and so on) is missing. The chip has to be read again.
 
 Until that is done, conclusions about Filipe's machine that come from V2.01 are not confirmed.
 
-All dumps are in [`Firmware/FH`](../Firmware/FH). Tools shared by all versions are in [`Tools`](../Tools/README.md).
+All dumps are in [`Firmware`](../../Firmware). Tools shared by all versions are in [`Tools`](../../Tools/README.md).

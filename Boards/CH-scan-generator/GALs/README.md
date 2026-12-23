@@ -2,7 +2,7 @@
 
 The CH board makes the scan waveforms. Two GALs sit between the line counter and the D/A converter for the vertical ramp. The third handles scan-speed switching.
 
-Pin names are read from sheet 36. The board is PP02134-3 in both the photo and the sheets. *[S, P]* **The sheets show later chips:** 422B, 497B and 498C. The machine has 422A, 497A and 498A, so its logic is simpler than the drawing suggests. Marks are explained in the [index](../README.md#how-far-to-trust-each-statement).
+Pin names are read from sheet 36. The board is PP02134-3 in both the photo and the sheets. *[S, P]* **The sheets show later chips:** 422B, 497B and 498C. The machine has 422A, 497A and 498A, so its logic is simpler than the drawing suggests. Marks are explained in the [index](../../GALs.md#how-far-to-trust-each-statement).
 
 Full equations: [equations.txt](equations.txt). Pin names: [pins.json](pins.json).
 

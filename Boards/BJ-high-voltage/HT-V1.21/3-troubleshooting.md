@@ -46,7 +46,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 ## First look
 
 1. **LD1, LD4, LD5, LD6, LD7 on BJ** should all be on. One dark means a missing supply.
-2. **LD2 (HT READY).** Dark means the problem is in the vacuum system or the wire to BJ1. See [the EVAC documents](../../EVAC/README.md).
+2. **LD2 (HT READY).** Dark means the problem is in the vacuum system or the wire to BJ1. See [the EVAC documents](../../FH-vacuum/README.md).
 3. **LD3 (filament)** should light soon after HT ON and go out after HT OFF.
 
 ## By symptom

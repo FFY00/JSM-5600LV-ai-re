@@ -1,6 +1,6 @@
 # Firmware reference
 
-For anyone continuing the reverse engineering. Addresses are ROM addresses in `Output/Firmware/BJ/HT-BJ-U21-V1.18-PS00010.bin`. Listings are in [listings/](listings/).
+For anyone continuing the reverse engineering. Addresses are ROM addresses in `Output/Firmware/terminus/BJ/HT-BJ-U21-V1.18-PS00010.bin`. Listings are in [listings/](listings/).
 
 > **⚠** Do not try messages on a live machine. 4001 switches on up to 30 kV, and a wrong bias or filament value can destroy the filament.
 
@@ -137,7 +137,7 @@ Hex, coarse/fine. Values between are filled in the same way. *[F: 0100–01E9]*
 
 ## V1.21 compared with this version
 
-From a comparison of the two programs and a run of the same scenarios on V1.21 (addresses are V1.21). The full study is in [V1.21](../V1.21/README.md).
+From a comparison of the two programs and a run of the same scenarios on V1.21 (addresses are V1.21). The full study is in [V1.21](../HT-V1.21/README.md).
 
 | Change | Address |
 |---|---|
@@ -167,4 +167,4 @@ python3 -B ht_sim.py off_in_ramp
 
 `--rom FILE` runs another HT version. The load current and the setting where the filament starts to conduct are invented (`ht_board.c`).
 
-The listing was made with [the shared tools](../../Tools/README.md). `listings/names.txt` holds the routine names for `h8pseudo.py`.
+The listing was made with [the shared tools](../../../Tools/README.md). `listings/names.txt` holds the routine names for `h8pseudo.py`.

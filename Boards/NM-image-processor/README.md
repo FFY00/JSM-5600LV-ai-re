@@ -4,8 +4,8 @@ The FIS CPU connects the PC to the microscope. It answers the PC over SCSI, is t
 
 | Version | Date in the firmware | Machine | PC software | Documentation |
 |---|---|---|---|---|
-| 1.32 | 1999-07-19 | terminus | unknown, [probably older than 5.26](V1.32/3-troubleshooting.md#pc-software-that-does-not-match) | [V1.32](V1.32/README.md) |
+| 1.32 | 1999-07-19 | terminus | unknown, [probably older than 5.26](FIS-V1.32/3-troubleshooting.md#pc-software-that-does-not-match) | [V1.32](FIS-V1.32/README.md) |
 
 No other version has been dumped. **The version in Filipe's machine (FFY00) is not known.**
 
-The two chips hold one program: U28 has the even bytes, U31 the odd bytes. Both dumps are in [`Firmware/NM`](../Firmware/NM). Tools shared by all versions are in [`Tools`](../Tools/README.md). Versions on other microscopes are in [compatibility.md](../compatibility.md).
+The two chips hold one program: U28 has the even bytes, U31 the odd bytes. Both dumps are in [`Firmware`](../../Firmware). Tools shared by all versions are in [`Tools`](../../Tools/README.md). Versions on other microscopes are in [compatibility.md](../../compatibility.md).

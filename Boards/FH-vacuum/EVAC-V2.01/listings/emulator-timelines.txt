@@ -1,4 +1,4 @@
-EVAC firmware V2.01 run in EVAC/V2.01/tools/evac_sim.py. Seconds since reset. Firmware decisions and delays are real; pump speeds, warm-up and piston times are invented.
+EVAC firmware V2.01 run in Boards/FH-vacuum/EVAC-V2.01/tools/evac_sim.py. Seconds since reset. Firmware decisions and delays are real; pump speeds, warm-up and piston times are invented.
 V7 = pilot for V4, VV4 = pilot for VV1, SL = 10K OFF solenoid. 'photo_' runs use the DIP setting in Board Close-ups/FH.jpg.
 
 

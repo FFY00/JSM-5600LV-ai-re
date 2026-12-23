@@ -55,7 +55,7 @@ Values written for `C2 00`, 50 Hz setting, and the 60 Hz timing in brackets. *[E
 | 10 | 21 | 0A (0E) |
 | 11 | 61 | 0B (0F) |
 
-What each mode looks like is in the [NP line table notes](../../Data-ROMs/NP-U55/README.md).
+What each mode looks like is in the [NP line table notes](../../NP-image-memory/U55/README.md).
 
 ## RS485 bus
 
@@ -305,6 +305,6 @@ The next one also needs `gcc`:
 python3 h8_refused.py
 ```
 
-How to make the listing again is in the [shared tools README](../../Tools/README.md).
+How to make the listing again is in the [shared tools README](../../../Tools/README.md).
 
 **The pseudo-C is only a reading aid.** In 35 places Ghidra dropped a branch. They are marked `BRANCH LOST`. The listing is correct there.

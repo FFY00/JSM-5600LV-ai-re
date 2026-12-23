@@ -42,7 +42,7 @@ Which firmware versions and PC software go together: [firmware sets](../README.m
 
 ## The dump
 
-[`OKB-HJ-U6-V1.02-PS00014.bin`](../../Firmware/HJ/OKB-HJ-U6-V1.02-PS00014.bin), from FFY00.
+[`OKB-HJ-U6-V1.02-PS00014.bin`](../../../Firmware/FFY00/HJ/OKB-HJ-U6-V1.02-PS00014.bin), from FFY00.
 
 - The version is confirmed by the chip itself: it answers `102` and `971202`, and `OKB.EXE` shows these as "Ver1.02 97/12/02". *[F: 103A–1076; D]*
 - The file is one 32 KB block repeated four times. The program is 0000–1201, the rest is empty (FF).

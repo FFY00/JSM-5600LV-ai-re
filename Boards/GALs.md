@@ -6,12 +6,12 @@ A GAL is a small programmable chip that replaces a handful of logic gates. The m
 
 | Board | GALs | What they do | Source of pin names |
 |---|---|---|---|
-| [NM](NM/README.md) | 7 | CPU of the image system: memory map, I/O map, DRAM timing | Inferred, no schematic |
-| [CD](CD/README.md) | 7 | V50-AUTO: memory map, I/O map, bus sharing with EOS, sampling | Sheets 19–23 |
-| [AT](AT/README.md) | 4 | ACU option: address decoding | Sheets 62–65 |
-| [CH](CH/README.md) | 3 | Scan generator: vertical position, scan speed relay | Sheet 36 |
-| [ES](ES/README.md) | 1 | External scan request, three inverters | Sheet 75 |
-| [NP](NP/README.md) | 38 | Image system: image memory, TV timing, ports | Partly inferred, no schematic |
+| [NM](NM-image-processor/GALs/README.md) | 7 | CPU of the image system: memory map, I/O map, DRAM timing | Inferred, no schematic |
+| [CD](CD-electron-optics/GALs/README.md) | 7 | V50-AUTO: memory map, I/O map, bus sharing with EOS, sampling | Sheets 19–23 |
+| [AT](AT-accessories/GALs/README.md) | 4 | ACU option: address decoding | Sheets 62–65 |
+| [CH](CH-scan-generator/GALs/README.md) | 3 | Scan generator: vertical position, scan speed relay | Sheet 36 |
+| [ES](ES-external-scan/GALs/README.md) | 1 | External scan request, three inverters | Sheet 75 |
+| [NP](NP-image-memory/GALs/README.md) | 38 | Image system: image memory, TV timing, ports | Partly inferred, no schematic |
 
 BJ (HT), FP (LV) and FH (EVAC) have no GALs among the dumps.
 
@@ -19,11 +19,11 @@ Each board folder has a `README.md`, the equations in `equations.txt` and the pi
 
 ## Findings useful for repair
 
-1. **DIP switch S1 on the CH board must be all OFF.** Any switch ON stops the vertical scan and leaves the beam on one line. The photo shows all four OFF. See [CH](CH/README.md#vertical-position-u34-u35).
-2. **Each stored-image fault band points to one memory chip.** The [strobe table](NP/README.md#image-memory) says which pins to probe.
-3. **The live picture is a fixed 525-line, 60 Hz signal** at 15.75 kHz, whatever the mains frequency. Four [test points](NP/README.md#tv-timing) show whether it is healthy. *[I]*
-4. **Automatic functions and manual control share one bus.** A bad CD-U34 can upset lens settings at random. See [CD](CD/README.md#shared-control-bus-u34).
-5. **The EVAC, LV and HT boards have no GALs among the dumps.** For pump-down faults go to [EVAC](../EVAC/README.md).
+1. **DIP switch S1 on the CH board must be all OFF.** Any switch ON stops the vertical scan and leaves the beam on one line. The photo shows all four OFF. See [CH](CH-scan-generator/GALs/README.md#vertical-position-u34-u35).
+2. **Each stored-image fault band points to one memory chip.** The [strobe table](NP-image-memory/GALs/README.md#image-memory) says which pins to probe.
+3. **The live picture is a fixed 525-line, 60 Hz signal** at 15.75 kHz, whatever the mains frequency. Four [test points](NP-image-memory/GALs/README.md#tv-timing) show whether it is healthy. *[I]*
+4. **Automatic functions and manual control share one bus.** A bad CD-U34 can upset lens settings at random. See [CD](CD-electron-optics/GALs/README.md#shared-control-bus-u34).
+5. **The EVAC, LV and HT boards have no GALs among the dumps.** For pump-down faults go to [EVAC](FH-vacuum/README.md).
 
 ## Reading the equations
 
@@ -71,7 +71,7 @@ A chip can read correctly and still fail in use, because a programmer tests it s
 To rebuild a listing, from the `Output` folder:
 
 ```bash
-python3 Tools/galdis.py --pins GALs/CD/pins.json Firmware/CD/*.jed
+python3 Tools/galdis.py --pins Boards/CD-electron-optics/GALs/pins.json Firmware/terminus/CD/*.jed
 ```
 
 ## Open questions

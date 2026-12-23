@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-FW = HERE.parent.parent / "Firmware" / "CD"
+FW = HERE.parents[2] / "Firmware" / "terminus" / "CD"
 V = np.fromfile(FW / "8-SCAN-CD-U65-V1.00-TR0101-004.bin", np.uint8).astype(int)
 H = np.fromfile(FW / "8-SCAN-CD-U75-V1.00-TR0101-004.bin", np.uint8).astype(int)
 
@@ -95,7 +95,7 @@ def pictures():
     for ax in axs[:, 0]: ax.set_ylabel("U65 byte (AUTO V)")
     fig.tight_layout(); fig.savefig(HERE / "patterns.png"); plt.close(fig)
 
-    for d, name, out in ((V, "U65", HERE), (H, "U75", HERE.parent / "CD-U75")):
+    for d, name, out in ((V, "U65", HERE), (H, "U75", HERE.parent / "U75")):
         fig, ax = plt.subplots(figsize=(10, 2.8), dpi=150)
         ax.plot(np.arange(0x800), d[:0x800], color=BLUE, lw=1)
         for a, b, *_r in PATTERNS:

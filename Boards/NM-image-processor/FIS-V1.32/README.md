@@ -15,7 +15,7 @@ How the PC, the other boards and the image memory are connected. Based on the fi
 
 ## Which machine this is
 
-This dump is from the **terminus** machine. The version in Filipe's machine (FFY00) is not known. See [compatibility.md](../../compatibility.md).
+This dump is from the **terminus** machine. The version in Filipe's machine (FFY00) is not known. See [compatibility.md](../../../compatibility.md).
 
 ## Key findings
 
@@ -49,7 +49,7 @@ This dump is from the **terminus** machine. The version in Filipe's machine (FFY
 | Which PC software belongs to V1.32? | Look in its SEM32.DLL for commands C0 (used by V1.32) or FA (not known to V1.32) |
 | Does the bus really start in this order, and stop without a board? | Record NM6 pins 2 and 3 with an RS485 adapter at 9600 baud, 8N1, during power-on |
 | Do a stopped bus and a running bus look different on LD1 and LD2? | Watch both LEDs in normal operation, then record what they do when the bus is down |
-| What drives port 150 bit 7? | Trace pin 17 of U22 and the data bus buffer next to it. See the [GAL notes](../../GALs/NM/README.md) |
+| What drives port 150 bit 7? | Trace pin 17 of U22 and the data bus buffer next to it. See the [GAL notes](../GALs/README.md) |
 | Does the real SCSI chip also leave the program hanging after an abort? | Send a bus reset during a transfer from a test PC, then ask for the version |
 | What does the RS-232C connector NM2 do? | The program never uses it. Trace the USART (U12), or read the later board's drawings |
 

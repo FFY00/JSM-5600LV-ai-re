@@ -106,7 +106,7 @@ TP3 should match closely, because the board calculates the display from it. TP2 
 
 ## Reading the messages
 
-Use the RS485 recording method in the [EVAC guide](../../EVAC/V2.01/3-troubleshooting.md#reading-the-exact-fault-code). FP7 is a free socket on the same bus. Useful frames, where `cc` is the checksum:
+Use the RS485 recording method in the [EVAC guide](../../FH-vacuum/EVAC-V2.01/3-troubleshooting.md#reading-the-exact-fault-code). FP7 is a free socket on the same bus. Useful frames, where `cc` is the checksum:
 
 | Bytes | Meaning |
 |---|---|

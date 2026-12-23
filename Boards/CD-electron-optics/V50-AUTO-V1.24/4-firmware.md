@@ -30,7 +30,7 @@ During a line scan only F2F62 runs. **Automatic functions run inside step 1,** s
 
 ## RS485
 
-9600 baud, 8N1, board address **21**. A frame is `F1`, length, data, checksum. Words are sent high byte first. The frames are the same as in [HT](../../HT/V1.18/4-firmware.md#rs485) and EVAC. The queues hold 128 bytes each way. *[F: FA0C2, F952C, F99B8; E: `hung_blocks_bus`]*
+9600 baud, 8N1, board address **21**. A frame is `F1`, length, data, checksum. Words are sent high byte first. The frames are the same as in [HT](../../BJ-high-voltage/HT-V1.18/4-firmware.md#rs485) and EVAC. The queues hold 128 bytes each way. *[F: FA0C2, F952C, F99B8; E: `hung_blocks_bus`]*
 
 ### Received: commands
 
@@ -73,7 +73,7 @@ The program never asks for these. It uses whatever was sent last.
 
 **The requests without the 80 bit (00xx, 0Dxx, 0A00) are only stored.** The program follows the confirmed values from EOS and HT. *[F: tables at 0040:03CE and 0040:05CE]*
 
-0040:017C is the byte that selects the longer scan patterns, an open question in [CD-U65](../../Data-ROMs/CD-U65/README.md#open-questions). Codes below 42 are below ×2000. Pattern 21 (routine EAA36) has no caller.
+0040:017C is the byte that selects the longer scan patterns, an open question in [CD-U65](../U65/README.md#open-questions). Codes below 42 are below ×2000. Pattern 21 (routine EAA36) has no caller.
 
 | Magnification code | 00 | 18 | 22 | 38 | 42 | 4E | 67 | 72 | 87 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -154,7 +154,7 @@ The program also contains a second copy of the EOS lens and scan code. Its hardw
 
 ## Running the tools
 
-From the `tools` folder. All generic tools are in [../../Tools](../../Tools/README.md).
+From the `tools` folder. All generic tools are in [../../../Tools](../../../Tools/README.md).
 
 ```bash
 python3 -B scenarios.py
@@ -165,19 +165,19 @@ Give names to run only some scenarios, for example `scenarios.py afd gun`. All t
 To make the disassembly again:
 
 ```bash
-python3 ../../../Tools/v50dis.py --bin /tmp/v50.bin ../../../Firmware/CD/V50-AUTO-CD-U22-V1.24-TR0101-002.bin ../../../Firmware/CD/V50-AUTO-CD-U23-V1.24-TR0101-002.bin /tmp/v50.asm
+python3 ../../../../Tools/v50dis.py --bin /tmp/v50.bin ../../../../Firmware/terminus/CD/V50-AUTO-CD-U22-V1.24-TR0101-002.bin ../../../../Firmware/terminus/CD/V50-AUTO-CD-U23-V1.24-TR0101-002.bin /tmp/v50.asm
 ```
 
 ```bash
-python3 ../../../Tools/v50boot.py --until E008:0026 /tmp/v50.bin /tmp/v50.ram
+python3 ../../../../Tools/v50boot.py --until E008:0026 /tmp/v50.bin /tmp/v50.ram
 ```
 
 ```bash
-python3 ../../../Tools/v50dis.py --ds 40 --ram /tmp/v50.ram --names names.txt --ports /tmp/v50.bin /tmp/v50.asm
+python3 ../../../../Tools/v50dis.py --ds 40 --ram /tmp/v50.ram --names names.txt --ports /tmp/v50.bin /tmp/v50.asm
 ```
 
 ```bash
-python3 ../../../Tools/v50dis_check.py /tmp/v50.asm /tmp/v50.bin
+python3 ../../../../Tools/v50dis_check.py /tmp/v50.asm /tmp/v50.bin
 ```
 
 The pseudo-C was made with Ghidra 12.2 (`x86:LE:16:Real Mode`), with the switch tables corrected by hand. The assembly listing is the reference where they differ.

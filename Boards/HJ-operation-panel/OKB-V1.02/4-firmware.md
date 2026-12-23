@@ -1,6 +1,6 @@
 # Firmware reference
 
-Addresses are ROM addresses in `Output/Firmware/HJ/OKB-HJ-U6-V1.02-PS00014.bin`. Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+Addresses are ROM addresses in `Output/Firmware/FFY00/HJ/OKB-HJ-U6-V1.02-PS00014.bin`. Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
 ## Processor
 
@@ -122,7 +122,7 @@ gcc -O2 -w -shared -fPIC -o tools/okb_board.so tools/okb_board.c -lm
 ```
 
 ```bash
-python3 tools/okb_sim.py ../../Firmware/HJ/OKB-HJ-U6-V1.02-PS00014.bin tools/okb_board.so
+python3 tools/okb_sim.py ../../../Firmware/FFY00/HJ/OKB-HJ-U6-V1.02-PS00014.bin tools/okb_board.so
 ```
 
 Add scenario names to run only some: `power version keys twokeys short knobs fast joystick leds burst stuck txrace replay overflow`. Results are in [emulator-timelines.txt](listings/emulator-timelines.txt).

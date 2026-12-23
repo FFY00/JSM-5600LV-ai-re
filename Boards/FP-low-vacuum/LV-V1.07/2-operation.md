@@ -56,7 +56,7 @@ sequenceDiagram
 |---|---|
 | Does EVAC check that this board exists? | **No sign of it.** V2.01 does not. The readable half of V2.07 acts only on 7104 and 7185 from this board, and ignores its answers 4312 and 4314 *[F: EVAC V2.07 8048–8324]* |
 | Does this board tell EVAC it is there? | No message is meant for that. EVAC acts only on 7104 and 7185. The bus master does know which boards answer, see [below](#the-bus-itself) |
-| What enables LV on EVAC? | DIP switch S2-1, as found in the [EVAC analysis](../../EVAC/V2.01/README.md) |
+| What enables LV on EVAC? | DIP switch S2-1, as found in the [EVAC analysis](../../FH-vacuum/EVAC-V2.01/README.md) |
 | Can the PC detect this board? | It could. The board answers a version request (6F31) with its version. Whether the PC asks is unknown |
 | Does this board check for EVAC? | No. It stays idle until it hears 4404 |
 
@@ -97,7 +97,7 @@ This version changes the bus driver. The same first change is in HT V1.21 and EO
 | After its own message was not refused (driver state F0, then FC, pass the turn) | Does not start the transmitter again. It is still running, so this should do no harm | Starts it again *[F: 1532–154C]* |
 | Receive queue almost full | Drops bytes and corrects the checksum | Refuses the message with F9 *[F: 169A–16C8, 1780]* |
 
-The first change should make no difference on the bus. F0 and FC are values inside the driver, never bytes on the bus. The [FIS analysis](../../FIS/V1.32/4-firmware.md) ran the old and new form in HT V1.18 and V1.21, not in LV. The second change makes it less likely that a message is lost. *[I]* Neither explains a bus that stops when LV goes silent. That comes from the bus master: the FIS CPU on board NM is reported to **stop the whole bus until it is reset** if LV was found once and then stops answering. This comes from the analysis of the terminus FIS firmware, V1.32 (F8046, F83DA), and is not confirmed for other versions.
+The first change should make no difference on the bus. F0 and FC are values inside the driver, never bytes on the bus. The [FIS analysis](../../NM-image-processor/FIS-V1.32/4-firmware.md) ran the old and new form in HT V1.18 and V1.21, not in LV. The second change makes it less likely that a message is lost. *[I]* Neither explains a bus that stops when LV goes silent. That comes from the bus master: the FIS CPU on board NM is reported to **stop the whole bus until it is reset** if LV was found once and then stops answering. This comes from the analysis of the terminus FIS firmware, V1.32 (F8046, F83DA), and is not confirmed for other versions.
 
 ### Where the two can disagree
 

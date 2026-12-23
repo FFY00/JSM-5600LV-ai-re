@@ -1,6 +1,6 @@
 # Firmware reference
 
-For anyone continuing the reverse engineering. Addresses are ROM addresses in [`HT-BJ-U21-V1.21-PS00010.bin`](../../Firmware/BJ/HT-BJ-U21-V1.21-PS00010.bin).
+For anyone continuing the reverse engineering. Addresses are ROM addresses in [`HT-BJ-U21-V1.21-PS00010.bin`](../../../Firmware/FFY00/BJ/HT-BJ-U21-V1.21-PS00010.bin).
 
 > **⚠** Do not try messages on a live machine. 4001 switches on up to 30 kV, and a wrong bias or filament value can destroy the filament.
 
@@ -77,7 +77,7 @@ Code 0 to 26 = 30 to 4 kV: kV = 30 − code. Code 27 to 52 = 3.0 to 0.5 kV: kV =
 
 ## RS485
 
-9600 baud, 8N1, address **24**. Data frame: `F1`, length, data, checksum. The bus protocol is described in the [V1.18 reference](../V1.18/4-firmware.md#rs485).
+9600 baud, 8N1, address **24**. Data frame: `F1`, length, data, checksum. The bus protocol is described in the [V1.18 reference](../HT-V1.18/4-firmware.md#rs485).
 
 ### Received
 
@@ -144,7 +144,7 @@ I found no wait between a filament change and HT OFF in the HT button code.
 
 ## Emulator
 
-Needs `gcc` and Python 3. Run from [tools/](tools/). The board model and the common scenarios are those of [V1.18](../V1.18/tools).
+Needs `gcc` and Python 3. Run from [tools/](tools/). The board model and the common scenarios are those of [V1.18](../HT-V1.18/tools).
 
 ```bash
 python3 -B ht_v121.py
@@ -155,7 +155,7 @@ python3 -B ht_v121.py --sweep
 ```
 
 ```bash
-python3 -B ../../V1.18/tools/ht_sim.py --rom ../../../Firmware/BJ/HT-BJ-U21-V1.21-PS00010.bin
+python3 -B ../../HT-V1.18/tools/ht_sim.py --rom ../../../../Firmware/FFY00/BJ/HT-BJ-U21-V1.21-PS00010.bin
 ```
 
 All output is in [listings/emulator-timelines.txt](listings/emulator-timelines.txt). The load current and the setting where the filament starts to conduct are invented.

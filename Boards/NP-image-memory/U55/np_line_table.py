@@ -7,7 +7,7 @@
 """
 import sys, os, csv
 HERE = os.path.dirname(os.path.abspath(__file__))
-FW = os.path.join(HERE, '..', '..', 'Firmware', 'NP', 'FIS-B-NP-%s-V1.00-PS00023.bin')
+FW = os.path.join(HERE, '..', '..', '..', 'Firmware', 'terminus', 'NP', 'FIS-B-NP-%s-V1.00-PS00023.bin')
 
 # mode (A14-A12): (first image line, image lines, step, scan lines per image row, width)
 MODES = {0: (8, 480, 5, 1, 640), 1: (20, 960, 10, 1, 1280), 3: (40, 1920, 20, 1, 2560),

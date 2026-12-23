@@ -90,7 +90,7 @@ For each change EOS sets the range relays, the magnification DAC, a size correct
 | 4 | 06 | 3 | |
 | 5 | 03 | 3 | |
 
-The filter gets heavier as the scan gets slower (I). The PC program of the JSM-5610 (V5.26) calls modes 0 to 5 SLOW1, SLOW2, SLOW3, PHOTO1, PHOTO2 and PHOTO3. *[F: 6DF6; E: `scan`; the names come from the [V1.34 documents](../V1.34/4-firmware.md)]*
+The filter gets heavier as the scan gets slower (I). The PC program of the JSM-5610 (V5.26) calls modes 0 to 5 SLOW1, SLOW2, SLOW3, PHOTO1, PHOTO2 and PHOTO3. *[F: 6DF6; E: `scan`; the names come from the [V1.34 documents](../EOS-V1.34/4-firmware.md)]*
 
 ## Detectors, contrast and brightness
 
@@ -112,7 +112,7 @@ The same PC program calls the signals 00 SEI, 01 REF, 02 TOPO, 03 COMPO, 04 SHAD
 
 When CL1 changes with signal 00, EOS moves the PMT voltage too, to keep the brightness of the image about equal. Setting CL1 stronger or weaker therefore also changes the contrast value. *[F: 3110, tables 946A–94CA; E: `lenses`]*
 
-**The PMT voltage follows the HT.** The HT board reports HT on as 4004 and HT off as 4002. EOS hears this and restores the PMT voltage for the stored contrast, or sets it to zero. *[F: 4BC4; E: `video`; HT side: [HT V1.18](../../HT/V1.18/2-operation.md)]*
+**The PMT voltage follows the HT.** The HT board reports HT on as 4004 and HT off as 4002. EOS hears this and restores the PMT voltage for the stored contrast, or sets it to zero. *[F: 4BC4; E: `video`; HT side: [HT V1.18](../../BJ-high-voltage/HT-V1.18/2-operation.md)]*
 
 ## Stigmator, alignment and shift
 

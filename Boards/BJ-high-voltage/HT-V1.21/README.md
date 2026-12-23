@@ -31,7 +31,7 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 
 ## Which machine this is
 
-The dump is from **Filipe's own machine, FFY00**: [`HT-BJ-U21-V1.21-PS00010.bin`](../../Firmware/BJ/HT-BJ-U21-V1.21-PS00010.bin). The firmware itself reports version 1.21.
+The dump is from **Filipe's own machine, FFY00**: [`HT-BJ-U21-V1.21-PS00010.bin`](../../../Firmware/FFY00/BJ/HT-BJ-U21-V1.21-PS00010.bin). The firmware itself reports version 1.21.
 
 Known firmware sets, **as given by Filipe on 2026-12-23**:
 
@@ -42,7 +42,7 @@ Known firmware sets, **as given by Filipe on 2026-12-23**:
 | 55555 | 1.23.0.4 | V1.19 | V1.14 | V1.13 | not listed | not listed |
 | terminus | unknown | V1.23 | V2.01 | V1.18 | V1.04 | V1.08 |
 
-Links to the dumps and notes on this list are in [compatibility.md](../../compatibility.md).
+Links to the dumps and notes on this list are in [compatibility.md](../../../compatibility.md).
 
 ## Key findings
 

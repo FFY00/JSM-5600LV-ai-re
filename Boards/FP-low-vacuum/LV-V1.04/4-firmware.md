@@ -1,12 +1,12 @@
 # Firmware reference
 
-Addresses are ROM addresses in `Output/Firmware/FP/LV-FP-U9-V1.04-PS00015.bin`. Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+Addresses are ROM addresses in `Output/Firmware/terminus/FP/LV-FP-U9-V1.04-PS00015.bin`. Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
 ## Processor
 
 | Item | Value |
 |---|---|
-| MCU | H8/338. The EVAC guide has the [memory map and manual link](../../EVAC/V2.01/4-firmware.md#processor) |
+| MCU | H8/338. The EVAC guide has the [memory map and manual link](../../FH-vacuum/EVAC-V2.01/4-firmware.md#processor) |
 | Program | 0112–3ADD, tables 3ADE–3EDD. The rest is empty (FF) |
 | RAM used | F780–F8C1, all cleared at reset (0126) |
 | TMR0 | 26.7 ms tick. Compare A: control step |
@@ -17,7 +17,7 @@ Addresses are ROM addresses in `Output/Firmware/FP/LV-FP-U9-V1.04-PS00015.bin`. 
 
 ## RS485 messages
 
-Bus address 31. The driver is of the same family as [EVAC's](../../EVAC/V2.01/4-firmware.md#rs485-bus). Data frames have no destination, so every board hears every message. Numbers are hex. The second word is a 16-bit parameter unless one byte is shown.
+Bus address 31. The driver is of the same family as [EVAC's](../../FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus). Data frames have no destination, so every board hears every message. Numbers are hex. The second word is a 16-bit parameter unless one byte is shown.
 
 ### Received
 
@@ -42,7 +42,7 @@ Bus address 31. The driver is of the same family as [EVAC's](../../EVAC/V2.01/4-
 
 - **7101 without a target moves the needle once,** even in HV mode. After reset the target is 0 and the result is unpredictable. *[F: 1C2E, 3836; E: `no_4404`]*
 - **7101 with any parameter other than 1 is ignored without an answer.** *[F: 3848–384A]*
-- **F0 and FC are states of the bus driver, not bytes on the bus.** F0 means the message was sent and could still be refused. FC means pass the turn. When it goes from F0 to FC, the firmware does not start the transmitter again. The [FIS analysis](../../FIS/V1.32/4-firmware.md) found this harmless, because the transmitter is still running, but tested it only with HT V1.18 and V1.21. *[F: 1530–1544, compare 14A0–14A2; that it is harmless here is I]*
+- **F0 and FC are states of the bus driver, not bytes on the bus.** F0 means the message was sent and could still be refused. FC means pass the turn. When it goes from F0 to FC, the firmware does not start the transmitter again. The [FIS analysis](../../NM-image-processor/FIS-V1.32/4-firmware.md) found this harmless, because the transmitter is still running, but tested it only with HT V1.18 and V1.21. *[F: 1530–1544, compare 14A0–14A2; that it is harmless here is I]*
 
 ### Sent
 
@@ -125,21 +125,21 @@ All names are in [`listings/names.txt`](listings/names.txt) and are used in the 
 From the `Output` folder. Only the two libraries are written, to `/tmp`.
 
 ```bash
-gcc -O2 -shared -fPIC -o /tmp/lv_board.so LV/V1.04/tools/lv_board.c -lm
+gcc -O2 -shared -fPIC -o /tmp/lv_board.so Boards/FP-low-vacuum/LV-V1.04/tools/lv_board.c -lm
 ```
 
 ```bash
-python3 -B LV/V1.04/tools/lv_sim.py Firmware/FP/LV-FP-U9-V1.04-PS00015.bin /tmp/lv_board.so auto_27
+python3 -B Boards/FP-low-vacuum/LV-V1.04/tools/lv_sim.py Firmware/terminus/FP/LV-FP-U9-V1.04-PS00015.bin /tmp/lv_board.so auto_27
 ```
 
 With the EVAC firmware beside it:
 
 ```bash
-gcc -O2 -shared -fPIC -o /tmp/evac_board.so EVAC/V2.01/tools/evac_board.c -lm
+gcc -O2 -shared -fPIC -o /tmp/evac_board.so Boards/FH-vacuum/EVAC-V2.01/tools/evac_board.c -lm
 ```
 
 ```bash
-python3 -B LV/V1.04/tools/lv_sim.py Firmware/FP/LV-FP-U9-V1.04-PS00015.bin /tmp/lv_board.so --evac Firmware/FH/EVAC-FH-U16-V2.01-PS00009.bin /tmp/evac_board.so repeat_lv
+python3 -B Boards/FP-low-vacuum/LV-V1.04/tools/lv_sim.py Firmware/terminus/FP/LV-FP-U9-V1.04-PS00015.bin /tmp/lv_board.so --evac Firmware/terminus/FH/EVAC-FH-U16-V2.01-PS00009.bin /tmp/evac_board.so repeat_lv
 ```
 
 Without a scenario name, all run, in under 30 seconds. Every scenario checks its own result and prints PASS or FAIL. Put measured values for the needle and chamber in `board_reset` in `lv_board.c`.

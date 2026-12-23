@@ -63,7 +63,7 @@ After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS, then starts a
 | 07, 0A, 0B, 10–13, 15 | BEI method | Yes | Yes |
 | 05, 06, 08, 09, 0C–0F, 14 | **Nothing** | **Nothing** | **Nothing** |
 
-*[F: jump tables at E3FB4, E7724, E71A0; E: `signal_05`]*. The BEI focus method depends on the vacuum mode: 4402 high vacuum, 4404 low vacuum. *[F: E3FB4; the meaning of 44 is from [HT](../../HT/V1.18/4-firmware.md)]* The signal names are from [EOS](../../EOS/V1.23/2-operation.md#detectors-contrast-and-brightness).
+*[F: jump tables at E3FB4, E7724, E71A0; E: `signal_05`]*. The BEI focus method depends on the vacuum mode: 4402 high vacuum, 4404 low vacuum. *[F: E3FB4; the meaning of 44 is from [HT](../../BJ-high-voltage/HT-V1.18/4-firmware.md)]* The signal names are from [EOS](../EOS-V1.23/2-operation.md#detectors-contrast-and-brightness).
 
 ## ACB, contrast and brightness
 

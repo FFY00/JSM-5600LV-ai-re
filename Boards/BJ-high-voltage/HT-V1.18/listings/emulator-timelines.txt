@@ -1,4 +1,4 @@
-HT firmware V1.18 in HT/V1.18/tools/ht_sim.py. Times are seconds after the bus login. The gun is invented, see ht_board.c.
+HT firmware V1.18 in Boards/BJ-high-voltage/HT-V1.18/tools/ht_sim.py. Times are seconds after the bus login. The gun is invented, see ht_board.c.
 
 ==== on: Normal start: 20 kV, filament 200, HT ON, then HT OFF
     0.000 s  PC/EOS -> HT  000A

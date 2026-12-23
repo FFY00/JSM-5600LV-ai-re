@@ -4,12 +4,12 @@
   python3 -B ht_v121.py                the extra scenarios below
   python3 -B ht_v121.py fil_stuck      one of them
   python3 -B ht_v121.py --sweep        filament fault: HT OFF at 100 different moments of a ramp
-The 20 common scenarios: python3 -B ../../V1.18/tools/ht_sim.py --rom <V1.21 dump>"""
+The 20 common scenarios: python3 -B ../../HT-V1.18/tools/ht_sim.py --rom <V1.21 dump>"""
 import multiprocessing as mp, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '../../V1.18/tools'))
+sys.path.insert(0, os.path.join(HERE, '../../HT-V1.18/tools'))
 import ht_sim as H
-ROM = os.path.join(HERE, '../../../Firmware/BJ/HT-BJ-U21-V1.21-PS00010.bin')
+ROM = os.path.join(HERE, '../../../../Firmware/FFY00/BJ/HT-BJ-U21-V1.21-PS00010.bin')
 fil = lambda s: s.L.get_latch(1)
 
 
@@ -68,7 +68,7 @@ def sweep(i):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    subprocess.run(['gcc', '-O2', '-shared', '-fPIC', '-o', H.SO, os.path.join(HERE, '../../V1.18/tools/ht_board.c'), '-lm'], check=True)
+    subprocess.run(['gcc', '-O2', '-shared', '-fPIC', '-o', H.SO, os.path.join(HERE, '../../HT-V1.18/tools/ht_board.c'), '-lm'], check=True)
     with mp.get_context('fork').Pool(maxtasksperchild=1) as p:
         if a == ['--sweep']:
             r = p.map(sweep, range(100)); mov = [x for x in r if x[1]]

@@ -2,7 +2,7 @@
 
 What the low vacuum board (FP) does, how it works with the EVAC board (FH), how it fails and what to measure. Based on its firmware (FP U9, V1.07, 2001-02-09), the readable half of EVAC V2.07, and the 1998 schematics.
 
-> **This is the version in Filipe's machine (FFY00), and in aToms.** The terminus machine has [V1.04](../V1.04/README.md). Do not mix code addresses between the two. What changed is [listed below](#what-changed-since-v104).
+> **This is the version in Filipe's machine (FFY00), and in aToms.** The terminus machine has [V1.04](../LV-V1.04/README.md). Do not mix code addresses between the two. What changed is [listed below](#what-changed-since-v104).
 
 **LV pressure is wrong, will not settle, or the PC reports a valve failure? Go to [3-troubleshooting.md](3-troubleshooting.md).** If the machine will not pump down at all, this board is [an unlikely cause](3-troubleshooting.md#the-machine-will-not-pump-down).
 
@@ -63,7 +63,7 @@ Compared instruction by instruction: about 5,100 of 5,789 are the same once move
 
 ## Firmware sets
 
-As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../compatibility.md).
+As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../../compatibility.md).
 
 | Set | Software version | EOS (CD U17) | EVAC (FH U16) | HT (BJ U21) | LV (FP U9) | ACU (AT U44) |
 |---|---|---|---|---|---|---|

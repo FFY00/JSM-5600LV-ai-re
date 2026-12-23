@@ -1,8 +1,8 @@
 # NP board: 38 GALs (image system)
 
-The NP board digitises the image, stores it, and produces the live picture. The CPU on the [NM board](../NM/README.md) controls it.
+The NP board digitises the image, stores it, and produces the live picture. The CPU on the [NM board](../../NM-image-processor/GALs/README.md) controls it.
 
-**There is no schematic of this board.** The photo shows PP02182-3. Sheets 49–56 are a redesign from May 2000 with different parts and numbers. *[P, S]* Pin names are therefore used only where the logic, the CPU program or known timing standards identify them. All other pins keep their numbers (`p7`). Marks are explained in the [index](../README.md#how-far-to-trust-each-statement).
+**There is no schematic of this board.** The photo shows PP02182-3. Sheets 49–56 are a redesign from May 2000 with different parts and numbers. *[P, S]* Pin names are therefore used only where the logic, the CPU program or known timing standards identify them. All other pins keep their numbers (`p7`). Marks are explained in the [index](../../GALs.md#how-far-to-trust-each-statement).
 
 Full equations: [equations.txt](equations.txt). Pin names: [pins.json](pins.json).
 
@@ -51,7 +51,7 @@ The board has ten DRAM chips of 512 KB. Six GALs turn a 4-bit chip number into s
 - The two column strobes of a chip follow pins 1 and 2: the two bytes of the 16-bit memory. *[I]*
 - Pin 8 low on the column chips, or pin 9 low on the row chips, activates all ten chips together. That is a refresh. *[I]*
 - Pins 1–3 of the row chips are a step counter. All rows are off at step 000, and at 111 during refresh.
-- The number fits the top 4 bits of the [U55/U81 line table](../../Data-ROMs/NP-U55/README.md), which also run from 0 to 9. *[I]*
+- The number fits the top 4 bits of the [U55/U81 line table](../U55/README.md), which also run from 0 to 9. *[I]*
 - The row and column decoders use the same code, so a fault in one shows which chip number is affected in the other.
 
 **These outputs drive chips one to one, so they help to locate a fault.** If one horizontal band of a stored image is bad, take its chip number, then probe the four pins in that row before replacing the DRAM.
@@ -108,7 +108,7 @@ The two fields are exactly 1050 counts (262.5 lines) apart, and 240 lines per fi
 
 ## Scan mode (V35)
 
-V35 pins 15 and 16 are the best candidate for the bank select (A13, A12) of the [U63/U64 display line table](../../Data-ROMs/NP-U63/README.md):
+V35 pins 15 and 16 are the best candidate for the bank select (A13, A12) of the [U63/U64 display line table](../U63/README.md):
 
 | Output | Logic |
 |---|---|

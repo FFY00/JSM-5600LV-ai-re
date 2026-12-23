@@ -2,9 +2,9 @@
 
 What the EOS processor controls, how it behaves, how it can fail and what to measure. EOS sets the lenses, stigmators, scan size, image shift, detector voltage and beam blanking. It does what the PC asks over RS485.
 
-> **This is the version in Filipe's microscope (FFY00), and in aToms.** The terminus microscope has [V1.23](../V1.23/README.md). Do not mix code addresses between the two. What changed is in [5-changes-from-v1.23.md](5-changes-from-v1.23.md).
+> **This is the version in Filipe's microscope (FFY00), and in aToms.** The terminus microscope has [V1.23](../EOS-V1.23/README.md). Do not mix code addresses between the two. What changed is in [5-changes-from-v1.23.md](5-changes-from-v1.23.md).
 
-Firmware: [`EOS-CD-U17-V1.34-PS00011.bin`](../../Firmware/CD/EOS-CD-U17-V1.34-PS00011.bin). It reports version 1.34, dated 2001-10-26. *[F: 4300; E: `version`; the split into version and date is I]*
+Firmware: [`EOS-CD-U17-V1.34-PS00011.bin`](../../../Firmware/FFY00/CD/EOS-CD-U17-V1.34-PS00011.bin). It reports version 1.34, dated 2001-10-26. *[F: 4300; E: `version`; the split into version and date is I]*
 
 **No image, or the image is wrong? Go to [3-troubleshooting.md](3-troubleshooting.md).**
 
@@ -30,7 +30,7 @@ Firmware: [`EOS-CD-U17-V1.34-PS00011.bin`](../../Firmware/CD/EOS-CD-U17-V1.34-PS
 8. **EOS has a new output, U17 pin 52, probably for the chamber camera.** The drawing shows no wire on it. *[F: 9FB0; S: sheet 19; E: `p40`; W: sem_SetScsMode; the purpose is I]*
 9. **EOS supports the low vacuum detector (LVSE),** signals 0C and 17. *[F: 50C6, 5210; E: `newsig`; W: sem_SetIms]*
 10. **The detector voltage follows the HT.** EOS sets it to zero when the HT board reports HT off, and restores it at HT on. *[F: 4DA0; E: `video`]*
-11. **One dead board can stop EOS.** EOS is node 22. The FIS CPU (node 20) starts the bus only after EOS, HT, AUTO and EVAC have answered. *[F: 40E0; E: `boot`; the rest is from the [FIS notes](../../FIS/V1.32/README.md), made from another microscope's FIS version]*
+11. **One dead board can stop EOS.** EOS is node 22. The FIS CPU (node 20) starts the bus only after EOS, HT, AUTO and EVAC have answered. *[F: 40E0; E: `boot`; the rest is from the [FIS notes](../../NM-image-processor/FIS-V1.32/README.md), made from another microscope's FIS version]*
 12. **The CD board has a second processor on the same outputs.** Command 5D gives them to the V50 (U14, automatic functions). Until EOS gets them back, it ignores normal commands. *[F: 2B36, 410E; S: sheets 19, 21; E: `video_v50`]*
 
 ## How far to trust each statement
@@ -47,7 +47,7 @@ Firmware: [`EOS-CD-U17-V1.34-PS00011.bin`](../../Firmware/CD/EOS-CD-U17-V1.34-PS
 
 ## Firmware per microscope
 
-As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../compatibility.md).
+As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../../compatibility.md).
 
 | Microscope | Software version | EOS (CD U17, PS00011) | EVAC (FH U16, PS00009) | HT (BJ U21, PS00010) | LV (FP U9, PS00015) | ACU (AT U44, PS00021) |
 |---|---|---|---|---|---|---|
@@ -68,7 +68,7 @@ As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../compa
 | Which lens board is fitted, PK02132 or PK02137? Only PK02132 has electronic gun alignment | Read the number printed on board CE |
 | What are normal lens test point voltages? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. **This is the most useful baseline** |
 | Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
-| Does EOS rejoin the bus after a full search? FIS V1.32 first tries up to 9 short log-ins, about 1 s in total, then repeats the full search until it works. After its own reset it always starts with the full search ([FIS](../../FIS/V1.32/2-operation.md)). With the simple test master, EOS came back after a short log-in but not after a full search. So it is open whether EOS returns when FIS was reset or the short log-ins failed. The test master may be the cause. FIS in this machine may be another version | Reset only the FIS CPU and see if EOS answers. If not, reset the CD board too |
+| Does EOS rejoin the bus after a full search? FIS V1.32 first tries up to 9 short log-ins, about 1 s in total, then repeats the full search until it works. After its own reset it always starts with the full search ([FIS](../../NM-image-processor/FIS-V1.32/2-operation.md)). With the simple test master, EOS came back after a short log-in but not after a full search. So it is open whether EOS returns when FIS was reset or the short log-ins failed. The test master may be the cause. FIS in this machine may be another version | Reset only the FIS CPU and see if EOS answers. If not, reset the CD board too |
 | Does the PC ever send scan mode 0A, which this firmware does not handle? | Watch the bus while taking photos with each photo speed |
 
 ## How this was checked

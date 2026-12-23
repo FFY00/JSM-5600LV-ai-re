@@ -1,6 +1,6 @@
 # FIS font ROM (NP board, U66)
 
-The character set for the text the microscope draws over its image: the photograph data line (kV, magnification, micron marker, number, note), the text editor and the contrast and brightness meters. Dump: [`FIS-FONT-NP-U66-V1.00-TR0101-003.bin`](../../Firmware/NP/FIS-FONT-NP-U66-V1.00-TR0101-003.bin).
+The character set for the text the microscope draws over its image: the photograph data line (kV, magnification, micron marker, number, note), the text editor and the contrast and brightness meters. Dump: [`FIS-FONT-NP-U66-V1.00-TR0101-003.bin`](../../../Firmware/terminus/NP/FIS-FONT-NP-U66-V1.00-TR0101-003.bin).
 
 ![Character set](character-set.png)
 
@@ -143,5 +143,5 @@ These are simulated from the ROM contents. The black or white surroundings depen
 Run from this folder. It also repeats the checks marked **D** and prints the CPU's text tables. Needs Python 3 with Pillow.
 
 ```bash
-python3 -B font_rom.py ../../Firmware/NP/FIS-FONT-NP-U66-V1.00-TR0101-003.bin ../../Firmware/NM/FIS-CPU-NM-U28-V1.32-TR0101-001.bin ../../Firmware/NM/FIS-CPU-NM-U31-V1.32-TR0101-001.bin .
+python3 -B font_rom.py ../../../Firmware/terminus/NP/FIS-FONT-NP-U66-V1.00-TR0101-003.bin ../../../Firmware/terminus/NM/FIS-CPU-NM-U28-V1.32-TR0101-001.bin ../../../Firmware/terminus/NM/FIS-CPU-NM-U31-V1.32-TR0101-001.bin .
 ```

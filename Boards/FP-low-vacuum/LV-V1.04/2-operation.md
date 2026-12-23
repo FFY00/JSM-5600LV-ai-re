@@ -52,7 +52,7 @@ sequenceDiagram
 |---|---|
 | Does EVAC check that this board exists? | **No.** It receives and ignores 7186 and 7107 |
 | Does this board tell EVAC it is there? | No message is meant for that. EVAC acts only on 7104 and 7185 |
-| What enables LV on EVAC? | DIP switch S2-1, as found in the [EVAC analysis](../../EVAC/V2.01/README.md) |
+| What enables LV on EVAC? | DIP switch S2-1, as found in the [EVAC analysis](../../FH-vacuum/EVAC-V2.01/README.md) |
 | Can the PC detect this board? | It could. The board answers a version request (6F31) with its version. Whether the PC asks is unknown |
 | Does this board check for EVAC? | No. It stays idle until it hears 4404 |
 

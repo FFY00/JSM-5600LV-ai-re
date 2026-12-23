@@ -2,7 +2,7 @@
 
 > **⚠ High voltage.** Read [the warning in the README](README.md) first. Only points on the low voltage BJ board are named as measuring points.
 
-Source marks are explained in the [README](README.md#how-far-to-trust-each-statement). Connectors, expected DAC voltages and a list of dangerous points are in the [V1.18 hardware page](../V1.18/1-hardware.md). They are the same board as drawn.
+Source marks are explained in the [README](README.md#how-far-to-trust-each-statement). Connectors, expected DAC voltages and a list of dangerous points are in the [V1.18 hardware page](../HT-V1.18/1-hardware.md). They are the same board as drawn.
 
 ## The three parts
 

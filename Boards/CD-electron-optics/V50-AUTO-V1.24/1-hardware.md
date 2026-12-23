@@ -73,13 +73,13 @@ DH13 → CD11 → filter → **U64** (selects video or Z sensor, AC or DC) → U
 | TP2 | Input of the A/D converter U58 |
 | TP3 | Z sensor |
 | TP4, TP5 | Offset and gain from U59 |
-| TP11, TP13 | Scan pattern H, V. See [CD-U65](../../Data-ROMs/CD-U65/README.md#expected-signals) |
+| TP11, TP13 | Scan pattern H, V. See [CD-U65](../U65/README.md#expected-signals) |
 
 *[S: sheets 22, 23]*
 
 ## Scan pattern, sheet 23
 
-U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Their contents, circuit and faults are described in [CD-U65](../../Data-ROMs/CD-U65/README.md). One pass lasts 4 × points × N / 4.9152 MHz, where N is the timer 2 count. This program uses:
+U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Their contents, circuit and faults are described in [CD-U65](../U65/README.md). One pass lasts 4 × points × N / 4.9152 MHz, where N is the timer 2 count. This program uses:
 
 | Pattern | Points | N (hex) | Used for |
 |---|---|---|---|
@@ -87,7 +87,7 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 | FC | 512 | 82 | Stigmator |
 | 00 | 128 | 3C, 28 | Average brightness, gun alignment, Z sensor |
 
-*[F: E03F4 and its callers. Points: E2A44, Data-ROMs/CD-U65]*. Fine focus also uses a 512-point pattern below ×2000. *[F: EB04A, EB16E]*
+*[F: E03F4 and its callers. Points: E2A44, Boards/CD-electron-optics/U65]*. Fine focus also uses a 512-point pattern below ×2000. *[F: EB04A, EB16E]*
 
 ## The shared bus to the other boards, sheets 20 and 21
 
@@ -99,9 +99,9 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 | 3 | CD9 → CH10 | Scan generator CH | 84: bit 5 AUTO. 88: dynamic focus |
 | 4 | CD8 | Option | |
 
-*[F: F91D6 and its callers; S: sheets 28–42]*. The addresses, chips and test points are the same as for EOS, so use the tables in [EOS 1-hardware](../../EOS/V1.23/1-hardware.md#how-eos-writes-to-a-board).
+*[F: F91D6 and its callers; S: sheets 28–42]*. The addresses, chips and test points are the same as for EOS, so use the tables in [EOS 1-hardware](../EOS-V1.23/1-hardware.md#how-eos-writes-to-a-board).
 
-**EOS has priority in hardware.** U34 lets the V50 drive the bus only while H8-ENA_ is high. The V50 asks for the bus with message 5D01, and gives it back with 5D00. *[S: sheet 21; G: U34; F: E0A34, E0A9E]* **U17 pin 71 is high while the V50 has the bus.** *[S: sheet 19; [EOS](../../EOS/V1.23/3-troubleshooting.md)]*
+**EOS has priority in hardware.** U34 lets the V50 drive the bus only while H8-ENA_ is high. The V50 asks for the bus with message 5D01, and gives it back with 5D00. *[S: sheet 21; G: U34; F: E0A34, E0A9E]* **U17 pin 71 is high while the V50 has the bus.** *[S: sheet 19; [EOS](../EOS-V1.23/3-troubleshooting.md)]*
 
 The lens board PK02137 has no gun alignment circuit. On that board gun alignment runs, but cannot change anything. *[S: sheets 24–27; I: effect]*
 

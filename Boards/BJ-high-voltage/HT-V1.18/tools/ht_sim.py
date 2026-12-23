@@ -10,7 +10,7 @@ of the load current and the setting where the filament starts to conduct are not
 The host here plays the EOS board: it hands out the bus token and listens. Nobody acknowledges a frame, F9 asks for a repeat."""
 import ctypes as C, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROM = os.path.join(HERE, '../../../Firmware/BJ/HT-BJ-U21-V1.18-PS00010.bin')
+ROM = os.path.join(HERE, '../../../../Firmware/terminus/BJ/HT-BJ-U21-V1.18-PS00010.bin')
 SO = os.path.join(tempfile.mkdtemp(prefix='ht_sim_'), 'ht_board.so')
 P9 = [(7, 'HT-ON'), (5, 'DET-ON'), (4, 'BEI'), (3, 'HIGH-RANGE'), (2, 'SERIES'), (1, 'COLL-LOW'), (0, 'PMT-ON')]
 LATCH = {1: 'ACC', 2: 'FIL', 3: 'BIAS-COARSE', 4: 'BIAS-FINE'}

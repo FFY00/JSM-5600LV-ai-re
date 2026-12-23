@@ -34,7 +34,7 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 
 ## Which machine this is
 
-This dump is from the **terminus** machine. **Filipe's own machine (FFY00) runs V1.21, not this version.** Versions on other microscopes are in [compatibility.md](../../compatibility.md).
+This dump is from the **terminus** machine. **Filipe's own machine (FFY00) runs V1.21, not this version.** Versions on other microscopes are in [compatibility.md](../../../compatibility.md).
 
 V1.21 differs, so do not assume that everything here holds for it. A short comparison is in [4-firmware.md](4-firmware.md#v121-compared-with-this-version).
 

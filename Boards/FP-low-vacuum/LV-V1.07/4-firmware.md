@@ -1,12 +1,12 @@
 # Firmware reference
 
-Addresses are ROM addresses in `Output/Firmware/FP/LV-FP-U9-V1.07-PS00015.bin`. Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+Addresses are ROM addresses in `Output/Firmware/FFY00/FP/LV-FP-U9-V1.07-PS00015.bin`. Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
 ## Processor
 
 | Item | Value |
 |---|---|
-| MCU | H8/338. The EVAC guide has the [memory map and manual link](../../EVAC/V2.01/4-firmware.md#processor) |
+| MCU | H8/338. The EVAC guide has the [memory map and manual link](../../FH-vacuum/EVAC-V2.01/4-firmware.md#processor) |
 | Program | 0114–3E43, tables 3E44–4243. The rest is empty (FF) |
 | RAM used | F780–F8CA, all cleared at reset (0128) |
 | TMR0 | 26.7 ms tick. Compare A: control step |
@@ -17,7 +17,7 @@ Addresses are ROM addresses in `Output/Firmware/FP/LV-FP-U9-V1.07-PS00015.bin`. 
 
 ## RS485 messages
 
-Bus address 31. The driver is of the same family as [EVAC's](../../EVAC/V2.01/4-firmware.md#rs485-bus). Data frames have no destination, so every board hears every message. Numbers are hex. The second word is a 16-bit parameter unless one byte is shown.
+Bus address 31. The driver is of the same family as [EVAC's](../../FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus). Data frames have no destination, so every board hears every message. Numbers are hex. The second word is a 16-bit parameter unless one byte is shown.
 
 ### Received
 
@@ -136,7 +136,7 @@ All names are in [`listings/names.txt`](listings/names.txt) and are used in the 
 The message handler uses a jump table that the disassembler does not follow, so its entries are given by hand:
 
 ```bash
-python3 -B Tools/h8dis.py Firmware/FP/LV-FP-U9-V1.07-PS00015.bin /tmp/lv107.asm 3a90 3a9e 3ab6 3ac2 3aca 3ad6 3afc 3b1e 3b40 3b5a 3b64 3b6e
+python3 -B Tools/h8dis.py Firmware/FFY00/FP/LV-FP-U9-V1.07-PS00015.bin /tmp/lv107.asm 3a90 3a9e 3ab6 3ac2 3aca 3ad6 3afc 3b1e 3b40 3b5a 3b64 3b6e
 ```
 
 ## Running the emulator
@@ -144,21 +144,21 @@ python3 -B Tools/h8dis.py Firmware/FP/LV-FP-U9-V1.07-PS00015.bin /tmp/lv107.asm 
 From the `Output` folder. Only the two libraries are written, to `/tmp`.
 
 ```bash
-gcc -O2 -shared -fPIC -o /tmp/lv107_board.so LV/V1.07/tools/lv_board.c -lm
+gcc -O2 -shared -fPIC -o /tmp/lv107_board.so Boards/FP-low-vacuum/LV-V1.07/tools/lv_board.c -lm
 ```
 
 ```bash
-python3 -B LV/V1.07/tools/lv_sim.py Firmware/FP/LV-FP-U9-V1.07-PS00015.bin /tmp/lv107_board.so auto_27
+python3 -B Boards/FP-low-vacuum/LV-V1.07/tools/lv_sim.py Firmware/FFY00/FP/LV-FP-U9-V1.07-PS00015.bin /tmp/lv107_board.so auto_27
 ```
 
 With the EVAC firmware beside it. This has to be V2.01 until there is a complete dump of V2.07:
 
 ```bash
-gcc -O2 -shared -fPIC -o /tmp/evac_board.so EVAC/V2.01/tools/evac_board.c -lm
+gcc -O2 -shared -fPIC -o /tmp/evac_board.so Boards/FH-vacuum/EVAC-V2.01/tools/evac_board.c -lm
 ```
 
 ```bash
-python3 -B LV/V1.07/tools/lv_sim.py Firmware/FP/LV-FP-U9-V1.07-PS00015.bin /tmp/lv107_board.so --evac Firmware/FH/EVAC-FH-U16-V2.01-PS00009.bin /tmp/evac_board.so repeat_lv
+python3 -B Boards/FP-low-vacuum/LV-V1.07/tools/lv_sim.py Firmware/FFY00/FP/LV-FP-U9-V1.07-PS00015.bin /tmp/lv107_board.so --evac Firmware/terminus/FH/EVAC-FH-U16-V2.01-PS00009.bin /tmp/evac_board.so repeat_lv
 ```
 
 Without a scenario name, all run, in under 30 seconds. Every scenario checks its own result and prints PASS or FAIL. Put measured values for the needle and chamber in `board_reset` in `lv_board.c`.

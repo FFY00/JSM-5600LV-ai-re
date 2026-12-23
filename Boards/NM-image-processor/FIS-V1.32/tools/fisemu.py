@@ -19,7 +19,7 @@ from unicorn import *
 from unicorn.x86_const import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FW = os.path.join(HERE, '..', '..', '..', 'Firmware', 'NM')
+FW = os.path.join(HERE, '..', '..', '..', '..', 'Firmware', 'terminus', 'NM')
 CHAR = 1042                     # one character at 9600 baud, in us
 
 

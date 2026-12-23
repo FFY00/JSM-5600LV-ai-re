@@ -1,8 +1,8 @@
 # NP U64: display line address table, low byte
 
-`FIS-B-NP-U64-V1.00-PS00024.bin`, a 32 KB EPROM (AM27C256-120) on the FIS board (NP). It is the low byte of the table that says where each scanned line of the live image is stored. [U63](../NP-U63/README.md) holds the high byte.
+`FIS-B-NP-U64-V1.00-PS00024.bin`, a 32 KB EPROM (AM27C256-120) on the FIS board (NP). It is the low byte of the table that says where each scanned line of the live image is stored. [U63](../U63/README.md) holds the high byte.
 
-Read the [U63 page](../NP-U63/README.md) first. It covers the shared parts: the meaning of the table, what selects the bank, the evidence, the marks used here (**D** dump, **S** schematic, **I** inferred), and the warning that the schematic shows a later board on which "U64" is a RAM chip.
+Read the [U63 page](../U63/README.md) first. It covers the shared parts: the meaning of the table, what selects the bank, the evidence, the marks used here (**D** dump, **S** schematic, **I** inferred), and the warning that the schematic shows a later board on which "U64" is a RAM chip.
 
 **In short:** U64 is a pure data table, with no program code, text or checksum. On its own it looks like noise, but every byte follows from the same rule as U63. *[D]*
 
@@ -57,11 +57,11 @@ In a shifted picture, the part that leaves the right edge comes back at the left
 
 **A shifted live image with a correct saved image is worth checking here.** If both are shifted, look at the scan or timing circuits instead. *[I]*
 
-Reseat the chip first: it is socketed, and U63 and U64 can be swapped by mistake because they look the same. Then read it and compare. A good U64 has SHA-256 `f6028e1a5f16a6334680c6fe6976ec1fb54ccce3e137751d7dad8f567558e464`. To find the wrong bytes, use the check on the [U63 page](../NP-U63/README.md#what-a-fault-looks-like).
+Reseat the chip first: it is socketed, and U63 and U64 can be swapped by mistake because they look the same. Then read it and compare. A good U64 has SHA-256 `f6028e1a5f16a6334680c6fe6976ec1fb54ccce3e137751d7dad8f567558e464`. To find the wrong bytes, use the check on the [U63 page](../U63/README.md#what-a-fault-looks-like).
 
 ## Open questions
 
-The questions on the [U63 page](../NP-U63/README.md#open-questions) apply to both chips. One is specific to U64:
+The questions on the [U63 page](../U63/README.md#open-questions) apply to both chips. One is specific to U64:
 
 | Question | What settles it |
 |---|---|
@@ -71,5 +71,5 @@ The questions on the [U63 page](../NP-U63/README.md#open-questions) apply to bot
 
 | File | Contents |
 |---|---|
-| `u64-bytes.png`, `u64-faults.png` | Plots, drawn by [`line_table.py`](../NP-U63/line_table.py) |
-| [`line-table.csv`](../NP-U63/line-table.csv) | Decoded table for both chips |
+| `u64-bytes.png`, `u64-faults.png` | Plots, drawn by [`line_table.py`](../U63/line_table.py) |
+| [`line-table.csv`](../U63/line-table.csv) | Decoded table for both chips |

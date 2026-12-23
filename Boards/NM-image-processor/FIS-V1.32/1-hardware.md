@@ -15,7 +15,7 @@ There is no schematic of this board. This page combines the firmware, the board 
 | PC1 | Optocoupler for the reset inputs | P |
 | PST600 | Power-on reset | P |
 | F1, 1 A | Fuse for the SCSI terminator power | P |
-| U22, U23, U26 | GALs that select ports and memory | [GAL notes](../../GALs/NM/README.md) |
+| U22, U23, U26 | GALs that select ports and memory | [GAL notes](../GALs/README.md) |
 
 ## LEDs
 
@@ -70,7 +70,7 @@ There is no schematic of this board. This page combines the firmware, the board 
 | 216 | Scan timing |
 | 220–22A | Screen colours (display DAC) |
 
-*[F]* The meaning of the NP bits is in the [NP line table notes](../../Data-ROMs/NP-U55/README.md) and the [NP GAL notes](../../GALs/NP/README.md).
+*[F]* The meaning of the NP bits is in the [NP line table notes](../../NP-image-memory/U55/README.md) and the [NP GAL notes](../../NP-image-memory/GALs/README.md).
 
 Processor-internal ports: interrupts F800, timers F808, serial F810, DMA F820. *[F: F23C7]*
 

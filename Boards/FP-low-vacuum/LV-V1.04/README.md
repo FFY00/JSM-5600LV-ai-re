@@ -2,7 +2,7 @@
 
 What the low vacuum board (FP) does, how it works with the EVAC board (FH), how it fails and what to measure. Based on its firmware (FP U9, V1.04, 1999-08-18), the EVAC firmware V2.01 from the same machine and the 1998 schematics.
 
-> **This is the terminus version.** The FFY00 and aToms machines have LV V1.07, documented separately in `Output/LV/V1.07`. The two ROMs differ, so do not use code addresses, timings or limits from here for V1.07 without checking them there. See [firmware sets](#firmware-sets).
+> **This is the terminus version.** The FFY00 and aToms machines have LV V1.07, documented separately in `Output/Boards/FP-low-vacuum/LV-V1.07`. The two ROMs differ, so do not use code addresses, timings or limits from here for V1.07 without checking them there. See [firmware sets](#firmware-sets).
 
 **LV pressure is wrong, will not settle, or the PC reports a valve failure? Go to [3-troubleshooting.md](3-troubleshooting.md).**
 
@@ -15,7 +15,7 @@ What the low vacuum board (FP) does, how it works with the EVAC board (FH), how 
 | [listings/](listings/) | Disassembly, named pseudo-C, emulator timelines |
 | [tools/](tools/) | Board model and scenarios, alone or together with the EVAC firmware |
 
-For valves, pumps and pump-down, see [EVAC V2.01](../../EVAC/V2.01/README.md).
+For valves, pumps and pump-down, see [EVAC V2.01](../../FH-vacuum/EVAC-V2.01/README.md).
 
 ## Key findings
 

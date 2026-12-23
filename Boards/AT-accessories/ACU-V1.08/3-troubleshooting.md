@@ -25,7 +25,7 @@ If +24 V is missing at AT6 pins 6–8, the relays cannot pull in and venting is 
 
 **If the external unit no longer exists:** with the power off, set S1-3 to OFF. The ACU then sends no vent messages. *[F: 300A, 3380; E: `messages_ignored_when_switch_off`]*
 
-EVAC has its own reasons to refuse venting. See [EVAC troubleshooting](../../EVAC/V2.01/3-troubleshooting.md). On the bus, a refusal by this interlock shows as `7401` earlier and `6406` when VENT is pressed.
+EVAC has its own reasons to refuse venting. See [EVAC troubleshooting](../../FH-vacuum/EVAC-V2.01/3-troubleshooting.md). On the bus, a refusal by this interlock shows as `7401` earlier and `6406` when VENT is pressed.
 
 ## No image, or the image is frozen or strange
 
@@ -53,7 +53,7 @@ An external device may own the beam.
 2. Check +5 V at AT6 pin 10 and ±5 V at AT20 or AT8.
 3. Check the RS485 cable AT2 to CD4 and the reset cable AT4 to CD14.
 4. **Restart the whole machine**, not just this board. Message 6000 is sent when EOS starts.
-5. Record the bus (settings in [EVAC troubleshooting](../../EVAC/V2.01/3-troubleshooting.md#reading-the-exact-fault-code)). A working ACU sends `F1 02 74 FF 8B` and `F1 02 75 FF 8A` soon after `F1 02 60 00 9E`. An ACU that has not been accepted sends a single `FA` every 0.11 s. *[E]*
+5. Record the bus (settings in [EVAC troubleshooting](../../FH-vacuum/EVAC-V2.01/3-troubleshooting.md#reading-the-exact-fault-code)). A working ACU sends `F1 02 74 FF 8B` and `F1 02 75 FF 8A` soon after `F1 02 60 00 9E`. An ACU that has not been accepted sends a single `FA` every 0.11 s. *[E]*
 
 ## EVAC board has no power
 

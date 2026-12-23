@@ -19,7 +19,7 @@ LD1 stays dark after power-on. Most likely causes, in this order (order is I):
 
 | Cause | Check |
 |---|---|
-| The RS485 bus does not run | Look for traffic on CD3 pins 2 and 3 at 9600 baud. The FIS CPU does not start the bus until EOS, HT, AUTO (the V50 on this same board) and EVAC answer. See the [FIS notes](../../FIS/V1.32/3-troubleshooting.md) |
+| The RS485 bus does not run | Look for traffic on CD3 pins 2 and 3 at 9600 baud. The FIS CPU does not start the bus until EOS, HT, AUTO (the V50 on this same board) and EVAC answer. See the [FIS notes](../../NM-image-processor/FIS-V1.32/3-troubleshooting.md) |
 | No +5 V on CD | Measure it. If the orange LED LD2 lights at all, +5 V is present. The V50 side drives it (sheet 21) |
 | No reset or clock | U17 pin 12 must be high. X1 pin 8 must show 19.6608 MHz |
 | U2 (ADM485) dead | Traffic on U2 pins 6 and 7 but none on pin 1 |
@@ -40,7 +40,7 @@ If the bus fails later, EOS keeps the last settings and LD1 stays lit. It leaves
 | Image went flat after leaving an option detector signal (4F10 to 4F17)? | [Firmware fault](4-firmware.md#firmware-faults). Change the contrast once |
 | LVSE image dark? | Contrast and brightness go to DH addresses BC and BD, not to the PMT. Is DH latch bit 6 set? It needs 4004 from the HT board, sent when the HT goes on |
 | Was the chamber scope just used? | The PC turns the HT off when the scope is switched on. *[W: sem_SetScsMode]* |
-| Emission, HT and vacuum | Not EOS. See the [HT](../../HT/V1.21/README.md) and [EVAC](../../EVAC/) documents |
+| Emission, HT and vacuum | Not EOS. See the [HT](../../BJ-high-voltage/HT-V1.21/README.md) and [EVAC](../../FH-vacuum/) documents |
 
 ## Image is out of focus, or cannot be focused
 

@@ -1,12 +1,12 @@
 # CD U65: auto-function scan pattern, vertical axis
 
-`8-SCAN-CD-U65-V1.00-TR0101-004.bin`, 32 KB EPROM on the EOS I/O B. SHA-256 `302b3628…86e40db`. Its partner is [U75](../CD-U75/README.md), the horizontal axis.
+`8-SCAN-CD-U65-V1.00-TR0101-004.bin`, 32 KB EPROM on the EOS I/O B. SHA-256 `302b3628…86e40db`. Its partner is [U75](../U75/README.md), the horizontal axis.
 
 **U65 is a table of sine waves, not a program. During auto focus, auto stigmator and auto contrast/brightness, the beam does not scan a normal picture. It traces a figure eight or a denser Lissajous curve, and U65 supplies the up-and-down half of it.** "8-SCAN" most likely means "figure-eight scan" *[I]*.
 
 ![The six patterns](patterns.png)
 
-This page covers the shared circuit, patterns, use and measurements. The [U75 page](../CD-U75/README.md) covers what is specific to that chip.
+This page covers the shared circuit, patterns, use and measurements. The [U75 page](../U75/README.md) covers what is specific to that chip.
 
 | File | Contents |
 |---|---|
@@ -90,15 +90,15 @@ These are durations, not a list of the combinations in use. The program uses N f
 1. The V50 sets the AUTO bit on the scan generator (CH). U17 there swaps the normal ramps for AUTO H and AUTO V, through cable CD13–CH11. *[F: 29C4; S: sheets 35, 37]*
 2. It starts a pass. The video signal is digitised twice per point into the V50's memory. *[S: sheet 22; G: U38]*
 3. It adds up how far the samples lie from a reference level. More detail gives a higher score. *[F: 2A92, 2B0E]*
-4. It changes one setting, repeats, and keeps the best. For fine focus, that setting is the AFC coil on the lens board *[F: 35E6, 2998; S: sheets 28, 30]*. Wider searches move the objective lens itself *[[V50-AUTO page](../../V50-AUTO/V1.24/2-auto-functions.md#afd-focus)]*.
+4. It changes one setting, repeats, and keeps the best. For fine focus, that setting is the AFC coil on the lens board *[F: 35E6, 2998; S: sheets 28, 30]*. Wider searches move the objective lens itself *[[V50-AUTO page](../V50-AUTO-V1.24/2-auto-functions.md#afd-focus)]*.
 
 The stigmator outputs *[F: 724A, 7256; S: sheet 28]* and video board settings *[F: 4098, 4222, 429C]* are adjusted by routines that use the same passes.
 
 A curve crosses details in several directions and has no flyback, which suits focus and astigmatism better than horizontal lines *[I]*.
 
-**Magnification changes the pattern.** The focus searches compare the magnification code at RAM 0040:017C with 42 hex, which is ×2000. Below ×2000 they use only the 512-point patterns 96 and FC. From ×2000 up they mostly use the shorter 00 and BA, and FC in one search. *[F: B04A, B16E, B1E4; the code's meaning is from the [V50-AUTO page](../../V50-AUTO/V1.24/4-firmware.md), its scale from `_MAG.DAT` in the JSM-5610 V5.26 PC program]*
+**Magnification changes the pattern.** The focus searches compare the magnification code at RAM 0040:017C with 42 hex, which is ×2000. Below ×2000 they use only the 512-point patterns 96 and FC. From ×2000 up they mostly use the shorter 00 and BA, and FC in one search. *[F: B04A, B16E, B1E4; the code's meaning is from the [V50-AUTO page](../V50-AUTO-V1.24/4-firmware.md), its scale from `_MAG.DAT` in the JSM-5610 V5.26 PC program]*
 
-The [V50-AUTO page](../../V50-AUTO/V1.24/1-hardware.md#scan-pattern-sheet-23) lists which function uses which pattern: mainly BA for focus, contrast and brightness, FC for the stigmator, and 00 for average brightness, gun alignment and the Z sensor.
+The [V50-AUTO page](../V50-AUTO-V1.24/1-hardware.md#scan-pattern-sheet-23) lists which function uses which pattern: mainly BA for focus, contrast and brightness, FC for the stigmator, and 00 for average brightness, gun alignment and the Z sensor.
 
 ## Expected signals
 
@@ -144,6 +144,6 @@ Calculated from the resistors on sheet 23. The range is there because U74 loads 
 ## How this was checked
 
 - `scan_pattern.py` rebuilds both tables and runs the address logic for all six codes. Result: PASS.
-- The five GALs were decoded twice, with a separate decoder and with [`galdis.py`](../../Tools/galdis.py). The equations agree.
+- The five GALs were decoded twice, with a separate decoder and with [`galdis.py`](../../../Tools/galdis.py). The equations agree.
 - The pattern codes were first predicted from the table layout. 00, 21, 96, BA and FC were then found in the program. A self-test style loop also uses 10, which covers 000–0FF *[F: 08A5, 08C2]*.
-- The program was read from a plain disassembly, so code reached only through indirect calls could have been missed. The full [V50-AUTO analysis](../../V50-AUTO/V1.24/README.md) later also found no caller for AA36.
+- The program was read from a plain disassembly, so code reached only through indirect calls could have been missed. The full [V50-AUTO analysis](../V50-AUTO-V1.24/README.md) later also found no caller for AA36.

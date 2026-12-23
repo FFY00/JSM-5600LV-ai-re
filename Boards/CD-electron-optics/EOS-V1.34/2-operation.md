@@ -143,7 +143,7 @@ When CL1 changes with signal 00, EOS moves the PMT voltage too, to keep the brig
 
 For LVSE, brightness goes to DH address BD, inverted, and video gain stays at 400. *[F: 50C6, 5210, 3D06; E: `newsig`]*
 
-**The detectors follow the HT board.** 4004 and 4002 are the HT board's own reports for *HT on* and *HT off*. EOS listens to them. 4004 restores the PMT voltage for the stored contrast, and 4002 sets it to zero. With LVSE selected they also switch DH latch bit 6 on and off. EOS remembers the last one and sets bit 6 to match when LVSE is selected. *[HT messages: [HT notes](../../HT/V1.18/4-firmware.md); F: 4DA0, 50E2; E: `video`]*
+**The detectors follow the HT board.** 4004 and 4002 are the HT board's own reports for *HT on* and *HT off*. EOS listens to them. 4004 restores the PMT voltage for the stored contrast, and 4002 sets it to zero. With LVSE selected they also switch DH latch bit 6 on and off. EOS remembers the last one and sets bit 6 to match when LVSE is selected. *[HT messages: [HT notes](../../BJ-high-voltage/HT-V1.18/4-firmware.md); F: 4DA0, 50E2; E: `video`]*
 
 ## Stigmator, alignment and shift
 
@@ -179,6 +179,6 @@ Objective zero is taken from the current focus by 1E04, but only if the coarse D
 
 5D01 gives the bus to the V50. EOS then only accepts 5D, and 83 to 98, which tell it what the V50 has set. It stores those values without writing them. 5D00 takes the bus back. *[F: 2B36, 410E, 4298, 88FC; E: `video_v50`]*
 
-**Automatic gun alignment changes the kV.** The V50 gives the bus back, sends 0000 (30 kV), waits for 4702 and takes the bus again. EOS V1.34 accepts this. It passes the change on with 6000 and sends 4702 after 3.0 s. A kV code sent while the V50 still owns the bus is ignored. *[E: `v50_gun`; the V50 side is from the [V50 notes](../../V50-AUTO/V1.24/2-auto-functions.md), made from another microscope's version]*
+**Automatic gun alignment changes the kV.** The V50 gives the bus back, sends 0000 (30 kV), waits for 4702 and takes the bus again. EOS V1.34 accepts this. It passes the change on with 6000 and sends 4702 after 3.0 s. A kV code sent while the V50 still owns the bus is ignored. *[E: `v50_gun`; the V50 side is from the [V50 notes](../V50-AUTO-V1.24/2-auto-functions.md), made from another microscope's version]*
 
 **If the V50 fails while it has the bus, EOS ignores lens, scan and detector commands until it receives 5D00 or is reset.** EOS has no time limit for this. *[F: 2B36, 410E; I: consequence]*

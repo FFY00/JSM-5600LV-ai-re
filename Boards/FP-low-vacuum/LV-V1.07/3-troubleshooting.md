@@ -89,7 +89,7 @@ If this board stops answering after it was found, the bus master may stop the wh
 
 ### The machine will not pump down
 
-**This board is an unlikely cause.** Before LV mode it sends only its needle position and pressure readings, it switches no valve, and it drives its needle closed at power-on. EVAC V2.01 reaches HT READY without it. *[E: `normal`, `board_dead`]* EVAC V2.07 cannot be tested until its chip is read again. Start from the [EVAC guide](../../EVAC/README.md).
+**This board is an unlikely cause.** Before LV mode it sends only its needle position and pressure readings, it switches no valve, and it drives its needle closed at power-on. EVAC V2.01 reaches HT READY without it. *[E: `normal`, `board_dead`]* EVAC V2.07 cannot be tested until its chip is read again. Start from the [EVAC guide](../../FH-vacuum/README.md).
 
 ## Failures and what they look like
 
@@ -121,7 +121,7 @@ TP3 should match closely, because the board calculates the display from it. TP2 
 
 ## Reading the messages
 
-Use the RS485 recording method in the [EVAC guide](../../EVAC/V2.01/3-troubleshooting.md#reading-the-exact-fault-code). FP7 is a free socket on the same bus. Useful frames, where `cc` is the checksum:
+Use the RS485 recording method in the [EVAC guide](../../FH-vacuum/EVAC-V2.01/3-troubleshooting.md#reading-the-exact-fault-code). FP7 is a free socket on the same bus. Useful frames, where `cc` is the checksum:
 
 | Bytes | Meaning |
 |---|---|

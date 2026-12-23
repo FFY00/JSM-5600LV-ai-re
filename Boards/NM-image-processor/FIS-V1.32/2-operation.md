@@ -88,5 +88,5 @@ The PC can switch the front panel off with `77E0`. FIS then checks that the PC i
 - **Scan format:** command C2 selects one of 14 modes. FIS writes port 218 (format) and port 216 (timing). Six of the timing values change with the 50/60 Hz setting, which arrives as bus message 57. *[F: F68DA; E: `scan_modes`]* See the [table](4-firmware.md#scan-modes).
 - **Freeze:** FIS waits for the end-of-frame interrupt, then marks register D0. *[F: F26A6, F67A1]*
 - **Picture transfer:** the PC reads the image memory with command E8 and writes it with EA. *[E: `images`]*
-- **Photo text:** kV, magnification, scale bar, number, title and date are drawn into the text memory by FIS from the register values. *[F: F6CB3]* The characters are in [ROM U66](../../Data-ROMs/NP-U66).
+- **Photo text:** kV, magnification, scale bar, number, title and date are drawn into the text memory by FIS from the register values. *[F: F6CB3]* The characters are in [ROM U66](../../NP-image-memory/U66).
 - **Photo:** port 160 starts the printer. FIS watches port 150 bit 0 and reports it as register C1. *[F: F3D53, F3D66]*

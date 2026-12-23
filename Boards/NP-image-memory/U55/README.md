@@ -2,7 +2,7 @@
 
 `FIS-B-NP-U55-V1.00-PS00023.bin`, 32 KB EPROM on the FIS B. (frame store) board. SHA-256 `b6f4bbee…e975038de`.
 
-**U55 is a lookup table, not a program. Together with [U81](../NP-U81/README.md) it says where in image memory each scan line is stored.** U55 holds the high byte and U81 the low byte of one 16-bit number per line. This page covers the pair and what is specific to U55.
+**U55 is a lookup table, not a program. Together with [U81](../U81/README.md) it says where in image memory each scan line is stored.** U55 holds the high byte and U81 the low byte of one 16-bit number per line. This page covers the pair and what is specific to U55.
 
 | File | Contents |
 |---|---|
@@ -157,5 +157,5 @@ The table only affects **rows**. Noise, wrong brightness, focus trouble or verti
 ## How this was checked
 
 - The rules in `np_line_table.py` rebuild all 65,536 bytes of the two chips with no differences.
-- The memory chip decoding was worked out by evaluating the GAL equations from [`galdis.py`](../../Tools/galdis.py) for all 16 inputs.
+- The memory chip decoding was worked out by evaluating the GAL equations from [`galdis.py`](../../../Tools/galdis.py) for all 16 inputs.
 - The CPU program was read by hand in `ndisasm` around the addresses quoted. It was not emulated.

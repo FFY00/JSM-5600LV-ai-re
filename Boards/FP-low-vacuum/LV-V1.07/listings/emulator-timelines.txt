@@ -1,4 +1,4 @@
-LV firmware V1.07 run by LV/V1.07/tools/lv_sim.py. Seconds since reset. Firmware decisions and delays are real; needle speed, chamber response and the plant are invented.
+LV firmware V1.07 run by Boards/FP-low-vacuum/LV-V1.07/tools/lv_sim.py. Seconds since reset. Firmware decisions and delays are real; needle speed, chamber response and the plant are invented.
 Second part: EVAC firmware V2.01 runs beside it (the V2.07 dump is incomplete) and each board receives the other's messages.
 
 ===== start: Power-on with the needle at code 200: no search, driven to 0

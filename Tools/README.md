@@ -1,6 +1,6 @@
 # Reverse engineering tools
 
-Tools that are not tied to one board. Board-specific parts live with the board, for example [`../EVAC/V2.01/tools`](../EVAC/V2.01/tools).
+Tools that are not tied to one board. Board-specific parts live with the board, for example [`../Boards/FH-vacuum/EVAC-V2.01/tools`](../Boards/FH-vacuum/EVAC-V2.01/tools).
 
 | File | Use |
 |---|---|
@@ -23,15 +23,15 @@ Ghidra and REA do not support the H8/300. They do support the V50, as 16-bit x86
 Run from this folder. Only the first 48 KB of a dump is read, because the rest is filler.
 
 ```bash
-python3 h8dis.py ../Firmware/BJ/HT-BJ-U21-V1.18-PS00010.bin /tmp/ht.asm
+python3 h8dis.py ../Firmware/terminus/BJ/HT-BJ-U21-V1.18-PS00010.bin /tmp/ht.asm
 ```
 
 ```bash
-python3 h8pseudo.py ../Firmware/BJ/HT-BJ-U21-V1.18-PS00010.bin /tmp/ht.c
+python3 h8pseudo.py ../Firmware/terminus/BJ/HT-BJ-U21-V1.18-PS00010.bin /tmp/ht.c
 ```
 
 ```bash
-python3 h8dis_check.py /tmp/ht.asm ../Firmware/BJ/HT-BJ-U21-V1.18-PS00010.bin
+python3 h8dis_check.py /tmp/ht.asm ../Firmware/terminus/BJ/HT-BJ-U21-V1.18-PS00010.bin
 ```
 
 `h8pseudo.py` takes an optional third file with names, one `hexaddress name` per line.
@@ -52,7 +52,7 @@ Code is found by following the vector table, calls, jump tables and the usual st
 The V50 runs 8086 code, and its two EPROMs hold the even and odd bytes. Run from this folder.
 
 ```bash
-python3 v50dis.py --bin /tmp/fis.bin ../Firmware/NM/FIS-CPU-NM-U28-V1.32-TR0101-001.bin ../Firmware/NM/FIS-CPU-NM-U31-V1.32-TR0101-001.bin /tmp/fis.asm
+python3 v50dis.py --bin /tmp/fis.bin ../Firmware/terminus/NM/FIS-CPU-NM-U28-V1.32-TR0101-001.bin ../Firmware/terminus/NM/FIS-CPU-NM-U31-V1.32-TR0101-001.bin /tmp/fis.asm
 ```
 
 For readable strings and variables, run the start-up first and give its memory to the disassembler. `--ds` is the data segment that the program loads into DS.
@@ -62,7 +62,7 @@ python3 v50boot.py --until F911:0008 /tmp/fis.bin /tmp/fis.ram
 ```
 
 ```bash
-python3 v50dis.py --ds 40 --ram /tmp/fis.ram --names ../FIS/V1.32/tools/names.txt /tmp/fis.bin /tmp/fis.asm
+python3 v50dis.py --ds 40 --ram /tmp/fis.ram --names ../Boards/NM-image-processor/FIS-V1.32/tools/names.txt /tmp/fis.bin /tmp/fis.asm
 ```
 
 `--ports` lists every I/O port and the places that use it. "Places to check" are addresses where two readings of the bytes overlap.
@@ -94,21 +94,21 @@ static int  board_adc(int ch){ return 128; }
 gcc -O2 -shared -fPIC -o board.so board.c
 ```
 
-Load it from Python with `ctypes`: `emu_init(rom, size)`, `emu_run(seconds)`, `emu_peek(address)`, and `emu_bad()`, which is not 0 after an unknown instruction. `emu_run` and `emu_now` work in `double`. [`evac_board.c`](../EVAC/V2.01/tools/evac_board.c) and [`evac_sim.py`](../EVAC/V2.01/tools/evac_sim.py) are a complete example.
+Load it from Python with `ctypes`: `emu_init(rom, size)`, `emu_run(seconds)`, `emu_peek(address)`, and `emu_bad()`, which is not 0 after an unknown instruction. `emu_run` and `emu_now` work in `double`. [`evac_board.c`](../Boards/FH-vacuum/EVAC-V2.01/tools/evac_board.c) and [`evac_sim.py`](../Boards/FH-vacuum/EVAC-V2.01/tools/evac_sim.py) are a complete example.
 
 Only the EVAC firmware has been run in depth. Other boards will probably need more peripherals, such as serial receive.
 
 ## Decode a GAL logic chip
 
 ```bash
-python3 galdis.py ../Firmware/CD/CD-U7-PA00423.jed
+python3 galdis.py ../Firmware/terminus/CD/CD-U7-PA00423.jed
 ```
 
 ```bash
 python3 galdis.py --check ../Firmware/*/*.jed
 ```
 
-With `--pins FILE.json` the equations use signal names instead of pin numbers. The files are in [`../GALs`](../GALs). `--verilog` writes a model for simulation and `--table` prints a truth table. All three GAL16V8 modes are supported.
+With `--pins FILE.json` the equations use signal names instead of pin numbers. The files are in [`../Boards`](../Boards). `--verilog` writes a model for simulation and `--table` prints a truth table. All three GAL16V8 modes are supported.
 
 **Checked:** the fuse-to-pin map is identical to the one in MAME's `jedutil` for all three modes. The equations of the CD board fit its schematic: for example U7 comes out as the address decoder that the drawing shows.
 

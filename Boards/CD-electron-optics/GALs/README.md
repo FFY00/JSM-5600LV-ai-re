@@ -2,7 +2,7 @@
 
 The CD board has two processors: the H8/338 that runs the electron optics (EOS, U17), and an NEC V50 that samples the image for automatic focus, stigmator, brightness and scan work (V50-AUTO, U22/U23). All seven GALs serve the V50 side and the sampling hardware.
 
-Pin names are read from sheets 19–23. The photo shows PP02161-2, the same board number as the sheets. *[S, P]* Three fitted chips are one revision later than drawn: 424A, 427A and 428A. The equations below are from the fitted chips. Marks are explained in the [index](../README.md#how-far-to-trust-each-statement).
+Pin names are read from sheets 19–23. The photo shows PP02161-2, the same board number as the sheets. *[S, P]* Three fitted chips are one revision later than drawn: 424A, 427A and 428A. The equations below are from the fitted chips. Marks are explained in the [index](../../GALs.md#how-far-to-trust-each-statement).
 
 Full equations: [equations.txt](equations.txt). Pin names: [pins.json](pins.json).
 

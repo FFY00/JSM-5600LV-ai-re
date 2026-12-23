@@ -4,7 +4,7 @@
 
 ## Start here
 
-1. **Does the normal picture work, with manual focus, contrast and magnification?** If not, start with [EOS](../../EOS/V1.23/3-troubleshooting.md), HT and EVAC. The V50 has no part in the normal picture.
+1. **Does the normal picture work, with manual focus, contrast and magnification?** If not, start with [EOS](../EOS-V1.23/3-troubleshooting.md), HT and EVAC. The V50 has no part in the normal picture.
 2. **Look at LD2 (orange) on board CD.** Blinking: the V50 runs and the bus is working. Dark or steady: see [the V50 is dead](#the-v50-is-dead).
 3. **Record the RS485 bus** (CD3 pins 2 and 3, 9600 baud, 8N1) while starting the function, and use the table below.
 
@@ -20,7 +20,7 @@ The same goes for 5201 (contrast), 5401 (stigmator) and 4101 (gun). *[E: `ht_off
 
 ## The V50 is dead
 
-The FIS CPU does not start the bus without it, so the PC cannot connect to any part of the microscope. *[[FIS analysis](../../FIS/V1.32/listings/emulator-runs.txt), scenario `missing_21`]*
+The FIS CPU does not start the bus without it, so the PC cannot connect to any part of the microscope. *[[FIS analysis](../../NM-image-processor/FIS-V1.32/listings/emulator-runs.txt), scenario `missing_21`]*
 
 | Check | Expect |
 |---|---|
@@ -47,7 +47,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | TP11, TP13 | The scan curve, about 60 passes per second or fewer |
 | U31, U38, U49 (GALs), counters U45, U46 | They make the clock and the stop signal |
 
-*[S: sheets 21–23; [GALs](../../GALs/CD/README.md)]*
+*[S: sheets 21–23; [GALs](../GALs/README.md)]*
 
 **Why the rest fails too:** the V50 stores every message on the bus, also those for others. In the emulator, it took 41 short messages and answered F9 (refused) to every one after that. A refused message is repeated, and the bus master starts its search again. *[E: `hung_blocks_bus`; I: effect on the machine]*
 
@@ -69,12 +69,12 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Good at one kV only | Table entries per kV | The PC calibration |
 | Automatic focus after a kV change is bad | It started while the beam was still blanked, because 4702 came more than 2.5 s after 80xx | Time between 80xx and 4702 on the bus *[F: E0DAA; I]* |
 
-**Automatic functions bad, but U65 and U75 suspected?** See the fault table in [CD-U65](../../Data-ROMs/CD-U65/README.md#what-a-fault-would-look-like).
+**Automatic functions bad, but U65 and U75 suspected?** See the fault table in [CD-U65](../U65/README.md#what-a-fault-would-look-like).
 
 ## Before gun alignment
 
 - It goes to **30 kV**. Do not start it if the sample, vacuum or gun should not see 30 kV.
-- It sets the filament to C8 and lowers it to 6C. What current that means depends on the HT board. See [HT](../../HT/V1.18/README.md) for a separate HT fault that can drive the filament to its maximum.
+- It sets the filament to C8 and lowers it to 6C. What current that means depends on the HT board. See [HT](../../BJ-high-voltage/HT-V1.18/README.md) for a separate HT fault that can drive the filament to its maximum.
 - Write down the old tilt, shift and filament values first. Nothing restores them after a bad run.
 
 ## Firmware faults

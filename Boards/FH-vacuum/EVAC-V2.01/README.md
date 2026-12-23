@@ -14,8 +14,8 @@ This is the **terminus** set: the firmware dumps and the board photos in the pro
 | [2-pump-down.md](2-pump-down.md) | The pump-down sequence with and without LV, vent, LV mode, comparison with the JEOL diagram |
 | [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, fault codes, failure modes, how to restart |
 | [4-firmware.md](4-firmware.md) | Memory map, routines, RS485 messages, FP board |
-| [listings/](listings/) | Disassembly, pseudo-C and emulator timelines for EVAC. The LV listing is in [LV/V1.04](../../LV/V1.04/listings/) |
-| [tools/](tools/) | EVAC board model and scenarios for the emulator. The generic tools are in [../../Tools/](../../Tools/README.md) |
+| [listings/](listings/) | Disassembly, pseudo-C and emulator timelines for EVAC. The LV listing is in [Boards/FP-low-vacuum/LV-V1.04](../../FP-low-vacuum/LV-V1.04/listings/) |
+| [tools/](tools/) | EVAC board model and scenarios for the emulator. The generic tools are in [../../../Tools/](../../../Tools/README.md) |
 
 ## Key findings
 
@@ -58,7 +58,7 @@ Nothing here has been measured on the microscope yet, apart from the LED timing 
 
 ## How this was checked
 
-- **Tool limit:** REA has no support for the H8/300 processor, and neither does the installed Ghidra. I wrote a disassembler and an emulator instead ([../../Tools/](../../Tools/README.md)).
+- **Tool limit:** REA has no support for the H8/300 processor, and neither does the installed Ghidra. I wrote a disassembler and an emulator instead ([../../../Tools/](../../../Tools/README.md)).
 - **Disassembly:** every instruction in both programs (12,865 and 5,480) was compared with rizin's H8/300 disassembler. Operation names, registers and branch targets all agree.
 - **Pins:** the port-to-valve map agrees between the schematic, the firmware and the valve table in the manual (p. 2-13).
 - **Behaviour:** 57 emulator scenarios cover normal runs and faults. None hit an unknown instruction.

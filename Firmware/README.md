@@ -70,11 +70,11 @@ ATT CPU B. (ACU option). Labels are visible in [AT.jpg](../../Documentation/Boar
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [ACU-AT-U44-V1.08-PS00021.bin](AT/ACU-AT-U44-V1.08-PS00021.bin) | terminus | [AT-U44.BIN](../../Firmware%20%28terminus%29/AT-U44.BIN) | PS00021 5600 / ACU AT U44 / VER 1.08 | H8/338 microcontroller (HD6473388CP10) |  |
-| [ACU-AT-U22-PA00490.jed](AT/ACU-AT-U22-PA00490.jed) | terminus | [AT-U22.JED](../../Firmware%20%28terminus%29/AT-U22.JED) | ACU U22 PA00490 | GAL16V8D logic chip |  |
-| [ACU-AT-U23-PA00491.jed](AT/ACU-AT-U23-PA00491.jed) | terminus | [AT-U23.JED](../../Firmware%20%28terminus%29/AT-U23.JED) | ACU U23 PA00491 | GAL16V8D logic chip |  |
-| [ACU-AT-U36-PA00492.jed](AT/ACU-AT-U36-PA00492.jed) | terminus | [AT-U36.JED](../../Firmware%20%28terminus%29/AT-U36.JED) | ACU U36 PA00492 | GAL16V8D logic chip |  |
-| [ACU-AT-U37-PA00493.jed](AT/ACU-AT-U37-PA00493.jed) | terminus | [AT-U37.JED](../../Firmware%20%28terminus%29/AT-U37.JED) | ACU U37 PA00493 | GAL16V8D logic chip |  |
+| [ACU-AT-U44-V1.08-PS00021.bin](terminus/AT/ACU-AT-U44-V1.08-PS00021.bin) | terminus | [AT-U44.BIN](../../Firmware%20%28terminus%29/AT-U44.BIN) | PS00021 5600 / ACU AT U44 / VER 1.08 | H8/338 microcontroller (HD6473388CP10) |  |
+| [ACU-AT-U22-PA00490.jed](terminus/AT/ACU-AT-U22-PA00490.jed) | terminus | [AT-U22.JED](../../Firmware%20%28terminus%29/AT-U22.JED) | ACU U22 PA00490 | GAL16V8D logic chip |  |
+| [ACU-AT-U23-PA00491.jed](terminus/AT/ACU-AT-U23-PA00491.jed) | terminus | [AT-U23.JED](../../Firmware%20%28terminus%29/AT-U23.JED) | ACU U23 PA00491 | GAL16V8D logic chip |  |
+| [ACU-AT-U36-PA00492.jed](terminus/AT/ACU-AT-U36-PA00492.jed) | terminus | [AT-U36.JED](../../Firmware%20%28terminus%29/AT-U36.JED) | ACU U36 PA00492 | GAL16V8D logic chip |  |
+| [ACU-AT-U37-PA00493.jed](terminus/AT/ACU-AT-U37-PA00493.jed) | terminus | [AT-U37.JED](../../Firmware%20%28terminus%29/AT-U37.JED) | ACU U37 PA00493 | GAL16V8D logic chip |  |
 
 ## Board BJ
 
@@ -82,8 +82,8 @@ HT I/O B. Labels are visible in [BJ.jpg](../../Documentation/Board%20Close-ups%2
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [HT-BJ-U21-V1.18-PS00010.bin](BJ/HT-BJ-U21-V1.18-PS00010.bin) | terminus | [BJ-U21.BIN](../../Firmware%20%28terminus%29/BJ-U21.BIN) | PS00010 5600 / HT BJ U21 / VER 1.18 | H8/338 microcontroller (HD6473388CP10) |  |
-| [HT-BJ-U21-V1.21-PS00010.bin](BJ/HT-BJ-U21-V1.21-PS00010.bin) | FFY00 | [HT-BJ-U21-V1.21-PS00010.bin](../../Firmware%20%28FFY00%29/HT-BJ-U21-V1.21-PS00010.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
+| [HT-BJ-U21-V1.18-PS00010.bin](terminus/BJ/HT-BJ-U21-V1.18-PS00010.bin) | terminus | [BJ-U21.BIN](../../Firmware%20%28terminus%29/BJ-U21.BIN) | PS00010 5600 / HT BJ U21 / VER 1.18 | H8/338 microcontroller (HD6473388CP10) |  |
+| [HT-BJ-U21-V1.21-PS00010.bin](FFY00/BJ/HT-BJ-U21-V1.21-PS00010.bin) | FFY00 | [HT-BJ-U21-V1.21-PS00010.bin](../../Firmware%20%28FFY00%29/HT-BJ-U21-V1.21-PS00010.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
 
 ## Board CD
 
@@ -91,19 +91,19 @@ EOS I/O B. Labels are visible in [CD.jpg](../../Documentation/Board%20Close-ups%
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [EOS-CD-U17-V1.23-PS00011.bin](CD/EOS-CD-U17-V1.23-PS00011.bin) | terminus | [CD-U17.BIN](../../Firmware%20%28terminus%29/CD-U17.BIN) | PS00011 5600 / EOS CD U17 / VER 1.23 | H8/338 microcontroller (HD6473388CP10) |  |
-| [EOS-CD-U17-V1.34-PS00011.bin](CD/EOS-CD-U17-V1.34-PS00011.bin) | FFY00 | [EOS-CD-U17-V1.34-PS00011.bin](../../Firmware%20%28FFY00%29/EOS-CD-U17-V1.34-PS00011.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
-| [V50-AUTO-CD-U22-V1.24-TR0101-002.bin](CD/V50-AUTO-CD-U22-V1.24-TR0101-002.bin) | terminus | [CD-U22.BIN](../../Firmware%20%28terminus%29/CD-U22.BIN) | TR0101-002 5600 / V50-AUTO CD U22 / VER 1.24 | EPROM, 64 KB | Even bytes of the V50 program; pairs with U23. |
-| [V50-AUTO-CD-U23-V1.24-TR0101-002.bin](CD/V50-AUTO-CD-U23-V1.24-TR0101-002.bin) | terminus | [CD-U23.BIN](../../Firmware%20%28terminus%29/CD-U23.BIN) | TR0101-002 5600 / V50-AUTO CD U23 / VER 1.24 | EPROM, 64 KB | Odd bytes of the V50 program; pairs with U22. |
-| [8-SCAN-CD-U65-V1.00-TR0101-004.bin](CD/8-SCAN-CD-U65-V1.00-TR0101-004.bin) | terminus | [CD-U65.BIN](../../Firmware%20%28terminus%29/CD-U65.BIN) | TR0101-004 5600 / 8-SCAN CD U65 / VER 1.00 | EPROM, 32 KB |  |
-| [8-SCAN-CD-U75-V1.00-TR0101-004.bin](CD/8-SCAN-CD-U75-V1.00-TR0101-004.bin) | terminus | [CD-U75.BIN](../../Firmware%20%28terminus%29/CD-U75.BIN) | TR0101-004 5600 / 8-SCAN CD U75 / VER 1.00 | EPROM, 32 KB |  |
-| [CD-U7-PA00423.jed](CD/CD-U7-PA00423.jed) | terminus | [CD-U7.JED](../../Firmware%20%28terminus%29/CD-U7.JED) | [torn]7 PA00423 | GAL16V8D logic chip | Label is torn: only "7 PA00423" is readable. Position confirmed by the U7 printed on the board. |
-| [CD-U19-PA00424A.jed](CD/CD-U19-PA00424A.jed) | terminus | [CD-U19.JED](../../Firmware%20%28terminus%29/CD-U19.JED) | CD U19 PA00424A | GAL16V8D logic chip |  |
-| [CD-U31-PA00425.jed](CD/CD-U31-PA00425.jed) | terminus | [CD-U31.JED](../../Firmware%20%28terminus%29/CD-U31.JED) | CD U31 PA00425 | GAL16V8D logic chip |  |
-| [CD-U34-PA00426.jed](CD/CD-U34-PA00426.jed) | terminus | [CD-U34.JED](../../Firmware%20%28terminus%29/CD-U34.JED) | CD U34 PA00426 | GAL16V8D logic chip |  |
-| [CD-U38-PA00427A.jed](CD/CD-U38-PA00427A.jed) | terminus | [CD-U38.JED](../../Firmware%20%28terminus%29/CD-U38.JED) | CD U38 PA00427A | GAL16V8D logic chip |  |
-| [CD-U49-PA00428A.jed](CD/CD-U49-PA00428A.jed) | terminus | [CD-U49.JED](../../Firmware%20%28terminus%29/CD-U49.JED) | CD U49 PA00428A | GAL16V8D logic chip |  |
-| [CD-U53-PA00429.jed](CD/CD-U53-PA00429.jed) | terminus | [CD-U53.JED](../../Firmware%20%28terminus%29/CD-U53.JED) | CD U53 PA00429 | GAL16V8D logic chip |  |
+| [EOS-CD-U17-V1.23-PS00011.bin](terminus/CD/EOS-CD-U17-V1.23-PS00011.bin) | terminus | [CD-U17.BIN](../../Firmware%20%28terminus%29/CD-U17.BIN) | PS00011 5600 / EOS CD U17 / VER 1.23 | H8/338 microcontroller (HD6473388CP10) |  |
+| [EOS-CD-U17-V1.34-PS00011.bin](FFY00/CD/EOS-CD-U17-V1.34-PS00011.bin) | FFY00 | [EOS-CD-U17-V1.34-PS00011.bin](../../Firmware%20%28FFY00%29/EOS-CD-U17-V1.34-PS00011.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
+| [V50-AUTO-CD-U22-V1.24-TR0101-002.bin](terminus/CD/V50-AUTO-CD-U22-V1.24-TR0101-002.bin) | terminus | [CD-U22.BIN](../../Firmware%20%28terminus%29/CD-U22.BIN) | TR0101-002 5600 / V50-AUTO CD U22 / VER 1.24 | EPROM, 64 KB | Even bytes of the V50 program; pairs with U23. |
+| [V50-AUTO-CD-U23-V1.24-TR0101-002.bin](terminus/CD/V50-AUTO-CD-U23-V1.24-TR0101-002.bin) | terminus | [CD-U23.BIN](../../Firmware%20%28terminus%29/CD-U23.BIN) | TR0101-002 5600 / V50-AUTO CD U23 / VER 1.24 | EPROM, 64 KB | Odd bytes of the V50 program; pairs with U22. |
+| [8-SCAN-CD-U65-V1.00-TR0101-004.bin](terminus/CD/8-SCAN-CD-U65-V1.00-TR0101-004.bin) | terminus | [CD-U65.BIN](../../Firmware%20%28terminus%29/CD-U65.BIN) | TR0101-004 5600 / 8-SCAN CD U65 / VER 1.00 | EPROM, 32 KB |  |
+| [8-SCAN-CD-U75-V1.00-TR0101-004.bin](terminus/CD/8-SCAN-CD-U75-V1.00-TR0101-004.bin) | terminus | [CD-U75.BIN](../../Firmware%20%28terminus%29/CD-U75.BIN) | TR0101-004 5600 / 8-SCAN CD U75 / VER 1.00 | EPROM, 32 KB |  |
+| [CD-U7-PA00423.jed](terminus/CD/CD-U7-PA00423.jed) | terminus | [CD-U7.JED](../../Firmware%20%28terminus%29/CD-U7.JED) | [torn]7 PA00423 | GAL16V8D logic chip | Label is torn: only "7 PA00423" is readable. Position confirmed by the U7 printed on the board. |
+| [CD-U19-PA00424A.jed](terminus/CD/CD-U19-PA00424A.jed) | terminus | [CD-U19.JED](../../Firmware%20%28terminus%29/CD-U19.JED) | CD U19 PA00424A | GAL16V8D logic chip |  |
+| [CD-U31-PA00425.jed](terminus/CD/CD-U31-PA00425.jed) | terminus | [CD-U31.JED](../../Firmware%20%28terminus%29/CD-U31.JED) | CD U31 PA00425 | GAL16V8D logic chip |  |
+| [CD-U34-PA00426.jed](terminus/CD/CD-U34-PA00426.jed) | terminus | [CD-U34.JED](../../Firmware%20%28terminus%29/CD-U34.JED) | CD U34 PA00426 | GAL16V8D logic chip |  |
+| [CD-U38-PA00427A.jed](terminus/CD/CD-U38-PA00427A.jed) | terminus | [CD-U38.JED](../../Firmware%20%28terminus%29/CD-U38.JED) | CD U38 PA00427A | GAL16V8D logic chip |  |
+| [CD-U49-PA00428A.jed](terminus/CD/CD-U49-PA00428A.jed) | terminus | [CD-U49.JED](../../Firmware%20%28terminus%29/CD-U49.JED) | CD U49 PA00428A | GAL16V8D logic chip |  |
+| [CD-U53-PA00429.jed](terminus/CD/CD-U53-PA00429.jed) | terminus | [CD-U53.JED](../../Firmware%20%28terminus%29/CD-U53.JED) | CD U53 PA00429 | GAL16V8D logic chip |  |
 
 ## Board CH
 
@@ -111,9 +111,9 @@ SCAN GEN. B. Labels are visible in [CH.jpg](../../Documentation/Board%20Close-up
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [CH-U29-PA00422A.jed](CH/CH-U29-PA00422A.jed) | terminus | [CH-U29.JED](../../Firmware%20%28terminus%29/CH-U29.JED) | CH U29 PA00422A | GAL16V8D logic chip |  |
-| [CH-U34-PA00497A.jed](CH/CH-U34-PA00497A.jed) | terminus | [CH-U34.JED](../../Firmware%20%28terminus%29/CH-U34.JED) | CH U34 PA00497A | GAL16V8D logic chip |  |
-| [CH-U35-PA00498A.jed](CH/CH-U35-PA00498A.jed) | terminus | [CH-U35.JED](../../Firmware%20%28terminus%29/CH-U35.JED) | CH U35 PA00498A | GAL16V8D logic chip |  |
+| [CH-U29-PA00422A.jed](terminus/CH/CH-U29-PA00422A.jed) | terminus | [CH-U29.JED](../../Firmware%20%28terminus%29/CH-U29.JED) | CH U29 PA00422A | GAL16V8D logic chip |  |
+| [CH-U34-PA00497A.jed](terminus/CH/CH-U34-PA00497A.jed) | terminus | [CH-U34.JED](../../Firmware%20%28terminus%29/CH-U34.JED) | CH U34 PA00497A | GAL16V8D logic chip |  |
+| [CH-U35-PA00498A.jed](terminus/CH/CH-U35-PA00498A.jed) | terminus | [CH-U35.JED](../../Firmware%20%28terminus%29/CH-U35.JED) | CH U35 PA00498A | GAL16V8D logic chip |  |
 
 ## Board ES
 
@@ -121,7 +121,7 @@ ESITF CTRL B. (ESITF option). Labels are visible in [ES.jpg](../../Documentation
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [ES-U11-PA00494.jed](ES/ES-U11-PA00494.jed) | terminus | [ES-U11.JED](../../Firmware%20%28terminus%29/ES-U11.JED) | ES U11 PA00494 | GAL16V8D logic chip |  |
+| [ES-U11-PA00494.jed](terminus/ES/ES-U11-PA00494.jed) | terminus | [ES-U11.JED](../../Firmware%20%28terminus%29/ES-U11.JED) | ES U11 PA00494 | GAL16V8D logic chip |  |
 
 ## Board FH
 
@@ -129,9 +129,9 @@ EVAC. CTRL B. Labels are visible in [FH.jpg](../../Documentation/Board%20Close-u
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [EVAC-FH-U16-V2.01-PS00009.bin](FH/EVAC-FH-U16-V2.01-PS00009.bin) | terminus | [FH-U16.BIN](../../Firmware%20%28terminus%29/FH-U16.BIN) | PS00009 5600 / EVAC FH U16 / VER 2.01 | H8/338 microcontroller (HD6473388CP10) |  |
-| [EVAC-FH-U16-V2.07-PS00009.bin](FH/EVAC-FH-U16-V2.07-PS00009.bin) | FFY00 | [EVAC-FH-U16-V2.07-PS00009.bin](../../Firmware%20%28FFY00%29/EVAC-FH-U16-V2.07-PS00009.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | BAD DUMP: half of the program is missing, see Things to know. Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
-| [EVAC-FH-U16-V2.07-PS00009-dump2.bin](FH/EVAC-FH-U16-V2.07-PS00009-dump2.bin) | FFY00 | [EVAC-FH-U16-V2.07-PS00009-dump2.bin](../../Firmware%20%28FFY00%29/EVAC-FH-U16-V2.07-PS00009-dump2.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | BAD DUMP: second read of the same chip with the same fault. Chip type assumed from the terminus board; no photo. Version as given by Filipe; no label photo. |
+| [EVAC-FH-U16-V2.01-PS00009.bin](terminus/FH/EVAC-FH-U16-V2.01-PS00009.bin) | terminus | [FH-U16.BIN](../../Firmware%20%28terminus%29/FH-U16.BIN) | PS00009 5600 / EVAC FH U16 / VER 2.01 | H8/338 microcontroller (HD6473388CP10) |  |
+| [EVAC-FH-U16-V2.07-PS00009.bin](FFY00/FH/EVAC-FH-U16-V2.07-PS00009.bin) | FFY00 | [EVAC-FH-U16-V2.07-PS00009.bin](../../Firmware%20%28FFY00%29/EVAC-FH-U16-V2.07-PS00009.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | BAD DUMP: half of the program is missing, see Things to know. Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
+| [EVAC-FH-U16-V2.07-PS00009-dump2.bin](FFY00/FH/EVAC-FH-U16-V2.07-PS00009-dump2.bin) | FFY00 | [EVAC-FH-U16-V2.07-PS00009-dump2.bin](../../Firmware%20%28FFY00%29/EVAC-FH-U16-V2.07-PS00009-dump2.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | BAD DUMP: second read of the same chip with the same fault. Chip type assumed from the terminus board; no photo. Version as given by Filipe; no label photo. |
 
 ## Board FP
 
@@ -139,8 +139,8 @@ LV CTRL B. Labels are visible in [FP.jpg](../../Documentation/Board%20Close-ups%
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [LV-FP-U9-V1.04-PS00015.bin](FP/LV-FP-U9-V1.04-PS00015.bin) | terminus | [FP-U9.BIN](../../Firmware%20%28terminus%29/FP-U9.BIN) | PS00015 5600 / LV FP U9 / VER 1.04 | H8/338 microcontroller (HD6473388CP10) |  |
-| [LV-FP-U9-V1.07-PS00015.bin](FP/LV-FP-U9-V1.07-PS00015.bin) | FFY00 | [LV-FP-U9-V1.07-PS00015.bin](../../Firmware%20%28FFY00%29/LV-FP-U9-V1.07-PS00015.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
+| [LV-FP-U9-V1.04-PS00015.bin](terminus/FP/LV-FP-U9-V1.04-PS00015.bin) | terminus | [FP-U9.BIN](../../Firmware%20%28terminus%29/FP-U9.BIN) | PS00015 5600 / LV FP U9 / VER 1.04 | H8/338 microcontroller (HD6473388CP10) |  |
+| [LV-FP-U9-V1.07-PS00015.bin](FFY00/FP/LV-FP-U9-V1.07-PS00015.bin) | FFY00 | [LV-FP-U9-V1.07-PS00015.bin](../../Firmware%20%28FFY00%29/LV-FP-U9-V1.07-PS00015.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
 
 ## Board HJ
 
@@ -148,7 +148,7 @@ OP B. (OKB option, operation panel). No photo of this board.
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [OKB-HJ-U6-V1.02-PS00014.bin](HJ/OKB-HJ-U6-V1.02-PS00014.bin) | FFY00 | [OKB-HJ-U6-V1.02-PS00014.bin](../../Firmware%20%28FFY00%29/OKB-HJ-U6-V1.02-PS00014.bin) | no photo | H8/330 microcontroller (HD6473308) per the 1998 schematic, not checked on the board | Version confirmed by the program: it answers "102" and "971202" (1997-12-02). See [OKB V1.02](../OKB/V1.02/README.md). |
+| [OKB-HJ-U6-V1.02-PS00014.bin](FFY00/HJ/OKB-HJ-U6-V1.02-PS00014.bin) | FFY00 | [OKB-HJ-U6-V1.02-PS00014.bin](../../Firmware%20%28FFY00%29/OKB-HJ-U6-V1.02-PS00014.bin) | no photo | H8/330 microcontroller (HD6473308) per the 1998 schematic, not checked on the board | Version confirmed by the program: it answers "102" and "971202" (1997-12-02). See [OKB V1.02](../Boards/HJ-operation-panel/OKB-V1.02/README.md). |
 
 ## Board NM
 
@@ -156,15 +156,15 @@ FIS CPU (from its chip labels). Labels are visible in [NM.jpg](../../Documentati
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [FIS-CPU-NM-U28-V1.32-TR0101-001.bin](NM/FIS-CPU-NM-U28-V1.32-TR0101-001.bin) | terminus | [NM-U28.BIN](../../Firmware%20%28terminus%29/NM-U28.BIN) | TR0101-001 5600 / FIS CPU NM U28 / VER 1.32 | EPROM, 64 KB | Even bytes of the V50 program; pairs with U31. |
-| [FIS-CPU-NM-U31-V1.32-TR0101-001.bin](NM/FIS-CPU-NM-U31-V1.32-TR0101-001.bin) | terminus | [NM-U31.BIN](../../Firmware%20%28terminus%29/NM-U31.BIN) | TR0101-001 5600 / FIS CPU NM U31 / VER 1.32 | EPROM, 64 KB | Odd bytes of the V50 program; pairs with U28. |
-| [NM-U10-PA00430.jed](NM/NM-U10-PA00430.jed) | terminus | [NM-U10.JED](../../Firmware%20%28terminus%29/NM-U10.JED) | NM U10 PA00430 | GAL16V8D logic chip |  |
-| [NM-U14-PA00431.jed](NM/NM-U14-PA00431.jed) | terminus | [NM-U14.JED](../../Firmware%20%28terminus%29/NM-U14.JED) | NM U14 PA00431 | GAL16V8D logic chip |  |
-| [NM-U17-PA00432.jed](NM/NM-U17-PA00432.jed) | terminus | [NM-U17.JED](../../Firmware%20%28terminus%29/NM-U17.JED) | NM U17 PA00432 | GAL16V8D logic chip |  |
-| [NM-U18-PA00433.jed](NM/NM-U18-PA00433.jed) | terminus | [NM-U18.JED](../../Firmware%20%28terminus%29/NM-U18.JED) | NM U18 PA00433 | GAL16V8D logic chip |  |
-| [NM-U22-PA00434A.jed](NM/NM-U22-PA00434A.jed) | terminus | [NM-U22.JED](../../Firmware%20%28terminus%29/NM-U22.JED) | NM U22 PA00434A | GAL16V8D logic chip |  |
-| [NM-U25-PA00435.jed](NM/NM-U25-PA00435.jed) | terminus | [NM-U25.JED](../../Firmware%20%28terminus%29/NM-U25.JED) | NM U25 PA00435 | GAL16V8D logic chip |  |
-| [NM-U26-PA00436.jed](NM/NM-U26-PA00436.jed) | terminus | [NM-U26.JED](../../Firmware%20%28terminus%29/NM-U26.JED) | NM U26 PA00436 | GAL16V8D logic chip |  |
+| [FIS-CPU-NM-U28-V1.32-TR0101-001.bin](terminus/NM/FIS-CPU-NM-U28-V1.32-TR0101-001.bin) | terminus | [NM-U28.BIN](../../Firmware%20%28terminus%29/NM-U28.BIN) | TR0101-001 5600 / FIS CPU NM U28 / VER 1.32 | EPROM, 64 KB | Even bytes of the V50 program; pairs with U31. |
+| [FIS-CPU-NM-U31-V1.32-TR0101-001.bin](terminus/NM/FIS-CPU-NM-U31-V1.32-TR0101-001.bin) | terminus | [NM-U31.BIN](../../Firmware%20%28terminus%29/NM-U31.BIN) | TR0101-001 5600 / FIS CPU NM U31 / VER 1.32 | EPROM, 64 KB | Odd bytes of the V50 program; pairs with U28. |
+| [NM-U10-PA00430.jed](terminus/NM/NM-U10-PA00430.jed) | terminus | [NM-U10.JED](../../Firmware%20%28terminus%29/NM-U10.JED) | NM U10 PA00430 | GAL16V8D logic chip |  |
+| [NM-U14-PA00431.jed](terminus/NM/NM-U14-PA00431.jed) | terminus | [NM-U14.JED](../../Firmware%20%28terminus%29/NM-U14.JED) | NM U14 PA00431 | GAL16V8D logic chip |  |
+| [NM-U17-PA00432.jed](terminus/NM/NM-U17-PA00432.jed) | terminus | [NM-U17.JED](../../Firmware%20%28terminus%29/NM-U17.JED) | NM U17 PA00432 | GAL16V8D logic chip |  |
+| [NM-U18-PA00433.jed](terminus/NM/NM-U18-PA00433.jed) | terminus | [NM-U18.JED](../../Firmware%20%28terminus%29/NM-U18.JED) | NM U18 PA00433 | GAL16V8D logic chip |  |
+| [NM-U22-PA00434A.jed](terminus/NM/NM-U22-PA00434A.jed) | terminus | [NM-U22.JED](../../Firmware%20%28terminus%29/NM-U22.JED) | NM U22 PA00434A | GAL16V8D logic chip |  |
+| [NM-U25-PA00435.jed](terminus/NM/NM-U25-PA00435.jed) | terminus | [NM-U25.JED](../../Firmware%20%28terminus%29/NM-U25.JED) | NM U25 PA00435 | GAL16V8D logic chip |  |
+| [NM-U26-PA00436.jed](terminus/NM/NM-U26-PA00436.jed) | terminus | [NM-U26.JED](../../Firmware%20%28terminus%29/NM-U26.JED) | NM U26 PA00436 | GAL16V8D logic chip |  |
 
 ## Board NP
 
@@ -172,46 +172,46 @@ FIS B. Labels are visible in [NP.jpg](../../Documentation/Board%20Close-ups%20%2
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
-| [FIS-B-NP-U55-V1.00-PS00023.bin](NP/FIS-B-NP-U55-V1.00-PS00023.bin) | terminus | [NP-U55.BIN](../../Firmware%20%28terminus%29/NP-U55.BIN) | PS00023 5600 / FIS B NP U55 / VER 1.00 | EPROM, 32 KB |  |
-| [FIS-B-NP-U63-V1.00-PS00024.bin](NP/FIS-B-NP-U63-V1.00-PS00024.bin) | terminus | [NP-U63.BIN](../../Firmware%20%28terminus%29/NP-U63.BIN) | PS00024 5600 / FIS B NP U63 / VER 1.00 | EPROM, 32 KB |  |
-| [FIS-B-NP-U64-V1.00-PS00024.bin](NP/FIS-B-NP-U64-V1.00-PS00024.bin) | terminus | [NP-U64.BIN](../../Firmware%20%28terminus%29/NP-U64.BIN) | PS00024 5600 / FIS B NP U64 / VER 1.00 | EPROM, 32 KB |  |
-| [FIS-FONT-NP-U66-V1.00-TR0101-003.bin](NP/FIS-FONT-NP-U66-V1.00-TR0101-003.bin) | terminus | [NP-U66.BIN](../../Firmware%20%28terminus%29/NP-U66.BIN) | TR0101-003 5600 / FIS FONT NP U66 / VER 1.00 | EPROM, 32 KB |  |
-| [FIS-B-NP-U81-V1.00-PS00023.bin](NP/FIS-B-NP-U81-V1.00-PS00023.bin) | terminus | [NP-U81.BIN](../../Firmware%20%28terminus%29/NP-U81.BIN) | PS00023 5600 / FIS B NP U81 / VER 1.00 | EPROM, 32 KB |  |
-| [NP-U1-PA00438.jed](NP/NP-U1-PA00438.jed) | terminus | [NP-U1.JED](../../Firmware%20%28terminus%29/NP-U1.JED) | NP U1 PA00438 | GAL16V8D logic chip |  |
-| [NP-U2-PA00441.jed](NP/NP-U2-PA00441.jed) | terminus | [NP-U2.JED](../../Firmware%20%28terminus%29/NP-U2.JED) | NP U2 PA00441 | GAL16V8D logic chip |  |
-| [NP-U22-PA00457.jed](NP/NP-U22-PA00457.jed) | terminus | [NP-U22.JED](../../Firmware%20%28terminus%29/NP-U22.JED) | NP U22 PA00457 | GAL16V8D logic chip |  |
-| [NP-U29-PA00442.jed](NP/NP-U29-PA00442.jed) | terminus | [NP-U29.JED](../../Firmware%20%28terminus%29/NP-U29.JED) | NP U29 PA00442 | GAL16V8D logic chip |  |
-| [NP-U31-PA00447.jed](NP/NP-U31-PA00447.jed) | terminus | [NP-U31.JED](../../Firmware%20%28terminus%29/NP-U31.JED) | NP U31 PA00447 | GAL16V8D logic chip |  |
-| [NP-U32-PA00458.jed](NP/NP-U32-PA00458.jed) | terminus | [NP-U32.JED](../../Firmware%20%28terminus%29/NP-U32.JED) | NP U32 PA00458 | GAL16V8D logic chip |  |
-| [NP-U74-PA00448.jed](NP/NP-U74-PA00448.jed) | terminus | [NP-U74.JED](../../Firmware%20%28terminus%29/NP-U74.JED) | NP U74 PA00448 | GAL16V8D logic chip |  |
-| [NP-U75-PA00449.jed](NP/NP-U75-PA00449.jed) | terminus | [NP-U75.JED](../../Firmware%20%28terminus%29/NP-U75.JED) | NP U75 PA00449 | GAL16V8D logic chip |  |
-| [NP-U83-PA00472.jed](NP/NP-U83-PA00472.jed) | terminus | [NP-U83.JED](../../Firmware%20%28terminus%29/NP-U83.JED) | NP U83 PA00472 | GAL16V8D logic chip |  |
-| [NP-U84-PA00437.jed](NP/NP-U84-PA00437.jed) | terminus | [NP-U84.JED](../../Firmware%20%28terminus%29/NP-U84.JED) | NP U84 PA00437 | GAL16V8D logic chip |  |
-| [NP-U96-PA00450.jed](NP/NP-U96-PA00450.jed) | terminus | [NP-U96.JED](../../Firmware%20%28terminus%29/NP-U96.JED) | NP U96 PA00450 | GAL16V8D logic chip |  |
-| [NP-U99-PA00451.jed](NP/NP-U99-PA00451.jed) | terminus | [NP-U99.JED](../../Firmware%20%28terminus%29/NP-U99.JED) | NP U99 PA00451 | GAL16V8D logic chip |  |
-| [NP-V1-PA00459.jed](NP/NP-V1-PA00459.jed) | terminus | [NP-V1.JED](../../Firmware%20%28terminus%29/NP-V1.JED) | NP V1 PA00459 | GAL16V8D logic chip |  |
-| [NP-V2-PA00460.jed](NP/NP-V2-PA00460.jed) | terminus | [NP-V2.JED](../../Firmware%20%28terminus%29/NP-V2.JED) | NP V2 PA00460 | GAL16V8D logic chip |  |
-| [NP-V4-PA00473.jed](NP/NP-V4-PA00473.jed) | terminus | [NP-V4.JED](../../Firmware%20%28terminus%29/NP-V4.JED) | NP V4 PA00473 | GAL16V8D logic chip |  |
-| [NP-V13-PA00452.jed](NP/NP-V13-PA00452.jed) | terminus | [NP-V13.JED](../../Firmware%20%28terminus%29/NP-V13.JED) | NP V13 PA00452 | GAL16V8D logic chip |  |
-| [NP-V14-PA00461.jed](NP/NP-V14-PA00461.jed) | terminus | [NP-V14.JED](../../Firmware%20%28terminus%29/NP-V14.JED) | NP V14 PA00461 | GAL16V8D logic chip |  |
-| [NP-V15-PA00462.jed](NP/NP-V15-PA00462.jed) | terminus | [NP-V15.JED](../../Firmware%20%28terminus%29/NP-V15.JED) | NP V15 PA00462 | GAL16V8D logic chip |  |
-| [NP-V21-PA00453.jed](NP/NP-V21-PA00453.jed) | terminus | [NP-V21.JED](../../Firmware%20%28terminus%29/NP-V21.JED) | NP V21 PA00453 | GAL16V8D logic chip |  |
-| [NP-V23-PA00463.jed](NP/NP-V23-PA00463.jed) | terminus | [NP-V23.JED](../../Firmware%20%28terminus%29/NP-V23.JED) | NP V23 PA00463 | GAL16V8D logic chip |  |
-| [NP-V24-PA00464.jed](NP/NP-V24-PA00464.jed) | terminus | [NP-V24.JED](../../Firmware%20%28terminus%29/NP-V24.JED) | NP V24 PA00464 | GAL16V8D logic chip |  |
-| [NP-V25-PA00439.jed](NP/NP-V25-PA00439.jed) | terminus | [NP-V25.JED](../../Firmware%20%28terminus%29/NP-V25.JED) | NP V25 PA00439 | GAL16V8D logic chip |  |
-| [NP-V26-PA00443.jed](NP/NP-V26-PA00443.jed) | terminus | [NP-V26.JED](../../Firmware%20%28terminus%29/NP-V26.JED) | NP V26 PA00443 | GAL16V8D logic chip |  |
-| [NP-V27-PA00454.jed](NP/NP-V27-PA00454.jed) | terminus | [NP-V27.JED](../../Firmware%20%28terminus%29/NP-V27.JED) | NP V27 PA00454 | GAL16V8D logic chip |  |
-| [NP-V29-PA00465.jed](NP/NP-V29-PA00465.jed) | terminus | [NP-V29.JED](../../Firmware%20%28terminus%29/NP-V29.JED) | NP V29 PA00465 | GAL16V8D logic chip |  |
-| [NP-V30-PA00466.jed](NP/NP-V30-PA00466.jed) | terminus | [NP-V30.JED](../../Firmware%20%28terminus%29/NP-V30.JED) | NP V30 PA00466 | GAL16V8D logic chip |  |
-| [NP-V32-PA00474.jed](NP/NP-V32-PA00474.jed) | terminus | [NP-V32.JED](../../Firmware%20%28terminus%29/NP-V32.JED) | NP V32 PA00474 | GAL16V8D logic chip |  |
-| [NP-V35-PA00444A.jed](NP/NP-V35-PA00444A.jed) | terminus | [NP-V35.JED](../../Firmware%20%28terminus%29/NP-V35.JED) | NP V35 PA00444A | GAL16V8D logic chip |  |
-| [NP-V37-PA00455.jed](NP/NP-V37-PA00455.jed) | terminus | [NP-V37.JED](../../Firmware%20%28terminus%29/NP-V37.JED) | NP V37 PA00455 | GAL16V8D logic chip |  |
-| [NP-V39-PA00467.jed](NP/NP-V39-PA00467.jed) | terminus | [NP-V39.JED](../../Firmware%20%28terminus%29/NP-V39.JED) | NP V39 PA00467 | GAL16V8D logic chip |  |
-| [NP-V40-PA00468A.jed](NP/NP-V40-PA00468A.jed) | terminus | [NP-V40.JED](../../Firmware%20%28terminus%29/NP-V40.JED) | NP V40 PA00468A | GAL16V8D logic chip |  |
-| [NP-V42-PA00440.jed](NP/NP-V42-PA00440.jed) | terminus | [NP-V42.JED](../../Firmware%20%28terminus%29/NP-V42.JED) | NP V42 PA00440 | GAL16V8D logic chip |  |
-| [NP-V44-PA00445.jed](NP/NP-V44-PA00445.jed) | terminus | [NP-V44.JED](../../Firmware%20%28terminus%29/NP-V44.JED) | NP V44 PA00445 | GAL16V8D logic chip |  |
-| [NP-V46-PA00456.jed](NP/NP-V46-PA00456.jed) | terminus | [NP-V46.JED](../../Firmware%20%28terminus%29/NP-V46.JED) | NP V46 PA00456 | GAL16V8D logic chip |  |
-| [NP-V49-PA00469.jed](NP/NP-V49-PA00469.jed) | terminus | [NP-V49.JED](../../Firmware%20%28terminus%29/NP-V49.JED) | NP V49 PA00469 | GAL16V8D logic chip |  |
-| [NP-V51-PA00446.jed](NP/NP-V51-PA00446.jed) | terminus | [NP-V51.JED](../../Firmware%20%28terminus%29/NP-V51.JED) | NP V51 PA00446 | GAL16V8D logic chip |  |
-| [NP-V55-PA00470A.jed](NP/NP-V55-PA00470A.jed) | terminus | [NP-V55.JED](../../Firmware%20%28terminus%29/NP-V55.JED) | NP V55 PA00470A | GAL16V8D logic chip |  |
-| [NP-V62-PA00471.jed](NP/NP-V62-PA00471.jed) | terminus | [NP-V62.JED](../../Firmware%20%28terminus%29/NP-V62.JED) | NP V62 PA00471 | GAL16V8D logic chip |  |
+| [FIS-B-NP-U55-V1.00-PS00023.bin](terminus/NP/FIS-B-NP-U55-V1.00-PS00023.bin) | terminus | [NP-U55.BIN](../../Firmware%20%28terminus%29/NP-U55.BIN) | PS00023 5600 / FIS B NP U55 / VER 1.00 | EPROM, 32 KB |  |
+| [FIS-B-NP-U63-V1.00-PS00024.bin](terminus/NP/FIS-B-NP-U63-V1.00-PS00024.bin) | terminus | [NP-U63.BIN](../../Firmware%20%28terminus%29/NP-U63.BIN) | PS00024 5600 / FIS B NP U63 / VER 1.00 | EPROM, 32 KB |  |
+| [FIS-B-NP-U64-V1.00-PS00024.bin](terminus/NP/FIS-B-NP-U64-V1.00-PS00024.bin) | terminus | [NP-U64.BIN](../../Firmware%20%28terminus%29/NP-U64.BIN) | PS00024 5600 / FIS B NP U64 / VER 1.00 | EPROM, 32 KB |  |
+| [FIS-FONT-NP-U66-V1.00-TR0101-003.bin](terminus/NP/FIS-FONT-NP-U66-V1.00-TR0101-003.bin) | terminus | [NP-U66.BIN](../../Firmware%20%28terminus%29/NP-U66.BIN) | TR0101-003 5600 / FIS FONT NP U66 / VER 1.00 | EPROM, 32 KB |  |
+| [FIS-B-NP-U81-V1.00-PS00023.bin](terminus/NP/FIS-B-NP-U81-V1.00-PS00023.bin) | terminus | [NP-U81.BIN](../../Firmware%20%28terminus%29/NP-U81.BIN) | PS00023 5600 / FIS B NP U81 / VER 1.00 | EPROM, 32 KB |  |
+| [NP-U1-PA00438.jed](terminus/NP/NP-U1-PA00438.jed) | terminus | [NP-U1.JED](../../Firmware%20%28terminus%29/NP-U1.JED) | NP U1 PA00438 | GAL16V8D logic chip |  |
+| [NP-U2-PA00441.jed](terminus/NP/NP-U2-PA00441.jed) | terminus | [NP-U2.JED](../../Firmware%20%28terminus%29/NP-U2.JED) | NP U2 PA00441 | GAL16V8D logic chip |  |
+| [NP-U22-PA00457.jed](terminus/NP/NP-U22-PA00457.jed) | terminus | [NP-U22.JED](../../Firmware%20%28terminus%29/NP-U22.JED) | NP U22 PA00457 | GAL16V8D logic chip |  |
+| [NP-U29-PA00442.jed](terminus/NP/NP-U29-PA00442.jed) | terminus | [NP-U29.JED](../../Firmware%20%28terminus%29/NP-U29.JED) | NP U29 PA00442 | GAL16V8D logic chip |  |
+| [NP-U31-PA00447.jed](terminus/NP/NP-U31-PA00447.jed) | terminus | [NP-U31.JED](../../Firmware%20%28terminus%29/NP-U31.JED) | NP U31 PA00447 | GAL16V8D logic chip |  |
+| [NP-U32-PA00458.jed](terminus/NP/NP-U32-PA00458.jed) | terminus | [NP-U32.JED](../../Firmware%20%28terminus%29/NP-U32.JED) | NP U32 PA00458 | GAL16V8D logic chip |  |
+| [NP-U74-PA00448.jed](terminus/NP/NP-U74-PA00448.jed) | terminus | [NP-U74.JED](../../Firmware%20%28terminus%29/NP-U74.JED) | NP U74 PA00448 | GAL16V8D logic chip |  |
+| [NP-U75-PA00449.jed](terminus/NP/NP-U75-PA00449.jed) | terminus | [NP-U75.JED](../../Firmware%20%28terminus%29/NP-U75.JED) | NP U75 PA00449 | GAL16V8D logic chip |  |
+| [NP-U83-PA00472.jed](terminus/NP/NP-U83-PA00472.jed) | terminus | [NP-U83.JED](../../Firmware%20%28terminus%29/NP-U83.JED) | NP U83 PA00472 | GAL16V8D logic chip |  |
+| [NP-U84-PA00437.jed](terminus/NP/NP-U84-PA00437.jed) | terminus | [NP-U84.JED](../../Firmware%20%28terminus%29/NP-U84.JED) | NP U84 PA00437 | GAL16V8D logic chip |  |
+| [NP-U96-PA00450.jed](terminus/NP/NP-U96-PA00450.jed) | terminus | [NP-U96.JED](../../Firmware%20%28terminus%29/NP-U96.JED) | NP U96 PA00450 | GAL16V8D logic chip |  |
+| [NP-U99-PA00451.jed](terminus/NP/NP-U99-PA00451.jed) | terminus | [NP-U99.JED](../../Firmware%20%28terminus%29/NP-U99.JED) | NP U99 PA00451 | GAL16V8D logic chip |  |
+| [NP-V1-PA00459.jed](terminus/NP/NP-V1-PA00459.jed) | terminus | [NP-V1.JED](../../Firmware%20%28terminus%29/NP-V1.JED) | NP V1 PA00459 | GAL16V8D logic chip |  |
+| [NP-V2-PA00460.jed](terminus/NP/NP-V2-PA00460.jed) | terminus | [NP-V2.JED](../../Firmware%20%28terminus%29/NP-V2.JED) | NP V2 PA00460 | GAL16V8D logic chip |  |
+| [NP-V4-PA00473.jed](terminus/NP/NP-V4-PA00473.jed) | terminus | [NP-V4.JED](../../Firmware%20%28terminus%29/NP-V4.JED) | NP V4 PA00473 | GAL16V8D logic chip |  |
+| [NP-V13-PA00452.jed](terminus/NP/NP-V13-PA00452.jed) | terminus | [NP-V13.JED](../../Firmware%20%28terminus%29/NP-V13.JED) | NP V13 PA00452 | GAL16V8D logic chip |  |
+| [NP-V14-PA00461.jed](terminus/NP/NP-V14-PA00461.jed) | terminus | [NP-V14.JED](../../Firmware%20%28terminus%29/NP-V14.JED) | NP V14 PA00461 | GAL16V8D logic chip |  |
+| [NP-V15-PA00462.jed](terminus/NP/NP-V15-PA00462.jed) | terminus | [NP-V15.JED](../../Firmware%20%28terminus%29/NP-V15.JED) | NP V15 PA00462 | GAL16V8D logic chip |  |
+| [NP-V21-PA00453.jed](terminus/NP/NP-V21-PA00453.jed) | terminus | [NP-V21.JED](../../Firmware%20%28terminus%29/NP-V21.JED) | NP V21 PA00453 | GAL16V8D logic chip |  |
+| [NP-V23-PA00463.jed](terminus/NP/NP-V23-PA00463.jed) | terminus | [NP-V23.JED](../../Firmware%20%28terminus%29/NP-V23.JED) | NP V23 PA00463 | GAL16V8D logic chip |  |
+| [NP-V24-PA00464.jed](terminus/NP/NP-V24-PA00464.jed) | terminus | [NP-V24.JED](../../Firmware%20%28terminus%29/NP-V24.JED) | NP V24 PA00464 | GAL16V8D logic chip |  |
+| [NP-V25-PA00439.jed](terminus/NP/NP-V25-PA00439.jed) | terminus | [NP-V25.JED](../../Firmware%20%28terminus%29/NP-V25.JED) | NP V25 PA00439 | GAL16V8D logic chip |  |
+| [NP-V26-PA00443.jed](terminus/NP/NP-V26-PA00443.jed) | terminus | [NP-V26.JED](../../Firmware%20%28terminus%29/NP-V26.JED) | NP V26 PA00443 | GAL16V8D logic chip |  |
+| [NP-V27-PA00454.jed](terminus/NP/NP-V27-PA00454.jed) | terminus | [NP-V27.JED](../../Firmware%20%28terminus%29/NP-V27.JED) | NP V27 PA00454 | GAL16V8D logic chip |  |
+| [NP-V29-PA00465.jed](terminus/NP/NP-V29-PA00465.jed) | terminus | [NP-V29.JED](../../Firmware%20%28terminus%29/NP-V29.JED) | NP V29 PA00465 | GAL16V8D logic chip |  |
+| [NP-V30-PA00466.jed](terminus/NP/NP-V30-PA00466.jed) | terminus | [NP-V30.JED](../../Firmware%20%28terminus%29/NP-V30.JED) | NP V30 PA00466 | GAL16V8D logic chip |  |
+| [NP-V32-PA00474.jed](terminus/NP/NP-V32-PA00474.jed) | terminus | [NP-V32.JED](../../Firmware%20%28terminus%29/NP-V32.JED) | NP V32 PA00474 | GAL16V8D logic chip |  |
+| [NP-V35-PA00444A.jed](terminus/NP/NP-V35-PA00444A.jed) | terminus | [NP-V35.JED](../../Firmware%20%28terminus%29/NP-V35.JED) | NP V35 PA00444A | GAL16V8D logic chip |  |
+| [NP-V37-PA00455.jed](terminus/NP/NP-V37-PA00455.jed) | terminus | [NP-V37.JED](../../Firmware%20%28terminus%29/NP-V37.JED) | NP V37 PA00455 | GAL16V8D logic chip |  |
+| [NP-V39-PA00467.jed](terminus/NP/NP-V39-PA00467.jed) | terminus | [NP-V39.JED](../../Firmware%20%28terminus%29/NP-V39.JED) | NP V39 PA00467 | GAL16V8D logic chip |  |
+| [NP-V40-PA00468A.jed](terminus/NP/NP-V40-PA00468A.jed) | terminus | [NP-V40.JED](../../Firmware%20%28terminus%29/NP-V40.JED) | NP V40 PA00468A | GAL16V8D logic chip |  |
+| [NP-V42-PA00440.jed](terminus/NP/NP-V42-PA00440.jed) | terminus | [NP-V42.JED](../../Firmware%20%28terminus%29/NP-V42.JED) | NP V42 PA00440 | GAL16V8D logic chip |  |
+| [NP-V44-PA00445.jed](terminus/NP/NP-V44-PA00445.jed) | terminus | [NP-V44.JED](../../Firmware%20%28terminus%29/NP-V44.JED) | NP V44 PA00445 | GAL16V8D logic chip |  |
+| [NP-V46-PA00456.jed](terminus/NP/NP-V46-PA00456.jed) | terminus | [NP-V46.JED](../../Firmware%20%28terminus%29/NP-V46.JED) | NP V46 PA00456 | GAL16V8D logic chip |  |
+| [NP-V49-PA00469.jed](terminus/NP/NP-V49-PA00469.jed) | terminus | [NP-V49.JED](../../Firmware%20%28terminus%29/NP-V49.JED) | NP V49 PA00469 | GAL16V8D logic chip |  |
+| [NP-V51-PA00446.jed](terminus/NP/NP-V51-PA00446.jed) | terminus | [NP-V51.JED](../../Firmware%20%28terminus%29/NP-V51.JED) | NP V51 PA00446 | GAL16V8D logic chip |  |
+| [NP-V55-PA00470A.jed](terminus/NP/NP-V55-PA00470A.jed) | terminus | [NP-V55.JED](../../Firmware%20%28terminus%29/NP-V55.JED) | NP V55 PA00470A | GAL16V8D logic chip |  |
+| [NP-V62-PA00471.jed](terminus/NP/NP-V62-PA00471.jed) | terminus | [NP-V62.JED](../../Firmware%20%28terminus%29/NP-V62.JED) | NP V62 PA00471 | GAL16V8D logic chip |  |

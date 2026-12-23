@@ -2,9 +2,9 @@
 
 `8-SCAN-CD-U75-V1.00-TR0101-004.bin`, 32 KB EPROM on the EOS I/O B. SHA-256 `4a8d81b6…564b7a8`.
 
-**U75 is a table of cosine waves, not a program. It supplies the left-and-right half of the curve that the beam traces during auto focus, auto stigmator and auto contrast/brightness.** Its partner [U65](../CD-U65/README.md) supplies the up-and-down half.
+**U75 is a table of cosine waves, not a program. It supplies the left-and-right half of the curve that the beam traces during auto focus, auto stigmator and auto contrast/brightness.** Its partner [U65](../U65/README.md) supplies the up-and-down half.
 
-The circuit, the six patterns, how the V50-AUTO program uses them and the open questions are on the [U65 page](../CD-U65/README.md). The marks (D, F, G, S, T, P, I) are explained [there](../CD-U65/README.md#how-far-to-trust-each-statement). Nothing has been measured on the microscope.
+The circuit, the six patterns, how the V50-AUTO program uses them and the open questions are on the [U65 page](../U65/README.md). The marks (D, F, G, S, T, P, I) are explained [there](../U65/README.md#how-far-to-trust-each-statement). Nothing has been measured on the microscope.
 
 ## Contents
 
@@ -46,14 +46,14 @@ From 0800 up everything is FF, except 0805 and 0806, which are 00. U65 has the s
 | Lower data bit stuck | Small steps on the curve | Probably not noticeable |
 | Address pin stuck | Repeated or missing parts of the curve | Depends on the pin |
 
-**TP11 wrong and TP13 good** points to U75 or the H half of U74, U73 and U72. To tell them apart, compare the chip with the dump. The [full fault table](../CD-U65/README.md#what-a-fault-would-look-like) covers faults that affect both axes.
+**TP11 wrong and TP13 good** points to U75 or the H half of U74, U73 and U72. To tell them apart, compare the chip with the dump. The [full fault table](../U65/README.md#what-a-fault-would-look-like) covers faults that affect both axes.
 
-To check or replace it, follow the [steps for U65](../CD-U65/README.md#checking-and-replacing-the-chip) with this chip's dump.
+To check or replace it, follow the [steps for U65](../U65/README.md#checking-and-replacing-the-chip) with this chip's dump.
 
 ## How this was checked
 
 ```bash
-python3 ../CD-U65/scan_pattern.py
+python3 ../U65/scan_pattern.py
 ```
 
 It compares both dumps with the formulas and simulates the address logic. Result: PASS.

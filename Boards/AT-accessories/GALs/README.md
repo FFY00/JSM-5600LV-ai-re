@@ -2,7 +2,7 @@
 
 The AT board carries an H8/338 (ACU, U44) that controls add-ons. The GALs pass its bus either to the board's own circuits or to an external connector.
 
-Pin names are read from sheets 62–65 (drawing PK02591). Part numbers and positions match the photo, but the board number is not readable there. *[S, P]* Marks are explained in the [index](../README.md#how-far-to-trust-each-statement).
+Pin names are read from sheets 62–65 (drawing PK02591). Part numbers and positions match the photo, but the board number is not readable there. *[S, P]* Marks are explained in the [index](../../GALs.md#how-far-to-trust-each-statement).
 
 Full equations: [equations.txt](equations.txt). Pin names: [pins.json](pins.json).
 

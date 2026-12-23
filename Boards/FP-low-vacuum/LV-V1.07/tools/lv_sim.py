@@ -163,7 +163,7 @@ def sc_version(r,b):
 # ---- both boards: the EVAC firmware runs too, and each hears the other ----
 class Pair(Sim):
     def __init__(s,r,b,er,eb):
-        sys.dont_write_bytecode=True; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../EVAC/V2.01/tools'))
+        sys.dont_write_bytecode=True; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../FH-vacuum/EVAC-V2.01/tools'))
         import evac_sim
         s.e=e=evac_sim.Sim(er,eb,evac_sim.PHOTO,1,hot=1); e.P.nc_only=3
         s.q=q=Node.__new__(Node); q.L=e.L; q.rx,q.tx=EVQ; q.sent=[]; s.link=True

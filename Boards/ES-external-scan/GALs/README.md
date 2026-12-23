@@ -2,7 +2,7 @@
 
 The ES board (ESITF option, PP02321-0) lets external equipment such as an EDS system take over the scan. Its GAL holds three inverters and nothing else.
 
-Pin names are read from sheet 75. *[S]* Marks are explained in the [index](../README.md#how-far-to-trust-each-statement).
+Pin names are read from sheet 75. *[S]* Marks are explained in the [index](../../GALs.md#how-far-to-trust-each-statement).
 
 U11, PA00494. Full equations: [equations.txt](equations.txt).
 
@@ -12,7 +12,7 @@ U11, PA00494. Full equations: [equations.txt](equations.txt).
 | Pin 2 | EXT SCAN ENA, connector ES2 | Pin 16 | ES_SL1 |
 | Pin 5 | EXT SCAN ENA, connector ES3 | Pin 15 | ES_SL2 |
 
-The outputs go through U12 and connector ES4 to AT17. The ACU reads them at group CD2, address 80 ([AT board](../AT/README.md)). That is how the microscope knows that an external device wants the scan.
+The outputs go through U12 and connector ES4 to AT17. The ACU reads them at group CD2, address 80 ([AT board](../../AT-accessories/GALs/README.md)). That is how the microscope knows that an external device wants the scan.
 
 The chip has no priority logic: if two devices ask at once, both bits change. Any choice is made by the ACU program. *[D]* The remaining pins are unused.
 

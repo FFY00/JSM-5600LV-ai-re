@@ -40,7 +40,7 @@ It can happen when HT goes off for any reason, including a vacuum trip or VENT, 
 ## First look
 
 1. **BJ LEDs LD1, LD4, LD5, LD6, LD7** should all be on. One dark means a missing supply.
-2. **BJ LD2 (HT READY).** Dark means the problem is in the vacuum system or the wire to BJ1, not here. See [the EVAC documents](../../EVAC/README.md).
+2. **BJ LD2 (HT READY).** Dark means the problem is in the vacuum system or the wire to BJ1, not here. See [the EVAC documents](../../FH-vacuum/README.md).
 3. **BJ LD3 (filament monitor)** should light soon after HT ON and go out after HT OFF.
 4. **Listen to the bus** if you can. It names most faults. See [messages](#what-the-messages-mean).
 
@@ -128,7 +128,7 @@ Normal after a reset. The tables are in RAM and the PC must reload them. If "Set
 | 62xx | Load current, xx × 0.78 µA |
 | 82xx, 83xx | Bias coarse, fine |
 
-How to read the bus is described in the [EVAC documents](../../EVAC/V2.01/3-troubleshooting.md#reading-the-exact-fault-code). The bus is low voltage, but tap it at the EOS or EVAC board, not at BJ.
+How to read the bus is described in the [EVAC documents](../../FH-vacuum/EVAC-V2.01/3-troubleshooting.md#reading-the-exact-fault-code). The bus is low voltage, but tap it at the EOS or EVAC board, not at BJ.
 
 ## Failure modes
 

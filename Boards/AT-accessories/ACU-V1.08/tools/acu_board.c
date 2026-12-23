@@ -1,8 +1,8 @@
-/* JSM-5600 ACU board (AT, "ATT CPU B.", PK02591) on the H8/338 core in ../../../Tools.
+/* JSM-5600 ACU board (AT, "ATT CPU B.", PK02591) on the H8/338 core in ../../../../Tools.
    Build: gcc -O2 -shared -fPIC -o acu_board.so acu_board.c -lm ; driven by acu_sim.py.
    Decoding of the internal bus follows sheets 62-64 and the equations in the four GAL dumps.
    Adds what the core lacks: SCI0 receive. Bytes to receive are queued with acu_rx(). */
-#include "../../../Tools/h8338.h"
+#include "../../../../Tools/h8338.h"
 int dip=0xff;        /* S1 as read, bit n = switch n+1, 0 = ON */
 int inputs=0xff;     /* U29: bit0 PCD in, bit2 RY3, bit3 RY4, bits 4-6 ES_SL0-2, 0 = active */
 int latch[3]={-1,-1,-1};              /* U20, U21, U24 */

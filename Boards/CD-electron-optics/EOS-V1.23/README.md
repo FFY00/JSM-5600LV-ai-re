@@ -2,7 +2,7 @@
 
 What the EOS processor controls, how it behaves, how it can fail and what to measure. EOS sets the lenses, stigmators, scan size, image shift, detector voltage and beam blanking. It does what the PC side asks over RS485.
 
-Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../Firmware/CD/EOS-CD-U17-V1.23-PS00011.bin), from the terminus set. Which microscopes use which version is listed in [compatibility.md](../../compatibility.md). The chip label is right: the firmware reports 1.23, dated 1999-07-19. *[P; F: 410E–4124; E: `version`; the split into version and date is I]*
+Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../../Firmware/terminus/CD/EOS-CD-U17-V1.23-PS00011.bin), from the terminus set. Which microscopes use which version is listed in [compatibility.md](../../../compatibility.md). The chip label is right: the firmware reports 1.23, dated 1999-07-19. *[P; F: 410E–4124; E: `version`; the split into version and date is I]*
 
 **No image, or the image is wrong? Go to [3-troubleshooting.md](3-troubleshooting.md).**
 
@@ -55,4 +55,4 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../Firmware/CD/EOS-CD-U17-V1.23-PS
 - **Emulator:** 25 scenarios, none hit an unknown instruction, address or strobe. They use the real serial protocol, including log-in and checksums.
 - **Pins:** the emulator decodes the actual port signals. Every address the firmware writes was then found on a sheet, except lens address 14 and C8, which only reaches an option connector.
 - **Tables:** all 55 kV codes were sent and the final DAC value compared with the table.
-- **Not checked:** the older and newer firmware versions. See [V1.34](../V1.34/) for the version in Filipe's own microscope.
+- **Not checked:** the older and newer firmware versions. See [V1.34](../EOS-V1.34/) for the version in Filipe's own microscope.

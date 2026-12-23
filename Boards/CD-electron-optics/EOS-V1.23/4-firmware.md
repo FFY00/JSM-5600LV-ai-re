@@ -16,7 +16,7 @@ H8/338, 48 KB ROM. Code is at 0000–93BD, tables at 93BE–9AED, and the rest i
 | 31 | LV |
 | 32 | ACU |
 
-*[F: address loaded at the start of each board's program; 20 and 21 come from the [FIS notes](../../FIS/V1.32/README.md)]*
+*[F: address loaded at the start of each board's program; 20 and 21 come from the [FIS notes](../../NM-image-processor/FIS-V1.32/README.md)]*
 
 | Bytes | Meaning |
 |---|---|
@@ -198,11 +198,11 @@ These are errors in the original program.
 Run from the `Output` folder:
 
 ```bash
-gcc -O2 -shared -fPIC -o /tmp/eos_board.so EOS/V1.23/tools/eos_board.c -lm
+gcc -O2 -shared -fPIC -o /tmp/eos_board.so Boards/CD-electron-optics/EOS-V1.23/tools/eos_board.c -lm
 ```
 
 ```bash
-python3 EOS/V1.23/tools/eos_sim.py Firmware/CD/EOS-CD-U17-V1.23-PS00011.bin /tmp/eos_board.so
+python3 Boards/CD-electron-optics/EOS-V1.23/tools/eos_sim.py Firmware/terminus/CD/EOS-CD-U17-V1.23-PS00011.bin /tmp/eos_board.so
 ```
 
 Add a scenario name to run one, or `cmd "40 04"` to send any command.

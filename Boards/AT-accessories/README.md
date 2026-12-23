@@ -4,7 +4,7 @@ One folder per firmware version. Start with the version on your chip label.
 
 | Version | Date in firmware | Dumped from | Documentation |
 |---|---|---|---|
-| 1.08 | 1998-10-23 | terminus | [V1.08](V1.08/README.md) |
+| 1.08 | 1998-10-23 | terminus | [V1.08](ACU-V1.08/README.md) |
 
 This is the only ACU dump. The board is optional. Filipe's microscope does not have it, and the aToms and 55555 sets list no ACU chip.
 
@@ -38,7 +38,7 @@ The board belongs to an add-on kit, "5600-ACU" (PK02590), with its own cables W1
 | EVAC V2.01 | The same *[F: 0B4C, 6EC0]* |
 | EOS V1.34 | Listens for 72xx messages (42D4), but does not wait for them *[F]* |
 | HT V1.21, LV V1.07 | No use of ACU messages found *[F: search for 72xx to 76xx]* |
-| FIS V1.32 (terminus) | The ACU's address, 32, is optional. The bus starts without it. [Details](../FIS/V1.32/README.md). Filipe's FIS version is unknown *[F]* |
+| FIS V1.32 (terminus) | The ACU's address, 32, is optional. The bus starts without it. [Details](../NM-image-processor/FIS-V1.32/README.md). Filipe's FIS version is unknown *[F]* |
 | PC software 5.26 | Not traced. The ACU announces its options itself, so without it they should show as absent *[I]* |
 
 ### Could it cause the failed pump-down?
@@ -51,7 +51,7 @@ The board belongs to an add-on kit, "5600-ACU" (PK02590), with its own cables W1
 | 6 to 8: +24 V | V5 and V8 were driven and their LEDs, which show coil current, were on |
 | 5 and 4: pump relay | RP1 ran |
 
-It stopped in an ordered way at 10.46 s, which fits [fault 37](../EVAC/V2.01/3-troubleshooting.md#case-the-2022-failed-pump-down), not a loss of power. A poor contact at FH9 that fails only sometimes remains possible, but it would not explain that timing. *[I]*
+It stopped in an ordered way at 10.46 s, which fits [fault 37](../FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-the-2022-failed-pump-down), not a loss of power. A poor contact at FH9 that fails only sometimes remains possible, but it would not explain that timing. *[I]*
 
 ### If the board was removed
 

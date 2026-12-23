@@ -3,7 +3,7 @@
    the A/D interrupt on vector 30, the encoder interrupts IRQ1/2/6/7 and serial receive.
    Build: gcc -O2 -shared -fPIC -o okb_board.so okb_board.c -lm */
 #define TMR_FULL
-#include "../../../Tools/h8338.h"
+#include "../../../../Tools/h8338.h"
 #define BYTE 10240                    /* clocks per serial byte: 10 bits at 9600 baud */
 static int keys[3];                   /* closed switches per column, bit = row */
 static int adc[2]={128,128};          /* AN0, AN1 */

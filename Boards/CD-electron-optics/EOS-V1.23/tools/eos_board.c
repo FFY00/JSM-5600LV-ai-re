@@ -1,9 +1,9 @@
-/* JSM-5600 EOS board (CD), U17, on the H8/338 core in ../../../Tools.
+/* JSM-5600 EOS board (CD), U17, on the H8/338 core in ../../../../Tools.
    Build: gcc -O2 -shared -fPIC -o eos_board.so eos_board.c -lm ; driven by eos_sim.py.
    Models the RS485 receiver, the 8-bit I/O bus to the lens, scan and video boards (address and
    write strobes on P1.5 and P1.4, data on P3) and the V50 enable input P1.6. No analogue behaviour. */
 #define TMR_FULL
-#include "../../../Tools/h8338.h"
+#include "../../../../Tools/h8338.h"
 /* log kinds: 1 I/O bus write (a = group<<8|address, b = data), 2 port 6 change (a old, b new),
    3 port 1 bit 7 change, 4 serial byte sent, 5 serial byte received, 6 message queued (a = first word, b = length),
    7 stray strobe (chip select high), 8 port 8 or A/D read */

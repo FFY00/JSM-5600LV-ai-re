@@ -2,7 +2,7 @@
 
 **Nothing on this page has been tried on a microscope.** It follows from the firmware and the emulator.
 
-> Switch the microscope off before unplugging boards or cables. The checks on this page need only the low-voltage NM board and its cables. **Stay away from the HT boards and the oil tank**, see the [HT warning](../../HT/V1.18/README.md).
+> Switch the microscope off before unplugging boards or cables. The checks on this page need only the low-voltage NM board and its cables. **Stay away from the HT boards and the oil tank**, see the [HT warning](../../BJ-high-voltage/HT-V1.18/README.md).
 
 ## Symptoms
 
@@ -41,11 +41,11 @@ Right after a board drops out, you first see up to 9 short log-ins for about a s
 
 Then check that board: its supply, its own reset, its bus cable. A broken cable can hide all boards behind it. If the named board is healthy, suspect its RS485 driver.
 
-**A search that succeeds, but messages answered with `F9` again and again:** a board refuses everything. The AUTO processor does this when its main program hangs, because its bus driver still answers. See the [AUTO notes](../../V50-AUTO/V1.24/README.md).
+**A search that succeeds, but messages answered with `F9` again and again:** a board refuses everything. The AUTO processor does this when its main program hangs, because its bus driver still answers. See the [AUTO notes](../../CD-electron-optics/V50-AUTO-V1.24/README.md).
 
 **Without an adapter:** compare the two bus LEDs. A running bus gives a steady flicker on both. This has not been observed, so treat it as a hint only. *[I]*
 
-**Other boards look faulty too when the bus is dead.** EOS cannot finish its start-up without the bus. See the [EOS notes](../../EOS/V1.23/README.md). Repair the bus first.
+**Other boards look faulty too when the bus is dead.** EOS cannot finish its start-up without the bus. See the [EOS notes](../../CD-electron-optics/EOS-V1.23/README.md). Repair the bus first.
 
 ## FIS does not start
 
@@ -53,7 +53,7 @@ Then check that board: its supply, its own reset, its bus cable. A broken cable 
 2. **Reset:** NM5, NM8 and NM13 are reset inputs. Unplug them one at a time, with the power off, to see if one holds the board in reset. *[S: 48, I]*
 3. **NP board:** the program waits for port 150 bit 7. A dead NP board or a loose cable between NM and NP stops everything. *[F: F6131; E: `np_not_ready`. The link to NP is I]*
    - Clip a logic probe on pin 17 of U22. Steady pulses that never end mean the program is waiting there.
-4. **ROMs:** U28 and U31 must not be swapped. Compare them with the [dumps](../../Firmware/NM).
+4. **ROMs:** U28 and U31 must not be swapped. Compare them with the [dumps](../../../Firmware).
 
 ## SCSI
 
@@ -69,7 +69,7 @@ FIS V1.32 receives bus commands with SCSI command **C0**. PC software 5.26 sends
 
 Expected result: values appear, but no command works.
 
-**This matters when replacing an NM board or changing the PC software.** The list in [compatibility.md](../../compatibility.md) gives the software of the terminus machine as unknown. Another note in the original folder says 5.50 and 5.26 are compatible. That does not fit V1.32, unless that machine used other software.
+**This matters when replacing an NM board or changing the PC software.** The list in [compatibility.md](../../../compatibility.md) gives the software of the terminus machine as unknown. Another note in the original folder says 5.50 and 5.26 are compatible. That does not fit V1.32, unless that machine used other software.
 
 To settle it, check the version of U28 and U31 in a machine that works with 5.26, such as Filipe's.
 
@@ -78,4 +78,4 @@ To settle it, check the version of U28 and U31 in a machine that works with 5.26
 - Port tests are possible with the PC service program `IO32.EXE`. It reads and writes I/O ports through commands DC and DD. **Do not write to ports you do not know.**
 - `D2 00` draws a test picture without using the detector or the scan. If it is displayed correctly, image memory and display work, and the fault is in the scan or the signal. *[F: F6383; that it separates the two is I]*
 - If the program hangs at picture commands, check port 150 bit 7 as above.
-- More: [NP GAL notes](../../GALs/NP/README.md), [NM GAL notes](../../GALs/NM/README.md#if-a-chip-fails).
+- More: [NP GAL notes](../../NP-image-memory/GALs/README.md), [NM GAL notes](../GALs/README.md#if-a-chip-fails).

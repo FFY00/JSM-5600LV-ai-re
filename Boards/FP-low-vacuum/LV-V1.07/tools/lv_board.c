@@ -1,6 +1,6 @@
 /* JSM-5600 LV board (FP) and a simple model of the needle valve, gauge and chamber, on the H8/338
-   core in ../../Tools. Build: gcc -O2 -shared -fPIC -o lv_board.so lv_board.c -lm ; driven by lv_sim.py.
-   Adapted from LV/V1.04/tools: same model, V1.07 addresses.
+   core in ../../../../Tools. Build: gcc -O2 -shared -fPIC -o lv_board.so lv_board.c -lm ; driven by lv_sim.py.
+   Adapted from Boards/FP-low-vacuum/LV-V1.04/tools: same model, V1.07 addresses.
 
    REAL: the firmware. FROM THE SCHEMATIC (sheet 60): servo law, limit window, vent comparator,
    the LIMIT flip-flop, the scaling of the four A/D inputs. INVENTED: how fast the needle moves and the
@@ -9,7 +9,7 @@
    The core only knows timer modes used by EVAC, so TMR0 and TMR1 are done here as this firmware
    sets them: cleared on compare B (FF, 256 counts), phi/1024 and phi/64. */
 #include <math.h>
-#include "../../../Tools/h8338.h"
+#include "../../../../Tools/h8338.h"
 typedef struct {
   double needle;               /* needle position in DAC codes, 0-255 */
   double slew;                 /* needle speed, codes/s */

@@ -43,7 +43,7 @@ Chip U16, board FH. The version record says 2.07, 2001-04-10.
 **Yes, as a reversible test, not as a proven fix.** Nothing in the good half contradicts it.
 
 - **6 OFF** in either case. In the good half, S2-6 only affects the front panel LV switch.
-- **5 OFF** only if no airlock cable is on FH11. In the 2022 video FH11 has no plug ([picture](../../sem-ffy00-fh11-2022.png)), so this probably applies. Check with the power off that it is still empty.
+- **5 OFF** only if no airlock cable is on FH11. In the 2022 video FH11 has no plug ([picture](../../../sem-ffy00-fh11-2022.png)), so this probably applies. Check with the power off that it is still empty.
 - **1 and 7 ON** for LV hardware and two-wire switches. A wrong S2-7 stops the self-test with 0C or 0E, and S2-1 without LV hardware gives 0D or 0E.
 
 If it still stops, note the time from LD3 on and which LEDs were lit.
@@ -79,7 +79,7 @@ Only from the good half, and not complete:
 
 - New state numbers (15, 16, 17, 18 and 20, in hex) and new sequence code around them (2158–2324, 29CE–2B9A).
 - The routine for state 6, EVAC LOCK, is reordered (38D4–3B48).
-- **New vent option** (40B6–436C): VV4, V2, VV3 and VV2 open, then V1. After a wait VV3 closes, after another VV2 closes, then V6 opens. EVAC sends 4311 just before VV2 opens and 4310 just before it closes. The LV board answers by opening its needle valve fully, then moving it back ([LV V1.07](../../LV/V1.07/2-operation.md)).
+- **New vent option** (40B6–436C): VV4, V2, VV3 and VV2 open, then V1. After a wait VV3 closes, after another VV2 closes, then V6 opens. EVAC sends 4311 just before VV2 opens and 4310 just before it closes. The LV board answers by opening its needle valve fully, then moving it back ([LV V1.07](../../FP-low-vacuum/LV-V1.07/2-operation.md)).
 - Messages 4320 and 4321 switch that option off and on, and only with S2-1 ON (8092–80B4, 9058–90CA). Not known: who sends them, and how the sequence is entered.
 - LV V1.07, HT V1.21 and EOS V1.34 start the transmitter again when they pass the turn after a message (driver state F0, then FC). The older programs do not, which was harmless in the HT test. In V2.07 that code is in a missing block, so it is unknown here.
 - New handling of host airlock requests, 78xx (82A8–82C4).

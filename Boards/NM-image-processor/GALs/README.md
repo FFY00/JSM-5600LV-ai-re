@@ -2,7 +2,7 @@
 
 The NM board carries the NEC V50 processor that runs the image system. Its GALs choose which chip the processor talks to, and time the 512 KB of working memory.
 
-**There is no schematic of this board.** The photo shows PP02181-4. Sheets 49 and 50 draw a later redesign. Pin names here come from the logic itself, from the ports the CPU program uses, and from signal names on those later sheets where the function is the same. Marks (D, F, P, S, I) are explained in the [index](../README.md#how-far-to-trust-each-statement).
+**There is no schematic of this board.** The photo shows PP02181-4. Sheets 49 and 50 draw a later redesign. Pin names here come from the logic itself, from the ports the CPU program uses, and from signal names on those later sheets where the function is the same. Marks (D, F, P, S, I) are explained in the [index](../../GALs.md#how-far-to-trust-each-statement).
 
 Full equations: [equations.txt](equations.txt). Pin names: [pins.json](pins.json).
 
@@ -30,7 +30,7 @@ Every port the program uses falls inside a decoded address, and no decoded port 
 | 170 | write | U22-14 | Probably the magnification latch (MAG_CS, to connector NM11) *[I]* |
 | 200 | read | U10-15 | Switch with the SCSI ID. The program inverts it before loading the SCSI chip *[F]* |
 | 202 | write | U10-17 | Serial line direction (COM_CTRL) *[I for the name]* |
-| 210–22F | both | On the [NP board](../NP/README.md) | Image system registers and display DACs |
+| 210–22F | both | On the [NP board](../../NP-image-memory/GALs/README.md) | Image system registers and display DACs |
 
 - U25 needs A10–A15 low, so the map does not repeat above 3FF.
 - U22 does not look at A7. Ports 100–17F therefore also answer at 180–1FF. The program does not use the copies.

@@ -1,11 +1,11 @@
-/* JSM-5600 HT I/O board (BJ) and a simple model of the gun, on the H8/338 core in ../../../Tools.
+/* JSM-5600 HT I/O board (BJ) and a simple model of the gun, on the H8/338 core in ../../../../Tools.
    Build: gcc -O2 -shared -fPIC -o ht_board.so ht_board.c -lm ; driven by ht_sim.py.
    The GUN (load current, filament threshold) is INVENTED so the firmware has something to read.
    Only firmware decisions and firmware timing are evidence.
    RS485 is modelled byte by byte: bytes from other boards arrive through the receive interrupt, and
    the board's own bytes come back to it (sheet 15, U27). The firmware switches its receiver off (SCR
    bit 4) while it sends, and bytes that arrive then are lost. */
-#include "../../../Tools/h8338.h"
+#include "../../../../Tools/h8338.h"
 typedef struct {
   int evac_ok;      /* 1 = HT READY contact closed on BJ1 */
   int fil_ok;       /* 1 = filament intact */

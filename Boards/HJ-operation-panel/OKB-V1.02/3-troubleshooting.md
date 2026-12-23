@@ -6,7 +6,7 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
 ## Test the panel with a terminal
 
-This separates the panel from the PC software. **Close `OKB.EXE` first**, because it keeps the port open even when it found no panel. Or connect another PC to socket Q+7. Use 9600 baud, 8 data bits, no parity, 1 stop bit, no handshake, and a terminal that shows and sends hex. [`okb_terminal.py`](5-protocol.md#use-this-panel-with-other-software) does all this and names every byte.
+This separates the panel from the PC software. **Close `OKB.EXE` first** if it is running, because it uses the port. If it found no panel, it has already ended by itself. Or connect another PC to socket Q+7. Use 9600 baud, 8 data bits, no parity, 1 stop bit, no handshake, and a terminal that shows and sends hex. [`okb_terminal.py`](5-protocol.md#use-this-panel-with-other-software) does all this and names every byte.
 
 | Do | Expect | Tests |
 |---|---|---|

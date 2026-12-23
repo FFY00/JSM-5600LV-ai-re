@@ -27,13 +27,13 @@ sequenceDiagram
 
 - The panel must answer an `FF` within 500 ms. If none of the 16 is answered, `OKB.EXE` ignores the panel until it is restarted. *[D: 402C70]* A panel switched on up to 15 s late was found, at 17 s it was not. *[E: `late`]*
 - **The older `OKB.EXE` of software 4.04 sends only one `FF`** and waits 0.5 s. *[D: 402CC0 in that file]* With it, a panel that is not ready at that moment stays dead.
-- **After a failed search `OKB.EXE` keeps the COM port open.** A terminal on the same PC cannot use it until `OKB.EXE` is closed. *[D]*
+- **After a failed search `OKB.EXE` ends by itself**, without a message, and the COM port is free again. *[D: 403D70; confirmed by running 5.26 and 4.04 under Wine]*
 - `OKB.EXE` can be restarted alone, from the menu of the SEMMGR32 icon next to the clock. *[I, not tried; see [PC programs](../../../Software/5.26/1-programs.md)]*
 - When `OKB.EXE` is closed it switches all LEDs off, except the green pair. *[D: 403050]* If it crashes, they stay as they were.
 - `OKB.EXE` only shows the version. It accepts any. *[D]*
 - If only the panel is switched off and on later, its keys work again, but its LEDs are wrong until each state changes. *[D, F: 0A48; I]*
 - No handshake lines are used. *[D: 404270; F]*
-- With `OKB=ON` and no panel, the start of the PC software probably takes about 10 s longer, because it waits for `OKB.EXE`. *[I]*
+- With `OKB=ON` and no panel, the start of the PC software takes longer, because it waits for `OKB.EXE`. Under Wine the main window came about 12 s later with a silent panel, and about 10 s later with a port that does not exist.
 
 ### Settings in `semmgr.ini`
 

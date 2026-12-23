@@ -279,6 +279,26 @@ If no row fits, the needle stays. So it also brakes while the pressure is still 
 - Targets 0 and 5 Pa read outside the learned table, so the first position is arbitrary too. *[F: V1.07 2E6C; E: small_targets]*
 - Targets above 270 Pa cannot be reached. The board accepts them and runs into the time limit. *[F; E: big_target]*
 
+## First jump of a search
+
+`begin_regulation` goes through these rules when 7101 0001 arrives:
+
+| Case | Needle |
+|---|---|
+| Target 1 Pa | To 0, and EVAC is asked to close VV2 |
+| Pressure within 5 Pa of the target | Stays |
+| Target 2 to 13 Pa, pressure less than 8 Pa away | To 10, unless something was learned |
+| A learned position fits | There |
+| Otherwise | To the position in `PA_OF_POSITION` |
+
+If EVAC reports VV2 closed, every start first asks to open it.
+
+**Which learned position fits:** targets that are multiples of 5 read their own entry (135, 145 and so on read the entry 5 Pa lower). Other targets search all 50 entries for a gauge code from 4 below to 6 above their own.
+
+**Where results are stored:** multiples of 5 in their own entry. Other targets in entries 39 to 49, the newest in 39. The others move down until the first of these: an entry with exactly the same gauge code, or an empty one. If all 11 are full, one with a code less than 7 away is dropped, or else the oldest. The PC software saves these as `USER1` to `USER11`.
+
+*[F: V1.07 1ED2–2110, 2E6C–3136; E: first_jump, learn_free, small_targets]*
+
 ## Code that does nothing
 
 | What | Remark |

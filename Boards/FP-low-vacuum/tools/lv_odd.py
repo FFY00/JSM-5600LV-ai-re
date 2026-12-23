@@ -96,6 +96,20 @@ def odd_targets(b):
     b.lv(); r=[]; b.host('71020001'); t=0x3E44 if b.new else 0x3ADE
     for start,pa in ((0,136),(40,136),(40,183),(100,183),(200,136),(200,175)):
         b.host('7106%04X'%start); b.run(25); g=b.m(0xF83E); now=b.rom[t+2*g]<<8|b.rom[t+2*g+1]; b.auto(pa); b.run(0.2); b.say('needle %d (%d Pa), target %d Pa: needle to %d'%(start,now,pa,b.pos)); b.host('71000000')
+def first_jump(b):
+    "First needle position: learned entries, targets between them, and targets under 14 Pa"
+    b.lv(); t=0x3E44 if b.new else 0x3ADE; code=lambda pa:min(range(5,256),key=lambda g:abs((b.rom[t+2*g]<<8|b.rom[t+2*g+1])-pa)); g=code(33)
+    def go(pa,start=0):
+        b.host('7106%04X'%start); b.run(25); b.auto(pa); b.run(.2); p=b.pos; b.host('71000000'); return p
+    b.say('nothing learned: 33 Pa %d, 8 Pa from 0: %d, 8 Pa from 40: %d, 13 Pa from 0: %d'%(go(33),go(8),go(8,40),go(13)))
+    b.host('714027%02X63'%g,'free entry 39: gauge code of 33 Pa, position 99'); r=[]
+    for pa in (29,31,32,33,34,36,37,38): r.append('%d Pa: %d'%(pa,go(pa)))
+    b.say('learned 33 Pa at 99 (gauge code %d): '%g+', '.join(r)+'. Codes: '+', '.join('%d'%code(p) for p in (29,31,32,33,34,36,37,38)))
+def learn_free(b):
+    "Settling at values between the fixed ones: where they are kept"
+    b.lv()
+    for pa in (33,48,71,34):
+        b.auto(pa); b.settle(); b.host('71000000'); b.say('settled at %d Pa: entries 39 to 42 now %s'%(pa,[(b.m(0xF855+i),b.m(0xF887+i)) for i in range(39,43)]))
 def order_target_first(b):
     "Target sent before automatic, then start"
     b.lv(); b.host('71050032'); b.host('71000001'); b.host('71010001'); b.run(1); b.say('7185 %s, searching %d, target used %d'%(b.values('7185',0),b.searching,b.w(0xF842)))

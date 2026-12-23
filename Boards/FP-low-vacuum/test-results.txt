@@ -165,6 +165,22 @@ Made by tools/lv_odd.py (this board alone) and tools/lv_bus.py (with FIS V3.14, 
    both    unread messages: 0 bytes of 32
    both    step obeyed=True
 
+== first_jump: First needle position: learned entries, targets between them, and targets under 14 Pa
+   V1.04   nothing learned: 33 Pa 35, 8 Pa from 0: 10, 8 Pa from 40: 2, 13 Pa from 0: 10
+   V1.04   learned 33 Pa at 99 (gauge code 74): 29 Pa: 30, 31 Pa: 99, 32 Pa: 99, 33 Pa: 99, 34 Pa: 99, 36 Pa: 38, 37 Pa: 39, 38 Pa: 40. Codes: 65, 70, 72, 74, 76, 79, 81, 83
+   V1.07   nothing learned: 33 Pa 41, 8 Pa from 0: 10, 8 Pa from 40: 2, 13 Pa from 0: 10
+   V1.07   learned 33 Pa at 99 (gauge code 74): 29 Pa: 30, 31 Pa: 99, 32 Pa: 99, 33 Pa: 99, 34 Pa: 99, 36 Pa: 38, 37 Pa: 39, 38 Pa: 40. Codes: 65, 70, 72, 74, 76, 79, 81, 83
+
+== learn_free: Settling at values between the fixed ones: where they are kept
+   V1.04   settled at 33 Pa: entries 39 to 42 now [(76, 36), (0, 0), (0, 0), (0, 0)]
+   V1.04   settled at 48 Pa: entries 39 to 42 now [(95, 50), (76, 36), (0, 0), (0, 0)]
+   V1.04   settled at 71 Pa: entries 39 to 42 now [(125, 73), (95, 50), (76, 36), (0, 0)]
+   V1.04   settled at 34 Pa: entries 39 to 42 now [(76, 36), (125, 73), (95, 50), (0, 0)]
+   V1.07   settled at 33 Pa: entries 39 to 42 now [(72, 33), (0, 0), (0, 0), (0, 0)]
+   V1.07   settled at 48 Pa: entries 39 to 42 now [(95, 50), (72, 33), (0, 0), (0, 0)]
+   V1.07   settled at 71 Pa: entries 39 to 42 now [(125, 73), (95, 50), (72, 33), (0, 0)]
+   V1.07   settled at 34 Pa: entries 39 to 42 now [(76, 36), (125, 73), (95, 50), (72, 33)]
+
 ######## ON THE BUS
 
 == table_burst: The PC writes all 50 table entries at once, as at its start

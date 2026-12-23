@@ -19,7 +19,7 @@ ADC U57 ─ averaging RAM U46, U47 ─┬─ image memory U37 (addressed through
 
 | Step | Measure | Good | If not |
 |---|---|---|---|
-| 1 | NP8 pins 3 and 1 to 2 | +5 V and −5 V | [PS2 to PS4 and filter AF](../AA-power-supply/3-regulators.md#af-filter-board) |
+| 1 | NP8 pins 3 and 1 to 2 | +5 V and −5 V | [PS3 for +5 V, PS4 for −5 V, and filter AF](../AA-power-supply/3-regulators.md#af-filter-board) |
 | 2 | TM1 pin 2 to 1 | +5 V | Same |
 | 3 | +3.3 V at C140 | 3.3 V | Regulator U85 (MIC29150). Supplies the image memory U37 and probably U67 |
 | 4 | TP1 | The video, inverted, **half as large as at TP13 on DH**, because of 75 Ω at both ends of the cable *[S: 41, 53; C]* | NP5, cable from [DH12](../DH-video-control/README.md), U56, U55 |

@@ -540,6 +540,20 @@ def weak_backscatter():
     check('TOPO ends at gain 800 with relays 3', r[2, 0x90] == r[2, 0x80] == (0x800, 3))
 
 
+def relay_step_back():
+    "TOPO and COMPO: enough contrast already at the first gain with relays 1, but never with relays 5"
+    r = {}
+    for sig, name in ((3, 'COMPO'), (2, 'TOPO')):
+        for first in (True, False):
+            m = scene(20); m.signal = sig; m.reg[2].update({0xBD: 0, 0xBF: 8}); log = []
+            def line(p, dc, m=m, first=first, log=log):
+                k, g = m.reg[2].get(0xB0, 0) & 7, m.dac(2, 0xAC, 0); log.append(k); big = k == 1 and (first or g > 0x400) or k == 3
+                return bytearray(0x80 + ((i % 32 < 16) * 90 - 45 if big else 0) for i in range(2 * len(p)))
+            m.sp.line = line; send(m, [0x5C01], [0x5C04], [0x4402], [0x4F80 | sig], [0x8800, 0x300]); command(m, 0x5201); r[sig, first] = m.reg[2].get(0xB0, 0) & 7, m.dac(2, 0xAC, 0); print('    %s, contrast %s: ends with relays %d, gain %03X' % (name, 'at the first gain with relays 1' if first else 'with relays 1 above 400', *r[sig, first]))
+    check('enough at the first gain: back to relays 5, gain DFF', all(r[s, True] == (5, 0xDFF) for s in (2, 3)))
+    check('enough later: relays 1 stay', all(r[s, False][0] == 1 and r[s, False][1] >= 0x400 for s in (2, 3)))
+
+
 def flat_picture():
     "5201 on a picture without any detail, black (A/D FF) or white (A/D 00): time, result, and which searches run"
     import csv
@@ -637,8 +651,90 @@ def faults():
     check('no video: contrast and brightness at their ends, stigmator off the grid', r['no video, constant input'][3][0] > 0xFD0 and r['no video, constant input'][3][1] > 0xFD0 and abs(r['no video, constant input'][1][1] - 0x800) > 0xA0)
 
 
-ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_magnifications, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, flat_picture, signals, idle,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, sensor_error, dead_sensor_backscatter, bias_no_current, stigmator_chains, z_wrong_place, faults]
+class Direct:
+    """Runs single routines of the program, instruction by instruction, and the bus byte by byte."""
+    def __init__(d, m):
+        import csv, unicorn.x86_const as x
+        from board import TX, TX_READ, TX_WRITE
+        L = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'listings'); rows = lambda f: csv.DictReader(open(os.path.join(L, f)), delimiter='\t')
+        d.m, d.u, d.x, d.TX, d.RD, d.WR = m, m.u, x, TX, TX_READ, TX_WRITE
+        d.at = {r['name']: (int(r['address'], 16), int(r['seg:off'].split(':')[1], 16)) for r in rows('routines.tsv')}
+        d.var = {r['name']: 0x400 + int(r['offset'], 16) for r in rows('variables.tsv') if len(r['offset']) == 4}
+    def pc(d): return (d.u.reg_read(d.x.UC_X86_REG_CS) << 4) + d.u.reg_read(d.x.UC_X86_REG_IP)
+    def go(d, n=0): d.u.emu_start(d.pc(), 0x7F00, 0, n); return d.pc() == 0x7F00
+    def call(d, words):
+        a, off = d.at['send_%d_word%s' % (len(words), 's' * (len(words) > 1))]; sp = d.u.reg_read(d.x.UC_X86_REG_SP) - 4 - 2 * len(words)
+        d.u.mem_write((d.u.reg_read(d.x.UC_X86_REG_SS) << 4) + sp, struct.pack('<%dH' % (2 + len(words)), 0x7F00, 0, *words))
+        for r, v in (('SP', sp), ('CS', a - off >> 4), ('IP', off)): d.u.reg_write(getattr(d.x, 'UC_X86_REG_' + r), v)
+    def save(d): return d.u.context_save(), bytes(d.u.mem_read(0, 0x10000)), (d.m.sermask, d.m.dirs, d.m.rxbyte, d.m.bus)
+    def back(d, s): d.u.context_restore(s[0]); d.u.mem_write(0, s[1]); d.m.sermask, d.m.dirs, d.m.rxbyte, d.m.bus = s[2]
+    def due(d):
+        for v in ('report_ticks_4B', 'report_ticks_1E07'): d.u.mem_write(d.var[v], bytes(2))
+    def log_in(d):
+        for b in (None, None, None, 0xFA, 0xFB, 0x21, 0xFD, 0x20, 0x21, 0x24, 0xFE, 0x00): d.m.serial_in(b)
+    def turn(d):
+        """The board gets its turn, and its message is accepted. Returns the message, or None."""
+        a = d.m.serial_in(0x21)
+        for i in range(300):
+            x = d.m.serial_in(None); a += x
+            if not x and i > 2: break
+        if a[:1] == [0xF1]: d.m.serial_in(0x00)
+        for i in range(12): d.m.serial_in(None)                 # it hands on the turn and waits for the next board
+        if a[:1] != [0xF1]: return None
+        a = a[1:]; a = a[1:] if a[0] == 0 and len(a) > 1 and a[1] else a; return a[1:1 + a[0]]
+    def ring(d):
+        p, e, r = d.m.rb(d.RD), d.m.rb(d.WR), []
+        while p != e and len(r) < 9: n = d.m.rb(d.TX + p); r.append([d.m.rb(d.TX + (p + 1 + i) % 128) for i in range(n)]); p = (p + 1 + n) % 128
+        return r if p == e else None
+
+
+def send_race():
+    "A timed report comes while the main program is putting another message in the send queue"
+    m = scene(20); send(m, [0x4B80], s=1); d = Direct(m); d.log_in(); start = d.save(); by = lambda w: [b for x in w for b in (x >> 8, x & 255)]; res = {}
+    for words in ([0x5202], [0x9500, 0x0ABC], [0x1F01, 0x0A, 0xFF, 0xC8]):
+        n, c, broken = 0, {'both good': 0, 'one lost or mixed': 0, 'QUEUE BROKEN': 0}, []
+        while True:
+            m.bus = False; d.due(); m.u.mem_write(d.RD, bytes([5])); m.u.mem_write(d.WR, bytes([5])); d.call(words); end = False
+            for _ in range(n):
+                end = d.go(1)
+                if end: break
+            m.interrupt(0xFA)
+            if not end: d.go(100000)
+            r = d.ring(); k = 'both good' if r and len(r) == 2 and by(words) in r and any(x[:1] == [0x66] for x in r) else 'one lost or mixed' if r and all(len(x) in (4, 2 * len(words)) for x in r) else 'QUEUE BROKEN'
+            c[k] += 1
+            if k == 'QUEUE BROKEN': broken.append(n)
+            d.back(start); n += 1
+            if end: break
+        res[len(words)] = c, broken; print('    message of %d bytes, %d moments: ' % (2 * len(words), n) + ', '.join('%s %d' % x for x in c.items() if x[1]))
+    good = {}
+    for name, n in [('control', 0)] + [('broken', b) for b in res[1][1][::20]]:
+        for login in (False, True):
+            m.bus = False; d.due(); d.call([0x5202]); d.go(n) if n else 0; m.interrupt(0xFA); d.go(100000); ok = 0
+            for t in range(100):
+                if login and t == 20: d.log_in()
+                if t % 3 == 2: d.call([0x5D00]); d.go(100000)
+                a = d.turn()
+                if t % 3 == 2: ok += a == [0x5D, 0]
+            good.setdefault((name, login), []).append(ok); d.back(start)
+    for (name, login), v in good.items(): print('    %-8s 33 test messages in 100 turns%s: arrived right %s' % (name, ', new log-in after 20' if login else '', ' '.join(map(str, v))))
+    check('a 4-byte message keeps the queue whole, 2 and 8 bytes can break it', not res[2][1] and res[1][1] and res[4][1])
+    check('the control receives all, a broken queue does not recover, also not by a new log-in', all(min(v) == 33 if k[0] == 'control' else max(v) < 33 for k, v in good.items()))
+
+
+def report_queue_full():
+    "A timed report comes while the send queue is full, because the bus is silent"
+    r = {}
+    for name, vec, on in (('4B80 report', 0xFA, [0x4B80]), ('1E07 0000 report', 0xF8, [0x1E07, 0]), ('1E15 wobble', 0xF8, [0x1E15, 1]), ('1E16 wobble', 0xF8, [0x1E16, 1])):
+        m = scene(20); eos(m, sx=0x840, sy=0x840); send(m, on, s=1); d = Direct(m); m.bus = False; k = -1
+        while k != m.rb(d.WR): k = m.rb(d.WR); d.call([0x5202]); d.go(3000)
+        d.due(); m.u.mem_write(d.var['timeout_left'], bytes(2)); g = lambda: [m.u.reg_read(getattr(d.x, 'UC_X86_REG_' + x)) for x in ('AX', 'BX', 'CX', 'DX', 'SI', 'DI', 'BP', 'DS', 'ES')]
+        d.u.reg_write(d.x.UC_X86_REG_CS, 0); d.u.reg_write(d.x.UC_X86_REG_IP, 0x7F00); a = g(); m._irq(vec); r[name] = d.go(300000); same = a == g()
+        print('    %-17s %s' % (name, 'returns, the report is dropped, registers %s' % ('kept' if same else 'CHANGED') if r[name] else 'never returns: waits in the interrupt for room'))
+    check('4B80 report is dropped. 1E07 report and wobble hang', list(r.values()) == [True, False, False, False])
+
+
+ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_magnifications, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, relay_step_back, flat_picture, signals, idle,
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, sensor_error, dead_sensor_backscatter, bias_no_current, stigmator_chains, z_wrong_place, send_race, report_queue_full, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

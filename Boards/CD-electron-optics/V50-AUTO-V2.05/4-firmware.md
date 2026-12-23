@@ -36,6 +36,25 @@ The stack starts at 0040:6370 and grows down. The C library allows it 3,072 byte
 
 9600 baud, 8N1, board address **21**. A frame is `F1`, length, data, checksum. Words are sent high byte first. The frame is the same as in V1.24, without the `00` byte that V1.24 put after `F1`. It is also the same as in [HT](../../BJ-high-voltage/HT-V1.21/4-firmware.md#rs485) and EVAC. The [bus reference](../../../Communication/inter-board-bus/README.md) covers the turns, errors and all other boards. The queues hold 128 bytes each way. *[F: F9BA2, F9070, F94E0; E: `hung_blocks_bus`]*
 
+### Interrupts and the send queue
+
+Two timing faults were found on other boards ([ACU](../../AT-accessories/ACU-V1.08/4-firmware.md)). Checked here:
+
+**1. The send queue can break: yes.** Timer routines put their own messages in the same queue as the main program (F9070), and nothing locks it. If a report comes while the main program is writing a message, the two are written over each other. This is only possible while reports are on: after 4B80 (scan mode 0, about every 0.7 s), after 1E07 00xx, or during a wobble.
+
+| Message being written | Bad moments | Result |
+|---|---|---|
+| 2 bytes, such as 5202 | 46 of 123 instructions | 41 break the queue, 5 lose a message |
+| 4 bytes, the same length as a report | 76 of 157 | One message is lost or mixed. The queue survives |
+| 8 bytes | 136 of 225 | 131 break the queue, 5 lose a message |
+
+- **A broken queue does not recover.** In 100 turns of the bus, none of 33 new messages arrived right. The board sends old, mixed or empty messages instead. A new log-in does not help, because only the start-up routine (F9BA2) clears the queue. *[F; E: `send_race`]*
+- **It is rare.** The dangerous time is roughly 0.05 ms for a 2-byte message, against one report every 0.7 s: about 1 in 10,000 to 20,000 messages. *[C, rough: counted instructions, not measured times]*
+
+**A full queue does not stop this version.** If a report finds no room, it is dropped. V1.24 waits for room inside the interrupt and hangs. *[F: EDDD8; E: `report_queue_full`]*
+
+**2. A write to the wrong output: no.** That fault needs an interrupt that writes to the same bus as the main program. Here no interrupt routine calls the write routine of the column boards. The wobble only sends messages to EOS. All timer routines give back every register unchanged. *[F: all calls below the interrupt routines; E: `report_queue_full`]*
+
 ### Received: commands
 
 | Message | Effect | Answer |

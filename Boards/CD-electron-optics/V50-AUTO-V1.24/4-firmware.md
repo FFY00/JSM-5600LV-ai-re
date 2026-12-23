@@ -36,6 +36,25 @@ The stack starts at 0040:7830 and grows down. The C library allows it 8,192 byte
 
 9600 baud, 8N1, board address **21**. A frame is `F1`, length, data, checksum. Words are sent high byte first. The frames are the same as in [HT](../../BJ-high-voltage/HT-V1.18/4-firmware.md#rs485) and EVAC. The [bus reference](../../../Communication/inter-board-bus/README.md) covers the turns, errors and all other boards. The queues hold 128 bytes each way. *[F: FA0C2, F952C, F99B8; E: `hung_blocks_bus`]*
 
+### Interrupts and the send queue
+
+Two timing faults were found on other boards ([ACU](../../AT-accessories/ACU-V1.08/4-firmware.md)). Checked here:
+
+**1. The send queue can break: yes.** Timer routines put their own messages in the same queue as the main program (F952C), and nothing locks it. If a report comes while the main program is writing a message, the two are written over each other. This is only possible while reports are on: after 4B80 (scan mode 0, about every 0.7 s), after 1E07 00xx, or during a wobble.
+
+| Message being written | Bad moments | Result |
+|---|---|---|
+| 2 bytes, such as 5202 | 46 of 123 instructions | 41 break the queue, 5 lose a message |
+| 4 bytes, the same length as a report | 76 of 157 | One message is lost or mixed. The queue survives |
+| 8 bytes | 136 of 225 | 131 break the queue, 5 lose a message |
+
+- **A broken queue does not recover.** In 100 turns of the bus, none of 33 new messages arrived right. The board sends old, mixed or empty messages instead. A new log-in does not help, because only the start-up routine (FA0C2) clears the queue. *[F; E: `send_race`]*
+- **It is rare.** The dangerous time is roughly 0.05 ms for a 2-byte message, against one report every 0.7 s: about 1 in 10,000 to 20,000 messages. *[C, rough: counted instructions, not measured times]*
+
+**A full queue can stop this version for ever.** The 1E07 report and both wobble routines wait for room inside the timer interrupt. The timer has a higher priority than RS485, so nothing can empty the queue in the meantime. Only a reset helps. It needs a silent bus while one of these service functions is on. The 4B80 report is dropped instead, and V2.05 drops them all. *[F: ED62A, F43CA, F458A; E: `report_queue_full` shows the wait; I: the blocked RS485 interrupt, from the interrupt controller setting]*
+
+**2. A write to the wrong output: no.** That fault needs an interrupt that writes to the same bus as the main program. Here no interrupt routine calls the write routine of the column boards. The wobble only sends messages to EOS. All timer routines give back every register unchanged. *[F: all calls below the interrupt routines; E: `report_queue_full`]*
+
 ### Received: commands
 
 | Message | Effect | Answer |

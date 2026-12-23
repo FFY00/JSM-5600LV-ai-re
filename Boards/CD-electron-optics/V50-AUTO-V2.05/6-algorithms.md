@@ -62,7 +62,7 @@ Enough detail to write these functions again, or to predict what the program doe
 
 *[F: E72E1, E67A3, E66FE]*
 
-1. Brightness 800. Gain with relays 5: 100…E00 /40. If the swing is not reached, relays 1 and then 3 (from 800 up): 200…F80 /40. Then the same with larger groups. If all fail, gain 800.
+1. Brightness 800. Gain with relays 5: 100…E00 /40. If the swing is not reached, relays 1 and then 3 (from 800 up): 200…F80 /40. **If the first gain with relays 1 is already enough, it goes back to relays 5 with gain DFF** (COMPO does the same). *[F: E68AF] [E: `relay_step_back`]* Then the same with larger groups. If all fail, gain 800.
 2. Brightness: halve 200…F00, else step 200…E00 /10. That second search never runs, because the range starts at 200. *[E: `flat_picture`]*
 3. At slow scan (scan mode 2 or more) switch to the slow scan relays. Send contrast, brightness and gain (518x).
 

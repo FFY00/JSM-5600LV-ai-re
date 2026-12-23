@@ -171,7 +171,7 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 | CD3, CD4 | NM6 on the NP board, and other boards | RS485 |
 | CD5–CD9 | CF, CE, DH, option, CH | Shared bus |
 | CD10 | Power | 1: −5 V, 2: analog ground, 3: digital ground, 4: +5 V |
-| CD11 | DH13 | Video |
+| CD11 | DH13 | Video on pin 2, shield on pin 1. [A cable from before revision A of sheet 39 (1998-02-05) has it on pin 3](../../../Hardware/cables.md#signals), which is not connected here: no picture for the automatic functions *[S: 22, 39; effect I]* |
 | CD12 | Z sensor | 3: signal, 5: 2 V |
 | CD13 | CH11 | Scan pattern H and V |
 

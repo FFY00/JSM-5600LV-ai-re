@@ -286,8 +286,8 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 
 | Question | How to settle it |
 |---|---|
-| What is the processor clock, and how fast is Z really? They decide whether Z can [move to and fro](Boards/EF-motor-stage/STAGE-JV4.01/3-troubleshooting.md#z-moves-to-and-fro-around-the-target) at the end of a move | Time a slow and a fast Z move. Read the crystals |
-| Are the [calculated speeds](Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md#expected-speeds) right? | Watch the position while the stage runs far from everything |
+| What is the processor clock, and how fast is Z really? They decide whether Z can [move to and fro](Boards/EF-motor-stage/STAGE-JV4.01/3-troubleshooting.md#z-moves-to-and-fro-around-the-target) at the end of a move. **Upper bound now inferred:** IC6 is a 2 MHz part (`G65SC51PI-2`), so the EF processor bus is probably **≤ 2 MHz** ([motor-stage](Research/motor-stage.md#serial-chip-ic6)) *[I]* — the crystal read still gives the actual value | Time a slow and a fast Z move. Read the crystals |
+| Are the [calculated speeds](Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md#expected-speeds) right? Deben's Sprite manual now **supports** them: it gives 2.5 mm/s at speed code 255, against our calculated 2.55, and confirms the `mm/s` unit that was only inferred before ([motor-stage](Research/motor-stage.md#deben-sprite-manual-jv301)). Still unmeasured on this stage. | Watch the position while the stage runs far from everything |
 | Do the limit switches also stop the drive directly, without the program? The drawings and photos do not show it, see [limit switches](Boards/EF-motor-stage/STAGE-JV4.01/1-hardware.md#limit-switches) | [Test with a switch pressed by hand](Boards/EF-motor-stage/STAGE-JV4.01/3-troubleshooting.md#do-the-switches-also-work-without-the-program) |
 
 **EVAC-V2.01** — `Boards/FH-vacuum/EVAC-V2.01`

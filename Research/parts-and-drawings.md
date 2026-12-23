@@ -199,7 +199,7 @@ What the photos do show, all read from the picture:
 |---|---|---|
 | Main unit, JSM-5600LV | 100 ± 10 V, at most 30 A, 70 A at start, 3.0 kVA, 2 l/min water | [CAE](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600lv/293767930) |
 | Low vacuum unit | 100 ± 10 V, at most 10 A, 36 A at start, 1.0 kVA | Same |
-| Main unit, JSM-5600 | The same, but at most 25 A and 2.5 kVA | [CAE](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600/293823121), and two machines on Moov |
+| Main unit, JSM-5600 | 100 ± 10 V, at most 25 A, 70 A at start, 2.5 kVA, 2 l/min water | [CAE](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600/293823121), and two machines on Moov |
 | PC outlets | "AC100V 8A" on the first. The second is hidden by cables | Same CAE page |
 
 - The kVA values agree with [the manuals](../Documents/manuals.md#speed-and-limits). The currents at start are new here.

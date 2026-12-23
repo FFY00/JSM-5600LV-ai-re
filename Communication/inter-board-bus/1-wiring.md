@@ -30,7 +30,7 @@ Every bus connector has 3 pins, and all boards are wired the same way. *[S: 15, 
 | 2 | A (pin 6) | − | higher | A, or D+ |
 | 3 | B (pin 7) | + | lower | B, or D− |
 
-**Go by the pin number, not by + and −.** Some adapters also swap A and B. The wrong way round does no harm, it only shows nonsense. Swap the two wires then.
+**Go by the pin number, not by + and −.** On the adapter go by D+ and D−. Some makers swap the letters A and B, FTDI for one. The wrong way round does no harm, it only shows nonsense. Swap the two wires then.
 
 Wire colours in terminus' photos: brown, red, black on NM6, CD3 and FH6. Brown, white, black on CD4, AT2, FH7, BJ12 and FP6. *[P]*
 
@@ -43,7 +43,7 @@ Wire colours in terminus' photos: brown, red, black on NM6, CD3 and FH6. Brown, 
 | R10, 150 Ω | On a plug in BJ13 | Terminator, only without an LV board *[S: 12]* |
 
 - CD, FH, FP and AT have no such resistors. *[S: 19, 21, 44, 59, 62]*
-- **With an LV board the cable to FP6 takes the place of the plug.** No terminator was found on the drawings of FP. At 9600 baud and these cable lengths the bus should work without one. *[I]*
+- **With an LV board the cable to FP6 takes the place of the plug.** No terminator was found on the drawings of FP. **None is needed:** TI gives 200 kbit/s as the limit for short lines without one, and this bus has 9.6. *[[source](../../Research/communication.md#the-driver-chip-and-the-line)]*
 
 ## Driver chips and LEDs
 

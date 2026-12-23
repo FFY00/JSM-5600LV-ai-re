@@ -24,16 +24,16 @@
 
 ## Listen to the bus
 
-**You need** a USB to RS485 adapter, best an isolated one.
+**You need** a USB to RS485 adapter, best an isolated one. **Which one, where to connect and what to record: [practical guide](../../Research/communication.md#record-the-bus-a-practical-guide).** In short:
 
-1. **Remove its terminator** (120 Ω, often a jumper) and pull-up resistors, if you can. The bus has its own.
+1. **Remove its terminator** (120 Ω, often a jumper) and pull-up resistors, if you can. With 120 Ω the idle voltage falls from about 1.9 V to 0.09 V, and the chips promise a clear signal only from 0.2 V.
 2. **If the adapter has a "send enable" pin, tie it to "receive".** If not, never type in the terminal window.
-3. Power off. Connect in parallel with the cable:
+3. **Pull the mains plug.** Connect in parallel with the cable:
 
    | Adapter | Bus connector |
    |---|---|
-   | A, D+ | Pin 2 |
-   | B, D− | Pin 3 |
+   | D+ (often A) | Pin 2 |
+   | D− (often B) | Pin 3 |
    | GND | Pin 1 |
 
    Good places: **FP7** (free socket on the FP board), **AT3** (free, on the AT board), **CD4** when no AT board is fitted. No cable has to be removed there.
@@ -67,7 +67,7 @@ Run both in [`Tools`](../../Tools). The recorder needs `pyserial` and never send
 
 *From the [sample recording](listings/sample-capture.txt), made by the simulation.* The whole start-up list is in [scenarios.txt](listings/scenarios.txt) under `messages_terminus` and `start_filipe`.
 
-**The recorder has been tried only on simulated data.** An adapter adds a small load to the line. That is normally harmless. *[I]*
+**The recorder has been tried only on simulated data.** An adapter adds the load of one more board, at least 12 kΩ. That is harmless.
 
 ## Find the missing board
 

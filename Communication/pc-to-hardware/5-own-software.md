@@ -105,7 +105,7 @@ The start of 5.26 and 4.04 keeps this order. **After a restart of AUTO alone it 
 
 ### A bridge between JEOL's program and FIS
 
-A replacement for `wnaspi32.dll` can pass the commands on, for example to a Linux PC with the SCSI card. This has [worked on a real JSM-5600](6-real-recording.md), as far as its old FIS allowed. *[M]*
+A replacement for `wnaspi32.dll` can pass the commands on, for example to a Linux PC with the SCSI card. This has [worked on a real JSM-5600](6-real-recording.md), as far as its old FIS allowed. *[M]* **It must hand on the SCSI status,** else commands get lost. [The free driver iMekugi does not](../../Research/communication.md#imekugi-loses-commands).
 
 - **Pass on the SCSI status and all 18 bytes of sense data.** The library needs them for three things: `70 .. 06 .. 29` after power-on, and key 9 with code 81 (queue full) or 82 (no report), where it repeats the command. *[D: 10021475, 10021AEE]* Without them, commands get lost on Filipe's V3.14 without a message.
 - **Linux may take the power-on message itself** before the bridge starts. By the authors' report it did. Then the program does not ask EVAC for its state. **That does not stop the pumps,** the three messages are only questions.

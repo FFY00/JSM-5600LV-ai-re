@@ -15,7 +15,7 @@ What the web knows about JEOL's program for this family, the connection to the P
 | Point | Consequence |
 |---|---|
 | New PC with 32-bit Windows 7 | Realistic. Use a separate disk and keep the old PC until everything works |
-| 64-bit Windows | The JSM-6060 owner failed with it. Drivers for the SCSI cards exist, so the obstacle is probably ASPI *[I]*. [iMekugi](#aspi-replacements) may solve it, not tried by anyone we found |
+| 64-bit Windows | The JSM-6060 owner failed with it. Drivers for the SCSI cards exist, so the obstacle is probably ASPI *[I]*. [iMekugi](#aspi-replacements) may solve it, but only [after a change](communication.md#imekugi-loses-commands). Not tried by anyone we found |
 | Live picture | **Any adapter for black and white composite video should do.** The signal is a normal 525-line TV signal at 15.75 kHz by [JEOL's manual and our analysis](../Boards/NP-image-memory/GALs/README.md#tv-timing). Take it from VIDEO 2, the BNC socket. A small monitor there shows the picture without any PC |
 | No capture card | The program runs if the FlashPoint drivers are **not** installed. If they are installed without the card, it crashes |
 | Old FIS | Does not concern Filipe: V3.14 accepts the commands of 5.26 |
@@ -154,7 +154,7 @@ Source: [savagetaylor.com](https://www.savagetaylor.com/2018/02/11/scsi-on-windo
 
 | Program | Notes |
 |---|---|
-| [iMekugi](https://github.com/Tchan0/iMekugi), open source (GPL 3) | **The most promising.** A `wnaspi32.dll` for present Windows. Can also send the commands over the network to a Windows or Linux PC with the SCSI card, and can record them. Last change 2023. Not tried with a microscope |
+| [iMekugi](https://github.com/Tchan0/iMekugi), open source (GPL 3) | **The most promising, but [it loses commands unless it is changed](communication.md#imekugi-loses-commands).** A `wnaspi32.dll` for present Windows. Can also send the commands over the network to a Windows or Linux PC with the SCSI card, and can record them. Last change 2023. Not tried with a microscope |
 | [ForceASPI](https://radified.com/aspi/forceaspi.htm) | Installs Adaptec's own driver 4.60. Only for 32-bit Windows. **Works with a JSM-6060** |
 | FrogAspi | Old. Its site is gone by several reports |
 

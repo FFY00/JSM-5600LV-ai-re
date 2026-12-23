@@ -181,7 +181,9 @@ def read_text(f):
 
 def listen(port, save=None):
     import serial, time
-    p = serial.Serial(port, 9600, timeout=.02)
+    p = serial.Serial(timeout=.02); p.port, p.baudrate = port, 9600
+    p.rts = p.dtr = False                       # some adapters use RTS or DTR to switch their driver on
+    p.open(); p.reset_input_buffer()
     t0 = time.monotonic()
     while True:
         b = p.read(1)

@@ -1,0 +1,72 @@
+# Reverse engineering tools
+
+Tools that are not tied to one board. Board-specific parts live with the board, for example [`../EVAC/tools`](../EVAC/tools).
+
+| File | Use |
+|---|---|
+| `h8dis.py` | Disassembler for Hitachi H8/338 dumps (H8/300 instruction set) |
+| `h8pseudo.py` | Turns the same dumps into rough pseudo-C. A reading aid, not compilable |
+| `h8dis_check.py` | Compares a listing with rizin's H8/300 disassembler |
+| `h8338.h` | H8/338 emulator core, in C. Needs a small board file |
+| `isz_extract.py` | Unpacks InstallShield 3 archives (`.z`), as used by the JEOL PC software |
+
+Python 3 is enough for all but two: `h8dis_check.py` needs `rizin`, and the emulator needs a C compiler. Ghidra and REA do not support this processor.
+
+## Disassemble a dump
+
+Run from this folder. Only the first 48 KB of a dump is read, because the rest is filler.
+
+```bash
+python3 h8dis.py ../Firmware/BJ/HT-BJ-U21-V1.18-PS00010.bin /tmp/ht.asm
+```
+
+```bash
+python3 h8pseudo.py ../Firmware/BJ/HT-BJ-U21-V1.18-PS00010.bin /tmp/ht.c
+```
+
+```bash
+python3 h8dis_check.py /tmp/ht.asm ../Firmware/BJ/HT-BJ-U21-V1.18-PS00010.bin
+```
+
+`h8pseudo.py` takes an optional third file with names, one `hexaddress name` per line.
+
+Code is found by following the vector table, calls, jump tables and the usual start of a routine. Anything not reached is printed as `.data`, so look there for missed code.
+
+**Checked against rizin, with no differences in operation, registers or branch targets:**
+
+| Dump | Instructions |
+|---|---|
+| FH-U16 (EVAC) | 12,865 |
+| CD-U17 (EOS) | 13,920 |
+| FP-U9 (LV) | 5,480 |
+| BJ-U21 (HT) | 4,716 |
+
+## Emulate a dump
+
+`h8338.h` has the processor and the few peripherals the EVAC firmware needs. The comment at its top lists what is missing. A board file supplies the ports, the A/D inputs and anything connected to them:
+
+```c
+#include "h8338.h"
+static void board_reset(void){}
+static u8   board_read(u16 a,u8 v){ return a==0xFFB6||a==0xFFB7 ? 0xff : v; }  /* P3 and P4 high */
+static void board_write(u16 a,u8 v){ if(a==0xFFB2&&M[a]!=v) lg(1,M[a],v); }    /* log changes of P1 */
+static void board_step(void){}
+static void board_time(void){}
+static int  board_adc(int ch){ return 128; }
+```
+
+```bash
+gcc -O2 -shared -fPIC -o board.so board.c
+```
+
+Load it from Python with `ctypes`: `emu_init(rom, size)`, `emu_run(seconds)`, `emu_peek(address)`, and `emu_bad()`, which is not 0 after an unknown instruction. `emu_run` and `emu_now` work in `double`. [`evac_board.c`](../EVAC/tools/evac_board.c) and [`evac_sim.py`](../EVAC/tools/evac_sim.py) are a complete example.
+
+Only the EVAC firmware has been run in depth. Other boards will probably need more peripherals, such as serial receive.
+
+## Unpack an InstallShield archive
+
+The output folder must exist. All files are listed, but only programs, DLLs and text-like files are written.
+
+```bash
+python3 isz_extract.py "../../Software/JSM-5610LV-software/5610E_Ver526/sem.z" /tmp/sem
+```

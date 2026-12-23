@@ -33,12 +33,12 @@ All are more than 20 years old. The ones that carry ripple or sit near heat go f
 
 | Order | Place | Parts |
 |---|---|---|
-| 1 | LV power box | C1 10,000 µF 50 V, C2 6,800 µF 50 V. C1 can [destroy driver U5 on FH](../Boards/FP-low-vacuum/unit-wiring.md#vv3-overloads-its-driver) |
-| 2 | Across valve V8 (F±6) | C1 22,000 µF 50 V |
+| 1 | LV power box | LV-box C1 10,000 µF 50 V, C2 6,800 µF 50 V. LV-box C1 can [destroy driver U5 on FH](../Boards/FP-low-vacuum/unit-wiring.md#vv3-overloads-its-driver) |
+| 2 | Across valve V8, on its own plug F±6 | V8 capacitor (C1 on sheet 43), 22,000 µF 50 V |
 | 3 | AC, AD, AE | [All large ones](../Boards/AA-power-supply/3-regulators.md): 6,800 µF 35 V and 50 V, 3,300 µF 80 V |
 | 4 | Switching supplies PS1 to PS5 | Inside the supplies, not on the drawings |
 | 5 | BJ, BH | [List](../Boards/BJ-high-voltage/circuits.md#parts-that-age) |
-| 6 | Reset delays | BJ C4 47 µF 25 V, FH C19, C20 220 µF 10 V, CD C4 47 µF 25 V, BJ C47 220 µF 10 V |
+| 6 | Reset delays | BJ C4 47 µF 25 V, FH C19, C20 220 µF 10 V, CD C4 47 µF 25 V, BJ C47 220 µF 10 V, FP C44 220 µF 10 V |
 | 7 | CE, CF, CH, DH, CD, NP, FH | 220 µF 10 V, 100 µF 25 V, 220 µF 25 V, 47 µF 100 V, [per board page](../Boards) |
 
 | Value | How many places | Replace with |

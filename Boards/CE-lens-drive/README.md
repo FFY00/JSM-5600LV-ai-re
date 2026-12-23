@@ -5,7 +5,9 @@ Drives the condenser and objective lenses, the stigmators, the autofocus coil an
 | Version | Drawing | Fitted to | Difference |
 |---|---|---|---|
 | PP02132-2 | PK02132, sheets 28–31 | JSM-5600 and 5600LV. Filipe and terminus *[P]* | Has gun alignment |
-| PP02137 | PK02137, sheets 24–27 | JSM-5500 and 5500LV | No gun alignment |
+| PP02132-2, the same board | PK02137, sheets 24–27 | JSM-5500 and 5500LV | Gun alignment parts not fitted |
+
+**The board number does not tell the two apart.** Sheet 24 names board PP02132-2 for the JSM-5500 too. Look for plug CE4 and the 2.2 Ω resistors R20, R30, R40, R50. Filipe's board has them. *[S: 24; P]*
 
 ## What is on the board
 
@@ -124,9 +126,9 @@ A stuck blanking line gives a dark image with a good HT, and strange gun alignme
 
 | Part | Value | Why |
 |---|---|---|
-| R1, R4, R5, R6 | 3.3 Ω 5 W | Run warm all day. Check solder joints |
+| R1, R4, R5, R6 | 3.3 Ω 5 W | Run warm all day. Check solder joints. On Filipe's board they sit on the solder side, so their places on the front look empty *[P]* |
 | R20, R30, R40, R50 | 2.2 Ω 3 W | Same |
-| C1, C10, C11 | 10 µF 35 V | Across the lens coils. A dry one lets the lens loop oscillate or hum *[I]* |
+| C1, C10, C11 | 10 µF 35 V, tantalum | Across the lens coils. Old tantalum capacitors tend to fail as a short *[I]*. **Use 50 V for C11:** it sits on the +24 V objective coil, and JEOL itself changed it to 50 V on the later sheet 26 *[S: 26, 30; P]* |
 | Capacitors in the supply table | | |
 | TR1–TR3 | 2SK405 | On a heat sink. Obsolete. A replacement needs a similar gate threshold, because the op amps can give only about 4 V *[I]* |
 | U9, U16, U35 | TA7272 | Power op amps. Obsolete |

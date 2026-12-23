@@ -50,7 +50,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | Bias pots | 12: coarse with 3, 2, 1 | 16: coarse with 6, 5, 4 | [Unknown](../Boards/BJ-high-voltage/circuits.md#connectors) |
 | Wires at BJ | 12: W203, W204 | 3: W189, W198, W312 | Sheet 3 |
 | TM1–TM2 on DH | 3: fitted | 39: crossed out | Unknown |
-| ACU supply AC10 | 61: AT20 | 67, 74: AT8 | The two sockets are probably joined *[I]* |
+| ACU supply AC10 | 61: AT20 | 67, 74: AT8 | The two sockets are joined on the board *[S: 65]* |
 | BCX number | 61: PK02610 | 67: PK02620 | PK02620. PK02610 is the motor stage |
 | NP4 partner of BCX | 67, 68: PK02182 | 49: PK02183 | Depends on the machine |
 | Motor stage mains | 76: plug "A5" | 76: text "A4, LV REMOTE" | [Look at the machine](options.md#motor-stage-supply) |
@@ -59,6 +59,12 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | Photo recorder transformer | 81: 28, 19, 9 V at 0.8 A | 90: 23.3, 16.2, 8.5 V at 1.4 A | Probably without and with load *[I]* |
 | LV reset sockets | 60: EP4, EP5 | 57: FP4, FP5 | The same parts |
 | FH11 | 43, 57: 15 pins | 46, 66: 10 pins | 10 pins *[P]* |
+| Source of CD10 | 23: "A15" | 6, 18: A-13. A-15 is the reset on CD2 | A-13 |
+| Reset source of the LV board | 57: BJ14 | 60: "FH15" | The same line: FH15 feeds BJ15, which is joined to BJ14 |
+| ACU plug AT10 | 63: "ES4" | 74, 75: ES5 | ES5 |
+| ES1 | 75: "PK02330" | 74: PK02320 | PK02320 |
+| Source of LN18, photo recorder reset | 84: NM5 | 81: NM8 | NM8 |
+| Plugs called F5 and F6 | 43: DP thermostat and V8 capacitor | 58: VV3, and a mains plug marked F6 or F8 | Different plugs with the same name. [How to tell them apart](../Boards/FP-low-vacuum/unit-wiring.md#measure-the-coil-and-the-capacitor) |
 | Wire numbers W312, W317 | Used twice | | [Grounding](grounding.md#unclear-on-the-drawings) |
 | Backscatter board | 41, 42: PK01251 | 69 to 71: PK02251 | PK02251 |
 | Sheet 58 title | "5800-LV" | Index: 5600-LV | 5600-LV |

@@ -105,10 +105,10 @@ All of them still start correctly at power-on, because each board has its own re
 | CD, EOS | U1 PST518 with C4 47 µF 25 V | none |
 | CD, AUTO | U76 | none |
 | BJ | R10 10 kΩ and C4 47 µF 25 V, no reset chip | none |
-| FP | See [LV hardware](../Boards/FP-low-vacuum/LV-V1.07/1-hardware.md) | S1 |
+| FP | R47 10 kΩ and C44 220 µF 10 V, no reset chip. [More](../Boards/FP-low-vacuum/LV-V1.07/1-hardware.md) | S1 |
 | NP | See [FIS hardware](../Boards/NP-image-memory/FIS-V3.14/1-hardware.md) | |
 
-**BJ depends on C4 alone.** If C4 dries out, the reset at power-on gets too short, and the HT program may not start reliably. *[S: 15; I]*
+**BJ depends on C4 alone, and FP on C44.** If that capacitor dries out, the reset at power-on gets too short, and the program may not start reliably. *[S: 15, 60; I]*
 
 S3 on FH works only on FH itself. It does not pass the reset on to BJ or FP. *[S: 44]*
 

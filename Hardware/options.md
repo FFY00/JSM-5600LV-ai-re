@@ -131,8 +131,13 @@ scan oscillators U15 on PRD-2 ─ two PK03020 amplifiers ─ yoke VX1
 
 | Connector | Pins | To |
 |---|---|---|
-| LN18 | Reset, 3 +5 V, 2 reset | NM8 |
-| LN15, LN17 | RS485 | NM6, and on to AT2 |
+| LN18, LN21 | Reset, 3 +5 V, 2 reset. Joined | NM8 |
+| LN15, LN17 | RS485. Joined | NM6, and on to AT2 |
+| LN19 | 3 external photo switch, 2 0 V | |
+| LN16 | 3 +5 V logic, 1 0 V | LP9 |
+| LN25 | 3 +24 V, 1 0 V | LP6 pins 2, 1 |
+| LN6 | 6, 3 +15 V. 5, 2 0 V. 4, 1 −15 V | LP6 pins 8 to 3 |
+| LN13 | 4 +5 V analogue, 3 0 V, 1 −5 V analogue | LP2 |
 | LN14 | Stored image, same pins as [NP6](../Boards/NP-image-memory/image-circuits.md#connectors) | NP6 |
 | LN12 | Live video, 75 Ω | NP21 since revision C (2000-07-07). Before that DH14 |
 | LN9 | 4 +24 V, 2 shutter, 1 0 V. 8, 7 contrast. 9, 10, 5 brightness | Photo panel, camera L3 |
@@ -174,9 +179,15 @@ The regulators are on the chassis, each on a three-wire plug. **78xx: 1 in, 2 co
 | VR1 to VR16 | Length and height of each scan speed |
 | VR17, VR22, VR23, VR24 | Oscillator level and size |
 
-S1 to S4 are test switches: resets and a fast 2 ms scan. **Leave them OFF.** Test points: TP1 horizontal and TP2 vertical oscillator, TP3 horizontal after correction, TP4 video, TP5 grid G1.
+S1 to S4 are test switches: S1 and S2 reset the scans, S3 gives a 2 ms line, S4 a 2 s picture. **Leave them OFF.** Test points: TP1 horizontal and TP2 vertical oscillator, TP3 horizontal after correction, TP4 video, TP5 grid G1.
 
-Large parts that age: seven smoothing capacitors 6,800 µF (one 50 V, the rest 35 V), C75 and C76 220 µF 50 V.
+**The recorder must match the image board.** Revision J of PRD-2 (2000-07-09) changes the line times for the new board PP02183-1, the one in Filipe's machine: R33 and R34 out, R53 332 kΩ and R56 56.2 kΩ in. An older recorder on that board would draw a wrong picture width at some speeds *[S: 87; effect I]*. The plug NP6 also moved to the left edge of the board. *[S: 83]*
+
+**LN18 and LN15 have the same shape.** One is reset, the other the bus. A handwritten note on sheet 84 says to exchange the two cables, "just for length". It means the cables, not the signals *[I]*. Check both ends before plugging in.
+
+It resets itself at power-on with a 10 kΩ resistor (R16 or R18, unclear on the print) and C85 47 µF 25 V.
+
+Large parts that age: six smoothing capacitors 6,800 µF (C22 50 V; C2, C7, C12, C17, C27 35 V), C75 and C76 220 µF 50 V.
 
 ## Scan rotation SRT
 

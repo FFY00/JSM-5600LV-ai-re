@@ -40,7 +40,7 @@ Mains from the main power unit (TM1) ─ breaker NB1, 15 A ─┬─ RY1 ─ fil
 | RP2 does not run | RY4 and, 3 s later, RY2 pulled. Then F1 | The 24 V from FH10 3 and 2, then D2, R2 and C2. **RP2 does not need A-4 or RY1** |
 | RP2 runs, but its run signal is missing | RY5, coil in the RP2 return, contact to FH17 | Added in revision C (1997-10-16) |
 | Air enters RP2 all the time | F1 | With F1 blown, VV5 still works but RP2 stands still |
-| VV3 does not open | C1, R1, D1, the coil, and driver U5 on FH | See [below](#vv3-overloads-its-driver) |
+| VV3 does not open | LV-box C1, R1, D1, the coil, and driver U5 on FH | See [below](#vv3-overloads-its-driver) |
 | FT1 stays cold | RY1, RY3 and timer S2 must all be on | |
 
 **RP2 can be live while the rest of the LV box is dead, and the other way round.**
@@ -49,7 +49,7 @@ Mains from the main power unit (TM1) ─ breaker NB1, 15 A ─┬─ RY1 ─ fil
 |---|---|---|
 | RY1 | HE2, 100 V AC, from A-4 | Switches the three supplies |
 | RY2 | HE2, 24 V DC, from RY4 | RP2 and VV5 |
-| RY3 | HE2, 24 V DC, from FH12 2 and 1 | Foreline trap heater, in series with timer S2. Fed after RY1 |
+| RY3 | HE2, 24 V DC, from FH12 2 and 1 | Foreline trap heater, in series with timer S2. Fed after RY1. **The heater runs on mains. Driver U5 on FH carries only this coil** *[S: 46, 57, 58]* |
 | RY4 | H3Y-2 timer, 3 s, from FH10 | Switches RY2 on 3 s after the 24 V arrives. When it drops, it empties C2 through R3, 24 Ω 30 W |
 | RY5 | HE2, 100 V AC | Reports that RP2 has power |
 
@@ -71,21 +71,37 @@ RY5 shows that RP2 has mains voltage, not that the pump turns.
 
 ### VV3 overloads its driver
 
-C1 sits directly across the VV3 coil. When VV3 opens, C1 charges through D1, R1 (5 Ω), R37 (2.2 Ω on FH) and output 7 of driver U5 on FH.
+**Three sheets each have a C1, an R1 and a D1.** These pages say LV-box C1, R1 and D1 for sheet 58, V8 capacitor for C1 on sheet 43, and FH C1, R1 and D1 for sheet 45.
+
+LV-box C1 sits directly across the VV3 coil. When VV3 opens, it charges through LV-box D1, R1 (5 Ω), R37 (2.2 Ω on FH) and output 7 of driver U5 on FH.
 
 | | Value |
 |---|---|
 | Peak current through U5 | About 3 A *[C]* |
 | Time above 1.5 A, the rating of the driver | About 50 ms, at every opening *[C]* |
-| With a shorted C1 | About 3 A for as long as VV3 is on *[C]* |
+| With a shorted LV-box C1 | About 3 A for as long as VV3 is on *[C]* |
 
-**A leaky or shorted C1 can therefore burn U5, and also a new U5.** It is not known whether this happened on Filipe's machine. *[I]*
+**A leaky or shorted LV-box C1 can therefore burn U5, and also a new U5.** It is not known whether this happened on Filipe's machine. *[I]*
 
-Check it with the mains plug out: unplug F∓5, discharge C1, then measure
+### Measure the coil and the capacitor
 
-- C1: capacitance near 10,000 µF, no steady leakage
-- R1: 5 Ω. D1: conducts one way only
-- the VV3 coil, on the valve side of the plug. Measured at FH12 the capacitor falsifies the reading.
+**Mains plug out.** Discharge both capacitors through a resistor, and check with a meter that they are empty.
+
+| | VV3, plug F∓5 of the LV box | V8, plugs F±2 and F±6 of the vacuum wiring |
+|---|---|---|
+| The capacitor sits | On the box side of F∓5 | On its own plug, F±6 |
+| Unplugging F5 or F6 removes | **The coil.** The capacitor stays with the driver | **Only the capacitor.** The coil stays connected |
+| Coil alone | Valve half F+5, pins 2 (RD) and 1 (BN) | Valve half F-2, pins 2 (RD) and 1 (BK) |
+| Capacitor alone | Box half F-5, pin 2 +, pin 1 −. Unplug F±9 as well | Capacitor half F-6, pin 2 +, pin 1 − |
+| At the FH plug | FH12 8 and 7 always include the capacitor | FH13 3 (+) and 2 with F±6 unplugged: the coil, with diode D6 across it |
+
+*[S: 43, 57, 58]*
+
+- LV-box C1: near 10,000 µF. V8 capacitor: near 22,000 µF. Neither may leak steadily.
+- LV-box R1: 5 Ω. LV-box D1: conducts one way only.
+- RY3 coil: unplug FH12, cable side, pins 2 and 1. The value is not on the drawings. **Below about 450 Ω**, or the FT1 monitor on FH could not work. *[S: 46; C]* About 10 Ω is a fault.
+
+**Plug names repeat.** F5 on sheet 43 is the thermostat of the diffusion pump, and the LV box has a **mains** plug for VV5 marked F6 or F8 (unclear print). The plugs of VV3 and of the V8 capacitor have 2 pins (XLP02, XLR02). The mains plugs have 3 pins (350766, 350767).
 
 ## Cables
 

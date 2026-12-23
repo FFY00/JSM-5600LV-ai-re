@@ -126,7 +126,7 @@ A-15 to CD2, A-16 to NM8, A-17 to FH5, FH15 to BJ15, BJ14 to FP4. See [resets](p
 | V2 | 9 / 8 | WE / GY | F∓1 8 / 2 |
 | V1 | 7 / 6 | VT / BE | F∓1 7 / 1 |
 | V5 | 5 / 4 | GN / YW | F±2 6 / 5 |
-| V8 | 3 / 2 | OE / RD | F±2 2 / 1. C1, 22,000 µF, hangs on F±6 |
+| V8 | 3 / 2 | OE / RD | F±2 2 / 1. The V8 capacitor (C1 on sheet 43), 22,000 µF, hangs on F±6 |
 
 Each valve has a diode 4007 across it on the valve side. Measured one way round an ohmmeter shows the diode, so measure both ways and take the higher reading as the coil. *[S: 43; I]*
 

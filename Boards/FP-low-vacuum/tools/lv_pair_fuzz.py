@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Random orders for the LV board and EVAC V2.01 together: do both agree when things have calmed down?
-usage: lv_pair_fuzz.py [runs per version [first seed]] | cases
-cases: fixed questions instead: count_* (how often VV2 and VV3 switch), 1pa_* (status question in the 1 Pa setting)"""
+usage: lv_pair_fuzz.py [runs per version [first seed]] | cases [name]
+cases: fixed questions instead: count_* (how often VV2 and VV3 switch), 1pa_* and zero_steps (status question while VV2 is closed)"""
 import os, random, subprocess, sys, tempfile
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -44,16 +44,31 @@ def case(j):
     if k=='count_regulate': s.to_lv(); seg('30 Pa, 150 s',lambda:(s.auto(30),s.run(150))); seg('100 Pa, 100 s',lambda:(s.auto(100),s.run(100))); seg('1 Pa, after 20 s 30 Pa',lambda:(s.auto(1),s.run(20),s.auto(30),s.run(20)))
     if k=='count_vent_lv': s.to_lv(); seg('vent and pump in LV',pump)
     if k=='count_vent_hv': seg('vent and pump in HV',pump)
+    if k.startswith('zero_'):
+        s.to_lv(); s.host('71000000'); s.host('71060000'); s.run(15); s.host('711600FF'); s.run(5); st('manual 0, one more step down'); s.evac('63FF'); s.run(1); st('status question 63FF')
+        if k=='zero_steps':
+            for i in range(20): s.host('71160001'); s.run(.4)
+            st('20 steps up')
+        if k=='zero_1pa': s.auto(1); s.run(5); st('automatic 1 Pa')
+        if k=='zero_again': s.host('71060000'); s.run(3); st('manual 0 again'); s.host('7106000A'); s.run(5); st('manual 10')
+        if k=='zero_release': s.host('7103'); s.run(5); st('release 7103')
+        if k=='zero_vent': pump(); st('vented and pumped')
+        if k=='zero_hv': s.press(); ready(0); s.press(); ready(1); s.run(3); st('HV and back')
+        s.auto(30); s.run(45); st('automatic 30 Pa')
+        if k=='zero_long': s.run(290); st('335 s'); o.append('LV sent 710A (time limit): %s'%bool(s.got('710A')))
     if k.startswith('1pa_'):
         s.to_lv(); s.auto(1); s.run(8); st('1 Pa'); s.evac('63FF'); s.run(1); st('status question 63FF')
         if k=='1pa_manual': s.host('71000000'); s.host('7106003C'); s.run(20); st('manual position 60')
+        elif k=='1pa_release': s.host('7103'); s.run(5); st('release 7103')
+        elif k=='1pa_again': s.host('71000000'); s.host('71060000'); s.host('71060000'); s.run(3); s.host('7106000A'); s.run(5); st('manual 0 twice, then 10')
+        elif k=='1pa_vent': pump(); st('vented and pumped')
         else: s.auto(30); s.run(60); st('automatic 30 Pa')
     return ['== %s %s'%(v,k)]+o
 if __name__=='__main__':
-    fixed=sys.argv[1:]==['cases']; f0=int(sys.argv[2]) if len(sys.argv)>2 else 0; n=0 if fixed else int(sys.argv[1]) if len(sys.argv)>1 else 24; d=tempfile.mkdtemp(prefix='lvpair_'); cc=lambda o,c:subprocess.run(['gcc','-w','-O2','-shared','-fPIC','-o',o,c,'-lm'],check=True); e=os.path.join(d,'ev.so'); cc(e,os.path.join(ROOT,'Boards/FH-vacuum/EVAC-V2.01/tools/evac_board.c')); J=[]
+    fixed=sys.argv[1:2]==['cases']; only=fixed and len(sys.argv)>2 and sys.argv[2]; f0=int(sys.argv[2]) if len(sys.argv)>2 and not fixed else 0; n=0 if fixed else int(sys.argv[1]) if len(sys.argv)>1 else 24; d=tempfile.mkdtemp(prefix='lvpair_'); cc=lambda o,c:subprocess.run(['gcc','-w','-O2','-shared','-fPIC','-o',o,c,'-lm'],check=True); e=os.path.join(d,'ev.so'); cc(e,os.path.join(ROOT,'Boards/FH-vacuum/EVAC-V2.01/tools/evac_board.c')); J=[]
     for v in lv_odd.ROM: so=os.path.join(d,v+'.so'); cc(so,os.path.join(lv_odd.H,'..','LV-'+v,'tools','lv_board.c')); J+=[(v,so,e,i+f0) for i in range(n)]
     if fixed:
-        J=[(v,os.path.join(d,v+'.so'),e,k) for v in lv_odd.ROM for k in ('count_change','count_regulate','count_vent_lv','count_vent_hv','1pa_manual','1pa_auto')]
+        J=[(v,os.path.join(d,v+'.so'),e,k) for v in lv_odd.ROM for k in ('count_change','count_regulate','count_vent_lv','count_vent_hv','1pa_manual','1pa_auto','1pa_release','1pa_again','1pa_vent','zero_steps','zero_1pa','zero_again','zero_release','zero_vent','zero_hv','zero_long') if not only or k.startswith(only)]
         with ProcessPoolExecutor(12) as x:
             for o in x.map(case,J): print('\n   '.join(o),flush=True)
         sys.exit()

@@ -36,7 +36,7 @@ sequenceDiagram
   E->>L: 6303 EVAC, 6304 HT READY
   PC->>L: 7100 01 automatic, 7105 target, 7101 01 start
   L-->>PC: 7107 pressure, 7108 direction, 7186 position
-  L->>E: 7104 0001 close VV2 (only for the 1 Pa setting)
+  L->>E: 7104 0001 close VV2 (1 Pa setting, or manual position 0 twice)
   E->>L: 7104 0004 VV2 closed
   PC->>E: 4400
   E->>L: 4402 HV mode
@@ -109,9 +109,23 @@ Tested against EVAC V2.01, because the V2.07 dump is incomplete.
 | HV requested while already in HV | EVAC sends 4404. This board believes it is in LV | E: `repeat_hv` |
 | EVAC is asked for its status (63FF) in the seconds between 4404 and the real change | EVAC answers 4402. This board is still idle at HT READY | E: `poll_midway` |
 | This board restarts alone while in LV | It waits for a 4404 that EVAC does not repeat by itself | F: EVAC V2.01 7146, 1722 |
-| Status question 63FF while VV2 is closed for the 1 Pa setting. The PC side asks it at every program start | EVAC answers 4404, and this board takes that as "VV2 is open". **Manual steps then no longer open VV2:** the needle moves, the pressure stays at the bottom. Starting an automatic pressure, releasing a lock (7103), venting, or HV and back all open it again | E: `lv_pair_fuzz.py` 1pa_manual, 1pa_auto |
+| Status question 63FF while this board has VV2 closed (1 Pa setting, or manual position 0 asked twice). The PC side asks it at every program start | EVAC answers 4404, and this board takes that as "VV2 is open". **VV2 then stays closed:** the needle moves, the pressure stays at the bottom | E: `lv_pair_fuzz.py` 1pa_*, zero_* |
 
-In every case but the last the next 63FF to EVAC, or switching to HV and back, puts it right. *[F: EVAC V2.01 7164–7174; E: `repeat_lv`]*
+In every case but the last, the next 63FF to EVAC, or switching to HV and back, puts it right. *[F: EVAC V2.01 7164–7174; E: `repeat_lv`]*
+
+**Getting VV2 open again.** This always works: choose 1 Pa, then the pressure you want. HV and back works too, but VV2 then opens with the needle where it is, so expect a pressure jump if it is far open.
+
+| Tried after the status question | VV2 was closed for 1 Pa | VV2 was closed by manual position 0 |
+|---|---|---|
+| Manual steps up | Stays closed | Stays closed |
+| Automatic pressure from 10 Pa up | Opens | **Stays closed.** The needle opens to about 205, then the time limit stops it |
+| Release (7103) | Opens | Stays closed |
+| Vent and pump | Stays closed until the next automatic pressure | Stays closed |
+| 1 Pa, then another pressure | Opens | Opens |
+| Manual position 0 asked twice, then 3 or more | Opens | Opens |
+| HV and back | Opens | Opens |
+
+*[E: `lv_pair_fuzz.py` cases, both versions with EVAC V2.01]*
 
 The LV button on the panel cannot cause the first two, because EVAC always asks for the opposite of the present mode. A PC command can. *[F: EVAC V2.01 1404–1414, 6D7C–6DC0]*
 

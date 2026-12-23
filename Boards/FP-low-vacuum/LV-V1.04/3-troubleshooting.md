@@ -41,7 +41,7 @@ Find the symptom, measure what the third column says, then follow the last colum
 | Display frozen, buttons ignored, it worked a moment ago | **One bad gauge reading can suspend the board for good,** [see below](#display-frozen-and-the-buttons-do-nothing) | TP4 while you move the gauge cable | Steady, under 4.1 V | FP3, cable F-37, gauge PI4, +12 V |
 | Pressure too high, TP2 between 0.25 and 0.35 V | Air from elsewhere. The needle often stops at position 1 to 5, not at 0 *[E: `leak_floor_all`]* | Pressure with VV2 closed (1 Pa setting) | Falls to the end of the scale | Leak, RP2, VV3, foreline trap |
 | Pressure too low, TP2 above 3.5 V | No air comes in | LED VV2 on FH, then whether VV2 clicks | On, clicks | VV2 coil, inlet filter, needle |
-| After a restart of the PC program in the 1 Pa setting, manual steps move the needle but not the pressure. VV2 dark on FH | This board believes VV2 is open *[E: `lv_pair_fuzz.py` 1pa_manual]* | Start any automatic pressure from 10 Pa up | VV2 lights | Nothing is broken. [Why](2-operation.md#where-the-two-can-disagree) |
+| After a restart of the PC program the needle moves but the pressure stays at the bottom. VV2 dark on FH | This board had closed VV2 (1 Pa setting or manual position 0) and now believes it is open *[E: `lv_pair_fuzz.py` 1pa_manual, zero_steps]* | Choose 1 Pa, then the pressure you want | VV2 lights | Nothing is broken. [Why](2-operation.md#where-the-two-can-disagree) |
 | RP2 does not run | Its motor protector has tripped. *[M: 3-7 shows it for "the RP" without saying which. That RP2 has the same button is I]* | **First, with the key at OFF, press the manual reset button on the side of the RP2 motor housing** | RP2 starts and keeps running | It trips again: cold room, oil, motor. Never starts: relay RY2, fuse F1 and the 24 V from FH10 |
 | Pressure too low, VV2 dark on FH | The request to open VV2 was lost. Neither board repeats it *[E: `lost_vv2`]* | Start the same pressure again. The board repeats the request at every start | VV2 lights | Bus cables FP6, BJ13, BJ12 |
 | Several boards lost, or the same bus message repeats for ever | **A hung LV program blocks the bus** *[E: `lv_bus.py` hung]* | Press S1 on FP | The bus recovers within seconds | Supplies of FP, U9, clock X1 |
@@ -54,9 +54,14 @@ The tests are in [test-results.txt](../test-results.txt) and in the scenarios of
 
 ### PC says "VALVE CONTROL FAILURE"
 
-Software 5.26 and the original JSM-5600 software 4.04 both show it, for the same two reports of this board (registers 08 and 0C). *[D 4.04: JSM5000 4E90BD, 4E9205]*
+The same message has two causes. *[M: 3-61; PC software 5.26 shows it for both]*
 
-The motor cut-off tripped and the position was out of range (7109 0001). *[F: 2182; that this message shows that text is I, from M]*
+| Cause | From this board | LD1 | After OK |
+|---|---|---|---|
+| **Valve lock:** the motor cut-off tripped and the position was out of range | 7109 0001 | **On**, until the lock is released | The lock is released. Needle to position 100 (800 µm, about 100 Pa) or 220 (400 µm, about 235 Pa here, 250 Pa in the manual) |
+| **Time limit:** the search did not reach the pressure within 315 s | 710A | **Off** | Go to [automatic setting stops after 5 minutes](#automatic-setting-stops-after-5-minutes) |
+
+*[F: 2182, 710A; LD1 E: `limit`, `timeout`]* So look at LD1 before you click OK. For a lock:
 
 1. Note TP2 **before** you click OK. Clicking OK releases the lock and moves the needle to about 100 Pa or 250 Pa. *[M; F: 376A]*
 2. If TP2 is below 0.15 V or above TP1 all the time, repair that first. Releasing the lock then connects the motor with no cut-off. *[I; E: `limit_standing`]*

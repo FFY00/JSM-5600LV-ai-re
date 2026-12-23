@@ -32,6 +32,7 @@ For valves, pumps and pump-down, see [EVAC V2.01](../../FH-vacuum/EVAC-V2.01/REA
 
 9. **One bad gauge reading can stop pressure control until the next change to LV.** The display freezes and the buttons do nothing. *[E: [`vent_blip`](3-troubleshooting.md#display-frozen-and-the-buttons-do-nothing)]*
 10. **If this program hangs, it blocks the bus for all boards.** S1 on FP or a restart clears it. *[E: `hung`]*
+11. **After a restart of the PC program, valve VV2 can stay closed while this board believes it is open.** It happens if VV2 was closed at that moment (1 Pa setting or manual position 0). The needle moves, the pressure does not. Cure: choose 1 Pa, then the pressure you want. *[E: `lv_pair_fuzz.py`; [details](2-operation.md#where-the-two-can-disagree)]*
 
 ## How far to trust each statement
 

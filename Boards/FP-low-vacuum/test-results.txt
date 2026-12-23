@@ -347,14 +347,6 @@ lv_rules.py 12000: the control rules of code-reference.md against both programs,
    vent and pump in LV          VV2 off 1.7 s, VV3 off 1.8 s, VV4 on 5.0 s, VV4 off 92.3 s, VV3 on 96.6 s, VV3 off 142.9 s, VV3 on 147.2 s, VV2 on 147.3 s
 == V1.04 count_vent_hv
    vent and pump in HV          VV3 on 95.5 s, VV3 off 141.4 s
-== V1.04 1pa_manual
-   1 Pa                         VV2 closed, LV board believes closed, needle 10, 6 Pa
-   status question 63FF         VV2 closed, LV board believes open, needle 10, 5 Pa
-   manual position 60           VV2 closed, LV board believes open, needle 60, 1 Pa
-== V1.04 1pa_auto
-   1 Pa                         VV2 closed, LV board believes closed, needle 10, 6 Pa
-   status question 63FF         VV2 closed, LV board believes open, needle 10, 5 Pa
-   automatic 30 Pa              VV2 open, LV board believes open, needle 32, 31 Pa
 == V1.07 count_change
    power-on to HT READY         FT1 on 10.1 s, VV4 on 11.1 s, VV3 on 12.4 s, VV3 off 58.5 s
    HV to LV                     VV4 off 3.0 s, FT1 off 6.6 s, VV3 on 7.8 s, VV3 off 11.1 s, VV3 on 15.4 s, VV2 on 15.5 s
@@ -367,6 +359,26 @@ lv_rules.py 12000: the control rules of code-reference.md against both programs,
    vent and pump in LV          VV2 off 1.7 s, VV3 off 1.8 s, VV4 on 5.0 s, VV4 off 91.3 s, VV3 on 95.7 s, VV3 off 142.1 s, VV3 on 146.5 s, VV2 on 146.7 s
 == V1.07 count_vent_hv
    vent and pump in HV          VV3 on 96.0 s, VV3 off 141.9 s
+== V1.04 1pa_manual
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 6 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 5 Pa
+   manual position 60           VV2 closed, LV board believes open, needle 60, 1 Pa
+== V1.04 1pa_auto
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 6 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 5 Pa
+   automatic 30 Pa              VV2 open, LV board believes open, needle 32, 31 Pa
+== V1.04 1pa_release
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 6 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 5 Pa
+   release 7103                 VV2 open, LV board believes open, needle 100, 66 Pa
+== V1.04 1pa_again
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 6 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 5 Pa
+   manual 0 twice, then 10      VV2 open, LV board believes open, needle 10, 11 Pa
+== V1.04 1pa_vent
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 6 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 5 Pa
+   vented and pumped            VV2 closed, LV board believes open, needle 10, 1 Pa
 == V1.07 1pa_manual
    1 Pa                         VV2 closed, LV board believes closed, needle 10, 2 Pa
    status question 63FF         VV2 closed, LV board believes open, needle 10, 2 Pa
@@ -375,6 +387,92 @@ lv_rules.py 12000: the control rules of code-reference.md against both programs,
    1 Pa                         VV2 closed, LV board believes closed, needle 10, 2 Pa
    status question 63FF         VV2 closed, LV board believes open, needle 10, 2 Pa
    automatic 30 Pa              VV2 open, LV board believes open, needle 32, 31 Pa
+== V1.07 1pa_release
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 2 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 2 Pa
+   release 7103                 VV2 open, LV board believes open, needle 100, 65 Pa
+== V1.07 1pa_again
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 2 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 2 Pa
+   manual 0 twice, then 10      VV2 open, LV board believes open, needle 10, 11 Pa
+== V1.07 1pa_vent
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 2 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 2 Pa
+   vented and pumped            VV2 closed, LV board believes open, needle 10, 1 Pa
+== V1.04 zero_steps
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 3 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 2 Pa
+   20 steps up                  VV2 closed, LV board believes open, needle 20, 1 Pa
+   automatic 30 Pa              VV2 closed, LV board believes open, needle 55, 1 Pa
+== V1.04 zero_1pa
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 3 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 2 Pa
+   automatic 1 Pa               VV2 closed, LV board believes closed, needle 10, 1 Pa
+   automatic 30 Pa              VV2 open, LV board believes open, needle 32, 31 Pa
+== V1.04 zero_again
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 3 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 2 Pa
+   manual 0 again               VV2 closed, LV board believes closed, needle 0, 2 Pa
+   manual 10                    VV2 open, LV board believes open, needle 10, 11 Pa
+   automatic 30 Pa              VV2 open, LV board believes open, needle 30, 28 Pa
+== V1.04 zero_release
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 3 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 2 Pa
+   release 7103                 VV2 closed, LV board believes open, needle 100, 1 Pa
+   automatic 30 Pa              VV2 closed, LV board believes open, needle 147, 1 Pa
+== V1.04 zero_vent
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 3 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 2 Pa
+   vented and pumped            VV2 closed, LV board believes open, needle 0, 1 Pa
+   automatic 30 Pa              VV2 closed, LV board believes open, needle 55, 1 Pa
+== V1.04 zero_hv
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 3 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 2 Pa
+   HV and back                  VV2 open, LV board believes open, needle 0, 7 Pa
+   automatic 30 Pa              VV2 open, LV board believes open, needle 30, 28 Pa
+== V1.04 zero_long
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 3 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 2 Pa
+   automatic 30 Pa              VV2 closed, LV board believes open, needle 55, 1 Pa
+   335 s                        VV2 closed, LV board believes open, needle 205, 1 Pa
+   LV sent 710A (time limit): True
+== V1.07 zero_steps
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 1 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 1 Pa
+   20 steps up                  VV2 closed, LV board believes open, needle 20, 1 Pa
+   automatic 30 Pa              VV2 closed, LV board believes open, needle 55, 1 Pa
+== V1.07 zero_1pa
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 1 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 1 Pa
+   automatic 1 Pa               VV2 closed, LV board believes closed, needle 10, 1 Pa
+   automatic 30 Pa              VV2 open, LV board believes open, needle 32, 31 Pa
+== V1.07 zero_again
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 1 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 1 Pa
+   manual 0 again               VV2 closed, LV board believes closed, needle 0, 1 Pa
+   manual 10                    VV2 open, LV board believes open, needle 10, 11 Pa
+   automatic 30 Pa              VV2 open, LV board believes open, needle 30, 28 Pa
+== V1.07 zero_release
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 1 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 1 Pa
+   release 7103                 VV2 closed, LV board believes open, needle 100, 1 Pa
+   automatic 30 Pa              VV2 closed, LV board believes open, needle 147, 1 Pa
+== V1.07 zero_vent
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 1 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 1 Pa
+   vented and pumped            VV2 closed, LV board believes open, needle 0, 1 Pa
+   automatic 30 Pa              VV2 closed, LV board believes open, needle 55, 1 Pa
+== V1.07 zero_hv
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 1 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 1 Pa
+   HV and back                  VV2 open, LV board believes open, needle 0, 7 Pa
+   automatic 30 Pa              VV2 open, LV board believes open, needle 30, 28 Pa
+== V1.07 zero_long
+   manual 0, one more step down VV2 closed, LV board believes closed, needle 0, 1 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 0, 1 Pa
+   automatic 30 Pa              VV2 closed, LV board believes open, needle 55, 1 Pa
+   335 s                        VV2 closed, LV board believes open, needle 205, 1 Pa
+   LV sent 710A (time limit): True
 
 ######## RANDOM ORDERS, LV BOARD AND EVAC V2.01 (lv_pair_fuzz.py)
-42 rounds per version. Once EVAC was at HT READY and had been asked for its status (63FF), LV mode always agreed. The only difference left was the VV2 one of 1pa_manual. No hang, no unknown instruction.
+58 rounds per version. Once EVAC was at HT READY and had been asked for its status (63FF), LV mode always agreed. The only difference left was the VV2 one of the 1pa and zero cases. No hang, no unknown instruction.

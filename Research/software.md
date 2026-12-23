@@ -52,7 +52,7 @@ First-hand recordings. The explanations were partly written by an AI and are par
 | `CC 80` and `CC 81` give the same answer, `02 00 00 80` | **Confirms our reading of V1.32:** old FIS versions do not know `CC 81` and repeat the table size. 128 values here, 142 in V1.32, 152 in V3.14 |
 | Voltage, HT, vent and evacuate all "succeed" and nothing happens | **As [we predicted](../Communication/pc-to-hardware/README.md) for old FIS versions.** 5.26 sends with `FA`. V1.32 answers "good" and drops it *[tested in the emulator]*, V1.21 probably does the same *[I]*. In the recording of 1 February the bridge may not have passed on the data of `FA` either |
 | After switching on, the first command fails with sense key 6, code 29 | The normal "power on" message. The program must see it, or it never asks for the vacuum state. **Only the excerpt in the project's report is a real recording of it.** The later bridge makes this answer up itself, because Linux takes the real one away, by its comments |
-| Vacuum state 5, then 2 after 109 s, then 3 after another 96 s | Vent, first pumping stage, second stage. **The only pumping times from a real machine so far** |
+| Vacuum state 5 for 109 s, 2 for 96 s, then 3 for more than 125 s | Vented for 109 s, PRE EVAC 96 s, then EVAC, not finished when the recording ends. **PRE EVAC is the only complete pumping time from a real machine so far.** [Details](../Communication/pc-to-hardware/6-real-recording.md) |
 
 #### How it works, compared with our simulator
 
@@ -79,7 +79,7 @@ First-hand recordings. The explanations were partly written by an AI and are par
 
 For Filipe the 32-bit Windows 7 way is better proven today. The Linux way needs no old Windows and records everything. Both need a SCSI card and leave the old PC untouched as a fallback.
 
-**The authors blame the lost "power on" message.** That fault was real, but by our analysis it is not the main one *[I]*. The larger cause is `FA`, see the [comparison with V1.32](../Boards/NM-image-processor/FIS-V1.32/2-operation.md#compared-with-a-real-jsm-5600).
+**The authors blame the lost "power on" message.** That fault was real, but by our analysis it is not the main one *[I]*. The three messages that are then missing are only questions to EVAC, and EVAC pumps without them. The larger cause is `FA`, see the [comparison with V1.32](../Boards/NM-image-processor/FIS-V1.32/2-operation.md#compared-with-a-real-jsm-5600).
 
 | Way to reach the boards of an old FIS | Result with V1.32 in the emulator |
 |---|---|

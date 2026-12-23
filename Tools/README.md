@@ -8,6 +8,7 @@ Tools that are not tied to one board. Board-specific parts live with the board, 
 | `h8pseudo.py` | Turns the same dumps into rough pseudo-C. A reading aid, not compilable |
 | `h8dis_check.py` | Compares a listing with rizin's H8/300 disassembler |
 | `h8338.h` | H8/338 emulator core, in C. Needs a small board file |
+| `galdis.py` | Turns GAL16V8 fuse maps (`.jed`) into logic equations or Verilog, and checks dumps for damage |
 | `isz_extract.py` | Unpacks InstallShield 3 archives (`.z`), as used by the JEOL PC software |
 
 Python 3 is enough for all but two: `h8dis_check.py` needs `rizin`, and the emulator needs a C compiler. Ghidra and REA do not support this processor.
@@ -62,6 +63,20 @@ gcc -O2 -shared -fPIC -o board.so board.c
 Load it from Python with `ctypes`: `emu_init(rom, size)`, `emu_run(seconds)`, `emu_peek(address)`, and `emu_bad()`, which is not 0 after an unknown instruction. `emu_run` and `emu_now` work in `double`. [`evac_board.c`](../EVAC/tools/evac_board.c) and [`evac_sim.py`](../EVAC/tools/evac_sim.py) are a complete example.
 
 Only the EVAC firmware has been run in depth. Other boards will probably need more peripherals, such as serial receive.
+
+## Decode a GAL logic chip
+
+```bash
+python3 galdis.py ../Firmware/CD/CD-U7-PA00423.jed
+```
+
+```bash
+python3 galdis.py --check ../Firmware/*/*.jed
+```
+
+With `--pins FILE.json` the equations use signal names instead of pin numbers. The files are in [`../GALs`](../GALs). `--verilog` writes a model for simulation and `--table` prints a truth table. All three GAL16V8 modes are supported.
+
+**Checked:** the fuse-to-pin map is identical to the one in MAME's `jedutil` for all three modes. The equations of the CD board fit its schematic: for example U7 comes out as the address decoder that the drawing shows.
 
 ## Unpack an InstallShield archive
 

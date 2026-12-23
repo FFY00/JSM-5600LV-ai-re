@@ -64,7 +64,7 @@ There is no schematic of this board. This page combines the firmware, the board 
 | 140, 142 | RS-232C, unused |
 | 150 | Read. Bit 7 = image memory ready, bit 0 = printing |
 | 160 | 1 = start the photo printer, 0 = finished |
-| 170 | Magnification code, 0–4 |
+| 170 | Magnification code, the same number as register 50 (00 to 87). *[F: F6B42]* |
 | 200 | SCSI address switch, inverted |
 | 202 | RS485 driver control |
 | 210–21E | Image system registers on board NP |

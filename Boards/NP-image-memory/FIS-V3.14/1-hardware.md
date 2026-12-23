@@ -108,7 +108,7 @@ Selected inside U19. *[F, use from the program; names S: 49, 50, 52]*
 | 140, 142 | RS-232C chip U9 |
 | 150 | Status, see above |
 | 160 | Printer start pulse |
-| 170 | Magnification code (NM11) |
+| 170 | Magnification code (NM11), the same number as register 50. Codes above 87 are sent as 00. *[F: F5B3F, F9C99]* |
 | 200 | STATUS switch |
 | 202 | RS485 driver on and off |
 | 210–21E | Image part. 216 = scan timing, 218 = scan format |

@@ -42,8 +42,8 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 0801 | condenser CL1, relative | PC | EOS | vvvv signed | 8800 | only V1.34 acts |
 | 0900 | objective, coarse | PC | EOS | vvvv = 0-0FFF | 8900 | |
 | 0901 | objective, fine | PC | EOS | vvvv = 0-0FFF | 8901 | |
-| 0A00 | stigmator X | PC | EOS | vvvv = 0-0FFF, 0800 = middle | 8A00 | |
-| 0B00 | stigmator Y | PC | EOS | vvvv = 0-0FFF, 0800 = middle | 8B00 | |
+| 0A00 | stigmator X | PC, AUTO | EOS | vvvv = 0-0FFF, 0800 = middle | 8A00 | |
+| 0B00 | stigmator Y | PC, AUTO | EOS | vvvv = 0-0FFF, 0800 = middle | 8B00 | |
 | 0Cxx | dynamic focus amount | PC | EOS | nn = 00-FF | | |
 | 0Dxx | magnification code | PC | EOS | nn = 00-87 (table of steps, 35 x to 300,000 x) | 8Dnn | EOS limits it: at most 87, and at least the smallest value for this focus setting |
 | 0E00 | image shift X | PC | EOS | vvvv = 0-0FFF, 0800 = middle | 8E00 | |
@@ -131,7 +131,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 5C0x | picture polarity | PC | EOS, AUTO | 0 inverted, 1 normal | 5C02, 5C04 | |
 | 5C02 | polarity inverted | EOS | AUTO | | | |
 | 5C04 | polarity normal | EOS | AUTO | | | |
-| 5F0x | automatic kV, name ACCV_AUTO | no known board | FIS | 02 off, 04 on | | FIS register 95. V3.14 only on models outside the 5900 family. Meaning of the values inferred |
+| 5F0x | automatic functions after a kV change | AUTO | FIS | 04 started, 02 finished | | FIS register 95, ACCV_AUTO. V3.14 only on models outside the 5900 family. V2.05 sends 5F02 alone if the beam was still blanked |
 | 6000 | kV change: start | EOS | HT, OPTION | | HT: 80nn, 82nn, 83nn | EOS sends it only after a kV command, not at power-on. The ACU starts its options at the first one |
 | 6800 | raw value behind the working distance | EOS | | vvvv | | |
 | 7202 | X-ray input | PC, EOS | OPTION | vvvv = 0, 1. EOS sends it for signal 05 or 06 | 7202 | |
@@ -172,7 +172,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 95xx | contrast now | EOS, AUTO | AUTO, EOS | vvvv | | |
 | 96xx | brightness now | EOS, AUTO | AUTO, EOS | vvvv | | |
 | 97xx | shadow contrast now | EOS | | vvvv | | |
-| 98xx | COMPO brightness now | EOS | | vvvv | | |
+| 98xx | COMPO brightness now | EOS, AUTO | | vvvv | | |
 | 1F00 | working distance | EOS | AUTO | vvvv = 0.1 mm | | |
 
 ## High voltage and filament
@@ -276,6 +276,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 6380 | valves in detail | PC | | 4 bytes | | from sem_SetValveStatus, to all boards. No program reacts |
 | 6305 | vacuum: VENT | EVAC | LV, OPTION | | | |
 | 6306 | vacuum: good, but airlock contact open | EVAC | | | | stage type 1 only. HT is not ready |
+| 6310 | vacuum: good, and the airlock is pumped | EVAC | | | | only V2.01 with an airlock, sent when the airlock becomes pumped. It replaces 6304, so FIS and the PC no longer see state 4. V2.07 not known |
 | 63FF | report the vacuum state | PC | EVAC | | 4402 or 4404, 630x, 670x | LV treats the answer 4404 as a new start of LV mode: automatic control goes off, and VV2 counts as open even when it is closed |
 | 6400 | no vacuum fault | EVAC | | | | |
 | 64FF | report the vacuum fault | PC | EVAC | | 64nn | |
@@ -293,7 +294,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 
 | Code | Meaning | From | Acted on by | Value | Answer | Remarks |
 |---|---|---|---|---|---|---|
-| 670x | airlock state | EVAC | | 0-3 | | |
+| 670x | airlock state | EVAC | | 0 rest, 1 pumping, 2 pumped, 3 stopped or venting | | names inferred from the program. 6703 is also sent when the airlock is off |
 | 7400 | venting allowed | OPTION | EVAC | | 7402 | not found in PC software 5.26 |
 | 7401 | venting blocked | OPTION | EVAC | | 7404 | not found in PC software 5.26 |
 | 7402 | venting is allowed | EVAC | | | | |

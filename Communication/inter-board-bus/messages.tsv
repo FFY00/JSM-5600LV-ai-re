@@ -8,8 +8,8 @@ code	meaning	from	acted on by	value	answer	remarks	group
 0801	condenser CL1, relative	PC	EOS	vvvv signed	8800	only V1.34 acts	Requests to EOS (column, scan, detectors)
 0900	objective, coarse	PC	EOS	vvvv = 0-0FFF	8900		Requests to EOS (column, scan, detectors)
 0901	objective, fine	PC	EOS	vvvv = 0-0FFF	8901		Requests to EOS (column, scan, detectors)
-0A00	stigmator X	PC	EOS	vvvv = 0-0FFF, 0800 = middle	8A00		Requests to EOS (column, scan, detectors)
-0B00	stigmator Y	PC	EOS	vvvv = 0-0FFF, 0800 = middle	8B00		Requests to EOS (column, scan, detectors)
+0A00	stigmator X	PC, AUTO	EOS	vvvv = 0-0FFF, 0800 = middle	8A00		Requests to EOS (column, scan, detectors)
+0B00	stigmator Y	PC, AUTO	EOS	vvvv = 0-0FFF, 0800 = middle	8B00		Requests to EOS (column, scan, detectors)
 0Cxx	dynamic focus amount	PC	EOS	nn = 00-FF			Requests to EOS (column, scan, detectors)
 0Dxx	magnification code	PC	EOS	nn = 00-87 (table of steps, 35 x to 300,000 x)	8Dnn	EOS limits it: at most 87, and at least the smallest value for this focus setting	Requests to EOS (column, scan, detectors)
 0E00	image shift X	PC	EOS	vvvv = 0-0FFF, 0800 = middle	8E00		Requests to EOS (column, scan, detectors)
@@ -97,7 +97,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 5C0x	picture polarity	PC	EOS, AUTO	0 inverted, 1 normal	5C02, 5C04		Requests to EOS (column, scan, detectors)
 5C02	polarity inverted	EOS	AUTO				Requests to EOS (column, scan, detectors)
 5C04	polarity normal	EOS	AUTO				Requests to EOS (column, scan, detectors)
-5F0x	automatic kV, name ACCV_AUTO	no known board	FIS	02 off, 04 on		FIS register 95. V3.14 only on models outside the 5900 family. Meaning of the values inferred	Requests to EOS (column, scan, detectors)
+5F0x	automatic functions after a kV change	AUTO	FIS	04 started, 02 finished		FIS register 95, ACCV_AUTO. V3.14 only on models outside the 5900 family. V2.05 sends 5F02 alone if the beam was still blanked	Requests to EOS (column, scan, detectors)
 6000	kV change: start	EOS	HT, OPTION		HT: 80nn, 82nn, 83nn	EOS sends it only after a kV command, not at power-on. The ACU starts its options at the first one	Requests to EOS (column, scan, detectors)
 6800	raw value behind the working distance	EOS		vvvv			Requests to EOS (column, scan, detectors)
 7202	X-ray input	PC, EOS	OPTION	vvvv = 0, 1. EOS sends it for signal 05 or 06	7202		Requests to EOS (column, scan, detectors)
@@ -133,7 +133,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 95xx	contrast now	EOS, AUTO	AUTO, EOS	vvvv			Reports of the column values
 96xx	brightness now	EOS, AUTO	AUTO, EOS	vvvv			Reports of the column values
 97xx	shadow contrast now	EOS		vvvv			Reports of the column values
-98xx	COMPO brightness now	EOS		vvvv			Reports of the column values
+98xx	COMPO brightness now	EOS, AUTO		vvvv			Reports of the column values
 1F00	working distance	EOS	AUTO	vvvv = 0.1 mm			Reports of the column values
 01xx	filament setting	PC, AUTO	HT	nn = 00-FF, part of the full filament power	77C0 02nn, 81nn (V1.21)		High voltage and filament
 02xx	bias coarse	PC, AUTO	HT	nn = 00-FF	82nn		High voltage and filament
@@ -227,6 +227,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 6380	valves in detail	PC		4 bytes		from sem_SetValveStatus, to all boards. No program reacts	Vacuum
 6305	vacuum: VENT	EVAC	LV, OPTION				Vacuum
 6306	vacuum: good, but airlock contact open	EVAC				stage type 1 only. HT is not ready	Vacuum
+6310	vacuum: good, and the airlock is pumped	EVAC				only V2.01 with an airlock, sent when the airlock becomes pumped. It replaces 6304, so FIS and the PC no longer see state 4. V2.07 not known	Vacuum
 63FF	report the vacuum state	PC	EVAC		4402 or 4404, 630x, 670x	LV treats the answer 4404 as a new start of LV mode: automatic control goes off, and VV2 counts as open even when it is closed	Vacuum
 6400	no vacuum fault	EVAC					Vacuum
 64FF	report the vacuum fault	PC	EVAC		64nn		Vacuum
@@ -234,7 +235,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 65FF	report the switches S2	PC	EVAC		65nn		Vacuum
 65xx	switches S2	EVAC		nn, 1 = ON		the PC library can also send 6500-6523 (sem_SetEvacSysType). No program reacts	Vacuum
 66xx	contrast and brightness for the exposure marker	AUTO		xx = contrast, then bb00 = brightness. Both from F8 to 08 = -8 to +8		Only in scan mode 0, every 0.7 s after 4B80. No known program uses it: not FIS, EOS, HT, EVAC, LV or ACU	Automatic functions
-670x	airlock state	EVAC		0-3			Vacuum
+670x	airlock state	EVAC		0 rest, 1 pumping, 2 pumped, 3 stopped or venting		names inferred from the program. 6703 is also sent when the airlock is off	Vacuum
 7400	venting allowed	OPTION	EVAC		7402	not found in PC software 5.26	Vacuum
 7401	venting blocked	OPTION	EVAC		7404	not found in PC software 5.26	Vacuum
 7402	venting is allowed	EVAC					Vacuum

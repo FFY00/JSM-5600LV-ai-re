@@ -8,6 +8,7 @@
 | The operation panel does nothing | [Panel](#operation-panel-does-nothing) |
 | HT will not switch on, or switches off | [HT](#ht) |
 | A message is on the screen | [Messages](#messages) |
+| Anything else, or a fault that comes and goes | [Log of JEOL's programs](#see-what-happens-inside-dbmonexe) |
 | Values show, but buttons do nothing | [Buttons](#buttons-do-nothing) |
 | Live picture is missing, everything else works | The video capture card or its cable (NP3, VIDEO 1 on the rear), not SCSI. *[schematic sheet 48]* |
 
@@ -120,7 +121,28 @@ Automatic gun alignment reports "finished", but tilt and shift stay as they were
 | ILLEGAL INSTALLATION OF THE SCU | Register FD |
 | Touch Sensor detected Stage collision. | The stage program reports a collision |
 
+**Other programs.** `SEM32.DLL` and `SEMMGR32.EXE` only have the three messages in [start problems](#start-problems). `OKB.EXE` and `MS.EXE` have none: **a missing panel or stage gives no message.** The report and album programs only show standard Windows messages. *[all calls of `MessageBox`]*
+
 The program looks for the vacuum code on every change, so **a message can come back after you close it** if the fault remains. *[I]*
+
+## See what happens inside: dbmon.exe
+
+**JEOL's programs always write a log of every change and every communication fault. `C:\SEM\JEOL\ADJUST\dbmon.exe` shows it.** It changes nothing, and it can be started at any time in a command window. *[E: virtual-sem]*
+
+| Line | Meaning |
+|---|---|
+| `recv = Accv 9000` | The microscope reports a new value, here 9000 V |
+| `dll = ...` | A PC program changed the value |
+| `RS485 no reply` | **A board did not answer,** the library tries again. Many of these: [slow start](#the-start-takes-longer-than-2-minutes) |
+| `485COM Busy`, `RS485 buffer full` | FIS cannot take the message yet, the library tries again |
+| `Retry`, `NG` | Tries again, or gave up |
+| `SCSI PowerON or Reset` | **FIS was restarted** |
+| `NO SS_COMP`, `SS_ERR` | The SCSI card reports a fault |
+| `Found Sem`, `Not found Sem` | Search for the microscope at the start |
+
+The number in front is the program. All value names, with their numbers, are in [listings/status-numbers.tsv](listings/status-numbers.tsv). The same numbers arrive on [network port 22301](5-replacing-it.md#status-over-the-network). *[Texts: SEM32 10021AEE, 10021475, 10022BB9; SEMMGR32 401375]*
+
+**For a fault that comes and goes,** let `dbmon.exe` run and note the last lines.
 
 ## Before you change a working PC
 

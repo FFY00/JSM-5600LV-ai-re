@@ -1,0 +1,167 @@
+number (hex)	JEOL's name	changed by
+00	EvacMode	microscope
+01	EvacSeq	microscope
+02	EvacErr	microscope
+03	EvacAtt	microscope
+04	PressureAdjMode	microscope
+05	Orifice	microscope
+06	ArrivalPressure	microscope
+07	ManualPressure	microscope
+08	ValveLockStatus	microscope
+09	ValvePosition	microscope
+0A	SearchStatus	microscope
+0B	AutoPressure	microscope
+0C	SearchError	microscope
+0E	VentMode	microscope
+0F	AlcSeq	microscope
+10	HT	microscope
+11	Accv	microscope
+12	Fila	microscope
+13	GunBiasC	microscope
+14	GunBiasF	microscope
+15	LoadCurr	microscope
+17	FilaLamp	microscope
+19	FilaMode	microscope
+1A	Fila D/A	microscope
+1B	CollectorVoltage	microscope
+1F	HT Message	a PC program
+20	GunAlinXT	microscope
+21	GunAlinYT	microscope
+22	GunAlinXS	microscope
+23	GunAlinYS	microscope
+24	BeamBlank	microscope
+25	EmpMode	microscope
+30	CL	microscope
+32	OLC	microscope
+33	OLF	microscope
+34	OLCL RESET	microscope
+35	DFCLevel	microscope
+36	DFC	microscope
+37	OLWobb	microscope
+38	WD	microscope
+39	WDCORRECT	a PC program
+40	StigX	microscope
+41	StigY	microscope
+48	ValveErr	microscope
+49	LvValveAdjMode	microscope
+4A	LvMonMode	microscope
+4B	LvTableEnd	microscope
+50	Mag	microscope
+51	INSTMAG MODE	a PC program
+52	INSTMAG DATA	a PC program
+53	SCANSPEEDSW	a PC program
+55	PHOTO MODE	a PC program
+57	VIEW MODE	a PC program
+58	RRD ANGLE	a PC program
+59	Rrd	microscope
+5A	EXP MODE	a PC program
+5E	MagRatio	microscope
+5F	ScanSpeed	microscope
+60	FineShiftX	microscope
+61	FineShiftY	microscope
+62	AfcAlinX	microscope
+63	AfcAlinY	microscope
+64	FineShiftSpeed	microscope
+65	FineShiftMode	microscope
+70	AfcCurr	microscope
+71	AfcWobb	microscope
+72	AFD	microscope
+73	ASD	microscope
+74	ACB	microscope
+75	AGC	microscope
+76	AFDLINK	a PC program
+77	ASDLINK	a PC program
+78	ACCVLINK	a PC program
+79	PHOTOLINK	a PC program
+7A	ACBCONT	a PC program
+7B	ACBBRT	a PC program
+7C	PHOTO AUTO	microscope
+7D	AGCTYPE	microscope
+7F	ACCV AUTO	microscope
+80	Cont	microscope
+81	Brt	microscope
+82	Ims	microscope
+83	Polarity	microscope
+84	ShadowLevel	microscope
+85	BEIBRT MODE	a PC program
+86	Suppress	microscope
+87	SUPPRESS OFFSET	a PC program
+8B	GainFilter	microscope
+8C	BrtFine	microscope
+8D	AFS	microscope
+8E	AGA	microscope
+90	FREEZE	a PC program
+91	AVE VIEW	a PC program
+92	AVE SCAN1	a PC program
+93	AVE SCAN2	a PC program
+94	NUMBER	a PC program
+95	TITLE	a PC program
+99	AVE SCAN3	a PC program
+9A	FREEZESW	a PC program
+B4	OL-WD	microscope
+B5	ZsensorOff	microscope
+B6	ZsensorGain	microscope
+B7	VideoOff	microscope
+B8	VideoGain	microscope
+B9	Zsensor A/D	microscope
+BA	Video A/D	microscope
+BD	WdZsensor	microscope
+BE	SCS mode	microscope
+BF	Test Zsensor	microscope
+C0	PRD PHOTO	microscope
+C1	VideoPrinter	microscope
+C2	EsitfStatus	microscope
+C3	EsitfExt	microscope
+C4	EsitfCh	microscope
+C5	EsitfPort	microscope
+C6	EsitfErr	microscope
+C7	AGB	microscope
+C8	OLWD AdjMode	microscope
+C9	AD AdjMode	microscope
+CA	Zsensor AdjMode	microscope
+CB	StigXWobbMode	microscope
+CC	StigYWobbMode	microscope
+D0	V-BLK	microscope
+D2	BcxLsp	microscope
+D3	BcxStatus	microscope
+D4	BcxMode	microscope
+D5	BcxPosMode	microscope
+D6	BcxCh	microscope
+D7	BcxSignal	microscope
+D8	BcxTime	microscope
+D9	BcxLspData Line= Block	microscope
+DA	BcxHorGain	microscope
+DB	BcxVertGain	microscope
+DC	BcxHorOffset	microscope
+DD	BcxVertOffset	microscope
+DE	BCXSCAN MODE	a PC program
+E0	StgX	microscope
+E1	StgY	microscope
+E2	StgT	microscope
+E3	StgZ	microscope
+E4	StgR	microscope
+E5		MoveR
+E6	StgBacklash mode	microscope
+E7	holder	microscope
+E8	LBG Message	a PC program
+E9	VT1	microscope
+EA	VT3	microscope
+EB	ChamberPressure	microscope
+EC	GunPressure	microscope
+ED	SipMode	microscope
+EE	SipPowerMode	microscope
+EF	UHV ProtectionMode	microscope
+F0	VsitfStatus	microscope
+F1	VentLockMode	microscope
+F2	PcdMode	microscope
+F3	PcdStatus	microscope
+F4	PcdWarning	microscope
+F6	EvacPermission	microscope
+F7	VentPermission	microscope
+F8	LvPermission	microscope
+F9	AlcEvacPermission	microscope
+FA	AlcVentPermission	microscope
+FB	EvacSwitch ON	microscope
+FC	CRU/TSLD/HS/SHIC StageType	microscope
+500	PHOTO START	microscope
+2000	SaveImage	microscope

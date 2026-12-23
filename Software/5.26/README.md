@@ -19,6 +19,7 @@ This is the software Filipe's microscope runs, according to Filipe. The copy rea
 | [9-other-computers.md](9-other-computers.md) | Running 5.26 and 4.04 on newer or virtual computers |
 | [10-library-functions.md](10-library-functions.md) | All functions of `SEM32.DLL`, both versions compared |
 | **[11-network-control.md](11-network-control.md)** | **Your own programs control the microscope and save pictures, with a JEOL server from the same CD** |
+| [listings/status-numbers.tsv](listings/status-numbers.tsv) | JEOL's names for all status numbers of the microscope |
 | [listings/settings.tsv](listings/settings.tsv) | Every setting: default, value on the disc, programs, effect, 4.04 compared. A table for a spreadsheet |
 | [checksums.txt](checksums.txt) | Identifies the original files |
 

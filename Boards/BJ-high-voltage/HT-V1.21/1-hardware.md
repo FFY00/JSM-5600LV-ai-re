@@ -63,7 +63,7 @@ The reset line is one pair of wires, +5 V and RES. Every board on it has only th
 | 6 | Here, PC13 discharges C4, and U20 pulls the reset pin of U21 low | 15 |
 
 - **Both cables are in the photos of both machines:** orange, red and brown on BJ15, as on sheet 12, and a grey cable with black, white and brown on BJ14, as W13 on sheet 57. *[P; S: 12, 57]* Sheets 15 and 18 name CD14 on the EOS board as the source for BJ14. That cannot be fitted together with the LV cable, so CD14 is probably empty. *[I]* Earlier editions of this page followed those sheets.
-- **An unplugged FH5, FH15 or BJ15 cable means START no longer resets this board or the LV board.** *[S: 12, 44, 57]* EOS and FIS have their own cables.
+- **An unplugged FH5, FH15 or BJ15 cable means START no longer resets this board or the LV board.** *[S: 12, 44, 57]* With only FH15 or BJ15 unplugged, START still switches HT off, because EVAC is reset and [opens HT READY](../../../Hardware/power-on-and-interlocks.md#switching-ht-off-with-the-key). EOS and FIS have their own cables.
 - **Pin 3 is +, pin 2 is the line that START pulls to 0 V,** although sheet 15 prints the signs the other way round. The LED of PC13 lights only this way. *[S: 15, 44]*
 - **RESET button S3 on the EVAC board does not reach this board's reset.** It resets EVAC and removes HT READY, so HT goes off that way. *[S: 44; F: 2EBE]*
 - **While the reset lasts, the output latches keep their last values.** They have no reset input. At power-on their contents are random, and [the bias motors may move](2-operation.md#the-bias-motors-may-move-for-a-moment-at-power-on). The filament output is set to 0 only when the program starts again, about 0.4 s after the key is released. *[S: 15, 16; F: 1B8E–1B94; C]*

@@ -1,0 +1,53 @@
+# python3 -B ht_deadbus.py
+version  event  bus       load     tries  on after 60 s  all off  slowest ms  off 30 s later
+V1.21    READY  silent    steady       8              8        8         0.2               8
+V1.21    READY  silent    moving       8              8        8         0.2               8
+V1.21    READY  FIS 3.14  steady       8              8        8         0.2               8
+V1.21    READY  FIS 3.14  moving       8              8        8         0.2               8
+V1.21    READY  FIS 1.32  steady       8              8        8         0.2               8
+V1.21    READY  FIS 1.32  moving       8              8        8         0.2               8
+V1.21    reset  silent    steady       8              8        8         1.0               8
+V1.21    reset  silent    moving       8              8        8         1.0               8
+V1.21    reset  FIS 3.14  steady       8              8        8         1.0               8
+V1.21    reset  FIS 3.14  moving       8              8        8         1.0               8
+V1.21    reset  FIS 1.32  steady       8              8        8         1.0               8
+V1.21    reset  FIS 1.32  moving       8              8        8         1.0               8
+V1.18    READY  silent    steady       8              8        8         0.2               8
+V1.18    READY  silent    moving       8              8        8         0.2               8
+V1.18    READY  FIS 3.14  steady       8              8        8         0.2               8
+V1.18    READY  FIS 3.14  moving       8              8        8         0.2               8
+V1.18    READY  FIS 1.32  steady       8              8        8         0.2               8
+V1.18    READY  FIS 1.32  moving       8              8        8         0.2               8
+V1.18    reset  silent    steady       8              8        8         1.0               8
+V1.18    reset  silent    moving       8              8        8         1.0               8
+V1.18    reset  FIS 3.14  steady       8              8        8         1.0               8
+V1.18    reset  FIS 3.14  moving       8              8        8         1.0               8
+V1.18    reset  FIS 1.32  steady       8              8        8         1.0               8
+V1.18    reset  FIS 1.32  moving       8              8        8         1.0               8
+unknown instructions: none
+
+# ht_deadbus_all.py, 4 tries each. After START the other boards are reset too
+filipe ready moving 1: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports nothing about it. HT ON: on, ['4004'], kV latch AA
+filipe ready moving 2: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports nothing about it. HT ON: on, ['4004'], kV latch AA
+filipe ready moving 3: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports nothing about it. HT ON: on, ['4004'], kV latch AA
+filipe ready moving 4: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports nothing about it. HT ON: on, ['4004'], kV latch AA
+filipe ready steady 1: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports ['4002', '6100']. HT ON: on, ['4004'], kV latch AA
+filipe ready steady 2: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports ['4002', '6100']. HT ON: on, ['4004'], kV latch AA
+filipe ready steady 3: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports ['4002', '6100']. HT ON: on, ['4004'], kV latch AA
+filipe ready steady 4: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports ['4002', '6100']. HT ON: on, ['4004'], kV latch AA
+filipe start steady 1: dead bus, HT on after 20 s: True. HT off 1.3 ms after the release, off 14 s later with HT READY back: True, HT reports nothing about it. HT ON: on, ['4004'], kV latch FF
+filipe start steady 2: dead bus, HT on after 20 s: True. HT off 1.3 ms after the release, off 14 s later with HT READY back: True, HT reports nothing about it. HT ON: on, ['4004'], kV latch FF
+filipe start steady 3: dead bus, HT on after 20 s: True. HT off 1.2 ms after the release, off 14 s later with HT READY back: True, HT reports nothing about it. HT ON: on, ['4004'], kV latch FF
+filipe start steady 4: dead bus, HT on after 20 s: True. HT off 1.3 ms after the release, off 14 s later with HT READY back: True, HT reports nothing about it. HT ON: on, ['4004'], kV latch FF
+terminus ready moving 1: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports nothing about it. HT ON: on, ['4004'], kV latch AA
+terminus ready moving 2: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports nothing about it. HT ON: on, ['4004'], kV latch AA
+terminus ready moving 3: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports nothing about it. HT ON: on, ['4004'], kV latch AA
+terminus ready moving 4: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports nothing about it. HT ON: on, ['4004'], kV latch AA
+terminus ready steady 1: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports ['4002', '6100']. HT ON: on, ['4004'], kV latch AA
+terminus ready steady 2: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports ['4002', '6100']. HT ON: on, ['4004'], kV latch AA
+terminus ready steady 3: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports ['4002', '6100']. HT ON: on, ['4004'], kV latch AA
+terminus ready steady 4: dead bus, HT on after 20 s: True. HT off after 0.4 ms, still off 10 s later with HT READY back: True. After a reset of EOS: HT off, HT reports ['4002', '6100']. HT ON: on, ['4004'], kV latch AA
+terminus start steady 1: dead bus, HT on after 20 s: True. HT off 1.2 ms after the release, off 14 s later with HT READY back: True, HT reports nothing about it. HT ON: on, ['4004'], kV latch FF
+terminus start steady 2: dead bus, HT on after 20 s: True. HT off 1.2 ms after the release, off 14 s later with HT READY back: True, HT reports nothing about it. HT ON: on, ['4004'], kV latch FF
+terminus start steady 3: dead bus, HT on after 20 s: True. HT off 1.2 ms after the release, off 14 s later with HT READY back: True, HT reports nothing about it. HT ON: on, ['4004'], kV latch FF
+terminus start steady 4: dead bus, HT on after 20 s: True. HT off 1.2 ms after the release, off 14 s later with HT READY back: True, HT reports nothing about it. HT ON: on, ['4004'], kV latch FF

@@ -35,7 +35,7 @@ It can happen when HT goes off for any reason, including a vacuum trip or VENT, 
 | Action | Works? |
 |---|---|
 | Switch the machine off, or turn the key switch to START | **Yes** *[F: 1B7C–1B82; S: 6, 15]* START also resets the other boards and the vacuum system: valves close and pumps stop for a while *[S: 44, 45]* |
-| Restart the PC, or press RESET (S3) on the EVAC board | No. Neither [resets this board](../HT-V1.21/1-hardware.md#what-can-reset-this-board) *[S: 15, 44]* |
+| Restart the PC, or press RESET (S3) on the EVAC board | No. Neither [resets this board](../HT-V1.21/1-hardware.md#what-can-reset-this-board). S3 does open HT READY, so it switches HT off, but the filament command stays at maximum *[S: 15, 44; E: `lost_in_ramp`]* |
 | HT ON, wait 4 s without touching filament or kV, HT OFF | **Yes**, if HT READY is present, but this HT ON gives the filament the full power once *[E: `clear_on_off`]* |
 | Change the filament or the kV with HT off | No *[E: `clear_slider`]* |
 | Press the HT button again | Not by itself. PC program 5.26 then sends HT ON, not a second HT OFF *[D: Jsm5000 46CD17–46CD4D]* |
@@ -129,9 +129,13 @@ DET-ON comes 0.12 s after HT ON and PMT-ON at once. Check the signal selection f
 
 Normal after a reset. The tables are in RAM and the PC must reload them. If "Set" has no effect, check that the kV is one of the [points where storing works](2-operation.md#bias).
 
+### HT OFF on the PC does nothing
+
+The bus may be dead, for example after a [hang of the lens board EOS](../../CD-electron-optics/EOS-V1.23/3-troubleshooting.md). This board then keeps HT on. **Key switch to START for 1 to 2 s, and close the PC program at once.** V1.18 reacts exactly as V1.21, see [the steps and the test](../HT-V1.21/3-troubleshooting.md#ht-off-on-the-pc-does-nothing). *[E: `ht_deadbus.py`, `ht_deadbus_all.py`]*
+
 ### PC froze while HT was on
 
-**HT stays on, and restarting the PC or FIS does not switch it off.** *[E: `bus_dead`; S: 15]* Turning the key switch to START does, because it [resets this board](../HT-V1.21/1-hardware.md#what-can-reset-this-board). It resets the other boards and the vacuum system too. Venting from the EVAC board removes HT READY and so HT. The filament goes out too, as long as this board still runs. Otherwise use the machine's main switch.
+**HT stays on, and restarting the PC or FIS does not switch it off.** *[E: `bus_dead`; S: 15]* Turning the key switch to START does, because it opens HT READY and [resets this board](../HT-V1.21/1-hardware.md#what-can-reset-this-board). Close the PC program right after it. It resets the other boards and the vacuum system too. Venting from the EVAC board removes HT READY and so HT. The filament goes out too, as long as this board still runs. Otherwise use the machine's main switch.
 
 **A PC that starts again with HT on sets the kV of its last normal exit.** In a test with V1.21 and PC software 5.26, HT jumped from 20 to 30 kV. *[E: [whole microscope](../../../Communication/virtual-microscope/README.md)]*
 

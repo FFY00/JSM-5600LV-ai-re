@@ -41,8 +41,9 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 |---|---|---|
 | 1. HT button on the PC. If the PC shows HT off but you doubt it, [start the software again, HT ON, 3 s, HT OFF](3-troubleshooting.md#pc-shows-ht-off-but-ht-may-be-on) | The PC, the bus and this board run, **and the PC shows vacuum ready** (state 4). Otherwise the button does nothing, also for switching off *[D: Jsm5000 46CCA0–46CCBE]* | |
 | 2. Close the JEOL program normally | The PC and the bus run. It sends HT OFF even while the vacuum is not ready and the button does nothing *[D: Jsm5000 4763DD–476425; E: software 5.26 and 4.04 on the simulated microscope]* | Useless if the program has crashed |
-| 3. **Key switch to START** | Always, if the reset cable FH5, FH15, BJ15 is plugged in *[S: 6, 12, 15]* | It also resets the vacuum system. Next HT ON is 30 kV: [restart the PC software](2-operation.md#if-only-this-board-restarts) |
-| 4. **Main switch** | Always | The surest way, also for the filament. Charge remains in the tank |
+| 3. **Key switch to START,** hold it 1 to 2 s. [How it works](../../../Hardware/power-on-and-interlocks.md#switching-ht-off-with-the-key) | **Also with a dead PC or bus.** It opens HT READY in hardware and resets this board. It needs the cable at FH5 and relay RY2. With only FH15 or BJ15 unplugged HT still goes off *[S: 6, 12, 14, 15, 44]* | **Close the PC program right after it,** because it can send HT ON by itself after the pump-down. The vacuum system starts again. Next HT ON is 30 kV: [restart the PC software](2-operation.md#if-only-this-board-restarts) |
+| 4. **Key switch to OFF** | Surer than START: it takes the supplies away and needs no reset line *[S: 1, 6, 13, 14]* | The pumps stop until the next START |
+| 5. **Main breaker, then the plug** | Always | The surest way, also for the filament, and needed before anyone touches the machine. Charge remains in the tank |
 
 **Do not use VENT to switch HT off.** VENT does remove HT, but the PC sends no HT OFF first. It relies on the single HT READY line below. *[E: PC software 5.26 on the simulated microscope]*
 
@@ -171,5 +172,6 @@ None of these needs a measurement on a high voltage point.
 - **Behaviour:** the 24 scenarios of V1.18 and 8 new ones were run on this dump, and later 5 more about a silent PC or bus and 2 about a repeated HT OFF and a restart, through the real RS485 protocol. None hit an unknown instruction.
 - **Unusual orders and failures:** 19 more scenarios, 60 moments for a second kV command, interrupts placed inside the output routine, and 3600 random series of 40 commands per version, 1000 of them with LaB6 commands. Every deviation belonged to a fault listed here. *[E: `ht_extra.py`]*
 - **Timers:** all scenarios were repeated with a fuller model of the processor's timers. The decisions were the same. Only times moved, by about 1 %, and the counts of the timing sweeps by 1 to 5 in 100.
+- **Dead bus:** EOS made to hang with all boards on one simulated wire, 24 runs over both families, and 192 runs of this board and V1.18 alone. *[E: `ht_deadbus_all.py`, `ht_deadbus.py`]*
 - **Reset line:** followed on sheets 1, 6, 10, 12, 15, 21, 44, 49 and 57, and checked against the cables in the photos.
 - **Filament supply:** followed on sheets 7, 11, 13, 14, 16 and 17. The base drive was traced again on enlarged scans of sheets 11 and 14, which corrected this page. All timelines were run again with this wiring in the board model: the firmware decided the same everywhere.

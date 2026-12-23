@@ -47,7 +47,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 |---|---|
 | HT ON, wait 4 s, HT OFF, without touching the filament or kV | **Yes**, if the vacuum is ready, but this HT ON gives the filament the full power once *[E: `clear_on_off`]* |
 | Switch the machine off, or turn the key switch to START | **Yes** *[F: 1B8E–1B94; S: 6, 15]* START also [resets the other boards and the vacuum system](2-operation.md#when-the-pc-or-the-bus-goes-silent) |
-| Restart the PC, or press RESET (S3) on the EVAC board | No. Neither [resets this board](1-hardware.md#what-can-reset-this-board) *[S: 15, 44]* |
+| Restart the PC, or press RESET (S3) on the EVAC board | No. Neither [resets this board](1-hardware.md#what-can-reset-this-board). S3 does open HT READY, so it switches HT off, but the filament command stays at maximum *[S: 15, 44; E: `fault_evac`]* |
 | Move the filament slider or change the kV with HT off | No *[E: `clear_slider`]* |
 | Press the HT button again | Not by itself. It sends HT ON, not a second HT OFF *[D]* |
 | A second HT OFF message, 1 s after the first | **Yes**, in 100 of 100 tries *[E: `off_repeat`, `--sweep`]* But the PC does not send it: it repeats HT OFF only if no report comes within 1 s, and this board reports at once *[D; E]* |
@@ -74,6 +74,7 @@ Voltages are against ground on BJ, for the settings shown on the PC. Full tables
 | Load current wrong | Measuring circuit | TP7 with HT off | About 0.4 V | 0 V: U2, −15 V, R22 |
 | | Converter | TP7 with HT on | 0.38 V + 0.050 V per µA shown | U14, P2.5 |
 | **PC shows HT on after a loss of HT or a dip in the supply** | [This board restarted](2-operation.md#if-only-this-board-restarts). HT is off, and the next HT ON gives 30 kV | LD7 (+5 V) | On | Restart the PC software before HT ON. Often: +5 V, BJ10 |
+| **HT OFF on the PC does nothing** | Dead bus, for example [EOS hangs](#ht-off-on-the-pc-does-nothing), or vacuum not shown as ready | **Get HT off first: key to START.** Then the bus | Turns of all boards | EOS, then the other boards |
 | **PC shows HT off, picture or load current still there** | [FIS alone restarted](#pc-shows-ht-off-but-ht-may-be-on) | Start the PC software again, HT ON, 3 s, HT OFF | 4004, then 4002 on the bus | Supply of the FIS board |
 | New filaments burn at once, often after a PC change | Stored filament setting too high | Gun window with HT off | Slider at the left end | [Settings of the PC](../../../Software/5.26/15-first-ht-on.md) |
 | "FILAMENT ABNORMAL." | Emission above 150 µA | TP7, TP6, TP3 | Below 7.9 V, bias as above | Wehnelt, centring, leakage |
@@ -173,7 +174,33 @@ The tables are in RAM and return to built-in values at every reset. The PC has t
 
 ### HT cannot be switched off
 
-Go down [this list](README.md#how-to-switch-ht-off-and-what-protects-you-if-that-fails): HT button, close the program, key switch to START, main switch.
+Go down [this list](README.md#how-to-switch-ht-off-and-what-protects-you-if-that-fails): HT button, close the program, key switch to START, key to OFF, main breaker.
+
+### HT OFF on the PC does nothing
+
+**The bus may be dead while HT stays on.** The PC then gets no answer from any board, and no command arrives. One known cause is a [hang of the lens board EOS](../../CD-electron-optics/EOS-V1.34/3-troubleshooting.md#the-setting-is-accepted-but-the-hardware-does-something-else): the image was moved about 2 s after the focus wobbler was switched off. This board is healthy then. It keeps HT, filament and detector voltage on without a time limit. *[E: `bus_silent`; EOS thread: `wobbler_hang`]*
+
+**First, is the vacuum shown as ready?** If not, the HT button does nothing even with a good bus. Closing the program normally still sends HT OFF.
+
+**If no board answers:**
+
+1. **Key switch to START, hold it 1 to 2 s.** [Why this works without the bus](../../../Hardware/power-on-and-interlocks.md#switching-ht-off-with-the-key)
+2. **Close the PC program at once.** It may send HT ON by itself after the pump-down.
+3. If anything is unclear, or before anyone touches the machine: key to OFF, breaker off, plug out.
+4. Start the PC program again before the next HT ON, because this board is back at 30 kV.
+
+What the two effects of START do to this board while the bus is dead, the same in V1.21 and V1.18:
+
+| | HT READY lost, even for 5 ms | Reset |
+|---|---|---|
+| HT, ACC, detector and photomultiplier off | Within 0.4 ms *[E]*, and in hardware as well *[S: 14]* | 1.0 to 1.3 ms after the reset ends *[E]*. During the reset the hardware loop holds HT off *[S: 14]* |
+| When HT READY comes back | Stays off | Stays off |
+| What the PC hears when the bus runs again | 4002 and 6100, **or nothing at all** if the load current moved meanwhile. Its reports then fill the send queue, and 4002 is dropped | Nothing |
+| kV at the next HT ON | The old one | **30 kV** |
+
+*[E: `ht_deadbus.py`, `ht_deadbus_all.py`. The key itself was not tried on a machine]*
+
+**So the PC can show HT on although it is off.** LD2 on BJ tells more than the PC: dark means that HT READY is open, so HT is off. Lit means only that HT is possible.
 
 ### PC shows HT off, but HT may be on
 
@@ -186,7 +213,7 @@ Go down [this list](README.md#how-to-switch-ht-off-and-what-protects-you-if-that
 
 *[E: JEOL's 5.26 programs on the simulated microscope, FIS without power for 6 s; `on_twice`; the waiting times are for the [filament fault](#filament-stays-at-maximum-after-ht-off)]* A shorter FIS reset and software 4.04 were not tried.
 
-**If that does not work, turn the key switch to START.** By the drawings it resets this board, which switches HT off. *[S: 6, 15; E: restart of this board; the key itself was not tested]* The PC may still show HT on, and the board is back at 30 kV: [restart the PC software](2-operation.md#if-only-this-board-restarts) before the next HT ON.
+**If that does not work, turn the key switch to START** and close the PC program. By the drawings START opens HT READY and resets this board, and [each of the two switches HT off](../../../Hardware/power-on-and-interlocks.md#switching-ht-off-with-the-key). *[S: 6, 14, 15, 44; E: `ht_deadbus.py`; the key itself was not tested]* The PC may still show HT on, and the board is back at 30 kV: [restart the PC software](2-operation.md#if-only-this-board-restarts) before the next HT ON.
 
 ### PC froze while HT was on
 

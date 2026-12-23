@@ -269,6 +269,7 @@ The length byte of a message is believed before the checksum is known. If a dist
 
 - 187E drops a new report if the send queue is full, and also if fewer than 3 bytes are free for **reception**. No caller checks the result, except for the load current. *[F: 18C2, 18D6]*
 - Interrupts and the main program write to the same queue without protection, so two reports at the same moment damage each other. *[F: 18DE–194E; E: `--queue`]* Next section.
+- **4002, HT off, can be lost too.** While the bus is dead, a moving load current fills the queue. When HT then goes off, 4002 finds no room, and the PC goes on showing HT on. 8 of 8 runs with all boards, 0 of 8 with a steady load current. *[E: `ht_deadbus_all.py`]*
 - **61FF is sent only once,** at the 6th check. If it is lost, it does not come again. *[F: 3296–32AE; E: `broken_128`]*
 
 ### The next board can miss its turn
@@ -349,5 +350,7 @@ python3 -B ht_extra.py
 ```
 
 `ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--qrace`, `--fuzz`, `--words`, `--noise`, `--queue`, `--lost`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
+
+`ht_deadbus.py` and `ht_deadbus_all.py` test a loss of HT READY and a reset while the bus is dead, the second with all boards. Output: [listings/dead-bus.txt](listings/dead-bus.txt).
 
 The rest is in [listings/emulator-timelines.txt](listings/emulator-timelines.txt). The load current and the setting where the filament starts to conduct are invented.

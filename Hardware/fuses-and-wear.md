@@ -45,7 +45,7 @@ All are more than 20 years old. The ones that carry ripple or sit near heat go f
 | 8 | CD | C94 47 µF 25 V (reference), C96, C110, C111 220 µF 10 V *[S: 23]* |
 | 9 | NP | C17, C18, C19, C140, C154 220 µF 10 V, C149 22 µF 25 V, C4 to C7 4.7 µF 25 V |
 | 10 | AT, only with the accessory option | C38, C39, C42, C43, C49, C50, C55, C95, C97 220 µF 10 V, C70 220 µF 50 V, C72 47 µF 50 V, C105 47 µF 25 V |
-| 10 | HJ, operation panel | C22 220 µF 10 V, C16 (reset), C30 47 µF 25 V, C24 to C27 4.7 µF 25 V (RS-232 voltages) |
+| 10 | HJ, operation panel | C22 220 µF 10 V, C16 (reset, the number is blurred and may be C18), C30 47 µF 25 V, C24 to C27 4.7 µF 25 V (RS-232 voltages) |
 | 10 | BE, ES, photo recorder, only if fitted | BE C42, C44, C107, C108 220 µF 10 V, six of 10 µF 35 V. ES C19, C20 220 µF 10 V. [Photo recorder](options.md#photo-recorder-prd) |
 
 | Value | How many places | Replace with |
@@ -101,7 +101,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | TA7272 | CE, CF, FP, BJ | Dual power op amp |
 | HD6473388CP | CD, FH, BJ, FP, AT | Processor with the program inside. A replacement must be programmed with [the dump](../Firmware/README.md) |
 | HD6473308 | HJ, operation panel | The same, with [its own dump](../Firmware/README.md). Before revision D (1998-01-21) the board had an HD6473388 *[S: 80]* |
-| HD6473388 U52 | PRD-1, photo recorder | **No copy exists** *[S: 84]* |
+| HD6473388 U52 | PRD-1, photo recorder | **Not read out:** this project has no copy of its program *[S: 84]* |
 | 2SD718, 2SD381, 2SC4467 | AD, BH | Power transistors: same voltage, current, gain and case or better |
 | PST518 | FH, CD, AT | Reset chip, about 4.2 V *[I]* |
 | PST600, last digits blurred | NP U83 | Reset chip. The letter after the number is not on the drawing, so read the fitted part *[S: 49]* |

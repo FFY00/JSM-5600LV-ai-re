@@ -102,7 +102,7 @@ PS CTRL AB2 ─ AF3 ─┬─ A-15 ─ CD2 ═ CD14        EOS and AUTO processo
 
 All of them still start correctly at power-on, because each board has its own reset chip or delay.
 
-**START does not reset the operation panel.** Its processor (board HJ) has only its own delay, R4 and C16, and the test plug HJ3. No reset wire is in its cable. *[S: 78, 80]* To restart a hung panel, switch the microscope off and on. For the motor stage no reset wire is drawn either. *[S: 76, 77]* The photo recorder, if fitted, is on the line: LN18 is fed from NM8. *[S: 81, 84]*
+**START does not reset the operation panel.** Its processor (board HJ) has only its own delay, R4 and C16 (47 µF 25 V; the number is blurred and may be C18), and the test plug HJ3. No reset wire is in its cable. *[S: 78, 80]* To restart a hung panel, switch the microscope off and on. For the motor stage no reset wire is drawn either. *[S: 76, 77]* The photo recorder, if fitted, is on the line: LN18 is fed from NM8. *[S: 81, 84]*
 
 | Board | Own power-on reset | Manual reset |
 |---|---|---|

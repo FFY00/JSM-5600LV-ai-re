@@ -32,3 +32,8 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Spare part or repair of the backscatter detector | JEOL, BEI, diode, quadrant, with the models | 2026-12-23 | Nothing |
 | Airlock and probe current detector of the 5600 | Option lists, brochures, MP numbers | 2026-12-23 | Only later models |
 | EDAX "Beam Control Interface" 9499.089.08660 | EDAX service site, Internet Archive | 2026-12-23 | The server was down. **Retry** |
+| Joystick RKJXB12D-A or RKJXB120-A | Both spellings, RKJXB, Alps, data book, in English and Japanese | 2026-12-23 | [One dealer lists the number](operation-panel.md#joystick), no data |
+| Lit keys EP330 | The number with switch, LED, Japan | 2026-12-23 | Nothing |
+| H8/330: time from writing a byte to its start | Manuals of the H8/330 and H8/3042, migration guide, errata, forums, MAME | 2026-12-23 | [Not stated anywhere](operation-panel.md#processor-h8330). Needs a measurement |
+| Faults or repairs of the operation panel | Panel, knob, joystick, keyboard with model names 5500 to 6510, in seven languages | 2026-12-23 | Only the [JSM-6060 report](operation-panel.md#a-panel-brought-back-to-life-jsm-6060) |
+| Other programs or adapters for the operation panel | GitHub, Hackaday, EEVblog, `OKB.EXE`, protocol, emulator | 2026-12-23 | Nothing |

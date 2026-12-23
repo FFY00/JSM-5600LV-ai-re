@@ -1,0 +1,122 @@
+# Operation panel: what the web knows
+
+Sources about the panel with the knobs and the joystick (OKB, board HJ), its parts and its relatives. Our own documentation is in [OKB-V1.02](../Boards/HJ-operation-panel/OKB-V1.02/README.md). Searched on 2026-12-23.
+
+## Results in short
+
+1. **The panel is JEOL option 65150, "OKB", also sold as MP-65150.** Used ones turn up regularly. [Details](#the-panel-and-its-versions)
+2. **Somebody got this kind of panel running on a JSM-6060 in October 2026.** It needs a straight serial cable, not a crossed one. [Details](#a-panel-brought-back-to-life-jsm-6060)
+3. **The knobs are probably optical encoders of the Copal RES20 family,** not the RE20F of today's data sheet. [Details](#knob-encoders)
+4. **The manual of the processor is freely available.** It confirms our reading of the firmware, but not how often the replay fault happens. [Details](#processor-h8330)
+5. **No data sheet was found for the joystick.** Its number may be RKJXB120-A. [Details](#joystick)
+
+## The panel and its versions
+
+| Source | What it says | Reliability | Fits this machine? |
+|---|---|---|---|
+| [JSM-6360LV for sale](https://moov.co/marketplace/sem-fib/jeol/jeol-jsm6360lv/c1a02588f0764f018b022edaa7deff10), dealer, date unknown | The equipment list names "65150(OKB) operation keyboard" | Second-hand, copied from an order list | Later relative |
+| [Auction, lot 826](https://www.liveauctionworld.com/JEOL-MP-65150-CONTROL-CONSOLE_i21587396), 2015 | "JEOL MP-65150 control console", with a photo | First-hand photo | **Same keys, four knobs and joystick as our drawing** |
+| [eBay listing](https://www.ebay.com/itm/355353327853), date unknown | MP-65150 as keyboard for the JSM-5610. Sold. Asking prices of others were about 360 to 800 US dollars | Search excerpt only, the page could not be read | Successor of the JSM-5600 |
+| [JSM-6490 brochure, page 5](https://documents.uow.edu.au/content/groups/public/@web/@aiim/documents/doc/uow154696.pdf), JEOL, about 2006 | The "operation knob set" is an option. The joystick moves the motor stage, and the image at high magnification. Clear front photo | JEOL document | Later relative, same panel |
+| [JSM-6510 series](https://www.jeol.com/products/scientific/sem/JSM-6510series.php), JEOL | "Operation keyboard" is an option | JEOL document | Later relative |
+| [JSM-6010PLUS/LA instructions, page 9](https://mse.washington.edu/sites/mse/files/research/SOP_SEM.pdf), University of Washington, 2019 | Photo of a **newer panel**: own knobs for contrast and brightness, no VIEW or STIG key | First-hand | No, a different panel |
+| [JSM-6060LV instructions](http://faculty.olin.edu/~jstolk/matsci/Operating%20Instructions/SEM%20operating%20instructions.pdf), Olin College | Use of FINE SHIFT, COARSE and the magnification knob in daily work | First-hand | Relative |
+
+What follows from this:
+
+- **A used MP-65150 is a source of spare parts,** or a whole replacement. *[I]* The same front does not prove the same firmware. Ask the panel for its version, see [the protocol](../Boards/HJ-operation-panel/OKB-V1.02/5-protocol.md).
+- The front stayed the same from the JSM-5600 to the JSM-6490. No firmware version other than V1.02 was found.
+
+## A panel brought back to life: JSM-6060
+
+| | |
+|---|---|
+| Link | [RECESSIM wiki, JEOL JSM-6060](https://wiki.recessim.com/view/JEOL_JSM-6060) |
+| Who and when | Hobby reverse engineering community, work log of September and October 2026 |
+| Reliability | First-hand report |
+| Fits this machine? | Later relative with newer software. The cable and panel agree with ours |
+
+What it says about the panel:
+
+1. The panel is switched on with `Option.exe` from the installation disc, which then asks for the COM port. Ports 1 to 4 can be chosen. Nothing has to be set in Windows.
+2. It did not work with a crossed (null modem) cable. **It worked with a straight cable, female to female.** This agrees with [our wiring drawing](../Boards/HJ-operation-panel/OKB-V1.02/1-hardware.md#cable-and-supply).
+3. All functions worked except the stage. The X/Y key did nothing.
+4. The cause was the stage program. This newer software has two, `MS.EXE` and `MS5.EXE` (five axes). With `MS5.EXE` the X/Y key lit but no motor moved. After `MS.EXE` was renamed to `MS5.EXE`, both the panel and the screen could move the stage.
+
+Point 4 does not apply directly: software 5.26 and 4.04 have only `MS.EXE`. It does show that **a dead X/Y key can come from the stage setup in the PC and not from the panel.**
+
+The same page also reports on the PC, the SCSI link and the video card.
+
+## Processor H8/330
+
+| | |
+|---|---|
+| Link | [Hitachi H8/330 hardware manual, 1990](http://www.bitsavers.org/components/hitachi/h8/1990_H04_Hitachi_H8_330_HD6473308_HD643308_Hardware_Manual.pdf), [later edition](https://www.farnell.com/datasheets/34508.pdf) |
+| Reliability | Data sheet of the maker |
+| Fits this machine? | Same part, by the drawing |
+
+| Question | What the manual says |
+|---|---|
+| Does the firmware fit this chip? | Yes. The end of an A/D conversion is interrupt 30, at address 003C (table 4-2). Program memory is 16 KB |
+| How fast does the serial chip take over a byte? | **Not stated.** Chapter 9 says only that the byte moves when the shift register is empty |
+| When can interrupts strike? | Never directly after an instruction that changes the interrupt mask, only one instruction later (4.2.6). Our emulator does not do this. A test copy that does gave the same replay fault, within normal scatter |
+| Which voltages count as low and high? | Low below 0.8 V, high above 2.2 V. Inputs with hysteresis (all knob inputs except brightness B): 1.0 V and 3.5 V at the extremes (table 17-2) |
+| How is it programmed? | Like a 27C256 at 12.5 V, through a socket adapter. For the 84-pin chip: HS338ESC01H (PLCC) or HS338ESG01H (with window). Only addresses 0000 to 3FFF. **Everything above must be FF, or the chip may be spoiled** (13.2) |
+| Can it be erased? | Only the type with a window |
+
+**On the serial timing.** Two more sources were checked:
+
+- [H8/3042 manual](http://www.bitsavers.org/components/hitachi/h8/H8_3040_3041_3042_Hardware_Manual.pdf), a younger chip of the family: a sender that is already busy looks for the next byte at the stop bit. Our emulator does the same. It gives no time for an idle sender.
+- [MAME source](https://github.com/mamedev/mame/blob/master/src/devices/cpu/h8/h8_sci.cpp), an emulator: its author notes that the start is "likely" at the next tick of the serial clock. This is a guess. With it, half of all key presses would come out wrong in our emulator. A panel like that would hardly have been sold, so it is probably not true for this chip. *[E: `timing`; I]*
+
+[Open question 3](../Boards/HJ-operation-panel/OKB-V1.02/3-troubleshooting.md#open-questions) therefore stays open.
+
+## Knob encoders
+
+The drawing calls all four "RE20F" and shows four pins in the order +5V, B, A, 0V.
+
+| Source | What it says | Agrees with the drawing? |
+|---|---|---|
+| [RE20F data sheet](https://www.nidec-components.com/j/catalog/rotary-encoder/re20f.pdf), Nidec (formerly Copal) | Optical, 100 steps per turn, five wires, 2 mm shaft, meant as a sensor. Its outputs can only pull **up** and give a weak wave that needs a comparator | **No.** The board has pull-up resistors and no comparator |
+| [REC/RES data sheet](https://static.chipdip.ru/lib/130/DOC027130852.pdf), Nidec, 2017 | Optical, made for knobs, 6 mm shaft. RES20 has a four-pin plug in the order V, B, A, 0. Types RES20B and RES20D pull **down** and have their own pull-up resistor of 1 kΩ or 4.7 kΩ | **Pin order: RES20. Output: RES20B or RES20D** |
+| [Nidec encoder list](https://www.nidec-components.com/e/product/list/013/) | An older RE20 ended in June 2005, with RE20F as its successor. RE20F is still offered | |
+
+All are data sheets or pages of the maker, for a part that may or may not be the one fitted.
+
+**Conclusion.** No single type fits everything, so the fitted part is probably an older or special version from this family. *[I]* Read the label before ordering.
+
+**Replacement, not tried.** RES20D-50-201-1 fits electrically: 5 V, clean square wave, no click. It draws at most 50 mA. The maker [still lists it](https://www.nidec-components.com/e/product/detail/00000088/), and several distributors carry it. It has wires instead of pins, and 50 steps per turn. If the original has 100, the knob would act half as fast. Compare the shaft, the thread (M9) and the steps per turn first.
+
+**Fast turning.** These encoders are rated for up to 500 steps per second. With their own pull-up, our board's filter would mix up the directions only above roughly 1000 steps per second. *[C]* Knobs that run backwards when turned fast are therefore not expected, unless the encoder has no pull-up of its own.
+
+## Joystick
+
+The drawing says "RKJXB12D-A" or "RKJXB120-A", 10 kΩ. The letter and the zero look the same in this font.
+
+- RKJX is the name of Alps' joystick family, so Alps is the likely maker. *[I]*
+- [One parts dealer](https://www.sierraic.com/r/1711.html) lists the number RKJXB120, without any data. *[search excerpt]*
+- Today's [RKJXV series](https://tech.alpsalpine.com/e/products/detail/RKJXV122400R/) is also 10 kΩ, two axes, with spring return and at most 5 V. **It is a small thumb stick for a circuit board and will not fit the hole.** It could serve electrically.
+
+Any two-axis joystick with two 10 kΩ potentiometers and spring return can work electrically. It must rest between 2.0 and 3.0 V and reach below 1.0 V and above 4.0 V. See [the joystick zones](../Boards/HJ-operation-panel/OKB-V1.02/2-operation.md#joystick).
+
+## Programs and adapters by others
+
+None was found for this panel: no published protocol, no emulator and no replacement. The search covered GitHub, Hackaday, EEVblog and general web search. One dealer replaces the whole console with [its own](https://www.semtechsolutions.com/product/win11-jeol-jsm-5600lv-refurbished-sem/).
+
+## Downloaded files
+
+In `Research/downloads/operation-panel/`, not published. Main files:
+
+| File | Source | SHA-256 |
+|---|---|---|
+| `h8-330-bitsavers-1990.pdf` | H8/330 manual, 1990 | `20672c0ade5c6141972c0d863617d52e8589d021c6ef4b33d83993b9a76ec58d` |
+| `h8-330-farnell.pdf` | H8/330 manual, later edition | `edf862555305eaf05a26a989df6d6ad2698085d3f60658ac74d6ae8613ee3c84` |
+| `h8-3042.pdf` | H8/3042 manual | `fc6d1f73c7cc3f475599ae549c285bacc639f90d4c82e8f21e1e7d0f552be5c5` |
+| `mame-h8_sci.cpp` | MAME source | `5c36e2ff28542f1bc47ce8281639989a619154cbd440599510a73e655bd6a126` |
+| `re20f-nidec-j.pdf` | RE20F data sheet | `f889050d8343732a92bd3fdf64087784cf27c73948236fed3f93843f4e115589` |
+| `recres-chipdip.pdf` | REC/RES data sheet | `d8e768395fec6655ad4ba1ca5e0f4f17b7b406f9dd904d185a5b05de333d73fc` |
+| `uow-6490.pdf` | JSM-6490 brochure | `e3978dae5424b817c724227f1034473e3e7833dfc605dd9b80dece6b0e403433` |
+| `uw-6010.pdf` | JSM-6010 instructions | `e33c28d08cf98af38c38145aae16a70f6965df78c7e6a9dce58dbac52c46a679` |
+| `olin-6060.pdf` | JSM-6060LV instructions | `2e61b8efd33d0f886eba4ab7e7c8b1f6ef071597fba20e454a4aeac24e850034` |
+| `mp65150-auction.jpg` | Auction photo | `87782d327b4e1c8de77dcc02f4ede335df9b7568dc44b3076e0893c1ecf298ca` |
+| `recessim-6060.html` | RECESSIM page | `b72c3ce33b417920d809efd4be42a8dae97e4b301149df76d7bc153d2c403370` |

@@ -136,6 +136,6 @@ Log the serial line with a terminal while using one key or knob.
 | 3 | How often does the replay fault happen on real hardware? | `okb_terminal.py` log of about 2000 slow knob steps, using different knobs first. Bursts are marked. About 3 mean slow serial timing, about 200 mean fast |
 | 4 | Is clockwise the even code? | Terminal test, one step clockwise on each knob |
 | 5 | Is the chip an H8/330, and what is on its label? | Photo of board HJ |
-| 6 | Are the encoders electronic, and can they only pull low? | Encoder output with its pull-up resistor lifted, or the part number on the encoder |
+| 6 | Are the encoders electronic, and can they only pull low? | Encoder output with its pull-up resistor lifted, or the part number on the encoder. [Data sheets](../../../Research/operation-panel.md#knob-encoders) suggest yes to both |
 | 7 | Which bytes arrive when a second key is pressed while one is held? | Terminal, about 50 tries of VIEW held and XY pressed. A few `04` instead of `00` confirm firmware fault 2 |
 | 8 | Are the [expected voltages](1-hardware.md#expected-voltages) right? | Measure them once on a working panel |

@@ -59,7 +59,7 @@ The number in code style is the byte sent to the PC, in hex. *[F: 0D20–0DC8; E
 
 ### Knobs
 
-Each knob is an RE20F encoder with two outputs, A and B. Both have a 10 kΩ pull-up (RB9, RB11), a 1 kΩ and 0.1 µF filter, and an inverter (U5, U8). A falling edge of A at the MCU (rising at the encoder) causes an interrupt, which then reads B for the direction. *[S: 80; F: 0B1C, 0B62, 0B92, 0C98, 0CC8]*
+Each knob is an encoder with two outputs, A and B. The drawing calls it RE20F. Both have a 10 kΩ pull-up (RB9, RB11), a 1 kΩ and 0.1 µF filter, and an inverter (U5, U8). A falling edge of A at the MCU (rising at the encoder) causes an interrupt, which then reads B for the direction. *[S: 80; F: 0B1C, 0B62, 0B92, 0C98, 0CC8]*
 
 | Knob | Part | A | B | B high | B low |
 |---|---|---|---|---|---|
@@ -68,12 +68,12 @@ Each knob is an RE20F encoder with two outputs, A and B. Both have a 10 kΩ pull
 | Magnification | S17 | P9.0 / IRQ2, pin 32 | P6.2, pin 35 | `24` | `25` |
 | Focus | S10 | P9.1 / IRQ1, pin 31 | P6.3, pin 36 | `26` | `27` |
 
-- The encoders have their own +5 V pin, so they are probably electronic (optical or magnetic) and not plain contacts. *[I]*
-- If their outputs can only pull low, the filter rises about ten times slower than it falls (1.1 ms against 0.1 ms). Above very roughly 300 to 700 steps per second, one direction could then be read as the other. *[C, I]*
+- They are probably optical encoders of the Copal RES20 family: its four-pin plug has the same pin order. **Today's RE20F does not fit this circuit,** because its outputs can only pull up. *[S: 80; [data sheets](../../../Research/operation-panel.md#knob-encoders); I]*
+- The filter delays a rising edge more than a falling one. This could swap the directions above roughly 1000 steps per second with a RES20D, or roughly 300 if the encoder has no pull-up resistor of its own. The family is rated for 500 at most. *[C, I]*
 
 ### Joystick
 
-VR1 (RKJXB12D-A, 10 kΩ) on HJ2. *[S: 80]*
+VR1 on HJ2, 10 kΩ. The type is RKJXB12D-A or RKJXB120-A, the drawing does not show which. *[S: 78]* No [data sheet](../../../Research/operation-panel.md#joystick) was found.
 
 | HJ2 pin | Signal | MCU |
 |---|---|---|
@@ -138,6 +138,6 @@ All against 0 V (HJ1 pins 1–3). Calculated or typical for the part, not measur
 | 11, 12 | empty | |
 | 13–15 | +5 V | Q 13–15, then A-11 pins 5–7 |
 
-The panel plugs into Q-8 (15 pins). Socket Q+7 (9 pins) goes to the PC.
+The panel plugs into Q-8 (15 pins). Socket Q+7 (9 pins) goes to the PC with a **straight** cable, not a null modem cable. *[S: 78; [confirmed on a JSM-6060](../../../Research/operation-panel.md#a-panel-brought-back-to-life-jsm-6060)]*
 
 The +5 V comes from PS3 through filter board AF10, output "OPTION OKB". PS3 also feeds BJ, CD and other boards, and no separate fuse is visible on these sheets. **A short in the panel or its cable could therefore pull down the rest of the microscope.** *[S: 1, 10; I]* D18 on HJ clamps reversed polarity.

@@ -14,6 +14,8 @@ What the operation panel does, how it talks to the PC, how it fails and what to 
 | [listings/](listings/) | Disassembly, pseudo-C, results of the emulator and of the PC program |
 | [tools/](tools/) | Board model, test scenarios, terminal program for a real panel |
 
+JEOL sells this panel as option 65150 (OKB), also MP-65150. Used ones, relatives, spare parts and data sheets: [what the web knows](../../../Research/operation-panel.md).
+
 Which firmware versions and PC software go together: [firmware sets](../README.md#firmware-sets-and-pc-software).
 
 ## Key findings

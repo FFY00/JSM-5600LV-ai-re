@@ -122,15 +122,16 @@ Example, one focus step (`26`) after steps of other knobs: `26 26 24 20 22 24 20
 
 In ten minutes of very busy random use, 383 bytes too many came out for 15513 keys and knob steps. With the correction below it was none. *[E: `soak`]*
 
-**How often** depends on how fast the serial chip takes over a byte. This is not known without its manual. *[E: `timing`]*
+**How often** depends on how fast the serial chip takes over a byte. [The manual](../../../Research/operation-panel.md#processor-h8330) does not say. *[E: `timing`]*
 
 | Take-over after | 1200 slow knob steps | 300 keys |
 |---|---|---|
 | Half a bit or one bit | 2 replays | none |
 | Next edge of the bit clock | 114 replays, 9 doubled | none |
 | 64 to 128 clocks | 118 to 136 replays | 27 to 33 wrong |
+| Next edge of the 16x clock | 457 replays, 147 doubled | 152 wrong |
 
-The panel was sold and used, so the first line is the most likely. *[I]* A [log of a real panel](3-troubleshooting.md#open-questions) would settle it.
+The panel was sold and used for years, so the lines with wrong keys are unlikely. *[I]* A [log of a real panel](3-troubleshooting.md#open-questions) would settle it.
 
 **Effect on the PC.** *[E: `replayed` in the PC results]*
 
@@ -138,7 +139,7 @@ The panel was sold and used, so the first line is the most likely. *[I]* A [log 
 - Later in use the last joystick code in the queue is the true one, so nothing keeps moving.
 - **Just after start the queue still holds the version answer `31 30 32 39 37 …`.** The PC takes these digits as joystick codes. The image shift then starts and does not stop, and PHOTO, ACB, auto and stage keys are ignored. **Moving the joystick once and letting go cures it.**
 
-**Possible cure, tried only in the emulator.** Replace the four bytes `5E 00 01 10` at 096E with `00 00 00 00`. Interrupts then stay off until the routine ends, and the fault is gone at every serial timing tried: 0 replays in 8000 steps. Keys, knobs, joystick and LEDs still pass all tests. Faults 2 to 6 stay. The program is inside U6, so this needs a second, empty chip of the same type and a programmer for it. **Keep the original chip.** `OKB.EXE` does not check the program.
+**Possible cure, tried only in the emulator.** Replace the four bytes `5E 00 01 10` at 096E with `00 00 00 00`. Interrupts then stay off until the routine ends, and the fault is gone at every serial timing tried: 0 replays in 8000 steps. Keys, knobs, joystick and LEDs still pass all tests. Faults 2 to 6 stay. The program is inside U6, so this needs a second, empty chip of the same type, a programmer and [a socket adapter](../../../Research/operation-panel.md#processor-h8330). **Keep the original chip.** `OKB.EXE` does not check the program.
 
 ### 2. A second key can send the first key again
 

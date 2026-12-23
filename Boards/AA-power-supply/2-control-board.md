@@ -10,7 +10,7 @@ PK01101, sheet 6. A relay board from 1990, older than the JSM-5600. It turns the
 |---|---|---|
 | OFF | 4–5, 1–3 | Nothing powered |
 | ON | 4–5, 1–2 | Keeps running, but does not start |
-| START (springs back) | 4–6, 1–2 | Starts, and resets all processors while held |
+| START (springs back) | 4–6, 1–2 | Starts, and resets the processors on the [reset line](../../Hardware/power-on-and-interlocks.md#resets) while held |
 
 1. START feeds relay RY2 from fuse F1.
 2. RY2 (contact 12–7) feeds RY1 through the key contact 1–2.
@@ -18,7 +18,7 @@ PK01101, sheet 6. A relay board from 1990, older than the JSM-5600. It turns the
 4. RY1 (8–9) sends mains to PS5. +12 V appears, LD1 lights.
 5. +12 V goes straight to the coil of the main relay RY2, through AB4 pins 3 and 1. **The vacuum half gets power.** *[S: 1]*
 6. RY1 (2–13) closes the circuit of AB5. The main relays RY3 and RY4 pull. **Detectors, lenses, scan, PC and image board get power.**
-7. RY2 on this board (2–13) shorts the reset line. It opens when the key leaves START, and all processors run.
+7. RY2 on this board (2–13) shorts the reset line. It opens when the key leaves START, and the processors on that line run.
 
 **After a mains failure everything stays off until someone turns the key to START.** Key contact ON alone cannot start it. This is also a safety feature: the pumps never restart by themselves. *[S; I]*
 
@@ -54,7 +54,7 @@ The older machine switched its vacuum half through the board relay RY3, a thermo
 | Connector | Pins |
 |---|---|
 | AB1, key switch | 1–6, same numbers as the key contacts. Mains |
-| AB2, reset to AF3 | 5 and 2 reset, 4 and 1 0 V. Shorted while START is held. **The cable is crossed:** AB2 pin 4 goes to AF3 pin 2, and pin 2 to pin 4 *[S: 1]*. A straight cable would hold every processor in reset *[I]* |
+| AB2, reset to AF3 | 5 and 2 reset, 4 and 1 0 V. Shorted while START is held. **The cable is crossed:** AB2 pin 4 goes to AF3 pin 2, and pin 2 to pin 4 *[S: 1]*. A straight cable would hold every processor on the line in reset *[I]* |
 | AB3, mains in | 3 live, 2 earth, 1 neutral |
 | AB4 | 3 +12 V, 1 0 V: coil of main RY2. 2 is the switched output of the board RY3, not used |
 | AB5 | 3 +12 V, 1 coils of main RY3 and RY4 |

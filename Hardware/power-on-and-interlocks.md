@@ -10,7 +10,7 @@ What must happen before the microscope pumps and before it makes high voltage, i
 | 2 | Key to START. The PS CTRL board latches, PS5 makes 12 V | LD1 on PS CTRL | [Control board](../Boards/AA-power-supply/2-control-board.md#how-it-starts) |
 | 3 | Main relay RY2: +24 V and +5 V for FH | LEDs on FH | PS1, PS2, filter AF, plug A-10 |
 | 4 | Main relays RY3 and RY4: everything else | PS3, PS4, T1, T2, PC outlets | NF2, AB5 |
-| 5 | While START is held, all processors are in reset. They run when the key springs back | | [Resets](#resets) |
+| 5 | While START is held, the processors on the reset line are in reset. They run when the key springs back | | [Resets](#resets) |
 | 6 | EVAC tests itself and switches SYS ON (relay RY5 on FH) | LD3 on FH | [The safety chain](#chain-1-pumps-and-valves) |
 | 7 | +24V-CTRL comes on: V5 opens, V8 closes, RP1 and the DP heater start | LEDs V5, V8, RP1 | RY3, RY4 on FH |
 | 8 | Pumping | Gauge at TP3 on FH | [Pump-down](../Boards/FH-vacuum/EVAC-V2.01/2-pump-down.md) |
@@ -101,6 +101,8 @@ PS CTRL AB2 ─ AF3 ─┬─ A-15 ─ CD2 ═ CD14        EOS and AUTO processo
 | BJ14 or FP4 | LV |
 
 All of them still start correctly at power-on, because each board has its own reset chip or delay.
+
+**START does not reset the operation panel.** Its processor (board HJ) has only its own delay, R4 and C16, and the test plug HJ3. No reset wire is in its cable. *[S: 78, 80]* To restart a hung panel, switch the microscope off and on. For the motor stage no reset wire is drawn either. *[S: 76, 77]* The photo recorder, if fitted, is on the line: LN18 is fed from NM8. *[S: 81, 84]*
 
 | Board | Own power-on reset | Manual reset |
 |---|---|---|

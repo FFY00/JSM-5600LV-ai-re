@@ -39,6 +39,7 @@ Firmware: [`EOS-CD-U17-V1.34-PS00011.bin`](../../../Firmware/FFY00/CD/EOS-CD-U17
 
 13. **After a kV change right after an objective reset, the objective lens can stay off** without any message. Touch the focus once. *[E: `ramp_cut`]*
 14. **EOS can hang if the bus is interrupted within 2 s of switching the wobbler off.** Then only a power cycle helps. *[E: `wobbler_hang`]*
+15. **EOS can, rarely, stop answering while the picture still reacts to commands.** Its send queue breaks if a command arrives within 0.1 ms of an automatic report. [How often, and how to recognise it](4-firmware.md#firmware-faults). *[E: `queue_race`]*
 
 ## How far to trust each statement
 

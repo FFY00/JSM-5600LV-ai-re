@@ -149,7 +149,7 @@ An open adjust wire on BJ5 or BJ6 sends the full input voltage to the output. *[
 | BJ2 | 34-way flat cable, [pins below](#the-flat-cable-bj2-to-bh1) | BH1 |
 | BJ3 | 10 BK and 9 WE one motor, 8 GY and 7 VT the other. Pots on 6, 5, 4 and 3, 2, 1 | Bias motors |
 | BJ4 | 8 +39, 7 0, 6 +15, 5 and 4 0, 3 −15, 2 +30, 1 0 | BH2, straight through |
-| BJ7 | 8 +43, 7 0 V, 6 +20, 5 and 4 0 V, 3 −20, 2 +35, 1 0 V | AC6 |
+| BJ7 | 8 +43, 7 0 V, 6 +20, 5 and 4 0 V, 3 −20, 2 +35, 1 0 V. **Pin 5 has no wire in the cable,** because AC6 has only 7 pins. With the plug pulled, measure +20 V between 6 and 4 *[S: 2, 7, 17]* | AC6 |
 | BJ10 | 3 not used, 2 +5 V, 1 0 V | A-12 |
 | BJ11 | 3 +5 V, 2 *PMT ON, 1 shield | DH20 |
 | BJ12, BJ13 | 3 and 2 RS485, 1 shield | FH7, and terminator or LV board |

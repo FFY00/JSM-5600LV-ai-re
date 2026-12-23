@@ -6,7 +6,7 @@ What must happen before the microscope pumps and before it makes high voltage, i
 
 | Step | What | How you see it | If it stops here |
 |---|---|---|---|
-| 1 | Mains at breaker NB1, then NF1 and NF2 | | [Mains path](../Boards/AA-power-supply/1-distribution.md#mains-path) |
+| 1 | Mains at breaker NB1, then the noise filters NF1 and NF2 | | [Mains path](../Boards/AA-power-supply/1-distribution.md#mains-path) |
 | 2 | Key to START. The PS CTRL board latches, PS5 makes 12 V | LD1 on PS CTRL | [Control board](../Boards/AA-power-supply/2-control-board.md#how-it-starts) |
 | 3 | Main relay RY2: +24 V and +5 V for FH | LEDs on FH | PS1, PS2, filter AF, plug A-10 |
 | 4 | Main relays RY3 and RY4: everything else | PS3, PS4, T1, T2, PC outlets | NF2, AB5 |

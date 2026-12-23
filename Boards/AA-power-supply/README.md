@@ -4,13 +4,13 @@ The LV-PS unit makes the low voltages for the boards of the basic microscope, an
 
 **Three units have their own supplies:** the [low vacuum box](../FP-low-vacuum/unit-wiring.md), the [motor stage](../../Hardware/options.md#motor-stage-supply) and the [photo recorder](../../Hardware/options.md#photo-recorder-prd). *[S: 58, 76, 90]*
 
-> **⚠ Mains voltage is present inside this unit while the plug is in, even with the key at OFF.** The breakers NF1 and NF2, the PS CTRL board (connector AB3, fuse F1) and switch S1 are live. Several rails store charge: 3300 µF at 80 V in four places on AD and one on AC. Pull the plug, wait, and measure before touching.
+> **⚠ Mains voltage is present inside this unit while the plug is in, even with the key at OFF.** The breaker NB1, the noise filters NF1 and NF2, the PS CTRL board (connector AB3, fuse F1) and switch S1 are live. Several rails store charge: 3300 µF at 80 V in four places on AD and one on AC. Pull the plug, wait, and measure before touching.
 >
 > **Breaker NB1 is not enough either.** Terminal TM1 stays live, and with it the [low vacuum box](../FP-low-vacuum/unit-wiring.md), which takes its mains from TM1. *[S: 1, 58]*
 
 | Page | Contents |
 |---|---|
-| [1. Distribution](1-distribution.md) | Mains path, breakers, fuses, relays, every output plug with its pins |
+| [1. Distribution](1-distribution.md) | Mains path, breaker, fuses, relays, every output plug with its pins |
 | [2. Control board](2-control-board.md) | How the key switch starts the machine, why it needs START after a power cut, the service switch SVC / NOR |
 | [3. Regulators](3-regulators.md) | Boards AC, AD, AE and AF: fuses, 0 V lugs, LEDs, expected voltages, capacitors |
 
@@ -18,7 +18,7 @@ The LV-PS unit makes the low voltages for the boards of the basic microscope, an
 
 | Mark | Name | Number | Sheet | Job |
 |---|---|---|---|---|
-| AA | LV-PS | PK02100 | 1–5 | The unit: breakers, relays, switching supplies PS1–PS5, transformers T1 and T2 |
+| AA | LV-PS | PK02100 | 1–5 | The unit: breaker, noise filters, relays, switching supplies PS1–PS5, transformers T1 and T2 |
 | AB | PS CTRL | PK01101 | 6 | Key switch logic, reset |
 | AC | RGLTR-1 | PK02102 | 7 | Unregulated rails for detector and HT, small rails for scan, mains sync for the image board |
 | AD | RGLTR-2 | PK02103 | 8 | Six separate supplies A–F: ±15, ±48 twice, ±6 twice |
@@ -29,7 +29,7 @@ AD and AE are each cut into separate small boards. Terminus' photo shows six AD 
 
 ## Find the fault
 
-First look which half is dead. **The vacuum half and the rest have separate breakers and relays.** *[S: 1]*
+First look which half is dead. **The vacuum half and the rest have separate noise filters and relays,** but [one common breaker](1-distribution.md#mains-path), NB1. *[S: 1; I]*
 
 | Seen | Look at |
 |---|---|

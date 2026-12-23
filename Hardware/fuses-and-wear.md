@@ -120,4 +120,5 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | Bias motors, needle valve motor | TG-01A and similar, with 10 kΩ pots (22HP10, RA16) | Worn pot track: value jumps |
 | Z sensor | EWS-L7 | Wrong working distance |
 | Key switch | KE320 | Carries mains |
-| Breakers | NB1 30 A, NF1, NF2 20 A, LV box NB1 15 A | |
+| Breakers | NB1 30 A, LV box NB1 15 A | |
+| Mains noise filters | GT22001V, 20 A: NF1 and NF2 in the main supply, NF1 in the LV box | [Very likely filters, not breakers](../Boards/AA-power-supply/1-distribution.md#mains-path). Shorted: a breaker trips. Open: that half is dead *[I]* |

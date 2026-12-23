@@ -64,7 +64,7 @@ Mains from the main power unit (TM1) ─ breaker NB1, 15 A ─┬─ RY1 ─ fil
 | S2 | 30 minute timer, HR1 | Limits the heating time of FT1. Set by hand *[I]* |
 | PS1 to PS3 plugs | In (IN6, IN7, IN8): 1 BK live, 3 WE neutral, 5 GN earth. Out (OT6, OT7, OT8): 4 and 3 plus, 2 and 1 minus. **The three have the same plugs, so mark them** *[S: 58]* | |
 | PS1 to PS3 ratings | 12 V 0.9 A, 12 V 0.9 A, 5 V 2 A | |
-| NF1 | GT22001V, 20 A | Filter and breaker |
+| NF1 | GT22001V, 20 A | Noise filter, not a breaker. [Why](../AA-power-supply/1-distribution.md#mains-path) *[I]* |
 
 **C1 and C2 are the parts most likely to age here.** A leaky C1 takes voltage from VV3 and loads its driver. A leaky C2 can keep RP2 from starting. *[I]*
 

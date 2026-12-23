@@ -9,7 +9,7 @@ From the mains terminal to every output plug. Sheets 1 and 2 unless noted.
 ```
 TM1 (60 A terminal: L black, N white, E green)
  └ NB1 30 A earth leakage breaker (EG32A)
-    ├ NF1 20 A breaker ── VACUUM HALF
+    ├ NF1 noise filter, 20 A ── VACUUM HALF
     │   ├ AB3: PS CTRL board (always live while plugged in)
     │   │    └ PS5 12 V, switched on the PS CTRL board
     │   └ RY2 (12 V coil, from AB4)
@@ -18,7 +18,7 @@ TM1 (60 A terminal: L black, N white, E green)
     │       └ RY1 (24 V coil, from FH)
     │           ├ F2  8 A ─ A-2  diffusion pump heater
     │           └ F3 10 A ─ A-3  rotary pump RP1
-    └ NF2 20 A breaker ── THE REST
+    └ NF2 noise filter, 20 A ── THE REST
         ├ RY3 (12 V coil, from AB5)
         │   ├ PS3 5 V 10 A, PS4 −5 V 2 A
         │   ├ F7 3 A ─ A-7 ─ T1
@@ -28,6 +28,8 @@ TM1 (60 A terminal: L black, N white, E green)
             ├ A-5  outlet for options (no fuse here)
             └ A-6  outlets on the FIS panel for PC and monitor (no fuse here)
 ```
+
+**NF1 and NF2 are very likely noise filters, not breakers.** Sheet 1 draws them with inputs 1 and 2, outputs 3 and 4, and a terminal E wired to earth. A breaker needs no earth. The real breakers are called NB1, here and in the low vacuum box, and on the photo recorder JEOL gives the names NF1 and NF2 to ferrite rings against noise. *[S: 1, 58, 81; I]* So **NB1 with its 30 A is the only breaker in this unit.** It is also all that protects the wiring before the fuses, the feeds of PS1 to PS5, and outlet A-5. If only one half is dead, there is no breaker to reset.
 
 All mains relays are type HE2. RY5 is one too: its 100 V coil sits on plug A-1. The rotary pump cable has a second plug that goes there, so RY5 closes only when the pump really gets power. Its contact goes through A-18 to FH16. *[S: 1, 43]* What the program does with it is on the [vacuum page](../FH-vacuum/README.md).
 

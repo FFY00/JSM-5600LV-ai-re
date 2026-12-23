@@ -8,7 +8,7 @@ What the firmware should do, and the fault each failure gives, for the switch se
 
 ## Before power: refit the missing ground wires
 
-Three thick green ground wires to the desk's ground bar TM2 are off in the 2026 photos and must go back before the machine is switched on: BJ TM2 "GND(+5V)" (W188), CE TM2 (W189) and CE TM3 (W254), on sheet 3. Also check the column grounds TM10 → TM9 (W184, W185). Without them these boards return current through thin 0 V wires, which can give wrong readings, noise or damage. See [the missing ground wires](../../../sem-ffy00.md#three-ground-wires-are-missing). FH itself has no such wire, so this does not explain the 2022 failure, but refit them regardless.
+Three thick green ground wires to the desk's ground bar TM2 are off in the 2026 photos and must go back before the machine is switched on: BJ TM2 "GND(+5V)" (W189), CE TM2 (W188) and CE TM3 (W254), on sheet 3. Also check the column grounds TM10 → TM9 (W184, W185). Without them these boards return current through thin 0 V wires, which can give wrong readings, noise or damage. See [the missing ground wires](../../../sem-ffy00.md#three-ground-wires-are-missing). FH itself has no such wire, so this does not explain the 2022 failure, but refit them regardless.
 
 ## What a good cold start looks like
 

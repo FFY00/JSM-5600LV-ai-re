@@ -27,7 +27,7 @@ def board(a): return BOARD.get(a, '%02X' % a)
 
 
 def load_names(path=NAMES):
-    """messages.tsv: code (hex, x = any digit), name, sender, receivers, parameters."""
+    """messages.tsv: code (hex, x = any digit), meaning, sender, ... The line with the column names is skipped."""
     out = []
     if path and os.path.exists(path):
         for line in open(path, encoding='utf-8'):

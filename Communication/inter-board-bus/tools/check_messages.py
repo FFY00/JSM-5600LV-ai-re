@@ -7,7 +7,7 @@ Lists codes the firmware answers or singles out and the table does not give to t
 answers that the table does not list as sent by that board."""
 import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, '..', 'messages.tsv'), encoding='utf-8') if l[0] != '#' and l.strip()]
+rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, '..', 'messages.tsv'), encoding='utf-8')][1:]
 BOARD = {'HT': 'HT', 'EO': 'EOS', 'EV': 'EVAC', 'LV': 'LV', 'AC': 'OPTION'}
 def fits(code, word): return re.fullmatch(code.replace('x', '.'), word)
 def have(board, word, col): return any(fits(r[0], word) and (board in r[col].replace(',', ' ').split() or r[col] in ('all',)) for r in rows)

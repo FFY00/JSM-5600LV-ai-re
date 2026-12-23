@@ -1,6 +1,6 @@
 # Messages
 
-Every message known on the bus. This page is made from [messages.tsv](messages.tsv), the same table that the [decoder](../../Tools/busdecode.py) uses. Change it there.
+Every message known on the bus. This page is made from [messages.tsv](messages.tsv), the same table that the [decoder](../../Tools/busdecode.py) uses. Change it there, then run [make_messages.py](tools/make_messages.py).
 
 - **Code:** the first two bytes. `x` or `nn` = any digit, `vvvv` = a second word. Messages have 2 data bytes, or 4 if there is a second word, unless another length is given.
 - **PC** means the PC program. Its commands are put on the bus by FIS, which does not change them.
@@ -12,7 +12,6 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 **Dangerous on a real machine:** 4001 switches on up to 30 kV. 4301 vents. 77F1 forces a vacuum fault. The PC checks many things before it sends these. The boards do not check all of them. See the [dangerous commands](../pc-to-hardware/2-commands.md#dangerous-commands).
 
 **EOS answers nonsense to values it does not know.** For example 5A02 gives 0302. Probably it reads past the end of a table *[I]*. HT understands 03xx as a bias setting. Another reason not to send test messages. *[E: [EOS123-2.txt](listings/probe/EOS123-2.txt)]*
-
 
 ## Requests to EOS (column, scan, detectors)
 
@@ -101,7 +100,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 5C0x | picture polarity | PC | EOS, AUTO | 0 inverted, 1 normal | 5C02, 5C04 | |
 | 5C02 | polarity inverted | EOS | AUTO | | | |
 | 5C04 | polarity normal | EOS | AUTO | | | |
-| 6000 | kV change: start | EOS | HT, OPTION | | HT: 80nn, 82nn, 83nn | OPTION uses it as "EOS has started" |
+| 6000 | kV change: start | EOS | HT, OPTION | | HT: 80nn, 82nn, 83nn | OPTION uses it as the sign that EOS has started |
 | 6800 | raw value behind the working distance | EOS | | vvvv | | |
 | 7202 | X-ray input | PC, EOS | OPTION | vvvv = 0, 1. EOS sends it for signal 05 or 06 | 7202 | |
 | 7204 | automatic scan variant | PC | EOS, OPTION | vvvv = 0, 1 | | |

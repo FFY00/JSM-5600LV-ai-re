@@ -84,7 +84,15 @@ H-SM0 and H-SM1 are wired to U34 and U35, but both versions ignore them.
 
 **When the relay switches:** EOS sets both mode bits for SLOW1 and SLOW2 only, so RY1 should click when you change between those and SLOW3 or photo. *[D, F: [scan modes](../../CD-electron-optics/EOS-V1.34/2-operation.md#scan-modes)]*
 
-**EMP is active when low.** In EMP mode EOS clears bit 7 of CH address 80. SCAN12 then goes high and adds current through R56, which changes the level of the horizontal ramp. Without the GAL, U45 and U48 also stop bypassing R74 (78.7 kΩ, in series with R75, 23.2 kΩ), so the ramp in SLOW1 and SLOW2 becomes slower. The relay does not depend on EMP. *[D, S: 36, F: 741C]* These are the values of the revised drawing. The colours on Filipe's board fit them. The terminus board has other values. *[[photos](../../../sem-ffy00-photos.md#other-boards)]*
+**EMP is active when low.** In EMP mode EOS clears bit 7 of CH address 80. SCAN12 then goes high and U48 connects R56, which shifts the whole horizontal ramp up by 4 V without changing its slope. Separately from the GAL, U45 and U48 also stop bypassing R74 (78.7 kΩ, in series with R75, 23.2 kΩ), so the ramp in SLOW1 and SLOW2 becomes slower. The relay does not depend on EMP. *[D, S: 36, F: 741C]* These are the values of the revised drawing. The colours on Filipe's board fit them. The terminus board has other values. *[[photos](../../../sem-ffy00-photos.md#other-boards)]*
+
+Calculated from the resistors on sheet 36, not measured ([more on this circuit](../circuits.md)):
+
+| Point | EMP off (SCAN12 low) | EMP on (SCAN12 high) |
+|---|---|---|
+| U26 pin 1 | +3 V | +1 V: R56 (15 kΩ) takes away 2 V |
+| Shift that U30 adds to the ramp (gain −2, R62 and R61) | −6 V | −2 V |
+| Start of the ramp at U30 pin 7 | About −2 V | About +2 V |
 
 **Keep program and chip together.** EOS V1.23 never sets the EMP bit, so with PA00422B the board would always be in EMP mode. *[D, F; I]*
 
@@ -119,4 +127,4 @@ Pins 1 (50/60HZ) and 7 (CK3) are wired but ignored in both versions. terminus' c
 | Does Filipe's board really count to about 4000? | Scope U40 pin 1 (the highest bit). It should go high halfway through every frame, in all scans |
 | Is it 16, 8, 4 and 2 steps per line? | Count the pulses on CH8 pin 9 (V_CLK) between two pulses on pin 8 (H-SYNC) |
 | Are the S1 positions top, middle and bottom? | Measure TP9 (V-SCAN) with S1 at each setting and the beam off |
-| What does SCAN12 do to the picture? | Measure U48 pin 6 and TP10 (H-SCAN) with EMP off and on |
+| Does SCAN12 shift the ramp by 4 V as calculated, and what does that do to the picture? | Measure U26 pin 1 (+3 or +1 V), U30 pin 7 and TP10 (H-SCAN) with EMP off and on |

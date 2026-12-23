@@ -4,6 +4,8 @@
 
 Source marks are explained in the [README](README.md#how-far-to-trust-each-statement). Connectors, expected DAC voltages and a list of dangerous points are in the [V1.18 hardware page](../HT-V1.18/1-hardware.md). They are the same board as drawn.
 
+Filipe's board is **PP02122-4**, the revision printed on sheet 15. The label on U21 reads "PS00010 55/56, HT BJ U21, VER 1.21". *[P: `Board Close-ups (FFY00)/BJ.jpg`; S: 15]*
+
 ## The three parts
 
 | Part | Sheets | What it does | Danger |
@@ -44,6 +46,26 @@ The P9 outputs and P2.0 are **active low**.
 | 62, 61 | P2.6, P2.7 | RS485 driver and receiver enable |
 
 *[S: 15–17; F: 1A3A, 2D02, 3414]*
+
+## What can reset this board
+
+**Only the key switch in the START position, and switching the power on.** Restarting the PC or FIS, or stopping the RS485 bus, does not. *[S: 1, 6, 10, 15, 21, 49, 57]*
+
+The reset line is one pair of wires, +5 V and RES. Every board on it has only the input LED of an optocoupler there, so **boards can receive a reset but none of them can send one.**
+
+| Step | Where | Sheet |
+|---|---|---|
+| 1 | Key switch in START energises relay RY2 on the PS CTRL board | 6 |
+| 2 | An RY2 contact connects RES to 0 V, on AB2 | 6 |
+| 3 | The filter board passes it to EOS (CD2), FIS (NM8) and EVAC (FH5) | 1, 10 |
+| 4 | EOS passes it on through CD14 to this board, BJ14 or BJ15. The two are wired in parallel | 15, 21 |
+| 5 | On an LV machine it goes on from BJ14 to the LV board, FP4 | 57 |
+| 6 | Here, PC13 discharges C4, and U20 pulls the reset pin of U21 low | 15 |
+
+- Sheet 15 shows the EOS cable on BJ14, sheet 57 the LV cable. On an LV machine the EOS cable is then probably on BJ15. Both are plugged in on Filipe's board. *[P; which cable is which is I]*
+- **An unplugged CD2, CD14 or BJ14/BJ15 cable means START no longer resets this board.** *[S]*
+- **RESET button S3 on the EVAC board does not reach this board's reset.** It resets EVAC and removes HT READY, so HT goes off that way. *[S: 44; F: 2EBE]*
+- **While the reset lasts, the output latches keep their last values.** They have no reset input. The filament output is set to 0 only when the program starts again, about 0.4 s after the key is released. *[S: 15, 16; F: 1B8E–1B94; C]*
 
 ## What HT READY and HT-ON switch off, and what they do not
 

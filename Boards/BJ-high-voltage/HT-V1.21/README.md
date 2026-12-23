@@ -31,7 +31,7 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 
 ## Which machine this is
 
-The dump is from **Filipe's own machine, FFY00**: [`HT-BJ-U21-V1.21-PS00010.bin`](../../../Firmware/FFY00/BJ/HT-BJ-U21-V1.21-PS00010.bin). The firmware itself reports version 1.21.
+The dump is from **Filipe's own machine, FFY00**, board PP02122-4 *[P]*: [`HT-BJ-U21-V1.21-PS00010.bin`](../../../Firmware/FFY00/BJ/HT-BJ-U21-V1.21-PS00010.bin). The firmware itself reports version 1.21.
 
 Known firmware sets, **as given by Filipe on 2026-12-23**:
 
@@ -52,7 +52,7 @@ Links to the dumps and notes on this list are in [compatibility.md](../../../com
 4. **Without HT READY, an HT ON command is ignored and not answered.** *[F: 1D90; E: `not_ready`]*
 5. **The board never acts on a high load current.** The PC does: above 150 µA it switches HT off and shows "FILAMENT ABNORMAL.", unless this is disabled in `semmgr.ini` or automatic gun control is running. *[E: `overload`; D: SEMMGR32 406503, Jsm5000 4B7475]* So there is **no overcurrent protection if the PC has stopped**.
 6. **A burnt-out filament does not switch HT off**, on the board or in the PC program. *[E: `open_fil`; D: 4B7482]*
-7. **If the PC or the RS485 bus dies, HT, the filament and the detector voltage stay on, with no time limit.** The program has no timeout for it, and nothing changed in 10 minutes in the emulator. Only an HT OFF message, loss of HT READY, a processor reset or loss of power switches HT off. *[F: 2EBE, 2FEC; E: `pc_silent`, `bus_silent`]* [Details](2-operation.md#when-the-pc-or-the-bus-goes-silent)
+7. **If the PC or the RS485 bus dies, HT, the filament and the detector voltage stay on, with no time limit.** The program has no timeout for it, and nothing changed in 10 minutes in the emulator. Only an HT OFF message, loss of HT READY, a processor reset or loss of power switches HT off. **Restarting the PC or FIS does not reset this board. The key switch in START does.** *[S: 6, 15, 49]* *[F: 2EBE, 2FEC; E: `pc_silent`, `bus_silent`]* [Details](2-operation.md#when-the-pc-or-the-bus-goes-silent)
 8. **After a reset the board is set to 30 kV**, so HT ON without a kV command first gives 30 kV. *[F: 1B62–1B6C; E: `on_no_kv`]*
 9. **V1.21 needs PC software that controls the collector voltage.** V1.18 lowered it by itself at 8 kV and below. V1.21 waits for a message. Version 5.26 has that function. *[F: 2B0C; E: `collector`; D: `sem_SetCollectorMode`]*
 10. **With a LaB6 filament, stored bias is interpolated wrongly** toward the next higher kV point. *[F: 28AE, 28E2; E: `store`]*
@@ -83,13 +83,12 @@ None of these needs a measurement on a high voltage point.
 | Is the kV always sent before the first HT ON? | Record the bus from power-on to the first HT ON |
 | Is overcurrent protection enabled? | Look in `semmgr.ini`, section `[HT]`, for `OVERCURRENT`. Missing or `ON` means enabled *[D]* |
 | Does software 1.23.0.4 know the collector message? | Look for `sem_SetCollectorMode` in its `SEM32.DLL` |
-| Which BJ board revision does this machine have? | Read the PP number and chip label on the board, with the machine isolated |
 | Does the low collector setting do anything on this machine? | With the machine isolated and discharged by someone equipped for it, see whether R102 is fitted on BH. Without that, compare images at low kV with both settings |
-| Is the load current scale 0.78 µA per count? | Compare 62xx on the bus with the LC value on the screen |
 
 ## How this was checked
 
 - **Disassembly:** all 4,810 instructions agree with rizin's H8/300 disassembler.
 - **Comparison with V1.18:** every instruction of both programs was compared after correcting for moved addresses. The result agrees with the separate V1.18 study.
 - **Behaviour:** the 20 scenarios of V1.18 and 8 new ones were run on this dump, and later 5 more about a silent PC or bus, through the real RS485 protocol. None hit an unknown instruction.
+- **Reset line:** followed on sheets 1, 6, 10, 15, 21, 44, 49 and 57.
 - **Filament supply:** the path from the output latch to the filament transformer was followed on sheets 11, 13, 14 and 16, and its +39 V supply on sheets 7 and 17.

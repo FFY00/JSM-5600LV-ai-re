@@ -8,7 +8,7 @@ What the firmware does, in order. Source marks are explained in the [README](REA
 
 HT, detector and photomultiplier off, filament 0, SEI, normal collector voltage, high range, kV setting 30 kV, both bias outputs 9A. *[F: 1ADE–1BA0]* The bias tables return to their built-in values, so the PC has to load the stored ones again. *[F: 01EC, 0100–01E9]*
 
-A reset during operation switches HT off.
+A reset during operation switches HT off. Only the key switch in START, or power, [can reset this board](1-hardware.md#what-can-reset-this-board).
 
 ## HT on (message 4001)
 
@@ -91,7 +91,7 @@ Two motors turn the bias resistors, coarse and fine. The board has a table for t
 
 ## Load current
 
-Measured every 20 ms, averaged over 16 samples, and sent as 62xx every 0.32 s if it changed by more than 2 counts. *[F: 3414–3512]* The PC multiplies the count by 0.78 µA. *[D]*
+Measured every 20 ms, averaged over 16 samples, and sent as 62xx every 0.32 s if it changed by more than 2 counts. *[F: 3414–3512]* The PC multiplies the count by exactly 0.78125 µA, which is 200 µA for 256 counts. *[D: SEMMGR32 404FD9, constant at 4154A0]* The schematic gives 0.76 to 0.80 µA, so the two agree. *[C, from the [V1.18 page](../HT-V1.18/2-operation.md)]* The limit of 150 µA is count 192.
 
 **The board takes no action at any value.** *[E: `overload`]* The PC program does: *[D: SEMMGR32 4064F0–40654F, Jsm5000 4B745C–4B7475]*
 
@@ -116,6 +116,10 @@ What stays on: accelerating voltage, filament at its setting, detector 10 kV, ph
 
 - **Loss of HT READY**, at once, in all four cases. The filament goes to 0 too, except in the [filament fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off).
 - An HT OFF message. After the bus has stopped, it works only once the board has been logged in again. *[E: `silent_then_off`]*
-- A reset of this board, or loss of power. I have not checked whether a restart of the PC resets it.
+- A reset of this board, or loss of power.
+
+**Restarting the PC or FIS does not switch HT off.** Neither can reach the reset line of this board. *[S: 15, 49]* [What can reset this board](1-hardware.md#what-can-reset-this-board)
+
+**Turning the key switch to START does.** It resets this board, FIS, EOS and EVAC together, and the LV board if fitted. HT goes off, and the filament output is set to 0 when the program starts again. *[S: 1, 6, 10, 15, 21, 57; F: 1ADE–1BA0]* It also closes the vacuum valves and stops the pumps until EVAC switches them on again. *[S: 44, 45; [EVAC](../../FH-vacuum/EVAC-V2.01/1-hardware.md)]*
 
 **The board has no overcurrent limit of its own.** The firmware only averages the load current and sends it. *[F: 347A–3512 are the only uses of the value]* On the drawings it goes only to the converter and TP7, not to anything that switches HT off. *[S: 13, 15, 16]* What remains in hardware is indirect: the limits of the regulators and the 2 A supply fuses. Neither is made to stop at 150 µA. *[S: 7, 14; I]*

@@ -37,7 +37,8 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 | Action | Works? |
 |---|---|
 | HT ON, wait 4 s, HT OFF, without touching the filament or kV | **Yes**, if the vacuum is ready *[E: `clear_on_off`]* |
-| Switch the machine off, or reset the board | **Yes** *[F: 1B8E–1B94]* |
+| Switch the machine off, or turn the key switch to START | **Yes** *[F: 1B8E–1B94; S: 6, 15]* START also [resets the other boards and the vacuum system](2-operation.md#when-the-pc-or-the-bus-goes-silent) |
+| Restart the PC, or press RESET (S3) on the EVAC board | No. Neither [resets this board](1-hardware.md#what-can-reset-this-board) *[S: 15, 44]* |
 | Move the filament slider or change the kV with HT off | No *[E: `clear_slider`]* |
 | Press the HT button again | Not by itself. It sends HT ON, not a second HT OFF *[D]* |
 
@@ -56,7 +57,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 | Check | Meaning |
 |---|---|
 | LD2 dark | No HT READY. The board ignores HT ON and sends no answer *[F: 1D90; E: `not_ready`]* |
-| LD2 on, no 4004 on the bus | The command did not arrive or the processor is not running. Check +5 V, BJ12/BJ13 and the reset lines on BJ14/BJ15 |
+| LD2 on, no 4004 on the bus | The command did not arrive or the processor is not running. Check +5 V, BJ12/BJ13 and the reset line on BJ14/BJ15 |
 | LD2 on, 4004 sent, but no HT | The firmware did its part. The fault is on the BH board or in the tank. **Stop here unless you are equipped for high voltage work** |
 
 ### HT drops out by itself

@@ -206,7 +206,22 @@ FIS writes kV, magnification, scale bar and the rest by itself, from the values 
 
 **The ramp is not perfect, and that is a program fault, not a broken memory:** each pixel should be the column number (lowest 8 bits), but 257, 2,564 or 19,474 pixels are wrong. The last byte before each 256 KB border is missing, and the rest of that line is shifted by one pixel. In the small picture this is line 409 from column 383. *[E: `test_pictures`]* D3 fills only half of its block, in stripes of 32 KB.
 
-**The text is not in the stored picture.** It lies in its own memory and is added to the video. *[S: 54, 55]* Your software has to draw its own scale bar.
+**The text is not in the stored picture.** It lies in its own memory and is added to the video. *[S: 54, 55]* Your software has to draw its own [scale bar](#how-large-is-a-pixel).
+
+## How large is a pixel?
+
+**The whole picture is 128 mm ÷ magnification wide and 96 mm ÷ magnification high.** Take the magnification that the screen shows.
+
+| Picture | One pixel | At ×1,000 | At ×10,000 |
+|---|---|---|---|
+| 640 × 480 | 200 µm ÷ magnification | 0.2 µm | 20 nm |
+| 1280 × 960 | 100 µm ÷ magnification | 0.1 µm | 10 nm |
+| 2560 × 1920 | 50 µm ÷ magnification | 0.05 µm | 5 nm |
+
+- FIS' own scale bars follow this rule at all 136 magnification steps, within half a dot. One dot of the text is two pixels of a 640 picture. V1.32 has the same table. *[E: `micron_bars`]*
+- The measuring tool of JEOL's software uses [the same number](../../../Software/5.26/7-controls-and-commands.md#how-the-program-measures). *[D, found on its own]*
+- For Scan 1 it is not known whether the small picture shows the whole field.
+- **This is what JEOL intended, not a calibration.** How true it is depends on the scan coils and the working distance. Check it with a grid of known size.
 
 ## Commands that hang FIS
 

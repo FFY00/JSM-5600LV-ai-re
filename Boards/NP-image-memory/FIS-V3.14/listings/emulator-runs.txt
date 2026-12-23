@@ -488,3 +488,22 @@ C3 05, cursor                  not disturbed, register D0 new
 EA, 4 bytes                    memory frozen by the command, register D0 new
 D2 00                          memory frozen by the command, register D0 new
 D3 00                          memory frozen by the command, register D0 new
+
+## micron_bars
+code 00 X18         1mm = 45 dots, 320 dots =  7111.11 um = 128.0 mm / magnification
+code 09 X35       500um = 44 dots, 320 dots =  3636.36 um = 127.3 mm / magnification
+code 12 X70       200um = 35 dots, 320 dots =  1828.57 um = 128.0 mm / magnification
+code 1B X130      100um = 33 dots, 320 dots =   969.70 um = 126.1 mm / magnification
+code 24 X230      100um = 58 dots, 320 dots =   551.72 um = 126.9 mm / magnification
+code 2D X450       50um = 56 dots, 320 dots =   285.71 um = 128.6 mm / magnification
+code 36 X900       20um = 45 dots, 320 dots =   142.22 um = 128.0 mm / magnification
+code 3F X1,700     10um = 43 dots, 320 dots =    74.42 um = 126.5 mm / magnification
+code 48 X3,300      5um = 41 dots, 320 dots =    39.02 um = 128.8 mm / magnification
+code 51 X6,500      2um = 33 dots, 320 dots =    19.39 um = 126.1 mm / magnification
+code 5A X12,000     1um = 30 dots, 320 dots =    10.67 um = 128.0 mm / magnification
+code 63 X22,000     1um = 55 dots, 320 dots =     5.82 um = 128.0 mm / magnification
+code 6C X43,000   0.5um = 54 dots, 320 dots =     2.96 um = 127.4 mm / magnification
+code 75 X85,000   0.2um = 43 dots, 320 dots =     1.49 um = 126.5 mm / magnification
+code 7E X160,000  0.1um = 40 dots, 320 dots =     0.80 um = 128.0 mm / magnification
+code 87 X300,000   50nm = 38 dots, 320 dots =     0.42 um = 126.3 mm / magnification
+dots - (um x magnification / 400), all 136 codes: -0.25 to 0.50

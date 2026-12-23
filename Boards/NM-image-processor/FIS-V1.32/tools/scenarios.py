@@ -265,6 +265,19 @@ def bus_noise():
         want = [bytes([0x42, k + 1]) for k in range(60)]
         P('%-22s bytes hit %4d | from FIS: arrived %d of 60, twice %d, wrong %d | to FIS: in time %d of 60, wrong value %d | bus silent %.1f of 60 s' % (
             '1 of %d bytes bad:' % every if every else 'clean line:', hits[0], sum(w in n.got for w in want), sum(n.got.count(w) > 1 for w in want), sum(g not in want for g in n.got if g[0] == 0x42 or g[:1] not in b'\x42'), there, wrong, stop / 1e6))
+def micron_bars():
+    """The scale bar of all 136 magnification codes: text, length in dots of the font, and the picture width that follows."""
+    m = Machine(); m.boot(); m.run(2_000_000); names = open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'names.txt')).read()
+    at = {n: int(a, 16) + 0x400 for a, n in re.findall(r'(?m)^D:(\w{4}) (mag_table|scale_texts|scale_bar_shapes)\b', names)}
+    get = lambda a, n: bytes(m.mu.mem_read(a, n)); word = lambda a: int.from_bytes(get(a, 2), 'little')
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 4, 'Firmware', 'terminus', 'NP'); font = open(os.path.join(d, next(f for f in os.listdir(d) if 'U66' in f)), 'rb').read()
+    off = []
+    for c in range(136):
+        e = at['mag_table'] + 6 * c; mag = get(word(e + 2) * 16 + word(e), 12).split(b'\0')[0].decode().strip(); text, bar = get(e + 4, 2)
+        label = get(at['scale_texts'] + 5 * text, 5).replace(b'\x12', b'u').decode().strip(); dots = sum(any(font[ch * 8 + r] >> x & 1 for r in range(8)) for ch in get(at['scale_bar_shapes'] + 8 * bar, 8) for x in range(8))
+        um = float(label.rstrip('unm')) * {'mm': 1000, 'um': 1, 'nm': .001}[label[-2:]]; M = int(mag[1:].replace(',', '')); off.append(dots - um * M / 400)
+        if c % 9 == 0 or c == 135: P('code %02X %-9s %5s = %2d dots, 320 dots = %8.2f um = %.1f mm / magnification' % (c, mag, label, dots, um / dots * 320, um / dots * .32 * M))
+    P('dots - (um x magnification / 400), all %d codes: %.2f to %.2f' % (len(off), min(off), max(off)))
 def lv_tables():
     """The tables of messages 6E 08 to 6E 0C, and the line profile."""
     m = up(); n = node(m, 0x21)

@@ -68,7 +68,7 @@ Some points of this microscope, to compare with:
 
 The same six files can be copied by hand. That is the easiest way today.
 
-`Option.exe` on the SCL and IFS disks reads which option to set from `A:\Option.ini` and writes `SCL=ON` or `IFS=ON` under `[Option]` in `sem.ini`. *[Option.exe 4012D1]* It first checks that the software is installed. 5.26 reads the same lines, so adding them by hand should have the same effect. *[I, not tried]*
+`Option.exe` on the SCL and IFS disks reads which option to set from `A:\Option.ini` and writes `SCL=ON` or `IFS=ON` under `[Option]` in `sem.ini`. *[Option.exe 4012D1]* It first checks that the software is installed. **5.26 reads the same lines, and writing them by hand is enough:** with `SCL=ON` the menu Image offers Scalar and Multi Point Measurement, with `IFS=ON` the menu File offers Image Album. With OFF they are grey. The disks are not needed. *[E: virtual-sem]*
 
 ## Identification
 

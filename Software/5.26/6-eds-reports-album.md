@@ -1,6 +1,6 @@
 # EDS, reports and image album
 
-Programs and windows around the microscope control. **None of them is needed to run the microscope.** *[Read from the code, not tried]*
+Programs and windows around the microscope control. **None of them is needed to run the microscope.** *[Read from the code. Reports and network control were also run, see their pages]*
 
 ## EDS
 

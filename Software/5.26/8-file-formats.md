@@ -13,7 +13,7 @@ For opening old data without JEOL's software, or writing files it can read. How 
 | `EDITFILE\*.ed`, `USER\*.ed` | Text for the picture | 24 lines of 36 characters, each with CR LF | Written by 5.26 |
 | `ACCV.DAT` | Voltage steps | One number per line: volts for each kV code | Disc |
 | `MAG.DAT` | Magnification steps | One number per line, 18 to 300000 | Disc |
-| `BarDot.csv`, `BarFont.csv` | Scale bar | Length of the bar in pixels (47 to 123) and its characters, for each magnification step | Disc |
+| `BarDot.csv`, `BarFont.csv` | Scale bar | Length of the bar in pixels (47 to 123) and its characters, for each magnification step in `MAG.DAT`. **The bar is drawn about 3 pixels longer than the number:** at X35 the file says 85, the picture has 88, and 87.5 is right for 500 µm *[E: virtual-sem]*. In 4.04 they are called `Bar.csv` and `MICRON.CSV`, `Bar.csv` with the same content | Disc |
 | `adjust.ini` and others | Settings | [Settings](2-settings.md) | |
 
 ## The text in a picture

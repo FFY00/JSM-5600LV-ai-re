@@ -56,7 +56,16 @@ What to do: check the [bus](../../Communication/inter-board-bus/5-troubleshootin
 - automatic gun control is not running
 - `[HT] OVERCURRENT` is ON
 
-It checks 5 s after HT ON and 0.5 s after each change of the load current. Then "FILAMENT ABNORMAL." appears. HT OFF is sent without waiting for the OK. **[4.04 waits for the OK](../4.04/README.md#differences-that-matter).** After the OK the window for changing the filament opens. *[E: virtual-sem]* See [HT V1.21 troubleshooting](../../Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md) for causes.
+**All three are tested.** *[E: virtual-sem, load current set to 153 µA]*
+
+| Case | HT OFF |
+|---|---|
+| Normal | Sent |
+| `OVERCURRENT=OFF` | **Never, and no message** |
+| Automatic gun alignment | **Not while it runs.** Sent 0.8 s after the V50 processor reports the end. **If that processor hangs, the protection stays off** *[I]* |
+| Filament Auto | Sent during the first 10 s, while the HT board tests the filament. Later as above |
+
+So stay at the microscope during a gun alignment. It checks 5 s after HT ON and 0.5 s after each change of the load current. Then "FILAMENT ABNORMAL." appears. HT OFF is sent without waiting for the OK. **[4.04 waits for the OK](../4.04/README.md#differences-that-matter).** After the OK the window for changing the filament opens. *[E: virtual-sem]* See [HT V1.21 troubleshooting](../../Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md) for causes.
 
 ## Buttons do nothing
 

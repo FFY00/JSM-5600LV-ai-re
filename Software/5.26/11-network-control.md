@@ -62,9 +62,9 @@ The basic ones are on the [4.04 page](../4.04/1-network-control.md#commands). Th
 | `IFSR` | none | 1 while a picture is being saved |
 | `DXRS` | **0 to 3 = buttons Scan 1 to 4** | Scan speed. View cannot be chosen |
 | `IFRZ` | -1 = ask, 0, 1 | Freeze |
-| `WSCS` | X, Y | Moves the picture centre to this point *[D, not tried]* |
+| `WSCS` | X, Y | Moves this point of the 640 × 480 picture to the centre with the image shift, `EOS 0E 01`. Does nothing more in a direction where the shift is at its end. It always answers "good" *[E]* |
 | `ERAS` | degrees + 180 | Scan rotation |
-| `XRFX` | file name of a recipe | Loads the recipe *[D, not tried]* |
+| `XRFX` | file name of a recipe | Loads the recipe, with full path. Takes about 7 s. **It also sets the voltage, with HT on too, without asking** *[E]* |
 
 **⚠ With Scan 1 no picture ever comes.** The software [never fetches the picture in Scan 1](7-controls-and-commands.md#pictures). `ISAV` then waits for 180 s, and later picture commands fail until the software is restarted. View and Scan 2, 3 and 4 work. `semnet.py save` changes from Scan 1 to Scan 2 by itself. *[D: Jsm5000 4C5692; E: all five buttons]* (An earlier version of this page blamed View. That was wrong, from a fault in the simulator.)
 

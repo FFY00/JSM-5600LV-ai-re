@@ -102,7 +102,7 @@ In a test sweep, crossing from TP1 to TP2 in 0.4 s or less was always missed, 0.
 
 The PC shows only a general message for most class 1 faults. The FH board sends the exact code over RS485.
 
-- **Connect** a USB to RS485 adapter, receive only, to FH6 or FH7: pin 2 to A (D+), pin 3 to B (D−), pin 1 is the guard. Swap the pair if you see only garbage. [How to listen safely, and a decoder](../../../Communication/inter-board-bus/5-troubleshooting.md#listen-to-the-bus).
+- **Connect** a USB to RS485 adapter, receive only, to FH6 or FH7: pin 2 to A (D+), pin 3 to B (D−). Pin 1 is labelled GUARD (so V2.01 calls it), but on [sheet 44 it is the board's 0 V](../../../Communication/inter-board-bus/1-wiring.md) — use it as the signal-ground reference, not a floating shield. Swap the pair if you see only garbage. [How to listen safely, and a decoder](../../../Communication/inter-board-bus/5-troubleshooting.md#listen-to-the-bus).
 - **Settings:** 9600 baud, 8 data bits, no parity, 1 stop bit.
 - **Look for** the bytes `F1 02 64 xx cc`. `xx` is the "Sent" value below without its 64. `cc` makes the bytes from `02` to `cc` add up to 0. V4 failing to open is `F1 02 64 A7 F3`. Frames from the bus master (the FIS CPU) have an extra `00` after `F1`, but EVAC's do not.
 - **No traffic at all:** the bus itself may have stopped, for example because the LV board stopped answering. See [the bus](4-firmware.md#rs485-bus).

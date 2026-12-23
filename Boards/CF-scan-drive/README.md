@@ -33,6 +33,22 @@ The amplifier compares its input with the voltage on the sense resistor, so that
 | Both axes wrong | CF1 and CH, ±5 V, +15 V, and the 2.5 V reference U5 (half of it is on TP10) |
 | Image shift does nothing or drifts | U24, U21, U22, TP9, TP11, and the ±15 V on CF13 |
 
+## Gain and offset
+
+Each axis has a gain and an offset setting between TP6 (H) or TP8 (V) and TP3 (H) or TP4 (V). *[S: 33; C, for R46 and R58 = 15.8 kΩ]*
+
+| Value | Gain, address 59 (H), 55 (V) | Offset at TP3, TP4, address 58 (H), 54 (V) |
+|---|---|---|
+| 00 | 1.24 | −81 mV |
+| 80 | 1.71 | 0 |
+| FF | 2.19 | +80 mV |
+
+**Gain 00 does not stop the scan.** A fixed path through R44 (H) and R54 (V), 12.1 kΩ, always passes the signal, and the converter only adds to it. With 00 the picture field is 72% of the field with 80, so the magnification is 1.4 times too high. On this board only the magnification converter U11 (addresses 40, 41) can turn the scan off by its value.
+
+**The offset does not shrink with the magnification setting,** because it is added after U11. It is scaled only by the range.
+
+**The registers may hold values of the automatic functions.** While such a function runs, the V50 processor writes 40, 41, 50, 54, 55, 58, 59, 74 and 75 before every sampling pass. Its values stay until EOS writes its own again. *[F: [V50-AUTO](../CD-electron-optics/V50-AUTO-V2.05/1-hardware.md#the-shared-bus-to-the-other-boards-sheets-20-and-21)]*
+
 ## Ranges
 
 | Range | Selected by | Sense resistor, each axis | Switched by, H / V | Relays | Damping trimmer |

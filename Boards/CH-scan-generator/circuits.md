@@ -53,6 +53,12 @@ Three electronic switches in series, set by EOS. *[S: 37]*
 
 CROSS here is a signal from EOS. It is not the switch S2, which also has a CROSS position.
 
+**Picture size and position act only on the normal scan.** U28 and U24 sit before U17, so the scan of the automatic functions from CH11 does not pass through them. The kV correction U14 comes after the switches and acts on every scan. *[S: 36 to 38]*
+
+**Size 000 stops the normal scan of that axis.** Unlike the gain on [board CF](../CF-scan-drive/README.md#gain-and-offset), there is no fixed path around U28 and U24. *[S: 36]*
+
+**The registers may hold values of the automatic functions.** While such a function runs, the V50 processor writes 80, 84, 88, 8C, 8D, 90, 91, 94 and 95. Its values stay until EOS writes its own again. *[F: [V50-AUTO](../CD-electron-optics/V50-AUTO-V2.05/1-hardware.md#the-shared-bus-to-the-other-boards-sheets-20-and-21)]*
+
 ## Trimmers and switches
 
 | Part | Sets |

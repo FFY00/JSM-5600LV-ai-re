@@ -2,7 +2,7 @@
 
 Copies of floppy disks for the original JSM-5600 software, added by Filipe on 2026-12-23.
 
-**The main program is not on them.** There is no `Jsm5000.exe`, `SEM32.DLL` or `SEMMGR32.EXE`, so the version of the original software cannot be told from these files. **The most useful disk is the system backup: it holds real adjustment data of a JSM-5600LV.**
+**The main program is not on them,** but it was found in a disk backup of the same microscope: [version 4.04](../4.04/README.md). **The most useful disk is the system backup: it holds real adjustment data of a JSM-5600LV.**
 
 | Disk | Contents | Date |
 |---|---|---|
@@ -19,9 +19,7 @@ The drivers show that the PC probably had an Adaptec AHA-2910 or 2910C card. *[I
 
 - It ran on Windows. `SysBack.exe` (February 2000) names the JSM-5500, 5500LV, 5600 and 5600LV, and uses the Windows folder and `C:\SEM`. *[its version text and strings]*
 - It used the same settings files as 5.26: `adjust.ini`, `afcalin.ini`, `gunbias.ini`, `stigma.ini`, `Lbg.ini`, `General.usr`, `sem.ini`, `semmgr.ini`.
-- Whether it sends commands with C0 or FA, and whether it switches HT off at 150 µA, **is not known**. That needs the main program.
-
-**Still wanted: the installation disk or CD of the original software, or the folders `C:\SEM` and `C:\WINDOWS` of an old PC.**
+- The rest is known from the [4.04 pages](../4.04/README.md).
 
 ## The backup data
 
@@ -38,7 +36,7 @@ The names and layout of all settings match 5.26, so 5.26 can read these files. *
 
 **This shows that the files really differ from microscope to microscope.** Do not use the examples from the disc on a working machine.
 
-**There is no `sem.ini` on the disk,** and the backup program does not save it. So the disk does not tell which [model name](../5.26/2-settings.md#the-model-name) the PC used. The title "JSM-5600LV" in `GENERAL.USR` is only the text for photos.
+**There is no `sem.ini` on the disk,** and the backup program does not save it. The PC of this microscope had `Type=JSM-5600` in 2002, see [the model name](../5.26/2-settings.md#the-model-name).
 
 Which microscope the disk belongs to is not written in the files. The disk label has a number that looks like a serial number. It is left out here on purpose. *[I]* **Compare it with the type plate before restoring anything.**
 

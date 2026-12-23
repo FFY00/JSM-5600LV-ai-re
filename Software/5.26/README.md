@@ -2,7 +2,7 @@
 
 What the PC programs do, what every setting means, what each message is triggered by, and what a replacement would have to do. Read from the program code. **Nothing here has been tried on a microscope or by running the software.**
 
-This is the software Filipe's microscope runs, according to Filipe. The copy read here comes from a JSM-5610LV disc. These pages hold for 5.26 only, see [other versions](../README.md).
+This is the software Filipe's microscope runs, according to Filipe. The copy read here comes from a JSM-5610LV disc. These pages hold for 5.26 only. The older [4.04](../4.04/README.md) is very similar, see [other versions](../README.md).
 
 **Something does not work? Go to [3-messages-and-troubleshooting.md](3-messages-and-troubleshooting.md).**
 
@@ -13,6 +13,7 @@ This is the software Filipe's microscope runs, according to Filipe. The copy rea
 | [3-messages-and-troubleshooting.md](3-messages-and-troubleshooting.md) | Every message and its trigger, symptoms, checks |
 | [4-service-tools.md](4-service-tools.md) | Adjustment tools, hidden functions, **factory acceptance values for lens currents and voltages** |
 | [5-replacing-it.md](5-replacing-it.md) | How the parts talk, and what new software would need |
+| [6-eds-reports-album.md](6-eds-reports-album.md) | EDS connection, report program, image album, the text files next to pictures |
 | [listings/settings.txt](listings/settings.txt) | Every setting with its default and the program that uses it |
 | [checksums.txt](checksums.txt) | Identifies the original files |
 
@@ -46,4 +47,4 @@ This is the software Filipe's microscope runs, according to Filipe. The copy rea
 | [I] | Inferred, not proven |
 | no mark | Read in the settings files, the help file or the program's own texts |
 
-Not worked out: the EDS and image analysis windows, the external programs (`edsi.exe`, `MPS_GUI.EXE`), and the inside of the DTP and image album programs. The disc also holds `EXCS_V116` (external control for the JSM-6x60 series) and `MD-100_R7J` (a network camera). Neither is for the JSM-5600.
+Not worked out: the image analysis windows, the programs that are missing on the disc (`MPS_GUI.EXE`, `LibJED.DLL`), and the format of the report files. The disc also holds `EXCS_V116` (external control for the JSM-6x60 series) and `MD-100_R7J` (a network camera). Neither is for the JSM-5600.

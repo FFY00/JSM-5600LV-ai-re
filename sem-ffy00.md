@@ -12,7 +12,7 @@ Photos of its boards are in `Documentation/Board Close-ups (FFY00)`. What they s
 | Serial number | **Unknown** | |
 | Low vacuum (LV) parts | Fitted, inferred | Video of 2022-12-11: the lights for RP2 and VV5, which only LV machines have, come on, and connector FH12 is wired. An LV firmware chip was dumped too |
 | PC software | 5.26 | Filipe, 2026-12-23 |
-| Adjustment backup | On a floppy for a JSM-5600LV, December 2000, `adjust.ini` December 2005. That it belongs to this machine is not confirmed | [Floppy disks](Software/JSM-5600-floppies/README.md#the-backup-data) |
+| Adjustment backup | On a floppy for a JSM-5600LV, December 2000, `adjust.ini` December 2005. Two disk backups from 2002 are of the same microscope, with [software 4.04](Software/4.04/README.md). That it is this machine is not confirmed | [Floppy disks](Software/JSM-5600-floppies/README.md#the-backup-data) |
 | Operation panel (OKB option) | Has its board (HJ), inferred | Filipe dumped its chip |
 | ACU board (AT, chip U44) | Missing. No sign that it was ever fitted: CD4, CH5 and CH14 are empty | Filipe, and [photos](sem-ffy00-photos.md#other-boards) |
 | **FIS CPU board (NM)** | **Not fitted. The NP board, PP02183-1, does its job** | Filipe, and [photos](sem-ffy00-photos.md#there-is-no-nm-board) |

@@ -5,37 +5,46 @@ One folder per version. Each explains the programs, settings, messages and servi
 | Version | Date | Source | Documentation |
 |---|---|---|---|
 | **5.26** | 2005-01-19 | `JSM-5610LV.iso`. Filipe says the microscope runs this version | [5.26](5.26/README.md) |
-| **Original JSM-5600 software, version unknown** | about 1998 to 2000 | Floppy disks. **The main program is missing** | [JSM-5600 floppies](JSM-5600-floppies/README.md): real adjustment data, option disks, drivers |
+| **4.04**, the original JSM-5600 version | 2000 | Two disk backups of a microscope PC from 2002, found on the 5.26 disc | [4.04](4.04/README.md): programs, differences from 5.26, network control |
+| Floppy disks for the JSM-5600 | 1997 to 2005 | Added by Filipe | [JSM-5600 floppies](JSM-5600-floppies/README.md): real adjustment data, option disks, drivers |
 
 According to Filipe, the JSM-5610 software was the update to Windows XP, and the original JSM-5600 software ran on older Windows. The 5.26 change list names Windows XP at 5.25.
 
 ## What is known to differ
 
-| | Original JSM-5600 software | 5.26 |
+| | 4.04 | 5.26 |
 |---|---|---|
-| Settings files | Same names and layout | Same |
-| Real adjustment data | **Yes**, of one JSM-5600LV | No, examples only |
-| LV table | Yes | Not on the disc |
-| Backup of the adjustment files | `SysBack.exe`, saves and restores | `AdjInst.exe`, restores only |
-| Scaler and image album | One floppy each | Set in `sem.ini`, no floppy needed |
-| Commands (C0 or FA), HT cut-off, messages, start-up | **Unknown, main program missing** | [Documented](5.26/README.md) |
+| Commands | SCSI command FA. Of 396 compared functions, 339 send the same bytes | FA, about 60 functions more |
+| HT cut-off at 150 µA, status on port 22301, 120 s start limit | Yes | Yes |
+| Search for the operation panel | **One try** | Up to 16 tries |
+| Extra HT collector command | No | Yes |
+| Network control for EDS (`EDSI.EXE`) | **Included** | Program missing on the disc |
+| Settings files | Same names and layout | The same and a few more lines |
+| Backup of the adjustment files | `AdjInst.exe`, restores only. `SysBack.exe` on the floppy also saves | `AdjInst.exe`, restores only |
+| Windows | NT 4 | 98 to XP |
 
-**Do not assume that a statement about 5.26 holds for the older software.**
+The full list is in the [4.04 pages](4.04/README.md#differences-that-matter). **Other versions can still differ,** so check before relying on a detail.
 
 Two more versions are named in this project, 1.23.0.4 and 5.50. They were not found in the files. The change list on the 5.26 disc starts at 5.00 (May 2001).
 
-## Two disk backups that could not be read
+## Disk backups
 
-`Backup/EMU-DELL.PQI` (February 2002) and `EMU-DEL2.PQI` (March 2002) on the 5.26 disc are PowerQuest Drive Image files of a 2 GB partition. They may contain an older version. What was found:
+`Backup/EMU-DELL.PQI` and `EMU-DEL2.PQI` on the 5.26 disc are PowerQuest Drive Image backups of a 2 GB disk (February and March 2002). **They can be opened without Drive Image:** [pqi2img.c](tools/pqi2img.c) turns one into a normal disk image.
 
-- At 10200 hex is a normal zlib block, the map of used sectors: 515802 sectors in the first image.
-- The data follows in separate blocks that start with `81 00`. The first file system table and its copy give nearly the same bytes, which confirms the block borders.
-- The compression inside the blocks is not a known one. It looks like Huffman coding on 16-bit words. *[I]*
+```bash
+gcc -O2 -o pqi2img pqi2img.c -lz
+```
 
-Opening them needs PowerQuest Drive Image or its Image Explorer.
+```bash
+./pqi2img EMU-DELL.PQI disk.img
+```
+
+The result is a FAT16 disk that 7-Zip or Linux can read. Both backups were rebuilt, and the number of sectors matches their headers. The format is described at the top of the program. It was made for these two files and may not open others.
+
+**They hold personal files of the people who used that PC.** Take only the folders `SEM` and `WINNT` from them, and leave the user folders alone.
 
 ## Files
 
 **No JEOL files are in this repository.** `checksums.txt` in each folder identifies the originals.
 
-`tools` has two readers that work on any version: [vbmeta.py](tools/vbmeta.py) lists the windows, buttons and routines of a Visual Basic program, and [hlp.py](tools/hlp.py) turns an old Windows help file into text. To unpack the `.z` files on the disc, use [isz_extract.py](../Tools/isz_extract.py).
+`tools` has [pqi2img.c](tools/pqi2img.c) for the disk backups and two readers that work on any version: [vbmeta.py](tools/vbmeta.py) lists the windows, buttons and routines of a Visual Basic program, and [hlp.py](tools/hlp.py) turns an old Windows help file into text. To unpack the `.z` files on the disc, use [isz_extract.py](../Tools/isz_extract.py).

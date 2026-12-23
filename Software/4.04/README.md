@@ -1,0 +1,90 @@
+# PC software 4.04, the original JSM-5600 version
+
+What was found of the software a JSM-5600LV ran in 2002, and how it differs from [5.26](../5.26/README.md). **Read from the program code and by running its library in an emulator. Nothing was tried on a microscope.**
+
+| Page | Contents |
+|---|---|
+| This page | What it is, differences from 5.26, adjustment data |
+| [1-network-control.md](1-network-control.md) | `EDSI.EXE`: how another computer can control the microscope. **Useful for new software too** |
+| [checksums.txt](checksums.txt) | Identifies the original files |
+
+## Where it comes from
+
+Two disk backups on the 5.26 disc, `EMU-DELL.PQI` (18 February 2002) and `EMU-DEL2.PQI` (6 March 2002), hold the whole disk of a microscope PC with Windows NT 4. The software was installed on 12 February 2002. Both have the same programs, only settings differ. How to open the backups is in [Disk backups](../README.md#disk-backups).
+
+**The backups also hold other people's personal folders and measurements. Those were not opened. Do not publish the backups.**
+
+**It is the same microscope as the one of the [backup floppy](../JSM-5600-floppies/README.md#the-backup-data).** `AFCALIN.INI`, `GUNBIAS.INI`, `STIGMA.INI` and `Lbg.ini` on the first disk are identical to the floppy, byte for byte. Whether it is Filipe's microscope is not confirmed.
+
+`Sem.ini` says `Type=JSM-5600`, `Version=4.04`. So this microscope used the model name that gives [full gun alignment](../5.26/2-settings.md#the-model-name).
+
+## The programs
+
+| Program | Version, date | 5.26 has |
+|---|---|---|
+| `JSM5000.exe` | 1.02, 2000-09-05 | 3.12, 2005 |
+| `SEM32.DLL` | 2.0.0.2, 2000-10-31, 634 functions | 2.0.9.0, 2004, 694 functions |
+| `SEMMGR32.EXE` | 1.0.0.4, 2000-10-18 | 1.0.1.0, 2002 |
+| `OKB.EXE` | 2000-01-28 | 1.0.1.0, 2002 |
+| `MS.EXE` | 2000-01-28 | 1.2.0.0, 2003 |
+| `EDSI.EXE` | 1.0.0.1, 2000-01-28 | **Not on the disc** |
+| `DTP.exe` | 1.01, 2000-10-30 | 1.03, 2002 |
+| `Image.exe` | 1.00, 1999-07-13 | 1.01, 2001 |
+
+They work together in the [same way as in 5.26](../5.26/1-programs.md#overview). There is no folder for the service tools (`Adjust`) on the disks.
+
+## Differences that matter
+
+| | 4.04 | 5.26 |
+|---|---|---|
+| **Search for the operation panel** | **Once: one `FF`, half a second wait.** *[OKB 402CC0]* | Up to 16 tries |
+| Extra HT collector command `69` | Never sent | At start, signal change and from the menu |
+| Automatic functions | Focus, stigmator, contrast, gun control | The same, plus filament saturation and gun alignment as separate commands (`61 A0`, `61 B0`) |
+| Board versions | Asked first, before any start value. Answers are not fetched yet | Asked last, and fetched |
+| Manual pressure 0 | Sent to the LV board (`71 16 00 00`) | Not sent. *[SEM32 10013E48]* |
+| Models it knows | JSM-5600, 5500, 5900 | Also 5510, 5610, 6060, 6360 |
+| Messages missing in 4.04 | "Insufficient Filament Heating", "Turbo pump rotation speed low" | Present |
+| Starts `EDSI.EXE` | `[EXT] EDSI=ON` in `semmgr.ini` | Registry value, see [EDS](../5.26/6-eds-reports-album.md#eds) |
+| Windows | NT 4 | 98 to XP |
+
+**If the panel stays dead with 4.04, switch it on before the software starts.** One missed answer is enough. *[I, not tried]*
+
+## What is the same
+
+| | |
+|---|---|
+| Bus messages use the SCSI command **FA**, not C0 | *[SEM32 1001D680]* So 4.04 also needs a FIS that knows FA, such as V3.14, and does not fit V1.32 *[I]* |
+| 8 tries per message, 5 s limit, 0.1 s pause when the bus is full or a board does not answer | *[SEM32 1001D34E; 5.26: 10021AEE]* |
+| HT off above 150 µA, 5 s after HT on or 0.5 s after a change | *[SEMMGR32 405F60]* Also depends on the main window |
+| Start fails without a message after 120 s | *[JSM5000 44A049]* |
+| Status for anyone on TCP port 22301 | *[SEMMGR32 409AB0]* |
+| `MS.EXE` announces a backlash correction, but its move routine does not wait for it | *[MS 406620]* What the main window does with it was not checked |
+| All settings names | 5.26 reads the files of 4.04 and has a few more settings |
+
+**Commands compared one by one:** both libraries ran in the [emulator](../../Communication/pc-to-hardware/tools) with the settings of this microscope. Of 396 functions, **339 send exactly the same bytes**. Most of the other 57 do not exist in 4.04. In the rest, the main differences are the ones above, a different code for the image gain (`51 01` in 4.04, `51 03` in 5.26 with these settings) and another order of the same messages.
+
+Settings that only 5.26 reads: `adjust.ini` `[FINESHIFT] ANGLE`, `[STAGE] MAGXOFF, MAGYOFF`, `[STEP] CLFINE`; `semmgr.ini` `[AFCALIN]`, `[GUNBIAS]` and `[STIGMA] LOAD`, `[DETECTOR] LVSE`, `[FINESHIFT] ACCVLINK`, `[STAGE] RBACKLASH`, `[MPL]`, `[SHIC]`, `[EPSON]`; `seminfo.ini` `[INTEGRATION]`, `[MPL]`, `[SCAN] SCAN3SPEED`. *[library and helpers compared, the main window not]*
+
+## Adjustment data
+
+The main values are in the [floppy pages](../JSM-5600-floppies/README.md#the-backup-data). New here is how they changed within three weeks:
+
+| | 18 February 2002 | 6 March 2002 |
+|---|---|---|
+| Gun bias VR2 at 15 kV | 55 | **47** |
+| Gun bias VR2 at 3 kV | 15 | **14** |
+| LV 10 Pa, `Data` / `Pos` | 17 / 9 | 13 / 3 |
+| LV 30 Pa | 70 / 33 | 73 / 32 |
+| LV 50 Pa | 99 / 55 | 102 / 51 |
+| LV 70 Pa | 125 / 76 | 124 / 71 |
+| LV 100 Pa | 153 / 103 | 155 / 100 |
+
+The gun bias on the second disk is dated 28 February 2002. So the machine was adjusted after the installation, and the LV table drifts by a few steps or was made again. *[I]*
+
+Other settings of this machine: operation panel ON at COM1, no motor stage, JEOL backscatter detector ON, mains 50 Hz.
+
+## Not known
+
+- Whether 4.04 runs on newer Windows, or 5.26 on this PC.
+- What the installation disks looked like. The backups hold an installed copy, not the installer.
+- The inside of the main window beyond the points above.

@@ -39,6 +39,10 @@ A summary for someone who wants to write new software. The commands themselves a
 
 **This is the easiest way to log a working microscope without touching the JEOL software.** *[I, not tried]* It listens on all network connections of the PC, so keep the PC off the open network or block the port.
 
+## Control over the network
+
+The older version 4.04 came with a server that takes commands for HT, lenses, detectors and stage on TCP port 22300. **With it, own software could control the microscope while the JEOL programs keep running.** The [command list](../4.04/1-network-control.md) is complete. *[I, not tried]*
+
 ## What the new software must also do
 
 The boards do not do these things by themselves. The JEOL software does.
@@ -59,5 +63,5 @@ Whether the HT and EVAC boards also block HT by themselves is in their own pages
 
 - `SEM32.DLL` can be called by other programs. JEOL's service tools do this. It is the shortest way to add a function next to the JEOL software. *[I]*
 - For unknown messages it has raw functions: `RS485Int`, `RS485Long`, `RS485Dlong`, `ReadIOByte`, `WriteIOByte`.
-- Saved pictures have a text file next to them with the microscope settings, in lines that start with `$CM_` or `$$SM_`.
+- Saved pictures have a text file next to them with the microscope settings, in lines that start with `$CM_` or `$$SM_`. [Order of the lines](6-eds-reports-album.md#the-text-file-next-to-every-picture).
 - The programs are 32-bit, for Windows 98 to XP. ASPI is the main obstacle on newer Windows. *[I]*

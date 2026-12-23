@@ -115,7 +115,7 @@ The load current was above 150 µA. Software 5.26 has switched HT off. *[D]* **W
 
 The board sent 61FF. **HT is still on, so switch it off yourself.** *[E: `open_fil`; D: SEMMGR32 401BEF–401C0A, Jsm5000 4B7482, 5D0A5A, 5D3F9A]*
 
-1. Most likely the filament is broken. Replace it as in the manual, after the Wehnelt has cooled.
+1. Most likely the filament is broken. Replace it as in the manual, after the Wehnelt has cooled. Measure the filament only after it has been taken out of the gun: a good one reads about 1 Ω or less *[I]*. **Measured while still connected, a broken filament reads about 164 Ω, not open,** because R201 and R202 (82 Ω each) in the tank lie across its contacts. With the meter leads one way round it can read differently, through the rectifier diodes. *[S: 11; C; I]*
 2. If the filament is good, the detector supply may be dead, because it drives the filament too. *[S: 11, 14; I]* Check that LD4 (+30 V) is lit.
 3. Otherwise suspect the filament's contacts, the HT cable or the monitor circuit. All of these need high voltage precautions.
 

@@ -81,7 +81,7 @@ A bad contact can be too short to see on LD2. Firmware does not filter it.
 **61FF means: filament DAC at 128 or more, and no filament current for 1.5 s.** *[F: 31E6]* The PC contains this text, and version 5.26 shows it for this message without switching HT off. *[D: Jsm5000 4B7482]*
 
 1. HT is still on. **Switch it off.**
-2. Most likely the filament is broken. Replace it as in the manual, chapter 4, after the Wehnelt has cooled.
+2. Most likely the filament is broken. Replace it as in the manual, chapter 4, after the Wehnelt has cooled. Measure the filament only after it has been taken out of the gun: a good one reads about 1 Ω or less *[I]*. **Measured while still connected, a broken filament reads about 164 Ω, not open,** because R201 and R202 (82 Ω each) in the tank lie across its contacts. With the meter leads one way round it can read differently, through the rectifier diodes. *[S: 11; C; I]*
 3. If the filament is good, the detector supply may be dead, because it drives the filament too. *[S: 11, 14; I]* Otherwise suspect the contact at the gun, the HT cable, or the monitor circuit (TR12 and PC7 on BH, LD3 on BJ). All but LD3 need high voltage precautions.
 
 A filament that breaks at a low setting (DAC below 128) gives only 6100. It is reported as open only once the setting is raised or a filament test is run.

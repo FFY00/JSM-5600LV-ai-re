@@ -60,12 +60,12 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS (NM) ──> 
 
 | Question | What settles it |
 |---|---|
-| Which FIS version is in Filipe's machine? Newer than V1.32 if 5.26 can control it *[I]* | The labels on U28 and U31 of the NM board, or SCSI command `DE 00` |
+| Does FIS V3.14 take command `FA`? Filipe's machine has V3.14, on [NP U20 and U21](../../sem-ffy00-photos.md#there-is-no-nm-board). It has no NM board | A dump of those two chips |
 | What does the second header byte of `FA` do? | A dump of that newer FIS |
 | Does a newer FIS answer errors 81 and 82, as 5.26 expects? | The same dump |
 | Does EVAC act on the valve command `63 80`? It is not in the table of V2.01 | Read the service part of a complete V2.07 dump. **Do not try it on a running microscope** |
 | What does software 5.50 or 1.23 send? | Its `SEM32.DLL` |
-| Which controller is behind the motor stage link, and does it have its own limits? | Its label and manual |
+| Does the motor stage controller have its own limits? In Filipe's machine it is made by Deben: boards EF PP02146-2 and EH PP02147-1 | A dump of its program chip, or its manual |
 
 ## Tools
 

@@ -1,5 +1,20 @@
 # NP board: image memory and live picture
 
+## Two different NP boards
+
+| | terminus | FFY00 (Filipe) |
+|---|---|---|
+| Number | PP02182-3 | **PP02183-1** |
+| Processor and FIS program | On the NM board, V1.32 | **On this board: U1, program V3.14 in U20 and U21** |
+| SCSI, RS485, LD1, LD2, fuse F1 | On the NM board | On this board. Connectors are still called NM1, NM6, NM7 |
+| Logic | 38 GALs | Two XCS40 (U19, U32) and one XC95144XL (U67) |
+| Data chips | U55, U63, U64, U66, U81 | U33 to U36 (V1.01), font U70 (V1.00) |
+| Schematic | None | **Sheets 48–56** |
+
+**Everything below is about the terminus board.** Part numbers do not carry over. For example, U63 and U64 are memory on Filipe's board. None of Filipe's NP chips has been dumped. Labels: [photo page](../../sem-ffy00-photos.md#programmed-chips).
+
+## The terminus board
+
 The NP board (FIS B.) digitises the image, stores it and produces the live picture. It has no processor. The [NM board](../NM-image-processor/README.md) controls it.
 
 | Chips | What they hold | Look here when | Documentation |
@@ -9,4 +24,4 @@ The NP board (FIS B.) digitises the image, stores it and produces the live pictu
 | U66 | The character set | Text or the micron marker is damaged | [U66](U66/README.md) |
 | 38 GALs | Memory select, TV timing, ports | Bands in the stored image, or no stable live picture | [GALs](GALs/README.md) |
 
-**The schematic sheets for NP show a later board.** Never look up a part number from this board on them.
+**The schematic sheets for NP show Filipe's board, not this one.** Never look up a part number from the terminus board on them.

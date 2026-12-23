@@ -15,7 +15,7 @@ How the PC, the other boards and the image memory are connected. Based on the fi
 
 ## Which machine this is
 
-This dump is from the **terminus** machine. The version in Filipe's machine (FFY00) is not known. See [compatibility.md](../../../compatibility.md).
+This dump is from the **terminus** machine. **Filipe's machine (FFY00) has V3.14, on a different board** ([NP PP02183-1](../../NP-image-memory/README.md#two-different-np-boards)). See [compatibility.md](../../../compatibility.md).
 
 ## Key findings
 
@@ -45,7 +45,7 @@ This dump is from the **terminus** machine. The version in Filipe's machine (FFY
 
 | Question | What settles it |
 |---|---|
-| Which FIS version is in Filipe's machine? | The labels on U28 and U31, the version page of the PC software, or SCSI command `DE 00` |
+| What does FIS V3.14, the version in Filipe's machine, do differently? | A dump of NP U20 and U21 |
 | Which PC software belongs to V1.32? | Look in its SEM32.DLL for commands C0 (used by V1.32) or FA (not known to V1.32) |
 | Does the bus really start in this order, and stop without a board? | Record NM6 pins 2 and 3 with an RS485 adapter at 9600 baud, 8N1, during power-on |
 | Do a stopped bus and a running bus look different on LD1 and LD2? | Watch both LEDs in normal operation, then record what they do when the bus is down |

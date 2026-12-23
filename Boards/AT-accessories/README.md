@@ -38,7 +38,7 @@ The board belongs to an add-on kit, "5600-ACU" (PK02590), with its own cables W1
 | EVAC V2.01 | The same *[F: 0B4C, 6EC0]* |
 | EOS V1.34 | Listens for 72xx messages (42D4), but does not wait for them *[F]* |
 | HT V1.21, LV V1.07 | No use of ACU messages found *[F: search for 72xx to 76xx]* |
-| FIS V1.32 (terminus) | The ACU's address, 32, is optional. The bus starts without it. [Details](../NM-image-processor/FIS-V1.32/README.md). Filipe's FIS version is unknown *[F]* |
+| FIS V1.32 (terminus) | The ACU's address, 32, is optional. The bus starts without it. [Details](../NM-image-processor/FIS-V1.32/README.md). Filipe's machine has V3.14, which has not been read *[F]* |
 | PC software 5.26 | Not traced. The ACU announces its options itself, so without it they should show as absent *[I]* |
 
 ### Could it cause the failed pump-down?
@@ -63,6 +63,8 @@ The only two places where a removed ACU could leave a gap are the ones it was pl
 | Continuity, both plugs disconnected | A-10 pin 1 to FH9 pin 1, and so on up to 10. A-10 pins 11 and 12 are unused | Repair the cable |
 | **CD11** on the EOS board | Cable to the round socket DH13 on the video board | Automatic focus, contrast and brightness get no picture signal *[S: 39; I: effect]* |
 | CD4, CD14, CH5, CH14, AC10 | Empty, or used by another option | A loose cable end from these can short out. AC10 carries +15 V and ±5 V. Unplug it at the live end *[S: 7, 21, 37]* |
+
+**Photos of 2026-12-23:** CD4, CH5 and CH14 are empty and CD11 has its cable. FH9's cable marking, CD14 and AC10 cannot be seen. So far nothing points to a removed ACU.
 
 If all standard cables are original and no option socket has a cable, the ACU was most likely never fitted. *[I]*
 

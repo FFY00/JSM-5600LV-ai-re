@@ -71,7 +71,7 @@ Expected result: values appear, but no command works.
 
 **This matters when replacing an NM board or changing the PC software.** The list in [compatibility.md](../../../compatibility.md) gives the software of the terminus machine as unknown. Another note in the original folder says 5.50 and 5.26 are compatible. That does not fit V1.32, unless that machine used other software.
 
-To settle it, check the version of U28 and U31 in a machine that works with 5.26, such as Filipe's.
+Filipe's machine uses 5.26 and has **FIS V3.14**, on NP U20 and U21. That fits: 5.26 goes with a newer FIS. That V3.14 accepts `FA` is inferred until it is dumped.
 
 ## Image
 

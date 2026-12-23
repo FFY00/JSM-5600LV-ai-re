@@ -2,7 +2,7 @@
 
 The NP board digitises the image, stores it, and produces the live picture. The CPU on the [NM board](../../NM-image-processor/GALs/README.md) controls it.
 
-**There is no schematic of this board.** The photo shows PP02182-3. Sheets 49–56 are a redesign from May 2000 with different parts and numbers. *[P, S]* Pin names are therefore used only where the logic, the CPU program or known timing standards identify them. All other pins keep their numbers (`p7`). Marks are explained in the [index](../../GALs.md#how-far-to-trust-each-statement).
+**There is no schematic of this board.** The photo shows PP02182-3. Sheets 49–56 are a redesign from May 2000 with different parts and numbers. Filipe's machine has that redesign, which has [no GALs](../README.md#two-different-np-boards). *[P, S]* Pin names are therefore used only where the logic, the CPU program or known timing standards identify them. All other pins keep their numbers (`p7`). Marks are explained in the [index](../../GALs.md#how-far-to-trust-each-statement).
 
 Full equations: [equations.txt](equations.txt). Pin names: [pins.json](pins.json).
 

@@ -26,7 +26,7 @@ U16 is a Hitachi H8/338 (HD6473388CP, PLCC-84). **Port bit 0 = valve energised =
 | SL1 | "10K OFF" solenoid | P1.5 (high) | 73 | TR12, RY2 | FH12 6 / 5 | not read by firmware |
 | LMP | Lamp option | P1.6 (high) | 72 | TR18, RY6 | FH18, FH19 | not read by firmware |
 
-U1, U3, U5 and U11 are TD62308 low-side drivers. The + side of each coil comes from +24V-CTRL.
+U1, U3, U5 and U11 are TD62308 low-side drivers. On Filipe's board U1, U3 and U5 were [replaced by TBD62308APG](../../../sem-ffy00-photos.md#vacuum-board-fh). The + side of each coil comes from +24V-CTRL.
 
 **V4 and VV1 are moved by vacuum, not compressed air.** V7 and VV4 connect their pistons to the rotary pump manifold, or to air when off. A poor manifold vacuum therefore shows up as "V4 will not open". *[S: 43, 57]*
 
@@ -107,17 +107,19 @@ ON connects the input to 0 V, and the firmware treats 0 as ON. *[S: 45; F: 0E92�
 
 > **Not confirmed for Filipe's machine.** Filipe's board runs V2.07. The results here come from V2.01, a dump of another microscope. The meaning of the switches may differ, so do not change S2 on the strength of this table alone.
 
-**Photo from Filipe, 2026-12-23: 1, 5, 6 and 7 ON, 2, 3, 4 and 8 OFF.** The project photos, which show the terminus machine, have only 1 and 7 ON.
+**Changed since.** A close-up taken later on 2026-12-23 shows [only 1 and 7 ON](../../../sem-ffy00-photos/fh-s2.jpg), the normal setting. The rest of this section is about the earlier setting.
+
+**First photo from Filipe, 2026-12-23: 1, 5, 6 and 7 ON, 2, 3, 4 and 8 OFF.** The project photos, which show the terminus machine, have only 1 and 7 ON.
 
 **In firmware V2.01 this setting cannot pump down.** What each combination does in V2.01 with LV hardware, two-wire switches and no airlock:
 
 | ON | Result |
 |---|---|
-| **1, 5, 6, 7** (Filipe's board) | **Fault 0A at once.** Everything stops when the self-test ends at 10 s |
+| **1, 5, 6, 7** (Filipe's board, first photo) | **Fault 0A at once.** Everything stops when the self-test ends at 10 s |
 | 1, 6, 7 | The same, fault 0A |
 | 1, 5, 7 | Fault 37 at about 10.5 s, because VS2 draws no current |
 | 5, 6, 7 | Fault 37 at about 10.5 s |
-| 1, 7 (project photos) | Normal LV pump-down |
+| 1, 7 (terminus, and Filipe's board now) | Normal LV pump-down |
 
 *[F: 0CBC–0CD4, 0DAA–0DFC, 5CA8; E: `dip_*`]*
 

@@ -2,7 +2,7 @@
 
 What is known about Filipe's own microscope. In this project it is called **FFY00**. Last updated 2026-12-23. **Unknown** means nobody has checked yet, so please fill it in when you do.
 
-The board photos in `Documentation/Board Close-ups (terminus)` show another microscope and were not used here.
+Photos of its boards are in `Documentation/Board Close-ups (FFY00)`. What they show is in [sem-ffy00-photos.md](sem-ffy00-photos.md). The photos in `Board Close-ups (terminus)` show another microscope.
 
 ## Machine
 
@@ -13,21 +13,26 @@ The board photos in `Documentation/Board Close-ups (terminus)` show another micr
 | Low vacuum (LV) parts | Fitted, inferred | Video of 2022-12-11: the lights for RP2 and VV5, which only LV machines have, come on, and connector FH12 is wired. An LV firmware chip was dumped too |
 | PC software | 5.26 | Filipe, 2026-12-23 |
 | Operation panel (OKB option) | Has its board (HJ), inferred | Filipe dumped its chip |
-| ACU board (AT, chip U44) | Missing. Not known whether it was removed or never fitted | Filipe, 2026-12-23 |
+| ACU board (AT, chip U44) | Missing. No sign that it was ever fitted: CD4, CH5 and CH14 are empty | Filipe, and [photos](sem-ffy00-photos.md#other-boards) |
+| **FIS CPU board (NM)** | **Not fitted. The NP board, PP02183-1, does its job** | Filipe, and [photos](sem-ffy00-photos.md#there-is-no-nm-board) |
+| Lens board (CE) | PP02132-2, the one with electronic gun alignment | [Photo](sem-ffy00-photos.md#boards) |
+| Motor stage | Has the Deben driver boards, EF PP02146-2 and EH PP02147-1 | Photo |
 
 ## Firmware
 
-Versions as given by Filipe on 2026-12-23. "Stored inside" means the program itself reports the same version.
+Versions as given by Filipe on 2026-12-23. The labels in the photos confirm all of them except OKB, which was not photographed. "Stored inside" means the program itself reports the same version.
 
 | Board and chip | Version | Checked | Dump | Documentation |
 |---|---|---|---|---|
-| EOS, CD U17 | V1.34 | Stored inside, 2001-10-26 | No fault found, one read only | being written |
+| EOS, CD U17 | V1.34 | Stored inside, 2001-10-26 | No fault found, one read only | [EOS V1.34](Boards/CD-electron-optics/EOS-V1.34/README.md) |
 | EVAC, FH U16 | V2.07 | Stored inside, 2001-04-10 | **Bad: half of the program is missing in both reads. The chip must be read again** | [EVAC V2.07](Boards/FH-vacuum/EVAC-V2.07/README.md) |
 | HT, BJ U21 | V1.21 | Stored inside, 2001-02-20 | No fault found, one read only | [HT V1.21](Boards/BJ-high-voltage/HT-V1.21/README.md) |
 | LV, FP U9 | V1.07 | Stored inside, 2001-02-09 | No fault found, one read only | [LV V1.07](Boards/FP-low-vacuum/LV-V1.07/README.md) |
-| OKB, HJ U6 | V1.02 | No version found inside | No fault found, one read only | being written |
+| OKB, HJ U6 | V1.02 | No version found inside | No fault found, one read only | [OKB V1.02](Boards/HJ-operation-panel/OKB-V1.02/README.md) |
+| **FIS, NP U20 and U21** | **V3.14** | Label | **Not dumped** | Only the older [V1.32](Boards/NM-image-processor/FIS-V1.32/README.md), for other hardware |
+| **V50-AUTO, CD U22 and U23** | **V2.05** | Label | **Not dumped** | Only the older [V1.24](Boards/CD-electron-optics/V50-AUTO-V1.24/README.md) |
 
-Other chips (V50-AUTO, FIS CPU, tables, logic chips): **unknown**, not dumped from this machine. Other microscopes are in [compatibility.md](compatibility.md).
+Tables and logic chips are in the [list of labels](sem-ffy00-photos.md#programmed-chips). None of them was dumped from this machine. Other microscopes are in [compatibility.md](compatibility.md).
 
 ## DIP switch S2 on the FH board
 
@@ -35,6 +40,7 @@ Other chips (V50-AUTO, FIS CPU, tables, logic chips): **unknown**, not dumped fr
 |---|---|---|---|
 | 2022-12-11 | 1, 5, 7 | 6 (2, 3, 4 and 8 not recorded) | Filipe's video |
 | 2026-12-23 | 1, 5, 6, 7 | 2, 3, 4, 8 | [Filipe's photo](Boards/FH-vacuum/EVAC-V2.01/dip-switch-filipe-2026-12-23.png) |
+| **2026-12-23, later, 11:52** | **1, 7** | 2, 3, 4, 5, 6, 8 | [Close-up](sem-ffy00-photos/fh-s2.jpg). This is the advised setting |
 
 Add a row whenever they are changed.
 
@@ -42,8 +48,9 @@ Add a row whenever they are changed.
 
 - **What happens:** in the video of 2022-12-11 the machine shuts itself down about 10.5 s after it starts. On 2026-12-23 Filipe said it has been a while since they last tried, so today's behaviour is unknown.
 - **Most likely cause, not confirmed:** fault 37. S2-5 tells the firmware that an airlock is fitted. It switches on airlock valve VS2, senses no current and stops. The timing matches firmware V2.01 in the emulator. V2.07 has fault 37 too, but the code that would prove the match is in the missing half of the dump.
-- **S2-6 is now on as well.** In V2.01, 1 and 6 together stop the machine at 10 s with fault 0A. Not confirmed for V2.07.
-- **The airlock connector was empty in the video.** FH11, where VS1 and VS2 connect, shows bare pins and no plug. That fits fault 37 and suggests there is no airlock. Check that it is still so.
+- **S2 has been corrected.** 5 and 6 are now OFF, so by the analysis of V2.01 neither fault 37 nor fault 0A should come back. Not known whether a pump-down was tried since.
+- **S2-6 was on as well for a time.** In V2.01, 1 and 6 together stop the machine at 10 s with fault 0A. Not confirmed for V2.07.
+- **The airlock connector was empty in the video.** FH11, where VS1 and VS2 connect, shows bare pins and no plug. That fits fault 37 and suggests there is no airlock. **It is still empty in the photo of 2026-12-23.**
 
 ![FH11 at the left edge without a plug, next to FH12 with its cable](sem-ffy00-fh11-2022.png)
 
@@ -51,13 +58,18 @@ Add a row whenever they are changed.
 
 Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-the-2022-failed-pump-down) and [what holds for V2.07](Boards/FH-vacuum/EVAC-V2.07/README.md#does-the-switch-advice-hold).
 
+**The valve drivers on FH were replaced, and R53 has a brown spot.** Before the next attempt, check [what the photo shows](sem-ffy00-photos.md#vacuum-board-fh).
+
 ## Still to check
 
 | Question | How | Answer |
 |---|---|---|
 | Model and serial number | Type plate | |
-| Is a specimen airlock fitted? | Look for one on the chamber, and for a cable on FH11 (power off) | |
-| Which lens board (CE) is fitted? | Number printed on it. The schematics show two versions, 02132 and 02137 | |
+| Is a specimen airlock fitted? | Look for one on the chamber | Probably not: FH11 is empty |
+| Which lens board (CE) is fitted? | Number printed on it. The schematics show two versions, 02132 and 02137 | PP02132-2 |
+| When were U1, U3 and U5 on FH replaced, and why? | Ask Filipe | |
+| Has a pump-down been tried with only S2-1 and S2-7 ON? | Ask Filipe | |
+| Is R53 on FH still 82 Ω? | Measure, power off, FH9 unplugged | |
 | Are the V4 and VV1 position switches two-wire? | S2-7 is on, which means two-wire. Count the wires at the switches | |
 | Voltages at TP1, TP2 and TP3 on FH | Measure once the machine pumps down | |
 

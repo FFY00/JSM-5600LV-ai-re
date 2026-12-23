@@ -9,6 +9,16 @@ Which firmware each known microscope has, and which PC software version it goes 
 | 55555 | 1.23.0.4 | V1.19 | V1.14 | V1.13 | not listed | not listed |
 | terminus | unknown | [V1.23](Firmware/terminus/CD/EOS-CD-U17-V1.23-PS00011.bin) | [V2.01](Firmware/terminus/FH/EVAC-FH-U16-V2.01-PS00009.bin) | [V1.18](Firmware/terminus/BJ/HT-BJ-U21-V1.18-PS00010.bin) | [V1.04](Firmware/terminus/FP/LV-FP-U9-V1.04-PS00015.bin) | [V1.08](Firmware/terminus/AT/ACU-AT-U44-V1.08-PS00021.bin) |
 
+The two programs on V50 processors, from the chip labels in the photos:
+
+| Microscope | FIS (TR0101-001) | V50-AUTO (CD U22 and U23) | Image boards |
+|---|---|---|---|
+| FFY00 (Filipe) | **V3.14, on NP U20 and U21**, no dump | **V2.05** (TR0105-002), no dump | NP PP02183-1 only, **no NM board** |
+| terminus | V1.32, on NM U28 and U31 | V1.24 (TR0101-002) | NM PP02181-4 and NP PP02182-3 |
+| aToms, 55555 | not listed | not listed | unknown |
+
+**The two sets of image boards are different hardware. Do not swap their program chips.** *[inferred]*
+
 - **aToms and FFY00** list the same four versions with different software, so by this list the set works with both 5.26 and 5.50. There is no dump from aToms.
 - **55555** is known by version number only. There are no dumps of those versions.
 - **terminus:** the software version is unknown, confirmed by Filipe on 2026-12-23. The README in `Firmware (terminus)/` says "Compatible with software version 5.50 and 5.26", but that is outdated.

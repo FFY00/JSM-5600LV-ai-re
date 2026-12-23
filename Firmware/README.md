@@ -9,7 +9,7 @@ Which versions belong to which microscope and software version is in [compatibil
 | Source | Original folder | Whose dump | Where the names come from |
 |---|---|---|---|
 | terminus | `Firmware (terminus)/` (called `Firmware/` before 2026-12-23) | terminus, 76 dumps | Labels in the board photos |
-| FFY00 | `Firmware (FFY00)/` | Filipe, from their own microscope | File names given by Filipe. There are no label photos of these chips |
+| FFY00 | `Firmware (FFY00)/` | Filipe, from their own microscope | File names given by Filipe, confirmed by the labels in the [photos](../sem-ffy00-photos.md#programmed-chips) except for HJ |
 
 The Source column in the tables below and the `source` column in `index.csv` say which one each dump came from.
 
@@ -37,7 +37,7 @@ The `.HEX` files in `Firmware (terminus)/` are not copied, because each one hold
 | [NM](#board-nm) | FIS CPU (from its chip labels) | PP02181-4 | not listed in the contents | [operation_overview_1](../../Documentation/Board%20Mapping/operation_overview_1_annotated.jpg) |
 | [NP](#board-np) | FIS B. | PP02182-3 | 49–56 (PDF page 52) | [operation_overview_1](../../Documentation/Board%20Mapping/operation_overview_1_annotated.jpg) |
 
-Names and sheets come from the contents pages of the 1998 schematics PDF in `Documentation/`. That PDF lists NP as drawing 02183, while the board in the photo is PP02182-3, so its schematic may be for a different revision.
+Names and sheets come from the contents pages of the 1998 schematics PDF in `Documentation/`. The numbers in the table are from terminus. **Filipe's machine differs:** NP is PP02183-1, the board on sheets 49–56, and there is no NM. See [the photo page](../sem-ffy00-photos.md#boards).
 
 ## Things to know
 
@@ -83,7 +83,7 @@ HT I/O B. Labels are visible in [BJ.jpg](../../Documentation/Board%20Close-ups%2
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
 | [HT-BJ-U21-V1.18-PS00010.bin](terminus/BJ/HT-BJ-U21-V1.18-PS00010.bin) | terminus | [BJ-U21.BIN](../../Firmware%20%28terminus%29/BJ-U21.BIN) | PS00010 5600 / HT BJ U21 / VER 1.18 | H8/338 microcontroller (HD6473388CP10) |  |
-| [HT-BJ-U21-V1.21-PS00010.bin](FFY00/BJ/HT-BJ-U21-V1.21-PS00010.bin) | FFY00 | [HT-BJ-U21-V1.21-PS00010.bin](../../Firmware%20%28FFY00%29/HT-BJ-U21-V1.21-PS00010.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
+| [HT-BJ-U21-V1.21-PS00010.bin](FFY00/BJ/HT-BJ-U21-V1.21-PS00010.bin) | FFY00 | [HT-BJ-U21-V1.21-PS00010.bin](../../Firmware%20%28FFY00%29/HT-BJ-U21-V1.21-PS00010.bin) | PS00010 55/56 / HT BJ U21 / VER 1.21 | H8/338 microcontroller (HD6473388CP10) | Matches the version record inside the program. Label and chip type confirmed by photo. |
 
 ## Board CD
 
@@ -92,7 +92,7 @@ EOS I/O B. Labels are visible in [CD.jpg](../../Documentation/Board%20Close-ups%
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
 | [EOS-CD-U17-V1.23-PS00011.bin](terminus/CD/EOS-CD-U17-V1.23-PS00011.bin) | terminus | [CD-U17.BIN](../../Firmware%20%28terminus%29/CD-U17.BIN) | PS00011 5600 / EOS CD U17 / VER 1.23 | H8/338 microcontroller (HD6473388CP10) |  |
-| [EOS-CD-U17-V1.34-PS00011.bin](FFY00/CD/EOS-CD-U17-V1.34-PS00011.bin) | FFY00 | [EOS-CD-U17-V1.34-PS00011.bin](../../Firmware%20%28FFY00%29/EOS-CD-U17-V1.34-PS00011.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
+| [EOS-CD-U17-V1.34-PS00011.bin](FFY00/CD/EOS-CD-U17-V1.34-PS00011.bin) | FFY00 | [EOS-CD-U17-V1.34-PS00011.bin](../../Firmware%20%28FFY00%29/EOS-CD-U17-V1.34-PS00011.bin) | PS00011 55/56 / EOS CD U17 / VER 1.34 | H8/338 microcontroller (HD6473388CP10) | Matches the version record inside the program. Label and chip type confirmed by photo. |
 | [V50-AUTO-CD-U22-V1.24-TR0101-002.bin](terminus/CD/V50-AUTO-CD-U22-V1.24-TR0101-002.bin) | terminus | [CD-U22.BIN](../../Firmware%20%28terminus%29/CD-U22.BIN) | TR0101-002 5600 / V50-AUTO CD U22 / VER 1.24 | EPROM, 64 KB | Even bytes of the V50 program; pairs with U23. |
 | [V50-AUTO-CD-U23-V1.24-TR0101-002.bin](terminus/CD/V50-AUTO-CD-U23-V1.24-TR0101-002.bin) | terminus | [CD-U23.BIN](../../Firmware%20%28terminus%29/CD-U23.BIN) | TR0101-002 5600 / V50-AUTO CD U23 / VER 1.24 | EPROM, 64 KB | Odd bytes of the V50 program; pairs with U22. |
 | [8-SCAN-CD-U65-V1.00-TR0101-004.bin](terminus/CD/8-SCAN-CD-U65-V1.00-TR0101-004.bin) | terminus | [CD-U65.BIN](../../Firmware%20%28terminus%29/CD-U65.BIN) | TR0101-004 5600 / 8-SCAN CD U65 / VER 1.00 | EPROM, 32 KB |  |
@@ -130,8 +130,8 @@ EVAC. CTRL B. Labels are visible in [FH.jpg](../../Documentation/Board%20Close-u
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
 | [EVAC-FH-U16-V2.01-PS00009.bin](terminus/FH/EVAC-FH-U16-V2.01-PS00009.bin) | terminus | [FH-U16.BIN](../../Firmware%20%28terminus%29/FH-U16.BIN) | PS00009 5600 / EVAC FH U16 / VER 2.01 | H8/338 microcontroller (HD6473388CP10) |  |
-| [EVAC-FH-U16-V2.07-PS00009.bin](FFY00/FH/EVAC-FH-U16-V2.07-PS00009.bin) | FFY00 | [EVAC-FH-U16-V2.07-PS00009.bin](../../Firmware%20%28FFY00%29/EVAC-FH-U16-V2.07-PS00009.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | BAD DUMP: half of the program is missing, see Things to know. Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
-| [EVAC-FH-U16-V2.07-PS00009-dump2.bin](FFY00/FH/EVAC-FH-U16-V2.07-PS00009-dump2.bin) | FFY00 | [EVAC-FH-U16-V2.07-PS00009-dump2.bin](../../Firmware%20%28FFY00%29/EVAC-FH-U16-V2.07-PS00009-dump2.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | BAD DUMP: second read of the same chip with the same fault. Chip type assumed from the terminus board; no photo. Version as given by Filipe; no label photo. |
+| [EVAC-FH-U16-V2.07-PS00009.bin](FFY00/FH/EVAC-FH-U16-V2.07-PS00009.bin) | FFY00 | [EVAC-FH-U16-V2.07-PS00009.bin](../../Firmware%20%28FFY00%29/EVAC-FH-U16-V2.07-PS00009.bin) | PS00009 55/56 / EVAC FH U16 / VER 2.07 | H8/338 microcontroller (HD6473388CP10) | BAD DUMP: half of the program is missing, see Things to know. Matches the version record inside the program. Label and chip type confirmed by photo. |
+| [EVAC-FH-U16-V2.07-PS00009-dump2.bin](FFY00/FH/EVAC-FH-U16-V2.07-PS00009-dump2.bin) | FFY00 | [EVAC-FH-U16-V2.07-PS00009-dump2.bin](../../Firmware%20%28FFY00%29/EVAC-FH-U16-V2.07-PS00009-dump2.bin) | PS00009 55/56 / EVAC FH U16 / VER 2.07 | H8/338 microcontroller (HD6473388CP10) | BAD DUMP: second read of the same chip with the same fault. Label and chip type confirmed by photo. |
 
 ## Board FP
 
@@ -140,7 +140,7 @@ LV CTRL B. Labels are visible in [FP.jpg](../../Documentation/Board%20Close-ups%
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
 | [LV-FP-U9-V1.04-PS00015.bin](terminus/FP/LV-FP-U9-V1.04-PS00015.bin) | terminus | [FP-U9.BIN](../../Firmware%20%28terminus%29/FP-U9.BIN) | PS00015 5600 / LV FP U9 / VER 1.04 | H8/338 microcontroller (HD6473388CP10) |  |
-| [LV-FP-U9-V1.07-PS00015.bin](FFY00/FP/LV-FP-U9-V1.07-PS00015.bin) | FFY00 | [LV-FP-U9-V1.07-PS00015.bin](../../Firmware%20%28FFY00%29/LV-FP-U9-V1.07-PS00015.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
+| [LV-FP-U9-V1.07-PS00015.bin](FFY00/FP/LV-FP-U9-V1.07-PS00015.bin) | FFY00 | [LV-FP-U9-V1.07-PS00015.bin](../../Firmware%20%28FFY00%29/LV-FP-U9-V1.07-PS00015.bin) | PS00015 55/56 / LV FP U9 / VER 1.07 | H8/338 microcontroller (HD6473388CP10) | Matches the version record inside the program. Label and chip type confirmed by photo. |
 
 ## Board HJ
 

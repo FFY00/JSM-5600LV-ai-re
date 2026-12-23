@@ -103,7 +103,7 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 
 **EOS has priority in hardware.** U34 lets the V50 drive the bus only while H8-ENA_ is high. The V50 asks for the bus with message 5D01, and gives it back with 5D00. *[S: sheet 21; G: U34; F: E0A34, E0A9E]* **U17 pin 71 is high while the V50 has the bus.** *[S: sheet 19; [EOS](../EOS-V1.23/3-troubleshooting.md)]*
 
-The lens board PK02137 has no gun alignment circuit. On that board gun alignment runs, but cannot change anything. *[S: sheets 24–27; I: effect]*
+The lens board PK02137 has no gun alignment circuit. Filipe's machine has the other one, PP02132-2. On that board gun alignment runs, but cannot change anything. *[S: sheets 24–27; I: effect]*
 
 ## Connectors on CD that matter here
 

@@ -61,11 +61,10 @@ As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../../co
 | Question | What settles it |
 |---|---|
 | What does U17 pin 52 (P4.0) drive? | Look for a wire on the pin. Or measure it while switching the *Specimen Chamber Scope* on the PC. It should go high |
-| Does this machine's CH board have the EMP line (U49 bit 7, added in 2000)? | Read the revision on board CH, or look for R97 and U48 |
+| Does this machine's CH board have the EMP line (U49 bit 7, added in 2000)? **Probably:** it is marked PP02134-3A, has GAL PA00422B, and seems to have an added resistor by R70 | A close picture around R70 and U44, looking for R97 |
 | Is `FEQ` in ADJUST.INI right for the local mains? | Open the file on the microscope PC |
 | What does EMP mean, and what does lens board address 14 do? | Look for a chip or wire on decoder output 14 on board CE. The PC shows EMP as an option in the filament window |
 | Is DH latch bit 6 wired, for the LVSE detector? | Trace U9 bit 6 on board DH. The 1997 drawing shows nothing there |
-| Which lens board is fitted, PK02132 or PK02137? Only PK02132 has electronic gun alignment | Read the number printed on board CE |
 | What are normal lens test point voltages? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. **This is the most useful baseline** |
 | Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
 | Does EOS rejoin the bus after a full search? FIS V1.32 first tries up to 9 short log-ins, about 1 s in total, then repeats the full search until it works. After its own reset it always starts with the full search ([FIS](../../NM-image-processor/FIS-V1.32/2-operation.md)). With the simple test master, EOS came back after a short log-in but not after a full search. So it is open whether EOS returns when FIS was reset or the short log-ins failed. The test master may be the cause. FIS in this machine may be another version | Reset only the FIS CPU and see if EOS answers. If not, reset the CD board too |

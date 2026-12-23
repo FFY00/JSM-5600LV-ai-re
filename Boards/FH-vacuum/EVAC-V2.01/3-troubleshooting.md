@@ -45,7 +45,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 
 ### V5 and V8 are on, but RP1 and the DP are dead
 
-FH9 pin 5 should be positive with respect to pin 4. If it is, check relay RY1 in the LV-PS, then fuse F3 (RP1, 10 A) and F2 (DP, 8 A). A failed R53 (82 Ω) on the FH board also gives this. RP1 off gives fault 07. A dead heater gives fault 03 after 30 minutes. *[S: 1, 10, 45]*
+FH9 pin 5 should be positive with respect to pin 4. If it is, check relay RY1 in the LV-PS, then fuse F3 (RP1, 10 A) and F2 (DP, 8 A). A failed R53 (82 Ω) on the FH board also gives this. **On Filipe's board R53 has a [brown spot](../../../sem-ffy00-photos/fh-r53.jpg), so measure it.** RP1 off gives fault 07. A dead heater gives fault 03 after 30 minutes. *[S: 1, 10, 45]*
 
 ### Pump-down waits for a long time with V1 open
 
@@ -145,7 +145,7 @@ Clicks on the sound track fit the LEDs: the start, RP2, FT1 and the shutdown.
 
 **FH11 had no plug in the video.** From about 4 s, the right end of the connector left of FH12 is in view, with an open housing and no wires. The board photo shows that this position is FH11. So VS1 and VS2 were not connected, which is what fault 37 needs. *[V; P: FH.jpg]* ([picture](../../../sem-ffy00-fh11-2022.png))
 
-**Next step:** the video is from 2022, so look at FH11 again with the power off. What the V2.07 dump says about changing S2 is in [its own page](../EVAC-V2.07/README.md#does-the-switch-advice-hold).
+**Done on 2026-12-23:** the close-up shows FH11 still empty and only S2-1 and S2-7 ON. Next, do the [checks on the FH board](../../../sem-ffy00-photos.md#vacuum-board-fh), then try a pump-down. What the V2.07 dump says about changing S2 is in [its own page](../EVAC-V2.07/README.md#does-the-switch-advice-hold).
 
 - **No airlock (likely, from the video):** set S2-5 and S2-6 OFF, leave S2-1 and S2-7 ON. Expect VV4 at 11 s, V1 about 9 s after VV1 opens, and pumping to start after 15 minutes of DP warm-up *[E: `video_17_cold`]*.
 - **Airlock fitted:** keep S2-5, set S2-6 OFF, and check the VS2 coil and cable at FH11 pins 5 and 4.

@@ -42,7 +42,7 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../../Firmware/terminus/CD/EOS-CD-
 
 | Question | What settles it |
 |---|---|
-| Which lens board is fitted, PK02132 or PK02137? Only PK02132 has electronic gun alignment | Read the number printed on board CE. No photo of it exists yet |
+| Which lens board is fitted, PK02132 or PK02137? Only PK02132 has electronic gun alignment | Read the number printed on board CE. There is no photo of terminus' board. Filipe's is PP02132-2 |
 | What does lens board address 14 do? Commands 77D0 and 77D1 write it, and the PC calls them EMP mode. Neither drawing connects it | Look for a chip or wire on decoder output 14 on board CE |
 | What are normal lens test point voltages? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. This is the most useful baseline |
 | Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |

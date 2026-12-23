@@ -32,16 +32,16 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 In this order:
 
 1. **Is the microscope on, and was it on before the PC?**
-2. **Look at LD1 and LD2 on the NM board.** Dark: FIS does not run, see [FIS does not start](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#fis-does-not-start). Blinking: go on.
+2. **Look at LD1 and LD2 on the NM board,** or on the NP board if there is no NM. Dark: FIS does not run, see [FIS does not start](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#fis-does-not-start). Blinking: go on.
 3. **Address:** the switch on the rear panel must not be the number of the SCSI card (usually 7) or of another device. FIS reads it only at reset, so switch the microscope off and on after a change. *[F: F26E9]*
-4. **Cable and terminator:** both ends of the SCSI chain need one. Fuse F1 (1 A) on the NM board feeds the terminator.
+4. **Cable and terminator:** both ends of the SCSI chain need one. Fuse F1 (1 A) on the NM board, or on NP if there is no NM, feeds the terminator.
 5. **FIS hangs:** if the PC crashed during a transfer, FIS V1.32 can wait forever while its LEDs still blink. Switch the microscope off and on. *[E: `abort`, [FIS](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#scsi)]*
 
 ## Values show, but nothing reacts
 
 | Check | Result | Cause |
 |---|---|---|
-| FIS version, on the version page of the software or the labels on U28 and U31 | V1.32 or older with software 5.26 | **They do not fit.** The program starts without an error and every command is lost. *[E: `replay.py`]* |
+| FIS version, on the version page of the software or the labels on NM U28 and U31. **On a machine without an NM board, such as Filipe's, NP U20 and U21** | V1.32 or older with software 5.26 | **They do not fit.** The program starts without an error and every command is lost. *[E: `replay.py`]* |
 | | Newer | Go on |
 | Do values change when you use the front panel of the microscope? | No | The bus stands still, see [No values](#no-values) |
 | Is the beam blanked, or external scan, photo or an automatic function on? | Yes | Many functions are blocked then |

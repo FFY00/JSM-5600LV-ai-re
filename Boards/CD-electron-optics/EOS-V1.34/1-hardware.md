@@ -82,7 +82,7 @@ All addresses and values below are hexadecimal.
 
 The second condenser, CL2, has no DAC. It follows the ACC reference alone.
 
-**Two lens boards exist.** PK02137 (sheets 24–27) has no gun alignment circuit. On that board EOS still accepts gun alignment commands and answers as if they worked.
+**Two lens boards exist. Filipe's machine has PP02132-2, with gun alignment** ([photo](../../../sem-ffy00-photos/ce-number.jpg)). PK02137 (sheets 24–27) has no gun alignment circuit. On that board EOS still accepts gun alignment commands and answers as if they worked.
 
 ### Scan drive, board CF (group 1), PK02133, sheets 32–34
 

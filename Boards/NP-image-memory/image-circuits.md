@@ -22,11 +22,22 @@ ADC U57 ─ averaging RAM U46, U47 ─┬─ image memory U37 (addressed through
 | 1 | NP8 pins 3 and 1 to 2 | +5 V and −5 V | [PS2 to PS4 and filter AF](../AA-power-supply/3-regulators.md#af-filter-board) |
 | 2 | TM1 pin 2 to 1 | +5 V | Same |
 | 3 | +3.3 V at C140 | 3.3 V | Regulator U85 (MIC29150). Supplies the image memory |
-| 4 | TP1 | The video, inverted | NP5, cable from [DH12](../DH-video-control/README.md), U56, U55 |
+| 4 | TP1 | The video, inverted, **half as large as at TP13 on DH**, because of 75 Ω at both ends of the cable *[S: 41, 53; C]* | NP5, cable from [DH12](../DH-video-control/README.md), U56, U55 |
 | 5 | TP2 | The video, upright | Filter, U49 |
 | 6 | TP3 | The same, raised by about 1.6 V *[C]* | U54, U90, U55 |
 | 7 | A saved image is good, the live one is not | | U58 to U62, NP3, NP9, [U35, U36](U35/README.md) |
 | 8 | The live image is good, a saved one is not | | U37, U67, U32, [U33, U34](U33/README.md) |
+
+### When something is missing
+
+| Missing | Effect |
+|---|---|
+| NP5, the video cable | R20 holds the input at 0 V. An even picture without detail, but text and scale bar stay *[S: 53, 54; I]* |
+| NP8, ±5 V analogue | The same. The digital part has its own +5 V on TM1 *[S: 53]* |
+| +3.3 V (U85) | Stored pictures bad, live picture good. Only U37 uses it *[S: 54, 55]* |
+| NP7 | The picture output goes on, but the beam [only draws one horizontal line](../CH-scan-generator/circuits.md#at-power-on-and-when-something-is-missing) *[S: 36, 56; I]* |
+| NP2, mains sync | R62 holds the line high. Scans that wait for the mains stop. [More](FIS-V3.14/8-image-logic.md#what-a-failure-looks-like) *[S: 53; I]* |
+| The processor program | No picture: it fills the mixing table U46, U47 and the colours of U61 after every power-on *[S: 52, 54; I]* |
 
 AG1 is analogue ground. DG1, DG2 and DG4 are digital ground.
 
@@ -78,7 +89,7 @@ Two filter stages in series, U84 and U48, with the same corner frequency but dif
 | U32 | XCS40 | Loaded at each power-on from U65 | none |
 | U65 | XC17S40, serial memory | The program of U32 | **No. If it fails the board cannot be repaired without a second board** |
 | U29 | XC17S40, serial memory | The program of U19, the logic chip of the processor part | **No.** Without it [the whole FIS is dead](FIS-V3.14/1-hardware.md). [Save both chips while they work](GALs/README.md#save-u29-and-u65-while-they-work) |
-| U67 | XC95144XL | Drives the image memory. Keeps its own program | **No.** Could be read through NP32 if it is not locked *[I]* |
+| U67 | XC95144XL | Only a level converter between the 5 V logic and the 3.3 V image memory. Keeps its own program | No, but [it could be written again from the drawing](GALs/README.md#u67-could-be-written-again-from-the-drawing) *[I]* |
 | U61 | ADV478 | Video output. Colours set by the processor | not needed |
 
 U19, the other XCS40, belongs to the [processor part](FIS-V3.14/1-hardware.md).

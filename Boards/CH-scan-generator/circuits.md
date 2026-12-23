@@ -81,6 +81,29 @@ The speed names are those printed on the sheet (SL1, SL2, PH1, PH2). EOS calls s
 
 Relay RY1 (TQ2) changes the ramp capacitor. C95, 0.01 µF, is always in circuit. At rest the relay adds C88 and C89, 0.1 µF each, so the total is 0.21 µF, and its second contact bridges R77 (47.5 kΩ). When it pulls, only C95 is left and R77 is in circuit. *[S: 36]* A bad contact 8–9 therefore makes the ramp about 20 times too fast at the speeds that need the large capacitors. *[C]*
 
+### How the ramp works
+
+*[S: 36; voltages C]*
+
+1. TR1 charges the ramp capacitor with a constant current, set by the timing resistor. The voltage rises in a straight line from about 4 V.
+2. H-SYNC low resets timer U43. It discharges the capacitor through R76, 1.47 kΩ. R78 to +12 V holds the voltage just above 4 V while the capacitors C88 and C89 are in use.
+3. H-SYNC high lets the timer go, and the next line starts at 4 V.
+4. If no H-SYNC comes, the timer ends the ramp by itself at about 8 V and starts again. **So the horizontal ramp also runs without H-SYNC**, but not in step with the picture.
+
+U30 then takes 6 V away, so U30 pin 7 starts each line near −2 V. In EMP mode SCAN12 closes U48, the reference at U26 pin 1 falls from +3 to +1 V, and U30 takes away only 2 V.
+
+## At power-on, and when something is missing
+
+| Case | What the board does |
+|---|---|
+| Power-on | Latches U41, U46 and U49 have no reset. **Scan source, spot and speed are random until EOS writes them.** *[S: 35]* |
+| Data cable CH10 unplugged, or EOS stopped | All settings stay as they were, and the scan goes on. LD1 is dark, because its +5 V comes through CH10 *[S: 35]* |
+| CH8 unplugged | The ramp runs by itself and the line counter U40 stops where it is: **one bright horizontal line on the sample.** The sync inputs of U40 and U43 go to "no sync" *[S: 36; I]* |
+| CH8 connected, but H-SYNC stuck low | The ramp is held at its start: no horizontal scan *[S: 36]* |
+| CH11 unplugged | Normal scan is good. In automatic functions R38 and R40 hold both axes at 0 V, so the beam stands still *[S: 37]* |
+| +15 V missing | U30, TR1 and the +12 V fail: no horizontal scan. The vertical scan needs only ±5 V *[S: 35, 36]* |
+| HT OFF | Nothing changes. No signal from the HT board comes here *[S: 35 to 38]* |
+
 ## Connectors
 
 | Connector | Pins | To |

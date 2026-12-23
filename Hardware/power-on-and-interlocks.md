@@ -70,7 +70,7 @@ On BJ and BH, HT READY then has to agree with HT ON from the HT program. Without
 
 | Also controlled from BJ | Line |
 |---|---|
-| Photomultiplier supply | *PMT_ON, BJ11 pin 2 to DH20. Off means the detector voltage control is forced to 0. [Detector](../Boards/DH-video-control/README.md#no-picture-find-where-it-stops) |
+| Photomultiplier supply | *PMT_ON, BJ11 pin 2 to DH20. An output of the HT processor, **not gated by HT READY in hardware** *[S: 15]*. Off means the detector voltage control is forced to 0. [Detector](../Boards/DH-video-control/README.md#no-picture-find-where-it-stops) |
 
 **No switch on the chamber door or on a cover appears in any drawing.** The only thing that stops HT when the chamber is opened is the vacuum signal. *[S: 1 to 60. That none exists on the machine is I]*
 

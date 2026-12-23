@@ -9,7 +9,7 @@ The path from the electron detector to the image. DD is the detector unit with t
 ```
 Specimen → collector grid (from BH8) → scintillator (HV from the tank) → light guide
  → photomultiplier V1 → DH15 → input switch U34 → U32 (TP14) → noise filter
- → U30 / U29 → gain U24 → invert relay RY1 → U28 → four outputs
+ → U29 → gain U24 → invert relay RY1 → U28 → four outputs
 ```
 
 | Output | Test point | To | Gain after U28 |
@@ -18,6 +18,8 @@ Specimen → collector grid (from BH8) → scintillator (HV from the tank) → l
 | DH13 | TP16 | CD11, automatic functions | −2.0 |
 | DH11 | TP12 | Option, or the ACU at AT13 | −2.0 |
 | DH14 | TP17 | Photo recorder, older machines | −4.0 |
+
+**U30 is not in the path.** Its output goes to switch U33, and the common pin 13 of that half of U33 is not connected. A dead U30 changes nothing. *[S: 41]*
 
 On Filipe's board DH11, DH14 and DH16 have no cable. *[P]*
 
@@ -48,7 +50,18 @@ A light test without HT is not possible for the same reason, unless DH20 pin 2 i
 
 - **Contrast** has two controls: the photomultiplier voltage (TP2) and the gain stage U24, an AD602. It covers −10 to +30 dB. TP10 moves it by 32 dB per volt around 0.65 V. *[C; AD602 data]*
 - **Brightness** (TP9) is added in different places. For PMT and AUX it goes into the first amplifier U32, before the gain. For the two backscatter inputs it goes in at U28, after the gain. *[S: 41]* So with the PMT, changing contrast also moves brightness, and with backscatter it does not.
-- Relay RY1 inverts the picture.
+- **Relay RY1 inverts the picture** between U24 and U28. At rest the picture is not inverted. With the PMT and AUX the brightness enters before it, so inverting turns the brightness over too: up becomes darker. With the two backscatter inputs the brightness enters after it and keeps its direction. *[S: 41; C]*
+
+## At power-on, and when something is missing
+
+| Case | What the board does |
+|---|---|
+| Power-on | Latches U6, U8 (photomultiplier), U9 (input, filter, invert) and U13 (backscatter) have no reset. **Input, filter and polarity are random until EOS writes them.** *[S: 41, 42]* |
+| Data cable DH8 unplugged, or EOS stopped | All settings stay as they were. The picture goes on, but contrast, brightness and signal choice do nothing. LD1 is dark, because its +5 V comes through DH8 *[S: 40]* |
+| Cable DH20 unplugged | TP2 stays at 0 V. No secondary electron picture, but backscatter still works *[S: 41]* |
+| HT READY lost | **No hardware stops the photomultiplier.** *PMT_ON is an output of the HT processor, so its program must switch it off *[S: 15, 41]* |
+| +15 V missing | The high voltage module PS1 has no supply. U32 fails too, so no input works *[S: 40, 41]* |
+| One output shorted or unplugged | The other three go on, each has its own amplifier *[S: 41]* |
 
 ## Noise filter
 

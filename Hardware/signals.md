@@ -11,7 +11,7 @@ One line per stage, with the point to measure. Use it to find where a signal sto
 | Preamplifier | DH U32 | DH TP14 | Video |
 | Gain | DH U24 | DH TP10 | 0 to 1.35 V control |
 | Output to the image board | DH12 | DH TP13 | Video |
-| Input | NP5 | NP TP1 | Same video, inverted |
+| Input | NP5 | NP TP1 | Same video, inverted and half as large (75 Ω at both ends) |
 | Filter | NP U49 | NP TP2 | Same, upright |
 | Converter | NP U57 | NP TP3 | About 1.6 V higher |
 | Memory and picture output | NP U58, U61 | NP3, NP9 | TV picture at VIDEO 1, VIDEO 2 |

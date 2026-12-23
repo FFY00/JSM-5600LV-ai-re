@@ -68,7 +68,21 @@ VR1–VR4 (20 kΩ, 10 kΩ before revision C) set the damping of the amplifiers. 
 | F1, F2 | 2 A | Horizontal scan coil, CF9 pins 4 and 5 |
 | F3, F4 | 2 A | Vertical scan coil, CF9 pins 2 and 3 |
 
-They protect the coils in the column. **Never replace them with a larger value.** The amplifiers also limit themselves, with 1 Ω and two 0.27 Ω 3 W resistors.
+They protect the coils in the column. Blown fuses can be told apart at TP1 and TP2, [see below](#at-power-on-and-when-something-is-missing). **Never replace them with a larger value.** The amplifiers also limit themselves, with 1 Ω and two 0.27 Ω 3 W resistors.
+
+## At power-on, and when something is missing
+
+| Case | What the board does |
+|---|---|
+| Power-on | Range latch U20 has no reset, and the converters for magnification and image shift are not cleared by the wiring. **Range, size and shift are unknown until EOS writes them.** *[S: 32, 33]* |
+| Data cable CF5 unplugged, or EOS stopped | All settings stay as they were. LD1 is dark, because its +5 V comes through CF5 *[S: 32]* |
+| CF1 unplugged | R59 and R60 hold both inputs at 0 V. The beam stands still *[S: 33]* |
+| Scan coil open, CF9 unplugged, or F2 or F3 blown | No current in that axis. The amplifier has no feedback and goes to one of its rails, near ±48 V. TP1 or TP2 shows about 0 V *[S: 34; I]* |
+| **F1 or F4 blown** | No current either, but **TP1 (F1) or TP2 (F4) can now carry almost 48 V**, through the coil *[S: 34; I]* |
+| +15 V on CF6 missing | Only the magnification converter U11 uses it. Both axes fail *[S: 32, 33]* |
+| +5 V missing | All range switches open and the small amplifiers fail *[S: 32, 34]* |
+| ±15 V on CF13 missing | No image shift, but the scan is good *[S: 32]* |
+| HT OFF | Nothing changes. The scan goes on *[S: 32 to 34]* |
 
 ## The power amplifiers
 

@@ -239,7 +239,7 @@ S1 to S4 are test switches: S1 and S2 reset the scans, S3 gives a 2 ms line, S4 
 
 It resets itself at power-on with a 10 kΩ resistor (R16 or R18, unclear on the print) and C85 47 µF 25 V.
 
-Large parts that age: six smoothing capacitors 6,800 µF (C22 50 V; C2, C7, C12, C17, C27 35 V), C75, C76, C25 220 µF 50 V. Smaller ones: on LP C15, C20 100 µF 25 V and C5, C10, C30 220 µF 10 V. On PRD-2 C3, C12, C15, C66 220 µF 10 V and eight of 100 µF 25 V. On PRD-1 C31 220 µF 10 V, C34 and C35 100 µF 25 V.
+Large parts that age: six smoothing capacitors 6,800 µF (C22 50 V; C2, C7, C12, C17, C27 35 V), C75, C76, C25 220 µF 50 V. Smaller ones: on LP C15, C20 100 µF 25 V and C5, C10, C30 220 µF 10 V. On PRD-2 C3, C12, C15, C66 220 µF 10 V and eight of 100 µF 25 V. On PRD-1 one of 220 µF 10 V beside LN16 and two of 100 µF 25 V on ±15 V (their numbers are blurred on the print).
 
 **At power-on, and when PRD-1 is dead** *[S: 84, 88; I]*
 

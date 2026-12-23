@@ -11,6 +11,7 @@ For Filipe's NP board. **Nothing on this page has been tried on a microscope.** 
 | PC does not find the microscope, bus LEDs never change | FIS is not running | [FIS does not start](#fis-does-not-start) |
 | PC does not find it, bus LEDs blink | SCSI address, cable, fuse, or a hung transfer | [SCSI](#scsi) |
 | PC finds it, but no value changes and nothing reacts | Bus stopped by a missing board | [Find the board](#find-the-board-that-stops-the-bus) |
+| Software 5.26 does not finish starting, without a message | Bus stopped, or a board is silent. A normal start took about 30 s, and with EVAC missing or EOS silent it was not done after 130 s *[E: [start-up run](../../../Communication/pc-to-hardware/listings/start-with-fis-v314.txt)]* | [Find the board](#find-the-board-that-stops-the-bus) |
 | SCSI error key 9, code **81** | Queue full: the bus is stopped | [Find the board](#find-the-board-that-stops-the-bus) |
 | SCSI error key 9, code **82** | A board did not report the new value within 1 s | [Code 82](#code-82) |
 | Everything stopped during use, for example when LV failed | A board died or lost its cable | [Find the board](#find-the-board-that-stops-the-bus) |

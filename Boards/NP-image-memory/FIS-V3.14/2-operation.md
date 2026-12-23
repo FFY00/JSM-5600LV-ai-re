@@ -93,7 +93,7 @@ FIS counts the PC as present **only if it sends command `02`**. `D0` does not co
 
 **For Filipe's machine with software 5.26:**
 
-- The EVAC button works whether or not the software runs, as far as FIS is concerned. *[D for the polling, E for the rest; the two were not run together]*
+- The EVAC button works whether or not the software runs, as far as FIS is concerned. *[D for the polling, E for the rest. Only the start of 5.26 was run together with V3.14, not its polling]*
 - If the PC crashes after it switched the front panel off, the EVAC and VENT buttons stay without effect until something sends `77E1`. Restarting the software or the microscope should do that. *[I]*
 - **Switch HT off by hand after a PC crash.**
 

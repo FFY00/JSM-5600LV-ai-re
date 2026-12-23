@@ -17,7 +17,7 @@ The FIS CPU connects the PC to the microscope and is the master of the bus betwe
 
 ## Key findings
 
-1. **PC software 5.26 fits this firmware.** V3.14 knows all the SCSI commands that 5.26 sends, including `FA` for the boards. *[F: F29C7; E: `fa_send`, `newer_commands`; D]*
+1. **PC software 5.26 fits this firmware.** V3.14 knows all the SCSI commands that 5.26 sends, including `FA` for the boards. Its start-up was run against V3.14 in an emulator, and all its messages reached the bus. *[F: F29C7; E: `fa_send`, `newer_commands`, [start-up run](../../../Communication/pc-to-hardware/listings/start-with-fis-v314.txt)]*
 2. **One missing board stops all communication,** as in V1.32. AUTO (21), EOS (22), HT (24) and EVAC (25) must all answer. *[F: F0011; E: `missing_*`]* [How to find the board](3-troubleshooting.md#find-the-board-that-stops-the-bus)
 3. **An optional board that dies, such as LV (31), also stops the bus.** It runs again about 2 s after the board comes back, or without the board after FIS is reset. *[E: `optional_dies`, `optional_returns`]*
 4. **The pump-down starts by itself after 0.5 s, even while 5.26 is running.** FIS leaves the decision to the PC only if the PC polls with command 02. 5.26 does that only while it starts. *[F: F4C5E, F2743; E: `pump_down_poll_type`; D]*

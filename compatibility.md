@@ -11,7 +11,7 @@ Which firmware each known microscope has, and which PC software version it goes 
 
 - **aToms and FFY00** list the same four versions with different software, so by this list the set works with both 5.26 and 5.50. There is no dump from aToms.
 - **55555** is known by version number only. There are no dumps of those versions.
-- **terminus:** Filipe's list says the software version is unknown, but the README in `Firmware (terminus)/` says "Compatible with software version 5.50 and 5.26". This is not settled.
+- **terminus:** the software version is unknown, confirmed by Filipe on 2026-12-23. The README in `Firmware (terminus)/` says "Compatible with software version 5.50 and 5.26", but that is outdated.
 - **FFY00 also has** an operation panel chip, [OKB V1.02](Firmware/HJ/OKB-HJ-U6-V1.02-PS00014.bin), which is not in the list.
 - "Not listed" means the list does not mention that chip. It does not mean the microscope lacks the board.
 

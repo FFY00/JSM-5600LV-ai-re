@@ -22,7 +22,7 @@ U35 is a 32 KB EPROM, label "PS00024 5600, FIS B, NP U35, VER 1.01". It works as
 | **D** | Proven from the dumps |
 | **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3). The sheets show this board |
 | **P** | Seen in the board photo |
-| **F: address** | Read in the FIS program V3.14 (U20, U21, upper half only) at that CPU address |
+| **F: address** | Read in the [FIS program V3.14](../FIS-V3.14/README.md) (U20, U21, upper half only) at that CPU address |
 | **M** | JEOL manual, PDF page |
 | **I** | Inferred. Likely, but not proven |
 
@@ -120,8 +120,8 @@ The program sets the scan with two ports: 218, bits 7–5, and 216. *[F: F583D]*
 *[port values F: F583D–F5A28; line counts from the U33 and U34 bank with the 218 number, D; that this number selects that bank is I]*
 
 - **Mode 0 is SCAN1**, a 320 × 240 picture shown as "a small screen". Bank 3 puts it in the centre. *[M: scan speed table; I]*
-- The second value for modes 0 and 1 is used when register 25 (EmpMode) is not 0. *[F: F5897, F58BD]*
-- **Banks 4 to 6 are a puzzle.** They fit either a strip across the full width or a 320-pixel picture on the left. Mode 15 and the 30 variant of mode 0 are new in V3.14 and scan 240 lines, so they are the first candidates. The optional dual magnification display is another. *[I]*
+- **The second value for modes 0 and 1 is EMP mode** (register 25, set by bus message `77D4`). *[F: F5897, F58BD]* It is an option in the filament window of the PC program. In this mode the [EOS board](../../CD-electron-optics/EOS-V1.34/2-operation.md#emp-mode) also scans with another raster size and position. All port values are in the [FIS V3.14 table](../FIS-V3.14/4-firmware.md).
+- **Banks 4 to 6 are a puzzle.** They fit either a strip across the full width or a 320-pixel picture on the left. Mode 15 and mode 0 in EMP mode are new in V3.14, scan 240 lines and share the port 216 value 30, so they are the first candidates. The optional dual magnification display is another. *[I]*
 - The dual and quad split screens in the manual use saved files, not live scans, so they do not explain these banks. *[M: 151, 153]*
 
 ## What a fault looks like
@@ -166,7 +166,7 @@ A good U35 has SHA-256 `b4f288329738768f3e32bbdfaa98d8cbbba832d2cb2de827c9d91223
 | Question | What settles it |
 |---|---|
 | Which bank does each scan use? | Logic probe on U35 pins 27, 26 and 2 (MD2, MD1, MD0). Expected: SCAN1 = 0 1 1, SCAN2 and SCAN3 = 0 0 0, SCAN4 = 0 0 1 |
-| What uses banks 4, 5 and 6? | The same three pins in every scan and display mode the PC offers. 1 0 0, 1 0 1 or 1 1 0 means one of them is in use |
+| What uses banks 4, 5 and 6? | The same three pins in every scan and display mode the PC offers. Start with SCAN1, with EMP mode off and on. 1 0 0, 1 0 1 or 1 1 0 means one of them is in use |
 | Does the table value start at DWA4? | With the power off this cannot be seen, because U32 is in between. In SCAN1, compare U36 pin 11 with DWA4 on U74 pin 18 at the start of a line: both should be high |
 | Are the lines that share a row averaged, or does the last one win? The simulation keeps the last one | Compare the live and saved picture of a fine horizontal pattern in SCAN4 |
 

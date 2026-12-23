@@ -34,7 +34,7 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 | Way | Works when | Remember |
 |---|---|---|
 | 1. HT button on the PC | The PC, the bus and this board run, **and the PC shows vacuum ready** (state 4). Otherwise the button does nothing, also for switching off *[D: Jsm5000 46CCA0–46CCBE]* | |
-| 2. Close the JEOL program normally | The PC and the bus run. No vacuum check was found there *[D: Jsm5000 4763DD–476425]* | Useless if the program has crashed |
+| 2. Close the JEOL program normally | The PC and the bus run. It sends HT OFF even while the vacuum is not ready and the button does nothing *[D: Jsm5000 4763DD–476425; E: software 5.26 and 4.04 on the simulated microscope]* | Useless if the program has crashed |
 | 3. **Key switch to START** | Always, if the reset cable FH5, FH15, BJ15 is plugged in *[S: 6, 12, 15]* | It also resets the vacuum system. Next HT ON is 30 kV: [restart the PC software](2-operation.md#if-only-this-board-restarts) |
 | 4. **Main switch** | Always | The only sure way to stop the filament too. Charge remains in the tank |
 
@@ -45,7 +45,7 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 | Protection | Stops | Fails if |
 |---|---|---|
 | **HT READY line,** FH2 to BJ1 | HT in hardware at once, and in the firmware within 1 ms of the contact opening. About 6 s later EVAC lets air in *[S: 13, 14, 16, 45; F: 2EA0; E]* | The two wires touch each other, or both parts below fail |
-| PC limit | HT OFF from count C2 (151.6 µA) *[D: SEMMGR32 406503 compares whole µA; E]* | The main window has crashed, **even if SEMMGR32 still runs** *[E]*. Also during gun alignment, or if switched off in `semmgr.ini` |
+| PC limit, **software 5.26 only** | HT OFF from count C2 (151.6 µA) *[D: SEMMGR32 406503 compares whole µA; E]*. **Software 4.04 only shows "FILAMENT ABNORMAL" and sends HT OFF when someone presses OK.** With nobody there, HT stays on *[E]* | The main window has crashed, **even if SEMMGR32 still runs** *[E]*. Also during gun alignment, or if switched off in `semmgr.ini` |
 | This board | **Nothing by itself.** No current limit, no time limit | |
 
 **If the HT READY line stays closed,** VENT lets air in with HT and filament on. Neither the hardware nor this board notices. Expect discharges and a burnt filament, and HT stays on with the chamber open unless the PC limit trips. *[F, S; the effects are I]*
@@ -98,7 +98,7 @@ Links to the dumps and notes on this list are in [compatibility.md](../../../com
 2. **The HT button of the PC program cannot clear it.** One click sends one HT OFF. Once HT is off, the same button sends HT ON. *[D: Jsm5000.exe 46CC00, 46CD17–46CD4D, _SEM32.DLL FFEA]* A second HT OFF would clear it, but the PC library repeats HT OFF only if no 40xx report comes within 1 s, and in the fault the report comes at once. *[E: `off_repeat`; D]*
 3. **HT READY cuts HT in hardware**, even if this processor has crashed. The filament supply is not part of that interlock. *[S: 13, 14]*
 4. **Without HT READY, an HT ON command is ignored and not answered.** *[F: 1D90; E: `not_ready`]*
-5. **The board never acts on a high load current.** The PC does: above 150 µA it switches HT off and shows "FILAMENT ABNORMAL.", unless this is disabled in `semmgr.ini` or automatic gun control is running. *[E: `overload`; D: SEMMGR32 406503, Jsm5000 4B7475]* So there is **no overcurrent protection if the PC has stopped**.
+5. **The board never acts on a high load current.** PC software 5.26 does (4.04 only after someone presses OK): above 150 µA it switches HT off and shows "FILAMENT ABNORMAL.", unless this is disabled in `semmgr.ini` or automatic gun control is running. *[E: `overload`; D: SEMMGR32 406503, Jsm5000 4B7475]* So there is **no overcurrent protection if the PC has stopped**.
 6. **A burnt-out filament does not switch HT off**, on the board or in the PC program. *[E: `open_fil`; D: 4B7482]*
 7. **If the PC or the RS485 bus dies, HT, the filament and the detector voltage stay on, with no time limit.** The program has no timeout for it, and nothing changed in 10 minutes in the emulator. Only an HT OFF message, loss of HT READY, a processor reset or loss of power switches HT off. **Restarting the PC or FIS does not reset this board. The key switch in START does.** *[S: 6, 12, 15, 49]* *[F: 2EBE, 2FEC; E: `pc_silent`, `bus_silent`]* [Details](2-operation.md#when-the-pc-or-the-bus-goes-silent)
 8. **After a reset the board is set to 30 kV**, so HT ON without a kV command first gives 30 kV. *[F: 1B62–1B6C; E: `on_no_kv`]* The PC sends the kV at every start of its software, before HT can be switched on. *[D: SEM32 1002F569, 1001012B]* **But if this board restarts while the PC software keeps running, the next HT ON gives 30 kV.** The board does not report the restart or the new kV. *[E: `restart`]* That the PC does not send it again is *[I]*. [What to do](2-operation.md#if-only-this-board-restarts)

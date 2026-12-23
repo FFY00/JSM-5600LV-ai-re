@@ -88,7 +88,7 @@ A filament that breaks at a low setting (DAC below 128) gives only 6100. It is r
 
 ### "FILAMENT ABNORMAL" or load current too high
 
-The limit is 150 µA. *[M]* The board does not switch off. PC program 5.26 does, and shows this text, but not during automatic gun control. *[D: SEMMGR32 4064F0, Jsm5000 4B7475]* Check that HT is off.
+The limit is 150 µA. *[M]* The board does not switch off. PC program 5.26 does, and shows this text, but not during automatic gun control. **Program 4.04 shows the text and switches HT off only when someone presses OK.** *[E: 4.04 on the simulated microscope]* *[D: SEMMGR32 4064F0, Jsm5000 4B7475]* Check that HT is off.
 
 Causes in the manual: whisker on the filament, filament off centre, dirty Wehnelt, or a Wehnelt that was just cleaned. *[M: 3-117]* Other possible causes: *[I]*
 

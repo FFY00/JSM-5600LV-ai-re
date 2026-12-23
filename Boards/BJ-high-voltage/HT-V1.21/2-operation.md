@@ -43,7 +43,7 @@ The PC sends it for the HT button, and also **by itself** when the vacuum become
 
 All four outputs go off and the filament latch is set to 0. The board sends 4002 and 6100. After a loss of HT READY it sends 4002 a second time. *[F: 1DD6–1E3E, 2EAE–2EC6; E: `ready_lost`]*
 
-- The PC sends 4000 for the HT button, above 150 µA, when its program is closed with HT on, and when the chamber scope is switched on. *[D: Jsm5000 46CC00, 4B7475, 476425; SEM32 100201F0]*
+- The PC sends 4000 for the HT button, above 150 µA ([4.04 waits for OK](README.md#what-acts-by-itself)), when its program is closed with HT on, and when the chamber scope is switched on. *[D: Jsm5000 46CC00, 4B7475, 476425; SEM32 100201F0]*
 - **One click is one 4000.** With FIS V3.14, the PC library repeats it if no 40xx report comes within 1 s, up to 8 times in about 9 s, and then beeps. *[D: 1000FFEA, 10021AEE; [details](../../../Communication/pc-to-hardware/3-running.md#when-the-pc-switches-ht)]* This board accepts 4000 with HT already off, sets everything to off again and answers 4002 again. *[F: 1DD2–1E3E; E: `off_repeat`]*
 - HT READY is read without a filter. A loss of 2 ms was enough. *[E: `ready_lost`]*
 - HT does not come back by itself.
@@ -120,7 +120,7 @@ Measured every 20 ms, averaged over 16 samples, and sent as 62xx every 0.32 s if
 **The board takes no action at any value.** *[E: `overload`]* The PC program does: *[D: SEMMGR32 4064F0–40654F, Jsm5000 4B745C–4B7475]*
 
 1. It checks the value a short time after each report.
-2. If it is above 150 µA, automatic gun control is not running, and `OVERCURRENT` in `semmgr.ini` is `ON` (the default), it sends HT OFF.
+2. If it is above 150 µA, automatic gun control is not running, and `OVERCURRENT` in `semmgr.ini` is `ON` (the default), software 5.26 sends HT OFF. [4.04 waits for OK](README.md#what-acts-by-itself).
 3. It shows "FILAMENT ABNORMAL." *[D: Jsm5000 5D0AA1, 5D3BD4]*
 
 ## When the PC or the bus goes silent

@@ -100,7 +100,7 @@ Voltages are against ground on BJ, for the settings shown on the PC. Full tables
 
 ### "FILAMENT ABNORMAL."
 
-The load current was above 150 µA and the PC switched HT off. *[D]* Causes in the manual include a filament that is off centre or has a whisker, and a dirty or freshly cleaned Wehnelt. *[M: 198]* Also possible: *[I]*
+The load current was above 150 µA. Software 5.26 has switched HT off. *[D]* **With 4.04, HT stays on until you press OK.** *[E]* Causes in the manual include a filament that is off centre or has a whisker, and a dirty or freshly cleaned Wehnelt. *[M: 198]* Also possible: *[I]*
 
 - Wrong bias. On BJ, TP5 should move with TP6, and TP2 with TP3. [They are not equal](5-expected-voltages.md#at-a-glance).
 - Bias tables back at their built-in values after a reset.

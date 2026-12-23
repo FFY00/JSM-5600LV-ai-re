@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check an H8/338 dump for a stuck address or data line, before trusting it.
 usage: check_dump.py DUMP.bin [ANOTHER_READ.bin]
+If only A10 is stuck it also says which half the file holds. Two such halves can be joined with join_halves.py.
 Looks only at 0000-BFFF, the ROM of the H8/338. The rest of a 128 KB read is filler."""
 import sys
 ROM=0xC000
@@ -20,6 +21,12 @@ def check(name):
         if zeros!=255: bad.append('data bits always 0: %02X'%(255-zeros))
         if m[:2]!=b'\x01\x5e': bad.append('start is %s, not the usual reset vector 015e'%m[:2].hex())
     text=[]
+    if 'A10' in bad:
+        low=m[:2]==b'\x01\x5e'
+        text.append('A10 stayed at %s: the file holds the %s'%(('0','lower half (0000-03FF, 0800-0BFF, ...), the one already known') if low else ('1','UPPER half (0400-07FF, 0C00-0FFF, ...), if the rest of the read is good')))
+        if not low:
+            bad=[b for b in bad if not b.startswith('start is')]
+            if bad==['A10']: text.append('this can be the missing half: join it with the old dump, see join_halves.py')
     i=m.find(bytes.fromhex('7906ef25'))
     if i>0:
         d,y,v=[m[i-k:i-k+2].hex() for k in(16,10,4)]                # pushed before EF25: month and day, version and year, format

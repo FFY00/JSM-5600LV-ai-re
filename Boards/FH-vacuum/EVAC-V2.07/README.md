@@ -79,6 +79,37 @@ python3 tools/check_dump.py NEW.bin
 
 Two reads years apart failed in the same way, so suspect this chip's pin or its contact first.
 
+### With a pull-up resistor on A10
+
+**Idea:** the lower half is already known, so one read with A10 held high gives the other half. Not tried yet.
+
+*[Pins: H8/338 manual, figure 13-2. Limits: tables 13-5 and 16-1. A10 needs at least 2.4 V to read as high, and draws at most 2 µA]*
+
+1. Power off. Check that chip lead 67 connects to adapter pin 23. If it does not, connect the resistor to **lead 67 itself**, because a resistor on pin 23 would not reach the chip.
+2. Fit 4.7 kΩ from A10 to socket pin 32 (+5 V from the programmer, no other supply). Read, and save under a new name.
+3. If the file is the same as before, disconnect pin 23 from the programmer, keep it connected to the chip, and use 1 kΩ to pin 32. Read again.
+4. If it is still the same, measure lead 67 against socket pin 16 during a read. Near 0 V with 1 kΩ fitted means the pin is probably shorted inside the chip. Stop there, and do not use a smaller resistor.
+
+**Only read.** Programming raises pin 32 to about 6 V and pin 1 to 12.5 V.
+
+**Read twice**, and check both files:
+
+```bash
+python3 tools/check_dump.py NEW1.bin NEW2.bin
+```
+
+| Verdict | Meaning |
+|---|---|
+| no stuck line found | A complete dump. Go to [the next section](#when-a-good-dump-arrives) |
+| BAD: A10, lower half | Nothing gained, A10 is still at 0 |
+| BAD: A10, **UPPER half** | **The missing half.** Join it with the old dump |
+
+```bash
+python3 tools/join_halves.py OLD.bin NEW1.bin JOINED.bin
+```
+
+The script writes a file only if the two halves fit: calls from one half must land on routine starts in the other, and the program must run on correctly across the block borders. It was tested by splitting and joining V2.01, which gave back the original exactly. It refused a wrong version, shifted blocks and an unsteady read.
+
 **On the board, pin 67 drives VV3** (chamber valve to RP2). If the pin itself is damaged, VV3 may fail too. There is no evidence of that yet, and it would not explain the 2022 stop, which came before VV3 is used.
 
 ## When a good dump arrives

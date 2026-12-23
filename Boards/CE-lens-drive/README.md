@@ -36,6 +36,8 @@ Every lens current passes a sense resistor, and its test point shows it directly
 | TP11, TP9 | Gun tilt X, Y | R30, R50, 2.2 Ω 3 W | ÷ 2.2 Ω | Both signs |
 | TP8, TP10 | Gun shift X, Y | R20, R40, 2.2 Ω 3 W | ÷ 2.2 Ω | Both signs |
 
+**"Tilt" and "shift" in this table are the names of the coils on sheet 29, not of single settings.** Each of the two settings from EOS drives both coils of its axis. The shift setting moves TP11 and TP8 by the same amount. The tilt setting moves TP11 fully and TP8 by 0.635 of that. Y does the same at TP9 and TP10. So a change at TP11 while only the shift is moved is no fault. *[S: 29; C]* [Formulas](../CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md#gun-alignment-board-ce-pk02132)
+
 | Reference point | Expected |
 |---|---|
 | TP5 | −2.5 V |
@@ -99,7 +101,7 @@ They come from [regulators AD and AE](../AA-power-supply/3-regulators.md#which-r
 
 Each stigmator coil has 47 Ω in series and a 34.8 Ω sense resistor from its return pin to 0 V. The voltage on a return pin ÷ 34.8 Ω is the coil current.
 
-**Compare the four X coils with each other, and the four Y coils with each other, not all eight.** Each return pin should be −0.35 × TP17 for X or −0.35 × TP15 for Y, which is about 10 mA per volt and 25 mA at most. The alignment trimmers move single coils by up to about 20%. With TP17 and TP15 both at 2 V, every return pin is near −0.7 V. One at zero while the others of its group work means an open coil or connector, or a dead amplifier (AN17358 "17358"). A whole group wrong points to TP17 or TP15, or U28, U30 and U32 before them. *[S: 31; C]*
+**Compare the four X coils with each other, and the four Y coils with each other, not all eight.** Each return pin should be −0.35 × TP17 for X or −0.35 × TP15 for Y, which is about 10 mA per volt and 25 mA at most. Each alignment trimmer changes a coil by up to about 10%, and two trimmers act on every coil, so single coils can differ by up to about 20%. With TP17 and TP15 both at 2 V, every return pin is near −0.7 V. One at zero while the others of its group work means an open coil or connector, or a dead amplifier (AN17358 "17358"). A whole group wrong points to TP17 or TP15, or U28, U30 and U32 before them. *[S: 31; C]*
 
 LED LD1 (green) is driven by EOS. See [EOS](../CD-electron-optics/EOS-V1.34/1-hardware.md).
 

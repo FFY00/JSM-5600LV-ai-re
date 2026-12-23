@@ -34,7 +34,7 @@ All four have their own amplifier and 75 Ω in series. **If the picture is dead 
 | 3 | TP2, photomultiplier control, HT on | 0 to 6 V, follows contrast in the PMT mode | *PMT_ON missing at DH20 (from BJ11), then U1, U2 |
 | 4 | DH2 pin 1 | +15 V | Supplies the high voltage module PS1 |
 | 5 | TP14 with the beam on | A video signal | Photomultiplier, scintillator, collector, or no electrons |
-| 6 | TP10, gain | 0 to 1.35 V | U22, U20, reference D14 |
+| 6 | TP10, gain | **About 0.34 V with the PMT, at any contrast.** 0 to 1.35 V, following contrast, with the backscatter inputs *[F, C: [EOS](../CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md#detectors-board-dh)]* | U22, U20, reference D14 |
 | 7 | TP9, brightness | −2.5 to +2.5 V | U22, U20 |
 | 8 | TP13 | Video, amplified | U24, relay RY1, U28, U27 |
 

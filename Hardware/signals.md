@@ -9,7 +9,7 @@ One line per stage, with the point to measure. Use it to find where a signal sto
 | Electrons reach the scintillator | Collector BH8, 10 kV W403 | none, high voltage | |
 | Photomultiplier | DD, control from DH2 | DH TP2 | 0 to 6 V, follows contrast |
 | Preamplifier | DH U32 | DH TP14 | Video |
-| Gain | DH U24 | DH TP10 | 0 to 1.35 V control |
+| Gain | DH U24 | DH TP10 | About 0.34 V with the PMT, at any contrast. 0 to 1.35 V with backscatter |
 | Output to the image board | DH12 | DH TP13 | Video |
 | Input | NP5 | NP TP1 | Same video, inverted and half as large (75 Ω at both ends) |
 | Filter | NP U49 | NP TP2 | Same, upright |

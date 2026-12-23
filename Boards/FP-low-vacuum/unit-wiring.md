@@ -10,8 +10,8 @@ The parts of the LV system outside the FP board: the second rotary pump, the val
 
 | Part | What it does | Driven from |
 |---|---|---|
-| VV1 | Large valve between the chamber and the top of the main valve V4. Moved by air, with a position switch | VV4 |
-| VV4 | Three-way pilot valve for VV1 | FH12 10, 9 |
+| VV1 | Large valve between the chamber and the top of the main valve V4. **Moved by vacuum, not by compressed air**, with a position switch | VV4 |
+| VV4 | Three-way pilot valve for VV1. On: joins VV1 to the vacuum line of RP1. Off: lets air into the drive of VV1. **With a poor vacuum in that line VV1 does not open** *[S: 57; effect I]* | FH12 10, 9 |
 | VV2 | Lets air into the chamber, through VV6 | FH12 4, 3 |
 | VV3 | Between the chamber and RP2, through the trap FT1 | FH12 8, 7, with a large capacitor across it |
 | VV5 | Air into RP2 when it stops | Mains, together with RP2 |

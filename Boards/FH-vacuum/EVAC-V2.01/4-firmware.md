@@ -38,6 +38,49 @@ For anyone continuing the reverse engineering. Addresses are ROM addresses in `O
 | 6B14, 74EA | Fault handling, fault sending |
 | 6C74, 7146, 7D9C | Receive messages, send status, send word |
 
+## Complete routine map
+
+The table above names the main routines. This section accounts for the rest, so that no routine in the 48 KB is left unexplained. Addresses and fault codes are read from the listing (proven); roles are taken from each routine's callers, callees and the variables and ports it touches, and are inferred where they rest on that alone. This map is what the [V2.07 missing half](../EVAC-V2.07/README.md) is reconstructed against.
+
+**Reset and start-up.** 0162/02A4 reset sub-steps; 0172 clears the variable area, calling the fill helpers 01D2 and 01DE; 02AA part of the setup; 0920 the start-up wrapper that calls port setup (0946) and RAM setup (09EC).
+
+**Maths.** 0264 a divide/BCD helper, called by the lamp routine (191C–19E8) to make display digits.
+
+**Request entries** (each decodes one command and calls its handler; reached from the panel/bus dispatch, so with no direct caller): 1136 → EVAC (150A), 11B8 → VENT (15E8), 139A → HV/LV (16A4, reads LV mode F824), 143A → ALS/airlock (reads stage type F846). 123A, 7B52 and the like are **readback samplers**: each selects a P3 chip-select group (CS2, CS3 …) and debounces one input into a counter (F7FD, F845 …).
+
+**Lamp value builders.** 17B6 and 1844 compute the two request-lamp states (EVAC and VENT) from the system-on and counter variables; called from the lamp driver (6E10–6E5C) and the request code.
+
+**Jump-table stubs.** 1F1E–1F48 and 24F4–251E are 6-byte dispatch stubs for the compiled switch in the HV and LV sequence code: each is one case that jumps into a step routine.
+
+**State-step engines.** 32E2 (the largest routine, 632 B), 3B6E, 401C and 4178 are the generic step drivers shared by the state handlers: they read the step (F81B), the go/done flags (F816/F817), the lock (F826) and the DIP (F838), arm the 10 ms timer (048C) with the next callback, and set the timer-busy flag (F83A). 32E2 is the core used by the HV states; 3B6E/401C/4178 are the LV and airlock variants.
+
+**Airlock (ALS) sequence.** 485C evacuate, 4920 vent, 4A12 unlock/off, with sub-steps 4AB0, 4B5C and 4C8E; reached from the airlock-option dispatch (08B2/08C2/08CC). They step through F818/F819/F81C/F81D and arm the 10 ms timer.
+
+**Per-step timeout faults.** When a step's timer runs out, one of these raises the fault (all class 1). This is the table the V2.07 missing half must reproduce:
+
+| Routine | Fault | Routine | Fault | Routine | Fault |
+|---|---|---|---|---|---|
+| 4E10 | 20 | 5088 | 24 | 5984 | 32 |
+| 4EBA | 21 | 5114 | 25 | 5A10 | 33 |
+| 4F6A | 22 | 534A | 28 | 5AFE | 34 |
+| 4FF6 | 23 | 53D6 | 29 | 5B8C | 35 |
+| 5462 | 2A | 54EE | 2B | 5724 | 2E |
+| 586C | 30 | 58F8 | **31 (VV3)** | 57C0 | 2F |
+
+Faults 26 and 27 (V4) are set inside the V4 checks at 5216/52BE, and 2C and 2D (VV1) inside the VV1 checks at 564A/56F2, which the main table already names (51A0, 55D4).
+
+**Safety-monitor and self-test checks** (called from the 0.5 s monitor 621C and the self-test 0B9E): 52F0 raises fault 12 (V5 current, debounce F7B4), 557A fault 13 (V8, F7B6), 5A9C fault 14 (F7B8); 5D36 is the stage/airlock evaluator, reading stage type F846 and S2-2 (F838 bit 1) to decide whether the airlock applies.
+
+**HT and host.** 6ADE is the HT-ready / host-permission gate (F821, F849), which calls HT-off (5EAA) when permission drops.
+
+**Status and message senders.** 711C sends the periodic status and fault (7146, 74EA); 7762 sends the DIP/switch word; 7724 sends the version record (EF25) via 7FE6; 778E and 77E4 are tick-counter callbacks (F828, F82A).
+
+**Gauge and vacuum.** 7898 averages the Pirani ADC samples into the F780–F7A0 ring and the averaged reading (F82C); 79CC evaluates the DP/vacuum state (F83B).
+
+**Mode and input callbacks.** 7B02 evaluates the stage type and mode (F820/F824/F846/F847); 7AD6 clears a fault-retry flag (F847) from the fault path (6BEA).
+
+**Serial ring buffers.** 7BD6 advances the transmit buffer (F85F/F862); 7C26 advances the receive read index (F8AC/F8AD); 7C5A parses a received frame out of F885; 7E9E enqueues a message to transmit (via 7EF6); 7EF6 manages the transmit queue (F84E/F862). These sit under the receive (847A) and transmit (805C) interrupt handlers described below.
+
 ## Timers and interrupts
 
 The firmware keeps time with three hardware timers, each raising one compare-match interrupt that drives one software-timer slot. A slot is four RAM words: a running counter, a limit, a repeat count, and the address of a callback to run when it fires.

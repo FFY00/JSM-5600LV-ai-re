@@ -25,8 +25,8 @@ A specimen exchange chamber with its own small valves, a switch on the airlock d
 | 9 | RD | Valve switch VC1, normally open contact |
 | 8 | BK | Valve switch VC1, normally closed contact |
 | 7 | WE | Valve switch VC1, common |
-| 5, 4 | GN, YW | VS2 + and −, lets air into the airlock |
-| 3, 2 | OE, RD | VS1 + and −, pumps the airlock through RP1 |
+| 5, 4 | GN, YW | VS2 + and −, lets air into the airlock. Through plug F±17, pins 4 and 2 |
+| 3, 2 | OE, RD | VS1 + and −, pumps the airlock through RP1. Through plug F±16, pins 3 and 1 |
 
 The switch goes through a small jack (PJ-3057). If it is unplugged, the vacuum board does not know the position of VC1. FH has a separate input that sees whether the plug is there. *[S: 46]*
 
@@ -42,15 +42,15 @@ Cables only, no board. It gives the ACU a view of the video, the scan and the X-
 |---|---|---|
 | W1 | CH14 | AT14, straight through |
 | W2 | CD11 pin 2 | AT12 pin 3 |
-| W3 | NP4 | AT11: 8 GY, 6 BE, 5 GN, 4 YW, 3 WE, 2 RD, 1 BN |
-| W4 | AT9 | Four rear sockets: 8/7 no. 4, 6/5 no. 3, 4/3 no. 2, 2/1 no. 1 |
+| W3 | NP4 | AT11: 8 GY, 6 BE, 5 GN, 4 YW, 3 WE, 2 RD, 1 BN. Its shield has a green wire to TP1 on the NP board |
+| W4 | AT9 | Four rear BNC sockets, signal/ground: BX4 8/7 ratemeter 2, BX3 6/5 ratemeter 1, BX2 4/3 X-ray 2, BX1 2/1 X-ray 1. Ferrite ring ESD-SR-25 since revision A |
 
 - **With BCX the original cable from DH13 to CD11 is not used.** The video for the automatic functions then comes through the ACU. If BCX is removed, that cable must go back, or autofocus, autostigmator and autocontrast get no signal. *[S: 68; effect I]*
 - The sheet draws NP4 on PK02182, the older image board. Filipe's PK02183 has an NP4 with the same purpose.
 
 ## Backscatter detector BEI
 
-A ring detector in two halves (A and B) under the lens, and a third one at the side (C). *[S: 69]*
+A ring detector with four segments under the lens, wired in pairs: two neighbours form half A, the other two half B. A separate rectangular detector gives C. *[S: 69]*
 
 ```
 A, B, C → preamplifiers BE (PK02251A, B, at the chamber) → BE11 ─ COMPO ─ DH17
@@ -72,28 +72,40 @@ COMPO is A + B, the material contrast. TOPO is A − B, the relief. C is added t
 | TP4, TP5, TP6 | After the ×5 stages of A, B, C |
 | TP16, TP12, TP15 | A, B, C after the last gain step |
 | TP9 | Shadow contrast control, from BE13 pin 2 |
-| TP13 | A after the variable gain |
+| TP13 | A after the variable gain (U30) |
+| TP14 | The same, inverted. Goes to both outputs |
 | TP10 | B, plus C in shadow mode |
 | TP7 | COMPO out |
 | TP8 | TOPO out |
 | TP11 | COMPO brightness |
-| AG1 | 0 V |
+| AG1, AG2 | 0 V |
 
 | Gain line, BE14 | Effect *[S: 70, 71]* |
 |---|---|
-| GAIN-A, GAIN-B (pins 8, 9) | Feedback of the first stage, 6.19 kΩ or 150 kΩ, and the ×5 stages |
+| GAIN-A, GAIN-B (pins 8, 9) | **Speed of the first stages, not the gain.** See below |
 | GAIN-32 (pin 10) | Last stage ×29.4 or ×0.63 |
+
+**The gain lines A and B change speed and noise, despite their name.** 150 kΩ (R2) is always in the feedback. The switch U4 either puts 6.19 kΩ beside it and adds two ×5 stages, or leaves 150 kΩ alone and skips them. The total is the same within 1%. *[S: 70; C]*
+
+| Setting (B, A) | First stage | After it | Total at TP4 | Limit of the first stage *[C]* |
+|---|---|---|---|---|
+| 0, 0 | 5.9 kΩ, 22 pF | × 24.9 | 148 mV per µA | About 1.2 MHz |
+| 0, 1 | 5.9 kΩ, 44 pF | × 24.9 | 148 mV per µA | About 600 kHz |
+| 1, 0 | 5.9 kΩ, 242 pF | × 24.9 | 148 mV per µA | About 110 kHz |
+| 1, 1 | 150 kΩ, 22 pF | none | 150 mV per µA | About 48 kHz, least noise |
+
+Values of revision F. Older boards: 21 kΩ × 7.1, the same total. **So if the picture brightness jumps between these settings, a stage or U4 is faulty.** Compare TP1 with TP4: equal at 1, 1, otherwise TP4 is 25 times larger. The real bandwidth is lower, because the detector and the OP27 stages add their own limits. *[I]*
 
 | Trimmer | Sets |
 |---|---|
 | VR1, VR2, VR3 (10 kΩ) | Zero of the first stages |
 | VR4, VR5, VR6 | Zero of the second stages |
 | VR9 (500 Ω) | Balance of A against B. TOPO shows a flat specimen without relief when it is right *[I]* |
-| VR7, VR8 (10 kΩ) | Zero of TOPO at the two gain settings |
+| VR7, VR8 (10 kΩ) | Zero of TOPO: VR7 at setting 0, 0, VR8 at the other three *[S: 71]* |
 
 **Find a fault:** compare A and B stage by stage. They are identical, so the first pair of test points that differs strongly on a flat specimen shows the place. *[I]*
 
-**Two versions of the amplifier board exist.** Revision F (2000-06-12) has OP27 at U7 to U12 and less gain in the first stage. Older boards have AD847 or LM318 there. The resistors differ too, so do not swap only the op amps. [Part list](../Documents/drawing-revisions.md#backscatter-amplifier-revision-f)
+**Two versions of the amplifier board exist.** Revision F (2000-06-12) has OP27 at U7 to U12, U25, U28, U29, U31 and U32, and less gain in the first stage. Older boards have AD847 or LM318 there. The resistors differ too, so do not swap only the op amps. [Part list](../Documents/drawing-revisions.md#backscatter-amplifier-revision-f)
 
 Supply ±5 V comes from DH9 to BE14: pin 3 +5 V, pin 1 −5 V. Capacitors: C107, C108, C42, C44 220 µF 10 V. The first amplifiers (PA606, OP27) sit at a few hundred ohms from the detector wires. **Touching TM1 without discharging yourself can kill them.** *[I]* **Light on the detector gives a large signal,** so test with the chamber closed or dark. *[I]*
 
@@ -142,7 +154,9 @@ scan oscillators U15 on PRD-2 ─ two PK03020 amplifiers ─ yoke VX1
 | LN13 | 4 +5 V analogue, 3 0 V, 1 −5 V analogue | LP2 |
 | LN14 | Stored image, same pins as [NP6](../Boards/NP-image-memory/image-circuits.md#connectors) | NP6 |
 | LN12 | Live video, 75 Ω | NP21 since revision C (2000-07-07). Before that DH14 |
-| LN9 | 4 +24 V, 2 shutter, 1 0 V. 8, 7 contrast. 9, 10, 5 brightness | Photo panel, camera L3 |
+| LN9 | 4 +24 V, 2 shutter, 1 0 V. 8, 7 contrast. 9, 10, 5 brightness | Photo panel. Camera plug L3: 1 +24 V, 3 shutter, 8 0 V |
+| LN11 | 5 horizontal, 3 vertical, 4 and 2 0 V | Option: scan from outside. Free |
+| LN20 | 3 video, 75 Ω, 2 0 V | Option: second video, PK03185. Free |
 | LN4 | 6 G1, 4 and 3 heater, 1 +120 V | Tube |
 | LN8 | 6 G2 +600 V, 3 G4 0 to 600 V | Tube |
 | LN5 | 6 +600 V, 3 +120 V, 1 0 V, in | HV module PS1 (HCRT-161) |
@@ -168,8 +182,9 @@ The regulators are on the chassis, each on a three-wire plug. **78xx: 1 in, 2 co
 | Tube dark, all LEDs on | LD2 on PRD-2 (tube on), PS1, LN10, brightness knob, TP5 (G1 voltage) |
 | Tube heater dark | −15 V, R143 33 Ω. The heater runs from −15 V |
 | A single line | LN1 or LN3, the PK03020 of that axis, R73 or R17 (4.7 Ω 10 W), TP1 or TP2 |
+| Amplifier QR | OPA541 (U11), current limit resistors R11 and R12 1 Ω, C11 and C14 220 µF 50 V *[S: 91]* |
 | Line amplifiers: **swap test** | LN1 and LN3 have the same pins, so the two amplifiers can be exchanged *[I]* |
-| Shutter does not open | LD1 on PRD-2, relay RY1, LN9 pin 2 |
+| Shutter does not open | LD1 on PRD-2, relay RY1 (HD1, 5 V). It connects LN9 pin 2 to 0 V |
 | Works with a live image, not with a stored one | NP6 cable, LN14, U49 on PRD-1 |
 
 | Trimmer on PRD-2 | Sets |
@@ -189,7 +204,9 @@ S1 to S4 are test switches: S1 and S2 reset the scans, S3 gives a 2 ms line, S4 
 
 It resets itself at power-on with a 10 kΩ resistor (R16 or R18, unclear on the print) and C85 47 µF 25 V.
 
-Large parts that age: six smoothing capacitors 6,800 µF (C22 50 V; C2, C7, C12, C17, C27 35 V), C75 and C76 220 µF 50 V.
+Large parts that age: six smoothing capacitors 6,800 µF (C22 50 V; C2, C7, C12, C17, C27 35 V), C75, C76, C25 220 µF 50 V. Smaller ones: on LP C15, C20 100 µF 25 V and C5, C10, C30 220 µF 10 V. On PRD-2 C3, C12, C15, C66 220 µF 10 V and eight of 100 µF 25 V.
+
+**Not read out:** the program in U52, the character ROM U6 and eleven logic chips PA00478 to PA00488 on PRD-1. Without copies a dead one ends the recorder. PRD-1 also has an 8-way switch S1 whose use the drawing does not say. *[S: 84, 85]*
 
 ## Scan rotation SRT
 

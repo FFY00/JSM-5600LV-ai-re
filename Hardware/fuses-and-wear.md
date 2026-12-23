@@ -38,11 +38,14 @@ All are more than 20 years old. The ones that carry ripple or sit near heat go f
 | 3 | AC, AD, AE | [All large ones](../Boards/AA-power-supply/3-regulators.md): 6,800 µF 35 V and 50 V, 3,300 µF 80 V |
 | 4 | Switching supplies PS1 to PS5 | Inside the supplies, not on the drawings |
 | 5 | BJ, BH | [List](../Boards/BJ-high-voltage/circuits.md#parts-that-age) |
-| 6 | Reset delays | BJ C4 47 µF 25 V, FH C19, C20 220 µF 10 V, CD C4 47 µF 25 V, BJ C47 220 µF 10 V, FP C44 220 µF 10 V, NP C2 47 µF 25 V |
+| 6 | Reset delays | BJ C4 47 µF 25 V, FH C19, C20 220 µF 10 V, CD C4 (EOS) and C1 (AUTO) 47 µF 25 V, BJ C47 220 µF 10 V, FP C44 220 µF 10 V, NP C2 47 µF 25 V |
 | 7 | CE, CF, CH, DH, CD, NP, FH | 220 µF 10 V, 100 µF 25 V, 220 µF 25 V, 47 µF 100 V, [per board page](../Boards) |
 | 8 | FP | C49 220 µF 10 V, C50, C51, C56 100 µF 25 V |
+| 8 | CD | C94 47 µF 25 V (reference), C98, C110, C111 220 µF 10 V |
 | 9 | NP | C17, C18, C19, C140, C154 220 µF 10 V, C149 22 µF 25 V, C4 to C7 4.7 µF 25 V |
 | 10 | AT, only with the accessory option | C38, C39, C42, C43, C49, C50, C55, C95, C97 220 µF 10 V, C70 220 µF 50 V, C72 47 µF 50 V, C105 47 µF 25 V |
+| 10 | HJ, operation panel | C22 220 µF 10 V, C16 (reset), C30 47 µF 25 V, C24 to C27 4.7 µF 25 V (RS-232 voltages) |
+| 10 | BE, ES, photo recorder, only if fitted | BE C42, C44, C107, C108 220 µF 10 V, six of 10 µF 35 V. ES C19, C20 220 µF 10 V. [Photo recorder](options.md#photo-recorder-prd) |
 
 | Value | How many places | Replace with |
 |---|---|---|

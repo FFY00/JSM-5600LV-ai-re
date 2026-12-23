@@ -60,7 +60,8 @@ Thickness in mm². Measure each with the mains plug out: well under 1 Ω.
 
 ## Shielding
 
-- Cables to FH9, BJ10, CE3, CE8, BJ7 and DH5 run in a shielded zipper tube, grounded at both ends. *[S: 4]*
+- Cables to FH9, BJ10, CE3, CE8, BJ7 and DH5 run in a shielded zipper tube, grounded at both ends. JEOL's part: SEIWA E06A100, 30 cm. *[S: 4]*
 - Cable shields go to pin 1 ("GUARD") of the small connectors.
 - Cables must not cross over the boards. *[S: 4, 5]*
+- **Keep the gap between the CE and FH boards free of wires.** JEOL marks it on the drawing. Only the bus cables may pass at its upper right, to FH6 and FH7. *[S: 5]* The likely reason is noise from the valve and relay wires into the lens currents. *[I]*
 - Ferrite rings sit on the cables of options: BCX, PRD, vent interlock.

@@ -49,6 +49,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | Reset + and − | BJ14, BJ15 on 15 | FH5 on 44, CD2 on 18 | Pin 3 is + |
 | RP1 signal | 1: contact of RY5 on pins 2 and 1, white wire on 3 | 44: FH16 needs 3 and 2 | 3 and 2 |
 | BJ13 | 12: terminator | 57: cable to FP6 | LV machine: cable |
+| Bus cables at FH and BJ | 5: BJ13 to FH6, FH7 to the desk | 12, 43, 48: NM7 to FH6, FH7 to BJ12 | 12, 43, 48. FH6 and FH7 are joined on the board, and so are BJ12 and BJ13, so both ways work electrically. The end of the bus still needs its terminator |
 | Bias motor and pot pairs on BJ3 | 12: motor 10/9 with pot 6/5/4, motor 8/7 with 3/2/1 | 16: motor 8/7 with pot 6/5/4, motor 10/9 with 3/2/1 | [Unknown](../Boards/BJ-high-voltage/circuits.md#connectors) |
 | Wires at BJ | 12: W203, W204 | 3: W189, W198, W312 | Sheet 3 |
 | TM1–TM2 on DH | 3: fitted | 39: crossed out | Unknown |
@@ -64,7 +65,9 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | CH6 and DH19 | 39: a cable joins them | 18: CH6 without cable. 35–38, 40–42: neither socket | Unknown |
 | Source of CD10 | 23: "A15" | 6, 18: A-13. A-15 is the reset on CD2 | A-13 |
 | Reset source of the LV board | 57: BJ14 | 60: "FH15" | The same line: FH15 feeds BJ15, which is joined to BJ14 |
-| ACU plug AT10 | 63: "ES4" | 74, 75: ES5 | ES5 |
+| ACU plug AT10 | 64: "ES4" | 74, 75: ES5 | ES5 |
+| ACU plug AT19 | 61: 5600-DMASW, plug DA4 | 63: 5600-ACT, plug EK8 | Same drawing number, PK02631. [Pins](../Boards/AT-accessories/ACU-V1.08/5-interfaces.md#current-meter-switch-at19) |
+| Photo recorder bus to the ACU | 61: LN17 to AT2 | 62 and 84, by hand: LN15 to AT3 | Either. LN15 and LN17 are joined, and so are AT2 and AT3 |
 | ES1 | 75: "PK02330" | 74: PK02320 | PK02320 |
 | Source of LN18, photo recorder reset | 84: NM5 | 81: NM8 | NM8 |
 | Plugs called F5 and F6 | 43: DP thermostat and V8 capacitor | 58: VV3, and a mains plug marked F6 or F8 | Different plugs with the same name. [How to tell them apart](../Boards/FP-low-vacuum/unit-wiring.md#measure-the-coil-and-the-capacitor) |

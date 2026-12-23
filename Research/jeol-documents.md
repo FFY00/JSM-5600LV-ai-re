@@ -111,6 +111,10 @@ Our manual says [15 minutes](../Documents/manuals.md#starting-and-stopping). Use
 | JSM-6510LV instructions, Geneva | Link gives a web page instead of the PDF. Search text: water on, about 20 minutes to ready, water off 20 minutes after stopping |
 | JSM-5800LV manual, Richmond Scientific | Same |
 
+## How long JEOL supports these machines
+
+A [Japanese dealer's notice](https://www.sankei-coltd.co.jp/topnews/information/10874/) of 2023-11-16 passes on JEOL's list. Support for the JSM-6380 and 6480 goes on only until the spare parts run out. They are newer than the 5600, which is not named. So do not count on parts from JEOL for a 5600. *[I]*
+
 ## Files read
 
 In `Research/downloads/jeol-documents/`, not in the repository. The sources are the links above.

@@ -184,7 +184,7 @@ An empty number keeps the old value. *[E: `menus`]*
 | Send | Effect |
 |---|---|
 | **`n`, `F11`, `F13` on a Z stage** | The program believes that the stage has no Z. **A Z motor that is running is no longer stopped by its switches.** In the emulator Z was still pushing into its end after 20 s. `o` or a restart repairs it *[F: 98E6, 9D55; E: `type_changed`]* |
-| `T`, `F9` | `T` sets all positions to 0, so every limit is wrong. Both reset the settings |
+| `T`, `F9` | `T` sets all positions to 0, so every limit is wrong. Both reset the settings. `T` is right only after [a new or damaged IC5](3-troubleshooting.md#answers-are-too-short-or-the-numbers-are-absurd), followed by an origin search |
 | `F2` with 0 or negative values | Moves do not end properly |
 | `L`, `w`, `v`, `x`, `y`, `z`, `r`, `5` | Start a [backlash loop](2-operation.md#the-lost-letter). Wait until it is finished |
 

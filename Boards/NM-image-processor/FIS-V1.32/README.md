@@ -28,7 +28,7 @@ This dump is from the **terminus** machine. The hardware described here is termi
 3. **An optional board that dies after start-up also stops the bus**, until it comes back or FIS is reset. For example LV (31). If it is absent from the start, it does no harm. *[E: `optional_dies`]*
 4. **The PC still sees a healthy SCSI device when the bus is dead.** Commands are accepted and wait in a queue. After about 40 the PC gets "busy". *[E: `queue_full`]*
 5. **This firmware does not understand PC software 5.26.** That version sends bus commands with SCSI command FA. V1.32 does not know it, does nothing and answers "good". So 5.26 could read values, but not control the microscope. The older 4.04 has the same problem. *[F: F2D06; D; E: `newer_commands`]* [Details](3-troubleshooting.md#pc-software-that-does-not-match)
-6. **If the PC stops asking for news, FIS steps in.** It lets the pump-down start by itself, and it switches the front panel back on after about 2.5 s. *[E: `evac_no_pc`, `pc_stops`]*
+6. **If the PC stops asking for news, FIS steps in.** It gives EVAC the permission to pump down, if [EVAC asks](2-operation.md#who-lets-the-pump-down-start), and it switches the front panel back on after about 2.5 s. *[E: `evac_no_pc`, `pc_stops`]*
 7. **A dead image board looks like a dead FIS.** At start-up the program waits without a time limit for a ready signal from port 150. Without it there is no SCSI and no bus. *[F: F6131; E: `np_not_ready`]* That the signal comes from board NP is *[I]*.
 8. **An interrupted SCSI transfer can hang the program.** The LEDs keep blinking because the bus runs on interrupts, but nothing is processed until FIS is reset. *[F: F284D, F2977, F2B67; E: `abort`, with a simple model of the SCSI chip]*
 

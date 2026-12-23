@@ -80,20 +80,32 @@ Boards report new values as bus messages. FIS keeps them in 152 [registers](4-fi
 - `D0` reads all registers and removes the marks. Software 5.26 does this all the time. *[D]*
 - `02` only asks whether something is new. Status 2 means yes. The first answer after a FIS reset is key 6, code 29 ("restarted"). *[E: `polling`]*
 
+### After a restart of FIS alone
+
+**Do not trust the displayed values after FIS alone was reset, especially HT.** FIS keeps nothing without power, so every register starts at 0, "off". The boards report a value when it changes, not because FIS came back. In a simulation of the whole microscope HT was still **on** 40 s after FIS returned, while FIS told the PC **off**. *[E: [fis_restarts](../../../Communication/virtual-microscope/listings/fis_restarts.txt)]*
+
+- Switch HT off with the key switch, then restart the whole microscope.
+- The same happens for a short loss of the NP board's supply or a pulse on its reset inputs NM5, NM8 and NM13. *[I]*
+
 ## When the PC is silent
 
 FIS counts the PC as present **only if it sends command `02`**. `D0` does not count. *[F: F2743, F4C5E, F4C88; E: `pump_down_poll_type`, `panel_poll_type`]*
 
 | Situation | PC polls with 02 | PC polls with D0 only, or is off |
 |---|---|---|
-| EVAC asks to start the pump-down (`4280`) | FIS sets register FB. The PC must answer `4201` | **FIS answers `4201` itself after 0.5 s** |
+| EVAC asks to start the pump-down (`4280`). **Only with DIP switch S2-3 on FH ON, and Filipe's is OFF** | FIS sets register FB. The PC must answer `4201` | **FIS answers `4201` itself after 0.5 s** |
 | Front panel was switched off with `C0` | Stays off | FIS switches it on (`77E1`) 2.5 to 5 s after the last 02 |
 | Front panel was switched off with `FA` | Stays off | **Stays off** |
 | HT is on | Stays on | **Stays on.** FIS sends nothing |
 
 **For Filipe's machine with software 5.26:**
 
-- The EVAC button works whether or not the software runs, as far as FIS is concerned. *[D for the polling, E for the rest. Only the start of 5.26 was run together with V3.14, not its polling]*
+- **The EVAC button works whether or not the software runs, and FIS has no part in it.** With S2-3 OFF, EVAC does not ask. One second after the button it starts by itself. *[E]*
+- With S2-3 ON, EVAC sent `4280` and FIS answered `4201` 0.5 s later, also with 5.26 running, because 5.26 sends only `D0`. *[E]*
+- With the panel switched off (`77E0`) the button did nothing. *[E]*
+
+*[These three: tried in the [virtual microscope](../../../Communication/virtual-microscope/README.md) with JEOL's PC programs, V3.14 and EVAC V2.01. Filipe's EVAC is V2.07, whose dump is incomplete.]*
+
 - If the PC crashes after it switched the front panel off, the EVAC and VENT buttons stay without effect until something sends `77E1`. Restarting the software or the microscope should do that. *[I]*
 - **Switch HT off by hand after a PC crash.**
 

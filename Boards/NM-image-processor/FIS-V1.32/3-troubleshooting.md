@@ -17,7 +17,7 @@
 | Values are displayed correctly, but every command is ignored | PC software does not match the firmware | [Software](#pc-software-that-does-not-match) |
 | All boards stop talking during use | A board died or lost power | [Find the board](#find-the-board-that-stops-the-bus) |
 | It works again only after a reset | An optional board dropped out, or an interrupted SCSI transfer | [Find the board](#find-the-board-that-stops-the-bus), [SCSI](#scsi) |
-| EVAC switch does nothing while the PC is on | The PC program sends command 02 but does not answer the request | Close the PC program or switch the PC off, wait a second and press again *[I]* |
+| EVAC switch does nothing while the PC is on | The PC switched the front panel off. Or DIP switch S2-3 on FH is ON, and the PC program sends command 02 but does not answer [the request](2-operation.md#who-lets-the-pump-down-start) | Close the PC program or switch the PC off, wait a second and press again *[I]* |
 | Bus works, but no picture | NP board or its cable | [Image](#image) |
 
 ## Find the board that stops the bus

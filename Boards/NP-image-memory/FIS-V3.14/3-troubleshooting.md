@@ -17,6 +17,7 @@ For Filipe's NP board. **Nothing on this page has been tried on a microscope.** 
 | Everything stopped during use, for example when LV failed | A board died or lost its cable | [Find the board](#find-the-board-that-stops-the-bus) |
 | EVAC and VENT buttons do nothing after a PC crash | The panel is still switched off | Restart the software, or the microscope *[I]* |
 | Bus works, but the picture is wrong | Image part | [Image](#image) |
+| **HT may still be on although the PC shows it off** | FIS alone was reset, for example by a short loss of its supply. HT stays on, but FIS has forgotten it *[E]* | **Switch HT off with the key switch**, then [read this](2-operation.md#after-a-restart-of-fis-alone) |
 | Strange behaviour after work on the NP board | S1 changed | [Switch S1](1-hardware.md#switch-s1) |
 
 ## Find the board that stops the bus

@@ -70,7 +70,9 @@ The PC works like this:
 
 ## Who lets the pump-down start
 
-When the EVAC switch is pressed, EVAC asks for permission with message `4280`. FIS handles it in one of two ways:
+**This matters only if DIP switch S2-3 on the vacuum board FH is ON.** With S2-3 OFF, EVAC does not ask and starts the pump-down itself, whatever the PC does. *[E: EVAC V2.01 in the [virtual microscope](../../../Communication/virtual-microscope/README.md); [switches](../../FH-vacuum/EVAC-V2.01/1-hardware.md)]*
+
+With S2-3 ON, EVAC asks for permission with message `4280` when the EVAC switch is pressed. FIS handles it in one of two ways:
 
 | Does the PC send command 02? | What FIS does |
 |---|---|
@@ -81,7 +83,7 @@ When the EVAC switch is pressed, EVAC asks for permission with message `4280`. F
 
 **Only command 02 counts.** A PC that reads the values with D0 alone is treated like no PC: FIS answers `4201` after 0.5 s. *[F: F0C0B; E: the same run with D0 instead of 02]*
 
-**So the EVAC switch does nothing if a PC program sends 02 but does not answer the request.** With the PC off, or with a program that sends only D0, the switch works. *[I, from the above]*
+**So, with S2-3 ON, the EVAC switch does nothing if a PC program sends 02 but does not answer the request.** With the PC off, or with a program that sends only D0, the switch works. *[I, from the above]*
 
 ## The front panel
 

@@ -28,7 +28,7 @@ HT ON, EVAC and VENT are not among the start-up commands. *[E: start-up list]*
 | 1 | Register number |
 | 2, 3 | Value, **low byte first** |
 
-The [register table](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md#registers) of V1.32 lists the numbers. The names in it come from 5.26, so they should fit V3.14 as well. *[I]* Single reads (`C4` to `CE`) also give 4 bytes.
+The register tables list the numbers: [V3.14, Filipe](../../Boards/NP-image-memory/FIS-V3.14/4-firmware.md#registers) and [V1.32, terminus](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md#registers). Single reads (`C4` to `CE`) also give 4 bytes.
 
 **Only one program should read with `D0`,** because the change marks are gone after the first one.
 
@@ -83,8 +83,8 @@ This is the PC side, so it is valid for both microscopes.
 ### FIS V3.14, Filipe
 
 - **Queue full: status 2, code 81,** as 5.26 expects. About 42 short messages fit. *[E 3.14]*
-- **Board silent: status 2, code 82** after 1 s, for commands with flag 1. With 8 tries the library needs about 9 s for one such command. *[calculated from D: 10021AEE and F 3.14]*
-- 226 of the start-up commands have flag 1. *[E: start-up list]* **So if the bus does not run, the start takes minutes instead of seconds.** The main window waits only 120 s and then closes without a message. *[[software pages](../../Software/5.26/README.md); the result is I]*
+- **Board silent: status 2, code 82** after 1 s, for commands with flag 1. With 8 tries the library needs about 9 s for one such command. *[E: `replay314.py`]*
+- 226 of the start-up commands have flag 1. *[E: start-up list]* **If the bus does not run, or EOS does not report, the start was still not finished after 130 s.** With all boards reporting it took about 30 s, plus the time for missing versions. *[E: `replay314.py`, [results](listings/start-with-fis-v314.txt)]* The main window waits only 120 s and then closes [without a message](../../Software/5.26/README.md).
 - **Interrupted transfer:** FIS waits without a limit, but a SCSI bus reset frees it. The first command after that gets a wrong answer, the next one is right. *[F 3.14: F25F4; E 3.14, with a model of the SCSI chip made from NEC's manual]*
 
 ### FIS V1.32, terminus
@@ -101,9 +101,9 @@ What FIS does when the PC crashes, is switched off or loses its cable. V3.14 is 
 | **EVAC button pressed** | Pump-down starts after about 0.5 s. This also works from power-on without a PC *[E 3.14]* | The same *[F: F0BBF]* |
 | **Front panel was off** (`77 E0`) | **Stays off if it was switched off with `FA`,** as 5.26 does. With `C0` it comes back 2.5 to 5 s after the last command 02 *[F 3.14: F3487, F29C7; E 3.14]* | Comes back after about 2.5 s *[F: F1FA3]* |
 
-**"Silent" means: no command 02.** Only `02` counts, reading values with `D0` does not. *[F 3.14: F2743 is the only place that marks the PC as present; F4C5E uses the mark]* Software 5.26 sends `02` only at its start. So on Filipe's microscope:
+**"Silent" means: no command 02.** Only `02` counts, reading values with `D0` does not. *[E 3.14 and E, both FIS versions run with `02` and with `D0`; F 3.14: F2743 sets the mark]* Software 5.26 sends `02` only at its start. So on Filipe's microscope:
 
-- FIS starts the pump-down by itself after 0.5 s even while 5.26 is running. The PC is not asked. *[I, from F 3.14 and D]*
+- FIS starts the pump-down by itself after 0.5 s even while 5.26 is running. The PC is not asked. *[E 3.14 with `D0` as 5.26 sends it; D]*
 - A program of your own that sends `02` regularly takes over this decision. It must then answer register FB with `42 01`, or **the EVAC button does nothing**.
 
 ## Versions
@@ -117,7 +117,7 @@ What FIS does when the PC crashes, is switched off or loses its cable. V3.14 is 
 | Command 02 | Expected regularly | Marks the PC as present, see [above](#if-the-pc-goes-silent) | Only at the start |
 | Reading values, pictures, versions, brightness tables | Same | Same commands | Same |
 
-**So 5.26 fits Filipe's V3.14 and not V1.32.** *[F 3.14, E 3.14; E: `replay.py`]* Software for V1.32 must be older than 5.26. Its library sends `C0`. *[I]*
+**So 5.26 fits Filipe's V3.14 and not V1.32.** *[E: `replay314.py`, `replay.py`]* Software for V1.32 must be older than 5.26. Its library sends `C0`. *[I]*
 
 **Check a `SEM32.DLL` before you install it.** This shows `FA` or another command for a known message:
 

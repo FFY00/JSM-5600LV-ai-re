@@ -1,0 +1,16 @@
+normal: sem_InitSystem returned 1 after 29 s of microscope time | message boxes: none
+   commands and answers: 02: 2 code 29 x1, 12: 0 x1, C2: 0 x5, C3: 0 x21, C4: 0 x5, C5: 0 x1, C6: 0 x1, C7: 0 x3, C8: 0 x20, CC: 0 x2, CE: 0 x2, DE: 0 x145, E0: 0 x6, FA flag 0: 0 x239, FA flag 0: 2 code 81 x61, FA flag 1: 0 x237, FA flag 1: 2 code 82 x1
+   given up after 8 tries: 0 
+   messages from FIS on the bus: 474, slowest command 1.00 s
+   first: 0.02 s FIS sends 3e01; 0.07 s FIS sends 63ff; 0.14 s FIS sends 65ff; 0.21 s FIS sends 64ff; 0.28 s FIS sends 4700
+   model type 0 | hardware type 0
+no-bus: sem_InitSystem NOT FINISHED after 130 s of microscope time | message boxes: none
+   commands and answers: 02: 2 code 29 x1, 12: 0 x1, C2: 0 x2, C3: 0 x9, C4: 0 x2, C8: 0 x9, CC: 0 x2, CE: 0 x1, E0: 0 x2, FA flag 0: 0 x7, FA flag 0: 2 code 81 x48, FA flag 1: 2 code 81 x867, FA flag 1: 2 code 82 x32
+   given up after 8 tries: 118 63ff 65ff 64ff 4700 1c050000 7031 5103 4b01 5700 7800 1e0d803080308030 1e0c0000
+   messages from FIS on the bus: 0, slowest command 1.00 s
+   first: 
+silent-eos: sem_InitSystem NOT FINISHED after 130 s of microscope time | message boxes: none
+   commands and answers: 02: 2 code 29 x1, 12: 0 x1, C2: 0 x2, C3: 0 x9, C4: 0 x3, C5: 0 x1, C8: 0 x9, CC: 0 x2, CE: 0 x1, E0: 0 x2, FA flag 0: 0 x80, FA flag 0: 2 code 81 x17, FA flag 1: 0 x7, FA flag 1: 2 code 82 x116
+   given up after 8 tries: 14 4700 5103 4b01 5700 090006eb 1e04 1e0a00062e 1e08000697 1e0b0006f7 1e09000a17 1e0a0105dc 1e080106d1
+   messages from FIS on the bus: 195, slowest command 1.00 s
+   first: 0.02 s FIS sends 3e01; 0.07 s FIS sends 63ff; 0.14 s FIS sends 65ff; 0.21 s FIS sends 64ff; 0.28 s FIS sends 4700

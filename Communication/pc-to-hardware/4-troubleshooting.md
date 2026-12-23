@@ -16,7 +16,7 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 | Program opens, **values are right, no button works** | Commands do not reach the boards | [No reaction](#values-show-but-nothing-reacts) |
 | Program opens, **values are empty or never change** | The board bus stands still | [No values](#no-values) |
 | Some commands work, some do not | One board, or lost commands | [Some commands](#only-some-commands-work) |
-| **Start picture, then nothing after about 2 minutes** | On Filipe's machine probably a stopped board bus: the start then takes minutes, and the window gives up *[I]* | [No values](#no-values) |
+| **Start picture, then nothing after about 2 minutes** | On Filipe's machine probably a stopped board bus, or EOS that does not report. The start is then not finished within the 120 s that the window waits *[E: `replay314.py`; D]* | [No values](#no-values) |
 | The PC crashed or lost its cable **while HT was on** | **HT is still on** | [PC crash](#the-pc-crashed-or-lost-the-connection) |
 | EVAC and VENT buttons do nothing after a PC crash | The PC had switched the front panel off | [PC crash](#the-pc-crashed-or-lost-the-connection) |
 | "Disconnected !!" | One read of the values failed or took over 5 s | [Disconnected](#disconnected) |
@@ -43,12 +43,12 @@ In this order:
    | | Filipe: NP board | terminus: NM board |
    |---|---|---|
    | Normal | Blink **slowly**, one blink can take 4 s or longer. Watch for a full minute *[C from S: 49]* | Blink |
-   | Never change, lit or dark | No bus traffic. See the [checks for this board](../../Boards/NP-image-memory/FIS-V3.14/1-hardware.md#checks-without-a-dump) | See [FIS does not start](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#fis-does-not-start) |
+   | Never change, lit or dark | No bus traffic. See the [checks for this board](../../Boards/NP-image-memory/FIS-V3.14/1-hardware.md#checks-without-the-program) | See [FIS does not start](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#fis-does-not-start) |
 
 3. **Address:** it must not be the number of the SCSI card (usually 7) or of another device.
-   - Filipe: probably the STATUS switch on the rear *[S: 48; I]*. **Note its position before you turn it.**
+   - Filipe: the STATUS switch on the rear. *[S: 48; F 3.14: F217D]* **Note its position before you turn it.**
    - terminus: the switch on the rear. *[F: F26E9]*
-   - Switch the microscope off and on after a change. V1.32 reads the switch only at a reset. For V3.14 this was not checked.
+   - Switch the microscope off and on after a change. Both FIS versions read the switch only when they start. *[F 3.14: F217D; F: F26E9]*
 4. **Cable and terminator:** both ends of the SCSI chain need a terminator, and the microscope should be at one end.
    - Filipe: the terminator is fixed on the NP board and works without fuse F1. F1 (1 A) only feeds the pin that supplies a terminator at the other end. So a blown F1 matters only if that one has no supply of its own. *[S: 52; the effect is I]*
    - terminus: F1 (1 A) on the NM board supplies the terminator. *[P, I]*
@@ -73,7 +73,9 @@ On both microscopes the bus starts only if EOS, HT, AUTO and EVAC all answer. *[
 
 **Filipe's NP board:** check switch S1 as well. Only switch 2 may be OFF among 1 to 4. For the models 5900, 5901 and 5950 FIS starts the bus differently and looks for the column on another connector. [S1](1-links.md#switch-s1-on-the-np-board) *[F 3.14, E 3.14]*
 
-Both microscopes: [listen to the bus](../inter-board-bus/5-troubleshooting.md#listen-to-the-bus). The connectors NM6 and NM7 have the same names on both boards. *[S: 48, 49]* The patterns in [find the missing board](../inter-board-bus/5-troubleshooting.md#find-the-missing-board) come from V1.32.
+Both microscopes: [listen to the bus](../inter-board-bus/5-troubleshooting.md#listen-to-the-bus). The connectors NM6 and NM7 have the same names on both boards. *[S: 48, 49]* What a missing board looks like: [V3.14, Filipe](../../Boards/NP-image-memory/FIS-V3.14/3-troubleshooting.md#find-the-board-that-stops-the-bus), [V1.32, terminus](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#find-the-board-that-stops-the-bus).
+
+If an optional board such as LV dies later, the bus stops too. On V3.14 it runs again about 2 s after the board is back. *[E 3.14]*
 
 ## Only some commands work
 

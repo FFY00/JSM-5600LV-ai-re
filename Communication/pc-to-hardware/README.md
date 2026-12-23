@@ -19,7 +19,7 @@ The PC talks to the FIS processor. It is on a different board in each of the two
 | PC software | 5.26 | unknown |
 | What these pages can say | PC side and FIS commands: proven. Cables and parts: from the drawings | FIS side: proven. PC side: unknown |
 
-**The two FIS programs differ,** so each statement about FIS names its version. V3.14 was dumped on 2026-12-23. What has not been checked in it yet is marked. More: [FIS V3.14](../../Boards/NP-image-memory/FIS-V3.14/README.md).
+**The two FIS programs differ,** so each statement about FIS names its version. V3.14 was dumped on 2026-12-23 and has [its own pages](../../Boards/NP-image-memory/FIS-V3.14/README.md). More: [FIS V3.14](../../Boards/NP-image-memory/FIS-V3.14/README.md).
 
 | File | Contents |
 |---|---|
@@ -48,8 +48,8 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 
 ## Key findings
 
-1. **A "good" answer proves nothing.** On V1.32 it means only that FIS took the command. *[F: F3723; E: `replay.py`]* On V3.14 it means that the board reported the value, but only for commands with [flag 1](1-links.md#the-flag). *[F 3.14: F29C7]* The best proof is a changed value in the [value table](3-running.md#reading-values).
-2. **PC software 5.26 starts without any error on FIS V1.32, but controls nothing.** All 413 of its board commands were answered with "good", and none reached the boards. It sends them with SCSI command `FA`, V1.32 knows only `C0`. *[E: `replay.py`]* **Filipe's V3.14 knows `FA`,** and an `FA` message reached all boards in the emulator. *[F 3.14: F29C7; E 3.14]*
+1. **A "good" answer proves nothing.** On V1.32 it means only that FIS took the command. *[F: F3723; E: `replay.py`]* On V3.14 it means that some board sent a report with the right first byte, and only for commands with [flag 1](1-links.md#the-flag). The value in the report is not compared. *[F 3.14: F29C7, F86D4]* The best proof is a changed value in the [value table](3-running.md#reading-values).
+2. **PC software 5.26 starts without any error on FIS V1.32, but controls nothing.** All 413 of its board commands were answered with "good", and none reached the boards. It sends them with SCSI command `FA`, V1.32 knows only `C0`. *[E: `replay.py`]* **With Filipe's V3.14 the same start works.** 474 messages reached the bus and none was given up. *[E: [`replay314.py`](listings/start-with-fis-v314.txt)]*
 3. **The PC software does not check the firmware versions.** It reads them, but starts with any answer. *[D: 10029990; E: `replay.py`]*
 4. **A command can get lost without a message.** If FIS answers "busy" (status 8), the library gives up at once. V1.32 answers this way. V3.14 uses status 2 with code 81, which the library repeats, so Filipe's machine is much safer here. *[E 3.14]* The library repeats only after a "check condition" (status 2). *[D: 10021AEE; E: `replay.py --old`]*
 5. **A damaged picture transfer is not noticed.** The program does not check the result of the single blocks. *[D: 1000F432]*
@@ -72,7 +72,7 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 
 **Nothing here has been measured or sent to a microscope.**
 
-**The gap in this work:** the PC library has not been run against V3.14 in one emulator, only against V1.32. For V3.14 the two sides were compared by reading. The dump of V3.14 holds the upper 64 KB of the program space. The lower half was not read and is probably empty, see [Firmware](../../Firmware/README.md).
+**The gap in this work:** the programs were run together, but the boards behind FIS were only simple stand-ins, and no real SCSI bus or Windows was involved.
 
 ## Open questions
 
@@ -104,6 +104,7 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetHT 1
 |---|---|---|
 | `pc_commands.py ... start` | Lists the start-up commands | 2 s |
 | `pc_commands.py ... all` | Calls all 694 functions with several values | 30 s |
-| `replay.py` | Connects `SEM32.DLL` to the real FIS V1.32 firmware (terminus). V3.14 needs a model of its other SCSI chip and does not run here. `--old` rewrites `FA` as `C0` | 10 to 20 s |
+| `replay.py` | Connects `SEM32.DLL` to the real FIS V1.32 firmware (terminus). `--old` rewrites `FA` as `C0` | 10 to 20 s |
+| `replay314.py` | The same with Filipe's FIS V3.14 and simple stand-ins for the boards. Also with a stopped bus or a silent board. [Results](listings/start-with-fis-v314.txt) | 30 to 90 s each |
 | `images.py` | Transfers three test pictures and compares every pixel | 16 s |
 | `stage.py /tmp/sem/_MS.EXE /tmp/windows` | Shows the exact bytes to the motor stage | 2 s |

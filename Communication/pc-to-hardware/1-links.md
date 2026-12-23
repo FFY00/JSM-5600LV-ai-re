@@ -11,10 +11,10 @@ All bytes are hexadecimal. Marks are explained in the [README](README.md#how-far
 | Connector on the board | NM1. The name stays although the board is NP *[S: 48, 52]* | NM1 *[P]* |
 | Socket on the rear | SCSI, 50 pins *[S: 48]* | Not known, no drawing of this machine |
 | SCSI chip | U8, uPD72611 *[S: 52; P]* | U2, MB89352A *[P, F]* |
-| Address switch | Probably **STATUS** on the rear, connected to NM3, values 1, 2, 4, 8 *[S: 48; its use is I]*. **Not S1 on the board,** see [below](#switch-s1-on-the-np-board) | Rear switch on NM3, read only when FIS is reset *[F: F26E9]* |
+| Address switch | **STATUS** on the rear, connected to NM3, values 1, 2, 4, 8. Read only when FIS starts *[S: 48; F 3.14: F217D]*. **Not S1 on the board,** see [below](#switch-s1-on-the-np-board) | Rear switch on NM3, read only when FIS is reset *[F: F26E9]* |
 | Terminator | Fixed on the board, RB13 to RB18 *[S: 52]* | Not drawn |
 | Fuse F1, 1 A | Feeds **only** the TERMPWR pin of the cable. The terminator on the board works without it *[S: 52]* | Terminator power *[P, I]* |
-| Identity | The program holds `JEOL    PCSEM` and `JEOL    JSM-`. Which one is sent was not checked. 5.26 accepts both *[F 3.14: FC808, FC82C; D]* | `JEOL    PCSEM`, type 3 (processor), LUN 0 *[F: F284D]* |
+| Identity | `JEOL    PCSEM` *[F 3.14: F26B1]* | `JEOL    PCSEM`, type 3 (processor), LUN 0 *[F: F284D]* |
 
 ### Switch S1 on the NP board
 
@@ -33,7 +33,7 @@ Filipe's board only. **S1 tells FIS which microscope this is, so leave it as it 
 
 The PC gets this model at the start with `CC 81` and behaves accordingly. With 5900, 5901 and 5950 both sides use a different way to the column. **With such a setting a JSM-5600 cannot be controlled.** *[I]*
 
-Switch 8 OFF makes FIS send text messages on the RS-232 connector NM2. *[F 3.14, E 3.14]* It could help in a repair. The speed was not checked for these pages.
+Switch 8 OFF makes FIS send text messages on the RS-232 connector NM2. *[F 3.14, E 3.14]* It is a good first test of a board that seems dead: [how to connect it](../../Boards/NP-image-memory/FIS-V3.14/3-troubleshooting.md#debug-text-on-nm2).
 
 ### On the PC, software 5.26
 
@@ -92,7 +92,7 @@ FA 00 00 00 00 00 00 00 06 00      data: 02 01 00 02 40 01
 | Flag | FIS V3.14 |
 |---|---|
 | 0 | Puts the message in the queue and answers "good" at once |
-| **1** | Holds the command until a board reports the value, then answers "good". **No report within 1 s: status 2, key 9, code 82** |
+| **1** | Holds the command until any board sends a report with the expected first byte, then answers "good". The value and the sender are not compared *[F 3.14: F86D4]*. **No report within 1 s: status 2, key 9, code 82** |
 
 The report that FIS waits for:
 

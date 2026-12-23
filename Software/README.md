@@ -15,7 +15,8 @@ According to Filipe, the JSM-5610 software was the update to Windows XP, and the
 | | 4.04 | 5.26 |
 |---|---|---|
 | Commands | SCSI command FA. Of 396 compared functions, 339 send the same bytes | FA, about 60 functions more |
-| HT cut-off at 150 µA, status on port 22301, 120 s start limit | Yes | Yes |
+| HT cut-off at 150 µA | **Only after OK is pressed** | At once |
+| Status on port 22301, 120 s start limit | Yes | Yes |
 | Search for the operation panel | **One try** | Up to 16 tries |
 | Extra HT collector command | No | Yes |
 | Network control for EDS (`EDSI.EXE`) | **Included** | Program missing on the disc |
@@ -47,4 +48,4 @@ The result is a FAT16 disk that 7-Zip or Linux can read. Both backups were rebui
 
 **No JEOL files are in this repository.** `checksums.txt` in each folder identifies the originals.
 
-`tools` has [pqi2img.c](tools/pqi2img.c) for the disk backups and two readers that work on any version: [vbmeta.py](tools/vbmeta.py) lists the windows, buttons and routines of a Visual Basic program, and [hlp.py](tools/hlp.py) turns an old Windows help file into text. To unpack the `.z` files on the disc, use [isz_extract.py](../Tools/isz_extract.py).
+`tools` has [pqi2img.c](tools/pqi2img.c) for the disk backups and two readers that work on any version: [vbmeta.py](tools/vbmeta.py) lists the windows, buttons and routines of a Visual Basic program, and [hlp.py](tools/hlp.py) turns an old Windows help file into text. [dpread.py](tools/dpread.py) takes pictures and texts out of old [reports](5.26/8-file-formats.md#reports-dp1-to-dp5). To unpack the `.z` files on the disc, use [isz_extract.py](../Tools/isz_extract.py).

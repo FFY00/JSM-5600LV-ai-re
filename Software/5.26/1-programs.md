@@ -44,13 +44,13 @@ The live picture does not come over SCSI. It has its own cable: NP3 on the NP bo
 
 ## What happens at the end
 
-The main window stops external scan and switches HT off. *[Jsm5000 475E90]* This runs only on a normal exit. **If the main window crashes, nothing in the PC software switches HT off.** *[I]*
+The main window stops external scan and switches HT off. *[Jsm5000 475E90]* It does so in every vacuum state, also when the HT button does nothing. *[E: virtual-sem]* This runs only on a normal exit. **If the main window crashes, HT stays on,** and the switch-off above 150 µA no longer works, although `SEMMGR32.EXE` keeps running. *[E: virtual-sem]* Then start the program again and close it normally, or use the switches of the microscope.
 
 ## Helpers
 
-**OKB.EXE** sends `FF` up to 16 times, about once a second, and expects `FF` back. Then it reads the panel version. If there is no answer it writes "okb connection error" to the debug output only and stays loaded without doing anything. *[OKB 402C70]* The panel itself is described in the [OKB pages](../../Boards/HJ-operation-panel/OKB-V1.02/README.md).
+**OKB.EXE** sends `FF` up to 16 times, about once a second, and expects `FF` back. Then it reads the panel version. If there is no answer it writes "okb connection error" to the debug output only and **ends. The serial port is then free again.** *[OKB 402C70; E: virtual-sem, panel silent]* With a silent panel or a missing port the main window opens 10 to 12 s later. The panel itself is described in the [OKB pages](../../Boards/HJ-operation-panel/OKB-V1.02/README.md).
 
-**MS.EXE** talks to the stage controller at 19200 baud, 8N1, in plain text lines that end with CR. The speed depends on the magnification. It writes which axes exist (`AXIS_X` and so on) into `semmgr.ini` by itself. *[MS 401010, 40ED70]*
+**MS.EXE** talks to the stage controller at 19200 baud, 8N1, in plain text lines that end with CR. The speed depends on the magnification. It writes which axes exist (`AXIS_X` and so on) into `semmgr.ini` by itself. *[MS 401010, 40ED70]* How it checks the limits is in the [stage pages](../../Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md). **A refused move gives no message,** and a stop at a limit switch gives none either. *[E: virtual-sem with JV4.01]*
 
 **SEMMGR32.EXE** has a hidden window that shows if the helpers run and can start and stop them. It opens from the menu of its icon next to the clock. *[SEMMGR32 407529]* **This is the way to restart `OKB.EXE` after the panel was off.** *[I, not tried]*
 

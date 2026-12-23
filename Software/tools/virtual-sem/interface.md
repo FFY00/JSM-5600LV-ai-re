@@ -13,7 +13,7 @@ There are two places to connect:
 
 ## A. The TCP connection
 
-`wnaspi32.dll` connects to `127.0.0.1:5600` with TCP. Each request gets exactly one answer, then the next request follows. All numbers with more than one byte have the **low byte first**.
+`wnaspi32.dll` connects to `127.0.0.1:5600` with TCP. Another port: set the environment variable `VSEM_PORT` when starting JEOL's software, and `--port` for `virtual_sem.py`. Each request gets exactly one answer, then the next request follows. All numbers with more than one byte have the **low byte first**.
 
 Request:
 

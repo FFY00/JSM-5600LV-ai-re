@@ -44,7 +44,7 @@ The names and layout of all settings match 5.26, so 5.26 can read these files. *
 
 ### LV table
 
-The software sends this table to the LV board at every start: 0 for every missing line. *[SEM32 5.26 1001404B]* The disc of 5.26 has no table. **After a new installation without a restore, the LV board gets zeros,** and low vacuum control is probably wrong until the table is back. *[I]*
+The software sends this table to the LV board at every start: 0 for every missing line. *[SEM32 5.26 1001404B]* The disc of 5.26 has no table. **After a new installation without a restore, the LV board gets zeros.** That does no harm: the board takes 0 as "not learned" and uses its built-in table. *[tested in the simulator of the [LV pages](../../Boards/FP-low-vacuum/README.md)]* The pressure search may only take longer until the board has learned its own values. *[I]*
 
 Some points of this microscope, to compare with:
 

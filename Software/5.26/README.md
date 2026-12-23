@@ -1,6 +1,6 @@
 # PC software 5.26
 
-What the PC programs do, what every setting means, what each message is triggered by, and what a replacement would have to do. Read from the program code. **Nothing here has been tried on a microscope or by running the software.**
+What the PC programs do, what every setting means, what each message is triggered by, and what a replacement would have to do. Read from the program code, and partly checked by running the software with a [simulated microscope](../tools/virtual-sem/README.md). **Nothing here has been tried on a real one.**
 
 This is the software Filipe's microscope runs, according to Filipe. The copy read here comes from a JSM-5610LV disc. These pages hold for 5.26 only. The older [4.04](../4.04/README.md) is very similar, see [other versions](../README.md).
 
@@ -14,6 +14,9 @@ This is the software Filipe's microscope runs, according to Filipe. The copy rea
 | [4-service-tools.md](4-service-tools.md) | Adjustment tools, hidden functions, **factory acceptance values for lens currents and voltages** |
 | [5-replacing-it.md](5-replacing-it.md) | How the parts talk, and what new software would need |
 | [6-eds-reports-album.md](6-eds-reports-album.md) | EDS connection, report program, image album, the text files next to pictures |
+| [7-controls-and-commands.md](7-controls-and-commands.md) | What each button sends to the microscope, and how the program measures |
+| [8-file-formats.md](8-file-formats.md) | User files, recipes, stage files, pictures and their text files |
+| [9-other-computers.md](9-other-computers.md) | Running 5.26 and 4.04 on newer or virtual computers |
 | [listings/settings.txt](listings/settings.txt) | Every setting with its default and the program that uses it |
 | [checksums.txt](checksums.txt) | Identifies the original files |
 
@@ -33,7 +36,7 @@ This is the software Filipe's microscope runs, according to Filipe. The copy rea
 
 | Claim | Result |
 |---|---|
-| `OKB.EXE` looks for the panel only at its start | **Confirmed.** Up to 16 tries, then never again |
+| `OKB.EXE` looks for the panel only at its start | **Confirmed.** Up to 16 tries, then the program ends |
 | HT is switched off above 150 µA | **Confirmed.** Not during automatic gun control, and it can be disabled |
 | It has the collector command of HT V1.21 | **Confirmed.** Menu Tools, Neutralizer sends `69 00` or `69 01`. *[SEM32 10012018]* |
 | `FEQ` in `adjust.ini` affects the scan timing of EOS V1.34 | **Confirmed on the PC side.** It sends `57 00` for 50 Hz and `57 01` for 60 Hz. The effect is in the [EOS V1.34 pages](../../Boards/CD-electron-optics/EOS-V1.34/README.md) |
@@ -44,7 +47,8 @@ This is the software Filipe's microscope runs, according to Filipe. The copy rea
 | Mark | Meaning |
 |---|---|
 | SEM32 10012018 | Read in that program at that address |
+| [E: virtual-sem] | Seen by running JEOL's program with the [simulated microscope](../tools/virtual-sem/README.md) |
 | [I] | Inferred, not proven |
 | no mark | Read in the settings files, the help file or the program's own texts |
 
-Not worked out: the image analysis windows, the programs that are missing on the disc (`MPS_GUI.EXE`, `LibJED.DLL`), and the format of the report files. The disc also holds `EXCS_V116` (external control for the JSM-6x60 series) and `MD-100_R7J` (a network camera). Neither is for the JSM-5600.
+Not worked out: details of the image analysis windows, and the programs that are missing on the disc (`MPS_GUI.EXE`, `LibJED.DLL`). The disc also holds `EXCS_V116` (external control for the JSM-6x60 series) and `MD-100_R7J` (a network camera). Neither is for the JSM-5600.

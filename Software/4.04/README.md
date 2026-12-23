@@ -1,6 +1,6 @@
 # PC software 4.04, the original JSM-5600 version
 
-What was found of the software a JSM-5600LV ran in 2002, and how it differs from [5.26](../5.26/README.md). **Read from the program code and by running its library in an emulator. Nothing was tried on a microscope.**
+What was found of the software a JSM-5600LV ran in 2002, and how it differs from [5.26](../5.26/README.md). **Read from the program code, and tried with a [simulated microscope](../tools/virtual-sem/README.md) on 23 December 2026. Nothing was tried on a real one.**
 
 | Page | Contents |
 |---|---|
@@ -38,10 +38,15 @@ They work together in the [same way as in 5.26](../5.26/1-programs.md#overview).
 | | 4.04 | 5.26 |
 |---|---|---|
 | **Search for the operation panel** | **Once: one `FF`, half a second wait.** *[OKB 402CC0]* | Up to 16 tries |
+| **HT OFF above 150 µA** | **Sent only when you press OK in the message.** Nobody at the screen means no switch-off by the PC. *[E: virtual-sem, 15 s without OK; JSM5000 5485F1]* | Sent at once, before the OK |
+| Panel port | One try to open it. DTR and RTS stay as Windows sets them | 16 tries, 1 s apart. DTR and RTS off |
+| Start with holder SHX saved | Sends nothing | Sends a [wrong Z](../../Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md#holder-3-shifts-z-by-10-mm) |
+| `Origin_Z` for the stage origin | Read from `semmgr.ini` *[MS, code only]* | Read from `adjust.ini` |
+| Screen | Fits 800 × 600 | Needs 1024 × 768 |
 | Extra HT collector command `69` | Never sent | At start, signal change and from the menu |
 | Automatic functions | Focus, stigmator, contrast, gun control | The same, plus filament saturation and gun alignment as separate commands (`61 A0`, `61 B0`) |
 | Board versions | Asked first, before any start value. Answers are not fetched yet | Asked last, and fetched |
-| Manual pressure 0 | Sent to the LV board (`71 16 00 00`) | Not sent. *[SEM32 10013E48]* |
+| Manual pressure 0 | Sent to the LV board (`71 16 00 00`). **Do not use it:** the needle goes to an [arbitrary position](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md) | Not sent. *[SEM32 10013E48]* |
 | Models it knows | JSM-5600, 5500, 5900 | Also 5510, 5610, 6060, 6360 |
 | Messages missing in 4.04 | "Insufficient Filament Heating", "Turbo pump rotation speed low" | Present |
 | Starts `EDSI.EXE` | `[EXT] EDSI=ON` in `semmgr.ini` | Registry value, see [EDS](../5.26/6-eds-reports-album.md#eds) |
@@ -55,7 +60,9 @@ They work together in the [same way as in 5.26](../5.26/1-programs.md#overview).
 |---|---|
 | Bus messages use the SCSI command **FA**, not C0 | *[SEM32 1001D680]* So 4.04 fits FIS V3.14 and not V1.32: with V3.14 all 336 start messages reach the bus, with V1.32 none. *[Both FIS programs run in an emulator]* |
 | 8 tries per message, 5 s limit, 0.1 s pause when the bus is full or a board does not answer | *[SEM32 1001D34E; 5.26: 10021AEE]* |
-| HT off above 150 µA, 5 s after HT on or 0.5 s after a change | *[SEMMGR32 405F60]* Also depends on the main window |
+| The check for more than 150 µA, 5 s after HT on or 0.5 s after a change | *[SEMMGR32 405F60]* **What happens next differs,** see above |
+| HT button: only with vacuum state 4. Vent: only `43 01`, HT is not switched off first. Closing the program: HT OFF in any vacuum state | *[E: virtual-sem]* |
+| An origin search with holder SHX leaves Z 10 mm wrong | *[E: virtual-sem with the real stage program]* |
 | Start fails without a message after 120 s | *[JSM5000 44A049]* |
 | Vacuum error numbers 1 to 0A and 80 and above, with the same headings | *[JSM5000 54C3B3, 4E8081]* |
 | Status for anyone on TCP port 22301 | *[SEMMGR32 409AB0]* |
@@ -76,6 +83,7 @@ The backups hold no firmware versions and no log. 4.04 shows the versions on a p
 
 ## Not known
 
-- Whether 4.04 runs on newer Windows, or 5.26 on this PC.
+- Whether 4.04 runs on newer Windows. It runs under Wine, see [other computers](../5.26/9-other-computers.md).
 - What the installation disks looked like. The backups hold an installed copy, not the installer.
-- The inside of the main window beyond the points above.
+- The rarely used windows of the main program.
+- Whether the saved holder number means the same holder as in 5.26. Both draw the same holder for 3.

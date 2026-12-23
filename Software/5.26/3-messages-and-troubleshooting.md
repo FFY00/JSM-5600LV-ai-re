@@ -18,7 +18,7 @@
 | "ASPI for windows failed init" | The ASPI driver is missing or does not start | Install `ASPI32.EXE` from the `SCSI` folder of the disc. Is a SCSI card listed in Windows? |
 | "Not found SEM" | No SCSI device calls itself `JEOL` | Is the microscope on, and was it on **before** the software? Then cable, terminator, SCSI address. The device should show in the start list of the SCSI card. Then the board with the FIS CPU: [NP](../../Boards/NP-image-memory/FIS-V3.14/README.md) in Filipe's machine, [NM](../../Boards/NM-image-processor/README.md) in terminus' |
 | Splash picture, then nothing after about 2 minutes | `SEMMGR32.EXE` was not ready within 120 s | Is a message box hidden behind the splash picture? Is an old `SEMMGR32.EXE` still running? End it and start again. **On Filipe's machine, also a [stopped bus](#the-start-takes-longer-than-2-minutes)** |
-| "Disconnected !!" during use | One poll failed. SCSI answers must come within 5 s | Microscope power, SCSI cable, FIS CPU restarted (NP board in Filipe's machine). The software must be started again |
+| "Disconnected !!" during use | One poll failed. SCSI answers must come within 5 s. The main window is already gone when the box appears *[E: virtual-sem]* | Microscope power, SCSI cable, FIS CPU restarted (NP board in Filipe's machine). The software must be started again |
 
 ### The start takes longer than 2 minutes
 
@@ -37,22 +37,24 @@ What to do: check the [bus](../../Communication/inter-board-bus/5-troubleshootin
 
 1. Is `[OKB] OKB=ON` in `semmgr.ini`? It is missing after a standard installation.
 2. Is `[OKB] PORT` the right port? The supplied value is `COM1`.
-3. Was the panel on and plugged in when the software started? If not, restart the software, or only `OKB.EXE` from the menu of the SEMMGR32 icon next to the clock.
+3. Was the panel on and plugged in when the software started? If not, restart the software, or only `OKB.EXE` from the menu of the SEMMGR32 icon next to the clock. After a failed search `OKB.EXE` has ended, so the port is free.
 4. Still nothing: test the panel alone with a serial terminal, see [OKB troubleshooting](../../Boards/HJ-operation-panel/OKB-V1.02/3-troubleshooting.md).
 
 `dbmon.exe` shows "okb connection error" if the panel did not answer. *[OKB 402C70]*
 
 ## HT
 
-**The HT button only works when the vacuum status is Ready.** Otherwise the PC beeps and sends nothing. *[Jsm5000 46CC00]* So a beep means: look at the vacuum, not at the HT board.
+**The HT button only works when the vacuum status is Ready.** Otherwise the PC beeps and sends nothing. *[Jsm5000 46CC00]* So a beep means: look at the vacuum, not at the HT board. **This also blocks switching HT off.** If HT is on and the vacuum is not Ready, close the program: that sends HT OFF in any vacuum state. *[E: virtual-sem]*
+
+**The Vent button does not switch HT off.** It sends only the vent command, `43 01`, without a question. *[E: virtual-sem]* The boards must do the rest: EVAC opens the HT READY contact and the HT board switches itself off. *[simulated with the real programs, see the [HT pages](../../Boards/BJ-high-voltage/HT-V1.21/README.md)]* **Switch HT off yourself before you vent.**
 
 **The PC switches HT off once** when all of this is true: *[SEMMGR32 4064F0; Jsm5000 4B7475]*
 
-- the load current is above 150 µA
+- the load current is above 150 µA. The first value that counts is `C2` = 151.6 µA, because `C1` = 150.8 is rounded down to 150 *[E: virtual-sem]*
 - automatic gun control is not running
 - `[HT] OVERCURRENT` is ON
 
-It checks 5 s after HT ON and 0.5 s after each change of the load current. Then "FILAMENT ABNORMAL." appears. See [HT V1.21 troubleshooting](../../Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md) for causes.
+It checks 5 s after HT ON and 0.5 s after each change of the load current. Then "FILAMENT ABNORMAL." appears. HT OFF is sent without waiting for the OK. **[4.04 waits for the OK](../4.04/README.md#differences-that-matter).** After the OK the window for changing the filament opens. *[E: virtual-sem]* See [HT V1.21 troubleshooting](../../Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md) for causes.
 
 ## Buttons do nothing
 
@@ -87,8 +89,9 @@ Automatic gun alignment reports "finished", but tilt and shift stay as they were
 | ILLEGAL OPERATION | 9 | EVAC, about valves or ion pump. Other gun types |
 | Turn off the CRUE and close the airlock valve | 0A | EVAC, cryo unit |
 | TURBO PUMP TROUBLE, ROTATION SPEED LOW | 10, 11 (hex) | EVAC. Machines with turbo pump. Code 12 closes the second one |
-| Vacuum system trouble. | 80 (hex) and above | EVAC. The window shows the error code. **Write it down** |
-| VALVE CONTROL FAILURE. | | LV board: valve lock (register 08) or pressure search failed (0C). See [FP pages](../../Boards/FP-low-vacuum/README.md) |
+| Vacuum system trouble. | 80 (hex) and above | EVAC. The window shows the error code **in decimal**: EVAC fault B7 appears as 183. **Write it down** |
+| VALVE CONTROL FAILURE. | | LV board. **Two causes, same text:** the needle valve is locked (`71 09`, register 08), or the pressure search took too long (`71 0A`, register 0C). After a lock, OK sends `71 03`, which frees the valve. After a failed search OK sends nothing. *[E: virtual-sem]* See [FP pages](../../Boards/FP-low-vacuum/README.md) and [the manual](../../Documents/manuals.md#alarms) |
+| **An empty box** | 0B, 0F, 13 to 7F | EVAC sent a code that the program has no text for. Tried: 0B, 0F, 13, 20, 7F. *[E: virtual-sem]* |
 | Switch to High / Low vacuum mode. | | Question after a click on the vacuum mode |
 
 *[Jsm5000: numbers 4B61F7, 4B658F, 4B66D7; texts 5D09C5]*
@@ -97,7 +100,7 @@ Automatic gun alignment reports "finished", but tilt and shift stay as they were
 
 | Message | Trigger |
 |---|---|
-| FILAMENT ABNORMAL. | Load current above 150 µA. HT has been switched off |
+| FILAMENT ABNORMAL. | Load current above 150 µA. HT has been switched off, except in [4.04](../4.04/README.md#differences-that-matter) |
 | FILAMENT BURNT OUT. | The microscope reports filament state FF. HT is not switched off by this. Automatic gun control is stopped. *[SEMMGR32 401375, register 17]* |
 | HT OFF. | An automatic function was started while HT is off. *[SEM32 10002BC2 and others]* |
 | Insufficient Filament Heating | Automatic gun alignment was started, but the filament is not at its working point. *[SEM32 1000315A]* |

@@ -32,7 +32,7 @@ SPECIAL = {0x4194: (0x93, 1), 0x4192: (0x93, 0), 0x41A4: (0x97, 1), 0x41A2: (0x9
 BYTE = {0x80: 0x11, 0x81: 0x12, 0x82: 0x13, 0x83: 0x14, 0x84: 0x20, 0x85: 0x22, 0x86: 0x21, 0x87: 0x23, 0x8C: 0x35, 0x8D: 0x50, 0x91: 0x62, 0x92: 0x63, 0x94: 0x52,
         0x61: 0x16, 0x62: 0x15, 0x63: 1, 0x64: 2, 0x65: 3, 0x67: 0x0F, 0x3F: 0xBD}
 WORD = {0x88: 0x30, 0x8A: 0x40, 0x8B: 0x41, 0x8E: 0x60, 0x8F: 0x61, 0x90: 0x70, 0x95: 0x80, 0x96: 0x81, 0x97: 0x84, 0x98: 0x86}
-LVREG = {7: 7, 8: 6, 9: 8, 0x0B: 0x48, 0x85: 0x0B, 0x86: 9, 0xCF: 0x4B}; LVON = {0: 4, 1: 0x0A, 2: 5, 0x42: 0x49, 0x43: 0x4A}
+LVREG = {7: 7, 8: 6, 9: 8, 0x0A: 0x0C, 0x0B: 0x48, 0x85: 0x0B, 0x86: 9, 0xCF: 0x4B}; LVON = {0: 4, 1: 0x0A, 2: 5, 0x42: 0x49, 0x43: 0x4A}
 
 
 def stores(d):
@@ -69,7 +69,7 @@ class Model:
     """FIS as a table of values. wait: messages the PC waits for, see FIS V3.14, command FA"""
     def __init__(s, addrs):
         s.now, s.nodes = 0, [Node(s, a) for a in addrs]; s.val, s.new = dict.fromkeys(ORDER, 0), set(); s.ver = {0: b'FIS     Ver3.14 01/11/28'}
-        s.last = {}; s.sense, s.seen, s.mode, s.frame, s.image = None, [], 0, 0, bytearray(0x500000); s.draw(640, 480)
+        s.last = {}; s.lvtab = bytearray(100); s.sense, s.seen, s.mode, s.frame, s.image = None, [], 0, 0, bytearray(0x500000); s.draw(640, 480)
     def boot(s): return s
     def draw(s, w, h):
         """A test picture: a grey ramp with bright round particles of known size (10, 20, 30 and 40 pixels wide at 640 x 480)"""
@@ -84,6 +84,7 @@ class Model:
         s.new.add(r)
     def bus(s, d, frm=None):
         s.seen.append(d)
+        if d[:2] == b'\x71\xC1' and len(d) >= 5 and d[2] < 50: s.lvtab[2 * d[2]:2 * d[2] + 2] = d[3:5]
         if d[0] == 0xEF:
             i = {0x21: 1, 0x22: 2, 0x23: 3, 0x24: 4, 0x25: 5, 0x30: 6, 0x31: 7}[d[1]]; n = [None, 'AUTO', 'EOS', 'PANEL', 'HT', 'EVAC', 'PRD', 'LV'][i]
             s.ver[i] = ('%-8sVer%X.%02X %02X/%02X/%02X' % ((n,) + tuple(d[2:7]))).encode()
@@ -108,6 +109,8 @@ class Model:
         if c == 0x12: return 0, IDENT, 0
         if c == 0xCC and k == 0x80: return 0, bytes.fromhex('02600098'), 0
         if c == 0xCC and k == 0x81: return 0, bytes.fromhex('000015e0'), 0
+        if c == 0xC5 and k == 0x10: return 0, bytes(s.lvtab), 0         # the needle valve table, after 7141
+        if c == 0xC5 and k == 0x11: k = 0x4B
         if c in SINGLE:                                          # one register, value with the high byte first. An unknown number repeats the last one
             r = CE.get(k) if c == 0xCE else k if k in s.val and SINGLE[c](k) else None
             if r is not None: s.last[c] = r

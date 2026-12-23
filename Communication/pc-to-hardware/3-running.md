@@ -28,11 +28,12 @@ HT ON, EVAC and VENT are not among the start-up commands. *[E: start-up list]*
 |---|---|
 | HT button, only with vacuum state 4 (HT READY) *[Jsm5000 46CC00]* | `40 01` or `40 00` |
 | **The vacuum becomes ready,** HT is off, and the box "switch HT on automatically after the pump-down" is ticked in the specimen or filament window *[Jsm5000 4B5AE5]* | **`40 01`, without a click** |
-| Load current above 150 µA, not during gun alignment *[SEMMGR32 4064F0, Jsm5000 4B7475]* | `40 00` |
-| The program is closed with HT on *[Jsm5000 476425]* | `40 00` |
+| Load current above 150 µA (from register value `C2`, 151.6 µA), not during gun alignment *[SEMMGR32 4064F0, Jsm5000 4B7475]*. **4.04 waits until the user presses OK** | `40 00` |
+| The program is closed with HT on, in any vacuum state *[Jsm5000 476425]* | `40 00` |
+| **Vent button with HT on** | **Only `43 01`.** The PC does not switch HT off |
 | Chamber scope is switched on *[100201F0]* | `40 00` |
 
-*[D]* **One click is one HT OFF, but it has flag 1.** So on Filipe's V3.14 the library repeats it if no report comes back, up to 8 times in about 9 s, and then beeps. V1.32 always answers "good", so there it is sent only once. *[D: 1000FFEA, 10021AEE; E: `replay314.py`, `replay.py`]*
+*[D; E: virtual-sem]* **One click is one HT OFF, but it has flag 1.** So on Filipe's V3.14 the library repeats it if no report comes back, up to 8 times in about 9 s, and then beeps. V1.32 always answers "good", so there it is sent only once. *[D: 1000FFEA, 10021AEE; E: `replay314.py`, `replay.py`]*
 
 ### Automatic functions
 
@@ -70,7 +71,7 @@ One of the first messages is `3E 00` or `3E 01`. The PC takes it from `sem.ini` 
 | 1 | Register number |
 | 2, 3 | Value, **low byte first** |
 
-The register tables list the numbers: [V3.14, Filipe](../../Boards/NP-image-memory/FIS-V3.14/4-firmware.md#registers) and [V1.32, terminus](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md#registers). Single reads (`C4` to `CE`) also give 4 bytes.
+The register tables list the numbers: [V3.14, Filipe](../../Boards/NP-image-memory/FIS-V3.14/4-firmware.md#registers) and [V1.32, terminus](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md#registers). Single reads (`C4` to `CE`) also give 4 bytes, but with the value **high byte first**, and they do not clear the change mark.
 
 **Only one program should read with `D0`,** because the change marks are gone after the first one.
 

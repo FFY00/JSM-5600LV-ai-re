@@ -27,8 +27,8 @@ The complete list, with defaults and the program that uses each line, is in [lis
 | `semmgr.ini` `[HT] OVERCURRENT` | ON | **Leave it ON.** Any other value removes the 150 µA switch-off |
 | `adjust.ini` `[POWERSYNC] FEQ` | 50 | 50 or 60, the mains frequency. Any other number sends an undefined value. *[SEM32 1000DEE0]* |
 | `sem.ini` `[System] Type` | JSM-5600 in the driver | **Model name. Decides how automatic gun alignment works,** see [below](#the-model-name). Also selects which functions the window shows |
-| `semgui.ini` `[Debug] Emulation` | OFF | ON opens the main window without starting `SEMMGR32.EXE`. *[Jsm5000 5D7C5E]* Useful to look at the program without a microscope. Not tried |
-| `semgui.ini` `[Debug] Debug` | OFF | ON makes one more item of the main window visible. *[Jsm5000 4743C4]* Which one was not worked out |
+| `semgui.ini` `[Debug] Emulation` | OFF | ON opens the main window without starting `SEMMGR32.EXE`. *[Jsm5000 5D7C5E]* Not tried. To look at the program without a microscope, use the [simulated microscope](../tools/virtual-sem/README.md) |
+| `semgui.ini` `[Debug] Debug` | OFF | ON shows the menu Debug with "Setup Video...". *[Jsm5000 4743C4; E: virtual-sem]* |
 | `semgui.ini` `[UserWin] Daily` | OFF | ON shows the user log-in at every start |
 
 ## The model name
@@ -91,7 +91,7 @@ Every one of these has a tool, see [service tools](4-service-tools.md).
 | `[BEIW1]` to `[BEIW3]` | Offset and level of the backscatter detector, sent at every start |
 | `[BCX]` | Spot and line position for analysis |
 | `[VIDEO]` | Capture card picture settings |
-| `[LV]` | Valve positions for 10 to 270 Pa. **Missing in the supplied file, and then zeros are sent to the LV board.** Written by the LV tool. [Example](../JSM-5600-floppies/README.md#lv-table) |
+| `[LV]` | Valve positions for 10 to 270 Pa. **Missing in the supplied file.** Then zeros are sent, and the LV board uses its built-in table. Written by the LV tool. [Example](../JSM-5600-floppies/README.md#lv-table) |
 | `[SRT]` | Scan rotation. Missing in the supplied file |
 | `[STAGE] Origin_Z, XOFF, YOFF` | Stage reference |
 | `[STEP]` | Step sizes of the focus, stigmator, contrast and other controls. Not in the supplied file, built-in values are used |

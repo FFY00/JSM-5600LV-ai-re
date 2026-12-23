@@ -1,4 +1,4 @@
-/* wnaspi32.dll that sends every SCSI command to a program on TCP port 5600 (127.0.0.1) instead of a SCSI card.
+/* wnaspi32.dll that sends every SCSI command to a program on TCP port 5600 (127.0.0.1) or the port in the environment variable VSEM_PORT, instead of a SCSI card.
    JEOL's software then runs without a microscope: see README.md. Build: build.sh
    Request:  'S', target, CDB length, direction (0 none, 1 in, 2 out), data length (4 bytes, low first), CDB, data if out
    Answer:   SCSI status (FF = no such device), sense length, data length (4 bytes, low first), sense, data */
@@ -11,10 +11,11 @@ void *__cdecl memcpy(void *d, const void *a, size_t n) { u8 *p = d; const u8 *q 
 static int tx(const void *b, int n) { const char *p = b; while (n > 0) { int k = send(s, p, n, 0); if (k <= 0) return 0; p += k; n -= k; } return 1; }
 static int rx(void *b, int n) { char *p = b; while (n > 0) { int k = recv(s, p, n, 0); if (k <= 0) return 0; p += k; n -= k; } return 1; }
 static int link_up(void) {
-    WSADATA w; struct sockaddr_in a; int one = 1;
+    WSADATA w; struct sockaddr_in a; int one = 1, port = 0; char e[8]; DWORD k = GetEnvironmentVariableA("VSEM_PORT", e, sizeof e);
     if (s != INVALID_SOCKET) return 1;
+    if (k && k < sizeof e) for (const char *p = e; *p >= '0' && *p <= '9'; p++) port = port * 10 + *p - '0';
     WSAStartup(0x101, &w); s = socket(AF_INET, SOCK_STREAM, 0);
-    memset(&a, 0, sizeof a); a.sin_family = AF_INET; a.sin_port = htons(5600); a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    memset(&a, 0, sizeof a); a.sin_family = AF_INET; a.sin_port = htons(port ? port : 5600); a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
     if (connect(s, (void *)&a, sizeof a)) { closesocket(s); s = INVALID_SOCKET; return 0; }
     setsockopt(s, IPPROTO_TCP, TCP_NODELAY, (char *)&one, sizeof one); return 1;
 }

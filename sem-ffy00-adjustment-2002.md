@@ -61,7 +61,7 @@ Positions of the two bias motors, 0 to 255. `VR2` is coarse, `VR1` is fine: the 
 | 5.26 coarse | 120 | 105 | 77 | 60 | 29 | 5 | 0 | 0 | 0 | 0 | 0 |
 | 5.26 fine | 190 | 146 | 163 | 163 | 185 | 177 | 117 | 95 | 82 | 65 | 43 |
 
-**With wrong bias the emission current is wrong and the picture is dark or the filament wears fast.** *[I]* On BJ, TP5 (real coarse position) should follow TP6, and TP2 (fine) should follow TP3. [More](Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md)
+**With wrong bias the emission current is wrong and the picture is dark or the filament wears fast.** *[I]* On BJ, TP5 (real coarse position) should move in step with TP6, and TP2 (fine) with TP3. **They are not equal,** because trimmers VR1 to VR4 on BJ scale them: [expected values](Boards/BJ-high-voltage/HT-V1.21/5-expected-voltages.md). [More](Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md)
 
 ### Last used gun and signal settings
 

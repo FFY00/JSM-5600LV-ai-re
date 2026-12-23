@@ -52,7 +52,7 @@ Makes pages with one or more pictures, a title, text and the values above. It ne
 
 | | |
 |---|---|
-| Report files | `.dp1` to `.dp5`, one ending per page layout. Own binary format, not worked out |
+| Report files | `.dp1` to `.dp5`, one ending per page layout. [Format](8-file-formats.md#reports-dp1-to-dp5), and a program that gets the pictures out |
 | Pictures | BMP, TIFF and, since 1.03, JPEG |
 | Settings | `DtpNew.ini`: fonts, margins, folders (`[Path] Dir, ImageDir`), which values are printed (`[PrintCheck]`) |
 | Standard text | `\Sem\DtpDef.txt` |

@@ -6,6 +6,7 @@ What the web says about the programmable chips, how long they keep their content
 
 | Finding | Effect |
 |---|---|
+| A fading EPROM can often still be read at a lower supply voltage | [Rescuing a fading EPROM](#rescuing-a-fading-eprom) |
 | All these chips are promised for 20 years. Most here are 24 to 28 years old | **Copy the last unread ones now:** [U29, U65 and U67](#copying-u29-u65-and-u67) on Filipe's NP board |
 | U29 and U65 have had no maker since 2011, and Xilinx names no replacement | A copy is worth more than a spare |
 | A free, open design for a reader lists the XC17S40. An AT17LV010, still made, should be able to take its place | [Two ways to read, one way to replace](#copying-u29-u65-and-u67) |
@@ -36,7 +37,7 @@ What people report:
 
 **Nobody seems to have counted.** No survey of real failures was found, for EPROMs or GALs.
 
-**Light:** the M27C512 data sheet says that a week of direct sun, or about three years of room light, can erase the chip. Leave the labels on the windows.
+**Light:** the M27C512 data sheet says that a week of direct sun, or about three years of room light, can erase the chip. Leave the labels on the windows. In a [Hackaday test](https://hackaday.com/2021/06/29/just-how-vulnerable-to-accidental-erasure-are-eproms-anyway) even paper labels protected the chips from a strong UV lamp for hours, search result only.
 
 ### Advice
 
@@ -44,7 +45,22 @@ What people report:
 2. Read each chip twice, with the chip taken out and put back in between. Compare both files.
 3. Keep the original chips, even after replacing them.
 4. If a machine shows strange faults, compare the chips with the files here. A few changed bits mean that the chip is fading. Write a new one.
-5. Do not rewrite healthy originals to "refresh" them. A new chip is cheaper than a mistake. *[I]*
+5. **If a chip reads differently each time, do not give up. Read it at a lower supply voltage,** see below.
+6. Do not rewrite healthy originals to "refresh" them. A new chip is cheaper than a mistake. *[I]*
+
+### Rescuing a fading EPROM
+
+Fading turns programmed 0s into 1s. At a lower supply voltage the chip still sees a weak 0 as a 0. Three sources describe this. Only the last two report a success:
+
+| Source | Method |
+|---|---|
+| [Hackaday, reader's comment](https://hackaday.com/2018/04/07/reviving-an-electron-microscope-with-arduino) | Read at 5 V, then with a 1N4148 diode in the supply line, about 4.3 V. If they differ, the lower one is probably right. Then try two diodes |
+| [Electronics Point](https://www.electronicspoint.com/forums/threads/how-to-read-unreliable-eprom.22657/), search result only | Read at 5, 4.5 and 4 V. When the two lowest agree, write that into a new chip. Another user succeeded at 4.2 V |
+| [Applefritter](https://www.applefritter.com/node/32756) | Read many times and keep every bit that was ever 0. Two separate runs gave the same result |
+
+- This is below the voltage that the makers allow, so a chip may give nonsense. Reading at a lower voltage cannot erase it. *[I]*
+- **It works the other way round as a test:** a weak 0 fails first at the highest allowed voltage, 5.25 or 5.5 V. *[I]*
+- U29 and U65 are made in the same way, so it should help there too. *[I]* For GALs nothing was found.
 
 ## Replacing a GAL16V8D
 
@@ -82,6 +98,7 @@ Switch off, pull the plug, mark which chip was where, take it out. One chip at a
 
 | Reader | Source | Note |
 |---|---|---|
+| **Arduino, 5 V type** | [Our own reader](../Boards/NP-image-memory/U29-U65/README.md), with wiring and steps | Cheapest. Works with a simulated chip. **Not yet used on a real one** |
 | Elnec programmers | [Elnec, XC17S40](https://www.elnec.com/en/device/Xilinx/XC17S40/) | Professional. A repair shop may have one |
 | `xc17_prom_prog` | [GitHub, msinger](https://github.com/msinger/xc17_prom_prog) | Free design: board, logic and program. Lists the XC17S40. **It can also read with a reduced margin, which shows fading bits.** The author used it on other sizes; an XC17S40 test is not mentioned |
 | TL866II Plus, T48, T56 | Lists above | **Cannot do it.** No XC17 chip is in the lists |
@@ -111,7 +128,7 @@ The whole content passes over the pin rows at each power-on. Any logic analyser 
 | Sampling | 50 MHz or more | *[C]* |
 | Length | 0.26 to 0.66 s, or under 0.1 s if fast | *[C: 329,312 bits]* |
 
-**How to know that the copy is good:** *[from the same data sheet]*
+**How to know that the copy is good:** run [check_copy.py](../Boards/NP-image-memory/U29-U65/README.md#is-the-copy-good). It tests every block, for a recording or a chip reader, and was proven on a public file for the sister chip XCS40XL. What it looks for: *[from the same data sheet]*
 
 1. It starts with eight 1s, then `0010`, then a 24-bit number.
 2. Then come 1,076 blocks of 306 bits. Each begins with a 0 and ends with four check bits.
@@ -147,7 +164,7 @@ The T56 programmer lists it, the TL866II Plus and T48 do not. Measure pins 6 and
 
 ### What a copy would tell us
 
-[Project Combine](https://prjunnamed.github.io/prjcombine/) has worked out the file format of the Spartan and XC9500XL chips. **So the logic in U29, U65 and U67 could be decoded,** like the GALs. That would be a large job for the two XCS40, and no ready-made tool that writes out the circuit was found.
+[Project Combine](https://prjunnamed.github.io/prjcombine/) has worked out the file format of the Spartan and XC9500XL chips. **So the logic in U29, U65 and U67 could be decoded,** like the GALs. That would be a large job for the two XCS40, and no ready-made tool that writes out the circuit was found. An attempt on an older Xilinx type in the [Weather STAR 4000 project](https://hackaday.io/project/178144-reverse-engineering-the-weather-star-4000/log/190204-the-fpgas) was given up because the scripts had faults, search result only.
 
 ## Program and table memories
 
@@ -165,8 +182,9 @@ Choose the 28-pin DIP case and a speed at least as fast as printed on the old ch
 | ADV478, NP U61 | Obsolete. Meant as an equal of the Brooktree Bt478. The faster **Bt481A replaces the Bt478,** so it is a candidate too. Both makers' statements, not tried here. Filipe's is the 35 MHz grade *[P]* | [Data sheet](https://docs.ampnuts.ru/analog.com.datasheet/adv471/991381ADV471.pdf), [Analog Devices article](https://www.analog.com/en/resources/analog-dialogue/articles/cmos-video-dacs-memory-interface-3-outputs.html), [Bt481A](https://www.dosdays.co.uk/media/brooktree/BT481.pdf) |
 | | The three overlay inputs win over the picture. Text is colour 1, the cursor colour 2, background colour 4. If they meet, the numbers add up *[S: 54; data sheet]* | Same |
 | M5416273-60, NP U58 | An OKI MSM5416273: 262,144 × 16 bits with a 512-word output row, 5 V. Obsolete | [Summary page](https://datasheetbank.com/preview/MSM5416273-OKI), search result only |
-| TMS55160, terminus NP | 262,144 × 16 bits with a **256**-word output row, 5 V. **Not interchangeable with the OKI chip** *[I]* | [Data sheet](https://static.datasheets.com/doc/2497384-texas-instruments-tms55160-80dgh-ds.pdf) |
-| HM5165165, NP U37 | 4M × 16 bits, 3.3 V only, 4,096 refresh cycles. Its brother HM5164165 needs 8,192 and other address lines | [Data sheet](https://www.next.gr/components-datasheets/HM5164165.pdf) |
+| TMS55160, terminus NP | 262,144 × 16 bits with a **256**-word output row, 5 V. **Not interchangeable with the OKI chip** *[I]*. A seller lists Micron MT42C256K16C2SG-8 as [comparable](https://findchips.com/detail/tms55160-80dgh/Texas-Instruments?f=dsa), search result only | [Data sheet](https://static.datasheets.com/doc/2497384-texas-instruments-tms55160-80dgh-ds.pdf) |
+| HM5165165FTT6, NP U37 *[P]* | 4M × 16 bits, 60 ns, 3.3 V only, 50-pin TSOP. 4,096 refresh cycles, address lines A0 to A11. One data sheet covers it and its brother HM5164165F, which needs 8,192 cycles and also A12 | [Data sheet of both, F series](https://www.next.gr/components-datasheets/HM5164165.pdf) |
+| | Other makers' chips of the same kind: Siemens HYB3165165BT and IBM 0165165. Compare pins and speed first | [Siemens](https://dtsheet.com/model/1984768), [IBM, seller's comparison](https://findchips.com/detail/hm5165165ftt-5/Elpida-Memory-Inc), search results only |
 
 ## D/A, A/D and other chips
 
@@ -202,7 +220,7 @@ In `Research/downloads/logic-chips/`, not in the repository. "Link above" and pl
 | `gal16v8d-farnell.pdf` | [Farnell](https://www.farnell.com/datasheets/3723012.pdf), Lattice end-of-life papers. Not used | `f0115ed422d7a1d5274700987d6a1e7786b2c0596b082ed5b5e724f8d6f6adbe` |
 | `glasgow-xc9500xl.html` | Glasgow, XC9500XL page | `3502a772a32be034cdbd490e2aaccfaeed4c97c17f5190fe4ad06cea3e05ea3b` |
 | `h8338.pdf` | H8/338 manual, see the [H8/338 page](h8-338.md) | `6c0fcb9bcb399c20cef9cbba627a763e7b8a5927480ea74311947fa0d57fd9a3` |
-| `hm5164165.pdf` | HM5165165 data sheet | `1dab7b0ae95f94204971d328ca6281d3c8c2abc6c8df87ffe4632e6c005a5b90` |
+| `hm5164165.pdf` | Shared data sheet of HM5164165F and HM5165165F | `1dab7b0ae95f94204971d328ca6281d3c8c2abc6c8df87ffe4632e6c005a5b90` |
 | `lattice-discontinued.html` | Lattice list, link above | `1ab9be696ad23b661e94425aa962161f6143dfa1083e8f5de065c4574bc094a4` |
 | `m27c512.pdf` | M27C512 data sheet | `87a71aba370ad171e5c9179e7eaac496fcacb1980e709fd7538d34630c6a15f4` |
 | `minipro-devices.xml` | [minipro device list](https://gitlab.com/DavidGriffith/minipro/-/raw/master/infoic.xml) | `9bb35ee9821cd60d43a709c0534888ab6ac29445370d81fb87d2ba7f3a3f179e` |

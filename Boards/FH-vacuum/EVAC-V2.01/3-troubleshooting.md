@@ -51,7 +51,7 @@ First press the **RP1 motor-protector reset button on the side of the motor hous
 
 Normal for 15 minutes after a cold start. After that:
 
-- LED DP1 off: the DP is not hot. Check F2, heater current and TH2.
+- LED DP1 off: the DP is not hot. Check F2, heater current and TH2. A good DP heater reads **about 16 Ω** (100 V, 600 W → 16.7 Ω calculated; 16 Ω measured on a JSM-6360); near-open means it is broken. *[owner reports and a 2024 JSM-6360 paper, via [owners-and-repairs](../../../Research/owners-and-repairs.md#diffusion-pump-heater)]*
 - TH2 shorted: the pump is hot, but DP1 never lights. Fault 03.
 
 ### PC says "EVACUATION FAILURE"

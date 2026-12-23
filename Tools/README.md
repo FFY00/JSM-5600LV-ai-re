@@ -8,6 +8,7 @@ Tools that are not tied to one board. Board-specific parts live with the board, 
 | `h8pseudo.py` | Turns the same dumps into rough pseudo-C. A reading aid, not compilable |
 | `h8dis_check.py` | Compares a listing with rizin's H8/300 disassembler |
 | `h8338.h` | H8/338 emulator core, in C. Needs a small board file |
+| `busdecode.py` | Turns a recording of the RS485 bus between the boards into readable lines, or listens live |
 | `v50dis.py` | Disassembler for NEC V50 programs (NM board FIS CPU, AT board AUTO CPU). Joins the two EPROMs too |
 | `v50boot.py` | Runs a V50 program's start-up and saves the memory, so `v50dis.py` can show variables and strings |
 | `v50dis_check.py` | Compares a V50 listing with `ndisasm` |
@@ -96,7 +97,17 @@ gcc -O2 -shared -fPIC -o board.so board.c
 
 Load it from Python with `ctypes`: `emu_init(rom, size)`, `emu_run(seconds)`, `emu_peek(address)`, and `emu_bad()`, which is not 0 after an unknown instruction. `emu_run` and `emu_now` work in `double`. [`evac_board.c`](../Boards/FH-vacuum/EVAC-V2.01/tools/evac_board.c) and [`evac_sim.py`](../Boards/FH-vacuum/EVAC-V2.01/tools/evac_sim.py) are a complete example.
 
-Only the EVAC firmware has been run in depth. Other boards will probably need more peripherals, such as serial receive.
+For the serial port at bit level, receiving included, define `SCI_FULL` before the include. [`node.c`](../Communication/inter-board-bus/tools/node.c) uses it to put several boards on one wire.
+
+## Decode the bus between the boards
+
+```bash
+python3 busdecode.py ../Communication/inter-board-bus/listings/sample-capture.txt
+```
+
+It reads text with or without times, raw bytes (`--bin`), or an RS485 adapter (`--listen /dev/ttyUSB0`, needs `pyserial`). It never sends. Quiet turns, searches and repeats are joined into one line, `--all` shows each. How to connect an adapter safely is in the [bus guide](../Communication/inter-board-bus/5-troubleshooting.md#listen-to-the-bus).
+
+**Checked** only with recordings from the [simulated bus](../Communication/inter-board-bus/tools), not on a real microscope.
 
 ## Decode a GAL logic chip
 

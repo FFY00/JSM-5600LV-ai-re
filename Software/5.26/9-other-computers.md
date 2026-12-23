@@ -58,7 +58,8 @@ This is what the installer does, and what was enough for Wine:
 2. `sem.z` goes to `C:\SEM`, `system.z` and `lib.z` to the Windows system folder (`SysWOW64` on 64-bit), the `.ini` files in `windows.z` to the Windows folder. In Wine, the disc's own `msvcrt40`, `mfc4x` and `msvbvm60` must be used instead of Wine's.
 3. Register the `.ocx` files with `regsvr32`. `INSTALL\RegOcx.bat` does all eleven.
 4. **Replace the supplied `.ini` files with those of the microscope:** `adjust.ini`, `afcalin.ini`, `gunbias.ini`, `stigma.ini`, `Lbg.ini`, `semmgr.ini`, `sem.ini`, and the `USER` folder.
-5. Check [the model name](2-settings.md#the-model-name), the [panel](2-settings.md#settings-that-solve-problems), the serial ports and the mains frequency.
+5. In `seminfo.ini`, set `FILAMENT` to 0, and see that none of the `.ini` files is read-only. [Why](15-first-ht-on.md)
+6. Check [the model name](2-settings.md#the-model-name), the [panel](2-settings.md#settings-that-solve-problems), the serial ports and the mains frequency.
 
 **JEOL's installer ends with `AdjInst.exe`,** which asks for the diskette with the system backup in drive A. That is the moment to put in the [backup floppy](../JSM-5600-floppies/README.md#using-the-disks), or press Cancel and copy the files by hand. Without it the PC keeps the example values of another microscope. *[installer script, `AdjInst.exe`]*
 
@@ -72,7 +73,8 @@ Do it in this order, so that a mistake cannot switch something on. *[I, not trie
 2. See that the SCSI card lists a device with the maker `JEOL` when the PC starts.
 3. Start the software. Wrong or missing values show at once: vacuum state, kV, magnification.
 4. Close it, and see that HT is off on the console.
-5. Only then use HT.
+5. **Do the [check before the first HT ON](15-first-ht-on.md).** A wrong value in `seminfo.ini` heats the filament to its maximum.
+6. Only then use HT.
 
 ## Not known
 

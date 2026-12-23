@@ -164,5 +164,6 @@ The number in front is the program. All value names, with their numbers, are in 
 2. Better: make an image of the whole disk.
 3. After a new installation, put the first five back. `AdjInst.exe` does this from a diskette in drive A. It copies `Adjust.ini`, `Afcalin.ini`, `Gunbias.ini`, `Stigma.ini`, `Lbg.ini` and `General.usr`. **It does not restore `sem.ini`,** so check [the model name](2-settings.md#the-model-name) by hand.
 4. Run `Option.exe`, `ComPort.exe` and `PwrSync2.exe`, or compare `semmgr.ini` and `adjust.ini` with the old ones.
+5. **Before HT ON, do the [filament check](15-first-ht-on.md).** Do not copy the filament value in an old `seminfo.ini`.
 
 **If these files are lost, magnification, picture position, gun bias, focus and stigmator alignment must be adjusted again.** The microscope boards do not keep a copy. *[I: the PC sends the values at every start]*

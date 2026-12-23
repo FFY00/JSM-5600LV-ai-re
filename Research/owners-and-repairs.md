@@ -53,7 +53,7 @@ From the [JSM-6360 paper](https://m.anytesting.com/news/1950050.html). *[relativ
 - The cause was the settings of the new PC. Setting it up to match the microscope cured it.
 - Until then they turned the heating down by hand at every start, to under 80 µA. They say that a filament then lasts up to 500 hours instead of about 100.
 
-**For us:** after changing the PC or its files, look at the load current as soon as HT is on, and be ready to turn the heating down. *[I]*
+**For us:** after changing the PC or its files, look at the load current as soon as HT is on, and be ready to turn the heating down. *[I]* **Better, check before HT ON:** we found a stored value in 5.26 and 4.04 that can do this, and [wrote a check](../Software/5.26/15-first-ht-on.md).
 
 ### Stuck X motor on a JSM-6360
 

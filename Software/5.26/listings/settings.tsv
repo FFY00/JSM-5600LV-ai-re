@@ -132,7 +132,7 @@ seminfo.ini	COMPO	SUPPRESS	2048		R SEM32.DLL W SEM32.DLL	same	Contrast, brightne
 seminfo.ini	FINESHIFT	FINESHIFT-X	0		R SEM32.DLL W SEM32.DLL	same	Fine image shift
 seminfo.ini	FINESHIFT	FINESHIFT-Y	0		R SEM32.DLL W SEM32.DLL	same	Fine image shift
 seminfo.ini	GUN	ACCV	30000	30000	R SEM32.DLL W SEM32.DLL	same	Voltage, V
-seminfo.ini	GUN	FILAMENT	0	0	R SEM32.DLL	same	Filament setting
+seminfo.ini	GUN	FILAMENT	0	0	R SEM32.DLL, W SEMMGR32.EXE	same	Filament setting 0 to 255, sent at every start. See 15-first-ht-on.md
 seminfo.ini	GUN	TYPE	W		R SEM32.DLL W SEMMGR32.EXE	same	W or LaB6
 seminfo.ini	GUNALIN	SHIFT-X	128	128	R SEM32.DLL	same	Gun tilt and shift
 seminfo.ini	GUNALIN	SHIFT-Y	128	128	R SEM32.DLL	same	Gun tilt and shift

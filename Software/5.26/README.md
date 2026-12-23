@@ -22,6 +22,7 @@ This is the software Filipe's microscope runs, according to Filipe. The copy rea
 | [12-scan-calibration.md](12-scan-calibration.md) | JEOL's 11 steps for picture size and position, with currents and test points for the scan boards |
 | [13-other-models.md](13-other-models.md) | Which other JEOL microscopes this software runs, and which of them are relatives of the JSM-5600 |
 | [14-normal-values.md](14-normal-values.md) | JEOL's target values: load current for each voltage, first settings, positions in the standards holder |
+| **[15-first-ht-on.md](15-first-ht-on.md)** | **Check before the first HT ON with a new or restored PC, so that the filament does not burn** |
 | [listings/status-numbers.tsv](listings/status-numbers.tsv) | JEOL's names for all status numbers of the microscope |
 | [listings/settings.tsv](listings/settings.tsv) | Every setting: default, value on the disc, programs, effect, 4.04 compared. A table for a spreadsheet |
 | [checksums.txt](checksums.txt) | Identifies the original files |

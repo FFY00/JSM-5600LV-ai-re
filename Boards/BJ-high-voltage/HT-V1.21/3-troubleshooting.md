@@ -75,6 +75,7 @@ Voltages are against ground on BJ, for the settings shown on the PC. Full tables
 | | Converter | TP7 with HT on | 0.38 V + 0.050 V per µA shown | U14, P2.5 |
 | **PC shows HT on after a loss of HT or a dip in the supply** | [This board restarted](2-operation.md#if-only-this-board-restarts). HT is off, and the next HT ON gives 30 kV | LD7 (+5 V) | On | Restart the PC software before HT ON. Often: +5 V, BJ10 |
 | **PC shows HT off, picture or load current still there** | [FIS alone restarted](#pc-shows-ht-off-but-ht-may-be-on) | Start the PC software again, HT ON, 3 s, HT OFF | 4004, then 4002 on the bus | Supply of the FIS board |
+| New filaments burn at once, often after a PC change | Stored filament setting too high | Gun window with HT off | Slider at the left end | [Settings of the PC](../../../Software/5.26/15-first-ht-on.md) |
 | "FILAMENT ABNORMAL." | Emission above 150 µA | TP7, TP6, TP3 | Below 7.9 V, bias as above | Wehnelt, centring, leakage |
 | **Filament slider has no effect** | [Stuck filament test](#filament-setting-is-ignored) | 81xx on the bus after moving it | Within 0.1 s | None: reset. No part is broken |
 | No picture, no message, load current 0 at low kV | [Broken filament not reported](#a-broken-filament-is-not-reported) | LD3 | On | Filament |

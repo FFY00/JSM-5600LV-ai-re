@@ -52,6 +52,8 @@ They work together in the [same way as in 5.26](../5.26/1-programs.md#overview).
 | Starts `EDSI.EXE` | `[EXT] EDSI=ON` in `semmgr.ini` | Registry value, see [EDS](../5.26/6-eds-reports-album.md#eds) |
 | Windows | NT 4 | 98 to XP |
 
+**Before the first HT ON with a new or restored PC,** do the [filament check](../5.26/15-first-ht-on.md). 4.04 also sends the stored filament setting at every start. *[E: virtual-sem]*
+
 **If the panel stays dead with 4.04, switch it on before the software starts.** One missed answer is enough: with a silent panel `OKB.EXE` sent one `FF` and ended. *[E: virtual-sem]*
 
 ## Its windows

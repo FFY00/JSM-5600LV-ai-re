@@ -60,6 +60,8 @@ The PC sends it for the HT button, and also **by itself** when the vacuum become
 | 0.12 s | DET-ON |
 | Setting × 10 ms | Filament setting reached, 81xx sent |
 
+**The setting is the one the PC sent at its start,** from a file. With a new or restored PC it can be the maximum: [check it before HT ON](../../../Software/5.26/15-first-ht-on.md).
+
 *[F: 1D88–1DCC, 2B6C; E: `on`]* A tungsten filament at setting 200 takes 2.0 s.
 
 ## HT off (message 4000, or HT READY lost)

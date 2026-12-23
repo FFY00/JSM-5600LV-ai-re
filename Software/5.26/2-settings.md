@@ -108,6 +108,7 @@ Every one of these has a tool, see [service tools](4-service-tools.md).
 | If only the main window crashed | Nothing is sent. Voltage and HT stay as they were *[E: virtual-sem]* |
 | Version 4.04 | The same. From 14 kV to the stored 12 kV *[E; SEM32 10023B52, 10023750]* |
 | Filament type | From `seminfo.ini` |
+| **Filament heating** | The last setting, from `FILAMENT` in `seminfo.ini`. **It can be the maximum:** [check it before HT ON](15-first-ht-on.md) |
 
 **So after a PC crash, expect the voltage of the last normal exit, and switch HT off as soon as the window opens.** If your sample or detector cannot stand that voltage, do not start the software with HT on. Without the software only the hardware ends HT: VENT takes HT READY away, and so does the main switch *[I, from the EVAC firmware and the drawings]*. The operation panel does not help, because it works through the PC.
 

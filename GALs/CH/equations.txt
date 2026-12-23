@@ -1,0 +1,32 @@
+== CH-U29-PA00422A  (simple mode)
+WOB_CLK      = CK2 & CK1 & CK0
+RY1_ON       = H_SM1 & H_SM0
+
+== CH-U34-PA00497A  (simple mode)
+DAC5         = QF & nS1_1 & nS1_4 & nS1_2
+             # nS1_1 & nS1_4 & nS1_2 & !nS1_3
+DAC4         = QE & nS1_1 & nS1_4 & nS1_2 & nS1_3
+DAC3         = QD & nS1_4 & nS1_2 & nS1_3
+             # !nS1_1 & nS1_4 & nS1_2 & nS1_3
+DAC2         = QC & nS1_1 & nS1_4 & nS1_2
+             # nS1_1 & nS1_4 & nS1_2 & !nS1_3
+DAC1         = QB & nS1_1 & nS1_4 & nS1_2 & nS1_3
+DAC0         = QA & nS1_1 & nS1_4 & nS1_2 & nS1_3
+
+== CH-U35-PA00498A  (simple mode)
+DAC6         = QG & nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # nS1_1 & nS1_4 & nS1_2 & !nS1_3
+             # !nS1_1 & nS1_4 & nS1_2 & nS1_3
+DAC7         = !nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # nS1_1 & nS1_4 & nS1_2 & !nS1_3
+             # QH & nS1_1 & nS1_4 & nS1_2
+DAC8         = QI & nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # nS1_1 & nS1_4 & nS1_2 & !nS1_3
+             # !nS1_1 & nS1_4 & nS1_2 & nS1_3
+DAC9         = QJ & nS1_1 & nS1_4 & nS1_2 & nS1_3
+             # nS1_1 & nS1_4 & nS1_2 & !nS1_3
+             # !nS1_1 & nS1_4 & nS1_2 & nS1_3
+DAC10        = QK & nS1_4 & nS1_2 & nS1_3
+             # !nS1_1 & nS1_4 & nS1_2 & nS1_3
+DAC11        = QL & nS1_1 & nS1_4 & nS1_2 & nS1_3
+

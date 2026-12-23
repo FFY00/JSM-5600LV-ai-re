@@ -66,6 +66,16 @@ There is no F1, F5 or F6 on this drawing. The other fuses are on the [regulator 
 
 Mains input plug of each: 1 live (black), 3 neutral (white), 5 earth (green). The LDA series is adjustable and has long been out of production. A replacement needs the same voltage, at least the same current, and an isolated output. PS4 must be isolated, because its plus is tied to 0 V. *[I]*
 
+**If one of them dies:** *[S: 1, 10, 23, 44, 45, 53; I]*
+
+| Dead | Stops | Goes on |
+|---|---|---|
+| PS1 | All valves, RP1, RP2, DP heater. The HT READY relay itself runs on +5 V, so HT READY goes only when the program or the gauge sees the fault | FH processor, everything on NF2 |
+| PS2 | FH processor and all its relays: the same loads as PS1, and HT READY at once | Everything on NF2 |
+| PS3 | Bus, EOS, AUTO, HT, image board, operation panel, reset by key | **The vacuum system.** The lens board keeps its own supplies, so its currents probably stay as they were |
+| PS4 | The automatic functions (scan outputs and references on CD, sheet 23) and the video input of NP. The live picture has no detail | Everything else |
+| PS5 | Everything. RY2, RY3 and RY4 drop | PS CTRL board, live mains up to NF1 and NF2 |
+
 ## Outlet plugs, mains side
 
 A-1 to A-9 are 3-pin plugs: **3 live (black), 2 earth (green), 1 neutral (white)**. The one exception is the heater cable, with two white wires.

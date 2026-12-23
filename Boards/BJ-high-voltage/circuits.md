@@ -36,6 +36,22 @@ What follows from this: *[I; nobody has measured it]*
 
 > **⚠ Keep treating the filament as hot after HT OFF until LD3 has been checked on a machine.** Follow the [HT page](HT-V1.21/3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) and wait 3 seconds after lowering the filament. If the command is at maximum, the filament gets full power as soon as the detector supply runs again.
 
+## At power-on, and when something is missing
+
+*[S: 11 to 17. I for the effects; nothing here has been tried. **Do not try it.**]*
+
+| Case | What the hardware does |
+|---|---|
+| Power-on | The command latches U16 to U19 on BJ have no reset, so kV and filament commands are random until the program writes them. HT READY is still missing at that time, so nothing runs |
+| HT processor held in reset | HT ON, detector ON and *PMT_ON are plain outputs of U21 through U15. No resistor sets them to "off". **During the reset their state is not defined.** With the key at START this does no harm, because EVAC is in reset too and takes HT READY away |
+| Flat cable BJ2 to BH1 unplugged, or +5 V missing on BJ | All optocouplers on BH are dark and all relays at rest: HT, detector and drive off. The safe direction |
+| +15 V missing | The relays on BH drop and the HT READY loop has no current. Off |
+| **−15 V alone missing** | **Not a safe state.** The relays and HT READY need only +15 V, so they stay on, while the commands and regulators lose their negative supply. What comes out is unknown. LD6 on BJ is dark |
+| +30 V missing | No HT and no detector voltage, so no filament either |
+| +39 V missing | No filament. HT and detector work |
+| **HT feedback BH19 or detector feedback BH20 unplugged, or BF102 at the tank, which carries both** | **The regulator sees no output and drives to its maximum.** Never run the unit with a tank cable unplugged |
+| BH11 unplugged | No filament. HT and detector work |
+
 ## Inside the oil tank
 
 **Do not open the tank.** The oil keeps the voltage in. An air bubble or moisture leads to a flashover. *[I]* The values help to understand measurements at the connectors.

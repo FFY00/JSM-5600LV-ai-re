@@ -18,7 +18,7 @@ Drives the condenser and objective lenses, the stigmators, the autofocus coil an
 | Condensers CL1, CL2 and objective OL | 30 | U7, U3, U4, U5, and three transistors off the board | CE1, CE2 |
 | Autofocus coil (AFC) | 30 | U42, U41, U35 | CE7 |
 | Gun shift and tilt | 29 | U15, U21, U9, U16 | CE4 |
-| Dynamic focus and wobbler signal | 29 | U24, U26, R52 | Added to OL and gun tilt Y |
+| Dynamic focus and wobbler signal | 29, 30 | U42, U41, switch U18, then R52 (wobbler) or U24, U26 (dynamic focus) | Added to OL only |
 | Stigmators, 8 coils | 31 | U32, U27–U31, U38, U23, U25, U36, U37 | CE5 |
 
 **The three lens transistors are not on the board.** TR1 (OL), TR2 (CL1) and TR3 (CL2), type K405 (2SK405), sit on a heat sink and connect through CE10. *[S: 18]* A shorted one drives its lens at full current. An open one, or a loose CE10, leaves the lens at zero.
@@ -122,7 +122,26 @@ The signal on CE9 B7 switches U12 and U18. They disconnect the normal gun alignm
 
 While the beam is blanked, the gun alignment test points must show fixed values: TP11 and TP9 about −1.1 V, TP8 and TP10 about +0.7 V. *[C]* If they show this all the time, the blanking line is stuck.
 
+**The JSM-5500 version cannot blank the beam.** The line reaches U12 and U18 there too, but those switch halves are not connected to anything. *[S: 25]*
+
 A stuck blanking line gives a dark image with a good HT, and strange gun alignment readings. The two sources of that line are on [the EOS page](../CD-electron-optics/EOS-V1.34/1-hardware.md#u17-pins).
+
+## At power-on, and when something is missing
+
+| Case | What the board does |
+|---|---|
+| Power-on | No converter or latch is cleared by the wiring. **Lens currents are unknown until EOS writes them,** within the limits in the table above *[S: 28 to 31]* |
+| Data cable CE9 unplugged | All currents stay as they were. LD1 is dark, because its +5 V comes through CE9. The beam is **not** blanked, because blanking needs current through PC1 *[S: 28, 29]* |
+| EOS stopped | All currents stay as they were, and so does the blanking *[S: 19, 28]* |
+| CE6 unplugged | No wobbler and no dynamic focus. R111 holds the input at 0 V *[S: 30]* |
+| CE10 loose | All three lenses at zero *[S: 30]* |
+| +24 V missing | Objective lens off, condensers good *[S: 28, 30]* |
+| +15 V CL missing | Both condensers off, objective good *[S: 28, 30]* |
+| +5 or −5 V missing | The reference fails and TP16 with it. No lens works as it should *[S: 28, 30]* |
+| ±6 V of one axis missing | No gun shift and tilt in that axis *[S: 28, 29]* |
+| HT OFF | Nothing changes in hardware. The lenses keep their current *[S: 28 to 31]* |
+
+The dynamic focus and the wobbler share one path. Bit 0 of latch U22 (WOBB_ON) at **0** sends the signal to the wobbler resistor R52, at 1 to the dynamic focus. *[S: 28, 29]*
 
 ## Parts that wear
 

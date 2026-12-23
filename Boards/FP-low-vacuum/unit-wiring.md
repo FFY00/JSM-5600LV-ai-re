@@ -70,6 +70,18 @@ RY5 shows that RP2 has mains voltage, not that the pump turns.
 
 **The "VV5 monitor" on FH12 15 and 14 does not look at VV5.** It is wired to the coil of RY2. *[S: 46, 57, 58]*
 
+### When something is missing
+
+| Missing | Effect |
+|---|---|
+| Plug F±9 (cable W2) | RP2, VV3, the FT1 heater and all supplies of the LV board stop together |
+| FH10 | RP2 and VV5 only. VV3 and the LV board still work |
+| A-4, F4 or RY1 | The LV board and the FT1 heater. RP2 and the valves still work |
+| +5 V of the LV board, or its processor in reset | Relay R51 drops and disconnects the needle valve motor. **VV6 stays where it is** |
+| FH plug FH12 | VV1 to VV4, FT1 and SL1 stay at rest. RP2 still runs |
+
+*[S: 45, 46, 57, 58, 60; I]*
+
 ### VV3 overloads its driver
 
 **Three sheets each have a C1, an R1 and a D1.** These pages say LV-box C1, R1 and D1 for sheet 58, V8 capacitor for C1 on sheet 43, and FH C1, R1 and D1 for sheet 45.

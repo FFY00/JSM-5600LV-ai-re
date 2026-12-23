@@ -65,7 +65,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | RY1, RY4, RY5 | HD1, 5 V | FH | HT READY, water, SYS ON |
 | RY2, RY6 | TQ2, 5 V | FH | SL1, lamp |
 | RY4 | H3Y-2 timer, 24 V, set to 3 s | LV box | RP2 does not start |
-| RY1 to RY10 | HD1 and TQ2, 12 V | BH | HT, range |
+| RY1 to RY10 | HD1, RY5 is DB1, 12 V | BH | HT, range |
 | RY1 to RY6 | TQ2 type | CF | One magnification range bad |
 | RY1 | TQ2 | CH, DH | Scan speed, picture invert |
 

@@ -90,10 +90,10 @@ Relay RY1 (TQ2) switches the ramp capacitors C88 and C89, 0.1 µF, against C95, 
 | CH3 | 5 horizontal, 4 0 V, 3 vertical, 2 0 V, 1 shield | CF1 |
 | CH4 | 5 horizontal, 4 0 V, 3 vertical, 2 0 V, 1 shield. An output | Photo recorder, option |
 | CH5 | 5 horizontal, 4 0 V, 3 vertical, 2 0 V, 1 shield. 1 kΩ load, limited to ±5 V | External scan in |
-| CH6 | Blanking | DH19 |
+| CH6 | 3-pin socket, on sheet 18 without a cable. Its signals are **unknown**: the board drawing does not show it | DH19, by sheet 39 |
 | CH7 | 5 +15 V, 4 0 V, 3 +5 V, 2 0 V, 1 −5 V | AC8 |
-| CH8 | 10 +5 V in, 9 vertical clock, 8 H-SYNC, 7 V-SYNC, 6 H-BLK, 5 V-BLK, 4 clock, 3 and 2 0 V, 1 shield. Isolated by PC1–PC3 | NP7 |
-| CH9 | Copies of the timing signals | Option |
+| CH8 | 10 +5 V in, 9 vertical clock, 8 H-SYNC, 7 V-SYNC, 6 H-BLK, 5 V-BLK, 4 clock, 3 and 2 0 V, 1 shield. Isolated by PC1–PC3. The clock on pin 4 is not used on this board. H-BLK only goes on to CH9 | NP7 |
+| CH9 | Buffered copies of the timing signals: 8 H-SYNC, 7 V-SYNC, 6 H-BLK, 5 V-BLK. 10 +5 V, 3 and 2 0 V, 1 shield. 9 empty, 4 always high | Option |
 | CH10 | Data from EOS, same layout as [CE9](../CE-lens-drive/README.md#connectors) without blanking. LED LD1 red | CD9 |
 | CH11 | 10 horizontal, 9 0 V, 8 vertical, 7 0 V, 2 blanking, 1 0 V | CD13 |
 | CH12 | 34 pins, for the scan rotation board | CJ1, option |
@@ -115,13 +115,13 @@ There is no −15 V. *[S: 35]*
 | Revision | Date | Change that can be read |
 |---|---|---|
 | A, B | 1998-01-30, 1998-03-30 | |
-| C | 1998-10-16 | References ±3.75 → ±3.0 V |
+| C | 1998-10-16 | References ±3.75 → ±3.0 V, R8 1.33 → 1.62 kΩ |
 | D | 1999-01-23 | |
 | E | 2000-04-07 | Op amps U6, U16, U18, U25 082 → 4558. D8, D9 changed |
 | F | 2000-04-25 | |
 | G | 2000-05-12 | EMP function added |
-| H | 2000-06-14 | |
-| I | 2000-08-11 | R102 added in series with R71 |
+| H | 2000-06-14 | R99 1.5 kΩ to U5, sheet 37 |
+| I | 2000-08-11 | R102 added in series with R71, R78 2.87 → 2.67 kΩ, U35 PA00498C |
 | J | 2000-09-07 | R101 → 6.04 kΩ |
 
-Filipe's board carries two stacked resistors at R71, so it has at least revision I. *[P; S: 36]*
+Filipe's board carries two stacked resistors at R71, and R75 23.2 kΩ and R78 2.67 kΩ, so it has at least revision I. Terminus' board has R75 9.09 kΩ and R78 2.87 kΩ, from before revision E. *[P; S: 36]* [All changes and photos](../../Documents/drawing-revisions.md)

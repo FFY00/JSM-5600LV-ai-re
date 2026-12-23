@@ -76,9 +76,9 @@ Both have the same primary taps: 4 = 105 V, 3 = 100 V, 2 = 95 V, 1 = 0 V, 0 = sc
 
 | Winding | Rating | Goes to |
 |---|---|---|
-| A±23 | 35 V 1.4 A | AC5: +43 V HT |
-| A±23 | 28 V 1.4 A | AC5: +35 V HT |
-| A±23 | 16.2 V 0.5 A, twice | AD8: option regulator D |
+| 34–33 | 35 V 1.4 A | AC5: +43 V HT |
+| 32–31 | 28 V 1.4 A | AC5: +35 V HT |
+| 30–29, 28–27 | 16.2 V 0.5 A | AD8: option regulator D |
 | 26–25, 24–23 | 16.2 V 1.4 A | AC5: ±20 V HT |
 | 22–21, 20–19 | 16.2 V 1.4 A | AD2: regulator A |
 | 18–17, 16–15 | 42.2 V 1.4 A | AD10: regulator E |
@@ -138,7 +138,7 @@ The two rails of B have separate grounds until they reach CE.
 
 ## AF, filter board
 
-Sheet 10. Every filter is a BNX002 block. An open one kills everything behind it.
+Sheet 10. Every filter is a BNX002 block. An open one kills everything behind it. FL6, FL7 and FL8 are the exception: they are in parallel, so one open filter only loads the other two more. *[S: 10, 45]*
 
 | Filter | From | To |
 |---|---|---|

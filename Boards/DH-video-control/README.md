@@ -96,24 +96,25 @@ Wires: 1 brown, 2 red, 3 orange. For the 78xx: 1 input, 2 common, 3 output. **Fo
 
 DH5: 8 +20 V, 7 and 6 0 V, 5 −20 V, 4 +10 V, 3 and 2 0 V, 1 −10 V. Sheet 39 says that it comes from AC9 at ±18 and ±8 V. That label is old. It is [AC7](../AA-power-supply/3-regulators.md).
 
-Capacitors: C11–C14 100 µF 25 V at the inputs, C16, C17, C20, C21, C29, C31 220 µF 25 V, C4, C5, C8, C9, C28, C61, C80, C81 220 µF 10 V.
+Capacitors: C11–C14 100 µF 25 V at the inputs, C16, C17, C20, C21, C29, C31 220 µF 25 V, C4, C5, C8, C9, C23, C26, C27, C28, C54, C55, C58, C61, C80, C81 220 µF 10 V.
 
 ## Connectors
 
 | Connector | Pins | To |
 |---|---|---|
-| DH1 | Same as DH2, second detector voltage, TP4 | Option |
+| DH1 | Same as DH2, second detector voltage for a cathodoluminescence detector (CLD). TP3 −2.7 V, TP4 control 0 to 6 V | Option |
 | DH2 | above | PS1 |
 | DH8 | Data from EOS, same layout as [CE9](../CE-lens-drive/README.md#connectors) without blanking. LED LD1 green | CD7 |
 | DH9 | 10 GAIN-32, 9 GAIN-B, 8 GAIN-A, 7 0 V, 6 and 5 0 V, 4 COMPO brightness, 3 +5 V, 2 0 V, 1 −5 V | BE14, backscatter |
 | DH10 | 8 shadow, 7 to 4 segments D to A, 3 0 V, 2 shadow contrast, 1 0 V | BE13, backscatter |
-| DH19 | Horizontal and vertical blanking | CH6 |
+| DH19 | 3-pin socket. Its signals are **unknown**: sheets 40 to 42 do not show it | CH6, by sheet 39 |
+| DH21 | 34 pins: data and address lines from EOS, ±15 V, ±5 V. For an option board | Option |
 | DH20 | 3 +5 V, 2 *PMT_ON, 1 shield | BJ11 |
 
 **DH9 pins 3 and 1 are printed "0V" on the drawing but are wired to +5 V and −5 V.** Do not use them as ground.
 
 ## Differences and open points
 
-- The drawing has hand changes on U32 (318 → AD847) and on R57 and R46. The new values cannot be read with certainty. R57 looks like 15.2 kΩ and R46 like 953 Ω.
+- The drawing has hand changes on U32 (318 → AD847) and on R57 and R46. R57 is 18.2 kΩ, as on Filipe's board *[S: 41; P]*, and R46 953 Ω. C104 is crossed out, and is empty on Filipe's board. [Revisions](../../Documents/drawing-revisions.md#detector-and-video)
 - Filipe's board is probably PP02143-4 ([photo page](../../sem-ffy00-photos.md)). The drawing shows no board number that can be compared.
 - The backscatter boards are called PK01251 on these sheets. The drawing in the book is [PK02251](../../Hardware/options.md).

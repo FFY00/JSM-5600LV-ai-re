@@ -14,7 +14,7 @@ Drives the condenser and objective lenses, the stigmators, the autofocus coil an
 | Block | Sheet | Parts | Output |
 |---|---|---|---|
 | Interface from CD, isolated | 28 | PC1–PC6, U43, U40, U33, U34 | |
-| Reference and kV scaling | 30 | U2 (AD680), U1, U8 | |
+| Reference and kV scaling | 30 | U2 (AD680), U1, U8, U6 | |
 | Condensers CL1, CL2 and objective OL | 30 | U7, U3, U4, U5, and three transistors off the board | CE1, CE2 |
 | Autofocus coil (AFC) | 30 | U42, U41, U35 | CE7 |
 | Gun shift and tilt | 29 | U15, U21, U9, U16 | CE4 |
@@ -63,7 +63,7 @@ Every lens current passes a sense resistor, and its test point shows it directly
 | CE3 6, 5, 4 | +6, 0, −6 V X | Gun alignment X | C24, C25 220 µF 10 V |
 | CE3 3, 2, 1 | +6, 0, −6 V Y | Gun alignment Y | C26, C45 220 µF 10 V |
 | CE8 6, 5, 4 | +15, 0, −15 V | Autofocus amplifier U35 | C109, C110 100 µF 25 V |
-| CE8 3, 2, 1 | +5, 0, −5 V | All op amps and DACs | C111, C112 220 µF 10 V |
+| CE8 3, 2, 1 | +5, 0, −5 V | All op amps and DACs | C111, C112, C92 220 µF 10 V |
 
 They come from [regulators AD and AE](../AA-power-supply/3-regulators.md#which-rail-feeds-what). The interface side has its own +5 V from CD on CE9 B8, with C113 220 µF 10 V.
 
@@ -108,7 +108,7 @@ Only four trimmers, all for the stigmator alignment: VR1–VR4, 10 kΩ. They set
 | VR1 | Y stigmator, horizontal shift |
 | VR3 | Y stigmator, vertical shift |
 
-**JEOL's note on sheet 31 (translated):** if the stigmator alignment runs out of range at the maximum end, change R83, R84, R89 and R90 from 75 kΩ to 150 kΩ. If it runs out at the minimum end, suspect the lens axis, and do not change them.
+**JEOL's note on sheet 31 (translated):** if the stigmator alignment runs out of range at the maximum end, change R83, R84, R89 and R90 from 75 kΩ to 150 kΩ. If it runs out at the minimum end, suspect the lens axis, and do not change them. Sheet 27 adds that the maximum is the clockwise end of the trimmer and the minimum the counterclockwise end.
 
 These four were 150 kΩ before revision E (1999-02-28).
 
@@ -141,6 +141,6 @@ A stuck blanking line gives a dark image with a good HT, and strange gun alignme
 | B | 1997-05-20 | Gun shift and tilt mixing (RB6, RB7, RB9, RB10), and a ground on one stigmator channel |
 | C | 1997-07-23 | R52 100 → 110 kΩ, wobbler size |
 | D | 1998-10-19 | R120, R121, R122 added: about 1 mV of negative offset on OL and CL1, probably so that they reach zero *[C; purpose I]* |
-| E | 1999-02-28 | R83, R84, R89, R90 150 → 75 kΩ |
+| E | 1999-02-28 | R83, R84, R89, R90 150 → 75 kΩ. Filipe's board has 75 kΩ *[P]* |
 
 Labels on the drawing that are wrong: CE9 comes from "PK02131 CD2". It is CD6 on PK02161. CE6 goes to "PK02133 CN23". It is CH2. TM3 is called GUARD on sheet 18 and GND on sheet 28.

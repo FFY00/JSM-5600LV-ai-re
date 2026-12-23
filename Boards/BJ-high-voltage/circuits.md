@@ -6,12 +6,16 @@ What the three parts contain, with part values, connectors and parts that age. S
 
 ## Four supplies in one unit
 
-| Supply | Output | Regulator on BH | Power stage | In the tank |
-|---|---|---|---|---|
-| Accelerating voltage | 0.5 to 30 kV | U1, TR1, PC1 | TR2 and TR9 pass, TR3 and TR4 on heat sink HS1 | T1, 6-stage multiplier |
-| Detector (scintillator) | about 10 kV, fixed | U3, TR7, VR1 | TR8 | T2, doubler |
-| Filament | Low voltage, floats at −30 kV | U8, TR11, TR14 | TR5, TR6 | T201, rectifier |
-| Collector | +300 V or −39 V | R104, Z3 to Z5, relays RY9, RY10 | From the detector transformer | +550 and −120 V windings |
+| Supply | Output | Regulator on BH | Driver on BH | Power transistors on the chassis | In the tank |
+|---|---|---|---|---|---|
+| Accelerating voltage | 0.5 to 30 kV | U1, TR1, PC1 | TR2 for the pass stage. TR3, TR4 (heat sink HS1) and T1 for the switch | TR9 pass, on BH18. TR8 switch, on BH16 | T1, 6-stage multiplier |
+| Detector (scintillator) | about 10 kV, fixed | U3, TR7, VR1 | TR8 for the pass stage. TR9, TR10 (heat sink HS2) and T2 for the switch | TR7 pass, on BH15. TR6 switch, on BH13 | T2, doubler |
+| Filament | Low voltage, floats at −30 kV | U8, TR11 | TR14 | TR5 pass, on BH12. TR1 and TR3 oscillator, on BH10 | T201, rectifier |
+| Collector | +300 V or −39 V | R104, R107, Z3 to Z5 | Relays RY9, RY10 and three AQV214 solid state switches | None | +550 and −120 V windings of T2 |
+
+*[S: 11, 14]*
+
+> **The same numbers are used twice.** TR1 to TR9 exist on the chassis (sheet 11) and again on the BH board (sheet 14), and they are different transistors. T1 and T2 exist on BH and again in the tank. Always name the plug or the place: "TR8 on BH16" is the HT switch, "TR8 on the board" is a small driver for the detector.
 
 Oscillator U2 (555 type) drives the first two. It runs only while HT ON and HT READY are both present. VR5 sets its frequency. The filament has its own oscillator and does not depend on it. [Why that matters](HT-V1.21/1-hardware.md#what-ht-ready-and-ht-on-switch-off-and-what-they-do-not).
 
@@ -27,9 +31,11 @@ Oscillator U2 (555 type) drives the first two. It runs only while HT ON and HT R
 | R11 | 750 kΩ | To the BNC socket for checking the voltage. Added in revision F (1998-12-15) |
 | V1 | Y08U-90 | Discharge tube. Added in revision G (1999-07-26) |
 | VR1, VR2 | 5 MΩ, 25 MΩ | Gun bias, fine and coarse, turned by motors |
-| T201, D201, D202, C201, C202 | RG3K, 4.7 µF and 10 µF 200 V | Filament supply |
+| T201, D201, D202, C201, C202 | RG3K, 4.7 µF 200 V, 10 µF 100 V | Filament supply |
 | R201, R202 | 82 Ω 5 W | In series with the filament supply |
 | R7 | 500 MΩ | Detector feedback, to BH20 |
+| R6, R8 | 100 MΩ, 680 kΩ | R6 is in series with the detector output. A changeover contact puts the output on R6, or on R8 to ground. The drawing does not say what moves this contact |
+| R5, C7 | 200 kΩ, 2200 pF 8 kV | Smallest gun bias resistance, and smoothing across it |
 | D307, D303 | | −120 V and +550 V for the collector |
 
 VR1 was 2 MΩ and VR2 20 MΩ before revision E (1998-12-01). A machine with an older tank has a smaller bias range.
@@ -40,7 +46,7 @@ VR1 was 2 MΩ and VR2 20 MΩ before revision E (1998-12-01). A machine with an o
 
 | Between | Expect | Meaning if different |
 |---|---|---|
-| Each power transistor on BH (TR1, TR3, TR5, TR6, TR7, TR8, TR9 are off the board, on BH10, BH12, BH13, BH15, BH16, BH18), collector to emitter | No short in either direction except a diode | Shorted transistor. The most likely failure in this unit *[I]* |
+| Each power transistor of BH (on the chassis: TR1 and TR3 on BH10, TR5 on BH12, TR6 on BH13, TR7 on BH15, TR8 on BH16, TR9 on BH18), collector to emitter | No short in either direction except a diode | Shorted transistor. The most likely failure in this unit *[I]* |
 | BJ7, BJ4 pins to 0 V | No short | Shorted capacitor or regulator |
 | BH11 plug, ends of each filament transformer winding | A few Ω or less | Open primary |
 | Gun filament, at the gun socket | About 1 Ω or less *[I]* | Broken filament |
@@ -91,17 +97,18 @@ An open adjust wire on BJ5 or BJ6 sends the full input voltage to the output. *[
 | BH9 | 5 +550 V, 3 −120 V, 1 0 V | Tank |
 | BH17, BH14, BH11 | Transformer drive: HT, detector, filament | Tank |
 
-**Which motor is coarse?** Sheet 12 names 10/9 fine with the pot on 6/5/4, and 8/7 coarse with 3/2/1. Sheet 16 agrees on the motors but pairs coarse with pot 6/5/4. The motors are right on both. The pots can only be settled on the machine: watch whether TP5 (coarse) moves with the coarse motor.
+**Which motor is coarse?** Sheet 16 gives the coarse circuit motor 8/7 with pot 6/5/4, and the fine circuit motor 10/9 with pot 3/2/1. Sheet 12 has the motors and pots the other way together: motor 10/9 (M1) turns pot 6/5/4, and motor 8/7 (M2) turns pot 3/2/1. It does not say which is coarse. Both cannot be true, because each circuit must read the pot that its own motor turns. **Unknown** which sheet has the mistake. On the machine, TP5 must move when a new coarse value is set, and TP2 with a new fine value. *[S: 12, 16; I]*
 
 ## Parts that age
 
 | Part | Value | If it fails |
 |---|---|---|
-| C60, C61, C63 at the BJ7 inputs | 47 µF and 1 µF 100 V, 220 µF 50 V | Ripple on filament or HT |
-| C48 to C51, C53, C55, C56, C58 on BJ | 47 and 220 µF 50 V, 100 µF 25 V | Unstable regulator |
-| C16, C18, C28, C29, C50, C51, C75 on BH | 220 µF 50 V | HT ripple, image waves |
+| C60, C61, C55, C56 at the BJ7 inputs | C60 47 µF 100 V, the others 220 µF 50 V | Ripple on filament or HT |
+| C48, C49, C50, C51, C53, C58 on BJ | C48 and C49 47 µF 50 V, C50 and C51 220 µF 50 V, C53 and C58 100 µF 25 V | Unstable regulator |
+| C9, C10, C28, C29 (+30 V), C8, C15, C16 (HT), C34, C35 (detector) on BH | 220 µF 50 V | HT or detector ripple, image waves |
+| C50, C51, C58, C59, C75 (filament) on BH | 220 µF 50 V | Unsteady filament current |
 | C47 | 220 µF 10 V | Processor restarts |
-| Relays RY1 to RY10 on BH (HD1, TQ2) | 12 V | Wrong range, missing HT |
+| Relays RY1 to RY10 on BH (HD1, RY5 is DB1) | 12 V | Wrong range, missing HT |
 | Bias motors and 10 kΩ pots | TG-01A | Bias stays, noise on TP5 or TP2 |
 
 ## Drawing notes
@@ -109,5 +116,4 @@ An open adjust wire on BJ5 or BJ6 sends the full input voltage to the output. *[
 - The board drawing has lines named CHK_V, SEL-A to C, with a multiplexer U9 on BH. BJ leaves them unconnected, so this self-test does not exist in the machine. *[S: 13, 16]*
 - Optional sockets: BH3 (±15 and +30 V out), BH5, BH6 (clock out).
 - **Grounds on BJ.** The 0 V of the +39 V and +30 V supplies is one line. It meets the 0 V of ±15 V beside TM1, the lug for the thick wire W312 to the oil tank. The 0 V of the +5 V supply is separate and ends at TM2 (W189). *[S: 3, 17]*
-- Revision C (1998) cut a line that the drawing had between the 0 V of the +39 V supply and the +15 V rail. *[S: 17]*
-- R61, which sets the +39 V, was changed by hand from 2.74 kΩ to 4.53 kΩ on the drawing. An older board may give about 24 V there. *[S: 17, C]*
+- **The +39 V supply should measure about +39 V to 0 V on every revision.** Before revision C (1998) it stood on the +15 V rail and R61 (2.74 kΩ) added 24.1 V. Revision C cut that line, put the supply on 0 V, and raised R61 to 4.53 kΩ, which makes all 39.0 V. *[S: 17, C]* Do not mix the two: the wrong R61 gives about 54 V or 24 V. [Details](../../Documents/drawing-revisions.md#the-39-v-supply-on-bj).

@@ -93,6 +93,8 @@ COMPO is A + B, the material contrast. TOPO is A − B, the relief. C is added t
 
 **Find a fault:** compare A and B stage by stage. They are identical, so the first pair of test points that differs strongly on a flat specimen shows the place. *[I]*
 
+**Two versions of the amplifier board exist.** Revision F (2000-06-12) has OP27 at U7 to U12 and less gain in the first stage. Older boards have AD847 or LM318 there. The resistors differ too, so do not swap only the op amps. [Part list](../Documents/drawing-revisions.md#backscatter-amplifier-revision-f)
+
 Supply ±5 V comes from DH9 to BE14: pin 3 +5 V, pin 1 −5 V. Capacitors: C107, C108, C42, C44 220 µF 10 V. The first amplifiers (PA606, OP27) sit at a few hundred ohms from the detector wires. **Touching TM1 without discharging yourself can kill them.** *[I]* **Light on the detector gives a large signal,** so test with the chamber closed or dark. *[I]*
 
 ## Specimen current and Faraday cup

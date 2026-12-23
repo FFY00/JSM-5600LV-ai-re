@@ -6,17 +6,19 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 
 | Board | On the drawings | Terminus | Filipe |
 |---|---|---|---|
-| CE lens | PK02132 (5600) and PK02137 (5500) | PP02132-2 | PP02132-2 |
-| CF scan drive | PK02133 | not photographed close | PP02133-4 |
-| CH scan generator | PK02134, revision J | PP02134-3 | PP02134-3A, with R71 and R102 stacked |
-| DH video | PK02143 | not photographed close | PP02143-4, middle digits hard to read |
+| CE lens | PK02132 (5600) and PK02137 (5500) | PP02132-2 | PP02132-2, revision E |
+| CF scan drive | PK02133 | not photographed close | PP02133-4, revision D |
+| CH scan generator | PK02134, revision J | PP02134-3, before revision E | PP02134-3A, revision I or J |
+| DH video | PK02143 | not photographed close | PP02143-4, middle digits hard to read, revision D |
 | CD | PK02161 | see [parts](../sem-ffy00-parts.md) | PP02161-2 |
 | FH | PK02151, revision C | see [parts](../sem-ffy00-parts.md) | PP02151-6 |
-| BJ | PK02122, revision C | PP02122-4 | PP02122-4 |
+| BJ | PK02122, revision C | PP02122-4, revision C | PP02122-4, revision C likely |
 | FP | PK02213 | see [parts](../sem-ffy00-parts.md) | PP02213-3 |
 | NP | **PK02183 only** | PP02182-3, not drawn | PP02183-1 |
 | NM | **not in the book** | PP02181-4 | none |
 | Options | [Table](options.md) | ACU, external scan, scan rotation | Motor stage, probably backscatter |
+
+**The board number does not tell the revision.** Compare the parts named in [drawing revisions](../Documents/drawing-revisions.md).
 
 **The book fits Filipe's machine better than terminus'.** For terminus' two image boards there is no drawing at all.
 
@@ -47,7 +49,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | Reset + and − | BJ14, BJ15 on 15 | FH5 on 44, CD2 on 18 | Pin 3 is + |
 | RP1 signal | 1: contact of RY5 on pins 2 and 1, white wire on 3 | 44: FH16 needs 3 and 2 | 3 and 2 |
 | BJ13 | 12: terminator | 57: cable to FP6 | LV machine: cable |
-| Bias pots | 12: coarse with 3, 2, 1 | 16: coarse with 6, 5, 4 | [Unknown](../Boards/BJ-high-voltage/circuits.md#connectors) |
+| Bias motor and pot pairs on BJ3 | 12: motor 10/9 with pot 6/5/4, motor 8/7 with 3/2/1 | 16: motor 8/7 with pot 6/5/4, motor 10/9 with 3/2/1 | [Unknown](../Boards/BJ-high-voltage/circuits.md#connectors) |
 | Wires at BJ | 12: W203, W204 | 3: W189, W198, W312 | Sheet 3 |
 | TM1–TM2 on DH | 3: fitted | 39: crossed out | Unknown |
 | ACU supply AC10 | 61: AT20 | 67, 74: AT8 | The two sockets are joined on the board *[S: 65]* |
@@ -59,13 +61,15 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | Photo recorder transformer | 81: 28, 19, 9 V at 0.8 A | 90: 23.3, 16.2, 8.5 V at 1.4 A | Probably without and with load *[I]* |
 | LV reset sockets | 60: EP4, EP5 | 57: FP4, FP5 | The same parts |
 | FH11 | 43, 57: 15 pins | 46, 66: 10 pins | 10 pins *[P]* |
+| CH6 and DH19 | 39: a cable joins them | 18: CH6 without cable. 35–38, 40–42: neither socket | Unknown |
 | Source of CD10 | 23: "A15" | 6, 18: A-13. A-15 is the reset on CD2 | A-13 |
 | Reset source of the LV board | 57: BJ14 | 60: "FH15" | The same line: FH15 feeds BJ15, which is joined to BJ14 |
 | ACU plug AT10 | 63: "ES4" | 74, 75: ES5 | ES5 |
 | ES1 | 75: "PK02330" | 74: PK02320 | PK02320 |
 | Source of LN18, photo recorder reset | 84: NM5 | 81: NM8 | NM8 |
 | Plugs called F5 and F6 | 43: DP thermostat and V8 capacitor | 58: VV3, and a mains plug marked F6 or F8 | Different plugs with the same name. [How to tell them apart](../Boards/FP-low-vacuum/unit-wiring.md#measure-the-coil-and-the-capacitor) |
-| Wire numbers W312, W317 | Used twice | | [Grounding](grounding.md#unclear-on-the-drawings) |
+| PA45 pins 1 and 8 | 18: 8 output, 1 current limit | 34: 1 output, 8 current limit | [Probably sheet 18](../Boards/CF-scan-drive/README.md#the-power-amplifiers) |
+| Wire numbers W312, W317, W254 | Used twice | | [Grounding](grounding.md#unclear-on-the-drawings) |
 | Backscatter board | 41, 42: PK01251 | 69 to 71: PK02251 | PK02251 |
 | Sheet 58 title | "5800-LV" | Index: 5600-LV | 5600-LV |
 

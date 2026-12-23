@@ -63,10 +63,12 @@ U1 and U2 are PA45 on their own heat sinks, next to the board. *[S: 18; P: termi
 | 3 | OE | 2, compensation |
 | 4 | YW | 4, + input |
 | 5 | GN | 5, − input |
-| 6 | BE | 8, current limit |
+| 6 | BE | 8, see below |
 | 7 | | 7, compensation |
-| 8 | GY | 1, output |
+| 8 | GY | 1, see below. The coil hangs on this pin |
 | 9 | WE | 6, −48 V |
+
+**Pins 1 and 8 of the PA45 have opposite names on the two sheets.** Sheet 18 draws 8 as the output and 1 as the current limit, sheet 34 the reverse. The wires are the same on both. The limiting resistors sit between them, and the coil is on the side of pin 1, which fits sheet 18. *[S: 18, 34; I]* Check the PA45 data sheet before measuring at the amplifier itself.
 
 **Swap test:** CF7 and CF11 have the same pins. With the power off, swapping the two plugs moves a dead amplifier to the other axis. *[I. Both channels use the same values on sheet 34]*
 
@@ -81,7 +83,7 @@ U1 and U2 are PA45 on their own heat sinks, next to the board. *[S: 18; P: termi
 | CF5 | Data from EOS, same layout as [CE9](../CE-lens-drive/README.md#connectors) without blanking | CD5 |
 | CF6 | 5 +15 V, 4 0 V, 3 +5 V, 2 0 V, 1 −5 V | AC9 |
 | CF7, CF11 | see above | U2, U1 |
-| CF9 | 5 GN and 4 RD: H coil. 2 YW and 3 BK: V coil. 1 BN shield. 6 WE: −48 V through a divider, marked NC | Scan coils |
+| CF9 | 5 GN and 4 RD: H coil. 2 YW and 3 BK: V coil. 1 BN shield. 6 WE: about −27 V *[C]* from the −48 V V rail through R2 3.9 kΩ and R1 5.1 kΩ. Marked NC on sheet 34, yet sheet 18 has a wire on it | Scan coils |
 | CF13 | 4 +15 V, 3, 2 0 V, 1 −15 V, for the image shift amplifier | AD1 |
 | CF12 | Same as CF13, in parallel. Older cable position | |
 
@@ -93,7 +95,9 @@ Small capacitors: C100 100 µF 25 V, C101, C82, C102, C109 220 µF 10 V, C94, C9
 
 U24 makes the two shift voltages, U21 drives them. TP9 ÷ 806 Ω is the horizontal current (R65) and TP11 ÷ 806 Ω the vertical (R66), as long as the coil resistance is small. *[C]* The autofocus coil signal from CF3 is mixed in through U16, so that focusing does not move the image.
 
-Reference points: TP10 1.25 V.
+Reference points: TP10 1.25 V. TP12 is the autofocus signal from CF3 after its buffer.
+
+LED LD1 (red) is driven by EOS through CF5 A7. *[S: 32]*
 
 ## Revisions
 
@@ -101,5 +105,5 @@ Reference points: TP10 1.25 V.
 |---|---|---|
 | A | 1998-01-30 | |
 | B | 1998-03-30 | |
-| C | 1998-07-30 | VR1–VR4 10 → 20 kΩ, scan gain R46 18.2 → 15.8 kΩ |
-| D | 1998 or later, date unreadable | Compensation capacitors: C9 and C12 removed, ×10 and ×100 joined, C10 and C13 1000 → 470 pF |
+| C | 1998-07-30 | VR1–VR4 10 → 20 kΩ, scan gain R46 (H) and R58 (V) 18.2 → 15.8 kΩ |
+| D | 1998, probably October to December | Compensation capacitors: C9 and C12 removed, ×10 and ×100 joined, C10 and C13 1000 → 470 pF. Filipe's board has it: C9 and C12 are empty and R46 is 15.8 kΩ *[P]* |

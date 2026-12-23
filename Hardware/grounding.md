@@ -54,6 +54,7 @@ Thickness in mm². Measure each with the mains plug out: well under 1 Ω.
 
 - The number **W312** is used twice: tank to BJ (sheet 3) and AD1 to CF13 (sheet 2). **W317** too: TM2 to TM3, and TM2 to TM3 on NP. Read the label together with the place.
 - Sheet 12 shows other wires at BJ than sheet 3: W203 joins TM3 and TM1, and W204 joins TM2 to TM3 of DH. Sheet 3 is newer and matches terminus' machine, where TM1 and TM2 carry thick wires and TM3 is empty. *[S: 3, 12; P]*
+- Sheet 11 has its own numbers for the tank: W250 from BH TM1 to the tank lug G22, and W251 and **W254** from G22 to TM10. So W254 is used twice too: sheet 3 gives it to CE TM3.
 - Sheet 39 has the TM1 to TM2 link on DH crossed out (revision A), while sheet 3 still shows it.
 - FH TM1 and TM2, CD TM1 and TM2, DH TM3 and BJ TM3 have no wire on sheet 3.
 

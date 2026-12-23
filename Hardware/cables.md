@@ -75,7 +75,7 @@ More about RS485: [bus wiring](../Communication/inter-board-bus/1-wiring.md).
 | CH2 | CE6 | Wobbler and autofocus: 5 GN, 4 RD, 3 WE, 2 BK, 1 BN |
 | CH1 | CF3 | Autofocus: 3 WE, 2 BK, 1 BN |
 | CD13 | CH11 | Scan of the automatic functions: 10 BK, 9 WE, 8 GY, 7 VT, 2 RD, 1 BN |
-| CH6 | DH19 | Blanking of the video |
+| CH6 | DH19 | **Unknown.** Named on sheet 39 only, and sheet 18 shows CH6 without a cable. Not on the board drawings |
 | NP3 | VIDEO 1, Q3 | Picture to the PC |
 | NP9 | VIDEO 2, Q5 | Picture to a monitor |
 | BJ11 | DH20 | Photomultiplier on: 3 OE +5 V, 2 RD *PMT_ON, 1 BN |

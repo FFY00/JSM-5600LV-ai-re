@@ -70,7 +70,7 @@ A board sends `F9` if the checksum is wrong or its waiting room is nearly full.
 **Two weak points:**
 
 - **If several boards refuse together, their `F9` bytes collide** and arrive as garbage. FIS V1.32 and AUTO V1.24 take any garbage at that moment as a refusal. FIS V3.14, AUTO V2.05 and the H8 boards ignore it, and the message is lost. If the `F9` bytes came cleanly one after the other, FIS V3.14 would restart the log-in and repeat the message *[E: `refused_message` in the [FIS V3.14 study](../../Boards/NP-image-memory/FIS-V3.14/README.md)]*. In the simulation here they always collided. *[F: FIS V1.32 F840D–F842B, FIS V3.14 FA4A7–FA4BC, AUTO V2.05 F94FF–F9514, HT V1.18 1340–13A6; E: `repeats_*`]*
-- **A repeated message can be carried out twice.** All boards hear it again. A board skips the copy only if it follows at once. A copy that comes after other turns is taken as new. *[F: state F2; E: `one_deaf_refuses`, `ffy00_one_deaf`: AUTO and EOS answer the same request twice]*
+- **A repeated message can be carried out twice.** All boards hear it again. A board skips the copy only if it follows directly, with no `F9` and no turn in between. A copy after an `F9` or after other turns is taken as new: a step command then moves two steps. While EOS skips a copy it still reads the bytes, and an `FA` among them drops it off the bus until the next log-in *[E: [EOS pages](../../Boards/CD-electron-optics/EOS-V1.34/README.md)]*. AUTO, HT, LV and ACU take the copy as new too: all answered twice. EVAC answered once, because it only marks a request and answers later *[E: `twice`]*. *[F: state F2; E: `one_deaf_refuses`, `ffy00_one_deaf`: AUTO and EOS answer the same request twice]*
 
 ## Start and log-in
 

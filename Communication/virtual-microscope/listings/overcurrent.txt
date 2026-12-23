@@ -1,0 +1,57 @@
+# overcurrent: The load current rises far above normal (discharge).
+
+    52.40  PC: sem_SetAccvAbs(20000)
+    52.42  bus     FIS   sends 000A  set kV code
+    52.46  bus     EOS   sends 4704  beam blanked
+    52.52  bus     EOS   sends 6000  kV change: start
+    52.57  bus     EOS   sends 4704  beam blanked
+    52.63  bus     EOS   sends 9000 0800  fast focus coil now
+    52.69  bus     EOS   sends 4804  lens reset started
+    53.19  bus     EOS   sends 1F00 001F  working distance
+    53.25  bus     EOS   sends 6800 5DF2  raw value behind the working distance
+    53.31  bus     EOS   sends 8A00 0787  stigmator X now
+    53.36  bus     EOS   sends 8B00 06B3  stigmator Y now
+    53.53  bus     FIS   sends 000A  set kV code
+    53.57  bus     EOS   sends 4704  beam blanked
+    53.63  bus     EOS   sends 6000  kV change: start
+    53.68  bus     EOS   sends 4704  beam blanked
+    53.74  bus     EOS   sends 9000 0800  fast focus coil now
+    53.79  bus     EOS   sends 4804  lens reset started
+    54.04  bus     HT    sends 800A  kV code now
+    54.33  bus     EOS   sends 1F00 001F  working distance
+    54.38  bus     EOS   sends 6800 5DF2  raw value behind the working distance
+    54.44  bus     EOS   sends 8A00 0787  stigmator X now
+    54.50  bus     EOS   sends 8B00 06B3  stigmator Y now
+    54.55  bus     HT    sends 824B  bias coarse now
+    54.60  bus     HT    sends 835F  bias fine now
+    55.60  bus     EOS   sends 4802  lens reset finished
+    55.66  bus     EOS   sends 4802  lens reset finished (again)
+    56.56  bus     EOS   sends 4702  beam on, not blanked
+    59.03  PC: sem_SetFilaAbs(80)
+    59.05  bus     FIS   sends 0150  filament setting
+    59.09  bus     HT    sends 77C0 0250  LaB6 heating
+    59.14  bus     HT    sends 8150  filament setting reached
+    59.20  bus     HT    sends 8150  filament setting reached (again)
+    59.25  bus     HT    sends 77C0 0250  LaB6 heating
+    60.40  PC: sem_SetHT(1)
+    60.42  bus     FIS   sends 4001  HT ON, up to 30 kV
+    60.44  BOARD   HT on
+    60.46  bus     HT    sends 4004  HT is on
+    60.71  bus     HT    sends 6101  filament current present
+    60.77  bus     HT    sends 6204  load current
+    61.08  bus     HT    sends 6217  load current
+    61.26  bus     HT    sends 8150  filament setting reached
+    61.41  bus     HT    sends 6225  load current
+    61.73  bus     HT    sends 6228  load current
+    66.70  PASS  HT is on
+    66.70  ----- load current very high
+    66.84  bus     HT    sends 6281  load current
+    67.16  bus     HT    sends 62F5  load current
+    67.68  BOARD   SEMMGR32.EXE tells the main window: load current too high. The main window then sends HT OFF:
+    67.68  PC: sem_SetHT(0)
+    67.69  bus     FIS   sends 4000  HT OFF
+    67.71  BOARD   HT off
+    67.73  bus     HT    sends 4002  HT is off
+    67.79  bus     HT    sends 6100  no filament current
+    73.97  BOARD   SCSI commands since: 726, of them with an error: 0
+    73.97  BOARD   HT is off, FIS tells the PC: off

@@ -1,30 +1,44 @@
 code	meaning	from	acted on by	value	answer	remarks	group
-00xx	set kV code	PC, AUTO	EOS, HT	nn = kV code	EOS: 4704, 6000, then lens reset	HT only stores it and changes at 6000	Requests to EOS (column, scan, detectors)
-04xx	gun tilt X	PC	EOS	nn	84nn		Requests to EOS (column, scan, detectors)
-05xx	gun shift X	PC	EOS	nn	85nn		Requests to EOS (column, scan, detectors)
-06xx	gun tilt Y	PC	EOS	nn	86nn		Requests to EOS (column, scan, detectors)
-07xx	gun shift Y	PC	EOS	nn	87nn		Requests to EOS (column, scan, detectors)
-0800	condenser CL1	PC	EOS	vvvv	8800		Requests to EOS (column, scan, detectors)
+00xx	set kV code	PC, AUTO	EOS, HT	nn = kV code: 00-1A = 30 to 4 kV (30 - nn), 1B-34 = 3.0 to 0.5 kV ((57 - nn) / 10), nn decimal	EOS: 4704, 6000, then lens reset	HT only stores it and changes at 6000. With FIS V3.14 PC software 5.26 sends it twice, 1.1 s apart: it waits 1 s for 80nn and HT needs 1.5 s	Requests to EOS (column, scan, detectors)
+04xx	gun tilt X	PC	EOS	nn = 00-FF, 80 = middle	84nn		Requests to EOS (column, scan, detectors)
+05xx	gun shift X	PC	EOS	nn = 00-FF, 80 = middle	85nn		Requests to EOS (column, scan, detectors)
+06xx	gun tilt Y	PC	EOS	nn = 00-FF, 80 = middle	86nn		Requests to EOS (column, scan, detectors)
+07xx	gun shift Y	PC	EOS	nn = 00-FF, 80 = middle	87nn		Requests to EOS (column, scan, detectors)
+0800	condenser CL1	PC	EOS	vvvv = 0-0FFF	8800		Requests to EOS (column, scan, detectors)
 0801	condenser CL1, relative	PC	EOS	vvvv signed	8800	only V1.34 acts	Requests to EOS (column, scan, detectors)
-0900	objective, coarse	PC	EOS	vvvv	8900		Requests to EOS (column, scan, detectors)
-0901	objective, fine	PC	EOS	vvvv	8901		Requests to EOS (column, scan, detectors)
-0A00	stigmator X	PC	EOS	vvvv	8A00		Requests to EOS (column, scan, detectors)
-0B00	stigmator Y	PC	EOS	vvvv	8B00		Requests to EOS (column, scan, detectors)
-0Cxx	dynamic focus amount	PC	EOS	nn			Requests to EOS (column, scan, detectors)
-0Dxx	magnification code	PC	EOS	nn = 00-87	8Dnn		Requests to EOS (column, scan, detectors)
-0E00	image shift X	PC	EOS	vvvv	8E00		Requests to EOS (column, scan, detectors)
+0900	objective, coarse	PC	EOS	vvvv = 0-0FFF	8900		Requests to EOS (column, scan, detectors)
+0901	objective, fine	PC	EOS	vvvv = 0-0FFF	8901		Requests to EOS (column, scan, detectors)
+0A00	stigmator X	PC	EOS	vvvv = 0-0FFF, 0800 = middle	8A00		Requests to EOS (column, scan, detectors)
+0B00	stigmator Y	PC	EOS	vvvv = 0-0FFF, 0800 = middle	8B00		Requests to EOS (column, scan, detectors)
+0Cxx	dynamic focus amount	PC	EOS	nn = 00-FF			Requests to EOS (column, scan, detectors)
+0Dxx	magnification code	PC	EOS	nn = 00-87 (table of steps, 35 x to 300,000 x)	8Dnn	EOS limits it: at most 87, and at least the smallest value for this focus setting	Requests to EOS (column, scan, detectors)
+0E00	image shift X	PC	EOS	vvvv = 0-0FFF, 0800 = middle	8E00		Requests to EOS (column, scan, detectors)
 0E01	image shift X and Y	PC	EOS	two words	8E00, 8F00	6 bytes	Requests to EOS (column, scan, detectors)
-0F00	image shift Y	PC	EOS	vvvv	8F00		Requests to EOS (column, scan, detectors)
-1000	fast focus coil	PC	EOS	vvvv	9000		Requests to EOS (column, scan, detectors)
-11xx	focus coil alignment X	PC	EOS	nn	91nn		Requests to EOS (column, scan, detectors)
-12xx	focus coil alignment Y	PC	EOS	nn	92nn		Requests to EOS (column, scan, detectors)
+0F00	image shift Y	PC	EOS	vvvv = 0-0FFF, 0800 = middle	8F00		Requests to EOS (column, scan, detectors)
+1000	fast focus coil	PC	EOS	vvvv = 0-0FFF, 0800 = middle	9000		Requests to EOS (column, scan, detectors)
+11xx	focus coil alignment X	PC	EOS	nn = 00-FF, 80 = middle	91nn		Requests to EOS (column, scan, detectors)
+12xx	focus coil alignment Y	PC	EOS	nn = 00-FF, 80 = middle	92nn		Requests to EOS (column, scan, detectors)
 1400	scan rotation, all values	PC	EOS	four words	9400	10 bytes	Requests to EOS (column, scan, detectors)
 140x	scan rotation, one value	PC	EOS	vvvv	940x	1401-1404	Requests to EOS (column, scan, detectors)
-15xx	contrast	PC	EOS	vvvv	9500		Requests to EOS (column, scan, detectors)
-16xx	brightness	PC	EOS	vvvv	9600		Requests to EOS (column, scan, detectors)
-17xx	shadow contrast	PC	EOS	vvvv	9700		Requests to EOS (column, scan, detectors)
-18xx	COMPO brightness	PC	EOS	vvvv	9800		Requests to EOS (column, scan, detectors)
-2xxx	change by a step	PC	EOS	nn signed	same as without the 2	first digit 0 + 2. HT acts on 22 and 23	Requests to EOS (column, scan, detectors)
+15xx	contrast	PC	EOS	vvvv = 0-0FFF	9500		Requests to EOS (column, scan, detectors)
+16xx	brightness	PC	EOS	vvvv = 0-0FFF	9600		Requests to EOS (column, scan, detectors)
+17xx	shadow contrast	PC	EOS	vvvv = 0-0FFF	9700		Requests to EOS (column, scan, detectors)
+18xx	COMPO brightness	PC	EOS	vvvv = 0-0FFF	9800		Requests to EOS (column, scan, detectors)
+1Cxx	backscatter brightness table	PC	AUTO	xx = 00-15, vvvv = value, signed		[BEIW1] to [BEIW3] of adjust.ini. AUTO corrects the brightness for COMPO and SHADOW with it. EOS V1.23 and V1.34 ignore them	Requests to EOS (column, scan, detectors)
+20xx	kV code, change by steps	PC	EOS	nn signed	4704, 6000, as for 00nn	HT does not know it: EOS sends 6000 and HT sets its old kV again	Requests to EOS (column, scan, detectors)
+21xx	filament, change by steps	PC		nn signed		sent by the PC library, no program reacts	Requests to EOS (column, scan, detectors)
+24xx	gun tilt X, change by steps	PC	EOS	nn signed	84nn		Requests to EOS (column, scan, detectors)
+25xx	gun shift X, change by steps	PC	EOS	nn signed	85nn		Requests to EOS (column, scan, detectors)
+26xx	gun tilt Y, change by steps	PC	EOS	nn signed	86nn		Requests to EOS (column, scan, detectors)
+27xx	gun shift Y, change by steps	PC	EOS	nn signed	87nn		Requests to EOS (column, scan, detectors)
+28xx	condenser CL1, change by steps	PC	EOS	nn signed	8800, 9500		Requests to EOS (column, scan, detectors)
+29xx	objective, change by steps	PC	EOS	nn signed	8900, 8901	4 bytes from the PC: 2910 vvvv	Requests to EOS (column, scan, detectors)
+2Axx	stigmator X, change by steps	PC	EOS	nn signed	8A00	4 bytes from the PC: 2A02 vvvv	Requests to EOS (column, scan, detectors)
+2Bxx	stigmator Y, change by steps	PC	EOS	nn signed	8B00	4 bytes from the PC: 2B02 vvvv	Requests to EOS (column, scan, detectors)
+2Cxx	dynamic focus amount, change by steps	PC	EOS	nn signed	8Cnn		Requests to EOS (column, scan, detectors)
+2Dxx	magnification, change by steps	PC	EOS	nn signed	8Dnn		Requests to EOS (column, scan, detectors)
+2Exx	image shift X, change by steps	PC	EOS	nn signed	8E00		Requests to EOS (column, scan, detectors)
+2Fxx	image shift Y, change by steps	PC	EOS	nn signed	8F00		Requests to EOS (column, scan, detectors)
 30xx	change by a step, 10	PC	EOS	nn signed	90vvvv	first digit 1 + 2	Requests to EOS (column, scan, detectors)
 31xx	change by a step, 11	PC	EOS	nn signed	91		Requests to EOS (column, scan, detectors)
 32xx	change by a step, 12	PC	EOS	nn signed	92		Requests to EOS (column, scan, detectors)
@@ -39,8 +53,8 @@ code	meaning	from	acted on by	value	answer	remarks	group
 3Exx	how to change kV	PC	EOS, AUTO	00 or 01	3E80, 3E81	after 3E01 AUTO's gun commands align only the filament	Requests to EOS (column, scan, detectors)
 3E8x	kV change method set	EOS					Requests to EOS (column, scan, detectors)
 47xx	blank the beam	PC	EOS	00 unblank, 01 blank	4702, 4704		Requests to EOS (column, scan, detectors)
-4702	beam on	EOS	AUTO				Requests to EOS (column, scan, detectors)
-4704	beam blanked, kV change going on	EOS	AUTO				Requests to EOS (column, scan, detectors)
+4702	beam on, not blanked	EOS	AUTO				Requests to EOS (column, scan, detectors)
+4704	beam blanked	EOS	AUTO				Requests to EOS (column, scan, detectors)
 4801	reset all lenses	PC	EOS		4804, 4802, 4702		Requests to EOS (column, scan, detectors)
 4811	reset the objective	PC	EOS		4814, 4812	V1.34 also 4702	Requests to EOS (column, scan, detectors)
 4802	lens reset finished	EOS					Requests to EOS (column, scan, detectors)
@@ -54,7 +68,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 4A0x	dynamic focus	PC	EOS	0 off, 1 on	4A02, 4A04		Requests to EOS (column, scan, detectors)
 4A02	dynamic focus is off	EOS					Requests to EOS (column, scan, detectors)
 4A04	dynamic focus is on	EOS					Requests to EOS (column, scan, detectors)
-4B0x	scan mode	PC, AUTO	EOS, AUTO, OPTION	0-5	4B80 + mode	V1.34 also 8 and 9	Requests to EOS (column, scan, detectors)
+4B0x	scan mode	PC, AUTO	EOS, AUTO, OPTION	0-5	4B80 + mode	V1.34 also 8 and 9. Also ends external scan, without a message to the ACU	Requests to EOS (column, scan, detectors)
 4B8x	scan mode set	EOS	AUTO	low digit = mode			Requests to EOS (column, scan, detectors)
 4Cxx	move the image	PC	EOS	direction, speed. 00 = stop	8E00, 8F00, 4CFF		Requests to EOS (column, scan, detectors)
 4CFF	image move ended	EOS					Requests to EOS (column, scan, detectors)
@@ -82,10 +96,10 @@ code	meaning	from	acted on by	value	answer	remarks	group
 5C0x	picture polarity	PC	EOS, AUTO	0 inverted, 1 normal	5C02, 5C04		Requests to EOS (column, scan, detectors)
 5C02	polarity inverted	EOS	AUTO				Requests to EOS (column, scan, detectors)
 5C04	polarity normal	EOS	AUTO				Requests to EOS (column, scan, detectors)
-6000	kV change: start	EOS	HT, OPTION		HT: 80nn, 82nn, 83nn	OPTION uses it as the sign that EOS has started	Requests to EOS (column, scan, detectors)
+6000	kV change: start	EOS	HT, OPTION		HT: 80nn, 82nn, 83nn	EOS sends it only after a kV command, not at power-on. The ACU starts its options at the first one	Requests to EOS (column, scan, detectors)
 6800	raw value behind the working distance	EOS		vvvv			Requests to EOS (column, scan, detectors)
 7202	X-ray input	PC, EOS	OPTION	vvvv = 0, 1. EOS sends it for signal 05 or 06	7202		Requests to EOS (column, scan, detectors)
-7204	automatic scan variant	PC	EOS, OPTION	vvvv = 0, 1			Requests to EOS (column, scan, detectors)
+7204	line scan variant	PC	EOS, AUTO, OPTION	vvvv: AUTO takes the high byte as number of lines (0 = endless) and the low byte as speed (0, 1)			Requests to EOS (column, scan, detectors)
 772F	EOS start-up finished	EOS					Requests to EOS (column, scan, detectors)
 7720	blank and lock	PC	EOS		4704		Requests to EOS (column, scan, detectors)
 7721	unlock the blanking	PC	EOS				Requests to EOS (column, scan, detectors)
@@ -119,13 +133,14 @@ code	meaning	from	acted on by	value	answer	remarks	group
 97xx	shadow contrast now	EOS		vvvv			Reports of the column values
 98xx	COMPO brightness now	EOS		vvvv			Reports of the column values
 1F00	working distance	EOS	AUTO	vvvv = 0.1 mm			Reports of the column values
-01xx	filament setting	PC, AUTO	HT	nn	81nn		High voltage and filament
-02xx	bias coarse	PC, AUTO	HT	nn	82nn		High voltage and filament
-03xx	bias fine	PC, AUTO	HT	nn	83nn		High voltage and filament
+01xx	filament setting	PC, AUTO	HT	nn = 00-FF, part of the full filament power	77C0 02nn, 81nn (V1.21)		High voltage and filament
+02xx	bias coarse	PC, AUTO	HT	nn = 00-FF	82nn		High voltage and filament
+03xx	bias fine	PC, AUTO	HT	nn = 00-FF	83nn		High voltage and filament
 4000	HT OFF	PC	HT		4002		High voltage and filament
-4001	HT ON, up to 30 kV	PC	HT		4004	dangerous	High voltage and filament
+4001	HT ON, up to 30 kV	PC	HT		4004	dangerous. HT V1.21 accepts it only with 2 bytes	High voltage and filament
 4002	HT is off	HT	EOS, AUTO			AUTO V2.05 also switches the LVSE relay off	High voltage and filament
 4004	HT is on	HT	EOS, AUTO			AUTO V2.05 also switches the LVSE relay on	High voltage and filament
+4008	data for EOS	PC				also 4020 and 4081, with more bytes. EOS V1.23 and V1.34 and all other programs ignore them	High voltage and filament
 40F2	host: HT not permitted	PC	EVAC			only with S2-3 ON	High voltage and filament
 40F4	host: HT permitted	PC	EVAC			only with S2-3 ON	High voltage and filament
 4101	start full gun alignment	HT	AUTO		4104, 4102	HT sends it after 6180, not the PC. Only the filament if 3E01 was sent before	High voltage and filament
@@ -146,7 +161,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 6190	filament test, second kind	PC	HT		4191 or 61FF	only V1.21	High voltage and filament
 61A0	filament test, third kind	PC	HT		41A1 or 61FF	only V1.21. PC software 4.04 never sends it	High voltage and filament
 61B0	filament test, fourth kind	PC	HT		41B1 or 61FF	only V1.21. PC software 4.04 never sends it	High voltage and filament
-61FF	filament open	HT					High voltage and filament
+61FF	filament open	HT				sent once, and only when the filament output is 80 or more	High voltage and filament
 62xx	load current	HT	AUTO	nn			High voltage and filament
 690x	collector voltage	PC	HT	0 normal, 1 low	6902, 6904	only V1.21. PC software 4.04 never sends it	High voltage and filament
 6902	collector voltage normal	HT				only V1.21	High voltage and filament
@@ -198,14 +213,16 @@ code	meaning	from	acted on by	value	answer	remarks	group
 6302	vacuum: PRE EVAC	EVAC	OPTION				Vacuum
 6303	vacuum: EVAC	EVAC	LV, OPTION				Vacuum
 6304	vacuum: HT READY	EVAC	LV, OPTION				Vacuum
+6380	valves in detail	PC		4 bytes		from sem_SetValveStatus, to all boards. No program reacts	Vacuum
 6305	vacuum: VENT	EVAC	LV, OPTION				Vacuum
 6306	vacuum: good, but airlock contact open	EVAC				stage type 1 only. HT is not ready	Vacuum
-63FF	report the vacuum state	PC	EVAC		4402 or 4404, 630x, 670x		Vacuum
+63FF	report the vacuum state	PC	EVAC		4402 or 4404, 630x, 670x	LV treats the answer 4404 as a new start of LV mode: automatic control goes off, and VV2 counts as open even when it is closed	Vacuum
 6400	no vacuum fault	EVAC					Vacuum
 64FF	report the vacuum fault	PC	EVAC		64nn		Vacuum
 64xx	vacuum fault	EVAC		nn = fault code			Vacuum
 65FF	report the switches S2	PC	EVAC		65nn		Vacuum
-65xx	switches S2	EVAC		nn, 1 = ON			Vacuum
+65xx	switches S2	EVAC		nn, 1 = ON		the PC library can also send 6500-6523 (sem_SetEvacSysType). No program reacts	Vacuum
+66xx	contrast and brightness for the exposure marker	AUTO		xx = contrast, then bb00 = brightness. Both from F8 to 08 = -8 to +8		Only in scan mode 0, every 0.7 s after 4B80. No known program uses it: not FIS, EOS, HT, EVAC, LV or ACU	Automatic functions
 670x	airlock state	EVAC		0-3			Vacuum
 7400	venting allowed	OPTION, PC	EVAC		7402		Vacuum
 7401	venting blocked	OPTION, PC	EVAC		7404		Vacuum
@@ -233,7 +250,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 7109	needle motor cut off	LV		1 cut off, 0 cleared			Low vacuum pressure
 710A	automatic control timed out	LV					Low vacuum pressure
 710B	too many reversals	LV		vvvv = target			Low vacuum pressure
-7116	needle one step	PC	LV	0001 up, 00FF down	7186	PC software 4.04 also sends 0000	Low vacuum pressure
+7116	needle one step	PC	LV	0001 up, 00FF down. Never 0000	7186	dangerous with 0000: the needle runs to an unpredictable position. PC software 4.04 sends it, 5.26 only when asked for step 0	Low vacuum pressure
 7140	write a table entry	PC	LV	entry, gauge code, needle			Low vacuum pressure
 7141	read the table	PC	LV	entry, FF = all	71C1, 71CF		Low vacuum pressure
 7142	learning run	PC, LV	LV	01 on, 00 off. From LV: 04, 02	7142		Low vacuum pressure
@@ -255,7 +272,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 5401	automatic stigmator	PC	AUTO		5404, 5402	button AUTO STIG	Automatic functions
 5402	automatic stigmator finished	AUTO					Automatic functions
 5404	automatic stigmator started	AUTO					Automatic functions
-55xx	options for automatic chains	PC	AUTO				Automatic functions
+55xx	options for automatic chains	PC	AUTO	bits: 80 contrast around focus, 20 contrast with stigmator, 10 focus before stigmator, 08 contrast after a kV change, 04 focus after a kV change, 02 contrast before a photo, 01 focus before a photo		Lines ACB and AFD in [AFD], [ASD], [ACCV], [PHOTO] of seminfo.ini, all OFF by default	Automatic functions
 56xx	picture freeze	PC		00 off, 01 on		no board does anything visible with it. FIS freezes by its own SCSI command	Automatic functions
 5900	line scan off	PC	AUTO		5902		Automatic functions
 5901	line scan on	PC	AUTO, EOS		5904, 6Bnn	EOS prepares the automatic scan	Automatic functions
@@ -268,7 +285,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 5D01	give me the outputs	AUTO	EOS		5D04		Automatic functions
 5D02	EOS has the outputs	EOS	AUTO			AUTO waits for this	Automatic functions
 5D04	AUTO has the outputs	EOS	AUTO			AUTO waits for this	Automatic functions
-5E0x	automatic functions before a photo	PC	AUTO	1 focus, 2 contrast, 3 both	5E04, 5E02		Automatic functions
+5E0x	automatic functions before a photo	PC	AUTO	x is not used	5E04, 5E02	Bits 01 and 02 of the last 55xx decide what runs. With both 0 nothing runs, but the answers still come	Automatic functions
 5E02	photo functions finished	AUTO				same code as a request	Automatic functions
 5E04	photo functions started	AUTO					Automatic functions
 6Bxx	line scan data	AUTO		line, block, 16 samples		18 or more bytes	Automatic functions
@@ -278,8 +295,9 @@ code	meaning	from	acted on by	value	answer	remarks	group
 6E0A	last contrast search curve	PC, AUTO	AUTO	0001 = send it	6E08 to 6E12	only V2.05. 0004 start and 0002 end come from AUTO. PC software 4.04 never sends it	Automatic functions
 6Exx	dump of internal values	PC, AUTO	AUTO				Automatic functions
 1E0x	calibration value	PC	EOS, AUTO	EOS 00-04 and 08-0B, AUTO 05-07 and 0C-0F	1E8x	V1.34 also answers 08-0B	Calibration
-1E1x	calibration run	PC	AUTO	10 bias, 12 focus, 13 video, 14 Z sensor, 15 and 16 wobble	1E1x		Calibration
+1E1x	calibration run	PC	AUTO	10 bias, 12 contrast then focus sweep, 13 video, 14 Z sensor, 15 and 16 wobble	1E1x	1E10 0001 kkuu: kk = kV code (only 00 05 0A 0F 14 19 1B 20 25 2A 2F have a start value), uu = wanted load current in uA. 1E14 1401 needs the stage at 20 mm: elsewhere it stores offset 00 and still reports success. 1E14 3001 never changes anything	Calibration
 1E8x	calibration value set	EOS, AUTO					Calibration
+1E0F	measure contrast and average	PC	AUTO		1E8F ccaa	cc = contrast, aa = average. After a good automatic contrast about 32 and 80 (hexadecimal)	Calibration
 1F01	bias table entry, tungsten	PC, HT	HT, AUTO	three words	1F01	8 bytes	Calibration
 1F02	store the bias, tungsten	PC	HT		1F01		Calibration
 1F0A	bias table entry, LaB6	PC, HT	HT	three words	1F0A	8 bytes	Calibration
@@ -320,13 +338,28 @@ code	meaning	from	acted on by	value	answer	remarks	group
 74FF	option present: VSITF	OPTION					Accessories (ACU board, address 32)
 75FF	option present: ESITF	OPTION					Accessories (ACU board, address 32)
 76FF	option present: DMASW	OPTION					Accessories (ACU board, address 32)
-990x	area X limits	PC	OPTION	vvvv			Accessories (ACU board, address 32)
-9A0x	area Y limits	PC	OPTION	vvvv			Accessories (ACU board, address 32)
+990x	area X limits	PC	OPTION, PRD	vvvv			Accessories (ACU board, address 32)
+9A0x	area Y limits	PC	OPTION, PRD	vvvv			Accessories (ACU board, address 32)
+7001	start the photo	PC					Photo unit (PRD, address 30, optional)
+7010	adjustment cursor off	PC					Photo unit (PRD, address 30, optional)
+7011	adjustment cursor on	PC					Photo unit (PRD, address 30, optional)
+702x	which adjustment cursor	PC		0-6 and F			Photo unit (PRD, address 30, optional)
+7030	merge text into the picture	PC					Photo unit (PRD, address 30, optional)
+7031	photo unit: start of a new picture	PC				sent at every change of the scan or freeze. The name is inferred	Photo unit (PRD, address 30, optional)
+7038	clear the text	PC					Photo unit (PRD, address 30, optional)
+7040	one character on the picture	PC		character, column, row as three words			Photo unit (PRD, address 30, optional)
+7050	what the photo shows	PC		bits: 01 title, 02 number, 04 micron bar, 08 magnification, 10 kV, 40 count up, 80 background			Photo unit (PRD, address 30, optional)
+7060	photo number	PC		4 characters			Photo unit (PRD, address 30, optional)
+7061	title	PC		10 characters			Photo unit (PRD, address 30, optional)
+7062	date	PC		9 characters			Photo unit (PRD, address 30, optional)
+707x	data of a numbering unit (PNU)	PC				from sem_SetPnuData	Photo unit (PRD, address 30, optional)
 6F00	report your version (AUTO)	PC	AUTO		EF21	PC software 5.26 asks all versions last at its start, 4.04 first	Versions
 6F22	report your version	PC	EOS		EF22		Versions
 6F24	report your version	PC	HT		EF24		Versions
 6F25	report your version	PC	EVAC		EF25		Versions
+6F30	report your version	PC				to PRD. AUTO answers it	Versions
 6F31	report your version	PC	LV		EF31		Versions
 6F32	report your version	PC	OPTION		EF32		Versions
+6F33	report your version	PC				to LBG. AUTO answers it	Versions
 6Fxx	report your version	PC	AUTO		EF21	AUTO answers every 6F, also those meant for other boards	Versions
 EFxx	version	all		nn = address, version, date		8 bytes	Versions

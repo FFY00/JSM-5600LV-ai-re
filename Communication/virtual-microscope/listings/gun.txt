@@ -1,0 +1,383 @@
+# gun: Automatic gun functions: filament saturation, tilt and shift, with the invented gun.
+
+    52.40  PC: sem_SetAccvAbs(20000)
+    52.42  bus     FIS   sends 000A  set kV code
+    52.46  bus     EOS   sends 4704  beam blanked
+    52.52  bus     EOS   sends 6000  kV change: start
+    52.57  bus     EOS   sends 4704  beam blanked
+    52.63  bus     EOS   sends 9000 0800  fast focus coil now
+    52.69  bus     EOS   sends 4804  lens reset started
+    53.19  bus     EOS   sends 1F00 001F  working distance
+    53.25  bus     EOS   sends 6800 5DF2  raw value behind the working distance
+    53.31  bus     EOS   sends 8A00 0787  stigmator X now
+    53.36  bus     EOS   sends 8B00 06B3  stigmator Y now
+    53.53  bus     FIS   sends 000A  set kV code
+    53.57  bus     EOS   sends 4704  beam blanked
+    53.63  bus     EOS   sends 6000  kV change: start
+    53.68  bus     EOS   sends 4704  beam blanked
+    53.74  bus     EOS   sends 9000 0800  fast focus coil now
+    53.79  bus     EOS   sends 4804  lens reset started
+    54.04  bus     HT    sends 800A  kV code now
+    54.33  bus     EOS   sends 1F00 001F  working distance
+    54.38  bus     EOS   sends 6800 5DF2  raw value behind the working distance
+    54.44  bus     EOS   sends 8A00 0787  stigmator X now
+    54.50  bus     EOS   sends 8B00 06B3  stigmator Y now
+    54.55  bus     HT    sends 824B  bias coarse now
+    54.60  bus     HT    sends 835F  bias fine now
+    55.60  bus     EOS   sends 4802  lens reset finished
+    55.66  bus     EOS   sends 4802  lens reset finished (again)
+    56.56  bus     EOS   sends 4702  beam on, not blanked
+    59.03  PC: sem_SetFilaAbs(80)
+    59.05  bus     FIS   sends 0150  filament setting
+    59.09  bus     HT    sends 77C0 0250  LaB6 heating
+    59.14  bus     HT    sends 8150  filament setting reached
+    59.20  bus     HT    sends 8150  filament setting reached (again)
+    59.25  bus     HT    sends 77C0 0250  LaB6 heating
+    60.40  PC: sem_SetHT(1)
+    60.42  bus     FIS   sends 4001  HT ON, up to 30 kV
+    60.44  BOARD   HT on
+    60.46  bus     HT    sends 4004  HT is on
+    60.71  bus     HT    sends 6101  filament current present
+    60.77  bus     HT    sends 6204  load current
+    61.08  bus     HT    sends 6217  load current
+    61.26  bus     HT    sends 8150  filament setting reached
+    61.41  bus     HT    sends 6225  load current
+    61.73  bus     HT    sends 6228  load current
+    66.70  PASS  HT is on
+    66.70  ----- sem_StartAFS
+    66.70  PC: sem_StartAFS()
+    66.73  bus     FIS   sends 5601  picture freeze
+    66.78  bus     FIS   sends 61A0  filament test, third kind
+    67.18  bus     HT    sends 6231  load current
+    67.50  bus     HT    sends 6241  load current
+    67.62  bus     HT    sends 81A0  filament setting reached
+    67.80  bus     HT    sends 624E  load current
+    69.43  bus     HT    sends 6241  load current
+    69.74  bus     HT    sends 6231  load current
+    69.80  bus     HT    sends 8150  filament setting reached
+    69.95  bus     HT    sends 41A1  start filament alignment, answer to 61A0
+    69.98  bus     AUTO  sends 5D01  give me the outputs
+    70.03  bus     EOS   sends 5D04  AUTO has the outputs
+    70.06  bus     AUTO  sends 41A4  filament alignment started
+    70.10  bus     HT    sends 6228  load current
+    70.14  bus     AUTO  sends 5D01  give me the outputs
+    70.18  bus     EOS   sends 5D04  AUTO has the outputs
+    70.24  bus     AUTO  sends 01C8  filament setting
+    70.29  bus     HT    sends 77C0 02C8  LaB6 heating
+    70.34  bus     HT    sends 81C8  filament setting reached
+    70.69  bus     HT    sends 6234  load current
+    71.00  bus     HT    sends 6244  load current
+    71.35  bus     HT    sends 6254  load current
+    71.50  bus     HT    sends 81C8  filament setting reached
+    71.65  bus     HT    sends 6261  load current
+    71.97  bus     HT    sends 6264  load current
+    72.40  bus     log-in wanted (FA)
+           (1 times more)
+    89.56  bus     AUTO  sends 01C8  filament setting
+    89.60  bus     HT    sends 77C0 02C8  LaB6 heating
+    89.66  bus     HT    sends 81C8  filament setting reached
+    89.71  bus     HT    sends 81C8  filament setting reached (again)
+    89.94  bus     AUTO  sends 01C6  filament setting
+    89.98  bus     HT    sends 77C0 02C6  LaB6 heating
+    90.04  bus     HT    sends 81C6  filament setting reached
+    90.09  bus     HT    sends 81C6  filament setting reached (again)
+    90.35  bus     AUTO  sends 01C4  filament setting
+    90.40  bus     HT    sends 77C0 02C4  LaB6 heating
+    90.45  bus     HT    sends 81C4  filament setting reached
+    90.51  bus     HT    sends 81C4  filament setting reached (again)
+    90.77  bus     AUTO  sends 01C2  filament setting
+    90.81  bus     HT    sends 77C0 02C2  LaB6 heating
+    90.87  bus     HT    sends 81C2  filament setting reached
+    90.92  bus     HT    sends 81C2  filament setting reached (again)
+    90.98  bus     HT    sends 6261  load current
+    91.17  bus     AUTO  sends 01C0  filament setting
+    91.22  bus     HT    sends 77C0 02C0  LaB6 heating
+    91.27  bus     HT    sends 81C0  filament setting reached
+    91.58  bus     AUTO  sends 01BE  filament setting
+    91.62  bus     HT    sends 77C0 02BE  LaB6 heating
+    91.68  bus     HT    sends 81BE  filament setting reached
+    91.73  bus     HT    sends 81BE  filament setting reached (again)
+    91.98  bus     AUTO  sends 01BC  filament setting
+    92.02  bus     HT    sends 77C0 02BC  LaB6 heating
+    92.08  bus     HT    sends 81BC  filament setting reached
+    92.13  bus     HT    sends 81BC  filament setting reached (again)
+    92.19  bus     HT    sends 625E  load current
+    92.38  bus     AUTO  sends 01BA  filament setting
+    92.42  bus     HT    sends 77C0 02BA  LaB6 heating
+    92.48  bus     HT    sends 81BA  filament setting reached
+    92.53  bus     HT    sends 81BA  filament setting reached (again)
+    92.78  bus     AUTO  sends 01B8  filament setting
+    92.82  bus     HT    sends 77C0 02B8  LaB6 heating
+    92.88  bus     HT    sends 81B8  filament setting reached
+    92.93  bus     HT    sends 81B8  filament setting reached (again)
+    93.19  bus     AUTO  sends 01B6  filament setting
+    93.23  bus     HT    sends 77C0 02B6  LaB6 heating
+    93.29  bus     HT    sends 81B6  filament setting reached
+    93.34  bus     HT    sends 81B6  filament setting reached (again)
+    93.43  bus     HT    sends 625B  load current
+    93.59  bus     AUTO  sends 01B4  filament setting
+    93.63  bus     HT    sends 77C0 02B4  LaB6 heating
+    93.69  bus     HT    sends 81B4  filament setting reached
+    93.75  bus     HT    sends 81B4  filament setting reached (again)
+    94.01  bus     AUTO  sends 01B2  filament setting
+    94.05  bus     HT    sends 77C0 02B2  LaB6 heating
+    94.11  bus     HT    sends 81B2  filament setting reached
+    94.16  bus     HT    sends 81B2  filament setting reached (again)
+    94.39  bus     AUTO  sends 01B0  filament setting
+    94.43  bus     HT    sends 77C0 02B0  LaB6 heating
+    94.49  bus     HT    sends 81B0  filament setting reached
+    94.54  bus     HT    sends 81B0  filament setting reached (again)
+    94.73  bus     HT    sends 6258  load current
+    94.79  bus     AUTO  sends 01AE  filament setting
+    94.84  bus     HT    sends 77C0 02AE  LaB6 heating
+    94.89  bus     HT    sends 81AE  filament setting reached
+    95.21  bus     AUTO  sends 01AC  filament setting
+    95.25  bus     HT    sends 77C0 02AC  LaB6 heating
+    95.31  bus     HT    sends 81AC  filament setting reached
+    95.36  bus     HT    sends 81AC  filament setting reached (again)
+    95.62  bus     AUTO  sends 01AA  filament setting
+    95.66  bus     HT    sends 77C0 02AA  LaB6 heating
+    95.72  bus     HT    sends 81AA  filament setting reached
+    95.78  bus     HT    sends 81AA  filament setting reached (again)
+    95.83  bus     HT    sends 6255  load current
+    96.03  bus     AUTO  sends 01A8  filament setting
+    96.07  bus     HT    sends 77C0 02A8  LaB6 heating
+    96.13  bus     HT    sends 81A8  filament setting reached
+    96.18  bus     HT    sends 81A8  filament setting reached (again)
+    96.41  bus     AUTO  sends 01A6  filament setting
+    96.45  bus     HT    sends 77C0 02A6  LaB6 heating
+    96.51  bus     HT    sends 81A6  filament setting reached
+    96.56  bus     HT    sends 81A6  filament setting reached (again)
+    96.82  bus     AUTO  sends 01A4  filament setting
+    96.87  bus     HT    sends 77C0 02A4  LaB6 heating
+    96.92  bus     HT    sends 81A4  filament setting reached
+    96.98  bus     HT    sends 81A4  filament setting reached (again)
+    97.03  bus     HT    sends 6252  load current
+    97.23  bus     AUTO  sends 01A2  filament setting
+    97.27  bus     HT    sends 77C0 02A2  LaB6 heating
+    97.33  bus     HT    sends 81A2  filament setting reached
+    97.38  bus     HT    sends 81A2  filament setting reached (again)
+    97.64  bus     AUTO  sends 01A0  filament setting
+    97.69  bus     HT    sends 77C0 02A0  LaB6 heating
+    97.74  bus     HT    sends 81A0  filament setting reached
+    97.80  bus     HT    sends 81A0  filament setting reached (again)
+    98.05  bus     AUTO  sends 019E  filament setting
+    98.09  bus     HT    sends 77C0 029E  LaB6 heating
+    98.15  bus     HT    sends 819E  filament setting reached
+    98.20  bus     HT    sends 819E  filament setting reached (again)
+    98.26  bus     HT    sends 624F  load current
+    98.45  bus     AUTO  sends 019C  filament setting
+    98.49  bus     HT    sends 77C0 029C  LaB6 heating
+    98.54  bus     HT    sends 819C  filament setting reached
+    98.60  bus     HT    sends 819C  filament setting reached (again)
+    98.85  bus     AUTO  sends 019A  filament setting
+    98.89  bus     HT    sends 77C0 029A  LaB6 heating
+    98.95  bus     HT    sends 819A  filament setting reached
+    99.00  bus     HT    sends 819A  filament setting reached (again)
+    99.26  bus     AUTO  sends 0198  filament setting
+    99.31  bus     HT    sends 77C0 0298  LaB6 heating
+    99.36  bus     HT    sends 8198  filament setting reached
+    99.42  bus     HT    sends 8198  filament setting reached (again)
+    99.51  bus     HT    sends 624C  load current
+    99.67  bus     AUTO  sends 0196  filament setting
+    99.71  bus     HT    sends 77C0 0296  LaB6 heating
+    99.77  bus     HT    sends 8196  filament setting reached
+    99.82  bus     HT    sends 8196  filament setting reached (again)
+   100.05  bus     AUTO  sends 0194  filament setting
+   100.09  bus     HT    sends 77C0 0294  LaB6 heating
+   100.15  bus     HT    sends 8194  filament setting reached
+   100.21  bus     HT    sends 8194  filament setting reached (again)
+   100.45  bus     AUTO  sends 0192  filament setting
+   100.50  bus     HT    sends 77C0 0292  LaB6 heating
+   100.55  bus     HT    sends 8192  filament setting reached
+   100.61  bus     HT    sends 8192  filament setting reached (again)
+   100.79  bus     HT    sends 6249  load current
+   100.86  bus     AUTO  sends 0190  filament setting
+   100.90  bus     HT    sends 77C0 0290  LaB6 heating
+   100.96  bus     HT    sends 8190  filament setting reached
+   101.01  bus     HT    sends 8190  filament setting reached (again)
+   101.27  bus     AUTO  sends 018E  filament setting
+   101.32  bus     HT    sends 77C0 028E  LaB6 heating
+   101.37  bus     HT    sends 818E  filament setting reached
+   101.43  bus     HT    sends 818E  filament setting reached (again)
+   101.69  bus     AUTO  sends 018C  filament setting
+   101.73  bus     HT    sends 77C0 028C  LaB6 heating
+   101.79  bus     HT    sends 818C  filament setting reached
+   101.84  bus     HT    sends 818C  filament setting reached (again)
+   101.90  bus     HT    sends 6246  load current
+   102.09  bus     AUTO  sends 018A  filament setting
+   102.14  bus     HT    sends 77C0 028A  LaB6 heating
+   102.19  bus     HT    sends 818A  filament setting reached
+   102.25  bus     HT    sends 818A  filament setting reached (again)
+   102.48  bus     AUTO  sends 0188  filament setting
+   102.52  bus     HT    sends 77C0 0288  LaB6 heating
+   102.58  bus     HT    sends 8188  filament setting reached
+   102.63  bus     HT    sends 8188  filament setting reached (again)
+   102.91  bus     AUTO  sends 0186  filament setting
+   102.95  bus     HT    sends 77C0 0286  LaB6 heating
+   103.01  bus     HT    sends 8186  filament setting reached
+   103.07  bus     HT    sends 8186  filament setting reached (again)
+   103.12  bus     HT    sends 6243  load current
+   103.32  bus     AUTO  sends 0184  filament setting
+   103.36  bus     HT    sends 77C0 0284  LaB6 heating
+   103.42  bus     HT    sends 8184  filament setting reached
+   103.48  bus     HT    sends 8184  filament setting reached (again)
+   103.74  bus     AUTO  sends 0182  filament setting
+   103.79  bus     HT    sends 77C0 0282  LaB6 heating
+   103.85  bus     HT    sends 8182  filament setting reached
+   103.90  bus     HT    sends 8182  filament setting reached (again)
+   104.14  bus     AUTO  sends 0180  filament setting
+   104.18  bus     HT    sends 77C0 0280  LaB6 heating
+   104.24  bus     HT    sends 8180  filament setting reached
+   104.30  bus     HT    sends 8180  filament setting reached (again)
+   104.35  bus     HT    sends 6240  load current
+   104.55  bus     AUTO  sends 017E  filament setting
+   104.59  bus     HT    sends 77C0 027E  LaB6 heating
+   104.65  bus     HT    sends 817E  filament setting reached
+   104.71  bus     HT    sends 817E  filament setting reached (again)
+   104.94  bus     AUTO  sends 017C  filament setting
+   104.98  bus     HT    sends 77C0 027C  LaB6 heating
+   105.04  bus     HT    sends 817C  filament setting reached
+   105.10  bus     HT    sends 817C  filament setting reached (again)
+   105.38  bus     AUTO  sends 017A  filament setting
+   105.43  bus     HT    sends 77C0 027A  LaB6 heating
+   105.49  bus     HT    sends 817A  filament setting reached
+   105.54  bus     HT    sends 817A  filament setting reached (again)
+   105.60  bus     HT    sends 623D  load current
+   105.80  bus     AUTO  sends 0178  filament setting
+   105.84  bus     HT    sends 77C0 0278  LaB6 heating
+   105.90  bus     HT    sends 8178  filament setting reached
+   105.96  bus     HT    sends 8178  filament setting reached (again)
+   106.19  bus     AUTO  sends 0176  filament setting
+   106.23  bus     HT    sends 77C0 0276  LaB6 heating
+   106.29  bus     HT    sends 8176  filament setting reached
+   106.37  bus     HT    sends 8176  filament setting reached (again)
+   106.60  bus     AUTO  sends 0174  filament setting
+   106.64  bus     HT    sends 77C0 0274  LaB6 heating
+   106.70  bus     HT    sends 8174  filament setting reached
+   106.76  bus     HT    sends 8174  filament setting reached (again)
+   106.88  bus     HT    sends 623A  load current
+   107.02  bus     AUTO  sends 0172  filament setting
+   107.06  bus     HT    sends 77C0 0272  LaB6 heating
+   107.12  bus     HT    sends 8172  filament setting reached
+   107.17  bus     HT    sends 8172  filament setting reached (again)
+   107.41  bus     AUTO  sends 0170  filament setting
+   107.45  bus     HT    sends 77C0 0270  LaB6 heating
+   107.51  bus     HT    sends 8170  filament setting reached
+   107.57  bus     HT    sends 8170  filament setting reached (again)
+   107.80  bus     AUTO  sends 016E  filament setting
+   107.84  bus     HT    sends 77C0 026E  LaB6 heating
+   107.90  bus     HT    sends 816E  filament setting reached
+   107.96  bus     HT    sends 6237  load current
+   108.01  bus     HT    sends 816E  filament setting reached
+   108.23  bus     AUTO  sends 016C  filament setting
+   108.28  bus     HT    sends 77C0 026C  LaB6 heating
+   108.33  bus     HT    sends 816C  filament setting reached
+   108.39  bus     HT    sends 816C  filament setting reached (again)
+   108.52  bus     AUTO  sends 016A  filament setting
+   108.57  bus     HT    sends 77C0 026A  LaB6 heating
+   108.60  bus     AUTO  sends 016A  filament setting
+   108.65  bus     HT    sends 816A  filament setting reached
+   108.68  bus     AUTO  sends 8800 0FFF  condenser now
+   108.73  bus     HT    sends 816A  filament setting reached
+   108.78  bus     HT    sends 77C0 026A  LaB6 heating
+   108.84  bus     HT    sends 816A  filament setting reached
+   114.96  bus     AUTO  sends 9500 0860  contrast now
+   115.01  bus     AUTO  sends 9600 076E  brightness now
+   115.07  bus     AUTO  sends 9500 0860  contrast now
+   115.13  bus     AUTO  sends 9600 076E  brightness now
+   115.18  bus     AUTO  sends 5D00  give the outputs back
+   115.23  bus     EOS   sends 5D02  EOS has the outputs
+   115.26  bus     AUTO  sends 4B01  scan mode
+   115.31  bus     EOS   sends 4B81  scan mode set
+   115.34  bus     AUTO  sends 41A2  filament alignment finished
+   115.39  bus     FIS   sends 5600  picture freeze
+   115.45  bus     FIS   sends 7031  photo unit: start of a new picture
+   115.67  bus     FIS   sends 5103  backscatter segments and gain
+   115.71  bus     EOS   sends 5183  backscatter gain set
+   115.75  bus     FIS   sends 4B01  scan mode
+   115.79  bus     EOS   sends 4B81  scan mode set
+   115.82  bus     FIS   sends 5600  picture freeze
+   119.44  BOARD   filament 106, tilt 128 128, shift 128 128, beam now 0.92
+   119.44  ----- sem_StartAGA
+   119.44  PC: sem_StartAGA()
+   119.47  bus     FIS   sends 5601  picture freeze
+   119.53  bus     FIS   sends 61B0  filament test, fourth kind
+   120.00  bus     HT    sends 6243  load current
+   120.12  bus     HT    sends 81A0  filament setting reached
+   120.33  bus     HT    sends 624F  load current
+   121.92  bus     HT    sends 6242  load current
+   122.04  bus     HT    sends 816A  filament setting reached
+   122.26  bus     HT    sends 41B1  start gun tilt and shift alignment, answer to 61B0
+   122.31  bus     HT    sends 6235  load current
+   122.41  bus     AUTO  sends 5D01  give me the outputs
+   122.46  bus     EOS   sends 5D04  AUTO has the outputs
+   122.49  bus     AUTO  sends 41B4  gun tilt and shift started
+   216.96  bus     AUTO  sends 5B04  end of gun alignment
+   217.01  bus     AUTO  sends 8488  gun tilt X now
+   219.77  bus     AUTO  sends 867A  gun tilt Y now
+   222.60  bus     AUTO  sends 8585  gun shift X now
+   225.41  bus     AUTO  sends 8787  gun shift Y now
+   228.20  bus     AUTO  sends 8800 0FFF  condenser now
+   234.40  bus     AUTO  sends 9500 0840  contrast now
+   234.45  bus     AUTO  sends 9600 075E  brightness now
+   234.51  bus     AUTO  sends 9500 0840  contrast now
+   234.56  bus     AUTO  sends 9600 075E  brightness now
+   234.62  bus     AUTO  sends 5D00  give the outputs back
+   234.67  bus     EOS   sends 5D02  EOS has the outputs
+   234.70  bus     AUTO  sends 4B01  scan mode
+   234.75  bus     EOS   sends 4B81  scan mode set
+   234.78  bus     AUTO  sends 41B2  gun tilt and shift finished
+   234.80  bus     FIS   sends 5600  picture freeze
+   234.86  bus     FIS   sends 7031  photo unit: start of a new picture
+   235.11  bus     FIS   sends 5103  backscatter segments and gain
+   235.15  bus     EOS   sends 5183  backscatter gain set
+   235.19  bus     FIS   sends 4B01  scan mode
+   235.23  bus     EOS   sends 4B81  scan mode set
+   235.26  bus     FIS   sends 5600  picture freeze
+   238.89  BOARD   filament 106, tilt 136 122, shift 133 135, beam now 1.00
+   238.89  ----- sem_StartAGC
+   238.89  PC: sem_StartAGC()
+   238.94  bus     FIS   sends 5601  picture freeze
+   238.99  bus     FIS   sends 6180  filament test
+   239.43  bus     HT    sends 6241  load current
+   239.59  bus     HT    sends 81A0  filament setting reached
+   239.78  bus     HT    sends 624E  load current
+   241.37  bus     HT    sends 6248  load current
+   241.62  bus     HT    sends 816A  filament setting reached
+   241.68  bus     HT    sends 6239  load current
+   241.80  bus     HT    sends 4101  start full gun alignment
+   241.84  bus     AUTO  sends 5D01  give me the outputs
+   241.89  bus     EOS   sends 5D04  AUTO has the outputs
+   241.91  bus     AUTO  sends 4104  gun alignment started
+   241.97  bus     AUTO  sends 5D00  give the outputs back
+   242.01  bus     HT    sends 6235  load current
+   242.04  bus     EOS   sends 5D02  EOS has the outputs
+   242.07  bus     AUTO  sends 0000  set kV code
+   242.12  bus     EOS   sends 4704  beam blanked
+   242.17  bus     EOS   sends 6000  kV change: start
+   242.23  bus     EOS   sends 4704  beam blanked
+   242.28  bus     EOS   sends 9000 0800  fast focus coil now
+   242.34  bus     EOS   sends 4804  lens reset started
+   242.85  bus     EOS   sends 1F00 002D  working distance
+   242.91  bus     EOS   sends 6800 4F10  raw value behind the working distance
+   242.97  bus     EOS   sends 8A00 0800  stigmator X now
+   243.02  bus     EOS   sends 8B00 0800  stigmator Y now
+   243.71  bus     HT    sends 8000  kV code now
+   243.77  bus     HT    sends 816A  filament setting reached
+   244.13  bus     EOS   sends 4802  lens reset finished
+   244.18  bus     EOS   sends 4802  lens reset finished (again)
+   244.23  bus     HT    sends 8263  bias coarse now
+   244.29  bus     HT    sends 837D  bias fine now
+   245.09  bus     EOS   sends 4702  beam on, not blanked
+   245.15  bus     AUTO  sends 5D01  give me the outputs
+   245.20  bus     EOS   sends 5D04  AUTO has the outputs
+   248.65  bus     AUTO  sends 01C8  filament setting
+   248.70  bus     HT    sends 77C0 02C8  LaB6 heating
+   248.76  bus     HT    sends 81C8  filament setting reached
+   248.86  BOARD   filament 200, tilt 128 128, shift 128 128, beam now 0.92
+   248.86  PC: sem_SetHT(0)
+   248.89  bus     FIS   sends 4000  HT OFF
+   248.91  BOARD   HT off
+   248.93  bus     HT    sends 4002  HT is off
+   248.99  bus     HT    sends 6100  no filament current

@@ -20,7 +20,7 @@ NAMES = os.path.join(HERE, '..', 'Communication', 'inter-board-bus', 'messages.t
 BOARD = {0x20: 'FIS', 0x21: 'AUTO', 0x22: 'EOS', 0x23: 'PANEL', 0x24: 'HT', 0x25: 'EVAC',
          0x30: 'PRD', 0x31: 'LV', 0x32: 'OPTION', 0x33: 'LBG'}
 Item = namedtuple('Item', 't kind text data')    # kind: token message refused reset search found order noise
-MAXLEN = 64
+MAXLEN = 140       # a normal message has at most 24 bytes. The HT board can send one of 131, see 3-messages.md
 
 
 def board(a): return BOARD.get(a, '%02X' % a)

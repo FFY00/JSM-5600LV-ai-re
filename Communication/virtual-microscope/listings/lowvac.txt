@@ -1,0 +1,217 @@
+# lowvac: Low vacuum: change over, pressures, HT on, back to high vacuum.
+
+    52.40  ----- low vacuum
+    52.40  PC: sem_SetVacuumMode(1)
+    52.42  bus     FIS   sends 4401  low vacuum mode
+    52.43  BOARD   state = EVAC LOCK
+    52.43  BOARD   READY off
+    52.45  bus     EVAC  sends 4404  vacuum mode is low
+    52.47  BOARD   LV board in LV on
+    52.49  bus     FIS   sends 5C00  picture polarity
+    52.52  bus     LV    sends 7100 0002  pressure control manual or automatic
+    52.56  bus     EOS   sends 5C02  polarity inverted
+    52.60  bus     FIS   sends 1700 0A7E  shadow contrast
+    52.64  bus     EOS   sends 9700 0A7E  shadow contrast now
+    52.68  bus     FIS   sends 4F04  choose the signal
+    52.72  bus     EOS   sends 5004  backscatter shadow is on
+    52.77  bus     EOS   sends 4F84  signal chosen
+    52.81  bus     FIS   sends 0800 0FFF  condenser CL1
+    52.85  bus     EOS   sends 8800 0FFF  condenser now
+    52.89  bus     FIS   sends 5101  backscatter segments and gain
+    52.93  bus     EOS   sends 5181  backscatter gain set
+    52.96  bus     FIS   sends 5105  backscatter segments and gain
+    53.01  bus     EOS   sends 5185  backscatter gain set
+    53.04  bus     FIS   sends 1500 0800  contrast
+    53.09  bus     EOS   sends 9500 0800  contrast now
+    53.12  bus     FIS   sends 1600 0800  brightness
+    53.17  bus     EOS   sends 9600 0800  brightness now
+    53.20  bus     FIS   sends 1800 052E  COMPO brightness
+    53.25  bus     EOS   sends 9800 052E  COMPO brightness now
+    53.28  bus     FIS   sends 5600  picture freeze
+    53.33  bus     FIS   sends 7031  photo unit: start of a new picture
+    53.58  bus     FIS   sends 5105  backscatter segments and gain
+    53.62  bus     EOS   sends 5185  backscatter gain set
+    53.66  bus     FIS   sends 4B01  scan mode
+    53.70  bus     EOS   sends 4B81  scan mode set
+    53.76  bus     FIS   sends 1800 052E  COMPO brightness
+    53.81  bus     EOS   sends 9800 052E  COMPO brightness now
+    53.84  bus     FIS   sends 1800 052E  COMPO brightness
+    53.89  bus     EOS   sends 9800 052E  COMPO brightness now
+    56.47  BOARD   VV4 off
+    57.07  BOARD   V7 off
+    57.41  BOARD   VV1 open off
+    57.78  BOARD   V1 off
+    58.03  BOARD   V4 open off
+    59.91  BOARD   FT1 off
+    59.91  BOARD   state = LV PRE EVAC
+    59.91  BOARD   LV mode = 1
+    59.93  bus     EVAC  sends 6302  vacuum: PRE EVAC
+    60.92  BOARD   V2 on
+    61.02  BOARD   V3 on
+    61.12  BOARD   VV3 on
+    63.25  BOARD   state = LV PRE EVAC LOCK
+    64.25  BOARD   V3 off
+    64.45  BOARD   V2 off
+    64.56  BOARD   VV3 off
+    66.68  BOARD   state = LV EVAC
+    66.68  bus     EVAC  sends 6303  vacuum: EVAC
+    68.80  BOARD   VV3 on
+    68.90  BOARD   VV2 on
+    69.00  BOARD   V7 on
+    69.02  bus     EVAC  sends 7104 0082  air inlet valve VV2
+    69.06  BOARD   V4 open on
+    78.20  BOARD   V1 on
+    90.43  BOARD   READY on
+    90.43  PASS  HT READY in low vacuum
+    90.43  bus     EVAC  sends 6304  vacuum: HT READY
+    90.48  bus     LV    sends 7107 0007  chamber pressure
+    94.17  ----- 30 Pa
+    94.17  PC: sem_SetPressureAdjMode(1)
+    94.17  PC: sem_SetPressureAuto(30)
+    94.17  PC: sem_StartSearch()
+    94.17  bus     FIS   sends 7100 0001  pressure control manual or automatic
+    94.20  bus     LV    sends 7100 0004  pressure control manual or automatic
+    94.25  bus     FIS   sends 7105 001E  target pressure
+    94.28  bus     LV    sends 7185 001E  target pressure accepted
+    94.33  bus     FIS   sends 7101 0001  pressure search
+    94.36  bus     LV    sends 7108 0001  pressure direction
+    94.42  bus     LV    sends 7101 0004  pressure search
+    94.99  bus     LV    sends 7107 0008  chamber pressure
+    95.84  bus     LV    sends 7107 000C  chamber pressure
+    96.67  bus     LV    sends 7107 0011  chamber pressure
+    97.51  bus     LV    sends 7107 0014  chamber pressure
+    98.37  bus     LV    sends 7107 0017  chamber pressure
+    99.20  bus     LV    sends 7107 0019  chamber pressure
+   100.03  bus     LV    sends 7107 001A  chamber pressure
+   100.87  bus     LV    sends 7107 001C  chamber pressure
+   101.71  bus     LV    sends 7107 001D  chamber pressure
+   102.55  bus     LV    sends 7107 001E  chamber pressure
+   103.39  bus     LV    sends 7107 001F  chamber pressure
+   105.07  bus     LV    sends 7107 0020  chamber pressure
+   108.44  bus     LV    sends 7107 001F  chamber pressure
+   115.66  bus     LV    sends 7108 0000  pressure direction
+   115.66  BOARD   chamber 31 Pa, needle 32, VV2 open
+   115.66  ----- 100 Pa
+   115.66  PC: sem_SetPressureAdjMode(1)
+   115.67  PC: sem_SetPressureAuto(100)
+   115.67  PC: sem_StartSearch()
+   115.71  bus     FIS   sends 7100 0001  pressure control manual or automatic
+   115.74  bus     LV    sends 7107 001E  chamber pressure
+   115.79  bus     FIS   sends 7105 0064  target pressure
+   115.82  bus     LV    sends 7100 0004  pressure control manual or automatic
+   115.87  bus     FIS   sends 7101 0001  pressure search
+   115.90  bus     LV    sends 7185 0064  target pressure accepted
+   115.96  bus     LV    sends 7108 0001  pressure direction
+   116.01  bus     LV    sends 7101 0004  pressure search
+   116.85  bus     LV    sends 7107 0023  chamber pressure
+   117.69  bus     LV    sends 7107 002E  chamber pressure
+   118.53  bus     LV    sends 7107 0039  chamber pressure
+   119.36  bus     LV    sends 7107 0041  chamber pressure
+   120.20  bus     LV    sends 7107 0047  chamber pressure
+   121.03  bus     LV    sends 7107 004D  chamber pressure
+   121.87  bus     LV    sends 7107 0051  chamber pressure
+   122.71  bus     LV    sends 7107 0055  chamber pressure
+   123.55  bus     LV    sends 7107 0058  chamber pressure
+   124.41  bus     LV    sends 7107 005A  chamber pressure
+   125.25  bus     LV    sends 7107 005C  chamber pressure
+   126.09  bus     LV    sends 7107 005D  chamber pressure
+   126.91  bus     LV    sends 7107 005F  chamber pressure
+   128.59  bus     LV    sends 7107 0060  chamber pressure
+   130.28  bus     LV    sends 7107 0062  chamber pressure
+   151.29  bus     LV    sends 7107 0063  chamber pressure
+   158.53  BOARD   chamber 99 Pa, needle 102, VV2 open
+   158.53  ----- 1 Pa
+   158.53  PC: sem_SetPressureAdjMode(1)
+   158.54  PC: sem_SetPressureAuto(1)
+   158.54  PC: sem_StartSearch()
+   158.54  bus     LV    sends 7108 0000  pressure direction
+   158.59  bus     FIS   sends 7100 0001  pressure control manual or automatic
+   158.62  bus     LV    sends 7107 0064  chamber pressure
+   158.67  bus     FIS   sends 7105 0001  target pressure
+   158.70  bus     LV    sends 7100 0004  pressure control manual or automatic
+   158.76  bus     FIS   sends 7101 0001  pressure search
+   158.78  bus     LV    sends 7185 0001  target pressure accepted
+   158.84  bus     LV    sends 7104 0001  air inlet valve VV2
+   158.85  BOARD   VV2 off
+   158.87  bus     EVAC  sends 7104 0004  air inlet valve VV2
+   158.92  bus     LV    sends 7108 FFFF  pressure direction
+   158.98  bus     LV    sends 7101 0004  pressure search
+   159.67  bus     LV    sends 7107 0054  chamber pressure
+   160.54  bus     LV    sends 7107 0045  chamber pressure
+   161.34  bus     LV    sends 7107 0038  chamber pressure
+   162.21  bus     LV    sends 7107 002D  chamber pressure
+   163.04  bus     LV    sends 7107 0025  chamber pressure
+   163.88  bus     LV    sends 7107 001E  chamber pressure
+   164.72  bus     LV    sends 7107 0018  chamber pressure
+   165.56  bus     LV    sends 7107 0014  chamber pressure
+   166.40  bus     LV    sends 7107 0010  chamber pressure
+   167.23  bus     LV    sends 7107 000D  chamber pressure
+   168.07  bus     LV    sends 7107 000B  chamber pressure
+   168.90  bus     LV    sends 7107 0009  chamber pressure
+   169.75  bus     LV    sends 7107 0001  chamber pressure
+   180.09  bus     LV    sends 7108 0000  pressure direction
+   180.09  BOARD   chamber 1 Pa, needle 0, VV2 closed
+   180.09  PC: sem_SetHT(1)
+   180.14  bus     FIS   sends 4001  HT ON, up to 30 kV
+   180.14  BOARD   HT on
+   180.17  bus     HT    sends 4004  HT is on
+   180.23  bus     HT    sends 8100  filament setting reached
+   186.41  PASS  HT is on in low vacuum
+   186.41  PC: sem_SetHT(0)
+   186.42  bus     FIS   sends 4000  HT OFF
+   186.43  BOARD   HT off
+   186.46  bus     HT    sends 4002  HT is off
+   186.51  bus     HT    sends 6100  no filament current
+   190.20  ----- high vacuum
+   190.20  PC: sem_SetVacuumMode(0)
+   190.23  bus     FIS   sends 4400  high vacuum mode
+   190.24  BOARD   state = LV EVAC LOCK
+   190.24  BOARD   READY off
+   190.26  bus     EVAC  sends 4402  vacuum mode is high
+   190.28  BOARD   LV board in LV off
+   190.30  bus     FIS   sends 5C01  picture polarity
+   190.33  bus     LV    sends 7104 0000  air inlet valve VV2
+   190.37  bus     EOS   sends 5C04  polarity normal
+   190.40  bus     FIS   sends 4F00  choose the signal
+   190.43  bus     LV    sends 7101 0002  pressure search
+   190.47  bus     EOS   sends 4F80  signal chosen
+   190.50  bus     FIS   sends 6900  collector voltage
+   190.54  bus     HT    sends 6902  collector voltage normal
+   190.58  bus     FIS   sends 0800 0FFF  condenser CL1
+   190.62  bus     EOS   sends 9500 0877  contrast now
+   190.68  bus     EOS   sends 8800 0FFF  condenser now
+   190.71  bus     FIS   sends 1500 0800  contrast
+   190.76  bus     EOS   sends 9500 0800  contrast now
+   190.79  bus     FIS   sends 1600 0800  brightness
+   190.84  bus     EOS   sends 9600 0800  brightness now
+   190.87  bus     FIS   sends 5600  picture freeze
+   190.92  bus     FIS   sends 7031  photo unit: start of a new picture
+   191.16  bus     FIS   sends 5107  backscatter segments and gain
+   191.21  bus     EOS   sends 5187  backscatter gain set
+   191.24  bus     FIS   sends 4B01  scan mode
+   191.25  BOARD   V7 off
+   191.28  bus     EOS   sends 4B81  scan mode set
+   191.86  BOARD   V1 off
+   192.06  BOARD   VV3 off
+   192.08  bus     EVAC  sends 7104 0084  air inlet valve VV2
+   192.19  BOARD   V4 open off
+   196.21  BOARD   FT1 on
+   196.21  BOARD   state = PRE EVAC
+   196.21  BOARD   LV mode = 0
+   196.22  bus     EVAC  sends 6302  vacuum: PRE EVAC
+   197.21  BOARD   VV4 on
+   197.26  BOARD   VV1 open on
+   198.33  BOARD   V2 on
+   198.43  BOARD   V3 on
+   198.53  BOARD   VV3 on
+   200.65  BOARD   state = PRE EVAC LOCK
+   202.68  BOARD   VV3 off
+   202.78  BOARD   V3 off
+   202.87  BOARD   V2 off
+   205.00  bus     EVAC  sends 6303  vacuum: EVAC
+   205.00  BOARD   state = EVAC
+   208.24  BOARD   V7 on
+   208.29  BOARD   V4 open on
+   217.43  BOARD   V1 on
+   229.65  BOARD   READY on
+   229.66  PASS  HT READY

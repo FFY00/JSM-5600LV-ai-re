@@ -128,7 +128,7 @@ NP3 on the NP board goes to the round socket VIDEO 1 on the rear, and from there
 
 ## Operation panel
 
-RS-232, 9600 baud, 8N1, one byte for each event. The port is `[OKB] PORT` in `semmgr.ini`, supplied value COM1. All bytes are in the [OKB pages](../../Boards/HJ-operation-panel/OKB-V1.02/4-firmware.md#rs-232-protocol).
+RS-232, 9600 baud, 8N1, one byte for each event. The port is `[OKB] PORT` in `semmgr.ini`, supplied value COM1. All bytes are in the [OKB protocol](../../Boards/HJ-operation-panel/OKB-V1.02/5-protocol.md).
 
 The panel never talks to the microscope directly. The PC receives a key and sends the matching SCSI command.
 
@@ -167,6 +167,8 @@ The panel never talks to the microscope directly. The PC receives a key and send
 | `L`, `w` | Backlash correction: moves each axis a little and back. `w` includes Z *[F JV4.01: 5780, 57FD]* | |
 | `O` x CR y CR CR, `e` z CR CR, `m` r CR CR | Declare the present position to be x, y / z / r | |
 | `F3`, `F4`, `F5` v CR | Backlash value XY, Z, R *[F JV4.01: 5F5C, 5FBA, 6026]* | |
+
+**This is only what JEOL's program sends.** The complete protocol, for your own software, is in the [stage pages](../../Boards/EF-motor-stage/STAGE-JV4.01/5-serial-protocol.md).
 
 **The controller counts differently from the screen:** X = 23 − x, Y = 25 − y, R = 360 − r. Example: a move to x 1.5, y −2.25 is sent as `GM21.500` CR `27.250` CR. *[E: `stage.py`]*
 

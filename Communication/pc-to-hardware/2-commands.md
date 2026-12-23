@@ -16,7 +16,7 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 |---|---|---|---|
 | **HT `40 01`** | **High voltage on** | **Up to 30 kV. Can kill if a cover, cable or the gun is open** | The HT READY line from EVAC, in hardware. The PC button also checks the vacuum, the raw command does not. **The PC can also send it [by itself](3-running.md#when-the-pc-switches-ht).** *[[HT](../../Boards/BJ-high-voltage/HT-V1.21/README.md); D: Jsm5000 46CC00]* |
 | HT `01 nn` | Filament setting, 00 to FF | FF is the maximum and can burn the filament | Nothing in the link. The library refuses it only with a LaB6 gun and HT off. *[D: 10010298]* |
-| HT `40 00` within 3 s of lowering the filament | High voltage off | **Known firmware fault: the filament can jump to its maximum and stay there** | Wait 3 s first. [Details](../../Boards/BJ-high-voltage/HT-V1.21/README.md#read-this-first-the-filament-can-stay-at-full-heat-after-ht-off) |
+| HT `40 00` within 3 s of lowering the filament | High voltage off | **Known firmware fault: the filament setting can jump to its maximum and stay there.** With HT off the filament should get no power *(inferred, not measured)*. At the next HT ON it then gets full power for up to about 2.5 s | Wait 3 s first. [Details](../../Boards/BJ-high-voltage/HT-V1.21/README.md#read-this-first-the-filament-can-stay-at-full-heat-after-ht-off) |
 | HT `69 01` | Lower collector voltage | Changes a voltage on the detector supply | |
 | **EVAC `43 01`** | **Vent the column** | Air on a hot filament. Lost vacuum | EVAC checks its state. See [EVAC](../../Boards/FH-vacuum/EVAC-V2.01/2-pump-down.md) |
 | EVAC `42 01` | Start the pump-down | Pumps with an open chamber | EVAC checks its state |
@@ -26,7 +26,7 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | F0 `65 nn` | Changes the vacuum system type | Wrong pump sequence. Whether EVAC accepts it is not known | Not known |
 | EVAC `77 F1`, `77 F2` | Force a fault, move the airlock step. No JEOL function sends them | Stops the pump-down | |
 | EVAC `77 E0` | Front panel off | EVAC and VENT buttons do nothing | V1.32 switches it on again about 2.5 s after the last command 02. **V3.14 does not, if the message came with `FA`.** See [if the PC goes silent](3-running.md#if-the-pc-goes-silent) |
-| LV `71 01`, `71 06`, `71 16`, `71 42` | Moves the needle valve | Gas into the chamber. `71 01` can move it even in high vacuum | Partly none, see [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#received) |
+| LV `71 01`, `71 06`, `71 16`, `71 42` | Moves the needle valve | Gas into the chamber. `71 01` can move it even in high vacuum. **Never send `71 16 00 00`:** the needle runs to an unpredictable position *[E]* | Partly none, see [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#received) |
 | OPTION `73 01` | Moves the probe current detector in | Can hit something under the lens *[I]* | |
 | Stage moves | Drives the stage | **Hits the lens or a detector** | Only `MS.EXE`. See [motor stage](1-links.md#motor-stage) |
 | SCSI `DD` | Writes any port of FIS | Can stop FIS, needs a reset. The port addresses of the [V1.32 pages](../../Boards/NM-image-processor/FIS-V1.32/1-hardware.md) do not apply to Filipe's NP board | None |
@@ -93,6 +93,8 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 
 Vacuum state in register 01: 0 starting or locked, 1 DP BACK, 2 PRE EVAC, 3 EVAC, 4 HT READY, 5 VENT. A refused vent gives fault 6. *[F: [EVAC V2.01](../../Boards/FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus), terminus. For Filipe's V2.07 see [what is known](../../Boards/FH-vacuum/EVAC-V2.07/README.md)]*
 
+**`63 FF` has a side effect in low vacuum.** If VV2 is closed at that moment (1 Pa setting or needle position 0), the LV board then believes it is open. The needle moves, the pressure does not. Cure: choose 1 Pa, then the wanted pressure. *[E]*
+
 If `44` is repeated or blocked, register 00 can show the wrong mode. [Details](../../Boards/FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus)
 
 ### High voltage and gun (HT)
@@ -113,7 +115,7 @@ The EOS board also hears `00 nn` and adapts the lenses. The kV change ends with 
 
 ### Optics (EOS)
 
-Values and limits are in the [EOS V1.34 tables](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#commands-with-a-value). EOS never reports a fault, so the proof shows only that the setting arrived.
+**Nothing below the main window limits a value.** The library and the boards pass on whatever they get. *[E: values up to FFFF, 5.26 with FIS V3.14, EOS V1.34, HT V1.21]* The exceptions are focus coarse in the library and magnification in EOS. Values and limits are in the [EOS V1.34 tables](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#commands-with-a-value). EOS never reports a fault, so the proof shows only that the setting arrived.
 
 | Message | Sets | Relative | Proof |
 |---|---|---|---|
@@ -212,10 +214,10 @@ OPTION is the ACU on the AT board. Filipe's microscope has none, so these comman
 
 | Message | Effect | Proof |
 |---|---|---|
-| `72 ...`, `99 ...`, `9A ...`, `59` | X-ray scan | D2 to DD |
+| `72 ...`, `99 ...`, `9A ...`, `59` | X-ray scan. The ACU accepts these only after the first kV change | D2 to DD |
 | ⚠ `73 01`, `73 00` | Probe current detector in, out | F2 |
 | `75 01`, `75 00`, `75 10` to `12` | External scan on, off, channel | C3 |
-| `70 ...` | Photo and its text | C0 |
+| `70 ...` | Photo and its text. [The single messages](../inter-board-bus/3-messages.md#photo-unit-prd-address-30-optional) | C0 |
 | `6F aa` | Version of the board with bus address aa. Read it with `DE` | |
 
 *[F: [ACU](../../Boards/AT-accessories/ACU-V1.08/4-firmware.md#rs485-messages)]*

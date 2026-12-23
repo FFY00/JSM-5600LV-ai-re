@@ -18,7 +18,9 @@ All bytes are hexadecimal. Marks are explained in the [README](README.md#how-far
 
 HT ON, EVAC and VENT are not among the start-up commands. *[E: start-up list]*
 
-**The kV is always sent,** from `seminfo.ini`, line `ACCV`, before the main window with the HT button opens. *[D: 1002F569, 1001012B; E: start-up list, line 331]* So the first HT ON of a session never uses the HT board's own value of 30 kV, unless the message was given up. If only the HT board restarts later, nothing sends the kV again. *[I]*
+**The kV is always sent,** from `seminfo.ini`, line `ACCV`, before the main window with the HT button opens. *[D: 1002F569, 1001012B; E: start-up list, line 331]* So the first HT ON of a session never uses the HT board's own value of 30 kV, unless the message was given up. **If only the HT board restarts later, nothing sends the kV again, and the next HT ON gives 30 kV,** whatever the screen shows. *[E: whole system, `ht_restarts`]*
+
+**Every kV choice is sent twice on Filipe's machine,** 1.1 s apart. The library waits 1 s for the report `80`, and HT V1.21 needs 1.5 s. The second message changes nothing. *[E: whole system, `day`]*
 
 **At a normal exit** the software switches HT off if it is on, and saves the LV needle table in `adjust.ini`. *[D: Jsm5000 476425, 476562; 10029B51, 10013BB7]* After a crash or power cut, needle positions learned since the last exit are lost.
 
@@ -30,14 +32,14 @@ HT ON, EVAC and VENT are not among the start-up commands. *[E: start-up list]*
 | **The vacuum becomes ready,** HT is off, and the box "switch HT on automatically after the pump-down" is ticked in the specimen or filament window *[Jsm5000 4B5AE5]* | **`40 01`, without a click** |
 | Load current above 150 µA (from register value `C2`, 151.6 µA), not during gun alignment *[SEMMGR32 4064F0, Jsm5000 4B7475]*. **4.04 waits until the user presses OK** | `40 00` |
 | The program is closed with HT on, in any vacuum state *[Jsm5000 476425]* | `40 00` |
-| **Vent button with HT on** | **Only `43 01`.** The PC does not switch HT off |
+| **Vent button with HT on** | **Only `43 01`.** The PC does not switch HT off. EVAC opens the HT READY line at once and the HT board switches off, before any valve moves. **If that line is stuck closed, HT stays on while air comes in** *[E: whole system, `vent_ht_on`, `ready_stuck`]* |
 | Chamber scope is switched on *[100201F0]* | `40 00` |
 
 *[D; E: virtual-sem]* **One click is one HT OFF, but it has flag 1.** So on Filipe's V3.14 the library repeats it if no report comes back, up to 8 times in about 9 s, and then beeps. V1.32 always answers "good", so there it is sent only once. *[D: 1000FFEA, 10021AEE; E: `replay314.py`, `replay.py`]*
 
 ### Automatic functions
 
-After a start the library sets a mark "automatic function running". Only the end report (02) of a function clears it. *[D: 10002BC2, SEMMGR32 401375]* **There is no time limit.** If AUTO hangs or the report is lost:
+After a start the library sets a mark "automatic function running". Only the end report (02) of a function clears it. The gun alignment sets it too, so an endless filament test in the HT board has the same effect. *[D: 10002BC2, SEMMGR32 401375]* **There is no time limit.** If AUTO hangs or the report is lost:
 
 - ACB, AUTO FOCUS, AUTO STIG, gun alignment, chamber scope and every scan speed change are refused, with only a beep. *[D: 100189CA]*
 - Closing the JEOL software completely and starting it again should clear the mark. *[I]* If AUTO itself hangs, [it needs a reset too](../../Boards/CD-electron-optics/V50-AUTO-V2.05/3-troubleshooting.md).
@@ -180,7 +182,7 @@ The [original JSM-5600 version](../../Software/4.04/README.md) of 2000, found in
 | If the first version request fails | Skips the others *[D 4.04: 100231A2]* | Asks each board anyway |
 | HT `69 00`, `69 01` (collector voltage) | Never | At the start and at some signal changes |
 | `61 A0`, `61 B0` (parts of the gun alignment) | Never. Only the complete one, `61 80` | From the filament window |
-| LV `71 16 00 00` (needle step 0) | Sent. **The effect was not checked** | Left out. *[D: 10013E48]* |
+| LV `71 16 00 00` (needle step 0) | Sent. **The needle runs to an unpredictable position.** In one test it went from 81 to 5 and in another from 80 to 113 *[E: LV V1.07]* | Left out. *[D: 10013E48]* |
 | EOS `51` (backscatter segments and gain) with the settings of the 2002 disk | `51 01` | `51 03` |
 | EVAC `43 20`, `43 21` (vent option), EOS `79` | Never | From its windows |
 | Search data from AUTO | `40 20` with a text | `6E 08`, `6E 09`, `6E 0A` |

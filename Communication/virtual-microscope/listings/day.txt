@@ -1,0 +1,217 @@
+# day: A normal day: HT on, scan speeds, focus by hand, automatic functions, picture, HT off, vent, pump down again, PC software closed.
+
+    52.40  PC: sem_SetAccvAbs(20000)
+    52.42  bus     FIS   sends 000A  set kV code
+    52.46  bus     EOS   sends 4704  beam blanked
+    52.52  bus     EOS   sends 6000  kV change: start
+    52.57  bus     EOS   sends 4704  beam blanked
+    52.63  bus     EOS   sends 9000 0800  fast focus coil now
+    52.69  bus     EOS   sends 4804  lens reset started
+    53.19  bus     EOS   sends 1F00 001F  working distance
+    53.25  bus     EOS   sends 6800 5DF2  raw value behind the working distance
+    53.31  bus     EOS   sends 8A00 0787  stigmator X now
+    53.36  bus     EOS   sends 8B00 06B3  stigmator Y now
+    53.53  bus     FIS   sends 000A  set kV code
+    53.57  bus     EOS   sends 4704  beam blanked
+    53.63  bus     EOS   sends 6000  kV change: start
+    53.68  bus     EOS   sends 4704  beam blanked
+    53.74  bus     EOS   sends 9000 0800  fast focus coil now
+    53.79  bus     EOS   sends 4804  lens reset started
+    54.04  bus     HT    sends 800A  kV code now
+    54.33  bus     EOS   sends 1F00 001F  working distance
+    54.38  bus     EOS   sends 6800 5DF2  raw value behind the working distance
+    54.44  bus     EOS   sends 8A00 0787  stigmator X now
+    54.50  bus     EOS   sends 8B00 06B3  stigmator Y now
+    54.55  bus     HT    sends 824B  bias coarse now
+    54.60  bus     HT    sends 835F  bias fine now
+    55.60  bus     EOS   sends 4802  lens reset finished
+    55.66  bus     EOS   sends 4802  lens reset finished (again)
+    56.56  bus     EOS   sends 4702  beam on, not blanked
+    59.03  PC: sem_SetFilaAbs(80)
+    59.05  bus     FIS   sends 0150  filament setting
+    59.09  bus     HT    sends 77C0 0250  LaB6 heating
+    59.14  bus     HT    sends 8150  filament setting reached
+    59.20  bus     HT    sends 8150  filament setting reached (again)
+    59.25  bus     HT    sends 77C0 0250  LaB6 heating
+    60.40  PC: sem_SetHT(1)
+    60.42  bus     FIS   sends 4001  HT ON, up to 30 kV
+    60.44  BOARD   HT on
+    60.46  bus     HT    sends 4004  HT is on
+    60.71  bus     HT    sends 6101  filament current present
+    60.77  bus     HT    sends 6204  load current
+    61.08  bus     HT    sends 6217  load current
+    61.26  bus     HT    sends 8150  filament setting reached
+    61.41  bus     HT    sends 6225  load current
+    61.73  bus     HT    sends 6228  load current
+    66.70  PASS  HT is on
+    66.70  ----- scan speed 0
+    66.70  PC: sem_SetScanSpeed(0)
+    66.73  bus     FIS   sends 5600  picture freeze
+    66.78  bus     FIS   sends 7031  photo unit: start of a new picture
+    67.03  bus     FIS   sends 5103  backscatter segments and gain
+    67.07  bus     EOS   sends 5183  backscatter gain set
+    67.10  bus     FIS   sends 4B00  scan mode
+    67.15  bus     EOS   sends 4B80  scan mode set
+    70.90  ----- scan speed 1
+    70.90  PC: sem_SetScanSpeed(1)
+    70.92  bus     FIS   sends 5600  picture freeze
+    70.97  bus     FIS   sends 7031  photo unit: start of a new picture
+    71.21  bus     FIS   sends 5103  backscatter segments and gain
+    71.28  bus     EOS   sends 5183  backscatter gain set
+    71.31  bus     FIS   sends 4B01  scan mode
+    71.35  bus     EOS   sends 4B81  scan mode set
+    75.11  ----- scan speed 2
+    75.11  PC: sem_SetScanSpeed(2)
+    75.13  bus     FIS   sends 5600  picture freeze
+    75.19  bus     FIS   sends 7031  photo unit: start of a new picture
+    75.42  bus     FIS   sends 5103  backscatter segments and gain
+    75.47  bus     EOS   sends 5183  backscatter gain set
+    75.50  bus     FIS   sends 4B02  scan mode
+    75.54  bus     EOS   sends 4B82  scan mode set
+    79.31  ----- magnification and focus
+    79.31  PC: sem_SetMagAbs(24)
+    79.33  bus     FIS   sends 0D05  magnification code
+    79.38  bus     EOS   sends 8D12  magnification now
+    79.43  bus     EOS   sends 8D12  magnification now (again)
+    80.63  PC: sem_SetOLCrsAbs(2379)
+    80.63  bus     FIS   sends 0900 0FB1  objective, coarse
+    80.68  bus     EOS   sends 8900 0FB1  objective coarse now
+    81.41  bus     EOS   sends 1F00 001F  working distance
+    81.47  bus     EOS   sends 6800 5CBB  raw value behind the working distance
+    81.53  bus     EOS   sends 8A00 0787  stigmator X now
+    81.59  bus     EOS   sends 8B00 06B3  stigmator Y now
+    83.18  ----- automatic contrast and brightness
+    83.18  PC: sem_StartACB()
+    83.21  bus     FIS   sends 5601  picture freeze
+    83.27  bus     FIS   sends 5201  automatic contrast and brightness
+    83.39  bus     AUTO  sends 5D01  give me the outputs
+    83.43  bus     EOS   sends 5D04  AUTO has the outputs
+    83.46  bus     AUTO  sends 5204  automatic contrast started
+    89.70  bus     AUTO  sends 9500 0840  contrast now
+    89.75  bus     AUTO  sends 9600 076E  brightness now
+    89.81  bus     AUTO  sends 9500 0840  contrast now
+    89.87  bus     AUTO  sends 9600 076E  brightness now
+    89.92  bus     AUTO  sends 5D00  give the outputs back
+    89.97  bus     EOS   sends 5D02  EOS has the outputs
+    90.00  bus     AUTO  sends 4B02  scan mode
+    90.05  bus     EOS   sends 4B82  scan mode set
+    90.07  bus     AUTO  sends 5202  automatic contrast finished
+    90.13  bus     FIS   sends 5600  picture freeze
+    90.19  bus     FIS   sends 7031  photo unit: start of a new picture
+    90.43  bus     FIS   sends 5103  backscatter segments and gain
+    90.48  bus     EOS   sends 5183  backscatter gain set
+    90.51  bus     FIS   sends 4B02  scan mode
+    90.55  bus     EOS   sends 4B82  scan mode set
+    90.59  bus     FIS   sends 5600  picture freeze
+    92.97  BOARD   automatic contrast and brightness: objective 4017 (in focus at 2399), contrast 2112, brightness 1902, stigmators 1927 1715, 92 sampling passes
+    92.97  ----- automatic focus
+    92.97  PC: sem_StartAFD()
+    92.98  bus     FIS   sends 5601  picture freeze
+    93.03  bus     FIS   sends 5301  automatic focus
+    93.14  bus     AUTO  sends 5D01  give me the outputs
+    93.19  bus     EOS   sends 5D04  AUTO has the outputs
+    93.22  bus     AUTO  sends 5304  automatic focus started
+   117.37  bus     AUTO  sends 9500 0760  contrast now
+   117.42  bus     AUTO  sends 9600 07BE  brightness now
+   117.48  bus     AUTO  sends 9500 0760  contrast now
+   117.53  bus     AUTO  sends 9600 07BE  brightness now
+   117.59  bus     AUTO  sends 5D00  give the outputs back
+   117.63  bus     EOS   sends 5D02  EOS has the outputs
+   117.66  bus     AUTO  sends 8900 0924  objective coarse now
+   117.71  bus     EOS   sends 1F00 00E1  working distance
+   117.74  bus     AUTO  sends 4B02  scan mode
+   117.79  bus     EOS   sends 4B82  scan mode set
+   117.82  bus     AUTO  sends 5302  automatic focus finished
+   117.84  bus     FIS   sends 5600  picture freeze
+   117.89  bus     FIS   sends 7031  photo unit: start of a new picture
+   118.13  bus     FIS   sends 5103  backscatter segments and gain
+   118.18  bus     EOS   sends 5183  backscatter gain set
+   118.21  bus     FIS   sends 4B02  scan mode
+   118.25  bus     EOS   sends 4B82  scan mode set
+   118.28  bus     FIS   sends 5600  picture freeze
+   120.59  BOARD   automatic focus: objective 2340 (in focus at 2399), contrast 1888, brightness 1982, stigmators 1927 1715, 323 sampling passes
+   120.59  ----- automatic stigmator
+   120.59  PC: sem_StartASD()
+   120.61  bus     FIS   sends 5601  picture freeze
+   120.66  bus     FIS   sends 5401  automatic stigmator
+   120.77  bus     AUTO  sends 5D01  give me the outputs
+   120.82  bus     EOS   sends 5D04  AUTO has the outputs
+   120.85  bus     AUTO  sends 5404  automatic stigmator started
+   125.15  bus     AUTO  sends 8A00 0734  stigmator X now
+   125.21  bus     AUTO  sends 8B00 07F5  stigmator Y now
+   125.26  bus     AUTO  sends 5D00  give the outputs back
+   125.31  bus     EOS   sends 5D02  EOS has the outputs
+   125.34  bus     AUTO  sends 4B02  scan mode
+   125.39  bus     EOS   sends 4B82  scan mode set
+   125.41  bus     AUTO  sends 5402  automatic stigmator finished
+   125.44  bus     FIS   sends 5600  picture freeze
+   125.49  bus     FIS   sends 7031  photo unit: start of a new picture
+   125.74  bus     FIS   sends 5103  backscatter segments and gain
+   125.78  bus     EOS   sends 5183  backscatter gain set
+   125.82  bus     FIS   sends 4B02  scan mode
+   125.86  bus     EOS   sends 4B82  scan mode set
+   125.89  bus     FIS   sends 5600  picture freeze
+   128.52  BOARD   automatic stigmator: objective 2340 (in focus at 2399), contrast 1888, brightness 1982, stigmators 1844 2037, 76 sampling passes
+   128.52  ----- freeze
+   128.52  PC: sem_SetFreeze(1)
+   128.55  bus     FIS   sends 5601  picture freeze
+   128.60  bus     FIS   sends 4701  blank the beam
+   128.64  bus     EOS   sends 4704  beam blanked
+   132.39  PC: sem_SetFreeze(0)
+   132.41  bus     FIS   sends 5600  picture freeze
+   132.46  bus     FIS   sends 7031  photo unit: start of a new picture
+   132.51  bus     FIS   sends 4700  blank the beam
+   132.55  bus     EOS   sends 4702  beam on, not blanked
+   132.85  bus     FIS   sends 5103  backscatter segments and gain
+   132.90  bus     EOS   sends 5183  backscatter gain set
+   132.93  bus     FIS   sends 4B02  scan mode
+   132.97  bus     EOS   sends 4B82  scan mode set
+   135.48  ----- HT off, then vent
+   135.48  PC: sem_SetHT(0)
+   135.50  bus     FIS   sends 4000  HT OFF
+   135.51  BOARD   HT off
+   135.53  bus     HT    sends 4002  HT is off
+   135.59  bus     HT    sends 6100  no filament current
+   139.28  PASS  HT is off
+   139.28  PC: sem_StartVent()
+   139.30  bus     FIS   sends 4301  start venting (VENT)
+   139.31  BOARD   state = EVAC LOCK
+   139.31  BOARD   READY off
+   139.34  bus     EVAC  sends 4304  vent accepted
+   139.35  BOARD   LV board suspended on
+   140.33  BOARD   V7 off
+   140.94  BOARD   V1 off
+   141.28  BOARD   V4 open off
+   143.05  BOARD   state = VENT
+   143.08  bus     EVAC  sends 6305  vacuum: VENT
+   144.67  BOARD   V2 on
+   144.88  BOARD   V6 on
+   150.03  BOARD   V1 on
+   154.85  ----- pump down
+   154.85  PC: sem_StartEvac()
+   154.88  bus     FIS   sends 4201  start pump-down (EVAC)
+   154.89  BOARD   state = VENT LOCK
+   154.91  bus     EVAC  sends 4204  pump-down accepted
+   155.90  BOARD   V6 off
+   156.10  BOARD   V2 off
+   156.20  BOARD   V1 off
+   158.33  BOARD   state = PRE EVAC
+   158.35  bus     EVAC  sends 6302  vacuum: PRE EVAC
+   160.04  BOARD   V2 on
+   160.14  BOARD   V3 on
+   160.24  BOARD   VV3 on
+   167.51  BOARD   state = PRE EVAC LOCK
+   168.52  BOARD   VV3 off
+   168.62  BOARD   V3 off
+   168.72  BOARD   V2 off
+   170.85  BOARD   state = EVAC
+   170.87  bus     EVAC  sends 6303  vacuum: EVAC
+   170.89  BOARD   LV board suspended off
+   174.59  BOARD   V7 on
+   174.64  BOARD   V4 open on
+   183.78  BOARD   V1 on
+   196.01  BOARD   READY on
+   196.01  PASS  HT READY again
+   196.01  bus     EVAC  sends 6304  vacuum: HT READY
+   199.75  ----- PC software is closed
+   199.75  PC software is closed

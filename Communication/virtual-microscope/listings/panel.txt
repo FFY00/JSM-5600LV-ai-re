@@ -1,0 +1,44 @@
+VIEW                       OKB.EXE: message 4CB 4D 1
+                           bus: FIS 5600 picture freeze; FIS 7031 photo unit: start of a new picture; FIS 5103 backscatter segments and gain; EOS 5183 backscatter gain set; FIS 4B00 scan mode; EOS 4B80 scan mode set
+SCAN1                      OKB.EXE: message 4CB 15 0
+                           bus: FIS 5600 picture freeze; FIS 7031 photo unit: start of a new picture; FIS 5103 backscatter segments and gain; EOS 5183 backscatter gain set; FIS 4B01 scan mode; EOS 4B81 scan mode set
+SCAN2                      OKB.EXE: message 4CB 15 1
+                           bus: FIS 5600 picture freeze; FIS 7031 photo unit: start of a new picture; FIS 5103 backscatter segments and gain; EOS 5183 backscatter gain set; FIS 4B02 scan mode; EOS 4B82 scan mode set
+SCAN3                      OKB.EXE: message 4CB 15 2
+                           bus: FIS 5600 picture freeze; FIS 7031 photo unit: start of a new picture; FIS 5103 backscatter segments and gain; EOS 5183 backscatter gain set; FIS 4B03 scan mode; EOS 4B83 scan mode set; FIS 5601 picture freeze; FIS 4701 blank the beam; EOS 4704 beam blanked
+SCAN4                      OKB.EXE: message 4CB 15 3
+                           bus: nothing
+FREEZE                     OKB.EXE: message 4CD 6 10001
+                           bus: FIS 5601 picture freeze
+INST_MAG                   OKB.EXE: SetInstMagMode(1)
+                           bus: FIS 0D09 magnification code; EOS 8D12 magnification now; EOS 8D12 magnification now (again)
+COARSE                     OKB.EXE: nothing
+                           bus: nothing
+STIG                       OKB.EXE: nothing
+                           bus: nothing
+ACB                        OKB.EXE: message 4CC 2 0
+                           bus: nothing
+AT_STIG                    OKB.EXE: message 4CC 1 0
+                           bus: nothing
+AT_FC                      OKB.EXE: message 4CC 0 0
+                           bus: nothing
+XY                         OKB.EXE: nothing
+                           bus: nothing
+TZ                         OKB.EXE: nothing
+                           bus: nothing
+R                          OKB.EXE: nothing
+                           bus: nothing
+F_SFT                      OKB.EXE: ResetFineShift()
+                           bus: FIS 4C80 move the image; EOS 8F00 0800 image shift Y now; EOS 8E00 0800 image shift X now
+PHOTO                      OKB.EXE: message 4CB 31 0
+                           bus: FIS 5103 backscatter segments and gain; EOS 5183 backscatter gain set; FIS 4B04 scan mode; EOS 4B84 scan mode set; FIS 7001 start the photo
+CONT knob, one step        OKB.EXE: SetContFineRel(1), SetContFineRel(-1)
+                           bus: FIS 3501 change by a step, 15; EOS 9500 0801 contrast now; FIS 35FF change by a step, 15; EOS 9500 0800 contrast now
+BRT knob, one step         OKB.EXE: SetBrtFineRel(1), SetBrtFineRel(-1)
+                           bus: FIS 3601 change by a step, 16; EOS 9600 0801 brightness now; FIS 36FF change by a step, 16; EOS 9600 0800 brightness now
+MAG knob, one step         OKB.EXE: SetMagRel(1), SetMagRel(-1)
+                           bus: nothing
+FOCUS knob, one step       OKB.EXE: SetOLFineRel(1), SetOLFineRel(-1)
+                           bus: FIS 2910 0001 objective, change by steps; EOS 8900 0FD6 objective coarse now; FIS 2910 FFFF objective, change by steps; EOS 8901 0000 objective fine now; EOS 8900 0FD5 objective coarse now; EOS 8901 0000 objective fine now; EOS 1F00 002D working distance; EOS 6800 4F10 raw value behind the working distance; EOS 8A00 0800 stigmator X now; EOS 8B00 0800 stigmator Y now
+joystick, image shift      OKB.EXE: SetFineShiftPoint(7,0), SetFineShiftPoint(0,0)
+                           bus: FIS 3D20 010E move the image at an angle; EOS 8F00 0800 image shift Y now; FIS 3D00 0000 move the image at an angle; EOS 8E00 07BD image shift X now; EOS 3DFF image move ended

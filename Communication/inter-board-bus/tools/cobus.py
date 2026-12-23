@@ -10,6 +10,7 @@ Needs: python3 with unicorn, gcc.
 """
 import ctypes as C, importlib.util, os, subprocess, sys, tempfile
 from unicorn.x86_const import *
+from unicorn.unicorn_py3.unicorn import uclib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', '..')
@@ -35,6 +36,7 @@ def auto205():
 
 
 S1_PORT = 0x302
+MAKE = {}                                      # other models of FIS and AUTO by name, see ../../virtual-microscope/tools
 def fis314():
     """Filipe's FIS V3.14: 128 KB at E0000, program from F0000. U20 holds the even bytes."""
     a, b = (open(os.path.join(FW, 'FFY00/NP/V50-FIS-NP-%s-V3.14-TR0101-001.bin' % u), 'rb').read() for u in ('U20', 'U21'))
@@ -72,90 +74,89 @@ class H8Node:
         subprocess.run(['gcc', '-w', '-O2', '-shared', '-fPIC', '-DBOARD="%s"' % src, *H8[name][2].split(),
                         '-I', os.path.dirname(src), '-o', so, os.path.join(HERE, 'node.c'), '-lm'], check=True)
         s.L = C.CDLL(so); s.L.emu_now.restype = C.c_double; s.L.emu_run.argtypes = [C.c_double]
-        s.rom = h8rom(name); s.on = True; s.reset()
+        s.rom = h8rom(name); s.on = True; s.c = None; s.reset()
+    v50 = False
     def reset(s):
-        s.L.node_reset(s.rom, len(s.rom)); s.drive = 2
-        if s.name.startswith('LV'): pass
-    def tick(s, line): s.drive = s.L.node_slice(256, line) if s.on else 2
+        s.L.node_reset(s.rom, len(s.rom))
+        if s.c: s.c.drive = 2
     def peek(s, a): return s.L.emu_peek(a)
     def poke(s, a, v): s.L.emu_poke(a, v)
 
 
+class CUart(C.Structure): _fields_ = [(n, C.c_int) for n in 'mask cmd rx hold shift want de nre txd n rn rv err wait'.split()]
+class CNode(C.Structure): _fields_ = [('v50', C.c_int), ('on', C.c_int), ('cut', C.c_int), ('drive', C.c_int), ('slice', C.c_void_p), ('u', CUart), ('uc', C.c_void_p),
+    ('now', C.c_double), ('next', C.c_double), ('debt', C.c_int64), ('flag', C.c_int), ('pad', C.c_int)]
+class CByte(C.Structure): _fields_ = [('k', C.c_int64), ('v', C.c_int), ('who', C.c_int)]
+class COver(C.Structure): _fields_ = [('a', C.c_int64), ('b', C.c_int64), ('who', C.c_int), ('fight', C.c_int)]
+HURT = C.CFUNCTYPE(C.c_int, C.c_int, C.c_int); IRQ = C.CFUNCTYPE(C.c_int, C.c_int)
+class CWire(C.Structure): _fields_ = [('k', C.c_int64), ('tk', C.c_int64)] + [(n, C.c_int) for n in 'line nn tn tv twho twait nb no'.split()] + [
+    (n, C.c_void_p) for n in 'hurt irq start rd'.split()] + [(n, C.c_int) for n in 'rcs rip rfl bad ears heard'.split()] + [('n', CNode * 16), ('b', CByte * 512), ('o', COver * 64)]
+
+
+def wirelib():
+    if not wirelib.L:
+        so = os.path.join(TMP, 'wire.so'); subprocess.run(['gcc', '-O2', '-shared', '-fPIC', '-o', so, os.path.join(HERE, 'wire.c')], check=True)
+        L = wirelib.L = C.CDLL(so); L.wire_run.argtypes = [C.c_void_p, C.c_int64, C.c_int]; assert L.wire_size() == C.sizeof(CWire)
+    return wirelib.L
+wirelib.L = None
+
+
 class BitUart:
-    """Serial unit of the V50 at bit level, with the driver chip's enable logic of sheet 21:
-    port D0 is copied to DE by U5 when TXD falls, D1 switches the receiver off at once."""
-    def __init__(s):
-        s.name = ''; s.mask, s.cmd = 3, 0
-        s.rx = s.hold = s.shift = None; s.want = s.de = s.nre = 0; s.txd = 1
-        s.n = 0; s.rn = None; s.rv = 0; s.err = 0; s.wait = False
+    """What the V50 program sees of its serial unit. The unit itself is in wire.c, `c` is its memory."""
+    def __init__(s, c=None): s.name = ''; s.c = c if c is not None else CUart(); s.clear()
+    def clear(s):
+        for n, _ in CUart._fields_: setattr(s.c, n, 0)
+        s.c.mask = 3; s.c.txd = 1; s.c.rx = s.c.hold = s.c.shift = s.c.rn = -1
     def write(s, v):
-        if s.shift is None: s.shift, s.n = v, 0
-        else: s.hold = v
-    def drive(s, v): s.want, s.nre = v & 1, v >> 1 & 1
-    tx_int = property(lambda s: s.hold is None and not s.mask & 2 and s.cmd & 1)
-    rx_int = property(lambda s: s.rx is not None)
-    def tick(s, line):
-        t = 1
-        if s.shift is not None:
-            b = s.n >> 2
-            t = 0 if b == 0 else s.shift >> (b - 1) & 1 if b < 9 else 1
-            s.n += 1
-            if s.n == 40: s.shift, s.hold, s.n = s.hold, None, 0
-        if s.txd and not t: s.de = s.want
-        s.txd = t
-        if s.nre: line = 1
-        if not s.cmd & 4: s.rn = None; return
-        if s.wait:
-            if line: s.wait = False
-            return
-        if s.rn is None:
-            if not line: s.rn, s.rv = 0, 0
-            return
-        s.rn += 1
-        if s.rn & 3 != 2: return
-        b = s.rn >> 2
-        if b == 0:
-            if line: s.rn = None
-        elif b < 9: s.rv |= line << (b - 1)
-        else:
-            s.rn = None
-            if s.rx is not None: s.err |= 0x10
-            if not line: s.err |= 0x20; s.wait = True
-            s.rx = s.rv
-    @property
-    def level(s): return s.txd if s.de else 2
+        if s.c.shift < 0: s.c.shift, s.c.n = v & 255, 0
+        else: s.c.hold = v & 255
+    def drive(s, v): s.c.want, s.c.nre = v & 1, v >> 1 & 1
+    def getrx(s): v = s.c.rx; return None if v < 0 else v
+    def setrx(s, v): s.c.rx = -1 if v is None else v
+    rx = property(getrx, setrx)
+    mask = property(lambda s: s.c.mask, lambda s, v: setattr(s.c, 'mask', v))
+    cmd = property(lambda s: s.c.cmd, lambda s, v: setattr(s.c, 'cmd', v))
+    err = property(lambda s: s.c.err)
+    tx_int = property(lambda s: s.c.hold < 0 and not s.c.mask & 2 and s.c.cmd & 1)
+    rx_int = property(lambda s: s.c.rx >= 0)
 
 
 class V50:
     """FIS (V1.32 or V3.14) with the full machine of fisemu.py, or AUTO with its ports."""
     def __init__(s, name):
-        s.name, s.addr, s.on = name, 0x20 if name.startswith('FIS') else 0x21, True
+        s.name, s.addr, s.on = name, 0x20 if name.startswith('FIS') else 0x21, True; s.c = None
         s.reset()
     def reset(s):
+        if s.name in MAKE: s.m = MAKE[s.name](); s.plug(); return
         keep = fis.rom
         fis.rom = {'FIS132': keep, 'FIS314': fis314, 'AUTO205': auto205}.get(s.name, auto.image)
         try: s.m = fis.Machine() if s.name.startswith('FIS') else AutoCore()
         finally: fis.rom = keep
         if s.name == 'FIS314': s.m.ports[S1_PORT] = 2          # switch S1 as on Filipe's board: model 5600
-        s.u = s.m.uart = BitUart(); s.now = 0.0; s.next = 5000; s.debt = 0
-        inp, u = s.m.inp, s.u
+        s.plug()
+    def plug(s):
+        s.u = s.m.uart = BitUart(s.c.u if s.c else None); s.m.due = None
+        inp, outp, u = s.m.inp, s.m.out, s.u
         s.m.inp = lambda p, n: u.err if p == 0xF812 else inp(p, n)      # error flags, cleared by command bit 4
-        s.drive = 2
-    def tick(s, line):
-        if not s.on: s.drive = 2; return
-        if s.u.cmd & 0x10: s.u.err = 0; s.u.cmd &= ~0x10
-        s.u.tick(line); s.drive = s.u.level
-        m = s.m; mu = m.mu
-        s.now += Q * 1e6
-        if s.now >= s.next: s.next += m.tick; m.pend.add(0)
-        n = int(s.now - s.debt)
-        if n < 26: return
-        s.debt += n
-        if (s.u.rx_int or s.u.tx_int or m.pend or m.ints) and mu.reg_read(UC_X86_REG_EFLAGS) & 0x200:
+        def out(p, n, v):
+            outp(p, n, v)
+            if s.c: s.c.flag = 1
+        s.m.out = out
+        if s.c: s.link(s.c)
+    def link(s, c):
+        s.c = c; s.u.c = c.u; c.uc = s.m.mu._uch; c.now, c.next, c.debt, c.flag, c.drive = 0, 5000, 0, 1, 2
+    now = property(lambda s: s.c.now)              # us since its reset
+    v50 = True
+    def irq(s):
+        """Called by wire.c when an interrupt may be due."""
+        m = s.m; c = s.c
+        if c.now >= c.next: c.next += m.tick; m.pend.add(0)
+        if m.due is not None and c.now >= m.due * 1e6: m.due = None; m.pend.add(5)
+        if m.mu.reg_read(UC_X86_REG_EFLAGS) & 0x200:
             for bit, on in ((0, 0 in m.pend), (1, s.u.tx_int), (5, m.ints & 0x81 or 5 in m.pend), (6, s.u.rx_int), (7, 7 in m.pend)):
                 if on and not m.imr >> bit & 1:
                     m.pend.discard(bit); m.interrupt(0xF8 + bit); break
-        mu.emu_start(m.pc(), 0, count=n)
+        c.flag = int(m.due is not None or any(not m.imr >> b & 1 for b in m.pend) or bool(m.ints & 0x81 and not m.imr & 32))      # a new mask sets it too
 
 
 class AutoCore(fis.Core):
@@ -172,48 +173,53 @@ class AutoCore(fis.Core):
 
 
 class Tap:
-    """A listening adapter: an ordinary serial receiver on the wire."""
-    def __init__(s): s.n = None; s.v = 0; s.out = []; s.wait = False
-    def tick(s, t, line, who):
-        if s.wait:
-            if line: s.wait = False
-            return
-        if s.n is None:
-            if not line: s.n, s.v, s.t0, s.who = 0, 0, t, who
-            return
-        s.n += 1
-        if s.n & 3 != 2: return
-        b = s.n >> 2
-        if b == 0:
-            if line: s.out.append((s.t0, None, s.who)); s.n = None          # glitch, shorter than half a bit
-        elif b < 9: s.v |= line << (b - 1)
-        else: s.out.append((s.t0, s.v if line else -s.v - 1, s.who)); s.n = None; s.wait = not line
+    """A listening adapter: an ordinary serial receiver on the wire. out = (time, byte, senders). Byte None = glitch shorter than
+    half a bit, negative (-1 - byte) = wrong stop bit."""
+    def __init__(s, c): s.c, s.out = c, []
+    n = property(lambda s: None if s.c.tn < 0 else s.c.tn)        # position in the byte that is coming in, four per bit
 
 
 class Wire:
     def __init__(s, *names):
+        s.c = c = CWire(); s.L = wirelib(); s.names = names
         s.nodes = {n: V50(n) if n in ('FIS132', 'FIS314', 'AUTO124', 'AUTO205') else H8Node(n) for n in names}
-        s.k = 0; s.line = 1; s.tap = Tap(); s.fights = []; s.hurt = None; s.hits = 0; s.down = {}; s.cut = set()
-        s.overlap = []
-    now = property(lambda s: s.k * Q)
+        c.line, c.nn, c.tn = 1, len(names), -1
+        for i, n in enumerate(s.nodes.values()):
+            n.c = c.n[i]; n.c.drive = 2; n.c.v50 = n.v50
+            if n.v50: C.memmove(C.addressof(n.c.u), C.addressof(n.u.c), C.sizeof(CUart)); n.link(n.c)
+            else: n.c.slice = C.cast(n.L.node_slice, C.c_void_p).value
+        s.tap = Tap(c); s.hurt = None; s.ears = (); s.cut = set(); s.overlap = []; s.who = {}
+        s.cb = HURT(lambda line, who: (s.drain(), s.hurt(s, line, list(s.senders(who))))[1])
+        s.v = list(s.nodes.values()); s.ib = IRQ(lambda i: s.v[i].irq() or 0); c.irq = C.cast(s.ib, C.c_void_p).value
+        c.start, c.rd = (C.cast(getattr(uclib, f), C.c_void_p).value for f in ('uc_emu_start', 'uc_reg_read'))
+        c.rcs, c.rip, c.rfl = UC_X86_REG_CS, UC_X86_REG_IP, UC_X86_REG_EFLAGS
+    now = property(lambda s: s.c.k * Q)
+    line = property(lambda s: s.c.line)
     def __getitem__(s, n): return next(v for k, v in s.nodes.items() if k.startswith(n))
+    def senders(s, bits):
+        if bits not in s.who: s.who[bits] = tuple(n for i, n in enumerate(s.names) if bits >> i & 1)
+        return s.who[bits]
+    def drain(s):
+        c = s.c
+        for i in range(c.nb): b = c.b[i]; s.tap.out.append((b.k * Q, None if b.v == 256 else b.v, s.senders(b.who)))
+        c.nb = 0
+        for i in range(c.no):
+            o = c.o[i]
+            if s.overlap and i == 0 and s.overlap[-1][0] == o.a * Q: s.overlap.pop()
+            s.overlap.append([o.a * Q, o.b * Q, s.senders(o.who), bool(o.fight)])
+        if c.no > 1: C.memmove(C.addressof(c.o), C.addressof(c.o[c.no - 1]), C.sizeof(COver)); c.no = 1      # it may still go on
     def run(s, secs, until=None):
-        end = s.k + round(secs / Q); nodes = list(s.nodes.values()); tap = s.tap
-        while s.k < end:
-            line, who = 1, []
-            lv = 0
-            for n in nodes:
-                if n.name in s.cut:                       # its bus cable is out: the program runs on and hears only itself
-                    n.tick(0 if n.drive == 0 else 1); continue
-                n.tick(s.line)
-                d = n.drive
-                if d != 2:
-                    who.append(n.name); lv |= 1 << d
-            if lv & 1: line = 0
-            if len(who) > 1 and (not s.overlap or s.now - s.overlap[-1][1] > .0005): s.overlap.append([s.now, s.now, tuple(who), lv == 3])
-            elif len(who) > 1: s.overlap[-1][1] = s.now; s.overlap[-1][3] |= lv == 3
-            if s.hurt: line = s.hurt(s, line, who)
-            s.line = line; tap.tick(s.now, line, tuple(who)); s.k += 1
-            if until and not s.k & 63 and until(): return True
-        return False
+        c = s.c; end = c.k + round(secs / Q); run, p, part = s.L.wire_run, C.addressof(c), 16 if until else 0
+        for n in s.v:
+            n.c.on = n.on; n.c.cut = n.name in s.cut
+            if n.v50: n.c.flag = 1; n.m.mu._hook_exception = None
+        c.ears = sum(1 << i for i, n in enumerate(s.names) if any(n.startswith(e) for e in s.ears))
+        c.hurt = C.cast(s.cb, C.c_void_p).value if s.hurt else None
+        while c.k < end:
+            if run(p, end, part) or c.nb or c.no > 1: s.drain()
+            for n in s.v:
+                if n.v50 and n.m.mu._hook_exception: raise n.m.mu._hook_exception
+            if c.bad: raise RuntimeError('Unicorn error %d in FIS or AUTO at %.4f s' % (c.bad, s.now))
+            if until and until(): return True
+        s.drain(); return False
     def bytes(s, t0=0): return [(t, b, w) for t, b, w in s.tap.out if t >= t0]

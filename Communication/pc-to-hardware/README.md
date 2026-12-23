@@ -35,7 +35,7 @@ The PC talks to the FIS processor. It is on a different board in each of the two
 | Link | Carries | Needed? |
 |---|---|---|
 | **SCSI** to the FIS processor (NP board in Filipe's microscope, NM in terminus') | All commands and values, stored pictures | Yes |
-| **RS-232, 9600 baud** to the [operation panel](../../Boards/HJ-operation-panel/OKB-V1.02/4-firmware.md#rs-232-protocol) | Keys, knobs, joystick, LEDs | Only for the panel |
+| **RS-232, 9600 baud** to the [operation panel](../../Boards/HJ-operation-panel/OKB-V1.02/5-protocol.md) | Keys, knobs, joystick, LEDs | Only for the panel |
 | **RS-232, 19200 baud** to the [motor stage](1-links.md#motor-stage) controller | Stage moves and position | Only with a motor stage |
 | Video cable from VIDEO 1 on the rear to the video card of the PC | Live picture *[S: 48]* | For the live picture |
 | Network port 22301 | The PC sends out status values. Not a link to the microscope | No |

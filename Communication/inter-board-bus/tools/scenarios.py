@@ -266,18 +266,25 @@ def ffy00_one_deaf():
     one_deaf_refuses(FFY)
 def one_deaf_refuses(boards=None):
     """Only one board hears the message badly. Do the others carry it out twice?"""
-    for sender, msg, reply in (('FIS', (0x6F, 0x22), ''), ('EOS', (0x00, 0x05), '')):
-        w = wire(*(boards or OLD), secs=13); t = w.now
-        ev = w['EVAC'] ; tick = ev.tick; st = {'n': None, 'done': 0}
-        def bad(line):
-            o = w.tap.out
-            if not st['done'] and w.line == line and o:
-                if st['n'] is None and o[-1][1] == 0xF1 and w.now - o[-1][0] < .0012 and o[-1][2] == (w[sender].name,): st['n'] = len(o)
-                if st['n'] is not None and len(o) == st['n'] + 3 and w.tap.n is not None:
-                    if 16 <= w.tap.n < 20: line ^= 1
-                    if w.tap.n >= 20: st['done'] = 1
-            tick(line)
-        ev.tick = bad; pc(w, *msg); w.run(.6); P('%s sends, only EVAC hears it wrong:' % sender); P(decoded(w, t))
+    for sender, msg in (('FIS', (0x6F, 0x22)), ('EOS', (0x00, 0x05))):
+        w = wire(*(boards or OLD), secs=13); t = w.now; w.ears = ('EVAC',); hurt_once(w, sender, 3)
+        pc(w, *msg); w.run(.6); P('%s sends, only EVAC hears it wrong:' % sender); P(decoded(w, t))
+def twice():
+    """FIS asks each board for its version, but one other board hears it badly and refuses (F9). How many answers come?"""
+    import busdecode as bd
+    for boards in (OLD + ('LV104', 'ACU108'), FFY):
+        w = wire(*boards, secs=16); w.run(3)
+        for a, who, deaf in ((0x21, 'AUTO', 'EVAC'), (0x22, 'EOS', 'EVAC'), (0x24, 'HT', 'EVAC'), (0x25, 'EVAC', 'HT'), (0x31, 'LV', 'EVAC'), (0x32, 'ACU', 'EVAC')):
+            if not any(n.startswith(who) for n in w.names): continue
+            n = Counter()
+            for k in range(6):
+                t = w.now; w.ears = (deaf,); st = hurt_once(w, 'FIS', 3); pc(w, 0x6F, a); w.run(1 + k * .0021); w.hurt = None; w.ears = ()
+                d = bd.Decoder([]); it = []
+                for x, b, _ in w.tap.out:
+                    if x > t and b is not None: it += d.feed(x, b if b >= 0 else -b - 1)
+                m = [''.join('%02X' % c for c in i.data[2:4]) for i in it if i.kind == 'message']
+                n['%d x 6F%02X, %d refused, %d answers' % (m.count('6F%02X' % a), a, sum(i.kind == 'refused' for i in it), m.count('EF%02X' % a))] += 1
+            P('%-8s %s refuses:' % (w[who].name, deaf), dict(n))
 def ffy00_hung_auto():
     """FIS V3.14: the AUTO program hangs."""
     hung_auto(FFY)

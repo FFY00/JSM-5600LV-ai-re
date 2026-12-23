@@ -9,7 +9,23 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 
 **How this was checked:** all 65,536 first words were sent to the real programs of EOS, HT, EVAC V2.01, LV and ACU, once with 2 bytes and once with 4. The reactions fit this table ([results](listings/probe)). FIS and AUTO were not tested that way. Their entries, and the meaning of each message, come from the pages of the single boards, which give the addresses. *[F, E]*
 
-**Dangerous on a real machine:** 4001 switches on up to 30 kV. 4301 vents. 77F1 forces a vacuum fault. The PC checks many things before it sends these. The boards do not check all of them. See the [dangerous commands](../pc-to-hardware/2-commands.md#dangerous-commands).
+**The boards take any value. Your own software must keep the limits.** EOS and HT V1.21 accepted and confirmed everything they were sent, up to FFFF, except the magnification code. JEOL's PC library passes values on without a check as well, only the objective has a maximum there. The limits are in the buttons and sliders of the main window. The lens and detector outputs have 12 bits, so 1000 probably acts like 0000 *[I]*. *[E: values sent through FIS V3.14 to EOS V1.34 and HT V1.21, 2026-12-23]*
+
+**Dangerous on a real machine:** 4001 switches on up to 30 kV. 4301 vents. 77F1 forces a vacuum fault. 7116 0000 drives the needle valve to an unpredictable place. The PC checks many things before it sends these. The boards do not check all of them. See the [dangerous commands](../pc-to-hardware/2-commands.md#dangerous-commands).
+
+### Wrong messages from the HT board
+
+If a load current report falls into the 45 µs in which HT queues its answer to a filament setting `01 nn`, the two mix. *[F, E: [HT V1.21](../../Boards/BJ-high-voltage/HT-V1.21/4-firmware.md#garbled-messages-from-two-reports-at-once)]* About 1 in 7000 filament changes while the current changes *[C]*. Every board then hears **`nn 02`**, with a correct checksum, and sometimes 131 bytes of old data. The long message disturbs no other board. *[E: all six boards, HT V1.21]*
+
+| Filament setting | Wrong message | Taken as |
+|---|---|---|
+| **40** | `40 02` | **"HT is off", while HT is on.** The PC then shows it off *[E]* |
+| 44 | `44 02` | High vacuum. The LV board stops its control *[C]* |
+| 4B, 4F, 51 | `4B 02` ... | EOS changes scan mode, signal or detector gain *[C]* |
+| 63, 64 | `63 02`, `64 02` | Vacuum "PRE EVAC", "vacuum fault 2" *[C]* |
+| 80 | `80 02` | "28 kV" on the screen *[E]* |
+
+**So never trust a single "HT is off". Look at the load current too, and send HT OFF again.**
 
 **EOS answers nonsense to values it does not know.** For example 5A02 gives 0302. Probably it reads past the end of a table *[I]*. HT understands 03xx as a bias setting. Another reason not to send test messages. *[E: [EOS123-2.txt](listings/probe/EOS123-2.txt)]*
 
@@ -17,32 +33,46 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 
 | Code | Meaning | From | Acted on by | Value | Answer | Remarks |
 |---|---|---|---|---|---|---|
-| 00xx | set kV code | PC, AUTO | EOS, HT | nn = kV code | EOS: 4704, 6000, then lens reset | HT only stores it and changes at 6000 |
-| 04xx | gun tilt X | PC | EOS | nn | 84nn | |
-| 05xx | gun shift X | PC | EOS | nn | 85nn | |
-| 06xx | gun tilt Y | PC | EOS | nn | 86nn | |
-| 07xx | gun shift Y | PC | EOS | nn | 87nn | |
-| 0800 | condenser CL1 | PC | EOS | vvvv | 8800 | |
+| 00xx | set kV code | PC, AUTO | EOS, HT | nn = kV code: 00-1A = 30 to 4 kV (30 - nn), 1B-34 = 3.0 to 0.5 kV ((57 - nn) / 10), nn decimal | EOS: 4704, 6000, then lens reset | HT only stores it and changes at 6000. With FIS V3.14 PC software 5.26 sends it twice, 1.1 s apart: it waits 1 s for 80nn and HT needs 1.5 s |
+| 04xx | gun tilt X | PC | EOS | nn = 00-FF, 80 = middle | 84nn | |
+| 05xx | gun shift X | PC | EOS | nn = 00-FF, 80 = middle | 85nn | |
+| 06xx | gun tilt Y | PC | EOS | nn = 00-FF, 80 = middle | 86nn | |
+| 07xx | gun shift Y | PC | EOS | nn = 00-FF, 80 = middle | 87nn | |
+| 0800 | condenser CL1 | PC | EOS | vvvv = 0-0FFF | 8800 | |
 | 0801 | condenser CL1, relative | PC | EOS | vvvv signed | 8800 | only V1.34 acts |
-| 0900 | objective, coarse | PC | EOS | vvvv | 8900 | |
-| 0901 | objective, fine | PC | EOS | vvvv | 8901 | |
-| 0A00 | stigmator X | PC | EOS | vvvv | 8A00 | |
-| 0B00 | stigmator Y | PC | EOS | vvvv | 8B00 | |
-| 0Cxx | dynamic focus amount | PC | EOS | nn | | |
-| 0Dxx | magnification code | PC | EOS | nn = 00-87 | 8Dnn | |
-| 0E00 | image shift X | PC | EOS | vvvv | 8E00 | |
+| 0900 | objective, coarse | PC | EOS | vvvv = 0-0FFF | 8900 | |
+| 0901 | objective, fine | PC | EOS | vvvv = 0-0FFF | 8901 | |
+| 0A00 | stigmator X | PC | EOS | vvvv = 0-0FFF, 0800 = middle | 8A00 | |
+| 0B00 | stigmator Y | PC | EOS | vvvv = 0-0FFF, 0800 = middle | 8B00 | |
+| 0Cxx | dynamic focus amount | PC | EOS | nn = 00-FF | | |
+| 0Dxx | magnification code | PC | EOS | nn = 00-87 (table of steps, 35 x to 300,000 x) | 8Dnn | EOS limits it: at most 87, and at least the smallest value for this focus setting |
+| 0E00 | image shift X | PC | EOS | vvvv = 0-0FFF, 0800 = middle | 8E00 | |
 | 0E01 | image shift X and Y | PC | EOS | two words | 8E00, 8F00 | 6 bytes |
-| 0F00 | image shift Y | PC | EOS | vvvv | 8F00 | |
-| 1000 | fast focus coil | PC | EOS | vvvv | 9000 | |
-| 11xx | focus coil alignment X | PC | EOS | nn | 91nn | |
-| 12xx | focus coil alignment Y | PC | EOS | nn | 92nn | |
+| 0F00 | image shift Y | PC | EOS | vvvv = 0-0FFF, 0800 = middle | 8F00 | |
+| 1000 | fast focus coil | PC | EOS | vvvv = 0-0FFF, 0800 = middle | 9000 | |
+| 11xx | focus coil alignment X | PC | EOS | nn = 00-FF, 80 = middle | 91nn | |
+| 12xx | focus coil alignment Y | PC | EOS | nn = 00-FF, 80 = middle | 92nn | |
 | 1400 | scan rotation, all values | PC | EOS | four words | 9400 | 10 bytes |
 | 140x | scan rotation, one value | PC | EOS | vvvv | 940x | 1401-1404 |
-| 15xx | contrast | PC | EOS | vvvv | 9500 | |
-| 16xx | brightness | PC | EOS | vvvv | 9600 | |
-| 17xx | shadow contrast | PC | EOS | vvvv | 9700 | |
-| 18xx | COMPO brightness | PC | EOS | vvvv | 9800 | |
-| 2xxx | change by a step | PC | EOS | nn signed | same as without the 2 | first digit 0 + 2. HT acts on 22 and 23 |
+| 15xx | contrast | PC | EOS | vvvv = 0-0FFF | 9500 | |
+| 16xx | brightness | PC | EOS | vvvv = 0-0FFF | 9600 | |
+| 17xx | shadow contrast | PC | EOS | vvvv = 0-0FFF | 9700 | |
+| 18xx | COMPO brightness | PC | EOS | vvvv = 0-0FFF | 9800 | |
+| 1Cxx | backscatter brightness table | PC | AUTO | xx = 00-15, vvvv = value, signed | | [BEIW1] to [BEIW3] of adjust.ini. AUTO corrects the brightness for COMPO and SHADOW with it. EOS V1.23 and V1.34 ignore them |
+| 20xx | kV code, change by steps | PC | EOS | nn signed | 4704, 6000, as for 00nn | HT does not know it: EOS sends 6000 and HT sets its old kV again |
+| 21xx | filament, change by steps | PC | | nn signed | | sent by the PC library, no program reacts |
+| 24xx | gun tilt X, change by steps | PC | EOS | nn signed | 84nn | |
+| 25xx | gun shift X, change by steps | PC | EOS | nn signed | 85nn | |
+| 26xx | gun tilt Y, change by steps | PC | EOS | nn signed | 86nn | |
+| 27xx | gun shift Y, change by steps | PC | EOS | nn signed | 87nn | |
+| 28xx | condenser CL1, change by steps | PC | EOS | nn signed | 8800, 9500 | |
+| 29xx | objective, change by steps | PC | EOS | nn signed | 8900, 8901 | 4 bytes from the PC: 2910 vvvv |
+| 2Axx | stigmator X, change by steps | PC | EOS | nn signed | 8A00 | 4 bytes from the PC: 2A02 vvvv |
+| 2Bxx | stigmator Y, change by steps | PC | EOS | nn signed | 8B00 | 4 bytes from the PC: 2B02 vvvv |
+| 2Cxx | dynamic focus amount, change by steps | PC | EOS | nn signed | 8Cnn | |
+| 2Dxx | magnification, change by steps | PC | EOS | nn signed | 8Dnn | |
+| 2Exx | image shift X, change by steps | PC | EOS | nn signed | 8E00 | |
+| 2Fxx | image shift Y, change by steps | PC | EOS | nn signed | 8F00 | |
 | 30xx | change by a step, 10 | PC | EOS | nn signed | 90vvvv | first digit 1 + 2 |
 | 31xx | change by a step, 11 | PC | EOS | nn signed | 91 | |
 | 32xx | change by a step, 12 | PC | EOS | nn signed | 92 | |
@@ -57,8 +87,8 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 3Exx | how to change kV | PC | EOS, AUTO | 00 or 01 | 3E80, 3E81 | after 3E01 AUTO's gun commands align only the filament |
 | 3E8x | kV change method set | EOS | | | | |
 | 47xx | blank the beam | PC | EOS | 00 unblank, 01 blank | 4702, 4704 | |
-| 4702 | beam on | EOS | AUTO | | | |
-| 4704 | beam blanked, kV change going on | EOS | AUTO | | | |
+| 4702 | beam on, not blanked | EOS | AUTO | | | |
+| 4704 | beam blanked | EOS | AUTO | | | |
 | 4801 | reset all lenses | PC | EOS | | 4804, 4802, 4702 | |
 | 4811 | reset the objective | PC | EOS | | 4814, 4812 | V1.34 also 4702 |
 | 4802 | lens reset finished | EOS | | | | |
@@ -72,7 +102,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 4A0x | dynamic focus | PC | EOS | 0 off, 1 on | 4A02, 4A04 | |
 | 4A02 | dynamic focus is off | EOS | | | | |
 | 4A04 | dynamic focus is on | EOS | | | | |
-| 4B0x | scan mode | PC, AUTO | EOS, AUTO, OPTION | 0-5 | 4B80 + mode | V1.34 also 8 and 9 |
+| 4B0x | scan mode | PC, AUTO | EOS, AUTO, OPTION | 0-5 | 4B80 + mode | V1.34 also 8 and 9. Also ends external scan, without a message to the ACU |
 | 4B8x | scan mode set | EOS | AUTO | low digit = mode | | |
 | 4Cxx | move the image | PC | EOS | direction, speed. 00 = stop | 8E00, 8F00, 4CFF | |
 | 4CFF | image move ended | EOS | | | | |
@@ -100,10 +130,10 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 5C0x | picture polarity | PC | EOS, AUTO | 0 inverted, 1 normal | 5C02, 5C04 | |
 | 5C02 | polarity inverted | EOS | AUTO | | | |
 | 5C04 | polarity normal | EOS | AUTO | | | |
-| 6000 | kV change: start | EOS | HT, OPTION | | HT: 80nn, 82nn, 83nn | OPTION uses it as the sign that EOS has started |
+| 6000 | kV change: start | EOS | HT, OPTION | | HT: 80nn, 82nn, 83nn | EOS sends it only after a kV command, not at power-on. The ACU starts its options at the first one |
 | 6800 | raw value behind the working distance | EOS | | vvvv | | |
 | 7202 | X-ray input | PC, EOS | OPTION | vvvv = 0, 1. EOS sends it for signal 05 or 06 | 7202 | |
-| 7204 | automatic scan variant | PC | EOS, OPTION | vvvv = 0, 1 | | |
+| 7204 | line scan variant | PC | EOS, AUTO, OPTION | vvvv: AUTO takes the high byte as number of lines (0 = endless) and the low byte as speed (0, 1) | | |
 | 772F | EOS start-up finished | EOS | | | | |
 | 7720 | blank and lock | PC | EOS | | 4704 | |
 | 7721 | unlock the blanking | PC | EOS | | | |
@@ -147,13 +177,14 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 
 | Code | Meaning | From | Acted on by | Value | Answer | Remarks |
 |---|---|---|---|---|---|---|
-| 01xx | filament setting | PC, AUTO | HT | nn | 81nn | |
-| 02xx | bias coarse | PC, AUTO | HT | nn | 82nn | |
-| 03xx | bias fine | PC, AUTO | HT | nn | 83nn | |
+| 01xx | filament setting | PC, AUTO | HT | nn = 00-FF, part of the full filament power | 77C0 02nn, 81nn (V1.21) | |
+| 02xx | bias coarse | PC, AUTO | HT | nn = 00-FF | 82nn | |
+| 03xx | bias fine | PC, AUTO | HT | nn = 00-FF | 83nn | |
 | 4000 | HT OFF | PC | HT | | 4002 | |
-| **4001** | HT ON, up to 30 kV | PC | HT | | 4004 | dangerous |
+| **4001** | HT ON, up to 30 kV | PC | HT | | 4004 | dangerous. HT V1.21 accepts it only with 2 bytes |
 | 4002 | HT is off | HT | EOS, AUTO | | | AUTO V2.05 also switches the LVSE relay off |
 | 4004 | HT is on | HT | EOS, AUTO | | | AUTO V2.05 also switches the LVSE relay on |
+| 4008 | data for EOS | PC | | | | also 4020 and 4081, with more bytes. EOS V1.23 and V1.34 and all other programs ignore them |
 | 40F2 | host: HT not permitted | PC | EVAC | | | only with S2-3 ON |
 | 40F4 | host: HT permitted | PC | EVAC | | | only with S2-3 ON |
 | 4101 | start full gun alignment | HT | AUTO | | 4104, 4102 | HT sends it after 6180, not the PC. Only the filament if 3E01 was sent before |
@@ -174,7 +205,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 6190 | filament test, second kind | PC | HT | | 4191 or 61FF | only V1.21 |
 | 61A0 | filament test, third kind | PC | HT | | 41A1 or 61FF | only V1.21. PC software 4.04 never sends it |
 | 61B0 | filament test, fourth kind | PC | HT | | 41B1 or 61FF | only V1.21. PC software 4.04 never sends it |
-| 61FF | filament open | HT | | | | |
+| 61FF | filament open | HT | | | | sent once, and only when the filament output is 80 or more |
 | 62xx | load current | HT | AUTO | nn | | |
 | 690x | collector voltage | PC | HT | 0 normal, 1 low | 6902, 6904 | only V1.21. PC software 4.04 never sends it |
 | 6902 | collector voltage normal | HT | | | | only V1.21 |
@@ -231,14 +262,26 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 6302 | vacuum: PRE EVAC | EVAC | OPTION | | | |
 | 6303 | vacuum: EVAC | EVAC | LV, OPTION | | | |
 | 6304 | vacuum: HT READY | EVAC | LV, OPTION | | | |
+| 6380 | valves in detail | PC | | 4 bytes | | from sem_SetValveStatus, to all boards. No program reacts |
 | 6305 | vacuum: VENT | EVAC | LV, OPTION | | | |
 | 6306 | vacuum: good, but airlock contact open | EVAC | | | | stage type 1 only. HT is not ready |
-| 63FF | report the vacuum state | PC | EVAC | | 4402 or 4404, 630x, 670x | |
+| 63FF | report the vacuum state | PC | EVAC | | 4402 or 4404, 630x, 670x | LV treats the answer 4404 as a new start of LV mode: automatic control goes off, and VV2 counts as open even when it is closed |
 | 6400 | no vacuum fault | EVAC | | | | |
 | 64FF | report the vacuum fault | PC | EVAC | | 64nn | |
 | 64xx | vacuum fault | EVAC | | nn = fault code | | |
 | 65FF | report the switches S2 | PC | EVAC | | 65nn | |
-| 65xx | switches S2 | EVAC | | nn, 1 = ON | | |
+| 65xx | switches S2 | EVAC | | nn, 1 = ON | | the PC library can also send 6500-6523 (sem_SetEvacSysType). No program reacts |
+
+## Automatic functions
+
+| Code | Meaning | From | Acted on by | Value | Answer | Remarks |
+|---|---|---|---|---|---|---|
+| 66xx | contrast and brightness for the exposure marker | AUTO | | xx = contrast, then bb00 = brightness. Both from F8 to 08 = -8 to +8 | | Only in scan mode 0, every 0.7 s after 4B80. No known program uses it: not FIS, EOS, HT, EVAC, LV or ACU |
+
+## Vacuum
+
+| Code | Meaning | From | Acted on by | Value | Answer | Remarks |
+|---|---|---|---|---|---|---|
 | 670x | airlock state | EVAC | | 0-3 | | |
 | 7400 | venting allowed | OPTION, PC | EVAC | | 7402 | |
 | 7401 | venting blocked | OPTION, PC | EVAC | | 7404 | |
@@ -271,7 +314,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 7109 | needle motor cut off | LV | | 1 cut off, 0 cleared | | |
 | 710A | automatic control timed out | LV | | | | |
 | 710B | too many reversals | LV | | vvvv = target | | |
-| 7116 | needle one step | PC | LV | 0001 up, 00FF down | 7186 | PC software 4.04 also sends 0000 |
+| **7116** | needle one step | PC | LV | 0001 up, 00FF down. Never 0000 | 7186 | dangerous with 0000: the needle runs to an unpredictable position. PC software 4.04 sends it, 5.26 only when asked for step 0 |
 | 7140 | write a table entry | PC | LV | entry, gauge code, needle | | |
 | 7141 | read the table | PC | LV | entry, FF = all | 71C1, 71CF | |
 | 7142 | learning run | PC, LV | LV | 01 on, 00 off. From LV: 04, 02 | 7142 | |
@@ -298,7 +341,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 5401 | automatic stigmator | PC | AUTO | | 5404, 5402 | button AUTO STIG |
 | 5402 | automatic stigmator finished | AUTO | | | | |
 | 5404 | automatic stigmator started | AUTO | | | | |
-| 55xx | options for automatic chains | PC | AUTO | | | |
+| 55xx | options for automatic chains | PC | AUTO | bits: 80 contrast around focus, 20 contrast with stigmator, 10 focus before stigmator, 08 contrast after a kV change, 04 focus after a kV change, 02 contrast before a photo, 01 focus before a photo | | Lines ACB and AFD in [AFD], [ASD], [ACCV], [PHOTO] of seminfo.ini, all OFF by default |
 | 56xx | picture freeze | PC | | 00 off, 01 on | | no board does anything visible with it. FIS freezes by its own SCSI command |
 | 5900 | line scan off | PC | AUTO | | 5902 | |
 | 5901 | line scan on | PC | AUTO, EOS | | 5904, 6Bnn | EOS prepares the automatic scan |
@@ -311,7 +354,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 5D01 | give me the outputs | AUTO | EOS | | 5D04 | |
 | 5D02 | EOS has the outputs | EOS | AUTO | | | AUTO waits for this |
 | 5D04 | AUTO has the outputs | EOS | AUTO | | | AUTO waits for this |
-| 5E0x | automatic functions before a photo | PC | AUTO | 1 focus, 2 contrast, 3 both | 5E04, 5E02 | |
+| 5E0x | automatic functions before a photo | PC | AUTO | x is not used | 5E04, 5E02 | Bits 01 and 02 of the last 55xx decide what runs. With both 0 nothing runs, but the answers still come |
 | 5E02 | photo functions finished | AUTO | | | | same code as a request |
 | 5E04 | photo functions started | AUTO | | | | |
 | 6Bxx | line scan data | AUTO | | line, block, 16 samples | | 18 or more bytes |
@@ -326,8 +369,9 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | Code | Meaning | From | Acted on by | Value | Answer | Remarks |
 |---|---|---|---|---|---|---|
 | 1E0x | calibration value | PC | EOS, AUTO | EOS 00-04 and 08-0B, AUTO 05-07 and 0C-0F | 1E8x | V1.34 also answers 08-0B |
-| 1E1x | calibration run | PC | AUTO | 10 bias, 12 focus, 13 video, 14 Z sensor, 15 and 16 wobble | 1E1x | |
+| 1E1x | calibration run | PC | AUTO | 10 bias, 12 contrast then focus sweep, 13 video, 14 Z sensor, 15 and 16 wobble | 1E1x | 1E10 0001 kkuu: kk = kV code (only 00 05 0A 0F 14 19 1B 20 25 2A 2F have a start value), uu = wanted load current in uA. 1E14 1401 needs the stage at 20 mm: elsewhere it stores offset 00 and still reports success. 1E14 3001 never changes anything |
 | 1E8x | calibration value set | EOS, AUTO | | | | |
+| 1E0F | measure contrast and average | PC | AUTO | | 1E8F ccaa | cc = contrast, aa = average. After a good automatic contrast about 32 and 80 (hexadecimal) |
 | 1F01 | bias table entry, tungsten | PC, HT | HT, AUTO | three words | 1F01 | 8 bytes |
 | 1F02 | store the bias, tungsten | PC | HT | | 1F01 | |
 | 1F0A | bias table entry, LaB6 | PC, HT | HT | three words | 1F0A | 8 bytes |
@@ -373,8 +417,26 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 74FF | option present: VSITF | OPTION | | | | |
 | 75FF | option present: ESITF | OPTION | | | | |
 | 76FF | option present: DMASW | OPTION | | | | |
-| 990x | area X limits | PC | OPTION | vvvv | | |
-| 9A0x | area Y limits | PC | OPTION | vvvv | | |
+| 990x | area X limits | PC | OPTION, PRD | vvvv | | |
+| 9A0x | area Y limits | PC | OPTION, PRD | vvvv | | |
+
+## Photo unit (PRD, address 30, optional)
+
+| Code | Meaning | From | Acted on by | Value | Answer | Remarks |
+|---|---|---|---|---|---|---|
+| 7001 | start the photo | PC | | | | |
+| 7010 | adjustment cursor off | PC | | | | |
+| 7011 | adjustment cursor on | PC | | | | |
+| 702x | which adjustment cursor | PC | | 0-6 and F | | |
+| 7030 | merge text into the picture | PC | | | | |
+| 7031 | photo unit: start of a new picture | PC | | | | sent at every change of the scan or freeze. The name is inferred |
+| 7038 | clear the text | PC | | | | |
+| 7040 | one character on the picture | PC | | character, column, row as three words | | |
+| 7050 | what the photo shows | PC | | bits: 01 title, 02 number, 04 micron bar, 08 magnification, 10 kV, 40 count up, 80 background | | |
+| 7060 | photo number | PC | | 4 characters | | |
+| 7061 | title | PC | | 10 characters | | |
+| 7062 | date | PC | | 9 characters | | |
+| 707x | data of a numbering unit (PNU) | PC | | | | from sem_SetPnuData |
 
 ## Versions
 
@@ -384,7 +446,9 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 6F22 | report your version | PC | EOS | | EF22 | |
 | 6F24 | report your version | PC | HT | | EF24 | |
 | 6F25 | report your version | PC | EVAC | | EF25 | |
+| 6F30 | report your version | PC | | | | to PRD. AUTO answers it |
 | 6F31 | report your version | PC | LV | | EF31 | |
 | 6F32 | report your version | PC | OPTION | | EF32 | |
+| 6F33 | report your version | PC | | | | to LBG. AUTO answers it |
 | 6Fxx | report your version | PC | AUTO | | EF21 | AUTO answers every 6F, also those meant for other boards |
 | EFxx | version | all | | nn = address, version, date | | 8 bytes |

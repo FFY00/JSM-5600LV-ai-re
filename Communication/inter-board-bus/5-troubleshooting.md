@@ -12,7 +12,10 @@
 | Everything stops responding after working for a while | A board dropped out, or AUTO hangs | [What you see](#what-each-failure-looks-like) |
 | Everything stops for about 3 s, then works | One board restarted. Check its supply and reset | [What you see](#what-each-failure-looks-like) |
 | Only one board does not respond | Its own fault, not the bus. If it were missing, all would stop | The page of [that board](../../Boards) |
-| Low vacuum or ACU functions missing, the rest works | That board was not found at start-up | Check it, then reset FIS |
+| Low vacuum functions missing, the rest works | The LV board was not found at start-up | Check it, then reset FIS |
+| ACU functions missing, the rest works | The ACU was not found, or no kV has been set yet: it starts its options only at the first kV change. Any change of the scan mode also ends its external scan, without a message | Set the kV once. Otherwise check the board |
+| The PC shows "HT off", but HT is on | HT sent a [wrong message](3-messages.md#wrong-messages-from-the-ht-board) | HT button twice: ON, then OFF |
+| The PC shows "HT on", but HT is off | [The HT board restarted](#an-ht-board-that-restarts-does-not-say-so) | **Set the kV again before HT ON** |
 | A single command had no effect | "Busy" from FIS, a refused value, or a lost message | [PC link](../pc-to-hardware/4-troubleshooting.md), [refusals](2-protocol.md#refusals) |
 | Bus is fine, PC still gets nothing | FIS or the PC link | [PC link](../pc-to-hardware/4-troubleshooting.md) |
 
@@ -39,7 +42,15 @@
 python3 busdecode.py --listen /dev/ttyUSB0 --save bus.bin
 ```
 
-Run it in [`Tools`](../../Tools). It needs `pyserial` and never sends. A terminal program with a hexadecimal view works too: 9600 baud, 8 data bits, no parity, 1 stop bit. Decode its file later with `busdecode.py --bin FILE`.
+**What does the recording say?** This lists what the machine did and what is not normal:
+
+```bash
+python3 buscheck.py bus.bin
+```
+
+What to expect in each situation: [normal recordings](6-normal-recording.md).
+
+Run both in [`Tools`](../../Tools). The recorder needs `pyserial` and never sends. A terminal program with a hexadecimal view works too: 9600 baud, 8 data bits, no parity, 1 stop bit. Decode its file later with `busdecode.py --bin FILE`.
 
 **Only nonsense?** Swap A and B. **Nonsense only in the first 6 s** is normal, several boards send `FA` at the same time.
 
@@ -55,7 +66,7 @@ Run it in [`Tools`](../../Tools). It needs `pyserial` and never sends. A termina
 
 *From the [sample recording](listings/sample-capture.txt), made by the simulation.* The whole start-up list is in [scenarios.txt](listings/scenarios.txt) under `messages_terminus` and `start_filipe`.
 
-**The adapter has been tried only on simulated data.** It adds a small load to the line. That is normally harmless. *[I]*
+**The recorder has been tried only on simulated data.** An adapter adds a small load to the line. That is normally harmless. *[I]*
 
 ## Find the missing board
 
@@ -133,6 +144,8 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 | FIS restarts | `20` ten times (3 times if AUTO V1.24 says it), then only `FA` for about 5 s, then a normal start | By itself |
 | FIS dead or unplugged | Only `FA`, never `FB` | No |
 | AUTO program hangs | One message and `F9`, over and over. Every 15 ms with V1.32, every round with V3.14 | No. Reset the CD board |
+| LV program hangs | The same as for AUTO: it blocks all boards *[E: LV V1.07]* | No. Press S1 on the FP board |
+| HT board queues two reports at once (rare) | One wrong message `nn 02`, sometimes one of 131 bytes. [Details](3-messages.md#wrong-messages-from-the-ht-board) | By itself |
 | Message damaged for one board | One `F9`, then the message again, at once or a round later | By itself |
 | Message damaged for all, sent by FIS V1.32 or AUTO V1.24 | Garbage instead of `F9`, the message again at once | By itself |
 | Message damaged for all, sent by FIS V3.14, AUTO V2.05 or an H8 board | Garbage, then the next turn | **The message is lost** |
@@ -141,6 +154,25 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 *[E: scenarios of the same kind in [scenarios.txt](listings/scenarios.txt)]*
 
 **A driver chip that stays on** holds the line at one level, and nothing gets through. This was not simulated. To find it, unplug boards one after another with the power off, starting at the far ends, and look at the line each time. With a required board unplugged the bus will not run, but clean `FA` and `FB` bytes show that the line is free again. *[I]*
+
+## An HT board that restarts does not say so
+
+**After a restart of only the HT board, the PC still shows the old kV and "HT on". In fact HT is off, and the next HT ON gives 30 kV**, whatever the screen says. *[E: `ht_restarts`, with FIS V3.14 and HT V1.21; not tried on a microscope]*
+
+Why: the board starts with kV code 00, which is 30 kV, and sends no report. FIS keeps the old values for the PC and does not send the kV again.
+
+**What you notice:** the picture goes dark, the load current stops changing, and the first press of the HT button seems to do nothing. That press sends HT OFF. The second one switches on with 30 kV.
+
+**What to do:**
+
+1. Press the HT button once, so that the PC shows HT off.
+2. **Choose another kV, then the kV you want.** Set the filament again too.
+3. Only then switch HT on.
+4. Find out why the board restarted: its 5 V supply, its plugs, its reset circuit. A discharge in the gun can do it too. *[I]*
+
+**Restarting everything also clears it:** the PC sends the kV when its software starts.
+
+**A recording shows it** as `24` ten times, then a log-in, with no `4002` before it. [buscheck.py](#listen-to-the-bus) reports it.
 
 ## Check the line
 

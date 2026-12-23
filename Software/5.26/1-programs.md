@@ -40,7 +40,7 @@ The live picture does not come over SCSI. It has its own cable: NP3 on the NP bo
 3. It asks the microscope for its model number and picks the command set. **An unknown answer is treated as a JSM-5600.** *[SEM32 1002A30E]*
 4. It sends the start values: model, beam blanking, step sizes, scan speed, mains frequency, scan rotation, stage, low vacuum, adjustment data, then the default user file. *[SEM32 10029990]*
 5. It starts the helpers: `OKB.EXE` if `[OKB] OKB=ON`, `MS.EXE` if `[STAGE] STAGE=ON`. *[SEMMGR32 408122]*
-6. The main window waits up to 120 s for "ready". If it does not come, it closes without a message. *[Jsm5000 5D8306]*
+6. The main window waits up to 120 s for "ready". If it does not come, it closes without a message. *[Jsm5000 5D8306]* "Ready" comes only after all start values are sent, so [silent boards can make it too late](3-messages-and-troubleshooting.md#the-start-takes-longer-than-2-minutes).
 
 ## What happens at the end
 

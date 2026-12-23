@@ -5,7 +5,7 @@ A summary for someone who wants to write new software. The commands themselves a
 ## The link
 
 - SCSI through ASPI, one device that calls itself `JEOL`. On a modern system the same commands can be sent with a SCSI pass-through driver. *[I]*
-- Everything goes to the FIS processor: on the NP board in Filipe's machine (V3.14, not dumped), on the NM board in terminus' (V1.32). It forwards messages to the other boards.
+- Everything goes to the FIS processor: on the NP board in Filipe's machine (V3.14, accepts the commands of 5.26), on the NM board in terminus' (V1.32). It forwards messages to the other boards.
 - The picture is a separate video signal to a capture card. *[schematic sheet 48]*
 
 ## How the software sends

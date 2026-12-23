@@ -17,8 +17,19 @@
 |---|---|---|
 | "ASPI for windows failed init" | The ASPI driver is missing or does not start | Install `ASPI32.EXE` from the `SCSI` folder of the disc. Is a SCSI card listed in Windows? |
 | "Not found SEM" | No SCSI device calls itself `JEOL` | Is the microscope on, and was it on **before** the software? Then cable, terminator, SCSI address. The device should show in the start list of the SCSI card. Then the board with the FIS CPU: [NP](../../Boards/NP-image-memory/FIS-V3.14/README.md) in Filipe's machine, [NM](../../Boards/NM-image-processor/README.md) in terminus' |
-| Splash picture, then nothing after about 2 minutes | `SEMMGR32.EXE` was not ready within 120 s | Is a message box hidden behind the splash picture? Is an old `SEMMGR32.EXE` still running? End it and start again |
+| Splash picture, then nothing after about 2 minutes | `SEMMGR32.EXE` was not ready within 120 s | Is a message box hidden behind the splash picture? Is an old `SEMMGR32.EXE` still running? End it and start again. **On Filipe's machine, also a [stopped bus](#the-start-takes-longer-than-2-minutes)** |
 | "Disconnected !!" during use | One poll failed. SCSI answers must come within 5 s | Microscope power, SCSI cable, FIS CPU restarted (NP board in Filipe's machine). The software must be started again |
+
+### The start takes longer than 2 minutes
+
+**On Filipe's machine (FIS V3.14) this may mean that the bus between the boards is stopped.** The numbers are calculated from the programs. Nobody has tried it. *[I]*
+
+- `SEMMGR32.EXE` sends all start-up commands before it reports "ready". *[SEMMGR32 406743]*
+- 226 of them wait for an answer from a board. FIS V3.14 gives up after 1 s, and the library tries 8 times. That is about 9 s for each command. *[[PC to microscope pages](../../Communication/pc-to-hardware/3-running.md#fis-v314-filipe)]*
+- **About 14 unanswered commands use up the 120 s.** So one silent board could be enough. If no board answers, the whole start would take about half an hour.
+- The main window is gone by then, but `SEMMGR32.EXE` may still be sending. End it before the next try.
+
+What to do: check the [bus](../../Communication/inter-board-bus/5-troubleshooting.md) before the PC. On terminus' machine (V1.32) this delay does not happen, because V1.32 never reports a silent board.
 
 **"Disconnected !!" closes the PC programs. It does not switch HT off,** because the connection is gone. *[SEMMGR32 406743, timer 1; I]* Check the state on the microscope itself.
 
@@ -47,8 +58,8 @@ It checks 5 s after HT ON and 0.5 s after each change of the load current. Then 
 
 **The software shows what the microscope reports, not what you clicked.** If values are shown but no button has an effect:
 
-- **Only on machines like terminus', with an NM board:** the FIS firmware may be too old. V1.32 ignores the commands of 5.26 and answers "good", so no error appears. Filipe's machine has V3.14 on the NP board. That one is not dumped, so how it answers is not known. See [FIS V1.32](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#pc-software-that-does-not-match).
-- The board for that function may not answer on the internal bus. The PC then tries up to 8 times and gives up **without a message**. *[SEM32 10021AEE]*
+- **Only on machines like terminus', with an NM board:** the FIS firmware may be too old. V1.32 ignores the commands of 5.26 and answers "good", so no error appears. **This is not the cause on Filipe's machine:** V3.14 accepts them. *[[from its dump](../../Communication/pc-to-hardware/1-links.md#new-way-fa-pc-software-526)]* See [FIS V1.32](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#pc-software-that-does-not-match).
+- The board for that function may not answer on the internal bus. The PC then tries up to 8 times and gives up **without a message**. *[SEM32 10021AEE]* With V3.14 that can take about 9 s for each command. V1.32 answers "good" at once.
 - The automatic functions do nothing, without a message, during beam blanking, external scan, a photo, or another automatic function. *[SEM32 10002BC2]*
 
 ## Messages

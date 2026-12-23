@@ -54,6 +54,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | Bias motor and pot pairs on BJ3 | 12: motor 10/9 with pot 6/5/4, motor 8/7 with 3/2/1 | 16: motor 8/7 with pot 6/5/4, motor 10/9 with 3/2/1 | [Unknown](../Boards/BJ-high-voltage/circuits.md#connectors) |
 | Wires at BJ | 12: W203, W204 | 3: W189, W198, W312 | Sheet 3 |
 | TM1–TM2 on DH | 3: fitted | 39: crossed out | Unknown |
+| TM1–TM2 on CD and FH | 3: no wire | 18: link on CD. 43: two wires on FH | No wire, on both machines *[P]* |
 | ACU supply AC10 | 61: AT20 | 67, 74: AT8 | The two sockets are joined on the board *[S: 65]* |
 | BCX number | 61: PK02610 | 67: PK02620 | PK02620. PK02610 is the motor stage |
 | NP4 partner of BCX | 67, 68: PK02182 | 49: PK02183 | Depends on the machine |

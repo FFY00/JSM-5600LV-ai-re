@@ -57,6 +57,8 @@ Thickness in mm². Measure each with the mains plug out: well under 1 Ω.
 - Sheet 11 has its own numbers for the tank: W250 from BH TM1 to the tank lug G22, and W251 and **W254** from G22 to TM10. So W254 is used twice too: sheet 3 gives it to CE TM3.
 - Sheet 39 has two links on DH crossed out by hand: W400, TM1 to TM2, and W401, TM2 to TM3. No revision mark stands beside them. Sheet 3 still shows TM1 joined to TM2.
 - FH TM1 and TM2, CD TM1 and TM2, DH TM3 and BJ TM3 have no wire on sheet 3.
+- **Links on CD and FH that sheet 3 does not have.** Sheet 18 draws a link from TM1 to TM2 for CD, and sheet 43 two twisted wires from TM1 to TM2 for FH. They would join shield and 0 V on these boards. Neither machine has them: the screw posts that can be seen are empty. Leave it so. *[S: 3, 18, 43; P]*
+- **CD TM3 (0 V) on terminus' machine carries two thick green wires that no sheet shows.** They run down past the image board, and their other ends cannot be seen. On Filipe's board TM3 is empty, as on sheet 3. The image boards of the two machines differ, so this need not be a missing wire. *[S: 3, 19; P; reason I]*
 
 ## Test points that are only ground
 

@@ -49,8 +49,8 @@ All clear in the pictures.
 | NP U33, U34 | PS00023 5600, FIS B, 1.01 | Yes | 1.00, other positions |
 | NP U35, U36 | PS00024 5600, FIS B, 1.01 | Yes | 1.00, other positions |
 | NP U70 | TR0101-003 5600, FIS FONT, 1.00 | Yes | On U66, identical contents |
-| NP U29, U65 | 10000B, 10002A. Start-up memories of the two large logic chips *[sheets 50, 51]* | No | Not on that board |
-| NP U67 | 10003A, on an XC95144XL logic chip | No | Not on that board |
+| NP U29, U65 | 10000B, 10002A. Start-up memories of the two large logic chips *[sheets 50, 51]* | No. [Save them while they work](Boards/NP-image-memory/GALs/README.md#save-u29-and-u65-while-they-work) | Not on that board |
+| NP U67 | 10003A, on an XC95144XL logic chip | No. [It could be written again from the drawing](Boards/NP-image-memory/GALs/README.md#u67-could-be-written-again-from-the-drawing) | Not on that board |
 | CD GALs U19, U31, U34, U38, U49, U53 | PA00424A, 425, 426, 427A, 428A, 429 | No | Same labels |
 | CD U7 | PA00423. Hidden by cables in the photo, read on the chip by Filipe (2026-12-23) | No | Same label |
 | CH U29, U34, U35 | PA00422B, PA00497B, PA00498C | Yes | 422A, 497A, 498A |

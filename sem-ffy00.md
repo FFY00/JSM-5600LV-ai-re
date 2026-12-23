@@ -30,7 +30,7 @@ Versions as given by Filipe on 2026-12-23. The labels in the photos confirm all 
 | EVAC, FH U16 | V2.07 | Stored inside, 2001-04-10 | **Bad: half of the program is missing in both reads. The chip must be read again** | [EVAC V2.07](Boards/FH-vacuum/EVAC-V2.07/README.md) |
 | HT, BJ U21 | V1.21 | Stored inside, 2001-02-20 | No fault found, one read only | [HT V1.21](Boards/BJ-high-voltage/HT-V1.21/README.md) |
 | LV, FP U9 | V1.07 | Stored inside, 2001-02-09 | No fault found, one read only | [LV V1.07](Boards/FP-low-vacuum/LV-V1.07/README.md) |
-| OKB, HJ U6 | V1.02 | No version found inside | No fault found, one read only | [OKB V1.02](Boards/HJ-operation-panel/OKB-V1.02/README.md) |
+| OKB, HJ U6 | V1.02 | Answers `102` and `971202` when asked | No fault found, one read only | [OKB V1.02](Boards/HJ-operation-panel/OKB-V1.02/README.md) |
 | **FIS, NP U20 and U21** | **V3.14** | Label, and stored inside, 2001-11-28 | No fault found. Complete, and the program half was read twice with the same result | [FIS V3.14](Boards/NP-image-memory/FIS-V3.14/README.md). The older [V1.32](Boards/NM-image-processor/FIS-V1.32/README.md) is for other hardware |
 | **V50-AUTO, CD U22 and U23** | **V2.05** | Label, and its answer to a version request (2.05, 2002-08-05). An old text inside says 2.03 | Complete, one read only: [U22](Firmware/FFY00/CD/V50-AUTO-CD-U22-V2.05-TR0105-002.bin), [U23](Firmware/FFY00/CD/V50-AUTO-CD-U23-V2.05-TR0105-002.bin). The first 37 bytes of U23 are doubtful, text only | [V50-AUTO V2.05](Boards/CD-electron-optics/V50-AUTO-V2.05/README.md) |
 | Motor stage, EF IC4 | JV4.01 | Label | No fault found, one read only: [JV4.01](Firmware/FFY00/EF/JV4.01-EF-IC4.bin) | [Stage JV4.01](Boards/EF-motor-stage/STAGE-JV4.01/README.md) |

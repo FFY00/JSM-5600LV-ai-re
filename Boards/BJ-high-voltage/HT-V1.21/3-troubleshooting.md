@@ -104,7 +104,7 @@ The tables are in RAM and return to built-in values at every reset. The PC has t
 
 ### PC froze while HT was on
 
-**HT stays on, and nothing watches the load current.** *[E: `bus_dead`]* Use the machine's main switch. Venting also removes HT, but wait 3 s after any filament or kV change.
+**HT and the filament stay on for as long as the machine has power, and nothing watches the load current.** *[E: `pc_silent`, `silent_overload`]* Do not leave it like that. If the PC program does not come back quickly, use the machine's main switch. [Details](2-operation.md#when-the-pc-or-the-bus-goes-silent). Venting also removes HT, but wait 3 s after any filament or kV change.
 
 ## Failure modes
 

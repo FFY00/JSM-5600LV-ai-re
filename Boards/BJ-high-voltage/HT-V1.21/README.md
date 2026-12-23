@@ -52,7 +52,7 @@ Links to the dumps and notes on this list are in [compatibility.md](../../../com
 4. **Without HT READY, an HT ON command is ignored and not answered.** *[F: 1D90; E: `not_ready`]*
 5. **The board never acts on a high load current.** The PC does: above 150 µA it switches HT off and shows "FILAMENT ABNORMAL.", unless this is disabled in `semmgr.ini` or automatic gun control is running. *[E: `overload`; D: SEMMGR32 406503, Jsm5000 4B7475]* So there is **no overcurrent protection if the PC has stopped**.
 6. **A burnt-out filament does not switch HT off**, on the board or in the PC program. *[E: `open_fil`; D: 4B7482]*
-7. **If the PC or the RS485 bus dies, HT stays on.** Loss of HT READY still switches it off. *[E: `bus_dead`]*
+7. **If the PC or the RS485 bus dies, HT, the filament and the detector voltage stay on, with no time limit.** The program has no timeout for it, and nothing changed in 10 minutes in the emulator. Only an HT OFF message, loss of HT READY, a processor reset or loss of power switches HT off. *[F: 2EBE, 2FEC; E: `pc_silent`, `bus_silent`]* [Details](2-operation.md#when-the-pc-or-the-bus-goes-silent)
 8. **After a reset the board is set to 30 kV**, so HT ON without a kV command first gives 30 kV. *[F: 1B62–1B6C; E: `on_no_kv`]*
 9. **V1.21 needs PC software that controls the collector voltage.** V1.18 lowered it by itself at 8 kV and below. V1.21 waits for a message. Version 5.26 has that function. *[F: 2B0C; E: `collector`; D: `sem_SetCollectorMode`]*
 10. **With a LaB6 filament, stored bias is interpolated wrongly** toward the next higher kV point. *[F: 28AE, 28E2; E: `store`]*
@@ -91,5 +91,5 @@ None of these needs a measurement on a high voltage point.
 
 - **Disassembly:** all 4,810 instructions agree with rizin's H8/300 disassembler.
 - **Comparison with V1.18:** every instruction of both programs was compared after correcting for moved addresses. The result agrees with the separate V1.18 study.
-- **Behaviour:** the 20 scenarios of V1.18 and 8 new ones were run on this dump through the real RS485 protocol. None hit an unknown instruction.
+- **Behaviour:** the 20 scenarios of V1.18 and 8 new ones were run on this dump, and later 5 more about a silent PC or bus, through the real RS485 protocol. None hit an unknown instruction.
 - **Filament supply:** the path from the output latch to the filament transformer was followed on sheets 11, 13, 14 and 16, and its +39 V supply on sheets 7 and 17.

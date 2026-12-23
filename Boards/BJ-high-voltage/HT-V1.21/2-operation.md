@@ -98,3 +98,24 @@ Measured every 20 ms, averaged over 16 samples, and sent as 62xx every 0.32 s if
 1. It checks the value a short time after each report.
 2. If it is above 150 µA, automatic gun control is not running, and `OVERCURRENT` in `semmgr.ini` is `ON` (the default), it sends HT OFF once.
 3. It shows "FILAMENT ABNORMAL." *[D: Jsm5000 5D0AA1, 5D3BD4]*
+
+## When the PC or the bus goes silent
+
+**The board does not react. There is no timeout.** HT is switched off in only two places in the program: the HT OFF message (2FEC) and loss of HT READY (2EBE). Neither depends on how long ago a message arrived. *[F: 1D7A and its callers, main loop 19F0–1A12]*
+
+| Situation, with HT on | After 10 minutes |
+|---|---|
+| Bus running, no command from the PC | No output changed *[E: `pc_silent`]* |
+| Bus stopped completely | No output changed *[E: `bus_silent`]* |
+| Bus stopped in the middle of an HT OFF message | No output changed *[E: `bus_cut_frame`]* |
+| No command from the PC, load current at the top of the scale | No output changed *[E: `silent_overload`]* |
+
+What stays on: accelerating voltage, filament at its setting, detector 10 kV, photomultiplier, and the collector voltage as selected.
+
+**What still switches HT off:**
+
+- **Loss of HT READY**, at once, in all four cases. The filament goes to 0 too, except in the [filament fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off).
+- An HT OFF message. After the bus has stopped, it works only once the board has been logged in again. *[E: `silent_then_off`]*
+- A reset of this board, or loss of power. I have not checked whether a restart of the PC resets it.
+
+**The board has no overcurrent limit of its own.** The firmware only averages the load current and sends it. *[F: 347A–3512 are the only uses of the value]* On the drawings it goes only to the converter and TP7, not to anything that switches HT off. *[S: 13, 15, 16]* What remains in hardware is indirect: the limits of the regulators and the 2 A supply fuses. Neither is made to stop at 150 µA. *[S: 7, 14; I]*

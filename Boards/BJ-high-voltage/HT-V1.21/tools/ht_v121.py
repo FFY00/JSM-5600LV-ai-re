@@ -52,7 +52,39 @@ def tests(s):
     s.state()
 
 
-ALL = [fil_stuck, fil_wait, clear_on_off, clear_slider, fault_kv, fault_evac, collector, tests]
+def running(s, load=100):
+    """HT on at 20 kV, filament 200, low collector voltage chosen"""
+    s.volt(10); s.send(0x01c8); s.send(0x4f80); s.send(0x4001, after=3.5); s.send(0x6901); s.G.load = load; s.bus(1); s.state()
+def outs(s, bus):
+    """Ten minutes, reporting any change of the outputs, then HT READY lost"""
+    p = lambda: (s.L.emu_peek(0xffc1), s.L.emu_peek(0xffb3) & 1, *(s.L.get_latch(i) for i in range(4)))
+    a = p(); n = 0
+    for i in range(600):
+        (s.bus if bus else s.run)(1)
+        if p() != a: n += 1; s.at('outputs changed: %s' % (p(),)); a = p()
+    s.at('600 s later, output changes: %d' % n); s.state(); s.at('HT READY lost'); s.G.evac_ok = 0
+    (s.bus if bus else s.run)(1); s.state()
+def pc_silent(s):
+    """Bus keeps running, but no command arrives for 10 minutes"""
+    running(s); outs(s, 1)
+def bus_silent(s):
+    """The bus stops completely for 10 minutes"""
+    running(s); outs(s, 0)
+def bus_cut_frame(s):
+    """The bus stops in the middle of an HT OFF message, for 10 minutes"""
+    running(s); s.put([0xf1, 0x02, 0x40]); outs(s, 0)
+def silent_overload(s):
+    """PC silent and load current at the top of the scale for 10 minutes"""
+    running(s, 255); outs(s, 1)
+def silent_then_off(s):
+    """HT OFF after silence: PC silent, bus stopped, bus stopped and logged in again"""
+    running(s); s.bus(60); s.send(0x4000, after=1); s.at('after 60 s PC silence and 4000'); s.state()
+    s.send(0x4001, after=3); s.run(60); s.send(0x4000, after=1); s.at('after 60 s bus stop and 4000, no log-in'); s.state()
+    for part in ([0xfa, 0xfb, 0x24, 0xfd], [0x20], [0x24], [0xfe]): s.put(part); s.run(.012)
+    s.send(0x4000, after=1); s.at('after a new log-in and 4000'); s.state()
+
+
+ALL = [fil_stuck, fil_wait, clear_on_off, clear_slider, fault_kv, fault_evac, collector, tests, pc_silent, bus_silent, bus_cut_frame, silent_overload, silent_then_off]
 
 
 def one(n):

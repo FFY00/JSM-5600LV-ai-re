@@ -83,17 +83,30 @@ U63 steps up by one about every 26 scan lines in bank 0. Its highest value is 25
 
 ## What selects the bank
 
-The CPU routine at F68DA sets the scan mode. It writes a 3-bit code to port 218, bits 7–5. *[F: F68DA–F6A2B, jump table F68F5]*
+The CPU routine at F68DA sets the scan mode, a command from 0 to 13. It writes a 3-bit code to port 218, bits 7–5, and a byte to port 216. *[F: F68DA–F6A2B, jump table F68F5]*
 
-| Mode number | Port 218 bits 7–5 | U55/U81 bank with that number | U63/U64 bank it needs *[I]* |
-|---|---|---|---|
-| 0 | 7 | 240 lines | 3 |
-| 1, 2, 9, 12 | 0 | 480 lines | 0 |
-| 3, 4, 7, 10, 13 | 1 | 960 lines | 1 |
-| 5, 8, 11 | 3 | 1920 lines | 2 |
-| 6 | 4 | 960 lines, 2 per row | 1 |
+| Command | Port 218 bits 7–5 | Port 216 (alternative) | U55/U81 bank with the 218 number | U63/U64 bank it needs *[I]* |
+|---|---|---|---|---|
+| 0 | 7 | 00 | 240 lines | 3 |
+| 1, 9 | 0 | 0C | 480 lines | 0 |
+| 2, 12 | 0 | 51 (55) | 480 lines | 0 |
+| 3, 7, 13 | 1 | 9A (9E) | 960 lines | 1 |
+| 4 | 1 | E2 (E6) | 960 lines | 1 |
+| 10 | 1 | 0A (0E) | 960 lines | 1 |
+| 5, 8 | 3 | EB (EF) | 1920 lines | 2 |
+| 11 | 3 | 0B (0F) | 1920 lines | 2 |
+| 6 | 4 | 9A (9E) | 960 lines, 2 per row | 1 |
 
-The five codes are exactly the five banks that are filled in U55/U81. Each needs a U63/U64 bank with the same first line and line count, which leaves only the choice in the last column. The bank numbers differ, so something between the port and U63/U64 must translate them, probably a GAL. I have not found which one.
+The five 218 codes are exactly the five banks that are filled in U55/U81. Each needs a U63/U64 bank with the same first line and line count, which leaves only the choice in the last column. The bank numbers differ, so the 218 code cannot drive U63/U64 directly.
+
+**Best candidate for the translation: GAL V35 (PA00444A).** Two of its outputs are *[proven from its dump]*:
+
+```
+pin 15 = p4 or (p9 and p1)          would be A13
+pin 16 = p4 or (p9 and not p1)      would be A12
+```
+
+With p9 = port 216 bit 1 (960 lines or more), p1 = port 216 bit 0 and p4 = "240 lines", this gives the needed bank for every command and both port 216 values. *[I]* The match is not unique: p1 could also be port 218 bit 6, and GALs U1, V37 and NM U26 can be made to fit with other pin assignments. V35 is preferred because it needs the simplest one. Only a continuity check can prove it. Where p4 would come from is not known.
 
 No CPU access to this table was found, and no check of its contents. **A bad chip would therefore give a bad picture and no error message.** *[I]*
 
@@ -137,7 +150,7 @@ It lists the first wrong entries by bank and line. Add `--out FOLDER` to redraw 
 | Do A12–A14 carry the bank, as on the newer board? | Scope U63 pins 2, 26 and 27 while changing scan speed. Expected (A13, A12): SCAN1 = 1 1, SCAN2 and SCAN3 = 0 0, SCAN4 = 0 1, with A14 low |
 | Do A0–A11 carry the scan line? | Scope pin 10 (A0). It should change once per scanned line, every 0.256 ms in SCAN2 |
 | Do the outputs load U45–U49? | Power off, check continuity from U63 and U64 pins 11–13 and 15–19 to pins 3–6 of those counters |
-| Which part turns the port 218 code into the bank? | Continuity from U63 pins 2 and 26 back to a GAL |
+| Does GAL V35 select the bank? | Power off, continuity from V35 pin 16 to U63 pin 2 (A12), and V35 pin 15 to U63 pin 26 (A13). If not, try U1 and V37 |
 | Is bank 2 used on this machine? | Only if the MP-65270 option is installed. Look for pins 26 and 2 = 1 0 during a 2560 × 1920 scan |
 | Are the lines that share a row averaged, or does the last one win? MP-65270 says averaged. The simulation keeps the last one | Compare the live and saved image of a fine horizontal pattern in SCAN4 |
 | Is the memory written outside the active lines? Those entries point to the first row | Scope the video memory write pulse during vertical blanking |

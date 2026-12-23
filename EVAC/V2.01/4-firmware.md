@@ -113,18 +113,18 @@ Board PK02213, U9, same processor family, firmware V1.04, sheets 59–60.
 
 ## PC messages
 
-Taken from `_Jsm5000.exe` in `Software/JSM-5610LV-software/5610E_Ver526/sem.z`. Message table at 5D5AEE. Codes 80 and above become one general message at 4B6318. To extract the program again, use [`isz_extract.py`](../Tools/README.md#unpack-an-installshield-archive).
+Taken from `_Jsm5000.exe` in `Software/JSM-5610LV-software/5610E_Ver526/sem.z`. Message table at 5D5AEE. Codes 80 and above become one general message at 4B6318. To extract the program again, use [`isz_extract.py`](../../Tools/README.md#unpack-an-installshield-archive).
 
 ## Running the tools
 
 Run from a scratch folder. Nothing is written next to the firmware.
 
 ```bash
-gcc -O2 -shared -fPIC -o evac_board.so "Output/EVAC/tools/evac_board.c" -lm
+gcc -O2 -shared -fPIC -o evac_board.so "Output/EVAC/V2.01/tools/evac_board.c" -lm
 ```
 
 ```bash
-python3 -B "Output/EVAC/tools/evac_sim.py" "Output/Firmware/FH/EVAC-FH-U16-V2.01-PS00009.bin" ./evac_board.so photo_cold
+python3 -B "Output/EVAC/V2.01/tools/evac_sim.py" "Output/Firmware/FH/EVAC-FH-U16-V2.01-PS00009.bin" ./evac_board.so photo_cold
 ```
 
 Without a scenario name it runs all 57 in under a minute. The gauge, pump and piston behaviour is in `evac_board.c`. Put measured values there to make the timing realistic.
@@ -134,4 +134,4 @@ Without a scenario name it runs all 57 in under a minute. The gauge, pump and pi
 | `evac_board.c`, `evac_sim.py` | Model of the EVAC board and vacuum system, and the scenarios |
 | `vacuum_loss_sweep.py` | Speed of vacuum loss that is missed |
 
-The disassembler, the pseudo-C tool and the emulator core are generic and live in [`Output/Tools`](../Tools/README.md). `evac_board.c` needs that folder beside `EVAC`.
+The disassembler, the pseudo-C tool and the emulator core are generic and live in [`Output/Tools`](../../Tools/README.md). `evac_board.c` includes the core from there by relative path.

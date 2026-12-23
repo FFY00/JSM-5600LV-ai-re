@@ -1,6 +1,6 @@
 # Reverse engineering tools
 
-Tools that are not tied to one board. Board-specific parts live with the board, for example [`../EVAC/tools`](../EVAC/tools).
+Tools that are not tied to one board. Board-specific parts live with the board, for example [`../EVAC/V2.01/tools`](../EVAC/V2.01/tools).
 
 | File | Use |
 |---|---|
@@ -60,7 +60,7 @@ static int  board_adc(int ch){ return 128; }
 gcc -O2 -shared -fPIC -o board.so board.c
 ```
 
-Load it from Python with `ctypes`: `emu_init(rom, size)`, `emu_run(seconds)`, `emu_peek(address)`, and `emu_bad()`, which is not 0 after an unknown instruction. `emu_run` and `emu_now` work in `double`. [`evac_board.c`](../EVAC/tools/evac_board.c) and [`evac_sim.py`](../EVAC/tools/evac_sim.py) are a complete example.
+Load it from Python with `ctypes`: `emu_init(rom, size)`, `emu_run(seconds)`, `emu_peek(address)`, and `emu_bad()`, which is not 0 after an unknown instruction. `emu_run` and `emu_now` work in `double`. [`evac_board.c`](../EVAC/V2.01/tools/evac_board.c) and [`evac_sim.py`](../EVAC/V2.01/tools/evac_sim.py) are a complete example.
 
 Only the EVAC firmware has been run in depth. Other boards will probably need more peripherals, such as serial receive.
 

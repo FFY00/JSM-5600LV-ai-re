@@ -1,9 +1,9 @@
-/* JSM-5600 EVAC board (FH) and a simple model of the vacuum plant, on the H8/338 core in ../../Tools.
+/* JSM-5600 EVAC board (FH) and a simple model of the vacuum plant, on the H8/338 core in ../../../Tools.
    Build: gcc -O2 -shared -fPIC -o evac_board.so evac_board.c -lm ; driven by evac_sim.py.
    The PLANT (pressures, pump speeds, piston delays) is INVENTED so the firmware has something to
    react to. Only firmware decisions and firmware timing are evidence; plant timing is not. */
 #include <math.h>
-#include "../../Tools/h8338.h"
+#include "../../../Tools/h8338.h"
 /* ---- plant, all settable from Python ---- */
 typedef struct {
   double pir,setl,seth;            /* Pirani volts, comparator set points */

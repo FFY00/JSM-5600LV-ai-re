@@ -11,9 +11,11 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 | [1-hardware.md](1-hardware.md) | Chips, connectors, limit switch inputs, address map |
 | [2-operation.md](2-operation.md) | Moves, limits, origin, what the PC checks |
 | [3-troubleshooting.md](3-troubleshooting.md) | Stopping the stage, terminal test, symptoms, measurements |
-| [4-firmware.md](4-firmware.md) | Every command, replies, settings, routines, firmware faults |
+| [4-firmware.md](4-firmware.md) | Program overview, fit with the PC software, firmware faults, emulator |
+| [5-serial-protocol.md](5-serial-protocol.md) | **Every command and answer, for writing your own software.** Rules, timing, examples |
+| [6-reference.md](6-reference.md) | Every routine, variable, table, display text and timer. Unused functions |
 | [listings/](listings/) | Disassembly, pseudo-C, names, emulator results |
-| [tools/](tools/) | Board model, test scenarios, pseudo-C maker |
+| [tools/](tools/) | Board model, test scenarios, example client, pseudo-C maker |
 
 ## Key findings
 
@@ -26,6 +28,11 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 7. **While the controller waits for the rest of a broken command, it does not watch the limit switches,** and `A` (stop) may not work. *[F: 414E, 419E; E: `cut_command`]* Five times Enter and then `A` stopped it in all 31 cases tried. *[E: `rescue`]*
 8. **The position is remembered when the power is off.** If the stage is turned by hand meanwhile, the position is wrong and so are all limits of the PC. Do an origin search first. *[F: 87E7; E: `power_cycle`]*
 9. **The controller never reports a fault.** A move that ends at a switch looks finished. A dead encoder leaves the motor creeping. *[F; E: `switch_move`, `encoder_dead`]*
+
+10. **A number that is refused does not end the command line.** `GM1000`, `27.25` leaves Y running until its switch. Check every number before sending. *[F: 4C53; E: `refused_number`]*
+11. **`n` and `F1` can switch off the Z limit switches.** Never send them to a Z stage. *[E: `type_changed`]*
+12. **A new or damaged IC5 gives wrong or incomplete positions,** until `T` and an origin search. *[E: `empty_memory`]*
+13. **The program has unused parts for software limits, homing, an exchange position and a stage lock.** No command reaches them. *[F: 5E2A, 6092, 8CEF]*
 
 ## How far to trust each statement
 
@@ -47,12 +54,15 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 |---|---|
 | Do the limit switches also stop the drive directly, without the program? The drawings and photos do not show it, see [limit switches](1-hardware.md#limit-switches) | [Test with a switch pressed by hand](3-troubleshooting.md#do-the-switches-also-work-without-the-program) |
 | Is a motor stage really attached to Filipe's machine, and is it XYZ? The link on EH says Z | Send `C`. Expected answer: `2` |
+| What is the processor clock, and how fast is Z really? They decide whether Z can [move to and fro](3-troubleshooting.md#z-moves-to-and-fro-around-the-target) at the end of a move | Time a slow and a fast Z move. Read the crystals |
+| What is in the 28-pin chip and the GALs of EH, and what is hidden under EH? | Read the chips, photograph the boards apart |
+| What is in IC5 at 11E0? A 7, 8 or 10 there would [change the program](6-reference.md#stage-types-the-program-knows) | Read IC5 |
 | Are the [calculated speeds](2-operation.md#expected-speeds) right? | Watch the position while the stage runs far from everything |
 
 ## How this was checked
 
 - **Dump:** one read, 64 KB. No stuck data or address line. The start and interrupt addresses are right, and every byte of the program area is accounted for as code or constants. A second read would confirm it.
-- **Disassembly:** 11,805 instructions. Every program address between 3000 and A666 was reached or decoded cleanly.
-- **Emulation:** [21 scenarios](listings/emulator-results.txt), no unknown instruction.
+- **Disassembly:** 11,797 instructions in 179 routines, each named. Every address between 3000 and AF57 is code or a named constant, and the listing gives back the dump byte for byte.
+- **Emulation:** [48 scenarios](listings/emulator-results.txt), no unknown instruction. They include every single byte value, every byte during a move, 300 random series of commands, stuck inputs and damaged memory. After all 300 series, five CR and `A` stopped the stage.
 - **Both ends of the cable:** the exact bytes of `MS.EXE` were taken from the program itself and fed to the firmware.
 - The files in `Debugging/` were not used.

@@ -131,9 +131,9 @@ So during a correction, do not touch the stage controls of the main window. **Th
 
 ## Speed commands
 
-`X`, `Y`, `Z`, `R` and `W` set a speed in percent. **The stage then runs until `A`, a speed of 0, another command for it, or a switch.** *[F: 994B to 9B2F]*
+`X`, `Y`, `Z`, `R` and `W` set a speed in percent. **The stage then runs until `A`, a speed of 0, another command for it, or a switch.** *[F: 994B to 9B2F]* `W` with a bad angle or speed does **not** stop, it runs. `R` on a Z stage drives Z. See the [protocol](5-serial-protocol.md#speeds).
 
-How fast that is depends on the magnification code, which comes from the image board on EF5 *[S: 76]*: with a valid code, the program slows down as the magnification rises. Without one it uses the range set with `P`. *[F: 91EB, 94DE]* Z and R have their own ranges, `d` and `l`.
+How fast that is depends on the magnification code, which comes from the image board on EF5 *[S: 76]*: with a valid code, the program slows down as the magnification rises. `P1` and `P2` then mean 50 % and 70 % of that speed. Without a code it uses the range set with `P`. *[F: 91EB, 94DE; E: `ranges`]* `d` and `l` slow or speed up Z and R, but only with a valid code.
 
 ### Expected speeds
 
@@ -144,7 +144,7 @@ How fast that is depends on the magnification code, which comes from the image b
 | 3, fastest | `P3`, power-on | 0.01 mm/s | **2 mm/s** |
 | 2 | `P2` | 0.0022 mm/s | 0.43 mm/s |
 | 1 | `P1` | 0.00048 mm/s | 0.095 mm/s |
-| 0 | Magnification code only | 0.0001 mm/s | 0.02 mm/s |
+| 0 | `P0`, `<`, or a high magnification | 0.0001 mm/s | 0.02 mm/s |
 
 X and Y at 100 %, with a magnification code *[F: table at AD15; C]*:
 
@@ -170,6 +170,10 @@ Times for whole moves *[C, E: `speeds`]*. The unknown processor clock changes th
 | X by 25 mm | 15 s |
 | Z by 10 mm | 15 s, as unsure as the Z speed |
 
+**The end of a Z move** depends on how fast Z really is. If Z does more than about 1.5 mm/s, or the clock is only 1 MHz, the emulator shows Z [moving to and fro around the target](3-troubleshooting.md#z-moves-to-and-fro-around-the-target). X and Y never did this. *[E: `hunting`]*
+
+**Z moves of more than 65 mm creep** and may never end. *[E: `long_z`]* The longest Z move the PC asks for is 50 mm, in the origin search. *[D: 404160]*
+
 An axis with a dead encoder creeps at DAC value 4, about 0.04 mm/s in the fastest range. That is 2.4 mm in a minute. *[C]*
 
 **Check it:** with the specimen out, time 5 mm in X with a stopwatch.
@@ -179,13 +183,14 @@ An axis with a dead encoder creeps at DAC value 4, about 0.04 mm/s in the fastes
 The controller has no reference mark. It counts from the last known position. *[F: 87E7]*
 
 - **Power off and on:** the position is kept. *[E: `power_cycle`]*
+- **Power fails during a move:** the position is then wrong by about 0.02 to 0.05 mm, the way the axis ran since the last reading. After the restart the motors are off. *[E: `power_loss`]*
 - **Stage moved by hand with the power off, lost encoder pulses, or a new IC5:** the position is wrong and nothing shows it.
 
 **Origin search** is done by the PC *[D: 404160, 40D110; E: `origin`]*:
 
 1. The PC sends a target far outside: screen x = 120, y = 80, and Z 50 mm above the present value.
 2. The axes run into their limit switches at the far ends. **This works only if the switches work.** Z moves away from the lens.
-3. When the position stands still, the PC declares it: X and Y from `[STAGE] Origin` in `semmgr.ini` (−0.75, −0.75), Z from `[STAGE] Origin_Z` in `adjust.ini` (48.75).
+3. When the position stands still, the PC declares it: X and Y from `[STAGE] Origin` in `semmgr.ini` (−0.75, −0.75), which are **controller positions**, so the screen then shows x = 23 + 0.75 = **23.75** and y = 25 + 0.75 = **25.75**; Z from `[STAGE] Origin_Z` in `adjust.ini` (48.75).
 4. The stage returns to its earlier position.
 
 - **The PC takes "the position no longer changes" as arrival.** If the stage sticks half way, the origin is set there and every limit is wrong. *[D: 40D110]*

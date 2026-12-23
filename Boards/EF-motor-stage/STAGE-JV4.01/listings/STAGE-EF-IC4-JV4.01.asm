@@ -39,53 +39,53 @@
 3062 1f8b        tfr    a, dp
 3064 1caf        andcc  #-81
 3066 cc7fff      ldd    #32767
-3069 dd02        std    $02
-306B dd04        std    $04
-306D dd06        std    $06
+3069 dd02        std    $02                ; temp_b
+306B dd04        std    $04                ; remainder_pointer
+306D dd06        std    $06                ; text_width
 306F 176ce3      lbsr   main
 3072 208c        bra    reset
 L3074:
-3074 39          rts    
+3074 39          rts
 L3075:
-3075 39          rts    
+3075 39          rts
 
 ; ---- firq_serial_receive (3076)  from nowhere
 3076 3416        pshs   a, b, x
 3078 b60201      lda    ACIA_STATUS
-307B 8e1928      ldx    #6440
-307E fc11d4      ldd    $11d4
+307B 8e1928      ldx    #6440              ; rx_ring
+307E fc11d4      ldd    rx_write_index
 3081 308b        leax   d, x
 3083 b60200      lda    ACIA_DATA
 3086 a784        sta    , x
 3088 810d        cmpa   #13
 308A 2605        bne    $3091
 308C 8601        lda    #1
-308E b7112d      sta    $112d
+308E b7112d      sta    cr_received
 L3091:
-3091 fc11d4      ldd    $11d4
+3091 fc11d4      ldd    rx_write_index
 3094 c30001      addd   #1
 3097 8407        anda   #7
-3099 fd11d4      std    $11d4
+3099 fd11d4      std    rx_write_index
 309C 3516        puls   a, b, x
-309E 3b          rti    
+309E 3b          rti
 L309F:
 309F ec62        ldd    2, s
 30A1 3410        pshs   x
 30A3 8e0008      ldx    #8
 L30A6:
-30A6 4f          clra   
-30A7 57          asrb   
-30A8 49          rola   
-30A9 49          rola   
-30AA 49          rola   
-30AB 49          rola   
-30AC 49          rola   
-30AD 49          rola   
+30A6 4f          clra
+30A7 57          asrb
+30A8 49          rola
+30A9 49          rola
+30AA 49          rola
+30AB 49          rola
+30AC 49          rola
+30AD 49          rola
 30AE 84e0        anda   #-32
 30B0 9b16        adda   $16
-30B2 b70804      sta    $0804
+30B2 b70804      sta    IO_0804_UNKNOWN
 30B5 8a80        ora    #-128
-30B7 b70804      sta    $0804
+30B7 b70804      sta    IO_0804_UNKNOWN
 30BA 301f        leax   -1, x
 30BC 26e8        bne    $30a6
 30BE 8e001e      ldx    #30
@@ -93,36 +93,36 @@ L30C1:
 30C1 301f        leax   -1, x
 30C3 26fc        bne    $30c1
 30C5 3510        puls   x
-30C7 39          rts    
+30C7 39          rts
 
-; ---- sub_30C8 (30C8)  from 671A
+; ---- unused_random_step (30C8)  from 671A
 30C8 ae62        ldx    2, s
 30CA c608        ldb    #8
 L30CC:
 30CC a600        lda    0, x
-30CE 48          lsla   
-30CF 48          lsla   
-30D0 48          lsla   
+30CE 48          lsla
+30CF 48          lsla
+30D0 48          lsla
 30D1 a800        eora   0, x
-30D3 48          lsla   
+30D3 48          lsla
 30D4 6903        rol    3, x
 30D6 6902        rol    2, x
 30D8 6901        rol    1, x
 30DA 6900        rol    0, x
-30DC 5a          decb   
+30DC 5a          decb
 30DD 26ed        bne    $30cc
-30DF 39          rts    
+30DF 39          rts
 L30E0:
 30E0 ec62        ldd    2, s
 30E2 3410        pshs   x
 30E4 8e0008      ldx    #8
 L30E7:
-30E7 4f          clra   
-30E8 57          asrb   
-30E9 49          rola   
-30EA b70804      sta    $0804
+30E7 4f          clra
+30E8 57          asrb
+30E9 49          rola
+30EA b70804      sta    IO_0804_UNKNOWN
 30ED 8b02        adda   #2
-30EF b70804      sta    $0804
+30EF b70804      sta    IO_0804_UNKNOWN
 30F2 301f        leax   -1, x
 30F4 26f1        bne    $30e7
 30F6 8e001e      ldx    #30
@@ -130,162 +130,162 @@ L30F9:
 30F9 301f        leax   -1, x
 30FB 26fc        bne    $30f9
 30FD 3510        puls   x
-30FF 39          rts    
+30FF 39          rts
 
-; ---- sub_3100 (3100)  from 6B56
+; ---- save_temporaries (3100)  from 6B56
 3100 3520        puls   y
-3102 9e00        ldx    $00
+3102 9e00        ldx    $00                ; temp_a
 3104 3410        pshs   x
-3106 9e02        ldx    $02
+3106 9e02        ldx    $02                ; temp_b
 3108 3410        pshs   x
 310A 6ea4        jmp    , y
 L310C:
 310C 3510        puls   x
-310E 9f02        stx    $02
+310E 9f02        stx    $02                ; temp_b
 3110 3510        puls   x
-3112 9f00        stx    $00
-3114 3b          rti    
+3112 9f00        stx    $00                ; temp_a
+3114 3b          rti
 
 ; ---- f_add (3115)  from 555E 5588 5670 5758 5950 6127 613A 6F09 6F4C 6F8F 7020 70EA
 3115 1f01        tfr    d, x
-3117 1703e9      lbsr   $3503
-311A 9e02        ldx    $02
-311C 1703e4      lbsr   $3503
+3117 1703e9      lbsr   f_push_second
+311A 9e02        ldx    $02                ; temp_b
+311C 1703e4      lbsr   f_push_second
 311F 8601        lda    #1
 3121 9708        sta    $08
-3123 1700e0      lbsr   $3206
+3123 1700e0      lbsr   f_add_core
 
 ; ---- f_sub (3126)  from 4DB3 4DC6 508F 50A2 50BE 50D4 538D 53A0 53BC 53D2 5575 559F
 3126 1f01        tfr    d, x
-3128 1703d8      lbsr   $3503
-312B 9e02        ldx    $02
-312D 1703d3      lbsr   $3503
+3128 1703d8      lbsr   f_push_second
+312B 9e02        ldx    $02                ; temp_b
+312D 1703d3      lbsr   f_push_second
 3130 8601        lda    #1
 3132 9708        sta    $08
-3134 1700c5      lbsr   $31fc
+3134 1700c5      lbsr   f_sub_core
 
 ; ---- f_mul (3137)  from 6EEF 6F1C 6F32 6F5F 6F75 6FA2 7006 704A 7571 75A4 75D7 7894
 3137 1f01        tfr    d, x
-3139 1703c7      lbsr   $3503
-313C 9e02        ldx    $02
-313E 1703c2      lbsr   $3503
+3139 1703c7      lbsr   f_push_second
+313C 9e02        ldx    $02                ; temp_b
+313E 1703c2      lbsr   f_push_second
 3141 8601        lda    #1
 3143 9708        sta    $08
-3145 1701db      lbsr   $3323
+3145 1701db      lbsr   f_mul_core
 3148 1f01        tfr    d, x
-314A 1703b6      lbsr   $3503
+314A 1703b6      lbsr   f_push_second
 314D 8601        lda    #1
 314F 9708        sta    $08
-3151 1702f9      lbsr   $344d
+3151 1702f9      lbsr   unused_f_sqrt
 
 ; ---- f_div (3154)  from 6744 7061 7588 75BB 75EE 78AB 78D5 78FF 794E 7965 79A7 79BE
 3154 1f01        tfr    d, x
-3156 1703aa      lbsr   $3503
-3159 9e02        ldx    $02
-315B 1703a5      lbsr   $3503
+3156 1703aa      lbsr   f_push_second
+3159 9e02        ldx    $02                ; temp_b
+315B 1703a5      lbsr   f_push_second
 315E 8601        lda    #1
 3160 9708        sta    $08
-3162 170266      lbsr   $33cb
+3162 170266      lbsr   f_div_core
 
 ; ---- f_neg (3165)  from 4CFB 4D5A 4ECE 4F23 51F2 5247 6FB9 6FD0 6FE7 7037 7A5D 7BEA
 3165 1f01        tfr    d, x
-3167 170399      lbsr   $3503
-316A 17042e      lbsr   $359b
+3167 170399      lbsr   f_push_second
+316A 17042e      lbsr   f_negate_in_place
 316D ece4        ldd    , s
 316F dd0a        std    $0a
 3171 ec62        ldd    2, s
 3173 dd0c        std    $0c
 3175 cc100a      ldd    #4106
 3178 3264        leas   4, s
-317A 39          rts    
+317A 39          rts
 
-; ---- sub_317B (317B)  from 46DD 46EC 472A 4739 478E 479D 47DB 47EA 4828 4837 4895 48A4
-317B dd00        std    $00
-317D 9e02        ldx    $02
-317F 170381      lbsr   $3503
-3182 9e00        ldx    $00
-3184 17037c      lbsr   $3503
+; ---- f_compare (317B)  from 46DD 46EC 472A 4739 478E 479D 47DB 47EA 4828 4837 4895 48A4
+317B dd00        std    $00                ; temp_a
+317D 9e02        ldx    $02                ; temp_b
+317F 170381      lbsr   f_push_second
+3182 9e00        ldx    $00                ; temp_a
+3184 17037c      lbsr   f_push_second
 3187 8601        lda    #1
 3189 9708        sta    $08
-318B 1704c2      lbsr   $3650
+318B 1704c2      lbsr   f_compare_core
 
 ; ---- f_from_text (318E)  from 42E7 4362 440B 60CF 60E2 6153 6166 6315 6328 633B 634E 6361
 318E ae62        ldx    2, s
 3190 10ae64      ldy    4, s
-3193 17050d      lbsr   $36a3
-3196 39          rts    
+3193 17050d      lbsr   text_to_float_core
+3196 39          rts
 
-; ---- sub_3197 (3197)  from 3E77 3EBA 3F2A 4707 4754 47B8 4805 4852 48BF 490C 4968 49ED
+; ---- f_print (3197)  from 3E77 3EBA 3F2A 4707 4754 47B8 4805 4852 48BF 490C 4968 49ED
 3197 ae62        ldx    2, s
 3199 10ae64      ldy    4, s
-319C 1705df      lbsr   $377e
-319F 39          rts    
+319C 1705df      lbsr   float_to_text_core
+319F 39          rts
 
 ; ---- f_to_text (31A0)  from 3EA7 3F17 46D0 4781 4888 4931 49B6 4A32 5F68 5FC6 6032 7110
 31A0 ec62        ldd    2, s
-31A2 d706        stb    $06
+31A2 d706        stb    $06                ; text_width
 31A4 ec64        ldd    4, s
-31A6 d707        stb    $07
-31A8 39          rts    
+31A6 d707        stb    $07                ; text_decimals
+31A8 39          rts
 
-; ---- sub_31A9 (31A9)  from 3E9A 3F0A 4BE0 4BEE 4C77 4C82 4D27 4D86 4DBB 4DCE 4DE3 4DEE
+; ---- f_store (31A9)  from 3E9A 3F0A 4BE0 4BEE 4C77 4C82 4D27 4D86 4DBB 4DCE 4DE3 4DEE
 31A9 1f01        tfr    d, x
-31AB dc02        ldd    $02
-31AD 170362      lbsr   $3512
+31AB dc02        ldd    $02                ; temp_b
+31AD 170362      lbsr   f_copy
 
-; ---- sub_31B0 (31B0)  from 5ED8 5F53 6450 6461 6491 64A2 64B3 6615 6626
+; ---- f_store_to_pointer (31B0)  from 5ED8 5F53 6450 6461 6491 64A2 64B3 6615 6626
 31B0 1f01        tfr    d, x
-31B2 17034e      lbsr   $3503
-31B5 9e02        ldx    $02
-31B7 1703a2      lbsr   $355c
+31B2 17034e      lbsr   f_push_second
+31B5 9e02        ldx    $02                ; temp_b
+31B7 1703a2      lbsr   f_copy_to_pointer
 31BA 1f89        tfr    a, b
-31BC 1d          sex    
-31BD 1703ec      lbsr   $35ac
+31BC 1d          sex
+31BD 1703ec      lbsr   int_to_float_core
 31C0 ae64        ldx    4, s
 31C2 3266        leas   6, s
 31C4 1f15        tfr    x, pc
 
-; ---- sub_31C6 (31C6)  from 3E92 3F02 6731 6EEC 6F2F 6F72 7003 756E 75A1 75D4 7F10 8171
-31C6 1703e3      lbsr   $35ac
+; ---- f_from_int (31C6)  from 3E92 3F02 6731 6EEC 6F2F 6F72 7003 756E 75A1 75D4 7F10 8171
+31C6 1703e3      lbsr   int_to_float_core
 31C9 ae64        ldx    4, s
 31CB 3266        leas   6, s
 31CD 1f15        tfr    x, pc
 L31CF:
-31CF 1d          sex    
-31D0 1703d9      lbsr   $35ac
-31D3 dd02        std    $02
+31CF 1d          sex
+31D0 1703d9      lbsr   int_to_float_core
+31D3 dd02        std    $02                ; temp_b
 31D5 ae64        ldx    4, s
 31D7 3266        leas   6, s
 31D9 1f15        tfr    x, pc
 
-; ---- sub_31DB (31DB)  from 6F01 6F44 6F87 7018 7ADC 7C69 7ED2 7F80 7FCA 8133 84CB
-31DB dc02        ldd    $02
-31DD 1703cc      lbsr   $35ac
-31E0 dd02        std    $02
+; ---- f_from_int_second (31DB)  from 6F01 6F44 6F87 7018 7ADC 7C69 7ED2 7F80 7FCA 8133 84CB
+31DB dc02        ldd    $02                ; temp_b
+31DD 1703cc      lbsr   int_to_float_core
+31E0 dd02        std    $02                ; temp_b
 31E2 ae64        ldx    4, s
 31E4 3266        leas   6, s
 31E6 1f15        tfr    x, pc
 
-; ---- sub_31E8 (31E8)  from 42EF 441C 7593 75C6 75F9 7AE5 7C72 7EDB 7F16 7F89 7FD3 813C
+; ---- f_to_int (31E8)  from 42EF 441C 7593 75C6 75F9 7AE5 7C72 7EDB 7F16 7F89 7FD3 813C
 31E8 1f01        tfr    d, x
-31EA 170316      lbsr   $3503
-31ED 170405      lbsr   $35f5
-31F0 39          rts    
+31EA 170316      lbsr   f_push_second
+31ED 170405      lbsr   float_to_int_core
+31F0 39          rts
 L31F1:
 31F1 1f01        tfr    d, x
-31F3 17030d      lbsr   $3503
-31F6 1703fc      lbsr   $35f5
+31F3 17030d      lbsr   f_push_second
+31F6 1703fc      lbsr   float_to_int_core
 31F9 1f98        tfr    b, a
-31FB 39          rts    
+31FB 39          rts
 
-; ---- sub_31FC (31FC)  from 3134
-31FC 1700a9      lbsr   $32a8
+; ---- f_sub_core (31FC)  from 3134
+31FC 1700a9      lbsr   f_unpack_two
 31FF 306a        leax   10, s
-3201 170108      lbsr   $330c
+3201 170108      lbsr   mantissa_negate
 3204 2003        bra    $3209
 
-; ---- sub_3206 (3206)  from 3123 3702
-3206 17009f      lbsr   $32a8
+; ---- f_add_core (3206)  from 3123 3702
+3206 17009f      lbsr   f_unpack_two
 L3209:
 3209 e666        ldb    6, s
 320B 2756        beq    $3263
@@ -304,7 +304,7 @@ L321D:
 3223 3065        leax   5, s
 3225 2007        bra    $322e
 L3227:
-3227 50          negb   
+3227 50          negb
 3228 c118        cmpb   #24
 322A 243b        bcc    $3267
 322C 306a        leax   10, s
@@ -314,7 +314,7 @@ L322E:
 3232 6603        ror    3, x
 3234 6604        ror    4, x
 3236 6c84        inc    , x
-3238 5a          decb   
+3238 5a          decb
 3239 26f3        bne    $322e
 L323B:
 323B 3060        leax   0, s
@@ -331,23 +331,23 @@ L323B:
 3251 260a        bne    $325d
 3253 1a01        orcc   #1
 L3255:
-3255 46          rora   
-3256 56          rorb   
+3255 46          rora
+3256 56          rorb
 3257 6603        ror    3, x
 3259 6604        ror    4, x
 325B 6c84        inc    , x
 L325D:
 325D ed01        std    1, x
-325F 8d65        bsr    $32c6
-3261 2019        bra    $327c
+325F 8d65        bsr    f_normalise_signed
+3261 2019        bra    f_return_result
 L3263:
 3263 306a        leax   10, s
-3265 2015        bra    $327c
+3265 2015        bra    f_return_result
 L3267:
 3267 3065        leax   5, s
-3269 2011        bra    $327c
+3269 2011        bra    f_return_result
 
-; ---- sub_326B (326B)  from 327C
+; ---- f_fix_minus_one (326B)  from 327C
 326B ec01        ldd    1, x
 326D 10838000    cmpd   #-32768
 3271 2608        bne    $327b
@@ -356,10 +356,10 @@ L3267:
 3277 6701        asr    1, x
 3279 6c84        inc    , x
 L327B:
-327B 39          rts    
+327B 39          rts
 
-; ---- sub_327C (327C)  from 3261 3265 3269 339C 33A3 33B6 344A 3500
-327C 8ded        bsr    $326b
+; ---- f_return_result (327C)  from 3261 3265 3269 339C 33A3 33B6 344A 3500
+327C 8ded        bsr    f_fix_minus_one
 327E ec84        ldd    , x
 3280 dd0a        std    $0a
 3282 ede81a      std    26, s
@@ -378,11 +378,11 @@ L3295:
 32A0 2004        bra    $32a6
 L32A2:
 32A2 32e81a      leas   26, s
-32A5 5f          clrb   
+32A5 5f          clrb
 L32A6:
 32A6 1f15        tfr    x, pc
 
-; ---- sub_32A8 (32A8)  from 31FC 3206 3323 33CB
+; ---- f_unpack_two (32A8)  from 31FC 3206 3323 33CB
 32A8 32e8ee      leas   -18, s
 32AB ece81a      ldd    26, s
 32AE ed65        std    5, s
@@ -396,12 +396,12 @@ L32A6:
 32C1 6f6e        clr    14, s
 32C3 6ef812      jmp    [18, s]
 
-; ---- sub_32C6 (32C6)  from 325F 34FD
+; ---- f_normalise_signed (32C6)  from 325F 34FD
 32C6 e601        ldb    1, x
-32C8 2a02        bpl    $32cc
-32CA 8d40        bsr    $330c
+32C8 2a02        bpl    f_normalise
+32CA 8d40        bsr    mantissa_negate
 
-; ---- sub_32CC (32CC)  from 32C8 3399 3447
+; ---- f_normalise (32CC)  from 32C8 3399 3447
 32CC a601        lda    1, x
 32CE 260f        bne    $32df
 32D0 a602        lda    2, x
@@ -412,7 +412,7 @@ L32A6:
 32DA 2603        bne    $32df
 32DC 6f84        clr    , x
 L32DE:
-32DE 39          rts    
+32DE 39          rts
 L32DF:
 32DF a601        lda    1, x
 32E1 85c0        bita   #-64
@@ -437,10 +437,10 @@ L32F1:
 3305 6603        ror    3, x
 3307 6c84        inc    , x
 L3309:
-3309 5d          tstb   
+3309 5d          tstb
 330A 2ad2        bpl    $32de
 
-; ---- sub_330C (330C)  from 3201 32CA 3332 333D 33DC 33E8
+; ---- mantissa_negate (330C)  from 3201 32CA 3332 333D 33DC 33E8
 330C 6301        com    1, x
 330E 6302        com    2, x
 3310 6303        com    3, x
@@ -453,22 +453,22 @@ L3309:
 331E 2602        bne    $3322
 3320 6c01        inc    1, x
 L3322:
-3322 39          rts    
+3322 39          rts
 
-; ---- sub_3323 (3323)  from 3145 36F1 3742 3753 37CE 37F0
-3323 17ff82      lbsr   $32a8
+; ---- f_mul_core (3323)  from 3145 36F1 3742 3753 37CE 37F0
+3323 17ff82      lbsr   f_unpack_two
 3326 6fe812      clr    18, s
 3329 3065        leax   5, s
 332B a601        lda    1, x
 332D 2a05        bpl    $3334
 332F 63e812      com    18, s
-3332 8dd8        bsr    $330c
+3332 8dd8        bsr    mantissa_negate
 L3334:
 3334 306a        leax   10, s
 3336 a601        lda    1, x
 3338 2a05        bpl    $333f
 333A 63e812      com    18, s
-333D 8dcd        bsr    $330c
+333D 8dcd        bsr    mantissa_negate
 L333F:
 333F 3060        leax   0, s
 3341 a665        lda    5, s
@@ -486,7 +486,7 @@ L333F:
 L335A:
 335A a668        lda    8, s
 335C e66d        ldb    13, s
-335E 3d          mul    
+335E 3d          mul
 335F e303        addd   3, x
 3361 ed03        std    3, x
 3363 2406        bcc    $336b
@@ -496,7 +496,7 @@ L335A:
 L336B:
 336B a668        lda    8, s
 336D e66c        ldb    12, s
-336F 3d          mul    
+336F 3d          mul
 3370 e302        addd   2, x
 3372 ed02        std    2, x
 3374 2402        bcc    $3378
@@ -504,7 +504,7 @@ L336B:
 L3378:
 3378 a668        lda    8, s
 337A e66b        ldb    11, s
-337C 3d          mul    
+337C 3d          mul
 337D e301        addd   1, x
 337F ed01        std    1, x
 3381 6ae813      dec    19, s
@@ -519,43 +519,45 @@ L3378:
 3394 20c4        bra    $335a
 L3396:
 3396 e6e812      ldb    18, s
-3399 17ff30      lbsr   $32cc
-339C 16fedd      lbra   $327c
+3399 17ff30      lbsr   f_normalise
+339C 16fedd      lbra   f_return_result
 L339F:
-339F 308d0003    leax   $33a6, pcr
-33A3 16fed6      lbra   $327c
-L33A6:
-33A6 0000        neg    $00
-33A8 0000        neg    $00
+339F 308d0003    leax   K_ZERO, pcr
+33A3 16fed6      lbra   f_return_result
+K_ZERO:
+33A6 .data 00000000                         ....
 L33AA:
-33AA 308d000b    leax   $33b9, pcr
+33AA 308d000b    leax   K_LARGEST, pcr
 33AE 6d66        tst    6, s
 33B0 2a04        bpl    $33b6
-33B2 308d0007    leax   $33bd, pcr
+33B2 308d0007    leax   K_MOST_NEGATIVE, pcr
 L33B6:
-33B6 16fec3      lbra   $327c
-33B9 .data 7f4000007fc00000                 .@......
+33B6 16fec3      lbra   f_return_result
+K_LARGEST:
+33B9 .data 7f400000                         .@..
+K_MOST_NEGATIVE:
+33BD .data 7fc00000                         ....
 L33C1:
 33C1 c603        ldb    #3
 33C3 aee814      ldx    20, s
 33C6 32e81a      leas   26, s
 33C9 1f15        tfr    x, pc
 
-; ---- sub_33CB (33CB)  from 3162
-33CB 17feda      lbsr   $32a8
+; ---- f_div_core (33CB)  from 3162
+33CB 17feda      lbsr   f_unpack_two
 33CE 6fe812      clr    18, s
 33D1 306a        leax   10, s
 33D3 a601        lda    1, x
 33D5 27d3        beq    $33aa
 33D7 2a06        bpl    $33df
 33D9 63e812      com    18, s
-33DC 17ff2d      lbsr   $330c
+33DC 17ff2d      lbsr   mantissa_negate
 L33DF:
 33DF 3065        leax   5, s
 33E1 a601        lda    1, x
 33E3 2a06        bpl    $33eb
 33E5 63e812      com    18, s
-33E8 17ff21      lbsr   $330c
+33E8 17ff21      lbsr   mantissa_negate
 L33EB:
 33EB a665        lda    5, s
 33ED a06a        suba   10, s
@@ -605,10 +607,10 @@ L3427:
 3440 6603        ror    3, x
 3442 6604        ror    4, x
 3444 e6e812      ldb    18, s
-3447 17fe82      lbsr   $32cc
-344A 16fe2f      lbra   $327c
+3447 17fe82      lbsr   f_normalise
+344A 16fe2f      lbra   f_return_result
 
-; ---- sub_344D (344D)  from 3151
+; ---- unused_f_sqrt (344D)  from 3151
 344D ece4        ldd    , s
 344F 32e8e8      leas   -24, s
 3452 ede814      std    20, s
@@ -617,18 +619,18 @@ L3427:
 345A ece81a      ldd    26, s
 345D ed65        std    5, s
 345F 6f69        clr    9, s
-3461 5d          tstb   
+3461 5d          tstb
 3462 102bff5b    lbmi   $33c1
 3466 3060        leax   0, s
 3468 a665        lda    5, s
-346A 47          asra   
+346A 47          asra
 346B 2508        bcs    $3475
 346D 6466        lsr    6, s
 346F 6667        ror    7, s
 3471 6668        ror    8, s
 3473 6669        ror    9, s
 L3475:
-3475 4c          inca   
+3475 4c          inca
 3476 a784        sta    , x
 3478 6f01        clr    1, x
 347A 6f02        clr    2, x
@@ -655,11 +657,11 @@ L348B:
 34A3 696c        rol    12, s
 34A5 696b        rol    11, s
 34A7 ec02        ldd    2, x
-34A9 58          lslb   
-34AA 49          rola   
+34A9 58          lslb
+34AA 49          rola
 34AB ede810      std    16, s
 34AE a601        lda    1, x
-34B0 49          rola   
+34B0 49          rola
 34B1 a76f        sta    15, s
 34B3 68e811      lsl    17, s
 34B6 69e810      rol    16, s
@@ -698,10 +700,10 @@ L34EA:
 34F7 6602        ror    2, x
 34F9 6603        ror    3, x
 34FB 6604        ror    4, x
-34FD 17fdc6      lbsr   $32c6
-3500 17fd79      lbsr   $327c
+34FD 17fdc6      lbsr   f_normalise_signed
+3500 17fd79      lbsr   f_return_result
 
-; ---- sub_3503 (3503)  from 3117 311C 3128 312D 3139 313E 314A 3156 315B 3167 317F 3184
+; ---- f_push_second (3503)  from 3117 311C 3128 312D 3139 313E 314A 3156 315B 3167 317F 3184
 3503 ece4        ldd    , s
 3505 327e        leas   -2, s
 3507 3406        pshs   a, b
@@ -709,11 +711,11 @@ L34EA:
 350B ed62        std    2, s
 350D ec02        ldd    2, x
 350F ed64        std    4, s
-3511 39          rts    
+3511 39          rts
 
-; ---- sub_3512 (3512)  from 31AD
-3512 12          nop    
-3513 12          nop    
+; ---- f_copy (3512)  from 31AD
+3512 12          nop
+3513 12          nop
 3514 1f03        tfr    d, u
 3516 ecc4        ldd    , u
 3518 ed84        std    , x
@@ -730,8 +732,8 @@ L3528:
 352C ed84        std    , x
 352E ec42        ldd    2, u
 3530 ed02        std    2, x
-3532 4f          clra   
-3533 5f          clrb   
+3532 4f          clra
+3533 5f          clrb
 3534 6801        lsl    1, x
 3536 6984        rol    , x
 3538 6601        ror    1, x
@@ -740,11 +742,11 @@ L3528:
 353E a601        lda    1, x
 3540 1f89        tfr    a, b
 3542 847f        anda   #127
-3544 46          rora   
+3544 46          rora
 3545 8b40        adda   #64
-3547 49          rola   
-3548 59          rolb   
-3549 46          rora   
+3547 49          rola
+3548 59          rolb
+3549 46          rora
 354A a701        sta    1, x
 354C a684        lda    , x
 354E 8b82        adda   #-126
@@ -755,7 +757,7 @@ L3528:
 3558 3262        leas   2, s
 355A 1f15        tfr    x, pc
 
-; ---- sub_355C (355C)  from 31B7
+; ---- f_copy_to_pointer (355C)  from 31B7
 355C ec62        ldd    2, s
 355E ed84        std    , x
 3560 ec64        ldd    4, s
@@ -768,7 +770,7 @@ L356C:
 356C c619        ldb    #25
 356E a662        lda    2, s
 3570 2c03        bge    $3575
-3572 4f          clra   
+3572 4f          clra
 3573 a762        sta    2, s
 L3575:
 3575 8b02        adda   #2
@@ -776,15 +778,15 @@ L3577:
 3577 6965        rol    5, s
 3579 6964        rol    4, s
 357B 6963        rol    3, s
-357D 5a          decb   
+357D 5a          decb
 357E 270c        beq    $358c
-3580 4a          deca   
+3580 4a          deca
 3581 26f4        bne    $3577
 L3583:
 3583 6865        lsl    5, s
 3585 6964        rol    4, s
 3587 6963        rol    3, s
-3589 5a          decb   
+3589 5a          decb
 358A 26f7        bne    $3583
 L358C:
 358C a663        lda    3, s
@@ -795,9 +797,9 @@ L358C:
 3596 6c62        inc    2, s
 3598 6763        asr    3, s
 L359A:
-359A 39          rts    
+359A 39          rts
 
-; ---- sub_359B (359B)  from 316A 375E 37B6
+; ---- f_negate_in_place (359B)  from 316A 375E 37B6
 359B 6363        com    3, s
 359D 6364        com    4, s
 359F 6365        com    5, s
@@ -807,9 +809,9 @@ L359A:
 35A7 2602        bne    $35ab
 35A9 6c63        inc    3, s
 L35AB:
-35AB 39          rts    
+35AB 39          rts
 
-; ---- sub_35AC (35AC)  from 31BD 31C6 31D0 31DD
+; ---- int_to_float_core (35AC)  from 31BD 31C6 31D0 31DD
 35AC aee4        ldx    , s
 35AE 327e        leas   -2, s
 35B0 3412        pshs   a, x
@@ -822,21 +824,21 @@ L35BB:
 35BD a763        sta    3, s
 35BF a6e4        lda    , s
 35C1 2a04        bpl    $35c7
-35C3 40          nega   
-35C4 50          negb   
+35C3 40          nega
+35C4 50          negb
 35C5 8200        sbca   #0
 L35C7:
 35C7 85c0        bita   #-64
 35C9 2606        bne    $35d1
-35CB 58          lslb   
-35CC 49          rola   
+35CB 58          lslb
+35CC 49          rola
 35CD 6a63        dec    3, s
 35CF 20f6        bra    $35c7
 L35D1:
 35D1 6de4        tst    , s
 35D3 2a04        bpl    $35d9
-35D5 40          nega   
-35D6 50          negb   
+35D5 40          nega
+35D6 50          negb
 35D7 8200        sbca   #0
 L35D9:
 35D9 10838000    cmpd   #-32768
@@ -852,17 +854,17 @@ L35E3:
 35ED dd0c        std    $0c
 35EF cc100a      ldd    #4106
 35F2 3261        leas   1, s
-35F4 39          rts    
+35F4 39          rts
 
-; ---- sub_35F5 (35F5)  from 31ED 31F6
+; ---- float_to_int_core (35F5)  from 31ED 31F6
 35F5 ec62        ldd    2, s
 35F7 3404        pshs   b
 35F9 2f50        ble    $364b
 35FB 8110        cmpa   #16
 35FD 2c39        bge    $3638
 35FF 6c63        inc    3, s
-3601 5f          clrb   
-3602 4f          clra   
+3601 5f          clrb
+3602 4f          clra
 3603 6de4        tst    , s
 3605 2a10        bpl    $3617
 3607 6364        com    4, s
@@ -877,8 +879,8 @@ L3617:
 3617 6866        lsl    6, s
 3619 6965        rol    5, s
 361B 6964        rol    4, s
-361D 59          rolb   
-361E 49          rola   
+361D 59          rolb
+361E 49          rola
 361F 6a63        dec    3, s
 3621 26f4        bne    $3617
 3623 6d64        tst    4, s
@@ -887,8 +889,8 @@ L3617:
 L362A:
 362A 6de4        tst    , s
 362C 2a04        bpl    $3632
-362E 40          nega   
-362F 50          negb   
+362E 40          nega
+362F 50          negb
 3630 8200        sbca   #0
 L3632:
 3632 ae61        ldx    1, s
@@ -907,26 +909,26 @@ L364B:
 364B cc0000      ldd    #0
 364E 20e2        bra    $3632
 
-; ---- sub_3650 (3650)  from 318B 37E3
+; ---- f_compare_core (3650)  from 318B 37E3
 3650 a663        lda    3, s
 3652 e667        ldb    7, s
 3654 2b12        bmi    $3668
-3656 4d          tsta   
+3656 4d          tsta
 3657 2b37        bmi    $3690
 3659 2606        bne    $3661
-365B 5d          tstb   
+365B 5d          tstb
 365C 2632        bne    $3690
 L365E:
-365E 5f          clrb   
+365E 5f          clrb
 365F 2031        bra    $3692
 L3661:
-3661 5d          tstb   
+3661 5d          tstb
 3662 260d        bne    $3671
 L3664:
 3664 c601        ldb    #1
 3666 202a        bra    $3692
 L3668:
-3668 4d          tsta   
+3668 4d          tsta
 3669 2af9        bpl    $3664
 366B a666        lda    6, s
 366D a162        cmpa   2, s
@@ -960,14 +962,14 @@ L3692:
 369C aee4        ldx    , s
 369E 3262        leas   2, s
 L36A0:
-36A0 5d          tstb   
+36A0 5d          tstb
 36A1 1f15        tfr    x, pc
 
-; ---- sub_36A3 (36A3)  from 3193
-36A3 9f02        stx    $02
+; ---- text_to_float_core (36A3)  from 3193
+36A3 9f02        stx    $02                ; temp_b
 36A5 3274        leas   -12, s
-36A7 4f          clra   
-36A8 5f          clrb   
+36A7 4f          clra
+36A8 5f          clrb
 36A9 ed60        std    0, s
 36AB ed62        std    2, s
 36AD a764        sta    4, s
@@ -1003,22 +1005,22 @@ L36D1:
 36E3 6a65        dec    5, s
 L36E5:
 36E5 a769        sta    9, s
-36E7 ec8d008f    ldd    $377a, pcr
+36E7 ec8d008f    ldd    K_TEN, pcr
 36EB ae8d008d    ldx    $377c, pcr
 36EF 3416        pshs   a, b, x
-36F1 17fc2f      lbsr   $3323
+36F1 17fc2f      lbsr   f_mul_core
 36F4 6d69        tst    9, s
 36F6 27cb        beq    $36c3
 L36F8:
-36F8 ec8d007a    ldd    $3776, pcr
+36F8 ec8d007a    ldd    K_ONE, pcr
 36FC ae8d0078    ldx    $3778, pcr
 3700 3416        pshs   a, b, x
-3702 17fb01      lbsr   $3206
+3702 17fb01      lbsr   f_add_core
 3705 6a69        dec    9, s
 3707 26ef        bne    $36f8
 3709 20b8        bra    $36c3
 L370B:
-370B 5f          clrb   
+370B 5f          clrb
 370C a6a0        lda    , y+
 370E 812d        cmpa   #45
 3710 2604        bne    $3716
@@ -1032,13 +1034,13 @@ L3716:
 371C 2209        bhi    $3727
 371E 3402        pshs   a
 3720 860a        lda    #10
-3722 3d          mul    
+3722 3d          mul
 3723 ebe0        addb   , s+
 3725 20ed        bra    $3714
 L3727:
 3727 6d68        tst    8, s
 3729 2701        beq    $372c
-372B 50          negb   
+372B 50          negb
 L372C:
 372C eb65        addb   5, s
 372E e765        stb    5, s
@@ -1048,41 +1050,40 @@ L3732:
 3732 6d65        tst    5, s
 3734 2724        beq    $375a
 3736 2b11        bmi    $3749
-3738 ec8d003e    ldd    $377a, pcr
+3738 ec8d003e    ldd    K_TEN, pcr
 373C ae8d003c    ldx    $377c, pcr
 3740 3416        pshs   a, b, x
-3742 17fbde      lbsr   $3323
+3742 17fbde      lbsr   f_mul_core
 3745 6a65        dec    5, s
 3747 20e9        bra    $3732
 L3749:
-3749 ec8d0025    ldd    $3772, pcr
+3749 ec8d0025    ldd    K_TENTH, pcr
 374D ae8d0023    ldx    $3774, pcr
 3751 3416        pshs   a, b, x
-3753 17fbcd      lbsr   $3323
+3753 17fbcd      lbsr   f_mul_core
 3756 6c65        inc    5, s
 3758 20d8        bra    $3732
 L375A:
 375A 6d67        tst    7, s
 375C 2703        beq    $3761
-375E 17fe3a      lbsr   $359b
+375E 17fe3a      lbsr   f_negate_in_place
 L3761:
 3761 ae6c        ldx    12, s
-3763 109e02      ldy    $02
+3763 109e02      ldy    $02                ; temp_b
 3766 ec60        ldd    0, s
 3768 eda4        std    , y
 376A ec62        ldd    2, s
 376C ed22        std    2, y
 376E 326e        leas   14, s
 3770 1f15        tfr    x, pc
-L3772:
-3772 fd6666      std    $6666
-3775 6601        ror    1, x
-3777 40          nega   
-3778 0000        neg    $00
-377A 0450        lsr    $50
-377C 0000        neg    $00
+K_TENTH:
+3772 .data fd666666                         .fff
+K_ONE:
+3776 .data 01400000                         .@..
+K_TEN:
+377A .data 04500000                         .P..
 
-; ---- sub_377E (377E)  from 319C
+; ---- float_to_text_core (377E)  from 319C
 377E 3420        pshs   y
 3780 ec84        ldd    , x
 3782 2604        bne    $3788
@@ -1093,7 +1094,7 @@ L3788:
 378A 84e0        anda   #-32
 378C 81e0        cmpa   #-32
 378E 2703        beq    $3793
-3790 4d          tsta   
+3790 4d          tsta
 3791 2604        bne    $3797
 L3793:
 3793 6fa4        clr    , y
@@ -1115,7 +1116,7 @@ L3797:
 L37B2:
 37B2 a661        lda    1, s
 37B4 2a07        bpl    $37bd
-37B6 17fde2      lbsr   $359b
+37B6 17fde2      lbsr   f_negate_in_place
 37B9 862d        lda    #45
 37BB a7a0        sta    , y+
 L37BD:
@@ -1124,25 +1125,25 @@ L37C0:
 37C0 a660        lda    0, s
 37C2 2733        beq    $37f7
 37C4 2b0f        bmi    $37d5
-37C6 ec8ca9      ldd    $37c9, pcr
-37C9 ae8ca8      ldx    $37cc, pcr
+37C6 ec8ca9      ldd    K_TENTH, pcr
+37C9 ae8ca8      ldx    $3774, pcr
 37CC 3416        pshs   a, b, x
-37CE 17fb52      lbsr   $3323
+37CE 17fb52      lbsr   f_mul_core
 37D1 6c65        inc    5, s
 37D3 20eb        bra    $37c0
 L37D5:
-37D5 ec8c9a      ldd    $37d8, pcr
-37D8 ae8c99      ldx    $37db, pcr
+37D5 ec8c9a      ldd    K_TENTH, pcr
+37D8 ae8c99      ldx    $3774, pcr
 37DB 3416        pshs   a, b, x
 37DD ec64        ldd    4, s
 37DF ae66        ldx    6, s
 37E1 3416        pshs   a, b, x
-37E3 17fe6a      lbsr   $3650
+37E3 17fe6a      lbsr   f_compare_core
 37E6 2c0f        bge    $37f7
-37E8 ec8c8f      ldd    $37eb, pcr
-37EB ae8c8e      ldx    $37ee, pcr
+37E8 ec8c8f      ldd    K_TEN, pcr
+37EB ae8c8e      ldx    $377c, pcr
 37EE 3416        pshs   a, b, x
-37F0 17fb30      lbsr   $3323
+37F0 17fb30      lbsr   f_mul_core
 37F3 6a65        dec    5, s
 37F5 20de        bra    $37d5
 L37F7:
@@ -1165,30 +1166,30 @@ L380B:
 3813 81fc        cmpa   #-4
 3815 2d07        blt    $381e
 3817 6f65        clr    5, s
-3819 4d          tsta   
+3819 4d          tsta
 381A 2b12        bmi    $382e
 381C 2001        bra    $381f
 L381E:
-381E 4f          clra   
+381E 4f          clra
 L381F:
 381F 3060        leax   0, s
-3821 170123      lbsr   $3947
+3821 170123      lbsr   next_decimal_digit
 3824 271d        beq    $3843
-3826 4a          deca   
+3826 4a          deca
 3827 2af6        bpl    $381f
-3829 170105      lbsr   $3931
+3829 170105      lbsr   put_point
 382C 200e        bra    $383c
 L382E:
-382E 1700f8      lbsr   $3929
-3831 1700fd      lbsr   $3931
+382E 1700f8      lbsr   put_zero
+3831 1700fd      lbsr   put_point
 L3834:
-3834 4c          inca   
+3834 4c          inca
 3835 2705        beq    $383c
-3837 1700ef      lbsr   $3929
+3837 1700ef      lbsr   put_zero
 383A 20f8        bra    $3834
 L383C:
 383C 3060        leax   0, s
-383E 170106      lbsr   $3947
+383E 170106      lbsr   next_decimal_digit
 3841 26f9        bne    $383c
 L3843:
 3843 a661        lda    1, s
@@ -1245,24 +1246,24 @@ L3899:
 389B 2720        beq    $38bd
 389D 8645        lda    #69
 389F a7a0        sta    , y+
-38A1 5d          tstb   
+38A1 5d          tstb
 38A2 2a05        bpl    $38a9
-38A4 50          negb   
+38A4 50          negb
 38A5 862d        lda    #45
 38A7 a7a0        sta    , y+
 L38A9:
 38A9 86ff        lda    #-1
 L38AB:
-38AB 4c          inca   
+38AB 4c          inca
 38AC c00a        subb   #10
 38AE 24fb        bcc    $38ab
 38B0 cb0a        addb   #10
-38B2 4d          tsta   
+38B2 4d          tsta
 38B3 2703        beq    $38b8
-38B5 170081      lbsr   $3939
+38B5 170081      lbsr   put_digit
 L38B8:
 38B8 1f98        tfr    b, a
-38BA 17007c      lbsr   $3939
+38BA 17007c      lbsr   put_digit
 L38BD:
 38BD 6fa4        clr    , y
 38BF 326c        leas   12, s
@@ -1284,100 +1285,100 @@ L38D7:
 L38D9:
 38D9 a7a0        sta    , y+
 38DB 26fa        bne    $38d7
-38DD 5f          clrb   
-38DE 9606        lda    $06
+38DD 5f          clrb
+38DE 9606        lda    $06                ; text_width
 38E0 2745        beq    $3927
 38E2 aee4        ldx    , s
 L38E4:
 38E4 a680        lda    , x+
 38E6 812e        cmpa   #46
 38E8 2703        beq    $38ed
-38EA 5c          incb   
+38EA 5c          incb
 38EB 20f7        bra    $38e4
 L38ED:
-38ED d006        subb   $06
-38EF db07        addb   $07
+38ED d006        subb   $06                ; text_width
+38EF db07        addb   $07                ; text_decimals
 38F1 cb01        addb   #1
-38F3 53          comb   
+38F3 53          comb
 38F4 cb01        addb   #1
 38F6 2e04        bgt    $38fc
-38F8 0d07        tst    $07
+38F8 0d07        tst    $07                ; text_decimals
 38FA 2624        bne    $3920
 L38FC:
-38FC 0d07        tst    $07
+38FC 0d07        tst    $07                ; text_decimals
 38FE 2604        bne    $3904
 3900 cb01        addb   #1
 3902 2f1c        ble    $3920
 L3904:
-3904 9606        lda    $06
+3904 9606        lda    $06                ; text_width
 3906 aee4        ldx    , s
 3908 3086        leax   a, x
 390A 3185        leay   b, x
 390C 3404        pshs   b
-390E d606        ldb    $06
+390E d606        ldb    $06                ; text_width
 L3910:
 3910 a682        lda    , -x
 3912 a7a2        sta    , -y
-3914 5a          decb   
+3914 5a          decb
 3915 26f9        bne    $3910
 3917 8620        lda    #32
 3919 3504        puls   b
 L391B:
 391B a7a2        sta    , -y
-391D 5a          decb   
+391D 5a          decb
 391E 26fb        bne    $391b
 L3920:
 3920 aee4        ldx    , s
-3922 d606        ldb    $06
-3924 4f          clra   
+3922 d606        ldb    $06                ; text_width
+3924 4f          clra
 3925 a785        sta    b, x
 L3927:
 3927 35a0        puls   y, pc
 
-; ---- sub_3929 (3929)  from 382E 3837
+; ---- put_zero (3929)  from 382E 3837
 3929 3402        pshs   a
 392B 8630        lda    #48
 392D a7a0        sta    , y+
 392F 3582        puls   a, pc
 
-; ---- sub_3931 (3931)  from 3829 3831
+; ---- put_point (3931)  from 3829 3831
 3931 3402        pshs   a
 3933 862e        lda    #46
 3935 a7a0        sta    , y+
 3937 3582        puls   a, pc
 
-; ---- sub_3939 (3939)  from 38B5 38BA 3963
+; ---- put_digit (3939)  from 38B5 38BA 3963
 3939 8b30        adda   #48
 393B a7a0        sta    , y+
-393D 39          rts    
+393D 39          rts
 
-; ---- sub_393E (393E)  from 394F 3951 395F
+; ---- mantissa_shift_left (393E)  from 394F 3951 395F
 393E 6803        lsl    3, x
 3940 6902        rol    2, x
 3942 6901        rol    1, x
 3944 6984        rol    , x
-3946 39          rts    
+3946 39          rts
 
-; ---- sub_3947 (3947)  from 3821 383E
+; ---- next_decimal_digit (3947)  from 3821 383E
 3947 3406        pshs   a, b
 3949 ec84        ldd    , x
 394B 3406        pshs   a, b
 394D ec02        ldd    2, x
-394F 8ded        bsr    $393e
-3951 8deb        bsr    $393e
+394F 8ded        bsr    mantissa_shift_left
+3951 8deb        bsr    mantissa_shift_left
 3953 e302        addd   2, x
 3955 ed02        std    2, x
 3957 3506        puls   a, b
 3959 e901        adcb   1, x
 395B a984        adca   , x
 395D ed84        std    , x
-395F 8ddd        bsr    $393e
+395F 8ddd        bsr    mantissa_shift_left
 3961 a684        lda    , x
-3963 8dd4        bsr    $3939
+3963 8dd4        bsr    put_digit
 3965 6f84        clr    , x
 3967 3506        puls   a, b
-3969 5a          decb   
-396A 39          rts    
+3969 5a          decb
+396A 39          rts
 
 ; ---- delay (396B)  from 39BF 3A50 3A68 3AE9 3B28 3B5B 3B9F 3BE8 3C6E 3D64 3E5B 4143
 396B 327e        leas   -2, s
@@ -1393,7 +1394,7 @@ L396D:
 3982 7e396d      jmp    $396d
 L3985:
 3985 3262        leas   2, s
-3987 39          rts    
+3987 39          rts
 
 ; ---- keypad_read_row (3988)  from 4028 9E3B
 3988 327c        leas   -4, s
@@ -1402,17 +1403,17 @@ L3985:
 398E b70800      sta    KEYPAD_LCD_CONTROL
 3991 b60a00      lda    KEYPAD_LCD_DATA
 3994 1f89        tfr    a, b
-3996 1d          sex    
+3996 1d          sex
 3997 ed60        std    0, s
 3999 cc000f      ldd    #15
-399C dd02        std    $02
+399C dd02        std    $02                ; temp_b
 399E ec60        ldd    0, s
 39A0 d403        andb   $03
-39A2 9402        anda   $02
+39A2 9402        anda   $02                ; temp_b
 39A4 3264        leas   4, s
-39A6 39          rts    
+39A6 39          rts
 
-; ---- sub_39A7 (39A7)  from nowhere
+; ---- unused_keypad_analog_read (39A7)  from nowhere
 39A7 3278        leas   -8, s
 39A9 8608        lda    #8
 39AB b70800      sta    KEYPAD_LCD_CONTROL
@@ -1422,7 +1423,7 @@ L3985:
 39B5 b70a00      sta    KEYPAD_LCD_DATA
 39B8 8602        lda    #2
 39BA 1f89        tfr    a, b
-39BC 1d          sex    
+39BC 1d          sex
 39BD 3406        pshs   a, b
 39BF bd396b      jsr    delay
 39C2 3262        leas   2, s
@@ -1430,91 +1431,91 @@ L3985:
 39C6 b70800      sta    KEYPAD_LCD_CONTROL
 39C9 c60f        ldb    #15
 39CB b60a00      lda    KEYPAD_LCD_DATA
-39CE d702        stb    $02
-39D0 9402        anda   $02
+39CE d702        stb    $02                ; temp_b
+39D0 9402        anda   $02                ; temp_b
 39D2 1f89        tfr    a, b
-39D4 1d          sex    
+39D4 1d          sex
 39D5 ed64        std    4, s
 39D7 860a        lda    #10
 39D9 b70800      sta    KEYPAD_LCD_CONTROL
 39DC c60f        ldb    #15
 39DE b60a00      lda    KEYPAD_LCD_DATA
-39E1 d702        stb    $02
-39E3 9402        anda   $02
+39E1 d702        stb    $02                ; temp_b
+39E3 9402        anda   $02                ; temp_b
 39E5 1f89        tfr    a, b
-39E7 1d          sex    
+39E7 1d          sex
 39E8 ed62        std    2, s
 39EA cc0004      ldd    #4
-39ED dd02        std    $02
+39ED dd02        std    $02                ; temp_b
 39EF ec62        ldd    2, s
-39F1 bda545      jsr    $a545
+39F1 bda545      jsr    int_shift_left
 39F4 e364        addd   4, s
 39F6 ed60        std    0, s
 39F8 3268        leas   8, s
-39FA 39          rts    
+39FA 39          rts
 
 ; ---- lcd_command (39FB)  from 3A44 3A5C 3ADD 3B1C 3B93 3C32 3C41 3C50 3C64 A446
 39FB 327e        leas   -2, s
 39FD 860c        lda    #12
 39FF b70800      sta    KEYPAD_LCD_CONTROL
 3A02 cc0004      ldd    #4
-3A05 dd02        std    $02
+3A05 dd02        std    $02                ; temp_b
 3A07 ec64        ldd    4, s
-3A09 bda518      jsr    $a518
+3A09 bda518      jsr    int_shift_right
 3A0C 1f98        tfr    b, a
 3A0E b70a00      sta    KEYPAD_LCD_DATA
 3A11 ec64        ldd    4, s
 3A13 1f98        tfr    b, a
 3A15 b70a00      sta    KEYPAD_LCD_DATA
 3A18 3262        leas   2, s
-3A1A 39          rts    
+3A1A 39          rts
 
 ; ---- lcd_data (3A1B)  from 3B4F 3BDC A453
 3A1B 327e        leas   -2, s
 3A1D 860d        lda    #13
 3A1F b70800      sta    KEYPAD_LCD_CONTROL
 3A22 cc0004      ldd    #4
-3A25 dd02        std    $02
+3A25 dd02        std    $02                ; temp_b
 3A27 ec64        ldd    4, s
-3A29 bda518      jsr    $a518
+3A29 bda518      jsr    int_shift_right
 3A2C 1f98        tfr    b, a
 3A2E b70a00      sta    KEYPAD_LCD_DATA
 3A31 ec64        ldd    4, s
 3A33 1f98        tfr    b, a
 3A35 b70a00      sta    KEYPAD_LCD_DATA
 3A38 3262        leas   2, s
-3A3A 39          rts    
+3A3A 39          rts
 
 ; ---- lcd_init (3A3B)  from 9D88 9DA4
 3A3B 3260        leas   0, s
 3A3D 8620        lda    #32
 3A3F 1f89        tfr    a, b
-3A41 4f          clra   
+3A41 4f          clra
 3A42 3406        pshs   a, b
 3A44 bd39fb      jsr    lcd_command
 3A47 3262        leas   2, s
 3A49 860a        lda    #10
 3A4B 1f89        tfr    a, b
-3A4D 1d          sex    
+3A4D 1d          sex
 3A4E 3406        pshs   a, b
 3A50 bd396b      jsr    delay
 3A53 3262        leas   2, s
 3A55 860c        lda    #12
 3A57 1f89        tfr    a, b
-3A59 4f          clra   
+3A59 4f          clra
 3A5A 3406        pshs   a, b
 3A5C bd39fb      jsr    lcd_command
 3A5F 3262        leas   2, s
 3A61 860a        lda    #10
 3A63 1f89        tfr    a, b
-3A65 1d          sex    
+3A65 1d          sex
 3A66 3406        pshs   a, b
 3A68 bd396b      jsr    delay
 3A6B 3262        leas   2, s
 3A6D 3260        leas   0, s
-3A6F 39          rts    
+3A6F 39          rts
 
-; ---- sub_3A70 (3A70)  from nowhere
+; ---- unused_lcd_position_convert (3A70)  from nowhere
 3A70 327c        leas   -4, s
 3A72 ecf806      ldd    [6, s]
 3A75 10830080    cmpd   #128
@@ -1526,23 +1527,23 @@ L3985:
 3A8B c3007f      addd   #127
 3A8E ed60        std    0, s
 3A90 ec66        ldd    6, s
-3A92 dd02        std    $02
+3A92 dd02        std    $02                ; temp_b
 3A94 ec60        ldd    0, s
-3A96 ed9f1002    std    [$1002]
+3A96 ed9f1002    std    [temp_b]
 3A9A 7e3aaf      jmp    $3aaf
 L3A9D:
 3A9D ecf806      ldd    [6, s]
 3AA0 c300ab      addd   #171
 3AA3 ed60        std    0, s
 3AA5 ec66        ldd    6, s
-3AA7 dd02        std    $02
+3AA7 dd02        std    $02                ; temp_b
 3AA9 ec60        ldd    0, s
-3AAB ed9f1002    std    [$1002]
+3AAB ed9f1002    std    [temp_b]
 L3AAF:
 3AAF 3264        leas   4, s
-3AB1 39          rts    
+3AB1 39          rts
 
-; ---- sub_3AB2 (3AB2)  from 3EF5 4193 41AE 41EC 421F
+; ---- lcd_cursor_to (3AB2)  from 3EF5 4193 41AE 41EC 421F
 3AB2 327e        leas   -2, s
 3AB4 ec64        ldd    4, s
 3AB6 10830080    cmpd   #128
@@ -1565,12 +1566,12 @@ L3AD9:
 3AE0 3262        leas   2, s
 3AE2 860a        lda    #10
 3AE4 1f89        tfr    a, b
-3AE6 1d          sex    
+3AE6 1d          sex
 3AE7 3406        pshs   a, b
 3AE9 bd396b      jsr    delay
 3AEC 3262        leas   2, s
 3AEE 3262        leas   2, s
-3AF0 39          rts    
+3AF0 39          rts
 
 ; ---- lcd_goto (3AF1)  from 4216 4279 4FBB 500C 502D 503F 52B9 530A 532B 533D 55FD 56E5
 3AF1 327e        leas   -2, s
@@ -1595,7 +1596,7 @@ L3B18:
 3B1F 3262        leas   2, s
 3B21 860a        lda    #10
 3B23 1f89        tfr    a, b
-3B25 1d          sex    
+3B25 1d          sex
 3B26 3406        pshs   a, b
 3B28 bd396b      jsr    delay
 3B2B 3262        leas   2, s
@@ -1617,12 +1618,12 @@ L3B4B:
 3B52 3262        leas   2, s
 3B54 860a        lda    #10
 3B56 1f89        tfr    a, b
-3B58 1d          sex    
+3B58 1d          sex
 3B59 3406        pshs   a, b
 3B5B bd396b      jsr    delay
 3B5E 3262        leas   2, s
 3B60 3262        leas   2, s
-3B62 39          rts    
+3B62 39          rts
 
 ; ---- lcd_text_at (3B63)  from 3C83 3C98 3CAE 3CC4 3E85 3EEC 3F38 41DE 4FCA 52C8 5C99 6187
 3B63 327b        leas   -5, s
@@ -1649,7 +1650,7 @@ L3B8F:
 3B96 3262        leas   2, s
 3B98 860a        lda    #10
 3B9A 1f89        tfr    a, b
-3B9C 1d          sex    
+3B9C 1d          sex
 3B9D 3406        pshs   a, b
 3B9F bd396b      jsr    delay
 3BA2 3262        leas   2, s
@@ -1679,13 +1680,13 @@ L3BC9:
 L3BD5:
 3BD5 a662        lda    2, s
 3BD7 1f89        tfr    a, b
-3BD9 1d          sex    
+3BD9 1d          sex
 3BDA 3406        pshs   a, b
 3BDC bd3a1b      jsr    lcd_data
 3BDF 3262        leas   2, s
 3BE1 860a        lda    #10
 3BE3 1f89        tfr    a, b
-3BE5 1d          sex    
+3BE5 1d          sex
 3BE6 3406        pshs   a, b
 3BE8 bd396b      jsr    delay
 3BEB 3262        leas   2, s
@@ -1700,26 +1701,26 @@ L3C01:
 3C01 7e3bb0      jmp    $3bb0
 L3C04:
 3C04 3265        leas   5, s
-3C06 39          rts    
+3C06 39          rts
 
-; ---- sub_3C07 (3C07)  from 415D 4185
+; ---- lcd_cursor_mode (3C07)  from 415D 4185
 3C07 3260        leas   0, s
 3C09 ec62        ldd    2, s
-3C0B dd02        std    $02
+3C0B dd02        std    $02                ; temp_b
 3C0D cc0000      ldd    #0
-3C10 9302        subd   $02
+3C10 9302        subd   $02                ; temp_b
 3C12 10270015    lbeq   $3c2b
 3C16 cc0001      ldd    #1
-3C19 9302        subd   $02
+3C19 9302        subd   $02                ; temp_b
 3C1B 1027001b    lbeq   $3c3a
 3C1F cc0002      ldd    #2
-3C22 9302        subd   $02
+3C22 9302        subd   $02                ; temp_b
 3C24 10270021    lbeq   $3c49
 3C28 16002d      lbra   $3c58
 L3C2B:
 3C2B 860c        lda    #12
 3C2D 1f89        tfr    a, b
-3C2F 1d          sex    
+3C2F 1d          sex
 3C30 3406        pshs   a, b
 3C32 bd39fb      jsr    lcd_command
 3C35 3262        leas   2, s
@@ -1727,7 +1728,7 @@ L3C2B:
 L3C3A:
 3C3A 860e        lda    #14
 3C3C 1f89        tfr    a, b
-3C3E 1d          sex    
+3C3E 1d          sex
 3C3F 3406        pshs   a, b
 3C41 bd39fb      jsr    lcd_command
 3C44 3262        leas   2, s
@@ -1735,20 +1736,20 @@ L3C3A:
 L3C49:
 3C49 860d        lda    #13
 3C4B 1f89        tfr    a, b
-3C4D 1d          sex    
+3C4D 1d          sex
 3C4E 3406        pshs   a, b
 3C50 bd39fb      jsr    lcd_command
 3C53 3262        leas   2, s
 3C55 7e3c58      jmp    $3c58
 L3C58:
 3C58 3260        leas   0, s
-3C5A 39          rts    
+3C5A 39          rts
 
 ; ---- lcd_clear (3C5B)  from 4C68 4D9E 4E25 4E49 5064 5149 516D 5362 5447 545C 55BB 56A3
 3C5B 3260        leas   0, s
 3C5D 8601        lda    #1
 3C5F 1f89        tfr    a, b
-3C61 1d          sex    
+3C61 1d          sex
 3C62 3406        pshs   a, b
 3C64 bd39fb      jsr    lcd_command
 3C67 3262        leas   2, s
@@ -1757,7 +1758,7 @@ L3C58:
 3C6E bd396b      jsr    delay
 3C71 3262        leas   2, s
 3C73 3260        leas   0, s
-3C75 39          rts    
+3C75 39          rts
 
 ; ---- lcd_line1 (3C76)  from 4C8A 4E76 519A 5488 55CE 56B6 5D1C 5DA9 5DF0 5E68 5EE3 5F75
 3C76 3260        leas   0, s
@@ -1765,12 +1766,12 @@ L3C58:
 3C7A 3406        pshs   a, b
 3C7C 8601        lda    #1
 3C7E 1f89        tfr    a, b
-3C80 1d          sex    
+3C80 1d          sex
 3C81 3406        pshs   a, b
 3C83 bd3b63      jsr    lcd_text_at
 3C86 3264        leas   4, s
 3C88 3260        leas   0, s
-3C8A 39          rts    
+3C8A 39          rts
 
 ; ---- lcd_line2 (3C8B)  from 3D01 3E25 459C 5C14 5EA3 5F1E 5F94 6000 606C 60A3 6191 6257
 3C8B 3260        leas   0, s
@@ -1778,38 +1779,38 @@ L3C58:
 3C8F 3406        pshs   a, b
 3C91 8615        lda    #21
 3C93 1f89        tfr    a, b
-3C95 1d          sex    
+3C95 1d          sex
 3C96 3406        pshs   a, b
 3C98 bd3b63      jsr    lcd_text_at
 3C9B 3264        leas   4, s
 3C9D 3260        leas   0, s
-3C9F 39          rts    
+3C9F 39          rts
 
-; ---- sub_3CA0 (3CA0)  from 6E2B 6E6B 6EDC
+; ---- lcd_blank_line1 (3CA0)  from 6E2B 6E6B 6EDC
 3CA0 3260        leas   0, s
-3CA2 cca671      ldd    #-22927
+3CA2 cca671      ldd    #-22927            ; "                    "
 3CA5 3406        pshs   a, b
 3CA7 8601        lda    #1
 3CA9 1f89        tfr    a, b
-3CAB 1d          sex    
+3CAB 1d          sex
 3CAC 3406        pshs   a, b
 3CAE bd3b63      jsr    lcd_text_at
 3CB1 3264        leas   4, s
 3CB3 3260        leas   0, s
-3CB5 39          rts    
+3CB5 39          rts
 
-; ---- sub_3CB6 (3CB6)  from 5C0D 5C66 61FB 994D 99BE 99C6 9A37 9A3F 9AB0 9AB8 9B29 9B3A
+; ---- lcd_blank_line2 (3CB6)  from 5C0D 5C66 61FB 994D 99BE 99C6 9A37 9A3F 9AB0 9AB8 9B29 9B3A
 3CB6 3260        leas   0, s
-3CB8 cca671      ldd    #-22927
+3CB8 cca671      ldd    #-22927            ; "                    "
 3CBB 3406        pshs   a, b
 3CBD 8615        lda    #21
 3CBF 1f89        tfr    a, b
-3CC1 1d          sex    
+3CC1 1d          sex
 3CC2 3406        pshs   a, b
 3CC4 bd3b63      jsr    lcd_text_at
 3CC7 3264        leas   4, s
 3CC9 3260        leas   0, s
-3CCB 39          rts    
+3CCB 39          rts
 
 ; ---- lcd_menu (3CCC)  from 5CA3 6691
 3CCC 327a        leas   -6, s
@@ -1843,18 +1844,18 @@ L3CFB:
 3D04 3262        leas   2, s
 3D06 bd414e      jsr    wait_key
 3D09 f61100      ldb    command
-3D0C 1d          sex    
-3D0D dd02        std    $02
+3D0C 1d          sex
+3D0D dd02        std    $02                ; temp_b
 3D0F cc003e      ldd    #62
-3D12 9302        subd   $02
+3D12 9302        subd   $02                ; temp_b
 3D14 1027000c    lbeq   $3d24
 3D18 cc003c      ldd    #60
-3D1B 9302        subd   $02
+3D1B 9302        subd   $02                ; temp_b
 3D1D 10270022    lbeq   $3d43
 3D21 160038      lbra   $3d5c
 L3D24:
 3D24 8600        lda    #0
-3D26 b71101      sta    $1101
+3D26 b71101      sta    last_key
 3D29 ec60        ldd    0, s
 3D2B 830014      subd   #20
 3D2E ed64        std    4, s
@@ -1868,7 +1869,7 @@ L3D40:
 3D40 7e3d5f      jmp    $3d5f
 L3D43:
 3D43 8600        lda    #0
-3D45 b71101      sta    $1101
+3D45 b71101      sta    last_key
 3D48 ec62        ldd    2, s
 3D4A 10830000    cmpd   #0
 3D4E 102f0007    lble   $3d59
@@ -1887,9 +1888,9 @@ L3D5F:
 3D69 7e3cf8      jmp    $3cf8
 L3D6C:
 3D6C 3266        leas   6, s
-3D6E 39          rts    
+3D6E 39          rts
 
-; ---- sub_3D6F (3D6F)  from nowhere
+; ---- unused_scroll_text (3D6F)  from nowhere
 3D6F 32e8df      leas   -33, s
 3D72 cc0000      ldd    #0
 3D75 ede815      std    21, s
@@ -1898,9 +1899,9 @@ L3D6C:
 3D7E ede81b      std    27, s
 3D81 1f40        tfr    s, d
 3D83 c30014      addd   #20
-3D86 dd02        std    $02
+3D86 dd02        std    $02                ; temp_b
 3D88 8600        lda    #0
-3D8A a79f1002    sta    [$1002]
+3D8A a79f1002    sta    [temp_b]
 3D8E cc0000      ldd    #0
 3D91 ede817      std    23, s
 L3D94:
@@ -1942,8 +1943,8 @@ L3DE1:
 3DE7 10a3e817    cmpd   23, s
 3DEB 102f000b    lble   $3dfa
 3DEF ece815      ldd    21, s
-3DF2 53          comb   
-3DF3 43          coma   
+3DF2 53          comb
+3DF3 43          coma
 3DF4 c30001      addd   #1
 3DF7 ede819      std    25, s
 L3DFA:
@@ -1956,9 +1957,9 @@ L3DFA:
 3E0C 3160        leay   0, s
 3E0E 31ab        leay   d, y
 3E10 1f20        tfr    y, d
-3E12 dd02        std    $02
+3E12 dd02        std    $02                ; temp_b
 3E14 a6e81d      lda    29, s
-3E17 a79f1002    sta    [$1002]
+3E17 a79f1002    sta    [temp_b]
 3E1B 7e3dd5      jmp    $3dd5
 L3E1E:
 3E1E 1f40        tfr    s, d
@@ -1979,7 +1980,7 @@ L3E44:
 3E47 b61100      lda    command
 3E4A 8100        cmpa   #0
 3E4C 10270006    lbeq   $3e56
-3E50 bd6cce      jsr    $6cce
+3E50 bd6cce      jsr    lcd_clear_all
 3E53 7e3e63      jmp    $3e63
 L3E56:
 3E56 cc1388      ldd    #5000
@@ -1989,63 +1990,63 @@ L3E56:
 3E60 7e3db8      jmp    $3db8
 L3E63:
 3E63 32e821      leas   33, s
-3E66 39          rts    
+3E66 39          rts
 
-; ---- sub_3E67 (3E67)  from 5E99 5F14 5F8A 5FF6 6062 7186 71CF 72DD 7384 739C 73D7
+; ---- lcd_show_float (3E67)  from 5E99 5F14 5F8A 5FF6 6062 7186 71CF 72DD 7384 739C 73D7
 3E67 327e        leas   -2, s
-3E69 cc1814      ldd    #6164
+3E69 cc1814      ldd    #6164              ; display_float
 3E6C ed60        std    0, s
-3E6E cc1132      ldd    #4402
+3E6E cc1132      ldd    #4402              ; text_buffer
 3E71 3406        pshs   a, b
 3E73 ec62        ldd    2, s
 3E75 3406        pshs   a, b
-3E77 bd3197      jsr    $3197
+3E77 bd3197      jsr    f_print
 3E7A 3264        leas   4, s
-3E7C cc1132      ldd    #4402
+3E7C cc1132      ldd    #4402              ; text_buffer
 3E7F 3406        pshs   a, b
 3E81 ec66        ldd    6, s
 3E83 3406        pshs   a, b
 3E85 bd3b63      jsr    lcd_text_at
 3E88 3264        leas   4, s
 3E8A 3262        leas   2, s
-3E8C 39          rts    
+3E8C 39          rts
 
-; ---- sub_3E8D (3E8D)  from 91E2 94D5
+; ---- lcd_show_int2 (3E8D)  from 91E2 94D5
 3E8D 327c        leas   -4, s
-3E8F fc11a8      ldd    $11a8
-3E92 bd31c6      jsr    $31c6
-3E95 dd02        std    $02
-3E97 cc1814      ldd    #6164
-3E9A bd31a9      jsr    $31a9
+3E8F fc11a8      ldd    display_integer
+3E92 bd31c6      jsr    f_from_int
+3E95 dd02        std    $02                ; temp_b
+3E97 cc1814      ldd    #6164              ; display_float
+3E9A bd31a9      jsr    f_store
 3E9D cc0000      ldd    #0
 3EA0 3406        pshs   a, b
 3EA2 cc0002      ldd    #2
 3EA5 3406        pshs   a, b
 3EA7 bd31a0      jsr    f_to_text
 3EAA 3264        leas   4, s
-3EAC cc1814      ldd    #6164
+3EAC cc1814      ldd    #6164              ; display_float
 3EAF ed60        std    0, s
-3EB1 cc1132      ldd    #4402
+3EB1 cc1132      ldd    #4402              ; text_buffer
 3EB4 3406        pshs   a, b
 3EB6 ec62        ldd    2, s
 3EB8 3406        pshs   a, b
-3EBA bd3197      jsr    $3197
+3EBA bd3197      jsr    f_print
 3EBD 3264        leas   4, s
-3EBF b61132      lda    $1132
+3EBF b61132      lda    text_buffer
 3EC2 8120        cmpa   #32
 3EC4 1026001b    lbne   $3ee3
 3EC8 b61133      lda    $1133
 3ECB a760        sta    0, s
-3ECD cc1132      ldd    #4402
-3ED0 dd02        std    $02
+3ECD cc1132      ldd    #4402              ; text_buffer
+3ED0 dd02        std    $02                ; temp_b
 3ED2 a660        lda    0, s
-3ED4 a79f1002    sta    [$1002]
+3ED4 a79f1002    sta    [temp_b]
 3ED8 cc1133      ldd    #4403
-3EDB dd02        std    $02
+3EDB dd02        std    $02                ; temp_b
 3EDD 8620        lda    #32
-3EDF a79f1002    sta    [$1002]
+3EDF a79f1002    sta    [temp_b]
 L3EE3:
-3EE3 cc1132      ldd    #4402
+3EE3 cc1132      ldd    #4402              ; text_buffer
 3EE6 3406        pshs   a, b
 3EE8 ec68        ldd    8, s
 3EEA 3406        pshs   a, b
@@ -2053,42 +2054,42 @@ L3EE3:
 3EEF 3264        leas   4, s
 3EF1 ec66        ldd    6, s
 3EF3 3406        pshs   a, b
-3EF5 bd3ab2      jsr    $3ab2
+3EF5 bd3ab2      jsr    lcd_cursor_to
 3EF8 3262        leas   2, s
 3EFA 3264        leas   4, s
-3EFC 39          rts    
+3EFC 39          rts
 
-; ---- sub_3EFD (3EFD)  from 5C24 624D 91D3 94C6
+; ---- lcd_show_int5 (3EFD)  from 5C24 624D 91D3 94C6
 3EFD 327e        leas   -2, s
-3EFF fc11a8      ldd    $11a8
-3F02 bd31c6      jsr    $31c6
-3F05 dd02        std    $02
-3F07 cc1814      ldd    #6164
-3F0A bd31a9      jsr    $31a9
+3EFF fc11a8      ldd    display_integer
+3F02 bd31c6      jsr    f_from_int
+3F05 dd02        std    $02                ; temp_b
+3F07 cc1814      ldd    #6164              ; display_float
+3F0A bd31a9      jsr    f_store
 3F0D cc0000      ldd    #0
 3F10 3406        pshs   a, b
 3F12 cc0005      ldd    #5
 3F15 3406        pshs   a, b
 3F17 bd31a0      jsr    f_to_text
 3F1A 3264        leas   4, s
-3F1C cc1814      ldd    #6164
+3F1C cc1814      ldd    #6164              ; display_float
 3F1F ed60        std    0, s
-3F21 cc1132      ldd    #4402
+3F21 cc1132      ldd    #4402              ; text_buffer
 3F24 3406        pshs   a, b
 3F26 ec62        ldd    2, s
 3F28 3406        pshs   a, b
-3F2A bd3197      jsr    $3197
+3F2A bd3197      jsr    f_print
 3F2D 3264        leas   4, s
-3F2F cc1132      ldd    #4402
+3F2F cc1132      ldd    #4402              ; text_buffer
 3F32 3406        pshs   a, b
 3F34 ec66        ldd    6, s
 3F36 3406        pshs   a, b
 3F38 bd3b63      jsr    lcd_text_at
 3F3B 3264        leas   4, s
 3F3D 3262        leas   2, s
-3F3F 39          rts    
+3F3F 39          rts
 
-; ---- sub_3F40 (3F40)  from nowhere
+; ---- unused_text_equal (3F40)  from nowhere
 3F40 327e        leas   -2, s
 L3F42:
 3F42 a6f804      lda    [4, s]
@@ -2121,9 +2122,9 @@ L3F83:
 3F83 cc0000      ldd    #0
 L3F86:
 3F86 3262        leas   2, s
-3F88 39          rts    
+3F88 39          rts
 
-; ---- sub_3F89 (3F89)  from 46A5 46B9 7425 7474 74C3 7509
+; ---- text_copy (3F89)  from 46A5 46B9 7425 7474 74C3 7509
 3F89 327c        leas   -4, s
 L3F8B:
 3F8B a6f808      lda    [8, s]
@@ -2132,9 +2133,9 @@ L3F8B:
 3F94 a6f808      lda    [8, s]
 3F97 a760        sta    0, s
 3F99 ec66        ldd    6, s
-3F9B dd02        std    $02
+3F9B dd02        std    $02                ; temp_b
 3F9D a660        lda    0, s
-3F9F a79f1002    sta    [$1002]
+3F9F a79f1002    sta    [temp_b]
 3FA3 ec66        ldd    6, s
 3FA5 c30001      addd   #1
 3FA8 ed66        std    6, s
@@ -2144,13 +2145,13 @@ L3F8B:
 3FB1 7e3f8b      jmp    $3f8b
 L3FB4:
 3FB4 ec66        ldd    6, s
-3FB6 dd02        std    $02
+3FB6 dd02        std    $02                ; temp_b
 3FB8 8600        lda    #0
-3FBA a79f1002    sta    [$1002]
+3FBA a79f1002    sta    [temp_b]
 3FBE 3264        leas   4, s
-3FC0 39          rts    
+3FC0 39          rts
 
-; ---- serial_send_text (3FC1)  from 4662 4687 471D 476A 47CE 481B 48D5 4922 4A03 4A7F 4B04 4B13
+; ---- serial_send_byte (3FC1)  from 4662 4687 471D 476A 47CE 481B 48D5 4922 4A03 4A7F 4B04 4B13
 3FC1 327d        leas   -3, s
 3FC3 cc0000      ldd    #0
 3FC6 ed60        std    0, s
@@ -2167,8 +2168,8 @@ L3FD5:
 L3FDF:
 3FDF c610        ldb    #16
 3FE1 b60201      lda    ACIA_STATUS
-3FE4 d702        stb    $02
-3FE6 9402        anda   $02
+3FE4 d702        stb    $02                ; temp_b
+3FE6 9402        anda   $02                ; temp_b
 3FE8 8100        cmpa   #0
 3FEA 1027000a    lbeq   $3ff8
 3FEE ec65        ldd    5, s
@@ -2179,7 +2180,7 @@ L3FF8:
 3FF8 7e3fd5      jmp    $3fd5
 L3FFB:
 3FFB 3263        leas   3, s
-3FFD 39          rts    
+3FFD 39          rts
 
 ; ---- get_key_or_serial (3FFE)  from 3E44 4162 4389 861D 8D15 9EAD
 3FFE 327a        leas   -6, s
@@ -2202,7 +2203,7 @@ L401C:
 L4021:
 4021 a662        lda    2, s
 4023 1f89        tfr    a, b
-4025 1d          sex    
+4025 1d          sex
 4026 3406        pshs   a, b
 4028 bd3988      jsr    keypad_read_row
 402B 3262        leas   2, s
@@ -2222,15 +2223,15 @@ L4046:
 L404B:
 404B a663        lda    3, s
 404D 1f89        tfr    a, b
-404F 1d          sex    
-4050 108ea69e    ldy    #-22882
+404F 1d          sex
+4050 108ea69e    ldy    #-22882            ; KEYPAD_BITS
 4054 a6ab        lda    d, y
 4056 1f89        tfr    a, b
-4058 1d          sex    
-4059 dd02        std    $02
+4058 1d          sex
+4059 dd02        std    $02                ; temp_b
 405B ec60        ldd    0, s
 405D d403        andb   $03
-405F 9402        anda   $02
+405F 9402        anda   $02                ; temp_b
 4061 10830000    cmpd   #0
 4065 10270003    lbeq   $406c
 4069 7e406f      jmp    $406f
@@ -2238,16 +2239,16 @@ L406C:
 406C 7e4046      jmp    $4046
 L406F:
 406F cc0004      ldd    #4
-4072 dd02        std    $02
+4072 dd02        std    $02                ; temp_b
 4074 a662        lda    2, s
 4076 1f89        tfr    a, b
-4078 1d          sex    
-4079 bda45b      jsr    $a45b
-407C c3a686      addd   #-22906
+4078 1d          sex
+4079 bda45b      jsr    int_mul
+407C c3a686      addd   #-22906            ; KEYPAD_KEYS
 407F ed64        std    4, s
 4081 a663        lda    3, s
 4083 1f89        tfr    a, b
-4085 1d          sex    
+4085 1d          sex
 4086 10ae64      ldy    4, s
 4089 a6ab        lda    d, y
 408B b71100      sta    command
@@ -2258,12 +2259,12 @@ L4097:
 4097 7e401c      jmp    $401c
 L409A:
 409A b61100      lda    command
-409D b11101      cmpa   $1101
+409D b11101      cmpa   last_key
 40A0 1027000e    lbeq   $40b2
 40A4 b61100      lda    command
-40A7 b71101      sta    $1101
+40A7 b71101      sta    last_key
 40AA 8628        lda    #40
-40AC b72dda      sta    $2dda
+40AC b72dda      sta    key_repeat_counter
 40AF 7e40fa      jmp    $40fa
 L40B2:
 40B2 b61100      lda    command
@@ -2273,14 +2274,14 @@ L40B2:
 40BE 813c        cmpa   #60
 40C0 10260029    lbne   $40ed
 L40C4:
-40C4 b62dda      lda    $2dda
+40C4 b62dda      lda    key_repeat_counter
 40C7 8100        cmpa   #0
 40C9 10270007    lbeq   $40d4
-40CD b62dda      lda    $2dda
-40D0 4a          deca   
-40D1 b72dda      sta    $2dda
+40CD b62dda      lda    key_repeat_counter
+40D0 4a          deca
+40D1 b72dda      sta    key_repeat_counter
 L40D4:
-40D4 b62dda      lda    $2dda
+40D4 b62dda      lda    key_repeat_counter
 40D7 8100        cmpa   #0
 40D9 10270008    lbeq   $40e5
 40DD 8600        lda    #0
@@ -2288,7 +2289,7 @@ L40D4:
 40E2 7e40ea      jmp    $40ea
 L40E5:
 40E5 860a        lda    #10
-40E7 b72dda      sta    $2dda
+40E7 b72dda      sta    key_repeat_counter
 L40EA:
 40EA 7e40fa      jmp    $40fa
 L40ED:
@@ -2298,11 +2299,11 @@ L40ED:
 40F5 8600        lda    #0
 40F7 b71100      sta    command
 L40FA:
-40FA fc11d6      ldd    $11d6
-40FD 10b311d4    cmpd   $11d4
+40FA fc11d6      ldd    rx_read_index
+40FD 10b311d4    cmpd   rx_write_index
 4101 10270030    lbeq   $4135
-4105 fc11d6      ldd    $11d6
-4108 108e1928    ldy    #6440
+4105 fc11d6      ldd    rx_read_index
+4108 108e1928    ldy    #6440              ; rx_ring
 410C a6ab        lda    d, y
 410E b71100      sta    command
 4111 812c        cmpa   #44
@@ -2310,15 +2311,15 @@ L40FA:
 4117 860d        lda    #13
 4119 b71100      sta    command
 L411C:
-411C fc11d6      ldd    $11d6
+411C fc11d6      ldd    rx_read_index
 411F c30001      addd   #1
 4122 ed64        std    4, s
 4124 cc07ff      ldd    #2047
-4127 dd02        std    $02
+4127 dd02        std    $02                ; temp_b
 4129 ec64        ldd    4, s
 412B d403        andb   $03
-412D 9402        anda   $02
-412F fd11d6      std    $11d6
+412D 9402        anda   $02                ; temp_b
+412F fd11d6      std    rx_read_index
 4132 7e4148      jmp    $4148
 L4135:
 4135 b61100      lda    command
@@ -2331,7 +2332,7 @@ L4135:
 L4148:
 4148 bd6b60      jsr    read_encoders
 414B 3266        leas   6, s
-414D 39          rts    
+414D 39          rts
 
 ; ---- wait_key (414E)  from 3D06 4198 41B9 45A1 4C8F 4E7B 519F 60B2 6196 6DD6 6E43 6E80
 414E 3260        leas   0, s
@@ -2342,9 +2343,9 @@ L4153:
 L4156:
 4156 8601        lda    #1
 4158 1f89        tfr    a, b
-415A 1d          sex    
+415A 1d          sex
 415B 3406        pshs   a, b
-415D bd3c07      jsr    $3c07
+415D bd3c07      jsr    lcd_cursor_mode
 4160 3262        leas   2, s
 4162 bd3ffe      jsr    get_key_or_serial
 4165 cc0258      ldd    #600
@@ -2360,22 +2361,22 @@ L417B:
 L417E:
 417E 8600        lda    #0
 4180 1f89        tfr    a, b
-4182 1d          sex    
+4182 1d          sex
 4183 3406        pshs   a, b
-4185 bd3c07      jsr    $3c07
+4185 bd3c07      jsr    lcd_cursor_mode
 4188 3262        leas   2, s
 418A 3260        leas   0, s
-418C 39          rts    
+418C 39          rts
 
-; ---- sub_418D (418D)  from 61DC
+; ---- wait_key_at (418D)  from 61DC
 418D 3260        leas   0, s
 418F ec62        ldd    2, s
 4191 3406        pshs   a, b
-4193 bd3ab2      jsr    $3ab2
+4193 bd3ab2      jsr    lcd_cursor_to
 4196 3262        leas   2, s
 4198 bd414e      jsr    wait_key
 419B 3260        leas   0, s
-419D 39          rts    
+419D 39          rts
 
 ; ---- read_number_text (419E)  from 42CA 4314
 419E 327a        leas   -6, s
@@ -2385,7 +2386,7 @@ L417E:
 41A8 ed60        std    0, s
 41AA ec68        ldd    8, s
 41AC 3406        pshs   a, b
-41AE bd3ab2      jsr    $3ab2
+41AE bd3ab2      jsr    lcd_cursor_to
 41B1 3262        leas   2, s
 L41B3:
 41B3 7e41b9      jmp    $41b9
@@ -2403,7 +2404,7 @@ L41CB:
 41CB ec60        ldd    0, s
 41CD 10830000    cmpd   #0
 41D1 1027001c    lbeq   $41f1
-41D5 cca6a2      ldd    #-22878
+41D5 cca6a2      ldd    #-22878            ; "     "
 41D8 3406        pshs   a, b
 41DA ec6a        ldd    10, s
 41DC 3406        pshs   a, b
@@ -2413,7 +2414,7 @@ L41CB:
 41E6 ed60        std    0, s
 41E8 ec68        ldd    8, s
 41EA 3406        pshs   a, b
-41EC bd3ab2      jsr    $3ab2
+41EC bd3ab2      jsr    lcd_cursor_to
 41EF 3262        leas   2, s
 L41F1:
 41F1 b61100      lda    command
@@ -2427,7 +2428,7 @@ L41F1:
 4209 ed68        std    8, s
 420B 8620        lda    #32
 420D 1f89        tfr    a, b
-420F 1d          sex    
+420F 1d          sex
 4210 3406        pshs   a, b
 4212 ec6a        ldd    10, s
 4214 3406        pshs   a, b
@@ -2435,7 +2436,7 @@ L41F1:
 4219 3264        leas   4, s
 421B ec68        ldd    8, s
 421D 3406        pshs   a, b
-421F bd3ab2      jsr    $3ab2
+421F bd3ab2      jsr    lcd_cursor_to
 4222 3262        leas   2, s
 4224 ec62        ldd    2, s
 4226 830001      subd   #1
@@ -2463,12 +2464,12 @@ L4259:
 425B 10a36a      cmpd   10, s
 425E 102c0031    lbge   $4293
 4262 ec6c        ldd    12, s
-4264 dd02        std    $02
+4264 dd02        std    $02                ; temp_b
 4266 b61100      lda    command
-4269 a79f1002    sta    [$1002]
+4269 a79f1002    sta    [temp_b]
 426D b61100      lda    command
 4270 1f89        tfr    a, b
-4272 1d          sex    
+4272 1d          sex
 4273 3406        pshs   a, b
 4275 ec6a        ldd    10, s
 4277 3406        pshs   a, b
@@ -2487,11 +2488,11 @@ L4293:
 4293 7e41b6      jmp    $41b6
 L4296:
 4296 ec6c        ldd    12, s
-4298 dd02        std    $02
+4298 dd02        std    $02                ; temp_b
 429A 8600        lda    #0
-429C a79f1002    sta    [$1002]
+429C a79f1002    sta    [temp_b]
 42A0 3266        leas   6, s
-42A2 39          rts    
+42A2 39          rts
 
 ; ---- read_integer (42A3)  from 5C2E 6261 995F 99D8 9A51 9ACA 9B4C 9B87
 42A3 3274        leas   -12, s
@@ -2499,15 +2500,15 @@ L4296:
 42A7 b71107      sta    number_ok
 42AA 1f40        tfr    s, d
 42AC c30000      addd   #0
-42AF dd02        std    $02
+42AF dd02        std    $02                ; temp_b
 42B1 8600        lda    #0
-42B3 a79f1002    sta    [$1002]
+42B3 a79f1002    sta    [temp_b]
 42B7 1f40        tfr    s, d
 42B9 c30000      addd   #0
 42BC 3406        pshs   a, b
 42BE 8607        lda    #7
 42C0 1f89        tfr    a, b
-42C2 1d          sex    
+42C2 1d          sex
 42C3 3406        pshs   a, b
 42C5 ece812      ldd    18, s
 42C8 3406        pshs   a, b
@@ -2516,7 +2517,7 @@ L4296:
 42CF a660        lda    0, s
 42D1 8100        cmpa   #0
 42D3 10270023    lbeq   $42fa
-42D7 cc17a4      ldd    #6052
+42D7 cc17a4      ldd    #6052              ; float_value
 42DA ed6a        std    10, s
 42DC 1f40        tfr    s, d
 42DE c30000      addd   #0
@@ -2525,24 +2526,24 @@ L4296:
 42E5 3406        pshs   a, b
 42E7 bd318e      jsr    f_from_text
 42EA 3264        leas   4, s
-42EC cc17a4      ldd    #6052
-42EF bd31e8      jsr    $31e8
+42EC cc17a4      ldd    #6052              ; float_value
+42EF bd31e8      jsr    f_to_int
 42F2 fd11aa      std    int_value
 42F5 8601        lda    #1
 42F7 b71107      sta    number_ok
 L42FA:
 42FA 326c        leas   12, s
-42FC 39          rts    
+42FC 39          rts
 
 ; ---- read_float (42FD)  from 4CE4 4D43 4EB7 4F0C 4FD4 51DB 5230 52D2 5498 54EF 5607 56EF
 42FD 327a        leas   -6, s
 42FF 8600        lda    #0
 4301 b71107      sta    number_ok
-4304 cc1132      ldd    #4402
+4304 cc1132      ldd    #4402              ; text_buffer
 4307 3406        pshs   a, b
 4309 8607        lda    #7
 430B 1f89        tfr    a, b
-430D 1d          sex    
+430D 1d          sex
 430E 3406        pshs   a, b
 4310 ec6c        ldd    12, s
 4312 3406        pshs   a, b
@@ -2562,7 +2563,7 @@ L432B:
 4332 7e431e      jmp    $431e
 L4335:
 4335 ec60        ldd    0, s
-4337 108e1132    ldy    #4402
+4337 108e1132    ldy    #4402              ; text_buffer
 433B a6ab        lda    d, y
 433D 8120        cmpa   #32
 433F 10270003    lbeq   $4346
@@ -2570,13 +2571,13 @@ L4335:
 L4346:
 4346 7e432b      jmp    $432b
 L4349:
-4349 b61132      lda    $1132
+4349 b61132      lda    text_buffer
 434C 8100        cmpa   #0
 434E 1027001a    lbeq   $436c
-4352 cc17a4      ldd    #6052
+4352 cc17a4      ldd    #6052              ; float_value
 4355 ed62        std    2, s
 4357 ec60        ldd    0, s
-4359 c31132      addd   #4402
+4359 c31132      addd   #4402              ; text_buffer
 435C 3406        pshs   a, b
 435E ec64        ldd    4, s
 4360 3406        pshs   a, b
@@ -2586,9 +2587,9 @@ L4349:
 4369 b71107      sta    number_ok
 L436C:
 436C 3266        leas   6, s
-436E 39          rts    
+436E 39          rts
 
-; ---- sub_436F (436F)  from 4416 4BD5 4BE3
+; ---- read_text_quiet (436F)  from 4416 4BD5 4BE3
 436F 3270        leas   -16, s
 4371 cc0000      ldd    #0
 4374 ed6a        std    10, s
@@ -2621,18 +2622,18 @@ L43A7:
 43A9 3160        leay   0, s
 43AB 31ab        leay   d, y
 43AD 1f20        tfr    y, d
-43AF dd02        std    $02
+43AF dd02        std    $02                ; temp_b
 43B1 b61100      lda    command
-43B4 a79f1002    sta    [$1002]
+43B4 a79f1002    sta    [temp_b]
 43B8 7e4379      jmp    $4379
 L43BB:
 43BB ec6a        ldd    10, s
 43BD 3160        leay   0, s
 43BF 31ab        leay   d, y
 43C1 1f20        tfr    y, d
-43C3 dd02        std    $02
+43C3 dd02        std    $02                ; temp_b
 43C5 8600        lda    #0
-43C7 a79f1002    sta    [$1002]
+43C7 a79f1002    sta    [temp_b]
 43CB cc0000      ldd    #0
 43CE ed6a        std    10, s
 L43D0:
@@ -2655,7 +2656,7 @@ L43E7:
 L43F6:
 43F6 7e43dd      jmp    $43dd
 L43F9:
-43F9 cc17a4      ldd    #6052
+43F9 cc17a4      ldd    #6052              ; float_value
 43FC ed6c        std    12, s
 43FE 1f40        tfr    s, d
 4400 c30000      addd   #0
@@ -2666,18 +2667,18 @@ L43F9:
 440B bd318e      jsr    f_from_text
 440E 3264        leas   4, s
 4410 32e810      leas   16, s
-4413 39          rts    
+4413 39          rts
 
-; ---- sub_4414 (4414)  from nowhere
+; ---- unused_read_integer_quiet (4414)  from nowhere
 4414 3260        leas   0, s
-4416 bd436f      jsr    $436f
-4419 cc17a4      ldd    #6052
-441C bd31e8      jsr    $31e8
+4416 bd436f      jsr    read_text_quiet
+4419 cc17a4      ldd    #6052              ; float_value
+441C bd31e8      jsr    f_to_int
 441F fd11aa      std    int_value
 4422 3260        leas   0, s
-4424 39          rts    
+4424 39          rts
 
-; ---- sub_4425 (4425)  from 457C
+; ---- text_copy_no_end (4425)  from 457C
 4425 327c        leas   -4, s
 L4427:
 4427 a6f808      lda    [8, s]
@@ -2686,9 +2687,9 @@ L4427:
 4430 a6f808      lda    [8, s]
 4433 a760        sta    0, s
 4435 ec66        ldd    6, s
-4437 dd02        std    $02
+4437 dd02        std    $02                ; temp_b
 4439 a660        lda    0, s
-443B a79f1002    sta    [$1002]
+443B a79f1002    sta    [temp_b]
 443F ec66        ldd    6, s
 4441 c30001      addd   #1
 4444 ed66        std    6, s
@@ -2698,25 +2699,25 @@ L4427:
 444D 7e4427      jmp    $4427
 L4450:
 4450 3264        leas   4, s
-4452 39          rts    
+4452 39          rts
 
-; ---- sub_4453 (4453)  from 4592
+; ---- int_to_digits (4453)  from 4592
 4453 327a        leas   -6, s
 4455 ec6a        ldd    10, s
 4457 10830064    cmpd   #100
 445B 102c0061    lbge   $44c0
 445F cc000a      ldd    #10
-4462 dd02        std    $02
+4462 dd02        std    $02                ; temp_b
 4464 ec6a        ldd    10, s
-4466 bda4b7      jsr    $a4b7
+4466 bda4b7      jsr    int_div
 4469 ed60        std    0, s
 446B 10830000    cmpd   #0
 446F 10260010    lbne   $4483
 4473 ec68        ldd    8, s
 4475 c30000      addd   #0
-4478 dd02        std    $02
+4478 dd02        std    $02                ; temp_b
 447A 8620        lda    #32
-447C a79f1002    sta    [$1002]
+447C a79f1002    sta    [temp_b]
 4480 7e4499      jmp    $4499
 L4483:
 4483 ec60        ldd    0, s
@@ -2724,15 +2725,15 @@ L4483:
 4488 ed62        std    2, s
 448A ec68        ldd    8, s
 448C c30000      addd   #0
-448F dd02        std    $02
+448F dd02        std    $02                ; temp_b
 4491 ec62        ldd    2, s
 4493 1f98        tfr    b, a
-4495 a79f1002    sta    [$1002]
+4495 a79f1002    sta    [temp_b]
 L4499:
 4499 cc000a      ldd    #10
-449C dd02        std    $02
+449C dd02        std    $02                ; temp_b
 449E ec60        ldd    0, s
-44A0 bda45b      jsr    $a45b
+44A0 bda45b      jsr    int_mul
 44A3 ed62        std    2, s
 44A5 ec6a        ldd    10, s
 44A7 a362        subd   2, s
@@ -2740,50 +2741,50 @@ L4499:
 44AC ed62        std    2, s
 44AE ec68        ldd    8, s
 44B0 c30001      addd   #1
-44B3 dd02        std    $02
+44B3 dd02        std    $02                ; temp_b
 44B5 ec62        ldd    2, s
 44B7 1f98        tfr    b, a
-44B9 a79f1002    sta    [$1002]
+44B9 a79f1002    sta    [temp_b]
 44BD 7e4536      jmp    $4536
 L44C0:
 44C0 cc0064      ldd    #100
-44C3 dd02        std    $02
+44C3 dd02        std    $02                ; temp_b
 44C5 ec6a        ldd    10, s
-44C7 bda4b7      jsr    $a4b7
+44C7 bda4b7      jsr    int_div
 44CA ed60        std    0, s
 44CC c30030      addd   #48
 44CF ed62        std    2, s
 44D1 ec68        ldd    8, s
 44D3 c30000      addd   #0
-44D6 dd02        std    $02
+44D6 dd02        std    $02                ; temp_b
 44D8 ec62        ldd    2, s
 44DA 1f98        tfr    b, a
-44DC a79f1002    sta    [$1002]
+44DC a79f1002    sta    [temp_b]
 44E0 cc0064      ldd    #100
-44E3 dd02        std    $02
+44E3 dd02        std    $02                ; temp_b
 44E5 ec60        ldd    0, s
-44E7 bda45b      jsr    $a45b
+44E7 bda45b      jsr    int_mul
 44EA ed62        std    2, s
 44EC ec6a        ldd    10, s
 44EE a362        subd   2, s
 44F0 ed6a        std    10, s
 44F2 cc000a      ldd    #10
-44F5 dd02        std    $02
+44F5 dd02        std    $02                ; temp_b
 44F7 ec6a        ldd    10, s
-44F9 bda4b7      jsr    $a4b7
+44F9 bda4b7      jsr    int_div
 44FC ed60        std    0, s
 44FE c30030      addd   #48
 4501 ed62        std    2, s
 4503 ec68        ldd    8, s
 4505 c30001      addd   #1
-4508 dd02        std    $02
+4508 dd02        std    $02                ; temp_b
 450A ec62        ldd    2, s
 450C 1f98        tfr    b, a
-450E a79f1002    sta    [$1002]
+450E a79f1002    sta    [temp_b]
 4512 cc000a      ldd    #10
-4515 dd02        std    $02
+4515 dd02        std    $02                ; temp_b
 4517 ec60        ldd    0, s
-4519 bda45b      jsr    $a45b
+4519 bda45b      jsr    int_mul
 451C ed62        std    2, s
 451E ec6a        ldd    10, s
 4520 a362        subd   2, s
@@ -2791,15 +2792,15 @@ L44C0:
 4525 ed62        std    2, s
 4527 ec68        ldd    8, s
 4529 c30002      addd   #2
-452C dd02        std    $02
+452C dd02        std    $02                ; temp_b
 452E ec62        ldd    2, s
 4530 1f98        tfr    b, a
-4532 a79f1002    sta    [$1002]
+4532 a79f1002    sta    [temp_b]
 L4536:
 4536 3266        leas   6, s
-4538 39          rts    
+4538 39          rts
 
-; ---- sub_4539 (4539)  from nowhere
+; ---- unused_value_editor (4539)  from nowhere
 4539 327a        leas   -6, s
 453B cc0001      ldd    #1
 453E ed60        std    0, s
@@ -2809,9 +2810,9 @@ L4536:
 454B cc0005      ldd    #5
 454E ed60        std    0, s
 4550 cc000a      ldd    #10
-4553 dd02        std    $02
+4553 dd02        std    $02                ; temp_b
 4555 ece810      ldd    16, s
-4558 bda4b7      jsr    $a4b7
+4558 bda4b7      jsr    int_div
 455B ede810      std    16, s
 L455E:
 455E cc0000      ldd    #0
@@ -2819,7 +2820,7 @@ L455E:
 4563 8601        lda    #1
 4565 b71107      sta    number_ok
 4568 ec6a        ldd    10, s
-456A fd11a8      std    $11a8
+456A fd11a8      std    display_integer
 L456D:
 456D 7e4573      jmp    $4573
 L4570:
@@ -2827,20 +2828,20 @@ L4570:
 L4573:
 4573 ec68        ldd    8, s
 4575 3406        pshs   a, b
-4577 cc1132      ldd    #4402
+4577 cc1132      ldd    #4402              ; text_buffer
 457A 3406        pshs   a, b
-457C bd4425      jsr    $4425
+457C bd4425      jsr    text_copy_no_end
 457F 3264        leas   4, s
-4581 cc1132      ldd    #4402
+4581 cc1132      ldd    #4402              ; text_buffer
 4584 e3e810      addd   16, s
 4587 ed64        std    4, s
-4589 fc11a8      ldd    $11a8
+4589 fc11a8      ldd    display_integer
 458C 3406        pshs   a, b
 458E ec66        ldd    6, s
 4590 3406        pshs   a, b
-4592 bd4453      jsr    $4453
+4592 bd4453      jsr    int_to_digits
 4595 3264        leas   4, s
-4597 cc1132      ldd    #4402
+4597 cc1132      ldd    #4402              ; text_buffer
 459A 3406        pshs   a, b
 459C bd3c8b      jsr    lcd_line2
 459F 3262        leas   2, s
@@ -2852,51 +2853,51 @@ L4573:
 45B0 8139        cmpa   #57
 45B2 102e001e    lbgt   $45d4
 45B6 cc000a      ldd    #10
-45B9 dd02        std    $02
+45B9 dd02        std    $02                ; temp_b
 45BB ec62        ldd    2, s
-45BD bda45b      jsr    $a45b
+45BD bda45b      jsr    int_mul
 45C0 ed64        std    4, s
 45C2 f61100      ldb    command
-45C5 1d          sex    
-45C6 dd02        std    $02
+45C5 1d          sex
+45C6 dd02        std    $02                ; temp_b
 45C8 ec64        ldd    4, s
-45CA d302        addd   $02
+45CA d302        addd   $02                ; temp_b
 45CC 830030      subd   #48
 45CF ed62        std    2, s
-45D1 fd11a8      std    $11a8
+45D1 fd11a8      std    display_integer
 L45D4:
 45D4 f61100      ldb    command
-45D7 1d          sex    
-45D8 dd02        std    $02
+45D7 1d          sex
+45D8 dd02        std    $02                ; temp_b
 45DA cc003e      ldd    #62
-45DD 9302        subd   $02
+45DD 9302        subd   $02                ; temp_b
 45DF 1027000c    lbeq   $45ef
 45E3 cc003c      ldd    #60
-45E6 9302        subd   $02
+45E6 9302        subd   $02                ; temp_b
 45E8 1027000e    lbeq   $45fa
 45EC 160016      lbra   $4605
 L45EF:
-45EF fc11a8      ldd    $11a8
+45EF fc11a8      ldd    display_integer
 45F2 e360        addd   0, s
-45F4 fd11a8      std    $11a8
+45F4 fd11a8      std    display_integer
 45F7 7e4605      jmp    $4605
 L45FA:
-45FA fc11a8      ldd    $11a8
+45FA fc11a8      ldd    display_integer
 45FD a360        subd   0, s
-45FF fd11a8      std    $11a8
+45FF fd11a8      std    display_integer
 4602 7e4605      jmp    $4605
 L4605:
-4605 fc11a8      ldd    $11a8
+4605 fc11a8      ldd    display_integer
 4608 10a36c      cmpd   12, s
 460B 102f0005    lble   $4614
 460F ec6c        ldd    12, s
-4611 fd11a8      std    $11a8
+4611 fd11a8      std    display_integer
 L4614:
-4614 fc11a8      ldd    $11a8
+4614 fc11a8      ldd    display_integer
 4617 10a36e      cmpd   14, s
 461A 102c0005    lbge   $4623
 461E ec6e        ldd    14, s
-4620 fd11a8      std    $11a8
+4620 fd11a8      std    display_integer
 L4623:
 4623 b61100      lda    command
 4626 810d        cmpa   #13
@@ -2913,9 +2914,9 @@ L4640:
 4640 7e4570      jmp    $4570
 L4643:
 4643 3266        leas   6, s
-4645 39          rts    
+4645 39          rts
 
-; ---- sub_4646 (4646)  from nowhere
+; ---- unused_send_without_spaces (4646)  from nowhere
 4646 327f        leas   -1, s
 L4648:
 4648 a6f803      lda    [3, s]
@@ -2926,9 +2927,9 @@ L4648:
 4656 1027000d    lbeq   $4667
 465A a6f803      lda    [3, s]
 465D 1f89        tfr    a, b
-465F 1d          sex    
+465F 1d          sex
 4660 3406        pshs   a, b
-4662 bd3fc1      jsr    serial_send_text
+4662 bd3fc1      jsr    serial_send_byte
 4665 3262        leas   2, s
 L4667:
 4667 ec63        ldd    3, s
@@ -2937,9 +2938,9 @@ L4667:
 466E 7e4648      jmp    $4648
 L4671:
 4671 3261        leas   1, s
-4673 39          rts    
+4673 39          rts
 
-; ---- pad_text (4674)  from 4711 475E 47C2 480F 4867 4874 48C9 4916 497D 498A 49A4 49F7
+; ---- serial_send_text (4674)  from 4711 475E 47C2 480F 4867 4874 48C9 4916 497D 498A 49A4 49F7
 4674 327f        leas   -1, s
 L4676:
 4676 a6f803      lda    [3, s]
@@ -2947,9 +2948,9 @@ L4676:
 467B 10270017    lbeq   $4696
 467F a6f803      lda    [3, s]
 4682 1f89        tfr    a, b
-4684 1d          sex    
+4684 1d          sex
 4685 3406        pshs   a, b
-4687 bd3fc1      jsr    serial_send_text
+4687 bd3fc1      jsr    serial_send_byte
 468A 3262        leas   2, s
 468C ec63        ldd    3, s
 468E c30001      addd   #1
@@ -2957,29 +2958,29 @@ L4676:
 4693 7e4676      jmp    $4676
 L4696:
 4696 3261        leas   1, s
-4698 39          rts    
+4698 39          rts
 
-; ---- sub_4699 (4699)  from 46F3 4740 47A4 47F1 483E 48AB 48F8 49D9 7160 71A9
+; ---- text_ten_3_decimals (4699)  from 46F3 4740 47A4 47F1 483E 48AB 48F8 49D9 7160 71A9
 4699 3260        leas   0, s
-469B cca6a8      ldd    #-22872
+469B cca6a8      ldd    #-22872            ; " 10.000"
 469E 3406        pshs   a, b
-46A0 cc1132      ldd    #4402
+46A0 cc1132      ldd    #4402              ; text_buffer
 46A3 3406        pshs   a, b
-46A5 bd3f89      jsr    $3f89
+46A5 bd3f89      jsr    text_copy
 46A8 3264        leas   4, s
 46AA 3260        leas   0, s
-46AC 39          rts    
+46AC 39          rts
 
-; ---- sub_46AD (46AD)  from 4954 4A55
+; ---- text_ten_1_decimal (46AD)  from 4954 4A55
 46AD 3260        leas   0, s
-46AF cca6b0      ldd    #-22864
+46AF cca6b0      ldd    #-22864            ; " 10.0"
 46B2 3406        pshs   a, b
-46B4 cc1132      ldd    #4402
+46B4 cc1132      ldd    #4402              ; text_buffer
 46B7 3406        pshs   a, b
-46B9 bd3f89      jsr    $3f89
+46B9 bd3f89      jsr    text_copy
 46BC 3264        leas   4, s
 46BE 3260        leas   0, s
-46C0 39          rts    
+46C0 39          rts
 
 ; ---- cmd_query_xy (46C1)  from 86DA 9F3A
 46C1 327e        leas   -2, s
@@ -2990,73 +2991,73 @@ L4696:
 46CE 3406        pshs   a, b
 46D0 bd31a0      jsr    f_to_text
 46D3 3264        leas   4, s
-46D5 cc2e7f      ldd    #11903
-46D8 dd02        std    $02
-46DA cc125c      ldd    #4700
-46DD bd317b      jsr    $317b
+46D5 cc2e7f      ldd    #11903             ; near_ten_low
+46D8 dd02        std    $02                ; temp_b
+46DA cc125c      ldd    #4700              ; pos_x
+46DD bd317b      jsr    f_compare
 46E0 102f0015    lble   $46f9
-46E4 cc2e7b      ldd    #11899
-46E7 dd02        std    $02
-46E9 cc125c      ldd    #4700
-46EC bd317b      jsr    $317b
+46E4 cc2e7b      ldd    #11899             ; near_ten_high
+46E7 dd02        std    $02                ; temp_b
+46E9 cc125c      ldd    #4700              ; pos_x
+46EC bd317b      jsr    f_compare
 46EF 102c0006    lbge   $46f9
-46F3 bd4699      jsr    $4699
+46F3 bd4699      jsr    text_ten_3_decimals
 46F6 7e470c      jmp    $470c
 L46F9:
-46F9 cc125c      ldd    #4700
+46F9 cc125c      ldd    #4700              ; pos_x
 46FC ed60        std    0, s
-46FE cc1132      ldd    #4402
+46FE cc1132      ldd    #4402              ; text_buffer
 4701 3406        pshs   a, b
 4703 ec62        ldd    2, s
 4705 3406        pshs   a, b
-4707 bd3197      jsr    $3197
+4707 bd3197      jsr    f_print
 470A 3264        leas   4, s
 L470C:
-470C cc1132      ldd    #4402
+470C cc1132      ldd    #4402              ; text_buffer
 470F 3406        pshs   a, b
-4711 bd4674      jsr    pad_text
+4711 bd4674      jsr    serial_send_text
 4714 3262        leas   2, s
 4716 8620        lda    #32
 4718 1f89        tfr    a, b
-471A 1d          sex    
+471A 1d          sex
 471B 3406        pshs   a, b
-471D bd3fc1      jsr    serial_send_text
+471D bd3fc1      jsr    serial_send_byte
 4720 3262        leas   2, s
-4722 cc2e7f      ldd    #11903
-4725 dd02        std    $02
-4727 cc126c      ldd    #4716
-472A bd317b      jsr    $317b
+4722 cc2e7f      ldd    #11903             ; near_ten_low
+4725 dd02        std    $02                ; temp_b
+4727 cc126c      ldd    #4716              ; pos_y
+472A bd317b      jsr    f_compare
 472D 102f0015    lble   $4746
-4731 cc2e7b      ldd    #11899
-4734 dd02        std    $02
-4736 cc126c      ldd    #4716
-4739 bd317b      jsr    $317b
+4731 cc2e7b      ldd    #11899             ; near_ten_high
+4734 dd02        std    $02                ; temp_b
+4736 cc126c      ldd    #4716              ; pos_y
+4739 bd317b      jsr    f_compare
 473C 102c0006    lbge   $4746
-4740 bd4699      jsr    $4699
+4740 bd4699      jsr    text_ten_3_decimals
 4743 7e4759      jmp    $4759
 L4746:
-4746 cc126c      ldd    #4716
+4746 cc126c      ldd    #4716              ; pos_y
 4749 ed60        std    0, s
-474B cc1132      ldd    #4402
+474B cc1132      ldd    #4402              ; text_buffer
 474E 3406        pshs   a, b
 4750 ec62        ldd    2, s
 4752 3406        pshs   a, b
-4754 bd3197      jsr    $3197
+4754 bd3197      jsr    f_print
 4757 3264        leas   4, s
 L4759:
-4759 cc1132      ldd    #4402
+4759 cc1132      ldd    #4402              ; text_buffer
 475C 3406        pshs   a, b
-475E bd4674      jsr    pad_text
+475E bd4674      jsr    serial_send_text
 4761 3262        leas   2, s
 4763 8620        lda    #32
 4765 1f89        tfr    a, b
-4767 1d          sex    
+4767 1d          sex
 4768 3406        pshs   a, b
-476A bd3fc1      jsr    serial_send_text
+476A bd3fc1      jsr    serial_send_byte
 476D 3262        leas   2, s
 476F bd4a8a      jsr    cmd_H_status_xy
 4772 3262        leas   2, s
-4774 39          rts    
+4774 39          rts
 
 ; ---- cmd_a_query_xyz (4775)  from 86E3 9F43
 4775 327e        leas   -2, s
@@ -3066,108 +3067,108 @@ L4759:
 477F 3406        pshs   a, b
 4781 bd31a0      jsr    f_to_text
 4784 3264        leas   4, s
-4786 cc2e7f      ldd    #11903
-4789 dd02        std    $02
-478B cc125c      ldd    #4700
-478E bd317b      jsr    $317b
+4786 cc2e7f      ldd    #11903             ; near_ten_low
+4789 dd02        std    $02                ; temp_b
+478B cc125c      ldd    #4700              ; pos_x
+478E bd317b      jsr    f_compare
 4791 102f0015    lble   $47aa
-4795 cc2e7b      ldd    #11899
-4798 dd02        std    $02
-479A cc125c      ldd    #4700
-479D bd317b      jsr    $317b
+4795 cc2e7b      ldd    #11899             ; near_ten_high
+4798 dd02        std    $02                ; temp_b
+479A cc125c      ldd    #4700              ; pos_x
+479D bd317b      jsr    f_compare
 47A0 102c0006    lbge   $47aa
-47A4 bd4699      jsr    $4699
+47A4 bd4699      jsr    text_ten_3_decimals
 47A7 7e47bd      jmp    $47bd
 L47AA:
-47AA cc125c      ldd    #4700
+47AA cc125c      ldd    #4700              ; pos_x
 47AD ed60        std    0, s
-47AF cc1132      ldd    #4402
+47AF cc1132      ldd    #4402              ; text_buffer
 47B2 3406        pshs   a, b
 47B4 ec62        ldd    2, s
 47B6 3406        pshs   a, b
-47B8 bd3197      jsr    $3197
+47B8 bd3197      jsr    f_print
 47BB 3264        leas   4, s
 L47BD:
-47BD cc1132      ldd    #4402
+47BD cc1132      ldd    #4402              ; text_buffer
 47C0 3406        pshs   a, b
-47C2 bd4674      jsr    pad_text
+47C2 bd4674      jsr    serial_send_text
 47C5 3262        leas   2, s
 47C7 8620        lda    #32
 47C9 1f89        tfr    a, b
-47CB 1d          sex    
+47CB 1d          sex
 47CC 3406        pshs   a, b
-47CE bd3fc1      jsr    serial_send_text
+47CE bd3fc1      jsr    serial_send_byte
 47D1 3262        leas   2, s
-47D3 cc2e7f      ldd    #11903
-47D6 dd02        std    $02
-47D8 cc126c      ldd    #4716
-47DB bd317b      jsr    $317b
+47D3 cc2e7f      ldd    #11903             ; near_ten_low
+47D6 dd02        std    $02                ; temp_b
+47D8 cc126c      ldd    #4716              ; pos_y
+47DB bd317b      jsr    f_compare
 47DE 102f0015    lble   $47f7
-47E2 cc2e7b      ldd    #11899
-47E5 dd02        std    $02
-47E7 cc126c      ldd    #4716
-47EA bd317b      jsr    $317b
+47E2 cc2e7b      ldd    #11899             ; near_ten_high
+47E5 dd02        std    $02                ; temp_b
+47E7 cc126c      ldd    #4716              ; pos_y
+47EA bd317b      jsr    f_compare
 47ED 102c0006    lbge   $47f7
-47F1 bd4699      jsr    $4699
+47F1 bd4699      jsr    text_ten_3_decimals
 47F4 7e480a      jmp    $480a
 L47F7:
-47F7 cc126c      ldd    #4716
+47F7 cc126c      ldd    #4716              ; pos_y
 47FA ed60        std    0, s
-47FC cc1132      ldd    #4402
+47FC cc1132      ldd    #4402              ; text_buffer
 47FF 3406        pshs   a, b
 4801 ec62        ldd    2, s
 4803 3406        pshs   a, b
-4805 bd3197      jsr    $3197
+4805 bd3197      jsr    f_print
 4808 3264        leas   4, s
 L480A:
-480A cc1132      ldd    #4402
+480A cc1132      ldd    #4402              ; text_buffer
 480D 3406        pshs   a, b
-480F bd4674      jsr    pad_text
+480F bd4674      jsr    serial_send_text
 4812 3262        leas   2, s
 4814 8620        lda    #32
 4816 1f89        tfr    a, b
-4818 1d          sex    
+4818 1d          sex
 4819 3406        pshs   a, b
-481B bd3fc1      jsr    serial_send_text
+481B bd3fc1      jsr    serial_send_byte
 481E 3262        leas   2, s
-4820 cc2e7f      ldd    #11903
-4823 dd02        std    $02
-4825 cc127c      ldd    #4732
-4828 bd317b      jsr    $317b
+4820 cc2e7f      ldd    #11903             ; near_ten_low
+4823 dd02        std    $02                ; temp_b
+4825 cc127c      ldd    #4732              ; pos_zr
+4828 bd317b      jsr    f_compare
 482B 102f0015    lble   $4844
-482F cc2e7b      ldd    #11899
-4832 dd02        std    $02
-4834 cc127c      ldd    #4732
-4837 bd317b      jsr    $317b
+482F cc2e7b      ldd    #11899             ; near_ten_high
+4832 dd02        std    $02                ; temp_b
+4834 cc127c      ldd    #4732              ; pos_zr
+4837 bd317b      jsr    f_compare
 483A 102c0006    lbge   $4844
-483E bd4699      jsr    $4699
+483E bd4699      jsr    text_ten_3_decimals
 4841 7e4857      jmp    $4857
 L4844:
-4844 cc127c      ldd    #4732
+4844 cc127c      ldd    #4732              ; pos_zr
 4847 ed60        std    0, s
-4849 cc1132      ldd    #4402
+4849 cc1132      ldd    #4402              ; text_buffer
 484C 3406        pshs   a, b
 484E ec62        ldd    2, s
 4850 3406        pshs   a, b
-4852 bd3197      jsr    $3197
+4852 bd3197      jsr    f_print
 4855 3264        leas   4, s
 L4857:
 4857 fc11e2      ldd    axes_type
 485A 10830001    cmpd   #1
 485E 1026000d    lbne   $486f
-4862 cca6b6      ldd    #-22858
+4862 cca6b6      ldd    #-22858            ; " 00.000"
 4865 3406        pshs   a, b
-4867 bd4674      jsr    pad_text
+4867 bd4674      jsr    serial_send_text
 486A 3262        leas   2, s
 486C 7e4879      jmp    $4879
 L486F:
-486F cc1132      ldd    #4402
+486F cc1132      ldd    #4402              ; text_buffer
 4872 3406        pshs   a, b
-4874 bd4674      jsr    pad_text
+4874 bd4674      jsr    serial_send_text
 4877 3262        leas   2, s
 L4879:
 4879 3262        leas   2, s
-487B 39          rts    
+487B 39          rts
 
 ; ---- cmd_h_query_xyr (487C)  from 86EF 9F5B
 487C 327e        leas   -2, s
@@ -3177,69 +3178,69 @@ L4879:
 4886 3406        pshs   a, b
 4888 bd31a0      jsr    f_to_text
 488B 3264        leas   4, s
-488D cc2e7f      ldd    #11903
-4890 dd02        std    $02
-4892 cc125c      ldd    #4700
-4895 bd317b      jsr    $317b
+488D cc2e7f      ldd    #11903             ; near_ten_low
+4890 dd02        std    $02                ; temp_b
+4892 cc125c      ldd    #4700              ; pos_x
+4895 bd317b      jsr    f_compare
 4898 102f0015    lble   $48b1
-489C cc2e7b      ldd    #11899
-489F dd02        std    $02
-48A1 cc125c      ldd    #4700
-48A4 bd317b      jsr    $317b
+489C cc2e7b      ldd    #11899             ; near_ten_high
+489F dd02        std    $02                ; temp_b
+48A1 cc125c      ldd    #4700              ; pos_x
+48A4 bd317b      jsr    f_compare
 48A7 102c0006    lbge   $48b1
-48AB bd4699      jsr    $4699
+48AB bd4699      jsr    text_ten_3_decimals
 48AE 7e48c4      jmp    $48c4
 L48B1:
-48B1 cc125c      ldd    #4700
+48B1 cc125c      ldd    #4700              ; pos_x
 48B4 ed60        std    0, s
-48B6 cc1132      ldd    #4402
+48B6 cc1132      ldd    #4402              ; text_buffer
 48B9 3406        pshs   a, b
 48BB ec62        ldd    2, s
 48BD 3406        pshs   a, b
-48BF bd3197      jsr    $3197
+48BF bd3197      jsr    f_print
 48C2 3264        leas   4, s
 L48C4:
-48C4 cc1132      ldd    #4402
+48C4 cc1132      ldd    #4402              ; text_buffer
 48C7 3406        pshs   a, b
-48C9 bd4674      jsr    pad_text
+48C9 bd4674      jsr    serial_send_text
 48CC 3262        leas   2, s
 48CE 8620        lda    #32
 48D0 1f89        tfr    a, b
-48D2 1d          sex    
+48D2 1d          sex
 48D3 3406        pshs   a, b
-48D5 bd3fc1      jsr    serial_send_text
+48D5 bd3fc1      jsr    serial_send_byte
 48D8 3262        leas   2, s
-48DA cc2e7f      ldd    #11903
-48DD dd02        std    $02
-48DF cc126c      ldd    #4716
-48E2 bd317b      jsr    $317b
+48DA cc2e7f      ldd    #11903             ; near_ten_low
+48DD dd02        std    $02                ; temp_b
+48DF cc126c      ldd    #4716              ; pos_y
+48E2 bd317b      jsr    f_compare
 48E5 102f0015    lble   $48fe
-48E9 cc2e7b      ldd    #11899
-48EC dd02        std    $02
-48EE cc126c      ldd    #4716
-48F1 bd317b      jsr    $317b
+48E9 cc2e7b      ldd    #11899             ; near_ten_high
+48EC dd02        std    $02                ; temp_b
+48EE cc126c      ldd    #4716              ; pos_y
+48F1 bd317b      jsr    f_compare
 48F4 102c0006    lbge   $48fe
-48F8 bd4699      jsr    $4699
+48F8 bd4699      jsr    text_ten_3_decimals
 48FB 7e4911      jmp    $4911
 L48FE:
-48FE cc126c      ldd    #4716
+48FE cc126c      ldd    #4716              ; pos_y
 4901 ed60        std    0, s
-4903 cc1132      ldd    #4402
+4903 cc1132      ldd    #4402              ; text_buffer
 4906 3406        pshs   a, b
 4908 ec62        ldd    2, s
 490A 3406        pshs   a, b
-490C bd3197      jsr    $3197
+490C bd3197      jsr    f_print
 490F 3264        leas   4, s
 L4911:
-4911 cc1132      ldd    #4402
+4911 cc1132      ldd    #4402              ; text_buffer
 4914 3406        pshs   a, b
-4916 bd4674      jsr    pad_text
+4916 bd4674      jsr    serial_send_text
 4919 3262        leas   2, s
 491B 8620        lda    #32
 491D 1f89        tfr    a, b
-491F 1d          sex    
+491F 1d          sex
 4920 3406        pshs   a, b
-4922 bd3fc1      jsr    serial_send_text
+4922 bd3fc1      jsr    serial_send_byte
 4925 3262        leas   2, s
 4927 cc0001      ldd    #1
 492A 3406        pshs   a, b
@@ -3247,53 +3248,53 @@ L4911:
 492F 3406        pshs   a, b
 4931 bd31a0      jsr    f_to_text
 4934 3264        leas   4, s
-4936 cc2e7f      ldd    #11903
-4939 dd02        std    $02
-493B cc127c      ldd    #4732
-493E bd317b      jsr    $317b
+4936 cc2e7f      ldd    #11903             ; near_ten_low
+4939 dd02        std    $02                ; temp_b
+493B cc127c      ldd    #4732              ; pos_zr
+493E bd317b      jsr    f_compare
 4941 102f0015    lble   $495a
-4945 cc2e7b      ldd    #11899
-4948 dd02        std    $02
-494A cc127c      ldd    #4732
-494D bd317b      jsr    $317b
+4945 cc2e7b      ldd    #11899             ; near_ten_high
+4948 dd02        std    $02                ; temp_b
+494A cc127c      ldd    #4732              ; pos_zr
+494D bd317b      jsr    f_compare
 4950 102c0006    lbge   $495a
-4954 bd46ad      jsr    $46ad
+4954 bd46ad      jsr    text_ten_1_decimal
 4957 7e496d      jmp    $496d
 L495A:
-495A cc127c      ldd    #4732
+495A cc127c      ldd    #4732              ; pos_zr
 495D ed60        std    0, s
-495F cc1132      ldd    #4402
+495F cc1132      ldd    #4402              ; text_buffer
 4962 3406        pshs   a, b
 4964 ec62        ldd    2, s
 4966 3406        pshs   a, b
-4968 bd3197      jsr    $3197
+4968 bd3197      jsr    f_print
 496B 3264        leas   4, s
 L496D:
 496D fc11e2      ldd    axes_type
 4970 10830001    cmpd   #1
 4974 1026000d    lbne   $4985
-4978 cca6be      ldd    #-22850
+4978 cca6be      ldd    #-22850            ; " 00.0"
 497B 3406        pshs   a, b
-497D bd4674      jsr    pad_text
+497D bd4674      jsr    serial_send_text
 4980 3262        leas   2, s
 4982 7e498f      jmp    $498f
 L4985:
-4985 cc1132      ldd    #4402
+4985 cc1132      ldd    #4402              ; text_buffer
 4988 3406        pshs   a, b
-498A bd4674      jsr    pad_text
+498A bd4674      jsr    serial_send_text
 498D 3262        leas   2, s
 L498F:
 498F 3262        leas   2, s
-4991 39          rts    
+4991 39          rts
 
 ; ---- cmd_b_query_z (4992)  from 86E9 9F49
 4992 327e        leas   -2, s
 4994 fc11e2      ldd    axes_type
 4997 10830001    cmpd   #1
 499B 1026000d    lbne   $49ac
-499F cca6c4      ldd    #-22844
+499F cca6c4      ldd    #-22844            ; " 00.000 E"
 49A2 3406        pshs   a, b
-49A4 bd4674      jsr    pad_text
+49A4 bd4674      jsr    serial_send_text
 49A7 3262        leas   2, s
 49A9 7e4a0b      jmp    $4a0b
 L49AC:
@@ -3303,51 +3304,51 @@ L49AC:
 49B4 3406        pshs   a, b
 49B6 bd31a0      jsr    f_to_text
 49B9 3264        leas   4, s
-49BB cc2e7f      ldd    #11903
-49BE dd02        std    $02
-49C0 cc127c      ldd    #4732
-49C3 bd317b      jsr    $317b
+49BB cc2e7f      ldd    #11903             ; near_ten_low
+49BE dd02        std    $02                ; temp_b
+49C0 cc127c      ldd    #4732              ; pos_zr
+49C3 bd317b      jsr    f_compare
 49C6 102f0015    lble   $49df
-49CA cc2e7b      ldd    #11899
-49CD dd02        std    $02
-49CF cc127c      ldd    #4732
-49D2 bd317b      jsr    $317b
+49CA cc2e7b      ldd    #11899             ; near_ten_high
+49CD dd02        std    $02                ; temp_b
+49CF cc127c      ldd    #4732              ; pos_zr
+49D2 bd317b      jsr    f_compare
 49D5 102c0006    lbge   $49df
-49D9 bd4699      jsr    $4699
+49D9 bd4699      jsr    text_ten_3_decimals
 49DC 7e49f2      jmp    $49f2
 L49DF:
-49DF cc127c      ldd    #4732
+49DF cc127c      ldd    #4732              ; pos_zr
 49E2 ed60        std    0, s
-49E4 cc1132      ldd    #4402
+49E4 cc1132      ldd    #4402              ; text_buffer
 49E7 3406        pshs   a, b
 49E9 ec62        ldd    2, s
 49EB 3406        pshs   a, b
-49ED bd3197      jsr    $3197
+49ED bd3197      jsr    f_print
 49F0 3264        leas   4, s
 L49F2:
-49F2 cc1132      ldd    #4402
+49F2 cc1132      ldd    #4402              ; text_buffer
 49F5 3406        pshs   a, b
-49F7 bd4674      jsr    pad_text
+49F7 bd4674      jsr    serial_send_text
 49FA 3262        leas   2, s
 49FC 8620        lda    #32
 49FE 1f89        tfr    a, b
-4A00 1d          sex    
+4A00 1d          sex
 4A01 3406        pshs   a, b
-4A03 bd3fc1      jsr    serial_send_text
+4A03 bd3fc1      jsr    serial_send_byte
 4A06 3262        leas   2, s
 4A08 bd4b1b      jsr    cmd_c_status_z
 L4A0B:
 4A0B 3262        leas   2, s
-4A0D 39          rts    
+4A0D 39          rts
 
 ; ---- cmd_i_query_r (4A0E)  from 86F5 9F61
 4A0E 327e        leas   -2, s
 4A10 fc11e2      ldd    axes_type
 4A13 10830001    cmpd   #1
 4A17 1026000d    lbne   $4a28
-4A1B cca6ce      ldd    #-22834
+4A1B cca6ce      ldd    #-22834            ; " 00.0 E"
 4A1E 3406        pshs   a, b
-4A20 bd4674      jsr    pad_text
+4A20 bd4674      jsr    serial_send_text
 4A23 3262        leas   2, s
 4A25 7e4a87      jmp    $4a87
 L4A28:
@@ -3357,51 +3358,51 @@ L4A28:
 4A30 3406        pshs   a, b
 4A32 bd31a0      jsr    f_to_text
 4A35 3264        leas   4, s
-4A37 cc2e7f      ldd    #11903
-4A3A dd02        std    $02
-4A3C cc127c      ldd    #4732
-4A3F bd317b      jsr    $317b
+4A37 cc2e7f      ldd    #11903             ; near_ten_low
+4A3A dd02        std    $02                ; temp_b
+4A3C cc127c      ldd    #4732              ; pos_zr
+4A3F bd317b      jsr    f_compare
 4A42 102f0015    lble   $4a5b
-4A46 cc2e7b      ldd    #11899
-4A49 dd02        std    $02
-4A4B cc127c      ldd    #4732
-4A4E bd317b      jsr    $317b
+4A46 cc2e7b      ldd    #11899             ; near_ten_high
+4A49 dd02        std    $02                ; temp_b
+4A4B cc127c      ldd    #4732              ; pos_zr
+4A4E bd317b      jsr    f_compare
 4A51 102c0006    lbge   $4a5b
-4A55 bd46ad      jsr    $46ad
+4A55 bd46ad      jsr    text_ten_1_decimal
 4A58 7e4a6e      jmp    $4a6e
 L4A5B:
-4A5B cc127c      ldd    #4732
+4A5B cc127c      ldd    #4732              ; pos_zr
 4A5E ed60        std    0, s
-4A60 cc1132      ldd    #4402
+4A60 cc1132      ldd    #4402              ; text_buffer
 4A63 3406        pshs   a, b
 4A65 ec62        ldd    2, s
 4A67 3406        pshs   a, b
-4A69 bd3197      jsr    $3197
+4A69 bd3197      jsr    f_print
 4A6C 3264        leas   4, s
 L4A6E:
-4A6E cc1132      ldd    #4402
+4A6E cc1132      ldd    #4402              ; text_buffer
 4A71 3406        pshs   a, b
-4A73 bd4674      jsr    pad_text
+4A73 bd4674      jsr    serial_send_text
 4A76 3262        leas   2, s
 4A78 8620        lda    #32
 4A7A 1f89        tfr    a, b
-4A7C 1d          sex    
+4A7C 1d          sex
 4A7D 3406        pshs   a, b
-4A7F bd3fc1      jsr    serial_send_text
+4A7F bd3fc1      jsr    serial_send_byte
 4A82 3262        leas   2, s
 4A84 bd4b86      jsr    cmd_j_status_r
 L4A87:
 4A87 3262        leas   2, s
-4A89 39          rts    
+4A89 39          rts
 
 ; ---- cmd_H_status_xy (4A8A)  from 476F 86C8 9F73
 4A8A 327a        leas   -6, s
 4A8C c60f        ldb    #15
 4A8E b60e00      lda    LIMIT_SWITCHES
-4A91 d702        stb    $02
-4A93 9402        anda   $02
+4A91 d702        stb    $02                ; temp_b
+4A93 9402        anda   $02                ; temp_b
 4A95 1f89        tfr    a, b
-4A97 1d          sex    
+4A97 1d          sex
 4A98 ed60        std    0, s
 4A9A cc0053      ldd    #83
 4A9D ed62        std    2, s
@@ -3432,44 +3433,44 @@ L4AD8:
 4ADA 10830000    cmpd   #0
 4ADE 10270013    lbeq   $4af5
 4AE2 ec60        ldd    0, s
-4AE4 58          lslb   
-4AE5 49          rola   
-4AE6 108ea6d6    ldy    #-22826
+4AE4 58          lslb
+4AE5 49          rola
+4AE6 108ea6d6    ldy    #-22826            ; SWITCH_DIGIT_XY
 4AEA ecab        ldd    d, y
 4AEC ed64        std    4, s
 4AEE cc0030      ldd    #48
 4AF1 e364        addd   4, s
 4AF3 ed62        std    2, s
 L4AF5:
-4AF5 fc2e93      ldd    $2e93
+4AF5 fc2e93      ldd    keypad_box_reads_4
 4AF8 10830000    cmpd   #0
 4AFC 1026000c    lbne   $4b0c
 4B00 ec62        ldd    2, s
 4B02 3406        pshs   a, b
-4B04 bd3fc1      jsr    serial_send_text
+4B04 bd3fc1      jsr    serial_send_byte
 4B07 3262        leas   2, s
 4B09 7e4b18      jmp    $4b18
 L4B0C:
 4B0C 864c        lda    #76
 4B0E 1f89        tfr    a, b
-4B10 1d          sex    
+4B10 1d          sex
 4B11 3406        pshs   a, b
-4B13 bd3fc1      jsr    serial_send_text
+4B13 bd3fc1      jsr    serial_send_byte
 4B16 3262        leas   2, s
 L4B18:
 4B18 3266        leas   6, s
-4B1A 39          rts    
+4B1A 39          rts
 
 ; ---- cmd_c_status_z (4B1B)  from 4A08 86CE 9F4F
 4B1B 327a        leas   -6, s
 4B1D c630        ldb    #48
 4B1F b60e00      lda    LIMIT_SWITCHES
-4B22 d702        stb    $02
-4B24 9402        anda   $02
+4B22 d702        stb    $02                ; temp_b
+4B24 9402        anda   $02                ; temp_b
 4B26 c610        ldb    #16
-4B28 bda515      jsr    $a515
+4B28 bda515      jsr    byte_div
 4B2B 1f89        tfr    a, b
-4B2D 4f          clra   
+4B2D 4f          clra
 4B2E ed60        std    0, s
 4B30 cc0053      ldd    #83
 4B33 ed62        std    2, s
@@ -3483,9 +3484,9 @@ L4B43:
 4B45 10830000    cmpd   #0
 4B49 10270013    lbeq   $4b60
 4B4D ec60        ldd    0, s
-4B4F 58          lslb   
-4B50 49          rola   
-4B51 108ea6f6    ldy    #-22794
+4B4F 58          lslb
+4B50 49          rola
+4B51 108ea6f6    ldy    #-22794            ; SWITCH_DIGIT_Z
 4B55 ecab        ldd    d, y
 4B57 ed64        std    4, s
 4B59 cc0030      ldd    #48
@@ -3497,19 +3498,19 @@ L4B60:
 4B67 1026000f    lbne   $4b7a
 4B6B 8645        lda    #69
 4B6D 1f89        tfr    a, b
-4B6F 1d          sex    
+4B6F 1d          sex
 4B70 3406        pshs   a, b
-4B72 bd3fc1      jsr    serial_send_text
+4B72 bd3fc1      jsr    serial_send_byte
 4B75 3262        leas   2, s
 4B77 7e4b83      jmp    $4b83
 L4B7A:
 4B7A ec62        ldd    2, s
 4B7C 3406        pshs   a, b
-4B7E bd3fc1      jsr    serial_send_text
+4B7E bd3fc1      jsr    serial_send_byte
 4B81 3262        leas   2, s
 L4B83:
 4B83 3266        leas   6, s
-4B85 39          rts    
+4B85 39          rts
 
 ; ---- cmd_j_status_r (4B86)  from 4A84 86D4 9F67
 4B86 327e        leas   -2, s
@@ -3526,48 +3527,48 @@ L4B9B:
 4BA2 1026000f    lbne   $4bb5
 4BA6 8645        lda    #69
 4BA8 1f89        tfr    a, b
-4BAA 1d          sex    
+4BAA 1d          sex
 4BAB 3406        pshs   a, b
-4BAD bd3fc1      jsr    serial_send_text
+4BAD bd3fc1      jsr    serial_send_byte
 4BB0 3262        leas   2, s
 4BB2 7e4bbe      jmp    $4bbe
 L4BB5:
 4BB5 ec60        ldd    0, s
 4BB7 3406        pshs   a, b
-4BB9 bd3fc1      jsr    serial_send_text
+4BB9 bd3fc1      jsr    serial_send_byte
 4BBC 3262        leas   2, s
 L4BBE:
 4BBE 3262        leas   2, s
-4BC0 39          rts    
+4BC0 39          rts
 
 ; ---- cmd_C_stage_type (4BC1)  from A019
 4BC1 327e        leas   -2, s
 4BC3 cc0030      ldd    #48
 4BC6 f311e2      addd   axes_type
 4BC9 3406        pshs   a, b
-4BCB bd3fc1      jsr    serial_send_text
+4BCB bd3fc1      jsr    serial_send_byte
 4BCE 3262        leas   2, s
 4BD0 3262        leas   2, s
-4BD2 39          rts    
+4BD2 39          rts
 
-; ---- sub_4BD3 (4BD3)  from nowhere
+; ---- unused_fine_move_xy (4BD3)  from nowhere
 4BD3 3260        leas   0, s
-4BD5 bd436f      jsr    $436f
-4BD8 cc17a4      ldd    #6052
-4BDB dd02        std    $02
-4BDD cc17bc      ldd    #6076
-4BE0 bd31a9      jsr    $31a9
-4BE3 bd436f      jsr    $436f
-4BE6 cc17a4      ldd    #6052
-4BE9 dd02        std    $02
-4BEB cc17c0      ldd    #6080
-4BEE bd31a9      jsr    $31a9
+4BD5 bd436f      jsr    read_text_quiet
+4BD8 cc17a4      ldd    #6052              ; float_value
+4BDB dd02        std    $02                ; temp_b
+4BDD cc17bc      ldd    #6076              ; move_x
+4BE0 bd31a9      jsr    f_store
+4BE3 bd436f      jsr    read_text_quiet
+4BE6 cc17a4      ldd    #6052              ; float_value
+4BE9 dd02        std    $02                ; temp_b
+4BEB cc17c0      ldd    #6080              ; move_y
+4BEE bd31a9      jsr    f_store
 4BF1 cc0003      ldd    #3
 4BF4 3406        pshs   a, b
 4BF6 bd7514      jsr    move_axes
 4BF9 3262        leas   2, s
 4BFB 3260        leas   0, s
-4BFD 39          rts    
+4BFD 39          rts
 
 ; ---- goto_dispatch (4BFE)  from 9FF6 A001 A007
 4BFE 3260        leas   0, s
@@ -3607,7 +3608,7 @@ L4C4B:
 4C4B 8600        lda    #0
 4C4D b71100      sta    command
 4C50 3260        leas   0, s
-4C52 39          rts    
+4C52 39          rts
 
 ; ---- cmd_G_goto_xy (4C53)  from 4C0F
 4C53 3279        leas   -7, s
@@ -3620,26 +3621,26 @@ L4C60:
 4C60 7e4c5d      jmp    $4c5d
 L4C63:
 4C63 8600        lda    #0
-4C65 b71178      sta    $1178
+4C65 b71178      sta    never_read_1178
 4C68 bd3c5b      jsr    lcd_clear
 4C6B 8600        lda    #0
 4C6D a762        sta    2, s
-4C6F cc125c      ldd    #4700
-4C72 dd02        std    $02
-4C74 cc17dc      ldd    #6108
-4C77 bd31a9      jsr    $31a9
-4C7A cc126c      ldd    #4716
-4C7D dd02        std    $02
-4C7F cc17e0      ldd    #6112
-4C82 bd31a9      jsr    $31a9
-4C85 cca6fe      ldd    #-22786
+4C6F cc125c      ldd    #4700              ; pos_x
+4C72 dd02        std    $02                ; temp_b
+4C74 cc17dc      ldd    #6108              ; target_x
+4C77 bd31a9      jsr    f_store
+4C7A cc126c      ldd    #4716              ; pos_y
+4C7D dd02        std    $02                ; temp_b
+4C7F cc17e0      ldd    #6112              ; target_y
+4C82 bd31a9      jsr    f_store
+4C85 cca6fe      ldd    #-22786            ; "GoTo(1)  X(2)  Y(3)"
 4C88 3406        pshs   a, b
 4C8A bd3c76      jsr    lcd_line1
 4C8D 3262        leas   2, s
 4C8F bd414e      jsr    wait_key
 4C92 b61100      lda    command
 4C95 1f89        tfr    a, b
-4C97 1d          sex    
+4C97 1d          sex
 4C98 ed60        std    0, s
 4C9A 10830031    cmpd   #49
 4C9E 10260005    lbne   $4ca7
@@ -3674,30 +3675,30 @@ L4CDF:
 4CE4 bd42fd      jsr    read_float
 4CE7 3262        leas   2, s
 4CE9 b61107      lda    number_ok
-4CEC bda567      jsr    $a567
+4CEC bda567      jsr    not_byte
 4CEF 8100        cmpa   #0
 4CF1 10270003    lbeq   $4cf8
 4CF5 7e4d93      jmp    $4d93
 L4CF8:
-4CF8 cc1230      ldd    #4656
+4CF8 cc1230      ldd    #4656              ; max_x
 4CFB bd3165      jsr    f_neg
-4CFE dd02        std    $02
-4D00 cc17a4      ldd    #6052
-4D03 bd317b      jsr    $317b
+4CFE dd02        std    $02                ; temp_b
+4D00 cc17a4      ldd    #6052              ; float_value
+4D03 bd317b      jsr    f_compare
 4D06 102c0003    lbge   $4d0d
 4D0A 7e4d93      jmp    $4d93
 L4D0D:
-4D0D cc1230      ldd    #4656
-4D10 dd02        std    $02
-4D12 cc17a4      ldd    #6052
-4D15 bd317b      jsr    $317b
+4D0D cc1230      ldd    #4656              ; max_x
+4D10 dd02        std    $02                ; temp_b
+4D12 cc17a4      ldd    #6052              ; float_value
+4D15 bd317b      jsr    f_compare
 4D18 102f0003    lble   $4d1f
 4D1C 7e4d93      jmp    $4d93
 L4D1F:
-4D1F cc17a4      ldd    #6052
-4D22 dd02        std    $02
-4D24 cc17dc      ldd    #6108
-4D27 bd31a9      jsr    $31a9
+4D1F cc17a4      ldd    #6052              ; float_value
+4D22 dd02        std    $02                ; temp_b
+4D24 cc17dc      ldd    #6108              ; target_x
+4D27 bd31a9      jsr    f_store
 L4D2A:
 4D2A ec60        ldd    0, s
 4D2C 1083004d    cmpd   #77
@@ -3711,30 +3712,30 @@ L4D3E:
 4D43 bd42fd      jsr    read_float
 4D46 3262        leas   2, s
 4D48 b61107      lda    number_ok
-4D4B bda567      jsr    $a567
+4D4B bda567      jsr    not_byte
 4D4E 8100        cmpa   #0
 4D50 10270003    lbeq   $4d57
 4D54 7e4d93      jmp    $4d93
 L4D57:
-4D57 cc1238      ldd    #4664
+4D57 cc1238      ldd    #4664              ; max_y
 4D5A bd3165      jsr    f_neg
-4D5D dd02        std    $02
-4D5F cc17a4      ldd    #6052
-4D62 bd317b      jsr    $317b
+4D5D dd02        std    $02                ; temp_b
+4D5F cc17a4      ldd    #6052              ; float_value
+4D62 bd317b      jsr    f_compare
 4D65 102c0003    lbge   $4d6c
 4D69 7e4d93      jmp    $4d93
 L4D6C:
-4D6C cc1238      ldd    #4664
-4D6F dd02        std    $02
-4D71 cc17a4      ldd    #6052
-4D74 bd317b      jsr    $317b
+4D6C cc1238      ldd    #4664              ; max_y
+4D6F dd02        std    $02                ; temp_b
+4D71 cc17a4      ldd    #6052              ; float_value
+4D74 bd317b      jsr    f_compare
 4D77 102f0003    lble   $4d7e
 4D7B 7e4d93      jmp    $4d93
 L4D7E:
-4D7E cc17a4      ldd    #6052
-4D81 dd02        std    $02
-4D83 cc17e0      ldd    #6112
-4D86 bd31a9      jsr    $31a9
+4D7E cc17a4      ldd    #6052              ; float_value
+4D81 dd02        std    $02                ; temp_b
+4D83 cc17e0      ldd    #6112              ; target_y
+4D86 bd31a9      jsr    f_store
 L4D89:
 4D89 8601        lda    #1
 4D8B a762        sta    2, s
@@ -3750,38 +3751,38 @@ L4D93:
 4DA1 ec60        ldd    0, s
 4DA3 1083004d    cmpd   #77
 4DA7 10260030    lbne   $4ddb
-4DAB cc1830      ldd    #6192
-4DAE dd02        std    $02
-4DB0 cc17dc      ldd    #6108
+4DAB cc1830      ldd    #6192              ; backlash_xy
+4DAE dd02        std    $02                ; temp_b
+4DB0 cc17dc      ldd    #6108              ; target_x
 4DB3 bd3126      jsr    f_sub
-4DB6 dd02        std    $02
-4DB8 cc17bc      ldd    #6076
-4DBB bd31a9      jsr    $31a9
-4DBE cc1830      ldd    #6192
-4DC1 dd02        std    $02
-4DC3 cc17e0      ldd    #6112
+4DB6 dd02        std    $02                ; temp_b
+4DB8 cc17bc      ldd    #6076              ; move_x
+4DBB bd31a9      jsr    f_store
+4DBE cc1830      ldd    #6192              ; backlash_xy
+4DC1 dd02        std    $02                ; temp_b
+4DC3 cc17e0      ldd    #6112              ; target_y
 4DC6 bd3126      jsr    f_sub
-4DC9 dd02        std    $02
-4DCB cc17c0      ldd    #6080
-4DCE bd31a9      jsr    $31a9
+4DC9 dd02        std    $02                ; temp_b
+4DCB cc17c0      ldd    #6080              ; move_y
+4DCE bd31a9      jsr    f_store
 4DD1 cc0001      ldd    #1
 4DD4 3406        pshs   a, b
 4DD6 bd7514      jsr    move_axes
 4DD9 3262        leas   2, s
 L4DDB:
-4DDB cc17dc      ldd    #6108
-4DDE dd02        std    $02
-4DE0 cc17bc      ldd    #6076
-4DE3 bd31a9      jsr    $31a9
-4DE6 cc17e0      ldd    #6112
-4DE9 dd02        std    $02
-4DEB cc17c0      ldd    #6080
-4DEE bd31a9      jsr    $31a9
+4DDB cc17dc      ldd    #6108              ; target_x
+4DDE dd02        std    $02                ; temp_b
+4DE0 cc17bc      ldd    #6076              ; move_x
+4DE3 bd31a9      jsr    f_store
+4DE6 cc17e0      ldd    #6112              ; target_y
+4DE9 dd02        std    $02                ; temp_b
+4DEB cc17c0      ldd    #6080              ; move_y
+4DEE bd31a9      jsr    f_store
 4DF1 ec60        ldd    0, s
 4DF3 1083004d    cmpd   #77
 4DF7 10260016    lbne   $4e11
 4DFB b61103      lda    abort_flag
-4DFE bda567      jsr    $a567
+4DFE bda567      jsr    not_byte
 4E01 8100        cmpa   #0
 4E03 1027000a    lbeq   $4e11
 4E07 cc0002      ldd    #2
@@ -3798,13 +3799,13 @@ L4E11:
 4E23 3262        leas   2, s
 L4E25:
 4E25 bd3c5b      jsr    lcd_clear
-4E28 bd6cc9      jsr    $6cc9
+4E28 bd6cc9      jsr    empty_routine
 4E2B 7e4e31      jmp    $4e31
 L4E2E:
 4E2E 7e4c60      jmp    $4c60
 L4E31:
 4E31 3267        leas   7, s
-4E33 39          rts    
+4E33 39          rts
 
 ; ---- cmd_g_goto_xyz (4E34)  from 4C1B
 4E34 3277        leas   -9, s
@@ -3817,30 +3818,30 @@ L4E41:
 4E41 7e4e3e      jmp    $4e3e
 L4E44:
 4E44 8600        lda    #0
-4E46 b71178      sta    $1178
+4E46 b71178      sta    never_read_1178
 4E49 bd3c5b      jsr    lcd_clear
 4E4C 8600        lda    #0
 4E4E a764        sta    4, s
-4E50 cc125c      ldd    #4700
-4E53 dd02        std    $02
-4E55 cc17dc      ldd    #6108
-4E58 bd31a9      jsr    $31a9
-4E5B cc126c      ldd    #4716
-4E5E dd02        std    $02
-4E60 cc17e0      ldd    #6112
-4E63 bd31a9      jsr    $31a9
-4E66 cc127c      ldd    #4732
-4E69 dd02        std    $02
-4E6B cc17e4      ldd    #6116
-4E6E bd31a9      jsr    $31a9
-4E71 cca712      ldd    #-22766
+4E50 cc125c      ldd    #4700              ; pos_x
+4E53 dd02        std    $02                ; temp_b
+4E55 cc17dc      ldd    #6108              ; target_x
+4E58 bd31a9      jsr    f_store
+4E5B cc126c      ldd    #4716              ; pos_y
+4E5E dd02        std    $02                ; temp_b
+4E60 cc17e0      ldd    #6112              ; target_y
+4E63 bd31a9      jsr    f_store
+4E66 cc127c      ldd    #4732              ; pos_zr
+4E69 dd02        std    $02                ; temp_b
+4E6B cc17e4      ldd    #6116              ; target_zr
+4E6E bd31a9      jsr    f_store
+4E71 cca712      ldd    #-22766            ; "GoTo  X    Y "
 4E74 3406        pshs   a, b
 4E76 bd3c76      jsr    lcd_line1
 4E79 3262        leas   2, s
 4E7B bd414e      jsr    wait_key
 4E7E b61100      lda    command
 4E81 1f89        tfr    a, b
-4E83 1d          sex    
+4E83 1d          sex
 4E84 ed60        std    0, s
 4E86 10830031    cmpd   #49
 4E8A 10260005    lbne   $4e93
@@ -3865,30 +3866,30 @@ L4EA8:
 4EB7 bd42fd      jsr    read_float
 4EBA 3262        leas   2, s
 4EBC b61107      lda    number_ok
-4EBF bda567      jsr    $a567
+4EBF bda567      jsr    not_byte
 4EC2 8100        cmpa   #0
 4EC4 10270003    lbeq   $4ecb
 4EC8 7e5059      jmp    $5059
 L4ECB:
-4ECB cc1230      ldd    #4656
+4ECB cc1230      ldd    #4656              ; max_x
 4ECE bd3165      jsr    f_neg
-4ED1 dd02        std    $02
-4ED3 cc17a4      ldd    #6052
-4ED6 bd317b      jsr    $317b
+4ED1 dd02        std    $02                ; temp_b
+4ED3 cc17a4      ldd    #6052              ; float_value
+4ED6 bd317b      jsr    f_compare
 4ED9 102c0003    lbge   $4ee0
 4EDD 7e5059      jmp    $5059
 L4EE0:
-4EE0 cc1230      ldd    #4656
-4EE3 dd02        std    $02
-4EE5 cc17a4      ldd    #6052
-4EE8 bd317b      jsr    $317b
+4EE0 cc1230      ldd    #4656              ; max_x
+4EE3 dd02        std    $02                ; temp_b
+4EE5 cc17a4      ldd    #6052              ; float_value
+4EE8 bd317b      jsr    f_compare
 4EEB 102f0003    lble   $4ef2
 4EEF 7e5059      jmp    $5059
 L4EF2:
-4EF2 cc17a4      ldd    #6052
-4EF5 dd02        std    $02
-4EF7 cc17dc      ldd    #6108
-4EFA bd31a9      jsr    $31a9
+4EF2 cc17a4      ldd    #6052              ; float_value
+4EF5 dd02        std    $02                ; temp_b
+4EF7 cc17dc      ldd    #6108              ; target_x
+4EFA bd31a9      jsr    f_store
 L4EFD:
 4EFD ec60        ldd    0, s
 4EFF 1083004d    cmpd   #77
@@ -3898,30 +3899,30 @@ L4EFD:
 4F0C bd42fd      jsr    read_float
 4F0F 3262        leas   2, s
 4F11 b61107      lda    number_ok
-4F14 bda567      jsr    $a567
+4F14 bda567      jsr    not_byte
 4F17 8100        cmpa   #0
 4F19 10270003    lbeq   $4f20
 4F1D 7e5059      jmp    $5059
 L4F20:
-4F20 cc1238      ldd    #4664
+4F20 cc1238      ldd    #4664              ; max_y
 4F23 bd3165      jsr    f_neg
-4F26 dd02        std    $02
-4F28 cc17a4      ldd    #6052
-4F2B bd317b      jsr    $317b
+4F26 dd02        std    $02                ; temp_b
+4F28 cc17a4      ldd    #6052              ; float_value
+4F2B bd317b      jsr    f_compare
 4F2E 102c0003    lbge   $4f35
 4F32 7e5059      jmp    $5059
 L4F35:
-4F35 cc1238      ldd    #4664
-4F38 dd02        std    $02
-4F3A cc17a4      ldd    #6052
-4F3D bd317b      jsr    $317b
+4F35 cc1238      ldd    #4664              ; max_y
+4F38 dd02        std    $02                ; temp_b
+4F3A cc17a4      ldd    #6052              ; float_value
+4F3D bd317b      jsr    f_compare
 4F40 102f0003    lble   $4f47
 4F44 7e5059      jmp    $5059
 L4F47:
-4F47 cc17a4      ldd    #6052
-4F4A dd02        std    $02
-4F4C cc17e0      ldd    #6112
-4F4F bd31a9      jsr    $31a9
+4F47 cc17a4      ldd    #6052              ; float_value
+4F4A dd02        std    $02                ; temp_b
+4F4C cc17e0      ldd    #6112              ; target_y
+4F4F bd31a9      jsr    f_store
 L4F52:
 4F52 ec60        ldd    0, s
 4F54 1083004d    cmpd   #77
@@ -3935,28 +3936,28 @@ L4F66:
 4F6D 1026001b    lbne   $4f8c
 4F71 cc005a      ldd    #90
 4F74 ed62        std    2, s
-4F76 cc123c      ldd    #4668
-4F79 dd02        std    $02
-4F7B cc2dab      ldd    #11691
-4F7E bd31a9      jsr    $31a9
-4F81 cc1240      ldd    #4672
-4F84 dd02        std    $02
-4F86 cc2daf      ldd    #11695
-4F89 bd31a9      jsr    $31a9
+4F76 cc123c      ldd    #4668              ; min_z
+4F79 dd02        std    $02                ; temp_b
+4F7B cc2dab      ldd    #11691             ; limit_low
+4F7E bd31a9      jsr    f_store
+4F81 cc1240      ldd    #4672              ; max_z
+4F84 dd02        std    $02                ; temp_b
+4F86 cc2daf      ldd    #11695             ; limit_high
+4F89 bd31a9      jsr    f_store
 L4F8C:
 4F8C fc11e2      ldd    axes_type
 4F8F 10830003    cmpd   #3
 4F93 1026001b    lbne   $4fb2
 4F97 cc0052      ldd    #82
 4F9A ed62        std    2, s
-4F9C cc1244      ldd    #4676
-4F9F dd02        std    $02
-4FA1 cc2dab      ldd    #11691
-4FA4 bd31a9      jsr    $31a9
-4FA7 cc1248      ldd    #4680
-4FAA dd02        std    $02
-4FAC cc2daf      ldd    #11695
-4FAF bd31a9      jsr    $31a9
+4F9C cc1244      ldd    #4676              ; min_r
+4F9F dd02        std    $02                ; temp_b
+4FA1 cc2dab      ldd    #11691             ; limit_low
+4FA4 bd31a9      jsr    f_store
+4FA7 cc1248      ldd    #4680              ; max_r
+4FAA dd02        std    $02                ; temp_b
+4FAC cc2daf      ldd    #11695             ; limit_high
+4FAF bd31a9      jsr    f_store
 L4FB2:
 4FB2 ec62        ldd    2, s
 4FB4 3406        pshs   a, b
@@ -3964,7 +3965,7 @@ L4FB2:
 4FB9 3406        pshs   a, b
 4FBB bd3af1      jsr    lcd_goto
 4FBE 3264        leas   4, s
-4FC0 cca720      ldd    #-22752
+4FC0 cca720      ldd    #-22752            ; "     "
 4FC3 3406        pshs   a, b
 4FC5 cc0024      ldd    #36
 4FC8 3406        pshs   a, b
@@ -3975,19 +3976,19 @@ L4FB2:
 4FD4 bd42fd      jsr    read_float
 4FD7 3262        leas   2, s
 4FD9 b61107      lda    number_ok
-4FDC bda567      jsr    $a567
+4FDC bda567      jsr    not_byte
 4FDF 8100        cmpa   #0
 4FE1 1027000e    lbeq   $4ff3
-4FE5 cc127c      ldd    #4732
-4FE8 dd02        std    $02
-4FEA cc17e4      ldd    #6116
-4FED bd31a9      jsr    $31a9
+4FE5 cc127c      ldd    #4732              ; pos_zr
+4FE8 dd02        std    $02                ; temp_b
+4FEA cc17e4      ldd    #6116              ; target_zr
+4FED bd31a9      jsr    f_store
 4FF0 7e5059      jmp    $5059
 L4FF3:
-4FF3 cc2dab      ldd    #11691
-4FF6 dd02        std    $02
-4FF8 cc17a4      ldd    #6052
-4FFB bd317b      jsr    $317b
+4FF3 cc2dab      ldd    #11691             ; limit_low
+4FF6 dd02        std    $02                ; temp_b
+4FF8 cc17a4      ldd    #6052              ; float_value
+4FFB bd317b      jsr    f_compare
 4FFE 102c0012    lbge   $5014
 5002 cc0050      ldd    #80
 5005 3406        pshs   a, b
@@ -3997,10 +3998,10 @@ L4FF3:
 500F 3264        leas   4, s
 5011 7e5059      jmp    $5059
 L5014:
-5014 cc2daf      ldd    #11695
-5017 dd02        std    $02
-5019 cc17a4      ldd    #6052
-501C bd317b      jsr    $317b
+5014 cc2daf      ldd    #11695             ; limit_high
+5017 dd02        std    $02                ; temp_b
+5019 cc17a4      ldd    #6052              ; float_value
+501C bd317b      jsr    f_compare
 501F 102f0012    lble   $5035
 5023 cc0051      ldd    #81
 5026 3406        pshs   a, b
@@ -4016,10 +4017,10 @@ L5035:
 503D 3406        pshs   a, b
 503F bd3af1      jsr    lcd_goto
 5042 3264        leas   4, s
-5044 cc17a4      ldd    #6052
-5047 dd02        std    $02
-5049 cc17e4      ldd    #6116
-504C bd31a9      jsr    $31a9
+5044 cc17a4      ldd    #6052              ; float_value
+5047 dd02        std    $02                ; temp_b
+5049 cc17e4      ldd    #6116              ; target_zr
+504C bd31a9      jsr    f_store
 504F 8601        lda    #1
 5051 a764        sta    4, s
 5053 7e5059      jmp    $5059
@@ -4034,70 +4035,70 @@ L5059:
 5067 fc11e2      ldd    axes_type
 506A 10830001    cmpd   #1
 506E 102f000b    lble   $507d
-5072 cc1191      ldd    #4497
-5075 dd02        std    $02
+5072 cc1191      ldd    #4497              ; axis_wanted_z
+5075 dd02        std    $02                ; temp_b
 5077 8601        lda    #1
-5079 a79f1002    sta    [$1002]
+5079 a79f1002    sta    [temp_b]
 L507D:
 507D ec60        ldd    0, s
 507F 1083004d    cmpd   #77
 5083 10260062    lbne   $50e9
-5087 cc1830      ldd    #6192
-508A dd02        std    $02
-508C cc17dc      ldd    #6108
+5087 cc1830      ldd    #6192              ; backlash_xy
+508A dd02        std    $02                ; temp_b
+508C cc17dc      ldd    #6108              ; target_x
 508F bd3126      jsr    f_sub
-5092 dd02        std    $02
-5094 cc17bc      ldd    #6076
-5097 bd31a9      jsr    $31a9
-509A cc1830      ldd    #6192
-509D dd02        std    $02
-509F cc17e0      ldd    #6112
+5092 dd02        std    $02                ; temp_b
+5094 cc17bc      ldd    #6076              ; move_x
+5097 bd31a9      jsr    f_store
+509A cc1830      ldd    #6192              ; backlash_xy
+509D dd02        std    $02                ; temp_b
+509F cc17e0      ldd    #6112              ; target_y
 50A2 bd3126      jsr    f_sub
-50A5 dd02        std    $02
-50A7 cc17c0      ldd    #6080
-50AA bd31a9      jsr    $31a9
+50A5 dd02        std    $02                ; temp_b
+50A7 cc17c0      ldd    #6080              ; move_y
+50AA bd31a9      jsr    f_store
 50AD b61130      lda    third_axis_type
 50B0 8102        cmpa   #2
 50B2 10260016    lbne   $50cc
-50B6 cc12e0      ldd    #4832
-50B9 dd02        std    $02
-50BB cc17e4      ldd    #6116
+50B6 cc12e0      ldd    #4832              ; backlash_r
+50B9 dd02        std    $02                ; temp_b
+50BB cc17e4      ldd    #6116              ; target_zr
 50BE bd3126      jsr    f_sub
-50C1 dd02        std    $02
-50C3 cc17c4      ldd    #6084
-50C6 bd31a9      jsr    $31a9
+50C1 dd02        std    $02                ; temp_b
+50C3 cc17c4      ldd    #6084              ; move_zr
+50C6 bd31a9      jsr    f_store
 50C9 7e50df      jmp    $50df
 L50CC:
-50CC cc121c      ldd    #4636
-50CF dd02        std    $02
-50D1 cc17e4      ldd    #6116
+50CC cc121c      ldd    #4636              ; backlash_z
+50CF dd02        std    $02                ; temp_b
+50D1 cc17e4      ldd    #6116              ; target_zr
 50D4 bd3126      jsr    f_sub
-50D7 dd02        std    $02
-50D9 cc17c4      ldd    #6084
-50DC bd31a9      jsr    $31a9
+50D7 dd02        std    $02                ; temp_b
+50D9 cc17c4      ldd    #6084              ; move_zr
+50DC bd31a9      jsr    f_store
 L50DF:
 50DF cc0001      ldd    #1
 50E2 3406        pshs   a, b
 50E4 bd7514      jsr    move_axes
 50E7 3262        leas   2, s
 L50E9:
-50E9 cc17dc      ldd    #6108
-50EC dd02        std    $02
-50EE cc17bc      ldd    #6076
-50F1 bd31a9      jsr    $31a9
-50F4 cc17e0      ldd    #6112
-50F7 dd02        std    $02
-50F9 cc17c0      ldd    #6080
-50FC bd31a9      jsr    $31a9
-50FF cc17e4      ldd    #6116
-5102 dd02        std    $02
-5104 cc17c4      ldd    #6084
-5107 bd31a9      jsr    $31a9
+50E9 cc17dc      ldd    #6108              ; target_x
+50EC dd02        std    $02                ; temp_b
+50EE cc17bc      ldd    #6076              ; move_x
+50F1 bd31a9      jsr    f_store
+50F4 cc17e0      ldd    #6112              ; target_y
+50F7 dd02        std    $02                ; temp_b
+50F9 cc17c0      ldd    #6080              ; move_y
+50FC bd31a9      jsr    f_store
+50FF cc17e4      ldd    #6116              ; target_zr
+5102 dd02        std    $02                ; temp_b
+5104 cc17c4      ldd    #6084              ; move_zr
+5107 bd31a9      jsr    f_store
 510A ec60        ldd    0, s
 510C 1083004d    cmpd   #77
 5110 10260016    lbne   $512a
 5114 b61103      lda    abort_flag
-5117 bda567      jsr    $a567
+5117 bda567      jsr    not_byte
 511A 8100        cmpa   #0
 511C 1027000a    lbeq   $512a
 5120 cc0002      ldd    #2
@@ -4113,19 +4114,19 @@ L512A:
 5139 bd7514      jsr    move_axes
 513C 3262        leas   2, s
 L513E:
-513E cc1191      ldd    #4497
-5141 dd02        std    $02
+513E cc1191      ldd    #4497              ; axis_wanted_z
+5141 dd02        std    $02                ; temp_b
 5143 8600        lda    #0
-5145 a79f1002    sta    [$1002]
+5145 a79f1002    sta    [temp_b]
 L5149:
 5149 bd3c5b      jsr    lcd_clear
-514C bd6cc9      jsr    $6cc9
+514C bd6cc9      jsr    empty_routine
 514F 7e5155      jmp    $5155
 L5152:
 5152 7e4e41      jmp    $4e41
 L5155:
 5155 3269        leas   9, s
-5157 39          rts    
+5157 39          rts
 
 ; ---- cmd_k_goto_xyr (5158)  from 4C27
 5158 3277        leas   -9, s
@@ -4138,30 +4139,30 @@ L5165:
 5165 7e5162      jmp    $5162
 L5168:
 5168 8600        lda    #0
-516A b71178      sta    $1178
+516A b71178      sta    never_read_1178
 516D bd3c5b      jsr    lcd_clear
 5170 8600        lda    #0
 5172 a764        sta    4, s
-5174 cc125c      ldd    #4700
-5177 dd02        std    $02
-5179 cc17dc      ldd    #6108
-517C bd31a9      jsr    $31a9
-517F cc126c      ldd    #4716
-5182 dd02        std    $02
-5184 cc17e0      ldd    #6112
-5187 bd31a9      jsr    $31a9
-518A cc127c      ldd    #4732
-518D dd02        std    $02
-518F cc17e4      ldd    #6116
-5192 bd31a9      jsr    $31a9
-5195 cca726      ldd    #-22746
+5174 cc125c      ldd    #4700              ; pos_x
+5177 dd02        std    $02                ; temp_b
+5179 cc17dc      ldd    #6108              ; target_x
+517C bd31a9      jsr    f_store
+517F cc126c      ldd    #4716              ; pos_y
+5182 dd02        std    $02                ; temp_b
+5184 cc17e0      ldd    #6112              ; target_y
+5187 bd31a9      jsr    f_store
+518A cc127c      ldd    #4732              ; pos_zr
+518D dd02        std    $02                ; temp_b
+518F cc17e4      ldd    #6116              ; target_zr
+5192 bd31a9      jsr    f_store
+5195 cca726      ldd    #-22746            ; "GoTo  X    Y "
 5198 3406        pshs   a, b
 519A bd3c76      jsr    lcd_line1
 519D 3262        leas   2, s
 519F bd414e      jsr    wait_key
 51A2 b61100      lda    command
 51A5 1f89        tfr    a, b
-51A7 1d          sex    
+51A7 1d          sex
 51A8 ed60        std    0, s
 51AA 10830031    cmpd   #49
 51AE 10260005    lbne   $51b7
@@ -4186,30 +4187,30 @@ L51CC:
 51DB bd42fd      jsr    read_float
 51DE 3262        leas   2, s
 51E0 b61107      lda    number_ok
-51E3 bda567      jsr    $a567
+51E3 bda567      jsr    not_byte
 51E6 8100        cmpa   #0
 51E8 10270003    lbeq   $51ef
 51EC 7e5357      jmp    $5357
 L51EF:
-51EF cc1230      ldd    #4656
+51EF cc1230      ldd    #4656              ; max_x
 51F2 bd3165      jsr    f_neg
-51F5 dd02        std    $02
-51F7 cc17a4      ldd    #6052
-51FA bd317b      jsr    $317b
+51F5 dd02        std    $02                ; temp_b
+51F7 cc17a4      ldd    #6052              ; float_value
+51FA bd317b      jsr    f_compare
 51FD 102c0003    lbge   $5204
 5201 7e5357      jmp    $5357
 L5204:
-5204 cc1230      ldd    #4656
-5207 dd02        std    $02
-5209 cc17a4      ldd    #6052
-520C bd317b      jsr    $317b
+5204 cc1230      ldd    #4656              ; max_x
+5207 dd02        std    $02                ; temp_b
+5209 cc17a4      ldd    #6052              ; float_value
+520C bd317b      jsr    f_compare
 520F 102f0003    lble   $5216
 5213 7e5357      jmp    $5357
 L5216:
-5216 cc17a4      ldd    #6052
-5219 dd02        std    $02
-521B cc17dc      ldd    #6108
-521E bd31a9      jsr    $31a9
+5216 cc17a4      ldd    #6052              ; float_value
+5219 dd02        std    $02                ; temp_b
+521B cc17dc      ldd    #6108              ; target_x
+521E bd31a9      jsr    f_store
 L5221:
 5221 ec60        ldd    0, s
 5223 1083004d    cmpd   #77
@@ -4219,30 +4220,30 @@ L5221:
 5230 bd42fd      jsr    read_float
 5233 3262        leas   2, s
 5235 b61107      lda    number_ok
-5238 bda567      jsr    $a567
+5238 bda567      jsr    not_byte
 523B 8100        cmpa   #0
 523D 10270003    lbeq   $5244
 5241 7e5357      jmp    $5357
 L5244:
-5244 cc1238      ldd    #4664
+5244 cc1238      ldd    #4664              ; max_y
 5247 bd3165      jsr    f_neg
-524A dd02        std    $02
-524C cc17a4      ldd    #6052
-524F bd317b      jsr    $317b
+524A dd02        std    $02                ; temp_b
+524C cc17a4      ldd    #6052              ; float_value
+524F bd317b      jsr    f_compare
 5252 102c0003    lbge   $5259
 5256 7e5357      jmp    $5357
 L5259:
-5259 cc1238      ldd    #4664
-525C dd02        std    $02
-525E cc17a4      ldd    #6052
-5261 bd317b      jsr    $317b
+5259 cc1238      ldd    #4664              ; max_y
+525C dd02        std    $02                ; temp_b
+525E cc17a4      ldd    #6052              ; float_value
+5261 bd317b      jsr    f_compare
 5264 102f0003    lble   $526b
 5268 7e5357      jmp    $5357
 L526B:
-526B cc17a4      ldd    #6052
-526E dd02        std    $02
-5270 cc17e0      ldd    #6112
-5273 bd31a9      jsr    $31a9
+526B cc17a4      ldd    #6052              ; float_value
+526E dd02        std    $02                ; temp_b
+5270 cc17e0      ldd    #6112              ; target_y
+5273 bd31a9      jsr    f_store
 L5276:
 5276 ec60        ldd    0, s
 5278 1083004d    cmpd   #77
@@ -4256,14 +4257,14 @@ L528A:
 5291 1026001b    lbne   $52b0
 5295 cc0052      ldd    #82
 5298 ed62        std    2, s
-529A cc1244      ldd    #4676
-529D dd02        std    $02
-529F cc2dab      ldd    #11691
-52A2 bd31a9      jsr    $31a9
-52A5 cc1248      ldd    #4680
-52A8 dd02        std    $02
-52AA cc2daf      ldd    #11695
-52AD bd31a9      jsr    $31a9
+529A cc1244      ldd    #4676              ; min_r
+529D dd02        std    $02                ; temp_b
+529F cc2dab      ldd    #11691             ; limit_low
+52A2 bd31a9      jsr    f_store
+52A5 cc1248      ldd    #4680              ; max_r
+52A8 dd02        std    $02                ; temp_b
+52AA cc2daf      ldd    #11695             ; limit_high
+52AD bd31a9      jsr    f_store
 L52B0:
 52B0 ec62        ldd    2, s
 52B2 3406        pshs   a, b
@@ -4271,7 +4272,7 @@ L52B0:
 52B7 3406        pshs   a, b
 52B9 bd3af1      jsr    lcd_goto
 52BC 3264        leas   4, s
-52BE cca734      ldd    #-22732
+52BE cca734      ldd    #-22732            ; "     "
 52C1 3406        pshs   a, b
 52C3 cc0024      ldd    #36
 52C6 3406        pshs   a, b
@@ -4282,19 +4283,19 @@ L52B0:
 52D2 bd42fd      jsr    read_float
 52D5 3262        leas   2, s
 52D7 b61107      lda    number_ok
-52DA bda567      jsr    $a567
+52DA bda567      jsr    not_byte
 52DD 8100        cmpa   #0
 52DF 1027000e    lbeq   $52f1
-52E3 cc127c      ldd    #4732
-52E6 dd02        std    $02
-52E8 cc17e4      ldd    #6116
-52EB bd31a9      jsr    $31a9
+52E3 cc127c      ldd    #4732              ; pos_zr
+52E6 dd02        std    $02                ; temp_b
+52E8 cc17e4      ldd    #6116              ; target_zr
+52EB bd31a9      jsr    f_store
 52EE 7e5357      jmp    $5357
 L52F1:
-52F1 cc2dab      ldd    #11691
-52F4 dd02        std    $02
-52F6 cc17a4      ldd    #6052
-52F9 bd317b      jsr    $317b
+52F1 cc2dab      ldd    #11691             ; limit_low
+52F4 dd02        std    $02                ; temp_b
+52F6 cc17a4      ldd    #6052              ; float_value
+52F9 bd317b      jsr    f_compare
 52FC 102c0012    lbge   $5312
 5300 cc0050      ldd    #80
 5303 3406        pshs   a, b
@@ -4304,10 +4305,10 @@ L52F1:
 530D 3264        leas   4, s
 530F 7e5357      jmp    $5357
 L5312:
-5312 cc2daf      ldd    #11695
-5315 dd02        std    $02
-5317 cc17a4      ldd    #6052
-531A bd317b      jsr    $317b
+5312 cc2daf      ldd    #11695             ; limit_high
+5315 dd02        std    $02                ; temp_b
+5317 cc17a4      ldd    #6052              ; float_value
+531A bd317b      jsr    f_compare
 531D 102f0012    lble   $5333
 5321 cc0051      ldd    #81
 5324 3406        pshs   a, b
@@ -4323,10 +4324,10 @@ L5333:
 533B 3406        pshs   a, b
 533D bd3af1      jsr    lcd_goto
 5340 3264        leas   4, s
-5342 cc17a4      ldd    #6052
-5345 dd02        std    $02
-5347 cc17e4      ldd    #6116
-534A bd31a9      jsr    $31a9
+5342 cc17a4      ldd    #6052              ; float_value
+5345 dd02        std    $02                ; temp_b
+5347 cc17e4      ldd    #6116              ; target_zr
+534A bd31a9      jsr    f_store
 534D 8601        lda    #1
 534F a764        sta    4, s
 5351 7e5357      jmp    $5357
@@ -4341,70 +4342,70 @@ L5357:
 5365 fc11e2      ldd    axes_type
 5368 10830001    cmpd   #1
 536C 102f000b    lble   $537b
-5370 cc1192      ldd    #4498
-5373 dd02        std    $02
+5370 cc1192      ldd    #4498              ; axis_wanted_r
+5373 dd02        std    $02                ; temp_b
 5375 8601        lda    #1
-5377 a79f1002    sta    [$1002]
+5377 a79f1002    sta    [temp_b]
 L537B:
 537B ec60        ldd    0, s
 537D 1083004d    cmpd   #77
 5381 10260062    lbne   $53e7
-5385 cc1830      ldd    #6192
-5388 dd02        std    $02
-538A cc17dc      ldd    #6108
+5385 cc1830      ldd    #6192              ; backlash_xy
+5388 dd02        std    $02                ; temp_b
+538A cc17dc      ldd    #6108              ; target_x
 538D bd3126      jsr    f_sub
-5390 dd02        std    $02
-5392 cc17bc      ldd    #6076
-5395 bd31a9      jsr    $31a9
-5398 cc1830      ldd    #6192
-539B dd02        std    $02
-539D cc17e0      ldd    #6112
+5390 dd02        std    $02                ; temp_b
+5392 cc17bc      ldd    #6076              ; move_x
+5395 bd31a9      jsr    f_store
+5398 cc1830      ldd    #6192              ; backlash_xy
+539B dd02        std    $02                ; temp_b
+539D cc17e0      ldd    #6112              ; target_y
 53A0 bd3126      jsr    f_sub
-53A3 dd02        std    $02
-53A5 cc17c0      ldd    #6080
-53A8 bd31a9      jsr    $31a9
+53A3 dd02        std    $02                ; temp_b
+53A5 cc17c0      ldd    #6080              ; move_y
+53A8 bd31a9      jsr    f_store
 53AB b61130      lda    third_axis_type
 53AE 8102        cmpa   #2
 53B0 10260016    lbne   $53ca
-53B4 cc12e0      ldd    #4832
-53B7 dd02        std    $02
-53B9 cc17e4      ldd    #6116
+53B4 cc12e0      ldd    #4832              ; backlash_r
+53B7 dd02        std    $02                ; temp_b
+53B9 cc17e4      ldd    #6116              ; target_zr
 53BC bd3126      jsr    f_sub
-53BF dd02        std    $02
-53C1 cc17c4      ldd    #6084
-53C4 bd31a9      jsr    $31a9
+53BF dd02        std    $02                ; temp_b
+53C1 cc17c4      ldd    #6084              ; move_zr
+53C4 bd31a9      jsr    f_store
 53C7 7e53dd      jmp    $53dd
 L53CA:
-53CA cc121c      ldd    #4636
-53CD dd02        std    $02
-53CF cc17e4      ldd    #6116
+53CA cc121c      ldd    #4636              ; backlash_z
+53CD dd02        std    $02                ; temp_b
+53CF cc17e4      ldd    #6116              ; target_zr
 53D2 bd3126      jsr    f_sub
-53D5 dd02        std    $02
-53D7 cc17c4      ldd    #6084
-53DA bd31a9      jsr    $31a9
+53D5 dd02        std    $02                ; temp_b
+53D7 cc17c4      ldd    #6084              ; move_zr
+53DA bd31a9      jsr    f_store
 L53DD:
 53DD cc0001      ldd    #1
 53E0 3406        pshs   a, b
 53E2 bd7514      jsr    move_axes
 53E5 3262        leas   2, s
 L53E7:
-53E7 cc17dc      ldd    #6108
-53EA dd02        std    $02
-53EC cc17bc      ldd    #6076
-53EF bd31a9      jsr    $31a9
-53F2 cc17e0      ldd    #6112
-53F5 dd02        std    $02
-53F7 cc17c0      ldd    #6080
-53FA bd31a9      jsr    $31a9
-53FD cc17e4      ldd    #6116
-5400 dd02        std    $02
-5402 cc17c4      ldd    #6084
-5405 bd31a9      jsr    $31a9
+53E7 cc17dc      ldd    #6108              ; target_x
+53EA dd02        std    $02                ; temp_b
+53EC cc17bc      ldd    #6076              ; move_x
+53EF bd31a9      jsr    f_store
+53F2 cc17e0      ldd    #6112              ; target_y
+53F5 dd02        std    $02                ; temp_b
+53F7 cc17c0      ldd    #6080              ; move_y
+53FA bd31a9      jsr    f_store
+53FD cc17e4      ldd    #6116              ; target_zr
+5400 dd02        std    $02                ; temp_b
+5402 cc17c4      ldd    #6084              ; move_zr
+5405 bd31a9      jsr    f_store
 5408 ec60        ldd    0, s
 540A 1083004d    cmpd   #77
 540E 10260016    lbne   $5428
 5412 b61103      lda    abort_flag
-5415 bda567      jsr    $a567
+5415 bda567      jsr    not_byte
 5418 8100        cmpa   #0
 541A 1027000a    lbeq   $5428
 541E cc0002      ldd    #2
@@ -4420,19 +4421,19 @@ L5428:
 5437 bd7514      jsr    move_axes
 543A 3262        leas   2, s
 L543C:
-543C cc1192      ldd    #4498
-543F dd02        std    $02
+543C cc1192      ldd    #4498              ; axis_wanted_r
+543F dd02        std    $02                ; temp_b
 5441 8600        lda    #0
-5443 a79f1002    sta    [$1002]
+5443 a79f1002    sta    [temp_b]
 L5447:
 5447 bd3c5b      jsr    lcd_clear
-544A bd6cc9      jsr    $6cc9
+544A bd6cc9      jsr    empty_routine
 544D 7e5453      jmp    $5453
 L5450:
 5450 7e5165      jmp    $5165
 L5453:
 5453 3269        leas   9, s
-5455 39          rts    
+5455 39          rts
 
 ; ---- cmd_O_set_xy (5456)  from 9F82
 5456 327b        leas   -5, s
@@ -4443,17 +4444,17 @@ L5453:
 5462 8103        cmpa   #3
 5464 10260005    lbne   $546d
 5468 8600        lda    #0
-546A b7117e      sta    $117e
+546A b7117e      sta    shown_axis
 L546D:
-546D cc125c      ldd    #4700
-5470 dd02        std    $02
-5472 cc17dc      ldd    #6108
-5475 bd31a9      jsr    $31a9
-5478 cc126c      ldd    #4716
-547B dd02        std    $02
-547D cc17e0      ldd    #6112
-5480 bd31a9      jsr    $31a9
-5483 cca73a      ldd    #-22726
+546D cc125c      ldd    #4700              ; pos_x
+5470 dd02        std    $02                ; temp_b
+5472 cc17dc      ldd    #6108              ; target_x
+5475 bd31a9      jsr    f_store
+5478 cc126c      ldd    #4716              ; pos_y
+547B dd02        std    $02                ; temp_b
+547D cc17e0      ldd    #6112              ; target_y
+5480 bd31a9      jsr    f_store
+5483 cca73a      ldd    #-22726            ; "Enter new XY"
 5486 3406        pshs   a, b
 5488 bd3c76      jsr    lcd_line1
 548B 3262        leas   2, s
@@ -4467,68 +4468,68 @@ L5493:
 5498 bd42fd      jsr    read_float
 549B 3262        leas   2, s
 549D b61107      lda    number_ok
-54A0 bda567      jsr    $a567
+54A0 bda567      jsr    not_byte
 54A3 8100        cmpa   #0
 54A5 10270003    lbeq   $54ac
 54A9 7e554b      jmp    $554b
 L54AC:
-54AC cc2dc5      ldd    #11717
-54AF dd02        std    $02
-54B1 cc17a4      ldd    #6052
-54B4 bd317b      jsr    $317b
+54AC cc2dc5      ldd    #11717             ; keep_value_999
+54AF dd02        std    $02                ; temp_b
+54B1 cc17a4      ldd    #6052              ; float_value
+54B4 bd317b      jsr    f_compare
 54B7 1027002f    lbeq   $54ea
-54BB cc122c      ldd    #4652
-54BE dd02        std    $02
-54C0 cc17a4      ldd    #6052
-54C3 bd317b      jsr    $317b
+54BB cc122c      ldd    #4652              ; set_min_x
+54BE dd02        std    $02                ; temp_b
+54C0 cc17a4      ldd    #6052              ; float_value
+54C3 bd317b      jsr    f_compare
 54C6 102c0003    lbge   $54cd
 54CA 7e554b      jmp    $554b
 L54CD:
-54CD cc1230      ldd    #4656
-54D0 dd02        std    $02
-54D2 cc17a4      ldd    #6052
-54D5 bd317b      jsr    $317b
+54CD cc1230      ldd    #4656              ; max_x
+54D0 dd02        std    $02                ; temp_b
+54D2 cc17a4      ldd    #6052              ; float_value
+54D5 bd317b      jsr    f_compare
 54D8 102f0003    lble   $54df
 54DC 7e554b      jmp    $554b
 L54DF:
-54DF cc17a4      ldd    #6052
-54E2 dd02        std    $02
-54E4 cc17dc      ldd    #6108
-54E7 bd31a9      jsr    $31a9
+54DF cc17a4      ldd    #6052              ; float_value
+54E2 dd02        std    $02                ; temp_b
+54E4 cc17dc      ldd    #6108              ; target_x
+54E7 bd31a9      jsr    f_store
 L54EA:
 54EA cc001e      ldd    #30
 54ED 3406        pshs   a, b
 54EF bd42fd      jsr    read_float
 54F2 3262        leas   2, s
 54F4 b61107      lda    number_ok
-54F7 bda567      jsr    $a567
+54F7 bda567      jsr    not_byte
 54FA 8100        cmpa   #0
 54FC 10270003    lbeq   $5503
 5500 7e554b      jmp    $554b
 L5503:
-5503 cc2dc5      ldd    #11717
-5506 dd02        std    $02
-5508 cc17a4      ldd    #6052
-550B bd317b      jsr    $317b
+5503 cc2dc5      ldd    #11717             ; keep_value_999
+5506 dd02        std    $02                ; temp_b
+5508 cc17a4      ldd    #6052              ; float_value
+550B bd317b      jsr    f_compare
 550E 1027002f    lbeq   $5541
-5512 cc1234      ldd    #4660
-5515 dd02        std    $02
-5517 cc17a4      ldd    #6052
-551A bd317b      jsr    $317b
+5512 cc1234      ldd    #4660              ; set_min_y
+5515 dd02        std    $02                ; temp_b
+5517 cc17a4      ldd    #6052              ; float_value
+551A bd317b      jsr    f_compare
 551D 102c0003    lbge   $5524
 5521 7e554b      jmp    $554b
 L5524:
-5524 cc1238      ldd    #4664
-5527 dd02        std    $02
-5529 cc17a4      ldd    #6052
-552C bd317b      jsr    $317b
+5524 cc1238      ldd    #4664              ; max_y
+5527 dd02        std    $02                ; temp_b
+5529 cc17a4      ldd    #6052              ; float_value
+552C bd317b      jsr    f_compare
 552F 102f0003    lble   $5536
 5533 7e554b      jmp    $554b
 L5536:
-5536 cc17a4      ldd    #6052
-5539 dd02        std    $02
-553B cc17e0      ldd    #6112
-553E bd31a9      jsr    $31a9
+5536 cc17a4      ldd    #6052              ; float_value
+5539 dd02        std    $02                ; temp_b
+553B cc17e0      ldd    #6112              ; target_y
+553E bd31a9      jsr    f_store
 L5541:
 5541 8601        lda    #1
 5543 a760        sta    0, s
@@ -4540,42 +4541,42 @@ L554B:
 554D 8100        cmpa   #0
 554F 10270057    lbeq   $55aa
 5553 bd6ee2      jsr    counts_to_position
-5556 cc125c      ldd    #4700
-5559 dd02        std    $02
-555B cc183c      ldd    #6204
+5556 cc125c      ldd    #4700              ; pos_x
+5559 dd02        std    $02                ; temp_b
+555B cc183c      ldd    #6204              ; offset_x
 555E bd3115      jsr    f_add
-5561 dd02        std    $02
+5561 dd02        std    $02                ; temp_b
 5563 1f40        tfr    s, d
 5565 c30001      addd   #1
-5568 bd31a9      jsr    $31a9
-556B cc17dc      ldd    #6108
-556E dd02        std    $02
+5568 bd31a9      jsr    f_store
+556B cc17dc      ldd    #6108              ; target_x
+556E dd02        std    $02                ; temp_b
 5570 1f40        tfr    s, d
 5572 c30001      addd   #1
 5575 bd3126      jsr    f_sub
-5578 dd02        std    $02
-557A cc183c      ldd    #6204
-557D bd31a9      jsr    $31a9
-5580 cc126c      ldd    #4716
-5583 dd02        std    $02
-5585 cc1840      ldd    #6208
+5578 dd02        std    $02                ; temp_b
+557A cc183c      ldd    #6204              ; offset_x
+557D bd31a9      jsr    f_store
+5580 cc126c      ldd    #4716              ; pos_y
+5583 dd02        std    $02                ; temp_b
+5585 cc1840      ldd    #6208              ; offset_y
 5588 bd3115      jsr    f_add
-558B dd02        std    $02
+558B dd02        std    $02                ; temp_b
 558D 1f40        tfr    s, d
 558F c30001      addd   #1
-5592 bd31a9      jsr    $31a9
-5595 cc17e0      ldd    #6112
-5598 dd02        std    $02
+5592 bd31a9      jsr    f_store
+5595 cc17e0      ldd    #6112              ; target_y
+5598 dd02        std    $02                ; temp_b
 559A 1f40        tfr    s, d
 559C c30001      addd   #1
 559F bd3126      jsr    f_sub
-55A2 dd02        std    $02
-55A4 cc1840      ldd    #6208
-55A7 bd31a9      jsr    $31a9
+55A2 dd02        std    $02                ; temp_b
+55A4 cc1840      ldd    #6208              ; offset_y
+55A7 bd31a9      jsr    f_store
 L55AA:
-55AA bd6cce      jsr    $6cce
+55AA bd6cce      jsr    lcd_clear_all
 55AD 3265        leas   5, s
-55AF 39          rts    
+55AF 39          rts
 
 ; ---- cmd_e_set_z (55B0)  from 9F97
 55B0 3279        leas   -7, s
@@ -4584,11 +4585,11 @@ L55AA:
 55B6 cc0020      ldd    #32
 55B9 ed60        std    0, s
 55BB bd3c5b      jsr    lcd_clear
-55BE cc127c      ldd    #4732
-55C1 dd02        std    $02
-55C3 cc17e4      ldd    #6116
-55C6 bd31a9      jsr    $31a9
-55C9 cca747      ldd    #-22713
+55BE cc127c      ldd    #4732              ; pos_zr
+55C1 dd02        std    $02                ; temp_b
+55C3 cc17e4      ldd    #6116              ; target_zr
+55C6 bd31a9      jsr    f_store
+55C9 cca747      ldd    #-22713            ; "  Enter new :"
 55CC 3406        pshs   a, b
 55CE bd3c76      jsr    lcd_line1
 55D1 3262        leas   2, s
@@ -4599,14 +4600,14 @@ L55D6:
 L55D9:
 55D9 cc005a      ldd    #90
 55DC ed60        std    0, s
-55DE cc123c      ldd    #4668
-55E1 dd02        std    $02
-55E3 cc2dab      ldd    #11691
-55E6 bd31a9      jsr    $31a9
-55E9 cc1240      ldd    #4672
-55EC dd02        std    $02
-55EE cc2daf      ldd    #11695
-55F1 bd31a9      jsr    $31a9
+55DE cc123c      ldd    #4668              ; min_z
+55E1 dd02        std    $02                ; temp_b
+55E3 cc2dab      ldd    #11691             ; limit_low
+55E6 bd31a9      jsr    f_store
+55E9 cc1240      ldd    #4672              ; max_z
+55EC dd02        std    $02                ; temp_b
+55EE cc2daf      ldd    #11695             ; limit_high
+55F1 bd31a9      jsr    f_store
 55F4 ec60        ldd    0, s
 55F6 3406        pshs   a, b
 55F8 cc0011      ldd    #17
@@ -4617,32 +4618,32 @@ L55D9:
 5605 3406        pshs   a, b
 5607 bd42fd      jsr    read_float
 560A 3262        leas   2, s
-560C cc2dc5      ldd    #11717
-560F dd02        std    $02
-5611 cc17a4      ldd    #6052
-5614 bd317b      jsr    $317b
+560C cc2dc5      ldd    #11717             ; keep_value_999
+560F dd02        std    $02                ; temp_b
+5611 cc17a4      ldd    #6052              ; float_value
+5614 bd317b      jsr    f_compare
 5617 10270038    lbeq   $5653
-561B cc2dab      ldd    #11691
-561E dd02        std    $02
-5620 cc17a4      ldd    #6052
-5623 bd317b      jsr    $317b
+561B cc2dab      ldd    #11691             ; limit_low
+561E dd02        std    $02                ; temp_b
+5620 cc17a4      ldd    #6052              ; float_value
+5623 bd317b      jsr    f_compare
 5626 102c0003    lbge   $562d
 562A 7e565d      jmp    $565d
 L562D:
-562D cc2daf      ldd    #11695
-5630 dd02        std    $02
-5632 cc17a4      ldd    #6052
-5635 bd317b      jsr    $317b
+562D cc2daf      ldd    #11695             ; limit_high
+5630 dd02        std    $02                ; temp_b
+5632 cc17a4      ldd    #6052              ; float_value
+5635 bd317b      jsr    f_compare
 5638 102f0003    lble   $563f
 563C 7e565d      jmp    $565d
 L563F:
 563F b61107      lda    number_ok
 5642 8100        cmpa   #0
 5644 1027000b    lbeq   $5653
-5648 cc17a4      ldd    #6052
-564B dd02        std    $02
-564D cc17e4      ldd    #6116
-5650 bd31a9      jsr    $31a9
+5648 cc17a4      ldd    #6052              ; float_value
+564B dd02        std    $02                ; temp_b
+564D cc17e4      ldd    #6116              ; target_zr
+5650 bd31a9      jsr    f_store
 L5653:
 5653 8601        lda    #1
 5655 a762        sta    2, s
@@ -4654,26 +4655,26 @@ L565D:
 565F 8100        cmpa   #0
 5661 1027002d    lbeq   $5692
 5665 bd6ee2      jsr    counts_to_position
-5668 cc127c      ldd    #4732
-566B dd02        std    $02
-566D cc1844      ldd    #6212
+5668 cc127c      ldd    #4732              ; pos_zr
+566B dd02        std    $02                ; temp_b
+566D cc1844      ldd    #6212              ; offset_zr
 5670 bd3115      jsr    f_add
-5673 dd02        std    $02
+5673 dd02        std    $02                ; temp_b
 5675 1f40        tfr    s, d
 5677 c30003      addd   #3
-567A bd31a9      jsr    $31a9
-567D cc17e4      ldd    #6116
-5680 dd02        std    $02
+567A bd31a9      jsr    f_store
+567D cc17e4      ldd    #6116              ; target_zr
+5680 dd02        std    $02                ; temp_b
 5682 1f40        tfr    s, d
 5684 c30003      addd   #3
 5687 bd3126      jsr    f_sub
-568A dd02        std    $02
-568C cc1844      ldd    #6212
-568F bd31a9      jsr    $31a9
+568A dd02        std    $02                ; temp_b
+568C cc1844      ldd    #6212              ; offset_zr
+568F bd31a9      jsr    f_store
 L5692:
-5692 bd6cce      jsr    $6cce
+5692 bd6cce      jsr    lcd_clear_all
 5695 3267        leas   7, s
-5697 39          rts    
+5697 39          rts
 
 ; ---- cmd_m_set_r (5698)  from 9F9D
 5698 3279        leas   -7, s
@@ -4682,11 +4683,11 @@ L5692:
 569E cc0020      ldd    #32
 56A1 ed60        std    0, s
 56A3 bd3c5b      jsr    lcd_clear
-56A6 cc127c      ldd    #4732
-56A9 dd02        std    $02
-56AB cc17e4      ldd    #6116
-56AE bd31a9      jsr    $31a9
-56B1 cca755      ldd    #-22699
+56A6 cc127c      ldd    #4732              ; pos_zr
+56A9 dd02        std    $02                ; temp_b
+56AB cc17e4      ldd    #6116              ; target_zr
+56AE bd31a9      jsr    f_store
+56B1 cca755      ldd    #-22699            ; "  Enter new :"
 56B4 3406        pshs   a, b
 56B6 bd3c76      jsr    lcd_line1
 56B9 3262        leas   2, s
@@ -4697,14 +4698,14 @@ L56BE:
 L56C1:
 56C1 cc0052      ldd    #82
 56C4 ed60        std    0, s
-56C6 cc1244      ldd    #4676
-56C9 dd02        std    $02
-56CB cc2dab      ldd    #11691
-56CE bd31a9      jsr    $31a9
-56D1 cc1248      ldd    #4680
-56D4 dd02        std    $02
-56D6 cc2daf      ldd    #11695
-56D9 bd31a9      jsr    $31a9
+56C6 cc1244      ldd    #4676              ; min_r
+56C9 dd02        std    $02                ; temp_b
+56CB cc2dab      ldd    #11691             ; limit_low
+56CE bd31a9      jsr    f_store
+56D1 cc1248      ldd    #4680              ; max_r
+56D4 dd02        std    $02                ; temp_b
+56D6 cc2daf      ldd    #11695             ; limit_high
+56D9 bd31a9      jsr    f_store
 56DC ec60        ldd    0, s
 56DE 3406        pshs   a, b
 56E0 cc0011      ldd    #17
@@ -4715,32 +4716,32 @@ L56C1:
 56ED 3406        pshs   a, b
 56EF bd42fd      jsr    read_float
 56F2 3262        leas   2, s
-56F4 cc2dc5      ldd    #11717
-56F7 dd02        std    $02
-56F9 cc17a4      ldd    #6052
-56FC bd317b      jsr    $317b
+56F4 cc2dc5      ldd    #11717             ; keep_value_999
+56F7 dd02        std    $02                ; temp_b
+56F9 cc17a4      ldd    #6052              ; float_value
+56FC bd317b      jsr    f_compare
 56FF 10270038    lbeq   $573b
-5703 cc2dab      ldd    #11691
-5706 dd02        std    $02
-5708 cc17a4      ldd    #6052
-570B bd317b      jsr    $317b
+5703 cc2dab      ldd    #11691             ; limit_low
+5706 dd02        std    $02                ; temp_b
+5708 cc17a4      ldd    #6052              ; float_value
+570B bd317b      jsr    f_compare
 570E 102c0003    lbge   $5715
 5712 7e5745      jmp    $5745
 L5715:
-5715 cc2daf      ldd    #11695
-5718 dd02        std    $02
-571A cc17a4      ldd    #6052
-571D bd317b      jsr    $317b
+5715 cc2daf      ldd    #11695             ; limit_high
+5718 dd02        std    $02                ; temp_b
+571A cc17a4      ldd    #6052              ; float_value
+571D bd317b      jsr    f_compare
 5720 102f0003    lble   $5727
 5724 7e5745      jmp    $5745
 L5727:
 5727 b61107      lda    number_ok
 572A 8100        cmpa   #0
 572C 1027000b    lbeq   $573b
-5730 cc17a4      ldd    #6052
-5733 dd02        std    $02
-5735 cc17e4      ldd    #6116
-5738 bd31a9      jsr    $31a9
+5730 cc17a4      ldd    #6052              ; float_value
+5733 dd02        std    $02                ; temp_b
+5735 cc17e4      ldd    #6116              ; target_zr
+5738 bd31a9      jsr    f_store
 L573B:
 573B 8601        lda    #1
 573D a762        sta    2, s
@@ -4752,66 +4753,66 @@ L5745:
 5747 8100        cmpa   #0
 5749 1027002d    lbeq   $577a
 574D bd6ee2      jsr    counts_to_position
-5750 cc127c      ldd    #4732
-5753 dd02        std    $02
-5755 cc1844      ldd    #6212
+5750 cc127c      ldd    #4732              ; pos_zr
+5753 dd02        std    $02                ; temp_b
+5755 cc1844      ldd    #6212              ; offset_zr
 5758 bd3115      jsr    f_add
-575B dd02        std    $02
+575B dd02        std    $02                ; temp_b
 575D 1f40        tfr    s, d
 575F c30003      addd   #3
-5762 bd31a9      jsr    $31a9
-5765 cc17e4      ldd    #6116
-5768 dd02        std    $02
+5762 bd31a9      jsr    f_store
+5765 cc17e4      ldd    #6116              ; target_zr
+5768 dd02        std    $02                ; temp_b
 576A 1f40        tfr    s, d
 576C c30003      addd   #3
 576F bd3126      jsr    f_sub
-5772 dd02        std    $02
-5774 cc1844      ldd    #6212
-5777 bd31a9      jsr    $31a9
+5772 dd02        std    $02                ; temp_b
+5774 cc1844      ldd    #6212              ; offset_zr
+5777 bd31a9      jsr    f_store
 L577A:
-577A bd6cce      jsr    $6cce
+577A bd6cce      jsr    lcd_clear_all
 577D 3267        leas   7, s
-577F 39          rts    
+577F 39          rts
 
 ; ---- cmd_L_backlash_xy (5780)  from 9FC7
 5780 327c        leas   -4, s
 5782 bd6ee2      jsr    counts_to_position
-5785 cc125c      ldd    #4700
-5788 dd02        std    $02
-578A cc17dc      ldd    #6108
-578D bd31a9      jsr    $31a9
-5790 cc126c      ldd    #4716
-5793 dd02        std    $02
-5795 cc17e0      ldd    #6112
-5798 bd31a9      jsr    $31a9
-579B cc1830      ldd    #6192
-579E dd02        std    $02
-57A0 cc125c      ldd    #4700
+5785 cc125c      ldd    #4700              ; pos_x
+5788 dd02        std    $02                ; temp_b
+578A cc17dc      ldd    #6108              ; target_x
+578D bd31a9      jsr    f_store
+5790 cc126c      ldd    #4716              ; pos_y
+5793 dd02        std    $02                ; temp_b
+5795 cc17e0      ldd    #6112              ; target_y
+5798 bd31a9      jsr    f_store
+579B cc1830      ldd    #6192              ; backlash_xy
+579E dd02        std    $02                ; temp_b
+57A0 cc125c      ldd    #4700              ; pos_x
 57A3 bd3126      jsr    f_sub
-57A6 dd02        std    $02
-57A8 cc17bc      ldd    #6076
-57AB bd31a9      jsr    $31a9
-57AE cc1830      ldd    #6192
-57B1 dd02        std    $02
-57B3 cc126c      ldd    #4716
+57A6 dd02        std    $02                ; temp_b
+57A8 cc17bc      ldd    #6076              ; move_x
+57AB bd31a9      jsr    f_store
+57AE cc1830      ldd    #6192              ; backlash_xy
+57B1 dd02        std    $02                ; temp_b
+57B3 cc126c      ldd    #4716              ; pos_y
 57B6 bd3126      jsr    f_sub
-57B9 dd02        std    $02
-57BB cc17c0      ldd    #6080
-57BE bd31a9      jsr    $31a9
+57B9 dd02        std    $02                ; temp_b
+57BB cc17c0      ldd    #6080              ; move_y
+57BE bd31a9      jsr    f_store
 57C1 cc0001      ldd    #1
 57C4 3406        pshs   a, b
 57C6 bd7514      jsr    move_axes
 57C9 3262        leas   2, s
-57CB cc17dc      ldd    #6108
-57CE dd02        std    $02
-57D0 cc17bc      ldd    #6076
-57D3 bd31a9      jsr    $31a9
-57D6 cc17e0      ldd    #6112
-57D9 dd02        std    $02
-57DB cc17c0      ldd    #6080
-57DE bd31a9      jsr    $31a9
+57CB cc17dc      ldd    #6108              ; target_x
+57CE dd02        std    $02                ; temp_b
+57D0 cc17bc      ldd    #6076              ; move_x
+57D3 bd31a9      jsr    f_store
+57D6 cc17e0      ldd    #6112              ; target_y
+57D9 dd02        std    $02                ; temp_b
+57DB cc17c0      ldd    #6080              ; move_y
+57DE bd31a9      jsr    f_store
 57E1 b61103      lda    abort_flag
-57E4 bda567      jsr    $a567
+57E4 bda567      jsr    not_byte
 57E7 8100        cmpa   #0
 57E9 1027000a    lbeq   $57f7
 57ED cc0002      ldd    #2
@@ -4819,9 +4820,9 @@ L577A:
 57F2 bd7514      jsr    move_axes
 57F5 3262        leas   2, s
 L57F7:
-57F7 bd6cc9      jsr    $6cc9
+57F7 bd6cc9      jsr    empty_routine
 57FA 3264        leas   4, s
-57FC 39          rts    
+57FC 39          rts
 
 ; ---- cmd_w_backlash_xyz (57FD)  from 9FD9
 57FD 327c        leas   -4, s
@@ -4829,62 +4830,62 @@ L57F7:
 5802 fc11e2      ldd    axes_type
 5805 10830001    cmpd   #1
 5809 102f000b    lble   $5818
-580D cc1191      ldd    #4497
-5810 dd02        std    $02
+580D cc1191      ldd    #4497              ; axis_wanted_z
+5810 dd02        std    $02                ; temp_b
 5812 8601        lda    #1
-5814 a79f1002    sta    [$1002]
+5814 a79f1002    sta    [temp_b]
 L5818:
-5818 cc125c      ldd    #4700
-581B dd02        std    $02
-581D cc17dc      ldd    #6108
-5820 bd31a9      jsr    $31a9
-5823 cc126c      ldd    #4716
-5826 dd02        std    $02
-5828 cc17e0      ldd    #6112
-582B bd31a9      jsr    $31a9
-582E cc127c      ldd    #4732
-5831 dd02        std    $02
-5833 cc17e4      ldd    #6116
-5836 bd31a9      jsr    $31a9
-5839 cc1830      ldd    #6192
-583C dd02        std    $02
-583E cc125c      ldd    #4700
+5818 cc125c      ldd    #4700              ; pos_x
+581B dd02        std    $02                ; temp_b
+581D cc17dc      ldd    #6108              ; target_x
+5820 bd31a9      jsr    f_store
+5823 cc126c      ldd    #4716              ; pos_y
+5826 dd02        std    $02                ; temp_b
+5828 cc17e0      ldd    #6112              ; target_y
+582B bd31a9      jsr    f_store
+582E cc127c      ldd    #4732              ; pos_zr
+5831 dd02        std    $02                ; temp_b
+5833 cc17e4      ldd    #6116              ; target_zr
+5836 bd31a9      jsr    f_store
+5839 cc1830      ldd    #6192              ; backlash_xy
+583C dd02        std    $02                ; temp_b
+583E cc125c      ldd    #4700              ; pos_x
 5841 bd3126      jsr    f_sub
-5844 dd02        std    $02
-5846 cc17bc      ldd    #6076
-5849 bd31a9      jsr    $31a9
-584C cc1830      ldd    #6192
-584F dd02        std    $02
-5851 cc126c      ldd    #4716
+5844 dd02        std    $02                ; temp_b
+5846 cc17bc      ldd    #6076              ; move_x
+5849 bd31a9      jsr    f_store
+584C cc1830      ldd    #6192              ; backlash_xy
+584F dd02        std    $02                ; temp_b
+5851 cc126c      ldd    #4716              ; pos_y
 5854 bd3126      jsr    f_sub
-5857 dd02        std    $02
-5859 cc17c0      ldd    #6080
-585C bd31a9      jsr    $31a9
-585F cc121c      ldd    #4636
-5862 dd02        std    $02
-5864 cc127c      ldd    #4732
+5857 dd02        std    $02                ; temp_b
+5859 cc17c0      ldd    #6080              ; move_y
+585C bd31a9      jsr    f_store
+585F cc121c      ldd    #4636              ; backlash_z
+5862 dd02        std    $02                ; temp_b
+5864 cc127c      ldd    #4732              ; pos_zr
 5867 bd3126      jsr    f_sub
-586A dd02        std    $02
-586C cc17c4      ldd    #6084
-586F bd31a9      jsr    $31a9
+586A dd02        std    $02                ; temp_b
+586C cc17c4      ldd    #6084              ; move_zr
+586F bd31a9      jsr    f_store
 5872 cc0001      ldd    #1
 5875 3406        pshs   a, b
 5877 bd7514      jsr    move_axes
 587A 3262        leas   2, s
-587C cc17dc      ldd    #6108
-587F dd02        std    $02
-5881 cc17bc      ldd    #6076
-5884 bd31a9      jsr    $31a9
-5887 cc17e0      ldd    #6112
-588A dd02        std    $02
-588C cc17c0      ldd    #6080
-588F bd31a9      jsr    $31a9
-5892 cc17e4      ldd    #6116
-5895 dd02        std    $02
-5897 cc17c4      ldd    #6084
-589A bd31a9      jsr    $31a9
+587C cc17dc      ldd    #6108              ; target_x
+587F dd02        std    $02                ; temp_b
+5881 cc17bc      ldd    #6076              ; move_x
+5884 bd31a9      jsr    f_store
+5887 cc17e0      ldd    #6112              ; target_y
+588A dd02        std    $02                ; temp_b
+588C cc17c0      ldd    #6080              ; move_y
+588F bd31a9      jsr    f_store
+5892 cc17e4      ldd    #6116              ; target_zr
+5895 dd02        std    $02                ; temp_b
+5897 cc17c4      ldd    #6084              ; move_zr
+589A bd31a9      jsr    f_store
 589D b61103      lda    abort_flag
-58A0 bda567      jsr    $a567
+58A0 bda567      jsr    not_byte
 58A3 8100        cmpa   #0
 58A5 1027000a    lbeq   $58b3
 58A9 cc0002      ldd    #2
@@ -4892,13 +4893,13 @@ L5818:
 58AE bd7514      jsr    move_axes
 58B1 3262        leas   2, s
 L58B3:
-58B3 bd6cc9      jsr    $6cc9
-58B6 cc1191      ldd    #4497
-58B9 dd02        std    $02
+58B3 bd6cc9      jsr    empty_routine
+58B6 cc1191      ldd    #4497              ; axis_wanted_z
+58B9 dd02        std    $02                ; temp_b
 58BB 8600        lda    #0
-58BD a79f1002    sta    [$1002]
+58BD a79f1002    sta    [temp_b]
 58C1 3264        leas   4, s
-58C3 39          rts    
+58C3 39          rts
 
 ; ---- cmd_v_backlash_xyr (58C4)  from 9FD3
 58C4 327c        leas   -4, s
@@ -4906,75 +4907,75 @@ L58B3:
 58C9 fc11e2      ldd    axes_type
 58CC 10830001    cmpd   #1
 58D0 102f000b    lble   $58df
-58D4 cc1192      ldd    #4498
-58D7 dd02        std    $02
+58D4 cc1192      ldd    #4498              ; axis_wanted_r
+58D7 dd02        std    $02                ; temp_b
 58D9 8601        lda    #1
-58DB a79f1002    sta    [$1002]
+58DB a79f1002    sta    [temp_b]
 L58DF:
-58DF cc125c      ldd    #4700
-58E2 dd02        std    $02
-58E4 cc17dc      ldd    #6108
-58E7 bd31a9      jsr    $31a9
-58EA cc126c      ldd    #4716
-58ED dd02        std    $02
-58EF cc17e0      ldd    #6112
-58F2 bd31a9      jsr    $31a9
-58F5 cc127c      ldd    #4732
-58F8 dd02        std    $02
-58FA cc17e4      ldd    #6116
-58FD bd31a9      jsr    $31a9
-5900 cc1830      ldd    #6192
-5903 dd02        std    $02
-5905 cc125c      ldd    #4700
+58DF cc125c      ldd    #4700              ; pos_x
+58E2 dd02        std    $02                ; temp_b
+58E4 cc17dc      ldd    #6108              ; target_x
+58E7 bd31a9      jsr    f_store
+58EA cc126c      ldd    #4716              ; pos_y
+58ED dd02        std    $02                ; temp_b
+58EF cc17e0      ldd    #6112              ; target_y
+58F2 bd31a9      jsr    f_store
+58F5 cc127c      ldd    #4732              ; pos_zr
+58F8 dd02        std    $02                ; temp_b
+58FA cc17e4      ldd    #6116              ; target_zr
+58FD bd31a9      jsr    f_store
+5900 cc1830      ldd    #6192              ; backlash_xy
+5903 dd02        std    $02                ; temp_b
+5905 cc125c      ldd    #4700              ; pos_x
 5908 bd3126      jsr    f_sub
-590B dd02        std    $02
-590D cc17bc      ldd    #6076
-5910 bd31a9      jsr    $31a9
-5913 cc1830      ldd    #6192
-5916 dd02        std    $02
-5918 cc126c      ldd    #4716
+590B dd02        std    $02                ; temp_b
+590D cc17bc      ldd    #6076              ; move_x
+5910 bd31a9      jsr    f_store
+5913 cc1830      ldd    #6192              ; backlash_xy
+5916 dd02        std    $02                ; temp_b
+5918 cc126c      ldd    #4716              ; pos_y
 591B bd3126      jsr    f_sub
-591E dd02        std    $02
-5920 cc17c0      ldd    #6080
-5923 bd31a9      jsr    $31a9
-5926 cc12e0      ldd    #4832
-5929 dd02        std    $02
-592B cc127c      ldd    #4732
+591E dd02        std    $02                ; temp_b
+5920 cc17c0      ldd    #6080              ; move_y
+5923 bd31a9      jsr    f_store
+5926 cc12e0      ldd    #4832              ; backlash_r
+5929 dd02        std    $02                ; temp_b
+592B cc127c      ldd    #4732              ; pos_zr
 592E bd3126      jsr    f_sub
-5931 dd02        std    $02
-5933 cc17c4      ldd    #6084
-5936 bd31a9      jsr    $31a9
-5939 cc17fc      ldd    #6140
-593C dd02        std    $02
-593E cc17c4      ldd    #6084
-5941 bd317b      jsr    $317b
+5931 dd02        std    $02                ; temp_b
+5933 cc17c4      ldd    #6084              ; move_zr
+5936 bd31a9      jsr    f_store
+5939 cc17fc      ldd    #6140              ; f_zero
+593C dd02        std    $02                ; temp_b
+593E cc17c4      ldd    #6084              ; move_zr
+5941 bd317b      jsr    f_compare
 5944 102c0013    lbge   $595b
-5948 cc1888      ldd    #6280
-594B dd02        std    $02
-594D cc17c4      ldd    #6084
+5948 cc1888      ldd    #6280              ; full_turn
+594B dd02        std    $02                ; temp_b
+594D cc17c4      ldd    #6084              ; move_zr
 5950 bd3115      jsr    f_add
-5953 dd02        std    $02
-5955 cc17c4      ldd    #6084
-5958 bd31a9      jsr    $31a9
+5953 dd02        std    $02                ; temp_b
+5955 cc17c4      ldd    #6084              ; move_zr
+5958 bd31a9      jsr    f_store
 L595B:
 595B cc0001      ldd    #1
 595E 3406        pshs   a, b
 5960 bd7514      jsr    move_axes
 5963 3262        leas   2, s
-5965 cc17dc      ldd    #6108
-5968 dd02        std    $02
-596A cc17bc      ldd    #6076
-596D bd31a9      jsr    $31a9
-5970 cc17e0      ldd    #6112
-5973 dd02        std    $02
-5975 cc17c0      ldd    #6080
-5978 bd31a9      jsr    $31a9
-597B cc17e4      ldd    #6116
-597E dd02        std    $02
-5980 cc17c4      ldd    #6084
-5983 bd31a9      jsr    $31a9
+5965 cc17dc      ldd    #6108              ; target_x
+5968 dd02        std    $02                ; temp_b
+596A cc17bc      ldd    #6076              ; move_x
+596D bd31a9      jsr    f_store
+5970 cc17e0      ldd    #6112              ; target_y
+5973 dd02        std    $02                ; temp_b
+5975 cc17c0      ldd    #6080              ; move_y
+5978 bd31a9      jsr    f_store
+597B cc17e4      ldd    #6116              ; target_zr
+597E dd02        std    $02                ; temp_b
+5980 cc17c4      ldd    #6084              ; move_zr
+5983 bd31a9      jsr    f_store
 5986 b61103      lda    abort_flag
-5989 bda567      jsr    $a567
+5989 bda567      jsr    not_byte
 598C 8100        cmpa   #0
 598E 1027000a    lbeq   $599c
 5992 cc0002      ldd    #2
@@ -4982,50 +4983,50 @@ L595B:
 5997 bd7514      jsr    move_axes
 599A 3262        leas   2, s
 L599C:
-599C bd6cc9      jsr    $6cc9
-599F cc1192      ldd    #4498
-59A2 dd02        std    $02
+599C bd6cc9      jsr    empty_routine
+599F cc1192      ldd    #4498              ; axis_wanted_r
+59A2 dd02        std    $02                ; temp_b
 59A4 8600        lda    #0
-59A6 a79f1002    sta    [$1002]
+59A6 a79f1002    sta    [temp_b]
 59AA 3264        leas   4, s
-59AC 39          rts    
+59AC 39          rts
 
 ; ---- cmd_x_backlash (59AD)  from 9FDF
 59AD 327c        leas   -4, s
 59AF bd6ee2      jsr    counts_to_position
-59B2 cc125c      ldd    #4700
-59B5 dd02        std    $02
-59B7 cc17dc      ldd    #6108
-59BA bd31a9      jsr    $31a9
-59BD cc126c      ldd    #4716
-59C0 dd02        std    $02
-59C2 cc17e0      ldd    #6112
-59C5 bd31a9      jsr    $31a9
-59C8 cc1830      ldd    #6192
-59CB dd02        std    $02
-59CD cc125c      ldd    #4700
+59B2 cc125c      ldd    #4700              ; pos_x
+59B5 dd02        std    $02                ; temp_b
+59B7 cc17dc      ldd    #6108              ; target_x
+59BA bd31a9      jsr    f_store
+59BD cc126c      ldd    #4716              ; pos_y
+59C0 dd02        std    $02                ; temp_b
+59C2 cc17e0      ldd    #6112              ; target_y
+59C5 bd31a9      jsr    f_store
+59C8 cc1830      ldd    #6192              ; backlash_xy
+59CB dd02        std    $02                ; temp_b
+59CD cc125c      ldd    #4700              ; pos_x
 59D0 bd3126      jsr    f_sub
-59D3 dd02        std    $02
-59D5 cc17bc      ldd    #6076
-59D8 bd31a9      jsr    $31a9
-59DB cc126c      ldd    #4716
-59DE dd02        std    $02
-59E0 cc17c0      ldd    #6080
-59E3 bd31a9      jsr    $31a9
+59D3 dd02        std    $02                ; temp_b
+59D5 cc17bc      ldd    #6076              ; move_x
+59D8 bd31a9      jsr    f_store
+59DB cc126c      ldd    #4716              ; pos_y
+59DE dd02        std    $02                ; temp_b
+59E0 cc17c0      ldd    #6080              ; move_y
+59E3 bd31a9      jsr    f_store
 59E6 cc0001      ldd    #1
 59E9 3406        pshs   a, b
 59EB bd7514      jsr    move_axes
 59EE 3262        leas   2, s
-59F0 cc17dc      ldd    #6108
-59F3 dd02        std    $02
-59F5 cc17bc      ldd    #6076
-59F8 bd31a9      jsr    $31a9
-59FB cc17e0      ldd    #6112
-59FE dd02        std    $02
-5A00 cc17c0      ldd    #6080
-5A03 bd31a9      jsr    $31a9
+59F0 cc17dc      ldd    #6108              ; target_x
+59F3 dd02        std    $02                ; temp_b
+59F5 cc17bc      ldd    #6076              ; move_x
+59F8 bd31a9      jsr    f_store
+59FB cc17e0      ldd    #6112              ; target_y
+59FE dd02        std    $02                ; temp_b
+5A00 cc17c0      ldd    #6080              ; move_y
+5A03 bd31a9      jsr    f_store
 5A06 b61103      lda    abort_flag
-5A09 bda567      jsr    $a567
+5A09 bda567      jsr    not_byte
 5A0C 8100        cmpa   #0
 5A0E 1027000a    lbeq   $5a1c
 5A12 cc0002      ldd    #2
@@ -5033,46 +5034,46 @@ L599C:
 5A17 bd7514      jsr    move_axes
 5A1A 3262        leas   2, s
 L5A1C:
-5A1C bd6cc9      jsr    $6cc9
+5A1C bd6cc9      jsr    empty_routine
 5A1F 3264        leas   4, s
-5A21 39          rts    
+5A21 39          rts
 
 ; ---- cmd_y_backlash (5A22)  from 9FE5
 5A22 327c        leas   -4, s
 5A24 bd6ee2      jsr    counts_to_position
-5A27 cc125c      ldd    #4700
-5A2A dd02        std    $02
-5A2C cc17dc      ldd    #6108
-5A2F bd31a9      jsr    $31a9
-5A32 cc126c      ldd    #4716
-5A35 dd02        std    $02
-5A37 cc17e0      ldd    #6112
-5A3A bd31a9      jsr    $31a9
-5A3D cc125c      ldd    #4700
-5A40 dd02        std    $02
-5A42 cc17bc      ldd    #6076
-5A45 bd31a9      jsr    $31a9
-5A48 cc1830      ldd    #6192
-5A4B dd02        std    $02
-5A4D cc126c      ldd    #4716
+5A27 cc125c      ldd    #4700              ; pos_x
+5A2A dd02        std    $02                ; temp_b
+5A2C cc17dc      ldd    #6108              ; target_x
+5A2F bd31a9      jsr    f_store
+5A32 cc126c      ldd    #4716              ; pos_y
+5A35 dd02        std    $02                ; temp_b
+5A37 cc17e0      ldd    #6112              ; target_y
+5A3A bd31a9      jsr    f_store
+5A3D cc125c      ldd    #4700              ; pos_x
+5A40 dd02        std    $02                ; temp_b
+5A42 cc17bc      ldd    #6076              ; move_x
+5A45 bd31a9      jsr    f_store
+5A48 cc1830      ldd    #6192              ; backlash_xy
+5A4B dd02        std    $02                ; temp_b
+5A4D cc126c      ldd    #4716              ; pos_y
 5A50 bd3126      jsr    f_sub
-5A53 dd02        std    $02
-5A55 cc17c0      ldd    #6080
-5A58 bd31a9      jsr    $31a9
+5A53 dd02        std    $02                ; temp_b
+5A55 cc17c0      ldd    #6080              ; move_y
+5A58 bd31a9      jsr    f_store
 5A5B cc0001      ldd    #1
 5A5E 3406        pshs   a, b
 5A60 bd7514      jsr    move_axes
 5A63 3262        leas   2, s
-5A65 cc17dc      ldd    #6108
-5A68 dd02        std    $02
-5A6A cc17bc      ldd    #6076
-5A6D bd31a9      jsr    $31a9
-5A70 cc17e0      ldd    #6112
-5A73 dd02        std    $02
-5A75 cc17c0      ldd    #6080
-5A78 bd31a9      jsr    $31a9
+5A65 cc17dc      ldd    #6108              ; target_x
+5A68 dd02        std    $02                ; temp_b
+5A6A cc17bc      ldd    #6076              ; move_x
+5A6D bd31a9      jsr    f_store
+5A70 cc17e0      ldd    #6112              ; target_y
+5A73 dd02        std    $02                ; temp_b
+5A75 cc17c0      ldd    #6080              ; move_y
+5A78 bd31a9      jsr    f_store
 5A7B b61103      lda    abort_flag
-5A7E bda567      jsr    $a567
+5A7E bda567      jsr    not_byte
 5A81 8100        cmpa   #0
 5A83 1027000a    lbeq   $5a91
 5A87 cc0002      ldd    #2
@@ -5080,9 +5081,9 @@ L5A1C:
 5A8C bd7514      jsr    move_axes
 5A8F 3262        leas   2, s
 L5A91:
-5A91 bd6cc9      jsr    $6cc9
+5A91 bd6cc9      jsr    empty_routine
 5A94 3264        leas   4, s
-5A96 39          rts    
+5A96 39          rts
 
 ; ---- cmd_z_backlash (5A97)  from 9FEB
 5A97 327c        leas   -4, s
@@ -5090,56 +5091,56 @@ L5A91:
 5A9C fc11e2      ldd    axes_type
 5A9F 10830001    cmpd   #1
 5AA3 102f000b    lble   $5ab2
-5AA7 cc1191      ldd    #4497
-5AAA dd02        std    $02
+5AA7 cc1191      ldd    #4497              ; axis_wanted_z
+5AAA dd02        std    $02                ; temp_b
 5AAC 8601        lda    #1
-5AAE a79f1002    sta    [$1002]
+5AAE a79f1002    sta    [temp_b]
 L5AB2:
-5AB2 cc125c      ldd    #4700
-5AB5 dd02        std    $02
-5AB7 cc17dc      ldd    #6108
-5ABA bd31a9      jsr    $31a9
-5ABD cc126c      ldd    #4716
-5AC0 dd02        std    $02
-5AC2 cc17e0      ldd    #6112
-5AC5 bd31a9      jsr    $31a9
-5AC8 cc127c      ldd    #4732
-5ACB dd02        std    $02
-5ACD cc17e4      ldd    #6116
-5AD0 bd31a9      jsr    $31a9
-5AD3 cc125c      ldd    #4700
-5AD6 dd02        std    $02
-5AD8 cc17bc      ldd    #6076
-5ADB bd31a9      jsr    $31a9
-5ADE cc126c      ldd    #4716
-5AE1 dd02        std    $02
-5AE3 cc17c0      ldd    #6080
-5AE6 bd31a9      jsr    $31a9
-5AE9 cc121c      ldd    #4636
-5AEC dd02        std    $02
-5AEE cc127c      ldd    #4732
+5AB2 cc125c      ldd    #4700              ; pos_x
+5AB5 dd02        std    $02                ; temp_b
+5AB7 cc17dc      ldd    #6108              ; target_x
+5ABA bd31a9      jsr    f_store
+5ABD cc126c      ldd    #4716              ; pos_y
+5AC0 dd02        std    $02                ; temp_b
+5AC2 cc17e0      ldd    #6112              ; target_y
+5AC5 bd31a9      jsr    f_store
+5AC8 cc127c      ldd    #4732              ; pos_zr
+5ACB dd02        std    $02                ; temp_b
+5ACD cc17e4      ldd    #6116              ; target_zr
+5AD0 bd31a9      jsr    f_store
+5AD3 cc125c      ldd    #4700              ; pos_x
+5AD6 dd02        std    $02                ; temp_b
+5AD8 cc17bc      ldd    #6076              ; move_x
+5ADB bd31a9      jsr    f_store
+5ADE cc126c      ldd    #4716              ; pos_y
+5AE1 dd02        std    $02                ; temp_b
+5AE3 cc17c0      ldd    #6080              ; move_y
+5AE6 bd31a9      jsr    f_store
+5AE9 cc121c      ldd    #4636              ; backlash_z
+5AEC dd02        std    $02                ; temp_b
+5AEE cc127c      ldd    #4732              ; pos_zr
 5AF1 bd3126      jsr    f_sub
-5AF4 dd02        std    $02
-5AF6 cc17c4      ldd    #6084
-5AF9 bd31a9      jsr    $31a9
+5AF4 dd02        std    $02                ; temp_b
+5AF6 cc17c4      ldd    #6084              ; move_zr
+5AF9 bd31a9      jsr    f_store
 5AFC cc0001      ldd    #1
 5AFF 3406        pshs   a, b
 5B01 bd7514      jsr    move_axes
 5B04 3262        leas   2, s
-5B06 cc17dc      ldd    #6108
-5B09 dd02        std    $02
-5B0B cc17bc      ldd    #6076
-5B0E bd31a9      jsr    $31a9
-5B11 cc17e0      ldd    #6112
-5B14 dd02        std    $02
-5B16 cc17c0      ldd    #6080
-5B19 bd31a9      jsr    $31a9
-5B1C cc17e4      ldd    #6116
-5B1F dd02        std    $02
-5B21 cc17c4      ldd    #6084
-5B24 bd31a9      jsr    $31a9
+5B06 cc17dc      ldd    #6108              ; target_x
+5B09 dd02        std    $02                ; temp_b
+5B0B cc17bc      ldd    #6076              ; move_x
+5B0E bd31a9      jsr    f_store
+5B11 cc17e0      ldd    #6112              ; target_y
+5B14 dd02        std    $02                ; temp_b
+5B16 cc17c0      ldd    #6080              ; move_y
+5B19 bd31a9      jsr    f_store
+5B1C cc17e4      ldd    #6116              ; target_zr
+5B1F dd02        std    $02                ; temp_b
+5B21 cc17c4      ldd    #6084              ; move_zr
+5B24 bd31a9      jsr    f_store
 5B27 b61103      lda    abort_flag
-5B2A bda567      jsr    $a567
+5B2A bda567      jsr    not_byte
 5B2D 8100        cmpa   #0
 5B2F 1027000a    lbeq   $5b3d
 5B33 cc0002      ldd    #2
@@ -5147,13 +5148,13 @@ L5AB2:
 5B38 bd7514      jsr    move_axes
 5B3B 3262        leas   2, s
 L5B3D:
-5B3D bd6cc9      jsr    $6cc9
-5B40 cc1191      ldd    #4497
-5B43 dd02        std    $02
+5B3D bd6cc9      jsr    empty_routine
+5B40 cc1191      ldd    #4497              ; axis_wanted_z
+5B43 dd02        std    $02                ; temp_b
 5B45 8600        lda    #0
-5B47 a79f1002    sta    [$1002]
+5B47 a79f1002    sta    [temp_b]
 5B4B 3264        leas   4, s
-5B4D 39          rts    
+5B4D 39          rts
 
 ; ---- cmd_r_backlash (5B4E)  from 9FCD
 5B4E 327c        leas   -4, s
@@ -5161,56 +5162,56 @@ L5B3D:
 5B53 fc11e2      ldd    axes_type
 5B56 10830001    cmpd   #1
 5B5A 102f000b    lble   $5b69
-5B5E cc1192      ldd    #4498
-5B61 dd02        std    $02
+5B5E cc1192      ldd    #4498              ; axis_wanted_r
+5B61 dd02        std    $02                ; temp_b
 5B63 8601        lda    #1
-5B65 a79f1002    sta    [$1002]
+5B65 a79f1002    sta    [temp_b]
 L5B69:
-5B69 cc125c      ldd    #4700
-5B6C dd02        std    $02
-5B6E cc17dc      ldd    #6108
-5B71 bd31a9      jsr    $31a9
-5B74 cc126c      ldd    #4716
-5B77 dd02        std    $02
-5B79 cc17e0      ldd    #6112
-5B7C bd31a9      jsr    $31a9
-5B7F cc127c      ldd    #4732
-5B82 dd02        std    $02
-5B84 cc17e4      ldd    #6116
-5B87 bd31a9      jsr    $31a9
-5B8A cc125c      ldd    #4700
-5B8D dd02        std    $02
-5B8F cc17bc      ldd    #6076
-5B92 bd31a9      jsr    $31a9
-5B95 cc126c      ldd    #4716
-5B98 dd02        std    $02
-5B9A cc17c0      ldd    #6080
-5B9D bd31a9      jsr    $31a9
-5BA0 cc12e0      ldd    #4832
-5BA3 dd02        std    $02
-5BA5 cc127c      ldd    #4732
+5B69 cc125c      ldd    #4700              ; pos_x
+5B6C dd02        std    $02                ; temp_b
+5B6E cc17dc      ldd    #6108              ; target_x
+5B71 bd31a9      jsr    f_store
+5B74 cc126c      ldd    #4716              ; pos_y
+5B77 dd02        std    $02                ; temp_b
+5B79 cc17e0      ldd    #6112              ; target_y
+5B7C bd31a9      jsr    f_store
+5B7F cc127c      ldd    #4732              ; pos_zr
+5B82 dd02        std    $02                ; temp_b
+5B84 cc17e4      ldd    #6116              ; target_zr
+5B87 bd31a9      jsr    f_store
+5B8A cc125c      ldd    #4700              ; pos_x
+5B8D dd02        std    $02                ; temp_b
+5B8F cc17bc      ldd    #6076              ; move_x
+5B92 bd31a9      jsr    f_store
+5B95 cc126c      ldd    #4716              ; pos_y
+5B98 dd02        std    $02                ; temp_b
+5B9A cc17c0      ldd    #6080              ; move_y
+5B9D bd31a9      jsr    f_store
+5BA0 cc12e0      ldd    #4832              ; backlash_r
+5BA3 dd02        std    $02                ; temp_b
+5BA5 cc127c      ldd    #4732              ; pos_zr
 5BA8 bd3126      jsr    f_sub
-5BAB dd02        std    $02
-5BAD cc17c4      ldd    #6084
-5BB0 bd31a9      jsr    $31a9
+5BAB dd02        std    $02                ; temp_b
+5BAD cc17c4      ldd    #6084              ; move_zr
+5BB0 bd31a9      jsr    f_store
 5BB3 cc0001      ldd    #1
 5BB6 3406        pshs   a, b
 5BB8 bd7514      jsr    move_axes
 5BBB 3262        leas   2, s
-5BBD cc17dc      ldd    #6108
-5BC0 dd02        std    $02
-5BC2 cc17bc      ldd    #6076
-5BC5 bd31a9      jsr    $31a9
-5BC8 cc17e0      ldd    #6112
-5BCB dd02        std    $02
-5BCD cc17c0      ldd    #6080
-5BD0 bd31a9      jsr    $31a9
-5BD3 cc17e4      ldd    #6116
-5BD6 dd02        std    $02
-5BD8 cc17c4      ldd    #6084
-5BDB bd31a9      jsr    $31a9
+5BBD cc17dc      ldd    #6108              ; target_x
+5BC0 dd02        std    $02                ; temp_b
+5BC2 cc17bc      ldd    #6076              ; move_x
+5BC5 bd31a9      jsr    f_store
+5BC8 cc17e0      ldd    #6112              ; target_y
+5BCB dd02        std    $02                ; temp_b
+5BCD cc17c0      ldd    #6080              ; move_y
+5BD0 bd31a9      jsr    f_store
+5BD3 cc17e4      ldd    #6116              ; target_zr
+5BD6 dd02        std    $02                ; temp_b
+5BD8 cc17c4      ldd    #6084              ; move_zr
+5BDB bd31a9      jsr    f_store
 5BDE b61103      lda    abort_flag
-5BE1 bda567      jsr    $a567
+5BE1 bda567      jsr    not_byte
 5BE4 8100        cmpa   #0
 5BE6 1027000a    lbeq   $5bf4
 5BEA cc0002      ldd    #2
@@ -5218,13 +5219,13 @@ L5B69:
 5BEF bd7514      jsr    move_axes
 5BF2 3262        leas   2, s
 L5BF4:
-5BF4 bd6cc9      jsr    $6cc9
-5BF7 cc1192      ldd    #4498
-5BFA dd02        std    $02
+5BF4 bd6cc9      jsr    empty_routine
+5BF7 cc1192      ldd    #4498              ; axis_wanted_r
+5BFA dd02        std    $02                ; temp_b
 5BFC 8600        lda    #0
-5BFE a79f1002    sta    [$1002]
+5BFE a79f1002    sta    [temp_b]
 5C02 3264        leas   4, s
-5C04 39          rts    
+5C04 39          rts
 
 ; ---- menu_read_value (5C05)  from 5D34 5D4E 5D74 5D8C 5DC1 5DDB 5E08 5E22
 5C05 327e        leas   -2, s
@@ -5233,23 +5234,23 @@ L5C07:
 L5C0A:
 5C0A 7e5c07      jmp    $5c07
 L5C0D:
-5C0D bd3cb6      jsr    $3cb6
+5C0D bd3cb6      jsr    lcd_blank_line2
 5C10 ec64        ldd    4, s
 5C12 3406        pshs   a, b
 5C14 bd3c8b      jsr    lcd_line2
 5C17 3262        leas   2, s
 5C19 ecf806      ldd    [6, s]
-5C1C fd11a8      std    $11a8
+5C1C fd11a8      std    display_integer
 5C1F cc0024      ldd    #36
 5C22 3406        pshs   a, b
-5C24 bd3efd      jsr    $3efd
+5C24 bd3efd      jsr    lcd_show_int5
 5C27 3262        leas   2, s
 5C29 cc0024      ldd    #36
 5C2C 3406        pshs   a, b
 5C2E bd42a3      jsr    read_integer
 5C31 3262        leas   2, s
 5C33 b61107      lda    number_ok
-5C36 bda567      jsr    $a567
+5C36 bda567      jsr    not_byte
 5C39 8100        cmpa   #0
 5C3B 10270003    lbeq   $5c42
 5C3F 7e5c66      jmp    $5c66
@@ -5261,16 +5262,16 @@ L5C42:
 5C4E 10a368      cmpd   8, s
 5C51 102e000e    lbgt   $5c63
 5C55 ec66        ldd    6, s
-5C57 dd02        std    $02
+5C57 dd02        std    $02                ; temp_b
 5C59 fc11aa      ldd    int_value
-5C5C ed9f1002    std    [$1002]
+5C5C ed9f1002    std    [temp_b]
 5C60 7e5c66      jmp    $5c66
 L5C63:
 5C63 7e5c0a      jmp    $5c0a
 L5C66:
-5C66 bd3cb6      jsr    $3cb6
+5C66 bd3cb6      jsr    lcd_blank_line2
 5C69 3262        leas   2, s
-5C6B 39          rts    
+5C6B 39          rts
 
 ; ---- menu1_axes (5C6C)  from 66D7
 5C6C 327f        leas   -1, s
@@ -5287,13 +5288,13 @@ L5C66:
 5C88 3406        pshs   a, b
 5C8A bd3af1      jsr    lcd_goto
 5C8D 3264        leas   4, s
-5C8F cca763      ldd    #-22685
+5C8F cca763      ldd    #-22685            ; "Set drive axes"
 5C92 3406        pshs   a, b
 5C94 cc0003      ldd    #3
 5C97 3406        pshs   a, b
 5C99 bd3b63      jsr    lcd_text_at
 5C9C 3264        leas   4, s
-5C9E cca772      ldd    #-22670
+5C9E cca772      ldd    #-22670            ; "XY<1> XYZ<2> XYR<3>"
 5CA1 3406        pshs   a, b
 5CA3 bd3ccc      jsr    lcd_menu
 5CA6 3262        leas   2, s
@@ -5319,83 +5320,83 @@ L5CC4:
 5CDE b61100      lda    command
 5CE1 8030        suba   #48
 5CE3 1f89        tfr    a, b
-5CE5 1d          sex    
+5CE5 1d          sex
 5CE6 fd11e2      std    axes_type
 L5CE9:
 5CE9 fc11e2      ldd    axes_type
 5CEC 10830001    cmpd   #1
 5CF0 1026000f    lbne   $5d03
 5CF4 cc0003      ldd    #3
-5CF7 fd2dc9      std    $2dc9
+5CF7 fd2dc9      std    column_shift_x
 5CFA cc0004      ldd    #4
-5CFD fd2dcb      std    $2dcb
+5CFD fd2dcb      std    column_shift_y
 5D00 7e5d0f      jmp    $5d0f
 L5D03:
 5D03 cc0000      ldd    #0
-5D06 fd2dcb      std    $2dcb
-5D09 fc2dcb      ldd    $2dcb
-5D0C fd2dc9      std    $2dc9
+5D06 fd2dcb      std    column_shift_y
+5D09 fc2dcb      ldd    column_shift_y
+5D0C fd2dc9      std    column_shift_x
 L5D0F:
 5D0F 3261        leas   1, s
-5D11 39          rts    
+5D11 39          rts
 
 ; ---- menu2_xy_speed (5D12)  from 66DD
 5D12 327e        leas   -2, s
 5D14 bd3c5b      jsr    lcd_clear
-5D17 cca786      ldd    #-22650
+5D17 cca786      ldd    #-22650            ; "XY Speed"
 5D1A 3406        pshs   a, b
 5D1C bd3c76      jsr    lcd_line1
 5D1F 3262        leas   2, s
-5D21 cc11e8      ldd    #4584
+5D21 cc11e8      ldd    #4584              ; speed_max_x
 5D24 ed60        std    0, s
 5D26 cc00ff      ldd    #255
 5D29 3406        pshs   a, b
 5D2B ec62        ldd    2, s
 5D2D 3406        pshs   a, b
-5D2F cca78f      ldd    #-22641
+5D2F cca78f      ldd    #-22641            ; "Speed max"
 5D32 3406        pshs   a, b
 5D34 bd5c05      jsr    menu_read_value
 5D37 3266        leas   6, s
-5D39 cc11ec      ldd    #4588
+5D39 cc11ec      ldd    #4588              ; ramp_up_x
 5D3C ed60        std    0, s
 5D3E 8632        lda    #50
 5D40 1f89        tfr    a, b
-5D42 1d          sex    
+5D42 1d          sex
 5D43 3406        pshs   a, b
 5D45 ec62        ldd    2, s
 5D47 3406        pshs   a, b
-5D49 cca799      ldd    #-22631
+5D49 cca799      ldd    #-22631            ; "Ramp-up  "
 5D4C 3406        pshs   a, b
 5D4E bd5c05      jsr    menu_read_value
 5D51 3266        leas   6, s
 5D53 fc11e8      ldd    speed_max_x
 5D56 fd11f0      std    speed_max_y
-5D59 fc11ec      ldd    $11ec
-5D5C fd1202      std    $1202
-5D5F cc11e6      ldd    #4582
+5D59 fc11ec      ldd    ramp_up_x
+5D5C fd1202      std    ramp_up_y
+5D5F cc11e6      ldd    #4582              ; speed_min
 5D62 ed60        std    0, s
 5D64 8632        lda    #50
 5D66 1f89        tfr    a, b
-5D68 1d          sex    
+5D68 1d          sex
 5D69 3406        pshs   a, b
 5D6B ec62        ldd    2, s
 5D6D 3406        pshs   a, b
-5D6F cca7a3      ldd    #-22621
+5D6F cca7a3      ldd    #-22621            ; "Speed min"
 5D72 3406        pshs   a, b
 5D74 bd5c05      jsr    menu_read_value
 5D77 3266        leas   6, s
-5D79 cc11ea      ldd    #4586
+5D79 cc11ea      ldd    #4586              ; slow_down_slope
 5D7C ed60        std    0, s
 5D7E cc03e8      ldd    #1000
 5D81 3406        pshs   a, b
 5D83 ec62        ldd    2, s
 5D85 3406        pshs   a, b
-5D87 cca7ad      ldd    #-22611
+5D87 cca7ad      ldd    #-22611            ; "Ramp down "
 5D8A 3406        pshs   a, b
 5D8C bd5c05      jsr    menu_read_value
 5D8F 3266        leas   6, s
 5D91 3262        leas   2, s
-5D93 39          rts    
+5D93 39          rts
 
 ; ---- menu7_zr_speed (5D94)  from 66FB
 5D94 327e        leas   -2, s
@@ -5403,29 +5404,29 @@ L5D0F:
 5D99 fc11e2      ldd    axes_type
 5D9C 10830002    cmpd   #2
 5DA0 1026003c    lbne   $5de0
-5DA4 cca7b8      ldd    #-22600
+5DA4 cca7b8      ldd    #-22600            ; "Z drive speed"
 5DA7 3406        pshs   a, b
 5DA9 bd3c76      jsr    lcd_line1
 5DAC 3262        leas   2, s
-5DAE cc11f6      ldd    #4598
+5DAE cc11f6      ldd    #4598              ; speed_max_z
 5DB1 ed60        std    0, s
 5DB3 cc00ff      ldd    #255
 5DB6 3406        pshs   a, b
 5DB8 ec62        ldd    2, s
 5DBA 3406        pshs   a, b
-5DBC cca7c6      ldd    #-22586
+5DBC cca7c6      ldd    #-22586            ; "Z speed max"
 5DBF 3406        pshs   a, b
 5DC1 bd5c05      jsr    menu_read_value
 5DC4 3266        leas   6, s
-5DC6 cc11f4      ldd    #4596
+5DC6 cc11f4      ldd    #4596              ; ramp_up_zr
 5DC9 ed60        std    0, s
 5DCB 8632        lda    #50
 5DCD 1f89        tfr    a, b
-5DCF 1d          sex    
+5DCF 1d          sex
 5DD0 3406        pshs   a, b
 5DD2 ec62        ldd    2, s
 5DD4 3406        pshs   a, b
-5DD6 cca7d2      ldd    #-22574
+5DD6 cca7d2      ldd    #-22574            ; "Z ramp-up  "
 5DD9 3406        pshs   a, b
 5DDB bd5c05      jsr    menu_read_value
 5DDE 3266        leas   6, s
@@ -5433,35 +5434,35 @@ L5DE0:
 5DE0 fc11e2      ldd    axes_type
 5DE3 10830003    cmpd   #3
 5DE7 1026003c    lbne   $5e27
-5DEB cca7de      ldd    #-22562
+5DEB cca7de      ldd    #-22562            ; "R drive speed"
 5DEE 3406        pshs   a, b
 5DF0 bd3c76      jsr    lcd_line1
 5DF3 3262        leas   2, s
-5DF5 cc11fa      ldd    #4602
+5DF5 cc11fa      ldd    #4602              ; speed_max_r
 5DF8 ed60        std    0, s
 5DFA cc00ff      ldd    #255
 5DFD 3406        pshs   a, b
 5DFF ec62        ldd    2, s
 5E01 3406        pshs   a, b
-5E03 cca7ec      ldd    #-22548
+5E03 cca7ec      ldd    #-22548            ; "R speed max"
 5E06 3406        pshs   a, b
 5E08 bd5c05      jsr    menu_read_value
 5E0B 3266        leas   6, s
-5E0D cc11fe      ldd    #4606
+5E0D cc11fe      ldd    #4606              ; ramp_up_r
 5E10 ed60        std    0, s
 5E12 8632        lda    #50
 5E14 1f89        tfr    a, b
-5E16 1d          sex    
+5E16 1d          sex
 5E17 3406        pshs   a, b
 5E19 ec62        ldd    2, s
 5E1B 3406        pshs   a, b
-5E1D cca7f8      ldd    #-22536
+5E1D cca7f8      ldd    #-22536            ; "R ramp-up  "
 5E20 3406        pshs   a, b
 5E22 bd5c05      jsr    menu_read_value
 5E25 3266        leas   6, s
 L5E27:
 5E27 3262        leas   2, s
-5E29 39          rts    
+5E29 39          rts
 
 ; ---- unused_limits_menu (5E2A)  from nowhere
 5E2A 327a        leas   -6, s
@@ -5487,14 +5488,14 @@ L5E48:
 5E5D 7e5f59      jmp    $5f59
 L5E60:
 5E60 bd3c5b      jsr    lcd_clear
-5E63 cca80c      ldd    #-22516
+5E63 cca80c      ldd    #-22516            ; "  Limit Min"
 5E66 3406        pshs   a, b
 5E68 bd3c76      jsr    lcd_line1
 5E6B 3262        leas   2, s
 5E6D ec60        ldd    0, s
-5E6F 58          lslb   
-5E70 49          rola   
-5E71 108ea804    ldy    #-22524
+5E6F 58          lslb
+5E70 49          rola
+5E71 108ea804    ldy    #-22524            ; AXIS_LETTERS
 5E75 ecab        ldd    d, y
 5E77 3406        pshs   a, b
 5E79 cc0001      ldd    #1
@@ -5502,19 +5503,19 @@ L5E60:
 5E7E bd3af1      jsr    lcd_goto
 5E81 3264        leas   4, s
 5E83 ec60        ldd    0, s
-5E85 58          lslb   
-5E86 49          rola   
-5E87 58          lslb   
-5E88 49          rola   
-5E89 c32cde      addd   #11486
-5E8C dd02        std    $02
-5E8E cc1814      ldd    #6164
-5E91 bd31a9      jsr    $31a9
+5E85 58          lslb
+5E86 49          rola
+5E87 58          lslb
+5E88 49          rola
+5E89 c32cde      addd   #11486             ; soft_min
+5E8C dd02        std    $02                ; temp_b
+5E8E cc1814      ldd    #6164              ; display_float
+5E91 bd31a9      jsr    f_store
 5E94 cc000e      ldd    #14
 5E97 3406        pshs   a, b
-5E99 bd3e67      jsr    $3e67
+5E99 bd3e67      jsr    lcd_show_float
 5E9C 3262        leas   2, s
-5E9E cca818      ldd    #-22504
+5E9E cca818      ldd    #-22504            ; "New value ?"
 5EA1 3406        pshs   a, b
 5EA3 bd3c8b      jsr    lcd_line2
 5EA6 3262        leas   2, s
@@ -5525,30 +5526,30 @@ L5E60:
 5EB2 b61107      lda    number_ok
 5EB5 8100        cmpa   #0
 5EB7 10270020    lbeq   $5edb
-5EBB cc122c      ldd    #4652
-5EBE dd02        std    $02
-5EC0 cc17a4      ldd    #6052
-5EC3 bd317b      jsr    $317b
+5EBB cc122c      ldd    #4652              ; set_min_x
+5EBE dd02        std    $02                ; temp_b
+5EC0 cc17a4      ldd    #6052              ; float_value
+5EC3 bd317b      jsr    f_compare
 5EC6 102f0011    lble   $5edb
 5ECA ec60        ldd    0, s
-5ECC 58          lslb   
-5ECD 49          rola   
-5ECE 58          lslb   
-5ECF 49          rola   
-5ED0 c32cde      addd   #11486
-5ED3 dd02        std    $02
-5ED5 cc17a4      ldd    #6052
-5ED8 bd31b0      jsr    $31b0
+5ECC 58          lslb
+5ECD 49          rola
+5ECE 58          lslb
+5ECF 49          rola
+5ED0 c32cde      addd   #11486             ; soft_min
+5ED3 dd02        std    $02                ; temp_b
+5ED5 cc17a4      ldd    #6052              ; float_value
+5ED8 bd31b0      jsr    f_store_to_pointer
 L5EDB:
 5EDB bd3c5b      jsr    lcd_clear
-5EDE cca824      ldd    #-22492
+5EDE cca824      ldd    #-22492            ; "  Limit Max"
 5EE1 3406        pshs   a, b
 5EE3 bd3c76      jsr    lcd_line1
 5EE6 3262        leas   2, s
 5EE8 ec60        ldd    0, s
-5EEA 58          lslb   
-5EEB 49          rola   
-5EEC 108ea804    ldy    #-22524
+5EEA 58          lslb
+5EEB 49          rola
+5EEC 108ea804    ldy    #-22524            ; AXIS_LETTERS
 5EF0 ecab        ldd    d, y
 5EF2 3406        pshs   a, b
 5EF4 cc0001      ldd    #1
@@ -5556,19 +5557,19 @@ L5EDB:
 5EF9 bd3af1      jsr    lcd_goto
 5EFC 3264        leas   4, s
 5EFE ec60        ldd    0, s
-5F00 58          lslb   
-5F01 49          rola   
-5F02 58          lslb   
-5F03 49          rola   
-5F04 c32cf6      addd   #11510
-5F07 dd02        std    $02
-5F09 cc1814      ldd    #6164
-5F0C bd31a9      jsr    $31a9
+5F00 58          lslb
+5F01 49          rola
+5F02 58          lslb
+5F03 49          rola
+5F04 c32cf6      addd   #11510             ; soft_max
+5F07 dd02        std    $02                ; temp_b
+5F09 cc1814      ldd    #6164              ; display_float
+5F0C bd31a9      jsr    f_store
 5F0F cc000e      ldd    #14
 5F12 3406        pshs   a, b
-5F14 bd3e67      jsr    $3e67
+5F14 bd3e67      jsr    lcd_show_float
 5F17 3262        leas   2, s
-5F19 cca830      ldd    #-22480
+5F19 cca830      ldd    #-22480            ; "New value ?"
 5F1C 3406        pshs   a, b
 5F1E bd3c8b      jsr    lcd_line2
 5F21 3262        leas   2, s
@@ -5579,25 +5580,25 @@ L5EDB:
 5F2D b61107      lda    number_ok
 5F30 8100        cmpa   #0
 5F32 10270020    lbeq   $5f56
-5F36 cc1230      ldd    #4656
-5F39 dd02        std    $02
-5F3B cc17a4      ldd    #6052
-5F3E bd317b      jsr    $317b
+5F36 cc1230      ldd    #4656              ; max_x
+5F39 dd02        std    $02                ; temp_b
+5F3B cc17a4      ldd    #6052              ; float_value
+5F3E bd317b      jsr    f_compare
 5F41 102c0011    lbge   $5f56
 5F45 ec60        ldd    0, s
-5F47 58          lslb   
-5F48 49          rola   
-5F49 58          lslb   
-5F4A 49          rola   
-5F4B c32cf6      addd   #11510
-5F4E dd02        std    $02
-5F50 cc17a4      ldd    #6052
-5F53 bd31b0      jsr    $31b0
+5F47 58          lslb
+5F48 49          rola
+5F49 58          lslb
+5F4A 49          rola
+5F4B c32cf6      addd   #11510             ; soft_max
+5F4E dd02        std    $02                ; temp_b
+5F50 cc17a4      ldd    #6052              ; float_value
+5F53 bd31b0      jsr    f_store_to_pointer
 L5F56:
 5F56 7e5e3e      jmp    $5e3e
 L5F59:
 5F59 3266        leas   6, s
-5F5B 39          rts    
+5F5B 39          rts
 
 ; ---- menu3_xy_backlash (5F5C)  from 66E3
 5F5C 3260        leas   0, s
@@ -5608,19 +5609,19 @@ L5F59:
 5F68 bd31a0      jsr    f_to_text
 5F6B 3264        leas   4, s
 5F6D bd3c5b      jsr    lcd_clear
-5F70 cca83c      ldd    #-22468
+5F70 cca83c      ldd    #-22468            ; "XY backlash :"
 5F73 3406        pshs   a, b
 5F75 bd3c76      jsr    lcd_line1
 5F78 3262        leas   2, s
-5F7A cc1830      ldd    #6192
-5F7D dd02        std    $02
-5F7F cc1814      ldd    #6164
-5F82 bd31a9      jsr    $31a9
+5F7A cc1830      ldd    #6192              ; backlash_xy
+5F7D dd02        std    $02                ; temp_b
+5F7F cc1814      ldd    #6164              ; display_float
+5F82 bd31a9      jsr    f_store
 5F85 cc000e      ldd    #14
 5F88 3406        pshs   a, b
-5F8A bd3e67      jsr    $3e67
+5F8A bd3e67      jsr    lcd_show_float
 5F8D 3262        leas   2, s
-5F8F cca84a      ldd    #-22454
+5F8F cca84a      ldd    #-22454            ; "New value  ?"
 5F92 3406        pshs   a, b
 5F94 bd3c8b      jsr    lcd_line2
 5F97 3262        leas   2, s
@@ -5631,13 +5632,13 @@ L5F59:
 5FA3 b61107      lda    number_ok
 5FA6 8100        cmpa   #0
 5FA8 1027000b    lbeq   $5fb7
-5FAC cc17a4      ldd    #6052
-5FAF dd02        std    $02
-5FB1 cc1830      ldd    #6192
-5FB4 bd31a9      jsr    $31a9
+5FAC cc17a4      ldd    #6052              ; float_value
+5FAF dd02        std    $02                ; temp_b
+5FB1 cc1830      ldd    #6192              ; backlash_xy
+5FB4 bd31a9      jsr    f_store
 L5FB7:
 5FB7 3260        leas   0, s
-5FB9 39          rts    
+5FB9 39          rts
 
 ; ---- menu4_z_backlash (5FBA)  from 66E9
 5FBA 3260        leas   0, s
@@ -5652,19 +5653,19 @@ L5FB7:
 5FD1 10830002    cmpd   #2
 5FD5 1026004a    lbne   $6023
 5FD9 bd3c5b      jsr    lcd_clear
-5FDC cca857      ldd    #-22441
+5FDC cca857      ldd    #-22441            ; "Z backlash :"
 5FDF 3406        pshs   a, b
 5FE1 bd3c76      jsr    lcd_line1
 5FE4 3262        leas   2, s
-5FE6 cc121c      ldd    #4636
-5FE9 dd02        std    $02
-5FEB cc1814      ldd    #6164
-5FEE bd31a9      jsr    $31a9
+5FE6 cc121c      ldd    #4636              ; backlash_z
+5FE9 dd02        std    $02                ; temp_b
+5FEB cc1814      ldd    #6164              ; display_float
+5FEE bd31a9      jsr    f_store
 5FF1 cc000e      ldd    #14
 5FF4 3406        pshs   a, b
-5FF6 bd3e67      jsr    $3e67
+5FF6 bd3e67      jsr    lcd_show_float
 5FF9 3262        leas   2, s
-5FFB cca864      ldd    #-22428
+5FFB cca864      ldd    #-22428            ; "New value  ?"
 5FFE 3406        pshs   a, b
 6000 bd3c8b      jsr    lcd_line2
 6003 3262        leas   2, s
@@ -5675,13 +5676,13 @@ L5FB7:
 600F b61107      lda    number_ok
 6012 8100        cmpa   #0
 6014 1027000b    lbeq   $6023
-6018 cc17a4      ldd    #6052
-601B dd02        std    $02
-601D cc121c      ldd    #4636
-6020 bd31a9      jsr    $31a9
+6018 cc17a4      ldd    #6052              ; float_value
+601B dd02        std    $02                ; temp_b
+601D cc121c      ldd    #4636              ; backlash_z
+6020 bd31a9      jsr    f_store
 L6023:
 6023 3260        leas   0, s
-6025 39          rts    
+6025 39          rts
 
 ; ---- menu5_r_backlash (6026)  from 66EF
 6026 3260        leas   0, s
@@ -5696,19 +5697,19 @@ L6023:
 603D 10830003    cmpd   #3
 6041 1026004a    lbne   $608f
 6045 bd3c5b      jsr    lcd_clear
-6048 cca871      ldd    #-22415
+6048 cca871      ldd    #-22415            ; "R backlash :"
 604B 3406        pshs   a, b
 604D bd3c76      jsr    lcd_line1
 6050 3262        leas   2, s
-6052 cc12e0      ldd    #4832
-6055 dd02        std    $02
-6057 cc1814      ldd    #6164
-605A bd31a9      jsr    $31a9
+6052 cc12e0      ldd    #4832              ; backlash_r
+6055 dd02        std    $02                ; temp_b
+6057 cc1814      ldd    #6164              ; display_float
+605A bd31a9      jsr    f_store
 605D cc000e      ldd    #14
 6060 3406        pshs   a, b
-6062 bd3e67      jsr    $3e67
+6062 bd3e67      jsr    lcd_show_float
 6065 3262        leas   2, s
-6067 cca87e      ldd    #-22402
+6067 cca87e      ldd    #-22402            ; "New value  ?"
 606A 3406        pshs   a, b
 606C bd3c8b      jsr    lcd_line2
 606F 3262        leas   2, s
@@ -5719,21 +5720,21 @@ L6023:
 607B b61107      lda    number_ok
 607E 8100        cmpa   #0
 6080 1027000b    lbeq   $608f
-6084 cc17a4      ldd    #6052
-6087 dd02        std    $02
-6089 cc12e0      ldd    #4832
-608C bd31a9      jsr    $31a9
+6084 cc17a4      ldd    #6052              ; float_value
+6087 dd02        std    $02                ; temp_b
+6089 cc12e0      ldd    #4832              ; backlash_r
+608C bd31a9      jsr    f_store
 L608F:
 608F 3260        leas   0, s
-6091 39          rts    
+6091 39          rts
 
 ; ---- unused_auto_centre (6092)  from nowhere
 6092 327c        leas   -4, s
-6094 cca88b      ldd    #-22389
+6094 cca88b      ldd    #-22389            ; "    AUTO-CENTRE"
 6097 3406        pshs   a, b
 6099 bd3c76      jsr    lcd_line1
 609C 3262        leas   2, s
-609E cca89b      ldd    #-22373
+609E cca89b      ldd    #-22373            ; "Press ENTER to start"
 60A1 3406        pshs   a, b
 60A3 bd3c8b      jsr    lcd_line2
 60A6 3262        leas   2, s
@@ -5746,17 +5747,17 @@ L608F:
 60B8 810d        cmpa   #13
 60BA 102600b7    lbne   $6175
 60BE bd3c5b      jsr    lcd_clear
-60C1 cc17bc      ldd    #6076
+60C1 cc17bc      ldd    #6076              ; move_x
 60C4 ed60        std    0, s
-60C6 cca8b0      ldd    #-22352
+60C6 cca8b0      ldd    #-22352            ; "-99"
 60C9 3406        pshs   a, b
 60CB ec62        ldd    2, s
 60CD 3406        pshs   a, b
 60CF bd318e      jsr    f_from_text
 60D2 3264        leas   4, s
-60D4 cc17c0      ldd    #6080
+60D4 cc17c0      ldd    #6080              ; move_y
 60D7 ed60        std    0, s
-60D9 cca8b4      ldd    #-22348
+60D9 cca8b4      ldd    #-22348            ; "-99"
 60DC 3406        pshs   a, b
 60DE ec62        ldd    2, s
 60E0 3406        pshs   a, b
@@ -5765,50 +5766,50 @@ L608F:
 60E7 b61130      lda    third_axis_type
 60EA 8100        cmpa   #0
 60EC 1027000e    lbeq   $60fe
-60F0 cc127c      ldd    #4732
-60F3 dd02        std    $02
-60F5 cc17c4      ldd    #6084
-60F8 bd31a9      jsr    $31a9
+60F0 cc127c      ldd    #4732              ; pos_zr
+60F3 dd02        std    $02                ; temp_b
+60F5 cc17c4      ldd    #6084              ; move_zr
+60F8 bd31a9      jsr    f_store
 60FB 7e6109      jmp    $6109
 L60FE:
-60FE cc17fc      ldd    #6140
-6101 dd02        std    $02
-6103 cc17c4      ldd    #6084
-6106 bd31a9      jsr    $31a9
+60FE cc17fc      ldd    #6140              ; f_zero
+6101 dd02        std    $02                ; temp_b
+6103 cc17c4      ldd    #6084              ; move_zr
+6106 bd31a9      jsr    f_store
 L6109:
 6109 cc0001      ldd    #1
 610C 3406        pshs   a, b
 610E bd7514      jsr    move_axes
 6111 3262        leas   2, s
 6113 b61103      lda    abort_flag
-6116 bda567      jsr    $a567
+6116 bda567      jsr    not_byte
 6119 8100        cmpa   #0
 611B 10270056    lbeq   $6175
-611F cc125c      ldd    #4700
-6122 dd02        std    $02
-6124 cc183c      ldd    #6204
+611F cc125c      ldd    #4700              ; pos_x
+6122 dd02        std    $02                ; temp_b
+6124 cc183c      ldd    #6204              ; offset_x
 6127 bd3115      jsr    f_add
-612A dd02        std    $02
-612C cc183c      ldd    #6204
-612F bd31a9      jsr    $31a9
-6132 cc126c      ldd    #4716
-6135 dd02        std    $02
-6137 cc1840      ldd    #6208
+612A dd02        std    $02                ; temp_b
+612C cc183c      ldd    #6204              ; offset_x
+612F bd31a9      jsr    f_store
+6132 cc126c      ldd    #4716              ; pos_y
+6135 dd02        std    $02                ; temp_b
+6137 cc1840      ldd    #6208              ; offset_y
 613A bd3115      jsr    f_add
-613D dd02        std    $02
-613F cc1840      ldd    #6208
-6142 bd31a9      jsr    $31a9
-6145 cc17bc      ldd    #6076
+613D dd02        std    $02                ; temp_b
+613F cc1840      ldd    #6208              ; offset_y
+6142 bd31a9      jsr    f_store
+6145 cc17bc      ldd    #6076              ; move_x
 6148 ed60        std    0, s
-614A cca8b8      ldd    #-22344
+614A cca8b8      ldd    #-22344            ; "40"
 614D 3406        pshs   a, b
 614F ec62        ldd    2, s
 6151 3406        pshs   a, b
 6153 bd318e      jsr    f_from_text
 6156 3264        leas   4, s
-6158 cc17c0      ldd    #6080
+6158 cc17c0      ldd    #6080              ; move_y
 615B ed60        std    0, s
-615D cca8bb      ldd    #-22341
+615D cca8bb      ldd    #-22341            ; "20"
 6160 3406        pshs   a, b
 6162 ec62        ldd    2, s
 6164 3406        pshs   a, b
@@ -5820,46 +5821,46 @@ L6109:
 6173 3262        leas   2, s
 L6175:
 6175 3264        leas   4, s
-6177 39          rts    
+6177 39          rts
 
 ; ---- menu6_version (6178)  from 66F5
 6178 3260        leas   0, s
 617A bd3c5b      jsr    lcd_clear
-617D cca8be      ldd    #-22338
+617D cca8be      ldd    #-22338            ; "STAGE CONTROL"
 6180 3406        pshs   a, b
 6182 cc0003      ldd    #3
 6185 3406        pshs   a, b
 6187 bd3b63      jsr    lcd_text_at
 618A 3264        leas   4, s
-618C cca8cc      ldd    #-22324
+618C cca8cc      ldd    #-22324            ; "Version 0.0"
 618F 3406        pshs   a, b
 6191 bd3c8b      jsr    lcd_line2
 6194 3262        leas   2, s
 6196 bd414e      jsr    wait_key
 6199 bd3c5b      jsr    lcd_clear
 619C 3260        leas   0, s
-619E 39          rts    
+619E 39          rts
 
 ; ---- unused_automag_menu (619F)  from nowhere
 619F 327e        leas   -2, s
 61A1 bd3c5b      jsr    lcd_clear
-61A4 cca8e4      ldd    #-22300
+61A4 cca8e4      ldd    #-22300            ; " AUTOMAGSPEED - "
 61A7 3406        pshs   a, b
 61A9 bd3c76      jsr    lcd_line1
 61AC 3262        leas   2, s
 61AE b61181      lda    automag_on
 61B1 1f89        tfr    a, b
-61B3 1d          sex    
-61B4 58          lslb   
-61B5 49          rola   
-61B6 108ea8e0    ldy    #-22304
+61B3 1d          sex
+61B4 58          lslb
+61B5 49          rola
+61B6 108ea8e0    ldy    #-22304            ; OFF_ON_TEXTS
 61BA ecab        ldd    d, y
 61BC 3406        pshs   a, b
 61BE cc0011      ldd    #17
 61C1 3406        pshs   a, b
 61C3 bd3b63      jsr    lcd_text_at
 61C6 3264        leas   4, s
-61C8 cca8f5      ldd    #-22283
+61C8 cca8f5      ldd    #-22283            ; "1=on 0=off"
 61CB 3406        pshs   a, b
 61CD cc0016      ldd    #22
 61D0 3406        pshs   a, b
@@ -5867,7 +5868,7 @@ L6175:
 61D5 3264        leas   4, s
 61D7 cc0026      ldd    #38
 61DA 3406        pshs   a, b
-61DC bd418d      jsr    $418d
+61DC bd418d      jsr    wait_key_at
 61DF 3262        leas   2, s
 61E1 b61100      lda    command
 61E4 8130        cmpa   #48
@@ -5879,13 +5880,13 @@ L61F3:
 61F3 b61100      lda    command
 61F6 8030        suba   #48
 61F8 b71181      sta    automag_on
-61FB bd3cb6      jsr    $3cb6
+61FB bd3cb6      jsr    lcd_blank_line2
 61FE b61181      lda    automag_on
 6201 1f89        tfr    a, b
-6203 1d          sex    
-6204 58          lslb   
-6205 49          rola   
-6206 108ea8e0    ldy    #-22304
+6203 1d          sex
+6204 58          lslb
+6205 49          rola
+6206 108ea8e0    ldy    #-22304            ; OFF_ON_TEXTS
 620A ecab        ldd    d, y
 620C 3406        pshs   a, b
 620E cc0011      ldd    #17
@@ -5899,28 +5900,28 @@ L61F3:
 L6222:
 6222 bd3c5b      jsr    lcd_clear
 6225 3262        leas   2, s
-6227 39          rts    
+6227 39          rts
 
 ; ---- menu8_baud (6228)  from 6701
 6228 327c        leas   -4, s
 622A bd3c5b      jsr    lcd_clear
-622D cca920      ldd    #-22240
+622D cca920      ldd    #-22240            ; "Baud rate :"
 6230 3406        pshs   a, b
 6232 bd3c76      jsr    lcd_line1
 6235 3262        leas   2, s
-6237 b61121      lda    $1121
+6237 b61121      lda    baud_index
 623A 1f89        tfr    a, b
-623C 1d          sex    
-623D 58          lslb   
-623E 49          rola   
-623F 108ea900    ldy    #-22272
+623C 1d          sex
+623D 58          lslb
+623E 49          rola
+623F 108ea900    ldy    #-22272            ; BAUD_RATES
 6243 ecab        ldd    d, y
-6245 fd11a8      std    $11a8
+6245 fd11a8      std    display_integer
 6248 cc000d      ldd    #13
 624B 3406        pshs   a, b
-624D bd3efd      jsr    $3efd
+624D bd3efd      jsr    lcd_show_int5
 6250 3262        leas   2, s
-6252 cca92c      ldd    #-22228
+6252 cca92c      ldd    #-22228            ; "New value :"
 6255 3406        pshs   a, b
 6257 bd3c8b      jsr    lcd_line2
 625A 3262        leas   2, s
@@ -5942,9 +5943,9 @@ L6278:
 627F 7e626b      jmp    $626b
 L6282:
 6282 ec60        ldd    0, s
-6284 58          lslb   
-6285 49          rola   
-6286 108ea900    ldy    #-22272
+6284 58          lslb
+6285 49          rola
+6286 108ea900    ldy    #-22272            ; BAUD_RATES
 628A ecab        ldd    d, y
 628C ed62        std    2, s
 628E fc11aa      ldd    int_value
@@ -5956,7 +5957,7 @@ L6282:
 629F b70203      sta    ACIA_CONTROL
 62A2 ec60        ldd    0, s
 62A4 1f98        tfr    b, a
-62A6 b71121      sta    $1121
+62A6 b71121      sta    baud_index
 62A9 7e62af      jmp    $62af
 L62AC:
 62AC 7e6278      jmp    $6278
@@ -5967,7 +5968,7 @@ L62AF:
 62B8 ec60        ldd    0, s
 62BA 10830010    cmpd   #16
 62BE 10260014    lbne   $62d6
-62C2 cca938      ldd    #-22216
+62C2 cca938      ldd    #-22216            ; "Invalid baud rate"
 62C5 3406        pshs   a, b
 62C7 bd3c8b      jsr    lcd_line2
 62CA 3262        leas   2, s
@@ -5976,101 +5977,101 @@ L62AF:
 62D1 bd396b      jsr    delay
 62D4 3262        leas   2, s
 L62D6:
-62D6 bd6cce      jsr    $6cce
+62D6 bd6cce      jsr    lcd_clear_all
 62D9 3264        leas   4, s
-62DB 39          rts    
+62DB 39          rts
 
 ; ---- defaults_full (62DC)  from 9E48
 62DC 327c        leas   -4, s
 62DE cc000a      ldd    #10
-62E1 fd11ec      std    $11ec
+62E1 fd11ec      std    ramp_up_x
 62E4 cc000a      ldd    #10
-62E7 fd1202      std    $1202
+62E7 fd1202      std    ramp_up_y
 62EA cc000a      ldd    #10
-62ED fd11f4      std    $11f4
+62ED fd11f4      std    ramp_up_zr
 62F0 cc0005      ldd    #5
 62F3 fd11e6      std    speed_min
 62F6 cc00c8      ldd    #200
-62F9 fd11ea      std    $11ea
-62FC cc17fc      ldd    #6140
-62FF dd02        std    $02
-6301 cc1920      ldd    #6432
-6304 bd31a9      jsr    $31a9
-6307 cc12c8      ldd    #4808
+62F9 fd11ea      std    slow_down_slope
+62FC cc17fc      ldd    #6140              ; f_zero
+62FF dd02        std    $02                ; temp_b
+6301 cc1920      ldd    #6432              ; exchange_r
+6304 bd31a9      jsr    f_store
+6307 cc12c8      ldd    #4808              ; mm_per_count_x
 630A ed62        std    2, s
-630C cca94a      ldd    #-22198
+630C cca94a      ldd    #-22198            ; "0.00025"
 630F 3406        pshs   a, b
 6311 ec64        ldd    4, s
 6313 3406        pshs   a, b
 6315 bd318e      jsr    f_from_text
 6318 3264        leas   4, s
-631A cc12cc      ldd    #4812
+631A cc12cc      ldd    #4812              ; mm_per_count_y
 631D ed62        std    2, s
-631F cca952      ldd    #-22190
+631F cca952      ldd    #-22190            ; "0.00025"
 6322 3406        pshs   a, b
 6324 ec64        ldd    4, s
 6326 3406        pshs   a, b
 6328 bd318e      jsr    f_from_text
 632B 3264        leas   4, s
-632D cc12d8      ldd    #4824
+632D cc12d8      ldd    #4824              ; mm_per_count_z
 6330 ed62        std    2, s
-6332 cca95a      ldd    #-22182
+6332 cca95a      ldd    #-22182            ; "0.0001"
 6335 3406        pshs   a, b
 6337 ec64        ldd    4, s
 6339 3406        pshs   a, b
 633B bd318e      jsr    f_from_text
 633E 3264        leas   4, s
-6340 cc18cc      ldd    #6348
+6340 cc18cc      ldd    #6348              ; r_factor
 6343 ed62        std    2, s
-6345 cca961      ldd    #-22175
+6345 cca961      ldd    #-22175            ; "8"
 6348 3406        pshs   a, b
 634A ec64        ldd    4, s
 634C 3406        pshs   a, b
 634E bd318e      jsr    f_from_text
 6351 3264        leas   4, s
-6353 cc1914      ldd    #6420
+6353 cc1914      ldd    #6420              ; exchange_x
 6356 ed62        std    2, s
-6358 cca963      ldd    #-22173
+6358 cca963      ldd    #-22173            ; "40"
 635B 3406        pshs   a, b
 635D ec64        ldd    4, s
 635F 3406        pshs   a, b
 6361 bd318e      jsr    f_from_text
 6364 3264        leas   4, s
-6366 cc1918      ldd    #6424
+6366 cc1918      ldd    #6424              ; exchange_y
 6369 ed62        std    2, s
-636B cca966      ldd    #-22170
+636B cca966      ldd    #-22170            ; "20"
 636E 3406        pshs   a, b
 6370 ec64        ldd    4, s
 6372 3406        pshs   a, b
 6374 bd318e      jsr    f_from_text
 6377 3264        leas   4, s
-6379 cc191c      ldd    #6428
+6379 cc191c      ldd    #6428              ; exchange_z
 637C ed62        std    2, s
-637E cca969      ldd    #-22167
+637E cca969      ldd    #-22167            ; "20"
 6381 3406        pshs   a, b
 6383 ec64        ldd    4, s
 6385 3406        pshs   a, b
 6387 bd318e      jsr    f_from_text
 638A 3264        leas   4, s
-638C cc1830      ldd    #6192
+638C cc1830      ldd    #6192              ; backlash_xy
 638F ed62        std    2, s
-6391 cca96c      ldd    #-22164
+6391 cca96c      ldd    #-22164            ; "0.5"
 6394 3406        pshs   a, b
 6396 ec64        ldd    4, s
 6398 3406        pshs   a, b
 639A bd318e      jsr    f_from_text
 639D 3264        leas   4, s
-639F cc121c      ldd    #4636
+639F cc121c      ldd    #4636              ; backlash_z
 63A2 ed62        std    2, s
-63A4 cca970      ldd    #-22160
+63A4 cca970      ldd    #-22160            ; "0.5"
 63A7 3406        pshs   a, b
 63A9 ec64        ldd    4, s
 63AB 3406        pshs   a, b
 63AD bd318e      jsr    f_from_text
 63B0 3264        leas   4, s
-63B2 cc12e0      ldd    #4832
+63B2 cc12e0      ldd    #4832              ; backlash_r
 63B5 ed62        std    2, s
-63B7 cca974      ldd    #-22156
+63B7 cca974      ldd    #-22156            ; "5.0"
 63BA 3406        pshs   a, b
 63BC ec64        ldd    4, s
 63BE 3406        pshs   a, b
@@ -6085,33 +6086,33 @@ L62D6:
 63D7 cc0032      ldd    #50
 63DA fd11fa      std    speed_max_r
 63DD 8600        lda    #0
-63DF b7119a      sta    $119a
+63DF b7119a      sta    never_read_119A
 63E2 8601        lda    #1
-63E4 b711a0      sta    $11a0
+63E4 b711a0      sta    invert_x
 63E7 8600        lda    #0
-63E9 b7119b      sta    $119b
+63E9 b7119b      sta    never_read_119B
 63EC 8601        lda    #1
-63EE b711a1      sta    $11a1
+63EE b711a1      sta    invert_y
 63F1 8601        lda    #1
-63F3 b7119c      sta    $119c
+63F3 b7119c      sta    never_read_119C
 63F6 8601        lda    #1
-63F8 b711a2      sta    $11a2
+63F8 b711a2      sta    invert_z
 63FB 8601        lda    #1
-63FD b7119d      sta    $119d
+63FD b7119d      sta    never_read_119D
 6400 8601        lda    #1
-6402 b711a3      sta    $11a3
-6405 cc17fc      ldd    #6140
-6408 dd02        std    $02
-640A cc183c      ldd    #6204
-640D bd31a9      jsr    $31a9
-6410 cc17fc      ldd    #6140
-6413 dd02        std    $02
-6415 cc1840      ldd    #6208
-6418 bd31a9      jsr    $31a9
-641B cc17fc      ldd    #6140
-641E dd02        std    $02
-6420 cc1844      ldd    #6212
-6423 bd31a9      jsr    $31a9
+6402 b711a3      sta    invert_r
+6405 cc17fc      ldd    #6140              ; f_zero
+6408 dd02        std    $02                ; temp_b
+640A cc183c      ldd    #6204              ; offset_x
+640D bd31a9      jsr    f_store
+6410 cc17fc      ldd    #6140              ; f_zero
+6413 dd02        std    $02                ; temp_b
+6415 cc1840      ldd    #6208              ; offset_y
+6418 bd31a9      jsr    f_store
+641B cc17fc      ldd    #6140              ; f_zero
+641E dd02        std    $02                ; temp_b
+6420 cc1844      ldd    #6212              ; offset_zr
+6423 bd31a9      jsr    f_store
 6426 cc0001      ldd    #1
 6429 ed60        std    0, s
 L642B:
@@ -6126,23 +6127,23 @@ L6438:
 643F 7e642b      jmp    $642b
 L6442:
 6442 ec60        ldd    0, s
-6444 58          lslb   
-6445 49          rola   
-6446 58          lslb   
-6447 49          rola   
-6448 c32cf6      addd   #11510
-644B dd02        std    $02
-644D cc1230      ldd    #4656
-6450 bd31b0      jsr    $31b0
+6444 58          lslb
+6445 49          rola
+6446 58          lslb
+6447 49          rola
+6448 c32cf6      addd   #11510             ; soft_max
+644B dd02        std    $02                ; temp_b
+644D cc1230      ldd    #4656              ; max_x
+6450 bd31b0      jsr    f_store_to_pointer
 6453 ec60        ldd    0, s
-6455 58          lslb   
-6456 49          rola   
-6457 58          lslb   
-6458 49          rola   
-6459 c32cde      addd   #11486
-645C dd02        std    $02
-645E cc122c      ldd    #4652
-6461 bd31b0      jsr    $31b0
+6455 58          lslb
+6456 49          rola
+6457 58          lslb
+6458 49          rola
+6459 c32cde      addd   #11486             ; soft_min
+645C dd02        std    $02                ; temp_b
+645E cc122c      ldd    #4652              ; set_min_x
+6461 bd31b0      jsr    f_store_to_pointer
 6464 7e6438      jmp    $6438
 L6467:
 6467 cc0000      ldd    #0
@@ -6159,130 +6160,130 @@ L6479:
 6480 7e646c      jmp    $646c
 L6483:
 6483 ec60        ldd    0, s
-6485 58          lslb   
-6486 49          rola   
-6487 58          lslb   
-6488 49          rola   
-6489 c312e8      addd   #4840
-648C dd02        std    $02
-648E cc17fc      ldd    #6140
-6491 bd31b0      jsr    $31b0
+6485 58          lslb
+6486 49          rola
+6487 58          lslb
+6488 49          rola
+6489 c312e8      addd   #4840              ; never_read_store_x
+648C dd02        std    $02                ; temp_b
+648E cc17fc      ldd    #6140              ; f_zero
+6491 bd31b0      jsr    f_store_to_pointer
 6494 ec60        ldd    0, s
-6496 58          lslb   
-6497 49          rola   
-6498 58          lslb   
-6499 49          rola   
-649A c31478      addd   #5240
-649D dd02        std    $02
-649F cc17fc      ldd    #6140
-64A2 bd31b0      jsr    $31b0
+6496 58          lslb
+6497 49          rola
+6498 58          lslb
+6499 49          rola
+649A c31478      addd   #5240              ; never_read_store_y
+649D dd02        std    $02                ; temp_b
+649F cc17fc      ldd    #6140              ; f_zero
+64A2 bd31b0      jsr    f_store_to_pointer
 64A5 ec60        ldd    0, s
-64A7 58          lslb   
-64A8 49          rola   
-64A9 58          lslb   
-64AA 49          rola   
-64AB c31608      addd   #5640
-64AE dd02        std    $02
-64B0 cc17fc      ldd    #6140
-64B3 bd31b0      jsr    $31b0
+64A7 58          lslb
+64A8 49          rola
+64A9 58          lslb
+64AA 49          rola
+64AB c31608      addd   #5640              ; never_read_store_z
+64AE dd02        std    $02                ; temp_b
+64B0 cc17fc      ldd    #6140              ; f_zero
+64B3 bd31b0      jsr    f_store_to_pointer
 64B6 7e6479      jmp    $6479
 L64B9:
-64B9 bd73df      jsr    $73df
-64BC bd6cce      jsr    $6cce
+64B9 bd73df      jsr    load_tolerance_texts
+64BC bd6cce      jsr    lcd_clear_all
 64BF 3264        leas   4, s
-64C1 39          rts    
+64C1 39          rts
 
 ; ---- defaults (64C2)  from 6707 9D2B 9E0A
 64C2 327c        leas   -4, s
 64C4 cc000a      ldd    #10
-64C7 fd11ec      std    $11ec
+64C7 fd11ec      std    ramp_up_x
 64CA cc000a      ldd    #10
-64CD fd1202      std    $1202
+64CD fd1202      std    ramp_up_y
 64D0 cc000a      ldd    #10
-64D3 fd11f4      std    $11f4
+64D3 fd11f4      std    ramp_up_zr
 64D6 cc0005      ldd    #5
 64D9 fd11e6      std    speed_min
 64DC cc00c8      ldd    #200
-64DF fd11ea      std    $11ea
-64E2 cc17fc      ldd    #6140
-64E5 dd02        std    $02
-64E7 cc1920      ldd    #6432
-64EA bd31a9      jsr    $31a9
-64ED cc12c8      ldd    #4808
+64DF fd11ea      std    slow_down_slope
+64E2 cc17fc      ldd    #6140              ; f_zero
+64E5 dd02        std    $02                ; temp_b
+64E7 cc1920      ldd    #6432              ; exchange_r
+64EA bd31a9      jsr    f_store
+64ED cc12c8      ldd    #4808              ; mm_per_count_x
 64F0 ed62        std    2, s
-64F2 cca978      ldd    #-22152
+64F2 cca978      ldd    #-22152            ; "0.00025"
 64F5 3406        pshs   a, b
 64F7 ec64        ldd    4, s
 64F9 3406        pshs   a, b
 64FB bd318e      jsr    f_from_text
 64FE 3264        leas   4, s
-6500 cc12cc      ldd    #4812
+6500 cc12cc      ldd    #4812              ; mm_per_count_y
 6503 ed62        std    2, s
-6505 cca980      ldd    #-22144
+6505 cca980      ldd    #-22144            ; "0.00025"
 6508 3406        pshs   a, b
 650A ec64        ldd    4, s
 650C 3406        pshs   a, b
 650E bd318e      jsr    f_from_text
 6511 3264        leas   4, s
-6513 cc12d8      ldd    #4824
+6513 cc12d8      ldd    #4824              ; mm_per_count_z
 6516 ed62        std    2, s
-6518 cca988      ldd    #-22136
+6518 cca988      ldd    #-22136            ; "0.0001"
 651B 3406        pshs   a, b
 651D ec64        ldd    4, s
 651F 3406        pshs   a, b
 6521 bd318e      jsr    f_from_text
 6524 3264        leas   4, s
-6526 cc18cc      ldd    #6348
+6526 cc18cc      ldd    #6348              ; r_factor
 6529 ed62        std    2, s
-652B cca98f      ldd    #-22129
+652B cca98f      ldd    #-22129            ; "8"
 652E 3406        pshs   a, b
 6530 ec64        ldd    4, s
 6532 3406        pshs   a, b
 6534 bd318e      jsr    f_from_text
 6537 3264        leas   4, s
-6539 cc1914      ldd    #6420
+6539 cc1914      ldd    #6420              ; exchange_x
 653C ed62        std    2, s
-653E cca991      ldd    #-22127
+653E cca991      ldd    #-22127            ; "40"
 6541 3406        pshs   a, b
 6543 ec64        ldd    4, s
 6545 3406        pshs   a, b
 6547 bd318e      jsr    f_from_text
 654A 3264        leas   4, s
-654C cc1918      ldd    #6424
+654C cc1918      ldd    #6424              ; exchange_y
 654F ed62        std    2, s
-6551 cca994      ldd    #-22124
+6551 cca994      ldd    #-22124            ; "20"
 6554 3406        pshs   a, b
 6556 ec64        ldd    4, s
 6558 3406        pshs   a, b
 655A bd318e      jsr    f_from_text
 655D 3264        leas   4, s
-655F cc191c      ldd    #6428
+655F cc191c      ldd    #6428              ; exchange_z
 6562 ed62        std    2, s
-6564 cca997      ldd    #-22121
+6564 cca997      ldd    #-22121            ; "20"
 6567 3406        pshs   a, b
 6569 ec64        ldd    4, s
 656B 3406        pshs   a, b
 656D bd318e      jsr    f_from_text
 6570 3264        leas   4, s
-6572 cc1830      ldd    #6192
+6572 cc1830      ldd    #6192              ; backlash_xy
 6575 ed62        std    2, s
-6577 cca99a      ldd    #-22118
+6577 cca99a      ldd    #-22118            ; "0.5"
 657A 3406        pshs   a, b
 657C ec64        ldd    4, s
 657E 3406        pshs   a, b
 6580 bd318e      jsr    f_from_text
 6583 3264        leas   4, s
-6585 cc121c      ldd    #4636
+6585 cc121c      ldd    #4636              ; backlash_z
 6588 ed62        std    2, s
-658A cca99e      ldd    #-22114
+658A cca99e      ldd    #-22114            ; "0.5"
 658D 3406        pshs   a, b
 658F ec64        ldd    4, s
 6591 3406        pshs   a, b
 6593 bd318e      jsr    f_from_text
 6596 3264        leas   4, s
-6598 cc12e0      ldd    #4832
+6598 cc12e0      ldd    #4832              ; backlash_r
 659B ed62        std    2, s
-659D cca9a2      ldd    #-22110
+659D cca9a2      ldd    #-22110            ; "5.0"
 65A0 3406        pshs   a, b
 65A2 ec64        ldd    4, s
 65A4 3406        pshs   a, b
@@ -6297,21 +6298,21 @@ L64B9:
 65BD cc0044      ldd    #68
 65C0 fd11fa      std    speed_max_r
 65C3 8600        lda    #0
-65C5 b7119a      sta    $119a
+65C5 b7119a      sta    never_read_119A
 65C8 8601        lda    #1
-65CA b711a0      sta    $11a0
+65CA b711a0      sta    invert_x
 65CD 8600        lda    #0
-65CF b7119b      sta    $119b
+65CF b7119b      sta    never_read_119B
 65D2 8601        lda    #1
-65D4 b711a1      sta    $11a1
+65D4 b711a1      sta    invert_y
 65D7 8601        lda    #1
-65D9 b7119c      sta    $119c
+65D9 b7119c      sta    never_read_119C
 65DC 8601        lda    #1
-65DE b711a2      sta    $11a2
+65DE b711a2      sta    invert_z
 65E1 8601        lda    #1
-65E3 b7119d      sta    $119d
+65E3 b7119d      sta    never_read_119D
 65E6 8600        lda    #0
-65E8 b711a3      sta    $11a3
+65E8 b711a3      sta    invert_r
 65EB cc0001      ldd    #1
 65EE ed60        std    0, s
 L65F0:
@@ -6326,29 +6327,29 @@ L65FD:
 6604 7e65f0      jmp    $65f0
 L6607:
 6607 ec60        ldd    0, s
-6609 58          lslb   
-660A 49          rola   
-660B 58          lslb   
-660C 49          rola   
-660D c32cf6      addd   #11510
-6610 dd02        std    $02
-6612 cc1230      ldd    #4656
-6615 bd31b0      jsr    $31b0
+6609 58          lslb
+660A 49          rola
+660B 58          lslb
+660C 49          rola
+660D c32cf6      addd   #11510             ; soft_max
+6610 dd02        std    $02                ; temp_b
+6612 cc1230      ldd    #4656              ; max_x
+6615 bd31b0      jsr    f_store_to_pointer
 6618 ec60        ldd    0, s
-661A 58          lslb   
-661B 49          rola   
-661C 58          lslb   
-661D 49          rola   
-661E c32cde      addd   #11486
-6621 dd02        std    $02
-6623 cc122c      ldd    #4652
-6626 bd31b0      jsr    $31b0
+661A 58          lslb
+661B 49          rola
+661C 58          lslb
+661D 49          rola
+661E c32cde      addd   #11486             ; soft_min
+6621 dd02        std    $02                ; temp_b
+6623 cc122c      ldd    #4652              ; set_min_x
+6626 bd31b0      jsr    f_store_to_pointer
 6629 7e65fd      jmp    $65fd
 L662C:
-662C bd73df      jsr    $73df
-662F bd6cce      jsr    $6cce
+662C bd73df      jsr    load_tolerance_texts
+662F bd6cce      jsr    lcd_clear_all
 6632 3264        leas   4, s
-6634 39          rts    
+6634 39          rts
 
 ; ---- cmd_n (6635)  from 9F8B
 6635 3260        leas   0, s
@@ -6357,7 +6358,7 @@ L662C:
 663D 8602        lda    #2
 663F b71130      sta    third_axis_type
 6642 3260        leas   0, s
-6644 39          rts    
+6644 39          rts
 
 ; ---- cmd_o (6645)  from 9F91
 6645 3260        leas   0, s
@@ -6366,12 +6367,12 @@ L662C:
 664D 8601        lda    #1
 664F b71130      sta    third_axis_type
 6652 3260        leas   0, s
-6654 39          rts    
+6654 39          rts
 
 ; ---- cmd_F_menu (6655)  from A013
 6655 327f        leas   -1, s
 6657 8600        lda    #0
-6659 b71178      sta    $1178
+6659 b71178      sta    never_read_1178
 665C bd3c5b      jsr    lcd_clear
 665F cc001e      ldd    #30
 6662 3406        pshs   a, b
@@ -6379,7 +6380,7 @@ L662C:
 6667 3406        pshs   a, b
 6669 bd3af1      jsr    lcd_goto
 666C 3264        leas   4, s
-666E cca9a6      ldd    #-22106
+666E cca9a6      ldd    #-22106            ; "CAL"
 6671 3406        pshs   a, b
 6673 cc0008      ldd    #8
 6676 3406        pshs   a, b
@@ -6391,41 +6392,41 @@ L662C:
 6685 3406        pshs   a, b
 6687 bd3af1      jsr    lcd_goto
 668A 3264        leas   4, s
-668C cca9aa      ldd    #-22102
+668C cca9aa      ldd    #-22102            ; MENU_TEXT
 668F 3406        pshs   a, b
 6691 bd3ccc      jsr    lcd_menu
 6694 3262        leas   2, s
 6696 bd3c5b      jsr    lcd_clear
 6699 f61100      ldb    command
-669C 1d          sex    
-669D dd02        std    $02
+669C 1d          sex
+669D dd02        std    $02                ; temp_b
 669F 3410        pshs   x
-66A1 108ea9ef    ldy    #-22033
+66A1 108ea9ef    ldy    #-22033            ; MENU_KEYS
 66A5 cc000a      ldd    #10
 L66A8:
 66A8 aea1        ldx    , y++
-66AA 9c02        cmpx   $02
+66AA 9c02        cmpx   $02                ; temp_b
 66AC 270a        beq    $66b8
 66AE 830001      subd   #1
 66B1 26f5        bne    $66a8
 66B3 3510        puls   x
 66B5 160055      lbra   $670d
 L66B8:
-66B8 53          comb   
-66B9 43          coma   
+66B8 53          comb
+66B9 43          coma
 66BA c3000b      addd   #11
-66BD 58          lslb   
-66BE 49          rola   
-66BF c3aa03      addd   #-22013
+66BD 58          lslb
+66BE 49          rola
+66BF c3aa03      addd   #-22013            ; MENU_TARGETS
 66C2 1f02        tfr    d, y
 66C4 3510        puls   x
 66C6 6eb4        jmp    [, y]
 L66C8:
 66C8 c601        ldb    #1
-66CA b61186      lda    $1186
-66CD d702        stb    $02
-66CF 9802        eora   $02
-66D1 b71186      sta    $1186
+66CA b61186      lda    power_toggle
+66CD d702        stb    $02                ; temp_b
+66CF 9802        eora   $02                ; temp_b
+66D1 b71186      sta    power_toggle
 66D4 7e670d      jmp    $670d
 L66D7:
 66D7 bd5c6c      jsr    menu1_axes
@@ -6455,87 +6456,87 @@ L6707:
 6707 bd64c2      jsr    defaults
 670A 7e670d      jmp    $670d
 L670D:
-670D bd6cce      jsr    $6cce
+670D bd6cce      jsr    lcd_clear_all
 6710 3261        leas   1, s
-6712 39          rts    
+6712 39          rts
 
-; ---- sub_6713 (6713)  from nowhere
+; ---- unused_random_number (6713)  from nowhere
 6713 327a        leas   -6, s
-6715 cc2d8e      ldd    #11662
+6715 cc2d8e      ldd    #11662             ; random_seed_hi
 6718 3406        pshs   a, b
-671A bd30c8      jsr    $30c8
+671A bd30c8      jsr    unused_random_step
 671D 3262        leas   2, s
-671F fc2d90      ldd    $2d90
+671F fc2d90      ldd    random_seed_lo
 6722 ed60        std    0, s
 6724 cc7fff      ldd    #32767
-6727 dd02        std    $02
+6727 dd02        std    $02                ; temp_b
 6729 ec60        ldd    0, s
 672B d403        andb   $03
-672D 9402        anda   $02
+672D 9402        anda   $02                ; temp_b
 672F ed60        std    0, s
-6731 bd31c6      jsr    $31c6
-6734 dd02        std    $02
-6736 cc1814      ldd    #6164
-6739 bd31a9      jsr    $31a9
-673C cc189c      ldd    #6300
-673F dd02        std    $02
-6741 cc1814      ldd    #6164
+6731 bd31c6      jsr    f_from_int
+6734 dd02        std    $02                ; temp_b
+6736 cc1814      ldd    #6164              ; display_float
+6739 bd31a9      jsr    f_store
+673C cc189c      ldd    #6300              ; f_32768
+673F dd02        std    $02                ; temp_b
+6741 cc1814      ldd    #6164              ; display_float
 6744 bd3154      jsr    f_div
-6747 dd02        std    $02
-6749 cc2d82      ldd    #11650
-674C bd31a9      jsr    $31a9
+6747 dd02        std    $02                ; temp_b
+6749 cc2d82      ldd    #11650             ; random_result
+674C bd31a9      jsr    f_store
 674F 3266        leas   6, s
-6751 39          rts    
+6751 39          rts
 
 ; ---- serial_init (6752)  from 9DAD
 6752 327f        leas   -1, s
 6754 8601        lda    #1
-6756 b70001      sta    >$0001
+6756 b70001      sta    >IO_0001_UNKNOWN
 6759 8600        lda    #0
-675B b70000      sta    >$0000
+675B b70000      sta    >IO_0000_UNKNOWN
 675E 8601        lda    #1
 6760 b70201      sta    ACIA_STATUS
 6763 8609        lda    #9
 6765 b70202      sta    ACIA_COMMAND
 6768 8610        lda    #16
-676A bb1121      adda   $1121
+676A bb1121      adda   baud_index
 676D b70203      sta    ACIA_CONTROL
 6770 3261        leas   1, s
-6772 39          rts    
+6772 39          rts
 
-; ---- sub_6773 (6773)  from 6A84 6A99 6AAC 6ABF 6AD4 6AE7 6AFC 6B0F 6B24 6B39 6B4E
+; ---- check_byte_range (6773)  from 6A84 6A99 6AAC 6ABF 6AD4 6AE7 6AFC 6B0F 6B24 6B39 6B4E
 6773 327e        leas   -2, s
 6775 ecf804      ldd    [4, s]
 6778 108300ff    cmpd   #255
 677C 102f000a    lble   $678a
 6780 ec64        ldd    4, s
-6782 dd02        std    $02
+6782 dd02        std    $02                ; temp_b
 6784 ec66        ldd    6, s
-6786 ed9f1002    std    [$1002]
+6786 ed9f1002    std    [temp_b]
 L678A:
 678A ecf804      ldd    [4, s]
 678D 10830000    cmpd   #0
 6791 102c000a    lbge   $679f
 6795 ec64        ldd    4, s
-6797 dd02        std    $02
+6797 dd02        std    $02                ; temp_b
 6799 ec66        ldd    6, s
-679B ed9f1002    std    [$1002]
+679B ed9f1002    std    [temp_b]
 L679F:
 679F 3262        leas   2, s
-67A1 39          rts    
+67A1 39          rts
 
 ; ---- init_variables (67A2)  from 9D8B
 67A2 327c        leas   -4, s
 67A4 8639        lda    #57
-67A6 b71101      sta    $1101
+67A6 b71101      sta    last_key
 67A9 8600        lda    #0
-67AB b71125      sta    $1125
+67AB b71125      sta    never_read_1125
 67AE 8600        lda    #0
-67B0 b7112f      sta    $112f
+67B0 b7112f      sta    never_read_move_active
 67B3 8600        lda    #0
-67B5 b71131      sta    $1131
+67B5 b71131      sta    never_read_1131
 67B8 cc07ff      ldd    #2047
-67BB fd11d8      std    $11d8
+67BB fd11d8      std    never_read_rx_mask
 67BE cc0000      ldd    #0
 67C1 fd2e05      std    speed_zr
 67C4 fc2e05      ldd    speed_zr
@@ -6546,9 +6547,9 @@ L679F:
 67D2 8601        lda    #1
 67D4 b71181      sta    automag_on
 67D7 8600        lda    #0
-67D9 b71177      sta    $1177
+67D9 b71177      sta    tolerance_set2
 67DC 8600        lda    #0
-67DE b72d1c      sta    $2d1c
+67DE b72d1c      sta    never_read_2D1C
 67E1 8600        lda    #0
 67E3 b7110f      sta    dir_x
 67E6 8600        lda    #0
@@ -6556,17 +6557,17 @@ L679F:
 67EB 8600        lda    #0
 67ED b71126      sta    dir_zr
 67F0 8600        lda    #0
-67F2 b71113      sta    $1113
+67F2 b71113      sta    never_read_1113
 67F5 8600        lda    #0
-67F7 b71115      sta    $1115
+67F7 b71115      sta    never_read_1115
 67FA 8600        lda    #0
-67FC b71127      sta    $1127
+67FC b71127      sta    never_read_1127
 67FF 8600        lda    #0
-6801 b7110b      sta    $110b
+6801 b7110b      sta    move_running_display
 6804 8600        lda    #0
-6806 b7110c      sta    $110c
+6806 b7110c      sta    never_read_110C
 6809 8600        lda    #0
-680B b72d71      sta    $2d71
+680B b72d71      sta    never_read_2D71
 680E 8601        lda    #1
 6810 b7111a      sta    mask_sw_x_neg
 6813 8602        lda    #2
@@ -6580,134 +6581,134 @@ L679F:
 6827 8620        lda    #32
 6829 b71128      sta    mask_sw_z_pos
 682C cc0000      ldd    #0
-682F fd11d4      std    $11d4
+682F fd11d4      std    rx_write_index
 6832 cc0000      ldd    #0
-6835 fd11d6      std    $11d6
+6835 fd11d6      std    rx_read_index
 6838 8601        lda    #1
-683A b7111e      sta    $111e
+683A b7111e      sta    never_read_111E
 683D cc0000      ldd    #0
-6840 fd11da      std    $11da
+6840 fd11da      std    never_read_11DA
 6843 cc0000      ldd    #0
-6846 fd11dc      std    $11dc
+6846 fd11dc      std    never_read_11DC
 6849 cc0000      ldd    #0
-684C fd11de      std    $11de
+684C fd11de      std    never_read_11DE
 684F 8600        lda    #0
-6851 b7112d      sta    $112d
+6851 b7112d      sta    cr_received
 6854 8601        lda    #1
-6856 b7112e      sta    $112e
+6856 b7112e      sta    never_read_112E
 6859 8601        lda    #1
-685B b71120      sta    $1120
+685B b71120      sta    never_read_1120
 685E 8601        lda    #1
-6860 b7111f      sta    $111f
+6860 b7111f      sta    never_read_111F
 6863 8602        lda    #2
-6865 b7112b      sta    $112b
+6865 b7112b      sta    never_read_112B
 6868 8600        lda    #0
-686A b7117e      sta    $117e
+686A b7117e      sta    shown_axis
 686D cc0000      ldd    #0
-6870 fd11b0      std    $11b0
+6870 fd11b0      std    enc_turns_x
 6873 cc0000      ldd    #0
-6876 fd11b2      std    $11b2
+6876 fd11b2      std    enc_now_x
 6879 cc0000      ldd    #0
-687C fd11b4      std    $11b4
+687C fd11b4      std    enc_before_x
 687F cc0000      ldd    #0
-6882 fd11b6      std    $11b6
+6882 fd11b6      std    enc_turns_y
 6885 cc0000      ldd    #0
-6888 fd11b8      std    $11b8
+6888 fd11b8      std    enc_now_y
 688B cc0000      ldd    #0
-688E fd11ba      std    $11ba
+688E fd11ba      std    enc_before_y
 6891 cc0000      ldd    #0
-6894 fd11bc      std    $11bc
+6894 fd11bc      std    enc_turns_zr
 6897 cc0000      ldd    #0
-689A fd11be      std    $11be
+689A fd11be      std    enc_now_zr
 689D cc0000      ldd    #0
-68A0 fd11c0      std    $11c0
+68A0 fd11c0      std    enc_before_zr
 68A3 cc0000      ldd    #0
-68A6 fd11c2      std    $11c2
+68A6 fd11c2      std    never_read_11C2
 68A9 cc0000      ldd    #0
-68AC fd11c4      std    $11c4
+68AC fd11c4      std    never_read_11C4
 68AF cc0000      ldd    #0
-68B2 fd11c6      std    $11c6
+68B2 fd11c6      std    never_read_11C6
 68B5 cc0000      ldd    #0
-68B8 fd11c8      std    $11c8
+68B8 fd11c8      std    never_read_11C8
 68BB cc0000      ldd    #0
-68BE fd11ca      std    $11ca
+68BE fd11ca      std    never_read_11CA
 68C1 cc0000      ldd    #0
-68C4 fd11cc      std    $11cc
+68C4 fd11cc      std    never_read_11CC
 68C7 8600        lda    #0
 68C9 b71104      sta    control_copy
 68CC b61104      lda    control_copy
 68CF b70e0e      sta    CONTROL
-68D2 b6110e      lda    $110e
+68D2 b6110e      lda    extra_board_fitted
 68D5 8100        cmpa   #0
 68D7 10270014    lbeq   $68ef
 68DB b61130      lda    third_axis_type
 68DE 8103        cmpa   #3
 68E0 1026000b    lbne   $68ef
 68E4 8600        lda    #0
-68E6 b71105      sta    $1105
-68E9 b61105      lda    $1105
-68EC b70e1e      sta    $0e1e
+68E6 b71105      sta    control2_copy
+68E9 b61105      lda    control2_copy
+68EC b70e1e      sta    CONTROL_2
 L68EF:
 68EF 8600        lda    #0
-68F1 b71179      sta    $1179
+68F1 b71179      sta    never_read_1179
 68F4 8600        lda    #0
-68F6 b7117f      sta    $117f
+68F6 b7117f      sta    never_read_drive_on
 68F9 8603        lda    #3
 68FB b71180      sta    xy_range
 68FE cc0003      ldd    #3
-6901 fd2df1      std    $2df1
+6901 fd2df1      std    automag_range
 6904 cc0004      ldd    #4
-6907 fd11ee      std    $11ee
+6907 fd11ee      std    start_speed
 690A 8600        lda    #0
-690C b71185      sta    $1185
+690C b71185      sta    show_4_decimals
 690F 860f        lda    #15
-6911 b71121      sta    $1121
+6911 b71121      sta    baud_index
 6914 8600        lda    #0
-6916 b71186      sta    $1186
+6916 b71186      sta    power_toggle
 6919 8600        lda    #0
-691B b71187      sta    $1187
+691B b71187      sta    never_read_1187
 691E 8600        lda    #0
-6920 b7118d      sta    $118d
+6920 b7118d      sta    never_read_118D
 6923 8600        lda    #0
-6925 b72d70      sta    $2d70
+6925 b72d70      sta    no_blink
 6928 cc0000      ldd    #0
-692B fd2dcd      std    $2dcd
-692E cc2d8e      ldd    #11662
-6931 dd02        std    $02
+692B fd2dcd      std    blink_counter
+692E cc2d8e      ldd    #11662             ; random_seed_hi
+6931 dd02        std    $02                ; temp_b
 6933 cc2b67      ldd    #11111
-6936 ed9f1002    std    [$1002]
-693A cc2d90      ldd    #11664
-693D dd02        std    $02
+6936 ed9f1002    std    [temp_b]
+693A cc2d90      ldd    #11664             ; random_seed_lo
+693D dd02        std    $02                ; temp_b
 693F cc3039      ldd    #12345
-6942 ed9f1002    std    [$1002]
+6942 ed9f1002    std    [temp_b]
 6946 cc0000      ldd    #0
-6949 fd2d92      std    $2d92
+6949 fd2d92      std    never_read_2D92
 694C cc0001      ldd    #1
-694F fd2dcf      std    $2dcf
+694F fd2dcf      std    never_read_2DCF
 6952 cc0002      ldd    #2
-6955 fd2dd1      std    $2dd1
+6955 fd2dd1      std    never_read_2DD1
 6958 cc0001      ldd    #1
-695B fd2dd5      std    $2dd5
-695E fc2dd5      ldd    $2dd5
-6961 fd2dd3      std    $2dd3
+695B fd2dd5      std    never_read_2DD5
+695E fc2dd5      ldd    never_read_2DD5
+6961 fd2dd3      std    never_read_2DD3
 6964 cc0000      ldd    #0
-6967 fd2dd7      std    $2dd7
+6967 fd2dd7      std    never_read_2DD7
 696A cc000a      ldd    #10
-696D fd2ddd      std    $2ddd
+696D fd2ddd      std    never_read_2DDD
 6970 cc0005      ldd    #5
-6973 fd2ddf      std    $2ddf
+6973 fd2ddf      std    never_read_2DDF
 6976 cc0005      ldd    #5
-6979 fd2de1      std    $2de1
+6979 fd2de1      std    never_read_2DE1
 697C cc0016      ldd    #22
-697F fd2de3      std    $2de3
+697F fd2de3      std    never_read_2DE3
 6982 cc0000      ldd    #0
-6985 fd2de9      std    $2de9
+6985 fd2de9      std    hide_third_axis_name
 6988 cc0003      ldd    #3
-698B fd2deb      std    $2deb
+698B fd2deb      std    lcd_mark_argument
 698E cc00af      ldd    #175
-6991 fd2e77      std    $2e77
+6991 fd2e77      std    zr_percent
 6994 cc0002      ldd    #2
-6997 fd2e79      std    $2e79
+6997 fd2e79      std    zr_range
 699A cc0001      ldd    #1
 699D ed60        std    0, s
 L699F:
@@ -6722,10 +6723,10 @@ L69AC:
 69B3 7e699f      jmp    $699f
 L69B6:
 69B6 ec60        ldd    0, s
-69B8 c3118e      addd   #4494
-69BB dd02        std    $02
+69B8 c3118e      addd   #4494              ; axis_wanted
+69BB dd02        std    $02                ; temp_b
 69BD 8601        lda    #1
-69BF a79f1002    sta    [$1002]
+69BF a79f1002    sta    [temp_b]
 69C3 7e69ac      jmp    $69ac
 L69C6:
 69C6 cc0003      ldd    #3
@@ -6742,10 +6743,10 @@ L69D8:
 69DF 7e69cb      jmp    $69cb
 L69E2:
 69E2 ec60        ldd    0, s
-69E4 c3118e      addd   #4494
-69E7 dd02        std    $02
+69E4 c3118e      addd   #4494              ; axis_wanted
+69E7 dd02        std    $02                ; temp_b
 69E9 8600        lda    #0
-69EB a79f1002    sta    [$1002]
+69EB a79f1002    sta    [temp_b]
 69EF 7e69d8      jmp    $69d8
 L69F2:
 69F2 cc0000      ldd    #0
@@ -6762,155 +6763,155 @@ L6A04:
 6A0B 7e69f7      jmp    $69f7
 L6A0E:
 6A0E ec60        ldd    0, s
-6A10 c32d1f      addd   #11551
-6A13 dd02        std    $02
+6A10 c32d1f      addd   #11551             ; never_read_2D1F
+6A13 dd02        std    $02                ; temp_b
 6A15 8600        lda    #0
-6A17 a79f1002    sta    [$1002]
+6A17 a79f1002    sta    [temp_b]
 6A1B 7e6a04      jmp    $6a04
 L6A1E:
-6A1E fc11e0      ldd    $11e0
+6A1E fc11e0      ldd    stage_model_number
 6A21 10830007    cmpd   #7
 6A25 10260008    lbne   $6a31
 6A29 8601        lda    #1
-6A2B b7117c      sta    $117c
+6A2B b7117c      sta    special_type7
 6A2E 7e6a36      jmp    $6a36
 L6A31:
 6A31 8600        lda    #0
-6A33 b7117c      sta    $117c
+6A33 b7117c      sta    special_type7
 L6A36:
-6A36 fc11e0      ldd    $11e0
+6A36 fc11e0      ldd    stage_model_number
 6A39 10830008    cmpd   #8
 6A3D 10260008    lbne   $6a49
 6A41 8601        lda    #1
-6A43 b71123      sta    $1123
+6A43 b71123      sta    special_type8
 6A46 7e6a4e      jmp    $6a4e
 L6A49:
 6A49 8600        lda    #0
-6A4B b71123      sta    $1123
+6A4B b71123      sta    special_type8
 L6A4E:
-6A4E fc11e0      ldd    $11e0
+6A4E fc11e0      ldd    stage_model_number
 6A51 1083000a    cmpd   #10
 6A55 10260008    lbne   $6a61
 6A59 8601        lda    #1
-6A5B b71199      sta    $1199
+6A5B b71199      sta    special_type10
 6A5E 7e6a66      jmp    $6a66
 L6A61:
 6A61 8600        lda    #0
-6A63 b71199      sta    $1199
+6A63 b71199      sta    special_type10
 L6A66:
-6A66 b6117c      lda    $117c
+6A66 b6117c      lda    special_type7
 6A69 8100        cmpa   #0
 6A6B 10270005    lbeq   $6a74
 6A6F 8601        lda    #1
-6A71 b71186      sta    $1186
+6A71 b71186      sta    power_toggle
 L6A74:
-6A74 cc2d6b      ldd    #11627
+6A74 cc2d6b      ldd    #11627             ; never_read_2D6B
 6A77 ed62        std    2, s
 6A79 8628        lda    #40
 6A7B 1f89        tfr    a, b
-6A7D 1d          sex    
+6A7D 1d          sex
 6A7E 3406        pshs   a, b
 6A80 ec64        ldd    4, s
 6A82 3406        pshs   a, b
-6A84 bd6773      jsr    $6773
+6A84 bd6773      jsr    check_byte_range
 6A87 3264        leas   4, s
-6A89 cc2d6d      ldd    #11629
+6A89 cc2d6d      ldd    #11629             ; never_read_2D6D
 6A8C ed62        std    2, s
 6A8E 8628        lda    #40
 6A90 1f89        tfr    a, b
-6A92 1d          sex    
+6A92 1d          sex
 6A93 3406        pshs   a, b
 6A95 ec64        ldd    4, s
 6A97 3406        pshs   a, b
-6A99 bd6773      jsr    $6773
+6A99 bd6773      jsr    check_byte_range
 6A9C 3264        leas   4, s
-6A9E cc11e8      ldd    #4584
+6A9E cc11e8      ldd    #4584              ; speed_max_x
 6AA1 ed62        std    2, s
 6AA3 cc0096      ldd    #150
 6AA6 3406        pshs   a, b
 6AA8 ec64        ldd    4, s
 6AAA 3406        pshs   a, b
-6AAC bd6773      jsr    $6773
+6AAC bd6773      jsr    check_byte_range
 6AAF 3264        leas   4, s
-6AB1 cc11f0      ldd    #4592
+6AB1 cc11f0      ldd    #4592              ; speed_max_y
 6AB4 ed62        std    2, s
 6AB6 cc0096      ldd    #150
 6AB9 3406        pshs   a, b
 6ABB ec64        ldd    4, s
 6ABD 3406        pshs   a, b
-6ABF bd6773      jsr    $6773
+6ABF bd6773      jsr    check_byte_range
 6AC2 3264        leas   4, s
-6AC4 cc2d5f      ldd    #11615
+6AC4 cc2d5f      ldd    #11615             ; never_read_2D5F
 6AC7 ed62        std    2, s
 6AC9 863c        lda    #60
 6ACB 1f89        tfr    a, b
-6ACD 1d          sex    
+6ACD 1d          sex
 6ACE 3406        pshs   a, b
 6AD0 ec64        ldd    4, s
 6AD2 3406        pshs   a, b
-6AD4 bd6773      jsr    $6773
+6AD4 bd6773      jsr    check_byte_range
 6AD7 3264        leas   4, s
-6AD9 cc2d63      ldd    #11619
+6AD9 cc2d63      ldd    #11619             ; never_read_2D63
 6ADC ed62        std    2, s
 6ADE cc00ff      ldd    #255
 6AE1 3406        pshs   a, b
 6AE3 ec64        ldd    4, s
 6AE5 3406        pshs   a, b
-6AE7 bd6773      jsr    $6773
+6AE7 bd6773      jsr    check_byte_range
 6AEA 3264        leas   4, s
-6AEC cc2d61      ldd    #11617
+6AEC cc2d61      ldd    #11617             ; never_read_2D61
 6AEF ed62        std    2, s
 6AF1 863c        lda    #60
 6AF3 1f89        tfr    a, b
-6AF5 1d          sex    
+6AF5 1d          sex
 6AF6 3406        pshs   a, b
 6AF8 ec64        ldd    4, s
 6AFA 3406        pshs   a, b
-6AFC bd6773      jsr    $6773
+6AFC bd6773      jsr    check_byte_range
 6AFF 3264        leas   4, s
-6B01 cc2d65      ldd    #11621
+6B01 cc2d65      ldd    #11621             ; never_read_2D65
 6B04 ed62        std    2, s
 6B06 cc00ff      ldd    #255
 6B09 3406        pshs   a, b
 6B0B ec64        ldd    4, s
 6B0D 3406        pshs   a, b
-6B0F bd6773      jsr    $6773
+6B0F bd6773      jsr    check_byte_range
 6B12 3264        leas   4, s
-6B14 cc2dbf      ldd    #11711
+6B14 cc2dbf      ldd    #11711             ; never_read_2DBF
 6B17 ed62        std    2, s
 6B19 8664        lda    #100
 6B1B 1f89        tfr    a, b
-6B1D 1d          sex    
+6B1D 1d          sex
 6B1E 3406        pshs   a, b
 6B20 ec64        ldd    4, s
 6B22 3406        pshs   a, b
-6B24 bd6773      jsr    $6773
+6B24 bd6773      jsr    check_byte_range
 6B27 3264        leas   4, s
-6B29 cc2dc1      ldd    #11713
+6B29 cc2dc1      ldd    #11713             ; never_read_2DC1
 6B2C ed62        std    2, s
 6B2E 8664        lda    #100
 6B30 1f89        tfr    a, b
-6B32 1d          sex    
+6B32 1d          sex
 6B33 3406        pshs   a, b
 6B35 ec64        ldd    4, s
 6B37 3406        pshs   a, b
-6B39 bd6773      jsr    $6773
+6B39 bd6773      jsr    check_byte_range
 6B3C 3264        leas   4, s
-6B3E cc2dc3      ldd    #11715
+6B3E cc2dc3      ldd    #11715             ; never_read_2DC3
 6B41 ed62        std    2, s
 6B43 8664        lda    #100
 6B45 1f89        tfr    a, b
-6B47 1d          sex    
+6B47 1d          sex
 6B48 3406        pshs   a, b
 6B4A ec64        ldd    4, s
 6B4C 3406        pshs   a, b
-6B4E bd6773      jsr    $6773
+6B4E bd6773      jsr    check_byte_range
 6B51 3264        leas   4, s
 6B53 3264        leas   4, s
-6B55 39          rts    
+6B55 39          rts
 
 ; ---- irq_empty (6B56)  from nowhere
-6B56 bd3100      jsr    $3100
+6B56 bd3100      jsr    save_temporaries
 6B59 3260        leas   0, s
 6B5B 3260        leas   0, s
 6B5D 7e310c      jmp    $310c
@@ -6918,84 +6919,84 @@ L6A74:
 ; ---- read_encoders (6B60)  from 4148 86DD 9F3D
 6B60 327c        leas   -4, s
 6B62 fc0e02      ldd    ENC_X_HI
-6B65 fd11b2      std    $11b2
-6B68 b311b4      subd   $11b4
+6B65 fd11b2      std    enc_now_x
+6B68 b311b4      subd   enc_before_x
 6B6B 1083f830    cmpd   #-2000
 6B6F 102c0009    lbge   $6b7c
-6B73 fc11b0      ldd    $11b0
+6B73 fc11b0      ldd    enc_turns_x
 6B76 c30001      addd   #1
-6B79 fd11b0      std    $11b0
+6B79 fd11b0      std    enc_turns_x
 L6B7C:
-6B7C fc11b2      ldd    $11b2
-6B7F b311b4      subd   $11b4
+6B7C fc11b2      ldd    enc_now_x
+6B7F b311b4      subd   enc_before_x
 6B82 108307d0    cmpd   #2000
 6B86 102f0009    lble   $6b93
-6B8A fc11b0      ldd    $11b0
+6B8A fc11b0      ldd    enc_turns_x
 6B8D 830001      subd   #1
-6B90 fd11b0      std    $11b0
+6B90 fd11b0      std    enc_turns_x
 L6B93:
-6B93 fc11b2      ldd    $11b2
-6B96 fd11b4      std    $11b4
+6B93 fc11b2      ldd    enc_now_x
+6B96 fd11b4      std    enc_before_x
 6B99 fc0e04      ldd    ENC_Y_HI
-6B9C fd11b8      std    $11b8
-6B9F b311ba      subd   $11ba
+6B9C fd11b8      std    enc_now_y
+6B9F b311ba      subd   enc_before_y
 6BA2 1083f830    cmpd   #-2000
 6BA6 102c0009    lbge   $6bb3
-6BAA fc11b6      ldd    $11b6
+6BAA fc11b6      ldd    enc_turns_y
 6BAD c30001      addd   #1
-6BB0 fd11b6      std    $11b6
+6BB0 fd11b6      std    enc_turns_y
 L6BB3:
-6BB3 fc11b8      ldd    $11b8
-6BB6 b311ba      subd   $11ba
+6BB3 fc11b8      ldd    enc_now_y
+6BB6 b311ba      subd   enc_before_y
 6BB9 108307d0    cmpd   #2000
 6BBD 102f0009    lble   $6bca
-6BC1 fc11b6      ldd    $11b6
+6BC1 fc11b6      ldd    enc_turns_y
 6BC4 830001      subd   #1
-6BC7 fd11b6      std    $11b6
+6BC7 fd11b6      std    enc_turns_y
 L6BCA:
-6BCA fc11b8      ldd    $11b8
-6BCD fd11ba      std    $11ba
+6BCA fc11b8      ldd    enc_now_y
+6BCD fd11ba      std    enc_before_y
 6BD0 fc0e0a      ldd    ENC_ZR_HI
-6BD3 fd11be      std    $11be
-6BD6 b311c0      subd   $11c0
+6BD3 fd11be      std    enc_now_zr
+6BD6 b311c0      subd   enc_before_zr
 6BD9 1083f830    cmpd   #-2000
 6BDD 102c0009    lbge   $6bea
-6BE1 fc11bc      ldd    $11bc
+6BE1 fc11bc      ldd    enc_turns_zr
 6BE4 c30001      addd   #1
-6BE7 fd11bc      std    $11bc
+6BE7 fd11bc      std    enc_turns_zr
 L6BEA:
-6BEA fc11be      ldd    $11be
-6BED b311c0      subd   $11c0
+6BEA fc11be      ldd    enc_now_zr
+6BED b311c0      subd   enc_before_zr
 6BF0 108307d0    cmpd   #2000
 6BF4 102f0009    lble   $6c01
-6BF8 fc11bc      ldd    $11bc
+6BF8 fc11bc      ldd    enc_turns_zr
 6BFB 830001      subd   #1
-6BFE fd11bc      std    $11bc
+6BFE fd11bc      std    enc_turns_zr
 L6C01:
-6C01 fc11be      ldd    $11be
-6C04 fd11c0      std    $11c0
-6C07 cc2d8e      ldd    #11662
+6C01 fc11be      ldd    enc_now_zr
+6C04 fd11c0      std    enc_before_zr
+6C07 cc2d8e      ldd    #11662             ; random_seed_hi
 6C0A 1f02        tfr    d, y
 6C0C eca4        ldd    , y
 6C0E c30001      addd   #1
 6C11 eda4        std    , y
 6C13 1f20        tfr    y, d
-6C15 cc2d90      ldd    #11664
+6C15 cc2d90      ldd    #11664             ; random_seed_lo
 6C18 1f02        tfr    d, y
 6C1A eca4        ldd    , y
 6C1C 830001      subd   #1
 6C1F eda4        std    , y
 6C21 1f20        tfr    y, d
 6C23 3264        leas   4, s
-6C25 39          rts    
+6C25 39          rts
 
-; ---- sub_6C26 (6C26)  from nowhere
+; ---- unused_stop_and_flag (6C26)  from nowhere
 6C26 3260        leas   0, s
 6C28 bd967f      jsr    stop_all
 6C2B 8601        lda    #1
-6C2D b72d1c      sta    $2d1c
+6C2D b72d1c      sta    never_read_2D1C
 6C30 3260        leas   0, s
-6C32 39          rts    
+6C32 39          rts
 
 ; ---- drive_enable (6C33)  from 763C 87A1 9D9F
 6C33 327f        leas   -1, s
@@ -7004,30 +7005,30 @@ L6C01:
 6C39 1027000f    lbeq   $6c4c
 6C3D c610        ldb    #16
 6C3F b61104      lda    control_copy
-6C42 d702        stb    $02
-6C44 9a02        ora    $02
+6C42 d702        stb    $02                ; temp_b
+6C44 9a02        ora    $02                ; temp_b
 6C46 b71104      sta    control_copy
 6C49 7e6c58      jmp    $6c58
 L6C4C:
 6C4C c6ef        ldb    #-17
 6C4E b61104      lda    control_copy
-6C51 d702        stb    $02
-6C53 9402        anda   $02
+6C51 d702        stb    $02                ; temp_b
+6C53 9402        anda   $02                ; temp_b
 6C55 b71104      sta    control_copy
 L6C58:
 6C58 b61104      lda    control_copy
 6C5B b70e0e      sta    CONTROL
 6C5E a663        lda    3, s
-6C60 b7117f      sta    $117f
+6C60 b7117f      sta    never_read_drive_on
 6C63 3261        leas   1, s
-6C65 39          rts    
+6C65 39          rts
 
 ; ---- encoder_clear (6C66)  from 8CF2 9D4F 9DA7
 6C66 327f        leas   -1, s
 6C68 c67f        ldb    #127
 6C6A b61104      lda    control_copy
-6C6D d702        stb    $02
-6C6F 9402        anda   $02
+6C6D d702        stb    $02                ; temp_b
+6C6F 9402        anda   $02                ; temp_b
 6C71 b71104      sta    control_copy
 6C74 b70e0e      sta    CONTROL
 6C77 cc0064      ldd    #100
@@ -7036,42 +7037,42 @@ L6C58:
 6C7F 3262        leas   2, s
 6C81 c680        ldb    #-128
 6C83 b61104      lda    control_copy
-6C86 d702        stb    $02
-6C88 9a02        ora    $02
+6C86 d702        stb    $02                ; temp_b
+6C88 9a02        ora    $02                ; temp_b
 6C8A b71104      sta    control_copy
 6C8D b70e0e      sta    CONTROL
 6C90 cc0000      ldd    #0
-6C93 fd11b0      std    $11b0
+6C93 fd11b0      std    enc_turns_x
 6C96 cc0000      ldd    #0
-6C99 fd11b2      std    $11b2
+6C99 fd11b2      std    enc_now_x
 6C9C cc0000      ldd    #0
-6C9F fd11b4      std    $11b4
+6C9F fd11b4      std    enc_before_x
 6CA2 cc0000      ldd    #0
-6CA5 fd11b6      std    $11b6
+6CA5 fd11b6      std    enc_turns_y
 6CA8 cc0000      ldd    #0
-6CAB fd11b8      std    $11b8
+6CAB fd11b8      std    enc_now_y
 6CAE cc0000      ldd    #0
-6CB1 fd11ba      std    $11ba
+6CB1 fd11ba      std    enc_before_y
 6CB4 cc0000      ldd    #0
-6CB7 fd11bc      std    $11bc
+6CB7 fd11bc      std    enc_turns_zr
 6CBA cc0000      ldd    #0
-6CBD fd11be      std    $11be
+6CBD fd11be      std    enc_now_zr
 6CC0 cc0000      ldd    #0
-6CC3 fd11c0      std    $11c0
+6CC3 fd11c0      std    enc_before_zr
 6CC6 3261        leas   1, s
-6CC8 39          rts    
+6CC8 39          rts
 
-; ---- sub_6CC9 (6CC9)  from 4E28 514C 544A 57F7 58B3 599C 5A1C 5A91 5B3D 5BF4 6CD3 6DC1
+; ---- empty_routine (6CC9)  from 4E28 514C 544A 57F7 58B3 599C 5A1C 5A91 5B3D 5BF4 6CD3 6DC1
 6CC9 3260        leas   0, s
 6CCB 3260        leas   0, s
-6CCD 39          rts    
+6CCD 39          rts
 
-; ---- sub_6CCE (6CCE)  from 3E50 55AA 5692 577A 62D6 64BC 662F 670D 8D7B 8EED
+; ---- lcd_clear_all (6CCE)  from 3E50 55AA 5692 577A 62D6 64BC 662F 670D 8D7B 8EED
 6CCE 3260        leas   0, s
 6CD0 bd3c5b      jsr    lcd_clear
-6CD3 bd6cc9      jsr    $6cc9
+6CD3 bd6cc9      jsr    empty_routine
 6CD6 3260        leas   0, s
-6CD8 39          rts    
+6CD8 39          rts
 
 ; ---- xy_speed_range (6CD9)  from 6E26 79D5 87AD 9E67 9F26 9F32
 6CD9 3278        leas   -8, s
@@ -7083,7 +7084,7 @@ L6C58:
 6CE7 8163        cmpa   #99
 6CE9 1026000a    lbne   $6cf7
 6CED b61180      lda    xy_range
-6CF0 4c          inca   
+6CF0 4c          inca
 6CF1 b71180      sta    xy_range
 6CF4 7e6d1b      jmp    $6d1b
 L6CF7:
@@ -7091,7 +7092,7 @@ L6CF7:
 6CF9 819d        cmpa   #-99
 6CFB 1026000a    lbne   $6d09
 6CFF b61180      lda    xy_range
-6D02 4a          deca   
+6D02 4a          deca
 6D03 b71180      sta    xy_range
 6D06 7e6d1b      jmp    $6d1b
 L6D09:
@@ -7104,11 +7105,11 @@ L6D09:
 6D19 ed60        std    0, s
 L6D1B:
 6D1B ec62        ldd    2, s
-6D1D dd02        std    $02
+6D1D dd02        std    $02                ; temp_b
 6D1F b61180      lda    xy_range
 6D22 1f89        tfr    a, b
-6D24 1d          sex    
-6D25 109302      cmpd   $02
+6D24 1d          sex
+6D25 109302      cmpd   $02                ; temp_b
 6D28 102c0007    lbge   $6d33
 6D2C ec62        ldd    2, s
 6D2E 1f98        tfr    b, a
@@ -7124,17 +7125,17 @@ L6D41:
 6D44 8100        cmpa   #0
 6D46 1027002e    lbeq   $6d78
 6D4A ec60        ldd    0, s
-6D4C bda56f      jsr    $a56f
+6D4C bda56f      jsr    not_int
 6D4F 10830000    cmpd   #0
 6D53 10270021    lbeq   $6d78
-6D57 cc2e17      ldd    #11799
+6D57 cc2e17      ldd    #11799             ; never_read_range_text
 6D5A ed64        std    4, s
 6D5C b61180      lda    xy_range
 6D5F 1f89        tfr    a, b
-6D61 1d          sex    
-6D62 58          lslb   
-6D63 49          rola   
-6D64 108eaa30    ldy    #-21968
+6D61 1d          sex
+6D62 58          lslb
+6D63 49          rola
+6D64 108eaa30    ldy    #-21968            ; RANGE_TEXTS
 6D68 ecab        ldd    d, y
 6D6A 3406        pshs   a, b
 6D6C ec66        ldd    6, s
@@ -7145,13 +7146,13 @@ L6D41:
 L6D78:
 6D78 c69f        ldb    #-97
 6D7A b61104      lda    control_copy
-6D7D d702        stb    $02
-6D7F 9402        anda   $02
+6D7D d702        stb    $02                ; temp_b
+6D7F 9402        anda   $02                ; temp_b
 6D81 a764        sta    4, s
 6D83 b61180      lda    xy_range
 6D86 1f89        tfr    a, b
-6D88 1d          sex    
-6D89 108eaa17    ldy    #-21993
+6D88 1d          sex
+6D89 108eaa17    ldy    #-21993            ; RANGE_BITS
 6D8D a6ab        lda    d, y
 6D8F a765        sta    5, s
 6D91 a664        lda    4, s
@@ -7162,28 +7163,28 @@ L6D78:
 6D9C 1026000f    lbne   $6daf
 6DA0 c608        ldb    #8
 6DA2 b61104      lda    control_copy
-6DA5 d702        stb    $02
-6DA7 9a02        ora    $02
+6DA5 d702        stb    $02                ; temp_b
+6DA7 9a02        ora    $02                ; temp_b
 6DA9 b71104      sta    control_copy
 6DAC 7e6dbb      jmp    $6dbb
 L6DAF:
 6DAF c6f7        ldb    #-9
 6DB1 b61104      lda    control_copy
-6DB4 d702        stb    $02
-6DB6 9402        anda   $02
+6DB4 d702        stb    $02                ; temp_b
+6DB6 9402        anda   $02                ; temp_b
 6DB8 b71104      sta    control_copy
 L6DBB:
 6DBB b61104      lda    control_copy
 6DBE b70e0e      sta    CONTROL
 L6DC1:
-6DC1 bd6cc9      jsr    $6cc9
+6DC1 bd6cc9      jsr    empty_routine
 6DC4 3268        leas   8, s
-6DC6 39          rts    
+6DC6 39          rts
 
 ; ---- cmd_P_xy_range (6DC7)  from 9FC1
 6DC7 327c        leas   -4, s
 6DC9 bd3c5b      jsr    lcd_clear
-6DCC ccaa38      ldd    #-21960
+6DCC ccaa38      ldd    #-21960            ; "  SPEED RANGE  1..3"
 6DCF 3406        pshs   a, b
 6DD1 bd3c76      jsr    lcd_line1
 6DD4 3262        leas   2, s
@@ -7194,15 +7195,15 @@ L6DC1:
 6DE2 b61100      lda    command
 6DE5 8133        cmpa   #51
 6DE7 102e0020    lbgt   $6e0b
-6DEB cc2e17      ldd    #11799
+6DEB cc2e17      ldd    #11799             ; never_read_range_text
 6DEE ed60        std    0, s
 6DF0 b61100      lda    command
 6DF3 8030        suba   #48
 6DF5 1f89        tfr    a, b
-6DF7 1d          sex    
-6DF8 58          lslb   
-6DF9 49          rola   
-6DFA 108eaa30    ldy    #-21968
+6DF7 1d          sex
+6DF8 58          lslb
+6DF9 49          rola
+6DFA 108eaa30    ldy    #-21968            ; RANGE_TEXTS
 6DFE ecab        ldd    d, y
 6E00 3406        pshs   a, b
 6E02 ec62        ldd    2, s
@@ -7214,7 +7215,7 @@ L6E0B:
 6E0E 8030        suba   #48
 6E10 b71180      sta    xy_range
 6E13 b61181      lda    automag_on
-6E16 bda567      jsr    $a567
+6E16 bda567      jsr    not_byte
 6E19 8100        cmpa   #0
 6E1B 1027000c    lbeq   $6e2b
 6E1F b61100      lda    command
@@ -7223,15 +7224,15 @@ L6E0B:
 6E26 bd6cd9      jsr    xy_speed_range
 6E29 3261        leas   1, s
 L6E2B:
-6E2B bd3ca0      jsr    $3ca0
-6E2E bd6cc9      jsr    $6cc9
+6E2B bd3ca0      jsr    lcd_blank_line1
+6E2E bd6cc9      jsr    empty_routine
 6E31 3264        leas   4, s
-6E33 39          rts    
+6E33 39          rts
 
 ; ---- cmd_d_z_range (6E34)  from 9F55
 6E34 327e        leas   -2, s
 6E36 bd3c5b      jsr    lcd_clear
-6E39 ccaa52      ldd    #-21934
+6E39 ccaa52      ldd    #-21934            ; " ZSPEED RANGE  1..3"
 6E3C 3406        pshs   a, b
 6E3E bd3c76      jsr    lcd_line1
 6E41 3262        leas   2, s
@@ -7245,21 +7246,21 @@ L6E2B:
 6E58 b61100      lda    command
 6E5B 8031        suba   #49
 6E5D 1f89        tfr    a, b
-6E5F 1d          sex    
-6E60 58          lslb   
-6E61 49          rola   
-6E62 108eaa4c    ldy    #-21940
+6E5F 1d          sex
+6E60 58          lslb
+6E61 49          rola
+6E62 108eaa4c    ldy    #-21940            ; Z_PERCENT
 6E66 ecab        ldd    d, y
-6E68 fd2e77      std    $2e77
+6E68 fd2e77      std    zr_percent
 L6E6B:
-6E6B bd3ca0      jsr    $3ca0
+6E6B bd3ca0      jsr    lcd_blank_line1
 6E6E 3262        leas   2, s
-6E70 39          rts    
+6E70 39          rts
 
 ; ---- cmd_l_r_range (6E71)  from 9F6D
 6E71 327e        leas   -2, s
 6E73 bd3c5b      jsr    lcd_clear
-6E76 ccaa6c      ldd    #-21908
+6E76 ccaa6c      ldd    #-21908            ; " RSPEED RANGE  1..3"
 6E79 3406        pshs   a, b
 6E7B bd3c76      jsr    lcd_line1
 6E7E 3262        leas   2, s
@@ -7273,249 +7274,249 @@ L6E6B:
 6E95 b61100      lda    command
 6E98 8031        suba   #49
 6E9A 1f89        tfr    a, b
-6E9C 1d          sex    
-6E9D 58          lslb   
-6E9E 49          rola   
-6E9F 108eaa66    ldy    #-21914
+6E9C 1d          sex
+6E9D 58          lslb
+6E9E 49          rola
+6E9F 108eaa66    ldy    #-21914            ; R_PERCENT
 6EA3 ecab        ldd    d, y
-6EA5 fd2e77      std    $2e77
+6EA5 fd2e77      std    zr_percent
 L6EA8:
 6EA8 b61100      lda    command
 6EAB 8030        suba   #48
 6EAD 1f89        tfr    a, b
-6EAF 1d          sex    
-6EB0 fd2e79      std    $2e79
+6EAF 1d          sex
+6EB0 fd2e79      std    zr_range
 6EB3 10830001    cmpd   #1
 6EB7 1026000f    lbne   $6eca
 6EBB c608        ldb    #8
 6EBD b61104      lda    control_copy
-6EC0 d702        stb    $02
-6EC2 9a02        ora    $02
+6EC0 d702        stb    $02                ; temp_b
+6EC2 9a02        ora    $02                ; temp_b
 6EC4 b71104      sta    control_copy
 6EC7 7e6ed6      jmp    $6ed6
 L6ECA:
 6ECA c6f7        ldb    #-9
 6ECC b61104      lda    control_copy
-6ECF d702        stb    $02
-6ED1 9402        anda   $02
+6ECF d702        stb    $02                ; temp_b
+6ED1 9402        anda   $02                ; temp_b
 6ED3 b71104      sta    control_copy
 L6ED6:
 6ED6 b61104      lda    control_copy
 6ED9 b70e0e      sta    CONTROL
-6EDC bd3ca0      jsr    $3ca0
+6EDC bd3ca0      jsr    lcd_blank_line1
 6EDF 3262        leas   2, s
-6EE1 39          rts    
+6EE1 39          rts
 
 ; ---- counts_to_position (6EE2)  from 46C3 4C55 4D9B 4E36 5061 515A 535F 5553 5665 574D 5782 57FF
 6EE2 327c        leas   -4, s
-6EE4 cc188c      ldd    #6284
-6EE7 dd02        std    $02
-6EE9 fc11b0      ldd    $11b0
-6EEC bd31c6      jsr    $31c6
+6EE4 cc188c      ldd    #6284              ; counts_per_turn
+6EE7 dd02        std    $02                ; temp_b
+6EE9 fc11b0      ldd    enc_turns_x
+6EEC bd31c6      jsr    f_from_int
 6EEF bd3137      jsr    f_mul
-6EF2 dd02        std    $02
+6EF2 dd02        std    $02                ; temp_b
 6EF4 1f40        tfr    s, d
 6EF6 c30000      addd   #0
-6EF9 bd31a9      jsr    $31a9
-6EFC fc11b2      ldd    $11b2
-6EFF dd02        std    $02
-6F01 bd31db      jsr    $31db
+6EF9 bd31a9      jsr    f_store
+6EFC fc11b2      ldd    enc_now_x
+6EFF dd02        std    $02                ; temp_b
+6F01 bd31db      jsr    f_from_int_second
 6F04 1f40        tfr    s, d
 6F06 c30000      addd   #0
 6F09 bd3115      jsr    f_add
-6F0C dd02        std    $02
-6F0E cc179c      ldd    #6044
-6F11 bd31a9      jsr    $31a9
-6F14 cc12c8      ldd    #4808
-6F17 dd02        std    $02
-6F19 cc179c      ldd    #6044
+6F0C dd02        std    $02                ; temp_b
+6F0E cc179c      ldd    #6044              ; work_float
+6F11 bd31a9      jsr    f_store
+6F14 cc12c8      ldd    #4808              ; mm_per_count_x
+6F17 dd02        std    $02                ; temp_b
+6F19 cc179c      ldd    #6044              ; work_float
 6F1C bd3137      jsr    f_mul
-6F1F dd02        std    $02
-6F21 cc12a8      ldd    #4776
-6F24 bd31a9      jsr    $31a9
-6F27 cc188c      ldd    #6284
-6F2A dd02        std    $02
-6F2C fc11b6      ldd    $11b6
-6F2F bd31c6      jsr    $31c6
+6F1F dd02        std    $02                ; temp_b
+6F21 cc12a8      ldd    #4776              ; raw_x
+6F24 bd31a9      jsr    f_store
+6F27 cc188c      ldd    #6284              ; counts_per_turn
+6F2A dd02        std    $02                ; temp_b
+6F2C fc11b6      ldd    enc_turns_y
+6F2F bd31c6      jsr    f_from_int
 6F32 bd3137      jsr    f_mul
-6F35 dd02        std    $02
+6F35 dd02        std    $02                ; temp_b
 6F37 1f40        tfr    s, d
 6F39 c30000      addd   #0
-6F3C bd31a9      jsr    $31a9
-6F3F fc11b8      ldd    $11b8
-6F42 dd02        std    $02
-6F44 bd31db      jsr    $31db
+6F3C bd31a9      jsr    f_store
+6F3F fc11b8      ldd    enc_now_y
+6F42 dd02        std    $02                ; temp_b
+6F44 bd31db      jsr    f_from_int_second
 6F47 1f40        tfr    s, d
 6F49 c30000      addd   #0
 6F4C bd3115      jsr    f_add
-6F4F dd02        std    $02
-6F51 cc179c      ldd    #6044
-6F54 bd31a9      jsr    $31a9
-6F57 cc12cc      ldd    #4812
-6F5A dd02        std    $02
-6F5C cc179c      ldd    #6044
+6F4F dd02        std    $02                ; temp_b
+6F51 cc179c      ldd    #6044              ; work_float
+6F54 bd31a9      jsr    f_store
+6F57 cc12cc      ldd    #4812              ; mm_per_count_y
+6F5A dd02        std    $02                ; temp_b
+6F5C cc179c      ldd    #6044              ; work_float
 6F5F bd3137      jsr    f_mul
-6F62 dd02        std    $02
-6F64 cc12ac      ldd    #4780
-6F67 bd31a9      jsr    $31a9
-6F6A cc188c      ldd    #6284
-6F6D dd02        std    $02
-6F6F fc11bc      ldd    $11bc
-6F72 bd31c6      jsr    $31c6
+6F62 dd02        std    $02                ; temp_b
+6F64 cc12ac      ldd    #4780              ; raw_y
+6F67 bd31a9      jsr    f_store
+6F6A cc188c      ldd    #6284              ; counts_per_turn
+6F6D dd02        std    $02                ; temp_b
+6F6F fc11bc      ldd    enc_turns_zr
+6F72 bd31c6      jsr    f_from_int
 6F75 bd3137      jsr    f_mul
-6F78 dd02        std    $02
+6F78 dd02        std    $02                ; temp_b
 6F7A 1f40        tfr    s, d
 6F7C c30000      addd   #0
-6F7F bd31a9      jsr    $31a9
-6F82 fc11be      ldd    $11be
-6F85 dd02        std    $02
-6F87 bd31db      jsr    $31db
+6F7F bd31a9      jsr    f_store
+6F82 fc11be      ldd    enc_now_zr
+6F85 dd02        std    $02                ; temp_b
+6F87 bd31db      jsr    f_from_int_second
 6F8A 1f40        tfr    s, d
 6F8C c30000      addd   #0
 6F8F bd3115      jsr    f_add
-6F92 dd02        std    $02
-6F94 cc179c      ldd    #6044
-6F97 bd31a9      jsr    $31a9
-6F9A cc12d8      ldd    #4824
-6F9D dd02        std    $02
-6F9F cc179c      ldd    #6044
+6F92 dd02        std    $02                ; temp_b
+6F94 cc179c      ldd    #6044              ; work_float
+6F97 bd31a9      jsr    f_store
+6F9A cc12d8      ldd    #4824              ; mm_per_count_z
+6F9D dd02        std    $02                ; temp_b
+6F9F cc179c      ldd    #6044              ; work_float
 6FA2 bd3137      jsr    f_mul
-6FA5 dd02        std    $02
-6FA7 cc12b0      ldd    #4784
-6FAA bd31a9      jsr    $31a9
-6FAD b611a0      lda    $11a0
+6FA5 dd02        std    $02                ; temp_b
+6FA7 cc12b0      ldd    #4784              ; raw_zr
+6FAA bd31a9      jsr    f_store
+6FAD b611a0      lda    invert_x
 6FB0 8100        cmpa   #0
 6FB2 1027000e    lbeq   $6fc4
-6FB6 cc12a8      ldd    #4776
+6FB6 cc12a8      ldd    #4776              ; raw_x
 6FB9 bd3165      jsr    f_neg
-6FBC dd02        std    $02
-6FBE cc12a8      ldd    #4776
-6FC1 bd31a9      jsr    $31a9
+6FBC dd02        std    $02                ; temp_b
+6FBE cc12a8      ldd    #4776              ; raw_x
+6FC1 bd31a9      jsr    f_store
 L6FC4:
-6FC4 b611a1      lda    $11a1
+6FC4 b611a1      lda    invert_y
 6FC7 8100        cmpa   #0
 6FC9 1027000e    lbeq   $6fdb
-6FCD cc12ac      ldd    #4780
+6FCD cc12ac      ldd    #4780              ; raw_y
 6FD0 bd3165      jsr    f_neg
-6FD3 dd02        std    $02
-6FD5 cc12ac      ldd    #4780
-6FD8 bd31a9      jsr    $31a9
+6FD3 dd02        std    $02                ; temp_b
+6FD5 cc12ac      ldd    #4780              ; raw_y
+6FD8 bd31a9      jsr    f_store
 L6FDB:
-6FDB b611a2      lda    $11a2
+6FDB b611a2      lda    invert_z
 6FDE 8100        cmpa   #0
 6FE0 1027000e    lbeq   $6ff2
-6FE4 cc12b0      ldd    #4784
+6FE4 cc12b0      ldd    #4784              ; raw_zr
 6FE7 bd3165      jsr    f_neg
-6FEA dd02        std    $02
-6FEC cc12b0      ldd    #4784
-6FEF bd31a9      jsr    $31a9
+6FEA dd02        std    $02                ; temp_b
+6FEC cc12b0      ldd    #4784              ; raw_zr
+6FEF bd31a9      jsr    f_store
 L6FF2:
 6FF2 b61130      lda    third_axis_type
 6FF5 8102        cmpa   #2
 6FF7 10260071    lbne   $706c
-6FFB cc188c      ldd    #6284
-6FFE dd02        std    $02
-7000 fc11bc      ldd    $11bc
-7003 bd31c6      jsr    $31c6
+6FFB cc188c      ldd    #6284              ; counts_per_turn
+6FFE dd02        std    $02                ; temp_b
+7000 fc11bc      ldd    enc_turns_zr
+7003 bd31c6      jsr    f_from_int
 7006 bd3137      jsr    f_mul
-7009 dd02        std    $02
+7009 dd02        std    $02                ; temp_b
 700B 1f40        tfr    s, d
 700D c30000      addd   #0
-7010 bd31a9      jsr    $31a9
-7013 fc11be      ldd    $11be
-7016 dd02        std    $02
-7018 bd31db      jsr    $31db
+7010 bd31a9      jsr    f_store
+7013 fc11be      ldd    enc_now_zr
+7016 dd02        std    $02                ; temp_b
+7018 bd31db      jsr    f_from_int_second
 701B 1f40        tfr    s, d
 701D c30000      addd   #0
 7020 bd3115      jsr    f_add
-7023 dd02        std    $02
-7025 cc179c      ldd    #6044
-7028 bd31a9      jsr    $31a9
-702B b611a3      lda    $11a3
+7023 dd02        std    $02                ; temp_b
+7025 cc179c      ldd    #6044              ; work_float
+7028 bd31a9      jsr    f_store
+702B b611a3      lda    invert_r
 702E 8100        cmpa   #0
 7030 1027000e    lbeq   $7042
-7034 cc179c      ldd    #6044
+7034 cc179c      ldd    #6044              ; work_float
 7037 bd3165      jsr    f_neg
-703A dd02        std    $02
-703C cc179c      ldd    #6044
-703F bd31a9      jsr    $31a9
+703A dd02        std    $02                ; temp_b
+703C cc179c      ldd    #6044              ; work_float
+703F bd31a9      jsr    f_store
 L7042:
-7042 cc12bc      ldd    #4796
-7045 dd02        std    $02
-7047 cc179c      ldd    #6044
+7042 cc12bc      ldd    #4796              ; degree_step
+7045 dd02        std    $02                ; temp_b
+7047 cc179c      ldd    #6044              ; work_float
 704A bd3137      jsr    f_mul
-704D dd02        std    $02
+704D dd02        std    $02                ; temp_b
 704F 1f40        tfr    s, d
 7051 c30000      addd   #0
-7054 bd31a9      jsr    $31a9
-7057 cc18cc      ldd    #6348
-705A dd02        std    $02
+7054 bd31a9      jsr    f_store
+7057 cc18cc      ldd    #6348              ; r_factor
+705A dd02        std    $02                ; temp_b
 705C 1f40        tfr    s, d
 705E c30000      addd   #0
 7061 bd3154      jsr    f_div
-7064 dd02        std    $02
-7066 cc12b0      ldd    #4784
-7069 bd31a9      jsr    $31a9
+7064 dd02        std    $02                ; temp_b
+7066 cc12b0      ldd    #4784              ; raw_zr
+7069 bd31a9      jsr    f_store
 L706C:
-706C cc183c      ldd    #6204
-706F dd02        std    $02
-7071 cc12a8      ldd    #4776
+706C cc183c      ldd    #6204              ; offset_x
+706F dd02        std    $02                ; temp_b
+7071 cc12a8      ldd    #4776              ; raw_x
 7074 bd3126      jsr    f_sub
-7077 dd02        std    $02
-7079 cc125c      ldd    #4700
-707C bd31a9      jsr    $31a9
-707F cc1840      ldd    #6208
-7082 dd02        std    $02
-7084 cc12ac      ldd    #4780
+7077 dd02        std    $02                ; temp_b
+7079 cc125c      ldd    #4700              ; pos_x
+707C bd31a9      jsr    f_store
+707F cc1840      ldd    #6208              ; offset_y
+7082 dd02        std    $02                ; temp_b
+7084 cc12ac      ldd    #4780              ; raw_y
 7087 bd3126      jsr    f_sub
-708A dd02        std    $02
-708C cc126c      ldd    #4716
-708F bd31a9      jsr    $31a9
-7092 cc1844      ldd    #6212
-7095 dd02        std    $02
-7097 cc12b0      ldd    #4784
+708A dd02        std    $02                ; temp_b
+708C cc126c      ldd    #4716              ; pos_y
+708F bd31a9      jsr    f_store
+7092 cc1844      ldd    #6212              ; offset_zr
+7095 dd02        std    $02                ; temp_b
+7097 cc12b0      ldd    #4784              ; raw_zr
 709A bd3126      jsr    f_sub
-709D dd02        std    $02
-709F cc127c      ldd    #4732
-70A2 bd31a9      jsr    $31a9
+709D dd02        std    $02                ; temp_b
+709F cc127c      ldd    #4732              ; pos_zr
+70A2 bd31a9      jsr    f_store
 70A5 b61130      lda    third_axis_type
 70A8 8102        cmpa   #2
 70AA 1026004a    lbne   $70f8
 L70AE:
-70AE cc1888      ldd    #6280
-70B1 dd02        std    $02
-70B3 cc127c      ldd    #4732
-70B6 bd317b      jsr    $317b
+70AE cc1888      ldd    #6280              ; full_turn
+70B1 dd02        std    $02                ; temp_b
+70B3 cc127c      ldd    #4732              ; pos_zr
+70B6 bd317b      jsr    f_compare
 70B9 102f0016    lble   $70d3
-70BD cc1888      ldd    #6280
-70C0 dd02        std    $02
-70C2 cc127c      ldd    #4732
+70BD cc1888      ldd    #6280              ; full_turn
+70C0 dd02        std    $02                ; temp_b
+70C2 cc127c      ldd    #4732              ; pos_zr
 70C5 bd3126      jsr    f_sub
-70C8 dd02        std    $02
-70CA cc127c      ldd    #4732
-70CD bd31a9      jsr    $31a9
+70C8 dd02        std    $02                ; temp_b
+70CA cc127c      ldd    #4732              ; pos_zr
+70CD bd31a9      jsr    f_store
 70D0 7e70ae      jmp    $70ae
 L70D3:
-70D3 cc17fc      ldd    #6140
-70D6 dd02        std    $02
-70D8 cc127c      ldd    #4732
-70DB bd317b      jsr    $317b
+70D3 cc17fc      ldd    #6140              ; f_zero
+70D6 dd02        std    $02                ; temp_b
+70D8 cc127c      ldd    #4732              ; pos_zr
+70DB bd317b      jsr    f_compare
 70DE 102c0016    lbge   $70f8
-70E2 cc1888      ldd    #6280
-70E5 dd02        std    $02
-70E7 cc127c      ldd    #4732
+70E2 cc1888      ldd    #6280              ; full_turn
+70E5 dd02        std    $02                ; temp_b
+70E7 cc127c      ldd    #4732              ; pos_zr
 70EA bd3115      jsr    f_add
-70ED dd02        std    $02
-70EF cc127c      ldd    #4732
-70F2 bd31a9      jsr    $31a9
+70ED dd02        std    $02                ; temp_b
+70EF cc127c      ldd    #4732              ; pos_zr
+70F2 bd31a9      jsr    f_store
 70F5 7e70d3      jmp    $70d3
 L70F8:
 70F8 3264        leas   4, s
-70FA 39          rts    
+70FA 39          rts
 
 ; ---- show_position (70FB)  from 733F 861A
 70FB 327e        leas   -2, s
-70FD b61185      lda    $1185
+70FD b61185      lda    show_4_decimals
 7100 8100        cmpa   #0
 7102 10270012    lbeq   $7118
 7106 cc0004      ldd    #4
@@ -7526,7 +7527,7 @@ L70F8:
 7113 3264        leas   4, s
 7115 7e7142      jmp    $7142
 L7118:
-7118 b61199      lda    $1199
+7118 b61199      lda    special_type10
 711B 8100        cmpa   #0
 711D 10270012    lbeq   $7133
 7121 cc0003      ldd    #3
@@ -7544,64 +7545,64 @@ L7133:
 713D bd31a0      jsr    f_to_text
 7140 3264        leas   4, s
 L7142:
-7142 cc2e7f      ldd    #11903
-7145 dd02        std    $02
-7147 cc125c      ldd    #4700
-714A bd317b      jsr    $317b
+7142 cc2e7f      ldd    #11903             ; near_ten_low
+7145 dd02        std    $02                ; temp_b
+7147 cc125c      ldd    #4700              ; pos_x
+714A bd317b      jsr    f_compare
 714D 102f0022    lble   $7173
-7151 cc2e7b      ldd    #11899
-7154 dd02        std    $02
-7156 cc125c      ldd    #4700
-7159 bd317b      jsr    $317b
+7151 cc2e7b      ldd    #11899             ; near_ten_high
+7154 dd02        std    $02                ; temp_b
+7156 cc125c      ldd    #4700              ; pos_x
+7159 bd317b      jsr    f_compare
 715C 102c0013    lbge   $7173
-7160 bd4699      jsr    $4699
+7160 bd4699      jsr    text_ten_3_decimals
 7163 cc0015      ldd    #21
-7166 f32dc9      addd   $2dc9
+7166 f32dc9      addd   column_shift_x
 7169 3406        pshs   a, b
 716B bd3b63      jsr    lcd_text_at
 716E 3262        leas   2, s
 7170 7e718b      jmp    $718b
 L7173:
-7173 cc125c      ldd    #4700
-7176 dd02        std    $02
-7178 cc1814      ldd    #6164
-717B bd31a9      jsr    $31a9
+7173 cc125c      ldd    #4700              ; pos_x
+7176 dd02        std    $02                ; temp_b
+7178 cc1814      ldd    #6164              ; display_float
+717B bd31a9      jsr    f_store
 717E cc0015      ldd    #21
-7181 f32dc9      addd   $2dc9
+7181 f32dc9      addd   column_shift_x
 7184 3406        pshs   a, b
-7186 bd3e67      jsr    $3e67
+7186 bd3e67      jsr    lcd_show_float
 7189 3262        leas   2, s
 L718B:
-718B cc2e7f      ldd    #11903
-718E dd02        std    $02
-7190 cc126c      ldd    #4716
-7193 bd317b      jsr    $317b
+718B cc2e7f      ldd    #11903             ; near_ten_low
+718E dd02        std    $02                ; temp_b
+7190 cc126c      ldd    #4716              ; pos_y
+7193 bd317b      jsr    f_compare
 7196 102f0022    lble   $71bc
-719A cc2e7b      ldd    #11899
-719D dd02        std    $02
-719F cc126c      ldd    #4716
-71A2 bd317b      jsr    $317b
+719A cc2e7b      ldd    #11899             ; near_ten_high
+719D dd02        std    $02                ; temp_b
+719F cc126c      ldd    #4716              ; pos_y
+71A2 bd317b      jsr    f_compare
 71A5 102c0013    lbge   $71bc
-71A9 bd4699      jsr    $4699
+71A9 bd4699      jsr    text_ten_3_decimals
 71AC cc001c      ldd    #28
-71AF f32dc9      addd   $2dc9
+71AF f32dc9      addd   column_shift_x
 71B2 3406        pshs   a, b
 71B4 bd3b63      jsr    lcd_text_at
 71B7 3262        leas   2, s
 71B9 7e71d4      jmp    $71d4
 L71BC:
-71BC cc126c      ldd    #4716
-71BF dd02        std    $02
-71C1 cc1814      ldd    #6164
-71C4 bd31a9      jsr    $31a9
+71BC cc126c      ldd    #4716              ; pos_y
+71BF dd02        std    $02                ; temp_b
+71C1 cc1814      ldd    #6164              ; display_float
+71C4 bd31a9      jsr    f_store
 71C7 cc001c      ldd    #28
-71CA f32dcb      addd   $2dcb
+71CA f32dcb      addd   column_shift_y
 71CD 3406        pshs   a, b
-71CF bd3e67      jsr    $3e67
+71CF bd3e67      jsr    lcd_show_float
 71D2 3262        leas   2, s
 L71D4:
-71D4 b61124      lda    $1124
-71D7 bda567      jsr    $a567
+71D4 b61124      lda    keep_3_decimals
+71D7 bda567      jsr    not_byte
 71DA 8100        cmpa   #0
 71DC 1027000f    lbeq   $71ef
 71E0 cc0001      ldd    #1
@@ -7614,39 +7615,39 @@ L71EF:
 71EF fc11e2      ldd    axes_type
 71F2 10830002    cmpd   #2
 71F6 102d00e8    lblt   $72e2
-71FA cc127c      ldd    #4732
-71FD dd02        std    $02
-71FF cc1814      ldd    #6164
-7202 bd31a9      jsr    $31a9
-7205 fc2de9      ldd    $2de9
-7208 bda56f      jsr    $a56f
+71FA cc127c      ldd    #4732              ; pos_zr
+71FD dd02        std    $02                ; temp_b
+71FF cc1814      ldd    #6164              ; display_float
+7202 bd31a9      jsr    f_store
+7205 fc2de9      ldd    hide_third_axis_name
+7208 bda56f      jsr    not_int
 720B 10830000    cmpd   #0
 720F 102700c5    lbeq   $72d8
 7213 fc11e2      ldd    axes_type
 7216 10830005    cmpd   #5
 721A 102d00ba    lblt   $72d8
-721E f6117e      ldb    $117e
-7221 1d          sex    
-7222 dd02        std    $02
+721E f6117e      ldb    shown_axis
+7221 1d          sex
+7222 dd02        std    $02                ; temp_b
 7224 cc0000      ldd    #0
-7227 9302        subd   $02
+7227 9302        subd   $02                ; temp_b
 7229 1027001e    lbeq   $724b
 722D cc0001      ldd    #1
-7230 9302        subd   $02
+7230 9302        subd   $02                ; temp_b
 7232 10270032    lbeq   $7268
 7236 cc0002      ldd    #2
-7239 9302        subd   $02
+7239 9302        subd   $02                ; temp_b
 723B 1027005f    lbeq   $729e
 723F cc0003      ldd    #3
-7242 9302        subd   $02
+7242 9302        subd   $02                ; temp_b
 7244 10270073    lbeq   $72bb
 7248 16008d      lbra   $72d8
 L724B:
-724B cc127c      ldd    #4732
-724E dd02        std    $02
-7250 cc1814      ldd    #6164
-7253 bd31a9      jsr    $31a9
-7256 ccaa80      ldd    #-21888
+724B cc127c      ldd    #4732              ; pos_zr
+724E dd02        std    $02                ; temp_b
+7250 cc1814      ldd    #6164              ; display_float
+7253 bd31a9      jsr    f_store
+7256 ccaa80      ldd    #-21888            ; "Z"
 7259 3406        pshs   a, b
 725B cc0013      ldd    #19
 725E 3406        pshs   a, b
@@ -7657,18 +7658,18 @@ L7268:
 7268 fc11e2      ldd    axes_type
 726B 10830007    cmpd   #7
 726F 1026000e    lbne   $7281
-7273 cc127c      ldd    #4732
-7276 dd02        std    $02
-7278 cc1814      ldd    #6164
-727B bd31a9      jsr    $31a9
+7273 cc127c      ldd    #4732              ; pos_zr
+7276 dd02        std    $02                ; temp_b
+7278 cc1814      ldd    #6164              ; display_float
+727B bd31a9      jsr    f_store
 727E 7e728c      jmp    $728c
 L7281:
-7281 cc128c      ldd    #4748
-7284 dd02        std    $02
-7286 cc1814      ldd    #6164
-7289 bd31a9      jsr    $31a9
+7281 cc128c      ldd    #4748              ; pos_r_second
+7284 dd02        std    $02                ; temp_b
+7286 cc1814      ldd    #6164              ; display_float
+7289 bd31a9      jsr    f_store
 L728C:
-728C ccaa82      ldd    #-21886
+728C ccaa82      ldd    #-21886            ; "R"
 728F 3406        pshs   a, b
 7291 cc0013      ldd    #19
 7294 3406        pshs   a, b
@@ -7676,11 +7677,11 @@ L728C:
 7299 3264        leas   4, s
 729B 7e72d8      jmp    $72d8
 L729E:
-729E cc1298      ldd    #4760
-72A1 dd02        std    $02
-72A3 cc1814      ldd    #6164
-72A6 bd31a9      jsr    $31a9
-72A9 ccaa84      ldd    #-21884
+729E cc1298      ldd    #4760              ; pos_axis5
+72A1 dd02        std    $02                ; temp_b
+72A3 cc1814      ldd    #6164              ; display_float
+72A6 bd31a9      jsr    f_store
+72A9 ccaa84      ldd    #-21884            ; "T"
 72AC 3406        pshs   a, b
 72AE cc0013      ldd    #19
 72B1 3406        pshs   a, b
@@ -7688,11 +7689,11 @@ L729E:
 72B6 3264        leas   4, s
 72B8 7e72d8      jmp    $72d8
 L72BB:
-72BB cc12a4      ldd    #4772
-72BE dd02        std    $02
-72C0 cc1814      ldd    #6164
-72C3 bd31a9      jsr    $31a9
-72C6 ccaa86      ldd    #-21882
+72BB cc12a4      ldd    #4772              ; pos_fz
+72BE dd02        std    $02                ; temp_b
+72C0 cc1814      ldd    #6164              ; display_float
+72C3 bd31a9      jsr    f_store
+72C6 ccaa86      ldd    #-21882            ; "FZ"
 72C9 3406        pshs   a, b
 72CB cc0012      ldd    #18
 72CE 3406        pshs   a, b
@@ -7702,54 +7703,54 @@ L72BB:
 L72D8:
 72D8 cc0024      ldd    #36
 72DB 3406        pshs   a, b
-72DD bd3e67      jsr    $3e67
+72DD bd3e67      jsr    lcd_show_float
 72E0 3262        leas   2, s
 L72E2:
-72E2 b6110b      lda    $110b
+72E2 b6110b      lda    move_running_display
 72E5 8100        cmpa   #0
 72E7 10270046    lbeq   $7331
-72EB fc2dcd      ldd    $2dcd
+72EB fc2dcd      ldd    blink_counter
 72EE c30001      addd   #1
-72F1 fd2dcd      std    $2dcd
-72F4 b62d70      lda    $2d70
-72F7 bda567      jsr    $a567
+72F1 fd2dcd      std    blink_counter
+72F4 b62d70      lda    no_blink
+72F7 bda567      jsr    not_byte
 72FA 8100        cmpa   #0
 72FC 1027001a    lbeq   $731a
-7300 fc2dcd      ldd    $2dcd
+7300 fc2dcd      ldd    blink_counter
 7303 10830004    cmpd   #4
 7307 1026000f    lbne   $731a
-730B ccaa89      ldd    #-21879
+730B ccaa89      ldd    #-21879            ; "    "
 730E 3406        pshs   a, b
 7310 cc0001      ldd    #1
 7313 3406        pshs   a, b
 7315 bd3b63      jsr    lcd_text_at
 7318 3264        leas   4, s
 L731A:
-731A fc2dcd      ldd    $2dcd
+731A fc2dcd      ldd    blink_counter
 731D 10830008    cmpd   #8
 7321 10260009    lbne   $732e
 7325 cc0000      ldd    #0
-7328 fd2dcd      std    $2dcd
-732B bd6cc9      jsr    $6cc9
+7328 fd2dcd      std    blink_counter
+732B bd6cc9      jsr    empty_routine
 L732E:
 732E 7e7337      jmp    $7337
 L7331:
 7331 cc0000      ldd    #0
-7334 fd2dcd      std    $2dcd
+7334 fd2dcd      std    blink_counter
 L7337:
 7337 3262        leas   2, s
-7339 39          rts    
+7339 39          rts
 
 ; ---- show_position_all (733A)  from 9EAA
 733A 3260        leas   0, s
 733C bd6ee2      jsr    counts_to_position
 733F bd70fb      jsr    show_position
 7342 3260        leas   0, s
-7344 39          rts    
+7344 39          rts
 
-; ---- sub_7345 (7345)  from nowhere
+; ---- unused_show_other_position (7345)  from nowhere
 7345 327e        leas   -2, s
-7347 b61199      lda    $1199
+7347 b61199      lda    special_type10
 734A 8100        cmpa   #0
 734C 10270012    lbeq   $7362
 7350 cc0003      ldd    #3
@@ -7767,26 +7768,26 @@ L7362:
 736C bd31a0      jsr    f_to_text
 736F 3264        leas   4, s
 L7371:
-7371 cc17a8      ldd    #6056
-7374 dd02        std    $02
-7376 cc1814      ldd    #6164
-7379 bd31a9      jsr    $31a9
+7371 cc17a8      ldd    #6056              ; other_x
+7374 dd02        std    $02                ; temp_b
+7376 cc1814      ldd    #6164              ; display_float
+7379 bd31a9      jsr    f_store
 737C cc0015      ldd    #21
-737F f32dc9      addd   $2dc9
+737F f32dc9      addd   column_shift_x
 7382 3406        pshs   a, b
-7384 bd3e67      jsr    $3e67
+7384 bd3e67      jsr    lcd_show_float
 7387 3262        leas   2, s
-7389 cc17ac      ldd    #6060
-738C dd02        std    $02
-738E cc1814      ldd    #6164
-7391 bd31a9      jsr    $31a9
+7389 cc17ac      ldd    #6060              ; other_y
+738C dd02        std    $02                ; temp_b
+738E cc1814      ldd    #6164              ; display_float
+7391 bd31a9      jsr    f_store
 7394 cc001c      ldd    #28
-7397 f32dcb      addd   $2dcb
+7397 f32dcb      addd   column_shift_y
 739A 3406        pshs   a, b
-739C bd3e67      jsr    $3e67
+739C bd3e67      jsr    lcd_show_float
 739F 3262        leas   2, s
-73A1 b61124      lda    $1124
-73A4 bda567      jsr    $a567
+73A1 b61124      lda    keep_3_decimals
+73A4 bda567      jsr    not_byte
 73A7 8100        cmpa   #0
 73A9 1027000f    lbeq   $73bc
 73AD cc0001      ldd    #1
@@ -7799,21 +7800,21 @@ L73BC:
 73BC fc11e2      ldd    axes_type
 73BF 10830002    cmpd   #2
 73C3 102d0015    lblt   $73dc
-73C7 cc17b0      ldd    #6064
-73CA dd02        std    $02
-73CC cc1814      ldd    #6164
-73CF bd31a9      jsr    $31a9
+73C7 cc17b0      ldd    #6064              ; other_zr
+73CA dd02        std    $02                ; temp_b
+73CC cc1814      ldd    #6164              ; display_float
+73CF bd31a9      jsr    f_store
 73D2 cc0024      ldd    #36
 73D5 3406        pshs   a, b
-73D7 bd3e67      jsr    $3e67
+73D7 bd3e67      jsr    lcd_show_float
 73DA 3262        leas   2, s
 L73DC:
 73DC 3262        leas   2, s
-73DE 39          rts    
+73DE 39          rts
 
-; ---- sub_73DF (73DF)  from 64B9 662C 9DBC
+; ---- load_tolerance_texts (73DF)  from 64B9 662C 9DBC
 73DF 327a        leas   -6, s
-73E1 b61177      lda    $1177
+73E1 b61177      lda    tolerance_set2
 73E4 8100        cmpa   #0
 73E6 10270046    lbeq   $7430
 73EA cc0000      ldd    #0
@@ -7830,26 +7831,26 @@ L73FC:
 7403 7e73ef      jmp    $73ef
 L7406:
 7406 cc000a      ldd    #10
-7409 dd02        std    $02
+7409 dd02        std    $02                ; temp_b
 740B ec60        ldd    0, s
-740D bda45b      jsr    $a45b
-7410 c32928      addd   #10536
+740D bda45b      jsr    int_mul
+7410 c32928      addd   #10536             ; tolerance_texts
 7413 ed62        std    2, s
 7415 ec60        ldd    0, s
-7417 58          lslb   
-7418 49          rola   
-7419 108eaac7    ldy    #-21817
+7417 58          lslb
+7418 49          rola
+7419 108eaac7    ldy    #-21817            ; TOLERANCE_SET2
 741D ecab        ldd    d, y
 741F 3406        pshs   a, b
 7421 ec64        ldd    4, s
 7423 3406        pshs   a, b
-7425 bd3f89      jsr    $3f89
+7425 bd3f89      jsr    text_copy
 7428 3264        leas   4, s
 742A 7e73fc      jmp    $73fc
 L742D:
 742D 7e7511      jmp    $7511
 L7430:
-7430 b6117c      lda    $117c
+7430 b6117c      lda    special_type7
 7433 8100        cmpa   #0
 7435 10270046    lbeq   $747f
 7439 cc0000      ldd    #0
@@ -7866,26 +7867,26 @@ L744B:
 7452 7e743e      jmp    $743e
 L7455:
 7455 cc000a      ldd    #10
-7458 dd02        std    $02
+7458 dd02        std    $02                ; temp_b
 745A ec60        ldd    0, s
-745C bda45b      jsr    $a45b
-745F c32928      addd   #10536
+745C bda45b      jsr    int_mul
+745F c32928      addd   #10536             ; tolerance_texts
 7462 ed62        std    2, s
 7464 ec60        ldd    0, s
-7466 58          lslb   
-7467 49          rola   
-7468 108eaae6    ldy    #-21786
+7466 58          lslb
+7467 49          rola
+7468 108eaae6    ldy    #-21786            ; TOLERANCE_TYPE7
 746C ecab        ldd    d, y
 746E 3406        pshs   a, b
 7470 ec64        ldd    4, s
 7472 3406        pshs   a, b
-7474 bd3f89      jsr    $3f89
+7474 bd3f89      jsr    text_copy
 7477 3264        leas   4, s
 7479 7e744b      jmp    $744b
 L747C:
 747C 7e7511      jmp    $7511
 L747F:
-747F b61123      lda    $1123
+747F b61123      lda    special_type8
 7482 8100        cmpa   #0
 7484 10270046    lbeq   $74ce
 7488 cc0000      ldd    #0
@@ -7902,20 +7903,20 @@ L749A:
 74A1 7e748d      jmp    $748d
 L74A4:
 74A4 cc000a      ldd    #10
-74A7 dd02        std    $02
+74A7 dd02        std    $02                ; temp_b
 74A9 ec60        ldd    0, s
-74AB bda45b      jsr    $a45b
-74AE c32928      addd   #10536
+74AB bda45b      jsr    int_mul
+74AE c32928      addd   #10536             ; tolerance_texts
 74B1 ed62        std    2, s
 74B3 ec60        ldd    0, s
-74B5 58          lslb   
-74B6 49          rola   
-74B7 108eab1c    ldy    #-21732
+74B5 58          lslb
+74B6 49          rola
+74B7 108eab1c    ldy    #-21732            ; TOLERANCE_TYPE8
 74BB ecab        ldd    d, y
 74BD 3406        pshs   a, b
 74BF ec64        ldd    4, s
 74C1 3406        pshs   a, b
-74C3 bd3f89      jsr    $3f89
+74C3 bd3f89      jsr    text_copy
 74C6 3264        leas   4, s
 74C8 7e749a      jmp    $749a
 L74CB:
@@ -7935,33 +7936,33 @@ L74E0:
 74E7 7e74d3      jmp    $74d3
 L74EA:
 74EA cc000a      ldd    #10
-74ED dd02        std    $02
+74ED dd02        std    $02                ; temp_b
 74EF ec60        ldd    0, s
-74F1 bda45b      jsr    $a45b
-74F4 c32928      addd   #10536
+74F1 bda45b      jsr    int_mul
+74F4 c32928      addd   #10536             ; tolerance_texts
 74F7 ed62        std    2, s
 74F9 ec60        ldd    0, s
-74FB 58          lslb   
-74FC 49          rola   
-74FD 108eaaa5    ldy    #-21851
+74FB 58          lslb
+74FC 49          rola
+74FD 108eaaa5    ldy    #-21851            ; TOLERANCE_NORMAL
 7501 ecab        ldd    d, y
 7503 3406        pshs   a, b
 7505 ec64        ldd    4, s
 7507 3406        pshs   a, b
-7509 bd3f89      jsr    $3f89
+7509 bd3f89      jsr    text_copy
 750C 3264        leas   4, s
 750E 7e74e0      jmp    $74e0
 L7511:
 7511 3266        leas   6, s
-7513 39          rts    
+7513 39          rts
 
 ; ---- move_axes (7514)  from 4BF6 4DD6 4E0C 4E20 50E4 5125 5139 53E2 5423 5437 57C6 57F2
 7514 32e8c5      leas   -59, s
 7517 8601        lda    #1
-7519 b7112f      sta    $112f
+7519 b7112f      sta    never_read_move_active
 751C cc0000      ldd    #0
 751F ede81c      std    28, s
-7522 fc2d98      ldd    $2d98
+7522 fc2d98      ldd    type8_pulse_speed
 7525 ed64        std    4, s
 7527 cc0002      ldd    #2
 752A ed62        std    2, s
@@ -7974,74 +7975,74 @@ L7511:
 753C a7e834      sta    52, s
 753F a7e835      sta    53, s
 7542 a7e836      sta    54, s
-7545 fc11ea      ldd    $11ea
+7545 fc11ea      ldd    slow_down_slope
 7548 ede812      std    18, s
 754B ede814      std    20, s
 754E ede816      std    22, s
 7551 ede818      std    24, s
 7554 ede81a      std    26, s
-7557 b61123      lda    $1123
+7557 b61123      lda    special_type8
 755A 8100        cmpa   #0
 755C 10270006    lbeq   $7566
 7560 cc001e      ldd    #30
 7563 ede814      std    20, s
 L7566:
-7566 cc12e4      ldd    #4836
-7569 dd02        std    $02
+7566 cc12e4      ldd    #4836              ; mm_per_count_reference
+7569 dd02        std    $02                ; temp_b
 756B ece81a      ldd    26, s
-756E bd31c6      jsr    $31c6
+756E bd31c6      jsr    f_from_int
 7571 bd3137      jsr    f_mul
-7574 dd02        std    $02
+7574 dd02        std    $02                ; temp_b
 7576 1f40        tfr    s, d
 7578 c30037      addd   #55
-757B bd31a9      jsr    $31a9
-757E cc12c8      ldd    #4808
-7581 dd02        std    $02
+757B bd31a9      jsr    f_store
+757E cc12c8      ldd    #4808              ; mm_per_count_x
+7581 dd02        std    $02                ; temp_b
 7583 1f40        tfr    s, d
 7585 c30037      addd   #55
 7588 bd3154      jsr    f_div
-758B dd02        std    $02
-758D cc179c      ldd    #6044
-7590 bd31a9      jsr    $31a9
-7593 bd31e8      jsr    $31e8
+758B dd02        std    $02                ; temp_b
+758D cc179c      ldd    #6044              ; work_float
+7590 bd31a9      jsr    f_store
+7593 bd31e8      jsr    f_to_int
 7596 ede81a      std    26, s
-7599 cc12e4      ldd    #4836
-759C dd02        std    $02
+7599 cc12e4      ldd    #4836              ; mm_per_count_reference
+759C dd02        std    $02                ; temp_b
 759E ece818      ldd    24, s
-75A1 bd31c6      jsr    $31c6
+75A1 bd31c6      jsr    f_from_int
 75A4 bd3137      jsr    f_mul
-75A7 dd02        std    $02
+75A7 dd02        std    $02                ; temp_b
 75A9 1f40        tfr    s, d
 75AB c30037      addd   #55
-75AE bd31a9      jsr    $31a9
-75B1 cc12cc      ldd    #4812
-75B4 dd02        std    $02
+75AE bd31a9      jsr    f_store
+75B1 cc12cc      ldd    #4812              ; mm_per_count_y
+75B4 dd02        std    $02                ; temp_b
 75B6 1f40        tfr    s, d
 75B8 c30037      addd   #55
 75BB bd3154      jsr    f_div
-75BE dd02        std    $02
-75C0 cc179c      ldd    #6044
-75C3 bd31a9      jsr    $31a9
-75C6 bd31e8      jsr    $31e8
+75BE dd02        std    $02                ; temp_b
+75C0 cc179c      ldd    #6044              ; work_float
+75C3 bd31a9      jsr    f_store
+75C6 bd31e8      jsr    f_to_int
 75C9 ede818      std    24, s
-75CC cc12e4      ldd    #4836
-75CF dd02        std    $02
+75CC cc12e4      ldd    #4836              ; mm_per_count_reference
+75CF dd02        std    $02                ; temp_b
 75D1 ece816      ldd    22, s
-75D4 bd31c6      jsr    $31c6
+75D4 bd31c6      jsr    f_from_int
 75D7 bd3137      jsr    f_mul
-75DA dd02        std    $02
+75DA dd02        std    $02                ; temp_b
 75DC 1f40        tfr    s, d
 75DE c30037      addd   #55
-75E1 bd31a9      jsr    $31a9
-75E4 cc12d8      ldd    #4824
-75E7 dd02        std    $02
+75E1 bd31a9      jsr    f_store
+75E4 cc12d8      ldd    #4824              ; mm_per_count_z
+75E7 dd02        std    $02                ; temp_b
 75E9 1f40        tfr    s, d
 75EB c30037      addd   #55
 75EE bd3154      jsr    f_div
-75F1 dd02        std    $02
-75F3 cc179c      ldd    #6044
-75F6 bd31a9      jsr    $31a9
-75F9 bd31e8      jsr    $31e8
+75F1 dd02        std    $02                ; temp_b
+75F3 cc179c      ldd    #6044              ; work_float
+75F6 bd31a9      jsr    f_store
+75F9 bd31e8      jsr    f_to_int
 75FC ede816      std    22, s
 75FF ece83d      ldd    61, s
 7602 10830001    cmpd   #1
@@ -8050,9 +8051,9 @@ L7566:
 760D 8101        cmpa   #1
 760F 10260005    lbne   $7618
 7613 8600        lda    #0
-7615 b7117e      sta    $117e
+7615 b7117e      sta    shown_axis
 L7618:
-7618 fc11ee      ldd    $11ee
+7618 fc11ee      ldd    start_speed
 761B ede820      std    32, s
 761E ede822      std    34, s
 7621 ede824      std    36, s
@@ -8060,10 +8061,10 @@ L7618:
 7627 ede828      std    40, s
 762A b61180      lda    xy_range
 762D 1f89        tfr    a, b
-762F 1d          sex    
+762F 1d          sex
 7630 ede81e      std    30, s
 7633 8601        lda    #1
-7635 b7110b      sta    $110b
+7635 b7110b      sta    move_running_display
 7638 8601        lda    #1
 763A 3402        pshs   a
 763C bd6c33      jsr    drive_enable
@@ -8071,118 +8072,118 @@ L7618:
 7641 8600        lda    #0
 7643 b71103      sta    abort_flag
 7646 8600        lda    #0
-7648 b72d1c      sta    $2d1c
-764B cc1258      ldd    #4696
+7648 b72d1c      sta    never_read_2D1C
+764B cc1258      ldd    #4696              ; tolerance_text_value
 764E ede837      std    55, s
 7651 cc000a      ldd    #10
-7654 dd02        std    $02
+7654 dd02        std    $02                ; temp_b
 7656 cc0000      ldd    #0
-7659 bda45b      jsr    $a45b
-765C c32928      addd   #10536
+7659 bda45b      jsr    int_mul
+765C c32928      addd   #10536             ; tolerance_texts
 765F 3406        pshs   a, b
 7661 ece839      ldd    57, s
 7664 3406        pshs   a, b
 7666 bd318e      jsr    f_from_text
 7669 3264        leas   4, s
-766B cc1258      ldd    #4696
-766E dd02        std    $02
-7670 cc1860      ldd    #6240
-7673 bd31a9      jsr    $31a9
-7676 cc1258      ldd    #4696
-7679 dd02        std    $02
-767B cc1864      ldd    #6244
-767E bd31a9      jsr    $31a9
-7681 cc1258      ldd    #4696
-7684 dd02        std    $02
-7686 cc1868      ldd    #6248
-7689 bd31a9      jsr    $31a9
-768C cc17fc      ldd    #6140
-768F dd02        std    $02
-7691 cc17bc      ldd    #6076
-7694 bd317b      jsr    $317b
+766B cc1258      ldd    #4696              ; tolerance_text_value
+766E dd02        std    $02                ; temp_b
+7670 cc1860      ldd    #6240              ; tolerance_x
+7673 bd31a9      jsr    f_store
+7676 cc1258      ldd    #4696              ; tolerance_text_value
+7679 dd02        std    $02                ; temp_b
+767B cc1864      ldd    #6244              ; tolerance_y
+767E bd31a9      jsr    f_store
+7681 cc1258      ldd    #4696              ; tolerance_text_value
+7684 dd02        std    $02                ; temp_b
+7686 cc1868      ldd    #6248              ; tolerance_zr
+7689 bd31a9      jsr    f_store
+768C cc17fc      ldd    #6140              ; f_zero
+768F dd02        std    $02                ; temp_b
+7691 cc17bc      ldd    #6076              ; move_x
+7694 bd317b      jsr    f_compare
 7697 102f0016    lble   $76b1
-769B cc1860      ldd    #6240
-769E dd02        std    $02
-76A0 cc17bc      ldd    #6076
+769B cc1860      ldd    #6240              ; tolerance_x
+769E dd02        std    $02                ; temp_b
+76A0 cc17bc      ldd    #6076              ; move_x
 76A3 bd3115      jsr    f_add
-76A6 dd02        std    $02
-76A8 cc17bc      ldd    #6076
-76AB bd31a9      jsr    $31a9
+76A6 dd02        std    $02                ; temp_b
+76A8 cc17bc      ldd    #6076              ; move_x
+76AB bd31a9      jsr    f_store
 76AE 7e76c4      jmp    $76c4
 L76B1:
-76B1 cc1860      ldd    #6240
-76B4 dd02        std    $02
-76B6 cc17bc      ldd    #6076
+76B1 cc1860      ldd    #6240              ; tolerance_x
+76B4 dd02        std    $02                ; temp_b
+76B6 cc17bc      ldd    #6076              ; move_x
 76B9 bd3126      jsr    f_sub
-76BC dd02        std    $02
-76BE cc17bc      ldd    #6076
-76C1 bd31a9      jsr    $31a9
+76BC dd02        std    $02                ; temp_b
+76BE cc17bc      ldd    #6076              ; move_x
+76C1 bd31a9      jsr    f_store
 L76C4:
-76C4 cc17fc      ldd    #6140
-76C7 dd02        std    $02
-76C9 cc17c0      ldd    #6080
-76CC bd317b      jsr    $317b
+76C4 cc17fc      ldd    #6140              ; f_zero
+76C7 dd02        std    $02                ; temp_b
+76C9 cc17c0      ldd    #6080              ; move_y
+76CC bd317b      jsr    f_compare
 76CF 102f0016    lble   $76e9
-76D3 cc1864      ldd    #6244
-76D6 dd02        std    $02
-76D8 cc17c0      ldd    #6080
+76D3 cc1864      ldd    #6244              ; tolerance_y
+76D6 dd02        std    $02                ; temp_b
+76D8 cc17c0      ldd    #6080              ; move_y
 76DB bd3115      jsr    f_add
-76DE dd02        std    $02
-76E0 cc17c0      ldd    #6080
-76E3 bd31a9      jsr    $31a9
+76DE dd02        std    $02                ; temp_b
+76E0 cc17c0      ldd    #6080              ; move_y
+76E3 bd31a9      jsr    f_store
 76E6 7e76fc      jmp    $76fc
 L76E9:
-76E9 cc1864      ldd    #6244
-76EC dd02        std    $02
-76EE cc17c0      ldd    #6080
+76E9 cc1864      ldd    #6244              ; tolerance_y
+76EC dd02        std    $02                ; temp_b
+76EE cc17c0      ldd    #6080              ; move_y
 76F1 bd3126      jsr    f_sub
-76F4 dd02        std    $02
-76F6 cc17c0      ldd    #6080
-76F9 bd31a9      jsr    $31a9
+76F4 dd02        std    $02                ; temp_b
+76F6 cc17c0      ldd    #6080              ; move_y
+76F9 bd31a9      jsr    f_store
 L76FC:
-76FC cc17fc      ldd    #6140
-76FF dd02        std    $02
-7701 cc17c4      ldd    #6084
-7704 bd317b      jsr    $317b
+76FC cc17fc      ldd    #6140              ; f_zero
+76FF dd02        std    $02                ; temp_b
+7701 cc17c4      ldd    #6084              ; move_zr
+7704 bd317b      jsr    f_compare
 7707 102f0016    lble   $7721
-770B cc1258      ldd    #4696
-770E dd02        std    $02
-7710 cc17c4      ldd    #6084
+770B cc1258      ldd    #4696              ; tolerance_text_value
+770E dd02        std    $02                ; temp_b
+7710 cc17c4      ldd    #6084              ; move_zr
 7713 bd3115      jsr    f_add
-7716 dd02        std    $02
-7718 cc17c4      ldd    #6084
-771B bd31a9      jsr    $31a9
+7716 dd02        std    $02                ; temp_b
+7718 cc17c4      ldd    #6084              ; move_zr
+771B bd31a9      jsr    f_store
 771E 7e7734      jmp    $7734
 L7721:
-7721 cc1258      ldd    #4696
-7724 dd02        std    $02
-7726 cc17c4      ldd    #6084
+7721 cc1258      ldd    #4696              ; tolerance_text_value
+7724 dd02        std    $02                ; temp_b
+7726 cc17c4      ldd    #6084              ; move_zr
 7729 bd3126      jsr    f_sub
-772C dd02        std    $02
-772E cc17c4      ldd    #6084
-7731 bd31a9      jsr    $31a9
+772C dd02        std    $02                ; temp_b
+772E cc17c4      ldd    #6084              ; move_zr
+7731 bd31a9      jsr    f_store
 L7734:
 7734 b61130      lda    third_axis_type
 7737 8102        cmpa   #2
 7739 10260013    lbne   $7750
-773D cc18a8      ldd    #6312
-7740 dd02        std    $02
-7742 cc17c4      ldd    #6084
+773D cc18a8      ldd    #6312              ; r_target_shift
+7740 dd02        std    $02                ; temp_b
+7742 cc17c4      ldd    #6084              ; move_zr
 7745 bd3115      jsr    f_add
-7748 dd02        std    $02
-774A cc17c4      ldd    #6084
-774D bd31a9      jsr    $31a9
+7748 dd02        std    $02                ; temp_b
+774A cc17c4      ldd    #6084              ; move_zr
+774D bd31a9      jsr    f_store
 L7750:
 7750 ece83d      ldd    61, s
-7753 dd02        std    $02
+7753 dd02        std    $02                ; temp_b
 7755 cc0001      ldd    #1
-7758 9302        subd   $02
+7758 9302        subd   $02                ; temp_b
 775A 10270015    lbeq   $7773
 775E cc0002      ldd    #2
-7761 9302        subd   $02
+7761 9302        subd   $02                ; temp_b
 7763 1027001b    lbeq   $7782
 7767 cc0003      ldd    #3
-776A 9302        subd   $02
+776A 9302        subd   $02                ; temp_b
 776C 10270033    lbeq   $77a3
 7770 16003f      lbra   $77b2
 L7773:
@@ -8194,7 +8195,7 @@ L7773:
 L7782:
 7782 cc0003      ldd    #3
 7785 ede82e      std    46, s
-7788 b6117c      lda    $117c
+7788 b6117c      lda    special_type7
 778B 8100        cmpa   #0
 778D 10270009    lbeq   $779a
 7791 cc0000      ldd    #0
@@ -8225,43 +8226,43 @@ L77C6:
 77CC ede830      std    48, s
 77CF 7e77b8      jmp    $77b8
 L77D2:
-77D2 cc1258      ldd    #4696
+77D2 cc1258      ldd    #4696              ; tolerance_text_value
 77D5 ede837      std    55, s
 77D8 cc000a      ldd    #10
-77DB dd02        std    $02
+77DB dd02        std    $02                ; temp_b
 77DD ece830      ldd    48, s
-77E0 bda45b      jsr    $a45b
-77E3 c32928      addd   #10536
+77E0 bda45b      jsr    int_mul
+77E3 c32928      addd   #10536             ; tolerance_texts
 77E6 3406        pshs   a, b
 77E8 ece839      ldd    57, s
 77EB 3406        pshs   a, b
 77ED bd318e      jsr    f_from_text
 77F0 3264        leas   4, s
-77F2 cc1258      ldd    #4696
-77F5 dd02        std    $02
-77F7 cc1860      ldd    #6240
-77FA bd31a9      jsr    $31a9
-77FD cc1258      ldd    #4696
-7800 dd02        std    $02
-7802 cc1864      ldd    #6244
-7805 bd31a9      jsr    $31a9
-7808 cc1258      ldd    #4696
-780B dd02        std    $02
-780D cc1868      ldd    #6248
-7810 bd31a9      jsr    $31a9
+77F2 cc1258      ldd    #4696              ; tolerance_text_value
+77F5 dd02        std    $02                ; temp_b
+77F7 cc1860      ldd    #6240              ; tolerance_x
+77FA bd31a9      jsr    f_store
+77FD cc1258      ldd    #4696              ; tolerance_text_value
+7800 dd02        std    $02                ; temp_b
+7802 cc1864      ldd    #6244              ; tolerance_y
+7805 bd31a9      jsr    f_store
+7808 cc1258      ldd    #4696              ; tolerance_text_value
+780B dd02        std    $02                ; temp_b
+780D cc1868      ldd    #6248              ; tolerance_zr
+7810 bd31a9      jsr    f_store
 7813 fc11e6      ldd    speed_min
 7816 ed68        std    8, s
 7818 ed6a        std    10, s
 781A ed6c        std    12, s
 781C ed6e        std    14, s
 781E ede810      std    16, s
-7821 b61123      lda    $1123
+7821 b61123      lda    special_type8
 7824 8100        cmpa   #0
 7826 10270019    lbeq   $7843
 782A ece830      ldd    48, s
 782D 10830002    cmpd   #2
 7831 1026000e    lbne   $7843
-7835 fc2d94      ldd    $2d94
+7835 fc2d94      ldd    type8_min_speed
 7838 ed68        std    8, s
 783A ed6a        std    10, s
 783C ed6c        std    12, s
@@ -8272,18 +8273,18 @@ L7843:
 7846 10830003    cmpd   #3
 784A 1026000e    lbne   $785c
 784E cc0032      ldd    #50
-7851 dd02        std    $02
+7851 dd02        std    $02                ; temp_b
 7853 ece814      ldd    20, s
-7856 bda4b7      jsr    $a4b7
+7856 bda4b7      jsr    int_div
 7859 ede814      std    20, s
 L785C:
 785C ece830      ldd    48, s
 785F 10830002    cmpd   #2
 7863 1026001a    lbne   $7881
 7867 cc0001      ldd    #1
-786A dd02        std    $02
+786A dd02        std    $02                ; temp_b
 786C ece814      ldd    20, s
-786F bda45b      jsr    $a45b
+786F bda45b      jsr    int_mul
 7872 ede814      std    20, s
 7875 fc11e8      ldd    speed_max_x
 7878 ede828      std    40, s
@@ -8293,54 +8294,54 @@ L7881:
 7881 ece830      ldd    48, s
 7884 10830003    cmpd   #3
 7888 1026007e    lbne   $790a
-788C cc12c8      ldd    #4808
-788F dd02        std    $02
-7891 cc1258      ldd    #4696
+788C cc12c8      ldd    #4808              ; mm_per_count_x
+788F dd02        std    $02                ; temp_b
+7891 cc1258      ldd    #4696              ; tolerance_text_value
 7894 bd3137      jsr    f_mul
-7897 dd02        std    $02
+7897 dd02        std    $02                ; temp_b
 7899 1f40        tfr    s, d
 789B c30037      addd   #55
-789E bd31a9      jsr    $31a9
-78A1 cc12e4      ldd    #4836
-78A4 dd02        std    $02
+789E bd31a9      jsr    f_store
+78A1 cc12e4      ldd    #4836              ; mm_per_count_reference
+78A4 dd02        std    $02                ; temp_b
 78A6 1f40        tfr    s, d
 78A8 c30037      addd   #55
 78AB bd3154      jsr    f_div
-78AE dd02        std    $02
-78B0 cc1860      ldd    #6240
-78B3 bd31a9      jsr    $31a9
-78B6 cc12cc      ldd    #4812
-78B9 dd02        std    $02
-78BB cc1258      ldd    #4696
+78AE dd02        std    $02                ; temp_b
+78B0 cc1860      ldd    #6240              ; tolerance_x
+78B3 bd31a9      jsr    f_store
+78B6 cc12cc      ldd    #4812              ; mm_per_count_y
+78B9 dd02        std    $02                ; temp_b
+78BB cc1258      ldd    #4696              ; tolerance_text_value
 78BE bd3137      jsr    f_mul
-78C1 dd02        std    $02
+78C1 dd02        std    $02                ; temp_b
 78C3 1f40        tfr    s, d
 78C5 c30037      addd   #55
-78C8 bd31a9      jsr    $31a9
-78CB cc12e4      ldd    #4836
-78CE dd02        std    $02
+78C8 bd31a9      jsr    f_store
+78CB cc12e4      ldd    #4836              ; mm_per_count_reference
+78CE dd02        std    $02                ; temp_b
 78D0 1f40        tfr    s, d
 78D2 c30037      addd   #55
 78D5 bd3154      jsr    f_div
-78D8 dd02        std    $02
-78DA cc1864      ldd    #6244
-78DD bd31a9      jsr    $31a9
-78E0 cc12d8      ldd    #4824
-78E3 dd02        std    $02
-78E5 cc1258      ldd    #4696
+78D8 dd02        std    $02                ; temp_b
+78DA cc1864      ldd    #6244              ; tolerance_y
+78DD bd31a9      jsr    f_store
+78E0 cc12d8      ldd    #4824              ; mm_per_count_z
+78E3 dd02        std    $02                ; temp_b
+78E5 cc1258      ldd    #4696              ; tolerance_text_value
 78E8 bd3137      jsr    f_mul
-78EB dd02        std    $02
+78EB dd02        std    $02                ; temp_b
 78ED 1f40        tfr    s, d
 78EF c30037      addd   #55
-78F2 bd31a9      jsr    $31a9
-78F5 cc12e4      ldd    #4836
-78F8 dd02        std    $02
+78F2 bd31a9      jsr    f_store
+78F5 cc12e4      ldd    #4836              ; mm_per_count_reference
+78F8 dd02        std    $02                ; temp_b
 78FA 1f40        tfr    s, d
 78FC c30037      addd   #55
 78FF bd3154      jsr    f_div
-7902 dd02        std    $02
-7904 cc1868      ldd    #6248
-7907 bd31a9      jsr    $31a9
+7902 dd02        std    $02                ; temp_b
+7904 cc1868      ldd    #6248              ; tolerance_zr
+7907 bd31a9      jsr    f_store
 L790A:
 790A fc11e2      ldd    axes_type
 790D 10830004    cmpd   #4
@@ -8349,12 +8350,12 @@ L790A:
 7918 8102        cmpa   #2
 791A 1026001d    lbne   $793b
 L791E:
-791E cc1868      ldd    #6248
+791E cc1868      ldd    #6248              ; tolerance_zr
 7921 ede837      std    55, s
 7924 ece830      ldd    48, s
-7927 58          lslb   
-7928 49          rola   
-7929 108eaaff    ldy    #-21761
+7927 58          lslb
+7928 49          rola
+7929 108eaaff    ldy    #-21761            ; TOLERANCE_R
 792D ecab        ldd    d, y
 792F 3406        pshs   a, b
 7931 ece839      ldd    57, s
@@ -8365,32 +8366,32 @@ L793B:
 793B fc11e2      ldd    axes_type
 793E 10830004    cmpd   #4
 7942 1026002a    lbne   $7970
-7946 cc1804      ldd    #6148
-7949 dd02        std    $02
-794B cc1868      ldd    #6248
+7946 cc1804      ldd    #6148              ; f_two
+7949 dd02        std    $02                ; temp_b
+794B cc1868      ldd    #6248              ; tolerance_zr
 794E bd3154      jsr    f_div
-7951 dd02        std    $02
+7951 dd02        std    $02                ; temp_b
 7953 1f40        tfr    s, d
 7955 c30037      addd   #55
-7958 bd31a9      jsr    $31a9
-795B cc1804      ldd    #6148
-795E dd02        std    $02
+7958 bd31a9      jsr    f_store
+795B cc1804      ldd    #6148              ; f_two
+795E dd02        std    $02                ; temp_b
 7960 1f40        tfr    s, d
 7962 c30037      addd   #55
 7965 bd3154      jsr    f_div
-7968 dd02        std    $02
-796A cc1868      ldd    #6248
-796D bd31a9      jsr    $31a9
+7968 dd02        std    $02                ; temp_b
+796A cc1868      ldd    #6248              ; tolerance_zr
+796D bd31a9      jsr    f_store
 L7970:
 7970 b61130      lda    third_axis_type
 7973 8103        cmpa   #3
 7975 1026001d    lbne   $7996
-7979 cc1904      ldd    #6404
+7979 cc1904      ldd    #6404              ; tolerance_r_second
 797C ede837      std    55, s
 797F ece830      ldd    48, s
-7982 58          lslb   
-7983 49          rola   
-7984 108eaaff    ldy    #-21761
+7982 58          lslb
+7983 49          rola
+7984 108eaaff    ldy    #-21761            ; TOLERANCE_R
 7988 ecab        ldd    d, y
 798A 3406        pshs   a, b
 798C ece839      ldd    57, s
@@ -8398,27 +8399,27 @@ L7970:
 7991 bd318e      jsr    f_from_text
 7994 3264        leas   4, s
 L7996:
-7996 b6110e      lda    $110e
+7996 b6110e      lda    extra_board_fitted
 7999 8100        cmpa   #0
 799B 1027002a    lbeq   $79c9
-799F cc1804      ldd    #6148
-79A2 dd02        std    $02
-79A4 cc1904      ldd    #6404
+799F cc1804      ldd    #6148              ; f_two
+79A2 dd02        std    $02                ; temp_b
+79A4 cc1904      ldd    #6404              ; tolerance_r_second
 79A7 bd3154      jsr    f_div
-79AA dd02        std    $02
+79AA dd02        std    $02                ; temp_b
 79AC 1f40        tfr    s, d
 79AE c30037      addd   #55
-79B1 bd31a9      jsr    $31a9
-79B4 cc1804      ldd    #6148
-79B7 dd02        std    $02
+79B1 bd31a9      jsr    f_store
+79B4 cc1804      ldd    #6148              ; f_two
+79B7 dd02        std    $02                ; temp_b
 79B9 1f40        tfr    s, d
 79BB c30037      addd   #55
 79BE bd3154      jsr    f_div
-79C1 dd02        std    $02
-79C3 cc190c      ldd    #6412
-79C6 bd31a9      jsr    $31a9
+79C1 dd02        std    $02                ; temp_b
+79C3 cc190c      ldd    #6412              ; tolerance_axis5
+79C6 bd31a9      jsr    f_store
 L79C9:
-79C9 fc11f8      ldd    $11f8
+79C9 fc11f8      ldd    speed_max_axis5
 79CC ed66        std    6, s
 79CE ece830      ldd    48, s
 79D1 1f98        tfr    b, a
@@ -8433,76 +8434,76 @@ L79E0:
 79E0 ece81c      ldd    28, s
 79E3 c30001      addd   #1
 79E6 ede81c      std    28, s
-79E9 cc125c      ldd    #4700
-79EC dd02        std    $02
-79EE cc18e8      ldd    #6376
-79F1 bd31a9      jsr    $31a9
-79F4 cc126c      ldd    #4716
-79F7 dd02        std    $02
-79F9 cc18ec      ldd    #6380
-79FC bd31a9      jsr    $31a9
-79FF cc127c      ldd    #4732
-7A02 dd02        std    $02
-7A04 cc18f0      ldd    #6384
-7A07 bd31a9      jsr    $31a9
-7A0A cc128c      ldd    #4748
-7A0D dd02        std    $02
-7A0F cc18f4      ldd    #6388
-7A12 bd31a9      jsr    $31a9
-7A15 cc1298      ldd    #4760
-7A18 dd02        std    $02
-7A1A cc18f8      ldd    #6392
-7A1D bd31a9      jsr    $31a9
+79E9 cc125c      ldd    #4700              ; pos_x
+79EC dd02        std    $02                ; temp_b
+79EE cc18e8      ldd    #6376              ; pos_before_x
+79F1 bd31a9      jsr    f_store
+79F4 cc126c      ldd    #4716              ; pos_y
+79F7 dd02        std    $02                ; temp_b
+79F9 cc18ec      ldd    #6380              ; pos_before_y
+79FC bd31a9      jsr    f_store
+79FF cc127c      ldd    #4732              ; pos_zr
+7A02 dd02        std    $02                ; temp_b
+7A04 cc18f0      ldd    #6384              ; pos_before_zr
+7A07 bd31a9      jsr    f_store
+7A0A cc128c      ldd    #4748              ; pos_r_second
+7A0D dd02        std    $02                ; temp_b
+7A0F cc18f4      ldd    #6388              ; pos_before_r_second
+7A12 bd31a9      jsr    f_store
+7A15 cc1298      ldd    #4760              ; pos_axis5
+7A18 dd02        std    $02                ; temp_b
+7A1A cc18f8      ldd    #6392              ; pos_before_axis5
+7A1D bd31a9      jsr    f_store
 7A20 bd6ee2      jsr    counts_to_position
-7A23 cc125c      ldd    #4700
-7A26 dd02        std    $02
-7A28 cc17bc      ldd    #6076
+7A23 cc125c      ldd    #4700              ; pos_x
+7A26 dd02        std    $02                ; temp_b
+7A28 cc17bc      ldd    #6076              ; move_x
 7A2B bd3126      jsr    f_sub
-7A2E dd02        std    $02
-7A30 cc17d0      ldd    #6096
-7A33 bd31a9      jsr    $31a9
+7A2E dd02        std    $02                ; temp_b
+7A30 cc17d0      ldd    #6096              ; distance_x
+7A33 bd31a9      jsr    f_store
 7A36 8601        lda    #1
 7A38 a7e836      sta    54, s
-7A3B b611a0      lda    $11a0
+7A3B b611a0      lda    invert_x
 7A3E 8100        cmpa   #0
 7A40 10270007    lbeq   $7a4b
 7A44 a6e836      lda    54, s
-7A47 40          nega   
+7A47 40          nega
 7A48 a7e836      sta    54, s
 L7A4B:
-7A4B cc17fc      ldd    #6140
-7A4E dd02        std    $02
-7A50 cc17d0      ldd    #6096
-7A53 bd317b      jsr    $317b
+7A4B cc17fc      ldd    #6140              ; f_zero
+7A4E dd02        std    $02                ; temp_b
+7A50 cc17d0      ldd    #6096              ; distance_x
+7A53 bd317b      jsr    f_compare
 7A56 102c0015    lbge   $7a6f
-7A5A cc17d0      ldd    #6096
+7A5A cc17d0      ldd    #6096              ; distance_x
 7A5D bd3165      jsr    f_neg
-7A60 dd02        std    $02
-7A62 cc17d0      ldd    #6096
-7A65 bd31a9      jsr    $31a9
+7A60 dd02        std    $02                ; temp_b
+7A62 cc17d0      ldd    #6096              ; distance_x
+7A65 bd31a9      jsr    f_store
 7A68 a6e836      lda    54, s
-7A6B 40          nega   
+7A6B 40          nega
 7A6C a7e836      sta    54, s
 L7A6F:
-7A6F cc1878      ldd    #6264
-7A72 dd02        std    $02
-7A74 cc17d0      ldd    #6096
-7A77 bd317b      jsr    $317b
+7A6F cc1878      ldd    #6264              ; f_ten
+7A72 dd02        std    $02                ; temp_b
+7A74 cc17d0      ldd    #6096              ; distance_x
+7A77 bd317b      jsr    f_compare
 7A7A 102f000b    lble   $7a89
-7A7E cc1878      ldd    #6264
-7A81 dd02        std    $02
-7A83 cc17d0      ldd    #6096
-7A86 bd31a9      jsr    $31a9
+7A7E cc1878      ldd    #6264              ; f_ten
+7A81 dd02        std    $02                ; temp_b
+7A83 cc17d0      ldd    #6096              ; distance_x
+7A86 bd31a9      jsr    f_store
 L7A89:
-7A89 cc1860      ldd    #6240
-7A8C dd02        std    $02
-7A8E cc17d0      ldd    #6096
-7A91 bd317b      jsr    $317b
+7A89 cc1860      ldd    #6240              ; tolerance_x
+7A8C dd02        std    $02                ; temp_b
+7A8E cc17d0      ldd    #6096              ; distance_x
+7A91 bd317b      jsr    f_compare
 7A94 102f010e    lble   $7ba6
 7A98 f6111b      ldb    mask_sw_x_pos
 7A9B b60e00      lda    LIMIT_SWITCHES
-7A9E d702        stb    $02
-7AA0 9402        anda   $02
+7A9E d702        stb    $02                ; temp_b
+7AA0 9402        anda   $02                ; temp_b
 7AA2 8100        cmpa   #0
 7AA4 10270011    lbeq   $7ab9
 7AA8 a6e836      lda    54, s
@@ -8514,8 +8515,8 @@ L7A89:
 L7AB9:
 7AB9 f6111a      ldb    mask_sw_x_neg
 7ABC b60e00      lda    LIMIT_SWITCHES
-7ABF d702        stb    $02
-7AC1 9402        anda   $02
+7ABF d702        stb    $02                ; temp_b
+7AC1 9402        anda   $02                ; temp_b
 7AC3 8100        cmpa   #0
 7AC5 1027000e    lbeq   $7ad7
 7AC9 a6e836      lda    54, s
@@ -8525,30 +8526,30 @@ L7AB9:
 7AD4 a7e836      sta    54, s
 L7AD7:
 7AD7 ece81a      ldd    26, s
-7ADA dd02        std    $02
-7ADC bd31db      jsr    $31db
-7ADF cc17d0      ldd    #6096
+7ADA dd02        std    $02                ; temp_b
+7ADC bd31db      jsr    f_from_int_second
+7ADF cc17d0      ldd    #6096              ; distance_x
 7AE2 bd3137      jsr    f_mul
-7AE5 bd31e8      jsr    $31e8
+7AE5 bd31e8      jsr    f_to_int
 7AE8 ede82a      std    42, s
 7AEB ece830      ldd    48, s
 7AEE 10830002    cmpd   #2
 7AF2 1026000e    lbne   $7b04
 7AF6 cc000a      ldd    #10
-7AF9 dd02        std    $02
+7AF9 dd02        std    $02                ; temp_b
 7AFB ece82a      ldd    42, s
-7AFE bda45b      jsr    $a45b
+7AFE bda45b      jsr    int_mul
 7B01 ede82a      std    42, s
 L7B04:
 7B04 ece830      ldd    48, s
 7B07 10830003    cmpd   #3
 7B0B 10260015    lbne   $7b24
-7B0F cc18e8      ldd    #6376
-7B12 dd02        std    $02
-7B14 cc125c      ldd    #4700
-7B17 bd317b      jsr    $317b
+7B0F cc18e8      ldd    #6376              ; pos_before_x
+7B12 dd02        std    $02                ; temp_b
+7B14 cc125c      ldd    #4700              ; pos_x
+7B17 bd317b      jsr    f_compare
 7B1A 10260006    lbne   $7b24
-7B1E fc11ee      ldd    $11ee
+7B1E fc11ee      ldd    start_speed
 7B21 ede828      std    40, s
 L7B24:
 7B24 ece82a      ldd    42, s
@@ -8569,7 +8570,7 @@ L7B46:
 7B51 ece828      ldd    40, s
 7B54 ede82a      std    42, s
 7B57 ece828      ldd    40, s
-7B5A f311ec      addd   $11ec
+7B5A f311ec      addd   ramp_up_x
 7B5D ede828      std    40, s
 L7B60:
 7B60 a6e836      lda    54, s
@@ -8584,15 +8585,15 @@ L7B71:
 7B76 102f000f    lble   $7b89
 7B7A c601        ldb    #1
 7B7C b61104      lda    control_copy
-7B7F d702        stb    $02
-7B81 9a02        ora    $02
+7B7F d702        stb    $02                ; temp_b
+7B81 9a02        ora    $02                ; temp_b
 7B83 b71104      sta    control_copy
 7B86 7e7b95      jmp    $7b95
 L7B89:
 7B89 c6fe        ldb    #-2
 7B8B b61104      lda    control_copy
-7B8E d702        stb    $02
-7B90 9402        anda   $02
+7B8E d702        stb    $02                ; temp_b
+7B90 9402        anda   $02                ; temp_b
 7B92 b71104      sta    control_copy
 L7B95:
 7B95 b61104      lda    control_copy
@@ -8608,55 +8609,55 @@ L7BA6:
 7BAB 8600        lda    #0
 7BAD a7e836      sta    54, s
 L7BB0:
-7BB0 cc126c      ldd    #4716
-7BB3 dd02        std    $02
-7BB5 cc17c0      ldd    #6080
+7BB0 cc126c      ldd    #4716              ; pos_y
+7BB3 dd02        std    $02                ; temp_b
+7BB5 cc17c0      ldd    #6080              ; move_y
 7BB8 bd3126      jsr    f_sub
-7BBB dd02        std    $02
-7BBD cc17d4      ldd    #6100
-7BC0 bd31a9      jsr    $31a9
+7BBB dd02        std    $02                ; temp_b
+7BBD cc17d4      ldd    #6100              ; distance_y
+7BC0 bd31a9      jsr    f_store
 7BC3 8601        lda    #1
 7BC5 a7e835      sta    53, s
-7BC8 b611a1      lda    $11a1
+7BC8 b611a1      lda    invert_y
 7BCB 8100        cmpa   #0
 7BCD 10270007    lbeq   $7bd8
 7BD1 a6e835      lda    53, s
-7BD4 40          nega   
+7BD4 40          nega
 7BD5 a7e835      sta    53, s
 L7BD8:
-7BD8 cc17fc      ldd    #6140
-7BDB dd02        std    $02
-7BDD cc17d4      ldd    #6100
-7BE0 bd317b      jsr    $317b
+7BD8 cc17fc      ldd    #6140              ; f_zero
+7BDB dd02        std    $02                ; temp_b
+7BDD cc17d4      ldd    #6100              ; distance_y
+7BE0 bd317b      jsr    f_compare
 7BE3 102c0015    lbge   $7bfc
-7BE7 cc17d4      ldd    #6100
+7BE7 cc17d4      ldd    #6100              ; distance_y
 7BEA bd3165      jsr    f_neg
-7BED dd02        std    $02
-7BEF cc17d4      ldd    #6100
-7BF2 bd31a9      jsr    $31a9
+7BED dd02        std    $02                ; temp_b
+7BEF cc17d4      ldd    #6100              ; distance_y
+7BF2 bd31a9      jsr    f_store
 7BF5 a6e835      lda    53, s
-7BF8 40          nega   
+7BF8 40          nega
 7BF9 a7e835      sta    53, s
 L7BFC:
-7BFC cc1878      ldd    #6264
-7BFF dd02        std    $02
-7C01 cc17d4      ldd    #6100
-7C04 bd317b      jsr    $317b
+7BFC cc1878      ldd    #6264              ; f_ten
+7BFF dd02        std    $02                ; temp_b
+7C01 cc17d4      ldd    #6100              ; distance_y
+7C04 bd317b      jsr    f_compare
 7C07 102f000b    lble   $7c16
-7C0B cc1878      ldd    #6264
-7C0E dd02        std    $02
-7C10 cc17d4      ldd    #6100
-7C13 bd31a9      jsr    $31a9
+7C0B cc1878      ldd    #6264              ; f_ten
+7C0E dd02        std    $02                ; temp_b
+7C10 cc17d4      ldd    #6100              ; distance_y
+7C13 bd31a9      jsr    f_store
 L7C16:
-7C16 cc1864      ldd    #6244
-7C19 dd02        std    $02
-7C1B cc17d4      ldd    #6100
-7C1E bd317b      jsr    $317b
+7C16 cc1864      ldd    #6244              ; tolerance_y
+7C19 dd02        std    $02                ; temp_b
+7C1B cc17d4      ldd    #6100              ; distance_y
+7C1E bd317b      jsr    f_compare
 7C21 102f010c    lble   $7d31
 7C25 f6111d      ldb    mask_sw_y_pos
 7C28 b60e00      lda    LIMIT_SWITCHES
-7C2B d702        stb    $02
-7C2D 9402        anda   $02
+7C2B d702        stb    $02                ; temp_b
+7C2D 9402        anda   $02                ; temp_b
 7C2F 8100        cmpa   #0
 7C31 10270011    lbeq   $7c46
 7C35 a6e835      lda    53, s
@@ -8668,8 +8669,8 @@ L7C16:
 L7C46:
 7C46 f6111c      ldb    mask_sw_y_neg
 7C49 b60e00      lda    LIMIT_SWITCHES
-7C4C d702        stb    $02
-7C4E 9402        anda   $02
+7C4C d702        stb    $02                ; temp_b
+7C4E 9402        anda   $02                ; temp_b
 7C50 8100        cmpa   #0
 7C52 1027000e    lbeq   $7c64
 7C56 a6e835      lda    53, s
@@ -8679,30 +8680,30 @@ L7C46:
 7C61 a7e835      sta    53, s
 L7C64:
 7C64 ece818      ldd    24, s
-7C67 dd02        std    $02
-7C69 bd31db      jsr    $31db
-7C6C cc17d4      ldd    #6100
+7C67 dd02        std    $02                ; temp_b
+7C69 bd31db      jsr    f_from_int_second
+7C6C cc17d4      ldd    #6100              ; distance_y
 7C6F bd3137      jsr    f_mul
-7C72 bd31e8      jsr    $31e8
+7C72 bd31e8      jsr    f_to_int
 7C75 ede82a      std    42, s
 7C78 ece830      ldd    48, s
 7C7B 10830002    cmpd   #2
 7C7F 1026000e    lbne   $7c91
 7C83 cc000a      ldd    #10
-7C86 dd02        std    $02
+7C86 dd02        std    $02                ; temp_b
 7C88 ece82a      ldd    42, s
-7C8B bda45b      jsr    $a45b
+7C8B bda45b      jsr    int_mul
 7C8E ede82a      std    42, s
 L7C91:
 7C91 ece830      ldd    48, s
 7C94 10830003    cmpd   #3
 7C98 10260015    lbne   $7cb1
-7C9C cc18ec      ldd    #6380
-7C9F dd02        std    $02
-7CA1 cc126c      ldd    #4716
-7CA4 bd317b      jsr    $317b
+7C9C cc18ec      ldd    #6380              ; pos_before_y
+7C9F dd02        std    $02                ; temp_b
+7CA1 cc126c      ldd    #4716              ; pos_y
+7CA4 bd317b      jsr    f_compare
 7CA7 10260006    lbne   $7cb1
-7CAB fc11ee      ldd    $11ee
+7CAB fc11ee      ldd    start_speed
 7CAE ede826      std    38, s
 L7CB1:
 7CB1 ece82a      ldd    42, s
@@ -8723,7 +8724,7 @@ L7CD1:
 7CDC ece826      ldd    38, s
 7CDF ede82a      std    42, s
 7CE2 ece826      ldd    38, s
-7CE5 f31202      addd   $1202
+7CE5 f31202      addd   ramp_up_y
 7CE8 ede826      std    38, s
 L7CEB:
 7CEB a6e835      lda    53, s
@@ -8738,15 +8739,15 @@ L7CFC:
 7D01 102f000f    lble   $7d14
 7D05 c602        ldb    #2
 7D07 b61104      lda    control_copy
-7D0A d702        stb    $02
-7D0C 9a02        ora    $02
+7D0A d702        stb    $02                ; temp_b
+7D0C 9a02        ora    $02                ; temp_b
 7D0E b71104      sta    control_copy
 7D11 7e7d20      jmp    $7d20
 L7D14:
 7D14 c6fd        ldb    #-3
 7D16 b61104      lda    control_copy
-7D19 d702        stb    $02
-7D1B 9402        anda   $02
+7D19 d702        stb    $02                ; temp_b
+7D1B 9402        anda   $02                ; temp_b
 7D1D b71104      sta    control_copy
 L7D20:
 7D20 b61104      lda    control_copy
@@ -8764,127 +8765,127 @@ L7D31:
 L7D3B:
 7D3B c601        ldb    #1
 7D3D b61130      lda    third_axis_type
-7D40 d702        stb    $02
-7D42 9402        anda   $02
+7D40 d702        stb    $02                ; temp_b
+7D42 9402        anda   $02                ; temp_b
 7D44 8100        cmpa   #0
 7D46 10270009    lbeq   $7d53
-7D4A b61191      lda    $1191
+7D4A b61191      lda    axis_wanted_z
 7D4D 8100        cmpa   #0
 7D4F 10260026    lbne   $7d79
 L7D53:
 7D53 b61130      lda    third_axis_type
 7D56 8102        cmpa   #2
 7D58 10260009    lbne   $7d65
-7D5C b61192      lda    $1192
+7D5C b61192      lda    axis_wanted_r
 7D5F 8100        cmpa   #0
 7D61 10260014    lbne   $7d79
 L7D65:
 7D65 fc11e2      ldd    axes_type
 7D68 10830004    cmpd   #4
 7D6C 1026030e    lbne   $807e
-7D70 b61193      lda    $1193
+7D70 b61193      lda    axis_wanted_axis5
 7D73 8100        cmpa   #0
 7D75 10270305    lbeq   $807e
 L7D79:
-7D79 cc127c      ldd    #4732
-7D7C dd02        std    $02
-7D7E cc17c4      ldd    #6084
+7D79 cc127c      ldd    #4732              ; pos_zr
+7D7C dd02        std    $02                ; temp_b
+7D7E cc17c4      ldd    #6084              ; move_zr
 7D81 bd3126      jsr    f_sub
-7D84 dd02        std    $02
-7D86 cc17d8      ldd    #6104
-7D89 bd31a9      jsr    $31a9
+7D84 dd02        std    $02                ; temp_b
+7D86 cc17d8      ldd    #6104              ; distance_zr
+7D89 bd31a9      jsr    f_store
 7D8C 8601        lda    #1
 7D8E a7e834      sta    52, s
 7D91 c601        ldb    #1
 7D93 b61130      lda    third_axis_type
-7D96 d702        stb    $02
-7D98 9402        anda   $02
+7D96 d702        stb    $02                ; temp_b
+7D98 9402        anda   $02                ; temp_b
 7D9A 8100        cmpa   #0
 7D9C 10270010    lbeq   $7db0
-7DA0 b611a2      lda    $11a2
+7DA0 b611a2      lda    invert_z
 7DA3 8100        cmpa   #0
 7DA5 10270007    lbeq   $7db0
 7DA9 a6e834      lda    52, s
-7DAC 40          nega   
+7DAC 40          nega
 7DAD a7e834      sta    52, s
 L7DB0:
 7DB0 b61130      lda    third_axis_type
 7DB3 8102        cmpa   #2
 7DB5 10260010    lbne   $7dc9
-7DB9 b611a3      lda    $11a3
+7DB9 b611a3      lda    invert_r
 7DBC 8100        cmpa   #0
 7DBE 10270007    lbeq   $7dc9
 7DC2 a6e834      lda    52, s
-7DC5 40          nega   
+7DC5 40          nega
 7DC6 a7e834      sta    52, s
 L7DC9:
 7DC9 fc11e2      ldd    axes_type
 7DCC 10830004    cmpd   #4
 7DD0 10260010    lbne   $7de4
-7DD4 b611a4      lda    $11a4
+7DD4 b611a4      lda    invert_axis5
 7DD7 8100        cmpa   #0
 7DD9 10270007    lbeq   $7de4
 7DDD a6e834      lda    52, s
-7DE0 40          nega   
+7DE0 40          nega
 7DE1 a7e834      sta    52, s
 L7DE4:
-7DE4 cc17fc      ldd    #6140
-7DE7 dd02        std    $02
-7DE9 cc17d8      ldd    #6104
-7DEC bd317b      jsr    $317b
+7DE4 cc17fc      ldd    #6140              ; f_zero
+7DE7 dd02        std    $02                ; temp_b
+7DE9 cc17d8      ldd    #6104              ; distance_zr
+7DEC bd317b      jsr    f_compare
 7DEF 102c0015    lbge   $7e08
-7DF3 cc17d8      ldd    #6104
+7DF3 cc17d8      ldd    #6104              ; distance_zr
 7DF6 bd3165      jsr    f_neg
-7DF9 dd02        std    $02
-7DFB cc17d8      ldd    #6104
-7DFE bd31a9      jsr    $31a9
+7DF9 dd02        std    $02                ; temp_b
+7DFB cc17d8      ldd    #6104              ; distance_zr
+7DFE bd31a9      jsr    f_store
 7E01 a6e834      lda    52, s
-7E04 40          nega   
+7E04 40          nega
 7E05 a7e834      sta    52, s
 L7E08:
 7E08 b61130      lda    third_axis_type
 7E0B 8102        cmpa   #2
 7E0D 10260043    lbne   $7e54
-7E11 cc18c0      ldd    #6336
-7E14 dd02        std    $02
-7E16 cc17d8      ldd    #6104
-7E19 bd317b      jsr    $317b
+7E11 cc18c0      ldd    #6336              ; half_turn
+7E14 dd02        std    $02                ; temp_b
+7E16 cc17d8      ldd    #6104              ; distance_zr
+7E19 bd317b      jsr    f_compare
 7E1C 102f001a    lble   $7e3a
 7E20 a6e834      lda    52, s
-7E23 40          nega   
+7E23 40          nega
 7E24 a7e834      sta    52, s
-7E27 cc17d8      ldd    #6104
-7E2A dd02        std    $02
-7E2C cc1888      ldd    #6280
+7E27 cc17d8      ldd    #6104              ; distance_zr
+7E2A dd02        std    $02                ; temp_b
+7E2C cc1888      ldd    #6280              ; full_turn
 7E2F bd3126      jsr    f_sub
-7E32 dd02        std    $02
-7E34 cc17d8      ldd    #6104
-7E37 bd31a9      jsr    $31a9
+7E32 dd02        std    $02                ; temp_b
+7E34 cc17d8      ldd    #6104              ; distance_zr
+7E37 bd31a9      jsr    f_store
 L7E3A:
-7E3A cc2e0b      ldd    #11787
-7E3D dd02        std    $02
-7E3F cc17d8      ldd    #6104
-7E42 bd317b      jsr    $317b
+7E3A cc2e0b      ldd    #11787             ; f_hundred
+7E3D dd02        std    $02                ; temp_b
+7E3F cc17d8      ldd    #6104              ; distance_zr
+7E42 bd317b      jsr    f_compare
 7E45 102f000b    lble   $7e54
-7E49 cc2e0b      ldd    #11787
-7E4C dd02        std    $02
-7E4E cc17d8      ldd    #6104
-7E51 bd31a9      jsr    $31a9
+7E49 cc2e0b      ldd    #11787             ; f_hundred
+7E4C dd02        std    $02                ; temp_b
+7E4E cc17d8      ldd    #6104              ; distance_zr
+7E51 bd31a9      jsr    f_store
 L7E54:
-7E54 cc1868      ldd    #6248
-7E57 dd02        std    $02
-7E59 cc17d8      ldd    #6104
-7E5C bd317b      jsr    $317b
+7E54 cc1868      ldd    #6248              ; tolerance_zr
+7E57 dd02        std    $02                ; temp_b
+7E59 cc17d8      ldd    #6104              ; distance_zr
+7E5C bd317b      jsr    f_compare
 7E5F 102f0211    lble   $8074
 7E63 ece830      ldd    48, s
 7E66 10830003    cmpd   #3
 7E6A 10260015    lbne   $7e83
-7E6E cc18f0      ldd    #6384
-7E71 dd02        std    $02
-7E73 cc127c      ldd    #4732
-7E76 bd317b      jsr    $317b
+7E6E cc18f0      ldd    #6384              ; pos_before_zr
+7E71 dd02        std    $02                ; temp_b
+7E73 cc127c      ldd    #4732              ; pos_zr
+7E76 bd317b      jsr    f_compare
 7E79 10260006    lbne   $7e83
-7E7D fc11ee      ldd    $11ee
+7E7D fc11ee      ldd    start_speed
 7E80 ede824      std    36, s
 L7E83:
 7E83 fc11e2      ldd    axes_type
@@ -8892,8 +8893,8 @@ L7E83:
 7E8A 1026009f    lbne   $7f2d
 7E8E f61128      ldb    mask_sw_z_pos
 7E91 b60e00      lda    LIMIT_SWITCHES
-7E94 d702        stb    $02
-7E96 9402        anda   $02
+7E94 d702        stb    $02                ; temp_b
+7E96 9402        anda   $02                ; temp_b
 7E98 8100        cmpa   #0
 7E9A 10270011    lbeq   $7eaf
 7E9E a6e834      lda    52, s
@@ -8905,8 +8906,8 @@ L7E83:
 L7EAF:
 7EAF f61129      ldb    mask_sw_z_neg
 7EB2 b60e00      lda    LIMIT_SWITCHES
-7EB5 d702        stb    $02
-7EB7 9402        anda   $02
+7EB5 d702        stb    $02                ; temp_b
+7EB7 9402        anda   $02                ; temp_b
 7EB9 8100        cmpa   #0
 7EBB 1027000e    lbeq   $7ecd
 7EBF a6e834      lda    52, s
@@ -8916,50 +8917,50 @@ L7EAF:
 7ECA a7e834      sta    52, s
 L7ECD:
 7ECD ece812      ldd    18, s
-7ED0 dd02        std    $02
-7ED2 bd31db      jsr    $31db
-7ED5 cc17d8      ldd    #6104
+7ED0 dd02        std    $02                ; temp_b
+7ED2 bd31db      jsr    f_from_int_second
+7ED5 cc17d8      ldd    #6104              ; distance_zr
 7ED8 bd3137      jsr    f_mul
-7EDB bd31e8      jsr    $31e8
+7EDB bd31e8      jsr    f_to_int
 7EDE ede82a      std    42, s
 7EE1 ece830      ldd    48, s
 7EE4 10830002    cmpd   #2
 7EE8 1026000e    lbne   $7efa
 7EEC cc000a      ldd    #10
-7EEF dd02        std    $02
+7EEF dd02        std    $02                ; temp_b
 7EF1 ece82a      ldd    42, s
-7EF4 bda45b      jsr    $a45b
+7EF4 bda45b      jsr    int_mul
 7EF7 ede82a      std    42, s
 L7EFA:
 7EFA cc0014      ldd    #20
-7EFD dd02        std    $02
+7EFD dd02        std    $02                ; temp_b
 7EFF ece82a      ldd    42, s
-7F02 bda4b7      jsr    $a4b7
+7F02 bda4b7      jsr    int_div
 7F05 ede837      std    55, s
-7F08 cc18c8      ldd    #6344
-7F0B dd02        std    $02
+7F08 cc18c8      ldd    #6344              ; axis5_factor
+7F0B dd02        std    $02                ; temp_b
 7F0D ece837      ldd    55, s
-7F10 bd31c6      jsr    $31c6
+7F10 bd31c6      jsr    f_from_int
 7F13 bd3137      jsr    f_mul
-7F16 bd31e8      jsr    $31e8
+7F16 bd31e8      jsr    f_to_int
 7F19 ede82a      std    42, s
-7F1C 10b311f8    cmpd   $11f8
+7F1C 10b311f8    cmpd   speed_max_axis5
 7F20 102f0006    lble   $7f2a
-7F24 fc11f8      ldd    $11f8
+7F24 fc11f8      ldd    speed_max_axis5
 7F27 ede82a      std    42, s
 L7F2A:
 7F2A 7e8003      jmp    $8003
 L7F2D:
 7F2D c601        ldb    #1
 7F2F b61130      lda    third_axis_type
-7F32 d702        stb    $02
-7F34 9402        anda   $02
+7F32 d702        stb    $02                ; temp_b
+7F34 9402        anda   $02                ; temp_b
 7F36 8100        cmpa   #0
 7F38 10270080    lbeq   $7fbc
 7F3C f61128      ldb    mask_sw_z_pos
 7F3F b60e00      lda    LIMIT_SWITCHES
-7F42 d702        stb    $02
-7F44 9402        anda   $02
+7F42 d702        stb    $02                ; temp_b
+7F44 9402        anda   $02                ; temp_b
 7F46 8100        cmpa   #0
 7F48 10270011    lbeq   $7f5d
 7F4C a6e834      lda    52, s
@@ -8971,8 +8972,8 @@ L7F2D:
 L7F5D:
 7F5D f61129      ldb    mask_sw_z_neg
 7F60 b60e00      lda    LIMIT_SWITCHES
-7F63 d702        stb    $02
-7F65 9402        anda   $02
+7F63 d702        stb    $02                ; temp_b
+7F65 9402        anda   $02                ; temp_b
 7F67 8100        cmpa   #0
 7F69 1027000e    lbeq   $7f7b
 7F6D a6e834      lda    52, s
@@ -8982,19 +8983,19 @@ L7F5D:
 7F78 a7e834      sta    52, s
 L7F7B:
 7F7B ece816      ldd    22, s
-7F7E dd02        std    $02
-7F80 bd31db      jsr    $31db
-7F83 cc17d8      ldd    #6104
+7F7E dd02        std    $02                ; temp_b
+7F80 bd31db      jsr    f_from_int_second
+7F83 cc17d8      ldd    #6104              ; distance_zr
 7F86 bd3137      jsr    f_mul
-7F89 bd31e8      jsr    $31e8
+7F89 bd31e8      jsr    f_to_int
 7F8C ede82a      std    42, s
 7F8F ece830      ldd    48, s
 7F92 10830002    cmpd   #2
 7F96 1026000e    lbne   $7fa8
 7F9A cc0014      ldd    #20
-7F9D dd02        std    $02
+7F9D dd02        std    $02                ; temp_b
 7F9F ece82a      ldd    42, s
-7FA2 bda45b      jsr    $a45b
+7FA2 bda45b      jsr    int_mul
 7FA5 ede82a      std    42, s
 L7FA8:
 7FA8 ece82a      ldd    42, s
@@ -9009,19 +9010,19 @@ L7FBC:
 7FBF 8102        cmpa   #2
 7FC1 1026003e    lbne   $8003
 7FC5 ece814      ldd    20, s
-7FC8 dd02        std    $02
-7FCA bd31db      jsr    $31db
-7FCD cc17d8      ldd    #6104
+7FC8 dd02        std    $02                ; temp_b
+7FCA bd31db      jsr    f_from_int_second
+7FCD cc17d8      ldd    #6104              ; distance_zr
 7FD0 bd3137      jsr    f_mul
-7FD3 bd31e8      jsr    $31e8
+7FD3 bd31e8      jsr    f_to_int
 7FD6 ede82a      std    42, s
 7FD9 ece830      ldd    48, s
 7FDC 10830002    cmpd   #2
 7FE0 1026000e    lbne   $7ff2
 7FE4 cc0014      ldd    #20
-7FE7 dd02        std    $02
+7FE7 dd02        std    $02                ; temp_b
 7FE9 ece82a      ldd    42, s
-7FEC bda45b      jsr    $a45b
+7FEC bda45b      jsr    int_mul
 7FEF ede82a      std    42, s
 L7FF2:
 7FF2 ece82a      ldd    42, s
@@ -9042,7 +9043,7 @@ L8014:
 801F ece824      ldd    36, s
 8022 ede82a      std    42, s
 8025 ece824      ldd    36, s
-8028 f311f4      addd   $11f4
+8028 f311f4      addd   ramp_up_zr
 802B ede824      std    36, s
 L802E:
 802E a6e834      lda    52, s
@@ -9057,15 +9058,15 @@ L803F:
 8044 102f000f    lble   $8057
 8048 c604        ldb    #4
 804A b61104      lda    control_copy
-804D d702        stb    $02
-804F 9a02        ora    $02
+804D d702        stb    $02                ; temp_b
+804F 9a02        ora    $02                ; temp_b
 8051 b71104      sta    control_copy
 8054 7e8063      jmp    $8063
 L8057:
 8057 c6fb        ldb    #-5
 8059 b61104      lda    control_copy
-805C d702        stb    $02
-805E 9402        anda   $02
+805C d702        stb    $02                ; temp_b
+805E 9402        anda   $02                ; temp_b
 8060 b71104      sta    control_copy
 L8063:
 8063 b61104      lda    control_copy
@@ -9084,120 +9085,120 @@ L807E:
 807E b61130      lda    third_axis_type
 8081 8103        cmpa   #3
 8083 102602d3    lbne   $835a
-8087 b61192      lda    $1192
+8087 b61192      lda    axis_wanted_r
 808A 8100        cmpa   #0
 808C 102702ca    lbeq   $835a
-8090 cc128c      ldd    #4748
-8093 dd02        std    $02
-8095 cc17c8      ldd    #6088
+8090 cc128c      ldd    #4748              ; pos_r_second
+8093 dd02        std    $02                ; temp_b
+8095 cc17c8      ldd    #6088              ; move_r_second
 8098 bd3126      jsr    f_sub
-809B dd02        std    $02
-809D cc1900      ldd    #6400
-80A0 bd31a9      jsr    $31a9
+809B dd02        std    $02                ; temp_b
+809D cc1900      ldd    #6400              ; distance_r_second
+80A0 bd31a9      jsr    f_store
 80A3 8601        lda    #1
 80A5 a7e833      sta    51, s
-80A8 b611a3      lda    $11a3
+80A8 b611a3      lda    invert_r
 80AB 8100        cmpa   #0
 80AD 10270007    lbeq   $80b8
 80B1 a6e833      lda    51, s
-80B4 40          nega   
+80B4 40          nega
 80B5 a7e833      sta    51, s
 L80B8:
-80B8 cc17fc      ldd    #6140
-80BB dd02        std    $02
-80BD cc1900      ldd    #6400
-80C0 bd317b      jsr    $317b
+80B8 cc17fc      ldd    #6140              ; f_zero
+80BB dd02        std    $02                ; temp_b
+80BD cc1900      ldd    #6400              ; distance_r_second
+80C0 bd317b      jsr    f_compare
 80C3 102c0015    lbge   $80dc
-80C7 cc1900      ldd    #6400
+80C7 cc1900      ldd    #6400              ; distance_r_second
 80CA bd3165      jsr    f_neg
-80CD dd02        std    $02
-80CF cc1900      ldd    #6400
-80D2 bd31a9      jsr    $31a9
+80CD dd02        std    $02                ; temp_b
+80CF cc1900      ldd    #6400              ; distance_r_second
+80D2 bd31a9      jsr    f_store
 80D5 a6e833      lda    51, s
-80D8 40          nega   
+80D8 40          nega
 80D9 a7e833      sta    51, s
 L80DC:
-80DC cc18c0      ldd    #6336
-80DF dd02        std    $02
-80E1 cc1900      ldd    #6400
-80E4 bd317b      jsr    $317b
+80DC cc18c0      ldd    #6336              ; half_turn
+80DF dd02        std    $02                ; temp_b
+80E1 cc1900      ldd    #6400              ; distance_r_second
+80E4 bd317b      jsr    f_compare
 80E7 102f001a    lble   $8105
 80EB a6e833      lda    51, s
-80EE 40          nega   
+80EE 40          nega
 80EF a7e833      sta    51, s
-80F2 cc1900      ldd    #6400
-80F5 dd02        std    $02
-80F7 cc1888      ldd    #6280
+80F2 cc1900      ldd    #6400              ; distance_r_second
+80F5 dd02        std    $02                ; temp_b
+80F7 cc1888      ldd    #6280              ; full_turn
 80FA bd3126      jsr    f_sub
-80FD dd02        std    $02
-80FF cc1900      ldd    #6400
-8102 bd31a9      jsr    $31a9
+80FD dd02        std    $02                ; temp_b
+80FF cc1900      ldd    #6400              ; distance_r_second
+8102 bd31a9      jsr    f_store
 L8105:
-8105 cc1878      ldd    #6264
-8108 dd02        std    $02
-810A cc1900      ldd    #6400
-810D bd317b      jsr    $317b
+8105 cc1878      ldd    #6264              ; f_ten
+8108 dd02        std    $02                ; temp_b
+810A cc1900      ldd    #6400              ; distance_r_second
+810D bd317b      jsr    f_compare
 8110 102f000b    lble   $811f
-8114 cc1878      ldd    #6264
-8117 dd02        std    $02
-8119 cc1900      ldd    #6400
-811C bd31a9      jsr    $31a9
+8114 cc1878      ldd    #6264              ; f_ten
+8117 dd02        std    $02                ; temp_b
+8119 cc1900      ldd    #6400              ; distance_r_second
+811C bd31a9      jsr    f_store
 L811F:
-811F cc1904      ldd    #6404
-8122 dd02        std    $02
-8124 cc1900      ldd    #6400
-8127 bd317b      jsr    $317b
+811F cc1904      ldd    #6404              ; tolerance_r_second
+8122 dd02        std    $02                ; temp_b
+8124 cc1900      ldd    #6400              ; distance_r_second
+8127 bd317b      jsr    f_compare
 812A 102f01f9    lble   $8327
 812E ece814      ldd    20, s
-8131 dd02        std    $02
-8133 bd31db      jsr    $31db
-8136 cc1900      ldd    #6400
+8131 dd02        std    $02                ; temp_b
+8133 bd31db      jsr    f_from_int_second
+8136 cc1900      ldd    #6400              ; distance_r_second
 8139 bd3137      jsr    f_mul
-813C bd31e8      jsr    $31e8
+813C bd31e8      jsr    f_to_int
 813F ede82a      std    42, s
 8142 ece830      ldd    48, s
 8145 10830002    cmpd   #2
 8149 1026000e    lbne   $815b
 814D cc001e      ldd    #30
-8150 dd02        std    $02
+8150 dd02        std    $02                ; temp_b
 8152 ece82a      ldd    42, s
-8155 bda45b      jsr    $a45b
+8155 bda45b      jsr    int_mul
 8158 ede82a      std    42, s
 L815B:
 815B cc0014      ldd    #20
-815E dd02        std    $02
+815E dd02        std    $02                ; temp_b
 8160 ece82a      ldd    42, s
-8163 bda4b7      jsr    $a4b7
+8163 bda4b7      jsr    int_div
 8166 ede837      std    55, s
-8169 cc18cc      ldd    #6348
-816C dd02        std    $02
+8169 cc18cc      ldd    #6348              ; r_factor
+816C dd02        std    $02                ; temp_b
 816E ece837      ldd    55, s
-8171 bd31c6      jsr    $31c6
+8171 bd31c6      jsr    f_from_int
 8174 bd3137      jsr    f_mul
-8177 bd31e8      jsr    $31e8
+8177 bd31e8      jsr    f_to_int
 817A ede82a      std    42, s
 817D ece830      ldd    48, s
 8180 10830003    cmpd   #3
 8184 10260021    lbne   $81a9
-8188 b61123      lda    $1123
-818B bda567      jsr    $a567
+8188 b61123      lda    special_type8
+818B bda567      jsr    not_byte
 818E 8100        cmpa   #0
 8190 10270015    lbeq   $81a9
-8194 cc18f4      ldd    #6388
-8197 dd02        std    $02
-8199 cc128c      ldd    #4748
-819C bd317b      jsr    $317b
+8194 cc18f4      ldd    #6388              ; pos_before_r_second
+8197 dd02        std    $02                ; temp_b
+8199 cc128c      ldd    #4748              ; pos_r_second
+819C bd317b      jsr    f_compare
 819F 10260006    lbne   $81a9
-81A3 fc11ee      ldd    $11ee
+81A3 fc11ee      ldd    start_speed
 81A6 ede822      std    34, s
 L81A9:
-81A9 b61123      lda    $1123
+81A9 b61123      lda    special_type8
 81AC 8100        cmpa   #0
 81AE 10270016    lbeq   $81c8
-81B2 cc18f4      ldd    #6388
-81B5 dd02        std    $02
-81B7 cc128c      ldd    #4748
-81BA bd317b      jsr    $317b
+81B2 cc18f4      ldd    #6388              ; pos_before_r_second
+81B5 dd02        std    $02                ; temp_b
+81B7 cc128c      ldd    #4748              ; pos_r_second
+81BA bd317b      jsr    f_compare
 81BD 10260007    lbne   $81c8
 81C1 ec6a        ldd    10, s
 81C3 c30001      addd   #1
@@ -9221,42 +9222,42 @@ L81E8:
 81F3 ece822      ldd    34, s
 81F6 ede82a      std    42, s
 81F9 ece822      ldd    34, s
-81FC f311fe      addd   $11fe
+81FC f311fe      addd   ramp_up_r
 81FF ede822      std    34, s
 L8202:
-8202 b6110e      lda    $110e
+8202 b6110e      lda    extra_board_fitted
 8205 8100        cmpa   #0
 8207 10270079    lbeq   $8284
-820B b6117c      lda    $117c
-820E bda567      jsr    $a567
+820B b6117c      lda    special_type7
+820E bda567      jsr    not_byte
 8211 8100        cmpa   #0
 8213 1027006d    lbeq   $8284
 8217 a6e833      lda    51, s
 821A 8100        cmpa   #0
 821C 10260008    lbne   $8228
 8220 8600        lda    #0
-8222 b70e18      sta    $0e18
+8222 b70e18      sta    DAC_AXIS5
 8225 7e8281      jmp    $8281
 L8228:
 8228 a6e833      lda    51, s
 822B 8100        cmpa   #0
 822D 102f000f    lble   $8240
 8231 c604        ldb    #4
-8233 b61105      lda    $1105
-8236 d702        stb    $02
-8238 9a02        ora    $02
-823A b71105      sta    $1105
+8233 b61105      lda    control2_copy
+8236 d702        stb    $02                ; temp_b
+8238 9a02        ora    $02                ; temp_b
+823A b71105      sta    control2_copy
 823D 7e824c      jmp    $824c
 L8240:
 8240 c6fb        ldb    #-5
-8242 b61105      lda    $1105
-8245 d702        stb    $02
-8247 9402        anda   $02
-8249 b71105      sta    $1105
+8242 b61105      lda    control2_copy
+8245 d702        stb    $02                ; temp_b
+8247 9402        anda   $02                ; temp_b
+8249 b71105      sta    control2_copy
 L824C:
-824C b61105      lda    $1105
-824F b70e1e      sta    $0e1e
-8252 b61123      lda    $1123
+824C b61105      lda    control2_copy
+824F b70e1e      sta    CONTROL_2
+8252 b61123      lda    special_type8
 8255 8100        cmpa   #0
 8257 1027001e    lbeq   $8279
 825B b61180      lda    xy_range
@@ -9264,7 +9265,7 @@ L824C:
 8260 10260015    lbne   $8279
 8264 ec64        ldd    4, s
 8266 1f98        tfr    b, a
-8268 b70e18      sta    $0e18
+8268 b70e18      sta    DAC_AXIS5
 826B ec6a        ldd    10, s
 826D 3406        pshs   a, b
 826F bd396b      jsr    delay
@@ -9274,38 +9275,38 @@ L824C:
 L8279:
 8279 ece82a      ldd    42, s
 827C 1f98        tfr    b, a
-827E b70e18      sta    $0e18
+827E b70e18      sta    DAC_AXIS5
 L8281:
 8281 7e8324      jmp    $8324
 L8284:
-8284 b6117c      lda    $117c
+8284 b6117c      lda    special_type7
 8287 8100        cmpa   #0
 8289 1027002d    lbeq   $82ba
 828D a6e833      lda    51, s
 8290 8100        cmpa   #0
 8292 102f000f    lble   $82a5
 8296 c604        ldb    #4
-8298 b61105      lda    $1105
-829B d702        stb    $02
-829D 9a02        ora    $02
-829F b71105      sta    $1105
+8298 b61105      lda    control2_copy
+829B d702        stb    $02                ; temp_b
+829D 9a02        ora    $02                ; temp_b
+829F b71105      sta    control2_copy
 82A2 7e82b1      jmp    $82b1
 L82A5:
 82A5 c608        ldb    #8
-82A7 b61105      lda    $1105
-82AA d702        stb    $02
-82AC 9a02        ora    $02
-82AE b71105      sta    $1105
+82A7 b61105      lda    control2_copy
+82AA d702        stb    $02                ; temp_b
+82AC 9a02        ora    $02                ; temp_b
+82AE b71105      sta    control2_copy
 L82B1:
-82B1 b61105      lda    $1105
-82B4 b70e1e      sta    $0e1e
+82B1 b61105      lda    control2_copy
+82B4 b70e1e      sta    CONTROL_2
 82B7 7e8324      jmp    $8324
 L82BA:
 82BA a6e833      lda    51, s
 82BD 8100        cmpa   #0
 82BF 10260008    lbne   $82cb
 82C3 8600        lda    #0
-82C5 b70e09      sta    $0e09
+82C5 b70e09      sta    DAC_AXIS4
 82C8 7e8324      jmp    $8324
 L82CB:
 82CB a6e833      lda    51, s
@@ -9313,20 +9314,20 @@ L82CB:
 82D0 102f000f    lble   $82e3
 82D4 c608        ldb    #8
 82D6 b61104      lda    control_copy
-82D9 d702        stb    $02
-82DB 9a02        ora    $02
+82D9 d702        stb    $02                ; temp_b
+82DB 9a02        ora    $02                ; temp_b
 82DD b71104      sta    control_copy
 82E0 7e82ef      jmp    $82ef
 L82E3:
 82E3 c6f7        ldb    #-9
 82E5 b61104      lda    control_copy
-82E8 d702        stb    $02
-82EA 9402        anda   $02
+82E8 d702        stb    $02                ; temp_b
+82EA 9402        anda   $02                ; temp_b
 82EC b71104      sta    control_copy
 L82EF:
 82EF b61104      lda    control_copy
 82F2 b70e0e      sta    CONTROL
-82F5 b61123      lda    $1123
+82F5 b61123      lda    special_type8
 82F8 8100        cmpa   #0
 82FA 1027001e    lbeq   $831c
 82FE b61180      lda    xy_range
@@ -9334,7 +9335,7 @@ L82EF:
 8303 10260015    lbne   $831c
 8307 ec64        ldd    4, s
 8309 1f98        tfr    b, a
-830B b70e09      sta    $0e09
+830B b70e09      sta    DAC_AXIS4
 830E ec6a        ldd    10, s
 8310 3406        pshs   a, b
 8312 bd396b      jsr    delay
@@ -9344,90 +9345,90 @@ L82EF:
 L831C:
 831C ece82a      ldd    42, s
 831F 1f98        tfr    b, a
-8321 b70e09      sta    $0e09
+8321 b70e09      sta    DAC_AXIS4
 L8324:
 8324 7e835a      jmp    $835a
 L8327:
 8327 8600        lda    #0
 8329 a7e833      sta    51, s
-832C b6110e      lda    $110e
+832C b6110e      lda    extra_board_fitted
 832F 8100        cmpa   #0
 8331 10270008    lbeq   $833d
 8335 8600        lda    #0
-8337 b70e18      sta    $0e18
+8337 b70e18      sta    DAC_AXIS5
 833A 7e8342      jmp    $8342
 L833D:
 833D 8600        lda    #0
-833F b70e09      sta    $0e09
+833F b70e09      sta    DAC_AXIS4
 L8342:
-8342 b6117c      lda    $117c
+8342 b6117c      lda    special_type7
 8345 8100        cmpa   #0
 8347 1027000f    lbeq   $835a
 834B c6f3        ldb    #-13
-834D b61105      lda    $1105
-8350 d702        stb    $02
-8352 9402        anda   $02
-8354 b71105      sta    $1105
-8357 b70e1e      sta    $0e1e
+834D b61105      lda    control2_copy
+8350 d702        stb    $02                ; temp_b
+8352 9402        anda   $02                ; temp_b
+8354 b71105      sta    control2_copy
+8357 b70e1e      sta    CONTROL_2
 L835A:
 835A b61130      lda    third_axis_type
 835D 8100        cmpa   #0
 835F 102702b7    lbeq   $861a
-8363 b6110e      lda    $110e
+8363 b6110e      lda    extra_board_fitted
 8366 8100        cmpa   #0
 8368 102702ae    lbeq   $861a
-836C b61193      lda    $1193
+836C b61193      lda    axis_wanted_axis5
 836F 8100        cmpa   #0
 8371 102702a5    lbeq   $861a
-8375 cc1298      ldd    #4760
-8378 dd02        std    $02
-837A cc17cc      ldd    #6092
+8375 cc1298      ldd    #4760              ; pos_axis5
+8378 dd02        std    $02                ; temp_b
+837A cc17cc      ldd    #6092              ; move_axis5
 837D bd3126      jsr    f_sub
-8380 dd02        std    $02
-8382 cc1908      ldd    #6408
-8385 bd31a9      jsr    $31a9
+8380 dd02        std    $02                ; temp_b
+8382 cc1908      ldd    #6408              ; distance_axis5
+8385 bd31a9      jsr    f_store
 8388 8601        lda    #1
 838A a7e832      sta    50, s
-838D b611a4      lda    $11a4
+838D b611a4      lda    invert_axis5
 8390 8100        cmpa   #0
 8392 10270007    lbeq   $839d
 8396 a6e832      lda    50, s
-8399 40          nega   
+8399 40          nega
 839A a7e832      sta    50, s
 L839D:
-839D cc17fc      ldd    #6140
-83A0 dd02        std    $02
-83A2 cc1908      ldd    #6408
-83A5 bd317b      jsr    $317b
+839D cc17fc      ldd    #6140              ; f_zero
+83A0 dd02        std    $02                ; temp_b
+83A2 cc1908      ldd    #6408              ; distance_axis5
+83A5 bd317b      jsr    f_compare
 83A8 102c0015    lbge   $83c1
-83AC cc1908      ldd    #6408
+83AC cc1908      ldd    #6408              ; distance_axis5
 83AF bd3165      jsr    f_neg
-83B2 dd02        std    $02
-83B4 cc1908      ldd    #6408
-83B7 bd31a9      jsr    $31a9
+83B2 dd02        std    $02                ; temp_b
+83B4 cc1908      ldd    #6408              ; distance_axis5
+83B7 bd31a9      jsr    f_store
 83BA a6e832      lda    50, s
-83BD 40          nega   
+83BD 40          nega
 83BE a7e832      sta    50, s
 L83C1:
-83C1 cc1878      ldd    #6264
-83C4 dd02        std    $02
-83C6 cc1908      ldd    #6408
-83C9 bd317b      jsr    $317b
+83C1 cc1878      ldd    #6264              ; f_ten
+83C4 dd02        std    $02                ; temp_b
+83C6 cc1908      ldd    #6408              ; distance_axis5
+83C9 bd317b      jsr    f_compare
 83CC 102f000b    lble   $83db
-83D0 cc1878      ldd    #6264
-83D3 dd02        std    $02
-83D5 cc1908      ldd    #6408
-83D8 bd31a9      jsr    $31a9
+83D0 cc1878      ldd    #6264              ; f_ten
+83D3 dd02        std    $02                ; temp_b
+83D5 cc1908      ldd    #6408              ; distance_axis5
+83D8 bd31a9      jsr    f_store
 L83DB:
-83DB cc190c      ldd    #6412
-83DE dd02        std    $02
-83E0 cc1908      ldd    #6408
-83E3 bd317b      jsr    $317b
+83DB cc190c      ldd    #6412              ; tolerance_axis5
+83DE dd02        std    $02                ; temp_b
+83E0 cc1908      ldd    #6408              ; distance_axis5
+83E3 bd317b      jsr    f_compare
 83E6 102f0226    lble   $8610
 83EA f61128      ldb    mask_sw_z_pos
-83ED b60e10      lda    $0e10
-83F0 d702        stb    $02
-83F2 9402        anda   $02
+83ED b60e10      lda    LIMIT_SWITCHES_2
+83F0 d702        stb    $02                ; temp_b
+83F2 9402        anda   $02                ; temp_b
 83F4 8100        cmpa   #0
 83F6 10270011    lbeq   $840b
 83FA a6e832      lda    50, s
@@ -9438,9 +9439,9 @@ L83DB:
 8408 7e8429      jmp    $8429
 L840B:
 840B f61129      ldb    mask_sw_z_neg
-840E b60e10      lda    $0e10
-8411 d702        stb    $02
-8413 9402        anda   $02
+840E b60e10      lda    LIMIT_SWITCHES_2
+8411 d702        stb    $02                ; temp_b
+8413 9402        anda   $02                ; temp_b
 8415 8100        cmpa   #0
 8417 1027000e    lbeq   $8429
 841B a6e832      lda    50, s
@@ -9449,16 +9450,16 @@ L840B:
 8424 8600        lda    #0
 8426 a7e832      sta    50, s
 L8429:
-8429 b611a4      lda    $11a4
+8429 b611a4      lda    invert_axis5
 842C 8100        cmpa   #0
 842E 1027003d    lbeq   $846f
 8432 a6e832      lda    50, s
 8435 8100        cmpa   #0
 8437 102c0014    lbge   $844f
-843B cc2d0a      ldd    #11530
-843E dd02        std    $02
-8440 cc1298      ldd    #4760
-8443 bd317b      jsr    $317b
+843B cc2d0a      ldd    #11530             ; soft_max_axis5
+843E dd02        std    $02                ; temp_b
+8440 cc1298      ldd    #4760              ; pos_axis5
+8443 bd317b      jsr    f_compare
 8446 102f0005    lble   $844f
 844A 8600        lda    #0
 844C a7e832      sta    50, s
@@ -9466,10 +9467,10 @@ L844F:
 844F a6e832      lda    50, s
 8452 8100        cmpa   #0
 8454 102f0014    lble   $846c
-8458 cc2cf2      ldd    #11506
-845B dd02        std    $02
-845D cc1298      ldd    #4760
-8460 bd317b      jsr    $317b
+8458 cc2cf2      ldd    #11506             ; soft_min_axis5
+845B dd02        std    $02                ; temp_b
+845D cc1298      ldd    #4760              ; pos_axis5
+8460 bd317b      jsr    f_compare
 8463 102c0005    lbge   $846c
 8467 8600        lda    #0
 8469 a7e832      sta    50, s
@@ -9479,10 +9480,10 @@ L846F:
 846F a6e832      lda    50, s
 8472 8100        cmpa   #0
 8474 102f0014    lble   $848c
-8478 cc2d0a      ldd    #11530
-847B dd02        std    $02
-847D cc1298      ldd    #4760
-8480 bd317b      jsr    $317b
+8478 cc2d0a      ldd    #11530             ; soft_max_axis5
+847B dd02        std    $02                ; temp_b
+847D cc1298      ldd    #4760              ; pos_axis5
+8480 bd317b      jsr    f_compare
 8483 102f0005    lble   $848c
 8487 8600        lda    #0
 8489 a7e832      sta    50, s
@@ -9490,76 +9491,76 @@ L848C:
 848C a6e832      lda    50, s
 848F 8100        cmpa   #0
 8491 102c0014    lbge   $84a9
-8495 cc2cf2      ldd    #11506
-8498 dd02        std    $02
-849A cc1298      ldd    #4760
-849D bd317b      jsr    $317b
+8495 cc2cf2      ldd    #11506             ; soft_min_axis5
+8498 dd02        std    $02                ; temp_b
+849A cc1298      ldd    #4760              ; pos_axis5
+849D bd317b      jsr    f_compare
 84A0 102c0005    lbge   $84a9
 84A4 8600        lda    #0
 84A6 a7e832      sta    50, s
 L84A9:
-84A9 b62daa      lda    $2daa
+84A9 b62daa      lda    stage_lock_fitted
 84AC 8100        cmpa   #0
 84AE 10270014    lbeq   $84c6
 84B2 c680        ldb    #-128
 84B4 b60e00      lda    LIMIT_SWITCHES
-84B7 d702        stb    $02
-84B9 9402        anda   $02
+84B7 d702        stb    $02                ; temp_b
+84B9 9402        anda   $02                ; temp_b
 84BB 8100        cmpa   #0
 84BD 10270005    lbeq   $84c6
 84C1 8600        lda    #0
 84C3 a7e832      sta    50, s
 L84C6:
 84C6 ece812      ldd    18, s
-84C9 dd02        std    $02
-84CB bd31db      jsr    $31db
-84CE cc1908      ldd    #6408
+84C9 dd02        std    $02                ; temp_b
+84CB bd31db      jsr    f_from_int_second
+84CE cc1908      ldd    #6408              ; distance_axis5
 84D1 bd3137      jsr    f_mul
-84D4 bd31e8      jsr    $31e8
+84D4 bd31e8      jsr    f_to_int
 84D7 ede82a      std    42, s
 84DA ece830      ldd    48, s
 84DD 10830002    cmpd   #2
 84E1 1026000e    lbne   $84f3
 84E5 cc001e      ldd    #30
-84E8 dd02        std    $02
+84E8 dd02        std    $02                ; temp_b
 84EA ece82a      ldd    42, s
-84ED bda45b      jsr    $a45b
+84ED bda45b      jsr    int_mul
 84F0 ede82a      std    42, s
 L84F3:
 84F3 cc0014      ldd    #20
-84F6 dd02        std    $02
+84F6 dd02        std    $02                ; temp_b
 84F8 ece82a      ldd    42, s
-84FB bda4b7      jsr    $a4b7
+84FB bda4b7      jsr    int_div
 84FE ede837      std    55, s
-8501 cc18c8      ldd    #6344
-8504 dd02        std    $02
+8501 cc18c8      ldd    #6344              ; axis5_factor
+8504 dd02        std    $02                ; temp_b
 8506 ece837      ldd    55, s
-8509 bd31c6      jsr    $31c6
+8509 bd31c6      jsr    f_from_int
 850C bd3137      jsr    f_mul
-850F bd31e8      jsr    $31e8
+850F bd31e8      jsr    f_to_int
 8512 ede82a      std    42, s
 8515 ece830      ldd    48, s
 8518 10830003    cmpd   #3
 851C 10260021    lbne   $8541
-8520 b61123      lda    $1123
-8523 bda567      jsr    $a567
+8520 b61123      lda    special_type8
+8523 bda567      jsr    not_byte
 8526 8100        cmpa   #0
 8528 10270015    lbeq   $8541
-852C cc18f8      ldd    #6392
-852F dd02        std    $02
-8531 cc1298      ldd    #4760
-8534 bd317b      jsr    $317b
+852C cc18f8      ldd    #6392              ; pos_before_axis5
+852F dd02        std    $02                ; temp_b
+8531 cc1298      ldd    #4760              ; pos_axis5
+8534 bd317b      jsr    f_compare
 8537 10260006    lbne   $8541
-853B fc11ee      ldd    $11ee
+853B fc11ee      ldd    start_speed
 853E ede820      std    32, s
 L8541:
-8541 b61123      lda    $1123
+8541 b61123      lda    special_type8
 8544 8100        cmpa   #0
 8546 10270016    lbeq   $8560
-854A cc18f8      ldd    #6392
-854D dd02        std    $02
-854F cc1298      ldd    #4760
-8552 bd317b      jsr    $317b
+854A cc18f8      ldd    #6392              ; pos_before_axis5
+854D dd02        std    $02                ; temp_b
+854F cc1298      ldd    #4760              ; pos_axis5
+8552 bd317b      jsr    f_compare
 8555 10260007    lbne   $8560
 8559 ec68        ldd    8, s
 855B c30001      addd   #1
@@ -9586,14 +9587,14 @@ L857E:
 8594 ece820      ldd    32, s
 8597 ede82a      std    42, s
 859A ece820      ldd    32, s
-859D f311fc      addd   $11fc
+859D f311fc      addd   ramp_up_axis5
 85A0 ede820      std    32, s
 L85A3:
 85A3 a6e832      lda    50, s
 85A6 8100        cmpa   #0
 85A8 10260008    lbne   $85b4
 85AC 8600        lda    #0
-85AE b70e09      sta    $0e09
+85AE b70e09      sta    DAC_AXIS4
 85B1 7e860d      jmp    $860d
 L85B4:
 85B4 a6e832      lda    50, s
@@ -9601,20 +9602,20 @@ L85B4:
 85B9 102f000f    lble   $85cc
 85BD c608        ldb    #8
 85BF b61104      lda    control_copy
-85C2 d702        stb    $02
-85C4 9a02        ora    $02
+85C2 d702        stb    $02                ; temp_b
+85C4 9a02        ora    $02                ; temp_b
 85C6 b71104      sta    control_copy
 85C9 7e85d8      jmp    $85d8
 L85CC:
 85CC c6f7        ldb    #-9
 85CE b61104      lda    control_copy
-85D1 d702        stb    $02
-85D3 9402        anda   $02
+85D1 d702        stb    $02                ; temp_b
+85D3 9402        anda   $02                ; temp_b
 85D5 b71104      sta    control_copy
 L85D8:
 85D8 b61104      lda    control_copy
 85DB b70e0e      sta    CONTROL
-85DE b61123      lda    $1123
+85DE b61123      lda    special_type8
 85E1 8100        cmpa   #0
 85E3 1027001e    lbeq   $8605
 85E7 b61180      lda    xy_range
@@ -9622,7 +9623,7 @@ L85D8:
 85EC 10260015    lbne   $8605
 85F0 ec64        ldd    4, s
 85F2 1f98        tfr    b, a
-85F4 b70e09      sta    $0e09
+85F4 b70e09      sta    DAC_AXIS4
 85F7 ec68        ldd    8, s
 85F9 3406        pshs   a, b
 85FB bd396b      jsr    delay
@@ -9632,38 +9633,38 @@ L85D8:
 L8605:
 8605 ece82a      ldd    42, s
 8608 1f98        tfr    b, a
-860A b70e09      sta    $0e09
+860A b70e09      sta    DAC_AXIS4
 L860D:
 860D 7e861a      jmp    $861a
 L8610:
 8610 8600        lda    #0
-8612 b70e09      sta    $0e09
+8612 b70e09      sta    DAC_AXIS4
 8615 8600        lda    #0
 8617 a7e832      sta    50, s
 L861A:
 861A bd70fb      jsr    show_position
 861D bd3ffe      jsr    get_key_or_serial
 8620 f61100      ldb    command
-8623 1d          sex    
-8624 dd02        std    $02
+8623 1d          sex
+8624 dd02        std    $02                ; temp_b
 8626 3410        pshs   x
-8628 108eab24    ldy    #-21724
+8628 108eab24    ldy    #-21724            ; MOVE_KEYS
 862C cc000f      ldd    #15
 L862F:
 862F aea1        ldx    , y++
-8631 9c02        cmpx   $02
+8631 9c02        cmpx   $02                ; temp_b
 8633 270a        beq    $863f
 8635 830001      subd   #1
 8638 26f5        bne    $862f
 863A 3510        puls   x
 863C 1600fc      lbra   $873b
 L863F:
-863F 53          comb   
-8640 43          coma   
+863F 53          comb
+8640 43          coma
 8641 c30010      addd   #16
-8644 58          lslb   
-8645 49          rola   
-8646 c3ab42      addd   #-21694
+8644 58          lslb
+8645 49          rola
+8646 c3ab42      addd   #-21694            ; MOVE_KEY_TARGETS
 8649 1f02        tfr    d, y
 864B 3510        puls   x
 864D 6eb4        jmp    [, y]
@@ -9671,44 +9672,44 @@ L864F:
 864F fc11e2      ldd    axes_type
 8652 10830005    cmpd   #5
 8656 102d006b    lblt   $86c5
-865A b6117e      lda    $117e
-865D 4c          inca   
-865E b7117e      sta    $117e
+865A b6117e      lda    shown_axis
+865D 4c          inca
+865E b7117e      sta    shown_axis
 8661 fc11e2      ldd    axes_type
 8664 10830008    cmpd   #8
 8668 102e000e    lbgt   $867a
-866C b6117e      lda    $117e
+866C b6117e      lda    shown_axis
 866F 8103        cmpa   #3
 8671 10260005    lbne   $867a
 8675 8600        lda    #0
-8677 b7117e      sta    $117e
+8677 b7117e      sta    shown_axis
 L867A:
 867A fc11e2      ldd    axes_type
 867D 10830005    cmpd   #5
 8681 1026000e    lbne   $8693
-8685 b6117e      lda    $117e
+8685 b6117e      lda    shown_axis
 8688 8102        cmpa   #2
 868A 10260005    lbne   $8693
 868E 8600        lda    #0
-8690 b7117e      sta    $117e
+8690 b7117e      sta    shown_axis
 L8693:
 8693 fc11e2      ldd    axes_type
 8696 10830006    cmpd   #6
 869A 1026000e    lbne   $86ac
-869E b6117e      lda    $117e
+869E b6117e      lda    shown_axis
 86A1 8101        cmpa   #1
 86A3 10260005    lbne   $86ac
 86A7 8602        lda    #2
-86A9 b7117e      sta    $117e
+86A9 b7117e      sta    shown_axis
 L86AC:
 86AC fc11e2      ldd    axes_type
 86AF 10830007    cmpd   #7
 86B3 1026000e    lbne   $86c5
-86B7 b6117e      lda    $117e
+86B7 b6117e      lda    shown_axis
 86BA 8100        cmpa   #0
 86BC 10260005    lbne   $86c5
 86C0 8601        lda    #1
-86C2 b7117e      sta    $117e
+86C2 b7117e      sta    shown_axis
 L86C5:
 86C5 7e873b      jmp    $873b
 L86C8:
@@ -9757,9 +9758,9 @@ L8701:
 8724 8600        lda    #0
 8726 b70e08      sta    DAC_ZR
 8729 8600        lda    #0
-872B b70e09      sta    $0e09
+872B b70e09      sta    DAC_AXIS4
 872E 8600        lda    #0
-8730 b70e18      sta    $0e18
+8730 b70e18      sta    DAC_AXIS5
 8733 8601        lda    #1
 8735 b71103      sta    abort_flag
 8738 7e873b      jmp    $873b
@@ -9797,8 +9798,8 @@ L878C:
 878C 7e77c6      jmp    $77c6
 L878F:
 878F 8600        lda    #0
-8791 b7110b      sta    $110b
-8794 b6117c      lda    $117c
+8791 b7110b      sta    move_running_display
+8794 b6117c      lda    special_type7
 8797 8100        cmpa   #0
 8799 10270009    lbeq   $87a6
 879D 8600        lda    #0
@@ -9811,117 +9812,117 @@ L87A6:
 87AB 3402        pshs   a
 87AD bd6cd9      jsr    xy_speed_range
 87B0 3261        leas   1, s
-87B2 fc2e79      ldd    $2e79
+87B2 fc2e79      ldd    zr_range
 87B5 10830001    cmpd   #1
 87B9 1026000f    lbne   $87cc
 87BD c608        ldb    #8
 87BF b61104      lda    control_copy
-87C2 d702        stb    $02
-87C4 9a02        ora    $02
+87C2 d702        stb    $02                ; temp_b
+87C4 9a02        ora    $02                ; temp_b
 87C6 b71104      sta    control_copy
 87C9 7e87d8      jmp    $87d8
 L87CC:
 87CC c6f7        ldb    #-9
 87CE b61104      lda    control_copy
-87D1 d702        stb    $02
-87D3 9402        anda   $02
+87D1 d702        stb    $02                ; temp_b
+87D3 9402        anda   $02                ; temp_b
 87D5 b71104      sta    control_copy
 L87D8:
 87D8 b61104      lda    control_copy
 87DB b70e0e      sta    CONTROL
 87DE 8600        lda    #0
-87E0 b7112f      sta    $112f
+87E0 b7112f      sta    never_read_move_active
 87E3 32e83b      leas   59, s
-87E6 39          rts    
+87E6 39          rts
 
 ; ---- restore_position (87E7)  from 8CF5 9DAA
 87E7 327c        leas   -4, s
-87E9 cc125c      ldd    #4700
+87E9 cc125c      ldd    #4700              ; pos_x
 87EC bd3165      jsr    f_neg
-87EF dd02        std    $02
-87F1 cc183c      ldd    #6204
-87F4 bd31a9      jsr    $31a9
-87F7 cc126c      ldd    #4716
+87EF dd02        std    $02                ; temp_b
+87F1 cc183c      ldd    #6204              ; offset_x
+87F4 bd31a9      jsr    f_store
+87F7 cc126c      ldd    #4716              ; pos_y
 87FA bd3165      jsr    f_neg
-87FD dd02        std    $02
-87FF cc1840      ldd    #6208
-8802 bd31a9      jsr    $31a9
-8805 cc127c      ldd    #4732
+87FD dd02        std    $02                ; temp_b
+87FF cc1840      ldd    #6208              ; offset_y
+8802 bd31a9      jsr    f_store
+8805 cc127c      ldd    #4732              ; pos_zr
 8808 bd3165      jsr    f_neg
-880B dd02        std    $02
-880D cc1844      ldd    #6212
-8810 bd31a9      jsr    $31a9
-8813 cc128c      ldd    #4748
+880B dd02        std    $02                ; temp_b
+880D cc1844      ldd    #6212              ; offset_zr
+8810 bd31a9      jsr    f_store
+8813 cc128c      ldd    #4748              ; pos_r_second
 8816 bd3165      jsr    f_neg
-8819 dd02        std    $02
-881B cc1848      ldd    #6216
-881E bd31a9      jsr    $31a9
-8821 cc1298      ldd    #4760
+8819 dd02        std    $02                ; temp_b
+881B cc1848      ldd    #6216              ; offset_r_second
+881E bd31a9      jsr    f_store
+8821 cc1298      ldd    #4760              ; pos_axis5
 8824 bd3165      jsr    f_neg
-8827 dd02        std    $02
-8829 cc184c      ldd    #6220
-882C bd31a9      jsr    $31a9
+8827 dd02        std    $02                ; temp_b
+8829 cc184c      ldd    #6220              ; offset_axis5
+882C bd31a9      jsr    f_store
 882F 8600        lda    #0
-8831 b7112e      sta    $112e
+8831 b7112e      sta    never_read_112E
 8834 3264        leas   4, s
-8836 39          rts    
+8836 39          rts
 
 ; ---- init_constants (8837)  from 9D8E
 8837 327c        leas   -4, s
-8839 cc17a0      ldd    #6048
-883C dd02        std    $02
-883E cc179c      ldd    #6044
+8839 cc17a0      ldd    #6048              ; never_set_17A0
+883C dd02        std    $02                ; temp_b
+883E cc179c      ldd    #6044              ; work_float
 8841 bd3137      jsr    f_mul
-8844 dd02        std    $02
+8844 dd02        std    $02                ; temp_b
 8846 1f40        tfr    s, d
 8848 c30000      addd   #0
-884B bd31a9      jsr    $31a9
-884E cc179c      ldd    #6044
-8851 dd02        std    $02
+884B bd31a9      jsr    f_store
+884E cc179c      ldd    #6044              ; work_float
+8851 dd02        std    $02                ; temp_b
 8853 1f40        tfr    s, d
 8855 c30000      addd   #0
 8858 bd3115      jsr    f_add
-885B dd02        std    $02
-885D cc17a4      ldd    #6052
-8860 bd31a9      jsr    $31a9
-8863 cc17fc      ldd    #6140
+885B dd02        std    $02                ; temp_b
+885D cc17a4      ldd    #6052              ; float_value
+8860 bd31a9      jsr    f_store
+8863 cc17fc      ldd    #6140              ; f_zero
 8866 ed60        std    0, s
-8868 ccab60      ldd    #-21664
+8868 ccab60      ldd    #-21664            ; "0"
 886B 3406        pshs   a, b
 886D ec62        ldd    2, s
 886F 3406        pshs   a, b
 8871 bd318e      jsr    f_from_text
 8874 3264        leas   4, s
-8876 cc1800      ldd    #6144
+8876 cc1800      ldd    #6144              ; never_read_1
 8879 ed60        std    0, s
-887B ccab62      ldd    #-21662
+887B ccab62      ldd    #-21662            ; "1"
 887E 3406        pshs   a, b
 8880 ec62        ldd    2, s
 8882 3406        pshs   a, b
 8884 bd318e      jsr    f_from_text
 8887 3264        leas   4, s
-8889 cc1804      ldd    #6148
+8889 cc1804      ldd    #6148              ; f_two
 888C ed60        std    0, s
-888E ccab64      ldd    #-21660
+888E ccab64      ldd    #-21660            ; "2"
 8891 3406        pshs   a, b
 8893 ec62        ldd    2, s
 8895 3406        pshs   a, b
 8897 bd318e      jsr    f_from_text
 889A 3264        leas   4, s
-889C b61199      lda    $1199
+889C b61199      lda    special_type10
 889F 8100        cmpa   #0
 88A1 10270029    lbeq   $88ce
-88A5 cc122c      ldd    #4652
+88A5 cc122c      ldd    #4652              ; set_min_x
 88A8 ed60        std    0, s
-88AA ccab66      ldd    #-21658
+88AA ccab66      ldd    #-21658            ; "-999"
 88AD 3406        pshs   a, b
 88AF ec62        ldd    2, s
 88B1 3406        pshs   a, b
 88B3 bd318e      jsr    f_from_text
 88B6 3264        leas   4, s
-88B8 cc1234      ldd    #4660
+88B8 cc1234      ldd    #4660              ; set_min_y
 88BB ed60        std    0, s
-88BD ccab6b      ldd    #-21653
+88BD ccab6b      ldd    #-21653            ; "-999"
 88C0 3406        pshs   a, b
 88C2 ec62        ldd    2, s
 88C4 3406        pshs   a, b
@@ -9929,98 +9930,98 @@ L87D8:
 88C9 3264        leas   4, s
 88CB 7e88f4      jmp    $88f4
 L88CE:
-88CE cc122c      ldd    #4652
+88CE cc122c      ldd    #4652              ; set_min_x
 88D1 ed60        std    0, s
-88D3 ccab70      ldd    #-21648
+88D3 ccab70      ldd    #-21648            ; "-99"
 88D6 3406        pshs   a, b
 88D8 ec62        ldd    2, s
 88DA 3406        pshs   a, b
 88DC bd318e      jsr    f_from_text
 88DF 3264        leas   4, s
-88E1 cc1234      ldd    #4660
+88E1 cc1234      ldd    #4660              ; set_min_y
 88E4 ed60        std    0, s
-88E6 ccab74      ldd    #-21644
+88E6 ccab74      ldd    #-21644            ; "-99"
 88E9 3406        pshs   a, b
 88EB ec62        ldd    2, s
 88ED 3406        pshs   a, b
 88EF bd318e      jsr    f_from_text
 88F2 3264        leas   4, s
 L88F4:
-88F4 cc1230      ldd    #4656
+88F4 cc1230      ldd    #4656              ; max_x
 88F7 ed60        std    0, s
-88F9 ccab78      ldd    #-21640
+88F9 ccab78      ldd    #-21640            ; "999.0"
 88FC 3406        pshs   a, b
 88FE ec62        ldd    2, s
 8900 3406        pshs   a, b
 8902 bd318e      jsr    f_from_text
 8905 3264        leas   4, s
-8907 cc1238      ldd    #4664
+8907 cc1238      ldd    #4664              ; max_y
 890A ed60        std    0, s
-890C ccab7e      ldd    #-21634
+890C ccab7e      ldd    #-21634            ; "999.0"
 890F 3406        pshs   a, b
 8911 ec62        ldd    2, s
 8913 3406        pshs   a, b
 8915 bd318e      jsr    f_from_text
 8918 3264        leas   4, s
-891A cc123c      ldd    #4668
+891A cc123c      ldd    #4668              ; min_z
 891D ed60        std    0, s
-891F ccab84      ldd    #-21628
+891F ccab84      ldd    #-21628            ; "-99"
 8922 3406        pshs   a, b
 8924 ec62        ldd    2, s
 8926 3406        pshs   a, b
 8928 bd318e      jsr    f_from_text
 892B 3264        leas   4, s
-892D cc1240      ldd    #4672
+892D cc1240      ldd    #4672              ; max_z
 8930 ed60        std    0, s
-8932 ccab88      ldd    #-21624
+8932 ccab88      ldd    #-21624            ; "999.0"
 8935 3406        pshs   a, b
 8937 ec62        ldd    2, s
 8939 3406        pshs   a, b
 893B bd318e      jsr    f_from_text
 893E 3264        leas   4, s
-8940 cc1244      ldd    #4676
+8940 cc1244      ldd    #4676              ; min_r
 8943 ed60        std    0, s
-8945 ccab8e      ldd    #-21618
+8945 ccab8e      ldd    #-21618            ; "0"
 8948 3406        pshs   a, b
 894A ec62        ldd    2, s
 894C 3406        pshs   a, b
 894E bd318e      jsr    f_from_text
 8951 3264        leas   4, s
-8953 cc1248      ldd    #4680
+8953 cc1248      ldd    #4680              ; max_r
 8956 ed60        std    0, s
-8958 ccab90      ldd    #-21616
+8958 ccab90      ldd    #-21616            ; "999.0"
 895B 3406        pshs   a, b
 895D ec62        ldd    2, s
 895F 3406        pshs   a, b
 8961 bd318e      jsr    f_from_text
 8964 3264        leas   4, s
-8966 cc124c      ldd    #4684
+8966 cc124c      ldd    #4684              ; never_read_min_tilt
 8969 ed60        std    0, s
-896B ccab96      ldd    #-21610
+896B ccab96      ldd    #-21610            ; "-10"
 896E 3406        pshs   a, b
 8970 ec62        ldd    2, s
 8972 3406        pshs   a, b
 8974 bd318e      jsr    f_from_text
 8977 3264        leas   4, s
-8979 cc1250      ldd    #4688
+8979 cc1250      ldd    #4688              ; never_read_max_tilt
 897C ed60        std    0, s
-897E ccab9a      ldd    #-21606
+897E ccab9a      ldd    #-21606            ; "999.0"
 8981 3406        pshs   a, b
 8983 ec62        ldd    2, s
 8985 3406        pshs   a, b
 8987 bd318e      jsr    f_from_text
 898A 3264        leas   4, s
-898C cc1258      ldd    #4696
+898C cc1258      ldd    #4696              ; tolerance_text_value
 898F ed60        std    0, s
-8991 ccaba0      ldd    #-21600
+8991 ccaba0      ldd    #-21600            ; "0.0011"
 8994 3406        pshs   a, b
 8996 ec62        ldd    2, s
 8998 3406        pshs   a, b
 899A bd318e      jsr    f_from_text
 899D 3264        leas   4, s
-899F cc1868      ldd    #6248
+899F cc1868      ldd    #6248              ; tolerance_zr
 89A2 ed60        std    0, s
-89A4 ccaba7      ldd    #-21593
+89A4 ccaba7      ldd    #-21593            ; "0.01"
 89A7 3406        pshs   a, b
 89A9 ec62        ldd    2, s
 89AB 3406        pshs   a, b
@@ -10029,363 +10030,363 @@ L88F4:
 89B2 b61130      lda    third_axis_type
 89B5 8102        cmpa   #2
 89B7 10260013    lbne   $89ce
-89BB cc1868      ldd    #6248
+89BB cc1868      ldd    #6248              ; tolerance_zr
 89BE ed60        std    0, s
-89C0 ccabac      ldd    #-21588
+89C0 ccabac      ldd    #-21588            ; "0.1"
 89C3 3406        pshs   a, b
 89C5 ec62        ldd    2, s
 89C7 3406        pshs   a, b
 89C9 bd318e      jsr    f_from_text
 89CC 3264        leas   4, s
 L89CE:
-89CE cc1798      ldd    #6040
+89CE cc1798      ldd    #6040              ; offset_max
 89D1 ed60        std    0, s
-89D3 ccabb0      ldd    #-21584
+89D3 ccabb0      ldd    #-21584            ; "1000000"
 89D6 3406        pshs   a, b
 89D8 ec62        ldd    2, s
 89DA 3406        pshs   a, b
 89DC bd318e      jsr    f_from_text
 89DF 3264        leas   4, s
-89E1 cc18a4      ldd    #6308
+89E1 cc18a4      ldd    #6308              ; f_thousand
 89E4 ed60        std    0, s
-89E6 ccabb8      ldd    #-21576
+89E6 ccabb8      ldd    #-21576            ; "1000"
 89E9 3406        pshs   a, b
 89EB ec62        ldd    2, s
 89ED 3406        pshs   a, b
 89EF bd318e      jsr    f_from_text
 89F2 3264        leas   4, s
-89F4 cc1874      ldd    #6260
+89F4 cc1874      ldd    #6260              ; never_read_00005
 89F7 ed60        std    0, s
-89F9 ccabbd      ldd    #-21571
+89F9 ccabbd      ldd    #-21571            ; "0.00005"
 89FC 3406        pshs   a, b
 89FE ec62        ldd    2, s
 8A00 3406        pshs   a, b
 8A02 bd318e      jsr    f_from_text
 8A05 3264        leas   4, s
-8A07 cc2d9a      ldd    #11674
+8A07 cc2d9a      ldd    #11674             ; never_read_0_04
 8A0A ed60        std    0, s
-8A0C ccabc5      ldd    #-21563
+8A0C ccabc5      ldd    #-21563            ; "0.04"
 8A0F 3406        pshs   a, b
 8A11 ec62        ldd    2, s
 8A13 3406        pshs   a, b
 8A15 bd318e      jsr    f_from_text
 8A18 3264        leas   4, s
-8A1A cc18a8      ldd    #6312
+8A1A cc18a8      ldd    #6312              ; r_target_shift
 8A1D ed60        std    0, s
-8A1F ccabca      ldd    #-21558
+8A1F ccabca      ldd    #-21558            ; "0.04"
 8A22 3406        pshs   a, b
 8A24 ec62        ldd    2, s
 8A26 3406        pshs   a, b
 8A28 bd318e      jsr    f_from_text
 8A2B 3264        leas   4, s
-8A2D cc1878      ldd    #6264
+8A2D cc1878      ldd    #6264              ; f_ten
 8A30 ed60        std    0, s
-8A32 ccabcf      ldd    #-21553
+8A32 ccabcf      ldd    #-21553            ; "10.0"
 8A35 3406        pshs   a, b
 8A37 ec62        ldd    2, s
 8A39 3406        pshs   a, b
 8A3B bd318e      jsr    f_from_text
 8A3E 3264        leas   4, s
-8A40 cc187c      ldd    #6268
+8A40 cc187c      ldd    #6268              ; never_read_16
 8A43 ed60        std    0, s
-8A45 ccabd4      ldd    #-21548
+8A45 ccabd4      ldd    #-21548            ; "16"
 8A48 3406        pshs   a, b
 8A4A ec62        ldd    2, s
 8A4C 3406        pshs   a, b
 8A4E bd318e      jsr    f_from_text
 8A51 3264        leas   4, s
-8A53 cc18a0      ldd    #6304
+8A53 cc18a0      ldd    #6304              ; never_read_40
 8A56 ed60        std    0, s
-8A58 ccabd7      ldd    #-21545
+8A58 ccabd7      ldd    #-21545            ; "40"
 8A5B 3406        pshs   a, b
 8A5D ec62        ldd    2, s
 8A5F 3406        pshs   a, b
 8A61 bd318e      jsr    f_from_text
 8A64 3264        leas   4, s
-8A66 cc2d9e      ldd    #11678
+8A66 cc2d9e      ldd    #11678             ; never_read_25
 8A69 ed60        std    0, s
-8A6B ccabda      ldd    #-21542
+8A6B ccabda      ldd    #-21542            ; "25"
 8A6E 3406        pshs   a, b
 8A70 ec62        ldd    2, s
 8A72 3406        pshs   a, b
 8A74 bd318e      jsr    f_from_text
 8A77 3264        leas   4, s
-8A79 cc2da2      ldd    #11682
+8A79 cc2da2      ldd    #11682             ; never_read_45
 8A7C ed60        std    0, s
-8A7E ccabdd      ldd    #-21539
+8A7E ccabdd      ldd    #-21539            ; "45"
 8A81 3406        pshs   a, b
 8A83 ec62        ldd    2, s
 8A85 3406        pshs   a, b
 8A87 bd318e      jsr    f_from_text
 8A8A 3264        leas   4, s
-8A8C cc2da6      ldd    #11686
+8A8C cc2da6      ldd    #11686             ; never_read_120
 8A8F ed60        std    0, s
-8A91 ccabe0      ldd    #-21536
+8A91 ccabe0      ldd    #-21536            ; "120"
 8A94 3406        pshs   a, b
 8A96 ec62        ldd    2, s
 8A98 3406        pshs   a, b
 8A9A bd318e      jsr    f_from_text
 8A9D 3264        leas   4, s
-8A9F cc1880      ldd    #6272
+8A9F cc1880      ldd    #6272              ; never_read_1_16
 8AA2 ed60        std    0, s
-8AA4 ccabe4      ldd    #-21532
+8AA4 ccabe4      ldd    #-21532            ; "0.0625"
 8AA7 3406        pshs   a, b
 8AA9 ec62        ldd    2, s
 8AAB 3406        pshs   a, b
 8AAD bd318e      jsr    f_from_text
 8AB0 3264        leas   4, s
-8AB2 cc18b8      ldd    #6328
+8AB2 cc18b8      ldd    #6328              ; never_read_99
 8AB5 ed60        std    0, s
-8AB7 ccabeb      ldd    #-21525
+8AB7 ccabeb      ldd    #-21525            ; "99"
 8ABA 3406        pshs   a, b
 8ABC ec62        ldd    2, s
 8ABE 3406        pshs   a, b
 8AC0 bd318e      jsr    f_from_text
 8AC3 3264        leas   4, s
-8AC5 cc2dc5      ldd    #11717
+8AC5 cc2dc5      ldd    #11717             ; keep_value_999
 8AC8 ed60        std    0, s
-8ACA ccabee      ldd    #-21522
+8ACA ccabee      ldd    #-21522            ; "999"
 8ACD 3406        pshs   a, b
 8ACF ec62        ldd    2, s
 8AD1 3406        pshs   a, b
 8AD3 bd318e      jsr    f_from_text
 8AD6 3264        leas   4, s
-8AD8 cc2e0b      ldd    #11787
+8AD8 cc2e0b      ldd    #11787             ; f_hundred
 8ADB ed60        std    0, s
-8ADD ccabf2      ldd    #-21518
+8ADD ccabf2      ldd    #-21518            ; "100"
 8AE0 3406        pshs   a, b
 8AE2 ec62        ldd    2, s
 8AE4 3406        pshs   a, b
 8AE6 bd318e      jsr    f_from_text
 8AE9 3264        leas   4, s
-8AEB cc2e0f      ldd    #11791
+8AEB cc2e0f      ldd    #11791             ; f_ten_thousand
 8AEE ed60        std    0, s
-8AF0 ccabf6      ldd    #-21514
+8AF0 ccabf6      ldd    #-21514            ; "10000"
 8AF3 3406        pshs   a, b
 8AF5 ec62        ldd    2, s
 8AF7 3406        pshs   a, b
 8AF9 bd318e      jsr    f_from_text
 8AFC 3264        leas   4, s
-8AFE cc1878      ldd    #6264
-8B01 dd02        std    $02
-8B03 cc2e0f      ldd    #11791
+8AFE cc1878      ldd    #6264              ; f_ten
+8B01 dd02        std    $02                ; temp_b
+8B03 cc2e0f      ldd    #11791             ; f_ten_thousand
 8B06 bd3137      jsr    f_mul
-8B09 dd02        std    $02
-8B0B cc2e27      ldd    #11815
-8B0E bd31a9      jsr    $31a9
-8B11 cc2e1b      ldd    #11803
+8B09 dd02        std    $02                ; temp_b
+8B0B cc2e27      ldd    #11815             ; f_hundred_thousand
+8B0E bd31a9      jsr    f_store
+8B11 cc2e1b      ldd    #11803             ; never_read_500
 8B14 ed60        std    0, s
-8B16 ccabfc      ldd    #-21508
+8B16 ccabfc      ldd    #-21508            ; "500"
 8B19 3406        pshs   a, b
 8B1B ec62        ldd    2, s
 8B1D 3406        pshs   a, b
 8B1F bd318e      jsr    f_from_text
 8B22 3264        leas   4, s
-8B24 cc2e1f      ldd    #11807
+8B24 cc2e1f      ldd    #11807             ; never_read_5000
 8B27 ed60        std    0, s
-8B29 ccac00      ldd    #-21504
+8B29 ccac00      ldd    #-21504            ; "5000"
 8B2C 3406        pshs   a, b
 8B2E ec62        ldd    2, s
 8B30 3406        pshs   a, b
 8B32 bd318e      jsr    f_from_text
 8B35 3264        leas   4, s
-8B37 cc2e23      ldd    #11811
+8B37 cc2e23      ldd    #11811             ; never_read_50000
 8B3A ed60        std    0, s
-8B3C ccac05      ldd    #-21499
+8B3C ccac05      ldd    #-21499            ; "50000"
 8B3F 3406        pshs   a, b
 8B41 ec62        ldd    2, s
 8B43 3406        pshs   a, b
 8B45 bd318e      jsr    f_from_text
 8B48 3264        leas   4, s
-8B4A cc2e13      ldd    #11795
+8B4A cc2e13      ldd    #11795             ; f_32767
 8B4D ed60        std    0, s
-8B4F ccac0b      ldd    #-21493
+8B4F ccac0b      ldd    #-21493            ; "32767"
 8B52 3406        pshs   a, b
 8B54 ec62        ldd    2, s
 8B56 3406        pshs   a, b
 8B58 bd318e      jsr    f_from_text
 8B5B 3264        leas   4, s
-8B5D cc1884      ldd    #6276
+8B5D cc1884      ldd    #6276              ; never_read_256
 8B60 ed60        std    0, s
-8B62 ccac11      ldd    #-21487
+8B62 ccac11      ldd    #-21487            ; "256"
 8B65 3406        pshs   a, b
 8B67 ec62        ldd    2, s
 8B69 3406        pshs   a, b
 8B6B bd318e      jsr    f_from_text
 8B6E 3264        leas   4, s
-8B70 cc18bc      ldd    #6332
+8B70 cc18bc      ldd    #6332              ; never_read_360
 8B73 ed60        std    0, s
-8B75 ccac15      ldd    #-21483
+8B75 ccac15      ldd    #-21483            ; "360"
 8B78 3406        pshs   a, b
 8B7A ec62        ldd    2, s
 8B7C 3406        pshs   a, b
 8B7E bd318e      jsr    f_from_text
 8B81 3264        leas   4, s
-8B83 cc1888      ldd    #6280
+8B83 cc1888      ldd    #6280              ; full_turn
 8B86 ed60        std    0, s
-8B88 ccac19      ldd    #-21479
+8B88 ccac19      ldd    #-21479            ; "360"
 8B8B 3406        pshs   a, b
 8B8D ec62        ldd    2, s
 8B8F 3406        pshs   a, b
 8B91 bd318e      jsr    f_from_text
 8B94 3264        leas   4, s
-8B96 cc188c      ldd    #6284
+8B96 cc188c      ldd    #6284              ; counts_per_turn
 8B99 ed60        std    0, s
-8B9B ccac1d      ldd    #-21475
+8B9B ccac1d      ldd    #-21475            ; "4096"
 8B9E 3406        pshs   a, b
 8BA0 ec62        ldd    2, s
 8BA2 3406        pshs   a, b
 8BA4 bd318e      jsr    f_from_text
 8BA7 3264        leas   4, s
-8BA9 cc1890      ldd    #6288
+8BA9 cc1890      ldd    #6288              ; never_read_005
 8BAC ed60        std    0, s
-8BAE ccac22      ldd    #-21470
+8BAE ccac22      ldd    #-21470            ; "0.05"
 8BB1 3406        pshs   a, b
 8BB3 ec62        ldd    2, s
 8BB5 3406        pshs   a, b
 8BB7 bd318e      jsr    f_from_text
 8BBA 3264        leas   4, s
-8BBC cc1894      ldd    #6292
+8BBC cc1894      ldd    #6292              ; never_read_0005
 8BBF ed60        std    0, s
-8BC1 ccac27      ldd    #-21465
+8BC1 ccac27      ldd    #-21465            ; "0.0005"
 8BC4 3406        pshs   a, b
 8BC6 ec62        ldd    2, s
 8BC8 3406        pshs   a, b
 8BCA bd318e      jsr    f_from_text
 8BCD 3264        leas   4, s
-8BCF cc1898      ldd    #6296
+8BCF cc1898      ldd    #6296              ; never_read_m0005
 8BD2 ed60        std    0, s
-8BD4 ccac2e      ldd    #-21458
+8BD4 ccac2e      ldd    #-21458            ; "-0.0005"
 8BD7 3406        pshs   a, b
 8BD9 ec62        ldd    2, s
 8BDB 3406        pshs   a, b
 8BDD bd318e      jsr    f_from_text
 8BE0 3264        leas   4, s
-8BE2 cc12e4      ldd    #4836
+8BE2 cc12e4      ldd    #4836              ; mm_per_count_reference
 8BE5 ed60        std    0, s
-8BE7 ccac36      ldd    #-21450
+8BE7 ccac36      ldd    #-21450            ; "0.00025"
 8BEA 3406        pshs   a, b
 8BEC ec62        ldd    2, s
 8BEE 3406        pshs   a, b
 8BF0 bd318e      jsr    f_from_text
 8BF3 3264        leas   4, s
-8BF5 cc18c0      ldd    #6336
+8BF5 cc18c0      ldd    #6336              ; half_turn
 8BF8 ed60        std    0, s
-8BFA ccac3e      ldd    #-21442
+8BFA ccac3e      ldd    #-21442            ; "180"
 8BFD 3406        pshs   a, b
 8BFF ec62        ldd    2, s
 8C01 3406        pshs   a, b
 8C03 bd318e      jsr    f_from_text
 8C06 3264        leas   4, s
-8C08 cc189c      ldd    #6300
+8C08 cc189c      ldd    #6300              ; f_32768
 8C0B ed60        std    0, s
-8C0D ccac42      ldd    #-21438
+8C0D ccac42      ldd    #-21438            ; "32768"
 8C10 3406        pshs   a, b
 8C12 ec62        ldd    2, s
 8C14 3406        pshs   a, b
 8C16 bd318e      jsr    f_from_text
 8C19 3264        leas   4, s
-8C1B cc18ac      ldd    #6316
+8C1B cc18ac      ldd    #6316              ; never_read_1_5
 8C1E ed60        std    0, s
-8C20 ccac48      ldd    #-21432
+8C20 ccac48      ldd    #-21432            ; "1.5"
 8C23 3406        pshs   a, b
 8C25 ec62        ldd    2, s
 8C27 3406        pshs   a, b
 8C29 bd318e      jsr    f_from_text
 8C2C 3264        leas   4, s
-8C2E cc2e6b      ldd    #11883
+8C2E cc2e6b      ldd    #11883             ; f_0_2
 8C31 ed60        std    0, s
-8C33 ccac4c      ldd    #-21428
+8C33 ccac4c      ldd    #-21428            ; "0.2"
 8C36 3406        pshs   a, b
 8C38 ec62        ldd    2, s
 8C3A 3406        pshs   a, b
 8C3C bd318e      jsr    f_from_text
 8C3F 3264        leas   4, s
-8C41 cc2e6f      ldd    #11887
+8C41 cc2e6f      ldd    #11887             ; f_0_02
 8C44 ed60        std    0, s
-8C46 ccac50      ldd    #-21424
+8C46 ccac50      ldd    #-21424            ; "0.02"
 8C49 3406        pshs   a, b
 8C4B ec62        ldd    2, s
 8C4D 3406        pshs   a, b
 8C4F bd318e      jsr    f_from_text
 8C52 3264        leas   4, s
-8C54 cc1808      ldd    #6152
+8C54 cc1808      ldd    #6152              ; never_read_2000
 8C57 ed60        std    0, s
-8C59 ccac55      ldd    #-21419
+8C59 ccac55      ldd    #-21419            ; "2000"
 8C5C 3406        pshs   a, b
 8C5E ec62        ldd    2, s
 8C60 3406        pshs   a, b
 8C62 bd318e      jsr    f_from_text
 8C65 3264        leas   4, s
-8C67 cc12bc      ldd    #4796
+8C67 cc12bc      ldd    #4796              ; degree_step
 8C6A ed60        std    0, s
-8C6C ccac5a      ldd    #-21414
+8C6C ccac5a      ldd    #-21414            ; "0.18"
 8C6F 3406        pshs   a, b
 8C71 ec62        ldd    2, s
 8C73 3406        pshs   a, b
 8C75 bd318e      jsr    f_from_text
 8C78 3264        leas   4, s
-8C7A cc2e7b      ldd    #11899
+8C7A cc2e7b      ldd    #11899             ; near_ten_high
 8C7D ed60        std    0, s
-8C7F ccac5f      ldd    #-21409
+8C7F ccac5f      ldd    #-21409            ; "10.0002"
 8C82 3406        pshs   a, b
 8C84 ec62        ldd    2, s
 8C86 3406        pshs   a, b
 8C88 bd318e      jsr    f_from_text
 8C8B 3264        leas   4, s
-8C8D cc2e7f      ldd    #11903
+8C8D cc2e7f      ldd    #11903             ; near_ten_low
 8C90 ed60        std    0, s
-8C92 ccac67      ldd    #-21401
+8C92 ccac67      ldd    #-21401            ; "9.9998"
 8C95 3406        pshs   a, b
 8C97 ec62        ldd    2, s
 8C99 3406        pshs   a, b
 8C9B bd318e      jsr    f_from_text
 8C9E 3264        leas   4, s
-8CA0 cc2e83      ldd    #11907
+8CA0 cc2e83      ldd    #11907             ; limit_range3
 8CA3 ed60        std    0, s
-8CA5 ccac6e      ldd    #-21394
+8CA5 ccac6e      ldd    #-21394            ; "0.45"
 8CA8 3406        pshs   a, b
 8CAA ec62        ldd    2, s
 8CAC 3406        pshs   a, b
 8CAE bd318e      jsr    f_from_text
 8CB1 3264        leas   4, s
-8CB3 cc2e87      ldd    #11911
+8CB3 cc2e87      ldd    #11911             ; limit_range2
 8CB6 ed60        std    0, s
-8CB8 ccac73      ldd    #-21389
+8CB8 ccac73      ldd    #-21389            ; "0.1"
 8CBB 3406        pshs   a, b
 8CBD ec62        ldd    2, s
 8CBF 3406        pshs   a, b
 8CC1 bd318e      jsr    f_from_text
 8CC4 3264        leas   4, s
-8CC6 cc2e8b      ldd    #11915
+8CC6 cc2e8b      ldd    #11915             ; factor_range2
 8CC9 ed60        std    0, s
-8CCB ccac77      ldd    #-21385
+8CCB ccac77      ldd    #-21385            ; "460"
 8CCE 3406        pshs   a, b
 8CD0 ec62        ldd    2, s
 8CD2 3406        pshs   a, b
 8CD4 bd318e      jsr    f_from_text
 8CD7 3264        leas   4, s
-8CD9 cc2e8f      ldd    #11919
+8CD9 cc2e8f      ldd    #11919             ; factor_range1
 8CDC ed60        std    0, s
-8CDE ccac7b      ldd    #-21381
+8CDE ccac7b      ldd    #-21381            ; "2100"
 8CE1 3406        pshs   a, b
 8CE3 ec62        ldd    2, s
 8CE5 3406        pshs   a, b
 8CE7 bd318e      jsr    f_from_text
 8CEA 3264        leas   4, s
 8CEC 3264        leas   4, s
-8CEE 39          rts    
+8CEE 39          rts
 
 ; ---- unused_exchange_position (8CEF)  from nowhere
 8CEF 32e8ee      leas   -18, s
 8CF2 bd6c66      jsr    encoder_clear
 8CF5 bd87e7      jsr    restore_position
 8CF8 bd3c5b      jsr    lcd_clear
-8CFB ccac80      ldd    #-21376
+8CFB ccac80      ldd    #-21376            ; "  Move to sample"
 8CFE 3406        pshs   a, b
 8D00 bd3c76      jsr    lcd_line1
 8D03 3262        leas   2, s
-8D05 ccac91      ldd    #-21359
+8D05 ccac91      ldd    #-21359            ; "EXCHANGE position ?"
 8D08 3406        pshs   a, b
 8D0A bd3c8b      jsr    lcd_line2
 8D0D 3262        leas   2, s
@@ -10395,22 +10396,22 @@ L8D12:
 8D12 7e8d0f      jmp    $8d0f
 L8D15:
 8D15 bd3ffe      jsr    get_key_or_serial
-8D18 b62daa      lda    $2daa
+8D18 b62daa      lda    stage_lock_fitted
 8D1B 8100        cmpa   #0
 8D1D 10270026    lbeq   $8d47
 8D21 c680        ldb    #-128
 8D23 b60e00      lda    LIMIT_SWITCHES
-8D26 d702        stb    $02
-8D28 9402        anda   $02
+8D26 d702        stb    $02                ; temp_b
+8D28 9402        anda   $02                ; temp_b
 8D2A 8100        cmpa   #0
 8D2C 1027000d    lbeq   $8d3d
-8D30 ccaca5      ldd    #-21339
+8D30 ccaca5      ldd    #-21339            ; "  STAGELOCK ON  "
 8D33 3406        pshs   a, b
 8D35 bd3c76      jsr    lcd_line1
 8D38 3262        leas   2, s
 8D3A 7e8d47      jmp    $8d47
 L8D3D:
-8D3D ccacb6      ldd    #-21322
+8D3D ccacb6      ldd    #-21322            ; "  Move to sample"
 8D40 3406        pshs   a, b
 8D42 bd3c76      jsr    lcd_line1
 8D45 3262        leas   2, s
@@ -10426,59 +10427,59 @@ L8D47:
 L8D5D:
 8D5D 7e8d12      jmp    $8d12
 L8D60:
-8D60 b62daa      lda    $2daa
+8D60 b62daa      lda    stage_lock_fitted
 8D63 8100        cmpa   #0
 8D65 10270012    lbeq   $8d7b
 8D69 c680        ldb    #-128
 8D6B b60e00      lda    LIMIT_SWITCHES
-8D6E d702        stb    $02
-8D70 9402        anda   $02
+8D6E d702        stb    $02                ; temp_b
+8D70 9402        anda   $02                ; temp_b
 8D72 8100        cmpa   #0
 8D74 10270003    lbeq   $8d7b
 8D78 7e8eed      jmp    $8eed
 L8D7B:
-8D7B bd6cce      jsr    $6cce
+8D7B bd6cce      jsr    lcd_clear_all
 8D7E b61100      lda    command
 8D81 810d        cmpa   #13
 8D83 10260166    lbne   $8eed
-8D87 cc125c      ldd    #4700
-8D8A dd02        std    $02
-8D8C cc17bc      ldd    #6076
-8D8F bd31a9      jsr    $31a9
-8D92 cc126c      ldd    #4716
-8D95 dd02        std    $02
-8D97 cc17c0      ldd    #6080
-8D9A bd31a9      jsr    $31a9
+8D87 cc125c      ldd    #4700              ; pos_x
+8D8A dd02        std    $02                ; temp_b
+8D8C cc17bc      ldd    #6076              ; move_x
+8D8F bd31a9      jsr    f_store
+8D92 cc126c      ldd    #4716              ; pos_y
+8D95 dd02        std    $02                ; temp_b
+8D97 cc17c0      ldd    #6080              ; move_y
+8D9A bd31a9      jsr    f_store
 8D9D b61130      lda    third_axis_type
 8DA0 8102        cmpa   #2
 8DA2 1026000e    lbne   $8db4
-8DA6 cc128c      ldd    #4748
-8DA9 dd02        std    $02
-8DAB cc17c4      ldd    #6084
-8DAE bd31a9      jsr    $31a9
+8DA6 cc128c      ldd    #4748              ; pos_r_second
+8DA9 dd02        std    $02                ; temp_b
+8DAB cc17c4      ldd    #6084              ; move_zr
+8DAE bd31a9      jsr    f_store
 8DB1 7e8dbf      jmp    $8dbf
 L8DB4:
-8DB4 cc191c      ldd    #6428
-8DB7 dd02        std    $02
-8DB9 cc17c4      ldd    #6084
-8DBC bd31a9      jsr    $31a9
+8DB4 cc191c      ldd    #6428              ; exchange_z
+8DB7 dd02        std    $02                ; temp_b
+8DB9 cc17c4      ldd    #6084              ; move_zr
+8DBC bd31a9      jsr    f_store
 L8DBF:
 8DBF fc11e2      ldd    axes_type
 8DC2 10830004    cmpd   #4
 8DC6 1026000b    lbne   $8dd5
-8DCA cc1924      ldd    #6436
-8DCD dd02        std    $02
-8DCF cc17c4      ldd    #6084
-8DD2 bd31a9      jsr    $31a9
+8DCA cc1924      ldd    #6436              ; exchange_tilt
+8DCD dd02        std    $02                ; temp_b
+8DCF cc17c4      ldd    #6084              ; move_zr
+8DD2 bd31a9      jsr    f_store
 L8DD5:
-8DD5 cc128c      ldd    #4748
-8DD8 dd02        std    $02
-8DDA cc17c8      ldd    #6088
-8DDD bd31a9      jsr    $31a9
-8DE0 cc1924      ldd    #6436
-8DE3 dd02        std    $02
-8DE5 cc17cc      ldd    #6092
-8DE8 bd31a9      jsr    $31a9
+8DD5 cc128c      ldd    #4748              ; pos_r_second
+8DD8 dd02        std    $02                ; temp_b
+8DDA cc17c8      ldd    #6088              ; move_r_second
+8DDD bd31a9      jsr    f_store
+8DE0 cc1924      ldd    #6436              ; exchange_tilt
+8DE3 dd02        std    $02                ; temp_b
+8DE5 cc17cc      ldd    #6092              ; move_axis5
+8DE8 bd31a9      jsr    f_store
 8DEB cc0003      ldd    #3
 8DEE ed6c        std    12, s
 L8DF0:
@@ -10493,75 +10494,75 @@ L8DFD:
 8E04 7e8df0      jmp    $8df0
 L8E07:
 8E07 ec6c        ldd    12, s
-8E09 108e118e    ldy    #4494
+8E09 108e118e    ldy    #4494              ; axis_wanted
 8E0D a6ab        lda    d, y
 8E0F a76e        sta    14, s
 8E11 ec6c        ldd    12, s
-8E13 58          lslb   
-8E14 49          rola   
+8E13 58          lslb
+8E14 49          rola
 8E15 3160        leay   0, s
 8E17 31ab        leay   d, y
 8E19 1f20        tfr    y, d
-8E1B dd02        std    $02
+8E1B dd02        std    $02                ; temp_b
 8E1D a66e        lda    14, s
 8E1F 1f89        tfr    a, b
-8E21 1d          sex    
-8E22 ed9f1002    std    [$1002]
+8E21 1d          sex
+8E22 ed9f1002    std    [temp_b]
 8E26 ec6c        ldd    12, s
-8E28 c3118e      addd   #4494
-8E2B dd02        std    $02
+8E28 c3118e      addd   #4494              ; axis_wanted
+8E2B dd02        std    $02                ; temp_b
 8E2D 8601        lda    #1
-8E2F a79f1002    sta    [$1002]
+8E2F a79f1002    sta    [temp_b]
 8E33 7e8dfd      jmp    $8dfd
 L8E36:
 8E36 8602        lda    #2
 8E38 1f89        tfr    a, b
-8E3A 1d          sex    
+8E3A 1d          sex
 8E3B 3406        pshs   a, b
 8E3D bd7514      jsr    move_axes
 8E40 3262        leas   2, s
-8E42 cc1914      ldd    #6420
-8E45 dd02        std    $02
-8E47 cc17bc      ldd    #6076
-8E4A bd31a9      jsr    $31a9
-8E4D cc1918      ldd    #6424
-8E50 dd02        std    $02
-8E52 cc17c0      ldd    #6080
-8E55 bd31a9      jsr    $31a9
+8E42 cc1914      ldd    #6420              ; exchange_x
+8E45 dd02        std    $02                ; temp_b
+8E47 cc17bc      ldd    #6076              ; move_x
+8E4A bd31a9      jsr    f_store
+8E4D cc1918      ldd    #6424              ; exchange_y
+8E50 dd02        std    $02                ; temp_b
+8E52 cc17c0      ldd    #6080              ; move_y
+8E55 bd31a9      jsr    f_store
 8E58 b61130      lda    third_axis_type
 8E5B 8102        cmpa   #2
 8E5D 1026000e    lbne   $8e6f
-8E61 cc1920      ldd    #6432
-8E64 dd02        std    $02
-8E66 cc17c4      ldd    #6084
-8E69 bd31a9      jsr    $31a9
+8E61 cc1920      ldd    #6432              ; exchange_r
+8E64 dd02        std    $02                ; temp_b
+8E66 cc17c4      ldd    #6084              ; move_zr
+8E69 bd31a9      jsr    f_store
 8E6C 7e8e93      jmp    $8e93
 L8E6F:
 8E6F fc11e2      ldd    axes_type
 8E72 10830004    cmpd   #4
 8E76 1026000e    lbne   $8e88
-8E7A cc1924      ldd    #6436
-8E7D dd02        std    $02
-8E7F cc17c4      ldd    #6084
-8E82 bd31a9      jsr    $31a9
+8E7A cc1924      ldd    #6436              ; exchange_tilt
+8E7D dd02        std    $02                ; temp_b
+8E7F cc17c4      ldd    #6084              ; move_zr
+8E82 bd31a9      jsr    f_store
 8E85 7e8e93      jmp    $8e93
 L8E88:
-8E88 cc191c      ldd    #6428
-8E8B dd02        std    $02
-8E8D cc17c4      ldd    #6084
-8E90 bd31a9      jsr    $31a9
+8E88 cc191c      ldd    #6428              ; exchange_z
+8E8B dd02        std    $02                ; temp_b
+8E8D cc17c4      ldd    #6084              ; move_zr
+8E90 bd31a9      jsr    f_store
 L8E93:
-8E93 cc1920      ldd    #6432
-8E96 dd02        std    $02
-8E98 cc17c8      ldd    #6088
-8E9B bd31a9      jsr    $31a9
-8E9E cc1924      ldd    #6436
-8EA1 dd02        std    $02
-8EA3 cc17cc      ldd    #6092
-8EA6 bd31a9      jsr    $31a9
+8E93 cc1920      ldd    #6432              ; exchange_r
+8E96 dd02        std    $02                ; temp_b
+8E98 cc17c8      ldd    #6088              ; move_r_second
+8E9B bd31a9      jsr    f_store
+8E9E cc1924      ldd    #6436              ; exchange_tilt
+8EA1 dd02        std    $02                ; temp_b
+8EA3 cc17cc      ldd    #6092              ; move_axis5
+8EA6 bd31a9      jsr    f_store
 8EA9 8602        lda    #2
 8EAB 1f89        tfr    a, b
-8EAD 1d          sex    
+8EAD 1d          sex
 8EAE 3406        pshs   a, b
 8EB0 bd7514      jsr    move_axes
 8EB3 3262        leas   2, s
@@ -10579,24 +10580,24 @@ L8EC7:
 8ECE 7e8eba      jmp    $8eba
 L8ED1:
 8ED1 ec6c        ldd    12, s
-8ED3 58          lslb   
-8ED4 49          rola   
+8ED3 58          lslb
+8ED4 49          rola
 8ED5 3160        leay   0, s
 8ED7 ecab        ldd    d, y
 8ED9 ed6e        std    14, s
 8EDB ec6c        ldd    12, s
-8EDD c3118e      addd   #4494
-8EE0 dd02        std    $02
+8EDD c3118e      addd   #4494              ; axis_wanted
+8EE0 dd02        std    $02                ; temp_b
 8EE2 ec6e        ldd    14, s
 8EE4 1f98        tfr    b, a
-8EE6 a79f1002    sta    [$1002]
+8EE6 a79f1002    sta    [temp_b]
 8EEA 7e8ec7      jmp    $8ec7
 L8EED:
-8EED bd6cce      jsr    $6cce
+8EED bd6cce      jsr    lcd_clear_all
 8EF0 32e812      leas   18, s
-8EF3 39          rts    
+8EF3 39          rts
 
-; ---- sub_8EF4 (8EF4)  from 9DBF
+; ---- load_automag_table (8EF4)  from 9DBF
 8EF4 327a        leas   -6, s
 8EF6 cc0000      ldd    #0
 8EF9 ed60        std    0, s
@@ -10612,16 +10613,16 @@ L8F08:
 8F0F 7e8efb      jmp    $8efb
 L8F12:
 8F12 ec60        ldd    0, s
-8F14 58          lslb   
-8F15 49          rola   
-8F16 58          lslb   
-8F17 49          rola   
-8F18 c32e2b      addd   #11819
+8F14 58          lslb
+8F15 49          rola
+8F16 58          lslb
+8F17 49          rola
+8F18 c32e2b      addd   #11819             ; automag_speeds
 8F1B ed62        std    2, s
 8F1D ec60        ldd    0, s
-8F1F 58          lslb   
-8F20 49          rola   
-8F21 108ead15    ldy    #-21227
+8F1F 58          lslb
+8F20 49          rola
+8F21 108ead15    ldy    #-21227            ; AUTOMAG_SPEED_TEXTS
 8F25 ecab        ldd    d, y
 8F27 3406        pshs   a, b
 8F29 ec64        ldd    4, s
@@ -10631,29 +10632,29 @@ L8F12:
 8F32 7e8f08      jmp    $8f08
 L8F35:
 8F35 3266        leas   6, s
-8F37 39          rts    
+8F37 39          rts
 
-; ---- sub_8F38 (8F38)  from nowhere
+; ---- unused_automag_speed_old (8F38)  from nowhere
 8F38 3270        leas   -16, s
-8F3A bd95d1      jsr    $95d1
-8F3D cc1132      ldd    #4402
+8F3A bd95d1      jsr    magnification_to_text
+8F3D cc1132      ldd    #4402              ; text_buffer
 8F40 3406        pshs   a, b
 8F42 cc0001      ldd    #1
 8F45 3406        pshs   a, b
 8F47 bd3b63      jsr    lcd_text_at
 8F4A 3264        leas   4, s
-8F4C cc2e13      ldd    #11795
-8F4F dd02        std    $02
-8F51 cc2e07      ldd    #11783
-8F54 bd317b      jsr    $317b
+8F4C cc2e13      ldd    #11795             ; f_32767
+8F4F dd02        std    $02                ; temp_b
+8F51 cc2e07      ldd    #11783             ; magnification
+8F54 bd317b      jsr    f_compare
 8F57 102f000b    lble   $8f66
-8F5B cc2e13      ldd    #11795
-8F5E bd31e8      jsr    $31e8
+8F5B cc2e13      ldd    #11795             ; f_32767
+8F5E bd31e8      jsr    f_to_int
 8F61 ed64        std    4, s
 8F63 7e8f6e      jmp    $8f6e
 L8F66:
-8F66 cc2e07      ldd    #11783
-8F69 bd31e8      jsr    $31e8
+8F66 cc2e07      ldd    #11783             ; magnification
+8F69 bd31e8      jsr    f_to_int
 8F6C ed64        std    4, s
 L8F6E:
 8F6E cc0000      ldd    #0
@@ -10670,9 +10671,9 @@ L8F80:
 8F87 7e8f73      jmp    $8f73
 L8F8A:
 8F8A ec66        ldd    6, s
-8F8C 58          lslb   
-8F8D 49          rola   
-8F8E 108eacc7    ldy    #-21305
+8F8C 58          lslb
+8F8D 49          rola
+8F8E 108eacc7    ldy    #-21305            ; AUTOMAG_MAGNIFICATIONS
 8F92 ecab        ldd    d, y
 8F94 ed68        std    8, s
 8F96 ec64        ldd    4, s
@@ -10683,95 +10684,95 @@ L8FA2:
 8FA2 7e8f80      jmp    $8f80
 L8FA5:
 8FA5 ec66        ldd    6, s
-8FA7 58          lslb   
-8FA8 49          rola   
-8FA9 108eacc7    ldy    #-21305
+8FA7 58          lslb
+8FA8 49          rola
+8FA9 108eacc7    ldy    #-21305            ; AUTOMAG_MAGNIFICATIONS
 8FAD ecab        ldd    d, y
-8FAF bd31c6      jsr    $31c6
-8FB2 dd02        std    $02
-8FB4 cc2e63      ldd    #11875
-8FB7 bd31a9      jsr    $31a9
+8FAF bd31c6      jsr    f_from_int
+8FB2 dd02        std    $02                ; temp_b
+8FB4 cc2e63      ldd    #11875             ; mag_upper
+8FB7 bd31a9      jsr    f_store
 8FBA ec66        ldd    6, s
 8FBC 830001      subd   #1
-8FBF 58          lslb   
-8FC0 49          rola   
-8FC1 108eacc7    ldy    #-21305
+8FBF 58          lslb
+8FC0 49          rola
+8FC1 108eacc7    ldy    #-21305            ; AUTOMAG_MAGNIFICATIONS
 8FC5 ecab        ldd    d, y
-8FC7 bd31c6      jsr    $31c6
-8FCA dd02        std    $02
-8FCC cc2e67      ldd    #11879
-8FCF bd31a9      jsr    $31a9
+8FC7 bd31c6      jsr    f_from_int
+8FCA dd02        std    $02                ; temp_b
+8FCC cc2e67      ldd    #11879             ; mag_lower
+8FCF bd31a9      jsr    f_store
 8FD2 ec66        ldd    6, s
-8FD4 58          lslb   
-8FD5 49          rola   
-8FD6 58          lslb   
-8FD7 49          rola   
-8FD8 c32e2b      addd   #11819
-8FDB dd02        std    $02
-8FDD cc2e5b      ldd    #11867
-8FE0 bd31a9      jsr    $31a9
+8FD4 58          lslb
+8FD5 49          rola
+8FD6 58          lslb
+8FD7 49          rola
+8FD8 c32e2b      addd   #11819             ; automag_speeds
+8FDB dd02        std    $02                ; temp_b
+8FDD cc2e5b      ldd    #11867             ; speed_at_upper
+8FE0 bd31a9      jsr    f_store
 8FE3 ec66        ldd    6, s
 8FE5 830001      subd   #1
-8FE8 58          lslb   
-8FE9 49          rola   
-8FEA 58          lslb   
-8FEB 49          rola   
-8FEC c32e2b      addd   #11819
-8FEF dd02        std    $02
-8FF1 cc2e5f      ldd    #11871
-8FF4 bd31a9      jsr    $31a9
+8FE8 58          lslb
+8FE9 49          rola
+8FEA 58          lslb
+8FEB 49          rola
+8FEC c32e2b      addd   #11819             ; automag_speeds
+8FEF dd02        std    $02                ; temp_b
+8FF1 cc2e5f      ldd    #11871             ; speed_at_lower
+8FF4 bd31a9      jsr    f_store
 8FF7 ec64        ldd    4, s
 8FF9 10830064    cmpd   #100
 8FFD 102c000e    lbge   $900f
-9001 cc2e5b      ldd    #11867
-9004 dd02        std    $02
-9006 cc2e73      ldd    #11891
-9009 bd31a9      jsr    $31a9
+9001 cc2e5b      ldd    #11867             ; speed_at_upper
+9004 dd02        std    $02                ; temp_b
+9006 cc2e73      ldd    #11891             ; automag_speed_value
+9009 bd31a9      jsr    f_store
 900C 7e9080      jmp    $9080
 L900F:
 900F ec64        ldd    4, s
 9011 10837530    cmpd   #30000
 9015 102f000e    lble   $9027
-9019 cc2e57      ldd    #11863
-901C dd02        std    $02
-901E cc2e73      ldd    #11891
-9021 bd31a9      jsr    $31a9
+9019 cc2e57      ldd    #11863             ; automag_speed_last
+901C dd02        std    $02                ; temp_b
+901E cc2e73      ldd    #11891             ; automag_speed_value
+9021 bd31a9      jsr    f_store
 9024 7e9080      jmp    $9080
 L9027:
-9027 cc2e5f      ldd    #11871
-902A dd02        std    $02
-902C cc2e5b      ldd    #11867
+9027 cc2e5f      ldd    #11871             ; speed_at_lower
+902A dd02        std    $02                ; temp_b
+902C cc2e5b      ldd    #11867             ; speed_at_upper
 902F bd3126      jsr    f_sub
-9032 dd02        std    $02
+9032 dd02        std    $02                ; temp_b
 9034 1f40        tfr    s, d
 9036 c30008      addd   #8
-9039 bd31a9      jsr    $31a9
-903C cc2e63      ldd    #11875
-903F dd02        std    $02
-9041 cc2e07      ldd    #11783
+9039 bd31a9      jsr    f_store
+903C cc2e63      ldd    #11875             ; mag_upper
+903F dd02        std    $02                ; temp_b
+9041 cc2e07      ldd    #11783             ; magnification
 9044 bd3126      jsr    f_sub
-9047 dd02        std    $02
+9047 dd02        std    $02                ; temp_b
 9049 1f40        tfr    s, d
 904B c30008      addd   #8
 904E bd3137      jsr    f_mul
-9051 dd02        std    $02
+9051 dd02        std    $02                ; temp_b
 9053 1f40        tfr    s, d
 9055 c30008      addd   #8
-9058 bd31a9      jsr    $31a9
-905B cc2e63      ldd    #11875
-905E dd02        std    $02
-9060 cc2e67      ldd    #11879
+9058 bd31a9      jsr    f_store
+905B cc2e63      ldd    #11875             ; mag_upper
+905E dd02        std    $02                ; temp_b
+9060 cc2e67      ldd    #11879             ; mag_lower
 9063 bd3126      jsr    f_sub
-9066 dd02        std    $02
+9066 dd02        std    $02                ; temp_b
 9068 1f40        tfr    s, d
 906A c30008      addd   #8
 906D bd3154      jsr    f_div
-9070 dd02        std    $02
-9072 cc2e5b      ldd    #11867
+9070 dd02        std    $02                ; temp_b
+9072 cc2e5b      ldd    #11867             ; speed_at_upper
 9075 bd3126      jsr    f_sub
-9078 dd02        std    $02
-907A cc2e73      ldd    #11891
-907D bd31a9      jsr    $31a9
+9078 dd02        std    $02                ; temp_b
+907A cc2e73      ldd    #11891             ; automag_speed_value
+907D bd31a9      jsr    f_store
 L9080:
 9080 cc0002      ldd    #2
 9083 3406        pshs   a, b
@@ -10779,124 +10780,124 @@ L9080:
 9088 3406        pshs   a, b
 908A bd31a0      jsr    f_to_text
 908D 3264        leas   4, s
-908F cc2e73      ldd    #11891
+908F cc2e73      ldd    #11891             ; automag_speed_value
 9092 ed68        std    8, s
-9094 cc1132      ldd    #4402
+9094 cc1132      ldd    #4402              ; text_buffer
 9097 3406        pshs   a, b
 9099 ec6a        ldd    10, s
 909B 3406        pshs   a, b
-909D bd3197      jsr    $3197
+909D bd3197      jsr    f_print
 90A0 3264        leas   4, s
-90A2 cc1132      ldd    #4402
+90A2 cc1132      ldd    #4402              ; text_buffer
 90A5 3406        pshs   a, b
 90A7 cc0009      ldd    #9
 90AA 3406        pshs   a, b
 90AC bd3b63      jsr    lcd_text_at
 90AF 3264        leas   4, s
-90B1 cc2e6b      ldd    #11883
-90B4 dd02        std    $02
-90B6 cc2e73      ldd    #11891
-90B9 bd317b      jsr    $317b
+90B1 cc2e6b      ldd    #11883             ; f_0_2
+90B4 dd02        std    $02                ; temp_b
+90B6 cc2e73      ldd    #11891             ; automag_speed_value
+90B9 bd317b      jsr    f_compare
 90BC 102d001b    lblt   $90db
 90C0 cc0003      ldd    #3
 90C3 ed60        std    0, s
-90C5 cc2e0b      ldd    #11787
-90C8 dd02        std    $02
-90CA cc2e73      ldd    #11891
+90C5 cc2e0b      ldd    #11787             ; f_hundred
+90C8 dd02        std    $02                ; temp_b
+90CA cc2e73      ldd    #11891             ; automag_speed_value
 90CD bd3137      jsr    f_mul
-90D0 dd02        std    $02
-90D2 cc17a4      ldd    #6052
-90D5 bd31a9      jsr    $31a9
+90D0 dd02        std    $02                ; temp_b
+90D2 cc17a4      ldd    #6052              ; float_value
+90D5 bd31a9      jsr    f_store
 90D8 7e911d      jmp    $911d
 L90DB:
-90DB cc2e6f      ldd    #11887
-90DE dd02        std    $02
-90E0 cc2e73      ldd    #11891
-90E3 bd317b      jsr    $317b
+90DB cc2e6f      ldd    #11887             ; f_0_02
+90DE dd02        std    $02                ; temp_b
+90E0 cc2e73      ldd    #11891             ; automag_speed_value
+90E3 bd317b      jsr    f_compare
 90E6 102d001b    lblt   $9105
 90EA cc0002      ldd    #2
 90ED ed60        std    0, s
-90EF cc18a4      ldd    #6308
-90F2 dd02        std    $02
-90F4 cc2e73      ldd    #11891
+90EF cc18a4      ldd    #6308              ; f_thousand
+90F2 dd02        std    $02                ; temp_b
+90F4 cc2e73      ldd    #11891             ; automag_speed_value
 90F7 bd3137      jsr    f_mul
-90FA dd02        std    $02
-90FC cc17a4      ldd    #6052
-90FF bd31a9      jsr    $31a9
+90FA dd02        std    $02                ; temp_b
+90FC cc17a4      ldd    #6052              ; float_value
+90FF bd31a9      jsr    f_store
 9102 7e911d      jmp    $911d
 L9105:
 9105 cc0001      ldd    #1
 9108 ed60        std    0, s
-910A cc2e0f      ldd    #11791
-910D dd02        std    $02
-910F cc2e73      ldd    #11891
+910A cc2e0f      ldd    #11791             ; f_ten_thousand
+910D dd02        std    $02                ; temp_b
+910F cc2e73      ldd    #11891             ; automag_speed_value
 9112 bd3137      jsr    f_mul
-9115 dd02        std    $02
-9117 cc17a4      ldd    #6052
-911A bd31a9      jsr    $31a9
+9115 dd02        std    $02                ; temp_b
+9117 cc17a4      ldd    #6052              ; float_value
+911A bd31a9      jsr    f_store
 L911D:
-911D cc17a4      ldd    #6052
-9120 bd31e8      jsr    $31e8
+911D cc17a4      ldd    #6052              ; float_value
+9120 bd31e8      jsr    f_to_int
 9123 ed62        std    2, s
 9125 b61180      lda    xy_range
 9128 8101        cmpa   #1
 912A 1026001c    lbne   $914a
 912E cc0005      ldd    #5
-9131 dd02        std    $02
+9131 dd02        std    $02                ; temp_b
 9133 ec62        ldd    2, s
-9135 bda45b      jsr    $a45b
+9135 bda45b      jsr    int_mul
 9138 ed68        std    8, s
 913A cc000a      ldd    #10
-913D dd02        std    $02
+913D dd02        std    $02                ; temp_b
 913F ec68        ldd    8, s
-9141 bda4b7      jsr    $a4b7
-9144 fd2dff      std    $2dff
+9141 bda4b7      jsr    int_div
+9144 fd2dff      std    automag_percent
 9147 7e9174      jmp    $9174
 L914A:
 914A b61180      lda    xy_range
 914D 8102        cmpa   #2
 914F 1026001c    lbne   $916f
 9153 cc0007      ldd    #7
-9156 dd02        std    $02
+9156 dd02        std    $02                ; temp_b
 9158 ec62        ldd    2, s
-915A bda45b      jsr    $a45b
+915A bda45b      jsr    int_mul
 915D ed68        std    8, s
 915F cc000a      ldd    #10
-9162 dd02        std    $02
+9162 dd02        std    $02                ; temp_b
 9164 ec68        ldd    8, s
-9166 bda4b7      jsr    $a4b7
-9169 fd2dff      std    $2dff
+9166 bda4b7      jsr    int_div
+9169 fd2dff      std    automag_percent
 916C 7e9174      jmp    $9174
 L916F:
 916F ec62        ldd    2, s
-9171 fd2dff      std    $2dff
+9171 fd2dff      std    automag_percent
 L9174:
-9174 fc2dff      ldd    $2dff
+9174 fc2dff      ldd    automag_percent
 9177 10830014    cmpd   #20
 917B 102e0015    lbgt   $9194
 917F cc000a      ldd    #10
-9182 dd02        std    $02
-9184 fc2dff      ldd    $2dff
-9187 bda45b      jsr    $a45b
-918A fd2dff      std    $2dff
+9182 dd02        std    $02                ; temp_b
+9184 fc2dff      ldd    automag_percent
+9187 bda45b      jsr    int_mul
+918A fd2dff      std    automag_percent
 918D ec60        ldd    0, s
 918F 830001      subd   #1
 9192 ed60        std    0, s
 L9194:
 9194 ec60        ldd    0, s
-9196 fd2df1      std    $2df1
-9199 ccad2d      ldd    #-21203
-919C dd02        std    $02
-919E cc2e07      ldd    #11783
-91A1 bd317b      jsr    $317b
+9196 fd2df1      std    automag_range
+9199 ccad2d      ldd    #-21203            ; K_WRONG_2000_OLD
+919C dd02        std    $02                ; temp_b
+919E cc2e07      ldd    #11783             ; magnification
+91A1 bd317b      jsr    f_compare
 91A4 10270020    lbeq   $91c8
 91A8 c69f        ldb    #-97
 91AA b61104      lda    control_copy
-91AD d702        stb    $02
-91AF 9402        anda   $02
+91AD d702        stb    $02                ; temp_b
+91AF 9402        anda   $02                ; temp_b
 91B1 a768        sta    8, s
-91B3 fc2df1      ldd    $2df1
-91B6 108eaa17    ldy    #-21993
+91B3 fc2df1      ldd    automag_range
+91B6 108eaa17    ldy    #-21993            ; RANGE_BITS
 91BA a6ab        lda    d, y
 91BC a769        sta    9, s
 91BE a668        lda    8, s
@@ -10904,42 +10905,42 @@ L9194:
 91C2 b71104      sta    control_copy
 91C5 b70e0e      sta    CONTROL
 L91C8:
-91C8 fc2dff      ldd    $2dff
-91CB fd11a8      std    $11a8
+91C8 fc2dff      ldd    automag_percent
+91CB fd11a8      std    display_integer
 91CE cc000d      ldd    #13
 91D1 3406        pshs   a, b
-91D3 bd3efd      jsr    $3efd
+91D3 bd3efd      jsr    lcd_show_int5
 91D6 3262        leas   2, s
 91D8 ec60        ldd    0, s
-91DA fd11a8      std    $11a8
+91DA fd11a8      std    display_integer
 91DD cc0014      ldd    #20
 91E0 3406        pshs   a, b
-91E2 bd3e8d      jsr    $3e8d
+91E2 bd3e8d      jsr    lcd_show_int2
 91E5 3262        leas   2, s
 91E7 32e810      leas   16, s
-91EA 39          rts    
+91EA 39          rts
 
 ; ---- automag_speed (91EB)  from 9EBC
 91EB 3270        leas   -16, s
-91ED bd95d1      jsr    $95d1
-91F0 cc1132      ldd    #4402
+91ED bd95d1      jsr    magnification_to_text
+91F0 cc1132      ldd    #4402              ; text_buffer
 91F3 3406        pshs   a, b
 91F5 cc0001      ldd    #1
 91F8 3406        pshs   a, b
 91FA bd3b63      jsr    lcd_text_at
 91FD 3264        leas   4, s
-91FF cc2e13      ldd    #11795
-9202 dd02        std    $02
-9204 cc2e07      ldd    #11783
-9207 bd317b      jsr    $317b
+91FF cc2e13      ldd    #11795             ; f_32767
+9202 dd02        std    $02                ; temp_b
+9204 cc2e07      ldd    #11783             ; magnification
+9207 bd317b      jsr    f_compare
 920A 102f000b    lble   $9219
-920E cc2e13      ldd    #11795
-9211 bd31e8      jsr    $31e8
+920E cc2e13      ldd    #11795             ; f_32767
+9211 bd31e8      jsr    f_to_int
 9214 ed64        std    4, s
 9216 7e9221      jmp    $9221
 L9219:
-9219 cc2e07      ldd    #11783
-921C bd31e8      jsr    $31e8
+9219 cc2e07      ldd    #11783             ; magnification
+921C bd31e8      jsr    f_to_int
 921F ed64        std    4, s
 L9221:
 9221 cc0000      ldd    #0
@@ -10956,9 +10957,9 @@ L9233:
 923A 7e9226      jmp    $9226
 L923D:
 923D ec66        ldd    6, s
-923F 58          lslb   
-9240 49          rola   
-9241 108eacc7    ldy    #-21305
+923F 58          lslb
+9240 49          rola
+9241 108eacc7    ldy    #-21305            ; AUTOMAG_MAGNIFICATIONS
 9245 ecab        ldd    d, y
 9247 ed68        std    8, s
 9249 ec64        ldd    4, s
@@ -10969,95 +10970,95 @@ L9255:
 9255 7e9233      jmp    $9233
 L9258:
 9258 ec66        ldd    6, s
-925A 58          lslb   
-925B 49          rola   
-925C 108eacc7    ldy    #-21305
+925A 58          lslb
+925B 49          rola
+925C 108eacc7    ldy    #-21305            ; AUTOMAG_MAGNIFICATIONS
 9260 ecab        ldd    d, y
-9262 bd31c6      jsr    $31c6
-9265 dd02        std    $02
-9267 cc2e63      ldd    #11875
-926A bd31a9      jsr    $31a9
+9262 bd31c6      jsr    f_from_int
+9265 dd02        std    $02                ; temp_b
+9267 cc2e63      ldd    #11875             ; mag_upper
+926A bd31a9      jsr    f_store
 926D ec66        ldd    6, s
 926F 830001      subd   #1
-9272 58          lslb   
-9273 49          rola   
-9274 108eacc7    ldy    #-21305
+9272 58          lslb
+9273 49          rola
+9274 108eacc7    ldy    #-21305            ; AUTOMAG_MAGNIFICATIONS
 9278 ecab        ldd    d, y
-927A bd31c6      jsr    $31c6
-927D dd02        std    $02
-927F cc2e67      ldd    #11879
-9282 bd31a9      jsr    $31a9
+927A bd31c6      jsr    f_from_int
+927D dd02        std    $02                ; temp_b
+927F cc2e67      ldd    #11879             ; mag_lower
+9282 bd31a9      jsr    f_store
 9285 ec66        ldd    6, s
-9287 58          lslb   
-9288 49          rola   
-9289 58          lslb   
-928A 49          rola   
-928B c32e2b      addd   #11819
-928E dd02        std    $02
-9290 cc2e5b      ldd    #11867
-9293 bd31a9      jsr    $31a9
+9287 58          lslb
+9288 49          rola
+9289 58          lslb
+928A 49          rola
+928B c32e2b      addd   #11819             ; automag_speeds
+928E dd02        std    $02                ; temp_b
+9290 cc2e5b      ldd    #11867             ; speed_at_upper
+9293 bd31a9      jsr    f_store
 9296 ec66        ldd    6, s
 9298 830001      subd   #1
-929B 58          lslb   
-929C 49          rola   
-929D 58          lslb   
-929E 49          rola   
-929F c32e2b      addd   #11819
-92A2 dd02        std    $02
-92A4 cc2e5f      ldd    #11871
-92A7 bd31a9      jsr    $31a9
+929B 58          lslb
+929C 49          rola
+929D 58          lslb
+929E 49          rola
+929F c32e2b      addd   #11819             ; automag_speeds
+92A2 dd02        std    $02                ; temp_b
+92A4 cc2e5f      ldd    #11871             ; speed_at_lower
+92A7 bd31a9      jsr    f_store
 92AA ec64        ldd    4, s
 92AC 10830064    cmpd   #100
 92B0 102c000e    lbge   $92c2
-92B4 cc2e5b      ldd    #11867
-92B7 dd02        std    $02
-92B9 cc2e73      ldd    #11891
-92BC bd31a9      jsr    $31a9
+92B4 cc2e5b      ldd    #11867             ; speed_at_upper
+92B7 dd02        std    $02                ; temp_b
+92B9 cc2e73      ldd    #11891             ; automag_speed_value
+92BC bd31a9      jsr    f_store
 92BF 7e9333      jmp    $9333
 L92C2:
 92C2 ec64        ldd    4, s
 92C4 10837530    cmpd   #30000
 92C8 102f000e    lble   $92da
-92CC cc2e57      ldd    #11863
-92CF dd02        std    $02
-92D1 cc2e73      ldd    #11891
-92D4 bd31a9      jsr    $31a9
+92CC cc2e57      ldd    #11863             ; automag_speed_last
+92CF dd02        std    $02                ; temp_b
+92D1 cc2e73      ldd    #11891             ; automag_speed_value
+92D4 bd31a9      jsr    f_store
 92D7 7e9333      jmp    $9333
 L92DA:
-92DA cc2e5f      ldd    #11871
-92DD dd02        std    $02
-92DF cc2e5b      ldd    #11867
+92DA cc2e5f      ldd    #11871             ; speed_at_lower
+92DD dd02        std    $02                ; temp_b
+92DF cc2e5b      ldd    #11867             ; speed_at_upper
 92E2 bd3126      jsr    f_sub
-92E5 dd02        std    $02
+92E5 dd02        std    $02                ; temp_b
 92E7 1f40        tfr    s, d
 92E9 c30008      addd   #8
-92EC bd31a9      jsr    $31a9
-92EF cc2e63      ldd    #11875
-92F2 dd02        std    $02
-92F4 cc2e07      ldd    #11783
+92EC bd31a9      jsr    f_store
+92EF cc2e63      ldd    #11875             ; mag_upper
+92F2 dd02        std    $02                ; temp_b
+92F4 cc2e07      ldd    #11783             ; magnification
 92F7 bd3126      jsr    f_sub
-92FA dd02        std    $02
+92FA dd02        std    $02                ; temp_b
 92FC 1f40        tfr    s, d
 92FE c30008      addd   #8
 9301 bd3137      jsr    f_mul
-9304 dd02        std    $02
+9304 dd02        std    $02                ; temp_b
 9306 1f40        tfr    s, d
 9308 c30008      addd   #8
-930B bd31a9      jsr    $31a9
-930E cc2e63      ldd    #11875
-9311 dd02        std    $02
-9313 cc2e67      ldd    #11879
+930B bd31a9      jsr    f_store
+930E cc2e63      ldd    #11875             ; mag_upper
+9311 dd02        std    $02                ; temp_b
+9313 cc2e67      ldd    #11879             ; mag_lower
 9316 bd3126      jsr    f_sub
-9319 dd02        std    $02
+9319 dd02        std    $02                ; temp_b
 931B 1f40        tfr    s, d
 931D c30008      addd   #8
 9320 bd3154      jsr    f_div
-9323 dd02        std    $02
-9325 cc2e5b      ldd    #11867
+9323 dd02        std    $02                ; temp_b
+9325 cc2e5b      ldd    #11867             ; speed_at_upper
 9328 bd3126      jsr    f_sub
-932B dd02        std    $02
-932D cc2e73      ldd    #11891
-9330 bd31a9      jsr    $31a9
+932B dd02        std    $02                ; temp_b
+932D cc2e73      ldd    #11891             ; automag_speed_value
+9330 bd31a9      jsr    f_store
 L9333:
 9333 cc0002      ldd    #2
 9336 3406        pshs   a, b
@@ -11065,148 +11066,148 @@ L9333:
 933B 3406        pshs   a, b
 933D bd31a0      jsr    f_to_text
 9340 3264        leas   4, s
-9342 cc2e73      ldd    #11891
+9342 cc2e73      ldd    #11891             ; automag_speed_value
 9345 ed68        std    8, s
-9347 cc1132      ldd    #4402
+9347 cc1132      ldd    #4402              ; text_buffer
 934A 3406        pshs   a, b
 934C ec6a        ldd    10, s
 934E 3406        pshs   a, b
-9350 bd3197      jsr    $3197
+9350 bd3197      jsr    f_print
 9353 3264        leas   4, s
-9355 cc1132      ldd    #4402
+9355 cc1132      ldd    #4402              ; text_buffer
 9358 3406        pshs   a, b
 935A cc0009      ldd    #9
 935D 3406        pshs   a, b
 935F bd3b63      jsr    lcd_text_at
 9362 3264        leas   4, s
-9364 cc2e83      ldd    #11907
-9367 dd02        std    $02
-9369 cc2e73      ldd    #11891
-936C bd317b      jsr    $317b
+9364 cc2e83      ldd    #11907             ; limit_range3
+9367 dd02        std    $02                ; temp_b
+9369 cc2e73      ldd    #11891             ; automag_speed_value
+936C bd317b      jsr    f_compare
 936F 102d001b    lblt   $938e
 9373 cc0003      ldd    #3
 9376 ed60        std    0, s
-9378 cc2e0b      ldd    #11787
-937B dd02        std    $02
-937D cc2e73      ldd    #11891
+9378 cc2e0b      ldd    #11787             ; f_hundred
+937B dd02        std    $02                ; temp_b
+937D cc2e73      ldd    #11891             ; automag_speed_value
 9380 bd3137      jsr    f_mul
-9383 dd02        std    $02
-9385 cc17a4      ldd    #6052
-9388 bd31a9      jsr    $31a9
+9383 dd02        std    $02                ; temp_b
+9385 cc17a4      ldd    #6052              ; float_value
+9388 bd31a9      jsr    f_store
 938B 7e93fa      jmp    $93fa
 L938E:
-938E cc2e87      ldd    #11911
-9391 dd02        std    $02
-9393 cc2e73      ldd    #11891
-9396 bd317b      jsr    $317b
+938E cc2e87      ldd    #11911             ; limit_range2
+9391 dd02        std    $02                ; temp_b
+9393 cc2e73      ldd    #11891             ; automag_speed_value
+9396 bd317b      jsr    f_compare
 9399 102d001b    lblt   $93b8
 939D cc0002      ldd    #2
 93A0 ed60        std    0, s
-93A2 cc2e8b      ldd    #11915
-93A5 dd02        std    $02
-93A7 cc2e73      ldd    #11891
+93A2 cc2e8b      ldd    #11915             ; factor_range2
+93A5 dd02        std    $02                ; temp_b
+93A7 cc2e73      ldd    #11891             ; automag_speed_value
 93AA bd3137      jsr    f_mul
-93AD dd02        std    $02
-93AF cc17a4      ldd    #6052
-93B2 bd31a9      jsr    $31a9
+93AD dd02        std    $02                ; temp_b
+93AF cc17a4      ldd    #6052              ; float_value
+93B2 bd31a9      jsr    f_store
 93B5 7e93fa      jmp    $93fa
 L93B8:
-93B8 cc2e6f      ldd    #11887
-93BB dd02        std    $02
-93BD cc2e73      ldd    #11891
-93C0 bd317b      jsr    $317b
+93B8 cc2e6f      ldd    #11887             ; f_0_02
+93BB dd02        std    $02                ; temp_b
+93BD cc2e73      ldd    #11891             ; automag_speed_value
+93C0 bd317b      jsr    f_compare
 93C3 102d001b    lblt   $93e2
 93C7 cc0001      ldd    #1
 93CA ed60        std    0, s
-93CC cc2e8f      ldd    #11919
-93CF dd02        std    $02
-93D1 cc2e73      ldd    #11891
+93CC cc2e8f      ldd    #11919             ; factor_range1
+93CF dd02        std    $02                ; temp_b
+93D1 cc2e73      ldd    #11891             ; automag_speed_value
 93D4 bd3137      jsr    f_mul
-93D7 dd02        std    $02
-93D9 cc17a4      ldd    #6052
-93DC bd31a9      jsr    $31a9
+93D7 dd02        std    $02                ; temp_b
+93D9 cc17a4      ldd    #6052              ; float_value
+93DC bd31a9      jsr    f_store
 93DF 7e93fa      jmp    $93fa
 L93E2:
 93E2 cc0000      ldd    #0
 93E5 ed60        std    0, s
-93E7 cc2e0f      ldd    #11791
-93EA dd02        std    $02
-93EC cc2e73      ldd    #11891
+93E7 cc2e0f      ldd    #11791             ; f_ten_thousand
+93EA dd02        std    $02                ; temp_b
+93EC cc2e73      ldd    #11891             ; automag_speed_value
 93EF bd3137      jsr    f_mul
-93F2 dd02        std    $02
-93F4 cc17a4      ldd    #6052
-93F7 bd31a9      jsr    $31a9
+93F2 dd02        std    $02                ; temp_b
+93F4 cc17a4      ldd    #6052              ; float_value
+93F7 bd31a9      jsr    f_store
 L93FA:
-93FA cc17a4      ldd    #6052
-93FD bd31e8      jsr    $31e8
+93FA cc17a4      ldd    #6052              ; float_value
+93FD bd31e8      jsr    f_to_int
 9400 ed62        std    2, s
 9402 b61180      lda    xy_range
 9405 8101        cmpa   #1
 9407 1026001c    lbne   $9427
 940B cc0005      ldd    #5
-940E dd02        std    $02
+940E dd02        std    $02                ; temp_b
 9410 ec62        ldd    2, s
-9412 bda45b      jsr    $a45b
+9412 bda45b      jsr    int_mul
 9415 ed68        std    8, s
 9417 cc000a      ldd    #10
-941A dd02        std    $02
+941A dd02        std    $02                ; temp_b
 941C ec68        ldd    8, s
-941E bda4b7      jsr    $a4b7
-9421 fd2dff      std    $2dff
+941E bda4b7      jsr    int_div
+9421 fd2dff      std    automag_percent
 9424 7e9451      jmp    $9451
 L9427:
 9427 b61180      lda    xy_range
 942A 8102        cmpa   #2
 942C 1026001c    lbne   $944c
 9430 cc0007      ldd    #7
-9433 dd02        std    $02
+9433 dd02        std    $02                ; temp_b
 9435 ec62        ldd    2, s
-9437 bda45b      jsr    $a45b
+9437 bda45b      jsr    int_mul
 943A ed68        std    8, s
 943C cc000a      ldd    #10
-943F dd02        std    $02
+943F dd02        std    $02                ; temp_b
 9441 ec68        ldd    8, s
-9443 bda4b7      jsr    $a4b7
-9446 fd2dff      std    $2dff
+9443 bda4b7      jsr    int_div
+9446 fd2dff      std    automag_percent
 9449 7e9451      jmp    $9451
 L944C:
 944C ec62        ldd    2, s
-944E fd2dff      std    $2dff
+944E fd2dff      std    automag_percent
 L9451:
-9451 fc2dff      ldd    $2dff
+9451 fc2dff      ldd    automag_percent
 9454 1083002d    cmpd   #45
 9458 102e002b    lbgt   $9487
 945C ec60        ldd    0, s
 945E 10830000    cmpd   #0
 9462 102f0021    lble   $9487
 9466 cc002e      ldd    #46
-9469 dd02        std    $02
-946B fc2dff      ldd    $2dff
-946E bda45b      jsr    $a45b
+9469 dd02        std    $02                ; temp_b
+946B fc2dff      ldd    automag_percent
+946E bda45b      jsr    int_mul
 9471 ed68        std    8, s
 9473 cc000a      ldd    #10
-9476 dd02        std    $02
+9476 dd02        std    $02                ; temp_b
 9478 ec68        ldd    8, s
-947A bda4b7      jsr    $a4b7
-947D fd2dff      std    $2dff
+947A bda4b7      jsr    int_div
+947D fd2dff      std    automag_percent
 9480 ec60        ldd    0, s
 9482 830001      subd   #1
 9485 ed60        std    0, s
 L9487:
 9487 ec60        ldd    0, s
-9489 fd2df1      std    $2df1
-948C ccad31      ldd    #-21199
-948F dd02        std    $02
-9491 cc2e07      ldd    #11783
-9494 bd317b      jsr    $317b
+9489 fd2df1      std    automag_range
+948C ccad31      ldd    #-21199            ; K_WRONG_2000
+948F dd02        std    $02                ; temp_b
+9491 cc2e07      ldd    #11783             ; magnification
+9494 bd317b      jsr    f_compare
 9497 10270020    lbeq   $94bb
 949B c69f        ldb    #-97
 949D b61104      lda    control_copy
-94A0 d702        stb    $02
-94A2 9402        anda   $02
+94A0 d702        stb    $02                ; temp_b
+94A2 9402        anda   $02                ; temp_b
 94A4 a768        sta    8, s
-94A6 fc2df1      ldd    $2df1
-94A9 108eaa17    ldy    #-21993
+94A6 fc2df1      ldd    automag_range
+94A9 108eaa17    ldy    #-21993            ; RANGE_BITS
 94AD a6ab        lda    d, y
 94AF a769        sta    9, s
 94B1 a668        lda    8, s
@@ -11214,20 +11215,20 @@ L9487:
 94B5 b71104      sta    control_copy
 94B8 b70e0e      sta    CONTROL
 L94BB:
-94BB fc2dff      ldd    $2dff
-94BE fd11a8      std    $11a8
+94BB fc2dff      ldd    automag_percent
+94BE fd11a8      std    display_integer
 94C1 cc000d      ldd    #13
 94C4 3406        pshs   a, b
-94C6 bd3efd      jsr    $3efd
+94C6 bd3efd      jsr    lcd_show_int5
 94C9 3262        leas   2, s
 94CB ec60        ldd    0, s
-94CD fd11a8      std    $11a8
+94CD fd11a8      std    display_integer
 94D0 cc0014      ldd    #20
 94D3 3406        pshs   a, b
-94D5 bd3e8d      jsr    $3e8d
+94D5 bd3e8d      jsr    lcd_show_int2
 94D8 3262        leas   2, s
 94DA 32e810      leas   16, s
-94DD 39          rts    
+94DD 39          rts
 
 ; ---- read_magnification (94DE)  from 9656 9EB0
 94DE 3276        leas   -10, s
@@ -11235,102 +11236,102 @@ L94BB:
 94E2 b71181      sta    automag_on
 94E5 b60e0c      lda    MAG_CODE
 94E8 1f89        tfr    a, b
-94EA 1d          sex    
+94EA 1d          sex
 94EB ed64        std    4, s
 94ED cc00ff      ldd    #255
-94F0 dd02        std    $02
+94F0 dd02        std    $02                ; temp_b
 94F2 ec64        ldd    4, s
 94F4 d403        andb   $03
-94F6 9402        anda   $02
+94F6 9402        anda   $02                ; temp_b
 94F8 ed64        std    4, s
 94FA 10830087    cmpd   #135
 94FE 102200c7    lbhi   $95c9
 9502 cc001f      ldd    #31
-9505 dd02        std    $02
+9505 dd02        std    $02                ; temp_b
 9507 ec64        ldd    4, s
 9509 d403        andb   $03
-950B 9402        anda   $02
+950B 9402        anda   $02                ; temp_b
 950D ed62        std    2, s
 950F cc00e0      ldd    #224
-9512 dd02        std    $02
+9512 dd02        std    $02                ; temp_b
 9514 ec64        ldd    4, s
 9516 d403        andb   $03
-9518 9402        anda   $02
+9518 9402        anda   $02                ; temp_b
 951A ed60        std    0, s
 951C ec62        ldd    2, s
-951E 58          lslb   
-951F 49          rola   
-9520 108ead35    ldy    #-21195
+951E 58          lslb
+951F 49          rola
+9520 108ead35    ldy    #-21195            ; MAGNIFICATION_DIGITS
 9524 ecab        ldd    d, y
 9526 ed64        std    4, s
-9528 bd31c6      jsr    $31c6
-952B dd02        std    $02
-952D cc2e07      ldd    #11783
-9530 bd31a9      jsr    $31a9
+9528 bd31c6      jsr    f_from_int
+952B dd02        std    $02                ; temp_b
+952D cc2e07      ldd    #11783             ; magnification
+9530 bd31a9      jsr    f_store
 9533 ec60        ldd    0, s
-9535 dd02        std    $02
+9535 dd02        std    $02                ; temp_b
 9537 3410        pshs   x
-9539 108ead75    ldy    #-21131
+9539 108ead75    ldy    #-21131            ; DECADE_CODES
 953D cc0005      ldd    #5
 L9540:
 9540 aea1        ldx    , y++
-9542 9c02        cmpx   $02
+9542 9c02        cmpx   $02                ; temp_b
 9544 270a        beq    $9550
 9546 830001      subd   #1
 9549 26f5        bne    $9540
 954B 3510        puls   x
 954D 160076      lbra   $95c6
 L9550:
-9550 53          comb   
-9551 43          coma   
+9550 53          comb
+9551 43          coma
 9552 c30006      addd   #6
-9555 58          lslb   
-9556 49          rola   
-9557 c3ad7f      addd   #-21121
+9555 58          lslb
+9556 49          rola
+9557 c3ad7f      addd   #-21121            ; DECADE_TARGETS
 955A 1f02        tfr    d, y
 955C 3510        puls   x
 955E 6eb4        jmp    [, y]
 L9560:
-9560 cc2e07      ldd    #11783
-9563 dd02        std    $02
-9565 cc2e07      ldd    #11783
-9568 bd31a9      jsr    $31a9
+9560 cc2e07      ldd    #11783             ; magnification
+9563 dd02        std    $02                ; temp_b
+9565 cc2e07      ldd    #11783             ; magnification
+9568 bd31a9      jsr    f_store
 956B 7e95c6      jmp    $95c6
 L956E:
-956E cc1878      ldd    #6264
-9571 dd02        std    $02
-9573 cc2e07      ldd    #11783
+956E cc1878      ldd    #6264              ; f_ten
+9571 dd02        std    $02                ; temp_b
+9573 cc2e07      ldd    #11783             ; magnification
 9576 bd3137      jsr    f_mul
-9579 dd02        std    $02
-957B cc2e07      ldd    #11783
-957E bd31a9      jsr    $31a9
+9579 dd02        std    $02                ; temp_b
+957B cc2e07      ldd    #11783             ; magnification
+957E bd31a9      jsr    f_store
 9581 7e95c6      jmp    $95c6
 L9584:
-9584 cc2e0b      ldd    #11787
-9587 dd02        std    $02
-9589 cc2e07      ldd    #11783
+9584 cc2e0b      ldd    #11787             ; f_hundred
+9587 dd02        std    $02                ; temp_b
+9589 cc2e07      ldd    #11783             ; magnification
 958C bd3137      jsr    f_mul
-958F dd02        std    $02
-9591 cc2e07      ldd    #11783
-9594 bd31a9      jsr    $31a9
+958F dd02        std    $02                ; temp_b
+9591 cc2e07      ldd    #11783             ; magnification
+9594 bd31a9      jsr    f_store
 9597 7e95c6      jmp    $95c6
 L959A:
-959A cc18a4      ldd    #6308
-959D dd02        std    $02
-959F cc2e07      ldd    #11783
+959A cc18a4      ldd    #6308              ; f_thousand
+959D dd02        std    $02                ; temp_b
+959F cc2e07      ldd    #11783             ; magnification
 95A2 bd3137      jsr    f_mul
-95A5 dd02        std    $02
-95A7 cc2e07      ldd    #11783
-95AA bd31a9      jsr    $31a9
+95A5 dd02        std    $02                ; temp_b
+95A7 cc2e07      ldd    #11783             ; magnification
+95AA bd31a9      jsr    f_store
 95AD 7e95c6      jmp    $95c6
 L95B0:
-95B0 cc2e0f      ldd    #11791
-95B3 dd02        std    $02
-95B5 cc2e07      ldd    #11783
+95B0 cc2e0f      ldd    #11791             ; f_ten_thousand
+95B3 dd02        std    $02                ; temp_b
+95B5 cc2e07      ldd    #11783             ; magnification
 95B8 bd3137      jsr    f_mul
-95BB dd02        std    $02
-95BD cc2e07      ldd    #11783
-95C0 bd31a9      jsr    $31a9
+95BB dd02        std    $02                ; temp_b
+95BD cc2e07      ldd    #11783             ; magnification
+95C0 bd31a9      jsr    f_store
 95C3 7e95c6      jmp    $95c6
 L95C6:
 95C6 7e95ce      jmp    $95ce
@@ -11339,9 +11340,9 @@ L95C9:
 95CB b71181      sta    automag_on
 L95CE:
 95CE 326a        leas   10, s
-95D0 39          rts    
+95D0 39          rts
 
-; ---- sub_95D1 (95D1)  from 8F3A 91ED 9662
+; ---- magnification_to_text (95D1)  from 8F3A 91ED 9662
 95D1 327c        leas   -4, s
 95D3 cc0000      ldd    #0
 95D6 3406        pshs   a, b
@@ -11349,52 +11350,52 @@ L95CE:
 95DB 3406        pshs   a, b
 95DD bd31a0      jsr    f_to_text
 95E0 3264        leas   4, s
-95E2 cc2e27      ldd    #11815
-95E5 dd02        std    $02
-95E7 cc2e07      ldd    #11783
-95EA bd317b      jsr    $317b
+95E2 cc2e27      ldd    #11815             ; f_hundred_thousand
+95E5 dd02        std    $02                ; temp_b
+95E7 cc2e07      ldd    #11783             ; magnification
+95EA bd317b      jsr    f_compare
 95ED 102d003f    lblt   $9630
-95F1 cc1878      ldd    #6264
-95F4 dd02        std    $02
-95F6 cc2e07      ldd    #11783
+95F1 cc1878      ldd    #6264              ; f_ten
+95F4 dd02        std    $02                ; temp_b
+95F6 cc2e07      ldd    #11783             ; magnification
 95F9 bd3154      jsr    f_div
-95FC dd02        std    $02
-95FE cc17a4      ldd    #6052
-9601 bd31a9      jsr    $31a9
-9604 cc17a4      ldd    #6052
+95FC dd02        std    $02                ; temp_b
+95FE cc17a4      ldd    #6052              ; float_value
+9601 bd31a9      jsr    f_store
+9604 cc17a4      ldd    #6052              ; float_value
 9607 ed60        std    0, s
-9609 cc1132      ldd    #4402
+9609 cc1132      ldd    #4402              ; text_buffer
 960C 3406        pshs   a, b
 960E ec62        ldd    2, s
 9610 3406        pshs   a, b
-9612 bd3197      jsr    $3197
+9612 bd3197      jsr    f_print
 9615 3264        leas   4, s
 9617 cc1137      ldd    #4407
-961A dd02        std    $02
+961A dd02        std    $02                ; temp_b
 961C 8630        lda    #48
-961E a79f1002    sta    [$1002]
+961E a79f1002    sta    [temp_b]
 9622 cc1138      ldd    #4408
-9625 dd02        std    $02
+9625 dd02        std    $02                ; temp_b
 9627 8600        lda    #0
-9629 a79f1002    sta    [$1002]
+9629 a79f1002    sta    [temp_b]
 962D 7e9651      jmp    $9651
 L9630:
-9630 cc2e07      ldd    #11783
+9630 cc2e07      ldd    #11783             ; magnification
 9633 ed60        std    0, s
-9635 cc1132      ldd    #4402
+9635 cc1132      ldd    #4402              ; text_buffer
 9638 c30001      addd   #1
 963B 3406        pshs   a, b
 963D ec62        ldd    2, s
 963F 3406        pshs   a, b
-9641 bd3197      jsr    $3197
+9641 bd3197      jsr    f_print
 9644 3264        leas   4, s
-9646 cc1132      ldd    #4402
-9649 dd02        std    $02
+9646 cc1132      ldd    #4402              ; text_buffer
+9649 dd02        std    $02                ; temp_b
 964B 8620        lda    #32
-964D a79f1002    sta    [$1002]
+964D a79f1002    sta    [temp_b]
 L9651:
 9651 3264        leas   4, s
-9653 39          rts    
+9653 39          rts
 
 ; ---- cmd_M_magnification (9654)  from 86FB 9F79
 9654 3260        leas   0, s
@@ -11402,20 +11403,20 @@ L9651:
 9659 b61181      lda    automag_on
 965C 8100        cmpa   #0
 965E 10270010    lbeq   $9672
-9662 bd95d1      jsr    $95d1
-9665 cc1132      ldd    #4402
+9662 bd95d1      jsr    magnification_to_text
+9665 cc1132      ldd    #4402              ; text_buffer
 9668 3406        pshs   a, b
-966A bd4674      jsr    pad_text
+966A bd4674      jsr    serial_send_text
 966D 3262        leas   2, s
 966F 7e967c      jmp    $967c
 L9672:
-9672 ccad89      ldd    #-21111
+9672 ccad89      ldd    #-21111            ; "No mag"
 9675 3406        pshs   a, b
-9677 bd4674      jsr    pad_text
+9677 bd4674      jsr    serial_send_text
 967A 3262        leas   2, s
 L967C:
 967C 3260        leas   0, s
-967E 39          rts    
+967E 39          rts
 
 ; ---- stop_all (967F)  from 6C28 9F7F A00D
 967F 3260        leas   0, s
@@ -11436,14 +11437,14 @@ L967C:
 96A7 b71111      sta    dir_y
 96AA b7110f      sta    dir_x
 96AD 3260        leas   0, s
-96AF 39          rts    
+96AF 39          rts
 
-; ---- sub_96B0 (96B0)  from nowhere
+; ---- unused_empty (96B0)  from nowhere
 96B0 3260        leas   0, s
 96B2 3260        leas   0, s
-96B4 39          rts    
+96B4 39          rts
 
-; ---- sub_96B5 (96B5)  from 9E80
+; ---- fill_unused_table (96B5)  from 9E80
 96B5 327a        leas   -6, s
 96B7 cc0001      ldd    #1
 96BA ed60        std    0, s
@@ -11459,28 +11460,28 @@ L96C9:
 96D0 7e96bc      jmp    $96bc
 L96D3:
 96D3 ec60        ldd    0, s
-96D5 dd02        std    $02
+96D5 dd02        std    $02                ; temp_b
 96D7 cc0fa0      ldd    #4000
-96DA bda4b7      jsr    $a4b7
+96DA bda4b7      jsr    int_div
 96DD ed62        std    2, s
-96DF dc02        ldd    $02
-96E1 58          lslb   
-96E2 49          rola   
-96E3 c32e95      addd   #11925
-96E6 dd02        std    $02
+96DF dc02        ldd    $02                ; temp_b
+96E1 58          lslb
+96E2 49          rola
+96E3 c32e95      addd   #11925             ; never_read_table_4000_n
+96E6 dd02        std    $02                ; temp_b
 96E8 ec62        ldd    2, s
-96EA ed9f1002    std    [$1002]
+96EA ed9f1002    std    [temp_b]
 96EE 7e96c9      jmp    $96c9
 L96F1:
 96F1 3266        leas   6, s
-96F3 39          rts    
+96F3 39          rts
 
 ; ---- run_x (96F4)  from 99B9 9C88
 96F4 327f        leas   -1, s
 96F6 f6111b      ldb    mask_sw_x_pos
 96F9 b60e00      lda    LIMIT_SWITCHES
-96FC d702        stb    $02
-96FE 9402        anda   $02
+96FC d702        stb    $02                ; temp_b
+96FE 9402        anda   $02                ; temp_b
 9700 8100        cmpa   #0
 9702 10270012    lbeq   $9718
 9706 ec65        ldd    5, s
@@ -11492,8 +11493,8 @@ L96F1:
 L9718:
 9718 f6111a      ldb    mask_sw_x_neg
 971B b60e00      lda    LIMIT_SWITCHES
-971E d702        stb    $02
-9720 9402        anda   $02
+971E d702        stb    $02                ; temp_b
+9720 9402        anda   $02                ; temp_b
 9722 8100        cmpa   #0
 9724 1027000f    lbeq   $9737
 9728 ec65        ldd    5, s
@@ -11511,10 +11512,10 @@ L9737:
 9749 ed65        std    5, s
 974B cc0000      ldd    #0
 974E fd2e01      std    speed_x
-9751 fc11ee      ldd    $11ee
-9754 fd2df9      std    $2df9
+9751 fc11ee      ldd    start_speed
+9754 fd2df9      std    never_read_2DF9
 9757 cc0000      ldd    #0
-975A fd2df3      std    $2df3
+975A fd2df3      std    never_read_2DF3
 975D 7e9790      jmp    $9790
 L9760:
 9760 ec65        ldd    5, s
@@ -11522,15 +11523,15 @@ L9760:
 9766 102f000f    lble   $9779
 976A c601        ldb    #1
 976C b61104      lda    control_copy
-976F d702        stb    $02
-9771 9a02        ora    $02
+976F d702        stb    $02                ; temp_b
+9771 9a02        ora    $02                ; temp_b
 9773 b71104      sta    control_copy
 9776 7e9785      jmp    $9785
 L9779:
 9779 c6fe        ldb    #-2
 977B b61104      lda    control_copy
-977E d702        stb    $02
-9780 9402        anda   $02
+977E d702        stb    $02                ; temp_b
+9780 9402        anda   $02                ; temp_b
 9782 b71104      sta    control_copy
 L9785:
 9785 b61104      lda    control_copy
@@ -11542,14 +11543,14 @@ L9790:
 9792 1f98        tfr    b, a
 9794 b7110f      sta    dir_x
 9797 3261        leas   1, s
-9799 39          rts    
+9799 39          rts
 
 ; ---- run_y (979A)  from 9A32 9C95
 979A 327f        leas   -1, s
 979C f6111d      ldb    mask_sw_y_pos
 979F b60e00      lda    LIMIT_SWITCHES
-97A2 d702        stb    $02
-97A4 9402        anda   $02
+97A2 d702        stb    $02                ; temp_b
+97A4 9402        anda   $02                ; temp_b
 97A6 8100        cmpa   #0
 97A8 10270012    lbeq   $97be
 97AC ec65        ldd    5, s
@@ -11561,8 +11562,8 @@ L9790:
 L97BE:
 97BE f6111c      ldb    mask_sw_y_neg
 97C1 b60e00      lda    LIMIT_SWITCHES
-97C4 d702        stb    $02
-97C6 9402        anda   $02
+97C4 d702        stb    $02                ; temp_b
+97C6 9402        anda   $02                ; temp_b
 97C8 8100        cmpa   #0
 97CA 1027000f    lbeq   $97dd
 97CE ec65        ldd    5, s
@@ -11580,10 +11581,10 @@ L97DD:
 97EF ed65        std    5, s
 97F1 cc0000      ldd    #0
 97F4 fd2e03      std    speed_y
-97F7 fc11ee      ldd    $11ee
-97FA fd2dfb      std    $2dfb
+97F7 fc11ee      ldd    start_speed
+97FA fd2dfb      std    never_read_2DFB
 97FD cc0000      ldd    #0
-9800 fd2df5      std    $2df5
+9800 fd2df5      std    never_read_2DF5
 9803 7e9836      jmp    $9836
 L9806:
 9806 ec65        ldd    5, s
@@ -11591,15 +11592,15 @@ L9806:
 980C 102f000f    lble   $981f
 9810 c602        ldb    #2
 9812 b61104      lda    control_copy
-9815 d702        stb    $02
-9817 9a02        ora    $02
+9815 d702        stb    $02                ; temp_b
+9817 9a02        ora    $02                ; temp_b
 9819 b71104      sta    control_copy
 981C 7e982b      jmp    $982b
 L981F:
 981F c6fd        ldb    #-3
 9821 b61104      lda    control_copy
-9824 d702        stb    $02
-9826 9402        anda   $02
+9824 d702        stb    $02                ; temp_b
+9826 9402        anda   $02                ; temp_b
 9828 b71104      sta    control_copy
 L982B:
 982B b61104      lda    control_copy
@@ -11611,14 +11612,14 @@ L9836:
 9838 1f98        tfr    b, a
 983A b71111      sta    dir_y
 983D 3261        leas   1, s
-983F 39          rts    
+983F 39          rts
 
 ; ---- run_z (9840)  from 9AAB
 9840 327f        leas   -1, s
 9842 f61128      ldb    mask_sw_z_pos
 9845 b60e00      lda    LIMIT_SWITCHES
-9848 d702        stb    $02
-984A 9402        anda   $02
+9848 d702        stb    $02                ; temp_b
+984A 9402        anda   $02                ; temp_b
 984C 8100        cmpa   #0
 984E 10270012    lbeq   $9864
 9852 ec65        ldd    5, s
@@ -11630,8 +11631,8 @@ L9836:
 L9864:
 9864 f61129      ldb    mask_sw_z_neg
 9867 b60e00      lda    LIMIT_SWITCHES
-986A d702        stb    $02
-986C 9402        anda   $02
+986A d702        stb    $02                ; temp_b
+986C 9402        anda   $02                ; temp_b
 986E 8100        cmpa   #0
 9870 1027000f    lbeq   $9883
 9874 ec65        ldd    5, s
@@ -11649,10 +11650,10 @@ L9883:
 9895 ed65        std    5, s
 9897 cc0000      ldd    #0
 989A fd2e05      std    speed_zr
-989D fc11ee      ldd    $11ee
-98A0 fd2dfd      std    $2dfd
+989D fc11ee      ldd    start_speed
+98A0 fd2dfd      std    never_read_2DFD
 98A3 cc0000      ldd    #0
-98A6 fd2df7      std    $2df7
+98A6 fd2df7      std    never_read_2DF7
 98A9 7e98dc      jmp    $98dc
 L98AC:
 98AC ec65        ldd    5, s
@@ -11660,15 +11661,15 @@ L98AC:
 98B2 102f000f    lble   $98c5
 98B6 c604        ldb    #4
 98B8 b61104      lda    control_copy
-98BB d702        stb    $02
-98BD 9a02        ora    $02
+98BB d702        stb    $02                ; temp_b
+98BD 9a02        ora    $02                ; temp_b
 98BF b71104      sta    control_copy
 98C2 7e98d1      jmp    $98d1
 L98C5:
 98C5 c6fb        ldb    #-5
 98C7 b61104      lda    control_copy
-98CA d702        stb    $02
-98CC 9402        anda   $02
+98CA d702        stb    $02                ; temp_b
+98CC 9402        anda   $02                ; temp_b
 98CE b71104      sta    control_copy
 L98D1:
 98D1 b61104      lda    control_copy
@@ -11680,7 +11681,7 @@ L98DC:
 98DE 1f98        tfr    b, a
 98E0 b71126      sta    dir_zr
 98E3 3261        leas   1, s
-98E5 39          rts    
+98E5 39          rts
 
 ; ---- run_r (98E6)  from 9B24
 98E6 327f        leas   -1, s
@@ -11693,10 +11694,10 @@ L98DC:
 98FA ed65        std    5, s
 98FC cc0000      ldd    #0
 98FF fd2e05      std    speed_zr
-9902 fc11ee      ldd    $11ee
-9905 fd2dfd      std    $2dfd
+9902 fc11ee      ldd    start_speed
+9905 fd2dfd      std    never_read_2DFD
 9908 cc0000      ldd    #0
-990B fd2df7      std    $2df7
+990B fd2df7      std    never_read_2DF7
 990E 7e9941      jmp    $9941
 L9911:
 9911 ec65        ldd    5, s
@@ -11704,15 +11705,15 @@ L9911:
 9917 102f000f    lble   $992a
 991B c604        ldb    #4
 991D b61104      lda    control_copy
-9920 d702        stb    $02
-9922 9a02        ora    $02
+9920 d702        stb    $02                ; temp_b
+9922 9a02        ora    $02                ; temp_b
 9924 b71104      sta    control_copy
 9927 7e9936      jmp    $9936
 L992A:
 992A c6fb        ldb    #-5
 992C b61104      lda    control_copy
-992F d702        stb    $02
-9931 9402        anda   $02
+992F d702        stb    $02                ; temp_b
+9931 9402        anda   $02                ; temp_b
 9933 b71104      sta    control_copy
 L9936:
 9936 b61104      lda    control_copy
@@ -11724,12 +11725,12 @@ L9941:
 9943 1f98        tfr    b, a
 9945 b71126      sta    dir_zr
 9948 3261        leas   1, s
-994A 39          rts    
+994A 39          rts
 
 ; ---- cmd_X_jog (994B)  from 9FA3
 994B 327a        leas   -6, s
-994D bd3cb6      jsr    $3cb6
-9950 ccae46      ldd    #-20922
+994D bd3cb6      jsr    lcd_blank_line2
+9950 ccae46      ldd    #-20922            ; "X speed : "
 9953 3406        pshs   a, b
 9955 bd3c8b      jsr    lcd_line2
 9958 3262        leas   2, s
@@ -11759,13 +11760,13 @@ L9990:
 9997 10830000    cmpd   #0
 999B 102c0012    lbge   $99b1
 999F ec62        ldd    2, s
-99A1 53          comb   
-99A2 43          coma   
+99A1 53          comb
+99A2 43          coma
 99A3 c30001      addd   #1
 99A6 ed62        std    2, s
 99A8 ec60        ldd    0, s
-99AA 53          comb   
-99AB 43          coma   
+99AA 53          comb
+99AB 43          coma
 99AC c30001      addd   #1
 99AF ed60        std    0, s
 L99B1:
@@ -11775,14 +11776,14 @@ L99B1:
 99B7 3406        pshs   a, b
 99B9 bd96f4      jsr    run_x
 99BC 3264        leas   4, s
-99BE bd3cb6      jsr    $3cb6
+99BE bd3cb6      jsr    lcd_blank_line2
 99C1 3266        leas   6, s
-99C3 39          rts    
+99C3 39          rts
 
 ; ---- cmd_Y_jog (99C4)  from 9FA9
 99C4 327a        leas   -6, s
-99C6 bd3cb6      jsr    $3cb6
-99C9 ccae51      ldd    #-20911
+99C6 bd3cb6      jsr    lcd_blank_line2
+99C9 ccae51      ldd    #-20911            ; "Y speed : "
 99CC 3406        pshs   a, b
 99CE bd3c8b      jsr    lcd_line2
 99D1 3262        leas   2, s
@@ -11812,13 +11813,13 @@ L9A09:
 9A10 10830000    cmpd   #0
 9A14 102c0012    lbge   $9a2a
 9A18 ec62        ldd    2, s
-9A1A 53          comb   
-9A1B 43          coma   
+9A1A 53          comb
+9A1B 43          coma
 9A1C c30001      addd   #1
 9A1F ed62        std    2, s
 9A21 ec60        ldd    0, s
-9A23 53          comb   
-9A24 43          coma   
+9A23 53          comb
+9A24 43          coma
 9A25 c30001      addd   #1
 9A28 ed60        std    0, s
 L9A2A:
@@ -11828,14 +11829,14 @@ L9A2A:
 9A30 3406        pshs   a, b
 9A32 bd979a      jsr    run_y
 9A35 3264        leas   4, s
-9A37 bd3cb6      jsr    $3cb6
+9A37 bd3cb6      jsr    lcd_blank_line2
 9A3A 3266        leas   6, s
-9A3C 39          rts    
+9A3C 39          rts
 
 ; ---- cmd_Z_jog (9A3D)  from 9FAF
 9A3D 327a        leas   -6, s
-9A3F bd3cb6      jsr    $3cb6
-9A42 ccae5c      ldd    #-20900
+9A3F bd3cb6      jsr    lcd_blank_line2
+9A42 ccae5c      ldd    #-20900            ; "Z speed : "
 9A45 3406        pshs   a, b
 9A47 bd3c8b      jsr    lcd_line2
 9A4A 3262        leas   2, s
@@ -11865,13 +11866,13 @@ L9A82:
 9A89 10830000    cmpd   #0
 9A8D 102c0012    lbge   $9aa3
 9A91 ec62        ldd    2, s
-9A93 53          comb   
-9A94 43          coma   
+9A93 53          comb
+9A94 43          coma
 9A95 c30001      addd   #1
 9A98 ed62        std    2, s
 9A9A ec60        ldd    0, s
-9A9C 53          comb   
-9A9D 43          coma   
+9A9C 53          comb
+9A9D 43          coma
 9A9E c30001      addd   #1
 9AA1 ed60        std    0, s
 L9AA3:
@@ -11881,14 +11882,14 @@ L9AA3:
 9AA9 3406        pshs   a, b
 9AAB bd9840      jsr    run_z
 9AAE 3264        leas   4, s
-9AB0 bd3cb6      jsr    $3cb6
+9AB0 bd3cb6      jsr    lcd_blank_line2
 9AB3 3266        leas   6, s
-9AB5 39          rts    
+9AB5 39          rts
 
 ; ---- cmd_R_jog (9AB6)  from 9FB5
 9AB6 327a        leas   -6, s
-9AB8 bd3cb6      jsr    $3cb6
-9ABB ccae67      ldd    #-20889
+9AB8 bd3cb6      jsr    lcd_blank_line2
+9ABB ccae67      ldd    #-20889            ; "R speed : "
 9ABE 3406        pshs   a, b
 9AC0 bd3c8b      jsr    lcd_line2
 9AC3 3262        leas   2, s
@@ -11918,13 +11919,13 @@ L9AFB:
 9B02 10830000    cmpd   #0
 9B06 102c0012    lbge   $9b1c
 9B0A ec62        ldd    2, s
-9B0C 53          comb   
-9B0D 43          coma   
+9B0C 53          comb
+9B0D 43          coma
 9B0E c30001      addd   #1
 9B11 ed62        std    2, s
 9B13 ec60        ldd    0, s
-9B15 53          comb   
-9B16 43          coma   
+9B15 53          comb
+9B16 43          coma
 9B17 c30001      addd   #1
 9B1A ed60        std    0, s
 L9B1C:
@@ -11934,9 +11935,9 @@ L9B1C:
 9B22 3406        pshs   a, b
 9B24 bd98e6      jsr    run_r
 9B27 3264        leas   4, s
-9B29 bd3cb6      jsr    $3cb6
+9B29 bd3cb6      jsr    lcd_blank_line2
 9B2C 3266        leas   6, s
-9B2E 39          rts    
+9B2E 39          rts
 
 ; ---- cmd_W_vector (9B2F)  from 9FBB
 9B2F 3272        leas   -14, s
@@ -11944,8 +11945,8 @@ L9B1C:
 9B34 ed60        std    0, s
 9B36 ec60        ldd    0, s
 9B38 ed62        std    2, s
-9B3A bd3cb6      jsr    $3cb6
-9B3D ccae72      ldd    #-20878
+9B3A bd3cb6      jsr    lcd_blank_line2
+9B3D ccae72      ldd    #-20878            ; "Speed : "
 9B40 3406        pshs   a, b
 9B42 bd3c8b      jsr    lcd_line2
 9B45 3262        leas   2, s
@@ -11965,8 +11966,8 @@ L9B1C:
 9B70 fc11aa      ldd    int_value
 9B73 ed6a        std    10, s
 L9B75:
-9B75 bd3cb6      jsr    $3cb6
-9B78 ccae7b      ldd    #-20869
+9B75 bd3cb6      jsr    lcd_blank_line2
+9B78 ccae7b      ldd    #-20869            ; "Angle : "
 9B7B 3406        pshs   a, b
 9B7D bd3c8b      jsr    lcd_line2
 9B80 3262        leas   2, s
@@ -11993,8 +11994,8 @@ L9BB0:
 9BBC 108300b4    cmpd   #180
 9BC0 102e0010    lbgt   $9bd4
 9BC4 ec62        ldd    2, s
-9BC6 53          comb   
-9BC7 43          coma   
+9BC6 53          comb
+9BC7 43          coma
 9BC8 c30001      addd   #1
 9BCB ed62        std    2, s
 9BCD cc00b4      ldd    #180
@@ -12008,13 +12009,13 @@ L9BD4:
 9BE0 1083010e    cmpd   #270
 9BE4 102e0019    lbgt   $9c01
 9BE8 ec62        ldd    2, s
-9BEA 53          comb   
-9BEB 43          coma   
+9BEA 53          comb
+9BEB 43          coma
 9BEC c30001      addd   #1
 9BEF ed62        std    2, s
 9BF1 ec60        ldd    0, s
-9BF3 53          comb   
-9BF4 43          coma   
+9BF3 53          comb
+9BF4 43          coma
 9BF5 c30001      addd   #1
 9BF8 ed60        std    0, s
 9BFA ec68        ldd    8, s
@@ -12028,8 +12029,8 @@ L9C01:
 9C0D 10830167    cmpd   #359
 9C11 102e0010    lbgt   $9c25
 9C15 ec60        ldd    0, s
-9C17 53          comb   
-9C18 43          coma   
+9C17 53          comb
+9C18 43          coma
 9C19 c30001      addd   #1
 9C1C ed60        std    0, s
 9C1E cc0168      ldd    #360
@@ -12037,45 +12038,45 @@ L9C01:
 9C23 ed68        std    8, s
 L9C25:
 9C25 ec68        ldd    8, s
-9C27 58          lslb   
-9C28 49          rola   
-9C29 108ead90    ldy    #-21104
+9C27 58          lslb
+9C28 49          rola
+9C29 108ead90    ldy    #-21104            ; COSINE_PERCENT
 9C2D ecab        ldd    d, y
-9C2F dd02        std    $02
+9C2F dd02        std    $02                ; temp_b
 9C31 ec6a        ldd    10, s
-9C33 bda45b      jsr    $a45b
+9C33 bda45b      jsr    int_mul
 9C36 ed6c        std    12, s
 9C38 cc0064      ldd    #100
-9C3B dd02        std    $02
+9C3B dd02        std    $02                ; temp_b
 9C3D ec6c        ldd    12, s
-9C3F bda4b7      jsr    $a4b7
+9C3F bda4b7      jsr    int_div
 9C42 ed66        std    6, s
 9C44 cc00fe      ldd    #254
-9C47 dd02        std    $02
+9C47 dd02        std    $02                ; temp_b
 9C49 ec66        ldd    6, s
 9C4B d403        andb   $03
-9C4D 9402        anda   $02
+9C4D 9402        anda   $02                ; temp_b
 9C4F ed66        std    6, s
 9C51 cc005a      ldd    #90
 9C54 a368        subd   8, s
-9C56 58          lslb   
-9C57 49          rola   
-9C58 108ead90    ldy    #-21104
+9C56 58          lslb
+9C57 49          rola
+9C58 108ead90    ldy    #-21104            ; COSINE_PERCENT
 9C5C ecab        ldd    d, y
-9C5E dd02        std    $02
+9C5E dd02        std    $02                ; temp_b
 9C60 ec6a        ldd    10, s
-9C62 bda45b      jsr    $a45b
+9C62 bda45b      jsr    int_mul
 9C65 ed6c        std    12, s
 9C67 cc0064      ldd    #100
-9C6A dd02        std    $02
+9C6A dd02        std    $02                ; temp_b
 9C6C ec6c        ldd    12, s
-9C6E bda4b7      jsr    $a4b7
+9C6E bda4b7      jsr    int_div
 9C71 ed64        std    4, s
 9C73 cc00fe      ldd    #254
-9C76 dd02        std    $02
+9C76 dd02        std    $02                ; temp_b
 9C78 ec64        ldd    4, s
 9C7A d403        andb   $03
-9C7C 9402        anda   $02
+9C7C 9402        anda   $02                ; temp_b
 9C7E ed64        std    4, s
 9C80 ec62        ldd    2, s
 9C82 3406        pshs   a, b
@@ -12089,84 +12090,84 @@ L9C25:
 9C93 3406        pshs   a, b
 9C95 bd979a      jsr    run_y
 9C98 3264        leas   4, s
-9C9A bd3cb6      jsr    $3cb6
+9C9A bd3cb6      jsr    lcd_blank_line2
 9C9D 326e        leas   14, s
-9C9F 39          rts    
+9C9F 39          rts
 
 ; ---- check_offsets (9CA0)  from 9E0D
 9CA0 327c        leas   -4, s
-9CA2 cc1798      ldd    #6040
-9CA5 dd02        std    $02
-9CA7 cc183c      ldd    #6204
-9CAA bd317b      jsr    $317b
+9CA2 cc1798      ldd    #6040              ; offset_max
+9CA5 dd02        std    $02                ; temp_b
+9CA7 cc183c      ldd    #6204              ; offset_x
+9CAA bd317b      jsr    f_compare
 9CAD 102e0012    lbgt   $9cc3
-9CB1 cc1798      ldd    #6040
+9CB1 cc1798      ldd    #6040              ; offset_max
 9CB4 bd3165      jsr    f_neg
-9CB7 dd02        std    $02
-9CB9 cc183c      ldd    #6204
-9CBC bd317b      jsr    $317b
+9CB7 dd02        std    $02                ; temp_b
+9CB9 cc183c      ldd    #6204              ; offset_x
+9CBC bd317b      jsr    f_compare
 9CBF 102c000b    lbge   $9cce
 L9CC3:
-9CC3 cc17fc      ldd    #6140
-9CC6 dd02        std    $02
-9CC8 cc183c      ldd    #6204
-9CCB bd31a9      jsr    $31a9
+9CC3 cc17fc      ldd    #6140              ; f_zero
+9CC6 dd02        std    $02                ; temp_b
+9CC8 cc183c      ldd    #6204              ; offset_x
+9CCB bd31a9      jsr    f_store
 L9CCE:
-9CCE cc1798      ldd    #6040
-9CD1 dd02        std    $02
-9CD3 cc1840      ldd    #6208
-9CD6 bd317b      jsr    $317b
+9CCE cc1798      ldd    #6040              ; offset_max
+9CD1 dd02        std    $02                ; temp_b
+9CD3 cc1840      ldd    #6208              ; offset_y
+9CD6 bd317b      jsr    f_compare
 9CD9 102e0012    lbgt   $9cef
-9CDD cc1798      ldd    #6040
+9CDD cc1798      ldd    #6040              ; offset_max
 9CE0 bd3165      jsr    f_neg
-9CE3 dd02        std    $02
-9CE5 cc1840      ldd    #6208
-9CE8 bd317b      jsr    $317b
+9CE3 dd02        std    $02                ; temp_b
+9CE5 cc1840      ldd    #6208              ; offset_y
+9CE8 bd317b      jsr    f_compare
 9CEB 102c000b    lbge   $9cfa
 L9CEF:
-9CEF cc17fc      ldd    #6140
-9CF2 dd02        std    $02
-9CF4 cc1840      ldd    #6208
-9CF7 bd31a9      jsr    $31a9
+9CEF cc17fc      ldd    #6140              ; f_zero
+9CF2 dd02        std    $02                ; temp_b
+9CF4 cc1840      ldd    #6208              ; offset_y
+9CF7 bd31a9      jsr    f_store
 L9CFA:
-9CFA cc1798      ldd    #6040
-9CFD dd02        std    $02
-9CFF cc1844      ldd    #6212
-9D02 bd317b      jsr    $317b
+9CFA cc1798      ldd    #6040              ; offset_max
+9CFD dd02        std    $02                ; temp_b
+9CFF cc1844      ldd    #6212              ; offset_zr
+9D02 bd317b      jsr    f_compare
 9D05 102e0012    lbgt   $9d1b
-9D09 cc1798      ldd    #6040
+9D09 cc1798      ldd    #6040              ; offset_max
 9D0C bd3165      jsr    f_neg
-9D0F dd02        std    $02
-9D11 cc1844      ldd    #6212
-9D14 bd317b      jsr    $317b
+9D0F dd02        std    $02                ; temp_b
+9D11 cc1844      ldd    #6212              ; offset_zr
+9D14 bd317b      jsr    f_compare
 9D17 102c000b    lbge   $9d26
 L9D1B:
-9D1B cc17fc      ldd    #6140
-9D1E dd02        std    $02
-9D20 cc1844      ldd    #6212
-9D23 bd31a9      jsr    $31a9
+9D1B cc17fc      ldd    #6140              ; f_zero
+9D1E dd02        std    $02                ; temp_b
+9D20 cc1844      ldd    #6212              ; offset_zr
+9D23 bd31a9      jsr    f_store
 L9D26:
 9D26 3264        leas   4, s
-9D28 39          rts    
+9D28 39          rts
 
 ; ---- cmd_T_reset_all (9D29)  from A01F
 9D29 3260        leas   0, s
 9D2B bd64c2      jsr    defaults
-9D2E cc17fc      ldd    #6140
-9D31 dd02        std    $02
-9D33 cc183c      ldd    #6204
-9D36 bd31a9      jsr    $31a9
-9D39 cc17fc      ldd    #6140
-9D3C dd02        std    $02
-9D3E cc1840      ldd    #6208
-9D41 bd31a9      jsr    $31a9
-9D44 cc17fc      ldd    #6140
-9D47 dd02        std    $02
-9D49 cc1844      ldd    #6212
-9D4C bd31a9      jsr    $31a9
+9D2E cc17fc      ldd    #6140              ; f_zero
+9D31 dd02        std    $02                ; temp_b
+9D33 cc183c      ldd    #6204              ; offset_x
+9D36 bd31a9      jsr    f_store
+9D39 cc17fc      ldd    #6140              ; f_zero
+9D3C dd02        std    $02                ; temp_b
+9D3E cc1840      ldd    #6208              ; offset_y
+9D41 bd31a9      jsr    f_store
+9D44 cc17fc      ldd    #6140              ; f_zero
+9D47 dd02        std    $02                ; temp_b
+9D49 cc1844      ldd    #6212              ; offset_zr
+9D4C bd31a9      jsr    f_store
 9D4F bd6c66      jsr    encoder_clear
 9D52 3260        leas   0, s
-9D54 39          rts    
+9D54 39          rts
 
 ; ---- main (9D55)  from 306F
 9D55 32e8de      leas   -34, s
@@ -12177,7 +12178,7 @@ L9D26:
 9D62 8600        lda    #0
 9D64 b70e08      sta    DAC_ZR
 9D67 cc0000      ldd    #0
-9D6A fd2e93      std    $2e93
+9D6A fd2e93      std    keypad_box_reads_4
 9D6D cc0000      ldd    #0
 9D70 ede818      std    24, s
 9D73 ece818      ldd    24, s
@@ -12205,15 +12206,15 @@ L9D26:
 9DAD bd6752      jsr    serial_init
 9DB0 b60a00      lda    KEYPAD_LCD_DATA
 9DB3 a7e81f      sta    31, s
-9DB6 b60c00      lda    $0c00
+9DB6 b60c00      lda    IO_0C00_UNKNOWN
 9DB9 a7e81e      sta    30, s
-9DBC bd73df      jsr    $73df
-9DBF bd8ef4      jsr    $8ef4
+9DBC bd73df      jsr    load_tolerance_texts
+9DBF bd8ef4      jsr    load_automag_table
 9DC2 bd3c5b      jsr    lcd_clear
 9DC5 c680        ldb    #-128
 9DC7 b60e00      lda    LIMIT_SWITCHES
-9DCA d702        stb    $02
-9DCC 9402        anda   $02
+9DCA d702        stb    $02                ; temp_b
+9DCC 9402        anda   $02                ; temp_b
 9DCE 8100        cmpa   #0
 9DD0 1026000e    lbne   $9de2
 9DD4 cc0001      ldd    #1
@@ -12224,8 +12225,8 @@ L9D26:
 L9DE2:
 9DE2 c630        ldb    #48
 9DE4 b60e00      lda    LIMIT_SWITCHES
-9DE7 d702        stb    $02
-9DE9 9402        anda   $02
+9DE7 d702        stb    $02                ; temp_b
+9DE9 9402        anda   $02                ; temp_b
 9DEB 8130        cmpa   #48
 9DED 1026000e    lbne   $9dff
 9DF1 cc0003      ldd    #3
@@ -12245,15 +12246,15 @@ L9E0A:
 9E13 10830001    cmpd   #1
 9E17 1026000f    lbne   $9e2a
 9E1B cc0003      ldd    #3
-9E1E fd2dc9      std    $2dc9
+9E1E fd2dc9      std    column_shift_x
 9E21 cc0004      ldd    #4
-9E24 fd2dcb      std    $2dcb
+9E24 fd2dcb      std    column_shift_y
 9E27 7e9e36      jmp    $9e36
 L9E2A:
 9E2A cc0000      ldd    #0
-9E2D fd2dcb      std    $2dcb
-9E30 fc2dcb      ldd    $2dcb
-9E33 fd2dc9      std    $2dc9
+9E2D fd2dcb      std    column_shift_y
+9E30 fc2dcb      ldd    column_shift_y
+9E33 fd2dc9      std    column_shift_x
 L9E36:
 9E36 cc0003      ldd    #3
 9E39 3406        pshs   a, b
@@ -12263,44 +12264,44 @@ L9E36:
 9E44 1026001b    lbne   $9e63
 9E48 bd62dc      jsr    defaults_full
 9E4B cc0005      ldd    #5
-9E4E fd2de7      std    $2de7
+9E4E fd2de7      std    never_read_2DE7
 9E51 cc0004      ldd    #4
-9E54 fd2de5      std    $2de5
+9E54 fd2de5      std    never_used_2DE5
 9E57 cc0005      ldd    #5
-9E5A fd1206      std    $1206
+9E5A fd1206      std    never_read_1206
 9E5D cc0002      ldd    #2
-9E60 fd2ded      std    $2ded
+9E60 fd2ded      std    never_read_2DED
 L9E63:
 9E63 86ff        lda    #-1
 9E65 3402        pshs   a
 9E67 bd6cd9      jsr    xy_speed_range
 9E6A 3261        leas   1, s
 9E6C 8601        lda    #1
-9E6E b71183      sta    $1183
-9E71 fc2de5      ldd    $2de5
+9E6E b71183      sta    never_read_1183
+9E71 fc2de5      ldd    never_used_2DE5
 9E74 ede814      std    20, s
 9E77 cc0000      ldd    #0
 9E7A ed64        std    4, s
 9E7C ec64        ldd    4, s
 9E7E ed66        std    6, s
-9E80 bd96b5      jsr    $96b5
+9E80 bd96b5      jsr    fill_unused_table
 L9E83:
 9E83 7e9e89      jmp    $9e89
 L9E86:
 9E86 7e9e83      jmp    $9e83
 L9E89:
-9E89 cc125c      ldd    #4700
-9E8C dd02        std    $02
-9E8E cc18e8      ldd    #6376
-9E91 bd31a9      jsr    $31a9
-9E94 cc126c      ldd    #4716
-9E97 dd02        std    $02
-9E99 cc18ec      ldd    #6380
-9E9C bd31a9      jsr    $31a9
-9E9F cc127c      ldd    #4732
-9EA2 dd02        std    $02
-9EA4 cc18f0      ldd    #6384
-9EA7 bd31a9      jsr    $31a9
+9E89 cc125c      ldd    #4700              ; pos_x
+9E8C dd02        std    $02                ; temp_b
+9E8E cc18e8      ldd    #6376              ; pos_before_x
+9E91 bd31a9      jsr    f_store
+9E94 cc126c      ldd    #4716              ; pos_y
+9E97 dd02        std    $02                ; temp_b
+9E99 cc18ec      ldd    #6380              ; pos_before_y
+9E9C bd31a9      jsr    f_store
+9E9F cc127c      ldd    #4732              ; pos_zr
+9EA2 dd02        std    $02                ; temp_b
+9EA4 cc18f0      ldd    #6384              ; pos_before_zr
+9EA7 bd31a9      jsr    f_store
 9EAA bd733a      jsr    show_position_all
 9EAD bd3ffe      jsr    get_key_or_serial
 9EB0 bd94de      jsr    read_magnification
@@ -12317,40 +12318,40 @@ L9EBF:
 9ECD 1027000a    lbeq   $9edb
 9ED1 cc0003      ldd    #3
 9ED4 3406        pshs   a, b
-9ED6 bda43a      jsr    $a43a
+9ED6 bda43a      jsr    lcd_block_mark
 9ED9 3262        leas   2, s
 L9EDB:
 9EDB b60800      lda    KEYPAD_LCD_CONTROL
 9EDE 8104        cmpa   #4
 9EE0 10260009    lbne   $9eed
 9EE4 cc0001      ldd    #1
-9EE7 fd2e93      std    $2e93
+9EE7 fd2e93      std    keypad_box_reads_4
 9EEA 7e9ef3      jmp    $9ef3
 L9EED:
 9EED cc0000      ldd    #0
-9EF0 fd2e93      std    $2e93
+9EF0 fd2e93      std    keypad_box_reads_4
 L9EF3:
 9EF3 f61100      ldb    command
-9EF6 1d          sex    
-9EF7 dd02        std    $02
+9EF6 1d          sex
+9EF7 dd02        std    $02                ; temp_b
 9EF9 3410        pshs   x
-9EFB 108eae84    ldy    #-20860
+9EFB 108eae84    ldy    #-20860            ; MAIN_KEYS
 9EFF cc0033      ldd    #51
 L9F02:
 9F02 aea1        ldx    , y++
-9F04 9c02        cmpx   $02
+9F04 9c02        cmpx   $02                ; temp_b
 9F06 270a        beq    $9f12
 9F08 830001      subd   #1
 9F0B 26f5        bne    $9f02
 9F0D 3510        puls   x
 9F0F 160123      lbra   $a035
 L9F12:
-9F12 53          comb   
-9F13 43          coma   
+9F12 53          comb
+9F13 43          coma
 9F14 c30034      addd   #52
-9F17 58          lslb   
-9F18 49          rola   
-9F19 c3aeea      addd   #-20758
+9F17 58          lslb
+9F18 49          rola
+9F19 c3aeea      addd   #-20758            ; MAIN_KEY_TARGETS
 9F1C 1f02        tfr    d, y
 9F1E 3510        puls   x
 9F20 6eb4        jmp    [, y]
@@ -12487,7 +12488,7 @@ A022 7ea035      jmp    $a035
 LA025:
 A025 cc0000      ldd    #0
 A028 3406        pshs   a, b
-A02A bda43a      jsr    $a43a
+A02A bda43a      jsr    lcd_block_mark
 A02D 3262        leas   2, s
 A02F 7ea035      jmp    $a035
 LA032:
@@ -12495,8 +12496,8 @@ A032 7ea035      jmp    $a035
 LA035:
 A035 f6111b      ldb    mask_sw_x_pos
 A038 b60e00      lda    LIMIT_SWITCHES
-A03B d702        stb    $02
-A03D 9402        anda   $02
+A03B d702        stb    $02                ; temp_b
+A03D 9402        anda   $02                ; temp_b
 A03F 8100        cmpa   #0
 A041 1027001d    lbeq   $a062
 A045 b6110f      lda    dir_x
@@ -12512,8 +12513,8 @@ A05F 7ea08c      jmp    $a08c
 LA062:
 A062 f6111a      ldb    mask_sw_x_neg
 A065 b60e00      lda    LIMIT_SWITCHES
-A068 d702        stb    $02
-A06A 9402        anda   $02
+A068 d702        stb    $02                ; temp_b
+A06A 9402        anda   $02                ; temp_b
 A06C 8100        cmpa   #0
 A06E 1027001a    lbeq   $a08c
 A072 b6110f      lda    dir_x
@@ -12529,35 +12530,35 @@ LA08C:
 A08C b61181      lda    automag_on
 A08F 8100        cmpa   #0
 A091 1027002d    lbeq   $a0c2
-A095 fc2dff      ldd    $2dff
-A098 dd02        std    $02
+A095 fc2dff      ldd    automag_percent
+A098 dd02        std    $02                ; temp_b
 A09A fc2e01      ldd    speed_x
-A09D bda45b      jsr    $a45b
+A09D bda45b      jsr    int_mul
 A0A0 ede820      std    32, s
 A0A3 cc0064      ldd    #100
-A0A6 dd02        std    $02
+A0A6 dd02        std    $02                ; temp_b
 A0A8 ece820      ldd    32, s
-A0AB bda4b7      jsr    $a4b7
+A0AB bda4b7      jsr    int_div
 A0AE ede820      std    32, s
 A0B1 cc00fe      ldd    #254
-A0B4 dd02        std    $02
+A0B4 dd02        std    $02                ; temp_b
 A0B6 ece820      ldd    32, s
 A0B9 d403        andb   $03
-A0BB 9402        anda   $02
+A0BB 9402        anda   $02                ; temp_b
 A0BD ed6c        std    12, s
 A0BF 7ea0cf      jmp    $a0cf
 LA0C2:
 A0C2 cc0002      ldd    #2
-A0C5 dd02        std    $02
+A0C5 dd02        std    $02                ; temp_b
 A0C7 fc2e01      ldd    speed_x
-A0CA bda45b      jsr    $a45b
+A0CA bda45b      jsr    int_mul
 A0CD ed6c        std    12, s
 LA0CF:
 A0CF b6110f      lda    dir_x
 A0D2 8100        cmpa   #0
 A0D4 102700a7    lbeq   $a17f
 A0D8 b61181      lda    automag_on
-A0DB bda567      jsr    $a567
+A0DB bda567      jsr    not_byte
 A0DE 8100        cmpa   #0
 A0E0 10270009    lbeq   $a0ed
 A0E4 b61180      lda    xy_range
@@ -12567,22 +12568,22 @@ LA0ED:
 A0ED b61181      lda    automag_on
 A0F0 8100        cmpa   #0
 A0F2 10270079    lbeq   $a16f
-A0F6 fc2df1      ldd    $2df1
+A0F6 fc2df1      ldd    automag_range
 A0F9 10830003    cmpd   #3
 A0FD 1026006e    lbne   $a16f
 A101 ec6c        ldd    12, s
 A103 1083001e    cmpd   #30
 A107 102f0064    lble   $a16f
 LA10B:
-A10B cc18e8      ldd    #6376
-A10E dd02        std    $02
-A110 cc125c      ldd    #4700
-A113 bd317b      jsr    $317b
+A10B cc18e8      ldd    #6376              ; pos_before_x
+A10E dd02        std    $02                ; temp_b
+A110 cc125c      ldd    #4700              ; pos_x
+A113 bd317b      jsr    f_compare
 A116 10260010    lbne   $a12a
 A11A ec6c        ldd    12, s
 A11C 10830000    cmpd   #0
 A120 10270006    lbeq   $a12a
-A124 fc11ee      ldd    $11ee
+A124 fc11ee      ldd    start_speed
 A127 ede81c      std    28, s
 LA12A:
 A12A ece81c      ldd    28, s
@@ -12621,8 +12622,8 @@ A17C b70e06      sta    DAC_X
 LA17F:
 A17F f6111d      ldb    mask_sw_y_pos
 A182 b60e00      lda    LIMIT_SWITCHES
-A185 d702        stb    $02
-A187 9402        anda   $02
+A185 d702        stb    $02                ; temp_b
+A187 9402        anda   $02                ; temp_b
 A189 8100        cmpa   #0
 A18B 1027001d    lbeq   $a1ac
 A18F b61111      lda    dir_y
@@ -12638,8 +12639,8 @@ A1A9 7ea1d6      jmp    $a1d6
 LA1AC:
 A1AC f6111c      ldb    mask_sw_y_neg
 A1AF b60e00      lda    LIMIT_SWITCHES
-A1B2 d702        stb    $02
-A1B4 9402        anda   $02
+A1B2 d702        stb    $02                ; temp_b
+A1B4 9402        anda   $02                ; temp_b
 A1B6 8100        cmpa   #0
 A1B8 1027001a    lbeq   $a1d6
 A1BC b61111      lda    dir_y
@@ -12655,35 +12656,35 @@ LA1D6:
 A1D6 b61181      lda    automag_on
 A1D9 8100        cmpa   #0
 A1DB 1027002d    lbeq   $a20c
-A1DF fc2dff      ldd    $2dff
-A1E2 dd02        std    $02
+A1DF fc2dff      ldd    automag_percent
+A1E2 dd02        std    $02                ; temp_b
 A1E4 fc2e03      ldd    speed_y
-A1E7 bda45b      jsr    $a45b
+A1E7 bda45b      jsr    int_mul
 A1EA ede820      std    32, s
 A1ED cc0064      ldd    #100
-A1F0 dd02        std    $02
+A1F0 dd02        std    $02                ; temp_b
 A1F2 ece820      ldd    32, s
-A1F5 bda4b7      jsr    $a4b7
+A1F5 bda4b7      jsr    int_div
 A1F8 ede820      std    32, s
 A1FB cc00fe      ldd    #254
-A1FE dd02        std    $02
+A1FE dd02        std    $02                ; temp_b
 A200 ece820      ldd    32, s
 A203 d403        andb   $03
-A205 9402        anda   $02
+A205 9402        anda   $02                ; temp_b
 A207 ed6a        std    10, s
 A209 7ea219      jmp    $a219
 LA20C:
 A20C cc0002      ldd    #2
-A20F dd02        std    $02
+A20F dd02        std    $02                ; temp_b
 A211 fc2e03      ldd    speed_y
-A214 bda45b      jsr    $a45b
+A214 bda45b      jsr    int_mul
 A217 ed6a        std    10, s
 LA219:
 A219 b61111      lda    dir_y
 A21C 8100        cmpa   #0
 A21E 102700a8    lbeq   $a2ca
 A222 b61181      lda    automag_on
-A225 bda567      jsr    $a567
+A225 bda567      jsr    not_byte
 A228 8100        cmpa   #0
 A22A 10270009    lbeq   $a237
 A22E b61180      lda    xy_range
@@ -12693,22 +12694,22 @@ LA237:
 A237 b61181      lda    automag_on
 A23A 8100        cmpa   #0
 A23C 1027007a    lbeq   $a2ba
-A240 fc2df1      ldd    $2df1
+A240 fc2df1      ldd    automag_range
 A243 10830003    cmpd   #3
 A247 1026006f    lbne   $a2ba
 A24B ec6a        ldd    10, s
 A24D 1083001e    cmpd   #30
 A251 102f0065    lble   $a2ba
 LA255:
-A255 cc18ec      ldd    #6380
-A258 dd02        std    $02
-A25A cc126c      ldd    #4716
-A25D bd317b      jsr    $317b
+A255 cc18ec      ldd    #6380              ; pos_before_y
+A258 dd02        std    $02                ; temp_b
+A25A cc126c      ldd    #4716              ; pos_y
+A25D bd317b      jsr    f_compare
 A260 10260011    lbne   $a275
 A264 fc2e03      ldd    speed_y
 A267 10830000    cmpd   #0
 A26B 10270006    lbeq   $a275
-A26F fc11ee      ldd    $11ee
+A26F fc11ee      ldd    start_speed
 A272 ede81a      std    26, s
 LA275:
 A275 ece81a      ldd    26, s
@@ -12750,8 +12751,8 @@ A2CD 8101        cmpa   #1
 A2CF 10260057    lbne   $a32a
 A2D3 f61128      ldb    mask_sw_z_pos
 A2D6 b60e00      lda    LIMIT_SWITCHES
-A2D9 d702        stb    $02
-A2DB 9402        anda   $02
+A2D9 d702        stb    $02                ; temp_b
+A2DB 9402        anda   $02                ; temp_b
 A2DD 8100        cmpa   #0
 A2DF 1027001d    lbeq   $a300
 A2E3 b61126      lda    dir_zr
@@ -12767,8 +12768,8 @@ A2FD 7ea32a      jmp    $a32a
 LA300:
 A300 f61129      ldb    mask_sw_z_neg
 A303 b60e00      lda    LIMIT_SWITCHES
-A306 d702        stb    $02
-A308 9402        anda   $02
+A306 d702        stb    $02                ; temp_b
+A308 9402        anda   $02                ; temp_b
 A30A 8100        cmpa   #0
 A30C 1027001a    lbeq   $a32a
 A310 b61126      lda    dir_zr
@@ -12784,45 +12785,45 @@ LA32A:
 A32A b61181      lda    automag_on
 A32D 8100        cmpa   #0
 A32F 1027002d    lbeq   $a360
-A333 fc2e77      ldd    $2e77
-A336 dd02        std    $02
+A333 fc2e77      ldd    zr_percent
+A336 dd02        std    $02                ; temp_b
 A338 fc2e05      ldd    speed_zr
-A33B bda45b      jsr    $a45b
+A33B bda45b      jsr    int_mul
 A33E ede820      std    32, s
 A341 cc0064      ldd    #100
-A344 dd02        std    $02
+A344 dd02        std    $02                ; temp_b
 A346 ece820      ldd    32, s
-A349 bda4b7      jsr    $a4b7
+A349 bda4b7      jsr    int_div
 A34C ede820      std    32, s
 A34F cc00fe      ldd    #254
-A352 dd02        std    $02
+A352 dd02        std    $02                ; temp_b
 A354 ece820      ldd    32, s
 A357 d403        andb   $03
-A359 9402        anda   $02
+A359 9402        anda   $02                ; temp_b
 A35B ed68        std    8, s
 A35D 7ea36d      jmp    $a36d
 LA360:
 A360 cc0002      ldd    #2
-A363 dd02        std    $02
+A363 dd02        std    $02                ; temp_b
 A365 fc2e05      ldd    speed_zr
-A368 bda45b      jsr    $a45b
+A368 bda45b      jsr    int_mul
 A36B ed68        std    8, s
 LA36D:
 A36D b61126      lda    dir_zr
 A370 8100        cmpa   #0
 A372 1027007b    lbeq   $a3f1
-A376 fc2e79      ldd    $2e79
+A376 fc2e79      ldd    zr_range
 A379 10830001    cmpd   #1
 A37D 102f0062    lble   $a3e3
-A381 cc18f0      ldd    #6384
-A384 dd02        std    $02
-A386 cc127c      ldd    #4732
-A389 bd317b      jsr    $317b
+A381 cc18f0      ldd    #6384              ; pos_before_zr
+A384 dd02        std    $02                ; temp_b
+A386 cc127c      ldd    #4732              ; pos_zr
+A389 bd317b      jsr    f_compare
 A38C 10260011    lbne   $a3a1
 A390 fc2e05      ldd    speed_zr
 A393 10830000    cmpd   #0
 A397 10270006    lbeq   $a3a1
-A39B fc11ee      ldd    $11ee
+A39B fc11ee      ldd    start_speed
 A39E ede818      std    24, s
 LA3A1:
 A3A1 ece818      ldd    24, s
@@ -12859,18 +12860,18 @@ A3EA ec6e        ldd    14, s
 A3EC 1f98        tfr    b, a
 A3EE b70e08      sta    DAC_ZR
 LA3F1:
-A3F1 ccaf50      ldd    #-20656
-A3F4 dd02        std    $02
-A3F6 cc2e07      ldd    #11783
-A3F9 bd317b      jsr    $317b
+A3F1 ccaf50      ldd    #-20656            ; K_WRONG_2000_MAIN
+A3F4 dd02        std    $02                ; temp_b
+A3F6 cc2e07      ldd    #11783             ; magnification
+A3F9 bd317b      jsr    f_compare
 A3FC 10260024    lbne   $a424
 A400 c69f        ldb    #-97
 A402 b61104      lda    control_copy
-A405 d702        stb    $02
-A407 9402        anda   $02
+A405 d702        stb    $02                ; temp_b
+A407 9402        anda   $02                ; temp_b
 A409 a7e820      sta    32, s
-A40C fc2df1      ldd    $2df1
-A40F 108eaa17    ldy    #-21993
+A40C fc2df1      ldd    automag_range
+A40F 108eaa17    ldy    #-21993            ; RANGE_BITS
 A413 a6ab        lda    d, y
 A415 a7e821      sta    33, s
 A418 a6e820      lda    32, s
@@ -12883,131 +12884,131 @@ A427 3406        pshs   a, b
 A429 bd396b      jsr    delay
 A42C 3262        leas   2, s
 A42E 8600        lda    #0
-A430 b72d1c      sta    $2d1c
+A430 b72d1c      sta    never_read_2D1C
 A433 7e9e86      jmp    $9e86
 
-; ---- sub_A436 (A436)  from nowhere
+; ---- unused_drop_34_bytes (A436)  from nowhere
 A436 32e822      leas   34, s
-A439 39          rts    
+A439 39          rts
 
-; ---- sub_A43A (A43A)  from 9ED6 A02A
+; ---- lcd_block_mark (A43A)  from 9ED6 A02A
 A43A 327e        leas   -2, s
 A43C ec64        ldd    4, s
-A43E fd2deb      std    $2deb
+A43E fd2deb      std    lcd_mark_argument
 A441 cc0020      ldd    #32
 A444 3406        pshs   a, b
 A446 bd39fb      jsr    lcd_command
 A449 3262        leas   2, s
 A44B cc0003      ldd    #3
-A44E b32deb      subd   $2deb
+A44E b32deb      subd   lcd_mark_argument
 A451 3406        pshs   a, b
 A453 bd3a1b      jsr    lcd_data
 A456 3262        leas   2, s
 A458 3262        leas   2, s
-A45A 39          rts    
+A45A 39          rts
 
-; ---- sub_A45B (A45B)  from 4079 44A0 44E7 4519 45BD 740D 745C 74AB 74F1 7659 77E0 786F
-A45B dd00        std    $00
-A45D d602        ldb    $02
+; ---- int_mul (A45B)  from 4079 44A0 44E7 4519 45BD 740D 745C 74AB 74F1 7659 77E0 786F
+A45B dd00        std    $00                ; temp_a
+A45D d602        ldb    $02                ; temp_b
 A45F 8580        bita   #-128
 A461 260a        bne    $a46d
 A463 c580        bitb   #-128
 A465 261a        bne    $a481
-A467 bda57d      jsr    $a57d
-A46A dc00        ldd    $00
-A46C 39          rts    
+A467 bda57d      jsr    uint_mul
+A46A dc00        ldd    $00                ; temp_a
+A46C 39          rts
 LA46D:
 A46D c580        bitb   #-128
 A46F 262a        bne    $a49b
 A471 cc0000      ldd    #0
-A474 9300        subd   $00
-A476 dd00        std    $00
-A478 bda57d      jsr    $a57d
+A474 9300        subd   $00                ; temp_a
+A476 dd00        std    $00                ; temp_a
+A478 bda57d      jsr    uint_mul
 A47B cc0000      ldd    #0
-A47E 9300        subd   $00
-A480 39          rts    
+A47E 9300        subd   $00                ; temp_a
+A480 39          rts
 LA481:
-A481 109e02      ldy    $02
+A481 109e02      ldy    $02                ; temp_b
 A484 3420        pshs   y
 A486 cc0000      ldd    #0
-A489 9302        subd   $02
-A48B dd02        std    $02
-A48D bda57d      jsr    $a57d
+A489 9302        subd   $02                ; temp_b
+A48B dd02        std    $02                ; temp_b
+A48D bda57d      jsr    uint_mul
 A490 cc0000      ldd    #0
-A493 9300        subd   $00
+A493 9300        subd   $00                ; temp_a
 A495 3520        puls   y
-A497 109f02      sty    $02
-A49A 39          rts    
+A497 109f02      sty    $02                ; temp_b
+A49A 39          rts
 LA49B:
-A49B dc02        ldd    $02
+A49B dc02        ldd    $02                ; temp_b
 A49D 3406        pshs   a, b
 A49F cc0000      ldd    #0
-A4A2 9300        subd   $00
-A4A4 dd00        std    $00
+A4A2 9300        subd   $00                ; temp_a
+A4A4 dd00        std    $00                ; temp_a
 A4A6 cc0000      ldd    #0
-A4A9 9302        subd   $02
-A4AB dd02        std    $02
-A4AD bda57d      jsr    $a57d
+A4A9 9302        subd   $02                ; temp_b
+A4AB dd02        std    $02                ; temp_b
+A4AD bda57d      jsr    uint_mul
 A4B0 3506        puls   a, b
-A4B2 dd02        std    $02
-A4B4 dc00        ldd    $00
-A4B6 39          rts    
+A4B2 dd02        std    $02                ; temp_b
+A4B4 dc00        ldd    $00                ; temp_a
+A4B6 39          rts
 
-; ---- sub_A4B7 (A4B7)  from 4466 44C7 44F9 4558 7856 7F02 8163 84FB 9141 9166 941E 9443
-A4B7 dd00        std    $00
-A4B9 d602        ldb    $02
+; ---- int_div (A4B7)  from 4466 44C7 44F9 4558 7856 7F02 8163 84FB 9141 9166 941E 9443
+A4B7 dd00        std    $00                ; temp_a
+A4B9 d602        ldb    $02                ; temp_b
 A4BB 8580        bita   #-128
 A4BD 260a        bne    $a4c9
 A4BF c580        bitb   #-128
 A4C1 261a        bne    $a4dd
-A4C3 bda5c7      jsr    $a5c7
-A4C6 dc00        ldd    $00
-A4C8 39          rts    
+A4C3 bda5c7      jsr    uint_div
+A4C6 dc00        ldd    $00                ; temp_a
+A4C8 39          rts
 LA4C9:
 A4C9 c580        bitb   #-128
 A4CB 262c        bne    $a4f9
 A4CD cc0000      ldd    #0
-A4D0 9300        subd   $00
-A4D2 dd00        std    $00
-A4D4 bda5c7      jsr    $a5c7
+A4D0 9300        subd   $00                ; temp_a
+A4D2 dd00        std    $00                ; temp_a
+A4D4 bda5c7      jsr    uint_div
 A4D7 cc0000      ldd    #0
-A4DA 9300        subd   $00
-A4DC 39          rts    
+A4DA 9300        subd   $00                ; temp_a
+A4DC 39          rts
 LA4DD:
-A4DD dc02        ldd    $02
+A4DD dc02        ldd    $02                ; temp_b
 A4DF 3406        pshs   a, b
 A4E1 cc0000      ldd    #0
-A4E4 9302        subd   $02
-A4E6 dd02        std    $02
-A4E8 bda5c7      jsr    $a5c7
+A4E4 9302        subd   $02                ; temp_b
+A4E6 dd02        std    $02                ; temp_b
+A4E8 bda5c7      jsr    uint_div
 A4EB cc0000      ldd    #0
-A4EE 9300        subd   $00
-A4F0 dd00        std    $00
+A4EE 9300        subd   $00                ; temp_a
+A4F0 dd00        std    $00                ; temp_a
 A4F2 3506        puls   a, b
-A4F4 dd02        std    $02
-A4F6 dc00        ldd    $00
-A4F8 39          rts    
+A4F4 dd02        std    $02                ; temp_b
+A4F6 dc00        ldd    $00                ; temp_a
+A4F8 39          rts
 LA4F9:
-A4F9 dc02        ldd    $02
+A4F9 dc02        ldd    $02                ; temp_b
 A4FB 3406        pshs   a, b
 A4FD cc0000      ldd    #0
-A500 9300        subd   $00
-A502 dd00        std    $00
+A500 9300        subd   $00                ; temp_a
+A502 dd00        std    $00                ; temp_a
 A504 cc0000      ldd    #0
-A507 9302        subd   $02
-A509 dd02        std    $02
-A50B bda5c7      jsr    $a5c7
+A507 9302        subd   $02                ; temp_b
+A509 dd02        std    $02                ; temp_b
+A50B bda5c7      jsr    uint_div
 A50E 3506        puls   a, b
-A510 dd02        std    $02
-A512 dc00        ldd    $00
-A514 39          rts    
+A510 dd02        std    $02                ; temp_b
+A512 dc00        ldd    $00                ; temp_a
+A514 39          rts
 
-; ---- sub_A515 (A515)  from 4B28
+; ---- byte_div (A515)  from 4B28
 A515 7ea628      jmp    $a628
 
-; ---- sub_A518 (A518)  from 3A09 3A29
+; ---- int_shift_right (A518)  from 3A09 3A29
 A518 3406        pshs   a, b
-A51A dc02        ldd    $02
+A51A dc02        ldd    $02                ; temp_b
 A51C 2604        bne    $a522
 A51E 3506        puls   a, b
 A520 2022        bra    $a544
@@ -13025,18 +13026,18 @@ A534 ccffff      ldd    #-1
 A537 200b        bra    $a544
 LA539:
 A539 3506        puls   a, b
-A53B 109e02      ldy    $02
+A53B 109e02      ldy    $02                ; temp_b
 LA53E:
-A53E 47          asra   
-A53F 56          rorb   
+A53E 47          asra
+A53F 56          rorb
 A540 313f        leay   -1, y
 A542 26fa        bne    $a53e
 LA544:
-A544 39          rts    
+A544 39          rts
 
-; ---- sub_A545 (A545)  from 39F1
+; ---- int_shift_left (A545)  from 39F1
 A545 3406        pshs   a, b
-A547 dc02        ldd    $02
+A547 dc02        ldd    $02                ; temp_b
 A549 2604        bne    $a54f
 A54B 3506        puls   a, b
 A54D 2017        bra    $a566
@@ -13048,25 +13049,25 @@ A556 cc0000      ldd    #0
 A559 200b        bra    $a566
 LA55B:
 A55B 3506        puls   a, b
-A55D 109e02      ldy    $02
+A55D 109e02      ldy    $02                ; temp_b
 LA560:
-A560 58          lslb   
-A561 49          rola   
+A560 58          lslb
+A561 49          rola
 A562 313f        leay   -1, y
 A564 26fa        bne    $a560
 LA566:
-A566 39          rts    
+A566 39          rts
 
-; ---- sub_A567 (A567)  from 4CEC 4D4B 4DFE 4EBF 4F14 4FDC 5117 51E3 5238 52DA 5415 54A0
-A567 4d          tsta   
+; ---- not_byte (A567)  from 4CEC 4D4B 4DFE 4EBF 4F14 4FDC 5117 51E3 5238 52DA 5415 54A0
+A567 4d          tsta
 A568 2603        bne    $a56d
 A56A 8601        lda    #1
-A56C 39          rts    
+A56C 39          rts
 LA56D:
-A56D 4f          clra   
-A56E 39          rts    
+A56D 4f          clra
+A56E 39          rts
 
-; ---- sub_A56F (A56F)  from 6D4C 7208
+; ---- not_int (A56F)  from 6D4C 7208
 A56F 830000      subd   #0
 A572 2605        bne    $a579
 A574 cc0001      ldd    #1
@@ -13074,78 +13075,78 @@ A577 2003        bra    $a57c
 LA579:
 A579 cc0000      ldd    #0
 LA57C:
-A57C 39          rts    
+A57C 39          rts
 
-; ---- sub_A57D (A57D)  from A467 A478 A48D A4AD
+; ---- uint_mul (A57D)  from A467 A478 A48D A4AD
 A57D 3410        pshs   x
-A57F 9e00        ldx    $00
+A57F 9e00        ldx    $00                ; temp_a
 A581 8c0000      cmpx   #0
 A584 2604        bne    $a58a
-A586 9f00        stx    $00
+A586 9f00        stx    $00                ; temp_a
 A588 203a        bra    $a5c4
 LA58A:
-A58A 9e02        ldx    $02
+A58A 9e02        ldx    $02                ; temp_b
 A58C 8c0000      cmpx   #0
 A58F 2604        bne    $a595
-A591 9f00        stx    $00
+A591 9f00        stx    $00                ; temp_a
 A593 202f        bra    $a5c4
 LA595:
-A595 9e02        ldx    $02
+A595 9e02        ldx    $02                ; temp_b
 A597 3410        pshs   x
 A599 cc0000      ldd    #0
-A59C 0d02        tst    $02
+A59C 0d02        tst    $02                ; temp_b
 A59E 270f        beq    $a5af
 A5A0 8e0008      ldx    #8
 LA5A3:
-A5A3 58          lslb   
-A5A4 49          rola   
-A5A5 0802        lsl    $02
+A5A3 58          lslb
+A5A4 49          rola
+A5A5 0802        lsl    $02                ; temp_b
 A5A7 2402        bcc    $a5ab
-A5A9 d300        addd   $00
+A5A9 d300        addd   $00                ; temp_a
 LA5AB:
 A5AB 301f        leax   -1, x
 A5AD 26f4        bne    $a5a3
 LA5AF:
 A5AF 8e0008      ldx    #8
 LA5B2:
-A5B2 58          lslb   
-A5B3 49          rola   
+A5B2 58          lslb
+A5B3 49          rola
 A5B4 0803        lsl    $03
 A5B6 2402        bcc    $a5ba
-A5B8 d300        addd   $00
+A5B8 d300        addd   $00                ; temp_a
 LA5BA:
 A5BA 301f        leax   -1, x
 A5BC 26f4        bne    $a5b2
-A5BE dd00        std    $00
+A5BE dd00        std    $00                ; temp_a
 A5C0 3510        puls   x
-A5C2 9f02        stx    $02
+A5C2 9f02        stx    $02                ; temp_b
 LA5C4:
 A5C4 3510        puls   x
-A5C6 39          rts    
+A5C6 39          rts
 
-; ---- sub_A5C7 (A5C7)  from A4C3 A4D4 A4E8 A50B
+; ---- uint_div (A5C7)  from A4C3 A4D4 A4E8 A50B
 A5C7 3410        pshs   x
-A5C9 9e00        ldx    $00
+A5C9 9e00        ldx    $00                ; temp_a
 A5CB 8c0000      cmpx   #0
 A5CE 260a        bne    $a5da
-A5D0 109e04      ldy    $04
+A5D0 109e04      ldy    $04                ; remainder_pointer
 A5D3 afa9100e    stx    4110, y
 A5D7 3510        puls   x
-A5D9 39          rts    
+A5D9 39          rts
 LA5DA:
-A5DA 9e02        ldx    $02
+A5DA 9e02        ldx    $02                ; temp_b
 A5DC 8c0000      cmpx   #0
 A5DF 2608        bne    $a5e9
 A5E1 8effff      ldx    #-1
-A5E4 9f00        stx    $00
+A5E4 9f00        stx    $00                ; temp_a
 A5E6 3510        puls   x
-A5E8 39          rts    
+A5E8 39          rts
 LA5E9:
-A5E9 9e00        ldx    $00
+A5E9 9e00        ldx    $00                ; temp_a
 A5EB 3410        pshs   x
 A5ED 8e0000      ldx    #0
 A5F0 3410        pshs   x
-A5F2 9f00        stx    $00
+A5F2 9f00        stx    $00                ; temp_a
 A5F4 8611        lda    #17
 A5F6 3402        pshs   a
 A5F8 1f41        tfr    s, x
@@ -13157,7 +13158,7 @@ A600 6902        rol    2, x
 A602 6901        rol    1, x
 LA604:
 A604 ec01        ldd    1, x
-A606 9302        subd   $02
+A606 9302        subd   $02                ; temp_b
 A608 2506        bcs    $a610
 A60A ed01        std    1, x
 A60C 1a01        orcc   #1
@@ -13166,195 +13167,333 @@ LA610:
 A610 1cfe        andcc  #-2
 LA612:
 A612 0901        rol    $01
-A614 0900        rol    $00
+A614 0900        rol    $00                ; temp_a
 A616 6a00        dec    0, x
 A618 26e2        bne    $a5fc
 A61A ec01        ldd    1, x
-A61C 109e04      ldy    $04
+A61C 109e04      ldy    $04                ; remainder_pointer
 A61F eda9100e    std    4110, y
 A623 3265        leas   5, s
 A625 3510        puls   x
-A627 39          rts    
+A627 39          rts
 LA628:
-A628 4d          tsta   
+A628 4d          tsta
 A629 2608        bne    $a633
-A62B 109e04      ldy    $04
+A62B 109e04      ldy    $04                ; remainder_pointer
 A62E a7a9100e    sta    4110, y
-A632 39          rts    
+A632 39          rts
 LA633:
-A633 5d          tstb   
+A633 5d          tstb
 A634 2603        bne    $a639
 A636 86ff        lda    #-1
-A638 39          rts    
+A638 39          rts
 LA639:
 A639 3410        pshs   x
-A63B d702        stb    $02
+A63B d702        stb    $02                ; temp_b
 A63D 1f89        tfr    a, b
-A63F 4f          clra   
-A640 9700        sta    $00
+A63F 4f          clra
+A640 9700        sta    $00                ; temp_a
 A642 8e0009      ldx    #9
 A645 2002        bra    $a649
 LA647:
-A647 58          lslb   
-A648 49          rola   
+A647 58          lslb
+A648 49          rola
 LA649:
-A649 9102        cmpa   $02
+A649 9102        cmpa   $02                ; temp_b
 A64B 2506        bcs    $a653
-A64D 9002        suba   $02
+A64D 9002        suba   $02                ; temp_b
 A64F 1a01        orcc   #1
 A651 2002        bra    $a655
 LA653:
 A653 1cfe        andcc  #-2
 LA655:
-A655 0900        rol    $00
+A655 0900        rol    $00                ; temp_a
 A657 301f        leax   -1, x
 A659 26ec        bne    $a647
-A65B 109e04      ldy    $04
+A65B 109e04      ldy    $04                ; remainder_pointer
 A65E a7a9100e    sta    4110, y
-A662 9600        lda    $00
+A662 9600        lda    $00                ; temp_a
 A664 3510        puls   x
-A666 39          rts    
-A667 .data 00000000307530740000202020202020 ....0u0t..      
-A677 .data 2020202020202020202020202020003c               .<
-A687 .data 3e2e2d313233343536373839307e0d72 >.-1234567890~.r
-A697 .data 7a740071797300010204082020202020 zt.qys.....     
-A6A7 .data 002031302e303030002031302e300020 . 10.000. 10.0. 
-A6B7 .data 30302e303030002030302e3000203030 00.000. 00.0. 00
-A6C7 .data 2e3030302045002030302e3020450000 .000 E. 00.0 E..
-A6D7 .data 00000100020009000300050006000900 ................
-A6E7 .data 04000700080009000900090009000900 ................
-A6F7 .data 00000300040009476f546f2831292020 .......GoTo(1)  
-A707 .data 5828322920205928332900476f546f20 X(2)  Y(3).GoTo 
-A717 .data 20582020202059200020202020200047  X    Y .     .G
-A727 .data 6f546f20205820202020592000202020 oTo  X    Y .   
-A737 .data 202000456e746572206e657720585900   .Enter new XY.
-A747 .data 2020456e746572206e6577203a002020   Enter new :.  
-A757 .data 456e746572206e6577203a0053657420 Enter new :.Set 
-A767 .data 647269766520617865730058593c313e drive axes.XY<1>
-A777 .data 2058595a3c323e205859523c333e0058  XYZ<2> XYR<3>.X
-A787 .data 59205370656564005370656564206d61 Y Speed.Speed ma
-A797 .data 780052616d702d757020200053706565 x.Ramp-up  .Spee
-A7A7 .data 64206d696e0052616d7020646f776e20 d min.Ramp down 
-A7B7 .data 005a206472697665207370656564005a .Z drive speed.Z
-A7C7 .data 207370656564206d6178005a2072616d  speed max.Z ram
-A7D7 .data 702d7570202000522064726976652073 p-up  .R drive s
-A7E7 .data 706565640052207370656564206d6178 peed.R speed max
-A7F7 .data 00522072616d702d7570202000000000 .R ramp-up  ....
-A807 .data 580059005a20204c696d6974204d696e X.Y.Z  Limit Min
-A817 .data 004e65772076616c7565203f0020204c .New value ?.  L
-A827 .data 696d6974204d6178004e65772076616c imit Max.New val
-A837 .data 7565203f005859206261636b6c617368 ue ?.XY backlash
-A847 .data 203a004e65772076616c756520203f00  :.New value  ?.
-A857 .data 5a206261636b6c617368203a004e6577 Z backlash :.New
-A867 .data 2076616c756520203f0052206261636b  value  ?.R back
-A877 .data 6c617368203a004e65772076616c7565 lash :.New value
-A887 .data 20203f00202020204155544f2d43454e   ?.    AUTO-CEN
-A897 .data 54524500507265737320454e54455220 TRE.Press ENTER 
-A8A7 .data 746f207374617274002d3939002d3939 to start.-99.-99
-A8B7 .data 00343000323000535441474520434f4e .40.20.STAGE CON
-A8C7 .data 54524f4c0056657273696f6e20302e30 TROL.Version 0.0
-A8D7 .data 004f4646004f4e2000a8d8a8dc204155 .OFF.ON ..... AU
-A8E7 .data 544f4d41475350454544202d2000313d TOMAGSPEED - .1=
-A8F7 .data 6f6e20303d6f66660000000032004b00 on 0=off....2.K.
-A907 .data 6e00860096012c025804b0070809600e n.....,.X.....`.
-A917 .data 1012c01c2025804b0042617564207261 .... %.K.Baud ra
-A927 .data 7465203a004e65772076616c7565203a te :.New value :
-A937 .data 00496e76616c69642062617564207261 .Invalid baud ra
-A947 .data 746500302e303030323500302e303030 te.0.00025.0.000
-A957 .data 323500302e3030303100380034300032 25.0.0001.8.40.2
-A967 .data 3000323000302e3500302e3500352e30 0.20.0.5.0.5.5.0
-A977 .data 00302e303030323500302e3030303235 .0.00025.0.00025
-A987 .data 00302e30303031003800343000323000 .0.0001.8.40.20.
-A997 .data 323000302e3500302e3500352e300043 20.0.5.0.5.5.0.C
-A9A7 .data 414c00506f7765723c303e2041786573 AL.Power<0> Axes
-A9B7 .data 3c313e20585953706565643c323e2058 <1> XYSpeed<2> X
-A9C7 .data 59426b6c73683c333e205a426b6c7368 YBklsh<3> ZBklsh
-A9D7 .data 3c343e2052426b6c73683c353e205a53 <4> RBklsh<5> ZS
-A9E7 .data 706565643c373e000030003100320033 peed<7>..0.1.2.3
-A9F7 .data 00340035003600370038003966c866d7 .4.5.6.7.8.9f.f.
-AA07 .data 66dd66e366e966ef66f566fb67016707 f.f.f.f.f.f.g.g.
+A666 39          rts
+K_UNUSED_A667:
+A667 .data 00000000307530740000             ....0u0t..
+A671 .data 20202020202020202020202020202020                 
+A681 .data 2020202000                           .
+KEYPAD_KEYS:
+A686 .data 3c3e2e2d313233343536373839307e0d <>.-1234567890~.
+A696 .data 727a740071797300                 rzt.qys.
+KEYPAD_BITS:
+A69E .data 01020408                         ....
+A6A2 .data 202020202000                          .
+A6A8 .data 2031302e30303000                  10.000.
+A6B0 .data 2031302e3000                      10.0.
+A6B6 .data 2030302e30303000                  00.000.
+A6BE .data 2030302e3000                      00.0.
+A6C4 .data 2030302e303030204500              00.000 E.
+A6CE .data 2030302e30204500                  00.0 E.
+SWITCH_DIGIT_XY:
+A6D6 .data 00000001000200090003000500060009 ................
+A6E6 .data 00040007000800090009000900090009 ................
+SWITCH_DIGIT_Z:
+A6F6 .data 0000000300040009                 ........
+A6FE .data 476f546f283129202058283229202059 GoTo(1)  X(2)  Y
+A70E .data 28332900                         (3).
+A712 .data 476f546f20205820202020592000     GoTo  X    Y .
+A720 .data 202020202000                          .
+A726 .data 476f546f20205820202020592000     GoTo  X    Y .
+A734 .data 202020202000                          .
+A73A .data 456e746572206e657720585900       Enter new XY.
+A747 .data 2020456e746572206e6577203a00       Enter new :.
+A755 .data 2020456e746572206e6577203a00       Enter new :.
+A763 .data 536574206472697665206178657300   Set drive axes.
+A772 .data 58593c313e2058595a3c323e20585952 XY<1> XYZ<2> XYR
+A782 .data 3c333e00                         <3>.
+A786 .data 585920537065656400               XY Speed.
+A78F .data 5370656564206d617800             Speed max.
+A799 .data 52616d702d7570202000             Ramp-up  .
+A7A3 .data 5370656564206d696e00             Speed min.
+A7AD .data 52616d7020646f776e2000           Ramp down .
+A7B8 .data 5a20647269766520737065656400     Z drive speed.
+A7C6 .data 5a207370656564206d617800         Z speed max.
+A7D2 .data 5a2072616d702d7570202000         Z ramp-up  .
+A7DE .data 5220647269766520737065656400     R drive speed.
+A7EC .data 52207370656564206d617800         R speed max.
+A7F8 .data 522072616d702d7570202000         R ramp-up  .
+AXIS_LETTERS:
+A804 .data 000000580059005a                 ...X.Y.Z
+A80C .data 20204c696d6974204d696e00           Limit Min.
+A818 .data 4e65772076616c7565203f00         New value ?.
+A824 .data 20204c696d6974204d617800           Limit Max.
+A830 .data 4e65772076616c7565203f00         New value ?.
+A83C .data 5859206261636b6c617368203a00     XY backlash :.
+A84A .data 4e65772076616c756520203f00       New value  ?.
+A857 .data 5a206261636b6c617368203a00       Z backlash :.
+A864 .data 4e65772076616c756520203f00       New value  ?.
+A871 .data 52206261636b6c617368203a00       R backlash :.
+A87E .data 4e65772076616c756520203f00       New value  ?.
+A88B .data 202020204155544f2d43454e54524500     AUTO-CENTRE.
+A89B .data 507265737320454e54455220746f2073 Press ENTER to s
+A8AB .data 7461727400                       tart.
+A8B0 .data 2d393900                         -99.
+A8B4 .data 2d393900                         -99.
+A8B8 .data 343000                           40.
+A8BB .data 323000                           20.
+A8BE .data 535441474520434f4e54524f4c00     STAGE CONTROL.
+A8CC .data 56657273696f6e20302e30004f464600 Version 0.0.OFF.
+A8DC .data 4f4e2000                         ON .
+OFF_ON_TEXTS:
+A8E0 .data a8d8a8dc                         ....
+A8E4 .data 204155544f4d41475350454544202d20  AUTOMAGSPEED - 
+A8F4 .data 00                               .
+A8F5 .data 313d6f6e20303d6f666600           1=on 0=off.
+BAUD_RATES:
+A900 .data 00000032004b006e00860096012c0258 ...2.K.n.....,.X
+A910 .data 04b0070809600e1012c01c2025804b00 .....`..... %.K.
+A920 .data 426175642072617465203a00         Baud rate :.
+A92C .data 4e65772076616c7565203a00         New value :.
+A938 .data 496e76616c6964206261756420726174 Invalid baud rat
+A948 .data 6500                             e.
+A94A .data 302e303030323500                 0.00025.
+A952 .data 302e303030323500                 0.00025.
+A95A .data 302e3030303100                   0.0001.
+A961 .data 3800                             8.
+A963 .data 343000                           40.
+A966 .data 323000                           20.
+A969 .data 323000                           20.
+A96C .data 302e3500                         0.5.
+A970 .data 302e3500                         0.5.
+A974 .data 352e3000                         5.0.
+A978 .data 302e303030323500                 0.00025.
+A980 .data 302e303030323500                 0.00025.
+A988 .data 302e3030303100                   0.0001.
+A98F .data 3800                             8.
+A991 .data 343000                           40.
+A994 .data 323000                           20.
+A997 .data 323000                           20.
+A99A .data 302e3500                         0.5.
+A99E .data 302e3500                         0.5.
+A9A2 .data 352e3000                         5.0.
+A9A6 .data 43414c00                         CAL.
+MENU_TEXT:
+A9AA .data 506f7765723c303e20417865733c313e Power<0> Axes<1>
+A9BA .data 20585953706565643c323e205859426b  XYSpeed<2> XYBk
+A9CA .data 6c73683c333e205a426b6c73683c343e lsh<3> ZBklsh<4>
+A9DA .data 2052426b6c73683c353e205a53706565  RBklsh<5> ZSpee
+A9EA .data 643c373e00                       d<7>.
+MENU_KEYS:
+A9EF .data 00300031003200330034003500360037 .0.1.2.3.4.5.6.7
+A9FF .data 00380039                         .8.9
+MENU_TARGETS:
+AA03 .data 66c866d766dd66e366e966ef66f566fb f.f.f.f.f.f.f.f.
+AA13 .data 67016707                         g.g.
+RANGE_BITS:
 AA17 .data 60402000313030300032303030003430 `@ .1000.2000.40
-AA27 .data 303000313030303000aa1baa20aa25aa 00.10000.... .%.
-AA37 .data 2a202053504545442052414e47452020 *  SPEED RANGE  
-AA47 .data 312e2e3300004b00af00fa205a535045 1..3..K.... ZSPE
-AA57 .data 45442052414e47452020312e2e330000 ED RANGE  1..3..
-AA67 .data 1d00170044205253504545442052414e ....D RSPEED RAN
-AA77 .data 47452020312e2e33005a005200540046 GE  1..3.Z.R.T.F
-AA87 .data 5a002020202000302e3030303200302e Z.    .0.0002.0.
-AA97 .data 3100302e3030303300302e303100aa8e 1.0.0003.0.01...
-AAA7 .data aa95aa99aaa0302e3030303100302e31 ......0.0001.0.1
-AAB7 .data 00302e303030303200302e3030303700 .0.00002.0.0007.
+AA27 .data 303000313030303000               00.10000.
+RANGE_TEXTS:
+AA30 .data aa1baa20aa25aa2a                 ... .%.*
+AA38 .data 202053504545442052414e4745202031   SPEED RANGE  1
+AA48 .data 2e2e3300                         ..3.
+Z_PERCENT:
+AA4C .data 004b00af00fa                     .K....
+AA52 .data 205a53504545442052414e4745202031  ZSPEED RANGE  1
+AA62 .data 2e2e3300                         ..3.
+R_PERCENT:
+AA66 .data 001d00170044                     .....D
+AA6C .data 205253504545442052414e4745202031  RSPEED RANGE  1
+AA7C .data 2e2e3300                         ..3.
+AA80 .data 5a00                             Z.
+AA82 .data 5200                             R.
+AA84 .data 5400                             T.
+AA86 .data 465a00                           FZ.
+AA89 .data 2020202000302e3030303200302e3100     .0.0002.0.1.
+AA99 .data 302e3030303300302e303100         0.0003.0.01.
+TOLERANCE_NORMAL:
+AAA5 .data aa8eaa95aa99aaa0302e303030310030 ........0.0001.0
+AAB5 .data 2e3100302e303030303200302e303030 .1.0.00002.0.000
+AAC5 .data 3700                             7.
+TOLERANCE_SET2:
 AAC7 .data aaadaab4aab8aac0302e303030330030 ........0.0003.0
-AAD7 .data 2e30303300302e303300302e313500aa .003.0.03.0.15..
-AAE7 .data cfaad6aadcaae1312e3000312e300030 .......1.0.1.0.0
-AAF7 .data 2e303400312e3000aaeeaaf2aaf6aafb .04.1.0.........
-AB07 .data 302e30303032003000302e3030303300 0.0002.0.0.0003.
-AB17 .data 302e303200ab07ab0eab10ab17002e00 0.02............
-AB27 .data 480063006a003f006100620068006900 H.c.j.?.a.b.h.i.
-AB37 .data 4d0067006b004700390041864f86c886 M.g.k.G.9.A.O...
-AB47 .data ce86d486da86e386e986ef86f586fb87 ................
-AB57 .data 0187018701870187013000310032002d .........0.1.2.-
-AB67 .data 393939002d393939002d3939002d3939 999.-999.-99.-99
-AB77 .data 003939392e30003939392e30002d3939 .999.0.999.0.-99
-AB87 .data 003939392e300030003939392e30002d .999.0.0.999.0.-
-AB97 .data 3130003939392e3000302e3030313100 10.999.0.0.0011.
-ABA7 .data 302e303100302e310031303030303030 0.01.0.1.1000000
-ABB7 .data 003130303000302e303030303500302e .1000.0.00005.0.
-ABC7 .data 303400302e30340031302e3000313600 04.0.04.10.0.16.
-ABD7 .data 34300032350034350031323000302e30 40.25.45.120.0.0
-ABE7 .data 36323500393900393939003130300031 625.99.999.100.1
-ABF7 .data 30303030003530300035303030003530 0000.500.5000.50
-AC07 .data 30303000333237363700323536003336 000.32767.256.36
-AC17 .data 3000333630003430393600302e303500 0.360.4096.0.05.
-AC27 .data 302e30303035002d302e303030350030 0.0005.-0.0005.0
-AC37 .data 2e303030323500313830003332373638 .00025.180.32768
-AC47 .data 00312e3500302e3200302e3032003230 .1.5.0.2.0.02.20
-AC57 .data 303000302e31380031302e3030303200 00.0.18.10.0002.
-AC67 .data 392e3939393800302e343500302e3100 9.9998.0.45.0.1.
-AC77 .data 34363000323130300020204d6f766520 460.2100.  Move 
-AC87 .data 746f2073616d706c650045584348414e to sample.EXCHAN
-AC97 .data 474520706f736974696f6e203f002020 GE position ?.  
-ACA7 .data 53544147454c4f434b204f4e20200020 STAGELOCK ON  . 
-ACB7 .data 204d6f766520746f2073616d706c6500  Move to sample.
+AAD7 .data 2e30303300302e303300302e313500   .003.0.03.0.15.
+TOLERANCE_TYPE7:
+AAE6 .data aacfaad6aadcaae1312e3000312e3000 ........1.0.1.0.
+AAF6 .data 302e303400312e3000               0.04.1.0.
+TOLERANCE_R:
+AAFF .data aaeeaaf2aaf6aafb302e303030320030 ........0.0002.0
+AB0F .data 00302e3030303300302e303200       .0.0003.0.02.
+TOLERANCE_TYPE8:
+AB1C .data ab07ab0eab10ab17                 ........
+MOVE_KEYS:
+AB24 .data 002e00480063006a003f006100620068 ...H.c.j.?.a.b.h
+AB34 .data 0069004d0067006b004700390041     .i.M.g.k.G.9.A
+MOVE_KEY_TARGETS:
+AB42 .data 864f86c886ce86d486da86e386e986ef .O..............
+AB52 .data 86f586fb87018701870187018701     ..............
+AB60 .data 3000                             0.
+AB62 .data 3100                             1.
+AB64 .data 3200                             2.
+AB66 .data 2d39393900                       -999.
+AB6B .data 2d39393900                       -999.
+AB70 .data 2d393900                         -99.
+AB74 .data 2d393900                         -99.
+AB78 .data 3939392e3000                     999.0.
+AB7E .data 3939392e3000                     999.0.
+AB84 .data 2d393900                         -99.
+AB88 .data 3939392e3000                     999.0.
+AB8E .data 3000                             0.
+AB90 .data 3939392e3000                     999.0.
+AB96 .data 2d313000                         -10.
+AB9A .data 3939392e3000                     999.0.
+ABA0 .data 302e3030313100                   0.0011.
+ABA7 .data 302e303100                       0.01.
+ABAC .data 302e3100                         0.1.
+ABB0 .data 3130303030303000                 1000000.
+ABB8 .data 3130303000                       1000.
+ABBD .data 302e303030303500                 0.00005.
+ABC5 .data 302e303400                       0.04.
+ABCA .data 302e303400                       0.04.
+ABCF .data 31302e3000                       10.0.
+ABD4 .data 313600                           16.
+ABD7 .data 343000                           40.
+ABDA .data 323500                           25.
+ABDD .data 343500                           45.
+ABE0 .data 31323000                         120.
+ABE4 .data 302e3036323500                   0.0625.
+ABEB .data 393900                           99.
+ABEE .data 39393900                         999.
+ABF2 .data 31303000                         100.
+ABF6 .data 313030303000                     10000.
+ABFC .data 35303000                         500.
+AC00 .data 3530303000                       5000.
+AC05 .data 353030303000                     50000.
+AC0B .data 333237363700                     32767.
+AC11 .data 32353600                         256.
+AC15 .data 33363000                         360.
+AC19 .data 33363000                         360.
+AC1D .data 3430393600                       4096.
+AC22 .data 302e303500                       0.05.
+AC27 .data 302e3030303500                   0.0005.
+AC2E .data 2d302e3030303500                 -0.0005.
+AC36 .data 302e303030323500                 0.00025.
+AC3E .data 31383000                         180.
+AC42 .data 333237363800                     32768.
+AC48 .data 312e3500                         1.5.
+AC4C .data 302e3200                         0.2.
+AC50 .data 302e303200                       0.02.
+AC55 .data 3230303000                       2000.
+AC5A .data 302e313800                       0.18.
+AC5F .data 31302e3030303200                 10.0002.
+AC67 .data 392e3939393800                   9.9998.
+AC6E .data 302e343500                       0.45.
+AC73 .data 302e3100                         0.1.
+AC77 .data 34363000                         460.
+AC7B .data 3231303000                       2100.
+AC80 .data 20204d6f766520746f2073616d706c65   Move to sample
+AC90 .data 00                               .
+AC91 .data 45584348414e474520706f736974696f EXCHANGE positio
+ACA1 .data 6e203f00                         n ?.
+ACA5 .data 202053544147454c4f434b204f4e2020   STAGELOCK ON  
+ACB5 .data 00                               .
+ACB6 .data 20204d6f766520746f2073616d706c65   Move to sample
+ACC6 .data 00                               .
+AUTOMAG_MAGNIFICATIONS:
 ACC7 .data 006400aa012c022603e806a40bb8157c .d...,.&.......|
 ACD7 .data 2710426875307d0032003100302e3600 '.Bhu0}.2.1.0.6.
 ACE7 .data 302e333600302e323800302e32320030 0.36.0.28.0.22.0
 ACF7 .data 2e31363600302e313300302e30390030 .166.0.13.0.09.0
-AD07 .data 2e303600302e303300302e303200acdf .06.0.03.0.02...
-AD17 .data ace1ace3ace7acecacf1acf6acfcad01 ................
-AD27 .data ad06ad0bad1044fa000044fa00000012 ......D...D.....
-AD37 .data 00130014001600170019001b001e0021 ...............!
-AD47 .data 002300250028002b002d00320037003c .#.%.(.+.-.2.7.<
-AD57 .data 00410046004b00500055005a005f0064 .A.F.K.P.U.Z._.d
-AD67 .data 006e00780082008c009600a000aa0000 .n.x............
-AD77 .data 00200040006000809560956e9584959a . .@.`...`.n....
-AD87 .data 95b04e6f206d61670000640063006300 ..No mag..d.c.c.
-AD97 .data 63006300630063006300630062006200 c.c.c.c.c.c.b.b.
-ADA7 .data 6200610061006100600060005f005f00 b.a.a.a.`.`._._.
-ADB7 .data 5e005d005d005c005c005b005a005900 ^.].].\.\.[.Z.Y.
-ADC7 .data 59005800570056005500540053005200 Y.X.W.V.U.T.S.R.
-ADD7 .data 510050004f004e004d004c004b004a00 Q.P.O.N.M.L.K.J.
-ADE7 .data 49004700460045004400420041004000 I.G.F.E.D.B.A.@.
-ADF7 .data 3e003d003c003a003900370036003400 >.=.<.:.9.7.6.4.
-AE07 .data 3300320030002e002d002b002a002800 3.2.0...-.+.*.(.
-AE17 .data 270025002300220020001e001d001b00 '.%.#.". .......
-AE27 .data 1900180016001400130011000f000d00 ................
-AE37 .data 0c000a00080006000500030001000058 ...............X
-AE47 .data 207370656564203a2000592073706565  speed : .Y spee
-AE57 .data 64203a20005a207370656564203a2000 d : .Z speed : .
-AE67 .data 52207370656564203a20005370656564 R speed : .Speed
-AE77 .data 203a2000416e676c65203a2000003c00  : .Angle : ..<.
-AE87 .data 3e003f00610062006300640068006900 >.?.a.b.c.d.h.i.
-AE97 .data 6a006c0048004d004f002d002e006e00 j.l.H.M.O.-...n.
-AEA7 .data 6f0065006d0031005800320059003300 o.e.m.1.X.2.Y.3.
-AEB7 .data 5a00520057003400500035004c007200 Z.R.W.4.P.5.L.r.
-AEC7 .data 76007700780079007a00370047003800 v.w.x.y.z.7.G.8.
-AED7 .data 67006b00390041003000460043005400 g.k.9.A.0.F.C.T.
-AEE7 .data 7e000d9f229f2e9f3a9f439f499f4f9f ~..."...:.C.I.O.
-AEF7 .data 559f5b9f619f679f6d9f739f799f7f9f U.[.a.g.m.s.y...
-AF07 .data 7f9f889f8b9f919f979f9d9fa39fa39f ................
-AF17 .data a99fa99faf9faf9fb59fbb9fc19fc19f ................
-AF27 .data c79fc79fcd9fd39fd99fdf9fe59feb9f ................
-AF37 .data f19ff69ffca001a007a00da00da013a0 ................
-AF47 .data 13a019a01fa025a03244fa0000302e30 ......%.2D...0.0
-AF57 .data 00                               .
+AD07 .data 2e303600302e303300302e303200     .06.0.03.0.02.
+AUTOMAG_SPEED_TEXTS:
+AD15 .data acdface1ace3ace7acecacf1acf6acfc ................
+AD25 .data ad01ad06ad0bad10                 ........
+K_WRONG_2000_OLD:
+AD2D .data 44fa0000                         D...
+K_WRONG_2000:
+AD31 .data 44fa0000                         D...
+MAGNIFICATION_DIGITS:
+AD35 .data 001200130014001600170019001b001e ................
+AD45 .data 0021002300250028002b002d00320037 .!.#.%.(.+.-.2.7
+AD55 .data 003c00410046004b00500055005a005f .<.A.F.K.P.U.Z._
+AD65 .data 0064006e00780082008c009600a000aa .d.n.x..........
+DECADE_CODES:
+AD75 .data 00000020004000600080             ... .@.`..
+DECADE_TARGETS:
+AD7F .data 9560956e9584959a95b0             .`.n......
+AD89 .data 4e6f206d616700                   No mag.
+COSINE_PERCENT:
+AD90 .data 00640063006300630063006300630063 .d.c.c.c.c.c.c.c
+ADA0 .data 00630062006200620061006100610060 .c.b.b.b.a.a.a.`
+ADB0 .data 0060005f005f005e005d005d005c005c .`._._.^.].].\.\
+ADC0 .data 005b005a005900590058005700560055 .[.Z.Y.Y.X.W.V.U
+ADD0 .data 00540053005200510050004f004e004d .T.S.R.Q.P.O.N.M
+ADE0 .data 004c004b004a00490047004600450044 .L.K.J.I.G.F.E.D
+ADF0 .data 004200410040003e003d003c003a0039 .B.A.@.>.=.<.:.9
+AE00 .data 003700360034003300320030002e002d .7.6.4.3.2.0...-
+AE10 .data 002b002a002800270025002300220020 .+.*.(.'.%.#.". 
+AE20 .data 001e001d001b00190018001600140013 ................
+AE30 .data 0011000f000d000c000a000800060005 ................
+AE40 .data 000300010000                     ......
+AE46 .data 58207370656564203a2000           X speed : .
+AE51 .data 59207370656564203a2000           Y speed : .
+AE5C .data 5a207370656564203a2000           Z speed : .
+AE67 .data 52207370656564203a2000           R speed : .
+AE72 .data 5370656564203a2000               Speed : .
+AE7B .data 416e676c65203a2000               Angle : .
+MAIN_KEYS:
+AE84 .data 003c003e003f00610062006300640068 .<.>.?.a.b.c.d.h
+AE94 .data 0069006a006c0048004d004f002d002e .i.j.l.H.M.O.-..
+AEA4 .data 006e006f0065006d0031005800320059 .n.o.e.m.1.X.2.Y
+AEB4 .data 0033005a00520057003400500035004c .3.Z.R.W.4.P.5.L
+AEC4 .data 00720076007700780079007a00370047 .r.v.w.x.y.z.7.G
+AED4 .data 00380067006b00390041003000460043 .8.g.k.9.A.0.F.C
+AEE4 .data 0054007e000d                     .T.~..
+MAIN_KEY_TARGETS:
+AEEA .data 9f229f2e9f3a9f439f499f4f9f559f5b ."...:.C.I.O.U.[
+AEFA .data 9f619f679f6d9f739f799f7f9f7f9f88 .a.g.m.s.y......
+AF0A .data 9f8b9f919f979f9d9fa39fa39fa99fa9 ................
+AF1A .data 9faf9faf9fb59fbb9fc19fc19fc79fc7 ................
+AF2A .data 9fcd9fd39fd99fdf9fe59feb9ff19ff6 ................
+AF3A .data 9ffca001a007a00da00da013a013a019 ................
+AF4A .data a01fa025a032                     ...%.2
+K_WRONG_2000_MAIN:
+AF50 .data 44fa0000                         D...
+K_UNUSED_AF54:
+AF54 .data 302e3000                         0.0.

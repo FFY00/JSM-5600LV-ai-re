@@ -109,12 +109,12 @@ For the serial port at bit level, receiving included, define `SCI_FULL` before t
 `--code` is where program code may be, `--table` a list of routine addresses. Read both from the dump.
 
 ```bash
-python3 m6809dis.py ../Firmware/FFY00/EF/JV4.01-EF-IC4.bin /tmp/stage.asm --code 3000-A666 --end AF57 --table AEE8-AF4F
+python3 m6809dis.py ../Firmware/FFY00/EF/JV4.01-EF-IC4.bin /tmp/stage.asm --code 3000-A666 --end AF57 --table AEEA-AF4F --data 33A6-33A9 --data 33B9-33C0 --data 3772-377D --dp 10
 ```
 
 For `m6809.h`, supply `rd()` and `wr()`, then call `reset6809()` and `step6809()`. [`stage_board.c`](../Boards/EF-motor-stage/STAGE-JV4.01/tools/stage_board.c) is a complete example.
 
-**Checked** with one program only, 11,805 instructions. The core ran all of its commands without an unknown instruction. It has not been compared with another 6809 emulator.
+**Checked** with one program only, 11,797 instructions. The core ran all of its commands without an unknown instruction. It has not been compared with another 6809 emulator.
 
 ## Decode the bus between the boards
 

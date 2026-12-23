@@ -7,7 +7,7 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement). 
 ## Stop the stage
 
 1. **Use the stop button of the PC software.** It sends `A`.
-2. From a serial terminal: **press Enter five times, then a capital `A`.** The Enters end any half-finished command. In the emulator this worked in all 31 cases. *[E: `rescue`]*
+2. From a serial terminal: **press Enter five times, then a capital `A`.** The Enters end any half-finished command. In the emulator this worked in all 31 planned cases and after 300 random series of commands. After a wrong baud rate in `F8` it takes 2 to 3 seconds. *[E: `rescue`, `odd_orders`]*
 3. **If it still runs, switch the microscope off.** The position is kept, but check it afterwards with an origin search.
 
 Unplugging the serial cable does **not** stop a running stage. *[E: `pc_silent`]*
@@ -56,6 +56,8 @@ Repeat for Y with `Y50`, then `X` alone. For Z use `Z-20`, which moves away from
 
 Two at once give `5` to `8` (X and Y together) or `9` (both ends of one axis). *[F: 4A8A, 4B1B, tables A6D6 and A6F6]* `9` on an axis that is not at both ends means a fault in the wiring.
 
+**A switch input stuck at active** blocks only its own direction, and the other direction still works. **An input stuck at free is invisible** until the axis hits its end. So the test by hand is the only way to find it. *[E: `stuck_switch`]*
+
 **The end names are those of the controller.** On the screen, X and Y run the other way.
 
 ## By symptom
@@ -66,7 +68,8 @@ Two at once give `5` to `8` (X and Y together) or `9` (both ends of one axis). *
 |---|---|
 | `H` or `c` gives a digit, and only one direction is dead | That limit switch or its cable |
 | `H` or `c` gives a digit, but nothing is near an end | Switch stuck, or cable open |
-| `S` before, `X`, `Y`, `M` or `Z` while it should move | The program is driving. **Fuses first:** F2 and F1 if all axes are dead, the four 1.6 A fuses of the motor if one is. Then the 24 V supply, the drive and the DAC |
+| `H` or `c` gives `X`, `Y`, `M` or `Z` while the stage should move | The program is driving. **Fuses first:** F2 and F1 if all axes are dead, the four 1.6 A fuses of the motor if one is. Then the 24 V supply, the drive and the DAC |
+| Z moves of more than 65 mm | [Creeps, may never arrive](5-serial-protocol.md#moves). Move in two steps |
 | Moves of over 99 mm below or 999 mm above | Refused without a message. The position is probably wrong. Do an origin search |
 
 ### It stops before the target, without a message
@@ -94,11 +97,13 @@ Normal with a Z stage and the supplied settings: 0.05 mm, caused by [a command t
 | By a changing amount | Lost pulses: encoder, cable, or slipping coupling |
 | After an origin search | The stage did not reach its switches. The PC does not notice |
 
-Cure: **origin search**, with the specimen out. Watch that all axes really reach their ends. Afterwards the PC must show about x = 23.75, y = 25.75 at the switches and Z = 48.75.
+Cure: **origin search**, with the specimen out. Watch that all axes really reach their ends. When the origin is declared, with the axes still at their switches, the **PC screen** shows about x = 23.75, y = 25.75 and Z = 48.75. The **controller** itself (`a`) then answers −0.750, −0.750 and 48.750. It is the same place: x = 23 − X, y = 25 − Y. *[D: 40D110; E: `origin`]* Other values of `Origin` and `Origin_Z` in the settings change these numbers.
 
 ### Position is zero in all axes after every power-on
 
-IC5 does not keep its contents. *[I]* It is a U632H64, a memory that saves itself when the supply falls. Until it is replaced, do an origin search after every power-on. A new, empty chip is no problem: the program writes its settings itself. *[F: 64C2, 8837, 9CA0]*
+IC5 does not keep its contents. *[I]* It is a U632H64, a memory that saves itself when the supply falls. Until it is replaced, do an origin search after every power-on. Another cause: the keypad input that means key `9` is stuck. Then the direction of R is also reversed. *[E: `keypad`]*
+
+**After fitting a new IC5,** send `T` once and then do an origin search. Without `T` the program may [give nonsense](#answers-are-too-short-or-the-numbers-are-absurd), because it does not check what is in the chip. *[F: 87E7; E: `empty_memory`]*
 
 ### Backlash or speed settings are lost
 
@@ -107,6 +112,87 @@ Normal. The program writes its standard values at every power-on. *[F: 64C2 call
 ### Rotation goes on for ever
 
 R has no limit switches. A speed command for R ends only with `A`. *[F: 98E6]*
+
+### An axis runs the wrong way, to its limit switch
+
+**Encoder or motor connected the wrong way round.** The position then counts in the opposite direction, so the distance to the target grows and the program drives on until the switch. *[E: `reversed_encoder`]* It happens after a repair, or with a damaged encoder *[I]*.
+
+1. Send `P1`, then `X5` CR for one second, then `A`. For Z use `Z-5`, away from the lens.
+2. `a` must rise for X, Y and for `Z-5`.
+3. If it falls: swap the two encoder signals or one motor winding. **Never test this near the lens.**
+
+### Z moves to and fro around the target
+
+The motor sounds busy at the end of a Z move, and `b` changes by a few hundredths of a millimetre for ever. *[E: `hunting`; seen only in the emulator]* Z is then too fast for the program's correction.
+
+1. Send `A`.
+2. Send `F7`, `50` CR, `2` CR. This lowers the largest Z speed and the start slope. In the emulator every move then ended. It is lost at power-off.
+3. If it helps, note it: it says something about the real Z speed or the clock.
+
+### Everything is very slow
+
+| Check | Points to |
+|---|---|
+| `M` gives a high magnification | Normal. X and Y slow down with the magnification |
+| `M` gives a magnification that is not set on the microscope | Cable EF5 or IC13. One data line stuck changes the value |
+| `No mag`, and `P3` makes it fast | Someone sent `P0`, `P1` or `<` |
+| `No mag`, `P3` helps only for a moment | A data line at the keypad port is stuck and "presses" `<` all the time *[E: `keypad`; I]* |
+
+### Answers are too short, or the numbers are absurd
+
+`a` gives fewer than 23 characters, only spaces, or positions like −354587. **The contents of IC5 are damaged.** This happens with a new chip, or if IC5 did not save itself. Of 100 random contents in the emulator, 32 gave short answers and 25 wrong numbers. *[E: `empty_memory`]*
+
+1. Send `T`. It sets all positions to 0.
+2. Send `a`. Expected: three times `0.000`.
+3. Do an origin search. **Until then every limit is wrong.**
+4. If it comes back after the next power-off, replace IC5.
+
+The PC software does not cure it completely: its start commands repair X and Y, not Z. *[E: `empty_memory`]*
+
+### The status is `L`
+
+The port at 0800 reads 4. Meant for the keypad box, which is not fitted. A stuck line at IC11 or the white header can cause it. *[F: 4A8A; cause I]* How the PC software shows it is not known.
+
+### The controller stops answering in the middle of work
+
+| Test | Result | Means |
+|---|---|---|
+| Five CR, then `C` | Answers | It was waiting for the rest of a command: a lost or changed byte. Check cable and ground |
+| The same | Nothing, but the stage finishes its move | Normal during a move: `C` is not answered then. Use `?` |
+| The same | Nothing at 19200, but at another rate | `F8` was sent. Restart |
+| The same | Nothing at all | 5 V, reset chip IC2, crystals, IC6 |
+
+### The stage moved although nobody asked for it
+
+- Another program, a modem search or a wrong baud rate sent bytes to this port. In about half of 200 trials 100 random bytes moved the stage. *[E: `noise`]* **Close every program that may open the port.**
+- A [refused number](5-serial-protocol.md#a-refused-number) in your own software.
+- `F5` at the start of the PC software, see above.
+
+## Fault table
+
+Do the [first look](#first-look) first. Expected values are from the drawings and the program, not from a machine.
+
+| Symptom | Likely cause | Next measurement | Expected | Suspect |
+|---|---|---|---|---|
+| No answer to `C`, all dead | Supply or processor | EF pads 5V to 0V | 5 V | A11 supply, SU1/SU2 shorted |
+| | | IC2 pin 5 (reset) and pin 6 | One low, one high, both steady. **Pulsing = the watchdog resets again and again** *[I: usual pins of the ADM1232]* | IC4, IC5, IC7 |
+| No answer, 5 V good | Serial link | TX on EF4 to GND | −5 to −12 V at rest, moves when `C` is sent | Level converter next to EF4, IC6, its crystal |
+| `C` gives `1` | EH not seen | Ribbon EH2, 5 V on EH | 5 V | Ribbon cable, EH |
+| `C` gives `3`, link on Z | Both Z switches active | `c` with the plug EH1 pulled, power off first | Changes | Z switches, their common wire |
+| All axes dead, status shows driving | 24 V missing | EF6 pin 2 to pin 1 | 24 V | F2, PS1, F1 |
+| X and Y dead, Z runs | Drive of EF, or a common signal | ±15 V at EF6 pins 3, 6 | ±15 V | AD7 supply, IC20, IC17 |
+| One axis dead | Fuse or motor | Four 1.6 A fuses, power off | Below 1 Ω | Fuse, then motor winding: two equal pairs *[I]* |
+| | | DAC output while it runs | Changes with the speed | IC20 (EF), IC1 (EH) |
+| | | Output of its AD654 | Pulses, faster with speed | AD654, CD4052 |
+| Dead in one direction only | Switch | `H` or `c` | `S` | Switch, cable |
+| Dead or slow in one speed range only | Capacitor or range switch | `P1`, `P2`, `P3` in turn. Each about 4.6 times faster | Speeds as in the [table](2-operation.md#expected-speeds) | CD4052, its capacitors, IC21 |
+| Creeps, position stands still | No encoder pulses | Both encoder signals at the HCTL-2000 | Two square waves | Encoder, its 5 V, cable |
+| Position jumps to and fro by one step | One encoder signal missing | The same | Two square waves | Encoder, cable |
+| Position jumps by 1.02 mm (X, Y) or 0.41 mm (Z) | Missed a turn of the counter | Turn slowly by hand | Steady count | HCTL-2000, its data lines |
+| Runs away to a switch | Encoder reversed | [Test above](#an-axis-runs-the-wrong-way-to-its-limit-switch) | Position rises | Wiring |
+| Position lost at power-off | IC5 | Note `a`, power off for a minute, `a` again | Same numbers | IC5, its capacitor |
+
+**X and Y share the same circuits twice, and EH repeats them for Z.** Comparing the same point of a good and a bad axis is the quickest test.
 
 ## What to measure
 

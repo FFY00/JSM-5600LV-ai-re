@@ -174,3 +174,407 @@
    h b'  1.000   2.000  44.1'
    b'kR370\r'                       ends at [1.0, 2.0, 9.083], lowest [1.0, 2.0, 9.083], highest [1.0, 2.0, 44.193]
 
+== every_byte: Each of the 256 byte values alone, after power-on. The bytes > 9 A T o act too, but not in this state
+   '-' answer b'' waiting for more
+   '0' answer b'' waiting for more
+   '1' answer b'' waiting for more
+   '2' answer b'' waiting for more
+   '3' answer b'' waiting for more
+   '4' answer b'' waiting for more
+   '5' answer b'' moves XY
+   '7' answer b'' waiting for more
+   '8' answer b'' waiting for more
+   '<' answer b'' changes range
+   '?' answer b'  0.000   0.000 S'
+   'C' answer b'2'
+   'F' answer b'' waiting for more
+   'G' answer b'' waiting for more
+   'H' answer b'S'
+   'L' answer b'' moves XY
+   'M' answer b'No mag'
+   'O' answer b'' waiting for more
+   'P' answer b'' waiting for more
+   'R' answer b'' waiting for more
+   'W' answer b'' waiting for more
+   'X' answer b'' waiting for more
+   'Y' answer b'' waiting for more
+   'Z' answer b'' waiting for more
+   'a' answer b'  0.000   0.000   0.000'
+   'b' answer b'  0.000 S'
+   'c' answer b'S'
+   'd' answer b'' waiting for more
+   'e' answer b'' waiting for more
+   'g' answer b'' waiting for more
+   'h' answer b'  0.000   0.000   0.0'
+   'i' answer b'  0.0 S'
+   'j' answer b'S'
+   'k' answer b'' waiting for more
+   'l' answer b'' waiting for more
+   'm' answer b'' waiting for more
+   'n' answer b'' changes third axis
+   'v' answer b'' moves XY
+   'w' answer b'' moves XYZ
+   'x' answer b'' moves X
+   'y' answer b'' moves Y
+   'z' answer b'' moves Z
+   214 values without a visible effect
+
+== byte_in_move: Each of the 256 byte values during the move GX15
+   no answer, move goes on: 242 other values, C included. They are lost
+   no answer, move STOPS: 9 A G g k
+   answered, move goes on: ? H M a b c h i j
+
+== refused_number: DANGER: the first number is refused. The rest is then read as new commands
+   b'GM1000\r5\r'                   ends at [-0.001, -0.001, 0.0], lowest [-0.492, -0.492, 0.0], highest [0.0, 0.0, 0.0]
+   b'GM1000\r27.25\r'               ends at [0.0, 2.744, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 2.744, 0.0]   STILL DRIVING after 20 s, speed values (0, 14, 0)
+   b'gM1000\r27.25\r20\r'           ends at [0.0, 0.003, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.003, 0.0]
+   b'gM5\r1000\r20\r'               ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   b'gM5\r3\r1000\r'                ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   b'gM\r3\r20\r'                   ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   b'W101\r45\r'                    ends at [7.821, 7.821, 0.0], lowest [0.0, 0.0, 0.0], highest [7.821, 7.821, 0.0]   STILL DRIVING after 20 s, speed values (40, 40, 0)
+   b'W\r45\r'                       ends at [7.843, 7.843, 0.0], lowest [0.0, 0.0, 0.0], highest [7.843, 7.843, 0.0]   STILL DRIVING after 20 s, speed values (40, 40, 0)
+   b'W50\r360\r'                    ends at [19.182, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [19.182, 0.0, 0.0]   STILL DRIVING after 20 s, speed values (100, 0, 0)
+   b'W50\r\r'                       ends at [19.24, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [19.24, 0.0, 0.0]   STILL DRIVING after 20 s, speed values (100, 0, 0)
+
+== number_text: How numbers may be written
+   b'GM5,3,'                        ends at [5.0, 3.0, 0.0], lowest [0.0, 0.0, 0.0], highest [5.0, 3.0, 0.0]
+   b'GX5\r\n'                       ends at [5.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [5.0, 0.0, 0.0]
+   b'GX 5\r'                        ends at [5.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [5.0, 0.0, 0.0]
+   b'GX+5\r'                        ends at [5.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [5.0, 0.0, 0.0]
+   b'GX05.100\r'                    ends at [5.1, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [5.1, 0.0, 0.0]
+   b'GX5.12345678\r'                ends at [5.123, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [5.123, 0.0, 0.0]
+   b'GX-0005.5\r'                   ends at [-5.5, 0.0, 0.0], lowest [-5.5, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   b'GX5~6\r'                       ends at [6.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [6.0, 0.0, 0.0]
+   b'GX5-\r'                        ends at [5.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [5.0, 0.0, 0.0]
+   b'GX--5\r'                       ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   b'GX1e1\r'                       ends at [11.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [11.0, 0.0, 0.0]
+   b'GX5.5.5\r'                     ends at [5.5, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [5.5, 0.0, 0.0]
+
+== wrong_axis: Commands for an axis that is not fitted. R20 and Z20 drive the same motor
+   Z stage b'R20\r'                         ends at [0.0, 0.0, -1.386], lowest [0.0, 0.0, -1.386], highest [0.0, 0.0, 0.0]   STILL DRIVING after 9 s, speed values (0, 0, 40)
+   Z stage b'R-20\r'                        ends at [0.0, 0.0, 1.382], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 1.382]   STILL DRIVING after 9 s, speed values (0, 0, 40)
+   Z stage b'kR10\r'                        ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   Z stage b'v'                             ends at [-0.001, -0.001, 0.0], lowest [-0.492, -0.492, 0.0], highest [0.0, 0.0, 0.0]
+   Z stage b'r'                             ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   R stage b'Z20\r'                         ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   R stage b'gZ10\r'                        ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   R stage b'gM2\r1\r10\r'                  ends at [2.0, 1.0, 0.0], lowest [0.0, 0.0, 0.0], highest [2.0, 1.0, 0.0]
+   R stage b'w'                             ends at [-0.001, -0.001, 0.0], lowest [-0.492, -0.492, 0.0], highest [0.0, 0.0, 0.0]
+   R stage b'z'                             ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   XY stage b'gZ5\r'                         ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   XY stage b'gM2\r1\r5\r'                   ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   XY stage b'w'                             ends at [-0.001, -0.001, 0.0], lowest [-0.491, -0.491, 0.0], highest [0.0, 0.0, 0.0]
+   XY stage b'z'                             ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+   b'kM2\r1\r10\r'                  ends at [0.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.0] (before the first g)
+   b'gZ1\r'                         ends at [0.0, 0.0, 1.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 1.002]
+   b'kM2\r1\r10\r'                  ends at [2.0, 1.0, 1.0], lowest [0.0, 0.0, 1.0], highest [2.0, 1.0, 1.0] (after a g)
+   Z stage, m45, then a: b'  0.000   0.000  45.000'
+
+== type_changed: DANGER: n or F1 changes the stage type of a Z stage. The Z switches are then not watched. Lower Z switch at -1, hard end at -1.02
+   b''    b'Z20\r' real Z -1.001, speed value 0
+   b''    b'R20\r' real Z -1.001, speed value 0
+   b'n'   b'Z20\r' real Z -1.020, speed value 4 STILL DRIVING into the end
+   b'n'   b'R20\r' real Z -1.020, speed value 4 STILL DRIVING into the end
+   b'F13' b'Z20\r' real Z -1.020, speed value 4 STILL DRIVING into the end
+   b'F13' b'R20\r' real Z -1.020, speed value 4 STILL DRIVING into the end
+   b'F11' b'Z20\r' real Z -1.020, speed value 4 STILL DRIVING into the end
+   b'F11' b'R20\r' real Z -1.020, speed value 4 STILL DRIVING into the end
+   b'no'  b'Z20\r' real Z -1.001, speed value 0
+   b'no'  b'R20\r' real Z -1.001, speed value 0
+
+== long_z: Z over more than 65.5 mm: the calculation overflows
+   b'gZ65\r'                        ends at [0.0, 0.0, 65.0], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 65.001]
+   b'gZ66\r'                        ends at [0.0, 0.0, 33.569], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 33.569]   STILL DRIVING after 100 s, speed values (0, 0, 200)
+   b'gZ80\r'                        ends at [0.0, 0.0, 0.798], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 0.798]   STILL DRIVING after 100 s, speed values (0, 0, 2)
+   b'GX80\r'                        ends at [80.0, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [80.0, 0.0, 0.0]
+
+== set_details: O and e: limits, the value 999, missing numbers. Before each: O1 2, e3
+   b'O-99\r-99\r'   b'-99.000 -99.000   3.000' speed values (0, 0, 0)
+   b'O-100\r5\r'    b'  1.000   2.000   3.000' speed values (0, 0, 0)
+   b'O998.9\r999\r' b'998.900   2.000   3.000' speed values (0, 0, 0)
+   b'O999\r5\r'     b'  1.000   5.000   3.000' speed values (0, 0, 0)
+   b'O1000\r5\r'    b'  1.000   2.000   3.000' speed values (0, 0, 0)
+   b'O5\r\r'        b'  1.000   2.000   3.000' speed values (0, 0, 0)
+   b'O\r5\r'        b'  1.000   2.000   3.000' speed values (0, 0, 0)
+   b'e-99\r'        b'  1.000   2.000 -99.000' speed values (0, 0, 0)
+   b'e998\r'        b'  1.000   2.000 998.000' speed values (0, 0, 0)
+   b'e999\r'        b'  1.000   2.000   3.000' speed values (0, 0, 0)
+   b'e\r'           b'  1.000   2.000   3.000' speed values (0, 0, 0)
+   X running, then b'O' speed values (0, 0, 0)
+   X running, then b'e5\r' speed values (40, 0, 0)
+   X running, then b'm5\r' speed values (40, 0, 0)
+   X running, then b'T' speed values (40, 0, 0)
+   X running, then b'F9' speed values (40, 0, 0)
+
+== reply_width: Answers keep their length for large values, but lose decimals
+   (-99, 999, 998.9996) b'-99.000 999.000 999.000' b'-99.000 999.000 S' b'999.000 S'
+   (-100.5, -1234.5, -150) b'-100.50 -1234.5 -150.00' b'-100.50 -1234.5 S' b'-150.00 S'
+   (12345.678, 0, 0) b'12345.7   0.000   0.000' b'12345.7   0.000 S' b'  0.000 S'
+   (9.9999, 10.0001, 9.9995) b' 10.000  10.000   9.999' b' 10.000  10.000 S' b'  9.999 S'
+   (-9.9996, -0.0004, 100) b' -9.999  -0.000 100.000' b' -9.999  -0.000 S' b'100.000 S'
+
+== ranges: P, d, l, < and >: speed value and range at 100 percent, without magnification code and at x18 and x2300
+   code FF b''    X 200 range 3, Z 200
+   code FF b'P1'  X 200 range 1, Z 200
+   code FF b'P2'  X 200 range 2, Z 200, slow Z range
+   code FF b'P3'  X 200 range 3, Z 200
+   code FF b'P0'  X 200 range 0, Z 200
+   code FF b'P\r' X 200 range 0, Z 200
+   code FF b'<'   X 200 range 2, Z 200
+   code FF b'<<<' X 200 range 0, Z 200
+   code FF b'<<>' X 200 range 2, Z 200
+   code FF b'd1'  X 200 range 3, Z 200
+   code FF b'd2'  X 200 range 3, Z 200
+   code FF b'd3'  X 200 range 3, Z 200
+   code FF b'l1'  X 200 range 3, Z 200, slow Z range
+   code FF b'l2'  X 200 range 3, Z 200
+   code FF b'l3'  X 200 range 3, Z 200
+   code 00 b''    X 154 range 3, Z 152
+   code 00 b'P1'  X 100 range 3, Z 150
+   code 00 b'P2'  X 140 range 3, Z 150
+   code 00 b'P3'  X 154 range 3, Z 152
+   code 00 b'P0'  X 154 range 3, Z 152
+   code 00 b'P\r' X 154 range 3, Z 152
+   code 00 b'<'   X 140 range 3, Z 150
+   code 00 b'<<<' X 154 range 3, Z 152
+   code 00 b'<<>' X 140 range 3, Z 150
+   code 00 b'd1'  X 154 range 3, Z  74
+   code 00 b'd2'  X 154 range 3, Z 152
+   code 00 b'd3'  X 154 range 3, Z 152
+   code 00 b'l1'  X 156 range 3, Z  28, slow Z range
+   code 00 b'l2'  X 154 range 3, Z  22
+   code 00 b'l3'  X 154 range 3, Z  68
+   code 44 b''    X  90 range 2, Z 140
+   code 44 b'P1'  X 206 range 1, Z 134
+   code 44 b'P2'  X  62 range 2, Z 138
+   code 44 b'P3'  X  90 range 2, Z 140
+   code 44 b'P0'  X  90 range 2, Z 140
+   code 44 b'P\r' X  90 range 2, Z 140
+   code 44 b'<'   X  62 range 2, Z 138
+   code 44 b'<<<' X  90 range 2, Z 140
+   code 44 b'<<>' X  62 range 2, Z 138
+   code 44 b'd1'  X  90 range 2, Z  74
+   code 44 b'd2'  X  90 range 2, Z 140
+   code 44 b'd3'  X  90 range 2, Z 140
+   code 44 b'l1'  X  90 range 2, Z  28, slow Z range
+   code 44 b'l2'  X  90 range 2, Z  22
+   code 44 b'l3'  X  90 range 2, Z  68
+
+== mag_codes: Every magnification code on EF5, answer to M. The code is five bits of digits and three bits of decade
+   00=18 01=19 02=20 03=22 04=23 05=25 06=27 07=30 08=33 09=35 0A=37 0B=40 0C=43 0D=45 0E=50 0F=55
+   10=60 11=65 12=70 13=75 14=80 15=85 16=90 17=95 18=100 19=110 1A=120 1B=130 1C=140 1D=150 1E=160 1F=170
+   20=180 21=190 22=200 23=220 24=230 25=250 26=270 27=300 28=330 29=350 2A=370 2B=400 2C=430 2D=450 2E=500 2F=550
+   30=600 31=650 32=700 33=750 34=800 35=850 36=900 37=950 38=1000 39=1100 3A=1200 3B=1300 3C=1400 3D=1500 3E=1600 3F=1700
+   40=1800 41=1900 42=2000 43=2200 44=2300 45=2500 46=2700 47=3000 48=3300 49=3500 4A=3700 4B=4000 4C=4300 4D=4500 4E=5000 4F=5500
+   50=6000 51=6500 52=7000 53=7500 54=8000 55=8500 56=9000 57=9500 58=10000 59=11000 5A=12000 5B=13000 5C=14000 5D=15000 5E=16000 5F=17000
+   60=18000 61=19000 62=20000 63=22000 64=23000 65=25000 66=27000 67=30000 68=33000 69=35000 6A=37000 6B=40000 6C=43000 6D=45000 6E=50000 6F=55000
+   70=60000 71=65000 72=70000 73=75000 74=80000 75=85000 76=90000 77=95000 78=100000 79=110000 7A=120000 7B=130000 7C=140000 7D=150000 7E=160000 7F=170000
+   80=180000 81=190000 82=200000 83=220000 84=230000 85=250000 86=270000 87=300000 88=No mag
+   x100 X100: speed value 200, range 3, 1.892 mm/s
+   x180 X100: speed value 96, range 3, 0.960 mm/s
+   x1000 X100: speed value 128, range 2, 0.278 mm/s
+   x1800 X100: speed value 98, range 2, 0.213 mm/s
+   x5500 X100: speed value 60, range 2, 0.130 mm/s
+   x10000 X100: speed value 188, range 1, 0.090 mm/s
+   x30000 X100: speed value 62, range 1, 0.029 mm/s
+   x100000 X100: speed value 192, range 0, 0.019 mm/s
+
+== menus: F menus with good and bad values
+   b'F2100\r2\r3\r100\r'    ready | X largest, ramp up, smallest, ramp down 100 2 3 100 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'F2300\r'               STILL WAITING | X largest, ramp up, smallest, ramp down 200 10 5 200 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'F2\r\r\r1001\r'        STILL WAITING | X largest, ramp up, smallest, ramp down 200 10 5 200 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'F2-5\r\r\r\r'          ready | X largest, ramp up, smallest, ramp down -5 10 5 200 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'F20\r\r\r\r'           ready | X largest, ramp up, smallest, ramp down 0 10 5 200 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'F2\r\r\r0\r'           ready | X largest, ramp up, smallest, ramp down 200 10 5 0 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'F31000\r'              ready | X largest, ramp up, smallest, ramp down 200 10 5 200 | Z 200 10 | backlash XY 1000.0 | baud number 15
+   b'F6'                    STILL WAITING | X largest, ramp up, smallest, ramp down 200 10 5 200 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'F6\r'                  ready | X largest, ramp up, smallest, ramp down 200 10 5 200 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'F7100\r5\r'            ready | X largest, ramp up, smallest, ramp down 200 10 5 200 | Z 100 5 | backlash XY 0.5 | baud number 15
+   b'F89600\r'              ready | X largest, ramp up, smallest, ramp down 200 10 5 200 | Z 200 10 | backlash XY 0.5 | baud number 14
+   b'F81234\r'              ready | X largest, ramp up, smallest, ramp down 200 10 5 200 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'F0'                    ready | X largest, ramp up, smallest, ramp down 200 10 5 200 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'F\r'                   ready | X largest, ramp up, smallest, ramp down 200 10 5 200 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'Fx'                    ready | X largest, ramp up, smallest, ramp down 200 10 5 200 | Z 200 10 | backlash XY 0.5 | baud number 15
+   b'F2-5\r\r\r\r' then GX2 for 30 s: 1.996 b'  1.996   0.000 S'
+   b'F20\r\r\r\r' then GX2 for 30 s: 0.0 b'  0.000   0.000 X'
+   b'F2\r\r\r0\r' then GX2 for 30 s: 1.492 b'  1.492   0.000 X'
+   F31000 then L for 30 s [-59.337, -59.333, 0.0] (200, 200, 0)
+
+== stuck_switch: One switch input stuck at active, after power-on
+   X+         H, c b'1' b'S' gM 2 2 2 reaches [0.0, 2.0, 1.999] then gM -2 -2 -2 [-2.492, -2.0, -2.001]
+   X-         H, c b'2' b'S' gM 2 2 2 reaches [2.0, 2.0, 2.001] then gM -2 -2 -2 [2.0, -2.001, -2.0]
+   Y+         H, c b'3' b'S' gM 2 2 2 reaches [2.0, 0.0, 2.0] then gM -2 -2 -2 [-2.0, -2.492, -2.0]
+   Y-         H, c b'4' b'S' gM 2 2 2 reaches [2.0, 2.0, 2.001] then gM -2 -2 -2 [-2.001, 2.0, -1.999]
+   Z+         H, c b'S' b'3' gM 2 2 2 reaches [2.0, 2.0, 0.0] then gM -2 -2 -2 [-2.001, -2.001, -2.497]
+   Z-         H, c b'S' b'4' gM 2 2 2 reaches [2.0, 2.0, 2.004] then gM -2 -2 -2 [-2.0, -2.0, 2.004]
+   X+ and X-  H, c b'9' b'S' gM 2 2 2 reaches [0.0, 2.0, 2.0] then gM -2 -2 -2 [0.0, -2.0, -2.0]
+   all        H, c b'9' b'9' gM 2 2 2 reaches [0.0, 0.0, 0.0] then gM -2 -2 -2 [0.0, 0.0, 0.0]
+
+== power_on_ports: What the switch inputs read at power-on decides the stage type
+   80 C b'2' H b'S' c b'S' b b'  0.000 S'
+   90 C b'2' H b'S' c b'3' b b'  0.000 3'
+   A0 C b'2' H b'S' c b'4' b b'  0.000 4'
+   B0 C b'3' H b'S' c b'9' b b'360.000 9'
+   FF C b'3' H b'9' c b'9' b b'360.000 9'
+   7F C b'1' H b'9' c b'E' b b' 00.000 E'
+   00 C b'1' H b'S' c b'E' b b' 00.000 E'
+
+== reversed_encoder: Encoder or motor connected the wrong way round: every move runs away, up to a switch at 5 mm
+   b'GX2\r'                         ends at [5.007, 0.0, 0.0], lowest [0.0, 0.0, 0.0], highest [5.007, 0.0, 0.0]
+      answer b' -5.006   0.000 1' b'  0.000 S'
+   b'GX-2\r'                        ends at [-5.042, 0.0, 0.0], lowest [-5.042, 0.0, 0.0], highest [0.0, 0.0, 0.0]
+      answer b'  5.042   0.000 2' b'  0.000 S'
+   b'gZ2\r'                         ends at [0.0, 0.0, 5.018], lowest [0.0, 0.0, 0.0], highest [0.0, 0.0, 5.018]
+      answer b'  0.000   0.000 S' b' -5.017 3'
+   b'gZ-2\r'                        ends at [0.0, 0.0, -5.008], lowest [0.0, 0.0, -5.008], highest [0.0, 0.0, 0.0]
+      answer b'  0.000   0.000 S' b'  5.007 4'
+
+== power_loss: Power fails or the board resets while running
+   b'gM5\r3\r5\r' reset after 1 s: real [0.854, 0.85, 0.338] answer b'  0.817   0.813   0.323' speed values (0, 0, 0)
+   b'gM5\r3\r5\r' reset after 3 s: real [4.26, 2.471, 1.938] answer b'  4.242   2.469   1.910' speed values (0, 0, 0)
+   b'X100\r' reset after 1 s: real [0.311, 0.0, 0.0] answer b'  0.289   0.000   0.000' speed values (0, 0, 0)
+   b'X100\r' reset after 3 s: real [3.221, 0.0, 0.0] answer b'  3.172   0.000   0.000' speed values (0, 0, 0)
+   b'w' reset after 1 s: real [-0.406, -0.406, -0.366] answer b' -0.402  -0.403  -0.361' speed values (0, 0, 0)
+   b'w' reset after 3 s: real [-0.38, -0.381, -0.453] answer b' -0.385  -0.386  -0.455' speed values (0, 0, 0)
+
+== empty_memory: IC5 empty or with random contents. Then the start of MS.EXE, or T
+   filled with 00: b'2' b'  0.000   0.000   0.000' after the start of MS.EXE b' -0.000  -0.000   0.000' after T b'  0.000   0.000   0.000'
+   filled with FF: b'2' b'  ' after the start of MS.EXE b' -0.000  -0.000 ' after T b'  0.000   0.000   0.000'
+   filled with 15: b'2' b'  0.000   0.000   0.000' after the start of MS.EXE b'  0.000  -0.000   0.000' after T b'  0.000   0.000   0.000'
+   filled with 01: b'2' b'  ' after the start of MS.EXE b'  0.015   0.015 ' after T b'  0.000   0.000   0.000'
+   100 random fillings, answer to a: {'wrong numbers': 25, 'zero': 43, 'answer too short': 32}
+
+== keypad: The keypad and display that the program supports. The display is shown as two lines
+   key rows b'<>.-' b'1234' b'5678' b'90~\r' b'rzt\x00' b'qys\x00'
+   rest      ['                    ', '  0.000  0.000   0.0']
+   7         ['GoTo(1)  X(2)  Y(3) ', '                    ']
+   1 2 Enter ['GoTo(1)  X(2)  Y(3) ', '  2                 ']
+   1 Enter   ['                    ', '  2.000  1.000   0.0']
+   0         ['#      CAL         #', 'Power<0> Axes<1> XYS']
+   > held    ['#      CAL         #', 'sh<3> ZBklsh<4> RBkl']
+   6         ['  STAGE CONTROL     ', 'Version 0.0         ']
+   3         ['                    ', 'Z speed :           ']
+   20 Enter  ['                    ', '  2.000  1.000  -0.1']
+   9         (0, 0, 0)
+   x2300     ['  2300  0.19   90  2', '  2.000  1.000  -0.1']
+   b'gM3\r2\r1\r'                   ends at [3.0, 2.0, 1.001], lowest [0.0, 0.0, 0.0], highest [3.0, 2.0, 1.003]
+   9 held at power-on: position b'  0.000   0.000   0.000' R direction 1
+   0800 reads 4: H, c, ? b'L' b'S' b'  0.000   0.000 L'
+   data lines of the keypad stuck at 1 : C b'2' range 0 X50 for 4 s 0.039
+   data lines of the keypad stuck at 2 : C b'2' range 3 X50 for 4 s 3.253
+   data lines of the keypad stuck at 4 : C b'2' range 3 X50 for 4 s 3.272
+   data lines of the keypad stuck at 8 : C b'' range 3 X50 for 4 s 0.0
+   data lines of the keypad stuck at 15 : C b'2' range 0 X50 for 4 s 0.039
+
+== overflow: More bytes than the buffer of 2048 holds
+   1000 questions H at once: 1000 answers
+   2040 questions H at once: 2040 answers
+   2100 questions H at once: 52 answers
+   5000 questions H at once: 904 answers
+
+== noise: 100 random bytes, 200 times, all switches at 20 mm: what a wrong baud rate or another program on this port can do
+   {'nothing moved': 105, 'moved': 68, 'still running after 6 s': 27}
+
+== odd_orders: 300 random series of 2 to 8 commands, whole and broken, at random moments. Then five CR and A. Fixed seed
+   not stopped or not answering: []
+   series that pushed an axis past its switch, because the program was waiting: 4
+
+== timing: Processor cycles. Divide by the clock for seconds: 1000 thousand cycles are 1 s at 1 MHz. The clock is not known
+   no magnification code  at rest        one loop  48.8 to  48.8 thousand
+   no magnification code  speed command  one loop  50.7 to  51.0 thousand
+   no magnification code  move           one loop  50.4 to  55.0 thousand
+   with code              at rest        one loop 100.5 to 100.5 thousand
+   with code              speed command  one loop 104.7 to 104.9 thousand
+   with code              move           one loop  50.4 to  55.0 thousand
+   C first byte of the answer after 32 thousand
+   ? first byte of the answer after 44 thousand
+   a first byte of the answer after 33 thousand
+   b first byte of the answer after 33 thousand
+   H first byte of the answer after 31 thousand
+   M first byte of the answer after 31 thousand
+   b'A' motor reacts after 4 thousand
+   b'X20\r' motor reacts after 188 thousand
+   b'gZ5.000\r' motor reacts after 495 thousand
+   b'GM5.000\r5.000\r' motor reacts after 705 thousand
+   b'gM5.000\r5.000\r5.000\r' motor reacts after 926 thousand
+
+== fast_axis: How fast an axis may turn before the program loses count
+   2 mm/s: real 5.25, answer b'  5.245   0.000 S'
+   10 mm/s: real 26.37, answer b' 26.372   0.000 S'
+   20 mm/s: real 52.20, answer b'  9.187   0.000 S'
+   40 mm/s: real 104.51, answer b' -0.963   0.000 S'
+
+== model_number: Three special stage models that the program knows from a number in IC5 (11E0). Nothing in the program writes it
+   b'gM2\r1\r1\r'                   ends at [2.0, 1.0, 1.0], lowest [0.0, 0.0, 0.0], highest [2.0, 1.0, 1.002]
+     model 0 b'  2.000   1.000 S' drives on after O-500 1 b'  2.000   1.000 S'
+   b'gM2\r1\r1\r'                   ends at [2.0, 1.0, 1.0], lowest [0.0, 0.0, 0.0], highest [2.0, 1.0, 1.0]
+     model 7 b'  2.000   1.000 S' drives OFF after O-500 1 b'  2.000   1.000 S'
+   b'gM2\r1\r1\r'                   ends at [1.998, 0.998, 1.0], lowest [0.0, 0.0, 0.0], highest [1.998, 0.998, 1.004]
+     model 8 b'  1.998   0.998 M' drives on after O-500 1 b'  1.998   0.998 M'
+   b'gM2\r1\r1\r'                   ends at [2.0, 1.0, 1.0], lowest [0.0, 0.0, 0.0], highest [2.0, 1.0, 1.001]
+     model 10 b'  2.000   1.000 S' drives on after O-500 1 b'-500.00   1.000 S'
+
+== origin_example: The origin search from 5-serial-protocol.md
+   b'gZ70.000\r' switch b'3' reached real [0.0, 0.0, 30.009]
+   b'GX-97.000\r' switch b'2' reached real [-25.026, 0.0, 30.009]
+   b'GY-55.000\r' switch b'8' reached real [-25.026, -25.043, 30.009]
+   position set b' -0.750  -0.750  48.750'
+
+== hunting: Fine positioning of Z against the assumed clock and Z speed (at value 200). Six moves each. "never" = still driving after a long time
+   clock 1 MHz, Z 0.4 mm/s, nothing asked, normal settings | never 0 | worst error 0.001
+   clock 1 MHz, Z 0.4 mm/s, position asked every 0.3 s, normal settings | never 0 | worst error 0.001
+   clock 1 MHz, Z 0.4 mm/s, position asked every 0.3 s, after F7 50 2 | never 0 | worst error 0.001
+   clock 1 MHz, Z 0.8 mm/s, nothing asked, normal settings | never 0 | worst error 0.003
+   clock 1 MHz, Z 0.8 mm/s, position asked every 0.3 s, normal settings | never 0 | worst error 0.003
+   clock 1 MHz, Z 0.8 mm/s, position asked every 0.3 s, after F7 50 2 | never 0 | worst error 0.003
+   clock 1 MHz, Z 1.6 mm/s, nothing asked, normal settings | never 6 | worst error 0.000
+   clock 1 MHz, Z 1.6 mm/s, position asked every 0.3 s, normal settings | never 2 | worst error 0.049
+   clock 1 MHz, Z 1.6 mm/s, position asked every 0.3 s, after F7 50 2 | never 0 | worst error 0.012
+   clock 1 MHz, Z 2.4 mm/s, nothing asked, normal settings | never 5 | worst error 0.045
+   clock 1 MHz, Z 2.4 mm/s, position asked every 0.3 s, normal settings | never 2 | worst error 0.071
+   clock 1 MHz, Z 2.4 mm/s, position asked every 0.3 s, after F7 50 2 | never 0 | worst error 0.012
+   clock 2 MHz, Z 0.4 mm/s, nothing asked, normal settings | never 0 | worst error 0.001
+   clock 2 MHz, Z 0.4 mm/s, position asked every 0.3 s, normal settings | never 0 | worst error 0.001
+   clock 2 MHz, Z 0.4 mm/s, position asked every 0.3 s, after F7 50 2 | never 0 | worst error 0.001
+   clock 2 MHz, Z 0.8 mm/s, nothing asked, normal settings | never 0 | worst error 0.001
+   clock 2 MHz, Z 0.8 mm/s, position asked every 0.3 s, normal settings | never 0 | worst error 0.001
+   clock 2 MHz, Z 0.8 mm/s, position asked every 0.3 s, after F7 50 2 | never 0 | worst error 0.001
+   clock 2 MHz, Z 1.6 mm/s, nothing asked, normal settings | never 0 | worst error 0.003
+   clock 2 MHz, Z 1.6 mm/s, position asked every 0.3 s, normal settings | never 0 | worst error 0.003
+   clock 2 MHz, Z 1.6 mm/s, position asked every 0.3 s, after F7 50 2 | never 0 | worst error 0.002
+   clock 2 MHz, Z 2.4 mm/s, nothing asked, normal settings | never 2 | worst error 0.022
+   clock 2 MHz, Z 2.4 mm/s, position asked every 0.3 s, normal settings | never 0 | worst error 0.037
+   clock 2 MHz, Z 2.4 mm/s, position asked every 0.3 s, after F7 50 2 | never 0 | worst error 0.007
+
+== client: tools/stage_client.py on the emulator: normal moves, and what it does with faults. Lower ends of the travel at -1
+   processor clock 2 MHz
+   normal                   (5, 6, 20) arrived (5.0, 6.0, 20.0) in 11 s
+   normal                   (5, 6, 12) arrived (5.0, 6.0, 12.0) in 20 s
+   normal                   (1, 1, 30) arrived (1.0, 1.0, 30.0) in 38 s
+   normal                   (1, 1, 30) arrived (1.0, 1.0, 30.0) in 9 s
+   outside                  (5, 6, 4) refused or stopped: Z = 4 is outside the limits | speed values (0, 0, 0)
+   outside                  (30, 6, 20) refused or stopped: X = 30 is outside the limits | speed values (0, 0, 0)
+   outside                  (0.2, 6, 20) refused or stopped: X = 0.2 is outside the limits | speed values (0, 0, 0)
+   Z running at start       (2, 2, 20) arrived (2.0, 2.0, 20.0) in 12 s
+   half command at start    (2, 2, 20) arrived (2.0, 2.0, 20.0) in 9 s
+   F2 menu open at start    (2, 2, 20) arrived (2.0, 2.0, 20.0) in 9 s
+   backlash loop at start   (2, 2, 20) arrived (2.0, 2.0, 20.0) in 12 s
+   switch at X = 3          (5, 6, 20) refused or stopped: no progress at (3.05, 6.0, 20.0), status 1 S | speed values (0, 0, 0)
+   Y encoder dead           (5, 6, 20) refused or stopped: no progress at (4.491, 2.0, 20.0), status Y S | speed values (0, 0, 0)
+   X encoder reversed       (5, 6, 20) refused or stopped: left the limits at (-0.307, 4.303, 20.0) | speed values (0, 0, 0)
+   processor clock 1 MHz
+   normal                   (5, 6, 20) arrived (5.0, 6.0, 20.0) in 12 s
+   normal                   (5, 6, 12) refused or stopped: too slow, or moving to and fro around the target, at (5.0, 6.0, 11.975) | speed values (0, 0, 0)
+   normal                   (1, 1, 30) arrived (1.0, 1.0, 29.995) in 61 s
+   normal                   (1, 1, 30) arrived (1.0, 1.0, 30.0) in 13 s
+   outside                  (5, 6, 4) refused or stopped: Z = 4 is outside the limits | speed values (0, 0, 0)
+   outside                  (30, 6, 20) refused or stopped: X = 30 is outside the limits | speed values (0, 0, 0)
+   outside                  (0.2, 6, 20) refused or stopped: X = 0.2 is outside the limits | speed values (0, 0, 0)
+   Z running at start       (2, 2, 20) arrived (2.0, 2.0, 20.0) in 14 s
+   half command at start    (2, 2, 20) arrived (2.0, 2.0, 20.0) in 11 s
+   F2 menu open at start    (2, 2, 20) arrived (2.0, 2.0, 20.0) in 11 s
+   backlash loop at start   (2, 2, 20) arrived (2.0, 2.0, 19.997) in 16 s
+   switch at X = 3          (5, 6, 20) refused or stopped: no progress at (3.033, 6.0, 20.0), status 1 S | speed values (0, 0, 0)
+   Y encoder dead           (5, 6, 20) refused or stopped: no progress at (4.491, 2.0, 20.0), status Y S | speed values (0, 0, 0)
+   X encoder reversed       (5, 6, 20) refused or stopped: left the limits at (-0.518, 4.511, 20.0) | speed values (0, 0, 0)
+

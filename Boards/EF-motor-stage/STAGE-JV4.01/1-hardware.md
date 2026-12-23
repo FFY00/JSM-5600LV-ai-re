@@ -15,24 +15,61 @@ flowchart LR
 
 ## Chips on EF (X and Y)
 
+**Board PP02146-2.** The lower half is the computer, the middle half the speed control. **The upper third, with the motor drives for X and Y, is hidden under EH** and is not in any photo.
+
 | Chip | Type | Use |
 |---|---|---|
 | Large chip under the sticker | 6809-type processor, 40 pins | Runs the program. The type comes from the code, the marking is hidden |
 | IC4 | 64 KB EPROM, 28 pins, label JV4.01 | Program. Only 3000 to AF57 and the vectors are used |
 | IC5 | ZMD U632H64, 8 KB | Memory that keeps its contents without power, and without a battery. **Holds the position** |
-| IC6 | CMD G65SC51 | Serial port |
-| IC2 | ADM1232 | Reset and watchdog |
+| IC6 | CMD G65SC51PI-2 | Serial port. It has its own crystal |
+| Next to EF4 | 16 pins, marking not readable, four small capacitors around it | RS-232 level converter *[I]* |
+| IC2 | ADM1232AN | Reset and watchdog |
+| IC3, IC9 | ST, 14 and 16 pins, not readable | Logic *[I]* |
 | IC7 | GAL, label B032 | Address decoder *[I]* |
-| Two HCTL-2000, marked X and Y | Encoder counters, 12 bits | X and Y position |
-| IC20 | PM7528, two DACs | X and Y speed *[I: which DAC chip]* |
-| Two AD654 | Voltage to frequency | Turn the DAC voltage into a motor clock *[I]* |
-| CD4052 | Analog switch | Speed range: picks one of four capacitors for each AD654. Eight capacitors stand next to it, and four next to the one on EH *[P; use I]* |
+| IC8 | TI, 16 pins, probably SN74HC138N | Address decoder *[I]* |
+| IC10 | TI, 20 pins, probably SN74HC245N | Data bus buffer *[I]* |
+| IC11 | TI, 20 pins, next to the empty white header | Keypad and display port *[I]* |
+| IC13 | ST M74HC373B1, next to EF5 | Input for the magnification code *[I]* |
+| IC21 | Philips 74HC273N | Holds the bits of 0E0E: directions, range, drive on *[I]* |
+| IC22 | ST M74HC373B1 | Between IC21 and the counters. Probably the limit switch input *[I]* |
+| Two Agilent HCTL-2000, marked X and Y | Encoder counters, 12 bits | X and Y position |
+| IC20 | PM7528FP, two DACs in one chip | X and Y speed |
+| IC18 | Dual op-amp, probably an LF353 | Behind the DACs *[I]* |
+| IC19 | LM393N, two comparators | Use not known |
+| Two AD654JN, with C16 and C17 | Voltage to frequency | Turn the DAC voltage into a motor clock *[I]* |
+| CD4052BCN | Analog switch | Speed range: picks one of four capacitors for each AD654. Eight capacitors stand next to it *[P; use I]* |
+| IC17 | SN7407N, open collector drivers | Signals to the drives *[I]* |
+| LK1 | Link with three pins, empty | Use not known |
+| SU1, SU2 | Diodes at the supply inputs | Protection against high voltage *[I]* |
+
+The date codes are from 1998 to 2004. The crystals carry no readable marking, so **the processor clock stays unknown**.
 
 ![Encoder counters, DAC and latches on EF](ef-axis-chips.jpg)
 
 ## EH (Z or rotation)
 
-One more HCTL-2000 (IC8), a PM7528, an AD654, a CD4052 and three GALs. **A link chooses the axis: 1/2 = Z, 2/3 = R. Filipe's board is set to Z.** *[P]*
+**Board PP02147-1, "Mod 28/1/99", (C) Deben Research 1999.** **A link chooses the axis: 1/2 = Z, 2/3 = R. Filipe's board is set to Z.** *[P]* It repeats the speed control of EF for one axis, and shows part of a motor drive that is hidden on EF.
+
+| Chip | Type | Use |
+|---|---|---|
+| IC1 | PM7528FP | Speed, and probably the motor current with its second DAC *[I]* |
+| IC2, IC3 | LF353N, LM393N | Op-amp and comparator, as IC18 and IC19 on EF |
+| IC4 | AD654JN | Voltage to frequency |
+| IC6 | CD4052BCN with C2 to C5 | Speed range, four capacitors |
+| IC7 | MC74HC273AN | Direction and range bits *[I]* |
+| IC8 | HCTL-2000 | Z or R position |
+| IC5 | SN7407N | Drivers |
+| 28-pin chip, label "B30.." | EPROM in shape, the label is half hidden | **Not known to the processor program.** Probably a table of step patterns for the motor *[I]* |
+| IC10, IC11 | MC74HC.. (rest hidden) and a chip without readable marking, 16 pins | Step counter for that table *[I]* |
+| Two 24-pin GALs, one of them IC13 | Labels **B3001** and **B300.** (last digit hidden) | Logic |
+| IC14 to IC16 | MM74HC4066N, twelve analog switches | Switch the motor current levels *[I]* |
+| IC17 to IC19 | LM358N, six op-amps | One or two for each motor winding *[I]* |
+| R11, R14, R17, R20, R23 | Five larger resistors at EH3 | Probably measure or limit the motor current *[I]* |
+| TZ1 to TZ4, eight diodes at EH1 | | Protect the drive from motor voltage *[I]* |
+| VR1 | Trimmer, 1 kΩ (marked 102) | Sets a reference, probably the motor current *[I]*. **Do not turn it** |
+
+**What this suggests:** a stepper motor with four fused wires, driven in small steps from a table in the 28-pin chip. Not proven. **That chip and the GALs have not been read.** A dump of them would answer it, and whether the switches act directly. If you remove EH, photograph both sides, and the hidden part of EF.
 
 ![The link on EH, set to Z](eh-link-z.jpg)
 
@@ -53,10 +90,11 @@ The program finds out by itself at power-on *[F: 9D55; E: `axes_types`]*:
 | **EF1** | X motor, 15 pins |
 | **EF2** | Y motor, 15 pins |
 | **EH1** | Z motor, 15 pins |
-| **EF4** | PC, "5600-RS board", 9-pin connector CN3. TX and GND are printed on EF |
-| **EF5** | NM11 on the image board: magnification code, D0 to D7 and GND |
+| **EF4** | PC, "5600-RS board", 9-pin connector CN3. Pins 1 to 9 are wired straight through, pin 10 is free. TX and GND are printed on EF |
+| **EF5** | NM11 on the image board: magnification code, D0 to D7 and GND. Ten wires straight through |
 | **EF6** | Power, see below |
-| EH2, EH3 | Ribbon cables, EH2 to EF |
+| EH2 | 26-pin ribbon cable to EF. Printed on EH: 0V, 24V, 5V/0V, ±15, D0 to D7, `CS4/A0`, `CS7/5`, `L+/-`, `CK` |
+| EH3 | Wide ribbon cable that goes behind the board. **Not on the drawing.** Probably to the power transistors *[I]* |
 | White 10-pin header next to EF4 | Not on the drawing, empty. Probably for a keypad with display, which the program supports *[I]* |
 | FAN | Two pins, not checked |
 
@@ -68,7 +106,7 @@ The program finds out by itself at power-on *[F: 9D55; E: `axes_types`]*:
 | 3, 4, 5, 6 | +15 V, 0 V, 0 V, −15 V |
 | 7, 8 | 0 V, +5 V |
 
-*[S: 76]*
+*[S: 76]* The +5 V comes from the plug A11, and the ±15 V from AD7, both shared with other boards. So a missing 5 V or 15 V may have its cause outside the stage.
 
 - **PS1** is a separate 24 V, 6.3 A supply. Its mains side has fuse **F1 (3 A)**.
 - **Each motor has four 1.6 A fuses,** on pins 12 to 15 of its cable: X F3 to F6, Y F7 to F10. Z has its own F3 to F6. *[S: 76, 77]* Four fused wires and a step clock suggest stepper motors. *[I]*

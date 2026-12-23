@@ -15,7 +15,7 @@ Both versions were run in the emulator with the same commands. Effects marked I 
 | **Mains frequency, 57** | Answered, ignored | Stored and used for the scan ramp in SLOW3 and photo modes *[F: 8D20, 7524; E: `mains`]* | The PC setting now matters. A wrong one can disturb the scan (I) |
 | **LVSE detector, 4F0C and 4F17** | Wrote undefined brightness and gain | Works *[F: 50C6, 5210; E: `newsig`]* | Needed for low vacuum secondary electron images |
 | **Chamber scope, 79** | Unknown command | Switches pin P4.0 *[F: 9FB0; E: `p40`]* | Needed for the chamber camera, if it is wired there (I) |
-| **EMP mode, 77D1** | Only wrote lens address 14 | Also gives scan modes 0 and 1 their own timing, size and position *[F: 7444, 7986; E: `geometry`]* | Needed for the EMP option |
+| **EMP mode, 77D1** | Only wrote lens address 14 | Also gives scan modes 0 and 1 their own timing, size and position *[F: 7444, 7986; E: `geometry`]* | Needed to align a LaB6 gun. No use with a tungsten filament |
 | **CL1 step, 28** | Ignored | Works *[F: 3080; E: `cl1`]* | Probe current can be stepped |
 | **CL1 relative, 0801** | Ignored | Adds a signed value *[F: 3190; E: `cl1`]* | The PC's fine probe current control works *[W: sem_SetCLFineRel]* |
 | **kV change after 3E01, reset 4811** | Beam stays on | Beam blanked for 3.0 s *[F: 1E28, 6D58; E: `kv_noblank`, `reset`]* | Always a dark screen for 3 s |

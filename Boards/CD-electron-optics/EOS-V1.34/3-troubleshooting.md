@@ -73,7 +73,7 @@ If the bus fails later, EOS keeps the last settings and LD1 stays lit. It leaves
 | Image wrong in one magnification range only | One range relay. Use the table in [1-hardware.md](1-hardware.md#scan-drive-board-cf-group-1-pk02133-sheets-3234) |
 | Wrong size or position in one range or scan mode only | Missing or bad calibration values for that range or mode |
 | Picture width wrong in SLOW3 and photo modes, but right in SLOW1 and SLOW2 | Mains setting (I). Check `[POWERSYNC] FEQ=` in ADJUST.INI on the PC. It needs the CH board's 50/60 Hz line, U49 bit 4 |
-| Wrong only in SLOW1 and SLOW2 | EMP mode left on (77D1). Turn off the EMP option on the PC, or send 77D0 and then a scan command |
+| Wrong only in SLOW1 and SLOW2 | EMP mode left on (77D1). The PC offers it only with a LaB6 gun, so this is unlikely with a tungsten filament. Turn off the EMP option on the PC, or send 77D0 and then a scan command |
 | Raster suddenly far too big, small or shifted after a scan mode 6, 7 or A | [Firmware fault](4-firmware.md#firmware-faults). Select a normal mode |
 | Magnification will not go below a value | Normal. The limit depends on the working distance |
 | Image size changes with kV or focus | Correction DAC U14 on CH |

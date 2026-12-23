@@ -99,7 +99,7 @@ For each change EOS sets the range relays, the magnification DAC, a size correct
 
 The names are the section names in the PC's calibration file. *[W: ADJUST.INI sections used by SEM32.DLL]* For 60 Hz, add 10 to the value for address 80.
 
-The filter gets heavier as the scan gets slower (I). Modes 6, 7 and A are not handled, see [firmware faults](4-firmware.md#firmware-faults). *[F: 741C; E: `scan`, `undefined`]*
+The filter gets heavier as the scan gets slower (I). Modes 6, 7 and A are not handled. PC software 5.26 sends A only for the 20 s scan, which it offers on the JSM-6060, 6360 and 6460. On a JSM-5600 only a changed `seminfo.ini` could cause it ([details](../../../Communication/pc-to-hardware/2-commands.md#scan-modes-and-signals)). See [firmware faults](4-firmware.md#firmware-faults). *[F: 741C; E: `scan`, `undefined`]*
 
 ### Mains frequency
 
@@ -116,11 +116,11 @@ A wrong setting gives the wrong ramp resistors in SLOW3 and the photo modes, so 
 | Mode 0 (EMP1) | 9A0 | 900 | 9F6 | 6DE |
 | Mode 1 (EMP2) | B00 | FFF | 6A6 | DCF |
 
-These are start values. The PC can replace them with 1E08 to 1E0B. In the PC program this is the *EMP* option in the filament window. What the letters stand for is not known. *[W: sem_SetEmpMode]*
+These are start values. The PC can replace them with 1E08 to 1E0B. **EMP is the emission pattern,** a view for aligning a LaB6 gun. The PC offers it only when a LaB6 gun is reported, so with a tungsten filament it stays off. *[W: sem_SetEmpMode; [PC commands](../../../Communication/pc-to-hardware/2-commands.md)]*
 
 ## Detectors, contrast and brightness
 
-The names come from the PC program. A machine with the option signal switch (SSU) uses 10 to 17, one without uses 07 to 0C. *[W: sem_SetIms]*
+The names come from the PC program. A machine with the option signal switch (SSU) uses 10 to 17, one without uses 07 to 0C. The PC sends 0B for all three backscatter signals BEIC, BEIR and BEIY, and never sends 09 or 0D to 0F ([list](../../../Communication/pc-to-hardware/2-commands.md#scan-modes-and-signals)). *[W: sem_SetIms]*
 
 | Signal (4F) | Input | Contrast changes | Notes |
 |---|---|---|---|

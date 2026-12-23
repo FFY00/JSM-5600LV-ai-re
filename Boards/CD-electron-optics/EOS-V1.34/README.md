@@ -64,13 +64,12 @@ As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../../co
 | What does U17 pin 52 (P4.0) drive? | The photo shows no wire on the component side, so look at the solder side. Or measure the pin while switching the *Specimen Chamber Scope* on the PC. It should go high |
 | Does this machine's CH board have the EMP line (U49 bit 7, added in 2000)? **Almost certainly yes**, see [the photo](1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538) | R97 and the wires are not visible from the front. Look at the solder side around U44, U45 and U48 |
 | Is `FEQ` in ADJUST.INI right for the local mains? | Open the file on the microscope PC |
-| What does EMP mean, and what does lens board address 14 do? | The photo shows nothing added at U34 pin 10 on board CE. Look at the solder side. The PC shows EMP as an option in the filament window |
+| What does lens board address 14 do? EOS writes it only for EMP, and EMP is only for LaB6 guns | The photo shows nothing added at U34 pin 10 on board CE. Look at the solder side. **Not important with a tungsten filament** |
 | Is DH latch bit 6 wired, for the LVSE detector? | The 1997 drawing shows nothing at U9 pin 18, and the photo shows no added wire. Look at the solder side of board DH |
 | Is an LVSE detector fitted? Its signal comes in at AUX, and **DH16 (AUX) had no cable** in the photo | Look for a cable marked for DH16, or for the detector on the column |
 | What are normal lens test point voltages? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. **This is the most useful baseline** |
 | Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
 | Does EOS rejoin the bus after a full search? FIS V1.32 first tries up to 9 short log-ins, about 1 s in total, then repeats the full search until it works. After its own reset it always starts with the full search ([FIS](../../NM-image-processor/FIS-V1.32/2-operation.md)). With the simple test master, EOS came back after a short log-in but not after a full search. So it is open whether EOS returns when FIS was reset or the short log-ins failed. The test master may be the cause. FIS in this machine may be another version | Reset only the FIS CPU and see if EOS answers. If not, reset the CD board too |
-| Does the PC ever send scan mode 0A, which this firmware does not handle? | Watch the bus while taking photos with each photo speed |
 
 ## How this was checked
 

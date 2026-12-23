@@ -7,10 +7,21 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement). 
 ## Stop the stage
 
 1. **Use the stop button of the PC software.** It sends `A`.
-2. From a serial terminal: **press Enter five times, then a capital `A`.** The Enters end any half-finished command. In the emulator this worked in all 31 planned cases and after 300 random series of commands. After a wrong baud rate in `F8` it takes 2 to 3 seconds. *[E: `rescue`, `odd_orders`]*
-3. **If it still runs, switch the microscope off.** The position is kept, but check it afterwards with an origin search.
+2. From a serial terminal: **a capital `A`, then Enter five times, then `A` again.** The first `A` works at once if the program listens. The Enters end a half-finished command. In the emulator this worked in all 1056 cases. *[E: `stop_first`]*
+3. **Check that it stands still:** send `a` twice, a second apart. The numbers must be the same.
+4. **If it still runs or does not answer, switch the microscope off.** The position is kept, but check it afterwards with an origin search.
 
-Unplugging the serial cable does **not** stop a running stage. *[E: `pc_silent`]*
+Unplugging the serial cable or closing the program does **not** stop a running stage. *[E: `pc_silent`]*
+
+**⚠ These leave a motor running, often without any sign on the PC:**
+
+| Sent | What runs |
+|---|---|
+| A move during a backlash correction, **also from JEOL's software** | [Z towards the lens](2-operation.md#the-lost-letter), or Y |
+| A number out of range with more numbers after it, `GM1000`, `27.25` | [Y](5-serial-protocol.md#a-refused-number) |
+| `W` with a bad speed or angle | X, Y or both |
+| `R` on a Z stage | Z |
+| `n`, `F11`, `F13` on a Z stage | A running Z **ignores its limit switches.** After stopping, send `o` or switch off and on |
 
 ## First look
 
@@ -36,11 +47,11 @@ Not known, and worth testing once. While the program waits for the rest of a com
 
 > **⚠ Chamber open, specimen out, X in the middle of its travel, a hand on the power switch.** Keep fingers away from the moving parts.
 
-1. Send `P1` Enter for a slow range, then `X50` Enter. X runs slowly.
+1. Send `M`. If it answers a magnification, set ×10,000 on the microscope, because `P1` alone is then not slow. Send `P1`, then `X50` Enter. X runs at about 0.02 to 0.05 mm/s. *[E: `range_test`]*
 2. Send `Y` alone, without Enter. The program is now waiting.
 3. Press the X switch at the end X is running to.
 4. **The motor stops:** the switch also acts directly. **It runs on:** only the program protects the stage.
-5. Send Enter five times, then `A`. If it still runs, switch the power off.
+5. Send Enter five times, then `A`. **Here the `A` first would not help, because the program is waiting.** If it still runs, switch the power off.
 
 Repeat for Y with `Y50`, then `X` alone. For Z use `Z-20`, which moves away from the lens, then `X` alone. The steps work in the emulator, but were not tried on a machine.
 
@@ -70,7 +81,7 @@ Two at once give `5` to `8` (X and Y together) or `9` (both ends of one axis). *
 | `H` or `c` gives a digit, but nothing is near an end | Switch stuck, or cable open |
 | `H` or `c` gives `X`, `Y`, `M` or `Z` while the stage should move | The program is driving. **Fuses first:** F2 and F1 if all axes are dead, the four 1.6 A fuses of the motor if one is. Then the 24 V supply, the drive and the DAC |
 | Z moves of more than 65 mm | [Creeps, may never arrive](5-serial-protocol.md#moves). Move in two steps |
-| Moves of over 99 mm below or 999 mm above | Refused without a message. The position is probably wrong. Do an origin search |
+| Targets below −99 mm in Z, below −999 mm in X or Y, or above 999 mm | Refused without a message. The position is probably wrong. Do an origin search |
 
 ### It stops before the target, without a message
 
@@ -96,6 +107,7 @@ Normal with a Z stage and the supplied settings: 0.05 mm, caused by [a command t
 | X or Y off by 1.024 mm, or Z by 0.41 mm | The program missed a whole turn of the counter: axis moved too fast, for example by hand or in a broken command |
 | By a changing amount | Lost pulses: encoder, cable, or slipping coupling |
 | After an origin search | The stage did not reach its switches. The PC does not notice |
+| **Z by 10 mm, or Z is −10.000 after starting the PC software with `RBACKLASH=0`** | [Holder 3 was chosen](2-operation.md#holder-3-shifts-z-by-10-mm). Choose holder 0, then do an origin search, then choose the holder that is fitted. **Do not move Z towards the lens before** |
 
 Cure: **origin search**, with the specimen out. Watch that all axes really reach their ends. When the origin is declared, with the axes still at their switches, the **PC screen** shows about x = 23.75, y = 25.75 and Z = 48.75. The **controller** itself (`a`) then answers −0.750, −0.750 and 48.750. It is the same place: x = 23 − X, y = 25 − Y. *[D: 40D110; E: `origin`]* Other values of `Origin` and `Origin_Z` in the settings change these numbers.
 
@@ -111,13 +123,13 @@ Normal. The program writes its standard values at every power-on. *[F: 64C2 call
 
 ### Rotation goes on for ever
 
-R has no limit switches. A speed command for R ends only with `A`. *[F: 98E6]*
+R has no limit switches. A speed command for R ends only with `A` or `R0`. *[F: 98E6]*
 
 ### An axis runs the wrong way, to its limit switch
 
 **Encoder or motor connected the wrong way round.** The position then counts in the opposite direction, so the distance to the target grows and the program drives on until the switch. *[E: `reversed_encoder`]* It happens after a repair, or with a damaged encoder *[I]*.
 
-1. Send `P1`, then `X5` CR for one second, then `A`. For Z use `Z-5`, away from the lens.
+1. Send `P1`, then `X20` CR, `A` after two seconds. For Z use `Z-5`, away from the lens. Expected: about 0.02 to 0.4 mm in X, less at high magnification, and 0.06 mm in Z. *[E: `range_test`]*
 2. `a` must rise for X, Y and for `Z-5`.
 3. If it falls: swap the two encoder signals or one motor winding. **Never test this near the lens.**
 
@@ -185,7 +197,7 @@ Do the [first look](#first-look) first. Expected values are from the drawings an
 | | | DAC output while it runs | Changes with the speed | IC20 (EF), IC1 (EH) |
 | | | Output of its AD654 | Pulses, faster with speed | AD654, CD4052 |
 | Dead in one direction only | Switch | `H` or `c` | `S` | Switch, cable |
-| Dead or slow in one speed range only | Capacitor or range switch | `P1`, `P2`, `P3` in turn. Each about 4.6 times faster | Speeds as in the [table](2-operation.md#expected-speeds) | CD4052, its capacitors, IC21 |
+| Dead or slow in one speed range only | Capacitor or range switch | `M` first. **Answer `No mag`:** `X50` with `P1`, `P2`, `P3` in turn. **Answer a number:** `P3`, then `X50` at ×100, ×1000 and ×10,000 | `No mag`: 0.05, 0.22, 1 mm/s. Number: 0.93, 0.14, 0.04 mm/s *[E: `range_test`, calculated speeds]* | CD4052, its capacitors, IC21 |
 | Creeps, position stands still | No encoder pulses | Both encoder signals at the HCTL-2000 | Two square waves | Encoder, its 5 V, cable |
 | Position jumps to and fro by one step | One encoder signal missing | The same | Two square waves | Encoder, cable |
 | Position jumps by 1.02 mm (X, Y) or 0.41 mm (Z) | Missed a turn of the counter | Turn slowly by hand | Steady count | HCTL-2000, its data lines |

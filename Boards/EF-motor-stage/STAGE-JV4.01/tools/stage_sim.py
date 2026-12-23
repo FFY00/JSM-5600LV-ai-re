@@ -121,6 +121,8 @@ def cut_command(s):
         s.fresh(); s.hi[2] = 10000; s.send(b'Z20\r'); s.run(1); s.send(b); s.run(20); r = [s.dac()[2]]; s.send(b'A'); s.run(3); r.append(s.dac()[2])
         s.say('%-9r 20 s later: Z speed value %3d, real Z %.2f, program thinks %.2f; after A: %d' % (b, r[0], s.where()[2], s.num(0x127c), r[1]))
 
+STOP = b'A\r\r\r\r\rA'   # A first: quickest if the program listens. Five CR: end a half command. Then A again
+
 def rescue(s):
     """Five CR, then A, after every kind of broken command"""
     bad = []
@@ -155,7 +157,7 @@ def power_cycle(s):
 def origin(s):
     """The origin search of MS.EXE 5.26 for an XYZ stage, with its exact bytes"""
     s.fresh(); s.hi[0] = s.hi[1] = 20000; s.lo[2] = -60000; s.move(b'gM-97.000\r-55.000\r60.000\r'); s.say('status', s.ask(b'H'), s.ask(b'b'))
-    s.ask(b'O-0.75\r-0.75\r\r', 2); s.ask(b'e48.75\r\r', 2); s.say('declared', s.ask(b'a')); s.move(b'gM21.500\r27.250\r20.000\r', 400); s.say('a', s.ask(b'a'))
+    s.ask(b'O-0.75\r-0.75\r\r', 2); s.ask(b'e48.75\r\r', 2); s.say('declared', s.ask(b'a')); s.move(b'gM23.000\r25.000\r20.000\r', 400); s.say('a', s.ask(b'a'))
 
 def speeds(s):
     """Calculated times, if the firmware's speed unit is mm/s. Z assumes the same counts/s as X and Y. Two clocks, because the real one is not known"""
@@ -405,9 +407,90 @@ def client_at(s, hz):
                 except K.StageError as e: s.run(1); s.say('%-24s' % name, m, 'refused or stopped:', e, '| speed values', s.dac())
         except K.StageError as e: s.run(1); s.say('%-24s' % name, 'not started:', e, '| speed values', s.dac())
 
+def stop_first(s):
+    """A, five CR, A: after 47 kinds of command start in 6 stages, standing still and in 3 kinds of movement. Then the worst stop time of 25 moments"""
+    n, bad, hz = 0, [], C.c_double.in_dll(s.L, 'HZ')
+    for p in b'GM GX GY gM gZ gX gA kM kR O e m F1 F2 F3 F4 F5 F6 F7 F8 F9 F0 X Y Z R W P d l G g k F 0 1 2 3 4 7 8 - n o'.split():
+        for q in (b'', b'5', b'5\r', b'5\r5', b'-', b'5\r5\r'):
+            for run in (b'', b'X30\r', b'w', b'gM5\r5\r5\r'):
+                s.fresh(); s.send(run); s.run(.7); s.send(p + q); s.run(1); s.send(STOP); s.run(3); n += 1
+                if any(s.dac()) or s.ask(b'C', .6) not in (b'2', b'3') or s.L.peek(0x1121) != 15: bad.append((run, p + q))
+    s.say(n, 'cases, not stopped or not answering:', bad)
+    for f in (1e6, 2e6):
+        hz.value = f
+        for code, name in ((0xff, 'no magnification code'), (0x18, 'code 18')):
+            for run in (b'X100\r', b'gM20\r20\r20\r', b'w'):
+                r = []
+                for q in (b'A', b'\r\r\r\r\rA', STOP):
+                    w = 0
+                    for i in range(25):
+                        s.fresh(); s.int('mag').value = code; s.run(.2); s.send(run); s.run(1.6 + i * .0137)
+                        if not any(s.dac()): continue
+                        s.send(q); t = s.L.now()
+                        while any(s.dac()) and s.L.now() - t < 5: s.run(.001)
+                        w = max(w, s.L.now() - t)
+                    r.append(round(w, 2))
+                s.say('%d MHz, %s, during' % (f / 1e6, name), run, 's until the motors stop: A', r[0], '| five CR, A', r[1], '| A, five CR, A', r[2])
+    hz.value = 2e6; s.int('mag').value = 0xff
+
+def empty_baud(s):
+    """F8 without a number takes the last whole number that was read"""
+    for run in (b'', b'X20\r', b'X50\r', b'X75\r', b'X110\r', b'W50\r45\r'):
+        s.fresh(); s.ask(run, 1); s.ask(b'F8\r', 2); s.say(run, 'then F8 CR: baud number', s.L.peek(0x1121), '(15 = 19200, 1 = 50)')
+    s.fresh(); s.ask(b'X50\r', 1); s.ask(b'F8', .5); s.ask(STOP, 2); s.say('X50, then F8 cut off, then the stop bytes: baud number', s.L.peek(0x1121))
+
+def r_numbers(s):
+    """Numbers for R: which are taken, and what more than 360 does. Stage XYR"""
+    for b in (b'm-5\r', b'm-0.001\r', b'm5\r', b'm370\r'): s.fresh(3, 1); s.ask(b'm7\r', 2); s.ask(b, 2); s.say('at 7:', b, s.ask(b'i'))
+    for b in (b'kR-5\r', b'kR350\r', b'kR370\r', b'kR450\r'): s.fresh(3, 1); s.gain[2] = 10; s.ask(b'm7\r', 2); s.send(b); s.run(90); s.say('at 7:', b, 'after 90 s', s.ask(b'i'), s.dac())
+    s.fresh(); s.ask(b'e7\r', 2); s.ask(b'm-5\r', 2); s.say('Z stage at 7: m-5', s.ask(b'b'))
+    s.fresh(3, 1); s.gain[2] = 10; s.ask(b'm200\r', 2); s.send(b'kR370\r'); s.run(90); s.say('at 200: kR370 after 90 s', s.ask(b'i'))
+
+def first_answer(s):
+    """How long after power-on the first question is answered, for two clocks. And how long F8 shows its error message"""
+    hz = C.c_double.in_dll(s.L, 'HZ')
+    for f in (1e6, 2e6):
+        hz.value = f; t = 0
+        while True:
+            t += .02; s.fresh(); s.L.boot(s.rom, 0xa5); s.run(t); s.tx()
+            s.send(b'C'); w = s.L.now()
+            while s.L.now() - w < .6 and not s.int('txn').value: s.run(.01)
+            if s.tx(): t += s.L.now() - w; break
+        s.fresh(); s.send(b'F81\r'); w = s.L.now(); s.run(.3); s.send(b'?')
+        s.tx()
+        while not s.tx() and s.L.now() - w < 10: s.run(.01)
+        s.say('%d MHz: the first answer comes %.2f s after reset. A question after F81 CR waits %.1f s' % (f / 1e6, t, s.L.now() - w))
+    hz.value = 2e6
+
+def holder3(s):
+    """MS.EXE 5.26 starts with holder 3 saved: F3, F5 and then e-10.000, because it has not read the position yet"""
+    for r in (b'5', b'0'):
+        s.fresh(); s.ask(b'O3\r2\r', 2); s.ask(b'e20\r', 2); a = s.ask(b'a'); s.send(b'F3-0.05\rF5' + r + b'\re-10.000\r\r'); s.run(12); s.say('RBACKLASH', r, ': before', a, 'after', s.ask(b'a'))
+    s.L.reboot(); s.run(3); s.say('after power off and on', s.ask(b'a'))
+
+def range_test(s):
+    """Speeds to expect in the tests of the troubleshooting page: with and without a magnification code"""
+    for code in (0xff, 0x18, 0x38, 0x58):
+        r = []
+        for p in (b'P1', b'P2', b'P3'):
+            s.fresh(); s.int('mag').value = code; s.run(.3); s.ask(p, .8); s.send(b'X50\r'); s.run(1.5); a = s.where()[0]; s.run(4); r.append(round((s.where()[0] - a) / 4, 3)); s.ask(b'A', .3)
+        s.say('magnification', s.ask(b'M'), 'X50 in mm/s with P1, P2, P3:', r)
+        for c in (b'X20\r', b'Z-5\r'): s.fresh(); s.int('mag').value = code; s.run(.3); s.ask(b'P1', .8); s.send(c); s.run(2); s.ask(b'A', .3); s.say('   P1', c, 'for 2 s:', s.ask(b'a'))
+    s.int('mag').value = 0xff
+
+def speed_sequence(s):
+    """Directions of W, speed commands one after another, reversing, and a switch that opens again"""
+    for a in (0, 90, 180, 270): s.fresh(); s.send(b'W50\r%d\r' % a); s.run(3); s.ask(b'A', .3); s.say('W50 at', a, 'degrees for 3 s:', [round(v, 1) for v in s.where()])
+    s.fresh(); s.send(b'X20\r'); s.run(1); s.send(b'Y-20\r'); s.run(1); s.say('X20 then Y-20: speed values', s.dac(), s.ask(b'?')); s.send(b'X0\r'); s.run(.6); s.say('then X0', s.dac()); s.send(b'Z20\r'); s.run(1); s.send(b'W0\r0\r'); s.run(1); s.say('then Z20 and W0 at 0', s.dac())
+    s.fresh(); s.send(b'X100\r'); s.run(3); s.send(b'X-100\r'); r = []
+    for i in range(20): s.run(.03); r.append(s.dac()[0])
+    s.say('X100 then X-100: lowest speed value while turning round', min(r), 'position', s.where()[0], '->', end := (s.run(1), s.where()[0])[1])
+    s.fresh(); s.lo[0] = s.cnt[0] - 8000; s.send(b'X50\r'); s.run(6); s.say('X50 into its switch', s.dac(), s.ask(b'?')); s.lo[0] = -1e12; s.run(3); s.say('switch free again', s.dac())
+    for b in (b'GY1\r', b'gZ5\r'): s.fresh(); s.send(b'X20\r'); s.run(1); s.send(b); s.run(15); s.say('X20 then', b, s.where(), s.dac())
+
 
 ALL = [replies, axes_types, moves, path, bad_input, pc_backlash, pc_start, lost_letter, switch_move, jog_signs, jog_switch, pc_silent, cut_command, rescue, new_command, encoder_dead, set_position, power_cycle, origin, speeds, r_stage,
-       every_byte, byte_in_move, refused_number, number_text, wrong_axis, type_changed, long_z, set_details, reply_width, ranges, mag_codes, menus, stuck_switch, power_on_ports, reversed_encoder, power_loss, empty_memory, keypad, overflow, noise, odd_orders, timing, fast_axis, model_number, origin_example, hunting, client]
+       every_byte, byte_in_move, refused_number, number_text, wrong_axis, type_changed, long_z, set_details, reply_width, ranges, mag_codes, menus, stuck_switch, power_on_ports, reversed_encoder, power_loss, empty_memory, keypad, overflow, noise, odd_orders, timing, fast_axis, model_number, origin_example, hunting, client, stop_first, empty_baud, r_numbers, first_answer, holder3, range_test, speed_sequence]
 
 
 def job(a):

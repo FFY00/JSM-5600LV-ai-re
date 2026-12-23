@@ -173,7 +173,7 @@ All are in IC5 (1000–2FFF) and survive power-off. Decimal numbers use 4 bytes.
 | AAA5 | **Tolerances:** 0.0002, 0.1, 0.0003, **0.01 mm** for range 0 to 3. A move ends when it is within 0.01 mm in the fast part, then 0.0003 mm in the fine part |
 | AAFF | The same for R: 1.0, 1.0, 0.04, 1.0° |
 | AAC7, AAE6, AB1C | Tolerances of the special models |
-| AB66–ABA0 | Limits for numbers: −999 to 999 for X, Y, −99 to 999 for the rest |
+| AB66–ABA0 | Limits for numbers: −999 to 999 for X and Y, −99 to 999 for Z, 0 to 999 for R |
 | ACC7 / AD15 | Speed by magnification, see below |
 | AD35 | 32 magnification steps, 18 to 170 |
 | AD90 | Cosine 0 to 90° in percent, for `W` |

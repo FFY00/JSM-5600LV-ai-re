@@ -2,6 +2,15 @@
 
 Marks are explained in the [README](README.md#how-far-to-trust-each-statement). Positions are those of the controller unless "screen" is written.
 
+> **⚠ A motor can keep running although the move looks finished or refused.** It then stops only at its limit switch, or not at all:
+>
+> - **A refused number:** the rest of the line is [read as new commands](5-serial-protocol.md#a-refused-number). `GM1000`, `27.25` runs Y.
+> - **A move sent during a backlash correction:** the first letter is [lost](#the-lost-letter). `gZ20` runs Z towards the lens. **This one can also happen with JEOL's software.**
+> - **`W` with a bad number** runs X and Y. **`R` on a Z stage** runs Z.
+> - **`n`, `F11` or `F13` on a Z stage:** a running Z ignores its limit switches.
+>
+> **To stop:** the stop button of the PC software, or `A`, five times Enter, `A` in a terminal. Check that the position stands still. If not, switch the microscope off. Pulling the cable stops nothing.
+
 ## Who keeps which limit
 
 | Danger | Controller (this firmware) | PC (`MS.EXE` 5.26) |
@@ -24,19 +33,46 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement). 
 - **During a move the check is switched off.** *[402E10 sets 41CBD0, 40CB90 and 40C900 then return at once]*
 - **While a button or the joystick moves the stage,** the position is checked at every reading, about every 0.3 s. A forbidden direction is stopped with `A`. Whatever the stage travels in 0.3 s comes on top. *[40D010, 40C900]*
 - **During an origin search there is no check.** *[41CC1A]*
+- **The tilt is only a number that somebody typed.** On an XYZ stage nothing measures it, and an origin search sets it to 0. If the real tilt is larger, the PC allows too much. *[D: 402E10, 404810, 404160]*
 
-**Smallest Z that the PC allows,** by holder number. It is the same in both sets of tables that the program has *[D: 404840]*:
+### Ranges that the PC allows
 
-| Holder number | Smallest Z |
+For a JSM-5600 without tilt, in **controller** coordinates *[D: 404840, 40CB90]*. All tilts and the other models are in [pc-stage-limits.txt](listings/pc-stage-limits.txt).
+
+| Holder number | Z | X | Y |
+|---|---|---|---|
+| 0 | 5 to 7 | 10 to 80 | 12 to 40 |
+| | 7 to 14 | 3 to 80 | 10 to 40 |
+| | 14 to 25 | 3 to 80 | 0 to 40 |
+| | 25 to 50 | 10 to 80 | 0 to 40 |
+| 1, 2, 9, 11 | 7 to 25 | 3 to 80 | 0 to 40 |
+| | 25 to 50 | 5 to 80 | 0 to 40 |
+| 3 | 8 to 14 | 10 to 80 | 10 to 40 |
+| | 14 to 40 | 10 to 80 | 0 to 40 |
+| 4, 5, 6, 10 | 9 to 50 | 0 to 80 | 0 to 40 |
+| 7 | 10 to 50 | 0 to 80 | 0 to 40 |
+| 8 | 10 to 50 | 0 to 80 | 10 to 40 |
+| 16 | 10 to 50 | 10 to 80 | 0 to 30 |
+
+- The program takes a height correction off Z before it compares.
+- Above the largest Z it refuses nothing new.
+- **The manual is stricter,** because it also counts the specimen and the backscatter detector: [tilt, X and Y for each working distance](../../../Documents/manuals.md#how-far-the-stage-may-go). Its X and Y are controller coordinates *[I]*. **Follow the manual.**
+- Which holder has which number is not known. It shows as a drawing in the stage window.
+
+### Holder 3 shifts Z by 10 mm
+
+> **⚠ An origin search with holder 3 chosen leaves Z wrong by 10 mm, on the side that hits the lens.** Read in the PC program 5.26, not tried. Whether 4.04 does the same was not checked.
+
+When holder 3 is chosen on an XYZ stage, the PC takes 10 mm off the Z of the controller, with the command `e`. When another holder is chosen, it adds them again. *[D: 404530, constant 4181D4]* So holder 3 is probably 10 mm higher than the others *[I]*. This can go wrong:
+
+| What happens | Result |
 |---|---|
-| 0 | 5 mm |
-| 1, 2, 9 | 7 mm |
-| 3 | 8 mm |
-| 4, 5, 6, 10 | 9 mm |
-| 7, 8 | 10 mm |
-| 16 | 7.5 or 10 mm, depends on the microscope model |
+| **Origin search while holder 3 is chosen** | Z becomes 48.75 without the 10 mm. **Z then shows 10 mm more room than there is.** It stays so when you choose another holder afterwards *[D: 40D110 does not look at the holder]* |
+| **Holder 3 is chosen while the stage moves** | The controller loses the `e`. **Z again shows 10 mm too much** *[E: `byte_in_move`; whether the PC allows it is not known]* |
+| **The PC software starts with holder 3 saved and `RBACKLASH=0`** | It has not read the position yet and calculates 0 − 10. **The controller's Z becomes −10.000,** whatever it was. This error is on the safe side: the stage stays further from the lens than shown. Moves of X and Y alone are refused, because Z looks too small. **The origin search that you then need leads to the first case** *[D: 401010, 404530, 41CBE8 is still empty; E: `holder3`]* |
+| The same with the supplied `RBACKLASH=5` | Nothing, by luck. The [stray backlash loop](#the-lost-letter) at start swallows the `e` *[E: `holder3`]* |
 
-The program takes a height correction off Z before it compares. The X, Y and tilt ranges change with Z. Which holder has which number is not in these pages.
+**How to avoid it:** choose holder 0 before an origin search and before closing the PC software. Choose holder 3 only afterwards, with the stage standing still. The saved number is `HOLDER` in section `[STAGE]` of `seminfo.ini`.
 
 The old firmware menus for software limits, "auto-centre" and "exchange position" are still in the chip, but **nothing calls them**. *[F: 5E2A, 6092, 8CEF]*
 
@@ -126,12 +162,12 @@ So during a correction, do not touch the stage controls of the main window. **Th
 **How to avoid it:**
 
 1. After starting the PC software and after a backlash correction, wait until the stage is quiet and the numbers stand still.
-2. If you write your own program, send `A` before every `G`, `g` or `k`. This gave the right move in the emulator. *[E: `lost_letter`, last line]*
-3. `RBACKLASH=0` in `semmgr.ini` avoids the loop at start on a Z stage. *[E: `pc_start`]* Not tried on a machine, and wrong for a rotation stage.
+2. If you write your own program, send `A` and wait 0.3 s before every `G`, `g` or `k`. This gave the right move in the emulator. *[E: `lost_letter`, last line]*
+3. `RBACKLASH=0` in `semmgr.ini` avoids the loop at start on a Z stage. *[E: `pc_start`]* Not tried on a machine, and wrong for a rotation stage. **Not with holder 3 saved,** see [above](#holder-3-shifts-z-by-10-mm).
 
 ## Speed commands
 
-`X`, `Y`, `Z`, `R` and `W` set a speed in percent. **The stage then runs until `A`, a speed of 0, another command for it, or a switch.** *[F: 994B to 9B2F]* `W` with a bad angle or speed does **not** stop, it runs. `R` on a Z stage drives Z. See the [protocol](5-serial-protocol.md#speeds).
+`X`, `Y`, `Z`, `R` and `W` set a speed in percent. **The stage then runs until `A`, a speed of 0, another command for it, or a switch.** *[F: 994B to 9B2F]* A new speed is taken over without a ramp, also in the opposite direction. *[E: `speed_sequence`]* `W` with a bad angle or speed does **not** stop, it runs. `R` on a Z stage drives Z. See the [protocol](5-serial-protocol.md#speeds).
 
 How fast that is depends on the magnification code, which comes from the image board on EF5 *[S: 76]*: with a valid code, the program slows down as the magnification rises. `P1` and `P2` then mean 50 % and 70 % of that speed. Without a code it uses the range set with `P`. *[F: 91EB, 94DE; E: `ranges`]* `d` and `l` slow or speed up Z and R, but only with a valid code.
 
@@ -191,8 +227,8 @@ The controller has no reference mark. It counts from the last known position. *[
 1. The PC sends a target far outside: screen x = 120, y = 80, and Z 50 mm above the present value.
 2. The axes run into their limit switches at the far ends. **This works only if the switches work.** Z moves away from the lens.
 3. When the position stands still, the PC declares it: X and Y from `[STAGE] Origin` in `semmgr.ini` (−0.75, −0.75), which are **controller positions**, so the screen then shows x = 23 + 0.75 = **23.75** and y = 25 + 0.75 = **25.75**; Z from `[STAGE] Origin_Z` in `adjust.ini` (48.75).
-4. The stage returns to its earlier position.
+4. The stage then goes to the **middle, X = 23, Y = 25 and Z = 20** (screen 0, 0), **not back to where it was.** It moves all axes at once, so nothing tall may stand in the way. *[D: 40CD90; E: `origin`]*
 
 - **The PC takes "the position no longer changes" as arrival.** If the stage sticks half way, the origin is set there and every limit is wrong. *[D: 40D110]*
-- The backup floppy that may belong to Filipe's machine has the same Origin_Z, 48.75.
+- Filipe's machine had the same Origin_Z, 48.75, on its [backup floppy](../../../sem-ffy00-adjustment-2002.md) and in 2002.
 - For rotation, nothing moves. The present angle is simply called 0. *[D]*

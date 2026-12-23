@@ -17,6 +17,7 @@ class StageError(Exception): pass
 
 class Stage:
     TOLERANCE = .005, .005, .03 # mm for X, Y, Z. In the emulator with a slow clock Z sometimes ended 0.02 mm off
+    HALT = b'A\r\r\r\r\rA'     # A first: quickest if the controller listens. Five CR: end a half command. Then A again
     STALL = 8.                  # s without progress: stuck, switch in the way, or dead encoder
 
     def __init__(s, port, limits=None, sleep=time.sleep, now=time.monotonic):
@@ -29,11 +30,11 @@ class Stage:
         if s.position() != a: s.fail('the stage does not stand still')
 
     def fail(s, why):
-        s.port.write(b'\r\r\r\r\rA'); raise StageError(why)
+        s.port.write(s.HALT); raise StageError(why)
 
     def stop(s):
-        """Five CR end any half command, then A stops the motors"""
-        s.port.write(b'\r\r\r\r\rA'); s.sleep(.5)
+        """Stops the motors and ends any half command"""
+        s.port.write(s.HALT); s.sleep(.5)
 
     def ask(s, letter, length):
         """One question at a time. A short answer means a broken link, or damaged memory contents in the controller"""
@@ -57,6 +58,7 @@ class Stage:
         for name, v, p, (lo, hi), low in zip('XYZ', (x, y, z), now, s.limits, (.5, .5, 0)):     # GM first goes 0.5 mm below
             if not (-99 < lo + low <= v <= hi < 999): raise StageError('%s = %s is outside the limits' % (name, v))
             if not lo - .01 <= p <= hi + .01: raise StageError('%s is outside the limits now. Look at the stage' % name)
+        if abs(z - now[2]) > 60: raise StageError('Z moves of more than 60 mm are refused here, because the controller fails above 65. Use two steps')
         if z > now[2]: s._go('gZ%.3f\r' % z, (None, None, z))
         s._go('GM%.3f\r%.3f\r' % (x, y), (x, y, None))
         return s._go('gZ%.3f\r' % z, (x, y, z))

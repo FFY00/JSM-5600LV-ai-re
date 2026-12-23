@@ -47,6 +47,7 @@ Everything runs in one loop. A command that waits for a number stops that loop, 
 | Settings rewritten at power-on | Changes are lost | 9E0D |
 | A refused number leaves the following ones unread | They are [taken as commands](5-serial-protocol.md#a-refused-number) | 4C53, 4E34, 5158 |
 | `W` with a bad number runs all the same | X or X and Y run at a speed left from before | 9B2F |
+| `F8` without a number uses the last whole number that was read | The [baud rate can change](5-serial-protocol.md#settings), and the connection is lost | 6266 |
 | `n` and `F1` accepted on a Z stage | [Z switches no longer stop a running Z motor](5-serial-protocol.md#never-send-these) | 6635, 5C6C |
 | `R` accepted on a Z stage, `Z` without Z | Drives the common output | 9A3D, 9AB6 |
 | Distance × 500 does not fit in 16 bits | Z moves above about 65.5 mm creep. X and Y are limited to 10 mm for this step and are safe | 7514 |
@@ -67,10 +68,11 @@ All of them are listed in [6-reference.md](6-reference.md).
 | [STAGE-EF-IC4-JV4.01.asm](listings/STAGE-EF-IC4-JV4.01.asm) | Full disassembly with constants |
 | [STAGE-EF-IC4-JV4.01.pseudo.c](listings/STAGE-EF-IC4-JV4.01.pseudo.c) | Readable version. A reading aid with small flaws. When in doubt, the .asm is right |
 | [emulator-results.txt](listings/emulator-results.txt) | Output of all scenarios |
+| [pc-stage-limits.txt](listings/pc-stage-limits.txt) | Ranges of Z, tilt, X and Y that JEOL's program allows for each holder |
 
 ## Emulator
 
-Needs Python 3 and a C compiler. Run from the `Output` folder. All 48 scenarios take one to two minutes. Add names to run only some, for example `long_z hunting`.
+Needs Python 3 and a C compiler. Run from the `Output` folder. All 55 scenarios take about four minutes. Add names to run only some, for example `long_z hunting`.
 
 ```bash
 python3 Boards/EF-motor-stage/STAGE-JV4.01/tools/stage_sim.py Firmware/FFY00/EF/JV4.01-EF-IC4.bin

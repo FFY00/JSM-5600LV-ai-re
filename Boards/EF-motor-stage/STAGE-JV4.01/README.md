@@ -1,6 +1,6 @@
 # Motor stage firmware JV4.01
 
-What the motor stage controller does, which limits it keeps, how the PC talks to it and how it fails. Based on its firmware (EF IC4, label JV4.01), Filipe's board photos, the wiring drawings of 1998, and JEOL's stage program `MS.EXE` from software 5.26.
+What the motor stage controller does, which limits it keeps, how the PC talks to it and how it fails. Based on its firmware (EF IC4, label JV4.01), Filipe's board photos, the wiring drawings of 1996 and 1998, and JEOL's stage program `MS.EXE` from software 5.26.
 
 > **⚠ This program does not know where the lens or the detectors are.** It stops at limit switches and at nothing else. Every other protection is in the PC program. Read [who keeps which limit](2-operation.md#who-keeps-which-limit) before sending anything by hand.
 
@@ -25,14 +25,15 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 4. **⚠ Do not start a move while a backlash correction is running.** The controller then drops the first letter of the move. `gZ20.000` becomes `Z20`, and Z runs towards the lens until its limit switch, while the PC believes that it is going to 20 mm. *[F: 7514, 9D55; E: `lost_letter`]* See [the lost letter](2-operation.md#the-lost-letter).
 5. **With the supplied settings the PC starts such a correction every time it starts,** on a stage with a Z axis. It moves X and Y by only 0.05 mm, but it opens the same trap for as long as it takes. *[D: 401010; F: 6026; E: `pc_start`]*
 6. **A speed command runs until it is stopped or reaches a switch.** If the PC crashes or the cable comes off while the stage is running, it goes on. *[F: 9D55; E: `pc_silent`]*
-7. **While the controller waits for the rest of a broken command, it does not watch the limit switches,** and `A` (stop) may not work. *[F: 414E, 419E; E: `cut_command`]* Five times Enter and then `A` stopped it in all 31 cases tried. *[E: `rescue`]*
+7. **While the controller waits for the rest of a broken command, it does not watch the limit switches,** and `A` (stop) may not work. *[F: 414E, 419E; E: `cut_command`]* `A`, five times Enter, `A` stopped it in all 1056 cases tried. *[E: `stop_first`]*
 8. **The position is remembered when the power is off.** If the stage is turned by hand meanwhile, the position is wrong and so are all limits of the PC. Do an origin search first. *[F: 87E7; E: `power_cycle`]*
 9. **The controller never reports a fault.** A move that ends at a switch looks finished. A dead encoder leaves the motor creeping. *[F; E: `switch_move`, `encoder_dead`]*
 
 10. **A number that is refused does not end the command line.** `GM1000`, `27.25` leaves Y running until its switch. Check every number before sending. *[F: 4C53; E: `refused_number`]*
-11. **`n` and `F1` can switch off the Z limit switches.** Never send them to a Z stage. *[E: `type_changed`]*
-12. **A new or damaged IC5 gives wrong or incomplete positions,** until `T` and an origin search. *[E: `empty_memory`]*
-13. **The program has unused parts for software limits, homing, an exchange position and a stage lock.** No command reaches them. *[F: 5E2A, 6092, 8CEF]*
+11. **`n` and `F1` can switch off the Z limit switches,** `W` with a bad number runs X and Y, and `R` runs Z on a Z stage. *[E: `type_changed`, `refused_number`, `wrong_axis`]* How to stop: [troubleshooting](3-troubleshooting.md#stop-the-stage).
+12. **An origin search with holder 3 chosen leaves Z wrong by 10 mm,** on the side that hits the lens. *[D: 404530, 40D110]* See [holder 3](2-operation.md#holder-3-shifts-z-by-10-mm).
+13. **A new or damaged IC5 gives wrong or incomplete positions,** until `T` and an origin search. *[E: `empty_memory`]*
+14. **The program has unused parts for software limits, homing, an exchange position and a stage lock.** No command reaches them. *[F: 5E2A, 6092, 8CEF]*
 
 ## How far to trust each statement
 
@@ -63,6 +64,6 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 
 - **Dump:** one read, 64 KB. No stuck data or address line. The start and interrupt addresses are right, and every byte of the program area is accounted for as code or constants. A second read would confirm it.
 - **Disassembly:** 11,797 instructions in 179 routines, each named. Every address between 3000 and AF57 is code or a named constant, and the listing gives back the dump byte for byte.
-- **Emulation:** [48 scenarios](listings/emulator-results.txt), no unknown instruction. They include every single byte value, every byte during a move, 300 random series of commands, stuck inputs and damaged memory. After all 300 series, five CR and `A` stopped the stage.
+- **Emulation:** [55 scenarios](listings/emulator-results.txt), no unknown instruction. They include every single byte value, every byte during a move, 300 random series of commands, stuck inputs and damaged memory. After all 300 series, five CR and `A` stopped the stage.
 - **Both ends of the cable:** the exact bytes of `MS.EXE` were taken from the program itself and fed to the firmware.
 - The files in `Debugging/` were not used.

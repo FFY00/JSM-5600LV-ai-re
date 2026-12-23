@@ -1,0 +1,250 @@
+Ranges that MS.EXE 5.26 allows, by holder number. Taken from its routine 404840, compared in 40CB90.
+X and Y are given in CONTROLLER coordinates, as in GM, gM and the answer to a (controller X = 23 - screen X, Y = 25 - screen Y).
+Z is the distance that the controller shows, less the height correction. mm and degrees, rounded to 0.1.
+A lower limit is allowed, an upper limit is not. Outside every line of a holder nothing new is refused, except below the smallest Z.
+The program knows the tilt only as a typed number. The controller has no tilt.
+NOT TRIED ON A STAGE.
+
+
+=== JSM-5600, 5610, 5500, 5510 (model types other than 5 and 6) ===
+
+Holder 0
+  Z            tilt           X            Y
+  5 to 7       -2 to 11       10 to 80     12 to 40
+  7 to 14      -2 to 16       3 to 80      10 to 40
+  7 to 14      16 to 31       3 to 80      0 to 30
+  14 to 19     -2 to 31       3 to 80      0 to 40
+  14 to 19     31 to 51       3 to 80      0 to 30
+  19 to 25     -10 to 46      3 to 80      0 to 40
+  19 to 25     46 to 56       10 to 80     0 to 30
+  25 to 35     -10 to 61      10 to 80     0 to 40
+  35 to 45     -10 to 66      10 to 80     0 to 40
+  45 to 47     -10 to 71      10 to 80     0 to 40
+  47 to 50     -10 to 71      10 to 80     0 to 40
+  47 to 50     71 to 90       10 to 80     0 to 20
+
+Holder 1, 2, 9, 11
+  Z            tilt           X            Y
+  7 to 14      -2 to 16       3 to 80      0 to 40
+  14 to 19     -2 to 31       3 to 80      0 to 40
+  19 to 25     -10 to 36      3 to 80      0 to 40
+  25 to 29     -10 to 41      5 to 80      0 to 40
+  29 to 35     -10 to 41      5 to 80      0 to 40
+  29 to 35     41 to 46       10 to 80     0 to 40
+  35 to 40     -10 to 41      5 to 80      0 to 40
+  35 to 40     41 to 61       10 to 80     0 to 40
+  40 to 45     -10 to 41      5 to 80      0 to 40
+  40 to 45     41 to 66       10 to 80     0 to 40
+  45 to 47     -10 to 41      5 to 80      0 to 40
+  45 to 47     41 to 71       10 to 80     0 to 40
+  47 to 50     -10 to 41      5 to 80      0 to 40
+  47 to 50     41 to 71       10 to 80     0 to 40
+  47 to 50     71 to 90       10 to 80     0 to 20
+
+Holder 3
+  Z            tilt           X            Y
+  8 to 14      -2 to 16       10 to 80     10 to 40
+  14 to 19     -2 to 31       10 to 80     0 to 40
+  19 to 25     -10 to 36      10 to 80     0 to 40
+  25 to 29     -10 to 41      10 to 80     0 to 40
+  29 to 35     -10 to 46      10 to 80     0 to 40
+  35 to 40     -10 to 61      10 to 80     0 to 40
+
+Holder 4, 5, 6, 10
+  Z            tilt           X            Y
+  9 to 15      -2 to 20       0 to 80      0 to 40
+  15 to 19     -2 to 26       0 to 80      0 to 40
+  15 to 19     26 to 31       10 to 80     0 to 40
+  19 to 25     -2 to 26       0 to 80      0 to 40
+  19 to 25     26 to 31       10 to 80     0 to 40
+  25 to 29     -2 to 26       0 to 80      0 to 40
+  25 to 29     26 to 36       10 to 80     0 to 40
+  29 to 35     -10 to 26      0 to 80      0 to 40
+  29 to 35     26 to 46       10 to 80     0 to 40
+  35 to 40     -10 to 26      0 to 80      0 to 40
+  35 to 40     26 to 51       10 to 80     0 to 40
+  35 to 40     51 to 61       10 to 80     0 to 10
+  40 to 47     -10 to 26      0 to 80      0 to 40
+  40 to 47     26 to 56       10 to 80     0 to 40
+  40 to 47     56 to 90       10 to 80     0 to 10
+  47 to 50     -10 to 26      0 to 80      0 to 40
+  47 to 50     26 to 60       10 to 80     0 to 40
+  47 to 50     60 to 90       10 to 80     0 to 15
+
+Holder 7
+  Z            tilt           X            Y
+  10 to 15     -2 to 20       0 to 80      0 to 40
+  15 to 19     -2 to 26       0 to 80      0 to 40
+  15 to 19     26 to 31       10 to 80     0 to 40
+  19 to 25     -2 to 26       0 to 80      0 to 40
+  19 to 25     26 to 36       10 to 80     0 to 40
+  25 to 29     -2 to 26       0 to 80      0 to 40
+  25 to 29     26 to 41       10 to 80     0 to 40
+  29 to 35     -10 to 26      0 to 80      0 to 40
+  29 to 35     26 to 46       10 to 80     0 to 40
+  35 to 40     -10 to 26      0 to 80      0 to 40
+  35 to 40     26 to 51       10 to 80     0 to 40
+  35 to 40     51 to 61       10 to 80     0 to 10
+  40 to 47     -10 to 26      0 to 80      0 to 40
+  40 to 47     26 to 56       10 to 80     0 to 40
+  40 to 47     56 to 90       10 to 80     0 to 10
+  47 to 50     -10 to 26      0 to 80      0 to 40
+  47 to 50     26 to 61       10 to 80     0 to 40
+  47 to 50     61 to 90       10 to 80     0 to 10
+
+Holder 8
+  Z            tilt           X            Y
+  10 to 15     -2 to 20       0 to 80      10 to 40
+  15 to 19     -2 to 26       0 to 80      10 to 40
+  15 to 19     26 to 31       10 to 80     10 to 40
+  19 to 25     -2 to 26       0 to 80      10 to 40
+  19 to 25     26 to 31       10 to 80     10 to 40
+  19 to 25     31 to 41       10 to 80     0 to 40
+  25 to 29     -2 to 26       0 to 80      10 to 40
+  25 to 29     26 to 31       10 to 80     10 to 40
+  25 to 29     31 to 41       10 to 80     0 to 40
+  29 to 35     -10 to 26      0 to 80      10 to 40
+  29 to 35     26 to 31       10 to 80     10 to 40
+  29 to 35     31 to 46       10 to 80     0 to 40
+  35 to 40     -10 to 26      0 to 80      10 to 40
+  35 to 40     26 to 51       10 to 80     10 to 40
+  40 to 47     -10 to 26      0 to 80      10 to 40
+  40 to 47     26 to 56       10 to 80     10 to 40
+  47 to 50     -10 to 26      0 to 80      10 to 40
+  47 to 50     26 to 46       10 to 80     10 to 40
+  47 to 50     46 to 60       10 to 80     15 to 40
+
+Holder 16
+  Z            tilt           X            Y
+  10 to 50     -10 to 90      10 to 80     0 to 30
+
+=== JSM-6360, 6060 (model types 5 and 6) ===
+
+Holder 0
+  Z            tilt           X            Y
+  5 to 7       -2 to 15       10 to 80     12 to 40
+  7 to 10      -2 to 25       3 to 80      10 to 40
+  10 to 15     -10 to 40      3 to 80      0 to 40
+  15 to 20     -10 to 50      5 to 80      0 to 40
+  20 to 25     -10 to 60      5 to 80      0 to 40
+  25 to 30     -10 to 65      5 to 80      0 to 40
+  30 to 35     -10 to 75      5 to 80      0 to 40
+  35 to 40     -10 to 75      5 to 80      0 to 40
+  40 to 45     -10 to 80      5 to 80      0 to 40
+  45 to 48     -10 to 85      5 to 80      0 to 35
+  48 to 48.2   -10 to 90      5 to 80      0 to 30
+
+Holder 1, 2, 9
+  Z            tilt           X            Y
+  3 to 7       nothing allowed
+  7 to 8       -2 to 16       3 to 80      0 to 40
+  8 to 10      -2 to 25       3 to 80      0 to 40
+  10 to 15     -10 to 35      3 to 80      0 to 40
+  15 to 20     -10 to 45      7 to 80      0 to 40
+  20 to 25     -10 to 50      7 to 80      0 to 40
+  25 to 30     -10 to 55      7 to 80      0 to 40
+  30 to 35     -10 to 60      7 to 80      0 to 40
+  30 to 35     -10 to 65      7 to 80      0 to 35
+  35 to 40     -10 to 60      7 to 80      0 to 40
+  35 to 40     60 to 70       7 to 80      0 to 35
+  40 to 45     -10 to 60      7 to 80      0 to 40
+  40 to 45     60 to 80       7 to 80      0 to 35
+  45 to 48     -10 to 60      7 to 80      0 to 40
+  45 to 48     60 to 90       7 to 80      0 to 25
+  48 to 50     -10 to 90      7 to 80      0 to 30
+
+Holder 3
+  Z            tilt           X            Y
+  5 to 8       nothing allowed
+  8 to 14      -2 to 16       10 to 80     10 to 40
+  14 to 19     -2 to 31       10 to 80     0 to 40
+  19 to 25     -10 to 36      10 to 80     0 to 40
+  25 to 29     -10 to 41      10 to 80     0 to 40
+  29 to 35     -10 to 46      10 to 80     0 to 40
+  35 to 40     -10 to 61      10 to 80     0 to 40
+
+Holder 4, 5, 6, 10
+  Z            tilt           X            Y
+  4 to 9       nothing allowed
+  9 to 10      0 to 20        0 to 80      10 to 40
+  10 to 15     0 to 20        0 to 80      0 to 40
+  15 to 20     -2 to 26       0 to 80      0 to 40
+  15 to 20     26 to 45       7 to 80      0 to 40
+  20 to 25     -10 to 26      0 to 80      0 to 40
+  20 to 25     26 to 45       7 to 80      0 to 40
+  20 to 25     45 to 50       7 to 80      0 to 25
+  25 to 30     -10 to 26      0 to 80      0 to 40
+  25 to 30     26 to 45       7 to 80      0 to 40
+  25 to 30     45 to 55       7 to 80      0 to 25
+  30 to 35     -10 to 26      0 to 80      0 to 40
+  30 to 35     26 to 45       7 to 80      0 to 40
+  30 to 35     45 to 60       7 to 80      0 to 40
+  35 to 40     -10 to 26      0 to 80      0 to 40
+  35 to 40     26 to 45       7 to 80      0 to 40
+  35 to 40     45 to 60       7 to 80      0 to 40
+  35 to 40     60 to 70       7 to 80      0 to 20
+  40 to 45     -10 to 26      0 to 80      0 to 40
+  40 to 45     26 to 45       7 to 80      0 to 40
+  40 to 45     45 to 60       7 to 80      0 to 40
+  40 to 45     60 to 90       7 to 80      0 to 15
+  45 to 48     -10 to 26      0 to 80      0 to 40
+  45 to 48     26 to 45       7 to 80      0 to 40
+  45 to 48     45 to 60       7 to 80      0 to 40
+  45 to 48     60 to 90       7 to 80      0 to 20
+  48 to 50     -10 to 26      0 to 80      0 to 40
+  48 to 50     26 to 45       7 to 80      0 to 40
+  48 to 50     45 to 60       7 to 80      0 to 40
+  48 to 50     60 to 90       7 to 80      0 to 25
+
+Holder 7
+  Z            tilt           X            Y
+  5 to 10      nothing allowed
+  10 to 15     -2 to 20       0 to 80      0 to 40
+  15 to 19     -2 to 26       0 to 80      0 to 40
+  15 to 19     26 to 31       10 to 80     0 to 40
+  19 to 25     -2 to 26       0 to 80      0 to 40
+  19 to 25     26 to 36       10 to 80     0 to 40
+  25 to 29     -2 to 26       0 to 80      0 to 40
+  25 to 29     26 to 41       10 to 80     0 to 40
+  29 to 35     -10 to 26      0 to 80      0 to 40
+  29 to 35     26 to 46       10 to 80     0 to 40
+  35 to 40     -10 to 26      0 to 80      0 to 40
+  35 to 40     26 to 51       10 to 80     0 to 40
+  35 to 40     51 to 61       10 to 80     0 to 10
+  40 to 47     -10 to 26      0 to 80      0 to 40
+  40 to 47     26 to 56       10 to 80     0 to 40
+  40 to 47     56 to 90       10 to 80     0 to 10
+  47 to 50     -10 to 26      0 to 80      0 to 40
+  47 to 50     26 to 61       10 to 80     0 to 40
+  47 to 50     61 to 90       10 to 80     0 to 10
+
+Holder 8
+  Z            tilt           X            Y
+  5 to 10      nothing allowed
+  10 to 15     0 to 20        0 to 80      10 to 40
+  15 to 19     -2 to 26       0 to 80      10 to 40
+  15 to 19     26 to 31       10 to 80     10 to 40
+  19 to 25     -2 to 26       0 to 80      10 to 40
+  19 to 25     26 to 31       10 to 80     10 to 40
+  19 to 25     31 to 41       10 to 80     0 to 40
+  25 to 29     -2 to 26       0 to 80      10 to 40
+  25 to 29     26 to 31       10 to 80     10 to 40
+  25 to 29     31 to 41       10 to 80     0 to 40
+  29 to 35     -10 to 26      0 to 80      10 to 40
+  29 to 35     26 to 31       10 to 80     10 to 40
+  29 to 35     31 to 46       10 to 80     0 to 40
+  35 to 40     -10 to 26      0 to 80      10 to 40
+  35 to 40     26 to 51       10 to 80     10 to 40
+  40 to 47     -10 to 26      0 to 80      10 to 40
+  40 to 47     26 to 56       10 to 80     10 to 40
+  47 to 50     -10 to 26      0 to 80      10 to 40
+  47 to 50     26 to 46       10 to 80     10 to 40
+  47 to 50     46 to 60       10 to 80     15 to 40
+
+Holder 16
+  Z            tilt           X            Y
+  7.5 to 12.5  0 to 10        10 to 80     0 to 30
+  12.5 to 17.5 0 to 15        10 to 80     0 to 30
+  17.5 to 22.5 0 to 20        10 to 80     0 to 30
+  22.5 to 0    0 to 0         23 to 80     25 to 30
+  32.5 to 35.5 -10 to 35      10 to 80     0 to 30

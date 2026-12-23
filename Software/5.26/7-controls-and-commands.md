@@ -144,6 +144,27 @@ Zoom and the other tools send the changed picture back to the microscope with `E
 
 **Hidden: Debug, Setup Video.** Moves and resizes the live picture of the capture card. The menu appears with `semgui.ini` `[Debug] Debug=ON`.
 
+## Spot size
+
+What the spot number means for the condenser lens. EOS gets the value, never the number. *[SEM32 100469CC]*
+
+| | +0 | +1 | +2 | +3 | +4 | +5 | +6 | +7 | +8 | +9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **0** | 4095 | 3980 | 3865 | 3750 | 3635 | 3520 | 3405 | 3290 | 3175 | 3160 |
+| **10** | 2945 | 2830 | 2715 | 2600 | 2485 | 2370 | 2255 | 2140 | 2025 | 1910 |
+| **20** | 1795 | 1680 | 1565 | 1450 | 1335 | 1220 | 1105 | 990 | 951 | 912 |
+| **30** | 873 | 834 | 795 | 756 | 717 | 678 | 639 | 600 | 561 | 522 |
+| **40** | 483 | 444 | 405 | 366 | 327 | 288 | 277 | 266 | 255 | 244 |
+| **50** | 233 | 222 | 211 | 200 | 189 | 178 | 167 | 156 | 145 | 134 |
+| **60** | 123 | 112 | 101 | 90 | 88 | 85 | 82 | 79 | 76 | 73 |
+| **70** | 70 | 67 | 64 | 61 | 58 | 55 | 52 | 49 | 46 | 43 |
+| **80** | 40 | 37 | 34 | 31 | 28 | 25 | 22 | 20 | 18 | 16 |
+| **90** | 14 | 12 | 10 | 8 | 6 | 4 | 3 | 2 | 1 | 0 |
+
+4095 is the full lens current and the smallest spot.
+
+**Spots 8 and 9 are almost the same,** 3175 and 3160. All other steps there are 115, so 3060 was probably meant. A typing error of JEOL, harmless. *[I]*
+
 ## How the program measures
 
 **Length = pixels × 200 µm ÷ displayed magnification,** on a picture 640 pixels wide. *[E: discs of known size at X35: 40 pixels gave 229 µm]* The scale bar uses the same rule. So:

@@ -46,8 +46,8 @@ What must happen before the microscope pumps and before it makes high voltage, i
 
 **For "nothing pumps", measure in this order:** *[I]*
 
-1. FH9 pins 6 to 8 against 1 to 3: 24 V. Missing: PS1, RY2, filter FL6 to FL8, plug A-10.
-2. FH9 pin 10 against 9: 5 V. Missing: PS2, FL4.
+1. FH9 pins 6 to 8 against 1 to 3: 24 V. Missing: PS1, RY2, filters FL6 to FL8 on AF, plug A-10.
+2. FH9 pin 10 against 9: 5 V. Missing: PS2, FL4 on AF. FH has its own filters with the numbers FL1 to FL5.
 3. LED CW1 on. Dark: TH1 is wired to FH3 pins 6 and 5. It must read closed when cold.
 4. LED LD3 on: the chain is complete.
 5. FH13 pin 5 against 0 V: about 24 V, the feed of V5 behind RY3.

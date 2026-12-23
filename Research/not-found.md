@@ -4,10 +4,10 @@ What was looked for on the web and not found. "Not found" means that the listed 
 
 | Looked for | Search terms and places | Date | Note |
 |---|---|---|---|
-| Drawings PK02135, PK02181, PK02182, PK02222, PK02631 | The numbers, also with PP, with JEOL, JSM-5600, "service manual", "circuit diagram". Six more languages | 2026-12-23 | Only boards for sale. The Internet Archive index was offline: retry there |
+| Drawings PK02135, PK02181, PK02182, PK02222, PK02631 | The numbers, also with PP, with JEOL, JSM-5600, "service manual", "circuit diagram". Six more languages | 2026-12-23 | Only boards for sale. JEOL's old sites in the Internet Archive hold none. A [newer drawing book](parts-and-drawings.md#photos-in-sale-listings) exists on paper |
 | Values of fuses F2, F3, F7, F9 of the JSM-5600 | Model names 5600 to 6460 with fuse, power supply, diffusion pump, rotary pump, in seven languages | 2026-12-23 | [Other JEOL machines only](parts-and-drawings.md#fuses-f2-f3-f7-and-f9) |
 | Power or resistance of the diffusion pump heater | Models with heater, watt, ohm, "DP heater fault" | 2026-12-23 | Nothing for JEOL pumps. **Found later:** [100 V, 600 W, from an owner](owners-and-repairs.md#diffusion-pump-heater) |
-| PA45 data sheet | Maker, Cirrus, data sheet sites, Internet Archive | 2026-12-23 | [Product page and circuit found](parts-and-drawings.md#power-amplifier-pa45). Retry when the Archive index is back |
+| PA45 data sheet | Maker, Cirrus, data sheet sites, Internet Archive | 2026-12-23 | [Found](parts-and-drawings.md#power-amplifier-pa45) on the second try, in the Internet Archive |
 | Gate threshold of the 2SK405 | Data sheet sites, sellers | 2026-12-23 | Graded O and Y, no numbers |
 | HPM-1.1N-NT, high voltage for the photomultiplier | Matsusada site, search | 2026-12-23 | Only the later HPMS series |
 | E849-18, socket of the photomultiplier | Hamamatsu catalogues | 2026-12-23 | Others of the E849 family only |
@@ -37,6 +37,7 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Deben's test program in C for the Sprite, protocol of JV4.x | Deben's old sites in the Internet Archive, GitHub, search | 2026-12-23 | Only mentioned, never published |
 | Open replacement for a JEOL or Deben stage controller | Stage, stepper, encoder, SEM, retrofit, GitHub, Hackaday | 2026-12-23 | [Commercial ones only](motor-stage.md#replacement-controllers) |
 | Repair reports on Deben stages, their drive boards or motors | Deben with creep, stall, fuse, driver, lost position | 2026-12-23 | Nothing |
+| Fuse values, board numbers or program labels in sale photos | About 100 photos of the models 5600 to 6060LV on CAE and Moov. eBay refuses automatic reading | 2026-12-23 | [Rating plates only](parts-and-drawings.md#photos-in-sale-listings) |
 | MP number of the 5600 motor stage, drive units in JEOL's stage | JSM-5600 option lists, brochures, sellers | 2026-12-23 | Only 61090(MS) for the JSM-6360LV |
 | U632H64 data sheet | ZMD, Simtek, data sheet sites | 2026-12-23 | Sites refused access. Search text only |
 | JSM-5800LV operator's manual with RS-232 stage commands | Seller's site | 2026-12-23 | The link gives a web page, not the PDF. **Retry**, older machine with another stage |
@@ -52,7 +53,7 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | JEOL's procedure for the first HT ON after storage | Conditioning, storage, first power-on, HT, in English, German, French, Japanese | 2026-12-23 | [Our own order](high-voltage.md#first-ht-on-after-years-of-storage) from general sources |
 | Type of the LV gauge PI4 | Pirani, 12 V, 9-pin, 4-20 mA, ULVAC, Okano, JEOL LV models | 2026-12-23 | Nothing that fits. Read the label on the gauge |
 | Solenoid SDC841, trap FT1, the "10 kV" solenoid | The numbers, foreline trap 60 W 100 V, JEOL | 2026-12-23 | Nothing |
-| JEOL brochure or LV manual of the JSM-5600LV | Model names, 5610LV, "low vacuum", in six languages. The Internet Archive index was offline | 2026-12-23 | [Relatives only](low-vacuum.md#using-low-vacuum). **Retry the archive** |
+| JEOL brochure or LV manual of the JSM-5600LV | Model names, 5610LV, "low vacuum", in six languages. The Internet Archive index was offline | 2026-12-23 | [Relatives](low-vacuum.md#using-low-vacuum), and on a later try a [brochure of 1998](parts-and-drawings.md#jeols-own-pages-on-the-5600). No manual |
 | JEOL patent on the control of the LV needle valve | Needle valve, motor, pressure control, SEM, Japanese terms | 2026-12-23 | [Older LV patents](low-vacuum.md#how-jeol-describes-it) only |
 | Service, installation or parts manual of the JSM-5600 | Models with service manual, installation, parts list, サービスマニュアル, 维修手册, Internet Archive, Scribd | 2026-12-23 | [Only the JSM-T220A/T330A manual is open](jeol-documents.md) |
 | Brochure, JEOL News article or patent about the JSM-5600 itself | JEOL sites in the Internet Archive, patents, university libraries | 2026-12-23 | [Page of the JSM-5610 found](jeol-documents.md#jsm-5600-and-5610). The Archive often failed: **retry** `jeol.com` before 2003 and `jeoleuro.com` |

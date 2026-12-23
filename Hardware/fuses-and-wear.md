@@ -67,7 +67,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | Relay | Type | Where | Fails as |
 |---|---|---|---|
 | RY1 to RY5 | HE2, 12 V, 24 V or 100 V AC coil | LV-PS, LV box | Burnt contact: pump or a whole half dead |
-| RY1, RY2 | HC4DP, 100 V AC | PS CTRL | Key does not hold |
+| RY1, RY2 | HC4DP, 100 V AC. [Not with a 120 V coil](../Research/parts-and-drawings.md#other-relays) | PS CTRL | Key does not hold |
 | RY3 | JZ1, 24 V | FH | All valves dead |
 | RY1, RY4, RY5 | HD1, 5 V | FH | HT READY, water, SYS ON |
 | RY2, RY6 | TQ2, 5 V | FH | SL1, lamp |
@@ -106,7 +106,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | PST518 | FH, CD, AT | Reset chip, [4.2 V for the A type, 4.4 V for the B type](../Research/parts-and-drawings.md#other-amplifiers-and-transistors) |
 | PST600, last digits blurred | NP U83 | Reset chip. The letter after the number is not on the drawing, so read the fitted part *[S: 49]* |
 | MP8775, AD602, DAC8248, ADV478 | CD, CE, CF, CH, DH, CJ, AT, NP | Buy only the exact part, [or the substitute its maker names](../Research/parts-and-drawings.md#converters-and-filters) |
-| BNX002 | AF, FH, BJ, FP, AT, NP, PRD-1 | Filter block, [substitute BNX002-11](../Research/parts-and-drawings.md#converters-and-filters). In an emergency a wire can bridge it for a test *[I]* |
+| BNX002 | AF, FH, BJ, FP, AT, NP, PRD-1 | Filter block, [substitute BNX002-11, last orders by September 2027](../Research/parts-and-drawings.md#converters-and-filters). In an emergency a wire can bridge it for a test *[I]* |
 | LDA100-24, LDA50-05, LDA10-05, LDA10-12, LDA150-24 | Supplies | Isolated supply of the same voltage and at least the same current. [Successors](../Research/parts-and-drawings.md#switching-supplies) |
 | GAL chips | CD, CH, AT, ES, NM, PRD | [How to copy](../Boards/GALs.md) |
 | XC17S40 U29 and U65 | NP | **No copy exists.** [Risk](../Boards/NP-image-memory/image-circuits.md#logic-chips-and-what-happens-if-they-are-lost) |

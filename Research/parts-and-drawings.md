@@ -10,10 +10,12 @@ What the web says about the parts on the supply, relay, lens, scan, detector and
 | A PA45 drives from pin 8 and senses current at pin 1 | [Sheet 18 is right, sheet 34 has the two names swapped](../Boards/CF-scan-drive/README.md#the-power-amplifiers) |
 | A 24 V HE2 coil has 300 Ω | The coil of RY1 behind R53 should read [about 18.8 V](../Hardware/power-on-and-interlocks.md#chain-1-pumps-and-valves) |
 | The LDA supplies ended on 2022-11-18, with named successors | [Supplies](#switching-supplies) |
+| HC4DP should be the solder version of HC4D. A 120 V AC coil may not pull in on 100 V | [Buy only the 100 V AC coil](#other-relays) |
+| Murata is ending the filter block BNX002-11 too | [Last orders by 2027-09-30](#converters-and-filters) |
 
 **Still open:** the true values of [F2, F3, F7 and F9](#fuses-f2-f3-f7-and-f9), and the [missing drawings](#missing-drawings).
 
-Searched in English, Japanese, German, French, Italian, Russian and Chinese. The last two rounds gave nothing new on the fuses and drawings. The index of the Internet Archive was offline that evening, so [one retry is left](not-found.md).
+Searched in English, Japanese, German, French, Italian, Russian and Chinese. The last rounds gave nothing new on the fuses and drawings. The index of the Internet Archive came back late that evening and was searched too.
 
 ## Mains filter GT-22001V
 
@@ -49,9 +51,13 @@ Calculated from it: *[C]*
 
 | Part | Finding | Source |
 |---|---|---|
-| HC4D, 100 V AC | Discontinued by Panasonic. No successor named on its page. The type on the drawing, HC4DP, was not found under that name | [Panasonic](https://industry.panasonic.com/global/en/products/control/relay/general/number/ap4344k) |
-| H3Y-2, 24 V DC | Discontinued. Distributor names H3YN-2 DC24 as the replacement: 0.1 s to 10 min, 5 A. Check the socket wiring and set 3 s | [OnlineComponents](https://www.onlinecomponents.com/en/productdetail/omron-automation/h3y2dc2460s-44310286.html), [DigiKey](https://www.digikey.ca/en/products/detail/omron-automation-and-safety/H3YN-2-DC24/1812826) |
+| HC4D, 100 V AC | Four changeover contacts, 3 A at 250 V AC, each doubled so that small currents work too. HP in the order code means pins for a circuit board, so HC4DP should be HC4D-HP *[I]*. A 100 V AC coil (100/110) is in the older catalogue, but no longer in the newer one | Catalogues: [NAIS, older, copy at 100Y](https://www.100y.com.tw/pdf_file/NAIS_HC.pdf), [Panasonic, newer, copy at RS](https://assets.rs-online.com/v1698859684/Datasheets/07cba500749934f581299aeed8462b05.pdf) |
+| The same | Discontinued, no successor named | [Product page](https://industry.panasonic.com/global/en/products/control/relay/general/number/ap4344k), not a data sheet |
+| H3Y-2, 24 V DC | 5 A at 250 V AC. Works from 85 to 110% of 24 V, takes 0.9 W. Each timer has one fixed range. For 3 s: the 5 s type (0.2 to 5 s) or the 10 s type (0.5 to 10 s). Pins as on Omron's MY relay | [Omron data sheet, copy at a dealer](https://codienhaiau.com/wp-content/uploads/2019/06/Catalog-timer-omron-h3y.pdf) |
+| The same | One distributor calls it discontinued and names H3YN-2 DC24. **For that H3YN-2**, not for the old part, it gives 0.1 s to 10 min and 5 A. Check the socket wiring and set 3 s | Shop listings, not data sheets: [OnlineComponents](https://www.onlinecomponents.com/en/productdetail/omron-automation/h3y2dc2460s-44310286.html), [DigiKey](https://www.digikey.ca/en/products/detail/omron-automation-and-safety/H3YN-2-DC24/1812826) |
 | AQZ202 | 60 V, 3 A. Closed: 0.11 Ω typical, 0.18 Ω at most. Still in the May 2026 catalogue | [Data sheet](https://www.tti.com/content/dam/tti-commons/supplier/panasonic/ecom/panasonic-aqz-series-datasheet.pdf) |
+
+**Do not fit an HC4D with a 120 V AC coil.** By the catalogue it may need up to 96 V to pull in. The microscope allows its 100 V supply to fall to 90 V. The key would then not hold.
 
 **Do not fit AQZ202G in place of AQZ202 without a check.** It has only 0.015 Ω. The lowest range on CF uses a sense resistor of 1.1 Ω, so the missing 0.1 Ω could change the picture size there. *[I]*
 
@@ -59,14 +65,20 @@ Calculated from it: *[C]*
 
 | Item | |
 |---|---|
-| Link | [Product page of 2001, Internet Archive](http://web.archive.org/web/20011006121546/http://www.apexmicrotech.com:80/products/pages/op_amps/pa45.html), [application notes](https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/chip_specs/A-L/apex/apex_appnotes.pdf) with a PA45 deflection circuit |
-| Who and when | Apex Microtechnology. Page of October 2001, notes undated |
-| What it says | 150 V in total, 5 A, 85 W, 27 V/µs, 8-pin TO-3, meant for magnetic deflection. **Already "no longer supported for design-in" in 2001.** In the circuit, the current limit resistor goes from pin 8 to pin 1, and the coil hangs on pin 1. Supplies on 3 and 6, inputs 4 and 5, compensation 2 and 7 |
-| Reliability | Maker's documents. The PA45 data sheet itself was not reachable |
+| Link | [Data sheet, revision B, Internet Archive](http://web.archive.org/web/20020527095052/http://eportal.apexmicrotech.com:80/mainsite/pdf/power_op_amps/pa45.pdf?guid=&item_id=&f_page=), [failure rate estimate](http://web.archive.org/web/20030822124504/http://eportal.apexmicrotech.com:80/mainsite/pdf/pa45_217fn2.pdf), [product page of 2001](http://web.archive.org/web/20011006121546/http://www.apexmicrotech.com:80/products/pages/op_amps/pa45.html), [application notes](https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/chip_specs/A-L/apex/apex_appnotes.pdf) with a PA45 deflection circuit |
+| Who and when | Apex Microtechnology. Data sheet of February 1998, estimate of June 2000, page of October 2001, notes undated |
+| What it says | 150 V in total, 5 A, 85 W, 27 V/µs, 8-pin TO-3, meant for magnetic deflection. **Already "no longer supported for design-in" in 2001.** In the circuit, the current limit resistor goes from pin 8 to pin 1, and the coil hangs on pin 1. Supplies on 3 and 6, + input 4, − input 5, compensation 2 and 7. Takes 30 mA at rest, 50 mA at most. Limits the current when 0.83 V stand between pins 8 and 1 |
+| Reliability | Maker's documents |
 | Fits this machine? | U1 and U2 on the scan drive board, same pins |
-| Answers | Pins 1 and 8 |
+| Answers | Pins 1 and 8. [Current limit on our board](../Boards/CF-scan-drive/README.md#the-power-amplifiers) |
 
-The [maker's page](https://www.apexanalog.com/) no longer has a PA45 sheet. No replacement was found. The can contains beryllium oxide: never open, grind or crush it.
+Handling, from the data sheet:
+
+- **The can contains beryllium oxide. Never open, grind, crush or overheat it.**
+- It is a MOSFET part, so static electricity can kill it. Use a wrist strap.
+- The can is insulated from the circuit. Soft, compressible insulating washers or a wrong screw torque can break it.
+
+The [maker's page](https://www.apexanalog.com/) no longer has a PA45 sheet. No replacement was found.
 
 ## Other amplifiers and transistors
 
@@ -75,8 +87,8 @@ The [maker's page](https://www.apexanalog.com/) no longer has a PA45 sheet. No r
 | TA7272P | Dual, supply up to ±18 V, 1.2 A peak, 12.5 W, built-in current limit. At ±15 V and 0.3 A the output reaches about ±12 V. Pins: 1 and 9 current sense, 2 and 8 outputs, 5 minus, 10 plus | [Toshiba data sheet, 2001-08-27](https://www.rcscomponents.kiev.ua/datasheets/toshiba_ta7272p.pdf). No drop-in replacement found |
 | 2SK405 | N-channel, 160 V, 8 A, 100 W, 2 S. Discontinued. Sold in gate voltage grades O and Y. **Fakes are reported** | [Extract](https://datasheet4u.com/datasheet/Toshiba/2SK405-1535540), [parts page](https://www.datasheets360.com/part/detail/2sk405/2899426327635457715/), [seller](https://sansui-vintage.com/product/toshiba-2sk405-k405-plus-2sj115-j115-for-sansui-highend/). The gate threshold was not found |
 | 2SC4467 | NPN, 120 V, 8 A, 80 W, gain 50 to 180 at 3 A. Grades O, P, Y | [Inchange data sheet](https://mantech.co.za/datasheets/products/2SC4467-181127A.pdf), a second maker. [DigiKey](https://www.digikey.ch/en/products/detail/sanken/2SC4467/3929397): active, not stocked |
-| 2SD718 | NPN, 120 V, 8 A, 80 W. **The same ratings as 2SC4467,** which JEOL fitted later | [DigiKey](https://www.digikey.com/en/products/detail/evvo/2SD718/25603988). A [DigiKey forum answer](https://forum.digikey.com/t/alternates-for-toshiba-transistors-2sb688-and-2sd718/5040) suggests 2SC5200N |
-| 2SD381 | NPN, 1.5 A. Obsolete. Voltage 120 V or 130 V, depending on the source | [Octopart](https://octopart.com/part/nec/2SD381), second-hand |
+| 2SD718 | NPN, 120 V, 8 A, 80 W, gain 55 to 160 at 1 A. Grades R and O. **The same ratings as 2SC4467,** which JEOL fitted later | [Inchange data sheet](https://mantech.co.za/datasheets/products/2SD718-IC-2Y.pdf), a second maker. Toshiba's own sheet was not found. Listings of other makers give other voltages, so read the sheet of the part you buy. A [DigiKey forum answer](https://forum.digikey.com/t/alternates-for-toshiba-transistors-2sb688-and-2sd718/5040) suggests 2SC5200N |
+| 2SD381 | NPN, 1.5 A. Obsolete. Voltage 120 V or 130 V, depending on the source | [Octopart](https://octopart.com/part/nec/2SD381), a parts listing, not a data sheet |
 | PST518A | Reset chip, trips at 4.2 ± 0.2 V, open collector, TO-92. PST518B trips at 4.4 V | [Electrelic](https://electrelic.com/electrelic/node/1001), a hobby page that lists the maker's data sheet |
 
 ## Converters and filters
@@ -85,11 +97,13 @@ The [maker's page](https://www.apexanalog.com/) no longer has a PA45 sheet. No r
 |---|---|---|
 | ADV478 | Obsolete. The maker calls ADV471 pin and software compatible | [Analog Devices](https://www.analog.com/en/products/adv478.html) |
 | AD602 | Versions with lead ended in 2015. Order the lead-free ones, ending in Z | [Notice](https://www.analog.com/media/en/PCN/ADI_PDN_14_0014_Rev_-_Form.pdf) |
-| DAC8248 | DAC8248FP is obsolete. DAC8248FPZ is named as the direct substitute | [DigiKey](https://www.digikey.com/en/products/detail/analog-devices-inc/DAC8248FP/612599) |
+| DAC8248 | DAC8248FP is obsolete. DAC8248FPZ is named as the direct substitute | [DigiKey](https://www.digikey.com/en/products/detail/analog-devices-inc/DAC8248FP/612599), listing |
+| DAC8248, data | Two 12-bit converters, loaded in two bytes, one supply of 5 to 15 V, 24 pins | [Data sheet, copy at ChipDip](https://static.chipdip.ru/lib/026/DOC020026698.pdf) |
 | MP8775 | The old Exar chip was not found, only third-party listings that call it an 8-bit, 20 MSPS **analog to digital** converter. **Beware:** Monolithic Power sells a voltage regulator under the same number | Search result only |
-| BNX002-01 | Obsolete since 2019. BNX002-11 is the direct substitute: 50 V, 10 A | [DigiKey](https://www.digikey.co.uk/en/products/detail/murata-electronics/BNX002-01/1825574) |
+| BNX002-01 | Obsolete since 2019. BNX002-11 is the direct substitute: 50 V, 10 A | [DigiKey](https://www.digikey.co.uk/en/products/detail/murata-electronics/BNX002-01/1825574), listing |
+| BNX002-11 | **Being withdrawn too.** Last orders by 2027-09-30, last shipment by 2028-03-31. Murata names no alternative | [Murata notice of 2026-08-20, copy at Farnell](https://www.farnell.com/datasheets/4810819.pdf) |
 
-From search results, except where a page was opened. Status of 2026-12-23.
+**Product or listing pages, not data sheets,** except the rows that say data sheet or notice. Some were seen only as search results. Status of 2026-12-23.
 
 ## Switching supplies
 
@@ -128,6 +142,8 @@ Fuji Electric, two poles, sold with 10 to 30 A and 15 or 30 mA. [Discontinued](h
 | JSM-T200 | Inside "vacuum system", 20 A | 8 A | [JEOL manual](https://richardandersson.net/wp-content/uploads/2015/02/FullManual_small.pdf), page 5-13 |
 | JXA-733 | 8 A | 5 A | [Repair notes](http://www.jepspectro.com/htm/jeol733-repair.htm), first-hand |
 
+Sale photos do not help either. They show rating plates, but no open power unit with its fuse holders. See [below](#photos-in-sale-listings).
+
 They have other pumps, so they decide nothing. The rule stays: read the fitted fuse, and do not go above the [lower value](../Boards/AA-power-supply/1-distribution.md#fuses-in-the-unit).
 
 The repair notes add two useful points. A fuse can fail from age alone, with clear glass. If the glass is dark with metal, there is a fault elsewhere.
@@ -142,6 +158,8 @@ A [JSM-5200](https://hackaday.com/2024/12/13/saving-an-electron-microscope-from-
 
 No trace of PK02135, PK02181, PK02182, PK02222 or PK02631 in any language tried. A [5800 electrical service guide](https://www.scribd.com/document/1002607838/5800-Service-Guide-Electrical) is listed on Scribd. The page did not open without a script check, so it is **not known whether it is for the JEOL machine.** Another maker sells a water sampler called 5800, with a "service guide" too.
 
+The index of the Internet Archive was searched for the old sites of JEOL in Japan, the USA, Europe, France and the UK, and of JEOL Datum. It holds product pages, brochures and magazines, but no drawings, parts lists or service manuals.
+
 ## Boards offered for sale
 
 eBay listings, seen in search results only. Sellers' statements, so second-hand. They still help to see which revisions exist.
@@ -153,8 +171,42 @@ eBay listings, seen in search results only. Sellers' statements, so second-hand.
 | PP02151-6, vacuum control (FH) | JSM-5600LV | [Listing](https://www.ebay.com/itm/326192042922) |
 | PP02591-1, accessory unit | JSM-6060LV | [Search page](https://www.ebay.com/sch/i.html?_nkw=jeol+sem&ssPageName=GSTL) |
 | PP02904-A | JSM-6060LV | [Listing](https://www.ebay.com/itm/157990527579) |
+| PP02122-5, high voltage control (BJ). Filipe's is a PP02122-4 | JSM-6060LV | [Listing](https://www.ebay.com/itm/157413259099) |
+| PP02101-2, with relays and coils. Not in our drawings | JSM-6060LV | [Listing](https://www.ebay.com/itm/157952291714) |
+| PP02761-0, PP02732-1. Not in our drawings | JSM-6060LV | [Seller's store](https://www.ebay.de/str/labratparts) |
+| PP03137-0, PP03164-0, PP03121-0, PH01124-0, inside a high voltage control module | JSM-5900LV | [Listing](https://www.ebay.com/itm/276764522210) |
+| PP01151-3, "3rd CPU" | JSM-5800 | [Listing](https://www.ebay.com/itm/386775722405) |
 
 **So JSM-5900LV and JSM-6060LV machines are possible donors** for the image memory board. *[I]* A board from another model can hold other programs and settings.
+
+## JEOL's own pages on the 5600
+
+From the Internet Archive. Only the points that our manuals do not have, or that differ:
+
+| Source | What it says |
+|---|---|
+| [Brochure of the 5000LV series](http://web.archive.org/web/19980628223145/http://www.jeol.co.jp:80/Products/97SM/jsm-5600lv.pdf), in Japanese, saved in June 1998 | JSM-5600LV: low vacuum from about 6 to 270 Pa. 3 kVA. About 513 kg, [our manual says 536 kg](../Documents/manuals.md#speed-and-limits). Foreline trap with heater and timer as standard |
+| [US page, October 1997](http://web.archive.org/web/19971018231246/http://www.jeol.com:80/sem/5600lv.html) | Low vacuum resolution 5.5 nm. Motor drive for two axes listed as standard. No automatic gun function |
+| [US page, December 1997](http://web.archive.org/web/19971221054134/http://picasso.jeol.com:80/sem/5600lv.html.bak) and [March 2001](http://web.archive.org/web/20010305111416/http://www.jeol.com:80/sem/jsm_5600lv.html) | 5.0 nm. The motor drive is now an option. Automatic gun saturation and alignment are named |
+
+## Photos in sale listings
+
+About 100 photos from 13 listings of the models 5600, 5600LV, 5610LV, 5800, 5800LV, 5900LV and 6060LV were looked through on 2026-12-23. **None shows a board number, a fuse value or a program label.** eBay pages refuse automatic reading, so their photos were not seen.
+
+What the photos do show, all read from the picture:
+
+| Plate or label | Says | Seen in |
+|---|---|---|
+| Main unit, JSM-5600LV | 100 ± 10 V, at most 30 A, 70 A at start, 3.0 kVA, 2 l/min water | [CAE](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600lv/293767930) |
+| Low vacuum unit | 100 ± 10 V, at most 10 A, 36 A at start, 1.0 kVA | Same |
+| Main unit, JSM-5600 | The same, but at most 25 A and 2.5 kVA | [CAE](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600/293823121), and two machines on Moov |
+| PC outlets | "AC100V 8A" on the first. The second is hidden by cables | Same CAE page |
+
+- The kVA values agree with [the manuals](../Documents/manuals.md#speed-and-limits). The currents at start are new here.
+- The 8 A outlet agrees with fuse F1 on the [FIS panel](../Hardware/fuses-and-wear.md).
+- A step-down transformer for the whole LV machine needs at least 3 kVA and must stand 70 A at start. *[I]* The seller of the LV machine shows one of 3 kVA, 100 V, 30 A.
+
+**A newer drawing book exists.** A [JSM-5610LV listing](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5610lv/9259734) shows a printed book "Circuit Diagrams" for the JSM-5500, 5510, 5600 and 5610, each also as LV. It could hold the missing drawings. *[I]* No scan of it was found.
 
 ## Downloaded files
 
@@ -167,6 +219,12 @@ In `Research/downloads/parts/`, not in the repository.
 | `HE-relay-farnell.pdf` | Farnell link above | `891a739a354265b3695ba3a1e0705c7c4bcecdb8a400c484f1f824ffb2efa761` |
 | `aqz-panasonic.pdf` | TTI link above | `edc8c09bc86b3bce8eb6b692e80cc81ac5f77014e9cb2c77302f7bdd808f03ba` |
 | `pa45-2001.html` | Internet Archive link above | `64337fa82bb07a7d4971405fa0323be34805cfa1edd04e59249ea7a6d9e327c3` |
+| `PA45-apex.pdf` | Internet Archive, data sheet link above | `6c1976d56073a5d5c305520e57761a12d9011475deab4a0ec26c19969bd12fef` |
+| `PA45-mtbf.pdf` | Internet Archive, estimate link above | `4b125cc19d78f5a11289bd57cc6b5eae5051d077bee3638f377512e0dc3735a4` |
+| `jeol-pages/jsm-5600lv-1998.pdf` | Internet Archive, brochure link above | `8d2b84f83cd6a134cddb8d494b8fa0c6201076c184e736d0c4a4d6d2e9380631` |
+| `jeol-pages/us5600lv-1997.html` | US page of October 1997 | `4051c3477757ec0013e5594e9b41443c505ddaa7a5b10134aae6371d811222d9` |
+| `jeol-pages/us5600lv-bak.html` | US page of December 1997 | `c37bc03746a914d5ca5d38646b8e7a999ddd8414678a9e5800cbf6a0fee877f9` |
+| `jeol-pages/us5600lv.html` | US page of March 2001 | `9b8cfcc796783ab5302cb8d1782f7b1c7ac5b8ac5854da947d7949c1d3aa8c3c` |
 | `apex-appnotes.pdf` | JLab link above | `9db0c00e67a5bc5c80f50d5f2d22d270c18ce9ed4fa149b50d5f18f5addcc300` |
 | `TA7272P-toshiba.pdf` | RCS link above | `a19fe5748b00e4bbcc0a5eeb8015fa50bdf41925ecb11f3fc72238de51f636cb` |
 | `2SC4467-sanken.pdf` | Mantech link above. Despite the name, from Inchange | `1519d23aa9ad185e5a64a4e98ba61bf6ee05799c9e6dbbbebc148d549af8a323` |
@@ -175,4 +233,10 @@ In `Research/downloads/parts/`, not in the repository.
 | `chemicon-technote.pdf` | Chemi-Con link above | `d85aaf9a8a0314ff6fb2c7587ebafbc316756ca4f05bc03cbba8a36be198cea6` |
 | `jeol-t200-manual.pdf` | JSM-T200 link above | `6b25ceadec44544d53a6090fa5483c0f59888ee128310045aa320016e850c445` |
 | `hamamatsu-sockets.pdf` | [JLab](https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/data_sheets-manuals/G-I/H/hamamatsu/TACC0003E01.pdf). Does not list E849-18 | `7aea57b13364ccba3b80435d2ecd2608a1d646d5dd13fdb4208f270859ab904f` |
+| `HC-relay-nais.pdf` | 100Y link above | `94dff06e622be3f4a1e88b32a9812c7251f902c422cb2c9bc36d4f89789176f7` |
+| `HC-relay-rs.pdf` | RS link in "Other relays" | `ef541eb38713a2121b3d000d9d12b475b353f49b0913cd4457712f0109ae16b9` |
+| `H3Y-omron.pdf` | Dealer link above | `e5f25260b86e9a66b2060abfae9c0652c98a8f23c29d7b5ccbfcb4a7b68d406f` |
+| `2SD718-mantech.pdf` | Mantech link above, from Inchange | `161c9d4ad9f0c7d0184863303f19d94c83a88caf0065a51ae4c5402e9a9360f5` |
+| `DAC8248.pdf` | ChipDip link in "Converters and filters" | `48d636e9c71c5e3c4b273778eb45bde2864886f35482d408637a42d2c976be24` |
+| `bnx-farnell.pdf` | Murata notice above | `d845bc9c3a6172ae88f0e41b3b81484dd0ccba83e3f6e4beb323c5f4869ef21a` |
 | `sem-repair-cn-2024.pdf` | [Two repairs of another SEM, in Chinese](https://lhjywlfc.mat-test.com/cn/article/pdf/preview/10.11973/lhjy-wl202404019.pdf). Both faults came at switch-on: a fuse, and a shorted switching supply | `a341893053902f0fe1fdbba2acbfc07c1c1b3e0168da038295819d1ffcb22647` |

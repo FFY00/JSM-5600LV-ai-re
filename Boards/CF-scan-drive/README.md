@@ -132,6 +132,12 @@ U1 and U2 are PA45 on their own heat sinks, next to the board. *[S: 18; P: termi
 
 **Pins 1 and 8 of the PA45 have opposite names on the two sheets.** Sheet 18 draws 8 as the output and 1 as the current limit, sheet 34 the reverse. The wires are the same on both. **Sheet 18 is right:** in the [maker's own circuit](../../Research/parts-and-drawings.md#power-amplifier-pa45) pin 8 drives, the limiting resistor goes from 8 to 1, and the coil hangs on pin 1. *[S: 18, 34]*
 
+**Current limit:** about 4.9 A. The resistors R18 (1 Ω), R14 and R15 (0.27 Ω each) are in parallel between pins 8 and 1, together 0.119 Ω. By the [data sheet](../../Research/parts-and-drawings.md#power-amplifier-pa45) the limit is 0.83 V / (0.119 Ω + 0.05 Ω). *[S: 34; C]*
+
+- The limit is far above the 2 A fuses, so a short in the coil circuit blows a fuse before the amplifier limits. **Never bridge F1 to F4.** *[I]*
+- The limit does not save the amplifier. At 4.9 A with 48 V across it, it would turn 235 W into heat. It stands 85 W. *[C]*
+- Quick check without opening anything else: between pins 6 and 8 of CF11 or CF7 there should be about 0.12 Ω with the power off. *[C]*
+
 **Swap test:** CF7 and CF11 have the same pins. With the power off, swapping the two plugs moves a dead amplifier to the other axis. *[I. Both channels use the same values on sheet 34]*
 
 ## Supplies and connectors

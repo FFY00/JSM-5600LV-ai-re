@@ -1,0 +1,227 @@
+## bus_start
+first bytes: 22>FA 24>FA 21>FA 25>FA 31>FA 22>FA 24>FA 21>FA 25>FA 31>FA 22>FA 24>FA 21>FA 25>FA 31>FA 22>FA
+last part of the search and first rounds: 7D FB 7E FB 7F FB FD 20 21 21>21 21 22 22>22 22 24 24>24 24 25 25>25 25 31 31>31 31 FE 00 31 31>25 25>24 24>22 22>21 21>20 31 31>25 25>24 24>22 22>21 21>20 31 31>25 25>24
+time from switching on to the first turn: 7.46 s
+one token round: 28 ms
+
+## missing_22
+traffic: FA FB 21 21>21 FB 22 FA FB 21 21>21 FB 22 FA FB 21 21>21 FB 22 FA FB 21 21>21 FB 22
+messages that arrived anywhere: 0 | new values: none
+
+## missing_24
+traffic: FB 24 FA FB 21 21>21 FB 22 22>22 FB 24 FA FB 21 21>21 FB 22 22>22 FB 24 FA FB 21 21>21
+messages that arrived anywhere: 0 | new values: none
+
+## missing_21
+traffic: FA FB 21 FA FB 21 FA FB 21 FA FB 21 FA FB 21 FA FB 21 FA FB 21 FA FB 21
+messages that arrived anywhere: 0 | new values: none
+
+## missing_25
+traffic: FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25
+messages that arrived anywhere: 0 | new values: none
+
+## optional_dies
+new search after 1.15 s
+6 s later: 24>24 FB 25 25>25 FB 31 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 25>25 FB 31 FA FB 21
+messages that arrived anywhere: 0
+after a reset of FIS, 31 still off: 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25
+
+## restart_order
+after 25 falls silent: 22>21 21>20 25 25 25 25 25 25 25 25 25 25 FA 20 21 21>21 21 22 22>22 22 24 24>24 24 25 FA 20 21 21>21 21 22 22>22 22 24 24>24 24 25 FA 20 21 21>21 21 22 22>22 22 24 24>24 24 25 FA 20 21 21>21 21 22 22>22 22 24 24>24 24 25 FA 20 21 21>21 21 22 22>22 22 24 24>24 24 25 FA 20 21 21>21 21 22 22>22 22 24 24>24 24 25 FA 20 21 21>21 21 22 22>22 22 24 24>24 24 25 FA 20 21 21>21 21 22 22>22 22 24 24>24 24 25 FA 20 21 21>21 21 22 22>22 22 24 24>24 24 25 FA FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25 FA FB 21 21>21 FB 22 22>22 FB 24 24>24 FB 25
+
+## back_again
+bus running 1.86 s after 25 answers again
+21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25
+
+## damaged_frame
+22>21 21>20 25 25>F1 25>02 25>65 25>25 25>75 21>F9 F9 24>F9 22>F9 25>FA FA 20 21 21>21 21 22 22>22 22 24 24>24 24 25 25>25 25 FE 00 25 25>F1 25>02 25>64 25>25 25>75 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20
+new values: 02=0025
+
+## dies_talking
+25 dies: 24>24 FB 25 FA FB 21 21>21 FB 22
+  bytes in the last 3 s: 666
+31 dies: FB 21 21>21 FB 22 22>22 FB 24 24>24
+  bytes in the last 3 s: 697
+
+## short_frame
+22>21 21>20 25 25>F1 25>02 25>63 25>01 25>9A 25>24 24>22 22>21 21>20 25 25>24
+new values: 01=0001
+
+## queue_full
+status of 50 FA sends while EVAC is missing: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2 2 2 2 2 2
+key 9 code 81
+C0: 2 key 9 code 81
+the PC still gets an answer: JEOL    PCSEM           0.00
+
+## evac_no_pc
+0.02 s 25 sends 4280; 0.54 s FIS sends 4201
+new values: none
+
+## evac_with_pc
+0.02 s 25 sends 4280
+new values: FB=0000
+
+## pc_stops
+0.02 s FIS sends 77e0; 2.51 s FIS sends 77e1
+
+## pc_polls_once
+0.02 s FIS sends 77e0; 5.02 s FIS sends 77e1
+
+## polling
+after power-on            status 2, key 6, code 29
+again                     status 0, key 0, code 00
+after a message           status 2, key 9, code 80
+read:  50=0005
+after reading the values  status 0, key 0, code 00
+
+## newer_commands
+FA: status 0, read 0 bytes, took 6 of 6
+D1: status 0, read 30 bytes, took 0 of 0
+C1: status 0, read 0 bytes, took 4 of 4
+0.02 s FIS sends 4201
+
+## versions
+FIS     Ver3.14 01/11/28
+EVAC    Ver2.07 01/04/10
+CC 80: 02600098  CC 81: 000015e0
+
+## ports
+read 200: 5b00
+writes to 21A: ['77']
+
+## images
+written and read back: True
+test picture: 0 000102030405060708090a0b0c0d0e0f
+
+## scan_modes
+77D2 50 Hz mode  0: 218=E1 216=00
+77D2 50 Hz mode  1: 218=01 216=0C
+77D2 50 Hz mode  2: 218=01 216=51
+77D2 50 Hz mode  3: 218=21 216=9A
+77D2 50 Hz mode  4: 218=21 216=E2
+77D2 50 Hz mode  5: 218=61 216=EB
+77D2 50 Hz mode  6: 218=81 216=9A
+77D2 50 Hz mode  7: 218=21 216=9A
+77D2 50 Hz mode  8: 218=61 216=EB
+77D2 50 Hz mode  9: 218=01 216=0C
+77D2 50 Hz mode 10: 218=21 216=0A
+77D2 50 Hz mode 11: 218=61 216=0B
+77D2 50 Hz mode 12: 218=01 216=51
+77D2 50 Hz mode 13: 218=21 216=9A
+77D2 50 Hz mode 14: 218=21 216=52
+77D2 50 Hz mode 15: 218=E1 216=30
+77D2 50 Hz mode 16: 218=01 216=3C
+77D2 60 Hz mode  0: 218=E1 216=00
+77D2 60 Hz mode  1: 218=01 216=0C
+77D2 60 Hz mode  2: 218=01 216=55
+77D2 60 Hz mode  3: 218=21 216=9E
+77D2 60 Hz mode  4: 218=21 216=E6
+77D2 60 Hz mode  5: 218=61 216=EF
+77D2 60 Hz mode  6: 218=81 216=9E
+77D2 60 Hz mode  7: 218=21 216=9E
+77D2 60 Hz mode  8: 218=61 216=EF
+77D2 60 Hz mode  9: 218=01 216=0C
+77D2 60 Hz mode 10: 218=21 216=0E
+77D2 60 Hz mode 11: 218=61 216=0F
+77D2 60 Hz mode 12: 218=01 216=55
+77D2 60 Hz mode 13: 218=21 216=9E
+77D2 60 Hz mode 14: 218=21 216=56
+77D2 60 Hz mode 15: 218=E1 216=30
+77D2 60 Hz mode 16: 218=01 216=3C
+77D4 50 Hz mode  0: 218=E1 216=30
+77D4 50 Hz mode  1: 218=01 216=3C
+77D4 60 Hz mode  0: 218=E1 216=30
+77D4 60 Hz mode  1: 218=01 216=3C
+
+## abort
+PC gone during a transfer, 3 s later: waiting at F25F5
+bus bytes in 0.5 s: 108
+after a SCSI bus reset:
+  inquiry 1: status 0, 0 bytes
+  inquiry 2: status 0, 36 bytes
+  inquiry 3: status 0, 36 bytes
+  inquiry 4: status 0, 36 bytes
+
+## np_not_ready
+waiting at F5053, bytes sent on the bus: 0, inquiry: None
+
+## cable_out
+22 out for 0.3 s: bus runs again after 0.08 s; now 25>24 24>22 22>21 21>20 31 31>25 25>24 24>22 22>21 21>20
+22 out for 1.5 s: bus runs again after 1.90 s; now 24>22 22>21 21>20 31 31>25 25>24 24>22 22>21 21>20 31
+25 out for 1.5 s: bus runs again after 1.93 s; now 24>22 22>21 21>20 31 31>25 25>24 24>22 22>21 21>20 31
+25 out for 5.0 s: bus runs again after 1.90 s; now 22>21 21>20 31 31>25 25>24 24>22 22>21 21>20 31 31>25
+31 out for 1.5 s: bus runs again after 1.91 s; now 31>25 25>24 24>22 22>21 21>20 31 31>25 25>24 24>22 22>21
+
+## machine_types
+S1 low bits 0: model number 5000, bus runs with AUTO alone: False
+S1 low bits 1: model number 5500, bus runs with AUTO alone: False
+S1 low bits 2: model number 5600, bus runs with AUTO alone: False
+S1 low bits 3: model number 5900, bus runs with AUTO alone: True
+S1 low bits 4: model number 5901, bus runs with AUTO alone: True
+S1 low bits 5: model number 5550, bus runs with AUTO alone: False
+S1 low bits 6: model number 5650, bus runs with AUTO alone: False
+S1 low bits 7: model number 5950, bus runs with AUTO alone: True
+
+## debug_text
+sent on RS-232C: b'Initialize\rtimer6 timeout \r'
+
+## fa_send
+without waiting: status 0 after 1 ms
+0.02 s FIS sends 4201
+
+## fa_wait
+0D 05, answer 8D 05: status 0 after 327 ms key 0 code 00
+63, answer 63: status 0 after 327 ms key 0 code 00
+1E 10, answer 1E 10: status 0 after 329 ms key 0 code 00
+30 01, answer 90 01: status 0 after 327 ms key 0 code 00
+0D 05, no answer: status 2 after 998 ms key 9 code 82
+70 02, answer 70 02: status 2 after 998 ms key 9 code 82
+
+## pc_silent
+sent with FA, PC silent from 3.0 s: 0.02 s FIS sends 4002; 0.06 s FIS sends 77e0
+sent with C0, PC silent from 3.0 s: 0.02 s FIS sends 4002; 0.06 s FIS sends 77e0; 7.52 s FIS sends 77e1
+
+## evac_asks_again
+PC silent: 8.03 s 25 sends 4280; 8.56 s FIS sends 4201
+PC polling: 8.03 s 25 sends 4280
+
+## pump_down_poll_type
+PC polls with 02: 0.02 s 25 sends 4280; register FB set
+PC polls with D0: 0.02 s 25 sends 4280; 0.54 s FIS sends 4201; register FB not set
+
+## panel_poll_type
+PC polls with 02: 0.02 s FIS sends 77e0
+PC polls with D0: 0.02 s FIS sends 77e0; 2.51 s FIS sends 77e1
+
+## optional_returns
+cable out: bus runs again 1.94 s after LV is back | now 31 31>25 25>24 24>22 22>21 21>20 31 31>25 25>24 24>22 22>21 21>20
+power lost: bus runs again 1.89 s after LV is back | now 31 31>25 25>24 24>22 22>21 21>20 31 31>25 25>24 24>22 22>21 21>20
+
+## refused_message
+1 board(s) refuse: 22>21 21>20 F1 02 42 01 BB 25>F9 25 25>24 24>22 22>21 21>20 F1 02 42 01 BB 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24
+  times 42 01 was taken by 21, 22, 24, 25: 2 2 2 1
+4 board(s) refuse: 22>21 21>20 F1 02 42 01 BB 25>F9 24>F9 22>F9 21>F9 FA 20 21 21>21 21 22 22>22 22 24 24>24 24 25 25>25 25 FE 00 25 25>24 24>22 22>21 21>20 F1 02 42 01 BB 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22
+  times 42 01 was taken by 21, 22, 24, 25: 1 1 1 1
+4 board(s) refuse, F9 bytes collide: 22>21 21>20 F1 02 42 01 BB collision>F9 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24 24>22 22>21 21>20 25 25>24
+  times 42 01 was taken by 21, 22, 24, 25: 0 0 0 0
+
+## fa_destination
+data byte 0 = 00: status 0 after 0 ms, on the bus: no messages
+data byte 0 = 01: status 0 after 1 ms, on the bus: 0.02 s FIS sends 4201
+data byte 0 = 02: status 0 after 1 ms, on the bus: 0.02 s FIS sends 4201
+data byte 0 = 03: status 0 after 1 ms, on the bus: 0.02 s FIS sends 4201
+data byte 0 = 20: status 0 after 1 ms, on the bus: 0.02 s FIS sends 4201
+data byte 0 = FF: status 0 after 1 ms, on the bus: 0.02 s FIS sends 4201
+
+## code_ff
+main program waiting at F2609
+  inquiry 1: status 0, 0 bytes
+  inquiry 2: status 0, 36 bytes
+  inquiry 3: status 0, 36 bytes
+
+## abort_waiting
+  inquiry 1: status 2, 0 bytes
+  inquiry 2: status 0, 36 bytes
+  inquiry 3: status 0, 36 bytes
+  inquiry 4: status 0, 36 bytes
+

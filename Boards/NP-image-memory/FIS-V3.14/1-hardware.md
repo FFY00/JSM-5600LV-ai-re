@@ -1,6 +1,6 @@
 # Hardware of the FIS CPU on Filipe's NP board (PP02183-1)
 
-From sheets 48 to 52 (drawings PK02180 and PK02183, May 2000) and the board photo. The drawing number fits this board, and the parts named below are where the drawing says, as far as the photo shows them. This page covers the processor part. The image part is on sheets 51 and 53 to 56.
+From sheets 48 to 52 (drawings PK02180 and PK02183, May 2000), the board photo and the program V3.14. Marks are explained in the [README](README.md#how-far-to-trust-each-statement). The drawing number fits this board, and the parts named below are where the drawing says, as far as the photo shows them. This page covers the processor part. The image part is on sheets 51 and 53 to 56.
 
 **All part numbers are for this board only.** Terminus' boards use the same numbers for other parts.
 
@@ -29,19 +29,19 @@ From sheets 48 to 52 (drawings PK02180 and PK02183, May 2000) and the board phot
 | Connector | Use | Pins |
 |---|---|---|
 | NM1 | SCSI to the PC | |
-| NM2 | RS-232C | 1 GND, 2 TXD, 3 RXD, 4 RTS, 5 CTS, 6 DSR, 7 DTR |
+| NM2 | RS-232C, output of [debug text](3-troubleshooting.md#debug-text-on-nm2) | 1 GND, 2 TXD, 3 RXD, 4 RTS, 5 CTS, 6 DSR, 7 DTR |
 | NM3 | STATUS switch on the rear panel | 1 common, 2 to 5 = values 1, 2, 4, 8 |
 | NM5, NM8, NM13 | Reset inputs, joined together. A voltage from pin 3 to pin 2 resets the processor | |
 | NM6 | RS485 to EOS (CD3) | 1 guard, 2 = A, 3 = B |
 | NM7 | RS485 to EVAC (FH6) | the same |
 | NM9 | Photo printer | 1 GND, 2 print, 3 busy |
 | NM11 | Magnification code | |
-| NM12 | 8 data lines and handshake lines. Use unknown | |
+| NM12 | Column controller of the JSM-5900 family. Not used on a JSM-5600 *[F: F096C]* | |
 
 *[S: 48, 49, 50, 52]*
 
 - NM6 and NM7 are the same line. R5 and R6 (4.7 kΩ) hold it at rest. *[S: 49]*
-- That the STATUS switch sets the SCSI address on this machine is *[I]*. It does so in V1.32.
+- The STATUS switch sets the SCSI address. The program reads it from port 200, only at start-up. *[F: F217D]*
 
 ## LEDs
 
@@ -58,11 +58,28 @@ From sheets 48 to 52 (drawings PK02180 and PK02183, May 2000) and the board phot
 
 ## Switch S1
 
-Eight switches next to NM12, read by the processor through U28. ON gives 0, OFF gives 1. *[S: 50]*
+Eight switches next to NM12, read by the processor through U28 (port 302). ON gives 0, OFF gives 1. *[S: 50; F: F079E]*
 
-**In the picture of 2026-12-23, switch 2 is OFF and all others are ON.** *[P]* What each one does is unknown until the program is dumped. **Leave them as they are**, and write the setting down before replacing the board.
+**Switches 1 to 4 set the machine model.** Switch 1 is the lowest bit. *[F: F003F; E: `machine_types`]*
 
-This is not S2 on the vacuum board FH.
+| Value | 1 | 2 | 3 | 4 | Model | Boards needed on the bus |
+|---|---|---|---|---|---|---|
+| 0 | ON | ON | ON | ON | 5000 | 21, 22, 24, 25 |
+| 1 | OFF | ON | ON | ON | 5500 | 21, 22, 24, 25 |
+| **2** | **ON** | **OFF** | **ON** | **ON** | **5600, Filipe's setting** *[P]* | **21, 22, 24, 25** |
+| 3 | OFF | OFF | ON | ON | 5900 | only 21, the rest through NM12 |
+| 4 | ON | ON | OFF | ON | 5901 | only 21 |
+| 5 | OFF | ON | OFF | ON | 5550 | 21, 22, 24, 25 |
+| 6 | ON | OFF | OFF | ON | 5650 | 21, 22, 24, 25 |
+| 7 | OFF | OFF | OFF | ON | 5950 | only 21 |
+
+- **With 3, 4 or 7 the program would look for hardware that a JSM-5600 does not have.** *[F: F011E]*
+- Values 8 to 15 set no model. *[F: F003F]*
+- The PC can read the model with command `CC 81`.
+- **Switch 8 OFF** turns on [debug text](3-troubleshooting.md#debug-text-on-nm2).
+- Switches 5 to 7: no use was found.
+
+**Write the setting down before you replace the board, and copy it.** This is not S2 on the vacuum board FH.
 
 ## SCSI fuse and terminator
 
@@ -78,9 +95,33 @@ One input port (U10, "PRN G") collects these: *[S: 49]*
 | 0 | Printer busy |
 | 7 | CPUENA, from U19 pin 210 |
 
-V1.32 reads the same two bits at port 150 on its own board, and waits for bit 7 before it uses the image memory. Whether V3.14 also waits is not known.
+The program reads them at port 150. **It waits for bit 7 at start-up without a time limit.** *[F: F5053; E: `np_not_ready`]*
 
-## Checks without a dump
+## I/O ports
+
+Selected inside U19. *[F, use from the program; names S: 49, 50, 52]*
+
+| Port | Use |
+|---|---|
+| 100 | Image memory bank |
+| 122–128 | SCSI chip U8 |
+| 140, 142 | RS-232C chip U9 |
+| 150 | Status, see above |
+| 160 | Printer start pulse |
+| 170 | Magnification code (NM11) |
+| 200 | STATUS switch |
+| 202 | RS485 driver on and off |
+| 210–21E | Image part. 216 = scan timing, 218 = scan format |
+| 300, 304, 306 | NM12, JSM-5900 family |
+| 302 | Switch S1 |
+| 320, 330 | Image part. On a JSM-5600 they stay at their start values *[I]* |
+| F800–F82F, FFxx | Inside the V50: interrupts, timers, bus serial port, DMA |
+
+Bits of 218: 0 and 1 are single switches, 3 is freeze control, 5 to 7 are the scan format. The meaning of most single bits in 210 to 21E is unknown.
+
+<a id="checks-without-a-dump"></a>
+
+## Checks without the program
 
 > The NP board has only low voltages (+5 V, −5 V and what they feed). Other boards in the same cabinet do not. **Stay away from the HT boards and the oil tank**, see the [HT warning](../../BJ-high-voltage/HT-V1.21/README.md).
 
@@ -95,4 +136,4 @@ V1.32 reads the same two bits at port 150 on its own board, and waits for bit 7 
 | 5 | U20 pin 20 (chip select) | Constant pulses. None = U19 or the processor is stopped |
 | 6 | U20 and U21 | Well seated, not swapped |
 
-**If the PC finds it but nothing reacts,** listen to the bus. The [bus troubleshooting](../../../Communication/inter-board-bus/5-troubleshooting.md) uses the same connectors. How V3.14 searches for the boards is not known, so record what you see: a recording of a normal start would answer the first question on [the list](README.md#what-the-dump-will-answer).
+**If the PC finds it but nothing reacts,** listen to the bus. The [bus troubleshooting](../../../Communication/inter-board-bus/5-troubleshooting.md) uses the same connectors. What the bytes mean is in [Find the board that stops the bus](3-troubleshooting.md#find-the-board-that-stops-the-bus).

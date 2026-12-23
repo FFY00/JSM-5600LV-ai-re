@@ -47,7 +47,7 @@ A board that was reset in the meantime cannot join a short log-in, because it fi
 |---|---|---|
 | A board falls silent | New search after about 1 s | `optional_dies` |
 | It answers again | Bus runs again about 1.7 s later | `back_again` |
-| An optional board stays silent after it was found | No bus until FIS is reset. It then runs without that board | `optional_dies` |
+| An optional board stays silent after it was found | No bus until it comes back or FIS is reset. After a reset it runs without that board | `optional_dies` |
 | A board loses power in the middle of a message | The same: new search | `dies_talking` |
 | One damaged message | All boards refuse it, short restart, then it is sent again | `damaged_frame` |
 
@@ -72,14 +72,16 @@ The PC works like this:
 
 When the EVAC switch is pressed, EVAC asks for permission with message `4280`. FIS handles it in one of two ways:
 
-| Is the PC asking for news (command 02)? | What FIS does |
+| Does the PC send command 02? | What FIS does |
 |---|---|
 | No, for 0.5 s | Sends `4201` itself, and the pump-down starts |
 | Yes | Sets register FB and leaves the answer to the PC |
 
 *[F: F0BBF, F0C0B; E: `evac_no_pc`, `evac_with_pc`]*
 
-**So if the PC program is running but does not answer, the EVAC switch does nothing.** With the PC off, the switch works. *[I, from the above]*
+**Only command 02 counts.** A PC that reads the values with D0 alone is treated like no PC: FIS answers `4201` after 0.5 s. *[F: F0C0B; E: the same run with D0 instead of 02]*
+
+**So the EVAC switch does nothing if a PC program sends 02 but does not answer the request.** With the PC off, or with a program that sends only D0, the switch works. *[I, from the above]*
 
 ## The front panel
 

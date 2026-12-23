@@ -82,7 +82,6 @@ Part numbers: EOS PS00011, EVAC PS00009, HT PS00010, LV PS00015, ACU PS00021.
 | Does it trip the lower cut-off on the way? | The same test. LD1 coming back on means yes |
 | Who switches the vent option on? | Record RS485 while starting and venting. Look for 4320, 4321, 4322, 4324 |
 | Does EVAC V2.07 detect this board or answer a repeated LV request differently? | Read the EVAC chip again, with address line A10 working |
-| Does FIS V3.14, the version in FFY00, stop the bus when this board goes silent? | A dump of NP U20 and U21 |
 | Are TP3 and TP2 as calculated? | Record both at several pressures in manual ([table](3-troubleshooting.md#baseline-to-record)) |
 | Is TP1 set above 4.7 V? If not, high pressures with the 400 µm orifice trip the motor cut-off | Measure TP1 |
 

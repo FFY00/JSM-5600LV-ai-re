@@ -11,7 +11,7 @@
 | Data chips | U55, U63, U64, U66, U81 | U33 to U36 (V1.01), font [U70](U70/README.md) (V1.00, same as terminus' U66) |
 | Schematic | None | **Sheets 48–56** |
 
-**The FIS CPU part of Filipe's board, and how to read U20 and U21: [FIS V3.14](FIS-V3.14/README.md).**
+**The FIS CPU part of Filipe's board and its program: [FIS V3.14](FIS-V3.14/README.md).**
 
 **The section "The terminus board" below is only about that board.** Part numbers do not carry over. For example, U63 and U64 are memory on Filipe's board. Filipe's U20, U21, U33 to U36 and U70 are dumped, with [two known problems](../../Firmware/README.md#things-to-know). Labels: [photo page](../../sem-ffy00-photos.md#programmed-chips).
 

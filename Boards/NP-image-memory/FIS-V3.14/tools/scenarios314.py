@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Situations played through with the V3.14 firmware in fisemu314.py. Use: scenarios314.py [NAME ...]
+
+The situations that also exist for V1.32 are taken from ../../../NM-image-processor/FIS-V1.32/tools/scenarios.py,
+so the two results can be compared line by line. Bytes sent by another board have its address in front (25>FA).
+"""
+import subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+import fisemu314
+
+from unicorn.x86_const import UC_X86_REG_EFLAGS
+import scenarios as old
+from scenarios import *
+
+Machine = old.Machine = fisemu314.Machine
+
+
+def new_values(m):
+    r = m.scsi([0xD0, 0, 0, 0, 152, 0])[1]
+    return ' '.join('%02X=%04X' % (r[i + 1], r[i + 2] | r[i + 3] << 8) for i in range(0, len(r), 4) if r[i]) or 'none'
+def reset(m):
+    m.mu.reg_write(UC_X86_REG_EFLAGS, 2); m.jump(0xFFFF, 0); m.imr = 0xFF; m.uart.mask = 3; m.uart.cmd = 0; m.uart.drive(0)
+    m.w(0x4F7C, 0); m.armed = False; m.run(9_000_000)
+old.new_values, old.reset = new_values, reset
+
+
+def fa(m, data, send=1, wait=0, **k):
+    return m.begin([0xFA, 0, 0, 0, 0, 0, 0, (len(data) + 4) >> 8, (len(data) + 4) & 255, 0],
+                   bytes([send, wait, len(data) >> 8, len(data) & 255]) + bytes(data), **k)
+def finish(m, c, wait=3_000_000):
+    m.run(wait, lambda: 'done' in c); m.sc = None; m.run(2000)
+    return 'status %s after %.0f ms' % (c.get('status'), (c.get('t', m.now) - c['t0']) / 1000)
+def sense(m): q = m.scsi([3, 0, 0, 0, 18, 0])[1]; return 'key %X code %02X' % (q[2], q[12])
+
+
+def bus_start():
+    m = up(FIXED + [0x31])
+    i = next(k for k, x in enumerate(m.bus.log) if x[2] == 0xFD)
+    P('first bytes:', text(m, 0, 16)); P('last part of the search and first rounds:', text(m, i - 6, i + 34))
+    t = [a for a, n, v in m.bus.log if n == 'FIS' and v == 0x31][-10:]
+    P('time from switching on to the first turn: %.2f s' % (next(a for a, n, v in m.bus.log if v == 0xFE) / 1e6))
+    P('one token round: %.0f ms' % ((t[-1] - t[0]) / 9000))
+def cable_out():
+    """A board keeps running but its bus cable is out for a while."""
+    for who, dur in ((0x22, 300_000), (0x22, 1_500_000), (0x25, 1_500_000), (0x25, 5_000_000), (0x31, 1_500_000)):
+        m = up(FIXED + [0x31]); n, real, out = node(m, who), m.bus.deliver, [True]
+        def cut(src, v):
+            if not out[0]: return real(src, v)
+            if src is n.uart: return
+            keep, m.bus.ports = m.bus.ports, [p for p in m.bus.ports if p is not n.uart]; real(src, v); m.bus.ports = keep
+        m.bus.deliver = cut; m.run(dur); out[0] = False; t = m.now; m.run(9_000_000)
+        fe = [a for a, s, v in m.bus.log if a > t and s == 'FIS' and v == 0xFE]
+        P('%02X out for %.1f s: bus runs again %s; now' % (who, dur / 1e6, 'after %.2f s' % ((fe[-1] - t) / 1e6) if fe else 'NOT'), text(m, -10))
+def back_again():
+    m = up(); n = node(m, 0x25); n.on = False; m.run(5_000_000); n.on = True; t = m.now; m.run(6_000_000)
+    P('bus running %.2f s after 25 answers again' % ((next(a for a, s, v in m.bus.log if a > t and s == 'FIS' and v == 0xFE) - t) / 1e6))
+    P(text(m, -12))
+def machine_types():
+    for v in range(8):
+        m = Machine([0x21], s1=v).boot(); m.run(4_000_000)
+        r = m.scsi([0xCC, 0x81, 0, 0, 4, 0])[1]
+        P('S1 low bits %d: model number %d, bus runs with AUTO alone: %s' % (v, r[2] << 8 | r[3], any(x[2] == 0xFE for x in m.bus.log)))
+def debug_text():
+    m = Machine(FIXED, s1=0x82).boot(); m.run(1_000_000); c = fa(m, [0x42, 1], wait=1); finish(m, c); P('sent on RS-232C:', bytes(m.serial))
+def fa_send():
+    m = up(); t = m.now; P('without waiting:', finish(m, fa(m, [0x42, 1]))); m.run(200_000); P(frames(m, t))
+def fa_wait():
+    """Byte 1 of the data = 1: the command is only finished when a board has reported the value."""
+    for title, cmd, reply, delay in (('0D 05, answer 8D 05', [0x0D, 5], [0x8D, 5], 300_000), ('63, answer 63', [0x63, 1], [0x63, 1], 300_000),
+                                     ('1E 10, answer 1E 10', [0x1E, 0x10, 0, 4], [0x1E, 0x10, 0, 4], 300_000),
+                                     ('30 01, answer 90 01', [0x30, 1], [0x90, 1], 300_000), ('0D 05, no answer', [0x0D, 5], None, 0),
+                                     ('70 02, answer 70 02', [0x70, 2], [0x70, 2], 300_000)):
+        m = up(); c = fa(m, cmd, wait=1)
+        if reply: m.run(delay); node(m, 0x22).send(reply)
+        P(title + ':', finish(m, c), sense(m))
+def pc_silent():
+    """5.26 style: HT on and panel off sent with FA, polling for 3 s, then the PC is silent for 20 s."""
+    for title, op in (('sent with FA', 0xFA), ('sent with C0', 0xC0)):
+        m = up(); t = m.now
+        for data, dest in (([0x40, 2], 2), ([0x77, 0xE0], 6)):
+            if op == 0xFA: finish(m, fa(m, data, send=dest))
+            else: pc_send(m, *data)
+        for k in range(6): m.run(500_000); m.scsi([2, 0, 0, 0, 0, 0])
+        m.run(20_000_000); P(title + ', PC silent from 3.0 s:', frames(m, t))
+def evac_asks_again():
+    """The PC polls, then goes silent, and EVAC asks for the pump-down permission 5 s later. Then the same with a polling PC."""
+    for silent in (True, False):
+        m = up(); t = m.now
+        for k in range(20):
+            if not silent or k < 6: m.scsi([2, 0, 0, 0, 0, 0])
+            if k == 16: node(m, 0x25).send([0x42, 0x80])
+            m.run(500_000)
+        P('PC silent:' if silent else 'PC polling:', frames(m, t))
+def pump_down_poll_type():
+    """EVAC asks for the pump-down permission while the PC polls with 02, or only with D0 as software 5.26 does."""
+    for name, cdb in (('02', [2, 0, 0, 0, 0, 0]), ('D0', [0xD0, 0, 0, 0, 152, 0])):
+        m = up(); m.scsi([0xD0, 0, 0, 0, 152, 0]); t = m.now; node(m, 0x25).send([0x42, 0x80]); fb = []
+        for _ in range(30):
+            m.run(50_000); r = m.scsi(cdb)[1]
+            if name == 'D0': fb += [i for i in range(0, len(r), 4) if r[i] and r[i + 1] == 0xFB]
+        P('PC polls with %s: %s; register FB %s' % (name, frames(m, t), 'set' if fb or 'FB=' in new_values(m) else 'not set'))
+def panel_poll_type():
+    """Panel switched off with C0, then 8 s of polling with 02 or with D0."""
+    for name, cdb in (('02', [2, 0, 0, 0, 0, 0]), ('D0', [0xD0, 0, 0, 0, 152, 0])):
+        m = up(); t = m.now; pc_send(m, 0x77, 0xE0)
+        for _ in range(16): m.run(500_000); m.scsi(cdb)
+        P('PC polls with %s: %s' % (name, frames(m, t)))
+def optional_returns():
+    """LV (31) goes silent for 10 s: its cable was out, or it lost power and starts again."""
+    for how in ('cable out', 'power lost'):
+        m = up(FIXED + [0x31]); n, real, out = node(m, 0x31), m.bus.deliver, [True]
+        def cut(src, v):
+            if not out[0]: return real(src, v)
+            if src is n.uart: return
+            keep, m.bus.ports = m.bus.ports, [p for p in m.bus.ports if p is not n.uart]; real(src, v); m.bus.ports = keep
+        m.bus.deliver = cut; m.run(10_000_000); quiet = m.bus.log[-1][2]; out[0] = False
+        if how == 'power lost': n.uart.rx = None; n.call(*n.INIT, [0x31])
+        t = m.now; m.run(8_000_000); fe = [a for a, s, v in m.bus.log if a > t and s == 'FIS' and v == 0xFE]
+        P(how + ': bus runs again', '%.2f s after LV is back' % ((fe[-1] - t) / 1e6) if fe else 'NOT', '| now', text(m, -12))
+def refused_message():
+    """A message from FIS arrives damaged, once: at one board, at all boards with the F9 bytes one after the other,
+    and at all boards with the F9 bytes at the same time, so that FIS gets one byte with a framing error."""
+    ALLB = [0x21, 0x22, 0x24, 0x25]
+    for who, crash in (([0x25], False), (ALLB, False), (ALLB, True)):
+        m = up(); real, st = m.bus.deliver, dict(n=0, hit=False, f9=0, err=False)
+        def deliver(src, v):
+            if src is m.uart and not st['hit'] and v == 0x42 and st['n']:
+                st['hit'] = True; bad = [node(m, a).uart for a in who]; keep = m.bus.ports
+                m.bus.ports = [p for p in keep if p not in bad]; real(src, v); m.bus.ports = bad; real(src, v ^ 1); m.bus.ports = keep
+                m.bus.log.pop()
+            elif crash and v == 0xF9 and st['f9'] < 4:
+                st['f9'] += 1
+                if st['f9'] == 1: m.bus.log.append((m.now, 'collision', v)); m.uart.rx = v; st['err'] = True
+            else: st['n'] = v == 2 and src is m.uart; real(src, v)
+        def inp(p, n, old=m.inp):
+            if p == 0xF812 and st['err']: st['err'] = False; return 0x10
+            return old(p, n)
+        m.inp = inp; m.bus.deliver = deliver; i = len(m.bus.log); pc_send(m, 0x42, 1); m.run(1_500_000)
+        P('%d board(s) refuse%s: %s' % (len(who), ', F9 bytes collide' if crash else '', text(m, i, i + 50)))
+        P('  times 42 01 was taken by 21, 22, 24, 25:', *[sum(g == b'\x42\1' for g in node(m, a).got) for a in ALLB])
+def fa_destination():
+    for d in (0, 1, 2, 3, 0x20, 0xFF):
+        m = up(); t = m.now; r = finish(m, fa(m, [0x42, 1], send=d)); m.run(200_000); P('data byte 0 = %02X: %s, on the bus: %s' % (d, r, frames(m, t)))
+def code_ff():
+    """1E FF equals the program's own mark for 'waiting for nothing'."""
+    m = up(); node(m, 0x25).send([0x1E, 0xFF, 0, 1]); m.run(1_000_000); P('main program waiting at %05X' % m.pc())
+    for k in range(3): r = m.scsi([0x12, 0, 0, 0, 36, 0]); P('  inquiry %d: status %s, %d bytes' % (k + 1, r[0], len(r[1])))
+def queue_full():
+    m = up([0x22, 0x24, 0x21]); r = [finish(m, fa(m, [0x42, 1])).split()[1] for _ in range(50)]
+    P('status of 50 FA sends while EVAC is missing:', *r); P(sense(m)); P('C0:', pc_send(m, 0x42, 1), sense(m))
+    P('the PC still gets an answer:', m.scsi([0x12, 0, 0, 0, 36, 0])[1][8:].decode())
+def newer_commands():
+    m = up(); t = m.now
+    for c, d in (([0xFA, 0, 0, 0, 0, 0, 0, 0, 6, 0], b'\1\0\0\2\x42\1'), ([0xD1, 0, 0, 0, 30, 0], b''), ([0xC1, 0, 0, 0, 4, 0], b'\0\1\5\5')):
+        P('%02X: status %d, read %d bytes, took %d of %d' % ((c[0],) + (lambda r: (r[0], len(r[1]), r[2]))(m.scsi(c, d)) + (len(d),)))
+    m.run(500_000); P(frames(m, t))
+def versions():
+    m = up(); node(m, 0x25).send([0xEF, 0x25, 2, 0, 7, 1, 4, 0x10]); m.run(200_000)
+    for i in (0, 5): P(m.scsi([0xDE, i, 0, 0, 24, 0])[1].decode())
+    P('CC 80:', m.scsi([0xCC, 0x80, 0, 0, 4, 0])[1].hex(), ' CC 81:', m.scsi([0xCC, 0x81, 0, 0, 4, 0])[1].hex())
+def scan_modes():
+    m = up()
+    for emp in (2, 4):
+        node(m, 0x22).send([0x77, 0xD0 | emp]); m.run(200_000)
+        for hz in (50, 60):
+            node(m, 0x25).send([0x57, 2 if hz == 50 else 4]); m.run(200_000)
+            for k in range(17):
+                if emp == 4 and k not in (0, 1): continue
+                m.io, m.trace = [], True; m.scsi([0xC2, 0, 0, 0, k, 0]); m.trace = False
+                o = {p: v for _, p, v in m.io if p in (0x216, 0x218)}
+                P('77D%d %d Hz mode %2d: 218=%02X 216=%02X' % (emp, hz, k, o[0x218], o[0x216]))
+def abort():
+    """The PC disappears in the middle of a transfer. With and without a SCSI bus reset afterwards."""
+    m = up(); c = m.begin([0x12, 0, 0, 0, 36, 0], abort=True); m.run(100_000); m.run(3_000_000)
+    P('PC gone during a transfer, 3 s later: waiting at %05X' % m.pc()); i = len(m.bus.log); m.run(500_000)
+    P('bus bytes in 0.5 s:', len(m.bus.log) - i); m.sc = None; m.bus_reset(); m.run(300_000)
+    P('after a SCSI bus reset:'); 
+    for k in range(4):
+        r = m.scsi([0x12, 0, 0, 0, 36, 0], wait=1_000_000); P('  inquiry %d: status %s, %d bytes' % (k + 1, r[0], len(r[1])))
+def abort_waiting():
+    """The PC resets the SCSI bus while an FA command waits for a board."""
+    m = up(); c = fa(m, [0x0D, 5], wait=1); m.run(100_000); m.sc = None; m.bus_reset(); m.run(2_000_000)
+    for k in range(4):
+        r = m.scsi([0x12, 0, 0, 0, 36, 0], wait=1_000_000); P('  inquiry %d: status %s, %d bytes' % (k + 1, r[0], len(r[1])))
+
+
+ALL = {k: v for k, v in {**old.ALL, **globals()}.items() if callable(v) and getattr(v, '__module__', '') in (__name__, 'scenarios')
+       and v.__code__.co_argcount == 0 and k not in ('P', 'reset', 'optional_late')}   # cable_out replaces optional_late
+if __name__ == '__main__':
+    if len(sys.argv) == 2: P('##', sys.argv[1]); ALL[sys.argv[1]](); P()
+    else:
+        with ThreadPoolExecutor(8) as ex:
+            run = lambda n: subprocess.run([sys.executable, '-B', __file__, n], capture_output=True, text=True)
+            for r in ex.map(run, sys.argv[1:] or ALL): print(r.stdout, r.stderr[-600:], sep='', end='')

@@ -17,13 +17,13 @@ How the PC, the other boards and the image memory are connected. Based on the fi
 
 This dump is from the **terminus** machine. The hardware described here is terminus' NM board, PP02181-4.
 
-**Filipe's machine (FFY00) has no NM board.** It runs V3.14 on a newer NP board with another SCSI chip. [FIS V3.14](../../NP-image-memory/FIS-V3.14/README.md) says what of these pages can be used for it, and what cannot. All versions: [compatibility.md](../../../compatibility.md).
+**Filipe's machine (FFY00) has no NM board.** It runs V3.14 on a newer NP board with another SCSI chip. [FIS V3.14](../../NP-image-memory/FIS-V3.14/README.md) describes it and lists the differences. All versions: [compatibility.md](../../../compatibility.md).
 
 ## Key findings
 
 1. **One missing board stops all communication.** The bus starts only after EOS (22), HT (24), AUTO (21) and EVAC (25) have all answered. If one of them is dead or unplugged, no board can exchange messages with any other or with the PC. *[F: F1FD3, F83DA; E: `missing_*`]*
 2. **The bus traffic names the missing board.** FIS keeps repeating its search, and the last address before it starts over is the board that does not answer. [How to read it](3-troubleshooting.md#find-the-board-that-stops-the-bus) *[E: `missing_*`]*
-3. **An optional board that dies after start-up also stops the bus**, until FIS is reset. For example LV (31). If it is absent from the start, it does no harm. *[E: `optional_dies`]*
+3. **An optional board that dies after start-up also stops the bus**, until it comes back or FIS is reset. For example LV (31). If it is absent from the start, it does no harm. *[E: `optional_dies`]*
 4. **The PC still sees a healthy SCSI device when the bus is dead.** Commands are accepted and wait in a queue. After about 40 the PC gets "busy". *[E: `queue_full`]*
 5. **This firmware does not understand PC software 5.26.** That version sends bus commands with SCSI command FA. V1.32 does not know it, does nothing and answers "good". So 5.26 could read values, but not control the microscope. *[F: F2D06; D; E: `newer_commands`]* [Details](3-troubleshooting.md#pc-software-that-does-not-match)
 6. **If the PC stops asking for news, FIS steps in.** It lets the pump-down start by itself, and it switches the front panel back on after about 2.5 s. *[E: `evac_no_pc`, `pc_stops`]*
@@ -47,7 +47,6 @@ This dump is from the **terminus** machine. The hardware described here is termi
 
 | Question | What settles it |
 |---|---|
-| What does FIS V3.14, the version in Filipe's machine, do differently? | A [dump of NP U20 and U21](../../NP-image-memory/FIS-V3.14/README.md#reading-u20-and-u21) |
 | Which PC software belongs to V1.32? | Look in its SEM32.DLL for commands C0 (used by V1.32) or FA (not known to V1.32) |
 | Does the bus really start in this order, and stop without a board? | Record NM6 pins 2 and 3 with an RS485 adapter at 9600 baud, 8N1, during power-on |
 | Do a stopped bus and a running bus look different on LD1 and LD2? | Watch both LEDs in normal operation, then record what they do when the bus is down |

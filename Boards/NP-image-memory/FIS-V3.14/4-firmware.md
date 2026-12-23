@@ -1,0 +1,353 @@
+# FIS CPU V3.14 firmware reference
+
+For Filipe's NP board. Addresses are linear (F0000–FFFFF). In the [listing](listings/FIS-CPU-NP-U20-U21-V3.14.asm) search for `linear F26B1`, for example. The program is compiled C.
+
+## SCSI commands
+
+The device calls itself `JEOL    PCSEM           0.00`. Commands have 6 bytes, or 10 if the first is E0 or higher. *[F: F26B1]*
+
+| Command | Meaning | Data |
+|---|---|---|
+| 00 | Test ready. Always good on a JSM-5600 | none |
+| 02 | Anything new? Status 2 = yes. **Marks the PC as present** | none |
+| 03 | Reason for status 2, see [error codes](#error-codes) | 18 bytes in |
+| 12 | Identity | 36 bytes in |
+| C0 | Send a bus message. Length byte = message length + 1 | out |
+| **C1** | Photo and frame capture. Bytes `00 00` start photo, `00 01 n m` set frame counts, `01 00 n` capture after n frames *[F: FA2A4]* | out |
+| C2 00 | Scan mode, in byte 4 | none |
+| C2 01, 02 | Displayed memory format, exposure meter | none |
+| C3 | Image and photo functions | out |
+| C4, C5, C6, C7, C8, CA, CC, CE | Read one register, number in byte 1 | in |
+| **CB** | Read registers E5, E6, E7 | in |
+| CC 80 | Size of the register table: 608 bytes, 152 registers | 4 bytes in |
+| **CC 81** | Machine model from S1, for example `15 E0` = 5600, high byte first | 4 bytes in |
+| D0 | **All registers**: new mark, number, value (low byte first). Removes the marks | 608 bytes in |
+| **D1** | Event list of the JSM-5900 family. Empty on a JSM-5600 *[I]* | 30 bytes in |
+| D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide | none |
+| D3 | Fill an image memory block | none |
+| D4, D5 | Read the LV tables | in |
+| DC | Read an I/O port. Bytes 2 and 3 = address, high byte first. Byte 1: 0 = one byte, 1 = a word | in |
+| DD | Write an I/O port | out |
+| DE | Version of a board, number in byte 1 | 24 bytes in |
+| E0 | Write a look-up table | out |
+| E8 | Read image memory | in |
+| EA | Write image memory | out |
+| EC, **ED** | Read the line profile | in |
+| **FA** | Send a bus message, with or without waiting | out |
+| **anything else** | **Ignored, but answered with "good"** | none |
+
+Bold = new since V1.32. *[Checked by running: C0, C1, C2, D0, D1, CC, DE, DC, D2, E8, EA, FA, 02, 03, 12. The others were read only]*
+
+**DE numbers:** 0 FIS, 1 AUTO, 2 EOS, 3 PANEL, 4 HT, 5 EVAC, 6 PRD, 7 LV, 8 OPTION, 9 LBG.
+
+> **DD can write any port, including the ones that control the processor.** A wrong value can stop FIS.
+
+### FA: send to the boards
+
+```
+FA 00 00 00 00 00 00 LH LL 00     L = number of data bytes
+```
+
+| Data byte | Meaning |
+|---|---|
+| 0 | 00 = do not send. **Any other value sends it on the bus**, where all boards hear it. The value itself matters only for the JSM-5900 family |
+| 1 | Wait flag. 00 = answer at once |
+| 2, 3 | Message length, high byte first |
+| 4 ... | The message |
+
+*[F: F29C7; E: `fa_send`, `fa_destination`]*
+
+**With the wait flag,** FIS answers when a bus message with the expected first byte arrives, or after 1 s with code 82. Only the first byte counts, not the value or the sender. *[F: F2C01, F86D4; E: `fa_wait`]*
+
+| First byte sent | First byte expected |
+|---|---|
+| 00–1D | the same + 80. Example: 0D gives 8D |
+| 1E, second byte 00–0F | 1E, then second byte + 80 |
+| 1E, second byte 10 or more | 1E, then the same second byte |
+| 1F | 1F |
+| 20–3F | the same + 60. Example: 30 gives 90 |
+| 40–5F | the same |
+| 63, 64, 65, 69, 71, 73, 79 | the same |
+| **any other**, for example 61, 70, 77 | **None. Always ends with code 82** |
+
+### Error codes
+
+| Key | Code | Meaning |
+|---|---|---|
+| 0 | 00 | Nothing to report |
+| 6 | 29 | FIS was restarted |
+| 9 | 80 | New values are waiting |
+| 9 | 81 | Queue full, message not sent |
+| 9 | 82 | No report from the board within 1 s |
+| 2 | 04 | Column controller not ready. JSM-5900 family only |
+
+*[E: `polling`, `queue_full`, `fa_wait`; the last one F]*
+
+## Scan modes
+
+Written by `C2 00`. 50 Hz setting, 60 Hz in brackets. EMP mode = register 25 is on. *[E: `scan_modes`]*
+
+| Mode | Port 218 | Port 216 | Port 216 in EMP mode |
+|---|---|---|---|
+| 0 | E1 | 00 | 30 |
+| 1 | 01 | 0C | 3C |
+| 2 | 01 | 51 (55) | the same |
+| 3 | 21 | 9A (9E) | the same |
+| 4 | 21 | E2 (E6) | the same |
+| 5 | 61 | EB (EF) | the same |
+| 6 | 81 | 9A (9E) | the same |
+| 7 | 21 | 9A (9E) | the same |
+| 8 | 61 | EB (EF) | the same |
+| 9 | 01 | 0C | the same |
+| 10 | 21 | 0A (0E) | the same |
+| 11 | 61 | 0B (0F) | the same |
+| 12 | 01 | 51 (55) | the same |
+| 13 | 21 | 9A (9E) | the same |
+| 14 | 21 | 52 (56) | the same |
+| 15 | E1 | 30 | the same |
+| 16 | 01 | 3C | the same |
+
+Modes 14, 15 and 16 and the EMP variants are new since V1.32. What the values select is in the [line table notes](../U33/README.md).
+
+## RS485 bus
+
+9600 baud, 8N1. FIS is address 20 and the master. Full reference: [the bus between the boards](../../../Communication/inter-board-bus/README.md).
+
+| Address | Board | Needed to start |
+|---|---|---|
+| 21 | AUTO | yes |
+| 22 | EOS | yes |
+| 23 | PANEL | no |
+| 24 | HT | yes |
+| 25 | EVAC | yes |
+| 30 | PRD | no |
+| 31 | LV | no |
+| 32 | OPTION | no |
+| 33 | LBG | no |
+
+*[Needed: F: F0011. That 23, 30, 32 and 33 belong to these names is I]*
+
+**Message:** `F1`, length, data, checksum. Length, data and checksum add up to 0 (lowest 8 bits). Example: `F1 02 42 01 BB`. V3.14 sends no `00` after `F1` but accepts one. *[E: `refused_message`, `short_frame`]*
+
+*[F: FA94E sends, FA488 receives, FA377 takes messages out, FAD3E queues them]*
+
+**A small trap:** the message `1E FF` makes the main program wait until the next PC command, which then gets a wrong, empty answer. FF is its own mark for "waiting for nothing". No board is known to send this. *[F: F86D4; E: `code_ff`]*
+
+## Registers
+
+How to read the message column: `63` = first byte of the message. `4402` = first two bytes. "Byte 2" or "bytes 3-4" = where the value is, high byte first. Where nothing is given, the value depends on the second byte, or was not worked out. A star marks registers that V1.32 does not have.
+
+*[Messages: E, from the test of all messages, and F. Names: D. Software 5.26 translates some numbers, and this was applied here.]* "Read with" is the SCSI command. All registers can be read with D0.
+
+| Reg | Name in SEMMGR | Bus message that sets it | Read with |
+|---|---|---|---|
+| 00 | EvacMode | 4402 4404 | C4 |
+| 01 | EvacSeq | 63, byte 2 | C4 |
+| 02 | EvacErr | 64, byte 2 | C4 |
+| 03 | EvacAtt | 65, byte 2 | C4 |
+| 04 | PressureAdjMode | 7100 | C5 |
+| 05 | Orifice | 7102 | C5 |
+| 06 | ArrivalPressure | 7108, bytes 3-4 | C5 |
+| 07 | ManualPressure | 7107, bytes 3-4 | C5 |
+| 08 | ValveLockStatus | 7109 | C5 |
+| 09 | ValvePosition | 7186, byte 4 | C5 |
+| 0A | SearchStatus | 7101 | C5 |
+| 0B | AutoPressure | 7185, bytes 3-4 | C5 |
+| 0C | SearchError | 710A | D0 |
+| 0E * | VentMode | 4322 4324 | C4 |
+| 0F | AlcSeq | 67, byte 2 | D0 |
+| 10 | HT | 4002 4004 | C6 |
+| 11 | Accv | 80, byte 2 | C6 |
+| 12 | Fila | 77C0; 81, byte 2 | C6 |
+| 13 | GunBiasC | 82, byte 2 | C6 |
+| 14 | GunBiasF | 83, byte 2 | C6 |
+| 15 | LoadCurr | 62, byte 2 | C6 |
+| 16 | FilaLamp | 61, byte 2 | C6 |
+| 19 | FilaMode | 7702 7704 | D0 |
+| 1A | Fila_D_A | 77C0, byte 4 | D0 |
+| 1B * | CollectorVoltage | 69, byte 2 | C6 |
+| 20 | GunAlinXT | 84, byte 2 | C8 |
+| 21 | GunAlinYT | 86, byte 2 | C8 |
+| 22 | GunAlinXS | 85, byte 2 | C8 |
+| 23 | GunAlinYS | 87, byte 2 | C8 |
+| 24 | BeamBlank | 4702 4704 | C8 |
+| 25 | EmpMode | 77D2 77D4 | C8 |
+| 30 | CL | 88, bytes 3-4 | C8 |
+| 32 | OLC | 8900, bytes 3-4 | C8 |
+| 33 | OLF | 8901, bytes 3-4 | C8 |
+| 34 | OLCL_RESET | 4802 4804 4812 4814 | C8 |
+| 35 | DFCLevel | 8C, byte 2 | C8 |
+| 36 | DFC | 4A02 4A04 | C8 |
+| 37 | OLWobb | 4902 4904 | C8 |
+| 38 | WD | 1F00, bytes 3-4 | C8 |
+| 40 | StigX | 8A, bytes 3-4 | C8 |
+| 41 | StigY | 8B, bytes 3-4 | C8 |
+| 48 | ValveErr | 710B, bytes 3-4 | D0 |
+| 49 | LvValveAdjMode | 7142 | D0 |
+| 4A | LvMonMode | 7143 | D0 |
+| 4B | LvTableEnd | 71CF | C5 |
+| 50 | Mag | 8D, byte 2 | C8 |
+| 51 | ScanSpeed | 4B80-8F | C8 |
+| 52 | ? | 94, byte 2 | C8 |
+| 53 | Rrd | never | C8 |
+| 5E | MagRatio | 68, bytes 3-4 | D0 |
+| 60 | FineShiftX | 8E, bytes 3-4 | C8 |
+| 61 | FineShiftY | 8F, bytes 3-4 | C8 |
+| 62 | AfcAlinX | 91, byte 2 | C8 |
+| 63 | AfcAlinY | 92, byte 2 | C8 |
+| 64 | FineShiftSpeed | never | C8 |
+| 65 | FineShiftMode | 3D00-FF; 4C, byte 2 | C8 |
+| 70 | AfcCurr | 90, bytes 3-4 | C8 |
+| 71 | AfcWobb | 4D02 4D04 | C8 |
+| 80 | Cont | 95, bytes 3-4 | C8 |
+| 81 | Brt | 96, bytes 3-4 | C8 |
+| 82 | Ims | 4F, byte 2 | C8 |
+| 83 | Polarity | 5002 5004 | C8 |
+| 84 | ShadowLevel | 97, bytes 3-4 | C8 |
+| 85 | Polarity | 5C02 5C04 | C8 |
+| 86 | Suppress | 98, bytes 3-4 | C8 |
+| 87 | GainFilter | 51, byte 2 | C8 |
+| 8C * | BrtFine | only on the 5900 family | C8 |
+| 90 | ACB | 5202 5204 | CA |
+| 91 | ASD | 5402 5404 | CA |
+| 92 | AFD | 5302 5304 | CA |
+| 93 | AGC | 4102 4104 4192 4194 | CA |
+| 94 | PHOTO_AUTO | 5E02 5E04 | CA |
+| 95 | ACCV_AUTO | 5F02 5F04 | D0 |
+| 96 * | AGCTYPE | 6A, byte 2 | D0 |
+| 97 * | AFS | 41A2 41A4 | D0 |
+| 98 * | AGA | 41B2 41B4 | D0 |
+| A0 | ? | 1F01, byte 4 | D0 |
+| A2 | ? | 1F01, byte 6 | D0 |
+| A3 | ? | 1F01, byte 8 | D0 |
+| A4 | ? | 1F06 | D0 |
+| A6 | ? | 1F06, bytes 5-6 | D0 |
+| A7 | ? | 1F06, bytes 7-8 | D0 |
+| A8 | ? | 1F03 | D0 |
+| AA | ? | 1F03, byte 6 | D0 |
+| AB | ? | 1F03, byte 8 | D0 |
+| AC | ? | 1F0A, byte 4 | D0 |
+| AE | ? | 1F0A, byte 6 | D0 |
+| AF | ? | 1F0A, byte 8 | D0 |
+| B0 | ? | 1E80, bytes 3-4 | D0 |
+| B1 | ? | 1E81, bytes 3-4 | D0 |
+| B2 | ? | 1E82, bytes 3-4 | D0 |
+| B3 | ? | 1E83, bytes 3-4 | D0 |
+| B4 | OL_WD | 1E84, bytes 3-4 | D0 |
+| B5 | ZsensorOff | 1E85 | D0 |
+| B6 | ZsensorGain | 1E85, byte 4 | D0 |
+| B7 | VideoOff | 1E86 | D0 |
+| B8 | VideoGain | 1E86, byte 4 | D0 |
+| B9 | Zsensor_A_D | 1E87 | D0 |
+| BA | Video_A_D | 1E87, byte 4 | D0 |
+| BB | ? | 1E8E, bytes 3-4 | D0 |
+| BC | ? | 1E8F, bytes 3-4 | D0 |
+| BD | WdZsensor | 3F, byte 2 | D0 |
+| BE * | SCS_mode | 7902 7904 | D0 |
+| C0 | PRD_PHOTO | 7002 7004 | D0 |
+| C1 | VideoPrinter | set by FIS from port 150 bit 0, print running | D0 |
+| C2 | EsitfStatus | 75FF | D0 |
+| C3 | EsitfExt | 7502 7504 | D0 |
+| C4 | EsitfCh | 7590-92 | D0 |
+| C5 | EsitfPort | 7520-2F | D0 |
+| C6 | EsitfErr | 75EF | D0 |
+| C7 | AGB | 1E10 | D0 |
+| C8 | OLWD_AdjMode | 1E12 | D0 |
+| C9 | AD_AdjMode | 1E13 | D0 |
+| CA | Zsensor_AdjMode | 1E14 | D0 |
+| CB | StigXWobbMode | 1E15 | D0 |
+| CC | StigYWobbMode | 1E16 | D0 |
+| D0 | V_BLK | set by FIS at the end of a frame | D0 |
+| D1 | ? | never | D0 |
+| D2 | BcxLsp | 5902 5904 | D0 |
+| D3 | BcxStatus | 72FF | D0 |
+| D4 | BcxMode | 7200 | D0 |
+| D5 | BcxPosMode | 7201 | D0 |
+| D6 | BcxCh | 7202 | D0 |
+| D7 | BcxSignal | 7203 | D0 |
+| D8 | BcxTime | 7204, bytes 3-4 | D0 |
+| D9 | BcxLspData_Line | 6B, byte 2 | D0 |
+| DA | BcxHorGain | 7290, bytes 3-4 | D0 |
+| DB | BcxVertGain | 7291, bytes 3-4 | D0 |
+| DC | BcxHorOffset | 7292, bytes 3-4 | D0 |
+| DD | BcxVertOffset | 7293, bytes 3-4 | D0 |
+| E5 * | StgMove | only on the 5900 family | CB |
+| E6 * | StgBacklash_mode | only on the 5900 family | D0 |
+| E7 * | holder | only on the 5900 family | CB |
+| E9 | VT1 | 7710-11 | D0 |
+| EA | VT3 | 7720-22 | D0 |
+| EB | ChamberPressure | 7730-31 | D0 |
+| EC | GunPressure | 7740-41 | D0 |
+| ED | SipMode | 7750-51 | D0 |
+| EE | SipPowerMode | 7760-61 | D0 |
+| EF | UHV_ProtectionMode | 7770-71 | D0 |
+| F0 | VsitfStatus | 74FF | D0 |
+| F1 | VentLockMode | 7402 7404 | D0 |
+| F2 | PcdMode | 7302 7304 7314 | D0 |
+| F3 | PcdStatus | 73FF | D0 |
+| F4 | PcdWarning | 73EF | D0 |
+| F6 | EvacPermission | 42F2 42F4 | D0 |
+| F7 | VentPermission | 43F2 43F4 | D0 |
+| F8 | LvPermission | 44F2 44F4 | D0 |
+| F9 | AlcEvacPermission | 45F2 45F4 | D0 |
+| FA | AlcVentPermission | 46F2 46F4 | D0 |
+| FB | EvacSwitch_ON | set by FIS, see [PC is silent](2-operation.md#when-the-pc-is-silent) | D0 |
+| FC | CRU_TSLD_HS_SHIC_StageTyp | 7880-83 | D0 |
+
+**Changes against V1.32:** register 52 works now. In V1.32 it is always 0. Register 02 is read with C4 instead of CC. Registers 53 and D1 are no longer set by any message.
+
+## Timed jobs
+
+Times are counted in 5 ms ticks. *[F: F905A, F8F5E]*
+
+| After | Job |
+|---|---|
+| 50 ms | Photo text |
+| 250 ms | Single freeze |
+| 500 ms | [Pump-down permission](2-operation.md#when-the-pc-is-silent) |
+| 1 s | No report from a board: code 82 |
+| 2.5 s | [Is the PC alive?](2-operation.md#when-the-pc-is-silent) |
+
+## Waits without a time limit
+
+| Address | Waits for | If it never comes |
+|---|---|---|
+| F5053 and other image routines | Port 150 bit 7 | No start, or a hang at the next picture command |
+| F25CD to F25F4 | End of a SCSI data transfer | Hangs until a SCSI bus reset |
+| F25FC to F260B | SCSI chip ready for the status byte | The same |
+
+The command bytes are collected by the SCSI chip itself, so the wait for them in V1.32 is gone. *[F: F22D7; N]*
+
+## Main routines
+
+| Address | Name | Purpose |
+|---|---|---|
+| F0175 | main | Start-up and main loop |
+| F003F | read_model_switch | S1 |
+| F22D7 | scsi_interrupt | Events of the SCSI chip |
+| F223D | scsi_serve | Handles one command from the PC |
+| F26B1 | scsi_dispatch | Chooses the command routine, 32 commands |
+| F29C7 | cdb_FA_bus_send_wait | Command FA |
+| F86D4 | bus_message | Handles one bus message, 76 types |
+| F583D | set_scan_mode | Ports 216 and 218 |
+| F5DB8 | photo_text | Text under the photo |
+| FAEA8 | bus_init | Bus start |
+| F8F5E | timed_jobs | See above |
+
+178 routines are named in [names.txt](tools/names.txt). The rest have only an address. The names of routines shared with V1.32 were taken over after comparing their code.
+
+## Tools
+
+They need Python with `unicorn` and `capstone`. Run them from the `tools` folder. They use the [V1.32 emulator](../../NM-image-processor/FIS-V1.32/tools) for the processor and the bus.
+
+```bash
+python3 scenarios314.py
+```
+
+```bash
+python3 scenarios314.py missing_25
+```
+
+How to make the listing again is in the [shared tools README](../../../Tools/README.md#disassemble-a-v50-program).
+
+**The pseudo-C is only a reading aid.** In 14 places Ghidra dropped a branch. They are marked `BRANCH LOST`. The listing is correct there.

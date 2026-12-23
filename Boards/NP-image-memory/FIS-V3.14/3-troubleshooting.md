@@ -1,0 +1,106 @@
+# Troubleshooting the FIS CPU V3.14
+
+For Filipe's NP board. **Nothing on this page has been tried on a microscope.** It follows from the firmware, the emulator and the drawings.
+
+> Switch the microscope off before unplugging boards or cables. The NP board has only low voltages. **Stay away from the HT boards and the oil tank**, see the [HT warning](../../BJ-high-voltage/HT-V1.21/README.md).
+
+## Symptoms
+
+| Symptom | Likely cause | Go to |
+|---|---|---|
+| PC does not find the microscope, bus LEDs never change | FIS is not running | [FIS does not start](#fis-does-not-start) |
+| PC does not find it, bus LEDs blink | SCSI address, cable, fuse, or a hung transfer | [SCSI](#scsi) |
+| PC finds it, but no value changes and nothing reacts | Bus stopped by a missing board | [Find the board](#find-the-board-that-stops-the-bus) |
+| SCSI error key 9, code **81** | Queue full: the bus is stopped | [Find the board](#find-the-board-that-stops-the-bus) |
+| SCSI error key 9, code **82** | A board did not report the new value within 1 s | [Code 82](#code-82) |
+| Everything stopped during use, for example when LV failed | A board died or lost its cable | [Find the board](#find-the-board-that-stops-the-bus) |
+| EVAC and VENT buttons do nothing after a PC crash | The panel is still switched off | Restart the software, or the microscope *[I]* |
+| Bus works, but the picture is wrong | Image part | [Image](#image) |
+| Strange behaviour after work on the NP board | S1 changed | [Switch S1](1-hardware.md#switch-s1) |
+
+## Find the board that stops the bus
+
+FIS needs AUTO, EOS, HT and EVAC. If one is missing, it repeats its search forever. *[E: `missing_*`]*
+
+**What you need:** a USB to RS485 adapter and a terminal program that shows hexadecimal. Set 9600 baud, 8 data bits, no parity, 1 stop bit. Connect it to pins 2 (A, D+) and 3 (B, D−) of NM6 or NM7, in parallel with the cable. **Only listen, do not send.** If you see nonsense, swap the two wires. [More and a decoder](../../../Communication/inter-board-bus/5-troubleshooting.md)
+
+**The real bus has extra `00` bytes** between these. They are left out here.
+
+| What repeats | Missing board |
+|---|---|
+| `FA FB 21` | **AUTO** (CD board, V50 processor) |
+| `FA FB 21 21 FB 22` | **EOS** (CD board) |
+| `FA FB 21 21 FB 22 22 FB 24` | **HT** (BJ board) |
+| `FA FB 21 21 FB 22 22 FB 24 24 FB 25` | **EVAC** (FH board) |
+| `... FB 25 25 FB 31`, then `FA` | **LV** (FP board). It was there earlier. Repair it, or reset FIS to run without it |
+| `25 24 22 21 20` over and over | None. **The bus is running** |
+| `31 25 24 22 21 20` over and over | None, and LV is present |
+| Nothing at all | FIS is not sending. See [below](#fis-does-not-start) |
+
+**Rule:** the last address after `FB`, just before the next `FA`, is the board that does not answer.
+
+> **This order is for V3.14 only.** The [V1.32 table](../../NM-image-processor/FIS-V1.32/3-troubleshooting.md#find-the-board-that-stops-the-bus) starts with EOS. With the wrong table you would look at the wrong board.
+
+Then check that board: its supply, its reset, its bus cable, its RS485 driver. A broken cable can hide all boards behind it.
+
+**A quick test without an adapter:** if the bus stopped during use and LV is a suspect, switch the microscope off, unplug LV from the bus and switch on. FIS starts without it. *[E: `optional_dies`]* This works only for optional boards.
+
+**The LEDs cannot replace the adapter.** A bus that searches makes them blink too.
+
+## Code 82
+
+The PC asked FIS to wait for a report, and none came within 1 s. Possible reasons:
+
+1. The board refused the command, for example because its conditions were not met.
+2. The board did it, but took longer.
+3. The board's main program hangs.
+4. The message was [lost](2-operation.md#restart-after-a-fault) on the bus.
+5. The bus is stopped. The queue then fills up too, and code 81 follows.
+6. **The message can never be confirmed.** FIS waits only for certain [message codes](4-firmware.md#fa-send-to-the-boards). For the others, code 82 comes even if the board answered. *[E: `fa_wait`]*
+
+How software 5.26 handles it: [PC to hardware](../../../Communication/pc-to-hardware/3-running.md).
+
+## FIS does not start
+
+Follow the [checks for this board](1-hardware.md#checks-without-the-program). The program adds this:
+
+- **Is it waiting for the image logic?** It stops at start-up until port 150 bit 7 (CPUENA, from U19) is 1. In this state there is no SCSI answer and nothing on the bus. *[F: F5053; E: `np_not_ready`]*
+- **Compare U20 and U21** with the [dumps](../../../Firmware/FFY00/NP). A 64 KB read must contain the 32 KB file in its upper half.
+
+## SCSI
+
+1. **Address:** the STATUS switch is read only when FIS starts. After a change, switch the microscope off and on. *[F: F217D]* It must differ from the PC's adapter, usually 7.
+2. **Fuse F1 (1 A)** supplies the terminator power of the cable. *[S: 52]*
+3. **Hung transfer:** if the PC was switched off or crashed during a transfer, FIS waits without a limit. The bus between the boards goes on. *[F: F25F4; E: `abort`]*
+   - **Restart the PC first.** A SCSI bus reset frees FIS, and most adapters send one when they start. *[E: `abort`; the adapter is I]*
+   - The first command after that can get a wrong answer: status 0 without data, or an old error. The next one is right. *[E: `abort`, `abort_waiting`]*
+   - If it does not help, switch the microscope off and on.
+4. **Damaged transfers:** the interrupt routine does nothing after a parity or phase error and does not make the chip ready again. *[F: F22D7]* So a bad cable could also end in a silent device. *[I]*
+5. The device must answer an inquiry with `JEOL    PCSEM`.
+
+## Debug text on NM2
+
+With **S1 switch 8 OFF** the program sends status text on the RS-232C connector NM2. *[F: F0B8C, F079E; E: `debug_text`]*
+
+| Text | Meaning |
+|---|---|
+| `Initialize` | The program has started and passed the processor, SCSI and serial set-up |
+| `timer6 timeout` | A command with the wait flag ended with code 82 |
+
+The other texts belong to the JSM-5900 family.
+
+**How to try it:** *[not tried]*
+
+1. Power off. Note all S1 positions. Set only switch 8 to OFF. **Do not touch switches 1 to 4.**
+2. Connect a USB to RS-232 adapter to NM2: pin 1 GND, pin 2 TXD (output of the board), pin 3 RXD. *[S: 49]* Use an adapter for RS-232 levels, not a TTL one.
+3. **Also link pin 4 (RTS) to pin 5 (CTS) on NM2.** The serial chip sends only while CTS is active. *[S: 49; the effect is I]*
+4. 9600 baud, 8 data bits, no parity, 1 stop bit. *[calculated: F: F0243, S: 49]* Lines end with CR only.
+5. Set the switch back afterwards.
+
+If `Initialize` appears, the processor, U19, U20, U21 and the memory work. That makes it a good first test of a "dead" board.
+
+## Image
+
+- `D2 00` draws a test picture in memory without the scan or the detector. If it is displayed correctly, image memory and display work. *[F: F52A2; that it separates the two is I]*
+- Live picture scrambled, saved one fine: [U35 and U36](../U35/README.md). Saved picture scrambled: [U33 and U34](../U33/README.md).
+- **Do not write to ports with `IO32.EXE` unless you know them.** Command DD can reach any port, including the ones that control the processor.

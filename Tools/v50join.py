@@ -4,7 +4,7 @@
   python3 v50join.py EVEN.bin ODD.bin [JOINED.bin]
   python3 v50join.py --again FIRST.bin SECOND.bin     compare two reads of one chip
 
-EVEN is the chip on D0-D7, ODD the chip on D8-D15. NP board: U20, U21. NM: U28, U31. CD: U22, U23.
+EVEN is the chip on D0-D7, ODD the chip on D8-D15. 32 KB files are joined too, with a warning. NP board: U20, U21. NM: U28, U31. CD: U22, U23.
 """
 import re, sys
 
@@ -38,12 +38,14 @@ def main(a):
         n = sum(p != q for p, q in zip(x, y)) + abs(len(x) - len(y))
         print('identical' if not n else '%d bytes differ: a contact or the chip is unreliable' % n); return n > 0
     e, o = (open(f, 'rb').read() for f in a[:2]); bad = 0
+    half = len(e) == len(o) == 32768
     for name, d in (('even', e), ('odd', o)):
-        faults = [] if len(d) == 65536 else ['size is %d, a 27C512 has 65536 bytes' % len(d)]
+        faults = [] if len(d) == 65536 or half else ['size is %d, a 27C512 has 65536 bytes' % len(d)]
         if len(set(d)) == 1: faults.append('empty, every byte is %02X' % d[0])
         elif d: faults += ['address line %s has no effect' % x for x in stuck(d)] + data_lines(d)
         bad += len(faults); print('%-5s %s' % (name, '; '.join(faults) or 'ok'))
     if len(e) != len(o) or not e: return 1
+    if half: print('NOTE  32 KB files: right for a 27C256. A 27C512 holds 64 KB, so then half of each chip is missing')
     j = bytes(b for p in zip(e, o) for b in p); s = start(j)
     if s is not None: print('start ok, jumps to %05X' % s)
     else:

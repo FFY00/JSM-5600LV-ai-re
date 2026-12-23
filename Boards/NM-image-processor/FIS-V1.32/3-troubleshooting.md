@@ -17,7 +17,7 @@
 | Values are displayed correctly, but every command is ignored | PC software does not match the firmware | [Software](#pc-software-that-does-not-match) |
 | All boards stop talking during use | A board died or lost power | [Find the board](#find-the-board-that-stops-the-bus) |
 | It works again only after a reset | An optional board dropped out, or an interrupted SCSI transfer | [Find the board](#find-the-board-that-stops-the-bus), [SCSI](#scsi) |
-| EVAC switch does nothing while the PC is on | PC does not answer the request | Close the PC program or switch the PC off, wait a second and press again *[I]* |
+| EVAC switch does nothing while the PC is on | The PC program sends command 02 but does not answer the request | Close the PC program or switch the PC off, wait a second and press again *[I]* |
 | Bus works, but no picture | NP board or its cable | [Image](#image) |
 
 ## Find the board that stops the bus
@@ -75,7 +75,7 @@ Expected result: values appear, but no command works.
 
 **This matters when replacing an NM board or changing the PC software.** The list in [compatibility.md](../../../compatibility.md) gives the software of the terminus machine as unknown. Another note in the original folder says 5.50 and 5.26 are compatible. That does not fit V1.32, unless that machine used other software.
 
-Filipe's machine uses 5.26 with **FIS V3.14**, which fits: 5.26 needs a newer FIS than V1.32. That V3.14 accepts `FA` is inferred until it is [dumped](../../NP-image-memory/FIS-V3.14/README.md#reading-u20-and-u21).
+Filipe's machine uses 5.26 with **FIS V3.14**, which fits: 5.26 needs a newer FIS than V1.32. V3.14 accepts `FA`, see [its commands](../../NP-image-memory/FIS-V3.14/4-firmware.md#fa-send-to-the-boards).
 
 ## Image
 

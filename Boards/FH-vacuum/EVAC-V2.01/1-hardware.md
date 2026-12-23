@@ -195,6 +195,44 @@ HT READY leaves the board on FH2 pins 3 and 2. It needs three things in hardware
 
 **Follow the rating printed at the fuse holder on the machine, and never fit a larger fuse on the strength of either document.** A fuse rated too high can let a fault run long enough to overheat a pump, transformer or the DP heater. If the holder marking and both documents disagree, stop and check the wiring before guessing.
 
+## Why the FH drivers overheat (Filipe's board)
+
+Filipe replaced U1, U3 and U5 because they were burning up. U1 drives V1/V2/V3, U3 drives V6/V7, U5 drives FT1/VV2/VV3/VV4; U11 (airlock, not fitted) was not replaced. The browned resistors are R9 (V1), R13 (V2), R5 (V5) and R2 (V8); V5 and V8 are the always-on valves that have no driver. All valve coils and V5/V8 run from +24V-CTRL.
+
+A low-side sink driver dissipates output current × its on-state drop, plus any inductive turn-off energy that is not clamped. So the ways to overheat, and how far each one fits the evidence:
+
+| Cause | Fits all three drivers? | Fits the always-on V5/V8 resistors? |
+|---|---|---|
+| **+24V-CTRL too high** — every coil draws more, every driver and series resistor dissipates more | Yes | **Yes** |
+| Lost or wrong common flyback (the clamp/COM return not tied to +24 V) — each turn-off spike is unclamped | Yes, worst on the busiest valves (V1, V2) | No — V5/V8 never switch, so no spike |
+| Shorted or low-resistance coil | One driver only | No |
+| Output half-on from a floating or weak MCU pin (e.g. pin 67 → U5) | One channel only | No |
+| Wrong driver seating or pin fit | The mis-fitted driver | No |
+| Normal warmth at full load | Warm, not failing | — |
+
+Because U1, U3 **and** U5 all failed, a shared cause is more likely than three separate coil shorts. The one cause that also explains the browned **always-on** V5/V8 resistors is **+24V-CTRL being too high**: a flyback fault or a single shorted coil would not heat valves that never switch. A weak pin-67 output could be an extra stress on U5 alone, on top of the shared cause. *[Inferred from the driver topology and the browning pattern. The +24 V value, the R2/R5/R9/R13 values and the clamp wiring must be read on the board and schematic sheets 45–46 to confirm.]*
+
+**Is the always-on V5/V8 heat normal?** A continuously energised solenoid with a dropping resistor runs warm by design, and some discoloration over decades is ordinary. It is a symptom only if the +24 V is above nominal or a resistor value has drifted — which is exactly what to measure. *[Inferred]*
+
+**Does TBD62308APG replace TD62308 here?** The TBD62308APG is the Toshiba DMOS successor to the bipolar TD62308 sink-driver family, sold as a pin-compatible upgrade. Its lower on-resistance should make it run **cooler** than the original at the same current, so the swap is more likely a response to the overheating than its cause. Two things to verify on the board, because each can cause this fault:
+- The common clamp pin (the flyback/COM return) must still be tied to +24V-CTRL. If the footprint or the fitted part leaves it open, every inductive turn-off is unclamped and the driver heats.
+- DMOS inputs are high-impedance, so a floating or weak MCU output can bias a channel partly on more easily than the original bipolar input, which needed base current. A weak U16 output (relevant given pin 67) is therefore more apt to leave an output half-on with the DMOS part.
+*[Inferred from the device families; the exact pinout, supply and clamp of both parts need the datasheets, which could not be opened here.]*
+
+### Checks for the overheating, power OFF first
+
+1. **Coil resistance** at each connector pair: V1 FH13 7/6, V2 9/8, V3 11/10, V6 13/12, V7 15/14, V5 5/4, V8 3/2; FT1 FH12 2/1, VV2 4/3, VV3 8/7, VV4 10/9. Compare like valves; an outlier-low or shorted coil is that driver's overload.
+2. **R2, R5, R9, R13** against the schematic; open or shifted value means they cooked.
+3. **Each driver socket's clamp/COM pin to +24V-CTRL**: must be continuous.
+4. **Driver seating**: the TBD62308APG fully home, the right way round, every pin in its socket.
+
+### A short, watched power-on
+
+1. Ground wires refitted, HT disabled (BJ1 out), S2-1 and S2-7 ON, cooling water running.
+2. Switch on and **measure +24V-CTRL** at a coil + terminal (or FH9 pins 6–8): expect about 24 V. **Above ~27 V, switch off — that is the shared cause.**
+3. In the first seconds, valves idle in DP BACK, feel the drivers and R2/R5. Any driver that heats fast with nothing switching, or any smell, means stop.
+4. Do not go on to a pump-down until the +24 V and the drivers are known good. Keep the cooling water on.
+
 ## Front panel connector FH4
 
 1 and 10 = 0 V, 2 VENT switch, 3 EVAC switch, 4 ALS switch, 5 LV switch, 6 VENT lamp, 7 EVAC lamp, 8 ALS lamp, 9 LV lamp. *[S: 45]*

@@ -46,7 +46,7 @@ All clear in the pictures.
 | CD U65, U75 | TR0101-004 5600, 8-SCAN, 1.00 | Yes | Same label, identical contents |
 | NP U33, U34 | PS00023 5600, FIS B, 1.01 | Yes | 1.00, other positions |
 | NP U35, U36 | PS00024 5600, FIS B, 1.01 | Yes | 1.00, other positions |
-| NP U70 | TR0101-003 5600, FIS FONT, 1.00 | Yes, but the first 216 bytes are doubtful | On U66 |
+| NP U70 | TR0101-003 5600, FIS FONT, 1.00 | Yes | On U66, identical contents |
 | NP U29, U65 | 10000B, 10002A. Start-up memories of the two large logic chips *[sheets 50, 51]* | No | Not on that board |
 | NP U67 | 10003A, on an XC95144XL logic chip | No | Not on that board |
 | CD GALs U19, U31, U34, U38, U49, U53 | PA00424A, 425, 426, 427A, 428A, 429 | No | Same labels |
@@ -54,7 +54,7 @@ All clear in the pictures.
 | CH U29, U34, U35 | PA00422B, PA00497B, PA00498C | Yes | 422A, 497A, 498A |
 | EF, EH | JV4.01 (EF IC4), B032, B3001. Others are partly hidden | Only JV4.01 | |
 
-**Still to dump: FH U16 again.** Half of its program is missing. NP U70 and CD U23 have a few doubtful bytes at the start, which matter less. See why each chip needs [a new read](Firmware/README.md#things-to-know).
+**Still to dump: FH U16 again.** Half of its program is missing. CD U23 has a few doubtful bytes at the start, in text only, which matters less. See why each chip needs [a new read](Firmware/README.md#things-to-know).
 
 ![EOS and V50-AUTO labels on the CD board](sem-ffy00-photos/cd-u17-u22-u23.jpg)
 

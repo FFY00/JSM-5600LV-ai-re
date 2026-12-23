@@ -13,7 +13,7 @@
 
 **The FIS CPU part of Filipe's board and its program: [FIS V3.14](FIS-V3.14/README.md).**
 
-**The section "The terminus board" below is only about that board.** Part numbers do not carry over. For example, U63 and U64 are memory on Filipe's board. Filipe's U20, U21, U33 to U36 and U70 are dumped, with [two known problems](../../Firmware/README.md#things-to-know). Labels: [photo page](../../sem-ffy00-photos.md#programmed-chips).
+**The section "The terminus board" below is only about that board.** Part numbers do not carry over. For example, U63 and U64 are memory on Filipe's board. Filipe's U20, U21, U33 to U36 and U70 are dumped, with no known problems. Labels: [photo page](../../sem-ffy00-photos.md#programmed-chips).
 
 ## Filipe's board: data chips
 

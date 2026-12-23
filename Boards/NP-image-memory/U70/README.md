@@ -8,30 +8,21 @@ Dump: [`FIS-FONT-NP-U70-V1.00-TR0101-003.bin`](../../../Firmware/FFY00/NP/FIS-FO
 
 ## Key findings
 
-1. **The dump has a bad start. Do not program a chip from it.** Data line D5 reads 1 in every one of the first 216 bytes (000–0D7). That makes 181 bytes wrong. *[D]*
-2. **The correct content is known anyway.** Codes 80–FF are the inverse of 00–7F, and that half was read cleanly. Rebuilding the first half from it gives exactly terminus' U66, byte for byte. *[D]*
+1. **The dump is good and the chip is fine.** The second read (2026-12-23) is identical to terminus' U66, byte for byte. *[D]*
+2. **Its two halves agree.** Codes 80–FF are the inverse of 00–7F everywhere. *[D]*
 3. **The size is right.** U70 is an M27C256B, which holds 32 KB, and the file has 32 KB. *[P, D]*
-4. **The likely cause is the reading, not the chip** *[I]*. One contact that starts to work partway through a read explains it. A second read settles it.
+4. **The first read was bad at the start.** That was the reading, not the chip, see [below](#the-first-read-was-bad). *[D]*
 5. **The schematic shows this exact board**, so the part and pin numbers below can be used directly. *[S: sheet 55]*
 
-## The bad start
+## The first read was bad
 
-![Codes 00 to 1F as read and rebuilt](bad-read.png)
+In the first read, data line D5 was 1 in all of the first 216 bytes (000–0D7), which made 181 bytes wrong. The second read has the right value in every one of them. *[D]* The likely cause is a contact in the programmer that started to work partway through the read. *[I]*
 
-The extra vertical line, third pixel from the left, is D5. It affects codes 00 to 1A: the micron marker pieces, the Greek letters, °, ♂, ♀ and "Pa". The normal letters and digits are fine.
+![Codes 00 to 1F in the first read, and the correct shapes](bad-read.png)
 
-| Fact | Mark |
-|---|---|
-| All 181 differences from terminus are the same: bit 5 is 1 instead of 0 | D |
-| Every byte up to 0D7 has bit 5 = 1. From 0DF on, every byte is right. 0D8–0DE should have it set anyway, so the fault ended somewhere in 0D8–0DF | D |
-| The end does not fall on a round address, which suits a fault that stopped in time better than a damaged block in the chip | I |
+The fault looks like an extra vertical line, third pixel from the left, in codes 00 to 1A: the micron marker pieces, the Greek letters, °, ♂, ♀ and "Pa". If the screen ever shows such lines in the micron marker or the µ, check pin 17 of U70, then the chip. *[I]*
 
-**To settle it:** clean the pins, seat the chip firmly in the programmer, choose **ST M27C256B**, and read it twice, taking it out in between. Then run the [check](#check-a-read).
-
-- **The new read is good:** the chip is fine. Nothing else to do.
-- **The same fault again, in another socket or programmer too:** the chip is failing. Program a new 27C256, 120 ns or faster, with [terminus' U66 file](../../../Firmware/terminus/NP/FIS-FONT-NP-U66-V1.00-TR0101-003.bin).
-
-**The screen can also tell, without taking the chip out.** If the chip itself had this fault, the micron marker and the µ would show a thin vertical line in each character cell. *[I, from the ROM content and the tables below]*
+If the chip has to be replaced, program a 27C256, 120 ns or faster, with the dump above.
 
 ## How this board reads the chip
 
@@ -52,7 +43,7 @@ CPU U1 ─> U19 ─codes─> character RAM U69 ─CD0–CD7─> font U70 ─8 bi
 | DQ1–DQ4 (11, 12, 13, 15) | D0–D3 | U71 pins 2, 3, 4, 5 |
 | DQ5–DQ8 (16, 17, 18, 19) | D4–D7 | U71 pins 10, 11, 12, 14 |
 
-*[S: sheets 51, 55]* The bad line D5 is DQ6, **pin 17**.
+*[S: sheets 51, 55]* D5, the line that failed in the first read, is DQ6, **pin 17**.
 
 | Signal | From | To | Sheet |
 |---|---|---|---|
@@ -77,7 +68,7 @@ The program contains the text tables known from V1.32. Addresses are positions i
 | Micron values, 1mm to 50nm, µ as code 12 | FD48F | All 14 identical |
 | Micron marker lengths, codes 00–07 | FD4FD | All 20 identical |
 
-So this machine draws its micron marker from the damaged part of the dump. How V3.14 writes to the character RAM has not been traced here. The routine addresses on the U66 page are V1.32 only.
+So this machine draws its micron marker from codes 00–07. How V3.14 writes to the character RAM has not been traced here. The routine addresses on the U66 page are V1.32 only.
 
 ## What a fault looks like
 
@@ -87,7 +78,7 @@ So this machine draws its micron marker from the damaged part of the dump. How V
 |---|---|
 | Every cell solid, spaces included | U70 missing, badly seated or without power (pin 28 +5 V, pin 14 ground) |
 | Same pixel column missing or always lit in every character | One line between U70 and U71, see the pin table. Third column from the left = pin 17 to U71 pin 11 |
-| The same, but only in the micron marker and special characters | U70 itself, the fault seen in the dump |
+| The same, but only in the micron marker and special characters | U70 itself, the fault seen in the first read |
 | Pixel rows doubled | U70 pins 10, 9, 8 from U32 |
 | Clean shapes but wrong characters, always the same swap | U70 pins 7 to 3, 25, 24, or U69 |
 | Text always inverted | U70 pin 21, or U69 pin 19 |
@@ -105,7 +96,7 @@ Needs only Python 3. The font's two halves check each other, so no second file i
 python3 check_font_dump.py ../../../Firmware/FFY00/NP/FIS-FONT-NP-U70-V1.00-TR0101-003.bin
 ```
 
-A good read has SHA-256 `78a8d4317a06deaf63ccb6cade053d7b8d7731bb005947303d0304f928d7e152`. The present file has `615e2758f0f8f02462984f406e86509c8a0efe7be052f1a587762d9dd70bd175`.
+A good read has SHA-256 `78a8d4317a06deaf63ccb6cade053d7b8d7731bb005947303d0304f928d7e152`. The present file has it.
 
 ## Marks
 

@@ -1102,7 +1102,7 @@ P:0136 scsi_temp # TEMP: one byte by hand
 P:0138 scsi_count_high # TCH
 P:013A scsi_count_middle # TCM
 P:013C scsi_count_low # TCL
-P:0150 status_in # bit 0 printer busy, bit 7 U19 ready
+P:0150 status_in # bit 0 printer busy, bit 7 image board ready
 P:0160 printer_start # bit 0. Also set back to 0 when the printer has finished
 P:0170 mag_code_nm11 # 8 bits
 P:0200 scsi_address_switch # STATUS switch
@@ -1121,7 +1121,7 @@ P:0224 dac_pixel_mask # always FF
 P:0228 dac_overlay_address
 P:022A dac_overlay_data # colours of text, cursor and background
 P:F800 v50_interrupt_control # end of interrupt 20, or 26 for interrupt 6
-P:F802 v50_interrupt_mask # 1 = off. Bit 0 tick, 1 bus sent, 2 NM12, 5 SCSI, 6 bus received, 7 frame
+P:F802 v50_interrupt_mask # 1 = off. Bit 0 tick, 1 bus sent, 2 not used, 5 SCSI, 6 bus received, 7 frame
 P:F808 v50_counter_0
 P:F80A v50_counter_1
 P:F80C v50_counter_2

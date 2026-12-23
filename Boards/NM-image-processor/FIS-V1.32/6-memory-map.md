@@ -433,7 +433,7 @@ Each has 4 bytes: new mark, number, value (low byte first). What they mean: [reg
 | 0138 | scsi_count_high TCH | scsi_data_phase, scsi_data_phase_long, scsi_init |
 | 013A | scsi_count_middle TCM | scsi_data_phase, scsi_data_phase_long, scsi_init |
 | 013C | scsi_count_low TCL | scsi_data_phase, scsi_data_phase_long, scsi_init |
-| 0150 | status_in bit 0 printer busy, bit 7 U19 ready | average_lut_build, cdb_D2_test_pattern, cdb_D3_fill_bank, cdb_E0_write_lut, cdb_E8_read_image and 5 more |
+| 0150 | status_in bit 0 printer busy, bit 7 image board ready | average_lut_build, cdb_D2_test_pattern, cdb_D3_fill_bank, cdb_E0_write_lut, cdb_E8_read_image and 5 more |
 | 0160 | printer_start bit 0. Also set back to 0 when the printer has finished | photo_start, photo_status_check |
 | 0170 | mag_code_nm11 8 bits | out_170_mag_code |
 | 0200 | scsi_address_switch STATUS switch | scsi_init |
@@ -452,7 +452,7 @@ Each has 4 bytes: new mark, number, value (low byte first). What they mean: [reg
 | 0228 | dac_overlay_address  | palette_init |
 | 022A | dac_overlay_data colours of text, cursor and background | palette_init |
 | F800 | v50_interrupt_control end of interrupt 20, or 26 for interrupt 6 | cpu_init_unused, freeze_pending_check, interrupt_controller_init, isr_F8_tick, isr_F9_bus_send and 8 more |
-| F802 | v50_interrupt_mask 1 = off. Bit 0 tick, 1 bus sent, 2 NM12, 5 SCSI, 6 bus received, 7 frame | bus_init, cpu_init_unused, enable_tick, frame_interrupt_off, frame_interrupt_on and 3 more |
+| F802 | v50_interrupt_mask 1 = off. Bit 0 tick, 1 bus sent, 2 not used, 5 SCSI, 6 bus received, 7 frame | bus_init, cpu_init_unused, enable_tick, frame_interrupt_off, frame_interrupt_on and 3 more |
 | F808 | v50_counter_0  | cpu_init_unused, timer0_init |
 | F80A | v50_counter_1  | cpu_init_unused, timer1_init |
 | F80C | v50_counter_2  | cpu_init_unused, timer2_init |

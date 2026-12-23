@@ -21,7 +21,7 @@ ADC U57 ─ averaging RAM U46, U47 ─┬─ image memory U37 (addressed through
 |---|---|---|---|
 | 1 | NP8 pins 3 and 1 to 2 | +5 V and −5 V | [PS2 to PS4 and filter AF](../AA-power-supply/3-regulators.md#af-filter-board) |
 | 2 | TM1 pin 2 to 1 | +5 V | Same |
-| 3 | +3.3 V at C140 | 3.3 V | Regulator U85 (MIC29150). Supplies the image memory |
+| 3 | +3.3 V at C140 | 3.3 V | Regulator U85 (MIC29150). Supplies the image memory U37 and probably U67 |
 | 4 | TP1 | The video, inverted, **half as large as at TP13 on DH**, because of 75 Ω at both ends of the cable *[S: 41, 53; C]* | NP5, cable from [DH12](../DH-video-control/README.md), U56, U55 |
 | 5 | TP2 | The video, upright | Filter, U49 |
 | 6 | TP3 | The same, raised by about 1.6 V *[C]* | U54, U90, U55 |
@@ -34,7 +34,7 @@ ADC U57 ─ averaging RAM U46, U47 ─┬─ image memory U37 (addressed through
 |---|---|
 | NP5, the video cable | R20 holds the input at 0 V. An even picture without detail, but text and scale bar stay *[S: 53, 54; I]* |
 | NP8, ±5 V analogue | The same. The digital part has its own +5 V on TM1 *[S: 53]* |
-| +3.3 V (U85) | Stored pictures bad, live picture good. Only U37 uses it *[S: 54, 55]* |
+| +3.3 V (U85) | Stored pictures bad. The live picture probably stays good, because it does not pass through the parts on this rail. The sheet shows only U37 on it. The level converter U67 is a 3.3 V type, so it very likely hangs on it too, but its supply pins are not drawn *[S: 54, 55; I]* |
 | NP7 | The picture output goes on, but the beam [only draws one horizontal line](../CH-scan-generator/circuits.md#at-power-on-and-when-something-is-missing) *[S: 36, 56; I]* |
 | NP2, mains sync | R62 holds the line high. Scans that wait for the mains stop. [More](FIS-V3.14/8-image-logic.md#what-a-failure-looks-like) *[S: 53; I]* |
 | The processor program | No picture: it fills the mixing table U46, U47 and the colours of U61 after every power-on *[S: 52, 54; I]* |

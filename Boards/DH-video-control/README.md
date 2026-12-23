@@ -16,7 +16,7 @@ Specimen → collector grid (from BH8) → scintillator (HV from the tank) → l
 |---|---|---|---|
 | DH12 | TP13 | NP5, the image | −4.0 |
 | DH13 | TP16 | CD11, automatic functions | −2.0 |
-| DH11 | TP12 | Option, or the ACU at AT13 | −2.0 |
+| DH11 | TP12 | Option, or the ACU at AT13. Sheet 39 says "FIS PK02180 Q2". That label is old: **Q2 on the FIS panel is now a 100 V mains outlet** *[S: 39, 48]* | −2.0 |
 | DH14 | TP17 | Photo recorder, older machines | −4.0 |
 
 **U30 is not in the path.** Its output goes to switch U33, and the common pin 13 of that half of U33 is not connected. A dead U30 changes nothing. *[S: 41]*
@@ -92,7 +92,7 @@ Settings 2 and 3 have the same value on the drawing. U31, which once served sett
 | DH18 backscatter TOPO | 75 Ω, then 1 kΩ | Diodes to ±5 V |
 | DH17 backscatter COMPO | 75 Ω, then 1 kΩ | Diodes to ±5 V |
 
-**DH12 to DH18 are RCA sockets that all fit each other.** A swapped plug gives no picture and does no harm. *[I]* Check the labels first.
+**DH11 to DH18 are RCA sockets that all fit each other.** A swapped plug gives no picture and does no harm. *[I]* Check the labels first.
 
 ## Detector unit DD
 

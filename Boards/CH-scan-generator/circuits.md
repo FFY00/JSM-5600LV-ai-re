@@ -87,10 +87,12 @@ Relay RY1 (TQ2) changes the ramp capacitor. C95, 0.01 µF, is always in circuit.
 
 1. TR1 charges the ramp capacitor with a constant current, set by the timing resistor. The voltage rises in a straight line from about 4 V.
 2. H-SYNC low resets timer U43. It discharges the capacitor through R76, 1.47 kΩ. R78 to +12 V holds the voltage just above 4 V while the capacitors C88 and C89 are in use.
-3. H-SYNC high lets the timer go, and the next line starts at 4 V.
+3. H-SYNC high cuts R78 off and lets the timer go. The timer goes on discharging until 4 V, then the next line starts.
+   - **SLOW3 and photo scans** (relay at rest) therefore always start at 4 V.
+   - **SLOW1 and SLOW2** (relay pulled) hold much lower, near 0.3 V, because R77 is then in series with R78. They start at 4 V only if H-SYNC is low for less than about 10 µs. A longer pulse gives a lower start. **Unknown** which is true: the length of the pulse is not on the drawings. Measure CH8 pin 8 and U30 pin 1.
 4. If no H-SYNC comes, the timer ends the ramp by itself at about 8 V and starts again. **So the horizontal ramp also runs without H-SYNC**, but not in step with the picture.
 
-U30 then takes 6 V away, so U30 pin 7 starts each line near −2 V. In EMP mode SCAN12 closes U48, the reference at U26 pin 1 falls from +3 to +1 V, and U30 takes away only 2 V.
+U30 then takes 6 V away, so U30 pin 7 starts near −2 V for a ramp that starts at 4 V. In EMP mode SCAN12 closes U48, the reference at U26 pin 1 falls from +3 to +1 V, and U30 takes away only 2 V.
 
 ## At power-on, and when something is missing
 

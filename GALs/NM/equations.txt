@@ -1,0 +1,66 @@
+== NM-U10-PA00430  (simple mode)
+!nNP_READ    = !nIORD & !nIO_2xx
+             # !nDMAAK_or_nMRD & IN13
+!nRD_200     = !ADR_a & !ADR_b & !ADR_c & !ADR_d & !ADR_e & !A1 & !ADR_f & !nIORD & IO_2xx & nDMAAK_or_nMRD
+!nINV19      = IN19
+!nWR_202     = !ADR_a & !ADR_b & !ADR_c & !ADR_d & !ADR_e & A1 & !ADR_f & !nIOWR & IO_2xx & nDMAAK_or_nMRD
+
+== NM-U14-PA00431  (simple mode)
+NOR_1_5      = !IN1 & !IN5
+BUF11        = IN11
+!nCAS_a      = CAS_TIMING & !LANE9
+             # !nREFRESH_CAS
+NAND_4_7     = !IN7
+             # !IN4
+OR_1_5       = IN1
+             # IN5
+!nCAS_b      = CAS_TIMING & !LANE6
+             # !nREFRESH_CAS
+
+== NM-U17-PA00432  (simple mode)
+!nOR_5_6     = IN6
+             # IN5
+!nREQ        = !IN2 & IN5 & IN8
+             # IN6 & !IN9
+
+== NM-U18-PA00433  (registered mode)
+RAS          = !nMEM_CYCLE
+             # !nREFRESH
+SYNC_OUT     := SYNC_IN
+nRAS_a       = nMEM_CYCLE & nREFRESH
+!nDRAM_OE    = !nMEM_CYCLE & !nREAD
+!nDRAM_WE    = !nMEM_CYCLE & !nWRITE
+!nINV5       = IN5
+ADDR_MUX     = !IN2 & !nMEM_CYCLE & !IN8
+             # !IN2 & !nREFRESH & !IN8
+nRAS_b       = nMEM_CYCLE & nREFRESH
+registers: clock CLK rising, outputs driven while nOE_REG is low
+
+== NM-U22-PA00434A  (simple mode)
+!nCS_71051   = nDMAAK & !A5 & !A4 & !A3 & !A2 & A1 & !A0 & A6 & IO_1xx
+             # nDMAAK & !A5 & !A4 & !A3 & !A2 & !A1 & A6 & IO_1xx
+!nWR_170     = nDMAAK & A5 & A4 & !A3 & !A2 & !A1 & !A0 & A6 & IO_1xx & !nIOWR
+!nWR_160     = nDMAAK & A5 & !A4 & !A3 & !A2 & !A1 & !A0 & A6 & IO_1xx & !nIOWR
+!nWR_100     = nDMAAK & !A5 & !A4 & !A3 & !A2 & !A1 & !A0 & !A6 & IO_1xx & !nIOWR
+!nRD_150     = nDMAAK & !A5 & A4 & !A3 & !A2 & !A1 & !A0 & A6 & IO_1xx & !nIORD
+!nCS_SCSI    = A5 & A4 & A3 & A2 & A1 & !A0 & !A6 & IO_1xx
+             # A5 & A3 & !A2 & !A6 & IO_1xx
+             # A5 & !A3 & !A6 & IO_1xx
+             # A5 & A3 & A2 & !A1 & !A6 & IO_1xx
+             # A5 & !A4 & A3 & A2 & A1 & !A6 & IO_1xx
+
+== NM-U25-PA00435  (simple mode)
+IO_1xx       = !A10 & !A11 & !A12 & !A13 & !A14 & A8 & !A15 & !A9
+IO_2xx       = !A10 & !A11 & !A12 & !A13 & !A14 & !A8 & !A15 & A9
+HIGH17       = 1
+
+== NM-U26-PA00436  (simple mode)
+VRAM_WINDOW  = A19 & !A18
+!nROM_CS     = A19 & A18 & A17_16_a & A17_16_b
+!nBUF_DIRECT = !nDMAAK & !LANE5 & LANE9
+             # nDMAAK & !nCS_SCSI
+!nINV11      = IN11
+!nINV6       = IN6
+!nBUF_SWAP   = !nDMAAK & LANE5 & !LANE9
+A19_BUF      = A19
+

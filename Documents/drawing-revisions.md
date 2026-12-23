@@ -39,7 +39,7 @@ Dates close to terminus' machine, so either is possible there: AC revision C (19
 |---|---|---|---|
 | 1, 2 AA | A | 1999-02-03 | Not found |
 | | B | 1999-12-27 | Connector A+1, signal of rotary pump 1 |
-| | C | 2000-04-25 | Wires W315 to NP TM1 and W105 to NP6, supply of the new NP board |
+| | C | 2000-04-25 | Supply of the new NP board: W315 to its TM1 (+5 V) and W105 to its NP8 (±5 V, analogue) |
 | | D | 2000-08-11 | Sheet 2: cable goes to CF13, not CF12 |
 | 6 AB | A | 1993-01-12 | Not found |
 | | B | 1995-04-25? | Not found |

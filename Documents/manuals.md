@@ -47,7 +47,21 @@ F4 (3 A) and F8 (5 A) are the same in both.
 
 *[2-11]* After pressing VENT, wait about 30 s before pulling out the stage. *[3-13]*
 
-**When the cooling water fails, the main power switches off by itself.** *[safety pages]* **After a water failure** let the water run for 5 minutes before starting again. *[3-5]*
+### If the cooling water fails
+
+> **⚠ Do not rely on the microscope switching itself off.** The manual says so in one place, but its own instructions and the drawings disagree. Nobody has tested it. **Switch it off yourself:** close the program, shut down the PC, MAIN POWER key to OFF. *[3-5]*
+
+| Source | What it says |
+|---|---|
+| Safety pages, "General cautions", PDF page 10 (page 7 in the JSM-5600 book, same words) | "the main power is shut down auto-matically" after a water failure. No model or option is named |
+| 3-5, what to do after a water failure | The PC still runs and shows COOLING WATER FAILURE. **You turn MAIN POWER off yourself,** so it was still on |
+| 3-117, troubleshooting | Lists a water failure as a reason why the *evacuation system* has no power |
+| 1-7, specifications | Only that a protection against water failure exists |
+| Drawings | Pumps, valves and DP heater lose their supply. The electronics, the PC outlets and the high voltage do not. [Details](../Hardware/power-on-and-interlocks.md) |
+
+**Most likely only the vacuum system stops,** and the safety page uses "main power" loosely. *[inferred]* The drawings also show **no flow switch**, only a thermostat, so the stop comes when the water circuit gets warm and not when the flow stops. *[S: 43]*
+
+After a water failure let the water run for 5 minutes before starting again. *[3-5]*
 
 ## Safety warnings that matter for the repair
 

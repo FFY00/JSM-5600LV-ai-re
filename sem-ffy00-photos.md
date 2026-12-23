@@ -51,10 +51,11 @@ All clear in the pictures.
 | NP U67 | 10003A, on an XC95144XL logic chip | No | Not on that board |
 | CD GALs U19, U31, U34, U38, U49, U53 | PA00424A, 425, 426, 427A, 428A, 429 | No | Same labels |
 | CD U7 | PA00423. Hidden by cables in the photo, read on the chip by Filipe (2026-12-23) | No | Same label |
-| CH U29, U34, U35 | PA00422B, PA00497B, PA00498C | [Bad reads](Firmware/README.md#things-to-know), read again | 422A, 497A, 498A |
+| CH U34, U35 | PA00497B, PA00498C | Yes | 497A, 498A |
+| CH U29 | PA00422B | [Bad read](Firmware/README.md#things-to-know), read again | 422A |
 | EF, EH | JV4.01 (EF IC4), B032, B3001. Others are partly hidden | Only JV4.01 | |
 
-**Still to dump: FH U16 again.** Half of its program is missing. The three CH logic chips, U29, U34 and U35, also need a new read. NP U70 and CD U23 have a few doubtful bytes at the start, which matter less. See why each chip needs [a new read](Firmware/README.md#things-to-know).
+**Still to dump: FH U16 again.** Half of its program is missing. The CH logic chip U29 also needs a new read. NP U70 and CD U23 have a few doubtful bytes at the start, which matter less. See why each chip needs [a new read](Firmware/README.md#things-to-know).
 
 ![EOS and V50-AUTO labels on the CD board](sem-ffy00-photos/cd-u17-u22-u23.jpg)
 

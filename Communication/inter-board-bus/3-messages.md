@@ -54,7 +54,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 23xx | bias fine, one step | PC | HT | 00 down, 01 up | 83nn | |
 | 3Dxx | move the image at an angle | PC | EOS | vvvv = degrees | 8E00, 8F00, 3DFF | |
 | 3DFF | image move ended | EOS | | | | |
-| 3Exx | how to change kV | PC | EOS, AUTO | 00 or 01 | 3E80, 3E81 | |
+| 3Exx | how to change kV | PC | EOS, AUTO | 00 or 01 | 3E80, 3E81 | after 3E01 AUTO's gun commands align only the filament |
 | 3E8x | kV change method set | EOS | | | | |
 | 47xx | blank the beam | PC | EOS | 00 unblank, 01 blank | 4702, 4704 | |
 | 4702 | beam on | EOS | AUTO | | | |
@@ -152,16 +152,22 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 03xx | bias fine | PC, AUTO | HT | nn | 83nn | |
 | 4000 | HT OFF | PC | HT | | 4002 | |
 | **4001** | HT ON, up to 30 kV | PC | HT | | 4004 | dangerous |
-| 4002 | HT is off | HT | EOS, AUTO | | | |
-| 4004 | HT is on | HT | EOS, AUTO | | | |
+| 4002 | HT is off | HT | EOS, AUTO | | | AUTO V2.05 also switches the LVSE relay off |
+| 4004 | HT is on | HT | EOS, AUTO | | | AUTO V2.05 also switches the LVSE relay on |
 | 40F2 | host: HT not permitted | PC | EVAC | | | only with S2-3 ON |
 | 40F4 | host: HT permitted | PC | EVAC | | | only with S2-3 ON |
-| 4101 | start gun alignment | PC | AUTO | | 4104, 4102 | HT also sends 4101, see 6180 |
+| 4101 | start full gun alignment | PC, HT | AUTO | | 4104, 4102 | HT sends it after 6180. Only the filament if 3E01 was sent before |
 | 4102 | gun alignment finished | AUTO | | | | |
 | 4104 | gun alignment started | AUTO | | | | |
-| 4191 | filament good, answer to 6190 | HT | | | | only V1.21 |
-| 41A1 | filament good, answer to 61A0 | HT | | | | only V1.21 |
-| 41B1 | filament good, answer to 61B0 | HT | | | | only V1.21 |
+| 4191 | start full gun alignment, answer to 6190 | HT, PC | AUTO | | V2.05: 4194, 4192 | from HT V1.21. AUTO V1.24 answers 4104, 4102 |
+| 41A1 | start filament alignment, answer to 61A0 | HT, PC | AUTO | | V2.05: 41A4, 41A2 | from HT V1.21. AUTO V1.24 runs the full alignment, answers 4104, 4102 |
+| 41B1 | start gun tilt and shift alignment, answer to 61B0 | HT, PC | AUTO | | V2.05: 41B4, 41B2 | from HT V1.21. AUTO V1.24 runs the full alignment, answers 4104, 4102 |
+| 4192 | gun alignment finished, after 4191 | AUTO | | | | only V2.05 |
+| 4194 | gun alignment started, after 4191 | AUTO | | | | only V2.05 |
+| 41A2 | filament alignment finished | AUTO | | | | only V2.05 |
+| 41A4 | filament alignment started | AUTO | | | | only V2.05 |
+| 41B2 | gun tilt and shift finished | AUTO | | | | only V2.05 |
+| 41B4 | gun tilt and shift started | AUTO | | | | only V2.05 |
 | 6100 | no filament current | HT | | | | |
 | 6101 | filament current present | HT | | | | |
 | 6180 | filament test | PC | HT | | 4101 or 61FF | |
@@ -173,6 +179,8 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 690x | collector voltage | PC | HT | 0 normal, 1 low | 6902, 6904 | only V1.21 |
 | 6902 | collector voltage normal | HT | | | | only V1.21 |
 | 6904 | collector voltage low | HT | | | | only V1.21 |
+| 6A0x | full gun alignment below 5 kV | PC | AUTO | 0 at 30 kV, 1 at 5 kV | 6A8x | only V2.05 |
+| 6A8x | setting for alignment below 5 kV | AUTO | | low digit = setting | | only V2.05 |
 | 7702 | tungsten filament | PC | HT | | | |
 | 7704 | LaB6 filament | PC | HT | | | |
 | 77C0 | LaB6 heating | HT | | 00nn progress, 01nn reached, 02nn accepted | | |
@@ -242,7 +250,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 77E1 | EVAC front panel on | PC, FIS | EVAC | | | FIS sends it when the PC falls silent |
 | **77F1** | force fault 41 or 42 | ? | EVAC | | 64nn | dangerous |
 | 77F2 | airlock step | ? | EVAC | | | |
-| 780x | stage type request | FIS, PC | EVAC | | 7880 + type | FIS sends 7800 once after start |
+| 780x | stage type request | FIS, PC | EVAC, AUTO | | 7880 + type | FIS sends 7800 once after start. 7804: AUTO V2.05 takes 12.5 mm off the Z sensor |
 | 788x | stage type | EVAC | | | | |
 | 78FF | stage type, at start-up | EVAC | | | | |
 
@@ -306,6 +314,10 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 5E02 | photo functions finished | AUTO | | | | same code as a request |
 | 5E04 | photo functions started | AUTO | | | | |
 | 6Bxx | line scan data | AUTO | | line, block, 16 samples | | 18 or more bytes |
+| 6E01 | dump of internal values | PC | AUTO | | 6Exx | only V1.24 |
+| 6E08 | last focus search curve | PC, AUTO | AUTO | 0001 = send it | 6E08 to 6E12 | only V2.05. 0004 start and 0002 end come from AUTO |
+| 6E09 | last stigmator search curve | PC, AUTO | AUTO | 0001 = send it | 6E08 to 6E12 | only V2.05. 0004 start and 0002 end come from AUTO |
+| 6E0A | last contrast search curve | PC, AUTO | AUTO | 0001 = send it | 6E08 to 6E12 | only V2.05. 0004 start and 0002 end come from AUTO |
 | 6Exx | dump of internal values | PC, AUTO | AUTO | | | |
 
 ## Calibration

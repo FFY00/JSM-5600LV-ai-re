@@ -68,13 +68,16 @@ The bus program changed in the same way as in FIS: no `00` after `F1`, 10 tries 
 | 6190, 61A0, 61B0, filament tests | Unknown | HT V1.21 answers 4191, 41A1, 41B1 |
 | 6900, 6901, collector voltage | Unknown | HT V1.21 answers 6902, 6904 |
 | 4304, 4310, 4311, 4322, 4324, venting | Ignored by LV V1.04 | LV V1.07 acts on them, answers 4312, 4314 |
+| 4191, 41A1, 41B1, gun alignment | AUTO V1.24 runs the full alignment for all, answers 4104, 4102 | AUTO V2.05: full, filament only, tilt and shift only. Each has its own answers |
+| 6A00, 6A01, full alignment below 5 kV | Unknown | AUTO V2.05: at 30 kV or at 5 kV |
+| 4002, 4004, HT off and on | AUTO V1.24 only notes it | AUTO V2.05 also switches the LVSE relay |
+| 6E08, 6E09, 6E0A with 0001, search curves | AUTO V1.24 has 6E01 instead | AUTO V2.05 |
+| 7804, stage type | Not known to AUTO V1.24 | AUTO V2.05 takes 12.5 mm off the Z sensor |
 | 4320, 4321, vent option | Unknown to EVAC V2.01 | EVAC V2.07 |
 
-*[E: [probe results](listings/probe), all 65,536 first words sent to each H8 program. EVAC V2.07 from its [own page](../../Boards/FH-vacuum/EVAC-V2.07/README.md)]*
+*[E: [probe results](listings/probe), all 65,536 first words sent to each H8 program. AUTO from the [V2.05 study](../../Boards/CD-electron-optics/V50-AUTO-V2.05/5-changes-from-v1.24.md); 6A0x, 4192, 41A2 and 6E08 also seen on the simulated bus here. EVAC V2.07 from its [own page](../../Boards/FH-vacuum/EVAC-V2.07/README.md)]*
 
-**Not compared yet:** which messages AUTO V2.05 and FIS V3.14 know that the old versions did not.
-
-**Mixed sets:** LV V1.07 waits for venting messages that EVAC V2.01 never sends. Its vent functions then do nothing. An old LV with a new EVAC never answers 4310 and 4311. How EVAC V2.07 reacts to that is in the missing half of the dump.
+**Mixed sets:** AUTO V1.24 with FIS V3.14 answers every gun alignment with 4102, but FIS waits for 41A2 and 41B2. The PC would not see the partial alignments end *[I]*. LV V1.07 waits for venting messages that EVAC V2.01 never sends. Its vent functions then do nothing. An old LV with a new EVAC never answers 4310 and 4311. How EVAC V2.07 reacts to that is in the missing half of the dump.
 
 ## EVAC V2.07
 

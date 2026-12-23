@@ -108,9 +108,10 @@ All of them still start correctly at power-on, because each board has its own re
 |---|---|---|
 | FH | U18, U20 PST518 with C19, C20 220 µF 10 V | S3. Also drops +24V-CTRL and HT READY |
 | CD, EOS | U1 PST518 with C4 47 µF 25 V | none |
-| CD, AUTO | U76 | none |
+| CD, AUTO | U76 PST518 with C1 47 µF 25 V | none |
 | BJ | R10 10 kΩ and C4 47 µF 25 V, no reset chip | none |
 | FP | R47 10 kΩ and C44 220 µF 10 V, no reset chip. [More](../Boards/FP-low-vacuum/LV-V1.07/1-hardware.md) | S1 |
+| AT, only with the accessory option | U41 PST518 with C105 47 µF 25 V *[S: 62]* | none |
 | NP | See [FIS hardware](../Boards/NP-image-memory/FIS-V3.14/1-hardware.md) | |
 
 **BJ depends on C4 alone, and FP on C44.** If that capacitor dries out, the reset at power-on gets too short, and the program may not start reliably. *[S: 15, 60; I]*

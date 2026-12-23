@@ -14,7 +14,7 @@ The parts of the LV system outside the FP board: the second rotary pump, the val
 | VV4 | Three-way pilot valve for VV1. On: joins VV1 to the vacuum line of RP1. Off: lets air into the drive of VV1. **With a poor vacuum in that line VV1 does not open** *[S: 57; effect I]* | FH12 10, 9 |
 | VV2 | Lets air into the chamber, through VV6 | FH12 4, 3 |
 | VV3 | Between the chamber and RP2, through the trap FT1 | FH12 8, 7, with a large capacitor across it |
-| VV5 | Air into RP2 when it stops | Mains, together with RP2 |
+| VV5 | Air into RP2 when it stops. Open without power, closed with power *[M: 2-13]* | Mains, together with RP2 |
 | VV6 | Motor needle valve, sets the pressure | FP1 |
 | FT1 | Foreline trap with a 60 W heater | FH12 2, 1 through RY3, and timer S2 |
 | RP2 | Second rotary pump | Relay RY2 in the box |
@@ -41,7 +41,7 @@ Mains from the main power unit (TM1) ─ breaker NB1, 15 A ─┬─ RY1 ─ fil
 | LV board has no power | RY1 pulled, mains after NF1, ±12 and +5 V on FP2 | Fuse [F4 of the main unit](../AA-power-supply/1-distribution.md) feeds A-4, the coil of RY1. Then NB1 |
 | RP2 does not run | RY4 and, 3 s later, RY2 pulled. Then F1 | The 24 V from FH10 3 and 2, then D2, R2 and C2. **RP2 does not need A-4 or RY1** |
 | RP2 runs, but its run signal is missing | RY5, coil in the RP2 return, contact to FH17 | Added in revision C (1997-10-16) |
-| Air enters RP2 all the time | F1 | With F1 blown, VV5 still works but RP2 stands still |
+| Air enters RP2 all the time | VV5 has no mains, because it is open without power: RY2 not pulled, its plug (cable W18), or its coil | **Not F1.** VV5 is fed before F1. With F1 blown VV5 still closes, but RP2 stands still *[S: 58; M: 2-13]* |
 | VV3 does not open | LV-box C1, R1, D1, the coil, and driver U5 on FH | See [below](#vv3-overloads-its-driver) |
 | FT1 stays cold | RY1, RY3 and timer S2 must all be on | |
 
@@ -82,7 +82,7 @@ RY5 shows that RP2 has mains voltage, not that the pump turns.
 | FH10 | RP2 and VV5 only. VV3 and the LV board still work |
 | A-4, F4 or RY1 | The LV board and the FT1 heater. RP2 and the valves still work |
 | +5 V of the LV board, or its processor in reset | Relay R51 drops and disconnects the needle valve motor. **VV6 stays where it is** |
-| FH plug FH12 | VV1 to VV4, FT1 and SL1 stay at rest. RP2 still runs |
+| FH plug FH12 | VV1 to VV4, FT1 and SL1 stay at rest. RP2 still gets its command through FH10, but the "VV5 monitor" and the VV1 position are lost, so [EVAC reports a fault](../FH-vacuum/EVAC-V2.01/3-troubleshooting.md) |
 
 *[S: 45, 46, 57, 58, 60; I]*
 

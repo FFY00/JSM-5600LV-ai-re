@@ -20,6 +20,7 @@
 | "Not found SEM" | No SCSI device calls itself `JEOL` | Is the microscope on, and was it on **before** the software? Then cable, terminator, SCSI address. The device should show in the start list of the SCSI card. Then the board with the FIS CPU: [NP](../../Boards/NP-image-memory/FIS-V3.14/README.md) in Filipe's machine, [NM](../../Boards/NM-image-processor/README.md) in terminus' |
 | Splash picture, then nothing after about 2 minutes | `SEMMGR32.EXE` was not ready within 120 s | Is a message box hidden behind the splash picture? Is an old `SEMMGR32.EXE` still running? End it and start again. **On Filipe's machine, also a [stopped bus](#the-start-takes-longer-than-2-minutes)** |
 | "Disconnected !!" during use | One poll failed. SCSI answers must come within 5 s. The main window is already gone when the box appears *[E: virtual-sem]* | Microscope power, SCSI cable, FIS CPU restarted (NP board in Filipe's machine). The software must be started again |
+| "Run-time error '70': Permission denied" when you add a recipe or a user | The Windows version does not allow [`SendKeys`](9-other-computers.md#what-stands-in-the-way-on-a-new-computer) | **HT may still be on.** End the program, then check HT on the console |
 
 ### The start takes longer than 2 minutes
 

@@ -70,6 +70,59 @@ These go to the serial port, not over the bus. Full protocol: [stage pages](../.
 | Stage Initialize, ALL | Far target, waits until nothing moves, `O-0.75 -0.75`, `e48.756`, then the middle position |
 | A target outside the limits | **Nothing, and no message** |
 
+## Gun window
+
+| Control | Sends | Note |
+|---|---|---|
+| Filament Heating, slider | `HT 01nn` | One click in the bar = 16 steps, one on the arrow = 1 |
+| Filament Heating, Auto | `61A0` | |
+| Alignment, Auto | `61B0` | **Refused while the load current (L.C.) is 0:** "Insufficient Filament Heating". Nothing is sent |
+| Auto Gun Control, Start | `6180`, with Full Auto and with Semi Auto | The choice Semi Auto sends `6A01` when you click it |
+| Tilt X, Tilt Y, Shift X, Shift Y | `EOS 04`, `06`, `05`, `07` and the new value | |
+| Set Bias, Coarse and Fine | `HT 2201`, `HT 2301` and a step | |
+| Set Bias, **Preset** | `HT 1F82` | Back to the stored bias of this kV |
+| Set Bias, **Store** | `HT 1F02`, and `VR1`, `VR2` of this kV in `gunbias.ini` | **Overwrites the table without asking.** Copy `gunbias.ini` first |
+| Filament, Vent and Evac | `EVAC 4301`, `4201` | The same as in the Sample window. **HT is not switched off first** |
+
+`61A0`, `61B0` and `6180` go to all boards. HT tests the filament and [then starts the AUTO board](../../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#who-sends-them). The beam is off (`EOS 5601`) and the picture stopped until AUTO reports the end.
+
+## Recipes
+
+Recipe in the toolbar. A recipe is a small text file with the settings of the moment, see [file formats](8-file-formats.md#user-files-and-recipes).
+
+**Three surprises when you press Execute:**
+
+1. **Focus, stigmator, contrast, brightness, fine shift, dynamic focus and scan rotation are always sent,** also with no box ticked. So a recipe changes your focus and stigmator every time.
+2. **The boxes do not belong to the recipe but to the user.** They stay as you last left them, for every recipe.
+3. **A recipe with vacuum mode LV sends `EVAC 4401` at once,** with HT on and without a question.
+
+| Box | Sends |
+|---|---|
+| Acc. Volt | `HT 00nn` |
+| Gun Alignment | `EOS 04`, `06`, `05`, `07` |
+| Vac. mode | `EVAC 4401` for LV |
+| Spotsize | `EOS 08` with the condenser value `CL`, not the spot number |
+| Signal | `EOS 4F`, contrast and brightness, then the scan again |
+| Mag | `EOS 0D` |
+| always | `EOS 09`, `4A`, `0C`, `10`, `14`, `0E`, `0F`, `0A`, `0B` |
+
+`5500` to all boards comes before and after.
+
+**JEOL's own recipes** (choose HV or LV instead of Custom). They are the same in 4.04. Useful as a first setting: *[files in `JEOL\RECIPE`]*
+
+| Specimen | kV | Spot | Mag | Signal | Vacuum |
+|---|---|---|---|---|---|
+| Biology | 5 | 20 | 200 | SEI | HV |
+| Polymer, Powder | 10 | 20 | 200 | SEI | HV |
+| Ceramics, Particle, Metal fracture | 15 | 15 | 200 | SEI | HV |
+| Mineral with EDS | 15 | 40 | 200 | SEI | HV |
+| Metal with EDS | 20 | 40 | 500 | SEI | HV |
+| Not conducting, uncoated | 1 | 25 | 200 | SEI | HV |
+| LV Biology, Ceramics, Polymer, Textile | 15 | 40 | 200 | SHADOW | 30 Pa |
+| LV EDS | 20 | 40 | 500 | SHADOW | 30 Pa |
+
+Their stigmator and focus values come from JEOL's own microscope. **Correct focus and stigmator by hand afterwards.**
+
 ## How the program measures
 
 **Length = pixels × 200 µm ÷ displayed magnification,** on a picture 640 pixels wide. *[E: discs of known size at X35: 40 pixels gave 229 µm]* The scale bar uses the same rule. So:
@@ -100,4 +153,4 @@ The scan, freeze, magnification, automatic, vent, evacuate and HT buttons send t
 
 ## Not tried
 
-The gun window (automatic heating and alignment), recipes, low vacuum pressure control, quad images, video printer, and everything that needs a real picture.
+Low vacuum pressure control, quad images, video printer, and everything that needs a real picture.

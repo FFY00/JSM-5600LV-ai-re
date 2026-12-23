@@ -36,6 +36,16 @@ F4 (3 A) and F8 (5 A) are the same in both.
 
 **In a very cold room** the rotary pump can draw too much current and its protector stops it. *[3-2]* The motor is hot right after that. *[3-6]*
 
+**If the rotary pump does not start** *[3-7]*: key OFF, check room temperature and water, then **press the manual reset button on the pump** and start again. It is on the side of the motor housing, on the left when you look at the end with the oil gauge. If it still does not start, the fuse is probably blown. The LV has two such pumps, so check both *[inferred]*. A tripped protector does not explain the [2022 failure](../sem-ffy00-history.md#the-video-of-2022-12-11), where a pump signal was present until the shutdown.
+
+| Lamp | Flashing | On |
+|---|---|---|
+| VENT | Air is being let in | At air pressure |
+| EVAC | Pumping | Ready |
+| Both | [Rotary pump failure](#alarms) | |
+
+*[2-11]* After pressing VENT, wait about 30 s before pulling out the stage. *[3-13]*
+
 **After a water failure** let the water run for 5 minutes before starting again. *[3-5]*
 
 ## Safety warnings that matter for the repair
@@ -52,12 +62,31 @@ F4 (3 A) and F8 (5 A) are the same in both.
 |---|---|
 | DP HEATER FAULT | Call JEOL. The heater test is below |
 | COOLING WATER FAILURE | Check the water, run it for 5 minutes, restart |
-| RP FAULT | Call JEOL. Both lamps flash. Thermal protector or fuse |
+| RP FAULT | Call JEOL. Both lamps flash. Thermal protector or fuse. The protector has a [reset button on the pump](#starting-and-stopping) |
 | VALVE CONTROL FAILURE | Two causes. The automatic pressure search did not finish in 5 minutes, or the needle valve locked during the search. After a lock, closing the message frees the valve and the pressure ends at about 100 Pa (800 µm orifice) or 250 Pa (400 µm). *[3-61]* |
 
 What they really mean inside is on the [vacuum](../Boards/FH-vacuum/README.md), [low vacuum](../Boards/FP-low-vacuum/README.md) and [PC message](../Software/5.26/3-messages-and-troubleshooting.md) pages.
 
 **Causes the manual gives for slow or no pump-down:** loose parts, wet or gassing specimen, twisted or dirty O-rings, torn O-rings, a freshly cleaned Wehnelt, too little or old pump oil, broken diffusion pump heater or blown fuse. *[3-117]*
+
+## Bad picture
+
+What the manual lists, shortened. *[3-118, 3-119]*
+
+| Picture | Causes to check |
+|---|---|
+| None | HT off, signal not SEI, contrast and brightness, gun not aligned, filament heating too low, objective aperture off centre, filament broken |
+| Not sharp | Astigmatism, spot size too large, gun not aligned, specimen tilted, kV too low, aperture foil old, column dirty |
+| Noise or distortion | Specimen charging, spot size too small, wrong kV, specimen or parts loose, magnetic field, load current changing, aperture foil old, column dirty, **scintillator worn** |
+
+Astigmatism that comes back after every correction means a worn aperture foil or a dirty column. *[3-46]*
+
+**Aligning the gun by hand,** when the automatic does not work *[3-39]*:
+
+1. Tilt and shift X and Y to the middle.
+2. Heating just below the orange area. Adjust **tilt** for the brightest picture.
+3. Heating to the left end, then slowly up. Near the middle there is a first, short bright peak. Go on until the brightness no longer rises, then **a little back**. More only shortens the life of the filament.
+4. For spot sizes above 50 also: *Tools, Lens Reset*, then **shift**, then **tilt** for the brightest picture. Repeat a few times.
 
 ## Pump-down
 
@@ -121,7 +150,7 @@ The chart is a general JEOL one. It names no model.
 
 ## Settings for normal use
 
-**Load current to expect** at correct filament heating *[3-36 to 3-42]*:
+**Load current to expect** at correct filament heating *[3-41]*:
 
 | kV | 15 to 30 | 10 | 5 | 2.5 to 3 | 1.5 to 2 | 1 |
 |---|---|---|---|---|---|---|

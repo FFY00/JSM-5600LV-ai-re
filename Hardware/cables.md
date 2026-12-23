@@ -69,7 +69,7 @@ More about RS485: [bus wiring](../Communication/inter-board-bus/1-wiring.md).
 | From | To | Carries |
 |---|---|---|
 | DH12 | NP5 | Video for the picture |
-| DH13 | CD11 | Video for the automatic functions |
+| DH13 | CD11 | Video for the automatic functions: 2 RD signal, 1 BN shield. **Pin 3 stays empty.** Before revision A of sheet 39 (1998-02-05) the signal wire was orange and on pin 3, which is not connected on CD. With such a cable the automatic functions get no picture *[S: 22, 39; effect I]* |
 | NP7 | CH8 | Scan timing, 10 wires |
 | CH3 | CF1 | Scan: 5 GN and 4 RD horizontal, 3 WE and 2 BK vertical, 1 BN shield |
 | CH2 | CE6 | Wobbler and autofocus: 5 GN, 4 RD, 3 WE, 2 BK, 1 BN |

@@ -48,6 +48,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | DH9 pins 3 and 1 | Printed "0V" on 42 | Wiring on 42, and 71 | **+5 V and −5 V** |
 | FH6 source | 44: "CD4" | 43, 48: NM7 | NM7 |
 | Reset + and − | BJ14, BJ15 on 15 | FH5 on 44, CD2 on 18 | Pin 3 is + |
+| Video at CD11 | 39 as printed: pin 3, orange | 39 revision A, by hand: pin 2, red. 22: pin 2, and 3 not connected | Pin 2 |
 | RP1 signal | 1: contact of RY5 on pins 2 and 1, white wire on 3 | 44: FH16 needs 3 and 2 | 3 and 2 |
 | BJ13 | 12: terminator | 57: cable to FP6 | LV machine: cable |
 | Bus cables at FH and BJ | 5: BJ13 to FH6, FH7 to the desk | 12, 43, 48: NM7 to FH6, FH7 to BJ12 | 12, 43, 48. FH6 and FH7 are joined on the board, and so are BJ12 and BJ13, so both ways work electrically. The end of the bus still needs its terminator |

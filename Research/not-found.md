@@ -61,3 +61,8 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Repair reports on a JSM-5600 in German, French, Spanish, Italian, Russian or Korean | Models with repair, fault, vacuum, forum | 2026-12-23 | Nothing beyond the [mailing list](owners-and-repairs.md) |
 | Any description of JEOL's bus between the boards | JEOL and the models 5000 to 6500 with RS-485, serial bus, token, board names, firmware, repair, patents, in English, Japanese, German, French, Russian, Chinese | 2026-12-23 | [Nothing](communication.md) |
 | Somebody who recorded that bus, or the SCSI link of a relative | Logic analyser, sniff, capture, SEM32.DLL, SEMMGR, JSM-6360 to 6510, hobby forums | 2026-12-23 | Only the [known recording](communication.md#other-peoples-protocol-notes) of a JSM-5600 |
+| Arduino or other simple reader for XC17S chips | XC17, Arduino, dump, sketch, GitHub, forums | 2026-12-23 | [We wrote one](fis-and-imaging.md#u29-and-u65) |
+| Boards PP02182, PP02183, FIS: repairs, descriptions, patents | The numbers, frame integration, image memory, models 5800 to 6400, in English, Japanese, German | 2026-12-23 | Nothing |
+| Digital image capture fitted to a JSM-5600 | Scan generator, frame grabber, retrofit, FPGA, in English, Japanese, German | 2026-12-23 | [Devices for other models](fis-and-imaging.md#capturing-the-image-without-fis) |
+| Measured speed of an MB89352 | The number with speed, benchmark, X68000 | 2026-12-23 | Nothing |
+| Full data sheet of the MP8775 converter | Exar, Micro Power Systems, data sheet sites | 2026-12-23 | Sites refuse automatic reading. Search text only |

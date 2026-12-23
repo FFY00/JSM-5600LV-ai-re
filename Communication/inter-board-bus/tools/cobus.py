@@ -28,6 +28,12 @@ def load(name, path):
 fis = load('fisemu', os.path.join(B, 'NM-image-processor/FIS-V1.32/tools/fisemu.py'))
 auto = load('auto_board', os.path.join(B, 'CD-electron-optics/V50-AUTO-V1.24/tools/board.py'))
 
+def auto205():
+    a, b = (open(os.path.join(FW, 'FFY00/CD/V50-AUTO-CD-%s-V2.05-TR0105-002.bin' % u), 'rb').read() for u in ('U22', 'U23'))
+    r = bytearray(len(a) * 2); r[0::2] = a; r[1::2] = b
+    return bytes(r)
+
+
 S1_PORT = 0x302
 def fis314():
     """FIS V3.14, NP board U20 (even bytes) and U21: 64 KB at F0000."""
@@ -127,7 +133,7 @@ class V50:
         s.reset()
     def reset(s):
         keep = fis.rom
-        fis.rom = {'FIS132': keep, 'FIS314': fis314}.get(s.name, auto.image)
+        fis.rom = {'FIS132': keep, 'FIS314': fis314, 'AUTO205': auto205}.get(s.name, auto.image)
         try: s.m = fis.Machine() if s.name.startswith('FIS') else AutoCore()
         finally: fis.rom = keep
         if s.name == 'FIS314': s.m.ports[S1_PORT] = 2          # switch S1 as on Filipe's board: model 5600
@@ -186,7 +192,7 @@ class Tap:
 
 class Wire:
     def __init__(s, *names):
-        s.nodes = {n: V50(n) if n in ('FIS132', 'FIS314', 'AUTO124') else H8Node(n) for n in names}
+        s.nodes = {n: V50(n) if n in ('FIS132', 'FIS314', 'AUTO124', 'AUTO205') else H8Node(n) for n in names}
         s.k = 0; s.line = 1; s.tap = Tap(); s.fights = []; s.hurt = None; s.hits = 0; s.down = {}
         s.overlap = []
     now = property(lambda s: s.k * Q)

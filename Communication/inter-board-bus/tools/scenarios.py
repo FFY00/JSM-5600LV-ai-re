@@ -13,7 +13,7 @@ P = lambda *a: print(*a, flush=True)
 BASE = ('FIS132', 'AUTO124')
 OLD = BASE + ('EOS123', 'HT118', 'EVAC201')                 # terminus' versions
 NEW = BASE + ('EOS134', 'HT121', 'EVAC201')                 # Filipe's, EVAC V2.01 in place of the bad dump
-FFY = ('FIS314', 'AUTO124', 'EOS134', 'HT121', 'EVAC201')    # Filipe's FIS as well. AUTO and EVAC still the old ones
+FFY = ('FIS314', 'AUTO205', 'EOS134', 'HT121', 'EVAC201')    # Filipe's. EVAC V2.01 in place of the bad V2.07 dump
 W = None
 
 
@@ -88,7 +88,7 @@ def start_filipe():
     w = wire(*NEW, 'LV107', secs=14)
     f = next(t for t, b, who in w.tap.out if b == 0xFD); P(text(w, f - .02, f + .1)); P(decoded(w, f, 14)); P(rounds(w, 12.5))
 def start_ffy00():
-    """Power-on with Filipe's FIS V3.14, EOS, HT and LV. AUTO V1.24 and EVAC V2.01 in place of V2.05 and V2.07."""
+    """Power-on with Filipe's FIS V3.14, AUTO V2.05, EOS, HT and LV. EVAC V2.01 in place of V2.07."""
     w = wire(*FFY, 'LV107', secs=14)
     f = next(t for t, b, who in w.tap.out if b == 0xFD); P(text(w, f - .02, f + .1)); P(decoded(w, 0, 14)); P(rounds(w, 12.5))
     P('drivers of two boards on at the same time after the log-in:', sum(o[0] > f for o in w.overlap))
@@ -173,7 +173,7 @@ def damaged_fis():
     w = wire(*OLD, secs=13); st = hurt_once(w, 'FIS', 3); t = w.now
     pc(w, 0x6F, 0x22); w.run(.5); P(text(w, t, t + .5)); P(decoded(w, t))
     P('drivers of several boards on at once:', [(round(a, 4), who, 'fight' if x else 'same level') for a, b, who, x in w.overlap if a > t])
-TESTS = {'EVAC': (0x64, 0xFF), 'HT': (0x02, 0x55), 'EOS': (0x47, 0x00), 'FIS': (0x6F, 0x77), 'AUTO': (0x4B, 0x80)}
+TESTS = {'EVAC': (0x64, 0xFF), 'HT': (0x02, 0x55), 'EOS': (0x47, 0x00), 'FIS': (0x6F, 0x77), 'AUTO': (0x59, 0x00)}
 def _repeats(sender, boards, n=12):
     'A two-byte message of this sender is damaged for every board, n times. How often is it repeated?'
     w = wire(*boards, secs=13); q, bad = TESTS[sender], Counter(); seen = []
@@ -202,6 +202,9 @@ def repeats_eos():
 def repeats_fis():
     """FIS's message is damaged for all boards, both versions."""
     _repeats('FIS', OLD); _repeats('FIS', FFY)
+def repeats_auto():
+    """AUTO's message is damaged for all boards, both versions."""
+    _repeats('AUTO', OLD); _repeats('AUTO', FFY)
 def ffy00_one_deaf():
     """FIS V3.14: only one board hears the message badly."""
     one_deaf_refuses(FFY)

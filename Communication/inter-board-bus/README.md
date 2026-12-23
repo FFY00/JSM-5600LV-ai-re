@@ -45,7 +45,7 @@ The circuit boards of the microscope talk over one shared RS485 line. This is th
 1. **One missing board stops everything.** Without EOS, HT, AUTO or EVAC the bus never starts. *[F: F1FD3; E: `missing_*`]*
 2. **An optional board that dies later also stops everything**, until it comes back or FIS is reset. *[E: `optional_dies`]*
 3. **The bus shows which board is missing.** The last address after `FB` before the pattern repeats. See the [table](5-troubleshooting.md#find-the-missing-board).
-4. **A message damaged for all boards is lost without a trace if an H8 board (EOS, HT, EVAC, LV, ACU) sent it.** **Filipe's FIS V3.14 loses its own in the same way**, only V1.32 repeats them. The refusals collide, and these programs ignore a garbled refusal. In the simulation 60 of 60 messages from EOS, HT and EVAC were lost, 12 of 12 from FIS V3.14, and none of 12 from FIS V1.32. *[F: HT V1.18 1340–13A6, FIS V1.32 F840D–F842B, FIS V3.14 FA4A7–FA4BC; E: `repeats_*`]* How often a message is damaged on a real cable is not known.
+4. **A message damaged for all boards is lost without a trace if an H8 board (EOS, HT, EVAC, LV, ACU) sent it.** **Filipe's FIS V3.14 and AUTO V2.05 lose theirs in the same way.** Only the old FIS V1.32 and AUTO V1.24 repeat them. The refusals collide, and these programs ignore a garbled refusal. In the simulation 60 of 60 messages from EOS, HT and EVAC were lost, 24 of 24 from FIS V3.14 and AUTO V2.05, and none of 24 from the old two. *[F: HT V1.18 1340–13A6, FIS V1.32 F840D–F842B, FIS V3.14 FA4A7–FA4BC; E: `repeats_*`]* How often a message is damaged on a real cable is not known.
 5. **A hung AUTO processor blocks the bus.** It keeps answering, but refuses every message after about 40. FIS then repeats the same message for ever. *[E: `hung_auto`, `ffy00_hung_auto`]*
 6. **A long message is skipped by boards with a small buffer, without a refusal.** EVAC takes 4 bytes at most. *[F: 8860; E: `long_message`]*
 7. **JEOL's + and − are the opposite of the usual A and B.** Pin 2 is A, pin 3 is B. *[S: 15, 19, 21, 44, 59, 62]*
@@ -63,13 +63,12 @@ The circuit boards of the microscope talk over one shared RS485 line. This is th
 
 **Nothing here has been measured on a microscope.** The simulation runs the real programs of up to seven boards, but the wire is ideal: no reflections, no noise, and if two drivers fight, the 0 wins. The speed of the two V50 processors is approximate, so times can be off by some percent.
 
-**What was compared:** FIS V1.32 and V3.14, AUTO V1.24, EOS V1.23 and V1.34, HT V1.18 and V1.21, EVAC V2.01, LV V1.04 and V1.07, ACU V1.08. EVAC V2.07 only as far as its [incomplete dump](4-versions.md#evac-v207) allows.
+**What was compared:** FIS V1.32 and V3.14, AUTO V1.24 and V2.05, EOS V1.23 and V1.34, HT V1.18 and V1.21, EVAC V2.01, LV V1.04 and V1.07, ACU V1.08. EVAC V2.07 only as far as its [incomplete dump](4-versions.md#evac-v207) allows.
 
 ## Open questions
 
 | Question | What settles it |
 |---|---|
-| Does AUTO V2.05 in Filipe's machine run the bus like V1.24? | A dump of CD U22 and U23, or a recording |
 | Where is the terminator when an LV board is fitted? | Look for a resistor on the plugs of FP6 and FP7. Power off, measure pin 2 to pin 3 |
 | How often are messages refused in practice? | Count `F9` in a long recording |
 | Which board is not needed at 23, 30 and 33? | A recording from a machine with that option |

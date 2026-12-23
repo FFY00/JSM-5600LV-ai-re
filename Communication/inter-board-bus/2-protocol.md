@@ -24,7 +24,7 @@ The values F0, F2, F3, F4, F5 and FC in the listings are states of the bus progr
 
 - **The order runs down the log-in list.** With FIS V1.32 the usual five boards take turns as 25, 21, 24, 22, 20. With all options it is 32, 31, 25, 21, 24, 22, 20. **With FIS V3.14 it is 25, 24, 22, 21, 20**, with LV 31 in front. *[E: `start_terminus`, `start_ffy00`]*
 - **At most one message per turn.** A board with several messages needs several rounds.
-- **If nobody reacts to the turn,** FIS V1.32 and AUTO say it 3 times, 37.5 ms apart. FIS V3.14 and the H8 boards say it 10 times, 17 to 19 ms apart. Then they send `FA`. *[E: `optional_dies`, `ffy00_optional_dies`, `fis_resets`]*
+- **If nobody reacts to the turn,** FIS V1.32 and AUTO V1.24 say it 3 times, 37.5 ms apart. FIS V3.14, AUTO V2.05 and the H8 boards say it 10 times, 17 to 19 ms apart. Then they send `FA`. *[E: `optional_dies`, `ffy00_optional_dies`, `fis_resets`]*
 
 | Boards | A quiet round *[E: `round_time`]* |
 |---|---|
@@ -41,7 +41,7 @@ F1  length  data ...  checksum
 ```
 
 - **Length** is the number of data bytes. Length, data and checksum add up to 0 (lowest 8 bits).
-- **FIS V1.32 and AUTO V1.24 put a `00` between `F1` and the length.** FIS V3.14 does not. It does not count. The other boards ignore it. *[F: EVAC 84FC; E]*
+- **FIS V1.32 and AUTO V1.24 put a `00` between `F1` and the length.** FIS V3.14 and AUTO V2.05 do not. It does not count. The other boards ignore it. *[F: EVAC 84FC; E]*
 - **The first two data bytes say what it is.** Words are sent high byte first. See [3-messages.md](3-messages.md).
 - **There is no destination and no receipt.** Silence means accepted.
 
@@ -63,13 +63,13 @@ A board sends `F9` if the checksum is wrong or its waiting room is nearly full.
 | Sender | What it does after `F9` |
 |---|---|
 | FIS V1.32, AUTO V1.24 | Repeats at once, **without any limit** |
-| FIS V3.14, EOS, HT, EVAC, LV, ACU | Passes the turn on and repeats when its next turn comes, also without a limit |
+| FIS V3.14, AUTO V2.05, EOS, HT, EVAC, LV, ACU | Passes the turn on and repeats when its next turn comes, also without a limit |
 
 *[E: `one_deaf_refuses`, `ffy00_one_deaf`, `ffy00_hung_auto`]*
 
 **Two weak points:**
 
-- **If several boards refuse together, their `F9` bytes collide** and arrive as garbage. FIS V1.32 and AUTO V1.24 take any garbage at that moment as a refusal. FIS V3.14 and the H8 boards ignore it, and the message is lost. *[F: FIS V1.32 F840D–F842B, FIS V3.14 FA4A7–FA4BC, HT V1.18 1340–13A6; E: `repeats_*`]*
+- **If several boards refuse together, their `F9` bytes collide** and arrive as garbage. FIS V1.32 and AUTO V1.24 take any garbage at that moment as a refusal. FIS V3.14, AUTO V2.05 and the H8 boards ignore it, and the message is lost. If the `F9` bytes came cleanly one after the other, FIS V3.14 would restart the log-in and repeat the message *[E: `refused_message` in the [FIS V3.14 study](../../Boards/NP-image-memory/FIS-V3.14/README.md)]*. In the simulation here they always collided. *[F: FIS V1.32 F840D–F842B, FIS V3.14 FA4A7–FA4BC, AUTO V2.05 F94FF–F9514, HT V1.18 1340–13A6; E: `repeats_*`]*
 - **A repeated message can be carried out twice.** All boards hear it again. A board skips the copy only if it follows at once. A copy that comes after other turns is taken as new. *[F: state F2; E: `one_deaf_refuses`, `ffy00_one_deaf`: AUTO and EOS answer the same request twice]*
 
 ## Start and log-in
@@ -130,9 +130,9 @@ The programs measure all waiting times in characters of 1.04 ms.
 | Wait | Characters (hexadecimal) | Firmware |
 |---|---|---|
 | For a refusal, after a message | about 0B | all |
-| For the next board, FIS V1.32 and AUTO | 1F, 3 times | F8046, F962A |
+| For the next board, FIS V1.32 and AUTO V1.24 | 1F, 3 times | F8046, F962A |
 | For the next board, H8 boards | 0C, 10 times | HT V1.18 0F04 |
-| For the next board, FIS V3.14 | 0B, 10 times | FAC64, FA9C1 |
+| For the next board, FIS V3.14 and AUTO V2.05 | 0B, 10 times | FAC64, FA9C1; F947E, F91DF |
 | Silence before `FA`, H8 boards | about 65 (101 characters) | HT V1.18 0F04 |
 
 ## Where it is in the firmware
@@ -142,6 +142,7 @@ The programs measure all waiting times in characters of 1.04 ms.
 | FIS V1.32 | F89AB | F8046 | F83DA | in F83DA |
 | FIS V3.14 | FAEA8 | FA94E | FA488 | FA853 |
 | AUTO V1.24 | FA0C2 | F962A | F99B8 | in F99B8 |
+| AUTO V2.05 | F9BA2 | F916E | F94E0 | F98AB |
 | EOS V1.23 | 1208 | 12C4 | 16E2 | 1AC8, 1B72 |
 | EOS V1.34 | 1222 | 12DE | 16FC | 1AE8, 1B9C |
 | HT V1.18 | 0E48 | 0F04 | 1322 | 1708, 17B2 |
@@ -152,4 +153,4 @@ The programs measure all waiting times in characters of 1.04 ms.
 | LV V1.07 | 0DBC | 0E78 | 1296 | in 1296 |
 | ACU V1.08 | 0E6E | 0F2A | 1348 | in 1348 |
 
-FIS V1.32 and AUTO V1.24 have the same bus program, apart from the port numbers. The H8 boards share another one. **FIS V3.14 works like the H8 boards:** same waits, repeats and treatment of garbled refusals.
+FIS V1.32 and AUTO V1.24 have the same bus program, apart from the port numbers. The H8 boards share another one. **FIS V3.14 and AUTO V2.05 share a third one that works like that of the H8 boards:** same waits, repeats and treatment of garbled refusals.

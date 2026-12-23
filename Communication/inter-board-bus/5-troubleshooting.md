@@ -112,12 +112,12 @@ Then check that board: supply, reset, processor, and at last its driver chip ADM
 | Optional board missing at start | Nothing special. It is not in the list | Works without it |
 | Optional board dies later | Its address 3 times (V3.14: 10 times), then up to 9 short log-ins `FA 20 22 ...` (V3.14: `FA 20 21 ...`) in 1 s, then the search repeats | When it returns, or after a FIS reset |
 | A board restarts | The same, then a full search. 2.7 s for EVAC | By itself |
-| FIS restarts | `20` ten times, or 3 times if AUTO says it (V3.14), then only `FA` for about 5 s, then a normal start | By itself |
+| FIS restarts | `20` ten times (3 times if AUTO V1.24 says it), then only `FA` for about 5 s, then a normal start | By itself |
 | FIS dead or unplugged | Only `FA`, never `FB` | No |
 | AUTO program hangs | One message and `F9`, over and over. Every 15 ms with V1.32, every round with V3.14 | No. Reset the CD board |
 | Message damaged for one board | One `F9`, then the message again, at once or a round later | By itself |
-| Message damaged for all, sent by FIS V1.32 or AUTO | Garbage instead of `F9`, the message again at once | By itself |
-| Message damaged for all, sent by FIS V3.14 or an H8 board | Garbage, then the next turn | **The message is lost** |
+| Message damaged for all, sent by FIS V1.32 or AUTO V1.24 | Garbage instead of `F9`, the message again at once | By itself |
+| Message damaged for all, sent by FIS V3.14, AUTO V2.05 or an H8 board | Garbage, then the next turn | **The message is lost** |
 | Message too long for a board | Nothing | That board ignores it |
 
 *[E: scenarios of the same kind in [scenarios.txt](listings/scenarios.txt)]*

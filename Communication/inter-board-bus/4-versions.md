@@ -1,26 +1,26 @@
 # Versions
 
-Addresses, speed and message format are the same in all versions that could be read. **Old and new boards of these versions can be mixed on the bus.** Mixing them was simulated: EOS V1.34, HT V1.21 and LV V1.07 log in and run with EVAC V2.01 and AUTO V1.24, with FIS V1.32 and with FIS V3.14. *[E: `start_filipe`, `start_ffy00`]* Whether they also understand each other's messages is a different question, see below.
+Addresses, speed and message format are the same in all versions that could be read. **Old and new boards of these versions can be mixed on the bus.** Mixing them was simulated: EOS V1.34, HT V1.21 and LV V1.07 log in and run with EVAC V2.01, both with FIS V1.32 and AUTO V1.24 and with FIS V3.14 and AUTO V2.05. *[E: `start_filipe`, `start_ffy00`]* Whether they also understand each other's messages is a different question, see below.
 
 ## The two known sets
 
 | Board | terminus | Filipe (FFY00) |
 |---|---|---|
 | FIS, master | V1.32, on NM (PP02181-4) | V3.14, on NP (PP02183-1) |
-| AUTO | V1.24 | **V2.05, not dumped** |
+| AUTO | V1.24 | **V2.05** |
 | EOS | V1.23 | V1.34 |
 | HT | V1.18 | V1.21 |
 | EVAC | V2.01 | V2.07, [half of the dump is missing](#evac-v207) |
 | LV | V1.04 | V1.07 |
 | ACU (AT board) | V1.08 | No AT board |
 | Boards on the bus | 7 | 6 |
-| Quiet round | 38 ms | 33 ms *[E: `start_ffy00`, with the old AUTO and EVAC]* |
+| Quiet round | 38 ms | 33 ms *[E: `start_ffy00`, with EVAC V2.01]* |
 
 Filipe's machine has no NM board. Its NP board does both jobs. Sheets 48 to 56 of the schematics show this kind of board: the FIS processor (U1), its bus driver (U17) and the connectors NM6 and NM7 are all on it. *[S: 49, 50; the labels were read on photos of the board]*
 
 ## FIS V1.32 and V3.14
 
-Both were run with the other boards. For V3.14 these were EOS V1.34, HT V1.21, LV V1.07, and AUTO V1.24 and EVAC V2.01 in place of Filipe's own. *[E: `ffy00_*`, `start_ffy00`]*
+Both were run with the other boards. For V3.14 these were AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07, and EVAC V2.01 in place of Filipe's V2.07. *[E: `ffy00_*`, `start_ffy00`]*
 
 | | V1.32 (terminus) | V3.14 (Filipe) |
 |---|---|---|
@@ -32,7 +32,7 @@ Both were run with the other boards. For V3.14 these were EOS V1.34, HT V1.21, L
 | After garbled refusals | Repeats | **Message lost** *[F: FA4A7–FA4BC; E: `repeats_fis`, 12 of 12]* |
 | No reaction to the turn | 3 tries | 10 tries |
 | AUTO hangs | Only the repeats are on the bus | The other boards still get turns, but AUTO refuses every message |
-| Optional board dies | Bus stops until it returns or FIS is reset | The same |
+| Optional board dies | Bus stops until it returns or FIS is reset | The same. It runs again about 2 s after the board returns |
 | Room for short messages | | About 42 |
 | 4280 from EVAC without a PC | FIS sends 4201 after 0.5 s | The same |
 | PC silent for 2.5 s | FIS sends 77E1 | The same |
@@ -42,7 +42,11 @@ Both were run with the other boards. For V3.14 these were EOS V1.34, HT V1.21, L
 
 **V3.14 also fits other microscope models.** Switches 1 to 4 of S1 on the NP board choose the model. For models 5900, 5901 and 5950 it needs only AUTO on this bus. The column is then reached through connector NM12. **Filipe's S1 is set to 5600.** Set to one of those three by mistake, FIS would not wait for EOS, HT and EVAC. *[F: F003F, port 302, F0011; P]*
 
-**Still inferred for Filipe's machine:** how AUTO V2.05 behaves, and the missing half of EVAC V2.07. *[I]*
+## AUTO V1.24 and V2.05
+
+The bus program changed in the same way as in FIS: no `00` after `F1`, 10 tries for the next board, a repeat only at its next turn, and a message is lost after garbled refusals. *[F: F916E, F94E0; E: `repeats_auto`, 12 of 12]* **V2.05 can also block the bus.** If its main program hangs, it refuses every message after about 42. *[E: `ffy00_hung_auto`]*
+
+**Still inferred for Filipe's machine:** the missing half of EVAC V2.07. V2.01 took its place in the simulation. *[I]*
 
 ## Bus program of the H8 boards
 
@@ -67,6 +71,8 @@ Both were run with the other boards. For V3.14 these were EOS V1.34, HT V1.21, L
 | 4320, 4321, vent option | Unknown to EVAC V2.01 | EVAC V2.07 |
 
 *[E: [probe results](listings/probe), all 65,536 first words sent to each H8 program. EVAC V2.07 from its [own page](../../Boards/FH-vacuum/EVAC-V2.07/README.md)]*
+
+**Not compared yet:** which messages AUTO V2.05 and FIS V3.14 know that the old versions did not.
 
 **Mixed sets:** LV V1.07 waits for venting messages that EVAC V2.01 never sends. Its vent functions then do nothing. An old LV with a new EVAC never answers 4310 and 4311. How EVAC V2.07 reacts to that is in the missing half of the dump.
 

@@ -89,6 +89,7 @@ Vacuum diagnosis first, then the analogue baselines and the logic/timing checks.
 
 | Check | Settles / helps | Tool |
 |---|---|---|
+| **Measure +39 V on BJ first, with HT still off** — black lead to `TM1` on BJ (not `TM2`), red to `BJ4` pin 8 (or `BJ5` pin 2). **Good: 37.5 to 41 V. Above 42 V: do not switch HT on** — a drifting or shorted +39 V regulator can run the filament supply hard over and burn every filament (a real fault on another 5600LV). Steps and the shorted-regulator diagnostic (`BJ7` pin 8 input, 43–53 V no-load) are on the [board page](Boards/BJ-high-voltage/HT-V1.21/README.md#measure-39-v-before-the-first-ht-on) | Catches a bad +39 V rail before it can damage filaments | Multimeter, BJ board only |
 | **BJ `TP1`–`TP7` at 5, 15 and 30 kV** (TP1 is also readable with HT off); do the bias motors reach position within the 2 s a kV change takes (TP5/TP2 still moving after 2 s?); does the filament monitor light `LD3` at low settings; load current `TP7` | The HT baseline — the most useful HT record | Multimeter, BJ board only |
 | **Confirm CE `TP3/TP4/TP16`** at kV if not already captured in Stage B | Lens-current baseline under HT | Multimeter |
 | **EOS demagnetise ramp** — focus after a kV change, with and without it (`3E01`); and which way X/Y move the image | EOS ramp and axis-sign questions | Watch the screen |

@@ -1,0 +1,219 @@
+# Automatic functions
+
+All numbers after a register, setting or message are hexadecimal, unless a unit follows. Lens and video settings go from 000 to FFF. Times are emulator estimates.
+
+## How every function runs
+
+```mermaid
+sequenceDiagram
+  participant PC
+  participant V50
+  participant EOS
+  PC->>V50: xx01, start
+  V50->>EOS: 5D01, asks for the outputs
+  EOS->>V50: 5D04
+  V50->>PC: xx04, started
+  Note over V50: scan, sample, change, repeat
+  V50->>EOS: 5D00, gives the outputs back
+  EOS->>V50: 5D02
+  V50->>EOS: 89, 90, 95, 96: new values
+  V50->>PC: xx02, finished
+```
+
+The order of the last messages varies a little. *[F: E09FC, E0A6E, EF6F6; E: `acb`, `afd`, `gun`]*
+
+| Message | Function | Emulator time |
+|---|---|---|
+| 5201 | ACB, contrast and brightness | 2.3 s |
+| 5301 | AFD, focus | 8 s the first time, then about 5 s |
+| 5401 | ASD, stigmator | 2.4 s |
+| 4101, 4191 | [Full gun alignment](#gun-alignment) | 36 s |
+| 41A1 | Filament only | 12 s |
+| 41B1 | Gun tilt and shift only | 32 s |
+
+### When a function is skipped
+
+The program checks these before it starts. If one fails, it sends xx02 without xx04. *[F: E08D8, E09AC]*
+
+- HT is on: the last 40xx was not 4000 or 4002.
+- No kV change is going on: the last 47xx was not 4701 or 4704.
+- No line scan is going on (59xx).
+- EOS answered 5D01 with 5D04. The V50 looks 4096 times, about 0.2 s in the emulator.
+
+### Chains
+
+Message 55 chooses extra steps. *[F: E0AE6, E0B60, EF6F6; E: `acb_around_focus`, `after_kv`]*
+
+| Bits in 55xx | Effect |
+|---|---|
+| 80 | Focus also does contrast and brightness, before and after |
+| 10, 20, 30 | Stigmator is combined with focus or contrast |
+| 04 | After a kV change: focus |
+| 08 | After a kV change: contrast and brightness |
+| 0C | After a kV change: both. Sends 5F04 and 5F02 |
+
+After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS (beam on again). **If the beam is still blanked after that, it runs nothing and sends only 5F02.** V1.24 started anyway. After 3E01 V2.05 still starts anyway. *[F: EF6F6, EF830; E: `after_kv_blanked`]* Message 5E01, 5E02 or 5E03 runs a chain once. *[F: EF980]*
+
+## Which signals are supported
+
+| Signal (4F) | Focus | Stigmator | Contrast and brightness |
+|---|---|---|---|
+| 00 SEI | Yes | Yes | Yes |
+| 01 PMT, second setting | BEI method | Yes | Own method |
+| 02 Backscatter TOPO | BEI method | Yes | Own method |
+| 03, 04 Backscatter COMPO | BEI method | Yes | Own method |
+| 07, 0A, 0B, 10–13, 15 | BEI method | Yes | Yes |
+| **0C, 17 LVSE, low vacuum detector** | BEI method for low vacuum | Yes | Own method. **New** |
+| 05, 06, 08, 09, 0D–0F, 14, 16 | **Nothing** | **Nothing** | **Nothing** |
+
+*[F: jump tables at E3836, E7A8E, E74A9; E: `signal_05`, `lvse`, `backscatter`]*. The BEI focus method for signals 02 to 15 depends on the vacuum mode: 4402 high vacuum, 4404 low vacuum. Signal 01 always uses the high vacuum method. *[F: E3836; the meaning of 44 is from [HT](../../BJ-high-voltage/HT-V1.21/4-firmware.md)]* The signal names are from [EOS](../EOS-V1.34/2-operation.md#detectors-contrast-and-brightness).
+
+## ACB, contrast and brightness
+
+*[F: E73C1, E7119, E6EE1, E6BD0, E6AFD, E6A4B; E: `acb`]*
+
+1. Measure once. If the average is within 10 counts of its target and the contrast within 7, only do step 4.
+2. Set brightness to 680. Raise contrast from 180 to FFF in steps of 40, until the picture's peak-to-peak value reaches its target. If it never does, other methods are tried.
+3. Find the brightness that gives the target average, by halving the range 000–FFF, at most 20 times.
+4. Fine contrast, ±100 in steps of 10. Fine brightness, ±100.
+5. Send 9500 (contrast) and 9600 (brightness).
+
+**Targets.** Message 1Bcb chooses one of nine levels, from −4 to +4, for contrast (c) and brightness (b). Each digit is C, D, E, F, 0, 1, 2, 3, 4 for −4 to +4. The normal level is 0. On the A/D scale (00–FF) these are the start-up values for SEI: *[F: EC216, E4216, tables at 0040:0082 and 0040:005E]*
+
+| Level | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 |
+|---|---|---|---|---|---|---|---|---|---|
+| Peak-to-peak | 16 | 1D | 24 | 2B | 32 | 39 | 40 | 47 | 4E |
+| Average | B0 | A4 | 98 | 8C | 80 | 74 | 68 | 5C | 50 |
+
+A brighter level has a lower number, which fits the inverted A/D input. Backscatter signals have their own tables. The PC can move the middle value with 1E0D. *[F: E3EC4]*
+
+**Low vacuum detector (0C, 17).** Contrast is raised from 600 to E00 while brightness steps down from 6A4. Then fine brightness, fine contrast and fine brightness again. *[F: E7446, E6F7F, E7033; E: `lvse`]*
+
+For SEI, contrast is the PMT high voltage and the video gain stays at 400. *[F: E39FA]*
+
+## AFD, focus
+
+The sharpness score is the sum of the distances between each sample and a **stored reference level**. More detail gives a higher score. *[F: E2286, E2302]*
+
+**First time after power-up:** quick contrast, then the whole objective range from 666 to FFF. The step is 8 below 800 and 10 above. It stops after five falling scores. Then a finer search and ACB. Only 8900 (objective) is sent. *[F: EBA7A, EFA3A; E: `afd`]*
+
+**After that**, the search range depends on what changed. *[F: EBA7A]*
+
+| Change since the last focus | Search |
+|---|---|
+| Objective setting moved less than 3 | Finest |
+| Moved 3–4, or magnification or condenser changed | Medium |
+| Moved 5–7 | Fast focus coil, then medium |
+| Moved 8 or more, kV changed, low contrast | Full, by magnification and working distance |
+| Z sensor and EOS (1F00) disagree by 6 mm or more, or one is out of range | Full |
+
+The fine search does not use the objective lens. It uses the **fast focus coil** (AFC, lens board address 08), because that reacts faster (I). It then moves the objective so that the coil returns to its middle. One objective step equals about 23 to 28 coil steps, depending on the working distance. *[F: E2E10, E2040]* Both 9000 (coil) and 8900 (objective) are sent.
+
+A separate, wider search was planned for a sensor out of range, but a comparison error makes it unreachable. *[F: EBB97–EBBAD]*
+
+The magnification limits of the full search are codes 42 (×2000) and 72 (×70,000). *[F: EB8E6; D: `_MAG.DAT`]*
+
+## ASD, stigmator
+
+*[F: E791A, E781C, EE2BA; E: `asd`, `asd_own_start`]*
+
+Unchanged from V1.24.
+
+1. Take the start value from a table of 8 kV ranges × 7 working distance ranges. **The present setting is not used.** An empty entry counts as 800.
+2. Try a 6 × 6 grid around it: X and Y from −A0 to +A0 in steps of 40.
+3. Set the best pair and send 8A00 and 8B00.
+
+- There is no finer search. The result is always one of the 36 grid points, so it can be up to half a step (20) off.
+- It does not focus. Focus first.
+- The PC loads the table with 1F06. It is empty after power-up. *[F: EE24E]*
+
+| Table | Ranges |
+|---|---|
+| kV | 30–26, 25–21, 20–16, 15–11, 10–6, 5–1.1, 1.0–0.6, 0.5 or less |
+| Working distance, mm | 0–7, 8–14, 15–19, 20–29, 30–37, 38–44, 45–60 |
+
+## Gun alignment
+
+*[F: EC860, E9D50, E95E6, E8E1A, E922E, E7BF0; E: `gun`, `gun_4191`, `gun_filament`, `gun_align`]*
+
+V2.05 has three commands. V1.24 ran the full alignment for all of them.
+
+| Command | Does | Answers |
+|---|---|---|
+| 4101, 4191 | Everything: tilt, shift, filament | 4104, 4102; 4194, 4192 |
+| 41A1 | Filament only | 41A4, 41A2 |
+| 41B1 | Tilt and shift only, then ACB | 41B4, 41B2 |
+
+### Who sends them
+
+The PC does not send 41xx. It asks the HT board to test the filament. The HT board's "filament is good" message is what starts this program.
+
+```mermaid
+sequenceDiagram
+  participant PC
+  participant HT
+  participant V50
+  PC->>HT: 6180, 61A0 or 61B0
+  alt filament has current
+    HT->>V50: 4101, 41A1 or 41B1
+    V50->>PC: 41x4 started, 41x2 finished
+  else no current
+    HT->>PC: 61FF, and nothing is started
+  end
+```
+
+*[[HT V1.21](../../BJ-high-voltage/HT-V1.21/2-operation.md#filament-test-61xx); PC functions StartAGC, StartAFS and StartAGA in `SEM32.DLL`, D: 10002EBC, 10003047, 1000315A]*
+
+### The model name in the PC decides
+
+**After 3E01 all of these commands do only the filament. Tilt and shift are never searched.** They still report "finished". *[F: E9D50; E: `gun_model_5610`]*
+
+PC software 5.26 sends 3E00 or 3E01 once, at start-up. It is meant for EOS, but every board hears it. The choice comes from `Type` in the section `[System]` of `sem.ini`: *[D: `SEM32.DLL` 1002A157; checked by running its start-up with each name]*
+
+| Type | Sent | Gun alignment |
+|---|---|---|
+| JSM-5600 | 3E00 | Complete |
+| JSM-5500, **JSM-5610**, JSM-5510 | 3E01 | **Filament only** |
+
+**The disc in this project installs `Type=JSM-5610`.** Filipe's microscope is a JSM-5600LV whose lens board has gun alignment, so check this line on the PC. The same message changes [how EOS ramps the lenses at a kV change](../EOS-V1.34/2-operation.md#changing-kv).
+
+### Steps of the full alignment
+
+1. Change the kV if needed, see below. Give the bus back, send the kV code, wait for 4702 for up to about 4 s, take the bus again.
+2. Filament setting C8, condenser 369, gun tilt and shift to the middle (80).
+3. **Tilt:** a 16 × 16 grid over the whole range, then two finer 8 × 8 grids, then single lines. Lowest A/D average (brightest picture) wins.
+4. **Shift:** condenser 065, then lines in X, Y and X again.
+5. **Filament:** lowered from C8 by 2, 47 times, down to 6C. The program picks the saturation point from the brightness curve.
+6. Back to the old kV. Sends 5B04, then 84, 86 (tilt X, Y), 85, 87 (shift X, Y), brightness, contrast and condenser.
+
+41A1 does step 5 with condenser 297, followed by ACB. 41B1 does steps 3 and 4 with the filament left as it is, then step 6 and ACB. *[F: E94DA, E99DC]*
+
+### Which kV it uses
+
+| Command | Set kV is 5 kV or more | Set kV is below 5 kV |
+|---|---|---|
+| 4101, 4191 with 6A00 (start value) | **30 kV** | **30 kV** |
+| 4101, 4191 with 6A01 | Stays | 5 kV (code 19) |
+| 41A1, 41B1, and all after 3E01 | Stays | 5 kV |
+
+Afterwards it goes back to the old kV. *[F: E95E6, E94DA, E99DC; E: `gun`, `gun_5kv`, `gun_filament`]* PC software 5.26 sends 6A00 at start-up. It takes the value from `AGCTYPE` in `seminfo.ini`, normally 0. *[D: start-up list line 335 in the [PC link](../../../Communication/pc-to-hardware/listings/start-up-5.26.txt)]*
+
+### Stop and failure
+
+**A message equal to 5B01 stops the gun alignment.** *[F: E86C4, start value of 0040:019E]*
+
+If there is no beam, it still finishes, and sends whatever values came out. In the emulator the tilt went to 0F, near the end of its range. *[E: `gun_no_beam`]*
+
+## Working distance from the Z sensor
+
+The main loop samples the Z sensor all the time and sends **3Fxx**, the distance in mm, when it changes. *[F: EA48A, EA75E; E: `working_distance`]*
+
+| A/D code (hex) | 20 or less | 40 | 60 | 80 | A0 | C0 | FF |
+|---|---|---|---|---|---|---|---|
+| Distance, mm | 0 | 48 | 37 | 27 | 17 | 6 | 0 |
+
+Usable readings are limited to 5–48 mm. A reading outside the sensor's range gives 0. **7801, 7802 or 7803 makes the program use a fixed 20 mm for its own searches.** New: 7804 uses the sensor and subtracts 12.5 mm. *[F: EA584, EA6BA; E: `z_offset`]* This is not the distance that EOS sends as 1F00, which is calculated from the lens current.
+
+## Line scan
+
+5901 starts it. The program sends 5904, then blocks of 16 samples as 6Bxx messages, 40 blocks for each line, then 5902. *[F: ECB02, F1FA4; E: `line_scan`]* Automatic functions are refused meanwhile.

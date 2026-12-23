@@ -2,7 +2,7 @@
 
 What the second processor on the EOS I/O board does, how it can fail, and what to measure. It runs automatic focus (AFD), stigmator (ASD), contrast and brightness (ACB) and electron gun alignment. It does this by scanning the beam itself, sampling the picture, and changing lens and video settings until the picture is best.
 
-The firmware is one program split over two EPROMs: [U22](../../../Firmware/terminus/CD/V50-AUTO-CD-U22-V1.24-TR0101-002.bin) holds the even bytes and [U23](../../../Firmware/terminus/CD/V50-AUTO-CD-U23-V1.24-TR0101-002.bin) the odd bytes. The dump is from the terminus set. No other version is in the project, and **Filipe's microscope has V2.05** (label TR0105-002), which has not been dumped. The program calls itself `JSM-5600 AUTO FUNCTION CPU BOARD`, `16 JUN 1999`, and answers a version request with `EF21 0102 0499 0616`: 1.24, 1999-06-16. *[F: EC656; E: `version`; the split into version and date is I]*
+The firmware is one program split over two EPROMs: [U22](../../../Firmware/terminus/CD/V50-AUTO-CD-U22-V1.24-TR0101-002.bin) holds the even bytes and [U23](../../../Firmware/terminus/CD/V50-AUTO-CD-U23-V1.24-TR0101-002.bin) the odd bytes. The dump is from the terminus set. **Filipe's microscope has V2.05, see [V50-AUTO-V2.05](../V50-AUTO-V2.05/README.md).** The program calls itself `JSM-5600 AUTO FUNCTION CPU BOARD`, `16 JUN 1999`, and answers a version request with `EF21 0102 0499 0616`: 1.24, 1999-06-16. *[F: EC656; E: `version`; the split into version and date is I]*
 
 **Automatic function does nothing, gives a bad result, or the microscope stops responding? Go to [3-troubleshooting.md](3-troubleshooting.md).**
 
@@ -45,7 +45,6 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 
 | Question | What settles it |
 |---|---|
-| What does V2.05, the version in Filipe's microscope, do differently? | A dump of CD U22 and U23 |
 | Does the video signal really fall at the A/D converter when the picture gets brighter? The search directions need this | Scope CD TP2 while changing the brightness |
 | What is a normal video reference? | Watch for the 1E87 01xx message during start-up, on a healthy machine |
 | How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives about 9 s for the first focus and 5 to 7 s for later ones |

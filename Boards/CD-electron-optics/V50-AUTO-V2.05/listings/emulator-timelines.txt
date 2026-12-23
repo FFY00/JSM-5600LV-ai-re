@@ -1,0 +1,706 @@
+version: 6F00 asks for the version
+    in: 6F00
+       0.00 s  EF21 0200 0502 0805
+    done after 0.0 s, 0 passes
+    PASS  EF21 0200 0502 0805
+acb: 5201, automatic contrast and brightness
+    in: 5201
+       0.00 s  5D01
+       0.00 s  5204
+       2.32 s  9500 0A10
+       2.32 s  9600 05AE
+       2.32 s  9500 0A10
+       2.32 s  9600 05AE
+       2.32 s  5D00
+       2.32 s  4B01
+       2.32 s  5202
+    done after 2.3 s, 64 passes
+    PASS  asks for the bus, starts, returns it, ends
+    PASS  reports contrast and brightness
+afd: 5301 twice: the first focus after power-up, then a normal one
+    in: 5301
+       0.00 s  5D01
+       0.00 s  5304
+       8.39 s  9500 0760
+       8.39 s  9600 07CE
+       8.39 s  9500 0760
+       8.39 s  9600 07CE
+       8.39 s  5D00
+       8.39 s  8900 0A80
+       8.39 s  4B01
+       8.39 s  5302
+    done after 8.4 s, 319 passes
+    best focus A80, found A7F
+    PASS  first focus within 4 counts
+    PASS  first focus sends 8900 but not 9000
+    in: 5301
+       0.01 s  5D01
+       0.01 s  5304
+       5.18 s  9000 0C10
+       5.18 s  5D00
+       5.18 s  8900 0A50
+       5.18 s  4B01
+       5.18 s  5302
+    done after 5.2 s, 234 passes
+    found A7A
+    PASS  second focus within 10 counts
+    PASS  second focus sends 9000 and 8900
+asd: 5401, automatic stigmator
+    in: 5401
+       0.00 s  5D01
+       0.00 s  5404
+       2.35 s  8A00 0820
+       2.35 s  8B00 07E0
+       2.35 s  5D00
+       2.35 s  4B01
+       2.35 s  5402
+    done after 2.4 s, 37 passes
+    best 840/7C0, found 820/7E0
+    PASS  within one grid step (40)
+asd_own_start: 5401 with the stigmators set far away by hand
+    in: 5401
+       0.00 s  5D01
+       0.00 s  5404
+       2.35 s  8A00 0760
+       2.35 s  8B00 07A0
+       2.35 s  5D00
+       2.35 s  4B01
+       2.35 s  5402
+    done after 2.4 s, 37 passes
+    best and starting point 400/400, set to 760/7A0
+    PASS  ignores the present setting, stays within A0 of the stored default (800)
+asd_no_signal: 5401 with a perfectly constant video signal
+    in: 5401
+       0.00 s  5D01
+       0.00 s  5404
+       2.35 s  8A00 E752
+       2.35 s  8B00 037F
+       2.35 s  5D00
+       2.35 s  4B01
+       2.35 s  5402
+    done after 2.4 s, 37 passes
+    PASS  sends stigmator values that are not on the grid, no error
+acb_around_focus: 5580 then 5301: contrast and brightness before and after focus
+    in: 5580, 5301
+       0.00 s  5D01
+       0.00 s  5304
+       8.39 s  9500 0760
+       8.39 s  9600 07CE
+       8.39 s  9500 0760
+       8.39 s  9600 07CE
+       9.45 s  9500 0760
+       9.45 s  9600 07DD
+       9.45 s  5D00
+       9.45 s  8900 0A80
+       9.45 s  4B01
+       9.45 s  5302
+    done after 9.5 s, 343 passes
+    PASS  contrast sent
+after_kv: 550C: focus and contrast by itself after a kV change
+    in: 550C
+    time limit after 1.1 s, 17 passes
+    in: 8005, 4702
+       0.66 s  5D01
+       0.66 s  5F04
+       9.06 s  9500 0760
+       9.06 s  9600 07CE
+       9.06 s  9500 0760
+       9.06 s  9600 07CE
+      10.12 s  9500 0760
+      10.12 s  9600 07DD
+      10.12 s  5D00
+      10.12 s  8900 0A80
+      10.12 s  4B01
+      10.12 s  5F02
+    done after 10.1 s, 343 passes
+    PASS  5F04 then 5F02
+gun: 4101, automatic gun alignment
+    in: 4101
+       0.00 s  5D01
+       0.00 s  4104
+       0.00 s  5D00
+       0.01 s  0000
+       0.03 s  5D01
+       0.99 s  01C8
+      31.51 s  01C8
+      31.60 s  01C6
+      31.69 s  01C4
+      31.78 s  01C2
+      31.87 s  01C0
+      31.96 s  01BE
+    ...
+      36.40 s  5D01
+      36.41 s  5B04
+      36.41 s  8498
+      36.42 s  8670
+      36.43 s  8588
+      36.44 s  8778
+      36.45 s  9600 0800
+      36.45 s  9500 0800
+      36.46 s  8800 0300
+      36.46 s  5D00
+      36.46 s  4B01
+      36.46 s  4102
+    done after 36.5 s, 1747 passes
+    kV codes sent: [0, 10], filament C8 down to 6C, left at 92
+    tilt X/Y, shift X/Y: 98 70 88 78
+    PASS  goes to 30 kV (code 0), then back
+    PASS  finds the invented alignment within 8
+gun_no_beam: 4101 with no beam at all
+    in: 4101
+       0.00 s  5D01
+       0.00 s  4104
+       0.00 s  5D00
+       0.01 s  0000
+       0.03 s  5D01
+       0.99 s  01C8
+      35.33 s  01C8
+      35.42 s  01C6
+      35.51 s  01C4
+      35.60 s  01C2
+      35.69 s  01C0
+      35.78 s  01BE
+    ...
+      40.22 s  5D01
+      40.23 s  5B04
+      40.23 s  840F
+      40.24 s  860F
+      40.25 s  8587
+      40.26 s  8787
+      40.27 s  9600 0800
+      40.27 s  9500 0800
+      40.28 s  8800 0300
+      40.28 s  5D00
+      40.28 s  4B01
+      40.28 s  4102
+    done after 40.3 s, 2662 passes
+    tilt X/Y, shift X/Y: 0F 0F 87 87 filament 6A
+    PASS  ends normally with 4102 and sends an alignment
+line_scan: 5901, line capture for the PC
+    in: 5901
+       0.00 s  5904
+       0.00 s  6B00 008A 8A8B 8B8C 8C8D 8D8F 8F92 9294 9496
+       0.00 s  6B00 0199 999B 9B9D 9D9F 9FA0 A0A1 A1A1 A1A1
+       0.00 s  6B00 02A0 A09F 9F9E 9E9C 9C9B 9B9A 9A99 9999
+       0.00 s  6B00 0399 9999 999A 9A9B 9B9C 9C9E 9E9F 9FA0
+       0.00 s  6B00 04A2 A2A2 A2A3 A3A2 A2A2 A2A1 A1A1 A1A0
+       0.00 s  6B00 059F 9F9E 9E9D 9D9D 9D9C 9C9C 9C9B 9B9B
+       0.00 s  6B00 069B 9B9B 9B9B 9B9C 9C9C 9C9D 9D9E 9E9F
+       0.00 s  6B00 07A1 A1A2 A2A4 A4A4 A4A5 A5A4 A4A3 A3A1
+       0.00 s  6B00 089F 9F9D 9D9C 9C9B 9B9B 9B9A 9A9A 9A9A
+       0.00 s  6B00 099B 9B9C 9C9E 9E9F 9FA1 A1A2 A2A3 A3A3
+       0.00 s  6B00 0AA3 A3A3 A3A3 A3A1 A1A0 A09E 9E9C 9C99
+    ...
+       0.00 s  6B00 1D9C 9C99 9997 9796 9694 9494 9494 9494
+       0.00 s  6B00 1E95 9595 9595 9595 9595 9595 9595 9594
+       0.00 s  6B00 1F94 9493 9391 9190 908E 8E8D 8D8B 8B8B
+       0.00 s  6B00 2075 7575 7574 7474 7473 7372 7272 7271
+       0.00 s  6B00 2170 706F 6F6F 6F6E 6E6D 6D6C 6C6B 6B6B
+       0.00 s  6B00 226A 6A69 6969 6968 6868 6867 6767 6767
+       0.00 s  6B00 2367 6767 6767 6767 6767 6768 6868 6869
+       0.00 s  6B00 2469 696A 6A6B 6B6C 6C6C 6C6D 6D6E 6E6F
+       0.00 s  6B00 256F 6F70 7071 7171 7172 7272 7273 7373
+       0.00 s  6B00 2673 7373 7373 7372 7272 7271 7171 7170
+       0.00 s  6B00 276F 6F6E 6E6C 6C6B 6B6A 6A68 6867 6766
+       0.00 s  5902
+    done after 0.0 s, 0 passes
+    PASS  40 blocks of 16 samples, then 5902
+
+video_zero: 1E13, the PC asks for a video offset adjustment
+    1E13 0004
+    5D01
+    1E86 0180
+    1E86 00C8
+    1E87 018F
+    5D00
+    4B01
+    1E13 0002
+    done
+    reference before 00, after 8F
+    PASS  stores the measured level and reports it as 1E87
+working_distance: 3Fxx, working distance from the Z sensor code
+    code: mm  00: 0, 20: 0, 40: 48, 60: 37, 80: 27, A0: 17, C0: 6, FF: 0
+    PASS  48 to 6 mm, falling; 0 at both ends
+ht_off: 5201 with HT off
+    in: 5201
+       0.00 s  5D01
+       0.00 s  5D00
+       0.00 s  4B01
+       0.00 s  5202
+    done after 0.0 s, 0 passes
+    PASS  no 5204, but 5202 is still sent
+bus_refused: 5301, EOS never answers the bus request
+    in: 5301
+       0.00 s  5D01
+       0.17 s  5D00
+       0.33 s  8900 0800
+       0.33 s  4B01
+       0.33 s  5302
+    done after 0.3 s, 0 passes
+    PASS  no 5304 and no passes, but 5302 is still sent
+signal_05: 5301 with signal 05
+    in: 4F05, 5301
+       0.00 s  5D01
+       0.00 s  5304
+       0.00 s  5D00
+       0.00 s  8900 0800
+       0.00 s  4B01
+       0.00 s  5302
+    done after 0.0 s, 0 passes
+    PASS  5304 and 5302, but no focus search
+black: 5301 on a sample without detail
+    in: 5301
+       0.00 s  5D01
+       0.00 s  5304
+      10.00 s  9500 0980
+      10.00 s  9600 067F
+      10.00 s  9500 0980
+      10.00 s  9600 067F
+      10.00 s  5D00
+      10.00 s  8900 0723
+      10.00 s  4B01
+      10.00 s  5302
+    done after 10.0 s, 453 passes
+    focus set to 723. No detail, so there is no right answer
+    PASS  ends normally with 5302, no error word
+no_calibration: 5301 when the PC never sent 1E06 or 1E13
+    reference 00
+    in: 5301
+       0.00 s  5D01
+       0.00 s  5304
+       8.77 s  9500 0B90
+       8.77 s  9600 026E
+       8.77 s  9500 0B90
+       8.77 s  9600 026E
+       8.77 s  5D00
+       8.77 s  8900 0666
+       8.77 s  4B01
+       8.77 s  5302
+    done after 8.8 s, 343 passes
+    best focus A80, found 643
+    PASS  reference is 0
+    PASS  misses the focus, still sends 5302
+no_sampling_end: 5301, the end-of-sampling interrupt never comes
+    sent 5D01 5304, then still waiting for the end of sampling
+    PASS  hangs with the bus taken: no 5D00, no 5302
+
+no_sampling_at_start: Power-up when the end-of-sampling interrupt never comes
+    sent [], then still waiting for the end of sampling
+    the bus master sends FB 21, the V50 answers 21 00
+    PASS  hangs before it sends anything, but still logs in on the bus
+hung_blocks_bus: While the V50 hangs in 5301, other boards keep talking on RS485 (byte level)
+    still waiting for the end of sampling
+    message  1: F1 02 62 00 9C  V50 answers -, to its turn 20 00
+    message 42: F1 02 62 29 73  V50 answers F9 00, to its turn 20 00
+    first refused message: 42
+    PASS  accepts about 40 short messages, then refuses every one with F9
+    PASS  still answers its turn
+no_bus: 5901, but the RS485 bus never takes a message (as when the master stops)
+    stuck: transmit queue full
+    PASS  stops for ever when the queue is full
+gun_filament: 41A1, only the filament, at 20 kV and at 2 kV
+    in: 41A1
+       0.00 s  5D01
+       0.00 s  41A4
+       0.00 s  5D01
+       0.01 s  01C8
+       5.59 s  01C8
+       5.68 s  01C6
+       5.77 s  01C4
+       5.86 s  01C2
+    ...
+       9.77 s  8800 0300
+      12.14 s  9500 0BD0
+      12.14 s  9600 05BE
+      12.14 s  9500 0BD0
+      12.14 s  9600 05BE
+      12.14 s  5D00
+      12.14 s  4B01
+      12.14 s  41A2
+    done after 12.1 s, 286 passes
+    kV codes sent: none, filament settings sent: 50
+    PASS  answers 41A4 and 41A2, keeps the kV, moves the filament, sends no alignment
+    in: 41A1
+       0.00 s  5D01
+       0.00 s  41A4
+       0.00 s  5D00
+       0.01 s  0019
+       0.03 s  5D01
+       0.04 s  5D01
+       0.05 s  01C8
+       5.63 s  01C8
+    ...
+      10.23 s  8800 0300
+      12.59 s  9500 0BD0
+      12.59 s  9600 05BE
+      12.59 s  9500 0BD0
+      12.59 s  9600 05BE
+      12.59 s  5D00
+      12.59 s  4B01
+      12.59 s  41A2
+    done after 12.6 s, 286 passes
+    kV codes sent: 19 26, filament settings sent: 50
+    PASS  below 5 kV it goes to 5 kV (code 19) and back
+gun_align: 41B1, only tilt and shift, then contrast and brightness
+    in: 41B1
+       0.00 s  5D01
+       0.00 s  41B4
+      29.37 s  5B04
+      29.37 s  8498
+      29.38 s  8670
+      29.39 s  8588
+      29.40 s  8778
+      29.41 s  8800 0300
+      31.73 s  9500 0A10
+      31.73 s  9600 05AE
+      31.73 s  9500 0A10
+      31.73 s  9600 05AE
+      31.73 s  5D00
+      31.73 s  4B01
+      31.73 s  41B2
+    done after 31.7 s, 1605 passes
+    kV codes sent: none, filament settings sent: 0
+    tilt X/Y, shift X/Y: 98 70 88 78
+    PASS  answers 41B4 and 41B2, keeps the kV, does not touch the filament
+    PASS  finds the invented alignment within 8
+gun_4191: 4191 does the same as 4101
+    in: 4191
+       0.00 s  5D01
+       0.00 s  4194
+       0.00 s  5D00
+       0.01 s  0000
+       0.03 s  5D01
+       0.99 s  01C8
+      31.51 s  01C8
+      31.60 s  01C6
+    ...
+      36.12 s  8588
+      36.13 s  8778
+      36.14 s  9600 0800
+      36.14 s  9500 0800
+      36.15 s  8800 0300
+      36.15 s  5D00
+      36.15 s  4B01
+      36.15 s  4192
+    done after 36.2 s, 1747 passes
+    kV codes sent: 00 0A, filament settings sent: 49
+    PASS  answers 4194 and 4192, goes to 30 kV and back, moves the filament
+gun_5kv: 6A01, then 4101 at 20 kV and at 2 kV
+    in: 4101
+       0.00 s  5D01
+       0.00 s  4104
+       0.95 s  01C8
+      31.47 s  01C8
+      31.56 s  01C6
+      31.65 s  01C4
+      31.74 s  01C2
+      31.83 s  01C0
+    ...
+      35.97 s  8588
+      35.98 s  8778
+      35.99 s  9600 0800
+      35.99 s  9500 0800
+      36.00 s  8800 0300
+      36.00 s  5D00
+      36.00 s  4B01
+      36.00 s  4102
+    done after 36.0 s, 1747 passes
+    kV codes sent: none, filament settings sent: 49
+    PASS  6A81; at 20 kV the kV is not changed
+    in: 4101
+       0.00 s  5D01
+       0.00 s  4104
+       0.00 s  5D00
+       0.01 s  0019
+       0.03 s  5D01
+       1.94 s  01C8
+      32.46 s  01C8
+      32.55 s  01C6
+    ...
+      37.38 s  8588
+      37.39 s  8778
+      37.40 s  9600 0800
+      37.40 s  9500 0800
+      37.41 s  8800 0300
+      37.41 s  5D00
+      37.41 s  4B01
+      37.41 s  4102
+    done after 37.4 s, 1747 passes
+    kV codes sent: 19 26, filament settings sent: 49
+    PASS  at 2 kV it goes to 5 kV (code 19), not 30 kV
+
+gun_model_5610: 3E01, which PC software 5.26 sends at start-up for a JSM-5610 or 5510, then the three gun commands
+    in: 4101
+       0.00 s  5D01
+       0.00 s  4104
+    ...
+      13.05 s  4B01
+      13.05 s  4102
+    done after 13.1 s, 286 passes
+    PASS  4101: only the filament, no alignment
+    in: 41A1
+       0.00 s  5D01
+       0.00 s  41A4
+    ...
+      12.14 s  4B01
+      12.14 s  41A2
+    done after 12.1 s, 286 passes
+    PASS  41A1: only the filament, no alignment
+    in: 41B1
+       0.00 s  5D01
+       0.00 s  41B4
+    ...
+      12.14 s  4B01
+      12.14 s  41B2
+    done after 12.1 s, 286 passes
+    PASS  41B1: only the filament, no alignment
+lvse: Contrast and focus with the low vacuum secondary electron detector, signals 0C and 17
+    in: 5201
+       0.00 s  5D01
+       0.00 s  5204
+       2.28 s  9500 0848
+       2.28 s  9600 0772
+       2.29 s  5D00
+       2.29 s  4B01
+       2.29 s  5202
+    done after 2.3 s, 40 passes
+    signal 0C: contrast 848, brightness 88D inverted
+    PASS  sets BC and BD, sends 9500 and 9600
+    in: 5301
+       0.07 s  5D01
+       0.07 s  5304
+       4.29 s  9000 0780
+       4.29 s  5D00
+       4.29 s  8900 0887
+       4.29 s  4B01
+       4.29 s  5302
+    done after 4.3 s, 89 passes
+    best focus 880, found 882
+    PASS  focus runs and is within 10 counts
+    in: 5201
+       0.00 s  5D01
+       0.00 s  5204
+       2.28 s  9500 0848
+       2.28 s  9600 0772
+       2.29 s  5D00
+       2.29 s  4B01
+       2.29 s  5202
+    done after 2.3 s, 40 passes
+    signal 17: contrast 848, brightness 88D inverted
+    PASS  sets BC and BD, sends 9500 and 9600
+    in: 5301
+       0.07 s  5D01
+       0.07 s  5304
+       4.29 s  9000 0780
+       4.29 s  5D00
+       4.29 s  8900 0887
+       4.29 s  4B01
+       4.29 s  5302
+    done after 4.3 s, 89 passes
+    best focus 880, found 882
+    PASS  focus runs and is within 10 counts
+backscatter: Contrast and focus with the backscatter signals 02 and 03, in high and low vacuum
+    in: 5201
+       0.00 s  5D01
+       0.00 s  5204
+       1.25 s  9500 08C0
+       1.25 s  9600 077B
+       1.25 s  5185
+       1.25 s  5D00
+       1.25 s  4B01
+       1.25 s  5202
+    done after 1.2 s, 38 passes
+    in: 5301
+       0.07 s  5D01
+       0.07 s  5304
+       2.49 s  9000 0760
+       2.49 s  5D00
+       2.49 s  8900 0887
+       2.49 s  4B01
+       2.49 s  5302
+    done after 2.5 s, 90 passes
+    signal 02, 4402: gain 8C0, brightness 77B, best focus 880, found 881
+    PASS  both functions run and end
+    in: 5201
+       0.00 s  5D01
+       0.00 s  5204
+       1.25 s  9500 08C0
+       1.25 s  9600 077B
+       1.25 s  5185
+       1.25 s  5D00
+       1.25 s  4B01
+       1.25 s  5202
+    done after 1.2 s, 38 passes
+    in: 5301
+       0.07 s  5D01
+       0.07 s  5304
+       2.49 s  9000 0760
+       2.49 s  5D00
+       2.49 s  8900 0887
+       2.49 s  4B01
+       2.49 s  5302
+    done after 2.5 s, 90 passes
+    signal 02, 4404: gain 8C0, brightness 77B, best focus 880, found 881
+    PASS  both functions run and end
+    in: 5201
+       0.00 s  5D01
+       0.00 s  5204
+       2.23 s  9500 08C0
+       2.23 s  9600 0800
+       2.23 s  9800 07AF
+       2.23 s  5185
+       2.23 s  5D00
+       2.23 s  4B01
+       2.23 s  5202
+    done after 2.2 s, 54 passes
+    in: 5301
+       0.07 s  5D01
+       0.07 s  5304
+       2.49 s  9000 0760
+       2.49 s  5D00
+       2.49 s  8900 0887
+       2.49 s  4B01
+       2.49 s  5302
+    done after 2.5 s, 90 passes
+    signal 03, 4402: gain 8C0, brightness 800, best focus 880, found 881
+    PASS  both functions run and end
+    in: 5201
+       0.00 s  5D01
+       0.00 s  5204
+       2.23 s  9500 08C0
+       2.23 s  9600 0800
+       2.23 s  9800 07AF
+       2.23 s  5185
+       2.23 s  5D00
+       2.23 s  4B01
+       2.23 s  5202
+    done after 2.2 s, 54 passes
+    in: 5301
+       0.07 s  5D01
+       0.07 s  5304
+       2.49 s  9000 0760
+       2.49 s  5D00
+       2.49 s  8900 0887
+       2.49 s  4B01
+       2.49 s  5302
+    done after 2.5 s, 90 passes
+    signal 03, 4404: gain 8C0, brightness 800, best focus 880, found 881
+    PASS  both functions run and end
+after_kv_blanked: 550C, then a kV change after which the beam never comes back (no 4702)
+    in: 550C
+    time limit after 1.1 s, 17 passes
+    in: 8005
+       3.20 s  5D01
+       3.20 s  5D00
+       3.20 s  8900 0800
+       3.20 s  4B01
+       3.20 s  5F02
+    done after 3.2 s, 0 passes
+    PASS  3E00: nothing is run, only 5F02
+    in: 550C
+    time limit after 1.1 s, 17 passes
+    in: 8005
+       3.20 s  5D01
+       3.20 s  5F04
+      11.59 s  9500 0760
+      11.59 s  9600 07CE
+      11.59 s  9500 0760
+      11.59 s  9600 07CE
+      12.65 s  9500 0760
+      12.65 s  9600 07DD
+      12.65 s  5D00
+      12.65 s  8900 0A80
+      12.65 s  4B01
+      12.65 s  5F02
+    done after 12.7 s, 343 passes
+    PASS  3E01: starts anyway, 5F04 and 5F02
+curves: 6E08, 6E09 and 6E0A give the last focus, stigmator and contrast curves
+    in: 5201
+       0.00 s  5D01
+       0.00 s  5204
+       2.32 s  9500 0A10
+       2.32 s  9600 05AE
+       2.32 s  9500 0A10
+       2.32 s  9600 05AE
+       2.32 s  5D00
+       2.32 s  4B01
+       2.32 s  5202
+    done after 2.3 s, 64 passes
+    in: 5301
+       0.01 s  5D01
+       0.01 s  5304
+       8.40 s  9500 0760
+       8.40 s  9600 07CE
+       8.40 s  9500 0760
+       8.40 s  9600 07CE
+       8.40 s  5D00
+       8.40 s  8900 0A80
+       8.40 s  4B01
+       8.40 s  5302
+    done after 8.4 s, 320 passes
+    in: 5401
+       0.11 s  5D01
+       0.11 s  5404
+       2.46 s  8A00 0860
+       2.46 s  8B00 07A0
+       2.46 s  5D00
+       2.46 s  4B01
+       2.46 s  5402
+    done after 2.5 s, 38 passes
+    6E08 0001: 178 messages in 0.8 s
+       6E08 0004
+       6E10 0000
+       6E0B 0666 0FFF 0010
+       6E0C 0061
+       6E0D 1182
+       6E0D 11C4
+       6E0D 11EA
+       ...
+       6E0D 6722
+       6E0F 07F0 0000 67BC
+       6E10 0007
+       6E08 0002
+    PASS  starts with 0004, ends with 0002, as many 6E0D as 6E0C says
+    6E09 0001: 43 messages in 0.2 s
+       6E09 0004
+       6E11 0000
+       6E0B 0760 08A0 0040
+       6E0C 0024
+       6E0D 2D48
+       6E0D 2E8A
+       6E0D 2DCE
+       ...
+       6E0D 2F1C
+       6E0F 0860 07A0 363E
+       6E11 0001
+       6E09 0002
+    PASS  starts with 0004, ends with 0002, as many 6E0D as 6E0C says
+    6E0A 0001: 71 messages in 0.8 s
+       6E0A 0004
+       6E12 0000
+       6E0B 0180 0FFF 0040
+       6E0C 0019
+       6E0D 0001
+       6E0D 0001
+       6E0D 0001
+       ...
+       6E0D 0082
+       6E0F 07CE 0000 0082
+       6E12 0007
+       6E0A 0002
+    PASS  starts with 0004, ends with 0002, as many 6E0D as 6E0C says
+z_offset: 7804: the Z sensor is used, minus 12.5 mm
+    7800: 37.9 mm, 7801: 20.0 mm, 7804: 25.4 mm
+    PASS  type 0 the sensor, type 1 fixed 20 mm, type 4 sensor - 12.5 mm
+lost_turn: The next board never answers when this board hands on the turn (byte level)
+    its turn: 20 00
+    then with silence on the bus: 20 00 20 00 20 00 20 00 20 00 20 00 20 00 20 00 20 00 20 00 FA 00 FA 00 FA 00 FA 00 FA 00 FA 00 FA 00 FA 00 FA 00 FA 00 FA 00
+    hands on the turn 10 times, then FA (start of a new search)
+    PASS  10 times
+refused: A message that the other boards refuse with F9, or answer with a damaged byte (byte level)
+    F9       its turn: F1 08 EF 21 02 00 05 02 08 05 D2 00   after the answer: 20 00 20 00   next turn: F1 08 EF 21 02 00 05 02 08 05 D2 00
+    damaged  its turn: F1 08 EF 21 02 00 05 02 08 05 D2 00   after the answer: 20 00   next turn: 20 00
+    PASS  F1, length, data, no 00 after F1
+    PASS  after F9 it hands on the turn and repeats at its next turn
+    PASS  after a damaged answer the message is lost
+

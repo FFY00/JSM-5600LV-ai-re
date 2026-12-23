@@ -1,0 +1,213 @@
+# Firmware
+
+All numbers are hexadecimal unless a unit follows. Variables are written as segment:offset, `0040:01A4` is at 005A4 in memory. Code addresses are positions in the processor's memory. The pseudo-C headers show both forms.
+
+The program was written in C with a large memory model and floating point in software. *[I: calls, stack use and library routines look like Microsoft C]*
+
+## Memory map
+
+| Address | Contents |
+|---|---|
+| 00000–003FF | Interrupt vectors |
+| 00400–00E3F | Variables with start values, copied from ROM |
+| 00E40 and up | Variables that start at 0 |
+| up to 06770 | Stack, smaller than in V1.24 (07C30) |
+| 08000–0FFFF | Video samples, written by the sampling circuit |
+| E0000–FFFFF | Program |
+
+*[F: FAD50]*
+
+## Start-up and main loop
+
+FFFF0 → FAD50 (stack, variables) → E035A (V50 peripherals) → **E00A6** (main). Main sets up RS485 as board 21 and then repeats:
+
+1. Read one message (EBEBC) and act on it (EBCB8).
+2. Sample the Z sensor (EA48A).
+3. Measure contrast (EEB66) and brightness (EEBB6).
+4. Send the working distance if it changed (EA75E).
+
+During a line scan only F1FA4 and the message reading run. **Automatic functions run inside step 1,** so no other message is handled until they end. Only gun alignment looks at new messages, for its answers and the stop word.
+
+## RS485
+
+9600 baud, 8N1, board address **21**. A frame is `F1`, length, data, checksum. Words are sent high byte first. The frame is the same as in V1.24, without the `00` byte that V1.24 put after `F1`. It is also the same as in [HT](../../BJ-high-voltage/HT-V1.21/4-firmware.md#rs485) and EVAC. The [bus reference](../../../Communication/inter-board-bus/README.md) covers the turns, errors and all other boards. The queues hold 128 bytes each way. *[F: F9BA2, F9070, F94E0; E: `hung_blocks_bus`]*
+
+### Received: commands
+
+| Message | Effect | Answer |
+|---|---|---|
+| 1Bcb | Contrast and brightness target, [levels −4 to +4](2-auto-functions.md#acb-contrast-and-brightness) | |
+| 1Dxx | Correction subtracted from the Z sensor distance, mm (I) | |
+| **3Exx** | **Low digit 1: every gun command does the filament only.** [PC software 5.26 sends it for some model names](2-auto-functions.md#the-model-name-in-the-pc-decides) | |
+| 4101, **4191** | Full gun alignment | 4104, 4102; 4194, 4192 |
+| **41A1** | Filament only | 41A4, 41A2 |
+| **41B1** | Gun tilt and shift only | 41B4, 41B2 |
+| 4B80 / other 4Bxx | Start / stop contrast and brightness reports, about every 0.7 s | |
+| 5201, 5301, 5401 | Contrast and brightness, focus, stigmator | xx04, xx02 |
+| 55xx | Chain options, [see here](2-auto-functions.md#chains) | |
+| 5901, 59FF, 5900 | Line scan start, continue, stop | 5904, 6Bxx, 5902 |
+| 5E01–5E03 | Focus; contrast; both | 5E04, 5E02 |
+| **6A0x** | Gun alignment below 5 kV: 1 = at 5 kV, 0 = at 30 kV | 6A8x |
+| **6E08, 6E09, 6E0A**, second word 0001 | The last focus, stigmator, contrast [search curve](#search-curves) | 6E08 to 6E12 |
+| 6F00 | Version | EF21 0200 0502 0805 |
+| 72, second word | Two settings, use not known | |
+| 7801–7803 | Fixed working distance of 20 mm | |
+| **7804** | Z sensor, less 12.5 mm | |
+
+### Received: state of the microscope
+
+The program never asks for these. It uses whatever was sent last.
+
+| Message | Meaning | Stored at 0040: |
+|---|---|---|
+| 1F00 | Working distance calculated by EOS, 0.1 mm | |
+| 40xx | HT: 4002 off, 4004 on | 0370 |
+| 44xx | Vacuum mode: 4402 high, 4404 low | 0378 |
+| 47xx | kV change: 4704 going on, 4702 finished | 037E |
+| 4Fxx | Signal | 038E |
+| 5Cxx | Polarity | 03A6 |
+| 62xx | Load current | 03AE |
+| 80xx | kV code: 00–1B = 30–3 kV, 1C–36 = 2.9–0.3 kV | 469C |
+| 81xx | Filament setting reached | |
+| 8800, 8900, 8901 | Condenser, objective coarse, fine | 01A8, 01A4, 01A6 |
+| 8A00, 8B00 | Stigmator X, Y | 01AA, 01AC |
+| 8Dxx | Magnification code, 00–87 | 01C8 |
+| 9000 | Fast focus coil | 01C6 |
+| 9500, 9600 | Contrast, brightness | 01B0, 01AE |
+
+**The requests without the 80 bit (00xx, 0Dxx, 0A00) are only stored.** The program follows the confirmed values from EOS and HT. *[F: tables at 0040:0424 and 0040:0624]*
+
+The magnification code selects the longer scan patterns. Codes below 42 are below ×2000. Pattern 21 (routine EB0F0) has no caller.
+
+| Magnification code | 00 | 18 | 22 | 38 | 42 | 4E | 67 | 72 | 87 |
+|---|---|---|---|---|---|---|---|---|---|
+| × | 18 | 100 | 200 | 1,000 | 2,000 | 5,000 | 30,000 | 70,000 | 300,000 |
+
+*[D: `_MAG.DAT`, line number = code]*
+
+### Received: calibration and service
+
+| Message | Effect | Answer |
+|---|---|---|
+| 1E05 00xx, 01xx | Z sensor offset, gain | 1E85, then 1E87 with the distance |
+| **1E06 00xx, 01xx** | **Video offset, gain. Measures the reference** | 1E86, then 1E87 01rr, rr = reference |
+| 1E07 00xx / 01xx | Start / stop sending 1E87 values every 0.7 s | 1E87 |
+| 1E0C | Scale of the contrast and brightness reports | 1E8C |
+| 1E0D | Middle values of the contrast and brightness targets, for three groups of signals | 1E8D |
+| 1E0F | Measure the contrast now | 1E8F |
+| 1E10 xxx1 | Gun bias adjustment. Lowers the bias until the load current fits the kV | 02xx, 03xx |
+| 1E12 xxx1 | Contrast, then focus for the working distance calibration | 5304, 5302 |
+| 1E13 xxx1 | Find the video offset: raises it from 64 to C7 until the average is 80 | 1E13 0004, 1E86 twice, 1E87, 1E13 0002 |
+| 1E14 1401, 3001 | Z sensor calibration, two methods | 1E14 0004, 1E85, 1E87, 1E14 0002 |
+| 1E15, 1E16 | Stigmator X, Y wobble, 1 on, 0 off | 0004, 0002 |
+| 1F01 | Bias table entry | |
+| 1F03–1F05 | Focus coil alignment table | |
+| 1F06–1F08 | Stigmator start table, [8 × 7](2-auto-functions.md#asd-stigmator). Second word 00kw: kV row, distance column | |
+| 1F09 | Focus for a working distance | |
+
+*[F: EC2DC, EDFC0, EE092, EE24E, F2970, F330A; E: `video_zero`]*
+
+### Sent
+
+| Message | Meaning |
+|---|---|
+| 5D01, 5D00 | Ask for the outputs, give them back |
+| xx04, xx02 | Function started, finished |
+| 8900, 9000 | Objective, fast focus coil |
+| 8A00, 8B00 | Stigmators |
+| 9500, 9600, 518x | Contrast, brightness, backscatter gain |
+| 84xx, 86xx, 85xx, 87xx | Gun tilt X, tilt Y, shift X, shift Y |
+| 00xx, 01xx | kV code and filament setting, during gun alignment |
+| 5B04 | At the end of gun alignment. Meaning open |
+| 6A8x, 6E08–6E12 | Answers, see above |
+| 3Fxx | Working distance from the Z sensor, mm |
+| 4B0x | Present scan mode, after every function |
+| 6Bxx | Line scan data: line, block number, 16 samples |
+
+### Search curves
+
+**This is the best tool for a function that "finishes" with a bad result.** After a run, send 6E08, 6E09 or 6E0A with the second word 0001. *[F: ECD34, F3A6C, F3D34, F4074; E: `curves`]*
+
+| Message | Curve |
+|---|---|
+| 6E08 | Focus |
+| 6E09 | Stigmator |
+| 6E0A | Contrast and brightness |
+
+| Answer | Contents |
+|---|---|
+| 6E08, 6E09, 6E0A 0004 | Start |
+| 6E10, 6E11, 6E12 xxxx | Which part of the focus, stigmator, contrast curve follows |
+| 6E0B aaaa bbbb cccc | First setting, last setting, step |
+| 6E0C nnnn | Number of points |
+| 6E0D vvvv | One point: score or level. Repeated nnnn times |
+| 6E0F xxxx yyyy zzzz | Setting chosen (second value only for the stigmator), and its score |
+| 6E08, 6E09, 6E0A 0002 | End |
+
+A curve with one clear peak is a good run. A flat or jagged curve means no detail, no video or too much noise. *[I]* 6E01 from V1.24 is gone. The curves are only in memory, so ask before the next run and before switching off.
+
+## Main variables
+
+| 0040: | Name in the listing | Meaning |
+|---|---|---|
+| 0012 | sampling_done_flag | Set by INTP5 |
+| 000C | first_afd_done | 0 until the first focus after power-up |
+| 004C, 0050 | target_peak_to_peak, target_average | Contrast and brightness targets in use |
+| 019E | stop_word | 5B01, stops gun alignment |
+| 02F0 | afd_level | Search range for the next focus. 0 = full, 3 = finest |
+| 4708 | video_zero | Video reference |
+| 470A, 477A | | Stigmator start tables, X and Y |
+| 5438, 54E2 | tx ring, rx_ring | RS485 queues |
+| 5568 | bus_state | State of the RS485 log-in |
+
+## Main routines
+
+| Address | Name | Does |
+|---|---|---|
+| E0762, E224A | sampling_done, start_sampling | **Waits here have no time limit** |
+| E0462 | delay_100us_units | One unit is about 0.095 ms, more with wait states (I) |
+| E08D8, E0942 | request_io_bus, release_io_bus | 5D01, 5D00 |
+| E09AC | auto_allowed | HT on, no kV change, no line scan |
+| E0814 | run_auto_function | Table of functions at 0040:0014 |
+| E2286, E2302 | sharpness | Focus and stigmator score |
+| EBA7A, EB8E6, EB6E8 | afd_secondary, afd_full_by_mag, afd_fine | Focus |
+| E791A, EE2BA | auto_stig_grid, stig_default_for_kV_WD | Stigmator |
+| E73C1 | acb_standard | Contrast and brightness |
+| E95E6 | auto_gun_full | Gun alignment |
+| F8F30 | io_board_write | Every write to the other boards |
+| E9D50, E94DA, E99DC | auto_gun_dispatch, auto_filament, auto_gun_align_only | The three gun commands |
+| E7446 | acb_BEI_signals | Contrast for the low vacuum detector |
+| ECD34 | cmd_6E | Search curves |
+| F94E0, F916E | isr_serial_rx, isr_serial_tx | RS485 protocol |
+
+The program also contains a second copy of the EOS lens and scan code. Its hardware writes have no callers, only the versions that track the state are used. *[F: no references to F7AE2, F5EDC, F6E53, F7BEE, F7C7A]* In total 157 routines have no caller that was found.
+
+## Running the tools
+
+From the `tools` folder. All generic tools are in [../../../Tools](../../../Tools/README.md).
+
+```bash
+python3 -B scenarios.py
+```
+
+Give names to run only some scenarios, for example `scenarios.py afd gun`. All together take about 40 s. `board.py` is the model of the hardware, sample and gun.
+
+To make the disassembly again:
+
+```bash
+python3 ../../../../Tools/v50dis.py --bin /tmp/v50.bin ../../../../Firmware/FFY00/CD/V50-AUTO-CD-U22-V2.05-TR0105-002.bin ../../../../Firmware/FFY00/CD/V50-AUTO-CD-U23-V2.05-TR0105-002.bin /tmp/v50.asm
+```
+
+```bash
+python3 ../../../../Tools/v50boot.py --until E008:0026 /tmp/v50.bin /tmp/v50.ram
+```
+
+```bash
+python3 ../../../../Tools/v50dis.py --ds 40 --ram /tmp/v50.ram --names names.txt --ports /tmp/v50.bin /tmp/v50.asm
+```
+
+```bash
+python3 ../../../../Tools/v50dis_check.py /tmp/v50.asm /tmp/v50.bin
+```
+
+The pseudo-C was made with Ghidra 12.2 (`x86:LE:16:Real Mode`), with the switch tables corrected by hand. The assembly listing is the reference where they differ.

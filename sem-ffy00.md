@@ -31,7 +31,7 @@ Versions as given by Filipe on 2026-12-23. The labels in the photos confirm all 
 | LV, FP U9 | V1.07 | Stored inside, 2001-02-09 | No fault found, one read only | [LV V1.07](Boards/FP-low-vacuum/LV-V1.07/README.md) |
 | OKB, HJ U6 | V1.02 | No version found inside | No fault found, one read only | [OKB V1.02](Boards/HJ-operation-panel/OKB-V1.02/README.md) |
 | **FIS, NP U20 and U21** | **V3.14** | Label, and stored inside, 2001-11-28 | No fault found. Complete, and the program half was read twice with the same result | [FIS V3.14](Boards/NP-image-memory/FIS-V3.14/README.md). The older [V1.32](Boards/NM-image-processor/FIS-V1.32/README.md) is for other hardware |
-| **V50-AUTO, CD U22 and U23** | **V2.05** | Label. The text inside says 2.03, 2002-04-19 | Complete, one read only: [U22](Firmware/FFY00/CD/V50-AUTO-CD-U22-V2.05-TR0105-002.bin), [U23](Firmware/FFY00/CD/V50-AUTO-CD-U23-V2.05-TR0105-002.bin). The first 37 bytes of U23 are doubtful, text only | Only the older [V1.24](Boards/CD-electron-optics/V50-AUTO-V1.24/README.md) |
+| **V50-AUTO, CD U22 and U23** | **V2.05** | Label, and its answer to a version request (2.05, 2002-08-05). An old text inside says 2.03 | Complete, one read only: [U22](Firmware/FFY00/CD/V50-AUTO-CD-U22-V2.05-TR0105-002.bin), [U23](Firmware/FFY00/CD/V50-AUTO-CD-U23-V2.05-TR0105-002.bin). The first 37 bytes of U23 are doubtful, text only | [V50-AUTO V2.05](Boards/CD-electron-optics/V50-AUTO-V2.05/README.md) |
 | Motor stage, EF IC4 | JV4.01 | Label | No fault found, one read only: [JV4.01](Firmware/FFY00/EF/JV4.01-EF-IC4.bin) | [Stage JV4.01](Boards/EF-motor-stage/STAGE-JV4.01/README.md) |
 
 Tables and logic chips are in the [list of labels](sem-ffy00-photos.md#programmed-chips). CD U65 and U75, NP U33 to U36 and the font U70 have been dumped from this machine, the others have not. The start of the font dump is [doubtful](Firmware/README.md#things-to-know). Other microscopes are in [compatibility.md](compatibility.md).
@@ -73,6 +73,7 @@ Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-t
 | Has a pump-down been tried with only S2-1 and S2-7 ON? | Ask Filipe | |
 | Is R53 on FH still 82 Ω? | Measure, power off, FH9 unplugged | |
 | Are the V4 and VV1 position switches two-wire? | S2-7 is on, which means two-wire. Count the wires at the switches | |
+| Which model does the PC software name? With anything but JSM-5600, gun alignment adjusts only the filament. [Why](Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-model-name-in-the-pc-decides) | `sem.ini` in the Windows folder, section `[System]`, line `Type` | |
 | Voltages at TP1, TP2 and TP3 on FH | Measure once the machine pumps down | |
 
 ## Known firmware problems on this machine
@@ -80,5 +81,6 @@ Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-t
 Found in the firmware and the emulator, never seen on the machine.
 
 - **HT V1.21:** the filament can stay at full heat after HT OFF. After lowering the filament or the kV, or after an automatic gun function, wait 3 seconds before HT OFF or VENT. [Details](Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md#filament-stays-at-maximum-after-ht-off)
+- **V50-AUTO V2.05:** automatic functions always report "finished", also when they did nothing. If the end-of-sampling signal is missing, it hangs and then blocks the bus. [Details](Boards/CD-electron-optics/V50-AUTO-V2.05/3-troubleshooting.md)
 - **LV V1.07:** in automatic, once settled, the pressure display shows the target and not the gauge. Use manual control to see the real reading. [Details](Boards/FP-low-vacuum/LV-V1.07/README.md#key-findings)
 - **LV V1.07:** the search for the needle valve's position never runs at power-on. The needle is driven to its lowest position instead. [Details](Boards/FP-low-vacuum/LV-V1.07/2-operation.md#why-the-search-does-not-run)

@@ -16,7 +16,7 @@
 | Nothing | The V50 did not get the message, or it is hung |
 | 5D01, 5D00, 5302, but **no 5304** | Skipped. HT off, kV change not finished, line scan active, or no answer from EOS |
 | 5D01, 5D04, 5304, and 5302 within a few ms | Signal not supported. Choose SEI |
-| 5D01, 5D04, 5304, then nothing for over a minute | **Hung.** See [the V50 hangs](#the-v50-hangs) |
+| 5D01, 5D04, 5304, then nothing for over two minutes | **Hung.** See [the V50 hangs](#the-v50-hangs) |
 | 5304, several seconds, 5302, but a bad picture | It ran. See [bad results](#it-runs-but-the-result-is-bad) |
 
 The same goes for 5201 (contrast), 5401 (stigmator) and 41x1 (gun). For the gun, no 41x1 at all means that the HT board found no filament current. It then sends 61FF. *[E: `ht_off`, `bus_refused`, `signal_05`, `no_sampling_end`]*
@@ -83,7 +83,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Picture turns brighter, load current too high after a bias adjustment | 1E10 only lowers the bias. It accepts any current above the target | Compare 62xx with wanted µA × 1.28. Set the bias by hand *[E: `bias`]* |
 | Stigmator jumps to an extreme value | Perfectly constant video, for example CD11 unplugged. The program then sends an uninitialised value | CD TP2. Set the stigmators by hand afterwards *[F: E763A; E: `asd_no_signal`]* |
 | Brightness runs to its end, focus fails and gun alignment goes to a dark corner | The picture is inverted while SEI is selected | 5C00 on the bus. Send 5C01, or select SEI again in the PC. [Why](1-hardware.md#direction-of-the-video-signal) *[E: `inverted`]* |
-| **Contrast on COMPO or SHADOW takes about a minute** and looks like a hang | There is no picture: no beam, wrong polarity, or detector or DH faulty. The program corrects the brightness again at each of 108 gain steps. It then reports success, gain F40 | Wait 90 s before you suspect a real hang. Then try SEI: if that works, look at the backscatter detector and its cable. V1.24 needs 4 s *[E: `flat_picture`]* |
+| **Contrast on COMPO or SHADOW takes about a minute** and looks like a hang | There is no picture: no beam, wrong polarity, or detector or DH faulty. The program corrects the brightness again at each of 108 gain steps. It then reports success, gain F40 | Wait two minutes before you suspect a real hang (56 to 87 s in the emulator, and the real board is probably slower). Then try SEI: if that works, look at the backscatter detector and its cable. V1.24 needs 4 s *[E: `flat_picture`]* |
 | Only gun alignment goes to a dark corner | An inverted backscatter picture is selected | Select SEI, then repeat it. [Why](1-hardware.md#direction-of-the-video-signal) |
 | Contrast **and** brightness go to maximum (above FD0), ACB takes over 6 s | No video at the converter: the signal is constant | CD TP2 during ACB. Then CD11 pin 2, DH13. Normal: about 2 s *[E: `faults`]* |
 | Contrast goes high, brightness does not | Weak signal, or a sample without detail | PMT voltage at DH TP2, detector, beam *[E: `acb_samples`]* |

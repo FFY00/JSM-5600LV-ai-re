@@ -145,7 +145,7 @@ If this board stops answering after it was found, the bus master may stop the wh
 | FP1 unplugged at power-on | As above. The motor side is open too, so nothing moves | Same |
 | Potentiometer wire broken while running | LD1 on | 7109 0001 |
 | Potentiometer wire broken at power-on | LD1 goes off after 0.3 s | **Motor may run to its end stop** *[I, C]* |
-| Needle jammed | TP2 constant, U15 and R34 (3.9 Ω) warm | Automatic times out. **No jam message exists** |
+| Needle jammed | TP2 constant, U15 warm, 0.5 to 0.7 V across R34 (3.9 Ω): U15 limits the motor to about 0.14 to 0.17 A, so R34 stays cool *[C, [data sheet](../../../Research/low-vacuum.md#what-we-worked-out-from-them)]* | Automatic times out. **No jam message exists** |
 | Gauge open | TP3 at or below 0 V | Display 7 Pa, needle opens |
 | Gauge signal stuck high (over 4.125 V) | TP4 high | Board suspends itself, no reports |
 | RS485 lost | Board looks healthy | Ignores the PC, stays in its last mode. **Goes on regulating.** Back by itself after the cable is in again *[E: `cable_regulating`]* |

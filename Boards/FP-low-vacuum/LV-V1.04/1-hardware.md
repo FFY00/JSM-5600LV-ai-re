@@ -88,6 +88,8 @@ Left to right: LD1, then test points TP6, AG1, TP1, TP2, TP3, TP4, TP5, then tri
 
 **Record TP1 to TP6 before turning any trimmer.** The firmware has no other calibration than its fixed tables, so the trimmers decide whether its pressures are right.
 
+**The needle's potentiometer** is a ten-turn 22HP10. TP6 near 0.5 V at position 0 is about half a turn from its end. **The +10 V reference** needs at least 12 V and hangs on the +12 V rail, so check +12 V before trusting any reading here. *[C, [data sheets](../../../Research/low-vacuum.md#parts-on-fp-and-in-the-lv-power-box)]*
+
 > On this board the gauge voltage rises with pressure. TP3 on the FH board works the other way round: there, higher means better vacuum.
 
 **LD1 (red) on = motor disconnected.** *[S: 60]*

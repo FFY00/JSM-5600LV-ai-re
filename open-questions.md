@@ -311,7 +311,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 | How far is the ROM pressure table from the truth? | Compare the display with a reference gauge on the chamber |
 | Is TP1 set above 4.7 V? If not, high pressures with the 400 µm orifice trip the motor cut-off | Measure TP1 |
 | Does start-up sometimes miss the needle and drive it to 0? By calculation about 1 position in 8 can be missed | Note how long LD1 stays on at each power-on. About 35 s, with the needle not near 255, means a miss |
-| What happens mechanically with the FP1 plug off? By calculation the motor is driven with no cut-off | Do not test. Check the end stops or a slip clutch on VV6 by eye |
+| What happens mechanically with the FP1 plug off? By calculation the motor is driven with no cut-off | Do not test. The potentiometer's end stop holds only [about 0.35 N·m](Research/low-vacuum.md#parts-on-fp-and-in-the-lv-power-box). Check by eye whether VV6 has a slip clutch |
 
 **LV-V1.07** — `Boards/FP-low-vacuum/LV-V1.07`
 

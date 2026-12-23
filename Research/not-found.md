@@ -6,7 +6,7 @@ What was looked for on the web and not found. "Not found" means that the listed 
 |---|---|---|---|
 | Drawings PK02135, PK02181, PK02182, PK02222, PK02631 | The numbers, also with PP, with JEOL, JSM-5600, "service manual", "circuit diagram". Six more languages | 2026-12-23 | Only boards for sale. The Internet Archive index was offline: retry there |
 | Values of fuses F2, F3, F7, F9 of the JSM-5600 | Model names 5600 to 6460 with fuse, power supply, diffusion pump, rotary pump, in seven languages | 2026-12-23 | [Other JEOL machines only](parts-and-drawings.md#fuses-f2-f3-f7-and-f9) |
-| Power or resistance of the diffusion pump heater | Models with heater, watt, ohm, "DP heater fault" | 2026-12-23 | Nothing for JEOL pumps |
+| Power or resistance of the diffusion pump heater | Models with heater, watt, ohm, "DP heater fault" | 2026-12-23 | Nothing for JEOL pumps. **Found later:** [100 V, 600 W, from an owner](owners-and-repairs.md#diffusion-pump-heater) |
 | PA45 data sheet | Maker, Cirrus, data sheet sites, Internet Archive | 2026-12-23 | [Product page and circuit found](parts-and-drawings.md#power-amplifier-pa45). Retry when the Archive index is back |
 | Gate threshold of the 2SK405 | Data sheet sites, sellers | 2026-12-23 | Graded O and Y, no numbers |
 | HPM-1.1N-NT, high voltage for the photomultiplier | Matsusada site, search | 2026-12-23 | Only the later HPMS series |
@@ -54,3 +54,7 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | New high voltage cable for the 5600 | Models with HT cable, connector, repair | 2026-12-23 | [Two owners needed one](high-voltage.md#two-jsm-5600lv-with-a-bad-high-voltage-cable), no source |
 | Resistance and heating current of a JEOL filament | K-type, ohm, ampere, with the models and makers | 2026-12-23 | Nothing |
 | JEOL's procedure for the first HT ON after storage | Conditioning, storage, first power-on, HT, in English, German, French, Japanese | 2026-12-23 | [Our own order](high-voltage.md#first-ht-on-after-years-of-storage) from general sources |
+| Type of the LV gauge PI4 | Pirani, 12 V, 9-pin, 4-20 mA, ULVAC, Okano, JEOL LV models | 2026-12-23 | Nothing that fits. Read the label on the gauge |
+| Solenoid SDC841, trap FT1, the "10 kV" solenoid | The numbers, foreline trap 60 W 100 V, JEOL | 2026-12-23 | Nothing |
+| JEOL brochure or LV manual of the JSM-5600LV | Model names, 5610LV, "low vacuum", in six languages. The Internet Archive index was offline | 2026-12-23 | [Relatives only](low-vacuum.md#using-low-vacuum). **Retry the archive** |
+| JEOL patent on the control of the LV needle valve | Needle valve, motor, pressure control, SEM, Japanese terms | 2026-12-23 | [Older LV patents](low-vacuum.md#how-jeol-describes-it) only |

@@ -71,7 +71,7 @@ Part numbers: EOS PS00011, EVAC PS00009, HT PS00010, LV PS00015, ACU PS00021.
 | How far is the ROM pressure table from the truth? | Compare the display with a reference gauge on the chamber |
 | Is TP1 set above 4.7 V? If not, high pressures with the 400 µm orifice trip the motor cut-off | Measure TP1 |
 | Does start-up sometimes miss the needle and drive it to 0? By calculation about 1 position in 8 can be missed | Note how long LD1 stays on at each power-on. About 35 s, with the needle not near 255, means a miss |
-| What happens mechanically with the FP1 plug off? By calculation the motor is driven with no cut-off | Do not test. Check the end stops or a slip clutch on VV6 by eye |
+| What happens mechanically with the FP1 plug off? By calculation the motor is driven with no cut-off | Do not test. The potentiometer has an end stop that holds only [about 0.35 N·m](../../../Research/low-vacuum.md#parts-on-fp-and-in-the-lv-power-box). Check by eye whether VV6 has a slip clutch |
 
 ## How this was checked
 

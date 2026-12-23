@@ -1,0 +1,139 @@
+# Low vacuum: operation, and the parts on board FP
+
+What the web says about the low vacuum (LV) side of the JSM-5600LV. Our own pages stay the main
+reference: [LV board V1.07](../Boards/FP-low-vacuum/LV-V1.07/), [LV board V1.04](../Boards/FP-low-vacuum/LV-V1.04/),
+[LV power box](../Boards/FP-low-vacuum/unit-wiring.md). Searched 2026-12-23. Nothing here was measured on Filipe's microscope.
+
+## What changes for us
+
+| Finding | Consequence |
+|---|---|
+| The diffusion pump heater of a JSM-5600LV is a **100 V, 600 W** plate, 10.5 cm wide ([owner's report](owners-and-repairs.md#diffusion-pump-heater)) | It draws 6 A and should measure about 17 Ω. **An 8 A fuse F2 is enough**, which agrees with the drawing and not with the manual's 10 A |
+| A chamber that would not vent had a **slow, dirty main valve**; a gentle push finished the sequence | Fits our firmware: EVAC lets no air in until V4 is confirmed closed. Clean and grease the valve before suspecting electronics |
+| The needle motor's driver limits its own current at **about 0.14 to 0.17 A** | A jammed needle warms U15, but **R34 stays cool**. 0.5 to 0.7 V across R34 means a stalled motor |
+| The needle's position sensor is a ten-turn potentiometer with a **weak end stop, about 0.35 N·m** | One more reason never to power the board with plug FP1 off |
+| The +10 V reference chip needs at least 12 V and is fed from +12 V | A slightly low +12 V shifts every pressure and position reading |
+| JEOL's drawing of the JSM-5610LV shows the same LV system as ours | Confirms how sheet 57 was read |
+
+## How JEOL describes it
+
+| Source | Who, when | What it says | Reliability and fit |
+|---|---|---|---|
+| [Low vacuum SEM, note 886](https://www.jeol.co.jp/solutions/applications/details/886.html) | JEOL Japan | See below | JEOL document. JSM-5610LV, the closest relative |
+| [Note 884](https://www.jeol.co.jp/solutions/applications/details/884.html) | JEOL Japan | Example picture at 45 Pa | JEOL document. JSM-5410LV, older |
+| [US 5,097,134](https://patents.google.com/patent/US5097134A/en) | JEOL Technics, 1990 | A rotary pump, an adjustable leak valve and an orifice. **Choosing LV stops the SE detector automatically** | Patent. Same principle as ours |
+| [JPH09320504A](https://patents.google.com/patent/JPH09320504A/ja) | JEOL, 1996, withdrawn | Describes the LV microscopes of that time | Patent. Background only |
+
+Note 886 in our words:
+
+- A second rotary pump sucks on the chamber through the foreline trap. Air enters the chamber through a needle valve with its own shut-off valve. A valve separates the chamber from the column line, and an orifice in the lens keeps the column at about 10⁻⁴ Pa while the chamber is at 1 to 100 Pa. These are our RP2, FT1, VV6, VV2 and VV1.
+- 20 to 30 Pa normally stops charging. More pressure costs resolution and adds noise.
+- The SE detector cannot be used in LV: its 10 kV would discharge through the gas.
+- The backscatter detector has two halves. Their sum shows composition, their difference shows relief. A third element adds the "shadow" picture.
+- Element analysis is less local in LV, because the gas scatters the beam past its target.
+
+## Using low vacuum
+
+Handling advice from laboratories. None is for the 5600LV unless the table says so.
+
+| Source | Machine | What it says |
+|---|---|---|
+| [Teaching notes, Illinois Wesleyan University](https://www.iwu.edu/physics/sem.html) | JSM-5800LV | Orifice of 800 µm below 1 torr (130 Pa), 150 µm above, none for high vacuum. (Our program knows 800 and **400 µm**.) Trap heater on for 30 minutes twice a week if LV is used. Chamber camera off. A dark ring at low magnification: adjust the aperture |
+| [University laboratory manual, October 1999, revised 2006](https://www.richmondscientific.com/manual/jeol-5800lv-scanning-electron-microscope-manual), on a seller's site | JSM-5800LV | Start at 30 Pa. Working distance 8 to 15 mm at 20 kV. "Shadow" level 5 to 7. Z of 25 mm or more to change specimens |
+| [Laboratory instructions, January 2000](http://www.nestlaboratory.com/documents/contentdocuments/23.pdf) | JSM-5800LV | 150 Pa for wet, 20 Pa for dry specimens. The pressure display flashes until the target is reached |
+| [MSU manual](https://cam.msu.edu/_assets/documents/manuals/6610LV_1.docx) | JSM-6610LV | Fit the LV aperture first. Start at 50 Pa, 80 Pa if it still charges, range 10 to 270 Pa |
+| [Hokkaido University manual, 2014](https://xpslab.eng.hokudai.ac.jp/wp-content/uploads/2010/10/f19e90dc0092bdbca03a14669ffb3ebb.pdf) | Another JEOL LV | Choose LV **before** loading. Never pump a wet specimen in high vacuum. Go back to high vacuum at the end |
+| [IT800 guide, Oldenburg, April 2026](https://uol.de/f/5/einr/elektronenmikroskopie/Manuals/JEOL_IT_800_Manual_April2026_.pdf) | JSM-IT800, new | The microscope inserts the orifice itself. On ours it is fitted by hand |
+| [Kumamoto University manual, 2005](https://www.msre.kumamoto-u.ac.jp/wp/wp-content/uploads/2021/08/sem_jsm5600.pdf) | **JSM-5600**, no LV | About 20 minutes from the key to Ready. Press the door while pumping starts |
+| Mailing list, March 2002 ([archive](owners-and-repairs.md#where-this-comes-from)) | JSM-5400LV | Needle valve set by hand and hard to keep steady. Backscatter pictures useful up to about 5,000× |
+| Mailing list, December 2008 | JSM-5800LV | LV pictures weak above 10,000×; fitting LV did not spoil high vacuum pictures. 14 years of heavy use |
+
+**Our reading:** 20 to 30 Pa, 20 kV and 8 to 15 mm working distance is a sensible first trial on a dry specimen.
+
+### Published figures
+
+| Item | JSM-5600LV | Relatives |
+|---|---|---|
+| LV range | 10 to 270 Pa, from a [seller](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600lv/9105934) | 1 to 270 Pa: JSM-5510LV, JSM-6490LV |
+| LV resolution at 30 kV | 5.0 nm in most lists, 4.5 nm in one | 4.5 nm: JSM-5510LV |
+| High vacuum resolution | 3.5 nm | |
+
+No JEOL brochure of the JSM-5600LV was found. These come from universities and sellers.
+
+## Faults others reported
+
+They have a page of their own: [other owners and their repairs](owners-and-repairs.md), from the Microscopy ListServer.
+Three of them matter for the vacuum and LV side:
+
+- **A chamber that would not vent (March 2011, JSM-5600LV).** A valve piston moved too slowly. A gentle push finished the sequence. Old grease and dried O-rings were named. EVAC lets no air in until [V4 is confirmed closed](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md), so a sluggish main valve gives exactly this. *(the link to V4 is our reading)*
+- **EVAC without end (August 2017, JSM-5600LV).** Dust fibres on the chamber door O-ring.
+- **The [diffusion pump heater](owners-and-repairs.md#diffusion-pump-heater)** is a 100 V, 600 W plate, so 6 A: an 8 A fuse F2 is enough.
+
+[JEOL's maintenance manual for the JSM-T220A and T330A](https://wiki.fa-fo.de/_media/equipment:jeol-t330a:jsm-t220a-t330a-scanning-microscope-maintenance-instructions_ocr.pdf) describes the same weakness: its rotary pump vent valve needs vacuum grease on piston and O-ring **once a year**, or it may stick. Older machine, another valve, but a JEOL document.
+
+## Parts on FP and in the LV power box
+
+Capacitors, the solid-state relay, H3Y-2, HE2 replacements and the power supplies are on [parts and drawings](parts-and-drawings.md).
+
+| Part | Source | What matters here |
+|---|---|---|
+| U15 TA7272P, motor driver | [Toshiba, 2001](https://www.rcscomponents.kiev.ua/datasheets/toshiba_ta7272p.pdf) | ±18 V at most, 1.2 A peak. Loses about 3 V. The resistor between pins 8 and 9 sets the current limit |
+| Potentiometer on VV6, 22HP10 10 kΩ | [Sakae 22HP](https://www.althensensors.com/uploads/products/datasheets/22hp-multi-turn-potentiometer-en.pdf) | Ten turns, wirewound. End stop holds about 0.35 N·m. A version with slip clutch exists |
+| Comparators LM2901 | [Texas Instruments](https://www.ti.com/lit/gpn/lm2901) | Inputs valid up to supply minus 2 V, so +10 V here. TP1, TP2 and TP4 stay below |
+| +10 V reference REF01 | Search text of Analog Devices' pages only, the data sheet did not load | Input 12 V or more. Older versions 13 V |
+| Relays TQ2-5V | [Panasonic](https://industry.panasonic.com/global/en/products/control/relay/signal/number/atq209) | Coil 178 Ω |
+| RY1 to RY3, RY5, HE relays | [Panasonic, July 2026](https://www.tti.com/content/dam/tti-commons/supplier/panasonic/ecom/panasonic-he-series-datasheet.pdf) | 24 V coil 300 Ω. Contacts made for heavy loads: **100 mA at 5 V is the smallest recommended** |
+| Timer H3Y-2 | [Omron](https://files.omron.eu/downloads/latest/datasheet/en/m092_h3y-series_solid-state_timers_datasheet_en.pdf) | Setting error up to ±10 % of full scale |
+| Pump ULVAC G-100D | [ULVAC manual](https://showcase.ulvac.co.jp/download/RoughMiddle_VacuumPump/Oil_Rotary/Manual/5100_G/G-100_101/G-100D_100S_E.pdf) | See below |
+
+### What we worked out from them
+
+- **Needle motor:** the data sheet's limit (0.54 to 0.68 V across the resistor) with R34 = 3.9 Ω gives 0.14 to 0.17 A. A stalled motor then costs R34 only about 0.1 W and U15 up to about 2 W.
+- **Needle range:** TP6 at 0.47 to 0.55 V in position 0 is about half a turn from the potentiometer's end. Whether VV6 has the slip clutch version is still open.
+- **RY5** reports that RP2 has power. If its contact carries only a small signal current, it can fail from dirt although the pump runs, and EVAC then reports fault 08. *(inferred, the current was not measured)*
+- **RP2 stays on** for up to about 3 s after its command ends, from C2 with the coils of RY2 and RY4. *(calculated)*
+
+### Pump G-100D
+
+This is the pump a [restored 5600LV](vacuum.md) carries. Read the plate on Filipe's pumps before using these figures.
+
+- 100 L/min at 50 Hz, 120 L/min at 60 Hz. Two stages. Best vacuum 0.067 Pa, or 6.7 Pa with the gas ballast open.
+- A Pirani gauge shows five to ten times more than the figure in the manual.
+- 400 W motor, 8.6 A at 100 V and 50 Hz. F1 with 10 A fits. **The motor has a thermal protector that must be reset by hand.**
+- Oil SMR-100, 800 mL. Change every 3,000 hours or 6 months, and when it is reddish brown, dark or cloudy. A body of 70 to 80 °C is normal.
+- **After long storage with an open inlet the vanes take up water and the pump can seize.** Our advice: check that it turns freely before the first start.
+
+## Still open
+
+The type of gauge PI4, the maker of trap FT1, the solenoid SDC841, and the slip clutch. See [searches without a result](not-found.md).
+
+By calculation PI4 delivers about 6 to 8 mA in good vacuum, so it looks like a gauge with a current output. *(inferred)*
+
+## Downloads
+
+Kept on Genesis in `downloads/low-vacuum/`, not in the repository.
+
+| File | SHA-256 | Source |
+|---|---|---|
+| `22hp.pdf` | `da0c22a33e43bfed2d6d29e8db22262ec088ca8fb3bdd191da09716f108ebaf7` | Sakae |
+| `g100.pdf` | `0aca7d6fc77276375f770f8aab9afb080a2ed5bf08632192ff617fecf8804c54` | ULVAC |
+| `h3y-eu.pdf` | `86a07c6ec17b695fccae2635ed5585cccee943e54116f7e63ec7a9f14ba5dc91` | Omron |
+| `he.pdf` | `0f5b1071d618923cb69b9dfbb79750322fe3cc144b99a15656449526bd485149` | Panasonic HE |
+| `hokudai.pdf` | `e67c97b35e9819b0156935999d8de83139d5de12426ddefdc47f333fe45bec94` | Hokkaido manual |
+| `it800.pdf` | `1b5654e23184680380776da2164ffc6a6a806a0eaa773a8f07ed6445f5a63e88` | IT800 guide |
+| `iwu-sem.html` | `9a92dd348682d34b00ab37fd129b0702ba0dc6602c63944aff4129ee32af56ba` | IWU page above |
+| `jeol884.html` | `81ea72980e326cfdf243e1568f483e0da807d2ef9c018c2b3cc62566f9651133` | JEOL note 884 |
+| `jeol886.html` | `caa2215f0eb8837d0dfb9163d3d1cbec8fae4019e42537f45817d14cf3a79da4` | JEOL note 886 |
+| `JPH09320504A.html` | `4984fcb46291109da45f92f4b06cd6949358733e1f6857f3257015aa9e070cb4` | Patent |
+| `kumamoto-5600.pdf` | `b47139a88734caa7b84247bf768cd1a54ed13a4fc6db74b18fd21ce65cf1b263` | Kumamoto manual |
+| `lm2901.pdf` | `9c6967aee4ef5bfa29a296f3213269931a7883a18d0b1d73f9b1d0510059a644` | Texas Instruments |
+| `msu-6610lv.docx` | `0d7cbb9f057b5ab19ab9fb7ea73d61589982bbbe2c70403c0f21355a8318d616` | MSU manual |
+| `nest5800.pdf` | `24a44d821b08a5eced1dd4bcd0fad09d7a590fb72373d1db1965cf47eb1ab046` | Instructions JSM-5800LV |
+| `sendai-5600lv.pdf` | `079e14b4ddf206972eff612ae224f7444f63bfc69066bc5f21894c5d28d70387` | Data JSM-5600LV |
+| `spilde-5800lv.pdf` | `8cf93ed1490aae34e988e67a01f3eb6031663b483627aeac82c425b4c26467e0` | Laboratory manual JSM-5800LV |
+| `t330a-maint.pdf` | `773c82a2c01458b5abfeabcdd28f551f1ee5437bd5a8381121d1301fdfb10a0d` | T220A/T330A maintenance manual |
+| `ta7272p.pdf` | `a19fe5748b00e4bbcc0a5eeb8015fa50bdf41925ecb11f3fc72238de51f636cb` | Toshiba |
+| `tq2.html` | `6aab42a22f7fe93b5826026f97da82fbdda59a06079372c1863f47804cdea57e` | Panasonic TQ2 |
+| `ubb-5510lv.pdf` | `d096fbdf805b5851fafbc503dece0aab0576e21e9d73b23acc52de719ddb4c91` | Data JSM-5510LV |
+| `uow-6490lv.pdf` | `e3978dae5424b817c724227f1034473e3e7833dfc605dd9b80dece6b0e403433` | Brochure JSM-6490LV |
+| `us5097134.html` | `2502a5290fb443ff0677818374db53bd56215ec92b09b8483592a9379392445c` | Patent |

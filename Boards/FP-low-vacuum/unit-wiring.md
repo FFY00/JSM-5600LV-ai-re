@@ -70,7 +70,7 @@ Mains from the main power unit (TM1) ─ breaker NB1, 15 A ─┬─ RY1 ─ fil
 
 **C2 reads low at first, and that is normal.** While RY4 counts its 3 seconds, its rest contact (1 to 9) connects R3 across C2. R2 and R3 then divide the 24 V, so C2 stands near 19 V and about 0.8 A flows. After the 3 seconds R3 is switched off and C2 rises to about 23 V. *[S: 58; C, without the coil currents]* If C2 stays near 19 V, RY4 has not switched: check RY4. If C2 is much lower, check the 24 V, D2, R2 and C2. *[I]*
 
-RY5 shows that RP2 has mains voltage, not that the pump turns.
+RY5 shows that RP2 has mains voltage, not that the pump turns. Its contact is made for heavy loads, so dirt can stop the small run signal although RP2 has power *[I]*. More on the relay and the pump: [web findings](../../Research/low-vacuum.md#parts-on-fp-and-in-the-lv-power-box).
 
 **The "VV5 monitor" on FH12 15 and 14 does not look at VV5.** It is wired to the coil of RY2. *[S: 46, 57, 58]*
 

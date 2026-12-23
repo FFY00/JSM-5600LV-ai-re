@@ -120,7 +120,7 @@ The PC can switch the front panel off with `77E0`. FIS then checks that the PC i
 
 ### Why nothing worked on that machine
 
-Its owner looks for the cause in the lost power-on message. **The larger cause is FA:** software 5.26 sends all board messages with it, and V1.21 answers "good" and drops them, like V1.32. The version requests are lost in the same way, which fits the zeros of `DE`. *[I for V1.21, tested for V1.32]*
+Its owner looks for the cause in the lost power-on message. **The larger cause is FA:** software 5.26 sends all board messages with it, and V1.21 answers "good" and drops them, like V1.32. The version requests are lost in the same way, which fits the zeros of `DE`. *[tested for V1.32]* For V1.21 the recording shows it: every `FA` was answered within 5 ms, also those that ask FIS to wait for a board. [Details](../../../Communication/pc-to-hardware/6-real-recording.md#why-nothing-reacted)
 
 Later versions of that project take the data out of FA and send it as if it were a SCSI command. **That cannot work either.** Data such as `03 01 00 02 4B 01` then reads as command 03, "reason for status 2". *[E: `fa_on_old_fis`]*
 

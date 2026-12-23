@@ -201,7 +201,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 | Question | How to settle it |
 |---|---|
 | Is that unit still in use? | If not, S1-3 can be OFF. See [the check](Boards/AT-accessories/ACU-V1.08/3-troubleshooting.md#vent-is-refused) |
-| What does the DMASW line switch exactly? The drawing (PK02631) is not in the PDF. By the older JSM-5800 circuit, high = specimen to the meter | Find board DA, or check AT19 pin 3 while the cup moves |
+| What does the DMASW line switch exactly? The 5600 drawing (PK02631) is not in the PDF. **By the JSM-5800 relay circuit (sheet 72): DMASW low = specimen/holder to the meter, high = holder to ground (touch alarm)** — the reverse of the earlier note. RY5 (pulled in by RELAY+ high) selects RY4 (holder→ground) over RY3 (holder→meter); at rest the holder goes to the meter. DMASW starts high, so the meter is selected only when the line is driven low *[I, from sheet 72; the 5600's own PK02631 not seen]* | Confirm on the DA board / AT19 pin 3 while the cup moves |
 | Which way do the BCX axes and positions move on screen? | Needs the BCX option. Send 7230 and look |
 | Are the scan voltages at CH4, CH5 and the D-sub sockets as calculated? | Measure TP4 and TP3 with an oscilloscope while a device scans a full picture |
 | Does PCD pin 3 show the real position of the cup? | Needs the PCD drawing PK02222, or a measurement |

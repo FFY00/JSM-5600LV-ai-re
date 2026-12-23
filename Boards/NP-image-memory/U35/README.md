@@ -172,7 +172,7 @@ A good U35 has SHA-256 `b4f288329738768f3e32bbdfaa98d8cbbba832d2cb2de827c9d91223
 
 | Question | What settles it |
 |---|---|
-| Final proof of the bank for each scan | Logic probe on U35 pins 27, 26 and 2 (MD2, MD1, MD0). Expected: SCAN1 = 0 1 1, SCAN2 and SCAN3 = 0 0 0, SCAN4 = 0 0 1 |
+| Does U32 choose the expected bank for each scan? The wires V0–V11 and MD0–MD2 are settled *[S: 51]*, only the inside of U32 is not | Logic probe on U35 pins 27, 26 and 2 (MD2, MD1, MD0). Expected: SCAN1 = 0 1 1, SCAN2 and SCAN3 = 0 0 0, SCAN4 = 0 0 1 |
 | What uses banks 4, 5 and 6? | The contents of U65, or the same three pins in SCAN1 with EMP mode off and on. Expected on a JSM-5600: always 0 1 1, because its program and software have no other request. 1 0 0, 1 0 1 or 1 1 0 means one of them is in use |
 | Does the table value start at DWA4? | With the power off this cannot be seen, because U32 is in between. In SCAN1, compare U36 pin 11 with DWA4 on U74 pin 18 at the start of a line: both should be high |
 | Are the lines that share a row averaged, skipped, or does the last one win? The manual says averaged, but on terminus' board a logic chip [looks like it skips](../GALs/README.md#live-picture-format-v35). The simulation keeps the last one | Compare the live and saved picture of a fine horizontal pattern in SCAN4 |

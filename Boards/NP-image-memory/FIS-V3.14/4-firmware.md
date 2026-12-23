@@ -18,7 +18,7 @@ The device calls itself `JEOL    PCSEM           0.00`. Commands have 6 bytes, o
 | C2 01, 02 | Memory running (byte 4 = 0) or frozen (1), exposure meter | none |
 | C2 10 | Mains 50 or 60 Hz, JSM-5900 family | none |
 | C3 | Image and photo functions: [scan](7-image-path.md#start-a-scan), [cursor](7-image-path.md#cursor-lines), [text](7-image-path.md#text-and-test-pictures). At most 64 bytes | out |
-| C4, C5, C6, C7, C8, CA, CC, CE | Read one register, number in byte 1 | in |
+| C4, C5, C6, C7, C8, CA, CC, CE | Read one register, number in byte 1. Answer: new mark, number, value **high byte first**, unlike D0. [Which command for which register](#registers) | in |
 | **CB** | Read registers E5, E6, E7 | in |
 | CC 80 | Size of the register table: 608 bytes, 152 registers | 4 bytes in |
 | **CC 81** | Machine model from S1, for example `15 E0` = 5600, high byte first | 4 bytes in |

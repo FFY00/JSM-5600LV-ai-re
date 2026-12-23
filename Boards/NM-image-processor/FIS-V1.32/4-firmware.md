@@ -18,7 +18,7 @@ The device calls itself `JEOL    PCSEM           0.00`, type 3 (processor). Comm
 | C2 00 | Scan mode, in byte 4 | none |
 | C2 01, 02 | Memory running (byte 4 = 0) or frozen (1), exposure meter | none |
 | C3 | Image and photo functions, see below | out |
-| C4, C5, C6, C7, C8, CA, CC, CE | Read one register, number in byte 1 | in |
+| C4, C5, C6, C7, C8, CA, CC, CE | Read one register, number in byte 1. Answer: new mark, number, value **high byte first**, unlike D0. [Which command for which register](#registers) | in |
 | CC 80 | Size of the register table: 568 bytes, 142 registers | 4 bytes in |
 | D0 | **All registers**: changed flag, number, value (low byte first). Removes the flags | 568 bytes in |
 | D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide. Leaves the memory frozen, some pixels are wrong | none |

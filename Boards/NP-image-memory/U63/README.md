@@ -149,8 +149,8 @@ It lists the first wrong entries by bank and line. Add `--out FOLDER` to redraw 
 
 | Question | What settles it |
 |---|---|
-| Do A12–A14 carry the bank, as on the newer board? | Scope U63 pins 2, 26 and 27 while changing scan speed. Expected (A13, A12): SCAN1 = 1 1, SCAN2 and SCAN3 = 0 0, SCAN4 = 0 1, with A14 low |
-| Do A0–A11 carry the scan line? | Scope pin 10 (A0). It should change once per scanned line, every 0.256 ms in SCAN2 |
+| Do A12–A14 carry the bank? On the newer board they do *[S: 51]*, which is only a hint for this one | Scope U63 pins 2, 26 and 27 while changing scan speed. Expected (A13, A12): SCAN1 = 1 1, SCAN2 and SCAN3 = 0 0, SCAN4 = 0 1, with A14 low |
+| Do A0–A11 carry the scan line? On the newer board they do *[S: 51]*, which is only a hint for this one | Scope pin 10 (A0). It should change once per scanned line, every 0.256 ms in SCAN2 |
 | Do the outputs load U45–U49? | Power off, check continuity from U63 and U64 pins 11–13 and 15–19 to pins 3–6 of those counters |
 | Does GAL V35 select the bank? | Power off, continuity from V35 pin 16 to U63 pin 2 (A12), and V35 pin 15 to U63 pin 26 (A13). If not, try U1 and V37 |
 | Is bank 2 used on this machine? | Only with the MP-65270 option, a software release. Look for 2560 x 1920 in the list for scan 4 (Setup, Frame Store). In software 5.26 it is the line `EIM=ON` in `sem.ini` |

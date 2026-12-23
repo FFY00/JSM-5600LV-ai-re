@@ -167,7 +167,7 @@ It lists every wrong entry with mode and line.
 
 | Question | What settles it |
 |---|---|
-| Final proof that bits 7–5 of port 0218 drive A14–A12 | Logic probe on U33 pins 27, 26, 2 while changing the scan. Expected: 1 1 1 in Scan1, 0 0 0 in Scan2, 0 0 1 at 1280 x 960 |
+| Does U32 pass bits 7–5 of port 0218 on to A14–A12 unchanged? The wires from U32 to A0–A14 are settled *[S: 51]*, only the inside of U32 is not | Logic probe on U33 pins 27, 26, 2 while changing the scan. Expected: 1 1 1 in Scan1, 0 0 0 in Scan2, 0 0 1 at 1280 x 960 |
 | Are the lines before and after the image really written? | Scope the write signal of U37 (pin 13) during those lines |
 | Does averaging take the old value from U37 or from U58? | Set averaging above 1 with U33 and U34 removed (power off to pull them), and see whether the live picture still averages |
 | Why does the table run to twice the height? | Unknown. It may only be a safety margin |

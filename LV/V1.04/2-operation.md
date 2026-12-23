@@ -1,0 +1,117 @@
+# How the LV board works
+
+Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+
+## Start-up: finding the needle
+
+The board does not move the needle to an end stop. It works out where the needle already is, so the motor will not jump when it is connected.
+
+1. Motor disconnected, LD1 on. *[F: 1EFA]*
+2. The position target counts up from 0, one step every 0.137 s, while the board watches the motor amplifier. *[F: 2F06]*
+3. When the amplifier output is near zero, the target equals the real position. The search stops.
+4. Motor connected, LD1 off. The position is sent as 7186. *[F: 1FD6–202A]*
+
+| Needle | Time to LD1 off |
+|---|---|
+| Position 40 | 6 s |
+| Position 200 | 28 s |
+| **No match in the whole sweep** | **35.6 s, then target 0: the needle is driven to its lowest position** |
+
+*[E: `start`, `start_high`, `start_between`, `start_no_match`]*
+
+- A match needs the amplifier within about ±1.5 V. One step changes it by about 3.5 V, so a needle resting almost exactly between two steps matches neither. *[C; E: `start_between`]*
+- **Messages received during the search are thrown away.** An LV mode message sent then is lost. *[F: 1FC4–1FD4; E: `start_deaf`]*
+
+## Working with EVAC
+
+```mermaid
+sequenceDiagram
+  participant PC as PC (through EOS)
+  participant E as EVAC (FH)
+  participant L as LV board (FP)
+  Note over L: Power-on: needle search
+  L-->>PC: 7186 needle position
+  PC->>E: 4401, or LV button pressed
+  E->>L: 4404 LV mode (sent at the start of the change)
+  L-->>PC: 7100 0002 manual
+  Note over E: pumps down in LV, opens VV2
+  E->>L: 6303 EVAC, 6304 HT READY
+  PC->>L: 7100 01 automatic, 7105 target, 7101 01 start
+  L-->>PC: 7107 pressure, 7108 direction, 7186 position
+  L->>E: 7104 0001 close VV2 (only for the 1 Pa setting)
+  E->>L: 7104 0004 VV2 closed
+  PC->>E: 4400
+  E->>L: 4402 HV mode
+```
+
+*[F: LV 1A9E–1C12, EVAC 1706–1766, 6C08, 70BC; E: `normal`. The PC's exact order is I]*
+
+**What each side knows about the other**
+
+| Question | Answer |
+|---|---|
+| Does EVAC check that this board exists? | **No.** It receives and ignores 7186 and 7107 |
+| Does this board tell EVAC it is there? | No message is meant for that. EVAC acts only on 7104 and 7185 |
+| What enables LV on EVAC? | DIP switch S2-1, as found in the [EVAC analysis](../../EVAC/V2.01/README.md) |
+| Can the PC detect this board? | It could. The board answers a version request (6F31) with its version. Whether the PC asks is unknown |
+| Does this board check for EVAC? | No. It stays idle until it hears 4404 |
+
+**Effect of each EVAC message**
+
+| From EVAC | This board |
+|---|---|
+| 4404 | LV mode on, manual control, searches stop. The needle does not move |
+| 4402 | LV mode off, stops pressure reports, tells EVAC that VV2 may open. The needle does not move |
+| 6305 VENT | Control and reports suspended |
+| 6303, 6304 | Control resumes. A search that was running continues with the old target *[E: `vent`]* |
+| 7104 0004 / 0002 | VV2 is closed / open |
+
+If the gauge input shows air pressure, the board also suspends itself, at the next message it receives of any kind. *[F: 1B3C]*
+
+### Where the two can disagree
+
+| Case | Result | Mark |
+|---|---|---|
+| LV requested while already in LV | EVAC sends 4402. The machine stays in LV, this board stops | E: `repeat_lv` |
+| HV requested while already in HV | EVAC sends 4404. This board believes it is in LV | E: `repeat_hv` |
+| EVAC is asked for its status (63FF) in the seconds between 4404 and the real change | EVAC answers 4402. This board is still idle at HT READY | E: `poll_midway` |
+| This board restarts alone while in LV | It waits for a 4404 that EVAC does not repeat by itself | F: EVAC 7146, 1722 |
+
+In every case the next 63FF to EVAC, or switching to HV and back, puts it right. *[F: EVAC 7164–7174; E: `repeat_lv`]*
+
+The LV button on the panel cannot cause the first two, because EVAC always asks for the opposite of the present mode. A PC command can. *[F: EVAC 1404–1414, 6D7C–6DC0]*
+
+## Automatic pressure control
+
+Needs LV mode, automatic (7100 01), a target (7105) and start (7101 01).
+
+1. **First jump.** The needle goes to a learned position for that target if there is one, or to the fixed table. If the pressure is already within 5 Pa it does not move. *[F: 21A4, 3046]*
+2. **Steps.** Every 5.3 s, or 10.7 s after some moves, it compares pressure with target and moves the needle by 1 to 6 positions. *[F: 24A6, 282C]*
+3. **Close.** Within 4 Pa (10 Pa from 140 Pa up) and steady, it moves one position at a time. *[F: 26B8]*
+4. **Settled.** Within 2 Pa (5 Pa from 140 Pa up). It sends 7108 0000 and stores the needle position for this target. *[F: 25C2–25F8]*
+5. **Hold.** It keeps the pressure at which it settled, and corrects if it drifts. *[F: 24E0]*
+
+**Time limit:** 59 steps, 315 s, matching the 5 minutes in the manual. It then sends 710A and switches to manual. **The needle stays where the search left it.** *[F: 1C3E, 1D5A–1DBC; E: `timeout`; M]*
+
+**Target 1 Pa** is special. The board asks EVAC to close VV2, sets the needle to 0 and does not regulate. *[F: 21D4–2208; E: `auto_1pa`]*
+
+**Pressure readings** are an average of 16 samples over 0.32 s, sent as 7107 every 0.84 s when they change. *[F: 2E6A, 2F90]*
+
+## Manual control and orifice
+
+| Setting | 800 µm (default at reset) | 400 µm |
+|---|---|---|
+| Manual limit | Position 140, about 137 Pa | None |
+| Position after a lock is released (7103) | 100, about 97 Pa | 220, about 235 Pa |
+| Last target of the learning run | 130 Pa | 270 Pa |
+
+*[F: 2DB2, 2E00, 3788–379A, 3900–391C; E: `manual`, `limit_400`]* These agree with the manual: 1 to 130 Pa and 1 to 270 Pa, and "approx. 100 Pa" and "approx. 250 Pa" after a lock. *[M]*
+
+- The limit of 140 applies to manual moves and when the orifice is changed. **Automatic control does not apply it.** *[F: 282C–2D18; E: `learn` ends at position 158]*
+- In manual, a second request for position 0 closes VV2. Position 3 or higher opens it again. *[F: 2E12–2E48]*
+
+## Learning run
+
+Message 7142 01 makes the board settle at 10 Pa, then 20 Pa and so on to the last target. It stores the needle position of each and fills in the values between. It took 10 minutes in the emulator. If the needle keeps reversing direction at one target it reports 710B and goes on. *[F: 3686, 38AE; E: `learn`]*
+
+The table can be read with 7141 and written with 7140, so the PC could save it. *[I]*

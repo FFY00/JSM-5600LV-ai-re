@@ -1,6 +1,6 @@
 # FIS and imaging: the processor, SCSI, U29/U65 and image capture
 
-For the boards [NP](../Boards/NP-image-memory/FIS-V3.14/README.md) (Filipe) and [NM](../Boards/NM-image-processor/FIS-V1.32/README.md) (terminus). Searched on 2026-12-23.
+For the boards [NP](../Boards/NP-image-memory/FIS-V3.14/README.md) (Filipe) and [NM](../Boards/NM-image-processor/FIS-V1.32/README.md) (terminus). Searched on 2026-12-23 in English, Japanese, German, French, Russian, Chinese and Korean. The last two of four rounds found nothing new.
 
 **Already on other pages:** [how long the chips last, replacements, video chips](logic-chips.md), [recording the SCSI link](communication.md), [other owners' PC programs](software.md).
 
@@ -23,7 +23,7 @@ XC17S40 with the contents of an XCS40.
 | Format: 1,076 frames of 306 bits, each with four check bits | [Xilinx DS060](https://techwww.in.tu-clausthal.de/site/Dokumentation/IC_digital/Xilinx-FPGA/Spartan2/spartan.pdf) | Data sheet |
 | **How the check bits are calculated:** CRC-16 with polynomial 8005. The bits go in inverted, the first start bit counts as 1, and the first two data bits of the first frame both count as the first | [Project Combine](https://github.com/prjunnamed/prjcombine), `xilinx-bitstream` | Worked out by others. **We confirmed it** on the next file: all 1,077 frames fit |
 | A real, public file for an XCS40XL, the 3.3 V sister | [573in1](https://github.com/spicyjpeg/573in1), `data/fpga.bit` | First-hand |
-| Wiring and settings of the XC4000E family, to which the XCS40 belongs | [Project Combine](https://prjunnamed.github.io/prjcombine/) | Worked out by others. No program that draws the circuit |
+| Wiring and settings of the XC4000E family, to which the XCS40 belongs | [Project Combine](https://prjunnamed.github.io/prjcombine/) | Worked out by others. No program that draws the circuit. [A paper of 2008](https://dl.acm.org/doi/10.1145/1344671.1344729) did it for newer Xilinx chips |
 | The XCS40 can be read back through its test pins only if the design allows it | [Xilinx XAPP017](https://www.cs.york.ac.uk/rts/docs/Xilinx-datasource-2003-q1/appnotes/xapp017.pdf) | Data sheet. [On this board](../Boards/NP-image-memory/U29-U65/README.md#reading-the-logic-chips-instead) |
 
 Nobody was found who has read an XC17S chip with an Arduino. **Our reader rests on the data sheet and a simulation.**
@@ -59,7 +59,7 @@ Both programs set the same values: *[F; NEC data book]*
 | 1280 × 960 picture | About 1.3 s *[C]* | At least about 0.35 s *[C]* |
 | What sets the limit | The processor *[I]* | The processor. The chip can do 5 MB/s *[data sheet; I]* |
 
-- **Odd addresses:** in 16-bit transfers the V50 first lowers an odd start address by one, and NEC says to always choose even ones. *[NEC data book 1991, DMA section]* This concerns only `E8` and `EA` from your own programs. JEOL's software uses even addresses.
+- **Odd addresses:** in 16-bit transfers the V50 first lowers an odd start address by one, and NEC says to always choose even ones. *[NEC data books 1987 and 1991, DMA section]* This concerns only `E8` and `EA` from your own programs. JEOL's software uses even addresses.
 - Sources: [uPD72611 data sheet and manual](https://bitsavers.org/components/nec/_dataSheets/), [Fujitsu SCSI guide 1989](https://bitsavers.org/components/fujitsu/_dataBooks/1989_SCSI_Product_Guide.pdf) for the MB89352.
 - No measured speeds of an MB89352 were found.
 
@@ -77,6 +77,8 @@ If FIS fails for good, the picture can still be had: a device moves the beam thr
 | Project | What it is | Fits? |
 |---|---|---|
 | [Open Beam Interface](https://github.com/nanographs/Open-Beam-Interface) | Open scan generator and digitiser, 14 bits, pictures up to 16,384 × 16,384. Supported: JEOL 35C, 840, 6300/6400, T330 | **The voltages fit:** it handles ±1 to ±10 V, and our input needs about ±4.5 V and ±5.1 V. *[[its documents](https://nanographs.github.io/Open-Beam-Interface/hardware/accessory/generic_selector.html); C]* The 5600 is not on its list |
+| [DISS5 and DISS6](https://www.pointelectronic.de/en/parts/smart-controllers/diss6-imaging-scanner-sem/), point electronic | Commercial scan and capture device for the external scan input. **A French service company [fitted a DISS5 to its JSM-5800](https://wjaelectron.com/december-2020/)** in 2020, for pictures up to 16,000 × 16,000 | A close relative works. The 5600 is not named |
+| [SEMView8000](https://www.semtechsolutions.com/product/win11-jeol-jsm-5600lv-refurbished-sem/), SEMTech Solutions | **Replaces the whole electronics and has been fitted to a JSM-5600LV.** Pictures up to 8k × 8k | Yes, but nothing of JEOL's electronics stays |
 | [SavvyScan](https://github.com/Pr4Et/SavvyScan) | Scan generator for several detectors at once, still maintained in 2026 | Made for transmission microscopes |
 | [OpenSEM](https://github.com/stevenlovegrove/OpenSEM) | Plan for open SEM electronics | Early stage, no change since 2022 |
 | [LEO 438VP controller](https://github.com/benkrasnow/Electron_Microscope_LEO_438VP_Controller) | New electronics for a whole microscope | Another maker. Useful as an example |
@@ -89,6 +91,8 @@ If FIS fails for good, the picture can still be had: a device moves the beam thr
 ## Other people's descriptions of this image system
 
 None was found. [US and European patent EP0737997](https://patents.google.com/patent/EP0737997B1/en) of 1995 describes a similar layout, with separate picture and display memories and direct transfer to the PC. It is Hitachi's, not JEOL's.
+
+A [paper of 2026](https://link.springer.com/article/10.1186/s42649-026-00137-7) describes a scan and capture system with programmable logic for ordinary SEMs. Only its summary was seen.
 
 ## Downloaded files
 

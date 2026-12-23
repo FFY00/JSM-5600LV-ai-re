@@ -32,7 +32,7 @@ From sheets 48 to 52 (drawings PK02180 and PK02183, May 2000), the board photo a
 | NM2 | RS-232C, output of [debug text](3-troubleshooting.md#debug-text-on-nm2) | 1 GND, 2 TXD, 3 RXD, 4 RTS, 5 CTS, 6 DSR, 7 DTR |
 | NM3 | STATUS switch on the rear panel | 1 common, 2 to 5 = values 1, 2, 4, 8 |
 | NM5, NM8, NM13 | Reset inputs, joined together. A voltage from pin 3 to pin 2 resets the processor | |
-| NM6 | RS485 to EOS (CD3) | 1 guard, 2 = A, 3 = B |
+| NM6 | RS485 to EOS (CD3) | 1 guard, 2 = A, 3 = B. Pin 1 is joined only to NM7 pin 1. [Pin 1 is not a ground](../../../Communication/inter-board-bus/1-wiring.md#pin-1) |
 | NM7 | RS485 to EVAC (FH6) | the same |
 | NM9 | Photo printer | 1 GND, 2 print, 3 busy |
 | NM11 | Magnification code | |

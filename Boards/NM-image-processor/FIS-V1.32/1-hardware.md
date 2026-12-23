@@ -36,8 +36,8 @@ There is no schematic of this board. This page combines the firmware, the board 
 | NM2 | RS-232C, unused | 1 GND, 2 TXD, 3 RXD, 4 RTS, 5 CTS, 6 DSR, 7 DTR |
 | NM3 | SCSI address switch on the rear panel | |
 | NM5, NM8, NM13 | Reset inputs | through PC1 |
-| NM6 | RS485 to EOS (CD3) | 2 and 3 data pair, 1 guard |
-| NM7 | RS485 to EVAC (FH6) | 2 and 3 data pair, 1 guard |
+| NM6 | RS485 to EOS (CD3) | 2 and 3 data pair, 1 guard, joined only to NM7 pin 1. [Pin 1 is not a ground](../../../Communication/inter-board-bus/1-wiring.md#pin-1) |
+| NM7 | RS485 to EVAC (FH6) | The same |
 | NM9 | Photo printer | 1 GND, 2 PRN ON, 3 PRINT BUSY |
 | NM11 | Magnification code output (port 170) | |
 

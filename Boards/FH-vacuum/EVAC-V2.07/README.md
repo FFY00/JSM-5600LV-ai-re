@@ -144,7 +144,15 @@ python3 tools/join_halves.py OLD.bin NEW1.bin JOINED.bin
 
 The script writes a file only if the two halves fit: calls from one half must land on routine starts in the other, and the program must run on correctly across the block borders. It was tested by splitting and joining V2.01, which gave back the original exactly. It refused a wrong version, shifted blocks and an unsteady read.
 
-**On the board, pin 67 drives VV3** (chamber valve to RP2). If the pin itself is damaged, VV3 may fail too. **The dead pin is the A10 input used only in PROM mode. It does not mean VV3 is dead.** When the board runs, P2.2 is an output that drives VV3, a different function of the same pin, through driver U5. The two could fail apart. Evidence VV3's output still worked: in the 2022 video the self-test ran past 5 s with S2-1 ON, and a VV3 output stuck ON would have stopped it with fault 0D (the 0D test is confirmed in V2.07; its 5 s timing is from V2.01). That shows VV3 could switch OFF, not that it can switch ON. To check on the machine, watch the VV3 LED: off during the self-test, on in PRE EVAC. Fault 0D or 30 means it is stuck on; fault 31 (V2.01 numbering) means it will not switch on. The 2022 stop came before VV3 is used, so it does not bear on this either way.
+**On the board, pin 67 drives VV3** (chamber valve to RP2). The A10 input that is dead is used only in PROM mode; when the board runs, the same pin is P2.2, an output that drives VV3 through low-side driver U5. The input and the output are separate circuits on one pad, so the dead input does not by itself prove the output is dead. But three things now point at this one net, so the VV3 output is a leading suspect, not a remote one:
+
+- The pin's input stage has failed (5 V on the lead still read as 0).
+- On the schematic scan, the only coloured marks trace the VV3 circuit (U5 pin 7 to FH12-7, R37 to FH12-8, FH12 7/8 to F-9 pins 3/4), dated 2022-11-29. A prior investigator was already following VV3.
+- U5, the VV3 driver, was replaced (it is socketed in the 2026 photo, soldered in the 2022 video).
+
+The drive is **active low**: P2.2 low energises VV3, P2.2 high (the rest state) leaves it off. Against a hard short: Filipe's 5 V through 1 k on pin 67 means the pad is not clamped low, so an output **stuck low** (VV3 stuck on, fault 0D at ~5 s) is unlikely. The open question is the other direction, whether the pad can still actively pull **low** to energise VV3, and only PRE EVAC exercises that.
+
+What the dumps do and do not show: in the 2022 video the self-test ran past 5 s with S2-1 ON, which a VV3-stuck-on fault (0D) would have stopped, so VV3 could switch **off**; nothing in the dumps shows it switching **on**. To separate the chip output from the downstream circuit before the warm-up, and to read the fault, see [the VV3 drive test](4-pump-down-test.md#the-vv3-drive-test). Watch the VV3 LED: off during the self-test, on in PRE EVAC. Fault 0D or 30 = stuck on; fault 31 (V2.01 numbering) = will not switch on.
 
 ## When a good dump arrives
 

@@ -26,7 +26,7 @@ U16 is a Hitachi H8/338 (HD6473388CP, PLCC-84). **Port bit 0 = valve energised =
 | SL1 | "10K OFF" solenoid | P1.5 (high) | 73 | TR12, RY2 | FH12 6 / 5 | not read by firmware |
 | LMP | Lamp option | P1.6 (high) | 72 | TR18, RY6 | FH18, FH19 | not read by firmware |
 
-U1, U3, U5 and U11 are TD62308 low-side drivers. On Filipe's board U1, U3 and U5 were [replaced by TBD62308APG](../../../sem-ffy00-photos.md#vacuum-board-fh). The + side of each coil comes from +24V-CTRL.
+U1, U3, U5 and U11 are TD62308 low-side drivers. On Filipe's board U1, U3 and U5 were [replaced by TBD62308APG](../../../sem-ffy00-photos.md#vacuum-board-fh) and are now socketed; in the 2022-12-11 video they were still soldered, with a clean board around U1. The 2026 photo also shows brown residue left of U1 and browned tops on R2 (V8), R5 (V5), R9 (V1) and R13 (V2, faint), so these valve drivers ran hot or failed and were worked on after the video. The new lot code 3153AJ may be week 15 of 2023. *[photos; lot-code reading inferred]* The + side of each coil comes from +24V-CTRL.
 
 **V4 and VV1 are moved by vacuum, not compressed air.** V7 and VV4 connect their pistons to the rotary pump manifold, or to air when off. A poor manifold vacuum therefore shows up as "V4 will not open". *[S: 43, 57]*
 
@@ -183,6 +183,17 @@ HT READY leaves the board on FH2 pins 3 and 2. It needs three things in hardware
 - Opening the cooling water contact does this directly, with no firmware involved.
 - C1 (22,000 µF) keeps V8 energised for a moment, so V5 closes before RP1 is vented. *[S: 43; purpose I]*
 - RESET (S3 on the board, or the START position of the key switch) also drops +24V-CTRL until the firmware turns it back on. *[S: 44]*
+
+**Fuse values — the documents disagree.** The schematic (sheet 1, rev D) and both printed manuals (page 5-17) give different ratings. The power tree above uses the schematic's.
+
+| Fuse | Protects | Schematic sheet 1 rev D | Manual p5-17 |
+|---|---|---|---|
+| F2 | DP heater | 8 A | 10 A |
+| F3 | RP | 10 A | 8 A |
+| F7 | T1 | 3 A | 8 A |
+| F9 | — | 2 A | 3 A |
+
+**Follow the rating printed at the fuse holder on the machine, and never fit a larger fuse on the strength of either document.** A fuse rated too high can let a fault run long enough to overheat a pump, transformer or the DP heater. If the holder marking and both documents disagree, stop and check the wiring before guessing.
 
 ## Front panel connector FH4
 

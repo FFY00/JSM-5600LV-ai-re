@@ -31,6 +31,7 @@ The `.HEX` files in `Firmware (terminus)/` are not copied, because each one hold
 | [ES](#board-es) | ESITF CTRL B. (ESITF option) | PP02321-0 | 75 (PDF page 78) | [operation_overview_3](../../Documentation/Board%20Mapping/operation_overview_3_annotated.jpg) |
 | [FH](#board-fh) | EVAC. CTRL B. | PP02151-6 | 44–46 (PDF page 47) | [column_overview_1](../../Documentation/Board%20Mapping/column_overview_1_annotated.jpg) |
 | [FP](#board-fp) | LV CTRL B. | PP02213-3 | 59–60 (PDF page 62) | [column_overview_1](../../Documentation/Board%20Mapping/column_overview_1_annotated.jpg) |
+| [HJ](#board-hj) | OP B. (OKB option, operation panel) | not seen; the schematic says PP02156 | 80 (PDF page 83) | no photo |
 | [NM](#board-nm) | FIS CPU (from its chip labels) | PP02181-4 | not listed in the contents | [operation_overview_1](../../Documentation/Board%20Mapping/operation_overview_1_annotated.jpg) |
 | [NP](#board-np) | FIS B. | PP02182-3 | 49–56 (PDF page 52) | [operation_overview_1](../../Documentation/Board%20Mapping/operation_overview_1_annotated.jpg) |
 
@@ -43,6 +44,7 @@ Names and sheets come from the contents pages of the 1998 schematics PDF in `Doc
 - **H8/338 dumps are larger than the chip:** AT U44, BJ U21, CD U17, FH U16 and FP U9 are 128 KB files, but the H8/338 is believed to have only 48 KB of ROM (check the datasheet). What follows offset 0xC000 is mostly repeated filler, so it is probably not firmware. It has been left in place.
 - **Where the terminus versions come from:** the labels in the photos, which Filipe confirmed match the dumps (2026-12-23). The NM program also has its version number in readable text, and the H8/338 programs have a version record (next section).
 - **EVAC V2.07 is a bad dump:** in the program area (0x0000–0xBFFF) every 1 KB block with address line A10 high is a copy of the block before it. So 0x0400–0x07FF, 0x0C00–0x0FFF and so on are missing, which is half of the program. The other half looks real: 0x0000–0x03FF matches V2.01 in 1000 of 1024 bytes. The likely cause is A10 not reaching the chip while reading, for example a bad adapter contact. The second read (`-dump2`) is identical in this area, so the two cannot repair each other. They differ only above 0xC000, outside the chip's ROM. The chip needs to be read again.
+- **OKB dump repeats:** the first 32 KB of HJ U6 is repeated at 0x8000. The program ends at 0x1201.
 
 ## Version records inside the programs
 
@@ -137,6 +139,14 @@ LV CTRL B. Labels are visible in [FP.jpg](../../Documentation/Board%20Close-ups/
 |---|---|---|---|---|---|
 | [LV-FP-U9-V1.04-PS00015.bin](FP/LV-FP-U9-V1.04-PS00015.bin) | terminus | [FP-U9.BIN](../../Firmware%20%28terminus%29/FP-U9.BIN) | PS00015 5600 / LV FP U9 / VER 1.04 | H8/338 microcontroller (HD6473388CP10) |  |
 | [LV-FP-U9-V1.07-PS00015.bin](FP/LV-FP-U9-V1.07-PS00015.bin) | FFY00 | [LV-FP-U9-V1.07-PS00015.bin](../../Firmware%20%28FFY00%29/LV-FP-U9-V1.07-PS00015.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
+
+## Board HJ
+
+OP B. (OKB option, operation panel). No photo of this board.
+
+| File | Source | Original | Label text | Chip | Note |
+|---|---|---|---|---|---|
+| [OKB-HJ-U6-V1.02-PS00014.bin](HJ/OKB-HJ-U6-V1.02-PS00014.bin) | FFY00 | [OKB-HJ-U6-V1.02-PS00014.bin](../../Firmware%20%28FFY00%29/OKB-HJ-U6-V1.02-PS00014.bin) | no photo | H8/330 microcontroller (HD6473308) per the 1998 schematic, not checked on the board | Version as given by Filipe; no version record found in the program. |
 
 ## Board NM
 

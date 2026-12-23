@@ -134,7 +134,7 @@ These are simulated from the ROM contents. The black or white surroundings depen
 | Question | What settles it |
 |---|---|
 | Is PP02182-3 wired like sheet 55? | Power off, continuity: U66 pins 23, 2, 26, 27, 20 and 22 to ground; U66 pin 21 to U65 pin 19; U66 pins 11–13 and 15–19 to U50 |
-| How does the inverted half become a black background? The DAC palette allows white text, a black layer or the plain image *[F: F5DF8, 0040:00E8; S: sheet 54]*, but the logic between is not traced | Decode the NP GALs that take U50's output, or watch U50's output with both background settings |
+| How does the inverted half become a black background? The DAC palette allows white text, a black layer or the plain image *[F: F5DF8, 0040:00E8; S: sheet 54]*, but the logic between is not traced. The GAL fuse maps do not settle it: none is recognisable as the text path | Power off, continuity from U50's serial output (pin 9, or its inverse on pin 7, if it is an HC165; pin 13 if an HC166). Try the nearest GALs, U1 and U2, first. Or watch that output with both background settings |
 | Does the PC send codes 0E to 1F for the special characters? | Type each one in the text editor and compare it with the chart |
 | Is the text in saved image files drawn by this ROM? | Compare the letter shapes in a saved file with the chart |
 

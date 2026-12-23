@@ -56,6 +56,7 @@ class Sim:
             elif k == 6: s.say(t, 'ACC-ON ' + ('off' if b else 'on'))
             elif k == 5: s.say(t, ', '.join('%s %s' % (n, 'off' if b >> i & 1 else 'on') for i, n in P9 if (a ^ b) >> i & 1))
         s.seen = s.L.emu_nev()
+        if s.seen > 100000: C.c_int.in_dll(s.L, 'nev').value = s.seen = 0      # all read: empty the event list before it is full (200,000)
         if s.quiet: s.out = []; s.fil = None
         if s.fil and s.L.emu_now() - s.fil[0] > .7: s.flush()
 

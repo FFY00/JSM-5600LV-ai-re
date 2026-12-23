@@ -10,6 +10,7 @@
   python3 -B ht_extra.py --fuzz          400 random series of valid commands, checked against 7 rules
   python3 -B ht_extra.py --words         all 65536 one-word messages with HT off: which ones have any effect
   python3 -B ht_extra.py --noise         random bytes and damaged messages on the bus with HT on
+  python3 -B ht_extra.py --lost          48,000 commands of each kind (off, ramp, down, kv, or all) at random moments: is an output write lost?
   python3 -B ht_extra.py --qrace         the same for every kind of answer, with both interrupts that send reports
   python3 -B ht_extra.py --queue         a load current report queued in the middle of the answer to a filament setting
   python3 -B ht_extra.py --tables        latch values and test point voltages for every kV"""
@@ -191,6 +192,54 @@ def endless(job):
     end = big > 10; turn(s, (0x4000,)); s.run(.05); return val, n, w, big, last, end, late, v(s, 0xf8f8)
 
 
+def restart_heat():
+    """DET-ON left on by HT OFF: how soon does the filament get power at the next HT ON, and from which output? By the drawings RY3 frees the oscillator with HT-ON"""
+    for left in (0, 1):
+        for fil in (0, 255):
+            s = H.Sim(open(ROM, 'rb').read(), ''); ready(s); q = s.L.emu_poke; p = s.L.emu_peek
+            if fil: s.send(0x0100, after=.5)
+            s.send(0x4000, after=.5)
+            if left: q(0xffc1, p(0xffc1) & ~0x20); q(0xf905 if ROM == NEW else 0xf903, 1)
+            if fil: s.send(0x01c8, after=.3)
+            old = lat(s, FIL); f = [2, 0x40, 1]; s.put([0xf1] + f + [-sum(f) & 255]); t = d = None
+            for i in range(30000):
+                s.L.emu_run(1e-4)
+                a = p(0xffc1)
+                if t is None and not a & 0x80: t = s.L.emu_now()
+                if t is not None:
+                    if d is None and not a & 0x20: d = s.L.emu_now() - t; first = lat(s, FIL)
+                    if s.L.emu_now() - t > .5: break
+                if i % 200 == 199: s.put([0x24])
+            print('  DET-ON left %s, filament output %3d before HT ON: detector and filament can start %3.0f ms after HT-ON, output then %d, 0.5 s later %d' % (('off', 'on ')[left], old, d * 1000, first, lat(s, FIL)))
+
+
+def lost(job):
+    """Commands at random moments, nothing forced. off: HT OFF with the filament at rest; ramp, down: HT OFF while the filament rises or falls; kv: kV change while it moves"""
+    import random; what, seed, n = job; R = random.Random(repr(job)); s = H.Sim(open(ROM, 'rb').read(), ''); p = s.L.emu_peek; bad = []
+    s.volt(10); s.send(0x0100); s.G.load = 60
+    if what == 'kv': s.send(0x4001, after=2)
+    for i in range(n):
+        if what == 'kv':
+            k = R.randrange(53); s.send(0x01ff if i & 1 else 0x0110, after=.05); s.run(R.random() * .005); s.send(k, after=.05); s.send(0x6000, after=2.6)
+            want = int((30 - k) * 255 / 30 + .5) if k < 27 else int((57 - k) * 255 / 30 + .5)
+            for name, x, y in (('kV', lat(s, ACC), want), ('coarse bias', lat(s, BC), v(s, 0xf8f9)), ('fine bias', lat(s, BF), v(s, 0xf8fa))):
+                if x != y: bad.append(('%s latch wrong' % name, i, x, y))
+            continue
+        s.send(0x4001, after=.15)
+        if what == 'down': s.send(0x01c8, after=1.2)
+        s.send(0x01c8 if what == 'ramp' else 0x0100, after=.05 + R.random() * (.4 if what == 'off' else .8)); s.run(R.random() * .005)
+        s.words.clear(); s.send(0x4000, after=.05); a, b = p(0xffc1), p(0xffb3); rep = 0x4002 in s.words
+        if v(s, 0xf8f8): bad.append(('command not received by the board', i, rep, 0)); break
+        for name, x in (('HT-ON', a & 0x80), ('ACC-ON', b & 1), ('DET-ON', a & 0x20), ('PMT-ON', a & 1)):
+            if not x: bad.append((name + ' stays on', i, rep, 0))
+        if lat(s, FIL): bad.append(('filament latch at %d (the known filament fault)' % lat(s, FIL), i, rep, 0))
+        if not rep: bad.append(('no 4002 report', i, 0, 0))
+        if not a & 0x20 or lat(s, FIL):
+            s.bus(2); w = 'after 2 s: DET-ON %s, filament latch %s' % ('off' if p(0xffc1) & 0x20 else 'still on', 'still wrong' if lat(s, FIL) else '0')
+            s.send(0x4000, after=.05); bad.append((w + '; after a second HT OFF: DET-ON %s, filament latch %s' % ('off' if p(0xffc1) & 0x20 else 'still on', 'still wrong' if lat(s, FIL) else '0'), i, 0, 0))
+    return job, bad
+
+
 RACE = [('01xx answer 77C0 02xx, 4 bytes', 0x0170, 0), ('01xx answer 81xx, 2 bytes', 0x0170, 1), ('4001 again: 4004, 2 bytes', 0x4001, 0), ('4000 HT OFF: 4002, 2 bytes', 0x4000, 0),
         ('4000 HT OFF: 6100, 2 bytes', 0x4000, 1), ('22xx bias: 82xx, 2 bytes', 0x2280, 0), ('6F24 version, 8 bytes', 0x6f24, 0)]
 
@@ -358,6 +407,16 @@ if __name__ == '__main__':
                     else: g.append([lo, lo, x, [x]])
                 for i, j, x, _ in g: print('%02X%02X%s  %s' % (hi, i, '' if i == j else ' to %02X%02X' % (hi, j), x))
             sys.exit()
+        if '--lost' in a:
+            import collections
+            for what, jobs, n in (('off', 800, 60), ('ramp', 800, 60), ('down', 800, 60), ('kv', 800, 60)):
+                if a[1:] and what not in a: continue
+                c = collections.Counter(); ex = {}
+                for j, b in p.imap_unordered(lost, [(what, i, n) for i in range(jobs)]):
+                    for x in b: c[x[0]] += 1; ex.setdefault(x[0], (j[1],) + x[1:])
+                print({'off': 'HT OFF, filament at rest', 'ramp': 'HT OFF, filament rising', 'down': 'HT OFF, filament falling', 'kv': 'kV change, filament moving'}[what] + ': %d commands' % (jobs * n), '' if c else '- nothing lost')
+                for x, m in c.most_common(): print('  %5d  %s   (first: %s)' % (m, x, ex[x]))
+            print('Next HT ON'); restart_heat(); sys.exit()
         if '--qrace' in a:
             z = p.map(qrace, [(l, c, k) for l in (0, 1) for c in range(len(RACE)) for k in range(150)], 8)
             for l in (0, 1):

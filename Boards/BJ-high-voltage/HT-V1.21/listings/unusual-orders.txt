@@ -1529,3 +1529,29 @@ Interrupt sends the LaB6 filament report 77C0 xxxx, 4 bytes
   4000 HT OFF: 6100, 2 bytes       132 moments: damaged length   0, longest message   4 bytes, still sending at turn 60  55, HT OFF failed 0, no version answer   0, after a new log-in 0
   22xx bias: 82xx, 2 bytes         132 moments: damaged length  55, longest message 192 bytes, still sending at turn 60   0, HT OFF failed 0, no version answer   0, after a new log-in 0
   6F24 version, 8 bytes            150 moments: damaged length  84, longest message 192 bytes, still sending at turn 60  84, HT OFF failed 0, no version answer   0, after a new log-in 0
+
+==== --lost
+HT OFF, filament at rest: 48000 commands
+    192  DET-ON stays on   (first: (18, 19, True, 0))
+    192  after 2 s: DET-ON still on, filament latch 0; after a second HT OFF: DET-ON off, filament latch 0   (first: (18, 19, 0, 0))
+HT OFF, filament rising: 48000 commands
+  47177  filament latch at 1 (the known filament fault)   (first: (10, 0, True, 0))
+  47028  after 2 s: DET-ON off, filament latch still wrong; after a second HT OFF: DET-ON off, filament latch 0   (first: (10, 0, 0, 0))
+    154  DET-ON stays on   (first: (29, 8, True, 0))
+    149  after 2 s: DET-ON still on, filament latch still wrong; after a second HT OFF: DET-ON off, filament latch 0   (first: (29, 8, 0, 0))
+      5  after 2 s: DET-ON still on, filament latch 0; after a second HT OFF: DET-ON off, filament latch 0   (first: (2, 17, 0, 0))
+HT OFF, filament falling: 48000 commands
+  47227  filament latch at 255 (the known filament fault)   (first: (21, 0, True, 0))
+  47021  after 2 s: DET-ON off, filament latch still wrong; after a second HT OFF: DET-ON off, filament latch 0   (first: (21, 0, 0, 0))
+    209  DET-ON stays on   (first: (31, 33, True, 0))
+    206  after 2 s: DET-ON still on, filament latch still wrong; after a second HT OFF: DET-ON off, filament latch 0   (first: (31, 33, 0, 0))
+      3  after 2 s: DET-ON still on, filament latch 0; after a second HT OFF: DET-ON off, filament latch 0   (first: (379, 23, 0, 0))
+kV change, filament moving: 48000 commands
+     30  fine bias latch wrong   (first: (20, 37, 225, 94))
+     11  kV latch wrong   (first: (31, 47, 175, 247))
+      1  coarse bias latch wrong   (first: (307, 29, 225, 85))
+Next HT ON
+  DET-ON left off, filament output   0 before HT ON: detector and filament can start 118 ms after HT-ON, output then 11, 0.5 s later 48
+  DET-ON left off, filament output 255 before HT ON: detector and filament can start 116 ms after HT-ON, output then 244, 0.5 s later 207
+  DET-ON left on , filament output   0 before HT ON: detector and filament can start   0 ms after HT-ON, output then 0, 0.5 s later 48
+  DET-ON left on , filament output 255 before HT ON: detector and filament can start   0 ms after HT-ON, output then 255, 0.5 s later 207

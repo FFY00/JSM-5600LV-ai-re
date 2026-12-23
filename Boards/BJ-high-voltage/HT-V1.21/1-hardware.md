@@ -80,7 +80,7 @@ HT READY is a contact on the EVAC board that comes in on BJ1. *[S: 15]*
 
 *[S: 11, 13, 14]*
 
-**The filament supply cannot run without the detector supply.** Its transistors TR3 and TR1 (BH10) have no oscillator of their own. Their bases are driven, through R100 and R101 and BH11 pins 3 and 8, by two windings of the detector transformer T2 in the tank. There is no starting resistor, and the filament transformer T201 has no feedback winding. *[S: 11, 14]* T2 is driven by TR10 and TR6, clocked by U2. U2 is held still by RY3 without HT READY or HT-ON, and RY8 blocks TR10 without DET-ON. *[S: 13, 14]*
+**The filament supply cannot run without the detector supply.** Its transistors TR3 and TR1 (BH10) have no oscillator of their own. Their bases are driven, through R100 and R101 and BH11 pins 3 and 8, by two windings of the detector transformer T2 in the tank. There is no starting resistor, and the filament transformer T201 has no feedback winding. *[S: 11, 14]* T2 is driven by TR10 and TR6, clocked by U2. U2 is held still by RY3 without HT READY or HT-ON, and RY8 blocks TR10 without DET-ON. *[S: 13, 14]* **In about 1 of 250 HT OFFs DET-ON stays on, and then only RY3 is left.** [Details](4-firmware.md#can-ht-off-get-lost)
 
 So with HT off the filament should get no power, **even with its latch at 255.** Only the direct voltage in front of the pair stays. With the latch at 255, full power comes as soon as the detector supply runs again, 0.12 s after the next HT ON. That is what the [filament fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) then does. *[I; F: 1D88–1DCC]* **Nobody has measured this,** so keep the precautions there. Parts and pins: [circuits](../circuits.md#the-filament-needs-the-detector-supply).
 

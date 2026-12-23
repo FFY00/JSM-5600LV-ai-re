@@ -230,6 +230,37 @@ A second 61xx during a test saves 160 as the "old" setting, so the filament stay
 
 It needs a filament ramp during the write, and an interrupt within about 2 µs of every 10 ms. That is about **once in 5000** kV changes made while the filament is moving. *[C]* The bias latches can be hit too. The next kV change corrects it.
 
+**With commands at random moments** the simulation gave, for 48,000 kV changes made while the filament moved: *[E: `--lost`]*
+
+| Wrong value left in | V1.21 | V1.18 |
+|---|---|---|
+| kV | 11 | 1 |
+| Fine bias | 30 | 0 |
+| Coarse bias | 1 | 0 |
+
+### Can HT OFF get lost?
+
+**No. The high voltage went off every time, but the detector supply sometimes stays switched on.** 48,000 HT OFF commands at random moments for each line: *[E: `--lost`]*
+
+| Filament at HT OFF | HT-ON, ACC-ON, PMT-ON off, 4002 sent | DET-ON stays on, V1.21 | DET-ON stays on, V1.18 |
+|---|---|---|---|
+| At rest | Every time | 192 | 172 |
+| Moving up | Every time | 154 | 177 |
+| Moving down | Every time | 209 | 192 |
+
+That is about 1 in 250. The [filament fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) came in about 98 of 100 tries while the filament moved.
+
+**Why.** The four signals are single processor pins, not values on a shared bus, so no interrupt can send them elsewhere. But HT OFF switches DET-ON off first and stops the 5 ms interrupt last. An interrupt in between sees the detector off and switches it on again. *[F: 1DDE, 1DEC, 1E14, 3524]*
+
+**It is not repaired later.** DET-ON was still on after 2 s in every case. A second HT OFF cleared it every time. The PC gets a normal 4002, shows HT off, and does not know. Its button cannot send a second HT OFF.
+
+**What it means:**
+
+- **There should be no voltage from it.** By the drawings relay RY3 still stops oscillator U2 unless both HT READY and HT-ON are there. DET-ON is normally a second barrier for the detector and [filament supply](1-hardware.md#what-ht-ready-and-ht-on-switch-off-and-what-they-do-not). **In this state only RY3 is left.** *[S: 11, 13, 14; I, not measured]*
+- **At the next HT ON the detector starts at once** instead of after about 0.12 s, and the filament supply can start with it. *[E; the filament part is I]* If the filament output was also left at 255, it starts from 255 instead of 244. After 0.5 s there is no difference: 48 or 207 in both cases.
+- **The advice stays the same: wait 3 seconds before HT OFF** when the filament has just moved. That prevents the filament fault. It does not prevent this one, which also comes with the filament at rest.
+- **Nothing needs to be done.** The next normal HT OFF clears it.
+
 ### Deaf for a while after a damaged message
 
 The length byte of a message is believed before the checksum is known. If a disturbance turns 2 into, say, 130, the board waits for that many bytes, up to 255, and **ignores everything in them, also HT OFF and log-in.** There is no time limit. *[F: 1626–168A]* In 200 runs with random and damaged bytes, 6 ended in this state. All worked again once the missing bytes had passed. The outputs never changed. *[E: `--noise`]* On a live bus that is a matter of seconds. *[I]* **Losing HT READY still switches HT off meanwhile,** because that does not use the bus. *[F: 2EA0]*
@@ -317,6 +348,6 @@ python3 -B ../../HT-V1.18/tools/ht_sim.py --rom ../../../../Firmware/FFY00/BJ/HT
 python3 -B ht_extra.py
 ```
 
-`ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--qrace`, `--fuzz`, `--words`, `--noise`, `--queue`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
+`ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--qrace`, `--fuzz`, `--words`, `--noise`, `--queue`, `--lost`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
 
 The rest is in [listings/emulator-timelines.txt](listings/emulator-timelines.txt). The load current and the setting where the filament starts to conduct are invented.

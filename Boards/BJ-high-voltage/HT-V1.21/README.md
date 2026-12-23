@@ -135,7 +135,8 @@ Links to the dumps and notes on this list are in [compatibility.md](../../../com
 11. **A broken filament is reported only at higher settings,** 144 and up at 3 kV. This machine ran at 128 there in 2002, so it would have got no message. *[F: 3286, 3562; E: `broken_128`]* [Table](3-troubleshooting.md#a-broken-filament-is-not-reported)
 12. **A filament test can hang for good.** Then the filament slider does nothing, gun alignment never starts and a broken filament is not reported. *[F: 32CC, 337E–3396; E: `test_lowered`, `test_stuck2`]* [How to clear it](3-troubleshooting.md#filament-setting-is-ignored)
 13. **Two kV choices within 2 s can leave the old voltage with the new bias.** On this machine the PC corrects it within 3 s. *[F: 1C6C–1CFE; E: `--kvsweep`, `pc_kv`]* [Details](2-operation.md#changing-the-kv-messages-00xx-then-6000)
-14. **Very rarely, about once in 5000 kV changes made while the filament is moving, a wrong voltage can be set.** *[F: 2D20–2D2C; E: `--race`; the rate is C]* [Details](4-firmware.md#collision-in-the-output-routine)
+14. **Very rarely, about once in 5000 kV changes made while the filament is moving, a wrong voltage can be set.** *[F: 2D20–2D2C; E: `--race`, `--lost`]* [Details](4-firmware.md#collision-in-the-output-routine)
+15. **HT OFF was never lost in 144,000 tries, but in about 1 of 250 the detector supply stays switched on.** The PC does not show it. By the drawings no voltage comes out. *[F: 1DDE–1E14, 3524; E: `--lost`; the last part is I]* [Details](4-firmware.md#can-ht-off-get-lost)
 
 ## How far to trust each statement
 

@@ -476,3 +476,44 @@ lv_rules.py 12000: the control rules of code-reference.md against both programs,
 
 ######## RANDOM ORDERS, LV BOARD AND EVAC V2.01 (lv_pair_fuzz.py)
 58 rounds per version. Once EVAC was at HT READY and had been asked for its status (63FF), LV mode always agreed. The only difference left was the VV2 one of the 1pa and zero cases. No hang, no unknown instruction.
+
+######## SEND QUEUE AND PRESSURE REPORT (lv_queue.py 3 3300 3660)
+Times in brackets: us after an arbitrary start, just before a real report. Every 3 us one command was put in.
+== V1.04 command 6F31, answer 8 bytes, version. Reports every 0.84 s, 120 moments tried
+     267 us  as it should be                  (3300 to 3657) e.g. EF31010004990818 7107004C EF31010004990818
+      93 us  QUEUE BROKEN                     (3465 to 3555) e.g. 7107004C 99081886   7107005D 71070059 71070054 71070050 7107004C
+             after a break: good again after 2 s (6 of 6)
+== V1.04 command 7103, answer 2 bytes, lock released. Reports every 0.84 s, 120 moments tried
+     342 us  as it should be                  (3300 to 3657) e.g. 71860064 7183 71090000 7107004C EF31010004990818
+      18 us  QUEUE BROKEN                     (3411 to 3426) e.g. 71860064 71070471 00007107005D047107  04710700540471070050047186006404710704710900007107  0471070059047107005404710700500471860064047107047109000071 005D0471070059 
+             after a break: good again after 3 s (6 of 6)
+== V1.04 command 714201, answer 3 bytes, learning. Reports every 0.84 s, 120 moments tried
+     342 us  as it should be                  (3300 to 3657) e.g. 714204 71000004 7107000A 71860000 7108FFFF 71010004 EF31010004990818
+      18 us  QUEUE BROKEN                     (3501 to 3516) e.g. 71070404 000004047185000A0471860000047108FF 0471010004070050047107040471000004047185000A0471860000047108FF 0471010004070050047107040471000004047185000A0471860000047
+             after a break: not good within 60 s (6 of 6)
+== V1.04 command 71000001, answer 4 bytes, automatic. Reports every 0.84 s, 120 moments tried
+     324 us  as it should be                  (3300 to 3657) e.g. 71000004 7107004C EF31010004990818
+      36 us  reply lost, queue still good     (3483 to 3516) e.g. 7107004C EF31010004990818
+== V1.04 command 714105, answer 5 bytes, one table entry. Reports every 0.84 s, 120 moments tried
+     306 us  as it should be                  (3300 to 3657) e.g. 71C1050000 7107004C EF31010004990818
+      54 us  QUEUE BROKEN                     (3465 to 3516) e.g. 7107004C  EF31010004990818
+             after a break: good again after 1 s (6 of 6)
+== V1.07 command 6F31, answer 8 bytes, version. Reports every 0.84 s, 120 moments tried
+     270 us  as it should be                  (3300 to 3657) e.g. EF31010007010209 7107004C EF31010007010209
+      90 us  QUEUE BROKEN                     (3423 to 3510) e.g. 7107004C 01020907006004 07005D0471070059047107005404710700 047107004C0701020907006004710700 047107005904710700540471070050047107004C070102090700600471 005D047107005
+             after a break: good again after 3 s (6 of 6)
+== V1.07 command 7103, answer 2 bytes, lock released. Reports every 0.84 s, 120 moments tried
+     330 us  as it should be                  (3300 to 3657) e.g. 7183 71090000 7107004C EF31010007010209
+      30 us  QUEUE BROKEN                     (3453 to 3480) e.g. 71830471 000071070060047107  0471070059047107005404710700500471830471090000710700600471 005D0471070059 71070054 71070050 71830471 000071070060047107
+             after a break: good again after 3 s (6 of 6)
+== V1.07 command 714201, answer 3 bytes, learning. Reports every 0.84 s, 120 moments tried
+     330 us  as it should be                  (3300 to 3657) e.g. 714204 71000004 71070014 7185000A 7108FFFF 71010004 EF31010007010209
+      30 us  QUEUE BROKEN                     (3423 to 3450) e.g. 71070004 000004047185000A047108FFFF04710100 07005404 070050047107000471000004047185000A 7108FFFF 71010004 EF31010007010209
+             after a break: good again after 1 s (6 of 6)
+== V1.07 command 71000001, answer 4 bytes, automatic. Reports every 0.84 s, 120 moments tried
+     330 us  as it should be                  (3300 to 3657) e.g. 71000004 71070014 EF31010007010209
+      30 us  reply lost, queue still good     (3423 to 3450) e.g. 71070014 EF31010007010209
+== V1.07 command 714105, answer 5 bytes, one table entry. Reports every 0.84 s, 120 moments tried
+     300 us  as it should be                  (3300 to 3657) e.g. 71C1050000 7107004C EF31010007010209
+      60 us  QUEUE BROKEN                     (3393 to 3450) e.g. 7107004C  EF31010007010209
+             after a break: good again after 1 s (6 of 6)

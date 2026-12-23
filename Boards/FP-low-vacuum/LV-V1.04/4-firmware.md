@@ -71,6 +71,25 @@ Bus address 31. The driver is of the same family as [EVAC's](../../FH-vacuum/EVA
 
 7107 is sent from power-on until the first 4402, and again after the next 6303 or 6304 in LV mode. *[E: `hv_reports`]*
 
+### A pressure report can break the send queue
+
+Messages are put in the send queue with interrupts enabled. The pressure report 7107 comes from a timer interrupt. If it falls inside a reply that the main program is just putting in, both write to the same place. If the reply is not 4 bytes long, its length byte and the end of the queue no longer fit, and the board sends pieces of old messages. EOS has [the same fault](../../CD-electron-optics/EOS-V1.34/4-firmware.md). *[F: 196C to 19D2, 2E6A; E: `lv_queue.py`]*
+
+| Reply being queued | Dangerous time | Result | Good again |
+|---|---|---|---|
+| EF31, version, 8 bytes | about 90 µs | Queue broken | After 2 to 3 s |
+| 71C1, table entry, 5 bytes | about 55 µs | Queue broken | After 1 s |
+| 7142, learning, 3 bytes | about 18 µs | Queue broken | Not within 60 s in 6 of 6 tries |
+| 7183, lock released, 2 bytes | about 18 µs | Queue broken | After 3 s |
+| All with 4 bytes | about 35 µs | One of the two messages is lost, queue good | At once |
+
+"Good again" was tried with one version question a second. It is luck: the reading position happens to meet the end of the queue again. If it does not, only a reset (S1) helps. *[I]*
+
+- **It needs a changing pressure.** Then a report comes every 0.84 s at most. With a steady display there is no report and no danger. *[F: 2EC0; E]*
+- **It is rare:** about 1 in 9,000 for one version question while the pressure changes. **Reading the whole table (7141 FF) is the most exposed case,** 50 replies in a row, about 1 in 300. PC software 5.26 does that when it is closed in the normal way. *[C]*
+- Regulation goes on. Lost can be replies, reports and a request to open or close VV2. *[I]*
+- The cut-off report 7109 also comes from an interrupt (213E), so it can do the same. *[F; not tested]*
+
 ## Routines
 
 | Address | Purpose |

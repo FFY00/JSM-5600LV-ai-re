@@ -1,39 +1,109 @@
 # Open questions across the project
 
-Every question still marked open in the `Output/` pages, in one list, with how each one can be answered. Collated by the independent-review thread on 2026-12-23 from the 32 pages that carry an *Open questions* (or *Unknowns*) section; the *How to settle it* text is the page author's own. Each question is tagged by what would answer it:
+Every question still marked open in the `Output/` pages, in one list, with how each can be answered — and, at the end, a **measurement plan for Filipe** that orders the hardware checks safely. Collated by the independent-review thread on 2026-12-23 from the 32 pages that carry an *Open questions* (or *Unknowns*) section, then re-examined against everything the project holds (other boards' firmware, the PC software and its decompile, `virtual-sem`, the drawings, the photos, the 2002 backup values, and the emulators). The *how to settle it* wording is each page author's own; the tags and the plan are this review's.
+
+## How to read this
+
+Many questions were written by an author who looked only in their own board. Re-checking them across areas moves a good number from "needs Filipe" to **answered** or **narrowed**, and shows that several others can be run here in software. What is genuinely left for the bench is mostly analogue **baselines** (test-point voltages no calculation can confirm) and a few live-timing checks. Those are gathered into the plan.
 
 | Tag | Meaning |
 |---|---|
-| **data** | Answerable now from data already in the repo (a dump, decompile or drawing in hand) — no new hardware access |
-| **acquire/web** | Needs a PC-software version or an older chip that is not in the repo; find it (web, JEOL, another machine) |
+| **answered / narrowed** | Settled, or nearly, from data already in the project — see the evidence given |
+| **runnable here** | Answerable in software (`virtual-sem` + the board emulators), without Filipe — handed to the PC-software and bus threads |
+| **acquire** | Needs a PC-software version or an older chip not in the project; find it (web, JEOL, another machine) |
 | **dump** | Needs a new read of a chip on Filipe's machine |
-| **PC file** | Needs a file opened on the microscope PC (e.g. `sem.ini`) — no instrument |
-| **inspect** | Needs a look at the board, a cable or a photo — no instrument |
-| **measure** | Needs a measurement by Filipe at the machine (meter, scope, logic probe, bus recording, timing) |
+| **plan** | A bench check for Filipe — placed in the measurement plan below, by machine state |
 
-## Summary
+## Answered or narrowed from data already in the project
 
-| Tag | Count |
+These were tagged "needs a measurement" by their own page, but another area settles them, in whole or in part.
+
+| Question (page) | What the other-area evidence shows | Left to confirm |
+|---|---|---|
+| **Normal video reference** — *V50-AUTO* | This machine's 2002 backup used `[AUTOVIDEO] OFFSET 151, GAIN 128` (`sem-ffy00-adjustment-2002.md`); that is the reference the `1E87 01xx` message carries. **This is this machine's 2002 value, not a proven healthy-machine norm.** | Whether a healthy machine of this model uses the same, and whether the live value still matches the stored one |
+| **How long does each auto function take?** — *V50-AUTO* | The emulator already gives it: 6–12 s for the first focus, 1.6–4 s for later ones (as the question itself notes). Simulation, in hand. | A live `5304`→`5302` timing would only confirm it |
+| **Does EVAC clear the vent inhibit any other way?** — *ACU* | EVAC firmware settles it: only `7400` and a restart (`F: 0B4C, 6EA8`), in V2.01 and in V2.07's readable half. A firmware fact, not a measurement. | Nothing, bar the unreadable half of the V2.07 dump |
+| **Do A0–A11 carry the scan line, A12–A14 the bank?** — *NP U33/U35/U55/U63* | Sheet 51 (PK02183, Filipe's own board) draws it: counters `V0–V11` → ROM `A0–A11`, and `MD0–MD2` → `A12–A14` (bank/mode), `PH_MOD` → the paired ROMs. The bank/line split inferred from the dumps is on the drawing. | The logic-probe check becomes a double-check, not the only path. Which GAL drives `MD0–2`, and the `U50`→display-DAC text path, are the parts the drawing does **not** show |
+| **Which way do X and Y, A and B name the image axes?** — *EOS* | *V50-AUTO* already settled, from the programs, that the X/Y and stigmator/gun **names** match EOS and the drawings. The axis identity is fixed. | Only the on-screen **sign** (needs a beam, so HT) |
+| **Is a motor stage attached, and is it XYZ?** — *STAGE* | The desk holds boards **EF and EH** (`Documents/README`), and EH (PP02147-1) carries an **HCTL-2000** quadrature motor decoder (`sem-ffy00-parts.md`); with EH's link wired Z the firmware's stage-type table gives `C` = `2` (XYZ). So the **controller is present and set up for XYZ**. | This does **not** show a stage is on the **column now** — one look by Filipe settles that |
+| **Is an airlock fitted?** — *EVAC* | The 2026 photo `fh-fh11.jpg` shows the FH11/airlock-area connectors empty, matching the 2022 video. | A power-off look at FH11 confirms it |
+| **Does the PC send kV before the first HT ON?** — *HT V1.18* | For software 5.26 the start-up list sends kV, filament 0 and unblank but no HT ON (`pc-to-hardware`), and `virtual-sem` can reproduce it. | Only the software version that matches FIS **V1.32**, which the project does not have (see *acquire*) |
+
+## Runnable here, in software (handed to the PC-software and bus threads)
+
+`virtual-sem` runs the PC software (5.26, 4.04); the inter-board emulator runs the boards' firmware on a simulated bus. These reproduce the program and bus-protocol behaviour — **not** the physical electrical bus, real SCSI-chip timing, or LED appearance, so a few keep a hardware twin in the plan.
+
+| Question (page) | How to run it here |
 |---|---|
-| Answerable now | 1 |
-| Needs PC software or an older chip we do not have | 4 |
-| Needs a new chip dump | 16 |
-| Needs a file opened on the microscope PC | 6 |
-| Needs a look at the board, cable or photo | 16 |
-| Needs a measurement by Filipe at the machine | 107 |
-| **Total** | **150** |
+| Does the bus start in this order, and stop without a board? — *FIS V1.32, FIS V3.14* | Reproduce power-on in `virtual-sem` + the emulator; the order and the stop-without-a-board case are already modelled |
+| Does the PC send kV before the first HT ON? — *HT V1.18* | Run `virtual-sem` with 5.26 (and 4.04) and read the start-up message list |
+| How often are messages refused (`F9`) in practice? — *inter-board-bus* | Count `F9` over a long `virtual-sem` + emulator session |
+| What do the auto search curves look like? — *V50-AUTO* | `6E08 0001` after a good focus, in the AUTO emulator |
+| Does the SCSI chip hang after an abort / does a bus reset free it? — *FIS V1.32, FIS V3.14* | The emulator models the SCSI DMA, so the program's reaction is simulatable (hardware twin: real SCSI timing) |
+| What does software 5.50 or 1.23 send? — *pc-to-hardware* | Only 5.26 and 4.04 are runnable here; 5.50 and 1.23 need acquiring |
 
-Most open questions (about three in four) need Filipe at the machine with an instrument; these are the baseline recordings on a healthy machine that the pages keep asking for. Only a handful can be closed from the repo as it stands, and a few need a PC-software version that is not in the backups.
+## Measurement plan for Filipe
 
-## Answerable now — from data already in the repo (1)
+Ordered so the **vacuum repair comes first** (that is the machine's actual fault), the **analogue baselines** next, and **nothing that needs HT until the ground wires are fitted and pump-down works**. Each line names the tool it needs. Unsafe checks are not in the plan; they are under *Leave these alone*.
 
-**U35** — `Boards/NP-image-memory/U35`
+**Highest-leverage, do early:** (1) refit and verify the ground wires — a safety prerequisite for all powered work; (2) one RS485 bus recording from power-on — it settles a dozen bus, PC and timing questions at once; (3) the EVAC gauge baseline `TP3` — the key to the pump-down fault.
 
-| Question | How to settle it |
-|---|---|
-| What uses banks 4, 5 and 6? | The contents of U65, or the same three pins in SCAN1 with EMP mode off and on. Expected on a JSM-5600: always 0 1 1, because its program and software have no other request. 1 0 0, 1 0 1 or 1 1 0 means one of them is in use |
+### Stage A — power off, mains unplugged (safe; several are prerequisites)
 
-## Needs PC software or an older chip we do not have (acquire / web) (4)
+| Check | Settles / helps | Tool |
+|---|---|---|
+| **Refit the three desk ground wires** (W189 BJ-TM2, W188 CE-TM2, W254 CE-TM3) and verify the two column shock wires (W184/W185, TM10→TM9, well under 1 Ω) | Prerequisite and shock protection for all powered work | Multimeter (continuity) |
+| **FH valve-driver checks** — coil resistances, the 2.2 Ω sense resistors, the VV3/V8 capacitors and the LV-box R1, clamp pins 9/16 (full list on the EVAC page) | The vacuum board's known burn-out fault | Multimeter |
+| **Set S2 to 1 + 7**; confirm **FH11 empty** (no airlock); check whether the V4/VV1 switch pins (FH3-10, FH12-13) are populated | Vacuum configuration; airlock question | Eyes + multimeter |
+| **Is a motor stage on the column now?** (the controller is present and XYZ-wired already) | The one stage question left open | Eyes |
+| **Inspections needing no power:** a cable on DH16 (LVSE detector); cables on ES1–ES3 (external scan); the HJ panel chip label (H8/330?); the stage crystals; the stage limit switches pressed by hand; solder-side wires for the CH EMP line, lens address 14 (CE U34-10), DH latch bit 6 (U9-18), and the ACU handwritten scan amplifier | ~8 "is X fitted / wired" questions | Eyes / camera / multimeter |
+| **Continuity double-checks** (optional — the drawings already show most): NP `V35`→`U63` bank select and counter loading; NM `DMAAK` pins; the bus terminator at FP6/FP7 | NP/NM wiring confirmations | Multimeter (continuity) |
+
+### Stage B — powered, HT disabled (BJ1 out), cooling water on
+
+Vacuum diagnosis first, then the analogue baselines and the logic/timing checks. None of this needs HT.
+
+| Check | Settles / helps | Tool |
+|---|---|---|
+| **Watch the pump-down with S2 = 1 + 7** (VV4 should light ~11 s); **log EVAC `TP3`** vented / at PRE EVAC / at HT READY, and compare SET-H and SET-L against a reference gauge | **The pump-down fault** — the most useful vacuum baseline | Multimeter + reference gauge |
+| **LV board:** `LD1` duration and `TP2` at power-on (does the needle go to 0?); `TP1` above 4.7 V?; `TP2`/`TP3` at several displayed pressures; DP thermostat switch temperature | LV / vacuum behaviour and its baselines | Multimeter (+ thermocouple) |
+| **One RS485 bus recording from power-on** (NM6 pins 2–3, 9600 8N1) | **High leverage** — bus start order, what 5.26 sends, kV-before-HT, LV-request handling, `F9` rate, auto-function timing, EVAC state messages. Much is also *runnable here* | RS485 adapter + laptop |
+| **Supply rails** (AA): ±15, ±48, ±6, ±5, ±20, ±10, +43, +24 V at the regulator output plugs, each against its 0 V earth lug | Confirms the power supply before trusting any other reading | Multimeter |
+| **CE lens baselines** `TP3`, `TP4`, `TP16` at a few kV settings (the lenses follow the kV **request**, present without HT) | The most-asked EOS/CE baseline | Multimeter |
+| **Scan and image logic (scope / logic probe):** NP line-table pins on U33/U35/U55/U63 while changing scan (bank + line); CH count-to-4000 (U40-1), steps per line (CH8-9 vs CH8-8), S1 positions (TP9), SCAN12 (U48-6, TP10); NP TV timing (V29-16 = 15.75 kHz), V46 scan marks, the memory write pulse; scan length (U38-5); U65 timer (TP11/TP13) | ~20 scan / image-memory / timing questions, in one or two sessions | Oscilloscope + logic probe |
+| **Stage:** send `C` (expect `2`); time a slow and a fast Z move; limit switches by hand | Stage type, clock/speed, limit-switch behaviour | Serial terminal + stopwatch |
+| **Operation panel (OKB):** joystick and knob codes, and the panel's expected voltages | The 8 OKB questions | Serial terminal + multimeter |
+| **Video / Z sensor:** DH output levels `TP12/13/16/17`; CD `TP3` (Z sensor) against the `3Fxx` bus value | Video chain and Z-sensor questions | Multimeter / scope |
+
+### Stage C — HT on (only after the ground wires are fitted and pump-down works)
+
+> **⚠ Up to 30 kV. BJ board, its LEDs and the RS485 bus only — never the oil tank, its cables, the gun or the BH board, and never reach in. These test points show what is requested; they never prove the high voltage is off.** Do HT work only once the vacuum is healthy and the grounds are back.
+
+| Check | Settles / helps | Tool |
+|---|---|---|
+| **BJ `TP1`–`TP7` at 5, 15 and 30 kV** (TP1 is also readable with HT off); do the bias motors reach position within the 2 s a kV change takes (TP5/TP2 still moving after 2 s?); does the filament monitor light `LD3` at low settings; load current `TP7` | The HT baseline — the most useful HT record | Multimeter, BJ board only |
+| **Confirm CE `TP3/TP4/TP16`** at kV if not already captured in Stage B | Lens-current baseline under HT | Multimeter |
+| **EOS demagnetise ramp** — focus after a kV change, with and without it (`3E01`); and which way X/Y move the image | EOS ramp and axis-sign questions | Watch the screen |
+| **Filament-stays-hot fault** — *observe only*: whether `LD3`/`TP4` stay up after HT OFF | The latched-filament fault | Multimeter. **Do not provoke it with a filament you want to keep** |
+
+### Leave these alone (unsafe — not in the plan)
+
+- **FP1 plug off while powered** — the needle motor then runs with no cut-off. Check the end stops or slip clutch on VV6 by eye instead.
+- **Provoking the filament-stays-hot fault** with a filament you want to keep.
+- **Testing the fast-vacuum-loss case (finding 5) with HT on** — log `TP3` during a normal vent instead.
+- **Sending raw messages on a running microscope** (e.g. the `63 80` valve command, or anything from the bus tables) — `4001` switches on 30 kV, and a wrong bias or filament value can destroy the filament.
+- **Anything on the oil tank, gun, BH board or HV points, or the low-collector `R102` check** — only someone equipped for HV, with the machine isolated and discharged.
+- **A DH light test with the chamber open** — light destroys a powered photomultiplier.
+- **Bridging BJ1 to fake HT READY** — it keeps HT off when the vacuum is bad.
+
+---
+
+## Appendix — every open question, by area
+
+The full list, verbatim, with each author's *how to settle it*. Grouped by what would answer it; the bench ones are organised into the plan above.
+
+
+### Acquire — software or an older chip not in the project (4)
 
 **HT-V1.21** — `Boards/BJ-high-voltage/HT-V1.21`
 
@@ -59,7 +129,7 @@ Most open questions (about three in four) need Filipe at the machine with an ins
 |---|---|
 | What does software 5.50 or 1.23 send? Which version belongs to FIS V1.32, which needs `C0`? 4.04 and 5.26 do not | Their `SEM32.DLL` |
 
-## Needs a new chip dump (16)
+### Needs a new chip dump (16)
 
 **GALs** — `Boards/CD-electron-optics/GALs`
 
@@ -117,113 +187,7 @@ Most open questions (about three in four) need Filipe at the machine with an ins
 | What sets the "HT fell" value, and can a fast vacuum loss still be missed? (7400–77FF) | A complete V2.07 dump of Filipe's U16 with address line A10 working (both existing dumps miss half the program) |
 | Is there any test for the LV board? (any missing block) | A complete V2.07 dump of Filipe's U16 with address line A10 working (both existing dumps miss half the program) |
 
-## Needs a file opened on the microscope PC (6)
-
-**HT-V1.21** — `Boards/BJ-high-voltage/HT-V1.21`
-
-| Question | How to settle it |
-|---|---|
-| Is overcurrent protection enabled? | Look in `semmgr.ini`, section `[HT]`, for `OVERCURRENT`. Missing or `ON` means enabled *[D]* |
-
-**EOS-V1.34** — `Boards/CD-electron-optics/EOS-V1.34`
-
-| Question | How to settle it |
-|---|---|
-| What does U17 pin 52 (P4.0) drive? | The photo shows no wire on the component side, so look at the solder side. Or measure the pin while switching the *Specimen Chamber Scope* on the PC. It should go high |
-| Is `FEQ` in ADJUST.INI right for the local mains? | Open the file on the microscope PC |
-
-**V50-AUTO-V2.05** — `Boards/CD-electron-optics/V50-AUTO-V2.05`
-
-| Question | How to settle it |
-|---|---|
-| **Which model does Filipe's PC name?** It decides whether gun alignment works | Open `sem.ini` in the Windows folder, section `[System]`, line `Type` |
-| Does `stigma.ini` on Filipe's PC still hold the values of 2002? | Open the file. 2048 everywhere means that it was replaced |
-
-**U63** — `Boards/NP-image-memory/U63`
-
-| Question | How to settle it |
-|---|---|
-| Is bank 2 used on this machine? | Only with the MP-65270 option, a software release. Look for 2560 x 1920 in the list for scan 4 (Setup, Frame Store). In software 5.26 it is the line `EIM=ON` in `sem.ini` |
-
-## Needs a look at the board, cable or photo (no instrument) (16)
-
-**ACU-V1.08** — `Boards/AT-accessories/ACU-V1.08`
-
-| Question | How to settle it |
-|---|---|
-| What unit is connected through AT16 on the terminus machine? | Follow the cable to the round plugs VS1 to VS4. Shorting plugs V-1 and V-2 there mean nothing is connected |
-| Is the video cable to AT13 missing, or only unplugged for the photo? | Look for a loose cable from DH11 on the video board |
-
-**GALs** — `Boards/AT-accessories/GALs`
-
-| Question | How to settle it |
-|---|---|
-| Is the handwritten scan amplifier on the solder side? The other changes [are answered](../ACU-V1.08/1-hardware.md#handwritten-changes-on-the-drawing) | Look at the back of the board near U2 and U19 |
-
-**HT-V1.18** — `Boards/BJ-high-voltage/HT-V1.18`
-
-| Question | How to settle it |
-|---|---|
-| Does the filament really stay heated after the fault? | See whether LD3 on BJ stays lit after HT OFF, if it is visible without removing a cover. **Do not provoke the fault with a filament you want to keep** |
-
-**HT-V1.21** — `Boards/BJ-high-voltage/HT-V1.21`
-
-| Question | How to settle it |
-|---|---|
-| Does the low collector setting do anything on this machine? | With the machine isolated and discharged by someone equipped for it, see whether R102 is fitted on BH. Without that, compare images at low kV with both settings |
-
-**EOS-V1.23** — `Boards/CD-electron-optics/EOS-V1.23`
-
-| Question | How to settle it |
-|---|---|
-| What does lens board address 14 do? Commands 77D0 and 77D1 write it. The PC uses them for the emission pattern (EMP), a view for aligning a LaB6 gun *[D: SEM32 10011436, 100114F5]*. Neither drawing connects it | Look for a chip or wire on decoder output 14 on board CE |
-
-**EOS-V1.34** — `Boards/CD-electron-optics/EOS-V1.34`
-
-| Question | How to settle it |
-|---|---|
-| Does this machine's CH board have the EMP line (U49 bit 7, added in 2000)? **Almost certainly yes**, see [the photo](1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538) | R97 and the wires are not visible from the front. Look at the solder side around U44, U45 and U48 |
-| What does lens board address 14 do? EOS writes it only for EMP, and EMP is only for LaB6 guns | The photo shows nothing added at U34 pin 10 on board CE. Look at the solder side. **Not important with a tungsten filament** |
-| Is DH latch bit 6 wired, for the LVSE detector? | The 1997 drawing shows nothing at U9 pin 18, and the photo shows no added wire. Look at the solder side of board DH |
-| Is an LVSE detector fitted? Its signal comes in at AUX, and **DH16 (AUX) had no cable** in the photo | Look for a cable marked for DH16, or for the detector on the column |
-
-**V50-AUTO-V1.24** — `Boards/CD-electron-optics/V50-AUTO-V1.24`
-
-| Question | How to settle it |
-|---|---|
-| What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
-
-**V50-AUTO-V2.05** — `Boards/CD-electron-optics/V50-AUTO-V2.05`
-
-| Question | How to settle it |
-|---|---|
-| What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
-
-**STAGE-JV4.01** — `Boards/EF-motor-stage/STAGE-JV4.01`
-
-| Question | How to settle it |
-|---|---|
-| Do the limit switches also stop the drive directly, without the program? The drawings and photos do not show it, see [limit switches](1-hardware.md#limit-switches) | [Test with a switch pressed by hand](3-troubleshooting.md#do-the-switches-also-work-without-the-program) |
-
-**GALs** — `Boards/ES-external-scan/GALs`
-
-| Question | How to settle it |
-|---|---|
-| Is this option used on Filipe's machine? | Look for cables on ES1 to ES3 |
-
-**EVAC-V2.01** — `Boards/FH-vacuum/EVAC-V2.01`
-
-| Question | How to settle it |
-|---|---|
-| Is an airlock fitted to Filipe's machine? Probably not: FH11 had no plug in the 2022 video | Check with the power off that FH11 is still empty. If a cable goes to valves VS1 and VS2, S2-5 may be right and the fault is in VS2 or its wiring |
-
-**LV-V1.07** — `Boards/FP-low-vacuum/LV-V1.07`
-
-| Question | How to settle it |
-|---|---|
-| Does the needle really go to 0 at every power-on? | Open the needle, note TP2, restart, and look at TP2 and LD1. Expected: LD1 off in under a second, TP2 about 0.25 V. V1.04 would take 6 to 36 s and leave TP2 where it was |
-
-## Needs a measurement by Filipe at the machine (107)
+### Bench checks for Filipe, by area (114) — organised into the plan above
 
 **ACU-V1.08** — `Boards/AT-accessories/ACU-V1.08`
 
@@ -232,41 +196,49 @@ Most open questions (about three in four) need Filipe at the machine with an ins
 | Is that unit still in use? | If not, S1-3 can be OFF. See [the check](3-troubleshooting.md#vent-is-refused) |
 | What does the DMASW line switch exactly? The drawing (PK02631) is not in the PDF. By the older JSM-5800 circuit, high = specimen to the meter | Find board DA, or check AT19 pin 3 while the cup moves |
 | Which way do the BCX axes and positions move on screen? | Needs the BCX option. Send 7230 and look |
-| Does EVAC clear the inhibit in any other way? | In V2.01 only 7400 and a restart do *[F: 0B4C, 6EA8; E]*. In V2.07 the same two were found, in the readable half |
 | Are the scan voltages at CH4, CH5 and the D-sub sockets as calculated? | Measure TP4 and TP3 with an oscilloscope while a device scans a full picture |
 | Does PCD pin 3 show the real position of the cup? | Needs the PCD drawing PK02222, or a measurement |
 | Which other chips and values does an AT board of a newer revision have? | Only PK02591 is drawn |
 | Was the handwritten scan amplifier (R100–R102) fitted? | Not visible on the component side in the photo. [Measure U2 pin 9 to 11](1-hardware.md#handwritten-changes-on-the-drawing), or look at the back |
+| What unit is connected through AT16 on the terminus machine? | Follow the cable to the round plugs VS1 to VS4. Shorting plugs V-1 and V-2 there mean nothing is connected |
+| Is the video cable to AT13 missing, or only unplugged for the photo? | Look for a loose cable from DH11 on the video board |
 
 **HT-V1.18** — `Boards/BJ-high-voltage/HT-V1.18`
 
 | Question | How to settle it |
 |---|---|
-| Does the PC software of this machine also send the kV before the first HT ON? 5.26 does, but it does not fit this machine's FIS V1.32 | Record the bus from power-on to the first HT ON |
 | Are the [calculated values for TP1 to TP7](../HT-V1.21/5-expected-voltages.md) right? | Record them on a healthy machine at a few kV settings, on the BJ board only |
 | Does the filament monitor work at low filament settings? | Note the setting at which LD3 lights |
 | Do the bias motors reach their position in the 2 s a kV change takes? | On BJ, watch whether TP5 and TP2 still move 2 s after a kV change |
+| Does the filament really stay heated after the fault? | See whether LD3 on BJ stays lit after HT OFF, if it is visible without removing a cover. **Do not provoke the fault with a filament you want to keep** |
 
 **HT-V1.21** — `Boards/BJ-high-voltage/HT-V1.21`
 
 | Question | How to settle it |
 |---|---|
 | Does the filament really stay heated after the fault? | Compare LD3 or TP4 on BJ, as in [the fault's section](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). **Do not provoke the fault for this with a filament you want to keep** |
+| Does the low collector setting do anything on this machine? | With the machine isolated and discharged by someone equipped for it, see whether R102 is fitted on BH. Without that, compare images at low kV with both settings |
+| Is overcurrent protection enabled? | Look in `semmgr.ini`, section `[HT]`, for `OVERCURRENT`. Missing or `ON` means enabled *[D]* |
 
 **EOS-V1.23** — `Boards/CD-electron-optics/EOS-V1.23`
 
 | Question | How to settle it |
 |---|---|
 | Are the [calculated test point voltages](../EOS-V1.34/6-formulas-and-voltages.md) right? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. This is the most useful baseline |
-| Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
 | Does the ramp at each kV change really demagnetise the lenses? | Compare focus after a kV change with and without it (command 3E01 replaces the blanked ACC ramp with an objective ramp) |
+| What does lens board address 14 do? Commands 77D0 and 77D1 write it. The PC uses them for the emission pattern (EMP), a view for aligning a LaB6 gun *[D: SEM32 10011436, 100114F5]*. Neither drawing connects it | Look for a chip or wire on decoder output 14 on board CE |
 
 **EOS-V1.34** — `Boards/CD-electron-optics/EOS-V1.34`
 
 | Question | How to settle it |
 |---|---|
 | Are the [calculated test point voltages](6-formulas-and-voltages.md) right? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. **This is the most useful baseline** |
-| Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
+| Does this machine's CH board have the EMP line (U49 bit 7, added in 2000)? **Almost certainly yes**, see [the photo](1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538) | R97 and the wires are not visible from the front. Look at the solder side around U44, U45 and U48 |
+| What does lens board address 14 do? EOS writes it only for EMP, and EMP is only for LaB6 guns | The photo shows nothing added at U34 pin 10 on board CE. Look at the solder side. **Not important with a tungsten filament** |
+| Is DH latch bit 6 wired, for the LVSE detector? | The 1997 drawing shows nothing at U9 pin 18, and the photo shows no added wire. Look at the solder side of board DH |
+| Is an LVSE detector fitted? Its signal comes in at AUX, and **DH16 (AUX) had no cable** in the photo | Look for a cable marked for DH16, or for the detector on the column |
+| What does U17 pin 52 (P4.0) drive? | The photo shows no wire on the component side, so look at the solder side. Or measure the pin while switching the *Specimen Chamber Scope* on the PC. It should go high |
+| Is `FEQ` in ADJUST.INI right for the local mains? | Open the file on the microscope PC |
 
 **GALs** — `Boards/CD-electron-optics/GALs`
 
@@ -281,20 +253,14 @@ Most open questions (about three in four) need Filipe at the machine with an ins
 | Do the real voltages match the table, including the V offset? | Scope TP11 and TP13 during auto focus |
 | Is timer 2 clocked at 4.9152 MHz? | Time one pass at TP13. With BA and N = 80 it should last 16.7 ms and show 4 cycles |
 
-**V50-AUTO-V1.24** — `Boards/CD-electron-optics/V50-AUTO-V1.24`
-
-| Question | How to settle it |
-|---|---|
-| What is a normal video reference? | Watch for the 1E87 01xx message during start-up, on a healthy machine |
-| How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives 7 to 12 s for the first focus and 1.6 to 4 s for later ones |
-
 **V50-AUTO-V2.05** — `Boards/CD-electron-optics/V50-AUTO-V2.05`
 
 | Question | How to settle it |
 |---|---|
-| What is a normal video reference? | Watch for the 1E87 01xx message during start-up, on a healthy machine |
-| How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives 6 to 12 s for the first focus and 1.6 to 4 s for later ones |
 | What are search curves on a healthy machine like? | Send 6E08 0001 after a good focus and keep the answer |
+| What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
+| **Which model does Filipe's PC name?** It decides whether gun alignment works | Open `sem.ini` in the Windows folder, section `[System]`, line `Type` |
+| Does `stigma.ini` on Filipe's PC still hold the values of 2002? | Open the file. 2048 everywhere means that it was replaced |
 
 **GALs** — `Boards/CH-scan-generator/GALs`
 
@@ -309,9 +275,9 @@ Most open questions (about three in four) need Filipe at the machine with an ins
 
 | Question | How to settle it |
 |---|---|
-| Is a motor stage really attached to Filipe's machine, and is it XYZ? The link on EH says Z | Send `C`. Expected answer: `2` |
 | What is the processor clock, and how fast is Z really? They decide whether Z can [move to and fro](3-troubleshooting.md#z-moves-to-and-fro-around-the-target) at the end of a move | Time a slow and a fast Z move. Read the crystals |
 | Are the [calculated speeds](2-operation.md#expected-speeds) right? | Watch the position while the stage runs far from everything |
+| Do the limit switches also stop the drive directly, without the program? The drawings and photos do not show it, see [limit switches](1-hardware.md#limit-switches) | [Test with a switch pressed by hand](3-troubleshooting.md#do-the-switches-also-work-without-the-program) |
 
 **EVAC-V2.01** — `Boards/FH-vacuum/EVAC-V2.01`
 
@@ -343,6 +309,7 @@ Most open questions (about three in four) need Filipe at the machine with an ins
 | Does it trip the lower cut-off on the way? | The same test. LD1 coming back on means yes |
 | Are TP3 and TP2 as calculated? | Record both at several pressures in manual ([table](3-troubleshooting.md#baseline-to-record)) |
 | Is TP1 set above 4.7 V? If not, high pressures with the 400 µm orifice trip the motor cut-off | Measure TP1 |
+| Does the needle really go to 0 at every power-on? | Open the needle, note TP2, restart, and look at TP2 and LD1. Expected: LD1 off in under a second, TP2 about 0.25 V. V1.04 would take 6 to 36 s and leave TP2 where it was |
 
 **GALs** — `Boards/GALs`
 
@@ -411,7 +378,6 @@ Most open questions (about three in four) need Filipe at the machine with an ins
 
 | Question | How to settle it |
 |---|---|
-| Final proof that bits 7–5 of port 0218 drive A14–A12 | Logic probe on U33 pins 27, 26, 2 while changing the scan. Expected: 1 1 1 in Scan1, 0 0 0 in Scan2, 0 0 1 at 1280 x 960 |
 | Are the lines before and after the image really written? | Scope the write signal of U37 (pin 13) during those lines |
 | Does averaging take the old value from U37 or from U58? | Set averaging above 1 with U33 and U34 removed (power off to pull them), and see whether the live picture still averages |
 | Why does the table run to twice the height? | Unknown. It may only be a safety margin |
@@ -420,7 +386,6 @@ Most open questions (about three in four) need Filipe at the machine with an ins
 
 | Question | How to settle it |
 |---|---|
-| Final proof of the bank for each scan | Logic probe on U35 pins 27, 26 and 2 (MD2, MD1, MD0). Expected: SCAN1 = 0 1 1, SCAN2 and SCAN3 = 0 0 0, SCAN4 = 0 0 1 |
 | Does the table value start at DWA4? | With the power off this cannot be seen, because U32 is in between. In SCAN1, compare U36 pin 11 with DWA4 on U74 pin 18 at the start of a line: both should be high |
 | Are the lines that share a row averaged, skipped, or does the last one win? The manual says averaged, but on terminus' board a logic chip [looks like it skips](../GALs/README.md#live-picture-format-v35). The simulation keeps the last one | Compare the live and saved picture of a fine horizontal pattern in SCAN4 |
 
@@ -428,7 +393,6 @@ Most open questions (about three in four) need Filipe at the machine with an ins
 
 | Question | How to settle it |
 |---|---|
-| Final proof that bits 7–5 of port 0218 drive A14–A12 | Logic probe on U55 pins 27, 26 and 2 while changing scan mode. Expect low-low-low in Scan2, low-low-high at 1280 x 960 and all high in Scan1 |
 | Is this the S pair of sheet 51? | Power off, continuity from U55 and U81 data pins to the inputs of U78–U80 and U85–U87 |
 | Do the top 4 bits reach GALs V15, V24 and V30? | Power off, continuity from U55 pins 16–19 towards the counters, and from the counters to pins 5–8 of those GALs |
 | Does anything get stored on FFFF lines? At the start of the line nothing: FFFF is chip number 15, and V15, V24 and V30 have no output for it *[D]*. But the counters could carry over from FFFF to 0000 during the line, and then chip 0 would be selected | Scope V15 pins 18 and 19 during the blank lines. They should stay high, apart from refresh |
@@ -438,12 +402,11 @@ Most open questions (about three in four) need Filipe at the machine with an ins
 
 | Question | How to settle it |
 |---|---|
-| Do A12–A14 carry the bank, as on the newer board? | Scope U63 pins 2, 26 and 27 while changing scan speed. Expected (A13, A12): SCAN1 = 1 1, SCAN2 and SCAN3 = 0 0, SCAN4 = 0 1, with A14 low |
-| Do A0–A11 carry the scan line? | Scope pin 10 (A0). It should change once per scanned line, every 0.256 ms in SCAN2 |
 | Do the outputs load U45–U49? | Power off, check continuity from U63 and U64 pins 11–13 and 15–19 to pins 3–6 of those counters |
 | Does GAL V35 select the bank? | Power off, continuity from V35 pin 16 to U63 pin 2 (A12), and V35 pin 15 to U63 pin 26 (A13). If not, try U1 and V37 |
 | Are the lines that share a row averaged, or does the last one win? The MP-65270 manual says averaged. V35 pins 14, 17 and 18 look like a gate that passes 1 of 2 × 2 pixels at 960 lines and 1 of 4 × 4 at 1920, which would mean skipped *[[GALs](../GALs/README.md#live-picture-format-v35)]*. The simulation keeps the last one | Compare the live and saved image of a fine horizontal pattern in SCAN4 |
 | Is the memory written outside the active lines? Those entries point to the first row | Scope the video memory write pulse during vertical blanking |
+| Is bank 2 used on this machine? | Only with the MP-65270 option, a software release. Look for 2560 x 1920 in the list for scan 4 (Setup, Frame Store). In software 5.26 it is the line `EIM=ON` in `sem.ini` |
 
 **U64** — `Boards/NP-image-memory/U64`
 
@@ -472,3 +435,46 @@ Most open questions (about three in four) need Filipe at the machine with an ins
 | Where is the terminator when an LV board is fitted? | Look for a resistor on the plugs of FP6 and FP7. Power off, measure pin 2 to pin 3 |
 | How often are messages refused in practice? | Count `F9` in a long recording |
 
+**GALs** — `Boards/AT-accessories/GALs`
+
+| Question | How to settle it |
+|---|---|
+| Is the handwritten scan amplifier on the solder side? The other changes [are answered](../ACU-V1.08/1-hardware.md#handwritten-changes-on-the-drawing) | Look at the back of the board near U2 and U19 |
+
+**V50-AUTO-V1.24** — `Boards/CD-electron-optics/V50-AUTO-V1.24`
+
+| Question | How to settle it |
+|---|---|
+| What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
+
+**GALs** — `Boards/ES-external-scan/GALs`
+
+| Question | How to settle it |
+|---|---|
+| Is this option used on Filipe's machine? | Look for cables on ES1 to ES3 |
+
+### Answerable now from repo data (1)
+
+| Question | Page |
+|---|---|
+| What uses banks 4, 5 and 6? | `U35` |
+
+### Re-tagged to answered/narrowed (15) — see the section near the top
+
+| Question | Page |
+|---|---|
+| Does EVAC clear the inhibit in any other way? | `ACU-V1.08` |
+| Does the PC software of this machine also send the kV before the first HT ON? 5.26 does, but it does not fit this machin | `HT-V1.18` |
+| Which way do X and Y, and A and B, move the image? | `EOS-V1.23` |
+| Which way do X and Y, and A and B, move the image? | `EOS-V1.34` |
+| What is a normal video reference? | `V50-AUTO-V1.24` |
+| How long does each function really take? | `V50-AUTO-V1.24` |
+| What is a normal video reference? | `V50-AUTO-V2.05` |
+| How long does each function really take? | `V50-AUTO-V2.05` |
+| Is a motor stage really attached to Filipe's machine, and is it XYZ? The link on EH says Z | `STAGE-JV4.01` |
+| Is an airlock fitted to Filipe's machine? Probably not: FH11 had no plug in the 2022 video | `EVAC-V2.01` |
+| Final proof that bits 7–5 of port 0218 drive A14–A12 | `U33` |
+| Final proof of the bank for each scan | `U35` |
+| Final proof that bits 7–5 of port 0218 drive A14–A12 | `U55` |
+| Do A12–A14 carry the bank, as on the newer board? | `U63` |
+| Do A0–A11 carry the scan line? | `U63` |

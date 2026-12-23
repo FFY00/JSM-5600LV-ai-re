@@ -36,13 +36,13 @@ Fault class decides what the board does. Class 1 latches everything off with bot
 |---|---|---|---|---|
 | <1 s | 01 | 1 | Cooling water thermostat open | TH1, FH3 6/5, water flow |
 | <1 s | 09 | 1 | Gauge reads ≥ ~4.96 V (open) | PI1 filament, FH1 plug |
-| ~1.6 s | 07 | 1 | RP1 running signal lost | RP1, F3, LV-PS RY5, FH16, A+1 |
+| ~1.6 s | 07 | 1 | RP1 running signal lost | **RP1 motor-protector reset button**, then RP1, F3, LV-PS RY5, FH16, A+1 |
 | ~1.6 s | 12 / 13 | 1 | V5 / V8 current lost | coil, FH13 |
 | ~5 s | 0B | 1 | V1, V2, V3, V6 or V7 on at rest; or V5/V8 off | LEDs, **open V3 coil**, driver U1/U3 |
 | ~5 s | 0C | 1 | V4 not closed at rest | V4 stuck open, S2-7, FH3 |
 | ~5 s | 0D | 1 | FT1, VV2, **VV3**, VV4 on at rest; or VV5 off | LEDs, driver U5, S2-1 |
 | ~5 s | 0E | 1 | VV1 not closed at rest | VV1 stuck open, S2-7, FH12 |
-| ~7.6 s | 08 | 1 | RP2 running signal lost | RP2, F1, LV box RY2/RY4, FH17 |
+| ~7.6 s | 08 | 1 | RP2 running signal lost | **RP2 motor-protector reset button**, then RP2, F1, LV box RY2/RY4, FH17 |
 | **~15 min**, PRE EVAC start | **31** | 1 | **VV3 will not switch on** (open coil, cable, driver, or the P2.2 output) | VV3 LED, FH12 8/7, driver U5, chip pin 67 |
 | ~15 min, PRE EVAC | 24 | 1 | V3 will not switch on | V3 coil, driver |
 | ~3 min into EVAC | 27 | 1 | V4 did not open (V7 on, switch never closed) | V7 coil, manifold vacuum, V4 switch/cable |

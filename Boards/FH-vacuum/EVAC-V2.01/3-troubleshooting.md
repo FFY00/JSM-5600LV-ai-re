@@ -45,7 +45,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 
 ### V5 and V8 are on, but RP1 and the DP are dead
 
-FH9 pin 5 should be positive with respect to pin 4. If it is, check relay RY1 in the LV-PS, then fuse F3 (RP1, 10 A) and F2 (DP, 8 A). A failed R53 (82 Ω) on the FH board also gives this. **On Filipe's board R53 has a [brown spot](../../../sem-ffy00-photos/fh-r53.jpg), so measure it.** RP1 off gives fault 07. A dead heater gives fault 03 after 30 minutes. *[S: 1, 10, 45]*
+First press the **RP1 motor-protector reset button on the side of the motor housing** (manual, page 3-7); a tripped protector stops the pump with everything else healthy. Then: FH9 pin 5 should be positive with respect to pin 4. If it is, check relay RY1 in the LV-PS, then fuse F3 (RP1) and F2 (DP). A failed R53 (82 Ω) on the FH board also gives this. **On Filipe's board R53 has a [brown spot](../../../sem-ffy00-photos/fh-r53.jpg), so measure it.** RP1 off gives fault 07. A dead heater gives fault 03 after 30 minutes. *[S: 1, 10, 45]*
 
 ### Pump-down waits for a long time with V1 open
 
@@ -169,8 +169,8 @@ Clicks on the sound track fit the LEDs: the start, RP2, FT1 and the shutdown.
 | 04 | 3 | 6403 | DP HEATER FAULT | Did not recover (67FC) | 15 min after 02 | as 03 |
 | 05 | 2 | 6404 | EVACUATION FAILURE | No SET-L in 7 min (6642) | PRE EVAC | [see above](#pc-says-evacuation-failure) |
 | 06 | 2 | 6404 | EVACUATION FAILURE | Vacuum fell below SET-L (6666) | EVAC | Leak, DP |
-| 07 | 1 | 6405 | RP STOPPED | RP1 signal lost (6312) | about 2 s | F3, RP1, A+1, LV-PS RY5, FH16 |
-| 08 | 1 | 6405 | RP STOPPED | RP2 signal lost, LV only (6364) | about 2 s | F1, RP2, LV box RY2, RY4, RY5, FH17 |
+| 07 | 1 | 6405 | RP STOPPED | RP1 signal lost (6312) | about 2 s | **RP1 motor-protector reset button (on the motor)**, then F3, RP1, A+1, LV-PS RY5, FH16 |
+| 08 | 1 | 6405 | RP STOPPED | RP2 signal lost, LV only (6364) | about 2 s | **RP2 motor-protector reset button (on the motor)**, then F1, RP2, LV box RY2, RY4, RY5, FH17 |
 | 09 | 1 | 6489 | Vacuum system trouble | Gauge at 4.96 V or more (667E) | at once | Gauge filament open, FH1 unplugged |
 | 40 | 2 | 6409 | ILLEGAL OPERATION | No host reply, S2-3 ON | 10 s | Bus, or set S2-3 OFF |
 | 41 | 2 | 6409 | ILLEGAL OPERATION | Host sent 77F1 | any | PC side |

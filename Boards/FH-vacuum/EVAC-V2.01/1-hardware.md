@@ -197,48 +197,36 @@ HT READY leaves the board on FH2 pins 3 and 2. It needs three things in hardware
 
 ## Why the FH drivers overheat (Filipe's board)
 
-Filipe replaced U1, U3 and U5 because they were burning up; he thinks about two of the three got hot but is not sure which. U1 drives V1/V2/V3, U3 drives V6/V7, U5 drives FT1/VV2/VV3/VV4; U11 (airlock, not fitted) was not replaced. The browned parts are R9 (V1), R5 (V5) and R2 (V8), each a **2.2 Ω resistor in series with its valve**, plus R13 (V2, faint). V5 and V8 are the always-on valves that have no driver. All valve coils and V5/V8 run from +24V-CTRL.
+Filipe replaced U1, U3 and U5 because they were burning up; he thinks about two of the three got hot but is not sure which. U1 drives V1/V2/V3, U3 drives V6/V7, U5 drives FT1/VV2/VV3/VV4; U11 (airlock, not fitted) was not replaced. The browned parts are R9 (V1), R5 (V5), R2 (V8) and R13 (V2, faint), all **2.2 Ω 3 W resistors in series with their valves** (sheets 45–46 confirm 2.2 Ω 3 W for R2/R5/R9/R13/R18/R22/R37/R40). V1, V2, V6, V7 and VV4 have such a resistor; V3 and VV2 have none. All coils run from +24V-CTRL (PS1, rated 4.3 A), and **there is no fuse drawn in the 24 V line**, so a shorted coil overloads its driver directly. The drivers' own clamp pins 9 and 16 are tied to +24V-CTRL, and their logic supply (pins 1 and 8) is +5 V from PS2 (FH9 pins 10/9). FH's ground return is W110 (FH9 pins 1–3), not the missing desk ground wires.
 
-A low-side sink driver dissipates output current × its on-state drop, plus any inductive turn-off energy that is not clamped. So the ways to overheat, and how far each one fits the evidence:
+**The strongest lead — the VV3 capacitor cooks U5.** The VV3 coil has a large capacitor across it in the LV power box: **C1, 10,000 µF 50 V**, charged each time VV3 opens through D1 (PG4004), R1 (5 Ω 5 W), R37 (2.2 Ω) and U5's output pin 7. The inrush is about **3 A peak, above 1.5 A for ~50 ms**, against U5's **1.5 A** rating. VV3 is held on for about 46 s each HV pump-down (the PRE EVAC window) and switches a few times per cycle (in the simulator, 3 edges in an HV pump-down, 5 with a vent, 9 in LV mode). With a healthy C1 that is a brief over-rating each time; **with a leaky or shorted C1 the ~3 A keeps flowing the whole time VV3 is on and burns U5 — a new U5 too — along with R1 and R37.** This is the first thing to check, and it fits U5 being one of the hot chips. *[Schematic sheets 1, 58; current figure calculated by the schematics thread. VV3 switching from the V2.01 emulator.]*
 
-| Cause | Fits all three drivers? | Fits the always-on V5/V8 resistors? |
-|---|---|---|
-| **+24V-CTRL too high** — every coil draws more, every driver and series resistor dissipates more | Yes | **Yes** |
-| Lost or wrong common flyback (the clamp/COM return not tied to +24 V) — each turn-off spike is unclamped | Yes, worst on the busiest valves (V1, V2) | No — V5/V8 never switch, so no spike |
-| Shorted or low-resistance coil | One driver only | No |
-| Output half-on from a floating or weak MCU pin (e.g. pin 67 → U5) | One channel only | No |
-| Wrong driver seating or pin fit | The mis-fitted driver | No |
-| Normal warmth at full load | Warm, not failing | — |
+**The browned resistors are capacitor inrush, not proof of high 24 V.** V8 has a **22,000 µF 50 V** capacitor across it (plug F6), charged through R2 every time +24V-CTRL comes on — that explains R2. R5 browns if the V5 coil or its wiring is shorted. So the resistor browning is explained without a high supply, though a high +24 V would still make everything worse.
 
-**Which chips, and which outputs run longest.** If only about two chips got hot, the ones carrying current the longest are the suspects, and in a normal run those are **U5 and U1**:
-- **U5** drives **FT1**, the foreline-trap heater, which comes on at ~10 s and stays on for the whole run. One U5 channel conducts continuously.
-- **U1** drives **V1**, which is held on through the ~16-minute warm-up (and again in EVAC), plus V2/V3 during roughing. U1 is the busiest valve driver.
-- **U3** drives only V6 (off while pumping) and V7 (on during EVAC, minutes), so it is the least loaded and the least likely of the three to have overheated.
+**Other causes, still worth checking:**
+- **A shorted or low-resistance coil** overloads its driver, worst on V3 or VV2, which have no 2.2 Ω resistor and no 24 V fuse.
+- **A low +5 V driver supply** (pins 1/8 from PS2) can make the old bipolar drivers run hot. *[Inferred]*
+- **+24V-CTRL above nominal** raises every coil current. Measure it, but it is no longer the leading or only shared cause.
+- **A weak pin-67 output** could leave U5's VV3 channel partly on; less likely than the C1 inrush but in the same place.
 
-This fits the browning too: the hottest 2.2 Ω series resistors are on V1 (U1) and the always-on V5/V8. In the latched failed state every valve is off, so the heat did not come from the fault; it came from normal running, where FT1 and V1 are energised longest. So weigh the duty-driven and per-channel causes (which hit U5 and U1) at least as high as a cause that would hit all three. A weak pin-67 output would add to U5 specifically.
+**Which chips.** If about two got hot, the busiest channels are the suspects: **U5** (VV3 cap inrush, and FT1 on continuously) and **U1** (V1 held on through the ~16-minute warm-up, plus V2/V3). **U3** (V6 off while pumping, V7 only in EVAC) is the least loaded. In the latched failed state every valve is off, so the heat came from normal running, not the fault. The browning follows on-time — V8, V5, V1 strong, V2 faint — and the **U3 and U5 channel resistors look clean in the photo**, so a single shorted coil cannot explain several failed chips. Plain ageing is unlikely too: the resistors are rated 3 W and were clean in the 2022 video after ~21 years. That leaves, as the shared factors, the capacitor inrush on U5, soldering heat next to U1 from the rework, and a possibly high +24 V. *[Audit observation of the photo; reasoning joint with the audit.]*
 
-**Still measure +24V-CTRL**, because if it is above nominal it raises every coil current and would also help brown the always-on V5/V8 resistors — a contributing cause even if duty decides which chip fails first. *[Inferred from the driver topology, the run timeline (FT1 and V1 longest) and the browning pattern. The +24 V value and the clamp wiring must be read on the board and sheets 45–46 to confirm.]*
-
-**Is the always-on V5/V8 heat normal?** A continuously energised solenoid with a dropping resistor runs warm by design, and some discoloration over decades is ordinary. It is a symptom only if the +24 V is above nominal or a resistor value has drifted — which is exactly what to measure. *[Inferred]*
-
-**Does TBD62308APG replace TD62308 here?** The TBD62308APG is the Toshiba DMOS successor to the bipolar TD62308 sink-driver family, sold as a pin-compatible upgrade. Its lower on-resistance should make it run **cooler** than the original at the same current, so the swap is more likely a response to the overheating than its cause. Two things to verify on the board, because each can cause this fault:
-- The common clamp pin (the flyback/COM return) must still be tied to +24V-CTRL. If the footprint or the fitted part leaves it open, every inductive turn-off is unclamped and the driver heats.
-- DMOS inputs are high-impedance, so a floating or weak MCU output can bias a channel partly on more easily than the original bipolar input, which needed base current. A weak U16 output (relevant given pin 67) is therefore more apt to leave an output half-on with the DMOS part.
-*[Inferred from the device families; the exact pinout, supply and clamp of both parts need the datasheets, which could not be opened here.]*
+**Does TBD62308APG replace TD62308 here?** It is the Toshiba DMOS successor, sold as a pin-compatible upgrade, and its lower on-resistance should make it run **cooler** at a given current — so the swap is a response to the overheating, not its cause. But its rating is in the same ~1.5 A class, so **the 3 A VV3 inrush still exceeds it**, and a bad C1 will burn the new part as well. Verify the clamp pins 9/16 reach +24 V and the +5 V supply is present; DMOS inputs are high-impedance, so a floating MCU output biases a channel on more easily than the old bipolar input did. *[Device-family behaviour; exact datasheet pinout not opened here.]*
 
 ### Checks for the overheating, power OFF first
 
-1. **Coil resistance** at each connector pair: V1 FH13 7/6, V2 9/8, V3 11/10, V6 13/12, V7 15/14, V5 5/4, V8 3/2; FT1 FH12 2/1, VV2 4/3, VV3 8/7, VV4 10/9. Compare like valves; an outlier-low or shorted coil is that driver's overload.
-2. **R2, R5, R9, R13**, the series resistors: expect **2.2 Ω**; open or shifted means they cooked.
-3. **Each driver socket's clamp/COM pin to +24V-CTRL**: must be continuous.
-4. **Driver seating**: the TBD62308APG fully home, the right way round, every pin in its socket.
+1. **Discharge C1 (VV3, 10,000 µF) and the V8 capacitor (22,000 µF) first, then unplug F5 and F6**, so the coil readings do not include the capacitors.
+2. **Coil resistance** at each pair: V1 FH13 7/6, V2 9/8, V3 11/10, V6 13/12, V7 15/14, V5 5/4, V8 3/2; FT1 FH12 2/1, VV2 4/3, VV3 8/7, VV4 10/9. Compare like valves; a low or shorted coil is that driver's overload (V3 and VV2 are the exposed ones — no resistor, no fuse).
+3. **The 2.2 Ω 3 W series resistors** R2, R5, R9, R13 (and R18, R22, R37, R40): expect 2.2 Ω; open or shifted means cooked.
+4. **C1 and the V8 capacitor** for leakage or a short, and **R1 (5 Ω 5 W)**; a leaky C1 is the prime U5 killer.
+5. **Clamp pins 9 and 16** of each driver socket to +24V-CTRL, and the **+5 V** at FH9 pin 10 (0 V on pin 9); driver seated fully and the right way round.
 
 ### A short, watched power-on
 
 1. Ground wires refitted, HT disabled (BJ1 out), S2-1 and S2-7 ON, cooling water running.
-2. Switch on and **measure +24V-CTRL** at a coil + terminal (or FH9 pins 6–8): expect about 24 V. **Above ~27 V, switch off — that is the shared cause.**
-3. In the first seconds, valves idle in DP BACK, feel the drivers and R2/R5. Any driver that heats fast with nothing switching, or any smell, means stop.
-4. Do not go on to a pump-down until the +24 V and the drivers are known good. Keep the cooling water on.
+2. Switch on and measure the supplies. **+5 V** at FH9 pin 10 (0 V on pin 9). For **+24V-CTRL**, do not use FH9 pins 6–8 — that is the raw +24 V before relay RY3. Measure it at the **+ side of a valve coil connector** (for example FH13 pin 7, the V1 +), against board 0 V; every coil + is +24V-CTRL, and a connector pin is the safest spot to probe. Expect about 24 V; **above ~27 V, switch off — a high supply would stress every driver.**
+3. With the valves idle in DP BACK, read the voltage across each 2.2 Ω resistor: it gives the coil current (V ÷ 2.2). Expect about **0.3 A (~0.7 V)**; **above 3.3 V (1.5 A) switch off at once.** Watch U5 and R1 when VV3 opens in PRE EVAC, the moment of the cap inrush.
+4. Any driver hot within ~30 s, any smell, or a coil/cap reading short: stop. Keep the cooling water on.
 
 ## Front panel connector FH4
 

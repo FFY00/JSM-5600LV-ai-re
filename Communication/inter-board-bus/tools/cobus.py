@@ -36,9 +36,9 @@ def auto205():
 
 S1_PORT = 0x302
 def fis314():
-    """FIS V3.14, NP board U20 (even bytes) and U21: 64 KB at F0000."""
+    """Filipe's FIS V3.14: 128 KB at E0000, program from F0000. U20 holds the even bytes."""
     a, b = (open(os.path.join(FW, 'FFY00/NP/V50-FIS-NP-%s-V3.14-TR0101-001.bin' % u), 'rb').read() for u in ('U20', 'U21'))
-    r = bytearray(b'\xff' * 0x20000); r[0x10000::2] = a; r[0x10001::2] = b
+    r = bytearray(len(a) * 2); r[0::2] = a; r[1::2] = b
     return bytes(r)
 
 

@@ -24,6 +24,7 @@ Which firmware versions and PC software go together: [firmware sets](../README.m
 4. **The PC starts it only if `semmgr.ini` has `[OKB] OKB=ON`.** The port is set in the same section. *[D]*
 5. **Joystick movement runs until a stop byte (40) arrives.** If the cable or panel supply fails while the joystick is held over, the stop is lost and the PC goes on moving the image or the stage. *[F: 0DE0; D: 401630]*
 6. **While the joystick is off centre, the PC ignores the PHOTO, ACB, auto, FINE SHIFT and stage keys.** A joystick that does not return to centre looks like several dead keys. *[D]*
+   A joystick that rests just at the edge of the centre zone is worse: most keys and knob steps get lost at random. *[E: `edge`]*
 7. **The firmware drives two pins that the RS-232 chip also drives** (DSR and CTS). It appears harmless, but the two chips push against each other. *[S: 80; F: 0AE2]*
 8. **The firmware can send up to ten old codes again.** The cause is known exactly: the send interrupt allows other interrupts before it has moved its read position. *[F: 096E; E: `cause`]* How often it happens on a real chip is unknown. A [four-byte change](4-firmware.md#1-old-codes-are-sent-again-replay) cures it in the emulator.
 9. **A second key pressed while one is held can send the first key again**, in about 7 % of tries. *[E: `rollover`]* A worn contact makes one press count twice. *[E: `bounce`]*
@@ -37,7 +38,7 @@ Which firmware versions and PC software go together: [firmware sets](../README.m
 | S: 80 | Read on that schematic sheet. PDF page = sheet + 3 |
 | E: `keys` | Seen when running the firmware, or `OKB.EXE` against it, in the emulator, scenario `keys` |
 | D | Read in JEOL's PC program `OKB.EXE` of software 5.26, with address where given. `SEMMGR32.EXE` where named. The routines used are the same in 4.04 unless stated |
-| M | JEOL manual, pages 2-24 to 2-27 and 3-47 |
+| M | JEOL manual, pages 2-24 to 2-28 and 3-47 |
 | C | Calculated |
 | I | Inferred, not proven |
 

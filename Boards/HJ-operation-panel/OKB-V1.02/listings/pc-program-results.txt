@@ -100,6 +100,9 @@ lostkeys
    MAG steps 10 ms apart while the joystick is moved once: 500 of 600 arrive
    VIEW pressed 20 ms before to 58 ms after moving the joystick: 0 of 40 arrive
    STIG pressed 20 ms before to 58 ms after moving the joystick: 0 of 40 arrive
+edge
+   resting at 2.5 V: SCAN2 25 of 25, magnification steps 200 of 200
+   resting at 2.0 V: SCAN2 10 of 25, magnification steps 62 of 200
 unplug
    joystick over: ['StartStageX(1,1)']
    cable out, joystick released, 3 s later: no stop
@@ -139,6 +142,9 @@ nudge
    joystick over for 200 ms: image moves for 200 to 200 ms
    joystick over for 300 ms: image moves for 300 to 300 ms
 lostkeys: same as 5.26
+edge
+   resting at 2.5 V: SCAN2 25 of 25, magnification steps 200 of 200
+   resting at 2.0 V: SCAN2 8 of 25, magnification steps 45 of 200
 unplug: same as 5.26
 replayed
    one FOCUS step, fault forced: ['SetOLFineRel(2)', 'SetFineShiftPoint(1,0)']

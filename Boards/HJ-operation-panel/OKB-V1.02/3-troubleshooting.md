@@ -60,6 +60,7 @@ Work from top to bottom. Stop at the first wrong value. All voltages are against
 | Scan, auto and PHOTO keys and most knobs. Magnification works | The PC believes an auto function is running |
 | Many or all | A stuck key, see below |
 | FREEZE, INST MAG and the auto keys. Scan keys work | A photo is running |
+| Most keys and knob steps get lost, at random | **Joystick resting on the edge of its centre zone**, 2.0 or 3.0 V. A terminal then shows a stream of `30`–`3F` and `40`. See [firmware fault 6](4-firmware.md#6-the-joystick-zones-have-no-dead-band) |
 | Any key, now and then | Pressed for less than 80 ms, or within 0.1 s of moving the joystick, or while another key is held. All are normal |
 
 **A stuck key blocks others.** *[E: `stuck`, `twokeys`]*
@@ -91,7 +92,7 @@ Turn it slowly and measure at the encoder and behind the inverter. Pins are in t
 
 1. Let go of the joystick and watch the terminal. The last byte should be `40`.
 2. Measure both wipers on HJ2 (pins 2 and 4 against pin 1). At rest both must be **between 2.0 V and 3.0 V**, best near 2.5 V. *[F: 0DE0]*
-3. Outside that range: joystick VR1 worn, or a broken wire.
+3. Outside that range, or within about 0.1 V of its ends: joystick VR1 worn or off centre, or a broken wire.
 
 | Constant code | Likely cause *[C, I]* |
 |---|---|
@@ -112,6 +113,7 @@ Log the serial line with a terminal while using one key or knob.
 | The same key code twice, at most about 0.1 s apart, during one press | [Worn key contact](4-firmware.md#3-a-held-key-can-act-twice). Toggle keys (STIG, COARSE, FREEZE) then seem dead | Clean or replace the switch |
 | First key's code again when a second key is pressed | [Firmware fault 2](4-firmware.md#2-a-second-key-can-send-the-first-key-again) | Press one key at a time |
 | About eleven bytes without a gap, the first two and the last equal | [Firmware fault 1](4-firmware.md#1-old-codes-are-sent-again-replay) | Parts do not help |
+| A stream of `40` and `30`–`3F` with the joystick at rest | Joystick on a zone border | Centre or replace VR1 |
 | Single codes nobody caused | Encoder standing on an edge, or a loose wire | Encoder, HJ2, solder joints |
 | Nothing unusual | The PC | |
 
@@ -129,7 +131,7 @@ Log the serial line with a terminal while using one key or knob.
 
 | # | Question | Measurement |
 |---|---|---|
-| 1 | Is AN0 really left/right? | HJ2 pin 2 against pin 1 while moving the joystick left and right. It should change. Pin 4 should not |
+| 1 | Is AN0 really left/right, and is right the low side? | Terminal: push the joystick right, left, to the rear, to the front. Expected `30`, `31`, `32`, `33` |
 | 2 | Do U6 and U9 push against each other on DSR and CTS? | U9 pins 4 and 22 against 0 V with `OKB.EXE` running. Below about 0.5 V: U6 wins. In between: conflict |
 | 3 | How often does the replay fault happen on real hardware? | `okb_terminal.py` log of about 2000 slow knob steps, using different knobs first. Bursts are marked. About 3 mean slow serial timing, about 200 mean fast |
 | 4 | Is clockwise the even code? | Terminal test, one step clockwise on each knob |

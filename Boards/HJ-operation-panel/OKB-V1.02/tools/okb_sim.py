@@ -216,6 +216,26 @@ def stoploss():
                 for _ in range(knob): E.okb_edge(1,3,1); run(.001)
                 run(.15); n+=1; lost+=0x40 not in tx(m)
         print('       FF sent around the release, %d knob steps at the same time: stop code lost in %d of %d'%(knob,lost,n))
+def edge():
+    """joystick resting exactly between two zones, with a little noise"""
+    random.seed(3)
+    for lsb in (1,2,4):
+        for c in (102,103,105,108):
+            boot(); m=E.emu_nev()
+            for i in range(2000): E.okb_joy(round(c+random.uniform(-lsb,lsb)),128); run(.0025)
+            print('       AN0 resting at %.2f V, noise +-%2.0f mV: %4.1f bytes per second'%(c*5/256,lsb*5000/256,len(tx(m))/5))
+def soak():
+    """ten minutes of random use: every key and knob byte is compared with what a perfect panel would send"""
+    random.seed(1); boot(); m=E.emu_nev(); want=[0]*0x30; tk,tn,tj=E.emu_now()+.1,E.emu_now()+.13,E.emu_now()+.5; held=None; joy=False; code=[[4,5,6,7,8,9],[12,13,11,14,15,16],[0,1,2,3,10]]
+    while E.emu_now()<600:
+        t=min(tk,tn,tj); run(max(t-E.emu_now(),0))
+        if t==tk:
+            if held: E.okb_key(*held,0); held=None; tk=t+random.uniform(.12,.5)
+            else: held=random.choice([(c,r) for c in range(3) for r in range(len(code[c]))]); E.okb_key(*held,1); want[code[held[0]][held[1]]]+=1; tk=t+random.uniform(.09,.3)
+        elif t==tn: i,b,c=random.choice(((6,0,0x20),(7,1,0x22),(2,2,0x24),(1,3,0x26))); d=random.randint(0,1); E.okb_edge(i,b,1-d); want[c+d]+=1; tn=t+random.uniform(.004,.08)
+        else: joy=not joy; E.okb_joy(random.choice((0,70,180,255)) if joy else 128,128); tj=t+random.uniform(.2,1)
+    run(.2); r=tx(m); got=[r.count(i) for i in range(0x30)]
+    print('       %d keys and knob steps: %d bytes too many, %d missing'%(sum(want),sum(max(g-w,0) for g,w in zip(got,want)),sum(max(w-g,0) for g,w in zip(got,want))))
 def coverage():
     for f in (version,keys,knobs,joystick,leds,errors,overflow):
         with open(os.devnull,'w') as z:
@@ -228,7 +248,7 @@ def coverage():
         if g and al.index(g[-1][1])==i-1: g[-1][1]=a
         else: g.append([a,a])
     print('       %d of %d instructions executed. Never: %s'%(len(al)-len(un),len(al),' '.join('%04X-%04X'%tuple(x) if x[0]!=x[1] else '%04X'%x[0] for x in g)))
-ALL=[power,version,keys,twokeys,short,knobs,fast,joystick,leds,burst,stuck,txrace,replay,overflow,cause,timing,rollover,putrace,limits,errors,bounce,stoploss,coverage]
+ALL=[power,version,keys,twokeys,short,knobs,fast,joystick,leds,burst,stuck,txrace,replay,overflow,cause,timing,rollover,putrace,limits,errors,bounce,stoploss,edge,soak,coverage]
 want=sys.argv[3:]
 for f in ALL:
     if want and f.__name__ not in want: continue

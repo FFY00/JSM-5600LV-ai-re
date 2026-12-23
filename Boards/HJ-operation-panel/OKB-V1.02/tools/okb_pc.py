@@ -170,6 +170,12 @@ def lostkeys():
         for ph in range(40):
             o=fresh(); o.run(.05+ph*.0013); o.out(); later((.05,lambda:E.okb_joy(180,128)),(.03+ph*.002,lambda:E.okb_key(*KEY[k],1)),(.25,lambda:E.okb_key(*KEY[k],0))); o.run(.5); n+=k in lit()
         print('   %s pressed 20 ms before to 58 ms after moving the joystick: %d of 40 arrive'%(k,n))
+def edge():
+    """joystick resting between centre and left (2.0 V) with 20 mV of noise: how many keys and knob steps get through?"""
+    import random; random.seed(3)
+    for c in (128,102):
+        o=fresh(); o.run(.3); o.out(); n=0; later(*[(.0025*i,lambda:E.okb_joy(round(c+random.uniform(-1,1)),128)) for i in range(4800)],*[(.3+.4*i,lambda:E.okb_key(0,2,1)) for i in range(25)],*[(.45+.4*i,lambda:E.okb_key(0,2,0)) for i in range(25)],*[(.31+.05*i,lambda:E.okb_edge(2,2,1)) for i in range(200)])
+        o.run(11); r=o.out(); print('   resting at %.1f V: SCAN2 %d of 25, magnification steps %d of 200'%(c*5/256,sum(x=='message 4CB 15 1' for x in r),sum(int(x.split('(')[1][:-1]) for x in r if x.startswith('SetMagRel'))))
 def unplug():
     o=fresh(ini=AXES); key(o,'XY'); o.out(); E.okb_joy(0,128); o.run(.4); print('   joystick over:',o.out()); o.link=False; E.okb_joy(128,128); o.run(3); print('   cable out, joystick released, 3 s later:',o.out() or 'no stop')
     o.link=True; o.run(1); print('   cable back:',o.out() or 'still no stop'); E.okb_joy(180,128); o.run(.3); E.okb_joy(128,128); o.run(.3); print('   joystick touched again:',o.out())
@@ -184,7 +190,7 @@ def stray():
         if v<0x11 or 0x20<=v<0x28 or 0x30<=v<=0x40: continue
         if r or l!=['F_SFT','SCAN1']: print('   %02X does something: %s %s'%(v,r,l))
     print('   all other bytes are ignored')
-ALL=[start,late,keys,blocked,knobs,joystick,nudge,lostkeys,unplug,replayed,stray]
+ALL=[start,late,keys,blocked,knobs,joystick,nudge,lostkeys,edge,unplug,replayed,stray]
 if __name__=='__main__':
     for f in ALL:
         if sys.argv[4:] and f.__name__ not in sys.argv[4:]: continue

@@ -120,6 +120,8 @@ Example, one focus step (`26`) after steps of other knobs: `26 26 24 20 22 24 20
 | 0978–0980, only when the queue wraps | One wrong byte from the receive queue |
 | after 0980 | No fault |
 
+In ten minutes of very busy random use, 383 bytes too many came out for 15513 keys and knob steps. With the correction below it was none. *[E: `soak`]*
+
 **How often** depends on how fast the serial chip takes over a byte. This is not known without its manual. *[E: `timing`]*
 
 | Take-over after | 1200 slow knob steps | 300 keys |
@@ -136,7 +138,7 @@ The panel was sold and used, so the first line is the most likely. *[I]* A [log 
 - Later in use the last joystick code in the queue is the true one, so nothing keeps moving.
 - **Just after start the queue still holds the version answer `31 30 32 39 37 …`.** The PC takes these digits as joystick codes. The image shift then starts and does not stop, and PHOTO, ACB, auto and stage keys are ignored. **Moving the joystick once and letting go cures it.**
 
-**Possible cure, tried only in the emulator.** Replace the four bytes `5E 00 01 10` at 096E with `00 00 00 00`. Interrupts then stay off until the routine ends, and the fault is gone at every serial timing tried: 0 replays in 8000 steps. Keys, knobs, joystick and LEDs still pass all tests. The program is inside U6, so this needs a second, empty chip of the same type and a programmer for it. **Keep the original chip.** `OKB.EXE` does not check the program.
+**Possible cure, tried only in the emulator.** Replace the four bytes `5E 00 01 10` at 096E with `00 00 00 00`. Interrupts then stay off until the routine ends, and the fault is gone at every serial timing tried: 0 replays in 8000 steps. Keys, knobs, joystick and LEDs still pass all tests. Faults 2 to 6 stay. The program is inside U6, so this needs a second, empty chip of the same type and a programmer for it. **Keep the original chip.** `OKB.EXE` does not check the program.
 
 ### 2. A second key can send the first key again
 
@@ -160,9 +162,13 @@ The main program and the interrupts share `tx_put` without protection. *[E: `put
 | 09CC–09D0 | The key is lost |
 | 09D2–09DA, only when the queue wraps | The knob step or joystick code is lost. One receive byte is overwritten |
 
-The window is about 3 µs long, so this is very rare. A lost joystick stop would be the worst case.
+The window is only a few microseconds long, so this is rare. In two runs of ten minutes with very busy random use, one key was lost in total. *[E: `soak`]* A lost joystick stop would be the worst case.
 
-### 6. Smaller ones
+### 6. The joystick zones have no dead band
+
+A new code is sent every time the average crosses a zone border, however little. *[F: 0DE0]* A joystick that rests exactly on a border, with 20 mV of noise, sends about 20 codes per second. *[E: `edge`]* Each one makes `OKB.EXE` ignore the rest of the panel for 100 ms. **With `OKB.EXE` 5.26 only 10 of 25 key presses and 62 of 200 knob steps then arrived.** *[E: `edge` in the PC results]* 50 mV away from the border nothing happens.
+
+### 7. Smaller ones
 
 - DSR and CTS are driven although they are inputs in the circuit. *[F: 0AE2]* See [serial port](1-hardware.md#serial-port).
 - An unused timer handler at 07F0 ends with the wrong return instruction. It never runs.
@@ -202,7 +208,7 @@ gcc -O2 -w -shared -fPIC -o tools/okb_board.so tools/okb_board.c -lm
 python3 tools/okb_sim.py ../../../Firmware/FFY00/HJ/OKB-HJ-U6-V1.02-PS00014.bin tools/okb_board.so
 ```
 
-Add scenario names to run only some: `power version keys twokeys short knobs fast joystick leds burst stuck txrace replay overflow cause timing rollover putrace limits errors bounce stoploss coverage`. All together take several minutes. They are independent, so they can run side by side. Results are in [emulator-timelines.txt](listings/emulator-timelines.txt).
+Add scenario names to run only some: `power version keys twokeys short knobs fast joystick leds burst stuck txrace replay overflow cause timing rollover putrace limits errors bounce stoploss edge soak coverage`. All together take several minutes. They are independent, so they can run side by side. Results are in [emulator-timelines.txt](listings/emulator-timelines.txt).
 
 JEOL's own `OKB.EXE` can run against the emulated panel, without Windows (needs `unicorn` and `pefile`):
 
@@ -210,8 +216,8 @@ JEOL's own `OKB.EXE` can run against the emulated panel, without Windows (needs 
 python3 tools/okb_pc.py OKB.EXE ../../../Firmware/FFY00/HJ/OKB-HJ-U6-V1.02-PS00014.bin tools/okb_board.so
 ```
 
-Scenarios: `start late keys blocked knobs joystick nudge lostkeys unplug replayed stray`. Results are in [pc-program-results.txt](listings/pc-program-results.txt). Its Windows, port and `SEM32.DLL` parts are stand-ins.
+Scenarios: `start late keys blocked knobs joystick nudge lostkeys edge unplug replayed stray`. Results are in [pc-program-results.txt](listings/pc-program-results.txt). Its Windows, port and `SEM32.DLL` parts are stand-ins.
 
-**Limits of the model:** the serial chip takes over a waiting byte after one bit time unless a scenario says otherwise, which is an assumption. The joystick is noise-free. The filters at the knobs are not modelled.
+**Limits of the model:** the serial chip takes over a waiting byte after one bit time unless a scenario says otherwise, which is an assumption. Joystick noise is added only in `edge`. The filters at the knobs are not modelled.
 
 The listing was compared with a second disassembler (rizin): 1552 instructions and 408 branches, no differences.

@@ -91,6 +91,20 @@ joystick
   ok   AN0=180 AN1=255: 33 37 3B  back to centre: 37 33 40
        AN0 changes code at (of 255): [(51, '30'), (102, '40'), (154, '31'), (205, '39')]
 
+edge
+       AN0 resting at 1.99 V, noise +-20 mV: 20.0 bytes per second
+       AN0 resting at 2.01 V, noise +-20 mV:  0.0 bytes per second
+       AN0 resting at 2.05 V, noise +-20 mV:  0.0 bytes per second
+       AN0 resting at 2.11 V, noise +-20 mV:  0.0 bytes per second
+       AN0 resting at 1.99 V, noise +-39 mV: 29.4 bytes per second
+       AN0 resting at 2.01 V, noise +-39 mV:  2.4 bytes per second
+       AN0 resting at 2.05 V, noise +-39 mV:  0.0 bytes per second
+       AN0 resting at 2.11 V, noise +-39 mV:  0.0 bytes per second
+       AN0 resting at 1.99 V, noise +-78 mV: 31.4 bytes per second
+       AN0 resting at 2.01 V, noise +-78 mV: 12.0 bytes per second
+       AN0 resting at 2.05 V, noise +-78 mV:  0.0 bytes per second
+       AN0 resting at 2.11 V, noise +-78 mV:  0.0 bytes per second
+
 leds
   ok   XY: 01 on, 00 off
   ok   TZ: 03 on, 02 off
@@ -214,6 +228,9 @@ errors
        switched on with VIEW held: 3C 34 40 04
        all LEDs lit from reset until 0.23 ms
 
+soak
+       15513 keys and knob steps: 383 bytes too many, 0 missing
+
 coverage
        1073 of 1552 instructions executed. Never: 0146-014E 0180-0190 019C-01F4 021A-022A 0286-028E 02C0-02D2 02DC-0332 0358-0368 0392-0844 09FE 0A12 0D1C 0DF2
 
@@ -243,3 +260,6 @@ replay
        takeover after  256 clocks ( 26 us): 8000 steps, 8000 bytes, about 0 replays
        takeover after  512 clocks ( 52 us): 8000 steps, 8000 bytes, about 0 replays
        takeover after 1024 clocks (104 us): 8000 steps, 8000 bytes, about 0 replays
+
+soak
+       15513 keys and knob steps: 0 bytes too many, 0 missing

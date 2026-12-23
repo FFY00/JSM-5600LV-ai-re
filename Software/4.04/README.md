@@ -65,7 +65,8 @@ They work together in the [same way as in 5.26](../5.26/1-programs.md#overview).
 | **High load current during automatic alignment** | **No HT OFF and no message while it runs,** as in 5.26. The message comes after the end, and HT OFF only after its OK |
 | Freeze | View, Scan 2: the picture is fetched. **Scan 1: the screen stays empty,** as in 5.26 |
 | Setup, Low Vacuum Mode | Choosing the orifice sends `71 02` at once, before OK (400 µm: `71 02 00 01`), also in high vacuum |
-| Image, after a freeze | Look-up Table, Dual Split Screen, Digital Zoom (x2, x4), Scaler (X, Y, R) and Multi Point Measurement (Line, Circle) open. Quad Split Screen was not tried. The Scaler uses the same rule as 5.26: pixels × 200 µm ÷ magnification |
+| Image, after a freeze | Look-up Table, Dual Split Screen, Digital Zoom (x2, x4), Scaler (X, Y, R) and Multi Point Measurement (Line, Circle) open. Both split screens ask for picture files at once. Quad fills clockwise from the top left with four pictures at half size. The Scaler uses the same rule as 5.26: pixels × 200 µm ÷ magnification |
+| Video Print | **Does not exist in 4.04** |
 | Setup, others | Auto Functions, Frame Store and Photo Data have the same settings as the tabs of 5.26. Opening them sends nothing |
 
 ## What is the same

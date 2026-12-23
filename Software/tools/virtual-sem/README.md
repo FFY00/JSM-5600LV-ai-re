@@ -77,6 +77,7 @@ Type into the first terminal while it runs. Each line is a message from a board,
 |---|---|
 | `--no LV,EOS` | These boards are missing |
 | `--highvac` | EVAC reports a machine without low vacuum |
+| `--lvsettle 30` | The low vacuum pressure needs 30 s instead of 2 s to settle |
 | `--vacuum 5` | Starts vented |
 | `--firmware` | Uses the [real FIS V3.14 program](../../../Boards/NP-image-memory/FIS-V3.14/README.md) in its emulator instead of the model. Slow: on a busy computer the software gave up after its 120 s |
 

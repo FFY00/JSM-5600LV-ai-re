@@ -2,7 +2,7 @@
 """A microscope made of software, for JEOL's PC software. It behaves like FIS V3.14 (Filipe's NP board) with simple models of the other boards.
 JEOL's PC software talks to it through wnaspi32.dll from this folder. Nothing real is connected. See README.md.
 
-virtual_sem.py [--firmware] [--log FILE] [--no EOS,LV,...] [--highvac] [--vacuum STATE] [--id N]
+virtual_sem.py [--firmware] [--log FILE] [--no EOS,LV,...] [--highvac] [--vacuum STATE] [--id N] [--lvsettle SECONDS]
 Commands on standard input while it runs:  send BOARD HEX   (a message from a board, for example: send EVAC 6404)
                                            regs [HEX ...]   quit
 --firmware runs the real FIS program in an emulator instead of the model. It needs a fast computer: the start must end within 120 s.
@@ -13,7 +13,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUTPUT_DIR') or os.path.join(HERE, '..', '..', '..')
 
 p = argparse.ArgumentParser(); p.add_argument('--firmware', action='store_true'); p.add_argument('--log'); p.add_argument('--no', default=''); p.add_argument('--highvac', action='store_true')
-p.add_argument('--vacuum', type=int, default=4); p.add_argument('--id', type=int, default=3); p.add_argument('--port', type=int, default=5600)
+p.add_argument('--vacuum', type=int, default=4); p.add_argument('--id', type=int, default=3); p.add_argument('--port', type=int, default=5600); p.add_argument('--lvsettle', type=float, default=2)
 A = p.parse_args(); LOG = open(A.log, 'w') if A.log else None
 ADDR = {'AUTO': 0x21, 'EOS': 0x22, 'PANEL': 0x23, 'HT': 0x24, 'EVAC': 0x25, 'LV': 0x31}
 ADDR = {k: v for k, v in ADDR.items() if k not in A.no.upper().split(',')}
@@ -231,9 +231,14 @@ class Board:
         h = d.hex().upper()
         if d[0] != 0x71: return None
         k = d[1]; w = int.from_bytes(d[2:4], 'big')
+        if k == 1 and w == 1:                                     # start: like the real board, tell the direction, settle later
+            p = s.val.get('p', 1); up = p > s.val.get('now', 1); s.val['now'] = p
+            return ['71080001' if up else '7108FFFF', '71010004', ('7107%04X' % p, A.lvsettle), ('71080000', A.lvsettle + .1)]
+        if k == 0 and w == 0:                                     # manual ends the search
+            s.later = [x for x in s.later if x[1][:2] not in (b'\x71\x07', b'\x71\x08')]; return ['71080000', '71000002']
         if k in (0, 1, 2, 0x42, 0x43): return '71%02X00%02X' % (k, 4 if w else 2)
         if k == 3: return ['71830000', '71090000']
-        if k == 5: s.val['p'] = w; return ['7185%04X' % w, ('7107%04X' % w, 2), ('71080000', 2.1)]
+        if k == 5: s.val['p'] = w; return '7185%04X' % w
         if k == 6: s.val['n'] = w; return '7186%04X' % w
         if k == 0x16: s.val['n'] = max(0, min(255, s.val.get('n', 50) + (1 if w == 1 else -1 if w == 255 else 0))); return '7186%04X' % s.val['n']
         if k == 0x40 and len(d) >= 5: s.table[d[2]] = d[3:]

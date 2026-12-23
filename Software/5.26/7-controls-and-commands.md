@@ -193,6 +193,32 @@ Fundamental Setup has the tabs Scan (averaging, exposure marker, scan times), Au
 
 The scan, freeze, magnification, automatic, vent, evacuate and HT buttons send the same messages, with two differences: `EOS 5101` instead of `5103` for the fast scans, and one more `EOS 18` after each scan change. The controls are arranged differently: vent, filament and exit are in the window Menu.
 
+## Low vacuum
+
+*[E: virtual-sem with a simple model of the LV board. Real pressures were not tried]*
+
+**To low vacuum:** click `Vac. mode`, then OK. The PC sends `EVAC 4401`, and the settings of the last low vacuum signal, usually BES.
+
+⚠ **HT comes on by itself after the change,** in both directions, also if it was off before, when the box "Image appears automatically" in the window Sample is ticked. It was ticked in our tests. **Untick it to prevent this:** then HT stays off. If HT is on during the change, the PC sends no HT OFF first. It relies on the EVAC and HT boards.
+
+The window Low Vacuum Control opens with the change. Later, double-click `Pressure`.
+
+| Control | Sends to the LV board | Note |
+|---|---|---|
+| List | nothing | 1 Pa, 10 to 130 Pa in steps of 1, with the 400 µm orifice also 140 to 270 Pa in steps of 10. All of these are safe for the [LV board](../../Boards/FP-low-vacuum/code-reference.md#one-control-step) |
+| Start | `71 00 00 01` automatic, `71 05` and the pressure, `71 01 00 01` search | The number blinks until the pressure is reached. JEOL's help: several minutes |
+| Stop, the same button during a search | `71 00 00 00` manual | The needle stays where it is. Works only once the board has reported `71 08` rising or falling, else it starts again. The board does that at once *[Jsm5000 5285E8]* |
+| Adjust ▲ | `71 00 00 00`, then `71 16 00 FF` | **Up means less pressure:** needle one step towards closed |
+| Adjust ▼ | `71 00 00 00`, then `71 16 00 01` | More pressure |
+
+**The arrows end the automatic control.** Afterwards the board no longer holds the pressure. Press Start to get it back.
+
+**Set the orifice first,** in Fundamental Setup. The program cannot see which one is fitted.
+
+## Video print
+
+**Video Print in the menu File is only a remote release for a printer.** It sends `C3 02 00 00 01`, live or frozen. FIS then gives [a pulse on connector NM9](../../Boards/NP-image-memory/FIS-V3.14/1-hardware.md). The picture goes to the printer by its own video cable, not through the PC. The entry needs `VGP=ON` in `sem.ini`. *[E: virtual-sem]* There is no message if no printer is connected.
+
 ## Not tried
 
-Low vacuum pressure control, video printer, the live picture of a real capture card, and the quality of real pictures.
+Real pressures in low vacuum, a real video printer, the live picture of a real capture card, and the quality of real pictures.

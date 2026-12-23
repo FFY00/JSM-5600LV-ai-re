@@ -6,6 +6,7 @@
 |---|---|
 | [1-operation.md](1-operation.md) | States, valve sequences, the new vent option, safety checks, faults |
 | [2-firmware.md](2-firmware.md) | Messages, variables, timers, routine map, what is missing |
+| [3-reading-while-it-runs.md](3-reading-while-it-runs.md) | Whether the live chip can send out its own ROM (no) |
 | [listings/](listings/) | Disassembly, pseudo-C, and the comparison with V2.01 |
 
 Chip U16, board FH. The version record says 2.07, 2001-04-10. Nothing here was measured or run in an emulator: it is all read from the code.
@@ -86,7 +87,9 @@ Three reads, the first in 2023, failed in the same way, so suspect this chip's p
 | 2023-10-18, 2026-11-26, 2026-12-23 13:54 | from the programmer | Lower half, clean |
 | 2026-12-23 15:04 and 15:05 | 1 kΩ to +5 V, programmer pin 23 disconnected | **Lower half again**, with bad contacts: D3 always 1, A4 and A12 often wrong, A8 sometimes. Not usable |
 
-In the last two files every byte is explained by the known half, so A10 was still seen as 0. That makes a dead A10 input likely. It is not proven, because the other contacts were bad and no voltage at lead 67 is known.
+In the last two files every byte is explained by the known half, so A10 was still seen as 0. Filipe measured **5 V at the chip's own A10 lead during a read**, yet it still read as 0, so **the A10 input buffer inside the chip is almost certainly dead.** PROM-mode read-out of this chip is finished.
+
+The running CPU still reads the whole ROM, because it makes the addresses itself and does not use that pin. Whether the live chip can be made to send its ROM out is worked through in [3-reading-while-it-runs.md](3-reading-while-it-runs.md); the answer is no by any safe route, and the best source is a V2.07 chip from another machine.
 
 Leads to check: D3 = 82 (socket 17), A4 = 74 (8), A12 = 65 (4), A8 = 69 (27).
 
@@ -140,7 +143,7 @@ python3 tools/join_halves.py OLD.bin NEW1.bin JOINED.bin
 
 The script writes a file only if the two halves fit: calls from one half must land on routine starts in the other, and the program must run on correctly across the block borders. It was tested by splitting and joining V2.01, which gave back the original exactly. It refused a wrong version, shifted blocks and an unsteady read.
 
-**On the board, pin 67 drives VV3** (chamber valve to RP2). If the pin itself is damaged, VV3 may fail too. A dead input alone does not stop the output from working. In the 2022 video the self-test ran past 5 s, so VV3 was not stuck on then (0D test, timing from V2.01). Its LED must be off in the self-test and on in PRE EVAC. It would not explain the 2022 stop, which came before VV3 is used.
+**On the board, pin 67 drives VV3** (chamber valve to RP2). If the pin itself is damaged, VV3 may fail too. **The dead pin is the A10 input used only in PROM mode. It does not mean VV3 is dead.** When the board runs, P2.2 is an output that drives VV3, a different function of the same pin, through driver U5. The two could fail apart. Evidence VV3's output still worked: in the 2022 video the self-test ran past 5 s with S2-1 ON, and a VV3 output stuck ON would have stopped it with fault 0D (the 0D test is confirmed in V2.07; its 5 s timing is from V2.01). That shows VV3 could switch OFF, not that it can switch ON. To check on the machine, watch the VV3 LED: off during the self-test, on in PRE EVAC. Fault 0D or 30 means it is stuck on; fault 31 (V2.01 numbering) means it will not switch on. The 2022 stop came before VV3 is used, so it does not bear on this either way.
 
 ## When a good dump arrives
 

@@ -142,13 +142,24 @@ EOS answers with the value in its memory, not with what it wrote. These are [fau
 | Symptom | Cause | Test | Repair |
 |---|---|---|---|
 | **No focus after a kV change or lens reset.** The focus number is normal, CE TP4 is much too low, often about 0 V | A second kV change or lens reset came within about 2 s of an objective reset. The objective DAC stayed at the value it had reached in its ramp | TP4 against the [table](6-formulas-and-voltages.md#objective-focus-code-and-tp4-for-each-working-distance) | Move the focus one step, or reset the objective again |
-| **EOS and then the whole bus stop.** The picture stays as it is, or black. The PC gets no answers from any board, and **HT OFF on the PC does nothing** | The image was being moved (joystick) 2 s after the wobbler was switched off. Or the bus was interrupted at that moment | LD1 stays lit and never blinks. On the bus, FIS calls EOS without end and gets no answer: `FA FB 21 21 FB 22` every 33 ms with FIS V3.14, `FA FB 22` every 23 ms with V1.32 *[E]* | **Get HT off first:** key switch to START, which by the drawings resets the HT board ([HT page](../../BJ-high-voltage/HT-V1.21/3-troubleshooting.md#pc-shows-ht-off-but-ht-may-be-on)), or the main switch. Then restart. **To avoid it, wait 3 s after switching the wobbler off before you move the image** |
+| **EOS and then the whole bus stop.** The picture stays as it is, or black. The PC gets no answers from any board, and **HT OFF on the PC does nothing** | The image was being moved (joystick) 2 s after the wobbler was switched off. Or the bus was interrupted at that moment | LD1 stays lit and never blinks. On the bus, FIS calls EOS without end and gets no answer: `FA FB 21 21 FB 22` every 33 ms with FIS V3.14, `FA FB 22` every 23 ms with V1.32 *[E]* | **Get HT off first,** [see below](#ht-is-on-and-the-pc-does-not-answer). **To avoid it, wait 3 s after switching the wobbler off before you move the image** |
+| The picture stays out of focus after an autofocus coil sweep (4D) was interrupted by moving the image | Both use the same timer. The image shift ends the sweep, and the coil stays where it was, far from its middle | CE TP14 against the formula. 4D02 never came | Start and stop the sweep again, or send the coil value (10) |
 | One stigmator, alignment or shift value is clearly off, for no reason | A timer interrupted a write. Rare, and only while the coil sweep, an image shift or a lens ramp (kV change, lens reset) runs | Test point against the formula | Send the same setting again |
 | **The PC no longer gets answers from EOS, but the picture still reacts to commands.** On the bus, EOS sends the same old messages again and again | A timer report hit the send queue at the wrong moment. Rare, and most likely about 0.75 s after a focus change | A bus trace: at every turn of 22, a message with no question before it, such as 8D12 04 89 | Wait 5 s, since EOS sometimes recovers in 1 to 2 s. If not, switch off and on, **HT off first** |
 | Dynamic focus is shown as on, but only one strip of a tilted specimen is sharp | It was switched on within 2 s of switching the wobbler off, or the wobbler was used after it | CH address 88 is at 11 and the CE latch at 1E, the values for off. On a bus trace: 4900, then 4A01 within 2 s | Switch dynamic focus off and on again |
 | Slightly out of focus after the autofocus coil sweep (4D) | The coil stays in its middle, not at its stored value | CE TP14 against the formula | Send the coil value again, or focus |
 | Wrong brightness or noise with signal REF after HT off and on | EOS restored the contrast of SEI | DH TP2 against the contrast setting | Move the contrast one step |
 | Image black after a kV change | 4701 (blank) was active before or during the change. EOS then never unblanks | U17 pin 38 is low, no 4702 was sent | Unblank from the PC (4700) |
+
+### HT is on, and the PC does not answer
+
+This is from the drawings and not tested on a machine. *[[how it works](../../../Hardware/power-on-and-interlocks.md#switching-ht-off-with-the-key)]*
+
+1. **Key switch to START for 1 to 2 s.** It takes HT READY away in hardware, without the bus, the PC or EOS. It also resets the HT board and EOS.
+2. **Close the PC program at once.** It can send HT ON by itself after the pump-down.
+3. **If anything is unclear, or before anyone touches the machine: key to OFF, main breaker off, mains plug out.** This is surer, because it takes the supplies of the HT boards away. The high voltage tank stays charged for a while.
+
+START also resets EVAC. The valves close, and the pump-down starts again by itself. **Do not use VENT for this.** It needs the EVAC program, and air enters while the filament is still warm.
 
 ## Settings do nothing
 

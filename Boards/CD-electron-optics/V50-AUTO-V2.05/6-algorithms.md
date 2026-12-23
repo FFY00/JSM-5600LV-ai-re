@@ -138,11 +138,11 @@ What follows from this:
 - **Pressing focus again without a change alternates between level 3 and level 2.** *[E: `focus_levels`]*
 - **One step of the height sensor is 0.32 mm, so a sensor that flickers by one step forces the full search every time.** The result is still right, only slower. *[E: `focus_levels`]* The same happens if sensor and lens disagree by 6 mm. *[E: `sensor_mismatch`]*
 - **With a strong beam (contrast below 4C0) every focus also changes contrast and brightness.**
-- If the sensor gives no distance, the difference is stored as −1. The comparison takes that as a large number, so it means level 0.
+- If the sensor gives no distance, or the lens distance is below 2 or above 60 mm, the difference is stored as −1. The comparison takes that as a large number, so it means level 0.
 
 ### Full search (objective)
 
-The centre is the program's own [expected objective setting](#expected-objective-setting) for the kV and the height sensor distance. Before the sweep, OL walks to the start in steps of 18. AFC is at 800.
+The centre is the program's own [expected objective setting](#expected-objective-setting) for the kV and the height sensor distance. Before the sweep, OL walks to the start in steps of 18 (10 from code 72 up). From 40 mm in the first group it jumps to 666 first. AFC is at 800.
 
 | Magnification code | Distance mm (decimal) | Sweep around the centre | Step | Pattern, clock, samples |
 |---|---|---|---|---|
@@ -153,12 +153,12 @@ The centre is the program's own [expected objective setting](#expected-objective
 | | 26–39 | ±100 | 10 | |
 | | 40–60 | ±100 | 0C | |
 | | 0 | The wide search | | |
-| 72 and up | 0–7 | ±280 | 18 | BA, 64, 200 |
+| 72 and up | 1–7 | ±280 | 18 | BA, 64, 200 |
 | | 8–13 | ±200 | 18 | |
 | | 14–22 | ±180 | 18 | |
 | | 23–25 | ±100 | 10 | |
 | | 26–39 | ±100 | 0C | |
-| | 40 and up | ±100 | 8 | |
+| | 40 and up, or 0 | ±100 | 8 | |
 | below 42 | As for 72 and up | Same widths | 20, 20, 20, 10, 0C, 8 | |
 
 *[F: EB8E6, EFCD0, EFEF4, F0040, F023A]*
@@ -194,6 +194,7 @@ One OL count moves the focus as much as 13 to 1C AFC counts. **AFC back to 800**
 | 58–61 | ±90 | 10 |
 | 47–57 | ±B0 | 10 |
 | 42–46 | ±E0 | 14 |
+| 88 and up | ±120 | 18 |
 | 40 mm and more, below code 4E | ±C0 | 0A |
 | 40 mm and more, from code 4E | ±80 | 8 |
 | Below code 42, any distance | ±100 | 18. Pattern 96, 400 samples, clock E6 below code 22, else B4 |
@@ -206,7 +207,7 @@ The 9000 that is sent at the end is the last AFC value. It does not have to be 8
 
 *[F: F1B40] (low vacuum) [F: F1CCE] (high vacuum)*
 
-Same parts, with other limits for the level: OL moved 6 or more: 0. 4–5: 1. 2–3: 2. Below 2: 3. There is no wide first search, so the noise problem above does not occur here.
+Same parts, with other limits for the level: OL moved 6 or more: 0. 4–5: 1. 2–3: 2. Below 2: 3. The change from level 3 to 2 happens only if OL did not move at all. There is no wide first search, so the noise problem above does not occur here.
 
 ### How good it is
 
@@ -269,6 +270,8 @@ CL is 65 for the shift. Before each step it waits 2000 and does quick contrast. 
 - With a centred gun all four results are within 4 counts. *[E: `gun_positions`]*
 
 ### Filament
+
+This is the last step of the full alignment, with the CL of 65 left over from the shift. Command 41A1 runs it alone: CL 297, filament C8, wait 5 s, quick contrast, this search, ACB. *[F: E94DA]*
 
 ```text
 for k = 2F…1: filament f(k) = 6A + 2k;  wait 300;  B[k] = mean of two readings        (C8 down to 6C)

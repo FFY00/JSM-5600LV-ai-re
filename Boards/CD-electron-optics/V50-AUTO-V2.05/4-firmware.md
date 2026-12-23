@@ -146,7 +146,7 @@ The magnification code selects the longer scan patterns. Codes below 42 are belo
 | 6E0F xxxx yyyy zzzz | Setting chosen (second value only for the stigmator), and its score |
 | 6E08, 6E09, 6E0A 0002 | End |
 
-A curve with one clear peak is a good run. A flat or jagged curve means no detail, no video or too much noise. *[I]* 6E01 from V1.24 is gone. The curves are only in memory, so ask before the next run and before switching off.
+A curve with one clear peak is a good run. A flat or jagged curve means no detail, no video or too much noise. *[I]* V1.24 has no such curves, it answers with an empty list. The curves are only in memory, so ask before the next run and before switching off.
 
 ### Message 5B04
 

@@ -280,8 +280,8 @@ undefined2 auto_nothing(void)
 /* ==== E07E8 E07D:0018 restore_dynamic_focus */
 void restore_dynamic_focus(void)
  
- uVar1 = get_scan_mode();
- if ((uVar1 == 1) || (uVar1 = get_scan_mode(), uVar1 == 4)) {
+ uVar1 = get_dynamic_focus_state();
+ if ((uVar1 == 1) || (uVar1 = get_dynamic_focus_state(), uVar1 == 4)) {
   eos_dynamic_focus_onoff_hw('\x01');
   return; }
  return;
@@ -2456,7 +2456,7 @@ void send_contrast_brightness(void)
  while (local_3 != '\0') {
   uVar1 = get_contrast();
   local_3 = send_2_words(0,(char)uVar1); }
- sent_brightness = get_contrast();
+ sent_contrast = get_contrast();
  local_3 = -1;
  while (local_3 != '\0') {
   uVar1 = get_brightness();
@@ -7314,8 +7314,8 @@ uint get_rx_48_lens_reset(void)
 /* ==== ED666 EBFB:16B6 get_rx_49_focus_wobbler */
 uint get_rx_49_focus_wobbler(void)
  return word_49_focus_wobbler & 0xff;
-/* ==== ED678 EBFB:16C8 get_scan_mode */
-uint get_scan_mode(void)
+/* ==== ED678 EBFB:16C8 get_dynamic_focus_state */
+uint get_dynamic_focus_state(void)
  return word_4A_dynamic_focus & 0xf;
 /* ==== ED68A EBFB:16DA get_rx_4B_scan_mode */
 uint get_rx_4B_scan_mode(void)

@@ -1295,10 +1295,10 @@ restore_dynamic_focus:
   E079:000F  1e             push ds
   E079:0010  b84000         mov ax, 0x40
   E079:0013  8ed8           mov ds, ax
-  E079:0015  9a14168eeb     lcall get_scan_mode
+  E079:0015  9a14168eeb     lcall get_dynamic_focus_state
   E079:001A  3d0100         cmp ax, 1
   E079:001D  740a           je loc_E079_0029
-  E079:001F  9a14168eeb     lcall get_scan_mode
+  E079:001F  9a14168eeb     lcall get_dynamic_focus_state
   E079:0024  3d0400         cmp ax, 4
   E079:0027  750b           jne loc_E079_0034
 loc_E079_0029:
@@ -1438,7 +1438,7 @@ loc_E079_013C:
   E08DD  .data 1f 8b e5 5d cb                                   ...].
 
 ; ---------------- run_auto_function   linear E08E2
-; Calls one of nine functions through the table at 0014
+; Calls one of nine functions through the table at 0012
 ; called from E079:040B, E079:046F, E079:04F8, E079:0591, E079:06F8, E079:07E1, E079:08DE, E079:0A67, E079:0C81
 run_auto_function:
   E079:0152  55             push bp
@@ -1456,7 +1456,7 @@ run_auto_function:
   E079:016F  8b5efe         mov bx, word ptr [bp - 2]
   E079:0172  d1e3           shl bx, 1
   E079:0174  d1e3           shl bx, 1
-  E079:0176  ff9f1200       lcall [bx + 0x12]
+  E079:0176  ff9f1200       lcall [bx + 0x12]                          ; table_auto_functions
   E079:017A  9a2e2943e1     lcall bus_end_of_block
   E079:017F  1f             pop ds
   E079:0180  8be5           mov sp, bp
@@ -2510,8 +2510,8 @@ loc_E079_0983:
   E079:099D  8b5efe         mov bx, word ptr [bp - 2]
   E079:09A0  d1e3           shl bx, 1
   E079:09A2  d1e3           shl bx, 1
-  E079:09A4  8987960a       mov word ptr [bx + 0xa96], ax
-  E079:09A8  8997980a       mov word ptr [bx + 0xa98], dx
+  E079:09A4  8987960a       mov word ptr [bx + 0xa96], ax              ; sharpness_20
+  E079:09A8  8997980a       mov word ptr [bx + 0xa98], dx              ; sharpness_20
   E079:09AC  ff46fe         inc word ptr [bp - 2]
 loc_E079_09AF:
   E079:09AF  837efe14       cmp word ptr [bp - 2], 0x14
@@ -2562,8 +2562,8 @@ loc_E079_09FE:
   E079:0A18  8b5efe         mov bx, word ptr [bp - 2]
   E079:0A1B  d1e3           shl bx, 1
   E079:0A1D  d1e3           shl bx, 1
-  E079:0A1F  8987960a       mov word ptr [bx + 0xa96], ax
-  E079:0A23  8997980a       mov word ptr [bx + 0xa98], dx
+  E079:0A1F  8987960a       mov word ptr [bx + 0xa96], ax              ; sharpness_20
+  E079:0A23  8997980a       mov word ptr [bx + 0xa98], dx              ; sharpness_20
   E079:0A27  ff46fe         inc word ptr [bp - 2]
 loc_E079_0A2A:
   E079:0A2A  837efe01       cmp word ptr [bp - 2], 1
@@ -2686,14 +2686,14 @@ loc_E079_0AF2:
   E079:0B22  93             xchg bx, ax
   E079:0B23  b94000         mov cx, 0x40
   E079:0B26  8ec1           mov es, cx
-  E079:0B28  2689872a21     mov word ptr es:[bx + 0x212a], ax
+  E079:0B28  2689872a21     mov word ptr es:[bx + 0x212a], ax          ; curve_contrast
   E079:0B2D  b80600         mov ax, 6
   E079:0B30  f766f8         mul word ptr [bp - 8]
   E079:0B33  93             xchg bx, ax
-  E079:0B34  2683bf282100   cmp word ptr es:[bx + 0x2128], 0
+  E079:0B34  2683bf282100   cmp word ptr es:[bx + 0x2128], 0           ; curve_contrast
   E079:0B3A  7236           jb loc_E079_0B72
   E079:0B3C  7509           jne loc_E079_0B47
-  E079:0B3E  2681bf26210002 cmp word ptr es:[bx + 0x2126], 0x200
+  E079:0B3E  2681bf26210002 cmp word ptr es:[bx + 0x2126], 0x200       ; curve_contrast
   E079:0B45  722b           jb loc_E079_0B72
 loc_E079_0B47:
   E079:0B47  b80600         mov ax, 6
@@ -2702,14 +2702,14 @@ loc_E079_0B47:
   E079:0B4E  b84000         mov ax, 0x40
   E079:0B51  8ec0           mov es, ax
   E079:0B53  b90900         mov cx, 9
-  E079:0B56  268b872621     mov ax, word ptr es:[bx + 0x2126]
-  E079:0B5B  268b972821     mov dx, word ptr es:[bx + 0x2128]
+  E079:0B56  268b872621     mov ax, word ptr es:[bx + 0x2126]          ; curve_contrast
+  E079:0B5B  268b972821     mov dx, word ptr es:[bx + 0x2128]          ; curve_contrast
 loc_E079_0B60:
   E079:0B60  d1ea           shr dx, 1
   E079:0B62  d1d8           rcr ax, 1
   E079:0B64  e2fa           loop loc_E079_0B60
-  E079:0B66  2689872621     mov word ptr es:[bx + 0x2126], ax
-  E079:0B6B  2689972821     mov word ptr es:[bx + 0x2128], dx
+  E079:0B66  2689872621     mov word ptr es:[bx + 0x2126], ax          ; curve_contrast
+  E079:0B6B  2689972821     mov word ptr es:[bx + 0x2128], dx          ; curve_contrast
   E079:0B70  eb18           jmp loc_E079_0B8A
 loc_E079_0B72:
   E079:0B72  b80600         mov ax, 6
@@ -2718,16 +2718,16 @@ loc_E079_0B72:
   E079:0B79  b84000         mov ax, 0x40
   E079:0B7C  8ec0           mov es, ax
   E079:0B7E  2bc0           sub ax, ax
-  E079:0B80  2689872621     mov word ptr es:[bx + 0x2126], ax
-  E079:0B85  2689872821     mov word ptr es:[bx + 0x2128], ax
+  E079:0B80  2689872621     mov word ptr es:[bx + 0x2126], ax          ; curve_contrast
+  E079:0B85  2689872821     mov word ptr es:[bx + 0x2128], ax          ; curve_contrast
 loc_E079_0B8A:
   E079:0B8A  b80600         mov ax, 6
   E079:0B8D  f766f8         mul word ptr [bp - 8]
   E079:0B90  93             xchg bx, ax
   E079:0B91  b84000         mov ax, 0x40
   E079:0B94  8ec0           mov es, ax
-  E079:0B96  268b872621     mov ax, word ptr es:[bx + 0x2126]
-  E079:0B9B  268b972821     mov dx, word ptr es:[bx + 0x2128]
+  E079:0B96  268b872621     mov ax, word ptr es:[bx + 0x2126]          ; curve_contrast
+  E079:0B9B  268b972821     mov dx, word ptr es:[bx + 0x2128]          ; curve_contrast
   E079:0BA0  0bd2           or dx, dx
   E079:0BA2  7726           ja loc_E079_0BCA
   E079:0BA4  7506           jne loc_E079_0BAC
@@ -2739,7 +2739,7 @@ loc_E079_0BAC:
   E079:0BB2  93             xchg bx, ax
   E079:0BB3  b84000         mov ax, 0x40
   E079:0BB6  8ec0           mov es, ax
-  E079:0BB8  26ffb72a21     push word ptr es:[bx + 0x212a]
+  E079:0BB8  26ffb72a21     push word ptr es:[bx + 0x212a]             ; curve_contrast
   E079:0BBD  9ad00005e4     lcall set_contrast_PMT
   E079:0BC2  44             inc sp
   E079:0BC3  44             inc sp
@@ -3421,7 +3421,7 @@ loc_E079_1BBF:
   E23C2  .data 00 40 1c 46                                      .@.F
 
 ; ---------------- update_focus_distance   linear E23C6
-; Working distance from the lens current, by halving the table 020E. Then the settings that follow from it
+; Working distance from the lens current, by halving the table 0206. Then the settings that follow from it
 ; called from E143:103E, E143:1071
 update_focus_distance:
   E143:0F96  55             push bp
@@ -9212,7 +9212,7 @@ loc_E405_14D8:
   E405:14D8  807eff00       cmp byte ptr [bp - 1], 0
   E405:14DC  75e5           jne loc_E405_14C3
   E405:14DE  9ae40462e9     lcall get_contrast
-  E405:14E3  a33c01         mov word ptr [0x13c], ax               ; sent_brightness
+  E405:14E3  a33c01         mov word ptr [0x13c], ax               ; sent_contrast
   E405:14E6  c646ffff       mov byte ptr [bp - 1], 0xff
   E405:14EA  eb15           jmp loc_E405_1501
 loc_E405_14EC:
@@ -9872,12 +9872,12 @@ loc_E405_1A84:
   E405:1AB6  b80600         mov ax, 6
   E405:1AB9  f766f6         mul word ptr [bp - 0xa]
   E405:1ABC  93             xchg bx, ax
-  E405:1ABD  89872a15       mov word ptr [bx + 0x152a], ax
+  E405:1ABD  89872a15       mov word ptr [bx + 0x152a], ax             ; curve_brightness
   E405:1AC1  b80600         mov ax, 6
   E405:1AC4  f766f6         mul word ptr [bp - 0xa]
   E405:1AC7  93             xchg bx, ax
-  E405:1AC8  8b872615       mov ax, word ptr [bx + 0x1526]
-  E405:1ACC  8b972815       mov dx, word ptr [bx + 0x1528]
+  E405:1AC8  8b872615       mov ax, word ptr [bx + 0x1526]             ; curve_brightness
+  E405:1ACC  8b972815       mov dx, word ptr [bx + 0x1528]             ; curve_brightness
   E405:1AD0  0bd2           or dx, dx
   E405:1AD2  7221           jb loc_E405_1AF5
   E405:1AD4  7505           jne loc_E405_1ADB
@@ -9901,24 +9901,24 @@ loc_E405_1AF5:
   E405:1AF8  f766f6         mul word ptr [bp - 0xa]
   E405:1AFB  93             xchg bx, ax
   E405:1AFC  2bc0           sub ax, ax
-  E405:1AFE  89872615       mov word ptr [bx + 0x1526], ax
-  E405:1B02  89872815       mov word ptr [bx + 0x1528], ax
+  E405:1AFE  89872615       mov word ptr [bx + 0x1526], ax             ; curve_brightness
+  E405:1B02  89872815       mov word ptr [bx + 0x1528], ax             ; curve_brightness
 loc_E405_1B06:
   E405:1B06  b80600         mov ax, 6
   E405:1B09  f766f6         mul word ptr [bp - 0xa]
   E405:1B0C  93             xchg bx, ax
-  E405:1B0D  8b872815       mov ax, word ptr [bx + 0x1528]
+  E405:1B0D  8b872815       mov ax, word ptr [bx + 0x1528]             ; curve_brightness
   E405:1B11  3b065400       cmp ax, word ptr [0x54]
   E405:1B15  771f           ja loc_E405_1B36
   E405:1B17  750a           jne loc_E405_1B23
-  E405:1B19  8b872615       mov ax, word ptr [bx + 0x1526]
+  E405:1B19  8b872615       mov ax, word ptr [bx + 0x1526]             ; curve_brightness
   E405:1B1D  3b065200       cmp ax, word ptr [0x52]                ; target_average
   E405:1B21  7713           ja loc_E405_1B36
 loc_E405_1B23:
   E405:1B23  b80600         mov ax, 6
   E405:1B26  f766f6         mul word ptr [bp - 0xa]
   E405:1B29  93             xchg bx, ax
-  E405:1B2A  ffb72a15       push word ptr [bx + 0x152a]
+  E405:1B2A  ffb72a15       push word ptr [bx + 0x152a]                ; curve_brightness
   E405:1B2E  0e             push cs
   E405:1B2F  e81ae7         call set_brightness_by_signal
   E405:1B32  44             inc sp
@@ -10198,52 +10198,52 @@ loc_E405_1D55:
   E405:1D8B  b80600         mov ax, 6
   E405:1D8E  f766f6         mul word ptr [bp - 0xa]
   E405:1D91  93             xchg bx, ax
-  E405:1D92  89872a21       mov word ptr [bx + 0x212a], ax
+  E405:1D92  89872a21       mov word ptr [bx + 0x212a], ax             ; curve_contrast
   E405:1D96  b80600         mov ax, 6
   E405:1D99  f766f6         mul word ptr [bp - 0xa]
   E405:1D9C  93             xchg bx, ax
-  E405:1D9D  83bf282100     cmp word ptr [bx + 0x2128], 0
+  E405:1D9D  83bf282100     cmp word ptr [bx + 0x2128], 0              ; curve_contrast
   E405:1DA2  722b           jb loc_E405_1DCF
   E405:1DA4  7507           jne loc_E405_1DAD
-  E405:1DA6  83bf262110     cmp word ptr [bx + 0x2126], 0x10
+  E405:1DA6  83bf262110     cmp word ptr [bx + 0x2126], 0x10           ; curve_contrast
   E405:1DAB  7222           jb loc_E405_1DCF
 loc_E405_1DAD:
   E405:1DAD  b80600         mov ax, 6
   E405:1DB0  f766f6         mul word ptr [bp - 0xa]
   E405:1DB3  93             xchg bx, ax
   E405:1DB4  b90400         mov cx, 4
-  E405:1DB7  8b872621       mov ax, word ptr [bx + 0x2126]
-  E405:1DBB  8b972821       mov dx, word ptr [bx + 0x2128]
+  E405:1DB7  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
+  E405:1DBB  8b972821       mov dx, word ptr [bx + 0x2128]             ; curve_contrast
 loc_E405_1DBF:
   E405:1DBF  d1ea           shr dx, 1
   E405:1DC1  d1d8           rcr ax, 1
   E405:1DC3  e2fa           loop loc_E405_1DBF
-  E405:1DC5  89872621       mov word ptr [bx + 0x2126], ax
-  E405:1DC9  89972821       mov word ptr [bx + 0x2128], dx
+  E405:1DC5  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:1DC9  89972821       mov word ptr [bx + 0x2128], dx             ; curve_contrast
   E405:1DCD  eb11           jmp loc_E405_1DE0
 loc_E405_1DCF:
   E405:1DCF  b80600         mov ax, 6
   E405:1DD2  f766f6         mul word ptr [bp - 0xa]
   E405:1DD5  93             xchg bx, ax
   E405:1DD6  2bc0           sub ax, ax
-  E405:1DD8  89872621       mov word ptr [bx + 0x2126], ax
-  E405:1DDC  89872821       mov word ptr [bx + 0x2128], ax
+  E405:1DD8  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:1DDC  89872821       mov word ptr [bx + 0x2128], ax             ; curve_contrast
 loc_E405_1DE0:
   E405:1DE0  b80600         mov ax, 6
   E405:1DE3  f766f6         mul word ptr [bp - 0xa]
   E405:1DE6  93             xchg bx, ax
-  E405:1DE7  8b872821       mov ax, word ptr [bx + 0x2128]
+  E405:1DE7  8b872821       mov ax, word ptr [bx + 0x2128]             ; curve_contrast
   E405:1DEB  3b065000       cmp ax, word ptr [0x50]
   E405:1DEF  7219           jb loc_E405_1E0A
   E405:1DF1  750a           jne loc_E405_1DFD
-  E405:1DF3  8b872621       mov ax, word ptr [bx + 0x2126]
+  E405:1DF3  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
   E405:1DF7  3b064e00       cmp ax, word ptr [0x4e]                ; target_peak_to_peak
   E405:1DFB  720d           jb loc_E405_1E0A
 loc_E405_1DFD:
   E405:1DFD  b80600         mov ax, 6
   E405:1E00  f766f6         mul word ptr [bp - 0xa]
   E405:1E03  93             xchg bx, ax
-  E405:1E04  ffb72a21       push word ptr [bx + 0x212a]
+  E405:1E04  ffb72a21       push word ptr [bx + 0x212a]                ; curve_contrast
   E405:1E08  eb12           jmp loc_E405_1E1C
 loc_E405_1E0A:
   E405:1E0A  ff46f6         inc word ptr [bp - 0xa]
@@ -10359,52 +10359,52 @@ loc_E405_1ED3:
   E405:1F06  b80600         mov ax, 6
   E405:1F09  f766f6         mul word ptr [bp - 0xa]
   E405:1F0C  93             xchg bx, ax
-  E405:1F0D  89872a21       mov word ptr [bx + 0x212a], ax
+  E405:1F0D  89872a21       mov word ptr [bx + 0x212a], ax             ; curve_contrast
   E405:1F11  b80600         mov ax, 6
   E405:1F14  f766f6         mul word ptr [bp - 0xa]
   E405:1F17  93             xchg bx, ax
-  E405:1F18  83bf282100     cmp word ptr [bx + 0x2128], 0
+  E405:1F18  83bf282100     cmp word ptr [bx + 0x2128], 0              ; curve_contrast
   E405:1F1D  722b           jb loc_E405_1F4A
   E405:1F1F  7507           jne loc_E405_1F28
-  E405:1F21  83bf262110     cmp word ptr [bx + 0x2126], 0x10
+  E405:1F21  83bf262110     cmp word ptr [bx + 0x2126], 0x10           ; curve_contrast
   E405:1F26  7222           jb loc_E405_1F4A
 loc_E405_1F28:
   E405:1F28  b80600         mov ax, 6
   E405:1F2B  f766f6         mul word ptr [bp - 0xa]
   E405:1F2E  93             xchg bx, ax
   E405:1F2F  b90400         mov cx, 4
-  E405:1F32  8b872621       mov ax, word ptr [bx + 0x2126]
-  E405:1F36  8b972821       mov dx, word ptr [bx + 0x2128]
+  E405:1F32  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
+  E405:1F36  8b972821       mov dx, word ptr [bx + 0x2128]             ; curve_contrast
 loc_E405_1F3A:
   E405:1F3A  d1ea           shr dx, 1
   E405:1F3C  d1d8           rcr ax, 1
   E405:1F3E  e2fa           loop loc_E405_1F3A
-  E405:1F40  89872621       mov word ptr [bx + 0x2126], ax
-  E405:1F44  89972821       mov word ptr [bx + 0x2128], dx
+  E405:1F40  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:1F44  89972821       mov word ptr [bx + 0x2128], dx             ; curve_contrast
   E405:1F48  eb11           jmp loc_E405_1F5B
 loc_E405_1F4A:
   E405:1F4A  b80600         mov ax, 6
   E405:1F4D  f766f6         mul word ptr [bp - 0xa]
   E405:1F50  93             xchg bx, ax
   E405:1F51  2bc0           sub ax, ax
-  E405:1F53  89872621       mov word ptr [bx + 0x2126], ax
-  E405:1F57  89872821       mov word ptr [bx + 0x2128], ax
+  E405:1F53  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:1F57  89872821       mov word ptr [bx + 0x2128], ax             ; curve_contrast
 loc_E405_1F5B:
   E405:1F5B  b80600         mov ax, 6
   E405:1F5E  f766f6         mul word ptr [bp - 0xa]
   E405:1F61  93             xchg bx, ax
-  E405:1F62  8b872821       mov ax, word ptr [bx + 0x2128]
+  E405:1F62  8b872821       mov ax, word ptr [bx + 0x2128]             ; curve_contrast
   E405:1F66  3b065000       cmp ax, word ptr [0x50]
   E405:1F6A  7219           jb loc_E405_1F85
   E405:1F6C  750a           jne loc_E405_1F78
-  E405:1F6E  8b872621       mov ax, word ptr [bx + 0x2126]
+  E405:1F6E  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
   E405:1F72  3b064e00       cmp ax, word ptr [0x4e]                ; target_peak_to_peak
   E405:1F76  720d           jb loc_E405_1F85
 loc_E405_1F78:
   E405:1F78  b80600         mov ax, 6
   E405:1F7B  f766f6         mul word ptr [bp - 0xa]
   E405:1F7E  93             xchg bx, ax
-  E405:1F7F  ffb72a21       push word ptr [bx + 0x212a]
+  E405:1F7F  ffb72a21       push word ptr [bx + 0x212a]                ; curve_contrast
   E405:1F83  eb12           jmp loc_E405_1F97
 loc_E405_1F85:
   E405:1F85  ff46f6         inc word ptr [bp - 0xa]
@@ -10506,52 +10506,52 @@ loc_E405_2028:
   E405:205E  b80600         mov ax, 6
   E405:2061  f766f6         mul word ptr [bp - 0xa]
   E405:2064  93             xchg bx, ax
-  E405:2065  89872a21       mov word ptr [bx + 0x212a], ax
+  E405:2065  89872a21       mov word ptr [bx + 0x212a], ax             ; curve_contrast
   E405:2069  b80600         mov ax, 6
   E405:206C  f766f6         mul word ptr [bp - 0xa]
   E405:206F  93             xchg bx, ax
-  E405:2070  83bf282100     cmp word ptr [bx + 0x2128], 0
+  E405:2070  83bf282100     cmp word ptr [bx + 0x2128], 0              ; curve_contrast
   E405:2075  722b           jb loc_E405_20A2
   E405:2077  7507           jne loc_E405_2080
-  E405:2079  83bf262108     cmp word ptr [bx + 0x2126], 8
+  E405:2079  83bf262108     cmp word ptr [bx + 0x2126], 8              ; curve_contrast
   E405:207E  7222           jb loc_E405_20A2
 loc_E405_2080:
   E405:2080  b80600         mov ax, 6
   E405:2083  f766f6         mul word ptr [bp - 0xa]
   E405:2086  93             xchg bx, ax
   E405:2087  b90300         mov cx, 3
-  E405:208A  8b872621       mov ax, word ptr [bx + 0x2126]
-  E405:208E  8b972821       mov dx, word ptr [bx + 0x2128]
+  E405:208A  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
+  E405:208E  8b972821       mov dx, word ptr [bx + 0x2128]             ; curve_contrast
 loc_E405_2092:
   E405:2092  d1ea           shr dx, 1
   E405:2094  d1d8           rcr ax, 1
   E405:2096  e2fa           loop loc_E405_2092
-  E405:2098  89872621       mov word ptr [bx + 0x2126], ax
-  E405:209C  89972821       mov word ptr [bx + 0x2128], dx
+  E405:2098  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:209C  89972821       mov word ptr [bx + 0x2128], dx             ; curve_contrast
   E405:20A0  eb11           jmp loc_E405_20B3
 loc_E405_20A2:
   E405:20A2  b80600         mov ax, 6
   E405:20A5  f766f6         mul word ptr [bp - 0xa]
   E405:20A8  93             xchg bx, ax
   E405:20A9  2bc0           sub ax, ax
-  E405:20AB  89872621       mov word ptr [bx + 0x2126], ax
-  E405:20AF  89872821       mov word ptr [bx + 0x2128], ax
+  E405:20AB  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:20AF  89872821       mov word ptr [bx + 0x2128], ax             ; curve_contrast
 loc_E405_20B3:
   E405:20B3  b80600         mov ax, 6
   E405:20B6  f766f6         mul word ptr [bp - 0xa]
   E405:20B9  93             xchg bx, ax
-  E405:20BA  8b872821       mov ax, word ptr [bx + 0x2128]
+  E405:20BA  8b872821       mov ax, word ptr [bx + 0x2128]             ; curve_contrast
   E405:20BE  3b065000       cmp ax, word ptr [0x50]
   E405:20C2  7219           jb loc_E405_20DD
   E405:20C4  750a           jne loc_E405_20D0
-  E405:20C6  8b872621       mov ax, word ptr [bx + 0x2126]
+  E405:20C6  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
   E405:20CA  3b064e00       cmp ax, word ptr [0x4e]                ; target_peak_to_peak
   E405:20CE  720d           jb loc_E405_20DD
 loc_E405_20D0:
   E405:20D0  b80600         mov ax, 6
   E405:20D3  f766f6         mul word ptr [bp - 0xa]
   E405:20D6  93             xchg bx, ax
-  E405:20D7  ffb72a21       push word ptr [bx + 0x212a]
+  E405:20D7  ffb72a21       push word ptr [bx + 0x212a]                ; curve_contrast
   E405:20DB  eb12           jmp loc_E405_20EF
 loc_E405_20DD:
   E405:20DD  ff46f6         inc word ptr [bp - 0xa]
@@ -10667,52 +10667,52 @@ loc_E405_21A6:
   E405:21D9  b80600         mov ax, 6
   E405:21DC  f766f6         mul word ptr [bp - 0xa]
   E405:21DF  93             xchg bx, ax
-  E405:21E0  89872a21       mov word ptr [bx + 0x212a], ax
+  E405:21E0  89872a21       mov word ptr [bx + 0x212a], ax             ; curve_contrast
   E405:21E4  b80600         mov ax, 6
   E405:21E7  f766f6         mul word ptr [bp - 0xa]
   E405:21EA  93             xchg bx, ax
-  E405:21EB  83bf282100     cmp word ptr [bx + 0x2128], 0
+  E405:21EB  83bf282100     cmp word ptr [bx + 0x2128], 0              ; curve_contrast
   E405:21F0  722b           jb loc_E405_221D
   E405:21F2  7507           jne loc_E405_21FB
-  E405:21F4  83bf262108     cmp word ptr [bx + 0x2126], 8
+  E405:21F4  83bf262108     cmp word ptr [bx + 0x2126], 8              ; curve_contrast
   E405:21F9  7222           jb loc_E405_221D
 loc_E405_21FB:
   E405:21FB  b80600         mov ax, 6
   E405:21FE  f766f6         mul word ptr [bp - 0xa]
   E405:2201  93             xchg bx, ax
   E405:2202  b90300         mov cx, 3
-  E405:2205  8b872621       mov ax, word ptr [bx + 0x2126]
-  E405:2209  8b972821       mov dx, word ptr [bx + 0x2128]
+  E405:2205  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
+  E405:2209  8b972821       mov dx, word ptr [bx + 0x2128]             ; curve_contrast
 loc_E405_220D:
   E405:220D  d1ea           shr dx, 1
   E405:220F  d1d8           rcr ax, 1
   E405:2211  e2fa           loop loc_E405_220D
-  E405:2213  89872621       mov word ptr [bx + 0x2126], ax
-  E405:2217  89972821       mov word ptr [bx + 0x2128], dx
+  E405:2213  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:2217  89972821       mov word ptr [bx + 0x2128], dx             ; curve_contrast
   E405:221B  eb11           jmp loc_E405_222E
 loc_E405_221D:
   E405:221D  b80600         mov ax, 6
   E405:2220  f766f6         mul word ptr [bp - 0xa]
   E405:2223  93             xchg bx, ax
   E405:2224  2bc0           sub ax, ax
-  E405:2226  89872621       mov word ptr [bx + 0x2126], ax
-  E405:222A  89872821       mov word ptr [bx + 0x2128], ax
+  E405:2226  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:222A  89872821       mov word ptr [bx + 0x2128], ax             ; curve_contrast
 loc_E405_222E:
   E405:222E  b80600         mov ax, 6
   E405:2231  f766f6         mul word ptr [bp - 0xa]
   E405:2234  93             xchg bx, ax
-  E405:2235  8b872821       mov ax, word ptr [bx + 0x2128]
+  E405:2235  8b872821       mov ax, word ptr [bx + 0x2128]             ; curve_contrast
   E405:2239  3b065000       cmp ax, word ptr [0x50]
   E405:223D  7219           jb loc_E405_2258
   E405:223F  750a           jne loc_E405_224B
-  E405:2241  8b872621       mov ax, word ptr [bx + 0x2126]
+  E405:2241  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
   E405:2245  3b064e00       cmp ax, word ptr [0x4e]                ; target_peak_to_peak
   E405:2249  720d           jb loc_E405_2258
 loc_E405_224B:
   E405:224B  b80600         mov ax, 6
   E405:224E  f766f6         mul word ptr [bp - 0xa]
   E405:2251  93             xchg bx, ax
-  E405:2252  ffb72a21       push word ptr [bx + 0x212a]
+  E405:2252  ffb72a21       push word ptr [bx + 0x212a]                ; curve_contrast
   E405:2256  eb12           jmp loc_E405_226A
 loc_E405_2258:
   E405:2258  ff46f6         inc word ptr [bp - 0xa]
@@ -10814,8 +10814,8 @@ loc_E405_22F9:
   E405:2319  b80600         mov ax, 6
   E405:231C  f766f8         mul word ptr [bp - 8]
   E405:231F  93             xchg bx, ax
-  E405:2320  8b872621       mov ax, word ptr [bx + 0x2126]
-  E405:2324  8b972821       mov dx, word ptr [bx + 0x2128]
+  E405:2320  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
+  E405:2324  8b972821       mov dx, word ptr [bx + 0x2128]             ; curve_contrast
   E405:2328  0bd2           or dx, dx
   E405:232A  7221           jb loc_E405_234D
   E405:232C  7505           jne loc_E405_2333
@@ -10839,8 +10839,8 @@ loc_E405_234D:
   E405:2350  f766f8         mul word ptr [bp - 8]
   E405:2353  93             xchg bx, ax
   E405:2354  2bc0           sub ax, ax
-  E405:2356  89872621       mov word ptr [bx + 0x2126], ax
-  E405:235A  89872821       mov word ptr [bx + 0x2128], ax
+  E405:2356  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:235A  89872821       mov word ptr [bx + 0x2128], ax             ; curve_contrast
 loc_E405_235E:
   E405:235E  9ae40462e9     lcall get_contrast
   E405:2363  2b4608         sub ax, word ptr [bp + 8]
@@ -10848,22 +10848,22 @@ loc_E405_235E:
   E405:2367  b80600         mov ax, 6
   E405:236A  f766f8         mul word ptr [bp - 8]
   E405:236D  93             xchg bx, ax
-  E405:236E  89872a21       mov word ptr [bx + 0x212a], ax
+  E405:236E  89872a21       mov word ptr [bx + 0x212a], ax             ; curve_contrast
   E405:2372  b80600         mov ax, 6
   E405:2375  f766f8         mul word ptr [bp - 8]
   E405:2378  93             xchg bx, ax
-  E405:2379  8b872821       mov ax, word ptr [bx + 0x2128]
+  E405:2379  8b872821       mov ax, word ptr [bx + 0x2128]             ; curve_contrast
   E405:237D  3b065400       cmp ax, word ptr [0x54]
   E405:2381  7719           ja loc_E405_239C
   E405:2383  750a           jne loc_E405_238F
-  E405:2385  8b872621       mov ax, word ptr [bx + 0x2126]
+  E405:2385  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
   E405:2389  3b065200       cmp ax, word ptr [0x52]                ; target_average
   E405:238D  770d           ja loc_E405_239C
 loc_E405_238F:
   E405:238F  b80600         mov ax, 6
   E405:2392  f766f8         mul word ptr [bp - 8]
   E405:2395  93             xchg bx, ax
-  E405:2396  ffb72a21       push word ptr [bx + 0x212a]
+  E405:2396  ffb72a21       push word ptr [bx + 0x212a]                ; curve_contrast
   E405:239A  eb12           jmp loc_E405_23AE
 loc_E405_239C:
   E405:239C  ff46f8         inc word ptr [bp - 8]
@@ -11133,8 +11133,8 @@ loc_E405_25B7:
   E405:25E0  b80600         mov ax, 6
   E405:25E3  f766f6         mul word ptr [bp - 0xa]
   E405:25E6  93             xchg bx, ax
-  E405:25E7  8b872615       mov ax, word ptr [bx + 0x1526]
-  E405:25EB  8b972815       mov dx, word ptr [bx + 0x1528]
+  E405:25E7  8b872615       mov ax, word ptr [bx + 0x1526]             ; curve_brightness
+  E405:25EB  8b972815       mov dx, word ptr [bx + 0x1528]             ; curve_brightness
   E405:25EF  0bd2           or dx, dx
   E405:25F1  7221           jb loc_E405_2614
   E405:25F3  7505           jne loc_E405_25FA
@@ -11158,8 +11158,8 @@ loc_E405_2614:
   E405:2617  f766f6         mul word ptr [bp - 0xa]
   E405:261A  93             xchg bx, ax
   E405:261B  2bc0           sub ax, ax
-  E405:261D  89872615       mov word ptr [bx + 0x1526], ax
-  E405:2621  89872815       mov word ptr [bx + 0x1528], ax
+  E405:261D  89872615       mov word ptr [bx + 0x1526], ax             ; curve_brightness
+  E405:2621  89872815       mov word ptr [bx + 0x1528], ax             ; curve_brightness
 loc_E405_2625:
   E405:2625  9a600562e9     lcall get_brightness
   E405:262A  2b4608         sub ax, word ptr [bp + 8]
@@ -11167,22 +11167,22 @@ loc_E405_2625:
   E405:262E  b80600         mov ax, 6
   E405:2631  f766f6         mul word ptr [bp - 0xa]
   E405:2634  93             xchg bx, ax
-  E405:2635  89872a15       mov word ptr [bx + 0x152a], ax
+  E405:2635  89872a15       mov word ptr [bx + 0x152a], ax             ; curve_brightness
   E405:2639  b80600         mov ax, 6
   E405:263C  f766f6         mul word ptr [bp - 0xa]
   E405:263F  93             xchg bx, ax
-  E405:2640  8b872815       mov ax, word ptr [bx + 0x1528]
+  E405:2640  8b872815       mov ax, word ptr [bx + 0x1528]             ; curve_brightness
   E405:2644  3b065400       cmp ax, word ptr [0x54]
   E405:2648  771f           ja loc_E405_2669
   E405:264A  750a           jne loc_E405_2656
-  E405:264C  8b872615       mov ax, word ptr [bx + 0x1526]
+  E405:264C  8b872615       mov ax, word ptr [bx + 0x1526]             ; curve_brightness
   E405:2650  3b065200       cmp ax, word ptr [0x52]                ; target_average
   E405:2654  7713           ja loc_E405_2669
 loc_E405_2656:
   E405:2656  b80600         mov ax, 6
   E405:2659  f766f6         mul word ptr [bp - 0xa]
   E405:265C  93             xchg bx, ax
-  E405:265D  ffb72a15       push word ptr [bx + 0x152a]
+  E405:265D  ffb72a15       push word ptr [bx + 0x152a]                ; curve_brightness
   E405:2661  0e             push cs
   E405:2662  e8e3d9         call set_brightness
   E405:2665  44             inc sp
@@ -11459,52 +11459,52 @@ loc_E405_2885:
   E405:28B2  b80600         mov ax, 6
   E405:28B5  f766f8         mul word ptr [bp - 8]
   E405:28B8  93             xchg bx, ax
-  E405:28B9  89872a21       mov word ptr [bx + 0x212a], ax
+  E405:28B9  89872a21       mov word ptr [bx + 0x212a], ax             ; curve_contrast
   E405:28BD  b80600         mov ax, 6
   E405:28C0  f766f8         mul word ptr [bp - 8]
   E405:28C3  93             xchg bx, ax
-  E405:28C4  83bf282100     cmp word ptr [bx + 0x2128], 0
+  E405:28C4  83bf282100     cmp word ptr [bx + 0x2128], 0              ; curve_contrast
   E405:28C9  722b           jb loc_E405_28F6
   E405:28CB  7507           jne loc_E405_28D4
-  E405:28CD  83bf262110     cmp word ptr [bx + 0x2126], 0x10
+  E405:28CD  83bf262110     cmp word ptr [bx + 0x2126], 0x10           ; curve_contrast
   E405:28D2  7222           jb loc_E405_28F6
 loc_E405_28D4:
   E405:28D4  b80600         mov ax, 6
   E405:28D7  f766f8         mul word ptr [bp - 8]
   E405:28DA  93             xchg bx, ax
   E405:28DB  b90400         mov cx, 4
-  E405:28DE  8b872621       mov ax, word ptr [bx + 0x2126]
-  E405:28E2  8b972821       mov dx, word ptr [bx + 0x2128]
+  E405:28DE  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
+  E405:28E2  8b972821       mov dx, word ptr [bx + 0x2128]             ; curve_contrast
 loc_E405_28E6:
   E405:28E6  d1ea           shr dx, 1
   E405:28E8  d1d8           rcr ax, 1
   E405:28EA  e2fa           loop loc_E405_28E6
-  E405:28EC  89872621       mov word ptr [bx + 0x2126], ax
-  E405:28F0  89972821       mov word ptr [bx + 0x2128], dx
+  E405:28EC  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:28F0  89972821       mov word ptr [bx + 0x2128], dx             ; curve_contrast
   E405:28F4  eb11           jmp loc_E405_2907
 loc_E405_28F6:
   E405:28F6  b80600         mov ax, 6
   E405:28F9  f766f8         mul word ptr [bp - 8]
   E405:28FC  93             xchg bx, ax
   E405:28FD  2bc0           sub ax, ax
-  E405:28FF  89872621       mov word ptr [bx + 0x2126], ax
-  E405:2903  89872821       mov word ptr [bx + 0x2128], ax
+  E405:28FF  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:2903  89872821       mov word ptr [bx + 0x2128], ax             ; curve_contrast
 loc_E405_2907:
   E405:2907  b80600         mov ax, 6
   E405:290A  f766f8         mul word ptr [bp - 8]
   E405:290D  93             xchg bx, ax
-  E405:290E  8b872821       mov ax, word ptr [bx + 0x2128]
+  E405:290E  8b872821       mov ax, word ptr [bx + 0x2128]             ; curve_contrast
   E405:2912  3b065000       cmp ax, word ptr [0x50]
   E405:2916  7219           jb loc_E405_2931
   E405:2918  750a           jne loc_E405_2924
-  E405:291A  8b872621       mov ax, word ptr [bx + 0x2126]
+  E405:291A  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
   E405:291E  3b064e00       cmp ax, word ptr [0x4e]                ; target_peak_to_peak
   E405:2922  720d           jb loc_E405_2931
 loc_E405_2924:
   E405:2924  b80600         mov ax, 6
   E405:2927  f766f8         mul word ptr [bp - 8]
   E405:292A  93             xchg bx, ax
-  E405:292B  ffb72a21       push word ptr [bx + 0x212a]
+  E405:292B  ffb72a21       push word ptr [bx + 0x212a]                ; curve_contrast
   E405:292F  eb12           jmp loc_E405_2943
 loc_E405_2931:
   E405:2931  ff46f8         inc word ptr [bp - 8]
@@ -11596,52 +11596,52 @@ loc_E405_29C1:
   E405:29EE  b80600         mov ax, 6
   E405:29F1  f766f8         mul word ptr [bp - 8]
   E405:29F4  93             xchg bx, ax
-  E405:29F5  89872a21       mov word ptr [bx + 0x212a], ax
+  E405:29F5  89872a21       mov word ptr [bx + 0x212a], ax             ; curve_contrast
   E405:29F9  b80600         mov ax, 6
   E405:29FC  f766f8         mul word ptr [bp - 8]
   E405:29FF  93             xchg bx, ax
-  E405:2A00  83bf282100     cmp word ptr [bx + 0x2128], 0
+  E405:2A00  83bf282100     cmp word ptr [bx + 0x2128], 0              ; curve_contrast
   E405:2A05  722b           jb loc_E405_2A32
   E405:2A07  7507           jne loc_E405_2A10
-  E405:2A09  83bf262108     cmp word ptr [bx + 0x2126], 8
+  E405:2A09  83bf262108     cmp word ptr [bx + 0x2126], 8              ; curve_contrast
   E405:2A0E  7222           jb loc_E405_2A32
 loc_E405_2A10:
   E405:2A10  b80600         mov ax, 6
   E405:2A13  f766f8         mul word ptr [bp - 8]
   E405:2A16  93             xchg bx, ax
   E405:2A17  b90300         mov cx, 3
-  E405:2A1A  8b872621       mov ax, word ptr [bx + 0x2126]
-  E405:2A1E  8b972821       mov dx, word ptr [bx + 0x2128]
+  E405:2A1A  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
+  E405:2A1E  8b972821       mov dx, word ptr [bx + 0x2128]             ; curve_contrast
 loc_E405_2A22:
   E405:2A22  d1ea           shr dx, 1
   E405:2A24  d1d8           rcr ax, 1
   E405:2A26  e2fa           loop loc_E405_2A22
-  E405:2A28  89872621       mov word ptr [bx + 0x2126], ax
-  E405:2A2C  89972821       mov word ptr [bx + 0x2128], dx
+  E405:2A28  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:2A2C  89972821       mov word ptr [bx + 0x2128], dx             ; curve_contrast
   E405:2A30  eb11           jmp loc_E405_2A43
 loc_E405_2A32:
   E405:2A32  b80600         mov ax, 6
   E405:2A35  f766f8         mul word ptr [bp - 8]
   E405:2A38  93             xchg bx, ax
   E405:2A39  2bc0           sub ax, ax
-  E405:2A3B  89872621       mov word ptr [bx + 0x2126], ax
-  E405:2A3F  89872821       mov word ptr [bx + 0x2128], ax
+  E405:2A3B  89872621       mov word ptr [bx + 0x2126], ax             ; curve_contrast
+  E405:2A3F  89872821       mov word ptr [bx + 0x2128], ax             ; curve_contrast
 loc_E405_2A43:
   E405:2A43  b80600         mov ax, 6
   E405:2A46  f766f8         mul word ptr [bp - 8]
   E405:2A49  93             xchg bx, ax
-  E405:2A4A  8b872821       mov ax, word ptr [bx + 0x2128]
+  E405:2A4A  8b872821       mov ax, word ptr [bx + 0x2128]             ; curve_contrast
   E405:2A4E  3b065000       cmp ax, word ptr [0x50]
   E405:2A52  7219           jb loc_E405_2A6D
   E405:2A54  750a           jne loc_E405_2A60
-  E405:2A56  8b872621       mov ax, word ptr [bx + 0x2126]
+  E405:2A56  8b872621       mov ax, word ptr [bx + 0x2126]             ; curve_contrast
   E405:2A5A  3b064e00       cmp ax, word ptr [0x4e]                ; target_peak_to_peak
   E405:2A5E  720d           jb loc_E405_2A6D
 loc_E405_2A60:
   E405:2A60  b80600         mov ax, 6
   E405:2A63  f766f8         mul word ptr [bp - 8]
   E405:2A66  93             xchg bx, ax
-  E405:2A67  ffb72a21       push word ptr [bx + 0x212a]
+  E405:2A67  ffb72a21       push word ptr [bx + 0x212a]                ; curve_contrast
   E405:2A6B  eb12           jmp loc_E405_2A7F
 loc_E405_2A6D:
   E405:2A6D  ff46f8         inc word ptr [bp - 8]
@@ -12177,7 +12177,7 @@ clear_flag_unused_b:
   E405:2E83  cb             retf 
 
 ; ---------------- get_flag_unused_b   linear E6ED4
-; Returns flag 018E (not used)
+; Returns flag 0144 (not used)
 ; called from nowhere directly
 get_flag_unused_b:
   E405:2E84  55             push bp
@@ -13135,7 +13135,7 @@ clear_flag_unused_c:
   E76AB  .data 90                                               .
 
 ; ---------------- get_flag_unused_c   linear E76AC
-; Returns flag 0192 (not used)
+; Returns flag 0146 (not used)
 ; called from nowhere directly
 get_flag_unused_c:
   E721:049C  55             push bp
@@ -16878,11 +16878,11 @@ now_94_scan_rotation:
   E962:01D8  5d             pop bp
   E962:01D9  cb             retf 
 
-; ---------------- now_96_brightness   linear E97FA
-; Message 96xx: stores the value that the board reports
+; ---------------- now_95_contrast   linear E97FA
+; Message 95xx: stores the value that the board reports
 ; pointer to it in data at 01E6
 ; called from nowhere directly
-now_96_brightness:
+now_95_contrast:
   E962:01DA  55             push bp
   E962:01DB  8bec           mov bp, sp
   E962:01DD  4c             dec sp
@@ -16959,11 +16959,11 @@ loc_E962_025A:
   E962:0264  cb             retf 
   E9885  .data 90                                               .
 
-; ---------------- now_95_contrast   linear E9886
-; Message 95xx: stores the value that the board reports
+; ---------------- now_96_brightness   linear E9886
+; Message 96xx: stores the value that the board reports
 ; pointer to it in data at 01EA
 ; called from nowhere directly
-now_95_contrast:
+now_96_brightness:
   E962:0266  55             push bp
   E962:0267  8bec           mov bp, sp
   E962:0269  4c             dec sp
@@ -20421,7 +20421,7 @@ loc_E9FC_130E:
   E9FC:1317  cb             retf 
 
 ; ---------------- afd_level_by_WD_unused   linear EB2D8
-; Stores a level at 02F1 that nothing uses (not used)
+; Stores a level at 02A1 that nothing uses (not used)
 ; called from nowhere directly
 afd_level_by_WD_unused:
   E9FC:1318  55             push bp
@@ -20903,7 +20903,7 @@ loc_EB5E_007D:
   EB5E:0088  d1e3           shl bx, 1
   EB5E:008A  b84000         mov ax, 0x40
   EB5E:008D  8ec0           mov es, ax
-  EB5E:008F  26ff9f9201     lcall es:[bx + 0x192]
+  EB5E:008F  26ff9f9201     lcall es:[bx + 0x192]                      ; table_now
   EB5E:0094  83c404         add sp, 4
   EB5E:0097  83ec28         sub sp, 0x28
   EB5E:009A  8bfc           mov di, sp
@@ -20954,7 +20954,7 @@ loc_EB5E_00D7:
   EB5E:0106  d1e3           shl bx, 1
   EB5E:0108  b84000         mov ax, 0x40
   EB5E:010B  8ec0           mov es, ax
-  EB5E:010D  26ff9fce03     lcall es:[bx + 0x3ce]
+  EB5E:010D  26ff9fce03     lcall es:[bx + 0x3ce]                      ; table_rx
   EB5E:0112  e9ef00         jmp loc_EB5E_0204
 loc_EB5E_0115:
   EB5E:0115  8b4606         mov ax, word ptr [bp + 6]
@@ -21124,7 +21124,7 @@ loc_EB5E_0269:
   EB5E:029D  d1e3           shl bx, 1
   EB5E:029F  b84000         mov ax, 0x40
   EB5E:02A2  8ec0           mov es, ax
-  EB5E:02A4  26ff9f5208     lcall es:[bx + 0x852]
+  EB5E:02A4  26ff9f5208     lcall es:[bx + 0x852]                      ; table_1E
   EB5E:02A9  eb40           jmp loc_EB5E_02EB
 loc_EB5E_02AB:
   EB5E:02AB  81be58ff001f   cmp word ptr [bp - 0xa8], 0x1f00
@@ -21148,7 +21148,7 @@ loc_EB5E_02AB:
   EB5E:02DF  d1e3           shl bx, 1
   EB5E:02E1  b84000         mov ax, 0x40
   EB5E:02E4  8ec0           mov es, ax
-  EB5E:02E6  26ff9f2a08     lcall es:[bx + 0x82a]
+  EB5E:02E6  26ff9f2a08     lcall es:[bx + 0x82a]                      ; table_1F
 loc_EB5E_02EB:
   EB5E:02EB  81c48000       add sp, 0x80
 loc_EB5E_02EF:
@@ -23491,66 +23491,66 @@ rx_69_collector:
   EB8E:0CFC  5d             pop bp
   EB8E:0CFD  cb             retf 
 
-; ---------------- rx_6B_line_data   linear EC5DE
-; Message 6Bxx: stores the word
+; ---------------- rx_6A_6A   linear EC5DE
+; Message 6Axx: stores the word. This version does nothing with it
 ; pointer to it in data at 0576
 ; called from nowhere directly
-rx_6B_line_data:
+rx_6A_6A:
   EB8E:0CFE  55             push bp
   EB8E:0CFF  8bec           mov bp, sp
   EB8E:0D01  1e             push ds
   EB8E:0D02  b84000         mov ax, 0x40
   EB8E:0D05  8ed8           mov ds, ax
   EB8E:0D07  8b4606         mov ax, word ptr [bp + 6]
-  EB8E:0D0A  a36e03         mov word ptr [0x36e], ax               ; word_6B_line_data
+  EB8E:0D0A  a36e03         mov word ptr [0x36e], ax               ; word_6A_6A
   EB8E:0D0D  1f             pop ds
   EB8E:0D0E  5d             pop bp
   EB8E:0D0F  cb             retf 
 
-; ---------------- rx_6C_6C   linear EC5F0
-; Message 6Cxx: stores the word
+; ---------------- rx_6B_line_data   linear EC5F0
+; Message 6Bxx: stores the word
 ; pointer to it in data at 057A
 ; called from nowhere directly
-rx_6C_6C:
+rx_6B_line_data:
   EB8E:0D10  55             push bp
   EB8E:0D11  8bec           mov bp, sp
   EB8E:0D13  1e             push ds
   EB8E:0D14  b84000         mov ax, 0x40
   EB8E:0D17  8ed8           mov ds, ax
   EB8E:0D19  8b4606         mov ax, word ptr [bp + 6]
-  EB8E:0D1C  a37003         mov word ptr [0x370], ax               ; word_6C_6C
+  EB8E:0D1C  a37003         mov word ptr [0x370], ax               ; word_6B_line_data
   EB8E:0D1F  1f             pop ds
   EB8E:0D20  5d             pop bp
   EB8E:0D21  cb             retf 
 
-; ---------------- rx_6D_6D   linear EC602
-; Message 6Dxx: stores the word
+; ---------------- rx_6C_6C   linear EC602
+; Message 6Cxx: stores the word
 ; pointer to it in data at 057E
 ; called from nowhere directly
-rx_6D_6D:
+rx_6C_6C:
   EB8E:0D22  55             push bp
   EB8E:0D23  8bec           mov bp, sp
   EB8E:0D25  1e             push ds
   EB8E:0D26  b84000         mov ax, 0x40
   EB8E:0D29  8ed8           mov ds, ax
   EB8E:0D2B  8b4606         mov ax, word ptr [bp + 6]
-  EB8E:0D2E  a37203         mov word ptr [0x372], ax               ; word_6D_6D
+  EB8E:0D2E  a37203         mov word ptr [0x372], ax               ; word_6C_6C
   EB8E:0D31  1f             pop ds
   EB8E:0D32  5d             pop bp
   EB8E:0D33  cb             retf 
 
-; ---------------- set_stig_method   linear EC614
-; Number of the stigmator method, for 6E09
+; ---------------- rx_6D_6D   linear EC614
+; Message 6Dxx: stores the word
 ; pointer to it in data at 0582
 ; called from nowhere directly
-set_stig_method:
+rx_6D_6D:
   EB8E:0D34  55             push bp
   EB8E:0D35  8bec           mov bp, sp
   EB8E:0D37  1e             push ds
   EB8E:0D38  b84000         mov ax, 0x40
   EB8E:0D3B  8ed8           mov ds, ax
   EB8E:0D3D  8b4606         mov ax, word ptr [bp + 6]
-  EB8E:0D40  a37403         mov word ptr [0x374], ax               ; stig_method
+  EB8E:0D40  a37403         mov word ptr [0x374], ax               ; word_6D_6D
   EB8E:0D43  1f             pop ds
   EB8E:0D44  5d             pop bp
   EB8E:0D45  cb             retf 
@@ -24250,11 +24250,11 @@ rx_94_scan_rotation:
   EB8E:10AA  5d             pop bp
   EB8E:10AB  cb             retf 
 
-; ---------------- rx_96_brightness   linear EC98C
-; Message 96xx: stores the word
+; ---------------- rx_95_contrast   linear EC98C
+; Message 95xx: stores the word
 ; pointer to it in data at 0622
 ; called from nowhere directly
-rx_96_brightness:
+rx_95_contrast:
   EB8E:10AC  55             push bp
   EB8E:10AD  8bec           mov bp, sp
   EB8E:10AF  4c             dec sp
@@ -24297,14 +24297,14 @@ rx_96_brightness:
   EC9DD  .data eb 2c                                            .,
 loc_EB8E_10FF:
   EB8E:10FF  8b4608         mov ax, word ptr [bp + 8]
-  EB8E:1102  a3a603         mov word ptr [0x3a6], ax               ; word_96_brightness
+  EB8E:1102  a3a603         mov word ptr [0x3a6], ax               ; word_95_TOPO
   EB8E:1105  1f             pop ds
   EB8E:1106  8be5           mov sp, bp
   EB8E:1108  5d             pop bp
   EB8E:1109  cb             retf 
 loc_EB8E_110A:
   EB8E:110A  8b4608         mov ax, word ptr [bp + 8]
-  EB8E:110D  a3a803         mov word ptr [0x3a8], ax               ; word_96_by_signal
+  EB8E:110D  a3a803         mov word ptr [0x3a8], ax               ; word_95_other_signals
   EB8E:1110  1f             pop ds
   EB8E:1111  8be5           mov sp, bp
   EB8E:1113  5d             pop bp
@@ -24325,17 +24325,17 @@ loc_EB8E_1120:
   EB8E:112A  cb             retf 
 loc_EB8E_112B:
   EB8E:112B  8b4608         mov ax, word ptr [bp + 8]
-  EB8E:112E  a3a403         mov word ptr [0x3a4], ax               ; word_96_other
+  EB8E:112E  a3a403         mov word ptr [0x3a4], ax               ; word_95_by_signal
   EB8E:1131  1f             pop ds
   EB8E:1132  8be5           mov sp, bp
   EB8E:1134  5d             pop bp
   EB8E:1135  cb             retf 
 
-; ---------------- rx_95_contrast   linear ECA16
-; Message 95xx: stores the word
+; ---------------- rx_96_brightness   linear ECA16
+; Message 96xx: stores the word
 ; pointer to it in data at 0626
 ; called from nowhere directly
-rx_95_contrast:
+rx_96_brightness:
   EB8E:1136  55             push bp
   EB8E:1137  8bec           mov bp, sp
   EB8E:1139  4c             dec sp
@@ -24378,7 +24378,7 @@ rx_95_contrast:
   ECA67  .data eb 2c                                            .,
 loc_EB8E_1189:
   EB8E:1189  8b4608         mov ax, word ptr [bp + 8]
-  EB8E:118C  a3b003         mov word ptr [0x3b0], ax               ; word_95_contrast
+  EB8E:118C  a3b003         mov word ptr [0x3b0], ax               ; word_96_TOPO
   EB8E:118F  1f             pop ds
   EB8E:1190  8be5           mov sp, bp
   EB8E:1192  5d             pop bp
@@ -24406,7 +24406,7 @@ loc_EB8E_11AA:
   EB8E:11B4  cb             retf 
 loc_EB8E_11B5:
   EB8E:11B5  8b4608         mov ax, word ptr [bp + 8]
-  EB8E:11B8  a3ae03         mov word ptr [0x3ae], ax               ; word_95_by_signal
+  EB8E:11B8  a3ae03         mov word ptr [0x3ae], ax               ; word_96_by_signal
   EB8E:11BB  1f             pop ds
   EB8E:11BC  8be5           mov sp, bp
   EB8E:11BE  5d             pop bp
@@ -25392,11 +25392,11 @@ get_rx_49_focus_wobbler:
   EB8E:1612  cb             retf 
   ECEF3  .data 90                                               .
 
-; ---------------- get_scan_mode   linear ECEF4
-; Returns scan mode
+; ---------------- get_dynamic_focus_state   linear ECEF4
+; Returns 2 or 4 of the last 4Axx: dynamic focus off or on
 ; pointer to it in data at 06FA
 ; called from E079:0015, E079:001F
-get_scan_mode:
+get_dynamic_focus_state:
   EB8E:1614  55             push bp
   EB8E:1615  8bec           mov bp, sp
   EB8E:1617  1e             push ds
@@ -26488,11 +26488,11 @@ get_rx_94_scan_rotation:
   EB8E:1A8C  cb             retf 
   ED36D  .data 90                                               .
 
-; ---------------- get_rx_96_brightness   linear ED36E
-; Returns the last 96xx (not used)
+; ---------------- get_rx_95_contrast   linear ED36E
+; Returns the last 95xx (not used)
 ; pointer to it in data at 07FA
 ; called from nowhere directly
-get_rx_96_brightness:
+get_rx_95_contrast:
   EB8E:1A8E  55             push bp
   EB8E:1A8F  8bec           mov bp, sp
   EB8E:1A91  4c             dec sp
@@ -26531,13 +26531,13 @@ get_rx_96_brightness:
   EB8E:1AD7  .dw loc_EB8E_1AF3   ; 21
   ED3B9  .data eb 20                                            . 
 loc_EB8E_1ADB:
-  EB8E:1ADB  a1a603         mov ax, word ptr [0x3a6]               ; word_96_brightness
+  EB8E:1ADB  a1a603         mov ax, word ptr [0x3a6]               ; word_95_TOPO
   EB8E:1ADE  1f             pop ds
   EB8E:1ADF  8be5           mov sp, bp
   EB8E:1AE1  5d             pop bp
   EB8E:1AE2  cb             retf 
 loc_EB8E_1AE3:
-  EB8E:1AE3  a1a803         mov ax, word ptr [0x3a8]               ; word_96_by_signal
+  EB8E:1AE3  a1a803         mov ax, word ptr [0x3a8]               ; word_95_other_signals
   EB8E:1AE6  1f             pop ds
   EB8E:1AE7  8be5           mov sp, bp
   EB8E:1AE9  5d             pop bp
@@ -26555,18 +26555,18 @@ loc_EB8E_1AF3:
   EB8E:1AF9  5d             pop bp
   EB8E:1AFA  cb             retf 
 loc_EB8E_1AFB:
-  EB8E:1AFB  a1a403         mov ax, word ptr [0x3a4]               ; word_96_other
+  EB8E:1AFB  a1a403         mov ax, word ptr [0x3a4]               ; word_95_by_signal
   EB8E:1AFE  1f             pop ds
   EB8E:1AFF  8be5           mov sp, bp
   EB8E:1B01  5d             pop bp
   EB8E:1B02  cb             retf 
   ED3E3  .data 90                                               .
 
-; ---------------- get_rx_95_contrast   linear ED3E4
-; Returns the last 95xx (not used)
+; ---------------- get_rx_96_brightness   linear ED3E4
+; Returns the last 96xx (not used)
 ; pointer to it in data at 07FE
 ; called from nowhere directly
-get_rx_95_contrast:
+get_rx_96_brightness:
   EB8E:1B04  55             push bp
   EB8E:1B05  8bec           mov bp, sp
   EB8E:1B07  4c             dec sp
@@ -26605,7 +26605,7 @@ get_rx_95_contrast:
   EB8E:1B4D  .dw loc_EB8E_1B69   ; 21
   ED42F  .data eb 20                                            . 
 loc_EB8E_1B51:
-  EB8E:1B51  a1b003         mov ax, word ptr [0x3b0]               ; word_95_contrast
+  EB8E:1B51  a1b003         mov ax, word ptr [0x3b0]               ; word_96_TOPO
   EB8E:1B54  1f             pop ds
   EB8E:1B55  8be5           mov sp, bp
   EB8E:1B57  5d             pop bp
@@ -26629,7 +26629,7 @@ loc_EB8E_1B69:
   EB8E:1B6F  5d             pop bp
   EB8E:1B70  cb             retf 
 loc_EB8E_1B71:
-  EB8E:1B71  a1ae03         mov ax, word ptr [0x3ae]               ; word_95_by_signal
+  EB8E:1B71  a1ae03         mov ax, word ptr [0x3ae]               ; word_96_by_signal
   EB8E:1B74  1f             pop ds
   EB8E:1B75  8be5           mov sp, bp
   EB8E:1B77  5d             pop bp
@@ -27777,7 +27777,7 @@ set_stig_default:
   ED62:04DB  03c3           add ax, bx
   ED62:04DD  93             xchg bx, ax
   ED62:04DE  8b460a         mov ax, word ptr [bp + 0xa]
-  ED62:04E1  89872a47       mov word ptr [bx + 0x472a], ax
+  ED62:04E1  89872a47       mov word ptr [bx + 0x472a], ax             ; stig_start_X
   ED62:04E5  8a46ff         mov al, byte ptr [bp - 1]
   ED62:04E8  2ae4           sub ah, ah
   ED62:04EA  b90e00         mov cx, 0xe
@@ -27788,7 +27788,7 @@ set_stig_default:
   ED62:04F6  03c3           add ax, bx
   ED62:04F8  93             xchg bx, ax
   ED62:04F9  8b460c         mov ax, word ptr [bp + 0xc]
-  ED62:04FC  89879a47       mov word ptr [bx + 0x479a], ax
+  ED62:04FC  89879a47       mov word ptr [bx + 0x479a], ax             ; stig_start_Y
 loc_ED62_0500:
   ED62:0500  1f             pop ds
   ED62:0501  8be5           mov sp, bp
@@ -27932,7 +27932,7 @@ loc_ED62_0649:
   ED62:0658  d1e3           shl bx, 1
   ED62:065A  03c3           add ax, bx
   ED62:065C  93             xchg bx, ax
-  ED62:065D  8b872a47       mov ax, word ptr [bx + 0x472a]
+  ED62:065D  8b872a47       mov ax, word ptr [bx + 0x472a]             ; stig_start_X
   ED62:0661  8946f6         mov word ptr [bp - 0xa], ax
   ED62:0664  8a46fb         mov al, byte ptr [bp - 5]
   ED62:0667  2ae4           sub ah, ah
@@ -27943,7 +27943,7 @@ loc_ED62_0649:
   ED62:0673  d1e3           shl bx, 1
   ED62:0675  03c3           add ax, bx
   ED62:0677  93             xchg bx, ax
-  ED62:0678  8b879a47       mov ax, word ptr [bx + 0x479a]
+  ED62:0678  8b879a47       mov ax, word ptr [bx + 0x479a]             ; stig_start_Y
   ED62:067C  8946f8         mov word ptr [bp - 8], ax
   ED62:067F  8b46f6         mov ax, word ptr [bp - 0xa]
   ED62:0682  8b56f8         mov dx, word ptr [bp - 8]
@@ -28455,7 +28455,7 @@ start_timeout:
   EE0FF  .data 90                                               .
 
 ; ---------------- start_timer0_reports   linear EE100
-; Timer 0 interrupt every 10 ms for the 1E87 and 4B reports
+; Runs the given routine every 10 ms from timer 0. Used for the 1E87 reports and for time limits
 ; called from E079:0713, E079:07FC, ED62:03F7, F3CD:020F
 start_timer0_reports:
   EE09:0070  55             push bp
@@ -28961,7 +28961,7 @@ loc_EE1B_0331:
   EE4EB  .data 90                                               .
 
 ; ---------------- idle_brightness_level   linear EE4EC
-; Average as a level F8 to 08 by the table 091C
+; Average as a level F8 to 08 by the table 08C2
 ; called from EE1B:0030
 idle_brightness_level:
   EE1B:033C  55             push bp
@@ -29090,7 +29090,7 @@ loc_EE1B_0472:
   EE1B:047D  cb             retf 
 
 ; ---------------- idle_contrast_level   linear EE62E
-; Contrast as a level F8 to 08 by the table 08F6
+; Contrast as a level F8 to 08 by the table 089C
 ; called from EE1B:0026
 idle_contrast_level:
   EE1B:047E  55             push bp
@@ -29303,7 +29303,7 @@ loc_EE1B_0640:
   EE1B:0645  cb             retf 
 
 ; ---------------- build_brightness_levels   linear EE7F6
-; The 19 thresholds at 091C, moved by 0B for each step
+; The 19 thresholds at 08C2, moved by 0B for each step
 ; called from EE1B:0B29
 build_brightness_levels:
   EE1B:0646  55             push bp
@@ -29567,7 +29567,7 @@ loc_EE1B_088A:
   EEA45  .data 90                                               .
 
 ; ---------------- build_contrast_levels   linear EEA46
-; The 19 thresholds at 08F6, moved by 2 for each step
+; The 19 thresholds at 089C, moved by 2 for each step
 ; called from EE1B:0B22
 build_contrast_levels:
   EE1B:0896  55             push bp
@@ -31478,8 +31478,8 @@ loc_EF9C_0285:
   EF9C:02BA  93             xchg bx, ax
   EF9C:02BB  b84000         mov ax, 0x40
   EF9C:02BE  8ec0           mov es, ax
-  EF9C:02C0  26ffb72615     push word ptr es:[bx + 0x1526]
-  EF9C:02C5  26ffb72815     push word ptr es:[bx + 0x1528]
+  EF9C:02C0  26ffb72615     push word ptr es:[bx + 0x1526]             ; curve_brightness
+  EF9C:02C5  26ffb72815     push word ptr es:[bx + 0x1528]             ; curve_brightness
   EF9C:02CA  b94000         mov cx, 0x40
   EF9C:02CD  8ec1           mov es, cx
   EF9C:02CF  26a15200       mov ax, word ptr es:[0x52]             ; target_average
@@ -31497,7 +31497,7 @@ loc_EF9C_02E4:
   EF9C:02EA  93             xchg bx, ax
   EF9C:02EB  b84000         mov ax, 0x40
   EF9C:02EE  8ec0           mov es, ax
-  EF9C:02F0  26ffb72a15     push word ptr es:[bx + 0x152a]
+  EF9C:02F0  26ffb72a15     push word ptr es:[bx + 0x152a]             ; curve_brightness
   EF9C:02F5  9af20205e4     lcall set_COMPO_brightness
   EF9C:02FA  44             inc sp
   EF9C:02FB  44             inc sp
@@ -31576,8 +31576,8 @@ loc_EF9C_036F:
   EF9C:03A4  93             xchg bx, ax
   EF9C:03A5  b84000         mov ax, 0x40
   EF9C:03A8  8ec0           mov es, ax
-  EF9C:03AA  26ffb72615     push word ptr es:[bx + 0x1526]
-  EF9C:03AF  26ffb72815     push word ptr es:[bx + 0x1528]
+  EF9C:03AA  26ffb72615     push word ptr es:[bx + 0x1526]             ; curve_brightness
+  EF9C:03AF  26ffb72815     push word ptr es:[bx + 0x1528]             ; curve_brightness
   EF9C:03B4  b94000         mov cx, 0x40
   EF9C:03B7  8ec1           mov es, cx
   EF9C:03B9  26a15200       mov ax, word ptr es:[0x52]             ; target_average
@@ -31595,7 +31595,7 @@ loc_EF9C_03CE:
   EF9C:03D4  93             xchg bx, ax
   EF9C:03D5  b84000         mov ax, 0x40
   EF9C:03D8  8ec0           mov es, ax
-  EF9C:03DA  26ffb72a15     push word ptr es:[bx + 0x152a]
+  EF9C:03DA  26ffb72a15     push word ptr es:[bx + 0x152a]             ; curve_brightness
   EF9C:03DF  9af20205e4     lcall set_COMPO_brightness
   EF9C:03E4  44             inc sp
   EF9C:03E5  44             inc sp
@@ -31683,12 +31683,12 @@ loc_EF9C_045E:
   EF9C:04A2  93             xchg bx, ax
   EF9C:04A3  b94000         mov cx, 0x40
   EF9C:04A6  8ec1           mov es, cx
-  EF9C:04A8  2689872a15     mov word ptr es:[bx + 0x152a], ax
+  EF9C:04A8  2689872a15     mov word ptr es:[bx + 0x152a], ax          ; curve_brightness
   EF9C:04AD  b80600         mov ax, 6
   EF9C:04B0  f766fa         mul word ptr [bp - 6]
   EF9C:04B3  93             xchg bx, ax
-  EF9C:04B4  26ffb72615     push word ptr es:[bx + 0x1526]
-  EF9C:04B9  26ffb72815     push word ptr es:[bx + 0x1528]
+  EF9C:04B4  26ffb72615     push word ptr es:[bx + 0x1526]             ; curve_brightness
+  EF9C:04B9  26ffb72815     push word ptr es:[bx + 0x1528]             ; curve_brightness
   EF9C:04BE  b94000         mov cx, 0x40
   EF9C:04C1  8ec1           mov es, cx
   EF9C:04C3  26a15200       mov ax, word ptr es:[0x52]             ; target_average
@@ -31706,7 +31706,7 @@ loc_EF9C_04D8:
   EF9C:04DE  93             xchg bx, ax
   EF9C:04DF  b84000         mov ax, 0x40
   EF9C:04E2  8ec0           mov es, ax
-  EF9C:04E4  26ffb72a15     push word ptr es:[bx + 0x152a]
+  EF9C:04E4  26ffb72a15     push word ptr es:[bx + 0x152a]             ; curve_brightness
   EF9C:04E9  9af20205e4     lcall set_COMPO_brightness
   EF9C:04EE  44             inc sp
   EF9C:04EF  44             inc sp
@@ -31796,12 +31796,12 @@ loc_EF9C_0570:
   EF9C:05B4  93             xchg bx, ax
   EF9C:05B5  b94000         mov cx, 0x40
   EF9C:05B8  8ec1           mov es, cx
-  EF9C:05BA  2689872a15     mov word ptr es:[bx + 0x152a], ax
+  EF9C:05BA  2689872a15     mov word ptr es:[bx + 0x152a], ax          ; curve_brightness
   EF9C:05BF  b80600         mov ax, 6
   EF9C:05C2  f766fa         mul word ptr [bp - 6]
   EF9C:05C5  93             xchg bx, ax
-  EF9C:05C6  26ffb72615     push word ptr es:[bx + 0x1526]
-  EF9C:05CB  26ffb72815     push word ptr es:[bx + 0x1528]
+  EF9C:05C6  26ffb72615     push word ptr es:[bx + 0x1526]             ; curve_brightness
+  EF9C:05CB  26ffb72815     push word ptr es:[bx + 0x1528]             ; curve_brightness
   EF9C:05D0  b94000         mov cx, 0x40
   EF9C:05D3  8ec1           mov es, cx
   EF9C:05D5  26a15200       mov ax, word ptr es:[0x52]             ; target_average
@@ -31819,7 +31819,7 @@ loc_EF9C_05EA:
   EF9C:05F0  93             xchg bx, ax
   EF9C:05F1  b84000         mov ax, 0x40
   EF9C:05F4  8ec0           mov es, ax
-  EF9C:05F6  26ffb72a15     push word ptr es:[bx + 0x152a]
+  EF9C:05F6  26ffb72a15     push word ptr es:[bx + 0x152a]             ; curve_brightness
   EF9C:05FB  9af20205e4     lcall set_COMPO_brightness
   EF9C:0600  44             inc sp
   EF9C:0601  44             inc sp
@@ -31914,12 +31914,12 @@ loc_EF9C_0689:
   EF9C:06C8  93             xchg bx, ax
   EF9C:06C9  b94000         mov cx, 0x40
   EF9C:06CC  8ec1           mov es, cx
-  EF9C:06CE  2689872a15     mov word ptr es:[bx + 0x152a], ax
+  EF9C:06CE  2689872a15     mov word ptr es:[bx + 0x152a], ax          ; curve_brightness
   EF9C:06D3  b80600         mov ax, 6
   EF9C:06D6  f766fa         mul word ptr [bp - 6]
   EF9C:06D9  93             xchg bx, ax
-  EF9C:06DA  268b872615     mov ax, word ptr es:[bx + 0x1526]
-  EF9C:06DF  268b972815     mov dx, word ptr es:[bx + 0x1528]
+  EF9C:06DA  268b872615     mov ax, word ptr es:[bx + 0x1526]          ; curve_brightness
+  EF9C:06DF  268b972815     mov dx, word ptr es:[bx + 0x1528]          ; curve_brightness
   EF9C:06E4  0bd2           or dx, dx
   EF9C:06E6  7231           jb loc_EF9C_0719
   EF9C:06E8  7505           jne loc_EF9C_06EF
@@ -31935,8 +31935,8 @@ loc_EF9C_06EF:
   EF9C:06FC  93             xchg bx, ax
   EF9C:06FD  b84000         mov ax, 0x40
   EF9C:0700  8ec0           mov es, ax
-  EF9C:0702  268b872615     mov ax, word ptr es:[bx + 0x1526]
-  EF9C:0707  268b972815     mov dx, word ptr es:[bx + 0x1528]
+  EF9C:0702  268b872615     mov ax, word ptr es:[bx + 0x1526]          ; curve_brightness
+  EF9C:0707  268b972815     mov dx, word ptr es:[bx + 0x1528]          ; curve_brightness
   EF9C:070C  9ac11218fa     lcall long_divide_unsigned
   EF9C:0711  8946f6         mov word ptr [bp - 0xa], ax
   EF9C:0714  8956f8         mov word ptr [bp - 8], dx
@@ -31953,13 +31953,13 @@ loc_EF9C_0721:
   EF9C:072B  8ec0           mov es, ax
   EF9C:072D  8b46f6         mov ax, word ptr [bp - 0xa]
   EF9C:0730  8b56f8         mov dx, word ptr [bp - 8]
-  EF9C:0733  2689872615     mov word ptr es:[bx + 0x1526], ax
-  EF9C:0738  2689972815     mov word ptr es:[bx + 0x1528], dx
+  EF9C:0733  2689872615     mov word ptr es:[bx + 0x1526], ax          ; curve_brightness
+  EF9C:0738  2689972815     mov word ptr es:[bx + 0x1528], dx          ; curve_brightness
   EF9C:073D  b80600         mov ax, 6
   EF9C:0740  f766fa         mul word ptr [bp - 6]
   EF9C:0743  93             xchg bx, ax
-  EF9C:0744  26ffb72615     push word ptr es:[bx + 0x1526]
-  EF9C:0749  26ffb72815     push word ptr es:[bx + 0x1528]
+  EF9C:0744  26ffb72615     push word ptr es:[bx + 0x1526]             ; curve_brightness
+  EF9C:0749  26ffb72815     push word ptr es:[bx + 0x1528]             ; curve_brightness
   EF9C:074E  b94000         mov cx, 0x40
   EF9C:0751  8ec1           mov es, cx
   EF9C:0753  26a15200       mov ax, word ptr es:[0x52]             ; target_average
@@ -31977,7 +31977,7 @@ loc_EF9C_0768:
   EF9C:076E  93             xchg bx, ax
   EF9C:076F  b84000         mov ax, 0x40
   EF9C:0772  8ec0           mov es, ax
-  EF9C:0774  26ffb72a15     push word ptr es:[bx + 0x152a]
+  EF9C:0774  26ffb72a15     push word ptr es:[bx + 0x152a]             ; curve_brightness
   EF9C:0779  0e             push cs
   EF9C:077A  e8e5f8         call set_COMPO_brightness_gain
   EF9C:077D  44             inc sp
@@ -32074,12 +32074,12 @@ loc_EF9C_0805:
   EF9C:0844  93             xchg bx, ax
   EF9C:0845  b94000         mov cx, 0x40
   EF9C:0848  8ec1           mov es, cx
-  EF9C:084A  2689872a15     mov word ptr es:[bx + 0x152a], ax
+  EF9C:084A  2689872a15     mov word ptr es:[bx + 0x152a], ax          ; curve_brightness
   EF9C:084F  b80600         mov ax, 6
   EF9C:0852  f766fa         mul word ptr [bp - 6]
   EF9C:0855  93             xchg bx, ax
-  EF9C:0856  268b872615     mov ax, word ptr es:[bx + 0x1526]
-  EF9C:085B  268b972815     mov dx, word ptr es:[bx + 0x1528]
+  EF9C:0856  268b872615     mov ax, word ptr es:[bx + 0x1526]          ; curve_brightness
+  EF9C:085B  268b972815     mov dx, word ptr es:[bx + 0x1528]          ; curve_brightness
   EF9C:0860  0bd2           or dx, dx
   EF9C:0862  7231           jb loc_EF9C_0895
   EF9C:0864  7505           jne loc_EF9C_086B
@@ -32095,8 +32095,8 @@ loc_EF9C_086B:
   EF9C:0878  93             xchg bx, ax
   EF9C:0879  b84000         mov ax, 0x40
   EF9C:087C  8ec0           mov es, ax
-  EF9C:087E  268b872615     mov ax, word ptr es:[bx + 0x1526]
-  EF9C:0883  268b972815     mov dx, word ptr es:[bx + 0x1528]
+  EF9C:087E  268b872615     mov ax, word ptr es:[bx + 0x1526]          ; curve_brightness
+  EF9C:0883  268b972815     mov dx, word ptr es:[bx + 0x1528]          ; curve_brightness
   EF9C:0888  9ac11218fa     lcall long_divide_unsigned
   EF9C:088D  8946f6         mov word ptr [bp - 0xa], ax
   EF9C:0890  8956f8         mov word ptr [bp - 8], dx
@@ -32113,13 +32113,13 @@ loc_EF9C_089D:
   EF9C:08A7  8ec0           mov es, ax
   EF9C:08A9  8b46f6         mov ax, word ptr [bp - 0xa]
   EF9C:08AC  8b56f8         mov dx, word ptr [bp - 8]
-  EF9C:08AF  2689872615     mov word ptr es:[bx + 0x1526], ax
-  EF9C:08B4  2689972815     mov word ptr es:[bx + 0x1528], dx
+  EF9C:08AF  2689872615     mov word ptr es:[bx + 0x1526], ax          ; curve_brightness
+  EF9C:08B4  2689972815     mov word ptr es:[bx + 0x1528], dx          ; curve_brightness
   EF9C:08B9  b80600         mov ax, 6
   EF9C:08BC  f766fa         mul word ptr [bp - 6]
   EF9C:08BF  93             xchg bx, ax
-  EF9C:08C0  26ffb72615     push word ptr es:[bx + 0x1526]
-  EF9C:08C5  26ffb72815     push word ptr es:[bx + 0x1528]
+  EF9C:08C0  26ffb72615     push word ptr es:[bx + 0x1526]             ; curve_brightness
+  EF9C:08C5  26ffb72815     push word ptr es:[bx + 0x1528]             ; curve_brightness
   EF9C:08CA  b94000         mov cx, 0x40
   EF9C:08CD  8ec1           mov es, cx
   EF9C:08CF  26a15200       mov ax, word ptr es:[0x52]             ; target_average
@@ -32137,7 +32137,7 @@ loc_EF9C_08E4:
   EF9C:08EA  93             xchg bx, ax
   EF9C:08EB  b84000         mov ax, 0x40
   EF9C:08EE  8ec0           mov es, ax
-  EF9C:08F0  26ffb72a15     push word ptr es:[bx + 0x152a]
+  EF9C:08F0  26ffb72a15     push word ptr es:[bx + 0x152a]             ; curve_brightness
   EF9C:08F5  0e             push cs
   EF9C:08F6  e869f7         call set_COMPO_brightness_gain
   EF9C:08F9  44             inc sp
@@ -32670,14 +32670,14 @@ loc_EF9C_0D60:
   EF9C:0DAB  93             xchg bx, ax
   EF9C:0DAC  b94000         mov cx, 0x40
   EF9C:0DAF  8ec1           mov es, cx
-  EF9C:0DB1  2689872a21     mov word ptr es:[bx + 0x212a], ax
+  EF9C:0DB1  2689872a21     mov word ptr es:[bx + 0x212a], ax          ; curve_contrast
   EF9C:0DB6  b80600         mov ax, 6
   EF9C:0DB9  f766fa         mul word ptr [bp - 6]
   EF9C:0DBC  93             xchg bx, ax
-  EF9C:0DBD  2683bf282100   cmp word ptr es:[bx + 0x2128], 0
+  EF9C:0DBD  2683bf282100   cmp word ptr es:[bx + 0x2128], 0           ; curve_contrast
   EF9C:0DC3  7235           jb loc_EF9C_0DFA
   EF9C:0DC5  7508           jne loc_EF9C_0DCF
-  EF9C:0DC7  2683bf262110   cmp word ptr es:[bx + 0x2126], 0x10
+  EF9C:0DC7  2683bf262110   cmp word ptr es:[bx + 0x2126], 0x10        ; curve_contrast
   EF9C:0DCD  722b           jb loc_EF9C_0DFA
 loc_EF9C_0DCF:
   EF9C:0DCF  b80600         mov ax, 6
@@ -32686,14 +32686,14 @@ loc_EF9C_0DCF:
   EF9C:0DD6  b84000         mov ax, 0x40
   EF9C:0DD9  8ec0           mov es, ax
   EF9C:0DDB  b90400         mov cx, 4
-  EF9C:0DDE  268b872621     mov ax, word ptr es:[bx + 0x2126]
-  EF9C:0DE3  268b972821     mov dx, word ptr es:[bx + 0x2128]
+  EF9C:0DDE  268b872621     mov ax, word ptr es:[bx + 0x2126]          ; curve_contrast
+  EF9C:0DE3  268b972821     mov dx, word ptr es:[bx + 0x2128]          ; curve_contrast
 loc_EF9C_0DE8:
   EF9C:0DE8  d1ea           shr dx, 1
   EF9C:0DEA  d1d8           rcr ax, 1
   EF9C:0DEC  e2fa           loop loc_EF9C_0DE8
-  EF9C:0DEE  2689872621     mov word ptr es:[bx + 0x2126], ax
-  EF9C:0DF3  2689972821     mov word ptr es:[bx + 0x2128], dx
+  EF9C:0DEE  2689872621     mov word ptr es:[bx + 0x2126], ax          ; curve_contrast
+  EF9C:0DF3  2689972821     mov word ptr es:[bx + 0x2128], dx          ; curve_contrast
   EF9C:0DF8  eb18           jmp loc_EF9C_0E12
 loc_EF9C_0DFA:
   EF9C:0DFA  b80600         mov ax, 6
@@ -32702,8 +32702,8 @@ loc_EF9C_0DFA:
   EF9C:0E01  b84000         mov ax, 0x40
   EF9C:0E04  8ec0           mov es, ax
   EF9C:0E06  2bc0           sub ax, ax
-  EF9C:0E08  2689872621     mov word ptr es:[bx + 0x2126], ax
-  EF9C:0E0D  2689872821     mov word ptr es:[bx + 0x2128], ax
+  EF9C:0E08  2689872621     mov word ptr es:[bx + 0x2126], ax          ; curve_contrast
+  EF9C:0E0D  2689872821     mov word ptr es:[bx + 0x2128], ax          ; curve_contrast
 loc_EF9C_0E12:
   EF9C:0E12  e865fe         call lower_target_at_low_current
   EF9C:0E15  50             push ax
@@ -32713,8 +32713,8 @@ loc_EF9C_0E12:
   EF9C:0E1D  93             xchg bx, ax
   EF9C:0E1E  b84000         mov ax, 0x40
   EF9C:0E21  8ec0           mov es, ax
-  EF9C:0E23  268b872621     mov ax, word ptr es:[bx + 0x2126]
-  EF9C:0E28  268b972821     mov dx, word ptr es:[bx + 0x2128]
+  EF9C:0E23  268b872621     mov ax, word ptr es:[bx + 0x2126]          ; curve_contrast
+  EF9C:0E28  268b972821     mov dx, word ptr es:[bx + 0x2128]          ; curve_contrast
   EF9C:0E2D  59             pop cx
   EF9C:0E2E  3bca           cmp cx, dx
   EF9C:0E30  59             pop cx
@@ -32728,7 +32728,7 @@ loc_EF9C_0E39:
   EF9C:0E3F  93             xchg bx, ax
   EF9C:0E40  b84000         mov ax, 0x40
   EF9C:0E43  8ec0           mov es, ax
-  EF9C:0E45  26ffb72a21     push word ptr es:[bx + 0x212a]
+  EF9C:0E45  26ffb72a21     push word ptr es:[bx + 0x212a]             ; curve_contrast
   EF9C:0E4A  eb12           jmp loc_EF9C_0E5E
 loc_EF9C_0E4C:
   EF9C:0E4C  ff46fa         inc word ptr [bp - 6]
@@ -32851,14 +32851,14 @@ loc_EF9C_0F2C:
   EF9C:0F6A  93             xchg bx, ax
   EF9C:0F6B  b94000         mov cx, 0x40
   EF9C:0F6E  8ec1           mov es, cx
-  EF9C:0F70  2689872a21     mov word ptr es:[bx + 0x212a], ax
+  EF9C:0F70  2689872a21     mov word ptr es:[bx + 0x212a], ax          ; curve_contrast
   EF9C:0F75  b80600         mov ax, 6
   EF9C:0F78  f766fa         mul word ptr [bp - 6]
   EF9C:0F7B  93             xchg bx, ax
-  EF9C:0F7C  2683bf282100   cmp word ptr es:[bx + 0x2128], 0
+  EF9C:0F7C  2683bf282100   cmp word ptr es:[bx + 0x2128], 0           ; curve_contrast
   EF9C:0F82  7235           jb loc_EF9C_0FB9
   EF9C:0F84  7508           jne loc_EF9C_0F8E
-  EF9C:0F86  2683bf262110   cmp word ptr es:[bx + 0x2126], 0x10
+  EF9C:0F86  2683bf262110   cmp word ptr es:[bx + 0x2126], 0x10        ; curve_contrast
   EF9C:0F8C  722b           jb loc_EF9C_0FB9
 loc_EF9C_0F8E:
   EF9C:0F8E  b80600         mov ax, 6
@@ -32867,14 +32867,14 @@ loc_EF9C_0F8E:
   EF9C:0F95  b84000         mov ax, 0x40
   EF9C:0F98  8ec0           mov es, ax
   EF9C:0F9A  b90400         mov cx, 4
-  EF9C:0F9D  268b872621     mov ax, word ptr es:[bx + 0x2126]
-  EF9C:0FA2  268b972821     mov dx, word ptr es:[bx + 0x2128]
+  EF9C:0F9D  268b872621     mov ax, word ptr es:[bx + 0x2126]          ; curve_contrast
+  EF9C:0FA2  268b972821     mov dx, word ptr es:[bx + 0x2128]          ; curve_contrast
 loc_EF9C_0FA7:
   EF9C:0FA7  d1ea           shr dx, 1
   EF9C:0FA9  d1d8           rcr ax, 1
   EF9C:0FAB  e2fa           loop loc_EF9C_0FA7
-  EF9C:0FAD  2689872621     mov word ptr es:[bx + 0x2126], ax
-  EF9C:0FB2  2689972821     mov word ptr es:[bx + 0x2128], dx
+  EF9C:0FAD  2689872621     mov word ptr es:[bx + 0x2126], ax          ; curve_contrast
+  EF9C:0FB2  2689972821     mov word ptr es:[bx + 0x2128], dx          ; curve_contrast
   EF9C:0FB7  eb18           jmp loc_EF9C_0FD1
 loc_EF9C_0FB9:
   EF9C:0FB9  b80600         mov ax, 6
@@ -32883,16 +32883,16 @@ loc_EF9C_0FB9:
   EF9C:0FC0  b84000         mov ax, 0x40
   EF9C:0FC3  8ec0           mov es, ax
   EF9C:0FC5  2bc0           sub ax, ax
-  EF9C:0FC7  2689872621     mov word ptr es:[bx + 0x2126], ax
-  EF9C:0FCC  2689872821     mov word ptr es:[bx + 0x2128], ax
+  EF9C:0FC7  2689872621     mov word ptr es:[bx + 0x2126], ax          ; curve_contrast
+  EF9C:0FCC  2689872821     mov word ptr es:[bx + 0x2128], ax          ; curve_contrast
 loc_EF9C_0FD1:
   EF9C:0FD1  b80600         mov ax, 6
   EF9C:0FD4  f766fa         mul word ptr [bp - 6]
   EF9C:0FD7  93             xchg bx, ax
   EF9C:0FD8  b84000         mov ax, 0x40
   EF9C:0FDB  8ec0           mov es, ax
-  EF9C:0FDD  26ffb72621     push word ptr es:[bx + 0x2126]
-  EF9C:0FE2  26ffb72821     push word ptr es:[bx + 0x2128]
+  EF9C:0FDD  26ffb72621     push word ptr es:[bx + 0x2126]             ; curve_contrast
+  EF9C:0FE2  26ffb72821     push word ptr es:[bx + 0x2128]             ; curve_contrast
   EF9C:0FE7  b94000         mov cx, 0x40
   EF9C:0FEA  8ec1           mov es, cx
   EF9C:0FEC  26a14e00       mov ax, word ptr es:[0x4e]             ; target_peak_to_peak
@@ -32910,7 +32910,7 @@ loc_EF9C_1001:
   EF9C:1007  93             xchg bx, ax
   EF9C:1008  b84000         mov ax, 0x40
   EF9C:100B  8ec0           mov es, ax
-  EF9C:100D  26ffb72a21     push word ptr es:[bx + 0x212a]
+  EF9C:100D  26ffb72a21     push word ptr es:[bx + 0x212a]             ; curve_contrast
   EF9C:1012  eb12           jmp loc_EF9C_1026
 loc_EF9C_1014:
   EF9C:1014  ff46fa         inc word ptr [bp - 6]
@@ -33013,14 +33013,14 @@ loc_EF9C_10BB:
   EF9C:1103  93             xchg bx, ax
   EF9C:1104  b94000         mov cx, 0x40
   EF9C:1107  8ec1           mov es, cx
-  EF9C:1109  2689872a21     mov word ptr es:[bx + 0x212a], ax
+  EF9C:1109  2689872a21     mov word ptr es:[bx + 0x212a], ax          ; curve_contrast
   EF9C:110E  b80600         mov ax, 6
   EF9C:1111  f766fa         mul word ptr [bp - 6]
   EF9C:1114  93             xchg bx, ax
-  EF9C:1115  2683bf282100   cmp word ptr es:[bx + 0x2128], 0
+  EF9C:1115  2683bf282100   cmp word ptr es:[bx + 0x2128], 0           ; curve_contrast
   EF9C:111B  7236           jb loc_EF9C_1153
   EF9C:111D  7509           jne loc_EF9C_1128
-  EF9C:111F  2681bf26210002 cmp word ptr es:[bx + 0x2126], 0x200
+  EF9C:111F  2681bf26210002 cmp word ptr es:[bx + 0x2126], 0x200       ; curve_contrast
   EF9C:1126  722b           jb loc_EF9C_1153
 loc_EF9C_1128:
   EF9C:1128  b80600         mov ax, 6
@@ -33029,14 +33029,14 @@ loc_EF9C_1128:
   EF9C:112F  b84000         mov ax, 0x40
   EF9C:1132  8ec0           mov es, ax
   EF9C:1134  b90900         mov cx, 9
-  EF9C:1137  268b872621     mov ax, word ptr es:[bx + 0x2126]
-  EF9C:113C  268b972821     mov dx, word ptr es:[bx + 0x2128]
+  EF9C:1137  268b872621     mov ax, word ptr es:[bx + 0x2126]          ; curve_contrast
+  EF9C:113C  268b972821     mov dx, word ptr es:[bx + 0x2128]          ; curve_contrast
 loc_EF9C_1141:
   EF9C:1141  d1ea           shr dx, 1
   EF9C:1143  d1d8           rcr ax, 1
   EF9C:1145  e2fa           loop loc_EF9C_1141
-  EF9C:1147  2689872621     mov word ptr es:[bx + 0x2126], ax
-  EF9C:114C  2689972821     mov word ptr es:[bx + 0x2128], dx
+  EF9C:1147  2689872621     mov word ptr es:[bx + 0x2126], ax          ; curve_contrast
+  EF9C:114C  2689972821     mov word ptr es:[bx + 0x2128], dx          ; curve_contrast
   EF9C:1151  eb18           jmp loc_EF9C_116B
 loc_EF9C_1153:
   EF9C:1153  b80600         mov ax, 6
@@ -33045,16 +33045,16 @@ loc_EF9C_1153:
   EF9C:115A  b84000         mov ax, 0x40
   EF9C:115D  8ec0           mov es, ax
   EF9C:115F  2bc0           sub ax, ax
-  EF9C:1161  2689872621     mov word ptr es:[bx + 0x2126], ax
-  EF9C:1166  2689872821     mov word ptr es:[bx + 0x2128], ax
+  EF9C:1161  2689872621     mov word ptr es:[bx + 0x2126], ax          ; curve_contrast
+  EF9C:1166  2689872821     mov word ptr es:[bx + 0x2128], ax          ; curve_contrast
 loc_EF9C_116B:
   EF9C:116B  b80600         mov ax, 6
   EF9C:116E  f766fa         mul word ptr [bp - 6]
   EF9C:1171  93             xchg bx, ax
   EF9C:1172  b84000         mov ax, 0x40
   EF9C:1175  8ec0           mov es, ax
-  EF9C:1177  26ffb72621     push word ptr es:[bx + 0x2126]
-  EF9C:117C  26ffb72821     push word ptr es:[bx + 0x2128]
+  EF9C:1177  26ffb72621     push word ptr es:[bx + 0x2126]             ; curve_contrast
+  EF9C:117C  26ffb72821     push word ptr es:[bx + 0x2128]             ; curve_contrast
   EF9C:1181  b94000         mov cx, 0x40
   EF9C:1184  8ec1           mov es, cx
   EF9C:1186  26a15600       mov ax, word ptr es:[0x56]             ; report_target_contrast
@@ -33072,7 +33072,7 @@ loc_EF9C_119B:
   EF9C:11A1  93             xchg bx, ax
   EF9C:11A2  b84000         mov ax, 0x40
   EF9C:11A5  8ec0           mov es, ax
-  EF9C:11A7  26ffb72a21     push word ptr es:[bx + 0x212a]
+  EF9C:11A7  26ffb72a21     push word ptr es:[bx + 0x212a]             ; curve_contrast
   EF9C:11AC  eb12           jmp loc_EF9C_11C0
 loc_EF9C_11AE:
   EF9C:11AE  ff46fa         inc word ptr [bp - 6]
@@ -33194,14 +33194,14 @@ loc_EF9C_128E:
   EF9C:12C9  93             xchg bx, ax
   EF9C:12CA  b94000         mov cx, 0x40
   EF9C:12CD  8ec1           mov es, cx
-  EF9C:12CF  2689872a21     mov word ptr es:[bx + 0x212a], ax
+  EF9C:12CF  2689872a21     mov word ptr es:[bx + 0x212a], ax          ; curve_contrast
   EF9C:12D4  b80600         mov ax, 6
   EF9C:12D7  f766fa         mul word ptr [bp - 6]
   EF9C:12DA  93             xchg bx, ax
-  EF9C:12DB  2683bf282100   cmp word ptr es:[bx + 0x2128], 0
+  EF9C:12DB  2683bf282100   cmp word ptr es:[bx + 0x2128], 0           ; curve_contrast
   EF9C:12E1  7236           jb loc_EF9C_1319
   EF9C:12E3  7509           jne loc_EF9C_12EE
-  EF9C:12E5  2681bf26210002 cmp word ptr es:[bx + 0x2126], 0x200
+  EF9C:12E5  2681bf26210002 cmp word ptr es:[bx + 0x2126], 0x200       ; curve_contrast
   EF9C:12EC  722b           jb loc_EF9C_1319
 loc_EF9C_12EE:
   EF9C:12EE  b80600         mov ax, 6
@@ -33210,14 +33210,14 @@ loc_EF9C_12EE:
   EF9C:12F5  b84000         mov ax, 0x40
   EF9C:12F8  8ec0           mov es, ax
   EF9C:12FA  b90900         mov cx, 9
-  EF9C:12FD  268b872621     mov ax, word ptr es:[bx + 0x2126]
-  EF9C:1302  268b972821     mov dx, word ptr es:[bx + 0x2128]
+  EF9C:12FD  268b872621     mov ax, word ptr es:[bx + 0x2126]          ; curve_contrast
+  EF9C:1302  268b972821     mov dx, word ptr es:[bx + 0x2128]          ; curve_contrast
 loc_EF9C_1307:
   EF9C:1307  d1ea           shr dx, 1
   EF9C:1309  d1d8           rcr ax, 1
   EF9C:130B  e2fa           loop loc_EF9C_1307
-  EF9C:130D  2689872621     mov word ptr es:[bx + 0x2126], ax
-  EF9C:1312  2689972821     mov word ptr es:[bx + 0x2128], dx
+  EF9C:130D  2689872621     mov word ptr es:[bx + 0x2126], ax          ; curve_contrast
+  EF9C:1312  2689972821     mov word ptr es:[bx + 0x2128], dx          ; curve_contrast
   EF9C:1317  eb18           jmp loc_EF9C_1331
 loc_EF9C_1319:
   EF9C:1319  b80600         mov ax, 6
@@ -33226,16 +33226,16 @@ loc_EF9C_1319:
   EF9C:1320  b84000         mov ax, 0x40
   EF9C:1323  8ec0           mov es, ax
   EF9C:1325  2bc0           sub ax, ax
-  EF9C:1327  2689872621     mov word ptr es:[bx + 0x2126], ax
-  EF9C:132C  2689872821     mov word ptr es:[bx + 0x2128], ax
+  EF9C:1327  2689872621     mov word ptr es:[bx + 0x2126], ax          ; curve_contrast
+  EF9C:132C  2689872821     mov word ptr es:[bx + 0x2128], ax          ; curve_contrast
 loc_EF9C_1331:
   EF9C:1331  b80600         mov ax, 6
   EF9C:1334  f766fa         mul word ptr [bp - 6]
   EF9C:1337  93             xchg bx, ax
   EF9C:1338  b84000         mov ax, 0x40
   EF9C:133B  8ec0           mov es, ax
-  EF9C:133D  26ffb72621     push word ptr es:[bx + 0x2126]
-  EF9C:1342  26ffb72821     push word ptr es:[bx + 0x2128]
+  EF9C:133D  26ffb72621     push word ptr es:[bx + 0x2126]             ; curve_contrast
+  EF9C:1342  26ffb72821     push word ptr es:[bx + 0x2128]             ; curve_contrast
   EF9C:1347  b94000         mov cx, 0x40
   EF9C:134A  8ec1           mov es, cx
   EF9C:134C  26a15600       mov ax, word ptr es:[0x56]             ; report_target_contrast
@@ -33253,7 +33253,7 @@ loc_EF9C_1361:
   EF9C:1367  93             xchg bx, ax
   EF9C:1368  b84000         mov ax, 0x40
   EF9C:136B  8ec0           mov es, ax
-  EF9C:136D  26ffb72a21     push word ptr es:[bx + 0x212a]
+  EF9C:136D  26ffb72a21     push word ptr es:[bx + 0x212a]             ; curve_contrast
   EF9C:1372  eb12           jmp loc_EF9C_1386
 loc_EF9C_1374:
   EF9C:1374  ff46fa         inc word ptr [bp - 6]
@@ -34923,7 +34923,7 @@ loc_F15E_0612:
   F15E:062B  8b5ef0         mov bx, word ptr [bp - 0x10]
   F15E:062E  d1e3           shl bx, 1
   F15E:0630  8b46ec         mov ax, word ptr [bp - 0x14]
-  F15E:0633  8987de4e       mov word ptr [bx + 0x4ede], ax
+  F15E:0633  8987de4e       mov word ptr [bx + 0x4ede], ax             ; dump_buffer_1
   F15E:0637  eb60           jmp loc_F15E_0699
 loc_F15E_0639:
   F15E:0639  817ef80002     cmp word ptr [bp - 8], 0x200
@@ -34941,7 +34941,7 @@ loc_F15E_0639:
   F15E:065A  8b5ef0         mov bx, word ptr [bp - 0x10]
   F15E:065D  d1e3           shl bx, 1
   F15E:065F  8b46ec         mov ax, word ptr [bp - 0x14]
-  F15E:0662  89875e4f       mov word ptr [bx + 0x4f5e], ax
+  F15E:0662  89875e4f       mov word ptr [bx + 0x4f5e], ax             ; dump_buffer_2
   F15E:0666  eb31           jmp loc_F15E_0699
 loc_F15E_0668:
   F15E:0668  817ef80004     cmp word ptr [bp - 8], 0x400
@@ -34961,7 +34961,7 @@ loc_F15E_0668:
   F15E:068D  8b5ef0         mov bx, word ptr [bp - 0x10]
   F15E:0690  d1e3           shl bx, 1
   F15E:0692  8b46ec         mov ax, word ptr [bp - 0x14]
-  F15E:0695  8987de4f       mov word ptr [bx + 0x4fde], ax
+  F15E:0695  8987de4f       mov word ptr [bx + 0x4fde], ax             ; dump_buffer_3
 loc_F15E_0699:
   F15E:0699  ff76ec         push word ptr [bp - 0x14]
   F15E:069C  b80c6e         mov ax, 0x6e0c
@@ -35144,15 +35144,15 @@ loc_F15E_07C5:
   F15E:081B  93             xchg bx, ax
   F15E:081C  b94000         mov cx, 0x40
   F15E:081F  8ec1           mov es, cx
-  F15E:0821  2689872a21     mov word ptr es:[bx + 0x212a], ax
+  F15E:0821  2689872a21     mov word ptr es:[bx + 0x212a], ax          ; curve_contrast
   F15E:0826  b80600         mov ax, 6
   F15E:0829  f766f8         mul word ptr [bp - 8]
   F15E:082C  93             xchg bx, ax
-  F15E:082D  268b872821     mov ax, word ptr es:[bx + 0x2128]
+  F15E:082D  268b872821     mov ax, word ptr es:[bx + 0x2128]          ; curve_contrast
   F15E:0832  3b460e         cmp ax, word ptr [bp + 0xe]
   F15E:0835  772a           ja loc_F15E_0861
   F15E:0837  750a           jne loc_F15E_0843
-  F15E:0839  268b872621     mov ax, word ptr es:[bx + 0x2126]
+  F15E:0839  268b872621     mov ax, word ptr es:[bx + 0x2126]          ; curve_contrast
   F15E:083E  3b460c         cmp ax, word ptr [bp + 0xc]
   F15E:0841  771e           ja loc_F15E_0861
 loc_F15E_0843:
@@ -35161,7 +35161,7 @@ loc_F15E_0843:
   F15E:0849  93             xchg bx, ax
   F15E:084A  b84000         mov ax, 0x40
   F15E:084D  8ec0           mov es, ax
-  F15E:084F  26ffb72a21     push word ptr es:[bx + 0x212a]
+  F15E:084F  26ffb72a21     push word ptr es:[bx + 0x212a]             ; curve_contrast
   F15E:0854  9ad00005e4     lcall set_contrast_PMT
   F15E:0859  44             inc sp
   F15E:085A  44             inc sp
@@ -40684,7 +40684,7 @@ loc_F521_01B8:
   F521:01CB  cb             retf 
 
 ; ---------------- calc_focus_distance   linear F53DC
-; Distance from the lens current by halving table 020E, in 0.1 mm. No hardware writes
+; Distance from the lens current by halving table 0206, in 0.1 mm. No hardware writes
 ; called from E962:0026, E962:003A, E962:00ED, E962:0101, EB8E:0ED4, EB8E:0FB3, F521:006A, F594:0506, F594:051F, F6E9:03EC, F6E9:040A, F6E9:0423 and 4 more
 calc_focus_distance:
   F528:015C  55             push bp

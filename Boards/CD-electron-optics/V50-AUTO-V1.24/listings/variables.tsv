@@ -2,6 +2,7 @@ offset	bytes	name	used by	meaning
 000C	1	first_afd_done	get_first_afd_done, set_first_afd_done	0 until the first focus after power-up
 000E	2	flag_unused_a	clear_flag_unused_a (not used), set_flag_unused_a (not used), get_flag_unused_a (not used)	Set and cleared, never used
 0010	2	sampling_done_flag	set_sampling_done, clear_sampling_done, sampling_done	Set by the AUTO_OFF interrupt
+0012	36	table_auto_functions	run_auto_function	Nine far pointers for run_auto_function
 0036	2	old_contrast_target	step_contrast_to_average_old_unused (not used)	Fixed target of an unused routine
 0038	2	old_contrast_result	set_contrast_to_average_old_unused (not used)	Result of the same unused routine
 003A	2	old_brightness_start	set_contrast_to_average_old_unused (not used)	Start value of the same unused routine
@@ -15,14 +16,14 @@ offset	bytes	name	used by	meaning
 0052	4	target_average	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, set_targets_other, step_brightness_down_to_target, and 17 more	Brightness target of the running search
 0056	4	report_target_contrast	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, COMPO_gain_relay5_by_distance, COMPO_gain_relay1_3_by_distance	Target of the last COMPO gain search: twice the mean distance from 80. 0E at level 0
 005A	4	report_target_brightness	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, set_targets_other	Copied from the report table, never read
-005E	36	targets_avg_SEI	main, after_kv_change, wait_beam_on, set_brightness, svc_1E0D_targets, set_targets_SEI, and 15 more	Average target for the levels +4 to -4, SEI. Middle value from 1E0D
-0082	36	targets_pp_SEI	svc_1E0D_targets, set_targets_SEI, set_targets_PMT2, auto_stig_grid, AFC_fine_WD_below_40, afd_secondary, and 9 more	Peak-to-peak target for the levels -4 to +4, SEI
-00A6	36	targets_avg_TOPO	svc_1E0D_targets, set_targets_TOPO, AFC_fine_WD_below_40, AFC_fine_WD_from_40, after_chain, OL_sweep_C0	The same for TOPO
-00CA	36	targets_pp_TOPO	svc_1E0D_targets, set_targets_TOPO, measure_average, AFC_fine_WD_below_40	Peak-to-peak target for TOPO
-00EE	36	targets_avg_COMPO	set_contrast_PMT, svc_1E0D_targets, set_targets_COMPO, set_targets_other, AFC_fine_low_mag, OL_sweep_WD_40_60, and 2 more	The same for COMPO, SHADOW and other detectors
-0112	36	targets_pp_COMPO	svc_1E0D_targets, set_targets_COMPO, set_targets_other, AFC_fine_WD_below_40, tbl_1F09_OL_WD, svc_1F09_OL_WD_hw (not used)	Peak-to-peak target for COMPO, SHADOW and other detectors
+005E	36	targets_avg_SEI	svc_1E0D_targets, set_targets_SEI	Average target for the levels +4 to -4, SEI. Middle value from 1E0D
+0082	36	targets_pp_SEI	svc_1E0D_targets, set_targets_SEI, set_targets_PMT2	Peak-to-peak target for the levels -4 to +4, SEI
+00A6	36	targets_avg_TOPO	svc_1E0D_targets, set_targets_TOPO	The same for TOPO
+00CA	36	targets_pp_TOPO	svc_1E0D_targets, set_targets_TOPO	Peak-to-peak target for TOPO
+00EE	36	targets_avg_COMPO	svc_1E0D_targets, set_targets_COMPO, set_targets_other	The same for COMPO, SHADOW and other detectors
+0112	36	targets_pp_COMPO	svc_1E0D_targets, set_targets_COMPO, set_targets_other	Peak-to-peak target for COMPO, SHADOW and other detectors
 0136	6	last_1E0D	svc_1E0D_targets	The three words of the last 1E0D
-013C	2	sent_brightness	send_contrast_brightness	Last value sent as 9600
+013C	2	sent_contrast	send_contrast_brightness	Last value sent as 9500. Written, never read
 013E	2	sent_COMPO_brightness	send_COMPO_brightness	Last value sent as 9800
 0140	2	sent_BEI_gain	send_BEI_gain	Last value sent as 518x
 0142	2	BEI_gain_total	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, get_BEI_gain_total (not used)	Gain on one scale over all relays: relay 5 000-FFF, relays 1 and 3 from C00
@@ -46,17 +47,17 @@ offset	bytes	name	used by	meaning
 015C	2	CL	now_88_CL, get_CL, rx_08_CL, rx_88_CL	Condenser setting
 015E	2	stig_X	set_stig_X, now_8A_stig_X, get_stig_X, svc_1F06_stig_table_shadow, eos_stig_rotation_hw, eos_stig_rotation_shadow, and 1 more	Stigmator X
 0160	2	stig_Y	set_stig_Y, now_8B_stig_Y, get_stig_Y, svc_1F06_stig_table_shadow, eos_stig_rotation_hw, eos_stig_rotation_shadow, and 1 more	Stigmator Y
-0162	2	brightness	set_brightness, set_brightness_by_signal, now_95_contrast, get_brightness, select_signal_shadow, select_signal (not used), and 2 more	SEI brightness
-0164	2	contrast	set_contrast_PMT, set_gain, now_96_brightness, get_contrast, select_signal_shadow, select_signal (not used)	SEI contrast
+0162	2	brightness	set_brightness, set_brightness_by_signal, now_96_brightness, get_brightness, select_signal_shadow, select_signal (not used), and 2 more	SEI brightness
+0164	2	contrast	set_contrast_PMT, set_gain, now_95_contrast, get_contrast, select_signal_shadow, select_signal (not used)	SEI contrast
 0166	2	contrast_PMT2	select_signal_shadow, select_signal (not used), old_brightness_word_unused (not used), old_brightness_store_unused (not used)	Contrast of signal 01
 0168	2	brightness_PMT2	select_signal_shadow, select_signal (not used)	Brightness of signal 01
 016A	2	shadow_contrast	now_97_shadow_contrast, set_shadow_contrast (not used), get_now_97_shadow_contrast (not used)	From 97xx
-016C	2	brightness_TOPO	set_brightness_by_signal, now_95_contrast, get_brightness, select_signal_shadow, select_signal (not used), old_brightness_word_unused (not used), and 1 more	Brightness of signal 02
-016E	2	contrast_TOPO	set_gain, now_96_brightness, get_contrast, select_signal_shadow, select_signal (not used)	Contrast of signal 02
-0170	2	brightness_COMPO	set_brightness_by_signal, now_95_contrast, get_brightness, select_signal_shadow, select_signal (not used), old_brightness_word_unused (not used), and 1 more	Brightness of signal 03
-0172	2	contrast_COMPO	set_gain, now_96_brightness, get_contrast, select_signal_shadow, select_signal (not used)	Contrast of signal 03
-0174	2	brightness_other	set_brightness, now_95_contrast, get_brightness, select_signal_shadow, select_signal (not used), old_brightness_word_unused (not used), and 1 more	Detectors 05 and up
-0176	2	contrast_other	set_contrast_PMT, now_96_brightness, get_contrast, select_signal_shadow, select_signal (not used)	Contrast of detectors 05 and up
+016C	2	brightness_TOPO	set_brightness_by_signal, now_96_brightness, get_brightness, select_signal_shadow, select_signal (not used), old_brightness_word_unused (not used), and 1 more	Brightness of signal 02
+016E	2	contrast_TOPO	set_gain, now_95_contrast, get_contrast, select_signal_shadow, select_signal (not used)	Contrast of signal 02
+0170	2	brightness_COMPO	set_brightness_by_signal, now_96_brightness, get_brightness, select_signal_shadow, select_signal (not used), old_brightness_word_unused (not used), and 1 more	Brightness of signal 03
+0172	2	contrast_COMPO	set_gain, now_95_contrast, get_contrast, select_signal_shadow, select_signal (not used)	Contrast of signal 03
+0174	2	brightness_other	set_brightness, now_96_brightness, get_brightness, select_signal_shadow, select_signal (not used), old_brightness_word_unused (not used), and 1 more	Detectors 05 and up
+0176	2	contrast_other	set_contrast_PMT, now_95_contrast, get_contrast, select_signal_shadow, select_signal (not used)	Contrast of detectors 05 and up
 0178	2	COMPO_brightness_now	set_COMPO_brightness, now_98_COMPO_brightness, get_now_98_COMPO_brightness (not used)	Last 98xx
 017A	2	AFC	set_AFC, now_90_AFC, get_AFC, tbl_1F09_OL_WD, eos_lens_reset_shadow, eos_lens_currents_hw, and 3 more	Fine focus coil setting
 017C	1	magnification	now_8D_magnification, get_magnification, eos_dynamic_focus_amount_hw, eos_dynamic_focus_amount_shadow, eos_magnification_shadow, eos_magnification_limits_hw, and 5 more	Magnification code
@@ -75,8 +76,10 @@ offset	bytes	name	used by	meaning
 018B	1	val_82_bias_coarse	now_82_bias_coarse, get_now_82_bias_coarse (not used)	Last 82xx from another board
 018C	1	val_83_bias_fine	now_83_bias_fine, get_now_83_bias_fine (not used)	Last 83xx from another board
 018D	1	BEI_gain_relays	set_BEI_gain_relays, get_BEI_gain_relays, eos_BEI_gain_shadow, eos_shadow_switch_shadow, eos_BEI_gain_hw (not used), eos_shadow_switch_hw (not used)	Bits 0-2 gain relays, bit 7 shadow
-018E	2	contrast_SHADOW	set_gain, now_96_brightness, get_contrast, select_signal (not used)	Contrast of signal 04
-0190	2	brightness_SHADOW	set_brightness_by_signal, now_95_contrast, get_brightness, select_signal_shadow, select_signal (not used), old_brightness_word_unused (not used), and 1 more	Brightness of signal 04
+018E	2	contrast_SHADOW	set_gain, now_95_contrast, get_contrast, select_signal (not used)	Contrast of signal 04
+0190	2	brightness_SHADOW	set_brightness_by_signal, now_96_brightness, get_brightness, select_signal_shadow, select_signal (not used), old_brightness_word_unused (not used), and 1 more	Brightness of signal 04
+0192	128	table_now	dispatch_message	Far pointers for 80xx-9Fxx: the now_ routines, which take over the reported value
+0212	128	table_now_get		Far pointers to the matching get_ routines. Never used
 0292	2	sent_WD	report_working_distance	Last value sent as 3Fxx
 0294	2	OL_last_focus	save_OL_last_focus, get_OL_last_focus	Objective setting after the last focus
 0296	2	mag_last_focus	save_mag_last_focus, get_mag_last_focus	Magnification code at the last focus
@@ -89,7 +92,7 @@ offset	bytes	name	used by	meaning
 02A4	2	word_00_kV	rx_00_kV, get_rx_00_kV (not used)	Last 00xx
 02A6	2	word_01_filament	rx_01_filament, get_rx_01_filament (not used)	Last 01xx
 02A8	2	word_02_bias_coarse	rx_02_bias_coarse, get_rx_02_bias_coarse (not used)	Last 02xx
-02AA	2	word_03_bias_fine	rx_03_bias_fine, bias_start_values, get_rx_03_bias_fine (not used)	Last 03xx
+02AA	2	word_03_bias_fine	rx_03_bias_fine, get_rx_03_bias_fine (not used)	Last 03xx
 02AC	2	word_04_tilt_X	rx_04_tilt_X, get_rx_04_tilt_X (not used)	Last 04xx
 02AE	2	word_05_shift_X	rx_05_shift_X, get_rx_05_shift_X (not used)	Last 05xx
 02B0	2	word_06_tilt_Y	rx_06_tilt_Y, get_rx_06_tilt_Y (not used)	Last 06xx
@@ -156,7 +159,7 @@ offset	bytes	name	used by	meaning
 032E	2	st_47_kV_change	rx_47_kV_change, get_kV_change_state	Last 47xx
 0330	2	word_48_lens_reset	rx_48_lens_reset, get_rx_48_lens_reset (not used)	Last 48xx
 0332	2	word_49_focus_wobbler	rx_49_focus_wobbler, get_rx_49_focus_wobbler (not used)	Last 49xx
-0334	2	word_4A_dynamic_focus	rx_4A_dynamic_focus, get_scan_mode	Last 4Axx
+0334	2	word_4A_dynamic_focus	rx_4A_dynamic_focus, get_dynamic_focus_state	Last 4Axx
 0336	2	word_4B_scan_mode	rx_4B_scan_mode, get_rx_4B_scan_mode (not used)	Last 4Bxx
 0338	2	word_4C_image_move	rx_4C_image_move, get_rx_4C_image_move (not used)	Last 4Cxx
 033A	2	word_4D_AFC_sweep	rx_4D_AFC_sweep, get_rx_4D_AFC_sweep (not used)	Last 4Dxx
@@ -185,10 +188,10 @@ offset	bytes	name	used by	meaning
 0368	2	word_67_airlock_state	rx_67_airlock_state	Last 67xx
 036A	2	word_68_WD_raw	rx_68_WD_raw	Last 68xx
 036C	2	word_69_collector	rx_69_collector	Last 69xx
-036E	2	word_6B_line_data	rx_6B_line_data	Last 6Bxx
-0370	2	word_6C_6C	rx_6C_6C	Last 6Cxx
-0372	2	word_6D_6D	rx_6D_6D	Last 6Dxx
-0374	1	stig_method	set_stig_method	For 6E09
+036E	2	word_6A_6A	rx_6A_6A	Last 6Axx
+0370	2	word_6B_line_data	rx_6B_line_data	Last 6Bxx
+0372	2	word_6C_6C	rx_6C_6C	Last 6Cxx
+0374	1	word_6D_6D	rx_6D_6D	Last 6Dxx
 0376	2	word_6E_curves	cmd_6E	Last 6Exx
 0378	2	word_6F_version	cmd_6F_version	Last 6Fxx
 037A	2	word_80_kV	rx_80_kV, get_rx_80_kV	Last 80xx
@@ -212,11 +215,11 @@ offset	bytes	name	used by	meaning
 039E	2	word_91_AFC_align_X	rx_91_AFC_align_X, get_rx_91_AFC_align_X (not used)	Last 91xx
 03A0	2	word_92_AFC_align_Y	rx_92_AFC_align_Y, get_rx_92_AFC_align_Y (not used)	Last 92xx
 03A2	2	word_94_scan_rotation	rx_94_scan_rotation, get_rx_94_scan_rotation (not used)	Last 94xx
-03A4	2	word_96_other	rx_96_brightness, get_rx_96_brightness (not used)	Last 96xx
-03A6	2	word_96_brightness	rx_96_brightness, get_rx_96_brightness (not used)	Last 96xx
-03A8	8	word_96_by_signal	rx_96_brightness, get_rx_96_brightness (not used)	9600 for each kind of signal
-03AE	10	word_95_by_signal	rx_95_contrast, get_rx_95_contrast (not used)	9500 for each kind of signal
-03B0	2	word_95_contrast	rx_95_contrast, get_rx_95_contrast (not used)	Last 95xx
+03A4	2	word_95_by_signal	rx_95_contrast, get_rx_95_contrast (not used)	Last 95xx, one word for SEI. The words for TOPO, COMPO, SHADOW and others follow
+03A6	2	word_95_TOPO	rx_95_contrast, get_rx_95_contrast (not used)	Last 95xx with TOPO
+03A8	8	word_95_other_signals	rx_95_contrast, get_rx_95_contrast (not used)	Last 95xx with COMPO, SHADOW and other signals
+03AE	10	word_96_by_signal	rx_96_brightness, get_rx_96_brightness (not used)	Last 96xx: SEI, TOPO, COMPO, SHADOW, others
+03B0	2	word_96_TOPO	rx_96_brightness, get_rx_96_brightness (not used)	Last 96xx with TOPO
 03B8	2	word_97_shadow_contrast	rx_97_shadow_contrast, get_rx_97_shadow_contrast (not used)	Last 97xx
 03BA	2	word_98_COMPO_brightness	rx_98_COMPO_brightness, get_rx_98_COMPO_brightness (not used)	Last 98xx
 03BC	2	word_99_area_X	rx_99_area_X, get_rx_99_area_X (not used)	Last 99xx
@@ -228,6 +231,10 @@ offset	bytes	name	used by	meaning
 03C8	2	word_7204_line_scan	rx_72_line_scan_speed, get_line_scan_speed	Low byte: speed 0 or 1. High byte: number of lines, 0 = without end
 03CA	2	word_72_other	get_rx_72_other (not used)	Never set
 03CC	2	st_78_zsensor_type	rx_78_stage_type, get_rx_78_stage_type	Last 78xx
+03CE	640	table_rx	dispatch_message	Far pointers: routine for each message 00-9F
+064E	476	table_rx_get		Far pointers to the matching get_ routines. Never used
+082A	40	table_1F	get_message	Far pointers for 1F00-1F09
+0852	64	table_1E	get_message	Far pointers for 1E00-1E0F of the EOS code
 0892	1	z_dac_offset	store_zsensor_offset, get_zsensor_offset	A/D offset for the Z sensor
 0893	1	z_dac_gain	store_zsensor_gain, get_zsensor_gain	A/D gain for the Z sensor
 0894	1	video_dac_offset	store_video_offset, get_video_offset	A/D offset for the video
@@ -279,16 +286,19 @@ offset	bytes	name	used by	meaning
 09E6	4	zsensor_now	main	Z sensor distance of the main loop
 0A2E	64	bus_reply	request_io_bus, release_io_bus	The same message as words
 0A6E	40	chain_message	after_kv_change, wait_beam_on	Message buffer while a chain waits for 4702
-0AE6	768	sweep_table	scan_AFC_all, scan_OL_all, scan_AFC_until_peak, set_best_AFC, set_best_OL, set_targets_PMT2, and 9 more	128 entries of 6 bytes: score, setting
-0DE6	384	curve_AFC_full	set_targets_TOPO, clear_focus_curves	Scores of the full coil sweep
-0FEA	384	curve_AFC_medium	set_targets_COMPO, clear_focus_curves, rx_96_brightness, rx_95_contrast, eos_image_shift_X_hw (not used), eos_image_shift_X_shadow (not used), and 1 more	Scores of the medium coil sweep
-11EA	384	curve_AFC_fine	set_targets_other, clear_focus_curves	Scores of the fine coil sweep
-13EA	128	curve_AFC_finest	set_targets, clear_focus_curves	Scores of the finest coil sweep
+0A96	80	sharpness_20	sharpness_20_times_unused (not used), sharpness_once_unused (not used)	20 sharpness scores of a routine that is not used
+0AE6	768	sweep_table	scan_AFC_all, scan_OL_all, scan_AFC_until_peak, set_best_AFC, set_best_OL, and 9 more	128 entries of 6 bytes: score, setting
+0DE6	384	curve_AFC_full	clear_focus_curves	Scores of the full coil sweep
+0FEA	384	curve_AFC_medium	clear_focus_curves, and 1 more	Scores of the medium coil sweep
+11EA	384	curve_AFC_fine	clear_focus_curves	Scores of the fine coil sweep
+13EA	128	curve_AFC_finest	clear_focus_curves	Scores of the finest coil sweep
 146A	6	average_parts	average_level	Work area of average_level
 1470	6	distance_parts	mean_distance_from_zero	Work area of mean_distance_from_zero
 1476	12	swing_parts	mean_peak_to_peak, peak_to_peak_while_sampling (not used)	Work area of mean_peak_to_peak
 1482	34	acb_work	bisect_brightness_BEI, bisect_brightness, acb_already_good, bisect_contrast (not used)	Work areas of the contrast and brightness searches: sum, setting
-14E6	64	load_message	wait_load_current, cmd_1E_service	Message buffer of wait_load_current
+14E6	64	load_message	wait_load_current	Message buffer of wait_load_current
+1526	3072	curve_brightness	step_brightness_down_to_target, step_brightness, step_COMPO_brightness, step_COMPO_brightness_b, step_COMPO_brightness_down_a_unused (not used), step_COMPO_brightness_up_a_unused (not used), and 2 more	512 entries of 6 bytes: average, brightness setting
+2126	3072	curve_contrast	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, step_contrast_to_average, step_contrast_to_peak, and 7 more	512 entries of 6 bytes: average or swing, contrast setting
 2D26	400	block_swings	mean_peak_to_peak, sum_of_block_swings (not used), peak_to_peak_while_sampling (not used)	Peak-to-peak of each block of samples
 2EB6	512	curve_stig	stig_grid, stig_grid_with_arguments (not used)	Scores of the 36 points
 3366	2048	stig_points	pick_best_stig, stig_grid, stig_grid_with_arguments (not used)	Score, X, Y of the 36 stigmator points
@@ -320,6 +330,8 @@ offset	bytes	name	used by	meaning
 46FC	20	BEI_levels_2	cmd_1C_BEI_tables	Second copy of 1C0C-1C15
 4710	24	four_readings	measure_swing_4, measure_average_4	For 1E0F
 4728	2	video_zero	set_video_zero, get_video_zero	Average of the grounded input
+472A	112	stig_start_X	set_stig_default, stig_default_for_kV_WD	Stigmator start table, X: 8 kV ranges x 7 distance ranges, from 1F06
+479A	112	stig_start_Y	set_stig_default, stig_default_for_kV_WD	The same for Y
 480A	10	AFC_align_table_X	store_AFC_alignment_default	Second copy of table 1F03, coil alignment by kV and distance. Written, never read: AFC_align_table is the one in use
 4814	10	AFC_align_table_Y	store_AFC_alignment_default	The same for Y
 481E	2	AFC_align_last_X	store_AFC_alignment_default	Last entry received with 1F03. Written, never read
@@ -333,9 +345,12 @@ offset	bytes	name	used by	meaning
 4EB4	14	dump_AFC_medium	get_focus_curve_AFC_medium, keep_focus_curve (not used)	Record: first, last, step, points, setting, curve
 4EC2	14	dump_AFC_medium_b	get_focus_curve_AFC_medium_b_unused (not used), keep_focus_curve (not used)	Record
 4ED0	14	dump_last	get_result, keep_focus_curve (not used)	Record
+4EDE	128	dump_buffer_1	dump_curve_last	64 words for the dump of the last curve
+4F5E	128	dump_buffer_2	dump_curve_last	The same
+4FDE	128	dump_buffer_3	dump_curve_last	The same
 505E	40	line_message	line_scan_block, send_line_test_pattern (not used)	6B, line, block, 16 samples
 5086	2	line_message_index	line_scan_block	Next word in line_message
-5088	310	z_bins	send_BEI_gain, store_z_bin, offset_for_distance, svc_1E14_z_table	Offsets that gave 18 to 22 mm
+5088	310	z_bins	store_z_bin, offset_for_distance, svc_1E14_z_table	Offsets that gave 18 to 22 mm
 5278	6	z_result	svc_1E14_z_table, svc_1E14_z_check	Distance, offset, gain
 527E	4	video_result	svc_1E13_video_offset	Reference, offset, gain
 52C2	2	bias_wait	set_kV_and_wait_4702, bias_coarse_search, bias_fine_search	Counter of the waits in 1E10
@@ -349,10 +364,10 @@ offset	bytes	name	used by	meaning
 53C4	48	scan_table_1E0B	svc_1E0B_scan_table_shadow, write_scan_fine_tables_hw, svc_1E0B_scan_table_hw (not used)	EOS copy, 1E0B
 53F4	224	stig_table	svc_1F06_stig_table_shadow, eos_stig_rotation_hw, eos_stig_rotation_shadow, svc_1F06_stig_table_hw (not used)	1F06: 8 kV ranges x 7 distances, X and Y
 54D4	18	AFC_align_table	svc_1F03_AFC_alignment_shadow, eos_AFC_alignment_hw, eos_AFC_alignment_shadow, svc_1F03_AFC_alignment_hw (not used)	1F03
-54E6	4	scan_offsets_1E00		1E00
-54EA	4	scan_offsets_1E02		1E02
-54EE	4	scan_offsets_1E01		1E01
-54F2	4	scan_offsets_1E03		1E03
+54E6	4	scan_offsets_1E00	write_scan_offsets_hw, svc_1E00_scan_offset_shadow, svc_1E00_scan_offset_hw (not used)	1E00
+54EA	4	scan_offsets_1E02	write_scan_offsets_hw, svc_1E02_scan_offset_shadow, svc_1E02_scan_offset_hw (not used)	1E02
+54EE	4	scan_offsets_1E01	write_scan_offsets_hw, svc_1E01_scan_offset_shadow, svc_1E01_scan_offset_hw (not used)	1E01
+54F2	4	scan_offsets_1E03	write_scan_offsets_hw, svc_1E03_scan_offset_shadow, svc_1E03_scan_offset_hw (not used)	1E03
 54F6	2	focus_distance	update_focus_distance, calc_focus_distance, store_focus_distance, get_focus_distance, eos_AFC_alignment_hw, eos_AFC_alignment_shadow, and 8 more	Focus distance from the lens current, 0.1 mm
 54F8	1	scan_range	write_scan_fine_tables_hw, write_scan_offsets_hw, eos_magnification_limits_hw, eos_magnification_limits_shadow, set_scan_width_EOS_copy (not used), get_scan_range (not used)	EOS copy: range relay for the magnification
 54FA	4	scan_widths	update_focus_distance, eos_lens_currents_hw, eos_lens_currents_shadow, get_scan_widths (not used)	EOS copy: scan width X and Y

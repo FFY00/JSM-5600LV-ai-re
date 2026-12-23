@@ -274,8 +274,8 @@ undefined2 auto_nothing(void)
 /* ==== E079C E079:000C restore_dynamic_focus */
 void restore_dynamic_focus(void)
  
- uVar1 = get_scan_mode();
- if ((uVar1 == 1) || (uVar1 = get_scan_mode(), uVar1 == 4)) {
+ uVar1 = get_dynamic_focus_state();
+ if ((uVar1 == 1) || (uVar1 = get_dynamic_focus_state(), uVar1 == 4)) {
   eos_dynamic_focus_onoff_hw('\x01');
   return; }
  return;
@@ -2737,7 +2737,7 @@ void send_contrast_brightness(void)
  while (local_3 != '\0') {
   uVar1 = get_contrast();
   local_3 = send_2_words(0,(char)uVar1); }
- sent_brightness = get_contrast();
+ sent_contrast = get_contrast();
  local_3 = -1;
  while (local_3 != '\0') {
   uVar1 = get_brightness();
@@ -4891,8 +4891,8 @@ undefined2 now_93_none(void)
 void now_94_scan_rotation(undefined2 param_1,undefined2 param_2)
  scan_rotation_deg = param_2;
  return;
-/* ==== E97FA E962:01DA now_96_brightness */
-void now_96_brightness(undefined2 param_1,undefined2 param_2)
+/* ==== E97FA E962:01DA now_95_contrast */
+void now_95_contrast(undefined2 param_1,undefined2 param_2)
  
  uVar1 = get_signal();
  if (uVar1 < 0x16) {
@@ -4912,8 +4912,8 @@ void now_96_brightness(undefined2 param_1,undefined2 param_2)
    return; } }
  contrast = param_2;
  return;
-/* ==== E9886 E962:0266 now_95_contrast */
-void now_95_contrast(undefined2 param_1,undefined2 param_2)
+/* ==== E9886 E962:0266 now_96_brightness */
+void now_96_brightness(undefined2 param_1,undefined2 param_2)
  
  uVar1 = get_signal();
  if (uVar1 < 0x16) {
@@ -6711,21 +6711,21 @@ void rx_68_WD_raw(undefined2 param_1)
 void rx_69_collector(undefined2 param_1)
  word_69_collector = param_1;
  return;
-/* ==== EC5DE EB8E:0CFE rx_6B_line_data */
+/* ==== EC5DE EB8E:0CFE rx_6A_6A */
+void rx_6A_6A(undefined2 param_1)
+ word_6A_6A = param_1;
+ return;
+/* ==== EC5F0 EB8E:0D10 rx_6B_line_data */
 void rx_6B_line_data(undefined2 param_1)
  word_6B_line_data = param_1;
  return;
-/* ==== EC5F0 EB8E:0D10 rx_6C_6C */
+/* ==== EC602 EB8E:0D22 rx_6C_6C */
 void rx_6C_6C(undefined2 param_1)
  word_6C_6C = param_1;
  return;
-/* ==== EC602 EB8E:0D22 rx_6D_6D */
+/* ==== EC614 EB8E:0D34 rx_6D_6D */
 void rx_6D_6D(undefined2 param_1)
  word_6D_6D = param_1;
- return;
-/* ==== EC614 EB8E:0D34 set_stig_method */
-void set_stig_method(undefined2 param_1)
- stig_method = param_1;
  return;
 /* ==== EC626 EB8E:0D46 cmd_6E */
 void cmd_6E(undefined2 param_1)
@@ -6901,18 +6901,18 @@ void rx_94_scan_rotation(int param_1,uint param_2)
  word_94_scan_rotation = param_2;
  eos_scan_rotation_shadow(param_1,param_2);
  return;
-/* ==== EC98C EB8E:10AC rx_96_brightness */
-void rx_96_brightness(undefined2 param_1,undefined2 param_2)
+/* ==== EC98C EB8E:10AC rx_95_contrast */
+void rx_95_contrast(undefined2 param_1,undefined2 param_2)
  
  uVar1 = get_signal();
  if (uVar1 < 0x16) {
           /* WARNING: Switch is manually overridden */
   switch((undefined4)*(u16 *)(uVar1 * 2 + 0x10d1)) {
   case 0xec9df:
-   word_96_brightness = param_2;
+   word_95_TOPO = param_2;
    return;
   case 0xec9ea:
-   word_96_by_signal = param_2;
+   word_95_other_signals = param_2;
    return;
   case 0xec9f5:
    word_96_by_signal_p2 = param_2;
@@ -6920,17 +6920,17 @@ void rx_96_brightness(undefined2 param_1,undefined2 param_2)
   case 0xeca00:
    word_96_by_signal_p4 = param_2;
    return; } }
- word_96_other = param_2;
+ word_95_by_signal = param_2;
  return;
-/* ==== ECA16 EB8E:1136 rx_95_contrast */
-void rx_95_contrast(undefined2 param_1,undefined2 param_2)
+/* ==== ECA16 EB8E:1136 rx_96_brightness */
+void rx_96_brightness(undefined2 param_1,undefined2 param_2)
  
  uVar1 = get_signal();
  if (uVar1 < 0x16) {
           /* WARNING: Switch is manually overridden */
   switch((undefined4)*(u16 *)(uVar1 * 2 + 0x115b)) {
   case 0xeca69:
-   word_95_contrast = param_2;
+   word_96_TOPO = param_2;
    return;
   case 0xeca74:
    word_95_by_signal_p4 = param_2;
@@ -6941,7 +6941,7 @@ void rx_95_contrast(undefined2 param_1,undefined2 param_2)
   case 0xeca8a:
    word_95_by_signal_p8 = param_2;
    return; } }
- word_95_by_signal = param_2;
+ word_96_by_signal = param_2;
  return;
 /* ==== ECAA0 EB8E:11C0 rx_97_shadow_contrast */
 void rx_97_shadow_contrast(undefined2 param_1,int param_2)
@@ -7159,8 +7159,8 @@ uint get_rx_48_lens_reset(void)
 /* ==== ECEE2 EB8E:1602 get_rx_49_focus_wobbler */
 uint get_rx_49_focus_wobbler(void)
  return word_49_focus_wobbler & 0xff;
-/* ==== ECEF4 EB8E:1614 get_scan_mode */
-uint get_scan_mode(void)
+/* ==== ECEF4 EB8E:1614 get_dynamic_focus_state */
+uint get_dynamic_focus_state(void)
  return word_4A_dynamic_focus & 0xf;
 /* ==== ECF06 EB8E:1626 get_rx_4B_scan_mode */
 uint get_rx_4B_scan_mode(void)
@@ -7360,26 +7360,26 @@ undefined2 empty_ED350(void)
 /* ==== ED35E EB8E:1A7E get_rx_94_scan_rotation */
 undefined2 get_rx_94_scan_rotation(void)
  return word_94_scan_rotation;
-/* ==== ED36E EB8E:1A8E get_rx_96_brightness */
-undefined2 get_rx_96_brightness(void)
+/* ==== ED36E EB8E:1A8E get_rx_95_contrast */
+undefined2 get_rx_95_contrast(void)
           /* WARNING: Switch is manually overridden */
  switch(0xe7f0a) {
  case 0xed3bb:
-  return word_96_brightness;
+  return word_95_TOPO;
  case 0xed3c3:
-  return word_96_by_signal;
+  return word_95_other_signals;
  case 0xed3cb:
   return word_96_by_signal_p2;
  case 0xed3d3:
   return word_96_by_signal_p4;
  case 0xed3db:
-  return word_96_other; }
-/* ==== ED3E4 EB8E:1B04 get_rx_95_contrast */
-undefined2 get_rx_95_contrast(void)
+  return word_95_by_signal; }
+/* ==== ED3E4 EB8E:1B04 get_rx_96_brightness */
+undefined2 get_rx_96_brightness(void)
           /* WARNING: Switch is manually overridden */
  switch(0xe2009) {
  case 0xed431:
-  return word_95_contrast;
+  return word_96_TOPO;
  case 0xed439:
   return word_95_by_signal_p4;
  case 0xed441:
@@ -7387,7 +7387,7 @@ undefined2 get_rx_95_contrast(void)
  case 0xed449:
   return word_95_by_signal_p8;
  case 0xed451:
-  return word_95_by_signal; }
+  return word_96_by_signal; }
 /* ==== ED45A EB8E:1B7A get_rx_97_shadow_contrast */
 undefined2 get_rx_97_shadow_contrast(void)
  return word_97_shadow_contrast;

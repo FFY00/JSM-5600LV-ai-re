@@ -41,7 +41,7 @@ E079C	E079:000C	restore_dynamic_focus	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5
 E07C8	E079:0038	auto_scan_pass_AC_unused	no		One pass of the AUTO scan, AC coupled	dead code
 E07F2	E079:0062	auto_scan_pass_DC_unused	no		One pass of the AUTO scan, DC coupled	dead code
 E0838	E079:00A8	scan_loop_test_unused	no		Repeats AUTO scans until 3600 arrives, 16xx sets the brightness. A bench test	dead code
-E08E2	E079:0152	run_auto_function	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, after_kv_change, wait_beam_on, and 3 more	Calls one of nine functions through the table at 0014	active
+E08E2	E079:0152	run_auto_function	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, after_kv_change, wait_beam_on, and 3 more	Calls one of nine functions through the table at 0012	active
 E0914	E079:0184	set_AFC_800_a_unused	no		Fine focus coil to 800	dead code
 E092C	E079:019C	set_AFC_FFF_unused	no		Fine focus coil to FFF	dead code
 E0944	E079:01B4	set_AFC_800_b_unused	no		Fine focus coil to 800	dead code
@@ -71,7 +71,7 @@ E137C	E079:0BEC	set_contrast_to_average_old_unused	no		Brightness to a stored va
 E13E0	E079:0C50	cmd_5401_copy	no		Copy of cmd_5401	dead code
 E202A	E143:0BFA	WD_to_raw_unused	no		Objective setting for the working distance, scaled by 100	dead code
 E2186	E143:0D56	set_scan_width_EOS_copy	no		Scan width for magnification and distance. EOS code	dead code
-E23C6	E143:0F96	update_focus_distance	yes	set_OL	Working distance from the lens current, by halving the table 020E. Then the settings that follow from it	active
+E23C6	E143:0F96	update_focus_distance	yes	set_OL	Working distance from the lens current, by halving the table 0206. Then the settings that follow from it	active
 E2454	E143:1024	set_OL	yes	focus_from_WD, move_AFC_offset_into_OL, scan_OL_all, sweep_OL_wide, sweep_OL, set_best_OL, and 16 more	Objective, coarse	active
 E24A8	E143:1078	set_OL_fine	yes	OL_sweep_C0, OL_sweep_20	Objective, fine	active
 E24D4	E143:10A4	empty_E24D4	no		Empty	dead code
@@ -200,7 +200,7 @@ E6DEB	E405:2D9B	full_brightness	yes	fine_contrast, acb_mode1, acb_standard	Brigh
 E6E4F	E405:2DFF	full_contrast	yes	acb_mode1, acb_standard	Contrast, whole range	active
 E6EB1	E405:2E61	set_flag_unused_b	no		Sets a flag that nothing needs	dead code
 E6EC3	E405:2E73	clear_flag_unused_b	no		Clears a flag that nothing needs	dead code
-E6ED4	E405:2E84	get_flag_unused_b	no		Returns flag 018E	dead code
+E6ED4	E405:2E84	get_flag_unused_b	no		Returns flag 0144	dead code
 E6EE3	E405:2E93	acb_already_good	yes	acb_standard, quick_contrast_if_needed	1 if average and peak-to-peak are near their targets	active
 E70AB	E405:305B	acb_mode2	yes	auto_contrast_brightness	Contrast and brightness, mode 2	active
 E70D5	E405:3085	acb_mode1	yes	auto_contrast_brightness	Contrast and brightness, mode 1	active
@@ -218,7 +218,7 @@ E74F8	E721:02E8	stig_grid	yes	auto_stig_grid	Sharpness at 6 x 6 settings	active
 E75F6	E721:03E6	auto_stig_grid	yes	auto_stig_plain, auto_stig_SEI	6 x 6 grid around the table value, step 40	active
 E7688	E721:0478	set_flag_unused_c	no		Sets a flag that nothing needs	dead code
 E769A	E721:048A	clear_flag_unused_c	no		Clears a flag that nothing needs	dead code
-E76AC	E721:049C	get_flag_unused_c	no		Returns flag 0192	dead code
+E76AC	E721:049C	get_flag_unused_c	no		Returns flag 0146	dead code
 E76BC	E721:04AC	auto_stig_plain	yes	auto_stigmator	Stigmator grid without contrast check, for signals other than SEI	active
 E76D0	E721:04C0	auto_stig_SEI	yes	auto_stigmator	Quick contrast if needed, stigmator grid, contrast back	active
 E7724	E721:0514	auto_stigmator	yes	function 4, chain_stig, chain_focus_stig_fine, chain_focus_stig	Chooses the stigmator function by signal	active
@@ -266,8 +266,8 @@ E97B8	E962:0198	now_91_AFC_align_X	yes	message 91xx (value)	Message 91xx: stores
 E97CA	E962:01AA	now_92_AFC_align_Y	yes	message 92xx (value)	Message 92xx: stores the value that the board reports	active
 E97DC	E962:01BC	now_93_none	yes	message 93xx (value)	Message 93xx: stores the value that the board reports	active
 E97E8	E962:01C8	now_94_scan_rotation	yes	message 94xx (value)	Message 94xx: stores the value that the board reports	active
-E97FA	E962:01DA	now_96_brightness	yes	message 95xx (value)	Message 96xx: stores the value that the board reports	active
-E9886	E962:0266	now_95_contrast	yes	message 96xx (value)	Message 95xx: stores the value that the board reports	active
+E97FA	E962:01DA	now_95_contrast	yes	message 95xx	Message 95xx: stores the value that the board reports	active
+E9886	E962:0266	now_96_brightness	yes	message 96xx	Message 96xx: stores the value that the board reports	active
 E9912	E962:02F2	now_97_shadow_contrast	yes	message 97xx (value)	Message 97xx: stores the value that the board reports	active
 E9924	E962:0304	now_98_COMPO_brightness	yes	message 98xx (value)	Message 98xx: stores the value that the board reports	active
 E9936	E962:0316	now_99_area_X	yes	message 99xx (value)	Message 99xx: stores the value that the board reports	active
@@ -370,7 +370,7 @@ EB16E	E9FC:11AE	afd_medium	yes	afd_AFC_then_medium, afd_secondary, auto_focus_BE
 EB1D0	E9FC:1210	afd_AFC_then_medium	yes	afd_secondary, auto_focus_BEI_a, auto_focus_BEI_b, afd_old_sequence	Loop, medium and fine sweeps	active
 EB1E4	E9FC:1224	move_OL_and_AFC_again	yes	afd_medium	Coil offset into the objective, medium search again	active
 EB22E	E9FC:126E	afd_full_by_mag	yes	afd_secondary, auto_focus_BEI_a, auto_focus_BEI_b, get_stig_method	Chooses the objective sweep by magnification and distance	active
-EB2D8	E9FC:1318	afd_level_by_WD_unused	no		Stores a level at 02F1 that nothing uses	dead code
+EB2D8	E9FC:1318	afd_level_by_WD_unused	no		Stores a level at 02A1 that nothing uses	dead code
 EB32A	E9FC:136A	get_unused_level	yes	dump_focus_curves	Reads a level that no used routine sets: always 0	active
 EB33A	E9FC:137A	set_kV_run_pending	no		Never called, so the flag below stays 0	dead code
 EB34C	E9FC:138C	clear_kV_run_pending	yes	cmd_5201_acb, cmd_5401_asd	Clears the flag that is never set	active
@@ -488,10 +488,10 @@ EC596	EB8E:0CB6	rx_66_66	yes	message 66xx	Message 66xx: stores the word	active
 EC5A8	EB8E:0CC8	rx_67_airlock_state	yes	message 67xx	Message 67xx: stores the word	active
 EC5BA	EB8E:0CDA	rx_68_WD_raw	yes	message 68xx	Message 68xx: stores the word	active
 EC5CC	EB8E:0CEC	rx_69_collector	yes	message 69xx	Message 69xx: stores the word	active
-EC5DE	EB8E:0CFE	rx_6B_line_data	yes	message 6Axx	Message 6Bxx: stores the word	active
-EC5F0	EB8E:0D10	rx_6C_6C	yes	message 6Bxx	Message 6Cxx: stores the word	active
-EC602	EB8E:0D22	rx_6D_6D	yes	message 6Cxx	Message 6Dxx: stores the word	active
-EC614	EB8E:0D34	set_stig_method	yes	message 6Dxx	Number of the stigmator method, for 6E09	active
+EC5DE	EB8E:0CFE	rx_6A_6A	yes	message 6Axx	Message 6Axx: stores the word. This version does nothing with it	active
+EC5F0	EB8E:0D10	rx_6B_line_data	yes	message 6Bxx	Message 6Bxx: stores the word	active
+EC602	EB8E:0D22	rx_6C_6C	yes	message 6Cxx	Message 6Cxx: stores the word	active
+EC614	EB8E:0D34	rx_6D_6D	yes	message 6Dxx	Message 6Dxx: stores the word	active
 EC626	EB8E:0D46	cmd_6E	yes	message 6Exx	6Exx: 6E08 only here, sends the focus curves	active
 EC656	EB8E:0D76	cmd_6F_version	yes	message 6Fxx	6Fxx: version	active
 EC694	EB8E:0DB4	rx_70_70	yes	message 70xx	Message 70xx: stores the word	active
@@ -531,8 +531,8 @@ EC93C	EB8E:105C	rx_91_AFC_align_X	yes	message 91xx	Message 91xx: stores the word
 EC94E	EB8E:106E	rx_92_AFC_align_Y	yes	message 92xx	Message 92xx: stores the word	active
 EC960	EB8E:1080	rx_93_none	yes	message 93xx	Message 93xx: stores the word	active
 EC96C	EB8E:108C	rx_94_scan_rotation	yes	message 94xx	Message 94xx: stores the word	active
-EC98C	EB8E:10AC	rx_96_brightness	yes	message 95xx	Message 96xx: stores the word	active
-ECA16	EB8E:1136	rx_95_contrast	yes	message 96xx	Message 95xx: stores the word	active
+EC98C	EB8E:10AC	rx_95_contrast	yes	message 95xx	Message 95xx: stores the word	active
+ECA16	EB8E:1136	rx_96_brightness	yes	message 96xx	Message 96xx: stores the word	active
 ECAA0	EB8E:11C0	rx_97_shadow_contrast	yes	message 97xx	Message 97xx: stores the word	active
 ECB52	EB8E:1272	rx_98_COMPO_brightness	yes	message 98xx	Message 98xx: stores the word	active
 ECB64	EB8E:1284	rx_99_area_X	yes	message 99xx	Message 99xx: stores the word	active
@@ -587,7 +587,7 @@ ECEAC	EB8E:15CC	get_rx_46_airlock_vent	no		Returns the last 46xx	dead code
 ECEBE	EB8E:15DE	get_kV_change_state	yes	auto_allowed	Returns kV change state	active
 ECED0	EB8E:15F0	get_rx_48_lens_reset	no		Returns the last 48xx	dead code
 ECEE2	EB8E:1602	get_rx_49_focus_wobbler	no		Returns the last 49xx	dead code
-ECEF4	EB8E:1614	get_scan_mode	yes	restore_dynamic_focus	Returns scan mode	active
+ECEF4	EB8E:1614	get_dynamic_focus_state	yes	restore_dynamic_focus	Returns 2 or 4 of the last 4Axx: dynamic focus off or on	active
 ECF06	EB8E:1626	get_rx_4B_scan_mode	no		Returns the last 4Bxx	dead code
 ECF18	EB8E:1638	get_rx_4C_image_move	no		Returns the last 4Cxx	dead code
 ECF2A	EB8E:164A	get_rx_4D_AFC_sweep	no		Returns the last 4Dxx	dead code
@@ -654,8 +654,8 @@ ED32C	EB8E:1A4C	get_rx_91_AFC_align_X	no		Returns the last 91xx	dead code
 ED33E	EB8E:1A5E	get_rx_92_AFC_align_Y	no		Returns the last 92xx	dead code
 ED350	EB8E:1A70	empty_ED350	no		Returns 0	dead code
 ED35E	EB8E:1A7E	get_rx_94_scan_rotation	no		Returns the last 94xx	dead code
-ED36E	EB8E:1A8E	get_rx_96_brightness	no		Returns the last 96xx	dead code
-ED3E4	EB8E:1B04	get_rx_95_contrast	no		Returns the last 95xx	dead code
+ED36E	EB8E:1A8E	get_rx_95_contrast	no		Returns the last 95xx	dead code
+ED3E4	EB8E:1B04	get_rx_96_brightness	no		Returns the last 96xx	dead code
 ED45A	EB8E:1B7A	get_rx_97_shadow_contrast	no		Returns the last 97xx	dead code
 ED46A	EB8E:1B8A	get_shadow_level	yes	set_COMPO_brightness_gain	Row 0 to 9 of the shadow contrast	active
 ED47C	EB8E:1B9C	get_rx_98_COMPO_brightness	no		Returns the last 98xx	dead code
@@ -718,7 +718,7 @@ EE024	ED62:0A04	scan_until_1E20	no		Scans until 1E20 comes. Test loop	dead code
 EE09A	EE09:000A	set_timeout_left	yes	isr_timer0_countdown, start_timeout, stig_X_wobble, stig_Y_wobble	Sets the time-out counter	active
 EE0AC	EE09:001C	timeout_running	yes	isr_timer0_countdown, after_kv_change, wait_beam_on, set_kV_and_wait_4702, stig_X_wobble, stig_Y_wobble	Reads the time-out counter	active
 EE0BC	EE09:002C	start_timeout	yes	after_kv_change, wait_beam_on, cmd_1E_service, set_kV_and_wait_4702	Installs the time-out interrupt	active
-EE100	EE09:0070	start_timer0_reports	yes	after_kv_change, wait_beam_on, svc_1E07_reports, set_kV_and_wait_4702	Timer 0 interrupt every 10 ms for the 1E87 and 4B reports	active
+EE100	EE09:0070	start_timer0_reports	yes	after_kv_change, wait_beam_on, svc_1E07_reports, set_kV_and_wait_4702	Runs the given routine every 10 ms from timer 0. Used for the 1E87 reports and for time limits	active
 EE13C	EE09:00AC	stop_timeout	yes	isr_timer0_countdown, after_kv_change, wait_beam_on, cmd_1E_service, svc_1E07_reports, set_kV_and_wait_4702, and 2 more	Removes it	active
 EE15F	EE09:00CF	start_timer1_reports	yes	rx_4B_scan_mode	Timer 1 interrupt for contrast and brightness reports	active
 EE19B	EE09:010B	stop_timer1_reports	yes	rx_4B_scan_mode	Stops the 4B reports	active
@@ -730,14 +730,14 @@ EE3D4	EE1B:0224	idle_contrast	yes	main	Contrast measurement of the main loop	act
 EE424	EE1B:0274	idle_brightness	yes	main	Brightness measurement of the main loop	active
 EE474	EE1B:02C4	get_idle_contrast	no		Returns idle contrast	dead code
 EE484	EE1B:02D4	idle_brightness_level_old	no		Not used	dead code
-EE4EC	EE1B:033C	idle_brightness_level	yes	report_contrast_brightness	Average as a level F8 to 08 by the table 091C	active
-EE62E	EE1B:047E	idle_contrast_level	yes	report_contrast_brightness	Contrast as a level F8 to 08 by the table 08F6	active
+EE4EC	EE1B:033C	idle_brightness_level	yes	report_contrast_brightness	Average as a level F8 to 08 by the table 08C2	active
+EE62E	EE1B:047E	idle_contrast_level	yes	report_contrast_brightness	Contrast as a level F8 to 08 by the table 089C	active
 EE766	EE1B:05B6	sub_min_0_b	yes	build_brightness_levels	a - b, not below 0	active
 EE78A	EE1B:05DA	add_max_FF	yes	build_brightness_levels	a + b, not above FF	active
 EE7AC	EE1B:05FC	add_max_80	yes	build_contrast_levels	a + b, not above 80	active
 EE7CE	EE1B:061E	sub_min_1	yes	build_contrast_levels	a - b, not below 1	active
-EE7F6	EE1B:0646	build_brightness_levels	yes	svc_1E0C_report_scale	The 19 thresholds at 091C, moved by 0B for each step	active
-EEA46	EE1B:0896	build_contrast_levels	yes	svc_1E0C_report_scale	The 19 thresholds at 08F6, moved by 2 for each step	active
+EE7F6	EE1B:0646	build_brightness_levels	yes	svc_1E0C_report_scale	The 19 thresholds at 08C2, moved by 0B for each step	active
+EEA46	EE1B:0896	build_contrast_levels	yes	svc_1E0C_report_scale	The 19 thresholds at 089C, moved by 2 for each step	active
 EEC92	EE1B:0AE2	svc_1E0C_report_scale	yes	cmd_1E_service	1E0C: shifts the nine limits of the 4B report	active
 EED04	EE1B:0B54	get_report_scale	no		Returns report scale	dead code
 EED14	EE1B:0B64	AFC_sweep_by_mag_unused	no	afd_AFC_by_mag_unused	Coil sweep whose width follows the magnification	dead code
@@ -894,7 +894,7 @@ F524C	F521:003C	svc_1E04_WD_zero	yes	message 1E04	Lens current offset for the wo
 F5282	F528:0002	calc_focus_distance_hw	no	write_1E04_WD_zero, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, eos_kV_hw, eos_lens_reset_hw	Distance from the lens current, with hardware writes	dead code
 F5306	F528:0086	calc_focus_distance_b	no		Not used	dead code
 F5371	F528:00F1	calc_focus_distance_c	no	svc_1F09_OL_WD_hw	EOS copy: focus distance from the lens current	dead code
-F53DC	F528:015C	calc_focus_distance	yes	now_80_kV, now_89_OL, rx_80_kV, rx_89_OL, svc_1E04_WD_zero, tbl_1F09_OL_WD, and 3 more	Distance from the lens current by halving table 020E, in 0.1 mm. No hardware writes	active
+F53DC	F528:015C	calc_focus_distance	yes	now_80_kV, now_89_OL, rx_80_kV, rx_89_OL, svc_1E04_WD_zero, tbl_1F09_OL_WD, and 3 more	Distance from the lens current by halving table 0206, in 0.1 mm. No hardware writes	active
 F5460	F528:01E0	calc_focus_distance_d	no		Not used	dead code
 F54CB	F528:024B	calc_focus_distance_e	yes	tbl_1F09_OL_WD	EOS copy: the same	active
 F5536	F553:0006	write_scan_fine_tables_hw	yes	update_focus_distance, set_OL, set_scan_mode_hw, calc_focus_distance_hw, svc_1F09_OL_WD_hw, eos_image_shift_X_hw, and 2 more	EOS copy, writes to the boards: raster size and position, CH 8C, 8D, 90, 91, from the 1E08 to 1E0B tables. Used in every pass and objective step	active

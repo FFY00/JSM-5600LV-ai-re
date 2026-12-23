@@ -1323,10 +1323,10 @@ restore_dynamic_focus:
   E07D:001B  1e             push ds
   E07D:001C  b84000         mov ax, 0x40
   E07D:001F  8ed8           mov ds, ax
-  E07D:0021  9ac816fbeb     lcall get_scan_mode
+  E07D:0021  9ac816fbeb     lcall get_dynamic_focus_state
   E07D:0026  3d0100         cmp ax, 1
   E07D:0029  740a           je loc_E07D_0035
-  E07D:002B  9ac816fbeb     lcall get_scan_mode
+  E07D:002B  9ac816fbeb     lcall get_dynamic_focus_state
   E07D:0030  3d0400         cmp ax, 4
   E07D:0033  750b           jne loc_E07D_0040
 loc_E07D_0035:
@@ -8324,7 +8324,7 @@ loc_E38E_15A2:
   E38E:15A2  807eff00       cmp byte ptr [bp - 1], 0
   E38E:15A6  75e5           jne loc_E38E_158D
   E38E:15A8  9afe04dbe9     lcall get_contrast
-  E38E:15AD  a38601         mov word ptr [0x186], ax               ; sent_brightness
+  E38E:15AD  a38601         mov word ptr [0x186], ax               ; sent_contrast
   E38E:15B0  c646ffff       mov byte ptr [bp - 1], 0xff
   E38E:15B4  eb15           jmp loc_E38E_15CB
 loc_E38E_15B6:
@@ -21321,7 +21321,7 @@ loc_EBCB_007B:
   EBCB:0086  d1e3           shl bx, 1
   EBCB:0088  b84000         mov ax, 0x40
   EBCB:008B  8ec0           mov es, ax
-  EBCB:008D  26ff9fe201     lcall es:[bx + 0x1e2]
+  EBCB:008D  26ff9fe201     lcall es:[bx + 0x1e2]                      ; table_now
   EBCB:0092  83c404         add sp, 4
   EBCB:0095  83ec28         sub sp, 0x28
   EBCB:0098  8bfc           mov di, sp
@@ -25888,11 +25888,11 @@ get_rx_49_focus_wobbler:
   EBFB:16C6  cb             retf 
   ED677  .data 90                                               .
 
-; ---------------- get_scan_mode   linear ED678
-; Returns scan mode
+; ---------------- get_dynamic_focus_state   linear ED678
+; Returns 2 or 4 of the last 4Axx: dynamic focus off or on
 ; pointer to it in data at 0750
 ; called from E07D:0021, E07D:002B
-get_scan_mode:
+get_dynamic_focus_state:
   EBFB:16C8  55             push bp
   EBFB:16C9  8bec           mov bp, sp
   EBFB:16CB  1e             push ds
@@ -28293,7 +28293,7 @@ set_stig_default:
   EDDD:04BF  03c3           add ax, bx
   EDDD:04C1  93             xchg bx, ax
   EDDD:04C2  8b460a         mov ax, word ptr [bp + 0xa]
-  EDDD:04C5  89870a47       mov word ptr [bx + 0x470a], ax
+  EDDD:04C5  89870a47       mov word ptr [bx + 0x470a], ax             ; stig_start_X
   EDDD:04C9  8a46ff         mov al, byte ptr [bp - 1]
   EDDD:04CC  2ae4           sub ah, ah
   EDDD:04CE  b90e00         mov cx, 0xe
@@ -28304,7 +28304,7 @@ set_stig_default:
   EDDD:04DA  03c3           add ax, bx
   EDDD:04DC  93             xchg bx, ax
   EDDD:04DD  8b460c         mov ax, word ptr [bp + 0xc]
-  EDDD:04E0  89877a47       mov word ptr [bx + 0x477a], ax
+  EDDD:04E0  89877a47       mov word ptr [bx + 0x477a], ax             ; stig_start_Y
 loc_EDDD_04E4:
   EDDD:04E4  1f             pop ds
   EDDD:04E5  8be5           mov sp, bp
@@ -28448,7 +28448,7 @@ loc_EDDD_062D:
   EDDD:063C  d1e3           shl bx, 1
   EDDD:063E  03c3           add ax, bx
   EDDD:0640  93             xchg bx, ax
-  EDDD:0641  8b870a47       mov ax, word ptr [bx + 0x470a]
+  EDDD:0641  8b870a47       mov ax, word ptr [bx + 0x470a]             ; stig_start_X
   EDDD:0645  8946f6         mov word ptr [bp - 0xa], ax
   EDDD:0648  8a46fb         mov al, byte ptr [bp - 5]
   EDDD:064B  2ae4           sub ah, ah
@@ -28459,7 +28459,7 @@ loc_EDDD_062D:
   EDDD:0657  d1e3           shl bx, 1
   EDDD:0659  03c3           add ax, bx
   EDDD:065B  93             xchg bx, ax
-  EDDD:065C  8b877a47       mov ax, word ptr [bx + 0x477a]
+  EDDD:065C  8b877a47       mov ax, word ptr [bx + 0x477a]             ; stig_start_Y
   EDDD:0660  8946f8         mov word ptr [bp - 8], ax
   EDDD:0663  8b46f6         mov ax, word ptr [bp - 0xa]
   EDDD:0666  8b56f8         mov dx, word ptr [bp - 8]
@@ -28972,7 +28972,7 @@ start_timeout:
   EE891  .data 90                                               .
 
 ; ---------------- start_timer0_reports   linear EE892
-; Timer 0 interrupt every 10 ms for the 1E87 and 4B reports
+; Runs the given routine every 10 ms from timer 0. Used for the 1E87 reports and for time limits
 ; called from EDDD:03DB, EF4A:0366, EF4A:0469, F2D1:0211
 start_timer0_reports:
   EE82:0072  55             push bp

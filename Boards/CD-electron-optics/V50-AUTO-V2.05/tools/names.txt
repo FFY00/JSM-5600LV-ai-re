@@ -568,7 +568,7 @@ EBFB:1680 get_rx_46_airlock_vent # Returns the last 46xx (not used)
 EBFB:1692 get_kV_change_state # Returns kV change state
 EBFB:16A4 get_rx_48_lens_reset # Returns the last 48xx (not used)
 EBFB:16B6 get_rx_49_focus_wobbler # Returns the last 49xx (not used)
-EBFB:16C8 get_scan_mode # Returns scan mode
+EBFB:16C8 get_dynamic_focus_state # Returns 2 or 4 of the last 4Axx: dynamic focus off or on
 EBFB:16DA get_rx_4B_scan_mode # Returns the last 4Bxx (not used)
 EBFB:16EC get_rx_4C_image_move # Returns the last 4Cxx (not used)
 EBFB:16FE get_rx_4D_AFC_sweep # Returns the last 4Dxx (not used)
@@ -700,7 +700,7 @@ EDDD:09E6 scan_until_1E20 # Scans until 1E20 comes. Test loop (not used)
 EE82:000C set_timeout_left # Sets the time-out counter
 EE82:001E timeout_running # Reads the time-out counter
 EE82:002E start_timeout # Installs the time-out interrupt
-EE82:0072 start_timer0_reports # Timer 0 interrupt every 10 ms for the 1E87 and 4B reports
+EE82:0072 start_timer0_reports # Runs the given routine every 10 ms from timer 0. Used for the 1E87 reports and for time limits
 EE82:00AE stop_timeout # Removes it
 EE82:00D1 start_timer1_reports # Timer 1 interrupt for contrast and brightness reports
 EE82:010D stop_timer1_reports # Stops the 4B reports
@@ -1081,7 +1081,7 @@ D:0110 targets_pp_COMPO # Peak-to-peak target for COMPO, SHADOW and other detect
 D:017C lvse_contrast_wait # Contrast that waits for HT on
 D:017E lvse_brightness_wait # Brightness that waits for HT on
 D:0180 last_1E0D # The three words of the last 1E0D
-D:0186 sent_brightness # Last value sent as 9600
+D:0186 sent_contrast # Last value sent as 9500. Written, never read
 D:0188 sent_COMPO_brightness # Last value sent as 9800
 D:018A sent_BEI_gain # Last value sent as 518x
 D:018C BEI_gain_total # Gain on one scale over all relays: relay 5 000-FFF, relays 1 and 3 from C00
@@ -1138,6 +1138,8 @@ D:01DA contrast_SHADOW # Contrast of signal 04
 D:01DC brightness_SHADOW # Brightness of signal 04
 D:01DE LVSE_contrast # Contrast of the LVSE detector
 D:01E0 LVSE_brightness # Brightness of the LVSE detector
+D:01E2 table_now # Far pointers for 80xx-9Fxx: the now_ routines, which take over the reported value
+D:0262 table_now_get # Far pointers to the matching get_ routines. Never used
 D:02E2 sent_WD # Last value sent as 3Fxx
 D:02E4 OL_last_focus # Objective setting after the last focus
 D:02E6 mag_last_focus # Magnification code at the last focus
@@ -1291,6 +1293,7 @@ D:041E word_7204_line_scan # Low byte: speed 0 or 1. High byte: number of lines,
 D:0420 word_72_other # Never set
 D:0422 st_78_zsensor_type # Last 78xx
 D:0424 table_rx # Far pointers: routine for each message 00-9F
+D:06A4 table_rx_get # Far pointers to the matching get_ routines. Never used
 D:0884 table_1F # Far pointers for 1F00-1F09
 D:08AC table_1E # Far pointers for 1E00-1E0F of the EOS code
 D:08EC z_dac_offset # A/D offset for the Z sensor
@@ -1390,6 +1393,8 @@ D:46B0 BEI_tables # 1C00-1C15: offsets from [BEIW1] to [BEIW3] of adjust.ini
 D:46DC BEI_levels_2 # Second copy of 1C0C-1C15
 D:46F0 four_readings # For 1E0F
 D:4708 video_zero # Average of the grounded input
+D:470A stig_start_X # Stigmator start table, X: 8 kV ranges x 7 distance ranges, from 1F06
+D:477A stig_start_Y # The same for Y
 D:47EA AFC_align_table_X # Second copy of table 1F03, coil alignment by kV and distance. Written, never read: AFC_align_table is the one in use
 D:47F4 AFC_align_table_Y # The same for Y
 D:47FE AFC_align_last_X # Last entry received with 1F03. Written, never read

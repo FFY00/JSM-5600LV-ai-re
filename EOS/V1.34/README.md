@@ -1,0 +1,81 @@
+# EOS V1.34 knowledge base (electron optics, CD board, U17)
+
+What the EOS processor controls, how it behaves, how it can fail and what to measure. EOS sets the lenses, stigmators, scan size, image shift, detector voltage and beam blanking. It does what the PC asks over RS485.
+
+> **This is the version in Filipe's microscope (FFY00), and in aToms.** The terminus microscope has [V1.23](../V1.23/README.md). Do not mix code addresses between the two. What changed is in [5-changes-from-v1.23.md](5-changes-from-v1.23.md).
+
+Firmware: [`EOS-CD-U17-V1.34-PS00011.bin`](../../Firmware/CD/EOS-CD-U17-V1.34-PS00011.bin). It reports version 1.34, dated 2001-10-26. *[F: 4300; E: `version`; the split into version and date is I]*
+
+**No image, or the image is wrong? Go to [3-troubleshooting.md](3-troubleshooting.md).**
+
+| File | Contents |
+|---|---|
+| [1-hardware.md](1-hardware.md) | Pins, the bus to the other boards, every DAC and latch, connectors, test points |
+| [2-operation.md](2-operation.md) | Start-up, kV, focus, magnification, scan, detectors, calibration |
+| [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, what to check, how to tell EOS from other boards |
+| [4-firmware.md](4-firmware.md) | RS485 commands, replies, memory map, routines, tables, firmware faults |
+| [5-changes-from-v1.23.md](5-changes-from-v1.23.md) | Differences from V1.23, and what they mean on the machine |
+| [listings/](listings/) | Disassembly, pseudo-C, symbol names, emulator timelines |
+| [tools/](tools/) | Board model and test scenarios for the emulator |
+
+## Key findings
+
+1. **EOS never reports a fault.** It has no fault codes, reads no A/D input, and ignores the EVAC and FIL-MON inputs wired to it. A dead lens or scan circuit looks normal on the RS485 bus. *[F: no read of P7, P8 or the ADC anywhere in the code; S: sheet 19; E: all]*
+2. **EOS cannot finish starting without the RS485 bus.** Its send queue fills up and start-up waits for ever, before the ACC reference is set. *[F: 6D16, 1C56; E: `nobus`]*
+3. **Green LED LD1 on the CD board shows this.** It is dark at power-on and lights after about 0.13 s if the bus works. Then it is lit while EOS is idle and goes dark briefly for each command. If it stays dark, EOS is stuck. *[S: sheet 20; E: `nobus`, `led`]*
+4. **Every kV change and every lens reset blanks the beam for 3.0 s.** During the first 2.1 s the lens currents ramp to zero and back. This is normal, and probably removes magnetic hysteresis from the lenses. *[F: 6D30, 700A; E: `kv`, `kv_noblank`, `reset`; the purpose is I]*
+5. **Calibration is not stored in EOS.** After each power-up, stigmator, scan and alignment tables start at mid-scale, and the PC must send them again. *[F: 5498]*
+6. **The working distance is calculated, not measured,** from kV and objective current. V1.34 does not send it at power-on, only after the first change of focus or kV. *[F: 1E88, 8D68, 254C; E: `wd`, `startup_reports`]*
+7. **EOS sets the scan for 50 or 60 Hz mains, as told by the PC.** The setting is `[POWERSYNC] FEQ=` in ADJUST.INI. After power-on EOS assumes 50 Hz. *[F: 8D20, 7524; E: `mains`; W: sem_InitPowerSync]*
+8. **EOS has a new output, U17 pin 52, probably for the chamber camera.** The drawing shows no wire on it. *[F: 9FB0; S: sheet 19; E: `p40`; W: sem_SetScsMode; the purpose is I]*
+9. **EOS supports the low vacuum detector (LVSE),** signals 0C and 17. *[F: 50C6, 5210; E: `newsig`; W: sem_SetIms]*
+10. **The detector voltage follows the HT.** EOS sets it to zero when the HT board reports HT off, and restores it at HT on. *[F: 4DA0; E: `video`]*
+11. **One dead board can stop EOS.** EOS is node 22. The FIS CPU (node 20) starts the bus only after EOS, HT, AUTO and EVAC have answered. *[F: 40E0; E: `boot`; the rest is from the [FIS notes](../../FIS/V1.32/README.md), made from another microscope's FIS version]*
+12. **The CD board has a second processor on the same outputs.** Command 5D gives them to the V50 (U14, automatic functions). Until EOS gets them back, it ignores normal commands. *[F: 2B36, 410E; S: sheets 19, 21; E: `video_v50`]*
+
+## How far to trust each statement
+
+| Mark | Meaning |
+|---|---|
+| **F: address** | Proven. Read in the V1.34 firmware at that ROM address |
+| **S: sheet** | Proven. Drawn on that schematic sheet (PDF page = sheet + 3) |
+| **E: scenario** | Tested. The real firmware did this in an emulator (see [timelines](listings/emulator-timelines.txt)). Bus traffic, DAC codes and delays are real. Lenses, beam and video are not modelled |
+| **W: function** | Read in the PC program, SEM32.DLL of JSM-5610 software V5.26. It shows what the PC sends and what it calls it |
+| **I** | Inferred. Likely, but not proven |
+
+**Nothing here has been measured on a microscope.** Voltages and currents are not given unless a sheet states them. The schematics are from 1997 and 1998 with some later revisions, and this firmware is from 2001, so the machine may differ.
+
+## Firmware per microscope
+
+As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../compatibility.md).
+
+| Microscope | Software version | EOS (CD U17, PS00011) | EVAC (FH U16, PS00009) | HT (BJ U21, PS00010) | LV (FP U9, PS00015) | ACU (AT U44, PS00021) |
+|---|---|---|---|---|---|---|
+| **aToms** | compatible with 5.50 | **V1.34** | V2.07 | V1.21 | V1.07 | not listed |
+| **FFY00** (Filipe) | compatible with 5.26 | **V1.34** | V2.07 | V1.21 | V1.07 | not listed |
+| 55555 | compatible with 1.23.0.4 | V1.19 | V1.14 | V1.13 | not listed | not listed |
+| terminus | unknown | V1.23 | V2.01 | V1.18 | V1.04 | V1.08 |
+
+## Open questions
+
+| Question | What settles it |
+|---|---|
+| What does U17 pin 52 (P4.0) drive? | Look for a wire on the pin. Or measure it while switching the *Specimen Chamber Scope* on the PC. It should go high |
+| Does this machine's CH board have the EMP line (U49 bit 7, added in 2000)? | Read the revision on board CH, or look for R97 and U48 |
+| Is `FEQ` in ADJUST.INI right for the local mains? | Open the file on the microscope PC |
+| What does EMP mean, and what does lens board address 14 do? | Look for a chip or wire on decoder output 14 on board CE. The PC shows EMP as an option in the filament window |
+| Is DH latch bit 6 wired, for the LVSE detector? | Trace U9 bit 6 on board DH. The 1997 drawing shows nothing there |
+| Which lens board is fitted, PK02132 or PK02137? Only PK02132 has electronic gun alignment | Read the number printed on board CE |
+| What are normal lens test point voltages? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. **This is the most useful baseline** |
+| Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
+| Does EOS rejoin the bus if only the FIS CPU restarts? With the simple test master it came back after a short log-in but not after one with a new address search | Reset only the FIS CPU and see if EOS answers. If not, reset the CD board too |
+| Does the PC ever send scan mode 0A, which this firmware does not handle? | Watch the bus while taking photos with each photo speed |
+
+## How this was checked
+
+- **Dump:** 48 KB of content, SHA-256 of the file starts with `f35023da`. It disassembles with no invalid instruction, so there is no sign of damage.
+- **Disassembly:** all 15,131 instructions agree with rizin's H8/300 disassembler, including the 2,140 branch and call targets.
+- **Emulator:** 34 scenarios, all checks pass. None hit an unknown instruction, address or strobe. They use the real serial protocol, including log-in and checksums.
+- **Tables:** all 55 kV codes were sent and the final DAC value compared with the table.
+- **V1.23 notes:** used as a starting point. Addresses were matched routine by routine, and the behaviour was tested again on this dump.
+- **PC program:** read, not run. It is the JSM-5610 version of the software. The 5600 version may differ.

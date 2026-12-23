@@ -59,7 +59,7 @@ An external device may own the beam.
 
 Power for EVAC passes through AT6 and AT7 without any active part. Compare the voltages at AT6, AT7 and FH9. The pump relay lines (pins 4 and 5) go the same way, so a bad contact there stops RP1 and the DP heater while everything else works. *[S: 61, 65]*
 
-As a test, sheet 61 shows the same plug type on both, so A-10 could feed FH9 directly, as in a machine without ACU. *[I: check that the cable reaches]*
+As a test, plug the A-10 cable straight into FH9. A machine without ACU is wired this way, with the same plug and pin order. *[S: 1, 61; I: the cable may not reach]*
 
 ## Probe current detector (only with S1-2 ON)
 

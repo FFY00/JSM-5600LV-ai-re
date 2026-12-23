@@ -2,7 +2,7 @@
 
 The ACU ("attachment CPU") is the interface board for **optional equipment**: external scan systems, EDS or other analysers, the probe current detector, and a vent interlock. It is board AT, "ATT CPU B.", PK02591. This is based on its firmware (U44, V1.08), the four GAL dumps on the board and schematic sheets 61–65.
 
-**The dump is from the "terminus" set, not from Filipe's microscope.** The board photos show the same chip versions as that set, so they are most likely of the same machine *[I]*. Filipe's own dumps (FFY00) contain no ACU chip, so it is not known whether that machine has this board. The other versions are listed in [the ACU index](../README.md).
+**The dump is from the "terminus" set, not from Filipe's microscope.** The board photos show the same chip versions as that set, so they are most likely of the same machine *[I]*. Filipe's machine (FFY00) has no AT board. See [what that means](../README.md#a-microscope-without-this-board).
 
 **It can stop the microscope from venting. Problem with venting, external scan or no image? Go to [3-troubleshooting.md](3-troubleshooting.md).**
 
@@ -24,7 +24,7 @@ The ACU ("attachment CPU") is the interface board for **optional equipment**: ex
 5. **The inhibit can outlast its cause.** The ACU sends a change only while the machine is at HT READY in HV mode. If the external unit releases the lock at any other time, EVAC stays inhibited until the next HT READY. *[F: 292E–2964, 3C1A; E: `vent_lock_lv`]*
 6. **The ACU does nothing until the EOS board sends message 6000.** There is no timeout. If the RS485 link is dead at start-up, every option stays dead. *[F: 2F3E–2F5C, EOS 1E2C; E: `bus_dead`]*
 7. **An external device that holds its "EXT SCAN ENA" line low takes over the beam at once, even at start-up**, without asking the operator. *[F: 347A–34D8; E: `esitf_active_at_boot`]*
-8. **EVAC gets its power through this board.** Sheet 61 routes LV-PS A-10 to AT6, and AT7 on to the EVAC board. A bad contact at AT6 or AT7 looks like a dead EVAC board. *[S: 61, 65]*
+8. **Where the board is fitted, EVAC gets its power through it.** Sheet 61 routes LV-PS A-10 to AT6, and AT7 on to the EVAC board. A bad contact at AT6 or AT7 looks like a dead EVAC board. *[S: 61, 65]*
 9. **In the photo AT13 is empty.** That is the video input for external scan. As drawn, an external system could then move the beam but would receive no image. *[P; S: 61, 64]*
 
 ## How far to trust each statement
@@ -46,7 +46,6 @@ Nothing here has been measured on the microscope. The schematics carry handwritt
 
 | Question | What settles it |
 |---|---|
-| Does Filipe's microscope have an ACU board (AT)? | Look for a board marked AT with chip U44, and note its version label and S1 setting |
 | What is connected to AT16? | Follow the cable. Then, with the unit on and off, measure AT16 pins 2 and 4 against pin 1. 0 V on both means vent allowed |
 | Is that unit still in use? | If not, S1-3 can be OFF. See [the check](3-troubleshooting.md#vent-does-nothing) |
 | Is the video cable to AT13 missing, or only unplugged for the photo? | Look for a loose cable from DH11 on the video board |

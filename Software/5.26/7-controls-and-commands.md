@@ -123,6 +123,27 @@ Recipe in the toolbar. A recipe is a small text file with the settings of the mo
 
 Their stigmator and focus values come from JEOL's own microscope. **Correct focus and stigmator by hand afterwards.**
 
+## Pictures
+
+**Freeze and Save do not work in Scan 1.** Zoom, Save, Photo and the menus Edit and Image stay grey. The program asks for the picture only if the scan is not Scan 1. *[Jsm5000 4C5692; E]* **Use View or Scan 2 to 4 before you freeze.**
+
+| Function | What it does |
+|---|---|
+| Snap 1, 2 | Copies the picture to the upper or lower side window, half size, without text. With a running scan it takes the picture from the capture card, so without a card nothing happens *[46F960]* |
+| Zoom, Digital Zoom | × 2 or × 4 by repeating pixels. **It adds no detail** |
+| Dual Images, Quad Images | Puts 2 or 4 saved pictures into one. Opens BMP files |
+| Dual Magnification | Left the picture, right a part of it × 2 or × 4 |
+| Look-up Table/Color | Histogram and 8 curves: straight, more or less contrast, gamma, steps, range, inverted, colours |
+| Scaler | Distance in X, Y or diagonal |
+| Multi Point Measurement | Distance between two points, or a circle |
+| Text Editor | Text and symbols in the picture |
+
+After Write, a zoomed picture **has no scale any more:** the text line disappears, measuring is grey, and `$CM_MAG` in the text file is empty. So **save the original first.** The magnification in the status bar still shows the old value.
+
+Zoom and the other tools send the changed picture back to the microscope with `EA`.
+
+**Hidden: Debug, Setup Video.** Moves and resizes the live picture of the capture card. The menu appears with `semgui.ini` `[Debug] Debug=ON`.
+
 ## How the program measures
 
 **Length = pixels × 200 µm ÷ displayed magnification,** on a picture 640 pixels wide. *[E: discs of known size at X35: 40 pixels gave 229 µm]* The scale bar uses the same rule. So:
@@ -153,4 +174,4 @@ The scan, freeze, magnification, automatic, vent, evacuate and HT buttons send t
 
 ## Not tried
 
-Low vacuum pressure control, quad images, video printer, and everything that needs a real picture.
+Low vacuum pressure control, video printer, the live picture of a real capture card, and the quality of real pictures.

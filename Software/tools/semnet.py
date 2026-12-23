@@ -5,7 +5,7 @@
   semnet.py HOST vacuum            vacuum mode, pressure, orifice
   semnet.py HOST stage             axes and position (motor stage only)
   semnet.py HOST kv 15             voltage in kV            semnet.py HOST mag 1000     magnification
-  semnet.py HOST wd 20             working distance in mm   semnet.py HOST scan 1       0 = View, 1-3 = Scan
+  semnet.py HOST wd 20             working distance in mm   semnet.py HOST scan 2       button Scan 1 to 4
   semnet.py HOST auto focus        focus, stigma or acb. Does not wait
   semnet.py HOST save 'C:\\SEM\\IMAGE\\name.tif' [notext]   wait for one picture, save it on the microscope PC (bmp, tif or jpg)
   semnet.py HOST send FXSR [HEX]   any command, prints the raw reply
@@ -56,7 +56,7 @@ class Sem:
         kind = {'bmp': 2, 'tif': 3, 'tiff': 3, 'jpg': 4, 'jpeg': 4}[path.rsplit('.', 1)[-1].lower()]
         name = path.rsplit('.', 1)[0] if kind == 2 else path
         if self.command('IFSR')[:2] != b'\0\0': raise ValueError('an earlier picture is not finished')
-        if self.command('PNEL', b'\0\x64\0\0')[:2] == b'\0\x64': self.command('DXRS', b'\0\1')  # View never ends a picture: use Scan 1
+        if self.command('PNEL', b'\0\x64\0\0')[:2] == b'\0\x64': self.command('DXRS', b'\0\1')  # with Scan 1 the picture never comes: use Scan 2
         self.command('ISAV', struct.pack('>HH', not text, kind) + name.encode('ascii').ljust(256, b'\0'))
 
 
@@ -68,7 +68,7 @@ def main(a):
     elif c == 'kv': s.command('FVAS', struct.pack('>f', float(x[0])))
     elif c == 'mag': print('magnification', struct.unpack('>I', s.command('EMGS', struct.pack('>I', int(x[0])))[:4])[0])
     elif c == 'wd': s.command('EOWS', struct.pack('>f', float(x[0])))
-    elif c == 'scan': s.command('DXRS', struct.pack('>H', int(x[0])))
+    elif c == 'scan': s.command('DXRS', struct.pack('>H', {'1': 0, '2': 1, '3': 2, '4': 3}[x[0]]))
     elif c == 'auto': s.command('EAAS', struct.pack('>H', {'acb': 1, 'stigma': 2, 'focus': 4}[x[0]]))
     elif c == 'ht': s.command('FEBS', struct.pack('>H', {'on': 1, 'off': 0}[x[0]]))
     elif c == 'save': s.save(x[0], 'notext' not in x[1:])

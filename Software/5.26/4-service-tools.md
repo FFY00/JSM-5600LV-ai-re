@@ -79,7 +79,7 @@ Slower than this points to a leak, a tired pump or an oil problem. *[I]*
 | Start and stop the helpers | Menu of the SEMMGR32 icon next to the clock | Read in the code *[SEMMGR32 407529]* |
 | Debug text | `C:\SEM\JEOL\ADJUST\dbmon.exe`. Shows every value that changes, by name. [How to read it](3-messages-and-troubleshooting.md#see-what-happens-inside-dbmonexe) | Works *[E: virtual-sem]* |
 | Main window without a microscope | `semgui.ini` `[Debug] Emulation=ON` | Read in the code, not tried |
-| Extra item in the main window | `semgui.ini` `[Debug] Debug=ON` | Read in the code, not tried |
+| Menu Debug with [Setup Video](7-controls-and-commands.md#pictures): position of the live picture | `semgui.ini` `[Debug] Debug=ON` | Works *[E: virtual-sem]* |
 | Own program on the report button | `sem.ini` `[System] UserMode` not 0, and the program in `semgui.ini` `[Expert] AppName` | Read in the code, not tried *[Jsm5000 4734CA, 46E39A]* |
 | Disable the 150 µA switch-off | `semmgr.ini` `[HT] OVERCURRENT` | **Do not use** |
 

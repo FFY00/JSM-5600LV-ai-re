@@ -60,13 +60,13 @@ The basic ones are on the [4.04 page](../4.04/1-network-control.md#commands). Th
 | **`ISAV`** | text (0 = with scale bar and text, 1 = without), format (2 BMP, 3 TIFF, 4 JPEG), file name, zero | **Saves a picture. The reply comes when it is saved,** or after 180 s. Give BMP names without ending |
 | `IFSS`, `IFFS` | file name, zero | Start the same without waiting, always BMP without text. `IFSS` takes the next complete picture, `IFFS` about one picture later *[I, from the times 8 and 19 s]* |
 | `IFSR` | none | 1 while a picture is being saved |
-| `DXRS` | 0 = View, 1 to 4 = Scan | Scan speed |
+| `DXRS` | **0 to 3 = buttons Scan 1 to 4** | Scan speed. View cannot be chosen |
 | `IFRZ` | -1 = ask, 0, 1 | Freeze |
 | `WSCS` | X, Y | Moves the picture centre to this point *[D, not tried]* |
 | `ERAS` | degrees + 180 | Scan rotation |
 | `XRFX` | file name of a recipe | Loads the recipe *[D, not tried]* |
 
-**⚠ In View no picture is ever finished.** `ISAV` then waits for 180 s and later picture commands fail. The same happened after a change of freeze and scan while a picture was being saved. **Only a restart of the software cured it.** So choose Scan 1 to 4 first. `semnet.py save` does that. *[E]*
+**⚠ With Scan 1 no picture ever comes.** The software [never fetches the picture in Scan 1](7-controls-and-commands.md#pictures). `ISAV` then waits for 180 s, and later picture commands fail until the software is restarted. View and Scan 2, 3 and 4 work. `semnet.py save` changes from Scan 1 to Scan 2 by itself. *[D: Jsm5000 4C5692; E: all five buttons]* (An earlier version of this page blamed View. That was wrong, from a fault in the simulator.)
 
 ### Beam and signal
 
@@ -78,7 +78,7 @@ The basic ones are on the [4.04 page](../4.04/1-network-control.md#commands). Th
 | `ECCS` | below 10000 | Condenser lens, with a correction that was not studied |
 | `EAAS` | 1 = ACB, 2 and 3 = stigmator, 4 = focus, 5 = focus in its second mode, 6 and 7 = stigmator modes 2 and 3 | Starts an automatic function, does not wait |
 | `EAAR` | none | Automatic function that is running. 0 = none |
-| `PNEL` | key, steps | Buttons and knobs of a panel: 11 to 22 are brightness, contrast, stigmator Y, X, magnification, fine focus, each + then -. 100 to 103 choose or ask View, Scan 1 to 3 |
+| `PNEL` | key, steps | Buttons and knobs of a panel: 11 to 22 are brightness, contrast, stigmator Y, X, magnification, fine focus, each + then -. 100 to 103 choose or ask Scan 1 to 4 |
 
 ### Vacuum and stage
 

@@ -96,14 +96,14 @@ sem.ini	Paste	Path			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Last folder o
 sem.ini	System	Copyright	199x,2xxx	2001,2005	R Jsm5000.exe	not in 4.04	Text of the start picture
 sem.ini	System	Path	C:\SEM		R Jsm5000.exe	name also in 4.04	Folder of the program
 sem.ini	System	Type	JSM-5*** or JSM-5600	JSM-5610	R Jsm5000.exe, SEM32.DLL	same	Model. Decides how automatic gun alignment works
-sem.ini	System	UserMode		0	R Jsm5000.exe	name also in 4.04	Not worked out
+sem.ini	System	UserMode		0	R Jsm5000.exe	name also in 4.04	Not 0: the report button starts the program of semgui.ini [Expert] AppName
 sem.ini	System	Version	0.00	5.26	R Jsm5000.exe	name also in 4.04	Version shown in the start picture
 semgui.ini	Control	SnapButton	OFF		R Jsm5000.exe	not in 4.04	Snapshot buttons above the side windows
 semgui.ini	Control	SsButton	OFF		R Jsm5000.exe	not in 4.04	Button SS
 semgui.ini	Debug	Debug	OFF		R Jsm5000.exe	not in 4.04	ON shows the menu Debug
 semgui.ini	Debug	Emulation	OFF	OFF	R Jsm5000.exe	not in 4.04	ON opens the window without a microscope
 semgui.ini	EDS	AreaMinDot		5	R Jsm5000.exe	not in 4.04	Smallest area that can be marked for analysis, in pixels [I]
-semgui.ini	Expert	AppName			R Jsm5000.exe	name also in 4.04	Name of a program for the menu [I]
+semgui.ini	Expert	AppName			R Jsm5000.exe	name also in 4.04	Program for the report button, with sem.ini UserMode not 0
 semgui.ini	Stage	ExeName		941stage.exe	R Jsm5000.exe	name also in 4.04	Stage program for multi-point work, for example 941Stage.exe [I]
 semgui.ini	Status	Current_Recipe			W Jsm5000.exe	not in 4.04	Recipe in use. Only written
 semgui.ini	Status	Current_User	GENERAL or General	General	R Jsm5000.exe W Jsm5000.exe	not in 4.04	User at the last exit

@@ -28,6 +28,18 @@ While EOS is stuck, the ACC reference has never been set and the beam is not bla
 
 If the bus fails later, EOS keeps the last settings and LD1 stays lit. It leaves the bus by itself after 0.1 to 0.2 s of silence and needs a new log-in from the FIS CPU. *[E: `buslost`]* *[F: the main loop waits at 40F4; I: consequence]*
 
+**EOS comes back to the bus by itself.** It does not need its own reset. *[tested with the real programs of six boards on a simulated wire: `rejoin_eos` in the [bus tools](../../../Communication/inter-board-bus/tools/)]*
+
+| Interruption | EOS is back after |
+|---|---|
+| FIS CPU was reset | 7.6 s |
+| EOS was reset | 2.7 to 2.9 s |
+| Bus cable was out for 0.5 s | 2.4 s |
+| Bus cable was out for 3 s, or no power for 3 s | 2.0 s after it returns |
+| A contact opened for 0.05 s | 0.2 s |
+
+If EOS stays away longer than about 10 s, look for a fault: supply, clock, bus wiring, or another board that does not answer.
+
 ## No image, screen is dark
 
 | Check | Why |

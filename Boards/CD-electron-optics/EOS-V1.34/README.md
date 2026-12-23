@@ -69,13 +69,13 @@ As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../../co
 | Is an LVSE detector fitted? Its signal comes in at AUX, and **DH16 (AUX) had no cable** in the photo | Look for a cable marked for DH16, or for the detector on the column |
 | What are normal lens test point voltages? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. **This is the most useful baseline** |
 | Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
-| Does EOS rejoin the bus after a full search? FIS V1.32 first tries up to 9 short log-ins, about 1 s in total, then repeats the full search until it works. After its own reset it always starts with the full search ([FIS](../../NM-image-processor/FIS-V1.32/2-operation.md)). With the simple test master, EOS came back after a short log-in but not after a full search. So it is open whether EOS returns when FIS was reset or the short log-ins failed. The test master may be the cause. FIS in this machine may be another version | Reset only the FIS CPU and see if EOS answers. If not, reset the CD board too |
 
 ## How this was checked
 
 - **Dump:** 48 KB of content, SHA-256 of the file starts with `f35023da`. It disassembles with no invalid instruction, so there is no sign of damage.
 - **Disassembly:** all 15,131 instructions agree with rizin's H8/300 disassembler, including the 2,140 branch and call targets.
 - **Emulator:** 34 scenarios, all checks pass. None hit an unknown instruction, address or strobe. They use the real serial protocol, including log-in and checksums.
+- **Bus with the other boards:** EOS V1.34 ran on one simulated wire with FIS V3.14, AUTO V2.05, HT V1.21, EVAC V2.01 and LV V1.07. It came back by itself after every interruption, 18 of 18 runs. *[`rejoin_eos` in the [bus tools](../../../Communication/inter-board-bus/tools/)]*
 - **Tables:** all 55 kV codes were sent and the final DAC value compared with the table.
 - **V1.23 notes:** used as a starting point. Addresses were matched routine by routine, and the behaviour was tested again on this dump.
 - **PC program:** read, not run. It is the JSM-5610 version of the software. The 5600 version may differ.

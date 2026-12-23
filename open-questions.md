@@ -86,7 +86,7 @@ Vacuum diagnosis first, then the analogue baselines and the logic/timing checks.
 
 ### Stage C — HT on (only after the ground wires are fitted and pump-down works)
 
-> **⚠ Up to 30 kV. BJ board, its LEDs and the RS485 bus only — never the oil tank, its cables, the gun or the BH board, and never reach in. These test points show what is requested; they never prove the high voltage is off.** Do HT work only once the vacuum is healthy and the grounds are back. **Always wait at least 3 s after lowering the filament command before HT OFF or VENT.**
+> **⚠ Up to 30 kV. BJ board, its LEDs and the RS485 bus only — never the oil tank, its cables, the gun or the BH board, and never reach in. These test points show what is requested; they never prove the high voltage is off.** Do HT work only once the vacuum is healthy and the grounds are back. **Always wait at least 3 s after lowering the filament command before HT OFF or VENT.** **And wait 3 s after switching the focus wobbler off before you move the image** — in simulation, moving it too soon hangs EOS and the whole bus, and then **HT OFF from the PC does nothing**: you must turn the key switch to START (or the main switch) to get HT off. [Details](Boards/CD-electron-optics/EOS-V1.34/3-troubleshooting.md#the-setting-is-accepted-but-the-hardware-does-something-else). *Simulated; the bus and schematics threads are still checking the finding and the HT-off method.*
 
 | Check | Settles / helps | Tool |
 |---|---|---|

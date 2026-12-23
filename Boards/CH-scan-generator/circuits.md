@@ -79,7 +79,7 @@ Multiplexer U44 picks one path for each scan speed. All values come after the ha
 
 The speed names are those printed on the sheet (SL1, SL2, PH1, PH2). EOS calls some of them differently, see the [EOS page](../CD-electron-optics/EOS-V1.34/1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538).
 
-Relay RY1 (TQ2) switches the ramp capacitors C88 and C89, 0.1 µF, against C95, 0.01 µF. A bad contact makes some speeds far too wide or narrow. *[I]*
+Relay RY1 (TQ2) changes the ramp capacitor. C95, 0.01 µF, is always in circuit. At rest the relay adds C88 and C89, 0.1 µF each, so the total is 0.21 µF, and its second contact bridges R77 (47.5 kΩ). When it pulls, only C95 is left and R77 is in circuit. *[S: 36]* A bad contact 8–9 therefore makes the ramp about 20 times too fast at the speeds that need the large capacitors. *[C]*
 
 ## Connectors
 

@@ -86,7 +86,7 @@ The signals go to BE1 (A), BE2 (B) and BE3 (C): pin 3 signal, pin 1 common. **Al
 | Gain line, BE14 | Effect *[S: 70, 71]* |
 |---|---|
 | GAIN-A, GAIN-B (pins 8, 9) | **Speed of the first stages, not the gain.** See below |
-| GAIN-32 (pin 10) | Last stage ×29.4 or ×0.63 |
+| GAIN-32 (pin 10) | Last stage ×29.4 or ×0.62 |
 
 **The gain lines A and B change speed and noise, despite their name.** 150 kΩ (R2) is always in the feedback. The switch U4 either puts 6.19 kΩ beside it and adds two ×5 stages, or leaves 150 kΩ alone and skips them. The total is the same within 1%. *[S: 70; C]*
 

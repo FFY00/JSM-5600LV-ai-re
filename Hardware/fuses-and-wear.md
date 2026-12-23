@@ -72,7 +72,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | RY2, RY6 | TQ2, 5 V | FH | SL1, lamp |
 | RY4 | H3Y-2 timer, 24 V, set to 3 s | LV box | RP2 does not start |
 | RY1 to RY10 | HD1, RY5 is DB1, 12 V | BH | HT, range |
-| RY1 to RY6 | TQ2, 5 V | CF | One axis 20 to 25% wrong in one range, or ringing. [Which one](../Boards/CF-scan-drive/README.md#ranges) |
+| RY1 to RY6 | TQ2, 5 V | CF | One axis 20 to 25% too large in one range, or ringing. [Which one](../Boards/CF-scan-drive/README.md#ranges) |
 | PC1 to PC6 | AQZ202, solid state | CF | One axis or both far too small in one range |
 | RY1 | TQ2 | CH, DH | Scan speed, picture invert |
 

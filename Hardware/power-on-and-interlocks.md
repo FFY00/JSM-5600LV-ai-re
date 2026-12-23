@@ -51,7 +51,7 @@ What must happen before the microscope pumps and before it makes high voltage, i
 3. LED CW1 on. Dark: TH1 is wired to FH3 pins 6 and 5. It must read closed when cold.
 4. LED LD3 on: the chain is complete.
 5. FH13 pin 5 against 0 V: about 24 V, the feed of V5 behind RY3.
-6. FH9 pin 5 against pin 4: a little less than 24 V, the coil of RY1.
+6. FH9 pin 5 against pin 4: the coil of RY1. Expect less than 24 V, because R53 (82 Ω) is in series. How much less depends on the coil resistance, which is not on the drawings. *[I]* The full 24 V means that the coil is not connected, 0 V that R53 is open or the coil is shorted.
 7. A-3 pins 3 and 1: 100 V AC for RP1. **Mains, only for people trained for it.** With the plug out, check F3 instead.
 
 ## Chain 2: high voltage
@@ -61,8 +61,10 @@ HT READY is a closed contact from FH2 to BJ1. Three conditions on FH must all be
 | Condition | Set by |
 |---|---|
 | Relay RY1 on FH | The EVAC program, LD2 |
-| Vacuum better than SET-H | Comparator U2, trimmer VR1, TP1 |
+| Vacuum better than SET-H | Comparator U2, trimmer VR1, TP1. LED PL1 |
 | Gauge signal below about 3.75 V | Comparator U2. An unplugged gauge gives a higher voltage, so it blocks HT |
+
+**The contact is part of one loop that also runs through BH and BJ2,** fed by +15 V on BH. Two green LEDs on FH show its two contacts: LD2 for relay RY1, PL1 (SET-H) for optocoupler PC1, which the two comparators drive. **Both lit and LD2 on BJ still dark:** the vacuum is not the cause. PL1 dark: the gauge signal is outside its two limits. [The loop](../Boards/BJ-high-voltage/circuits.md#the-flat-cable-bj2-to-bh1) shows what else can be open. *[S: 14, 16, 45]*
 
 On BJ and BH, HT READY then has to agree with HT ON from the HT program. Without HT READY, relay RY3 and PC1 on BH stop the accelerating and detector voltages in hardware. **The filament is not in this chain.** It stays on until the HT program turns it off. [Why](../Boards/BJ-high-voltage/HT-V1.21/1-hardware.md#what-ht-ready-and-ht-on-switch-off-and-what-they-do-not).
 

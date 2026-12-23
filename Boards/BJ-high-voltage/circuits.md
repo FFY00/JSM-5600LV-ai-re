@@ -8,7 +8,7 @@ What the three parts contain, with part values, connectors and parts that age. S
 
 | Supply | Output | Regulator on BH | Driver on BH | Power transistors on the chassis | In the tank |
 |---|---|---|---|---|---|
-| Accelerating voltage | 0.5 to 30 kV | U1, TR1, PC1 | TR2 for the pass stage. TR3, TR4 (heat sink HS1) and T1 for the switch | TR9 pass, on BH18. TR8 switch, on BH16 | T1, 6-stage multiplier |
+| Accelerating voltage | 0.5 to 30 kV | U1, TR1, PC1 | TR2 for the pass stage. TR3, TR4 (heat sink HS1) and T1 for the switch | TR9 pass, on BH18. TR8 switch, on BH16 | T1, multiplier of six diodes (three doubler stages) |
 | Detector (scintillator) | about 10 kV, fixed | U3, TR7, VR1 | TR8 for the pass stage. TR9, TR10 (heat sink HS2) and T2 for the switch | TR7 pass, on BH15. TR6 switch, on BH13 | T2, doubler |
 | Filament | Low voltage, floats at −30 kV | U8, TR11 | TR14 | TR5 pass, on BH12. TR1 and TR3 oscillator, on BH10 | T201, rectifier |
 | Collector | +300 V or −39 V | R104, R107, Z3 to Z5 | Relays RY9, RY10 and three AQV214 solid state switches | None | +550 and −120 V windings of T2 |
@@ -138,7 +138,7 @@ An open adjust wire on BJ5 or BJ6 sends the full input voltage to the output. *[
  ─ PC1, PC2 and LD1 on BH ─ 0 V
 ```
 
-So LD2 on BJ and LD1 on BH light together, and any open point darkens both. **When LD2 on FH is lit but LD2 on BJ is dark, the cable BJ1 to FH2 is only one suspect.** BJ4, BJ2, the +15 V on BH and the optocouplers on all three boards are the others. A look at TP1 with a kV set separates them: TP1 at 0 V too means that the ±15 V does not come back from BH. *[C; I]*
+So LD2 on BJ and LD1 on BH light together, and any open point darkens both. On FH, LD2 shows only relay RY1. PC1 is in series with LED PL1 (SET-H), so PL1 dark means that the gauge signal keeps the loop open. **When LD2 and PL1 on FH are both lit but LD2 on BJ is dark, the cable BJ1 to FH2 is only one suspect.** BJ4, BJ2, the +15 V on BH and the optocouplers on all three boards are the others. A look at TP1 with a kV set separates them: TP1 at 0 V too means that the ±15 V does not come back from BH. *[C; I]*
 
 ### Cables from BH to the tank
 

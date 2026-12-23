@@ -13,7 +13,7 @@ Boards AC, AD, AE and AF. Sheets 2 and 7 to 10.
 | ±48 V, horizontal scan | AD E | F9, F10 2 A | LD9, LD10 | TP8, TP7 | CF2 pins 8–5 |
 | ±6 V, gun alignment Y | AD C | F5, F6 3 A | LD5, LD6 | TP5 | CE3 pins 3–1 |
 | ±6 V, gun alignment X | AD F | F11, F12 3 A | LD11, LD12 | TP6 | CE3 pins 6–4 |
-| ±15 V, option | AD D | F7, F8 2 A | LD7, LD8 | TP9, TP4 | nothing drawn |
+| ±15 V, option | AD D | F7, F8 2 A | LD7, LD8 | TP9, TP4 | AD7, free. With a motor stage it feeds [board EF](../../Hardware/options.md#motor-stage-supply) *[S: 76]* |
 | ±15 V, lens electronics | AE A | F1, F2 0.8 A | LD1, LD2 | TP4 | CE8 pins 6–4 |
 | +24 V, objective lens | AE B | F3 2 A | LD3 | TP3 | CE3 pins 10, 9 |
 | +15 V, condenser lenses | AE B | F4 2 A | LD4 | TP2 | CE3 pins 8, 7 |

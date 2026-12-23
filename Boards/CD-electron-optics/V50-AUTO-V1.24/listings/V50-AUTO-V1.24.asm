@@ -1692,7 +1692,7 @@ loc_E079_02CD:
   E079:02D3  c746fc0010     mov word ptr [bp - 4], 0x1000
   E079:02D8  eb10           jmp loc_E079_02EA
 loc_E079_02DA:
-  E079:02DA  b8ee09         mov ax, 0x9ee
+  E079:02DA  b8ee09         mov ax, 0x9ee                              ; bus_reply_text
   E079:02DD  1e             push ds
   E079:02DE  50             push ax
   E079:02DF  9a0c00f8f9     lcall receive_message
@@ -1746,7 +1746,7 @@ loc_E079_0337:
   E079:033D  c746fc0010     mov word ptr [bp - 4], 0x1000
   E079:0342  eb10           jmp loc_E079_0354
 loc_E079_0344:
-  E079:0344  b8ee09         mov ax, 0x9ee
+  E079:0344  b8ee09         mov ax, 0x9ee                              ; bus_reply_text
   E079:0347  1e             push ds
   E079:0348  50             push ax
   E079:0349  9a0c00f8f9     lcall receive_message
@@ -12459,14 +12459,14 @@ wait_load_current:
   E405:30C9  9a72158eeb     lcall get_41
   E405:30CE  3d0100         cmp ax, 1
   E405:30D1  7538           jne loc_E405_310B
-  E405:30D3  b8a614         mov ax, 0x14a6
+  E405:30D3  b8a614         mov ax, 0x14a6                             ; load_message_text
   E405:30D6  1e             push ds
   E405:30D7  50             push ax
   E405:30D8  9a0c00f8f9     lcall receive_message
   E405:30DD  83c404         add sp, 4
   E405:30E0  eb19           jmp loc_E405_30FB
 loc_E405_30E2:
-  E405:30E2  b8a614         mov ax, 0x14a6
+  E405:30E2  b8a614         mov ax, 0x14a6                             ; load_message_text
   E405:30E5  1e             push ds
   E405:30E6  50             push ax
   E405:30E7  9a0c00f8f9     lcall receive_message
@@ -38798,7 +38798,7 @@ loc_F3CD_0152:
   F3CD:0155  ff4efe         dec word ptr [bp - 2]
   F3CD:0158  0bc0           or ax, ax
   F3CD:015A  75f6           jne loc_F3CD_0152
-  F3CD:015C  b88252         mov ax, 0x5282
+  F3CD:015C  b88252         mov ax, 0x5282                             ; bias_message_text
   F3CD:015F  1e             push ds
   F3CD:0160  50             push ax
   F3CD:0161  9a0c00f8f9     lcall receive_message
@@ -38865,12 +38865,12 @@ loc_F3CD_01B6:
   F3CD:01C8  9a2c0009ee     lcall start_timeout
   F3CD:01CD  83c406         add sp, 6
 loc_F3CD_01D0:
-  F3CD:01D0  b88252         mov ax, 0x5282
+  F3CD:01D0  b88252         mov ax, 0x5282                             ; bias_message_text
   F3CD:01D3  1e             push ds
   F3CD:01D4  50             push ax
   F3CD:01D5  9a0c00f8f9     lcall receive_message
   F3CD:01DA  83c404         add sp, 4
-  F3CD:01DD  813ec2520247   cmp word ptr [0x52c2], 0x4702          ; bias_wait
+  F3CD:01DD  813ec2520247   cmp word ptr [0x52c2], 0x4702              ; bias_message
   F3CD:01E3  7409           je loc_F3CD_01EE
   F3CD:01E5  9a1c0009ee     lcall timeout_running
   F3CD:01EA  0bc0           or ax, ax
@@ -38895,7 +38895,7 @@ loc_F3CD_0217:
   F3CD:0217  c746fc0008     mov word ptr [bp - 4], 0x800
   F3CD:021C  eb0d           jmp loc_F3CD_022B
 loc_F3CD_021E:
-  F3CD:021E  b88252         mov ax, 0x5282
+  F3CD:021E  b88252         mov ax, 0x5282                             ; bias_message_text
   F3CD:0221  1e             push ds
   F3CD:0222  50             push ax
   F3CD:0223  9a0c00f8f9     lcall receive_message
@@ -39066,7 +39066,7 @@ bias_coarse_search:
 loc_F3CD_0399:
   F3CD:0399  ff76fc         push word ptr [bp - 4]
   F3CD:039C  e869fc         call send_bias_coarse
-  F3CD:039F  b88252         mov ax, 0x5282
+  F3CD:039F  b88252         mov ax, 0x5282                             ; bias_message_text
   F3CD:03A2  1e             push ds
   F3CD:03A3  50             push ax
   F3CD:03A4  9a0c00f8f9     lcall receive_message
@@ -39074,14 +39074,14 @@ loc_F3CD_0399:
   F3CD:03AC  c746fe0008     mov word ptr [bp - 2], 0x800
   F3CD:03B1  eb28           jmp loc_F3CD_03DB
 loc_F3CD_03B3:
-  F3CD:03B3  b88252         mov ax, 0x5282
+  F3CD:03B3  b88252         mov ax, 0x5282                             ; bias_message_text
   F3CD:03B6  1e             push ds
   F3CD:03B7  50             push ax
   F3CD:03B8  9a0c00f8f9     lcall receive_message
   F3CD:03BD  83c404         add sp, 4
   F3CD:03C0  837efe00       cmp word ptr [bp - 2], 0
   F3CD:03C4  742b           je loc_F3CD_03F1
-  F3CD:03C6  813ec252111e   cmp word ptr [0x52c2], 0x1e11          ; bias_wait
+  F3CD:03C6  813ec252111e   cmp word ptr [0x52c2], 0x1e11              ; bias_message
   F3CD:03CC  750a           jne loc_F3CD_03D8
 loc_F3CD_03CE:
   F3CD:03CE  e813fd         call send_1E11_stopped
@@ -39090,21 +39090,21 @@ loc_F3CD_03CE:
 loc_F3CD_03D8:
   F3CD:03D8  ff4efe         dec word ptr [bp - 2]
 loc_F3CD_03DB:
-  F3CD:03DB  a1c252         mov ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:03DB  a1c252         mov ax, word ptr [0x52c2]                  ; bias_message
   F3CD:03DE  2ac0           sub al, al
   F3CD:03E0  3d0062         cmp ax, 0x6200
   F3CD:03E3  740c           je loc_F3CD_03F1
   F3CD:03E5  8b46fc         mov ax, word ptr [bp - 4]
   F3CD:03E8  0d0082         or ax, 0x8200
-  F3CD:03EB  3b06c252       cmp ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:03EB  3b06c252       cmp ax, word ptr [0x52c2]                  ; bias_message
   F3CD:03EF  75c2           jne loc_F3CD_03B3
 loc_F3CD_03F1:
-  F3CD:03F1  a1c252         mov ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:03F1  a1c252         mov ax, word ptr [0x52c2]                  ; bias_message
   F3CD:03F4  2ac0           sub al, al
   F3CD:03F6  3d0062         cmp ax, 0x6200
   F3CD:03F9  751b           jne loc_F3CD_0416
 loc_F3CD_03FB:
-  F3CD:03FB  a1c252         mov ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:03FB  a1c252         mov ax, word ptr [0x52c2]                  ; bias_message
   F3CD:03FE  2ae4           sub ah, ah
   F3CD:0400  a32a53         mov word ptr [0x532a], ax              ; load_current_seen
   F3CD:0403  a12c53         mov ax, word ptr [0x532c]              ; load_current_target
@@ -39116,28 +39116,28 @@ loc_F3CD_03FB:
 loc_F3CD_0416:
   F3CD:0416  8b46fc         mov ax, word ptr [bp - 4]
   F3CD:0419  0d0082         or ax, 0x8200
-  F3CD:041C  3b06c252       cmp ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:041C  3b06c252       cmp ax, word ptr [0x52c2]                  ; bias_message
   F3CD:0420  7539           jne loc_F3CD_045B
   F3CD:0422  c746fe0001     mov word ptr [bp - 2], 0x100
   F3CD:0427  eb18           jmp loc_F3CD_0441
 loc_F3CD_0429:
-  F3CD:0429  b88252         mov ax, 0x5282
+  F3CD:0429  b88252         mov ax, 0x5282                             ; bias_message_text
   F3CD:042C  1e             push ds
   F3CD:042D  50             push ax
   F3CD:042E  9a0c00f8f9     lcall receive_message
   F3CD:0433  83c404         add sp, 4
-  F3CD:0436  813ec252111e   cmp word ptr [0x52c2], 0x1e11          ; bias_wait
+  F3CD:0436  813ec252111e   cmp word ptr [0x52c2], 0x1e11              ; bias_message
   F3CD:043C  7490           je loc_F3CD_03CE
   F3CD:043E  ff4efe         dec word ptr [bp - 2]
 loc_F3CD_0441:
-  F3CD:0441  a1c252         mov ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:0441  a1c252         mov ax, word ptr [0x52c2]                  ; bias_message
   F3CD:0444  2ac0           sub al, al
   F3CD:0446  3d0062         cmp ax, 0x6200
   F3CD:0449  7406           je loc_F3CD_0451
   F3CD:044B  837efe00       cmp word ptr [bp - 2], 0
   F3CD:044F  75d8           jne loc_F3CD_0429
 loc_F3CD_0451:
-  F3CD:0451  a1c252         mov ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:0451  a1c252         mov ax, word ptr [0x52c2]                  ; bias_message
   F3CD:0454  2ac0           sub al, al
   F3CD:0456  3d0062         cmp ax, 0x6200
   F3CD:0459  74a0           je loc_F3CD_03FB
@@ -39205,7 +39205,7 @@ bias_fine_search:
 loc_F3CD_04EB:
   F3CD:04EB  ff76fc         push word ptr [bp - 4]
   F3CD:04EE  e84ffb         call send_bias_fine
-  F3CD:04F1  b88252         mov ax, 0x5282
+  F3CD:04F1  b88252         mov ax, 0x5282                             ; bias_message_text
   F3CD:04F4  1e             push ds
   F3CD:04F5  50             push ax
   F3CD:04F6  9a0c00f8f9     lcall receive_message
@@ -39213,14 +39213,14 @@ loc_F3CD_04EB:
   F3CD:04FE  c746fe0008     mov word ptr [bp - 2], 0x800
   F3CD:0503  eb28           jmp loc_F3CD_052D
 loc_F3CD_0505:
-  F3CD:0505  b88252         mov ax, 0x5282
+  F3CD:0505  b88252         mov ax, 0x5282                             ; bias_message_text
   F3CD:0508  1e             push ds
   F3CD:0509  50             push ax
   F3CD:050A  9a0c00f8f9     lcall receive_message
   F3CD:050F  83c404         add sp, 4
   F3CD:0512  837efe00       cmp word ptr [bp - 2], 0
   F3CD:0516  742b           je loc_F3CD_0543
-  F3CD:0518  813ec252111e   cmp word ptr [0x52c2], 0x1e11          ; bias_wait
+  F3CD:0518  813ec252111e   cmp word ptr [0x52c2], 0x1e11              ; bias_message
   F3CD:051E  750a           jne loc_F3CD_052A
 loc_F3CD_0520:
   F3CD:0520  e8c1fb         call send_1E11_stopped
@@ -39229,21 +39229,21 @@ loc_F3CD_0520:
 loc_F3CD_052A:
   F3CD:052A  ff4efe         dec word ptr [bp - 2]
 loc_F3CD_052D:
-  F3CD:052D  a1c252         mov ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:052D  a1c252         mov ax, word ptr [0x52c2]                  ; bias_message
   F3CD:0530  2ac0           sub al, al
   F3CD:0532  3d0062         cmp ax, 0x6200
   F3CD:0535  740c           je loc_F3CD_0543
   F3CD:0537  8b46fc         mov ax, word ptr [bp - 4]
   F3CD:053A  0d0083         or ax, 0x8300
-  F3CD:053D  3b06c252       cmp ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:053D  3b06c252       cmp ax, word ptr [0x52c2]                  ; bias_message
   F3CD:0541  75c2           jne loc_F3CD_0505
 loc_F3CD_0543:
-  F3CD:0543  a1c252         mov ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:0543  a1c252         mov ax, word ptr [0x52c2]                  ; bias_message
   F3CD:0546  2ac0           sub al, al
   F3CD:0548  3d0062         cmp ax, 0x6200
   F3CD:054B  7515           jne loc_F3CD_0562
 loc_F3CD_054D:
-  F3CD:054D  a1c252         mov ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:054D  a1c252         mov ax, word ptr [0x52c2]                  ; bias_message
   F3CD:0550  2ae4           sub ah, ah
   F3CD:0552  a32a53         mov word ptr [0x532a], ax              ; load_current_seen
   F3CD:0555  3b062c53       cmp ax, word ptr [0x532c]              ; load_current_target
@@ -39253,28 +39253,28 @@ loc_F3CD_054D:
 loc_F3CD_0562:
   F3CD:0562  8b46fc         mov ax, word ptr [bp - 4]
   F3CD:0565  0d0083         or ax, 0x8300
-  F3CD:0568  3b06c252       cmp ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:0568  3b06c252       cmp ax, word ptr [0x52c2]                  ; bias_message
   F3CD:056C  7539           jne loc_F3CD_05A7
   F3CD:056E  c746fe0001     mov word ptr [bp - 2], 0x100
   F3CD:0573  eb18           jmp loc_F3CD_058D
 loc_F3CD_0575:
-  F3CD:0575  b88252         mov ax, 0x5282
+  F3CD:0575  b88252         mov ax, 0x5282                             ; bias_message_text
   F3CD:0578  1e             push ds
   F3CD:0579  50             push ax
   F3CD:057A  9a0c00f8f9     lcall receive_message
   F3CD:057F  83c404         add sp, 4
-  F3CD:0582  813ec252111e   cmp word ptr [0x52c2], 0x1e11          ; bias_wait
+  F3CD:0582  813ec252111e   cmp word ptr [0x52c2], 0x1e11              ; bias_message
   F3CD:0588  7496           je loc_F3CD_0520
   F3CD:058A  ff4efe         dec word ptr [bp - 2]
 loc_F3CD_058D:
-  F3CD:058D  a1c252         mov ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:058D  a1c252         mov ax, word ptr [0x52c2]                  ; bias_message
   F3CD:0590  2ac0           sub al, al
   F3CD:0592  3d0062         cmp ax, 0x6200
   F3CD:0595  7406           je loc_F3CD_059D
   F3CD:0597  837efe00       cmp word ptr [bp - 2], 0
   F3CD:059B  75d8           jne loc_F3CD_0575
 loc_F3CD_059D:
-  F3CD:059D  a1c252         mov ax, word ptr [0x52c2]              ; bias_wait
+  F3CD:059D  a1c252         mov ax, word ptr [0x52c2]                  ; bias_message
   F3CD:05A0  2ac0           sub al, al
   F3CD:05A2  3d0062         cmp ax, 0x6200
   F3CD:05A5  74a6           je loc_F3CD_054D

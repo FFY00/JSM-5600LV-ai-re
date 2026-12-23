@@ -289,7 +289,7 @@ offset	bytes	name	used by	meaning
 0992	8	rotation_matrix	eos_scan_rotation_shadow, get_rotation_XX (not used), get_rotation_XY (not used), get_rotation_YX (not used), get_rotation_YY (not used)	Scan rotation, four values
 09A0	26	lib_stack_limit	reset_entry, lib_sbrk (not used)	C library: memory limits
 0A42	4	zsensor_now	main	Z sensor distance of the main loop
-0A4A	64	bus_reply_text		Last received message as bytes
+0A4A	64	bus_reply_text	request_io_bus, release_io_bus	Last received message as bytes
 0A8A	64	bus_reply	request_io_bus, release_io_bus	The same message as words
 0ACA	768	sweep_table	scan_AFC_all, scan_OL_all, scan_AFC_until_peak, set_best_AFC, set_best_OL, and 8 more	128 entries of 6 bytes: score, setting
 0DCA	384	curve_AFC_full	clear_focus_curves	Scores of the full coil sweep
@@ -300,7 +300,8 @@ offset	bytes	name	used by	meaning
 12D0	6	distance_parts	mean_distance_from_zero	Work area of mean_distance_from_zero
 12D6	12	swing_parts	mean_peak_to_peak, peak_to_peak_while_sampling (not used)	Work area of mean_peak_to_peak
 12E2	82	acb_work	step_brightness_down_to_target, bisect_brightness_BEI, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, and 7 more	Work areas of the contrast and brightness searches: sum, setting
-1376	64	load_message	wait_load_current	Message buffer of wait_load_current
+1336	64	load_message_text	wait_load_current	Last received message as bytes, for wait_load_current
+1376	64	load_message	wait_load_current	The same message as words
 13B6	2048	curve_contrast_1	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, and 5 more	Contrast curve, first pass
 1BB6	2048	curve_brightness_1	step_brightness_down_to_target, bisect_brightness_BEI, step_brightness, bisect_brightness, step_COMPO_brightness, step_COMPO_brightness_b, and 2 more	Brightness curve, first pass
 23B6	1024	curve_contrast_2	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, step_contrast_to_peak, step_contrast_wide, and 3 more	Contrast curve, second pass
@@ -355,7 +356,8 @@ offset	bytes	name	used by	meaning
 4EDA	310	z_bins	store_z_bin, offset_for_distance, svc_1E14_z_table, old_lib_sbrk (not used), old_lib_atexit (not used), old_lib_run_atexit (not used)	Offsets that gave 18 to 22 mm
 50CA	6	z_result	svc_1E14_z_table, svc_1E14_z_check	Distance, offset, gain
 50D0	4	video_result	svc_1E13_video_offset	Reference, offset, gain
-50D4	168	bias_message	set_kV_and_wait_4702, bias_coarse_search, bias_fine_search	Message buffer of 1E10
+50D4	64	bias_message_text	set_kV_and_wait_4702, bias_coarse_search, bias_fine_search, bias_to_maximum	Last received message as bytes, during 1E10
+5114	64	bias_message	set_kV_and_wait_4702, bias_coarse_search, bias_fine_search	The same message as words. The first word is compared with 1E11, 4702 and 62xx
 517C	2	load_current_seen	get_load_current_seen, bias_coarse_search, bias_fine_search	Load current of the last 62xx during 1E10
 517E	2	load_current_target	get_load_current_target, bias_coarse_search, bias_fine_search	Wanted load current for this kV
 5180	2	bias_coarse_now	send_bias_coarse, send_bias_result, bias_start_values, bias_coarse_search	Coarse bias sent by 1E10

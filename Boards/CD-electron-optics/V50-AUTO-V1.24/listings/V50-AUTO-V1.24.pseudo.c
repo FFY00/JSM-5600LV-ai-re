@@ -11010,7 +11010,7 @@ void near set_kV_and_wait_4702(undefined2 param_1)
  start_timeout(0xfe,0xe05b,0xfa);
  do {
   receive_message(0x405282);
-  if (bias_wait == 0x4702) break;
+  if (bias_message == 0x4702) break;
   iVar2 = timeout_running(); } while (iVar2 != 0);
  stop_timeout();
  delay_1000(7);
@@ -11094,27 +11094,27 @@ uint near bias_coarse_search(uint param_1,uint param_2)
   param_1 = 0x40;
   uVar2 = 0x52;
   receive_message(0x405282);
-  while ((bias_wait >> 8 != 0x62 && ((param_1 | 0x8200) != bias_wait))) {
+  while ((bias_message >> 8 != 0x62 && ((param_1 | 0x8200) != bias_message))) {
    iVar3 = 0x40;
    param_1 = 0x5282;
    uVar2 = 0xf9;
    receive_message(0x405282);
    if (iVar3 == 0) break;
-   if (bias_wait == 0x1e11) goto LAB_f000_409e; }
-  if (bias_wait >> 8 == 0x62) {
+   if (bias_message == 0x1e11) goto LAB_f000_409e; }
+  if (bias_message >> 8 == 0x62) {
 LAB_f000_40cb:
-   load_current_seen = bias_wait & 0xff;
+   load_current_seen = bias_message & 0xff;
    if (load_current_target - 6U <= load_current_seen) {
     uVar2 = 1;
     break; } }
-  else if ((param_1 | 0x8200) == bias_wait) {
-   for (iVar3 = 0x100; (bias_wait >> 8 != 0x62 && (iVar3 != 0)); iVar3 = iVar3 + -1) {
+  else if ((param_1 | 0x8200) == bias_message) {
+   for (iVar3 = 0x100; (bias_message >> 8 != 0x62 && (iVar3 != 0)); iVar3 = iVar3 + -1) {
     iVar3 = 0x40;
     param_1 = 0x5282;
     uVar2 = 0xf9;
     receive_message(0x405282);
-    if (bias_wait == 0x1e11) goto LAB_f000_409e; }
-   if (bias_wait >> 8 == 0x62) goto LAB_f000_40cb; }
+    if (bias_message == 0x1e11) goto LAB_f000_409e; }
+   if (bias_message >> 8 == 0x62) goto LAB_f000_40cb; }
   if ((load_current_target - load_current_seen < 0x29) || (param_1 < 5)) {
    if ((0x14 < load_current_target - load_current_seen) && (3 < param_1)) {
     param_1 = param_1 - 1; } }
@@ -11143,27 +11143,27 @@ uint near bias_fine_search(uint param_1,uint param_2)
   param_1 = 0x40;
   uVar2 = 0x52;
   receive_message(0x405282);
-  while ((bias_wait >> 8 != 0x62 && ((param_1 | 0x8300) != bias_wait))) {
+  while ((bias_message >> 8 != 0x62 && ((param_1 | 0x8300) != bias_message))) {
    iVar3 = 0x40;
    param_1 = 0x5282;
    uVar2 = 0xf9;
    receive_message(0x405282);
    if (iVar3 == 0) break;
-   if (bias_wait == 0x1e11) goto LAB_f000_41f0; }
-  if (bias_wait >> 8 == 0x62) {
+   if (bias_message == 0x1e11) goto LAB_f000_41f0; }
+  if (bias_message >> 8 == 0x62) {
 LAB_f000_421d:
-   load_current_seen = bias_wait & 0xff;
+   load_current_seen = bias_message & 0xff;
    if (load_current_target <= load_current_seen) {
     uVar2 = 1;
     break; } }
-  else if ((param_1 | 0x8300) == bias_wait) {
-   for (iVar3 = 0x100; (bias_wait >> 8 != 0x62 && (iVar3 != 0)); iVar3 = iVar3 + -1) {
+  else if ((param_1 | 0x8300) == bias_message) {
+   for (iVar3 = 0x100; (bias_message >> 8 != 0x62 && (iVar3 != 0)); iVar3 = iVar3 + -1) {
     iVar3 = 0x40;
     param_1 = 0x5282;
     uVar2 = 0xf9;
     receive_message(0x405282);
-    if (bias_wait == 0x1e11) goto LAB_f000_41f0; }
-   if (bias_wait >> 8 == 0x62) goto LAB_f000_421d; }
+    if (bias_message == 0x1e11) goto LAB_f000_41f0; }
+   if (bias_message >> 8 == 0x62) goto LAB_f000_421d; }
   if ((load_current_target - load_current_seen < 0x29) || (param_1 < 5)) {
    if ((0x14 < load_current_target - load_current_seen) && (3 < param_1)) {
     param_1 = param_1 - 1; } }

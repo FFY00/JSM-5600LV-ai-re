@@ -12393,14 +12393,14 @@ wait_load_current:
   E38E:3A9A  9a2616fbeb     lcall get_41
   E38E:3A9F  3d0100         cmp ax, 1
   E38E:3AA2  7538           jne loc_E38E_3ADC
-  E38E:3AA4  b83613         mov ax, 0x1336
+  E38E:3AA4  b83613         mov ax, 0x1336                             ; load_message_text
   E38E:3AA7  1e             push ds
   E38E:3AA8  50             push ax
   E38E:3AA9  9a0e00a5f9     lcall receive_message
   E38E:3AAE  83c404         add sp, 4
   E38E:3AB1  eb19           jmp loc_E38E_3ACC
 loc_E38E_3AB3:
-  E38E:3AB3  b83613         mov ax, 0x1336
+  E38E:3AB3  b83613         mov ax, 0x1336                             ; load_message_text
   E38E:3AB6  1e             push ds
   E38E:3AB7  50             push ax
   E38E:3AB8  9a0e00a5f9     lcall receive_message
@@ -36629,7 +36629,7 @@ loc_F2D1_0154:
   F2D1:0157  ff4efe         dec word ptr [bp - 2]
   F2D1:015A  0bc0           or ax, ax
   F2D1:015C  75f6           jne loc_F2D1_0154
-  F2D1:015E  b8d450         mov ax, 0x50d4                         ; bias_message
+  F2D1:015E  b8d450         mov ax, 0x50d4                             ; bias_message_text
   F2D1:0161  1e             push ds
   F2D1:0162  50             push ax
   F2D1:0163  9a0e00a5f9     lcall receive_message
@@ -36696,12 +36696,12 @@ loc_F2D1_01B8:
   F2D1:01CA  9a2e0082ee     lcall start_timeout
   F2D1:01CF  83c406         add sp, 6
 loc_F2D1_01D2:
-  F2D1:01D2  b8d450         mov ax, 0x50d4                         ; bias_message
+  F2D1:01D2  b8d450         mov ax, 0x50d4                             ; bias_message_text
   F2D1:01D5  1e             push ds
   F2D1:01D6  50             push ax
   F2D1:01D7  9a0e00a5f9     lcall receive_message
   F2D1:01DC  83c404         add sp, 4
-  F2D1:01DF  813e14510247   cmp word ptr [0x5114], 0x4702
+  F2D1:01DF  813e14510247   cmp word ptr [0x5114], 0x4702              ; bias_message
   F2D1:01E5  7409           je loc_F2D1_01F0
   F2D1:01E7  9a1e0082ee     lcall timeout_running
   F2D1:01EC  0bc0           or ax, ax
@@ -36726,7 +36726,7 @@ loc_F2D1_0219:
   F2D1:0219  c746fc0008     mov word ptr [bp - 4], 0x800
   F2D1:021E  eb0d           jmp loc_F2D1_022D
 loc_F2D1_0220:
-  F2D1:0220  b8d450         mov ax, 0x50d4                         ; bias_message
+  F2D1:0220  b8d450         mov ax, 0x50d4                             ; bias_message_text
   F2D1:0223  1e             push ds
   F2D1:0224  50             push ax
   F2D1:0225  9a0e00a5f9     lcall receive_message
@@ -36897,7 +36897,7 @@ bias_coarse_search:
 loc_F2D1_039B:
   F2D1:039B  ff76fc         push word ptr [bp - 4]
   F2D1:039E  e869fc         call send_bias_coarse
-  F2D1:03A1  b8d450         mov ax, 0x50d4                         ; bias_message
+  F2D1:03A1  b8d450         mov ax, 0x50d4                             ; bias_message_text
   F2D1:03A4  1e             push ds
   F2D1:03A5  50             push ax
   F2D1:03A6  9a0e00a5f9     lcall receive_message
@@ -36905,14 +36905,14 @@ loc_F2D1_039B:
   F2D1:03AE  c746fe0008     mov word ptr [bp - 2], 0x800
   F2D1:03B3  eb28           jmp loc_F2D1_03DD
 loc_F2D1_03B5:
-  F2D1:03B5  b8d450         mov ax, 0x50d4                         ; bias_message
+  F2D1:03B5  b8d450         mov ax, 0x50d4                             ; bias_message_text
   F2D1:03B8  1e             push ds
   F2D1:03B9  50             push ax
   F2D1:03BA  9a0e00a5f9     lcall receive_message
   F2D1:03BF  83c404         add sp, 4
   F2D1:03C2  837efe00       cmp word ptr [bp - 2], 0
   F2D1:03C6  742b           je loc_F2D1_03F3
-  F2D1:03C8  813e1451111e   cmp word ptr [0x5114], 0x1e11
+  F2D1:03C8  813e1451111e   cmp word ptr [0x5114], 0x1e11              ; bias_message
   F2D1:03CE  750a           jne loc_F2D1_03DA
 loc_F2D1_03D0:
   F2D1:03D0  e813fd         call send_1E11_stopped
@@ -36921,21 +36921,21 @@ loc_F2D1_03D0:
 loc_F2D1_03DA:
   F2D1:03DA  ff4efe         dec word ptr [bp - 2]
 loc_F2D1_03DD:
-  F2D1:03DD  a11451         mov ax, word ptr [0x5114]
+  F2D1:03DD  a11451         mov ax, word ptr [0x5114]                  ; bias_message
   F2D1:03E0  2ac0           sub al, al
   F2D1:03E2  3d0062         cmp ax, 0x6200
   F2D1:03E5  740c           je loc_F2D1_03F3
   F2D1:03E7  8b46fc         mov ax, word ptr [bp - 4]
   F2D1:03EA  0d0082         or ax, 0x8200
-  F2D1:03ED  3b061451       cmp ax, word ptr [0x5114]
+  F2D1:03ED  3b061451       cmp ax, word ptr [0x5114]                  ; bias_message
   F2D1:03F1  75c2           jne loc_F2D1_03B5
 loc_F2D1_03F3:
-  F2D1:03F3  a11451         mov ax, word ptr [0x5114]
+  F2D1:03F3  a11451         mov ax, word ptr [0x5114]                  ; bias_message
   F2D1:03F6  2ac0           sub al, al
   F2D1:03F8  3d0062         cmp ax, 0x6200
   F2D1:03FB  751b           jne loc_F2D1_0418
 loc_F2D1_03FD:
-  F2D1:03FD  a11451         mov ax, word ptr [0x5114]
+  F2D1:03FD  a11451         mov ax, word ptr [0x5114]                  ; bias_message
   F2D1:0400  2ae4           sub ah, ah
   F2D1:0402  a37c51         mov word ptr [0x517c], ax              ; load_current_seen
   F2D1:0405  a17e51         mov ax, word ptr [0x517e]              ; load_current_target
@@ -36947,28 +36947,28 @@ loc_F2D1_03FD:
 loc_F2D1_0418:
   F2D1:0418  8b46fc         mov ax, word ptr [bp - 4]
   F2D1:041B  0d0082         or ax, 0x8200
-  F2D1:041E  3b061451       cmp ax, word ptr [0x5114]
+  F2D1:041E  3b061451       cmp ax, word ptr [0x5114]                  ; bias_message
   F2D1:0422  7539           jne loc_F2D1_045D
   F2D1:0424  c746fe0001     mov word ptr [bp - 2], 0x100
   F2D1:0429  eb18           jmp loc_F2D1_0443
 loc_F2D1_042B:
-  F2D1:042B  b8d450         mov ax, 0x50d4                         ; bias_message
+  F2D1:042B  b8d450         mov ax, 0x50d4                             ; bias_message_text
   F2D1:042E  1e             push ds
   F2D1:042F  50             push ax
   F2D1:0430  9a0e00a5f9     lcall receive_message
   F2D1:0435  83c404         add sp, 4
-  F2D1:0438  813e1451111e   cmp word ptr [0x5114], 0x1e11
+  F2D1:0438  813e1451111e   cmp word ptr [0x5114], 0x1e11              ; bias_message
   F2D1:043E  7490           je loc_F2D1_03D0
   F2D1:0440  ff4efe         dec word ptr [bp - 2]
 loc_F2D1_0443:
-  F2D1:0443  a11451         mov ax, word ptr [0x5114]
+  F2D1:0443  a11451         mov ax, word ptr [0x5114]                  ; bias_message
   F2D1:0446  2ac0           sub al, al
   F2D1:0448  3d0062         cmp ax, 0x6200
   F2D1:044B  7406           je loc_F2D1_0453
   F2D1:044D  837efe00       cmp word ptr [bp - 2], 0
   F2D1:0451  75d8           jne loc_F2D1_042B
 loc_F2D1_0453:
-  F2D1:0453  a11451         mov ax, word ptr [0x5114]
+  F2D1:0453  a11451         mov ax, word ptr [0x5114]                  ; bias_message
   F2D1:0456  2ac0           sub al, al
   F2D1:0458  3d0062         cmp ax, 0x6200
   F2D1:045B  74a0           je loc_F2D1_03FD
@@ -37036,7 +37036,7 @@ bias_fine_search:
 loc_F2D1_04ED:
   F2D1:04ED  ff76fc         push word ptr [bp - 4]
   F2D1:04F0  e84ffb         call send_bias_fine
-  F2D1:04F3  b8d450         mov ax, 0x50d4                         ; bias_message
+  F2D1:04F3  b8d450         mov ax, 0x50d4                             ; bias_message_text
   F2D1:04F6  1e             push ds
   F2D1:04F7  50             push ax
   F2D1:04F8  9a0e00a5f9     lcall receive_message
@@ -37044,14 +37044,14 @@ loc_F2D1_04ED:
   F2D1:0500  c746fe0008     mov word ptr [bp - 2], 0x800
   F2D1:0505  eb28           jmp loc_F2D1_052F
 loc_F2D1_0507:
-  F2D1:0507  b8d450         mov ax, 0x50d4                         ; bias_message
+  F2D1:0507  b8d450         mov ax, 0x50d4                             ; bias_message_text
   F2D1:050A  1e             push ds
   F2D1:050B  50             push ax
   F2D1:050C  9a0e00a5f9     lcall receive_message
   F2D1:0511  83c404         add sp, 4
   F2D1:0514  837efe00       cmp word ptr [bp - 2], 0
   F2D1:0518  742b           je loc_F2D1_0545
-  F2D1:051A  813e1451111e   cmp word ptr [0x5114], 0x1e11
+  F2D1:051A  813e1451111e   cmp word ptr [0x5114], 0x1e11              ; bias_message
   F2D1:0520  750a           jne loc_F2D1_052C
 loc_F2D1_0522:
   F2D1:0522  e8c1fb         call send_1E11_stopped
@@ -37060,21 +37060,21 @@ loc_F2D1_0522:
 loc_F2D1_052C:
   F2D1:052C  ff4efe         dec word ptr [bp - 2]
 loc_F2D1_052F:
-  F2D1:052F  a11451         mov ax, word ptr [0x5114]
+  F2D1:052F  a11451         mov ax, word ptr [0x5114]                  ; bias_message
   F2D1:0532  2ac0           sub al, al
   F2D1:0534  3d0062         cmp ax, 0x6200
   F2D1:0537  740c           je loc_F2D1_0545
   F2D1:0539  8b46fc         mov ax, word ptr [bp - 4]
   F2D1:053C  0d0083         or ax, 0x8300
-  F2D1:053F  3b061451       cmp ax, word ptr [0x5114]
+  F2D1:053F  3b061451       cmp ax, word ptr [0x5114]                  ; bias_message
   F2D1:0543  75c2           jne loc_F2D1_0507
 loc_F2D1_0545:
-  F2D1:0545  a11451         mov ax, word ptr [0x5114]
+  F2D1:0545  a11451         mov ax, word ptr [0x5114]                  ; bias_message
   F2D1:0548  2ac0           sub al, al
   F2D1:054A  3d0062         cmp ax, 0x6200
   F2D1:054D  7515           jne loc_F2D1_0564
 loc_F2D1_054F:
-  F2D1:054F  a11451         mov ax, word ptr [0x5114]
+  F2D1:054F  a11451         mov ax, word ptr [0x5114]                  ; bias_message
   F2D1:0552  2ae4           sub ah, ah
   F2D1:0554  a37c51         mov word ptr [0x517c], ax              ; load_current_seen
   F2D1:0557  3b067e51       cmp ax, word ptr [0x517e]              ; load_current_target
@@ -37084,28 +37084,28 @@ loc_F2D1_054F:
 loc_F2D1_0564:
   F2D1:0564  8b46fc         mov ax, word ptr [bp - 4]
   F2D1:0567  0d0083         or ax, 0x8300
-  F2D1:056A  3b061451       cmp ax, word ptr [0x5114]
+  F2D1:056A  3b061451       cmp ax, word ptr [0x5114]                  ; bias_message
   F2D1:056E  7539           jne loc_F2D1_05A9
   F2D1:0570  c746fe0001     mov word ptr [bp - 2], 0x100
   F2D1:0575  eb18           jmp loc_F2D1_058F
 loc_F2D1_0577:
-  F2D1:0577  b8d450         mov ax, 0x50d4                         ; bias_message
+  F2D1:0577  b8d450         mov ax, 0x50d4                             ; bias_message_text
   F2D1:057A  1e             push ds
   F2D1:057B  50             push ax
   F2D1:057C  9a0e00a5f9     lcall receive_message
   F2D1:0581  83c404         add sp, 4
-  F2D1:0584  813e1451111e   cmp word ptr [0x5114], 0x1e11
+  F2D1:0584  813e1451111e   cmp word ptr [0x5114], 0x1e11              ; bias_message
   F2D1:058A  7496           je loc_F2D1_0522
   F2D1:058C  ff4efe         dec word ptr [bp - 2]
 loc_F2D1_058F:
-  F2D1:058F  a11451         mov ax, word ptr [0x5114]
+  F2D1:058F  a11451         mov ax, word ptr [0x5114]                  ; bias_message
   F2D1:0592  2ac0           sub al, al
   F2D1:0594  3d0062         cmp ax, 0x6200
   F2D1:0597  7406           je loc_F2D1_059F
   F2D1:0599  837efe00       cmp word ptr [bp - 2], 0
   F2D1:059D  75d8           jne loc_F2D1_0577
 loc_F2D1_059F:
-  F2D1:059F  a11451         mov ax, word ptr [0x5114]
+  F2D1:059F  a11451         mov ax, word ptr [0x5114]                  ; bias_message
   F2D1:05A2  2ac0           sub al, al
   F2D1:05A4  3d0062         cmp ax, 0x6200
   F2D1:05A7  74a6           je loc_F2D1_054F

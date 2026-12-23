@@ -284,6 +284,7 @@ offset	bytes	name	used by	meaning
 0936	8	rotation_matrix	eos_scan_rotation_shadow, get_rotation_XX (not used), get_rotation_XY (not used), get_rotation_YX (not used), get_rotation_YY (not used)	Scan rotation, four values
 0944	26	lib_stack_limit	reset_entry, reset_and_startup, lib_sbrk (not used)	C library: memory limits
 09E6	4	zsensor_now	main	Z sensor distance of the main loop
+09EE	64	bus_reply_text	request_io_bus, release_io_bus	Last received message as bytes
 0A2E	64	bus_reply	request_io_bus, release_io_bus	The same message as words
 0A6E	40	chain_message	after_kv_change, wait_beam_on	Message buffer while a chain waits for 4702
 0A96	80	sharpness_20	sharpness_20_times_unused (not used), sharpness_once_unused (not used)	20 sharpness scores of a routine that is not used
@@ -296,7 +297,8 @@ offset	bytes	name	used by	meaning
 1470	6	distance_parts	mean_distance_from_zero	Work area of mean_distance_from_zero
 1476	12	swing_parts	mean_peak_to_peak, peak_to_peak_while_sampling (not used)	Work area of mean_peak_to_peak
 1482	34	acb_work	bisect_brightness_BEI, bisect_brightness, acb_already_good, bisect_contrast (not used)	Work areas of the contrast and brightness searches: sum, setting
-14E6	64	load_message	wait_load_current	Message buffer of wait_load_current
+14A6	64	load_message_text	wait_load_current	Last received message as bytes, for wait_load_current
+14E6	64	load_message	wait_load_current	The same message as words
 1526	3072	curve_brightness	step_brightness_down_to_target, step_brightness, step_COMPO_brightness, step_COMPO_brightness_b, step_COMPO_brightness_down_a_unused (not used), step_COMPO_brightness_up_a_unused (not used), and 2 more	512 entries of 6 bytes: average, brightness setting
 2126	3072	curve_contrast	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, step_contrast_to_average, step_contrast_to_peak, and 7 more	512 entries of 6 bytes: average or swing, contrast setting
 2D26	400	block_swings	mean_peak_to_peak, sum_of_block_swings (not used), peak_to_peak_while_sampling (not used)	Peak-to-peak of each block of samples
@@ -353,7 +355,8 @@ offset	bytes	name	used by	meaning
 5088	310	z_bins	store_z_bin, offset_for_distance, svc_1E14_z_table	Offsets that gave 18 to 22 mm
 5278	6	z_result	svc_1E14_z_table, svc_1E14_z_check	Distance, offset, gain
 527E	4	video_result	svc_1E13_video_offset	Reference, offset, gain
-52C2	2	bias_wait	set_kV_and_wait_4702, bias_coarse_search, bias_fine_search	Counter of the waits in 1E10
+5282	64	bias_message_text	set_kV_and_wait_4702, bias_coarse_search, bias_fine_search, bias_to_maximum	Last received message as bytes, during 1E10
+52C2	64	bias_message	set_kV_and_wait_4702, bias_coarse_search, bias_fine_search	The same message as words. The first word is compared with 1E11, 4702 and 62xx
 532A	2	load_current_seen	get_load_current_seen, bias_coarse_search, bias_fine_search	Load current of the last 62xx during 1E10
 532C	2	load_current_target	get_load_current_target, bias_coarse_search, bias_fine_search	Wanted load current for this kV
 532E	2	bias_coarse_now	send_bias_coarse, send_bias_result, bias_start_values, bias_coarse_search	Coarse bias sent by 1E10

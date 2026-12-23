@@ -125,6 +125,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Stop of the gun alignment restores nothing | Filament can stay at C8 *[E: `gun_stop`]* | E91FE |
 | Own copy of the scan rotation is wrong for a negative step (3400 with −10 at 0° gives 370°), and its four factors only change from 271° to 360° | None. Nothing in the program reads them, and the board never writes the rotation outputs *[F; E: tried by hand]* | F7758 |
 | 1E14 1401 does not check the stage position | Offset 00 is stored *[E: `z_wrong_place`]* | F34B0 |
+| An empty read clears 33 words instead of 32 | None. The word after the buffer becomes 0, the start of `chain_message` or `curve_brightness`, and that word is never read before it is written again *[F; E: tried by hand]* | F9F8C |
 | 1E14 3001 looks in an empty list | It never corrects anything | F3626 |
 | 1E10 has no start value for other kV codes | Random start value *[E: `bias`]* | F3F5A |
 

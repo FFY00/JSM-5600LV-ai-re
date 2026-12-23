@@ -1356,6 +1356,7 @@ D:12CA average_parts # Work area of average_level
 D:12D0 distance_parts # Work area of mean_distance_from_zero
 D:12D6 swing_parts # Work area of mean_peak_to_peak
 D:12E2 acb_work # Work areas of the contrast and brightness searches: sum, setting
+D:1336 load_message_text # Last received message as bytes, for wait_load_current
 D:1376 load_message # Message buffer of wait_load_current
 D:13B6 curve_contrast_1 # Contrast curve, first pass
 D:1BB6 curve_brightness_1 # Brightness curve, first pass
@@ -1411,7 +1412,8 @@ D:4ED8 line_message_index # Next word in line_message
 D:4EDA z_bins # Offsets that gave 18 to 22 mm
 D:50CA z_result # Distance, offset, gain
 D:50D0 video_result # Reference, offset, gain
-D:50D4 bias_message # Message buffer of 1E10
+D:50D4 bias_message_text # Last received message as bytes, during 1E10
+D:5114 bias_message # The same message as words. The first word is compared with 1E11, 4702 and 62xx
 D:517C load_current_seen # Load current of the last 62xx during 1E10
 D:517E load_current_target # Wanted load current for this kV
 D:5180 bias_coarse_now # Coarse bias sent by 1E10

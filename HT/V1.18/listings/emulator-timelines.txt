@@ -481,6 +481,235 @@ unknown instructions: none
    10.834 s  ** state: HT-ON DET-ON HIGH-RANGE PMT-ON; ACC AA, FIL 100, bias 6C/6C
 unknown instructions: none
 
+==== fil_stuck: Filament setting to 0, HT OFF 0.4 s later, then 60 s of waiting with HT off
+    0.000 s  PC/EOS -> HT  000A
+    0.100 s  PC/EOS -> HT  6000
+    0.104 s  BIAS-COARSE latch 9A -> FF
+    0.104 s  BIAS-FINE latch 9A -> FF
+    1.611 s  ACC latch FF -> AA
+    1.625 s  HT -> PC/EOS  800A
+    2.113 s  BIAS-COARSE latch FF -> 6C
+    2.113 s  BIAS-FINE latch FF -> 6C
+    2.124 s  HT -> PC/EOS  826C
+    2.157 s  HT -> PC/EOS  836C
+    2.608 s  PC/EOS -> HT  01C8
+    2.624 s  HT -> PC/EOS  77C0 02C8
+    2.657 s  HT -> PC/EOS  81C8
+    2.692 s  HT -> PC/EOS  77C0 02C8
+    2.916 s  PC/EOS -> HT  4001
+    2.920 s  HT-ON on
+    2.920 s  ACC-ON on
+    2.920 s  PMT-ON on
+    2.930 s  HT -> PC/EOS  4004
+    3.039 s  DET-ON on
+    3.181 s  HT -> PC/EOS  6101
+    3.253 s  HT -> PC/EOS  6204
+    3.571 s  HT -> PC/EOS  6217
+    3.889 s  HT -> PC/EOS  6226
+    4.216 s  HT -> PC/EOS  6236
+    4.534 s  HT -> PC/EOS  6246
+    4.853 s  HT -> PC/EOS  6255
+    4.963 s  filament latch 0 -> 200 (ended here)
+    4.981 s  HT -> PC/EOS  81C8
+    5.175 s  HT -> PC/EOS  6262
+    6.425 s  PC/EOS -> HT  0100
+    6.441 s  HT -> PC/EOS  77C0 0200
+    6.778 s  HT -> PC/EOS  625B
+    6.831 s  PC/EOS -> HT  4000
+    6.835 s  HT-ON off
+    6.835 s  ACC-ON off
+    6.835 s  DET-ON off
+    6.835 s  PMT-ON off
+    6.838 s  filament latch 200 -> 255 (ended here)
+    6.845 s  HT -> PC/EOS  4002
+    6.878 s  HT -> PC/EOS  6100
+    7.833 s  ** state: HIGH-RANGE; ACC AA, FIL 255, bias 6C/6C
+   67.833 s  ** 60 s later
+   67.833 s  ** state: HIGH-RANGE; ACC AA, FIL 255, bias 6C/6C
+unknown instructions: none
+
+==== fil_wait: The same, but HT OFF 3 s after the setting was lowered
+    0.000 s  PC/EOS -> HT  000A
+    0.100 s  PC/EOS -> HT  6000
+    0.104 s  BIAS-COARSE latch 9A -> FF
+    0.104 s  BIAS-FINE latch 9A -> FF
+    1.611 s  ACC latch FF -> AA
+    1.625 s  HT -> PC/EOS  800A
+    2.113 s  BIAS-COARSE latch FF -> 6C
+    2.113 s  BIAS-FINE latch FF -> 6C
+    2.124 s  HT -> PC/EOS  826C
+    2.157 s  HT -> PC/EOS  836C
+    2.608 s  PC/EOS -> HT  01C8
+    2.624 s  HT -> PC/EOS  77C0 02C8
+    2.657 s  HT -> PC/EOS  81C8
+    2.692 s  HT -> PC/EOS  77C0 02C8
+    2.916 s  PC/EOS -> HT  4001
+    2.920 s  HT-ON on
+    2.920 s  ACC-ON on
+    2.920 s  PMT-ON on
+    2.930 s  HT -> PC/EOS  4004
+    3.039 s  DET-ON on
+    3.181 s  HT -> PC/EOS  6101
+    3.253 s  HT -> PC/EOS  6204
+    3.571 s  HT -> PC/EOS  6217
+    3.889 s  HT -> PC/EOS  6226
+    4.216 s  HT -> PC/EOS  6236
+    4.534 s  HT -> PC/EOS  6246
+    4.853 s  HT -> PC/EOS  6255
+    4.963 s  filament latch 0 -> 200 (ended here)
+    4.981 s  HT -> PC/EOS  81C8
+    5.175 s  HT -> PC/EOS  6262
+    6.425 s  PC/EOS -> HT  0100
+    6.441 s  HT -> PC/EOS  77C0 0200
+    6.778 s  HT -> PC/EOS  625B
+    7.096 s  HT -> PC/EOS  624B
+    7.414 s  HT -> PC/EOS  623C
+    7.733 s  HT -> PC/EOS  622C
+    8.061 s  HT -> PC/EOS  621C
+    8.379 s  HT -> PC/EOS  620B
+    8.440 s  HT -> PC/EOS  6100
+    8.475 s  filament latch 200 -> 0 (ended here)
+    8.492 s  HT -> PC/EOS  8100
+    8.696 s  HT -> PC/EOS  6200
+    9.433 s  PC/EOS -> HT  4000
+    9.437 s  HT-ON off
+    9.437 s  ACC-ON off
+    9.437 s  DET-ON off
+    9.437 s  PMT-ON off
+    9.447 s  HT -> PC/EOS  4002
+    9.480 s  HT -> PC/EOS  6100
+   10.435 s  ** state: HIGH-RANGE; ACC AA, FIL 0, bias 6C/6C
+unknown instructions: none
+
+==== clear_on_off: Filament stuck at 255, then HT ON, 4 s wait, HT OFF
+    0.000 s  PC/EOS -> HT  000A
+    0.100 s  PC/EOS -> HT  6000
+    0.104 s  BIAS-COARSE latch 9A -> FF
+    0.104 s  BIAS-FINE latch 9A -> FF
+    1.611 s  ACC latch FF -> AA
+    1.625 s  HT -> PC/EOS  800A
+    2.113 s  BIAS-COARSE latch FF -> 6C
+    2.113 s  BIAS-FINE latch FF -> 6C
+    2.124 s  HT -> PC/EOS  826C
+    2.157 s  HT -> PC/EOS  836C
+    2.608 s  PC/EOS -> HT  01C8
+    2.624 s  HT -> PC/EOS  77C0 02C8
+    2.657 s  HT -> PC/EOS  81C8
+    2.692 s  HT -> PC/EOS  77C0 02C8
+    2.916 s  PC/EOS -> HT  4001
+    2.920 s  HT-ON on
+    2.920 s  ACC-ON on
+    2.920 s  PMT-ON on
+    2.930 s  HT -> PC/EOS  4004
+    3.039 s  DET-ON on
+    3.181 s  HT -> PC/EOS  6101
+    3.253 s  HT -> PC/EOS  6204
+    3.571 s  HT -> PC/EOS  6217
+    3.889 s  HT -> PC/EOS  6226
+    4.216 s  HT -> PC/EOS  6236
+    4.534 s  HT -> PC/EOS  6246
+    4.853 s  HT -> PC/EOS  6255
+    4.963 s  filament latch 0 -> 200 (ended here)
+    4.981 s  HT -> PC/EOS  81C8
+    5.175 s  HT -> PC/EOS  6262
+    6.425 s  PC/EOS -> HT  0164
+    6.441 s  HT -> PC/EOS  77C0 0264
+    6.778 s  HT -> PC/EOS  625B
+    6.831 s  PC/EOS -> HT  4000
+    6.835 s  HT-ON off
+    6.835 s  ACC-ON off
+    6.835 s  DET-ON off
+    6.835 s  PMT-ON off
+    6.838 s  filament latch 200 -> 255 (ended here)
+    6.845 s  HT -> PC/EOS  4002
+    6.878 s  HT -> PC/EOS  6100
+    7.833 s  ** state: HIGH-RANGE; ACC AA, FIL 255, bias 6C/6C
+    7.833 s  PC/EOS -> HT  4001
+    7.837 s  HT-ON on
+    7.837 s  ACC-ON on
+    7.837 s  PMT-ON on
+    7.847 s  HT -> PC/EOS  4004
+    7.957 s  DET-ON on
+    8.099 s  HT -> PC/EOS  6101
+    8.170 s  HT -> PC/EOS  6277
+    8.488 s  HT -> PC/EOS  6267
+    8.815 s  HT -> PC/EOS  6258
+    9.133 s  HT -> PC/EOS  6248
+    9.422 s  filament latch 255 -> 100 (ended here)
+    9.433 s  HT -> PC/EOS  8164
+    9.466 s  HT -> PC/EOS  6238
+    9.774 s  HT -> PC/EOS  6232
+   11.841 s  ** state: HT-ON DET-ON HIGH-RANGE PMT-ON; ACC AA, FIL 100, bias 6C/6C
+   11.841 s  PC/EOS -> HT  4000
+   11.846 s  HT-ON off
+   11.846 s  ACC-ON off
+   11.846 s  DET-ON off
+   11.846 s  PMT-ON off
+   11.846 s  filament latch 100 -> 0 (ended here)
+   11.855 s  HT -> PC/EOS  4002
+   11.888 s  HT -> PC/EOS  6100
+   12.844 s  ** state: HIGH-RANGE; ACC AA, FIL 0, bias 6C/6C
+unknown instructions: none
+
+==== clear_slider: Filament stuck at 255, then a filament setting and a kV change with HT off
+    0.000 s  PC/EOS -> HT  000A
+    0.100 s  PC/EOS -> HT  6000
+    0.104 s  BIAS-COARSE latch 9A -> FF
+    0.104 s  BIAS-FINE latch 9A -> FF
+    1.611 s  ACC latch FF -> AA
+    1.625 s  HT -> PC/EOS  800A
+    2.113 s  BIAS-COARSE latch FF -> 6C
+    2.113 s  BIAS-FINE latch FF -> 6C
+    2.124 s  HT -> PC/EOS  826C
+    2.157 s  HT -> PC/EOS  836C
+    2.608 s  PC/EOS -> HT  01C8
+    2.624 s  HT -> PC/EOS  77C0 02C8
+    2.657 s  HT -> PC/EOS  81C8
+    2.692 s  HT -> PC/EOS  77C0 02C8
+    2.916 s  PC/EOS -> HT  4001
+    2.920 s  HT-ON on
+    2.920 s  ACC-ON on
+    2.920 s  PMT-ON on
+    2.930 s  HT -> PC/EOS  4004
+    3.039 s  DET-ON on
+    3.181 s  HT -> PC/EOS  6101
+    3.253 s  HT -> PC/EOS  6204
+    3.571 s  HT -> PC/EOS  6217
+    3.889 s  HT -> PC/EOS  6226
+    4.216 s  HT -> PC/EOS  6236
+    4.534 s  HT -> PC/EOS  6246
+    4.853 s  HT -> PC/EOS  6255
+    4.963 s  filament latch 0 -> 200 (ended here)
+    4.981 s  HT -> PC/EOS  81C8
+    5.175 s  HT -> PC/EOS  6262
+    6.425 s  PC/EOS -> HT  0164
+    6.441 s  HT -> PC/EOS  77C0 0264
+    6.778 s  HT -> PC/EOS  625B
+    6.831 s  PC/EOS -> HT  4000
+    6.835 s  HT-ON off
+    6.835 s  ACC-ON off
+    6.835 s  DET-ON off
+    6.835 s  PMT-ON off
+    6.838 s  filament latch 200 -> 255 (ended here)
+    6.845 s  HT -> PC/EOS  4002
+    6.878 s  HT -> PC/EOS  6100
+    7.833 s  PC/EOS -> HT  0100
+    7.849 s  HT -> PC/EOS  77C0 0200
+    7.882 s  HT -> PC/EOS  8100
+    7.917 s  HT -> PC/EOS  77C0 0200
+   10.839 s  PC/EOS -> HT  000F
+   10.939 s  PC/EOS -> HT  6000
+   10.944 s  BIAS-COARSE latch 6C -> FF
+   10.944 s  BIAS-FINE latch 6C -> FF
+   12.450 s  ACC latch AA -> 80
+   12.464 s  HT -> PC/EOS  800F
+   12.952 s  BIAS-COARSE latch FF -> 55
+   12.952 s  BIAS-FINE latch FF -> 55
+   12.963 s  HT -> PC/EOS  8255
+   12.996 s  HT -> PC/EOS  8355
+   13.448 s  ** state: HIGH-RANGE; ACC 80, FIL 255, bias 55/55
+unknown instructions: none
+
 ==== off_twice: The same, with a second HT OFF command before HT ON
     0.000 s  PC/EOS -> HT  000A
     0.100 s  PC/EOS -> HT  6000

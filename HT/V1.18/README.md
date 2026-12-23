@@ -7,10 +7,19 @@ How the high tension (HT) supply is controlled: accelerating voltage, filament, 
 > - **The oil tank makes up to 30 kV.** Its cable, the gun, and the filament and bias circuits all sit at that voltage. An ordinary meter, probe or glove does not protect you. **Nothing in these documents asks you to measure there, and you should not.**
 > - **The boards around it are dangerous too.** The HT DRIVE board (BH) carries about +550 V, +300 V and −120 V, and the detector line is 10 kV.
 > - **HT OFF does not make it safe.** It is a relay and firmware state. Capacitors stay charged, and the PC can switch HT on again. Isolate the machine from the mains, wait, and discharge with equipment made for this voltage. If you do not have that equipment and training, leave the tank, the cables and the BH board to someone who does.
-> - **Never defeat the HT READY interlock**, and never run the supply with a tank cable unplugged. The feedback signals run through those cables. *[S: 11, 13; the runaway risk is I]*
+> - **Never defeat the HT READY interlock**, and never run the supply with a tank cable unplugged. The feedback signals run through those cables. *[S: 11, 14; the runaway risk is I]*
 > - **HT also means X-rays.** The column is the shield. Do not run HT with the gun or column open.
 >
 > The checks in [3-troubleshooting.md](3-troubleshooting.md) use the low voltage BJ board, its LEDs and the messages. Even there, BJ sits next to the high voltage boards.
+
+## Read this first: the filament can stay at full heat after HT OFF
+
+**A firmware fault.** If HT goes off while the filament setting is still going down, the filament output jumps to its maximum within 10 ms **and stays there with HT off**. On the schematic, neither HT OFF nor the HT READY interlock switches the filament supply off. So the filament may still be at full heat while the gun is vented or opened.
+
+- **To avoid it:** after lowering the filament or the kV, or running an automatic gun function, wait 3 seconds before HT OFF or VENT.
+- **Before opening the gun:** if you suspect it, switch the machine off first.
+
+How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). The firmware part was seen in the emulator. The hardware part is read from the schematic. Neither has been checked on a machine.
 
 **HT will not switch on, drops out, or the PC says the filament is burnt out? Go to [3-troubleshooting.md](3-troubleshooting.md).**
 
@@ -31,12 +40,12 @@ V1.21 differs, so do not assume that everything here holds for it. A short compa
 
 ## Key findings
 
-1. **HT READY cuts HT in hardware.** The contact from the EVAC board powers the enable circuits directly, so vacuum loss removes HT even if this processor has crashed. The firmware also reads it and switches everything off within milliseconds. *[S: 11, 13, 15, 45; F: 2E70; E: `ready_lost`]*
+1. **HT READY cuts HT in hardware.** The contact from the EVAC board powers the enable circuits directly, so vacuum loss removes HT even if this processor has crashed. The firmware also reads it and switches everything off within milliseconds. **The filament supply is not part of this interlock.** Only the firmware turns it off. *[S: 13, 14, 16, 45; F: 2E70; E: `ready_lost`]*
 2. **If HT READY is missing, an HT ON command is ignored and no answer is sent.** *[F: 1DBC; E: `not_ready`]*
 3. **After a loss of HT READY, HT stays off until it is commanded again.** A loss of 2 ms is enough. *[F: 2E5E; E: `ready_lost`]*
-4. **Firmware fault: the filament can start at maximum.** If HT goes off while the filament setting is being lowered, the filament DAC is left at 255 instead of 0. The next HT ON then starts the filament at its maximum setting and ramps it down over up to about 2.5 s. This can shorten or end filament life. *[F: 2DFC–2E20; E: `off_in_ramp`, `lost_in_ramp`. The effect on the filament is I]* [How to avoid it](3-troubleshooting.md#filament-starts-at-maximum)
-5. **A broken filament or a high load current does not switch HT off.** The board only reports them. The limit of 150 µA in the manual must be handled by the PC. *[F: 31E6, 33A4–3420; E: `open_fil`, `overload`]*
-6. **If the PC or the RS485 bus dies, HT stays on.** There is no timeout. Losing HT READY still switches it off. *[E: `bus_dead`]*
+4. **The filament fault described above.** *[F: 2DFC–2E20; E: `off_in_ramp`, `fil_stuck`, `lost_in_ramp`; S: 14. That the filament really stays hot is I]*
+5. **The board never switches HT off for a broken filament or a high load current.** It only reports them. *[F: 31E6, 33A4–3420; E: `open_fil`, `overload`]* The PC program (version 5.26) switches HT off above 150 µA, unless automatic gun control is running, but does not do so for a broken filament. *[D: SEMMGR32 4064F0, Jsm5000 4B7475, 4B7482]* The PC software of this machine is unknown.
+6. **If the PC or the RS485 bus dies, HT stays on.** There is no timeout, and then no overcurrent protection either. Losing HT READY still switches it off. *[E: `bus_dead`]*
 7. **After a reset the board is set to 30 kV.** HT ON without a kV command first would give 30 kV. *[F: 1B50, 1B5A; E: `on_no_kv`]* Whether the PC always sends the kV first is not checked.
 8. **Bias settings are kept in RAM only** and return to defaults at every reset. The PC reloads them from its own file. *[F: 0100–01E9]*
 9. **Firmware fault: LaB6 bias interpolation is wrong between the stored point and the next higher kV point.** It mixes in the tungsten table. It matters only with a LaB6 filament. *[F: 28EC, 2920; E: `store`]*
@@ -62,9 +71,8 @@ None of these need a measurement on a high voltage point.
 
 | Question | What settles it |
 |---|---|
-| Does the PC send HT OFF twice, or in some other way hide finding 4? | Record the RS485 bus while lowering the filament and pressing HT OFF. Look for a second 4000 |
+| Does the filament really stay heated after the fault? | See whether LD3 on BJ stays lit after HT OFF, if it is visible without removing a cover. **Do not provoke the fault with a filament you want to keep** |
 | Does the PC always send the kV before the first HT ON? | Record the bus from power-on to the first HT ON |
-| What does the PC do on 61FF, and at what load current does it act? | Record the bus and the screen at a real filament failure, or examine the 5600 program |
 | Is the load current scale 0.78 µA per count? | Compare 62xx on the bus with the LC value on the screen |
 | What are normal values for TP1 to TP7 on BJ? | Record them on a healthy machine at a few kV settings, on the BJ board only |
 | Does the filament monitor work at low filament settings? | Note the setting at which LD3 lights |
@@ -75,4 +83,5 @@ None of these need a measurement on a high voltage point.
 - **Disassembly:** all 4,716 instructions were compared with rizin's H8/300 disassembler. No differences.
 - **Version:** the chip label says 1.18 and the firmware reports 1.18 over RS485.
 - **Independent sources:** the kV table in the JEOL PC program is the same as the firmware's. The kV points where bias can be stored match the manual (p. 3-41). The 10 count offset the firmware subtracts from the load current matches the one the schematic adds.
-- **Behaviour:** 20 emulator scenarios, all through the real RS485 protocol. None hit an unknown instruction. Finding 4 was repeated at 100 different moments of the ramp and happened in 99.
+- **Behaviour:** 24 emulator scenarios, all through the real RS485 protocol. None hit an unknown instruction. Finding 4 was repeated at 100 different moments of the ramp and happened in 99.
+- **Correction (2026-12-23):** the first edition said the fault takes effect only at the next HT ON. That was wrong. The work on V1.21 found that the filament supply has no other switch, and I confirmed it on sheets 7, 13, 14, 16 and 17.

@@ -30,7 +30,7 @@ HT READY is read in the main loop without any filter, so a very short drop is en
 
 The accelerating voltage DAC and the bias are not changed.
 
-**Exception:** if the filament was ramping down at that moment, its DAC ends at 255, not 0. See [filament starts at maximum](3-troubleshooting.md#filament-starts-at-maximum).
+**Exception:** if the filament was ramping down at that moment, its DAC ends at 255, not 0, and stays there. See [filament stays at maximum](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off).
 
 ## Changing the kV (messages 00xx, then 6000)
 
@@ -107,4 +107,4 @@ Measured every 20 ms, averaged over 16 samples and sent as 62xx every 0.32 s if 
 | 150 µA, limit in the manual | C0 |
 | about 191 µA, highest value possible | F5 |
 
-The value includes the current through the 1000 MΩ feedback divider, about 1 µA per kV. *[I]* **The firmware takes no action at any load current.** *[E: `overload`]*
+The value includes the current through the 1000 MΩ feedback divider, about 1 µA per kV. *[I]* **The firmware takes no action at any load current.** *[E: `overload`]* The PC program does, see [finding 5](README.md#key-findings).

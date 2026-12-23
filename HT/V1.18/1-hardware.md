@@ -16,12 +16,14 @@ The BJ photo shows PP02122-4 with a U21 label reading V1.18. *[P]* The drawing i
 
 ## Interlock
 
-HT READY is a contact on the EVAC board (FH2) wired to BJ1 pins 3 and 2. *[S: 15, 45]* When it is closed, current flows from +15 V through R97, LED LD2 and optocoupler PC12 on BJ, the contact, and back to two optocouplers on BH: *[S: 13, 15]*
+HT READY is a contact on the EVAC board (FH2) wired to BJ1 pins 3 and 2. *[S: 16, 45]* When it is closed, current flows from +15 V through R97 on BH, LED LD2 and optocoupler PC12 on BJ, the contact, and back to two optocouplers on BH: *[S: 13, 14, 16]*
 
 - **PC1** enables the accelerating voltage regulator.
-- **PC2** lights LD1 on BH. Through relay RY3 it lets oscillator U2 run. U2 feeds the HT, detector and filament drivers.
+- **PC2** lights LD1 on BH. Through relay RY3 it lets oscillator U2 run. U2 drives the HT and detector transformers.
 
-With the contact open, none of these can run, whatever the firmware does.
+With the contact open, the HT and the detector supply cannot run, whatever the firmware does.
+
+**The filament supply is not in the interlock.** It takes +39 V through regulator TR14 to its own self-oscillating transistor pair (BH10, BH11). RY3, RY4, PC1 and U2 are not in that path. The +39 V comes from BJ and RGLTR-1 through fuses and regulators only, with no switch. *[S: 7, 14, 17]* **So with the machine on, the filament goes out only because the firmware writes 0 to its DAC.** *[I]* This is why the [filament fault](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) matters.
 
 ## MCU pins (U21, H8/338)
 
@@ -39,7 +41,7 @@ All outputs on P9 are **active low**.
 | 31 | P9.1 | COLL | Low collector voltage, RY9 | Normal |
 | 26 | P9.6 | not used | | |
 
-*[S: 13, 15, 16; F: 1D08, 1DA2, 1AFC]*
+*[S: 13, 14, 15; F: 1D08, 1DA2, 1AFC]*
 
 | Pin | Port | Signal |
 |---|---|---|
@@ -63,9 +65,9 @@ All outputs on P9 are **active low**.
 | P6.2 | U18, U12 | Bias, coarse motor | TP6. Actual position on TP5 |
 | P6.3 | U19, U13 | Bias, fine motor | TP3. Actual position on TP2 |
 
-*[S: 16, 17; voltages are C]* TP7 is the load current. The bias motors follow the DAC with an analogue circuit. **The firmware never checks that they arrived.** *[S: 17; F: 2A76, 2AB0]*
+*[S: 16; voltages are C]* TP7 is the load current. The bias motors follow the DAC with an analogue circuit. **The firmware never checks that they arrived.** *[S: 16; F: 2A76, 2AB0]*
 
-The 1000 MΩ feedback resistor and R13 (332 kΩ) on BH give 30 kV at TP1 = 9.96 V in the high range. This confirms the scale independently. *[S: 11, 13; C]*
+The 1000 MΩ feedback resistor and R13 (332 kΩ) on BH give 30 kV at TP1 = 9.96 V in the high range. This confirms the scale independently. *[S: 11, 14; C]*
 
 Expected TP1: *[F: 1BF2–1C54; C]*
 
@@ -89,11 +91,11 @@ TP1 shows the **requested** voltage. It is there with HT off, and it does not pr
 | LED | Meaning |
 |---|---|
 | BJ LD2 | HT READY contact closed |
-| BJ LD3 | Filament current flows |
+| BJ LD3 | Filament current flows. **It works with HT off too**, so lit with HT off means the filament is being heated |
 | BJ LD1, LD4, LD5, LD6, LD7 | +39 V, +30 V, +15 V, −15 V, +5 V present |
 | BH LD1 | HT READY reached the drive board |
 
-*[S: 13, 15–17]* **No LED shows that high voltage is present or absent.**
+*[S: 14, 16, 17]* **No LED shows that high voltage is present or absent.**
 
 ## Connectors on BJ
 
@@ -108,7 +110,7 @@ TP1 shows the **requested** voltage. It is there with HT off, and it does not pr
 | BJ12, BJ13 | RS485. R10, 150 Ω, terminates BJ13 |
 | BJ14, BJ15 | Reset |
 
-*[S: 14–17]* Ground points are G1 to G3 and TM1 to TM3.
+*[S: 15–17]* Ground points are G1 to G3 and TM1 to TM3.
 
 ## Dangerous points: do not touch, do not probe
 
@@ -123,10 +125,10 @@ TP1 shows the **requested** voltage. It is there with HT off, and it does not pr
 
 *[S: 11–14]*
 
-**Switches S1, S2 and S3 on BH (AUTO/MAN).** In MAN they bypass the regulators for the HT, detector and filament supplies and use VR2, VR3 and VR4 instead. *[S: 13]* In that position neither the firmware nor the kV display controls the output. Leave them in AUTO.
+**Switches S1, S2 and S3 on BH (AUTO/MAN).** In MAN they bypass the regulators for the HT, detector and filament supplies and use VR2, VR3 and VR4 instead. *[S: 14]* In that position neither the firmware nor the kV display controls the output. Leave them in AUTO.
 
 The tank also contains the two bias resistors, VR2 (20 MΩ, marked as changed to 25 MΩ) and VR1 (2 MΩ, marked as changed to 5 MΩ), turned by the motors through an insulated drive. *[S: 11]*
 
 ## Collector voltage
 
-Relays RY9 (COLL) and RY10 (BEI/SEI) choose what BH8 delivers: the +300 V tap, a lower tap, or the negative tap. *[S: 13]* SEI uses the positive taps and BEI the negative one. The exact routing was read from a poor scan, so treat it as *[I]*.
+Relays RY9 (COLL) and RY10 (BEI/SEI) choose what BH8 delivers: the +300 V tap, a lower tap, or the negative tap. *[S: 14]* SEI uses the positive taps and BEI the negative one. The exact routing was read from a poor scan, so treat it as *[I]*.

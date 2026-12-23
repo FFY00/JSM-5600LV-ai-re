@@ -16,7 +16,8 @@ Gun G;
 static int latch[4];                       /* ACC, FIL, GB-C, GB-F as the DACs see them */
 static u8 rxq[256]; static u8 rxh,rxt; static u64 rxnext; static int echo; static u64 echot;
 static int hton(void){ return !(M[0xFFC1]&0x80); }
-static int filcur(void){ return G.evac_ok&&G.fil_ok&&hton()&&latch[1]>=G.fil_min; }
+/* Neither HT READY nor HT-ON switches the filament supply (sheet 14), so only the latch counts. */
+static int filcur(void){ return G.fil_ok&&latch[1]>=G.fil_min; }
 static u8 board_read(u16 a,u8 v){
   if(a==0xFFBF) return (v&0xfc)|(G.evac_ok?0:1)|(filcur()?0:2);
   if(a==0xFFBE){ int x=G.load; if(x<0) x=G.evac_ok&&hton()&&filcur()? latch[1]/2 : 0; x+=10; return x>255?255:x; }

@@ -131,7 +131,7 @@ Hex, coarse/fine. Values between are filled in the same way. *[F: 0100–01E9]*
 
 ## The two faults in detail
 
-**Filament DAC left at 255.** Each ramp step is started by a timer and runs up to 10 ms later. HT off sets the DAC and F901 to 0 (1E38, 1E3E), but does not cancel the step or clear the direction F900. The step at 2DE8 then runs once more. With F900 = FF it calculates 0 − 1 = FF and writes that to the DAC (2E04, 2E20). With F900 = 1 the result is 1, which is harmless. A fix would be to check F8F6 at the start of 2DE8, or to clear F900 in 1DA2.
+**Filament DAC left at 255.** Each ramp step is started by a timer and runs up to 10 ms later. HT off sets the DAC and F901 to 0 (1E38, 1E3E), but does not cancel the step or clear the direction F900. The step at 2DE8 then runs once more. With F900 = FF it calculates 0 − 1 = FF and writes that to the DAC (2E04, 2E20), where it stays until the next HT ON, HT OFF message or reset. With F900 = 1 the result is 1, which is harmless. A fix would be to check F8F6 at the start of 2DE8, or to clear F900 in 1DA2.
 
 **LaB6 interpolation.** Routine 20E6 has one half for each filament type. In the LaB6 half, the slope towards the previous stored point is taken as `F7FA[code] − F780[previous]` (28EC) and `F82F[code] − F7B5[previous]` (2920). F780 and F7B5 are the tungsten tables. They should be F7FA and F82F, as in the start value at 296C and 29DE.
 

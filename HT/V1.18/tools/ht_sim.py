@@ -134,6 +134,18 @@ def off_in_ramp(s):
     """HT OFF while the filament is being lowered, then HT ON again"""
     s.volt(10); s.send(0x01c8); s.send(0x4001, after=3.5); s.send(0x0164, after=.4); s.send(0x4000, after=1); s.state()
     s.at('F901 (filament now) = %d' % s.L.emu_peek(0xf901 + s.shift)); s.send(0x4001, after=3); s.state()
+def fil_stuck(s):
+    """Filament setting to 0, HT OFF 0.4 s later, then 60 s of waiting with HT off"""
+    s.volt(10); s.send(0x01c8); s.send(0x4001, after=3.5); s.send(0x0100, after=.4); s.send(0x4000, after=1); s.state(); s.bus(60); s.at('60 s later'); s.state()
+def fil_wait(s):
+    """The same, but HT OFF 3 s after the setting was lowered"""
+    s.volt(10); s.send(0x01c8); s.send(0x4001, after=3.5); s.send(0x0100, after=3); s.send(0x4000, after=1); s.state()
+def clear_on_off(s):
+    """Filament stuck at 255, then HT ON, 4 s wait, HT OFF"""
+    s.volt(10); s.send(0x01c8); s.send(0x4001, after=3.5); s.send(0x0164, after=.4); s.send(0x4000, after=1); s.state(); s.send(0x4001, after=4); s.state(); s.send(0x4000, after=1); s.state()
+def clear_slider(s):
+    """Filament stuck at 255, then a filament setting and a kV change with HT off"""
+    s.volt(10); s.send(0x01c8); s.send(0x4001, after=3.5); s.send(0x0164, after=.4); s.send(0x4000, after=1); s.send(0x0100, after=3); s.volt(15); s.state()
 def off_twice(s):
     """The same, with a second HT OFF command before HT ON"""
     s.volt(10); s.send(0x01c8); s.send(0x4001, after=3.5); s.send(0x0164, after=.4); s.send(0x4000, after=1); s.send(0x4000, after=1); s.state()
@@ -171,7 +183,7 @@ def store_bad(s):
     s.volt(11); s.send(0x1f02, after=.5)
 
 
-ALL = [on, on_no_kv, not_ready, ready_lost, kv_on, open_fil, no_fil, test_ok, test_open, test_cut, off_in_ramp, off_twice, lost_in_ramp, lab6, overload, bus_dead, signals, version, store, store_bad]
+ALL = [on, on_no_kv, not_ready, ready_lost, kv_on, open_fil, no_fil, test_ok, test_open, test_cut, off_in_ramp, fil_stuck, fil_wait, clear_on_off, clear_slider, off_twice, lost_in_ramp, lab6, overload, bus_dead, signals, version, store, store_bad]
 
 
 def one(job):

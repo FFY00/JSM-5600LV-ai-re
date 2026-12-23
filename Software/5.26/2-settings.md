@@ -69,7 +69,7 @@ Every one of these has a tool, see [service tools](4-service-tools.md).
 | `[BEIW1]` to `[BEIW3]` | Offset and level of the backscatter detector, sent at every start |
 | `[BCX]` | Spot and line position for analysis |
 | `[VIDEO]` | Capture card picture settings |
-| `[LV]` | Valve positions for 10 to 270 Pa. Missing in the supplied file. Written by the LV tool |
+| `[LV]` | Valve positions for 10 to 270 Pa. **Missing in the supplied file, and then zeros are sent to the LV board.** Written by the LV tool. [Example](../JSM-5600-floppies/README.md#lv-table) |
 | `[SRT]` | Scan rotation. Missing in the supplied file |
 | `[STAGE] Origin_Z, XOFF, YOFF` | Stage reference |
 | `[STEP]` | Step sizes of the focus, stigmator, contrast and other controls. Not in the supplied file, built-in values are used |

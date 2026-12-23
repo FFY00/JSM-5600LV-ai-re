@@ -9,16 +9,16 @@
 | HT will not switch on, or switches off | [HT](#ht) |
 | A message is on the screen | [Messages](#messages) |
 | Values show, but buttons do nothing | [Buttons](#buttons-do-nothing) |
-| Live picture is missing, everything else works | The video capture card or its cable, not SCSI. *[I]* |
+| Live picture is missing, everything else works | The video capture card or its cable (NP3, VIDEO 1 on the rear), not SCSI. *[schematic sheet 48]* |
 
 ## Start problems
 
 | What you see | Cause | Check |
 |---|---|---|
 | "ASPI for windows failed init" | The ASPI driver is missing or does not start | Install `ASPI32.EXE` from the `SCSI` folder of the disc. Is a SCSI card listed in Windows? |
-| "Not found SEM" | No SCSI device calls itself `JEOL` | Is the microscope on, and was it on **before** the software? Then cable, terminator, SCSI address. The device should show in the start list of the SCSI card. Then the [NM board](../../Boards/NM-image-processor/README.md) |
+| "Not found SEM" | No SCSI device calls itself `JEOL` | Is the microscope on, and was it on **before** the software? Then cable, terminator, SCSI address. The device should show in the start list of the SCSI card. Then the board with the FIS CPU: [NP](../../Boards/NP-image-memory/FIS-V3.14/README.md) in Filipe's machine, [NM](../../Boards/NM-image-processor/README.md) in terminus' |
 | Splash picture, then nothing after about 2 minutes | `SEMMGR32.EXE` was not ready within 120 s | Is a message box hidden behind the splash picture? Is an old `SEMMGR32.EXE` still running? End it and start again |
-| "Disconnected !!" during use | One poll failed. SCSI answers must come within 5 s | Microscope power, SCSI cable, NM board restarted. The software must be started again |
+| "Disconnected !!" during use | One poll failed. SCSI answers must come within 5 s | Microscope power, SCSI cable, FIS CPU restarted (NP board in Filipe's machine). The software must be started again |
 
 **"Disconnected !!" closes the PC programs. It does not switch HT off,** because the connection is gone. *[SEMMGR32 406743, timer 1; I]* Check the state on the microscope itself.
 
@@ -47,7 +47,7 @@ It checks 5 s after HT ON and 0.5 s after each change of the load current. Then 
 
 **The software shows what the microscope reports, not what you clicked.** If values are shown but no button has an effect:
 
-- The FIS firmware may be too old. V1.32 ignores the commands of 5.26 and answers "good", so no error appears. See [FIS V1.32](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#pc-software-that-does-not-match).
+- **Only on machines like terminus', with an NM board:** the FIS firmware may be too old. V1.32 ignores the commands of 5.26 and answers "good", so no error appears. Filipe's machine has V3.14 on the NP board. That one is not dumped, so how it answers is not known. See [FIS V1.32](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#pc-software-that-does-not-match).
 - The board for that function may not answer on the internal bus. The PC then tries up to 8 times and gives up **without a message**. *[SEM32 10021AEE]*
 - The automatic functions do nothing, without a message, during beam blanking, external scan, a photo, or another automatic function. *[SEM32 10002BC2]*
 

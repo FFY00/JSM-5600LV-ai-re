@@ -2,6 +2,8 @@
 
 What the PC programs do, what every setting means, what each message is triggered by, and what a replacement would have to do. Read from the program code. **Nothing here has been tried on a microscope or by running the software.**
 
+This is the software Filipe's microscope runs, according to Filipe. The copy read here comes from a JSM-5610LV disc. These pages hold for 5.26 only, see [other versions](../README.md).
+
 **Something does not work? Go to [3-messages-and-troubleshooting.md](3-messages-and-troubleshooting.md).**
 
 | File | Contents |
@@ -22,7 +24,7 @@ What the PC programs do, what every setting means, what each message is triggere
 4. **The main window closes without a message if the start takes longer than 120 s.** *[Jsm5000 5D8306–5D8391]*
 5. **Most start-up failures are not reported.** Only "ASPI for windows failed init" and "Not found SEM" are. *[SEM32 10029990]*
 6. **The wrong mains frequency setting is sent to the microscope at every start.** It is `[POWERSYNC] FEQ` in `adjust.ini`. Supplied value: 50. *[SEM32 1000DEE0]*
-7. **`adjust.ini` and the tables next to it belong to one microscope.** The supplied files are only examples. Back up the ones on a working PC. *[I]*
+7. **`adjust.ini` and the tables next to it belong to one microscope.** The supplied files are only examples. Back up the ones on a working PC. [Real data of a JSM-5600LV](../JSM-5600-floppies/README.md#the-backup-data) differs in nearly every value.
 8. **A final test tool on the disc gives JEOL's own limits** for lens currents, gun alignment currents and accelerating voltage. See [acceptance values](4-service-tools.md#factory-acceptance-values).
 9. **The status of the microscope is open to the network.** `SEMMGR32.EXE` sends it to anyone who connects to port 22301. No password check was found. *[SEMMGR32 40A3B0]*
 
@@ -34,7 +36,7 @@ What the PC programs do, what every setting means, what each message is triggere
 | HT is switched off above 150 µA | **Confirmed.** Not during automatic gun control, and it can be disabled |
 | It has the collector command of HT V1.21 | **Confirmed.** Menu Tools, Neutralizer sends `69 00` or `69 01`. *[SEM32 10012018]* |
 | `FEQ` in `adjust.ini` affects the scan timing of EOS V1.34 | **Confirmed on the PC side.** It sends `57 00` for 50 Hz and `57 01` for 60 Hz. The effect is in the [EOS V1.34 pages](../../Boards/CD-electron-optics/EOS-V1.34/README.md) |
-| It cannot control a microscope with FIS V1.32 | **Supported.** Bus messages use SCSI commands that V1.32 does not know. `SEM32.DLL` has no older way of sending and does not check the version. *[SEM32 10021AEE]* |
+| It cannot control a microscope with FIS V1.32 (terminus', not Filipe's) | **Supported.** Bus messages use SCSI commands that V1.32 does not know. `SEM32.DLL` has no older way of sending and does not check the version. *[SEM32 10021AEE]* |
 
 ## How far to trust each statement
 

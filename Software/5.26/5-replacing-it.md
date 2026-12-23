@@ -1,12 +1,12 @@
 # What replacement software would need
 
-A summary for someone who wants to write new software. The commands themselves are documented separately in the [PC to microscope pages](../../Communication/pc-to-hardware/README.md) and in the [FIS pages](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md).
+A summary for someone who wants to write new software. The commands themselves are documented separately in the [PC to microscope pages](../../Communication/pc-to-hardware/README.md) and in the [FIS V1.32 pages](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md), which are for terminus' machine.
 
 ## The link
 
 - SCSI through ASPI, one device that calls itself `JEOL`. On a modern system the same commands can be sent with a SCSI pass-through driver. *[I]*
-- Everything goes to the FIS processor on the NM board. It forwards messages to the other boards.
-- The picture is a separate video signal to a capture card. *[I]*
+- Everything goes to the FIS processor: on the NP board in Filipe's machine (V3.14, not dumped), on the NM board in terminus' (V1.32). It forwards messages to the other boards.
+- The picture is a separate video signal to a capture card. *[schematic sheet 48]*
 
 ## How the software sends
 

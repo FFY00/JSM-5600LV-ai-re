@@ -4,7 +4,7 @@
 
 ```
 Jsm5000.exe   main window ----calls----+
-OKB.EXE       operation panel ---------+--> SEM32.DLL --> ASPI --> SCSI --> FIS (NM board)
+OKB.EXE       operation panel ---------+--> SEM32.DLL --> ASPI --> SCSI --> FIS CPU
 MS.EXE        motor stage -------------+        |
 service tools -------------------------+        |
                                        SEMMGR32.EXE polls FIS every 10 ms
@@ -29,7 +29,9 @@ Commands go from any program directly through `SEM32.DLL` to the microscope. Cha
 | `AdjInst.exe` | 1.00, 2000-04-05 | Copies the backup diskette with this microscope's adjustment files to the PC |
 | `dbmon.exe` | | Shows the debug text of the programs |
 
-The live picture does not come over SCSI. It comes from a video capture card (FlashPoint 3D or 3Dx, drivers on the disc). *[I, from the drivers and the calls to `fp3d32.dll`]* **A live picture without control, or control without a picture, tells you which link is broken.**
+The FIS CPU is on the **NP board** in Filipe's machine and on the NM board in terminus'.
+
+The live picture does not come over SCSI. It has its own cable: NP3 on the NP board to VIDEO 1 on the rear, then to the video capture card in the PC. *[schematic sheet 48]* The card is a FlashPoint 3D or 3Dx, drivers on the disc. **A live picture without control, or control without a picture, tells you which link is broken.**
 
 ## What happens at the start
 

@@ -436,6 +436,20 @@ def distances_and_kv():
     m = scene(10); m.z = 0x43; m.run(seconds=1); focus(m); x = focus(m)[0]; print('    sensor says 55 mm, real 10 mm: %+.1f' % x); check('sensor plausible but wrong: focus far off', abs(x) > 300)
 
 
+def service_searches():
+    "1E12 (narrow focus sweep), 1E14 3001 (check of the Z sensor) and 1E16 (stigmator Y wobble)"
+    def run(m):
+        k = len(m.sent); m.queue.append([0x1E12, 1]); m.run(until=lambda m: any(x[0] == 0x5302 for _, x in m.sent[k:]), seconds=90)
+        w = [x[0] for _, x in m.sent[k:]]; return m.sp.error(m), w
+    e = []
+    for mm in (10, 25, 45): x, w = run(scene(mm)); e.append(x); print('    1E12 at %d mm: error %+.1f' % (mm, x))
+    print('    words of 1E12: ' + ' '.join('%04X' % x for x in w)); check('1E12 finds the focus', all(abs(x) < 3 for x in e)); check('sends 8900 and 8901, no 1F01', 0x8900 in w and 0x8901 in w and 0x1F01 not in w)
+    m = scene(20); m.z = z_code(30); m.run(seconds=1); x, w = run(m); print('    1E12, sensor says 30 mm, real 20 mm: error %+.1f' % x); check('missed when the expected setting is more than C0 off', abs(x) > 3)
+    m = scene(20); k = len(m.sent); send(m, [0x1E14, 0x3001], s=15); w = [x for _, x in m.sent[k:]]; check('1E14 3001 only answers 3004 and 3002', w == [[0x1E14, 0x3004], [0x1E14, 0x3002]])
+    m = scene(20); eos(m, sy=0x7C0); k = len(m.sent); send(m, [0x1E16, 1], s=5); send(m, [0x1E16, 0], s=4); w = [x[1] for _, x in m.sent[k:] if x[0] == 0x0B00]
+    print('    1E16: %03X to %03X, stops at %03X' % (min(w), max(w), w[-1])); check('1E16 swings 2F4 to both sides and stops where it began', (min(w), max(w), w[-1]) == (0x7C0 - 0x2F4, 0x7C0 + 0x2F4, 0x7C0))
+
+
 # ---- faults in the video and scan path
 
 def faults():
@@ -456,7 +470,7 @@ def faults():
 
 
 ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, signals, idle,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, magnifications, reports, wobble, scan_lines, bias, z_wrong_place, faults]
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, magnifications, reports, wobble, service_searches, scan_lines, bias, z_wrong_place, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

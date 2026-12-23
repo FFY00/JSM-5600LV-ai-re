@@ -326,7 +326,7 @@ kV codes 1B–24 share one row, 25–2E one, 2F–34 one. Codes above 34 use the
 | **1E13 1301** *[F: F392C]* | Input grounded, gain 80. Offset from 64 up to C7 until the average is exactly 80. If never, C8 is stored without an error |
 | **1E14 1401** *[F: F34B0, F32D2]* | **The stage must be at 20 mm.** Gain 99, offset 64…B3. Every offset that reads 18 to 22 mm is noted, the middle one of those for 20 mm is stored. **If the stage is somewhere else, it stores offset 00 and reports success.** Then every distance is wrong *[E: `z_wrong_place`]* |
 | **1E14 3001** *[F: F3626]* | Meant as a check at 48 mm. It looks for an offset that gave 47 to 49 mm in the list of 1401. That list only holds 18 to 22 mm and is emptied at the end. **So it never changes anything** |
-| **1E12 xxx1** *[F: F3C74, F3A90]* | ACB, then OL ±C0 /2 around the expected setting. Sends 8900 and 1F01 |
+| **1E12 xxx1** *[F: F3C74, F3A90]* | ACB, then OL ±C0 /2 around the expected setting. Sends 8900 and 8901. If the real focus is further away than C0, it is missed *[E: `service_searches`]* |
 | **1E10 0001 kkuu** *[F: F42C8, F3F5A]* | Gun bias. Below |
 | 1E15, 1E16 | Wobble of stigmator X, Y: a sine of ±2F4 around the present value, 18 values (decimal) for one turn, one turn in 1.7 s. After "off" it finishes the turn and stops at the old value *[E: `wobble`]* |
 

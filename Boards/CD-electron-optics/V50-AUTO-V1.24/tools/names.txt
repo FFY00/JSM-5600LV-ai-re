@@ -51,8 +51,8 @@ E079:01FC set_AFC_0_unused # Fine focus coil to 0 (not used)
 E079:0212 send_started # Sends xx04 0000
 E079:0240 send_finished # Sends xx02 0000
 E079:026E send_scan_speed # Puts the last 56xx word on the bus again
-E079:02A4 request_io_bus # 5D01 until 5D02 0021 is heard
-E079:030E release_io_bus # 5D03
+E079:02A4 request_io_bus # Sends 5D01, then waits for 5D04, at most 4096 looks. Returns 1 if it came
+E079:030E release_io_bus # Sends 5D00 until sent, then waits for 5D02
 E079:0378 auto_allowed # 1 if HT is on and no scan mode forbids it
 E079:03C8 cmd_4101_auto_gun # 4101: automatic gun alignment
 E079:042C cmd_5201_acb # 5201: automatic contrast and brightness
@@ -61,7 +61,7 @@ E079:051E cmd_5401_asd # 5401: automatic stigmator
 E079:061A after_kv_change # 80xx: starts what waited for the kV
 E079:073A wait_beam_on # Waits up to FA timer ticks (2.5 s) for 4702
 E079:081E run_after_kV # After 80xx: the chain chosen by bits 04 and 08 of 55xx
-E079:0870 cmd_5E_chain # 5E01: contrast, stigmator and focus in one run
+E079:0870 cmd_5E_chain # 5E0x: focus and contrast chosen by bits 01 and 02 of 55xx. The number x is not used
 E079:0904 command_switch_old # Second way to call the four automatic functions by their word. Its caller is not reached by the bus (not used)
 E079:0944 sharpness_20_times_unused # Takes the sharpness 20 times and stores it. A test of the repeatability (not used)
 E079:09BA sharpness_once_unused # The same, once, with a slower clock (not used)
@@ -857,10 +857,10 @@ F313:06A4 start_video_calibration # Takes the outputs, scan mode, contrast and d
 F313:06FE end_video_calibration # Gives the outputs back, sends the scan mode
 F313:073A video_average_once # One pass and its average, for 1E13
 F313:07FC svc_1E13_video_offset # 1E13: searches the video A/D offset for the average 80
-F313:092E send_1F01_OL_fine # 1F01 with the fine objective
+F313:092E send_8901_OL_fine # 8901 with the fine objective
 F313:0960 OL_sweep_C0 # Objective +-C0 in steps of 2 around the setting for the distance
 F313:0A52 OL_sweep_20 # Not used
-F313:0B44 svc_1E12_OL_WD # 1E12: focuses and reports objective setting and distance
+F313:0B44 svc_1E12_OL_WD # 1E12: contrast, then a narrow focus sweep. Sends 8900 and 8901
 F3CD:0008 send_bias_coarse # Sends 02xx
 F3CD:0040 send_bias_fine # Sends 03xx
 F3CD:0078 send_1E10_started # 1E10 0004

@@ -42,8 +42,8 @@ E07D:0044 run_auto_function # Calls one of nine functions through the table at 0
 E07D:0076 send_started # Sends xx04 0000
 E07D:00A4 send_finished # Sends xx02 0000
 E07D:00D2 send_scan_speed # Puts the last 56xx word on the bus again
-E07D:0108 request_io_bus # 5D01 until 5D02 0021 is heard
-E07D:0172 release_io_bus # 5D03
+E07D:0108 request_io_bus # Sends 5D01, then waits for 5D04, at most 4096 looks. Returns 1 if it came
+E07D:0172 release_io_bus # Sends 5D00 until sent, then waits for 5D02
 E07D:01DC auto_allowed # 1 if HT is on and no scan mode forbids it
 E07D:022C cmd_4101_auto_gun # 4101: automatic gun alignment
 E07D:029E cmd_5201_acb # 5201: automatic contrast and brightness
@@ -732,7 +732,7 @@ EF4A:01FE chain_all_old # Not used
 EF4A:0256 after_kv_change # 80xx: starts what waited for the kV
 EF4A:0390 wait_beam_on # Waits up to FA timer ticks (2.5 s) for 4702
 EF4A:048E run_after_kV # After 80xx: the chain chosen by bits 04 and 08 of 55xx
-EF4A:04E0 cmd_5E_chain # 5E01: contrast, stigmator and focus in one run
+EF4A:04E0 cmd_5E_chain # 5E0x: focus and contrast chosen by bits 01 and 02 of 55xx. The number x is not used
 EF4A:057E set_clock_3C # Not used
 EFA1:002A afd_wide_search # Objective sweep over the whole range
 EFA1:00EE OL_sweep_older # Older full search, used only by afd_old_sequence (not used)
@@ -792,10 +792,10 @@ F217:06A8 start_video_calibration # Takes the outputs, scan mode, contrast and d
 F217:0702 end_video_calibration # Gives the outputs back, sends the scan mode
 F217:073E video_average_once # One pass and its average, for 1E13
 F217:0800 svc_1E13_video_offset # 1E13: searches the video A/D offset for the average 80
-F217:0932 send_1F01_OL_fine # 1F01 with the fine objective
+F217:0932 send_8901_OL_fine # 8901 with the fine objective
 F217:0964 OL_sweep_C0 # Objective +-C0 in steps of 2 around the setting for the distance
 F217:0A56 OL_sweep_20 # Not used
-F217:0B48 svc_1E12_OL_WD # 1E12: focuses and reports objective setting and distance
+F217:0B48 svc_1E12_OL_WD # 1E12: contrast, then a narrow focus sweep. Sends 8900 and 8901
 F2D1:000A send_bias_coarse # Sends 02xx
 F2D1:0042 send_bias_fine # Sends 03xx
 F2D1:007A send_1E10_started # 1E10 0004

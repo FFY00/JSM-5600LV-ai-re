@@ -227,6 +227,18 @@ wobble: 1E15, stigmator X wobble, on and off, and 5301 while it runs
     first at 1.03 s, from 54C to B34, one value every 92 ms
     86 more values during 5301. After 1E15 0000 it stops at 840
     PASS  stops at the starting value
+service_searches: 1E12 (narrow focus sweep), 1E14 3001 (check of the Z sensor) and 1E16 (stigmator Y wobble)
+    1E12 at 10 mm: error +0.0
+    1E12 at 25 mm: error +0.0
+    1E12 at 45 mm: error +1.0
+    words of 1E12: 5D01 5204 9500 9600 9500 9600 5D00 4B01 5202 5D01 5304 9000 8900 5D00 8900 8901 4B01 5302
+    PASS  1E12 finds the focus
+    PASS  sends 8900 and 8901, no 1F01
+    1E12, sensor says 30 mm, real 20 mm: error -106.0
+    PASS  missed when the expected setting is more than C0 off
+    PASS  1E14 3001 only answers 3004 and 3002
+    1E16: 4CC to AB4, stops at 7C0
+    PASS  1E16 swings 2F4 to both sides and stops where it began
 scan_lines: 7204, second word: high byte = number of lines
     0100: 40 blocks, 0.0 s
     0300: 120 blocks, 0.0 s
@@ -256,4 +268,4 @@ faults: Faults of the scan pattern chips, the scan and the video input. Right va
     PASS  no scan: focus is wrong
     PASS  no video: contrast and brightness at their ends, stigmator off the grid
 
-34 run, all checks pass
+35 run, all checks pass

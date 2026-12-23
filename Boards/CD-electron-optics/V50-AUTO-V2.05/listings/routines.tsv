@@ -42,8 +42,8 @@ E0814	E07D:0044	run_auto_function	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_
 E0846	E07D:0076	send_started	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, after_kv_change, wait_beam_on, and 2 more	Sends xx04 0000	active
 E0874	E07D:00A4	send_finished	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, after_kv_change, wait_beam_on, and 2 more	Sends xx02 0000	active
 E08A2	E07D:00D2	send_scan_speed	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, measure_swing_4, measure_average_4, and 5 more	Puts the last 56xx word on the bus again	active
-E08D8	E07D:0108	request_io_bus	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, measure_swing_4, measure_average_4, and 6 more	5D01 until 5D02 0021 is heard	active
-E0942	E07D:0172	release_io_bus	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, measure_swing_4, measure_average_4, and 6 more	5D03	active
+E08D8	E07D:0108	request_io_bus	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, measure_swing_4, measure_average_4, and 6 more	Sends 5D01, then waits for 5D04, at most 4096 looks. Returns 1 if it came	active
+E0942	E07D:0172	release_io_bus	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, measure_swing_4, measure_average_4, and 6 more	Sends 5D00 until sent, then waits for 5D02	active
 E09AC	E07D:01DC	auto_allowed	yes	cmd_4101_auto_gun, cmd_5201_acb, cmd_5301_afd, cmd_5401_asd, measure_swing_4, cmd_5E_chain, and 2 more	1 if HT is on and no scan mode forbids it	active
 E09FC	E07D:022C	cmd_4101_auto_gun	yes	cmd_41_gun	4101: automatic gun alignment	active
 E0A6E	E07D:029E	cmd_5201_acb	yes	rx_52_acb, svc_1E12_OL_WD	5201: automatic contrast and brightness	active
@@ -275,7 +275,7 @@ EA1B2	E9DB:0402	get_now_87_shift_Y	no		Returns the last 87xx	dead code
 EA1C4	E9DB:0414	get_CL	yes	auto_filament, auto_gun_full, auto_gun_align_only, save_CL_last_focus, CL_changed, lower_target_at_low_current, and 4 more	Returns CL	active
 EA1D4	E9DB:0424	get_OL	yes	move_AFC_offset_into_OL, send_focus_debug, send_OL, save_OL_last_focus, OL_change, OL_sweep_by_WD_below_40, and 7 more	Returns OL	active
 EA1E4	E9DB:0434	get_stig_X	yes	cmd_5401_asd, send_stigmators, save_stig_for_wobble	Returns stig X	active
-EA1F4	E9DB:0444	get_OL_fine	yes	send_1F01_OL_fine	Returns OL fine	active
+EA1F4	E9DB:0444	get_OL_fine	yes	send_8901_OL_fine	Returns OL fine	active
 EA204	E9DB:0454	get_stig_Y	yes	cmd_5401_asd, send_stigmators, save_stig_for_wobble	Returns stig Y	active
 EA214	E9DB:0464	get_dynamic_focus	no		Returns dynamic focus	dead code
 EA226	E9DB:0476	get_magnification	yes	save_magnification, save_mag_last_focus, mag_changed, AFC_medium_low_mag, AFC_medium_low_mag_again, AFC_fine_WD_below_40, and 13 more	Returns magnification	active
@@ -732,7 +732,7 @@ EF69E	EF4A:01FE	chain_all_old	no		Not used	dead code
 EF6F6	EF4A:0256	after_kv_change	yes	run_after_kV	80xx: starts what waited for the kV	active
 EF830	EF4A:0390	wait_beam_on	yes	run_after_kV	Waits up to FA timer ticks (2.5 s) for 4702	active
 EF92E	EF4A:048E	run_after_kV	yes	rx_80_kV	After 80xx: the chain chosen by bits 04 and 08 of 55xx	active
-EF980	EF4A:04E0	cmd_5E_chain	yes	rx_5E_chain	5E01: contrast, stigmator and focus in one run	active
+EF980	EF4A:04E0	cmd_5E_chain	yes	rx_5E_chain	5E0x: focus and contrast chosen by bits 01 and 02 of 55xx. The number x is not used	active
 EFA1E	EF4A:057E	set_clock_3C	no		Not used	dead code
 EFA3A	EFA1:002A	afd_wide_search	yes	afd_full_by_mag, afd_secondary, auto_focus_BEI_a, auto_focus_BEI_b	Objective sweep over the whole range	active
 EFAFE	EFA1:00EE	OL_sweep_older	no	afd_old_sequence	Older full search, used only by afd_old_sequence	dead code
@@ -792,10 +792,10 @@ F2818	F217:06A8	start_video_calibration	yes	svc_1E13_video_offset	Takes the outp
 F2872	F217:0702	end_video_calibration	yes	svc_1E13_video_offset	Gives the outputs back, sends the scan mode	active
 F28AE	F217:073E	video_average_once	yes	svc_1E13_video_offset	One pass and its average, for 1E13	active
 F2970	F217:0800	svc_1E13_video_offset	yes	cmd_1E_service	1E13: searches the video A/D offset for the average 80	active
-F2AA2	F217:0932	send_1F01_OL_fine	yes	svc_1E12_OL_WD	1F01 with the fine objective	active
+F2AA2	F217:0932	send_8901_OL_fine	yes	svc_1E12_OL_WD	8901 with the fine objective	active
 F2AD4	F217:0964	OL_sweep_C0	yes	svc_1E12_OL_WD	Objective +-C0 in steps of 2 around the setting for the distance	active
 F2BC6	F217:0A56	OL_sweep_20	no		Not used	dead code
-F2CB8	F217:0B48	svc_1E12_OL_WD	yes	cmd_1E_service	1E12: focuses and reports objective setting and distance	active
+F2CB8	F217:0B48	svc_1E12_OL_WD	yes	cmd_1E_service	1E12: contrast, then a narrow focus sweep. Sends 8900 and 8901	active
 F2D1A	F2D1:000A	send_bias_coarse	yes	bias_to_maximum, bias_coarse_search	Sends 02xx	active
 F2D52	F2D1:0042	send_bias_fine	yes	bias_to_maximum, bias_fine_search	Sends 03xx	active
 F2D8A	F2D1:007A	send_1E10_started	yes	svc_1E10_gun_bias	1E10 0004	active

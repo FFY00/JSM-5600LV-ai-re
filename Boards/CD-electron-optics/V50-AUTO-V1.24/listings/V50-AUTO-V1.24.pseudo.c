@@ -10863,8 +10863,8 @@ void svc_1E13_video_offset(void)
  while (local_5 != '\0') {
   local_5 = send_2_words(0x13,2); }
  return;
-/* ==== F3A5E F313:092E send_1F01_OL_fine */
-undefined2 near send_1F01_OL_fine(void)
+/* ==== F3A5E F313:092E send_8901_OL_fine */
+undefined2 near send_8901_OL_fine(void)
  
  uVar1 = 0x40;
  local_3 = -1;
@@ -10933,7 +10933,7 @@ void svc_1E12_OL_WD(void)
    OL_sweep_C0(); } }
  release_io_bus();
  send_OL();
- send_1F01_OL_fine();
+ send_8901_OL_fine();
  send_scan_speed();
  send_finished(0x5302);
  return;

@@ -1666,7 +1666,7 @@ loc_E079_0299:
   E079:02A3  cb             retf 
 
 ; ---------------- request_io_bus   linear E0A34
-; 5D01 until 5D02 0021 is heard
+; Sends 5D01, then waits for 5D04, at most 4096 looks. Returns 1 if it came
 ; called from E079:03F0, E079:0454, E079:04DD, E079:0576, E079:06DB, E079:07C4, E079:08C3, E079:0A4C, E079:0C66, ED62:06A5, ED62:08E1, ED62:0A12 and 2 more
 request_io_bus:
   E079:02A4  55             push bp
@@ -1720,7 +1720,7 @@ loc_E079_0305:
   E0A9D  .data 90                                               .
 
 ; ---------------- release_io_bus   linear E0A9E
-; 5D03
+; Sends 5D00 until sent, then waits for 5D02
 ; called from E079:0416, E079:047A, E079:0503, E079:059C, E079:071C, E079:0805, E079:08E9, E079:0A72, E079:0C8C, ED62:08A5, ED62:099A, ED62:0A69 and 2 more
 release_io_bus:
   E079:030E  55             push bp
@@ -2356,7 +2356,7 @@ loc_E079_086A:
   E0FFF  .data 90                                               .
 
 ; ---------------- cmd_5E_chain   linear E1000
-; 5E01: contrast, stigmator and focus in one run
+; 5E0x: focus and contrast chosen by bits 01 and 02 of 55xx. The number x is not used
 ; called from EB8E:0C36
 cmd_5E_chain:
   E079:0870  55             push bp
@@ -38339,10 +38339,10 @@ loc_F313_0923:
   F313:092C  5d             pop bp
   F313:092D  cb             retf 
 
-; ---------------- send_1F01_OL_fine   linear F3A5E
-; 1F01 with the fine objective
+; ---------------- send_8901_OL_fine   linear F3A5E
+; 8901 with the fine objective
 ; called from F313:0B8F
-send_1F01_OL_fine:
+send_8901_OL_fine:
   F313:092E  55             push bp
   F313:092F  8bec           mov bp, sp
   F313:0931  4c             dec sp
@@ -38542,7 +38542,7 @@ OL_sweep_20:
   F3C73  .data 90                                               .
 
 ; ---------------- svc_1E12_OL_WD   linear F3C74
-; 1E12: focuses and reports objective setting and distance
+; 1E12: contrast, then a narrow focus sweep. Sends 8900 and 8901
 ; called from EB8E:0441
 svc_1E12_OL_WD:
   F313:0B44  55             push bp
@@ -38570,7 +38570,7 @@ svc_1E12_OL_WD:
 loc_F313_0B85:
   F313:0B85  9a0e0379e0     lcall release_io_bus
   F313:0B8A  9a942843e1     lcall send_OL
-  F313:0B8F  e89cfd         call send_1F01_OL_fine
+  F313:0B8F  e89cfd         call send_8901_OL_fine
   F313:0B92  9a6e0279e0     lcall send_scan_speed
   F313:0B97  b80253         mov ax, 0x5302
   F313:0B9A  50             push ax

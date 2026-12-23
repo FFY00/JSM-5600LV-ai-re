@@ -1457,7 +1457,7 @@ loc_E07D_00FD:
   E07D:0107  cb             retf 
 
 ; ---------------- request_io_bus   linear E08D8
-; 5D01 until 5D02 0021 is heard
+; Sends 5D01, then waits for 5D04, at most 4096 looks. Returns 1 if it came
 ; called from E07D:0262, E07D:02C6, E07D:034F, E07D:03E8, EDDD:0689, EDDD:08C5, EDDD:09F4, EF4A:0316, EF4A:0419, EF4A:0532, F217:06B1, F217:0B67
 request_io_bus:
   E07D:0108  55             push bp
@@ -1511,7 +1511,7 @@ loc_E07D_0169:
   E0941  .data 90                                               .
 
 ; ---------------- release_io_bus   linear E0942
-; 5D03
+; Sends 5D00 until sent, then waits for 5D02
 ; called from E07D:0288, E07D:02EC, E07D:0375, E07D:040E, EDDD:0888, EDDD:097D, EDDD:0A4A, EF4A:036E, EF4A:0471, EF4A:055E, F217:0711, F217:0B88
 release_io_bus:
   E07D:0172  55             push bp
@@ -30972,7 +30972,7 @@ loc_EF4A_04DA:
   EF97F  .data 90                                               .
 
 ; ---------------- cmd_5E_chain   linear EF980
-; 5E01: contrast, stigmator and focus in one run
+; 5E0x: focus and contrast chosen by bits 01 and 02 of 55xx. The number x is not used
 ; called from EBFB:0C3E
 cmd_5E_chain:
   EF4A:04E0  55             push bp
@@ -36171,10 +36171,10 @@ loc_F217_0927:
   F217:0930  5d             pop bp
   F217:0931  cb             retf 
 
-; ---------------- send_1F01_OL_fine   linear F2AA2
-; 1F01 with the fine objective
+; ---------------- send_8901_OL_fine   linear F2AA2
+; 8901 with the fine objective
 ; called from F217:0B92
-send_1F01_OL_fine:
+send_8901_OL_fine:
   F217:0932  55             push bp
   F217:0933  8bec           mov bp, sp
   F217:0935  4c             dec sp
@@ -36374,7 +36374,7 @@ OL_sweep_20:
   F2CB7  .data 90                                               .
 
 ; ---------------- svc_1E12_OL_WD   linear F2CB8
-; 1E12: focuses and reports objective setting and distance
+; 1E12: contrast, then a narrow focus sweep. Sends 8900 and 8901
 ; called from EBFB:043F
 svc_1E12_OL_WD:
   F217:0B48  55             push bp
@@ -36402,7 +36402,7 @@ svc_1E12_OL_WD:
 loc_F217_0B88:
   F217:0B88  9a72017de0     lcall release_io_bus
   F217:0B8D  9af628c5e0     lcall send_OL
-  F217:0B92  e89dfd         call send_1F01_OL_fine
+  F217:0B92  e89dfd         call send_8901_OL_fine
   F217:0B95  9ad2007de0     lcall send_scan_speed
   F217:0B9A  b80253         mov ax, 0x5302
   F217:0B9D  50             push ax

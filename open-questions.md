@@ -51,7 +51,7 @@ Ordered so the **vacuum repair comes first** (that is the machine's actual fault
 
 ### Stage A — power off, mains unplugged (safe; several are prerequisites)
 
-> **⚠ Pull the mains plug — switching off is not enough.** The LV power box (sheet 58, `PK02210`) takes its mains from the LV-PS board's `TM1` (sheet 1), **ahead of the 30 A main breaker `NB1`**, and it has its own 15 A breaker (also marked `NB1`). So the LV box feed, and the box's own input terminals, stay live with either breaker off. **Unplug the machine at the wall before any power-off work.**
+> **⚠ Pull the mains plug — switching off is not enough.** The LV power box (sheet 58, `PK02210`) takes its mains from the LV-PS board's `TM1` (sheet 1), **ahead of the 30 A main breaker `NB1`**, and it has its own 15 A breaker (also marked `NB1`). So the LV box feed, and the box's own input terminals, stay live with either breaker off. **Unplug the machine at the wall before any power-off work**, and before opening the LV box discharge C1 (10,000 µF) and C2 (6,800 µF) and check 0 V with a meter.
 
 | Check | Settles / helps | Tool |
 |---|---|---|

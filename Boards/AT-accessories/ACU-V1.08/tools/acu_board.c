@@ -2,6 +2,9 @@
    Build: gcc -O2 -shared -fPIC -o acu_board.so acu_board.c -lm ; driven by acu_sim.py.
    Decoding of the internal bus follows sheets 62-64 and the equations in the four GAL dumps.
    Adds what the core lacks: SCI0 receive. Bytes to receive are queued with acu_rx(). */
+#ifdef BUSLOG
+#include <stdio.h>
+#endif
 #include "../../../../Tools/h8338.h"
 int dip=0xff;        /* S1 as read, bit n = switch n+1, 0 = ON */
 int inputs=0xff;     /* U29: bit0 PCD in, bit2 RY3, bit3 RY4, bits 4-6 ES_SL0-2, 0 = active */
@@ -25,6 +28,9 @@ static void update(u8 p3){ if(cod(p3)!=1)return;
   if((addr&0xfc)==0x28){setdac(2,in[2]);setdac(3,in[3]);}}
 static void setl(int i,int v){lg(20+i,latch[i],v);latch[i]=v;}
 static void board_write(u16 a,u8 v){
+#ifdef BUSLOG   /* every state of the bus pins, for check_bus.py */
+  if(a==0xFFB6||a==0xFFB2)fprintf(stderr,"BUS %02X %02X %04X\n",a==0xFFB6?v:M[0xFFB6],a==0xFFB2?v:M[0xFFB2],pc);
+#endif
   if(a==0xFFB6){u8 o=M[a],p1=M[0xFFB2];
     if(!(o&0x10)&&(v&0x10)&&!(v&0x80)){addr=p1;}
     if(!(o&0x20)&&(v&0x20)){int c=cod(o),k=addr&0xfc;

@@ -52,7 +52,7 @@ Nothing here has been measured on the microscope. The schematics carry handwritt
 | What do the DMASW lines do? The drawing (PK02631) is not in the PDF | Find board DA, or check AT19 pin 3 while the cup moves |
 | Which way do the BCX axes and positions move on screen? | Needs the BCX option. Send 7230 and look |
 | Does EVAC clear the inhibit in any other way? | In its firmware only 7400 and a restart do *[F: EVAC V2.01 0B4C, 6EA8]*. Other EVAC versions were not checked for this. Test: lock, release in LV mode, press VENT |
-| Was the handwritten scan amplifier (R100–R102) fitted? | Look for the three resistors near U19, or on the back |
+| Was the handwritten scan amplifier (R100–R102) fitted? | Not visible on the component side in the photo. [Measure U2 pin 9 to 11](1-hardware.md#handwritten-changes-on-the-drawing), or look at the back |
 
 ## How this was checked
 
@@ -60,4 +60,4 @@ Nothing here has been measured on the microscope. The schematics carry handwritt
 - **Pins and addresses:** the MCU ports, the GAL equations and the firmware's bus addresses agree with each other and with the drawing.
 - **Behaviour:** 19 emulator scenarios, none with an unknown instruction. The emulator follows the GAL equations, but has no analog parts.
 - **Names:** the BCX calibration names come from the PC file `ADJUST.INI`, whose ten entries have values close to the ten firmware defaults.
-- The four GALs were decoded here only as far as needed for this board.
+- **Bus:** all 40 bus calls and every bus state in the scenarios match the [GAL equations](../GALs/README.md#checked-against-the-acu-program-v108).

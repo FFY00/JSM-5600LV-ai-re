@@ -111,4 +111,4 @@ gcc -O2 -shared -fPIC -o /tmp/acu_board.so "Output/Boards/AT-accessories/ACU-V1.
 python3 -B "Output/Boards/AT-accessories/ACU-V1.08/tools/acu_sim.py" "Output/Firmware/terminus/AT/ACU-AT-U44-V1.08-PS00021.bin" /tmp/acu_board.so vent_lock
 ```
 
-Without a scenario name it runs all 19 in a few seconds. The shared emulator core has no serial receive, so `acu_board.c` adds it.
+Without a scenario name it runs all 19 in a few seconds. `check_bus.py` compares the bus accesses with the GAL equations. Its header shows how to build and run it. The shared emulator core has no serial receive, so `acu_board.c` adds it.

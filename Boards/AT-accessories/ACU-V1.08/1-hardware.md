@@ -123,6 +123,22 @@ Output = scan × gain / 4096 + 2.5 V × (offset / 2044 − 1). An offset near 20
 
 **Video:** AT13 is buffered and sent to AT21, and through U10 to AT12.
 
+## Handwritten changes on the drawing
+
+Sheets 62–64 carry later changes by hand. This is what the photo of the terminus board shows. *[S: 62–64; P]*
+
+| Change | On the photographed board? |
+|---|---|
+| R5 and R22 (470 Ω) removed | **Yes.** Both places are empty |
+| R8 and R12 from 9.09 kΩ to 4.99 kΩ | **Yes**, by colour code |
+| Ratemeter amplifier U5: 1 kΩ changed to 825 Ω and about 1.24 kΩ | **Yes.** Both values are fitted beside U5, by colour code |
+| Scan op-amps changed from TL082 to 4558 (note dated 2000-01-12) | **No.** U3, U7 and U12 are still TL082. U1 is hidden by cables |
+| **Scan amplifier: R100, R101, R102 at U19, switched by LSP_EN** | **Not visible.** No extra parts or wires on the component side near U19 or the visible part of U2. The solder side is not in the photo |
+
+If the amplifier is missing, LSP_EN does nothing, and BCX line scans are 2.2 times smaller vertically. Normal imaging and external scan are not affected. *[S: 64; I]*
+
+**To settle it without removing the board:** measure from U2 pin 9 to U2 pin 11 with the power off. As first drawn they are connected. With the change they are separate. *[S: 64]*
+
 ## Test points and LEDs
 
 | Point | Signal |

@@ -1,0 +1,78 @@
+# HT board knowledge base, firmware V1.18 (JSM-5600)
+
+How the high tension (HT) supply is controlled: accelerating voltage, filament, gun bias and detector voltages. Based on the firmware of the HT I/O board (BJ, chip U21, V1.18, 1999-10-26) and the 1998 schematics.
+
+> ## ⚠ High voltage. Read this before measuring anything
+>
+> - **The oil tank makes up to 30 kV.** Its cable, the gun, and the filament and bias circuits all sit at that voltage. An ordinary meter, probe or glove does not protect you. **Nothing in these documents asks you to measure there, and you should not.**
+> - **The boards around it are dangerous too.** The HT DRIVE board (BH) carries about +550 V, +300 V and −120 V, and the detector line is 10 kV.
+> - **HT OFF does not make it safe.** It is a relay and firmware state. Capacitors stay charged, and the PC can switch HT on again. Isolate the machine from the mains, wait, and discharge with equipment made for this voltage. If you do not have that equipment and training, leave the tank, the cables and the BH board to someone who does.
+> - **Never defeat the HT READY interlock**, and never run the supply with a tank cable unplugged. The feedback signals run through those cables. *[S: 11, 13; the runaway risk is I]*
+> - **HT also means X-rays.** The column is the shield. Do not run HT with the gun or column open.
+>
+> The checks in [3-troubleshooting.md](3-troubleshooting.md) use the low voltage BJ board, its LEDs and the messages. Even there, BJ sits next to the high voltage boards.
+
+**HT will not switch on, drops out, or the PC says the filament is burnt out? Go to [3-troubleshooting.md](3-troubleshooting.md).**
+
+| File | Contents |
+|---|---|
+| [1-hardware.md](1-hardware.md) | MCU pins, relays, connectors, LEDs, test points, interlock, dangerous points |
+| [2-operation.md](2-operation.md) | HT on and off, changing kV, filament, bias, load current |
+| [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, failure modes, safe checks |
+| [4-firmware.md](4-firmware.md) | Messages, routines, variables, tables, emulator |
+| [listings/](listings/) | Disassembly, pseudo-C, emulator timelines |
+| [tools/](tools/) | Board model and scenarios for the emulator |
+
+## Which machine this is
+
+This dump is from the **terminus** machine. **Filipe's own machine (FFY00) runs V1.21, not this version.** Versions on other microscopes are in [compatibility.md](../../compatibility.md).
+
+V1.21 differs, so do not assume that everything here holds for it. A short comparison is in [4-firmware.md](4-firmware.md#v121-compared-with-this-version).
+
+## Key findings
+
+1. **HT READY cuts HT in hardware.** The contact from the EVAC board powers the enable circuits directly, so vacuum loss removes HT even if this processor has crashed. The firmware also reads it and switches everything off within milliseconds. *[S: 11, 13, 15, 45; F: 2E70; E: `ready_lost`]*
+2. **If HT READY is missing, an HT ON command is ignored and no answer is sent.** *[F: 1DBC; E: `not_ready`]*
+3. **After a loss of HT READY, HT stays off until it is commanded again.** A loss of 2 ms is enough. *[F: 2E5E; E: `ready_lost`]*
+4. **Firmware fault: the filament can start at maximum.** If HT goes off while the filament setting is being lowered, the filament DAC is left at 255 instead of 0. The next HT ON then starts the filament at its maximum setting and ramps it down over up to about 2.5 s. This can shorten or end filament life. *[F: 2DFC–2E20; E: `off_in_ramp`, `lost_in_ramp`. The effect on the filament is I]* [How to avoid it](3-troubleshooting.md#filament-starts-at-maximum)
+5. **A broken filament or a high load current does not switch HT off.** The board only reports them. The limit of 150 µA in the manual must be handled by the PC. *[F: 31E6, 33A4–3420; E: `open_fil`, `overload`]*
+6. **If the PC or the RS485 bus dies, HT stays on.** There is no timeout. Losing HT READY still switches it off. *[E: `bus_dead`]*
+7. **After a reset the board is set to 30 kV.** HT ON without a kV command first would give 30 kV. *[F: 1B50, 1B5A; E: `on_no_kv`]* Whether the PC always sends the kV first is not checked.
+8. **Bias settings are kept in RAM only** and return to defaults at every reset. The PC reloads them from its own file. *[F: 0100–01E9]*
+9. **Firmware fault: LaB6 bias interpolation is wrong between the stored point and the next higher kV point.** It mixes in the tungsten table. It matters only with a LaB6 filament. *[F: 28EC, 2920; E: `store`]*
+
+## How far to trust each statement
+
+| Mark | Meaning |
+|---|---|
+| **F: address** | Proven. Read in the firmware at that ROM address |
+| **S: sheet** | Proven. Drawn on that schematic sheet (PDF page = sheet + 3) |
+| **E: scenario** | Tested. The real firmware did this in an emulator. Its decisions and delays are real, but the gun is invented |
+| **C** | Calculated from component values. Good to a few percent at best |
+| **P** | Seen in the board photo |
+| **M** | JEOL manual |
+| **D** | Read in the JEOL PC program |
+| **I** | Inferred. Likely, but not proven |
+
+**Nothing here has been measured on a microscope.**
+
+## Open questions
+
+None of these need a measurement on a high voltage point.
+
+| Question | What settles it |
+|---|---|
+| Does the PC send HT OFF twice, or in some other way hide finding 4? | Record the RS485 bus while lowering the filament and pressing HT OFF. Look for a second 4000 |
+| Does the PC always send the kV before the first HT ON? | Record the bus from power-on to the first HT ON |
+| What does the PC do on 61FF, and at what load current does it act? | Record the bus and the screen at a real filament failure, or examine the 5600 program |
+| Is the load current scale 0.78 µA per count? | Compare 62xx on the bus with the LC value on the screen |
+| What are normal values for TP1 to TP7 on BJ? | Record them on a healthy machine at a few kV settings, on the BJ board only |
+| Does the filament monitor work at low filament settings? | Note the setting at which LD3 lights |
+| Do the bias motors reach their position in the 2 s a kV change takes? | Compare TP5 with TP6, and TP2 with TP3, on BJ after a kV change |
+
+## How this was checked
+
+- **Disassembly:** all 4,716 instructions were compared with rizin's H8/300 disassembler. No differences.
+- **Version:** the chip label says 1.18 and the firmware reports 1.18 over RS485.
+- **Independent sources:** the kV table in the JEOL PC program is the same as the firmware's. The kV points where bias can be stored match the manual (p. 3-41). The 10 count offset the firmware subtracts from the load current matches the one the schematic adds.
+- **Behaviour:** 20 emulator scenarios, all through the real RS485 protocol. None hit an unknown instruction. Finding 4 was repeated at 100 different moments of the ramp and happened in 99.

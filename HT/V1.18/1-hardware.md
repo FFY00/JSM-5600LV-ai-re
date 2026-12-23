@@ -1,0 +1,132 @@
+# Hardware
+
+> **⚠ High voltage.** Read [the warning in the README](README.md) first. This page names dangerous points so that you can stay away from them. It is not a list of places to measure.
+
+Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+
+## The three parts
+
+| Part | Drawing | Sheets | What it does | Danger |
+|---|---|---|---|---|
+| **BJ**, HT I/O board | PK02122 | 15–17 | Processor, DACs, load current ADC, bias motor drive | Low voltage, up to 43 V |
+| **BH**, HT DRIVE board | PK02121 | 13–14 | Regulators and drivers for the oil tank | **About 550 V** |
+| **BB**, oil tank | PK02120 | 11–12 | Transformers, multiplier, bias resistors | **Up to 30 kV** |
+
+The BJ photo shows PP02122-4 with a U21 label reading V1.18. *[P]* The drawing is older, so details may differ.
+
+## Interlock
+
+HT READY is a contact on the EVAC board (FH2) wired to BJ1 pins 3 and 2. *[S: 15, 45]* When it is closed, current flows from +15 V through R97, LED LD2 and optocoupler PC12 on BJ, the contact, and back to two optocouplers on BH: *[S: 13, 15]*
+
+- **PC1** enables the accelerating voltage regulator.
+- **PC2** lights LD1 on BH. Through relay RY3 it lets oscillator U2 run. U2 feeds the HT, detector and filament drivers.
+
+With the contact open, none of these can run, whatever the firmware does.
+
+## MCU pins (U21, H8/338)
+
+All outputs on P9 are **active low**.
+
+| Pin | Port | Signal | Low means | High means |
+|---|---|---|---|---|
+| 25 | P9.7 | HT-ON | HT on, RY3 and RY4 pulled in | Off. RY4 discharges the ACC supply through 560 Ω |
+| 69 | P2.0 | ACC-ON | Accelerating voltage on, RY6 | Off |
+| 27 | P9.5 | DET-ON | Detector 10 kV on, RY8 | Off |
+| 32 | P9.0 | PMT-ON | Photomultiplier supply on | Off |
+| 28 | P9.4 | BEI/SEI | BEI, RY10 | SEI |
+| 29 | P9.3 | Range | High range, 4 to 30 kV, RY5 | Low range, 0.5 to 3 kV |
+| 30 | P9.2 | Series/parallel | HT transformer primaries in series, RY1 and RY2 | Parallel |
+| 31 | P9.1 | COLL | Low collector voltage, RY9 | Normal |
+| 26 | P9.6 | not used | | |
+
+*[S: 13, 15, 16; F: 1D08, 1DA2, 1AFC]*
+
+| Pin | Port | Signal |
+|---|---|---|
+| 5 | P8.0 | HT READY from EVAC. Low = ready |
+| 6 | P8.1 | Filament monitor. Low = current flows |
+| 63 | P2.5 | Starts a load current conversion (ADC U14) |
+| 62, 61 | P2.6, P2.7 | RS485 driver and receiver enable (U27) |
+| | P7 | Load current, 8 bits from U14 |
+| | P4 | DAC data, inverted |
+| | P6.0 to P6.3 | Latch strobes for the four DACs |
+| | P5.0, P5.1 | RS485 transmit, receive |
+
+*[S: 15, 16; F: 1A36, 2CC0, 336C]*
+
+## DACs
+
+| Strobe | Latch, DAC | Sets | Test point on BJ |
+|---|---|---|---|
+| P6.0 | U16, U10 | Accelerating voltage | TP1, 0 to 9.96 V |
+| P6.1 | U17, U11 | Filament | TP4, about 0 to 6.6 V |
+| P6.2 | U18, U12 | Bias, coarse motor | TP6. Actual position on TP5 |
+| P6.3 | U19, U13 | Bias, fine motor | TP3. Actual position on TP2 |
+
+*[S: 16, 17; voltages are C]* TP7 is the load current. The bias motors follow the DAC with an analogue circuit. **The firmware never checks that they arrived.** *[S: 17; F: 2A76, 2AB0]*
+
+The 1000 MΩ feedback resistor and R13 (332 kΩ) on BH give 30 kV at TP1 = 9.96 V in the high range. This confirms the scale independently. *[S: 11, 13; C]*
+
+Expected TP1: *[F: 1BF2–1C54; C]*
+
+| kV | Range | DAC | TP1 |
+|---|---|---|---|
+| 30 | high | 255 | 9.96 V |
+| 25 | high | 213 | 8.32 V |
+| 20 | high | 170 | 6.64 V |
+| 15 | high | 128 | 5.00 V |
+| 10 | high | 85 | 3.32 V |
+| 5 | high | 43 | 1.68 V |
+| 3 | low | 255 | 9.96 V |
+| 2 | low | 170 | 6.64 V |
+| 1 | low | 85 | 3.32 V |
+| 0.5 | low | 43 | 1.68 V |
+
+TP1 shows the **requested** voltage. It is there with HT off, and it does not prove that the output is right or that it is off.
+
+## LEDs
+
+| LED | Meaning |
+|---|---|
+| BJ LD2 | HT READY contact closed |
+| BJ LD3 | Filament current flows |
+| BJ LD1, LD4, LD5, LD6, LD7 | +39 V, +30 V, +15 V, −15 V, +5 V present |
+| BH LD1 | HT READY reached the drive board |
+
+*[S: 13, 15–17]* **No LED shows that high voltage is present or absent.**
+
+## Connectors on BJ
+
+| Connector | Use |
+|---|---|
+| BJ1 | HT READY from EVAC |
+| BJ2, BJ4 | To BH: signals, supplies |
+| BJ3 | Bias motors and position sensors in the tank. Motors on 8/7 (coarse) and 10/9 (fine) |
+| BJ7 | 43, 20, 20 and 35 V in, from RGLTR-1 |
+| BJ10 | +5 V in |
+| BJ11 | PMT-ON |
+| BJ12, BJ13 | RS485. R10, 150 Ω, terminates BJ13 |
+| BJ14, BJ15 | Reset |
+
+*[S: 14–17]* Ground points are G1 to G3 and TM1 to TM3.
+
+## Dangerous points: do not touch, do not probe
+
+| Where | What |
+|---|---|
+| Oil tank, HT cable, gun, Wehnelt | Up to **−30 kV**. The filament supply and bias resistors float at this voltage. *[S: 11; polarity is I]* |
+| Detector output of the tank | **10 kV** |
+| BH9 | About **+550 V** and **−120 V** |
+| BH8 | **+300 V** or −39 V, to the detector collector |
+| Transistors, relays and transformer connections on BH | Pulsed and rectified voltages well above the supply rails |
+| Tank connectors BF1, BF2 and cables to BH17, BH19, BH20, BH7 | Drive and feedback. Unplugged feedback can make a regulator run to its maximum *[I]* |
+
+*[S: 11–14]*
+
+**Switches S1, S2 and S3 on BH (AUTO/MAN).** In MAN they bypass the regulators for the HT, detector and filament supplies and use VR2, VR3 and VR4 instead. *[S: 13]* In that position neither the firmware nor the kV display controls the output. Leave them in AUTO.
+
+The tank also contains the two bias resistors, VR2 (20 MΩ, marked as changed to 25 MΩ) and VR1 (2 MΩ, marked as changed to 5 MΩ), turned by the motors through an insulated drive. *[S: 11]*
+
+## Collector voltage
+
+Relays RY9 (COLL) and RY10 (BEI/SEI) choose what BH8 delivers: the +300 V tap, a lower tap, or the negative tap. *[S: 13]* SEI uses the positive taps and BEI the negative one. The exact routing was read from a poor scan, so treat it as *[I]*.

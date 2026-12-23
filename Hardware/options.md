@@ -1,0 +1,221 @@
+# Options: extra equipment and its boards
+
+What JEOL drew for optional equipment, how it connects, and what to check. Sheets 61 to 93, and the three pages of `Additional schematics.pdf`. Marks as in the [README](README.md#marks).
+
+| Option | Drawing | Sheets | Plugs into | Terminus | Filipe |
+|---|---|---|---|---|---|
+| [Accessory unit ACU](../Boards/AT-accessories/README.md) | PK02590, PK02591 | 61–65 | CD, CH, DH, FH, AC | Fitted *[P]* | None *[P]* |
+| [Airlock ALS](#airlock-als) | PK02230 | 66 | FH11, FH19, AC4 | FH11 empty *[P]* | FH11 empty *[P]* |
+| [Beam and X-ray interface BCX](#beam-and-x-ray-interface-bcx) | PK02620 | 67–68 | ACU, CH14, CD11, NP4 | Unknown | CH14 empty *[P]* |
+| [Backscatter detector BEI](#backscatter-detector-bei) | PK02250, PK02251 | 69–71 | DH9, DH10, DH17, DH18 | Unknown | DH17 and DH18 have cables *[P]*, and it was [standard on the LV](../Documents/README.md). **Very likely fitted** |
+| [Specimen current DMA](#specimen-current-and-faraday-cup) | PK01240 | 72–73 | Older JSM-5800 boards | Unknown | Unknown |
+| [External scan ESITF](../Boards/ES-external-scan/README.md) | PK02320, PK02321 | 74–75 | ACU | Fitted *[P]* | None *[P]* |
+| [Motor stage](#motor-stage-supply) | PK02610, PK02611 | 76–77 | A-4, A-11, AD7, NM11, PC | Unknown | Boards EF and EH fitted *[P]* |
+| [Operation panel](../Boards/HJ-operation-panel/README.md) | PK02155, PK02156 | 78–80 | A-11, PC | | |
+| [Photo recorder PRD](#photo-recorder-prd) | PK02175 to PK02178, PK03020 | 81–91 | A-9, NP or NM | Unknown | Unknown |
+| [Scan rotation SRT](#scan-rotation-srt) | PK02600, PK02601 | 92–93 | CH12 | Fitted *[P]* | Unknown |
+| [Vent interlock VSITF](#vent-interlock-vsitf) | PK02340 | Additional, page 3 | ACU AT16 | See the [ACU page](../Boards/AT-accessories/ACU-V1.08/5-interfaces.md) | None, needs an ACU |
+
+## Airlock ALS
+
+A specimen exchange chamber with its own small valves, a switch on the airlock door valve and a lamp. *[S: 66]*
+
+| FH11 pin | Colour | Goes to |
+|---|---|---|
+| 9 | RD | Valve switch VC1, normally open contact |
+| 8 | BK | Valve switch VC1, normally closed contact |
+| 7 | WE | Valve switch VC1, common |
+| 5, 4 | GN, YW | VS2 + and −, lets air into the airlock |
+| 3, 2 | OE, RD | VS1 + and −, pumps the airlock through RP1 |
+
+The switch goes through a small jack (PJ-3057). If it is unplugged, the vacuum board does not know the position of VC1. FH has a separate input that sees whether the plug is there. *[S: 46]*
+
+**Lamp:** 6.3 V AC from AC4 (pins 3 and 1) to FH18, through relay RY6 on FH, out on FH19 pins 3 and 1. It shares fuse F8 on AC with the [mains sync](../Boards/AA-power-supply/3-regulators.md#which-rail-feeds-what). **A short at the lamp also takes the mains sync away.**
+
+The switches S2-2, S2-4 and S2-5 on FH choose the airlock modes. **Without an airlock they must be OFF.** See [S2](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md#dip-switch-s2).
+
+## Beam and X-ray interface BCX
+
+Cables only, no board. It gives the ACU a view of the video, the scan and the X-ray pulses. *[S: 67, 68]*
+
+| Cable | From | To |
+|---|---|---|
+| W1 | CH14 | AT14, straight through |
+| W2 | CD11 pin 2 | AT12 pin 3 |
+| W3 | NP4 | AT11: 8 GY, 6 BE, 5 GN, 4 YW, 3 WE, 2 RD, 1 BN |
+| W4 | AT9 | Four rear sockets: 8/7 no. 4, 6/5 no. 3, 4/3 no. 2, 2/1 no. 1 |
+
+- **With BCX the original cable from DH13 to CD11 is not used.** The video for the automatic functions then comes through the ACU. If BCX is removed, that cable must go back, or autofocus, autostigmator and autocontrast get no signal. *[S: 68; effect I]*
+- The sheet draws NP4 on PK02182, the older image board. Filipe's PK02183 has an NP4 with the same purpose.
+
+## Backscatter detector BEI
+
+A ring detector in two halves (A and B) under the lens, and a third one at the side (C). *[S: 69]*
+
+```
+A, B, C → preamplifiers BE (PK02251A, B, at the chamber) → BE11 ─ COMPO ─ DH17
+                                                         → BE12 ─ TOPO  ─ DH18
+```
+
+COMPO is A + B, the material contrast. TOPO is A − B, the relief. C is added to COMPO for the shadow image. *[S: 71]*
+
+| Chamber feedthrough TM1 | Colour | Signal |
+|---|---|---|
+| 1 | YW | A |
+| 2 | RD | B |
+| 3 | WE | C |
+| 4 | GN | Common |
+
+| Test point | Signal |
+|---|---|
+| TP1, TP2, TP3 | First amplifier of A, B, C |
+| TP4, TP5, TP6 | After the ×5 stages of A, B, C |
+| TP16, TP12, TP15 | A, B, C after the last gain step |
+| TP9 | Shadow contrast control, from BE13 pin 2 |
+| TP13 | A after the variable gain |
+| TP10 | B, plus C in shadow mode |
+| TP7 | COMPO out |
+| TP8 | TOPO out |
+| TP11 | COMPO brightness |
+| AG1 | 0 V |
+
+| Gain line, BE14 | Effect *[S: 70, 71]* |
+|---|---|
+| GAIN-A, GAIN-B (pins 8, 9) | Feedback of the first stage, 6.19 kΩ or 150 kΩ, and the ×5 stages |
+| GAIN-32 (pin 10) | Last stage ×29.4 or ×0.63 |
+
+| Trimmer | Sets |
+|---|---|
+| VR1, VR2, VR3 (10 kΩ) | Zero of the first stages |
+| VR4, VR5, VR6 | Zero of the second stages |
+| VR9 (500 Ω) | Balance of A against B. TOPO shows a flat specimen without relief when it is right *[I]* |
+| VR7, VR8 (10 kΩ) | Zero of TOPO at the two gain settings |
+
+**Find a fault:** compare A and B stage by stage. They are identical, so the first pair of test points that differs strongly on a flat specimen shows the place. *[I]*
+
+Supply ±5 V comes from DH9 to BE14: pin 3 +5 V, pin 1 −5 V. Capacitors: C107, C108, C42, C44 220 µF 10 V. The first amplifiers (PA606, OP27) sit at a few hundred ohms from the detector wires. **Touching TM1 without discharging yourself can kill them.** *[I]* **Light on the detector gives a large signal,** so test with the chamber closed or dark. *[I]*
+
+## Specimen current and Faraday cup
+
+Sheets 72 and 73 show the unit 5800-DMACBL for the JSM-5800: relays that connect the holder or a Faraday cup to a current meter (Keithley 485). RY1 chooses the cup, RY2 and RY3 the holder. The relay board PK01221 and connectors EK7 and EK8 belong to the older machine. **On a JSM-5600 the ACU does this,** through AT18 (cup) and AT19 (meter switch). *[S: 61]* The drawings of those two, PK02222 and PK02631, are not in the book.
+
+What carries over: the meter reads the current that leaves the holder, and the **touch alarm uses the same wire**. While a current meter is connected, the alarm does not work. *[S: 72; for the 5600 I]*
+
+## Motor stage supply
+
+The boards are on the [motor stage pages](../Boards/EF-motor-stage/STAGE-JV4.01/1-hardware.md). The mains side is drawn on sheet 76:
+
+```
+A-4 (LV-PS) ─ W106 ─ E+8 / EF8 ─ TM1 ─┬─ W107 ─ A+5, passes the mains on
+                                       ├─ W108 ─ earth lug
+                                       └─ F1 3 A ─ EF9 / E+9 ─ W110 ─ PS1 (24 V, 6.3 A) ─ F2 5 A ─ E-10 ─ EF6 pin 2
+```
+
+- Plug pins: 3 BK live, 2 GN earth, 1 WE neutral. At PS1: 1 live, 3 neutral, 5 earth.
+- **The plug names on this sheet are A5 and A+5, but the text beside it says "PK02100 A4, LV REMOTE".** By the text, the stage taps the feed of the low vacuum unit and passes it on. By the plug names, it uses the free outlet A-5. **Which is true must be looked up on the machine.** It matters: on A-4 the stage shares the 3 A fuse F4, and a blown F4 stops both the stage and the low vacuum unit. *[S: 76, 1; I]*
+- W104 taps the +5 V of the operation panel (A-11) and ±15 V from AD7, regulator D. **So fuses F7 and F8 on AD are not "unused" on a machine with a motor stage.**
+- JEOL's note: put W104 inside the shielded zipper tube of the main cables.
+- **Z board:** four 1.6 A fuses of its own, F3 to F6, in clips F61B. *[S: 77]*
+
+## Photo recorder PRD
+
+A 9-inch photo monitor with a film camera. It photographs a slow scan. *[S: 81]*
+
+> **⚠ About 12 kV on the tube and 600 V on board PRD-2 and connectors LN5 and LN8.** The tube holds its charge after switch-off. Discharge the anode to its outer coating before work.
+
+```
+NP6 (stored image, digital) ─ LN14 ─ PRD-1 (DAC U49, own processor U52) ─┐
+NP21 (live video) ─ LN12 ────────────────────────────────── PRD-2 ───────┴─ G1 of the tube
+scan oscillators U15 on PRD-2 ─ two PK03020 amplifiers ─ yoke VX1
+```
+
+| Connector | Pins | To |
+|---|---|---|
+| LN18 | Reset, 3 +5 V, 2 reset | NM8 |
+| LN15, LN17 | RS485 | NM6, and on to AT2 |
+| LN14 | Stored image, same pins as [NP6](../Boards/NP-image-memory/image-circuits.md#connectors) | NP6 |
+| LN12 | Live video, 75 Ω | NP21 since revision C (2000-07-07). Before that DH14 |
+| LN9 | 4 +24 V, 2 shutter, 1 0 V. 8, 7 contrast. 9, 10, 5 brightness | Photo panel, camera L3 |
+| LN4 | 6 G1, 4 and 3 heater, 1 +120 V | Tube |
+| LN8 | 6 G2 +600 V, 3 G4 0 to 600 V | Tube |
+| LN5 | 6 +600 V, 3 +120 V, 1 0 V, in | HV module PS1 (HCRT-161) |
+| LN10 | 2 +24 V, 1 0 V, out | PS1 |
+| LN2 | 1 +, 2 − vertical. 6 +, 4 − horizontal | Yoke |
+| LN1, LN3 | 3 in, 8 and 6 out, 10 +15 V, 1 −15 V | Amplifiers QR |
+
+**Power supply, board LP (sheet 90).** Mains from A-9 (fuse F9) through T1.
+
+| Rail | Fuse | Regulator, plug | LED | Used for |
+|---|---|---|---|---|
+| +24 V | F5 2 A | 7824, LP8 | LD5 | HV module, shutter |
+| +15 V | F4 2 A | 7815, LP7 | LD4 | Deflection |
+| −15 V | F3 2 A | 7915, LP5 | LD3 | Deflection, tube heater |
+| +5 V analogue | F2 2 A | 7805, LP3 | LD2 | Video |
+| −5 V analogue | F1 2 A | 7905, LP1 | LD1 | Video |
+| +5 V logic | F6, value unclear on the print (5, 6 or 8 A) | 78T05, LP11 | LD6 | PRD-1 |
+
+The regulators are on the chassis, each on a three-wire plug. **78xx: 1 in, 2 common, 3 out. 79xx: 1 common, 2 in, 3 out.** Swapping LP5 with LP7, or LP1 with LP3, destroys parts.
+
+| Seen | Look at |
+|---|---|
+| Tube dark, all LEDs on | LD2 on PRD-2 (tube on), PS1, LN10, brightness knob, TP5 (G1 voltage) |
+| Tube heater dark | −15 V, R143 33 Ω. The heater runs from −15 V |
+| A single line | LN1 or LN3, the PK03020 of that axis, R73 or R17 (4.7 Ω 10 W), TP1 or TP2 |
+| Line amplifiers: **swap test** | LN1 and LN3 have the same pins, so the two amplifiers can be exchanged *[I]* |
+| Shutter does not open | LD1 on PRD-2, relay RY1, LN9 pin 2 |
+| Works with a live image, not with a stored one | NP6 cable, LN14, U49 on PRD-1 |
+
+| Trimmer on PRD-2 | Sets |
+|---|---|
+| VR20, VR21 | Picture width, horizontal position |
+| VR25, VR26 | Picture height, vertical position |
+| VR28 | Focus (G4) |
+| VR27 | Dark level (cathode voltage, TP5 for G1) *[I]* |
+| VR1 to VR16 | Length and height of each scan speed |
+| VR17, VR22, VR23, VR24 | Oscillator level and size |
+
+S1 to S4 are test switches: resets and a fast 2 ms scan. **Leave them OFF.** Test points: TP1 horizontal and TP2 vertical oscillator, TP3 horizontal after correction, TP4 video, TP5 grid G1.
+
+Large parts that age: seven smoothing capacitors 6,800 µF (one 50 V, the rest 35 V), C75 and C76 220 µF 50 V.
+
+## Scan rotation SRT
+
+Board CJ, PP02601, on the 34-pin plug CH12 of the [scan board](../Boards/CH-scan-generator/circuits.md). Terminus' machine has it. Sheets 92 and 93, repeated in `Additional schematics.pdf`.
+
+It mixes the two scan signals with four numbers from EOS: *[S: 93; C]*
+
+| Output | Formula | Chip | Test point |
+|---|---|---|---|
+| Vertical | (2a − 1) × V + (2b − 1) × H | U3 | TP1 |
+| Horizontal | (2c − 1) × V + (2d − 1) × H | U1 | TP2 |
+
+a to d are the DAC settings from 0 to 1. **0.5 means "nothing of this signal".** With no rotation TP1 follows V only and TP2 follows H only.
+
+**The reset pins of both DACs are tied to +5 V, so after power-on the mixture is random until EOS writes it.** *[S: 93]* A skewed or missing picture just after power-on is therefore no fault of this board by itself.
+
+| CJ1 pin | Signal |
+|---|---|
+| A3, B3 / A2, B2 / A1, B1 | +5 V / 0 V / −5 V, analogue |
+| A4, B4 / A5, B5 | V in / H in |
+| A7, B7 / A6, B6 | V out / H out |
+| A8, B8, A9, B9 | 0 V. **B9 tells CH that the board is there** |
+| B10, A10 | Select and update of the vertical chip |
+| B16, A16 | Select and update of the horizontal chip |
+| A11 to B14 | Data 0 to 7 |
+| A15, B15 | Address |
+| A17, B17 | +5 V, 0 V, digital |
+
+**To test without it:** power off, pull the board. CH then passes the signals straight through. If the scan fault goes away, the board or its DACs are at fault. *[S: 38]*
+
+## Vent interlock VSITF
+
+One cable set that lets other equipment block venting and see HT READY. It needs an ACU. *[Additional schematics, page 3]*
+
+| AT16 pin | Colour | Socket | Function |
+|---|---|---|---|
+| 10, 9, 8 | BK, WE, GY | VS2 pins 3, 2, 1 | HT READY contact, channel 2 |
+| 7, 6, 5 | VT, BE, GN | VS1 pins 3, 2, 1 | HT READY contact, channel 1 |
+| 4, 3 | YW, OE | VS4 pins 2, 1 | VENT LOCK, channel 2 |
+| 2, 1 | RD, BN | VS3 pins 2, 1 | VENT LOCK, channel 1 |
+
+**A VENT LOCK socket with nothing connected needs its shorting plug (V-1, V-2).** An open loop counts as "locked", and VENT is refused. Details on the [ACU page](../Boards/AT-accessories/ACU-V1.08/5-interfaces.md#vent-lock-at16).

@@ -64,9 +64,9 @@ Power transistors: 2SC4467 since revision E of the tank drawing, 2SD718 before. 
 | Rail | Input at BJ7 or BJ10 | Regulator, plug | Output | LED | Fuse on [AC](../AA-power-supply/3-regulators.md) |
 |---|---|---|---|---|---|
 | +39 V, filament | BJ7 8 and 7, +43 V | U1 LM317HV, BJ5 | 39 V *[C]* | LD1 | F12 |
-| +15 V | BJ7 5, +20 V | U2 7815, BJ8 | 15 V | LD5 | See the rail table |
-| −15 V | BJ7 2, −20 V | U3 7915, BJ9 | −15 V | LD6 | See the rail table |
-| +30 V, HT and detector power | BJ7, +35 V | U4 LM317, BJ6 | 29.6 V *[C]* | LD4 | See the rail table |
+| +15 V | BJ7 6 and 5, +20 V | U2 7815, BJ8 | 15 V | LD5 | See the rail table |
+| −15 V | BJ7 3 and 4, −20 V | U3 7915, BJ9 | −15 V | LD6 | See the rail table |
+| +30 V, HT and detector power | BJ7 2 and 1, +35 V | U4 LM317, BJ6 | 29.6 V *[C]* | LD4 | See the rail table |
 | +5 V, logic | BJ10 2 | Filter only | 5 V | LD7 | PS3 |
 
 **The regulators are on the chassis, each on its own three-wire plug.** Pins: BJ5 and BJ6 3 in, 2 out, 1 adjust. BJ8 1 in, 2 ground, 3 out. **BJ9 2 in, 1 ground, 3 out.** Never swap BJ8 and BJ9.
@@ -81,11 +81,11 @@ An open adjust wire on BJ5 or BJ6 sends the full input voltage to the output. *[
 | BJ2 | 34 signals to BH1 | BH |
 | BJ3 | 10 BK and 9 WE one motor, 8 GY and 7 VT the other. Pots on 6, 5, 4 and 3, 2, 1 | Bias motors |
 | BJ4 | 8 +39, 7 0, 6 +15, 5 and 4 0, 3 −15, 2 +30, 1 0 | BH2, straight through |
-| BJ7 | 8 +43, 7 0, 6 not used, 5 +20, 4 and 3 0, 2 −20 … see below | AC6 |
-| BJ10 | 2 +5 V, 1 0 V | A-12 |
+| BJ7 | 8 +43, 7 0 V, 6 +20, 5 and 4 0 V, 3 −20, 2 +35, 1 0 V | AC6 |
+| BJ10 | 3 not used, 2 +5 V, 1 0 V | A-12 |
 | BJ11 | 3 +5 V, 2 *PMT ON, 1 shield | DH20 |
 | BJ12, BJ13 | 3 and 2 RS485, 1 shield | FH7, and terminator or LV board |
-| BJ14, BJ15 | 3 and 2 reset, 1 shield, in parallel | CD14, FH15 or FP4 |
+| BJ15, BJ14 | 3 + and 2 reset, 1 shield, in parallel. The printed + and − are the wrong way round | FH15 on BJ15. FP4 on BJ14. [Reset chain](../../Hardware/power-on-and-interlocks.md#resets) |
 | BH7, BH19, BH20 | Load current, HT feedback, detector feedback | Tank |
 | BH8 | 3 collector grid, 1 0 V | Detector. **Up to 300 V** |
 | BH9 | 5 +550 V, 3 −120 V, 1 0 V | Tank |
@@ -108,4 +108,6 @@ An open adjust wire on BJ5 or BJ6 sends the full input voltage to the output. *[
 
 - The board drawing has lines named CHK_V, SEL-A to C, with a multiplexer U9 on BH. BJ leaves them unconnected, so this self-test does not exist in the machine. *[S: 13, 16]*
 - Optional sockets: BH3 (±15 and +30 V out), BH5, BH6 (clock out).
-- The 0 V of the +39 V supply was cut from the ±15 V ground in revision C (1998) and goes to TM1 on its own. **Without the wire at TM1 the filament supply has no proper ground.** *[S: 17]*
+- **Grounds on BJ.** The 0 V of the +39 V and +30 V supplies is one line. It meets the 0 V of ±15 V beside TM1, the lug for the thick wire W312 to the oil tank. The 0 V of the +5 V supply is separate and ends at TM2 (W189). *[S: 3, 17]*
+- Revision C (1998) cut a line that the drawing had between the 0 V of the +39 V supply and the +15 V rail. *[S: 17]*
+- R61, which sets the +39 V, was changed by hand from 2.74 kΩ to 4.53 kΩ on the drawing. An older board may give about 24 V there. *[S: 17, C]*

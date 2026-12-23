@@ -1,0 +1,79 @@
+# Differences: drawings, terminus and Filipe
+
+Where the drawings, terminus' machine and Filipe's machine do not agree, and where the drawings disagree with themselves. Marks as in the [README](README.md#marks). The photo comparison board by board is in [parts and date codes](../sem-ffy00-parts.md).
+
+## Boards fitted
+
+| Board | On the drawings | Terminus | Filipe |
+|---|---|---|---|
+| CE lens | PK02132 (5600) and PK02137 (5500) | PP02132-2 | PP02132-2 |
+| CF scan drive | PK02133 | not photographed close | PP02133-4 |
+| CH scan generator | PK02134, revision J | PP02134-3 | PP02134-3A, with R71 and R102 stacked |
+| DH video | PK02143 | not photographed close | PP02143-4, middle digits hard to read |
+| CD | PK02161 | see [parts](../sem-ffy00-parts.md) | PP02161-2 |
+| FH | PK02151, revision C | see [parts](../sem-ffy00-parts.md) | PP02151-6 |
+| BJ | PK02122, revision C | PP02122-4 | PP02122-4 |
+| FP | PK02213 | see [parts](../sem-ffy00-parts.md) | PP02213-3 |
+| NP | **PK02183 only** | PP02182-3, not drawn | PP02183-1 |
+| NM | **not in the book** | PP02181-4 | none |
+| Options | [Table](options.md) | ACU, external scan, scan rotation | Motor stage, probably backscatter |
+
+**The book fits Filipe's machine better than terminus'.** For terminus' two image boards there is no drawing at all.
+
+## Same on both machines, not as drawn
+
+| Item | Drawing | Both machines |
+|---|---|---|
+| Reset of the HT board | Sheets 15 and 18: from CD14 | From FH15, as sheet 12 shows. [Resets](power-on-and-interlocks.md#resets) |
+| V4 position switch | Three wires, older revision | Two, S2-7 ON |
+
+## The drawings disagree with each other
+
+"Use" is what the wiring itself, a later revision or a photo supports.
+
+| Topic | One place | Another | Use |
+|---|---|---|---|
+| Fuses F2, F3, F7, F9 | Sheet 1 | Manuals | [Lower value](../Boards/AA-power-supply/1-distribution.md#fuses-in-the-unit) |
+| OT4 pins | Label on 10 | Wiring on 10 | Wiring. Measure first |
+| Supply of DH5 | 39, 40: AC9, ±18 and ±8 V | 2, 7: AC7, ±20 and ±10 V | AC7 |
+| Image shift supply | 18: CF12 | 2: CF13, revision D | Both sockets are joined |
+| CF2 source | "AD44" on 32 | 2, 8: AD9, AD3 | AD9, AD3 |
+| Data cable of CE9 | 28: "PK02131 CD2" | 18, 20: CD6 | CD6 |
+| Data cable of CF5 | 32: "PK02131 CD3" | 18, 20: CD5 | CD5 |
+| CE6 partner | 28: "PK02133 CN23" | 18: CH2 | CH2 |
+| CH2 partner | 35: "CW6" | 18: CE6 | CE6 |
+| DH9 pins 3 and 1 | Printed "0V" on 41 | Wiring on 41, and 71 | **+5 V and −5 V** |
+| FH6 source | 44: "CD4" | 43, 48: NM7 | NM7 |
+| Reset + and − | BJ14, BJ15 on 15 | FH5 on 44, CD2 on 18 | Pin 3 is + |
+| RP1 signal | 1: contact of RY5 on pins 2 and 1, white wire on 3 | 44: FH16 needs 3 and 2 | 3 and 2 |
+| BJ13 | 12: terminator | 57: cable to FP6 | LV machine: cable |
+| Bias pots | 12: coarse with 3, 2, 1 | 16: coarse with 6, 5, 4 | [Unknown](../Boards/BJ-high-voltage/circuits.md#connectors) |
+| Wires at BJ | 12: W203, W204 | 3: W189, W198, W312 | Sheet 3 |
+| TM1–TM2 on DH | 3: fitted | 39: crossed out | Unknown |
+| ACU supply AC10 | 61: AT20 | 67, 74: AT8 | The two sockets are probably joined *[I]* |
+| BCX number | 61: PK02610 | 67: PK02620 | PK02620. PK02610 is the motor stage |
+| NP4 partner of BCX | 67, 68: PK02182 | 49: PK02183 | Depends on the machine |
+| Motor stage mains | 76: plug "A5" | 76: text "A4, LV REMOTE" | [Look at the machine](options.md#motor-stage-supply) |
+| EF4 | 76: PC socket | 77: ribbon to the Z board | Two different connectors |
+| Auto scan blanking | 50: socket with a blurred number | 56: NP14 | NP14 carries both signals |
+| Photo recorder transformer | 81: 28, 19, 9 V at 0.8 A | 90: 23.3, 16.2, 8.5 V at 1.4 A | Probably without and with load *[I]* |
+| LV reset sockets | 60: EP4, EP5 | 57: FP4, FP5 | The same parts |
+| FH11 | 43, 57: 15 pins | 46, 66: 10 pins | 10 pins *[P]* |
+| Wire numbers W312, W317 | Used twice | | [Grounding](grounding.md#unclear-on-the-drawings) |
+| Backscatter board | 41, 42: PK01251 | 69 to 71: PK02251 | PK02251 |
+| Sheet 58 title | "5800-LV" | Index: 5600-LV | 5600-LV |
+
+## Hand changes in the book
+
+The book is a copy of drawings with corrections in pen. Those that change a value are in the revision tables of the board pages. A copy of the book also has yellow and red marks on the VV3 wires (sheets 46, 57, 58). They follow one circuit and change nothing. Someone was tracing [the VV3 circuit](../Boards/FP-low-vacuum/unit-wiring.md#vv3-overloads-its-driver) before.
+
+## What the drawings cannot answer
+
+- Any measured voltage, current or waveform. JEOL prints almost none.
+- Terminus' NM and NP boards, the PC, the inside of the switching supplies.
+- The motor stage boards EF and EH (made by Deben). Only their cables are drawn.
+- The probe current unit PK02222 and the meter switch PK02631.
+- The contents of the logic chips. [Most were read](../Boards/GALs.md), U65 and U67 on NP were not.
+- The vacuum pipes in real size, water connections, and any transformer in front of the machine.
+- What SL1 moves, and where fuse F2 of the LV box sits.
+- Values that cannot be read: F1 on PS CTRL, R92 on CH, R46 and R57 on DH, F6 of the photo recorder, and the dates of CF revision D, DH revisions B and D, and ES revision B.

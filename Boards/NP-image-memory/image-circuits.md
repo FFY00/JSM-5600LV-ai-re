@@ -1,0 +1,87 @@
+# NP board: image circuits (Filipe's board, PP02183-1)
+
+From the video cable to the picture. Drawing PK02183, sheets 51 to 56. The processor part, switch S1 and SCSI are on the [FIS hardware page](FIS-V3.14/1-hardware.md). **This page does not apply to terminus' board.**
+
+## Signal path
+
+```
+DH12 ─ NP5 ─ U56 ─┐
+                  U55 ─ TP1 ─ noise filter U50, U84, U51, U48 ─ U49 ─ TP2 ─┬─ NP19, NP20, NP21 (video out)
+      NP18 ─ U89 ─┘                                                       └─ U54, U90 ─ U55 ─ TP3 ─ ADC U57
+                                                          X-ray dots NP4 ─ TR5 ───────────┘
+ADC U57 ─ averaging RAM U46, U47 ─┬─ image memory U37 (addressed through U32, U67, tables U33, U34)
+                                  └─ live picture memory U58 (tables U35, U36) ─ U59, U60 ─ U61 ─ NP3, NP9
+```
+
+*[S: 51–56. The order after the ADC follows the shared data bus ID0–15 and is partly inferred]*
+
+## Find where the picture stops
+
+| Step | Measure | Good | If not |
+|---|---|---|---|
+| 1 | NP8 pins 3 and 1 to 2 | +5 V and −5 V | [PS2 to PS4 and filter AF](../AA-power-supply/3-regulators.md#af-filter-board) |
+| 2 | TM1 pin 2 to 1 | +5 V | Same |
+| 3 | +3.3 V at C140 | 3.3 V | Regulator U85 (MIC29150). Supplies the image memory |
+| 4 | TP1 | The video, inverted | NP5, cable from [DH12](../DH-video-control/README.md), U56, U55 |
+| 5 | TP2 | The video, upright | Filter, U49 |
+| 6 | TP3 | The same, raised by about 1.6 V *[C]* | U54, U90, U55 |
+| 7 | A saved image is good, the live one is not | | U58 to U62, NP3, NP9, [U35, U36](U35/README.md) |
+| 8 | The live image is good, a saved one is not | | U37, U67, U32, [U33, U34](U33/README.md) |
+
+AG1 is analogue ground. DG1, DG2 and DG4 are digital ground.
+
+## Noise filter
+
+Two identical filter stages in series. The processor sets both with FIL0 and FIL1.
+
+| Setting | Resistors | First stage, corner about *[C]* | Offset trimmer |
+|---|---|---|---|
+| 0 | 75 Ω | Widest | none |
+| 1 | 10 kΩ | 34 kHz | VR1, 10 kΩ |
+| 2 | 14 kΩ | 24 kHz | VR2, 5 kΩ |
+| 3 | 28 kΩ | 12 kHz | VR3, 2 kΩ |
+
+**VR1 to VR3 only correct a small shift of brightness between the filter settings.** *[I]* If the brightness jumps when the scan speed changes, they are the place to look. Mark their position first.
+
+## Connectors
+
+| Connector | Pins | To |
+|---|---|---|
+| NP2 | 3 +5 V out, 2 mains sync in, 1 0 V | AC1 |
+| NP3, NP9 | 2 video, 1 0 V. Both carry the same picture from two outputs of U61 | FIS panel, VIDEO 1 and VIDEO 2 |
+| NP4 | 10 +5 V out, 8 X-ray dots in, 6 X-ray clock out, 1 0 V | ACU AT11 or external analyser |
+| NP5 | Video in, 75 Ω | DH12 |
+| NP6 | A1–A16 stored image data, A17 V blank, B13 ADC clock, B14 spare, B15 H blank, B16 V scan, B17 H scan, rest 0 V | Photo recorder |
+| NP7 | 10 +5 V out, 9 vertical clock, 8 H scan, 7 V scan, 6 H blank, 5 V blank, 4 ADC clock, 3 and 2 0 V | CH8 |
+| NP8 | 3 +5 V, 2 0 V, 1 −5 V, analogue supply | A-14 |
+| NP11 | 64 pins: image data and memory addresses out, +5 V on A32 and B32 | Option |
+| NP13 | A1 V blank, A2 H blank, A3 V scan, A4 H scan, A5 330 ns clock, A6 picture clock, A7 from NP15 pin 3, B1–B8 0 V | Option |
+| NP14 | 3 and 2: vertical and horizontal blanking of the auto scan, 1 0 V | Option |
+| NP15 | 3 signal to NP13, 1 0 V | Option |
+| NP16 | 5 +5 V out, 4 external clock in, 3 and 2 external signals in, 1 0 V, through U24 | Option |
+| NP17 | Copy of the NP5 video, before the filter | Option |
+| NP18 | Second video in, 75 Ω, chosen by RM_ON | Option |
+| NP19, NP20, NP21 | Filtered video, three outputs | Photo recorder (NP21) and others |
+| NP30, NP31 | Loading connectors of the logic chips U19 and U32, same pins | Service |
+| NP32 | JTAG of U67: 6 TCK, 5 TDI, 4 TDO, 3 TMS, 2 0 V, 1 +5 V | Service |
+| TM1 | 2 +5 V, 1 0 V, main supply | A-27 |
+
+**The scan depends on NP7.** Without that cable CH gets no vertical clock, see [scan generator](../CH-scan-generator/circuits.md).
+
+## Logic chips and what happens if they are lost
+
+| Chip | Type | Content | Copy in this repository |
+|---|---|---|---|
+| U32 | XCS40 | Loaded at each power-on from U65 | none |
+| U65 | XC17S40, serial memory | The program of U32 | **No. If it fails the board cannot be repaired without a second board** |
+| U67 | XC95144XL | Drives the image memory. Keeps its own program | **No.** Could be read through NP32 if it is not locked *[I]* |
+| U61 | ADV478 | Video output. Colours set by the processor | not needed |
+
+U19, the other XCS40, belongs to the [processor part](FIS-V3.14/1-hardware.md).
+
+## Drawing notes
+
+- C176 to C179, 220 pF, are on the drawing. The [four hand-fitted capacitors](../../sem-ffy00-photos.md#other-boards) on Filipe's board are therefore JEOL's. *[S: 56; P]*
+- U61: sheet 54 connects TV_BLK to the pin named SYNC and TV_SYNC to the pin named BLANK. Probably two swapped names on the drawing. *[I]*
+- The socket at U70 uses only the first 2 KB of the font chip. The upper address lines are tied to 0 V. *[S: 55]*
+- Parts that age: C17, C18, C19, C140, C154, all 220 µF 10 V.

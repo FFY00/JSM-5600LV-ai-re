@@ -1,0 +1,109 @@
+# AA: mains and distribution
+
+From the mains terminal to every output plug. Sheets 1 and 2 unless noted.
+
+> **⚠ Live mains.** See the [warning](README.md).
+
+## Mains path
+
+```
+TM1 (60 A terminal: L black, N white, E green)
+ └ NB1 30 A earth leakage breaker (EG32A)
+    ├ NF1 20 A breaker ── VACUUM HALF
+    │   ├ AB3: PS CTRL board (always live while plugged in)
+    │   │    └ PS5 12 V, switched on the PS CTRL board
+    │   └ RY2 (12 V coil, from AB4)
+    │       ├ PS1 24 V 4.3 A, PS2 5 V 2 A ─ AF ─ A-10 ─ FH vacuum board
+    │       ├ F4  3 A ─ A-4  low vacuum unit, remote on
+    │       └ RY1 (24 V coil, from FH)
+    │           ├ F2  8 A ─ A-2  diffusion pump heater
+    │           └ F3 10 A ─ A-3  rotary pump RP1
+    └ NF2 20 A breaker ── THE REST
+        ├ RY3 (12 V coil, from AB5)
+        │   ├ PS3 5 V 10 A, PS4 −5 V 2 A
+        │   ├ F7 3 A ─ A-7 ─ T1
+        │   ├ F8 5 A ─ A-8 ─ T2
+        │   └ F9 2 A ─ A-9  photo recorder (option)
+        └ RY4 (12 V coil, from AB5, with RY3)
+            ├ A-5  outlet for options (no fuse here)
+            └ A-6  outlets on the FIS panel for PC and monitor (no fuse here)
+```
+
+All mains relays are type HE2. RY5 is one too: its 100 V coil sits on plug A-1. The rotary pump cable has a second plug that goes there, so RY5 closes only when the pump really gets power. Its contact goes through A-18 to FH16. *[S: 1, 43]* What the program does with it is on the [vacuum page](../FH-vacuum/README.md).
+
+**Three things follow from this:** *[I]*
+
+- The pumps need both RY2 (the key) and RY1 (the vacuum board). RY1 needs water flow and the SYS ON latch. See [the chain on the FH page](../FH-vacuum/EVAC-V2.01/1-hardware.md).
+- RY5 sits after fuse F3, so a blown F3 also shows as "RP1 does not run".
+- A-4 comes up with the key, together with the vacuum board, and does not wait for the pumps. It only tells the low vacuum unit to start. That unit has [its own mains feed and breaker](../FP-low-vacuum/unit-wiring.md).
+
+## Fuses in the unit
+
+> **⚠ The drawing and the manuals disagree on four values, and it is not settled which is right.** Read the fuse that is fitted. Until this is settled, do not go above the lower of the two values.
+
+All in F240A panel holders. The names are printed next to them, but not the values. *[P: board mapping]*
+
+| Fuse | Sheet 1, rev D | Manual p. 5-17 | Feeds | If it blows |
+|---|---|---|---|---|
+| F2 | 8 A | **10 A** | DP heater (A-2) | No high vacuum. Rotary pump runs |
+| F3 | 10 A | **8 A** | RP1 (A-3) | No pumping at all, RP1 return missing |
+| F4 | 3 A | 3 A | LV unit remote (A-4) | Low vacuum unit stays off |
+| F7 | 3 A | **8 A** | T1: lens drive, scan logic, detector and HT ±20 V, sync | See [regulators](3-regulators.md) |
+| F8 | 5 A | 5 A | T2: HT, scan ±48 V, lens ±6 V | See [regulators](3-regulators.md) |
+| F9 | 2 A | **3 A** | Photo recorder (option) | Only that |
+
+There is no F1, F5 or F6 on this drawing. The other fuses are on the [regulator boards](3-regulators.md), on [PS CTRL](2-control-board.md), and on the [FIS panel](../../Hardware/fuses-and-wear.md).
+
+## Switching supplies
+
+| Supply | Type | Output | Feeds |
+|---|---|---|---|
+| PS1 | LDA100-24 | +24 V 4.3 A | FH only |
+| PS2 | LDA10-05 | +5 V 2 A | FH only |
+| PS3 | LDA50-05 | +5 V 10 A | CD, BJ, NP, operation panel, reset lines |
+| PS4 | LDA10-05, connected in reverse | −5 V 2 A | CD, NP |
+| PS5 | LDA10-12 | +12 V 0.9 A | PS CTRL and the coils of RY2, RY3, RY4 |
+
+Mains input plug of each: 1 live (black), 3 neutral (white), 5 earth (green). The LDA series is adjustable and has long been out of production. A replacement needs the same voltage, at least the same current, and an isolated output. PS4 must be isolated, because its plus is tied to 0 V. *[I]*
+
+## Outlet plugs, mains side
+
+A-1 to A-9 are 3-pin plugs: **3 live (black), 2 earth (green), 1 neutral (white)**. The one exception is the heater cable, with two white wires.
+
+| Plug | To |
+|---|---|
+| A-1 | RP1 cable, return plug |
+| A-2 | DP1 heater |
+| A-3 | RP1 |
+| A-4 | Low vacuum unit, F∓11 |
+| A-5 | Option outlet, for example the motor stage supply *[S: 76]* |
+| A-6 | FIS panel, outlets Q1 and Q2 |
+| A-7, A-8 | T1 (W100), T2 (W101) |
+| A-9 | Photo recorder |
+
+## Outlet plugs, low voltage
+
+Left number is the pin at the supply. Where the far end differs, it is given.
+
+| Plug | Cable | To | Pins |
+|---|---|---|---|
+| A-10 | W110 | FH9 (through AT6 and AT7 when an ACU is fitted *[S: 61]*) | 10 BK and 9 WE: +5 V and 0 V. 8 GY, 7 VT, 6 BE: +24 V. 5 GN, 4 YW: coil of RY1. 3 OE, 2 RD, 1 BN: 24 V return |
+| A-11 | | Operation panel (HH) | 7, 6, 5: +5 V. 3, 2, 1: 0 V. Also feeds the motor stage board EF6 when fitted *[S: 76]* |
+| A-12 | W103 | BJ10 | RD: +5 V, pin 4 → 2. BN: 0 V, pin 3 → 1 |
+| A-13 | W104 | CD10 | 4 YW +5 V, 3 OE 0 V, 2 RD 0 V, 1 BN −5 V |
+| A-14 | W105 | NP8 | YW +5 V, 4 → 3. RD 0 V, 3 and 2 → 2. BN −5 V, 1 → 1 |
+| A-15 | W106 | CD2, reset | 3 WE +5 V, 2 BK reset |
+| A-16 | W107 | NM8 on NP, reset | same |
+| A-17 | W108 | FH5, reset | same |
+| A-18 | W109 | FH16 | Contact of RY5, RP1 return |
+| A-27 | W315 | TM1 on NP | 4 RD +5 V, 3 BK 0 V |
+
+NP gets its +5 V twice: the main current through the screw terminal TM1, and a smaller feed through NP8.
+
+A-20 to A-26 are the transformer outputs. They are in the [regulator table](3-regulators.md#transformers).
+
+## Not on the drawing
+
+- AB6 and AB8 of the PS CTRL board. They [have no job here](2-control-board.md#ab6-and-the-board-relay-ry3-are-not-used-here).
+- The mains plug, the cable and any step-down transformer.
+- The cooling water valve. No drawing in the book shows an electric one.

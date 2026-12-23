@@ -22,6 +22,8 @@
 | U33, U34 | Where each scan line goes in image memory | The stored image is scrambled or stays empty | [U33](U33/README.md), [U34](U34/README.md) |
 | U35, U36 | Where each scan line goes in the live picture | The live picture is scrambled and the saved one is fine | [U35](U35/README.md), [U36](U36/README.md) |
 
+**No picture, or a bad one:** [image circuits](image-circuits.md) follows the video from the input to the screen, with test points, filter and connectors.
+
 ## The terminus board
 
 The NP board (FIS B.) digitises the image, stores it and produces the live picture. It has no processor. The [NM board](../NM-image-processor/README.md) controls it.

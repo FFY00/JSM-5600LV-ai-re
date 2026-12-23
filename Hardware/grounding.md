@@ -1,0 +1,65 @@
+# Grounding
+
+All earth and 0 V wires of the machine. Sheet 3, compared with the photos. Marks as in the [README](README.md#marks).
+
+> **⚠ Do not switch HT on with a ground wire missing.** The tank, the column and the desk must be joined. A flashover of 30 kV otherwise finds its own way.
+
+## Overview
+
+```
+Mains earth ─ desk TM2 (power unit) ═ W186, W187 ═ desk TM9 ═ W184, W185 ═ column TM10 ─┬─ W201 column
+                 │                                                                       ├─ W183 column frame
+                 ├─ W189 ─ BJ TM2                                                        └─ 2 wires ─ oil tank G22 ─ W312 ─ BJ TM1
+                 ├─ W188 ─ CE TM2,  W254 ─ CE TM3
+                 ├─ W179 ─ TM4
+                 └─ W317 / W1313 ─ desk TM3 ─┬─ W190 to W194 ─ RGLTR-1 TP1 to TP5
+                                             ├─ W196 ─ CF chassis
+                                             └─ W200 ─ CH chassis
+```
+
+*[S: 3. The link of TM1 in the power unit to TM2 is W182]*
+
+## Wires, one by one
+
+Thickness in mm². Measure each with the mains plug out: well under 1 Ω.
+
+| Wire | From | To | mm² | Carries | Without it |
+|---|---|---|---|---|---|
+| W184, W185 | TM10 | TM9 | 14 | **Protection of the whole column** | Column only grounded through thin wires. **Do not run the machine** |
+| W186, W187 | TM9 | TM2 | 14 | Same path | Same |
+| W201 | TM10 | Electron-optical column | 14 | Column | Beam noise, shock danger |
+| W183 | TM10 | Column frame | 14 | Frame | Shock danger |
+| no number, two | TM10 | Oil tank G22 | 5.5 | Return of the HT | Flashovers go through BJ |
+| no number | Oil tank G22 | HT DRIVE board TM1 | 1.25 | 0 V of BH | HT unstable, BH at risk *[I]* |
+| W312 | Oil tank G22 | BJ TM1 | 5.5 | Analogue 0 V of BJ | Wrong HT readings *[I]* |
+| **W189** | TM2, 4th screw | BJ TM2 | 5.5 | 0 V of the +5 V on BJ | See [three ground wires](../sem-ffy00.md#three-ground-wires-are-missing) |
+| **W188** | TM2, 2nd screw | CE TM2 | 5.5 | 0 V of the lens board | Same page |
+| **W254** | TM2, 2nd screw | CE TM3 | 5.5 | Shields of the lens board | Same page |
+| W198 | BJ chassis | DH chassis | 1.25 | Shields | Noise in the picture *[I]* |
+| W182 | Supply TM1 | TM2 | 5.5 | Mains earth into the star | **Shock danger** |
+| W179 | TM2 | TM4 | 5.5 | | |
+| W317, also marked W1313 | TM2 | TM3 | 5.5 | 0 V of the regulators | Hum *[I]* |
+| W190–W194 | AC TP1–TP5 | TM3 | 5.5 | 0 V of the rails on [AC](../Boards/AA-power-supply/3-regulators.md) | The rail floats |
+| W196, W200 | TM3 | CF chassis, CH chassis | 5.5 | Scan boards | Wavy edges *[I]* |
+| W317 again, W318 | NP TM2 | NP TM3, chassis | 1.25 | Image board | Noise |
+| links | TM1 | TM2 on CE, CF, CH, DH | 1.25 | Joins shield and 0 V on each board | Noise |
+
+**Bold:** missing on Filipe's machine in the photos of 2026-12-23.
+
+**JEOL says to leave the 3rd and 5th screw of TM2 empty.** *[S: 3]*
+
+**TM2 is a star point.** All thick 0 V wires meet there on purpose. Do not join boards to each other with extra wires, and do not move wires to other bars. An extra loop brings mains hum into the picture. *[I]*
+
+## Unclear on the drawings
+
+- The number **W312** is used twice: tank to BJ (sheet 3) and AD1 to CF13 (sheet 2). **W317** too: TM2 to TM3, and TM2 to TM3 on NP. Read the label together with the place.
+- Sheet 12 shows other wires at BJ than sheet 3: W203 joins TM3 and TM1, and W204 joins TM2 to TM3 of DH. Sheet 3 is newer and matches terminus' machine, where TM1 and TM2 carry thick wires and TM3 is empty. *[S: 3, 12; P]*
+- Sheet 39 has the TM1 to TM2 link on DH crossed out (revision A), while sheet 3 still shows it.
+- FH TM1 and TM2, CD TM1 and TM2, DH TM3 and BJ TM3 have no wire on sheet 3.
+
+## Shielding
+
+- Cables to FH9, BJ10, CE3, CE8, BJ7 and DH5 run in a shielded zipper tube, grounded at both ends. *[S: 4]*
+- Cable shields go to pin 1 ("GUARD") of the small connectors.
+- Cables must not cross over the boards. *[S: 4, 5]*
+- Ferrite rings sit on the cables of options: BCX, PRD, vent interlock.

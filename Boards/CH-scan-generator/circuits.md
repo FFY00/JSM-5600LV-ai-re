@@ -1,0 +1,127 @@
+# CH: scan generator circuits
+
+How the board makes the scan signals, with test points, trimmers and connectors. Drawing PK02134, sheets 35 to 38. The logic chips are on [their own page](GALs/README.md), the addresses on the [EOS page](../CD-electron-optics/EOS-V1.34/1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538).
+
+## Signal path
+
+```
+Horizontal: ramp generator (TR1, U43, U30) → size and position U28 → TP10 ─┐
+Vertical:   line counter U40, U35, U34 → DAC U32 → size and position U24 → TP9 ─┤
+                                                                               ▼
+  source switches U17, U19, U2 (live scan / automatic / spot / cross / external)
+        → orthogonality VR1, VR2 → kV correction U14 → scan rotation (CH12) → S2 → CH3 → CF1
+```
+
+**The horizontal scan is an analogue ramp on this board. The vertical scan is counted from clock pulses that come from the image board (NP7 to CH8).** So:
+
+| Seen | Likely place |
+|---|---|
+| One horizontal line, no vertical scan | CH8 cable, NP board, or S1 not all OFF. Then U40, U35, U34, U32 |
+| One vertical line, no horizontal scan | Ramp: TR1, U44, U30, relay RY1. TP10 |
+| Horizontal wrong at one scan speed only | The timing resistors for that speed, below |
+| Both missing, TP9 and TP10 good | TP6 and TP7: source switches U17 and U19. TP4 and TP3: spot switch U2. Then S2, or CH3 to CF1 |
+| Fine with normal scan, wrong with automatic functions | CD board, through CH11 |
+
+## Test points
+
+| Point | Signal |
+|---|---|
+| TP10 | Horizontal scan after size and position |
+| TP9 | Vertical scan after size and position |
+| TP6, TP7 | Horizontal and vertical after the source switches, as sent to CH4. Vertical is reduced to 0.69 of TP9 *[C]* |
+| TP4, TP3 | The same, after the spot switch. At rest both are 0 V in spot mode |
+| TP5 | Wobbler or dynamic focus signal to CE (CH2 pin 5) |
+| TP2 | Autofocus signal from CE (CH2 pin 3), passed on to CF |
+| TP1 | Wobbler oscillator, filtered |
+
+References: U20 gives +2.5 V, U21 makes +3.0 V and −3.0 V from it. They were ±3.75 V before revision C, so an older board shows that. *[S: 36]*
+
+## Source switches
+
+Three electronic switches in series, set by EOS. *[S: 37]*
+
+| Switch | Lines | Horizontal | Vertical |
+|---|---|---|---|
+| U17 | none | Normal scan | Normal scan |
+| | LSP | Vertical ramp | 0 V. The beam draws one line, slowly |
+| | AUTO | From CD (CH11 pin 10) | From CD (CH11 pin 8) |
+| U19 | none | From U17 | From U17 |
+| | CROSS | Vertical of U17 | Horizontal of U17 |
+| | EX-SCAN | CH5 pin 5 | CH5 pin 3 |
+| | EX-SCAN and CROSS | CH5 pin 3 | CH5 pin 5 |
+| U2 | H-SPOT, V-SPOT | 0 V | 0 V |
+
+CROSS here is a signal from EOS. It is not the switch S2, which also has a CROSS position.
+
+## Trimmers and switches
+
+| Part | Sets |
+|---|---|
+| VR3, 2 kΩ | Horizontal ramp current, so the width at every scan speed |
+| VR2, 5 kΩ | How much vertical goes into the horizontal channel |
+| VR1, 5 kΩ | How much horizontal goes into the vertical channel. VR1 and VR2 make the axes square to each other |
+| S2, NOR or CROSS | Swaps the two outputs. **Leave it in NOR.** In CROSS the picture axes are swapped *[I]* |
+| S1, four switches | Test switches. **All OFF.** See [vertical position](GALs/README.md#vertical-position-u34-u35) |
+
+## Timing resistors of the horizontal ramp
+
+Multiplexer U44 picks one path for each scan speed. All values come after the hand corrections on sheet 36.
+
+| Speed | Mains | Resistors |
+|---|---|---|
+| SLOW1 | both | R75 23.2 kΩ (first 9.09, then 21.5). R74, about 78.7 kΩ, is added in EMP mode |
+| SLOW2 | 50 Hz | R71 84.5 kΩ (was 66.5) + R102 1.3 kΩ |
+| SLOW2 | 60 Hz | R94 66.5 kΩ |
+| PHOTO1 | 50 Hz | R73 464 kΩ + R90 36.5 kΩ + R91 100 kΩ |
+| PHOTO1 | 60 Hz | R95 392 kΩ + R96 7.68 kΩ |
+| PHOTO2 | 50 Hz | R72 464 kΩ + R92 15.4 kΩ (hard to read) + R93 121 kΩ |
+| PHOTO2 | 60 Hz | R72 464 kΩ + R92 15.4 kΩ + R98 1 kΩ |
+
+The speed names are those printed on the sheet (SL1, SL2, PH1, PH2). EOS calls some of them differently, see the [EOS page](../CD-electron-optics/EOS-V1.34/1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538).
+
+Relay RY1 (TQ2) switches the ramp capacitors C88 and C89, 0.1 µF, against C95, 0.01 µF. A bad contact makes some speeds far too wide or narrow. *[I]*
+
+## Connectors
+
+| Connector | Pins | To |
+|---|---|---|
+| CH1 | 3 autofocus signal, 2 0 V, 1 shield | CF3 |
+| CH2 | 5 wobbler or dynamic focus, 4 0 V, 3 autofocus signal in, 2 0 V, 1 shield | CE6 |
+| CH3 | 5 horizontal, 4 0 V, 3 vertical, 2 0 V, 1 shield | CF1 |
+| CH4 | 5 horizontal, 4 0 V, 3 vertical, 2 0 V, 1 shield. An output | Photo recorder, option |
+| CH5 | 5 horizontal, 4 0 V, 3 vertical, 2 0 V, 1 shield. 1 kΩ load, limited to ±5 V | External scan in |
+| CH6 | Blanking | DH19 |
+| CH7 | 5 +15 V, 4 0 V, 3 +5 V, 2 0 V, 1 −5 V | AC8 |
+| CH8 | 10 +5 V in, 9 vertical clock, 8 H-SYNC, 7 V-SYNC, 6 H-BLK, 5 V-BLK, 4 clock, 3 and 2 0 V, 1 shield. Isolated by PC1–PC3 | NP7 |
+| CH9 | Copies of the timing signals | Option |
+| CH10 | Data from EOS, same layout as [CE9](../CE-lens-drive/README.md#connectors) without blanking. LED LD1 red | CD9 |
+| CH11 | 10 horizontal, 9 0 V, 8 vertical, 7 0 V, 2 blanking, 1 0 V | CD13 |
+| CH12 | 34 pins, for the scan rotation board | CJ1, option |
+| CH13 | 5 vertical, 3 horizontal | Option |
+| CH14 | 5 horizontal, 3 vertical | Beam current unit, option |
+
+**CH12 decides whether scan rotation is used.** Pin B9 is pulled to 0 V by the rotation board. Without the board, R34 pulls it up and the signal goes straight through. No jumper is needed. *[S: 38]* Terminus has the [rotation board](../../Hardware/options.md#scan-rotation-srt).
+
+On Filipe's board CH5 and CH14 are empty. *[P]*
+
+## Supplies
+
++15, +5 and −5 V on CH7. U39 (7812) makes +12 V. The CH8 side is isolated and gets +5 V from the image board. Capacitors: C82, C93, C94 100 µF 25 V. C69, C70, C85, C119, C121 220 µF 10 V.
+
+There is no −15 V. *[S: 35]*
+
+## Revisions
+
+| Revision | Date | Change that can be read |
+|---|---|---|
+| A, B | 1998-01-30, 1998-03-30 | |
+| C | 1998-10-16 | References ±3.75 → ±3.0 V |
+| D | 1999-01-23 | |
+| E | 2000-04-07 | Op amps U6, U16, U18, U25 082 → 4558. D8, D9 changed |
+| F | 2000-04-25 | |
+| G | 2000-05-12 | EMP function added |
+| H | 2000-06-14 | |
+| I | 2000-08-11 | R102 added in series with R71 |
+| J | 2000-09-07 | R101 → 6.04 kΩ |
+
+Filipe's board carries two stacked resistors at R71, so it has at least revision I. *[P; S: 36]*

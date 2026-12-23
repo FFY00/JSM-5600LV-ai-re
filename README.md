@@ -8,11 +8,13 @@ Find the problem, open the board page, and pick the firmware version on your chi
 
 | Problem | Board |
 |---|---|
+| Nothing works, or half of the machine is dead | [AA, power supply](Boards/AA-power-supply/README.md#find-the-fault). **Mains voltage, read the warning first** |
 | Will not start, pump down, vent or reach HT READY | [FH, vacuum](Boards/FH-vacuum/README.md) |
 | VENT is refused and optional equipment is fitted | [AT, accessories](Boards/AT-accessories/README.md) |
 | Low vacuum pressure is wrong or will not settle, "VALVE CONTROL FAILURE" | [FP, low vacuum](Boards/FP-low-vacuum/README.md) |
 | HT will not switch on or drops out, filament or bias problems | [BJ, high voltage](Boards/BJ-high-voltage/README.md). **Lethal voltages, read the warning first** |
-| Dark image, focus, astigmatism, magnification or scan problems | [CD, electron optics](Boards/CD-electron-optics/README.md) |
+| Dark image, focus, astigmatism, magnification or scan problems | [CD, electron optics](Boards/CD-electron-optics/README.md), then the drivers: [CE, lenses](Boards/CE-lens-drive/README.md) and [CF, scan](Boards/CF-scan-drive/README.md) |
+| No picture although HT is on | [DH, detector and video](Boards/DH-video-control/README.md#no-picture-find-where-it-stops) |
 | Only the automatic focus, stigmator or contrast fails | [CD, electron optics](Boards/CD-electron-optics/README.md) |
 | One bright line instead of a picture | [CH, scan generator](Boards/CH-scan-generator/README.md) |
 | Live or stored image is scrambled, shifted or banded, or the text on it is wrong | [NP, image memory](Boards/NP-image-memory/README.md) |
@@ -28,6 +30,8 @@ Find the problem, open the board page, and pick the firmware version on your chi
 | Folder | Contents |
 |---|---|
 | [Boards](Boards) | Documentation, one folder per circuit board. The two letters are the label on the board |
+| [Hardware](Hardware/README.md) | The whole machine from the circuit drawings: power-on order, interlocks, cables, grounding, signal paths, fuses, options, sheet index |
+| [Documents](Documents/README.md) | What the JEOL manuals and other papers say |
 | [Firmware](Firmware/README.md) | The chip dumps, split by who made them, with known problems |
 | [Software](Software/README.md) | The JEOL PC software: programs, settings, messages, service tools and factory limits. One folder per version |
 | `Communication` | How the parts talk to each other: [PC to microscope](Communication/pc-to-hardware/README.md), with every command and its dangers. and the [bus between the boards](Communication/inter-board-bus/README.md), with every message and how to listen |
@@ -35,4 +39,4 @@ Find the problem, open the board page, and pick the firmware version on your chi
 
 Inside a board folder, `EVAC-V2.01` is a program and its version, `U65` is a data chip, and `GALs` holds the logic chips. How to read and replace those is in [Boards/GALs.md](Boards/GALs.md).
 
-[sem-ffy00.md](sem-ffy00.md) is about Filipe's own microscope, and [sem-ffy00-photos.md](sem-ffy00-photos.md) shows what its board photos revealed. Its own settings from when it worked are in [sem-ffy00-adjustment-2002.md](sem-ffy00-adjustment-2002.md). [compatibility.md](compatibility.md) lists which firmware goes with which microscope and PC software.
+[sem-ffy00.md](sem-ffy00.md) is about Filipe's own microscope, and [sem-ffy00-photos.md](sem-ffy00-photos.md) shows what its board photos revealed. Its own settings from when it worked are in [sem-ffy00-adjustment-2002.md](sem-ffy00-adjustment-2002.md), its parts compared with terminus' in [sem-ffy00-parts.md](sem-ffy00-parts.md), and its past in [sem-ffy00-history.md](sem-ffy00-history.md). [compatibility.md](compatibility.md) lists which firmware goes with which microscope and PC software.

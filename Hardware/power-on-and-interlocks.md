@@ -1,0 +1,140 @@
+# Power-on order, interlocks and resets
+
+What must happen before the microscope pumps and before it makes high voltage, in hardware. The program steps are on the [vacuum pages](../Boards/FH-vacuum/README.md) and [HT pages](../Boards/BJ-high-voltage/README.md). Marks as in the [README](README.md#marks). Nothing here has been measured.
+
+## Order at power-on
+
+| Step | What | How you see it | If it stops here |
+|---|---|---|---|
+| 1 | Mains at breaker NB1, then NF1 and NF2 | | [Mains path](../Boards/AA-power-supply/1-distribution.md#mains-path) |
+| 2 | Key to START. The PS CTRL board latches, PS5 makes 12 V | LD1 on PS CTRL | [Control board](../Boards/AA-power-supply/2-control-board.md#how-it-starts) |
+| 3 | Main relay RY2: +24 V and +5 V for FH | LEDs on FH | PS1, PS2, filter AF, plug A-10 |
+| 4 | Main relays RY3 and RY4: everything else | PS3, PS4, T1, T2, PC outlets | NF2, AB5 |
+| 5 | While START is held, all processors are in reset. They run when the key springs back | | [Resets](#resets) |
+| 6 | EVAC tests itself and switches SYS ON (relay RY5 on FH) | LD3 on FH | [The safety chain](#chain-1-pumps-and-valves) |
+| 7 | +24V-CTRL comes on: V5 opens, V8 closes, RP1 and the DP heater start | LEDs V5, V8, RP1 | RY3, RY4 on FH |
+| 8 | Pumping | Gauge at TP3 on FH | [Pump-down](../Boards/FH-vacuum/EVAC-V2.01/2-pump-down.md) |
+| 9 | HT READY | LD2 on FH, LD2 on BJ | [Chain 2](#chain-2-high-voltage) |
+
+*[S: 1, 6, 10, 43–46]*
+
+**After a mains failure the machine stays off until someone turns the key to START,** unless S1 on the supply is at [SVC](../Boards/AA-power-supply/2-control-board.md#s1-service-switch).
+
+## Chain 1: pumps and valves
+
+```
++24 V (PS1) ─ relay RY3 on FH ─ +24V-CTRL ─┬─ + side of every valve, V5 and V8 directly
+                 │                          ├─ R53 82 Ω ─ FH9-5 ─ RY1 in LV-PS ─ F2 DP heater, F3 RP1
+                 │                          └─ FH10-3 ─ LV box: RY4 (3 s) ─ RY2 ─ RP2
+         coil of RY3 needs both in series:
+           RY4 on FH ← cooling water thermostat TH1 closed (FH3 pins 6, 5)
+           RY5 on FH ← SYS ON from the processor
+```
+
+*[S: 1, 45, 58]*
+
+| If this fails | Then |
+|---|---|
+| Cooling water too warm, TH1 or its cable open | RY4 drops. **All valves, RP1, the DP heater and RP2 stop at once, without the program.** LED CW1 dark |
+| EVAC in reset (START, S3 on FH, or low +5 V) | RY5 drops. The same |
+| PS1 dead | The same |
+| R53 open | Valves work, but RP1 and the heater never start |
+| F3 blown | RP1 stands still, RP1 signal missing |
+| F2 blown | RP1 runs, but no high vacuum |
+
+**R53 carries the coil current of the big relay RY1 in the supply all day.** It has a brown spot on Filipe's board. *[P]* Measure 82 Ω with FH9 unplugged.
+
+**For "nothing pumps", measure in this order:** *[I]*
+
+1. FH9 pins 6 to 8 against 1 to 3: 24 V. Missing: PS1, RY2, filter FL6 to FL8, plug A-10.
+2. FH9 pin 10 against 9: 5 V. Missing: PS2, FL4.
+3. LED CW1 on. Dark: TH1 is wired to FH3 pins 6 and 5. It must read closed when cold.
+4. LED LD3 on: the chain is complete.
+5. FH13 pin 5 against 0 V: about 24 V, the feed of V5 behind RY3.
+6. FH9 pin 5 against pin 4: a little less than 24 V, the coil of RY1.
+7. A-3 pins 3 and 1: 100 V AC for RP1. **Mains, only for people trained for it.** With the plug out, check F3 instead.
+
+## Chain 2: high voltage
+
+HT READY is a closed contact from FH2 to BJ1. Three conditions on FH must all be true: *[S: 45]*
+
+| Condition | Set by |
+|---|---|
+| Relay RY1 on FH | The EVAC program, LD2 |
+| Vacuum better than SET-H | Comparator U2, trimmer VR1, TP1 |
+| Gauge signal below about 3.75 V | Comparator U2. An unplugged gauge gives a higher voltage, so it blocks HT |
+
+On BJ and BH, HT READY then has to agree with HT ON from the HT program. Without HT READY, relay RY3 and PC1 on BH stop the accelerating and detector voltages in hardware. **The filament is not in this chain.** It stays on until the HT program turns it off. [Why](../Boards/BJ-high-voltage/HT-V1.21/1-hardware.md#what-ht-ready-and-ht-on-switch-off-and-what-they-do-not).
+
+| Also controlled from BJ | Line |
+|---|---|
+| Photomultiplier supply | *PMT_ON, BJ11 pin 2 to DH20. Off means the detector voltage control is forced to 0. [Detector](../Boards/DH-video-control/README.md#no-picture-find-where-it-stops) |
+
+**No switch on the chamber door or on a cover appears in any drawing.** The only thing that stops HT when the chamber is opened is the vacuum signal. *[S: 1 to 60. That none exists on the machine is I]*
+
+**Solenoid SL1, "10 kV ON/OFF",** at the oil tank is switched by EVAC through FH12 pins 6 and 5 in LV mode. The drawings do not show what it does mechanically. By its name and place it disconnects the 10 kV of the detector. *[S: 43, 57; I]* The Everhart-Thornley detector voltage would flash over in low vacuum.
+
+## Resets
+
+One pair of wires, +5 V and a line that START pulls to 0 V. The +5 V comes from PS3 through filter FL1, so **no PS3 means no reset by key.** *[S: 6, 10]*
+
+```
+PS CTRL AB2 ─ AF3 ─┬─ A-15 ─ CD2 ═ CD14        EOS and AUTO processors
+                   ├─ A-16 ─ NM8               FIS
+                   └─ A-17 ─ FH5 ═ FH15 ─ BJ15 ═ BJ14 ─ FP4 ═ FP5
+                              EVAC          HT            LV
+```
+
+`═` means two sockets joined on the board.
+
+**The HT board is reset through the vacuum board.** Sheet 12 draws the cable FH15 to BJ15 in orange, red and brown. Both machines have exactly this cable in the photos, at both ends. *[S: 12; P]* Sheets 15 and 18 name CD14 instead, on BJ14. On an LV machine BJ14 is taken by the cable to FP4, so CD14 should be empty there. *[S: 57; I]*
+
+| Unplugged | START no longer resets |
+|---|---|
+| A-15 or CD2 | EOS and AUTO |
+| A-16 or NM8 | FIS |
+| A-17 or FH5 | EVAC, HT, LV |
+| FH15 or BJ15 | HT, LV |
+| BJ14 or FP4 | LV |
+
+All of them still start correctly at power-on, because each board has its own reset chip or delay.
+
+| Board | Own power-on reset | Manual reset |
+|---|---|---|
+| FH | U18, U20 PST518 with C19, C20 220 µF 10 V | S3. Also drops +24V-CTRL and HT READY |
+| CD, EOS | U1 PST518 with C4 47 µF 25 V | none |
+| CD, AUTO | U76 | none |
+| BJ | R10 10 kΩ and C4 47 µF 25 V, no reset chip | none |
+| FP | See [LV hardware](../Boards/FP-low-vacuum/LV-V1.07/1-hardware.md) | S1 |
+| NP | See [FIS hardware](../Boards/NP-image-memory/FIS-V3.14/1-hardware.md) | |
+
+**BJ depends on C4 alone.** If C4 dries out, the reset at power-on gets too short, and the HT program may not start reliably. *[S: 15; I]*
+
+S3 on FH works only on FH itself. It does not pass the reset on to BJ or FP. *[S: 44]*
+
+**Polarity:** pin 3 is +, pin 2 is the line that gets pulled to 0 V, pin 1 is the shield. The labels on BJ14 and BJ15 say the opposite, but the optocoupler on that board only works this way round. *[S: 15, 44]*
+
+## Front panel switches (FK)
+
+Board PK02152, four lit push switches, one 10-wire cable FK1 to FH4. *[S: 47]*
+
+| Switch | Label | Lamp | FH4 pins, switch and lamp |
+|---|---|---|---|
+| S1 | AIRLOCK CHAMBER EVAC | Green | 4, 8 |
+| S2 | SPECIMEN CHAMBER EVAC | Green | 3, 7 |
+| S3 | SPECIMEN CHAMBER VENT | Orange | 2, 6 |
+| S4 | VACUUM MODE LV | Orange | 5, 9 |
+
+Pins 1 and 10 are 0 V. A pressed switch connects its pin to 0 V. You can test every switch at FH4 with an ohmmeter and the plug pulled. The lamps have two pairs of LEDs in parallel, so half brightness means one pair is dead. *[S: 47; I]*
+
+## What protects the machine, and what does not
+
+| Danger | Protection in hardware |
+|---|---|
+| Cooling water too warm | TH1 stops everything, chain 1 |
+| Cooling water not flowing | **No flow switch is drawn.** Only the temperature is watched |
+| DP too hot | TH2 opens and EVAC sees it. **The program must react.** There is no direct cut-off of the heater |
+| Air rushes in with HT on | Gauge comparator drops HT READY, chain 2 |
+| Power supply too warm | **None.** The thermostat input of PS CTRL is [not used](../Boards/AA-power-supply/2-control-board.md#ab6-and-the-board-relay-ry3-are-not-used-here) |
+| Mains leak to earth | NB1, earth leakage breaker |
+| Stage hits the lens | Only limit switches. See [motor stage](../Boards/EF-motor-stage/README.md) |

@@ -1,0 +1,144 @@
+# CE: lens drive board
+
+Drives the condenser and objective lenses, the stigmators, the autofocus coil and the gun alignment coils. Drawing PK02132, sheets 28 to 31. It has no program: the [EOS processor on CD](../CD-electron-optics/README.md) sends it numbers. The addresses are in [EOS, lenses](../CD-electron-optics/EOS-V1.34/1-hardware.md#lenses-board-ce-group-0-sheets-2831-or-2427).
+
+| Version | Drawing | Fitted to | Difference |
+|---|---|---|---|
+| PP02132-2 | PK02132, sheets 28–31 | JSM-5600 and 5600LV. Filipe and terminus *[P]* | Has gun alignment |
+| PP02137 | PK02137, sheets 24–27 | JSM-5500 and 5500LV | No gun alignment |
+
+## What is on the board
+
+| Block | Sheet | Parts | Output |
+|---|---|---|---|
+| Interface from CD, isolated | 28 | PC1–PC6, U43, U40, U33, U34 | |
+| Reference and kV scaling | 30 | U2 (AD680), U1, U8 | |
+| Condensers CL1, CL2 and objective OL | 30 | U7, U3, U4, U5, and three transistors off the board | CE1, CE2 |
+| Autofocus coil (AFC) | 30 | U42, U41, U35 | CE7 |
+| Gun shift and tilt | 29 | U15, U21, U9, U16 | CE4 |
+| Dynamic focus and wobbler signal | 29 | U24, U26, R52 | Added to OL and gun tilt Y |
+| Stigmators, 8 coils | 31 | U32, U27–U31, U38, U23, U25, U36, U37 | CE5 |
+
+**The three lens transistors are not on the board.** TR1 (OL), TR2 (CL1) and TR3 (CL2), type K405 (2SK405), sit on a heat sink and connect through CE10. *[S: 18]* A shorted one drives its lens at full current. An open one, or a loose CE10, leaves the lens at zero.
+
+## Check the lens currents
+
+Every lens current passes a sense resistor, and its test point shows it directly. Measure against RG1 (reference ground). All values are calculated from the drawing. *[C]*
+
+| Test point | Lens | Sense resistor | Current | Range at the highest ACC reference (2.5 V) |
+|---|---|---|---|---|
+| TP1 | CL2 | R1, 3.3 Ω 5 W | TP1 ÷ 3.3 Ω | Follows kV only. TP1 = 0.486 × TP16. At most 1.22 V, 0.37 A |
+| TP3 | CL1 | R4, 3.3 Ω 5 W | TP3 ÷ 3.3 Ω | 0.34 V to 1.40 V, 0.10 to 0.42 A. Never zero while TP16 is present |
+| TP4 | OL | R5 and R6 in parallel, 1.65 Ω | TP4 ÷ 1.65 Ω | 0 to 1.57 V, 0 to 0.95 A |
+| TP14 | Autofocus coil | R116, 24 Ω 1 W | TP14 ÷ 24 Ω | ±3.6 V, ±0.15 A |
+| TP11, TP9 | Gun tilt X, Y | R30, R50, 2.2 Ω 3 W | ÷ 2.2 Ω | Both signs |
+| TP8, TP10 | Gun shift X, Y | R20, R40, 2.2 Ω 3 W | ÷ 2.2 Ω | Both signs |
+
+| Reference point | Expected |
+|---|---|
+| TP5 | −2.5 V |
+| TP2 | +2.5 V |
+| TP16, ACC reference | 0 to +2.5 V, rises with kV |
+| TP17, TP15, stigmator X, Y before the split | −2.5 to +2.5 V. 0 V at the middle |
+| TP7, TP6, TP13, TP12 | Gun alignment before the power amplifiers |
+
+**If all lenses are wrong together,** measure TP5, TP2 and TP16 first. All lens values are multiplied by TP16.
+
+**TP1 is the quickest health check.** It depends on nothing but TP16. If TP1 is right and TP3 or TP4 is not, the reference, supply and interface are fine.
+
+| Test point value | Lens output | Meaning |
+|---|---|---|
+| Correct | No effect on the image | Coil shorted, wrong connector, or not the lens |
+| Zero, with the op amp output (U3, U4 or U5 pin 1) near +4 V | None | Coil open, supply missing, transistor open, CE10 loose |
+| Too high, with the op amp output near −4 V | Lens too strong | Transistor shorted. **Switch off.** |
+
+## Supplies
+
+| Connector pins | Rail | Used by | Capacitor on CE |
+|---|---|---|---|
+| CE3 10, 9 | +24 V | Objective lens coil | C12 220 µF 50 V |
+| CE3 8, 7 | +15 V CL | Condenser coils | C9 220 µF 50 V |
+| CE3 6, 5, 4 | +6, 0, −6 V X | Gun alignment X | C24, C25 220 µF 10 V |
+| CE3 3, 2, 1 | +6, 0, −6 V Y | Gun alignment Y | C26, C45 220 µF 10 V |
+| CE8 6, 5, 4 | +15, 0, −15 V | Autofocus amplifier U35 | C109, C110 100 µF 25 V |
+| CE8 3, 2, 1 | +5, 0, −5 V | All op amps and DACs | C111, C112 220 µF 10 V |
+
+They come from [regulators AD and AE](../AA-power-supply/3-regulators.md#which-rail-feeds-what). The interface side has its own +5 V from CD on CE9 B8, with C113 220 µF 10 V.
+
+**The op amps run on ±5 V only.** *[S: 28]* So a DAC or reference problem never shows more than about 4 V.
+
+## Connectors
+
+| Connector | Pins | Goes to |
+|---|---|---|
+| CE1 | 5 WE + and 4 RD −: CL1. 3 GN + and 2 BK −: CL2. 1 BN shield | Condenser coils |
+| CE2 | 3 BK +, 2 RD −, 1 BN shield | Objective coil, through terminals TB1 and TB2. A service plug OL1 "for lens adj." hangs on the same terminals |
+| CE4 | 2, 1 tilt X. 3, 4 shift X. 6, 5 tilt Y. 7, 8 shift Y. 9, 10 shield. Colours 1–8: GY, BE, RD, BN, BK, WE, YW, OE. 10 GN | Alignment coils |
+| CE5 | 16-pin flat cable. One coil per pair | Stigmator coils |
+| CE6 | 5 wobbler or dynamic focus in, 4 0 V. 3 autofocus signal out, 2 0 V. 1 shield | CH2 |
+| CE7 | 3 BK, 2 RD, 1 GN shield | Autofocus coil |
+| CE9 | Data from EOS. B8 +5 V, A8 0 V, **B7 beam blanking**, A7 LED, B6 write, A6 address, B5–A2 data, B1 shield | CD6 |
+| CE10 | CL2: 2 drain, 3 gate, 4 source. CL1: 5, 6, 7. OL: 8, 9, 10. 1 shield | TR3, TR2, TR1 |
+
+| CE5 coil | Out | Return | Amplifier |
+|---|---|---|---|
+| 1 | B5 | A5 | U37 |
+| 2 | B6 | A6 | U36 |
+| 3 | A3 | B3 | U36 |
+| 4 | A4 | B4 | U37 |
+| 5 | B1 | A1 | U25 |
+| 6 | B2 | A2 | U23 |
+| 7 | A7 | B7 | U23 |
+| 8 | A8 | B8 | U25 |
+
+Each stigmator coil has 47 Ω in series and a 34.8 Ω sense resistor from its return pin to 0 V. The voltage on a return pin ÷ 34.8 Ω is the coil current. **All eight should be similar in size.** One at zero while the others work means an open coil or connector, or a dead amplifier (AN17358 "17358"). *[S: 31; C]*
+
+LED LD1 (green) is driven by EOS. See [EOS](../CD-electron-optics/EOS-V1.34/1-hardware.md).
+
+## Adjustments
+
+Only four trimmers, all for the stigmator alignment: VR1–VR4, 10 kΩ. They set how much the image shifts when the stigmators change.
+
+| Trimmer | Axis |
+|---|---|
+| VR2 | X stigmator, vertical shift |
+| VR4 | X stigmator, horizontal shift |
+| VR1 | Y stigmator, horizontal shift |
+| VR3 | Y stigmator, vertical shift |
+
+**JEOL's note on sheet 31 (translated):** if the stigmator alignment runs out of range at the maximum end, change R83, R84, R89 and R90 from 75 kΩ to 150 kΩ. If it runs out at the minimum end, suspect the lens axis, and do not change them.
+
+These four were 150 kΩ before revision E (1999-02-28).
+
+Everything else is set by numbers from EOS.
+
+## Beam blanking on this board
+
+The signal on CE9 B7 switches U12 and U18. They disconnect the normal gun alignment values and send fixed ones instead, which pushes the beam aside. *[S: 29]* 
+
+While the beam is blanked, the gun alignment test points must show fixed values: TP11 and TP9 about −1.1 V, TP8 and TP10 about +0.7 V. *[C]* If they show this all the time, the blanking line is stuck.
+
+A stuck blanking line gives a dark image with a good HT, and strange gun alignment readings. The two sources of that line are on [the EOS page](../CD-electron-optics/EOS-V1.34/1-hardware.md#u17-pins).
+
+## Parts that wear
+
+| Part | Value | Why |
+|---|---|---|
+| R1, R4, R5, R6 | 3.3 Ω 5 W | Run warm all day. Check solder joints |
+| R20, R30, R40, R50 | 2.2 Ω 3 W | Same |
+| C1, C10, C11 | 10 µF 35 V | Across the lens coils. A dry one lets the lens loop oscillate or hum *[I]* |
+| Capacitors in the supply table | | |
+| TR1–TR3 | 2SK405 | On a heat sink. Obsolete. A replacement needs a similar gate threshold, because the op amps can give only about 4 V *[I]* |
+| U9, U16, U35 | TA7272 | Power op amps. Obsolete |
+
+## Revisions
+
+| Revision | Date | Change |
+|---|---|---|
+| A | 1996-10-07 | No change marked in the circuit. The date is crossed out on sheets 29 to 31 |
+| B | 1997-05-20 | Gun shift and tilt mixing (RB6, RB7, RB9, RB10), and a ground on one stigmator channel |
+| C | 1997-07-23 | R52 100 → 110 kΩ, wobbler size |
+| D | 1998-10-19 | R120, R121, R122 added: about 1 mV of negative offset on OL and CL1, probably so that they reach zero *[C; purpose I]* |
+| E | 1999-02-28 | R83, R84, R89, R90 150 → 75 kΩ |
+
+Labels on the drawing that are wrong: CE9 comes from "PK02131 CD2". It is CD6 on PK02161. CE6 goes to "PK02133 CN23". It is CH2. TM3 is called GUARD on sheet 18 and GND on sheet 28.

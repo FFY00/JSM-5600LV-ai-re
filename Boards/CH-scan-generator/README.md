@@ -2,6 +2,8 @@
 
 The CH board makes the scan waveforms. It has no program, only [three logic chips](GALs/README.md).
 
+**Scan missing or distorted:** [circuits](circuits.md) has the signal path, test points, trimmers and connectors.
+
 **Filipe's board (PP02134-3A) and terminus' board (PP02134-3) have different versions of these chips.** Both sets are dumped.
 
 | Socket | Filipe | terminus | terminus' chip as a spare for Filipe |

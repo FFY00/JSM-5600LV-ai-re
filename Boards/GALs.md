@@ -72,8 +72,12 @@ Each `GALs` folder has a `README.md`, the equations in `equations.txt` (CH: one 
 
 1. With the power off, reseat the old chip first, if it is in a socket. The GALs on EF and EH are not all in sockets.
 2. Read the old chip in a programmer and compare it with the dump. No chip is protected.
-3. Program a GAL16V8D, or an ATF16V8B, from the `.jed` file **of your own machine and board version**. The speed grade of the originals was not recorded, so copy the one printed on the chip or use a faster one.
+3. Program a GAL16V8D, or an **ATF16V8B**, from the `.jed` file **of your own machine and board version**. The speed grade of the originals was not recorded, so copy the one printed on the chip or use a faster one.
 4. Never swap chips between positions, even with similar labels.
+
+**Do not use an ATF16V8C without thinking.** An unconnected input reads as 1 on a GAL and on an ATF16V8B, but keeps its last level on an ATF16V8C. *[data sheets]* Use the programmer maker's own software, not `minipro`, which has an open fault with this chip. More in [Replacing a GAL16V8D](../Research/logic-chips.md#replacing-a-gal16v8d).
+
+**Age:** the maker promises 20 years. These chips are about 26 years old. That is no reason to replace working ones, because all 63 have a copy here.
 
 A chip can read correctly and still fail in use, because a programmer tests it slowly and without load. If the dump matches but the fault stays, try a new chip.
 

@@ -44,3 +44,9 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | MP number of the 5600 motor stage, drive units in JEOL's stage | JSM-5600 option lists, brochures, sellers | 2026-12-23 | Only 61090(MS) for the JSM-6360LV |
 | U632H64 data sheet | ZMD, Simtek, data sheet sites | 2026-12-23 | Sites refused access. Search text only |
 | JSM-5800LV operator's manual with RS-232 stage commands | Seller's site | 2026-12-23 | The link gives a web page, not the PDF. **Retry**, older machine with another stage |
+| JEOL numbers 10000B, 10002A, 10003A on logic chips | The numbers with JEOL, NP, FIS, Xilinx | 2026-12-23 | Nothing |
+| Counts of failed old EPROMs or GALs | Survey, percentage, bit rot, arcade, test equipment, in seven languages | 2026-12-23 | [Single reports only](logic-chips.md#how-long-the-contents-last) |
+| The first-fuse reading fault of a TL866II Plus | GAL16V8, first fuse, first bit, first column, contact, minipro | 2026-12-23 | Only a [different fault with GALs](logic-chips.md#replacing-a-gal16v8d) |
+| Someone who recorded an XC17S chip with a logic analyser, or replaced one by an AT17LV | XC17, XC1700, Arduino, dump, replace, Spartan | 2026-12-23 | [A free reader design](logic-chips.md#copying-u29-u65-and-u67), no report of either |
+| A tool that turns an XCS40 file into a circuit | Spartan, XC4000E, bitstream, netlist, decode | 2026-12-23 | [The format is known](logic-chips.md#what-a-copy-would-tell-us), no ready tool |
+| Replacement for MP8775, MB89352A, MSM5416273 | The numbers, equivalent, second source, similar types of other makers | 2026-12-23 | Nothing that fits directly |

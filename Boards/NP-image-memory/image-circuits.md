@@ -97,7 +97,7 @@ U19, the other XCS40, belongs to the [processor part](FIS-V3.14/1-hardware.md).
 ## Drawing notes
 
 - C176 to C179, 220 pF, are on the drawing. The [four hand-fitted capacitors](../../sem-ffy00-photos.md#other-boards) on Filipe's board are therefore JEOL's. *[S: 56; P]*
-- U61: sheet 54 connects TV_BLK to the pin named SYNC and TV_SYNC to the pin named BLANK. Probably two swapped names on the drawing. *[I]*
+- U61: sheet 54 connects TV_BLK to the pin named SYNC and TV_SYNC to the pin named BLANK. **Only the two names are swapped on the drawing, the wiring is right:** on the [ADV478](../../Research/logic-chips.md#video-and-image-memory-chips) pin 5 is SYNC and pin 7 is BLANK. *[S: 54; data sheet]*
 - The socket at U70 uses only the first 2 KB of the font chip. The upper address lines are tied to 0 V. *[S: 55]*
 - Parts that age: C17, C18, C19, C140, C154, all 220 µF 10 V.
 - C2, 47 µF 25 V, sets the reset time of the processor together with R2. R2 was changed from 10 to 30.1 kΩ on 2000-08-11, which makes the delay three times longer, about 1.4 s for one time constant. *[S: 48, 49; C]* A dried-out C2 shortens it. *[I]*

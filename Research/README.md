@@ -18,6 +18,7 @@ Each topic has one page. Add your row when you add a page.
 | [Accessories and electron detectors](accessories-and-detectors.md) | Photomultiplier and scintillator replacement, external scan, EDS, lithography, JEOL options |
 | [Operation panel](operation-panel.md) | Panel MP-65150 (OKB), its processor, knobs and joystick, a panel revived on a JSM-6060 |
 | [Motor stage](motor-stage.md) | Deben's stage controller, its sister product Sprite, motors and encoders, spare chips, dangerous drivers |
+| [Logic, memory and converter chips](logic-chips.md) | How long GALs and EPROMs last, how to copy NP U29, U65 and U67, replacements, video and D/A chips |
 | [Searches without a result](not-found.md) | What was looked for and not found, so that nobody repeats it |
 
 ## Rules for this folder

@@ -106,29 +106,29 @@ The program sets the scan with ports 218 and 216. *[F: F583D]* No port of the pr
 |---|---|---|---|---|
 | 7 | 0 | 0, 15 | 240 | 3 |
 | 0 | C, 1 or 5 | 1, 2, 9, 12, 16 | 480 | 0 |
-| 1 or 4 | A or E | 3, 4, 6, 7, 10, 13, 14 | 960 | 1 |
+| 1 or 4 | A, E, 2 or 6 | 3, 4, 6, 7, 10, 13, 14 | 960 | 1 |
 | 3 | B or F | 5, 8, 11 | 1920 | 2 |
 
 *[ports F: F583D–F5A28; line counts from the U33 and U34 table with the 218 number, D]*
 
-**The low digit of port 216 alone gives the line count in every mode.** So U32 can pick the bank from it, without port 218. *[F; I]* What each mode is used for is in the [FIS V3.14 list](../FIS-V3.14/4-firmware.md#scan-modes).
+**The low digit of port 216 alone gives the line count in every mode.** Its lowest two bits are 01 for 480, 10 for 960 and 11 for 1920 lines. 00 means 240, or 480 if the digit is C. So U32 can pick the bank from it, without port 218. *[F; I]* What each mode is used for is in the [FIS V3.14 list](../FIS-V3.14/4-firmware.md#scan-modes).
 
 **Mode 0 is SCAN 1**, a 320 × 240 picture shown as "a small screen". Bank 3 puts it in the centre. *[M: scan speed table; I]*
 
 ### Banks 4, 5 and 6
 
-**On a JSM-5600 probably nothing uses them.** They hold 240-line pictures at other positions, and the program has only two settings with 240 lines:
+**On a JSM-5600 with software 5.26 the program has no setting for them.** They hold 240-line pictures at other positions, and the program has only two settings with 240 lines:
 
 | Setting | Used for |
 |---|---|
 | 216 = 00 | Scan 1 |
-| 216 = 30 | Scan 1 in EMP mode (for LaB6 guns), or with the LVSE detector on newer models (mode 15). A slower scan *[I]* |
+| 216 = 30 | Scan 1 in EMP mode (for LaB6 guns), or mode 15 for the LVSE detector. **5.26 skips modes 15 and 16 on the JSM-5500, 5510, 5600 and 5610** *[D: PC, 1001999D, 1002A157]* |
 
 *[F: F583D; D: PC, 1001999D]*
 
 - **Neither setting carries a position,** and there are three banks to choose from. *[F]*
 - **Dual magnification is ruled out as a FIS function.** All scan commands are known, and none belongs to it. *[F: F3712]*
-- **The best candidate is the JSM-5900.** Only on that model, and only for 240-line scans, the program also sets bits 1 and 2 of port 320. *[F: F3712, F5B77]* V1.32 does not know port 320, and terminus' table has no banks 4 to 6. That fits. *[F, D; the link is I]*
+- **The best candidate is the JSM-5900.** Only on that model, and only for 240-line scans, the program also sets bits 1 and 2 of port 320, that is 06. Read as a bank number this is bank 6. *[F: F3712, F5B77; the reading is I]* V1.32 does not know port 320, and terminus' table has no banks 4 to 6. That fits. *[F, D; the link is I]*
 - The split screens in the manual use saved files, not live scans. *[M: 151, 153]*
 
 ## What a fault looks like
@@ -173,9 +173,9 @@ A good U35 has SHA-256 `b4f288329738768f3e32bbdfaa98d8cbbba832d2cb2de827c9d91223
 | Question | What settles it |
 |---|---|
 | Final proof of the bank for each scan | Logic probe on U35 pins 27, 26 and 2 (MD2, MD1, MD0). Expected: SCAN1 = 0 1 1, SCAN2 and SCAN3 = 0 0 0, SCAN4 = 0 0 1 |
-| What uses banks 4, 5 and 6? | The contents of U65, or the same three pins in SCAN1 with EMP mode off and on. Expected on a JSM-5600: always 0 1 1. 1 0 0, 1 0 1 or 1 1 0 means one of them is in use |
+| What uses banks 4, 5 and 6? | The contents of U65, or the same three pins in SCAN1 with EMP mode off and on. Expected on a JSM-5600: always 0 1 1, because its program and software have no other request. 1 0 0, 1 0 1 or 1 1 0 means one of them is in use |
 | Does the table value start at DWA4? | With the power off this cannot be seen, because U32 is in between. In SCAN1, compare U36 pin 11 with DWA4 on U74 pin 18 at the start of a line: both should be high |
-| Are the lines that share a row averaged, or does the last one win? The simulation keeps the last one | Compare the live and saved picture of a fine horizontal pattern in SCAN4 |
+| Are the lines that share a row averaged, skipped, or does the last one win? The manual says averaged, but on terminus' board a logic chip [looks like it skips](../GALs/README.md#live-picture-format-v35). The simulation keeps the last one | Compare the live and saved picture of a fine horizontal pattern in SCAN4 |
 
 ## Files
 

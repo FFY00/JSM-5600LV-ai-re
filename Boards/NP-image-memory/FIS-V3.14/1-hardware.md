@@ -16,7 +16,7 @@ From sheets 48 to 52 (drawings PK02180 and PK02183, May 2000), the board photo a
 | U8, uPD72611 | SCSI | 52 |
 | U17, ADM485 | RS485 bus driver | 49 |
 | U9, uPD71051, and U12 | RS-232C port on NM2 | 49 |
-| U22, uPD71054 | Three timers for the auto scan signals on NP15 | 50 |
+| U22, uPD71054 | Timers for the blanking signals of the auto scan. Through U23 to NP14: pin 3 vertical, pin 2 horizontal. The same signals go to a socket on sheet 50 whose number cannot be read. Divider 213 for all three, but the first one is not connected | 50, 56 |
 | U28, uPD71055 | Parallel port: switch S1 and connector NM12 | 50 |
 | X2, 7.9872 MHz | Clock for SCSI, RS-232C and the processor's timers | 49 |
 | U83, PST600 | Power-on reset | 49 |
@@ -103,7 +103,7 @@ Selected inside U19. *[F, use from the program; names S: 49, 50, 52]*
 
 | Port | Use |
 |---|---|
-| 100 | Image memory bank |
+| 100 | Image memory bank, see [bank number](8-image-logic.md#bank-number-port-100) |
 | 122–128 | SCSI chip U8 |
 | 140, 142 | RS-232C chip U9 |
 | 150 | Status, see above |
@@ -114,6 +114,8 @@ Selected inside U19. *[F, use from the program; names S: 49, 50, 52]*
 | 210–21E | Image part. 216 = scan timing, 218 = scan format |
 | 300, 304, 306 | NM12, JSM-5900 family |
 | 302 | Switch S1 |
+| 220, 222, 224, 228, 22A | Video converter U61: colour number, colour, mask, overlay number, overlay colour. Set once at the start *[F]* |
+| 310, 312, 314, 316 | Timer U22, counters 0 to 2 and control |
 | 320, 330 | Image part. On a JSM-5600 they stay at their start values *[I]* |
 | F800–F82F, FFxx | Inside the V50: interrupts, timers, bus serial port, DMA |
 
@@ -123,9 +125,9 @@ Selected inside U19. *[F, use from the program; names S: 49, 50, 52]*
 |---|---|---|
 | 210 | 7 | Picture source: 1 = X-ray signal (XR1, XR2), 0 = all others *[F: F9BFA]* |
 | 210 | 0–3 | Always 0. The other bits are never set |
-| 212, 214 | all | Cursor lines on the picture: second and first vertical position |
-| 21C, 21E | all | The same, second and first horizontal position. Position units are 2 pixels |
-| 21A | all | Kind of cursor. 0 = off, 5 = one point *[I]*, 6 = a frame *[I]* |
+| 212, 214 | all | Cursor lines on the picture: second and first vertical position, 0 to 239, in steps of 2 lines |
+| 21C, 21E | all | The same, second and first horizontal position, 0 to 319, in steps of 2 pixels. [Values above 255 are cut](7-image-path.md#cursor-lines) |
+| 21A | all | Kind of cursor. 0 = off, 5 = one point, 6 = a frame between two points *[D: 10005EDF]* |
 | 216 | all | Scan timing, see [scan modes](4-firmware.md#scan-modes) |
 | 218 | 5–7 | Scan format |
 | 218 | 3 | 1 = image memory frozen, or open for the processor |
@@ -134,7 +136,7 @@ Selected inside U19. *[F, use from the program; names S: 49, 50, 52]*
 | 218 | 2, 4 | Never used |
 | 320 | 1, 2 | Set only for 240-line scans on a JSM-5900 *[F: F3712]* |
 
-**These ports are decoded in U32.** The address lines A1 to A10 and data lines D0 to D7 go straight to it, together with IOENA from U19. So U32 sees every value in the table. *[S: 51; that it also stores them is I]*
+**These ports are decoded in U32.** The address lines A1 to A10 and data lines D0 to D8 go straight to it, together with IOENA from U19. So U32 sees every value in the table. *[S: 51; that it also stores them is I]* All that U19 and U32 must do is on [the logic chip page](8-image-logic.md).
 
 <a id="checks-without-a-dump"></a>
 

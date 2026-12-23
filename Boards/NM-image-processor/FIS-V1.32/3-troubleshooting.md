@@ -80,6 +80,6 @@ Filipe's machine uses 5.26 with **FIS V3.14**, which fits: 5.26 needs a newer FI
 ## Image
 
 - Port tests are possible with the PC service program `IO32.EXE`. It reads and writes I/O ports through commands DC and DD. **Do not write to ports you do not know.**
-- `D2 00` draws a test picture without using the detector or the scan. If it is displayed correctly, image memory and display work, and the fault is in the scan or the signal. *[F: F6383; that it separates the two is I]*
+- `D2 00` draws a test picture without using the detector or the scan. If it is displayed correctly, image memory and display work, and the fault is in the scan or the signal. *[F: F6383; that it separates the two is I]* Read it back with E8 and compare: each pixel is its column number, lowest 8 bits. [257 wrong pixels from line 409 on are normal](../../NP-image-memory/FIS-V3.14/7-image-path.md#text-and-test-pictures).
 - If the program hangs at picture commands, check port 150 bit 7 as above.
 - More: [NP GAL notes](../../NP-image-memory/GALs/README.md), [NM GAL notes](../GALs/README.md#if-a-chip-fails).

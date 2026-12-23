@@ -10,8 +10,12 @@ The FIS CPU connects the PC to the microscope and is the master of the bus betwe
 | [2-operation.md](2-operation.md) | Start-up, bus start, commands and values, what happens if the PC is silent, imaging |
 | [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, finding the board that stops the bus, SCSI, debug text |
 | [4-firmware.md](4-firmware.md) | SCSI commands, error codes, scan modes, register table, routines |
+| [5-routines.md](5-routines.md) | **All 496 routines**: what each does and who calls it |
+| [6-memory-map.md](6-memory-map.md) | Memory, all variables, tables and ports |
+| [7-image-path.md](7-image-path.md) | **Taking pictures with your own software**: commands, formats, times, averaging, traps |
+| [8-image-logic.md](8-image-logic.md) | The logic chips U19, U32, U67: what the unread chips U29 and U65 must do |
 | [listings/](listings/) | Disassembly, pseudo-C, emulator results |
-| [tools/](tools/) | Emulator, scenarios and names |
+| [tools/](tools/) | Emulator, scenarios, names, and [an example program that takes a picture](tools/fis_grab.py) |
 
 ![Program chips U20 and U21](../../../sem-ffy00-photos/np-u20-u21.jpg)
 
@@ -25,7 +29,8 @@ The FIS CPU connects the PC to the microscope and is the master of the bus betwe
 6. **FIS does not switch HT off when the PC goes silent.** *[E: `pc_silent`]*
 7. **Switch S1 tells the program which microscope this is.** A wrong setting can make it use other hardware. Filipe's setting means JSM-5600. *[F: F003F; E: `machine_types`]* [Table](1-hardware.md#switch-s1)
 8. **S1 switch 8 turns on debug text on RS-232C** (connector NM2). *[F: F0B8C; E: `debug_text`]*
-9. **An interrupted SCSI transfer still stops the program, but a SCSI bus reset frees it.** V1.32 needs a FIS reset. *[E: `abort`, with a model of the SCSI chip]*
+9. **Your own software can take pictures** with about ten commands. [How](7-image-path.md). Three program faults to avoid are in the [list](4-firmware.md#program-faults).
+10. **An interrupted SCSI transfer still stops the program, but a SCSI bus reset frees it.** V1.32 needs a FIS reset. *[E: `abort`, with a model of the SCSI chip]*
 
 ## What changed since V1.32
 
@@ -97,7 +102,7 @@ U20 holds the even bytes and U21 the odd ones. The chips look the same, and swap
 - 338 of V1.32's 502 routines were found again in this program. The rest was read by itself, and nothing was filled in from V1.32.
 - The complete firmware runs in an emulator from its first instruction. The other boards on the bus are played by this program's own bus driver.
 - All 76 bus messages were sent with all 256 second bytes and four different contents each, to find which value each one changes.
-- 39 scenarios were recorded: [results](listings/emulator-runs.txt).
+- 49 scenarios were recorded: [results](listings/emulator-runs.txt).
 - The bus was also run with the real programs of the other boards, see [the bus between the boards](../../../Communication/inter-board-bus/README.md).
 
 **Limits of the emulator:** times are good to roughly 10%. The other boards answer at once. The SCSI chip model covers only what this program uses and follows the manual, not measurements. The connection of the JSM-5900 family was read, but not run.

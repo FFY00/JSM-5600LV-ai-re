@@ -59,7 +59,7 @@ There is no schematic of this board. This page combines the firmware, the board 
 
 | Port | Use |
 |---|---|
-| 100 | Selects what appears at 80000–BFFFF. 00–13 = image memory, 1E and 1F = look-up tables, 80 = none, 9D = text memory |
+| 100 | Selects what appears at 80000–BFFFF. 00–13 = image memory, 1E and 1F = mixing table for averaging, 80 = none, 9D = text memory. [How the GALs decode it](../../NP-image-memory/GALs/README.md#which-chip-number-is-which-memory-chip) |
 | 120–13E | SCSI controller |
 | 140, 142 | RS-232C, unused |
 | 150 | Read. Bit 7 = image memory ready, bit 0 = printing |
@@ -70,7 +70,7 @@ There is no schematic of this board. This page combines the firmware, the board 
 | 210–21E | Image system registers on board NP |
 | 218 | Bits 7–5 scan format, bits 0–3 single switches |
 | 216 | Scan timing |
-| 220–22A | Screen colours (display DAC) |
+| 220, 222, 224, 228, 22A | Display DAC: colour number, colour, mask, overlay number, overlay colour. Set once at the start |
 
 *[F]* The meaning of the NP bits is in the [NP line table notes](../../NP-image-memory/U55/README.md) and the [NP GAL notes](../../NP-image-memory/GALs/README.md).
 

@@ -15,24 +15,26 @@ The device calls itself `JEOL    PCSEM           0.00`. Commands have 6 bytes, o
 | C0 | Send a bus message. Length byte = message length + 1 | out |
 | **C1** | Capture after a number of frames, see [below](#c1-capture-after-n-frames) | out |
 | C2 00 | Scan mode, in byte 4 | none |
-| C2 01, 02 | Displayed memory format, exposure meter | none |
-| C3 | Image and photo functions | out |
+| C2 01, 02 | Memory running (byte 4 = 0) or frozen (1), exposure meter | none |
+| C2 10 | Mains 50 or 60 Hz, JSM-5900 family | none |
+| C3 | Image and photo functions: [scan](7-image-path.md#start-a-scan), [cursor](7-image-path.md#cursor-lines), [text](7-image-path.md#text-and-test-pictures). At most 64 bytes | out |
 | C4, C5, C6, C7, C8, CA, CC, CE | Read one register, number in byte 1 | in |
 | **CB** | Read registers E5, E6, E7 | in |
 | CC 80 | Size of the register table: 608 bytes, 152 registers | 4 bytes in |
 | **CC 81** | Machine model from S1, for example `15 E0` = 5600, high byte first | 4 bytes in |
 | D0 | **All registers**: new mark, number, value (low byte first). Removes the marks | 608 bytes in |
 | **D1** | Event list of the JSM-5900 family. Empty on a JSM-5600 *[I]* | 30 bytes in |
-| D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide | none |
-| D3 | Fill an image memory block | none |
-| D4, D5 | Read the LV tables | in |
+| D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide, more = undefined size. Leaves the memory frozen, [some pixels are wrong](7-image-path.md#text-and-test-pictures) | none |
+| D3 | Fill half of a 256 KB block. Byte 1 = block, byte 2 = value. Leaves the memory frozen | none |
+| D4, D5 | Read a list that CE prepared: search curves of the automatic functions or LV tables | in |
+| CE 80 to 85 | Texts, and size and end mark of the collected curves | in |
 | DC | Read an I/O port. Bytes 2 and 3 = address, high byte first. Byte 1: 0 = one byte, 1 = a word | in |
 | DD | Write an I/O port | out |
 | DE | Version of a board, number in byte 1 | 24 bytes in |
-| E0 | Write a look-up table | out |
-| E8 | Read image memory | in |
-| EA | Write image memory | out |
-| EC, **ED** | Read the line profile | in |
+| E0 | Write half of the mixing table, [for averaging](7-image-path.md#averaging-the-mixing-table) | out |
+| E8 | Read image memory, [any address and length](7-image-path.md#read-e8-write-ea) | in |
+| EA | Write image memory. Leaves it frozen | out |
+| EC, **ED** | Read the line profile, 640 bytes | in |
 | **FA** | Send a bus message, with or without waiting | out |
 | **anything else** | **Ignored, but answered with "good"** | none |
 
@@ -78,7 +80,9 @@ FA 00 00 00 00 00 00 LH LL 00     L = number of data bytes
 | `00 01 00 04 n m 00 00` | Set two frame counts, n and m | `PreScanFrame` and `AcqFrame` in `semmgr.ini` `[EPSON]` |
 | `00 00 00 00` | Start: n frames ahead, then m frames into the picture, then hold it. The printer line pulses one frame before the picture begins | The same |
 
-*[F: FA2A4, F05E9; D: SEM32 1001A8DC, 100323DD, 10032487]*
+*[F: FA2A4, F05E9; D: SEM32 1001A8DC, 100323DD, 10032487; E: `capture_frames`, `capture_interrupted`, `record`]*
+
+How to use it and its traps: [taking pictures](7-image-path.md#get-one-finished-picture).
 
 ### Error codes
 
@@ -121,7 +125,7 @@ Set by `C2 00`. Port values are for 50 Hz mains, 60 Hz in brackets. *[ports E: `
 - **In EMP mode** (register 25 on; the emission pattern view for [LaB6 guns](../../../Communication/pc-to-hardware/2-commands.md#scan-modes-and-signals)) mode 0 uses 30 and mode 1 uses 3C, the same as modes 15 and 16. The other modes do not change. *[E]*
 - **Modes 6 to 11 work with a picture that is already stored.** FIS erases the image memory before modes 0 to 5 and 14 to 16, but not before these. *[F: F3712]*
 - **The 60 Hz value** is used after bus message `5704`, the EOS answer to the PC's mains setting. `5702` returns to 50 Hz. *[F: F8964; D: sem_InitPowerSync]*
-- **Low digit of port 216:** 0 = 240 lines, C = 480, 1 or 5 = 480, A or E = 960, B or F = 1920. The high digit goes with the speed. *[from the table; that the hardware decodes it this way is I]*
+- **Low digit of port 216:** its lowest two bits give the lines: 01 = 480, 10 = 960, 11 = 1920. 00 means 240, or 480 if the digit is C. Bit 2 is the 60 Hz mark in all other digits. The high digit goes with the speed. *[from the table; that the hardware decodes it this way is I]*
 - Modes above 16 change nothing. *[F: F583D]*
 
 ## RS485 bus
@@ -145,6 +149,19 @@ Set by `C2 00`. Port values are for 50 Hz mains, 60 Hz in brackets. *[ports E: `
 **Message:** `F1`, length, data, checksum. Length, data and checksum add up to 0 (lowest 8 bits). Example: `F1 02 42 01 BB`. V3.14 sends no `00` after `F1` but accepts one. *[E: `refused_message`, `short_frame`]*
 
 *[F: FA94E sends, FA488 receives, FA377 takes messages out, FAD3E queues them]*
+
+## Program faults
+
+None of these is needed to run the microscope with JEOL's software. They matter for your own software.
+
+| Fault | Effect | Proof |
+|---|---|---|
+| C1 and C3 copy up to 255 bytes into a buffer of 64 | 70 bytes hang the SCSI side until a FIS reset. C0 refuses too much data, and FA took 3,000 bytes without harm | E: `too_long` |
+| Frame counters are not cleared at the start of a capture | [A capture after a broken one ends at the wrong time](7-image-path.md#get-one-finished-picture) | F05E9; E: `capture_interrupted` |
+| Horizontal cursor position loses its high byte | [Right fifth of the picture out of reach](7-image-path.md#cursor-lines) | F5752, F5765; E: `cursor` |
+| Test picture D2 skips the last byte before each 256 KB border | 257 to 19,474 wrong pixels | E: `test_pictures` |
+| The end of a recording takes about 1.4 s in one piece | The bus stops and starts again | E: `record`, and the [bus with all real programs](../../../Communication/inter-board-bus/README.md) |
+| A message 6B with a block number above 39 writes behind the line profile | None known, the bytes there are unused | F921C |
 
 **A small trap:** the message `1E FF` makes the main program wait until the next PC command, which then gets a wrong, empty answer. FF is its own mark for "waiting for nothing". No board is known to send this. *[F: F86D4; E: `code_ff`]*
 
@@ -203,7 +220,7 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | 4B | LvTableEnd | 71CF | C5 |
 | 50 | Mag | 8D, byte 2 | C8 |
 | 51 | ScanSpeed | 4B80-8F | C8 |
-| 52 | ? | 94, byte 2 | C8 |
+| 52 | Scan rotation | 94, bytes 9-10 | C8 |
 | 53 | Rrd | never | C8 |
 | 5E | MagRatio | 68, bytes 3-4 | D0 |
 | 60 | FineShiftX | 8E, bytes 3-4 | C8 |
@@ -318,7 +335,7 @@ Times are counted in 5 ms ticks. *[F: F905A, F8F5E]*
 | After | Job |
 |---|---|
 | 50 ms | Photo text |
-| 250 ms | Single freeze |
+| 250 ms | Single freeze, and the start of a C1 capture in slow scans |
 | 500 ms | [Pump-down permission](2-operation.md#when-the-pc-is-silent) |
 | 1 s | No report from a board: code 82 |
 | 2.5 s | [Is the PC alive?](2-operation.md#when-the-pc-is-silent) |
@@ -349,7 +366,7 @@ The command bytes are collected by the SCSI chip itself, so the wait for them in
 | FAEA8 | bus_init | Bus start |
 | F8F5E | timed_jobs | See above |
 
-178 routines are named in [names.txt](tools/names.txt). The rest have only an address. The names of routines shared with V1.32 were taken over after comparing their code.
+**All 496 routines are explained in [5-routines.md](5-routines.md)**, all variables, tables and ports in [6-memory-map.md](6-memory-map.md).
 
 ## Tools
 

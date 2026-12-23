@@ -103,12 +103,12 @@ FIS counts the PC as present **only if it sends command `02`**. `D0` does not co
 - **EMP mode** (register 25, message `77D4`) changes the timing of modes 0 and 1. *[E: `scan_modes`]*
 - **Photo of a frozen picture:** the PC selects mode 6, 7 or 8. FIS leaves the image memory frozen, and the stored picture is read out to the photo recorder. A frozen Scan 1 picture cannot be photographed this way. *[D: SEM32 10018D9D, 1001A3D2; F: F3712]*
 - **Freeze:** FIS waits for the end-of-frame interrupt, then marks register D0. *[F: F05E9]*
-- **Photo:** port 160 starts the printer, port 150 bit 0 shows that it is busy. The new command C1 captures after a set number of frames. *[F: FA2A4]*
+- **Photo:** port 160 starts the printer, port 150 bit 0 shows that it is busy. The new command C1 captures after a set number of frames. *[F: FA2A4]* All details are in [taking pictures](7-image-path.md).
 - **Picture transfer:** E8 reads the image memory, EA writes it. *[E: `images`]*
 - **Photo text** (kV, magnification, scale bar, number, title) is drawn by FIS with the font in [U70](../U70/README.md). *[F: F5DB8]*
 
-The line tables that turn the scan format into memory addresses are in [U33/U34](../U33/README.md) and [U35/U36](../U35/README.md). The program does not control the inputs MD0 to MD2 of those tables directly. They come from the logic chip U32. *[S: 51]*
+The line tables that turn the scan format into memory addresses are in [U33/U34](../U33/README.md) and [U35/U36](../U35/README.md). The program does not control the inputs MD0 to MD2 of those tables directly. They come from the logic chip U32. *[S: 51]* See [the logic chips](8-image-logic.md).
 
 ## The JSM-5900 family
 
-With S1 set to 5900, 5901 or 5950 the program talks to a different column controller through the parallel connector NM12 (ports 300, 304, 306). About 40 routines are only for this. *[F: F1B9A, F096C]* **They are not used on a JSM-5600** and were not studied further.
+With S1 set to 5900, 5901 or 5950 the program talks to a different column controller through the parallel connector NM12 (ports 300, 304, 306). About 40 routines are only for this. *[F: F1B9A, F096C]* **They are not used on a JSM-5600.** They are listed in [5-routines.md](5-routines.md).

@@ -98,7 +98,7 @@ FFFF probably means "store nowhere" on terminus' board, because no memory chip h
 
 *[S: 51]*
 
-**Everything goes through U32,** a Xilinx XCS40. It gives the line number and the mode, reads back the table value, and makes the memory address IMA0–IMA12. That address passes through U67 to U37. *[S: 51, 55]* U32 probably counts the pixels along the row itself, starting from the table value. *[I]*
+**Everything goes through U32,** a Xilinx XCS40. It gives the line number and the mode, reads back the table value, and makes the memory address IMA0–IMA12. That address passes through U67 to U37. *[S: 51, 55]* Everything else U32 must do is on [the logic chip page](../FIS-V3.14/8-image-logic.md). U32 probably counts the pixels along the row itself, starting from the table value. *[I]*
 
 **When they are read:** always. The output follows the inputs, so there is a new value for each scan line. U32 probably takes it once per line. *[S: 51; I]*
 

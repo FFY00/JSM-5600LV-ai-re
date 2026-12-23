@@ -140,6 +140,65 @@ def scan_modes():
             m.io, m.trace = [], True; m.scsi([0xC2, 0, 0, 0, k, 0]); m.trace = False
             o = {p: v for _, p, v in m.io if p in (0x216, 0x218)}
             P('%d Hz mode %2d: 218=%02X 216=%02X' % (hz, k, o[0x218], o[0x216]))
+def memory(m, b): return bytes(m.mu.mem_read(0x80000, 0x40000)) if m.bank == b else m.banks.get(b, bytes(0x40000))
+def table(m): return memory(m, 0x1E)[:65536] + memory(m, 0x1F)[:65536]
+def timed(m, cdb, data=b''): t = m.now; r = m.scsi(cdb, data, wait=60_000_000); return r, (m.now - t) / 1000
+def p218(m): return '218=%02X' % m.ports.get(0x218, 0)
+def image_addresses():
+    """Which bytes of E8 and EA matter, and blocks that cross a 64 KB or a 256 KB border."""
+    m = up(); full = b''.join((i * 4).to_bytes(4, 'big') for i in range(0x30000)); m.scsi([0xC2, 0, 0, 0, 1, 0], wait=60_000_000)
+    for b in range(3): m.banks[b] = full[b << 18:(b + 1) << 18]
+    P('before:', p218(m))
+    for name, a, n in (('start', 0, 16), ('odd address', 5, 7), ('over 64 KB', 0xFFF0, 32), ('over 256 KB', 0x3FFF0, 32), ('length 0', 0x20000, 0), ('64 KB over 256 KB', 0x38000, 0)):
+        m.io, m.trace = [], True; (s, d, _), t = timed(m, [0xE8, 0, 0, a >> 16, a >> 8 & 255, a & 255, 0, n >> 8, n & 255, 0]); m.trace = False
+        P('E8 %-18s %05X: status %s, %5d bytes, right: %s, %3.0f ms, 218 meanwhile %s' % (name, a, s, len(d), d == full[a:a + (n or 65536)], t, ' '.join('%02X' % v for _, p, v in m.io if p == 0x218)))
+    for i in range(1, 10):
+        c = [0xE8] + [0] * 9; c[8] = 4; c[i] = c[i] or 0; c[i] ^= 8 if i == 8 else 1; d = m.scsi(c)[1]; P('byte %d changed by %d: %d bytes from address %06X' % (i, 8 if i == 8 else 1, len(d), int.from_bytes(d[:4], 'big')) if i != 5 else 'byte 5 changed by 1: starts one byte later: %s' % (d == full[1:5]))
+    P('after reading:', p218(m)); d = bytes(range(200, 232)); r = m.scsi([0xEA, 0, 0, 3, 0xFF, 0xF0, 0, 0, 32, 0], d)
+    P('EA over 256 KB: status %s, right: %s, afterwards %s' % (r[0], memory(m, 0)[-16:] + memory(m, 1)[:16] == d, p218(m)))
+    m.scsi([0xC2, 1, 0, 0, 0, 0]); P('after C2 01 00:', p218(m))
+def test_pictures():
+    """D2 draws a ramp, D3 fills one bank. What is really in the memory afterwards?"""
+    m = up()
+    for k, w, h in ((0, 640, 480), (1, 1280, 960), (2, 2560, 1920)):
+        n = (w * h + 0x3FFFF) >> 18
+        for b in range(n): m.banks[b] = b'\xEE' * 0x40000
+        (s, _, _), t = timed(m, [0xD2, k, 0, 0, 0, 0]); d = b''.join(memory(m, b) for b in range(n))[:w * h]
+        bad = [i for i in range(w * h) if d[i] != i % w & 255]; P('D2 %d: %4.0f ms, %d of %d pixels are not x mod 256, first at line %s column %s, %s' % (k, t, len(bad), w * h, *(divmod(bad[0], w) if bad else ('-', '-')), p218(m)))
+    m.banks[2] = b'\xEE' * 0x40000; (s, _, _), t = timed(m, [0xD3, 2, 0x55, 0, 0, 0]); d = memory(m, 2)
+    P('D3 bank 2 with 55: %.0f ms, filled:' % t, ' '.join('%05X-%05X' % (a, a + 0x7FFF) for a in range(0, 0x40000, 0x8000) if d[a:a + 0x8000] == b'\x55' * 0x8000), '| untouched:', ' '.join('%05X-%05X' % (a, a + 0x7FFF) for a in range(0, 0x40000, 0x8000) if d[a:a + 0x8000] == b'\xEE' * 0x8000), p218(m))
+def averaging_table():
+    """Where E0 puts its data, and what the table holds after the start."""
+    m = up(); t = table(m); q = lambda o, n: tuple(t[(o << 8 | n) * 2:][:2])
+    P('after the start: result = new value for all 65536 pairs:', all(q(o, n) == (n, n) for o in range(256) for n in range(256)))
+    K = 1024 // 4; tab = bytes(v for o in range(256) for n in range(256) for v in [K * n + (1024 - K) * o >> 10] * 2)
+    for half in (0, 1): (s, _, k), ms = timed(m, [0xE0, 0, half, 0, 0, 0, 0, 0, 0, 0], tab[half << 16:(half + 1) << 16]); P('E0 half %d: status %s, %d bytes taken, %.0f ms' % (half, s, k, ms))
+    P('table for 4 pictures arrived: first 64 KB in bank 1E: %s, second in 1F: %s' % (memory(m, 0x1E)[:65536] == tab[:65536], memory(m, 0x1F)[:65536] == tab[65536:]), p218(m))
+def odd_lengths():
+    """Commands with a length that does not fit."""
+    m = up()
+    for name, c, d in (('C0 length 0', [0xC0, 0, 0, 0, 0], b''), ('C0 length 1', [0xC0, 0, 0, 0, 1], b'\x42'), ('C0 length 40', [0xC0, 0, 0, 0, 40], bytes(40)), ('C3 length 0', [0xC3, 0, 0, 0, 0], b''),
+                       ('C3 unknown 77', [0xC3, 0, 0, 0, 4], b'\x77\1\0\0'), ('C2 unknown 55', [0xC2, 0x55, 0, 0, 1], b''), ('C2 mode 99', [0xC2, 0, 0, 0, 99], b''), ('D0 4 bytes', [0xD0, 0, 0, 0, 1], b''), ('12 5 bytes', [0x12, 0, 0, 0, 5], b''), ('unknown 1B', [0x1B, 0, 0, 0, 1], b'')):
+        i = m.now; r = m.scsi(c, d, wait=2_000_000); m.run(300_000); ok = len(m.scsi([0x12, 0, 0, 0, 36, 0], wait=2_000_000)[1]) == 36
+        P('%-14s status %s, read %d, took %d | bus: %s' % (name, r[0], len(r[1]), r[2], frames(m, i)), '| still answers: %s' % ok)
+        if not ok: m = up()                     # start again after a hang
+def cursor():
+    """Horizontal cursor positions above 255: what reaches ports 21E and 21C?"""
+    m = up()
+    for n, port in ((1, 0x21E), (2, 0x21C), (3, 0x214), (4, 0x212)):
+        for x in (100, 255, 256, 319):
+            if n > 2 and x > 239: continue
+            m.io, m.trace = [], True; m.scsi([0xC3, 0, 0, 0, 4, 0], bytes((5, n, x >> 8, x & 255))); m.trace = False
+            P('C3 05 %02X, position %3d: %s' % (n, x, ' '.join('%X=%d (%s)' % (p, v, 'right' if v == x else 'WRONG') for _, p, v in m.io if p == port)))
+def too_long(cases=(('C0', 131), ('C0', 200), ('C0', 255), ('C3', 64), ('C3', 70), ('C3', 100), ('C3', 255), ('DD', 10), ('DD', 100))):
+    """More data than the command's buffer holds. A fresh start for each."""
+    for name, n in cases:
+        m = up(); c = int(name, 16); cdb = [c, 0, 0, 0, n, 0] if c < 0xE0 else [c, 0, 0, 0, 0, 0, 0, n >> 8, n & 255, 0]
+        if c == 0xDD: cdb[2:4] = [3, 0xF0]             # a port that is not used
+        d = b'\x41' * n if c != 0xFA else bytes((1, 0, 0, 2, 0x42, 1)) + b'\x41' * (n - 6)
+        try: r = m.scsi(cdb, d, wait=2_000_000); m.run(500_000); ok = 'still answers: %s' % (len(m.scsi([0x12, 0, 0, 0, 36, 0], wait=2_000_000)[1]) == 36)
+        except Exception: r, ok = ('none',), 'the program runs into nonsense and stops'
+        P('%s with %4d bytes: status %s, %s' % (name, n, r[0], ok))
 def abort():
     m = up(); m.sc = {'cdb': [0x12, 0, 0], 'out': b'', 'in': b'', 'took': 0}; m.ints |= 0x80
     m.run(100_000, lambda: not m.sc['cdb']); m.sc, m.ack = None, 0
@@ -153,6 +212,7 @@ def np_not_ready():
 
 ALL = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == __name__
        and v.__code__.co_argcount == 0 and k != 'P'}
+ALL['too_long'] = too_long
 if __name__ == '__main__':
     if len(sys.argv) == 2: P('##', sys.argv[1]); ALL[sys.argv[1]](); P()
     else:

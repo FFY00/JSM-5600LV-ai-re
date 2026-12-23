@@ -93,17 +93,6 @@ writes to 21A: ['77']
 written and read back: True
 test picture: 0 000102030405060708090a0b0c0d0e0f
 
-## board_names
-address 21 sent version byte 20: AUTO    VerP.01 01/00/01
-address 22 sent version byte 21: EOS     VerQ.11 01/00/01
-address 23 sent version byte 22: PANEL   VerR.21 01/00/01
-address 24 sent version byte 23: HT      VerS.31 01/00/01
-address 25 sent version byte 24: EVAC    VerT.41 01/00/01
-address 30 sent version byte 25: PRD     VerU.51 01/00/01
-address 31 sent version byte 26: LV      VerV.61 01/00/01
-address 32 sent version byte 27: OPTION  VerW.71 01/00/01
-address 33 sent version byte 28: LBG     VerX.81 01/00/01
-
 ## scan_modes
 77D2 50 Hz mode  0: 218=E1 216=00
 77D2 50 Hz mode  1: 218=01 216=0C
@@ -144,6 +133,51 @@ address 33 sent version byte 28: LBG     VerX.81 01/00/01
 77D4 60 Hz mode  0: 218=E1 216=30
 77D4 60 Hz mode  1: 218=01 216=3C
 
+## image_addresses
+before: 218=01
+E8 start              00000: status 0,    16 bytes, right: True,   2 ms, 218 meanwhile 09 01
+E8 odd address        00005: status 0,     7 bytes, right: True,   2 ms, 218 meanwhile 09 01
+E8 over 64 KB         0FFF0: status 0,    32 bytes, right: True,   2 ms, 218 meanwhile 09 01
+E8 over 256 KB        3FFF0: status 0,    32 bytes, right: True,   2 ms, 218 meanwhile 09 01
+E8 length 0           20000: status 0, 65536 bytes, right: True,   2 ms, 218 meanwhile 09 01
+E8 64 KB over 256 KB  38000: status 0, 65536 bytes, right: True,   2 ms, 218 meanwhile 09 01
+byte 1 changed by 1: 4 bytes from address 000000
+byte 2 changed by 1: 4 bytes from address 000000
+byte 3 changed by 1: 4 bytes from address 010000
+byte 4 changed by 1: 4 bytes from address 000100
+byte 5 changed by 1: starts one byte later: True
+byte 6 changed by 1: 4 bytes from address 000000
+byte 7 changed by 1: 260 bytes from address 000000
+byte 8 changed by 8: 12 bytes from address 000000
+byte 9 changed by 1: 4 bytes from address 000000
+after reading: 218=01
+EA over 256 KB: status 0, right: True, afterwards 218=09
+after C2 01 00: 218=01
+
+## test_pictures
+D2 0:  223 ms, 257 of 307200 pixels are not x mod 256, first at line 409 column 383, 218=09
+D2 1:  777 ms, 2564 of 1228800 pixels are not x mod 256, first at line 204 column 1023, 218=09
+D2 2: 2877 ms, 19474 of 4915200 pixels are not x mod 256, first at line 102 column 1023, 218=09
+D3 bank 2 with 55: 1697 ms, filled: 00000-07FFF 10000-17FFF 20000-27FFF 30000-37FFF | untouched: 08000-0FFFF 18000-1FFFF 28000-2FFFF 38000-3FFFF 218=09
+
+## averaging_table
+after the start: result = new value for all 65536 pairs: True
+E0 half 0: status 0, 65536 bytes taken, 2 ms
+E0 half 1: status 0, 65536 bytes taken, 2 ms
+table for 4 pictures arrived: first 64 KB in bank 1E: True, second in 1F: True 218=01
+
+## odd_lengths
+C0 length 0    status 2, read 0, took 0 | bus: no messages | still answers: True
+C0 length 1    status 0, read 0, took 1 | bus: no messages | still answers: True
+C0 length 40   status 0, read 0, took 40 | bus: 0.07 s FIS sends 000000000000000000000000000000000000000000000000000000000000000000000000000000 | still answers: True
+C3 length 0    status 0, read 0, took 0 | bus: no messages | still answers: True
+C3 unknown 77  status 0, read 0, took 4 | bus: no messages | still answers: True
+C2 unknown 55  status 0, read 0, took 0 | bus: no messages | still answers: True
+C2 mode 99     status 0, read 0, took 0 | bus: no messages | still answers: True
+D0 4 bytes     status 0, read 4, took 0 | bus: no messages | still answers: True
+12 5 bytes     status 0, read 5, took 0 | bus: no messages | still answers: True
+unknown 1B     status 0, read 0, took 0 | bus: no messages | still answers: True
+
 ## abort
 PC gone during a transfer, 3 s later: waiting at F25F5
 bus bytes in 0.5 s: 108
@@ -155,6 +189,23 @@ after a SCSI bus reset:
 
 ## np_not_ready
 waiting at F5053, bytes sent on the bus: 0, inquiry: None
+
+## too_long
+C0 with  131 bytes: status 2, still answers: True
+C0 with  200 bytes: status 2, still answers: True
+C0 with  255 bytes: status 2, still answers: True
+C1 with   64 bytes: status 0, still answers: True
+C1 with   70 bytes: status None, still answers: False
+C1 with  255 bytes: status None, still answers: False
+C3 with   64 bytes: status 0, still answers: True
+C3 with   70 bytes: status None, still answers: False
+C3 with  100 bytes: status None, still answers: False
+C3 with  255 bytes: status None, still answers: False
+DD with   10 bytes: status 0, still answers: True
+DD with  100 bytes: status 0, still answers: True
+FA with 1024 bytes: status 0, still answers: True
+FA with 1100 bytes: status 0, still answers: True
+FA with 3000 bytes: status 0, still answers: True
 
 ## cable_out
 22 out for 0.3 s: bus runs again after 0.08 s; now 25>24 24>22 22>21 21>20 31 31>25 25>24 24>22 22>21 21>20
@@ -230,9 +281,71 @@ main program waiting at F2609
   inquiry 2: status 0, 36 bytes
   inquiry 3: status 0, 36 bytes
 
+## board_names
+address 21 sent version byte 20: AUTO    VerP.01 01/00/01
+address 22 sent version byte 21: EOS     VerQ.11 01/00/01
+address 23 sent version byte 22: PANEL   VerR.21 01/00/01
+address 24 sent version byte 23: HT      VerS.31 01/00/01
+address 25 sent version byte 24: EVAC    VerT.41 01/00/01
+address 30 sent version byte 25: PRD     VerU.51 01/00/01
+address 31 sent version byte 26: LV      VerV.61 01/00/01
+address 32 sent version byte 27: OPTION  VerW.71 01/00/01
+address 33 sent version byte 28: LBG     VerX.81 01/00/01
+
 ## abort_waiting
   inquiry 1: status 2, 0 bytes
   inquiry 2: status 0, 36 bytes
   inquiry 3: status 0, 36 bytes
   inquiry 4: status 0, 36 bytes
 
+## pc_scan_and_freeze
+  no report at the picture end   c3 00 00 00 02 00  08 00          status 0  
+  scan off                       c3 00 00 00 02 00  07 00          status 0  218=00
+  live picture on                c3 00 00 00 02 00  06 01          status 0  218=00
+  memory open                    c2 01 00 00 00 00                 status 0  218=00
+  mode 2                         c2 00 00 00 02 00                 status 0  218=00 216=51
+  scan on                        c3 00 00 00 02 00  07 01          status 0  218=01
+  scan off                       c3 00 00 00 02 00  07 00          status 0  218=00
+  scan on again                  c3 00 00 00 02 00  07 01          status 0  218=01
+  report the picture end         c3 00 00 00 02 00  08 01          status 0  
+register D0 new before the picture end: False
+and 0 ms after it: True
+  live picture stays             c3 00 00 00 02 00  06 00          status 0  218=03
+  memory frozen                  c2 01 00 00 01 00                 status 0  218=0B
+  no report                      c3 00 00 00 02 00  08 00          status 0
+
+## capture_frames
+n =   1: status 0, frozen at frame 1, 218=09, register D0 new
+n =   2: status 0, frozen at frame 2, 218=09, register D0 new
+n =  10: status 0, frozen at frame 10, 218=09, register D0 new
+n =   0: status 0, frozen at frame 256, 218=09, register D0 new
+slow scan (mode 2): FIS starts to count 207 ms after the command
+
+## capture_interrupted
+new capture for 10             frozen at frame 4 after it
+new capture for 3              frozen at frame 253 after it
+run, C2 01 00                  frozen at frame 4 after it
+new scan mode, C2 00           frozen at frame 4 after it
+interrupt off first, C3 08 00  frozen at frame None after it
+
+## record
+3 frames ahead, 2 to record. Start: 0 218=01
+frame 1:  | table: new picture
+frame 2: 160=01 160=00 | table: new picture
+frame 3: 218=01 | table: new picture
+frame 4: 218=01 | table: new picture
+frame 5: 218=00 218=08 | table: other
+table changed to "hold", 1.4 s after the last frame
+a new scan mode: status 0, table still: hold, picture memory cleared: True
+
+## cursor
+C3 05 01, position 100: 21E=100 (right)
+C3 05 01, position 255: 21E=255 (right)
+C3 05 01, position 256: 21E=0 (WRONG)
+C3 05 01, position 319: 21E=63 (WRONG)
+C3 05 02, position 100: 21C=100 (right)
+C3 05 02, position 255: 21C=255 (right)
+C3 05 02, position 256: 21C=0 (WRONG)
+C3 05 02, position 319: 21C=63 (WRONG)
+C3 05 03, position 100: 214=100 (right)
+C3 05 04, position 100: 212=100 (right)

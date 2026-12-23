@@ -1,20 +1,22 @@
   E0000  .fill 65536 x FF
 
-; ---------------- sub_F000_0000   linear F0000
+; ---------------- version_table_ptr   linear F0000
+; address of the version table of all boards (24 bytes each)
 ; called from F0C4:0061, F264:248E, F70C:0EBA
-sub_F000_0000:
+version_table_ptr:
   F000:0000  55             push bp
   F000:0001  8bec           mov bp, sp
   F000:0003  1e             push ds
   F000:0004  b84000         mov ax, 0x40
   F000:0007  8ed8           mov ds, ax
-  F000:0009  b8161b         mov ax, 0x1b16
+  F000:0009  b8161b         mov ax, 0x1b16                         ; version_table
   F000:000C  8cda           mov dx, ds
   F000:000E  1f             pop ds
   F000:000F  5d             pop bp
   F000:0010  cb             retf 
 
 ; ---------------- set_required_nodes   linear F0011
+; fills the list of boards that must be on the bus: 20 21 22 24 25, or 20 21 on the 5900 family
 ; called from F000:01DD
 set_required_nodes:
   F000:0011  55             push bp
@@ -25,7 +27,7 @@ set_required_nodes:
   F000:001A  0e             push cs
   F000:001B  e80001         call is_5900_family
   F000:001E  3d0100         cmp ax, 1
-  F000:0021  c606065020     mov byte ptr [0x5006], 0x20
+  F000:0021  c606065020     mov byte ptr [0x5006], 0x20            ; bus_nodes
   F000:0026  c606075021     mov byte ptr [0x5007], 0x21
   F000:002B  740f           je loc_F000_003C
   F000:002D  c606085022     mov byte ptr [0x5008], 0x22
@@ -37,6 +39,7 @@ loc_F000_003C:
   F000:003E  c3             ret 
 
 ; ---------------- read_model_switch   linear F003F
+; model number from switches 1 to 4 of S1. Values 8 to 15 leave it at 0
 ; called from F000:01B5
 read_model_switch:
   F000:003F  55             push bp
@@ -47,76 +50,78 @@ read_model_switch:
   F000:0048  9a5e0074f0     lcall read_S1
   F000:004D  a80f           test al, 0xf
   F000:004F  750c           jne loc_F000_005D
-  F000:0051  c706061c8813   mov word ptr [0x1c06], 0x1388
-  F000:0057  c706081c0000   mov word ptr [0x1c08], 0
+  F000:0051  c706061c8813   mov word ptr [0x1c06], 0x1388          ; model_number
+  F000:0057  c706081c0000   mov word ptr [0x1c08], 0               ; model_is_5900
 loc_F000_005D:
   F000:005D  9a5e0074f0     lcall read_S1
   F000:0062  250f00         and ax, 0xf
   F000:0065  3d0100         cmp ax, 1
   F000:0068  750c           jne loc_F000_0076
-  F000:006A  c706061c7c15   mov word ptr [0x1c06], 0x157c
-  F000:0070  c706081c0000   mov word ptr [0x1c08], 0
+  F000:006A  c706061c7c15   mov word ptr [0x1c06], 0x157c          ; model_number
+  F000:0070  c706081c0000   mov word ptr [0x1c08], 0               ; model_is_5900
 loc_F000_0076:
   F000:0076  9a5e0074f0     lcall read_S1
   F000:007B  250f00         and ax, 0xf
   F000:007E  3d0200         cmp ax, 2
   F000:0081  750c           jne loc_F000_008F
-  F000:0083  c706061ce015   mov word ptr [0x1c06], 0x15e0
-  F000:0089  c706081c0000   mov word ptr [0x1c08], 0
+  F000:0083  c706061ce015   mov word ptr [0x1c06], 0x15e0          ; model_number
+  F000:0089  c706081c0000   mov word ptr [0x1c08], 0               ; model_is_5900
 loc_F000_008F:
   F000:008F  9a5e0074f0     lcall read_S1
   F000:0094  250f00         and ax, 0xf
   F000:0097  3d0300         cmp ax, 3
   F000:009A  750c           jne loc_F000_00A8
-  F000:009C  c706061c0c17   mov word ptr [0x1c06], 0x170c
-  F000:00A2  c706081c0100   mov word ptr [0x1c08], 1
+  F000:009C  c706061c0c17   mov word ptr [0x1c06], 0x170c          ; model_number
+  F000:00A2  c706081c0100   mov word ptr [0x1c08], 1               ; model_is_5900
 loc_F000_00A8:
   F000:00A8  9a5e0074f0     lcall read_S1
   F000:00AD  250f00         and ax, 0xf
   F000:00B0  3d0400         cmp ax, 4
   F000:00B3  750c           jne loc_F000_00C1
-  F000:00B5  c706061c0d17   mov word ptr [0x1c06], 0x170d
-  F000:00BB  c706081c0100   mov word ptr [0x1c08], 1
+  F000:00B5  c706061c0d17   mov word ptr [0x1c06], 0x170d          ; model_number
+  F000:00BB  c706081c0100   mov word ptr [0x1c08], 1               ; model_is_5900
 loc_F000_00C1:
   F000:00C1  9a5e0074f0     lcall read_S1
   F000:00C6  250f00         and ax, 0xf
   F000:00C9  3d0500         cmp ax, 5
   F000:00CC  750c           jne loc_F000_00DA
-  F000:00CE  c706061cae15   mov word ptr [0x1c06], 0x15ae
-  F000:00D4  c706081c0000   mov word ptr [0x1c08], 0
+  F000:00CE  c706061cae15   mov word ptr [0x1c06], 0x15ae          ; model_number
+  F000:00D4  c706081c0000   mov word ptr [0x1c08], 0               ; model_is_5900
 loc_F000_00DA:
   F000:00DA  9a5e0074f0     lcall read_S1
   F000:00DF  250f00         and ax, 0xf
   F000:00E2  3d0600         cmp ax, 6
   F000:00E5  750c           jne loc_F000_00F3
-  F000:00E7  c706061c1216   mov word ptr [0x1c06], 0x1612
-  F000:00ED  c706081c0000   mov word ptr [0x1c08], 0
+  F000:00E7  c706061c1216   mov word ptr [0x1c06], 0x1612          ; model_number
+  F000:00ED  c706081c0000   mov word ptr [0x1c08], 0               ; model_is_5900
 loc_F000_00F3:
   F000:00F3  9a5e0074f0     lcall read_S1
   F000:00F8  250f00         and ax, 0xf
   F000:00FB  3d0700         cmp ax, 7
   F000:00FE  750c           jne loc_F000_010C
-  F000:0100  c706061c3e17   mov word ptr [0x1c06], 0x173e
-  F000:0106  c706081c0100   mov word ptr [0x1c08], 1
+  F000:0100  c706061c3e17   mov word ptr [0x1c06], 0x173e          ; model_number
+  F000:0106  c706081c0100   mov word ptr [0x1c08], 1               ; model_is_5900
 loc_F000_010C:
   F000:010C  1f             pop ds
   F000:010D  5d             pop bp
   F000:010E  cb             retf 
 
-; ---------------- sub_F000_010F   linear F010F
+; ---------------- get_model_number   linear F010F
+; model number set by switch S1, for example 5600 = 15E0
 ; called from F264:1107, F264:114B, F264:218D, F264:2199, F5DB:0176, F5DB:0180, F5DB:018A
-sub_F000_010F:
+get_model_number:
   F000:010F  55             push bp
   F000:0110  8bec           mov bp, sp
   F000:0112  1e             push ds
   F000:0113  b84000         mov ax, 0x40
   F000:0116  8ed8           mov ds, ax
-  F000:0118  a1061c         mov ax, word ptr [0x1c06]
+  F000:0118  a1061c         mov ax, word ptr [0x1c06]              ; model_number
   F000:011B  1f             pop ds
   F000:011C  5d             pop bp
   F000:011D  cb             retf 
 
 ; ---------------- is_5900_family   linear F011E
+; 1 for models 5900, 5901 and 5950
 ; called from F000:001B, F000:01D0, F264:03EC, F264:0CFE, F264:10FD, F264:1141, F70C:00D2, F70C:00F0, F70C:0105, F70C:0124, F70C:01FB, F70C:020E and 15 more
 is_5900_family:
   F000:011E  55             push bp
@@ -124,14 +129,15 @@ is_5900_family:
   F000:0121  1e             push ds
   F000:0122  b84000         mov ax, 0x40
   F000:0125  8ed8           mov ds, ax
-  F000:0127  a1081c         mov ax, word ptr [0x1c08]
+  F000:0127  a1081c         mov ax, word ptr [0x1c08]              ; model_is_5900
   F000:012A  1f             pop ds
   F000:012B  5d             pop bp
   F000:012C  cb             retf 
 
-; ---------------- sub_F000_012D   linear F012D
+; ---------------- copy_own_version   linear F012D
+; own version text into entry 0 of the version table
 ; called from F000:01A8
-sub_F000_012D:
+copy_own_version:
   F000:012D  55             push bp
   F000:012E  8bec           mov bp, sp
   F000:0130  1e             push ds
@@ -139,16 +145,16 @@ sub_F000_012D:
   F000:0134  8ed8           mov ds, ax
   F000:0136  b80800         mov ax, 8
   F000:0139  50             push ax
-  F000:013A  b80c00         mov ax, 0xc                            ; 'FIS     '
+  F000:013A  b80c00         mov ax, 0xc                            ; own_version_name, 'FIS     '
   F000:013D  1e             push ds
   F000:013E  50             push ax
-  F000:013F  b8161b         mov ax, 0x1b16
+  F000:013F  b8161b         mov ax, 0x1b16                         ; version_table
   F000:0142  1e             push ds
   F000:0143  50             push ax
   F000:0144  9ad004f7fa     lcall strncpy
   F000:0149  b80800         mov ax, 8
   F000:014C  50             push ax
-  F000:014D  b81500         mov ax, 0x15                           ; 'Ver3.14 '
+  F000:014D  b81500         mov ax, 0x15                           ; own_version_number, 'Ver3.14 '
   F000:0150  1e             push ds
   F000:0151  50             push ax
   F000:0152  b81e1b         mov ax, 0x1b1e
@@ -157,7 +163,7 @@ sub_F000_012D:
   F000:0157  9ad004f7fa     lcall strncpy
   F000:015C  b80800         mov ax, 8
   F000:015F  50             push ax
-  F000:0160  b81e00         mov ax, 0x1e                           ; '01/11/28'
+  F000:0160  b81e00         mov ax, 0x1e                           ; own_version_date, '01/11/28'
   F000:0163  1e             push ds
   F000:0164  50             push ax
   F000:0165  b8261b         mov ax, 0x1b26
@@ -170,6 +176,7 @@ sub_F000_012D:
   F000:0174  cb             retf 
 
 ; ---------------- main   linear F0175
+; start-up, then the endless main loop
 ; called from FB4F:0071
 main:
   F000:0175  55             push bp
@@ -183,7 +190,7 @@ main:
   F000:0185  9add0021f0     lcall cpu_init
   F000:018A  9a0d0017f2     lcall scsi_init
   F000:018F  9a6e0074f0     lcall link_init
-  F000:0194  b82700         mov ax, 0x27                           ; 'Initialize'
+  F000:0194  b82700         mov ax, 0x27                           ; text_initialize, 'Initialize'
   F000:0197  1e             push ds
   F000:0198  50             push ax
   F000:0199  9a970474f0     lcall debug_puts
@@ -191,7 +198,7 @@ main:
   F000:01A1  50             push ax
   F000:01A2  9a4c0474f0     lcall debug_putc
   F000:01A7  0e             push cs
-  F000:01A8  e882ff         call sub_F000_012D
+  F000:01A8  e882ff         call copy_own_version
   F000:01AB  b80100         mov ax, 1
   F000:01AE  50             push ax
   F000:01AF  9a2f0d64f2     lcall set_first_poll
@@ -210,7 +217,7 @@ main:
   F000:01D0  e84bff         call is_5900_family
   F000:01D3  3d0100         cmp ax, 1
   F000:01D6  7505           jne loc_F000_01DD
-  F000:01D8  9ab10374f0     lcall sub_F074_03B1
+  F000:01D8  9ab10374f0     lcall link_connect
 loc_F000_01DD:
   F000:01DD  e831fe         call set_required_nodes
   F000:01E0  b82000         mov ax, 0x20
@@ -224,12 +231,13 @@ loc_F000_01F6:
   F000:01FB  9acd0017f2     lcall scsi_serve
   F000:0200  9a261564f2     lcall photo_status_check
   F000:0205  9a2e00f3f8     lcall timed_jobs
-  F000:020A  9a470acbf4     lcall sub_F4CB_0A47
+  F000:020A  9a470acbf4     lcall frame_end_report
   F000:020F  9a2c0274f0     lcall link_poll
   F000:0214  ebe0           jmp loc_F000_01F6
   F0216  .data 1f 8b e5 5d cb                                   ...].
 
 ; ---------------- serial_init   linear F021B
+; V50 serial port for the RS485 bus: 8 data bits, no parity, baud divider 0x40
 ; called from F021:0146
 serial_init:
   F021:000B  55             push bp
@@ -239,21 +247,22 @@ serial_init:
   F021:0012  8ed8           mov ds, ax
   F021:0014  b84000         mov ax, 0x40
   F021:0017  bae9ff         mov dx, 0xffe9
-  F021:001A  ee             out dx, al                             ; port FFE9 = 40
+  F021:001A  ee             out dx, al                             ; port FFE9 v50h_baud_divider = 40
   F021:001B  b80300         mov ax, 3
   F021:001E  ba16f8         mov dx, 0xf816
-  F021:0021  ee             out dx, al                             ; port F816 = 03
+  F021:0021  ee             out dx, al                             ; port F816 v50_serial_mask = 03
   F021:0022  b84e00         mov ax, 0x4e
   F021:0025  ba14f8         mov dx, 0xf814
-  F021:0028  ee             out dx, al                             ; port F814 = 4E
+  F021:0028  ee             out dx, al                             ; port F814 v50_serial_mode = 4E
   F021:0029  b81000         mov ax, 0x10
   F021:002C  ba12f8         mov dx, 0xf812
-  F021:002F  ee             out dx, al                             ; port F812 = 10
+  F021:002F  ee             out dx, al                             ; port F812 v50_serial_command = 10
   F021:0030  1f             pop ds
   F021:0031  5d             pop bp
   F021:0032  cb             retf 
 
 ; ---------------- interrupt_controller_init   linear F0243
+; V50 interrupt controller: vectors F8 to FF, all interrupts off at first
 ; called from F021:0149
 interrupt_controller_init:
   F021:0033  55             push bp
@@ -263,23 +272,24 @@ interrupt_controller_init:
   F021:003A  8ed8           mov ds, ax
   F021:003C  b81300         mov ax, 0x13
   F021:003F  ba00f8         mov dx, 0xf800
-  F021:0042  ee             out dx, al                             ; port F800 = 13
+  F021:0042  ee             out dx, al                             ; port F800 v50_interrupt_control = 13
   F021:0043  b8f800         mov ax, 0xf8
   F021:0046  ba02f8         mov dx, 0xf802
-  F021:0049  ee             out dx, al                             ; port F802 = F8
+  F021:0049  ee             out dx, al                             ; port F802 v50_interrupt_mask = F8
   F021:004A  b80100         mov ax, 1
   F021:004D  ba02f8         mov dx, 0xf802
-  F021:0050  ee             out dx, al                             ; port F802 = 01
+  F021:0050  ee             out dx, al                             ; port F802 v50_interrupt_mask = 01
   F021:0051  b8ff00         mov ax, 0xff
   F021:0054  ba02f8         mov dx, 0xf802
-  F021:0057  ee             out dx, al                             ; port F802 = FF
+  F021:0057  ee             out dx, al                             ; port F802 v50_interrupt_mask = FF
   F021:0058  1f             pop ds
   F021:0059  5d             pop bp
   F021:005A  c3             ret 
 
-; ---------------- sub_F021_005B   linear F026B
+; ---------------- timer0_init   linear F026B
+; counter 0, mode 3, divider 6000 hex: the 5 ms tick
 ; called from F021:00CF
-sub_F021_005B:
+timer0_init:
   F021:005B  55             push bp
   F021:005C  8bec           mov bp, sp
   F021:005E  4c             dec sp
@@ -290,21 +300,22 @@ sub_F021_005B:
   F021:0066  c746fe0060     mov word ptr [bp - 2], 0x6000
   F021:006B  b83600         mov ax, 0x36
   F021:006E  ba0ef8         mov dx, 0xf80e
-  F021:0071  ee             out dx, al                             ; port F80E = 36
+  F021:0071  ee             out dx, al                             ; port F80E v50_counter_control = 36
   F021:0072  8a46fe         mov al, byte ptr [bp - 2]
   F021:0075  ba08f8         mov dx, 0xf808
-  F021:0078  ee             out dx, al                             ; port F808
+  F021:0078  ee             out dx, al                             ; port F808 v50_counter_0
   F021:0079  8a46ff         mov al, byte ptr [bp - 1]
   F021:007C  ba08f8         mov dx, 0xf808
-  F021:007F  ee             out dx, al                             ; port F808
+  F021:007F  ee             out dx, al                             ; port F808 v50_counter_0
   F021:0080  1f             pop ds
   F021:0081  8be5           mov sp, bp
   F021:0083  5d             pop bp
   F021:0084  cb             retf 
 
-; ---------------- sub_F021_0085   linear F0295
+; ---------------- timer1_init   linear F0295
+; counter 1, mode 3, divider 0020: clock of the serial debug port
 ; called from F021:00D3
-sub_F021_0085:
+timer1_init:
   F021:0085  55             push bp
   F021:0086  8bec           mov bp, sp
   F021:0088  1e             push ds
@@ -312,20 +323,21 @@ sub_F021_0085:
   F021:008C  8ed8           mov ds, ax
   F021:008E  b87600         mov ax, 0x76
   F021:0091  ba0ef8         mov dx, 0xf80e
-  F021:0094  ee             out dx, al                             ; port F80E = 76
+  F021:0094  ee             out dx, al                             ; port F80E v50_counter_control = 76
   F021:0095  b82000         mov ax, 0x20
   F021:0098  ba0af8         mov dx, 0xf80a
-  F021:009B  ee             out dx, al                             ; port F80A = 20
+  F021:009B  ee             out dx, al                             ; port F80A v50_counter_1 = 20
   F021:009C  2bc0           sub ax, ax
   F021:009E  ba0af8         mov dx, 0xf80a
-  F021:00A1  ee             out dx, al                             ; port F80A = 00
+  F021:00A1  ee             out dx, al                             ; port F80A v50_counter_1 = 00
   F021:00A2  1f             pop ds
   F021:00A3  5d             pop bp
   F021:00A4  cb             retf 
 
-; ---------------- sub_F021_00A5   linear F02B5
+; ---------------- timer2_init   linear F02B5
+; counter 2, mode 3, divider 0020
 ; called from F021:00D7
-sub_F021_00A5:
+timer2_init:
   F021:00A5  55             push bp
   F021:00A6  8bec           mov bp, sp
   F021:00A8  1e             push ds
@@ -333,18 +345,19 @@ sub_F021_00A5:
   F021:00AC  8ed8           mov ds, ax
   F021:00AE  b8b600         mov ax, 0xb6
   F021:00B1  ba0ef8         mov dx, 0xf80e
-  F021:00B4  ee             out dx, al                             ; port F80E = B6
+  F021:00B4  ee             out dx, al                             ; port F80E v50_counter_control = B6
   F021:00B5  b82000         mov ax, 0x20
   F021:00B8  ba0cf8         mov dx, 0xf80c
-  F021:00BB  ee             out dx, al                             ; port F80C = 20
+  F021:00BB  ee             out dx, al                             ; port F80C v50_counter_2 = 20
   F021:00BC  2bc0           sub ax, ax
   F021:00BE  ba0cf8         mov dx, 0xf80c
-  F021:00C1  ee             out dx, al                             ; port F80C = 00
+  F021:00C1  ee             out dx, al                             ; port F80C v50_counter_2 = 00
   F021:00C2  1f             pop ds
   F021:00C3  5d             pop bp
   F021:00C4  cb             retf 
 
 ; ---------------- timers_init   linear F02D5
+; the three V50 timers
 ; called from F8F3:0254
 timers_init:
   F021:00C5  55             push bp
@@ -353,16 +366,17 @@ timers_init:
   F021:00C9  b84000         mov ax, 0x40
   F021:00CC  8ed8           mov ds, ax
   F021:00CE  0e             push cs
-  F021:00CF  e889ff         call sub_F021_005B
+  F021:00CF  e889ff         call timer0_init
   F021:00D2  0e             push cs
-  F021:00D3  e8afff         call sub_F021_0085
+  F021:00D3  e8afff         call timer1_init
   F021:00D6  0e             push cs
-  F021:00D7  e8cbff         call sub_F021_00A5
+  F021:00D7  e8cbff         call timer2_init
   F021:00DA  1f             pop ds
   F021:00DB  5d             pop bp
   F021:00DC  cb             retf 
 
 ; ---------------- cpu_init   linear F02ED
+; V50 wait states, chip functions, serial port, interrupts
 ; called from F000:0185
 cpu_init:
   F021:00DD  55             push bp
@@ -372,46 +386,46 @@ cpu_init:
   F021:00E4  8ed8           mov ds, ax
   F021:00E6  b89200         mov ax, 0x92
   F021:00E9  baf2ff         mov dx, 0xfff2
-  F021:00EC  ee             out dx, al                             ; port FFF2 = 92
+  F021:00EC  ee             out dx, al                             ; port FFF2 v50_refresh = 92
   F021:00ED  b87300         mov ax, 0x73
   F021:00F0  baf4ff         mov dx, 0xfff4
-  F021:00F3  ee             out dx, al                             ; port FFF4 = 73
+  F021:00F3  ee             out dx, al                             ; port FFF4 v50_wait_memory = 73
   F021:00F4  2bc0           sub ax, ax
   F021:00F6  baedff         mov dx, 0xffed
-  F021:00F9  ee             out dx, al                             ; port FFED = 00
+  F021:00F9  ee             out dx, al                             ; port FFED v50h_register = 00
   F021:00FA  b84400         mov ax, 0x44
   F021:00FD  baf5ff         mov dx, 0xfff5
-  F021:0100  ee             out dx, al                             ; port FFF5 = 44
+  F021:0100  ee             out dx, al                             ; port FFF5 v50_wait_1 = 44
   F021:0101  b80400         mov ax, 4
   F021:0104  baf6ff         mov dx, 0xfff6
-  F021:0107  ee             out dx, al                             ; port FFF6 = 04
+  F021:0107  ee             out dx, al                             ; port FFF6 v50_wait_2 = 04
   F021:0108  b80700         mov ax, 7
   F021:010B  bafeff         mov dx, 0xfffe
-  F021:010E  ee             out dx, al                             ; port FFFE = 07
+  F021:010E  ee             out dx, al                             ; port FFFE v50_pins = 07
   F021:010F  b81000         mov ax, 0x10
   F021:0112  baf7ff         mov dx, 0xfff7
-  F021:0115  ee             out dx, al                             ; port FFF7 = 10
+  F021:0115  ee             out dx, al                             ; port FFF7 v50h_control = 10
   F021:0116  b8f800         mov ax, 0xf8
   F021:0119  bafcff         mov dx, 0xfffc
-  F021:011C  ee             out dx, al                             ; port FFFC = F8
+  F021:011C  ee             out dx, al                             ; port FFFC v50_inside_at = F8
   F021:011D  b82000         mov ax, 0x20
   F021:0120  bafbff         mov dx, 0xfffb
-  F021:0123  ee             out dx, al                             ; port FFFB = 20
+  F021:0123  ee             out dx, al                             ; port FFFB v50_dma_at = 20
   F021:0124  2bc0           sub ax, ax
   F021:0126  bafaff         mov dx, 0xfffa
-  F021:0129  ee             out dx, al                             ; port FFFA = 00
+  F021:0129  ee             out dx, al                             ; port FFFA v50_interrupt_at = 00
   F021:012A  b81000         mov ax, 0x10
   F021:012D  baf8ff         mov dx, 0xfff8
-  F021:0130  ee             out dx, al                             ; port FFF8 = 10
+  F021:0130  ee             out dx, al                             ; port FFF8 v50_serial_at = 10
   F021:0131  b80800         mov ax, 8
   F021:0134  baf9ff         mov dx, 0xfff9
-  F021:0137  ee             out dx, al                             ; port FFF9 = 08
+  F021:0137  ee             out dx, al                             ; port FFF9 v50_timer_at = 08
   F021:0138  b80f00         mov ax, 0xf
   F021:013B  bafdff         mov dx, 0xfffd
-  F021:013E  ee             out dx, al                             ; port FFFD = 0F
+  F021:013E  ee             out dx, al                             ; port FFFD v50_inside_on = 0F
   F021:013F  2bc0           sub ax, ax
   F021:0141  baf0ff         mov dx, 0xfff0
-  F021:0144  ee             out dx, al                             ; port FFF0 = 00
+  F021:0144  ee             out dx, al                             ; port FFF0 v50_timer_clock = 00
   F021:0145  0e             push cs
   F021:0146  e8c2fe         call serial_init
   F021:0149  e8e7fe         call interrupt_controller_init
@@ -420,20 +434,22 @@ cpu_init:
   F021:014E  5d             pop bp
   F021:014F  cb             retf 
 
-; ---------------- sub_F036_0000   linear F0360
+; ---------------- printer_pulse   linear F0360
+; port 160 to 1 and back to 0: starts the video printer
 ; called from F036:035A
-sub_F036_0000:
+printer_pulse:
   F036:0000  55             push bp
   F036:0001  b80100         mov ax, 1
   F036:0004  ba6001         mov dx, 0x160
-  F036:0007  ee             out dx, al                             ; port 0160 = 01
+  F036:0007  ee             out dx, al                             ; port 0160 printer_start = 01
   F036:0008  b80000         mov ax, 0
   F036:000B  ba6001         mov dx, 0x160
-  F036:000E  ee             out dx, al                             ; port 0160 = 00
+  F036:000E  ee             out dx, al                             ; port 0160 printer_start = 00
   F036:000F  5d             pop bp
   F036:0010  cb             retf 
 
 ; ---------------- delay   linear F0371
+; busy wait, in units of delay_unit
 ; called from F074:0350, F074:03C0, F074:03C9, F074:03D2, F074:03DB, F074:03E4, F074:03ED, F074:0421, F264:15B3, F4CB:004D, F4CB:009E, F931:00C5 and 3 more
 delay:
   F036:0011  55             push bp
@@ -441,30 +457,32 @@ delay:
   F036:0014  51             push cx
   F036:0015  8b4e06         mov cx, word ptr [bp + 6]
 loc_F036_0018:
-  F036:0018  e81800         call sub_F036_0033
+  F036:0018  e81800         call delay_unit
   F036:001B  e2fb           loop loc_F036_0018
   F036:001D  59             pop cx
   F036:001E  5d             pop bp
   F036:001F  cb             retf 
 
-; ---------------- sub_F036_0020   linear F0380
+; ---------------- short_delay_unused   linear F0380
+; never called
 ; called from nowhere directly
-sub_F036_0020:
+short_delay_unused:
   F036:0020  55             push bp
   F036:0021  8bec           mov bp, sp
   F036:0023  51             push cx
   F036:0024  8b4e06         mov cx, word ptr [bp + 6]
 loc_F036_0027:
-  F036:0027  e87901         call sub_F036_01A3
+  F036:0027  e87901         call short_delay_unit
   F036:002A  e2fb           loop loc_F036_0027
   F036:002C  59             pop cx
   F036:002D  5d             pop bp
   F036:002E  cb             retf 
   F038F  .data e8 71 01 cb                                      .q..
 
-; ---------------- sub_F036_0033   linear F0393
+; ---------------- delay_unit   linear F0393
+; 316 NOPs, the unit of delay
 ; called from F036:0018
-sub_F036_0033:
+delay_unit:
   F036:0033  90             nop 
   F036:0034  90             nop 
   F036:0035  90             nop 
@@ -787,9 +805,10 @@ sub_F036_0033:
   F04F0  .data 00 36 f0 9a 11 00 36 f0 9a 11 00 36 f0 9a 11 00  .6....6....6....
   F0500  .data 36 f0 c3                                         6..
 
-; ---------------- sub_F036_01A3   linear F0503
+; ---------------- short_delay_unit   linear F0503
+; 15 NOPs, only from short_delay_unused
 ; called from F036:0027
-sub_F036_01A3:
+short_delay_unit:
   F036:01A3  90             nop 
   F036:01A4  90             nop 
   F036:01A5  90             nop 
@@ -808,6 +827,7 @@ sub_F036_01A3:
   F036:01B2  c3             ret 
 
 ; ---------------- isr_F8_tick   linear F0513
+; interrupt F8, every 5 ms
 ; called from nowhere directly
 isr_F8_tick:
   F036:01B3  55             push bp
@@ -823,7 +843,7 @@ isr_F8_tick:
   F036:01C1  9a2a01f3f8     lcall tick_5ms
   F036:01C6  b82000         mov ax, 0x20
   F036:01C9  ba00f8         mov dx, 0xf800
-  F036:01CC  ee             out dx, al                             ; port F800 = 20
+  F036:01CC  ee             out dx, al                             ; port F800 v50_interrupt_control = 20
   F036:01CD  1f             pop ds
   F036:01CE  07             pop es
   F036:01CF  5a             pop dx
@@ -833,9 +853,10 @@ isr_F8_tick:
   F036:01D3  5d             pop bp
   F036:01D4  cf             iret 
 
-; ---------------- sub_F036_01D5   linear F0535
+; ---------------- isr_unused_1   linear F0535
+; never used
 ; called from nowhere directly
-sub_F036_01D5:
+isr_unused_1:
   F036:01D5  55             push bp
   F036:01D6  8bec           mov bp, sp
   F036:01D8  50             push ax
@@ -845,7 +866,7 @@ sub_F036_01D5:
   F036:01DE  8ed8           mov ds, ax
   F036:01E0  b82000         mov ax, 0x20
   F036:01E3  ba00f8         mov dx, 0xf800
-  F036:01E6  ee             out dx, al                             ; port F800 = 20
+  F036:01E6  ee             out dx, al                             ; port F800 v50_interrupt_control = 20
   F036:01E7  1f             pop ds
   F036:01E8  5a             pop dx
   F036:01E9  58             pop ax
@@ -853,6 +874,7 @@ sub_F036_01D5:
   F036:01EB  cf             iret 
 
 ; ---------------- isr_FA_link   linear F054C
+; interrupt FA, byte from NM12 (5900 family)
 ; called from nowhere directly
 isr_FA_link:
   F036:01EC  55             push bp
@@ -865,10 +887,10 @@ isr_FA_link:
   F036:01F4  1e             push ds
   F036:01F5  b84000         mov ax, 0x40
   F036:01F8  8ed8           mov ds, ax
-  F036:01FA  9aab0174f0     lcall sub_F074_01AB
+  F036:01FA  9aab0174f0     lcall link_receive_byte
   F036:01FF  b82000         mov ax, 0x20
   F036:0202  ba00f8         mov dx, 0xf800
-  F036:0205  ee             out dx, al                             ; port F800 = 20
+  F036:0205  ee             out dx, al                             ; port F800 v50_interrupt_control = 20
   F036:0206  1f             pop ds
   F036:0207  07             pop es
   F036:0208  5a             pop dx
@@ -878,9 +900,10 @@ isr_FA_link:
   F036:020C  5d             pop bp
   F036:020D  cf             iret 
 
-; ---------------- sub_F036_020E   linear F056E
+; ---------------- isr_mask_int3_unused   linear F056E
+; never used. Would switch interrupt 3 off
 ; called from nowhere directly
-sub_F036_020E:
+isr_mask_int3_unused:
   F036:020E  55             push bp
   F036:020F  8bec           mov bp, sp
   F036:0211  50             push ax
@@ -889,27 +912,28 @@ sub_F036_020E:
   F036:0214  b84000         mov ax, 0x40
   F036:0217  8ed8           mov ds, ax
   F036:0219  ba02f8         mov dx, 0xf802
-  F036:021C  ec             in al, dx                              ; port F802
+  F036:021C  ec             in al, dx                              ; port F802 v50_interrupt_mask
   F036:021D  0c08           or al, 8
   F036:021F  ba02f8         mov dx, 0xf802
-  F036:0222  ee             out dx, al                             ; port F802
+  F036:0222  ee             out dx, al                             ; port F802 v50_interrupt_mask
   F036:0223  b82000         mov ax, 0x20
   F036:0226  ba00f8         mov dx, 0xf800
-  F036:0229  ee             out dx, al                             ; port F800 = 20
+  F036:0229  ee             out dx, al                             ; port F800 v50_interrupt_control = 20
   F036:022A  ba02f8         mov dx, 0xf802
-  F036:022D  ec             in al, dx                              ; port F802
+  F036:022D  ec             in al, dx                              ; port F802 v50_interrupt_mask
   F036:022E  0c08           or al, 8
   F036:0230  ba02f8         mov dx, 0xf802
-  F036:0233  ee             out dx, al                             ; port F802
+  F036:0233  ee             out dx, al                             ; port F802 v50_interrupt_mask
   F036:0234  1f             pop ds
   F036:0235  5a             pop dx
   F036:0236  58             pop ax
   F036:0237  5d             pop bp
   F036:0238  cf             iret 
 
-; ---------------- sub_F036_0239   linear F0599
+; ---------------- isr_unused_2   linear F0599
+; never used
 ; called from nowhere directly
-sub_F036_0239:
+isr_unused_2:
   F036:0239  55             push bp
   F036:023A  8bec           mov bp, sp
   F036:023C  50             push ax
@@ -919,7 +943,7 @@ sub_F036_0239:
   F036:0242  8ed8           mov ds, ax
   F036:0244  b82000         mov ax, 0x20
   F036:0247  ba00f8         mov dx, 0xf800
-  F036:024A  ee             out dx, al                             ; port F800 = 20
+  F036:024A  ee             out dx, al                             ; port F800 v50_interrupt_control = 20
   F036:024B  1f             pop ds
   F036:024C  5a             pop dx
   F036:024D  58             pop ax
@@ -927,6 +951,7 @@ sub_F036_0239:
   F036:024F  cf             iret 
 
 ; ---------------- isr_FD_scsi   linear F05B0
+; interrupt FD, SCSI chip
 ; called from nowhere directly
 isr_FD_scsi:
   F036:0250  55             push bp
@@ -942,7 +967,7 @@ isr_FD_scsi:
   F036:025E  9a670117f2     lcall scsi_interrupt
   F036:0263  b82000         mov ax, 0x20
   F036:0266  ba00f8         mov dx, 0xf800
-  F036:0269  ee             out dx, al                             ; port F800 = 20
+  F036:0269  ee             out dx, al                             ; port F800 v50_interrupt_control = 20
   F036:026A  1f             pop ds
   F036:026B  07             pop es
   F036:026C  5a             pop dx
@@ -952,9 +977,10 @@ isr_FD_scsi:
   F036:0270  5d             pop bp
   F036:0271  cf             iret 
 
-; ---------------- sub_F036_0272   linear F05D2
+; ---------------- isr_unused_3   linear F05D2
+; never used
 ; called from nowhere directly
-sub_F036_0272:
+isr_unused_3:
   F036:0272  55             push bp
   F036:0273  8bec           mov bp, sp
   F036:0275  50             push ax
@@ -964,7 +990,7 @@ sub_F036_0272:
   F036:027B  8ed8           mov ds, ax
   F036:027D  b82000         mov ax, 0x20
   F036:0280  ba00f8         mov dx, 0xf800
-  F036:0283  ee             out dx, al                             ; port F800 = 20
+  F036:0283  ee             out dx, al                             ; port F800 v50_interrupt_control = 20
   F036:0284  1f             pop ds
   F036:0285  5a             pop dx
   F036:0286  58             pop ax
@@ -972,6 +998,7 @@ sub_F036_0272:
   F036:0288  cf             iret 
 
 ; ---------------- isr_FF_frame_end   linear F05E9
+; interrupt FF, end of a frame. Counts the frames for command C1
 ; called from nowhere directly
 isr_FF_frame_end:
   F036:0289  55             push bp
@@ -984,26 +1011,26 @@ isr_FF_frame_end:
   F036:0291  1e             push ds
   F036:0292  b84000         mov ax, 0x40
   F036:0295  8ed8           mov ds, ax
-  F036:0297  9a61001cfa     lcall sub_FA1C_0061
+  F036:0297  9a61001cfa     lcall get_prescan
   F036:029C  0bc0           or ax, ax
   F036:029E  751e           jne loc_F036_02BE
-  F036:02A0  9a82001cfa     lcall sub_FA1C_0082
+  F036:02A0  9a82001cfa     lcall get_acquire
   F036:02A5  0bc0           or ax, ax
   F036:02A7  7515           jne loc_F036_02BE
-  F036:02A9  9a1f001cfa     lcall sub_FA1C_001F
+  F036:02A9  9a1f001cfa     lcall get_single_capture
   F036:02AE  0bc0           or ax, ax
   F036:02B0  750c           jne loc_F036_02BE
   F036:02B2  b80100         mov ax, 1
   F036:02B5  50             push ax
-  F036:02B6  9a6a0acbf4     lcall sub_F4CB_0A6A
+  F036:02B6  9a6a0acbf4     lcall set_frame_end_flag
   F036:02BB  e9fe00         jmp loc_F036_03BC
 loc_F036_02BE:
-  F036:02BE  9a1f001cfa     lcall sub_FA1C_001F
+  F036:02BE  9a1f001cfa     lcall get_single_capture
   F036:02C3  3d0100         cmp ax, 1
   F036:02C6  754a           jne loc_F036_0312
-  F036:02C8  fe063200       inc byte ptr [0x32]
-  F036:02CC  9a40001cfa     lcall sub_FA1C_0040
-  F036:02D1  8a0e3200       mov cl, byte ptr [0x32]
+  F036:02C8  fe063200       inc byte ptr [0x32]                    ; capture_counter
+  F036:02CC  9a40001cfa     lcall get_single_capture_frames
+  F036:02D1  8a0e3200       mov cl, byte ptr [0x32]                ; capture_counter
   F036:02D5  2aed           sub ch, ch
   F036:02D7  3bc1           cmp ax, cx
   F036:02D9  7403           je loc_F036_02DE
@@ -1011,7 +1038,7 @@ loc_F036_02BE:
 loc_F036_02DE:
   F036:02DE  2bc0           sub ax, ax
   F036:02E0  50             push ax
-  F036:02E1  9a0d001cfa     lcall sub_FA1C_000D
+  F036:02E1  9a0d001cfa     lcall set_single_capture
   F036:02E6  9afa09cbf4     lcall frame_interrupt_off
   F036:02EB  9a060bcbf4     lcall port218_bit0_off
   F036:02F0  b80100         mov ax, 1
@@ -1019,65 +1046,65 @@ loc_F036_02DE:
   F036:02F4  9aff04cbf4     lcall set_memory_mode
   F036:02F9  b80100         mov ax, 1
   F036:02FC  50             push ax
-  F036:02FD  9a6a0acbf4     lcall sub_F4CB_0A6A
+  F036:02FD  9a6a0acbf4     lcall set_frame_end_flag
   F036:0302  83c406         add sp, 6
   F036:0305  9aee0acbf4     lcall port218_bit0_on
 loc_F036_030A:
-  F036:030A  c606320000     mov byte ptr [0x32], 0
+  F036:030A  c606320000     mov byte ptr [0x32], 0                 ; capture_counter
   F036:030F  e9ac00         jmp loc_F036_03BE
 loc_F036_0312:
-  F036:0312  9a61001cfa     lcall sub_FA1C_0061
+  F036:0312  9a61001cfa     lcall get_prescan
   F036:0317  3d0100         cmp ax, 1
   F036:031A  7545           jne loc_F036_0361
-  F036:031C  fe063200       inc byte ptr [0x32]
-  F036:0320  9aa3001cfa     lcall sub_FA1C_00A3
-  F036:0325  8a0e3200       mov cl, byte ptr [0x32]
+  F036:031C  fe063200       inc byte ptr [0x32]                    ; capture_counter
+  F036:0320  9aa3001cfa     lcall get_prescan_frames
+  F036:0325  8a0e3200       mov cl, byte ptr [0x32]                ; capture_counter
   F036:0329  2aed           sub ch, ch
   F036:032B  3bc1           cmp ax, cx
   F036:032D  751b           jne loc_F036_034A
   F036:032F  2bc0           sub ax, ax
   F036:0331  50             push ax
-  F036:0332  9a4f001cfa     lcall sub_FA1C_004F
+  F036:0332  9a4f001cfa     lcall set_prescan
   F036:0337  b80100         mov ax, 1
   F036:033A  50             push ax
-  F036:033B  9a70001cfa     lcall sub_FA1C_0070
+  F036:033B  9a70001cfa     lcall set_acquire
   F036:0340  83c404         add sp, 4
   F036:0343  9a1e0bcbf4     lcall port218_bit1_off
   F036:0348  ebc0           jmp loc_F036_030A
 loc_F036_034A:
-  F036:034A  9aa3001cfa     lcall sub_FA1C_00A3
+  F036:034A  9aa3001cfa     lcall get_prescan_frames
   F036:034F  48             dec ax
-  F036:0350  8a0e3200       mov cl, byte ptr [0x32]
+  F036:0350  8a0e3200       mov cl, byte ptr [0x32]                ; capture_counter
   F036:0354  2aed           sub ch, ch
   F036:0356  3bc1           cmp ax, cx
   F036:0358  7564           jne loc_F036_03BE
-  F036:035A  9a000036f0     lcall sub_F036_0000
+  F036:035A  9a000036f0     lcall printer_pulse
   F036:035F  eb5d           jmp loc_F036_03BE
 loc_F036_0361:
-  F036:0361  9a82001cfa     lcall sub_FA1C_0082
+  F036:0361  9a82001cfa     lcall get_acquire
   F036:0366  3d0100         cmp ax, 1
   F036:0369  7553           jne loc_F036_03BE
-  F036:036B  fe063300       inc byte ptr [0x33]
-  F036:036F  9ac4001cfa     lcall sub_FA1C_00C4
-  F036:0374  8a0e3300       mov cl, byte ptr [0x33]
+  F036:036B  fe063300       inc byte ptr [0x33]                    ; acquire_counter
+  F036:036F  9ac4001cfa     lcall get_acquire_frames
+  F036:0374  8a0e3300       mov cl, byte ptr [0x33]                ; acquire_counter
   F036:0378  2aed           sub ch, ch
   F036:037A  3bc1           cmp ax, cx
   F036:037C  752f           jne loc_F036_03AD
   F036:037E  2bc0           sub ax, ax
   F036:0380  50             push ax
-  F036:0381  9a70001cfa     lcall sub_FA1C_0070
+  F036:0381  9a70001cfa     lcall set_acquire
   F036:0386  9afa09cbf4     lcall frame_interrupt_off
   F036:038B  9a060bcbf4     lcall port218_bit0_off
-  F036:0390  9a7b03cbf4     lcall lut_wide
+  F036:0390  9a7b03cbf4     lcall lut_hold
   F036:0395  b80100         mov ax, 1
   F036:0398  50             push ax
-  F036:0399  9a6a0acbf4     lcall sub_F4CB_0A6A
+  F036:0399  9a6a0acbf4     lcall set_frame_end_flag
   F036:039E  83c404         add sp, 4
   F036:03A1  9aee0acbf4     lcall port218_bit0_on
-  F036:03A6  c606330000     mov byte ptr [0x33], 0
+  F036:03A6  c606330000     mov byte ptr [0x33], 0                 ; acquire_counter
   F036:03AB  eb11           jmp loc_F036_03BE
 loc_F036_03AD:
-  F036:03AD  803e330001     cmp byte ptr [0x33], 1
+  F036:03AD  803e330001     cmp byte ptr [0x33], 1                 ; acquire_counter
   F036:03B2  750a           jne loc_F036_03BE
   F036:03B4  2bc0           sub ax, ax
   F036:03B6  50             push ax
@@ -1088,7 +1115,7 @@ loc_F036_03BC:
 loc_F036_03BE:
   F036:03BE  b82000         mov ax, 0x20
   F036:03C1  ba00f8         mov dx, 0xf800
-  F036:03C4  ee             out dx, al                             ; port F800 = 20
+  F036:03C4  ee             out dx, al                             ; port F800 v50_interrupt_control = 20
   F036:03C5  1f             pop ds
   F036:03C6  07             pop es
   F036:03C7  5a             pop dx
@@ -1098,9 +1125,10 @@ loc_F036_03BE:
   F036:03CB  5d             pop bp
   F036:03CC  cf             iret 
 
-; ---------------- sub_F036_03CD   linear F072D
+; ---------------- empty_unused_1   linear F072D
+; never used
 ; called from nowhere directly
-sub_F036_03CD:
+empty_unused_1:
   F036:03CD  55             push bp
   F036:03CE  8bec           mov bp, sp
   F036:03D0  50             push ax
@@ -1112,9 +1140,10 @@ sub_F036_03CD:
   F036:03D9  5d             pop bp
   F036:03DA  cf             iret 
 
-; ---------------- sub_F036_03DB   linear F073B
+; ---------------- empty_unused_2   linear F073B
+; never used
 ; called from nowhere directly
-sub_F036_03DB:
+empty_unused_2:
   F036:03DB  55             push bp
   F036:03DC  8bec           mov bp, sp
   F036:03DE  50             push ax
@@ -1126,9 +1155,10 @@ sub_F036_03DB:
   F036:03E7  5d             pop bp
   F036:03E8  cf             iret 
 
-; ---------------- sub_F036_03E9   linear F0749
+; ---------------- debug_put_hex_unused   linear F0749
+; never used. Prints a byte in hex on NM2
 ; called from nowhere directly
-sub_F036_03E9:
+debug_put_hex_unused:
   F036:03E9  55             push bp
   F036:03EA  8bec           mov bp, sp
   F036:03EC  4c             dec sp
@@ -1171,6 +1201,7 @@ sub_F036_03E9:
   F036:043D  cb             retf 
 
 ; ---------------- read_S1   linear F079E
+; switch S1 at port 302, OFF = 1
 ; called from F000:0048, F000:005D, F000:0076, F000:008F, F000:00A8, F000:00C1, F000:00DA, F000:00F3, F074:0458
 read_S1:
   F074:005E  55             push bp
@@ -1179,12 +1210,13 @@ read_S1:
   F074:0062  b84000         mov ax, 0x40
   F074:0065  8ed8           mov ds, ax
   F074:0067  ba0203         mov dx, 0x302
-  F074:006A  ec             in al, dx                              ; port 0302
+  F074:006A  ec             in al, dx                              ; port 0302 switch_S1
   F074:006B  1f             pop ds
   F074:006C  5d             pop bp
   F074:006D  cb             retf 
 
 ; ---------------- link_init   linear F07AE
+; clears the receive ring of NM12, sets the debug port NM2 (8N1)
 ; called from F000:018F
 link_init:
   F074:006E  55             push bp
@@ -1192,9 +1224,9 @@ link_init:
   F074:0071  1e             push ds
   F074:0072  b84000         mov ax, 0x40
   F074:0075  8ed8           mov ds, ax
-  F074:0077  c7060a240000   mov word ptr [0x240a], 0
-  F074:007D  c7060c240000   mov word ptr [0x240c], 0
-  F074:0083  c7060e240000   mov word ptr [0x240e], 0
+  F074:0077  c7060a240000   mov word ptr [0x240a], 0               ; link_ring_read
+  F074:007D  c7060c240000   mov word ptr [0x240c], 0               ; link_ring_write
+  F074:0083  c7060e240000   mov word ptr [0x240e], 0               ; link_ring_count
   F074:0089  2bdb           sub bx, bx
   F074:008B  8ec3           mov es, bx
   F074:008D  bbe803         mov bx, 0x3e8
@@ -1202,72 +1234,74 @@ link_init:
   F074:0095  26c7470251f0   mov word ptr es:[bx + 2], 0xf051
   F074:009B  b8c300         mov ax, 0xc3
   F074:009E  ba0603         mov dx, 0x306
-  F074:00A1  ee             out dx, al                             ; port 0306 = C3
+  F074:00A1  ee             out dx, al                             ; port 0306 nm12_control = C3
   F074:00A2  b80900         mov ax, 9
   F074:00A5  ba0603         mov dx, 0x306
-  F074:00A8  ee             out dx, al                             ; port 0306 = 09
+  F074:00A8  ee             out dx, al                             ; port 0306 nm12_control = 09
   F074:00A9  ba02f8         mov dx, 0xf802
-  F074:00AC  ec             in al, dx                              ; port F802
+  F074:00AC  ec             in al, dx                              ; port F802 v50_interrupt_mask
   F074:00AD  24fb           and al, 0xfb
   F074:00AF  ba02f8         mov dx, 0xf802
-  F074:00B2  ee             out dx, al                             ; port F802
+  F074:00B2  ee             out dx, al                             ; port F802 v50_interrupt_mask
   F074:00B3  2bc0           sub ax, ax
   F074:00B5  ba4201         mov dx, 0x142
-  F074:00B8  ee             out dx, al                             ; port 0142 = 00
+  F074:00B8  ee             out dx, al                             ; port 0142 debug_control = 00
   F074:00B9  2bc0           sub ax, ax
   F074:00BB  ba4201         mov dx, 0x142
-  F074:00BE  ee             out dx, al                             ; port 0142 = 00
+  F074:00BE  ee             out dx, al                             ; port 0142 debug_control = 00
   F074:00BF  2bc0           sub ax, ax
   F074:00C1  ba4201         mov dx, 0x142
-  F074:00C4  ee             out dx, al                             ; port 0142 = 00
+  F074:00C4  ee             out dx, al                             ; port 0142 debug_control = 00
   F074:00C5  b84000         mov ax, 0x40
   F074:00C8  ba4201         mov dx, 0x142
-  F074:00CB  ee             out dx, al                             ; port 0142 = 40
+  F074:00CB  ee             out dx, al                             ; port 0142 debug_control = 40
   F074:00CC  b84e00         mov ax, 0x4e
   F074:00CF  ba4201         mov dx, 0x142
-  F074:00D2  ee             out dx, al                             ; port 0142 = 4E
+  F074:00D2  ee             out dx, al                             ; port 0142 debug_control = 4E
   F074:00D3  b83700         mov ax, 0x37
   F074:00D6  ba4201         mov dx, 0x142
-  F074:00D9  ee             out dx, al                             ; port 0142 = 37
+  F074:00D9  ee             out dx, al                             ; port 0142 debug_control = 37
   F074:00DA  1f             pop ds
   F074:00DB  5d             pop bp
   F074:00DC  cb             retf 
 
-; ---------------- sub_F074_00DD   linear F081D
+; ---------------- link_bytes_waiting   linear F081D
+; bytes in the receive ring of the link (5900 family)
 ; called from F074:0239
-sub_F074_00DD:
+link_bytes_waiting:
   F074:00DD  55             push bp
   F074:00DE  8bec           mov bp, sp
   F074:00E0  1e             push ds
   F074:00E1  b84000         mov ax, 0x40
   F074:00E4  8ed8           mov ds, ax
-  F074:00E6  a10e24         mov ax, word ptr [0x240e]
+  F074:00E6  a10e24         mov ax, word ptr [0x240e]              ; link_ring_count
   F074:00E9  1f             pop ds
   F074:00EA  5d             pop bp
   F074:00EB  cb             retf 
 
-; ---------------- sub_F074_00EC   linear F082C
+; ---------------- link_get_byte   linear F082C
+; takes one byte from the receive ring
 ; called from F074:0254
-sub_F074_00EC:
+link_get_byte:
   F074:00EC  55             push bp
   F074:00ED  8bec           mov bp, sp
   F074:00EF  1e             push ds
   F074:00F0  b84000         mov ax, 0x40
   F074:00F3  8ed8           mov ds, ax
-  F074:00F5  833e0e2400     cmp word ptr [0x240e], 0
+  F074:00F5  833e0e2400     cmp word ptr [0x240e], 0               ; link_ring_count
   F074:00FA  7504           jne loc_F074_0100
   F074:00FC  2bc0           sub ax, ax
   F074:00FE  eb27           jmp loc_F074_0127
 loc_F074_0100:
-  F074:0100  8b1e0a24       mov bx, word ptr [0x240a]
-  F074:0104  8a870a20       mov al, byte ptr [bx + 0x200a]
+  F074:0100  8b1e0a24       mov bx, word ptr [0x240a]              ; link_ring_read
+  F074:0104  8a870a20       mov al, byte ptr [bx + 0x200a]         ; link_ring
   F074:0108  c45e06         les bx, ptr [bp + 6]
   F074:010B  268807         mov byte ptr es:[bx], al
-  F074:010E  ff0e0e24       dec word ptr [0x240e]
-  F074:0112  ff060a24       inc word ptr [0x240a]
-  F074:0116  813e0a240004   cmp word ptr [0x240a], 0x400
+  F074:010E  ff0e0e24       dec word ptr [0x240e]                  ; link_ring_count
+  F074:0112  ff060a24       inc word ptr [0x240a]                  ; link_ring_read
+  F074:0116  813e0a240004   cmp word ptr [0x240a], 0x400           ; link_ring_read
   F074:011C  7506           jne loc_F074_0124
-  F074:011E  c7060a240000   mov word ptr [0x240a], 0
+  F074:011E  c7060a240000   mov word ptr [0x240a], 0               ; link_ring_read
 loc_F074_0124:
   F074:0124  b80100         mov ax, 1
 loc_F074_0127:
@@ -1275,9 +1309,10 @@ loc_F074_0127:
   F074:0128  5d             pop bp
   F074:0129  cb             retf 
 
-; ---------------- sub_F074_012A   linear F086A
+; ---------------- link_put_byte   linear F086A
+; sends one byte, waits for port 304 bit 0
 ; called from F074:018B, F931:0141
-sub_F074_012A:
+link_put_byte:
   F074:012A  55             push bp
   F074:012B  8bec           mov bp, sp
   F074:012D  4c             dec sp
@@ -1286,13 +1321,13 @@ sub_F074_012A:
   F074:0130  b84000         mov ax, 0x40
   F074:0133  8ed8           mov ds, ax
   F074:0135  ba0403         mov dx, 0x304
-  F074:0138  ec             in al, dx                              ; port 0304
+  F074:0138  ec             in al, dx                              ; port 0304 nm12_status
   F074:0139  a801           test al, 1
   F074:013B  740c           je loc_F074_0149
 loc_F074_013D:
   F074:013D  8a4606         mov al, byte ptr [bp + 6]
   F074:0140  ba0003         mov dx, 0x300
-  F074:0143  ee             out dx, al                             ; port 0300
+  F074:0143  ee             out dx, al                             ; port 0300 nm12_data
   F074:0144  b80100         mov ax, 1
   F074:0147  eb1b           jmp loc_F074_0164
 loc_F074_0149:
@@ -1300,7 +1335,7 @@ loc_F074_0149:
   F074:014E  eb0b           jmp loc_F074_015B
 loc_F074_0150:
   F074:0150  ba0403         mov dx, 0x304
-  F074:0153  ec             in al, dx                              ; port 0304
+  F074:0153  ec             in al, dx                              ; port 0304 nm12_status
   F074:0154  a801           test al, 1
   F074:0156  75e5           jne loc_F074_013D
   F074:0158  ff46fe         inc word ptr [bp - 2]
@@ -1315,6 +1350,7 @@ loc_F074_0164:
   F074:0168  cb             retf 
 
 ; ---------------- link_send   linear F08A9
+; sends bytes to NM12, stops if the other side is not ready
 ; called from F074:03A3, F264:049C, F264:074E, F264:0781, F264:079D, F264:07CD, F264:07EE, F264:080F, F264:0825, F70C:0221, F70C:0974, F931:0133 and 1 more
 link_send:
   F074:0169  55             push bp
@@ -1334,7 +1370,7 @@ loc_F074_017B:
   F074:0185  8bd9           mov bx, cx
   F074:0187  26ff37         push word ptr es:[bx]
   F074:018A  0e             push cs
-  F074:018B  e89cff         call sub_F074_012A
+  F074:018B  e89cff         call link_put_byte
   F074:018E  44             inc sp
   F074:018F  44             inc sp
   F074:0190  0ac0           or al, al
@@ -1354,9 +1390,10 @@ loc_F074_01A6:
   F074:01A9  5d             pop bp
   F074:01AA  cb             retf 
 
-; ---------------- sub_F074_01AB   linear F08EB
+; ---------------- link_receive_byte   linear F08EB
+; one byte from port 300 into the receive ring of 1024 bytes
 ; called from F036:01FA
-sub_F074_01AB:
+link_receive_byte:
   F074:01AB  55             push bp
   F074:01AC  8bec           mov bp, sp
   F074:01AE  83ec04         sub sp, 4
@@ -1364,49 +1401,50 @@ sub_F074_01AB:
   F074:01B2  b84000         mov ax, 0x40
   F074:01B5  8ed8           mov ds, ax
   F074:01B7  ba0003         mov dx, 0x300
-  F074:01BA  ec             in al, dx                              ; port 0300
+  F074:01BA  ec             in al, dx                              ; port 0300 nm12_data
   F074:01BB  8846ff         mov byte ptr [bp - 1], al
-  F074:01BE  a10c24         mov ax, word ptr [0x240c]
+  F074:01BE  a10c24         mov ax, word ptr [0x240c]              ; link_ring_write
   F074:01C1  40             inc ax
   F074:01C2  3d0004         cmp ax, 0x400
   F074:01C5  7507           jne loc_F074_01CE
   F074:01C7  c746fc0000     mov word ptr [bp - 4], 0
   F074:01CC  eb07           jmp loc_F074_01D5
 loc_F074_01CE:
-  F074:01CE  a10c24         mov ax, word ptr [0x240c]
+  F074:01CE  a10c24         mov ax, word ptr [0x240c]              ; link_ring_write
   F074:01D1  40             inc ax
   F074:01D2  8946fc         mov word ptr [bp - 4], ax
 loc_F074_01D5:
-  F074:01D5  a10a24         mov ax, word ptr [0x240a]
+  F074:01D5  a10a24         mov ax, word ptr [0x240a]              ; link_ring_read
   F074:01D8  3b46fc         cmp ax, word ptr [bp - 4]
   F074:01DB  7529           jne loc_F074_0206
-  F074:01DD  8b1e0a24       mov bx, word ptr [0x240a]
+  F074:01DD  8b1e0a24       mov bx, word ptr [0x240a]              ; link_ring_read
   F074:01E1  8a870d20       mov al, byte ptr [bx + 0x200d]
   F074:01E5  2ae4           sub ah, ah
   F074:01E7  050500         add ax, 5
   F074:01EA  8946fc         mov word ptr [bp - 4], ax
-  F074:01ED  01060a24       add word ptr [0x240a], ax
+  F074:01ED  01060a24       add word ptr [0x240a], ax              ; link_ring_read
   F074:01F1  8b46fc         mov ax, word ptr [bp - 4]
-  F074:01F4  29060e24       sub word ptr [0x240e], ax
-  F074:01F8  813e0a24ff03   cmp word ptr [0x240a], 0x3ff
+  F074:01F4  29060e24       sub word ptr [0x240e], ax              ; link_ring_count
+  F074:01F8  813e0a24ff03   cmp word ptr [0x240a], 0x3ff           ; link_ring_read
   F074:01FE  7606           jbe loc_F074_0206
-  F074:0200  812e0a240004   sub word ptr [0x240a], 0x400
+  F074:0200  812e0a240004   sub word ptr [0x240a], 0x400           ; link_ring_read
 loc_F074_0206:
-  F074:0206  8b1e0c24       mov bx, word ptr [0x240c]
+  F074:0206  8b1e0c24       mov bx, word ptr [0x240c]              ; link_ring_write
   F074:020A  8a46ff         mov al, byte ptr [bp - 1]
-  F074:020D  88870a20       mov byte ptr [bx + 0x200a], al
-  F074:0211  ff060c24       inc word ptr [0x240c]
-  F074:0215  813e0c240004   cmp word ptr [0x240c], 0x400
+  F074:020D  88870a20       mov byte ptr [bx + 0x200a], al         ; link_ring
+  F074:0211  ff060c24       inc word ptr [0x240c]                  ; link_ring_write
+  F074:0215  813e0c240004   cmp word ptr [0x240c], 0x400           ; link_ring_write
   F074:021B  7506           jne loc_F074_0223
-  F074:021D  c7060c240000   mov word ptr [0x240c], 0
+  F074:021D  c7060c240000   mov word ptr [0x240c], 0               ; link_ring_write
 loc_F074_0223:
-  F074:0223  ff060e24       inc word ptr [0x240e]
+  F074:0223  ff060e24       inc word ptr [0x240e]                  ; link_ring_count
   F074:0227  1f             pop ds
   F074:0228  8be5           mov sp, bp
   F074:022A  5d             pop bp
   F074:022B  cb             retf 
 
 ; ---------------- link_poll   linear F096C
+; main loop: puts the bytes from NM12 together to messages
 ; called from F000:020F
 link_poll:
   F074:022C  55             push bp
@@ -1416,7 +1454,7 @@ link_poll:
   F074:0233  b84000         mov ax, 0x40
   F074:0236  8ed8           mov ds, ax
   F074:0238  0e             push cs
-  F074:0239  e8a1fe         call sub_F074_00DD
+  F074:0239  e8a1fe         call link_bytes_waiting
   F074:023C  8946fa         mov word ptr [bp - 6], ax
   F074:023F  0bc0           or ax, ax
   F074:0241  7503           jne loc_F074_0246
@@ -1429,59 +1467,59 @@ loc_F074_024E:
   F074:0251  16             push ss
   F074:0252  50             push ax
   F074:0253  0e             push cs
-  F074:0254  e895fe         call sub_F074_00EC
+  F074:0254  e895fe         call link_get_byte
   F074:0257  83c404         add sp, 4
   F074:025A  3c01           cmp al, 1
   F074:025C  7403           je loc_F074_0261
   F074:025E  e98b00         jmp loc_F074_02EC
 loc_F074_0261:
-  F074:0261  833e340000     cmp word ptr [0x34], 0
+  F074:0261  833e340000     cmp word ptr [0x34], 0                 ; link_state
   F074:0266  7508           jne loc_F074_0270
   F074:0268  807eff40       cmp byte ptr [bp - 1], 0x40
   F074:026C  746f           je loc_F074_02DD
   F074:026E  eb7c           jmp loc_F074_02EC
 loc_F074_0270:
-  F074:0270  833e340004     cmp word ptr [0x34], 4
+  F074:0270  833e340004     cmp word ptr [0x34], 4                 ; link_state
   F074:0275  751f           jne loc_F074_0296
-  F074:0277  8b1e3400       mov bx, word ptr [0x34]
+  F074:0277  8b1e3400       mov bx, word ptr [0x34]                ; link_state
   F074:027B  8a46ff         mov al, byte ptr [bp - 1]
-  F074:027E  88870a1c       mov byte ptr [bx + 0x1c0a], al
+  F074:027E  88870a1c       mov byte ptr [bx + 0x1c0a], al         ; link_message_buffer
   F074:0282  a00e1c         mov al, byte ptr [0x1c0e]
   F074:0285  8ae0           mov ah, al
   F074:0287  2ac0           sub al, al
   F074:0289  8a0e0d1c       mov cl, byte ptr [0x1c0d]
   F074:028D  2aed           sub ch, ch
   F074:028F  0bc1           or ax, cx
-  F074:0291  a33600         mov word ptr [0x36], ax
+  F074:0291  a33600         mov word ptr [0x36], ax                ; link_bytes_left
   F074:0294  eb52           jmp loc_F074_02E8
 loc_F074_0296:
-  F074:0296  833e340005     cmp word ptr [0x34], 5
+  F074:0296  833e340005     cmp word ptr [0x34], 5                 ; link_state
   F074:029B  7c40           jl loc_F074_02DD
-  F074:029D  833e360000     cmp word ptr [0x36], 0
+  F074:029D  833e360000     cmp word ptr [0x36], 0                 ; link_bytes_left
   F074:02A2  7508           jne loc_F074_02AC
-  F074:02A4  c70634000000   mov word ptr [0x34], 0
+  F074:02A4  c70634000000   mov word ptr [0x34], 0                 ; link_state
   F074:02AA  eb40           jmp loc_F074_02EC
 loc_F074_02AC:
-  F074:02AC  ff0e3600       dec word ptr [0x36]
-  F074:02B0  833e360000     cmp word ptr [0x36], 0
+  F074:02AC  ff0e3600       dec word ptr [0x36]                    ; link_bytes_left
+  F074:02B0  833e360000     cmp word ptr [0x36], 0                 ; link_bytes_left
   F074:02B5  7526           jne loc_F074_02DD
-  F074:02B7  8b1e3400       mov bx, word ptr [0x34]
+  F074:02B7  8b1e3400       mov bx, word ptr [0x34]                ; link_state
   F074:02BB  8a46ff         mov al, byte ptr [bp - 1]
-  F074:02BE  88870a1c       mov byte ptr [bx + 0x1c0a], al
-  F074:02C2  c70634000000   mov word ptr [0x34], 0
-  F074:02C8  c70636000000   mov word ptr [0x36], 0
-  F074:02CE  b80a1c         mov ax, 0x1c0a
+  F074:02BE  88870a1c       mov byte ptr [bx + 0x1c0a], al         ; link_message_buffer
+  F074:02C2  c70634000000   mov word ptr [0x34], 0                 ; link_state
+  F074:02C8  c70636000000   mov word ptr [0x36], 0                 ; link_bytes_left
+  F074:02CE  b80a1c         mov ax, 0x1c0a                         ; link_message_buffer
   F074:02D1  1e             push ds
   F074:02D2  50             push ax
   F074:02D3  9a5a0fc4f0     lcall link_message
   F074:02D8  83c404         add sp, 4
   F074:02DB  eb0f           jmp loc_F074_02EC
 loc_F074_02DD:
-  F074:02DD  8b1e3400       mov bx, word ptr [0x34]
+  F074:02DD  8b1e3400       mov bx, word ptr [0x34]                ; link_state
   F074:02E1  8a46ff         mov al, byte ptr [bp - 1]
-  F074:02E4  88870a1c       mov byte ptr [bx + 0x1c0a], al
+  F074:02E4  88870a1c       mov byte ptr [bx + 0x1c0a], al         ; link_message_buffer
 loc_F074_02E8:
-  F074:02E8  ff063400       inc word ptr [0x34]
+  F074:02E8  ff063400       inc word ptr [0x34]                    ; link_state
 loc_F074_02EC:
   F074:02EC  ff46fc         inc word ptr [bp - 4]
 loc_F074_02EF:
@@ -1495,9 +1533,10 @@ loc_F074_02FA:
   F074:02FD  5d             pop bp
   F074:02FE  cb             retf 
 
-; ---------------- sub_F074_02FF   linear F0A3F
+; ---------------- link_try_connect   linear F0A3F
+; sends 00, waits for the answer of the link
 ; called from F074:03FD
-sub_F074_02FF:
+link_try_connect:
   F074:02FF  55             push bp
   F074:0300  8bec           mov bp, sp
   F074:0302  83ec06         sub sp, 6
@@ -1507,12 +1546,12 @@ sub_F074_02FF:
   F074:030B  fa             cli 
   F074:030C  b80d00         mov ax, 0xd
   F074:030F  ba0603         mov dx, 0x306
-  F074:0312  ee             out dx, al                             ; port 0306 = 0D
+  F074:0312  ee             out dx, al                             ; port 0306 nm12_control = 0D
   F074:0313  c746fe0000     mov word ptr [bp - 2], 0
   F074:0318  eb6f           jmp loc_F074_0389
   F0A5A  .data 90                                               .
 loc_F074_031B:
-  F074:031B  b83f00         mov ax, 0x3f                           ; 'Write'
+  F074:031B  b83f00         mov ax, 0x3f                           ; text_write_00, 'Write'
   F074:031E  1e             push ds
   F074:031F  50             push ax
   F074:0320  0e             push cs
@@ -1524,9 +1563,9 @@ loc_F074_031B:
   F074:032C  83c406         add sp, 6
   F074:032F  2bc0           sub ax, ax
   F074:0331  ba0003         mov dx, 0x300
-  F074:0334  ee             out dx, al                             ; port 0300 = 00
+  F074:0334  ee             out dx, al                             ; port 0300 nm12_data = 00
   F074:0335  ba0403         mov dx, 0x304
-  F074:0338  ec             in al, dx                              ; port 0304
+  F074:0338  ec             in al, dx                              ; port 0304 nm12_status
   F074:0339  a808           test al, 8
   F074:033B  7403           je loc_F074_0340
   F074:033D  eb47           jmp loc_F074_0386
@@ -1542,7 +1581,7 @@ loc_F074_034C:
   F074:0355  44             inc sp
   F074:0356  44             inc sp
   F074:0357  ba0403         mov dx, 0x304
-  F074:035A  ec             in al, dx                              ; port 0304
+  F074:035A  ec             in al, dx                              ; port 0304 nm12_status
   F074:035B  a808           test al, 8
   F074:035D  7407           je loc_F074_0366
   F074:035F  c746fa0100     mov word ptr [bp - 6], 1
@@ -1560,7 +1599,7 @@ loc_F074_0370:
 loc_F074_0379:
   F074:0379  b80c00         mov ax, 0xc
   F074:037C  ba0603         mov dx, 0x306
-  F074:037F  ee             out dx, al                             ; port 0306 = 0C
+  F074:037F  ee             out dx, al                             ; port 0306 nm12_control = 0C
   F074:0380  fb             sti 
   F074:0381  2bc0           sub ax, ax
   F074:0383  eb27           jmp loc_F074_03AC
@@ -1574,11 +1613,11 @@ loc_F074_0389:
 loc_F074_0391:
   F074:0391  b80c00         mov ax, 0xc
   F074:0394  ba0603         mov dx, 0x306
-  F074:0397  ee             out dx, al                             ; port 0306 = 0C
+  F074:0397  ee             out dx, al                             ; port 0306 nm12_control = 0C
   F074:0398  fb             sti 
   F074:0399  b80600         mov ax, 6
   F074:039C  50             push ax
-  F074:039D  b83800         mov ax, 0x38
+  F074:039D  b83800         mov ax, 0x38                           ; link_hello
   F074:03A0  1e             push ds
   F074:03A1  50             push ax
   F074:03A2  0e             push cs
@@ -1591,9 +1630,10 @@ loc_F074_03AC:
   F074:03AF  5d             pop bp
   F074:03B0  cb             retf 
 
-; ---------------- sub_F074_03B1   linear F0AF1
+; ---------------- link_connect   linear F0AF1
+; up to 16 tries at power-on, only on the 5900 family
 ; called from F000:01D8
-sub_F074_03B1:
+link_connect:
   F074:03B1  55             push bp
   F074:03B2  8bec           mov bp, sp
   F074:03B4  4c             dec sp
@@ -1624,10 +1664,10 @@ sub_F074_03B1:
   F074:03FA  eb2f           jmp loc_F074_042B
 loc_F074_03FC:
   F074:03FC  0e             push cs
-  F074:03FD  e8fffe         call sub_F074_02FF
+  F074:03FD  e8fffe         call link_try_connect
   F074:0400  3c01           cmp al, 1
   F074:0402  7519           jne loc_F074_041D
-  F074:0404  b84500         mov ax, 0x45
+  F074:0404  b84500         mov ax, 0x45                           ; text_link_ok
   F074:0407  1e             push ds
   F074:0408  50             push ax
   F074:0409  0e             push cs
@@ -1649,7 +1689,7 @@ loc_F074_041D:
 loc_F074_042B:
   F074:042B  837efe10       cmp word ptr [bp - 2], 0x10
   F074:042F  7ccb           jl loc_F074_03FC
-  F074:0431  b84800         mov ax, 0x48
+  F074:0431  b84800         mov ax, 0x48                           ; text_link_failed
   F074:0434  1e             push ds
   F074:0435  50             push ax
   F074:0436  0e             push cs
@@ -1667,6 +1707,7 @@ loc_F074_0447:
   F074:044B  cb             retf 
 
 ; ---------------- debug_putc   linear F0B8C
+; one character to NM2, only if switch 8 of S1 is OFF
 ; called from F000:01A2, F036:0410, F036:042B, F036:0433, F074:0329, F074:0412, F074:043F, F074:04B9, F0C4:0B27, F0C4:0B30, F0C4:0E9B, F8F3:00C1 and 2 more
 debug_putc:
   F074:044C  55             push bp
@@ -1682,13 +1723,13 @@ debug_putc:
   F074:045E  3d8000         cmp ax, 0x80
   F074:0461  752d           jne loc_F074_0490
   F074:0463  ba4201         mov dx, 0x142
-  F074:0466  ec             in al, dx                              ; port 0142
+  F074:0466  ec             in al, dx                              ; port 0142 debug_control
   F074:0467  a801           test al, 1
   F074:0469  740c           je loc_F074_0477
 loc_F074_046B:
   F074:046B  8a4606         mov al, byte ptr [bp + 6]
   F074:046E  ba4001         mov dx, 0x140
-  F074:0471  ee             out dx, al                             ; port 0140
+  F074:0471  ee             out dx, al                             ; port 0140 debug_data
   F074:0472  b80100         mov ax, 1
   F074:0475  eb1b           jmp loc_F074_0492
 loc_F074_0477:
@@ -1696,7 +1737,7 @@ loc_F074_0477:
   F074:047C  eb0b           jmp loc_F074_0489
 loc_F074_047E:
   F074:047E  ba4201         mov dx, 0x142
-  F074:0481  ec             in al, dx                              ; port 0142
+  F074:0481  ec             in al, dx                              ; port 0142 debug_control
   F074:0482  a801           test al, 1
   F074:0484  75e5           jne loc_F074_046B
   F074:0486  ff46fe         inc word ptr [bp - 2]
@@ -1712,6 +1753,7 @@ loc_F074_0492:
   F074:0496  cb             retf 
 
 ; ---------------- debug_puts   linear F0BD7
+; text to NM2
 ; called from F000:0199, F074:0321, F074:040A, F074:0437, F0C4:0B15, F0C4:0E8F, F8F3:00B8, F931:0238, F931:024F, F931:0259, F931:0273, F931:027D and 2 more
 debug_puts:
   F074:0497  55             push bp
@@ -1755,36 +1797,38 @@ loc_F074_04DE:
   F074:04E1  5d             pop bp
   F074:04E2  cb             retf 
 
-; ---------------- sub_F074_04E3   linear F0C23
+; ---------------- set_link_pending   linear F0C23
+; 1 = an FA command waits for the link
 ; called from F0C4:0E7B, F264:04F4
-sub_F074_04E3:
+set_link_pending:
   F074:04E3  55             push bp
   F074:04E4  8bec           mov bp, sp
   F074:04E6  1e             push ds
   F074:04E7  b84000         mov ax, 0x40
   F074:04EA  8ed8           mov ds, ax
   F074:04EC  8b4606         mov ax, word ptr [bp + 6]
-  F074:04EF  a31024         mov word ptr [0x2410], ax
+  F074:04EF  a31024         mov word ptr [0x2410], ax              ; link_pending
   F074:04F2  1f             pop ds
   F074:04F3  5d             pop bp
   F074:04F4  cb             retf 
 
-; ---------------- sub_F074_04F5   linear F0C35
+; ---------------- get_link_pending   linear F0C35
 ; called from F0C4:0E6B
-sub_F074_04F5:
+get_link_pending:
   F074:04F5  55             push bp
   F074:04F6  8bec           mov bp, sp
   F074:04F8  1e             push ds
   F074:04F9  b84000         mov ax, 0x40
   F074:04FC  8ed8           mov ds, ax
-  F074:04FE  a11024         mov ax, word ptr [0x2410]
+  F074:04FE  a11024         mov ax, word ptr [0x2410]              ; link_pending
   F074:0501  1f             pop ds
   F074:0502  5d             pop bp
   F074:0503  cb             retf 
 
-; ---------------- sub_F0C4_0004   linear F0C44
+; ---------------- link_msg_04FE_status   linear F0C44
+; link status bits into registers C2 and 03
 ; called from F0C4:12B8
-sub_F0C4_0004:
+link_msg_04FE_status:
   F0C4:0004  55             push bp
   F0C4:0005  8bec           mov bp, sp
   F0C4:0007  1e             push ds
@@ -1794,27 +1838,28 @@ sub_F0C4_0004:
   F0C4:0010  268a4705       mov al, byte ptr es:[bx + 5]
   F0C4:0014  250100         and ax, 1
   F0C4:0017  50             push ax
-  F0C4:0018  9a600875f9     lcall sub_F975_0860
+  F0C4:0018  9a600875f9     lcall set_reg_C2_EsitfStatus
   F0C4:001D  c45e06         les bx, ptr [bp + 6]
   F0C4:0020  26f6470540     test byte ptr es:[bx + 5], 0x40
   F0C4:0025  7409           je loc_F0C4_0030
-  F0C4:0027  9a490175f9     lcall sub_F975_0149
+  F0C4:0027  9a490175f9     lcall get_reg_03_EvacAtt
   F0C4:002C  0c04           or al, 4
   F0C4:002E  eb08           jmp loc_F0C4_0038
 loc_F0C4_0030:
-  F0C4:0030  9a490175f9     lcall sub_F975_0149
+  F0C4:0030  9a490175f9     lcall get_reg_03_EvacAtt
   F0C4:0035  25fb00         and ax, 0xfb
 loc_F0C4_0038:
   F0C4:0038  50             push ax
-  F0C4:0039  9a2d0175f9     lcall sub_F975_012D
+  F0C4:0039  9a2d0175f9     lcall set_reg_03_EvacAtt
   F0C4:003E  83c404         add sp, 4
   F0C4:0041  1f             pop ds
   F0C4:0042  5d             pop bp
   F0C4:0043  cb             retf 
 
-; ---------------- sub_F0C4_0044   linear F0C84
+; ---------------- link_msg_0F01_version   linear F0C84
+; version texts of the boards behind the link
 ; called from F0C4:119F
-sub_F0C4_0044:
+link_msg_0F01_version:
   F0C4:0044  55             push bp
   F0C4:0045  8bec           mov bp, sp
   F0C4:0047  83ec38         sub sp, 0x38
@@ -1831,7 +1876,7 @@ sub_F0C4_0044:
   F0C4:005B  07             pop es
   F0C4:005C  b91800         mov cx, 0x18
   F0C4:005F  f3a5           rep movsw word ptr es:[di], word ptr [si]
-  F0C4:0061  9a000000f0     lcall sub_F000_0000
+  F0C4:0061  9a000000f0     lcall version_table_ptr
   F0C4:0066  8946f8         mov word ptr [bp - 8], ax
   F0C4:0069  8956fa         mov word ptr [bp - 6], dx
   F0C4:006C  c45e06         les bx, ptr [bp + 6]
@@ -1853,7 +1898,7 @@ loc_F0C4_008C:
 loc_F0C4_008F:
   F0C4:008F  b80800         mov ax, 8
   F0C4:0092  50             push ax
-  F0C4:0093  b88200         mov ax, 0x82                           ; '1st     '
+  F0C4:0093  b88200         mov ax, 0x82                           ; link_board_names, '1st     '
   F0C4:0096  1e             push ds
   F0C4:0097  50             push ax
   F0C4:0098  8b46f8         mov ax, word ptr [bp - 8]
@@ -2045,7 +2090,7 @@ loc_F0C4_026A:
   F0C4:0281  051400         add ax, 0x14
   F0C4:0284  52             push dx
   F0C4:0285  50             push ax
-  F0C4:0286  9a1403f7fa     lcall sub_FAF7_0314
+  F0C4:0286  9a1403f7fa     lcall strncmp
   F0C4:028B  83c40a         add sp, 0xa
   F0C4:028E  0bc0           or ax, ax
   F0C4:0290  7409           je loc_F0C4_029B
@@ -2095,9 +2140,10 @@ loc_F0C4_02F3:
   F0C4:02F8  5d             pop bp
   F0C4:02F9  cb             retf 
 
-; ---------------- sub_F0C4_02FA   linear F0F3A
+; ---------------- link_msg_0444_events   linear F0F3A
+; keys and events of the link
 ; called from F0C4:11CC
-sub_F0C4_02FA:
+link_msg_0444_events:
   F0C4:02FA  55             push bp
   F0C4:02FB  8bec           mov bp, sp
   F0C4:02FD  1e             push ds
@@ -2133,13 +2179,13 @@ loc_F0C4_0340:
   F0C4:0340  2bc0           sub ax, ax
 loc_F0C4_0342:
   F0C4:0342  50             push ax
-  F0C4:0343  9aa40075f9     lcall sub_F975_00A4
+  F0C4:0343  9aa40075f9     lcall set_vacuum_mode
   F0C4:0348  e9d900         jmp loc_F0C4_0424
 loc_F0C4_034B:
   F0C4:034B  b80100         mov ax, 1
   F0C4:034E  ebf2           jmp loc_F0C4_0342
 loc_F0C4_0350:
-  F0C4:0350  833e4e0001     cmp word ptr [0x4e], 1
+  F0C4:0350  833e4e0001     cmp word ptr [0x4e], 1                 ; link_operator_flag
   F0C4:0355  7403           je loc_F0C4_035A
   F0C4:0357  e9cc00         jmp loc_F0C4_0426
 loc_F0C4_035A:
@@ -2152,7 +2198,7 @@ loc_F0C4_035D:
   F0C4:0367  83c404         add sp, 4
   F0C4:036A  e9b900         jmp loc_F0C4_0426
 loc_F0C4_036D:
-  F0C4:036D  833e4e0001     cmp word ptr [0x4e], 1
+  F0C4:036D  833e4e0001     cmp word ptr [0x4e], 1                 ; link_operator_flag
   F0C4:0372  7403           je loc_F0C4_0377
   F0C4:0374  e9af00         jmp loc_F0C4_0426
 loc_F0C4_0377:
@@ -2161,40 +2207,40 @@ loc_F0C4_0377:
 loc_F0C4_037C:
   F0C4:037C  2bc0           sub ax, ax
   F0C4:037E  50             push ax
-  F0C4:037F  9a070075f9     lcall sub_F975_0007
-  F0C4:0384  9a490175f9     lcall sub_F975_0149
+  F0C4:037F  9a070075f9     lcall set_link_hv_ready
+  F0C4:0384  9a490175f9     lcall get_reg_03_EvacAtt
   F0C4:0389  25fe00         and ax, 0xfe
   F0C4:038C  50             push ax
-  F0C4:038D  9a2d0175f9     lcall sub_F975_012D
+  F0C4:038D  9a2d0175f9     lcall set_reg_03_EvacAtt
   F0C4:0392  b80100         mov ax, 1
   F0C4:0395  50             push ax
   F0C4:0396  0e             push cs
-  F0C4:0397  e82c01         call sub_F0C4_04C6
+  F0C4:0397  e82c01         call set_link_up
   F0C4:039A  83c406         add sp, 6
-  F0C4:039D  c7064e000000   mov word ptr [0x4e], 0
+  F0C4:039D  c7064e000000   mov word ptr [0x4e], 0                 ; link_operator_flag
   F0C4:03A3  e98000         jmp loc_F0C4_0426
 loc_F0C4_03A6:
   F0C4:03A6  b80100         mov ax, 1
   F0C4:03A9  50             push ax
-  F0C4:03AA  9a070075f9     lcall sub_F975_0007
-  F0C4:03AF  9a490175f9     lcall sub_F975_0149
+  F0C4:03AA  9a070075f9     lcall set_link_hv_ready
+  F0C4:03AF  9a490175f9     lcall get_reg_03_EvacAtt
   F0C4:03B4  0c01           or al, 1
   F0C4:03B6  50             push ax
-  F0C4:03B7  9a2d0175f9     lcall sub_F975_012D
+  F0C4:03B7  9a2d0175f9     lcall set_reg_03_EvacAtt
   F0C4:03BC  b80100         mov ax, 1
   F0C4:03BF  50             push ax
   F0C4:03C0  0e             push cs
-  F0C4:03C1  e80201         call sub_F0C4_04C6
+  F0C4:03C1  e80201         call set_link_up
   F0C4:03C4  83c406         add sp, 6
-  F0C4:03C7  c7064e000100   mov word ptr [0x4e], 1
+  F0C4:03C7  c7064e000100   mov word ptr [0x4e], 1                 ; link_operator_flag
   F0C4:03CD  eb57           jmp loc_F0C4_0426
 loc_F0C4_03CF:
   F0C4:03CF  2bc0           sub ax, ax
   F0C4:03D1  50             push ax
-  F0C4:03D2  9a580175f9     lcall sub_F975_0158
+  F0C4:03D2  9a580175f9     lcall set_reg_0E_VentMode
   F0C4:03D7  44             inc sp
   F0C4:03D8  44             inc sp
-  F0C4:03D9  9a190075f9     lcall sub_F975_0019
+  F0C4:03D9  9a190075f9     lcall get_link_hv_ready
   F0C4:03DE  3d0100         cmp ax, 1
   F0C4:03E1  7543           jne loc_F0C4_0426
   F0C4:03E3  b82243         mov ax, 0x4322
@@ -2202,22 +2248,22 @@ loc_F0C4_03CF:
 loc_F0C4_03E8:
   F0C4:03E8  b80100         mov ax, 1
   F0C4:03EB  50             push ax
-  F0C4:03EC  9a580175f9     lcall sub_F975_0158
+  F0C4:03EC  9a580175f9     lcall set_reg_0E_VentMode
   F0C4:03F1  44             inc sp
   F0C4:03F2  44             inc sp
-  F0C4:03F3  9a190075f9     lcall sub_F975_0019
+  F0C4:03F3  9a190075f9     lcall get_link_hv_ready
   F0C4:03F8  3d0100         cmp ax, 1
   F0C4:03FB  7529           jne loc_F0C4_0426
   F0C4:03FD  b82443         mov ax, 0x4324
   F0C4:0400  eb1c           jmp loc_F0C4_041E
 loc_F0C4_0402:
-  F0C4:0402  9a190075f9     lcall sub_F975_0019
+  F0C4:0402  9a190075f9     lcall get_link_hv_ready
   F0C4:0407  3d0100         cmp ax, 1
   F0C4:040A  751a           jne loc_F0C4_0426
   F0C4:040C  b81143         mov ax, 0x4311
   F0C4:040F  eb0d           jmp loc_F0C4_041E
 loc_F0C4_0411:
-  F0C4:0411  9a190075f9     lcall sub_F975_0019
+  F0C4:0411  9a190075f9     lcall get_link_hv_ready
   F0C4:0416  3d0100         cmp ax, 1
   F0C4:0419  750b           jne loc_F0C4_0426
   F0C4:041B  b81043         mov ax, 0x4310
@@ -2233,9 +2279,10 @@ loc_F0C4_0426:
   F0C4:0428  5d             pop bp
   F0C4:0429  cb             retf 
 
-; ---------------- sub_F0C4_042A   linear F106A
+; ---------------- link_msg_041A   linear F106A
+; UHV and stage type
 ; called from F0C4:11E6
-sub_F0C4_042A:
+link_msg_041A:
   F0C4:042A  55             push bp
   F0C4:042B  8bec           mov bp, sp
   F0C4:042D  4c             dec sp
@@ -2267,7 +2314,7 @@ loc_F0C4_0469:
   F0C4:0469  2bc0           sub ax, ax
 loc_F0C4_046B:
   F0C4:046B  50             push ax
-  F0C4:046C  9ab90975f9     lcall sub_F975_09B9
+  F0C4:046C  9ab90975f9     lcall set_reg_EA_VT3
   F0C4:0471  eb1d           jmp loc_F0C4_0490
 loc_F0C4_0473:
   F0C4:0473  b80100         mov ax, 1
@@ -2275,7 +2322,7 @@ loc_F0C4_0473:
 loc_F0C4_0478:
   F0C4:0478  2bc0           sub ax, ax
   F0C4:047A  50             push ax
-  F0C4:047B  9a610a75f9     lcall sub_F975_0A61
+  F0C4:047B  9a610a75f9     lcall set_reg_F6_EvacPermission
   F0C4:0480  eb0e           jmp loc_F0C4_0490
 loc_F0C4_0482:
   F0C4:0482  b80900         mov ax, 9
@@ -2284,7 +2331,7 @@ loc_F0C4_0487:
   F0C4:0487  b80a00         mov ax, 0xa
 loc_F0C4_048A:
   F0C4:048A  50             push ax
-  F0C4:048B  9a110175f9     lcall sub_F975_0111
+  F0C4:048B  9a110175f9     lcall set_reg_02_EvacErr
 loc_F0C4_0490:
   F0C4:0490  44             inc sp
   F0C4:0491  44             inc sp
@@ -2294,9 +2341,10 @@ loc_F0C4_0492:
   F0C4:0495  5d             pop bp
   F0C4:0496  cb             retf 
 
-; ---------------- sub_F0C4_0497   linear F10D7
+; ---------------- link_msg_2402_vt1   linear F10D7
+; register E9
 ; called from F0C4:11F3
-sub_F0C4_0497:
+link_msg_2402_vt1:
   F0C4:0497  55             push bp
   F0C4:0498  8bec           mov bp, sp
   F0C4:049A  1e             push ds
@@ -2314,7 +2362,7 @@ loc_F0C4_04AE:
   F0C4:04B8  b80100         mov ax, 1
 loc_F0C4_04BB:
   F0C4:04BB  50             push ax
-  F0C4:04BC  9a810975f9     lcall sub_F975_0981
+  F0C4:04BC  9a810975f9     lcall set_reg_19_FilaMode
   F0C4:04C1  44             inc sp
   F0C4:04C2  44             inc sp
 loc_F0C4_04C3:
@@ -2322,36 +2370,38 @@ loc_F0C4_04C3:
   F0C4:04C4  5d             pop bp
   F0C4:04C5  cb             retf 
 
-; ---------------- sub_F0C4_04C6   linear F1106
+; ---------------- set_link_up   linear F1106
+; 1 = the link has reported once
 ; called from F0C4:0397, F0C4:03C1
-sub_F0C4_04C6:
+set_link_up:
   F0C4:04C6  55             push bp
   F0C4:04C7  8bec           mov bp, sp
   F0C4:04C9  1e             push ds
   F0C4:04CA  b84000         mov ax, 0x40
   F0C4:04CD  8ed8           mov ds, ax
   F0C4:04CF  8b4606         mov ax, word ptr [bp + 6]
-  F0C4:04D2  a35000         mov word ptr [0x50], ax
+  F0C4:04D2  a35000         mov word ptr [0x50], ax                ; link_is_up
   F0C4:04D5  1f             pop ds
   F0C4:04D6  5d             pop bp
   F0C4:04D7  cb             retf 
 
-; ---------------- sub_F0C4_04D8   linear F1118
+; ---------------- get_link_up   linear F1118
 ; called from F264:0D08
-sub_F0C4_04D8:
+get_link_up:
   F0C4:04D8  55             push bp
   F0C4:04D9  8bec           mov bp, sp
   F0C4:04DB  1e             push ds
   F0C4:04DC  b84000         mov ax, 0x40
   F0C4:04DF  8ed8           mov ds, ax
-  F0C4:04E1  a15000         mov ax, word ptr [0x50]
+  F0C4:04E1  a15000         mov ax, word ptr [0x50]                ; link_is_up
   F0C4:04E4  1f             pop ds
   F0C4:04E5  5d             pop bp
   F0C4:04E6  cb             retf 
 
-; ---------------- sub_F0C4_04E7   linear F1127
+; ---------------- link_msg_000A_events   linear F1127
+; stage events E0 to E4 for command D1
 ; called from F0C4:1160
-sub_F0C4_04E7:
+link_msg_000A_events:
   F0C4:04E7  55             push bp
   F0C4:04E8  8bec           mov bp, sp
   F0C4:04EA  1e             push ds
@@ -2375,7 +2425,7 @@ loc_F0C4_0505:
   F0C4:0512  .dw loc_F0C4_0570   ; 3
   F0C4:0514  .dw loc_F0C4_058E   ; 4
 loc_F0C4_0516:
-  F0C4:0516  c606f42901     mov byte ptr [0x29f4], 1
+  F0C4:0516  c606f42901     mov byte ptr [0x29f4], 1               ; link_events
   F0C4:051B  c606f529e0     mov byte ptr [0x29f5], 0xe0
   F0C4:0520  b80400         mov ax, 4
   F0C4:0523  50             push ax
@@ -2443,9 +2493,10 @@ loc_F0C4_05B4:
   F0C4:05B5  5d             pop bp
   F0C4:05B6  cb             retf 
 
-; ---------------- sub_F0C4_05B7   linear F11F7
+; ---------------- link_msg_02_vacuum_state   linear F11F7
+; register 01
 ; called from F0C4:108C
-sub_F0C4_05B7:
+link_msg_02_vacuum_state:
   F0C4:05B7  55             push bp
   F0C4:05B8  8bec           mov bp, sp
   F0C4:05BA  1e             push ds
@@ -2476,7 +2527,7 @@ loc_F0C4_05F3:
   F0C4:05F3  b80100         mov ax, 1
 loc_F0C4_05F6:
   F0C4:05F6  50             push ax
-  F0C4:05F7  9a280075f9     lcall sub_F975_0028
+  F0C4:05F7  9a280075f9     lcall set_reg_01_EvacSeq
   F0C4:05FC  eb4d           jmp loc_F0C4_064B
 loc_F0C4_05FE:
   F0C4:05FE  b80200         mov ax, 2
@@ -2515,7 +2566,7 @@ loc_F0C4_0638:
   F0C4:0642  b80100         mov ax, 1
 loc_F0C4_0645:
   F0C4:0645  50             push ax
-  F0C4:0646  9a650275f9     lcall sub_F975_0265
+  F0C4:0646  9a650275f9     lcall set_reg_16_FilaLamp
 loc_F0C4_064B:
   F0C4:064B  44             inc sp
   F0C4:064C  44             inc sp
@@ -2524,9 +2575,10 @@ loc_F0C4_064D:
   F0C4:064E  5d             pop bp
   F0C4:064F  cb             retf 
 
-; ---------------- sub_F0C4_0650   linear F1290
+; ---------------- link_msg_0E00_vacuum_error   linear F1290
+; register 02
 ; called from F0C4:117A
-sub_F0C4_0650:
+link_msg_0E00_vacuum_error:
   F0C4:0650  55             push bp
   F0C4:0651  8bec           mov bp, sp
   F0C4:0653  1e             push ds
@@ -2599,7 +2651,7 @@ loc_F0C4_06CF:
   F0C4:06E3  b8a600         mov ax, 0xa6
 loc_F0C4_06E6:
   F0C4:06E6  50             push ax
-  F0C4:06E7  9a110175f9     lcall sub_F975_0111
+  F0C4:06E7  9a110175f9     lcall set_reg_02_EvacErr
   F0C4:06EC  44             inc sp
   F0C4:06ED  44             inc sp
 loc_F0C4_06EE:
@@ -2608,9 +2660,10 @@ loc_F0C4_06EE:
   F0C4:06F0  5d             pop bp
   F0C4:06F1  cb             retf 
 
-; ---------------- sub_F0C4_06F2   linear F1332
+; ---------------- link_msg_0416   linear F1332
+; registers 03 and 0F
 ; called from F0C4:1229
-sub_F0C4_06F2:
+link_msg_0416:
   F0C4:06F2  55             push bp
   F0C4:06F3  8bec           mov bp, sp
   F0C4:06F5  1e             push ds
@@ -2628,14 +2681,14 @@ loc_F0C4_070E:
   F0C4:070E  c45e06         les bx, ptr [bp + 6]
   F0C4:0711  26807f0600     cmp byte ptr es:[bx + 6], 0
   F0C4:0716  7510           jne loc_F0C4_0728
-  F0C4:0718  9a490175f9     lcall sub_F975_0149
+  F0C4:0718  9a490175f9     lcall get_reg_03_EvacAtt
   F0C4:071D  25fd00         and ax, 0xfd
 loc_F0C4_0720:
   F0C4:0720  50             push ax
-  F0C4:0721  9a2d0175f9     lcall sub_F975_012D
+  F0C4:0721  9a2d0175f9     lcall set_reg_03_EvacAtt
   F0C4:0726  eb31           jmp loc_F0C4_0759
 loc_F0C4_0728:
-  F0C4:0728  9a490175f9     lcall sub_F975_0149
+  F0C4:0728  9a490175f9     lcall get_reg_03_EvacAtt
   F0C4:072D  0c02           or al, 2
   F0C4:072F  ebef           jmp loc_F0C4_0720
 loc_F0C4_0731:
@@ -2657,7 +2710,7 @@ loc_F0C4_074D:
   F0C4:0750  a92bc0         test ax, 0xc02b
 loc_F0C4_0753:
   F0C4:0753  50             push ax
-  F0C4:0754  9a880075f9     lcall sub_F975_0088
+  F0C4:0754  9a880075f9     lcall set_reg_0F_AlcSeq
 loc_F0C4_0759:
   F0C4:0759  44             inc sp
   F0C4:075A  44             inc sp
@@ -2666,9 +2719,10 @@ loc_F0C4_075B:
   F0C4:075C  5d             pop bp
   F0C4:075D  cb             retf 
 
-; ---------------- sub_F0C4_075E   linear F139E
+; ---------------- link_msg_09_pcd   linear F139E
+; register F3
 ; called from F0C4:10C0
-sub_F0C4_075E:
+link_msg_09_pcd:
   F0C4:075E  55             push bp
   F0C4:075F  8bec           mov bp, sp
   F0C4:0761  1e             push ds
@@ -2694,7 +2748,7 @@ loc_F0C4_0787:
   F0C4:0787  b80100         mov ax, 1
 loc_F0C4_078A:
   F0C4:078A  50             push ax
-  F0C4:078B  9af00775f9     lcall sub_F975_07F0
+  F0C4:078B  9af00775f9     lcall set_reg_F2_PcdMode
   F0C4:0790  44             inc sp
   F0C4:0791  44             inc sp
 loc_F0C4_0792:
@@ -2702,9 +2756,10 @@ loc_F0C4_0792:
   F0C4:0793  5d             pop bp
   F0C4:0794  cb             retf 
 
-; ---------------- sub_F0C4_0795   linear F13D5
+; ---------------- link_msg_0A_holder   linear F13D5
+; register E7
 ; called from F0C4:10CC
-sub_F0C4_0795:
+link_msg_0A_holder:
   F0C4:0795  55             push bp
   F0C4:0796  8bec           mov bp, sp
   F0C4:0798  1e             push ds
@@ -2722,7 +2777,7 @@ loc_F0C4_07B1:
   F0C4:07B1  b80100         mov ax, 1
   F0C4:07B4  a92bc0         test ax, 0xc02b
   F0C4:07B7  50             push ax
-  F0C4:07B8  9a050071f9     lcall sub_F971_0005
+  F0C4:07B8  9a050071f9     lcall set_holder
   F0C4:07BD  44             inc sp
   F0C4:07BE  44             inc sp
 loc_F0C4_07BF:
@@ -2730,9 +2785,10 @@ loc_F0C4_07BF:
   F0C4:07C0  5d             pop bp
   F0C4:07C1  cb             retf 
 
-; ---------------- sub_F0C4_07C2   linear F1402
+; ---------------- link_msg_0008_magnification   linear F1402
+; looks the value up in the table of 160 magnifications
 ; called from F0C4:1146
-sub_F0C4_07C2:
+link_msg_0008_magnification:
   F0C4:07C2  55             push bp
   F0C4:07C3  8bec           mov bp, sp
   F0C4:07C5  81ec8802       sub sp, 0x288
@@ -2783,7 +2839,7 @@ loc_F0C4_0829:
 loc_F0C4_0832:
   F0C4:0832  99             cdq 
   F0C4:0833  8d5efa         lea bx, [bp - 6]
-  F0C4:0836  9aab00f7fa     lcall sub_FAF7_00AB
+  F0C4:0836  9aab00f7fa     lcall lmul_in_place
 loc_F0C4_083B:
   F0C4:083B  b8e093         mov ax, 0x93e0
   F0C4:083E  ba0400         mov dx, 4
@@ -2812,7 +2868,7 @@ loc_F0C4_0876:
   F0C4:087B  7cdd           jl loc_F0C4_085A
 loc_F0C4_087D:
   F0C4:087D  ff76fe         push word ptr [bp - 2]
-  F0C4:0880  9a490575f9     lcall sub_F975_0549
+  F0C4:0880  9a490575f9     lcall set_reg_50_Mag
   F0C4:0885  44             inc sp
   F0C4:0886  44             inc sp
   F0C4:0887  5f             pop di
@@ -2822,9 +2878,10 @@ loc_F0C4_087D:
   F0C4:088C  5d             pop bp
   F0C4:088D  cb             retf 
 
-; ---------------- sub_F0C4_088E   linear F14CE
+; ---------------- link_msg_0009_accv   linear F14CE
+; looks the value up in the table of 55 voltages
 ; called from F0C4:1153
-sub_F0C4_088E:
+link_msg_0009_accv:
   F0C4:088E  55             push bp
   F0C4:088F  8bec           mov bp, sp
   F0C4:0891  81ece200       sub sp, 0xe2
@@ -2883,7 +2940,7 @@ loc_F0C4_08F5:
   F0C4:090D  1bd1           sbb dx, cx
   F0C4:090F  7ce1           jl loc_F0C4_08F2
   F0C4:0911  ff76fe         push word ptr [bp - 2]
-  F0C4:0914  9aac0175f9     lcall sub_F975_01AC
+  F0C4:0914  9aac0175f9     lcall set_reg_11_Accv
   F0C4:0919  44             inc sp
   F0C4:091A  44             inc sp
   F0C4:091B  5f             pop di
@@ -2893,9 +2950,10 @@ loc_F0C4_08F5:
   F0C4:0920  5d             pop bp
   F0C4:0921  cb             retf 
 
-; ---------------- sub_F0C4_0922   linear F1562
+; ---------------- link_msg_0803_meter   linear F1562
+; exposure meter bars from the link
 ; called from F0C4:1192
-sub_F0C4_0922:
+link_msg_0803_meter:
   F0C4:0922  55             push bp
   F0C4:0923  8bec           mov bp, sp
   F0C4:0925  4c             dec sp
@@ -2983,7 +3041,7 @@ loc_F0C4_09CB:
   F0C4:09E3  7d04           jge loc_F0C4_09E9
   F0C4:09E5  c646fef8       mov byte ptr [bp - 2], 0xf8
 loc_F0C4_09E9:
-  F0C4:09E9  9a6600e7f6     lcall sub_F6E7_0066
+  F0C4:09E9  9a6600e7f6     lcall is_meter_on
   F0C4:09EE  0bc0           or ax, ax
   F0C4:09F0  7412           je loc_F0C4_0A04
   F0C4:09F2  8a46fe         mov al, byte ptr [bp - 2]
@@ -3000,9 +3058,10 @@ loc_F0C4_0A04:
   F0C4:0A07  5d             pop bp
   F0C4:0A08  cb             retf 
 
-; ---------------- sub_F0C4_0A09   linear F1649
+; ---------------- link_msg_0A40_esitf_error   linear F1649
+; register C6: 24, 25, 26, 13 become 13, 14, 15, 16, others count from 1
 ; called from F0C4:11D9
-sub_F0C4_0A09:
+link_msg_0A40_esitf_error:
   F0C4:0A09  55             push bp
   F0C4:0A0A  8bec           mov bp, sp
   F0C4:0A0C  1e             push ds
@@ -3037,16 +3096,16 @@ loc_F0C4_0A4E:
   F0C4:0A55  2ae4           sub ah, ah
 loc_F0C4_0A57:
   F0C4:0A57  50             push ax
-  F0C4:0A58  9a240975f9     lcall sub_F975_0924
+  F0C4:0A58  9a240975f9     lcall set_reg_E7_holder
   F0C4:0A5D  44             inc sp
   F0C4:0A5E  44             inc sp
-  F0C4:0A5F  9a400975f9     lcall sub_F975_0940
+  F0C4:0A5F  9a400975f9     lcall get_reg_E7_holder
   F0C4:0A64  3d0e00         cmp ax, 0xe
   F0C4:0A67  730e           jae loc_F0C4_0A77
-  F0C4:0A69  9a400975f9     lcall sub_F975_0940
+  F0C4:0A69  9a400975f9     lcall get_reg_E7_holder
   F0C4:0A6E  48             dec ax
   F0C4:0A6F  50             push ax
-  F0C4:0A70  9a240975f9     lcall sub_F975_0924
+  F0C4:0A70  9a240975f9     lcall set_reg_E7_holder
   F0C4:0A75  44             inc sp
   F0C4:0A76  44             inc sp
 loc_F0C4_0A77:
@@ -3054,9 +3113,10 @@ loc_F0C4_0A77:
   F0C4:0A78  5d             pop bp
   F0C4:0A79  cb             retf 
 
-; ---------------- sub_F0C4_0A7A   linear F16BA
+; ---------------- link_msg_0462_vent_lock   linear F16BA
+; registers F0 and F1
 ; called from F0C4:129E
-sub_F0C4_0A7A:
+link_msg_0462_vent_lock:
   F0C4:0A7A  55             push bp
   F0C4:0A7B  8bec           mov bp, sp
   F0C4:0A7D  1e             push ds
@@ -3069,7 +3129,7 @@ sub_F0C4_0A7A:
   F0C4:0A90  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:0A94  2ae4           sub ah, ah
   F0C4:0A96  50             push ax
-  F0C4:0A97  9a280875f9     lcall sub_F975_0828
+  F0C4:0A97  9a280875f9     lcall set_reg_F0_VsitfStatus
   F0C4:0A9C  eb32           jmp loc_F0C4_0AD0
 loc_F0C4_0A9E:
   F0C4:0A9E  26807f0502     cmp byte ptr es:[bx + 5], 2
@@ -3078,7 +3138,7 @@ loc_F0C4_0A9E:
   F0C4:0AA8  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:0AAC  2ae4           sub ah, ah
   F0C4:0AAE  50             push ax
-  F0C4:0AAF  9a440875f9     lcall sub_F975_0844
+  F0C4:0AAF  9a440875f9     lcall set_reg_F1_VentLockMode
   F0C4:0AB4  eb1a           jmp loc_F0C4_0AD0
 loc_F0C4_0AB6:
   F0C4:0AB6  26807f0503     cmp byte ptr es:[bx + 5], 3
@@ -3088,7 +3148,7 @@ loc_F0C4_0AB6:
   F0C4:0AC5  750b           jne loc_F0C4_0AD2
   F0C4:0AC7  b80600         mov ax, 6
   F0C4:0ACA  50             push ax
-  F0C4:0ACB  9a110175f9     lcall sub_F975_0111
+  F0C4:0ACB  9a110175f9     lcall set_reg_02_EvacErr
 loc_F0C4_0AD0:
   F0C4:0AD0  44             inc sp
   F0C4:0AD1  44             inc sp
@@ -3097,9 +3157,10 @@ loc_F0C4_0AD2:
   F0C4:0AD3  5d             pop bp
   F0C4:0AD4  cb             retf 
 
-; ---------------- sub_F0C4_0AD5   linear F1715
+; ---------------- link_msg_0460_esitf   linear F1715
+; registers C2 to C5
 ; called from F0C4:12AB
-sub_F0C4_0AD5:
+link_msg_0460_esitf:
   F0C4:0AD5  55             push bp
   F0C4:0AD6  8bec           mov bp, sp
   F0C4:0AD8  1e             push ds
@@ -3112,7 +3173,7 @@ sub_F0C4_0AD5:
   F0C4:0AEB  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:0AEF  2ae4           sub ah, ah
   F0C4:0AF1  50             push ax
-  F0C4:0AF2  9a600875f9     lcall sub_F975_0860
+  F0C4:0AF2  9a600875f9     lcall set_reg_C2_EsitfStatus
   F0C4:0AF7  e98500         jmp loc_F0C4_0B7F
 loc_F0C4_0AFA:
   F0C4:0AFA  26807f0502     cmp byte ptr es:[bx + 5], 2
@@ -3121,8 +3182,8 @@ loc_F0C4_0AFA:
   F0C4:0B04  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:0B08  2ae4           sub ah, ah
   F0C4:0B0A  50             push ax
-  F0C4:0B0B  9a7c0875f9     lcall sub_F975_087C
-  F0C4:0B10  b8af00         mov ax, 0xaf                           ; 'ESITF EXT '
+  F0C4:0B0B  9a7c0875f9     lcall set_reg_C3_EsitfExt
+  F0C4:0B10  b8af00         mov ax, 0xaf                           ; text_esitf_ext, 'ESITF EXT '
   F0C4:0B13  1e             push ds
   F0C4:0B14  50             push ax
   F0C4:0B15  9a970474f0     lcall debug_puts
@@ -3155,7 +3216,7 @@ loc_F0C4_0B52:
   F0C4:0B60  250700         and ax, 7
   F0C4:0B63  48             dec ax
   F0C4:0B64  50             push ax
-  F0C4:0B65  9a980875f9     lcall sub_F975_0898
+  F0C4:0B65  9a980875f9     lcall set_reg_C4_EsitfCh
   F0C4:0B6A  44             inc sp
   F0C4:0B6B  44             inc sp
   F0C4:0B6C  c45e06         les bx, ptr [bp + 6]
@@ -3164,7 +3225,7 @@ loc_F0C4_0B52:
   F0C4:0B75  b104           mov cl, 4
   F0C4:0B77  d3f8           sar ax, cl
   F0C4:0B79  50             push ax
-  F0C4:0B7A  9ab40875f9     lcall sub_F975_08B4
+  F0C4:0B7A  9ab40875f9     lcall set_reg_C5_EsitfPort
 loc_F0C4_0B7F:
   F0C4:0B7F  44             inc sp
   F0C4:0B80  44             inc sp
@@ -3173,9 +3234,10 @@ loc_F0C4_0B81:
   F0C4:0B82  5d             pop bp
   F0C4:0B83  cb             retf 
 
-; ---------------- sub_F0C4_0B84   linear F17C4
+; ---------------- link_msg_0022_signal   linear F17C4
+; chosen signal
 ; called from F0C4:116D
-sub_F0C4_0B84:
+link_msg_0022_signal:
   F0C4:0B84  55             push bp
   F0C4:0B85  8bec           mov bp, sp
   F0C4:0B87  1e             push ds
@@ -3260,9 +3322,10 @@ loc_F0C4_0C13:
   F0C4:0C14  5d             pop bp
   F0C4:0C15  cb             retf 
 
-; ---------------- sub_F0C4_0C16   linear F1856
+; ---------------- link_msg_0813_auto_key   linear F1856
+; starts an automatic function from the link
 ; called from F0C4:121C
-sub_F0C4_0C16:
+link_msg_0813_auto_key:
   F0C4:0C16  55             push bp
   F0C4:0C17  8bec           mov bp, sp
   F0C4:0C19  1e             push ds
@@ -3274,36 +3337,36 @@ sub_F0C4_0C16:
   F0C4:0C29  26807f062e     cmp byte ptr es:[bx + 6], 0x2e
   F0C4:0C2E  7506           jne loc_F0C4_0C36
   F0C4:0C30  0e             push cs
-  F0C4:0C31  e83300         call sub_F0C4_0C67
+  F0C4:0C31  e83300         call link_start_auto_1
   F0C4:0C34  eb2e           jmp loc_F0C4_0C64
 loc_F0C4_0C36:
   F0C4:0C36  c45e06         les bx, ptr [bp + 6]
   F0C4:0C39  26807f0620     cmp byte ptr es:[bx + 6], 0x20
   F0C4:0C3E  7506           jne loc_F0C4_0C46
   F0C4:0C40  0e             push cs
-  F0C4:0C41  e85300         call sub_F0C4_0C97
+  F0C4:0C41  e85300         call link_start_auto_2
   F0C4:0C44  eb1e           jmp loc_F0C4_0C64
 loc_F0C4_0C46:
   F0C4:0C46  c45e06         les bx, ptr [bp + 6]
   F0C4:0C49  26807f0621     cmp byte ptr es:[bx + 6], 0x21
   F0C4:0C4E  7506           jne loc_F0C4_0C56
   F0C4:0C50  0e             push cs
-  F0C4:0C51  e87300         call sub_F0C4_0CC7
+  F0C4:0C51  e87300         call link_start_auto_3
   F0C4:0C54  eb0e           jmp loc_F0C4_0C64
 loc_F0C4_0C56:
   F0C4:0C56  c45e06         les bx, ptr [bp + 6]
   F0C4:0C59  26807f0645     cmp byte ptr es:[bx + 6], 0x45
   F0C4:0C5E  7504           jne loc_F0C4_0C64
   F0C4:0C60  0e             push cs
-  F0C4:0C61  e89300         call sub_F0C4_0CF7
+  F0C4:0C61  e89300         call link_start_auto_4
 loc_F0C4_0C64:
   F0C4:0C64  1f             pop ds
   F0C4:0C65  5d             pop bp
   F0C4:0C66  cb             retf 
 
-; ---------------- sub_F0C4_0C67   linear F18A7
+; ---------------- link_start_auto_1   linear F18A7
 ; called from F0C4:0C31, F264:0740
-sub_F0C4_0C67:
+link_start_auto_1:
   F0C4:0C67  55             push bp
   F0C4:0C68  8bec           mov bp, sp
   F0C4:0C6A  1e             push ds
@@ -3314,19 +3377,19 @@ sub_F0C4_0C67:
   F0C4:0C74  9aa20ecbf4     lcall port320_bit7
   F0C4:0C79  b8d500         mov ax, 0xd5
   F0C4:0C7C  50             push ax
-  F0C4:0C7D  9a2a02f3f8     lcall sub_F8F3_022A
+  F0C4:0C7D  9a2a02f3f8     lcall set_auto_scan_timer_2
   F0C4:0C82  b80153         mov ax, 0x5301
   F0C4:0C85  50             push ax
   F0C4:0C86  9a0a00e3fa     lcall bus_send_2
   F0C4:0C8B  83c406         add sp, 6
-  F0C4:0C8E  c70612240100   mov word ptr [0x2412], 1
+  F0C4:0C8E  c70612240100   mov word ptr [0x2412], 1               ; link_auto_kind
   F0C4:0C94  1f             pop ds
   F0C4:0C95  5d             pop bp
   F0C4:0C96  cb             retf 
 
-; ---------------- sub_F0C4_0C97   linear F18D7
+; ---------------- link_start_auto_2   linear F18D7
 ; called from F0C4:0C41, F264:0773
-sub_F0C4_0C97:
+link_start_auto_2:
   F0C4:0C97  55             push bp
   F0C4:0C98  8bec           mov bp, sp
   F0C4:0C9A  1e             push ds
@@ -3337,19 +3400,19 @@ sub_F0C4_0C97:
   F0C4:0CA4  9aa20ecbf4     lcall port320_bit7
   F0C4:0CA9  b8d500         mov ax, 0xd5
   F0C4:0CAC  50             push ax
-  F0C4:0CAD  9a2a02f3f8     lcall sub_F8F3_022A
+  F0C4:0CAD  9a2a02f3f8     lcall set_auto_scan_timer_2
   F0C4:0CB2  b80154         mov ax, 0x5401
   F0C4:0CB5  50             push ax
   F0C4:0CB6  9a0a00e3fa     lcall bus_send_2
   F0C4:0CBB  83c406         add sp, 6
-  F0C4:0CBE  c70612240200   mov word ptr [0x2412], 2
+  F0C4:0CBE  c70612240200   mov word ptr [0x2412], 2               ; link_auto_kind
   F0C4:0CC4  1f             pop ds
   F0C4:0CC5  5d             pop bp
   F0C4:0CC6  cb             retf 
 
-; ---------------- sub_F0C4_0CC7   linear F1907
+; ---------------- link_start_auto_3   linear F1907
 ; called from F0C4:0C51, F264:078F
-sub_F0C4_0CC7:
+link_start_auto_3:
   F0C4:0CC7  55             push bp
   F0C4:0CC8  8bec           mov bp, sp
   F0C4:0CCA  1e             push ds
@@ -3360,19 +3423,19 @@ sub_F0C4_0CC7:
   F0C4:0CD4  9aa20ecbf4     lcall port320_bit7
   F0C4:0CD9  b8b100         mov ax, 0xb1
   F0C4:0CDC  50             push ax
-  F0C4:0CDD  9a2a02f3f8     lcall sub_F8F3_022A
+  F0C4:0CDD  9a2a02f3f8     lcall set_auto_scan_timer_2
   F0C4:0CE2  b80152         mov ax, 0x5201
   F0C4:0CE5  50             push ax
   F0C4:0CE6  9a0a00e3fa     lcall bus_send_2
   F0C4:0CEB  83c406         add sp, 6
-  F0C4:0CEE  c70612240300   mov word ptr [0x2412], 3
+  F0C4:0CEE  c70612240300   mov word ptr [0x2412], 3               ; link_auto_kind
   F0C4:0CF4  1f             pop ds
   F0C4:0CF5  5d             pop bp
   F0C4:0CF6  cb             retf 
 
-; ---------------- sub_F0C4_0CF7   linear F1937
+; ---------------- link_start_auto_4   linear F1937
 ; called from F0C4:0C61, F264:07B1, F264:07E0, F264:0801
-sub_F0C4_0CF7:
+link_start_auto_4:
   F0C4:0CF7  55             push bp
   F0C4:0CF8  8bec           mov bp, sp
   F0C4:0CFA  1e             push ds
@@ -3383,40 +3446,41 @@ sub_F0C4_0CF7:
   F0C4:0D04  9aa20ecbf4     lcall port320_bit7
   F0C4:0D09  b8b100         mov ax, 0xb1
   F0C4:0D0C  50             push ax
-  F0C4:0D0D  9a2a02f3f8     lcall sub_F8F3_022A
+  F0C4:0D0D  9a2a02f3f8     lcall set_auto_scan_timer_2
   F0C4:0D12  b80141         mov ax, 0x4101
   F0C4:0D15  50             push ax
   F0C4:0D16  9a0a00e3fa     lcall bus_send_2
   F0C4:0D1B  83c406         add sp, 6
-  F0C4:0D1E  c70612240400   mov word ptr [0x2412], 4
+  F0C4:0D1E  c70612240400   mov word ptr [0x2412], 4               ; link_auto_kind
   F0C4:0D24  1f             pop ds
   F0C4:0D25  5d             pop bp
   F0C4:0D26  cb             retf 
 
-; ---------------- sub_F0C4_0D27   linear F1967
+; ---------------- link_auto_finish   linear F1967
+; line scan off and port 320 bit 7 back
 ; called from F0C4:0F53
-sub_F0C4_0D27:
+link_auto_finish:
   F0C4:0D27  55             push bp
   F0C4:0D28  8bec           mov bp, sp
   F0C4:0D2A  1e             push ds
   F0C4:0D2B  b84000         mov ax, 0x40
   F0C4:0D2E  8ed8           mov ds, ax
-  F0C4:0D30  833e122401     cmp word ptr [0x2412], 1
+  F0C4:0D30  833e122401     cmp word ptr [0x2412], 1               ; link_auto_kind
   F0C4:0D35  7505           jne loc_F0C4_0D3C
   F0C4:0D37  b80053         mov ax, 0x5300
   F0C4:0D3A  eb22           jmp loc_F0C4_0D5E
 loc_F0C4_0D3C:
-  F0C4:0D3C  833e122402     cmp word ptr [0x2412], 2
+  F0C4:0D3C  833e122402     cmp word ptr [0x2412], 2               ; link_auto_kind
   F0C4:0D41  7505           jne loc_F0C4_0D48
   F0C4:0D43  b80054         mov ax, 0x5400
   F0C4:0D46  eb16           jmp loc_F0C4_0D5E
 loc_F0C4_0D48:
-  F0C4:0D48  833e122403     cmp word ptr [0x2412], 3
+  F0C4:0D48  833e122403     cmp word ptr [0x2412], 3               ; link_auto_kind
   F0C4:0D4D  7505           jne loc_F0C4_0D54
   F0C4:0D4F  b80052         mov ax, 0x5200
   F0C4:0D52  eb0a           jmp loc_F0C4_0D5E
 loc_F0C4_0D54:
-  F0C4:0D54  833e122404     cmp word ptr [0x2412], 4
+  F0C4:0D54  833e122404     cmp word ptr [0x2412], 4               ; link_auto_kind
   F0C4:0D59  750b           jne loc_F0C4_0D66
   F0C4:0D5B  b80041         mov ax, 0x4100
 loc_F0C4_0D5E:
@@ -3434,9 +3498,10 @@ loc_F0C4_0D66:
   F0C4:0D71  5d             pop bp
   F0C4:0D72  cb             retf 
 
-; ---------------- sub_F0C4_0D73   linear F19B3
+; ---------------- link_msg_10_reply   linear F19B3
+; answers of the link to an automatic function
 ; called from F0C4:10D8
-sub_F0C4_0D73:
+link_msg_10_reply:
   F0C4:0D73  55             push bp
   F0C4:0D74  8bec           mov bp, sp
   F0C4:0D76  1e             push ds
@@ -3473,83 +3538,83 @@ loc_F0C4_0D95:
   F0C4:0DC1  .dw loc_F0C4_0EF8   ; 12, value 6
   F0C4:0DC3  .dw loc_F0C4_0EF8   ; 13, value 7
 loc_F0C4_0DC5:
-  F0C4:0DC5  9a380071f9     lcall sub_F971_0038
+  F0C4:0DC5  9a380071f9     lcall get_link_auto_running
   F0C4:0DCA  0bc0           or ax, ax
   F0C4:0DCC  7503           jne loc_F0C4_0DD1
   F0C4:0DCE  e98501         jmp loc_F0C4_0F56
 loc_F0C4_0DD1:
-  F0C4:0DD1  9a380071f9     lcall sub_F971_0038
+  F0C4:0DD1  9a380071f9     lcall get_link_auto_running
   F0C4:0DD6  3d0100         cmp ax, 1
   F0C4:0DD9  750e           jne loc_F0C4_0DE9
   F0C4:0DDB  b80100         mov ax, 1
   F0C4:0DDE  50             push ax
-  F0C4:0DDF  9ac90675f9     lcall sub_F975_06C9
+  F0C4:0DDF  9ac90675f9     lcall set_reg_92_AFD
 loc_F0C4_0DE4:
   F0C4:0DE4  44             inc sp
   F0C4:0DE5  44             inc sp
   F0C4:0DE6  e96d01         jmp loc_F0C4_0F56
 loc_F0C4_0DE9:
-  F0C4:0DE9  9a380071f9     lcall sub_F971_0038
+  F0C4:0DE9  9a380071f9     lcall get_link_auto_running
   F0C4:0DEE  3d0200         cmp ax, 2
   F0C4:0DF1  750b           jne loc_F0C4_0DFE
   F0C4:0DF3  b80100         mov ax, 1
   F0C4:0DF6  50             push ax
-  F0C4:0DF7  9ae50675f9     lcall sub_F975_06E5
+  F0C4:0DF7  9ae50675f9     lcall set_reg_91_ASD
   F0C4:0DFC  ebe6           jmp loc_F0C4_0DE4
 loc_F0C4_0DFE:
-  F0C4:0DFE  9a380071f9     lcall sub_F971_0038
+  F0C4:0DFE  9a380071f9     lcall get_link_auto_running
   F0C4:0E03  3d0300         cmp ax, 3
   F0C4:0E06  750b           jne loc_F0C4_0E13
   F0C4:0E08  b80100         mov ax, 1
   F0C4:0E0B  50             push ax
-  F0C4:0E0C  9a010775f9     lcall sub_F975_0701
+  F0C4:0E0C  9a010775f9     lcall set_reg_90_ACB
   F0C4:0E11  ebd1           jmp loc_F0C4_0DE4
 loc_F0C4_0E13:
-  F0C4:0E13  9a380071f9     lcall sub_F971_0038
+  F0C4:0E13  9a380071f9     lcall get_link_auto_running
   F0C4:0E18  3d0400         cmp ax, 4
   F0C4:0E1B  750b           jne loc_F0C4_0E28
   F0C4:0E1D  b80100         mov ax, 1
   F0C4:0E20  50             push ax
-  F0C4:0E21  9a1d0775f9     lcall sub_F975_071D
+  F0C4:0E21  9a1d0775f9     lcall set_reg_93_AGC
   F0C4:0E26  ebbc           jmp loc_F0C4_0DE4
 loc_F0C4_0E28:
-  F0C4:0E28  9a380071f9     lcall sub_F971_0038
+  F0C4:0E28  9a380071f9     lcall get_link_auto_running
   F0C4:0E2D  3d0500         cmp ax, 5
   F0C4:0E30  750b           jne loc_F0C4_0E3D
   F0C4:0E32  b80100         mov ax, 1
   F0C4:0E35  50             push ax
-  F0C4:0E36  9a710775f9     lcall sub_F975_0771
+  F0C4:0E36  9a710775f9     lcall set_reg_94_PHOTO_AUTO
   F0C4:0E3B  eba7           jmp loc_F0C4_0DE4
 loc_F0C4_0E3D:
-  F0C4:0E3D  9a380071f9     lcall sub_F971_0038
+  F0C4:0E3D  9a380071f9     lcall get_link_auto_running
   F0C4:0E42  3d0600         cmp ax, 6
   F0C4:0E45  750b           jne loc_F0C4_0E52
   F0C4:0E47  b80100         mov ax, 1
   F0C4:0E4A  50             push ax
-  F0C4:0E4B  9a550775f9     lcall sub_F975_0755
+  F0C4:0E4B  9a550775f9     lcall set_reg_98_AGA
   F0C4:0E50  eb92           jmp loc_F0C4_0DE4
 loc_F0C4_0E52:
-  F0C4:0E52  9a380071f9     lcall sub_F971_0038
+  F0C4:0E52  9a380071f9     lcall get_link_auto_running
   F0C4:0E57  3d0700         cmp ax, 7
   F0C4:0E5A  7403           je loc_F0C4_0E5F
   F0C4:0E5C  e9f700         jmp loc_F0C4_0F56
 loc_F0C4_0E5F:
   F0C4:0E5F  b80100         mov ax, 1
   F0C4:0E62  50             push ax
-  F0C4:0E63  9a390775f9     lcall sub_F975_0739
+  F0C4:0E63  9a390775f9     lcall set_reg_97_AFS
   F0C4:0E68  e979ff         jmp loc_F0C4_0DE4
 loc_F0C4_0E6B:
-  F0C4:0E6B  9af50474f0     lcall sub_F074_04F5
+  F0C4:0E6B  9af50474f0     lcall get_link_pending
   F0C4:0E70  3d0100         cmp ax, 1
   F0C4:0E73  7403           je loc_F0C4_0E78
   F0C4:0E75  e9de00         jmp loc_F0C4_0F56
 loc_F0C4_0E78:
   F0C4:0E78  2bc0           sub ax, ax
   F0C4:0E7A  50             push ax
-  F0C4:0E7B  9ae30474f0     lcall sub_F074_04E3
+  F0C4:0E7B  9ae30474f0     lcall set_link_pending
   F0C4:0E80  9a1801f3f8     lcall report_timer_stop
   F0C4:0E85  9a210117f2     lcall scsi_finish
-  F0C4:0E8A  b8ba00         mov ax, 0xba                           ; 'reply ppi '
+  F0C4:0E8A  b8ba00         mov ax, 0xba                           ; text_reply_ppi, 'reply ppi '
   F0C4:0E8D  1e             push ds
   F0C4:0E8E  50             push ax
   F0C4:0E8F  9a970474f0     lcall debug_puts
@@ -3561,80 +3626,80 @@ loc_F0C4_0E78:
 loc_F0C4_0EA3:
   F0C4:0EA3  2bc0           sub ax, ax
   F0C4:0EA5  50             push ax
-  F0C4:0EA6  9ac90675f9     lcall sub_F975_06C9
+  F0C4:0EA6  9ac90675f9     lcall set_reg_92_AFD
   F0C4:0EAB  e99800         jmp loc_F0C4_0F46
 loc_F0C4_0EAE:
   F0C4:0EAE  2bc0           sub ax, ax
   F0C4:0EB0  50             push ax
-  F0C4:0EB1  9ae50675f9     lcall sub_F975_06E5
+  F0C4:0EB1  9ae50675f9     lcall set_reg_91_ASD
   F0C4:0EB6  e98d00         jmp loc_F0C4_0F46
 loc_F0C4_0EB9:
   F0C4:0EB9  2bc0           sub ax, ax
   F0C4:0EBB  50             push ax
-  F0C4:0EBC  9a010775f9     lcall sub_F975_0701
+  F0C4:0EBC  9a010775f9     lcall set_reg_90_ACB
   F0C4:0EC1  e98200         jmp loc_F0C4_0F46
 loc_F0C4_0EC4:
   F0C4:0EC4  2bc0           sub ax, ax
   F0C4:0EC6  50             push ax
-  F0C4:0EC7  9a1d0775f9     lcall sub_F975_071D
+  F0C4:0EC7  9a1d0775f9     lcall set_reg_93_AGC
   F0C4:0ECC  eb78           jmp loc_F0C4_0F46
 loc_F0C4_0ECE:
   F0C4:0ECE  2bc0           sub ax, ax
   F0C4:0ED0  50             push ax
-  F0C4:0ED1  9a550775f9     lcall sub_F975_0755
+  F0C4:0ED1  9a550775f9     lcall set_reg_98_AGA
   F0C4:0ED6  eb6e           jmp loc_F0C4_0F46
 loc_F0C4_0ED8:
   F0C4:0ED8  2bc0           sub ax, ax
   F0C4:0EDA  50             push ax
-  F0C4:0EDB  9a710775f9     lcall sub_F975_0771
+  F0C4:0EDB  9a710775f9     lcall set_reg_94_PHOTO_AUTO
   F0C4:0EE0  eb64           jmp loc_F0C4_0F46
 loc_F0C4_0EE2:
   F0C4:0EE2  b80100         mov ax, 1
   F0C4:0EE5  50             push ax
-  F0C4:0EE6  9a8d0775f9     lcall sub_F975_078D
+  F0C4:0EE6  9a8d0775f9     lcall set_reg_95_ACCV_AUTO
   F0C4:0EEB  e9f6fe         jmp loc_F0C4_0DE4
 loc_F0C4_0EEE:
   F0C4:0EEE  2bc0           sub ax, ax
   F0C4:0EF0  50             push ax
-  F0C4:0EF1  9a8d0775f9     lcall sub_F975_078D
+  F0C4:0EF1  9a8d0775f9     lcall set_reg_95_ACCV_AUTO
   F0C4:0EF6  eb4e           jmp loc_F0C4_0F46
 loc_F0C4_0EF8:
-  F0C4:0EF8  9a380071f9     lcall sub_F971_0038
+  F0C4:0EF8  9a380071f9     lcall get_link_auto_running
   F0C4:0EFD  3d0100         cmp ax, 1
   F0C4:0F00  74a1           je loc_F0C4_0EA3
-  F0C4:0F02  9a380071f9     lcall sub_F971_0038
+  F0C4:0F02  9a380071f9     lcall get_link_auto_running
   F0C4:0F07  3d0200         cmp ax, 2
   F0C4:0F0A  74a2           je loc_F0C4_0EAE
-  F0C4:0F0C  9a380071f9     lcall sub_F971_0038
+  F0C4:0F0C  9a380071f9     lcall get_link_auto_running
   F0C4:0F11  3d0300         cmp ax, 3
   F0C4:0F14  74a3           je loc_F0C4_0EB9
-  F0C4:0F16  9a380071f9     lcall sub_F971_0038
+  F0C4:0F16  9a380071f9     lcall get_link_auto_running
   F0C4:0F1B  3d0400         cmp ax, 4
   F0C4:0F1E  74a4           je loc_F0C4_0EC4
-  F0C4:0F20  9a380071f9     lcall sub_F971_0038
+  F0C4:0F20  9a380071f9     lcall get_link_auto_running
   F0C4:0F25  3d0500         cmp ax, 5
   F0C4:0F28  74ae           je loc_F0C4_0ED8
-  F0C4:0F2A  9a380071f9     lcall sub_F971_0038
+  F0C4:0F2A  9a380071f9     lcall get_link_auto_running
   F0C4:0F2F  3d0600         cmp ax, 6
   F0C4:0F32  749a           je loc_F0C4_0ECE
-  F0C4:0F34  9a380071f9     lcall sub_F971_0038
+  F0C4:0F34  9a380071f9     lcall get_link_auto_running
   F0C4:0F39  3d0700         cmp ax, 7
   F0C4:0F3C  750a           jne loc_F0C4_0F48
 loc_F0C4_0F3E:
   F0C4:0F3E  2bc0           sub ax, ax
   F0C4:0F40  50             push ax
-  F0C4:0F41  9a390775f9     lcall sub_F975_0739
+  F0C4:0F41  9a390775f9     lcall set_reg_97_AFS
 loc_F0C4_0F46:
   F0C4:0F46  44             inc sp
   F0C4:0F47  44             inc sp
 loc_F0C4_0F48:
   F0C4:0F48  2bc0           sub ax, ax
   F0C4:0F4A  50             push ax
-  F0C4:0F4B  9a260071f9     lcall sub_F971_0026
+  F0C4:0F4B  9a260071f9     lcall set_link_auto_running
   F0C4:0F50  44             inc sp
   F0C4:0F51  44             inc sp
   F0C4:0F52  0e             push cs
-  F0C4:0F53  e8d1fd         call sub_F0C4_0D27
+  F0C4:0F53  e8d1fd         call link_auto_finish
 loc_F0C4_0F56:
   F0C4:0F56  5f             pop di
   F0C4:0F57  1f             pop ds
@@ -3642,6 +3707,7 @@ loc_F0C4_0F56:
   F0C4:0F59  cb             retf 
 
 ; ---------------- link_message   linear F1B9A
+; message from NM12: finds the routine for its number
 ; called from F074:02D3
 link_message:
   F0C4:0F5A  55             push bp
@@ -3748,7 +3814,7 @@ loc_F0C4_1085:
   F0C4:1085  ff7608         push word ptr [bp + 8]
   F0C4:1088  ff7606         push word ptr [bp + 6]
   F0C4:108B  0e             push cs
-  F0C4:108C  e828f5         call sub_F0C4_05B7
+  F0C4:108C  e828f5         call link_msg_02_vacuum_state
 loc_F0C4_108F:
   F0C4:108F  83c404         add sp, 4
   F0C4:1092  e9a204         jmp loc_F0C4_1537
@@ -3757,60 +3823,60 @@ loc_F0C4_1095:
   F0C4:1098  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:109C  2ae4           sub ah, ah
   F0C4:109E  50             push ax
-  F0C4:109F  9aa50575f9     lcall sub_F975_05A5
+  F0C4:109F  9aa50575f9     lcall msg_4E_empty
   F0C4:10A4  e98e04         jmp loc_F0C4_1535
 loc_F0C4_10A7:
   F0C4:10A7  c45e06         les bx, ptr [bp + 6]
   F0C4:10AA  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:10AE  2ae4           sub ah, ah
   F0C4:10B0  50             push ax
-  F0C4:10B1  9a1e0475f9     lcall sub_F975_041E
+  F0C4:10B1  9a1e0475f9     lcall set_reg_37_OLWobb
   F0C4:10B6  e97c04         jmp loc_F0C4_1535
 loc_F0C4_10B9:
   F0C4:10B9  ff7608         push word ptr [bp + 8]
   F0C4:10BC  ff7606         push word ptr [bp + 6]
   F0C4:10BF  0e             push cs
-  F0C4:10C0  e89bf6         call sub_F0C4_075E
+  F0C4:10C0  e89bf6         call link_msg_09_pcd
   F0C4:10C3  ebca           jmp loc_F0C4_108F
 loc_F0C4_10C5:
   F0C4:10C5  ff7608         push word ptr [bp + 8]
   F0C4:10C8  ff7606         push word ptr [bp + 6]
   F0C4:10CB  0e             push cs
-  F0C4:10CC  e8c6f6         call sub_F0C4_0795
+  F0C4:10CC  e8c6f6         call link_msg_0A_holder
   F0C4:10CF  ebbe           jmp loc_F0C4_108F
 loc_F0C4_10D1:
   F0C4:10D1  ff7608         push word ptr [bp + 8]
   F0C4:10D4  ff7606         push word ptr [bp + 6]
   F0C4:10D7  0e             push cs
-  F0C4:10D8  e898fc         call sub_F0C4_0D73
+  F0C4:10D8  e898fc         call link_msg_10_reply
   F0C4:10DB  ebb2           jmp loc_F0C4_108F
 loc_F0C4_10DD:
   F0C4:10DD  c45e06         les bx, ptr [bp + 6]
   F0C4:10E0  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:10E4  2ae4           sub ah, ah
   F0C4:10E6  50             push ax
-  F0C4:10E7  9af10275f9     lcall sub_F975_02F1
+  F0C4:10E7  9af10275f9     lcall set_reg_24_BeamBlank
   F0C4:10EC  e94604         jmp loc_F0C4_1535
 loc_F0C4_10EF:
   F0C4:10EF  c45e06         les bx, ptr [bp + 6]
   F0C4:10F2  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:10F6  2ae4           sub ah, ah
   F0C4:10F8  50             push ax
-  F0C4:10F9  9a020475f9     lcall sub_F975_0402
+  F0C4:10F9  9a020475f9     lcall set_reg_34_OLCL_RESET
   F0C4:10FE  e93404         jmp loc_F0C4_1535
 loc_F0C4_1101:
   F0C4:1101  c45e06         les bx, ptr [bp + 6]
   F0C4:1104  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:1108  2ae4           sub ah, ah
   F0C4:110A  50             push ax
-  F0C4:110B  9a3a0475f9     lcall sub_F975_043A
+  F0C4:110B  9a3a0475f9     lcall set_reg_36_DFC
   F0C4:1110  e92204         jmp loc_F0C4_1535
 loc_F0C4_1113:
   F0C4:1113  c45e06         les bx, ptr [bp + 6]
   F0C4:1116  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:111A  2ae4           sub ah, ah
   F0C4:111C  50             push ax
-  F0C4:111D  9a0d0375f9     lcall sub_F975_030D
+  F0C4:111D  9a0d0375f9     lcall set_reg_25_EmpMode
   F0C4:1122  e91004         jmp loc_F0C4_1535
 loc_F0C4_1125:
   F0C4:1125  c45e06         les bx, ptr [bp + 6]
@@ -3819,7 +3885,7 @@ loc_F0C4_1125:
   F0C4:112F  2bc0           sub ax, ax
 loc_F0C4_1131:
   F0C4:1131  50             push ax
-  F0C4:1132  9a740175f9     lcall sub_F975_0174
+  F0C4:1132  9a740175f9     lcall set_reg_10_HT
   F0C4:1137  e9fb03         jmp loc_F0C4_1535
 loc_F0C4_113A:
   F0C4:113A  b80100         mov ax, 1
@@ -3828,49 +3894,49 @@ loc_F0C4_113F:
   F0C4:113F  ff7608         push word ptr [bp + 8]
   F0C4:1142  ff7606         push word ptr [bp + 6]
   F0C4:1145  0e             push cs
-  F0C4:1146  e879f6         call sub_F0C4_07C2
+  F0C4:1146  e879f6         call link_msg_0008_magnification
   F0C4:1149  e943ff         jmp loc_F0C4_108F
 loc_F0C4_114C:
   F0C4:114C  ff7608         push word ptr [bp + 8]
   F0C4:114F  ff7606         push word ptr [bp + 6]
   F0C4:1152  0e             push cs
-  F0C4:1153  e838f7         call sub_F0C4_088E
+  F0C4:1153  e838f7         call link_msg_0009_accv
   F0C4:1156  e936ff         jmp loc_F0C4_108F
 loc_F0C4_1159:
   F0C4:1159  ff7608         push word ptr [bp + 8]
   F0C4:115C  ff7606         push word ptr [bp + 6]
   F0C4:115F  0e             push cs
-  F0C4:1160  e884f3         call sub_F0C4_04E7
+  F0C4:1160  e884f3         call link_msg_000A_events
   F0C4:1163  e929ff         jmp loc_F0C4_108F
 loc_F0C4_1166:
   F0C4:1166  ff7608         push word ptr [bp + 8]
   F0C4:1169  ff7606         push word ptr [bp + 6]
   F0C4:116C  0e             push cs
-  F0C4:116D  e814fa         call sub_F0C4_0B84
+  F0C4:116D  e814fa         call link_msg_0022_signal
   F0C4:1170  e91cff         jmp loc_F0C4_108F
 loc_F0C4_1173:
   F0C4:1173  ff7608         push word ptr [bp + 8]
   F0C4:1176  ff7606         push word ptr [bp + 6]
   F0C4:1179  0e             push cs
-  F0C4:117A  e8d3f4         call sub_F0C4_0650
+  F0C4:117A  e8d3f4         call link_msg_0E00_vacuum_error
   F0C4:117D  e90fff         jmp loc_F0C4_108F
 loc_F0C4_1180:
   F0C4:1180  2bc0           sub ax, ax
 loc_F0C4_1182:
   F0C4:1182  50             push ax
-  F0C4:1183  9aec0875f9     lcall sub_F975_08EC
+  F0C4:1183  9aec0875f9     lcall set_reg_E5_StgMove
   F0C4:1188  e9aa03         jmp loc_F0C4_1535
 loc_F0C4_118B:
   F0C4:118B  ff7608         push word ptr [bp + 8]
   F0C4:118E  ff7606         push word ptr [bp + 6]
   F0C4:1191  0e             push cs
-  F0C4:1192  e88df7         call sub_F0C4_0922
+  F0C4:1192  e88df7         call link_msg_0803_meter
   F0C4:1195  e9f7fe         jmp loc_F0C4_108F
 loc_F0C4_1198:
   F0C4:1198  ff7608         push word ptr [bp + 8]
   F0C4:119B  ff7606         push word ptr [bp + 6]
   F0C4:119E  0e             push cs
-  F0C4:119F  e8a2ee         call sub_F0C4_0044
+  F0C4:119F  e8a2ee         call link_msg_0F01_version
   F0C4:11A2  e9eafe         jmp loc_F0C4_108F
 loc_F0C4_11A5:
   F0C4:11A5  c45e06         les bx, ptr [bp + 6]
@@ -3883,53 +3949,53 @@ loc_F0C4_11B2:
 loc_F0C4_11B7:
   F0C4:11B7  ff7608         push word ptr [bp + 8]
   F0C4:11BA  ff7606         push word ptr [bp + 6]
-  F0C4:11BD  9a830031f9     lcall sub_F931_0083
+  F0C4:11BD  9a830031f9     lcall link_msg_0F08_lv_picture
   F0C4:11C2  e9cafe         jmp loc_F0C4_108F
 loc_F0C4_11C5:
   F0C4:11C5  ff7608         push word ptr [bp + 8]
   F0C4:11C8  ff7606         push word ptr [bp + 6]
   F0C4:11CB  0e             push cs
-  F0C4:11CC  e82bf1         call sub_F0C4_02FA
+  F0C4:11CC  e82bf1         call link_msg_0444_events
   F0C4:11CF  e9bdfe         jmp loc_F0C4_108F
 loc_F0C4_11D2:
   F0C4:11D2  ff7608         push word ptr [bp + 8]
   F0C4:11D5  ff7606         push word ptr [bp + 6]
   F0C4:11D8  0e             push cs
-  F0C4:11D9  e82df8         call sub_F0C4_0A09
+  F0C4:11D9  e82df8         call link_msg_0A40_esitf_error
   F0C4:11DC  e9b0fe         jmp loc_F0C4_108F
 loc_F0C4_11DF:
   F0C4:11DF  ff7608         push word ptr [bp + 8]
   F0C4:11E2  ff7606         push word ptr [bp + 6]
   F0C4:11E5  0e             push cs
-  F0C4:11E6  e841f2         call sub_F0C4_042A
+  F0C4:11E6  e841f2         call link_msg_041A
   F0C4:11E9  e9a3fe         jmp loc_F0C4_108F
 loc_F0C4_11EC:
   F0C4:11EC  ff7608         push word ptr [bp + 8]
   F0C4:11EF  ff7606         push word ptr [bp + 6]
   F0C4:11F2  0e             push cs
-  F0C4:11F3  e8a1f2         call sub_F0C4_0497
+  F0C4:11F3  e8a1f2         call link_msg_2402_vt1
   F0C4:11F6  e996fe         jmp loc_F0C4_108F
 loc_F0C4_11F9:
   F0C4:11F9  ff7608         push word ptr [bp + 8]
   F0C4:11FC  ff7606         push word ptr [bp + 6]
-  F0C4:11FF  9a060031f9     lcall msg_88_spot_size
+  F0C4:11FF  9a060031f9     lcall link_msg_0080_spot_texts
   F0C4:1204  e988fe         jmp loc_F0C4_108F
 loc_F0C4_1207:
   F0C4:1207  ff7608         push word ptr [bp + 8]
   F0C4:120A  ff7606         push word ptr [bp + 6]
-  F0C4:120D  9ac80131f9     lcall sub_F931_01C8
+  F0C4:120D  9ac80131f9     lcall link_msg_0811_auto_data
   F0C4:1212  e97afe         jmp loc_F0C4_108F
 loc_F0C4_1215:
   F0C4:1215  ff7608         push word ptr [bp + 8]
   F0C4:1218  ff7606         push word ptr [bp + 6]
   F0C4:121B  0e             push cs
-  F0C4:121C  e8f7f9         call sub_F0C4_0C16
+  F0C4:121C  e8f7f9         call link_msg_0813_auto_key
   F0C4:121F  e96dfe         jmp loc_F0C4_108F
 loc_F0C4_1222:
   F0C4:1222  ff7608         push word ptr [bp + 8]
   F0C4:1225  ff7606         push word ptr [bp + 6]
   F0C4:1228  0e             push cs
-  F0C4:1229  e8c6f4         call sub_F0C4_06F2
+  F0C4:1229  e8c6f4         call link_msg_0416
   F0C4:122C  e960fe         jmp loc_F0C4_108F
 loc_F0C4_122F:
   F0C4:122F  c45e06         les bx, ptr [bp + 6]
@@ -3939,7 +4005,7 @@ loc_F0C4_122F:
   F0C4:123E  750c           jne loc_F0C4_124C
   F0C4:1240  b8ff00         mov ax, 0xff
   F0C4:1243  50             push ax
-  F0C4:1244  9a650275f9     lcall sub_F975_0265
+  F0C4:1244  9a650275f9     lcall set_reg_16_FilaLamp
   F0C4:1249  e9e902         jmp loc_F0C4_1535
 loc_F0C4_124C:
   F0C4:124C  c45e06         les bx, ptr [bp + 6]
@@ -3950,7 +4016,7 @@ loc_F0C4_1259:
   F0C4:1259  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:125D  2ae4           sub ah, ah
   F0C4:125F  50             push ax
-  F0C4:1260  9a110275f9     lcall sub_F975_0211
+  F0C4:1260  9a110275f9     lcall set_reg_1A_Fila_D_A
   F0C4:1265  e9cd02         jmp loc_F0C4_1535
 loc_F0C4_1268:
   F0C4:1268  c45e06         les bx, ptr [bp + 6]
@@ -3961,32 +4027,32 @@ loc_F0C4_1275:
   F0C4:1275  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:1279  2ae4           sub ah, ah
   F0C4:127B  50             push ax
-  F0C4:127C  9a080975f9     lcall sub_F975_0908
+  F0C4:127C  9a080975f9     lcall set_reg_E6_StgBacklash_mode
   F0C4:1281  e9b102         jmp loc_F0C4_1535
 loc_F0C4_1284:
   F0C4:1284  c45e06         les bx, ptr [bp + 6]
   F0C4:1287  268a4705       mov al, byte ptr es:[bx + 5]
   F0C4:128B  250f00         and ax, 0xf
   F0C4:128E  50             push ax
-  F0C4:128F  9ad40775f9     lcall sub_F975_07D4
+  F0C4:128F  9ad40775f9     lcall set_reg_F3_PcdStatus
   F0C4:1294  e99e02         jmp loc_F0C4_1535
 loc_F0C4_1297:
   F0C4:1297  ff7608         push word ptr [bp + 8]
   F0C4:129A  ff7606         push word ptr [bp + 6]
   F0C4:129D  0e             push cs
-  F0C4:129E  e8d9f7         call sub_F0C4_0A7A
+  F0C4:129E  e8d9f7         call link_msg_0462_vent_lock
   F0C4:12A1  e9ebfd         jmp loc_F0C4_108F
 loc_F0C4_12A4:
   F0C4:12A4  ff7608         push word ptr [bp + 8]
   F0C4:12A7  ff7606         push word ptr [bp + 6]
   F0C4:12AA  0e             push cs
-  F0C4:12AB  e827f8         call sub_F0C4_0AD5
+  F0C4:12AB  e827f8         call link_msg_0460_esitf
   F0C4:12AE  e9defd         jmp loc_F0C4_108F
 loc_F0C4_12B1:
   F0C4:12B1  ff7608         push word ptr [bp + 8]
   F0C4:12B4  ff7606         push word ptr [bp + 6]
   F0C4:12B7  0e             push cs
-  F0C4:12B8  e849ed         call sub_F0C4_0004
+  F0C4:12B8  e849ed         call link_msg_04FE_status
   F0C4:12BB  e9d1fd         jmp loc_F0C4_108F
 loc_F0C4_12BE:
   F0C4:12BE  c45e06         les bx, ptr [bp + 6]
@@ -3997,28 +4063,28 @@ loc_F0C4_12CB:
   F0C4:12CB  268a4707       mov al, byte ptr es:[bx + 7]
   F0C4:12CF  2ae4           sub ah, ah
   F0C4:12D1  50             push ax
-  F0C4:12D2  9a2d0275f9     lcall sub_F975_022D
+  F0C4:12D2  9a2d0275f9     lcall set_reg_13_GunBiasC
   F0C4:12D7  44             inc sp
   F0C4:12D8  44             inc sp
   F0C4:12D9  c45e06         les bx, ptr [bp + 6]
   F0C4:12DC  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:12E0  2ae4           sub ah, ah
   F0C4:12E2  50             push ax
-  F0C4:12E3  9a490275f9     lcall sub_F975_0249
+  F0C4:12E3  9a490275f9     lcall set_reg_14_GunBiasF
   F0C4:12E8  e94a02         jmp loc_F0C4_1535
 loc_F0C4_12EB:
   F0C4:12EB  c45e06         les bx, ptr [bp + 6]
   F0C4:12EE  268a4705       mov al, byte ptr es:[bx + 5]
   F0C4:12F2  2ae4           sub ah, ah
   F0C4:12F4  50             push ax
-  F0C4:12F5  9a210675f9     lcall sub_F975_0621
+  F0C4:12F5  9a210675f9     lcall set_reg_1B_CollectorVoltage
   F0C4:12FA  e93802         jmp loc_F0C4_1535
 loc_F0C4_12FD:
   F0C4:12FD  c45e06         les bx, ptr [bp + 6]
   F0C4:1300  268a4705       mov al, byte ptr es:[bx + 5]
   F0C4:1304  2ae4           sub ah, ah
   F0C4:1306  50             push ax
-  F0C4:1307  9a900175f9     lcall sub_F975_0190
+  F0C4:1307  9a900175f9     lcall set_reg_15_LoadCurr
   F0C4:130C  e92602         jmp loc_F0C4_1535
 loc_F0C4_130F:
   F0C4:130F  c45e06         les bx, ptr [bp + 6]
@@ -4030,7 +4096,7 @@ loc_F0C4_130F:
   F0C4:1321  2aed           sub ch, ch
   F0C4:1323  0bc1           or ax, cx
   F0C4:1325  50             push ax
-  F0C4:1326  9a820375f9     lcall sub_F975_0382
+  F0C4:1326  9a820375f9     lcall set_reg_32_OLC
   F0C4:132B  c45e06         les bx, ptr [bp + 6]
   F0C4:132E  268a4708       mov al, byte ptr es:[bx + 8]
   F0C4:1332  8ae0           mov ah, al
@@ -4040,7 +4106,7 @@ loc_F0C4_130F:
   F0C4:133D  2aed           sub ch, ch
   F0C4:133F  0bc1           or ax, cx
   F0C4:1341  50             push ax
-  F0C4:1342  9a9e0375f9     lcall sub_F975_039E
+  F0C4:1342  9a9e0375f9     lcall set_reg_33_OLF
   F0C4:1347  83c404         add sp, 4
   F0C4:134A  c45e06         les bx, ptr [bp + 6]
   F0C4:134D  268a470a       mov al, byte ptr es:[bx + 0xa]
@@ -4052,7 +4118,7 @@ loc_F0C4_135C:
   F0C4:135C  2aed           sub ch, ch
   F0C4:135E  0bc1           or ax, cx
   F0C4:1360  50             push ax
-  F0C4:1361  9aba0375f9     lcall sub_F975_03BA
+  F0C4:1361  9aba0375f9     lcall set_reg_38_WD
   F0C4:1366  e9cc01         jmp loc_F0C4_1535
 loc_F0C4_1369:
   F0C4:1369  c45e06         les bx, ptr [bp + 6]
@@ -4064,7 +4130,7 @@ loc_F0C4_1369:
   F0C4:137B  2aed           sub ch, ch
   F0C4:137D  0bc1           or ax, cx
   F0C4:137F  50             push ax
-  F0C4:1380  9a560475f9     lcall sub_F975_0456
+  F0C4:1380  9a560475f9     lcall set_reg_35_DFCLevel
   F0C4:1385  e9ad01         jmp loc_F0C4_1535
 loc_F0C4_1388:
   F0C4:1388  c45e06         les bx, ptr [bp + 6]
@@ -4084,7 +4150,7 @@ loc_F0C4_139C:
   F0C4:13AE  2aed           sub ch, ch
   F0C4:13B0  0bc1           or ax, cx
   F0C4:13B2  50             push ax
-  F0C4:13B3  9a720475f9     lcall sub_F975_0472
+  F0C4:13B3  9a720475f9     lcall set_reg_40_StigX
   F0C4:13B8  44             inc sp
   F0C4:13B9  44             inc sp
   F0C4:13BA  c45e06         les bx, ptr [bp + 6]
@@ -4096,7 +4162,7 @@ loc_F0C4_139C:
   F0C4:13CC  2aed           sub ch, ch
   F0C4:13CE  0bc1           or ax, cx
   F0C4:13D0  50             push ax
-  F0C4:13D1  9a8e0475f9     lcall sub_F975_048E
+  F0C4:13D1  9a8e0475f9     lcall set_reg_41_StigY
   F0C4:13D6  e95c01         jmp loc_F0C4_1535
 loc_F0C4_13D9:
   F0C4:13D9  c45e06         les bx, ptr [bp + 6]
@@ -4108,7 +4174,7 @@ loc_F0C4_13D9:
   F0C4:13EB  2aed           sub ch, ch
   F0C4:13ED  0bc1           or ax, cx
   F0C4:13EF  50             push ax
-  F0C4:13F0  9a3d0675f9     lcall sub_F975_063D
+  F0C4:13F0  9a3d0675f9     lcall set_reg_80_Cont
   F0C4:13F5  e93d01         jmp loc_F0C4_1535
 loc_F0C4_13F8:
   F0C4:13F8  c45e06         les bx, ptr [bp + 6]
@@ -4120,7 +4186,7 @@ loc_F0C4_13F8:
   F0C4:140A  2aed           sub ch, ch
   F0C4:140C  0bc1           or ax, cx
   F0C4:140E  50             push ax
-  F0C4:140F  9a590675f9     lcall sub_F975_0659
+  F0C4:140F  9a590675f9     lcall set_reg_81_Brt
   F0C4:1414  e91e01         jmp loc_F0C4_1535
 loc_F0C4_1417:
   F0C4:1417  c45e06         les bx, ptr [bp + 6]
@@ -4132,37 +4198,37 @@ loc_F0C4_1417:
   F0C4:1429  2aed           sub ch, ch
   F0C4:142B  0bc1           or ax, cx
   F0C4:142D  50             push ax
-  F0C4:142E  9ab10575f9     lcall sub_F975_05B1
+  F0C4:142E  9ab10575f9     lcall set_reg_52
   F0C4:1433  e9ff00         jmp loc_F0C4_1535
 loc_F0C4_1436:
   F0C4:1436  c45e06         les bx, ptr [bp + 6]
   F0C4:1439  268a4707       mov al, byte ptr es:[bx + 7]
   F0C4:143D  2ae4           sub ah, ah
   F0C4:143F  50             push ax
-  F0C4:1440  9a810275f9     lcall sub_F975_0281
+  F0C4:1440  9a810275f9     lcall set_reg_20_GunAlinXT
   F0C4:1445  c45e06         les bx, ptr [bp + 6]
   F0C4:1448  268a4705       mov al, byte ptr es:[bx + 5]
   F0C4:144C  2ae4           sub ah, ah
   F0C4:144E  50             push ax
-  F0C4:144F  9a9d0275f9     lcall sub_F975_029D
+  F0C4:144F  9a9d0275f9     lcall set_reg_22_GunAlinXS
   F0C4:1454  c45e06         les bx, ptr [bp + 6]
   F0C4:1457  268a4708       mov al, byte ptr es:[bx + 8]
   F0C4:145B  2ae4           sub ah, ah
   F0C4:145D  50             push ax
-  F0C4:145E  9ab90275f9     lcall sub_F975_02B9
+  F0C4:145E  9ab90275f9     lcall set_reg_21_GunAlinYT
   F0C4:1463  83c406         add sp, 6
   F0C4:1466  c45e06         les bx, ptr [bp + 6]
   F0C4:1469  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:146D  2ae4           sub ah, ah
   F0C4:146F  50             push ax
-  F0C4:1470  9ad50275f9     lcall sub_F975_02D5
+  F0C4:1470  9ad50275f9     lcall set_reg_23_GunAlinYS
   F0C4:1475  e9bd00         jmp loc_F0C4_1535
 loc_F0C4_1478:
   F0C4:1478  c45e06         les bx, ptr [bp + 6]
   F0C4:147B  268a4705       mov al, byte ptr es:[bx + 5]
   F0C4:147F  2ae4           sub ah, ah
   F0C4:1481  50             push ax
-  F0C4:1482  9af50175f9     lcall sub_F975_01F5
+  F0C4:1482  9af50175f9     lcall set_reg_12_Fila
   F0C4:1487  e9ab00         jmp loc_F0C4_1535
 loc_F0C4_148A:
   F0C4:148A  c45e06         les bx, ptr [bp + 6]
@@ -4175,7 +4241,7 @@ loc_F0C4_148A:
   F0C4:149E  0bc1           or ax, cx
   F0C4:14A0  058f02         add ax, 0x28f
   F0C4:14A3  50             push ax
-  F0C4:14A4  9ae90575f9     lcall sub_F975_05E9
+  F0C4:14A4  9ae90575f9     lcall set_reg_60_FineShiftX
   F0C4:14A9  44             inc sp
   F0C4:14AA  44             inc sp
   F0C4:14AB  c45e06         les bx, ptr [bp + 6]
@@ -4188,14 +4254,14 @@ loc_F0C4_148A:
   F0C4:14BF  0bc1           or ax, cx
   F0C4:14C1  058f02         add ax, 0x28f
   F0C4:14C4  50             push ax
-  F0C4:14C5  9a050675f9     lcall sub_F975_0605
+  F0C4:14C5  9a050675f9     lcall set_reg_61_FineShiftY
   F0C4:14CA  eb69           jmp loc_F0C4_1535
 loc_F0C4_14CC:
   F0C4:14CC  c45e06         les bx, ptr [bp + 6]
   F0C4:14CF  268a4706       mov al, byte ptr es:[bx + 6]
   F0C4:14D3  2ae4           sub ah, ah
   F0C4:14D5  50             push ax
-  F0C4:14D6  9aad0675f9     lcall sub_F975_06AD
+  F0C4:14D6  9aad0675f9     lcall set_reg_84_ShadowLevel
   F0C4:14DB  eb58           jmp loc_F0C4_1535
 loc_F0C4_14DD:
   F0C4:14DD  c45e06         les bx, ptr [bp + 6]
@@ -4207,7 +4273,7 @@ loc_F0C4_14DD:
   F0C4:14EF  2aed           sub ch, ch
   F0C4:14F1  0bc1           or ax, cx
   F0C4:14F3  50             push ax
-  F0C4:14F4  9a380375f9     lcall sub_F975_0338
+  F0C4:14F4  9a380375f9     lcall set_reg_30_CL
   F0C4:14F9  eb3a           jmp loc_F0C4_1535
 loc_F0C4_14FB:
   F0C4:14FB  c45e06         les bx, ptr [bp + 6]
@@ -4219,7 +4285,7 @@ loc_F0C4_14FB:
   F0C4:150D  2aed           sub ch, ch
   F0C4:150F  0bc1           or ax, cx
   F0C4:1511  50             push ax
-  F0C4:1512  9acd0575f9     lcall sub_F975_05CD
+  F0C4:1512  9acd0575f9     lcall set_reg_70_AfcCurr
   F0C4:1517  eb1c           jmp loc_F0C4_1535
 loc_F0C4_1519:
   F0C4:1519  c45e06         les bx, ptr [bp + 6]
@@ -4231,7 +4297,7 @@ loc_F0C4_1519:
   F0C4:152B  2aed           sub ch, ch
   F0C4:152D  0bc1           or ax, cx
   F0C4:152F  50             push ax
-  F0C4:1530  9a750675f9     lcall sub_F975_0675
+  F0C4:1530  9a750675f9     lcall set_reg_8C_BrtFine
 loc_F0C4_1535:
   F0C4:1535  44             inc sp
   F0C4:1536  44             inc sp
@@ -4243,6 +4309,7 @@ loc_F0C4_1537:
   F0C4:153C  cb             retf 
 
 ; ---------------- scsi_init   linear F217D
+; SCSI chip: own address from port 200, clock, start
 ; called from F000:018A
 scsi_init:
   F217:000D  55             push bp
@@ -4257,84 +4324,85 @@ scsi_init:
   F217:0022  26c7470251f0   mov word ptr es:[bx + 2], 0xf051
   F217:0028  b80300         mov ax, 3
   F217:002B  ba20f8         mov dx, 0xf820
-  F217:002E  ee             out dx, al                             ; port F820 = 03
+  F217:002E  ee             out dx, al                             ; port F820 v50_dma_init = 03
   F217:002F  b80100         mov ax, 1
   F217:0032  ba28f8         mov dx, 0xf828
-  F217:0035  ef             out dx, ax                             ; port F828 = 01
+  F217:0035  ef             out dx, ax                             ; port F828 v50_dma_control = 01
   F217:0036  ba2701         mov dx, 0x127
-  F217:0039  ec             in al, dx                              ; port 0127
+  F217:0039  ec             in al, dx                              ; port 0127 scsi_command
   F217:003A  b81000         mov ax, 0x10
   F217:003D  ba2301         mov dx, 0x123
-  F217:0040  ee             out dx, al                             ; port 0123 = 10
+  F217:0040  ee             out dx, al                             ; port 0123 scsi_address = 10
   F217:0041  2bc0           sub ax, ax
   F217:0043  ba2401         mov dx, 0x124
-  F217:0046  ee             out dx, al                             ; port 0124 = 00
+  F217:0046  ee             out dx, al                             ; port 0124 scsi_data = 00
   F217:0047  b81600         mov ax, 0x16
   F217:004A  ba2301         mov dx, 0x123
-  F217:004D  ee             out dx, al                             ; port 0123 = 16
+  F217:004D  ee             out dx, al                             ; port 0123 scsi_address = 16
   F217:004E  b80200         mov ax, 2
   F217:0051  ba2401         mov dx, 0x124
-  F217:0054  ee             out dx, al                             ; port 0124 = 02
+  F217:0054  ee             out dx, al                             ; port 0124 scsi_data = 02
   F217:0055  b82000         mov ax, 0x20
   F217:0058  ba2301         mov dx, 0x123
-  F217:005B  ee             out dx, al                             ; port 0123 = 20
+  F217:005B  ee             out dx, al                             ; port 0123 scsi_address = 20
   F217:005C  2bc0           sub ax, ax
   F217:005E  ba2401         mov dx, 0x124
-  F217:0061  ee             out dx, al                             ; port 0124 = 00
+  F217:0061  ee             out dx, al                             ; port 0124 scsi_data = 00
   F217:0062  b82100         mov ax, 0x21
   F217:0065  ba2301         mov dx, 0x123
-  F217:0068  ee             out dx, al                             ; port 0123 = 21
+  F217:0068  ee             out dx, al                             ; port 0123 scsi_address = 21
   F217:0069  2bc0           sub ax, ax
   F217:006B  ba2401         mov dx, 0x124
-  F217:006E  ee             out dx, al                             ; port 0124 = 00
+  F217:006E  ee             out dx, al                             ; port 0124 scsi_data = 00
   F217:006F  b82200         mov ax, 0x22
   F217:0072  ba2301         mov dx, 0x123
-  F217:0075  ee             out dx, al                             ; port 0123 = 22
+  F217:0075  ee             out dx, al                             ; port 0123 scsi_address = 22
   F217:0076  2bc0           sub ax, ax
   F217:0078  ba2401         mov dx, 0x124
-  F217:007B  ee             out dx, al                             ; port 0124 = 00
+  F217:007B  ee             out dx, al                             ; port 0124 scsi_data = 00
   F217:007C  b82400         mov ax, 0x24
   F217:007F  ba2301         mov dx, 0x123
-  F217:0082  ee             out dx, al                             ; port 0123 = 24
+  F217:0082  ee             out dx, al                             ; port 0123 scsi_address = 24
   F217:0083  b8e100         mov ax, 0xe1
   F217:0086  ba2401         mov dx, 0x124
-  F217:0089  ee             out dx, al                             ; port 0124 = E1
+  F217:0089  ee             out dx, al                             ; port 0124 scsi_data = E1
   F217:008A  b82500         mov ax, 0x25
   F217:008D  ba2301         mov dx, 0x123
-  F217:0090  ee             out dx, al                             ; port 0123 = 25
+  F217:0090  ee             out dx, al                             ; port 0123 scsi_address = 25
   F217:0091  ba0002         mov dx, 0x200
-  F217:0094  ec             in al, dx                              ; port 0200
+  F217:0094  ec             in al, dx                              ; port 0200 scsi_address_switch
   F217:0095  f6d0           not al
   F217:0097  0c80           or al, 0x80
   F217:0099  ba2401         mov dx, 0x124
-  F217:009C  ee             out dx, al                             ; port 0124
+  F217:009C  ee             out dx, al                             ; port 0124 scsi_data
   F217:009D  b82300         mov ax, 0x23
   F217:00A0  ba2301         mov dx, 0x123
-  F217:00A3  ee             out dx, al                             ; port 0123 = 23
+  F217:00A3  ee             out dx, al                             ; port 0123 scsi_address = 23
   F217:00A4  b8a600         mov ax, 0xa6
   F217:00A7  ba2401         mov dx, 0x124
-  F217:00AA  ee             out dx, al                             ; port 0124 = A6
+  F217:00AA  ee             out dx, al                             ; port 0124 scsi_data = A6
 loc_F217_00AB:
   F217:00AB  ba2201         mov dx, 0x122
-  F217:00AE  ec             in al, dx                              ; port 0122
+  F217:00AE  ec             in al, dx                              ; port 0122 scsi_status
   F217:00AF  a880           test al, 0x80
   F217:00B1  75f8           jne loc_F217_00AB
   F217:00B3  2bc0           sub ax, ax
   F217:00B5  ba2601         mov dx, 0x126
-  F217:00B8  ee             out dx, al                             ; port 0126 = 00
+  F217:00B8  ee             out dx, al                             ; port 0126 scsi_interrupt_status = 00
   F217:00B9  b83000         mov ax, 0x30
   F217:00BC  ba2701         mov dx, 0x127
-  F217:00BF  ee             out dx, al                             ; port 0127 = 30
+  F217:00BF  ee             out dx, al                             ; port 0127 scsi_command = 30
   F217:00C0  ba02f8         mov dx, 0xf802
-  F217:00C3  ec             in al, dx                              ; port F802
+  F217:00C3  ec             in al, dx                              ; port F802 v50_interrupt_mask
   F217:00C4  24df           and al, 0xdf
   F217:00C6  ba02f8         mov dx, 0xf802
-  F217:00C9  ee             out dx, al                             ; port F802
+  F217:00C9  ee             out dx, al                             ; port F802 v50_interrupt_mask
   F217:00CA  1f             pop ds
   F217:00CB  5d             pop bp
   F217:00CC  cb             retf 
 
 ; ---------------- scsi_serve   linear F223D
+; main loop: runs a command that has arrived
 ; called from F000:01FB
 scsi_serve:
   F217:00CD  55             push bp
@@ -4386,6 +4454,7 @@ loc_F217_011A:
   F217:0120  cb             retf 
 
 ; ---------------- scsi_finish   linear F2291
+; status and message byte, end of the command
 ; called from F0C4:0E85, F264:0069, F70C:1668
 scsi_finish:
   F217:0121  55             push bp
@@ -4401,21 +4470,23 @@ scsi_finish:
   F217:0133  5d             pop bp
   F217:0134  cb             retf 
 
-; ---------------- sub_F217_0135   linear F22A5
+; ---------------- set_scsi_request   linear F22A5
+; a command has arrived, or not
 ; called from F217:01AB
-sub_F217_0135:
+set_scsi_request:
   F217:0135  55             push bp
   F217:0136  8bec           mov bp, sp
   F217:0138  1e             push ds
   F217:0139  b84000         mov ax, 0x40
   F217:013C  8ed8           mov ds, ax
   F217:013E  8a4606         mov al, byte ptr [bp + 6]
-  F217:0141  a2c600         mov byte ptr [0xc6], al
+  F217:0141  a2c600         mov byte ptr [0xc6], al                ; scsi_command_waiting
   F217:0144  1f             pop ds
   F217:0145  5d             pop bp
   F217:0146  cb             retf 
 
 ; ---------------- scsi_clear_selected   linear F22B7
+; command done
 ; called from F217:010E, F217:0117, F217:012B
 scsi_clear_selected:
   F217:0147  55             push bp
@@ -4423,12 +4494,13 @@ scsi_clear_selected:
   F217:014A  1e             push ds
   F217:014B  b84000         mov ax, 0x40
   F217:014E  8ed8           mov ds, ax
-  F217:0150  c606c60000     mov byte ptr [0xc6], 0
+  F217:0150  c606c60000     mov byte ptr [0xc6], 0                 ; scsi_command_waiting
   F217:0155  1f             pop ds
   F217:0156  5d             pop bp
   F217:0157  cb             retf 
 
 ; ---------------- scsi_is_selected   linear F22C8
+; 1 = a command waits
 ; called from F217:00DC
 scsi_is_selected:
   F217:0158  55             push bp
@@ -4436,12 +4508,13 @@ scsi_is_selected:
   F217:015B  1e             push ds
   F217:015C  b84000         mov ax, 0x40
   F217:015F  8ed8           mov ds, ax
-  F217:0161  a0c600         mov al, byte ptr [0xc6]
+  F217:0161  a0c600         mov al, byte ptr [0xc6]                ; scsi_command_waiting
   F217:0164  1f             pop ds
   F217:0165  5d             pop bp
   F217:0166  cb             retf 
 
 ; ---------------- scsi_interrupt   linear F22D7
+; SCSI interrupt: selection, command bytes, bus reset
 ; called from F036:025E
 scsi_interrupt:
   F217:0167  55             push bp
@@ -4451,13 +4524,13 @@ scsi_interrupt:
   F217:016E  b84000         mov ax, 0x40
   F217:0171  8ed8           mov ds, ax
   F217:0173  ba2701         mov dx, 0x127
-  F217:0176  ec             in al, dx                              ; port 0127
+  F217:0176  ec             in al, dx                              ; port 0127 scsi_command
   F217:0177  8846ff         mov byte ptr [bp - 1], al
   F217:017A  ba2801         mov dx, 0x128
-  F217:017D  ec             in al, dx                              ; port 0128
+  F217:017D  ec             in al, dx                              ; port 0128 scsi_error
   F217:017E  8846fe         mov byte ptr [bp - 2], al
   F217:0181  ba2601         mov dx, 0x126
-  F217:0184  ec             in al, dx                              ; port 0126
+  F217:0184  ec             in al, dx                              ; port 0126 scsi_interrupt_status
   F217:0185  8846fd         mov byte ptr [bp - 3], al
   F217:0188  807eff00       cmp byte ptr [bp - 1], 0
   F217:018C  7406           je loc_F217_0194
@@ -4474,7 +4547,7 @@ loc_F217_01A0:
   F217:01A6  b80100         mov ax, 1
   F217:01A9  50             push ax
   F217:01AA  0e             push cs
-  F217:01AB  e887ff         call sub_F217_0135
+  F217:01AB  e887ff         call set_scsi_request
   F217:01AE  44             inc sp
   F217:01AF  44             inc sp
   F217:01B0  eb70           jmp loc_F217_0222
@@ -4488,13 +4561,13 @@ loc_F217_01B2:
 loc_F217_01C4:
   F217:01C4  b83000         mov ax, 0x30
   F217:01C7  ba2701         mov dx, 0x127
-  F217:01CA  ee             out dx, al                             ; port 0127 = 30
+  F217:01CA  ee             out dx, al                             ; port 0127 scsi_command = 30
   F217:01CB  b82400         mov ax, 0x24
   F217:01CE  ba2301         mov dx, 0x123
-  F217:01D1  ee             out dx, al                             ; port 0123 = 24
+  F217:01D1  ee             out dx, al                             ; port 0123 scsi_address = 24
   F217:01D2  b8e000         mov ax, 0xe0
   F217:01D5  ba2401         mov dx, 0x124
-  F217:01D8  ee             out dx, al                             ; port 0124 = E0
+  F217:01D8  ee             out dx, al                             ; port 0124 scsi_data = E0
   F217:01D9  eb47           jmp loc_F217_0222
 loc_F217_01DB:
   F217:01DB  807eff00       cmp byte ptr [bp - 1], 0
@@ -4518,15 +4591,15 @@ loc_F217_01FF:
   F217:0209  7517           jne loc_F217_0222
 loc_F217_020B:
   F217:020B  ba2201         mov dx, 0x122
-  F217:020E  ec             in al, dx                              ; port 0122
+  F217:020E  ec             in al, dx                              ; port 0122 scsi_status
   F217:020F  a880           test al, 0x80
   F217:0211  75f8           jne loc_F217_020B
   F217:0213  b80200         mov ax, 2
   F217:0216  ba2701         mov dx, 0x127
-  F217:0219  ee             out dx, al                             ; port 0127 = 02
+  F217:0219  ee             out dx, al                             ; port 0127 scsi_command = 02
 loc_F217_021A:
   F217:021A  ba2201         mov dx, 0x122
-  F217:021D  ec             in al, dx                              ; port 0122
+  F217:021D  ec             in al, dx                              ; port 0122 scsi_status
   F217:021E  a880           test al, 0x80
   F217:0220  75f8           jne loc_F217_021A
 loc_F217_0222:
@@ -4536,6 +4609,7 @@ loc_F217_0222:
   F217:0226  cb             retf 
 
 ; ---------------- scsi_get_command   linear F2397
+; the command bytes received by the chip
 ; called from F217:00E9
 scsi_get_command:
   F217:0227  55             push bp
@@ -4548,63 +4622,63 @@ scsi_get_command:
   F217:0234  57             push di
   F217:0235  b80400         mov ax, 4
   F217:0238  ba2301         mov dx, 0x123
-  F217:023B  ee             out dx, al                             ; port 0123 = 04
+  F217:023B  ee             out dx, al                             ; port 0123 scsi_address = 04
   F217:023C  ba2401         mov dx, 0x124
-  F217:023F  ec             in al, dx                              ; port 0124
+  F217:023F  ec             in al, dx                              ; port 0124 scsi_data
   F217:0240  8846f6         mov byte ptr [bp - 0xa], al
   F217:0243  b80500         mov ax, 5
   F217:0246  ba2301         mov dx, 0x123
-  F217:0249  ee             out dx, al                             ; port 0123 = 05
+  F217:0249  ee             out dx, al                             ; port 0123 scsi_address = 05
   F217:024A  ba2401         mov dx, 0x124
-  F217:024D  ec             in al, dx                              ; port 0124
+  F217:024D  ec             in al, dx                              ; port 0124 scsi_data
   F217:024E  8846f7         mov byte ptr [bp - 9], al
   F217:0251  b80600         mov ax, 6
   F217:0254  ba2301         mov dx, 0x123
-  F217:0257  ee             out dx, al                             ; port 0123 = 06
+  F217:0257  ee             out dx, al                             ; port 0123 scsi_address = 06
   F217:0258  ba2401         mov dx, 0x124
-  F217:025B  ec             in al, dx                              ; port 0124
+  F217:025B  ec             in al, dx                              ; port 0124 scsi_data
   F217:025C  8846f8         mov byte ptr [bp - 8], al
   F217:025F  b80700         mov ax, 7
   F217:0262  ba2301         mov dx, 0x123
-  F217:0265  ee             out dx, al                             ; port 0123 = 07
+  F217:0265  ee             out dx, al                             ; port 0123 scsi_address = 07
   F217:0266  ba2401         mov dx, 0x124
-  F217:0269  ec             in al, dx                              ; port 0124
+  F217:0269  ec             in al, dx                              ; port 0124 scsi_data
   F217:026A  8846f9         mov byte ptr [bp - 7], al
   F217:026D  b80800         mov ax, 8
   F217:0270  ba2301         mov dx, 0x123
-  F217:0273  ee             out dx, al                             ; port 0123 = 08
+  F217:0273  ee             out dx, al                             ; port 0123 scsi_address = 08
   F217:0274  ba2401         mov dx, 0x124
-  F217:0277  ec             in al, dx                              ; port 0124
+  F217:0277  ec             in al, dx                              ; port 0124 scsi_data
   F217:0278  8846fa         mov byte ptr [bp - 6], al
   F217:027B  b80900         mov ax, 9
   F217:027E  ba2301         mov dx, 0x123
-  F217:0281  ee             out dx, al                             ; port 0123 = 09
+  F217:0281  ee             out dx, al                             ; port 0123 scsi_address = 09
   F217:0282  ba2401         mov dx, 0x124
-  F217:0285  ec             in al, dx                              ; port 0124
+  F217:0285  ec             in al, dx                              ; port 0124 scsi_data
   F217:0286  8846fb         mov byte ptr [bp - 5], al
   F217:0289  b80a00         mov ax, 0xa
   F217:028C  ba2301         mov dx, 0x123
-  F217:028F  ee             out dx, al                             ; port 0123 = 0A
+  F217:028F  ee             out dx, al                             ; port 0123 scsi_address = 0A
   F217:0290  ba2401         mov dx, 0x124
-  F217:0293  ec             in al, dx                              ; port 0124
+  F217:0293  ec             in al, dx                              ; port 0124 scsi_data
   F217:0294  8846fc         mov byte ptr [bp - 4], al
   F217:0297  b80b00         mov ax, 0xb
   F217:029A  ba2301         mov dx, 0x123
-  F217:029D  ee             out dx, al                             ; port 0123 = 0B
+  F217:029D  ee             out dx, al                             ; port 0123 scsi_address = 0B
   F217:029E  ba2401         mov dx, 0x124
-  F217:02A1  ec             in al, dx                              ; port 0124
+  F217:02A1  ec             in al, dx                              ; port 0124 scsi_data
   F217:02A2  8846fd         mov byte ptr [bp - 3], al
   F217:02A5  b80c00         mov ax, 0xc
   F217:02A8  ba2301         mov dx, 0x123
-  F217:02AB  ee             out dx, al                             ; port 0123 = 0C
+  F217:02AB  ee             out dx, al                             ; port 0123 scsi_address = 0C
   F217:02AC  ba2401         mov dx, 0x124
-  F217:02AF  ec             in al, dx                              ; port 0124
+  F217:02AF  ec             in al, dx                              ; port 0124 scsi_data
   F217:02B0  8846fe         mov byte ptr [bp - 2], al
   F217:02B3  b80d00         mov ax, 0xd
   F217:02B6  ba2301         mov dx, 0x123
-  F217:02B9  ee             out dx, al                             ; port 0123 = 0D
+  F217:02B9  ee             out dx, al                             ; port 0123 scsi_address = 0D
   F217:02BA  ba2401         mov dx, 0x124
-  F217:02BD  ec             in al, dx                              ; port 0124
+  F217:02BD  ec             in al, dx                              ; port 0124 scsi_data
   F217:02BE  8846ff         mov byte ptr [bp - 1], al
   F217:02C1  8d46f6         lea ax, [bp - 0xa]
   F217:02C4  96             xchg si, ax
@@ -4625,6 +4699,7 @@ scsi_get_command:
   F217:02D9  cb             retf 
 
 ; ---------------- scsi_set_status   linear F244A
+; 0 good, 2 check condition
 ; called from F264:0062, F264:0378, F264:0475, F264:066D, F264:083B, F264:0906, F264:0A7A, F264:0BEE, F264:0C5E, F264:0CE8, F264:0D25, F264:0D72 and 31 more
 scsi_set_status:
   F217:02DA  55             push bp
@@ -4633,12 +4708,13 @@ scsi_set_status:
   F217:02DE  b84000         mov ax, 0x40
   F217:02E1  8ed8           mov ds, ax
   F217:02E3  8a4606         mov al, byte ptr [bp + 6]
-  F217:02E6  a2c700         mov byte ptr [0xc7], al
+  F217:02E6  a2c700         mov byte ptr [0xc7], al                ; scsi_status_byte
   F217:02E9  1f             pop ds
   F217:02EA  5d             pop bp
   F217:02EB  cb             retf 
 
 ; ---------------- dma_setup   linear F245C
+; V50 DMA channel for the transfer: direction, address, length
 ; called from F264:03AB, F264:08E1, F264:09E1, F264:0A16, F264:0A4B, F264:0B5B, F264:0B92, F264:0BC9, F264:0C43, F264:0C86, F264:0DCA, F264:0E21 and 22 more
 dma_setup:
   F217:02EC  55             push bp
@@ -4649,7 +4725,7 @@ dma_setup:
   F217:02F6  8ed8           mov ds, ax
   F217:02F8  2bc0           sub ax, ax
   F217:02FA  ba21f8         mov dx, 0xf821
-  F217:02FD  ee             out dx, al                             ; port F821 = 00
+  F217:02FD  ee             out dx, al                             ; port F821 v50_dma_channel = 00
   F217:02FE  837e0600       cmp word ptr [bp + 6], 0
   F217:0302  7405           je loc_F217_0309
   F217:0304  b80500         mov ax, 5
@@ -4658,7 +4734,7 @@ loc_F217_0309:
   F217:0309  b80900         mov ax, 9
 loc_F217_030C:
   F217:030C  ba2af8         mov dx, 0xf82a
-  F217:030F  ee             out dx, al                             ; port F82A
+  F217:030F  ee             out dx, al                             ; port F82A v50_dma_mode
   F217:0310  8b4608         mov ax, word ptr [bp + 8]
   F217:0313  2bd2           sub dx, dx
   F217:0315  8946fc         mov word ptr [bp - 4], ax
@@ -4682,23 +4758,24 @@ loc_F217_032F:
   F217:0344  1156fa         adc word ptr [bp - 6], dx
   F217:0347  8b46f8         mov ax, word ptr [bp - 8]
   F217:034A  ba24f8         mov dx, 0xf824
-  F217:034D  ef             out dx, ax                             ; port F824
+  F217:034D  ef             out dx, ax                             ; port F824 v50_dma_address
   F217:034E  8a46fa         mov al, byte ptr [bp - 6]
   F217:0351  ba26f8         mov dx, 0xf826
-  F217:0354  ee             out dx, al                             ; port F826
+  F217:0354  ee             out dx, al                             ; port F826 v50_dma_address_high
   F217:0355  8b460c         mov ax, word ptr [bp + 0xc]
   F217:0358  48             dec ax
   F217:0359  ba22f8         mov dx, 0xf822
-  F217:035C  ef             out dx, ax                             ; port F822
+  F217:035C  ef             out dx, ax                             ; port F822 v50_dma_count
   F217:035D  b80e00         mov ax, 0xe
   F217:0360  ba2ff8         mov dx, 0xf82f
-  F217:0363  ee             out dx, al                             ; port F82F = 0E
+  F217:0363  ee             out dx, al                             ; port F82F v50_dma_mask = 0E
   F217:0364  1f             pop ds
   F217:0365  8be5           mov sp, bp
   F217:0367  5d             pop bp
   F217:0368  cb             retf 
 
 ; ---------------- dma_setup_2   linear F24D9
+; exact copy of dma_setup, only for command D0
 ; called from F264:1578, F264:15DF
 dma_setup_2:
   F217:0369  55             push bp
@@ -4709,7 +4786,7 @@ dma_setup_2:
   F217:0373  8ed8           mov ds, ax
   F217:0375  2bc0           sub ax, ax
   F217:0377  ba21f8         mov dx, 0xf821
-  F217:037A  ee             out dx, al                             ; port F821 = 00
+  F217:037A  ee             out dx, al                             ; port F821 v50_dma_channel = 00
   F217:037B  837e0600       cmp word ptr [bp + 6], 0
   F217:037F  7405           je loc_F217_0386
   F217:0381  b80500         mov ax, 5
@@ -4718,7 +4795,7 @@ loc_F217_0386:
   F217:0386  b80900         mov ax, 9
 loc_F217_0389:
   F217:0389  ba2af8         mov dx, 0xf82a
-  F217:038C  ee             out dx, al                             ; port F82A
+  F217:038C  ee             out dx, al                             ; port F82A v50_dma_mode
   F217:038D  8b4608         mov ax, word ptr [bp + 8]
   F217:0390  2bd2           sub dx, dx
   F217:0392  8946fc         mov word ptr [bp - 4], ax
@@ -4742,23 +4819,24 @@ loc_F217_03AC:
   F217:03C1  1156fa         adc word ptr [bp - 6], dx
   F217:03C4  8b46f8         mov ax, word ptr [bp - 8]
   F217:03C7  ba24f8         mov dx, 0xf824
-  F217:03CA  ef             out dx, ax                             ; port F824
+  F217:03CA  ef             out dx, ax                             ; port F824 v50_dma_address
   F217:03CB  8a46fa         mov al, byte ptr [bp - 6]
   F217:03CE  ba26f8         mov dx, 0xf826
-  F217:03D1  ee             out dx, al                             ; port F826
+  F217:03D1  ee             out dx, al                             ; port F826 v50_dma_address_high
   F217:03D2  8b460c         mov ax, word ptr [bp + 0xc]
   F217:03D5  48             dec ax
   F217:03D6  ba22f8         mov dx, 0xf822
-  F217:03D9  ef             out dx, ax                             ; port F822
+  F217:03D9  ef             out dx, ax                             ; port F822 v50_dma_count
   F217:03DA  b80e00         mov ax, 0xe
   F217:03DD  ba2ff8         mov dx, 0xf82f
-  F217:03E0  ee             out dx, al                             ; port F82F = 0E
+  F217:03E0  ee             out dx, al                             ; port F82F v50_dma_mask = 0E
   F217:03E1  1f             pop ds
   F217:03E2  8be5           mov sp, bp
   F217:03E4  5d             pop bp
   F217:03E5  cb             retf 
 
 ; ---------------- scsi_data_phase   linear F2556
+; starts the SCSI data phase, length up to 65535
 ; called from F264:03C3, F264:0C51, F264:0C95, F264:0DD8, F264:0E2F, F264:0E70, F264:0F6A, F264:0FEB, F264:1096, F264:128B, F264:158A, F264:15EB and 17 more
 scsi_data_phase:
   F217:03E6  55             push bp
@@ -4767,30 +4845,31 @@ scsi_data_phase:
   F217:03EA  b84000         mov ax, 0x40
   F217:03ED  8ed8           mov ds, ax
   F217:03EF  8b4606         mov ax, word ptr [bp + 6]
-  F217:03F2  a3c800         mov word ptr [0xc8], ax
+  F217:03F2  a3c800         mov word ptr [0xc8], ax                ; scsi_transfer_direction
   F217:03F5  b81300         mov ax, 0x13
   F217:03F8  ba2301         mov dx, 0x123
-  F217:03FB  ee             out dx, al                             ; port 0123 = 13
+  F217:03FB  ee             out dx, al                             ; port 0123 scsi_address = 13
   F217:03FC  2bc0           sub ax, ax
   F217:03FE  ba2401         mov dx, 0x124
-  F217:0401  ee             out dx, al                             ; port 0124 = 00
+  F217:0401  ee             out dx, al                             ; port 0124 scsi_data = 00
   F217:0402  b81200         mov ax, 0x12
   F217:0405  ba2301         mov dx, 0x123
-  F217:0408  ee             out dx, al                             ; port 0123 = 12
+  F217:0408  ee             out dx, al                             ; port 0123 scsi_address = 12
   F217:0409  8a4609         mov al, byte ptr [bp + 9]
   F217:040C  ba2401         mov dx, 0x124
-  F217:040F  ee             out dx, al                             ; port 0124
+  F217:040F  ee             out dx, al                             ; port 0124 scsi_data
   F217:0410  b81100         mov ax, 0x11
   F217:0413  ba2301         mov dx, 0x123
-  F217:0416  ee             out dx, al                             ; port 0123 = 11
+  F217:0416  ee             out dx, al                             ; port 0123 scsi_address = 11
   F217:0417  8a4608         mov al, byte ptr [bp + 8]
   F217:041A  ba2401         mov dx, 0x124
-  F217:041D  ee             out dx, al                             ; port 0124
+  F217:041D  ee             out dx, al                             ; port 0124 scsi_data
   F217:041E  1f             pop ds
   F217:041F  5d             pop bp
   F217:0420  cb             retf 
 
 ; ---------------- scsi_data_phase_long   linear F2591
+; starts the SCSI data phase, length up to 65536
 ; called from F264:08F0, F264:09EF, F264:0A21, F264:0A56, F264:0B6A, F264:0B9E, F264:0BD5
 scsi_data_phase_long:
   F217:0421  55             push bp
@@ -4799,30 +4878,31 @@ scsi_data_phase_long:
   F217:0425  b84000         mov ax, 0x40
   F217:0428  8ed8           mov ds, ax
   F217:042A  8b4606         mov ax, word ptr [bp + 6]
-  F217:042D  a3c800         mov word ptr [0xc8], ax
+  F217:042D  a3c800         mov word ptr [0xc8], ax                ; scsi_transfer_direction
   F217:0430  b81300         mov ax, 0x13
   F217:0433  ba2301         mov dx, 0x123
-  F217:0436  ee             out dx, al                             ; port 0123 = 13
+  F217:0436  ee             out dx, al                             ; port 0123 scsi_address = 13
   F217:0437  8a460a         mov al, byte ptr [bp + 0xa]
   F217:043A  ba2401         mov dx, 0x124
-  F217:043D  ee             out dx, al                             ; port 0124
+  F217:043D  ee             out dx, al                             ; port 0124 scsi_data
   F217:043E  b81200         mov ax, 0x12
   F217:0441  ba2301         mov dx, 0x123
-  F217:0444  ee             out dx, al                             ; port 0123 = 12
+  F217:0444  ee             out dx, al                             ; port 0123 scsi_address = 12
   F217:0445  8a4609         mov al, byte ptr [bp + 9]
   F217:0448  ba2401         mov dx, 0x124
-  F217:044B  ee             out dx, al                             ; port 0124
+  F217:044B  ee             out dx, al                             ; port 0124 scsi_data
   F217:044C  b81100         mov ax, 0x11
   F217:044F  ba2301         mov dx, 0x123
-  F217:0452  ee             out dx, al                             ; port 0123 = 11
+  F217:0452  ee             out dx, al                             ; port 0123 scsi_address = 11
   F217:0453  8a4608         mov al, byte ptr [bp + 8]
   F217:0456  ba2401         mov dx, 0x124
-  F217:0459  ee             out dx, al                             ; port 0124
+  F217:0459  ee             out dx, al                             ; port 0124 scsi_data
   F217:045A  1f             pop ds
   F217:045B  5d             pop bp
   F217:045C  cb             retf 
 
 ; ---------------- scsi_run_transfer   linear F25CD
+; waits for the end with no time limit
 ; called from F264:03CB, F264:08F5, F264:0A26, F264:0A5E, F264:0BA3, F264:0BDD, F264:0C56, F264:0C9A, F264:0DDD, F264:0E34, F264:0E75, F264:0F6F and 22 more
 scsi_run_transfer:
   F217:045D  55             push bp
@@ -4832,10 +4912,10 @@ scsi_run_transfer:
   F217:0464  8ed8           mov ds, ax
 loc_F217_0466:
   F217:0466  ba2201         mov dx, 0x122
-  F217:0469  ec             in al, dx                              ; port 0122
+  F217:0469  ec             in al, dx                              ; port 0122 scsi_status
   F217:046A  a880           test al, 0x80
   F217:046C  75f8           jne loc_F217_0466
-  F217:046E  833ec80000     cmp word ptr [0xc8], 0
+  F217:046E  833ec80000     cmp word ptr [0xc8], 0                 ; scsi_transfer_direction
   F217:0473  7505           jne loc_F217_047A
   F217:0475  b82900         mov ax, 0x29
   F217:0478  eb03           jmp loc_F217_047D
@@ -4843,10 +4923,10 @@ loc_F217_047A:
   F217:047A  b82800         mov ax, 0x28
 loc_F217_047D:
   F217:047D  ba2701         mov dx, 0x127
-  F217:0480  ee             out dx, al                             ; port 0127
+  F217:0480  ee             out dx, al                             ; port 0127 scsi_command
 loc_F217_0481:
   F217:0481  ba2201         mov dx, 0x122
-  F217:0484  ec             in al, dx                              ; port 0122
+  F217:0484  ec             in al, dx                              ; port 0122 scsi_status
   F217:0485  a880           test al, 0x80
   F217:0487  75f8           jne loc_F217_0481
   F217:0489  1f             pop ds
@@ -4854,6 +4934,7 @@ loc_F217_0481:
   F217:048B  cb             retf 
 
 ; ---------------- scsi_send_message   linear F25FC
+; status byte, then message 00
 ; called from F217:0112, F217:012F
 scsi_send_message:
   F217:048C  55             push bp
@@ -4863,33 +4944,33 @@ scsi_send_message:
   F217:0493  8ed8           mov ds, ax
 loc_F217_0495:
   F217:0495  ba2201         mov dx, 0x122
-  F217:0498  ec             in al, dx                              ; port 0122
+  F217:0498  ec             in al, dx                              ; port 0122 scsi_status
   F217:0499  a880           test al, 0x80
   F217:049B  75f8           jne loc_F217_0495
   F217:049D  b82400         mov ax, 0x24
   F217:04A0  ba2301         mov dx, 0x123
-  F217:04A3  ee             out dx, al                             ; port 0123 = 24
+  F217:04A3  ee             out dx, al                             ; port 0123 scsi_address = 24
   F217:04A4  b8e000         mov ax, 0xe0
   F217:04A7  ba2401         mov dx, 0x124
-  F217:04AA  ee             out dx, al                             ; port 0124 = E0
+  F217:04AA  ee             out dx, al                             ; port 0124 scsi_data = E0
   F217:04AB  2bc0           sub ax, ax
   F217:04AD  ba2301         mov dx, 0x123
-  F217:04B0  ee             out dx, al                             ; port 0123 = 00
-  F217:04B1  a0c700         mov al, byte ptr [0xc7]
+  F217:04B0  ee             out dx, al                             ; port 0123 scsi_address = 00
+  F217:04B1  a0c700         mov al, byte ptr [0xc7]                ; scsi_status_byte
   F217:04B4  ba2401         mov dx, 0x124
-  F217:04B7  ee             out dx, al                             ; port 0124
+  F217:04B7  ee             out dx, al                             ; port 0124 scsi_data
   F217:04B8  b80300         mov ax, 3
   F217:04BB  ba2301         mov dx, 0x123
-  F217:04BE  ee             out dx, al                             ; port 0123 = 03
+  F217:04BE  ee             out dx, al                             ; port 0123 scsi_address = 03
   F217:04BF  2bc0           sub ax, ax
   F217:04C1  ba2401         mov dx, 0x124
-  F217:04C4  ee             out dx, al                             ; port 0124 = 00
+  F217:04C4  ee             out dx, al                             ; port 0124 scsi_data = 00
   F217:04C5  b83100         mov ax, 0x31
   F217:04C8  ba2701         mov dx, 0x127
-  F217:04CB  ee             out dx, al                             ; port 0127 = 31
+  F217:04CB  ee             out dx, al                             ; port 0127 scsi_command = 31
 loc_F217_04CC:
   F217:04CC  ba2201         mov dx, 0x122
-  F217:04CF  ec             in al, dx                              ; port 0122
+  F217:04CF  ec             in al, dx                              ; port 0122 scsi_status
   F217:04D0  a880           test al, 0x80
   F217:04D2  75f8           jne loc_F217_04CC
   F217:04D4  1f             pop ds
@@ -4897,6 +4978,7 @@ loc_F217_04CC:
   F217:04D6  cb             retf 
 
 ; ---------------- set_awaited_report   linear F2647
+; which answer an FA command waits for. FF = none
 ; called from F264:0667, F70C:1661, F8F3:00A3
 set_awaited_report:
   F264:0007  55             push bp
@@ -4905,12 +4987,13 @@ set_awaited_report:
   F264:000B  b84000         mov ax, 0x40
   F264:000E  8ed8           mov ds, ax
   F264:0010  8a4606         mov al, byte ptr [bp + 6]
-  F264:0013  a2d200         mov byte ptr [0xd2], al
+  F264:0013  a2d200         mov byte ptr [0xd2], al                ; awaited_report
   F264:0016  1f             pop ds
   F264:0017  5d             pop bp
   F264:0018  cb             retf 
 
 ; ---------------- get_awaited_report   linear F2659
+; the same, read
 ; called from F70C:163E, F70C:1649
 get_awaited_report:
   F264:0019  55             push bp
@@ -4918,39 +5001,42 @@ get_awaited_report:
   F264:001C  1e             push ds
   F264:001D  b84000         mov ax, 0x40
   F264:0020  8ed8           mov ds, ax
-  F264:0022  a0d200         mov al, byte ptr [0xd2]
+  F264:0022  a0d200         mov al, byte ptr [0xd2]                ; awaited_report
   F264:0025  1f             pop ds
   F264:0026  5d             pop bp
   F264:0027  cb             retf 
 
-; ---------------- sub_F264_0028   linear F2668
+; ---------------- set_04D4_unused   linear F2668
+; never used
 ; called from nowhere directly
-sub_F264_0028:
+set_04D4_unused:
   F264:0028  55             push bp
   F264:0029  8bec           mov bp, sp
   F264:002B  1e             push ds
   F264:002C  b84000         mov ax, 0x40
   F264:002F  8ed8           mov ds, ax
   F264:0031  8b4606         mov ax, word ptr [bp + 6]
-  F264:0034  a3d400         mov word ptr [0xd4], ax
+  F264:0034  a3d400         mov word ptr [0xd4], ax                ; unused_word_04D4
   F264:0037  1f             pop ds
   F264:0038  5d             pop bp
   F264:0039  cb             retf 
 
-; ---------------- sub_F264_003A   linear F267A
+; ---------------- get_04D4_unused   linear F267A
+; never used
 ; called from nowhere directly
-sub_F264_003A:
+get_04D4_unused:
   F264:003A  55             push bp
   F264:003B  8bec           mov bp, sp
   F264:003D  1e             push ds
   F264:003E  b84000         mov ax, 0x40
   F264:0041  8ed8           mov ds, ax
-  F264:0043  a1d400         mov ax, word ptr [0xd4]
+  F264:0043  a1d400         mov ax, word ptr [0xd4]                ; unused_word_04D4
   F264:0046  1f             pop ds
   F264:0047  5d             pop bp
   F264:0048  cb             retf 
 
 ; ---------------- report_timeout   linear F2689
+; after 1 s without the answer: sense 9, code 82, ends the command
 ; called from F8F3:00A8
 report_timeout:
   F264:0049  55             push bp
@@ -4958,8 +5044,8 @@ report_timeout:
   F264:004C  1e             push ds
   F264:004D  b84000         mov ax, 0x40
   F264:0050  8ed8           mov ds, ax
-  F264:0052  c706cc000900   mov word ptr [0xcc], 9
-  F264:0058  c706ce008200   mov word ptr [0xce], 0x82
+  F264:0052  c706cc000900   mov word ptr [0xcc], 9                 ; sense_key
+  F264:0058  c706ce008200   mov word ptr [0xce], 0x82              ; sense_code
   F264:005E  b80200         mov ax, 2
   F264:0061  50             push ax
   F264:0062  9ada0217f2     lcall scsi_set_status
@@ -4971,6 +5057,7 @@ report_timeout:
   F264:0070  cb             retf 
 
 ; ---------------- scsi_dispatch   linear F26B1
+; finds the routine for the SCSI command. An unknown command gives good status and does nothing
 ; called from F217:0100
 scsi_dispatch:
   F264:0071  55             push bp
@@ -5027,13 +5114,13 @@ loc_F264_0090:
   F264:00F2  .dw loc_F264_037F   ; 30, value D5
   F264:00F4  .dw loc_F264_035B   ; 31, value FA
 loc_F264_00F6:
-  F264:00F6  e8fc0b         call sub_F264_0CF5
+  F264:00F6  e8fc0b         call cdb_00_test_ready
   F264:00F9  e98302         jmp loc_F264_037F
 loc_F264_00FC:
   F264:00FC  e8510c         call cdb_02_anything_new
   F264:00FF  b80100         mov ax, 1
   F264:0102  50             push ax
-  F264:0103  9a00000cf7     lcall sub_F70C_0000
+  F264:0103  9a00000cf7     lcall set_pc_alive
   F264:0108  e97202         jmp loc_F264_037D
 loc_F264_010B:
   F264:010B  ff760a         push word ptr [bp + 0xa]
@@ -5362,7 +5449,7 @@ loc_F264_032B:
   F264:033A  a5             movsw word ptr es:[di], word ptr [si]
   F264:033B  a5             movsw word ptr es:[di], word ptr [si]
   F264:033C  0e             push cs
-  F264:033D  e8ad20         call cdb_D4_D5_read_lv_table
+  F264:033D  e8ad20         call cdb_D4_D5_read_buffer
   F264:0340  e9e5fd         jmp loc_F264_0128
 loc_F264_0343:
   F264:0343  83ec0a         sub sp, 0xa
@@ -5412,6 +5499,7 @@ loc_F264_0382:
   F264:0386  cb             retf 
 
 ; ---------------- cdb_FA_bus_send_wait   linear F29C7
+; FA: message to the boards, waits for the answer if asked
 ; called from F264:036D
 cdb_FA_bus_send_wait:
   F264:0387  55             push bp
@@ -5427,7 +5515,7 @@ cdb_FA_bus_send_wait:
   F264:039D  2aed           sub ch, ch
   F264:039F  0bc1           or ax, cx
   F264:03A1  50             push ax
-  F264:03A2  b81e25         mov ax, 0x251e
+  F264:03A2  b81e25         mov ax, 0x251e                         ; fa_buffer
   F264:03A5  1e             push ds
   F264:03A6  50             push ax
   F264:03A7  b80100         mov ax, 1
@@ -5445,7 +5533,7 @@ cdb_FA_bus_send_wait:
   F264:03C3  9ae60317f2     lcall scsi_data_phase
   F264:03C8  83c40c         add sp, 0xc
   F264:03CB  9a5d0417f2     lcall scsi_run_transfer
-  F264:03D0  803e1e2500     cmp byte ptr [0x251e], 0
+  F264:03D0  803e1e2500     cmp byte ptr [0x251e], 0               ; fa_buffer
   F264:03D5  7503           jne loc_F264_03DA
   F264:03D7  e9e701         jmp loc_F264_05C1
 loc_F264_03DA:
@@ -5461,23 +5549,23 @@ loc_F264_03DA:
   F264:03F4  7403           je loc_F264_03F9
   F264:03F6  e90301         jmp loc_F264_04FC
 loc_F264_03F9:
-  F264:03F9  803e1e2501     cmp byte ptr [0x251e], 1
+  F264:03F9  803e1e2501     cmp byte ptr [0x251e], 1               ; fa_buffer
   F264:03FE  742d           je loc_F264_042D
-  F264:0400  803e1e2502     cmp byte ptr [0x251e], 2
+  F264:0400  803e1e2502     cmp byte ptr [0x251e], 2               ; fa_buffer
   F264:0405  7426           je loc_F264_042D
-  F264:0407  803e1e2503     cmp byte ptr [0x251e], 3
+  F264:0407  803e1e2503     cmp byte ptr [0x251e], 3               ; fa_buffer
   F264:040C  741f           je loc_F264_042D
-  F264:040E  803e1e2504     cmp byte ptr [0x251e], 4
+  F264:040E  803e1e2504     cmp byte ptr [0x251e], 4               ; fa_buffer
   F264:0413  7418           je loc_F264_042D
-  F264:0415  803e1e2508     cmp byte ptr [0x251e], 8
+  F264:0415  803e1e2508     cmp byte ptr [0x251e], 8               ; fa_buffer
   F264:041A  7411           je loc_F264_042D
-  F264:041C  803e1e2509     cmp byte ptr [0x251e], 9
+  F264:041C  803e1e2509     cmp byte ptr [0x251e], 9               ; fa_buffer
   F264:0421  740a           je loc_F264_042D
-  F264:0423  803e1e2507     cmp byte ptr [0x251e], 7
+  F264:0423  803e1e2507     cmp byte ptr [0x251e], 7               ; fa_buffer
   F264:0428  7403           je loc_F264_042D
   F264:042A  e9cf00         jmp loc_F264_04FC
 loc_F264_042D:
-  F264:042D  803e1e2504     cmp byte ptr [0x251e], 4
+  F264:042D  803e1e2504     cmp byte ptr [0x251e], 4               ; fa_buffer
   F264:0432  7560           jne loc_F264_0494
   F264:0434  803e222553     cmp byte ptr [0x2522], 0x53
   F264:0439  7423           je loc_F264_045E
@@ -5497,7 +5585,7 @@ loc_F264_045E:
   F264:0465  a02325         mov al, byte ptr [0x2523]
   F264:0468  2ae4           sub ah, ah
   F264:046A  50             push ax
-  F264:046B  9aa90775f9     lcall sub_F975_07A9
+  F264:046B  9aa90775f9     lcall set_reg_96_AGCTYPE
   F264:0470  44             inc sp
   F264:0471  44             inc sp
 loc_F264_0472:
@@ -5531,8 +5619,8 @@ loc_F264_0494:
   F264:04B1  0bc1           or ax, cx
   F264:04B3  3d060a         cmp ax, 0xa06
   F264:04B6  7511           jne loc_F264_04C9
-  F264:04B8  c606be4e01     mov byte ptr [0x4ebe], 1
-  F264:04BD  c706c04e0100   mov word ptr [0x4ec0], 1
+  F264:04B8  c606be4e01     mov byte ptr [0x4ebe], 1               ; reg_E5_new
+  F264:04BD  c706c04e0100   mov word ptr [0x4ec0], 1               ; reg_E5_value
   F264:04C3  0e             push cs
   F264:04C4  e8f520         call mark_something_new
   F264:04C7  eb20           jmp loc_F264_04E9
@@ -5546,15 +5634,15 @@ loc_F264_04C9:
   F264:04D8  3d2100         cmp ax, 0x21
   F264:04DB  750c           jne loc_F264_04E9
   F264:04DD  a02d25         mov al, byte ptr [0x252d]
-  F264:04E0  a2d600         mov byte ptr [0xd6], al
+  F264:04E0  a2d600         mov byte ptr [0xd6], al                ; link_flags_1
   F264:04E3  a03025         mov al, byte ptr [0x2530]
-  F264:04E6  a2d700         mov byte ptr [0xd7], al
+  F264:04E6  a2d700         mov byte ptr [0xd7], al                ; link_flags_2
 loc_F264_04E9:
   F264:04E9  803e1f2500     cmp byte ptr [0x251f], 0
   F264:04EE  7482           je loc_F264_0472
   F264:04F0  b80100         mov ax, 1
   F264:04F3  50             push ax
-  F264:04F4  9ae30474f0     lcall sub_F074_04E3
+  F264:04F4  9ae30474f0     lcall set_link_pending
   F264:04F9  e96e01         jmp loc_F264_066A
 loc_F264_04FC:
   F264:04FC  837efe02       cmp word ptr [bp - 2], 2
@@ -5574,8 +5662,8 @@ loc_F264_0516:
   F264:0518  7403           je loc_F264_051D
   F264:051A  e9a400         jmp loc_F264_05C1
 loc_F264_051D:
-  F264:051D  c706cc000900   mov word ptr [0xcc], 9
-  F264:0523  c706ce008100   mov word ptr [0xce], 0x81
+  F264:051D  c706cc000900   mov word ptr [0xcc], 9                 ; sense_key
+  F264:0523  c706ce008100   mov word ptr [0xce], 0x81              ; sense_code
   F264:0529  b80200         mov ax, 2
   F264:052C  e945ff         jmp loc_F264_0474
 loc_F264_052F:
@@ -5588,7 +5676,7 @@ loc_F264_052F:
   F264:053F  83c404         add sp, 4
   F264:0542  52             push dx
   F264:0543  50             push ax
-  F264:0544  9a0a00c5f5     lcall sub_F5C5_000A
+  F264:0544  9a0a00c5f5     lcall wait_queue_room
   F264:0549  8946fa         mov word ptr [bp - 6], ax
   F264:054C  8956fc         mov word ptr [bp - 4], dx
   F264:054F  52             push dx
@@ -5722,6 +5810,7 @@ loc_F264_067C:
   F264:0680  cb             retf 
 
 ; ---------------- link_auto_function   linear F2CC1
+; 5900 family: automatic functions through NM12
 ; called from F264:048B
 link_auto_function:
   F264:0681  55             push bp
@@ -5833,14 +5922,14 @@ loc_F264_0726:
 loc_F264_072D:
   F264:072D  e90801         jmp loc_F264_0838
 loc_F264_0730:
-  F264:0730  f606d60008     test byte ptr [0xd6], 8
+  F264:0730  f606d60008     test byte ptr [0xd6], 8                ; link_flags_1
   F264:0735  7409           je loc_F264_0740
   F264:0737  b80700         mov ax, 7
   F264:073A  50             push ax
   F264:073B  8d46f2         lea ax, [bp - 0xe]
   F264:073E  eb0c           jmp loc_F264_074C
 loc_F264_0740:
-  F264:0740  9a670cc4f0     lcall sub_F0C4_0C67
+  F264:0740  9a670cc4f0     lcall link_start_auto_1
   F264:0745  b80600         mov ax, 6
   F264:0748  50             push ax
   F264:0749  8d46fa         lea ax, [bp - 6]
@@ -5852,9 +5941,9 @@ loc_F264_074C:
   F264:0756  b80100         mov ax, 1
   F264:0759  e9d400         jmp loc_F264_0830
 loc_F264_075C:
-  F264:075C  f606d70010     test byte ptr [0xd7], 0x10
+  F264:075C  f606d70010     test byte ptr [0xd7], 0x10             ; link_flags_2
   F264:0761  7507           jne loc_F264_076A
-  F264:0763  f606d70008     test byte ptr [0xd7], 8
+  F264:0763  f606d70008     test byte ptr [0xd7], 8                ; link_flags_2
   F264:0768  7409           je loc_F264_0773
 loc_F264_076A:
   F264:076A  b80700         mov ax, 7
@@ -5862,7 +5951,7 @@ loc_F264_076A:
   F264:076E  8d46e4         lea ax, [bp - 0x1c]
   F264:0771  eb0c           jmp loc_F264_077F
 loc_F264_0773:
-  F264:0773  9a970cc4f0     lcall sub_F0C4_0C97
+  F264:0773  9a970cc4f0     lcall link_start_auto_2
   F264:0778  b80600         mov ax, 6
   F264:077B  50             push ax
   F264:077C  8d46ec         lea ax, [bp - 0x14]
@@ -5874,7 +5963,7 @@ loc_F264_077F:
   F264:0789  b80200         mov ax, 2
   F264:078C  e9a100         jmp loc_F264_0830
 loc_F264_078F:
-  F264:078F  9ac70cc4f0     lcall sub_F0C4_0CC7
+  F264:078F  9ac70cc4f0     lcall link_start_auto_3
   F264:0794  b80600         mov ax, 6
   F264:0797  50             push ax
   F264:0798  8d46de         lea ax, [bp - 0x22]
@@ -5887,8 +5976,8 @@ loc_F264_078F:
 loc_F264_07AB:
   F264:07AB  807e0880       cmp byte ptr [bp + 8], 0x80
   F264:07AF  7529           jne loc_F264_07DA
-  F264:07B1  9af70cc4f0     lcall sub_F0C4_0CF7
-  F264:07B6  9ac50775f9     lcall sub_F975_07C5
+  F264:07B1  9af70cc4f0     lcall link_start_auto_4
+  F264:07B6  9ac50775f9     lcall get_reg_96_AGCTYPE
   F264:07BB  0bc0           or ax, ax
   F264:07BD  b80600         mov ax, 6
   F264:07C0  50             push ax
@@ -5907,7 +5996,7 @@ loc_F264_07CB:
 loc_F264_07DA:
   F264:07DA  807e08b0       cmp byte ptr [bp + 8], 0xb0
   F264:07DE  751b           jne loc_F264_07FB
-  F264:07E0  9af70cc4f0     lcall sub_F0C4_0CF7
+  F264:07E0  9af70cc4f0     lcall link_start_auto_4
   F264:07E5  b80600         mov ax, 6
   F264:07E8  50             push ax
   F264:07E9  8d46c4         lea ax, [bp - 0x3c]
@@ -5920,7 +6009,7 @@ loc_F264_07DA:
 loc_F264_07FB:
   F264:07FB  807e08a0       cmp byte ptr [bp + 8], 0xa0
   F264:07FF  7537           jne loc_F264_0838
-  F264:0801  9af70cc4f0     lcall sub_F0C4_0CF7
+  F264:0801  9af70cc4f0     lcall link_start_auto_4
   F264:0806  b80600         mov ax, 6
   F264:0809  50             push ax
   F264:080A  8d46be         lea ax, [bp - 0x42]
@@ -5941,7 +6030,7 @@ loc_F264_081C:
   F264:082D  b80500         mov ax, 5
 loc_F264_0830:
   F264:0830  50             push ax
-  F264:0831  9a260071f9     lcall sub_F971_0026
+  F264:0831  9a260071f9     lcall set_link_auto_running
   F264:0836  44             inc sp
   F264:0837  44             inc sp
 loc_F264_0838:
@@ -5959,6 +6048,7 @@ loc_F264_0838:
   F264:084B  cb             retf 
 
 ; ---------------- cdb_E0_write_lut   linear F2E8C
+; E0: writes half of the averaging table
 ; called from F264:02DC
 cdb_E0_write_lut:
   F264:084C  55             push bp
@@ -6015,7 +6105,7 @@ loc_F264_08C6:
   F264:08C7  9a7c0acbf4     lcall select_bank
 loc_F264_08CC:
   F264:08CC  ba5001         mov dx, 0x150
-  F264:08CF  ec             in al, dx                              ; port 0150
+  F264:08CF  ec             in al, dx                              ; port 0150 status_in
   F264:08D0  a880           test al, 0x80
   F264:08D2  74f8           je loc_F264_08CC
   F264:08D4  ff76fe         push word ptr [bp - 2]
@@ -6043,6 +6133,7 @@ loc_F264_08CC:
   F264:0912  cb             retf 
 
 ; ---------------- cdb_E8_read_image   linear F2F53
+; E8: reads the image memory
 ; called from F264:02F4
 cdb_E8_read_image:
   F264:0913  55             push bp
@@ -6109,7 +6200,7 @@ loc_F264_09A1:
   F264:09AF  44             inc sp
 loc_F264_09B0:
   F264:09B0  ba5001         mov dx, 0x150
-  F264:09B3  ec             in al, dx                              ; port 0150
+  F264:09B3  ec             in al, dx                              ; port 0150 status_in
   F264:09B4  a880           test al, 0x80
   F264:09B6  74f8           je loc_F264_09B0
   F264:09B8  807e0903       cmp byte ptr [bp + 9], 3
@@ -6190,6 +6281,7 @@ loc_F264_0A5E:
   F264:0A86  cb             retf 
 
 ; ---------------- cdb_EA_write_image   linear F30C7
+; EA: writes the image memory
 ; called from F264:030C
 cdb_EA_write_image:
   F264:0A87  55             push bp
@@ -6257,7 +6349,7 @@ loc_F264_0B15:
   F264:0B26  83c404         add sp, 4
 loc_F264_0B29:
   F264:0B29  ba5001         mov dx, 0x150
-  F264:0B2C  ec             in al, dx                              ; port 0150
+  F264:0B2C  ec             in al, dx                              ; port 0150 status_in
   F264:0B2D  a880           test al, 0x80
   F264:0B2F  74f8           je loc_F264_0B29
   F264:0B31  807e0903       cmp byte ptr [bp + 9], 3
@@ -6335,6 +6427,7 @@ loc_F264_0BDD:
   F264:0BFA  cb             retf 
 
 ; ---------------- cdb_DC_read_port   linear F323B
+; DC: reads any port
 ; called from F264:02AD
 cdb_DC_read_port:
   F264:0BFB  55             push bp
@@ -6364,12 +6457,12 @@ loc_F264_0C28:
   F264:0C2E  8b56fe         mov dx, word ptr [bp - 2]
   F264:0C31  ed             in ax, dx                              ; port ?
 loc_F264_0C32:
-  F264:0C32  a31e29         mov word ptr [0x291e], ax
+  F264:0C32  a31e29         mov word ptr [0x291e], ax              ; dc_buffer
 loc_F264_0C35:
   F264:0C35  8a4608         mov al, byte ptr [bp + 8]
   F264:0C38  2ae4           sub ah, ah
   F264:0C3A  50             push ax
-  F264:0C3B  b81e29         mov ax, 0x291e
+  F264:0C3B  b81e29         mov ax, 0x291e                         ; dc_buffer
   F264:0C3E  1e             push ds
   F264:0C3F  50             push ax
   F264:0C40  2bc0           sub ax, ax
@@ -6392,6 +6485,7 @@ loc_F264_0C35:
   F264:0C6A  c3             ret 
 
 ; ---------------- cdb_DD_write_port   linear F32AB
+; DD: writes any port
 ; called from F264:02C4
 cdb_DD_write_port:
   F264:0C6B  55             push bp
@@ -6403,7 +6497,7 @@ cdb_DD_write_port:
   F264:0C77  8a4608         mov al, byte ptr [bp + 8]
   F264:0C7A  2ae4           sub ah, ah
   F264:0C7C  50             push ax
-  F264:0C7D  b82029         mov ax, 0x2920
+  F264:0C7D  b82029         mov ax, 0x2920                         ; dd_buffer
   F264:0C80  1e             push ds
   F264:0C81  50             push ax
   F264:0C82  b80100         mov ax, 1
@@ -6427,7 +6521,7 @@ cdb_DD_write_port:
   F264:0CB4  807e0500       cmp byte ptr [bp + 5], 0
   F264:0CB8  7509           jne loc_F264_0CC3
   F264:0CBA  8b56fe         mov dx, word ptr [bp - 2]
-  F264:0CBD  a02029         mov al, byte ptr [0x2920]
+  F264:0CBD  a02029         mov al, byte ptr [0x2920]              ; dd_buffer
   F264:0CC0  ee             out dx, al                             ; port ?
   F264:0CC1  eb22           jmp loc_F264_0CE5
 loc_F264_0CC3:
@@ -6438,7 +6532,7 @@ loc_F264_0CC3:
   F264:0CCE  8946fc         mov word ptr [bp - 4], ax
   F264:0CD1  b108           mov cl, 8
   F264:0CD3  d366fc         shl word ptr [bp - 4], cl
-  F264:0CD6  a02029         mov al, byte ptr [0x2920]
+  F264:0CD6  a02029         mov al, byte ptr [0x2920]              ; dd_buffer
   F264:0CD9  2ae4           sub ah, ah
   F264:0CDB  0146fc         add word ptr [bp - 4], ax
   F264:0CDE  8b56fe         mov dx, word ptr [bp - 2]
@@ -6454,9 +6548,10 @@ loc_F264_0CE5:
   F264:0CF3  5d             pop bp
   F264:0CF4  c3             ret 
 
-; ---------------- sub_F264_0CF5   linear F3335
+; ---------------- cdb_00_test_ready   linear F3335
+; code 04 on the 5900 family until the link is up
 ; called from F264:00F6
-sub_F264_0CF5:
+cdb_00_test_ready:
   F264:0CF5  55             push bp
   F264:0CF6  8bec           mov bp, sp
   F264:0CF8  1e             push ds
@@ -6465,11 +6560,11 @@ sub_F264_0CF5:
   F264:0CFE  9a1e0100f0     lcall is_5900_family
   F264:0D03  3d0100         cmp ax, 1
   F264:0D06  751a           jne loc_F264_0D22
-  F264:0D08  9ad804c4f0     lcall sub_F0C4_04D8
+  F264:0D08  9ad804c4f0     lcall get_link_up
   F264:0D0D  3d0100         cmp ax, 1
   F264:0D10  7410           je loc_F264_0D22
-  F264:0D12  c706cc000200   mov word ptr [0xcc], 2
-  F264:0D18  c706ce000400   mov word ptr [0xce], 4
+  F264:0D12  c706cc000200   mov word ptr [0xcc], 2                 ; sense_key
+  F264:0D18  c706ce000400   mov word ptr [0xce], 4                 ; sense_code
   F264:0D1E  b80200         mov ax, 2
   F264:0D21  a92bc0         test ax, 0xc02b                        ; loc_F264_0D22 is inside: sub ax, ax
   F264:0D24  50             push ax
@@ -6481,6 +6576,7 @@ sub_F264_0CF5:
   F264:0D2E  c3             ret 
 
 ; ---------------- set_first_poll   linear F336F
+; set at start-up
 ; called from F000:01AF, F264:0D7D
 set_first_poll:
   F264:0D2F  55             push bp
@@ -6489,12 +6585,13 @@ set_first_poll:
   F264:0D33  b84000         mov ax, 0x40
   F264:0D36  8ed8           mov ds, ax
   F264:0D38  8b4606         mov ax, word ptr [bp + 6]
-  F264:0D3B  a3d000         mov word ptr [0xd0], ax
+  F264:0D3B  a3d000         mov word ptr [0xd0], ax                ; first_poll
   F264:0D3E  1f             pop ds
   F264:0D3F  5d             pop bp
   F264:0D40  cb             retf 
 
 ; ---------------- is_first_poll   linear F3381
+; the same, read
 ; called from F264:0D5A
 is_first_poll:
   F264:0D41  55             push bp
@@ -6502,12 +6599,13 @@ is_first_poll:
   F264:0D44  1e             push ds
   F264:0D45  b84000         mov ax, 0x40
   F264:0D48  8ed8           mov ds, ax
-  F264:0D4A  a1d000         mov ax, word ptr [0xd0]
+  F264:0D4A  a1d000         mov ax, word ptr [0xd0]                ; first_poll
   F264:0D4D  1f             pop ds
   F264:0D4E  5d             pop bp
   F264:0D4F  cb             retf 
 
 ; ---------------- cdb_02_anything_new   linear F3390
+; 02: check condition with sense 6/29 the first time, later 9/80 if a register is new, else good
 ; called from F264:00FC
 cdb_02_anything_new:
   F264:0D50  55             push bp
@@ -6519,8 +6617,8 @@ cdb_02_anything_new:
   F264:0D5A  e8e4ff         call is_first_poll
   F264:0D5D  3d0100         cmp ax, 1
   F264:0D60  7520           jne loc_F264_0D82
-  F264:0D62  c706cc000600   mov word ptr [0xcc], 6
-  F264:0D68  c706ce002900   mov word ptr [0xce], 0x29
+  F264:0D62  c706cc000600   mov word ptr [0xcc], 6                 ; sense_key
+  F264:0D68  c706ce002900   mov word ptr [0xce], 0x29              ; sense_code
   F264:0D6E  b80200         mov ax, 2
   F264:0D71  50             push ax
   F264:0D72  9ada0217f2     lcall scsi_set_status
@@ -6536,8 +6634,8 @@ loc_F264_0D82:
   F264:0D83  e84718         call is_something_new
   F264:0D86  0bc0           or ax, ax
   F264:0D88  7410           je loc_F264_0D9A
-  F264:0D8A  c706cc000900   mov word ptr [0xcc], 9
-  F264:0D90  c706ce008000   mov word ptr [0xce], 0x80
+  F264:0D8A  c706cc000900   mov word ptr [0xcc], 9                 ; sense_key
+  F264:0D90  c706ce008000   mov word ptr [0xce], 0x80              ; sense_code
   F264:0D96  b80200         mov ax, 2
   F264:0D99  a92bc0         test ax, 0xc02b                        ; loc_F264_0D9A is inside: sub ax, ax
   F264:0D9C  50             push ax
@@ -6550,6 +6648,7 @@ loc_F264_0DA2:
   F264:0DA6  c3             ret 
 
 ; ---------------- cdb_03_request_sense   linear F33E7
+; 03: sense data of 18 bytes, then clears the code
 ; called from F264:010E
 cdb_03_request_sense:
   F264:0DA7  55             push bp
@@ -6557,14 +6656,14 @@ cdb_03_request_sense:
   F264:0DAA  1e             push ds
   F264:0DAB  b84000         mov ax, 0x40
   F264:0DAE  8ed8           mov ds, ax
-  F264:0DB0  a0cc00         mov al, byte ptr [0xcc]
+  F264:0DB0  a0cc00         mov al, byte ptr [0xcc]                ; sense_key
   F264:0DB3  a2da00         mov byte ptr [0xda], al
-  F264:0DB6  a0ce00         mov al, byte ptr [0xce]
+  F264:0DB6  a0ce00         mov al, byte ptr [0xce]                ; sense_code
   F264:0DB9  a2e400         mov byte ptr [0xe4], al
   F264:0DBC  8a4604         mov al, byte ptr [bp + 4]
   F264:0DBF  2ae4           sub ah, ah
   F264:0DC1  50             push ax
-  F264:0DC2  b8d800         mov ax, 0xd8
+  F264:0DC2  b8d800         mov ax, 0xd8                           ; sense_data
   F264:0DC5  1e             push ds
   F264:0DC6  50             push ax
   F264:0DC7  2bc0           sub ax, ax
@@ -6581,13 +6680,14 @@ cdb_03_request_sense:
   F264:0DE4  50             push ax
   F264:0DE5  9ada0217f2     lcall scsi_set_status
   F264:0DEA  83c40e         add sp, 0xe
-  F264:0DED  c706cc000000   mov word ptr [0xcc], 0
-  F264:0DF3  c706ce000000   mov word ptr [0xce], 0
+  F264:0DED  c706cc000000   mov word ptr [0xcc], 0                 ; sense_key
+  F264:0DF3  c706ce000000   mov word ptr [0xce], 0                 ; sense_code
   F264:0DF9  1f             pop ds
   F264:0DFA  5d             pop bp
   F264:0DFB  c3             ret 
 
 ; ---------------- cdb_12_inquiry   linear F343C
+; 12: inquiry. With a LUN it gives another name
 ; called from F264:0125
 cdb_12_inquiry:
   F264:0DFC  55             push bp
@@ -6605,7 +6705,7 @@ cdb_12_inquiry:
 loc_F264_0E16:
   F264:0E16  2ae4           sub ah, ah
   F264:0E18  50             push ax
-  F264:0E19  b80e01         mov ax, 0x10e
+  F264:0E19  b80e01         mov ax, 0x10e                          ; inquiry_data_lun
 loc_F264_0E1C:
   F264:0E1C  1e             push ds
   F264:0E1D  50             push ax
@@ -6628,6 +6728,7 @@ loc_F264_0E1C:
   F264:0E46  c3             ret 
 
 ; ---------------- cdb_C0_bus_send_2_body   linear F3487
+; C0: message to the boards, chooses by length
 ; called from F264:0137
 cdb_C0_bus_send_2_body:
   F264:0E47  55             push bp
@@ -6640,7 +6741,7 @@ cdb_C0_bus_send_2_body:
   F264:0E52  8a4604         mov al, byte ptr [bp + 4]
   F264:0E55  2ae4           sub ah, ah
   F264:0E57  50             push ax
-  F264:0E58  b82229         mov ax, 0x2922
+  F264:0E58  b82229         mov ax, 0x2922                         ; c0_2_buffer
   F264:0E5B  1e             push ds
   F264:0E5C  50             push ax
   F264:0E5D  b80100         mov ax, 1
@@ -6653,7 +6754,7 @@ cdb_C0_bus_send_2_body:
   F264:0E6F  50             push ax
   F264:0E70  9ae60317f2     lcall scsi_data_phase
   F264:0E75  9a5d0417f2     lcall scsi_run_transfer
-  F264:0E7A  b82229         mov ax, 0x2922
+  F264:0E7A  b82229         mov ax, 0x2922                         ; c0_2_buffer
   F264:0E7D  1e             push ds
   F264:0E7E  50             push ax
   F264:0E7F  9a2d00c5f5     lcall read_word_argument
@@ -6672,8 +6773,8 @@ loc_F264_0EA1:
   F264:0EA5  e82700         call queue_message_2
   F264:0EA8  0bc0           or ax, ax
   F264:0EAA  7510           jne loc_F264_0EBC
-  F264:0EAC  c706cc000900   mov word ptr [0xcc], 9
-  F264:0EB2  c706ce008100   mov word ptr [0xce], 0x81
+  F264:0EAC  c706cc000900   mov word ptr [0xcc], 9                 ; sense_key
+  F264:0EB2  c706ce008100   mov word ptr [0xce], 0x81              ; sense_code
   F264:0EB8  b80200         mov ax, 2
   F264:0EBB  a92bc0         test ax, 0xc02b                        ; loc_F264_0EBC is inside: sub ax, ax
   F264:0EBE  50             push ax
@@ -6686,6 +6787,7 @@ loc_F264_0EA1:
   F264:0ECE  c3             ret 
 
 ; ---------------- queue_message_2   linear F350F
+; 2 bytes into the send queue
 ; called from F264:0511, F264:0EA5, F264:2640, F264:266F
 queue_message_2:
   F264:0ECF  55             push bp
@@ -6709,6 +6811,7 @@ loc_F264_0EED:
   F264:0EEF  cb             retf 
 
 ; ---------------- queue_message_4   linear F3530
+; 4 bytes into the send queue
 ; called from F264:0552, F264:0F94
 queue_message_4:
   F264:0EF0  55             push bp
@@ -6732,6 +6835,7 @@ loc_F264_0F12:
   F264:0F14  cb             retf 
 
 ; ---------------- queue_message_8   linear F3555
+; 8 bytes into the send queue
 ; called from F264:05A1, F264:1048
 queue_message_8:
   F264:0F15  55             push bp
@@ -6757,6 +6861,7 @@ loc_F264_0F3D:
   F264:0F3F  cb             retf 
 
 ; ---------------- cdb_C0_bus_send_4   linear F3580
+; C0 with 4 bytes
 ; called from F264:0146
 cdb_C0_bus_send_4:
   F264:0F40  55             push bp
@@ -6768,7 +6873,7 @@ cdb_C0_bus_send_4:
   F264:0F4C  8a4604         mov al, byte ptr [bp + 4]
   F264:0F4F  2ae4           sub ah, ah
   F264:0F51  50             push ax
-  F264:0F52  b82829         mov ax, 0x2928
+  F264:0F52  b82829         mov ax, 0x2928                         ; c0_4_buffer
   F264:0F55  1e             push ds
   F264:0F56  50             push ax
   F264:0F57  b80100         mov ax, 1
@@ -6781,7 +6886,7 @@ cdb_C0_bus_send_4:
   F264:0F69  50             push ax
   F264:0F6A  9ae60317f2     lcall scsi_data_phase
   F264:0F6F  9a5d0417f2     lcall scsi_run_transfer
-  F264:0F74  b82829         mov ax, 0x2928
+  F264:0F74  b82829         mov ax, 0x2928                         ; c0_4_buffer
   F264:0F77  1e             push ds
   F264:0F78  50             push ax
   F264:0F79  9a6800c5f5     lcall read_long_argument
@@ -6789,7 +6894,7 @@ cdb_C0_bus_send_4:
   F264:0F81  8956fe         mov word ptr [bp - 2], dx
   F264:0F84  52             push dx
   F264:0F85  50             push ax
-  F264:0F86  9a0a00c5f5     lcall sub_F5C5_000A
+  F264:0F86  9a0a00c5f5     lcall wait_queue_room
   F264:0F8B  8946f8         mov word ptr [bp - 8], ax
   F264:0F8E  8956fa         mov word ptr [bp - 6], dx
   F264:0F91  52             push dx
@@ -6798,8 +6903,8 @@ cdb_C0_bus_send_4:
   F264:0F94  e859ff         call queue_message_4
   F264:0F97  0bc0           or ax, ax
   F264:0F99  7510           jne loc_F264_0FAB
-  F264:0F9B  c706cc000900   mov word ptr [0xcc], 9
-  F264:0FA1  c706ce008100   mov word ptr [0xce], 0x81
+  F264:0F9B  c706cc000900   mov word ptr [0xcc], 9                 ; sense_key
+  F264:0FA1  c706ce008100   mov word ptr [0xce], 0x81              ; sense_code
   F264:0FA7  b80200         mov ax, 2
   F264:0FAA  a92bc0         test ax, 0xc02b                        ; loc_F264_0FAB is inside: sub ax, ax
   F264:0FAD  50             push ax
@@ -6813,6 +6918,7 @@ cdb_C0_bus_send_4:
   F264:0FC0  c3             ret 
 
 ; ---------------- cdb_C0_bus_send_8   linear F3601
+; C0 with 8 bytes
 ; called from F264:0155
 cdb_C0_bus_send_8:
   F264:0FC1  55             push bp
@@ -6824,7 +6930,7 @@ cdb_C0_bus_send_8:
   F264:0FCD  8a4604         mov al, byte ptr [bp + 4]
   F264:0FD0  2ae4           sub ah, ah
   F264:0FD2  50             push ax
-  F264:0FD3  b83229         mov ax, 0x2932
+  F264:0FD3  b83229         mov ax, 0x2932                         ; c0_8_buffer
   F264:0FD6  1e             push ds
   F264:0FD7  50             push ax
   F264:0FD8  b80100         mov ax, 1
@@ -6837,7 +6943,7 @@ cdb_C0_bus_send_8:
   F264:0FEA  50             push ax
   F264:0FEB  9ae60317f2     lcall scsi_data_phase
   F264:0FF0  9a5d0417f2     lcall scsi_run_transfer
-  F264:0FF5  a03229         mov al, byte ptr [0x2932]
+  F264:0FF5  a03229         mov al, byte ptr [0x2932]              ; c0_8_buffer
   F264:0FF8  8ae0           mov ah, al
   F264:0FFA  2ac0           sub al, al
   F264:0FFC  8a0e3329       mov cl, byte ptr [0x2933]
@@ -6873,8 +6979,8 @@ cdb_C0_bus_send_8:
   F264:1048  e8cafe         call queue_message_8
   F264:104B  0bc0           or ax, ax
   F264:104D  7510           jne loc_F264_105F
-  F264:104F  c706cc000900   mov word ptr [0xcc], 9
-  F264:1055  c706ce008100   mov word ptr [0xce], 0x81
+  F264:104F  c706cc000900   mov word ptr [0xcc], 9                 ; sense_key
+  F264:1055  c706ce008100   mov word ptr [0xce], 0x81              ; sense_code
   F264:105B  b80200         mov ax, 2
   F264:105E  a92bc0         test ax, 0xc02b                        ; loc_F264_105F is inside: sub ax, ax
   F264:1061  50             push ax
@@ -6886,6 +6992,7 @@ cdb_C0_bus_send_8:
   F264:106E  c3             ret 
 
 ; ---------------- cdb_C0_bus_send_n   linear F36AF
+; C0 with another length
 ; called from F264:015B
 cdb_C0_bus_send_n:
   F264:106F  55             push bp
@@ -6896,7 +7003,7 @@ cdb_C0_bus_send_n:
   F264:1078  8a4604         mov al, byte ptr [bp + 4]
   F264:107B  2ae4           sub ah, ah
   F264:107D  50             push ax
-  F264:107E  b83c29         mov ax, 0x293c
+  F264:107E  b83c29         mov ax, 0x293c                         ; c0_n_buffer
   F264:1081  1e             push ds
   F264:1082  50             push ax
   F264:1083  b80100         mov ax, 1
@@ -6909,7 +7016,7 @@ cdb_C0_bus_send_n:
   F264:1095  50             push ax
   F264:1096  9ae60317f2     lcall scsi_data_phase
   F264:109B  9a5d0417f2     lcall scsi_run_transfer
-  F264:10A0  b83c29         mov ax, 0x293c
+  F264:10A0  b83c29         mov ax, 0x293c                         ; c0_n_buffer
   F264:10A3  1e             push ds
   F264:10A4  50             push ax
   F264:10A5  8a4604         mov al, byte ptr [bp + 4]
@@ -6918,8 +7025,8 @@ cdb_C0_bus_send_n:
   F264:10AB  9a0e00d3fa     lcall bus_queue
   F264:10B0  0ac0           or al, al
   F264:10B2  7410           je loc_F264_10C4
-  F264:10B4  c706cc000900   mov word ptr [0xcc], 9
-  F264:10BA  c706ce008100   mov word ptr [0xce], 0x81
+  F264:10B4  c706cc000900   mov word ptr [0xcc], 9                 ; sense_key
+  F264:10BA  c706ce008100   mov word ptr [0xce], 0x81              ; sense_code
   F264:10C0  b80200         mov ax, 2
   F264:10C3  a92bc0         test ax, 0xc02b                        ; loc_F264_10C4 is inside: sub ax, ax
   F264:10C6  50             push ax
@@ -6930,6 +7037,7 @@ cdb_C0_bus_send_n:
   F264:10D1  c3             ret 
 
 ; ---------------- cdb_C2_scan_mode   linear F3712
+; C2: scan mode, memory mode, exposure meter, mains frequency
 ; called from F264:0180
 cdb_C2_scan_mode:
   F264:10D2  55             push bp
@@ -6955,7 +7063,7 @@ loc_F264_10FD:
   F264:10FD  9a1e0100f0     lcall is_5900_family
   F264:1102  3d0100         cmp ax, 1
   F264:1105  7515           jne loc_F264_111C
-  F264:1107  9a0f0100f0     lcall sub_F000_010F
+  F264:1107  9a0f0100f0     lcall get_model_number
   F264:110C  3d0c17         cmp ax, 0x170c
   F264:110F  750b           jne loc_F264_111C
   F264:1111  b80100         mov ax, 1
@@ -6966,13 +7074,13 @@ loc_F264_10FD:
 loc_F264_111C:
   F264:111C  b80100         mov ax, 1
   F264:111F  50             push ax
-  F264:1120  9abb00e7f6     lcall sub_F6E7_00BB
+  F264:1120  9abb00e7f6     lcall set_meter_allowed
   F264:1125  44             inc sp
   F264:1126  44             inc sp
-  F264:1127  9a6600e7f6     lcall sub_F6E7_0066
+  F264:1127  9a6600e7f6     lcall is_meter_on
   F264:112C  0bc0           or ax, ax
   F264:112E  7548           jne loc_F264_1178
-  F264:1130  9aac00e7f6     lcall sub_F6E7_00AC
+  F264:1130  9aac00e7f6     lcall get_meter_choice
   F264:1135  3d0100         cmp ax, 1
   F264:1138  753e           jne loc_F264_1178
   F264:113A  9a0600e7f6     lcall meter_show
@@ -6981,7 +7089,7 @@ loc_F264_1141:
   F264:1141  9a1e0100f0     lcall is_5900_family
   F264:1146  3d0100         cmp ax, 1
   F264:1149  7514           jne loc_F264_115F
-  F264:114B  9a0f0100f0     lcall sub_F000_010F
+  F264:114B  9a0f0100f0     lcall get_model_number
   F264:1150  3d0c17         cmp ax, 0x170c
   F264:1153  750a           jne loc_F264_115F
   F264:1155  2bc0           sub ax, ax
@@ -6992,10 +7100,10 @@ loc_F264_1141:
 loc_F264_115F:
   F264:115F  2bc0           sub ax, ax
   F264:1161  50             push ax
-  F264:1162  9abb00e7f6     lcall sub_F6E7_00BB
+  F264:1162  9abb00e7f6     lcall set_meter_allowed
   F264:1167  44             inc sp
   F264:1168  44             inc sp
-  F264:1169  9a6600e7f6     lcall sub_F6E7_0066
+  F264:1169  9a6600e7f6     lcall is_meter_on
   F264:116E  3d0100         cmp ax, 1
   F264:1171  7505           jne loc_F264_1178
   F264:1173  9a5000e7f6     lcall meter_hide
@@ -7094,7 +7202,7 @@ loc_F264_1232:
   F264:1238  8a4608         mov al, byte ptr [bp + 8]
   F264:123B  2ae4           sub ah, ah
   F264:123D  50             push ax
-  F264:123E  9a7500e7f6     lcall sub_F6E7_0075
+  F264:123E  9a7500e7f6     lcall meter_select
   F264:1243  ebe9           jmp loc_F264_122E
 loc_F264_1245:
   F264:1245  807e0503       cmp byte ptr [bp + 5], 3
@@ -7114,6 +7222,7 @@ loc_F264_125E:
   F264:1260  c3             ret 
 
 ; ---------------- cdb_C3_image_setting   linear F38A1
+; C3: freeze, scan restart, cursor, text, printer, photo text
 ; called from F264:0189
 cdb_C3_image_setting:
   F264:1261  55             push bp
@@ -7452,6 +7561,7 @@ loc_F264_1501:
   F264:1512  cb             retf 
 
 ; ---------------- photo_start   linear F3B53
+; printer start pulse
 ; called from F264:13A4
 photo_start:
   F264:1513  55             push bp
@@ -7461,12 +7571,13 @@ photo_start:
   F264:151A  8ed8           mov ds, ax
   F264:151C  b80100         mov ax, 1
   F264:151F  ba6001         mov dx, 0x160
-  F264:1522  ee             out dx, al                             ; port 0160 = 01
+  F264:1522  ee             out dx, al                             ; port 0160 printer_start = 01
   F264:1523  1f             pop ds
   F264:1524  5d             pop bp
   F264:1525  cb             retf 
 
 ; ---------------- photo_status_check   linear F3B66
+; main loop: register C1 from the busy signal of the printer
 ; called from F000:0200
 photo_status_check:
   F264:1526  55             push bp
@@ -7477,12 +7588,12 @@ photo_status_check:
   F264:152C  b84000         mov ax, 0x40
   F264:152F  8ed8           mov ds, ax
   F264:1531  ba5001         mov dx, 0x150
-  F264:1534  ec             in al, dx                              ; port 0150
+  F264:1534  ec             in al, dx                              ; port 0150 status_in
   F264:1535  2401           and al, 1
   F264:1537  8846ff         mov byte ptr [bp - 1], al
   F264:153A  2ae4           sub ah, ah
   F264:153C  50             push ax
-  F264:153D  9a21000cf7     lcall sub_F70C_0021
+  F264:153D  9a21000cf7     lcall set_reg_C1_VideoPrinter
   F264:1542  44             inc sp
   F264:1543  44             inc sp
   F264:1544  0bc0           or ax, ax
@@ -7493,7 +7604,7 @@ photo_status_check:
   F264:1550  7506           jne loc_F264_1558
   F264:1552  2bc0           sub ax, ax
   F264:1554  ba6001         mov dx, 0x160
-  F264:1557  ee             out dx, al                             ; port 0160 = 00
+  F264:1557  ee             out dx, al                             ; port 0160 printer_start = 00
 loc_F264_1558:
   F264:1558  1f             pop ds
   F264:1559  8be5           mov sp, bp
@@ -7501,6 +7612,7 @@ loc_F264_1558:
   F264:155C  cb             retf 
 
 ; ---------------- cdb_D0_read_all_registers   linear F3B9D
+; D0: all registers, 4 bytes each
 ; called from F264:0269
 cdb_D0_read_all_registers:
   F264:155D  55             push bp
@@ -7513,7 +7625,7 @@ cdb_D0_read_all_registers:
   F264:156B  d1e0           shl ax, 1
   F264:156D  d1e0           shl ax, 1
   F264:156F  50             push ax
-  F264:1570  b8864c         mov ax, 0x4c86
+  F264:1570  b8864c         mov ax, 0x4c86                         ; reg_00_new
   F264:1573  1e             push ds
   F264:1574  50             push ax
   F264:1575  2bc0           sub ax, ax
@@ -7538,9 +7650,10 @@ cdb_D0_read_all_registers:
   F264:15A4  5d             pop bp
   F264:15A5  c3             ret 
 
-; ---------------- sub_F264_15A6   linear F3BE6
+; ---------------- clear_marks_later_unused   linear F3BE6
+; never used
 ; called from nowhere directly
-sub_F264_15A6:
+clear_marks_later_unused:
   F264:15A6  55             push bp
   F264:15A7  8bec           mov bp, sp
   F264:15A9  1e             push ds
@@ -7560,6 +7673,7 @@ sub_F264_15A6:
   F264:15C9  c3             ret 
 
 ; ---------------- cdb_D1_read_events   linear F3C0A
+; D1: the five stage events (5900 family)
 ; called from F264:026F
 cdb_D1_read_events:
   F264:15CA  55             push bp
@@ -7569,7 +7683,7 @@ cdb_D1_read_events:
   F264:15D1  8ed8           mov ds, ax
   F264:15D3  b81e00         mov ax, 0x1e
   F264:15D6  50             push ax
-  F264:15D7  b8f429         mov ax, 0x29f4
+  F264:15D7  b8f429         mov ax, 0x29f4                         ; link_events
   F264:15DA  1e             push ds
   F264:15DB  50             push ax
   F264:15DC  2bc0           sub ax, ax
@@ -7581,7 +7695,7 @@ cdb_D1_read_events:
   F264:15EA  50             push ax
   F264:15EB  9ae60317f2     lcall scsi_data_phase
   F264:15F0  9a5d0417f2     lcall scsi_run_transfer
-  F264:15F5  c606f42900     mov byte ptr [0x29f4], 0
+  F264:15F5  c606f42900     mov byte ptr [0x29f4], 0               ; link_events
   F264:15FA  c606fa2900     mov byte ptr [0x29fa], 0
   F264:15FF  c606002a00     mov byte ptr [0x2a00], 0
   F264:1604  c606062a00     mov byte ptr [0x2a06], 0
@@ -7595,6 +7709,7 @@ cdb_D1_read_events:
   F264:161B  c3             ret 
 
 ; ---------------- cdb_C8_read_optics   linear F3C5C
+; C8: one register of the column
 ; called from F264:0200
 cdb_C8_read_optics:
   F264:161C  55             push bp
@@ -7655,344 +7770,344 @@ loc_F264_163A:
   F264:16AB  .dw loc_F264_19F3   ; 35, value 87
   F264:16AD  .dw loc_F264_1A0A   ; 36, value 8C
 loc_F264_16AF:
-  F264:16AF  a0d64c         mov al, byte ptr [0x4cd6]
-  F264:16B2  a2be29         mov byte ptr [0x29be], al
+  F264:16AF  a0d64c         mov al, byte ptr [0x4cd6]              ; reg_20_new
+  F264:16B2  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:16B5  a0d74c         mov al, byte ptr [0x4cd7]
   F264:16B8  a2bf29         mov byte ptr [0x29bf], al
   F264:16BB  a0d94c         mov al, byte ptr [0x4cd9]
   F264:16BE  a2c029         mov byte ptr [0x29c0], al
-  F264:16C1  a0d84c         mov al, byte ptr [0x4cd8]
+  F264:16C1  a0d84c         mov al, byte ptr [0x4cd8]              ; reg_20_value
   F264:16C4  e95803         jmp loc_F264_1A1F
 loc_F264_16C7:
-  F264:16C7  a0da4c         mov al, byte ptr [0x4cda]
-  F264:16CA  a2be29         mov byte ptr [0x29be], al
+  F264:16C7  a0da4c         mov al, byte ptr [0x4cda]              ; reg_21_new
+  F264:16CA  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:16CD  a0db4c         mov al, byte ptr [0x4cdb]
   F264:16D0  a2bf29         mov byte ptr [0x29bf], al
   F264:16D3  a0dd4c         mov al, byte ptr [0x4cdd]
   F264:16D6  a2c029         mov byte ptr [0x29c0], al
-  F264:16D9  a0dc4c         mov al, byte ptr [0x4cdc]
+  F264:16D9  a0dc4c         mov al, byte ptr [0x4cdc]              ; reg_21_value
   F264:16DC  e94003         jmp loc_F264_1A1F
 loc_F264_16DF:
-  F264:16DF  a0de4c         mov al, byte ptr [0x4cde]
-  F264:16E2  a2be29         mov byte ptr [0x29be], al
+  F264:16DF  a0de4c         mov al, byte ptr [0x4cde]              ; reg_22_new
+  F264:16E2  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:16E5  a0df4c         mov al, byte ptr [0x4cdf]
   F264:16E8  a2bf29         mov byte ptr [0x29bf], al
   F264:16EB  a0e14c         mov al, byte ptr [0x4ce1]
   F264:16EE  a2c029         mov byte ptr [0x29c0], al
-  F264:16F1  a0e04c         mov al, byte ptr [0x4ce0]
+  F264:16F1  a0e04c         mov al, byte ptr [0x4ce0]              ; reg_22_value
   F264:16F4  e92803         jmp loc_F264_1A1F
 loc_F264_16F7:
-  F264:16F7  a0e24c         mov al, byte ptr [0x4ce2]
-  F264:16FA  a2be29         mov byte ptr [0x29be], al
+  F264:16F7  a0e24c         mov al, byte ptr [0x4ce2]              ; reg_23_new
+  F264:16FA  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:16FD  a0e34c         mov al, byte ptr [0x4ce3]
   F264:1700  a2bf29         mov byte ptr [0x29bf], al
   F264:1703  a0e54c         mov al, byte ptr [0x4ce5]
   F264:1706  a2c029         mov byte ptr [0x29c0], al
-  F264:1709  a0e44c         mov al, byte ptr [0x4ce4]
+  F264:1709  a0e44c         mov al, byte ptr [0x4ce4]              ; reg_23_value
   F264:170C  e91003         jmp loc_F264_1A1F
 loc_F264_170F:
-  F264:170F  a0e64c         mov al, byte ptr [0x4ce6]
-  F264:1712  a2be29         mov byte ptr [0x29be], al
+  F264:170F  a0e64c         mov al, byte ptr [0x4ce6]              ; reg_24_new
+  F264:1712  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:1715  a0e74c         mov al, byte ptr [0x4ce7]
   F264:1718  a2bf29         mov byte ptr [0x29bf], al
   F264:171B  a0e94c         mov al, byte ptr [0x4ce9]
   F264:171E  a2c029         mov byte ptr [0x29c0], al
-  F264:1721  a0e84c         mov al, byte ptr [0x4ce8]
+  F264:1721  a0e84c         mov al, byte ptr [0x4ce8]              ; reg_24_value
   F264:1724  e9f802         jmp loc_F264_1A1F
 loc_F264_1727:
-  F264:1727  a0b24e         mov al, byte ptr [0x4eb2]
-  F264:172A  a2be29         mov byte ptr [0x29be], al
+  F264:1727  a0b24e         mov al, byte ptr [0x4eb2]              ; reg_25_new
+  F264:172A  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:172D  a0b34e         mov al, byte ptr [0x4eb3]
   F264:1730  a2bf29         mov byte ptr [0x29bf], al
   F264:1733  a0b54e         mov al, byte ptr [0x4eb5]
   F264:1736  a2c029         mov byte ptr [0x29c0], al
-  F264:1739  a0b44e         mov al, byte ptr [0x4eb4]
+  F264:1739  a0b44e         mov al, byte ptr [0x4eb4]              ; reg_25_value
   F264:173C  e9e002         jmp loc_F264_1A1F
 loc_F264_173F:
-  F264:173F  a0ea4c         mov al, byte ptr [0x4cea]
-  F264:1742  a2be29         mov byte ptr [0x29be], al
+  F264:173F  a0ea4c         mov al, byte ptr [0x4cea]              ; reg_30_new
+  F264:1742  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:1745  a0eb4c         mov al, byte ptr [0x4ceb]
   F264:1748  a2bf29         mov byte ptr [0x29bf], al
   F264:174B  a0ed4c         mov al, byte ptr [0x4ced]
   F264:174E  a2c029         mov byte ptr [0x29c0], al
-  F264:1751  a0ec4c         mov al, byte ptr [0x4cec]
+  F264:1751  a0ec4c         mov al, byte ptr [0x4cec]              ; reg_30_value
   F264:1754  e9c802         jmp loc_F264_1A1F
 loc_F264_1757:
-  F264:1757  a0ee4c         mov al, byte ptr [0x4cee]
-  F264:175A  a2be29         mov byte ptr [0x29be], al
+  F264:1757  a0ee4c         mov al, byte ptr [0x4cee]              ; reg_32_new
+  F264:175A  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:175D  a0ef4c         mov al, byte ptr [0x4cef]
   F264:1760  a2bf29         mov byte ptr [0x29bf], al
   F264:1763  a0f14c         mov al, byte ptr [0x4cf1]
   F264:1766  a2c029         mov byte ptr [0x29c0], al
-  F264:1769  a0f04c         mov al, byte ptr [0x4cf0]
+  F264:1769  a0f04c         mov al, byte ptr [0x4cf0]              ; reg_32_value
   F264:176C  e9b002         jmp loc_F264_1A1F
 loc_F264_176F:
-  F264:176F  a0f24c         mov al, byte ptr [0x4cf2]
-  F264:1772  a2be29         mov byte ptr [0x29be], al
+  F264:176F  a0f24c         mov al, byte ptr [0x4cf2]              ; reg_33_new
+  F264:1772  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:1775  a0f34c         mov al, byte ptr [0x4cf3]
   F264:1778  a2bf29         mov byte ptr [0x29bf], al
   F264:177B  a0f54c         mov al, byte ptr [0x4cf5]
   F264:177E  a2c029         mov byte ptr [0x29c0], al
-  F264:1781  a0f44c         mov al, byte ptr [0x4cf4]
+  F264:1781  a0f44c         mov al, byte ptr [0x4cf4]              ; reg_33_value
   F264:1784  e99802         jmp loc_F264_1A1F
 loc_F264_1787:
-  F264:1787  a0f64c         mov al, byte ptr [0x4cf6]
-  F264:178A  a2be29         mov byte ptr [0x29be], al
+  F264:1787  a0f64c         mov al, byte ptr [0x4cf6]              ; reg_34_new
+  F264:178A  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:178D  a0f74c         mov al, byte ptr [0x4cf7]
   F264:1790  a2bf29         mov byte ptr [0x29bf], al
   F264:1793  a0f94c         mov al, byte ptr [0x4cf9]
   F264:1796  a2c029         mov byte ptr [0x29c0], al
-  F264:1799  a0f84c         mov al, byte ptr [0x4cf8]
+  F264:1799  a0f84c         mov al, byte ptr [0x4cf8]              ; reg_34_value
   F264:179C  e98002         jmp loc_F264_1A1F
 loc_F264_179F:
-  F264:179F  a0fa4c         mov al, byte ptr [0x4cfa]
-  F264:17A2  a2be29         mov byte ptr [0x29be], al
+  F264:179F  a0fa4c         mov al, byte ptr [0x4cfa]              ; reg_35_new
+  F264:17A2  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:17A5  a0fb4c         mov al, byte ptr [0x4cfb]
   F264:17A8  a2bf29         mov byte ptr [0x29bf], al
   F264:17AB  a0fd4c         mov al, byte ptr [0x4cfd]
   F264:17AE  a2c029         mov byte ptr [0x29c0], al
-  F264:17B1  a0fc4c         mov al, byte ptr [0x4cfc]
+  F264:17B1  a0fc4c         mov al, byte ptr [0x4cfc]              ; reg_35_value
   F264:17B4  e96802         jmp loc_F264_1A1F
 loc_F264_17B7:
-  F264:17B7  a0fe4c         mov al, byte ptr [0x4cfe]
-  F264:17BA  a2be29         mov byte ptr [0x29be], al
+  F264:17B7  a0fe4c         mov al, byte ptr [0x4cfe]              ; reg_36_new
+  F264:17BA  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:17BD  a0ff4c         mov al, byte ptr [0x4cff]
   F264:17C0  a2bf29         mov byte ptr [0x29bf], al
   F264:17C3  a0014d         mov al, byte ptr [0x4d01]
   F264:17C6  a2c029         mov byte ptr [0x29c0], al
-  F264:17C9  a0004d         mov al, byte ptr [0x4d00]
+  F264:17C9  a0004d         mov al, byte ptr [0x4d00]              ; reg_36_value
   F264:17CC  e95002         jmp loc_F264_1A1F
 loc_F264_17CF:
-  F264:17CF  a0024d         mov al, byte ptr [0x4d02]
-  F264:17D2  a2be29         mov byte ptr [0x29be], al
+  F264:17CF  a0024d         mov al, byte ptr [0x4d02]              ; reg_37_new
+  F264:17D2  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:17D5  a0034d         mov al, byte ptr [0x4d03]
   F264:17D8  a2bf29         mov byte ptr [0x29bf], al
   F264:17DB  a0054d         mov al, byte ptr [0x4d05]
   F264:17DE  a2c029         mov byte ptr [0x29c0], al
-  F264:17E1  a0044d         mov al, byte ptr [0x4d04]
+  F264:17E1  a0044d         mov al, byte ptr [0x4d04]              ; reg_37_value
   F264:17E4  e93802         jmp loc_F264_1A1F
 loc_F264_17E7:
-  F264:17E7  a0064d         mov al, byte ptr [0x4d06]
-  F264:17EA  a2be29         mov byte ptr [0x29be], al
+  F264:17E7  a0064d         mov al, byte ptr [0x4d06]              ; reg_38_new
+  F264:17EA  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:17ED  a0074d         mov al, byte ptr [0x4d07]
   F264:17F0  a2bf29         mov byte ptr [0x29bf], al
   F264:17F3  a0094d         mov al, byte ptr [0x4d09]
   F264:17F6  a2c029         mov byte ptr [0x29c0], al
-  F264:17F9  a0084d         mov al, byte ptr [0x4d08]
+  F264:17F9  a0084d         mov al, byte ptr [0x4d08]              ; reg_38_value
   F264:17FC  e92002         jmp loc_F264_1A1F
 loc_F264_17FF:
-  F264:17FF  a00a4d         mov al, byte ptr [0x4d0a]
-  F264:1802  a2be29         mov byte ptr [0x29be], al
+  F264:17FF  a00a4d         mov al, byte ptr [0x4d0a]              ; reg_40_new
+  F264:1802  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:1805  a00b4d         mov al, byte ptr [0x4d0b]
   F264:1808  a2bf29         mov byte ptr [0x29bf], al
   F264:180B  a00d4d         mov al, byte ptr [0x4d0d]
   F264:180E  a2c029         mov byte ptr [0x29c0], al
-  F264:1811  a00c4d         mov al, byte ptr [0x4d0c]
+  F264:1811  a00c4d         mov al, byte ptr [0x4d0c]              ; reg_40_value
   F264:1814  e90802         jmp loc_F264_1A1F
 loc_F264_1817:
-  F264:1817  a00e4d         mov al, byte ptr [0x4d0e]
-  F264:181A  a2be29         mov byte ptr [0x29be], al
+  F264:1817  a00e4d         mov al, byte ptr [0x4d0e]              ; reg_41_new
+  F264:181A  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:181D  a00f4d         mov al, byte ptr [0x4d0f]
   F264:1820  a2bf29         mov byte ptr [0x29bf], al
   F264:1823  a0114d         mov al, byte ptr [0x4d11]
   F264:1826  a2c029         mov byte ptr [0x29c0], al
-  F264:1829  a0104d         mov al, byte ptr [0x4d10]
+  F264:1829  a0104d         mov al, byte ptr [0x4d10]              ; reg_41_value
   F264:182C  e9f001         jmp loc_F264_1A1F
 loc_F264_182F:
-  F264:182F  a0124d         mov al, byte ptr [0x4d12]
-  F264:1832  a2be29         mov byte ptr [0x29be], al
+  F264:182F  a0124d         mov al, byte ptr [0x4d12]              ; reg_50_new
+  F264:1832  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:1835  a0134d         mov al, byte ptr [0x4d13]
   F264:1838  a2bf29         mov byte ptr [0x29bf], al
   F264:183B  a0154d         mov al, byte ptr [0x4d15]
   F264:183E  a2c029         mov byte ptr [0x29c0], al
-  F264:1841  a0144d         mov al, byte ptr [0x4d14]
+  F264:1841  a0144d         mov al, byte ptr [0x4d14]              ; reg_50_value
   F264:1844  e9d801         jmp loc_F264_1A1F
 loc_F264_1847:
-  F264:1847  a0164d         mov al, byte ptr [0x4d16]
-  F264:184A  a2be29         mov byte ptr [0x29be], al
+  F264:1847  a0164d         mov al, byte ptr [0x4d16]              ; reg_51_new
+  F264:184A  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:184D  a0174d         mov al, byte ptr [0x4d17]
   F264:1850  a2bf29         mov byte ptr [0x29bf], al
   F264:1853  a0194d         mov al, byte ptr [0x4d19]
   F264:1856  a2c029         mov byte ptr [0x29c0], al
-  F264:1859  a0184d         mov al, byte ptr [0x4d18]
+  F264:1859  a0184d         mov al, byte ptr [0x4d18]              ; reg_51_value
   F264:185C  e9c001         jmp loc_F264_1A1F
 loc_F264_185F:
-  F264:185F  a01a4d         mov al, byte ptr [0x4d1a]
-  F264:1862  a2be29         mov byte ptr [0x29be], al
+  F264:185F  a01a4d         mov al, byte ptr [0x4d1a]              ; reg_52_new
+  F264:1862  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:1865  a01b4d         mov al, byte ptr [0x4d1b]
   F264:1868  a2bf29         mov byte ptr [0x29bf], al
   F264:186B  a01d4d         mov al, byte ptr [0x4d1d]
   F264:186E  a2c029         mov byte ptr [0x29c0], al
-  F264:1871  a01c4d         mov al, byte ptr [0x4d1c]
+  F264:1871  a01c4d         mov al, byte ptr [0x4d1c]              ; reg_52_value
   F264:1874  e9a801         jmp loc_F264_1A1F
 loc_F264_1877:
-  F264:1877  a01e4d         mov al, byte ptr [0x4d1e]
-  F264:187A  a2be29         mov byte ptr [0x29be], al
+  F264:1877  a01e4d         mov al, byte ptr [0x4d1e]              ; reg_53_new
+  F264:187A  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:187D  a01f4d         mov al, byte ptr [0x4d1f]
   F264:1880  a2bf29         mov byte ptr [0x29bf], al
   F264:1883  a0214d         mov al, byte ptr [0x4d21]
   F264:1886  a2c029         mov byte ptr [0x29c0], al
-  F264:1889  a0204d         mov al, byte ptr [0x4d20]
+  F264:1889  a0204d         mov al, byte ptr [0x4d20]              ; reg_53_value
   F264:188C  e99001         jmp loc_F264_1A1F
 loc_F264_188F:
-  F264:188F  a0224d         mov al, byte ptr [0x4d22]
-  F264:1892  a2be29         mov byte ptr [0x29be], al
+  F264:188F  a0224d         mov al, byte ptr [0x4d22]              ; reg_60_new
+  F264:1892  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:1895  a0234d         mov al, byte ptr [0x4d23]
   F264:1898  a2bf29         mov byte ptr [0x29bf], al
   F264:189B  a0254d         mov al, byte ptr [0x4d25]
   F264:189E  a2c029         mov byte ptr [0x29c0], al
-  F264:18A1  a0244d         mov al, byte ptr [0x4d24]
+  F264:18A1  a0244d         mov al, byte ptr [0x4d24]              ; reg_60_value
   F264:18A4  e97801         jmp loc_F264_1A1F
 loc_F264_18A7:
-  F264:18A7  a0264d         mov al, byte ptr [0x4d26]
-  F264:18AA  a2be29         mov byte ptr [0x29be], al
+  F264:18A7  a0264d         mov al, byte ptr [0x4d26]              ; reg_61_new
+  F264:18AA  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:18AD  a0274d         mov al, byte ptr [0x4d27]
   F264:18B0  a2bf29         mov byte ptr [0x29bf], al
   F264:18B3  a0294d         mov al, byte ptr [0x4d29]
   F264:18B6  a2c029         mov byte ptr [0x29c0], al
-  F264:18B9  a0284d         mov al, byte ptr [0x4d28]
+  F264:18B9  a0284d         mov al, byte ptr [0x4d28]              ; reg_61_value
   F264:18BC  e96001         jmp loc_F264_1A1F
 loc_F264_18BF:
-  F264:18BF  a02a4d         mov al, byte ptr [0x4d2a]
-  F264:18C2  a2be29         mov byte ptr [0x29be], al
+  F264:18BF  a02a4d         mov al, byte ptr [0x4d2a]              ; reg_62_new
+  F264:18C2  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:18C5  a02b4d         mov al, byte ptr [0x4d2b]
   F264:18C8  a2bf29         mov byte ptr [0x29bf], al
   F264:18CB  a02d4d         mov al, byte ptr [0x4d2d]
   F264:18CE  a2c029         mov byte ptr [0x29c0], al
-  F264:18D1  a02c4d         mov al, byte ptr [0x4d2c]
+  F264:18D1  a02c4d         mov al, byte ptr [0x4d2c]              ; reg_62_value
   F264:18D4  e94801         jmp loc_F264_1A1F
 loc_F264_18D7:
-  F264:18D7  a02e4d         mov al, byte ptr [0x4d2e]
-  F264:18DA  a2be29         mov byte ptr [0x29be], al
+  F264:18D7  a02e4d         mov al, byte ptr [0x4d2e]              ; reg_63_new
+  F264:18DA  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:18DD  a02f4d         mov al, byte ptr [0x4d2f]
   F264:18E0  a2bf29         mov byte ptr [0x29bf], al
   F264:18E3  a0314d         mov al, byte ptr [0x4d31]
   F264:18E6  a2c029         mov byte ptr [0x29c0], al
-  F264:18E9  a0304d         mov al, byte ptr [0x4d30]
+  F264:18E9  a0304d         mov al, byte ptr [0x4d30]              ; reg_63_value
   F264:18EC  e93001         jmp loc_F264_1A1F
 loc_F264_18EF:
-  F264:18EF  a0324d         mov al, byte ptr [0x4d32]
-  F264:18F2  a2be29         mov byte ptr [0x29be], al
+  F264:18EF  a0324d         mov al, byte ptr [0x4d32]              ; reg_64_new
+  F264:18F2  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:18F5  a0334d         mov al, byte ptr [0x4d33]
   F264:18F8  a2bf29         mov byte ptr [0x29bf], al
   F264:18FB  a0354d         mov al, byte ptr [0x4d35]
   F264:18FE  a2c029         mov byte ptr [0x29c0], al
-  F264:1901  a0344d         mov al, byte ptr [0x4d34]
+  F264:1901  a0344d         mov al, byte ptr [0x4d34]              ; reg_64_value
   F264:1904  e91801         jmp loc_F264_1A1F
 loc_F264_1907:
-  F264:1907  a0364d         mov al, byte ptr [0x4d36]
-  F264:190A  a2be29         mov byte ptr [0x29be], al
+  F264:1907  a0364d         mov al, byte ptr [0x4d36]              ; reg_65_new
+  F264:190A  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:190D  a0374d         mov al, byte ptr [0x4d37]
   F264:1910  a2bf29         mov byte ptr [0x29bf], al
   F264:1913  a0394d         mov al, byte ptr [0x4d39]
   F264:1916  a2c029         mov byte ptr [0x29c0], al
-  F264:1919  a0384d         mov al, byte ptr [0x4d38]
+  F264:1919  a0384d         mov al, byte ptr [0x4d38]              ; reg_65_value
   F264:191C  e90001         jmp loc_F264_1A1F
 loc_F264_191F:
-  F264:191F  a03a4d         mov al, byte ptr [0x4d3a]
-  F264:1922  a2be29         mov byte ptr [0x29be], al
+  F264:191F  a03a4d         mov al, byte ptr [0x4d3a]              ; reg_70_new
+  F264:1922  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:1925  a03b4d         mov al, byte ptr [0x4d3b]
   F264:1928  a2bf29         mov byte ptr [0x29bf], al
   F264:192B  a03d4d         mov al, byte ptr [0x4d3d]
   F264:192E  a2c029         mov byte ptr [0x29c0], al
-  F264:1931  a03c4d         mov al, byte ptr [0x4d3c]
+  F264:1931  a03c4d         mov al, byte ptr [0x4d3c]              ; reg_70_value
   F264:1934  e9e800         jmp loc_F264_1A1F
 loc_F264_1937:
-  F264:1937  a03e4d         mov al, byte ptr [0x4d3e]
-  F264:193A  a2be29         mov byte ptr [0x29be], al
+  F264:1937  a03e4d         mov al, byte ptr [0x4d3e]              ; reg_71_new
+  F264:193A  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:193D  a03f4d         mov al, byte ptr [0x4d3f]
   F264:1940  a2bf29         mov byte ptr [0x29bf], al
   F264:1943  a0414d         mov al, byte ptr [0x4d41]
   F264:1946  a2c029         mov byte ptr [0x29c0], al
-  F264:1949  a0404d         mov al, byte ptr [0x4d40]
+  F264:1949  a0404d         mov al, byte ptr [0x4d40]              ; reg_71_value
   F264:194C  e9d000         jmp loc_F264_1A1F
 loc_F264_194F:
-  F264:194F  a0424d         mov al, byte ptr [0x4d42]
-  F264:1952  a2be29         mov byte ptr [0x29be], al
+  F264:194F  a0424d         mov al, byte ptr [0x4d42]              ; reg_80_new
+  F264:1952  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:1955  a0434d         mov al, byte ptr [0x4d43]
   F264:1958  a2bf29         mov byte ptr [0x29bf], al
   F264:195B  a0454d         mov al, byte ptr [0x4d45]
   F264:195E  a2c029         mov byte ptr [0x29c0], al
-  F264:1961  a0444d         mov al, byte ptr [0x4d44]
+  F264:1961  a0444d         mov al, byte ptr [0x4d44]              ; reg_80_value
   F264:1964  e9b800         jmp loc_F264_1A1F
 loc_F264_1967:
-  F264:1967  a0464d         mov al, byte ptr [0x4d46]
-  F264:196A  a2be29         mov byte ptr [0x29be], al
+  F264:1967  a0464d         mov al, byte ptr [0x4d46]              ; reg_81_new
+  F264:196A  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:196D  a0474d         mov al, byte ptr [0x4d47]
   F264:1970  a2bf29         mov byte ptr [0x29bf], al
   F264:1973  a0494d         mov al, byte ptr [0x4d49]
   F264:1976  a2c029         mov byte ptr [0x29c0], al
-  F264:1979  a0484d         mov al, byte ptr [0x4d48]
+  F264:1979  a0484d         mov al, byte ptr [0x4d48]              ; reg_81_value
   F264:197C  e9a000         jmp loc_F264_1A1F
 loc_F264_197F:
-  F264:197F  a04a4d         mov al, byte ptr [0x4d4a]
-  F264:1982  a2be29         mov byte ptr [0x29be], al
+  F264:197F  a04a4d         mov al, byte ptr [0x4d4a]              ; reg_82_new
+  F264:1982  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:1985  a04b4d         mov al, byte ptr [0x4d4b]
   F264:1988  a2bf29         mov byte ptr [0x29bf], al
   F264:198B  a04d4d         mov al, byte ptr [0x4d4d]
   F264:198E  a2c029         mov byte ptr [0x29c0], al
-  F264:1991  a04c4d         mov al, byte ptr [0x4d4c]
+  F264:1991  a04c4d         mov al, byte ptr [0x4d4c]              ; reg_82_value
   F264:1994  e98800         jmp loc_F264_1A1F
 loc_F264_1997:
-  F264:1997  a04e4d         mov al, byte ptr [0x4d4e]
-  F264:199A  a2be29         mov byte ptr [0x29be], al
+  F264:1997  a04e4d         mov al, byte ptr [0x4d4e]              ; reg_83_new
+  F264:199A  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:199D  a04f4d         mov al, byte ptr [0x4d4f]
   F264:19A0  a2bf29         mov byte ptr [0x29bf], al
   F264:19A3  a0514d         mov al, byte ptr [0x4d51]
   F264:19A6  a2c029         mov byte ptr [0x29c0], al
-  F264:19A9  a0504d         mov al, byte ptr [0x4d50]
+  F264:19A9  a0504d         mov al, byte ptr [0x4d50]              ; reg_83_value
   F264:19AC  eb71           jmp loc_F264_1A1F
 loc_F264_19AE:
-  F264:19AE  a0524d         mov al, byte ptr [0x4d52]
-  F264:19B1  a2be29         mov byte ptr [0x29be], al
+  F264:19AE  a0524d         mov al, byte ptr [0x4d52]              ; reg_84_new
+  F264:19B1  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:19B4  a0534d         mov al, byte ptr [0x4d53]
   F264:19B7  a2bf29         mov byte ptr [0x29bf], al
   F264:19BA  a0554d         mov al, byte ptr [0x4d55]
   F264:19BD  a2c029         mov byte ptr [0x29c0], al
-  F264:19C0  a0544d         mov al, byte ptr [0x4d54]
+  F264:19C0  a0544d         mov al, byte ptr [0x4d54]              ; reg_84_value
   F264:19C3  eb5a           jmp loc_F264_1A1F
 loc_F264_19C5:
-  F264:19C5  a0564d         mov al, byte ptr [0x4d56]
-  F264:19C8  a2be29         mov byte ptr [0x29be], al
+  F264:19C5  a0564d         mov al, byte ptr [0x4d56]              ; reg_85_new
+  F264:19C8  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:19CB  a0574d         mov al, byte ptr [0x4d57]
   F264:19CE  a2bf29         mov byte ptr [0x29bf], al
   F264:19D1  a0594d         mov al, byte ptr [0x4d59]
   F264:19D4  a2c029         mov byte ptr [0x29c0], al
-  F264:19D7  a0584d         mov al, byte ptr [0x4d58]
+  F264:19D7  a0584d         mov al, byte ptr [0x4d58]              ; reg_85_value
   F264:19DA  eb43           jmp loc_F264_1A1F
 loc_F264_19DC:
-  F264:19DC  a05a4d         mov al, byte ptr [0x4d5a]
-  F264:19DF  a2be29         mov byte ptr [0x29be], al
+  F264:19DC  a05a4d         mov al, byte ptr [0x4d5a]              ; reg_86_new
+  F264:19DF  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:19E2  a05b4d         mov al, byte ptr [0x4d5b]
   F264:19E5  a2bf29         mov byte ptr [0x29bf], al
   F264:19E8  a05d4d         mov al, byte ptr [0x4d5d]
   F264:19EB  a2c029         mov byte ptr [0x29c0], al
-  F264:19EE  a05c4d         mov al, byte ptr [0x4d5c]
+  F264:19EE  a05c4d         mov al, byte ptr [0x4d5c]              ; reg_86_value
   F264:19F1  eb2c           jmp loc_F264_1A1F
 loc_F264_19F3:
-  F264:19F3  a05e4d         mov al, byte ptr [0x4d5e]
-  F264:19F6  a2be29         mov byte ptr [0x29be], al
+  F264:19F3  a05e4d         mov al, byte ptr [0x4d5e]              ; reg_87_new
+  F264:19F6  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:19F9  a05f4d         mov al, byte ptr [0x4d5f]
   F264:19FC  a2bf29         mov byte ptr [0x29bf], al
   F264:19FF  a0614d         mov al, byte ptr [0x4d61]
   F264:1A02  a2c029         mov byte ptr [0x29c0], al
-  F264:1A05  a0604d         mov al, byte ptr [0x4d60]
+  F264:1A05  a0604d         mov al, byte ptr [0x4d60]              ; reg_87_value
   F264:1A08  eb15           jmp loc_F264_1A1F
 loc_F264_1A0A:
-  F264:1A0A  a0ca4e         mov al, byte ptr [0x4eca]
-  F264:1A0D  a2be29         mov byte ptr [0x29be], al
+  F264:1A0A  a0ca4e         mov al, byte ptr [0x4eca]              ; reg_8C_new
+  F264:1A0D  a2be29         mov byte ptr [0x29be], al              ; c8_answer
   F264:1A10  a0cb4e         mov al, byte ptr [0x4ecb]
   F264:1A13  a2bf29         mov byte ptr [0x29bf], al
   F264:1A16  a0cd4e         mov al, byte ptr [0x4ecd]
   F264:1A19  a2c029         mov byte ptr [0x29c0], al
-  F264:1A1C  a0cc4e         mov al, byte ptr [0x4ecc]
+  F264:1A1C  a0cc4e         mov al, byte ptr [0x4ecc]              ; reg_8C_value
 loc_F264_1A1F:
   F264:1A1F  a2c129         mov byte ptr [0x29c1], al
 loc_F264_1A22:
   F264:1A22  8a460a         mov al, byte ptr [bp + 0xa]
   F264:1A25  2ae4           sub ah, ah
   F264:1A27  50             push ax
-  F264:1A28  b8be29         mov ax, 0x29be
+  F264:1A28  b8be29         mov ax, 0x29be                         ; c8_answer
   F264:1A2B  1e             push ds
   F264:1A2C  50             push ax
   F264:1A2D  2bc0           sub ax, ax
@@ -8015,6 +8130,7 @@ loc_F264_1A22:
   F264:1A56  cb             retf 
 
 ; ---------------- cdb_C6_read_gun   linear F4097
+; C6: one register of the gun
 ; called from F264:01D0
 cdb_C6_read_gun:
   F264:1A57  55             push bp
@@ -8042,92 +8158,92 @@ loc_F264_1A70:
   F264:1A85  .dw loc_F264_1B2D   ; 7
   F264:1A87  .dw loc_F264_1B44   ; 8
 loc_F264_1A89:
-  F264:1A89  a0be4c         mov al, byte ptr [0x4cbe]
-  F264:1A8C  a2c229         mov byte ptr [0x29c2], al
+  F264:1A89  a0be4c         mov al, byte ptr [0x4cbe]              ; reg_10_new
+  F264:1A8C  a2c229         mov byte ptr [0x29c2], al              ; c6_answer
   F264:1A8F  a0bf4c         mov al, byte ptr [0x4cbf]
   F264:1A92  a2c329         mov byte ptr [0x29c3], al
   F264:1A95  a0c14c         mov al, byte ptr [0x4cc1]
   F264:1A98  a2c429         mov byte ptr [0x29c4], al
-  F264:1A9B  a0c04c         mov al, byte ptr [0x4cc0]
+  F264:1A9B  a0c04c         mov al, byte ptr [0x4cc0]              ; reg_10_value
   F264:1A9E  e9b800         jmp loc_F264_1B59
 loc_F264_1AA1:
-  F264:1AA1  a0c24c         mov al, byte ptr [0x4cc2]
-  F264:1AA4  a2c229         mov byte ptr [0x29c2], al
+  F264:1AA1  a0c24c         mov al, byte ptr [0x4cc2]              ; reg_11_new
+  F264:1AA4  a2c229         mov byte ptr [0x29c2], al              ; c6_answer
   F264:1AA7  a0c34c         mov al, byte ptr [0x4cc3]
   F264:1AAA  a2c329         mov byte ptr [0x29c3], al
   F264:1AAD  a0c54c         mov al, byte ptr [0x4cc5]
   F264:1AB0  a2c429         mov byte ptr [0x29c4], al
-  F264:1AB3  a0c44c         mov al, byte ptr [0x4cc4]
+  F264:1AB3  a0c44c         mov al, byte ptr [0x4cc4]              ; reg_11_value
   F264:1AB6  e9a000         jmp loc_F264_1B59
 loc_F264_1AB9:
-  F264:1AB9  a0c64c         mov al, byte ptr [0x4cc6]
-  F264:1ABC  a2c229         mov byte ptr [0x29c2], al
+  F264:1AB9  a0c64c         mov al, byte ptr [0x4cc6]              ; reg_12_new
+  F264:1ABC  a2c229         mov byte ptr [0x29c2], al              ; c6_answer
   F264:1ABF  a0c74c         mov al, byte ptr [0x4cc7]
   F264:1AC2  a2c329         mov byte ptr [0x29c3], al
   F264:1AC5  a0c94c         mov al, byte ptr [0x4cc9]
   F264:1AC8  a2c429         mov byte ptr [0x29c4], al
-  F264:1ACB  a0c84c         mov al, byte ptr [0x4cc8]
+  F264:1ACB  a0c84c         mov al, byte ptr [0x4cc8]              ; reg_12_value
   F264:1ACE  e98800         jmp loc_F264_1B59
 loc_F264_1AD1:
-  F264:1AD1  a0ca4c         mov al, byte ptr [0x4cca]
-  F264:1AD4  a2c229         mov byte ptr [0x29c2], al
+  F264:1AD1  a0ca4c         mov al, byte ptr [0x4cca]              ; reg_13_new
+  F264:1AD4  a2c229         mov byte ptr [0x29c2], al              ; c6_answer
   F264:1AD7  a0cb4c         mov al, byte ptr [0x4ccb]
   F264:1ADA  a2c329         mov byte ptr [0x29c3], al
   F264:1ADD  a0cd4c         mov al, byte ptr [0x4ccd]
   F264:1AE0  a2c429         mov byte ptr [0x29c4], al
-  F264:1AE3  a0cc4c         mov al, byte ptr [0x4ccc]
+  F264:1AE3  a0cc4c         mov al, byte ptr [0x4ccc]              ; reg_13_value
   F264:1AE6  eb71           jmp loc_F264_1B59
 loc_F264_1AE8:
-  F264:1AE8  a0ce4c         mov al, byte ptr [0x4cce]
-  F264:1AEB  a2c229         mov byte ptr [0x29c2], al
+  F264:1AE8  a0ce4c         mov al, byte ptr [0x4cce]              ; reg_14_new
+  F264:1AEB  a2c229         mov byte ptr [0x29c2], al              ; c6_answer
   F264:1AEE  a0cf4c         mov al, byte ptr [0x4ccf]
   F264:1AF1  a2c329         mov byte ptr [0x29c3], al
   F264:1AF4  a0d14c         mov al, byte ptr [0x4cd1]
   F264:1AF7  a2c429         mov byte ptr [0x29c4], al
-  F264:1AFA  a0d04c         mov al, byte ptr [0x4cd0]
+  F264:1AFA  a0d04c         mov al, byte ptr [0x4cd0]              ; reg_14_value
   F264:1AFD  eb5a           jmp loc_F264_1B59
 loc_F264_1AFF:
-  F264:1AFF  a0d24c         mov al, byte ptr [0x4cd2]
-  F264:1B02  a2c229         mov byte ptr [0x29c2], al
+  F264:1AFF  a0d24c         mov al, byte ptr [0x4cd2]              ; reg_15_new
+  F264:1B02  a2c229         mov byte ptr [0x29c2], al              ; c6_answer
   F264:1B05  a0d34c         mov al, byte ptr [0x4cd3]
   F264:1B08  a2c329         mov byte ptr [0x29c3], al
   F264:1B0B  a0d54c         mov al, byte ptr [0x4cd5]
   F264:1B0E  a2c429         mov byte ptr [0x29c4], al
-  F264:1B11  a0d44c         mov al, byte ptr [0x4cd4]
+  F264:1B11  a0d44c         mov al, byte ptr [0x4cd4]              ; reg_15_value
   F264:1B14  eb43           jmp loc_F264_1B59
 loc_F264_1B16:
-  F264:1B16  a03e4e         mov al, byte ptr [0x4e3e]
-  F264:1B19  a2c229         mov byte ptr [0x29c2], al
+  F264:1B16  a03e4e         mov al, byte ptr [0x4e3e]              ; reg_16_new
+  F264:1B19  a2c229         mov byte ptr [0x29c2], al              ; c6_answer
   F264:1B1C  a03f4e         mov al, byte ptr [0x4e3f]
   F264:1B1F  a2c329         mov byte ptr [0x29c3], al
   F264:1B22  a0414e         mov al, byte ptr [0x4e41]
   F264:1B25  a2c429         mov byte ptr [0x29c4], al
-  F264:1B28  a0404e         mov al, byte ptr [0x4e40]
+  F264:1B28  a0404e         mov al, byte ptr [0x4e40]              ; reg_16_value
   F264:1B2B  eb2c           jmp loc_F264_1B59
 loc_F264_1B2D:
-  F264:1B2D  a0b64e         mov al, byte ptr [0x4eb6]
-  F264:1B30  a2c229         mov byte ptr [0x29c2], al
+  F264:1B2D  a0b64e         mov al, byte ptr [0x4eb6]              ; reg_1A_new
+  F264:1B30  a2c229         mov byte ptr [0x29c2], al              ; c6_answer
   F264:1B33  a0b74e         mov al, byte ptr [0x4eb7]
   F264:1B36  a2c329         mov byte ptr [0x29c3], al
   F264:1B39  a0b94e         mov al, byte ptr [0x4eb9]
   F264:1B3C  a2c429         mov byte ptr [0x29c4], al
-  F264:1B3F  a0b84e         mov al, byte ptr [0x4eb8]
+  F264:1B3F  a0b84e         mov al, byte ptr [0x4eb8]              ; reg_1A_value
   F264:1B42  eb15           jmp loc_F264_1B59
 loc_F264_1B44:
-  F264:1B44  a0de4e         mov al, byte ptr [0x4ede]
-  F264:1B47  a2c229         mov byte ptr [0x29c2], al
+  F264:1B44  a0de4e         mov al, byte ptr [0x4ede]              ; reg_1B_new
+  F264:1B47  a2c229         mov byte ptr [0x29c2], al              ; c6_answer
   F264:1B4A  a0df4e         mov al, byte ptr [0x4edf]
   F264:1B4D  a2c329         mov byte ptr [0x29c3], al
   F264:1B50  a0e14e         mov al, byte ptr [0x4ee1]
   F264:1B53  a2c429         mov byte ptr [0x29c4], al
-  F264:1B56  a0e04e         mov al, byte ptr [0x4ee0]
+  F264:1B56  a0e04e         mov al, byte ptr [0x4ee0]              ; reg_1B_value
 loc_F264_1B59:
   F264:1B59  a2c529         mov byte ptr [0x29c5], al
 loc_F264_1B5C:
   F264:1B5C  8a460a         mov al, byte ptr [bp + 0xa]
   F264:1B5F  2ae4           sub ah, ah
   F264:1B61  50             push ax
-  F264:1B62  b8c229         mov ax, 0x29c2
+  F264:1B62  b8c229         mov ax, 0x29c2                         ; c6_answer
   F264:1B65  1e             push ds
   F264:1B66  50             push ax
   F264:1B67  2bc0           sub ax, ax
@@ -8149,6 +8265,7 @@ loc_F264_1B5C:
   F264:1B8F  cb             retf 
 
 ; ---------------- cdb_C7_read_lab6   linear F41D0
+; C7: gun values of the LaB6 machines, 18 bytes
 ; called from F264:01E8
 cdb_C7_read_lab6:
   F264:1B90  55             push bp
@@ -8160,8 +8277,8 @@ cdb_C7_read_lab6:
   F264:1B9C  2ae4           sub ah, ah
   F264:1B9E  0ac0           or al, al
   F264:1BA0  7578           jne loc_F264_1C1A
-  F264:1BA2  c606c62900     mov byte ptr [0x29c6], 0
-  F264:1BA7  f606944c04     test byte ptr [0x4c94], 4
+  F264:1BA2  c606c62900     mov byte ptr [0x29c6], 0               ; c7_answer
+  F264:1BA7  f606944c04     test byte ptr [0x4c94], 4              ; reg_03_value
   F264:1BAC  7407           je loc_F264_1BB5
   F264:1BAE  c606c72901     mov byte ptr [0x29c7], 1
   F264:1BB3  eb05           jmp loc_F264_1BBA
@@ -8170,41 +8287,41 @@ loc_F264_1BB5:
 loc_F264_1BBA:
   F264:1BBA  a0454e         mov al, byte ptr [0x4e45]
   F264:1BBD  a2c829         mov byte ptr [0x29c8], al
-  F264:1BC0  a0444e         mov al, byte ptr [0x4e44]
+  F264:1BC0  a0444e         mov al, byte ptr [0x4e44]              ; reg_19_value
   F264:1BC3  a2c929         mov byte ptr [0x29c9], al
   F264:1BC6  a0494e         mov al, byte ptr [0x4e49]
   F264:1BC9  a2ca29         mov byte ptr [0x29ca], al
-  F264:1BCC  a0484e         mov al, byte ptr [0x4e48]
+  F264:1BCC  a0484e         mov al, byte ptr [0x4e48]              ; reg_E9_value
   F264:1BCF  a2cb29         mov byte ptr [0x29cb], al
   F264:1BD2  a04d4e         mov al, byte ptr [0x4e4d]
   F264:1BD5  a2cc29         mov byte ptr [0x29cc], al
-  F264:1BD8  a04c4e         mov al, byte ptr [0x4e4c]
+  F264:1BD8  a04c4e         mov al, byte ptr [0x4e4c]              ; reg_EA_value
   F264:1BDB  a2cd29         mov byte ptr [0x29cd], al
   F264:1BDE  a0514e         mov al, byte ptr [0x4e51]
   F264:1BE1  a2ce29         mov byte ptr [0x29ce], al
-  F264:1BE4  a0504e         mov al, byte ptr [0x4e50]
+  F264:1BE4  a0504e         mov al, byte ptr [0x4e50]              ; reg_EB_value
   F264:1BE7  a2cf29         mov byte ptr [0x29cf], al
   F264:1BEA  a0554e         mov al, byte ptr [0x4e55]
   F264:1BED  a2d029         mov byte ptr [0x29d0], al
-  F264:1BF0  a0544e         mov al, byte ptr [0x4e54]
+  F264:1BF0  a0544e         mov al, byte ptr [0x4e54]              ; reg_EC_value
   F264:1BF3  a2d129         mov byte ptr [0x29d1], al
   F264:1BF6  a0594e         mov al, byte ptr [0x4e59]
   F264:1BF9  a2d229         mov byte ptr [0x29d2], al
-  F264:1BFC  a0584e         mov al, byte ptr [0x4e58]
+  F264:1BFC  a0584e         mov al, byte ptr [0x4e58]              ; reg_ED_value
   F264:1BFF  a2d329         mov byte ptr [0x29d3], al
   F264:1C02  a05d4e         mov al, byte ptr [0x4e5d]
   F264:1C05  a2d429         mov byte ptr [0x29d4], al
-  F264:1C08  a05c4e         mov al, byte ptr [0x4e5c]
+  F264:1C08  a05c4e         mov al, byte ptr [0x4e5c]              ; reg_EE_value
   F264:1C0B  a2d529         mov byte ptr [0x29d5], al
   F264:1C0E  a0614e         mov al, byte ptr [0x4e61]
   F264:1C11  a2d629         mov byte ptr [0x29d6], al
-  F264:1C14  a0604e         mov al, byte ptr [0x4e60]
+  F264:1C14  a0604e         mov al, byte ptr [0x4e60]              ; reg_EF_value
   F264:1C17  a2d729         mov byte ptr [0x29d7], al
 loc_F264_1C1A:
   F264:1C1A  8a460a         mov al, byte ptr [bp + 0xa]
   F264:1C1D  2ae4           sub ah, ah
   F264:1C1F  50             push ax
-  F264:1C20  b8c629         mov ax, 0x29c6
+  F264:1C20  b8c629         mov ax, 0x29c6                         ; c7_answer
   F264:1C23  1e             push ds
   F264:1C24  50             push ax
   F264:1C25  2bc0           sub ax, ax
@@ -8226,6 +8343,7 @@ loc_F264_1C1A:
   F264:1C4D  cb             retf 
 
 ; ---------------- cdb_C4_read_vacuum   linear F428E
+; C4: one register of the vacuum
 ; called from F264:01A1
 cdb_C4_read_vacuum:
   F264:1C4E  55             push bp
@@ -8249,65 +8367,65 @@ loc_F264_1C64:
   F264:1C73  .dw loc_F264_1CD3   ; 4
   F264:1C75  .dw loc_F264_1CEA   ; 5
 loc_F264_1C77:
-  F264:1C77  a0864c         mov al, byte ptr [0x4c86]
-  F264:1C7A  a2d829         mov byte ptr [0x29d8], al
+  F264:1C77  a0864c         mov al, byte ptr [0x4c86]              ; reg_00_new
+  F264:1C7A  a2d829         mov byte ptr [0x29d8], al              ; c4_answer
   F264:1C7D  a0874c         mov al, byte ptr [0x4c87]
   F264:1C80  a2d929         mov byte ptr [0x29d9], al
   F264:1C83  a0894c         mov al, byte ptr [0x4c89]
   F264:1C86  a2da29         mov byte ptr [0x29da], al
-  F264:1C89  a0884c         mov al, byte ptr [0x4c88]
+  F264:1C89  a0884c         mov al, byte ptr [0x4c88]              ; reg_00_value
   F264:1C8C  eb71           jmp loc_F264_1CFF
 loc_F264_1C8E:
-  F264:1C8E  a08a4c         mov al, byte ptr [0x4c8a]
-  F264:1C91  a2d829         mov byte ptr [0x29d8], al
+  F264:1C8E  a08a4c         mov al, byte ptr [0x4c8a]              ; reg_01_new
+  F264:1C91  a2d829         mov byte ptr [0x29d8], al              ; c4_answer
   F264:1C94  a08b4c         mov al, byte ptr [0x4c8b]
   F264:1C97  a2d929         mov byte ptr [0x29d9], al
   F264:1C9A  a08d4c         mov al, byte ptr [0x4c8d]
   F264:1C9D  a2da29         mov byte ptr [0x29da], al
-  F264:1CA0  a08c4c         mov al, byte ptr [0x4c8c]
+  F264:1CA0  a08c4c         mov al, byte ptr [0x4c8c]              ; reg_01_value
   F264:1CA3  eb5a           jmp loc_F264_1CFF
 loc_F264_1CA5:
-  F264:1CA5  a08e4c         mov al, byte ptr [0x4c8e]
-  F264:1CA8  a2d829         mov byte ptr [0x29d8], al
+  F264:1CA5  a08e4c         mov al, byte ptr [0x4c8e]              ; reg_02_new
+  F264:1CA8  a2d829         mov byte ptr [0x29d8], al              ; c4_answer
   F264:1CAB  a08f4c         mov al, byte ptr [0x4c8f]
   F264:1CAE  a2d929         mov byte ptr [0x29d9], al
   F264:1CB1  a0914c         mov al, byte ptr [0x4c91]
   F264:1CB4  a2da29         mov byte ptr [0x29da], al
-  F264:1CB7  a0904c         mov al, byte ptr [0x4c90]
+  F264:1CB7  a0904c         mov al, byte ptr [0x4c90]              ; reg_02_value
   F264:1CBA  eb43           jmp loc_F264_1CFF
 loc_F264_1CBC:
-  F264:1CBC  a0924c         mov al, byte ptr [0x4c92]
-  F264:1CBF  a2d829         mov byte ptr [0x29d8], al
+  F264:1CBC  a0924c         mov al, byte ptr [0x4c92]              ; reg_03_new
+  F264:1CBF  a2d829         mov byte ptr [0x29d8], al              ; c4_answer
   F264:1CC2  a0934c         mov al, byte ptr [0x4c93]
   F264:1CC5  a2d929         mov byte ptr [0x29d9], al
   F264:1CC8  a0954c         mov al, byte ptr [0x4c95]
   F264:1CCB  a2da29         mov byte ptr [0x29da], al
-  F264:1CCE  a0944c         mov al, byte ptr [0x4c94]
+  F264:1CCE  a0944c         mov al, byte ptr [0x4c94]              ; reg_03_value
   F264:1CD1  eb2c           jmp loc_F264_1CFF
 loc_F264_1CD3:
-  F264:1CD3  a0ba4c         mov al, byte ptr [0x4cba]
-  F264:1CD6  a2d829         mov byte ptr [0x29d8], al
+  F264:1CD3  a0ba4c         mov al, byte ptr [0x4cba]              ; reg_0F_new
+  F264:1CD6  a2d829         mov byte ptr [0x29d8], al              ; c4_answer
   F264:1CD9  a0bb4c         mov al, byte ptr [0x4cbb]
   F264:1CDC  a2d929         mov byte ptr [0x29d9], al
   F264:1CDF  a0bd4c         mov al, byte ptr [0x4cbd]
   F264:1CE2  a2da29         mov byte ptr [0x29da], al
-  F264:1CE5  a0bc4c         mov al, byte ptr [0x4cbc]
+  F264:1CE5  a0bc4c         mov al, byte ptr [0x4cbc]              ; reg_0F_value
   F264:1CE8  eb15           jmp loc_F264_1CFF
 loc_F264_1CEA:
-  F264:1CEA  a0da4e         mov al, byte ptr [0x4eda]
-  F264:1CED  a2d829         mov byte ptr [0x29d8], al
+  F264:1CEA  a0da4e         mov al, byte ptr [0x4eda]              ; reg_0E_new
+  F264:1CED  a2d829         mov byte ptr [0x29d8], al              ; c4_answer
   F264:1CF0  a0db4e         mov al, byte ptr [0x4edb]
   F264:1CF3  a2d929         mov byte ptr [0x29d9], al
   F264:1CF6  a0dd4e         mov al, byte ptr [0x4edd]
   F264:1CF9  a2da29         mov byte ptr [0x29da], al
-  F264:1CFC  a0dc4e         mov al, byte ptr [0x4edc]
+  F264:1CFC  a0dc4e         mov al, byte ptr [0x4edc]              ; reg_0E_value
 loc_F264_1CFF:
   F264:1CFF  a2db29         mov byte ptr [0x29db], al
 loc_F264_1D02:
   F264:1D02  8a460a         mov al, byte ptr [bp + 0xa]
   F264:1D05  2ae4           sub ah, ah
   F264:1D07  50             push ax
-  F264:1D08  b8d829         mov ax, 0x29d8
+  F264:1D08  b8d829         mov ax, 0x29d8                         ; c4_answer
   F264:1D0B  1e             push ds
   F264:1D0C  50             push ax
   F264:1D0D  2bc0           sub ax, ax
@@ -8329,6 +8447,7 @@ loc_F264_1D02:
   F264:1D35  cb             retf 
 
 ; ---------------- cdb_C5_read_lv   linear F4376
+; C5: one register of the low vacuum, or its table
 ; called from F264:01B8
 cdb_C5_read_lv:
   F264:1D36  55             push bp
@@ -8361,81 +8480,81 @@ loc_F264_1D4F:
   F264:1D6E  .dw loc_F264_1E2F   ; 12
   F264:1D70  .dw loc_F264_1E64   ; 13
 loc_F264_1D72:
-  F264:1D72  a0964c         mov al, byte ptr [0x4c96]
-  F264:1D75  a2dc29         mov byte ptr [0x29dc], al
+  F264:1D72  a0964c         mov al, byte ptr [0x4c96]              ; reg_04_new
+  F264:1D75  a2dc29         mov byte ptr [0x29dc], al              ; c5_answer
   F264:1D78  a0974c         mov al, byte ptr [0x4c97]
   F264:1D7B  a2dd29         mov byte ptr [0x29dd], al
   F264:1D7E  a0994c         mov al, byte ptr [0x4c99]
   F264:1D81  a2de29         mov byte ptr [0x29de], al
-  F264:1D84  a0984c         mov al, byte ptr [0x4c98]
+  F264:1D84  a0984c         mov al, byte ptr [0x4c98]              ; reg_04_value
   F264:1D87  e9ef00         jmp loc_F264_1E79
 loc_F264_1D8A:
-  F264:1D8A  a09a4c         mov al, byte ptr [0x4c9a]
-  F264:1D8D  a2dc29         mov byte ptr [0x29dc], al
+  F264:1D8A  a09a4c         mov al, byte ptr [0x4c9a]              ; reg_05_new
+  F264:1D8D  a2dc29         mov byte ptr [0x29dc], al              ; c5_answer
   F264:1D90  a09b4c         mov al, byte ptr [0x4c9b]
   F264:1D93  a2dd29         mov byte ptr [0x29dd], al
   F264:1D96  a09d4c         mov al, byte ptr [0x4c9d]
   F264:1D99  a2de29         mov byte ptr [0x29de], al
-  F264:1D9C  a09c4c         mov al, byte ptr [0x4c9c]
+  F264:1D9C  a09c4c         mov al, byte ptr [0x4c9c]              ; reg_05_value
   F264:1D9F  e9d700         jmp loc_F264_1E79
 loc_F264_1DA2:
-  F264:1DA2  a09e4c         mov al, byte ptr [0x4c9e]
-  F264:1DA5  a2dc29         mov byte ptr [0x29dc], al
+  F264:1DA2  a09e4c         mov al, byte ptr [0x4c9e]              ; reg_06_new
+  F264:1DA5  a2dc29         mov byte ptr [0x29dc], al              ; c5_answer
   F264:1DA8  a09f4c         mov al, byte ptr [0x4c9f]
   F264:1DAB  a2dd29         mov byte ptr [0x29dd], al
   F264:1DAE  a0a14c         mov al, byte ptr [0x4ca1]
   F264:1DB1  a2de29         mov byte ptr [0x29de], al
-  F264:1DB4  a0a04c         mov al, byte ptr [0x4ca0]
+  F264:1DB4  a0a04c         mov al, byte ptr [0x4ca0]              ; reg_06_value
   F264:1DB7  e9bf00         jmp loc_F264_1E79
 loc_F264_1DBA:
-  F264:1DBA  a0a24c         mov al, byte ptr [0x4ca2]
-  F264:1DBD  a2dc29         mov byte ptr [0x29dc], al
+  F264:1DBA  a0a24c         mov al, byte ptr [0x4ca2]              ; reg_07_new
+  F264:1DBD  a2dc29         mov byte ptr [0x29dc], al              ; c5_answer
   F264:1DC0  a0a34c         mov al, byte ptr [0x4ca3]
   F264:1DC3  a2dd29         mov byte ptr [0x29dd], al
   F264:1DC6  a0a54c         mov al, byte ptr [0x4ca5]
   F264:1DC9  a2de29         mov byte ptr [0x29de], al
-  F264:1DCC  a0a44c         mov al, byte ptr [0x4ca4]
+  F264:1DCC  a0a44c         mov al, byte ptr [0x4ca4]              ; reg_07_value
   F264:1DCF  e9a700         jmp loc_F264_1E79
 loc_F264_1DD2:
-  F264:1DD2  a0a64c         mov al, byte ptr [0x4ca6]
-  F264:1DD5  a2dc29         mov byte ptr [0x29dc], al
+  F264:1DD2  a0a64c         mov al, byte ptr [0x4ca6]              ; reg_08_new
+  F264:1DD5  a2dc29         mov byte ptr [0x29dc], al              ; c5_answer
   F264:1DD8  a0a74c         mov al, byte ptr [0x4ca7]
   F264:1DDB  a2dd29         mov byte ptr [0x29dd], al
   F264:1DDE  a0a94c         mov al, byte ptr [0x4ca9]
   F264:1DE1  a2de29         mov byte ptr [0x29de], al
-  F264:1DE4  a0a84c         mov al, byte ptr [0x4ca8]
+  F264:1DE4  a0a84c         mov al, byte ptr [0x4ca8]              ; reg_08_value
   F264:1DE7  e98f00         jmp loc_F264_1E79
 loc_F264_1DEA:
-  F264:1DEA  a0aa4c         mov al, byte ptr [0x4caa]
-  F264:1DED  a2dc29         mov byte ptr [0x29dc], al
+  F264:1DEA  a0aa4c         mov al, byte ptr [0x4caa]              ; reg_09_new
+  F264:1DED  a2dc29         mov byte ptr [0x29dc], al              ; c5_answer
   F264:1DF0  a0ab4c         mov al, byte ptr [0x4cab]
   F264:1DF3  a2dd29         mov byte ptr [0x29dd], al
   F264:1DF6  a0ad4c         mov al, byte ptr [0x4cad]
   F264:1DF9  a2de29         mov byte ptr [0x29de], al
-  F264:1DFC  a0ac4c         mov al, byte ptr [0x4cac]
+  F264:1DFC  a0ac4c         mov al, byte ptr [0x4cac]              ; reg_09_value
   F264:1DFF  eb78           jmp loc_F264_1E79
 loc_F264_1E01:
-  F264:1E01  a0ae4c         mov al, byte ptr [0x4cae]
-  F264:1E04  a2dc29         mov byte ptr [0x29dc], al
+  F264:1E01  a0ae4c         mov al, byte ptr [0x4cae]              ; reg_0A_new
+  F264:1E04  a2dc29         mov byte ptr [0x29dc], al              ; c5_answer
   F264:1E07  a0af4c         mov al, byte ptr [0x4caf]
   F264:1E0A  a2dd29         mov byte ptr [0x29dd], al
   F264:1E0D  a0b14c         mov al, byte ptr [0x4cb1]
   F264:1E10  a2de29         mov byte ptr [0x29de], al
-  F264:1E13  a0b04c         mov al, byte ptr [0x4cb0]
+  F264:1E13  a0b04c         mov al, byte ptr [0x4cb0]              ; reg_0A_value
   F264:1E16  eb61           jmp loc_F264_1E79
 loc_F264_1E18:
-  F264:1E18  a0b24c         mov al, byte ptr [0x4cb2]
-  F264:1E1B  a2dc29         mov byte ptr [0x29dc], al
+  F264:1E18  a0b24c         mov al, byte ptr [0x4cb2]              ; reg_0B_new
+  F264:1E1B  a2dc29         mov byte ptr [0x29dc], al              ; c5_answer
   F264:1E1E  a0b34c         mov al, byte ptr [0x4cb3]
   F264:1E21  a2dd29         mov byte ptr [0x29dd], al
   F264:1E24  a0b54c         mov al, byte ptr [0x4cb5]
   F264:1E27  a2de29         mov byte ptr [0x29de], al
-  F264:1E2A  a0b44c         mov al, byte ptr [0x4cb4]
+  F264:1E2A  a0b44c         mov al, byte ptr [0x4cb4]              ; reg_0B_value
   F264:1E2D  eb4a           jmp loc_F264_1E79
 loc_F264_1E2F:
   F264:1E2F  b86400         mov ax, 0x64
   F264:1E32  50             push ax
-  F264:1E33  9a2b001cf9     lcall sub_F91C_002B
+  F264:1E33  9a2b001cf9     lcall lv_table_ptr
   F264:1E38  52             push dx
   F264:1E39  50             push ax
   F264:1E3A  2bc0           sub ax, ax
@@ -8452,23 +8571,23 @@ loc_F264_1E2F:
   F264:1E56  9ada0217f2     lcall scsi_set_status
   F264:1E5B  83c40e         add sp, 0xe
   F264:1E5E  0e             push cs
-  F264:1E5F  e8c906         call sub_F264_252B
+  F264:1E5F  e8c906         call set_reg_4B_LvTableEnd
   F264:1E62  eb49           jmp loc_F264_1EAD
 loc_F264_1E64:
-  F264:1E64  a0ae4e         mov al, byte ptr [0x4eae]
-  F264:1E67  a2dc29         mov byte ptr [0x29dc], al
+  F264:1E64  a0ae4e         mov al, byte ptr [0x4eae]              ; reg_4B_new
+  F264:1E67  a2dc29         mov byte ptr [0x29dc], al              ; c5_answer
   F264:1E6A  a0af4e         mov al, byte ptr [0x4eaf]
   F264:1E6D  a2dd29         mov byte ptr [0x29dd], al
   F264:1E70  a0b14e         mov al, byte ptr [0x4eb1]
   F264:1E73  a2de29         mov byte ptr [0x29de], al
-  F264:1E76  a0b04e         mov al, byte ptr [0x4eb0]
+  F264:1E76  a0b04e         mov al, byte ptr [0x4eb0]              ; reg_4B_value
 loc_F264_1E79:
   F264:1E79  a2df29         mov byte ptr [0x29df], al
 loc_F264_1E7C:
   F264:1E7C  8a460a         mov al, byte ptr [bp + 0xa]
   F264:1E7F  2ae4           sub ah, ah
   F264:1E81  50             push ax
-  F264:1E82  b8dc29         mov ax, 0x29dc
+  F264:1E82  b8dc29         mov ax, 0x29dc                         ; c5_answer
   F264:1E85  1e             push ds
   F264:1E86  50             push ax
   F264:1E87  2bc0           sub ax, ax
@@ -8491,6 +8610,7 @@ loc_F264_1EAD:
   F264:1EAF  cb             retf 
 
 ; ---------------- cdb_CA_read_auto   linear F44F0
+; CA: one register of the automatic functions
 ; called from F264:0218
 cdb_CA_read_auto:
   F264:1EB0  55             push bp
@@ -8525,152 +8645,152 @@ loc_F264_1ECA:
   F264:1EED  .dw loc_F264_203C   ; 14
   F264:1EEF  .dw loc_F264_2053   ; 15
 loc_F264_1EF1:
-  F264:1EF1  a0624d         mov al, byte ptr [0x4d62]
-  F264:1EF4  a2e029         mov byte ptr [0x29e0], al
+  F264:1EF1  a0624d         mov al, byte ptr [0x4d62]              ; reg_90_new
+  F264:1EF4  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1EF7  a0634d         mov al, byte ptr [0x4d63]
   F264:1EFA  a2e129         mov byte ptr [0x29e1], al
   F264:1EFD  a0654d         mov al, byte ptr [0x4d65]
   F264:1F00  a2e229         mov byte ptr [0x29e2], al
-  F264:1F03  a0644d         mov al, byte ptr [0x4d64]
+  F264:1F03  a0644d         mov al, byte ptr [0x4d64]              ; reg_90_value
   F264:1F06  e95f01         jmp loc_F264_2068
 loc_F264_1F09:
-  F264:1F09  a0664d         mov al, byte ptr [0x4d66]
-  F264:1F0C  a2e029         mov byte ptr [0x29e0], al
+  F264:1F09  a0664d         mov al, byte ptr [0x4d66]              ; reg_91_new
+  F264:1F0C  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1F0F  a0674d         mov al, byte ptr [0x4d67]
   F264:1F12  a2e129         mov byte ptr [0x29e1], al
   F264:1F15  a0694d         mov al, byte ptr [0x4d69]
   F264:1F18  a2e229         mov byte ptr [0x29e2], al
-  F264:1F1B  a0684d         mov al, byte ptr [0x4d68]
+  F264:1F1B  a0684d         mov al, byte ptr [0x4d68]              ; reg_91_value
   F264:1F1E  e94701         jmp loc_F264_2068
 loc_F264_1F21:
-  F264:1F21  a06a4d         mov al, byte ptr [0x4d6a]
-  F264:1F24  a2e029         mov byte ptr [0x29e0], al
+  F264:1F21  a06a4d         mov al, byte ptr [0x4d6a]              ; reg_92_new
+  F264:1F24  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1F27  a06b4d         mov al, byte ptr [0x4d6b]
   F264:1F2A  a2e129         mov byte ptr [0x29e1], al
   F264:1F2D  a06d4d         mov al, byte ptr [0x4d6d]
   F264:1F30  a2e229         mov byte ptr [0x29e2], al
-  F264:1F33  a06c4d         mov al, byte ptr [0x4d6c]
+  F264:1F33  a06c4d         mov al, byte ptr [0x4d6c]              ; reg_92_value
   F264:1F36  e92f01         jmp loc_F264_2068
 loc_F264_1F39:
-  F264:1F39  a0b64d         mov al, byte ptr [0x4db6]
-  F264:1F3C  a2e029         mov byte ptr [0x29e0], al
+  F264:1F39  a0b64d         mov al, byte ptr [0x4db6]              ; reg_93_new
+  F264:1F3C  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1F3F  a0b74d         mov al, byte ptr [0x4db7]
   F264:1F42  a2e129         mov byte ptr [0x29e1], al
   F264:1F45  a0b94d         mov al, byte ptr [0x4db9]
   F264:1F48  a2e229         mov byte ptr [0x29e2], al
-  F264:1F4B  a0b84d         mov al, byte ptr [0x4db8]
+  F264:1F4B  a0b84d         mov al, byte ptr [0x4db8]              ; reg_93_value
   F264:1F4E  e91701         jmp loc_F264_2068
 loc_F264_1F51:
-  F264:1F51  a0ce4d         mov al, byte ptr [0x4dce]
-  F264:1F54  a2e029         mov byte ptr [0x29e0], al
+  F264:1F51  a0ce4d         mov al, byte ptr [0x4dce]              ; reg_94_new
+  F264:1F54  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1F57  a0cf4d         mov al, byte ptr [0x4dcf]
   F264:1F5A  a2e129         mov byte ptr [0x29e1], al
   F264:1F5D  a0d14d         mov al, byte ptr [0x4dd1]
   F264:1F60  a2e229         mov byte ptr [0x29e2], al
-  F264:1F63  a0d04d         mov al, byte ptr [0x4dd0]
+  F264:1F63  a0d04d         mov al, byte ptr [0x4dd0]              ; reg_94_value
   F264:1F66  e9ff00         jmp loc_F264_2068
 loc_F264_1F69:
-  F264:1F69  a0364e         mov al, byte ptr [0x4e36]
-  F264:1F6C  a2e029         mov byte ptr [0x29e0], al
+  F264:1F69  a0364e         mov al, byte ptr [0x4e36]              ; reg_BD_new
+  F264:1F6C  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1F6F  a0374e         mov al, byte ptr [0x4e37]
   F264:1F72  a2e129         mov byte ptr [0x29e1], al
   F264:1F75  a0394e         mov al, byte ptr [0x4e39]
   F264:1F78  a2e229         mov byte ptr [0x29e2], al
-  F264:1F7B  a0384e         mov al, byte ptr [0x4e38]
+  F264:1F7B  a0384e         mov al, byte ptr [0x4e38]              ; reg_BD_value
   F264:1F7E  e9e700         jmp loc_F264_2068
 loc_F264_1F81:
-  F264:1F81  a08a4e         mov al, byte ptr [0x4e8a]
-  F264:1F84  a2e029         mov byte ptr [0x29e0], al
+  F264:1F81  a08a4e         mov al, byte ptr [0x4e8a]              ; reg_C7_new
+  F264:1F84  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1F87  a08b4e         mov al, byte ptr [0x4e8b]
   F264:1F8A  a2e129         mov byte ptr [0x29e1], al
   F264:1F8D  a08d4e         mov al, byte ptr [0x4e8d]
   F264:1F90  a2e229         mov byte ptr [0x29e2], al
-  F264:1F93  a08c4e         mov al, byte ptr [0x4e8c]
+  F264:1F93  a08c4e         mov al, byte ptr [0x4e8c]              ; reg_C7_value
   F264:1F96  e9cf00         jmp loc_F264_2068
 loc_F264_1F99:
-  F264:1F99  a08e4e         mov al, byte ptr [0x4e8e]
-  F264:1F9C  a2e029         mov byte ptr [0x29e0], al
+  F264:1F99  a08e4e         mov al, byte ptr [0x4e8e]              ; reg_C8_new
+  F264:1F9C  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1F9F  a08f4e         mov al, byte ptr [0x4e8f]
   F264:1FA2  a2e129         mov byte ptr [0x29e1], al
   F264:1FA5  a0914e         mov al, byte ptr [0x4e91]
   F264:1FA8  a2e229         mov byte ptr [0x29e2], al
-  F264:1FAB  a0904e         mov al, byte ptr [0x4e90]
+  F264:1FAB  a0904e         mov al, byte ptr [0x4e90]              ; reg_C8_value
   F264:1FAE  e9b700         jmp loc_F264_2068
 loc_F264_1FB1:
-  F264:1FB1  a0924e         mov al, byte ptr [0x4e92]
-  F264:1FB4  a2e029         mov byte ptr [0x29e0], al
+  F264:1FB1  a0924e         mov al, byte ptr [0x4e92]              ; reg_C9_new
+  F264:1FB4  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1FB7  a0934e         mov al, byte ptr [0x4e93]
   F264:1FBA  a2e129         mov byte ptr [0x29e1], al
   F264:1FBD  a0954e         mov al, byte ptr [0x4e95]
   F264:1FC0  a2e229         mov byte ptr [0x29e2], al
-  F264:1FC3  a0944e         mov al, byte ptr [0x4e94]
+  F264:1FC3  a0944e         mov al, byte ptr [0x4e94]              ; reg_C9_value
   F264:1FC6  e99f00         jmp loc_F264_2068
 loc_F264_1FC9:
-  F264:1FC9  a0964e         mov al, byte ptr [0x4e96]
-  F264:1FCC  a2e029         mov byte ptr [0x29e0], al
+  F264:1FC9  a0964e         mov al, byte ptr [0x4e96]              ; reg_CA_new
+  F264:1FCC  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1FCF  a0974e         mov al, byte ptr [0x4e97]
   F264:1FD2  a2e129         mov byte ptr [0x29e1], al
   F264:1FD5  a0994e         mov al, byte ptr [0x4e99]
   F264:1FD8  a2e229         mov byte ptr [0x29e2], al
-  F264:1FDB  a0984e         mov al, byte ptr [0x4e98]
+  F264:1FDB  a0984e         mov al, byte ptr [0x4e98]              ; reg_CA_value
   F264:1FDE  e98700         jmp loc_F264_2068
 loc_F264_1FE1:
-  F264:1FE1  a09a4e         mov al, byte ptr [0x4e9a]
-  F264:1FE4  a2e029         mov byte ptr [0x29e0], al
+  F264:1FE1  a09a4e         mov al, byte ptr [0x4e9a]              ; reg_CB_new
+  F264:1FE4  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1FE7  a09b4e         mov al, byte ptr [0x4e9b]
   F264:1FEA  a2e129         mov byte ptr [0x29e1], al
   F264:1FED  a09d4e         mov al, byte ptr [0x4e9d]
   F264:1FF0  a2e229         mov byte ptr [0x29e2], al
-  F264:1FF3  a09c4e         mov al, byte ptr [0x4e9c]
+  F264:1FF3  a09c4e         mov al, byte ptr [0x4e9c]              ; reg_CB_value
   F264:1FF6  eb70           jmp loc_F264_2068
 loc_F264_1FF8:
-  F264:1FF8  a09e4e         mov al, byte ptr [0x4e9e]
-  F264:1FFB  a2e029         mov byte ptr [0x29e0], al
+  F264:1FF8  a09e4e         mov al, byte ptr [0x4e9e]              ; reg_CC_new
+  F264:1FFB  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:1FFE  a09f4e         mov al, byte ptr [0x4e9f]
   F264:2001  a2e129         mov byte ptr [0x29e1], al
   F264:2004  a0a14e         mov al, byte ptr [0x4ea1]
   F264:2007  a2e229         mov byte ptr [0x29e2], al
-  F264:200A  a0a04e         mov al, byte ptr [0x4ea0]
+  F264:200A  a0a04e         mov al, byte ptr [0x4ea0]              ; reg_CC_value
   F264:200D  eb59           jmp loc_F264_2068
 loc_F264_200F:
-  F264:200F  c606e02900     mov byte ptr [0x29e0], 0
+  F264:200F  c606e02900     mov byte ptr [0x29e0], 0               ; ca_answer
   F264:2014  c606e12900     mov byte ptr [0x29e1], 0
   F264:2019  c606e22900     mov byte ptr [0x29e2], 0
-  F264:201E  9a170071f9     lcall sub_F971_0017
+  F264:201E  9a170071f9     lcall get_holder
   F264:2023  eb43           jmp loc_F264_2068
 loc_F264_2025:
-  F264:2025  a0ce4e         mov al, byte ptr [0x4ece]
-  F264:2028  a2e029         mov byte ptr [0x29e0], al
+  F264:2025  a0ce4e         mov al, byte ptr [0x4ece]              ; reg_96_new
+  F264:2028  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:202B  a0cf4e         mov al, byte ptr [0x4ecf]
   F264:202E  a2e129         mov byte ptr [0x29e1], al
   F264:2031  a0d14e         mov al, byte ptr [0x4ed1]
   F264:2034  a2e229         mov byte ptr [0x29e2], al
-  F264:2037  a0d04e         mov al, byte ptr [0x4ed0]
+  F264:2037  a0d04e         mov al, byte ptr [0x4ed0]              ; reg_96_value
   F264:203A  eb2c           jmp loc_F264_2068
 loc_F264_203C:
-  F264:203C  a0d24e         mov al, byte ptr [0x4ed2]
-  F264:203F  a2e029         mov byte ptr [0x29e0], al
+  F264:203C  a0d24e         mov al, byte ptr [0x4ed2]              ; reg_97_new
+  F264:203F  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:2042  a0d34e         mov al, byte ptr [0x4ed3]
   F264:2045  a2e129         mov byte ptr [0x29e1], al
   F264:2048  a0d54e         mov al, byte ptr [0x4ed5]
   F264:204B  a2e229         mov byte ptr [0x29e2], al
-  F264:204E  a0d44e         mov al, byte ptr [0x4ed4]
+  F264:204E  a0d44e         mov al, byte ptr [0x4ed4]              ; reg_97_value
   F264:2051  eb15           jmp loc_F264_2068
 loc_F264_2053:
-  F264:2053  a0d64e         mov al, byte ptr [0x4ed6]
-  F264:2056  a2e029         mov byte ptr [0x29e0], al
+  F264:2053  a0d64e         mov al, byte ptr [0x4ed6]              ; reg_98_new
+  F264:2056  a2e029         mov byte ptr [0x29e0], al              ; ca_answer
   F264:2059  a0d74e         mov al, byte ptr [0x4ed7]
   F264:205C  a2e129         mov byte ptr [0x29e1], al
   F264:205F  a0d94e         mov al, byte ptr [0x4ed9]
   F264:2062  a2e229         mov byte ptr [0x29e2], al
-  F264:2065  a0d84e         mov al, byte ptr [0x4ed8]
+  F264:2065  a0d84e         mov al, byte ptr [0x4ed8]              ; reg_98_value
 loc_F264_2068:
   F264:2068  a2e329         mov byte ptr [0x29e3], al
 loc_F264_206B:
   F264:206B  8a460a         mov al, byte ptr [bp + 0xa]
   F264:206E  2ae4           sub ah, ah
   F264:2070  50             push ax
-  F264:2071  b8e029         mov ax, 0x29e0
+  F264:2071  b8e029         mov ax, 0x29e0                         ; ca_answer
   F264:2074  1e             push ds
   F264:2075  50             push ax
   F264:2076  2bc0           sub ax, ax
@@ -8692,6 +8812,7 @@ loc_F264_206B:
   F264:209E  cb             retf 
 
 ; ---------------- cdb_CB_read_stage   linear F46DF
+; CB: stage registers (5900 family)
 ; called from F264:0230
 cdb_CB_read_stage:
   F264:209F  55             push bp
@@ -8709,24 +8830,24 @@ cdb_CB_read_stage:
   F264:20B7  7433           je loc_F264_20EC
   F264:20B9  eb3c           jmp loc_F264_20F7
 loc_F264_20BB:
-  F264:20BB  a0be4e         mov al, byte ptr [0x4ebe]
-  F264:20BE  a2e429         mov byte ptr [0x29e4], al
+  F264:20BB  a0be4e         mov al, byte ptr [0x4ebe]              ; reg_E5_new
+  F264:20BE  a2e429         mov byte ptr [0x29e4], al              ; cb_answer
   F264:20C1  a0bf4e         mov al, byte ptr [0x4ebf]
   F264:20C4  a2e529         mov byte ptr [0x29e5], al
   F264:20C7  a0c14e         mov al, byte ptr [0x4ec1]
   F264:20CA  a2e629         mov byte ptr [0x29e6], al
-  F264:20CD  a0c04e         mov al, byte ptr [0x4ec0]
+  F264:20CD  a0c04e         mov al, byte ptr [0x4ec0]              ; reg_E5_value
 loc_F264_20D0:
   F264:20D0  a2e729         mov byte ptr [0x29e7], al
   F264:20D3  eb22           jmp loc_F264_20F7
 loc_F264_20D5:
-  F264:20D5  a0c64e         mov al, byte ptr [0x4ec6]
-  F264:20D8  a2e429         mov byte ptr [0x29e4], al
+  F264:20D5  a0c64e         mov al, byte ptr [0x4ec6]              ; reg_E7_new
+  F264:20D8  a2e429         mov byte ptr [0x29e4], al              ; cb_answer
   F264:20DB  a0c74e         mov al, byte ptr [0x4ec7]
   F264:20DE  a2e529         mov byte ptr [0x29e5], al
   F264:20E1  a0c94e         mov al, byte ptr [0x4ec9]
   F264:20E4  a2e629         mov byte ptr [0x29e6], al
-  F264:20E7  a0c84e         mov al, byte ptr [0x4ec8]
+  F264:20E7  a0c84e         mov al, byte ptr [0x4ec8]              ; reg_E7_value
   F264:20EA  ebe4           jmp loc_F264_20D0
 loc_F264_20EC:
   F264:20EC  8a460a         mov al, byte ptr [bp + 0xa]
@@ -8738,7 +8859,7 @@ loc_F264_20F7:
   F264:20F7  8a460a         mov al, byte ptr [bp + 0xa]
   F264:20FA  2ae4           sub ah, ah
   F264:20FC  50             push ax
-  F264:20FD  b8e429         mov ax, 0x29e4
+  F264:20FD  b8e429         mov ax, 0x29e4                         ; cb_answer
 loc_F264_2100:
   F264:2100  1e             push ds
   F264:2101  50             push ax
@@ -8761,6 +8882,7 @@ loc_F264_2100:
   F264:212A  cb             retf 
 
 ; ---------------- cdb_CC_read_system   linear F476B
+; CC: exposure meter, size of the register table, model
 ; called from F264:0248
 cdb_CC_read_system:
   F264:212B  55             push bp
@@ -8780,35 +8902,35 @@ cdb_CC_read_system:
   F264:2145  743c           je loc_F264_2183
   F264:2147  eb57           jmp loc_F264_21A0
 loc_F264_2149:
-  F264:2149  c606e82900     mov byte ptr [0x29e8], 0
+  F264:2149  c606e82900     mov byte ptr [0x29e8], 0               ; cc_answer
   F264:214E  c606e92902     mov byte ptr [0x29e9], 2
-  F264:2153  9aac00e7f6     lcall sub_F6E7_00AC
+  F264:2153  9aac00e7f6     lcall get_meter_choice
   F264:2158  8ac4           mov al, ah
   F264:215A  2ae4           sub ah, ah
   F264:215C  a2ea29         mov byte ptr [0x29ea], al
-  F264:215F  9aac00e7f6     lcall sub_F6E7_00AC
+  F264:215F  9aac00e7f6     lcall get_meter_choice
 loc_F264_2164:
   F264:2164  a2eb29         mov byte ptr [0x29eb], al
   F264:2167  eb4b           jmp loc_F264_21B4
 loc_F264_2169:
   F264:2169  c746fe9800     mov word ptr [bp - 2], 0x98
-  F264:216E  c606e82902     mov byte ptr [0x29e8], 2
+  F264:216E  c606e82902     mov byte ptr [0x29e8], 2               ; cc_answer
   F264:2173  c606e92960     mov byte ptr [0x29e9], 0x60
   F264:2178  8a46ff         mov al, byte ptr [bp - 1]
   F264:217B  a2ea29         mov byte ptr [0x29ea], al
   F264:217E  8a46fe         mov al, byte ptr [bp - 2]
   F264:2181  ebe1           jmp loc_F264_2164
 loc_F264_2183:
-  F264:2183  c606e82900     mov byte ptr [0x29e8], 0
+  F264:2183  c606e82900     mov byte ptr [0x29e8], 0               ; cc_answer
   F264:2188  c606e92900     mov byte ptr [0x29e9], 0
-  F264:218D  9a0f0100f0     lcall sub_F000_010F
+  F264:218D  9a0f0100f0     lcall get_model_number
   F264:2192  8ac4           mov al, ah
   F264:2194  2ae4           sub ah, ah
   F264:2196  a2ea29         mov byte ptr [0x29ea], al
-  F264:2199  9a0f0100f0     lcall sub_F000_010F
+  F264:2199  9a0f0100f0     lcall get_model_number
   F264:219E  ebc4           jmp loc_F264_2164
 loc_F264_21A0:
-  F264:21A0  c606e82900     mov byte ptr [0x29e8], 0
+  F264:21A0  c606e82900     mov byte ptr [0x29e8], 0               ; cc_answer
   F264:21A5  c606e92900     mov byte ptr [0x29e9], 0
   F264:21AA  c606ea2900     mov byte ptr [0x29ea], 0
   F264:21AF  c606eb2900     mov byte ptr [0x29eb], 0
@@ -8816,7 +8938,7 @@ loc_F264_21B4:
   F264:21B4  8a460a         mov al, byte ptr [bp + 0xa]
   F264:21B7  2ae4           sub ah, ah
   F264:21B9  50             push ax
-  F264:21BA  b8e829         mov ax, 0x29e8
+  F264:21BA  b8e829         mov ax, 0x29e8                         ; cc_answer
   F264:21BD  1e             push ds
   F264:21BE  50             push ax
   F264:21BF  2bc0           sub ax, ax
@@ -8839,6 +8961,7 @@ loc_F264_21B4:
   F264:21E9  cb             retf 
 
 ; ---------------- cdb_CE_read_options   linear F482A
+; CE: options, spot size texts, state of the search curve
 ; called from F264:0260
 cdb_CE_read_options:
   F264:21EA  55             push bp
@@ -8878,103 +9001,103 @@ loc_F264_2209:
   F264:2238  .dw loc_F264_237C   ; 13, value 83
   F264:223A  .dw loc_F264_2399   ; 14, value 85
 loc_F264_223C:
-  F264:223C  a0de4d         mov al, byte ptr [0x4dde]
-  F264:223F  a2ec29         mov byte ptr [0x29ec], al
+  F264:223C  a0de4d         mov al, byte ptr [0x4dde]              ; reg_F0_new
+  F264:223F  a2ec29         mov byte ptr [0x29ec], al              ; ce_answer
   F264:2242  a0df4d         mov al, byte ptr [0x4ddf]
   F264:2245  a2ed29         mov byte ptr [0x29ed], al
   F264:2248  a0e14d         mov al, byte ptr [0x4de1]
   F264:224B  a2ee29         mov byte ptr [0x29ee], al
-  F264:224E  a0e04d         mov al, byte ptr [0x4de0]
+  F264:224E  a0e04d         mov al, byte ptr [0x4de0]              ; reg_F0_value
   F264:2251  e96001         jmp loc_F264_23B4
 loc_F264_2254:
-  F264:2254  a0e24d         mov al, byte ptr [0x4de2]
-  F264:2257  a2ec29         mov byte ptr [0x29ec], al
+  F264:2254  a0e24d         mov al, byte ptr [0x4de2]              ; reg_F1_new
+  F264:2257  a2ec29         mov byte ptr [0x29ec], al              ; ce_answer
   F264:225A  a0e34d         mov al, byte ptr [0x4de3]
   F264:225D  a2ed29         mov byte ptr [0x29ed], al
   F264:2260  a0e54d         mov al, byte ptr [0x4de5]
   F264:2263  a2ee29         mov byte ptr [0x29ee], al
-  F264:2266  a0e44d         mov al, byte ptr [0x4de4]
+  F264:2266  a0e44d         mov al, byte ptr [0x4de4]              ; reg_F1_value
   F264:2269  e94801         jmp loc_F264_23B4
 loc_F264_226C:
-  F264:226C  a0e64d         mov al, byte ptr [0x4de6]
-  F264:226F  a2ec29         mov byte ptr [0x29ec], al
+  F264:226C  a0e64d         mov al, byte ptr [0x4de6]              ; reg_C2_new
+  F264:226F  a2ec29         mov byte ptr [0x29ec], al              ; ce_answer
   F264:2272  a0e74d         mov al, byte ptr [0x4de7]
   F264:2275  a2ed29         mov byte ptr [0x29ed], al
   F264:2278  a0e94d         mov al, byte ptr [0x4de9]
   F264:227B  a2ee29         mov byte ptr [0x29ee], al
-  F264:227E  a0e84d         mov al, byte ptr [0x4de8]
+  F264:227E  a0e84d         mov al, byte ptr [0x4de8]              ; reg_C2_value
   F264:2281  e93001         jmp loc_F264_23B4
 loc_F264_2284:
-  F264:2284  a0ea4d         mov al, byte ptr [0x4dea]
-  F264:2287  a2ec29         mov byte ptr [0x29ec], al
+  F264:2284  a0ea4d         mov al, byte ptr [0x4dea]              ; reg_C3_new
+  F264:2287  a2ec29         mov byte ptr [0x29ec], al              ; ce_answer
   F264:228A  a0eb4d         mov al, byte ptr [0x4deb]
   F264:228D  a2ed29         mov byte ptr [0x29ed], al
   F264:2290  a0ed4d         mov al, byte ptr [0x4ded]
   F264:2293  a2ee29         mov byte ptr [0x29ee], al
-  F264:2296  a0ec4d         mov al, byte ptr [0x4dec]
+  F264:2296  a0ec4d         mov al, byte ptr [0x4dec]              ; reg_C3_value
   F264:2299  e91801         jmp loc_F264_23B4
 loc_F264_229C:
-  F264:229C  a0ee4d         mov al, byte ptr [0x4dee]
-  F264:229F  a2ec29         mov byte ptr [0x29ec], al
+  F264:229C  a0ee4d         mov al, byte ptr [0x4dee]              ; reg_C4_new
+  F264:229F  a2ec29         mov byte ptr [0x29ec], al              ; ce_answer
   F264:22A2  a0ef4d         mov al, byte ptr [0x4def]
   F264:22A5  a2ed29         mov byte ptr [0x29ed], al
   F264:22A8  a0f14d         mov al, byte ptr [0x4df1]
   F264:22AB  a2ee29         mov byte ptr [0x29ee], al
-  F264:22AE  a0f04d         mov al, byte ptr [0x4df0]
+  F264:22AE  a0f04d         mov al, byte ptr [0x4df0]              ; reg_C4_value
   F264:22B1  e90001         jmp loc_F264_23B4
 loc_F264_22B4:
-  F264:22B4  a0f24d         mov al, byte ptr [0x4df2]
-  F264:22B7  a2ec29         mov byte ptr [0x29ec], al
+  F264:22B4  a0f24d         mov al, byte ptr [0x4df2]              ; reg_C5_new
+  F264:22B7  a2ec29         mov byte ptr [0x29ec], al              ; ce_answer
   F264:22BA  a0f34d         mov al, byte ptr [0x4df3]
   F264:22BD  a2ed29         mov byte ptr [0x29ed], al
   F264:22C0  a0f54d         mov al, byte ptr [0x4df5]
   F264:22C3  a2ee29         mov byte ptr [0x29ee], al
-  F264:22C6  a0f44d         mov al, byte ptr [0x4df4]
+  F264:22C6  a0f44d         mov al, byte ptr [0x4df4]              ; reg_C5_value
   F264:22C9  e9e800         jmp loc_F264_23B4
 loc_F264_22CC:
-  F264:22CC  a0fa4d         mov al, byte ptr [0x4dfa]
-  F264:22CF  a2ec29         mov byte ptr [0x29ec], al
+  F264:22CC  a0fa4d         mov al, byte ptr [0x4dfa]              ; reg_F3_new
+  F264:22CF  a2ec29         mov byte ptr [0x29ec], al              ; ce_answer
   F264:22D2  a0fb4d         mov al, byte ptr [0x4dfb]
   F264:22D5  a2ed29         mov byte ptr [0x29ed], al
   F264:22D8  a0fd4d         mov al, byte ptr [0x4dfd]
   F264:22DB  a2ee29         mov byte ptr [0x29ee], al
-  F264:22DE  a0fc4d         mov al, byte ptr [0x4dfc]
+  F264:22DE  a0fc4d         mov al, byte ptr [0x4dfc]              ; reg_F3_value
   F264:22E1  e9d000         jmp loc_F264_23B4
 loc_F264_22E4:
-  F264:22E4  a0fe4d         mov al, byte ptr [0x4dfe]
-  F264:22E7  a2ec29         mov byte ptr [0x29ec], al
+  F264:22E4  a0fe4d         mov al, byte ptr [0x4dfe]              ; reg_F2_new
+  F264:22E7  a2ec29         mov byte ptr [0x29ec], al              ; ce_answer
   F264:22EA  a0ff4d         mov al, byte ptr [0x4dff]
   F264:22ED  a2ed29         mov byte ptr [0x29ed], al
   F264:22F0  a0014e         mov al, byte ptr [0x4e01]
   F264:22F3  a2ee29         mov byte ptr [0x29ee], al
-  F264:22F6  a0004e         mov al, byte ptr [0x4e00]
+  F264:22F6  a0004e         mov al, byte ptr [0x4e00]              ; reg_F2_value
   F264:22F9  e9b800         jmp loc_F264_23B4
 loc_F264_22FC:
-  F264:22FC  a0024e         mov al, byte ptr [0x4e02]
-  F264:22FF  a2ec29         mov byte ptr [0x29ec], al
+  F264:22FC  a0024e         mov al, byte ptr [0x4e02]              ; reg_F4_new
+  F264:22FF  a2ec29         mov byte ptr [0x29ec], al              ; ce_answer
   F264:2302  a0034e         mov al, byte ptr [0x4e03]
   F264:2305  a2ed29         mov byte ptr [0x29ed], al
   F264:2308  a0054e         mov al, byte ptr [0x4e05]
   F264:230B  a2ee29         mov byte ptr [0x29ee], al
-  F264:230E  a0044e         mov al, byte ptr [0x4e04]
+  F264:230E  a0044e         mov al, byte ptr [0x4e04]              ; reg_F4_value
   F264:2311  e9a000         jmp loc_F264_23B4
 loc_F264_2314:
-  F264:2314  a0064e         mov al, byte ptr [0x4e06]
-  F264:2317  a2ec29         mov byte ptr [0x29ec], al
+  F264:2314  a0064e         mov al, byte ptr [0x4e06]              ; reg_D3_new
+  F264:2317  a2ec29         mov byte ptr [0x29ec], al              ; ce_answer
   F264:231A  a0074e         mov al, byte ptr [0x4e07]
   F264:231D  a2ed29         mov byte ptr [0x29ed], al
   F264:2320  a0094e         mov al, byte ptr [0x4e09]
   F264:2323  a2ee29         mov byte ptr [0x29ee], al
-  F264:2326  a0084e         mov al, byte ptr [0x4e08]
+  F264:2326  a0084e         mov al, byte ptr [0x4e08]              ; reg_D3_value
   F264:2329  e98800         jmp loc_F264_23B4
 loc_F264_232C:
-  F264:232C  a0e24e         mov al, byte ptr [0x4ee2]
-  F264:232F  a2ec29         mov byte ptr [0x29ec], al
+  F264:232C  a0e24e         mov al, byte ptr [0x4ee2]              ; reg_BE_new
+  F264:232F  a2ec29         mov byte ptr [0x29ec], al              ; ce_answer
   F264:2332  a0e34e         mov al, byte ptr [0x4ee3]
   F264:2335  a2ed29         mov byte ptr [0x29ed], al
   F264:2338  a0e54e         mov al, byte ptr [0x4ee5]
   F264:233B  a2ee29         mov byte ptr [0x29ee], al
-  F264:233E  a0e44e         mov al, byte ptr [0x4ee4]
+  F264:233E  a0e44e         mov al, byte ptr [0x4ee4]              ; reg_BE_value
   F264:2341  eb71           jmp loc_F264_23B4
 loc_F264_2343:
   F264:2343  83ec0a         sub sp, 0xa
@@ -8988,42 +9111,42 @@ loc_F264_2343:
   F264:2351  a5             movsw word ptr es:[di], word ptr [si]
   F264:2352  a5             movsw word ptr es:[di], word ptr [si]
   F264:2353  a5             movsw word ptr es:[di], word ptr [si]
-  F264:2354  9a460031f9     lcall cdb_D4_read_lv_table_head
+  F264:2354  9a460031f9     lcall cdb_CE_80_spot_texts
   F264:2359  83c40a         add sp, 0xa
   F264:235C  e98900         jmp loc_F264_23E8
 loc_F264_235F:
-  F264:235F  c606ec2900     mov byte ptr [0x29ec], 0
+  F264:235F  c606ec2900     mov byte ptr [0x29ec], 0               ; ce_answer
   F264:2364  c606ed2900     mov byte ptr [0x29ed], 0
-  F264:2369  9ab70131f9     lcall sub_F931_01B7
+  F264:2369  9ab70131f9     lcall get_semdata_ready
   F264:236E  8ac4           mov al, ah
   F264:2370  2ae4           sub ah, ah
   F264:2372  a2ee29         mov byte ptr [0x29ee], al
-  F264:2375  9ab70131f9     lcall sub_F931_01B7
+  F264:2375  9ab70131f9     lcall get_semdata_ready
   F264:237A  eb38           jmp loc_F264_23B4
 loc_F264_237C:
-  F264:237C  c606ec2900     mov byte ptr [0x29ec], 0
+  F264:237C  c606ec2900     mov byte ptr [0x29ec], 0               ; ce_answer
   F264:2381  c606ed2900     mov byte ptr [0x29ed], 0
-  F264:2386  9a380331f9     lcall sub_F931_0338
+  F264:2386  9a380331f9     lcall get_autodata_ready
   F264:238B  8ac4           mov al, ah
   F264:238D  2ae4           sub ah, ah
   F264:238F  a2ee29         mov byte ptr [0x29ee], al
-  F264:2392  9a380331f9     lcall sub_F931_0338
+  F264:2392  9a380331f9     lcall get_autodata_ready
   F264:2397  eb1b           jmp loc_F264_23B4
 loc_F264_2399:
-  F264:2399  c606ec2900     mov byte ptr [0x29ec], 0
+  F264:2399  c606ec2900     mov byte ptr [0x29ec], 0               ; ce_answer
   F264:239E  c606ed2900     mov byte ptr [0x29ed], 0
-  F264:23A3  9ab10331f9     lcall sub_F931_03B1
+  F264:23A3  9ab10331f9     lcall get_autodata_size
   F264:23A8  8ac4           mov al, ah
   F264:23AA  2ae4           sub ah, ah
   F264:23AC  a2ee29         mov byte ptr [0x29ee], al
-  F264:23AF  9ab10331f9     lcall sub_F931_03B1
+  F264:23AF  9ab10331f9     lcall get_autodata_size
 loc_F264_23B4:
   F264:23B4  a2ef29         mov byte ptr [0x29ef], al
 loc_F264_23B7:
   F264:23B7  8a460a         mov al, byte ptr [bp + 0xa]
   F264:23BA  2ae4           sub ah, ah
   F264:23BC  50             push ax
-  F264:23BD  b8ec29         mov ax, 0x29ec
+  F264:23BD  b8ec29         mov ax, 0x29ec                         ; ce_answer
   F264:23C0  1e             push ds
   F264:23C1  50             push ax
   F264:23C2  2bc0           sub ax, ax
@@ -9047,9 +9170,10 @@ loc_F264_23E8:
   F264:23EB  5d             pop bp
   F264:23EC  cb             retf 
 
-; ---------------- cdb_D4_D5_read_lv_table   linear F4A2D
+; ---------------- cdb_D4_D5_read_buffer   linear F4A2D
+; D4 and D5: 82 or 84 read the automatic data, others the buffer at 29F0
 ; called from F264:033D
-cdb_D4_D5_read_lv_table:
+cdb_D4_D5_read_buffer:
   F264:23ED  55             push bp
   F264:23EE  8bec           mov bp, sp
   F264:23F0  1e             push ds
@@ -9076,7 +9200,7 @@ loc_F264_2407:
   F264:2415  a5             movsw word ptr es:[di], word ptr [si]
   F264:2416  a5             movsw word ptr es:[di], word ptr [si]
   F264:2417  a5             movsw word ptr es:[di], word ptr [si]
-  F264:2418  9a4f0131f9     lcall sub_F931_014F
+  F264:2418  9a4f0131f9     lcall cdb_D5_82_read_auto_data
 loc_F264_241D:
   F264:241D  83c40a         add sp, 0xa
   F264:2420  eb5b           jmp loc_F264_247D
@@ -9092,7 +9216,7 @@ loc_F264_2422:
   F264:2430  a5             movsw word ptr es:[di], word ptr [si]
   F264:2431  a5             movsw word ptr es:[di], word ptr [si]
   F264:2432  a5             movsw word ptr es:[di], word ptr [si]
-  F264:2433  9a490331f9     lcall sub_F931_0349
+  F264:2433  9a490331f9     lcall cdb_D5_84_read_auto_data
   F264:2438  ebe3           jmp loc_F264_241D
 loc_F264_243A:
   F264:243A  8a460d         mov al, byte ptr [bp + 0xd]
@@ -9102,7 +9226,7 @@ loc_F264_243A:
   F264:2444  2aed           sub ch, ch
   F264:2446  0bc1           or ax, cx
   F264:2448  50             push ax
-  F264:2449  b8f029         mov ax, 0x29f0
+  F264:2449  b8f029         mov ax, 0x29f0                         ; d4_d5_answer
   F264:244C  1e             push ds
   F264:244D  50             push ax
   F264:244E  2bc0           sub ax, ax
@@ -9131,6 +9255,7 @@ loc_F264_247D:
   F264:2481  cb             retf 
 
 ; ---------------- cdb_DE_read_version   linear F4AC2
+; DE: 24 bytes of the version table
 ; called from F264:0355
 cdb_DE_read_version:
   F264:2482  55             push bp
@@ -9139,7 +9264,7 @@ cdb_DE_read_version:
   F264:2488  1e             push ds
   F264:2489  b84000         mov ax, 0x40
   F264:248C  8ed8           mov ds, ax
-  F264:248E  9a000000f0     lcall sub_F000_0000
+  F264:248E  9a000000f0     lcall version_table_ptr
   F264:2493  8946fc         mov word ptr [bp - 4], ax
   F264:2496  8956fe         mov word ptr [bp - 2], dx
   F264:2499  8a460a         mov al, byte ptr [bp + 0xa]
@@ -9173,6 +9298,7 @@ cdb_DE_read_version:
   F264:24DB  cb             retf 
 
 ; ---------------- set_FB_evac_request   linear F4B1C
+; register FB
 ; called from F264:2632
 set_FB_evac_request:
   F264:24DC  55             push bp
@@ -9180,128 +9306,136 @@ set_FB_evac_request:
   F264:24DF  1e             push ds
   F264:24E0  b84000         mov ax, 0x40
   F264:24E3  8ed8           mov ds, ax
-  F264:24E5  c606824e01     mov byte ptr [0x4e82], 1
+  F264:24E5  c606824e01     mov byte ptr [0x4e82], 1               ; reg_FB_new
   F264:24EA  c606834efb     mov byte ptr [0x4e83], 0xfb
-  F264:24EF  c706844e0000   mov word ptr [0x4e84], 0
+  F264:24EF  c706844e0000   mov word ptr [0x4e84], 0               ; reg_FB_value
   F264:24F5  b80100         mov ax, 1
   F264:24F8  1f             pop ds
   F264:24F9  5d             pop bp
   F264:24FA  cb             retf 
 
-; ---------------- sub_F264_24FB   linear F4B3B
+; ---------------- set_reg_07_quietly   linear F4B3B
+; chamber pressure, without the new mark
 ; called from F975:0054
-sub_F264_24FB:
+set_reg_07_quietly:
   F264:24FB  55             push bp
   F264:24FC  8bec           mov bp, sp
   F264:24FE  1e             push ds
   F264:24FF  b84000         mov ax, 0x40
   F264:2502  8ed8           mov ds, ax
   F264:2504  8b4606         mov ax, word ptr [bp + 6]
-  F264:2507  a3a44c         mov word ptr [0x4ca4], ax
+  F264:2507  a3a44c         mov word ptr [0x4ca4], ax              ; reg_07_value
   F264:250A  1f             pop ds
   F264:250B  5d             pop bp
   F264:250C  cb             retf 
 
-; ---------------- sub_F264_250D   linear F4B4D
+; ---------------- get_reg_07_ManualPressure   linear F4B4D
+; chamber pressure
 ; called from F70C:08CE
-sub_F264_250D:
+get_reg_07_ManualPressure:
   F264:250D  55             push bp
   F264:250E  8bec           mov bp, sp
   F264:2510  1e             push ds
   F264:2511  b84000         mov ax, 0x40
   F264:2514  8ed8           mov ds, ax
-  F264:2516  a1a44c         mov ax, word ptr [0x4ca4]
+  F264:2516  a1a44c         mov ax, word ptr [0x4ca4]              ; reg_07_value
   F264:2519  1f             pop ds
   F264:251A  5d             pop bp
   F264:251B  cb             retf 
 
-; ---------------- sub_F264_251C   linear F4B5C
+; ---------------- get_reg_0B_unused   linear F4B5C
+; never used
 ; called from nowhere directly
-sub_F264_251C:
+get_reg_0B_unused:
   F264:251C  55             push bp
   F264:251D  8bec           mov bp, sp
   F264:251F  1e             push ds
   F264:2520  b84000         mov ax, 0x40
   F264:2523  8ed8           mov ds, ax
-  F264:2525  a1b44c         mov ax, word ptr [0x4cb4]
+  F264:2525  a1b44c         mov ax, word ptr [0x4cb4]              ; reg_0B_value
   F264:2528  1f             pop ds
   F264:2529  5d             pop bp
   F264:252A  cb             retf 
 
-; ---------------- sub_F264_252B   linear F4B6B
+; ---------------- set_reg_4B_LvTableEnd   linear F4B6B
+; register 4B
 ; called from F264:1E5F
-sub_F264_252B:
+set_reg_4B_LvTableEnd:
   F264:252B  55             push bp
   F264:252C  8bec           mov bp, sp
   F264:252E  1e             push ds
   F264:252F  b84000         mov ax, 0x40
   F264:2532  8ed8           mov ds, ax
-  F264:2534  c606ae4e01     mov byte ptr [0x4eae], 1
+  F264:2534  c606ae4e01     mov byte ptr [0x4eae], 1               ; reg_4B_new
   F264:2539  c606af4e4b     mov byte ptr [0x4eaf], 0x4b
-  F264:253E  c706b04e0000   mov word ptr [0x4eb0], 0
+  F264:253E  c706b04e0000   mov word ptr [0x4eb0], 0               ; reg_4B_value
   F264:2544  b80100         mov ax, 1
   F264:2547  1f             pop ds
   F264:2548  5d             pop bp
   F264:2549  cb             retf 
 
-; ---------------- sub_F264_254A   linear F4B8A
+; ---------------- set_reg_64_unused   linear F4B8A
+; never used
 ; called from nowhere directly
-sub_F264_254A:
+set_reg_64_unused:
   F264:254A  55             push bp
   F264:254B  8bec           mov bp, sp
   F264:254D  1e             push ds
   F264:254E  b84000         mov ax, 0x40
   F264:2551  8ed8           mov ds, ax
   F264:2553  8b4606         mov ax, word ptr [bp + 6]
-  F264:2556  3b06344d       cmp ax, word ptr [0x4d34]
+  F264:2556  3b06344d       cmp ax, word ptr [0x4d34]              ; reg_64_value
   F264:255A  7414           je loc_F264_2570
-  F264:255C  c606324d01     mov byte ptr [0x4d32], 1
+  F264:255C  c606324d01     mov byte ptr [0x4d32], 1               ; reg_64_new
   F264:2561  c606334d64     mov byte ptr [0x4d33], 0x64
   F264:2566  8b4606         mov ax, word ptr [bp + 6]
-  F264:2569  a3344d         mov word ptr [0x4d34], ax
+  F264:2569  a3344d         mov word ptr [0x4d34], ax              ; reg_64_value
   F264:256C  b80100         mov ax, 1
   F264:256F  a92bc0         test ax, 0xc02b                        ; loc_F264_2570 is inside: sub ax, ax
   F264:2572  1f             pop ds
   F264:2573  5d             pop bp
   F264:2574  cb             retf 
 
-; ---------------- sub_F264_2575   linear F4BB5
+; ---------------- set_reg_65_unused   linear F4BB5
+; never used
 ; called from nowhere directly
-sub_F264_2575:
+set_reg_65_unused:
   F264:2575  55             push bp
   F264:2576  8bec           mov bp, sp
   F264:2578  1e             push ds
   F264:2579  b84000         mov ax, 0x40
   F264:257C  8ed8           mov ds, ax
   F264:257E  8b4606         mov ax, word ptr [bp + 6]
-  F264:2581  3b06384d       cmp ax, word ptr [0x4d38]
+  F264:2581  3b06384d       cmp ax, word ptr [0x4d38]              ; reg_65_value
   F264:2585  7414           je loc_F264_259B
-  F264:2587  c606364d01     mov byte ptr [0x4d36], 1
+  F264:2587  c606364d01     mov byte ptr [0x4d36], 1               ; reg_65_new
   F264:258C  c606374d65     mov byte ptr [0x4d37], 0x65
   F264:2591  8b4606         mov ax, word ptr [bp + 6]
-  F264:2594  a3384d         mov word ptr [0x4d38], ax
+  F264:2594  a3384d         mov word ptr [0x4d38], ax              ; reg_65_value
   F264:2597  b80100         mov ax, 1
   F264:259A  a92bc0         test ax, 0xc02b                        ; loc_F264_259B is inside: sub ax, ax
   F264:259D  1f             pop ds
   F264:259E  5d             pop bp
   F264:259F  cb             retf 
 
-; ---------------- sub_F264_25A0   linear F4BE0
+; ---------------- set_reg_D0_V_BLK   linear F4BE0
+; register D0: a frame has ended
 ; called from F4CB:0A57
-sub_F264_25A0:
+set_reg_D0_V_BLK:
   F264:25A0  55             push bp
   F264:25A1  8bec           mov bp, sp
   F264:25A3  1e             push ds
   F264:25A4  b84000         mov ax, 0x40
   F264:25A7  8ed8           mov ds, ax
-  F264:25A9  c606ca4d01     mov byte ptr [0x4dca], 1
+  F264:25A9  c606ca4d01     mov byte ptr [0x4dca], 1               ; reg_D0_new
   F264:25AE  c606cb4dd0     mov byte ptr [0x4dcb], 0xd0
-  F264:25B3  c706cc4d0100   mov word ptr [0x4dcc], 1
+  F264:25B3  c706cc4d0100   mov word ptr [0x4dcc], 1               ; reg_D0_value
   F264:25B9  1f             pop ds
   F264:25BA  5d             pop bp
   F264:25BB  cb             retf 
 
 ; ---------------- mark_something_new   linear F4BFC
+; a register is new, for command 02
 ; called from F264:04C4, F264:1549, F264:2636, F4CB:0A5C, F70C:017D, F70C:01F4, F70C:0285, F70C:02BD, F70C:02F5, F70C:0440, F70C:0492, F70C:053B and 86 more
 mark_something_new:
   F264:25BC  55             push bp
@@ -9309,12 +9443,13 @@ mark_something_new:
   F264:25BF  1e             push ds
   F264:25C0  b84000         mov ax, 0x40
   F264:25C3  8ed8           mov ds, ax
-  F264:25C5  c606ca0001     mov byte ptr [0xca], 1
+  F264:25C5  c606ca0001     mov byte ptr [0xca], 1                 ; something_new
   F264:25CA  1f             pop ds
   F264:25CB  5d             pop bp
   F264:25CC  cb             retf 
 
 ; ---------------- is_something_new   linear F4C0D
+; 1 = something is new
 ; called from F264:0D83
 is_something_new:
   F264:25CD  55             push bp
@@ -9322,13 +9457,14 @@ is_something_new:
   F264:25D0  1e             push ds
   F264:25D1  b84000         mov ax, 0x40
   F264:25D4  8ed8           mov ds, ax
-  F264:25D6  a0ca00         mov al, byte ptr [0xca]
+  F264:25D6  a0ca00         mov al, byte ptr [0xca]                ; something_new
   F264:25D9  2ae4           sub ah, ah
   F264:25DB  1f             pop ds
   F264:25DC  5d             pop bp
   F264:25DD  cb             retf 
 
 ; ---------------- clear_new_marks   linear F4C1E
+; clears the marks after D0
 ; called from F264:1595, F264:15B9
 clear_new_marks:
   F264:25DE  55             push bp
@@ -9351,13 +9487,14 @@ loc_F264_260C:
   F264:260C  8b46fe         mov ax, word ptr [bp - 2]
   F264:260F  3b46fc         cmp ax, word ptr [bp - 4]
   F264:2612  7cea           jl loc_F264_25FE
-  F264:2614  c606ca0000     mov byte ptr [0xca], 0
+  F264:2614  c606ca0000     mov byte ptr [0xca], 0                 ; something_new
   F264:2619  1f             pop ds
   F264:261A  8be5           mov sp, bp
   F264:261C  5d             pop bp
   F264:261D  cb             retf 
 
 ; ---------------- answer_evac_request   linear F4C5E
+; 0.5 s after 4280
 ; called from F8F3:007B
 answer_evac_request:
   F264:261E  55             push bp
@@ -9365,7 +9502,7 @@ answer_evac_request:
   F264:2621  1e             push ds
   F264:2622  b84000         mov ax, 0x40
   F264:2625  8ed8           mov ds, ax
-  F264:2627  9a12000cf7     lcall sub_F70C_0012
+  F264:2627  9a12000cf7     lcall get_pc_alive
   F264:262C  3d0100         cmp ax, 1
   F264:262F  750a           jne loc_F264_263B
   F264:2631  0e             push cs
@@ -9386,6 +9523,7 @@ loc_F264_2645:
   F264:2647  cb             retf 
 
 ; ---------------- pc_watchdog_check   linear F4C88
+; 2.5 s after 77E0
 ; called from F8F3:008D
 pc_watchdog_check:
   F264:2648  55             push bp
@@ -9393,12 +9531,12 @@ pc_watchdog_check:
   F264:264B  1e             push ds
   F264:264C  b84000         mov ax, 0x40
   F264:264F  8ed8           mov ds, ax
-  F264:2651  9a12000cf7     lcall sub_F70C_0012
+  F264:2651  9a12000cf7     lcall get_pc_alive
   F264:2656  3d0100         cmp ax, 1
   F264:2659  750a           jne loc_F264_2665
   F264:265B  2bc0           sub ax, ax
   F264:265D  50             push ax
-  F264:265E  9a00000cf7     lcall sub_F70C_0000
+  F264:265E  9a00000cf7     lcall set_pc_alive
   F264:2663  eb0d           jmp loc_F264_2672
 loc_F264_2665:
   F264:2665  9aee00f3f8     lcall panel_watchdog_stop
@@ -9414,6 +9552,7 @@ loc_F264_2672:
   F264:2676  cb             retf 
 
 ; ---------------- palette_init   linear F4CB7
+; brightness table and mode of the video converter, ports 220 to 22B
 ; called from F000:01EC
 palette_init:
   F4CB:0007  55             push bp
@@ -9424,15 +9563,15 @@ palette_init:
   F4CB:0011  8ed8           mov ds, ax
   F4CB:0013  b8ff00         mov ax, 0xff
   F4CB:0016  ba2402         mov dx, 0x224
-  F4CB:0019  ee             out dx, al                             ; port 0224 = FF
+  F4CB:0019  ee             out dx, al                             ; port 0224 dac_pixel_mask = FF
   F4CB:001A  2bc0           sub ax, ax
   F4CB:001C  ba2002         mov dx, 0x220
-  F4CB:001F  ee             out dx, al                             ; port 0220 = 00
+  F4CB:001F  ee             out dx, al                             ; port 0220 dac_palette_address = 00
   F4CB:0020  c746fe0000     mov word ptr [bp - 2], 0
   F4CB:0025  eb39           jmp loc_F4CB_0060
 loc_F4CB_0027:
   F4CB:0027  ba2002         mov dx, 0x220
-  F4CB:002A  ec             in al, dx                              ; port 0220
+  F4CB:002A  ec             in al, dx                              ; port 0220 dac_palette_address
   F4CB:002B  98             cwde 
   F4CB:002C  8a4efe         mov cl, byte ptr [bp - 2]
   F4CB:002F  2aed           sub ch, ch
@@ -9440,14 +9579,14 @@ loc_F4CB_0027:
   F4CB:0033  7407           je loc_F4CB_003C
   F4CB:0035  8a46fe         mov al, byte ptr [bp - 2]
   F4CB:0038  ba2002         mov dx, 0x220
-  F4CB:003B  ee             out dx, al                             ; port 0220
+  F4CB:003B  ee             out dx, al                             ; port 0220 dac_palette_address
 loc_F4CB_003C:
   F4CB:003C  c646fd00       mov byte ptr [bp - 3], 0
   F4CB:0040  eb15           jmp loc_F4CB_0057
 loc_F4CB_0042:
   F4CB:0042  8a46fe         mov al, byte ptr [bp - 2]
   F4CB:0045  ba2202         mov dx, 0x222
-  F4CB:0048  ee             out dx, al                             ; port 0222
+  F4CB:0048  ee             out dx, al                             ; port 0222 dac_palette_data
   F4CB:0049  b80a00         mov ax, 0xa
   F4CB:004C  50             push ax
   F4CB:004D  9a110036f0     lcall delay
@@ -9463,12 +9602,12 @@ loc_F4CB_0060:
   F4CB:0065  72c0           jb loc_F4CB_0027
   F4CB:0067  2bc0           sub ax, ax
   F4CB:0069  ba2802         mov dx, 0x228
-  F4CB:006C  ee             out dx, al                             ; port 0228 = 00
+  F4CB:006C  ee             out dx, al                             ; port 0228 dac_overlay_address = 00
   F4CB:006D  c746fe0000     mov word ptr [bp - 2], 0
   F4CB:0072  eb3d           jmp loc_F4CB_00B1
 loc_F4CB_0074:
   F4CB:0074  ba2802         mov dx, 0x228
-  F4CB:0077  ec             in al, dx                              ; port 0228
+  F4CB:0077  ec             in al, dx                              ; port 0228 dac_overlay_address
   F4CB:0078  98             cwde 
   F4CB:0079  8a4efe         mov cl, byte ptr [bp - 2]
   F4CB:007C  2aed           sub ch, ch
@@ -9476,15 +9615,15 @@ loc_F4CB_0074:
   F4CB:0080  7407           je loc_F4CB_0089
   F4CB:0082  8a46fe         mov al, byte ptr [bp - 2]
   F4CB:0085  ba2802         mov dx, 0x228
-  F4CB:0088  ee             out dx, al                             ; port 0228
+  F4CB:0088  ee             out dx, al                             ; port 0228 dac_overlay_address
 loc_F4CB_0089:
   F4CB:0089  c646fd00       mov byte ptr [bp - 3], 0
   F4CB:008D  eb19           jmp loc_F4CB_00A8
 loc_F4CB_008F:
   F4CB:008F  8b5efe         mov bx, word ptr [bp - 2]
-  F4CB:0092  8a873201       mov al, byte ptr [bx + 0x132]
+  F4CB:0092  8a873201       mov al, byte ptr [bx + 0x132]          ; palette_table
   F4CB:0096  ba2a02         mov dx, 0x22a
-  F4CB:0099  ee             out dx, al                             ; port 022A
+  F4CB:0099  ee             out dx, al                             ; port 022A dac_overlay_data
   F4CB:009A  b80a00         mov ax, 0xa
   F4CB:009D  50             push ax
   F4CB:009E  9a110036f0     lcall delay
@@ -9504,6 +9643,7 @@ loc_F4CB_00B1:
   F4CB:00BB  cb             retf 
 
 ; ---------------- average_lut_build   linear F4D6C
+; never used. Builds the averaging table for n pictures
 ; called from nowhere directly
 average_lut_build:
   F4CB:00BC  55             push bp
@@ -9523,7 +9663,7 @@ average_lut_build:
   F4CB:00E0  e89909         call select_bank
 loc_F4CB_00E3:
   F4CB:00E3  ba5001         mov dx, 0x150
-  F4CB:00E6  ec             in al, dx                              ; port 0150
+  F4CB:00E6  ec             in al, dx                              ; port 0150 status_in
   F4CB:00E7  a880           test al, 0x80
   F4CB:00E9  74f8           je loc_F4CB_00E3
   F4CB:00EB  8b4606         mov ax, word ptr [bp + 6]
@@ -9680,6 +9820,7 @@ loc_F4CB_0239:
   F4CB:0251  cb             retf 
 
 ; ---------------- lut_identity   linear F4F02
+; averaging table: new picture = new value
 ; called from F4CB:0F39
 lut_identity:
   F4CB:0252  55             push bp
@@ -9698,7 +9839,7 @@ lut_identity:
   F4CB:0271  e80808         call select_bank
 loc_F4CB_0274:
   F4CB:0274  ba5001         mov dx, 0x150
-  F4CB:0277  ec             in al, dx                              ; port 0150
+  F4CB:0277  ec             in al, dx                              ; port 0150 status_in
   F4CB:0278  a880           test al, 0x80
   F4CB:027A  74f8           je loc_F4CB_0274
   F4CB:027C  c746fa0000     mov word ptr [bp - 6], 0
@@ -9732,7 +9873,7 @@ loc_F4CB_02BB:
   F4CB:02C7  e8b207         call select_bank
 loc_F4CB_02CA:
   F4CB:02CA  ba5001         mov dx, 0x150
-  F4CB:02CD  ec             in al, dx                              ; port 0150
+  F4CB:02CD  ec             in al, dx                              ; port 0150 status_in
   F4CB:02CE  a880           test al, 0x80
   F4CB:02D0  74f8           je loc_F4CB_02CA
   F4CB:02D2  c746fa0000     mov word ptr [bp - 6], 0
@@ -9771,6 +9912,7 @@ loc_F4CB_0311:
   F4CB:0327  cb             retf 
 
 ; ---------------- char_ram_clear   linear F4FD8
+; clears the character memory, bank 9D
 ; called from F4CB:0F3D
 char_ram_clear:
   F4CB:0328  55             push bp
@@ -9809,9 +9951,10 @@ loc_F4CB_0364:
   F4CB:0379  5d             pop bp
   F4CB:037A  cb             retf 
 
-; ---------------- lut_wide   linear F502B
+; ---------------- lut_hold   linear F502B
+; averaging table: picture keeps the old value
 ; called from F036:0390, F4CB:0F35
-lut_wide:
+lut_hold:
   F4CB:037B  55             push bp
   F4CB:037C  8bec           mov bp, sp
   F4CB:037E  83ec0a         sub sp, 0xa
@@ -9828,7 +9971,7 @@ lut_wide:
   F4CB:039A  e8df06         call select_bank
 loc_F4CB_039D:
   F4CB:039D  ba5001         mov dx, 0x150
-  F4CB:03A0  ec             in al, dx                              ; port 0150
+  F4CB:03A0  ec             in al, dx                              ; port 0150 status_in
   F4CB:03A1  a880           test al, 0x80
   F4CB:03A3  74f8           je loc_F4CB_039D
   F4CB:03A5  c746fa0000     mov word ptr [bp - 6], 0
@@ -9906,6 +10049,7 @@ loc_F4CB_0448:
   F4CB:045E  cb             retf 
 
 ; ---------------- test_ramp   linear F510F
+; never used. Test ramp
 ; called from nowhere directly
 test_ramp:
   F4CB:045F  55             push bp
@@ -9978,6 +10122,7 @@ loc_F4CB_04E0:
   F4CB:04FE  cb             retf 
 
 ; ---------------- set_memory_mode   linear F51AF
+; 0 = running, 1 = frozen (port 218 bit 3)
 ; called from F036:02F4, F036:03B7, F264:0A72, F264:0B19, F264:1229, F4CB:0247, F4CB:056D, F4CB:0624, F4CB:0F9D
 set_memory_mode:
   F4CB:04FF  55             push bp
@@ -9994,18 +10139,19 @@ set_memory_mode:
 loc_F4CB_0516:
   F4CB:0516  0e             push cs
   F4CB:0517  e84c06         call port218_bit3_off
-  F4CB:051A  c706122a0000   mov word ptr [0x2a12], 0
+  F4CB:051A  c706122a0000   mov word ptr [0x2a12], 0               ; memory_mode
   F4CB:0520  eb0a           jmp loc_F4CB_052C
 loc_F4CB_0522:
   F4CB:0522  0e             push cs
   F4CB:0523  e82806         call port218_bit3_on
-  F4CB:0526  c706122a0100   mov word ptr [0x2a12], 1
+  F4CB:0526  c706122a0100   mov word ptr [0x2a12], 1               ; memory_mode
 loc_F4CB_052C:
   F4CB:052C  1f             pop ds
   F4CB:052D  5d             pop bp
   F4CB:052E  cb             retf 
 
 ; ---------------- get_memory_mode   linear F51DF
+; the same, read
 ; called from F264:0A6C, F264:11F3, F264:1208, F4CB:0242
 get_memory_mode:
   F4CB:052F  55             push bp
@@ -10013,12 +10159,13 @@ get_memory_mode:
   F4CB:0532  1e             push ds
   F4CB:0533  b84000         mov ax, 0x40
   F4CB:0536  8ed8           mov ds, ax
-  F4CB:0538  a1122a         mov ax, word ptr [0x2a12]
+  F4CB:0538  a1122a         mov ax, word ptr [0x2a12]              ; memory_mode
   F4CB:053B  1f             pop ds
   F4CB:053C  5d             pop bp
   F4CB:053D  cb             retf 
 
 ; ---------------- cdb_D3_fill_bank   linear F51EE
+; D3: fills 256 KB of the image memory
 ; called from F264:0295
 cdb_D3_fill_bank:
   F4CB:053E  55             push bp
@@ -10042,7 +10189,7 @@ cdb_D3_fill_bank:
   F4CB:0574  e80505         call select_bank
 loc_F4CB_0577:
   F4CB:0577  ba5001         mov dx, 0x150
-  F4CB:057A  ec             in al, dx                              ; port 0150
+  F4CB:057A  ec             in al, dx                              ; port 0150 status_in
   F4CB:057B  a880           test al, 0x80
   F4CB:057D  74f8           je loc_F4CB_0577
   F4CB:057F  c746fe0000     mov word ptr [bp - 2], 0
@@ -10098,6 +10245,7 @@ loc_F4CB_05D4:
   F4CB:05F1  cb             retf 
 
 ; ---------------- cdb_D2_test_pattern   linear F52A2
+; D2: test pattern
 ; called from F264:027E
 cdb_D2_test_pattern:
   F4CB:05F2  55             push bp
@@ -10123,7 +10271,7 @@ cdb_D2_test_pattern:
   F4CB:062E  83c404         add sp, 4
 loc_F4CB_0631:
   F4CB:0631  ba5001         mov dx, 0x150
-  F4CB:0634  ec             in al, dx                              ; port 0150
+  F4CB:0634  ec             in al, dx                              ; port 0150 status_in
   F4CB:0635  a880           test al, 0x80
   F4CB:0637  74f8           je loc_F4CB_0631
   F4CB:0639  8b4606         mov ax, word ptr [bp + 6]
@@ -10274,6 +10422,7 @@ loc_F4CB_0792:
   F4CB:07AA  cb             retf 
 
 ; ---------------- put_char   linear F545B
+; one character, normal
 ; called from F264:1392
 put_char:
   F4CB:07AB  55             push bp
@@ -10310,6 +10459,7 @@ put_char:
   F4CB:07F3  cb             retf 
 
 ; ---------------- put_char_attr   linear F54A4
+; one character with the present attribute
 ; called from F5DB:0EF9, F6E7:0142, F6E7:0163, F6E7:017C, F6E7:0195
 put_char_attr:
   F4CB:07F4  55             push bp
@@ -10324,7 +10474,7 @@ put_char_attr:
   F4CB:080D  50             push ax
   F4CB:080E  0e             push cs
   F4CB:080F  e86a02         call select_bank
-  F4CB:0812  833e420100     cmp word ptr [0x142], 0
+  F4CB:0812  833e420100     cmp word ptr [0x142], 0                ; text_attribute
   F4CB:0817  7404           je loc_F4CB_081D
   F4CB:0819  804e0680       or byte ptr [bp + 6], 0x80
 loc_F4CB_081D:
@@ -10350,6 +10500,7 @@ loc_F4CB_081D:
   F4CB:0847  cb             retf 
 
 ; ---------------- put_string   linear F54F8
+; text up to its zero byte
 ; called from F5DB:02F5, F5DB:0308, F5DB:031C, F5DB:0330, F5DB:0365, F5DB:0378, F5DB:038C, F5DB:03A0, F5DB:03D4, F5DB:03E7, F5DB:03FB, F5DB:040F and 22 more
 put_string:
   F4CB:0848  55             push bp
@@ -10386,7 +10537,7 @@ loc_F4CB_088E:
   F4CB:0898  8bd9           mov bx, cx
   F4CB:089A  268a07         mov al, byte ptr es:[bx]
   F4CB:089D  8846f9         mov byte ptr [bp - 7], al
-  F4CB:08A0  833e420100     cmp word ptr [0x142], 0
+  F4CB:08A0  833e420100     cmp word ptr [0x142], 0                ; text_attribute
   F4CB:08A5  7404           je loc_F4CB_08AB
   F4CB:08A7  804ef980       or byte ptr [bp - 7], 0x80
 loc_F4CB_08AB:
@@ -10414,6 +10565,7 @@ loc_F4CB_08C3:
   F4CB:08DA  cb             retf 
 
 ; ---------------- put_chars   linear F558B
+; a given number of characters
 ; called from F5DB:0724, F5DB:07C1
 put_chars:
   F4CB:08DB  55             push bp
@@ -10449,7 +10601,7 @@ loc_F4CB_091B:
   F4CB:0925  8bd9           mov bx, cx
   F4CB:0927  268a07         mov al, byte ptr es:[bx]
   F4CB:092A  8846f9         mov byte ptr [bp - 7], al
-  F4CB:092D  833e420100     cmp word ptr [0x142], 0
+  F4CB:092D  833e420100     cmp word ptr [0x142], 0                ; text_attribute
   F4CB:0932  7404           je loc_F4CB_0938
   F4CB:0934  804ef980       or byte ptr [bp - 7], 0x80
 loc_F4CB_0938:
@@ -10477,6 +10629,7 @@ loc_F4CB_0950:
   F4CB:0967  cb             retf 
 
 ; ---------------- set_text_attribute   linear F5618
+; 0 normal, 1 inverse
 ; called from F5DB:02E3, F5DB:0353, F5DB:03C2, F5DB:054D, F5DB:0584, F5DB:0622, F5DB:065A, F5DB:06F8, F5DB:073C, F5DB:0796, F5DB:07D9, F5DB:0833 and 13 more
 set_text_attribute:
   F4CB:0968  55             push bp
@@ -10485,12 +10638,13 @@ set_text_attribute:
   F4CB:096C  b84000         mov ax, 0x40
   F4CB:096F  8ed8           mov ds, ax
   F4CB:0971  8b4606         mov ax, word ptr [bp + 6]
-  F4CB:0974  a34201         mov word ptr [0x142], ax
+  F4CB:0974  a34201         mov word ptr [0x142], ax               ; text_attribute
   F4CB:0977  1f             pop ds
   F4CB:0978  5d             pop bp
   F4CB:0979  cb             retf 
 
 ; ---------------- clear_text_area   linear F562A
+; clears the text area of the PC, 24 lines of 36
 ; called from F264:137B
 clear_text_area:
   F4CB:097A  55             push bp
@@ -10539,6 +10693,7 @@ loc_F4CB_09CE:
   F4CB:09E3  cb             retf 
 
 ; ---------------- frame_interrupt_on   linear F5694
+; V50 interrupt 7 on
 ; called from F4CB:0A29, FA1C:015C
 frame_interrupt_on:
   F4CB:09E4  55             push bp
@@ -10547,15 +10702,16 @@ frame_interrupt_on:
   F4CB:09E8  b84000         mov ax, 0x40
   F4CB:09EB  8ed8           mov ds, ax
   F4CB:09ED  ba02f8         mov dx, 0xf802
-  F4CB:09F0  ec             in al, dx                              ; port F802
+  F4CB:09F0  ec             in al, dx                              ; port F802 v50_interrupt_mask
   F4CB:09F1  247f           and al, 0x7f
   F4CB:09F3  ba02f8         mov dx, 0xf802
-  F4CB:09F6  ee             out dx, al                             ; port F802
+  F4CB:09F6  ee             out dx, al                             ; port F802 v50_interrupt_mask
   F4CB:09F7  1f             pop ds
   F4CB:09F8  5d             pop bp
   F4CB:09F9  cb             retf 
 
 ; ---------------- frame_interrupt_off   linear F56AA
+; V50 interrupt 7 off
 ; called from F036:02E6, F036:0386, F264:12B1
 frame_interrupt_off:
   F4CB:09FA  55             push bp
@@ -10564,15 +10720,16 @@ frame_interrupt_off:
   F4CB:09FE  b84000         mov ax, 0x40
   F4CB:0A01  8ed8           mov ds, ax
   F4CB:0A03  ba02f8         mov dx, 0xf802
-  F4CB:0A06  ec             in al, dx                              ; port F802
+  F4CB:0A06  ec             in al, dx                              ; port F802 v50_interrupt_mask
   F4CB:0A07  0c80           or al, 0x80
   F4CB:0A09  ba02f8         mov dx, 0xf802
-  F4CB:0A0C  ee             out dx, al                             ; port F802
+  F4CB:0A0C  ee             out dx, al                             ; port F802 v50_interrupt_mask
   F4CB:0A0D  1f             pop ds
   F4CB:0A0E  5d             pop bp
   F4CB:0A0F  cb             retf 
 
 ; ---------------- freeze_pending_check   linear F56C0
+; every 250 ms: starts the single freeze that waits
 ; called from F8F3:004B
 freeze_pending_check:
   F4CB:0A10  55             push bp
@@ -10580,21 +10737,22 @@ freeze_pending_check:
   F4CB:0A13  1e             push ds
   F4CB:0A14  b84000         mov ax, 0x40
   F4CB:0A17  8ed8           mov ds, ax
-  F4CB:0A19  833e1a2a01     cmp word ptr [0x2a1a], 1
+  F4CB:0A19  833e1a2a01     cmp word ptr [0x2a1a], 1               ; freeze_pending
   F4CB:0A1E  7512           jne loc_F4CB_0A32
   F4CB:0A20  ba00f8         mov dx, 0xf800
-  F4CB:0A23  ec             in al, dx                              ; port F800
+  F4CB:0A23  ec             in al, dx                              ; port F800 v50_interrupt_control
   F4CB:0A24  a880           test al, 0x80
   F4CB:0A26  750a           jne loc_F4CB_0A32
   F4CB:0A28  0e             push cs
   F4CB:0A29  e8b8ff         call frame_interrupt_on
-  F4CB:0A2C  c7061a2a0000   mov word ptr [0x2a1a], 0
+  F4CB:0A2C  c7061a2a0000   mov word ptr [0x2a1a], 0               ; freeze_pending
 loc_F4CB_0A32:
   F4CB:0A32  1f             pop ds
   F4CB:0A33  5d             pop bp
   F4CB:0A34  cb             retf 
 
 ; ---------------- set_freeze_pending   linear F56E5
+; 1 = freeze waits for the next check
 ; called from F264:12B9, FA1C:019E
 set_freeze_pending:
   F4CB:0A35  55             push bp
@@ -10603,44 +10761,47 @@ set_freeze_pending:
   F4CB:0A39  b84000         mov ax, 0x40
   F4CB:0A3C  8ed8           mov ds, ax
   F4CB:0A3E  8b4606         mov ax, word ptr [bp + 6]
-  F4CB:0A41  a31a2a         mov word ptr [0x2a1a], ax
+  F4CB:0A41  a31a2a         mov word ptr [0x2a1a], ax              ; freeze_pending
   F4CB:0A44  1f             pop ds
   F4CB:0A45  5d             pop bp
   F4CB:0A46  cb             retf 
 
-; ---------------- sub_F4CB_0A47   linear F56F7
+; ---------------- frame_end_report   linear F56F7
+; main loop: turns the flag of the interrupt into register D0
 ; called from F000:020A
-sub_F4CB_0A47:
+frame_end_report:
   F4CB:0A47  55             push bp
   F4CB:0A48  8bec           mov bp, sp
   F4CB:0A4A  1e             push ds
   F4CB:0A4B  b84000         mov ax, 0x40
   F4CB:0A4E  8ed8           mov ds, ax
-  F4CB:0A50  833e1c2a01     cmp word ptr [0x2a1c], 1
+  F4CB:0A50  833e1c2a01     cmp word ptr [0x2a1c], 1               ; frame_ended
   F4CB:0A55  7510           jne loc_F4CB_0A67
-  F4CB:0A57  9aa02564f2     lcall sub_F264_25A0
+  F4CB:0A57  9aa02564f2     lcall set_reg_D0_V_BLK
   F4CB:0A5C  9abc2564f2     lcall mark_something_new
-  F4CB:0A61  c7061c2a0000   mov word ptr [0x2a1c], 0
+  F4CB:0A61  c7061c2a0000   mov word ptr [0x2a1c], 0               ; frame_ended
 loc_F4CB_0A67:
   F4CB:0A67  1f             pop ds
   F4CB:0A68  5d             pop bp
   F4CB:0A69  cb             retf 
 
-; ---------------- sub_F4CB_0A6A   linear F571A
+; ---------------- set_frame_end_flag   linear F571A
+; set by the frame interrupt
 ; called from F036:02B6, F036:02FD, F036:0399
-sub_F4CB_0A6A:
+set_frame_end_flag:
   F4CB:0A6A  55             push bp
   F4CB:0A6B  8bec           mov bp, sp
   F4CB:0A6D  1e             push ds
   F4CB:0A6E  b84000         mov ax, 0x40
   F4CB:0A71  8ed8           mov ds, ax
   F4CB:0A73  8b4606         mov ax, word ptr [bp + 6]
-  F4CB:0A76  a31c2a         mov word ptr [0x2a1c], ax
+  F4CB:0A76  a31c2a         mov word ptr [0x2a1c], ax              ; frame_ended
   F4CB:0A79  1f             pop ds
   F4CB:0A7A  5d             pop bp
   F4CB:0A7B  cb             retf 
 
 ; ---------------- select_bank   linear F572C
+; port 100
 ; called from F264:08C7, F264:08FE, F264:09A9, F264:0A30, F264:0A67, F264:0B21, F264:0BAD, F264:0BE6, F4CB:00E0, F4CB:019B, F4CB:023E, F4CB:0271 and 31 more
 select_bank:
   F4CB:0A7C  55             push bp
@@ -10650,12 +10811,13 @@ select_bank:
   F4CB:0A83  8ed8           mov ds, ax
   F4CB:0A85  8a4606         mov al, byte ptr [bp + 6]
   F4CB:0A88  ba0001         mov dx, 0x100
-  F4CB:0A8B  ee             out dx, al                             ; port 0100
+  F4CB:0A8B  ee             out dx, al                             ; port 0100 image_bank
   F4CB:0A8C  1f             pop ds
   F4CB:0A8D  5d             pop bp
   F4CB:0A8E  cb             retf 
 
 ; ---------------- out_21A   linear F573F
+; kind of cursor
 ; called from F264:1327, F4CB:0F4F
 out_21A:
   F4CB:0A8F  55             push bp
@@ -10665,12 +10827,13 @@ out_21A:
   F4CB:0A96  8ed8           mov ds, ax
   F4CB:0A98  8a4606         mov al, byte ptr [bp + 6]
   F4CB:0A9B  ba1a02         mov dx, 0x21a
-  F4CB:0A9E  ee             out dx, al                             ; port 021A
+  F4CB:0A9E  ee             out dx, al                             ; port 021A cursor_kind
   F4CB:0A9F  1f             pop ds
   F4CB:0AA0  5d             pop bp
   F4CB:0AA1  cb             retf 
 
 ; ---------------- out_21E   linear F5752
+; first horizontal cursor position
 ; called from F264:133D, F4CB:0F56
 out_21E:
   F4CB:0AA2  55             push bp
@@ -10680,12 +10843,13 @@ out_21E:
   F4CB:0AA9  8ed8           mov ds, ax
   F4CB:0AAB  8b4606         mov ax, word ptr [bp + 6]
   F4CB:0AAE  ba1e02         mov dx, 0x21e
-  F4CB:0AB1  ee             out dx, al                             ; port 021E
+  F4CB:0AB1  ee             out dx, al                             ; port 021E cursor_x1
   F4CB:0AB2  1f             pop ds
   F4CB:0AB3  5d             pop bp
   F4CB:0AB4  cb             retf 
 
 ; ---------------- out_21C   linear F5765
+; second horizontal cursor position
 ; called from F264:1354, F4CB:0F5D
 out_21C:
   F4CB:0AB5  55             push bp
@@ -10695,12 +10859,13 @@ out_21C:
   F4CB:0ABC  8ed8           mov ds, ax
   F4CB:0ABE  8b4606         mov ax, word ptr [bp + 6]
   F4CB:0AC1  ba1c02         mov dx, 0x21c
-  F4CB:0AC4  ee             out dx, al                             ; port 021C
+  F4CB:0AC4  ee             out dx, al                             ; port 021C cursor_x2
   F4CB:0AC5  1f             pop ds
   F4CB:0AC6  5d             pop bp
   F4CB:0AC7  cb             retf 
 
 ; ---------------- out_214   linear F5778
+; first vertical cursor position
 ; called from F264:135F, F4CB:0F64
 out_214:
   F4CB:0AC8  55             push bp
@@ -10710,12 +10875,13 @@ out_214:
   F4CB:0ACF  8ed8           mov ds, ax
   F4CB:0AD1  8a4606         mov al, byte ptr [bp + 6]
   F4CB:0AD4  ba1402         mov dx, 0x214
-  F4CB:0AD7  ee             out dx, al                             ; port 0214
+  F4CB:0AD7  ee             out dx, al                             ; port 0214 cursor_y1
   F4CB:0AD8  1f             pop ds
   F4CB:0AD9  5d             pop bp
   F4CB:0ADA  cb             retf 
 
 ; ---------------- out_212   linear F578B
+; second vertical cursor position
 ; called from F264:136D, F4CB:0F6B
 out_212:
   F4CB:0ADB  55             push bp
@@ -10725,12 +10891,13 @@ out_212:
   F4CB:0AE2  8ed8           mov ds, ax
   F4CB:0AE4  8a4606         mov al, byte ptr [bp + 6]
   F4CB:0AE7  ba1202         mov dx, 0x212
-  F4CB:0AEA  ee             out dx, al                             ; port 0212
+  F4CB:0AEA  ee             out dx, al                             ; port 0212 cursor_y2
   F4CB:0AEB  1f             pop ds
   F4CB:0AEC  5d             pop bp
   F4CB:0AED  cb             retf 
 
 ; ---------------- port218_bit0_on   linear F579E
+; scan runs
 ; called from F036:0305, F036:03A1, F264:12DC, F4CB:0FA4, FA1C:00DC
 port218_bit0_on:
   F4CB:0AEE  55             push bp
@@ -10738,15 +10905,16 @@ port218_bit0_on:
   F4CB:0AF1  1e             push ds
   F4CB:0AF2  b84000         mov ax, 0x40
   F4CB:0AF5  8ed8           mov ds, ax
-  F4CB:0AF7  800e162a01     or byte ptr [0x2a16], 1
-  F4CB:0AFC  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0AF7  800e162a01     or byte ptr [0x2a16], 1                ; port218_copy
+  F4CB:0AFC  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0AFF  ba1802         mov dx, 0x218
-  F4CB:0B02  ee             out dx, al                             ; port 0218
+  F4CB:0B02  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0B03  1f             pop ds
   F4CB:0B04  5d             pop bp
   F4CB:0B05  cb             retf 
 
 ; ---------------- port218_bit0_off   linear F57B6
+; scan held, before a restart
 ; called from F036:02EB, F036:038B, F264:12D4, F4CB:0F92
 port218_bit0_off:
   F4CB:0B06  55             push bp
@@ -10754,15 +10922,16 @@ port218_bit0_off:
   F4CB:0B09  1e             push ds
   F4CB:0B0A  b84000         mov ax, 0x40
   F4CB:0B0D  8ed8           mov ds, ax
-  F4CB:0B0F  8026162afe     and byte ptr [0x2a16], 0xfe
-  F4CB:0B14  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0B0F  8026162afe     and byte ptr [0x2a16], 0xfe            ; port218_copy
+  F4CB:0B14  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0B17  ba1802         mov dx, 0x218
-  F4CB:0B1A  ee             out dx, al                             ; port 0218
+  F4CB:0B1A  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0B1B  1f             pop ds
   F4CB:0B1C  5d             pop bp
   F4CB:0B1D  cb             retf 
 
 ; ---------------- port218_bit1_off   linear F57CE
+; display follows the scan
 ; called from F036:0343, F264:12F8, F4CB:0F96
 port218_bit1_off:
   F4CB:0B1E  55             push bp
@@ -10770,15 +10939,16 @@ port218_bit1_off:
   F4CB:0B21  1e             push ds
   F4CB:0B22  b84000         mov ax, 0x40
   F4CB:0B25  8ed8           mov ds, ax
-  F4CB:0B27  8026162afd     and byte ptr [0x2a16], 0xfd
-  F4CB:0B2C  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0B27  8026162afd     and byte ptr [0x2a16], 0xfd            ; port218_copy
+  F4CB:0B2C  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0B2F  ba1802         mov dx, 0x218
-  F4CB:0B32  ee             out dx, al                             ; port 0218
+  F4CB:0B32  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0B33  1f             pop ds
   F4CB:0B34  5d             pop bp
   F4CB:0B35  cb             retf 
 
 ; ---------------- port218_bit1_on   linear F57E6
+; display keeps the picture
 ; called from F264:12F0
 port218_bit1_on:
   F4CB:0B36  55             push bp
@@ -10786,15 +10956,16 @@ port218_bit1_on:
   F4CB:0B39  1e             push ds
   F4CB:0B3A  b84000         mov ax, 0x40
   F4CB:0B3D  8ed8           mov ds, ax
-  F4CB:0B3F  800e162a02     or byte ptr [0x2a16], 2
-  F4CB:0B44  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0B3F  800e162a02     or byte ptr [0x2a16], 2                ; port218_copy
+  F4CB:0B44  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0B47  ba1802         mov dx, 0x218
-  F4CB:0B4A  ee             out dx, al                             ; port 0218
+  F4CB:0B4A  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0B4B  1f             pop ds
   F4CB:0B4C  5d             pop bp
   F4CB:0B4D  cb             retf 
 
 ; ---------------- port218_bit3_on   linear F57FE
+; image memory frozen
 ; called from F264:09A1, F4CB:0392, F4CB:0523
 port218_bit3_on:
   F4CB:0B4E  55             push bp
@@ -10802,15 +10973,16 @@ port218_bit3_on:
   F4CB:0B51  1e             push ds
   F4CB:0B52  b84000         mov ax, 0x40
   F4CB:0B55  8ed8           mov ds, ax
-  F4CB:0B57  800e162a08     or byte ptr [0x2a16], 8
-  F4CB:0B5C  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0B57  800e162a08     or byte ptr [0x2a16], 8                ; port218_copy
+  F4CB:0B5C  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0B5F  ba1802         mov dx, 0x218
-  F4CB:0B62  ee             out dx, al                             ; port 0218
+  F4CB:0B62  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0B63  1f             pop ds
   F4CB:0B64  5d             pop bp
   F4CB:0B65  cb             retf 
 
 ; ---------------- port218_bit3_off   linear F5816
+; image memory running
 ; called from F4CB:00D8, F4CB:0269, F4CB:0517
 port218_bit3_off:
   F4CB:0B66  55             push bp
@@ -10818,28 +10990,29 @@ port218_bit3_off:
   F4CB:0B69  1e             push ds
   F4CB:0B6A  b84000         mov ax, 0x40
   F4CB:0B6D  8ed8           mov ds, ax
-  F4CB:0B6F  8026162af7     and byte ptr [0x2a16], 0xf7
-  F4CB:0B74  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0B6F  8026162af7     and byte ptr [0x2a16], 0xf7            ; port218_copy
+  F4CB:0B74  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0B77  ba1802         mov dx, 0x218
-  F4CB:0B7A  ee             out dx, al                             ; port 0218
+  F4CB:0B7A  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0B7B  1f             pop ds
   F4CB:0B7C  5d             pop bp
   F4CB:0B7D  cb             retf 
 
-; ---------------- sub_F4CB_0B7E   linear F582E
+; ---------------- get_scan_mode   linear F582E
 ; called from FA1C:0185
-sub_F4CB_0B7E:
+get_scan_mode:
   F4CB:0B7E  55             push bp
   F4CB:0B7F  8bec           mov bp, sp
   F4CB:0B81  1e             push ds
   F4CB:0B82  b84000         mov ax, 0x40
   F4CB:0B85  8ed8           mov ds, ax
-  F4CB:0B87  a1142a         mov ax, word ptr [0x2a14]
+  F4CB:0B87  a1142a         mov ax, word ptr [0x2a14]              ; scan_mode
   F4CB:0B8A  1f             pop ds
   F4CB:0B8B  5d             pop bp
   F4CB:0B8C  cb             retf 
 
 ; ---------------- set_scan_mode   linear F583D
+; ports 216 and 218 for each mode
 ; called from F264:10EA, F4CB:0F31
 set_scan_mode:
   F4CB:0B8D  55             push bp
@@ -10848,7 +11021,7 @@ set_scan_mode:
   F4CB:0B91  b84000         mov ax, 0x40
   F4CB:0B94  8ed8           mov ds, ax
   F4CB:0B96  8b4606         mov ax, word ptr [bp + 6]
-  F4CB:0B99  a3142a         mov word ptr [0x2a14], ax
+  F4CB:0B99  a3142a         mov word ptr [0x2a14], ax              ; scan_mode
   F4CB:0B9C  8b5e06         mov bx, word ptr [bp + 6]
   F4CB:0B9F  83fb10         cmp bx, 0x10
   F4CB:0BA2  7603           jbe loc_F4CB_0BA7
@@ -10875,11 +11048,11 @@ loc_F4CB_0BA7:
   F4CB:0BCC  .dw loc_F4CB_0D43   ; 15
   F4CB:0BCE  .dw loc_F4CB_0D60   ; 16
 loc_F4CB_0BD0:
-  F4CB:0BD0  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0BD5  800e162ae0     or byte ptr [0x2a16], 0xe0
-  F4CB:0BDA  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0BD0  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0BD5  800e162ae0     or byte ptr [0x2a16], 0xe0             ; port218_copy
+  F4CB:0BDA  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0BDD  ba1802         mov dx, 0x218
-  F4CB:0BE0  ee             out dx, al                             ; port 0218
+  F4CB:0BE0  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0BE1  0e             push cs
   F4CB:0BE2  e89b02         call is_mains_60Hz
   F4CB:0BE5  0bc0           or ax, ax
@@ -10892,10 +11065,10 @@ loc_F4CB_0BF5:
   F4CB:0BF5  b83000         mov ax, 0x30
   F4CB:0BF8  e97a01         jmp loc_F4CB_0D75
 loc_F4CB_0BFB:
-  F4CB:0BFB  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0C00  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0BFB  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0C00  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0C03  ba1802         mov dx, 0x218
-  F4CB:0C06  ee             out dx, al                             ; port 0218
+  F4CB:0C06  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0C07  0e             push cs
   F4CB:0C08  e87502         call is_mains_60Hz
   F4CB:0C0B  0bc0           or ax, ax
@@ -10907,10 +11080,10 @@ loc_F4CB_0C19:
   F4CB:0C19  b80c00         mov ax, 0xc
   F4CB:0C1C  e95601         jmp loc_F4CB_0D75
 loc_F4CB_0C1F:
-  F4CB:0C1F  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0C24  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0C1F  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0C24  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0C27  ba1802         mov dx, 0x218
-  F4CB:0C2A  ee             out dx, al                             ; port 0218
+  F4CB:0C2A  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0C2B  0e             push cs
   F4CB:0C2C  e85102         call is_mains_60Hz
   F4CB:0C2F  0bc0           or ax, ax
@@ -10921,12 +11094,12 @@ loc_F4CB_0C39:
   F4CB:0C39  b85500         mov ax, 0x55
   F4CB:0C3C  e93601         jmp loc_F4CB_0D75
 loc_F4CB_0C3F:
-  F4CB:0C3F  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0C44  800e162a20     or byte ptr [0x2a16], 0x20
+  F4CB:0C3F  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0C44  800e162a20     or byte ptr [0x2a16], 0x20             ; port218_copy
 loc_F4CB_0C49:
-  F4CB:0C49  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0C49  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0C4C  ba1802         mov dx, 0x218
-  F4CB:0C4F  ee             out dx, al                             ; port 0218
+  F4CB:0C4F  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0C50  0e             push cs
   F4CB:0C51  e82c02         call is_mains_60Hz
   F4CB:0C54  0bc0           or ax, ax
@@ -10937,11 +11110,11 @@ loc_F4CB_0C5E:
   F4CB:0C5E  b89e00         mov ax, 0x9e
   F4CB:0C61  e91101         jmp loc_F4CB_0D75
 loc_F4CB_0C64:
-  F4CB:0C64  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0C69  800e162a20     or byte ptr [0x2a16], 0x20
-  F4CB:0C6E  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0C64  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0C69  800e162a20     or byte ptr [0x2a16], 0x20             ; port218_copy
+  F4CB:0C6E  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0C71  ba1802         mov dx, 0x218
-  F4CB:0C74  ee             out dx, al                             ; port 0218
+  F4CB:0C74  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0C75  0e             push cs
   F4CB:0C76  e80702         call is_mains_60Hz
   F4CB:0C79  0bc0           or ax, ax
@@ -10952,11 +11125,11 @@ loc_F4CB_0C83:
   F4CB:0C83  b8e600         mov ax, 0xe6
   F4CB:0C86  e9ec00         jmp loc_F4CB_0D75
 loc_F4CB_0C89:
-  F4CB:0C89  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0C8E  800e162a60     or byte ptr [0x2a16], 0x60
-  F4CB:0C93  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0C89  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0C8E  800e162a60     or byte ptr [0x2a16], 0x60             ; port218_copy
+  F4CB:0C93  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0C96  ba1802         mov dx, 0x218
-  F4CB:0C99  ee             out dx, al                             ; port 0218
+  F4CB:0C99  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0C9A  0e             push cs
   F4CB:0C9B  e8e201         call is_mains_60Hz
   F4CB:0C9E  0bc0           or ax, ax
@@ -10967,14 +11140,14 @@ loc_F4CB_0CA8:
   F4CB:0CA8  b8ef00         mov ax, 0xef
   F4CB:0CAB  e9c700         jmp loc_F4CB_0D75
 loc_F4CB_0CAE:
-  F4CB:0CAE  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0CB3  800e162a80     or byte ptr [0x2a16], 0x80
+  F4CB:0CAE  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0CB3  800e162a80     or byte ptr [0x2a16], 0x80             ; port218_copy
   F4CB:0CB8  eb8f           jmp loc_F4CB_0C49
 loc_F4CB_0CBA:
-  F4CB:0CBA  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0CBF  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0CBA  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0CBF  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0CC2  ba1802         mov dx, 0x218
-  F4CB:0CC5  ee             out dx, al                             ; port 0218
+  F4CB:0CC5  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0CC6  0e             push cs
   F4CB:0CC7  e8b601         call is_mains_60Hz
   F4CB:0CCA  0bc0           or ax, ax
@@ -10986,11 +11159,11 @@ loc_F4CB_0CCF:
 loc_F4CB_0CD7:
   F4CB:0CD7  e99e00         jmp loc_F4CB_0D78
 loc_F4CB_0CDA:
-  F4CB:0CDA  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0CDF  800e162a20     or byte ptr [0x2a16], 0x20
-  F4CB:0CE4  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0CDA  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0CDF  800e162a20     or byte ptr [0x2a16], 0x20             ; port218_copy
+  F4CB:0CE4  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0CE7  ba1802         mov dx, 0x218
-  F4CB:0CEA  ee             out dx, al                             ; port 0218
+  F4CB:0CEA  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0CEB  0e             push cs
   F4CB:0CEC  e89101         call is_mains_60Hz
   F4CB:0CEF  0bc0           or ax, ax
@@ -11001,11 +11174,11 @@ loc_F4CB_0CF8:
   F4CB:0CF8  b80e00         mov ax, 0xe
   F4CB:0CFB  eb78           jmp loc_F4CB_0D75
 loc_F4CB_0CFD:
-  F4CB:0CFD  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0D02  800e162a60     or byte ptr [0x2a16], 0x60
-  F4CB:0D07  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0CFD  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0D02  800e162a60     or byte ptr [0x2a16], 0x60             ; port218_copy
+  F4CB:0D07  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0D0A  ba1802         mov dx, 0x218
-  F4CB:0D0D  ee             out dx, al                             ; port 0218
+  F4CB:0D0D  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0D0E  0e             push cs
   F4CB:0D0F  e86e01         call is_mains_60Hz
   F4CB:0D12  0bc0           or ax, ax
@@ -11016,11 +11189,11 @@ loc_F4CB_0D1B:
   F4CB:0D1B  b80f00         mov ax, 0xf
   F4CB:0D1E  eb55           jmp loc_F4CB_0D75
 loc_F4CB_0D20:
-  F4CB:0D20  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0D25  800e162a20     or byte ptr [0x2a16], 0x20
-  F4CB:0D2A  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0D20  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0D25  800e162a20     or byte ptr [0x2a16], 0x20             ; port218_copy
+  F4CB:0D2A  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0D2D  ba1802         mov dx, 0x218
-  F4CB:0D30  ee             out dx, al                             ; port 0218
+  F4CB:0D30  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0D31  0e             push cs
   F4CB:0D32  e84b01         call is_mains_60Hz
   F4CB:0D35  0bc0           or ax, ax
@@ -11031,21 +11204,21 @@ loc_F4CB_0D3E:
   F4CB:0D3E  b85600         mov ax, 0x56
   F4CB:0D41  eb32           jmp loc_F4CB_0D75
 loc_F4CB_0D43:
-  F4CB:0D43  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0D48  800e162ae0     or byte ptr [0x2a16], 0xe0
-  F4CB:0D4D  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0D43  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0D48  800e162ae0     or byte ptr [0x2a16], 0xe0             ; port218_copy
+  F4CB:0D4D  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0D50  ba1802         mov dx, 0x218
-  F4CB:0D53  ee             out dx, al                             ; port 0218
+  F4CB:0D53  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0D54  0e             push cs
   F4CB:0D55  e82801         call is_mains_60Hz
   F4CB:0D58  0bc0           or ax, ax
   F4CB:0D5A  b83000         mov ax, 0x30
   F4CB:0D5D  e96fff         jmp loc_F4CB_0CCF
 loc_F4CB_0D60:
-  F4CB:0D60  8026162a1f     and byte ptr [0x2a16], 0x1f
-  F4CB:0D65  a0162a         mov al, byte ptr [0x2a16]
+  F4CB:0D60  8026162a1f     and byte ptr [0x2a16], 0x1f            ; port218_copy
+  F4CB:0D65  a0162a         mov al, byte ptr [0x2a16]              ; port218_copy
   F4CB:0D68  ba1802         mov dx, 0x218
-  F4CB:0D6B  ee             out dx, al                             ; port 0218
+  F4CB:0D6B  ee             out dx, al                             ; port 0218 scan_format
   F4CB:0D6C  0e             push cs
   F4CB:0D6D  e81001         call is_mains_60Hz
   F4CB:0D70  0bc0           or ax, ax
@@ -11054,13 +11227,14 @@ loc_F4CB_0D72:
 loc_F4CB_0D75:
   F4CB:0D75  ba1602         mov dx, 0x216
 loc_F4CB_0D78:
-  F4CB:0D78  ee             out dx, al                             ; port 0216 = 3C
+  F4CB:0D78  ee             out dx, al                             ; port 0216 scan_timing = 3C
 loc_F4CB_0D79:
   F4CB:0D79  1f             pop ds
   F4CB:0D7A  5d             pop bp
   F4CB:0D7B  cb             retf 
 
 ; ---------------- port210_low_bits   linear F5A2C
+; bits 0 to 3 of port 210
 ; called from F4CB:0F72
 port210_low_bits:
   F4CB:0D7C  55             push bp
@@ -11068,18 +11242,19 @@ port210_low_bits:
   F4CB:0D7F  1e             push ds
   F4CB:0D80  b84000         mov ax, 0x40
   F4CB:0D83  8ed8           mov ds, ax
-  F4CB:0D85  8026172af0     and byte ptr [0x2a17], 0xf0
+  F4CB:0D85  8026172af0     and byte ptr [0x2a17], 0xf0            ; port210_copy
   F4CB:0D8A  8a4606         mov al, byte ptr [bp + 6]
   F4CB:0D8D  240f           and al, 0xf
-  F4CB:0D8F  0806172a       or byte ptr [0x2a17], al
-  F4CB:0D93  a0172a         mov al, byte ptr [0x2a17]
+  F4CB:0D8F  0806172a       or byte ptr [0x2a17], al               ; port210_copy
+  F4CB:0D93  a0172a         mov al, byte ptr [0x2a17]              ; port210_copy
   F4CB:0D96  ba1002         mov dx, 0x210
-  F4CB:0D99  ee             out dx, al                             ; port 0210
+  F4CB:0D99  ee             out dx, al                             ; port 0210 image_source
   F4CB:0D9A  1f             pop ds
   F4CB:0D9B  5d             pop bp
   F4CB:0D9C  cb             retf 
 
 ; ---------------- port210_bit7   linear F5A4D
+; 1 = X-ray signal as picture source
 ; called from F4CB:0F79, F975:04CE, F975:04FE
 port210_bit7:
   F4CB:0D9D  55             push bp
@@ -11089,19 +11264,20 @@ port210_bit7:
   F4CB:0DA4  8ed8           mov ds, ax
   F4CB:0DA6  807e0600       cmp byte ptr [bp + 6], 0
   F4CB:0DAA  7507           jne loc_F4CB_0DB3
-  F4CB:0DAC  8026172a7f     and byte ptr [0x2a17], 0x7f
+  F4CB:0DAC  8026172a7f     and byte ptr [0x2a17], 0x7f            ; port210_copy
   F4CB:0DB1  eb05           jmp loc_F4CB_0DB8
 loc_F4CB_0DB3:
-  F4CB:0DB3  800e172a80     or byte ptr [0x2a17], 0x80
+  F4CB:0DB3  800e172a80     or byte ptr [0x2a17], 0x80             ; port210_copy
 loc_F4CB_0DB8:
-  F4CB:0DB8  a0172a         mov al, byte ptr [0x2a17]
+  F4CB:0DB8  a0172a         mov al, byte ptr [0x2a17]              ; port210_copy
   F4CB:0DBB  ba1002         mov dx, 0x210
-  F4CB:0DBE  ee             out dx, al                             ; port 0210
+  F4CB:0DBE  ee             out dx, al                             ; port 0210 image_source
   F4CB:0DBF  1f             pop ds
   F4CB:0DC0  5d             pop bp
   F4CB:0DC1  cb             retf 
 
 ; ---------------- clear_banks   linear F5A72
+; fills banks with one value
 ; called from F264:118A, F4CB:0F48
 clear_banks:
   F4CB:0DC2  55             push bp
@@ -11127,7 +11303,7 @@ loc_F4CB_0DE5:
   F4CB:0DED  44             inc sp
 loc_F4CB_0DEE:
   F4CB:0DEE  ba5001         mov dx, 0x150
-  F4CB:0DF1  ec             in al, dx                              ; port 0150
+  F4CB:0DF1  ec             in al, dx                              ; port 0150 status_in
   F4CB:0DF2  a880           test al, 0x80
   F4CB:0DF4  74f8           je loc_F4CB_0DEE
   F4CB:0DF6  c746fe0000     mov word ptr [bp - 2], 0
@@ -11190,6 +11366,7 @@ loc_F4CB_0E69:
   F4CB:0E6D  cb             retf 
 
 ; ---------------- set_mains_frequency   linear F5B1E
+; C2 10 and message 57
 ; called from F264:1257, F70C:18B7
 set_mains_frequency:
   F4CB:0E6E  55             push bp
@@ -11198,12 +11375,13 @@ set_mains_frequency:
   F4CB:0E72  b84000         mov ax, 0x40
   F4CB:0E75  8ed8           mov ds, ax
   F4CB:0E77  8b4606         mov ax, word ptr [bp + 6]
-  F4CB:0E7A  a31e2a         mov word ptr [0x2a1e], ax
+  F4CB:0E7A  a31e2a         mov word ptr [0x2a1e], ax              ; mains_60hz
   F4CB:0E7D  1f             pop ds
   F4CB:0E7E  5d             pop bp
   F4CB:0E7F  cb             retf 
 
 ; ---------------- is_mains_60Hz   linear F5B30
+; 1 = 60 Hz
 ; called from F4CB:0BE2, F4CB:0C08, F4CB:0C2C, F4CB:0C51, F4CB:0C76, F4CB:0C9B, F4CB:0CC7, F4CB:0CEC, F4CB:0D0F, F4CB:0D32, F4CB:0D55, F4CB:0D6D
 is_mains_60Hz:
   F4CB:0E80  55             push bp
@@ -11211,12 +11389,13 @@ is_mains_60Hz:
   F4CB:0E83  1e             push ds
   F4CB:0E84  b84000         mov ax, 0x40
   F4CB:0E87  8ed8           mov ds, ax
-  F4CB:0E89  a11e2a         mov ax, word ptr [0x2a1e]
+  F4CB:0E89  a11e2a         mov ax, word ptr [0x2a1e]              ; mains_60hz
   F4CB:0E8C  1f             pop ds
   F4CB:0E8D  5d             pop bp
   F4CB:0E8E  cb             retf 
 
 ; ---------------- out_170_mag_code   linear F5B3F
+; magnification code to NM11
 ; called from F975:056B, F975:0967
 out_170_mag_code:
   F4CB:0E8F  55             push bp
@@ -11226,12 +11405,13 @@ out_170_mag_code:
   F4CB:0E96  8ed8           mov ds, ax
   F4CB:0E98  8a4606         mov al, byte ptr [bp + 6]
   F4CB:0E9B  ba7001         mov dx, 0x170
-  F4CB:0E9E  ee             out dx, al                             ; port 0170
+  F4CB:0E9E  ee             out dx, al                             ; port 0170 mag_code_nm11
   F4CB:0E9F  1f             pop ds
   F4CB:0EA0  5d             pop bp
   F4CB:0EA1  cb             retf 
 
 ; ---------------- port320_bit7   linear F5B52
+; line scan of the 5900 family. 1 clears the bit
 ; called from F0C4:0C74, F0C4:0CA4, F0C4:0CD4, F0C4:0D04, F0C4:0D69, F4CB:0F80
 port320_bit7:
   F4CB:0EA2  55             push bp
@@ -11241,19 +11421,20 @@ port320_bit7:
   F4CB:0EA9  8ed8           mov ds, ax
   F4CB:0EAB  837e0600       cmp word ptr [bp + 6], 0
   F4CB:0EAF  7507           jne loc_F4CB_0EB8
-  F4CB:0EB1  800e182a80     or byte ptr [0x2a18], 0x80
+  F4CB:0EB1  800e182a80     or byte ptr [0x2a18], 0x80             ; port320_copy
   F4CB:0EB6  eb05           jmp loc_F4CB_0EBD
 loc_F4CB_0EB8:
-  F4CB:0EB8  8026182a7f     and byte ptr [0x2a18], 0x7f
+  F4CB:0EB8  8026182a7f     and byte ptr [0x2a18], 0x7f            ; port320_copy
 loc_F4CB_0EBD:
-  F4CB:0EBD  a0182a         mov al, byte ptr [0x2a18]
+  F4CB:0EBD  a0182a         mov al, byte ptr [0x2a18]              ; port320_copy
   F4CB:0EC0  ba2003         mov dx, 0x320
-  F4CB:0EC3  ee             out dx, al                             ; port 0320
+  F4CB:0EC3  ee             out dx, al                             ; port 0320 image_320
   F4CB:0EC4  1f             pop ds
   F4CB:0EC5  5d             pop bp
   F4CB:0EC6  cb             retf 
 
 ; ---------------- port320_bits1_2   linear F5B77
+; 240-line scans of the 5900
 ; called from F264:1115, F264:1158, F4CB:0F87
 port320_bits1_2:
   F4CB:0EC7  55             push bp
@@ -11263,19 +11444,20 @@ port320_bits1_2:
   F4CB:0ECE  8ed8           mov ds, ax
   F4CB:0ED0  837e0600       cmp word ptr [bp + 6], 0
   F4CB:0ED4  7507           jne loc_F4CB_0EDD
-  F4CB:0ED6  8026182af9     and byte ptr [0x2a18], 0xf9
+  F4CB:0ED6  8026182af9     and byte ptr [0x2a18], 0xf9            ; port320_copy
   F4CB:0EDB  eb05           jmp loc_F4CB_0EE2
 loc_F4CB_0EDD:
-  F4CB:0EDD  800e182a06     or byte ptr [0x2a18], 6
+  F4CB:0EDD  800e182a06     or byte ptr [0x2a18], 6                ; port320_copy
 loc_F4CB_0EE2:
-  F4CB:0EE2  a0182a         mov al, byte ptr [0x2a18]
+  F4CB:0EE2  a0182a         mov al, byte ptr [0x2a18]              ; port320_copy
   F4CB:0EE5  ba2003         mov dx, 0x320
-  F4CB:0EE8  ee             out dx, al                             ; port 0320
+  F4CB:0EE8  ee             out dx, al                             ; port 0320 image_320
   F4CB:0EE9  1f             pop ds
   F4CB:0EEA  5d             pop bp
   F4CB:0EEB  cb             retf 
 
 ; ---------------- port330_bit0   linear F5B9C
+; always 0
 ; called from F4CB:0F8E
 port330_bit0:
   F4CB:0EEC  55             push bp
@@ -11285,19 +11467,20 @@ port330_bit0:
   F4CB:0EF3  8ed8           mov ds, ax
   F4CB:0EF5  837e0600       cmp word ptr [bp + 6], 0
   F4CB:0EF9  7507           jne loc_F4CB_0F02
-  F4CB:0EFB  8026192afe     and byte ptr [0x2a19], 0xfe
+  F4CB:0EFB  8026192afe     and byte ptr [0x2a19], 0xfe            ; port330_copy
   F4CB:0F00  eb05           jmp loc_F4CB_0F07
 loc_F4CB_0F02:
-  F4CB:0F02  800e192a01     or byte ptr [0x2a19], 1
+  F4CB:0F02  800e192a01     or byte ptr [0x2a19], 1                ; port330_copy
 loc_F4CB_0F07:
-  F4CB:0F07  a0192a         mov al, byte ptr [0x2a19]
+  F4CB:0F07  a0192a         mov al, byte ptr [0x2a19]              ; port330_copy
   F4CB:0F0A  ba3003         mov dx, 0x330
-  F4CB:0F0D  ee             out dx, al                             ; port 0330
+  F4CB:0F0D  ee             out dx, al                             ; port 0330 image_330
   F4CB:0F0E  1f             pop ds
   F4CB:0F0F  5d             pop bp
   F4CB:0F10  cb             retf 
 
 ; ---------------- init_image_board   linear F5BC1
+; image part at power-on: frame interrupt, tables, cleared banks, ports
 ; called from F000:01B8
 init_image_board:
   F4CB:0F11  55             push bp
@@ -11315,7 +11498,7 @@ init_image_board:
   F4CB:0F30  0e             push cs
   F4CB:0F31  e859fc         call set_scan_mode
   F4CB:0F34  0e             push cs
-  F4CB:0F35  e843f4         call lut_wide
+  F4CB:0F35  e843f4         call lut_hold
   F4CB:0F38  0e             push cs
   F4CB:0F39  e816f3         call lut_identity
   F4CB:0F3C  0e             push cs
@@ -11381,9 +11564,10 @@ init_image_board:
   F4CB:0FA8  5d             pop bp
   F4CB:0FA9  cb             retf 
 
-; ---------------- sub_F5C5_000A   linear F5C5A
+; ---------------- wait_queue_room   linear F5C5A
+; waits until the send queue has room
 ; called from F264:0544, F264:0F86
-sub_F5C5_000A:
+wait_queue_room:
   F5C5:000A  55             push bp
   F5C5:000B  8bec           mov bp, sp
   F5C5:000D  83ec04         sub sp, 4
@@ -11402,6 +11586,7 @@ sub_F5C5_000A:
   F5C5:002C  cb             retf 
 
 ; ---------------- read_word_argument   linear F5C7D
+; two bytes of a message as one word
 ; called from F264:0507, F264:0E7F, F264:129A, FA1C:011D
 read_word_argument:
   F5C5:002D  55             push bp
@@ -11431,6 +11616,7 @@ read_word_argument:
   F5C5:0067  cb             retf 
 
 ; ---------------- read_long_argument   linear F5CB8
+; four bytes of a message as one long word
 ; called from F264:053A, F264:0F79
 read_long_argument:
   F5C5:0068  55             push bp
@@ -11511,9 +11697,10 @@ loc_F5C5_00E0:
   F5C5:0126  5d             pop bp
   F5C5:0127  cb             retf 
 
-; ---------------- sub_F5C5_0128   linear F5D78
+; ---------------- copy_bytes_unused   linear F5D78
+; never used
 ; called from nowhere directly
-sub_F5C5_0128:
+copy_bytes_unused:
   F5C5:0128  55             push bp
   F5C5:0129  8bec           mov bp, sp
   F5C5:012B  4c             dec sp
@@ -11547,6 +11734,7 @@ loc_F5C5_015B:
   F5C5:0167  cb             retf 
 
 ; ---------------- photo_text   linear F5DB8
+; 26 functions of the text under the picture
 ; called from F000:01C5, F264:121B, F264:13D5, F264:13F3, F264:1411, F264:142F, F264:1443, F264:1461, F264:14F9, F70C:0556, F70C:08D8, F70C:09D1 and 9 more
 photo_text:
   F5DB:0008  55             push bp
@@ -11592,7 +11780,7 @@ loc_F5DB_001E:
 loc_F5DB_0059:
   F5DB:0059  ff7608         push word ptr [bp + 8]
   F5DB:005C  0e             push cs
-  F5DB:005D  e8fb00         call sub_F5DB_015B
+  F5DB:005D  e8fb00         call set_spot_table
   F5DB:0060  e9f300         jmp loc_F5DB_0156
 loc_F5DB_0063:
   F5DB:0063  0e             push cs
@@ -11605,41 +11793,41 @@ loc_F5DB_006A:
 loc_F5DB_0071:
   F5DB:0071  ff7608         push word ptr [bp + 8]
   F5DB:0074  0e             push cs
-  F5DB:0075  e8c302         call sub_F5DB_033B
+  F5DB:0075  e8c302         call photo_text_set_inverse
   F5DB:0078  e9db00         jmp loc_F5DB_0156
 loc_F5DB_007B:
   F5DB:007B  0e             push cs
-  F5DB:007C  e83003         call sub_F5DB_03AF
+  F5DB:007C  e83003         call photo_text_init
   F5DB:007F  e9d600         jmp loc_F5DB_0158
 loc_F5DB_0082:
   F5DB:0082  0e             push cs
-  F5DB:0083  e80f04         call sub_F5DB_0495
+  F5DB:0083  e80f04         call photo_text_clear_values
   F5DB:0086  e9cf00         jmp loc_F5DB_0158
 loc_F5DB_0089:
   F5DB:0089  ff7608         push word ptr [bp + 8]
   F5DB:008C  0e             push cs
-  F5DB:008D  e83a05         call sub_F5DB_05CA
+  F5DB:008D  e83a05         call set_accv
   F5DB:0090  e9c300         jmp loc_F5DB_0156
 loc_F5DB_0093:
   F5DB:0093  ff7608         push word ptr [bp + 8]
   F5DB:0096  0e             push cs
-  F5DB:0097  e80606         call sub_F5DB_06A0
+  F5DB:0097  e80606         call set_magnification
   F5DB:009A  e9b900         jmp loc_F5DB_0156
 loc_F5DB_009D:
   F5DB:009D  ff7608         push word ptr [bp + 8]
   F5DB:00A0  0e             push cs
-  F5DB:00A1  e8f50a         call sub_F5DB_0B99
+  F5DB:00A1  e8f50a         call set_wd
   F5DB:00A4  e9af00         jmp loc_F5DB_0156
 loc_F5DB_00A7:
   F5DB:00A7  ff7608         push word ptr [bp + 8]
   F5DB:00AA  0e             push cs
-  F5DB:00AB  e8120c         call sub_F5DB_0CC0
+  F5DB:00AB  e8120c         call set_cl_for_spot_size
   F5DB:00AE  e9a500         jmp loc_F5DB_0156
 loc_F5DB_00B1:
   F5DB:00B1  ff760c         push word ptr [bp + 0xc]
   F5DB:00B4  ff760a         push word ptr [bp + 0xa]
   F5DB:00B7  0e             push cs
-  F5DB:00B8  e82d09         call sub_F5DB_09E8
+  F5DB:00B8  e82d09         call set_title
 loc_F5DB_00BB:
   F5DB:00BB  83c404         add sp, 4
   F5DB:00BE  e99700         jmp loc_F5DB_0158
@@ -11647,83 +11835,83 @@ loc_F5DB_00C1:
   F5DB:00C1  ff760c         push word ptr [bp + 0xc]
   F5DB:00C4  ff760a         push word ptr [bp + 0xa]
   F5DB:00C7  0e             push cs
-  F5DB:00C8  e8d807         call sub_F5DB_08A3
+  F5DB:00C8  e8d807         call set_photo_number
   F5DB:00CB  ebee           jmp loc_F5DB_00BB
 loc_F5DB_00CD:
   F5DB:00CD  ff760c         push word ptr [bp + 0xc]
   F5DB:00D0  ff760a         push word ptr [bp + 0xa]
   F5DB:00D3  0e             push cs
-  F5DB:00D4  e8ab09         call sub_F5DB_0A82
+  F5DB:00D4  e8ab09         call set_second_text
   F5DB:00D7  ebe2           jmp loc_F5DB_00BB
 loc_F5DB_00D9:
   F5DB:00D9  ff7608         push word ptr [bp + 8]
   F5DB:00DC  0e             push cs
-  F5DB:00DD  e8080d         call sub_F5DB_0DE8
+  F5DB:00DD  e8080d         call set_signal
   F5DB:00E0  eb74           jmp loc_F5DB_0156
 loc_F5DB_00E2:
   F5DB:00E2  ff7608         push word ptr [bp + 8]
   F5DB:00E5  0e             push cs
-  F5DB:00E6  e8230d         call sub_F5DB_0E0C
+  F5DB:00E6  e8230d         call set_gain_filter
   F5DB:00E9  eb6b           jmp loc_F5DB_0156
 loc_F5DB_00EB:
   F5DB:00EB  ff7608         push word ptr [bp + 8]
   F5DB:00EE  0e             push cs
-  F5DB:00EF  e8140e         call sub_F5DB_0F06
+  F5DB:00EF  e8140e         call set_pressure
   F5DB:00F2  eb62           jmp loc_F5DB_0156
 loc_F5DB_00F4:
   F5DB:00F4  ff7608         push word ptr [bp + 8]
   F5DB:00F7  0e             push cs
-  F5DB:00F8  e8a604         call sub_F5DB_05A1
+  F5DB:00F8  e8a604         call show_accv
   F5DB:00FB  eb59           jmp loc_F5DB_0156
 loc_F5DB_00FD:
   F5DB:00FD  ff7608         push word ptr [bp + 8]
   F5DB:0100  0e             push cs
-  F5DB:0101  e87305         call sub_F5DB_0677
+  F5DB:0101  e87305         call show_magnification
   F5DB:0104  eb50           jmp loc_F5DB_0156
 loc_F5DB_0106:
   F5DB:0106  ff7608         push word ptr [bp + 8]
   F5DB:0109  0e             push cs
-  F5DB:010A  e84c06         call sub_F5DB_0759
+  F5DB:010A  e84c06         call show_scale_value
   F5DB:010D  44             inc sp
   F5DB:010E  44             inc sp
   F5DB:010F  ff7608         push word ptr [bp + 8]
   F5DB:0112  0e             push cs
-  F5DB:0113  e8e006         call sub_F5DB_07F6
+  F5DB:0113  e8e006         call show_scale_bar
   F5DB:0116  eb3e           jmp loc_F5DB_0156
 loc_F5DB_0118:
   F5DB:0118  ff7608         push word ptr [bp + 8]
   F5DB:011B  0e             push cs
-  F5DB:011C  e85b07         call sub_F5DB_087A
+  F5DB:011C  e85b07         call show_photo_number
   F5DB:011F  eb35           jmp loc_F5DB_0156
 loc_F5DB_0121:
   F5DB:0121  ff7608         push word ptr [bp + 8]
   F5DB:0124  0e             push cs
-  F5DB:0125  e83d08         call sub_F5DB_0965
+  F5DB:0125  e83d08         call show_last_field
   F5DB:0128  eb2c           jmp loc_F5DB_0156
 loc_F5DB_012A:
   F5DB:012A  ff7608         push word ptr [bp + 8]
   F5DB:012D  0e             push cs
-  F5DB:012E  e85d08         call sub_F5DB_098E
+  F5DB:012E  e85d08         call choose_last_field
   F5DB:0131  eb23           jmp loc_F5DB_0156
 loc_F5DB_0133:
   F5DB:0133  ff7608         push word ptr [bp + 8]
   F5DB:0136  0e             push cs
-  F5DB:0137  e8350c         call sub_F5DB_0D6F
+  F5DB:0137  e8350c         call choose_signal_or_pressure
   F5DB:013A  eb1a           jmp loc_F5DB_0156
 loc_F5DB_013C:
   F5DB:013C  0e             push cs
-  F5DB:013D  e89701         call sub_F5DB_02D7
+  F5DB:013D  e89701         call photo_text_clear_lines
   F5DB:0140  eb16           jmp loc_F5DB_0158
 loc_F5DB_0142:
   F5DB:0142  ff760c         push word ptr [bp + 0xc]
   F5DB:0145  ff760a         push word ptr [bp + 0xa]
   F5DB:0148  0e             push cs
-  F5DB:0149  e8fe0d         call sub_F5DB_0F4A
+  F5DB:0149  e8fe0d         call photo_text_show_label
   F5DB:014C  e96cff         jmp loc_F5DB_00BB
 loc_F5DB_014F:
   F5DB:014F  ff7608         push word ptr [bp + 8]
   F5DB:0152  0e             push cs
-  F5DB:0153  e8060f         call sub_F5DB_105C
+  F5DB:0153  e8060f         call photo_text_field_mask
 loc_F5DB_0156:
   F5DB:0156  44             inc sp
   F5DB:0157  44             inc sp
@@ -11732,21 +11920,23 @@ loc_F5DB_0158:
   F5DB:0159  5d             pop bp
   F5DB:015A  cb             retf 
 
-; ---------------- sub_F5DB_015B   linear F5F0B
+; ---------------- set_spot_table   linear F5F0B
+; 1 = second spot size table, for models 5550, 5650 and 5950
 ; called from F5DB:005D, F5DB:019C
-sub_F5DB_015B:
+set_spot_table:
   F5DB:015B  55             push bp
   F5DB:015C  8bec           mov bp, sp
   F5DB:015E  1e             push ds
   F5DB:015F  b84000         mov ax, 0x40
   F5DB:0162  8ed8           mov ds, ax
   F5DB:0164  8b4606         mov ax, word ptr [bp + 6]
-  F5DB:0167  a3d60e         mov word ptr [0xed6], ax
+  F5DB:0167  a3d60e         mov word ptr [0xed6], ax               ; spot_table_choice
   F5DB:016A  1f             pop ds
   F5DB:016B  5d             pop bp
   F5DB:016C  cb             retf 
 
 ; ---------------- photo_text_draw   linear F5F1D
+; function 0: draws all
 ; called from F5DB:0064
 photo_text_draw:
   F5DB:016D  55             push bp
@@ -11754,13 +11944,13 @@ photo_text_draw:
   F5DB:0170  1e             push ds
   F5DB:0171  b84000         mov ax, 0x40
   F5DB:0174  8ed8           mov ds, ax
-  F5DB:0176  9a0f0100f0     lcall sub_F000_010F
+  F5DB:0176  9a0f0100f0     lcall get_model_number
   F5DB:017B  3dae15         cmp ax, 0x15ae
   F5DB:017E  7414           je loc_F5DB_0194
-  F5DB:0180  9a0f0100f0     lcall sub_F000_010F
+  F5DB:0180  9a0f0100f0     lcall get_model_number
   F5DB:0185  3d1216         cmp ax, 0x1612
   F5DB:0188  740a           je loc_F5DB_0194
-  F5DB:018A  9a0f0100f0     lcall sub_F000_010F
+  F5DB:018A  9a0f0100f0     lcall get_model_number
   F5DB:018F  3d3e17         cmp ax, 0x173e
   F5DB:0192  7504           jne loc_F5DB_0198
 loc_F5DB_0194:
@@ -11768,16 +11958,17 @@ loc_F5DB_0194:
   F5DB:0197  a92bc0         test ax, 0xc02b                        ; loc_F5DB_0198 is inside: sub ax, ax
   F5DB:019A  50             push ax
   F5DB:019B  0e             push cs
-  F5DB:019C  e8bcff         call sub_F5DB_015B
+  F5DB:019C  e8bcff         call set_spot_table
   F5DB:019F  44             inc sp
   F5DB:01A0  44             inc sp
   F5DB:01A1  0e             push cs
-  F5DB:01A2  e84d03         call sub_F5DB_04F2
+  F5DB:01A2  e84d03         call photo_text_draw_all
   F5DB:01A5  1f             pop ds
   F5DB:01A6  5d             pop bp
   F5DB:01A7  cb             retf 
 
 ; ---------------- photo_text_refresh   linear F5F58
+; function 1, every 50 ms: draws the values that have changed
 ; called from F5DB:006B
 photo_text_refresh:
   F5DB:01A8  55             push bp
@@ -11785,119 +11976,120 @@ photo_text_refresh:
   F5DB:01AB  1e             push ds
   F5DB:01AC  b84000         mov ax, 0x40
   F5DB:01AF  8ed8           mov ds, ax
-  F5DB:01B1  833e520100     cmp word ptr [0x152], 0
+  F5DB:01B1  833e520100     cmp word ptr [0x152], 0                ; accv_new
   F5DB:01B6  7411           je loc_F5DB_01C9
-  F5DB:01B8  833e500100     cmp word ptr [0x150], 0
+  F5DB:01B8  833e500100     cmp word ptr [0x150], 0                ; accv_shown
   F5DB:01BD  7404           je loc_F5DB_01C3
   F5DB:01BF  0e             push cs
-  F5DB:01C0  e87603         call sub_F5DB_0539
+  F5DB:01C0  e87603         call draw_accv
 loc_F5DB_01C3:
-  F5DB:01C3  c70652010000   mov word ptr [0x152], 0
+  F5DB:01C3  c70652010000   mov word ptr [0x152], 0                ; accv_new
 loc_F5DB_01C9:
-  F5DB:01C9  833e960300     cmp word ptr [0x396], 0
+  F5DB:01C9  833e960300     cmp word ptr [0x396], 0                ; mag_new
   F5DB:01CE  7420           je loc_F5DB_01F0
-  F5DB:01D0  833e940300     cmp word ptr [0x394], 0
+  F5DB:01D0  833e940300     cmp word ptr [0x394], 0                ; mag_shown
   F5DB:01D5  7404           je loc_F5DB_01DB
   F5DB:01D7  0e             push cs
-  F5DB:01D8  e83304         call sub_F5DB_060E
+  F5DB:01D8  e83304         call draw_magnification
 loc_F5DB_01DB:
-  F5DB:01DB  833efc0c00     cmp word ptr [0xcfc], 0
+  F5DB:01DB  833efc0c00     cmp word ptr [0xcfc], 0                ; scale_shown
   F5DB:01E0  7408           je loc_F5DB_01EA
   F5DB:01E2  0e             push cs
-  F5DB:01E3  e8fe04         call sub_F5DB_06E4
+  F5DB:01E3  e8fe04         call draw_scale_value
   F5DB:01E6  0e             push cs
-  F5DB:01E7  e89805         call sub_F5DB_0782
+  F5DB:01E7  e89805         call draw_scale_bar
 loc_F5DB_01EA:
-  F5DB:01EA  c70696030000   mov word ptr [0x396], 0
+  F5DB:01EA  c70696030000   mov word ptr [0x396], 0                ; mag_new
 loc_F5DB_01F0:
-  F5DB:01F0  833efc0d00     cmp word ptr [0xdfc], 0
+  F5DB:01F0  833efc0d00     cmp word ptr [0xdfc], 0                ; number_new
   F5DB:01F5  7411           je loc_F5DB_0208
-  F5DB:01F7  833efa0d00     cmp word ptr [0xdfa], 0
+  F5DB:01F7  833efa0d00     cmp word ptr [0xdfa], 0                ; number_shown
   F5DB:01FC  7404           je loc_F5DB_0202
   F5DB:01FE  0e             push cs
-  F5DB:01FF  e81d06         call sub_F5DB_081F
+  F5DB:01FF  e81d06         call draw_photo_number
 loc_F5DB_0202:
-  F5DB:0202  c706fc0d0000   mov word ptr [0xdfc], 0
+  F5DB:0202  c706fc0d0000   mov word ptr [0xdfc], 0                ; number_new
 loc_F5DB_0208:
-  F5DB:0208  833e220e00     cmp word ptr [0xe22], 0
+  F5DB:0208  833e220e00     cmp word ptr [0xe22], 0                ; title_new
   F5DB:020D  741c           je loc_F5DB_022B
-  F5DB:020F  803e1c0e00     cmp byte ptr [0xe1c], 0
+  F5DB:020F  803e1c0e00     cmp byte ptr [0xe1c], 0                ; last_field_choice
   F5DB:0214  750f           jne loc_F5DB_0225
-  F5DB:0216  833e0a0e00     cmp word ptr [0xe0a], 0
+  F5DB:0216  833e0a0e00     cmp word ptr [0xe0a], 0                ; last_field_shown
   F5DB:021B  7408           je loc_F5DB_0225
   F5DB:021D  0e             push cs
-  F5DB:021E  e81a07         call sub_F5DB_093B
+  F5DB:021E  e81a07         call blank_last_field
   F5DB:0221  0e             push cs
-  F5DB:0222  e89207         call sub_F5DB_09B7
+  F5DB:0222  e89207         call draw_title
 loc_F5DB_0225:
-  F5DB:0225  c706220e0000   mov word ptr [0xe22], 0
+  F5DB:0225  c706220e0000   mov word ptr [0xe22], 0                ; title_new
 loc_F5DB_022B:
-  F5DB:022B  833e400e00     cmp word ptr [0xe40], 0
+  F5DB:022B  833e400e00     cmp word ptr [0xe40], 0                ; second_new
   F5DB:0230  7418           je loc_F5DB_024A
-  F5DB:0232  803e1c0e01     cmp byte ptr [0xe1c], 1
+  F5DB:0232  803e1c0e01     cmp byte ptr [0xe1c], 1                ; last_field_choice
   F5DB:0237  750b           jne loc_F5DB_0244
-  F5DB:0239  833e0a0e00     cmp word ptr [0xe0a], 0
+  F5DB:0239  833e0a0e00     cmp word ptr [0xe0a], 0                ; last_field_shown
   F5DB:023E  7404           je loc_F5DB_0244
   F5DB:0240  0e             push cs
-  F5DB:0241  e80d08         call sub_F5DB_0A51
+  F5DB:0241  e80d08         call draw_second_text
 loc_F5DB_0244:
-  F5DB:0244  c706400e0000   mov word ptr [0xe40], 0
+  F5DB:0244  c706400e0000   mov word ptr [0xe40], 0                ; second_new
 loc_F5DB_024A:
-  F5DB:024A  833ec20e00     cmp word ptr [0xec2], 0
+  F5DB:024A  833ec20e00     cmp word ptr [0xec2], 0                ; wd_new
   F5DB:024F  7418           je loc_F5DB_0269
-  F5DB:0251  803e1c0e02     cmp byte ptr [0xe1c], 2
+  F5DB:0251  803e1c0e02     cmp byte ptr [0xe1c], 2                ; last_field_choice
   F5DB:0256  750b           jne loc_F5DB_0263
-  F5DB:0258  833e0a0e00     cmp word ptr [0xe0a], 0
+  F5DB:0258  833e0a0e00     cmp word ptr [0xe0a], 0                ; last_field_shown
   F5DB:025D  7404           je loc_F5DB_0263
   F5DB:025F  0e             push cs
-  F5DB:0260  e8a008         call sub_F5DB_0B03
+  F5DB:0260  e8a008         call draw_wd
 loc_F5DB_0263:
-  F5DB:0263  c706c20e0000   mov word ptr [0xec2], 0
+  F5DB:0263  c706c20e0000   mov word ptr [0xec2], 0                ; wd_new
 loc_F5DB_0269:
-  F5DB:0269  833ece0e00     cmp word ptr [0xece], 0
+  F5DB:0269  833ece0e00     cmp word ptr [0xece], 0                ; spot_new
   F5DB:026E  7418           je loc_F5DB_0288
-  F5DB:0270  803e1c0e02     cmp byte ptr [0xe1c], 2
+  F5DB:0270  803e1c0e02     cmp byte ptr [0xe1c], 2                ; last_field_choice
   F5DB:0275  750b           jne loc_F5DB_0282
-  F5DB:0277  833e0a0e00     cmp word ptr [0xe0a], 0
+  F5DB:0277  833e0a0e00     cmp word ptr [0xe0a], 0                ; last_field_shown
   F5DB:027C  7404           je loc_F5DB_0282
   F5DB:027E  0e             push cs
-  F5DB:027F  e85b09         call sub_F5DB_0BDD
+  F5DB:027F  e85b09         call draw_spot_size
 loc_F5DB_0282:
-  F5DB:0282  c706ce0e0000   mov word ptr [0xece], 0
+  F5DB:0282  c706ce0e0000   mov word ptr [0xece], 0                ; spot_new
 loc_F5DB_0288:
-  F5DB:0288  833e001200     cmp word ptr [0x1200], 0
+  F5DB:0288  833e001200     cmp word ptr [0x1200], 0               ; signal_new
   F5DB:028D  741f           je loc_F5DB_02AE
-  F5DB:028F  803e1c0e02     cmp byte ptr [0xe1c], 2
+  F5DB:028F  803e1c0e02     cmp byte ptr [0xe1c], 2                ; last_field_choice
   F5DB:0294  7512           jne loc_F5DB_02A8
-  F5DB:0296  803efa1100     cmp byte ptr [0x11fa], 0
+  F5DB:0296  803efa1100     cmp byte ptr [0x11fa], 0               ; signal_or_pressure
   F5DB:029B  750b           jne loc_F5DB_02A8
-  F5DB:029D  833e0a0e00     cmp word ptr [0xe0a], 0
+  F5DB:029D  833e0a0e00     cmp word ptr [0xe0a], 0                ; last_field_shown
   F5DB:02A2  7404           je loc_F5DB_02A8
   F5DB:02A4  0e             push cs
-  F5DB:02A5  e8f60a         call sub_F5DB_0D9E
+  F5DB:02A5  e8f60a         call draw_signal_name
 loc_F5DB_02A8:
-  F5DB:02A8  c70600120000   mov word ptr [0x1200], 0
+  F5DB:02A8  c70600120000   mov word ptr [0x1200], 0               ; signal_new
 loc_F5DB_02AE:
-  F5DB:02AE  833ecc1200     cmp word ptr [0x12cc], 0
+  F5DB:02AE  833ecc1200     cmp word ptr [0x12cc], 0               ; pressure_new
   F5DB:02B3  741f           je loc_F5DB_02D4
-  F5DB:02B5  803e1c0e02     cmp byte ptr [0xe1c], 2
+  F5DB:02B5  803e1c0e02     cmp byte ptr [0xe1c], 2                ; last_field_choice
   F5DB:02BA  7512           jne loc_F5DB_02CE
-  F5DB:02BC  803efa1101     cmp byte ptr [0x11fa], 1
+  F5DB:02BC  803efa1101     cmp byte ptr [0x11fa], 1               ; signal_or_pressure
   F5DB:02C1  750b           jne loc_F5DB_02CE
-  F5DB:02C3  833e0a0e00     cmp word ptr [0xe0a], 0
+  F5DB:02C3  833e0a0e00     cmp word ptr [0xe0a], 0                ; last_field_shown
   F5DB:02C8  7404           je loc_F5DB_02CE
   F5DB:02CA  0e             push cs
-  F5DB:02CB  e8700b         call sub_F5DB_0E3E
+  F5DB:02CB  e8700b         call draw_pressure
 loc_F5DB_02CE:
-  F5DB:02CE  c706cc120000   mov word ptr [0x12cc], 0
+  F5DB:02CE  c706cc120000   mov word ptr [0x12cc], 0               ; pressure_new
 loc_F5DB_02D4:
   F5DB:02D4  1f             pop ds
   F5DB:02D5  5d             pop bp
   F5DB:02D6  cb             retf 
 
-; ---------------- sub_F5DB_02D7   linear F6087
+; ---------------- photo_text_clear_lines   linear F6087
+; writes spaces over the four text lines, not inverse
 ; called from F5DB:013D
-sub_F5DB_02D7:
+photo_text_clear_lines:
   F5DB:02D7  55             push bp
   F5DB:02D8  8bec           mov bp, sp
   F5DB:02DA  1e             push ds
@@ -11906,33 +12098,33 @@ sub_F5DB_02D7:
   F5DB:02E0  2bc0           sub ax, ax
   F5DB:02E2  50             push ax
   F5DB:02E3  9a6809cbf4     lcall set_text_attribute
-  F5DB:02E8  ff364c01       push word ptr [0x14c]
-  F5DB:02EC  ff364a01       push word ptr [0x14a]
-  F5DB:02F0  b8d412         mov ax, 0x12d4                         ; '                                        '
+  F5DB:02E8  ff364c01       push word ptr [0x14c]                  ; text_start_rows
+  F5DB:02EC  ff364a01       push word ptr [0x14a]                  ; text_start_columns
+  F5DB:02F0  b8d412         mov ax, 0x12d4                         ; blank_lines_1, '                                        '
   F5DB:02F3  1e             push ds
   F5DB:02F4  50             push ax
   F5DB:02F5  9a4808cbf4     lcall put_string
-  F5DB:02FA  a04c01         mov al, byte ptr [0x14c]
+  F5DB:02FA  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:02FD  40             inc ax
   F5DB:02FE  50             push ax
-  F5DB:02FF  ff364a01       push word ptr [0x14a]
+  F5DB:02FF  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:0303  b8fd12         mov ax, 0x12fd                         ; '                                        '
   F5DB:0306  1e             push ds
   F5DB:0307  50             push ax
   F5DB:0308  9a4808cbf4     lcall put_string
-  F5DB:030D  a04c01         mov al, byte ptr [0x14c]
+  F5DB:030D  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:0310  40             inc ax
   F5DB:0311  40             inc ax
   F5DB:0312  50             push ax
-  F5DB:0313  ff364a01       push word ptr [0x14a]
+  F5DB:0313  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:0317  b82613         mov ax, 0x1326                         ; '                                        '
   F5DB:031A  1e             push ds
   F5DB:031B  50             push ax
   F5DB:031C  9a4808cbf4     lcall put_string
-  F5DB:0321  a04c01         mov al, byte ptr [0x14c]
+  F5DB:0321  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:0324  0403           add al, 3
   F5DB:0326  50             push ax
-  F5DB:0327  ff364a01       push word ptr [0x14a]
+  F5DB:0327  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:032B  b84f13         mov ax, 0x134f                         ; '                                        '
   F5DB:032E  1e             push ds
   F5DB:032F  50             push ax
@@ -11942,98 +12134,100 @@ sub_F5DB_02D7:
   F5DB:0339  5d             pop bp
   F5DB:033A  cb             retf 
 
-; ---------------- sub_F5DB_033B   linear F60EB
+; ---------------- photo_text_set_inverse   linear F60EB
+; changes the text between normal and inverse, clears the lines and draws them again
 ; called from F5DB:0075
-sub_F5DB_033B:
+photo_text_set_inverse:
   F5DB:033B  55             push bp
   F5DB:033C  8bec           mov bp, sp
   F5DB:033E  1e             push ds
   F5DB:033F  b84000         mov ax, 0x40
   F5DB:0342  8ed8           mov ds, ax
-  F5DB:0344  a14601         mov ax, word ptr [0x146]
+  F5DB:0344  a14601         mov ax, word ptr [0x146]               ; field_attribute
   F5DB:0347  3b4606         cmp ax, word ptr [bp + 6]
   F5DB:034A  7460           je loc_F5DB_03AC
   F5DB:034C  8b4606         mov ax, word ptr [bp + 6]
-  F5DB:034F  a34601         mov word ptr [0x146], ax
+  F5DB:034F  a34601         mov word ptr [0x146], ax               ; field_attribute
   F5DB:0352  50             push ax
   F5DB:0353  9a6809cbf4     lcall set_text_attribute
-  F5DB:0358  ff364c01       push word ptr [0x14c]
-  F5DB:035C  ff364a01       push word ptr [0x14a]
-  F5DB:0360  b87813         mov ax, 0x1378                         ; '                                        '
+  F5DB:0358  ff364c01       push word ptr [0x14c]                  ; text_start_rows
+  F5DB:035C  ff364a01       push word ptr [0x14a]                  ; text_start_columns
+  F5DB:0360  b87813         mov ax, 0x1378                         ; blank_lines_2, '                                        '
   F5DB:0363  1e             push ds
   F5DB:0364  50             push ax
   F5DB:0365  9a4808cbf4     lcall put_string
-  F5DB:036A  a04c01         mov al, byte ptr [0x14c]
+  F5DB:036A  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:036D  40             inc ax
   F5DB:036E  50             push ax
-  F5DB:036F  ff364a01       push word ptr [0x14a]
+  F5DB:036F  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:0373  b8a113         mov ax, 0x13a1                         ; '                                        '
   F5DB:0376  1e             push ds
   F5DB:0377  50             push ax
   F5DB:0378  9a4808cbf4     lcall put_string
-  F5DB:037D  a04c01         mov al, byte ptr [0x14c]
+  F5DB:037D  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:0380  40             inc ax
   F5DB:0381  40             inc ax
   F5DB:0382  50             push ax
-  F5DB:0383  ff364a01       push word ptr [0x14a]
+  F5DB:0383  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:0387  b8ca13         mov ax, 0x13ca                         ; '                                        '
   F5DB:038A  1e             push ds
   F5DB:038B  50             push ax
   F5DB:038C  9a4808cbf4     lcall put_string
-  F5DB:0391  a04c01         mov al, byte ptr [0x14c]
+  F5DB:0391  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:0394  0403           add al, 3
   F5DB:0396  50             push ax
-  F5DB:0397  ff364a01       push word ptr [0x14a]
+  F5DB:0397  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:039B  b8f313         mov ax, 0x13f3                         ; '                                        '
   F5DB:039E  1e             push ds
   F5DB:039F  50             push ax
   F5DB:03A0  9a4808cbf4     lcall put_string
   F5DB:03A5  83c422         add sp, 0x22
   F5DB:03A8  0e             push cs
-  F5DB:03A9  e84601         call sub_F5DB_04F2
+  F5DB:03A9  e84601         call photo_text_draw_all
 loc_F5DB_03AC:
   F5DB:03AC  1f             pop ds
   F5DB:03AD  5d             pop bp
   F5DB:03AE  cb             retf 
 
-; ---------------- sub_F5DB_03AF   linear F615F
+; ---------------- photo_text_init   linear F615F
+; at power-on: empty values, all fields allowed, lines cleared
 ; called from F5DB:007C
-sub_F5DB_03AF:
+photo_text_init:
   F5DB:03AF  55             push bp
   F5DB:03B0  8bec           mov bp, sp
   F5DB:03B2  1e             push ds
   F5DB:03B3  b84000         mov ax, 0x40
   F5DB:03B6  8ed8           mov ds, ax
-  F5DB:03B8  c70648010000   mov word ptr [0x148], 0
-  F5DB:03BE  ff364601       push word ptr [0x146]
+  F5DB:03B8  c70648010000   mov word ptr [0x148], 0                ; mode_reset
+  F5DB:03BE  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:03C2  9a6809cbf4     lcall set_text_attribute
-  F5DB:03C7  ff364c01       push word ptr [0x14c]
-  F5DB:03CB  ff364a01       push word ptr [0x14a]
-  F5DB:03CF  b81c14         mov ax, 0x141c                         ; '                                        '
+  F5DB:03C7  ff364c01       push word ptr [0x14c]                  ; text_start_rows
+  F5DB:03CB  ff364a01       push word ptr [0x14a]                  ; text_start_columns
+  F5DB:03CF  b81c14         mov ax, 0x141c                         ; blank_lines_3, '                                        '
   F5DB:03D2  1e             push ds
   F5DB:03D3  50             push ax
   F5DB:03D4  9a4808cbf4     lcall put_string
-  F5DB:03D9  a04c01         mov al, byte ptr [0x14c]
+  F5DB:03D9  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:03DC  40             inc ax
   F5DB:03DD  50             push ax
-  F5DB:03DE  ff364a01       push word ptr [0x14a]
+  F5DB:03DE  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:03E2  b84514         mov ax, 0x1445                         ; '                                        '
   F5DB:03E5  1e             push ds
   F5DB:03E6  50             push ax
   F5DB:03E7  9a4808cbf4     lcall put_string
-  F5DB:03EC  a04c01         mov al, byte ptr [0x14c]
+  F5DB:03EC  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:03EF  40             inc ax
   F5DB:03F0  40             inc ax
   F5DB:03F1  50             push ax
-  F5DB:03F2  ff364a01       push word ptr [0x14a]
+  F5DB:03F2  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:03F6  b86e14         mov ax, 0x146e                         ; '                                        '
   F5DB:03F9  1e             push ds
   F5DB:03FA  50             push ax
   F5DB:03FB  9a4808cbf4     lcall put_string
-  F5DB:0400  a04c01         mov al, byte ptr [0x14c]
+  F5DB:0400  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:0403  0403           add al, 3
   F5DB:0405  50             push ax
-  F5DB:0406  ff364a01       push word ptr [0x14a]
+  F5DB:0406  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:040A  b89714         mov ax, 0x1497                         ; '                                        '
   F5DB:040D  1e             push ds
   F5DB:040E  50             push ax
@@ -12041,166 +12235,168 @@ sub_F5DB_03AF:
   F5DB:0414  2bc0           sub ax, ax
   F5DB:0416  50             push ax
   F5DB:0417  0e             push cs
-  F5DB:0418  e8d301         call sub_F5DB_05EE
+  F5DB:0418  e8d301         call clear_accv
   F5DB:041B  2bc0           sub ax, ax
   F5DB:041D  50             push ax
   F5DB:041E  0e             push cs
-  F5DB:041F  e8a202         call sub_F5DB_06C4
+  F5DB:041F  e8a202         call clear_magnification
   F5DB:0422  2bc0           sub ax, ax
   F5DB:0424  50             push ax
   F5DB:0425  0e             push cs
-  F5DB:0426  e8b504         call sub_F5DB_08DE
+  F5DB:0426  e8b504         call clear_photo_number
   F5DB:0429  2bc0           sub ax, ax
   F5DB:042B  50             push ax
   F5DB:042C  0e             push cs
-  F5DB:042D  e8f305         call sub_F5DB_0A23
+  F5DB:042D  e8f305         call clear_title
   F5DB:0430  2bc0           sub ax, ax
   F5DB:0432  50             push ax
   F5DB:0433  0e             push cs
-  F5DB:0434  e88606         call sub_F5DB_0ABD
+  F5DB:0434  e88606         call clear_second_text
   F5DB:0437  2bc0           sub ax, ax
   F5DB:0439  50             push ax
   F5DB:043A  0e             push cs
-  F5DB:043B  e87f07         call sub_F5DB_0BBD
+  F5DB:043B  e87f07         call clear_wd
   F5DB:043E  2bc0           sub ax, ax
   F5DB:0440  50             push ax
   F5DB:0441  0e             push cs
-  F5DB:0442  e89f08         call sub_F5DB_0CE4
+  F5DB:0442  e89f08         call clear_spot_size
   F5DB:0445  2bc0           sub ax, ax
   F5DB:0447  50             push ax
   F5DB:0448  0e             push cs
-  F5DB:0449  e8d209         call sub_F5DB_0E1E
+  F5DB:0449  e8d209         call clear_signal
   F5DB:044C  83c432         add sp, 0x32
   F5DB:044F  2bc0           sub ax, ax
   F5DB:0451  50             push ax
   F5DB:0452  0e             push cs
-  F5DB:0453  e8d40a         call sub_F5DB_0F2A
+  F5DB:0453  e8d40a         call clear_pressure
   F5DB:0456  44             inc sp
   F5DB:0457  44             inc sp
-  F5DB:0458  c7064e010100   mov word ptr [0x14e], 1
-  F5DB:045E  c70692030100   mov word ptr [0x392], 1
-  F5DB:0464  c706f80d0100   mov word ptr [0xdf8], 1
-  F5DB:046A  c7061e0e0100   mov word ptr [0xe1e], 1
-  F5DB:0470  c7063c0e0100   mov word ptr [0xe3c], 1
-  F5DB:0476  c706be0e0100   mov word ptr [0xebe], 1
-  F5DB:047C  c706ca0e0100   mov word ptr [0xeca], 1
-  F5DB:0482  c706fc110100   mov word ptr [0x11fc], 1
-  F5DB:0488  c706c8120100   mov word ptr [0x12c8], 1
+  F5DB:0458  c7064e010100   mov word ptr [0x14e], 1                ; accv_field_on
+  F5DB:045E  c70692030100   mov word ptr [0x392], 1                ; mag_field_on
+  F5DB:0464  c706f80d0100   mov word ptr [0xdf8], 1                ; number_field_on
+  F5DB:046A  c7061e0e0100   mov word ptr [0xe1e], 1                ; title_field_on
+  F5DB:0470  c7063c0e0100   mov word ptr [0xe3c], 1                ; second_field_on
+  F5DB:0476  c706be0e0100   mov word ptr [0xebe], 1                ; wd_field_on
+  F5DB:047C  c706ca0e0100   mov word ptr [0xeca], 1                ; spot_field_on
+  F5DB:0482  c706fc110100   mov word ptr [0x11fc], 1               ; signal_field_on
+  F5DB:0488  c706c8120100   mov word ptr [0x12c8], 1               ; pressure_field_on
   F5DB:048E  0e             push cs
-  F5DB:048F  e86000         call sub_F5DB_04F2
+  F5DB:048F  e86000         call photo_text_draw_all
   F5DB:0492  1f             pop ds
   F5DB:0493  5d             pop bp
   F5DB:0494  cb             retf 
 
-; ---------------- sub_F5DB_0495   linear F6245
+; ---------------- photo_text_clear_values   linear F6245
+; empties all values, does not draw
 ; called from F5DB:0083
-sub_F5DB_0495:
+photo_text_clear_values:
   F5DB:0495  55             push bp
   F5DB:0496  8bec           mov bp, sp
   F5DB:0498  1e             push ds
   F5DB:0499  b84000         mov ax, 0x40
   F5DB:049C  8ed8           mov ds, ax
-  F5DB:049E  c70648010100   mov word ptr [0x148], 1
+  F5DB:049E  c70648010100   mov word ptr [0x148], 1                ; mode_reset
   F5DB:04A4  b80100         mov ax, 1
   F5DB:04A7  50             push ax
   F5DB:04A8  0e             push cs
-  F5DB:04A9  e84201         call sub_F5DB_05EE
+  F5DB:04A9  e84201         call clear_accv
   F5DB:04AC  b80100         mov ax, 1
   F5DB:04AF  50             push ax
   F5DB:04B0  0e             push cs
-  F5DB:04B1  e81002         call sub_F5DB_06C4
+  F5DB:04B1  e81002         call clear_magnification
   F5DB:04B4  b80100         mov ax, 1
   F5DB:04B7  50             push ax
   F5DB:04B8  0e             push cs
-  F5DB:04B9  e82204         call sub_F5DB_08DE
+  F5DB:04B9  e82204         call clear_photo_number
   F5DB:04BC  b80100         mov ax, 1
   F5DB:04BF  50             push ax
   F5DB:04C0  0e             push cs
-  F5DB:04C1  e85f05         call sub_F5DB_0A23
+  F5DB:04C1  e85f05         call clear_title
   F5DB:04C4  b80100         mov ax, 1
   F5DB:04C7  50             push ax
   F5DB:04C8  0e             push cs
-  F5DB:04C9  e8f105         call sub_F5DB_0ABD
+  F5DB:04C9  e8f105         call clear_second_text
   F5DB:04CC  b80100         mov ax, 1
   F5DB:04CF  50             push ax
   F5DB:04D0  0e             push cs
-  F5DB:04D1  e8e906         call sub_F5DB_0BBD
+  F5DB:04D1  e8e906         call clear_wd
   F5DB:04D4  b80100         mov ax, 1
   F5DB:04D7  50             push ax
   F5DB:04D8  0e             push cs
-  F5DB:04D9  e80808         call sub_F5DB_0CE4
+  F5DB:04D9  e80808         call clear_spot_size
   F5DB:04DC  b80100         mov ax, 1
   F5DB:04DF  50             push ax
   F5DB:04E0  0e             push cs
-  F5DB:04E1  e83a09         call sub_F5DB_0E1E
+  F5DB:04E1  e83a09         call clear_signal
   F5DB:04E4  b80100         mov ax, 1
   F5DB:04E7  50             push ax
   F5DB:04E8  0e             push cs
-  F5DB:04E9  e83e0a         call sub_F5DB_0F2A
+  F5DB:04E9  e83e0a         call clear_pressure
   F5DB:04EC  83c412         add sp, 0x12
   F5DB:04EF  1f             pop ds
   F5DB:04F0  5d             pop bp
   F5DB:04F1  cb             retf 
 
-; ---------------- sub_F5DB_04F2   linear F62A2
+; ---------------- photo_text_draw_all   linear F62A2
 ; called from F5DB:01A2, F5DB:03A9, F5DB:048F, F5DB:1056
-sub_F5DB_04F2:
+photo_text_draw_all:
   F5DB:04F2  55             push bp
   F5DB:04F3  8bec           mov bp, sp
   F5DB:04F5  1e             push ds
   F5DB:04F6  b84000         mov ax, 0x40
   F5DB:04F9  8ed8           mov ds, ax
-  F5DB:04FB  833e500100     cmp word ptr [0x150], 0
+  F5DB:04FB  833e500100     cmp word ptr [0x150], 0                ; accv_shown
   F5DB:0500  7404           je loc_F5DB_0506
   F5DB:0502  0e             push cs
-  F5DB:0503  e83300         call sub_F5DB_0539
+  F5DB:0503  e83300         call draw_accv
 loc_F5DB_0506:
-  F5DB:0506  833e940300     cmp word ptr [0x394], 0
+  F5DB:0506  833e940300     cmp word ptr [0x394], 0                ; mag_shown
   F5DB:050B  7404           je loc_F5DB_0511
   F5DB:050D  0e             push cs
-  F5DB:050E  e8fd00         call sub_F5DB_060E
+  F5DB:050E  e8fd00         call draw_magnification
 loc_F5DB_0511:
-  F5DB:0511  833efc0c00     cmp word ptr [0xcfc], 0
+  F5DB:0511  833efc0c00     cmp word ptr [0xcfc], 0                ; scale_shown
   F5DB:0516  7408           je loc_F5DB_0520
   F5DB:0518  0e             push cs
-  F5DB:0519  e8c801         call sub_F5DB_06E4
+  F5DB:0519  e8c801         call draw_scale_value
   F5DB:051C  0e             push cs
-  F5DB:051D  e86202         call sub_F5DB_0782
+  F5DB:051D  e86202         call draw_scale_bar
 loc_F5DB_0520:
-  F5DB:0520  833efa0d00     cmp word ptr [0xdfa], 0
+  F5DB:0520  833efa0d00     cmp word ptr [0xdfa], 0                ; number_shown
   F5DB:0525  7404           je loc_F5DB_052B
   F5DB:0527  0e             push cs
-  F5DB:0528  e8f402         call sub_F5DB_081F
+  F5DB:0528  e8f402         call draw_photo_number
 loc_F5DB_052B:
-  F5DB:052B  833e0a0e00     cmp word ptr [0xe0a], 0
+  F5DB:052B  833e0a0e00     cmp word ptr [0xe0a], 0                ; last_field_shown
   F5DB:0530  7404           je loc_F5DB_0536
   F5DB:0532  0e             push cs
-  F5DB:0533  e8d603         call sub_F5DB_090C
+  F5DB:0533  e8d603         call draw_last_field
 loc_F5DB_0536:
   F5DB:0536  1f             pop ds
   F5DB:0537  5d             pop bp
   F5DB:0538  cb             retf 
 
-; ---------------- sub_F5DB_0539   linear F62E9
+; ---------------- draw_accv   linear F62E9
+; accelerating voltage from the table of 57 texts
 ; called from F5DB:01C0, F5DB:0503, F5DB:05BF
-sub_F5DB_0539:
+draw_accv:
   F5DB:0539  55             push bp
   F5DB:053A  8bec           mov bp, sp
   F5DB:053C  1e             push ds
   F5DB:053D  b84000         mov ax, 0x40
   F5DB:0540  8ed8           mov ds, ax
-  F5DB:0542  833e4e0100     cmp word ptr [0x14e], 0
+  F5DB:0542  833e4e0100     cmp word ptr [0x14e], 0                ; accv_field_on
   F5DB:0547  742b           je loc_F5DB_0574
-  F5DB:0549  ff364601       push word ptr [0x146]
+  F5DB:0549  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:054D  9a6809cbf4     lcall set_text_attribute
-  F5DB:0552  ff365701       push word ptr [0x157]
-  F5DB:0556  ff365601       push word ptr [0x156]
-  F5DB:055A  8a1e5401       mov bl, byte ptr [0x154]
+  F5DB:0552  ff365701       push word ptr [0x157]                  ; accv_row
+  F5DB:0556  ff365601       push word ptr [0x156]                  ; accv_column
+  F5DB:055A  8a1e5401       mov bl, byte ptr [0x154]               ; accv_code
   F5DB:055E  2aff           sub bh, bh
   F5DB:0560  d1e3           shl bx, 1
   F5DB:0562  d1e3           shl bx, 1
   F5DB:0564  ffb75a01       push word ptr [bx + 0x15a]
-  F5DB:0568  ffb75801       push word ptr [bx + 0x158]
+  F5DB:0568  ffb75801       push word ptr [bx + 0x158]             ; accv_labels
   F5DB:056C  9a4808cbf4     lcall put_string
   F5DB:0571  83c40a         add sp, 0xa
 loc_F5DB_0574:
@@ -12208,19 +12404,19 @@ loc_F5DB_0574:
   F5DB:0575  5d             pop bp
   F5DB:0576  cb             retf 
 
-; ---------------- sub_F5DB_0577   linear F6327
+; ---------------- blank_accv   linear F6327
 ; called from F5DB:05C4
-sub_F5DB_0577:
+blank_accv:
   F5DB:0577  55             push bp
   F5DB:0578  8bec           mov bp, sp
   F5DB:057A  1e             push ds
   F5DB:057B  b84000         mov ax, 0x40
   F5DB:057E  8ed8           mov ds, ax
-  F5DB:0580  ff364601       push word ptr [0x146]
+  F5DB:0580  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0584  9a6809cbf4     lcall set_text_attribute
-  F5DB:0589  ff365701       push word ptr [0x157]
-  F5DB:058D  ff365601       push word ptr [0x156]
-  F5DB:0591  b8c014         mov ax, 0x14c0                         ; '     '
+  F5DB:0589  ff365701       push word ptr [0x157]                  ; accv_row
+  F5DB:058D  ff365601       push word ptr [0x156]                  ; accv_column
+  F5DB:0591  b8c014         mov ax, 0x14c0                         ; blank_accv, '     '
   F5DB:0594  1e             push ds
   F5DB:0595  50             push ax
   F5DB:0596  9a4808cbf4     lcall put_string
@@ -12229,44 +12425,45 @@ sub_F5DB_0577:
   F5DB:059F  5d             pop bp
   F5DB:05A0  cb             retf 
 
-; ---------------- sub_F5DB_05A1   linear F6351
+; ---------------- show_accv   linear F6351
+; 1 = on, 0 = off
 ; called from F5DB:00F8
-sub_F5DB_05A1:
+show_accv:
   F5DB:05A1  55             push bp
   F5DB:05A2  8bec           mov bp, sp
   F5DB:05A4  1e             push ds
   F5DB:05A5  b84000         mov ax, 0x40
   F5DB:05A8  8ed8           mov ds, ax
-  F5DB:05AA  a15001         mov ax, word ptr [0x150]
+  F5DB:05AA  a15001         mov ax, word ptr [0x150]               ; accv_shown
   F5DB:05AD  3b4606         cmp ax, word ptr [bp + 6]
   F5DB:05B0  7415           je loc_F5DB_05C7
   F5DB:05B2  8b4606         mov ax, word ptr [bp + 6]
-  F5DB:05B5  a35001         mov word ptr [0x150], ax
+  F5DB:05B5  a35001         mov word ptr [0x150], ax               ; accv_shown
   F5DB:05B8  837e0600       cmp word ptr [bp + 6], 0
   F5DB:05BC  0e             push cs
   F5DB:05BD  7405           je loc_F5DB_05C4
-  F5DB:05BF  e877ff         call sub_F5DB_0539
+  F5DB:05BF  e877ff         call draw_accv
   F5DB:05C2  eb03           jmp loc_F5DB_05C7
 loc_F5DB_05C4:
-  F5DB:05C4  e8b0ff         call sub_F5DB_0577
+  F5DB:05C4  e8b0ff         call blank_accv
 loc_F5DB_05C7:
   F5DB:05C7  1f             pop ds
   F5DB:05C8  5d             pop bp
   F5DB:05C9  cb             retf 
 
-; ---------------- sub_F5DB_05CA   linear F637A
+; ---------------- set_accv   linear F637A
 ; called from F5DB:008D
-sub_F5DB_05CA:
+set_accv:
   F5DB:05CA  55             push bp
   F5DB:05CB  8bec           mov bp, sp
   F5DB:05CD  1e             push ds
   F5DB:05CE  b84000         mov ax, 0x40
   F5DB:05D1  8ed8           mov ds, ax
-  F5DB:05D3  833e480100     cmp word ptr [0x148], 0
+  F5DB:05D3  833e480100     cmp word ptr [0x148], 0                ; mode_reset
   F5DB:05D8  8a4606         mov al, byte ptr [bp + 6]
   F5DB:05DB  750b           jne loc_F5DB_05E8
-  F5DB:05DD  a25401         mov byte ptr [0x154], al
-  F5DB:05E0  c70652010100   mov word ptr [0x152], 1
+  F5DB:05DD  a25401         mov byte ptr [0x154], al               ; accv_code
+  F5DB:05E0  c70652010100   mov word ptr [0x152], 1                ; accv_new
   F5DB:05E6  eb03           jmp loc_F5DB_05EB
 loc_F5DB_05E8:
   F5DB:05E8  a25501         mov byte ptr [0x155], al
@@ -12275,9 +12472,9 @@ loc_F5DB_05EB:
   F5DB:05EC  5d             pop bp
   F5DB:05ED  cb             retf 
 
-; ---------------- sub_F5DB_05EE   linear F639E
+; ---------------- clear_accv   linear F639E
 ; called from F5DB:0418, F5DB:04A9
-sub_F5DB_05EE:
+clear_accv:
   F5DB:05EE  55             push bp
   F5DB:05EF  8bec           mov bp, sp
   F5DB:05F1  1e             push ds
@@ -12286,37 +12483,37 @@ sub_F5DB_05EE:
   F5DB:05F7  837e0600       cmp word ptr [bp + 6], 0
   F5DB:05FB  7508           jne loc_F5DB_0605
   F5DB:05FD  a05501         mov al, byte ptr [0x155]
-  F5DB:0600  a25401         mov byte ptr [0x154], al
+  F5DB:0600  a25401         mov byte ptr [0x154], al               ; accv_code
   F5DB:0603  eb06           jmp loc_F5DB_060B
 loc_F5DB_0605:
-  F5DB:0605  a05401         mov al, byte ptr [0x154]
+  F5DB:0605  a05401         mov al, byte ptr [0x154]               ; accv_code
   F5DB:0608  a25501         mov byte ptr [0x155], al
 loc_F5DB_060B:
   F5DB:060B  1f             pop ds
   F5DB:060C  5d             pop bp
   F5DB:060D  cb             retf 
 
-; ---------------- sub_F5DB_060E   linear F63BE
+; ---------------- draw_magnification   linear F63BE
 ; called from F5DB:01D8, F5DB:050E, F5DB:0695
-sub_F5DB_060E:
+draw_magnification:
   F5DB:060E  55             push bp
   F5DB:060F  8bec           mov bp, sp
   F5DB:0611  1e             push ds
   F5DB:0612  b84000         mov ax, 0x40
   F5DB:0615  8ed8           mov ds, ax
-  F5DB:0617  833e920300     cmp word ptr [0x392], 0
+  F5DB:0617  833e920300     cmp word ptr [0x392], 0                ; mag_field_on
   F5DB:061C  742c           je loc_F5DB_064A
-  F5DB:061E  ff364601       push word ptr [0x146]
+  F5DB:061E  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0622  9a6809cbf4     lcall set_text_attribute
-  F5DB:0627  ff369b03       push word ptr [0x39b]
-  F5DB:062B  ff369a03       push word ptr [0x39a]
-  F5DB:062F  a09803         mov al, byte ptr [0x398]
+  F5DB:0627  ff369b03       push word ptr [0x39b]                  ; mag_row
+  F5DB:062B  ff369a03       push word ptr [0x39a]                  ; mag_column
+  F5DB:062F  a09803         mov al, byte ptr [0x398]               ; mag_code
   F5DB:0632  2ae4           sub ah, ah
   F5DB:0634  b90600         mov cx, 6
   F5DB:0637  f7e1           mul cx
   F5DB:0639  93             xchg bx, ax
   F5DB:063A  ffb79e03       push word ptr [bx + 0x39e]
-  F5DB:063E  ffb79c03       push word ptr [bx + 0x39c]
+  F5DB:063E  ffb79c03       push word ptr [bx + 0x39c]             ; mag_table
   F5DB:0642  9a4808cbf4     lcall put_string
   F5DB:0647  83c40a         add sp, 0xa
 loc_F5DB_064A:
@@ -12324,19 +12521,19 @@ loc_F5DB_064A:
   F5DB:064B  5d             pop bp
   F5DB:064C  cb             retf 
 
-; ---------------- sub_F5DB_064D   linear F63FD
+; ---------------- blank_magnification   linear F63FD
 ; called from F5DB:069A
-sub_F5DB_064D:
+blank_magnification:
   F5DB:064D  55             push bp
   F5DB:064E  8bec           mov bp, sp
   F5DB:0650  1e             push ds
   F5DB:0651  b84000         mov ax, 0x40
   F5DB:0654  8ed8           mov ds, ax
-  F5DB:0656  ff364601       push word ptr [0x146]
+  F5DB:0656  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:065A  9a6809cbf4     lcall set_text_attribute
-  F5DB:065F  ff369b03       push word ptr [0x39b]
-  F5DB:0663  ff369a03       push word ptr [0x39a]
-  F5DB:0667  b8c614         mov ax, 0x14c6                         ; '        '
+  F5DB:065F  ff369b03       push word ptr [0x39b]                  ; mag_row
+  F5DB:0663  ff369a03       push word ptr [0x39a]                  ; mag_column
+  F5DB:0667  b8c614         mov ax, 0x14c6                         ; blank_mag, '        '
   F5DB:066A  1e             push ds
   F5DB:066B  50             push ax
   F5DB:066C  9a4808cbf4     lcall put_string
@@ -12345,44 +12542,44 @@ sub_F5DB_064D:
   F5DB:0675  5d             pop bp
   F5DB:0676  cb             retf 
 
-; ---------------- sub_F5DB_0677   linear F6427
+; ---------------- show_magnification   linear F6427
 ; called from F5DB:0101
-sub_F5DB_0677:
+show_magnification:
   F5DB:0677  55             push bp
   F5DB:0678  8bec           mov bp, sp
   F5DB:067A  1e             push ds
   F5DB:067B  b84000         mov ax, 0x40
   F5DB:067E  8ed8           mov ds, ax
-  F5DB:0680  a19403         mov ax, word ptr [0x394]
+  F5DB:0680  a19403         mov ax, word ptr [0x394]               ; mag_shown
   F5DB:0683  3b4606         cmp ax, word ptr [bp + 6]
   F5DB:0686  7415           je loc_F5DB_069D
   F5DB:0688  8b4606         mov ax, word ptr [bp + 6]
-  F5DB:068B  a39403         mov word ptr [0x394], ax
+  F5DB:068B  a39403         mov word ptr [0x394], ax               ; mag_shown
   F5DB:068E  837e0600       cmp word ptr [bp + 6], 0
   F5DB:0692  0e             push cs
   F5DB:0693  7405           je loc_F5DB_069A
-  F5DB:0695  e876ff         call sub_F5DB_060E
+  F5DB:0695  e876ff         call draw_magnification
   F5DB:0698  eb03           jmp loc_F5DB_069D
 loc_F5DB_069A:
-  F5DB:069A  e8b0ff         call sub_F5DB_064D
+  F5DB:069A  e8b0ff         call blank_magnification
 loc_F5DB_069D:
   F5DB:069D  1f             pop ds
   F5DB:069E  5d             pop bp
   F5DB:069F  cb             retf 
 
-; ---------------- sub_F5DB_06A0   linear F6450
+; ---------------- set_magnification   linear F6450
 ; called from F5DB:0097
-sub_F5DB_06A0:
+set_magnification:
   F5DB:06A0  55             push bp
   F5DB:06A1  8bec           mov bp, sp
   F5DB:06A3  1e             push ds
   F5DB:06A4  b84000         mov ax, 0x40
   F5DB:06A7  8ed8           mov ds, ax
-  F5DB:06A9  833e480100     cmp word ptr [0x148], 0
+  F5DB:06A9  833e480100     cmp word ptr [0x148], 0                ; mode_reset
   F5DB:06AE  8a4606         mov al, byte ptr [bp + 6]
   F5DB:06B1  750b           jne loc_F5DB_06BE
-  F5DB:06B3  a29803         mov byte ptr [0x398], al
-  F5DB:06B6  c70696030100   mov word ptr [0x396], 1
+  F5DB:06B3  a29803         mov byte ptr [0x398], al               ; mag_code
+  F5DB:06B6  c70696030100   mov word ptr [0x396], 1                ; mag_new
   F5DB:06BC  eb03           jmp loc_F5DB_06C1
 loc_F5DB_06BE:
   F5DB:06BE  a29903         mov byte ptr [0x399], al
@@ -12391,9 +12588,9 @@ loc_F5DB_06C1:
   F5DB:06C2  5d             pop bp
   F5DB:06C3  cb             retf 
 
-; ---------------- sub_F5DB_06C4   linear F6474
+; ---------------- clear_magnification   linear F6474
 ; called from F5DB:041F, F5DB:04B1
-sub_F5DB_06C4:
+clear_magnification:
   F5DB:06C4  55             push bp
   F5DB:06C5  8bec           mov bp, sp
   F5DB:06C7  1e             push ds
@@ -12402,31 +12599,32 @@ sub_F5DB_06C4:
   F5DB:06CD  837e0600       cmp word ptr [bp + 6], 0
   F5DB:06D1  7508           jne loc_F5DB_06DB
   F5DB:06D3  a09903         mov al, byte ptr [0x399]
-  F5DB:06D6  a29803         mov byte ptr [0x398], al
+  F5DB:06D6  a29803         mov byte ptr [0x398], al               ; mag_code
   F5DB:06D9  eb06           jmp loc_F5DB_06E1
 loc_F5DB_06DB:
-  F5DB:06DB  a09803         mov al, byte ptr [0x398]
+  F5DB:06DB  a09803         mov al, byte ptr [0x398]               ; mag_code
   F5DB:06DE  a29903         mov byte ptr [0x399], al
 loc_F5DB_06E1:
   F5DB:06E1  1f             pop ds
   F5DB:06E2  5d             pop bp
   F5DB:06E3  cb             retf 
 
-; ---------------- sub_F5DB_06E4   linear F6494
+; ---------------- draw_scale_value   linear F6494
+; for example 10um
 ; called from F5DB:01E3, F5DB:0519, F5DB:0777
-sub_F5DB_06E4:
+draw_scale_value:
   F5DB:06E4  55             push bp
   F5DB:06E5  8bec           mov bp, sp
   F5DB:06E7  1e             push ds
   F5DB:06E8  b84000         mov ax, 0x40
   F5DB:06EB  8ed8           mov ds, ax
-  F5DB:06ED  833e920300     cmp word ptr [0x392], 0
+  F5DB:06ED  833e920300     cmp word ptr [0x392], 0                ; mag_field_on
   F5DB:06F2  7438           je loc_F5DB_072C
-  F5DB:06F4  ff364601       push word ptr [0x146]
+  F5DB:06F4  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:06F8  9a6809cbf4     lcall set_text_attribute
-  F5DB:06FD  ff36020d       push word ptr [0xd02]
-  F5DB:0701  ff36010d       push word ptr [0xd01]
-  F5DB:0705  a09803         mov al, byte ptr [0x398]
+  F5DB:06FD  ff36020d       push word ptr [0xd02]                  ; scale_text_row
+  F5DB:0701  ff36010d       push word ptr [0xd01]                  ; scale_text_column
+  F5DB:0705  a09803         mov al, byte ptr [0x398]               ; mag_code
   F5DB:0708  2ae4           sub ah, ah
   F5DB:070A  b90600         mov cx, 6
   F5DB:070D  f7e1           mul cx
@@ -12447,19 +12645,19 @@ loc_F5DB_072C:
   F5DB:072D  5d             pop bp
   F5DB:072E  cb             retf 
 
-; ---------------- sub_F5DB_072F   linear F64DF
+; ---------------- blank_scale_value   linear F64DF
 ; called from F5DB:077C
-sub_F5DB_072F:
+blank_scale_value:
   F5DB:072F  55             push bp
   F5DB:0730  8bec           mov bp, sp
   F5DB:0732  1e             push ds
   F5DB:0733  b84000         mov ax, 0x40
   F5DB:0736  8ed8           mov ds, ax
-  F5DB:0738  ff364601       push word ptr [0x146]
+  F5DB:0738  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:073C  9a6809cbf4     lcall set_text_attribute
-  F5DB:0741  ff36020d       push word ptr [0xd02]
-  F5DB:0745  ff36010d       push word ptr [0xd01]
-  F5DB:0749  b8cf14         mov ax, 0x14cf                         ; '     '
+  F5DB:0741  ff36020d       push word ptr [0xd02]                  ; scale_text_row
+  F5DB:0745  ff36010d       push word ptr [0xd01]                  ; scale_text_column
+  F5DB:0749  b8cf14         mov ax, 0x14cf                         ; blank_scale, '     '
   F5DB:074C  1e             push ds
   F5DB:074D  50             push ax
   F5DB:074E  9a4808cbf4     lcall put_string
@@ -12468,46 +12666,47 @@ sub_F5DB_072F:
   F5DB:0757  5d             pop bp
   F5DB:0758  cb             retf 
 
-; ---------------- sub_F5DB_0759   linear F6509
+; ---------------- show_scale_value   linear F6509
 ; called from F5DB:010A
-sub_F5DB_0759:
+show_scale_value:
   F5DB:0759  55             push bp
   F5DB:075A  8bec           mov bp, sp
   F5DB:075C  1e             push ds
   F5DB:075D  b84000         mov ax, 0x40
   F5DB:0760  8ed8           mov ds, ax
-  F5DB:0762  a1fc0c         mov ax, word ptr [0xcfc]
+  F5DB:0762  a1fc0c         mov ax, word ptr [0xcfc]               ; scale_shown
   F5DB:0765  3b4606         cmp ax, word ptr [bp + 6]
   F5DB:0768  7415           je loc_F5DB_077F
   F5DB:076A  8b4606         mov ax, word ptr [bp + 6]
-  F5DB:076D  a3fc0c         mov word ptr [0xcfc], ax
+  F5DB:076D  a3fc0c         mov word ptr [0xcfc], ax               ; scale_shown
   F5DB:0770  837e0600       cmp word ptr [bp + 6], 0
   F5DB:0774  0e             push cs
   F5DB:0775  7405           je loc_F5DB_077C
-  F5DB:0777  e86aff         call sub_F5DB_06E4
+  F5DB:0777  e86aff         call draw_scale_value
   F5DB:077A  eb03           jmp loc_F5DB_077F
 loc_F5DB_077C:
-  F5DB:077C  e8b0ff         call sub_F5DB_072F
+  F5DB:077C  e8b0ff         call blank_scale_value
 loc_F5DB_077F:
   F5DB:077F  1f             pop ds
   F5DB:0780  5d             pop bp
   F5DB:0781  cb             retf 
 
-; ---------------- sub_F5DB_0782   linear F6532
+; ---------------- draw_scale_bar   linear F6532
+; one of 20 bar graphics of 8 characters
 ; called from F5DB:01E7, F5DB:051D, F5DB:0814
-sub_F5DB_0782:
+draw_scale_bar:
   F5DB:0782  55             push bp
   F5DB:0783  8bec           mov bp, sp
   F5DB:0785  1e             push ds
   F5DB:0786  b84000         mov ax, 0x40
   F5DB:0789  8ed8           mov ds, ax
-  F5DB:078B  833e920300     cmp word ptr [0x392], 0
+  F5DB:078B  833e920300     cmp word ptr [0x392], 0                ; mag_field_on
   F5DB:0790  7437           je loc_F5DB_07C9
-  F5DB:0792  ff364601       push word ptr [0x146]
+  F5DB:0792  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0796  9a6809cbf4     lcall set_text_attribute
-  F5DB:079B  ff36560d       push word ptr [0xd56]
-  F5DB:079F  ff36550d       push word ptr [0xd55]
-  F5DB:07A3  a09803         mov al, byte ptr [0x398]
+  F5DB:079B  ff36560d       push word ptr [0xd56]                  ; scale_bar_row
+  F5DB:079F  ff36550d       push word ptr [0xd55]                  ; scale_bar_column
+  F5DB:07A3  a09803         mov al, byte ptr [0x398]               ; mag_code
   F5DB:07A6  2ae4           sub ah, ah
   F5DB:07A8  b90600         mov cx, 6
   F5DB:07AB  f7e1           mul cx
@@ -12528,19 +12727,19 @@ loc_F5DB_07C9:
   F5DB:07CA  5d             pop bp
   F5DB:07CB  cb             retf 
 
-; ---------------- sub_F5DB_07CC   linear F657C
+; ---------------- blank_scale_bar   linear F657C
 ; called from F5DB:0819
-sub_F5DB_07CC:
+blank_scale_bar:
   F5DB:07CC  55             push bp
   F5DB:07CD  8bec           mov bp, sp
   F5DB:07CF  1e             push ds
   F5DB:07D0  b84000         mov ax, 0x40
   F5DB:07D3  8ed8           mov ds, ax
-  F5DB:07D5  ff364601       push word ptr [0x146]
+  F5DB:07D5  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:07D9  9a6809cbf4     lcall set_text_attribute
-  F5DB:07DE  ff36560d       push word ptr [0xd56]
-  F5DB:07E2  ff36550d       push word ptr [0xd55]
-  F5DB:07E6  b8d514         mov ax, 0x14d5                         ; '        '
+  F5DB:07DE  ff36560d       push word ptr [0xd56]                  ; scale_bar_row
+  F5DB:07E2  ff36550d       push word ptr [0xd55]                  ; scale_bar_column
+  F5DB:07E6  b8d514         mov ax, 0x14d5                         ; blank_bar, '        '
   F5DB:07E9  1e             push ds
   F5DB:07EA  50             push ax
   F5DB:07EB  9a4808cbf4     lcall put_string
@@ -12549,46 +12748,46 @@ sub_F5DB_07CC:
   F5DB:07F4  5d             pop bp
   F5DB:07F5  cb             retf 
 
-; ---------------- sub_F5DB_07F6   linear F65A6
+; ---------------- show_scale_bar   linear F65A6
 ; called from F5DB:0113
-sub_F5DB_07F6:
+show_scale_bar:
   F5DB:07F6  55             push bp
   F5DB:07F7  8bec           mov bp, sp
   F5DB:07F9  1e             push ds
   F5DB:07FA  b84000         mov ax, 0x40
   F5DB:07FD  8ed8           mov ds, ax
-  F5DB:07FF  a1500d         mov ax, word ptr [0xd50]
+  F5DB:07FF  a1500d         mov ax, word ptr [0xd50]               ; scale_bar_shown
   F5DB:0802  3b4606         cmp ax, word ptr [bp + 6]
   F5DB:0805  7415           je loc_F5DB_081C
   F5DB:0807  8b4606         mov ax, word ptr [bp + 6]
-  F5DB:080A  a3500d         mov word ptr [0xd50], ax
+  F5DB:080A  a3500d         mov word ptr [0xd50], ax               ; scale_bar_shown
   F5DB:080D  837e0600       cmp word ptr [bp + 6], 0
   F5DB:0811  0e             push cs
   F5DB:0812  7405           je loc_F5DB_0819
-  F5DB:0814  e86bff         call sub_F5DB_0782
+  F5DB:0814  e86bff         call draw_scale_bar
   F5DB:0817  eb03           jmp loc_F5DB_081C
 loc_F5DB_0819:
-  F5DB:0819  e8b0ff         call sub_F5DB_07CC
+  F5DB:0819  e8b0ff         call blank_scale_bar
 loc_F5DB_081C:
   F5DB:081C  1f             pop ds
   F5DB:081D  5d             pop bp
   F5DB:081E  cb             retf 
 
-; ---------------- sub_F5DB_081F   linear F65CF
+; ---------------- draw_photo_number   linear F65CF
 ; called from F5DB:01FF, F5DB:0528, F5DB:0898
-sub_F5DB_081F:
+draw_photo_number:
   F5DB:081F  55             push bp
   F5DB:0820  8bec           mov bp, sp
   F5DB:0822  1e             push ds
   F5DB:0823  b84000         mov ax, 0x40
   F5DB:0826  8ed8           mov ds, ax
-  F5DB:0828  833ef80d00     cmp word ptr [0xdf8], 0
+  F5DB:0828  833ef80d00     cmp word ptr [0xdf8], 0                ; number_field_on
   F5DB:082D  741e           je loc_F5DB_084D
-  F5DB:082F  ff364601       push word ptr [0x146]
+  F5DB:082F  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0833  9a6809cbf4     lcall set_text_attribute
-  F5DB:0838  ff36090e       push word ptr [0xe09]
-  F5DB:083C  ff36080e       push word ptr [0xe08]
-  F5DB:0840  b8fe0d         mov ax, 0xdfe                          ; '0000'
+  F5DB:0838  ff36090e       push word ptr [0xe09]                  ; number_row
+  F5DB:083C  ff36080e       push word ptr [0xe08]                  ; number_column
+  F5DB:0840  b8fe0d         mov ax, 0xdfe                          ; number_text, '0000'
   F5DB:0843  1e             push ds
   F5DB:0844  50             push ax
   F5DB:0845  9a4808cbf4     lcall put_string
@@ -12598,19 +12797,19 @@ loc_F5DB_084D:
   F5DB:084E  5d             pop bp
   F5DB:084F  cb             retf 
 
-; ---------------- sub_F5DB_0850   linear F6600
+; ---------------- blank_photo_number   linear F6600
 ; called from F5DB:089D
-sub_F5DB_0850:
+blank_photo_number:
   F5DB:0850  55             push bp
   F5DB:0851  8bec           mov bp, sp
   F5DB:0853  1e             push ds
   F5DB:0854  b84000         mov ax, 0x40
   F5DB:0857  8ed8           mov ds, ax
-  F5DB:0859  ff364601       push word ptr [0x146]
+  F5DB:0859  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:085D  9a6809cbf4     lcall set_text_attribute
-  F5DB:0862  ff36090e       push word ptr [0xe09]
-  F5DB:0866  ff36080e       push word ptr [0xe08]
-  F5DB:086A  b8de14         mov ax, 0x14de                         ; '    '
+  F5DB:0862  ff36090e       push word ptr [0xe09]                  ; number_row
+  F5DB:0866  ff36080e       push word ptr [0xe08]                  ; number_column
+  F5DB:086A  b8de14         mov ax, 0x14de                         ; blank_number, '    '
   F5DB:086D  1e             push ds
   F5DB:086E  50             push ax
   F5DB:086F  9a4808cbf4     lcall put_string
@@ -12619,52 +12818,52 @@ sub_F5DB_0850:
   F5DB:0878  5d             pop bp
   F5DB:0879  cb             retf 
 
-; ---------------- sub_F5DB_087A   linear F662A
+; ---------------- show_photo_number   linear F662A
 ; called from F5DB:011C
-sub_F5DB_087A:
+show_photo_number:
   F5DB:087A  55             push bp
   F5DB:087B  8bec           mov bp, sp
   F5DB:087D  1e             push ds
   F5DB:087E  b84000         mov ax, 0x40
   F5DB:0881  8ed8           mov ds, ax
-  F5DB:0883  a1fa0d         mov ax, word ptr [0xdfa]
+  F5DB:0883  a1fa0d         mov ax, word ptr [0xdfa]               ; number_shown
   F5DB:0886  3b4606         cmp ax, word ptr [bp + 6]
   F5DB:0889  7415           je loc_F5DB_08A0
   F5DB:088B  8b4606         mov ax, word ptr [bp + 6]
-  F5DB:088E  a3fa0d         mov word ptr [0xdfa], ax
+  F5DB:088E  a3fa0d         mov word ptr [0xdfa], ax               ; number_shown
   F5DB:0891  837e0600       cmp word ptr [bp + 6], 0
   F5DB:0895  0e             push cs
   F5DB:0896  7405           je loc_F5DB_089D
-  F5DB:0898  e884ff         call sub_F5DB_081F
+  F5DB:0898  e884ff         call draw_photo_number
   F5DB:089B  eb03           jmp loc_F5DB_08A0
 loc_F5DB_089D:
-  F5DB:089D  e8b0ff         call sub_F5DB_0850
+  F5DB:089D  e8b0ff         call blank_photo_number
 loc_F5DB_08A0:
   F5DB:08A0  1f             pop ds
   F5DB:08A1  5d             pop bp
   F5DB:08A2  cb             retf 
 
-; ---------------- sub_F5DB_08A3   linear F6653
+; ---------------- set_photo_number   linear F6653
 ; called from F5DB:00C8
-sub_F5DB_08A3:
+set_photo_number:
   F5DB:08A3  55             push bp
   F5DB:08A4  8bec           mov bp, sp
   F5DB:08A6  1e             push ds
   F5DB:08A7  b84000         mov ax, 0x40
   F5DB:08AA  8ed8           mov ds, ax
-  F5DB:08AC  833e480100     cmp word ptr [0x148], 0
+  F5DB:08AC  833e480100     cmp word ptr [0x148], 0                ; mode_reset
   F5DB:08B1  ff7608         push word ptr [bp + 8]
   F5DB:08B4  ff7606         push word ptr [bp + 6]
   F5DB:08B7  7515           jne loc_F5DB_08CE
-  F5DB:08B9  b8fe0d         mov ax, 0xdfe                          ; '0000'
+  F5DB:08B9  b8fe0d         mov ax, 0xdfe                          ; number_text, '0000'
   F5DB:08BC  1e             push ds
   F5DB:08BD  50             push ax
   F5DB:08BE  9a5f00f7fa     lcall strcpy
   F5DB:08C3  83c408         add sp, 8
-  F5DB:08C6  c706fc0d0100   mov word ptr [0xdfc], 1
+  F5DB:08C6  c706fc0d0100   mov word ptr [0xdfc], 1                ; number_new
   F5DB:08CC  eb0d           jmp loc_F5DB_08DB
 loc_F5DB_08CE:
-  F5DB:08CE  b8030e         mov ax, 0xe03                          ; '0000'
+  F5DB:08CE  b8030e         mov ax, 0xe03                          ; number_blank, '0000'
   F5DB:08D1  1e             push ds
   F5DB:08D2  50             push ax
   F5DB:08D3  9a5f00f7fa     lcall strcpy
@@ -12674,9 +12873,9 @@ loc_F5DB_08DB:
   F5DB:08DC  5d             pop bp
   F5DB:08DD  cb             retf 
 
-; ---------------- sub_F5DB_08DE   linear F668E
+; ---------------- clear_photo_number   linear F668E
 ; called from F5DB:0426, F5DB:04B9
-sub_F5DB_08DE:
+clear_photo_number:
   F5DB:08DE  55             push bp
   F5DB:08DF  8bec           mov bp, sp
   F5DB:08E1  1e             push ds
@@ -12684,16 +12883,16 @@ sub_F5DB_08DE:
   F5DB:08E5  8ed8           mov ds, ax
   F5DB:08E7  837e0600       cmp word ptr [bp + 6], 0
   F5DB:08EB  750a           jne loc_F5DB_08F7
-  F5DB:08ED  b8030e         mov ax, 0xe03                          ; '0000'
+  F5DB:08ED  b8030e         mov ax, 0xe03                          ; number_blank, '0000'
   F5DB:08F0  1e             push ds
   F5DB:08F1  50             push ax
   F5DB:08F2  b8fe0d         mov ax, 0xdfe
   F5DB:08F5  eb08           jmp loc_F5DB_08FF
 loc_F5DB_08F7:
-  F5DB:08F7  b8fe0d         mov ax, 0xdfe                          ; '0000'
+  F5DB:08F7  b8fe0d         mov ax, 0xdfe                          ; number_text, '0000'
   F5DB:08FA  1e             push ds
   F5DB:08FB  50             push ax
-  F5DB:08FC  b8030e         mov ax, 0xe03                          ; '0000'
+  F5DB:08FC  b8030e         mov ax, 0xe03                          ; number_blank, '0000'
 loc_F5DB_08FF:
   F5DB:08FF  1e             push ds
   F5DB:0900  50             push ax
@@ -12703,15 +12902,16 @@ loc_F5DB_08FF:
   F5DB:090A  5d             pop bp
   F5DB:090B  cb             retf 
 
-; ---------------- sub_F5DB_090C   linear F66BC
+; ---------------- draw_last_field   linear F66BC
+; the field at the right: second text, signal or automatic data
 ; called from F5DB:0533, F5DB:0983, F5DB:09B1
-sub_F5DB_090C:
+draw_last_field:
   F5DB:090C  55             push bp
   F5DB:090D  8bec           mov bp, sp
   F5DB:090F  1e             push ds
   F5DB:0910  b84000         mov ax, 0x40
   F5DB:0913  8ed8           mov ds, ax
-  F5DB:0915  a01c0e         mov al, byte ptr [0xe1c]
+  F5DB:0915  a01c0e         mov al, byte ptr [0xe1c]               ; last_field_choice
   F5DB:0918  2ae4           sub ah, ah
   F5DB:091A  0ac0           or al, al
   F5DB:091C  740a           je loc_F5DB_0928
@@ -12722,32 +12922,32 @@ sub_F5DB_090C:
   F5DB:0926  eb10           jmp loc_F5DB_0938
 loc_F5DB_0928:
   F5DB:0928  0e             push cs
-  F5DB:0929  e88b00         call sub_F5DB_09B7
+  F5DB:0929  e88b00         call draw_title
   F5DB:092C  eb0a           jmp loc_F5DB_0938
 loc_F5DB_092E:
   F5DB:092E  0e             push cs
-  F5DB:092F  e81f01         call sub_F5DB_0A51
+  F5DB:092F  e81f01         call draw_second_text
   F5DB:0932  eb04           jmp loc_F5DB_0938
 loc_F5DB_0934:
   F5DB:0934  0e             push cs
-  F5DB:0935  e8b301         call sub_F5DB_0AEB
+  F5DB:0935  e8b301         call draw_auto_data
 loc_F5DB_0938:
   F5DB:0938  1f             pop ds
   F5DB:0939  5d             pop bp
   F5DB:093A  cb             retf 
 
-; ---------------- sub_F5DB_093B   linear F66EB
+; ---------------- blank_last_field   linear F66EB
 ; called from F5DB:021E, F5DB:0988, F5DB:09A6
-sub_F5DB_093B:
+blank_last_field:
   F5DB:093B  55             push bp
   F5DB:093C  8bec           mov bp, sp
   F5DB:093E  1e             push ds
   F5DB:093F  b84000         mov ax, 0x40
   F5DB:0942  8ed8           mov ds, ax
-  F5DB:0944  ff364601       push word ptr [0x146]
+  F5DB:0944  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0948  9a6809cbf4     lcall set_text_attribute
-  F5DB:094D  ff361b0e       push word ptr [0xe1b]
-  F5DB:0951  ff361a0e       push word ptr [0xe1a]
+  F5DB:094D  ff361b0e       push word ptr [0xe1b]                  ; last_field_row
+  F5DB:0951  ff361a0e       push word ptr [0xe1a]                  ; last_field_column
   F5DB:0955  b80e0e         mov ax, 0xe0e                          ; '           '
   F5DB:0958  1e             push ds
   F5DB:0959  50             push ax
@@ -12757,70 +12957,71 @@ sub_F5DB_093B:
   F5DB:0963  5d             pop bp
   F5DB:0964  cb             retf 
 
-; ---------------- sub_F5DB_0965   linear F6715
+; ---------------- show_last_field   linear F6715
 ; called from F5DB:0125
-sub_F5DB_0965:
+show_last_field:
   F5DB:0965  55             push bp
   F5DB:0966  8bec           mov bp, sp
   F5DB:0968  1e             push ds
   F5DB:0969  b84000         mov ax, 0x40
   F5DB:096C  8ed8           mov ds, ax
-  F5DB:096E  a10a0e         mov ax, word ptr [0xe0a]
+  F5DB:096E  a10a0e         mov ax, word ptr [0xe0a]               ; last_field_shown
   F5DB:0971  3b4606         cmp ax, word ptr [bp + 6]
   F5DB:0974  7415           je loc_F5DB_098B
   F5DB:0976  8b4606         mov ax, word ptr [bp + 6]
-  F5DB:0979  a30a0e         mov word ptr [0xe0a], ax
+  F5DB:0979  a30a0e         mov word ptr [0xe0a], ax               ; last_field_shown
   F5DB:097C  837e0600       cmp word ptr [bp + 6], 0
   F5DB:0980  0e             push cs
   F5DB:0981  7405           je loc_F5DB_0988
-  F5DB:0983  e886ff         call sub_F5DB_090C
+  F5DB:0983  e886ff         call draw_last_field
   F5DB:0986  eb03           jmp loc_F5DB_098B
 loc_F5DB_0988:
-  F5DB:0988  e8b0ff         call sub_F5DB_093B
+  F5DB:0988  e8b0ff         call blank_last_field
 loc_F5DB_098B:
   F5DB:098B  1f             pop ds
   F5DB:098C  5d             pop bp
   F5DB:098D  cb             retf 
 
-; ---------------- sub_F5DB_098E   linear F673E
+; ---------------- choose_last_field   linear F673E
+; 0 title, 1 second text, 2 automatic data
 ; called from F5DB:012E
-sub_F5DB_098E:
+choose_last_field:
   F5DB:098E  55             push bp
   F5DB:098F  8bec           mov bp, sp
   F5DB:0991  1e             push ds
   F5DB:0992  b84000         mov ax, 0x40
   F5DB:0995  8ed8           mov ds, ax
-  F5DB:0997  a01c0e         mov al, byte ptr [0xe1c]
+  F5DB:0997  a01c0e         mov al, byte ptr [0xe1c]               ; last_field_choice
   F5DB:099A  3a4606         cmp al, byte ptr [bp + 6]
   F5DB:099D  7415           je loc_F5DB_09B4
   F5DB:099F  8a4606         mov al, byte ptr [bp + 6]
-  F5DB:09A2  a21c0e         mov byte ptr [0xe1c], al
+  F5DB:09A2  a21c0e         mov byte ptr [0xe1c], al               ; last_field_choice
   F5DB:09A5  0e             push cs
-  F5DB:09A6  e892ff         call sub_F5DB_093B
-  F5DB:09A9  833e0a0e00     cmp word ptr [0xe0a], 0
+  F5DB:09A6  e892ff         call blank_last_field
+  F5DB:09A9  833e0a0e00     cmp word ptr [0xe0a], 0                ; last_field_shown
   F5DB:09AE  7404           je loc_F5DB_09B4
   F5DB:09B0  0e             push cs
-  F5DB:09B1  e858ff         call sub_F5DB_090C
+  F5DB:09B1  e858ff         call draw_last_field
 loc_F5DB_09B4:
   F5DB:09B4  1f             pop ds
   F5DB:09B5  5d             pop bp
   F5DB:09B6  cb             retf 
 
-; ---------------- sub_F5DB_09B7   linear F6767
+; ---------------- draw_title   linear F6767
 ; called from F5DB:0222, F5DB:0929
-sub_F5DB_09B7:
+draw_title:
   F5DB:09B7  55             push bp
   F5DB:09B8  8bec           mov bp, sp
   F5DB:09BA  1e             push ds
   F5DB:09BB  b84000         mov ax, 0x40
   F5DB:09BE  8ed8           mov ds, ax
-  F5DB:09C0  833e1e0e00     cmp word ptr [0xe1e], 0
+  F5DB:09C0  833e1e0e00     cmp word ptr [0xe1e], 0                ; title_field_on
   F5DB:09C5  741e           je loc_F5DB_09E5
-  F5DB:09C7  ff364601       push word ptr [0x146]
+  F5DB:09C7  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:09CB  9a6809cbf4     lcall set_text_attribute
-  F5DB:09D0  ff363b0e       push word ptr [0xe3b]
-  F5DB:09D4  ff363a0e       push word ptr [0xe3a]
-  F5DB:09D8  b8240e         mov ax, 0xe24                          ; '          '
+  F5DB:09D0  ff363b0e       push word ptr [0xe3b]                  ; title_row
+  F5DB:09D4  ff363a0e       push word ptr [0xe3a]                  ; title_column
+  F5DB:09D8  b8240e         mov ax, 0xe24                          ; title_text, '          '
   F5DB:09DB  1e             push ds
   F5DB:09DC  50             push ax
   F5DB:09DD  9a4808cbf4     lcall put_string
@@ -12830,27 +13031,27 @@ loc_F5DB_09E5:
   F5DB:09E6  5d             pop bp
   F5DB:09E7  cb             retf 
 
-; ---------------- sub_F5DB_09E8   linear F6798
+; ---------------- set_title   linear F6798
 ; called from F5DB:00B8
-sub_F5DB_09E8:
+set_title:
   F5DB:09E8  55             push bp
   F5DB:09E9  8bec           mov bp, sp
   F5DB:09EB  1e             push ds
   F5DB:09EC  b84000         mov ax, 0x40
   F5DB:09EF  8ed8           mov ds, ax
-  F5DB:09F1  833e480100     cmp word ptr [0x148], 0
+  F5DB:09F1  833e480100     cmp word ptr [0x148], 0                ; mode_reset
   F5DB:09F6  ff7608         push word ptr [bp + 8]
   F5DB:09F9  ff7606         push word ptr [bp + 6]
   F5DB:09FC  7515           jne loc_F5DB_0A13
-  F5DB:09FE  b8240e         mov ax, 0xe24                          ; '          '
+  F5DB:09FE  b8240e         mov ax, 0xe24                          ; title_text, '          '
   F5DB:0A01  1e             push ds
   F5DB:0A02  50             push ax
   F5DB:0A03  9a5f00f7fa     lcall strcpy
   F5DB:0A08  83c408         add sp, 8
-  F5DB:0A0B  c706220e0100   mov word ptr [0xe22], 1
+  F5DB:0A0B  c706220e0100   mov word ptr [0xe22], 1                ; title_new
   F5DB:0A11  eb0d           jmp loc_F5DB_0A20
 loc_F5DB_0A13:
-  F5DB:0A13  b82f0e         mov ax, 0xe2f                          ; '          '
+  F5DB:0A13  b82f0e         mov ax, 0xe2f                          ; title_blank, '          '
   F5DB:0A16  1e             push ds
   F5DB:0A17  50             push ax
   F5DB:0A18  9a5f00f7fa     lcall strcpy
@@ -12860,9 +13061,9 @@ loc_F5DB_0A20:
   F5DB:0A21  5d             pop bp
   F5DB:0A22  cb             retf 
 
-; ---------------- sub_F5DB_0A23   linear F67D3
+; ---------------- clear_title   linear F67D3
 ; called from F5DB:042D, F5DB:04C1
-sub_F5DB_0A23:
+clear_title:
   F5DB:0A23  55             push bp
   F5DB:0A24  8bec           mov bp, sp
   F5DB:0A26  1e             push ds
@@ -12870,16 +13071,16 @@ sub_F5DB_0A23:
   F5DB:0A2A  8ed8           mov ds, ax
   F5DB:0A2C  837e0600       cmp word ptr [bp + 6], 0
   F5DB:0A30  750a           jne loc_F5DB_0A3C
-  F5DB:0A32  b82f0e         mov ax, 0xe2f                          ; '          '
+  F5DB:0A32  b82f0e         mov ax, 0xe2f                          ; title_blank, '          '
   F5DB:0A35  1e             push ds
   F5DB:0A36  50             push ax
   F5DB:0A37  b8240e         mov ax, 0xe24
   F5DB:0A3A  eb08           jmp loc_F5DB_0A44
 loc_F5DB_0A3C:
-  F5DB:0A3C  b8240e         mov ax, 0xe24                          ; '          '
+  F5DB:0A3C  b8240e         mov ax, 0xe24                          ; title_text, '          '
   F5DB:0A3F  1e             push ds
   F5DB:0A40  50             push ax
-  F5DB:0A41  b82f0e         mov ax, 0xe2f                          ; '          '
+  F5DB:0A41  b82f0e         mov ax, 0xe2f                          ; title_blank, '          '
 loc_F5DB_0A44:
   F5DB:0A44  1e             push ds
   F5DB:0A45  50             push ax
@@ -12889,21 +13090,21 @@ loc_F5DB_0A44:
   F5DB:0A4F  5d             pop bp
   F5DB:0A50  cb             retf 
 
-; ---------------- sub_F5DB_0A51   linear F6801
+; ---------------- draw_second_text   linear F6801
 ; called from F5DB:0241, F5DB:092F
-sub_F5DB_0A51:
+draw_second_text:
   F5DB:0A51  55             push bp
   F5DB:0A52  8bec           mov bp, sp
   F5DB:0A54  1e             push ds
   F5DB:0A55  b84000         mov ax, 0x40
   F5DB:0A58  8ed8           mov ds, ax
-  F5DB:0A5A  833e3c0e00     cmp word ptr [0xe3c], 0
+  F5DB:0A5A  833e3c0e00     cmp word ptr [0xe3c], 0                ; second_field_on
   F5DB:0A5F  741e           je loc_F5DB_0A7F
-  F5DB:0A61  ff364601       push word ptr [0x146]
+  F5DB:0A61  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0A65  9a6809cbf4     lcall set_text_attribute
-  F5DB:0A6A  ff36570e       push word ptr [0xe57]
-  F5DB:0A6E  ff36560e       push word ptr [0xe56]
-  F5DB:0A72  b8420e         mov ax, 0xe42                          ; '         '
+  F5DB:0A6A  ff36570e       push word ptr [0xe57]                  ; second_row
+  F5DB:0A6E  ff36560e       push word ptr [0xe56]                  ; second_column
+  F5DB:0A72  b8420e         mov ax, 0xe42                          ; second_text, '         '
   F5DB:0A75  1e             push ds
   F5DB:0A76  50             push ax
   F5DB:0A77  9a4808cbf4     lcall put_string
@@ -12913,27 +13114,27 @@ loc_F5DB_0A7F:
   F5DB:0A80  5d             pop bp
   F5DB:0A81  cb             retf 
 
-; ---------------- sub_F5DB_0A82   linear F6832
+; ---------------- set_second_text   linear F6832
 ; called from F5DB:00D4
-sub_F5DB_0A82:
+set_second_text:
   F5DB:0A82  55             push bp
   F5DB:0A83  8bec           mov bp, sp
   F5DB:0A85  1e             push ds
   F5DB:0A86  b84000         mov ax, 0x40
   F5DB:0A89  8ed8           mov ds, ax
-  F5DB:0A8B  833e480100     cmp word ptr [0x148], 0
+  F5DB:0A8B  833e480100     cmp word ptr [0x148], 0                ; mode_reset
   F5DB:0A90  ff7608         push word ptr [bp + 8]
   F5DB:0A93  ff7606         push word ptr [bp + 6]
   F5DB:0A96  7515           jne loc_F5DB_0AAD
-  F5DB:0A98  b8420e         mov ax, 0xe42                          ; '         '
+  F5DB:0A98  b8420e         mov ax, 0xe42                          ; second_text, '         '
   F5DB:0A9B  1e             push ds
   F5DB:0A9C  50             push ax
   F5DB:0A9D  9a5f00f7fa     lcall strcpy
   F5DB:0AA2  83c408         add sp, 8
-  F5DB:0AA5  c706400e0100   mov word ptr [0xe40], 1
+  F5DB:0AA5  c706400e0100   mov word ptr [0xe40], 1                ; second_new
   F5DB:0AAB  eb0d           jmp loc_F5DB_0ABA
 loc_F5DB_0AAD:
-  F5DB:0AAD  b84c0e         mov ax, 0xe4c                          ; '         '
+  F5DB:0AAD  b84c0e         mov ax, 0xe4c                          ; second_blank, '         '
   F5DB:0AB0  1e             push ds
   F5DB:0AB1  50             push ax
   F5DB:0AB2  9a5f00f7fa     lcall strcpy
@@ -12943,9 +13144,9 @@ loc_F5DB_0ABA:
   F5DB:0ABB  5d             pop bp
   F5DB:0ABC  cb             retf 
 
-; ---------------- sub_F5DB_0ABD   linear F686D
+; ---------------- clear_second_text   linear F686D
 ; called from F5DB:0434, F5DB:04C9
-sub_F5DB_0ABD:
+clear_second_text:
   F5DB:0ABD  55             push bp
   F5DB:0ABE  8bec           mov bp, sp
   F5DB:0AC0  1e             push ds
@@ -12953,16 +13154,16 @@ sub_F5DB_0ABD:
   F5DB:0AC4  8ed8           mov ds, ax
   F5DB:0AC6  837e0600       cmp word ptr [bp + 6], 0
   F5DB:0ACA  750a           jne loc_F5DB_0AD6
-  F5DB:0ACC  b84c0e         mov ax, 0xe4c                          ; '         '
+  F5DB:0ACC  b84c0e         mov ax, 0xe4c                          ; second_blank, '         '
   F5DB:0ACF  1e             push ds
   F5DB:0AD0  50             push ax
   F5DB:0AD1  b8420e         mov ax, 0xe42
   F5DB:0AD4  eb08           jmp loc_F5DB_0ADE
 loc_F5DB_0AD6:
-  F5DB:0AD6  b8420e         mov ax, 0xe42                          ; '         '
+  F5DB:0AD6  b8420e         mov ax, 0xe42                          ; second_text, '         '
   F5DB:0AD9  1e             push ds
   F5DB:0ADA  50             push ax
-  F5DB:0ADB  b84c0e         mov ax, 0xe4c                          ; '         '
+  F5DB:0ADB  b84c0e         mov ax, 0xe4c                          ; second_blank, '         '
 loc_F5DB_0ADE:
   F5DB:0ADE  1e             push ds
   F5DB:0ADF  50             push ax
@@ -12972,42 +13173,44 @@ loc_F5DB_0ADE:
   F5DB:0AE9  5d             pop bp
   F5DB:0AEA  cb             retf 
 
-; ---------------- sub_F5DB_0AEB   linear F689B
+; ---------------- draw_auto_data   linear F689B
+; working distance, spot size, signal or pressure
 ; called from F5DB:0935
-sub_F5DB_0AEB:
+draw_auto_data:
   F5DB:0AEB  55             push bp
   F5DB:0AEC  8bec           mov bp, sp
   F5DB:0AEE  1e             push ds
   F5DB:0AEF  b84000         mov ax, 0x40
   F5DB:0AF2  8ed8           mov ds, ax
   F5DB:0AF4  0e             push cs
-  F5DB:0AF5  e80b00         call sub_F5DB_0B03
+  F5DB:0AF5  e80b00         call draw_wd
   F5DB:0AF8  0e             push cs
-  F5DB:0AF9  e8e100         call sub_F5DB_0BDD
+  F5DB:0AF9  e8e100         call draw_spot_size
   F5DB:0AFC  0e             push cs
-  F5DB:0AFD  e80402         call sub_F5DB_0D04
+  F5DB:0AFD  e80402         call draw_signal_or_pressure
   F5DB:0B00  1f             pop ds
   F5DB:0B01  5d             pop bp
   F5DB:0B02  cb             retf 
 
-; ---------------- sub_F5DB_0B03   linear F68B3
+; ---------------- draw_wd   linear F68B3
+; working distance, rounded to mm
 ; called from F5DB:0260, F5DB:0AF5
-sub_F5DB_0B03:
+draw_wd:
   F5DB:0B03  55             push bp
   F5DB:0B04  8bec           mov bp, sp
   F5DB:0B06  83ec1c         sub sp, 0x1c
   F5DB:0B09  1e             push ds
   F5DB:0B0A  b84000         mov ax, 0x40
   F5DB:0B0D  8ed8           mov ds, ax
-  F5DB:0B0F  833ebe0e00     cmp word ptr [0xebe], 0
+  F5DB:0B0F  833ebe0e00     cmp word ptr [0xebe], 0                ; wd_field_on
   F5DB:0B14  747e           je loc_F5DB_0B94
-  F5DB:0B16  a1c40e         mov ax, word ptr [0xec4]
+  F5DB:0B16  a1c40e         mov ax, word ptr [0xec4]               ; wd_value
   F5DB:0B19  050500         add ax, 5
   F5DB:0B1C  2bd2           sub dx, dx
   F5DB:0B1E  b90a00         mov cx, 0xa
   F5DB:0B21  f7f1           div cx
   F5DB:0B23  8946e4         mov word ptr [bp - 0x1c], ax
-  F5DB:0B26  b8e314         mov ax, 0x14e3
+  F5DB:0B26  b8e314         mov ax, 0x14e3                         ; start_wd
   F5DB:0B29  1e             push ds
   F5DB:0B2A  50             push ax
   F5DB:0B2B  8d46e8         lea ax, [bp - 0x18]
@@ -13042,10 +13245,10 @@ loc_F5DB_0B70:
   F5DB:0B70  8a46ec         mov al, byte ptr [bp - 0x14]
   F5DB:0B73  8846e9         mov byte ptr [bp - 0x17], al
 loc_F5DB_0B76:
-  F5DB:0B76  ff364601       push word ptr [0x146]
+  F5DB:0B76  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0B7A  9a6809cbf4     lcall set_text_attribute
-  F5DB:0B7F  ff36c90e       push word ptr [0xec9]
-  F5DB:0B83  ff36c80e       push word ptr [0xec8]
+  F5DB:0B7F  ff36c90e       push word ptr [0xec9]                  ; wd_row
+  F5DB:0B83  ff36c80e       push word ptr [0xec8]                  ; wd_column
   F5DB:0B87  8d46e8         lea ax, [bp - 0x18]
   F5DB:0B8A  16             push ss
   F5DB:0B8B  50             push ax
@@ -13057,19 +13260,19 @@ loc_F5DB_0B94:
   F5DB:0B97  5d             pop bp
   F5DB:0B98  cb             retf 
 
-; ---------------- sub_F5DB_0B99   linear F6949
+; ---------------- set_wd   linear F6949
 ; called from F5DB:00A1
-sub_F5DB_0B99:
+set_wd:
   F5DB:0B99  55             push bp
   F5DB:0B9A  8bec           mov bp, sp
   F5DB:0B9C  1e             push ds
   F5DB:0B9D  b84000         mov ax, 0x40
   F5DB:0BA0  8ed8           mov ds, ax
-  F5DB:0BA2  833e480100     cmp word ptr [0x148], 0
+  F5DB:0BA2  833e480100     cmp word ptr [0x148], 0                ; mode_reset
   F5DB:0BA7  8b4606         mov ax, word ptr [bp + 6]
   F5DB:0BAA  750b           jne loc_F5DB_0BB7
-  F5DB:0BAC  a3c40e         mov word ptr [0xec4], ax
-  F5DB:0BAF  c706c20e0100   mov word ptr [0xec2], 1
+  F5DB:0BAC  a3c40e         mov word ptr [0xec4], ax               ; wd_value
+  F5DB:0BAF  c706c20e0100   mov word ptr [0xec2], 1                ; wd_new
   F5DB:0BB5  eb03           jmp loc_F5DB_0BBA
 loc_F5DB_0BB7:
   F5DB:0BB7  a3c60e         mov word ptr [0xec6], ax
@@ -13078,9 +13281,9 @@ loc_F5DB_0BBA:
   F5DB:0BBB  5d             pop bp
   F5DB:0BBC  cb             retf 
 
-; ---------------- sub_F5DB_0BBD   linear F696D
+; ---------------- clear_wd   linear F696D
 ; called from F5DB:043B, F5DB:04D1
-sub_F5DB_0BBD:
+clear_wd:
   F5DB:0BBD  55             push bp
   F5DB:0BBE  8bec           mov bp, sp
   F5DB:0BC0  1e             push ds
@@ -13089,58 +13292,59 @@ sub_F5DB_0BBD:
   F5DB:0BC6  837e0600       cmp word ptr [bp + 6], 0
   F5DB:0BCA  7508           jne loc_F5DB_0BD4
   F5DB:0BCC  a1c60e         mov ax, word ptr [0xec6]
-  F5DB:0BCF  a3c40e         mov word ptr [0xec4], ax
+  F5DB:0BCF  a3c40e         mov word ptr [0xec4], ax               ; wd_value
   F5DB:0BD2  eb06           jmp loc_F5DB_0BDA
 loc_F5DB_0BD4:
-  F5DB:0BD4  a1c40e         mov ax, word ptr [0xec4]
+  F5DB:0BD4  a1c40e         mov ax, word ptr [0xec4]               ; wd_value
   F5DB:0BD7  a3c60e         mov word ptr [0xec6], ax
 loc_F5DB_0BDA:
   F5DB:0BDA  1f             pop ds
   F5DB:0BDB  5d             pop bp
   F5DB:0BDC  cb             retf 
 
-; ---------------- sub_F5DB_0BDD   linear F698D
+; ---------------- draw_spot_size   linear F698D
+; looks register CL up in 100 pairs of limits
 ; called from F5DB:027F, F5DB:0AF9
-sub_F5DB_0BDD:
+draw_spot_size:
   F5DB:0BDD  55             push bp
   F5DB:0BDE  8bec           mov bp, sp
   F5DB:0BE0  83ec1a         sub sp, 0x1a
   F5DB:0BE3  1e             push ds
   F5DB:0BE4  b84000         mov ax, 0x40
   F5DB:0BE7  8ed8           mov ds, ax
-  F5DB:0BE9  833eca0e00     cmp word ptr [0xeca], 0
+  F5DB:0BE9  833eca0e00     cmp word ptr [0xeca], 0                ; spot_field_on
   F5DB:0BEE  7503           jne loc_F5DB_0BF3
   F5DB:0BF0  e9c800         jmp loc_F5DB_0CBB
 loc_F5DB_0BF3:
   F5DB:0BF3  c746e60000     mov word ptr [bp - 0x1a], 0
   F5DB:0BF8  eb4d           jmp loc_F5DB_0C47
 loc_F5DB_0BFA:
-  F5DB:0BFA  833ed60e01     cmp word ptr [0xed6], 1
+  F5DB:0BFA  833ed60e01     cmp word ptr [0xed6], 1                ; spot_table_choice
   F5DB:0BFF  8b5ee6         mov bx, word ptr [bp - 0x1a]
   F5DB:0C02  7521           jne loc_F5DB_0C25
   F5DB:0C04  d1e3           shl bx, 1
   F5DB:0C06  d1e3           shl bx, 1
-  F5DB:0C08  8b876810       mov ax, word ptr [bx + 0x1068]
-  F5DB:0C0C  3b06d00e       cmp ax, word ptr [0xed0]
+  F5DB:0C08  8b876810       mov ax, word ptr [bx + 0x1068]         ; spot_table_2
+  F5DB:0C0C  3b06d00e       cmp ax, word ptr [0xed0]               ; cl_value
   F5DB:0C10  7232           jb loc_F5DB_0C44
   F5DB:0C12  8b5ee6         mov bx, word ptr [bp - 0x1a]
   F5DB:0C15  d1e3           shl bx, 1
   F5DB:0C17  d1e3           shl bx, 1
   F5DB:0C19  8b876a10       mov ax, word ptr [bx + 0x106a]
-  F5DB:0C1D  3b06d00e       cmp ax, word ptr [0xed0]
+  F5DB:0C1D  3b06d00e       cmp ax, word ptr [0xed0]               ; cl_value
   F5DB:0C21  7721           ja loc_F5DB_0C44
   F5DB:0C23  eb28           jmp loc_F5DB_0C4D
 loc_F5DB_0C25:
   F5DB:0C25  d1e3           shl bx, 1
   F5DB:0C27  d1e3           shl bx, 1
-  F5DB:0C29  8b87d80e       mov ax, word ptr [bx + 0xed8]
-  F5DB:0C2D  3b06d00e       cmp ax, word ptr [0xed0]
+  F5DB:0C29  8b87d80e       mov ax, word ptr [bx + 0xed8]          ; spot_table_1
+  F5DB:0C2D  3b06d00e       cmp ax, word ptr [0xed0]               ; cl_value
   F5DB:0C31  7211           jb loc_F5DB_0C44
   F5DB:0C33  8b5ee6         mov bx, word ptr [bp - 0x1a]
   F5DB:0C36  d1e3           shl bx, 1
   F5DB:0C38  d1e3           shl bx, 1
   F5DB:0C3A  8b87da0e       mov ax, word ptr [bx + 0xeda]
-  F5DB:0C3E  3b06d00e       cmp ax, word ptr [0xed0]
+  F5DB:0C3E  3b06d00e       cmp ax, word ptr [0xed0]               ; cl_value
   F5DB:0C42  7609           jbe loc_F5DB_0C4D
 loc_F5DB_0C44:
   F5DB:0C44  ff46e6         inc word ptr [bp - 0x1a]
@@ -13148,7 +13352,7 @@ loc_F5DB_0C47:
   F5DB:0C47  837ee664       cmp word ptr [bp - 0x1a], 0x64
   F5DB:0C4B  7cad           jl loc_F5DB_0BFA
 loc_F5DB_0C4D:
-  F5DB:0C4D  b8e614         mov ax, 0x14e6
+  F5DB:0C4D  b8e614         mov ax, 0x14e6                         ; start_spot
   F5DB:0C50  1e             push ds
   F5DB:0C51  50             push ax
   F5DB:0C52  8d46e8         lea ax, [bp - 0x18]
@@ -13183,10 +13387,10 @@ loc_F5DB_0C97:
   F5DB:0C97  8a46ec         mov al, byte ptr [bp - 0x14]
   F5DB:0C9A  8846e9         mov byte ptr [bp - 0x17], al
 loc_F5DB_0C9D:
-  F5DB:0C9D  ff364601       push word ptr [0x146]
+  F5DB:0C9D  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0CA1  9a6809cbf4     lcall set_text_attribute
-  F5DB:0CA6  ff36d50e       push word ptr [0xed5]
-  F5DB:0CAA  ff36d40e       push word ptr [0xed4]
+  F5DB:0CA6  ff36d50e       push word ptr [0xed5]                  ; spot_row
+  F5DB:0CAA  ff36d40e       push word ptr [0xed4]                  ; spot_column
   F5DB:0CAE  8d46e8         lea ax, [bp - 0x18]
   F5DB:0CB1  16             push ss
   F5DB:0CB2  50             push ax
@@ -13198,19 +13402,19 @@ loc_F5DB_0CBB:
   F5DB:0CBE  5d             pop bp
   F5DB:0CBF  cb             retf 
 
-; ---------------- sub_F5DB_0CC0   linear F6A70
+; ---------------- set_cl_for_spot_size   linear F6A70
 ; called from F5DB:00AB
-sub_F5DB_0CC0:
+set_cl_for_spot_size:
   F5DB:0CC0  55             push bp
   F5DB:0CC1  8bec           mov bp, sp
   F5DB:0CC3  1e             push ds
   F5DB:0CC4  b84000         mov ax, 0x40
   F5DB:0CC7  8ed8           mov ds, ax
-  F5DB:0CC9  833e480100     cmp word ptr [0x148], 0
+  F5DB:0CC9  833e480100     cmp word ptr [0x148], 0                ; mode_reset
   F5DB:0CCE  8b4606         mov ax, word ptr [bp + 6]
   F5DB:0CD1  750b           jne loc_F5DB_0CDE
-  F5DB:0CD3  a3d00e         mov word ptr [0xed0], ax
-  F5DB:0CD6  c706ce0e0100   mov word ptr [0xece], 1
+  F5DB:0CD3  a3d00e         mov word ptr [0xed0], ax               ; cl_value
+  F5DB:0CD6  c706ce0e0100   mov word ptr [0xece], 1                ; spot_new
   F5DB:0CDC  eb03           jmp loc_F5DB_0CE1
 loc_F5DB_0CDE:
   F5DB:0CDE  a3d20e         mov word ptr [0xed2], ax
@@ -13219,9 +13423,9 @@ loc_F5DB_0CE1:
   F5DB:0CE2  5d             pop bp
   F5DB:0CE3  cb             retf 
 
-; ---------------- sub_F5DB_0CE4   linear F6A94
+; ---------------- clear_spot_size   linear F6A94
 ; called from F5DB:0442, F5DB:04D9
-sub_F5DB_0CE4:
+clear_spot_size:
   F5DB:0CE4  55             push bp
   F5DB:0CE5  8bec           mov bp, sp
   F5DB:0CE7  1e             push ds
@@ -13230,29 +13434,29 @@ sub_F5DB_0CE4:
   F5DB:0CED  837e0600       cmp word ptr [bp + 6], 0
   F5DB:0CF1  7508           jne loc_F5DB_0CFB
   F5DB:0CF3  a1d20e         mov ax, word ptr [0xed2]
-  F5DB:0CF6  a3d00e         mov word ptr [0xed0], ax
+  F5DB:0CF6  a3d00e         mov word ptr [0xed0], ax               ; cl_value
   F5DB:0CF9  eb06           jmp loc_F5DB_0D01
 loc_F5DB_0CFB:
-  F5DB:0CFB  a1d00e         mov ax, word ptr [0xed0]
+  F5DB:0CFB  a1d00e         mov ax, word ptr [0xed0]               ; cl_value
   F5DB:0CFE  a3d20e         mov word ptr [0xed2], ax
 loc_F5DB_0D01:
   F5DB:0D01  1f             pop ds
   F5DB:0D02  5d             pop bp
   F5DB:0D03  cb             retf 
 
-; ---------------- sub_F5DB_0D04   linear F6AB4
+; ---------------- draw_signal_or_pressure   linear F6AB4
 ; called from F5DB:0AFD, F5DB:0D98
-sub_F5DB_0D04:
+draw_signal_or_pressure:
   F5DB:0D04  55             push bp
   F5DB:0D05  8bec           mov bp, sp
   F5DB:0D07  1e             push ds
   F5DB:0D08  b84000         mov ax, 0x40
   F5DB:0D0B  8ed8           mov ds, ax
-  F5DB:0D0D  833efc1101     cmp word ptr [0x11fc], 1
+  F5DB:0D0D  833efc1101     cmp word ptr [0x11fc], 1               ; signal_field_on
   F5DB:0D12  751c           jne loc_F5DB_0D30
-  F5DB:0D14  833ec81201     cmp word ptr [0x12c8], 1
+  F5DB:0D14  833ec81201     cmp word ptr [0x12c8], 1               ; pressure_field_on
   F5DB:0D19  7515           jne loc_F5DB_0D30
-  F5DB:0D1B  a0fa11         mov al, byte ptr [0x11fa]
+  F5DB:0D1B  a0fa11         mov al, byte ptr [0x11fa]              ; signal_or_pressure
   F5DB:0D1E  2ae4           sub ah, ah
   F5DB:0D20  0ac0           or al, al
   F5DB:0D22  7406           je loc_F5DB_0D2A
@@ -13261,34 +13465,34 @@ sub_F5DB_0D04:
   F5DB:0D28  eb18           jmp loc_F5DB_0D42
 loc_F5DB_0D2A:
   F5DB:0D2A  0e             push cs
-  F5DB:0D2B  e87000         call sub_F5DB_0D9E
+  F5DB:0D2B  e87000         call draw_signal_name
   F5DB:0D2E  eb12           jmp loc_F5DB_0D42
 loc_F5DB_0D30:
-  F5DB:0D30  833efc1100     cmp word ptr [0x11fc], 0
+  F5DB:0D30  833efc1100     cmp word ptr [0x11fc], 0               ; signal_field_on
   F5DB:0D35  75f3           jne loc_F5DB_0D2A
-  F5DB:0D37  833ec81200     cmp word ptr [0x12c8], 0
+  F5DB:0D37  833ec81200     cmp word ptr [0x12c8], 0               ; pressure_field_on
   F5DB:0D3C  7404           je loc_F5DB_0D42
 loc_F5DB_0D3E:
   F5DB:0D3E  0e             push cs
-  F5DB:0D3F  e8fc00         call sub_F5DB_0E3E
+  F5DB:0D3F  e8fc00         call draw_pressure
 loc_F5DB_0D42:
   F5DB:0D42  1f             pop ds
   F5DB:0D43  5d             pop bp
   F5DB:0D44  cb             retf 
 
-; ---------------- sub_F5DB_0D45   linear F6AF5
+; ---------------- blank_signal_or_pressure   linear F6AF5
 ; called from F5DB:0D94
-sub_F5DB_0D45:
+blank_signal_or_pressure:
   F5DB:0D45  55             push bp
   F5DB:0D46  8bec           mov bp, sp
   F5DB:0D48  1e             push ds
   F5DB:0D49  b84000         mov ax, 0x40
   F5DB:0D4C  8ed8           mov ds, ax
-  F5DB:0D4E  ff364601       push word ptr [0x146]
+  F5DB:0D4E  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0D52  9a6809cbf4     lcall set_text_attribute
   F5DB:0D57  ff36f911       push word ptr [0x11f9]
   F5DB:0D5B  ff36f811       push word ptr [0x11f8]
-  F5DB:0D5F  b8e914         mov ax, 0x14e9                         ; '     '
+  F5DB:0D5F  b8e914         mov ax, 0x14e9                         ; blank_signal, '     '
   F5DB:0D62  1e             push ds
   F5DB:0D63  50             push ax
   F5DB:0D64  9a4808cbf4     lcall put_string
@@ -13297,55 +13501,56 @@ sub_F5DB_0D45:
   F5DB:0D6D  5d             pop bp
   F5DB:0D6E  cb             retf 
 
-; ---------------- sub_F5DB_0D6F   linear F6B1F
+; ---------------- choose_signal_or_pressure   linear F6B1F
+; by vacuum mode
 ; called from F5DB:0137
-sub_F5DB_0D6F:
+choose_signal_or_pressure:
   F5DB:0D6F  55             push bp
   F5DB:0D70  8bec           mov bp, sp
   F5DB:0D72  1e             push ds
   F5DB:0D73  b84000         mov ax, 0x40
   F5DB:0D76  8ed8           mov ds, ax
   F5DB:0D78  8a4606         mov al, byte ptr [bp + 6]
-  F5DB:0D7B  a2fa11         mov byte ptr [0x11fa], al
-  F5DB:0D7E  803e1c0e02     cmp byte ptr [0xe1c], 2
+  F5DB:0D7B  a2fa11         mov byte ptr [0x11fa], al              ; signal_or_pressure
+  F5DB:0D7E  803e1c0e02     cmp byte ptr [0xe1c], 2                ; last_field_choice
   F5DB:0D83  7516           jne loc_F5DB_0D9B
-  F5DB:0D85  833e480100     cmp word ptr [0x148], 0
+  F5DB:0D85  833e480100     cmp word ptr [0x148], 0                ; mode_reset
   F5DB:0D8A  750f           jne loc_F5DB_0D9B
-  F5DB:0D8C  833e0a0e01     cmp word ptr [0xe0a], 1
+  F5DB:0D8C  833e0a0e01     cmp word ptr [0xe0a], 1                ; last_field_shown
   F5DB:0D91  7508           jne loc_F5DB_0D9B
   F5DB:0D93  0e             push cs
-  F5DB:0D94  e8aeff         call sub_F5DB_0D45
+  F5DB:0D94  e8aeff         call blank_signal_or_pressure
   F5DB:0D97  0e             push cs
-  F5DB:0D98  e869ff         call sub_F5DB_0D04
+  F5DB:0D98  e869ff         call draw_signal_or_pressure
 loc_F5DB_0D9B:
   F5DB:0D9B  1f             pop ds
   F5DB:0D9C  5d             pop bp
   F5DB:0D9D  cb             retf 
 
-; ---------------- sub_F5DB_0D9E   linear F6B4E
+; ---------------- draw_signal_name   linear F6B4E
 ; called from F5DB:02A5, F5DB:0D2B
-sub_F5DB_0D9E:
+draw_signal_name:
   F5DB:0D9E  55             push bp
   F5DB:0D9F  8bec           mov bp, sp
   F5DB:0DA1  1e             push ds
   F5DB:0DA2  b84000         mov ax, 0x40
   F5DB:0DA5  8ed8           mov ds, ax
-  F5DB:0DA7  833efc1100     cmp word ptr [0x11fc], 0
+  F5DB:0DA7  833efc1100     cmp word ptr [0x11fc], 0               ; signal_field_on
   F5DB:0DAC  7437           je loc_F5DB_0DE5
-  F5DB:0DAE  803e021217     cmp byte ptr [0x1202], 0x17
+  F5DB:0DAE  803e021217     cmp byte ptr [0x1202], 0x17            ; signal_code
   F5DB:0DB3  7605           jbe loc_F5DB_0DBA
-  F5DB:0DB5  c606021217     mov byte ptr [0x1202], 0x17
+  F5DB:0DB5  c606021217     mov byte ptr [0x1202], 0x17            ; signal_code
 loc_F5DB_0DBA:
-  F5DB:0DBA  ff364601       push word ptr [0x146]
+  F5DB:0DBA  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0DBE  9a6809cbf4     lcall set_text_attribute
-  F5DB:0DC3  ff360512       push word ptr [0x1205]
-  F5DB:0DC7  ff360412       push word ptr [0x1204]
-  F5DB:0DCB  8a1e0212       mov bl, byte ptr [0x1202]
+  F5DB:0DC3  ff360512       push word ptr [0x1205]                 ; signal_row
+  F5DB:0DC7  ff360412       push word ptr [0x1204]                 ; signal_column
+  F5DB:0DCB  8a1e0212       mov bl, byte ptr [0x1202]              ; signal_code
   F5DB:0DCF  2aff           sub bh, bh
   F5DB:0DD1  d1e3           shl bx, 1
   F5DB:0DD3  d1e3           shl bx, 1
   F5DB:0DD5  ffb70a12       push word ptr [bx + 0x120a]
-  F5DB:0DD9  ffb70812       push word ptr [bx + 0x1208]
+  F5DB:0DD9  ffb70812       push word ptr [bx + 0x1208]            ; signal_names
   F5DB:0DDD  9a4808cbf4     lcall put_string
   F5DB:0DE2  83c40a         add sp, 0xa
 loc_F5DB_0DE5:
@@ -13353,19 +13558,19 @@ loc_F5DB_0DE5:
   F5DB:0DE6  5d             pop bp
   F5DB:0DE7  cb             retf 
 
-; ---------------- sub_F5DB_0DE8   linear F6B98
+; ---------------- set_signal   linear F6B98
 ; called from F5DB:00DD
-sub_F5DB_0DE8:
+set_signal:
   F5DB:0DE8  55             push bp
   F5DB:0DE9  8bec           mov bp, sp
   F5DB:0DEB  1e             push ds
   F5DB:0DEC  b84000         mov ax, 0x40
   F5DB:0DEF  8ed8           mov ds, ax
-  F5DB:0DF1  833e480100     cmp word ptr [0x148], 0
+  F5DB:0DF1  833e480100     cmp word ptr [0x148], 0                ; mode_reset
   F5DB:0DF6  8a4606         mov al, byte ptr [bp + 6]
   F5DB:0DF9  750b           jne loc_F5DB_0E06
-  F5DB:0DFB  a20212         mov byte ptr [0x1202], al
-  F5DB:0DFE  c70600120100   mov word ptr [0x1200], 1
+  F5DB:0DFB  a20212         mov byte ptr [0x1202], al              ; signal_code
+  F5DB:0DFE  c70600120100   mov word ptr [0x1200], 1               ; signal_new
   F5DB:0E04  eb03           jmp loc_F5DB_0E09
 loc_F5DB_0E06:
   F5DB:0E06  a20312         mov byte ptr [0x1203], al
@@ -13374,23 +13579,24 @@ loc_F5DB_0E09:
   F5DB:0E0A  5d             pop bp
   F5DB:0E0B  cb             retf 
 
-; ---------------- sub_F5DB_0E0C   linear F6BBC
+; ---------------- set_gain_filter   linear F6BBC
+; stored, not shown
 ; called from F5DB:00E6
-sub_F5DB_0E0C:
+set_gain_filter:
   F5DB:0E0C  55             push bp
   F5DB:0E0D  8bec           mov bp, sp
   F5DB:0E0F  1e             push ds
   F5DB:0E10  b84000         mov ax, 0x40
   F5DB:0E13  8ed8           mov ds, ax
   F5DB:0E15  8a4606         mov al, byte ptr [bp + 6]
-  F5DB:0E18  a20612         mov byte ptr [0x1206], al
+  F5DB:0E18  a20612         mov byte ptr [0x1206], al              ; gain_filter_value
   F5DB:0E1B  1f             pop ds
   F5DB:0E1C  5d             pop bp
   F5DB:0E1D  cb             retf 
 
-; ---------------- sub_F5DB_0E1E   linear F6BCE
+; ---------------- clear_signal   linear F6BCE
 ; called from F5DB:0449, F5DB:04E1
-sub_F5DB_0E1E:
+clear_signal:
   F5DB:0E1E  55             push bp
   F5DB:0E1F  8bec           mov bp, sp
   F5DB:0E21  1e             push ds
@@ -13399,34 +13605,35 @@ sub_F5DB_0E1E:
   F5DB:0E27  837e0600       cmp word ptr [bp + 6], 0
   F5DB:0E2B  7508           jne loc_F5DB_0E35
   F5DB:0E2D  a00312         mov al, byte ptr [0x1203]
-  F5DB:0E30  a20212         mov byte ptr [0x1202], al
+  F5DB:0E30  a20212         mov byte ptr [0x1202], al              ; signal_code
   F5DB:0E33  eb06           jmp loc_F5DB_0E3B
 loc_F5DB_0E35:
-  F5DB:0E35  a00212         mov al, byte ptr [0x1202]
+  F5DB:0E35  a00212         mov al, byte ptr [0x1202]              ; signal_code
   F5DB:0E38  a20312         mov byte ptr [0x1203], al
 loc_F5DB_0E3B:
   F5DB:0E3B  1f             pop ds
   F5DB:0E3C  5d             pop bp
   F5DB:0E3D  cb             retf 
 
-; ---------------- sub_F5DB_0E3E   linear F6BEE
+; ---------------- draw_pressure   linear F6BEE
+; in Pa, never more than 999
 ; called from F5DB:02CB, F5DB:0D3F
-sub_F5DB_0E3E:
+draw_pressure:
   F5DB:0E3E  55             push bp
   F5DB:0E3F  8bec           mov bp, sp
   F5DB:0E41  83ec1a         sub sp, 0x1a
   F5DB:0E44  1e             push ds
   F5DB:0E45  b84000         mov ax, 0x40
   F5DB:0E48  8ed8           mov ds, ax
-  F5DB:0E4A  833ec81200     cmp word ptr [0x12c8], 0
+  F5DB:0E4A  833ec81200     cmp word ptr [0x12c8], 0               ; pressure_field_on
   F5DB:0E4F  7503           jne loc_F5DB_0E54
   F5DB:0E51  e9ad00         jmp loc_F5DB_0F01
 loc_F5DB_0E54:
-  F5DB:0E54  813ece12e703   cmp word ptr [0x12ce], 0x3e7
+  F5DB:0E54  813ece12e703   cmp word ptr [0x12ce], 0x3e7           ; pressure_value
   F5DB:0E5A  7606           jbe loc_F5DB_0E62
-  F5DB:0E5C  c706ce12e703   mov word ptr [0x12ce], 0x3e7
+  F5DB:0E5C  c706ce12e703   mov word ptr [0x12ce], 0x3e7           ; pressure_value
 loc_F5DB_0E62:
-  F5DB:0E62  b8ef14         mov ax, 0x14ef                         ; '   '
+  F5DB:0E62  b8ef14         mov ax, 0x14ef                         ; blank_pressure, '   '
   F5DB:0E65  1e             push ds
   F5DB:0E66  50             push ax
   F5DB:0E67  8d46e8         lea ax, [bp - 0x18]
@@ -13434,14 +13641,14 @@ loc_F5DB_0E62:
   F5DB:0E6B  50             push ax
   F5DB:0E6C  9a5f00f7fa     lcall strcpy
   F5DB:0E71  83c408         add sp, 8
-  F5DB:0E74  833ece1200     cmp word ptr [0x12ce], 0
+  F5DB:0E74  833ece1200     cmp word ptr [0x12ce], 0               ; pressure_value
   F5DB:0E79  744c           je loc_F5DB_0EC7
   F5DB:0E7B  b80a00         mov ax, 0xa
   F5DB:0E7E  50             push ax
   F5DB:0E7F  8d46ec         lea ax, [bp - 0x14]
   F5DB:0E82  16             push ss
   F5DB:0E83  50             push ax
-  F5DB:0E84  ff36ce12       push word ptr [0x12ce]
+  F5DB:0E84  ff36ce12       push word ptr [0x12ce]                 ; pressure_value
   F5DB:0E88  9a2400f7fa     lcall itoa
   F5DB:0E8D  8d46ec         lea ax, [bp - 0x14]
   F5DB:0E90  16             push ss
@@ -13471,18 +13678,18 @@ loc_F5DB_0EBD:
   F5DB:0EBF  9a5f00f7fa     lcall strcpy
   F5DB:0EC4  83c414         add sp, 0x14
 loc_F5DB_0EC7:
-  F5DB:0EC7  ff364601       push word ptr [0x146]
+  F5DB:0EC7  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0ECB  9a6809cbf4     lcall set_text_attribute
-  F5DB:0ED0  ff36d312       push word ptr [0x12d3]
-  F5DB:0ED4  ff36d212       push word ptr [0x12d2]
+  F5DB:0ED0  ff36d312       push word ptr [0x12d3]                 ; pressure_row
+  F5DB:0ED4  ff36d212       push word ptr [0x12d2]                 ; pressure_column
   F5DB:0ED8  8d46e8         lea ax, [bp - 0x18]
   F5DB:0EDB  16             push ss
   F5DB:0EDC  50             push ax
   F5DB:0EDD  9a4808cbf4     lcall put_string
-  F5DB:0EE2  ff364601       push word ptr [0x146]
+  F5DB:0EE2  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0EE6  9a6809cbf4     lcall set_text_attribute
-  F5DB:0EEB  ff36d312       push word ptr [0x12d3]
-  F5DB:0EEF  a0d212         mov al, byte ptr [0x12d2]
+  F5DB:0EEB  ff36d312       push word ptr [0x12d3]                 ; pressure_row
+  F5DB:0EEF  a0d212         mov al, byte ptr [0x12d2]              ; pressure_column
   F5DB:0EF2  0403           add al, 3
   F5DB:0EF4  50             push ax
   F5DB:0EF5  b81a00         mov ax, 0x1a
@@ -13495,19 +13702,19 @@ loc_F5DB_0F01:
   F5DB:0F04  5d             pop bp
   F5DB:0F05  cb             retf 
 
-; ---------------- sub_F5DB_0F06   linear F6CB6
+; ---------------- set_pressure   linear F6CB6
 ; called from F5DB:00EF
-sub_F5DB_0F06:
+set_pressure:
   F5DB:0F06  55             push bp
   F5DB:0F07  8bec           mov bp, sp
   F5DB:0F09  1e             push ds
   F5DB:0F0A  b84000         mov ax, 0x40
   F5DB:0F0D  8ed8           mov ds, ax
-  F5DB:0F0F  833e480100     cmp word ptr [0x148], 0
+  F5DB:0F0F  833e480100     cmp word ptr [0x148], 0                ; mode_reset
   F5DB:0F14  8b4606         mov ax, word ptr [bp + 6]
   F5DB:0F17  750b           jne loc_F5DB_0F24
-  F5DB:0F19  a3ce12         mov word ptr [0x12ce], ax
-  F5DB:0F1C  c706cc120100   mov word ptr [0x12cc], 1
+  F5DB:0F19  a3ce12         mov word ptr [0x12ce], ax              ; pressure_value
+  F5DB:0F1C  c706cc120100   mov word ptr [0x12cc], 1               ; pressure_new
   F5DB:0F22  eb03           jmp loc_F5DB_0F27
 loc_F5DB_0F24:
   F5DB:0F24  a3d012         mov word ptr [0x12d0], ax
@@ -13516,9 +13723,9 @@ loc_F5DB_0F27:
   F5DB:0F28  5d             pop bp
   F5DB:0F29  cb             retf 
 
-; ---------------- sub_F5DB_0F2A   linear F6CDA
+; ---------------- clear_pressure   linear F6CDA
 ; called from F5DB:0453, F5DB:04E9
-sub_F5DB_0F2A:
+clear_pressure:
   F5DB:0F2A  55             push bp
   F5DB:0F2B  8bec           mov bp, sp
   F5DB:0F2D  1e             push ds
@@ -13527,19 +13734,20 @@ sub_F5DB_0F2A:
   F5DB:0F33  837e0600       cmp word ptr [bp + 6], 0
   F5DB:0F37  7508           jne loc_F5DB_0F41
   F5DB:0F39  a1d012         mov ax, word ptr [0x12d0]
-  F5DB:0F3C  a3ce12         mov word ptr [0x12ce], ax
+  F5DB:0F3C  a3ce12         mov word ptr [0x12ce], ax              ; pressure_value
   F5DB:0F3F  eb06           jmp loc_F5DB_0F47
 loc_F5DB_0F41:
-  F5DB:0F41  a1ce12         mov ax, word ptr [0x12ce]
+  F5DB:0F41  a1ce12         mov ax, word ptr [0x12ce]              ; pressure_value
   F5DB:0F44  a3d012         mov word ptr [0x12d0], ax
 loc_F5DB_0F47:
   F5DB:0F47  1f             pop ds
   F5DB:0F48  5d             pop bp
   F5DB:0F49  cb             retf 
 
-; ---------------- sub_F5DB_0F4A   linear F6CFA
+; ---------------- photo_text_show_label   linear F6CFA
+; shows a stored text in place of the values
 ; called from F5DB:0149
-sub_F5DB_0F4A:
+photo_text_show_label:
   F5DB:0F4A  55             push bp
   F5DB:0F4B  8bec           mov bp, sp
   F5DB:0F4D  1e             push ds
@@ -13547,17 +13755,17 @@ sub_F5DB_0F4A:
   F5DB:0F51  8ed8           mov ds, ax
   F5DB:0F53  c45e06         les bx, ptr [bp + 6]
   F5DB:0F56  268a07         mov al, byte ptr es:[bx]
-  F5DB:0F59  a25401         mov byte ptr [0x154], al
+  F5DB:0F59  a25401         mov byte ptr [0x154], al               ; accv_code
   F5DB:0F5C  c45e06         les bx, ptr [bp + 6]
   F5DB:0F5F  268a4701       mov al, byte ptr es:[bx + 1]
-  F5DB:0F63  a29803         mov byte ptr [0x398], al
+  F5DB:0F63  a29803         mov byte ptr [0x398], al               ; mag_code
   F5DB:0F66  8b4606         mov ax, word ptr [bp + 6]
   F5DB:0F69  8b5608         mov dx, word ptr [bp + 8]
   F5DB:0F6C  40             inc ax
   F5DB:0F6D  40             inc ax
   F5DB:0F6E  52             push dx
   F5DB:0F6F  50             push ax
-  F5DB:0F70  b8fe0d         mov ax, 0xdfe                          ; '0000'
+  F5DB:0F70  b8fe0d         mov ax, 0xdfe                          ; number_text, '0000'
   F5DB:0F73  1e             push ds
   F5DB:0F74  50             push ax
   F5DB:0F75  9a5f00f7fa     lcall strcpy
@@ -13566,7 +13774,7 @@ sub_F5DB_0F4A:
   F5DB:0F80  050700         add ax, 7
   F5DB:0F83  52             push dx
   F5DB:0F84  50             push ax
-  F5DB:0F85  b8240e         mov ax, 0xe24                          ; '          '
+  F5DB:0F85  b8240e         mov ax, 0xe24                          ; title_text, '          '
   F5DB:0F88  1e             push ds
   F5DB:0F89  50             push ax
   F5DB:0F8A  9a5f00f7fa     lcall strcpy
@@ -13575,7 +13783,7 @@ sub_F5DB_0F4A:
   F5DB:0F95  051200         add ax, 0x12
   F5DB:0F98  52             push dx
   F5DB:0F99  50             push ax
-  F5DB:0F9A  b8420e         mov ax, 0xe42                          ; '         '
+  F5DB:0F9A  b8420e         mov ax, 0xe42                          ; second_text, '         '
   F5DB:0F9D  1e             push ds
   F5DB:0F9E  50             push ax
   F5DB:0F9F  9a5f00f7fa     lcall strcpy
@@ -13587,7 +13795,7 @@ sub_F5DB_0F4A:
   F5DB:0FB2  268a4f1d       mov cl, byte ptr es:[bx + 0x1d]
   F5DB:0FB6  2aed           sub ch, ch
   F5DB:0FB8  0bc1           or ax, cx
-  F5DB:0FBA  a3c40e         mov word ptr [0xec4], ax
+  F5DB:0FBA  a3c40e         mov word ptr [0xec4], ax               ; wd_value
   F5DB:0FBD  c45e06         les bx, ptr [bp + 6]
   F5DB:0FC0  268a471e       mov al, byte ptr es:[bx + 0x1e]
   F5DB:0FC4  8ae0           mov ah, al
@@ -13596,10 +13804,10 @@ sub_F5DB_0F4A:
   F5DB:0FCB  268a4f1f       mov cl, byte ptr es:[bx + 0x1f]
   F5DB:0FCF  2aed           sub ch, ch
   F5DB:0FD1  0bc1           or ax, cx
-  F5DB:0FD3  a3d00e         mov word ptr [0xed0], ax
+  F5DB:0FD3  a3d00e         mov word ptr [0xed0], ax               ; cl_value
   F5DB:0FD6  c45e06         les bx, ptr [bp + 6]
   F5DB:0FD9  268a4720       mov al, byte ptr es:[bx + 0x20]
-  F5DB:0FDD  a20212         mov byte ptr [0x1202], al
+  F5DB:0FDD  a20212         mov byte ptr [0x1202], al              ; signal_code
   F5DB:0FE0  c45e06         les bx, ptr [bp + 6]
   F5DB:0FE3  268a4721       mov al, byte ptr es:[bx + 0x21]
   F5DB:0FE7  8ae0           mov ah, al
@@ -13608,51 +13816,52 @@ sub_F5DB_0F4A:
   F5DB:0FEE  268a4f22       mov cl, byte ptr es:[bx + 0x22]
   F5DB:0FF2  2aed           sub ch, ch
   F5DB:0FF4  0bc1           or ax, cx
-  F5DB:0FF6  a3ce12         mov word ptr [0x12ce], ax
-  F5DB:0FF9  ff364601       push word ptr [0x146]
+  F5DB:0FF6  a3ce12         mov word ptr [0x12ce], ax              ; pressure_value
+  F5DB:0FF9  ff364601       push word ptr [0x146]                  ; field_attribute
   F5DB:0FFD  9a6809cbf4     lcall set_text_attribute
-  F5DB:1002  ff364c01       push word ptr [0x14c]
-  F5DB:1006  ff364a01       push word ptr [0x14a]
-  F5DB:100A  b8f314         mov ax, 0x14f3                         ; '                                        '
+  F5DB:1002  ff364c01       push word ptr [0x14c]                  ; text_start_rows
+  F5DB:1006  ff364a01       push word ptr [0x14a]                  ; text_start_columns
+  F5DB:100A  b8f314         mov ax, 0x14f3                         ; blank_lines_4, '                                        '
   F5DB:100D  1e             push ds
   F5DB:100E  50             push ax
   F5DB:100F  9a4808cbf4     lcall put_string
-  F5DB:1014  a04c01         mov al, byte ptr [0x14c]
+  F5DB:1014  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:1017  40             inc ax
   F5DB:1018  50             push ax
-  F5DB:1019  ff364a01       push word ptr [0x14a]
+  F5DB:1019  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:101D  b81c15         mov ax, 0x151c                         ; '                                        '
   F5DB:1020  1e             push ds
   F5DB:1021  50             push ax
   F5DB:1022  9a4808cbf4     lcall put_string
-  F5DB:1027  a04c01         mov al, byte ptr [0x14c]
+  F5DB:1027  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:102A  40             inc ax
   F5DB:102B  40             inc ax
   F5DB:102C  50             push ax
-  F5DB:102D  ff364a01       push word ptr [0x14a]
+  F5DB:102D  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:1031  b84515         mov ax, 0x1545                         ; '                                        '
   F5DB:1034  1e             push ds
   F5DB:1035  50             push ax
   F5DB:1036  9a4808cbf4     lcall put_string
   F5DB:103B  83c432         add sp, 0x32
-  F5DB:103E  a04c01         mov al, byte ptr [0x14c]
+  F5DB:103E  a04c01         mov al, byte ptr [0x14c]               ; text_start_rows
   F5DB:1041  0403           add al, 3
   F5DB:1043  50             push ax
-  F5DB:1044  ff364a01       push word ptr [0x14a]
+  F5DB:1044  ff364a01       push word ptr [0x14a]                  ; text_start_columns
   F5DB:1048  b86e15         mov ax, 0x156e                         ; '                                        '
   F5DB:104B  1e             push ds
   F5DB:104C  50             push ax
   F5DB:104D  9a4808cbf4     lcall put_string
   F5DB:1052  83c408         add sp, 8
   F5DB:1055  0e             push cs
-  F5DB:1056  e899f4         call sub_F5DB_04F2
+  F5DB:1056  e899f4         call photo_text_draw_all
   F5DB:1059  1f             pop ds
   F5DB:105A  5d             pop bp
   F5DB:105B  cb             retf 
 
-; ---------------- sub_F5DB_105C   linear F6E0C
+; ---------------- photo_text_field_mask   linear F6E0C
+; which fields are drawn
 ; called from F5DB:0153
-sub_F5DB_105C:
+photo_text_field_mask:
   F5DB:105C  55             push bp
   F5DB:105D  8bec           mov bp, sp
   F5DB:105F  1e             push ds
@@ -13660,40 +13869,41 @@ sub_F5DB_105C:
   F5DB:1063  8ed8           mov ds, ax
   F5DB:1065  8b4606         mov ax, word ptr [bp + 6]
   F5DB:1068  250080         and ax, 0x8000
-  F5DB:106B  a34e01         mov word ptr [0x14e], ax
+  F5DB:106B  a34e01         mov word ptr [0x14e], ax               ; accv_field_on
   F5DB:106E  8b4606         mov ax, word ptr [bp + 6]
   F5DB:1071  250040         and ax, 0x4000
-  F5DB:1074  a39203         mov word ptr [0x392], ax
+  F5DB:1074  a39203         mov word ptr [0x392], ax               ; mag_field_on
   F5DB:1077  8b4606         mov ax, word ptr [bp + 6]
   F5DB:107A  250020         and ax, 0x2000
-  F5DB:107D  a3f80d         mov word ptr [0xdf8], ax
+  F5DB:107D  a3f80d         mov word ptr [0xdf8], ax               ; number_field_on
   F5DB:1080  8b4606         mov ax, word ptr [bp + 6]
   F5DB:1083  250010         and ax, 0x1000
-  F5DB:1086  a31e0e         mov word ptr [0xe1e], ax
+  F5DB:1086  a31e0e         mov word ptr [0xe1e], ax               ; title_field_on
   F5DB:1089  8b4606         mov ax, word ptr [bp + 6]
   F5DB:108C  250008         and ax, 0x800
-  F5DB:108F  a33c0e         mov word ptr [0xe3c], ax
+  F5DB:108F  a33c0e         mov word ptr [0xe3c], ax               ; second_field_on
   F5DB:1092  8b4606         mov ax, word ptr [bp + 6]
   F5DB:1095  250004         and ax, 0x400
-  F5DB:1098  a3be0e         mov word ptr [0xebe], ax
+  F5DB:1098  a3be0e         mov word ptr [0xebe], ax               ; wd_field_on
   F5DB:109B  8b4606         mov ax, word ptr [bp + 6]
   F5DB:109E  250002         and ax, 0x200
-  F5DB:10A1  a3ca0e         mov word ptr [0xeca], ax
+  F5DB:10A1  a3ca0e         mov word ptr [0xeca], ax               ; spot_field_on
   F5DB:10A4  8b4606         mov ax, word ptr [bp + 6]
   F5DB:10A7  250001         and ax, 0x100
-  F5DB:10AA  a3fc11         mov word ptr [0x11fc], ax
+  F5DB:10AA  a3fc11         mov word ptr [0x11fc], ax              ; signal_field_on
   F5DB:10AD  8b4606         mov ax, word ptr [bp + 6]
   F5DB:10B0  258000         and ax, 0x80
-  F5DB:10B3  a3c812         mov word ptr [0x12c8], ax
-  F5DB:10B6  833ec81201     cmp word ptr [0x12c8], 1
+  F5DB:10B3  a3c812         mov word ptr [0x12c8], ax              ; pressure_field_on
+  F5DB:10B6  833ec81201     cmp word ptr [0x12c8], 1               ; pressure_field_on
   F5DB:10BB  7506           jne loc_F5DB_10C3
-  F5DB:10BD  c706fc110000   mov word ptr [0x11fc], 0
+  F5DB:10BD  c706fc110000   mov word ptr [0x11fc], 0               ; signal_field_on
 loc_F5DB_10C3:
   F5DB:10C3  1f             pop ds
   F5DB:10C4  5d             pop bp
   F5DB:10C5  cb             retf 
 
 ; ---------------- meter_show   linear F6E76
+; shows the exposure meter on lines 16 and 17 hex
 ; called from F264:113A, F6E7:0099
 meter_show:
   F6E7:0006  55             push bp
@@ -13703,7 +13913,7 @@ meter_show:
   F6E7:000D  8ed8           mov ds, ax
   F6E7:000F  0e             push cs
   F6E7:0010  e88f01         call meter_save_text
-  F6E7:0013  c7069a150100   mov word ptr [0x159a], 1
+  F6E7:0013  c7069a150100   mov word ptr [0x159a], 1               ; meter_on
   F6E7:0019  b80100         mov ax, 1
   F6E7:001C  50             push ax
   F6E7:001D  9a6809cbf4     lcall set_text_attribute
@@ -13712,14 +13922,14 @@ meter_show:
   F6E7:0026  b00a           mov al, 0xa
   F6E7:0028  50             push ax
   F6E7:0029  ff36a415       push word ptr [0x15a4]
-  F6E7:002D  ff36a215       push word ptr [0x15a2]
+  F6E7:002D  ff36a215       push word ptr [0x15a2]                 ; meter_text_1_ptr
   F6E7:0031  9a4808cbf4     lcall put_string
   F6E7:0036  b81700         mov ax, 0x17
   F6E7:0039  50             push ax
   F6E7:003A  b00a           mov al, 0xa
   F6E7:003C  50             push ax
   F6E7:003D  ff36a815       push word ptr [0x15a8]
-  F6E7:0041  ff36a615       push word ptr [0x15a6]
+  F6E7:0041  ff36a615       push word ptr [0x15a6]                 ; meter_text_2_ptr
   F6E7:0045  9a4808cbf4     lcall put_string
   F6E7:004A  83c412         add sp, 0x12
   F6E7:004D  1f             pop ds
@@ -13727,6 +13937,7 @@ meter_show:
   F6E7:004F  cb             retf 
 
 ; ---------------- meter_hide   linear F6EC0
+; removes it and puts the old text back
 ; called from F264:1173, F6E7:00A6
 meter_hide:
   F6E7:0050  55             push bp
@@ -13736,45 +13947,46 @@ meter_hide:
   F6E7:0057  8ed8           mov ds, ax
   F6E7:0059  0e             push cs
   F6E7:005A  e89c01         call meter_restore_text
-  F6E7:005D  c7069a150000   mov word ptr [0x159a], 0
+  F6E7:005D  c7069a150000   mov word ptr [0x159a], 0               ; meter_on
   F6E7:0063  1f             pop ds
   F6E7:0064  5d             pop bp
   F6E7:0065  cb             retf 
 
-; ---------------- sub_F6E7_0066   linear F6ED6
+; ---------------- is_meter_on   linear F6ED6
 ; called from F0C4:09E9, F264:1127, F264:1169, F70C:193A
-sub_F6E7_0066:
+is_meter_on:
   F6E7:0066  55             push bp
   F6E7:0067  8bec           mov bp, sp
   F6E7:0069  1e             push ds
   F6E7:006A  b84000         mov ax, 0x40
   F6E7:006D  8ed8           mov ds, ax
-  F6E7:006F  a19a15         mov ax, word ptr [0x159a]
+  F6E7:006F  a19a15         mov ax, word ptr [0x159a]              ; meter_on
   F6E7:0072  1f             pop ds
   F6E7:0073  5d             pop bp
   F6E7:0074  cb             retf 
 
-; ---------------- sub_F6E7_0075   linear F6EE5
+; ---------------- meter_select   linear F6EE5
+; C2 02: exposure meter on or off
 ; called from F264:123E
-sub_F6E7_0075:
+meter_select:
   F6E7:0075  55             push bp
   F6E7:0076  8bec           mov bp, sp
   F6E7:0078  1e             push ds
   F6E7:0079  b84000         mov ax, 0x40
   F6E7:007C  8ed8           mov ds, ax
   F6E7:007E  8b4606         mov ax, word ptr [bp + 6]
-  F6E7:0081  a39815         mov word ptr [0x1598], ax
+  F6E7:0081  a39815         mov word ptr [0x1598], ax              ; meter_choice
   F6E7:0084  837e0601       cmp word ptr [bp + 6], 1
   F6E7:0088  7514           jne loc_F6E7_009E
-  F6E7:008A  833e9a1500     cmp word ptr [0x159a], 0
+  F6E7:008A  833e9a1500     cmp word ptr [0x159a], 0               ; meter_on
   F6E7:008F  7518           jne loc_F6E7_00A9
-  F6E7:0091  833e9c1501     cmp word ptr [0x159c], 1
+  F6E7:0091  833e9c1501     cmp word ptr [0x159c], 1               ; meter_allowed
   F6E7:0096  7511           jne loc_F6E7_00A9
   F6E7:0098  0e             push cs
   F6E7:0099  e86aff         call meter_show
   F6E7:009C  eb0b           jmp loc_F6E7_00A9
 loc_F6E7_009E:
-  F6E7:009E  833e9a1501     cmp word ptr [0x159a], 1
+  F6E7:009E  833e9a1501     cmp word ptr [0x159a], 1               ; meter_on
   F6E7:00A3  7504           jne loc_F6E7_00A9
   F6E7:00A5  0e             push cs
   F6E7:00A6  e8a7ff         call meter_hide
@@ -13783,47 +13995,50 @@ loc_F6E7_00A9:
   F6E7:00AA  5d             pop bp
   F6E7:00AB  cb             retf 
 
-; ---------------- sub_F6E7_00AC   linear F6F1C
+; ---------------- get_meter_choice   linear F6F1C
 ; called from F264:1130, F264:2153, F264:215F
-sub_F6E7_00AC:
+get_meter_choice:
   F6E7:00AC  55             push bp
   F6E7:00AD  8bec           mov bp, sp
   F6E7:00AF  1e             push ds
   F6E7:00B0  b84000         mov ax, 0x40
   F6E7:00B3  8ed8           mov ds, ax
-  F6E7:00B5  a19815         mov ax, word ptr [0x1598]
+  F6E7:00B5  a19815         mov ax, word ptr [0x1598]              ; meter_choice
   F6E7:00B8  1f             pop ds
   F6E7:00B9  5d             pop bp
   F6E7:00BA  cb             retf 
 
-; ---------------- sub_F6E7_00BB   linear F6F2B
+; ---------------- set_meter_allowed   linear F6F2B
+; scan modes 0 and 15 only
 ; called from F264:1120, F264:1162
-sub_F6E7_00BB:
+set_meter_allowed:
   F6E7:00BB  55             push bp
   F6E7:00BC  8bec           mov bp, sp
   F6E7:00BE  1e             push ds
   F6E7:00BF  b84000         mov ax, 0x40
   F6E7:00C2  8ed8           mov ds, ax
   F6E7:00C4  8b4606         mov ax, word ptr [bp + 6]
-  F6E7:00C7  a39c15         mov word ptr [0x159c], ax
+  F6E7:00C7  a39c15         mov word ptr [0x159c], ax              ; meter_allowed
   F6E7:00CA  1f             pop ds
   F6E7:00CB  5d             pop bp
   F6E7:00CC  cb             retf 
 
-; ---------------- sub_F6E7_00CD   linear F6F3D
+; ---------------- get_meter_allowed_unused   linear F6F3D
+; never used
 ; called from nowhere directly
-sub_F6E7_00CD:
+get_meter_allowed_unused:
   F6E7:00CD  55             push bp
   F6E7:00CE  8bec           mov bp, sp
   F6E7:00D0  1e             push ds
   F6E7:00D1  b84000         mov ax, 0x40
   F6E7:00D4  8ed8           mov ds, ax
-  F6E7:00D6  a19c15         mov ax, word ptr [0x159c]
+  F6E7:00D6  a19c15         mov ax, word ptr [0x159c]              ; meter_allowed
   F6E7:00D9  1f             pop ds
   F6E7:00DA  5d             pop bp
   F6E7:00DB  cb             retf 
 
 ; ---------------- msg_61_meter_bars   linear F6F4C
+; two marks, -8 to +8
 ; called from F0C4:09FC, F70C:1950
 msg_61_meter_bars:
   F6E7:00DC  55             push bp
@@ -13857,10 +14072,10 @@ loc_F6E7_0111:
   F6E7:0114  50             push ax
   F6E7:0115  9a6809cbf4     lcall set_text_attribute
   F6E7:011A  8a4606         mov al, byte ptr [bp + 6]
-  F6E7:011D  a29e15         mov byte ptr [0x159e], al
+  F6E7:011D  a29e15         mov byte ptr [0x159e], al              ; meter_contrast
   F6E7:0120  8a4608         mov al, byte ptr [bp + 8]
-  F6E7:0123  a29f15         mov byte ptr [0x159f], al
-  F6E7:0126  803ea01515     cmp byte ptr [0x15a0], 0x15
+  F6E7:0123  a29f15         mov byte ptr [0x159f], al              ; meter_brightness
+  F6E7:0126  803ea01515     cmp byte ptr [0x15a0], 0x15            ; meter_mark_column_1
   F6E7:012B  7506           jne loc_F6E7_0133
   F6E7:012D  c646ff2b       mov byte ptr [bp - 1], 0x2b
   F6E7:0131  eb04           jmp loc_F6E7_0137
@@ -13869,10 +14084,10 @@ loc_F6E7_0133:
 loc_F6E7_0137:
   F6E7:0137  b81600         mov ax, 0x16
   F6E7:013A  50             push ax
-  F6E7:013B  ff36a015       push word ptr [0x15a0]
+  F6E7:013B  ff36a015       push word ptr [0x15a0]                 ; meter_mark_column_1
   F6E7:013F  ff76ff         push word ptr [bp - 1]
   F6E7:0142  9af407cbf4     lcall put_char_attr
-  F6E7:0147  803ea11515     cmp byte ptr [0x15a1], 0x15
+  F6E7:0147  803ea11515     cmp byte ptr [0x15a1], 0x15            ; meter_mark_column_2
   F6E7:014C  7506           jne loc_F6E7_0154
   F6E7:014E  c646ff2b       mov byte ptr [bp - 1], 0x2b
   F6E7:0152  eb04           jmp loc_F6E7_0158
@@ -13881,24 +14096,24 @@ loc_F6E7_0154:
 loc_F6E7_0158:
   F6E7:0158  b81700         mov ax, 0x17
   F6E7:015B  50             push ax
-  F6E7:015C  ff36a115       push word ptr [0x15a1]
+  F6E7:015C  ff36a115       push word ptr [0x15a1]                 ; meter_mark_column_2
   F6E7:0160  ff76ff         push word ptr [bp - 1]
   F6E7:0163  9af407cbf4     lcall put_char_attr
-  F6E7:0168  a09e15         mov al, byte ptr [0x159e]
+  F6E7:0168  a09e15         mov al, byte ptr [0x159e]              ; meter_contrast
   F6E7:016B  0415           add al, 0x15
-  F6E7:016D  a2a015         mov byte ptr [0x15a0], al
+  F6E7:016D  a2a015         mov byte ptr [0x15a0], al              ; meter_mark_column_1
   F6E7:0170  b81600         mov ax, 0x16
   F6E7:0173  50             push ax
-  F6E7:0174  ff36a015       push word ptr [0x15a0]
+  F6E7:0174  ff36a015       push word ptr [0x15a0]                 ; meter_mark_column_1
   F6E7:0178  b81b00         mov ax, 0x1b
   F6E7:017B  50             push ax
   F6E7:017C  9af407cbf4     lcall put_char_attr
-  F6E7:0181  a09f15         mov al, byte ptr [0x159f]
+  F6E7:0181  a09f15         mov al, byte ptr [0x159f]              ; meter_brightness
   F6E7:0184  0415           add al, 0x15
-  F6E7:0186  a2a115         mov byte ptr [0x15a1], al
+  F6E7:0186  a2a115         mov byte ptr [0x15a1], al              ; meter_mark_column_2
   F6E7:0189  b81700         mov ax, 0x17
   F6E7:018C  50             push ax
-  F6E7:018D  ff36a115       push word ptr [0x15a1]
+  F6E7:018D  ff36a115       push word ptr [0x15a1]                 ; meter_mark_column_2
   F6E7:0191  b81b00         mov ax, 0x1b
   F6E7:0194  50             push ax
   F6E7:0195  9af407cbf4     lcall put_char_attr
@@ -13910,6 +14125,7 @@ loc_F6E7_019D:
   F6E7:01A1  cb             retf 
 
 ; ---------------- meter_save_text   linear F7012
+; characters under the meter into memory
 ; called from F6E7:0010
 meter_save_text:
   F6E7:01A2  55             push bp
@@ -13933,7 +14149,7 @@ loc_F6E7_01C8:
   F6E7:01D2  8bd9           mov bx, cx
   F6E7:01D4  268a07         mov al, byte ptr es:[bx]
   F6E7:01D7  8b5efe         mov bx, word ptr [bp - 2]
-  F6E7:01DA  8887202a       mov byte ptr [bx + 0x2a20], al
+  F6E7:01DA  8887202a       mov byte ptr [bx + 0x2a20], al         ; meter_saved_text
   F6E7:01DE  ff46fe         inc word ptr [bp - 2]
 loc_F6E7_01E1:
   F6E7:01E1  817efe8006     cmp word ptr [bp - 2], 0x680
@@ -13948,6 +14164,7 @@ loc_F6E7_01E1:
   F6E7:01F8  cb             retf 
 
 ; ---------------- meter_restore_text   linear F7069
+; and back
 ; called from F6E7:005A
 meter_restore_text:
   F6E7:01F9  55             push bp
@@ -13965,7 +14182,7 @@ meter_restore_text:
   F6E7:021D  eb19           jmp loc_F6E7_0238
 loc_F6E7_021F:
   F6E7:021F  8b5efe         mov bx, word ptr [bp - 2]
-  F6E7:0222  8a87202a       mov al, byte ptr [bx + 0x2a20]
+  F6E7:0222  8a87202a       mov al, byte ptr [bx + 0x2a20]         ; meter_saved_text
   F6E7:0226  c45efa         les bx, ptr [bp - 6]
   F6E7:0229  8bcb           mov cx, bx
   F6E7:022B  8cc3           mov bx, es
@@ -13985,56 +14202,59 @@ loc_F6E7_0238:
   F6E7:024E  5d             pop bp
   F6E7:024F  cb             retf 
 
-; ---------------- sub_F70C_0000   linear F70C0
+; ---------------- set_pc_alive   linear F70C0
+; 1 = the PC has read since the last check
 ; called from F264:0103, F264:265E, F70C:0191, F8F3:00E4
-sub_F70C_0000:
+set_pc_alive:
   F70C:0000  55             push bp
   F70C:0001  8bec           mov bp, sp
   F70C:0003  1e             push ds
   F70C:0004  b84000         mov ax, 0x40
   F70C:0007  8ed8           mov ds, ax
   F70C:0009  8b4606         mov ax, word ptr [bp + 6]
-  F70C:000C  a3a030         mov word ptr [0x30a0], ax
+  F70C:000C  a3a030         mov word ptr [0x30a0], ax              ; pc_alive
   F70C:000F  1f             pop ds
   F70C:0010  5d             pop bp
   F70C:0011  cb             retf 
 
-; ---------------- sub_F70C_0012   linear F70D2
+; ---------------- get_pc_alive   linear F70D2
 ; called from F264:2627, F264:2651
-sub_F70C_0012:
+get_pc_alive:
   F70C:0012  55             push bp
   F70C:0013  8bec           mov bp, sp
   F70C:0015  1e             push ds
   F70C:0016  b84000         mov ax, 0x40
   F70C:0019  8ed8           mov ds, ax
-  F70C:001B  a1a030         mov ax, word ptr [0x30a0]
+  F70C:001B  a1a030         mov ax, word ptr [0x30a0]              ; pc_alive
   F70C:001E  1f             pop ds
   F70C:001F  5d             pop bp
   F70C:0020  cb             retf 
 
-; ---------------- sub_F70C_0021   linear F70E1
+; ---------------- set_reg_C1_VideoPrinter   linear F70E1
+; from port 150 bit 0
 ; called from F264:153D
-sub_F70C_0021:
+set_reg_C1_VideoPrinter:
   F70C:0021  55             push bp
   F70C:0022  8bec           mov bp, sp
   F70C:0024  1e             push ds
   F70C:0025  b84000         mov ax, 0x40
   F70C:0028  8ed8           mov ds, ax
   F70C:002A  8b4606         mov ax, word ptr [bp + 6]
-  F70C:002D  3b06c84d       cmp ax, word ptr [0x4dc8]
+  F70C:002D  3b06c84d       cmp ax, word ptr [0x4dc8]              ; reg_C1_value
   F70C:0031  740f           je loc_F70C_0042
-  F70C:0033  c606c64d01     mov byte ptr [0x4dc6], 1
+  F70C:0033  c606c64d01     mov byte ptr [0x4dc6], 1               ; reg_C1_new
   F70C:0038  8b4606         mov ax, word ptr [bp + 6]
-  F70C:003B  a3c84d         mov word ptr [0x4dc8], ax
+  F70C:003B  a3c84d         mov word ptr [0x4dc8], ax              ; reg_C1_value
   F70C:003E  b80100         mov ax, 1
   F70C:0041  a92bc0         test ax, 0xc02b                        ; loc_F70C_0042 is inside: sub ax, ax
   F70C:0044  1f             pop ds
   F70C:0045  5d             pop bp
   F70C:0046  cb             retf 
 
-; ---------------- sub_F70C_0047   linear F7107
+; ---------------- msg_40_ht   linear F7107
+; register 10
 ; called from F70C:17BA
-sub_F70C_0047:
+msg_40_ht:
   F70C:0047  55             push bp
   F70C:0048  8bec           mov bp, sp
   F70C:004A  1e             push ds
@@ -14062,7 +14282,7 @@ loc_F70C_0072:
   F70C:007B  d1f8           sar ax, 1
   F70C:007D  d1f8           sar ax, 1
   F70C:007F  50             push ax
-  F70C:0080  9a740175f9     lcall sub_F975_0174
+  F70C:0080  9a740175f9     lcall set_reg_10_HT
   F70C:0085  44             inc sp
   F70C:0086  44             inc sp
 loc_F70C_0087:
@@ -14070,9 +14290,10 @@ loc_F70C_0087:
   F70C:0088  5d             pop bp
   F70C:0089  cb             retf 
 
-; ---------------- sub_F70C_008A   linear F714A
+; ---------------- msg_41_gun_alignment   linear F714A
+; registers 93, 97, 98
 ; called from F70C:17C5
-sub_F70C_008A:
+msg_41_gun_alignment:
   F70C:008A  55             push bp
   F70C:008B  8bec           mov bp, sp
   F70C:008D  1e             push ds
@@ -14116,7 +14337,7 @@ loc_F70C_00E4:
   F70C:00E4  d1f8           sar ax, 1
   F70C:00E6  d1f8           sar ax, 1
   F70C:00E8  50             push ax
-  F70C:00E9  9a1d0775f9     lcall sub_F975_071D
+  F70C:00E9  9a1d0775f9     lcall set_reg_93_AGC
   F70C:00EE  eb51           jmp loc_F70C_0141
 loc_F70C_00F0:
   F70C:00F0  9a1e0100f0     lcall is_5900_family
@@ -14136,7 +14357,7 @@ loc_F70C_0105:
   F70C:0118  d1f8           sar ax, 1
   F70C:011A  d1f8           sar ax, 1
   F70C:011C  50             push ax
-  F70C:011D  9a390775f9     lcall sub_F975_0739
+  F70C:011D  9a390775f9     lcall set_reg_97_AFS
   F70C:0122  eb1d           jmp loc_F70C_0141
 loc_F70C_0124:
   F70C:0124  9a1e0100f0     lcall is_5900_family
@@ -14148,7 +14369,7 @@ loc_F70C_0124:
   F70C:0137  d1f8           sar ax, 1
   F70C:0139  d1f8           sar ax, 1
   F70C:013B  50             push ax
-  F70C:013C  9a550775f9     lcall sub_F975_0755
+  F70C:013C  9a550775f9     lcall set_reg_98_AGA
 loc_F70C_0141:
   F70C:0141  44             inc sp
   F70C:0142  44             inc sp
@@ -14159,6 +14380,7 @@ loc_F70C_0143:
   F70C:0146  cb             retf 
 
 ; ---------------- msg_42_evac_request   linear F7207
+; registers F6, FB. 4280 starts the 0.5 s wait
 ; called from F70C:17D0
 msg_42_evac_request:
   F70C:0147  55             push bp
@@ -14177,32 +14399,33 @@ msg_42_evac_request:
   F70C:0163  741f           je loc_F70C_0184
   F70C:0165  eb30           jmp loc_F70C_0197
 loc_F70C_0167:
-  F70C:0167  c6066e4e01     mov byte ptr [0x4e6e], 1
+  F70C:0167  c6066e4e01     mov byte ptr [0x4e6e], 1               ; reg_F6_new
   F70C:016C  c45e06         les bx, ptr [bp + 6]
   F70C:016F  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0173  250f00         and ax, 0xf
   F70C:0176  d1f8           sar ax, 1
   F70C:0178  d1f8           sar ax, 1
-  F70C:017A  a3704e         mov word ptr [0x4e70], ax
+  F70C:017A  a3704e         mov word ptr [0x4e70], ax              ; reg_F6_value
   F70C:017D  9abc2564f2     lcall mark_something_new
   F70C:0182  eb13           jmp loc_F70C_0197
 loc_F70C_0184:
   F70C:0184  b80100         mov ax, 1
   F70C:0187  50             push ax
-  F70C:0188  9a0d00f3f8     lcall sub_F8F3_000D
+  F70C:0188  9a0d00f3f8     lcall set_pc_was_silent
   F70C:018D  2bc0           sub ax, ax
   F70C:018F  50             push ax
   F70C:0190  0e             push cs
-  F70C:0191  e86cfe         call sub_F70C_0000
+  F70C:0191  e86cfe         call set_pc_alive
   F70C:0194  83c404         add sp, 4
 loc_F70C_0197:
   F70C:0197  1f             pop ds
   F70C:0198  5d             pop bp
   F70C:0199  cb             retf 
 
-; ---------------- sub_F70C_019A   linear F725A
+; ---------------- msg_43_vent   linear F725A
+; register F7, vent mode 0E
 ; called from F70C:17DB
-sub_F70C_019A:
+msg_43_vent:
   F70C:019A  55             push bp
   F70C:019B  8bec           mov bp, sp
   F70C:019D  1e             push ds
@@ -14231,18 +14454,18 @@ loc_F70C_01C6:
   F70C:01D0  d1f8           sar ax, 1
   F70C:01D2  d1f8           sar ax, 1
   F70C:01D4  50             push ax
-  F70C:01D5  9a580175f9     lcall sub_F975_0158
+  F70C:01D5  9a580175f9     lcall set_reg_0E_VentMode
   F70C:01DA  44             inc sp
   F70C:01DB  44             inc sp
   F70C:01DC  eb4b           jmp loc_F70C_0229
 loc_F70C_01DE:
-  F70C:01DE  c606724e01     mov byte ptr [0x4e72], 1
+  F70C:01DE  c606724e01     mov byte ptr [0x4e72], 1               ; reg_F7_new
   F70C:01E3  c45e06         les bx, ptr [bp + 6]
   F70C:01E6  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:01EA  250f00         and ax, 0xf
   F70C:01ED  d1f8           sar ax, 1
   F70C:01EF  d1f8           sar ax, 1
-  F70C:01F1  a3744e         mov word ptr [0x4e74], ax
+  F70C:01F1  a3744e         mov word ptr [0x4e74], ax              ; reg_F7_value
   F70C:01F4  9abc2564f2     lcall mark_something_new
   F70C:01F9  eb2e           jmp loc_F70C_0229
 loc_F70C_01FB:
@@ -14259,7 +14482,7 @@ loc_F70C_020E:
   F70C:0216  7511           jne loc_F70C_0229
   F70C:0218  b80600         mov ax, 6
   F70C:021B  50             push ax
-  F70C:021C  b8d415         mov ax, 0x15d4
+  F70C:021C  b8d415         mov ax, 0x15d4                         ; link_text_1
 loc_F70C_021F:
   F70C:021F  1e             push ds
   F70C:0220  50             push ax
@@ -14271,6 +14494,7 @@ loc_F70C_0229:
   F70C:022B  cb             retf 
 
 ; ---------------- msg_44_vacuum_mode   linear F72EC
+; register 00, F8
 ; called from F70C:17E6
 msg_44_vacuum_mode:
   F70C:022C  55             push bp
@@ -14301,27 +14525,28 @@ loc_F70C_0258:
   F70C:0261  d1f8           sar ax, 1
   F70C:0263  d1f8           sar ax, 1
   F70C:0265  50             push ax
-  F70C:0266  9aa40075f9     lcall sub_F975_00A4
+  F70C:0266  9aa40075f9     lcall set_vacuum_mode
   F70C:026B  44             inc sp
   F70C:026C  44             inc sp
   F70C:026D  eb1b           jmp loc_F70C_028A
 loc_F70C_026F:
-  F70C:026F  c606764e01     mov byte ptr [0x4e76], 1
+  F70C:026F  c606764e01     mov byte ptr [0x4e76], 1               ; reg_F8_new
   F70C:0274  c45e06         les bx, ptr [bp + 6]
   F70C:0277  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:027B  250f00         and ax, 0xf
   F70C:027E  d1f8           sar ax, 1
   F70C:0280  d1f8           sar ax, 1
-  F70C:0282  a3784e         mov word ptr [0x4e78], ax
+  F70C:0282  a3784e         mov word ptr [0x4e78], ax              ; reg_F8_value
   F70C:0285  9abc2564f2     lcall mark_something_new
 loc_F70C_028A:
   F70C:028A  1f             pop ds
   F70C:028B  5d             pop bp
   F70C:028C  cb             retf 
 
-; ---------------- sub_F70C_028D   linear F734D
+; ---------------- msg_45_airlock_pump   linear F734D
+; register F9
 ; called from F70C:17F1
-sub_F70C_028D:
+msg_45_airlock_pump:
   F70C:028D  55             push bp
   F70C:028E  8bec           mov bp, sp
   F70C:0290  1e             push ds
@@ -14335,22 +14560,23 @@ sub_F70C_028D:
   F70C:02A3  3cf4           cmp al, 0xf4
   F70C:02A5  751b           jne loc_F70C_02C2
 loc_F70C_02A7:
-  F70C:02A7  c6067a4e01     mov byte ptr [0x4e7a], 1
+  F70C:02A7  c6067a4e01     mov byte ptr [0x4e7a], 1               ; reg_F9_new
   F70C:02AC  c45e06         les bx, ptr [bp + 6]
   F70C:02AF  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:02B3  250f00         and ax, 0xf
   F70C:02B6  d1f8           sar ax, 1
   F70C:02B8  d1f8           sar ax, 1
-  F70C:02BA  a37c4e         mov word ptr [0x4e7c], ax
+  F70C:02BA  a37c4e         mov word ptr [0x4e7c], ax              ; reg_F9_value
   F70C:02BD  9abc2564f2     lcall mark_something_new
 loc_F70C_02C2:
   F70C:02C2  1f             pop ds
   F70C:02C3  5d             pop bp
   F70C:02C4  cb             retf 
 
-; ---------------- sub_F70C_02C5   linear F7385
+; ---------------- msg_46_airlock_vent   linear F7385
+; register FA
 ; called from F70C:17FD
-sub_F70C_02C5:
+msg_46_airlock_vent:
   F70C:02C5  55             push bp
   F70C:02C6  8bec           mov bp, sp
   F70C:02C8  1e             push ds
@@ -14364,22 +14590,23 @@ sub_F70C_02C5:
   F70C:02DB  3cf4           cmp al, 0xf4
   F70C:02DD  751b           jne loc_F70C_02FA
 loc_F70C_02DF:
-  F70C:02DF  c6067e4e01     mov byte ptr [0x4e7e], 1
+  F70C:02DF  c6067e4e01     mov byte ptr [0x4e7e], 1               ; reg_FA_new
   F70C:02E4  c45e06         les bx, ptr [bp + 6]
   F70C:02E7  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:02EB  250f00         and ax, 0xf
   F70C:02EE  d1f8           sar ax, 1
   F70C:02F0  d1f8           sar ax, 1
-  F70C:02F2  a3804e         mov word ptr [0x4e80], ax
+  F70C:02F2  a3804e         mov word ptr [0x4e80], ax              ; reg_FA_value
   F70C:02F5  9abc2564f2     lcall mark_something_new
 loc_F70C_02FA:
   F70C:02FA  1f             pop ds
   F70C:02FB  5d             pop bp
   F70C:02FC  cb             retf 
 
-; ---------------- sub_F70C_02FD   linear F73BD
+; ---------------- msg_47_blank   linear F73BD
+; register 24
 ; called from F70C:1809
-sub_F70C_02FD:
+msg_47_blank:
   F70C:02FD  55             push bp
   F70C:02FE  8bec           mov bp, sp
   F70C:0300  1e             push ds
@@ -14407,7 +14634,7 @@ loc_F70C_0328:
   F70C:0331  d1f8           sar ax, 1
   F70C:0333  d1f8           sar ax, 1
   F70C:0335  50             push ax
-  F70C:0336  9af10275f9     lcall sub_F975_02F1
+  F70C:0336  9af10275f9     lcall set_reg_24_BeamBlank
   F70C:033B  44             inc sp
   F70C:033C  44             inc sp
 loc_F70C_033D:
@@ -14415,9 +14642,10 @@ loc_F70C_033D:
   F70C:033E  5d             pop bp
   F70C:033F  cb             retf 
 
-; ---------------- sub_F70C_0340   linear F7400
+; ---------------- msg_48_lens_reset   linear F7400
+; register 34
 ; called from F70C:1815
-sub_F70C_0340:
+msg_48_lens_reset:
   F70C:0340  55             push bp
   F70C:0341  8bec           mov bp, sp
   F70C:0343  1e             push ds
@@ -14452,7 +14680,7 @@ loc_F70C_0381:
   F70C:0381  d1f8           sar ax, 1
   F70C:0383  d1f8           sar ax, 1
   F70C:0385  50             push ax
-  F70C:0386  9a020475f9     lcall sub_F975_0402
+  F70C:0386  9a020475f9     lcall set_reg_34_OLCL_RESET
   F70C:038B  44             inc sp
   F70C:038C  44             inc sp
 loc_F70C_038D:
@@ -14460,9 +14688,10 @@ loc_F70C_038D:
   F70C:038E  5d             pop bp
   F70C:038F  cb             retf 
 
-; ---------------- sub_F70C_0390   linear F7450
+; ---------------- msg_49_focus_wobbler   linear F7450
+; register 37
 ; called from F70C:1821
-sub_F70C_0390:
+msg_49_focus_wobbler:
   F70C:0390  55             push bp
   F70C:0391  8bec           mov bp, sp
   F70C:0393  1e             push ds
@@ -14490,7 +14719,7 @@ loc_F70C_03BB:
   F70C:03C4  d1f8           sar ax, 1
   F70C:03C6  d1f8           sar ax, 1
   F70C:03C8  50             push ax
-  F70C:03C9  9a1e0475f9     lcall sub_F975_041E
+  F70C:03C9  9a1e0475f9     lcall set_reg_37_OLWobb
   F70C:03CE  44             inc sp
   F70C:03CF  44             inc sp
 loc_F70C_03D0:
@@ -14498,9 +14727,10 @@ loc_F70C_03D0:
   F70C:03D1  5d             pop bp
   F70C:03D2  cb             retf 
 
-; ---------------- sub_F70C_03D3   linear F7493
+; ---------------- msg_4A_dynamic_focus   linear F7493
+; register 36
 ; called from F70C:182D
-sub_F70C_03D3:
+msg_4A_dynamic_focus:
   F70C:03D3  55             push bp
   F70C:03D4  8bec           mov bp, sp
   F70C:03D6  1e             push ds
@@ -14528,7 +14758,7 @@ loc_F70C_03FE:
   F70C:0407  d1f8           sar ax, 1
   F70C:0409  d1f8           sar ax, 1
   F70C:040B  50             push ax
-  F70C:040C  9a3a0475f9     lcall sub_F975_043A
+  F70C:040C  9a3a0475f9     lcall set_reg_36_DFC
   F70C:0411  44             inc sp
   F70C:0412  44             inc sp
 loc_F70C_0413:
@@ -14536,9 +14766,10 @@ loc_F70C_0413:
   F70C:0414  5d             pop bp
   F70C:0415  cb             retf 
 
-; ---------------- sub_F70C_0416   linear F74D6
+; ---------------- msg_4B_scan_mode   linear F74D6
+; register 51
 ; called from F70C:1839
-sub_F70C_0416:
+msg_4B_scan_mode:
   F70C:0416  55             push bp
   F70C:0417  8bec           mov bp, sp
   F70C:0419  1e             push ds
@@ -14549,11 +14780,11 @@ sub_F70C_0416:
   F70C:0426  25f000         and ax, 0xf0
   F70C:0429  3d8000         cmp ax, 0x80
   F70C:042C  7519           jne loc_F70C_0447
-  F70C:042E  c606164d01     mov byte ptr [0x4d16], 1
+  F70C:042E  c606164d01     mov byte ptr [0x4d16], 1               ; reg_51_new
   F70C:0433  c45e06         les bx, ptr [bp + 6]
   F70C:0436  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:043A  250f00         and ax, 0xf
-  F70C:043D  a3184d         mov word ptr [0x4d18], ax
+  F70C:043D  a3184d         mov word ptr [0x4d18], ax              ; reg_51_value
   F70C:0440  9abc2564f2     lcall mark_something_new
   F70C:0445  eb08           jmp loc_F70C_044F
 loc_F70C_0447:
@@ -14564,9 +14795,10 @@ loc_F70C_044F:
   F70C:0450  5d             pop bp
   F70C:0451  cb             retf 
 
-; ---------------- sub_F70C_0452   linear F7512
+; ---------------- msg_4D_focus_coil_sweep   linear F7512
+; register 71
 ; called from F70C:1845
-sub_F70C_0452:
+msg_4D_focus_coil_sweep:
   F70C:0452  55             push bp
   F70C:0453  8bec           mov bp, sp
   F70C:0455  1e             push ds
@@ -14588,22 +14820,23 @@ sub_F70C_0452:
   F70C:0479  .dw loc_F70C_047D   ; 4
   F753B  .data eb 1a                                            ..
 loc_F70C_047D:
-  F70C:047D  c6063e4d01     mov byte ptr [0x4d3e], 1
+  F70C:047D  c6063e4d01     mov byte ptr [0x4d3e], 1               ; reg_71_new
   F70C:0482  c45e06         les bx, ptr [bp + 6]
   F70C:0485  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0489  2ae4           sub ah, ah
   F70C:048B  d1f8           sar ax, 1
   F70C:048D  d1f8           sar ax, 1
-  F70C:048F  a3404d         mov word ptr [0x4d40], ax
+  F70C:048F  a3404d         mov word ptr [0x4d40], ax              ; reg_71_value
   F70C:0492  9abc2564f2     lcall mark_something_new
 loc_F70C_0497:
   F70C:0497  1f             pop ds
   F70C:0498  5d             pop bp
   F70C:0499  cb             retf 
 
-; ---------------- sub_F70C_049A   linear F755A
+; ---------------- msg_4E   linear F755A
+; accepted, no effect
 ; called from F70C:1851
-sub_F70C_049A:
+msg_4E:
   F70C:049A  55             push bp
   F70C:049B  8bec           mov bp, sp
   F70C:049D  1e             push ds
@@ -14631,7 +14864,7 @@ loc_F70C_04C5:
   F70C:04CE  d1f8           sar ax, 1
   F70C:04D0  d1f8           sar ax, 1
   F70C:04D2  50             push ax
-  F70C:04D3  9aa50575f9     lcall sub_F975_05A5
+  F70C:04D3  9aa50575f9     lcall msg_4E_empty
   F70C:04D8  44             inc sp
   F70C:04D9  44             inc sp
 loc_F70C_04DA:
@@ -14639,9 +14872,10 @@ loc_F70C_04DA:
   F70C:04DB  5d             pop bp
   F70C:04DC  cb             retf 
 
-; ---------------- sub_F70C_04DD   linear F759D
+; ---------------- msg_4F_signal   linear F759D
+; register 82
 ; called from F70C:185D
-sub_F70C_04DD:
+msg_4F_signal:
   F70C:04DD  55             push bp
   F70C:04DE  8bec           mov bp, sp
   F70C:04E0  1e             push ds
@@ -14658,9 +14892,10 @@ sub_F70C_04DD:
   F70C:04F9  5d             pop bp
   F70C:04FA  cb             retf 
 
-; ---------------- sub_F70C_04FB   linear F75BB
+; ---------------- msg_50_shadow   linear F75BB
+; register 83
 ; called from F70C:1869
-sub_F70C_04FB:
+msg_50_shadow:
   F70C:04FB  55             push bp
   F70C:04FC  8bec           mov bp, sp
   F70C:04FE  1e             push ds
@@ -14682,13 +14917,13 @@ sub_F70C_04FB:
   F70C:0522  .dw loc_F70C_0526   ; 4
   F75E4  .data eb 38                                            .8
 loc_F70C_0526:
-  F70C:0526  c6064e4d01     mov byte ptr [0x4d4e], 1
+  F70C:0526  c6064e4d01     mov byte ptr [0x4d4e], 1               ; reg_83_new
   F70C:052B  c45e06         les bx, ptr [bp + 6]
   F70C:052E  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0532  2ae4           sub ah, ah
   F70C:0534  d1f8           sar ax, 1
   F70C:0536  d1f8           sar ax, 1
-  F70C:0538  a3504d         mov word ptr [0x4d50], ax
+  F70C:0538  a3504d         mov word ptr [0x4d50], ax              ; reg_83_value
   F70C:053B  9abc2564f2     lcall mark_something_new
   F70C:0540  2bc0           sub ax, ax
   F70C:0542  50             push ax
@@ -14708,9 +14943,10 @@ loc_F70C_055E:
   F70C:055F  5d             pop bp
   F70C:0560  cb             retf 
 
-; ---------------- sub_F70C_0561   linear F7621
+; ---------------- msg_52_auto_contrast   linear F7621
+; register 90
 ; called from F70C:1886
-sub_F70C_0561:
+msg_52_auto_contrast:
   F70C:0561  55             push bp
   F70C:0562  8bec           mov bp, sp
   F70C:0564  1e             push ds
@@ -14741,7 +14977,7 @@ loc_F70C_058C:
   F70C:059E  d1f8           sar ax, 1
   F70C:05A0  d1f8           sar ax, 1
   F70C:05A2  50             push ax
-  F70C:05A3  9a010775f9     lcall sub_F975_0701
+  F70C:05A3  9a010775f9     lcall set_reg_90_ACB
   F70C:05A8  44             inc sp
   F70C:05A9  44             inc sp
 loc_F70C_05AA:
@@ -14749,9 +14985,10 @@ loc_F70C_05AA:
   F70C:05AB  5d             pop bp
   F70C:05AC  cb             retf 
 
-; ---------------- sub_F70C_05AD   linear F766D
+; ---------------- msg_53_auto_focus   linear F766D
+; register 92
 ; called from F70C:1892
-sub_F70C_05AD:
+msg_53_auto_focus:
   F70C:05AD  55             push bp
   F70C:05AE  8bec           mov bp, sp
   F70C:05B0  1e             push ds
@@ -14782,7 +15019,7 @@ loc_F70C_05D8:
   F70C:05EA  d1f8           sar ax, 1
   F70C:05EC  d1f8           sar ax, 1
   F70C:05EE  50             push ax
-  F70C:05EF  9ac90675f9     lcall sub_F975_06C9
+  F70C:05EF  9ac90675f9     lcall set_reg_92_AFD
   F70C:05F4  44             inc sp
   F70C:05F5  44             inc sp
 loc_F70C_05F6:
@@ -14790,9 +15027,10 @@ loc_F70C_05F6:
   F70C:05F7  5d             pop bp
   F70C:05F8  cb             retf 
 
-; ---------------- sub_F70C_05F9   linear F76B9
+; ---------------- msg_54_auto_stigmator   linear F76B9
+; register 91
 ; called from F70C:189E
-sub_F70C_05F9:
+msg_54_auto_stigmator:
   F70C:05F9  55             push bp
   F70C:05FA  8bec           mov bp, sp
   F70C:05FC  1e             push ds
@@ -14823,7 +15061,7 @@ loc_F70C_0624:
   F70C:0636  d1f8           sar ax, 1
   F70C:0638  d1f8           sar ax, 1
   F70C:063A  50             push ax
-  F70C:063B  9ae50675f9     lcall sub_F975_06E5
+  F70C:063B  9ae50675f9     lcall set_reg_91_ASD
   F70C:0640  44             inc sp
   F70C:0641  44             inc sp
 loc_F70C_0642:
@@ -14831,9 +15069,10 @@ loc_F70C_0642:
   F70C:0643  5d             pop bp
   F70C:0644  cb             retf 
 
-; ---------------- sub_F70C_0645   linear F7705
+; ---------------- msg_59_line_scan   linear F7705
+; register D2
 ; called from F70C:18CC
-sub_F70C_0645:
+msg_59_line_scan:
   F70C:0645  55             push bp
   F70C:0646  8bec           mov bp, sp
   F70C:0648  1e             push ds
@@ -14847,22 +15086,23 @@ sub_F70C_0645:
   F70C:065B  3c04           cmp al, 4
   F70C:065D  751a           jne loc_F70C_0679
 loc_F70C_065F:
-  F70C:065F  c6061e4e01     mov byte ptr [0x4e1e], 1
+  F70C:065F  c6061e4e01     mov byte ptr [0x4e1e], 1               ; reg_D2_new
   F70C:0664  c45e06         les bx, ptr [bp + 6]
   F70C:0667  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:066B  2ae4           sub ah, ah
   F70C:066D  d1f8           sar ax, 1
   F70C:066F  d1f8           sar ax, 1
-  F70C:0671  a3204e         mov word ptr [0x4e20], ax
+  F70C:0671  a3204e         mov word ptr [0x4e20], ax              ; reg_D2_value
   F70C:0674  9abc2564f2     lcall mark_something_new
 loc_F70C_0679:
   F70C:0679  1f             pop ds
   F70C:067A  5d             pop bp
   F70C:067B  cb             retf 
 
-; ---------------- sub_F70C_067C   linear F773C
+; ---------------- msg_5C_polarity   linear F773C
+; register 85
 ; called from F70C:18D8
-sub_F70C_067C:
+msg_5C_polarity:
   F70C:067C  55             push bp
   F70C:067D  8bec           mov bp, sp
   F70C:067F  1e             push ds
@@ -14884,22 +15124,23 @@ sub_F70C_067C:
   F70C:06A3  .dw loc_F70C_06A7   ; 4
   F7765  .data eb 1a                                            ..
 loc_F70C_06A7:
-  F70C:06A7  c606564d01     mov byte ptr [0x4d56], 1
+  F70C:06A7  c606564d01     mov byte ptr [0x4d56], 1               ; reg_85_new
   F70C:06AC  c45e06         les bx, ptr [bp + 6]
   F70C:06AF  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:06B3  2ae4           sub ah, ah
   F70C:06B5  d1f8           sar ax, 1
   F70C:06B7  d1f8           sar ax, 1
-  F70C:06B9  a3584d         mov word ptr [0x4d58], ax
+  F70C:06B9  a3584d         mov word ptr [0x4d58], ax              ; reg_85_value
   F70C:06BC  9abc2564f2     lcall mark_something_new
 loc_F70C_06C1:
   F70C:06C1  1f             pop ds
   F70C:06C2  5d             pop bp
   F70C:06C3  cb             retf 
 
-; ---------------- sub_F70C_06C4   linear F7784
+; ---------------- msg_5E_photo_auto   linear F7784
+; register 94
 ; called from F70C:18E4
-sub_F70C_06C4:
+msg_5E_photo_auto:
   F70C:06C4  55             push bp
   F70C:06C5  8bec           mov bp, sp
   F70C:06C7  1e             push ds
@@ -14930,7 +15171,7 @@ loc_F70C_06EF:
   F70C:0701  d1f8           sar ax, 1
   F70C:0703  d1f8           sar ax, 1
   F70C:0705  50             push ax
-  F70C:0706  9a710775f9     lcall sub_F975_0771
+  F70C:0706  9a710775f9     lcall set_reg_94_PHOTO_AUTO
   F70C:070B  44             inc sp
   F70C:070C  44             inc sp
 loc_F70C_070D:
@@ -14938,9 +15179,10 @@ loc_F70C_070D:
   F70C:070E  5d             pop bp
   F70C:070F  cb             retf 
 
-; ---------------- sub_F70C_0710   linear F77D0
+; ---------------- msg_5F_accv_auto   linear F77D0
+; register 95
 ; called from F70C:18F0
-sub_F70C_0710:
+msg_5F_accv_auto:
   F70C:0710  55             push bp
   F70C:0711  8bec           mov bp, sp
   F70C:0713  1e             push ds
@@ -14971,7 +15213,7 @@ loc_F70C_073B:
   F70C:074D  d1f8           sar ax, 1
   F70C:074F  d1f8           sar ax, 1
   F70C:0751  50             push ax
-  F70C:0752  9a8d0775f9     lcall sub_F975_078D
+  F70C:0752  9a8d0775f9     lcall set_reg_95_ACCV_AUTO
   F70C:0757  44             inc sp
   F70C:0758  44             inc sp
 loc_F70C_0759:
@@ -14979,9 +15221,10 @@ loc_F70C_0759:
   F70C:075A  5d             pop bp
   F70C:075B  cb             retf 
 
-; ---------------- sub_F70C_075C   linear F781C
+; ---------------- msg_6E_search_curve   linear F781C
+; stores the words of the curve in the automatic data buffer
 ; called from F70C:19C2
-sub_F70C_075C:
+msg_6E_search_curve:
   F70C:075C  55             push bp
   F70C:075D  8bec           mov bp, sp
   F70C:075F  1e             push ds
@@ -15021,13 +15264,13 @@ loc_F70C_0797:
 loc_F70C_07AA:
   F70C:07AA  2bc0           sub ax, ax
   F70C:07AC  50             push ax
-  F70C:07AD  9a260331f9     lcall sub_F931_0326
+  F70C:07AD  9a260331f9     lcall set_autodata_ready
   F70C:07B2  2bc0           sub ax, ax
   F70C:07B4  50             push ax
-  F70C:07B5  9a9f0331f9     lcall sub_F931_039F
+  F70C:07B5  9a9f0331f9     lcall set_autodata_size
   F70C:07BA  2bc0           sub ax, ax
   F70C:07BC  50             push ax
-  F70C:07BD  9ac00331f9     lcall sub_F931_03C0
+  F70C:07BD  9ac00331f9     lcall set_autodata_position
   F70C:07C2  83c406         add sp, 6
   F70C:07C5  b80100         mov ax, 1
   F70C:07C8  50             push ax
@@ -15035,20 +15278,20 @@ loc_F70C_07AA:
 loc_F70C_07CB:
   F70C:07CB  c45e06         les bx, ptr [bp + 6]
   F70C:07CE  26ff7742       push word ptr es:[bx + 0x42]
-  F70C:07D2  9ad20331f9     lcall sub_F931_03D2
+  F70C:07D2  9ad20331f9     lcall autodata_add_word
   F70C:07D7  44             inc sp
   F70C:07D8  44             inc sp
   F70C:07D9  b80100         mov ax, 1
   F70C:07DC  50             push ax
-  F70C:07DD  9a260331f9     lcall sub_F931_0326
+  F70C:07DD  9a260331f9     lcall set_autodata_ready
   F70C:07E2  eb30           jmp loc_F70C_0814
 loc_F70C_07E4:
   F70C:07E4  c45e06         les bx, ptr [bp + 6]
   F70C:07E7  26ff7742       push word ptr es:[bx + 0x42]
-  F70C:07EB  9ad20331f9     lcall sub_F931_03D2
+  F70C:07EB  9ad20331f9     lcall autodata_add_word
   F70C:07F0  c45e06         les bx, ptr [bp + 6]
   F70C:07F3  26ff7744       push word ptr es:[bx + 0x44]
-  F70C:07F7  9ad20331f9     lcall sub_F931_03D2
+  F70C:07F7  9ad20331f9     lcall autodata_add_word
   F70C:07FC  83c404         add sp, 4
   F70C:07FF  c45e06         les bx, ptr [bp + 6]
   F70C:0802  26ff7746       push word ptr es:[bx + 0x46]
@@ -15057,7 +15300,7 @@ loc_F70C_0808:
   F70C:0808  c45e06         les bx, ptr [bp + 6]
   F70C:080B  26ff7742       push word ptr es:[bx + 0x42]
 loc_F70C_080F:
-  F70C:080F  9ad20331f9     lcall sub_F931_03D2
+  F70C:080F  9ad20331f9     lcall autodata_add_word
 loc_F70C_0814:
   F70C:0814  44             inc sp
   F70C:0815  44             inc sp
@@ -15066,9 +15309,10 @@ loc_F70C_0816:
   F70C:0817  5d             pop bp
   F70C:0818  cb             retf 
 
-; ---------------- sub_F70C_0819   linear F78D9
+; ---------------- msg_70_photo_unit   linear F78D9
+; register C0
 ; called from F70C:19CE
-sub_F70C_0819:
+msg_70_photo_unit:
   F70C:0819  55             push bp
   F70C:081A  8bec           mov bp, sp
   F70C:081C  1e             push ds
@@ -15090,22 +15334,23 @@ sub_F70C_0819:
   F70C:0840  .dw loc_F70C_0844   ; 4
   F7902  .data eb 1a                                            ..
 loc_F70C_0844:
-  F70C:0844  c606c24d01     mov byte ptr [0x4dc2], 1
+  F70C:0844  c606c24d01     mov byte ptr [0x4dc2], 1               ; reg_C0_new
   F70C:0849  c45e06         les bx, ptr [bp + 6]
   F70C:084C  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0850  2ae4           sub ah, ah
   F70C:0852  d1f8           sar ax, 1
   F70C:0854  d1f8           sar ax, 1
-  F70C:0856  a3c44d         mov word ptr [0x4dc4], ax
+  F70C:0856  a3c44d         mov word ptr [0x4dc4], ax              ; reg_C0_value
   F70C:0859  9abc2564f2     lcall mark_something_new
 loc_F70C_085E:
   F70C:085E  1f             pop ds
   F70C:085F  5d             pop bp
   F70C:0860  cb             retf 
 
-; ---------------- sub_F70C_0861   linear F7921
+; ---------------- msg_71_low_vacuum   linear F7921
+; registers 04 to 0C, 48 to 4B, low vacuum table
 ; called from F70C:19DA
-sub_F70C_0861:
+msg_71_low_vacuum:
   F70C:0861  55             push bp
   F70C:0862  8bec           mov bp, sp
   F70C:0864  1e             push ds
@@ -15155,19 +15400,19 @@ loc_F70C_08CA:
   F70C:08CA  2bc0           sub ax, ax
   F70C:08CC  50             push ax
   F70C:08CD  50             push ax
-  F70C:08CE  9a0d2564f2     lcall sub_F264_250D
+  F70C:08CE  9a0d2564f2     lcall get_reg_07_ManualPressure
   F70C:08D3  50             push ax
   F70C:08D4  b80a00         mov ax, 0xa
   F70C:08D7  50             push ax
   F70C:08D8  9a0800dbf5     lcall photo_text
   F70C:08DD  83c408         add sp, 8
 loc_F70C_08E0:
-  F70C:08E0  c606964c01     mov byte ptr [0x4c96], 1
+  F70C:08E0  c606964c01     mov byte ptr [0x4c96], 1               ; reg_04_new
   F70C:08E5  c45e06         les bx, ptr [bp + 6]
   F70C:08E8  268b4742       mov ax, word ptr es:[bx + 0x42]
   F70C:08EC  d1e8           shr ax, 1
   F70C:08EE  d1e8           shr ax, 1
-  F70C:08F0  a3984c         mov word ptr [0x4c98], ax
+  F70C:08F0  a3984c         mov word ptr [0x4c98], ax              ; reg_04_value
   F70C:08F3  e9ae01         jmp loc_F70C_0AA4
 loc_F70C_08F6:
   F70C:08F6  c45e06         les bx, ptr [bp + 6]
@@ -15179,12 +15424,12 @@ loc_F70C_08F6:
   F70C:0905  7403           je loc_F70C_090A
   F70C:0907  e99f01         jmp loc_F70C_0AA9
 loc_F70C_090A:
-  F70C:090A  c606ae4c01     mov byte ptr [0x4cae], 1
+  F70C:090A  c606ae4c01     mov byte ptr [0x4cae], 1               ; reg_0A_new
   F70C:090F  c45e06         les bx, ptr [bp + 6]
   F70C:0912  268b4742       mov ax, word ptr es:[bx + 0x42]
   F70C:0916  d1e8           shr ax, 1
   F70C:0918  d1e8           shr ax, 1
-  F70C:091A  a3b04c         mov word ptr [0x4cb0], ax
+  F70C:091A  a3b04c         mov word ptr [0x4cb0], ax              ; reg_0A_value
   F70C:091D  e98401         jmp loc_F70C_0AA4
 loc_F70C_0920:
   F70C:0920  c45e06         les bx, ptr [bp + 6]
@@ -15196,12 +15441,12 @@ loc_F70C_0920:
   F70C:092F  7403           je loc_F70C_0934
   F70C:0931  e97501         jmp loc_F70C_0AA9
 loc_F70C_0934:
-  F70C:0934  c6069a4c01     mov byte ptr [0x4c9a], 1
+  F70C:0934  c6069a4c01     mov byte ptr [0x4c9a], 1               ; reg_05_new
   F70C:0939  c45e06         les bx, ptr [bp + 6]
   F70C:093C  268b4742       mov ax, word ptr es:[bx + 0x42]
   F70C:0940  d1e8           shr ax, 1
   F70C:0942  d1e8           shr ax, 1
-  F70C:0944  a39c4c         mov word ptr [0x4c9c], ax
+  F70C:0944  a39c4c         mov word ptr [0x4c9c], ax              ; reg_05_value
   F70C:0947  e95a01         jmp loc_F70C_0AA4
 loc_F70C_094A:
   F70C:094A  9a1e0100f0     lcall is_5900_family
@@ -15220,7 +15465,7 @@ loc_F70C_0957:
 loc_F70C_096B:
   F70C:096B  b80600         mov ax, 6
   F70C:096E  50             push ax
-  F70C:096F  b8e615         mov ax, 0x15e6
+  F70C:096F  b8e615         mov ax, 0x15e6                         ; link_text_low_vacuum
 loc_F70C_0972:
   F70C:0972  1e             push ds
   F70C:0973  50             push ax
@@ -15234,23 +15479,23 @@ loc_F70C_097F:
   F70C:0983  b8e015         mov ax, 0x15e0
   F70C:0986  ebea           jmp loc_F70C_0972
 loc_F70C_0988:
-  F70C:0988  c606b24c01     mov byte ptr [0x4cb2], 1
+  F70C:0988  c606b24c01     mov byte ptr [0x4cb2], 1               ; reg_0B_new
   F70C:098D  c45e06         les bx, ptr [bp + 6]
   F70C:0990  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:0994  a3b44c         mov word ptr [0x4cb4], ax
+  F70C:0994  a3b44c         mov word ptr [0x4cb4], ax              ; reg_0B_value
   F70C:0997  e90a01         jmp loc_F70C_0AA4
 loc_F70C_099A:
-  F70C:099A  c606aa4c01     mov byte ptr [0x4caa], 1
+  F70C:099A  c606aa4c01     mov byte ptr [0x4caa], 1               ; reg_09_new
   F70C:099F  c45e06         les bx, ptr [bp + 6]
   F70C:09A2  268b4742       mov ax, word ptr es:[bx + 0x42]
   F70C:09A6  2ae4           sub ah, ah
-  F70C:09A8  a3ac4c         mov word ptr [0x4cac], ax
+  F70C:09A8  a3ac4c         mov word ptr [0x4cac], ax              ; reg_09_value
   F70C:09AB  e9f600         jmp loc_F70C_0AA4
 loc_F70C_09AE:
-  F70C:09AE  c606a24c01     mov byte ptr [0x4ca2], 1
+  F70C:09AE  c606a24c01     mov byte ptr [0x4ca2], 1               ; reg_07_new
   F70C:09B3  c45e06         les bx, ptr [bp + 6]
   F70C:09B6  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:09BA  a3a44c         mov word ptr [0x4ca4], ax
+  F70C:09BA  a3a44c         mov word ptr [0x4ca4], ax              ; reg_07_value
   F70C:09BD  9abc2564f2     lcall mark_something_new
   F70C:09C2  2bc0           sub ax, ax
   F70C:09C4  50             push ax
@@ -15263,27 +15508,27 @@ loc_F70C_09AE:
   F70C:09D6  83c408         add sp, 8
   F70C:09D9  e9cd00         jmp loc_F70C_0AA9
 loc_F70C_09DC:
-  F70C:09DC  c6069e4c01     mov byte ptr [0x4c9e], 1
+  F70C:09DC  c6069e4c01     mov byte ptr [0x4c9e], 1               ; reg_06_new
   F70C:09E1  c45e06         les bx, ptr [bp + 6]
   F70C:09E4  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:09E8  a3a04c         mov word ptr [0x4ca0], ax
+  F70C:09E8  a3a04c         mov word ptr [0x4ca0], ax              ; reg_06_value
   F70C:09EB  e9b600         jmp loc_F70C_0AA4
 loc_F70C_09EE:
-  F70C:09EE  c606a64c01     mov byte ptr [0x4ca6], 1
+  F70C:09EE  c606a64c01     mov byte ptr [0x4ca6], 1               ; reg_08_new
   F70C:09F3  c45e06         les bx, ptr [bp + 6]
   F70C:09F6  268b4742       mov ax, word ptr es:[bx + 0x42]
   F70C:09FA  250f00         and ax, 0xf
-  F70C:09FD  a3a84c         mov word ptr [0x4ca8], ax
+  F70C:09FD  a3a84c         mov word ptr [0x4ca8], ax              ; reg_08_value
   F70C:0A00  e9a100         jmp loc_F70C_0AA4
 loc_F70C_0A03:
-  F70C:0A03  c606b64c01     mov byte ptr [0x4cb6], 1
-  F70C:0A08  c706b84c0000   mov word ptr [0x4cb8], 0
+  F70C:0A03  c606b64c01     mov byte ptr [0x4cb6], 1               ; reg_0C_new
+  F70C:0A08  c706b84c0000   mov word ptr [0x4cb8], 0               ; reg_0C_value
   F70C:0A0E  e99300         jmp loc_F70C_0AA4
 loc_F70C_0A11:
-  F70C:0A11  c606a24e01     mov byte ptr [0x4ea2], 1
+  F70C:0A11  c606a24e01     mov byte ptr [0x4ea2], 1               ; reg_48_new
   F70C:0A16  c45e06         les bx, ptr [bp + 6]
   F70C:0A19  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:0A1D  a3a44e         mov word ptr [0x4ea4], ax
+  F70C:0A1D  a3a44e         mov word ptr [0x4ea4], ax              ; reg_48_value
   F70C:0A20  e98100         jmp loc_F70C_0AA4
 loc_F70C_0A23:
   F70C:0A23  c45e06         les bx, ptr [bp + 6]
@@ -15294,13 +15539,13 @@ loc_F70C_0A23:
   F70C:0A30  3c04           cmp al, 4
   F70C:0A32  7575           jne loc_F70C_0AA9
 loc_F70C_0A34:
-  F70C:0A34  c606a64e01     mov byte ptr [0x4ea6], 1
+  F70C:0A34  c606a64e01     mov byte ptr [0x4ea6], 1               ; reg_49_new
   F70C:0A39  c45e06         les bx, ptr [bp + 6]
   F70C:0A3C  268a4702       mov al, byte ptr es:[bx + 2]
   F70C:0A40  2ae4           sub ah, ah
   F70C:0A42  d1e8           shr ax, 1
   F70C:0A44  d1e8           shr ax, 1
-  F70C:0A46  a3a84e         mov word ptr [0x4ea8], ax
+  F70C:0A46  a3a84e         mov word ptr [0x4ea8], ax              ; reg_49_value
   F70C:0A49  eb59           jmp loc_F70C_0AA4
 loc_F70C_0A4B:
   F70C:0A4B  c45e06         les bx, ptr [bp + 6]
@@ -15311,13 +15556,13 @@ loc_F70C_0A4B:
   F70C:0A58  3c04           cmp al, 4
   F70C:0A5A  754d           jne loc_F70C_0AA9
 loc_F70C_0A5C:
-  F70C:0A5C  c606aa4e01     mov byte ptr [0x4eaa], 1
+  F70C:0A5C  c606aa4e01     mov byte ptr [0x4eaa], 1               ; reg_4A_new
   F70C:0A61  c45e06         les bx, ptr [bp + 6]
   F70C:0A64  268a4702       mov al, byte ptr es:[bx + 2]
   F70C:0A68  2ae4           sub ah, ah
   F70C:0A6A  d1e8           shr ax, 1
   F70C:0A6C  d1e8           shr ax, 1
-  F70C:0A6E  a3ac4e         mov word ptr [0x4eac], ax
+  F70C:0A6E  a3ac4e         mov word ptr [0x4eac], ax              ; reg_4A_value
   F70C:0A71  eb31           jmp loc_F70C_0AA4
 loc_F70C_0A73:
   F70C:0A73  c45e06         les bx, ptr [bp + 6]
@@ -15335,8 +15580,8 @@ loc_F70C_0A73:
   F70C:0A91  9a03001cf9     lcall set_lv_table_entry
   F70C:0A96  e9e0fe         jmp loc_F70C_0979
 loc_F70C_0A99:
-  F70C:0A99  c606ae4e01     mov byte ptr [0x4eae], 1
-  F70C:0A9E  c706b04e0100   mov word ptr [0x4eb0], 1
+  F70C:0A99  c606ae4e01     mov byte ptr [0x4eae], 1               ; reg_4B_new
+  F70C:0A9E  c706b04e0100   mov word ptr [0x4eb0], 1               ; reg_4B_value
 loc_F70C_0AA4:
   F70C:0AA4  9abc2564f2     lcall mark_something_new
 loc_F70C_0AA9:
@@ -15346,6 +15591,7 @@ loc_F70C_0AA9:
   F70C:0AAC  cb             retf 
 
 ; ---------------- msg_72_scan   linear F7B6D
+; registers D3 to D8, DA to DD
 ; called from F70C:19E6
 msg_72_scan:
   F70C:0AAD  55             push bp
@@ -15380,68 +15626,68 @@ loc_F70C_0ACF:
   F70C:0AEF  .dw loc_F70C_0B87   ; 8, value 92
   F70C:0AF1  .dw loc_F70C_0B98   ; 9, value 93
 loc_F70C_0AF3:
-  F70C:0AF3  c6060a4e01     mov byte ptr [0x4e0a], 1
+  F70C:0AF3  c6060a4e01     mov byte ptr [0x4e0a], 1               ; reg_D4_new
   F70C:0AF8  c45e06         les bx, ptr [bp + 6]
   F70C:0AFB  268b4742       mov ax, word ptr es:[bx + 0x42]
   F70C:0AFF  d1e8           shr ax, 1
   F70C:0B01  d1e8           shr ax, 1
-  F70C:0B03  a30c4e         mov word ptr [0x4e0c], ax
+  F70C:0B03  a30c4e         mov word ptr [0x4e0c], ax              ; reg_D4_value
   F70C:0B06  e99e00         jmp loc_F70C_0BA7
 loc_F70C_0B09:
-  F70C:0B09  c6060e4e01     mov byte ptr [0x4e0e], 1
+  F70C:0B09  c6060e4e01     mov byte ptr [0x4e0e], 1               ; reg_D5_new
   F70C:0B0E  c45e06         les bx, ptr [bp + 6]
   F70C:0B11  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:0B15  250f00         and ax, 0xf
-  F70C:0B18  a3104e         mov word ptr [0x4e10], ax
+  F70C:0B18  a3104e         mov word ptr [0x4e10], ax              ; reg_D5_value
   F70C:0B1B  e98900         jmp loc_F70C_0BA7
 loc_F70C_0B1E:
-  F70C:0B1E  c606124e01     mov byte ptr [0x4e12], 1
+  F70C:0B1E  c606124e01     mov byte ptr [0x4e12], 1               ; reg_D6_new
   F70C:0B23  c45e06         les bx, ptr [bp + 6]
   F70C:0B26  268b4742       mov ax, word ptr es:[bx + 0x42]
   F70C:0B2A  d1e8           shr ax, 1
   F70C:0B2C  d1e8           shr ax, 1
-  F70C:0B2E  a3144e         mov word ptr [0x4e14], ax
+  F70C:0B2E  a3144e         mov word ptr [0x4e14], ax              ; reg_D6_value
   F70C:0B31  eb74           jmp loc_F70C_0BA7
 loc_F70C_0B33:
-  F70C:0B33  c606164e01     mov byte ptr [0x4e16], 1
+  F70C:0B33  c606164e01     mov byte ptr [0x4e16], 1               ; reg_D7_new
   F70C:0B38  c45e06         les bx, ptr [bp + 6]
   F70C:0B3B  268b4742       mov ax, word ptr es:[bx + 0x42]
   F70C:0B3F  250f00         and ax, 0xf
-  F70C:0B42  a3184e         mov word ptr [0x4e18], ax
+  F70C:0B42  a3184e         mov word ptr [0x4e18], ax              ; reg_D7_value
   F70C:0B45  eb60           jmp loc_F70C_0BA7
 loc_F70C_0B47:
-  F70C:0B47  c6061a4e01     mov byte ptr [0x4e1a], 1
+  F70C:0B47  c6061a4e01     mov byte ptr [0x4e1a], 1               ; reg_D8_new
   F70C:0B4C  c45e06         les bx, ptr [bp + 6]
   F70C:0B4F  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:0B53  a31c4e         mov word ptr [0x4e1c], ax
+  F70C:0B53  a31c4e         mov word ptr [0x4e1c], ax              ; reg_D8_value
   F70C:0B56  eb4f           jmp loc_F70C_0BA7
 loc_F70C_0B58:
-  F70C:0B58  c606064e01     mov byte ptr [0x4e06], 1
-  F70C:0B5D  c706084e0100   mov word ptr [0x4e08], 1
+  F70C:0B58  c606064e01     mov byte ptr [0x4e06], 1               ; reg_D3_new
+  F70C:0B5D  c706084e0100   mov word ptr [0x4e08], 1               ; reg_D3_value
   F70C:0B63  eb42           jmp loc_F70C_0BA7
 loc_F70C_0B65:
-  F70C:0B65  c6062e4e01     mov byte ptr [0x4e2e], 1
+  F70C:0B65  c6062e4e01     mov byte ptr [0x4e2e], 1               ; reg_DA_new
   F70C:0B6A  c45e06         les bx, ptr [bp + 6]
   F70C:0B6D  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:0B71  a3304e         mov word ptr [0x4e30], ax
+  F70C:0B71  a3304e         mov word ptr [0x4e30], ax              ; reg_DA_value
   F70C:0B74  eb31           jmp loc_F70C_0BA7
 loc_F70C_0B76:
-  F70C:0B76  c606324e01     mov byte ptr [0x4e32], 1
+  F70C:0B76  c606324e01     mov byte ptr [0x4e32], 1               ; reg_DB_new
   F70C:0B7B  c45e06         les bx, ptr [bp + 6]
   F70C:0B7E  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:0B82  a3344e         mov word ptr [0x4e34], ax
+  F70C:0B82  a3344e         mov word ptr [0x4e34], ax              ; reg_DB_value
   F70C:0B85  eb20           jmp loc_F70C_0BA7
 loc_F70C_0B87:
-  F70C:0B87  c606264e01     mov byte ptr [0x4e26], 1
+  F70C:0B87  c606264e01     mov byte ptr [0x4e26], 1               ; reg_DC_new
   F70C:0B8C  c45e06         les bx, ptr [bp + 6]
   F70C:0B8F  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:0B93  a3284e         mov word ptr [0x4e28], ax
+  F70C:0B93  a3284e         mov word ptr [0x4e28], ax              ; reg_DC_value
   F70C:0B96  eb0f           jmp loc_F70C_0BA7
 loc_F70C_0B98:
-  F70C:0B98  c6062a4e01     mov byte ptr [0x4e2a], 1
+  F70C:0B98  c6062a4e01     mov byte ptr [0x4e2a], 1               ; reg_DD_new
   F70C:0B9D  c45e06         les bx, ptr [bp + 6]
   F70C:0BA0  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:0BA4  a32c4e         mov word ptr [0x4e2c], ax
+  F70C:0BA4  a32c4e         mov word ptr [0x4e2c], ax              ; reg_DD_value
 loc_F70C_0BA7:
   F70C:0BA7  9abc2564f2     lcall mark_something_new
   F70C:0BAC  5f             pop di
@@ -15449,9 +15695,10 @@ loc_F70C_0BA7:
   F70C:0BAE  5d             pop bp
   F70C:0BAF  cb             retf 
 
-; ---------------- sub_F70C_0BB0   linear F7C70
+; ---------------- msg_73_pcd   linear F7C70
+; registers F2 to F4
 ; called from F70C:19F2
-sub_F70C_0BB0:
+msg_73_pcd:
   F70C:0BB0  55             push bp
   F70C:0BB1  8bec           mov bp, sp
   F70C:0BB3  1e             push ds
@@ -15475,7 +15722,7 @@ loc_F70C_0BD8:
   F70C:0BD8  2bc0           sub ax, ax
 loc_F70C_0BDA:
   F70C:0BDA  50             push ax
-  F70C:0BDB  9af00775f9     lcall sub_F975_07F0
+  F70C:0BDB  9af00775f9     lcall set_reg_F2_PcdMode
   F70C:0BE0  eb1e           jmp loc_F70C_0C00
 loc_F70C_0BE2:
   F70C:0BE2  b80100         mov ax, 1
@@ -15486,12 +15733,12 @@ loc_F70C_0BE7:
 loc_F70C_0BEC:
   F70C:0BEC  b80100         mov ax, 1
   F70C:0BEF  50             push ax
-  F70C:0BF0  9ad40775f9     lcall sub_F975_07D4
+  F70C:0BF0  9ad40775f9     lcall set_reg_F3_PcdStatus
   F70C:0BF5  eb09           jmp loc_F70C_0C00
 loc_F70C_0BF7:
   F70C:0BF7  b80100         mov ax, 1
   F70C:0BFA  50             push ax
-  F70C:0BFB  9a0c0875f9     lcall sub_F975_080C
+  F70C:0BFB  9a0c0875f9     lcall set_reg_F4_PcdWarning
 loc_F70C_0C00:
   F70C:0C00  44             inc sp
   F70C:0C01  44             inc sp
@@ -15500,9 +15747,10 @@ loc_F70C_0C02:
   F70C:0C03  5d             pop bp
   F70C:0C04  cb             retf 
 
-; ---------------- sub_F70C_0C05   linear F7CC5
+; ---------------- msg_74_vent_lock   linear F7CC5
+; registers F0 and F1
 ; called from F70C:19FE
-sub_F70C_0C05:
+msg_74_vent_lock:
   F70C:0C05  55             push bp
   F70C:0C06  8bec           mov bp, sp
   F70C:0C08  1e             push ds
@@ -15522,7 +15770,7 @@ loc_F70C_0C25:
   F70C:0C25  2bc0           sub ax, ax
 loc_F70C_0C27:
   F70C:0C27  50             push ax
-  F70C:0C28  9a440875f9     lcall sub_F975_0844
+  F70C:0C28  9a440875f9     lcall set_reg_F1_VentLockMode
   F70C:0C2D  eb0e           jmp loc_F70C_0C3D
 loc_F70C_0C2F:
   F70C:0C2F  b80100         mov ax, 1
@@ -15530,7 +15778,7 @@ loc_F70C_0C2F:
 loc_F70C_0C34:
   F70C:0C34  b80100         mov ax, 1
   F70C:0C37  50             push ax
-  F70C:0C38  9a280875f9     lcall sub_F975_0828
+  F70C:0C38  9a280875f9     lcall set_reg_F0_VsitfStatus
 loc_F70C_0C3D:
   F70C:0C3D  44             inc sp
   F70C:0C3E  44             inc sp
@@ -15540,6 +15788,7 @@ loc_F70C_0C3F:
   F70C:0C41  cb             retf 
 
 ; ---------------- msg_75   linear F7D02
+; registers C2 to C6
 ; called from F70C:1A0A
 msg_75:
   F70C:0C42  55             push bp
@@ -15572,7 +15821,7 @@ loc_F70C_0C7C:
   F70C:0C7C  2bc0           sub ax, ax
 loc_F70C_0C7E:
   F70C:0C7E  50             push ax
-  F70C:0C7F  9a7c0875f9     lcall sub_F975_087C
+  F70C:0C7F  9a7c0875f9     lcall set_reg_C3_EsitfExt
   F70C:0C84  eb2d           jmp loc_F70C_0CB3
 loc_F70C_0C86:
   F70C:0C86  b80100         mov ax, 1
@@ -15581,7 +15830,7 @@ loc_F70C_0C8B:
   F70C:0C8B  2bc0           sub ax, ax
 loc_F70C_0C8D:
   F70C:0C8D  50             push ax
-  F70C:0C8E  9a980875f9     lcall sub_F975_0898
+  F70C:0C8E  9a980875f9     lcall set_reg_C4_EsitfCh
   F70C:0C93  eb1e           jmp loc_F70C_0CB3
 loc_F70C_0C95:
   F70C:0C95  b80100         mov ax, 1
@@ -15592,12 +15841,12 @@ loc_F70C_0C9A:
 loc_F70C_0C9F:
   F70C:0C9F  b80100         mov ax, 1
   F70C:0CA2  50             push ax
-  F70C:0CA3  9ad00875f9     lcall sub_F975_08D0
+  F70C:0CA3  9ad00875f9     lcall set_reg_C6_EsitfErr
   F70C:0CA8  eb09           jmp loc_F70C_0CB3
 loc_F70C_0CAA:
   F70C:0CAA  b80100         mov ax, 1
   F70C:0CAD  50             push ax
-  F70C:0CAE  9a600875f9     lcall sub_F975_0860
+  F70C:0CAE  9a600875f9     lcall set_reg_C2_EsitfStatus
 loc_F70C_0CB3:
   F70C:0CB3  44             inc sp
   F70C:0CB4  44             inc sp
@@ -15611,7 +15860,7 @@ loc_F70C_0CB5:
   F70C:0CC7  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0CCB  250f00         and ax, 0xf
   F70C:0CCE  50             push ax
-  F70C:0CCF  9ab40875f9     lcall sub_F975_08B4
+  F70C:0CCF  9ab40875f9     lcall set_reg_C5_EsitfPort
   F70C:0CD4  44             inc sp
   F70C:0CD5  44             inc sp
 loc_F70C_0CD6:
@@ -15621,6 +15870,7 @@ loc_F70C_0CD6:
   F70C:0CD9  cb             retf 
 
 ; ---------------- msg_77   linear F7D9A
+; registers 19, 1A, 25, E9 to EF
 ; called from F70C:1A16
 msg_77:
   F70C:0CDA  55             push bp
@@ -15672,59 +15922,59 @@ loc_F70C_0D41:
   F70C:0D4A  d1f8           sar ax, 1
   F70C:0D4C  d1f8           sar ax, 1
   F70C:0D4E  50             push ax
-  F70C:0D4F  9a810975f9     lcall sub_F975_0981
+  F70C:0D4F  9a810975f9     lcall set_reg_19_FilaMode
   F70C:0D54  e9d200         jmp loc_F70C_0E29
 loc_F70C_0D57:
   F70C:0D57  c45e06         les bx, ptr [bp + 6]
   F70C:0D5A  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0D5E  250f00         and ax, 0xf
   F70C:0D61  50             push ax
-  F70C:0D62  9a9d0975f9     lcall sub_F975_099D
+  F70C:0D62  9a9d0975f9     lcall set_reg_E9_VT1
   F70C:0D67  e9bf00         jmp loc_F70C_0E29
 loc_F70C_0D6A:
   F70C:0D6A  c45e06         les bx, ptr [bp + 6]
   F70C:0D6D  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0D71  250f00         and ax, 0xf
   F70C:0D74  50             push ax
-  F70C:0D75  9ab90975f9     lcall sub_F975_09B9
+  F70C:0D75  9ab90975f9     lcall set_reg_EA_VT3
   F70C:0D7A  e9ac00         jmp loc_F70C_0E29
 loc_F70C_0D7D:
   F70C:0D7D  c45e06         les bx, ptr [bp + 6]
   F70C:0D80  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0D84  250f00         and ax, 0xf
   F70C:0D87  50             push ax
-  F70C:0D88  9ad50975f9     lcall sub_F975_09D5
+  F70C:0D88  9ad50975f9     lcall set_reg_EB_ChamberPressure
   F70C:0D8D  e99900         jmp loc_F70C_0E29
 loc_F70C_0D90:
   F70C:0D90  c45e06         les bx, ptr [bp + 6]
   F70C:0D93  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0D97  250f00         and ax, 0xf
   F70C:0D9A  50             push ax
-  F70C:0D9B  9af10975f9     lcall sub_F975_09F1
+  F70C:0D9B  9af10975f9     lcall set_reg_EC_GunPressure
   F70C:0DA0  e98600         jmp loc_F70C_0E29
 loc_F70C_0DA3:
   F70C:0DA3  c45e06         les bx, ptr [bp + 6]
   F70C:0DA6  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0DAA  250f00         and ax, 0xf
   F70C:0DAD  50             push ax
-  F70C:0DAE  9a0d0a75f9     lcall sub_F975_0A0D
+  F70C:0DAE  9a0d0a75f9     lcall set_reg_ED_SipMode
   F70C:0DB3  eb74           jmp loc_F70C_0E29
 loc_F70C_0DB5:
   F70C:0DB5  c45e06         les bx, ptr [bp + 6]
   F70C:0DB8  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0DBC  250f00         and ax, 0xf
   F70C:0DBF  50             push ax
-  F70C:0DC0  9a290a75f9     lcall sub_F975_0A29
+  F70C:0DC0  9a290a75f9     lcall set_reg_EE_SipPowerMode
   F70C:0DC5  eb62           jmp loc_F70C_0E29
 loc_F70C_0DC7:
   F70C:0DC7  c45e06         les bx, ptr [bp + 6]
   F70C:0DCA  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0DCE  250f00         and ax, 0xf
   F70C:0DD1  50             push ax
-  F70C:0DD2  9a450a75f9     lcall sub_F975_0A45
+  F70C:0DD2  9a450a75f9     lcall set_reg_EF_UHV_ProtectionMode
   F70C:0DD7  eb50           jmp loc_F70C_0E29
 loc_F70C_0DD9:
-  F70C:0DD9  833e444e00     cmp word ptr [0x4e44], 0
+  F70C:0DD9  833e444e00     cmp word ptr [0x4e44], 0               ; reg_19_value
   F70C:0DDE  750b           jne loc_F70C_0DEB
   F70C:0DE0  b80077         mov ax, 0x7700
 loc_F70C_0DE3:
@@ -15741,7 +15991,7 @@ loc_F70C_0DF0:
   F70C:0DFA  d1f8           sar ax, 1
   F70C:0DFC  d1f8           sar ax, 1
   F70C:0DFE  50             push ax
-  F70C:0DFF  9a0d0375f9     lcall sub_F975_030D
+  F70C:0DFF  9a0d0375f9     lcall set_reg_25_EmpMode
   F70C:0E04  eb23           jmp loc_F70C_0E29
 loc_F70C_0E06:
   F70C:0E06  c45e06         les bx, ptr [bp + 6]
@@ -15751,12 +16001,12 @@ loc_F70C_0E06:
   F70C:0E15  750a           jne loc_F70C_0E21
   F70C:0E17  2ae4           sub ah, ah
   F70C:0E19  50             push ax
-  F70C:0E1A  9af50175f9     lcall sub_F975_01F5
+  F70C:0E1A  9af50175f9     lcall set_reg_12_Fila
   F70C:0E1F  eb08           jmp loc_F70C_0E29
 loc_F70C_0E21:
   F70C:0E21  2ae4           sub ah, ah
   F70C:0E23  50             push ax
-  F70C:0E24  9a110275f9     lcall sub_F975_0211
+  F70C:0E24  9a110275f9     lcall set_reg_1A_Fila_D_A
 loc_F70C_0E29:
   F70C:0E29  44             inc sp
   F70C:0E2A  44             inc sp
@@ -15767,9 +16017,10 @@ loc_F70C_0E2B:
   F70C:0E32  5d             pop bp
   F70C:0E33  cb             retf 
 
-; ---------------- sub_F70C_0E34   linear F7EF4
+; ---------------- msg_78_stage_type   linear F7EF4
+; register FC
 ; called from F70C:1A22
-sub_F70C_0E34:
+msg_78_stage_type:
   F70C:0E34  55             push bp
   F70C:0E35  8bec           mov bp, sp
   F70C:0E37  1e             push ds
@@ -15790,29 +16041,29 @@ sub_F70C_0E34:
   F70C:0E58  7416           je loc_F70C_0E70
   F70C:0E5A  eb4a           jmp loc_F70C_0EA6
 loc_F70C_0E5C:
-  F70C:0E5C  c606864e01     mov byte ptr [0x4e86], 1
+  F70C:0E5C  c606864e01     mov byte ptr [0x4e86], 1               ; reg_FC_new
   F70C:0E61  c45e06         les bx, ptr [bp + 6]
   F70C:0E64  268a4701       mov al, byte ptr es:[bx + 1]
   F70C:0E68  250f00         and ax, 0xf
-  F70C:0E6B  a3884e         mov word ptr [0x4e88], ax
+  F70C:0E6B  a3884e         mov word ptr [0x4e88], ax              ; reg_FC_value
   F70C:0E6E  eb36           jmp loc_F70C_0EA6
 loc_F70C_0E70:
-  F70C:0E70  833e884e00     cmp word ptr [0x4e88], 0
+  F70C:0E70  833e884e00     cmp word ptr [0x4e88], 0               ; reg_FC_value
   F70C:0E75  7505           jne loc_F70C_0E7C
   F70C:0E77  b80078         mov ax, 0x7800
   F70C:0E7A  eb22           jmp loc_F70C_0E9E
 loc_F70C_0E7C:
-  F70C:0E7C  833e884e01     cmp word ptr [0x4e88], 1
+  F70C:0E7C  833e884e01     cmp word ptr [0x4e88], 1               ; reg_FC_value
   F70C:0E81  7505           jne loc_F70C_0E88
   F70C:0E83  b80178         mov ax, 0x7801
   F70C:0E86  eb16           jmp loc_F70C_0E9E
 loc_F70C_0E88:
-  F70C:0E88  833e884e02     cmp word ptr [0x4e88], 2
+  F70C:0E88  833e884e02     cmp word ptr [0x4e88], 2               ; reg_FC_value
   F70C:0E8D  7505           jne loc_F70C_0E94
   F70C:0E8F  b80278         mov ax, 0x7802
   F70C:0E92  eb0a           jmp loc_F70C_0E9E
 loc_F70C_0E94:
-  F70C:0E94  833e884e03     cmp word ptr [0x4e88], 3
+  F70C:0E94  833e884e03     cmp word ptr [0x4e88], 3               ; reg_FC_value
   F70C:0E99  750b           jne loc_F70C_0EA6
   F70C:0E9B  b80378         mov ax, 0x7803
 loc_F70C_0E9E:
@@ -15827,6 +16078,7 @@ loc_F70C_0EA6:
   F70C:0EAD  cb             retf 
 
 ; ---------------- msg_EF_version   linear F7F6E
+; version of a board into the version table
 ; called from F70C:1B74
 msg_EF_version:
   F70C:0EAE  55             push bp
@@ -15835,7 +16087,7 @@ msg_EF_version:
   F70C:0EB4  1e             push ds
   F70C:0EB5  b84000         mov ax, 0x40
   F70C:0EB8  8ed8           mov ds, ax
-  F70C:0EBA  9a000000f0     lcall sub_F000_0000
+  F70C:0EBA  9a000000f0     lcall version_table_ptr
   F70C:0EBF  8946fa         mov word ptr [bp - 6], ax
   F70C:0EC2  8956fc         mov word ptr [bp - 4], dx
   F70C:0EC5  c45e06         les bx, ptr [bp + 6]
@@ -15873,7 +16125,7 @@ loc_F70C_0EDA:
 loc_F70C_0F09:
   F70C:0F09  b80800         mov ax, 8
   F70C:0F0C  50             push ax
-  F70C:0F0D  b8ec15         mov ax, 0x15ec                         ; 'FIS     '
+  F70C:0F0D  b8ec15         mov ax, 0x15ec                         ; version_board_names, 'FIS     '
   F70C:0F10  1e             push ds
   F70C:0F11  50             push ax
   F70C:0F12  ff76fc         push word ptr [bp - 4]
@@ -16175,9 +16427,10 @@ loc_F70C_1075:
   F70C:11FC  5d             pop bp
   F70C:11FD  cb             retf 
 
-; ---------------- sub_F70C_11FE   linear F82BE
+; ---------------- msg_89_objective   linear F82BE
+; registers 32 and 33
 ; called from F70C:1AB6
-sub_F70C_11FE:
+msg_89_objective:
   F70C:11FE  55             push bp
   F70C:11FF  8bec           mov bp, sp
   F70C:1201  1e             push ds
@@ -16194,12 +16447,12 @@ sub_F70C_11FE:
 loc_F70C_121A:
   F70C:121A  c45e06         les bx, ptr [bp + 6]
   F70C:121D  26ff7742       push word ptr es:[bx + 0x42]
-  F70C:1221  9a820375f9     lcall sub_F975_0382
+  F70C:1221  9a820375f9     lcall set_reg_32_OLC
   F70C:1226  eb0c           jmp loc_F70C_1234
 loc_F70C_1228:
   F70C:1228  c45e06         les bx, ptr [bp + 6]
   F70C:122B  26ff7742       push word ptr es:[bx + 0x42]
-  F70C:122F  9a9e0375f9     lcall sub_F975_039E
+  F70C:122F  9a9e0375f9     lcall set_reg_33_OLF
 loc_F70C_1234:
   F70C:1234  44             inc sp
   F70C:1235  44             inc sp
@@ -16209,9 +16462,10 @@ loc_F70C_123B:
   F70C:123C  5d             pop bp
   F70C:123D  cb             retf 
 
-; ---------------- sub_F70C_123E   linear F82FE
+; ---------------- msg_1F_tables   linear F82FE
+; registers A0 to AF and 38
 ; called from F70C:1781
-sub_F70C_123E:
+msg_1F_tables:
   F70C:123E  55             push bp
   F70C:123F  8bec           mov bp, sp
   F70C:1241  83ec04         sub sp, 4
@@ -16239,26 +16493,26 @@ loc_F70C_126D:
 loc_F70C_1270:
   F70C:1270  c45e06         les bx, ptr [bp + 6]
   F70C:1273  26ff7742       push word ptr es:[bx + 0x42]
-  F70C:1277  9aba0375f9     lcall sub_F975_03BA
+  F70C:1277  9aba0375f9     lcall set_reg_38_WD
   F70C:127C  44             inc sp
   F70C:127D  44             inc sp
   F70C:127E  e91e01         jmp loc_F70C_139F
 loc_F70C_1281:
-  F70C:1281  c606724d01     mov byte ptr [0x4d72], 1
+  F70C:1281  c606724d01     mov byte ptr [0x4d72], 1               ; reg_A2_new
   F70C:1286  c45e06         les bx, ptr [bp + 6]
   F70C:1289  268a4705       mov al, byte ptr es:[bx + 5]
   F70C:128D  2ae4           sub ah, ah
-  F70C:128F  a3744d         mov word ptr [0x4d74], ax
-  F70C:1292  c606764d01     mov byte ptr [0x4d76], 1
+  F70C:128F  a3744d         mov word ptr [0x4d74], ax              ; reg_A2_value
+  F70C:1292  c606764d01     mov byte ptr [0x4d76], 1               ; reg_A3_new
   F70C:1297  c45e06         les bx, ptr [bp + 6]
   F70C:129A  268a4707       mov al, byte ptr es:[bx + 7]
   F70C:129E  2ae4           sub ah, ah
-  F70C:12A0  a3784d         mov word ptr [0x4d78], ax
-  F70C:12A3  c6066e4d01     mov byte ptr [0x4d6e], 1
+  F70C:12A0  a3784d         mov word ptr [0x4d78], ax              ; reg_A3_value
+  F70C:12A3  c6066e4d01     mov byte ptr [0x4d6e], 1               ; reg_A0_new
   F70C:12A8  c45e06         les bx, ptr [bp + 6]
   F70C:12AB  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:12AF  2ae4           sub ah, ah
-  F70C:12B1  a3704d         mov word ptr [0x4d70], ax
+  F70C:12B1  a3704d         mov word ptr [0x4d70], ax              ; reg_A0_value
   F70C:12B4  e9e800         jmp loc_F70C_139F
 loc_F70C_12B7:
   F70C:12B7  c45e06         les bx, ptr [bp + 6]
@@ -16278,20 +16532,20 @@ loc_F70C_12B7:
   F70C:12DC  03c1           add ax, cx
   F70C:12DE  0246fd         add al, byte ptr [bp - 3]
   F70C:12E1  8846ff         mov byte ptr [bp - 1], al
-  F70C:12E4  c6068a4d01     mov byte ptr [0x4d8a], 1
+  F70C:12E4  c6068a4d01     mov byte ptr [0x4d8a], 1               ; reg_AA_new
   F70C:12E9  c45e06         les bx, ptr [bp + 6]
   F70C:12EC  268a4705       mov al, byte ptr es:[bx + 5]
   F70C:12F0  2ae4           sub ah, ah
-  F70C:12F2  a38c4d         mov word ptr [0x4d8c], ax
-  F70C:12F5  c6068e4d01     mov byte ptr [0x4d8e], 1
+  F70C:12F2  a38c4d         mov word ptr [0x4d8c], ax              ; reg_AA_value
+  F70C:12F5  c6068e4d01     mov byte ptr [0x4d8e], 1               ; reg_AB_new
   F70C:12FA  c45e06         les bx, ptr [bp + 6]
   F70C:12FD  268a4707       mov al, byte ptr es:[bx + 7]
   F70C:1301  2ae4           sub ah, ah
-  F70C:1303  a3904d         mov word ptr [0x4d90], ax
-  F70C:1306  c606864d01     mov byte ptr [0x4d86], 1
+  F70C:1303  a3904d         mov word ptr [0x4d90], ax              ; reg_AB_value
+  F70C:1306  c606864d01     mov byte ptr [0x4d86], 1               ; reg_A8_new
   F70C:130B  8a46ff         mov al, byte ptr [bp - 1]
   F70C:130E  2ae4           sub ah, ah
-  F70C:1310  a3884d         mov word ptr [0x4d88], ax
+  F70C:1310  a3884d         mov word ptr [0x4d88], ax              ; reg_A8_value
   F70C:1313  e98900         jmp loc_F70C_139F
 loc_F70C_1316:
   F70C:1316  c45e06         les bx, ptr [bp + 6]
@@ -16309,35 +16563,35 @@ loc_F70C_1316:
   F70C:1337  d2e0           shl al, cl
   F70C:1339  0246fd         add al, byte ptr [bp - 3]
   F70C:133C  8846ff         mov byte ptr [bp - 1], al
-  F70C:133F  c6067e4d01     mov byte ptr [0x4d7e], 1
+  F70C:133F  c6067e4d01     mov byte ptr [0x4d7e], 1               ; reg_A6_new
   F70C:1344  c45e06         les bx, ptr [bp + 6]
   F70C:1347  268b4744       mov ax, word ptr es:[bx + 0x44]
-  F70C:134B  a3804d         mov word ptr [0x4d80], ax
-  F70C:134E  c606824d01     mov byte ptr [0x4d82], 1
+  F70C:134B  a3804d         mov word ptr [0x4d80], ax              ; reg_A6_value
+  F70C:134E  c606824d01     mov byte ptr [0x4d82], 1               ; reg_A7_new
   F70C:1353  c45e06         les bx, ptr [bp + 6]
   F70C:1356  268b4746       mov ax, word ptr es:[bx + 0x46]
-  F70C:135A  a3844d         mov word ptr [0x4d84], ax
-  F70C:135D  c6067a4d01     mov byte ptr [0x4d7a], 1
+  F70C:135A  a3844d         mov word ptr [0x4d84], ax              ; reg_A7_value
+  F70C:135D  c6067a4d01     mov byte ptr [0x4d7a], 1               ; reg_A4_new
   F70C:1362  8a46ff         mov al, byte ptr [bp - 1]
   F70C:1365  2ae4           sub ah, ah
-  F70C:1367  a37c4d         mov word ptr [0x4d7c], ax
+  F70C:1367  a37c4d         mov word ptr [0x4d7c], ax              ; reg_A4_value
   F70C:136A  eb33           jmp loc_F70C_139F
 loc_F70C_136C:
-  F70C:136C  c606664e01     mov byte ptr [0x4e66], 1
+  F70C:136C  c606664e01     mov byte ptr [0x4e66], 1               ; reg_AE_new
   F70C:1371  c45e06         les bx, ptr [bp + 6]
   F70C:1374  268a4705       mov al, byte ptr es:[bx + 5]
   F70C:1378  2ae4           sub ah, ah
-  F70C:137A  a3684e         mov word ptr [0x4e68], ax
-  F70C:137D  c6066a4e01     mov byte ptr [0x4e6a], 1
+  F70C:137A  a3684e         mov word ptr [0x4e68], ax              ; reg_AE_value
+  F70C:137D  c6066a4e01     mov byte ptr [0x4e6a], 1               ; reg_AF_new
   F70C:1382  c45e06         les bx, ptr [bp + 6]
   F70C:1385  268a4707       mov al, byte ptr es:[bx + 7]
   F70C:1389  2ae4           sub ah, ah
-  F70C:138B  a36c4e         mov word ptr [0x4e6c], ax
-  F70C:138E  c606624e01     mov byte ptr [0x4e62], 1
+  F70C:138B  a36c4e         mov word ptr [0x4e6c], ax              ; reg_AF_value
+  F70C:138E  c606624e01     mov byte ptr [0x4e62], 1               ; reg_AC_new
   F70C:1393  c45e06         les bx, ptr [bp + 6]
   F70C:1396  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:139A  2ae4           sub ah, ah
-  F70C:139C  a3644e         mov word ptr [0x4e64], ax
+  F70C:139C  a3644e         mov word ptr [0x4e64], ax              ; reg_AC_value
 loc_F70C_139F:
   F70C:139F  9abc2564f2     lcall mark_something_new
 loc_F70C_13A4:
@@ -16346,9 +16600,10 @@ loc_F70C_13A4:
   F70C:13A7  5d             pop bp
   F70C:13A8  cb             retf 
 
-; ---------------- sub_F70C_13A9   linear F8469
+; ---------------- msg_79_chamber_scope   linear F8469
+; register BE
 ; called from F70C:1A2E
-sub_F70C_13A9:
+msg_79_chamber_scope:
   F70C:13A9  55             push bp
   F70C:13AA  8bec           mov bp, sp
   F70C:13AC  1e             push ds
@@ -16368,7 +16623,7 @@ loc_F70C_13C3:
   F70C:13CC  d1f8           sar ax, 1
   F70C:13CE  d1f8           sar ax, 1
   F70C:13D0  50             push ax
-  F70C:13D1  9a4f0975f9     lcall sub_F975_094F
+  F70C:13D1  9a4f0975f9     lcall set_reg_BE_SCS_mode
   F70C:13D6  44             inc sp
   F70C:13D7  44             inc sp
 loc_F70C_13D8:
@@ -16376,9 +16631,10 @@ loc_F70C_13D8:
   F70C:13D9  5d             pop bp
   F70C:13DA  cb             retf 
 
-; ---------------- sub_F70C_13DB   linear F849B
+; ---------------- msg_1E_calibration   linear F849B
+; registers B0 to BC, C7 to CC
 ; called from F70C:1772
-sub_F70C_13DB:
+msg_1E_calibration:
   F70C:13DB  55             push bp
   F70C:13DC  8bec           mov bp, sp
   F70C:13DE  1e             push ds
@@ -16417,61 +16673,61 @@ loc_F70C_13FD:
   F70C:142F  .dw loc_F70C_15EB   ; 14, value 8E
   F70C:1431  .dw loc_F70C_15FC   ; 15, value 8F
 loc_F70C_1433:
-  F70C:1433  c6068a4e01     mov byte ptr [0x4e8a], 1
+  F70C:1433  c6068a4e01     mov byte ptr [0x4e8a], 1               ; reg_C7_new
   F70C:1438  c45e06         les bx, ptr [bp + 6]
   F70C:143B  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:143F  2ae4           sub ah, ah
   F70C:1441  d1f8           sar ax, 1
   F70C:1443  d1f8           sar ax, 1
-  F70C:1445  a38c4e         mov word ptr [0x4e8c], ax
+  F70C:1445  a38c4e         mov word ptr [0x4e8c], ax              ; reg_C7_value
   F70C:1448  e9c001         jmp loc_F70C_160B
 loc_F70C_144B:
-  F70C:144B  c6068e4e01     mov byte ptr [0x4e8e], 1
+  F70C:144B  c6068e4e01     mov byte ptr [0x4e8e], 1               ; reg_C8_new
   F70C:1450  c45e06         les bx, ptr [bp + 6]
   F70C:1453  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:1457  2ae4           sub ah, ah
   F70C:1459  d1f8           sar ax, 1
   F70C:145B  d1f8           sar ax, 1
-  F70C:145D  a3904e         mov word ptr [0x4e90], ax
+  F70C:145D  a3904e         mov word ptr [0x4e90], ax              ; reg_C8_value
   F70C:1460  e9a801         jmp loc_F70C_160B
 loc_F70C_1463:
-  F70C:1463  c606924e01     mov byte ptr [0x4e92], 1
+  F70C:1463  c606924e01     mov byte ptr [0x4e92], 1               ; reg_C9_new
   F70C:1468  c45e06         les bx, ptr [bp + 6]
   F70C:146B  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:146F  2ae4           sub ah, ah
   F70C:1471  d1f8           sar ax, 1
   F70C:1473  d1f8           sar ax, 1
-  F70C:1475  a3944e         mov word ptr [0x4e94], ax
+  F70C:1475  a3944e         mov word ptr [0x4e94], ax              ; reg_C9_value
   F70C:1478  e99001         jmp loc_F70C_160B
 loc_F70C_147B:
-  F70C:147B  c606964e01     mov byte ptr [0x4e96], 1
+  F70C:147B  c606964e01     mov byte ptr [0x4e96], 1               ; reg_CA_new
   F70C:1480  c45e06         les bx, ptr [bp + 6]
   F70C:1483  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:1487  2ae4           sub ah, ah
   F70C:1489  d1f8           sar ax, 1
   F70C:148B  d1f8           sar ax, 1
-  F70C:148D  a3984e         mov word ptr [0x4e98], ax
+  F70C:148D  a3984e         mov word ptr [0x4e98], ax              ; reg_CA_value
   F70C:1490  e97801         jmp loc_F70C_160B
 loc_F70C_1493:
-  F70C:1493  c6069a4e01     mov byte ptr [0x4e9a], 1
+  F70C:1493  c6069a4e01     mov byte ptr [0x4e9a], 1               ; reg_CB_new
   F70C:1498  c45e06         les bx, ptr [bp + 6]
   F70C:149B  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:149F  2ae4           sub ah, ah
   F70C:14A1  d1f8           sar ax, 1
   F70C:14A3  d1f8           sar ax, 1
-  F70C:14A5  a39c4e         mov word ptr [0x4e9c], ax
+  F70C:14A5  a39c4e         mov word ptr [0x4e9c], ax              ; reg_CB_value
   F70C:14A8  e96001         jmp loc_F70C_160B
 loc_F70C_14AB:
-  F70C:14AB  c6069e4e01     mov byte ptr [0x4e9e], 1
+  F70C:14AB  c6069e4e01     mov byte ptr [0x4e9e], 1               ; reg_CC_new
   F70C:14B0  c45e06         les bx, ptr [bp + 6]
   F70C:14B3  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:14B7  2ae4           sub ah, ah
   F70C:14B9  d1f8           sar ax, 1
   F70C:14BB  d1f8           sar ax, 1
-  F70C:14BD  a3a04e         mov word ptr [0x4ea0], ax
+  F70C:14BD  a3a04e         mov word ptr [0x4ea0], ax              ; reg_CC_value
   F70C:14C0  e94801         jmp loc_F70C_160B
 loc_F70C_14C3:
-  F70C:14C3  c606924d01     mov byte ptr [0x4d92], 1
+  F70C:14C3  c606924d01     mov byte ptr [0x4d92], 1               ; reg_B0_new
   F70C:14C8  c45e06         les bx, ptr [bp + 6]
   F70C:14CB  268a4702       mov al, byte ptr es:[bx + 2]
   F70C:14CF  8ae0           mov ah, al
@@ -16480,10 +16736,10 @@ loc_F70C_14C3:
   F70C:14D6  268a4f03       mov cl, byte ptr es:[bx + 3]
   F70C:14DA  2aed           sub ch, ch
   F70C:14DC  0bc1           or ax, cx
-  F70C:14DE  a3944d         mov word ptr [0x4d94], ax
+  F70C:14DE  a3944d         mov word ptr [0x4d94], ax              ; reg_B0_value
   F70C:14E1  e92701         jmp loc_F70C_160B
 loc_F70C_14E4:
-  F70C:14E4  c606964d01     mov byte ptr [0x4d96], 1
+  F70C:14E4  c606964d01     mov byte ptr [0x4d96], 1               ; reg_B1_new
   F70C:14E9  c45e06         les bx, ptr [bp + 6]
   F70C:14EC  268a4702       mov al, byte ptr es:[bx + 2]
   F70C:14F0  8ae0           mov ah, al
@@ -16492,10 +16748,10 @@ loc_F70C_14E4:
   F70C:14F7  268a4f03       mov cl, byte ptr es:[bx + 3]
   F70C:14FB  2aed           sub ch, ch
   F70C:14FD  0bc1           or ax, cx
-  F70C:14FF  a3984d         mov word ptr [0x4d98], ax
+  F70C:14FF  a3984d         mov word ptr [0x4d98], ax              ; reg_B1_value
   F70C:1502  e90601         jmp loc_F70C_160B
 loc_F70C_1505:
-  F70C:1505  c6069a4d01     mov byte ptr [0x4d9a], 1
+  F70C:1505  c6069a4d01     mov byte ptr [0x4d9a], 1               ; reg_B2_new
   F70C:150A  c45e06         les bx, ptr [bp + 6]
   F70C:150D  268a4702       mov al, byte ptr es:[bx + 2]
   F70C:1511  8ae0           mov ah, al
@@ -16504,10 +16760,10 @@ loc_F70C_1505:
   F70C:1518  268a4f03       mov cl, byte ptr es:[bx + 3]
   F70C:151C  2aed           sub ch, ch
   F70C:151E  0bc1           or ax, cx
-  F70C:1520  a39c4d         mov word ptr [0x4d9c], ax
+  F70C:1520  a39c4d         mov word ptr [0x4d9c], ax              ; reg_B2_value
   F70C:1523  e9e500         jmp loc_F70C_160B
 loc_F70C_1526:
-  F70C:1526  c6069e4d01     mov byte ptr [0x4d9e], 1
+  F70C:1526  c6069e4d01     mov byte ptr [0x4d9e], 1               ; reg_B3_new
   F70C:152B  c45e06         les bx, ptr [bp + 6]
   F70C:152E  268a4702       mov al, byte ptr es:[bx + 2]
   F70C:1532  8ae0           mov ah, al
@@ -16516,76 +16772,76 @@ loc_F70C_1526:
   F70C:1539  268a4f03       mov cl, byte ptr es:[bx + 3]
   F70C:153D  2aed           sub ch, ch
   F70C:153F  0bc1           or ax, cx
-  F70C:1541  a3a04d         mov word ptr [0x4da0], ax
+  F70C:1541  a3a04d         mov word ptr [0x4da0], ax              ; reg_B3_value
   F70C:1544  e9c400         jmp loc_F70C_160B
 loc_F70C_1547:
-  F70C:1547  c606a24d01     mov byte ptr [0x4da2], 1
+  F70C:1547  c606a24d01     mov byte ptr [0x4da2], 1               ; reg_B4_new
   F70C:154C  c45e06         les bx, ptr [bp + 6]
   F70C:154F  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:1553  a3a44d         mov word ptr [0x4da4], ax
+  F70C:1553  a3a44d         mov word ptr [0x4da4], ax              ; reg_B4_value
   F70C:1556  e9b200         jmp loc_F70C_160B
 loc_F70C_1559:
   F70C:1559  c45e06         les bx, ptr [bp + 6]
   F70C:155C  26807f0200     cmp byte ptr es:[bx + 2], 0
   F70C:1561  7514           jne loc_F70C_1577
-  F70C:1563  c606a64d01     mov byte ptr [0x4da6], 1
+  F70C:1563  c606a64d01     mov byte ptr [0x4da6], 1               ; reg_B5_new
   F70C:1568  c45e06         les bx, ptr [bp + 6]
   F70C:156B  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:156F  2ae4           sub ah, ah
-  F70C:1571  a3a84d         mov word ptr [0x4da8], ax
+  F70C:1571  a3a84d         mov word ptr [0x4da8], ax              ; reg_B5_value
   F70C:1574  e99400         jmp loc_F70C_160B
 loc_F70C_1577:
-  F70C:1577  c606aa4d01     mov byte ptr [0x4daa], 1
+  F70C:1577  c606aa4d01     mov byte ptr [0x4daa], 1               ; reg_B6_new
   F70C:157C  c45e06         les bx, ptr [bp + 6]
   F70C:157F  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:1583  2ae4           sub ah, ah
-  F70C:1585  a3ac4d         mov word ptr [0x4dac], ax
+  F70C:1585  a3ac4d         mov word ptr [0x4dac], ax              ; reg_B6_value
   F70C:1588  e98000         jmp loc_F70C_160B
 loc_F70C_158B:
   F70C:158B  c45e06         les bx, ptr [bp + 6]
   F70C:158E  26807f0200     cmp byte ptr es:[bx + 2], 0
   F70C:1593  7513           jne loc_F70C_15A8
-  F70C:1595  c606ae4d01     mov byte ptr [0x4dae], 1
+  F70C:1595  c606ae4d01     mov byte ptr [0x4dae], 1               ; reg_B7_new
   F70C:159A  c45e06         les bx, ptr [bp + 6]
   F70C:159D  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:15A1  2ae4           sub ah, ah
-  F70C:15A3  a3b04d         mov word ptr [0x4db0], ax
+  F70C:15A3  a3b04d         mov word ptr [0x4db0], ax              ; reg_B7_value
   F70C:15A6  eb63           jmp loc_F70C_160B
 loc_F70C_15A8:
-  F70C:15A8  c606b24d01     mov byte ptr [0x4db2], 1
+  F70C:15A8  c606b24d01     mov byte ptr [0x4db2], 1               ; reg_B8_new
   F70C:15AD  c45e06         les bx, ptr [bp + 6]
   F70C:15B0  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:15B4  2ae4           sub ah, ah
-  F70C:15B6  a3b44d         mov word ptr [0x4db4], ax
+  F70C:15B6  a3b44d         mov word ptr [0x4db4], ax              ; reg_B8_value
   F70C:15B9  eb50           jmp loc_F70C_160B
 loc_F70C_15BB:
   F70C:15BB  c45e06         les bx, ptr [bp + 6]
   F70C:15BE  26807f0200     cmp byte ptr es:[bx + 2], 0
   F70C:15C3  7513           jne loc_F70C_15D8
-  F70C:15C5  c606ba4d01     mov byte ptr [0x4dba], 1
+  F70C:15C5  c606ba4d01     mov byte ptr [0x4dba], 1               ; reg_B9_new
   F70C:15CA  c45e06         les bx, ptr [bp + 6]
   F70C:15CD  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:15D1  2ae4           sub ah, ah
-  F70C:15D3  a3bc4d         mov word ptr [0x4dbc], ax
+  F70C:15D3  a3bc4d         mov word ptr [0x4dbc], ax              ; reg_B9_value
   F70C:15D6  eb33           jmp loc_F70C_160B
 loc_F70C_15D8:
-  F70C:15D8  c606be4d01     mov byte ptr [0x4dbe], 1
+  F70C:15D8  c606be4d01     mov byte ptr [0x4dbe], 1               ; reg_BA_new
   F70C:15DD  c45e06         les bx, ptr [bp + 6]
   F70C:15E0  268a4703       mov al, byte ptr es:[bx + 3]
   F70C:15E4  2ae4           sub ah, ah
-  F70C:15E6  a3c04d         mov word ptr [0x4dc0], ax
+  F70C:15E6  a3c04d         mov word ptr [0x4dc0], ax              ; reg_BA_value
   F70C:15E9  eb20           jmp loc_F70C_160B
 loc_F70C_15EB:
-  F70C:15EB  c606d64d01     mov byte ptr [0x4dd6], 1
+  F70C:15EB  c606d64d01     mov byte ptr [0x4dd6], 1               ; reg_BB_new
   F70C:15F0  c45e06         les bx, ptr [bp + 6]
   F70C:15F3  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:15F7  a3d84d         mov word ptr [0x4dd8], ax
+  F70C:15F7  a3d84d         mov word ptr [0x4dd8], ax              ; reg_BB_value
   F70C:15FA  eb0f           jmp loc_F70C_160B
 loc_F70C_15FC:
-  F70C:15FC  c606da4d01     mov byte ptr [0x4dda], 1
+  F70C:15FC  c606da4d01     mov byte ptr [0x4dda], 1               ; reg_BC_new
   F70C:1601  c45e06         les bx, ptr [bp + 6]
   F70C:1604  268b4742       mov ax, word ptr es:[bx + 0x42]
-  F70C:1608  a3dc4d         mov word ptr [0x4ddc], ax
+  F70C:1608  a3dc4d         mov word ptr [0x4ddc], ax              ; reg_BC_value
 loc_F70C_160B:
   F70C:160B  9abc2564f2     lcall mark_something_new
 loc_F70C_1610:
@@ -16595,6 +16851,7 @@ loc_F70C_1610:
   F70C:1613  cb             retf 
 
 ; ---------------- bus_message   linear F86D4
+; main loop: one message from the bus, finds its routine
 ; called from F000:01F6
 bus_message:
   F70C:1614  55             push bp
@@ -16608,19 +16865,19 @@ bus_message:
   F70C:1625  7403           je loc_F70C_162A
   F70C:1627  e95505         jmp loc_F70C_1B7F
 loc_F70C_162A:
-  F70C:162A  b8a230         mov ax, 0x30a2
+  F70C:162A  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:162D  1e             push ds
   F70C:162E  50             push ax
   F70C:162F  9a070037fa     lcall bus_get_message
   F70C:1634  83c404         add sp, 4
-  F70C:1637  803ea2301e     cmp byte ptr [0x30a2], 0x1e
+  F70C:1637  803ea2301e     cmp byte ptr [0x30a2], 0x1e            ; bus_message_bytes
   F70C:163C  750b           jne loc_F70C_1649
   F70C:163E  9a190064f2     lcall get_awaited_report
   F70C:1643  8a0ea330       mov cl, byte ptr [0x30a3]
   F70C:1647  eb09           jmp loc_F70C_1652
 loc_F70C_1649:
   F70C:1649  9a190064f2     lcall get_awaited_report
-  F70C:164E  8a0ea230       mov cl, byte ptr [0x30a2]
+  F70C:164E  8a0ea230       mov cl, byte ptr [0x30a2]              ; bus_message_bytes
 loc_F70C_1652:
   F70C:1652  2aed           sub ch, ch
   F70C:1654  3bc1           cmp ax, cx
@@ -16633,7 +16890,7 @@ loc_F70C_1652:
   F70C:1667  44             inc sp
   F70C:1668  9a210117f2     lcall scsi_finish
 loc_F70C_166D:
-  F70C:166D  a0a230         mov al, byte ptr [0x30a2]
+  F70C:166D  a0a230         mov al, byte ptr [0x30a2]              ; bus_message_bytes
   F70C:1670  2ae4           sub ah, ah
   F70C:1672  0e             push cs
   F70C:1673  07             pop es
@@ -16724,174 +16981,174 @@ loc_F70C_1681:
   F70C:1768  .dw loc_F70C_1B62   ; 74, value 98
   F70C:176A  .dw loc_F70C_1B6E   ; 75, value EF
 loc_F70C_176C:
-  F70C:176C  b8a230         mov ax, 0x30a2
+  F70C:176C  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:176F  1e             push ds
   F70C:1770  50             push ax
   F70C:1771  0e             push cs
-  F70C:1772  e866fc         call sub_F70C_13DB
+  F70C:1772  e866fc         call msg_1E_calibration
 loc_F70C_1775:
   F70C:1775  83c404         add sp, 4
   F70C:1778  e90404         jmp loc_F70C_1B7F
 loc_F70C_177B:
-  F70C:177B  b8a230         mov ax, 0x30a2
+  F70C:177B  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:177E  1e             push ds
   F70C:177F  50             push ax
   F70C:1780  0e             push cs
-  F70C:1781  e8bafa         call sub_F70C_123E
+  F70C:1781  e8bafa         call msg_1F_tables
   F70C:1784  ebef           jmp loc_F70C_1775
 loc_F70C_1786:
-  F70C:1786  c606364d01     mov byte ptr [0x4d36], 1
+  F70C:1786  c606364d01     mov byte ptr [0x4d36], 1               ; reg_65_new
   F70C:178B  803ea330ff     cmp byte ptr [0x30a3], 0xff
   F70C:1790  7509           jne loc_F70C_179B
-  F70C:1792  c706384d0000   mov word ptr [0x4d38], 0
+  F70C:1792  c706384d0000   mov word ptr [0x4d38], 0               ; reg_65_value
   F70C:1798  e9df03         jmp loc_F70C_1B7A
 loc_F70C_179B:
-  F70C:179B  c706384d0100   mov word ptr [0x4d38], 1
+  F70C:179B  c706384d0100   mov word ptr [0x4d38], 1               ; reg_65_value
   F70C:17A1  e9d603         jmp loc_F70C_1B7A
 loc_F70C_17A4:
-  F70C:17A4  c606364e01     mov byte ptr [0x4e36], 1
+  F70C:17A4  c606364e01     mov byte ptr [0x4e36], 1               ; reg_BD_new
   F70C:17A9  a0a330         mov al, byte ptr [0x30a3]
   F70C:17AC  2ae4           sub ah, ah
-  F70C:17AE  a3384e         mov word ptr [0x4e38], ax
+  F70C:17AE  a3384e         mov word ptr [0x4e38], ax              ; reg_BD_value
   F70C:17B1  e9c603         jmp loc_F70C_1B7A
 loc_F70C_17B4:
-  F70C:17B4  b8a230         mov ax, 0x30a2
+  F70C:17B4  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:17B7  1e             push ds
   F70C:17B8  50             push ax
   F70C:17B9  0e             push cs
-  F70C:17BA  e88ae8         call sub_F70C_0047
+  F70C:17BA  e88ae8         call msg_40_ht
   F70C:17BD  ebb6           jmp loc_F70C_1775
 loc_F70C_17BF:
-  F70C:17BF  b8a230         mov ax, 0x30a2
+  F70C:17BF  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:17C2  1e             push ds
   F70C:17C3  50             push ax
   F70C:17C4  0e             push cs
-  F70C:17C5  e8c2e8         call sub_F70C_008A
+  F70C:17C5  e8c2e8         call msg_41_gun_alignment
   F70C:17C8  ebab           jmp loc_F70C_1775
 loc_F70C_17CA:
-  F70C:17CA  b8a230         mov ax, 0x30a2
+  F70C:17CA  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:17CD  1e             push ds
   F70C:17CE  50             push ax
   F70C:17CF  0e             push cs
   F70C:17D0  e874e9         call msg_42_evac_request
   F70C:17D3  eba0           jmp loc_F70C_1775
 loc_F70C_17D5:
-  F70C:17D5  b8a230         mov ax, 0x30a2
+  F70C:17D5  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:17D8  1e             push ds
   F70C:17D9  50             push ax
   F70C:17DA  0e             push cs
-  F70C:17DB  e8bce9         call sub_F70C_019A
+  F70C:17DB  e8bce9         call msg_43_vent
   F70C:17DE  eb95           jmp loc_F70C_1775
 loc_F70C_17E0:
-  F70C:17E0  b8a230         mov ax, 0x30a2
+  F70C:17E0  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:17E3  1e             push ds
   F70C:17E4  50             push ax
   F70C:17E5  0e             push cs
   F70C:17E6  e843ea         call msg_44_vacuum_mode
   F70C:17E9  eb8a           jmp loc_F70C_1775
 loc_F70C_17EB:
-  F70C:17EB  b8a230         mov ax, 0x30a2
+  F70C:17EB  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:17EE  1e             push ds
   F70C:17EF  50             push ax
   F70C:17F0  0e             push cs
-  F70C:17F1  e899ea         call sub_F70C_028D
+  F70C:17F1  e899ea         call msg_45_airlock_pump
   F70C:17F4  e97eff         jmp loc_F70C_1775
 loc_F70C_17F7:
-  F70C:17F7  b8a230         mov ax, 0x30a2
+  F70C:17F7  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:17FA  1e             push ds
   F70C:17FB  50             push ax
   F70C:17FC  0e             push cs
-  F70C:17FD  e8c5ea         call sub_F70C_02C5
+  F70C:17FD  e8c5ea         call msg_46_airlock_vent
   F70C:1800  e972ff         jmp loc_F70C_1775
 loc_F70C_1803:
-  F70C:1803  b8a230         mov ax, 0x30a2
+  F70C:1803  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1806  1e             push ds
   F70C:1807  50             push ax
   F70C:1808  0e             push cs
-  F70C:1809  e8f1ea         call sub_F70C_02FD
+  F70C:1809  e8f1ea         call msg_47_blank
   F70C:180C  e966ff         jmp loc_F70C_1775
 loc_F70C_180F:
-  F70C:180F  b8a230         mov ax, 0x30a2
+  F70C:180F  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1812  1e             push ds
   F70C:1813  50             push ax
   F70C:1814  0e             push cs
-  F70C:1815  e828eb         call sub_F70C_0340
+  F70C:1815  e828eb         call msg_48_lens_reset
   F70C:1818  e95aff         jmp loc_F70C_1775
 loc_F70C_181B:
-  F70C:181B  b8a230         mov ax, 0x30a2
+  F70C:181B  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:181E  1e             push ds
   F70C:181F  50             push ax
   F70C:1820  0e             push cs
-  F70C:1821  e86ceb         call sub_F70C_0390
+  F70C:1821  e86ceb         call msg_49_focus_wobbler
   F70C:1824  e94eff         jmp loc_F70C_1775
 loc_F70C_1827:
-  F70C:1827  b8a230         mov ax, 0x30a2
+  F70C:1827  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:182A  1e             push ds
   F70C:182B  50             push ax
   F70C:182C  0e             push cs
-  F70C:182D  e8a3eb         call sub_F70C_03D3
+  F70C:182D  e8a3eb         call msg_4A_dynamic_focus
   F70C:1830  e942ff         jmp loc_F70C_1775
 loc_F70C_1833:
-  F70C:1833  b8a230         mov ax, 0x30a2
+  F70C:1833  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1836  1e             push ds
   F70C:1837  50             push ax
   F70C:1838  0e             push cs
-  F70C:1839  e8daeb         call sub_F70C_0416
+  F70C:1839  e8daeb         call msg_4B_scan_mode
   F70C:183C  e936ff         jmp loc_F70C_1775
 loc_F70C_183F:
-  F70C:183F  b8a230         mov ax, 0x30a2
+  F70C:183F  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1842  1e             push ds
   F70C:1843  50             push ax
   F70C:1844  0e             push cs
-  F70C:1845  e80aec         call sub_F70C_0452
+  F70C:1845  e80aec         call msg_4D_focus_coil_sweep
   F70C:1848  e92aff         jmp loc_F70C_1775
 loc_F70C_184B:
-  F70C:184B  b8a230         mov ax, 0x30a2
+  F70C:184B  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:184E  1e             push ds
   F70C:184F  50             push ax
   F70C:1850  0e             push cs
-  F70C:1851  e846ec         call sub_F70C_049A
+  F70C:1851  e846ec         call msg_4E
   F70C:1854  e91eff         jmp loc_F70C_1775
 loc_F70C_1857:
-  F70C:1857  b8a230         mov ax, 0x30a2
+  F70C:1857  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:185A  1e             push ds
   F70C:185B  50             push ax
   F70C:185C  0e             push cs
-  F70C:185D  e87dec         call sub_F70C_04DD
+  F70C:185D  e87dec         call msg_4F_signal
   F70C:1860  e912ff         jmp loc_F70C_1775
 loc_F70C_1863:
-  F70C:1863  b8a230         mov ax, 0x30a2
+  F70C:1863  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1866  1e             push ds
   F70C:1867  50             push ax
   F70C:1868  0e             push cs
-  F70C:1869  e88fec         call sub_F70C_04FB
+  F70C:1869  e88fec         call msg_50_shadow
   F70C:186C  e906ff         jmp loc_F70C_1775
 loc_F70C_186F:
-  F70C:186F  c6065e4d01     mov byte ptr [0x4d5e], 1
+  F70C:186F  c6065e4d01     mov byte ptr [0x4d5e], 1               ; reg_87_new
   F70C:1874  a0a330         mov al, byte ptr [0x30a3]
   F70C:1877  250f00         and ax, 0xf
-  F70C:187A  a3604d         mov word ptr [0x4d60], ax
+  F70C:187A  a3604d         mov word ptr [0x4d60], ax              ; reg_87_value
   F70C:187D  e9fa02         jmp loc_F70C_1B7A
 loc_F70C_1880:
-  F70C:1880  b8a230         mov ax, 0x30a2
+  F70C:1880  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1883  1e             push ds
   F70C:1884  50             push ax
   F70C:1885  0e             push cs
-  F70C:1886  e8d8ec         call sub_F70C_0561
+  F70C:1886  e8d8ec         call msg_52_auto_contrast
   F70C:1889  e9e9fe         jmp loc_F70C_1775
 loc_F70C_188C:
-  F70C:188C  b8a230         mov ax, 0x30a2
+  F70C:188C  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:188F  1e             push ds
   F70C:1890  50             push ax
   F70C:1891  0e             push cs
-  F70C:1892  e818ed         call sub_F70C_05AD
+  F70C:1892  e818ed         call msg_53_auto_focus
   F70C:1895  e9ddfe         jmp loc_F70C_1775
 loc_F70C_1898:
-  F70C:1898  b8a230         mov ax, 0x30a2
+  F70C:1898  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:189B  1e             push ds
   F70C:189C  50             push ax
   F70C:189D  0e             push cs
-  F70C:189E  e858ed         call sub_F70C_05F9
+  F70C:189E  e858ed         call msg_54_auto_stigmator
   F70C:18A1  e9d1fe         jmp loc_F70C_1775
 loc_F70C_18A4:
   F70C:18A4  a0a330         mov al, byte ptr [0x30a3]
@@ -16914,38 +17171,38 @@ loc_F70C_18C1:
   F70C:18C1  b80100         mov ax, 1
   F70C:18C4  ebf0           jmp loc_F70C_18B6
 loc_F70C_18C6:
-  F70C:18C6  b8a230         mov ax, 0x30a2
+  F70C:18C6  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:18C9  1e             push ds
   F70C:18CA  50             push ax
   F70C:18CB  0e             push cs
-  F70C:18CC  e876ed         call sub_F70C_0645
+  F70C:18CC  e876ed         call msg_59_line_scan
   F70C:18CF  e9a3fe         jmp loc_F70C_1775
 loc_F70C_18D2:
-  F70C:18D2  b8a230         mov ax, 0x30a2
+  F70C:18D2  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:18D5  1e             push ds
   F70C:18D6  50             push ax
   F70C:18D7  0e             push cs
-  F70C:18D8  e8a1ed         call sub_F70C_067C
+  F70C:18D8  e8a1ed         call msg_5C_polarity
   F70C:18DB  e997fe         jmp loc_F70C_1775
 loc_F70C_18DE:
-  F70C:18DE  b8a230         mov ax, 0x30a2
+  F70C:18DE  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:18E1  1e             push ds
   F70C:18E2  50             push ax
   F70C:18E3  0e             push cs
-  F70C:18E4  e8dded         call sub_F70C_06C4
+  F70C:18E4  e8dded         call msg_5E_photo_auto
   F70C:18E7  e98bfe         jmp loc_F70C_1775
 loc_F70C_18EA:
-  F70C:18EA  b8a230         mov ax, 0x30a2
+  F70C:18EA  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:18ED  1e             push ds
   F70C:18EE  50             push ax
   F70C:18EF  0e             push cs
-  F70C:18F0  e81dee         call sub_F70C_0710
+  F70C:18F0  e81dee         call msg_5F_accv_auto
   F70C:18F3  e97ffe         jmp loc_F70C_1775
 loc_F70C_18F6:
   F70C:18F6  a0a330         mov al, byte ptr [0x30a3]
   F70C:18F9  2ae4           sub ah, ah
   F70C:18FB  50             push ax
-  F70C:18FC  9a650275f9     lcall sub_F975_0265
+  F70C:18FC  9a650275f9     lcall set_reg_16_FilaLamp
 loc_F70C_1901:
   F70C:1901  44             inc sp
   F70C:1902  44             inc sp
@@ -16954,28 +17211,28 @@ loc_F70C_1906:
   F70C:1906  a0a330         mov al, byte ptr [0x30a3]
   F70C:1909  2ae4           sub ah, ah
   F70C:190B  50             push ax
-  F70C:190C  9a900175f9     lcall sub_F975_0190
+  F70C:190C  9a900175f9     lcall set_reg_15_LoadCurr
   F70C:1911  eba9           jmp loc_F70C_18BC
 loc_F70C_1913:
   F70C:1913  a0a330         mov al, byte ptr [0x30a3]
   F70C:1916  2ae4           sub ah, ah
   F70C:1918  50             push ax
-  F70C:1919  9a280075f9     lcall sub_F975_0028
+  F70C:1919  9a280075f9     lcall set_reg_01_EvacSeq
   F70C:191E  eb9c           jmp loc_F70C_18BC
 loc_F70C_1920:
   F70C:1920  a0a330         mov al, byte ptr [0x30a3]
   F70C:1923  2ae4           sub ah, ah
   F70C:1925  50             push ax
-  F70C:1926  9a110175f9     lcall sub_F975_0111
+  F70C:1926  9a110175f9     lcall set_reg_02_EvacErr
   F70C:192B  ebd4           jmp loc_F70C_1901
 loc_F70C_192D:
   F70C:192D  a0a330         mov al, byte ptr [0x30a3]
   F70C:1930  2ae4           sub ah, ah
   F70C:1932  50             push ax
-  F70C:1933  9a2d0175f9     lcall sub_F975_012D
+  F70C:1933  9a2d0175f9     lcall set_reg_03_EvacAtt
   F70C:1938  ebc7           jmp loc_F70C_1901
 loc_F70C_193A:
-  F70C:193A  9a6600e7f6     lcall sub_F6E7_0066
+  F70C:193A  9a6600e7f6     lcall is_meter_on
   F70C:193F  0bc0           or ax, ax
   F70C:1941  7503           jne loc_F70C_1946
   F70C:1943  e93902         jmp loc_F70C_1B7F
@@ -16992,12 +17249,12 @@ loc_F70C_1958:
   F70C:1958  a0a330         mov al, byte ptr [0x30a3]
   F70C:195B  2ae4           sub ah, ah
   F70C:195D  50             push ax
-  F70C:195E  9a880075f9     lcall sub_F975_0088
+  F70C:195E  9a880075f9     lcall set_reg_0F_AlcSeq
   F70C:1963  e956ff         jmp loc_F70C_18BC
 loc_F70C_1966:
-  F70C:1966  c606ba4e01     mov byte ptr [0x4eba], 1
+  F70C:1966  c606ba4e01     mov byte ptr [0x4eba], 1               ; reg_5E_new
   F70C:196B  a1e430         mov ax, word ptr [0x30e4]
-  F70C:196E  a3bc4e         mov word ptr [0x4ebc], ax
+  F70C:196E  a3bc4e         mov word ptr [0x4ebc], ax              ; reg_5E_value
   F70C:1971  e90602         jmp loc_F70C_1B7A
 loc_F70C_1974:
   F70C:1974  a0a330         mov al, byte ptr [0x30a3]
@@ -17005,224 +17262,224 @@ loc_F70C_1974:
   F70C:1979  d1f8           sar ax, 1
   F70C:197B  d1f8           sar ax, 1
   F70C:197D  50             push ax
-  F70C:197E  9a210675f9     lcall sub_F975_0621
+  F70C:197E  9a210675f9     lcall set_reg_1B_CollectorVoltage
   F70C:1983  e97bff         jmp loc_F70C_1901
 loc_F70C_1986:
   F70C:1986  a0a330         mov al, byte ptr [0x30a3]
   F70C:1989  250f00         and ax, 0xf
   F70C:198C  50             push ax
-  F70C:198D  9aa90775f9     lcall sub_F975_07A9
+  F70C:198D  9aa90775f9     lcall set_reg_96_AGCTYPE
   F70C:1992  e96cff         jmp loc_F70C_1901
 loc_F70C_1995:
-  F70C:1995  b8a230         mov ax, 0x30a2
+  F70C:1995  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1998  1e             push ds
   F70C:1999  50             push ax
   F70C:199A  9a2c001ff9     lcall msg_6B_line_profile
   F70C:199F  83c404         add sp, 4
-  F70C:19A2  c606224e01     mov byte ptr [0x4e22], 1
+  F70C:19A2  c606224e01     mov byte ptr [0x4e22], 1               ; reg_D9_new
   F70C:19A7  a0a330         mov al, byte ptr [0x30a3]
   F70C:19AA  8ae0           mov ah, al
   F70C:19AC  2ac0           sub al, al
   F70C:19AE  8a0ea430       mov cl, byte ptr [0x30a4]
   F70C:19B2  2aed           sub ch, ch
   F70C:19B4  0bc1           or ax, cx
-  F70C:19B6  a3244e         mov word ptr [0x4e24], ax
+  F70C:19B6  a3244e         mov word ptr [0x4e24], ax              ; reg_D9_value
   F70C:19B9  e9be01         jmp loc_F70C_1B7A
 loc_F70C_19BC:
-  F70C:19BC  b8a230         mov ax, 0x30a2
+  F70C:19BC  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:19BF  1e             push ds
   F70C:19C0  50             push ax
   F70C:19C1  0e             push cs
-  F70C:19C2  e897ed         call sub_F70C_075C
+  F70C:19C2  e897ed         call msg_6E_search_curve
   F70C:19C5  e9adfd         jmp loc_F70C_1775
 loc_F70C_19C8:
-  F70C:19C8  b8a230         mov ax, 0x30a2
+  F70C:19C8  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:19CB  1e             push ds
   F70C:19CC  50             push ax
   F70C:19CD  0e             push cs
-  F70C:19CE  e848ee         call sub_F70C_0819
+  F70C:19CE  e848ee         call msg_70_photo_unit
   F70C:19D1  e9a1fd         jmp loc_F70C_1775
 loc_F70C_19D4:
-  F70C:19D4  b8a230         mov ax, 0x30a2
+  F70C:19D4  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:19D7  1e             push ds
   F70C:19D8  50             push ax
   F70C:19D9  0e             push cs
-  F70C:19DA  e884ee         call sub_F70C_0861
+  F70C:19DA  e884ee         call msg_71_low_vacuum
   F70C:19DD  e995fd         jmp loc_F70C_1775
 loc_F70C_19E0:
-  F70C:19E0  b8a230         mov ax, 0x30a2
+  F70C:19E0  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:19E3  1e             push ds
   F70C:19E4  50             push ax
   F70C:19E5  0e             push cs
   F70C:19E6  e8c4f0         call msg_72_scan
   F70C:19E9  e989fd         jmp loc_F70C_1775
 loc_F70C_19EC:
-  F70C:19EC  b8a230         mov ax, 0x30a2
+  F70C:19EC  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:19EF  1e             push ds
   F70C:19F0  50             push ax
   F70C:19F1  0e             push cs
-  F70C:19F2  e8bbf1         call sub_F70C_0BB0
+  F70C:19F2  e8bbf1         call msg_73_pcd
   F70C:19F5  e97dfd         jmp loc_F70C_1775
 loc_F70C_19F8:
-  F70C:19F8  b8a230         mov ax, 0x30a2
+  F70C:19F8  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:19FB  1e             push ds
   F70C:19FC  50             push ax
   F70C:19FD  0e             push cs
-  F70C:19FE  e804f2         call sub_F70C_0C05
+  F70C:19FE  e804f2         call msg_74_vent_lock
   F70C:1A01  e971fd         jmp loc_F70C_1775
 loc_F70C_1A04:
-  F70C:1A04  b8a230         mov ax, 0x30a2
+  F70C:1A04  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1A07  1e             push ds
   F70C:1A08  50             push ax
   F70C:1A09  0e             push cs
   F70C:1A0A  e835f2         call msg_75
   F70C:1A0D  e965fd         jmp loc_F70C_1775
 loc_F70C_1A10:
-  F70C:1A10  b8a230         mov ax, 0x30a2
+  F70C:1A10  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1A13  1e             push ds
   F70C:1A14  50             push ax
   F70C:1A15  0e             push cs
   F70C:1A16  e8c1f2         call msg_77
   F70C:1A19  e959fd         jmp loc_F70C_1775
 loc_F70C_1A1C:
-  F70C:1A1C  b8a230         mov ax, 0x30a2
+  F70C:1A1C  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1A1F  1e             push ds
   F70C:1A20  50             push ax
   F70C:1A21  0e             push cs
-  F70C:1A22  e80ff4         call sub_F70C_0E34
+  F70C:1A22  e80ff4         call msg_78_stage_type
   F70C:1A25  e94dfd         jmp loc_F70C_1775
 loc_F70C_1A28:
-  F70C:1A28  b8a230         mov ax, 0x30a2
+  F70C:1A28  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1A2B  1e             push ds
   F70C:1A2C  50             push ax
   F70C:1A2D  0e             push cs
-  F70C:1A2E  e878f9         call sub_F70C_13A9
+  F70C:1A2E  e878f9         call msg_79_chamber_scope
   F70C:1A31  e941fd         jmp loc_F70C_1775
 loc_F70C_1A34:
   F70C:1A34  a0a330         mov al, byte ptr [0x30a3]
   F70C:1A37  2ae4           sub ah, ah
   F70C:1A39  50             push ax
-  F70C:1A3A  9aac0175f9     lcall sub_F975_01AC
+  F70C:1A3A  9aac0175f9     lcall set_reg_11_Accv
   F70C:1A3F  e9bffe         jmp loc_F70C_1901
 loc_F70C_1A42:
   F70C:1A42  a0a330         mov al, byte ptr [0x30a3]
   F70C:1A45  2ae4           sub ah, ah
   F70C:1A47  50             push ax
-  F70C:1A48  9af50175f9     lcall sub_F975_01F5
+  F70C:1A48  9af50175f9     lcall set_reg_12_Fila
   F70C:1A4D  e9b1fe         jmp loc_F70C_1901
 loc_F70C_1A50:
   F70C:1A50  a0a330         mov al, byte ptr [0x30a3]
   F70C:1A53  2ae4           sub ah, ah
   F70C:1A55  50             push ax
-  F70C:1A56  9a2d0275f9     lcall sub_F975_022D
+  F70C:1A56  9a2d0275f9     lcall set_reg_13_GunBiasC
   F70C:1A5B  e9a3fe         jmp loc_F70C_1901
 loc_F70C_1A5E:
   F70C:1A5E  a0a330         mov al, byte ptr [0x30a3]
   F70C:1A61  2ae4           sub ah, ah
   F70C:1A63  50             push ax
-  F70C:1A64  9a490275f9     lcall sub_F975_0249
+  F70C:1A64  9a490275f9     lcall set_reg_14_GunBiasF
   F70C:1A69  e995fe         jmp loc_F70C_1901
 loc_F70C_1A6C:
   F70C:1A6C  a0a330         mov al, byte ptr [0x30a3]
   F70C:1A6F  2ae4           sub ah, ah
   F70C:1A71  50             push ax
-  F70C:1A72  9a810275f9     lcall sub_F975_0281
+  F70C:1A72  9a810275f9     lcall set_reg_20_GunAlinXT
   F70C:1A77  e987fe         jmp loc_F70C_1901
 loc_F70C_1A7A:
   F70C:1A7A  a0a330         mov al, byte ptr [0x30a3]
   F70C:1A7D  2ae4           sub ah, ah
   F70C:1A7F  50             push ax
-  F70C:1A80  9a9d0275f9     lcall sub_F975_029D
+  F70C:1A80  9a9d0275f9     lcall set_reg_22_GunAlinXS
   F70C:1A85  e979fe         jmp loc_F70C_1901
 loc_F70C_1A88:
   F70C:1A88  a0a330         mov al, byte ptr [0x30a3]
   F70C:1A8B  2ae4           sub ah, ah
   F70C:1A8D  50             push ax
-  F70C:1A8E  9ab90275f9     lcall sub_F975_02B9
+  F70C:1A8E  9ab90275f9     lcall set_reg_21_GunAlinYT
   F70C:1A93  e96bfe         jmp loc_F70C_1901
 loc_F70C_1A96:
   F70C:1A96  a0a330         mov al, byte ptr [0x30a3]
   F70C:1A99  2ae4           sub ah, ah
   F70C:1A9B  50             push ax
-  F70C:1A9C  9ad50275f9     lcall sub_F975_02D5
+  F70C:1A9C  9ad50275f9     lcall set_reg_23_GunAlinYS
   F70C:1AA1  e95dfe         jmp loc_F70C_1901
 loc_F70C_1AA4:
   F70C:1AA4  ff36e430       push word ptr [0x30e4]
-  F70C:1AA8  9a380375f9     lcall sub_F975_0338
+  F70C:1AA8  9a380375f9     lcall set_reg_30_CL
   F70C:1AAD  e951fe         jmp loc_F70C_1901
 loc_F70C_1AB0:
-  F70C:1AB0  b8a230         mov ax, 0x30a2
+  F70C:1AB0  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1AB3  1e             push ds
   F70C:1AB4  50             push ax
   F70C:1AB5  0e             push cs
-  F70C:1AB6  e845f7         call sub_F70C_11FE
+  F70C:1AB6  e845f7         call msg_89_objective
   F70C:1AB9  e9b9fc         jmp loc_F70C_1775
 loc_F70C_1ABC:
   F70C:1ABC  ff36e430       push word ptr [0x30e4]
-  F70C:1AC0  9a720475f9     lcall sub_F975_0472
+  F70C:1AC0  9a720475f9     lcall set_reg_40_StigX
   F70C:1AC5  e939fe         jmp loc_F70C_1901
 loc_F70C_1AC8:
   F70C:1AC8  ff36e430       push word ptr [0x30e4]
-  F70C:1ACC  9a8e0475f9     lcall sub_F975_048E
+  F70C:1ACC  9a8e0475f9     lcall set_reg_41_StigY
   F70C:1AD1  e92dfe         jmp loc_F70C_1901
 loc_F70C_1AD4:
   F70C:1AD4  a0a330         mov al, byte ptr [0x30a3]
   F70C:1AD7  2ae4           sub ah, ah
   F70C:1AD9  50             push ax
-  F70C:1ADA  9a560475f9     lcall sub_F975_0456
+  F70C:1ADA  9a560475f9     lcall set_reg_35_DFCLevel
   F70C:1ADF  e91ffe         jmp loc_F70C_1901
 loc_F70C_1AE2:
   F70C:1AE2  a0a330         mov al, byte ptr [0x30a3]
   F70C:1AE5  2ae4           sub ah, ah
   F70C:1AE7  50             push ax
-  F70C:1AE8  9a490575f9     lcall sub_F975_0549
+  F70C:1AE8  9a490575f9     lcall set_reg_50_Mag
   F70C:1AED  e911fe         jmp loc_F70C_1901
 loc_F70C_1AF0:
   F70C:1AF0  ff36e430       push word ptr [0x30e4]
-  F70C:1AF4  9ae90575f9     lcall sub_F975_05E9
+  F70C:1AF4  9ae90575f9     lcall set_reg_60_FineShiftX
   F70C:1AF9  e905fe         jmp loc_F70C_1901
 loc_F70C_1AFC:
   F70C:1AFC  ff36e430       push word ptr [0x30e4]
-  F70C:1B00  9a050675f9     lcall sub_F975_0605
+  F70C:1B00  9a050675f9     lcall set_reg_61_FineShiftY
   F70C:1B05  e9f9fd         jmp loc_F70C_1901
 loc_F70C_1B08:
   F70C:1B08  ff36e430       push word ptr [0x30e4]
-  F70C:1B0C  9acd0575f9     lcall sub_F975_05CD
+  F70C:1B0C  9acd0575f9     lcall set_reg_70_AfcCurr
   F70C:1B11  e9edfd         jmp loc_F70C_1901
 loc_F70C_1B14:
-  F70C:1B14  c6062a4d01     mov byte ptr [0x4d2a], 1
+  F70C:1B14  c6062a4d01     mov byte ptr [0x4d2a], 1               ; reg_62_new
   F70C:1B19  a0a330         mov al, byte ptr [0x30a3]
   F70C:1B1C  2ae4           sub ah, ah
-  F70C:1B1E  a32c4d         mov word ptr [0x4d2c], ax
+  F70C:1B1E  a32c4d         mov word ptr [0x4d2c], ax              ; reg_62_value
   F70C:1B21  eb57           jmp loc_F70C_1B7A
 loc_F70C_1B23:
-  F70C:1B23  c6062e4d01     mov byte ptr [0x4d2e], 1
+  F70C:1B23  c6062e4d01     mov byte ptr [0x4d2e], 1               ; reg_63_new
   F70C:1B28  a0a330         mov al, byte ptr [0x30a3]
   F70C:1B2B  2ae4           sub ah, ah
-  F70C:1B2D  a3304d         mov word ptr [0x4d30], ax
+  F70C:1B2D  a3304d         mov word ptr [0x4d30], ax              ; reg_63_value
   F70C:1B30  eb48           jmp loc_F70C_1B7A
 loc_F70C_1B32:
   F70C:1B32  ff36ea30       push word ptr [0x30ea]
-  F70C:1B36  9ab10575f9     lcall sub_F975_05B1
+  F70C:1B36  9ab10575f9     lcall set_reg_52
   F70C:1B3B  e9c3fd         jmp loc_F70C_1901
 loc_F70C_1B3E:
   F70C:1B3E  ff36e430       push word ptr [0x30e4]
-  F70C:1B42  9a3d0675f9     lcall sub_F975_063D
+  F70C:1B42  9a3d0675f9     lcall set_reg_80_Cont
   F70C:1B47  e9b7fd         jmp loc_F70C_1901
 loc_F70C_1B4A:
   F70C:1B4A  ff36e430       push word ptr [0x30e4]
-  F70C:1B4E  9a590675f9     lcall sub_F975_0659
+  F70C:1B4E  9a590675f9     lcall set_reg_81_Brt
   F70C:1B53  e9abfd         jmp loc_F70C_1901
 loc_F70C_1B56:
   F70C:1B56  ff36e430       push word ptr [0x30e4]
-  F70C:1B5A  9aad0675f9     lcall sub_F975_06AD
+  F70C:1B5A  9aad0675f9     lcall set_reg_84_ShadowLevel
   F70C:1B5F  e99ffd         jmp loc_F70C_1901
 loc_F70C_1B62:
   F70C:1B62  ff36e430       push word ptr [0x30e4]
-  F70C:1B66  9a910675f9     lcall sub_F975_0691
+  F70C:1B66  9a910675f9     lcall set_reg_86_Suppress
   F70C:1B6B  e993fd         jmp loc_F70C_1901
 loc_F70C_1B6E:
-  F70C:1B6E  b8a230         mov ax, 0x30a2
+  F70C:1B6E  b8a230         mov ax, 0x30a2                         ; bus_message_bytes
   F70C:1B71  1e             push ds
   F70C:1B72  50             push ax
   F70C:1B73  0e             push cs
@@ -17237,6 +17494,7 @@ loc_F70C_1B7F:
   F70C:1B82  cb             retf 
 
 ; ---------------- init_register_numbers   linear F8C43
+; writes the numbers into the register table
 ; called from F000:01F1
 init_register_numbers:
   F70C:1B83  55             push bp
@@ -17398,34 +17656,36 @@ init_register_numbers:
   F70C:1E7B  5d             pop bp
   F70C:1E7C  cb             retf 
 
-; ---------------- sub_F8F3_000D   linear F8F3D
+; ---------------- set_pc_was_silent   linear F8F3D
+; 1 = the PC was silent when EVAC asked for permission
 ; called from F70C:0188, F8F3:019C
-sub_F8F3_000D:
+set_pc_was_silent:
   F8F3:000D  55             push bp
   F8F3:000E  8bec           mov bp, sp
   F8F3:0010  1e             push ds
   F8F3:0011  b84000         mov ax, 0x40
   F8F3:0014  8ed8           mov ds, ax
   F8F3:0016  8b4606         mov ax, word ptr [bp + 6]
-  F8F3:0019  a32e31         mov word ptr [0x312e], ax
+  F8F3:0019  a32e31         mov word ptr [0x312e], ax              ; pc_was_silent
   F8F3:001C  1f             pop ds
   F8F3:001D  5d             pop bp
   F8F3:001E  cb             retf 
 
-; ---------------- sub_F8F3_001F   linear F8F4F
+; ---------------- get_pc_was_silent   linear F8F4F
 ; called from F8F3:0179
-sub_F8F3_001F:
+get_pc_was_silent:
   F8F3:001F  55             push bp
   F8F3:0020  8bec           mov bp, sp
   F8F3:0022  1e             push ds
   F8F3:0023  b84000         mov ax, 0x40
   F8F3:0026  8ed8           mov ds, ax
-  F8F3:0028  a12e31         mov ax, word ptr [0x312e]
+  F8F3:0028  a12e31         mov ax, word ptr [0x312e]              ; pc_was_silent
   F8F3:002B  1f             pop ds
   F8F3:002C  5d             pop bp
   F8F3:002D  cb             retf 
 
 ; ---------------- timed_jobs   linear F8F5E
+; main loop: runs the jobs that are due
 ; called from F000:0205
 timed_jobs:
   F8F3:002E  55             push bp
@@ -17433,16 +17693,16 @@ timed_jobs:
   F8F3:0031  1e             push ds
   F8F3:0032  b84000         mov ax, 0x40
   F8F3:0035  8ed8           mov ds, ax
-  F8F3:0037  833e223101     cmp word ptr [0x3122], 1
+  F8F3:0037  833e223101     cmp word ptr [0x3122], 1               ; job_every_tick
   F8F3:003C  7506           jne loc_F8F3_0044
-  F8F3:003E  c70622310000   mov word ptr [0x3122], 0
+  F8F3:003E  c70622310000   mov word ptr [0x3122], 0               ; job_every_tick
 loc_F8F3_0044:
-  F8F3:0044  833e243101     cmp word ptr [0x3124], 1
+  F8F3:0044  833e243101     cmp word ptr [0x3124], 1               ; job_freeze_250ms
   F8F3:0049  750b           jne loc_F8F3_0056
   F8F3:004B  9a100acbf4     lcall freeze_pending_check
-  F8F3:0050  c70624310000   mov word ptr [0x3124], 0
+  F8F3:0050  c70624310000   mov word ptr [0x3124], 0               ; job_freeze_250ms
 loc_F8F3_0056:
-  F8F3:0056  833e263101     cmp word ptr [0x3126], 1
+  F8F3:0056  833e263101     cmp word ptr [0x3126], 1               ; job_photo_text_50ms
   F8F3:005B  7517           jne loc_F8F3_0074
   F8F3:005D  2bc0           sub ax, ax
   F8F3:005F  50             push ax
@@ -17453,26 +17713,26 @@ loc_F8F3_0056:
   F8F3:0065  50             push ax
   F8F3:0066  9a0800dbf5     lcall photo_text
   F8F3:006B  83c408         add sp, 8
-  F8F3:006E  c70626310000   mov word ptr [0x3126], 0
+  F8F3:006E  c70626310000   mov word ptr [0x3126], 0               ; job_photo_text_50ms
 loc_F8F3_0074:
-  F8F3:0074  833e283101     cmp word ptr [0x3128], 1
+  F8F3:0074  833e283101     cmp word ptr [0x3128], 1               ; job_evac_request_500ms
   F8F3:0079  750b           jne loc_F8F3_0086
   F8F3:007B  9a1e2664f2     lcall answer_evac_request
-  F8F3:0080  c70628310000   mov word ptr [0x3128], 0
+  F8F3:0080  c70628310000   mov word ptr [0x3128], 0               ; job_evac_request_500ms
 loc_F8F3_0086:
-  F8F3:0086  833e2a3101     cmp word ptr [0x312a], 1
+  F8F3:0086  833e2a3101     cmp word ptr [0x312a], 1               ; job_pc_watchdog
   F8F3:008B  750b           jne loc_F8F3_0098
   F8F3:008D  9a482664f2     lcall pc_watchdog_check
-  F8F3:0092  c7062a310000   mov word ptr [0x312a], 0
+  F8F3:0092  c7062a310000   mov word ptr [0x312a], 0               ; job_pc_watchdog
 loc_F8F3_0098:
-  F8F3:0098  833e2c3101     cmp word ptr [0x312c], 1
+  F8F3:0098  833e2c3101     cmp word ptr [0x312c], 1               ; job_report_timeout
   F8F3:009D  752a           jne loc_F8F3_00C9
   F8F3:009F  b8ff00         mov ax, 0xff
   F8F3:00A2  50             push ax
   F8F3:00A3  9a070064f2     lcall set_awaited_report
   F8F3:00A8  9a490064f2     lcall report_timeout
-  F8F3:00AD  c7062c310000   mov word ptr [0x312c], 0
-  F8F3:00B3  b85016         mov ax, 0x1650                         ; 'timer6 timeout '
+  F8F3:00AD  c7062c310000   mov word ptr [0x312c], 0               ; job_report_timeout
+  F8F3:00B3  b85016         mov ax, 0x1650                         ; text_timer6_timeout, 'timer6 timeout '
   F8F3:00B6  1e             push ds
   F8F3:00B7  50             push ax
   F8F3:00B8  9a970474f0     lcall debug_puts
@@ -17486,6 +17746,7 @@ loc_F8F3_00C9:
   F8F3:00CB  cb             retf 
 
 ; ---------------- panel_watchdog_start   linear F8FFC
+; 2.5 s watch on the PC
 ; called from F264:0E8E
 panel_watchdog_start:
   F8F3:00CC  55             push bp
@@ -17493,11 +17754,11 @@ panel_watchdog_start:
   F8F3:00CF  1e             push ds
   F8F3:00D0  b84000         mov ax, 0x40
   F8F3:00D3  8ed8           mov ds, ax
-  F8F3:00D5  c70634310000   mov word ptr [0x3134], 0
-  F8F3:00DB  c70630310100   mov word ptr [0x3130], 1
+  F8F3:00D5  c70634310000   mov word ptr [0x3134], 0               ; pc_watchdog_ticks
+  F8F3:00DB  c70630310100   mov word ptr [0x3130], 1               ; pc_watchdog_on
   F8F3:00E1  2bc0           sub ax, ax
   F8F3:00E3  50             push ax
-  F8F3:00E4  9a00000cf7     lcall sub_F70C_0000
+  F8F3:00E4  9a00000cf7     lcall set_pc_alive
   F8F3:00E9  44             inc sp
   F8F3:00EA  44             inc sp
   F8F3:00EB  1f             pop ds
@@ -17505,6 +17766,7 @@ panel_watchdog_start:
   F8F3:00ED  cb             retf 
 
 ; ---------------- panel_watchdog_stop   linear F901E
+; stops it
 ; called from F264:0E9C, F264:2665
 panel_watchdog_stop:
   F8F3:00EE  55             push bp
@@ -17512,12 +17774,13 @@ panel_watchdog_stop:
   F8F3:00F1  1e             push ds
   F8F3:00F2  b84000         mov ax, 0x40
   F8F3:00F5  8ed8           mov ds, ax
-  F8F3:00F7  c70630310000   mov word ptr [0x3130], 0
+  F8F3:00F7  c70630310000   mov word ptr [0x3130], 0               ; pc_watchdog_on
   F8F3:00FD  1f             pop ds
   F8F3:00FE  5d             pop bp
   F8F3:00FF  cb             retf 
 
 ; ---------------- report_timer_start   linear F9030
+; 1 s for the answer to an FA
 ; called from F264:0675
 report_timer_start:
   F8F3:0100  55             push bp
@@ -17525,13 +17788,14 @@ report_timer_start:
   F8F3:0103  1e             push ds
   F8F3:0104  b84000         mov ax, 0x40
   F8F3:0107  8ed8           mov ds, ax
-  F8F3:0109  c70636310000   mov word ptr [0x3136], 0
-  F8F3:010F  c70632310100   mov word ptr [0x3132], 1
+  F8F3:0109  c70636310000   mov word ptr [0x3136], 0               ; report_timer_ticks
+  F8F3:010F  c70632310100   mov word ptr [0x3132], 1               ; report_timer_on
   F8F3:0115  1f             pop ds
   F8F3:0116  5d             pop bp
   F8F3:0117  cb             retf 
 
 ; ---------------- report_timer_stop   linear F9048
+; stops it
 ; called from F0C4:0E80, F70C:1658
 report_timer_stop:
   F8F3:0118  55             push bp
@@ -17539,12 +17803,13 @@ report_timer_stop:
   F8F3:011B  1e             push ds
   F8F3:011C  b84000         mov ax, 0x40
   F8F3:011F  8ed8           mov ds, ax
-  F8F3:0121  c70632310000   mov word ptr [0x3132], 0
+  F8F3:0121  c70632310000   mov word ptr [0x3132], 0               ; report_timer_on
   F8F3:0127  1f             pop ds
   F8F3:0128  5d             pop bp
   F8F3:0129  cb             retf 
 
 ; ---------------- tick_5ms   linear F905A
+; counts the times of all jobs
 ; called from F036:01C1
 tick_5ms:
   F8F3:012A  55             push bp
@@ -17552,64 +17817,65 @@ tick_5ms:
   F8F3:012D  1e             push ds
   F8F3:012E  b84000         mov ax, 0x40
   F8F3:0131  8ed8           mov ds, ax
-  F8F3:0133  ff063831       inc word ptr [0x3138]
-  F8F3:0137  833e383101     cmp word ptr [0x3138], 1
+  F8F3:0133  ff063831       inc word ptr [0x3138]                  ; tick_count_every
+  F8F3:0137  833e383101     cmp word ptr [0x3138], 1               ; tick_count_every
   F8F3:013C  750c           jne loc_F8F3_014A
-  F8F3:013E  c70638310000   mov word ptr [0x3138], 0
-  F8F3:0144  c70622310100   mov word ptr [0x3122], 1
+  F8F3:013E  c70638310000   mov word ptr [0x3138], 0               ; tick_count_every
+  F8F3:0144  c70622310100   mov word ptr [0x3122], 1               ; job_every_tick
 loc_F8F3_014A:
-  F8F3:014A  ff063a31       inc word ptr [0x313a]
-  F8F3:014E  833e3a3132     cmp word ptr [0x313a], 0x32
+  F8F3:014A  ff063a31       inc word ptr [0x313a]                  ; freeze_ticks
+  F8F3:014E  833e3a3132     cmp word ptr [0x313a], 0x32            ; freeze_ticks
   F8F3:0153  750c           jne loc_F8F3_0161
-  F8F3:0155  c7063a310000   mov word ptr [0x313a], 0
-  F8F3:015B  c70624310100   mov word ptr [0x3124], 1
+  F8F3:0155  c7063a310000   mov word ptr [0x313a], 0               ; freeze_ticks
+  F8F3:015B  c70624310100   mov word ptr [0x3124], 1               ; job_freeze_250ms
 loc_F8F3_0161:
-  F8F3:0161  ff063c31       inc word ptr [0x313c]
-  F8F3:0165  833e3c310a     cmp word ptr [0x313c], 0xa
+  F8F3:0161  ff063c31       inc word ptr [0x313c]                  ; photo_text_ticks
+  F8F3:0165  833e3c310a     cmp word ptr [0x313c], 0xa             ; photo_text_ticks
   F8F3:016A  750c           jne loc_F8F3_0178
-  F8F3:016C  c7063c310000   mov word ptr [0x313c], 0
-  F8F3:0172  c70626310100   mov word ptr [0x3126], 1
+  F8F3:016C  c7063c310000   mov word ptr [0x313c], 0               ; photo_text_ticks
+  F8F3:0172  c70626310100   mov word ptr [0x3126], 1               ; job_photo_text_50ms
 loc_F8F3_0178:
   F8F3:0178  0e             push cs
-  F8F3:0179  e8a3fe         call sub_F8F3_001F
+  F8F3:0179  e8a3fe         call get_pc_was_silent
   F8F3:017C  3d0100         cmp ax, 1
   F8F3:017F  7520           jne loc_F8F3_01A1
-  F8F3:0181  ff063e31       inc word ptr [0x313e]
-  F8F3:0185  833e3e3164     cmp word ptr [0x313e], 0x64
+  F8F3:0181  ff063e31       inc word ptr [0x313e]                  ; evac_request_ticks
+  F8F3:0185  833e3e3164     cmp word ptr [0x313e], 0x64            ; evac_request_ticks
   F8F3:018A  7515           jne loc_F8F3_01A1
-  F8F3:018C  c7063e310000   mov word ptr [0x313e], 0
-  F8F3:0192  c70628310100   mov word ptr [0x3128], 1
+  F8F3:018C  c7063e310000   mov word ptr [0x313e], 0               ; evac_request_ticks
+  F8F3:0192  c70628310100   mov word ptr [0x3128], 1               ; job_evac_request_500ms
   F8F3:0198  2bc0           sub ax, ax
   F8F3:019A  50             push ax
   F8F3:019B  0e             push cs
-  F8F3:019C  e86efe         call sub_F8F3_000D
+  F8F3:019C  e86efe         call set_pc_was_silent
   F8F3:019F  44             inc sp
   F8F3:01A0  44             inc sp
 loc_F8F3_01A1:
-  F8F3:01A1  833e303101     cmp word ptr [0x3130], 1
+  F8F3:01A1  833e303101     cmp word ptr [0x3130], 1               ; pc_watchdog_on
   F8F3:01A6  7518           jne loc_F8F3_01C0
-  F8F3:01A8  ff063431       inc word ptr [0x3134]
-  F8F3:01AC  813e3431f401   cmp word ptr [0x3134], 0x1f4
+  F8F3:01A8  ff063431       inc word ptr [0x3134]                  ; pc_watchdog_ticks
+  F8F3:01AC  813e3431f401   cmp word ptr [0x3134], 0x1f4           ; pc_watchdog_ticks
   F8F3:01B2  750c           jne loc_F8F3_01C0
-  F8F3:01B4  c70634310000   mov word ptr [0x3134], 0
-  F8F3:01BA  c7062a310100   mov word ptr [0x312a], 1
+  F8F3:01B4  c70634310000   mov word ptr [0x3134], 0               ; pc_watchdog_ticks
+  F8F3:01BA  c7062a310100   mov word ptr [0x312a], 1               ; job_pc_watchdog
 loc_F8F3_01C0:
-  F8F3:01C0  833e323101     cmp word ptr [0x3132], 1
+  F8F3:01C0  833e323101     cmp word ptr [0x3132], 1               ; report_timer_on
   F8F3:01C5  751e           jne loc_F8F3_01E5
-  F8F3:01C7  ff063631       inc word ptr [0x3136]
-  F8F3:01CB  813e3631c800   cmp word ptr [0x3136], 0xc8
+  F8F3:01C7  ff063631       inc word ptr [0x3136]                  ; report_timer_ticks
+  F8F3:01CB  813e3631c800   cmp word ptr [0x3136], 0xc8            ; report_timer_ticks
   F8F3:01D1  7512           jne loc_F8F3_01E5
-  F8F3:01D3  c70636310000   mov word ptr [0x3136], 0
-  F8F3:01D9  c7062c310100   mov word ptr [0x312c], 1
-  F8F3:01DF  c70632310000   mov word ptr [0x3132], 0
+  F8F3:01D3  c70636310000   mov word ptr [0x3136], 0               ; report_timer_ticks
+  F8F3:01D9  c7062c310100   mov word ptr [0x312c], 1               ; job_report_timeout
+  F8F3:01DF  c70632310000   mov word ptr [0x3132], 0               ; report_timer_on
 loc_F8F3_01E5:
   F8F3:01E5  1f             pop ds
   F8F3:01E6  5d             pop bp
   F8F3:01E7  cb             retf 
 
-; ---------------- sub_F8F3_01E8   linear F9118
+; ---------------- set_auto_scan_timer_0   linear F9118
+; U22 counter 0 (port 310), mode 3, 16-bit divider: not connected on the drawing (OUT0 is NC6)
 ; called from F8F3:027A
-sub_F8F3_01E8:
+set_auto_scan_timer_0:
   F8F3:01E8  55             push bp
   F8F3:01E9  8bec           mov bp, sp
   F8F3:01EB  1e             push ds
@@ -17617,20 +17883,21 @@ sub_F8F3_01E8:
   F8F3:01EF  8ed8           mov ds, ax
   F8F3:01F1  b83600         mov ax, 0x36
   F8F3:01F4  ba1603         mov dx, 0x316
-  F8F3:01F7  ee             out dx, al                             ; port 0316 = 36
+  F8F3:01F7  ee             out dx, al                             ; port 0316 u22_control = 36
   F8F3:01F8  8a4606         mov al, byte ptr [bp + 6]
   F8F3:01FB  ba1003         mov dx, 0x310
-  F8F3:01FE  ee             out dx, al                             ; port 0310
+  F8F3:01FE  ee             out dx, al                             ; port 0310 u22_counter_0
   F8F3:01FF  8a4607         mov al, byte ptr [bp + 7]
   F8F3:0202  ba1003         mov dx, 0x310
-  F8F3:0205  ee             out dx, al                             ; port 0310
+  F8F3:0205  ee             out dx, al                             ; port 0310 u22_counter_0
   F8F3:0206  1f             pop ds
   F8F3:0207  5d             pop bp
   F8F3:0208  cb             retf 
 
-; ---------------- sub_F8F3_0209   linear F9139
+; ---------------- set_auto_scan_timer_1   linear F9139
+; U22 counter 1 (port 312): horizontal blanking of the auto scan, NP14 pin 2
 ; called from F8F3:0282
-sub_F8F3_0209:
+set_auto_scan_timer_1:
   F8F3:0209  55             push bp
   F8F3:020A  8bec           mov bp, sp
   F8F3:020C  1e             push ds
@@ -17638,20 +17905,21 @@ sub_F8F3_0209:
   F8F3:0210  8ed8           mov ds, ax
   F8F3:0212  b87600         mov ax, 0x76
   F8F3:0215  ba1603         mov dx, 0x316
-  F8F3:0218  ee             out dx, al                             ; port 0316 = 76
+  F8F3:0218  ee             out dx, al                             ; port 0316 u22_control = 76
   F8F3:0219  8a4606         mov al, byte ptr [bp + 6]
   F8F3:021C  ba1203         mov dx, 0x312
-  F8F3:021F  ee             out dx, al                             ; port 0312
+  F8F3:021F  ee             out dx, al                             ; port 0312 u22_counter_1
   F8F3:0220  8a4607         mov al, byte ptr [bp + 7]
   F8F3:0223  ba1203         mov dx, 0x312
-  F8F3:0226  ee             out dx, al                             ; port 0312
+  F8F3:0226  ee             out dx, al                             ; port 0312 u22_counter_1
   F8F3:0227  1f             pop ds
   F8F3:0228  5d             pop bp
   F8F3:0229  cb             retf 
 
-; ---------------- sub_F8F3_022A   linear F915A
+; ---------------- set_auto_scan_timer_2   linear F915A
+; U22 counter 2 (port 314): vertical blanking of the auto scan, NP14 pin 3. D5 normally, B1 for two of the automatic functions of the 5900 family
 ; called from F0C4:0C7D, F0C4:0CAD, F0C4:0CDD, F0C4:0D0D, F8F3:028A
-sub_F8F3_022A:
+set_auto_scan_timer_2:
   F8F3:022A  55             push bp
   F8F3:022B  8bec           mov bp, sp
   F8F3:022D  1e             push ds
@@ -17659,18 +17927,19 @@ sub_F8F3_022A:
   F8F3:0231  8ed8           mov ds, ax
   F8F3:0233  b8b400         mov ax, 0xb4
   F8F3:0236  ba1603         mov dx, 0x316
-  F8F3:0239  ee             out dx, al                             ; port 0316 = B4
+  F8F3:0239  ee             out dx, al                             ; port 0316 u22_control = B4
   F8F3:023A  8a4606         mov al, byte ptr [bp + 6]
   F8F3:023D  ba1403         mov dx, 0x314
-  F8F3:0240  ee             out dx, al                             ; port 0314
+  F8F3:0240  ee             out dx, al                             ; port 0314 u22_counter_2
   F8F3:0241  8a4607         mov al, byte ptr [bp + 7]
   F8F3:0244  ba1403         mov dx, 0x314
-  F8F3:0247  ee             out dx, al                             ; port 0314
+  F8F3:0247  ee             out dx, al                             ; port 0314 u22_counter_2
   F8F3:0248  1f             pop ds
   F8F3:0249  5d             pop bp
   F8F3:024A  cb             retf 
 
 ; ---------------- enable_tick   linear F917B
+; starts the V50 timer interrupt and the timers of U22
 ; called from F000:01CA
 enable_tick:
   F8F3:024B  55             push bp
@@ -17685,28 +17954,29 @@ enable_tick:
   F8F3:0260  26c7070300     mov word ptr es:[bx], 3
   F8F3:0265  26c7470251f0   mov word ptr es:[bx + 2], 0xf051
   F8F3:026B  ba02f8         mov dx, 0xf802
-  F8F3:026E  ec             in al, dx                              ; port F802
+  F8F3:026E  ec             in al, dx                              ; port F802 v50_interrupt_mask
   F8F3:026F  24fe           and al, 0xfe
   F8F3:0271  ba02f8         mov dx, 0xf802
-  F8F3:0274  ee             out dx, al                             ; port F802
+  F8F3:0274  ee             out dx, al                             ; port F802 v50_interrupt_mask
   F8F3:0275  b8d500         mov ax, 0xd5
   F8F3:0278  50             push ax
   F8F3:0279  0e             push cs
-  F8F3:027A  e86bff         call sub_F8F3_01E8
+  F8F3:027A  e86bff         call set_auto_scan_timer_0
   F8F3:027D  b8d500         mov ax, 0xd5
   F8F3:0280  50             push ax
   F8F3:0281  0e             push cs
-  F8F3:0282  e884ff         call sub_F8F3_0209
+  F8F3:0282  e884ff         call set_auto_scan_timer_1
   F8F3:0285  b8d500         mov ax, 0xd5
   F8F3:0288  50             push ax
   F8F3:0289  0e             push cs
-  F8F3:028A  e89dff         call sub_F8F3_022A
+  F8F3:028A  e89dff         call set_auto_scan_timer_2
   F8F3:028D  83c406         add sp, 6
   F8F3:0290  1f             pop ds
   F8F3:0291  5d             pop bp
   F8F3:0292  cb             retf 
 
 ; ---------------- set_lv_table_entry   linear F91C3
+; one entry of the low vacuum table
 ; called from F70C:0A91
 set_lv_table_entry:
   F91C:0003  55             push bp
@@ -17718,7 +17988,7 @@ set_lv_table_entry:
   F91C:000F  2aff           sub bh, bh
   F91C:0011  d1e3           shl bx, 1
   F91C:0013  8a460a         mov al, byte ptr [bp + 0xa]
-  F91C:0016  88874031       mov byte ptr [bx + 0x3140], al
+  F91C:0016  88874031       mov byte ptr [bx + 0x3140], al         ; lv_table
   F91C:001A  8a5e06         mov bl, byte ptr [bp + 6]
   F91C:001D  2aff           sub bh, bh
   F91C:001F  d1e3           shl bx, 1
@@ -17728,21 +17998,23 @@ set_lv_table_entry:
   F91C:0029  5d             pop bp
   F91C:002A  cb             retf 
 
-; ---------------- sub_F91C_002B   linear F91EB
+; ---------------- lv_table_ptr   linear F91EB
+; address of the low vacuum table
 ; called from F264:1E33
-sub_F91C_002B:
+lv_table_ptr:
   F91C:002B  55             push bp
   F91C:002C  8bec           mov bp, sp
   F91C:002E  1e             push ds
   F91C:002F  b84000         mov ax, 0x40
   F91C:0032  8ed8           mov ds, ax
-  F91C:0034  b84031         mov ax, 0x3140
+  F91C:0034  b84031         mov ax, 0x3140                         ; lv_table
   F91C:0037  8cda           mov dx, ds
   F91C:0039  1f             pop ds
   F91C:003A  5d             pop bp
   F91C:003B  cb             retf 
 
 ; ---------------- line_profile_clear   linear F91FC
+; clears the 640 bytes
 ; called from F264:11D8, F91F:004A
 line_profile_clear:
   F91F:000C  55             push bp
@@ -17754,7 +18026,7 @@ line_profile_clear:
   F91F:0018  50             push ax
   F91F:0019  2bc0           sub ax, ax
   F91F:001B  50             push ax
-  F91F:001C  b8a431         mov ax, 0x31a4
+  F91F:001C  b8a431         mov ax, 0x31a4                         ; line_profile
   F91F:001F  1e             push ds
   F91F:0020  50             push ax
   F91F:0021  9a0500f7fa     lcall memset
@@ -17764,6 +18036,7 @@ line_profile_clear:
   F91F:002B  cb             retf 
 
 ; ---------------- msg_6B_line_profile   linear F921C
+; 16 samples of the line profile, taken as they are or averaged with the old ones
 ; called from F70C:199A
 msg_6B_line_profile:
   F91F:002C  55             push bp
@@ -17812,7 +18085,7 @@ loc_F91F_0089:
   F91F:0094  d3e0           shl ax, cl
   F91F:0096  0346fe         add ax, word ptr [bp - 2]
   F91F:0099  93             xchg bx, ax
-  F91F:009A  8a87a431       mov al, byte ptr [bx + 0x31a4]
+  F91F:009A  8a87a431       mov al, byte ptr [bx + 0x31a4]         ; line_profile
   F91F:009E  2ae4           sub ah, ah
   F91F:00A0  8b4efe         mov cx, word ptr [bp - 2]
   F91F:00A3  c45e06         les bx, ptr [bp + 6]
@@ -17829,7 +18102,7 @@ loc_F91F_0089:
   F91F:00C0  b104           mov cl, 4
   F91F:00C2  d3e3           shl bx, cl
   F91F:00C4  035efe         add bx, word ptr [bp - 2]
-  F91F:00C7  8887a431       mov byte ptr [bx + 0x31a4], al
+  F91F:00C7  8887a431       mov byte ptr [bx + 0x31a4], al         ; line_profile
   F91F:00CB  ff46fe         inc word ptr [bp - 2]
 loc_F91F_00CE:
   F91F:00CE  837efe10       cmp word ptr [bp - 2], 0x10
@@ -17841,6 +18114,7 @@ loc_F91F_00D4:
   F91F:00D8  cb             retf 
 
 ; ---------------- cdb_EC_read_line_profile   linear F92C9
+; EC and ED: line profile
 ; called from F264:0323
 cdb_EC_read_line_profile:
   F91F:00D9  55             push bp
@@ -17858,7 +18132,7 @@ cdb_EC_read_line_profile:
   F91F:00F1  2ae4           sub ah, ah
   F91F:00F3  0146fe         add word ptr [bp - 2], ax
   F91F:00F6  ff76fe         push word ptr [bp - 2]
-  F91F:00F9  b8a431         mov ax, 0x31a4
+  F91F:00F9  b8a431         mov ax, 0x31a4                         ; line_profile
   F91F:00FC  1e             push ds
   F91F:00FD  50             push ax
   F91F:00FE  2bc0           sub ax, ax
@@ -17878,9 +18152,10 @@ cdb_EC_read_line_profile:
   F91F:0124  5d             pop bp
   F91F:0125  cb             retf 
 
-; ---------------- msg_88_spot_size   linear F9316
+; ---------------- link_msg_0080_spot_texts   linear F9316
+; message 0080 of NM12: one of the four spot size texts for CE 80
 ; called from F0C4:11FF
-msg_88_spot_size:
+link_msg_0080_spot_texts:
   F931:0006  55             push bp
   F931:0007  8bec           mov bp, sp
   F931:0009  1e             push ds
@@ -17911,9 +18186,10 @@ loc_F931_0043:
   F931:0044  5d             pop bp
   F931:0045  cb             retf 
 
-; ---------------- cdb_D4_read_lv_table_head   linear F9356
+; ---------------- cdb_CE_80_spot_texts   linear F9356
+; CE 80: the texts
 ; called from F264:2354
-cdb_D4_read_lv_table_head:
+cdb_CE_80_spot_texts:
   F931:0046  55             push bp
   F931:0047  8bec           mov bp, sp
   F931:0049  1e             push ds
@@ -17922,7 +18198,7 @@ cdb_D4_read_lv_table_head:
   F931:004F  8a460a         mov al, byte ptr [bp + 0xa]
   F931:0052  2ae4           sub ah, ah
   F931:0054  50             push ax
-  F931:0055  b82c34         mov ax, 0x342c
+  F931:0055  b82c34         mov ax, 0x342c                         ; spot_strings
   F931:0058  1e             push ds
   F931:0059  50             push ax
   F931:005A  2bc0           sub ax, ax
@@ -17943,9 +18219,10 @@ cdb_D4_read_lv_table_head:
   F931:0081  5d             pop bp
   F931:0082  cb             retf 
 
-; ---------------- sub_F931_0083   linear F9393
+; ---------------- link_msg_0F08_lv_picture   linear F9393
+; block of 643 bytes from the link
 ; called from F0C4:11BD
-sub_F931_0083:
+link_msg_0F08_lv_picture:
   F931:0083  55             push bp
   F931:0084  8bec           mov bp, sp
   F931:0086  83ec06         sub sp, 6
@@ -17974,14 +18251,14 @@ sub_F931_0083:
   F931:00B6  268a4f06       mov cl, byte ptr es:[bx + 6]
   F931:00BA  2aed           sub ch, ch
   F931:00BC  0bc1           or ax, cx
-  F931:00BE  a32434         mov word ptr [0x3424], ax
+  F931:00BE  a32434         mov word ptr [0x3424], ax              ; lv_picture_blocks
   F931:00C1  b8e803         mov ax, 0x3e8
   F931:00C4  50             push ax
   F931:00C5  9a110036f0     lcall delay
   F931:00CA  44             inc sp
   F931:00CB  44             inc sp
-  F931:00CC  c70628340000   mov word ptr [0x3428], 0
-  F931:00D2  c606263400     mov byte ptr [0x3426], 0
+  F931:00CC  c70628340000   mov word ptr [0x3428], 0               ; lv_picture_position
+  F931:00D2  c606263400     mov byte ptr [0x3426], 0               ; lv_picture_block_number
   F931:00D7  eb51           jmp loc_F931_012A
 loc_F931_00D9:
   F931:00D9  26807f0504     cmp byte ptr es:[bx + 5], 4
@@ -17994,21 +18271,21 @@ loc_F931_00D9:
   F931:00ED  52             push dx
   F931:00EE  50             push ax
   F931:00EF  b87c34         mov ax, 0x347c
-  F931:00F2  03062834       add ax, word ptr [0x3428]
+  F931:00F2  03062834       add ax, word ptr [0x3428]              ; lv_picture_position
   F931:00F6  1e             push ds
   F931:00F7  50             push ax
   F931:00F8  9a4203f7fa     lcall memcpy
   F931:00FD  83c40a         add sp, 0xa
-  F931:0100  810628348302   add word ptr [0x3428], 0x283
-  F931:0106  fe062634       inc byte ptr [0x3426]
-  F931:010A  a02634         mov al, byte ptr [0x3426]
+  F931:0100  810628348302   add word ptr [0x3428], 0x283           ; lv_picture_position
+  F931:0106  fe062634       inc byte ptr [0x3426]                  ; lv_picture_block_number
+  F931:010A  a02634         mov al, byte ptr [0x3426]              ; lv_picture_block_number
   F931:010D  2ae4           sub ah, ah
-  F931:010F  3b062434       cmp ax, word ptr [0x3424]
+  F931:010F  3b062434       cmp ax, word ptr [0x3424]              ; lv_picture_blocks
   F931:0113  750a           jne loc_F931_011F
   F931:0115  b80100         mov ax, 1
   F931:0118  50             push ax
   F931:0119  0e             push cs
-  F931:011A  e88800         call sub_F931_01A5
+  F931:011A  e88800         call set_semdata_ready
   F931:011D  eb27           jmp loc_F931_0146
 loc_F931_011F:
   F931:011F  b8e803         mov ax, 0x3e8
@@ -18024,10 +18301,10 @@ loc_F931_012A:
   F931:0132  50             push ax
   F931:0133  9a690174f0     lcall link_send
   F931:0138  83c406         add sp, 6
-  F931:013B  a02634         mov al, byte ptr [0x3426]
+  F931:013B  a02634         mov al, byte ptr [0x3426]              ; lv_picture_block_number
   F931:013E  2ae4           sub ah, ah
   F931:0140  50             push ax
-  F931:0141  9a2a0174f0     lcall sub_F074_012A
+  F931:0141  9a2a0174f0     lcall link_put_byte
 loc_F931_0146:
   F931:0146  44             inc sp
   F931:0147  44             inc sp
@@ -18039,9 +18316,10 @@ loc_F931_0148:
   F931:014D  5d             pop bp
   F931:014E  cb             retf 
 
-; ---------------- sub_F931_014F   linear F945F
+; ---------------- cdb_D5_82_read_auto_data   linear F945F
+; D4 or D5 with 82
 ; called from F264:2418
-sub_F931_014F:
+cdb_D5_82_read_auto_data:
   F931:014F  55             push bp
   F931:0150  8bec           mov bp, sp
   F931:0152  1e             push ds
@@ -18054,7 +18332,7 @@ sub_F931_014F:
   F931:0162  2aed           sub ch, ch
   F931:0164  0bc1           or ax, cx
   F931:0166  50             push ax
-  F931:0167  b87c34         mov ax, 0x347c
+  F931:0167  b87c34         mov ax, 0x347c                         ; auto_data
   F931:016A  1e             push ds
   F931:016B  50             push ax
   F931:016C  2bc0           sub ax, ax
@@ -18077,43 +18355,44 @@ sub_F931_014F:
   F931:0198  2bc0           sub ax, ax
   F931:019A  50             push ax
   F931:019B  0e             push cs
-  F931:019C  e80600         call sub_F931_01A5
+  F931:019C  e80600         call set_semdata_ready
   F931:019F  83c410         add sp, 0x10
   F931:01A2  1f             pop ds
   F931:01A3  5d             pop bp
   F931:01A4  cb             retf 
 
-; ---------------- sub_F931_01A5   linear F94B5
+; ---------------- set_semdata_ready   linear F94B5
 ; called from F931:011A, F931:019C
-sub_F931_01A5:
+set_semdata_ready:
   F931:01A5  55             push bp
   F931:01A6  8bec           mov bp, sp
   F931:01A8  1e             push ds
   F931:01A9  b84000         mov ax, 0x40
   F931:01AC  8ed8           mov ds, ax
   F931:01AE  8a4606         mov al, byte ptr [bp + 6]
-  F931:01B1  a27c4c         mov byte ptr [0x4c7c], al
+  F931:01B1  a27c4c         mov byte ptr [0x4c7c], al              ; semdata_ready
   F931:01B4  1f             pop ds
   F931:01B5  5d             pop bp
   F931:01B6  cb             retf 
 
-; ---------------- sub_F931_01B7   linear F94C7
+; ---------------- get_semdata_ready   linear F94C7
 ; called from F264:2369, F264:2375
-sub_F931_01B7:
+get_semdata_ready:
   F931:01B7  55             push bp
   F931:01B8  8bec           mov bp, sp
   F931:01BA  1e             push ds
   F931:01BB  b84000         mov ax, 0x40
   F931:01BE  8ed8           mov ds, ax
-  F931:01C0  a07c4c         mov al, byte ptr [0x4c7c]
+  F931:01C0  a07c4c         mov al, byte ptr [0x4c7c]              ; semdata_ready
   F931:01C3  2ae4           sub ah, ah
   F931:01C5  1f             pop ds
   F931:01C6  5d             pop bp
   F931:01C7  cb             retf 
 
-; ---------------- sub_F931_01C8   linear F94D8
+; ---------------- link_msg_0811_auto_data   linear F94D8
+; automatic function data from the link
 ; called from F0C4:120D
-sub_F931_01C8:
+link_msg_0811_auto_data:
   F931:01C8  55             push bp
   F931:01C9  8bec           mov bp, sp
   F931:01CB  83ec12         sub sp, 0x12
@@ -18137,12 +18416,12 @@ sub_F931_01C8:
   F931:01ED  2bc0           sub ax, ax
   F931:01EF  50             push ax
   F931:01F0  0e             push cs
-  F931:01F1  e83201         call sub_F931_0326
-  F931:01F4  c7062a340000   mov word ptr [0x342a], 0
+  F931:01F1  e83201         call set_autodata_ready
+  F931:01F4  c7062a340000   mov word ptr [0x342a], 0               ; auto_data_position
   F931:01FA  2bc0           sub ax, ax
   F931:01FC  50             push ax
   F931:01FD  0e             push cs
-  F931:01FE  e89e01         call sub_F931_039F
+  F931:01FE  e89e01         call set_autodata_size
   F931:0201  83c404         add sp, 4
 loc_F931_0204:
   F931:0204  c45e06         les bx, ptr [bp + 6]
@@ -18162,7 +18441,7 @@ loc_F931_0204:
   F931:022E  48             dec ax
   F931:022F  48             dec ax
   F931:0230  8946fc         mov word ptr [bp - 4], ax
-  F931:0233  b86016         mov ax, 0x1660                         ; 'autodata size= '
+  F931:0233  b86016         mov ax, 0x1660                         ; text_autodata, 'autodata size= '
   F931:0236  1e             push ds
   F931:0237  50             push ax
   F931:0238  9a970474f0     lcall debug_puts
@@ -18216,15 +18495,15 @@ loc_F931_0204:
   F931:02B4  52             push dx
   F931:02B5  50             push ax
   F931:02B6  b87c34         mov ax, 0x347c
-  F931:02B9  03062a34       add ax, word ptr [0x342a]
+  F931:02B9  03062a34       add ax, word ptr [0x342a]              ; auto_data_position
   F931:02BD  1e             push ds
   F931:02BE  50             push ax
   F931:02BF  9a4203f7fa     lcall memcpy
   F931:02C4  8b46fc         mov ax, word ptr [bp - 4]
-  F931:02C7  01062a34       add word ptr [0x342a], ax
-  F931:02CB  ff362a34       push word ptr [0x342a]
+  F931:02C7  01062a34       add word ptr [0x342a], ax              ; auto_data_position
+  F931:02CB  ff362a34       push word ptr [0x342a]                 ; auto_data_position
   F931:02CF  0e             push cs
-  F931:02D0  e8cc00         call sub_F931_039F
+  F931:02D0  e8cc00         call set_autodata_size
   F931:02D3  83c40c         add sp, 0xc
   F931:02D6  8a46ff         mov al, byte ptr [bp - 1]
   F931:02D9  2ae4           sub ah, ah
@@ -18236,7 +18515,7 @@ loc_F931_0204:
   F931:02E5  b80100         mov ax, 1
   F931:02E8  50             push ax
   F931:02E9  0e             push cs
-  F931:02EA  e83900         call sub_F931_0326
+  F931:02EA  e83900         call set_autodata_ready
   F931:02ED  b87f16         mov ax, 0x167f                         ; 'auto data end'
   F931:02F0  1e             push ds
   F931:02F1  50             push ax
@@ -18265,37 +18544,38 @@ loc_F931_031F:
   F931:0324  5d             pop bp
   F931:0325  cb             retf 
 
-; ---------------- sub_F931_0326   linear F9636
+; ---------------- set_autodata_ready   linear F9636
 ; called from F70C:07AD, F70C:07DD, F931:01F1, F931:02EA, F931:0396
-sub_F931_0326:
+set_autodata_ready:
   F931:0326  55             push bp
   F931:0327  8bec           mov bp, sp
   F931:0329  1e             push ds
   F931:032A  b84000         mov ax, 0x40
   F931:032D  8ed8           mov ds, ax
   F931:032F  8a4606         mov al, byte ptr [bp + 6]
-  F931:0332  a27d4c         mov byte ptr [0x4c7d], al
+  F931:0332  a27d4c         mov byte ptr [0x4c7d], al              ; autodata_ready
   F931:0335  1f             pop ds
   F931:0336  5d             pop bp
   F931:0337  cb             retf 
 
-; ---------------- sub_F931_0338   linear F9648
+; ---------------- get_autodata_ready   linear F9648
 ; called from F264:2386, F264:2392
-sub_F931_0338:
+get_autodata_ready:
   F931:0338  55             push bp
   F931:0339  8bec           mov bp, sp
   F931:033B  1e             push ds
   F931:033C  b84000         mov ax, 0x40
   F931:033F  8ed8           mov ds, ax
-  F931:0341  a07d4c         mov al, byte ptr [0x4c7d]
+  F931:0341  a07d4c         mov al, byte ptr [0x4c7d]              ; autodata_ready
   F931:0344  2ae4           sub ah, ah
   F931:0346  1f             pop ds
   F931:0347  5d             pop bp
   F931:0348  cb             retf 
 
-; ---------------- sub_F931_0349   linear F9659
+; ---------------- cdb_D5_84_read_auto_data   linear F9659
+; D4 or D5 with 84: the search curve
 ; called from F264:2433
-sub_F931_0349:
+cdb_D5_84_read_auto_data:
   F931:0349  55             push bp
   F931:034A  8bec           mov bp, sp
   F931:034C  1e             push ds
@@ -18308,7 +18588,7 @@ sub_F931_0349:
   F931:035C  2aed           sub ch, ch
   F931:035E  0bc1           or ax, cx
   F931:0360  50             push ax
-  F931:0361  b87c34         mov ax, 0x347c
+  F931:0361  b87c34         mov ax, 0x347c                         ; auto_data
   F931:0364  1e             push ds
   F931:0365  50             push ax
   F931:0366  2bc0           sub ax, ax
@@ -18331,56 +18611,58 @@ sub_F931_0349:
   F931:0392  2bc0           sub ax, ax
   F931:0394  50             push ax
   F931:0395  0e             push cs
-  F931:0396  e88dff         call sub_F931_0326
+  F931:0396  e88dff         call set_autodata_ready
   F931:0399  83c410         add sp, 0x10
   F931:039C  1f             pop ds
   F931:039D  5d             pop bp
   F931:039E  cb             retf 
 
-; ---------------- sub_F931_039F   linear F96AF
+; ---------------- set_autodata_size   linear F96AF
+; in bytes
 ; called from F70C:07B5, F931:01FE, F931:02D0, F931:03FC
-sub_F931_039F:
+set_autodata_size:
   F931:039F  55             push bp
   F931:03A0  8bec           mov bp, sp
   F931:03A2  1e             push ds
   F931:03A3  b84000         mov ax, 0x40
   F931:03A6  8ed8           mov ds, ax
   F931:03A8  8b4606         mov ax, word ptr [bp + 6]
-  F931:03AB  a37e4c         mov word ptr [0x4c7e], ax
+  F931:03AB  a37e4c         mov word ptr [0x4c7e], ax              ; autodata_size
   F931:03AE  1f             pop ds
   F931:03AF  5d             pop bp
   F931:03B0  cb             retf 
 
-; ---------------- sub_F931_03B1   linear F96C1
+; ---------------- get_autodata_size   linear F96C1
 ; called from F264:23A3, F264:23AF
-sub_F931_03B1:
+get_autodata_size:
   F931:03B1  55             push bp
   F931:03B2  8bec           mov bp, sp
   F931:03B4  1e             push ds
   F931:03B5  b84000         mov ax, 0x40
   F931:03B8  8ed8           mov ds, ax
-  F931:03BA  a17e4c         mov ax, word ptr [0x4c7e]
+  F931:03BA  a17e4c         mov ax, word ptr [0x4c7e]              ; autodata_size
   F931:03BD  1f             pop ds
   F931:03BE  5d             pop bp
   F931:03BF  cb             retf 
 
-; ---------------- sub_F931_03C0   linear F96D0
+; ---------------- set_autodata_position   linear F96D0
 ; called from F70C:07BD
-sub_F931_03C0:
+set_autodata_position:
   F931:03C0  55             push bp
   F931:03C1  8bec           mov bp, sp
   F931:03C3  1e             push ds
   F931:03C4  b84000         mov ax, 0x40
   F931:03C7  8ed8           mov ds, ax
   F931:03C9  8b4606         mov ax, word ptr [bp + 6]
-  F931:03CC  a3804c         mov word ptr [0x4c80], ax
+  F931:03CC  a3804c         mov word ptr [0x4c80], ax              ; autodata_position
   F931:03CF  1f             pop ds
   F931:03D0  5d             pop bp
   F931:03D1  cb             retf 
 
-; ---------------- sub_F931_03D2   linear F96E2
+; ---------------- autodata_add_word   linear F96E2
+; low byte first
 ; called from F70C:07D2, F70C:07EB, F70C:07F7, F70C:080F
-sub_F931_03D2:
+autodata_add_word:
   F931:03D2  55             push bp
   F931:03D3  8bec           mov bp, sp
   F931:03D5  1e             push ds
@@ -18392,111 +18674,113 @@ sub_F931_03D2:
   F931:03E2  16             push ss
   F931:03E3  50             push ax
   F931:03E4  b87c34         mov ax, 0x347c
-  F931:03E7  0306804c       add ax, word ptr [0x4c80]
+  F931:03E7  0306804c       add ax, word ptr [0x4c80]              ; autodata_position
   F931:03EB  1e             push ds
   F931:03EC  50             push ax
   F931:03ED  9a4203f7fa     lcall memcpy
-  F931:03F2  8306804c02     add word ptr [0x4c80], 2
-  F931:03F7  ff36804c       push word ptr [0x4c80]
+  F931:03F2  8306804c02     add word ptr [0x4c80], 2               ; autodata_position
+  F931:03F7  ff36804c       push word ptr [0x4c80]                 ; autodata_position
   F931:03FB  0e             push cs
-  F931:03FC  e8a0ff         call sub_F931_039F
+  F931:03FC  e8a0ff         call set_autodata_size
   F931:03FF  83c40c         add sp, 0xc
   F931:0402  1f             pop ds
   F931:0403  5d             pop bp
   F931:0404  cb             retf 
 
-; ---------------- sub_F971_0005   linear F9715
+; ---------------- set_holder   linear F9715
 ; called from F0C4:07B8
-sub_F971_0005:
+set_holder:
   F971:0005  55             push bp
   F971:0006  8bec           mov bp, sp
   F971:0008  1e             push ds
   F971:0009  b84000         mov ax, 0x40
   F971:000C  8ed8           mov ds, ax
   F971:000E  8b4606         mov ax, word ptr [bp + 6]
-  F971:0011  a3824c         mov word ptr [0x4c82], ax
+  F971:0011  a3824c         mov word ptr [0x4c82], ax              ; holder
   F971:0014  1f             pop ds
   F971:0015  5d             pop bp
   F971:0016  cb             retf 
 
-; ---------------- sub_F971_0017   linear F9727
+; ---------------- get_holder   linear F9727
 ; called from F264:201E
-sub_F971_0017:
+get_holder:
   F971:0017  55             push bp
   F971:0018  8bec           mov bp, sp
   F971:001A  1e             push ds
   F971:001B  b84000         mov ax, 0x40
   F971:001E  8ed8           mov ds, ax
-  F971:0020  a1824c         mov ax, word ptr [0x4c82]
+  F971:0020  a1824c         mov ax, word ptr [0x4c82]              ; holder
   F971:0023  1f             pop ds
   F971:0024  5d             pop bp
   F971:0025  cb             retf 
 
-; ---------------- sub_F971_0026   linear F9736
+; ---------------- set_link_auto_running   linear F9736
+; 1 to 7: which function
 ; called from F0C4:0F4B, F264:0831
-sub_F971_0026:
+set_link_auto_running:
   F971:0026  55             push bp
   F971:0027  8bec           mov bp, sp
   F971:0029  1e             push ds
   F971:002A  b84000         mov ax, 0x40
   F971:002D  8ed8           mov ds, ax
   F971:002F  8b4606         mov ax, word ptr [bp + 6]
-  F971:0032  a3844c         mov word ptr [0x4c84], ax
+  F971:0032  a3844c         mov word ptr [0x4c84], ax              ; link_auto_running
   F971:0035  1f             pop ds
   F971:0036  5d             pop bp
   F971:0037  cb             retf 
 
-; ---------------- sub_F971_0038   linear F9748
+; ---------------- get_link_auto_running   linear F9748
 ; called from F0C4:0DC5, F0C4:0DD1, F0C4:0DE9, F0C4:0DFE, F0C4:0E13, F0C4:0E28, F0C4:0E3D, F0C4:0E52, F0C4:0EF8, F0C4:0F02, F0C4:0F0C, F0C4:0F16 and 3 more
-sub_F971_0038:
+get_link_auto_running:
   F971:0038  55             push bp
   F971:0039  8bec           mov bp, sp
   F971:003B  1e             push ds
   F971:003C  b84000         mov ax, 0x40
   F971:003F  8ed8           mov ds, ax
-  F971:0041  a1844c         mov ax, word ptr [0x4c84]
+  F971:0041  a1844c         mov ax, word ptr [0x4c84]              ; link_auto_running
   F971:0044  1f             pop ds
   F971:0045  5d             pop bp
   F971:0046  cb             retf 
 
-; ---------------- sub_F975_0007   linear F9757
+; ---------------- set_link_hv_ready   linear F9757
 ; called from F0C4:037F, F0C4:03AA
-sub_F975_0007:
+set_link_hv_ready:
   F975:0007  55             push bp
   F975:0008  8bec           mov bp, sp
   F975:000A  1e             push ds
   F975:000B  b84000         mov ax, 0x40
   F975:000E  8ed8           mov ds, ax
   F975:0010  8b4606         mov ax, word ptr [bp + 6]
-  F975:0013  a38e16         mov word ptr [0x168e], ax
+  F975:0013  a38e16         mov word ptr [0x168e], ax              ; link_hv_ready
   F975:0016  1f             pop ds
   F975:0017  5d             pop bp
   F975:0018  cb             retf 
 
-; ---------------- sub_F975_0019   linear F9769
+; ---------------- get_link_hv_ready   linear F9769
 ; called from F0C4:03D9, F0C4:03F3, F0C4:0402, F0C4:0411, F975:0067, F975:00EB
-sub_F975_0019:
+get_link_hv_ready:
   F975:0019  55             push bp
   F975:001A  8bec           mov bp, sp
   F975:001C  1e             push ds
   F975:001D  b84000         mov ax, 0x40
   F975:0020  8ed8           mov ds, ax
-  F975:0022  a18e16         mov ax, word ptr [0x168e]
+  F975:0022  a18e16         mov ax, word ptr [0x168e]              ; link_hv_ready
   F975:0025  1f             pop ds
   F975:0026  5d             pop bp
   F975:0027  cb             retf 
 
-; ---------------- sub_F975_0028   linear F9778
+; ---------------- set_reg_01_EvacSeq   linear F9778
+; register 01
 ; called from F0C4:05F7, F70C:1919
-sub_F975_0028:
+set_reg_01_EvacSeq:
   F975:0028  55             push bp
   F975:0029  8bec           mov bp, sp
   F975:002B  1e             push ds
   F975:002C  b84000         mov ax, 0x40
   F975:002F  8ed8           mov ds, ax
-  F975:0031  c6068a4c01     mov byte ptr [0x4c8a], 1
+  F975:0031  c6068a4c01     mov byte ptr [0x4c8a], 1               ; reg_01_new
   F975:0036  8b4606         mov ax, word ptr [bp + 6]
-  F975:0039  a38c4c         mov word ptr [0x4c8c], ax
+  F975:0039  a38c4c         mov word ptr [0x4c8c], ax              ; reg_01_value
   F975:003C  837e0605       cmp word ptr [bp + 6], 5
   F975:0040  751a           jne loc_F975_005C
   F975:0042  2bc0           sub ax, ax
@@ -18509,17 +18793,17 @@ sub_F975_0028:
   F975:004C  9a0800dbf5     lcall photo_text
   F975:0051  2bc0           sub ax, ax
   F975:0053  50             push ax
-  F975:0054  9afb2464f2     lcall sub_F264_24FB
+  F975:0054  9afb2464f2     lcall set_reg_07_quietly
   F975:0059  83c40a         add sp, 0xa
 loc_F975_005C:
   F975:005C  9a1e0100f0     lcall is_5900_family
   F975:0061  3d0100         cmp ax, 1
   F975:0064  751a           jne loc_F975_0080
   F975:0066  0e             push cs
-  F975:0067  e8afff         call sub_F975_0019
+  F975:0067  e8afff         call get_link_hv_ready
   F975:006A  3d0100         cmp ax, 1
   F975:006D  7511           jne loc_F975_0080
-  F975:006F  a18c4c         mov ax, word ptr [0x4c8c]
+  F975:006F  a18c4c         mov ax, word ptr [0x4c8c]              ; reg_01_value
   F975:0072  050063         add ax, 0x6300
   F975:0075  894606         mov word ptr [bp + 6], ax
   F975:0078  50             push ax
@@ -18532,34 +18816,36 @@ loc_F975_0080:
   F975:0086  5d             pop bp
   F975:0087  cb             retf 
 
-; ---------------- sub_F975_0088   linear F97D8
+; ---------------- set_reg_0F_AlcSeq   linear F97D8
+; register 0F
 ; called from F0C4:0754, F70C:195E
-sub_F975_0088:
+set_reg_0F_AlcSeq:
   F975:0088  55             push bp
   F975:0089  8bec           mov bp, sp
   F975:008B  1e             push ds
   F975:008C  b84000         mov ax, 0x40
   F975:008F  8ed8           mov ds, ax
-  F975:0091  c606ba4c01     mov byte ptr [0x4cba], 1
+  F975:0091  c606ba4c01     mov byte ptr [0x4cba], 1               ; reg_0F_new
   F975:0096  8b4606         mov ax, word ptr [bp + 6]
-  F975:0099  a3bc4c         mov word ptr [0x4cbc], ax
+  F975:0099  a3bc4c         mov word ptr [0x4cbc], ax              ; reg_0F_value
   F975:009C  9abc2564f2     lcall mark_something_new
   F975:00A1  1f             pop ds
   F975:00A2  5d             pop bp
   F975:00A3  cb             retf 
 
-; ---------------- sub_F975_00A4   linear F97F4
+; ---------------- set_vacuum_mode   linear F97F4
+; register 00, 0 high or 1 low. Also clears the chamber pressure 07 and lets the picture show the pressure (low) or the signal name (high)
 ; called from F0C4:0343, F70C:0266
-sub_F975_00A4:
+set_vacuum_mode:
   F975:00A4  55             push bp
   F975:00A5  8bec           mov bp, sp
   F975:00A7  1e             push ds
   F975:00A8  b84000         mov ax, 0x40
   F975:00AB  8ed8           mov ds, ax
-  F975:00AD  c606864c01     mov byte ptr [0x4c86], 1
+  F975:00AD  c606864c01     mov byte ptr [0x4c86], 1               ; reg_00_new
   F975:00B2  8b4606         mov ax, word ptr [bp + 6]
-  F975:00B5  a3884c         mov word ptr [0x4c88], ax
-  F975:00B8  c706a44c0000   mov word ptr [0x4ca4], 0
+  F975:00B5  a3884c         mov word ptr [0x4c88], ax              ; reg_00_value
+  F975:00B8  c706a44c0000   mov word ptr [0x4ca4], 0               ; reg_07_value
   F975:00BE  2bc0           sub ax, ax
   F975:00C0  50             push ax
   F975:00C1  50             push ax
@@ -18580,7 +18866,7 @@ sub_F975_00A4:
   F975:00E5  3d0100         cmp ax, 1
   F975:00E8  751f           jne loc_F975_0109
   F975:00EA  0e             push cs
-  F975:00EB  e82bff         call sub_F975_0019
+  F975:00EB  e82bff         call get_link_hv_ready
   F975:00EE  3d0100         cmp ax, 1
   F975:00F1  7516           jne loc_F975_0109
   F975:00F3  837e0600       cmp word ptr [bp + 6], 0
@@ -18600,110 +18886,117 @@ loc_F975_0109:
   F975:010F  5d             pop bp
   F975:0110  cb             retf 
 
-; ---------------- sub_F975_0111   linear F9861
+; ---------------- set_reg_02_EvacErr   linear F9861
+; register 02
 ; called from F0C4:048B, F0C4:06E7, F0C4:0ACB, F70C:1926
-sub_F975_0111:
+set_reg_02_EvacErr:
   F975:0111  55             push bp
   F975:0112  8bec           mov bp, sp
   F975:0114  1e             push ds
   F975:0115  b84000         mov ax, 0x40
   F975:0118  8ed8           mov ds, ax
-  F975:011A  c6068e4c01     mov byte ptr [0x4c8e], 1
+  F975:011A  c6068e4c01     mov byte ptr [0x4c8e], 1               ; reg_02_new
   F975:011F  8b4606         mov ax, word ptr [bp + 6]
-  F975:0122  a3904c         mov word ptr [0x4c90], ax
+  F975:0122  a3904c         mov word ptr [0x4c90], ax              ; reg_02_value
   F975:0125  9abc2564f2     lcall mark_something_new
   F975:012A  1f             pop ds
   F975:012B  5d             pop bp
   F975:012C  cb             retf 
 
-; ---------------- sub_F975_012D   linear F987D
+; ---------------- set_reg_03_EvacAtt   linear F987D
+; register 03
 ; called from F0C4:0039, F0C4:038D, F0C4:03B7, F0C4:0721, F70C:1933
-sub_F975_012D:
+set_reg_03_EvacAtt:
   F975:012D  55             push bp
   F975:012E  8bec           mov bp, sp
   F975:0130  1e             push ds
   F975:0131  b84000         mov ax, 0x40
   F975:0134  8ed8           mov ds, ax
-  F975:0136  c606924c01     mov byte ptr [0x4c92], 1
+  F975:0136  c606924c01     mov byte ptr [0x4c92], 1               ; reg_03_new
   F975:013B  8b4606         mov ax, word ptr [bp + 6]
-  F975:013E  a3944c         mov word ptr [0x4c94], ax
+  F975:013E  a3944c         mov word ptr [0x4c94], ax              ; reg_03_value
   F975:0141  9abc2564f2     lcall mark_something_new
   F975:0146  1f             pop ds
   F975:0147  5d             pop bp
   F975:0148  cb             retf 
 
-; ---------------- sub_F975_0149   linear F9899
+; ---------------- get_reg_03_EvacAtt   linear F9899
+; register 03
 ; called from F0C4:0027, F0C4:0030, F0C4:0384, F0C4:03AF, F0C4:0718, F0C4:0728
-sub_F975_0149:
+get_reg_03_EvacAtt:
   F975:0149  55             push bp
   F975:014A  8bec           mov bp, sp
   F975:014C  1e             push ds
   F975:014D  b84000         mov ax, 0x40
   F975:0150  8ed8           mov ds, ax
-  F975:0152  a1944c         mov ax, word ptr [0x4c94]
+  F975:0152  a1944c         mov ax, word ptr [0x4c94]              ; reg_03_value
   F975:0155  1f             pop ds
   F975:0156  5d             pop bp
   F975:0157  cb             retf 
 
-; ---------------- sub_F975_0158   linear F98A8
+; ---------------- set_reg_0E_VentMode   linear F98A8
+; register 0E
 ; called from F0C4:03D2, F0C4:03EC, F70C:01D5
-sub_F975_0158:
+set_reg_0E_VentMode:
   F975:0158  55             push bp
   F975:0159  8bec           mov bp, sp
   F975:015B  1e             push ds
   F975:015C  b84000         mov ax, 0x40
   F975:015F  8ed8           mov ds, ax
-  F975:0161  c606da4e01     mov byte ptr [0x4eda], 1
+  F975:0161  c606da4e01     mov byte ptr [0x4eda], 1               ; reg_0E_new
   F975:0166  8b4606         mov ax, word ptr [bp + 6]
-  F975:0169  a3dc4e         mov word ptr [0x4edc], ax
+  F975:0169  a3dc4e         mov word ptr [0x4edc], ax              ; reg_0E_value
   F975:016C  9abc2564f2     lcall mark_something_new
   F975:0171  1f             pop ds
   F975:0172  5d             pop bp
   F975:0173  cb             retf 
 
-; ---------------- sub_F975_0174   linear F98C4
+; ---------------- set_reg_10_HT   linear F98C4
+; register 10
 ; called from F0C4:1132, F70C:0080
-sub_F975_0174:
+set_reg_10_HT:
   F975:0174  55             push bp
   F975:0175  8bec           mov bp, sp
   F975:0177  1e             push ds
   F975:0178  b84000         mov ax, 0x40
   F975:017B  8ed8           mov ds, ax
-  F975:017D  c606be4c01     mov byte ptr [0x4cbe], 1
+  F975:017D  c606be4c01     mov byte ptr [0x4cbe], 1               ; reg_10_new
   F975:0182  8b4606         mov ax, word ptr [bp + 6]
-  F975:0185  a3c04c         mov word ptr [0x4cc0], ax
+  F975:0185  a3c04c         mov word ptr [0x4cc0], ax              ; reg_10_value
   F975:0188  9abc2564f2     lcall mark_something_new
   F975:018D  1f             pop ds
   F975:018E  5d             pop bp
   F975:018F  cb             retf 
 
-; ---------------- sub_F975_0190   linear F98E0
+; ---------------- set_reg_15_LoadCurr   linear F98E0
+; register 15
 ; called from F0C4:1307, F70C:190C
-sub_F975_0190:
+set_reg_15_LoadCurr:
   F975:0190  55             push bp
   F975:0191  8bec           mov bp, sp
   F975:0193  1e             push ds
   F975:0194  b84000         mov ax, 0x40
   F975:0197  8ed8           mov ds, ax
-  F975:0199  c606d24c01     mov byte ptr [0x4cd2], 1
+  F975:0199  c606d24c01     mov byte ptr [0x4cd2], 1               ; reg_15_new
   F975:019E  8b4606         mov ax, word ptr [bp + 6]
-  F975:01A1  a3d44c         mov word ptr [0x4cd4], ax
+  F975:01A1  a3d44c         mov word ptr [0x4cd4], ax              ; reg_15_value
   F975:01A4  9abc2564f2     lcall mark_something_new
   F975:01A9  1f             pop ds
   F975:01AA  5d             pop bp
   F975:01AB  cb             retf 
 
-; ---------------- sub_F975_01AC   linear F98FC
+; ---------------- set_reg_11_Accv   linear F98FC
+; register 11
 ; called from F0C4:0914, F70C:1A3A
-sub_F975_01AC:
+set_reg_11_Accv:
   F975:01AC  55             push bp
   F975:01AD  8bec           mov bp, sp
   F975:01AF  1e             push ds
   F975:01B0  b84000         mov ax, 0x40
   F975:01B3  8ed8           mov ds, ax
-  F975:01B5  c606c24c01     mov byte ptr [0x4cc2], 1
+  F975:01B5  c606c24c01     mov byte ptr [0x4cc2], 1               ; reg_11_new
   F975:01BA  8b4606         mov ax, word ptr [bp + 6]
-  F975:01BD  a3c44c         mov word ptr [0x4cc4], ax
+  F975:01BD  a3c44c         mov word ptr [0x4cc4], ax              ; reg_11_value
   F975:01C0  2bc0           sub ax, ax
   F975:01C2  50             push ax
   F975:01C3  50             push ax
@@ -18728,183 +19021,195 @@ loc_F975_01ED:
   F975:01F3  5d             pop bp
   F975:01F4  cb             retf 
 
-; ---------------- sub_F975_01F5   linear F9945
+; ---------------- set_reg_12_Fila   linear F9945
+; register 12
 ; called from F0C4:1482, F70C:0E1A, F70C:1A48
-sub_F975_01F5:
+set_reg_12_Fila:
   F975:01F5  55             push bp
   F975:01F6  8bec           mov bp, sp
   F975:01F8  1e             push ds
   F975:01F9  b84000         mov ax, 0x40
   F975:01FC  8ed8           mov ds, ax
-  F975:01FE  c606c64c01     mov byte ptr [0x4cc6], 1
+  F975:01FE  c606c64c01     mov byte ptr [0x4cc6], 1               ; reg_12_new
   F975:0203  8b4606         mov ax, word ptr [bp + 6]
-  F975:0206  a3c84c         mov word ptr [0x4cc8], ax
+  F975:0206  a3c84c         mov word ptr [0x4cc8], ax              ; reg_12_value
   F975:0209  9abc2564f2     lcall mark_something_new
   F975:020E  1f             pop ds
   F975:020F  5d             pop bp
   F975:0210  cb             retf 
 
-; ---------------- sub_F975_0211   linear F9961
+; ---------------- set_reg_1A_Fila_D_A   linear F9961
+; register 1A
 ; called from F0C4:1260, F70C:0E24
-sub_F975_0211:
+set_reg_1A_Fila_D_A:
   F975:0211  55             push bp
   F975:0212  8bec           mov bp, sp
   F975:0214  1e             push ds
   F975:0215  b84000         mov ax, 0x40
   F975:0218  8ed8           mov ds, ax
-  F975:021A  c606b64e01     mov byte ptr [0x4eb6], 1
+  F975:021A  c606b64e01     mov byte ptr [0x4eb6], 1               ; reg_1A_new
   F975:021F  8b4606         mov ax, word ptr [bp + 6]
-  F975:0222  a3b84e         mov word ptr [0x4eb8], ax
+  F975:0222  a3b84e         mov word ptr [0x4eb8], ax              ; reg_1A_value
   F975:0225  9abc2564f2     lcall mark_something_new
   F975:022A  1f             pop ds
   F975:022B  5d             pop bp
   F975:022C  cb             retf 
 
-; ---------------- sub_F975_022D   linear F997D
+; ---------------- set_reg_13_GunBiasC   linear F997D
+; register 13
 ; called from F0C4:12D2, F70C:1A56
-sub_F975_022D:
+set_reg_13_GunBiasC:
   F975:022D  55             push bp
   F975:022E  8bec           mov bp, sp
   F975:0230  1e             push ds
   F975:0231  b84000         mov ax, 0x40
   F975:0234  8ed8           mov ds, ax
-  F975:0236  c606ca4c01     mov byte ptr [0x4cca], 1
+  F975:0236  c606ca4c01     mov byte ptr [0x4cca], 1               ; reg_13_new
   F975:023B  8b4606         mov ax, word ptr [bp + 6]
-  F975:023E  a3cc4c         mov word ptr [0x4ccc], ax
+  F975:023E  a3cc4c         mov word ptr [0x4ccc], ax              ; reg_13_value
   F975:0241  9abc2564f2     lcall mark_something_new
   F975:0246  1f             pop ds
   F975:0247  5d             pop bp
   F975:0248  cb             retf 
 
-; ---------------- sub_F975_0249   linear F9999
+; ---------------- set_reg_14_GunBiasF   linear F9999
+; register 14
 ; called from F0C4:12E3, F70C:1A64
-sub_F975_0249:
+set_reg_14_GunBiasF:
   F975:0249  55             push bp
   F975:024A  8bec           mov bp, sp
   F975:024C  1e             push ds
   F975:024D  b84000         mov ax, 0x40
   F975:0250  8ed8           mov ds, ax
-  F975:0252  c606ce4c01     mov byte ptr [0x4cce], 1
+  F975:0252  c606ce4c01     mov byte ptr [0x4cce], 1               ; reg_14_new
   F975:0257  8b4606         mov ax, word ptr [bp + 6]
-  F975:025A  a3d04c         mov word ptr [0x4cd0], ax
+  F975:025A  a3d04c         mov word ptr [0x4cd0], ax              ; reg_14_value
   F975:025D  9abc2564f2     lcall mark_something_new
   F975:0262  1f             pop ds
   F975:0263  5d             pop bp
   F975:0264  cb             retf 
 
-; ---------------- sub_F975_0265   linear F99B5
+; ---------------- set_reg_16_FilaLamp   linear F99B5
+; register 16
 ; called from F0C4:0646, F0C4:1244, F70C:18FC
-sub_F975_0265:
+set_reg_16_FilaLamp:
   F975:0265  55             push bp
   F975:0266  8bec           mov bp, sp
   F975:0268  1e             push ds
   F975:0269  b84000         mov ax, 0x40
   F975:026C  8ed8           mov ds, ax
-  F975:026E  c6063e4e01     mov byte ptr [0x4e3e], 1
+  F975:026E  c6063e4e01     mov byte ptr [0x4e3e], 1               ; reg_16_new
   F975:0273  8b4606         mov ax, word ptr [bp + 6]
-  F975:0276  a3404e         mov word ptr [0x4e40], ax
+  F975:0276  a3404e         mov word ptr [0x4e40], ax              ; reg_16_value
   F975:0279  9abc2564f2     lcall mark_something_new
   F975:027E  1f             pop ds
   F975:027F  5d             pop bp
   F975:0280  cb             retf 
 
-; ---------------- sub_F975_0281   linear F99D1
+; ---------------- set_reg_20_GunAlinXT   linear F99D1
+; register 20
 ; called from F0C4:1440, F70C:1A72
-sub_F975_0281:
+set_reg_20_GunAlinXT:
   F975:0281  55             push bp
   F975:0282  8bec           mov bp, sp
   F975:0284  1e             push ds
   F975:0285  b84000         mov ax, 0x40
   F975:0288  8ed8           mov ds, ax
-  F975:028A  c606d64c01     mov byte ptr [0x4cd6], 1
+  F975:028A  c606d64c01     mov byte ptr [0x4cd6], 1               ; reg_20_new
   F975:028F  8b4606         mov ax, word ptr [bp + 6]
-  F975:0292  a3d84c         mov word ptr [0x4cd8], ax
+  F975:0292  a3d84c         mov word ptr [0x4cd8], ax              ; reg_20_value
   F975:0295  9abc2564f2     lcall mark_something_new
   F975:029A  1f             pop ds
   F975:029B  5d             pop bp
   F975:029C  cb             retf 
 
-; ---------------- sub_F975_029D   linear F99ED
+; ---------------- set_reg_22_GunAlinXS   linear F99ED
+; register 22
 ; called from F0C4:144F, F70C:1A80
-sub_F975_029D:
+set_reg_22_GunAlinXS:
   F975:029D  55             push bp
   F975:029E  8bec           mov bp, sp
   F975:02A0  1e             push ds
   F975:02A1  b84000         mov ax, 0x40
   F975:02A4  8ed8           mov ds, ax
-  F975:02A6  c606de4c01     mov byte ptr [0x4cde], 1
+  F975:02A6  c606de4c01     mov byte ptr [0x4cde], 1               ; reg_22_new
   F975:02AB  8b4606         mov ax, word ptr [bp + 6]
-  F975:02AE  a3e04c         mov word ptr [0x4ce0], ax
+  F975:02AE  a3e04c         mov word ptr [0x4ce0], ax              ; reg_22_value
   F975:02B1  9abc2564f2     lcall mark_something_new
   F975:02B6  1f             pop ds
   F975:02B7  5d             pop bp
   F975:02B8  cb             retf 
 
-; ---------------- sub_F975_02B9   linear F9A09
+; ---------------- set_reg_21_GunAlinYT   linear F9A09
+; register 21
 ; called from F0C4:145E, F70C:1A8E
-sub_F975_02B9:
+set_reg_21_GunAlinYT:
   F975:02B9  55             push bp
   F975:02BA  8bec           mov bp, sp
   F975:02BC  1e             push ds
   F975:02BD  b84000         mov ax, 0x40
   F975:02C0  8ed8           mov ds, ax
-  F975:02C2  c606da4c01     mov byte ptr [0x4cda], 1
+  F975:02C2  c606da4c01     mov byte ptr [0x4cda], 1               ; reg_21_new
   F975:02C7  8b4606         mov ax, word ptr [bp + 6]
-  F975:02CA  a3dc4c         mov word ptr [0x4cdc], ax
+  F975:02CA  a3dc4c         mov word ptr [0x4cdc], ax              ; reg_21_value
   F975:02CD  9abc2564f2     lcall mark_something_new
   F975:02D2  1f             pop ds
   F975:02D3  5d             pop bp
   F975:02D4  cb             retf 
 
-; ---------------- sub_F975_02D5   linear F9A25
+; ---------------- set_reg_23_GunAlinYS   linear F9A25
+; register 23
 ; called from F0C4:1470, F70C:1A9C
-sub_F975_02D5:
+set_reg_23_GunAlinYS:
   F975:02D5  55             push bp
   F975:02D6  8bec           mov bp, sp
   F975:02D8  1e             push ds
   F975:02D9  b84000         mov ax, 0x40
   F975:02DC  8ed8           mov ds, ax
-  F975:02DE  c606e24c01     mov byte ptr [0x4ce2], 1
+  F975:02DE  c606e24c01     mov byte ptr [0x4ce2], 1               ; reg_23_new
   F975:02E3  8b4606         mov ax, word ptr [bp + 6]
-  F975:02E6  a3e44c         mov word ptr [0x4ce4], ax
+  F975:02E6  a3e44c         mov word ptr [0x4ce4], ax              ; reg_23_value
   F975:02E9  9abc2564f2     lcall mark_something_new
   F975:02EE  1f             pop ds
   F975:02EF  5d             pop bp
   F975:02F0  cb             retf 
 
-; ---------------- sub_F975_02F1   linear F9A41
+; ---------------- set_reg_24_BeamBlank   linear F9A41
+; register 24
 ; called from F0C4:10E7, F70C:0336
-sub_F975_02F1:
+set_reg_24_BeamBlank:
   F975:02F1  55             push bp
   F975:02F2  8bec           mov bp, sp
   F975:02F4  1e             push ds
   F975:02F5  b84000         mov ax, 0x40
   F975:02F8  8ed8           mov ds, ax
-  F975:02FA  c606e64c01     mov byte ptr [0x4ce6], 1
+  F975:02FA  c606e64c01     mov byte ptr [0x4ce6], 1               ; reg_24_new
   F975:02FF  8b4606         mov ax, word ptr [bp + 6]
-  F975:0302  a3e84c         mov word ptr [0x4ce8], ax
+  F975:0302  a3e84c         mov word ptr [0x4ce8], ax              ; reg_24_value
   F975:0305  9abc2564f2     lcall mark_something_new
   F975:030A  1f             pop ds
   F975:030B  5d             pop bp
   F975:030C  cb             retf 
 
-; ---------------- sub_F975_030D   linear F9A5D
+; ---------------- set_reg_25_EmpMode   linear F9A5D
+; register 25
 ; called from F0C4:111D, F70C:0DFF
-sub_F975_030D:
+set_reg_25_EmpMode:
   F975:030D  55             push bp
   F975:030E  8bec           mov bp, sp
   F975:0310  1e             push ds
   F975:0311  b84000         mov ax, 0x40
   F975:0314  8ed8           mov ds, ax
-  F975:0316  c606b24e01     mov byte ptr [0x4eb2], 1
+  F975:0316  c606b24e01     mov byte ptr [0x4eb2], 1               ; reg_25_new
   F975:031B  8b4606         mov ax, word ptr [bp + 6]
-  F975:031E  a3b44e         mov word ptr [0x4eb4], ax
+  F975:031E  a3b44e         mov word ptr [0x4eb4], ax              ; reg_25_value
   F975:0321  9abc2564f2     lcall mark_something_new
   F975:0326  1f             pop ds
   F975:0327  5d             pop bp
   F975:0328  cb             retf 
 
 ; ---------------- get_emp_mode   linear F9A79
+; register 25
 ; called from F4CB:0BE7, F4CB:0C0D
 get_emp_mode:
   F975:0329  55             push bp
@@ -18912,26 +19217,27 @@ get_emp_mode:
   F975:032C  1e             push ds
   F975:032D  b84000         mov ax, 0x40
   F975:0330  8ed8           mov ds, ax
-  F975:0332  a1b44e         mov ax, word ptr [0x4eb4]
+  F975:0332  a1b44e         mov ax, word ptr [0x4eb4]              ; reg_25_value
   F975:0335  1f             pop ds
   F975:0336  5d             pop bp
   F975:0337  cb             retf 
 
-; ---------------- sub_F975_0338   linear F9A88
+; ---------------- set_reg_30_CL   linear F9A88
+; register 30
 ; called from F0C4:14F4, F70C:1AA8
-sub_F975_0338:
+set_reg_30_CL:
   F975:0338  55             push bp
   F975:0339  8bec           mov bp, sp
   F975:033B  1e             push ds
   F975:033C  b84000         mov ax, 0x40
   F975:033F  8ed8           mov ds, ax
-  F975:0341  c606ea4c01     mov byte ptr [0x4cea], 1
+  F975:0341  c606ea4c01     mov byte ptr [0x4cea], 1               ; reg_30_new
   F975:0346  8b4606         mov ax, word ptr [bp + 6]
-  F975:0349  a3ec4c         mov word ptr [0x4cec], ax
+  F975:0349  a3ec4c         mov word ptr [0x4cec], ax              ; reg_30_value
   F975:034C  2bc0           sub ax, ax
   F975:034E  50             push ax
   F975:034F  50             push ax
-  F975:0350  ff36ec4c       push word ptr [0x4cec]
+  F975:0350  ff36ec4c       push word ptr [0x4cec]                 ; reg_30_value
   F975:0354  b80500         mov ax, 5
   F975:0357  50             push ax
   F975:0358  9a0800dbf5     lcall photo_text
@@ -18939,7 +19245,7 @@ sub_F975_0338:
   F975:0360  9a1e0100f0     lcall is_5900_family
   F975:0365  3d0100         cmp ax, 1
   F975:0368  7510           jne loc_F975_037A
-  F975:036A  ff36ec4c       push word ptr [0x4cec]
+  F975:036A  ff36ec4c       push word ptr [0x4cec]                 ; reg_30_value
   F975:036E  b80088         mov ax, 0x8800
   F975:0371  50             push ax
   F975:0372  9a0b00e6fa     lcall bus_send_4
@@ -18950,49 +19256,52 @@ loc_F975_037A:
   F975:0380  5d             pop bp
   F975:0381  cb             retf 
 
-; ---------------- sub_F975_0382   linear F9AD2
+; ---------------- set_reg_32_OLC   linear F9AD2
+; register 32
 ; called from F0C4:1326, F70C:1221
-sub_F975_0382:
+set_reg_32_OLC:
   F975:0382  55             push bp
   F975:0383  8bec           mov bp, sp
   F975:0385  1e             push ds
   F975:0386  b84000         mov ax, 0x40
   F975:0389  8ed8           mov ds, ax
-  F975:038B  c606ee4c01     mov byte ptr [0x4cee], 1
+  F975:038B  c606ee4c01     mov byte ptr [0x4cee], 1               ; reg_32_new
   F975:0390  8b4606         mov ax, word ptr [bp + 6]
-  F975:0393  a3f04c         mov word ptr [0x4cf0], ax
+  F975:0393  a3f04c         mov word ptr [0x4cf0], ax              ; reg_32_value
   F975:0396  9abc2564f2     lcall mark_something_new
   F975:039B  1f             pop ds
   F975:039C  5d             pop bp
   F975:039D  cb             retf 
 
-; ---------------- sub_F975_039E   linear F9AEE
+; ---------------- set_reg_33_OLF   linear F9AEE
+; register 33
 ; called from F0C4:1342, F70C:122F
-sub_F975_039E:
+set_reg_33_OLF:
   F975:039E  55             push bp
   F975:039F  8bec           mov bp, sp
   F975:03A1  1e             push ds
   F975:03A2  b84000         mov ax, 0x40
   F975:03A5  8ed8           mov ds, ax
-  F975:03A7  c606f24c01     mov byte ptr [0x4cf2], 1
+  F975:03A7  c606f24c01     mov byte ptr [0x4cf2], 1               ; reg_33_new
   F975:03AC  8b4606         mov ax, word ptr [bp + 6]
-  F975:03AF  a3f44c         mov word ptr [0x4cf4], ax
+  F975:03AF  a3f44c         mov word ptr [0x4cf4], ax              ; reg_33_value
   F975:03B2  9abc2564f2     lcall mark_something_new
   F975:03B7  1f             pop ds
   F975:03B8  5d             pop bp
   F975:03B9  cb             retf 
 
-; ---------------- sub_F975_03BA   linear F9B0A
+; ---------------- set_reg_38_WD   linear F9B0A
+; register 38
 ; called from F0C4:1361, F70C:1277
-sub_F975_03BA:
+set_reg_38_WD:
   F975:03BA  55             push bp
   F975:03BB  8bec           mov bp, sp
   F975:03BD  1e             push ds
   F975:03BE  b84000         mov ax, 0x40
   F975:03C1  8ed8           mov ds, ax
-  F975:03C3  c606064d01     mov byte ptr [0x4d06], 1
+  F975:03C3  c606064d01     mov byte ptr [0x4d06], 1               ; reg_38_new
   F975:03C8  8b4606         mov ax, word ptr [bp + 6]
-  F975:03CB  a3084d         mov word ptr [0x4d08], ax
+  F975:03CB  a3084d         mov word ptr [0x4d08], ax              ; reg_38_value
   F975:03CE  2bc0           sub ax, ax
   F975:03D0  50             push ax
   F975:03D1  50             push ax
@@ -19015,103 +19324,110 @@ loc_F975_03FA:
   F975:0400  5d             pop bp
   F975:0401  cb             retf 
 
-; ---------------- sub_F975_0402   linear F9B52
+; ---------------- set_reg_34_OLCL_RESET   linear F9B52
+; register 34
 ; called from F0C4:10F9, F70C:0386
-sub_F975_0402:
+set_reg_34_OLCL_RESET:
   F975:0402  55             push bp
   F975:0403  8bec           mov bp, sp
   F975:0405  1e             push ds
   F975:0406  b84000         mov ax, 0x40
   F975:0409  8ed8           mov ds, ax
-  F975:040B  c606f64c01     mov byte ptr [0x4cf6], 1
+  F975:040B  c606f64c01     mov byte ptr [0x4cf6], 1               ; reg_34_new
   F975:0410  8b4606         mov ax, word ptr [bp + 6]
-  F975:0413  a3f84c         mov word ptr [0x4cf8], ax
+  F975:0413  a3f84c         mov word ptr [0x4cf8], ax              ; reg_34_value
   F975:0416  9abc2564f2     lcall mark_something_new
   F975:041B  1f             pop ds
   F975:041C  5d             pop bp
   F975:041D  cb             retf 
 
-; ---------------- sub_F975_041E   linear F9B6E
+; ---------------- set_reg_37_OLWobb   linear F9B6E
+; register 37
 ; called from F0C4:10B1, F70C:03C9
-sub_F975_041E:
+set_reg_37_OLWobb:
   F975:041E  55             push bp
   F975:041F  8bec           mov bp, sp
   F975:0421  1e             push ds
   F975:0422  b84000         mov ax, 0x40
   F975:0425  8ed8           mov ds, ax
-  F975:0427  c606024d01     mov byte ptr [0x4d02], 1
+  F975:0427  c606024d01     mov byte ptr [0x4d02], 1               ; reg_37_new
   F975:042C  8b4606         mov ax, word ptr [bp + 6]
-  F975:042F  a3044d         mov word ptr [0x4d04], ax
+  F975:042F  a3044d         mov word ptr [0x4d04], ax              ; reg_37_value
   F975:0432  9abc2564f2     lcall mark_something_new
   F975:0437  1f             pop ds
   F975:0438  5d             pop bp
   F975:0439  cb             retf 
 
-; ---------------- sub_F975_043A   linear F9B8A
+; ---------------- set_reg_36_DFC   linear F9B8A
+; register 36
 ; called from F0C4:110B, F70C:040C
-sub_F975_043A:
+set_reg_36_DFC:
   F975:043A  55             push bp
   F975:043B  8bec           mov bp, sp
   F975:043D  1e             push ds
   F975:043E  b84000         mov ax, 0x40
   F975:0441  8ed8           mov ds, ax
-  F975:0443  c606fe4c01     mov byte ptr [0x4cfe], 1
+  F975:0443  c606fe4c01     mov byte ptr [0x4cfe], 1               ; reg_36_new
   F975:0448  8b4606         mov ax, word ptr [bp + 6]
-  F975:044B  a3004d         mov word ptr [0x4d00], ax
+  F975:044B  a3004d         mov word ptr [0x4d00], ax              ; reg_36_value
   F975:044E  9abc2564f2     lcall mark_something_new
   F975:0453  1f             pop ds
   F975:0454  5d             pop bp
   F975:0455  cb             retf 
 
-; ---------------- sub_F975_0456   linear F9BA6
+; ---------------- set_reg_35_DFCLevel   linear F9BA6
+; register 35
 ; called from F0C4:1380, F70C:1ADA
-sub_F975_0456:
+set_reg_35_DFCLevel:
   F975:0456  55             push bp
   F975:0457  8bec           mov bp, sp
   F975:0459  1e             push ds
   F975:045A  b84000         mov ax, 0x40
   F975:045D  8ed8           mov ds, ax
-  F975:045F  c606fa4c01     mov byte ptr [0x4cfa], 1
+  F975:045F  c606fa4c01     mov byte ptr [0x4cfa], 1               ; reg_35_new
   F975:0464  8b4606         mov ax, word ptr [bp + 6]
-  F975:0467  a3fc4c         mov word ptr [0x4cfc], ax
+  F975:0467  a3fc4c         mov word ptr [0x4cfc], ax              ; reg_35_value
   F975:046A  9abc2564f2     lcall mark_something_new
   F975:046F  1f             pop ds
   F975:0470  5d             pop bp
   F975:0471  cb             retf 
 
-; ---------------- sub_F975_0472   linear F9BC2
+; ---------------- set_reg_40_StigX   linear F9BC2
+; register 40
 ; called from F0C4:13B3, F70C:1AC0
-sub_F975_0472:
+set_reg_40_StigX:
   F975:0472  55             push bp
   F975:0473  8bec           mov bp, sp
   F975:0475  1e             push ds
   F975:0476  b84000         mov ax, 0x40
   F975:0479  8ed8           mov ds, ax
-  F975:047B  c6060a4d01     mov byte ptr [0x4d0a], 1
+  F975:047B  c6060a4d01     mov byte ptr [0x4d0a], 1               ; reg_40_new
   F975:0480  8b4606         mov ax, word ptr [bp + 6]
-  F975:0483  a30c4d         mov word ptr [0x4d0c], ax
+  F975:0483  a30c4d         mov word ptr [0x4d0c], ax              ; reg_40_value
   F975:0486  9abc2564f2     lcall mark_something_new
   F975:048B  1f             pop ds
   F975:048C  5d             pop bp
   F975:048D  cb             retf 
 
-; ---------------- sub_F975_048E   linear F9BDE
+; ---------------- set_reg_41_StigY   linear F9BDE
+; register 41
 ; called from F0C4:13D1, F70C:1ACC
-sub_F975_048E:
+set_reg_41_StigY:
   F975:048E  55             push bp
   F975:048F  8bec           mov bp, sp
   F975:0491  1e             push ds
   F975:0492  b84000         mov ax, 0x40
   F975:0495  8ed8           mov ds, ax
-  F975:0497  c6060e4d01     mov byte ptr [0x4d0e], 1
+  F975:0497  c6060e4d01     mov byte ptr [0x4d0e], 1               ; reg_41_new
   F975:049C  8b4606         mov ax, word ptr [bp + 6]
-  F975:049F  a3104d         mov word ptr [0x4d10], ax
+  F975:049F  a3104d         mov word ptr [0x4d10], ax              ; reg_41_value
   F975:04A2  9abc2564f2     lcall mark_something_new
   F975:04A7  1f             pop ds
   F975:04A8  5d             pop bp
   F975:04A9  cb             retf 
 
 ; ---------------- set_image_source   linear F9BFA
+; register 82, picture source at port 210
 ; called from F0C4:0C0C, F70C:04F1
 set_image_source:
   F975:04AA  55             push bp
@@ -19119,9 +19435,9 @@ set_image_source:
   F975:04AD  1e             push ds
   F975:04AE  b84000         mov ax, 0x40
   F975:04B1  8ed8           mov ds, ax
-  F975:04B3  c6064a4d01     mov byte ptr [0x4d4a], 1
+  F975:04B3  c6064a4d01     mov byte ptr [0x4d4a], 1               ; reg_82_new
   F975:04B8  8b4606         mov ax, word ptr [bp + 6]
-  F975:04BB  a34c4d         mov word ptr [0x4d4c], ax
+  F975:04BB  a34c4d         mov word ptr [0x4d4c], ax              ; reg_82_value
   F975:04BE  837e0605       cmp word ptr [bp + 6], 5
   F975:04C2  7406           je loc_F975_04CA
   F975:04C4  837e0606       cmp word ptr [bp + 6], 6
@@ -19179,30 +19495,32 @@ loc_F975_0532:
   F975:0538  5d             pop bp
   F975:0539  cb             retf 
 
-; ---------------- sub_F975_053A   linear F9C8A
+; ---------------- get_reg_82_Ims   linear F9C8A
+; register 82
 ; called from nowhere directly
-sub_F975_053A:
+get_reg_82_Ims:
   F975:053A  55             push bp
   F975:053B  8bec           mov bp, sp
   F975:053D  1e             push ds
   F975:053E  b84000         mov ax, 0x40
   F975:0541  8ed8           mov ds, ax
-  F975:0543  a14c4d         mov ax, word ptr [0x4d4c]
+  F975:0543  a14c4d         mov ax, word ptr [0x4d4c]              ; reg_82_value
   F975:0546  1f             pop ds
   F975:0547  5d             pop bp
   F975:0548  cb             retf 
 
-; ---------------- sub_F975_0549   linear F9C99
+; ---------------- set_reg_50_Mag   linear F9C99
+; register 50
 ; called from F0C4:0880, F70C:1AE8
-sub_F975_0549:
+set_reg_50_Mag:
   F975:0549  55             push bp
   F975:054A  8bec           mov bp, sp
   F975:054C  1e             push ds
   F975:054D  b84000         mov ax, 0x40
   F975:0550  8ed8           mov ds, ax
-  F975:0552  c606124d01     mov byte ptr [0x4d12], 1
+  F975:0552  c606124d01     mov byte ptr [0x4d12], 1               ; reg_50_new
   F975:0557  8b4606         mov ax, word ptr [bp + 6]
-  F975:055A  a3144d         mov word ptr [0x4d14], ax
+  F975:055A  a3144d         mov word ptr [0x4d14], ax              ; reg_50_value
   F975:055D  807e0687       cmp byte ptr [bp + 6], 0x87
   F975:0561  7605           jbe loc_F975_0568
   F975:0563  2bc0           sub ax, ax
@@ -19236,9 +19554,10 @@ loc_F975_059D:
   F975:05A3  5d             pop bp
   F975:05A4  cb             retf 
 
-; ---------------- sub_F975_05A5   linear F9CF5
+; ---------------- msg_4E_empty   linear F9CF5
+; does nothing
 ; called from F0C4:109F, F70C:04D3
-sub_F975_05A5:
+msg_4E_empty:
   F975:05A5  55             push bp
   F975:05A6  8bec           mov bp, sp
   F975:05A8  1e             push ds
@@ -19248,547 +19567,582 @@ sub_F975_05A5:
   F975:05AF  5d             pop bp
   F975:05B0  cb             retf 
 
-; ---------------- sub_F975_05B1   linear F9D01
+; ---------------- set_reg_52   linear F9D01
+; register 52
 ; called from F0C4:142E, F70C:1B36
-sub_F975_05B1:
+set_reg_52:
   F975:05B1  55             push bp
   F975:05B2  8bec           mov bp, sp
   F975:05B4  1e             push ds
   F975:05B5  b84000         mov ax, 0x40
   F975:05B8  8ed8           mov ds, ax
-  F975:05BA  c6061a4d01     mov byte ptr [0x4d1a], 1
+  F975:05BA  c6061a4d01     mov byte ptr [0x4d1a], 1               ; reg_52_new
   F975:05BF  8b4606         mov ax, word ptr [bp + 6]
-  F975:05C2  a31c4d         mov word ptr [0x4d1c], ax
+  F975:05C2  a31c4d         mov word ptr [0x4d1c], ax              ; reg_52_value
   F975:05C5  9abc2564f2     lcall mark_something_new
   F975:05CA  1f             pop ds
   F975:05CB  5d             pop bp
   F975:05CC  cb             retf 
 
-; ---------------- sub_F975_05CD   linear F9D1D
+; ---------------- set_reg_70_AfcCurr   linear F9D1D
+; register 70
 ; called from F0C4:1512, F70C:1B0C
-sub_F975_05CD:
+set_reg_70_AfcCurr:
   F975:05CD  55             push bp
   F975:05CE  8bec           mov bp, sp
   F975:05D0  1e             push ds
   F975:05D1  b84000         mov ax, 0x40
   F975:05D4  8ed8           mov ds, ax
-  F975:05D6  c6063a4d01     mov byte ptr [0x4d3a], 1
+  F975:05D6  c6063a4d01     mov byte ptr [0x4d3a], 1               ; reg_70_new
   F975:05DB  8b4606         mov ax, word ptr [bp + 6]
-  F975:05DE  a33c4d         mov word ptr [0x4d3c], ax
+  F975:05DE  a33c4d         mov word ptr [0x4d3c], ax              ; reg_70_value
   F975:05E1  9abc2564f2     lcall mark_something_new
   F975:05E6  1f             pop ds
   F975:05E7  5d             pop bp
   F975:05E8  cb             retf 
 
-; ---------------- sub_F975_05E9   linear F9D39
+; ---------------- set_reg_60_FineShiftX   linear F9D39
+; register 60
 ; called from F0C4:14A4, F70C:1AF4
-sub_F975_05E9:
+set_reg_60_FineShiftX:
   F975:05E9  55             push bp
   F975:05EA  8bec           mov bp, sp
   F975:05EC  1e             push ds
   F975:05ED  b84000         mov ax, 0x40
   F975:05F0  8ed8           mov ds, ax
-  F975:05F2  c606224d01     mov byte ptr [0x4d22], 1
+  F975:05F2  c606224d01     mov byte ptr [0x4d22], 1               ; reg_60_new
   F975:05F7  8b4606         mov ax, word ptr [bp + 6]
-  F975:05FA  a3244d         mov word ptr [0x4d24], ax
+  F975:05FA  a3244d         mov word ptr [0x4d24], ax              ; reg_60_value
   F975:05FD  9abc2564f2     lcall mark_something_new
   F975:0602  1f             pop ds
   F975:0603  5d             pop bp
   F975:0604  cb             retf 
 
-; ---------------- sub_F975_0605   linear F9D55
+; ---------------- set_reg_61_FineShiftY   linear F9D55
+; register 61
 ; called from F0C4:14C5, F70C:1B00
-sub_F975_0605:
+set_reg_61_FineShiftY:
   F975:0605  55             push bp
   F975:0606  8bec           mov bp, sp
   F975:0608  1e             push ds
   F975:0609  b84000         mov ax, 0x40
   F975:060C  8ed8           mov ds, ax
-  F975:060E  c606264d01     mov byte ptr [0x4d26], 1
+  F975:060E  c606264d01     mov byte ptr [0x4d26], 1               ; reg_61_new
   F975:0613  8b4606         mov ax, word ptr [bp + 6]
-  F975:0616  a3284d         mov word ptr [0x4d28], ax
+  F975:0616  a3284d         mov word ptr [0x4d28], ax              ; reg_61_value
   F975:0619  9abc2564f2     lcall mark_something_new
   F975:061E  1f             pop ds
   F975:061F  5d             pop bp
   F975:0620  cb             retf 
 
-; ---------------- sub_F975_0621   linear F9D71
+; ---------------- set_reg_1B_CollectorVoltage   linear F9D71
+; register 1B
 ; called from F0C4:12F5, F70C:197E
-sub_F975_0621:
+set_reg_1B_CollectorVoltage:
   F975:0621  55             push bp
   F975:0622  8bec           mov bp, sp
   F975:0624  1e             push ds
   F975:0625  b84000         mov ax, 0x40
   F975:0628  8ed8           mov ds, ax
-  F975:062A  c606de4e01     mov byte ptr [0x4ede], 1
+  F975:062A  c606de4e01     mov byte ptr [0x4ede], 1               ; reg_1B_new
   F975:062F  8b4606         mov ax, word ptr [bp + 6]
-  F975:0632  a3e04e         mov word ptr [0x4ee0], ax
+  F975:0632  a3e04e         mov word ptr [0x4ee0], ax              ; reg_1B_value
   F975:0635  9abc2564f2     lcall mark_something_new
   F975:063A  1f             pop ds
   F975:063B  5d             pop bp
   F975:063C  cb             retf 
 
-; ---------------- sub_F975_063D   linear F9D8D
+; ---------------- set_reg_80_Cont   linear F9D8D
+; register 80
 ; called from F0C4:13F0, F70C:1B42
-sub_F975_063D:
+set_reg_80_Cont:
   F975:063D  55             push bp
   F975:063E  8bec           mov bp, sp
   F975:0640  1e             push ds
   F975:0641  b84000         mov ax, 0x40
   F975:0644  8ed8           mov ds, ax
-  F975:0646  c606424d01     mov byte ptr [0x4d42], 1
+  F975:0646  c606424d01     mov byte ptr [0x4d42], 1               ; reg_80_new
   F975:064B  8b4606         mov ax, word ptr [bp + 6]
-  F975:064E  a3444d         mov word ptr [0x4d44], ax
+  F975:064E  a3444d         mov word ptr [0x4d44], ax              ; reg_80_value
   F975:0651  9abc2564f2     lcall mark_something_new
   F975:0656  1f             pop ds
   F975:0657  5d             pop bp
   F975:0658  cb             retf 
 
-; ---------------- sub_F975_0659   linear F9DA9
+; ---------------- set_reg_81_Brt   linear F9DA9
+; register 81
 ; called from F0C4:140F, F70C:1B4E
-sub_F975_0659:
+set_reg_81_Brt:
   F975:0659  55             push bp
   F975:065A  8bec           mov bp, sp
   F975:065C  1e             push ds
   F975:065D  b84000         mov ax, 0x40
   F975:0660  8ed8           mov ds, ax
-  F975:0662  c606464d01     mov byte ptr [0x4d46], 1
+  F975:0662  c606464d01     mov byte ptr [0x4d46], 1               ; reg_81_new
   F975:0667  8b4606         mov ax, word ptr [bp + 6]
-  F975:066A  a3484d         mov word ptr [0x4d48], ax
+  F975:066A  a3484d         mov word ptr [0x4d48], ax              ; reg_81_value
   F975:066D  9abc2564f2     lcall mark_something_new
   F975:0672  1f             pop ds
   F975:0673  5d             pop bp
   F975:0674  cb             retf 
 
-; ---------------- sub_F975_0675   linear F9DC5
+; ---------------- set_reg_8C_BrtFine   linear F9DC5
+; register 8C
 ; called from F0C4:1530
-sub_F975_0675:
+set_reg_8C_BrtFine:
   F975:0675  55             push bp
   F975:0676  8bec           mov bp, sp
   F975:0678  1e             push ds
   F975:0679  b84000         mov ax, 0x40
   F975:067C  8ed8           mov ds, ax
-  F975:067E  c606ca4e01     mov byte ptr [0x4eca], 1
+  F975:067E  c606ca4e01     mov byte ptr [0x4eca], 1               ; reg_8C_new
   F975:0683  8b4606         mov ax, word ptr [bp + 6]
-  F975:0686  a3cc4e         mov word ptr [0x4ecc], ax
+  F975:0686  a3cc4e         mov word ptr [0x4ecc], ax              ; reg_8C_value
   F975:0689  9abc2564f2     lcall mark_something_new
   F975:068E  1f             pop ds
   F975:068F  5d             pop bp
   F975:0690  cb             retf 
 
-; ---------------- sub_F975_0691   linear F9DE1
+; ---------------- set_reg_86_Suppress   linear F9DE1
+; register 86
 ; called from F70C:1B66
-sub_F975_0691:
+set_reg_86_Suppress:
   F975:0691  55             push bp
   F975:0692  8bec           mov bp, sp
   F975:0694  1e             push ds
   F975:0695  b84000         mov ax, 0x40
   F975:0698  8ed8           mov ds, ax
-  F975:069A  c6065a4d01     mov byte ptr [0x4d5a], 1
+  F975:069A  c6065a4d01     mov byte ptr [0x4d5a], 1               ; reg_86_new
   F975:069F  8b4606         mov ax, word ptr [bp + 6]
-  F975:06A2  a35c4d         mov word ptr [0x4d5c], ax
+  F975:06A2  a35c4d         mov word ptr [0x4d5c], ax              ; reg_86_value
   F975:06A5  9abc2564f2     lcall mark_something_new
   F975:06AA  1f             pop ds
   F975:06AB  5d             pop bp
   F975:06AC  cb             retf 
 
-; ---------------- sub_F975_06AD   linear F9DFD
+; ---------------- set_reg_84_ShadowLevel   linear F9DFD
+; register 84
 ; called from F0C4:14D6, F70C:1B5A
-sub_F975_06AD:
+set_reg_84_ShadowLevel:
   F975:06AD  55             push bp
   F975:06AE  8bec           mov bp, sp
   F975:06B0  1e             push ds
   F975:06B1  b84000         mov ax, 0x40
   F975:06B4  8ed8           mov ds, ax
-  F975:06B6  c606524d01     mov byte ptr [0x4d52], 1
+  F975:06B6  c606524d01     mov byte ptr [0x4d52], 1               ; reg_84_new
   F975:06BB  8b4606         mov ax, word ptr [bp + 6]
-  F975:06BE  a3544d         mov word ptr [0x4d54], ax
+  F975:06BE  a3544d         mov word ptr [0x4d54], ax              ; reg_84_value
   F975:06C1  9abc2564f2     lcall mark_something_new
   F975:06C6  1f             pop ds
   F975:06C7  5d             pop bp
   F975:06C8  cb             retf 
 
-; ---------------- sub_F975_06C9   linear F9E19
+; ---------------- set_reg_92_AFD   linear F9E19
+; register 92
 ; called from F0C4:0DDF, F0C4:0EA6, F70C:05EF
-sub_F975_06C9:
+set_reg_92_AFD:
   F975:06C9  55             push bp
   F975:06CA  8bec           mov bp, sp
   F975:06CC  1e             push ds
   F975:06CD  b84000         mov ax, 0x40
   F975:06D0  8ed8           mov ds, ax
-  F975:06D2  c6066a4d01     mov byte ptr [0x4d6a], 1
+  F975:06D2  c6066a4d01     mov byte ptr [0x4d6a], 1               ; reg_92_new
   F975:06D7  8b4606         mov ax, word ptr [bp + 6]
-  F975:06DA  a36c4d         mov word ptr [0x4d6c], ax
+  F975:06DA  a36c4d         mov word ptr [0x4d6c], ax              ; reg_92_value
   F975:06DD  9abc2564f2     lcall mark_something_new
   F975:06E2  1f             pop ds
   F975:06E3  5d             pop bp
   F975:06E4  cb             retf 
 
-; ---------------- sub_F975_06E5   linear F9E35
+; ---------------- set_reg_91_ASD   linear F9E35
+; register 91
 ; called from F0C4:0DF7, F0C4:0EB1, F70C:063B
-sub_F975_06E5:
+set_reg_91_ASD:
   F975:06E5  55             push bp
   F975:06E6  8bec           mov bp, sp
   F975:06E8  1e             push ds
   F975:06E9  b84000         mov ax, 0x40
   F975:06EC  8ed8           mov ds, ax
-  F975:06EE  c606664d01     mov byte ptr [0x4d66], 1
+  F975:06EE  c606664d01     mov byte ptr [0x4d66], 1               ; reg_91_new
   F975:06F3  8b4606         mov ax, word ptr [bp + 6]
-  F975:06F6  a3684d         mov word ptr [0x4d68], ax
+  F975:06F6  a3684d         mov word ptr [0x4d68], ax              ; reg_91_value
   F975:06F9  9abc2564f2     lcall mark_something_new
   F975:06FE  1f             pop ds
   F975:06FF  5d             pop bp
   F975:0700  cb             retf 
 
-; ---------------- sub_F975_0701   linear F9E51
+; ---------------- set_reg_90_ACB   linear F9E51
+; register 90
 ; called from F0C4:0E0C, F0C4:0EBC, F70C:05A3
-sub_F975_0701:
+set_reg_90_ACB:
   F975:0701  55             push bp
   F975:0702  8bec           mov bp, sp
   F975:0704  1e             push ds
   F975:0705  b84000         mov ax, 0x40
   F975:0708  8ed8           mov ds, ax
-  F975:070A  c606624d01     mov byte ptr [0x4d62], 1
+  F975:070A  c606624d01     mov byte ptr [0x4d62], 1               ; reg_90_new
   F975:070F  8b4606         mov ax, word ptr [bp + 6]
-  F975:0712  a3644d         mov word ptr [0x4d64], ax
+  F975:0712  a3644d         mov word ptr [0x4d64], ax              ; reg_90_value
   F975:0715  9abc2564f2     lcall mark_something_new
   F975:071A  1f             pop ds
   F975:071B  5d             pop bp
   F975:071C  cb             retf 
 
-; ---------------- sub_F975_071D   linear F9E6D
+; ---------------- set_reg_93_AGC   linear F9E6D
+; register 93
 ; called from F0C4:0E21, F0C4:0EC7, F70C:00E9
-sub_F975_071D:
+set_reg_93_AGC:
   F975:071D  55             push bp
   F975:071E  8bec           mov bp, sp
   F975:0720  1e             push ds
   F975:0721  b84000         mov ax, 0x40
   F975:0724  8ed8           mov ds, ax
-  F975:0726  c606b64d01     mov byte ptr [0x4db6], 1
+  F975:0726  c606b64d01     mov byte ptr [0x4db6], 1               ; reg_93_new
   F975:072B  8b4606         mov ax, word ptr [bp + 6]
-  F975:072E  a3b84d         mov word ptr [0x4db8], ax
+  F975:072E  a3b84d         mov word ptr [0x4db8], ax              ; reg_93_value
   F975:0731  9abc2564f2     lcall mark_something_new
   F975:0736  1f             pop ds
   F975:0737  5d             pop bp
   F975:0738  cb             retf 
 
-; ---------------- sub_F975_0739   linear F9E89
+; ---------------- set_reg_97_AFS   linear F9E89
+; register 97
 ; called from F0C4:0E63, F0C4:0F41, F70C:011D
-sub_F975_0739:
+set_reg_97_AFS:
   F975:0739  55             push bp
   F975:073A  8bec           mov bp, sp
   F975:073C  1e             push ds
   F975:073D  b84000         mov ax, 0x40
   F975:0740  8ed8           mov ds, ax
-  F975:0742  c606d24e01     mov byte ptr [0x4ed2], 1
+  F975:0742  c606d24e01     mov byte ptr [0x4ed2], 1               ; reg_97_new
   F975:0747  8b4606         mov ax, word ptr [bp + 6]
-  F975:074A  a3d44e         mov word ptr [0x4ed4], ax
+  F975:074A  a3d44e         mov word ptr [0x4ed4], ax              ; reg_97_value
   F975:074D  9abc2564f2     lcall mark_something_new
   F975:0752  1f             pop ds
   F975:0753  5d             pop bp
   F975:0754  cb             retf 
 
-; ---------------- sub_F975_0755   linear F9EA5
+; ---------------- set_reg_98_AGA   linear F9EA5
+; register 98
 ; called from F0C4:0E4B, F0C4:0ED1, F70C:013C
-sub_F975_0755:
+set_reg_98_AGA:
   F975:0755  55             push bp
   F975:0756  8bec           mov bp, sp
   F975:0758  1e             push ds
   F975:0759  b84000         mov ax, 0x40
   F975:075C  8ed8           mov ds, ax
-  F975:075E  c606d64e01     mov byte ptr [0x4ed6], 1
+  F975:075E  c606d64e01     mov byte ptr [0x4ed6], 1               ; reg_98_new
   F975:0763  8b4606         mov ax, word ptr [bp + 6]
-  F975:0766  a3d84e         mov word ptr [0x4ed8], ax
+  F975:0766  a3d84e         mov word ptr [0x4ed8], ax              ; reg_98_value
   F975:0769  9abc2564f2     lcall mark_something_new
   F975:076E  1f             pop ds
   F975:076F  5d             pop bp
   F975:0770  cb             retf 
 
-; ---------------- sub_F975_0771   linear F9EC1
+; ---------------- set_reg_94_PHOTO_AUTO   linear F9EC1
+; register 94
 ; called from F0C4:0E36, F0C4:0EDB, F70C:0706
-sub_F975_0771:
+set_reg_94_PHOTO_AUTO:
   F975:0771  55             push bp
   F975:0772  8bec           mov bp, sp
   F975:0774  1e             push ds
   F975:0775  b84000         mov ax, 0x40
   F975:0778  8ed8           mov ds, ax
-  F975:077A  c606ce4d01     mov byte ptr [0x4dce], 1
+  F975:077A  c606ce4d01     mov byte ptr [0x4dce], 1               ; reg_94_new
   F975:077F  8b4606         mov ax, word ptr [bp + 6]
-  F975:0782  a3d04d         mov word ptr [0x4dd0], ax
+  F975:0782  a3d04d         mov word ptr [0x4dd0], ax              ; reg_94_value
   F975:0785  9abc2564f2     lcall mark_something_new
   F975:078A  1f             pop ds
   F975:078B  5d             pop bp
   F975:078C  cb             retf 
 
-; ---------------- sub_F975_078D   linear F9EDD
+; ---------------- set_reg_95_ACCV_AUTO   linear F9EDD
+; register 95
 ; called from F0C4:0EE6, F0C4:0EF1, F70C:0752
-sub_F975_078D:
+set_reg_95_ACCV_AUTO:
   F975:078D  55             push bp
   F975:078E  8bec           mov bp, sp
   F975:0790  1e             push ds
   F975:0791  b84000         mov ax, 0x40
   F975:0794  8ed8           mov ds, ax
-  F975:0796  c6063a4e01     mov byte ptr [0x4e3a], 1
+  F975:0796  c6063a4e01     mov byte ptr [0x4e3a], 1               ; reg_95_new
   F975:079B  8b4606         mov ax, word ptr [bp + 6]
-  F975:079E  a33c4e         mov word ptr [0x4e3c], ax
+  F975:079E  a33c4e         mov word ptr [0x4e3c], ax              ; reg_95_value
   F975:07A1  9abc2564f2     lcall mark_something_new
   F975:07A6  1f             pop ds
   F975:07A7  5d             pop bp
   F975:07A8  cb             retf 
 
-; ---------------- sub_F975_07A9   linear F9EF9
+; ---------------- set_reg_96_AGCTYPE   linear F9EF9
+; register 96
 ; called from F264:046B, F70C:198D
-sub_F975_07A9:
+set_reg_96_AGCTYPE:
   F975:07A9  55             push bp
   F975:07AA  8bec           mov bp, sp
   F975:07AC  1e             push ds
   F975:07AD  b84000         mov ax, 0x40
   F975:07B0  8ed8           mov ds, ax
-  F975:07B2  c606ce4e01     mov byte ptr [0x4ece], 1
+  F975:07B2  c606ce4e01     mov byte ptr [0x4ece], 1               ; reg_96_new
   F975:07B7  8b4606         mov ax, word ptr [bp + 6]
-  F975:07BA  a3d04e         mov word ptr [0x4ed0], ax
+  F975:07BA  a3d04e         mov word ptr [0x4ed0], ax              ; reg_96_value
   F975:07BD  9abc2564f2     lcall mark_something_new
   F975:07C2  1f             pop ds
   F975:07C3  5d             pop bp
   F975:07C4  cb             retf 
 
-; ---------------- sub_F975_07C5   linear F9F15
+; ---------------- get_reg_96_AGCTYPE   linear F9F15
+; register 96
 ; called from F264:07B6
-sub_F975_07C5:
+get_reg_96_AGCTYPE:
   F975:07C5  55             push bp
   F975:07C6  8bec           mov bp, sp
   F975:07C8  1e             push ds
   F975:07C9  b84000         mov ax, 0x40
   F975:07CC  8ed8           mov ds, ax
-  F975:07CE  a1d04e         mov ax, word ptr [0x4ed0]
+  F975:07CE  a1d04e         mov ax, word ptr [0x4ed0]              ; reg_96_value
   F975:07D1  1f             pop ds
   F975:07D2  5d             pop bp
   F975:07D3  cb             retf 
 
-; ---------------- sub_F975_07D4   linear F9F24
+; ---------------- set_reg_F3_PcdStatus   linear F9F24
+; register F3
 ; called from F0C4:128F, F70C:0BF0
-sub_F975_07D4:
+set_reg_F3_PcdStatus:
   F975:07D4  55             push bp
   F975:07D5  8bec           mov bp, sp
   F975:07D7  1e             push ds
   F975:07D8  b84000         mov ax, 0x40
   F975:07DB  8ed8           mov ds, ax
-  F975:07DD  c606fa4d01     mov byte ptr [0x4dfa], 1
+  F975:07DD  c606fa4d01     mov byte ptr [0x4dfa], 1               ; reg_F3_new
   F975:07E2  8b4606         mov ax, word ptr [bp + 6]
-  F975:07E5  a3fc4d         mov word ptr [0x4dfc], ax
+  F975:07E5  a3fc4d         mov word ptr [0x4dfc], ax              ; reg_F3_value
   F975:07E8  9abc2564f2     lcall mark_something_new
   F975:07ED  1f             pop ds
   F975:07EE  5d             pop bp
   F975:07EF  cb             retf 
 
-; ---------------- sub_F975_07F0   linear F9F40
+; ---------------- set_reg_F2_PcdMode   linear F9F40
+; register F2
 ; called from F0C4:078B, F70C:0BDB
-sub_F975_07F0:
+set_reg_F2_PcdMode:
   F975:07F0  55             push bp
   F975:07F1  8bec           mov bp, sp
   F975:07F3  1e             push ds
   F975:07F4  b84000         mov ax, 0x40
   F975:07F7  8ed8           mov ds, ax
-  F975:07F9  c606fe4d01     mov byte ptr [0x4dfe], 1
+  F975:07F9  c606fe4d01     mov byte ptr [0x4dfe], 1               ; reg_F2_new
   F975:07FE  8b4606         mov ax, word ptr [bp + 6]
-  F975:0801  a3004e         mov word ptr [0x4e00], ax
+  F975:0801  a3004e         mov word ptr [0x4e00], ax              ; reg_F2_value
   F975:0804  9abc2564f2     lcall mark_something_new
   F975:0809  1f             pop ds
   F975:080A  5d             pop bp
   F975:080B  cb             retf 
 
-; ---------------- sub_F975_080C   linear F9F5C
+; ---------------- set_reg_F4_PcdWarning   linear F9F5C
+; register F4
 ; called from F70C:0BFB
-sub_F975_080C:
+set_reg_F4_PcdWarning:
   F975:080C  55             push bp
   F975:080D  8bec           mov bp, sp
   F975:080F  1e             push ds
   F975:0810  b84000         mov ax, 0x40
   F975:0813  8ed8           mov ds, ax
-  F975:0815  c606024e01     mov byte ptr [0x4e02], 1
+  F975:0815  c606024e01     mov byte ptr [0x4e02], 1               ; reg_F4_new
   F975:081A  8b4606         mov ax, word ptr [bp + 6]
-  F975:081D  a3044e         mov word ptr [0x4e04], ax
+  F975:081D  a3044e         mov word ptr [0x4e04], ax              ; reg_F4_value
   F975:0820  9abc2564f2     lcall mark_something_new
   F975:0825  1f             pop ds
   F975:0826  5d             pop bp
   F975:0827  cb             retf 
 
-; ---------------- sub_F975_0828   linear F9F78
+; ---------------- set_reg_F0_VsitfStatus   linear F9F78
+; register F0
 ; called from F0C4:0A97, F70C:0C38
-sub_F975_0828:
+set_reg_F0_VsitfStatus:
   F975:0828  55             push bp
   F975:0829  8bec           mov bp, sp
   F975:082B  1e             push ds
   F975:082C  b84000         mov ax, 0x40
   F975:082F  8ed8           mov ds, ax
-  F975:0831  c606de4d01     mov byte ptr [0x4dde], 1
+  F975:0831  c606de4d01     mov byte ptr [0x4dde], 1               ; reg_F0_new
   F975:0836  8b4606         mov ax, word ptr [bp + 6]
-  F975:0839  a3e04d         mov word ptr [0x4de0], ax
+  F975:0839  a3e04d         mov word ptr [0x4de0], ax              ; reg_F0_value
   F975:083C  9abc2564f2     lcall mark_something_new
   F975:0841  1f             pop ds
   F975:0842  5d             pop bp
   F975:0843  cb             retf 
 
-; ---------------- sub_F975_0844   linear F9F94
+; ---------------- set_reg_F1_VentLockMode   linear F9F94
+; register F1
 ; called from F0C4:0AAF, F70C:0C28
-sub_F975_0844:
+set_reg_F1_VentLockMode:
   F975:0844  55             push bp
   F975:0845  8bec           mov bp, sp
   F975:0847  1e             push ds
   F975:0848  b84000         mov ax, 0x40
   F975:084B  8ed8           mov ds, ax
-  F975:084D  c606e24d01     mov byte ptr [0x4de2], 1
+  F975:084D  c606e24d01     mov byte ptr [0x4de2], 1               ; reg_F1_new
   F975:0852  8b4606         mov ax, word ptr [bp + 6]
-  F975:0855  a3e44d         mov word ptr [0x4de4], ax
+  F975:0855  a3e44d         mov word ptr [0x4de4], ax              ; reg_F1_value
   F975:0858  9abc2564f2     lcall mark_something_new
   F975:085D  1f             pop ds
   F975:085E  5d             pop bp
   F975:085F  cb             retf 
 
-; ---------------- sub_F975_0860   linear F9FB0
+; ---------------- set_reg_C2_EsitfStatus   linear F9FB0
+; register C2
 ; called from F0C4:0018, F0C4:0AF2, F70C:0CAE
-sub_F975_0860:
+set_reg_C2_EsitfStatus:
   F975:0860  55             push bp
   F975:0861  8bec           mov bp, sp
   F975:0863  1e             push ds
   F975:0864  b84000         mov ax, 0x40
   F975:0867  8ed8           mov ds, ax
-  F975:0869  c606e64d01     mov byte ptr [0x4de6], 1
+  F975:0869  c606e64d01     mov byte ptr [0x4de6], 1               ; reg_C2_new
   F975:086E  8b4606         mov ax, word ptr [bp + 6]
-  F975:0871  a3e84d         mov word ptr [0x4de8], ax
+  F975:0871  a3e84d         mov word ptr [0x4de8], ax              ; reg_C2_value
   F975:0874  9abc2564f2     lcall mark_something_new
   F975:0879  1f             pop ds
   F975:087A  5d             pop bp
   F975:087B  cb             retf 
 
-; ---------------- sub_F975_087C   linear F9FCC
+; ---------------- set_reg_C3_EsitfExt   linear F9FCC
+; register C3
 ; called from F0C4:0B0B, F70C:0C7F
-sub_F975_087C:
+set_reg_C3_EsitfExt:
   F975:087C  55             push bp
   F975:087D  8bec           mov bp, sp
   F975:087F  1e             push ds
   F975:0880  b84000         mov ax, 0x40
   F975:0883  8ed8           mov ds, ax
-  F975:0885  c606ea4d01     mov byte ptr [0x4dea], 1
+  F975:0885  c606ea4d01     mov byte ptr [0x4dea], 1               ; reg_C3_new
   F975:088A  8b4606         mov ax, word ptr [bp + 6]
-  F975:088D  a3ec4d         mov word ptr [0x4dec], ax
+  F975:088D  a3ec4d         mov word ptr [0x4dec], ax              ; reg_C3_value
   F975:0890  9abc2564f2     lcall mark_something_new
   F975:0895  1f             pop ds
   F975:0896  5d             pop bp
   F975:0897  cb             retf 
 
-; ---------------- sub_F975_0898   linear F9FE8
+; ---------------- set_reg_C4_EsitfCh   linear F9FE8
+; register C4
 ; called from F0C4:0B65, F70C:0C8E
-sub_F975_0898:
+set_reg_C4_EsitfCh:
   F975:0898  55             push bp
   F975:0899  8bec           mov bp, sp
   F975:089B  1e             push ds
   F975:089C  b84000         mov ax, 0x40
   F975:089F  8ed8           mov ds, ax
-  F975:08A1  c606ee4d01     mov byte ptr [0x4dee], 1
+  F975:08A1  c606ee4d01     mov byte ptr [0x4dee], 1               ; reg_C4_new
   F975:08A6  8b4606         mov ax, word ptr [bp + 6]
-  F975:08A9  a3f04d         mov word ptr [0x4df0], ax
+  F975:08A9  a3f04d         mov word ptr [0x4df0], ax              ; reg_C4_value
   F975:08AC  9abc2564f2     lcall mark_something_new
   F975:08B1  1f             pop ds
   F975:08B2  5d             pop bp
   F975:08B3  cb             retf 
 
-; ---------------- sub_F975_08B4   linear FA004
+; ---------------- set_reg_C5_EsitfPort   linear FA004
+; register C5
 ; called from F0C4:0B7A, F70C:0CCF
-sub_F975_08B4:
+set_reg_C5_EsitfPort:
   F975:08B4  55             push bp
   F975:08B5  8bec           mov bp, sp
   F975:08B7  1e             push ds
   F975:08B8  b84000         mov ax, 0x40
   F975:08BB  8ed8           mov ds, ax
-  F975:08BD  c606f24d01     mov byte ptr [0x4df2], 1
+  F975:08BD  c606f24d01     mov byte ptr [0x4df2], 1               ; reg_C5_new
   F975:08C2  8b4606         mov ax, word ptr [bp + 6]
-  F975:08C5  a3f44d         mov word ptr [0x4df4], ax
+  F975:08C5  a3f44d         mov word ptr [0x4df4], ax              ; reg_C5_value
   F975:08C8  9abc2564f2     lcall mark_something_new
   F975:08CD  1f             pop ds
   F975:08CE  5d             pop bp
   F975:08CF  cb             retf 
 
-; ---------------- sub_F975_08D0   linear FA020
+; ---------------- set_reg_C6_EsitfErr   linear FA020
+; register C6
 ; called from F70C:0CA3
-sub_F975_08D0:
+set_reg_C6_EsitfErr:
   F975:08D0  55             push bp
   F975:08D1  8bec           mov bp, sp
   F975:08D3  1e             push ds
   F975:08D4  b84000         mov ax, 0x40
   F975:08D7  8ed8           mov ds, ax
-  F975:08D9  c606f64d01     mov byte ptr [0x4df6], 1
+  F975:08D9  c606f64d01     mov byte ptr [0x4df6], 1               ; reg_C6_new
   F975:08DE  8b4606         mov ax, word ptr [bp + 6]
-  F975:08E1  a3f84d         mov word ptr [0x4df8], ax
+  F975:08E1  a3f84d         mov word ptr [0x4df8], ax              ; reg_C6_value
   F975:08E4  9abc2564f2     lcall mark_something_new
   F975:08E9  1f             pop ds
   F975:08EA  5d             pop bp
   F975:08EB  cb             retf 
 
-; ---------------- sub_F975_08EC   linear FA03C
+; ---------------- set_reg_E5_StgMove   linear FA03C
+; register E5
 ; called from F0C4:1183
-sub_F975_08EC:
+set_reg_E5_StgMove:
   F975:08EC  55             push bp
   F975:08ED  8bec           mov bp, sp
   F975:08EF  1e             push ds
   F975:08F0  b84000         mov ax, 0x40
   F975:08F3  8ed8           mov ds, ax
-  F975:08F5  c606be4e01     mov byte ptr [0x4ebe], 1
+  F975:08F5  c606be4e01     mov byte ptr [0x4ebe], 1               ; reg_E5_new
   F975:08FA  8b4606         mov ax, word ptr [bp + 6]
-  F975:08FD  a3c04e         mov word ptr [0x4ec0], ax
+  F975:08FD  a3c04e         mov word ptr [0x4ec0], ax              ; reg_E5_value
   F975:0900  9abc2564f2     lcall mark_something_new
   F975:0905  1f             pop ds
   F975:0906  5d             pop bp
   F975:0907  cb             retf 
 
-; ---------------- sub_F975_0908   linear FA058
+; ---------------- set_reg_E6_StgBacklash_mode   linear FA058
+; register E6
 ; called from F0C4:127C
-sub_F975_0908:
+set_reg_E6_StgBacklash_mode:
   F975:0908  55             push bp
   F975:0909  8bec           mov bp, sp
   F975:090B  1e             push ds
   F975:090C  b84000         mov ax, 0x40
   F975:090F  8ed8           mov ds, ax
-  F975:0911  c606c24e01     mov byte ptr [0x4ec2], 1
+  F975:0911  c606c24e01     mov byte ptr [0x4ec2], 1               ; reg_E6_new
   F975:0916  8b4606         mov ax, word ptr [bp + 6]
-  F975:0919  a3c44e         mov word ptr [0x4ec4], ax
+  F975:0919  a3c44e         mov word ptr [0x4ec4], ax              ; reg_E6_value
   F975:091C  9abc2564f2     lcall mark_something_new
   F975:0921  1f             pop ds
   F975:0922  5d             pop bp
   F975:0923  cb             retf 
 
-; ---------------- sub_F975_0924   linear FA074
+; ---------------- set_reg_E7_holder   linear FA074
+; register E7
 ; called from F0C4:0A58, F0C4:0A70
-sub_F975_0924:
+set_reg_E7_holder:
   F975:0924  55             push bp
   F975:0925  8bec           mov bp, sp
   F975:0927  1e             push ds
   F975:0928  b84000         mov ax, 0x40
   F975:092B  8ed8           mov ds, ax
-  F975:092D  c606c64e01     mov byte ptr [0x4ec6], 1
+  F975:092D  c606c64e01     mov byte ptr [0x4ec6], 1               ; reg_E7_new
   F975:0932  8b4606         mov ax, word ptr [bp + 6]
-  F975:0935  a3c84e         mov word ptr [0x4ec8], ax
+  F975:0935  a3c84e         mov word ptr [0x4ec8], ax              ; reg_E7_value
   F975:0938  9abc2564f2     lcall mark_something_new
   F975:093D  1f             pop ds
   F975:093E  5d             pop bp
   F975:093F  cb             retf 
 
-; ---------------- sub_F975_0940   linear FA090
+; ---------------- get_reg_E7_holder   linear FA090
+; register E7
 ; called from F0C4:0A5F, F0C4:0A69
-sub_F975_0940:
+get_reg_E7_holder:
   F975:0940  55             push bp
   F975:0941  8bec           mov bp, sp
   F975:0943  1e             push ds
   F975:0944  b84000         mov ax, 0x40
   F975:0947  8ed8           mov ds, ax
-  F975:0949  a1c84e         mov ax, word ptr [0x4ec8]
+  F975:0949  a1c84e         mov ax, word ptr [0x4ec8]              ; reg_E7_value
   F975:094C  1f             pop ds
   F975:094D  5d             pop bp
   F975:094E  cb             retf 
 
-; ---------------- sub_F975_094F   linear FA09F
+; ---------------- set_reg_BE_SCS_mode   linear FA09F
+; register BE. On: magnification code 0 to NM11, off: the present code again
 ; called from F70C:13D1
-sub_F975_094F:
+set_reg_BE_SCS_mode:
   F975:094F  55             push bp
   F975:0950  8bec           mov bp, sp
   F975:0952  1e             push ds
@@ -19796,7 +20150,7 @@ sub_F975_094F:
   F975:0956  8ed8           mov ds, ax
   F975:0958  837e0600       cmp word ptr [bp + 6], 0
   F975:095C  7506           jne loc_F975_0964
-  F975:095E  ff36144d       push word ptr [0x4d14]
+  F975:095E  ff36144d       push word ptr [0x4d14]                 ; reg_50_value
   F975:0962  eb03           jmp loc_F975_0967
 loc_F975_0964:
   F975:0964  2bc0           sub ax, ax
@@ -19805,323 +20159,338 @@ loc_F975_0967:
   F975:0967  9a8f0ecbf4     lcall out_170_mag_code
   F975:096C  44             inc sp
   F975:096D  44             inc sp
-  F975:096E  c606e24e01     mov byte ptr [0x4ee2], 1
+  F975:096E  c606e24e01     mov byte ptr [0x4ee2], 1               ; reg_BE_new
   F975:0973  8b4606         mov ax, word ptr [bp + 6]
-  F975:0976  a3e44e         mov word ptr [0x4ee4], ax
+  F975:0976  a3e44e         mov word ptr [0x4ee4], ax              ; reg_BE_value
   F975:0979  9abc2564f2     lcall mark_something_new
   F975:097E  1f             pop ds
   F975:097F  5d             pop bp
   F975:0980  cb             retf 
 
-; ---------------- sub_F975_0981   linear FA0D1
+; ---------------- set_reg_19_FilaMode   linear FA0D1
+; register 19
 ; called from F0C4:04BC, F70C:0D4F
-sub_F975_0981:
+set_reg_19_FilaMode:
   F975:0981  55             push bp
   F975:0982  8bec           mov bp, sp
   F975:0984  1e             push ds
   F975:0985  b84000         mov ax, 0x40
   F975:0988  8ed8           mov ds, ax
-  F975:098A  c606424e01     mov byte ptr [0x4e42], 1
+  F975:098A  c606424e01     mov byte ptr [0x4e42], 1               ; reg_19_new
   F975:098F  8b4606         mov ax, word ptr [bp + 6]
-  F975:0992  a3444e         mov word ptr [0x4e44], ax
+  F975:0992  a3444e         mov word ptr [0x4e44], ax              ; reg_19_value
   F975:0995  9abc2564f2     lcall mark_something_new
   F975:099A  1f             pop ds
   F975:099B  5d             pop bp
   F975:099C  cb             retf 
 
-; ---------------- sub_F975_099D   linear FA0ED
+; ---------------- set_reg_E9_VT1   linear FA0ED
+; register E9
 ; called from F70C:0D62
-sub_F975_099D:
+set_reg_E9_VT1:
   F975:099D  55             push bp
   F975:099E  8bec           mov bp, sp
   F975:09A0  1e             push ds
   F975:09A1  b84000         mov ax, 0x40
   F975:09A4  8ed8           mov ds, ax
-  F975:09A6  c606464e01     mov byte ptr [0x4e46], 1
+  F975:09A6  c606464e01     mov byte ptr [0x4e46], 1               ; reg_E9_new
   F975:09AB  8b4606         mov ax, word ptr [bp + 6]
-  F975:09AE  a3484e         mov word ptr [0x4e48], ax
+  F975:09AE  a3484e         mov word ptr [0x4e48], ax              ; reg_E9_value
   F975:09B1  9abc2564f2     lcall mark_something_new
   F975:09B6  1f             pop ds
   F975:09B7  5d             pop bp
   F975:09B8  cb             retf 
 
-; ---------------- sub_F975_09B9   linear FA109
+; ---------------- set_reg_EA_VT3   linear FA109
+; register EA
 ; called from F0C4:046C, F70C:0D75
-sub_F975_09B9:
+set_reg_EA_VT3:
   F975:09B9  55             push bp
   F975:09BA  8bec           mov bp, sp
   F975:09BC  1e             push ds
   F975:09BD  b84000         mov ax, 0x40
   F975:09C0  8ed8           mov ds, ax
-  F975:09C2  c6064a4e01     mov byte ptr [0x4e4a], 1
+  F975:09C2  c6064a4e01     mov byte ptr [0x4e4a], 1               ; reg_EA_new
   F975:09C7  8b4606         mov ax, word ptr [bp + 6]
-  F975:09CA  a34c4e         mov word ptr [0x4e4c], ax
+  F975:09CA  a34c4e         mov word ptr [0x4e4c], ax              ; reg_EA_value
   F975:09CD  9abc2564f2     lcall mark_something_new
   F975:09D2  1f             pop ds
   F975:09D3  5d             pop bp
   F975:09D4  cb             retf 
 
-; ---------------- sub_F975_09D5   linear FA125
+; ---------------- set_reg_EB_ChamberPressure   linear FA125
+; register EB
 ; called from F70C:0D88
-sub_F975_09D5:
+set_reg_EB_ChamberPressure:
   F975:09D5  55             push bp
   F975:09D6  8bec           mov bp, sp
   F975:09D8  1e             push ds
   F975:09D9  b84000         mov ax, 0x40
   F975:09DC  8ed8           mov ds, ax
-  F975:09DE  c6064e4e01     mov byte ptr [0x4e4e], 1
+  F975:09DE  c6064e4e01     mov byte ptr [0x4e4e], 1               ; reg_EB_new
   F975:09E3  8b4606         mov ax, word ptr [bp + 6]
-  F975:09E6  a3504e         mov word ptr [0x4e50], ax
+  F975:09E6  a3504e         mov word ptr [0x4e50], ax              ; reg_EB_value
   F975:09E9  9abc2564f2     lcall mark_something_new
   F975:09EE  1f             pop ds
   F975:09EF  5d             pop bp
   F975:09F0  cb             retf 
 
-; ---------------- sub_F975_09F1   linear FA141
+; ---------------- set_reg_EC_GunPressure   linear FA141
+; register EC
 ; called from F70C:0D9B
-sub_F975_09F1:
+set_reg_EC_GunPressure:
   F975:09F1  55             push bp
   F975:09F2  8bec           mov bp, sp
   F975:09F4  1e             push ds
   F975:09F5  b84000         mov ax, 0x40
   F975:09F8  8ed8           mov ds, ax
-  F975:09FA  c606524e01     mov byte ptr [0x4e52], 1
+  F975:09FA  c606524e01     mov byte ptr [0x4e52], 1               ; reg_EC_new
   F975:09FF  8b4606         mov ax, word ptr [bp + 6]
-  F975:0A02  a3544e         mov word ptr [0x4e54], ax
+  F975:0A02  a3544e         mov word ptr [0x4e54], ax              ; reg_EC_value
   F975:0A05  9abc2564f2     lcall mark_something_new
   F975:0A0A  1f             pop ds
   F975:0A0B  5d             pop bp
   F975:0A0C  cb             retf 
 
-; ---------------- sub_F975_0A0D   linear FA15D
+; ---------------- set_reg_ED_SipMode   linear FA15D
+; register ED
 ; called from F70C:0DAE
-sub_F975_0A0D:
+set_reg_ED_SipMode:
   F975:0A0D  55             push bp
   F975:0A0E  8bec           mov bp, sp
   F975:0A10  1e             push ds
   F975:0A11  b84000         mov ax, 0x40
   F975:0A14  8ed8           mov ds, ax
-  F975:0A16  c606564e01     mov byte ptr [0x4e56], 1
+  F975:0A16  c606564e01     mov byte ptr [0x4e56], 1               ; reg_ED_new
   F975:0A1B  8b4606         mov ax, word ptr [bp + 6]
-  F975:0A1E  a3584e         mov word ptr [0x4e58], ax
+  F975:0A1E  a3584e         mov word ptr [0x4e58], ax              ; reg_ED_value
   F975:0A21  9abc2564f2     lcall mark_something_new
   F975:0A26  1f             pop ds
   F975:0A27  5d             pop bp
   F975:0A28  cb             retf 
 
-; ---------------- sub_F975_0A29   linear FA179
+; ---------------- set_reg_EE_SipPowerMode   linear FA179
+; register EE
 ; called from F70C:0DC0
-sub_F975_0A29:
+set_reg_EE_SipPowerMode:
   F975:0A29  55             push bp
   F975:0A2A  8bec           mov bp, sp
   F975:0A2C  1e             push ds
   F975:0A2D  b84000         mov ax, 0x40
   F975:0A30  8ed8           mov ds, ax
-  F975:0A32  c6065a4e01     mov byte ptr [0x4e5a], 1
+  F975:0A32  c6065a4e01     mov byte ptr [0x4e5a], 1               ; reg_EE_new
   F975:0A37  8b4606         mov ax, word ptr [bp + 6]
-  F975:0A3A  a35c4e         mov word ptr [0x4e5c], ax
+  F975:0A3A  a35c4e         mov word ptr [0x4e5c], ax              ; reg_EE_value
   F975:0A3D  9abc2564f2     lcall mark_something_new
   F975:0A42  1f             pop ds
   F975:0A43  5d             pop bp
   F975:0A44  cb             retf 
 
-; ---------------- sub_F975_0A45   linear FA195
+; ---------------- set_reg_EF_UHV_ProtectionMode   linear FA195
+; register EF
 ; called from F70C:0DD2
-sub_F975_0A45:
+set_reg_EF_UHV_ProtectionMode:
   F975:0A45  55             push bp
   F975:0A46  8bec           mov bp, sp
   F975:0A48  1e             push ds
   F975:0A49  b84000         mov ax, 0x40
   F975:0A4C  8ed8           mov ds, ax
-  F975:0A4E  c6065e4e01     mov byte ptr [0x4e5e], 1
+  F975:0A4E  c6065e4e01     mov byte ptr [0x4e5e], 1               ; reg_EF_new
   F975:0A53  8b4606         mov ax, word ptr [bp + 6]
-  F975:0A56  a3604e         mov word ptr [0x4e60], ax
+  F975:0A56  a3604e         mov word ptr [0x4e60], ax              ; reg_EF_value
   F975:0A59  9abc2564f2     lcall mark_something_new
   F975:0A5E  1f             pop ds
   F975:0A5F  5d             pop bp
   F975:0A60  cb             retf 
 
-; ---------------- sub_F975_0A61   linear FA1B1
+; ---------------- set_reg_F6_EvacPermission   linear FA1B1
+; register F6
 ; called from F0C4:047B
-sub_F975_0A61:
+set_reg_F6_EvacPermission:
   F975:0A61  55             push bp
   F975:0A62  8bec           mov bp, sp
   F975:0A64  1e             push ds
   F975:0A65  b84000         mov ax, 0x40
   F975:0A68  8ed8           mov ds, ax
-  F975:0A6A  c6066e4e01     mov byte ptr [0x4e6e], 1
+  F975:0A6A  c6066e4e01     mov byte ptr [0x4e6e], 1               ; reg_F6_new
   F975:0A6F  8b4606         mov ax, word ptr [bp + 6]
-  F975:0A72  a3704e         mov word ptr [0x4e70], ax
+  F975:0A72  a3704e         mov word ptr [0x4e70], ax              ; reg_F6_value
   F975:0A75  9abc2564f2     lcall mark_something_new
   F975:0A7A  1f             pop ds
   F975:0A7B  5d             pop bp
   F975:0A7C  cb             retf 
 
-; ---------------- sub_FA1C_000D   linear FA1CD
+; ---------------- set_single_capture   linear FA1CD
+; C1 01: freeze at the end of the n-th frame
 ; called from F036:02E1, FA1C:017F
-sub_FA1C_000D:
+set_single_capture:
   FA1C:000D  55             push bp
   FA1C:000E  8bec           mov bp, sp
   FA1C:0010  1e             push ds
   FA1C:0011  b84000         mov ax, 0x40
   FA1C:0014  8ed8           mov ds, ax
   FA1C:0016  8b4606         mov ax, word ptr [bp + 6]
-  FA1C:0019  a3ee4e         mov word ptr [0x4eee], ax
+  FA1C:0019  a3ee4e         mov word ptr [0x4eee], ax              ; single_capture_on
   FA1C:001C  1f             pop ds
   FA1C:001D  5d             pop bp
   FA1C:001E  cb             retf 
 
-; ---------------- sub_FA1C_001F   linear FA1DF
+; ---------------- get_single_capture   linear FA1DF
 ; called from F036:02A9, F036:02BE
-sub_FA1C_001F:
+get_single_capture:
   FA1C:001F  55             push bp
   FA1C:0020  8bec           mov bp, sp
   FA1C:0022  1e             push ds
   FA1C:0023  b84000         mov ax, 0x40
   FA1C:0026  8ed8           mov ds, ax
-  FA1C:0028  a1ee4e         mov ax, word ptr [0x4eee]
+  FA1C:0028  a1ee4e         mov ax, word ptr [0x4eee]              ; single_capture_on
   FA1C:002B  1f             pop ds
   FA1C:002C  5d             pop bp
   FA1C:002D  cb             retf 
 
-; ---------------- sub_FA1C_002E   linear FA1EE
+; ---------------- set_single_capture_frames   linear FA1EE
 ; called from FA1C:0173
-sub_FA1C_002E:
+set_single_capture_frames:
   FA1C:002E  55             push bp
   FA1C:002F  8bec           mov bp, sp
   FA1C:0031  1e             push ds
   FA1C:0032  b84000         mov ax, 0x40
   FA1C:0035  8ed8           mov ds, ax
   FA1C:0037  8a4606         mov al, byte ptr [bp + 6]
-  FA1C:003A  a2f04e         mov byte ptr [0x4ef0], al
+  FA1C:003A  a2f04e         mov byte ptr [0x4ef0], al              ; single_capture_frames
   FA1C:003D  1f             pop ds
   FA1C:003E  5d             pop bp
   FA1C:003F  cb             retf 
 
-; ---------------- sub_FA1C_0040   linear FA200
+; ---------------- get_single_capture_frames   linear FA200
 ; called from F036:02CC
-sub_FA1C_0040:
+get_single_capture_frames:
   FA1C:0040  55             push bp
   FA1C:0041  8bec           mov bp, sp
   FA1C:0043  1e             push ds
   FA1C:0044  b84000         mov ax, 0x40
   FA1C:0047  8ed8           mov ds, ax
-  FA1C:0049  a0f04e         mov al, byte ptr [0x4ef0]
+  FA1C:0049  a0f04e         mov al, byte ptr [0x4ef0]              ; single_capture_frames
   FA1C:004C  1f             pop ds
   FA1C:004D  5d             pop bp
   FA1C:004E  cb             retf 
 
-; ---------------- sub_FA1C_004F   linear FA20F
+; ---------------- set_prescan   linear FA20F
+; C1 00 00: first part, frames before the recording
 ; called from F036:0332, FA1C:0157
-sub_FA1C_004F:
+set_prescan:
   FA1C:004F  55             push bp
   FA1C:0050  8bec           mov bp, sp
   FA1C:0052  1e             push ds
   FA1C:0053  b84000         mov ax, 0x40
   FA1C:0056  8ed8           mov ds, ax
   FA1C:0058  8b4606         mov ax, word ptr [bp + 6]
-  FA1C:005B  a3e64e         mov word ptr [0x4ee6], ax
+  FA1C:005B  a3e64e         mov word ptr [0x4ee6], ax              ; prescan_on
   FA1C:005E  1f             pop ds
   FA1C:005F  5d             pop bp
   FA1C:0060  cb             retf 
 
-; ---------------- sub_FA1C_0061   linear FA221
+; ---------------- get_prescan   linear FA221
 ; called from F036:0297, F036:0312
-sub_FA1C_0061:
+get_prescan:
   FA1C:0061  55             push bp
   FA1C:0062  8bec           mov bp, sp
   FA1C:0064  1e             push ds
   FA1C:0065  b84000         mov ax, 0x40
   FA1C:0068  8ed8           mov ds, ax
-  FA1C:006A  a1e64e         mov ax, word ptr [0x4ee6]
+  FA1C:006A  a1e64e         mov ax, word ptr [0x4ee6]              ; prescan_on
   FA1C:006D  1f             pop ds
   FA1C:006E  5d             pop bp
   FA1C:006F  cb             retf 
 
-; ---------------- sub_FA1C_0070   linear FA230
+; ---------------- set_acquire   linear FA230
+; second part, the recording
 ; called from F036:033B, F036:0381
-sub_FA1C_0070:
+set_acquire:
   FA1C:0070  55             push bp
   FA1C:0071  8bec           mov bp, sp
   FA1C:0073  1e             push ds
   FA1C:0074  b84000         mov ax, 0x40
   FA1C:0077  8ed8           mov ds, ax
   FA1C:0079  8b4606         mov ax, word ptr [bp + 6]
-  FA1C:007C  a3e84e         mov word ptr [0x4ee8], ax
+  FA1C:007C  a3e84e         mov word ptr [0x4ee8], ax              ; acquire_on
   FA1C:007F  1f             pop ds
   FA1C:0080  5d             pop bp
   FA1C:0081  cb             retf 
 
-; ---------------- sub_FA1C_0082   linear FA242
+; ---------------- get_acquire   linear FA242
 ; called from F036:02A0, F036:0361
-sub_FA1C_0082:
+get_acquire:
   FA1C:0082  55             push bp
   FA1C:0083  8bec           mov bp, sp
   FA1C:0085  1e             push ds
   FA1C:0086  b84000         mov ax, 0x40
   FA1C:0089  8ed8           mov ds, ax
-  FA1C:008B  a1e84e         mov ax, word ptr [0x4ee8]
+  FA1C:008B  a1e84e         mov ax, word ptr [0x4ee8]              ; acquire_on
   FA1C:008E  1f             pop ds
   FA1C:008F  5d             pop bp
   FA1C:0090  cb             retf 
 
-; ---------------- sub_FA1C_0091   linear FA251
+; ---------------- set_prescan_frames   linear FA251
+; C1 00 01, data byte 4
 ; called from FA1C:0138
-sub_FA1C_0091:
+set_prescan_frames:
   FA1C:0091  55             push bp
   FA1C:0092  8bec           mov bp, sp
   FA1C:0094  1e             push ds
   FA1C:0095  b84000         mov ax, 0x40
   FA1C:0098  8ed8           mov ds, ax
   FA1C:009A  8a4606         mov al, byte ptr [bp + 6]
-  FA1C:009D  a2ea4e         mov byte ptr [0x4eea], al
+  FA1C:009D  a2ea4e         mov byte ptr [0x4eea], al              ; prescan_frames
   FA1C:00A0  1f             pop ds
   FA1C:00A1  5d             pop bp
   FA1C:00A2  cb             retf 
 
-; ---------------- sub_FA1C_00A3   linear FA263
+; ---------------- get_prescan_frames   linear FA263
 ; called from F036:0320, F036:034A
-sub_FA1C_00A3:
+get_prescan_frames:
   FA1C:00A3  55             push bp
   FA1C:00A4  8bec           mov bp, sp
   FA1C:00A6  1e             push ds
   FA1C:00A7  b84000         mov ax, 0x40
   FA1C:00AA  8ed8           mov ds, ax
-  FA1C:00AC  a0ea4e         mov al, byte ptr [0x4eea]
+  FA1C:00AC  a0ea4e         mov al, byte ptr [0x4eea]              ; prescan_frames
   FA1C:00AF  1f             pop ds
   FA1C:00B0  5d             pop bp
   FA1C:00B1  cb             retf 
 
-; ---------------- sub_FA1C_00B2   linear FA272
+; ---------------- set_acquire_frames   linear FA272
+; C1 00 01, data byte 5
 ; called from FA1C:0141
-sub_FA1C_00B2:
+set_acquire_frames:
   FA1C:00B2  55             push bp
   FA1C:00B3  8bec           mov bp, sp
   FA1C:00B5  1e             push ds
   FA1C:00B6  b84000         mov ax, 0x40
   FA1C:00B9  8ed8           mov ds, ax
   FA1C:00BB  8a4606         mov al, byte ptr [bp + 6]
-  FA1C:00BE  a2eb4e         mov byte ptr [0x4eeb], al
+  FA1C:00BE  a2eb4e         mov byte ptr [0x4eeb], al              ; acquire_frames
   FA1C:00C1  1f             pop ds
   FA1C:00C2  5d             pop bp
   FA1C:00C3  cb             retf 
 
-; ---------------- sub_FA1C_00C4   linear FA284
+; ---------------- get_acquire_frames   linear FA284
 ; called from F036:036F
-sub_FA1C_00C4:
+get_acquire_frames:
   FA1C:00C4  55             push bp
   FA1C:00C5  8bec           mov bp, sp
   FA1C:00C7  1e             push ds
   FA1C:00C8  b84000         mov ax, 0x40
   FA1C:00CB  8ed8           mov ds, ax
-  FA1C:00CD  a0eb4e         mov al, byte ptr [0x4eeb]
+  FA1C:00CD  a0eb4e         mov al, byte ptr [0x4eeb]              ; acquire_frames
   FA1C:00D0  1f             pop ds
   FA1C:00D1  5d             pop bp
   FA1C:00D2  cb             retf 
 
-; ---------------- sub_FA1C_00D3   linear FA293
+; ---------------- empty_C1   linear FA293
+; does nothing
 ; called from FA1C:014F, FA1C:0177
-sub_FA1C_00D3:
+empty_C1:
   FA1C:00D3  55             push bp
   FA1C:00D4  8bec           mov bp, sp
   FA1C:00D6  1e             push ds
@@ -20133,6 +20502,7 @@ sub_FA1C_00D3:
   FA1C:00E3  cb             retf 
 
 ; ---------------- cdb_C1_photo   linear FA2A4
+; C1: capture or record after n frames
 ; called from F264:0167
 cdb_C1_photo:
   FA1C:00E4  55             push bp
@@ -20169,23 +20539,23 @@ cdb_C1_photo:
   FA1C:0132  7512           jne loc_FA1C_0146
   FA1C:0134  ff76c2         push word ptr [bp - 0x3e]
   FA1C:0137  0e             push cs
-  FA1C:0138  e856ff         call sub_FA1C_0091
+  FA1C:0138  e856ff         call set_prescan_frames
   FA1C:013B  44             inc sp
   FA1C:013C  44             inc sp
   FA1C:013D  ff76c3         push word ptr [bp - 0x3d]
   FA1C:0140  0e             push cs
-  FA1C:0141  e86eff         call sub_FA1C_00B2
+  FA1C:0141  e86eff         call set_acquire_frames
   FA1C:0144  eb5d           jmp loc_FA1C_01A3
 loc_FA1C_0146:
   FA1C:0146  8a46be         mov al, byte ptr [bp - 0x42]
   FA1C:0149  0a46bf         or al, byte ptr [bp - 0x41]
   FA1C:014C  7515           jne loc_FA1C_0163
   FA1C:014E  0e             push cs
-  FA1C:014F  e881ff         call sub_FA1C_00D3
+  FA1C:014F  e881ff         call empty_C1
   FA1C:0152  b80100         mov ax, 1
   FA1C:0155  50             push ax
   FA1C:0156  0e             push cs
-  FA1C:0157  e8f5fe         call sub_FA1C_004F
+  FA1C:0157  e8f5fe         call set_prescan
 loc_FA1C_015A:
   FA1C:015A  44             inc sp
   FA1C:015B  44             inc sp
@@ -20198,15 +20568,15 @@ loc_FA1C_0163:
   FA1C:016D  7536           jne loc_FA1C_01A5
   FA1C:016F  ff76c2         push word ptr [bp - 0x3e]
   FA1C:0172  0e             push cs
-  FA1C:0173  e8b8fe         call sub_FA1C_002E
+  FA1C:0173  e8b8fe         call set_single_capture_frames
   FA1C:0176  0e             push cs
-  FA1C:0177  e859ff         call sub_FA1C_00D3
+  FA1C:0177  e859ff         call empty_C1
   FA1C:017A  b80100         mov ax, 1
   FA1C:017D  50             push ax
   FA1C:017E  0e             push cs
-  FA1C:017F  e88bfe         call sub_FA1C_000D
+  FA1C:017F  e88bfe         call set_single_capture
   FA1C:0182  83c404         add sp, 4
-  FA1C:0185  9a7e0bcbf4     lcall sub_F4CB_0B7E
+  FA1C:0185  9a7e0bcbf4     lcall get_scan_mode
   FA1C:018A  3d0200         cmp ax, 2
   FA1C:018D  7d0b           jge loc_FA1C_019A
   FA1C:018F  b86400         mov ax, 0x64
@@ -20233,6 +20603,7 @@ loc_FA1C_01A5:
   FA1C:01B6  cb             retf 
 
 ; ---------------- bus_get_message   linear FA377
+; takes one message out of the receive ring
 ; called from F70C:162F
 bus_get_message:
   FA37:0007  55             push bp
@@ -20248,20 +20619,20 @@ bus_get_message:
   FA37:0023  7403           je loc_FA37_0028
   FA37:0025  e9aa00         jmp loc_FA37_00D2
 loc_FA37_0028:
-  FA37:0028  8a1e7d4f       mov bl, byte ptr [0x4f7d]
+  FA37:0028  8a1e7d4f       mov bl, byte ptr [0x4f7d]              ; bus_rx_read
   FA37:002C  2aff           sub bh, bh
-  FA37:002E  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
+  FA37:002E  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
   FA37:0032  8846fe         mov byte ptr [bp - 2], al
   FA37:0035  eb2a           jmp loc_FA37_0061
 loc_FA37_0037:
-  FA37:0037  fe067d4f       inc byte ptr [0x4f7d]
-  FA37:003B  803e7d4f80     cmp byte ptr [0x4f7d], 0x80
+  FA37:0037  fe067d4f       inc byte ptr [0x4f7d]                  ; bus_rx_read
+  FA37:003B  803e7d4f80     cmp byte ptr [0x4f7d], 0x80            ; bus_rx_read
   FA37:0040  7505           jne loc_FA37_0047
-  FA37:0042  c6067d4f00     mov byte ptr [0x4f7d], 0
+  FA37:0042  c6067d4f00     mov byte ptr [0x4f7d], 0               ; bus_rx_read
 loc_FA37_0047:
-  FA37:0047  8a1e7d4f       mov bl, byte ptr [0x4f7d]
+  FA37:0047  8a1e7d4f       mov bl, byte ptr [0x4f7d]              ; bus_rx_read
   FA37:004B  2aff           sub bh, bh
-  FA37:004D  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
+  FA37:004D  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
   FA37:0051  8a4eff         mov cl, byte ptr [bp - 1]
   FA37:0054  2aed           sub ch, ch
   FA37:0056  c45e06         les bx, ptr [bp + 6]
@@ -20272,14 +20643,14 @@ loc_FA37_0061:
   FA37:0061  8a46ff         mov al, byte ptr [bp - 1]
   FA37:0064  3a46fe         cmp al, byte ptr [bp - 2]
   FA37:0067  7309           jae loc_FA37_0072
-  FA37:0069  a07d4f         mov al, byte ptr [0x4f7d]
-  FA37:006C  3a067e4f       cmp al, byte ptr [0x4f7e]
+  FA37:0069  a07d4f         mov al, byte ptr [0x4f7d]              ; bus_rx_read
+  FA37:006C  3a067e4f       cmp al, byte ptr [0x4f7e]              ; bus_rx_end
   FA37:0070  75c5           jne loc_FA37_0037
 loc_FA37_0072:
-  FA37:0072  fe067d4f       inc byte ptr [0x4f7d]
-  FA37:0076  803e7d4f80     cmp byte ptr [0x4f7d], 0x80
+  FA37:0072  fe067d4f       inc byte ptr [0x4f7d]                  ; bus_rx_read
+  FA37:0076  803e7d4f80     cmp byte ptr [0x4f7d], 0x80            ; bus_rx_read
   FA37:007B  7505           jne loc_FA37_0082
-  FA37:007D  c6067d4f00     mov byte ptr [0x4f7d], 0
+  FA37:007D  c6067d4f00     mov byte ptr [0x4f7d], 0               ; bus_rx_read
 loc_FA37_0082:
   FA37:0082  c646ff01       mov byte ptr [bp - 1], 1
   FA37:0086  c646fd00       mov byte ptr [bp - 3], 0
@@ -20347,6 +20718,7 @@ loc_FA37_0110:
   FA37:0117  cb             retf 
 
 ; ---------------- isr_FE_bus_receive   linear FA488
+; RS485 byte received: token, messages, search for boards
 ; called from nowhere directly
 isr_FE_bus_receive:
   FA37:0118  55             push bp
@@ -20359,414 +20731,414 @@ isr_FE_bus_receive:
   FA37:0120  b84000         mov ax, 0x40
   FA37:0123  8ed8           mov ds, ax
   FA37:0125  ba10f8         mov dx, 0xf810
-  FA37:0128  ec             in al, dx                              ; port F810
-  FA37:0129  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:0128  ec             in al, dx                              ; port F810 v50_serial_data
+  FA37:0129  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:012D  2aff           sub bh, bh
-  FA37:012F  8887f64e       mov byte ptr [bx + 0x4ef6], al
+  FA37:012F  8887f64e       mov byte ptr [bx + 0x4ef6], al         ; bus_rx_ring
   FA37:0133  ba12f8         mov dx, 0xf812
-  FA37:0136  ec             in al, dx                              ; port F812
+  FA37:0136  ec             in al, dx                              ; port F812 v50_serial_command
   FA37:0137  a838           test al, 0x38
   FA37:0139  7416           je loc_FA37_0151
   FA37:013B  b83500         mov ax, 0x35
   FA37:013E  ba12f8         mov dx, 0xf812
-  FA37:0141  ee             out dx, al                             ; port F812 = 35
-  FA37:0142  a07e4f         mov al, byte ptr [0x4f7e]
-  FA37:0145  a2764f         mov byte ptr [0x4f76], al
+  FA37:0141  ee             out dx, al                             ; port F812 v50_serial_command = 35
+  FA37:0142  a07e4f         mov al, byte ptr [0x4f7e]              ; bus_rx_end
+  FA37:0145  a2764f         mov byte ptr [0x4f76], al              ; bus_rx_position
   FA37:0148  8ad8           mov bl, al
   FA37:014A  2aff           sub bh, bh
-  FA37:014C  c687f64e00     mov byte ptr [bx + 0x4ef6], 0
+  FA37:014C  c687f64e00     mov byte ptr [bx + 0x4ef6], 0          ; bus_rx_ring
 loc_FA37_0151:
   FA37:0151  b82600         mov ax, 0x26
   FA37:0154  ba00f8         mov dx, 0xf800
-  FA37:0157  ee             out dx, al                             ; port F800 = 26
-  FA37:0158  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:0157  ee             out dx, al                             ; port F800 v50_interrupt_control = 26
+  FA37:0158  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:015C  2aff           sub bh, bh
-  FA37:015E  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
-  FA37:0162  0006784f       add byte ptr [0x4f78], al
-  FA37:0166  803e005000     cmp byte ptr [0x5000], 0
+  FA37:015E  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
+  FA37:0162  0006784f       add byte ptr [0x4f78], al              ; bus_rx_checksum
+  FA37:0166  803e005000     cmp byte ptr [0x5000], 0               ; bus_timer_on
   FA37:016B  7404           je loc_FA37_0171
-  FA37:016D  fe067b4f       inc byte ptr [0x4f7b]
+  FA37:016D  fe067b4f       inc byte ptr [0x4f7b]                  ; bus_state_ticks
 loc_FA37_0171:
-  FA37:0171  a0764f         mov al, byte ptr [0x4f76]
-  FA37:0174  3a067e4f       cmp al, byte ptr [0x4f7e]
+  FA37:0171  a0764f         mov al, byte ptr [0x4f76]              ; bus_rx_position
+  FA37:0174  3a067e4f       cmp al, byte ptr [0x4f7e]              ; bus_rx_end
   FA37:0178  7403           je loc_FA37_017D
   FA37:017A  e96603         jmp loc_FA37_04E3
 loc_FA37_017D:
-  FA37:017D  803ef54eff     cmp byte ptr [0x4ef5], 0xff
+  FA37:017D  803ef54eff     cmp byte ptr [0x4ef5], 0xff            ; bus_rx_length
   FA37:0182  7403           je loc_FA37_0187
   FA37:0184  e95c03         jmp loc_FA37_04E3
 loc_FA37_0187:
-  FA37:0187  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:0187  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:018B  2aff           sub bh, bh
-  FA37:018D  80bff64e00     cmp byte ptr [bx + 0x4ef6], 0
+  FA37:018D  80bff64e00     cmp byte ptr [bx + 0x4ef6], 0          ; bus_rx_ring
   FA37:0192  7503           jne loc_FA37_0197
   FA37:0194  e94c03         jmp loc_FA37_04E3
 loc_FA37_0197:
-  FA37:0197  c606784f00     mov byte ptr [0x4f78], 0
-  FA37:019C  c6067b4f33     mov byte ptr [0x4f7b], 0x33
-  FA37:01A1  c606005001     mov byte ptr [0x5000], 1
-  FA37:01A6  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:0197  c606784f00     mov byte ptr [0x4f78], 0               ; bus_rx_checksum
+  FA37:019C  c6067b4f33     mov byte ptr [0x4f7b], 0x33            ; bus_state_ticks
+  FA37:01A1  c606005001     mov byte ptr [0x5000], 1               ; bus_timer_on
+  FA37:01A6  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:01AA  2aff           sub bh, bh
-  FA37:01AC  80bff64efa     cmp byte ptr [bx + 0x4ef6], 0xfa
+  FA37:01AC  80bff64efa     cmp byte ptr [bx + 0x4ef6], 0xfa       ; bus_rx_ring
   FA37:01B1  7556           jne loc_FA37_0209
-  FA37:01B3  803e7c4ff4     cmp byte ptr [0x4f7c], 0xf4
+  FA37:01B3  803e7c4ff4     cmp byte ptr [0x4f7c], 0xf4            ; bus_state
   FA37:01B8  744f           je loc_FA37_0209
-  FA37:01BA  c606794f00     mov byte ptr [0x4f79], 0
-  FA37:01BF  c606025000     mov byte ptr [0x5002], 0
-  FA37:01C4  c606035000     mov byte ptr [0x5003], 0
-  FA37:01C9  803e7a4f20     cmp byte ptr [0x4f7a], 0x20
+  FA37:01BA  c606794f00     mov byte ptr [0x4f79], 0               ; bus_node_now
+  FA37:01BF  c606025000     mov byte ptr [0x5002], 0               ; bus_node_index
+  FA37:01C4  c606035000     mov byte ptr [0x5003], 0               ; bus_tx_next
+  FA37:01C9  803e7a4f20     cmp byte ptr [0x4f7a], 0x20            ; bus_own_address
   FA37:01CE  7522           jne loc_FA37_01F2
-  FA37:01D0  c6067b4f00     mov byte ptr [0x4f7b], 0
-  FA37:01D5  c606005000     mov byte ptr [0x5000], 0
-  FA37:01DA  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa
+  FA37:01D0  c6067b4f00     mov byte ptr [0x4f7b], 0               ; bus_state_ticks
+  FA37:01D5  c606005000     mov byte ptr [0x5000], 0               ; bus_timer_on
+  FA37:01DA  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa            ; bus_state
 loc_FA37_01DF:
   FA37:01DF  2bc0           sub ax, ax
   FA37:01E1  ba10f8         mov dx, 0xf810
-  FA37:01E4  ee             out dx, al                             ; port F810 = 00
+  FA37:01E4  ee             out dx, al                             ; port F810 v50_serial_data = 00
   FA37:01E5  ba16f8         mov dx, 0xf816
-  FA37:01E8  ec             in al, dx                              ; port F816
+  FA37:01E8  ec             in al, dx                              ; port F816 v50_serial_mask
   FA37:01E9  24fd           and al, 0xfd
   FA37:01EB  ba16f8         mov dx, 0xf816
-  FA37:01EE  ee             out dx, al                             ; port F816
+  FA37:01EE  ee             out dx, al                             ; port F816 v50_serial_mask
   FA37:01EF  e9f102         jmp loc_FA37_04E3
 loc_FA37_01F2:
-  FA37:01F2  803e7f4f00     cmp byte ptr [0x4f7f], 0
+  FA37:01F2  803e7f4f00     cmp byte ptr [0x4f7f], 0               ; bus_retry_count
   FA37:01F7  7508           jne loc_FA37_0201
-  FA37:01F9  c6067c4ff5     mov byte ptr [0x4f7c], 0xf5
+  FA37:01F9  c6067c4ff5     mov byte ptr [0x4f7c], 0xf5            ; bus_state
   FA37:01FE  e9e202         jmp loc_FA37_04E3
 loc_FA37_0201:
-  FA37:0201  c6067c4ffd     mov byte ptr [0x4f7c], 0xfd
+  FA37:0201  c6067c4ffd     mov byte ptr [0x4f7c], 0xfd            ; bus_state
   FA37:0206  e9da02         jmp loc_FA37_04E3
 loc_FA37_0209:
-  FA37:0209  803e7c4ff3     cmp byte ptr [0x4f7c], 0xf3
+  FA37:0209  803e7c4ff3     cmp byte ptr [0x4f7c], 0xf3            ; bus_state
   FA37:020E  755b           jne loc_FA37_026B
-  FA37:0210  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:0210  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:0214  2aff           sub bh, bh
-  FA37:0216  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
-  FA37:021A  3a067a4f       cmp al, byte ptr [0x4f7a]
+  FA37:0216  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
+  FA37:021A  3a067a4f       cmp al, byte ptr [0x4f7a]              ; bus_own_address
   FA37:021E  7531           jne loc_FA37_0251
-  FA37:0220  a00150         mov al, byte ptr [0x5001]
-  FA37:0223  3a060450       cmp al, byte ptr [0x5004]
+  FA37:0220  a00150         mov al, byte ptr [0x5001]              ; bus_tx_read
+  FA37:0223  3a060450       cmp al, byte ptr [0x5004]              ; bus_tx_write
   FA37:0227  7507           jne loc_FA37_0230
-  FA37:0229  c6067c4ffc     mov byte ptr [0x4f7c], 0xfc
+  FA37:0229  c6067c4ffc     mov byte ptr [0x4f7c], 0xfc            ; bus_state
   FA37:022E  eb05           jmp loc_FA37_0235
 loc_FA37_0230:
-  FA37:0230  c6067c4ff1     mov byte ptr [0x4f7c], 0xf1
+  FA37:0230  c6067c4ff1     mov byte ptr [0x4f7c], 0xf1            ; bus_state
 loc_FA37_0235:
-  FA37:0235  c6067b4f00     mov byte ptr [0x4f7b], 0
-  FA37:023A  c606005000     mov byte ptr [0x5000], 0
+  FA37:0235  c6067b4f00     mov byte ptr [0x4f7b], 0               ; bus_state_ticks
+  FA37:023A  c606005000     mov byte ptr [0x5000], 0               ; bus_timer_on
   FA37:023F  2bc0           sub ax, ax
   FA37:0241  ba10f8         mov dx, 0xf810
-  FA37:0244  ee             out dx, al                             ; port F810 = 00
+  FA37:0244  ee             out dx, al                             ; port F810 v50_serial_data = 00
   FA37:0245  ba16f8         mov dx, 0xf816
-  FA37:0248  ec             in al, dx                              ; port F816
+  FA37:0248  ec             in al, dx                              ; port F816 v50_serial_mask
   FA37:0249  24fd           and al, 0xfd
   FA37:024B  ba16f8         mov dx, 0xf816
-  FA37:024E  ee             out dx, al                             ; port F816
+  FA37:024E  ee             out dx, al                             ; port F816 v50_serial_mask
   FA37:024F  eb12           jmp loc_FA37_0263
 loc_FA37_0251:
-  FA37:0251  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:0251  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:0255  2aff           sub bh, bh
-  FA37:0257  80bff64ef1     cmp byte ptr [bx + 0x4ef6], 0xf1
+  FA37:0257  80bff64ef1     cmp byte ptr [bx + 0x4ef6], 0xf1       ; bus_rx_ring
   FA37:025C  7505           jne loc_FA37_0263
-  FA37:025E  c6067c4ff4     mov byte ptr [0x4f7c], 0xf4
+  FA37:025E  c6067c4ff4     mov byte ptr [0x4f7c], 0xf4            ; bus_state
 loc_FA37_0263:
-  FA37:0263  c6067f4f01     mov byte ptr [0x4f7f], 1
+  FA37:0263  c6067f4f01     mov byte ptr [0x4f7f], 1               ; bus_retry_count
   FA37:0268  e97802         jmp loc_FA37_04E3
 loc_FA37_026B:
-  FA37:026B  803e7c4ffd     cmp byte ptr [0x4f7c], 0xfd
+  FA37:026B  803e7c4ffd     cmp byte ptr [0x4f7c], 0xfd            ; bus_state
   FA37:0270  7560           jne loc_FA37_02D2
-  FA37:0272  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:0272  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:0276  2aff           sub bh, bh
-  FA37:0278  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
-  FA37:027C  3a067a4f       cmp al, byte ptr [0x4f7a]
+  FA37:0278  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
+  FA37:027C  3a067a4f       cmp al, byte ptr [0x4f7a]              ; bus_own_address
   FA37:0280  751f           jne loc_FA37_02A1
-  FA37:0282  a00350         mov al, byte ptr [0x5003]
-  FA37:0285  3a067a4f       cmp al, byte ptr [0x4f7a]
+  FA37:0282  a00350         mov al, byte ptr [0x5003]              ; bus_tx_next
+  FA37:0285  3a067a4f       cmp al, byte ptr [0x4f7a]              ; bus_own_address
   FA37:0289  7503           jne loc_FA37_028E
   FA37:028B  e95502         jmp loc_FA37_04E3
 loc_FA37_028E:
-  FA37:028E  c6067b4f00     mov byte ptr [0x4f7b], 0
-  FA37:0293  c606005000     mov byte ptr [0x5000], 0
-  FA37:0298  a07a4f         mov al, byte ptr [0x4f7a]
-  FA37:029B  a20350         mov byte ptr [0x5003], al
+  FA37:028E  c6067b4f00     mov byte ptr [0x4f7b], 0               ; bus_state_ticks
+  FA37:0293  c606005000     mov byte ptr [0x5000], 0               ; bus_timer_on
+  FA37:0298  a07a4f         mov al, byte ptr [0x4f7a]              ; bus_own_address
+  FA37:029B  a20350         mov byte ptr [0x5003], al              ; bus_tx_next
   FA37:029E  e93eff         jmp loc_FA37_01DF
 loc_FA37_02A1:
-  FA37:02A1  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:02A1  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:02A5  2aff           sub bh, bh
-  FA37:02A7  80bff64efe     cmp byte ptr [bx + 0x4ef6], 0xfe
+  FA37:02A7  80bff64efe     cmp byte ptr [bx + 0x4ef6], 0xfe       ; bus_rx_ring
   FA37:02AC  7508           jne loc_FA37_02B6
 loc_FA37_02AE:
-  FA37:02AE  c6067c4ff3     mov byte ptr [0x4f7c], 0xf3
+  FA37:02AE  c6067c4ff3     mov byte ptr [0x4f7c], 0xf3            ; bus_state
   FA37:02B3  e92d02         jmp loc_FA37_04E3
 loc_FA37_02B6:
-  FA37:02B6  a00350         mov al, byte ptr [0x5003]
-  FA37:02B9  3a067a4f       cmp al, byte ptr [0x4f7a]
+  FA37:02B6  a00350         mov al, byte ptr [0x5003]              ; bus_tx_next
+  FA37:02B9  3a067a4f       cmp al, byte ptr [0x4f7a]              ; bus_own_address
   FA37:02BD  7503           jne loc_FA37_02C2
   FA37:02BF  e92102         jmp loc_FA37_04E3
 loc_FA37_02C2:
-  FA37:02C2  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:02C2  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:02C6  2aff           sub bh, bh
-  FA37:02C8  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
-  FA37:02CC  a2794f         mov byte ptr [0x4f79], al
+  FA37:02C8  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
+  FA37:02CC  a2794f         mov byte ptr [0x4f79], al              ; bus_node_now
   FA37:02CF  e91102         jmp loc_FA37_04E3
 loc_FA37_02D2:
-  FA37:02D2  803e7c4ff5     cmp byte ptr [0x4f7c], 0xf5
+  FA37:02D2  803e7c4ff5     cmp byte ptr [0x4f7c], 0xf5            ; bus_state
   FA37:02D7  756e           jne loc_FA37_0347
-  FA37:02D9  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:02D9  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:02DD  2aff           sub bh, bh
-  FA37:02DF  80bff64efb     cmp byte ptr [bx + 0x4ef6], 0xfb
+  FA37:02DF  80bff64efb     cmp byte ptr [bx + 0x4ef6], 0xfb       ; bus_rx_ring
   FA37:02E4  750e           jne loc_FA37_02F4
-  FA37:02E6  803e0250fd     cmp byte ptr [0x5002], 0xfd
+  FA37:02E6  803e0250fd     cmp byte ptr [0x5002], 0xfd            ; bus_node_index
   FA37:02EB  7407           je loc_FA37_02F4
-  FA37:02ED  c6060250fb     mov byte ptr [0x5002], 0xfb
+  FA37:02ED  c6060250fb     mov byte ptr [0x5002], 0xfb            ; bus_node_index
   FA37:02F2  eb3b           jmp loc_FA37_032F
 loc_FA37_02F4:
-  FA37:02F4  803e0250fb     cmp byte ptr [0x5002], 0xfb
+  FA37:02F4  803e0250fb     cmp byte ptr [0x5002], 0xfb            ; bus_node_index
   FA37:02F9  7534           jne loc_FA37_032F
-  FA37:02FB  c606025000     mov byte ptr [0x5002], 0
-  FA37:0300  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:02FB  c606025000     mov byte ptr [0x5002], 0               ; bus_node_index
+  FA37:0300  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:0304  2aff           sub bh, bh
-  FA37:0306  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
-  FA37:030A  3a067a4f       cmp al, byte ptr [0x4f7a]
+  FA37:0306  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
+  FA37:030A  3a067a4f       cmp al, byte ptr [0x4f7a]              ; bus_own_address
   FA37:030E  751f           jne loc_FA37_032F
-  FA37:0310  c6067b4f00     mov byte ptr [0x4f7b], 0
-  FA37:0315  c606005000     mov byte ptr [0x5000], 0
-  FA37:031A  c6060250fd     mov byte ptr [0x5002], 0xfd
+  FA37:0310  c6067b4f00     mov byte ptr [0x4f7b], 0               ; bus_state_ticks
+  FA37:0315  c606005000     mov byte ptr [0x5000], 0               ; bus_timer_on
+  FA37:031A  c6060250fd     mov byte ptr [0x5002], 0xfd            ; bus_node_index
   FA37:031F  2bc0           sub ax, ax
   FA37:0321  ba10f8         mov dx, 0xf810
-  FA37:0324  ee             out dx, al                             ; port F810 = 00
+  FA37:0324  ee             out dx, al                             ; port F810 v50_serial_data = 00
   FA37:0325  ba16f8         mov dx, 0xf816
-  FA37:0328  ec             in al, dx                              ; port F816
+  FA37:0328  ec             in al, dx                              ; port F816 v50_serial_mask
   FA37:0329  24fd           and al, 0xfd
   FA37:032B  ba16f8         mov dx, 0xf816
-  FA37:032E  ee             out dx, al                             ; port F816
+  FA37:032E  ee             out dx, al                             ; port F816 v50_serial_mask
 loc_FA37_032F:
-  FA37:032F  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:032F  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:0333  2aff           sub bh, bh
-  FA37:0335  80bff64efd     cmp byte ptr [bx + 0x4ef6], 0xfd
+  FA37:0335  80bff64efd     cmp byte ptr [bx + 0x4ef6], 0xfd       ; bus_rx_ring
   FA37:033A  7403           je loc_FA37_033F
   FA37:033C  e9a401         jmp loc_FA37_04E3
 loc_FA37_033F:
-  FA37:033F  c6067c4ffd     mov byte ptr [0x4f7c], 0xfd
+  FA37:033F  c6067c4ffd     mov byte ptr [0x4f7c], 0xfd            ; bus_state
   FA37:0344  e91cff         jmp loc_FA37_0263
 loc_FA37_0347:
-  FA37:0347  803e7c4ffb     cmp byte ptr [0x4f7c], 0xfb
+  FA37:0347  803e7c4ffb     cmp byte ptr [0x4f7c], 0xfb            ; bus_state
   FA37:034C  7568           jne loc_FA37_03B6
-  FA37:034E  803e794f00     cmp byte ptr [0x4f79], 0
-  FA37:0353  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:034E  803e794f00     cmp byte ptr [0x4f79], 0               ; bus_node_now
+  FA37:0353  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:0357  743a           je loc_FA37_0393
   FA37:0359  2aff           sub bh, bh
-  FA37:035B  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
+  FA37:035B  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
   FA37:035F  2ae4           sub ah, ah
-  FA37:0361  8a0e794f       mov cl, byte ptr [0x4f79]
+  FA37:0361  8a0e794f       mov cl, byte ptr [0x4f79]              ; bus_node_now
   FA37:0365  2aed           sub ch, ch
   FA37:0367  83c120         add cx, 0x20
   FA37:036A  3bc1           cmp ax, cx
   FA37:036C  753b           jne loc_FA37_03A9
-  FA37:036E  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:036E  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:0372  2aff           sub bh, bh
-  FA37:0374  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
-  FA37:0378  8a1e0250       mov bl, byte ptr [0x5002]
+  FA37:0374  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
+  FA37:0378  8a1e0250       mov bl, byte ptr [0x5002]              ; bus_node_index
   FA37:037C  2aff           sub bh, bh
-  FA37:037E  88870650       mov byte ptr [bx + 0x5006], al
-  FA37:0382  fe060250       inc byte ptr [0x5002]
-  FA37:0386  8a1e0250       mov bl, byte ptr [0x5002]
+  FA37:037E  88870650       mov byte ptr [bx + 0x5006], al         ; bus_nodes
+  FA37:0382  fe060250       inc byte ptr [0x5002]                  ; bus_node_index
+  FA37:0386  8a1e0250       mov bl, byte ptr [0x5002]              ; bus_node_index
   FA37:038A  2aff           sub bh, bh
-  FA37:038C  c687065000     mov byte ptr [bx + 0x5006], 0
+  FA37:038C  c687065000     mov byte ptr [bx + 0x5006], 0          ; bus_nodes
   FA37:0391  eb16           jmp loc_FA37_03A9
 loc_FA37_0393:
   FA37:0393  2aff           sub bh, bh
-  FA37:0395  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
-  FA37:0399  8a1e0250       mov bl, byte ptr [0x5002]
+  FA37:0395  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
+  FA37:0399  8a1e0250       mov bl, byte ptr [0x5002]              ; bus_node_index
   FA37:039D  2aff           sub bh, bh
-  FA37:039F  38870550       cmp byte ptr [bx + 0x5005], al
+  FA37:039F  38870550       cmp byte ptr [bx + 0x5005], al         ; bus_tx_step
   FA37:03A3  7404           je loc_FA37_03A9
-  FA37:03A5  fe0e0250       dec byte ptr [0x5002]
+  FA37:03A5  fe0e0250       dec byte ptr [0x5002]                  ; bus_node_index
 loc_FA37_03A9:
-  FA37:03A9  c6067b4f00     mov byte ptr [0x4f7b], 0
-  FA37:03AE  c606005000     mov byte ptr [0x5000], 0
+  FA37:03A9  c6067b4f00     mov byte ptr [0x4f7b], 0               ; bus_state_ticks
+  FA37:03AE  c606005000     mov byte ptr [0x5000], 0               ; bus_timer_on
   FA37:03B3  e92d01         jmp loc_FA37_04E3
 loc_FA37_03B6:
-  FA37:03B6  803e7c4ff0     cmp byte ptr [0x4f7c], 0xf0
+  FA37:03B6  803e7c4ff0     cmp byte ptr [0x4f7c], 0xf0            ; bus_state
   FA37:03BB  7512           jne loc_FA37_03CF
 loc_FA37_03BD:
-  FA37:03BD  c6067c4ffc     mov byte ptr [0x4f7c], 0xfc
+  FA37:03BD  c6067c4ffc     mov byte ptr [0x4f7c], 0xfc            ; bus_state
 loc_FA37_03C2:
-  FA37:03C2  c6067b4f00     mov byte ptr [0x4f7b], 0
-  FA37:03C7  c606005000     mov byte ptr [0x5000], 0
+  FA37:03C2  c6067b4f00     mov byte ptr [0x4f7b], 0               ; bus_state_ticks
+  FA37:03C7  c606005000     mov byte ptr [0x5000], 0               ; bus_timer_on
   FA37:03CC  e910fe         jmp loc_FA37_01DF
 loc_FA37_03CF:
-  FA37:03CF  803e7c4ff4     cmp byte ptr [0x4f7c], 0xf4
+  FA37:03CF  803e7c4ff4     cmp byte ptr [0x4f7c], 0xf4            ; bus_state
   FA37:03D4  752c           jne loc_FA37_0402
-  FA37:03D6  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:03D6  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:03DA  2aff           sub bh, bh
-  FA37:03DC  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
+  FA37:03DC  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
   FA37:03E0  40             inc ax
-  FA37:03E1  a2f34e         mov byte ptr [0x4ef3], al
-  FA37:03E4  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:03E1  a2f34e         mov byte ptr [0x4ef3], al              ; bus_rx_bytes_left
+  FA37:03E4  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:03E8  2aff           sub bh, bh
-  FA37:03EA  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
-  FA37:03EE  a2f54e         mov byte ptr [0x4ef5], al
-  FA37:03F1  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:03EA  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
+  FA37:03EE  a2f54e         mov byte ptr [0x4ef5], al              ; bus_rx_length
+  FA37:03F1  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:03F5  2aff           sub bh, bh
-  FA37:03F7  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
-  FA37:03FB  0006784f       add byte ptr [0x4f78], al
+  FA37:03F7  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
+  FA37:03FB  0006784f       add byte ptr [0x4f78], al              ; bus_rx_checksum
   FA37:03FF  e9e100         jmp loc_FA37_04E3
 loc_FA37_0402:
-  FA37:0402  803e7c4ff2     cmp byte ptr [0x4f7c], 0xf2
+  FA37:0402  803e7c4ff2     cmp byte ptr [0x4f7c], 0xf2            ; bus_state
   FA37:0407  7403           je loc_FA37_040C
   FA37:0409  e99400         jmp loc_FA37_04A0
 loc_FA37_040C:
-  FA37:040C  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:040C  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:0410  2aff           sub bh, bh
-  FA37:0412  80bff64ef1     cmp byte ptr [bx + 0x4ef6], 0xf1
+  FA37:0412  80bff64ef1     cmp byte ptr [bx + 0x4ef6], 0xf1       ; bus_rx_ring
   FA37:0417  750f           jne loc_FA37_0428
-  FA37:0419  803e0550f4     cmp byte ptr [0x5005], 0xf4
+  FA37:0419  803e0550f4     cmp byte ptr [0x5005], 0xf4            ; bus_tx_step
   FA37:041E  7408           je loc_FA37_0428
-  FA37:0420  c6060550f1     mov byte ptr [0x5005], 0xf1
+  FA37:0420  c6060550f1     mov byte ptr [0x5005], 0xf1            ; bus_tx_step
   FA37:0425  e9bb00         jmp loc_FA37_04E3
 loc_FA37_0428:
-  FA37:0428  803e0550f1     cmp byte ptr [0x5005], 0xf1
+  FA37:0428  803e0550f1     cmp byte ptr [0x5005], 0xf1            ; bus_tx_step
   FA37:042D  7516           jne loc_FA37_0445
-  FA37:042F  c6060550f4     mov byte ptr [0x5005], 0xf4
-  FA37:0434  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:042F  c6060550f4     mov byte ptr [0x5005], 0xf4            ; bus_tx_step
+  FA37:0434  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:0438  2aff           sub bh, bh
-  FA37:043A  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
+  FA37:043A  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
   FA37:043E  40             inc ax
-  FA37:043F  a2f34e         mov byte ptr [0x4ef3], al
+  FA37:043F  a2f34e         mov byte ptr [0x4ef3], al              ; bus_rx_bytes_left
   FA37:0442  e99e00         jmp loc_FA37_04E3
 loc_FA37_0445:
-  FA37:0445  803e0550f4     cmp byte ptr [0x5005], 0xf4
+  FA37:0445  803e0550f4     cmp byte ptr [0x5005], 0xf4            ; bus_tx_step
   FA37:044A  752d           jne loc_FA37_0479
-  FA37:044C  803ef34e00     cmp byte ptr [0x4ef3], 0
+  FA37:044C  803ef34e00     cmp byte ptr [0x4ef3], 0               ; bus_rx_bytes_left
   FA37:0451  7520           jne loc_FA37_0473
-  FA37:0453  c606f54eff     mov byte ptr [0x4ef5], 0xff
-  FA37:0458  a07e4f         mov al, byte ptr [0x4f7e]
-  FA37:045B  a2764f         mov byte ptr [0x4f76], al
-  FA37:045E  c606784f00     mov byte ptr [0x4f78], 0
-  FA37:0463  8a1e7e4f       mov bl, byte ptr [0x4f7e]
+  FA37:0453  c606f54eff     mov byte ptr [0x4ef5], 0xff            ; bus_rx_length
+  FA37:0458  a07e4f         mov al, byte ptr [0x4f7e]              ; bus_rx_end
+  FA37:045B  a2764f         mov byte ptr [0x4f76], al              ; bus_rx_position
+  FA37:045E  c606784f00     mov byte ptr [0x4f78], 0               ; bus_rx_checksum
+  FA37:0463  8a1e7e4f       mov bl, byte ptr [0x4f7e]              ; bus_rx_end
   FA37:0467  2aff           sub bh, bh
-  FA37:0469  c687f64e00     mov byte ptr [bx + 0x4ef6], 0
-  FA37:046E  c606055000     mov byte ptr [0x5005], 0
+  FA37:0469  c687f64e00     mov byte ptr [bx + 0x4ef6], 0          ; bus_rx_ring
+  FA37:046E  c606055000     mov byte ptr [0x5005], 0               ; bus_tx_step
 loc_FA37_0473:
-  FA37:0473  fe0ef34e       dec byte ptr [0x4ef3]
+  FA37:0473  fe0ef34e       dec byte ptr [0x4ef3]                  ; bus_rx_bytes_left
   FA37:0477  eb6a           jmp loc_FA37_04E3
 loc_FA37_0479:
-  FA37:0479  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:0479  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:047D  2aff           sub bh, bh
-  FA37:047F  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
-  FA37:0483  3a067a4f       cmp al, byte ptr [0x4f7a]
+  FA37:047F  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
+  FA37:0483  3a067a4f       cmp al, byte ptr [0x4f7a]              ; bus_own_address
   FA37:0487  7403           je loc_FA37_048C
   FA37:0489  e922fe         jmp loc_FA37_02AE
 loc_FA37_048C:
-  FA37:048C  a00150         mov al, byte ptr [0x5001]
-  FA37:048F  3a060450       cmp al, byte ptr [0x5004]
+  FA37:048C  a00150         mov al, byte ptr [0x5001]              ; bus_tx_read
+  FA37:048F  3a060450       cmp al, byte ptr [0x5004]              ; bus_tx_write
   FA37:0493  7503           jne loc_FA37_0498
   FA37:0495  e925ff         jmp loc_FA37_03BD
 loc_FA37_0498:
-  FA37:0498  c6067c4ff1     mov byte ptr [0x4f7c], 0xf1
+  FA37:0498  c6067c4ff1     mov byte ptr [0x4f7c], 0xf1            ; bus_state
   FA37:049D  e922ff         jmp loc_FA37_03C2
 loc_FA37_04A0:
-  FA37:04A0  803e7c4ffe     cmp byte ptr [0x4f7c], 0xfe
+  FA37:04A0  803e7c4ffe     cmp byte ptr [0x4f7c], 0xfe            ; bus_state
   FA37:04A5  753c           jne loc_FA37_04E3
-  FA37:04A7  c6067b4f00     mov byte ptr [0x4f7b], 0
-  FA37:04AC  c606005000     mov byte ptr [0x5000], 0
-  FA37:04B1  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:04A7  c6067b4f00     mov byte ptr [0x4f7b], 0               ; bus_state_ticks
+  FA37:04AC  c606005000     mov byte ptr [0x5000], 0               ; bus_timer_on
+  FA37:04B1  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:04B5  2aff           sub bh, bh
-  FA37:04B7  8a87f64e       mov al, byte ptr [bx + 0x4ef6]
-  FA37:04BB  a2794f         mov byte ptr [0x4f79], al
-  FA37:04BE  8a1e0250       mov bl, byte ptr [0x5002]
+  FA37:04B7  8a87f64e       mov al, byte ptr [bx + 0x4ef6]         ; bus_rx_ring
+  FA37:04BB  a2794f         mov byte ptr [0x4f79], al              ; bus_node_now
+  FA37:04BE  8a1e0250       mov bl, byte ptr [0x5002]              ; bus_node_index
   FA37:04C2  2aff           sub bh, bh
-  FA37:04C4  8a870650       mov al, byte ptr [bx + 0x5006]
-  FA37:04C8  8a1e764f       mov bl, byte ptr [0x4f76]
+  FA37:04C4  8a870650       mov al, byte ptr [bx + 0x5006]         ; bus_nodes
+  FA37:04C8  8a1e764f       mov bl, byte ptr [0x4f76]              ; bus_rx_position
   FA37:04CC  2aff           sub bh, bh
-  FA37:04CE  3887f64e       cmp byte ptr [bx + 0x4ef6], al
+  FA37:04CE  3887f64e       cmp byte ptr [bx + 0x4ef6], al         ; bus_rx_ring
   FA37:04D2  740f           je loc_FA37_04E3
-  FA37:04D4  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa
-  FA37:04D9  c606794f00     mov byte ptr [0x4f79], 0
-  FA37:04DE  c606035000     mov byte ptr [0x5003], 0
+  FA37:04D4  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa            ; bus_state
+  FA37:04D9  c606794f00     mov byte ptr [0x4f79], 0               ; bus_node_now
+  FA37:04DE  c606035000     mov byte ptr [0x5003], 0               ; bus_tx_next
 loc_FA37_04E3:
-  FA37:04E3  803ef54e40     cmp byte ptr [0x4ef5], 0x40
+  FA37:04E3  803ef54e40     cmp byte ptr [0x4ef5], 0x40            ; bus_rx_length
   FA37:04E8  776d           ja loc_FA37_0557
-  FA37:04EA  803ef34e00     cmp byte ptr [0x4ef3], 0
+  FA37:04EA  803ef34e00     cmp byte ptr [0x4ef3], 0               ; bus_rx_bytes_left
   FA37:04EF  7403           je loc_FA37_04F4
   FA37:04F1  e99100         jmp loc_FA37_0585
 loc_FA37_04F4:
-  FA37:04F4  803e784f00     cmp byte ptr [0x4f78], 0
+  FA37:04F4  803e784f00     cmp byte ptr [0x4f78], 0               ; bus_rx_checksum
   FA37:04F9  751b           jne loc_FA37_0516
-  FA37:04FB  803ef24e03     cmp byte ptr [0x4ef2], 3
+  FA37:04FB  803ef24e03     cmp byte ptr [0x4ef2], 3               ; bus_rx_room
   FA37:0500  7614           jbe loc_FA37_0516
-  FA37:0502  803ef44e00     cmp byte ptr [0x4ef4], 0
+  FA37:0502  803ef44e00     cmp byte ptr [0x4ef4], 0               ; bus_rx_full
   FA37:0507  750d           jne loc_FA37_0516
-  FA37:0509  a0764f         mov al, byte ptr [0x4f76]
-  FA37:050C  a27e4f         mov byte ptr [0x4f7e], al
-  FA37:050F  c6067c4ff2     mov byte ptr [0x4f7c], 0xf2
+  FA37:0509  a0764f         mov al, byte ptr [0x4f76]              ; bus_rx_position
+  FA37:050C  a27e4f         mov byte ptr [0x4f7e], al              ; bus_rx_end
+  FA37:050F  c6067c4ff2     mov byte ptr [0x4f7c], 0xf2            ; bus_state
   FA37:0514  eb24           jmp loc_FA37_053A
 loc_FA37_0516:
-  FA37:0516  c6067b4f00     mov byte ptr [0x4f7b], 0
-  FA37:051B  c6067c4ff9     mov byte ptr [0x4f7c], 0xf9
-  FA37:0520  c606005000     mov byte ptr [0x5000], 0
+  FA37:0516  c6067b4f00     mov byte ptr [0x4f7b], 0               ; bus_state_ticks
+  FA37:051B  c6067c4ff9     mov byte ptr [0x4f7c], 0xf9            ; bus_state
+  FA37:0520  c606005000     mov byte ptr [0x5000], 0               ; bus_timer_on
   FA37:0525  2bc0           sub ax, ax
   FA37:0527  ba10f8         mov dx, 0xf810
-  FA37:052A  ee             out dx, al                             ; port F810 = 00
+  FA37:052A  ee             out dx, al                             ; port F810 v50_serial_data = 00
   FA37:052B  ba16f8         mov dx, 0xf816
-  FA37:052E  ec             in al, dx                              ; port F816
+  FA37:052E  ec             in al, dx                              ; port F816 v50_serial_mask
   FA37:052F  24fd           and al, 0xfd
   FA37:0531  ba16f8         mov dx, 0xf816
-  FA37:0534  ee             out dx, al                             ; port F816
-  FA37:0535  c606f44e00     mov byte ptr [0x4ef4], 0
+  FA37:0534  ee             out dx, al                             ; port F816 v50_serial_mask
+  FA37:0535  c606f44e00     mov byte ptr [0x4ef4], 0               ; bus_rx_full
 loc_FA37_053A:
-  FA37:053A  c606f54eff     mov byte ptr [0x4ef5], 0xff
-  FA37:053F  a07e4f         mov al, byte ptr [0x4f7e]
-  FA37:0542  a2764f         mov byte ptr [0x4f76], al
-  FA37:0545  c606784f00     mov byte ptr [0x4f78], 0
-  FA37:054A  8a1e7e4f       mov bl, byte ptr [0x4f7e]
+  FA37:053A  c606f54eff     mov byte ptr [0x4ef5], 0xff            ; bus_rx_length
+  FA37:053F  a07e4f         mov al, byte ptr [0x4f7e]              ; bus_rx_end
+  FA37:0542  a2764f         mov byte ptr [0x4f76], al              ; bus_rx_position
+  FA37:0545  c606784f00     mov byte ptr [0x4f78], 0               ; bus_rx_checksum
+  FA37:054A  8a1e7e4f       mov bl, byte ptr [0x4f7e]              ; bus_rx_end
   FA37:054E  2aff           sub bh, bh
-  FA37:0550  c687f64e00     mov byte ptr [bx + 0x4ef6], 0
+  FA37:0550  c687f64e00     mov byte ptr [bx + 0x4ef6], 0          ; bus_rx_ring
   FA37:0555  eb2e           jmp loc_FA37_0585
 loc_FA37_0557:
-  FA37:0557  803ef54eff     cmp byte ptr [0x4ef5], 0xff
+  FA37:0557  803ef54eff     cmp byte ptr [0x4ef5], 0xff            ; bus_rx_length
   FA37:055C  742b           je loc_FA37_0589
-  FA37:055E  803ef34e00     cmp byte ptr [0x4ef3], 0
+  FA37:055E  803ef34e00     cmp byte ptr [0x4ef3], 0               ; bus_rx_bytes_left
   FA37:0563  7520           jne loc_FA37_0585
-  FA37:0565  c606f54eff     mov byte ptr [0x4ef5], 0xff
-  FA37:056A  a07e4f         mov al, byte ptr [0x4f7e]
-  FA37:056D  a2764f         mov byte ptr [0x4f76], al
-  FA37:0570  c606784f00     mov byte ptr [0x4f78], 0
-  FA37:0575  8a1e7e4f       mov bl, byte ptr [0x4f7e]
+  FA37:0565  c606f54eff     mov byte ptr [0x4ef5], 0xff            ; bus_rx_length
+  FA37:056A  a07e4f         mov al, byte ptr [0x4f7e]              ; bus_rx_end
+  FA37:056D  a2764f         mov byte ptr [0x4f76], al              ; bus_rx_position
+  FA37:0570  c606784f00     mov byte ptr [0x4f78], 0               ; bus_rx_checksum
+  FA37:0575  8a1e7e4f       mov bl, byte ptr [0x4f7e]              ; bus_rx_end
   FA37:0579  2aff           sub bh, bh
-  FA37:057B  c687f64e00     mov byte ptr [bx + 0x4ef6], 0
-  FA37:0580  c6067c4ff2     mov byte ptr [0x4f7c], 0xf2
+  FA37:057B  c687f64e00     mov byte ptr [bx + 0x4ef6], 0          ; bus_rx_ring
+  FA37:0580  c6067c4ff2     mov byte ptr [0x4f7c], 0xf2            ; bus_state
 loc_FA37_0585:
-  FA37:0585  fe0ef34e       dec byte ptr [0x4ef3]
+  FA37:0585  fe0ef34e       dec byte ptr [0x4ef3]                  ; bus_rx_bytes_left
 loc_FA37_0589:
-  FA37:0589  803ef54e40     cmp byte ptr [0x4ef5], 0x40
+  FA37:0589  803ef54e40     cmp byte ptr [0x4ef5], 0x40            ; bus_rx_length
   FA37:058E  7746           ja loc_FA37_05D6
-  FA37:0590  a07d4f         mov al, byte ptr [0x4f7d]
-  FA37:0593  3a06764f       cmp al, byte ptr [0x4f76]
+  FA37:0590  a07d4f         mov al, byte ptr [0x4f7d]              ; bus_rx_read
+  FA37:0593  3a06764f       cmp al, byte ptr [0x4f76]              ; bus_rx_position
   FA37:0597  7606           jbe loc_FA37_059F
-  FA37:0599  2a06764f       sub al, byte ptr [0x4f76]
+  FA37:0599  2a06764f       sub al, byte ptr [0x4f76]              ; bus_rx_position
   FA37:059D  eb0a           jmp loc_FA37_05A9
 loc_FA37_059F:
   FA37:059F  b080           mov al, 0x80
-  FA37:05A1  2a06764f       sub al, byte ptr [0x4f76]
-  FA37:05A5  02067d4f       add al, byte ptr [0x4f7d]
+  FA37:05A1  2a06764f       sub al, byte ptr [0x4f76]              ; bus_rx_position
+  FA37:05A5  02067d4f       add al, byte ptr [0x4f7d]              ; bus_rx_read
 loc_FA37_05A9:
-  FA37:05A9  a2f24e         mov byte ptr [0x4ef2], al
-  FA37:05AC  803ef24e00     cmp byte ptr [0x4ef2], 0
+  FA37:05A9  a2f24e         mov byte ptr [0x4ef2], al              ; bus_rx_room
+  FA37:05AC  803ef24e00     cmp byte ptr [0x4ef2], 0               ; bus_rx_room
   FA37:05B1  7505           jne loc_FA37_05B8
-  FA37:05B3  c606f24e7f     mov byte ptr [0x4ef2], 0x7f
+  FA37:05B3  c606f24e7f     mov byte ptr [0x4ef2], 0x7f            ; bus_rx_room
 loc_FA37_05B8:
-  FA37:05B8  803ef24e02     cmp byte ptr [0x4ef2], 2
+  FA37:05B8  803ef24e02     cmp byte ptr [0x4ef2], 2               ; bus_rx_room
   FA37:05BD  7612           jbe loc_FA37_05D1
-  FA37:05BF  fe06764f       inc byte ptr [0x4f76]
-  FA37:05C3  803e764f80     cmp byte ptr [0x4f76], 0x80
+  FA37:05BF  fe06764f       inc byte ptr [0x4f76]                  ; bus_rx_position
+  FA37:05C3  803e764f80     cmp byte ptr [0x4f76], 0x80            ; bus_rx_position
   FA37:05C8  750c           jne loc_FA37_05D6
-  FA37:05CA  c606764f00     mov byte ptr [0x4f76], 0
+  FA37:05CA  c606764f00     mov byte ptr [0x4f76], 0               ; bus_rx_position
   FA37:05CF  eb05           jmp loc_FA37_05D6
 loc_FA37_05D1:
-  FA37:05D1  c606f44e01     mov byte ptr [0x4ef4], 1
+  FA37:05D1  c606f44e01     mov byte ptr [0x4ef4], 1               ; bus_rx_full
 loc_FA37_05D6:
   FA37:05D6  fb             sti 
   FA37:05D7  1f             pop ds
@@ -20778,6 +21150,7 @@ loc_FA37_05D6:
   FA37:05DD  cf             iret 
 
 ; ---------------- isr_F9_bus_send   linear FA94E
+; RS485 byte sent, or its time is over
 ; called from nowhere directly
 isr_F9_bus_send:
   FA37:05DE  55             push bp
@@ -20792,288 +21165,288 @@ isr_F9_bus_send:
   FA37:05EA  8ed8           mov ds, ax
   FA37:05EC  c646ff00       mov byte ptr [bp - 1], 0
   FA37:05F0  ba16f8         mov dx, 0xf816
-  FA37:05F3  ec             in al, dx                              ; port F816
+  FA37:05F3  ec             in al, dx                              ; port F816 v50_serial_mask
   FA37:05F4  0c02           or al, 2
   FA37:05F6  ba16f8         mov dx, 0xf816
-  FA37:05F9  ee             out dx, al                             ; port F816
-  FA37:05FA  803e005000     cmp byte ptr [0x5000], 0
+  FA37:05F9  ee             out dx, al                             ; port F816 v50_serial_mask
+  FA37:05FA  803e005000     cmp byte ptr [0x5000], 0               ; bus_timer_on
   FA37:05FF  7503           jne loc_FA37_0604
   FA37:0601  e9b700         jmp loc_FA37_06BB
 loc_FA37_0604:
   FA37:0604  2bc0           sub ax, ax
   FA37:0606  ba0202         mov dx, 0x202
-  FA37:0609  ee             out dx, al                             ; port 0202 = 00
+  FA37:0609  ee             out dx, al                             ; port 0202 rs485_driver = 00
   FA37:060A  b83500         mov ax, 0x35
   FA37:060D  ba12f8         mov dx, 0xf812
-  FA37:0610  ee             out dx, al                             ; port F812 = 35
-  FA37:0611  fe0e7b4f       dec byte ptr [0x4f7b]
-  FA37:0615  803e7b4f00     cmp byte ptr [0x4f7b], 0
+  FA37:0610  ee             out dx, al                             ; port F812 v50_serial_command = 35
+  FA37:0611  fe0e7b4f       dec byte ptr [0x4f7b]                  ; bus_state_ticks
+  FA37:0615  803e7b4f00     cmp byte ptr [0x4f7b], 0               ; bus_state_ticks
   FA37:061A  7403           je loc_FA37_061F
   FA37:061C  e91403         jmp loc_FA37_0933
 loc_FA37_061F:
-  FA37:061F  c606005000     mov byte ptr [0x5000], 0
-  FA37:0624  803e7c4ff0     cmp byte ptr [0x4f7c], 0xf0
+  FA37:061F  c606005000     mov byte ptr [0x5000], 0               ; bus_timer_on
+  FA37:0624  803e7c4ff0     cmp byte ptr [0x4f7c], 0xf0            ; bus_state
   FA37:0629  750d           jne loc_FA37_0638
-  FA37:062B  a00350         mov al, byte ptr [0x5003]
-  FA37:062E  a20150         mov byte ptr [0x5001], al
+  FA37:062B  a00350         mov al, byte ptr [0x5003]              ; bus_tx_next
+  FA37:062E  a20150         mov byte ptr [0x5001], al              ; bus_tx_read
 loc_FA37_0631:
-  FA37:0631  c6067c4ffc     mov byte ptr [0x4f7c], 0xfc
+  FA37:0631  c6067c4ffc     mov byte ptr [0x4f7c], 0xfc            ; bus_state
   FA37:0636  eb70           jmp loc_FA37_06A8
 loc_FA37_0638:
-  FA37:0638  803e7c4ffe     cmp byte ptr [0x4f7c], 0xfe
+  FA37:0638  803e7c4ffe     cmp byte ptr [0x4f7c], 0xfe            ; bus_state
   FA37:063D  7507           jne loc_FA37_0646
-  FA37:063F  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa
+  FA37:063F  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa            ; bus_state
   FA37:0644  eb62           jmp loc_FA37_06A8
 loc_FA37_0646:
-  FA37:0646  803e7c4ff3     cmp byte ptr [0x4f7c], 0xf3
+  FA37:0646  803e7c4ff3     cmp byte ptr [0x4f7c], 0xf3            ; bus_state
   FA37:064B  7517           jne loc_FA37_0664
-  FA37:064D  fe067f4f       inc byte ptr [0x4f7f]
-  FA37:0651  803e7f4f0a     cmp byte ptr [0x4f7f], 0xa
+  FA37:064D  fe067f4f       inc byte ptr [0x4f7f]                  ; bus_retry_count
+  FA37:0651  803e7f4f0a     cmp byte ptr [0x4f7f], 0xa             ; bus_retry_count
   FA37:0656  76d9           jbe loc_FA37_0631
-  FA37:0658  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa
-  FA37:065D  c6067f4f01     mov byte ptr [0x4f7f], 1
+  FA37:0658  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa            ; bus_state
+  FA37:065D  c6067f4f01     mov byte ptr [0x4f7f], 1               ; bus_retry_count
   FA37:0662  eb44           jmp loc_FA37_06A8
 loc_FA37_0664:
-  FA37:0664  803e7c4ffb     cmp byte ptr [0x4f7c], 0xfb
+  FA37:0664  803e7c4ffb     cmp byte ptr [0x4f7c], 0xfb            ; bus_state
   FA37:0669  7524           jne loc_FA37_068F
-  FA37:066B  803e794f5f     cmp byte ptr [0x4f79], 0x5f
+  FA37:066B  803e794f5f     cmp byte ptr [0x4f79], 0x5f            ; bus_node_now
   FA37:0670  7616           jbe loc_FA37_0688
-  FA37:0672  c6067c4ffe     mov byte ptr [0x4f7c], 0xfe
-  FA37:0677  c606794f00     mov byte ptr [0x4f79], 0
-  FA37:067C  c6067f4f01     mov byte ptr [0x4f7f], 1
-  FA37:0681  c606025000     mov byte ptr [0x5002], 0
+  FA37:0672  c6067c4ffe     mov byte ptr [0x4f7c], 0xfe            ; bus_state
+  FA37:0677  c606794f00     mov byte ptr [0x4f79], 0               ; bus_node_now
+  FA37:067C  c6067f4f01     mov byte ptr [0x4f7f], 1               ; bus_retry_count
+  FA37:0681  c606025000     mov byte ptr [0x5002], 0               ; bus_node_index
   FA37:0686  eb20           jmp loc_FA37_06A8
 loc_FA37_0688:
-  FA37:0688  803e794f00     cmp byte ptr [0x4f79], 0
+  FA37:0688  803e794f00     cmp byte ptr [0x4f79], 0               ; bus_node_now
   FA37:068D  7519           jne loc_FA37_06A8
 loc_FA37_068F:
-  FA37:068F  c606774fff     mov byte ptr [0x4f77], 0xff
-  FA37:0694  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa
-  FA37:0699  c606794f00     mov byte ptr [0x4f79], 0
-  FA37:069E  c606025000     mov byte ptr [0x5002], 0
-  FA37:06A3  c606035000     mov byte ptr [0x5003], 0
+  FA37:068F  c606774fff     mov byte ptr [0x4f77], 0xff            ; bus_tx_last_node
+  FA37:0694  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa            ; bus_state
+  FA37:0699  c606794f00     mov byte ptr [0x4f79], 0               ; bus_node_now
+  FA37:069E  c606025000     mov byte ptr [0x5002], 0               ; bus_node_index
+  FA37:06A3  c606035000     mov byte ptr [0x5003], 0               ; bus_tx_next
 loc_FA37_06A8:
-  FA37:06A8  c606f54eff     mov byte ptr [0x4ef5], 0xff
-  FA37:06AD  a07e4f         mov al, byte ptr [0x4f7e]
-  FA37:06B0  a2764f         mov byte ptr [0x4f76], al
-  FA37:06B3  c606784f00     mov byte ptr [0x4f78], 0
+  FA37:06A8  c606f54eff     mov byte ptr [0x4ef5], 0xff            ; bus_rx_length
+  FA37:06AD  a07e4f         mov al, byte ptr [0x4f7e]              ; bus_rx_end
+  FA37:06B0  a2764f         mov byte ptr [0x4f76], al              ; bus_rx_position
+  FA37:06B3  c606784f00     mov byte ptr [0x4f78], 0               ; bus_rx_checksum
   FA37:06B8  e97802         jmp loc_FA37_0933
 loc_FA37_06BB:
-  FA37:06BB  803e7b4f00     cmp byte ptr [0x4f7b], 0
+  FA37:06BB  803e7b4f00     cmp byte ptr [0x4f7b], 0               ; bus_state_ticks
   FA37:06C0  7513           jne loc_FA37_06D5
   FA37:06C2  b83100         mov ax, 0x31
   FA37:06C5  ba12f8         mov dx, 0xf812
-  FA37:06C8  ee             out dx, al                             ; port F812 = 31
-  FA37:06C9  c606055000     mov byte ptr [0x5005], 0
+  FA37:06C8  ee             out dx, al                             ; port F812 v50_serial_command = 31
+  FA37:06C9  c606055000     mov byte ptr [0x5005], 0               ; bus_tx_step
 loc_FA37_06CE:
-  FA37:06CE  fe067b4f       inc byte ptr [0x4f7b]
+  FA37:06CE  fe067b4f       inc byte ptr [0x4f7b]                  ; bus_state_ticks
   FA37:06D2  e95e02         jmp loc_FA37_0933
 loc_FA37_06D5:
-  FA37:06D5  803e7b4f01     cmp byte ptr [0x4f7b], 1
+  FA37:06D5  803e7b4f01     cmp byte ptr [0x4f7b], 1               ; bus_state_ticks
   FA37:06DA  7703           ja loc_FA37_06DF
   FA37:06DC  e97601         jmp loc_FA37_0855
 loc_FA37_06DF:
-  FA37:06DF  803e7b4f02     cmp byte ptr [0x4f7b], 2
+  FA37:06DF  803e7b4f02     cmp byte ptr [0x4f7b], 2               ; bus_state_ticks
   FA37:06E4  7603           jbe loc_FA37_06E9
   FA37:06E6  e96c01         jmp loc_FA37_0855
 loc_FA37_06E9:
   FA37:06E9  b80100         mov ax, 1
   FA37:06EC  ba0202         mov dx, 0x202
-  FA37:06EF  ee             out dx, al                             ; port 0202 = 01
-  FA37:06F0  803e7c4ffe     cmp byte ptr [0x4f7c], 0xfe
+  FA37:06EF  ee             out dx, al                             ; port 0202 rs485_driver = 01
+  FA37:06F0  803e7c4ffe     cmp byte ptr [0x4f7c], 0xfe            ; bus_state
   FA37:06F5  7551           jne loc_FA37_0748
-  FA37:06F7  8a1e0250       mov bl, byte ptr [0x5002]
+  FA37:06F7  8a1e0250       mov bl, byte ptr [0x5002]              ; bus_node_index
   FA37:06FB  2aff           sub bh, bh
-  FA37:06FD  8a870650       mov al, byte ptr [bx + 0x5006]
+  FA37:06FD  8a870650       mov al, byte ptr [bx + 0x5006]         ; bus_nodes
   FA37:0701  8846ff         mov byte ptr [bp - 1], al
-  FA37:0704  8a1e0250       mov bl, byte ptr [0x5002]
+  FA37:0704  8a1e0250       mov bl, byte ptr [0x5002]              ; bus_node_index
   FA37:0708  2aff           sub bh, bh
-  FA37:070A  8a870650       mov al, byte ptr [bx + 0x5006]
-  FA37:070E  a2774f         mov byte ptr [0x4f77], al
-  FA37:0711  8a1e0250       mov bl, byte ptr [0x5002]
+  FA37:070A  8a870650       mov al, byte ptr [bx + 0x5006]         ; bus_nodes
+  FA37:070E  a2774f         mov byte ptr [0x4f77], al              ; bus_tx_last_node
+  FA37:0711  8a1e0250       mov bl, byte ptr [0x5002]              ; bus_node_index
   FA37:0715  2aff           sub bh, bh
-  FA37:0717  80bf065000     cmp byte ptr [bx + 0x5006], 0
+  FA37:0717  80bf065000     cmp byte ptr [bx + 0x5006], 0          ; bus_nodes
   FA37:071C  7515           jne loc_FA37_0733
   FA37:071E  c646fffe       mov byte ptr [bp - 1], 0xfe
-  FA37:0722  c6067c4ffc     mov byte ptr [0x4f7c], 0xfc
-  FA37:0727  c6067b4f00     mov byte ptr [0x4f7b], 0
-  FA37:072C  c6067f4f01     mov byte ptr [0x4f7f], 1
+  FA37:0722  c6067c4ffc     mov byte ptr [0x4f7c], 0xfc            ; bus_state
+  FA37:0727  c6067b4f00     mov byte ptr [0x4f7b], 0               ; bus_state_ticks
+  FA37:072C  c6067f4f01     mov byte ptr [0x4f7f], 1               ; bus_retry_count
   FA37:0731  eb9b           jmp loc_FA37_06CE
 loc_FA37_0733:
-  FA37:0733  803e055000     cmp byte ptr [0x5005], 0
+  FA37:0733  803e055000     cmp byte ptr [0x5005], 0               ; bus_tx_step
   FA37:0738  7508           jne loc_FA37_0742
-  FA37:073A  fe0e7b4f       dec byte ptr [0x4f7b]
+  FA37:073A  fe0e7b4f       dec byte ptr [0x4f7b]                  ; bus_state_ticks
 loc_FA37_073E:
-  FA37:073E  fe060250       inc byte ptr [0x5002]
+  FA37:073E  fe060250       inc byte ptr [0x5002]                  ; bus_node_index
 loc_FA37_0742:
-  FA37:0742  fe060550       inc byte ptr [0x5005]
+  FA37:0742  fe060550       inc byte ptr [0x5005]                  ; bus_tx_step
   FA37:0746  eb86           jmp loc_FA37_06CE
 loc_FA37_0748:
-  FA37:0748  803e7c4ffb     cmp byte ptr [0x4f7c], 0xfb
+  FA37:0748  803e7c4ffb     cmp byte ptr [0x4f7c], 0xfb            ; bus_state
   FA37:074D  7546           jne loc_FA37_0795
-  FA37:074F  803e055000     cmp byte ptr [0x5005], 0
+  FA37:074F  803e055000     cmp byte ptr [0x5005], 0               ; bus_tx_step
   FA37:0754  750a           jne loc_FA37_0760
-  FA37:0756  fe0e7b4f       dec byte ptr [0x4f7b]
+  FA37:0756  fe0e7b4f       dec byte ptr [0x4f7b]                  ; bus_state_ticks
   FA37:075A  c646fffb       mov byte ptr [bp - 1], 0xfb
   FA37:075E  ebe2           jmp loc_FA37_0742
 loc_FA37_0760:
-  FA37:0760  8a1e0250       mov bl, byte ptr [0x5002]
+  FA37:0760  8a1e0250       mov bl, byte ptr [0x5002]              ; bus_node_index
   FA37:0764  2aff           sub bh, bh
-  FA37:0766  80bf065000     cmp byte ptr [bx + 0x5006], 0
+  FA37:0766  80bf065000     cmp byte ptr [bx + 0x5006], 0          ; bus_nodes
   FA37:076B  7519           jne loc_FA37_0786
-  FA37:076D  a0794f         mov al, byte ptr [0x4f79]
+  FA37:076D  a0794f         mov al, byte ptr [0x4f79]              ; bus_node_now
   FA37:0770  0421           add al, 0x21
   FA37:0772  8846ff         mov byte ptr [bp - 1], al
-  FA37:0775  fe06794f       inc byte ptr [0x4f79]
-  FA37:0779  803e794f5f     cmp byte ptr [0x4f79], 0x5f
+  FA37:0775  fe06794f       inc byte ptr [0x4f79]                  ; bus_node_now
+  FA37:0779  803e794f5f     cmp byte ptr [0x4f79], 0x5f            ; bus_node_now
   FA37:077E  76c2           jbe loc_FA37_0742
   FA37:0780  c646fffd       mov byte ptr [bp - 1], 0xfd
   FA37:0784  ebbc           jmp loc_FA37_0742
 loc_FA37_0786:
-  FA37:0786  8a1e0250       mov bl, byte ptr [0x5002]
+  FA37:0786  8a1e0250       mov bl, byte ptr [0x5002]              ; bus_node_index
   FA37:078A  2aff           sub bh, bh
-  FA37:078C  8a870650       mov al, byte ptr [bx + 0x5006]
+  FA37:078C  8a870650       mov al, byte ptr [bx + 0x5006]         ; bus_nodes
   FA37:0790  8846ff         mov byte ptr [bp - 1], al
   FA37:0793  eba9           jmp loc_FA37_073E
 loc_FA37_0795:
-  FA37:0795  803e7c4ffd     cmp byte ptr [0x4f7c], 0xfd
+  FA37:0795  803e7c4ffd     cmp byte ptr [0x4f7c], 0xfd            ; bus_state
   FA37:079A  7407           je loc_FA37_07A3
-  FA37:079C  803e7c4ff5     cmp byte ptr [0x4f7c], 0xf5
+  FA37:079C  803e7c4ff5     cmp byte ptr [0x4f7c], 0xf5            ; bus_state
   FA37:07A1  7509           jne loc_FA37_07AC
 loc_FA37_07A3:
-  FA37:07A3  a07a4f         mov al, byte ptr [0x4f7a]
+  FA37:07A3  a07a4f         mov al, byte ptr [0x4f7a]              ; bus_own_address
 loc_FA37_07A6:
   FA37:07A6  8846ff         mov byte ptr [bp - 1], al
   FA37:07A9  e922ff         jmp loc_FA37_06CE
 loc_FA37_07AC:
-  FA37:07AC  803e7c4ffa     cmp byte ptr [0x4f7c], 0xfa
+  FA37:07AC  803e7c4ffa     cmp byte ptr [0x4f7c], 0xfa            ; bus_state
   FA37:07B1  7507           jne loc_FA37_07BA
   FA37:07B3  c646fffa       mov byte ptr [bp - 1], 0xfa
   FA37:07B7  e914ff         jmp loc_FA37_06CE
 loc_FA37_07BA:
-  FA37:07BA  803e7c4ffc     cmp byte ptr [0x4f7c], 0xfc
+  FA37:07BA  803e7c4ffc     cmp byte ptr [0x4f7c], 0xfc            ; bus_state
   FA37:07BF  7505           jne loc_FA37_07C6
-  FA37:07C1  a0794f         mov al, byte ptr [0x4f79]
+  FA37:07C1  a0794f         mov al, byte ptr [0x4f79]              ; bus_node_now
   FA37:07C4  ebe0           jmp loc_FA37_07A6
 loc_FA37_07C6:
-  FA37:07C6  803e7c4ff1     cmp byte ptr [0x4f7c], 0xf1
+  FA37:07C6  803e7c4ff1     cmp byte ptr [0x4f7c], 0xf1            ; bus_state
   FA37:07CB  7577           jne loc_FA37_0844
-  FA37:07CD  fe0e7b4f       dec byte ptr [0x4f7b]
-  FA37:07D1  803e055000     cmp byte ptr [0x5005], 0
+  FA37:07CD  fe0e7b4f       dec byte ptr [0x4f7b]                  ; bus_state_ticks
+  FA37:07D1  803e055000     cmp byte ptr [0x5005], 0               ; bus_tx_step
   FA37:07D6  7520           jne loc_FA37_07F8
   FA37:07D8  c646fff1       mov byte ptr [bp - 1], 0xf1
-  FA37:07DC  8a1e0150       mov bl, byte ptr [0x5001]
+  FA37:07DC  8a1e0150       mov bl, byte ptr [0x5001]              ; bus_tx_read
   FA37:07E0  2aff           sub bh, bh
-  FA37:07E2  8a87804f       mov al, byte ptr [bx + 0x4f80]
+  FA37:07E2  8a87804f       mov al, byte ptr [bx + 0x4f80]         ; bus_tx_ring
   FA37:07E6  40             inc ax
   FA37:07E7  40             inc ax
-  FA37:07E8  a20250         mov byte ptr [0x5002], al
-  FA37:07EB  a00150         mov al, byte ptr [0x5001]
-  FA37:07EE  a20350         mov byte ptr [0x5003], al
-  FA37:07F1  c606784f00     mov byte ptr [0x4f78], 0
+  FA37:07E8  a20250         mov byte ptr [0x5002], al              ; bus_node_index
+  FA37:07EB  a00150         mov al, byte ptr [0x5001]              ; bus_tx_read
+  FA37:07EE  a20350         mov byte ptr [0x5003], al              ; bus_tx_next
+  FA37:07F1  c606784f00     mov byte ptr [0x4f78], 0               ; bus_rx_checksum
   FA37:07F6  eb41           jmp loc_FA37_0839
 loc_FA37_07F8:
-  FA37:07F8  803e025000     cmp byte ptr [0x5002], 0
+  FA37:07F8  803e025000     cmp byte ptr [0x5002], 0               ; bus_node_index
   FA37:07FD  742d           je loc_FA37_082C
-  FA37:07FF  8a1e0350       mov bl, byte ptr [0x5003]
+  FA37:07FF  8a1e0350       mov bl, byte ptr [0x5003]              ; bus_tx_next
   FA37:0803  2aff           sub bh, bh
-  FA37:0805  8a87804f       mov al, byte ptr [bx + 0x4f80]
-  FA37:0809  0006784f       add byte ptr [0x4f78], al
-  FA37:080D  8a1e0350       mov bl, byte ptr [0x5003]
+  FA37:0805  8a87804f       mov al, byte ptr [bx + 0x4f80]         ; bus_tx_ring
+  FA37:0809  0006784f       add byte ptr [0x4f78], al              ; bus_rx_checksum
+  FA37:080D  8a1e0350       mov bl, byte ptr [0x5003]              ; bus_tx_next
   FA37:0811  2aff           sub bh, bh
-  FA37:0813  8a87804f       mov al, byte ptr [bx + 0x4f80]
+  FA37:0813  8a87804f       mov al, byte ptr [bx + 0x4f80]         ; bus_tx_ring
   FA37:0817  8846ff         mov byte ptr [bp - 1], al
-  FA37:081A  fe060350       inc byte ptr [0x5003]
-  FA37:081E  803e035080     cmp byte ptr [0x5003], 0x80
+  FA37:081A  fe060350       inc byte ptr [0x5003]                  ; bus_tx_next
+  FA37:081E  803e035080     cmp byte ptr [0x5003], 0x80            ; bus_tx_next
   FA37:0823  7214           jb loc_FA37_0839
-  FA37:0825  c606035000     mov byte ptr [0x5003], 0
+  FA37:0825  c606035000     mov byte ptr [0x5003], 0               ; bus_tx_next
   FA37:082A  eb0d           jmp loc_FA37_0839
 loc_FA37_082C:
   FA37:082C  2ac0           sub al, al
-  FA37:082E  2a06784f       sub al, byte ptr [0x4f78]
+  FA37:082E  2a06784f       sub al, byte ptr [0x4f78]              ; bus_rx_checksum
   FA37:0832  8846ff         mov byte ptr [bp - 1], al
-  FA37:0835  fe067b4f       inc byte ptr [0x4f7b]
+  FA37:0835  fe067b4f       inc byte ptr [0x4f7b]                  ; bus_state_ticks
 loc_FA37_0839:
-  FA37:0839  fe060550       inc byte ptr [0x5005]
-  FA37:083D  fe0e0250       dec byte ptr [0x5002]
+  FA37:0839  fe060550       inc byte ptr [0x5005]                  ; bus_tx_step
+  FA37:083D  fe0e0250       dec byte ptr [0x5002]                  ; bus_node_index
   FA37:0841  e98afe         jmp loc_FA37_06CE
 loc_FA37_0844:
-  FA37:0844  803e7c4ff9     cmp byte ptr [0x4f7c], 0xf9
+  FA37:0844  803e7c4ff9     cmp byte ptr [0x4f7c], 0xf9            ; bus_state
   FA37:0849  7403           je loc_FA37_084E
   FA37:084B  e980fe         jmp loc_FA37_06CE
 loc_FA37_084E:
   FA37:084E  c646fff9       mov byte ptr [bp - 1], 0xf9
   FA37:0852  e979fe         jmp loc_FA37_06CE
 loc_FA37_0855:
-  FA37:0855  fe067b4f       inc byte ptr [0x4f7b]
-  FA37:0859  803e7b4f04     cmp byte ptr [0x4f7b], 4
+  FA37:0855  fe067b4f       inc byte ptr [0x4f7b]                  ; bus_state_ticks
+  FA37:0859  803e7b4f04     cmp byte ptr [0x4f7b], 4               ; bus_state_ticks
   FA37:085E  7703           ja loc_FA37_0863
   FA37:0860  e9d000         jmp loc_FA37_0933
 loc_FA37_0863:
   FA37:0863  2bc0           sub ax, ax
   FA37:0865  ba0202         mov dx, 0x202
-  FA37:0868  ee             out dx, al                             ; port 0202 = 00
-  FA37:0869  803e7c4ffa     cmp byte ptr [0x4f7c], 0xfa
+  FA37:0868  ee             out dx, al                             ; port 0202 rs485_driver = 00
+  FA37:0869  803e7c4ffa     cmp byte ptr [0x4f7c], 0xfa            ; bus_state
   FA37:086E  755c           jne loc_FA37_08CC
-  FA37:0870  803e7a4f20     cmp byte ptr [0x4f7a], 0x20
+  FA37:0870  803e7a4f20     cmp byte ptr [0x4f7a], 0x20            ; bus_own_address
   FA37:0875  753b           jne loc_FA37_08B2
-  FA37:0877  c6067b4f00     mov byte ptr [0x4f7b], 0
-  FA37:087C  c606005000     mov byte ptr [0x5000], 0
-  FA37:0881  803e7f4f00     cmp byte ptr [0x4f7f], 0
+  FA37:0877  c6067b4f00     mov byte ptr [0x4f7b], 0               ; bus_state_ticks
+  FA37:087C  c606005000     mov byte ptr [0x5000], 0               ; bus_timer_on
+  FA37:0881  803e7f4f00     cmp byte ptr [0x4f7f], 0               ; bus_retry_count
   FA37:0886  750c           jne loc_FA37_0894
-  FA37:0888  c6067c4ffb     mov byte ptr [0x4f7c], 0xfb
-  FA37:088D  c606025001     mov byte ptr [0x5002], 1
+  FA37:0888  c6067c4ffb     mov byte ptr [0x4f7c], 0xfb            ; bus_state
+  FA37:088D  c606025001     mov byte ptr [0x5002], 1               ; bus_node_index
   FA37:0892  eb28           jmp loc_FA37_08BC
 loc_FA37_0894:
-  FA37:0894  fe067f4f       inc byte ptr [0x4f7f]
-  FA37:0898  803e7f4f0a     cmp byte ptr [0x4f7f], 0xa
+  FA37:0894  fe067f4f       inc byte ptr [0x4f7f]                  ; bus_retry_count
+  FA37:0898  803e7f4f0a     cmp byte ptr [0x4f7f], 0xa             ; bus_retry_count
   FA37:089D  7607           jbe loc_FA37_08A6
-  FA37:089F  c6067f4f00     mov byte ptr [0x4f7f], 0
+  FA37:089F  c6067f4f00     mov byte ptr [0x4f7f], 0               ; bus_retry_count
   FA37:08A4  eb16           jmp loc_FA37_08BC
 loc_FA37_08A6:
-  FA37:08A6  c6067c4ffe     mov byte ptr [0x4f7c], 0xfe
-  FA37:08AB  c606025000     mov byte ptr [0x5002], 0
+  FA37:08A6  c6067c4ffe     mov byte ptr [0x4f7c], 0xfe            ; bus_state
+  FA37:08AB  c606025000     mov byte ptr [0x5002], 0               ; bus_node_index
   FA37:08B0  eb0a           jmp loc_FA37_08BC
 loc_FA37_08B2:
-  FA37:08B2  c606005001     mov byte ptr [0x5000], 1
-  FA37:08B7  c6067b4f65     mov byte ptr [0x4f7b], 0x65
+  FA37:08B2  c606005001     mov byte ptr [0x5000], 1               ; bus_timer_on
+  FA37:08B7  c6067b4f65     mov byte ptr [0x4f7b], 0x65            ; bus_state_ticks
 loc_FA37_08BC:
-  FA37:08BC  c606794f00     mov byte ptr [0x4f79], 0
+  FA37:08BC  c606794f00     mov byte ptr [0x4f79], 0               ; bus_node_now
 loc_FA37_08C1:
   FA37:08C1  ba16f8         mov dx, 0xf816
-  FA37:08C4  ec             in al, dx                              ; port F816
+  FA37:08C4  ec             in al, dx                              ; port F816 v50_serial_mask
   FA37:08C5  24fd           and al, 0xfd
   FA37:08C7  ba16f8         mov dx, 0xf816
   FA37:08CA  eb5e           jmp loc_FA37_092A
 loc_FA37_08CC:
-  FA37:08CC  803e7c4ffb     cmp byte ptr [0x4f7c], 0xfb
+  FA37:08CC  803e7c4ffb     cmp byte ptr [0x4f7c], 0xfb            ; bus_state
   FA37:08D1  750c           jne loc_FA37_08DF
-  FA37:08D3  c6067b4f0b     mov byte ptr [0x4f7b], 0xb
+  FA37:08D3  c6067b4f0b     mov byte ptr [0x4f7b], 0xb             ; bus_state_ticks
 loc_FA37_08D8:
-  FA37:08D8  c606005001     mov byte ptr [0x5000], 1
+  FA37:08D8  c606005001     mov byte ptr [0x5000], 1               ; bus_timer_on
   FA37:08DD  ebe2           jmp loc_FA37_08C1
 loc_FA37_08DF:
-  FA37:08DF  803e7c4ffe     cmp byte ptr [0x4f7c], 0xfe
+  FA37:08DF  803e7c4ffe     cmp byte ptr [0x4f7c], 0xfe            ; bus_state
   FA37:08E4  7507           jne loc_FA37_08ED
-  FA37:08E6  c6067b4f33     mov byte ptr [0x4f7b], 0x33
+  FA37:08E6  c6067b4f33     mov byte ptr [0x4f7b], 0x33            ; bus_state_ticks
   FA37:08EB  ebeb           jmp loc_FA37_08D8
 loc_FA37_08ED:
-  FA37:08ED  803e7c4ffc     cmp byte ptr [0x4f7c], 0xfc
+  FA37:08ED  803e7c4ffc     cmp byte ptr [0x4f7c], 0xfc            ; bus_state
   FA37:08F2  7511           jne loc_FA37_0905
-  FA37:08F4  c6067c4ff3     mov byte ptr [0x4f7c], 0xf3
-  FA37:08F9  c606005001     mov byte ptr [0x5000], 1
-  FA37:08FE  c6067b4f0b     mov byte ptr [0x4f7b], 0xb
+  FA37:08F4  c6067c4ff3     mov byte ptr [0x4f7c], 0xf3            ; bus_state
+  FA37:08F9  c606005001     mov byte ptr [0x5000], 1               ; bus_timer_on
+  FA37:08FE  c6067b4f0b     mov byte ptr [0x4f7b], 0xb             ; bus_state_ticks
   FA37:0903  ebbc           jmp loc_FA37_08C1
 loc_FA37_0905:
-  FA37:0905  803e7c4ff1     cmp byte ptr [0x4f7c], 0xf1
+  FA37:0905  803e7c4ff1     cmp byte ptr [0x4f7c], 0xf1            ; bus_state
   FA37:090A  750c           jne loc_FA37_0918
-  FA37:090C  c6067b4f0b     mov byte ptr [0x4f7b], 0xb
-  FA37:0911  c6067c4ff0     mov byte ptr [0x4f7c], 0xf0
+  FA37:090C  c6067b4f0b     mov byte ptr [0x4f7b], 0xb             ; bus_state_ticks
+  FA37:0911  c6067c4ff0     mov byte ptr [0x4f7c], 0xf0            ; bus_state
   FA37:0916  ebc0           jmp loc_FA37_08D8
 loc_FA37_0918:
-  FA37:0918  803e7c4ff9     cmp byte ptr [0x4f7c], 0xf9
+  FA37:0918  803e7c4ff9     cmp byte ptr [0x4f7c], 0xf9            ; bus_state
   FA37:091D  7505           jne loc_FA37_0924
-  FA37:091F  c6067c4ff3     mov byte ptr [0x4f7c], 0xf3
+  FA37:091F  c6067c4ff3     mov byte ptr [0x4f7c], 0xf3            ; bus_state
 loc_FA37_0924:
   FA37:0924  b83500         mov ax, 0x35
   FA37:0927  ba12f8         mov dx, 0xf812
@@ -21085,17 +21458,17 @@ loc_FA37_092A:
 loc_FA37_0933:
   FA37:0933  8a46ff         mov al, byte ptr [bp - 1]
   FA37:0936  ba10f8         mov dx, 0xf810
-  FA37:0939  ee             out dx, al                             ; port F810
+  FA37:0939  ee             out dx, al                             ; port F810 v50_serial_data
   FA37:093A  ba16f8         mov dx, 0xf816
-  FA37:093D  ec             in al, dx                              ; port F816
+  FA37:093D  ec             in al, dx                              ; port F816 v50_serial_mask
   FA37:093E  24fd           and al, 0xfd
   FA37:0940  ba16f8         mov dx, 0xf816
 loc_FA37_0943:
-  FA37:0943  ee             out dx, al                             ; port F816
+  FA37:0943  ee             out dx, al                             ; port F816 v50_serial_mask
   FA37:0944  fa             cli 
   FA37:0945  b82600         mov ax, 0x26
   FA37:0948  ba00f8         mov dx, 0xf800
-  FA37:094B  ee             out dx, al                             ; port F800 = 26
+  FA37:094B  ee             out dx, al                             ; port F800 v50_interrupt_control = 26
   FA37:094C  fb             sti 
   FA37:094D  1f             pop ds
   FA37:094E  5a             pop dx
@@ -21106,6 +21479,7 @@ loc_FA37_0943:
   FA37:0954  cf             iret 
 
 ; ---------------- bus_is_empty   linear FACC5
+; FF = no message waits
 ; called from F70C:161E, FA37:0017
 bus_is_empty:
   FACC:0005  55             push bp
@@ -21116,8 +21490,8 @@ bus_is_empty:
   FACC:000B  b84000         mov ax, 0x40
   FACC:000E  8ed8           mov ds, ax
   FACC:0010  c646ffff       mov byte ptr [bp - 1], 0xff
-  FACC:0014  a07d4f         mov al, byte ptr [0x4f7d]
-  FACC:0017  3a067e4f       cmp al, byte ptr [0x4f7e]
+  FACC:0014  a07d4f         mov al, byte ptr [0x4f7d]              ; bus_rx_read
+  FACC:0017  3a067e4f       cmp al, byte ptr [0x4f7e]              ; bus_rx_end
   FACC:001B  7404           je loc_FACC_0021
   FACC:001D  c646ff00       mov byte ptr [bp - 1], 0
 loc_FACC_0021:
@@ -21128,6 +21502,7 @@ loc_FACC_0021:
   FACC:0028  cb             retf 
 
 ; ---------------- bus_send_8   linear FACE9
+; 8 bytes to the boards
 ; called from F264:0F2A
 bus_send_8:
   FACE:0009  55             push bp
@@ -21166,6 +21541,7 @@ bus_send_8:
   FACE:005D  cb             retf 
 
 ; ---------------- bus_queue   linear FAD3E
+; into the send ring. Not 0 = no room
 ; called from F264:05B2, F264:10AB, FACE:004E, FAE3:002B, FAE6:0038
 bus_queue:
   FAD3:000E  55             push bp
@@ -21175,15 +21551,15 @@ bus_queue:
   FAD3:0015  b84000         mov ax, 0x40
   FAD3:0018  8ed8           mov ds, ax
   FAD3:001A  c646ffff       mov byte ptr [bp - 1], 0xff
-  FAD3:001E  a07d4f         mov al, byte ptr [0x4f7d]
-  FAD3:0021  3a067e4f       cmp al, byte ptr [0x4f7e]
+  FAD3:001E  a07d4f         mov al, byte ptr [0x4f7d]              ; bus_rx_read
+  FAD3:0021  3a067e4f       cmp al, byte ptr [0x4f7e]              ; bus_rx_end
   FAD3:0025  7606           jbe loc_FAD3_002D
-  FAD3:0027  2a067e4f       sub al, byte ptr [0x4f7e]
+  FAD3:0027  2a067e4f       sub al, byte ptr [0x4f7e]              ; bus_rx_end
   FAD3:002B  eb0a           jmp loc_FAD3_0037
 loc_FAD3_002D:
   FAD3:002D  b080           mov al, 0x80
-  FAD3:002F  2a067e4f       sub al, byte ptr [0x4f7e]
-  FAD3:0033  02067d4f       add al, byte ptr [0x4f7d]
+  FAD3:002F  2a067e4f       sub al, byte ptr [0x4f7e]              ; bus_rx_end
+  FAD3:0033  02067d4f       add al, byte ptr [0x4f7d]              ; bus_rx_read
 loc_FAD3_0037:
   FAD3:0037  8846fe         mov byte ptr [bp - 2], al
   FAD3:003A  807efe00       cmp byte ptr [bp - 2], 0
@@ -21196,12 +21572,12 @@ loc_FAD3_0044:
   FAD3:004F  8846fe         mov byte ptr [bp - 2], al
   FAD3:0052  3a4606         cmp al, byte ptr [bp + 6]
   FAD3:0055  7262           jb loc_FAD3_00B9
-  FAD3:0057  a00450         mov al, byte ptr [0x5004]
+  FAD3:0057  a00450         mov al, byte ptr [0x5004]              ; bus_tx_write
   FAD3:005A  8846fe         mov byte ptr [bp - 2], al
   FAD3:005D  8ad8           mov bl, al
   FAD3:005F  2aff           sub bh, bh
   FAD3:0061  8a4606         mov al, byte ptr [bp + 6]
-  FAD3:0064  8887804f       mov byte ptr [bx + 0x4f80], al
+  FAD3:0064  8887804f       mov byte ptr [bx + 0x4f80], al         ; bus_tx_ring
   FAD3:0068  c646fd00       mov byte ptr [bp - 3], 0
   FAD3:006C  eb26           jmp loc_FAD3_0094
 loc_FAD3_006E:
@@ -21217,7 +21593,7 @@ loc_FAD3_007B:
   FAD3:0085  268a07         mov al, byte ptr es:[bx]
   FAD3:0088  8a5efe         mov bl, byte ptr [bp - 2]
   FAD3:008B  2aff           sub bh, bh
-  FAD3:008D  8887804f       mov byte ptr [bx + 0x4f80], al
+  FAD3:008D  8887804f       mov byte ptr [bx + 0x4f80], al         ; bus_tx_ring
   FAD3:0091  fe46fd         inc byte ptr [bp - 3]
 loc_FAD3_0094:
   FAD3:0094  8a46fd         mov al, byte ptr [bp - 3]
@@ -21230,7 +21606,7 @@ loc_FAD3_0094:
 loc_FAD3_00A9:
   FAD3:00A9  c646ff00       mov byte ptr [bp - 1], 0
   FAD3:00AD  8a46fe         mov al, byte ptr [bp - 2]
-  FAD3:00B0  a20450         mov byte ptr [0x5004], al
+  FAD3:00B0  a20450         mov byte ptr [0x5004], al              ; bus_tx_write
   FAD3:00B3  eb04           jmp loc_FAD3_00B9
 loc_FAD3_00B5:
   FAD3:00B5  c646ff80       mov byte ptr [bp - 1], 0x80
@@ -21242,6 +21618,7 @@ loc_FAD3_00B9:
   FAD3:00C0  cb             retf 
 
 ; ---------------- bus_queue_room   linear FADF1
+; free bytes in the send ring
 ; called from FAD3:004A
 bus_queue_room:
   FADF:0001  55             push bp
@@ -21251,15 +21628,15 @@ bus_queue_room:
   FADF:0006  1e             push ds
   FADF:0007  b84000         mov ax, 0x40
   FADF:000A  8ed8           mov ds, ax
-  FADF:000C  a00150         mov al, byte ptr [0x5001]
-  FADF:000F  3a060450       cmp al, byte ptr [0x5004]
+  FADF:000C  a00150         mov al, byte ptr [0x5001]              ; bus_tx_read
+  FADF:000F  3a060450       cmp al, byte ptr [0x5004]              ; bus_tx_write
   FADF:0013  7606           jbe loc_FADF_001B
-  FADF:0015  2a060450       sub al, byte ptr [0x5004]
+  FADF:0015  2a060450       sub al, byte ptr [0x5004]              ; bus_tx_write
   FADF:0019  eb0a           jmp loc_FADF_0025
 loc_FADF_001B:
   FADF:001B  b080           mov al, 0x80
-  FADF:001D  2a060450       sub al, byte ptr [0x5004]
-  FADF:0021  02060150       add al, byte ptr [0x5001]
+  FADF:001D  2a060450       sub al, byte ptr [0x5004]              ; bus_tx_write
+  FADF:0021  02060150       add al, byte ptr [0x5001]              ; bus_tx_read
 loc_FADF_0025:
   FADF:0025  8846ff         mov byte ptr [bp - 1], al
   FADF:0028  807eff00       cmp byte ptr [bp - 1], 0
@@ -21280,6 +21657,7 @@ loc_FADF_0042:
   FADF:0049  cb             retf 
 
 ; ---------------- bus_send_2   linear FAE3A
+; 2 bytes to the boards
 ; called from F0C4:041F, F0C4:0B46, F0C4:0C86, F0C4:0CB6, F0C4:0CE6, F0C4:0D16, F0C4:0D5F, F264:0EDB, F70C:0DE4, F70C:0E9F, F975:0079, F975:0102 and 3 more
 bus_send_2:
   FAE3:000A  55             push bp
@@ -21306,6 +21684,7 @@ bus_send_2:
   FAE3:003A  cb             retf 
 
 ; ---------------- bus_send_4   linear FAE6B
+; 4 bytes to the boards
 ; called from F0C4:0362, F264:0EFF, F975:0372, F975:03F2, F975:04EC
 bus_send_4:
   FAE6:000B  55             push bp
@@ -21336,6 +21715,7 @@ bus_send_4:
   FAE6:0047  cb             retf 
 
 ; ---------------- bus_init   linear FAEA8
+; own address 20, interrupts on
 ; called from F000:01E4
 bus_init:
   FAEA:0008  55             push bp
@@ -21345,43 +21725,43 @@ bus_init:
   FAEA:000F  8ed8           mov ds, ax
   FAEA:0011  fa             cli 
   FAEA:0012  8a4606         mov al, byte ptr [bp + 6]
-  FAEA:0015  a27a4f         mov byte ptr [0x4f7a], al
-  FAEA:0018  c606794f01     mov byte ptr [0x4f79], 1
+  FAEA:0015  a27a4f         mov byte ptr [0x4f7a], al              ; bus_own_address
+  FAEA:0018  c606794f01     mov byte ptr [0x4f79], 1               ; bus_node_now
   FAEA:001D  b84000         mov ax, 0x40
   FAEA:0020  bae9ff         mov dx, 0xffe9
-  FAEA:0023  ee             out dx, al                             ; port FFE9 = 40
-  FAEA:0024  c606764f00     mov byte ptr [0x4f76], 0
-  FAEA:0029  c606035000     mov byte ptr [0x5003], 0
-  FAEA:002E  c6067d4f00     mov byte ptr [0x4f7d], 0
-  FAEA:0033  c6067e4f00     mov byte ptr [0x4f7e], 0
-  FAEA:0038  c606015000     mov byte ptr [0x5001], 0
-  FAEA:003D  c606045000     mov byte ptr [0x5004], 0
-  FAEA:0042  c606f54eff     mov byte ptr [0x4ef5], 0xff
+  FAEA:0023  ee             out dx, al                             ; port FFE9 v50h_baud_divider = 40
+  FAEA:0024  c606764f00     mov byte ptr [0x4f76], 0               ; bus_rx_position
+  FAEA:0029  c606035000     mov byte ptr [0x5003], 0               ; bus_tx_next
+  FAEA:002E  c6067d4f00     mov byte ptr [0x4f7d], 0               ; bus_rx_read
+  FAEA:0033  c6067e4f00     mov byte ptr [0x4f7e], 0               ; bus_rx_end
+  FAEA:0038  c606015000     mov byte ptr [0x5001], 0               ; bus_tx_read
+  FAEA:003D  c606045000     mov byte ptr [0x5004], 0               ; bus_tx_write
+  FAEA:0042  c606f54eff     mov byte ptr [0x4ef5], 0xff            ; bus_rx_length
   FAEA:0047  ba10f8         mov dx, 0xf810
-  FAEA:004A  ec             in al, dx                              ; port F810
+  FAEA:004A  ec             in al, dx                              ; port F810 v50_serial_data
   FAEA:004B  884606         mov byte ptr [bp + 6], al
-  FAEA:004E  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa
-  FAEA:0053  803e7a4f20     cmp byte ptr [0x4f7a], 0x20
+  FAEA:004E  c6067c4ffa     mov byte ptr [0x4f7c], 0xfa            ; bus_state
+  FAEA:0053  803e7a4f20     cmp byte ptr [0x4f7a], 0x20            ; bus_own_address
   FAEA:0058  7513           jne loc_FAEA_006D
   FAEA:005A  b80100         mov ax, 1
   FAEA:005D  ba0202         mov dx, 0x202
-  FAEA:0060  ee             out dx, al                             ; port 0202 = 01
-  FAEA:0061  c606005000     mov byte ptr [0x5000], 0
-  FAEA:0066  c6067b4f00     mov byte ptr [0x4f7b], 0
+  FAEA:0060  ee             out dx, al                             ; port 0202 rs485_driver = 01
+  FAEA:0061  c606005000     mov byte ptr [0x5000], 0               ; bus_timer_on
+  FAEA:0066  c6067b4f00     mov byte ptr [0x4f7b], 0               ; bus_state_ticks
   FAEA:006B  eb10           jmp loc_FAEA_007D
 loc_FAEA_006D:
   FAEA:006D  2bc0           sub ax, ax
   FAEA:006F  ba0202         mov dx, 0x202
-  FAEA:0072  ee             out dx, al                             ; port 0202 = 00
-  FAEA:0073  c606005001     mov byte ptr [0x5000], 1
-  FAEA:0078  c6067b4f01     mov byte ptr [0x4f7b], 1
+  FAEA:0072  ee             out dx, al                             ; port 0202 rs485_driver = 00
+  FAEA:0073  c606005001     mov byte ptr [0x5000], 1               ; bus_timer_on
+  FAEA:0078  c6067b4f01     mov byte ptr [0x4f7b], 1               ; bus_state_ticks
 loc_FAEA_007D:
   FAEA:007D  b84e00         mov ax, 0x4e
   FAEA:0080  ba14f8         mov dx, 0xf814
-  FAEA:0083  ee             out dx, al                             ; port F814 = 4E
+  FAEA:0083  ee             out dx, al                             ; port F814 v50_serial_mode = 4E
   FAEA:0084  b83500         mov ax, 0x35
   FAEA:0087  ba12f8         mov dx, 0xf812
-  FAEA:008A  ee             out dx, al                             ; port F812 = 35
+  FAEA:008A  ee             out dx, al                             ; port F812 v50_serial_command = 35
   FAEA:008B  06             push es
   FAEA:008C  2bdb           sub bx, bx
   FAEA:008E  8ec3           mov es, bx
@@ -21397,26 +21777,27 @@ loc_FAEA_007D:
   FAEA:00AC  26c7470248fa   mov word ptr es:[bx + 2], 0xfa48
   FAEA:00B2  07             pop es
   FAEA:00B3  ba16f8         mov dx, 0xf816
-  FAEA:00B6  ec             in al, dx                              ; port F816
+  FAEA:00B6  ec             in al, dx                              ; port F816 v50_serial_mask
   FAEA:00B7  24fd           and al, 0xfd
   FAEA:00B9  ba16f8         mov dx, 0xf816
-  FAEA:00BC  ee             out dx, al                             ; port F816
+  FAEA:00BC  ee             out dx, al                             ; port F816 v50_serial_mask
   FAEA:00BD  ba02f8         mov dx, 0xf802
-  FAEA:00C0  ec             in al, dx                              ; port F802
+  FAEA:00C0  ec             in al, dx                              ; port F802 v50_interrupt_mask
   FAEA:00C1  24bf           and al, 0xbf
   FAEA:00C3  ba02f8         mov dx, 0xf802
-  FAEA:00C6  ee             out dx, al                             ; port F802
+  FAEA:00C6  ee             out dx, al                             ; port F802 v50_interrupt_mask
   FAEA:00C7  ba02f8         mov dx, 0xf802
-  FAEA:00CA  ec             in al, dx                              ; port F802
+  FAEA:00CA  ec             in al, dx                              ; port F802 v50_interrupt_mask
   FAEA:00CB  24fd           and al, 0xfd
   FAEA:00CD  ba02f8         mov dx, 0xf802
-  FAEA:00D0  ee             out dx, al                             ; port F802
+  FAEA:00D0  ee             out dx, al                             ; port F802 v50_interrupt_mask
   FAEA:00D1  fb             sti 
   FAEA:00D2  1f             pop ds
   FAEA:00D3  5d             pop bp
   FAEA:00D4  cb             retf 
 
 ; ---------------- memset   linear FAF75
+; C library
 ; called from F91F:0021
 memset:
   FAF7:0005  55             push bp
@@ -21439,6 +21820,7 @@ loc_FAF7_001D:
   FAF7:0023  cb             retf 
 
 ; ---------------- itoa   linear FAF94
+; C library
 ; called from F5DB:0B41, F5DB:0C68, F5DB:0E88, F931:0245, F931:0269, F931:028D
 itoa:
   FAF7:0024  55             push bp
@@ -21478,6 +21860,7 @@ loc_FAF7_004E:
   FAF7:005E  cb             retf 
 
 ; ---------------- strcpy   linear FAFCF
+; C library
 ; called from F5DB:08BE, F5DB:08D3, F5DB:0901, F5DB:0A03, F5DB:0A18, F5DB:0A46, F5DB:0A9D, F5DB:0AB2, F5DB:0AE0, F5DB:0B30, F5DB:0B66, F5DB:0C57 and 6 more
 strcpy:
   FAF7:005F  55             push bp
@@ -21508,6 +21891,7 @@ loc_FAF7_0084:
   FAF7:008A  cb             retf 
 
 ; ---------------- lmul   linear FAFFB
+; C library, only for the averaging table
 ; called from F4CB:011F, F4CB:0130, F4CB:01C2, F4CB:01D3
 lmul:
   FAF7:008B  55             push bp
@@ -21526,9 +21910,10 @@ lmul:
   FAF7:00A6  ca0400         retf 4
   FB019  .data 0e b1                                            ..
 
-; ---------------- sub_FAF7_00AB   linear FB01B
+; ---------------- lmul_in_place   linear FB01B
+; 32-bit multiply of a variable in place (C library)
 ; called from F0C4:0836
-sub_FAF7_00AB:
+lmul_in_place:
   FAF7:00AB  16             push ss
   FAF7:00AC  b11e           mov cl, 0x1e
   FAF7:00AE  07             pop es
@@ -21549,6 +21934,7 @@ sub_FAF7_00AB:
   FAF7:00D0  cb             retf 
 
 ; ---------------- ldiv   linear FB041
+; C library, only for the averaging table
 ; called from F4CB:00F5
 ldiv:
   FAF7:00D1  55             push bp
@@ -21584,7 +21970,7 @@ loc_FAF7_0104:
   FAF7:0104  33c0           xor ax, ax
   FAF7:0106  eb03           jmp loc_FAF7_010B
 loc_FAF7_0108:
-  FAF7:0108  e8c001         call sub_FAF7_02CB
+  FAF7:0108  e8c001         call udiv32
 loc_FAF7_010B:
   FAF7:010B  59             pop cx
   FAF7:010C  e307           jcxz loc_FAF7_0115
@@ -21597,9 +21983,10 @@ loc_FAF7_0115:
   FAF7:0117  5d             pop bp
   FAF7:0118  ca0400         retf 4
 
-; ---------------- sub_FAF7_011B   linear FB08B
+; ---------------- lrem_unused   linear FB08B
+; C library, never used
 ; called from nowhere directly
-sub_FAF7_011B:
+lrem_unused:
   FAF7:011B  55             push bp
   FAF7:011C  8bec           mov bp, sp
   FAF7:011E  57             push di
@@ -21630,7 +22017,7 @@ loc_FAF7_013E:
   FAF7:014B  8bd7           mov dx, di
   FAF7:014D  eb07           jmp loc_FAF7_0156
 loc_FAF7_014F:
-  FAF7:014F  e87901         call sub_FAF7_02CB
+  FAF7:014F  e87901         call udiv32
   FAF7:0152  8bc7           mov ax, di
   FAF7:0154  8bd6           mov dx, si
 loc_FAF7_0156:
@@ -21645,9 +22032,10 @@ loc_FAF7_0160:
   FAF7:0162  5d             pop bp
   FAF7:0163  ca0400         retf 4
 
-; ---------------- sub_FAF7_0166   linear FB0D6
+; ---------------- uldiv_unused   linear FB0D6
+; C library, never used
 ; called from nowhere directly
-sub_FAF7_0166:
+uldiv_unused:
   FAF7:0166  55             push bp
   FAF7:0167  8bec           mov bp, sp
   FAF7:0169  57             push di
@@ -21665,16 +22053,17 @@ loc_FAF7_017F:
   FAF7:017F  33c0           xor ax, ax
   FAF7:0181  eb03           jmp loc_FAF7_0186
 loc_FAF7_0183:
-  FAF7:0183  e84501         call sub_FAF7_02CB
+  FAF7:0183  e84501         call udiv32
 loc_FAF7_0186:
   FAF7:0186  5e             pop si
   FAF7:0187  5f             pop di
   FAF7:0188  5d             pop bp
   FAF7:0189  ca0400         retf 4
 
-; ---------------- sub_FAF7_018C   linear FB0FC
+; ---------------- ulrem_unused   linear FB0FC
+; C library, never used
 ; called from nowhere directly
-sub_FAF7_018C:
+ulrem_unused:
   FAF7:018C  55             push bp
   FAF7:018D  8bec           mov bp, sp
   FAF7:018F  56             push si
@@ -21689,7 +22078,7 @@ sub_FAF7_018C:
   FAF7:01A1  8bc2           mov ax, dx
   FAF7:01A3  8bd7           mov dx, di
 loc_FAF7_01A5:
-  FAF7:01A5  e82301         call sub_FAF7_02CB
+  FAF7:01A5  e82301         call udiv32
   FAF7:01A8  8bc7           mov ax, di
   FAF7:01AA  8bd6           mov dx, si
 loc_FAF7_01AC:
@@ -21716,9 +22105,10 @@ loc_FAF7_01AC:
   FB222  .data f7 f1 8b c2 8b d7 53 e8 0f 00 5b 8b c7 8b d6 26  ......S...[....&
   FB232  .data 89 57 02 26 89 07 5f 5e cb                       .W.&.._^.
 
-; ---------------- sub_FAF7_02CB   linear FB23B
+; ---------------- udiv32   linear FB23B
+; C library, only used by the unused divide routines
 ; called from FAF7:0108, FAF7:014F, FAF7:0183, FAF7:01A5
-sub_FAF7_02CB:
+udiv32:
   FAF7:02CB  2bf6           sub si, si
   FAF7:02CD  0bff           or di, di
   FAF7:02CF  7510           jne loc_FAF7_02E1
@@ -21752,6 +22142,7 @@ loc_FAF7_02F9:
   FAF7:02FE  c3             ret 
 
 ; ---------------- strlen   linear FB26F
+; C library
 ; called from F4CB:087F, F5DB:0B4B, F5DB:0C72, F5DB:0E92
 strlen:
   FAF7:02FF  55             push bp
@@ -21768,9 +22159,9 @@ strlen:
   FAF7:0312  5d             pop bp
   FAF7:0313  cb             retf 
 
-; ---------------- sub_FAF7_0314   linear FB284
+; ---------------- strncmp   linear FB284
 ; called from F0C4:0286
-sub_FAF7_0314:
+strncmp:
   FAF7:0314  55             push bp
   FAF7:0315  8bec           mov bp, sp
   FAF7:0317  1e             push ds
@@ -21804,6 +22195,7 @@ loc_FAF7_033C:
   FAF7:0341  cb             retf 
 
 ; ---------------- memcpy   linear FB2B2
+; C library
 ; called from F0C4:00A3, F0C4:00C7, F0C4:00EA, F0C4:010D, F0C4:0130, F0C4:05AC, F4CB:06D5, F4CB:071E, F4CB:0751, F70C:0F18, F70C:0F46, F70C:0F66 and 11 more
 memcpy:
   FAF7:0342  55             push bp
@@ -21827,16 +22219,18 @@ loc_FAF7_035C:
   FAF7:035F  5d             pop bp
   FAF7:0360  cb             retf 
 
-; ---------------- sub_FAF7_0361   linear FB2D1
+; ---------------- abort_message   linear FB2D1
+; C library: prints the message and stops
 ; called from FB57:0031, FBD1:00A3, FBD1:0169, FBD1:04AC, FC28:0024
-sub_FAF7_0361:
+abort_message:
   FAF7:0361  55             push bp
   FAF7:0362  8bec           mov bp, sp
-  FAF7:0364  9a7404f7fa     lcall sub_FAF7_0474
+  FAF7:0364  9a7404f7fa     lcall divide_error
   FAF7:0369  f4             hlt 
   FB2DA  .data 5d cb                                            ].
 
 ; ---------------- start   linear FB2DC
+; reset: stack, data, then main
 ; called from FFFF:0000
 start:
   FAF7:036C  fa             cli 
@@ -21846,7 +22240,7 @@ start:
   FAF7:0374  ba2062         mov dx, 0x6220
   FAF7:0377  8be2           mov sp, dx
   FAF7:0379  9a0a00d1fb     lcall copy_initial_data
-  FAF7:037E  c70694160000   mov word ptr [0x1694], 0
+  FAF7:037E  c70694160000   mov word ptr [0x1694], 0               ; c_library_variables
   FAF7:0384  ba2062         mov dx, 0x6220
   FAF7:0387  8916a616       mov word ptr [0x16a6], dx
   FAF7:038B  812ea6160010   sub word ptr [0x16a6], 0x1000
@@ -21861,7 +22255,7 @@ start:
   FAF7:03A6  d1e9           shr cx, 1
   FAF7:03A8  33c0           xor ax, ax
   FAF7:03AA  f3ab           rep stosw word ptr es:[di], ax
-  FAF7:03AC  e88600         call sub_FAF7_0435
+  FAF7:03AC  e88600         call set_c_vectors
   FAF7:03AF  33c9           xor cx, cx
   FAF7:03B1  8bc1           mov ax, cx
   FAF7:03B3  8b1ea416       mov bx, word ptr [0x16a4]
@@ -21902,14 +22296,14 @@ loc_FAF7_03EA:
   FAF7:0401  33ed           xor bp, bp
   FAF7:0403  9a04004ffb     lcall call_main
   FAF7:0408  50             push ax
-  FAF7:0409  9a040057fb     lcall sub_FB57_0004
+  FAF7:0409  9a040057fb     lcall exit
 loc_FAF7_040E:
   FAF7:040E  b80100         mov ax, 1
   FAF7:0411  50             push ax
   FAF7:0412  51             push cx
   FAF7:0413  1e             push ds
   FAF7:0414  52             push dx
-  FAF7:0415  9a020028fc     lcall sub_FC28_0002
+  FAF7:0415  9a020028fc     lcall dos_exit
   FAF7:041A  59             pop cx
   FAF7:041B  5a             pop dx
   FAF7:041C  8bdc           mov bx, sp
@@ -21926,9 +22320,10 @@ loc_FAF7_042D:
   FAF7:0430  b91900         mov cx, 0x19
   FAF7:0433  ebd9           jmp loc_FAF7_040E
 
-; ---------------- sub_FAF7_0435   linear FB3A5
+; ---------------- set_c_vectors   linear FB3A5
+; C library: takes interrupt 0, divide error
 ; called from FAF7:03AC
-sub_FAF7_0435:
+set_c_vectors:
   FAF7:0435  b86206         mov ax, 0x662
   FAF7:0438  bb6206         mov bx, 0x662
   FAF7:043B  2bd8           sub bx, ax
@@ -21961,9 +22356,10 @@ loc_FAF7_045E:
 loc_FAF7_0473:
   FAF7:0473  c3             ret 
 
-; ---------------- sub_FAF7_0474   linear FB3E4
+; ---------------- divide_error   linear FB3E4
+; C library
 ; called from FAF7:0364
-sub_FAF7_0474:
+divide_error:
   FAF7:0474  b90400         mov cx, 4
   FAF7:0477  33c0           xor ax, ax
   FAF7:0479  8bf8           mov di, ax
@@ -21973,19 +22369,20 @@ sub_FAF7_0474:
   FAF7:047F  7414           je loc_FAF7_0495
   FAF7:0481  33c0           xor ax, ax
   FAF7:0483  50             push ax
-  FAF7:0484  b84300         mov ax, 0x43
+  FAF7:0484  b84300         mov ax, 0x43                           ; text_divide
   FAF7:0487  50             push ax
   FAF7:0488  1e             push ds
   FAF7:0489  b8f416         mov ax, 0x16f4
   FAF7:048C  50             push ax
-  FAF7:048D  9a020028fc     lcall sub_FC28_0002
+  FAF7:048D  9a020028fc     lcall dos_exit
   FAF7:0492  83c408         add sp, 8
 loc_FAF7_0495:
   FAF7:0495  cb             retf 
 
-; ---------------- sub_FAF7_0496   linear FB406
+; ---------------- write_message   linear FB406
+; C library
 ; called from FBD1:0386
-sub_FAF7_0496:
+write_message:
   FAF7:0496  55             push bp
   FAF7:0497  8bec           mov bp, sp
   FAF7:0499  57             push di
@@ -22007,18 +22404,18 @@ loc_FAF7_04B2:
   FAF7:04B5  5d             pop bp
   FAF7:04B6  cb             retf 
 
-; ---------------- sub_FAF7_04B7   linear FB427
+; ---------------- c_lib_ret_1   linear FB427
 ; called from FBD1:015B, FBD1:0552
-sub_FAF7_04B7:
+c_lib_ret_1:
   FAF7:04B7  55             push bp
   FAF7:04B8  8bec           mov bp, sp
   FAF7:04BA  b80300         mov ax, 3
   FAF7:04BD  5d             pop bp
   FAF7:04BE  cb             retf 
 
-; ---------------- sub_FAF7_04BF   linear FB42F
+; ---------------- c_lib_ret_2   linear FB42F
 ; called from FBD1:0016
-sub_FAF7_04BF:
+c_lib_ret_2:
   FAF7:04BF  55             push bp
   FAF7:04C0  8bec           mov bp, sp
   FAF7:04C2  b80000         mov ax, 0
@@ -22026,15 +22423,17 @@ sub_FAF7_04BF:
   FAF7:04C8  5d             pop bp
   FAF7:04C9  cb             retf 
 
-; ---------------- sub_FAF7_04CA   linear FB43A
+; ---------------- c_lib_unused_1   linear FB43A
+; never used
 ; called from nowhere directly
-sub_FAF7_04CA:
+c_lib_unused_1:
   FAF7:04CA  55             push bp
   FAF7:04CB  8bec           mov bp, sp
   FAF7:04CD  f4             hlt 
   FB43E  .data 5d cb                                            ].
 
 ; ---------------- strncpy   linear FB440
+; C library
 ; called from F000:0144, F000:0157, F000:016A, F931:003B
 strncpy:
   FAF7:04D0  55             push bp
@@ -22074,9 +22473,10 @@ loc_FAF7_04FE:
   FB487  .data 6c 69 62 72 61 72 79 20 6e 6f 74 20 6c 6f 61 64  library not load
   FB497  .data 65 64 0a 00                                      ed..
 
-; ---------------- sub_FAF7_052B   linear FB49B
+; ---------------- c_lib_unused_2   linear FB49B
+; never used
 ; called from nowhere directly
-sub_FAF7_052B:
+c_lib_unused_2:
   FAF7:052B  55             push bp
   FAF7:052C  8bec           mov bp, sp
   FAF7:052E  b80100         mov ax, 1
@@ -22086,8 +22486,8 @@ sub_FAF7_052B:
   FAF7:0535  b80800         mov ax, 8
   FAF7:0538  0e             push cs
   FAF7:0539  50             push ax
-  FAF7:053A  9a020028fc     lcall sub_FC28_0002
-  FAF7:053F  9a2b004bfb     lcall sub_FB4B_002B
+  FAF7:053A  9a020028fc     lcall dos_exit
+  FAF7:053F  9a2b004bfb     lcall c_lib_unused_3
   FAF7:0544  8be5           mov sp, bp
   FAF7:0546  5d             pop bp
   FAF7:0547  cb             retf 
@@ -22095,9 +22495,10 @@ sub_FAF7_052B:
   FB4C8  .data 69 62 72 61 72 79 20 6e 6f 74 20 6c 6f 61 64 65  ibrary not loade
   FB4D8  .data 64 0a 00                                         d..
 
-; ---------------- sub_FB4B_002B   linear FB4DB
+; ---------------- c_lib_unused_3   linear FB4DB
+; never used
 ; called from FAF7:053F
-sub_FB4B_002B:
+c_lib_unused_3:
   FB4B:002B  55             push bp
   FB4B:002C  8bec           mov bp, sp
   FB4B:002E  b80100         mov ax, 1
@@ -22107,13 +22508,14 @@ sub_FB4B_002B:
   FB4B:0035  b80800         mov ax, 8
   FB4B:0038  0e             push cs
   FB4B:0039  50             push ax
-  FB4B:003A  9a020028fc     lcall sub_FC28_0002
+  FB4B:003A  9a020028fc     lcall dos_exit
   FB4B:003F  8be5           mov sp, bp
   FB4B:0041  5d             pop bp
   FB4B:0042  cb             retf 
   FB4F3  .data ff                                               .
 
 ; ---------------- call_main   linear FB4F4
+; C library: heap, arguments, main
 ; called from FAF7:0403
 call_main:
   FB4F:0004  55             push bp
@@ -22148,20 +22550,21 @@ call_main:
   FB4F:0071  9a750100f0     lcall main
   FB4F:0076  83c40a         add sp, 0xa
   FB4F:0079  50             push ax
-  FB4F:007A  9a040057fb     lcall sub_FB57_0004
+  FB4F:007A  9a040057fb     lcall exit
   FB4F:007F  8be5           mov sp, bp
   FB4F:0081  5d             pop bp
   FB4F:0082  cb             retf 
   FB573  .data ff                                               .
 
-; ---------------- sub_FB57_0004   linear FB574
+; ---------------- exit   linear FB574
+; C library. main never returns
 ; called from FAF7:0409, FB4F:007A
-sub_FB57_0004:
+exit:
   FB57:0004  55             push bp
   FB57:0005  8bec           mov bp, sp
   FB57:0007  56             push si
   FB57:0008  57             push di
-  FB57:0009  9a3b00ccfb     lcall sub_FBCC_003B
+  FB57:0009  9a3b00ccfb     lcall run_atexit
   FB57:000E  2bf6           sub si, si
   FB57:0010  bfca50         mov di, 0x50ca
 loc_FB57_0013:
@@ -22170,7 +22573,7 @@ loc_FB57_0013:
   FB57:0019  8bc7           mov ax, di
   FB57:001B  1e             push ds
   FB57:001C  50             push ax
-  FB57:001D  9a0c005afb     lcall sub_FB5A_000C
+  FB57:001D  9a0c005afb     lcall run_exit_list
   FB57:0022  83c404         add sp, 4
 loc_FB57_0025:
   FB57:0025  83c70c         add di, 0xc
@@ -22178,7 +22581,7 @@ loc_FB57_0025:
   FB57:0029  83fe14         cmp si, 0x14
   FB57:002C  7ce5           jl loc_FB57_0013
   FB57:002E  ff7606         push word ptr [bp + 6]
-  FB57:0031  9a6103f7fa     lcall sub_FAF7_0361
+  FB57:0031  9a6103f7fa     lcall abort_message
   FB57:0036  44             inc sp
   FB57:0037  44             inc sp
   FB57:0038  5f             pop di
@@ -22186,9 +22589,10 @@ loc_FB57_0025:
   FB57:003A  5d             pop bp
   FB57:003B  cb             retf 
 
-; ---------------- sub_FB5A_000C   linear FB5AC
+; ---------------- run_exit_list   linear FB5AC
+; C library
 ; called from FB57:001D
-sub_FB5A_000C:
+run_exit_list:
   FB5A:000C  55             push bp
   FB5A:000D  8bec           mov bp, sp
   FB5A:000F  56             push si
@@ -22204,7 +22608,7 @@ loc_FB5A_0022:
   FB5A:002A  7410           je loc_FB5A_003C
   FB5A:002C  ff7608         push word ptr [bp + 8]
   FB5A:002F  ff7606         push word ptr [bp + 6]
-  FB5A:0032  9a0400c2fb     lcall sub_FBC2_0004
+  FB5A:0032  9a0400c2fb     lcall flush_all
   FB5A:0037  83c404         add sp, 4
   FB5A:003A  8bf0           mov si, ax
 loc_FB5A_003C:
@@ -22213,7 +22617,7 @@ loc_FB5A_003C:
   FB5A:0044  7418           je loc_FB5A_005E
   FB5A:0046  26ff7708       push word ptr es:[bx + 8]
   FB5A:004A  26ff7706       push word ptr es:[bx + 6]
-  FB5A:004E  9aed0164fb     lcall sub_FB64_01ED
+  FB5A:004E  9aed0164fb     lcall free
   FB5A:0053  83c404         add sp, 4
   FB5A:0056  c45e06         les bx, ptr [bp + 6]
   FB5A:0059  2680670af7     and byte ptr es:[bx + 0xa], 0xf7
@@ -22222,7 +22626,7 @@ loc_FB5A_005E:
   FB5A:0061  268a470b       mov al, byte ptr es:[bx + 0xb]
   FB5A:0065  98             cwde 
   FB5A:0066  50             push ax
-  FB5A:0067  9a060064fb     lcall sub_FB64_0006
+  FB5A:0067  9a060064fb     lcall c_lib_ret_3
   FB5A:006C  44             inc sp
   FB5A:006D  44             inc sp
   FB5A:006E  3dffff         cmp ax, 0xffff
@@ -22248,16 +22652,17 @@ loc_FB5A_00A2:
   FB5A:00A4  cb             retf 
   FB645  .data ff                                               .
 
-; ---------------- sub_FB64_0006   linear FB646
+; ---------------- c_lib_ret_3   linear FB646
 ; called from FB5A:0067
-sub_FB64_0006:
+c_lib_ret_3:
   FB64:0006  2bc0           sub ax, ax
   FB64:0008  cb             retf 
   FB649  .data ff                                               .
 
-; ---------------- sub_FB64_000A   linear FB64A
+; ---------------- heap_lock   linear FB64A
+; C library
 ; called from FB64:00DA, FB64:0139, FB64:0155, FB64:0166, FB64:01AF, FB64:0205, FB64:0234, FB64:0247, FB64:0260, FB64:026F, FB64:028E, FB64:02A1 and 24 more
-sub_FB64_000A:
+heap_lock:
   FB64:000A  55             push bp
   FB64:000B  8bec           mov bp, sp
   FB64:000D  8b4606         mov ax, word ptr [bp + 6]
@@ -22274,9 +22679,10 @@ loc_FB64_0016:
   FB64:0028  5d             pop bp
   FB64:0029  cb             retf 
 
-; ---------------- sub_FB64_002A   linear FB66A
+; ---------------- heap_unlock   linear FB66A
+; C library
 ; called from FB64:00E3, FB64:0142, FB64:01B8, FB64:0214, FB64:033E, FB64:0368
-sub_FB64_002A:
+heap_unlock:
   FB64:002A  55             push bp
   FB64:002B  8bec           mov bp, sp
   FB64:002D  8b4606         mov ax, word ptr [bp + 6]
@@ -22300,9 +22706,10 @@ loc_FB64_0046:
   FB64:0052  5d             pop bp
   FB64:0053  cb             retf 
 
-; ---------------- sub_FB64_0054   linear FB694
+; ---------------- malloc_unused   linear FB694
+; C library, never used
 ; called from nowhere directly
-sub_FB64_0054:
+malloc_unused:
   FB64:0054  55             push bp
   FB64:0055  8bec           mov bp, sp
   FB64:0057  83ec08         sub sp, 8
@@ -22358,12 +22765,12 @@ loc_FB64_00CD:
   FB64:00D3  ff76fe         push word ptr [bp - 2]
   FB64:00D6  ff76fc         push word ptr [bp - 4]
   FB64:00D9  0e             push cs
-  FB64:00DA  e82dff         call sub_FB64_000A
+  FB64:00DA  e82dff         call heap_lock
   FB64:00DD  83c404         add sp, 4
   FB64:00E0  52             push dx
   FB64:00E1  50             push ax
   FB64:00E2  0e             push cs
-  FB64:00E3  e844ff         call sub_FB64_002A
+  FB64:00E3  e844ff         call heap_unlock
   FB64:00E6  83c404         add sp, 4
   FB64:00E9  59             pop cx
   FB64:00EA  03c1           add ax, cx
@@ -22392,12 +22799,12 @@ loc_FB64_0127:
   FB64:0132  ff76fe         push word ptr [bp - 2]
   FB64:0135  ff76fc         push word ptr [bp - 4]
   FB64:0138  0e             push cs
-  FB64:0139  e8cefe         call sub_FB64_000A
+  FB64:0139  e8cefe         call heap_lock
   FB64:013C  83c404         add sp, 4
   FB64:013F  52             push dx
   FB64:0140  50             push ax
   FB64:0141  0e             push cs
-  FB64:0142  e8e5fe         call sub_FB64_002A
+  FB64:0142  e8e5fe         call heap_unlock
   FB64:0145  83c404         add sp, 4
   FB64:0148  050600         add ax, 6
   FB64:014B  e99900         jmp loc_FB64_01E7
@@ -22405,14 +22812,14 @@ loc_FB64_014E:
   FB64:014E  ff76fe         push word ptr [bp - 2]
   FB64:0151  ff76fc         push word ptr [bp - 4]
   FB64:0154  0e             push cs
-  FB64:0155  e8b2fe         call sub_FB64_000A
+  FB64:0155  e8b2fe         call heap_lock
   FB64:0158  83c404         add sp, 4
   FB64:015B  50             push ax
   FB64:015C  52             push dx
   FB64:015D  ff36f851       push word ptr [0x51f8]
   FB64:0161  ff36f651       push word ptr [0x51f6]
   FB64:0165  0e             push cs
-  FB64:0166  e8a1fe         call sub_FB64_000A
+  FB64:0166  e8a1fe         call heap_lock
   FB64:0169  83c404         add sp, 4
   FB64:016C  59             pop cx
   FB64:016D  3bca           cmp cx, dx
@@ -22429,7 +22836,7 @@ loc_FB64_0181:
   FB64:0183  b80600         mov ax, 6
   FB64:0186  f7e7           mul di
   FB64:0188  50             push ax
-  FB64:0189  9a0400bafb     lcall sub_FBBA_0004
+  FB64:0189  9a0400bafb     lcall sbrk_unused
   FB64:018E  83c402         add sp, 2
   FB64:0191  8946fc         mov word ptr [bp - 4], ax
   FB64:0194  8956fe         mov word ptr [bp - 2], dx
@@ -22443,18 +22850,18 @@ loc_FB64_01A1:
   FB64:01A8  ff76fe         push word ptr [bp - 2]
   FB64:01AB  ff76fc         push word ptr [bp - 4]
   FB64:01AE  0e             push cs
-  FB64:01AF  e858fe         call sub_FB64_000A
+  FB64:01AF  e858fe         call heap_lock
   FB64:01B2  83c404         add sp, 4
   FB64:01B5  52             push dx
   FB64:01B6  50             push ax
   FB64:01B7  0e             push cs
-  FB64:01B8  e86ffe         call sub_FB64_002A
+  FB64:01B8  e86ffe         call heap_unlock
   FB64:01BB  83c404         add sp, 4
   FB64:01BE  050600         add ax, 6
   FB64:01C1  52             push dx
   FB64:01C2  50             push ax
   FB64:01C3  0e             push cs
-  FB64:01C4  e82600         call sub_FB64_01ED
+  FB64:01C4  e82600         call free
   FB64:01C7  83c404         add sp, 4
   FB64:01CA  c41ef651       les bx, ptr [0x51f6]
   FB64:01CE  895efc         mov word ptr [bp - 4], bx
@@ -22475,9 +22882,10 @@ loc_FB64_01E7:
   FB64:01EB  5d             pop bp
   FB64:01EC  cb             retf 
 
-; ---------------- sub_FB64_01ED   linear FB82D
+; ---------------- free   linear FB82D
+; C library, only from exit
 ; called from FB5A:004E, FB64:01C4
-sub_FB64_01ED:
+free:
   FB64:01ED  55             push bp
   FB64:01EE  8bec           mov bp, sp
   FB64:01F0  83ec10         sub sp, 0x10
@@ -22489,14 +22897,14 @@ loc_FB64_01FE:
   FB64:01FE  ff7608         push word ptr [bp + 8]
   FB64:0201  ff7606         push word ptr [bp + 6]
   FB64:0204  0e             push cs
-  FB64:0205  e802fe         call sub_FB64_000A
+  FB64:0205  e802fe         call heap_lock
   FB64:0208  83c404         add sp, 4
   FB64:020B  2d0600         sub ax, 6
   FB64:020E  83da00         sbb dx, 0
   FB64:0211  52             push dx
   FB64:0212  50             push ax
   FB64:0213  0e             push cs
-  FB64:0214  e813fe         call sub_FB64_002A
+  FB64:0214  e813fe         call heap_unlock
   FB64:0217  83c404         add sp, 4
   FB64:021A  8946fc         mov word ptr [bp - 4], ax
   FB64:021D  8956fe         mov word ptr [bp - 2], dx
@@ -22508,7 +22916,7 @@ loc_FB64_022D:
   FB64:022D  ff76fa         push word ptr [bp - 6]
   FB64:0230  ff76f8         push word ptr [bp - 8]
   FB64:0233  0e             push cs
-  FB64:0234  e8d3fd         call sub_FB64_000A
+  FB64:0234  e8d3fd         call heap_lock
   FB64:0237  83c404         add sp, 4
   FB64:023A  50             push ax
   FB64:023B  52             push dx
@@ -22516,7 +22924,7 @@ loc_FB64_022D:
   FB64:023F  26ff7702       push word ptr es:[bx + 2]
   FB64:0243  26ff37         push word ptr es:[bx]
   FB64:0246  0e             push cs
-  FB64:0247  e8c0fd         call sub_FB64_000A
+  FB64:0247  e8c0fd         call heap_lock
   FB64:024A  83c404         add sp, 4
   FB64:024D  59             pop cx
   FB64:024E  3bca           cmp cx, dx
@@ -22529,14 +22937,14 @@ loc_FB64_0259:
   FB64:0259  ff76fe         push word ptr [bp - 2]
   FB64:025C  ff76fc         push word ptr [bp - 4]
   FB64:025F  0e             push cs
-  FB64:0260  e8a7fd         call sub_FB64_000A
+  FB64:0260  e8a7fd         call heap_lock
   FB64:0263  83c404         add sp, 4
   FB64:0266  50             push ax
   FB64:0267  52             push dx
   FB64:0268  ff76fa         push word ptr [bp - 6]
   FB64:026B  ff76f8         push word ptr [bp - 8]
   FB64:026E  0e             push cs
-  FB64:026F  e898fd         call sub_FB64_000A
+  FB64:026F  e898fd         call heap_lock
   FB64:0272  83c404         add sp, 4
   FB64:0275  59             pop cx
   FB64:0276  3bca           cmp cx, dx
@@ -22552,7 +22960,7 @@ loc_FB64_0287:
   FB64:0287  ff76fe         push word ptr [bp - 2]
   FB64:028A  ff76fc         push word ptr [bp - 4]
   FB64:028D  0e             push cs
-  FB64:028E  e879fd         call sub_FB64_000A
+  FB64:028E  e879fd         call heap_lock
   FB64:0291  83c404         add sp, 4
   FB64:0294  50             push ax
   FB64:0295  52             push dx
@@ -22560,7 +22968,7 @@ loc_FB64_0287:
   FB64:0299  26ff7702       push word ptr es:[bx + 2]
   FB64:029D  26ff37         push word ptr es:[bx]
   FB64:02A0  0e             push cs
-  FB64:02A1  e866fd         call sub_FB64_000A
+  FB64:02A1  e866fd         call heap_lock
   FB64:02A4  83c404         add sp, 4
   FB64:02A7  59             pop cx
   FB64:02A8  3bca           cmp cx, dx
@@ -22579,14 +22987,14 @@ loc_FB64_02C3:
   FB64:02C3  ff76fe         push word ptr [bp - 2]
   FB64:02C6  ff76fc         push word ptr [bp - 4]
   FB64:02C9  0e             push cs
-  FB64:02CA  e83dfd         call sub_FB64_000A
+  FB64:02CA  e83dfd         call heap_lock
   FB64:02CD  83c404         add sp, 4
   FB64:02D0  50             push ax
   FB64:02D1  52             push dx
   FB64:02D2  ff76fa         push word ptr [bp - 6]
   FB64:02D5  ff76f8         push word ptr [bp - 8]
   FB64:02D8  0e             push cs
-  FB64:02D9  e82efd         call sub_FB64_000A
+  FB64:02D9  e82efd         call heap_lock
   FB64:02DC  83c404         add sp, 4
   FB64:02DF  59             pop cx
   FB64:02E0  3bca           cmp cx, dx
@@ -22602,7 +23010,7 @@ loc_FB64_02F1:
   FB64:02F1  ff76fe         push word ptr [bp - 2]
   FB64:02F4  ff76fc         push word ptr [bp - 4]
   FB64:02F7  0e             push cs
-  FB64:02F8  e80ffd         call sub_FB64_000A
+  FB64:02F8  e80ffd         call heap_lock
   FB64:02FB  83c404         add sp, 4
   FB64:02FE  50             push ax
   FB64:02FF  52             push dx
@@ -22610,7 +23018,7 @@ loc_FB64_02F1:
   FB64:0303  26ff7702       push word ptr es:[bx + 2]
   FB64:0307  26ff37         push word ptr es:[bx]
   FB64:030A  0e             push cs
-  FB64:030B  e8fcfc         call sub_FB64_000A
+  FB64:030B  e8fcfc         call heap_lock
   FB64:030E  83c404         add sp, 4
   FB64:0311  59             pop cx
   FB64:0312  3bca           cmp cx, dx
@@ -22630,12 +23038,12 @@ loc_FB64_0323:
   FB64:032E  ff76fe         push word ptr [bp - 2]
   FB64:0331  ff76fc         push word ptr [bp - 4]
   FB64:0334  0e             push cs
-  FB64:0335  e8d2fc         call sub_FB64_000A
+  FB64:0335  e8d2fc         call heap_lock
   FB64:0338  83c404         add sp, 4
   FB64:033B  52             push dx
   FB64:033C  50             push ax
   FB64:033D  0e             push cs
-  FB64:033E  e8e9fc         call sub_FB64_002A
+  FB64:033E  e8e9fc         call heap_unlock
   FB64:0341  83c404         add sp, 4
   FB64:0344  59             pop cx
   FB64:0345  03c1           add ax, cx
@@ -22648,12 +23056,12 @@ loc_FB64_0323:
   FB64:0358  ff76fa         push word ptr [bp - 6]
   FB64:035B  ff76f8         push word ptr [bp - 8]
   FB64:035E  0e             push cs
-  FB64:035F  e8a8fc         call sub_FB64_000A
+  FB64:035F  e8a8fc         call heap_lock
   FB64:0362  83c404         add sp, 4
   FB64:0365  52             push dx
   FB64:0366  50             push ax
   FB64:0367  0e             push cs
-  FB64:0368  e8bffc         call sub_FB64_002A
+  FB64:0368  e8bffc         call heap_unlock
   FB64:036B  83c404         add sp, 4
   FB64:036E  59             pop cx
   FB64:036F  03c1           add ax, cx
@@ -22662,14 +23070,14 @@ loc_FB64_0323:
   FB64:0377  ff76fe         push word ptr [bp - 2]
   FB64:037A  ff76fc         push word ptr [bp - 4]
   FB64:037D  0e             push cs
-  FB64:037E  e889fc         call sub_FB64_000A
+  FB64:037E  e889fc         call heap_lock
   FB64:0381  83c404         add sp, 4
   FB64:0384  50             push ax
   FB64:0385  52             push dx
   FB64:0386  ff76f2         push word ptr [bp - 0xe]
   FB64:0389  ff76f0         push word ptr [bp - 0x10]
   FB64:038C  0e             push cs
-  FB64:038D  e87afc         call sub_FB64_000A
+  FB64:038D  e87afc         call heap_lock
   FB64:0390  83c404         add sp, 4
   FB64:0393  59             pop cx
   FB64:0394  3bca           cmp cx, dx
@@ -22682,14 +23090,14 @@ loc_FB64_039F:
   FB64:039F  ff76f6         push word ptr [bp - 0xa]
   FB64:03A2  ff76f4         push word ptr [bp - 0xc]
   FB64:03A5  0e             push cs
-  FB64:03A6  e861fc         call sub_FB64_000A
+  FB64:03A6  e861fc         call heap_lock
   FB64:03A9  83c404         add sp, 4
   FB64:03AC  50             push ax
   FB64:03AD  52             push dx
   FB64:03AE  ff76f2         push word ptr [bp - 0xe]
   FB64:03B1  ff76f0         push word ptr [bp - 0x10]
   FB64:03B4  0e             push cs
-  FB64:03B5  e852fc         call sub_FB64_000A
+  FB64:03B5  e852fc         call heap_lock
   FB64:03B8  83c404         add sp, 4
   FB64:03BB  59             pop cx
   FB64:03BC  3bca           cmp cx, dx
@@ -22702,7 +23110,7 @@ loc_FB64_03C7:
   FB64:03C7  ff76fe         push word ptr [bp - 2]
   FB64:03CA  ff76fc         push word ptr [bp - 4]
   FB64:03CD  0e             push cs
-  FB64:03CE  e839fc         call sub_FB64_000A
+  FB64:03CE  e839fc         call heap_lock
   FB64:03D1  83c404         add sp, 4
   FB64:03D4  50             push ax
   FB64:03D5  52             push dx
@@ -22710,7 +23118,7 @@ loc_FB64_03C7:
   FB64:03D9  26ff7702       push word ptr es:[bx + 2]
   FB64:03DD  26ff37         push word ptr es:[bx]
   FB64:03E0  0e             push cs
-  FB64:03E1  e826fc         call sub_FB64_000A
+  FB64:03E1  e826fc         call heap_lock
   FB64:03E4  83c404         add sp, 4
   FB64:03E7  59             pop cx
   FB64:03E8  3bca           cmp cx, dx
@@ -22723,7 +23131,7 @@ loc_FB64_03F3:
   FB64:03F3  ff76f6         push word ptr [bp - 0xa]
   FB64:03F6  ff76f4         push word ptr [bp - 0xc]
   FB64:03F9  0e             push cs
-  FB64:03FA  e80dfc         call sub_FB64_000A
+  FB64:03FA  e80dfc         call heap_lock
   FB64:03FD  83c404         add sp, 4
   FB64:0400  50             push ax
   FB64:0401  52             push dx
@@ -22731,7 +23139,7 @@ loc_FB64_03F3:
   FB64:0405  26ff7702       push word ptr es:[bx + 2]
   FB64:0409  26ff37         push word ptr es:[bx]
   FB64:040C  0e             push cs
-  FB64:040D  e8fafb         call sub_FB64_000A
+  FB64:040D  e8fafb         call heap_lock
   FB64:0410  83c404         add sp, 4
   FB64:0413  59             pop cx
   FB64:0414  3bca           cmp cx, dx
@@ -22747,7 +23155,7 @@ loc_FB64_0427:
   FB64:0427  ff76fe         push word ptr [bp - 2]
   FB64:042A  ff76fc         push word ptr [bp - 4]
   FB64:042D  0e             push cs
-  FB64:042E  e8d9fb         call sub_FB64_000A
+  FB64:042E  e8d9fb         call heap_lock
   FB64:0431  83c404         add sp, 4
   FB64:0434  50             push ax
   FB64:0435  52             push dx
@@ -22755,7 +23163,7 @@ loc_FB64_0427:
   FB64:0439  26ff7702       push word ptr es:[bx + 2]
   FB64:043D  26ff37         push word ptr es:[bx]
   FB64:0440  0e             push cs
-  FB64:0441  e8c6fb         call sub_FB64_000A
+  FB64:0441  e8c6fb         call heap_lock
   FB64:0444  83c404         add sp, 4
   FB64:0447  59             pop cx
   FB64:0448  3bca           cmp cx, dx
@@ -22768,14 +23176,14 @@ loc_FB64_0454:
   FB64:0454  ff76fe         push word ptr [bp - 2]
   FB64:0457  ff76fc         push word ptr [bp - 4]
   FB64:045A  0e             push cs
-  FB64:045B  e8acfb         call sub_FB64_000A
+  FB64:045B  e8acfb         call heap_lock
   FB64:045E  83c404         add sp, 4
   FB64:0461  50             push ax
   FB64:0462  52             push dx
   FB64:0463  ff76fa         push word ptr [bp - 6]
   FB64:0466  ff76f8         push word ptr [bp - 8]
   FB64:0469  0e             push cs
-  FB64:046A  e89dfb         call sub_FB64_000A
+  FB64:046A  e89dfb         call heap_lock
   FB64:046D  83c404         add sp, 4
   FB64:0470  59             pop cx
   FB64:0471  3bca           cmp cx, dx
@@ -22788,14 +23196,14 @@ loc_FB64_047C:
   FB64:047C  ff76f6         push word ptr [bp - 0xa]
   FB64:047F  ff76f4         push word ptr [bp - 0xc]
   FB64:0482  0e             push cs
-  FB64:0483  e884fb         call sub_FB64_000A
+  FB64:0483  e884fb         call heap_lock
   FB64:0486  83c404         add sp, 4
   FB64:0489  50             push ax
   FB64:048A  52             push dx
   FB64:048B  ff76f2         push word ptr [bp - 0xe]
   FB64:048E  ff76f0         push word ptr [bp - 0x10]
   FB64:0491  0e             push cs
-  FB64:0492  e875fb         call sub_FB64_000A
+  FB64:0492  e875fb         call heap_lock
   FB64:0495  83c404         add sp, 4
   FB64:0498  59             pop cx
   FB64:0499  3bca           cmp cx, dx
@@ -22811,7 +23219,7 @@ loc_FB64_04AA:
   FB64:04AA  ff76f6         push word ptr [bp - 0xa]
   FB64:04AD  ff76f4         push word ptr [bp - 0xc]
   FB64:04B0  0e             push cs
-  FB64:04B1  e856fb         call sub_FB64_000A
+  FB64:04B1  e856fb         call heap_lock
   FB64:04B4  83c404         add sp, 4
   FB64:04B7  50             push ax
   FB64:04B8  52             push dx
@@ -22819,7 +23227,7 @@ loc_FB64_04AA:
   FB64:04BC  26ff7702       push word ptr es:[bx + 2]
   FB64:04C0  26ff37         push word ptr es:[bx]
   FB64:04C3  0e             push cs
-  FB64:04C4  e843fb         call sub_FB64_000A
+  FB64:04C4  e843fb         call heap_lock
   FB64:04C7  83c404         add sp, 4
   FB64:04CA  59             pop cx
   FB64:04CB  3bca           cmp cx, dx
@@ -22846,14 +23254,14 @@ loc_FB64_04F0:
   FB64:0501  ff76f2         push word ptr [bp - 0xe]
   FB64:0504  ff76f0         push word ptr [bp - 0x10]
   FB64:0507  0e             push cs
-  FB64:0508  e8fffa         call sub_FB64_000A
+  FB64:0508  e8fffa         call heap_lock
   FB64:050B  83c404         add sp, 4
   FB64:050E  50             push ax
   FB64:050F  52             push dx
   FB64:0510  ff76fe         push word ptr [bp - 2]
   FB64:0513  ff76fc         push word ptr [bp - 4]
   FB64:0516  0e             push cs
-  FB64:0517  e8f0fa         call sub_FB64_000A
+  FB64:0517  e8f0fa         call heap_lock
   FB64:051A  83c404         add sp, 4
   FB64:051D  59             pop cx
   FB64:051E  3bca           cmp cx, dx
@@ -22887,9 +23295,10 @@ loc_FB64_055F:
   FB64:0562  cb             retf 
   FBBA3  .data ff                                               .
 
-; ---------------- sub_FBBA_0004   linear FBBA4
+; ---------------- sbrk_unused   linear FBBA4
+; C library
 ; called from FB64:0189
-sub_FBBA_0004:
+sbrk_unused:
   FBBA:0004  55             push bp
   FBBA:0005  8bec           mov bp, sp
   FBBA:0007  83ec04         sub sp, 4
@@ -22943,9 +23352,10 @@ loc_FBBA_007E:
   FBBA:0082  cb             retf 
   FBC23  .data ff                                               .
 
-; ---------------- sub_FBC2_0004   linear FBC24
+; ---------------- flush_all   linear FBC24
+; C library
 ; called from FB5A:0032
-sub_FBC2_0004:
+flush_all:
   FBC2:0004  55             push bp
   FBC2:0005  8bec           mov bp, sp
   FBC2:0007  56             push si
@@ -22980,7 +23390,7 @@ sub_FBC2_0004:
   FBC2:0061  268a470b       mov al, byte ptr es:[bx + 0xb]
   FBC2:0065  98             cwde 
   FBC2:0066  50             push ax
-  FBC2:0067  9a0400cafb     lcall sub_FBCA_0004
+  FBC2:0067  9a0400cafb     lcall restore_vectors
   FBC2:006C  83c408         add sp, 8
   FBC2:006F  3bc6           cmp ax, si
   FBC2:0071  740c           je loc_FBC2_007F
@@ -22992,9 +23402,10 @@ sub_FBC2_0004:
   FBC2:0082  5d             pop bp
   FBC2:0083  cb             retf 
 
-; ---------------- sub_FBCA_0004   linear FBCA4
+; ---------------- restore_vectors   linear FBCA4
+; C library
 ; called from FBC2:0067, FC28:0012
-sub_FBCA_0004:
+restore_vectors:
   FBCA:0004  55             push bp
   FBCA:0005  8bec           mov bp, sp
   FBCA:0007  1e             push ds
@@ -23021,9 +23432,10 @@ loc_FBCA_0027:
   FBCA:002C  5d             pop bp
   FBCA:002D  cb             retf 
 
-; ---------------- sub_FBCA_002E   linear FBCCE
+; ---------------- atexit_unused   linear FBCCE
+; C library, never used
 ; called from nowhere directly
-sub_FBCA_002E:
+atexit_unused:
   FBCA:002E  55             push bp
   FBCA:002F  8bec           mov bp, sp
   FBCA:0031  833eac5020     cmp word ptr [0x50ac], 0x20
@@ -23044,9 +23456,10 @@ loc_FBCA_003D:
   FBCA:0059  5d             pop bp
   FBCA:005A  cb             retf 
 
-; ---------------- sub_FBCC_003B   linear FBCFB
+; ---------------- run_atexit   linear FBCFB
+; C library
 ; called from FB57:0009
-sub_FBCC_003B:
+run_atexit:
   FBCC:003B  55             push bp
   FBCC:003C  8bec           mov bp, sp
   FBCC:003E  eb10           jmp loc_FBCC_0050
@@ -23064,6 +23477,7 @@ loc_FBCC_0050:
   FBD19  .data ff                                               .
 
 ; ---------------- copy_initial_data   linear FBD1A
+; C library: copies the start values of the data segment from ROM
 ; called from FAF7:0379
 copy_initial_data:
   FBD1:000A  55             push bp
@@ -23072,7 +23486,7 @@ copy_initial_data:
   FBD1:0010  56             push si
   FBD1:0011  57             push di
   FBD1:0012  c646ef01       mov byte ptr [bp - 0x11], 1
-  FBD1:0016  9abf04f7fa     lcall sub_FAF7_04BF
+  FBD1:0016  9abf04f7fa     lcall c_lib_ret_2
   FBD1:001B  8946f0         mov word ptr [bp - 0x10], ax
   FBD1:001E  8956f2         mov word ptr [bp - 0xe], dx
   FBD1:0021  c45ef0         les bx, ptr [bp - 0x10]
@@ -23097,7 +23511,7 @@ loc_FBD1_003B:
   FBD1:0049  50             push ax
   FBD1:004A  ff76fc         push word ptr [bp - 4]
   FBD1:004D  ff76fa         push word ptr [bp - 6]
-  FBD1:0050  e84b03         call sub_FBD1_039E
+  FBD1:0050  e84b03         call stdio_init
   FBD1:0053  83c410         add sp, 0x10
   FBD1:0056  8946fa         mov word ptr [bp - 6], ax
   FBD1:0059  8956fc         mov word ptr [bp - 4], dx
@@ -23115,7 +23529,7 @@ loc_FBD1_0074:
   FBD1:0074  ff76f8         push word ptr [bp - 8]
   FBD1:0077  ff76f6         push word ptr [bp - 0xa]
   FBD1:007A  ff76f4         push word ptr [bp - 0xc]
-  FBD1:007D  e83400         call sub_FBD1_00B4
+  FBD1:007D  e83400         call set_arguments
   FBD1:0080  83c406         add sp, 6
   FBD1:0083  eb25           jmp loc_FBD1_00AA
 loc_FBD1_0085:
@@ -23125,7 +23539,7 @@ loc_FBD1_0085:
   FBD1:008A  ff76f8         push word ptr [bp - 8]
   FBD1:008D  ff76f6         push word ptr [bp - 0xa]
   FBD1:0090  ff76f4         push word ptr [bp - 0xc]
-  FBD1:0093  e86b00         call sub_FBD1_0101
+  FBD1:0093  e86b00         call set_environment
   FBD1:0096  83c40a         add sp, 0xa
   FBD1:0099  eb0f           jmp loc_FBD1_00AA
 loc_FBD1_009B:
@@ -23134,7 +23548,7 @@ loc_FBD1_009B:
 loc_FBD1_009F:
   FBD1:009F  b80100         mov ax, 1
   FBD1:00A2  50             push ax
-  FBD1:00A3  9a6103f7fa     lcall sub_FAF7_0361
+  FBD1:00A3  9a6103f7fa     lcall abort_message
   FBD1:00A8  44             inc sp
   FBD1:00A9  44             inc sp
 loc_FBD1_00AA:
@@ -23147,9 +23561,10 @@ loc_FBD1_00AE:
   FBD1:00B2  5d             pop bp
   FBD1:00B3  cb             retf 
 
-; ---------------- sub_FBD1_00B4   linear FBDC4
+; ---------------- set_arguments   linear FBDC4
+; C library
 ; called from FBD1:007D
-sub_FBD1_00B4:
+set_arguments:
   FBD1:00B4  55             push bp
   FBD1:00B5  8bec           mov bp, sp
   FBD1:00B7  4c             dec sp
@@ -23179,16 +23594,17 @@ sub_FBD1_00B4:
   FBD1:00EF  56             push si
   FBD1:00F0  ff7606         push word ptr [bp + 6]
   FBD1:00F3  ff7604         push word ptr [bp + 4]
-  FBD1:00F6  e85a02         call sub_FBD1_0353
+  FBD1:00F6  e85a02         call fatal_error
   FBD1:00F9  83c40c         add sp, 0xc
   FBD1:00FC  5e             pop si
   FBD1:00FD  8be5           mov sp, bp
   FBD1:00FF  5d             pop bp
   FBD1:0100  c3             ret 
 
-; ---------------- sub_FBD1_0101   linear FBE11
+; ---------------- set_environment   linear FBE11
+; C library
 ; called from FBD1:0093
-sub_FBD1_0101:
+set_environment:
   FBD1:0101  55             push bp
   FBD1:0102  8bec           mov bp, sp
   FBD1:0104  83ec06         sub sp, 6
@@ -23216,7 +23632,7 @@ sub_FBD1_0101:
   FBD1:013C  56             push si
   FBD1:013D  ff7606         push word ptr [bp + 6]
   FBD1:0140  ff7604         push word ptr [bp + 4]
-  FBD1:0143  e8ae00         call sub_FBD1_01F4
+  FBD1:0143  e8ae00         call parse_environment
   FBD1:0146  83c40e         add sp, 0xe
   FBD1:0149  8946fa         mov word ptr [bp - 6], ax
   FBD1:014C  8956fc         mov word ptr [bp - 4], dx
@@ -23225,19 +23641,20 @@ sub_FBD1_0101:
   FBD1:0152  5d             pop bp
   FBD1:0153  c3             ret 
 
-; ---------------- sub_FBD1_0154   linear FBE64
+; ---------------- null_check   linear FBE64
+; C library: warns when address 0 was written
 ; called from FBD1:03E2
-sub_FBD1_0154:
+null_check:
   FBD1:0154  55             push bp
   FBD1:0155  8bec           mov bp, sp
   FBD1:0157  83ec08         sub sp, 8
   FBD1:015A  56             push si
-  FBD1:015B  9ab704f7fa     lcall sub_FAF7_04B7
+  FBD1:015B  9ab704f7fa     lcall c_lib_ret_1
   FBD1:0160  3d0300         cmp ax, 3
   FBD1:0163  740b           je loc_FBD1_0170
   FBD1:0165  b80100         mov ax, 1
   FBD1:0168  50             push ax
-  FBD1:0169  9a6103f7fa     lcall sub_FAF7_0361
+  FBD1:0169  9a6103f7fa     lcall abort_message
   FBD1:016E  44             inc sp
   FBD1:016F  44             inc sp
 loc_FBD1_0170:
@@ -23262,13 +23679,13 @@ loc_FBD1_0170:
   FBD1:019B  50             push ax
   FBD1:019C  ff7606         push word ptr [bp + 6]
   FBD1:019F  ff7604         push word ptr [bp + 4]
-  FBD1:01A2  e81203         call sub_FBD1_04B7
+  FBD1:01A2  e81203         call find_message
   FBD1:01A5  8d46f8         lea ax, [bp - 8]
   FBD1:01A8  16             push ss
   FBD1:01A9  50             push ax
   FBD1:01AA  ff76fc         push word ptr [bp - 4]
   FBD1:01AD  ff76fe         push word ptr [bp - 2]
-  FBD1:01B0  e82803         call sub_FBD1_04DB
+  FBD1:01B0  e82803         call c_lib_write
   FBD1:01B3  8bc6           mov ax, si
   FBD1:01B5  2bd2           sub dx, dx
   FBD1:01B7  0146f8         add word ptr [bp - 8], ax
@@ -23283,7 +23700,7 @@ loc_FBD1_0170:
   FBD1:01CA  50             push ax
   FBD1:01CB  ff76fa         push word ptr [bp - 6]
   FBD1:01CE  ff76f8         push word ptr [bp - 8]
-  FBD1:01D1  e82f03         call sub_FBD1_0503
+  FBD1:01D1  e82f03         call c_lib_putch
   FBD1:01D4  b80100         mov ax, 1
   FBD1:01D7  50             push ax
   FBD1:01D8  8d4604         lea ax, [bp + 4]
@@ -23291,7 +23708,7 @@ loc_FBD1_0170:
   FBD1:01DC  50             push ax
   FBD1:01DD  ff76fc         push word ptr [bp - 4]
   FBD1:01E0  ff76fe         push word ptr [bp - 2]
-  FBD1:01E3  e88202         call sub_FBD1_0468
+  FBD1:01E3  e88202         call print_error
   FBD1:01E6  83c42e         add sp, 0x2e
   FBD1:01E9  8b4604         mov ax, word ptr [bp + 4]
   FBD1:01EC  8b5606         mov dx, word ptr [bp + 6]
@@ -23300,9 +23717,10 @@ loc_FBD1_0170:
   FBD1:01F2  5d             pop bp
   FBD1:01F3  c3             ret 
 
-; ---------------- sub_FBD1_01F4   linear FBF04
+; ---------------- parse_environment   linear FBF04
+; C library
 ; called from FBD1:0143, FBD1:02FA
-sub_FBD1_01F4:
+parse_environment:
   FBD1:01F4  55             push bp
   FBD1:01F5  8bec           mov bp, sp
   FBD1:01F7  83ec0c         sub sp, 0xc
@@ -23368,7 +23786,7 @@ loc_FBD1_0283:
   FBD1:0297  b8fe51         mov ax, 0x51fe
   FBD1:029A  1e             push ds
   FBD1:029B  50             push ax
-  FBD1:029C  e8b400         call sub_FBD1_0353
+  FBD1:029C  e8b400         call fatal_error
   FBD1:029F  83c40c         add sp, 0xc
   FBD1:02A2  c706fc510000   mov word ptr [0x51fc], 0
   FBD1:02A8  c7061252fe51   mov word ptr [0x5212], 0x51fe
@@ -23402,7 +23820,7 @@ loc_FBD1_02E5:
   FBD1:02F1  ff7608         push word ptr [bp + 8]
   FBD1:02F4  ff76fe         push word ptr [bp - 2]
   FBD1:02F7  ff76fc         push word ptr [bp - 4]
-  FBD1:02FA  e8f7fe         call sub_FBD1_01F4
+  FBD1:02FA  e8f7fe         call parse_environment
   FBD1:02FD  83c40e         add sp, 0xe
   FBD1:0300  8946fc         mov word ptr [bp - 4], ax
   FBD1:0303  8956fe         mov word ptr [bp - 2], dx
@@ -23426,7 +23844,7 @@ loc_FBD1_0318:
   FBD1:032C  b8fe51         mov ax, 0x51fe
   FBD1:032F  1e             push ds
   FBD1:0330  50             push ax
-  FBD1:0331  e81f00         call sub_FBD1_0353
+  FBD1:0331  e81f00         call fatal_error
   FBD1:0334  83c40c         add sp, 0xc
   FBD1:0337  c706fc510000   mov word ptr [0x51fc], 0
   FBD1:033D  c7061252fe51   mov word ptr [0x5212], 0x51fe
@@ -23440,9 +23858,10 @@ loc_FBD1_0347:
   FBD1:0351  5d             pop bp
   FBD1:0352  c3             ret 
 
-; ---------------- sub_FBD1_0353   linear FC063
+; ---------------- fatal_error   linear FC063
+; C library
 ; called from FBD1:00F6, FBD1:029C, FBD1:0331
-sub_FBD1_0353:
+fatal_error:
   FBD1:0353  55             push bp
   FBD1:0354  8bec           mov bp, sp
   FBD1:0356  83ec04         sub sp, 4
@@ -23461,13 +23880,13 @@ sub_FBD1_0353:
   FBD1:0371  50             push ax
   FBD1:0372  ff7606         push word ptr [bp + 6]
   FBD1:0375  ff7604         push word ptr [bp + 4]
-  FBD1:0378  e83c01         call sub_FBD1_04B7
+  FBD1:0378  e83c01         call find_message
   FBD1:037B  57             push di
   FBD1:037C  56             push si
   FBD1:037D  ff7608         push word ptr [bp + 8]
   FBD1:0380  ff76fc         push word ptr [bp - 4]
   FBD1:0383  ff76fe         push word ptr [bp - 2]
-  FBD1:0386  9a9604f7fa     lcall sub_FAF7_0496
+  FBD1:0386  9a9604f7fa     lcall write_message
   FBD1:038B  83c418         add sp, 0x18
   FBD1:038E  8bc6           mov ax, si
   FBD1:0390  03c7           add ax, di
@@ -23479,9 +23898,10 @@ sub_FBD1_0353:
   FBD1:039C  5d             pop bp
   FBD1:039D  c3             ret 
 
-; ---------------- sub_FBD1_039E   linear FC0AE
+; ---------------- stdio_init   linear FC0AE
+; C library
 ; called from FBD1:0050
-sub_FBD1_039E:
+stdio_init:
   FBD1:039E  55             push bp
   FBD1:039F  8bec           mov bp, sp
   FBD1:03A1  83ec04         sub sp, 4
@@ -23509,7 +23929,7 @@ loc_FBD1_03D3:
   FBD1:03DA  7512           jne loc_FBD1_03EE
   FBD1:03DC  ff7606         push word ptr [bp + 6]
   FBD1:03DF  ff7604         push word ptr [bp + 4]
-  FBD1:03E2  e86ffd         call sub_FBD1_0154
+  FBD1:03E2  e86ffd         call null_check
   FBD1:03E5  83c404         add sp, 4
   FBD1:03E8  894604         mov word ptr [bp + 4], ax
   FBD1:03EB  895606         mov word ptr [bp + 6], dx
@@ -23565,9 +23985,10 @@ loc_FBD1_045C:
   FBD1:0466  5d             pop bp
   FBD1:0467  c3             ret 
 
-; ---------------- sub_FBD1_0468   linear FC178
+; ---------------- print_error   linear FC178
+; C library
 ; called from FBD1:01E3
-sub_FBD1_0468:
+print_error:
   FBD1:0468  55             push bp
   FBD1:0469  8bec           mov bp, sp
   FBD1:046B  56             push si
@@ -23606,7 +24027,7 @@ loc_FBD1_049C:
 loc_FBD1_04A8:
   FBD1:04A8  b80100         mov ax, 1
   FBD1:04AB  50             push ax
-  FBD1:04AC  9a6103f7fa     lcall sub_FAF7_0361
+  FBD1:04AC  9a6103f7fa     lcall abort_message
   FBD1:04B1  44             inc sp
   FBD1:04B2  44             inc sp
 loc_FBD1_04B3:
@@ -23615,9 +24036,10 @@ loc_FBD1_04B3:
   FBD1:04B5  5d             pop bp
   FBD1:04B6  c3             ret 
 
-; ---------------- sub_FBD1_04B7   linear FC1C7
+; ---------------- find_message   linear FC1C7
+; C library
 ; called from FBD1:01A2, FBD1:0378
-sub_FBD1_04B7:
+find_message:
   FBD1:04B7  55             push bp
   FBD1:04B8  8bec           mov bp, sp
   FBD1:04BA  837e1000       cmp word ptr [bp + 0x10], 0
@@ -23636,9 +24058,10 @@ loc_FBD1_04CD:
   FBD1:04D9  5d             pop bp
   FBD1:04DA  c3             ret 
 
-; ---------------- sub_FBD1_04DB   linear FC1EB
+; ---------------- c_lib_write   linear FC1EB
+; C library
 ; called from FBD1:01B0
-sub_FBD1_04DB:
+c_lib_write:
   FBD1:04DB  55             push bp
   FBD1:04DC  8bec           mov bp, sp
   FBD1:04DE  8b4606         mov ax, word ptr [bp + 6]
@@ -23662,9 +24085,10 @@ loc_FBD1_04EB:
   FBD1:0501  5d             pop bp
   FBD1:0502  c3             ret 
 
-; ---------------- sub_FBD1_0503   linear FC213
+; ---------------- c_lib_putch   linear FC213
+; C library
 ; called from FBD1:01D1
-sub_FBD1_0503:
+c_lib_putch:
   FBD1:0503  55             push bp
   FBD1:0504  8bec           mov bp, sp
   FBD1:0506  837e1000       cmp word ptr [bp + 0x10], 0
@@ -23699,13 +24123,14 @@ loc_FBD1_052F:
   FBD1:054C  5d             pop bp
   FBD1:054D  c3             ret 
 
-; ---------------- sub_FBD1_054E   linear FC25E
+; ---------------- c_lib_unused_4   linear FC25E
+; never used
 ; called from nowhere directly
-sub_FBD1_054E:
+c_lib_unused_4:
   FBD1:054E  55             push bp
   FBD1:054F  8bec           mov bp, sp
   FBD1:0551  56             push si
-  FBD1:0552  9ab704f7fa     lcall sub_FAF7_04B7
+  FBD1:0552  9ab704f7fa     lcall c_lib_ret_1
   FBD1:0557  8bf0           mov si, ax
   FBD1:0559  83fe01         cmp si, 1
   FBD1:055C  740a           je loc_FBD1_0568
@@ -23721,9 +24146,10 @@ loc_FBD1_0568:
   FBD1:0570  c3             ret 
   FC281  .data ff                                               .
 
-; ---------------- sub_FC28_0002   linear FC282
+; ---------------- dos_exit   linear FC282
+; C library
 ; called from FAF7:0415, FAF7:048D, FAF7:053A, FB4B:003A
-sub_FC28_0002:
+dos_exit:
   FC28:0002  55             push bp
   FC28:0003  8bec           mov bp, sp
   FC28:0005  ff760a         push word ptr [bp + 0xa]
@@ -23731,13 +24157,13 @@ sub_FC28_0002:
   FC28:000B  ff7606         push word ptr [bp + 6]
   FC28:000E  b80200         mov ax, 2
   FC28:0011  50             push ax
-  FC28:0012  9a0400cafb     lcall sub_FBCA_0004
+  FC28:0012  9a0400cafb     lcall restore_vectors
   FC28:0017  83c408         add sp, 8
   FC28:001A  837e0c00       cmp word ptr [bp + 0xc], 0
   FC28:001E  7409           je loc_FC28_0029
   FC28:0020  b80100         mov ax, 1
   FC28:0023  50             push ax
-  FC28:0024  9a6103f7fa     lcall sub_FAF7_0361
+  FC28:0024  9a6103f7fa     lcall abort_message
 loc_FC28_0029:
   FC28:0029  8be5           mov sp, bp
   FC28:002B  5d             pop bp

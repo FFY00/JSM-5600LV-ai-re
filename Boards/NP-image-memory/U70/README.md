@@ -68,7 +68,7 @@ The program contains the text tables known from V1.32. Addresses are positions i
 | Micron values, 1mm to 50nm, µ as code 12 | FD48F | All 14 identical |
 | Micron marker lengths, codes 00–07 | FD4FD | All 20 identical |
 
-So this machine draws its micron marker from codes 00–07. How V3.14 writes to the character RAM has not been traced here. The routine addresses on the U66 page are V1.32 only.
+So this machine draws its micron marker from codes 00–07. **V3.14 writes a character** to bank 9D at row × 64 + column. Bit 7 of the code makes it inverse. It keeps a copy of the text in its own memory. *[F: F545B, F54A4, F54F8, F558B; cleared by F4FD8 and F562A]* All of it is in the [routine list](../FIS-V3.14/5-routines.md). The routine addresses on the U66 page are V1.32 only.
 
 ## What a fault looks like
 

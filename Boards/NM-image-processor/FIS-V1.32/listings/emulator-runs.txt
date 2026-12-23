@@ -124,6 +124,51 @@ test picture: 0 000102030405060708090a0b0c0d0e0f
 60 Hz mode 12: 218=01 216=55
 60 Hz mode 13: 218=21 216=9E
 
+## image_addresses
+before: 218=01
+E8 start              00000: status 0,    16 bytes, right: True,   4 ms, 218 meanwhile 09 01
+E8 odd address        00005: status 0,     7 bytes, right: True,   4 ms, 218 meanwhile 09 01
+E8 over 64 KB         0FFF0: status 0,    32 bytes, right: True,   4 ms, 218 meanwhile 09 01
+E8 over 256 KB        3FFF0: status 0,    32 bytes, right: True,   4 ms, 218 meanwhile 09 01
+E8 length 0           20000: status 0, 65536 bytes, right: True,   4 ms, 218 meanwhile 09 01
+E8 64 KB over 256 KB  38000: status 0, 65536 bytes, right: True,   4 ms, 218 meanwhile 09 01
+byte 1 changed by 1: 4 bytes from address 000000
+byte 2 changed by 1: 4 bytes from address 000000
+byte 3 changed by 1: 4 bytes from address 010000
+byte 4 changed by 1: 4 bytes from address 000100
+byte 5 changed by 1: starts one byte later: True
+byte 6 changed by 1: 4 bytes from address 000000
+byte 7 changed by 1: 260 bytes from address 000000
+byte 8 changed by 8: 12 bytes from address 000000
+byte 9 changed by 1: 4 bytes from address 000000
+after reading: 218=01
+EA over 256 KB: status 0, right: True, afterwards 218=09
+after C2 01 00: 218=01
+
+## test_pictures
+D2 0:  222 ms, 257 of 307200 pixels are not x mod 256, first at line 409 column 383, 218=09
+D2 1:  777 ms, 2564 of 1228800 pixels are not x mod 256, first at line 204 column 1023, 218=09
+D2 2: 2873 ms, 19474 of 4915200 pixels are not x mod 256, first at line 102 column 1023, 218=09
+D3 bank 2 with 55: 1696 ms, filled: 00000-07FFF 10000-17FFF 20000-27FFF 30000-37FFF | untouched: 08000-0FFFF 18000-1FFFF 28000-2FFFF 38000-3FFFF 218=09
+
+## averaging_table
+after the start: result = new value for all 65536 pairs: True
+E0 half 0: status 0, 65536 bytes taken, 1 ms
+E0 half 1: status 0, 65536 bytes taken, 4 ms
+table for 4 pictures arrived: first 64 KB in bank 1E: True, second in 1F: True 218=01
+
+## odd_lengths
+C0 length 0    status None, read 0, took 0 | bus: no messages | still answers: False
+C0 length 1    status 0, read 0, took 1 | bus: no messages | still answers: True
+C0 length 40   status 0, read 0, took 40 | bus: 0.07 s FIS sends 000000000000000000000000000000000000000000000000000000000000000000000000000000 | still answers: True
+C3 length 0    status None, read 0, took 0 | bus: no messages | still answers: False
+C3 unknown 77  status 0, read 0, took 4 | bus: no messages | still answers: True
+C2 unknown 55  status 0, read 0, took 0 | bus: no messages | still answers: True
+C2 mode 99     status 0, read 0, took 0 | bus: no messages | still answers: True
+D0 4 bytes     status 0, read 4, took 0 | bus: no messages | still answers: True
+12 5 bytes     status 0, read 5, took 0 | bus: no messages | still answers: True
+unknown 1B     status 0, read 0, took 0 | bus: no messages | still answers: True
+
 ## abort
 waiting at F28A7
 bus bytes in 0.5 s: 108 | value of 50 taken in: False
@@ -131,6 +176,29 @@ after a SCSI bus reset: F28A4, inquiry: None
 
 ## np_not_ready
 waiting at F6131, bytes sent on the bus: 0, inquiry: None
+
+## too_long
+C0 with  131 bytes: status 8, still answers: True
+C0 with  200 bytes: status 8, still answers: True
+C0 with  255 bytes: status 8, still answers: True
+C3 with   64 bytes: status 0, still answers: True
+C3 with   70 bytes: status none, the program runs into nonsense and stops
+C3 with  100 bytes: status None, still answers: False
+C3 with  255 bytes: status None, still answers: False
+DD with   10 bytes: status 0, still answers: True
+DD with  100 bytes: status 0, still answers: True
+
+## cursor
+C3 05 01, position 100: 21E=100 (right)
+C3 05 01, position 255: 21E=255 (right)
+C3 05 01, position 256: 21E=0 (WRONG)
+C3 05 01, position 319: 21E=63 (WRONG)
+C3 05 02, position 100: 21C=100 (right)
+C3 05 02, position 255: 21C=255 (right)
+C3 05 02, position 256: 21C=0 (WRONG)
+C3 05 02, position 319: 21C=63 (WRONG)
+C3 05 03, position 100: 214=100 (right)
+C3 05 04, position 100: 212=100 (right)
 
 ## h8_refused (real HT programs)
 V1.18, nothing      0 ms after the message: message f1 08 ef 24 01 01 08 99 10 26 0c, then 00 20 00; next turn: 20 00 20 00

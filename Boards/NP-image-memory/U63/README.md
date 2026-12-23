@@ -97,7 +97,7 @@ The CPU routine at F68DA sets the scan mode, a command from 0 to 13. It writes a
 | 11 | 3 | 0B (0F) | 1920 lines | 2 |
 | 6 | 4 | 9A (9E) | 960 lines, 2 per row | 1 |
 
-What each command is used for is in the [FIS V1.32 list](../../NM-image-processor/FIS-V1.32/4-firmware.md#scan-modes). Command 6 is the photo of a frozen 640 x 480 picture. The low digit of port 216 gives the line count in every row: 0 = 240, C, 1 or 5 = 480, A or E = 960, B or F = 1920. *[F]*
+What each command is used for is in the [FIS V1.32 list](../../NM-image-processor/FIS-V1.32/4-firmware.md#scan-modes). Command 6 is the photo of a frozen 640 x 480 picture. The low digit of port 216 gives the line count in every row: 0 = 240, C, 1 or 5 = 480, A, E, 2 or 6 = 960, B or F = 1920. The lowest two bits are 01, 10 and 11 for 480, 960 and 1920. *[F]*
 
 The five 218 codes are exactly the five banks that are filled in U55/U81. Each needs a U63/U64 bank with the same first line and line count, which leaves only the choice in the last column. The bank numbers differ, so the 218 code cannot drive U63/U64 directly.
 
@@ -108,7 +108,7 @@ pin 15 = p4 or (p9 and p1)          would be A13
 pin 16 = p4 or (p9 and not p1)      would be A12
 ```
 
-With p9 = port 216 bit 1 (960 lines or more), p1 = port 216 bit 0 and p4 = "240 lines", this gives the needed bank for every command and both port 216 values. *[I]* The match is not unique: p1 could also be port 218 bit 6, and GALs U1, V37 and NM U26 can be made to fit with other pin assignments. V35 is preferred because it needs the simplest one. Only a continuity check can prove it. p4 could be decoded from the low digit of port 216, which is 0 only for 240 lines. *[I]*
+With p9 = port 216 bit 1 (960 lines or more), p1 = port 216 bit 0 and p4 = "240 lines", this gives the needed bank for every command and both port 216 values. *[I]* The match is not unique: p1 could also be port 218 bit 6, and GALs U1, V37 and NM U26 can be made to fit with other pin assignments. V35 is preferred because it needs the simplest one, and because its neighbour V44 takes the same two bits of port 216 on the same pins 9 and 1 *[[GALs](../GALs/README.md#scan-lines-v44)]*. p4 can simply be **bit 7 of port 218**, which is 1 for every 240-line scan. *[F; I]* Only a continuity check can prove it.
 
 No CPU access to this table was found, and no check of its contents. **A bad chip would therefore give a bad picture and no error message.** *[I]*
 
@@ -154,7 +154,7 @@ It lists the first wrong entries by bank and line. Add `--out FOLDER` to redraw 
 | Do the outputs load U45–U49? | Power off, check continuity from U63 and U64 pins 11–13 and 15–19 to pins 3–6 of those counters |
 | Does GAL V35 select the bank? | Power off, continuity from V35 pin 16 to U63 pin 2 (A12), and V35 pin 15 to U63 pin 26 (A13). If not, try U1 and V37 |
 | Is bank 2 used on this machine? | Only with the MP-65270 option, a software release. Look for 2560 x 1920 in the list for scan 4 (Setup, Frame Store). In software 5.26 it is the line `EIM=ON` in `sem.ini` |
-| Are the lines that share a row averaged, or does the last one win? MP-65270 says averaged. The simulation keeps the last one | Compare the live and saved image of a fine horizontal pattern in SCAN4 |
+| Are the lines that share a row averaged, or does the last one win? The MP-65270 manual says averaged. V35 pins 14, 17 and 18 look like a gate that passes 1 of 2 × 2 pixels at 960 lines and 1 of 4 × 4 at 1920, which would mean skipped *[[GALs](../GALs/README.md#live-picture-format-v35)]*. The simulation keeps the last one | Compare the live and saved image of a fine horizontal pattern in SCAN4 |
 | Is the memory written outside the active lines? Those entries point to the first row | Scope the video memory write pulse during vertical blanking |
 
 ## Files

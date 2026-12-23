@@ -189,8 +189,54 @@ def abort_waiting():
         r = m.scsi([0x12, 0, 0, 0, 36, 0], wait=1_000_000); P('  inquiry %d: status %s, %d bytes' % (k + 1, r[0], len(r[1])))
 
 
+def port_log(m, c, d=b''):
+    """One command, and what it writes to the image ports."""
+    m.io, m.trace = [], True; r = m.scsi(c, d, wait=60_000_000); m.trace = False
+    return r, ' '.join('%X=%02X' % (p, v) for _, p, v in m.io if 0x210 <= p <= 0x21E or p == 0x160)
+def frame(m, n=1):
+    for _ in range(n): m.vblank(); m.run(33_000)
+def table_name(m):
+    t = table(m); q = lambda o, n: t[(o << 8 | n) * 2]; p = [(o, n) for o in range(0, 256, 5) for n in range(0, 256, 5)]
+    return 'new picture' if all(q(*x) == x[1] for x in p) else 'hold' if all(q(*x) == x[0] for x in p) else 'other'
+def pc_scan_and_freeze():
+    """The commands of software 5.26 for a scan and a freeze (SEM32 10019B06, 1001A0B4), with the picture end in between."""
+    m = up(); C3 = lambda *b: ([0xC3, 0, 0, 0, len(b), 0], bytes(b))
+    scan = [('no report at the picture end', *C3(8, 0)), ('scan off', *C3(7, 0)), ('live picture on', *C3(6, 1)), ('memory open', [0xC2, 1, 0, 0, 0, 0]), ('mode 2', [0xC2, 0, 0, 0, 2, 0]), ('scan on', *C3(7, 1)),
+            ('scan off', *C3(7, 0)), ('scan on again', *C3(7, 1)), ('report the picture end', *C3(8, 1))]
+    freeze = [('live picture stays', *C3(6, 0)), ('memory frozen', [0xC2, 1, 0, 0, 1, 0]), ('no report', *C3(8, 0))]
+    for name, *c in scan: r, o = port_log(m, *c); P('  %-30s %-18s %-14s status %s  %s' % (name, bytes(c[0]).hex(' '), c[1].hex(' ') if len(c) > 1 else '', r[0], o))
+    m.scsi([0xD0, 0, 0, 0, 152, 0]); m.run(500_000); P('register D0 new before the picture end:', 0xD0 in m.regs()); m.vblank(); t = m.now; m.run(2_000_000, lambda: 0xD0 in m.regs()); P('and %.0f ms after it: %s' % ((m.now - t) / 1000, 0xD0 in m.regs()))
+    for name, *c in freeze: r, o = port_log(m, *c); P('  %-30s %-18s %-14s status %s  %s' % (name, bytes(c[0]).hex(' '), c[1].hex(' ') if len(c) > 1 else '', r[0], o))
+ONE = lambda m, n: m.scsi([0xC1, 0, 0, 0, 6, 0], bytes((1, 0, 0, 0, n, 0)))
+FROZEN = lambda m: m.r(0x2A12) == 1
+def frames_to_freeze(m, limit=300):
+    for k in range(1, limit):
+        frame(m)
+        if FROZEN(m): return k
+def capture_frames():
+    """C1 01: after how many frames is the picture frozen?"""
+    for n in (1, 2, 10, 0):
+        m = up(); m.scsi([0xC2, 0, 0, 0, 1, 0]); r = ONE(m, n); P('n = %3d: status %s, frozen at frame %s, 218=%02X, register D0 %s' % (n, r[0], frames_to_freeze(m), m.ports[0x218], 'new' if (m.run(300_000), 0xD0 in m.regs())[1] else 'not new'))
+    m = up(); m.scsi([0xC2, 0, 0, 0, 2, 0]); ONE(m, 1); t = m.now; m.run(1_000_000, lambda: not m.imr & 0x80); P('slow scan (mode 2): FIS starts to count %.0f ms after the command' % ((m.now - t) / 1000))
+def capture_interrupted():
+    """A capture for 10 frames is given up after 6. What happens to the next one?"""
+    for name, c, d, n in (('new capture for 10', None, None, 10), ('new capture for 3', None, None, 3), ('run, C2 01 00', [0xC2, 1, 0, 0, 0, 0], b'', 0), ('new scan mode, C2 00', [0xC2, 0, 0, 0, 1, 0], b'', 0), ('interrupt off first, C3 08 00', [0xC3, 0, 0, 0, 2, 0], b'\x08\0', 0)):
+        m = up(); m.scsi([0xC2, 0, 0, 0, 1, 0]); ONE(m, 10); frame(m, 6); m.scsi(c, d) if c else ONE(m, n); P('%-30s frozen at frame %s after it' % (name, frames_to_freeze(m)))
+def record():
+    """The recording of the EPSON route: C1 00 01 (frame counts), C1 00 00 (start)."""
+    m = up(); m.scsi([0xC2, 0, 0, 0, 1, 0]); m.scsi([0xC1, 0, 0, 0, 8, 0], bytes((0, 1, 0, 4, 3, 2, 0, 0))); r, o = port_log(m, [0xC1, 0, 0, 0, 4, 0], bytes(4)); P('3 frames ahead, 2 to record. Start:', r[0], o)
+    for k in range(1, 6):
+        m.io, m.trace = [], True; frame(m); m.trace = False; P('frame %d: %s | table: %s' % (k, ' '.join('%X=%02X' % (p, v) for _, p, v in m.io if 0x210 <= p <= 0x21E or p == 0x160), table_name(m)))
+    t = m.now; m.run(3_000_000, lambda: 0xD0 in m.regs() and table_name(m) == 'hold'); P('table changed to "hold", %.1f s after the last frame' % ((m.now - t) / 1e6)); m.run(3_000_000)
+    r = m.scsi([0xC2, 0, 0, 0, 1, 0], wait=60_000_000); P('a new scan mode: status %s, table still: %s, picture memory cleared: %s' % (r[0], table_name(m), not any(memory(m, 0))))
+
+
+def too_long():
+    old.too_long((('C0', 131), ('C0', 200), ('C0', 255), ('C1', 64), ('C1', 70), ('C1', 255), ('C3', 64), ('C3', 70), ('C3', 100), ('C3', 255), ('DD', 10), ('DD', 100), ('FA', 1024), ('FA', 1100), ('FA', 3000)))
+
+
 ALL = {k: v for k, v in {**old.ALL, **globals()}.items() if callable(v) and getattr(v, '__module__', '') in (__name__, 'scenarios')
-       and v.__code__.co_argcount == 0 and k not in ('P', 'reset', 'optional_late')}   # cable_out replaces optional_late
+       and v.__code__.co_argcount == 0 and k not in ('P', 'reset', 'ONE', 'optional_late')}   # cable_out replaces optional_late
 if __name__ == '__main__':
     if len(sys.argv) == 2: P('##', sys.argv[1]); ALL[sys.argv[1]](); P()
     else:

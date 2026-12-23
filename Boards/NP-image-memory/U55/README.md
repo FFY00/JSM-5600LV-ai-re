@@ -110,7 +110,9 @@ Six GALs decode a 4-bit memory chip number, each giving two active-low outputs p
 | 10–14 | V4 pin 15, one shared output | none |
 | 15 | V4 pin 14 and V32 pin 12 | none |
 
-The second set can also switch all ten chips on together, as a memory refresh needs, so it probably makes the row strobes and the first set the column strobes *[I]*. The first set stands beside the memory chips *[P]*. That the chip number comes from this table is still inferred.
+The second set can also switch all ten chips on together. Both sets make column strobes with the same timing, steps 4 to 7 of an access, and in a refresh both switch all chips on. *[D: [groups.py](../GALs/groups.py)]* The row strobe comes from V1 pin 18, U99 pin 13 and V2 pin 17. So the two sets look like two drivers for the same 20 lines: **the first for the processor** (number from port 100, bits 1 to 4), **the second for the scan** (number from this table). *[I, strong; [reasons](../GALs/README.md#which-chip-number-is-which-memory-chip)]* The first set stands beside the memory chips *[P]*.
+
+Number 14 (V4 pin 15) selects the text memory and 15 (V4 pin 14, V32 pin 12) the mixing table. That follows from the port 100 values 9D, 1E and 1F. *[I]*
 
 **The other pair, U63/U64, is not a copy.** It has the same layout but steps of 20 for 640 pixels and puts odd and even lines in separate halves, which fits the interlaced TV picture memory. This pair serves the full-size image memory *[D; I]*. The names S and DWALD on sheet 51 are assigned to the two pairs on that basis, not from a trace.
 
@@ -146,8 +148,8 @@ The table only affects **rows**. Noise, wrong brightness, focus trouble or verti
 |---|---|
 | Final proof that bits 7–5 of port 0218 drive A14–A12 | Logic probe on U55 pins 27, 26 and 2 while changing scan mode. Expect low-low-low in Scan2, low-low-high at 1280 x 960 and all high in Scan1 |
 | Is this the S pair of sheet 51? | Power off, continuity from U55 and U81 data pins to the inputs of U78–U80 and U85–U87 |
-| Do the top 4 bits reach GALs U83, V4 and V32? | Power off, continuity from U55 pins 16–19 towards the counters, and from the counters to pins 4–7 of those GALs |
-| What stops storage on FFFF lines? The counters could carry over from FFFF to 0000 during the line | Scope the memory write strobe during the blank lines, or trace the GAL outputs for chip 15 |
+| Do the top 4 bits reach GALs V15, V24 and V30? | Power off, continuity from U55 pins 16–19 towards the counters, and from the counters to pins 5–8 of those GALs |
+| Does anything get stored on FFFF lines? At the start of the line nothing: FFFF is chip number 15, and V15, V24 and V30 have no output for it *[D]*. But the counters could carry over from FFFF to 0000 during the line, and then chip 0 would be selected | Scope V15 pins 18 and 19 during the blank lines. They should stay high, apart from refresh |
 | Scan1 is 320 pixels wide, but its rows are 640 bytes apart. What is in the other half? V1.32 does not erase the memory before Scan1, so probably remains of the last picture *[F: F397E; I]* | Dump image memory after a Scan1 freeze |
 | Does the live picture pass through image memory? On Filipe's newer board there is a [path without it](../U33/README.md#does-the-live-picture-need-u37), at least without averaging | Pull U55 with power off, then see whether the live picture survives |
 

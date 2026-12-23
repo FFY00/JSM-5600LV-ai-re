@@ -10,6 +10,8 @@ How the PC, the other boards and the image memory are connected. Based on the fi
 | [2-operation.md](2-operation.md) | Start-up, bus start, how commands and values travel, imaging |
 | [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, finding the board that stops the bus, checks |
 | [4-firmware.md](4-firmware.md) | SCSI commands, bus protocol, register table, routines |
+| [5-routines.md](5-routines.md) | **All 502 routines**: what each does and who calls it |
+| [6-memory-map.md](6-memory-map.md) | Memory, all variables, tables and ports |
 | [listings/](listings/) | Disassembly, pseudo-C, emulator results, commands used by the PC program |
 | [tools/](tools/) | Emulator, scenarios and names |
 
@@ -59,6 +61,6 @@ This dump is from the **terminus** machine. The hardware described here is termi
 - The disassembly covers 16,319 instructions in 502 routines. A second disassembler (ndisasm) decoded every one of them the same way.
 - The complete firmware runs in an emulator from its first instruction. The other boards on the bus are played by this same program's bus driver, set to other addresses.
 - All 72 bus commands were sent with all 256 second bytes and four different contents each, to find which value each one changes.
-- In 25 scenarios the answers, delays and bus traffic were recorded. [Results](listings/emulator-runs.txt)
+- In 31 scenarios the answers, delays and bus traffic were recorded. [Results](listings/emulator-runs.txt)
 
 **Limits of the emulator:** it is not cycle accurate, so times are good to roughly 10%. The other boards answer at once, unlike the real ones. The SCSI chip model covers only what this program uses. The image memory is plain RAM.

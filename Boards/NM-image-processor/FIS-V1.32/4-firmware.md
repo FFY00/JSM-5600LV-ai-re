@@ -16,30 +16,37 @@ The device calls itself `JEOL    PCSEM           0.00`, type 3 (processor). Comm
 | 12 | Identity | 36 bytes in |
 | C0 | Send a bus message. Length byte = message length + 1 | out |
 | C2 00 | Scan mode, in byte 4 | none |
-| C2 01, 02 | Displayed memory format, exposure meter | none |
+| C2 01, 02 | Memory running (byte 4 = 0) or frozen (1), exposure meter | none |
 | C3 | Image and photo functions, see below | out |
 | C4, C5, C6, C7, C8, CA, CC, CE | Read one register, number in byte 1 | in |
 | CC 80 | Size of the register table: 568 bytes, 142 registers | 4 bytes in |
 | D0 | **All registers**: changed flag, number, value (low byte first). Removes the flags | 568 bytes in |
-| D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide | none |
-| D3 | Fill an image memory block | none |
-| D4, D5 | Read the LV tables | in |
+| D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide. Leaves the memory frozen, some pixels are wrong | none |
+| D3 | Fill half of a 256 KB block. Byte 1 = block, byte 2 = value. Leaves the memory frozen | none |
+| D4, D5 | Read the LV tables, collected from the messages 6E 08 to 6E 0C | in |
 | DC | Read an I/O port. Bytes 2 and 3 = address, high byte first. Byte 1: 0 = one byte, 1 = a word | in |
 | DD | Write an I/O port | out |
 | DE | Version of a board, number in byte 1 | 24 bytes in |
-| E0 | Write a look-up table | out |
+| E0 | Write half of the mixing table, for averaging | out |
 | E8 | Read image memory | in |
 | EA | Write image memory | out |
 | EC | Read the line profile, 640 bytes | in |
 | **anything else** | **Ignored, but answered with "good"** | none |
 
-**E8 and EA:** byte 3 = upper part of the address (each step is 64 KB), bytes 4 and 5 = lower part, bytes 7 and 8 = length. Length 0 means 64 KB. *[F: F3213; E: `images`]*
+**E8 and EA:** byte 3 = upper part of the address (each step is 64 KB), bytes 4 and 5 = lower part, bytes 7 and 8 = length. Length 0 means 64 KB. Any address and length works, also across a 64 KB or 256 KB border. After E8 the memory returns to its state, after EA it stays frozen until `C2 01 00 00 00 00`. *[F: F3213; E: `images`, `image_addresses`]*
+
+**Taking pictures with your own software:** the [V3.14 guide](../../NP-image-memory/FIS-V3.14/7-image-path.md) applies, with these differences *[E: `odd_lengths`, `too_long`, `newer_commands`]*:
+
+- **No C1.** V1.32 ignores it and says "good". Use `C3` `08 01`, wait for register D0, then `C2 01 00 00 01 00`.
+- **No FA.** Send the scan speed to EOS with `C0`.
+- V1.32 does not erase the memory before Scan 1. The part of a line that Scan 1 does not fill keeps old pixels.
+- The memory chips are ten of 512 KB, 5 MB in all, enough for one 2560 × 1920 picture.
 
 **DE numbers:** 0 FIS, 1 AUTO, 2 EOS, 3 PANEL, 4 HT, 5 EVAC, 6 PRD, 7 LV, 8 OPTION, 9 LBG. *[F: table at data offset 0F3A]*
 
 > **DD can write any port, including the ones that control the processor.** A wrong value can stop FIS. Reading with DC can also disturb some chips.
 
-**C3 functions** (first data byte): 1 photo text, 2 start print, 3 one character, 4 clear text, 5 registers 21A, 21E, 21C, 214 and 212, 6 and 7 single switches in port 218, 8 freeze. *[F: F3AA1]*
+**C3 functions** (first data byte): 1 photo text, 2 start print, 3 one character, 4 clear text, 5 [cursor lines](../../NP-image-memory/FIS-V3.14/7-image-path.md#cursor-lines) (ports 21A, 21E, 21C, 214 and 212), 6 live picture on, 7 scan on, 8 freeze. *[F: F3AA1]*
 
 ## Scan modes
 
@@ -160,7 +167,7 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | 4B | LvTableEnd | 71CF | D0 |
 | 50 | Mag | 8D, byte 2 | C8 |
 | 51 | ScanSpeed | 4B80-8F | C8 |
-| 52 | ? | 94, but it always reads 0, see below | C8 |
+| 52 | Scan rotation | 94, but it always reads 0, see below | C8 |
 | 53 | Rrd | 4E04 | C8 |
 | 5E | MagRatio | 68, bytes 3-4 | D0 |
 | 60 | FineShiftX | 8E, bytes 3-4 | C8 |
@@ -258,7 +265,16 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | FB | EvacSwitch_ON | set by the FIS itself, see [start permission](2-operation.md#who-lets-the-pump-down-start) | D0 |
 | FC | CRU_TSLD_HS_SHIC_StageTyp | 7880-83 | D0 |
 
-**Register 52 is always 0.** The routine for message 94 reads its value from the wrong place in memory. *[F: F1580]* This looks like a programming mistake. No effect on the microscope is known.
+**Register 52 is always 0.** The routine for message 94 reads its value from the wrong place in memory. *[F: F1580]* This looks like a programming mistake. No effect on the microscope is known. V3.14 reads the right place, bytes 9 and 10 of the message, the scan rotation.
+
+## More program faults
+
+| Fault | Effect | Proof |
+|---|---|---|
+| **C0 or C3 with length 0** | The SCSI side hangs until FIS is reset: no status, no answer to later commands | E: `odd_lengths` |
+| C3 copies up to 255 bytes into a buffer of 64 | With 70 bytes the program runs into nonsense and stops. C0 checks its length | E: `too_long` |
+| Horizontal cursor position loses its high byte | Positions from pixel 512 on jump to the left side | F67FE, F6811; E: `cursor` |
+| Test picture D2 skips the last byte before each 256 KB border | 257, 2,564 or 19,474 wrong pixels | E: `test_pictures` |
 
 ## Timed jobs
 
@@ -292,7 +308,7 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | F89AB | bus_init | Bus start |
 | F5D36 | mark_something_new | Makes command 02 return status 2 |
 
-About 170 routines are named in [names.txt](tools/names.txt). The rest have only an address.
+**All 502 routines are explained in [5-routines.md](5-routines.md)**, all variables, tables and ports in [6-memory-map.md](6-memory-map.md).
 
 ## Tools
 

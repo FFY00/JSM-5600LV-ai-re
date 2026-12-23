@@ -102,6 +102,27 @@ If `Initialize` appears, the processor, U19, U20, U21 and the memory work. That 
 
 ## Image
 
-- `D2 00` draws a test picture in memory without the scan or the detector. If it is displayed correctly, image memory and display work. *[F: F52A2; that it separates the two is I]*
+**First find out which half is bad.** None of this needs HT or a specimen:
+
+| Test | Good result | Then these work |
+|---|---|---|
+| 1. `D2 00`, then read 640 × 480 with `E8` | Each pixel is its column number, lowest 8 bits. [257 wrong pixels from line 409 on are normal](7-image-path.md#text-and-test-pictures) | U19, U67, U37, SCSI |
+| 2. Start scan 2 with [fis_grab.py](tools/fis_grab.py), no HT | A picture arrives, evenly dark or noisy | U32, the scan clock, the frame end |
+| 3. Move brightness on the PC | The grey level of the next picture follows | Video input, filter, converter U57 |
+| 4. Average 1 good, average 8 bad | | U40, U41, U46, U47 |
+
+*[E for 1 and 2 with the real program; the rest I]*
+
+| Symptom | Next measurement | Expected | Suspect |
+|---|---|---|---|
+| Test 2 ends with "the picture did not end" | U32 pin 120 (DONE) | High | Low: U65 or U32 |
+| | U32 pin 130 (EOS VCLK) during scan 2 | Pulses, in step with the scan lines (3.9 kHz or a multiple of it) *[calculated from 0.256 ms per line; the exact ratio is not known]* | None: U32. Present, but the beam stands still: NP7, cable to CH8 |
+| Only slow scans never end | U32 pin 12 (AC SYNC) | 50 or 60 Hz | NP2, U25, cable from AC1 |
+| Every picture is the old one | Load a new table with E0, or restart the software | The picture follows again | The table is "hold", for example after a recording |
+| Even and odd columns differ | Table with a constant value, then read | All pixels equal | Unequal: U46 against U47. Equal: U38 against U39 |
+| Text missing, picture good | U69 and U70, [font page](../U70/README.md) | | U69, U70 |
+
+More symptoms for the logic chips are on [their page](8-image-logic.md#what-a-failure-looks-like).
+
 - Live picture scrambled, saved one fine: [U35 and U36](../U35/README.md). Saved picture scrambled: [U33 and U34](../U33/README.md).
 - **Do not write to ports with `IO32.EXE` unless you know them.** Command DD can reach any port, including the ones that control the processor.

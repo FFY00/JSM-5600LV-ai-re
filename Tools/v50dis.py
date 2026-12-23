@@ -9,7 +9,9 @@ Options:
   --ds HEX        data segment used by the program, to show strings and names
   --ram FILE      dump of memory from address 0, taken after start-up (v50boot.py)
   --names FILE    names, one "SEG:OFF name" (code) or "D:OFF name" (data) or
-                  "P:PORT name" (I/O port) per line. Text after # is a comment
+                  "P:PORT name" (I/O port) per line. Text after # is a
+                  comment. For code it is printed above the routine, without
+                  the linear address at its start
   --bin FILE      also write the joined image
   --ports         print every I/O port with the places that use it
   --no-scan       follow references only, do not look for unreferenced routines
@@ -171,16 +173,21 @@ class Dis:
         return new
 
 
+PURPOSE = {}                           # routine -> comment from the names file
+
+
 def load_names(path):
     code, data, port = {}, {}, {}
     if path:
         for l in open(path):
-            l = l.split('#')[0].split()
+            l, _, c = l.partition('#'); l = l.split(); c = c.split()
             if len(l) < 2: continue
             k, v = l[0], l[1]
             if k.startswith('D:'): data[int(k[2:], 16)] = v
             elif k.startswith('P:'): port[int(k[2:], 16)] = v
-            else: s, o = k.split(':'); code[(int(s, 16) << 4) + int(o, 16)] = v
+            else: s, o = k.split(':'); a = (int(s, 16) << 4) + int(o, 16); code[a] = v
+            if c and c[0].upper() == f'{a:05X}': c = c[1:]
+            if c and ':' not in k[:2]: PURPOSE[a] = ' '.join(c)
     return code, data, port
 
 
@@ -201,6 +208,7 @@ def emit(d, path, names):
             if a in d.funcs:
                 who = [sa(f, d.ins[f][1]) for f, k in refs if k in 'cC' and f in d.ins]
                 out.write(f'\n; ---------------- {label(a)}   linear {a:05X}\n')
+                if a in PURPOSE: out.write(f'; {PURPOSE[a]}\n')
                 pt = [f'{o:04X}' for o, t in d.ptr.items() if t == a]
                 if pt: out.write(f'; pointer to it in data at {", ".join(pt)}\n')
                 out.write('; called from ' + (', '.join(who[:12]) + (f' and {len(who)-12} more' if len(who) > 12 else '') if who else 'nowhere directly') + '\n')

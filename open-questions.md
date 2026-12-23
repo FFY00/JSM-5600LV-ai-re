@@ -61,6 +61,8 @@ Ordered so the **vacuum repair comes first** (that is the machine's actual fault
 
 ### Stage B — powered, HT disabled (BJ1 out), cooling water on
 
+> **⚠ Do not apply power until Stage A is finished and good:** the ground wires fitted, and the FH valve coils, the VV3 and V8 capacitors and the 2.2 Ω resistors measured and healthy. A short or a leaky capacitor there would burn the new valve drivers the moment the board sees +24 V.
+
 Vacuum diagnosis first, then the analogue baselines and the logic/timing checks. None of this needs HT.
 
 | Check | Settles / helps | Tool |

@@ -88,7 +88,7 @@ JEOL's calibration feeds 1.2 V DC into CF1 and measures the coil current with an
 | ×100 | 2.50 mA | 2.49 / 2.48 mA |
 | ×1000 | 0.25 mA | 0.248 / 0.249 mA |
 
-The calculation uses the resistors on sheets 33 and 34, the gains set on Filipe's machine in 2002, and 552 in the magnification converter. *[C]* That JEOL's tool also uses 552 is a guess: EOS uses it at ×100, ×1,000 and so on, and it fits. *[I]* The 5% in ×1 is a [known difference](../CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md#check-against-2002).
+The calculation uses the resistors on sheets 33 and 34, the gains set on Filipe's machine in 2002, and 552 in the magnification converter. *[C]* JEOL's tool uses 552 too: when Adjust is pressed it sets Photo 2 and ×100, ×1,000, ×10,000 or ×100,000 for the four ranges, and at these EOS puts 552 into the converter. Without the tool, choose the same magnification and Photo 2 in the main window. *[E: virtual-sem, simulation only]* The 5% in ×1 is a [known difference](../CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md#check-against-2002).
 
 **The current depends on the magnification converter,** so the test is only valid with the setting that the tool makes.
 

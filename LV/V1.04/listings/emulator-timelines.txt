@@ -711,6 +711,346 @@ Second part: the EVAC firmware V2.01 runs beside it and each board receives the 
   607.05  send 71860003
   609.83  ## PASS no timeout in 600 s
 
+===== leak_after_settling: A 60 Pa leak starts after the pressure has settled: no timeout is reported
+    0.16  send 71070007 (7 Pa)
+    0.33  needle found at start = 2
+    0.67  needle found at start = 0
+    6.21  needle found at start = 1
+    6.21  motor connected
+    6.21  orifice (1=800, 2=400) = 1
+    6.22  ## PASS start-up finished
+    6.22  ## (needle search steps not listed)
+    6.22  send 71860028
+    7.22  ## receive 4404 LV mode
+    7.22  control (1 auto, 2 manual) = 2
+    7.22  LV mode = 1
+    7.24  send 71000002
+    7.32  ## receive 6304 HT READY
+    8.44  send 71070009 (9 Pa)
+    9.28  send 7107000F (15 Pa)
+    9.42  ## receive 71000001 automatic
+    9.42  control (1 auto, 2 manual) = 1
+    9.44  send 71000004
+    9.52  ## receive 7105001B go to 27 Pa
+    9.54  send 7185001B
+    9.62  ## receive 71010001 start
+    9.62  search running = 1
+    9.62  needle target 51
+    9.64  send 71860033
+    9.64  send 71080001
+    9.64  send 71010004
+   10.12  send 71070013 (19 Pa)
+   10.96  send 71070019 (25 Pa)
+   11.80  send 7107001D (29 Pa)
+   12.64  send 71070021 (33 Pa)
+   13.48  send 71070024 (36 Pa)
+   14.32  send 71070026 (38 Pa)
+   15.16  send 71070028 (40 Pa)
+   16.00  send 71070029 (41 Pa)
+   16.84  send 7107002B (43 Pa)
+   17.68  send 7107002C (44 Pa)
+   18.52  send 7107002D (45 Pa)
+   20.20  send 7107002E (46 Pa)
+   20.27  needle target 48
+   20.28  send 71860030
+   22.72  send 7107002D (45 Pa)
+   30.93  needle target 42
+   30.94  send 7186002A
+   31.96  send 7107002C (44 Pa)
+   32.80  send 7107002B (43 Pa)
+   34.48  send 7107002A (42 Pa)
+   36.16  send 71070029 (41 Pa)
+   41.20  send 71070028 (40 Pa)
+   41.62  send 7186002A
+   52.27  needle target 36
+   52.28  send 71860024
+   52.94  send 71070027 (39 Pa)
+   53.78  send 71070026 (38 Pa)
+   54.62  send 71070025 (37 Pa)
+   56.30  send 71070024 (36 Pa)
+   58.82  send 71070023 (35 Pa)
+   62.94  send 71860024
+   63.02  send 71070022 (34 Pa)
+   73.60  needle target 34
+   73.60  send 71860022
+   75.62  send 71070021 (33 Pa)
+   79.82  send 71070020 (32 Pa)
+   84.27  needle target 32
+   84.28  send 71860020
+   88.22  send 7107001F (31 Pa)
+   94.93  needle target 31
+   94.94  send 7186001F
+   98.30  send 7107001E (30 Pa)
+  105.60  needle target 30
+  105.60  send 7186001E
+  109.22  send 7107001D (29 Pa)
+  116.27  needle target 29
+  116.28  send 7186001D
+  120.14  send 7107001C (28 Pa)
+  126.93  settled = 1
+  126.94  ## PASS settled
+  126.94  ## 60 Pa leak starts
+  126.94  send 7186001D
+  126.94  send 71080000
+  127.70  send 71070024 (36 Pa)
+  128.54  send 7107002E (46 Pa)
+  129.38  send 71070036 (54 Pa)
+  130.22  send 7107003C (60 Pa)
+  131.06  send 71070042 (66 Pa)
+  131.90  send 71070046 (70 Pa)
+  132.74  send 71070049 (73 Pa)
+  133.58  send 7107004C (76 Pa)
+  134.42  send 7107004E (78 Pa)
+  135.26  send 71070050 (80 Pa)
+  136.10  send 71070052 (82 Pa)
+  136.94  send 71070053 (83 Pa)
+  137.60  needle target 28
+  137.60  send 7186001C
+  137.78  send 71070054 (84 Pa)
+  139.46  send 71070055 (85 Pa)
+  141.14  send 71070056 (86 Pa)
+  145.34  send 71070057 (87 Pa)
+  148.28  send 7186001C
+  158.93  needle target 22
+  158.94  send 71860016
+  158.94  send 71080001
+  160.46  send 71070056 (86 Pa)
+  161.30  send 71070055 (85 Pa)
+  163.82  send 71070054 (84 Pa)
+  168.02  send 71070053 (83 Pa)
+  169.60  send 71860016
+  180.27  needle target 16
+  180.28  send 71860010
+  181.46  send 71070052 (82 Pa)
+  183.14  send 71070051 (81 Pa)
+  184.82  send 71070050 (80 Pa)
+  189.02  send 7107004F (79 Pa)
+  190.94  send 71860010
+  201.60  needle target 10
+  201.60  send 7186000A
+  202.46  send 7107004E (78 Pa)
+  204.14  send 7107004D (77 Pa)
+  205.82  send 7107004C (76 Pa)
+  210.86  send 7107004B (75 Pa)
+  212.28  send 7186000A
+  222.93  needle target 4
+  222.94  send 71860004
+  224.30  send 7107004A (74 Pa)
+  225.14  send 71070049 (73 Pa)
+  225.98  send 71070048 (72 Pa)
+  226.82  send 71070047 (71 Pa)
+  229.34  send 71070046 (70 Pa)
+  233.54  send 71070045 (69 Pa)
+  233.60  send 71860004
+  244.28  send 71860004
+  254.94  send 71860004
+  265.60  send 71860004
+  276.28  send 71860004
+  286.94  send 71860004
+  297.60  send 71860004
+  308.28  send 71860004
+  318.94  send 71860004
+  329.60  send 71860004
+  340.28  send 71860004
+  350.94  send 71860004
+  361.60  send 71860004
+  372.28  send 71860004
+  382.94  send 71860004
+  393.60  send 71860004
+  404.28  send 71860004
+  414.94  send 71860004
+  425.60  send 71860004
+  436.28  send 71860004
+  446.94  send 71860004
+  457.60  send 71860004
+  468.28  send 71860004
+  478.94  send 71860004
+  489.60  send 71860004
+  500.28  send 71860004
+  510.94  send 71860004
+  521.60  send 71860004
+  532.28  send 71860004
+  542.94  send 71860004
+  553.60  send 71860004
+  564.28  send 71860004
+  574.94  send 71860004
+  585.61  send 71860004
+  596.29  send 71860004
+  606.95  send 71860004
+  617.61  send 71860004
+  626.95  ## PASS still marked settled, no 710A in 500 s
+  626.95  ## PASS chamber at 69 Pa, needle target 4
+
+===== gauge_open_after_settling: Gauge unplugged after the pressure has settled
+    0.16  send 71070007 (7 Pa)
+    0.33  needle found at start = 2
+    0.67  needle found at start = 0
+    6.21  needle found at start = 1
+    6.21  motor connected
+    6.21  orifice (1=800, 2=400) = 1
+    6.22  ## PASS start-up finished
+    6.22  ## (needle search steps not listed)
+    6.22  send 71860028
+    7.22  ## receive 4404 LV mode
+    7.22  control (1 auto, 2 manual) = 2
+    7.22  LV mode = 1
+    7.24  send 71000002
+    7.32  ## receive 6304 HT READY
+    8.44  send 71070009 (9 Pa)
+    9.28  send 7107000F (15 Pa)
+    9.42  ## receive 71000001 automatic
+    9.42  control (1 auto, 2 manual) = 1
+    9.44  send 71000004
+    9.52  ## receive 7105001B go to 27 Pa
+    9.54  send 7185001B
+    9.62  ## receive 71010001 start
+    9.62  search running = 1
+    9.62  needle target 51
+    9.64  send 71860033
+    9.64  send 71080001
+    9.64  send 71010004
+   10.12  send 71070013 (19 Pa)
+   10.96  send 71070019 (25 Pa)
+   11.80  send 7107001D (29 Pa)
+   12.64  send 71070021 (33 Pa)
+   13.48  send 71070024 (36 Pa)
+   14.32  send 71070026 (38 Pa)
+   15.16  send 71070028 (40 Pa)
+   16.00  send 71070029 (41 Pa)
+   16.84  send 7107002B (43 Pa)
+   17.68  send 7107002C (44 Pa)
+   18.52  send 7107002D (45 Pa)
+   20.20  send 7107002E (46 Pa)
+   20.27  needle target 48
+   20.28  send 71860030
+   22.72  send 7107002D (45 Pa)
+   30.93  needle target 42
+   30.94  send 7186002A
+   31.96  send 7107002C (44 Pa)
+   32.80  send 7107002B (43 Pa)
+   34.48  send 7107002A (42 Pa)
+   36.16  send 71070029 (41 Pa)
+   41.20  send 71070028 (40 Pa)
+   41.62  send 7186002A
+   52.27  needle target 36
+   52.28  send 71860024
+   52.94  send 71070027 (39 Pa)
+   53.78  send 71070026 (38 Pa)
+   54.62  send 71070025 (37 Pa)
+   56.30  send 71070024 (36 Pa)
+   58.82  send 71070023 (35 Pa)
+   62.94  send 71860024
+   63.02  send 71070022 (34 Pa)
+   73.60  needle target 34
+   73.60  send 71860022
+   75.62  send 71070021 (33 Pa)
+   79.82  send 71070020 (32 Pa)
+   84.27  needle target 32
+   84.28  send 71860020
+   88.22  send 7107001F (31 Pa)
+   94.93  needle target 31
+   94.94  send 7186001F
+   98.30  send 7107001E (30 Pa)
+  105.60  needle target 30
+  105.60  send 7186001E
+  109.22  send 7107001D (29 Pa)
+  116.27  needle target 29
+  116.28  send 7186001D
+  120.14  send 7107001C (28 Pa)
+  126.93  settled = 1
+  126.94  ## PASS settled
+  126.94  ## gauge unplugged
+  126.94  send 7186001D
+  126.94  send 71080000
+  127.70  send 71070007 (7 Pa)
+  137.60  needle target 30
+  137.60  send 7186001E
+  148.27  needle target 36
+  148.28  send 71860024
+  148.28  send 7108FFFF
+  158.93  needle target 42
+  158.94  send 7186002A
+  169.60  needle target 48
+  169.60  send 71860030
+  180.27  needle target 54
+  180.28  send 71860036
+  190.93  needle target 60
+  190.94  send 7186003C
+  201.60  needle target 66
+  201.60  send 71860042
+  212.27  needle target 72
+  212.28  send 71860048
+  222.93  needle target 78
+  222.94  send 7186004E
+  233.60  needle target 84
+  233.60  send 71860054
+  244.27  needle target 90
+  244.28  send 7186005A
+  254.93  needle target 96
+  254.94  send 71860060
+  265.60  needle target 102
+  265.60  send 71860066
+  276.27  needle target 108
+  276.28  send 7186006C
+  286.93  needle target 114
+  286.94  send 71860072
+  297.60  needle target 120
+  297.60  send 71860078
+  308.27  needle target 126
+  308.28  send 7186007E
+  318.93  needle target 132
+  318.94  send 71860084
+  329.60  needle target 138
+  329.60  send 7186008A
+  340.27  needle target 144
+  340.28  send 71860090
+  350.93  needle target 150
+  350.94  send 71860096
+  361.60  needle target 156
+  361.60  send 7186009C
+  372.27  needle target 162
+  372.28  send 718600A2
+  382.93  needle target 168
+  382.94  send 718600A8
+  393.60  needle target 174
+  393.60  send 718600AE
+  404.27  needle target 180
+  404.28  send 718600B4
+  414.93  needle target 186
+  414.94  send 718600BA
+  425.60  needle target 192
+  425.60  send 718600C0
+  436.27  needle target 198
+  436.28  send 718600C6
+  446.93  needle target 204
+  446.94  send 718600CC
+  457.60  needle target 210
+  457.60  send 718600D2
+  468.27  needle target 216
+  468.28  send 718600D8
+  478.93  needle target 222
+  478.94  send 718600DE
+  489.60  needle target 228
+  489.60  send 718600E4
+  500.27  needle target 234
+  500.28  send 718600EA
+  510.93  needle target 240
+  510.94  send 718600F0
+  521.60  needle target 246
+  521.60  send 718600F6
+  532.27  needle target 252
+  532.28  send 718600FC
+  542.94  send 718600FC
+  553.60  send 718600FC
+  564.28  send 718600FC
+  574.94  send 718600FC
+  585.61  send 718600FC
+  596.29  send 718600FC
+  606.95  send 718600FC
+  617.61  send 718600FC
+  626.95  ## PASS still marked settled, no 710A in 500 s
+  626.95  ## PASS needle target went from 29 to 252, chamber at 266 Pa
+
 ===== limit: Position signal leaves its window: motor cut off, then recovery by 7103
     0.16  send 71070007 (7 Pa)
     0.33  needle found at start = 2

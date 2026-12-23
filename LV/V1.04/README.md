@@ -71,7 +71,7 @@ Part numbers: EOS PS00011, EVAC PS00009, HT PS00010, LV PS00015, ACU PS00021.
 ## How this was checked
 
 - **Disassembly:** all 5,480 instructions agree with rizin's H8/300 disassembler in operation, registers and branch targets.
-- **Emulation:** 21 scenarios run this firmware alone. Five more run it beside the real EVAC firmware, with each receiving the other's messages. None hit an unknown instruction.
+- **Emulation:** 23 scenarios run this firmware alone. Five more run it beside the real EVAC firmware, with each receiving the other's messages. None hit an unknown instruction.
 - **Not emulated:** the RS485 wire and its token passing. Messages are moved between the firmware's own queues.
 - **Timer rates** follow the settings the firmware writes. The clock is 19.6608 MHz, halved internally.
 - The files in `Debugging/` were not used.

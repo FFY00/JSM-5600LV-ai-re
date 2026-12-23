@@ -49,6 +49,8 @@ Message 710A. The pressure never stayed inside the window.
 
 **Gauge unplugged is the risky case.** The input falls to 0 V, which the board reads as 7 Pa. It opens the needle further and further, and leaves it open when the time runs out. The real chamber pressure is then far above the display. Switch to HV or vent. *[S: 60; E: `gauge_open` reached position 235]*
 
+**If the gauge fails after the pressure has settled, there is no timeout at all.** The needle keeps opening (position 252 after 500 s). A leak that starts after settling also gives no message. The only sign is a displayed pressure that is not the target. *[F: 1E8A, 265A; E: `gauge_open_after_settling`, `leak_after_settling`]*
+
 ### The pressure buttons do nothing in LV mode
 
 The machine is in LV and HT READY, but the target is ignored. Check in this order:

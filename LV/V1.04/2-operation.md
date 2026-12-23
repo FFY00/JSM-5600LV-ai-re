@@ -93,6 +93,8 @@ Needs LV mode, automatic (7100 01), a target (7105) and start (7101 01).
 
 **Time limit:** 59 steps, 315 s, matching the 5 minutes in the manual. It then sends 710A and switches to manual. **The needle stays where the search left it.** *[F: 1C3E, 1D5A–1DBC; E: `timeout`; M]*
 
+**After settling there is no time limit.** The step counter stops while the "settled" flag is set. A large disturbance (such as a new leak) does not clear that flag, because only the fine part of the control does. The board keeps correcting but never sends 710A. *[F: 1E8A, 2554–265C; E: `leak_after_settling`, 60 Pa leak, no 710A in 500 s]*
+
 **Target 1 Pa** is special. The board asks EVAC to close VV2, sets the needle to 0 and does not regulate. *[F: 21D4–2208; E: `auto_1pa`]*
 
 **Pressure readings** are an average of 16 samples over 0.32 s, sent as 7107 every 0.84 s when they change. *[F: 2E6A, 2F90]*

@@ -97,6 +97,14 @@ def sc_timeout(r,b):
 def sc_timeout_off(r,b):
     "Same with the timeout switched off by 7143"
     s=Sim(r,b,leak=80); s.lv(); s.host('714301'); s.auto(20); s.run(600); s.ok(not s.got('710A'),'no timeout in 600 s'); return s
+def sc_leak_after_settling(r,b):
+    "A 60 Pa leak starts after the pressure has settled: no timeout is reported"
+    s=Sim(r,b); s.lv(); s.auto(27); s.ok(s.until(lambda:settled(s),400),'settled'); t=s.now(); s.P.leak=60; s.note('60 Pa leak starts'); s.run(500)
+    s.ok(settled(s) and not s.got('710A',t),'still marked settled, no 710A in 500 s'); s.ok(s.P.p>60,'chamber at %.0f Pa, needle target %d'%(s.P.p,s.m(0xF83A))); return s
+def sc_gauge_open_after_settling(r,b):
+    "Gauge unplugged after the pressure has settled"
+    s=Sim(r,b); s.lv(); s.auto(27); s.ok(s.until(lambda:settled(s),400),'settled'); t=s.now(); n=s.m(0xF83A); s.P.pir_force=0; s.note('gauge unplugged'); s.run(500)
+    s.ok(settled(s) and not s.got('710A',t),'still marked settled, no 710A in 500 s'); s.ok(s.m(0xF83A)>n,'needle target went from %d to %d, chamber at %.0f Pa'%(n,s.m(0xF83A),s.P.p)); return s
 def sc_limit(r,b):
     "Position signal leaves its window: motor cut off, then recovery by 7103"
     s=Sim(r,b); s.lv(); s.auto(27); s.run(20); s.P.valve_force=2; s.note('position signal to 0.04 V'); s.run(2); s.ok(bool(s.got('71090001')) and not s.P.relay,'reported 7109 0001, motor off')

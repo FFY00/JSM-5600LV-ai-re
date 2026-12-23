@@ -41,6 +41,8 @@ Bus address 31. The driver is of the same family as [EVAC's](../../EVAC/V2.01/4-
 | 6F31 | Version request | | 1D30 |
 
 - **7101 without a target moves the needle once,** even in HV mode. After reset the target is 0 and the result is unpredictable. *[F: 1C2E, 3836; E: `no_4404`]*
+- **7101 with any parameter other than 1 is ignored without an answer.** *[F: 3848–384A]*
+- **Control byte F0 gets no direct answer.** The firmware stores the reply FC but does not start the transmitter, unlike the other replies. What a bus master would make of that is unknown. *[F: 1530–1544, compare 14A0–14A2]*
 
 ### Sent
 

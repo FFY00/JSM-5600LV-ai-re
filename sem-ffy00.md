@@ -13,6 +13,7 @@ The board photos in `Documentation/Board Close-ups (terminus)` show another micr
 | Low vacuum (LV) parts | Fitted, inferred | Video of 2022-12-11: the lights for RP2 and VV5, which only LV machines have, come on, and connector FH12 is wired. An LV firmware chip was dumped too |
 | PC software | 5.26 | Filipe, 2026-12-23 |
 | Operation panel (OKB option) | Has its board (HJ), inferred | Filipe dumped its chip |
+| ACU board (AT, chip U44) | Missing. Not known whether it was removed or never fitted | Filipe, 2026-12-23 |
 
 ## Firmware
 
@@ -56,8 +57,6 @@ Details: [the 2022 case](EVAC/V2.01/3-troubleshooting.md#case-the-2022-failed-pu
 |---|---|---|
 | Model and serial number | Type plate | |
 | Is a specimen airlock fitted? | Look for one on the chamber, and for a cable on FH11 (power off) | |
-| Is the ACU board fitted? | Look for a board marked AT with chip U44 | |
-| If so, how is its switch S1 set, and what is plugged into AT16? | Look, power off | |
 | Which lens board (CE) is fitted? | Number printed on it. The schematics show two versions, 02132 and 02137 | |
 | Are the V4 and VV1 position switches two-wire? | S2-7 is on, which means two-wire. Count the wires at the switches | |
 | Voltages at TP1, TP2 and TP3 on FH | Measure once the machine pumps down | |

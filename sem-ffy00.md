@@ -73,7 +73,7 @@ Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-t
 |---|---|---|---|---|
 | 1 | W189, H-TM2 | BJ, high voltage, TM2, printed "GND(+5V)" | 4th, together with W187 | Fitted |
 | 2 | W188, L-TM2 | CE, lens, TM2. Only the short jumper to TM1 is there | 2nd | Fitted |
-| 3 | W254, L-TM3 | CE, lens, TM3 | 2nd, together with W188 | Fitted |
+| 3 | W254, L-TM3 | CE, lens, TM3, "GND" on sheet 28. **It is the 0 V of the board's supplies and logic,** not a shield | 2nd, together with W188 | Fitted |
 
 ![Left: Filipe's column boards without the three wires. Right: terminus' boards with them](sem-ffy00-photos/missing-grounds.jpg)
 

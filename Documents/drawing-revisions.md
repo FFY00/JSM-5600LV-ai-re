@@ -111,7 +111,7 @@ Sheet 18 has no lettered changes.
 
 | Sheet | Revision | Date | Change |
 |---|---|---|---|
-| 39 DD | A | 1998-02-05 | Wire colour at CD11. W400 and W401 crossed out |
+| 39 DD | A | 1998-02-05 | Video cable from DH13 to CD11: **the signal moved from pin 3 to pin 2,** and its wire is red, not orange. Pin 1 stays the shield. W400 and W401 crossed out, without a letter |
 | | B | 2000-04-25 | DH12 goes to NP5 by coaxial cable with a phono plug. Before, a 3-pin NP5 of the old board PK02182 |
 | 40 to 42 DH | A | 1998-01-30 | Sheet 41: U31, R55, TP11 removed |
 | | B, C | 1998, unreadable | See D |

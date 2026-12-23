@@ -38,7 +38,7 @@ All outputs on P9 are **active low**.
 | 28 | P9.4 | BEI/SEI | BEI, RY10 | SEI |
 | 29 | P9.3 | Range | High range, 4 to 30 kV, RY5 | Low range, 0.5 to 3 kV |
 | 30 | P9.2 | Series/parallel | HT transformer primaries in series, RY1 and RY2 | Parallel |
-| 31 | P9.1 | COLL | Low collector voltage, RY9 | Normal |
+| 31 | P9.1 | COLL | Low collector voltage, RY9 ([may have no effect](#collector-voltage)) | Normal |
 | 26 | P9.6 | not used | | |
 
 *[S: 13, 14, 15; F: 1D08, 1DA2, 1AFC]*
@@ -131,4 +131,12 @@ The tank also contains the two bias resistors, VR2 (20 MΩ, marked as changed to
 
 ## Collector voltage
 
-Relays RY9 (COLL) and RY10 (BEI/SEI) choose what BH8 delivers: the +300 V tap, a lower tap, or the negative tap. *[S: 14]* SEI uses the positive taps and BEI the negative one. The exact routing was read from a poor scan, so treat it as *[I]*.
+Relays RY10 (BEI/SEI) and RY9 (COLL) choose what BH8 delivers. *[S: 14]*
+
+| Selection | Relays | Source |
+|---|---|---|
+| BEI | RY10 on | Negative, about −39 V as labelled, from the −120 V input |
+| SEI | both off | Positive, through R104 from the +550 V input |
+| SEI, COLL low (8 kV and below) | RY9 on | **As drawn, the same as normal.** Originally a lower tap through R102 |
+
+Revision A of the drawing crosses out R102 and joins the two positive paths. On a board with that change, the "low" setting makes no difference. *[S: 14; that the join belongs to revision A is I]* The BH board itself has not been checked for it.

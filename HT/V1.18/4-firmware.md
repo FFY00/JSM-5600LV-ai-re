@@ -137,13 +137,13 @@ Hex, coarse/fine. Values between are filled in the same way. *[F: 0100–01E9]*
 
 ## V1.21 compared with this version
 
-From a comparison of the two programs and a run of the same scenarios on V1.21 (addresses are V1.21). A full study belongs in `Output/HT/V1.21`.
+From a comparison of the two programs and a run of the same scenarios on V1.21 (addresses are V1.21). The full study is in [V1.21](../V1.21/README.md).
 
 | Change | Address |
 |---|---|
-| **Both faults above are still present.** The filament fault happened in 100 of 100 tries | |
+| **Both faults above are still present** | LaB6: 28AE, 28E2 |
 | The low collector voltage no longer follows the kV. It has its own message, 69xx: 6901 on (answer 6904), other values off (answer 6902). It acts only with SEI selected and not in LV mode | 2AAC, 2B0C |
-| The filament test accepts 6180, 6190, 61A0 and 61B0, with different answers | 3040, 33A2 |
+| The filament test accepts 6180, 6190, 61A0 and 61B0, with different answers. The PC functions are `sem_StartAGC` (80), `sem_StartAFS` (A0) and `sem_StartAGA` (B0) *[D]* | 3040, 33A2 |
 | Bias storing needs fine ≥ 12, not 16 | 1FB2 |
 | 81xx is also sent when a new filament setting arrives | 2F44 |
 | Changed conditions for sending the load current | 34BA |

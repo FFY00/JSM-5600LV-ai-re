@@ -30,7 +30,7 @@ S1 is a small switch marked **SVC / NOR**, reached through a slot in the case ne
 
 | Position | Effect |
 |---|---|
-| NOR | PS5 gets mains through RY1. Key OFF cuts everything |
+| NOR | PS5 gets mains through RY1. Key OFF drops all main relays. The breakers, TM1, this board and the feed of the [low vacuum box](../FP-low-vacuum/unit-wiring.md) stay live |
 | SVC | PS5 gets mains straight from AB3, whatever the key does |
 
 **In SVC the vacuum half runs as soon as the machine is plugged in, with the key at OFF.** Only the electronics half still follows the key. This lets someone work on the electronics with the column under vacuum. *[C from sheets 1 and 6; the purpose is I]*

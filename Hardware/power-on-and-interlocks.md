@@ -36,8 +36,8 @@ What must happen before the microscope pumps and before it makes high voltage, i
 | If this fails | Then |
 |---|---|
 | Cooling water too warm, TH1 or its cable open | RY4 drops. **All valves, RP1, the DP heater and RP2 lose their supply without the program.** V8, VV3 and RP2 follow a moment later than the rest, because capacitors hold them *[S: 43, 58; I]*. LED CW1 dark. **HT READY is not in this chain:** RY1 on FH runs from +5 V, so HT goes off only when EVAC opens RY1 or the gauge signal leaves its limits *[S: 45]* |
-| EVAC in reset (START, S3 on FH, or low +5 V) | RY5 drops. The same |
-| PS1 dead | The same |
+| EVAC in reset (START, S3 on FH, or low +5 V) | RY5 drops, and the valves and pumps stop in the same way. RY1 drops too, so **HT READY opens as well** *[S: 44, 45]* |
+| PS1 dead | Valves and pumps stop as with TH1. HT READY stays until EVAC or the gauge opens it |
 | R53 open | Valves work, but RP1 and the heater never start |
 | F3 blown | RP1 stands still, RP1 signal missing |
 | F2 blown | RP1 runs, but no high vacuum |

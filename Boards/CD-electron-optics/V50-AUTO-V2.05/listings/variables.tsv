@@ -402,5 +402,5 @@ offset	bytes	name	used by	meaning
 556B	1	bus_retries	isr_serial_tx, isr_serial_rx	Attempts, given up at 11
 556C	1	fp_error	fp_status_d, fp_status_f	Error number of the floating point library
 5572	470	lib_files	lib_init_heap_and_files, lib_free, lib_run_atexit, lib_init_pattern, lib_strtod (not used), lib_malloc (not used), and 3 more	C library
-5748	1000	lib_buffer	lib_init_pattern	C library
-6370	1024	stack_low		Stack, grows down
+5748	1000	lib_buffer	lib_init_pattern	C library, only at start-up
+5B60	2064	stack		Stack. Starts at 6370 and grows down

@@ -332,6 +332,26 @@ def z_wrong_place():
     check('at 48 mm it stores offset 00 and does not complain', [0x1E85, 0] in r[48] and [0x1E14, 0x1402] in r[48])
 
 
+def kv_in_a_row():
+    "Chain after a kV change (5508): several 80xx, 0.2 s apart, before 4702"
+    for n in (1, 2, 3):
+        m = scene(20); send(m, [0x5508]); k = len(m.sent)
+        for i in range(n): send(m, [0x8000 + (5 if i % 2 else 10)])
+        send(m, [0x4702]); m.run(seconds=12); h = [w[0] for _, w in m.sent[k:]]; print('    %d x 80xx: 5F04 sent %d times, 5F02 %d times' % (n, h.count(0x5F04), h.count(0x5F02)))
+        check('%d kV changes in a row: the chain runs %d times' % (n, n), h.count(0x5F04) == h.count(0x5F02) == n)
+
+
+def random_messages():
+    "500 random messages of 1 to 5 words, except the commands that start a function. Does the program still answer 6F00, and does focus still run?"
+    R = random.Random(5); m = scene(20); lost = 0
+    for _ in range(500):
+        h = R.choice([x for x in range(256) if x not in (0x1E, 0x41, 0x52, 0x53, 0x54, 0x55, 0x59, 0x5D, 0x5E)]); k = len(m.sent)
+        send(m, [h << 8 | R.choice((0, 1, 2, 4, 0x7F, 0x80, 0xFF, R.randrange(256)))] + [R.choice((0, 1, 0x80, 0xFF, 0x8000, 0xFFFF, R.randrange(65536))) for _ in range(R.randrange(5))], [0x6F00], s=0.01)
+        m.run(until=lambda m: any(w[0] >> 8 == 0xEF for _, w in m.sent[k:]), seconds=5); lost += not any(w[0] >> 8 == 0xEF for _, w in m.sent[k:])
+    send(m, [0x5900], *STATE, *HT_ON); a = command(m, 0x5301, seconds=60); print('    %d of 500 without an answer. 5301 afterwards: %.1f s, %s' % (lost, a[0], ' '.join('%04X' % w[0] for w in a[2])))
+    check('every message is survived', lost == 0); check('focus still runs', any(w[0] == 0x5304 for w in a[2]) and any(w[0] == 0x5302 for w in a[2]))
+
+
 # ---- faults in the video and scan path
 
 def faults():
@@ -352,7 +372,7 @@ def faults():
 
 
 ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_2002, acb_samples, acb_targets, bei_brightness, signals, idle,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, wobble, scan_lines, bias, z_wrong_place, faults]
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, wobble, scan_lines, bias, z_wrong_place, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

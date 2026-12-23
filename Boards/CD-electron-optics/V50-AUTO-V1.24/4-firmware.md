@@ -28,6 +28,10 @@ FFFF0 → FB242 (stack, variables) → E033C (V50 peripherals) → **E00A6** (ma
 
 During a line scan only F2F62 runs. **Automatic functions run inside step 1,** so no other message is handled until they end. Only gun alignment looks at new messages, for its answers and the stop word.
 
+The stack starts at 0040:7830 and grows down. The C library allows it 8,192 bytes, to 5830. The deepest use seen was 592 bytes, during gun alignment. Each kV change that waits inside another one takes 134 bytes more. *[F: FB242; E]*
+
+**About 1,500 random messages with random values did not stop the program,** and focus still worked afterwards. *[E: `random_messages` sends 500 of them]*
+
 ## RS485
 
 9600 baud, 8N1, board address **21**. A frame is `F1`, length, data, checksum. Words are sent high byte first. The frames are the same as in [HT](../../BJ-high-voltage/HT-V1.18/4-firmware.md#rs485) and EVAC. The [bus reference](../../../Communication/inter-board-bus/README.md) covers the turns, errors and all other boards. The queues hold 128 bytes each way. *[F: FA0C2, F952C, F99B8; E: `hung_blocks_bus`]*
@@ -159,6 +163,8 @@ It is probably the "normal again" partner of 5B01, the PC's stop command, left o
 | F99B8, F962A | isr_serial_rx, isr_serial_tx | RS485 protocol |
 
 The program also contains a second copy of the EOS lens and scan code. Its hardware writes have no callers, only the versions that track the state are used. *[F: no references to F7D88, F6424, F70F9, F7E94, F7F20]* In total 705 of the 1,083 routines can be reached from the start of the program, an interrupt or a message table. The other 378 are never used.
+
+The table marks each one as `active` (640), `library` (65, the compiler's own, in use), `dead code` (356) or `dead library` (22). Dead means that nothing calls it, or only other dead code. **All routines with "old" or "older" in their name are dead code,** left from earlier versions.
 
 **Every routine and variable is explained in a table:** [routines.tsv](listings/routines.tsv) and [variables.tsv](listings/variables.tsv).
 

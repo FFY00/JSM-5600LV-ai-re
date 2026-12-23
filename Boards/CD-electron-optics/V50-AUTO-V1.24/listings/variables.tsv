@@ -381,3 +381,4 @@ offset	bytes	name	used by	meaning
 5634	1	bus_state	isr_serial_tx, isr_serial_rx, init_rs485	FA to F0: step of the bus protocol
 5636	1	fp_error	fp_status_d, fp_status_f	Error number of the floating point library
 563C	470	lib_files	cmd_5401_asd, lib_init_heap_and_files, lib_free_block, lib_run_atexit, lib_init_pattern, lib_strtod (not used), and 3 more	C library
+5830	8192	stack		Stack. Starts at 7830 and grows down

@@ -28,6 +28,10 @@ FFFF0 → FAD50 (stack, variables) → E035A (V50 peripherals) → **E00A6** (ma
 
 During a line scan only F1FA4 and the message reading run. **Automatic functions run inside step 1,** so no other message is handled until they end. Only gun alignment looks at new messages, for its answers and the stop word.
 
+The stack starts at 0040:6370 and grows down. The C library allows it 3,072 bytes, to 5770. Its own start-up data reaches up to 5B5F, but is not used again. The deepest use seen was 598 bytes, during gun alignment. Each kV change that waits inside another one takes 134 bytes more. *[F: FAD50, FC7D2; E]*
+
+**About 1,500 random messages with random values did not stop the program,** and focus still worked afterwards. *[E: `random_messages` sends 500 of them]*
+
 ## RS485
 
 9600 baud, 8N1, board address **21**. A frame is `F1`, length, data, checksum. Words are sent high byte first. The frame is the same as in V1.24, without the `00` byte that V1.24 put after `F1`. It is also the same as in [HT](../../BJ-high-voltage/HT-V1.21/4-firmware.md#rs485) and EVAC. The [bus reference](../../../Communication/inter-board-bus/README.md) covers the turns, errors and all other boards. The queues hold 128 bytes each way. *[F: F9BA2, F9070, F94E0; E: `hung_blocks_bus`]*
@@ -142,11 +146,40 @@ The magnification code selects the longer scan patterns. Codes below 42 are belo
 | 6E10, 6E11, 6E12 xxxx | Which part of the focus, stigmator, contrast curve follows |
 | 6E0B aaaa bbbb cccc | First setting, last setting, step |
 | 6E0C nnnn | Number of points |
-| 6E0D vvvv | One point: score or level. Repeated nnnn times |
-| 6E0F xxxx yyyy zzzz | Setting chosen (second value only for the stigmator), and its score |
+| 6E0D vvvv | One point: score or level. Repeated nnnn times. **Only the low 16 bits are sent,** so a score above 65535 starts again at 0 *[F: F395A]* |
+| 6E0F xxxx yyyy zzzz | Setting chosen (second value only for the stigmator), and its score (low 16 bits) |
 | 6E08, 6E09, 6E0A 0002 | End |
 
-A curve with one clear peak is a good run. A flat or jagged curve means no detail, no video or too much noise. *[I]* V1.24 has no such curves, it answers with an empty list. The curves are only in memory, so ask before the next run and before switching off.
+**Order of the points**
+
+- Stigmator grid: X is the outer loop. Point n (from 0) is X = first + 40 × (n / 6), Y = first + 40 × (n mod 6). *[F: E781C]*
+- Wide focus search (6E0B 0666 0FFF 0010): the step is 8 below 800, although 0010 is sent. *[F: E2B3E]*
+- Brightness searches by halving: the points are the tries in order. Their settings are not sent.
+- If a point is higher than the chosen score, the scores have passed 65535. Add 65536 to all points that are not above the chosen score. *[E]*
+
+**Simulated curves for comparison**
+
+![Six simulated focus curves](search-curves.svg)
+
+These are the first focus searches at 20 kV and 20 mm. The dashed line is the right setting, the circle is what the program chose. **The program is real, the picture and its noise are invented. Compare shapes, not heights.** *[E: [search_curves.py](tools/search_curves.py), all points in [search-curves.tsv](listings/search-curves.tsv)]*
+
+| Simulated case | Highest score ÷ median, objective search | Shape | Result |
+|---|---|---|---|
+| Good, first focus | 10 | Flat, then a rise over about 20 points to one peak | Right |
+| Good, second focus | 3.1 | One peak in the middle of 16 points | Right |
+| ACB just before the first focus | 1.05 | Only 20 points, jagged. Five falling points ended it before the peak | **Wrong, still "finished"** |
+| Noisy | 1.07 | Jagged, but several high points next to each other | Right |
+| Very noisy | 1.03 | Jagged, the highest point stands alone | Wrong |
+| Beam not scanned | 1.05 to 1.08 | Jagged, no rise anywhere | Wrong |
+| No video | 1.00 | 6 equal points, the first setting is chosen | Wrong |
+
+- **Look for neighbours that rise towards the peak.** The ratio alone does not separate a noisy but right search from a wrong one.
+- The coil searches after it are flatter even when all is well: 1.7 to 1.8, then 1.2 to 1.3, then 1.02.
+- A good stigmator grid gave 1.3, a noisy one 1.05, no video 36 equal values.
+- A good contrast curve rises steadily to the target. All points equal to 1, up to FC0, means no video.
+
+`search_curves.py RECORDING.txt` turns a real recording into the same table. The file needs one message for each line, for example `6E0D 1A2B`.
+ V1.24 has no such curves, it answers with an empty list. The curves are only in memory, so ask before the next run and before switching off.
 
 ### Message 5B04
 
@@ -189,6 +222,8 @@ It is probably the "normal again" partner of 5B01, the PC's stop command, left o
 | F94E0, F916E | isr_serial_rx, isr_serial_tx | RS485 protocol |
 
 The program also contains a second copy of the EOS lens and scan code. Its hardware writes have no callers, only the versions that track the state are used. *[F: no references to F7AE2, F5EDC, F6E53, F7BEE, F7C7A]* In total 725 of the 1,056 routines can be reached from the start of the program, an interrupt or a message table. The other 331 are never used.
+
+The table marks each one as `active` (660), `library` (65, the compiler's own, in use), `dead code` (290) or `dead library` (41). Dead means that nothing calls it, or only other dead code. **All routines with "old" or "older" in their name are dead code,** left from earlier versions.
 
 **Every routine and variable is explained in a table:** [routines.tsv](listings/routines.tsv) and [variables.tsv](listings/variables.tsv).
 

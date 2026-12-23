@@ -73,6 +73,8 @@ Message 55 chooses extra steps. *[F: E0AE6, E0B60, EF6F6; E: `acb_around_focus`,
 
 After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS (beam on again). **If the beam is still blanked after that, it runs nothing and sends only 5F02.** V1.24 started anyway. After 3E01 V2.05 still starts anyway. *[F: EF6F6, EF830; E: `after_kv_blanked`]* Message 5E01, 5E02 or 5E03 runs a chain once. *[F: EF980]*
 
+**Several kV changes in a row run the chain several times.** Each 80xx that arrives while the program still waits for 4702 starts its own chain, and they all run one after the other. Three changes give three times 5F04 and 5F02. Wait until the last 5F02. *[E: `kv_in_a_row`]*
+
 ## Which signals are supported
 
 | Signal (4F) | Focus | Stigmator | Contrast and brightness |

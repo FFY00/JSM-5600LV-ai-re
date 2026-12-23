@@ -46,6 +46,7 @@ Cables only, no board. It gives the ACU a view of the video, the scan and the X-
 | W4 | AT9 | Four rear BNC sockets, signal/ground: BX4 8/7 ratemeter 2, BX3 6/5 ratemeter 1, BX2 4/3 X-ray 2, BX1 2/1 X-ray 1. Ferrite ring ESD-SR-25 since revision A |
 
 - **With BCX the original cable from DH13 to CD11 is not used.** The video for the automatic functions then comes through the ACU. If BCX is removed, that cable must go back, or autofocus, autostigmator and autocontrast get no signal. *[S: 68; effect I]*
+- **With BCX these functions also depend on the ACU.** Its register U21 chooses between the video and a ratemeter for CD11 (line LSP, switch U10), and it has no reset. Until the ACU has written it, the automatic functions may look at the wrong signal. *[S: 63, 64; effect I]*
 - JEOL's note: do not lead these cables over the boards. *[S: 68]*
 - The sheet draws NP4 on PK02182, the older image board. Filipe's PK02183 has an NP4 with the same purpose.
 

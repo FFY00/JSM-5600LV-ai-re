@@ -48,8 +48,8 @@ All in F240A panel holders. The names are printed next to them, but not the valu
 | F2 | 8 A | **10 A** | DP heater (A-2) | No high vacuum. Rotary pump runs |
 | F3 | 10 A | **8 A** | RP1 (A-3) | No pumping at all, RP1 return missing |
 | F4 | 3 A | 3 A | LV unit remote (A-4) | Low vacuum unit stays off |
-| F7 | 3 A | **8 A** | T1: lens drive, scan logic, detector and HT ±20 V, sync | See [regulators](3-regulators.md) |
-| F8 | 5 A | 5 A | T2: HT, scan ±48 V, lens ±6 V | See [regulators](3-regulators.md) |
+| F7 | 3 A | **8 A** | T1: lens board, lens currents, gun alignment ±6 V, detector ±20 and ±10 V, mains sync *[S: 2]* | See [regulators](3-regulators.md) |
+| F8 | 5 A | 5 A | T2: HT (+43, +35, ±20 V), scan ±48 V, image shift ±15 V, scan logic *[S: 2]* | See [regulators](3-regulators.md) |
 | F9 | 2 A | **3 A** | Photo recorder (option) | Only that |
 
 There is no F1, F5 or F6 on this drawing. The other fuses are on the [regulator boards](3-regulators.md), on [PS CTRL](2-control-board.md), and on the [FIS panel](../../Hardware/fuses-and-wear.md).

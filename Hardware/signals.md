@@ -40,7 +40,7 @@ Pages: [detector and video](../Boards/DH-video-control/README.md), [image board]
 
 Pages: [scan generator](../Boards/CH-scan-generator/circuits.md), [scan drive](../Boards/CF-scan-drive/README.md).
 
-**The vertical scan needs the image board.** A dead NP means one horizontal line on the specimen. *[S: 36, 49]*
+**The vertical scan needs the image board.** A dead NP means one horizontal line on the specimen. *[S: 36, 56]*
 
 ## Lenses: command to coil
 

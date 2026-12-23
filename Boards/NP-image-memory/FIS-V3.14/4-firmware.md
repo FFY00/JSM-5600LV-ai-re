@@ -170,7 +170,7 @@ None of these is needed to run the microscope with JEOL's software. They matter 
 
 How to read the message column: `63` = first byte of the message. `4402` = first two bytes. "Byte 2" or "bytes 3-4" = where the value is, high byte first. Where nothing is given, the value depends on the second byte, or was not worked out. A star marks registers that V1.32 does not have.
 
-*[Messages: E, from the test of all messages, and F. Names: D. Software 5.26 translates some numbers, and this was applied here.]* "Read with" is the SCSI command. All registers can be read with D0.
+*[Messages: E, from the test of all messages, and F. Names: D. Software 5.26 translates some numbers, and this was applied here.]* "Read with" is the SCSI command. Its byte 1 is the register number, or the second number given here. For example, `CE 02 00 00 04 00` reads register C2. *[E: `single_reads`]* All registers can be read with D0. With a number that it does not know, a command repeats its own last answer and says "good". So compare the register number in byte 1 of the answer.
 
 | Reg | Name in SEMMGR | Bus message that sets it | Read with |
 |---|---|---|---|
@@ -187,8 +187,8 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | 0A | SearchStatus | 7101 | C5 |
 | 0B | AutoPressure | 7185, bytes 3-4 | C5 |
 | 0C | SearchError | 710A | D0 |
-| 0E * | VentMode | 4322 4324 | C4 |
-| 0F | AlcSeq | 67, byte 2 | D0 |
+| 0E * | VentMode | 4322 4324 | C4 05 |
+| 0F | AlcSeq | 67, byte 2 | C4 04 |
 | 10 | HT | 4002 4004 | C6 |
 | 11 | Accv | 80, byte 2 | C6 |
 | 12 | Fila | 77C0; 81, byte 2 | C6 |
@@ -197,8 +197,8 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | 15 | LoadCurr | 62, byte 2 | C6 |
 | 16 | FilaLamp | 61, byte 2 | C6 |
 | 19 | FilaMode | 7702 7704 | D0 |
-| 1A | Fila_D_A | 77C0, byte 4 | D0 |
-| 1B * | CollectorVoltage | 69, byte 2 | C6 |
+| 1A | Fila_D_A | 77C0, byte 4 | C6 17 |
+| 1B * | CollectorVoltage | 69, byte 2 | C6 18 |
 | 20 | GunAlinXT | 84, byte 2 | C8 |
 | 21 | GunAlinYT | 86, byte 2 | C8 |
 | 22 | GunAlinXS | 85, byte 2 | C8 |
@@ -218,7 +218,7 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | 48 | ValveErr | 710B, bytes 3-4 | D0 |
 | 49 | LvValveAdjMode | 7142 | D0 |
 | 4A | LvMonMode | 7143 | D0 |
-| 4B | LvTableEnd | 71CF | C5 |
+| 4B | LvTableEnd | 71CF | C5 11 |
 | 50 | Mag | 8D, byte 2 | C8 |
 | 51 | ScanSpeed | 4B80-8F | C8 |
 | 52 | Scan rotation | 94, bytes 9-10 | C8 |
@@ -247,9 +247,9 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | 93 | AGC | 4102 4104 4192 4194 | CA |
 | 94 | PHOTO_AUTO | 5E02 5E04 | CA |
 | 95 | ACCV_AUTO | 5F02 5F04 | D0 |
-| 96 * | AGCTYPE | 6A, byte 2 | D0 |
-| 97 * | AFS | 41A2 41A4 | D0 |
-| 98 * | AGA | 41B2 41B4 | D0 |
+| 96 * | AGCTYPE | 6A, byte 2 | CA 9D |
+| 97 * | AFS | 41A2 41A4 | CA 9E |
+| 98 * | AGA | 41B2 41B4 | CA 9F |
 | A0 | ? | 1F01, byte 4 | D0 |
 | A2 | ? | 1F01, byte 6 | D0 |
 | A3 | ? | 1F01, byte 8 | D0 |
@@ -275,25 +275,25 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | BA | Video_A_D | 1E87, byte 4 | D0 |
 | BB | ? | 1E8E, bytes 3-4 | D0 |
 | BC | ? | 1E8F, bytes 3-4 | D0 |
-| BD | WdZsensor | 3F, byte 2 | D0 |
-| BE * | SCS_mode | 7902 7904 | D0 |
+| BD | WdZsensor | 3F, byte 2 | CA 95 |
+| BE * | SCS_mode | 7902 7904 | CE 0C |
 | C0 | PRD_PHOTO | 7002 7004 | D0 |
 | C1 | VideoPrinter | set by FIS from port 150 bit 0, print running | D0 |
-| C2 | EsitfStatus | 75FF | D0 |
-| C3 | EsitfExt | 7502 7504 | D0 |
-| C4 | EsitfCh | 7590-92 | D0 |
-| C5 | EsitfPort | 7520-2F | D0 |
+| C2 | EsitfStatus | 75FF | CE 02 |
+| C3 | EsitfExt | 7502 7504 | CE 03 |
+| C4 | EsitfCh | 7590-92 | CE 04 |
+| C5 | EsitfPort | 7520-2F | CE 05 |
 | C6 | EsitfErr | 75EF | D0 |
-| C7 | AGB | 1E10 | D0 |
-| C8 | OLWD_AdjMode | 1E12 | D0 |
-| C9 | AD_AdjMode | 1E13 | D0 |
-| CA | Zsensor_AdjMode | 1E14 | D0 |
-| CB | StigXWobbMode | 1E15 | D0 |
-| CC | StigYWobbMode | 1E16 | D0 |
+| C7 | AGB | 1E10 | CA 96 |
+| C8 | OLWD_AdjMode | 1E12 | CA 97 |
+| C9 | AD_AdjMode | 1E13 | CA 98 |
+| CA | Zsensor_AdjMode | 1E14 | CA 99 |
+| CB | StigXWobbMode | 1E15 | CA 9A |
+| CC | StigYWobbMode | 1E16 | CA 9B |
 | D0 | V_BLK | set by FIS at the end of a frame | D0 |
 | D1 | ? | never | D0 |
 | D2 | BcxLsp | 5902 5904 | D0 |
-| D3 | BcxStatus | 72FF | D0 |
+| D3 | BcxStatus | 72FF | CE 0B |
 | D4 | BcxMode | 7200 | D0 |
 | D5 | BcxPosMode | 7201 | D0 |
 | D6 | BcxCh | 7202 | D0 |
@@ -314,11 +314,11 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | ED | SipMode | 7750-51 | D0 |
 | EE | SipPowerMode | 7760-61 | D0 |
 | EF | UHV_ProtectionMode | 7770-71 | D0 |
-| F0 | VsitfStatus | 74FF | D0 |
-| F1 | VentLockMode | 7402 7404 | D0 |
-| F2 | PcdMode | 7302 7304 7314 | D0 |
-| F3 | PcdStatus | 73FF | D0 |
-| F4 | PcdWarning | 73EF | D0 |
+| F0 | VsitfStatus | 74FF | CE 00 |
+| F1 | VentLockMode | 7402 7404 | CE 01 |
+| F2 | PcdMode | 7302 7304 7314 | CE 09 |
+| F3 | PcdStatus | 73FF | CE 08 |
+| F4 | PcdWarning | 73EF | CE 0A |
 | F6 | EvacPermission | 42F2 42F4 | D0 |
 | F7 | VentPermission | 43F2 43F4 | D0 |
 | F8 | LvPermission | 44F2 44F4 | D0 |

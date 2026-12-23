@@ -6,7 +6,7 @@
 
 Bus traffic is printed as bytes. Bytes sent by another board have its address in front (25>FA).
 """
-import subprocess, sys
+import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from fisemu import Machine
 
@@ -212,6 +212,19 @@ def status_left_over():
                  ([0xD0, 0, 0, 0, 4, 0], b''), ([0xD2, 0, 0, 0, 0, 0], b''), ([0xDE, 0, 0, 0, 24, 0], b''), ([0xE8, 0, 0, 0, 0, 0, 0, 0, 4, 0], b''), ([0x99, 0, 0, 0, 0, 0], b'')):
         b = bad(); m.io, m.trace = [], True; s = m.scsi(c, d, wait=60_000_000)[0]; m.trace = False
         P('after a refused C0 (status %s): %-29s status %s%s' % (b, ' '.join('%02X' % x for x in c), s, ', scan mode still set: %s' % any(p == 0x216 for _, p, _ in m.io) if c[:2] == [0xC2, 0] else ''))
+def single_reads():
+    """Which command and number reads which register? Every number of C4 to CE is tried with two sets of marked values."""
+    m = up(); names = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'names.txt'); found = {}
+    at = {int(x[2], 16): int(x[1], 16) + 0x400 for x in re.finditer(r'(?m)^D:(\w{4}) reg_(\w\w)_value', open(names).read())}
+    def ask(op, k, mark):
+        for r, a in at.items(): m.mu.mem_write(a, bytes((r, mark)))
+        d = m.scsi([op, k, 0, 0, 4, 0], wait=60_000_000)[1]; return d[3] if len(d) > 3 and d[2] == mark else None
+    for op in (0xC4, 0xC5, 0xC6, 0xC8, 0xCA, 0xCC, 0xCE):
+        for k in range(256):
+            r = ask(op, k, 0xA5)
+            if r is not None and r == ask(op, k, 0x5A): found.setdefault(op, []).append((k, r))
+    for op, l in found.items(): P('%02X:' % op, ' '.join('%02X' % k if k == r else '%02X=reg%02X' % (k, r) for k, r in l))
+    P('only with D0:', ' '.join('%02X' % r for r in sorted(set(at) - {r for l in found.values() for _, r in l})))
 def np_not_ready():
     m = Machine(FIXED); m.ports[0x150] = 0; m.run(9_000_000)
     P('waiting at %05X, bytes sent on the bus: %d, inquiry:' % (m.pc(), sum(n == 'FIS' for _, n, v in m.bus.log)), m.scsi([0x12, 0, 0, 0, 36, 0], wait=500_000)[0])

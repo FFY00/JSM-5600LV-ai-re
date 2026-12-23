@@ -232,3 +232,12 @@ after a refused C0 (status 8): DE 00 00 00 18 00             status 0
 after a refused C0 (status 8): E8 00 00 00 00 00 00 00 04 00 status 0
 after a refused C0 (status 8): 99 00 00 00 00 00             status 0
 
+## single_reads
+C4: 00 01 02 03 04=reg0F
+C5: 04 05 06 07 08 09 0A 0B 11=reg4B
+C6: 10 11 12 13 14 15 16 17=reg1A
+C8: 20 21 22 23 24 25 30 32 33 34 35 36 37 38 40 41 50 51 52 53 60 61 62 63 64 65 70 71 80 81 82 83 84 85 86 87
+CA: 90 91 92 93 94 95=regBD 96=regC7 97=regC8 98=regC9 99=regCA 9A=regCB 9B=regCC
+CE: 00=regF0 01=regF1 02=regC2 03=regC3 04=regC4 05=regC5 08=regF3 09=regF2 0A=regF4 0B=regD3
+only with D0: 0C 19 48 49 4A 5E 95 A0 A2 A3 A4 A6 A7 A8 AA AB AC AE AF B0 B1 B2 B3 B4 B5 B6 B7 B8 B9 BA BB BC C0 C1 C6 D0 D1 D2 D4 D5 D6 D7 D8 D9 DA DB DC DD E9 EA EB EC ED EE EF F6 F7 F8 F9 FA FB FC
+

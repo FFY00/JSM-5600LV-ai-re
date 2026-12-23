@@ -42,8 +42,8 @@ All clear in the pictures.
 | CD U17 | PS00011 55/56, EOS, 1.34 | Yes | 1.23 |
 | FP U9 | PS00015 55/56, LV, 1.07 | Yes | 1.04 |
 | **NP U20, U21** | **TR0101-001 55/56, V50-FIS, 3.14** | **Half of each chip** | 1.32, on NM U28 and U31 |
-| **CD U22, U23** | **TR0105-002 55/56, V50-AUTO, 2.05** | **No** | TR0101-002, 1.24 |
-| CD U65, U75 | TR0101-004 5600, 8-SCAN, 1.00 | No | Same label |
+| **CD U22, U23** | **TR0105-002 55/56, V50-AUTO, 2.05** | Yes. The first 37 bytes of U23 are doubtful, text only | TR0101-002, 1.24 |
+| CD U65, U75 | TR0101-004 5600, 8-SCAN, 1.00 | Yes | Same label, identical contents |
 | NP U33, U34 | PS00023 5600, FIS B, 1.01 | Yes | 1.00, other positions |
 | NP U35, U36 | PS00024 5600, FIS B, 1.01 | Yes | 1.00, other positions |
 | NP U70 | TR0101-003 5600, FIS FONT, 1.00 | Yes, but the first 216 bytes are doubtful | On U66 |
@@ -52,9 +52,9 @@ All clear in the pictures.
 | CD GALs U19, U31, U34, U38, U49, U53 | PA00424A, 425, 426, 427A, 428A, 429 | No | Same labels |
 | CD U7 | Hidden by cables | No | PA00423 |
 | CH U29, U34, U35 | PA00422B, PA00497B, PA00498C | No | 422A, 497A, 498A |
-| EF, EH | JV4.01, B032, B3001. Others are partly hidden | No | |
+| EF, EH | JV4.01 (EF IC4), B032, B3001. Others are partly hidden | Only JV4.01 | |
 
-**Still to dump: CD U22 and U23 first, then NP U20 and U21 again.** They are 64 KB M27C512 chips in sockets, so choose M27C512 in the programmer. The first read of U20 and U21 has only the upper 32 KB of each. There is no dump of CD V2.05 yet. FH U16 and NP U70 also need [a new read](Firmware/README.md#things-to-know).
+**Still to dump: FH U16 again first, then NP U20 and U21 again.** U20 and U21 are 64 KB M27C512 chips, so choose M27C512 in the programmer. Their first read has only the upper 32 KB of each. NP U70 and CD U23 have a few doubtful bytes at the start, which matter less. See why each chip needs [a new read](Firmware/README.md#things-to-know).
 
 ![EOS and V50-AUTO labels on the CD board](sem-ffy00-photos/cd-u17-u22-u23.jpg)
 

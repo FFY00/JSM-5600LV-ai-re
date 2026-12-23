@@ -43,7 +43,7 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../../Firmware/terminus/CD/EOS-CD-
 | **I** | Inferred. Likely, but not proven |
 | **C** | Calculated from the drawings or the program |
 
-**Nothing here has been measured on a microscope.** The schematics are from 1998 with later revisions, so the machine may differ.
+**Nothing here has been measured on a microscope.** The schematics book is from September 2000, so the machine may differ.
 
 ## Open questions
 

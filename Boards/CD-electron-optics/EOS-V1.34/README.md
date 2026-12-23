@@ -52,7 +52,7 @@ Firmware: [`EOS-CD-U17-V1.34-PS00011.bin`](../../../Firmware/FFY00/CD/EOS-CD-U17
 | **I** | Inferred. Likely, but not proven |
 | **C** | Calculated from the drawings or the program |
 
-**Nothing here has been measured on a microscope.** The schematics are from 1997 and 1998 with some later revisions, and this firmware is from 2001, so the machine may differ.
+**Nothing here has been measured on a microscope.** The schematics book is from September 2000, and this firmware is from 2001, so the machine may differ.
 
 ## Firmware per microscope
 

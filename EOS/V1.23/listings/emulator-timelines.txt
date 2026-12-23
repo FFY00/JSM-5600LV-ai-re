@@ -818,6 +818,92 @@
      3.013  BEAM ON
      3.030  send 47 02
 
+=== relative
+            PASS start-up ends at magnification code 12 (x70)
+  >> 28 00 00 40
+            PASS 28000040 does not change CL1
+  >> 08 01 FF F0
+            PASS 0801FFF0 does not change CL1
+  >> 08 00 09 00
+     0.014  video gain = 400
+     0.014  PMT HV lo = 9C
+     0.014  PMT HV hi = F8
+     0.014  CL1 = 900
+     0.044  send 95 00 07 63
+     0.080  send 88 00 09 00
+            PASS 0800 sets CL1
+
+=== cal_lengths
+  >> 1E 00 01 23
+     0.018  H offset = 23
+     0.049  send 1E 80 01 23
+            PASS 1E000123 sets H offset
+  >> 1E 01 01 24
+     0.015  V offset = 24
+     0.046  send 1E 81 01 24
+            PASS 1E010124 sets V offset
+  >> 1E 02 01 25
+     0.012  H gain = 25
+     0.043  send 1E 82 01 25
+            PASS 1E020125 sets H gain
+  >> 1E 03 01 26
+     0.010  V gain = 26
+     0.041  send 1E 83 01 26
+            PASS 1E030126 sets V gain
+  >> 1E 08 21 09 00
+     0.019  H pos = 900
+            PASS 1E08210900 sets H pos
+  >> 1E 09 21 09 01
+     0.012  V pos = 901
+            PASS 1E09210901 sets V pos
+  >> 1E 0A 21 09 02
+     0.017  H size = 902
+            PASS 1E0A210902 sets H size
+  >> 1E 0B 21 09 03
+     0.010  V size = 903
+            PASS 1E0B210903 sets V size
+  >> 09 00 07 00
+     0.014  H offset = 80
+     0.014  H gain = 80
+     0.014  V offset = 80
+     0.014  V gain = 80
+     0.014  H pos = 800
+     0.014  H size = 800
+     0.014  V pos = 800
+     0.014  V size = 800
+     0.015  stig B = 800
+     0.015  stig A = 800
+     0.015  AFC align 75 = 80
+     0.015  AFC align 74 = 80
+     0.015  OL coarse = 700
+     0.044  send 8A 00 08 00
+     0.080  send 8B 00 08 00
+     0.116  send 89 00 07 00
+     0.769  range = 1
+     0.769  mag A = 315
+     0.769  mag B = 315
+     0.769  scan corr A = 3EF
+     0.770  scan corr B = 3EF
+     0.770  H offset = 80
+     0.770  H gain = 80
+     0.770  V offset = 80
+     0.770  V gain = 80
+     0.770  H pos = 800
+     0.770  H size = 800
+     0.770  V pos = 800
+     0.770  V size = 800
+     0.770  AFC align 75 = 80
+     0.770  AFC align 74 = 80
+     0.771  stig B = 800
+     0.771  stig A = 800
+     0.790  send 1F 00 01 D5
+     0.826  send 68 00 14 31
+     0.862  send 8A 00 08 00
+     0.898  send 8B 00 08 00
+  >> 1E 04
+     0.043  send 1E 84 07 00
+            PASS 1E04 accepted with 2 bytes
+
 === option_gain
   >> 4F 10
      0.016  HV2 lo = FF
@@ -2202,4 +2288,4 @@
   >> 01 00
   >> 19 00
 
-23 scenarios, 0 failed checks
+25 scenarios, 0 failed checks

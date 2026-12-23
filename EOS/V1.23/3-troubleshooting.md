@@ -19,7 +19,7 @@ LD1 stays dark after power-on. Most likely causes, in this order (order is I):
 
 | Cause | Check |
 |---|---|
-| The RS485 bus does not run | Look for traffic on CD3 pins 2 and 3 at 9600 baud. The FIS CPU does not start the bus until EOS, HT, EVAC and node 21 answer, so check those boards too |
+| The RS485 bus does not run | Look for traffic on CD3 pins 2 and 3 at 9600 baud. The FIS CPU does not start the bus until EOS, HT, EVAC and AUTO (the V50, also on CD) answer, so check those too |
 | No +5 V on CD | Measure it. If the orange LED LD2 lights at all, +5 V is present. The V50 side drives it (sheet 21) |
 | No reset or clock | U17 pin 12 must be high. X1 pin 8 must show 19.6608 MHz |
 | U2 (ADM485) dead | Traffic on U2 pins 6 and 7 but none on pin 1 |
@@ -35,7 +35,7 @@ If the bus fails later, EOS keeps the last settings and LD1 stays lit. *[F: the 
 | Is the beam blanked? U17 pin 38 low means EOS blanks it | It should go high 3.0 s after a kV change |
 | Pin 38 high but still blanked? | CD1 can blank the beam from outside. See U9 and PC2 on sheet 20 |
 | Was 7720 or 7722 sent? | It blanks and **locks**. 4700 then has no effect. 7721 unlocks, but 4700 must still follow. *[F: 8A50, 2B76; E: `blank`]* |
-| DH TP2, PMT control voltage | It should follow the contrast setting. If it is 0, check *PMT_ON on DH20. That comes from the HT board, not EOS |
+| DH TP2, PMT control voltage | It should follow the contrast setting. If it is 0, check *PMT_ON on DH20. That comes from the HT board, not EOS. EOS also holds this voltage at 0 after the HT board reports HT off (4002), until it reports HT on (4004) |
 | DH TP9 and TP10 | Brightness and video gain. With the PMT the gain must not change with contrast |
 | Image went flat after using an option detector signal (4F10 to 4F16)? | [Firmware fault](4-firmware.md#firmware-faults). Change the contrast once |
 | Emission, HT and vacuum | Not EOS. See the HT and [EVAC](../../EVAC/V2.01/README.md) documents |

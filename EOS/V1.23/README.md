@@ -23,7 +23,7 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../Firmware/CD/EOS-CD-U17-V1.23-PS
 4. **Every kV change blanks the beam for 3.0 s.** During the first 2.1 s all lens currents ramp to zero and back. This is normal, and probably removes magnetic hysteresis from the lenses. *[F: 6726, 69E4; E: `kv`; the purpose is I]*
 5. **Calibration is not stored in EOS.** After each power-up, stigmator, scan and alignment tables start at mid-scale, and the PC side must send them again. *[F: 5168]*
 6. **The working distance shown is calculated, not measured.** EOS derives it from kV and objective current. The lowest magnification depends on it. *[F: 1E7E, 81D6, 5E58; E: `wd`]*
-7. **EOS is RS485 node 22, not the bus master.** Node 20 is the FIS CPU on the NM board. It starts the bus only after nodes 22 (EOS), 24 (HT), 21 and 25 (EVAC) have answered, so **one dead node can also stop EOS**. *[F: 3F1E, 1208; E: `boot`; the FIS part comes from the separate analysis of the FIS program, F8046 and F83DA]*
+7. **EOS is RS485 node 22, not the bus master.** Node 20 is the FIS CPU on the NM board. It starts the bus only after nodes 22 (EOS), 24 (HT), 21 (AUTO, the V50 on CD) and 25 (EVAC) have answered, so **one dead node can also stop EOS**. *[F: 3F1E, 1208; E: `boot`; the FIS part comes from the separate analysis of the FIS program, F8046 and F83DA]*
 8. **The CD board has a second processor on the same outputs.** Command 5D gives the outputs to the V50 (U14, automatic functions). Until EOS gets them back, it ignores normal commands. *[F: 2B18, 3F42; S: sheets 19, 21; E: `video_v50`]*
 
 ## How far to trust each statement
@@ -43,7 +43,7 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../Firmware/CD/EOS-CD-U17-V1.23-PS
 | Question | What settles it |
 |---|---|
 | Which lens board is fitted, PK02132 or PK02137? Only PK02132 has electronic gun alignment | Read the number printed on board CE. No photo of it exists yet |
-| What does lens board address 14 do (commands 77D0 and 77D1)? Neither drawing connects it | Look for a chip or wire on decoder output 14 on board CE |
+| What does lens board address 14 do? Commands 77D0 and 77D1 write it, and the PC calls them EMP mode. Neither drawing connects it | Look for a chip or wire on decoder output 14 on board CE |
 | What are normal lens test point voltages? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. This is the most useful baseline |
 | Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
 | Does the ramp at each kV change really demagnetise the lenses? | Compare focus after a kV change with and without it (command 3E01 replaces the blanked ACC ramp with an objective ramp) |
@@ -52,7 +52,7 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../Firmware/CD/EOS-CD-U17-V1.23-PS
 ## How this was checked
 
 - **Disassembly:** all 13,920 instructions agree with rizin's H8/300 disassembler, including branch targets.
-- **Emulator:** 23 scenarios, none hit an unknown instruction, address or strobe. They use the real serial protocol, including log-in and checksums.
+- **Emulator:** 25 scenarios, none hit an unknown instruction, address or strobe. They use the real serial protocol, including log-in and checksums.
 - **Pins:** the emulator decodes the actual port signals. Every address the firmware writes was then found on a sheet, except lens address 14 and C8, which only reaches an option connector.
 - **Tables:** all 55 kV codes were sent and the final DAC value compared with the table.
 - **Not checked:** the older and newer firmware versions. See [V1.34](../V1.34/) for the version in Filipe's own microscope.

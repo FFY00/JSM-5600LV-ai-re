@@ -9,14 +9,14 @@ H8/338, 48 KB ROM. Code is at 0000–93BD, tables at 93BE–9AED, and the rest i
 | Node | Processor |
 |---|---|
 | 20 | FIS CPU, bus master |
-| 21 | Not identified here. FIS needs it to start |
+| 21 | AUTO, the V50 on this same CD board |
 | 22 | EOS |
 | 24 | HT |
 | 25 | EVAC |
 | 31 | LV |
 | 32 | ACU |
 
-*[F: address loaded at the start of each board's program; 20 and 21 come from the analysis of the FIS program]*
+*[F: address loaded at the start of each board's program; 20 and 21 come from the [FIS notes](../../FIS/V1.32/README.md)]*
 
 | Bytes | Meaning |
 |---|---|
@@ -45,7 +45,7 @@ The first byte is the command. For a 2-byte command, the second byte is the valu
 | 00 | 2 | kV code | 6000, then reset messages |
 | 04, 05 | 2 | Gun tilt X, gun shift X | 84, 85 |
 | 06, 07 | 2 | Gun tilt Y, gun shift Y | 86, 87 |
-| 08 | 4 | CL1 | 88 |
+| 0800 | 4 | CL1. Absolute only: 0801 and 28xx do nothing | 88 |
 | 0900, 0901 | 4 | Objective coarse, fine | 8900, 8901 |
 | 0A, 0B | 4 | Stigmators | 8A, 8B |
 | 0C | 2 | Dynamic focus amount | |
@@ -60,7 +60,7 @@ The first byte is the command. For a 2-byte command, the second byte is the valu
 | 16 | 4 | Brightness | 96 |
 | 17, 18 | 4 | Shadow contrast, COMPO brightness | 97, 98 |
 
-**Add 20 for a relative step.** 2D01 is one step up and 2DFF is one down. For the objective, 2910 and 2911 give a single step. *[F: 3FE2–401C, table 93BE; E: `kv`, `ol`, `mag`]*
+**Add 20 for a relative step**, except for CL1. 2D01 is one step up and 2DFF is one down. For the objective, 2910 and 2911 give a single step. *[F: 3FE2–401C, table 93BE; E: `kv`, `ol`, `mag`, `relative`]*
 
 | Command | Bytes | Meaning | Reply |
 |---|---|---|---|
@@ -73,7 +73,7 @@ All have 2 bytes. *[F: table 93FE]*
 
 | Command | Meaning | Reply |
 |---|---|---|
-| 4002 / 4004 | PMT voltage zero / restored | None |
+| 4002 / 4004 | HT off / on, reported by the HT board. PMT voltage goes to zero / is restored | None |
 | 4700 / 4701 | Unblank / blank | 4702 / 4704 |
 | 4801 | Reset all lenses, blanked | 4804, then 4802, then 4702 |
 | 4811 | Reset the objective, not blanked | 4814, then 4812 |
@@ -85,7 +85,7 @@ All have 2 bytes. *[F: table 93FE]*
 | 4F00–4F17 | Signal | 4F80 + signal |
 | 5000 / 5001 | Backscatter shadow off / on | 5002 / 5004 |
 | 5100–5107 | Backscatter segments and gain | 5180 + value |
-| 5700 / 5701 | Nothing, only a reply | 5702 / 5704 |
+| 5700 / 5701 | Mains frequency. V1.23 only replies and changes nothing | 5702 / 5704 |
 | 5801 | Stigmators back to the table value | 5804 |
 | 5901 / 5902 | Automatic scan start / end | |
 | 5A00 / 5A01 | External scan off / on | 5A02 / 5A04 |
@@ -94,7 +94,7 @@ All have 2 bytes. *[F: table 93FE]*
 | 6F22 | Version | EF22 010203 990719 |
 | 7720, 7722 | Blank and lock | 4704 |
 | 7721 | Unlock | None |
-| 77D0 / 77D1 | Lens board address 14 = 00 / 80 | 77D2 / 77D4 |
+| 77D0 / 77D1 | EMP mode. Writes 00 / 80 to lens board address 14 | 77D2 / 77D4 |
 | 83–98 | Values from the V50, stored only while it owns the outputs | None |
 
 One more has 4 bytes: 7204 with 0000 or 0001 chooses the variant of 5901. *[F: 5DD6, 40F2, 5C1C; E]*
@@ -103,16 +103,16 @@ One more has 4 bytes: 7204 with 0000 or 0001 chooses the variant of 5901. *[F: 5
 
 | Command | Bytes | Sets | Reply |
 |---|---|---|---|
-| 1E00, 1E01 | 6 | H offset, V offset, per range | 1E80, 1E81 |
-| 1E02, 1E03 | 6 | H gain, V gain, per range | 1E82, 1E83 |
-| 1E04 | 6 | Objective zero from the present focus | 1E84, only if accepted |
-| 1E08, 1E09 | 6 | H position, V position | None |
-| 1E0A, 1E0B | 6 | H size, V size | None |
+| 1E00, 1E01 | 4 | H offset, V offset, per range | 1E80, 1E81 |
+| 1E02, 1E03 | 4 | H gain, V gain, per range | 1E82, 1E83 |
+| 1E04 | 2 | Objective zero from the present focus | 1E84, only if accepted |
+| 1E08, 1E09 | 5 | H position, V position | None |
+| 1E0A, 1E0B | 5 | H size, V size | None |
 | 1F03–1F05 | | Autofocus alignment table | 1F03–1F05 |
 | 1F06–1F08 | | Stigmator table | 1F06–1F08 |
 | 1F09 | 4 | Working distance in mm | 8A, 8B, 8900, 90, 1F0901 |
 
-For 1E08 to 1E0B, one byte selects mode (high digit) and range (low digit). *[F: tables 943E, 9452; E: `cal`]*
+For 1E00 to 1E03, byte 3 is the range (0–3) and byte 4 the value. For 1E08 to 1E0B, byte 3 holds the scan mode (high digit, 0–5) and range (low digit, 0–3), and bytes 4 and 5 the value. *[F: tables 943E, 9452; E: `cal`, `cal_lengths`]*
 
 ## Messages sent without a request
 
@@ -135,6 +135,7 @@ These are errors in the original program.
 | Leaving an option signal (4F10 or higher) for a signal below 10 sets the video gain to 0. The program reuses the variable that holds the gain. For 07 and 09–0B it also sets the second detector voltage to 0, just after setting it | Flat or dark image until the next contrast command | 4FB2–502A; E: `option_gain` |
 | Signals 05, 06, 08, 0C–0F and 17 write brightness and gain from memory that was never set | Unpredictable image levels. The emulator got ADE for both | 4D54, 5064; E: `signal` |
 | 4702 and 4704, sent as commands, return an undefined word. So does 4700 while blanking is locked | Harmless, but confusing on a bus trace | 2B76; E: `blank` |
+| The relative CL1 command (28xx) can never run. The program turns the command into 0 or 1 first, then compares it with 2800 | CL1 can only be set absolutely | 2FDE–2FF2; E: `relative` |
 | No limit on waiting for the send queue | EOS stops if the bus stops while it has many replies to send | 66AA, 670C; E: `nobus` |
 | Objective zero outside the accepted range gives no reply | The PC side cannot tell why calibration failed | 6AF8; E: `cal` |
 

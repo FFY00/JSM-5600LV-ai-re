@@ -18,7 +18,7 @@ Times are from power-on in the emulator, with the bus ready at once.
 
 *[F: 5168; E: `boot`, `led`]*
 
-Start values: 30 kV lens setting, magnification code 09 (×35), scan mode 1, PMT signal, CL1 half scale, objective coarse 97E (59 %). *[F: 5168; E: `boot`]*
+Start values: 30 kV lens setting, magnification code 12 (×70), scan mode 1, PMT signal, CL1 half scale, objective coarse 97E (59 %). *[F: 5168; E: `boot`, `relative`]*
 
 EOS does not switch the accelerating voltage. That is the job of the HT board. EOS is only told the kV, so that the lenses can follow it.
 
@@ -90,7 +90,7 @@ For each change EOS sets the range relays, the magnification DAC, a size correct
 | 4 | 06 | 3 | |
 | 5 | 03 | 3 | |
 
-The filter gets heavier as the scan gets slower (I). Which mode is TV, slow or photo has not been proven. *[F: 6DF6; E: `scan`]*
+The filter gets heavier as the scan gets slower (I). The PC program of the JSM-5610 (V5.26) calls modes 0 to 5 SLOW1, SLOW2, SLOW3, PHOTO1, PHOTO2 and PHOTO3. *[F: 6DF6; E: `scan`; the names come from the [V1.34 documents](../V1.34/4-firmware.md)]*
 
 ## Detectors, contrast and brightness
 
@@ -106,11 +106,13 @@ The filter gets heavier as the scan gets slower (I). Which mode is TV, slow or p
 
 *[F: 4CA0, 38BA, 2DFC; E: `signal`, `video`]*
 
+The same PC program calls the signals 00 SEI, 01 REF, 02 TOPO, 03 COMPO, 04 SHADOW, 05 XR1, 06 XR2, 07 CLI, 09 TEI, 0A AUX, 0B BEI, 0C LVSE, 10 BEIC, 11 BEIR, 12 BEIY, 13 CLI, 14 EMF, 15 and 16 AUX, 17 LVSE. **V1.23 has no code for the low vacuum detector (LVSE).** *[F: 4DFE, 4E7E; names from the V1.34 documents]*
+
 **With the PMT, contrast sets the detector voltage and the video gain is fixed at 400.** So noise that rises with contrast is normal, and no response to contrast points to the high voltage rather than the video amplifier.
 
 When CL1 changes with signal 00, EOS moves the PMT voltage too, to keep the brightness of the image about equal. Setting CL1 stronger or weaker therefore also changes the contrast value. *[F: 3110, tables 946A–94CA; E: `lenses`]*
 
-Command 40 with 04 restores the PMT voltage for the stored contrast, and 02 sets it to zero. *[F: 4BC4; E: `video`]*
+**The PMT voltage follows the HT.** The HT board reports HT on as 4004 and HT off as 4002. EOS hears this and restores the PMT voltage for the stored contrast, or sets it to zero. *[F: 4BC4; E: `video`; HT side: [HT V1.18](../../HT/V1.18/2-operation.md)]*
 
 ## Stigmator, alignment and shift
 

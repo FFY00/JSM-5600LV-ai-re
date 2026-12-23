@@ -81,6 +81,15 @@ def sc_kv(r,so):
         a=s.cmd('00%02X'%i,2.5,0); v=io(a,'ACC ref')
         if v[-1:]!=[t[i]] or '6000' not in tx(a): bad.append((i,v,tx(a)))
     s.note(str(bad)[:300]); s.ok(not bad,'all 55 kV codes end at the ACC reference in table 94FE'); [s.cmd(c,4) for c in ('0037','0014','2001','2000')]; return s
+def sc_relative(r,so):
+    s=Sim(r,so); s.ok(s.m(0xf7b0)==0x12,'start-up ends at magnification code 12 (x70)')
+    for c in ('28000040','0801FFF0'): s.ok(not io(s.cmd(c),'CL1'),c+' does not change CL1')
+    s.ok(io(s.cmd('08000900'),'CL1')==[0x900],'0800 sets CL1'); return s
+def sc_cal_lengths(r,so):
+    s=Sim(r,so)
+    for c,n,v in (('1E000123','H offset',0x23),('1E010124','V offset',0x24),('1E020125','H gain',0x25),('1E030126','V gain',0x26),('1E08210900','H pos',0x900),('1E09210901','V pos',0x901),('1E0A210902','H size',0x902),('1E0B210903','V size',0x903)):
+        s.ok(io(s.cmd(c),n)==[v],c+' sets '+n)
+    s.cmd('09000700',1); s.ok('1E840700' in tx(s.cmd('1E04')),'1E04 accepted with 2 bytes'); return s
 def sc_option_gain(r,so):
     s=Sim(r,so); s.cmd('4F10'); a=s.cmd('4F00'); s.ok(io(a,'video gain')==[0],'leaving option signal 10 for signal 00 sets the video gain to 0 instead of 400')
     a=s.cmd('15000721'); s.ok(io(a,'video gain')==[0x400],'the next contrast command repairs it'); return s

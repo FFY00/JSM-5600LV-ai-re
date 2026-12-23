@@ -86,7 +86,7 @@ An open adjust wire on BJ5 or BJ6 sends the full input voltage to the output. *[
 | Connector | Pins | To |
 |---|---|---|
 | BJ1 | 3 OE +, 2 RD −, 1 BN shield: HT READY | FH2 |
-| BJ2 | 34 signals to BH1 | BH |
+| BJ2 | 34-way flat cable, [pins below](#the-flat-cable-bj2-to-bh1) | BH1 |
 | BJ3 | 10 BK and 9 WE one motor, 8 GY and 7 VT the other. Pots on 6, 5, 4 and 3, 2, 1 | Bias motors |
 | BJ4 | 8 +39, 7 0, 6 +15, 5 and 4 0, 3 −15, 2 +30, 1 0 | BH2, straight through |
 | BJ7 | 8 +43, 7 0 V, 6 +20, 5 and 4 0 V, 3 −20, 2 +35, 1 0 V | AC6 |
@@ -98,6 +98,42 @@ An open adjust wire on BJ5 or BJ6 sends the full input voltage to the output. *[
 | BH8 | 3 collector grid, 1 0 V | Detector. **Up to 300 V** |
 | BH9 | 5 +550 V, 3 −120 V, 1 0 V | Tank |
 | BH17, BH14, BH11 | Transformer drive: HT, detector, filament | Tank |
+
+### The flat cable BJ2 to BH1
+
+**Half of BJ lives from BH.** The ±15 V for TP1, TP4, TP7 and LD3 does not come straight from the regulators on BJ. It goes out on BJ4, through BH, and comes back on BJ2. LD5 and LD6 on BJ sit before that loop, so they stay lit when it is broken. *[S: 14, 16, 17]*
+
+| BJ2 and BH1 pin | Signal |
+|---|---|
+| A1, B1 | +5 V to BH, for the optocouplers |
+| A2, B2, A3 | HT on, accelerating voltage on, detector on. All low = on |
+| B3 | Low = BEI, high = SEI |
+| A4 | Low = high range |
+| B4 | Low = series |
+| A5 | Collector, low = low voltage |
+| B5 | Not connected on BJ, so relay RY7 on BH never works. It only sends the clock to the optional sockets BH5 and BH6 |
+| A6 to B9 | Not used |
+| A10, B10 | HT READY loop, below |
+| A11, B11 | Filament current present. B11 is 0 V |
+| B12, A12 | kV command (TP1), and its 0 V |
+| B13, A13 | Filament command (TP4), and its 0 V |
+| A14 | Load current, from BH |
+| B14 | Not connected on BJ |
+| A15, B15 | +15 V from BH |
+| A16, B16 | 0 V |
+| A17, B17 | −15 V from BH |
+
+*[S: 13, 16]* The two sheets give A13 and B13 opposite signs, but the wires are the same.
+
+**HT READY is one single loop through three boards:** *[S: 14, 16, 45]*
+
+```
++15 V on BH ─ R97 1 kΩ ─ BH1 A10 ─ BJ2 A10 ─ LD2 and PC12 on BJ ─ BJ1 pin 3
+ ─ FH2 pin 3 ─ RY1 and PC1 on FH ─ FH2 pin 2 ─ BJ1 pin 2 ─ BJ2 B10 ─ BH1 B10
+ ─ PC1, PC2 and LD1 on BH ─ 0 V
+```
+
+So LD2 on BJ and LD1 on BH light together, and any open point darkens both. **When LD2 on FH is lit but LD2 on BJ is dark, the cable BJ1 to FH2 is only one suspect.** BJ4, BJ2, the +15 V on BH and the optocouplers on all three boards are the others. A look at TP1 with a kV set separates them: TP1 at 0 V too means that the ±15 V does not come back from BH. *[C; I]*
 
 ### Cables from BH to the tank
 

@@ -12,8 +12,8 @@ Chip U16, board FH. The version record says 2.07, 2001-04-10. Nothing here was m
 
 ## The dump
 
-- In both reads, every 1 KB block with address bit A10 set (0400–07FF, 0C00–0FFF, ... 9C00–9FFF) is an exact copy of the block below it. A10 stayed at 0 during reading.
-- The two reads are identical from 0000 to BFFF, so they cannot repair each other.
+- In all three reads, every 1 KB block with address bit A10 set (0400–07FF, 0C00–0FFF, ... 9C00–9FFF) is an exact copy of the block below it. A10 stayed at 0 during reading.
+- The three reads (2023, November 2026 and 2026-12-23) are identical from 0000 to BFFF, so they cannot repair each other.
 - The other half looks sound. All but 78 of its 20,130 bytes decode as program or tables. Of the 100 routine pieces long enough to compare, 57 are the same as in V2.01, 35 differ, and 8 have no counterpart.
 - V2.07 is about 5.5 KB longer than V2.01.
 
@@ -77,7 +77,7 @@ U16 is read as an HN27C101 through a socket adapter. JEOL's chip is the 84-pin P
 python3 tools/check_dump.py NEW.bin
 ```
 
-Two reads years apart failed in the same way, so suspect this chip's pin or its contact first.
+Three reads, the first in 2023, failed in the same way, so suspect this chip's pin or its contact first.
 
 ### Finding a pin on the chip
 
@@ -98,14 +98,16 @@ No corner pin can cause the A10 fault.
 
 ### With a pull-up resistor on A10
 
-**Idea:** the lower half is already known, so one read with A10 held high gives the other half. Not tried yet.
+**Idea:** the lower half is already known, so one read with A10 held high gives the other half.
+
+**It has little chance if the resistor is only on adapter pin 23.** The programmer already drives that pin high for half of the read. The contact at lead 67 is the first thing to check. The read of 2026-12-23 gave the lower half again; it is not known yet whether a pull-up was fitted.
 
 *[Pins: H8/338 manual, figure 13-2. Limits: tables 13-5 and 16-1. A10 needs at least 2.4 V to read as high, and draws at most 2 µA]*
 
 1. Power off. Check that chip lead 67 connects to adapter pin 23. If it does not, connect the resistor to **lead 67 itself**, because a resistor on pin 23 would not reach the chip.
 2. Fit 4.7 kΩ from A10 to socket pin 32 (+5 V from the programmer, no other supply). Read, and save under a new name.
 3. If the file is the same as before, disconnect pin 23 from the programmer, keep it connected to the chip, and use 1 kΩ to pin 32. Read again.
-4. If it is still the same, measure lead 67 against socket pin 16 during a read. Near 0 V with 1 kΩ fitted means the pin is probably shorted inside the chip. Stop there, and do not use a smaller resistor.
+4. If it is still the same, measure lead 67 against socket pin 16 during a read. Near 0 V with 1 kΩ fitted means the pin is probably shorted inside the chip. Stop there, and do not use a smaller resistor. Near 5 V with an unchanged file means the A10 input is dead, and no resistor helps. Then a V2.07 chip from another machine is the best source.
 
 **Only read.** Programming raises pin 32 to about 6 V and pin 1 to 12.5 V.
 

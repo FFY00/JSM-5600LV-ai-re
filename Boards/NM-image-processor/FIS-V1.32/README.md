@@ -25,7 +25,7 @@ This dump is from the **terminus** machine. The hardware described here is termi
 2. **The bus traffic names the missing board.** FIS keeps repeating its search, and the last address before it starts over is the board that does not answer. [How to read it](3-troubleshooting.md#find-the-board-that-stops-the-bus) *[E: `missing_*`]*
 3. **An optional board that dies after start-up also stops the bus**, until it comes back or FIS is reset. For example LV (31). If it is absent from the start, it does no harm. *[E: `optional_dies`]*
 4. **The PC still sees a healthy SCSI device when the bus is dead.** Commands are accepted and wait in a queue. After about 40 the PC gets "busy". *[E: `queue_full`]*
-5. **This firmware does not understand PC software 5.26.** That version sends bus commands with SCSI command FA. V1.32 does not know it, does nothing and answers "good". So 5.26 could read values, but not control the microscope. *[F: F2D06; D; E: `newer_commands`]* [Details](3-troubleshooting.md#pc-software-that-does-not-match)
+5. **This firmware does not understand PC software 5.26.** That version sends bus commands with SCSI command FA. V1.32 does not know it, does nothing and answers "good". So 5.26 could read values, but not control the microscope. The older 4.04 has the same problem. *[F: F2D06; D; E: `newer_commands`]* [Details](3-troubleshooting.md#pc-software-that-does-not-match)
 6. **If the PC stops asking for news, FIS steps in.** It lets the pump-down start by itself, and it switches the front panel back on after about 2.5 s. *[E: `evac_no_pc`, `pc_stops`]*
 7. **A dead image board looks like a dead FIS.** At start-up the program waits without a time limit for a ready signal from port 150. Without it there is no SCSI and no bus. *[F: F6131; E: `np_not_ready`]* That the signal comes from board NP is *[I]*.
 8. **An interrupted SCSI transfer can hang the program.** The LEDs keep blinking because the bus runs on interrupts, but nothing is processed until FIS is reset. *[F: F284D, F2977, F2B67; E: `abort`, with a simple model of the SCSI chip]*
@@ -47,7 +47,7 @@ This dump is from the **terminus** machine. The hardware described here is termi
 
 | Question | What settles it |
 |---|---|
-| Which PC software belongs to V1.32? | Look in its SEM32.DLL for commands C0 (used by V1.32) or FA (not known to V1.32) |
+| Which PC software belongs to V1.32? **Not 5.26 and not [4.04](../../../Software/4.04/README.md)** (2000): with both, no message reaches the boards *[tested in an [emulator](../../../Communication/pc-to-hardware/listings/start-4.04-with-fis.txt)]*. Probably an older one *[I]* | Look in its SEM32.DLL for commands C0 (used by V1.32) or FA (not known to V1.32) |
 | Does the bus really start in this order, and stop without a board? | Record NM6 pins 2 and 3 with an RS485 adapter at 9600 baud, 8N1, during power-on |
 | Do a stopped bus and a running bus look different on LD1 and LD2? | Watch both LEDs in normal operation, then record what they do when the bus is down |
 | What drives port 150 bit 7? | On the newer NP board this bit is the signal CPUENA from the image logic *[S: 49]*. For this board, trace pin 17 of U22 and the data bus buffer next to it. See the [GAL notes](../GALs/README.md) |

@@ -73,7 +73,7 @@ FIS V1.32 receives bus commands with SCSI command **C0**. PC software 5.26 sends
 
 Expected result: values appear, but no command works.
 
-**This matters when replacing an NM board or changing the PC software.** The list in [compatibility.md](../../../compatibility.md) gives the software of the terminus machine as unknown. Another note in the original folder says 5.50 and 5.26 are compatible. That does not fit V1.32, unless that machine used other software.
+**This matters when replacing an NM board or changing the PC software.** The list in [compatibility.md](../../../compatibility.md) gives the software of the terminus machine as unknown. Another note in the original folder says 5.50 and 5.26 are compatible. For 5.26 that does not fit V1.32, unless that machine used other software. **The original JSM-5600 software 4.04 does not fit either.** It also sends FA, and none of its start messages reached the boards in an [emulator](../../../Communication/pc-to-hardware/listings/start-4.04-with-fis.txt). So V1.32 probably belongs to software older than 4.04, which sends C0. *[I]* 5.50 has not been checked.
 
 Filipe's machine uses 5.26 with **FIS V3.14**, which fits: 5.26 needs a newer FIS than V1.32. V3.14 accepts `FA`, see [its commands](../../NP-image-memory/FIS-V3.14/4-firmware.md#fa-send-to-the-boards).
 

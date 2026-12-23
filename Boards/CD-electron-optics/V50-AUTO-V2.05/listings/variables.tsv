@@ -1,7 +1,7 @@
 offset	bytes	name	used by	meaning
 0002	2	lib_variables	reset_entry	C library
 000C	1	first_afd_done	get_first_afd_done, set_first_afd_done	0 until the first focus after power-up
-000E	2	clock_factor	set_sample_clock	For a sample clock derived from the scan speed. Always 0 here
+000E	2	clock_factor	set_sample_clock	Factor 0B, never changed. Times 19 it is the clock N = 113 for focus with LVSE
 0010	2	flag_unused_a	set_flag_unused_a (not used), get_flag_unused_a (not used), clear_flag_unused_a (not used)	Set and cleared, never used
 0012	2	sampling_done_flag	set_sampling_done, clear_sampling_done, sampling_done	Set by the AUTO_OFF interrupt
 0014	36	table_auto_functions	run_auto_function, update_focus_distance, AFC_finest, before_chain, OL_sweep_by_WD_below_40, OL_sweep_low_mag, and 11 more	Nine far pointers for run_auto_function
@@ -11,7 +11,7 @@ offset	bytes	name	used by	meaning
 0042	2	saved_magnification	save_magnification, get_saved_magnification (not used)	Stored by a part of the focus that is not used
 0044	2	saved_contrast	save_contrast (not used), get_saved_contrast (not used)	The same for the contrast
 0046	4	saved_WD_mm	save_WD_mm, get_saved_WD_mm, step_COMPO_brightness, step_COMPO_brightness_b, bisect_COMPO_brightness, bisect_COMPO_brightness_b, and 1 more	Z sensor distance at the last focus, floating point
-004A	2	sample_clock_from_scan	set_sample_clock, auto_focus_by_signal	1 = sample clock from the scan speed
+004A	2	sample_clock_from_scan	set_sample_clock, auto_focus_by_signal	1 = use clock_factor x 19 as sample clock. Only during focus with LVSE
 004C	4	target_peak_to_peak	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, set_targets_other, step_BEI_gain_5, and 9 more	Contrast target of the running search
 0050	4	target_average	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, set_targets_other, step_brightness_down_to_target, and 11 more	Brightness target of the running search
 0054	4	report_target_contrast	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO	Copied from the report table, never read

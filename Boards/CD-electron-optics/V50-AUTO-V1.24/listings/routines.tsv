@@ -718,7 +718,7 @@ EE024	ED62:0A04	scan_until_1E20	no		Scans until 1E20 comes. Test loop
 EE09A	EE09:000A	set_timeout_left	yes	isr_timer0_countdown, start_timeout, stig_X_wobble, stig_Y_wobble	Sets the time-out counter
 EE0AC	EE09:001C	timeout_running	yes	isr_timer0_countdown, after_kv_change, wait_beam_on, set_kV_and_wait_4702, stig_X_wobble, stig_Y_wobble	Reads the time-out counter
 EE0BC	EE09:002C	start_timeout	yes	after_kv_change, wait_beam_on, cmd_1E_service, set_kV_and_wait_4702	Installs the time-out interrupt
-EE100	EE09:0070	start_timer0_reports	yes	after_kv_change, wait_beam_on, svc_1E07_reports, set_kV_and_wait_4702	Timer 0 interrupt every 5 ms for the 1E87 and 4B reports
+EE100	EE09:0070	start_timer0_reports	yes	after_kv_change, wait_beam_on, svc_1E07_reports, set_kV_and_wait_4702	Timer 0 interrupt every 10 ms for the 1E87 and 4B reports
 EE13C	EE09:00AC	stop_timeout	yes	isr_timer0_countdown, after_kv_change, wait_beam_on, cmd_1E_service, svc_1E07_reports, set_kV_and_wait_4702, and 2 more	Removes it
 EE15F	EE09:00CF	start_timer1_reports	yes	rx_4B_scan_mode	Timer 1 interrupt for contrast and brightness reports
 EE19B	EE09:010B	stop_timer1_reports	yes	rx_4B_scan_mode	Stops the 4B reports
@@ -776,7 +776,7 @@ F0B98	EF9C:11D8	COMPO_gain_relay1_3_by_distance	yes	COMPO_gain_by_distance	The s
 F0D5E	EF9C:139E	get_COMPO_gain_total	no		Returns COMPO gain total
 F0D6E	EF9C:13AE	COMPO_gain_by_distance	yes	COMPO_contrast_search	Last resort when no peak-to-peak is found. Fails to gain A00 with relay 3
 F0DEA	EF9C:142A	COMPO_contrast_search	yes	acb_mode3_4, fine_COMPO	Relay 5, relays 1 and 3, then the search by mean distance
-F0E7C	EF9C:14BC	COMPO_keep_average	no		Brightness correction if the average leaves 60 to A0
+F0E7C	EF9C:14BC	COMPO_keep_average	no		Brightness correction if the average leaves 70 to 90
 F0F08	EF9C:1548	COMPO_brightness_search	yes	acb_mode3_4, quick_COMPO	First search, start and step by condenser
 F101C	EF9C:165C	COMPO_brightness_search_old_unused	no		Older version, not used: COMPO brightness from 2C0 up. The end and the step follow the condenser. The coil is at FFF meanwhile
 F1144	EF9C:1784	COMPO_brightness_medium	no		Not used

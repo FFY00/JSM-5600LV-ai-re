@@ -11,7 +11,8 @@
 | [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, failure modes, how to tell this board from others |
 | [4-firmware.md](4-firmware.md) | RS485 messages, memory map, routines, how to run the tools |
 | [5-changes-from-v1.24.md](5-changes-from-v1.24.md) | What is new, what was fixed, what got worse, swapping the chips |
-| [listings/](listings/) | Disassembly, pseudo-C and emulator timelines |
+| [6-algorithms.md](6-algorithms.md) | Every search as an algorithm, with all limits and constants, and what it does in difficult cases |
+| [listings/](listings/) | Disassembly, pseudo-C, [all routines](listings/routines.tsv) and [variables](listings/variables.tsv) explained, the [expected objective setting](listings/expected-objective.tsv) for every kV and distance, emulator output |
 | [tools/](tools/) | Names for the disassembler, board model and test scenarios |
 
 ## The dump
@@ -36,6 +37,11 @@ One program split over two EPROMs, labelled TR0105-002, version 2.05: [U22](../.
 10. **The full gun alignment goes to 30 kV,** unless the PC chose the 5 kV type. *[F: E95E6; E: `gun`, `gun_5kv`]*
 11. **The low vacuum detector (LVSE) now works with the automatic functions.** V1.24 did nothing for it. *[F: E7446; E: `lvse`]*
 12. **The orange LED LD2 blinks when the V50 sends on its serial line.** Blinking means that the processor, its program and its clock are alive. *[S: sheet 21; F: F916E]*
+13. **Settings changed while a function runs are lost.** HT, kV, detector, magnification and vacuum messages are thrown away, and the program goes on with the old values. *[F: E0942; E: `lost_state`]*
+14. **The stigmator table in the PC decides what the automatic stigmator can reach.** With the table of the 5.26 disc, 27 of the 56 settings that Filipe's microscope had in 2002 are out of reach. *[E: `stig_2002`; D, C]* [Table](2-auto-functions.md#the-table-of-2002)
+15. **The first focus after power-up can stop far too early on a noisy picture.** The second is right. *[E: `first_focus`]*
+16. **A height sensor that flickers by one step makes every focus slow.** *[E: `focus_levels`]*
+17. **After a stopped gun alignment nothing is restored,** and the filament can stay at the highest value of the search. *[E: `gun_stop`]*
 
 ## How far to trust each statement
 
@@ -44,7 +50,7 @@ One program split over two EPROMs, labelled TR0105-002, version 2.05: [U22](../.
 | **F: address** | Proven. Read in the firmware at that address in the processor's memory (E0000 to FFFFF). The headers in the pseudo-C listing show the same address |
 | **S: sheet** | Proven. Drawn on that schematic sheet (PDF page = sheet + 3) |
 | **G: chip** | Proven. From the logic of that GAL, see [Boards/CD-electron-optics/GALs](../GALs/README.md) |
-| **E: scenario** | Tested. The real program did this in an emulator (see [timelines](listings/emulator-timelines.txt)). Its decisions are real. **The sample, optics, detector and gun are invented, and times are estimates** |
+| **E: scenario** | Tested. The real program did this in an emulator (see [scenarios](listings/emulator-timelines.txt) and [conditions](listings/emulator-conditions.txt)). Its decisions are real. **The sample, optics, detector and gun are invented, and times are estimates** |
 | **D** | From the data files and programs of PC software 5.26 |
 | **I** | Inferred. Likely, but not proven |
 
@@ -56,8 +62,9 @@ One program split over two EPROMs, labelled TR0105-002, version 2.05: [U22](../.
 |---|---|
 | **Which model does Filipe's PC name?** It decides whether gun alignment works | Open `sem.ini` in the Windows folder, section `[System]`, line `Type` |
 | What is a normal video reference? | Watch for the 1E87 01xx message during start-up, on a healthy machine |
-| How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives about 8 s for the first focus and 5 s for later ones |
+| How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives 6 to 12 s for the first focus and 1.6 to 4 s for later ones |
 | What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
+| Does `stigma.ini` on Filipe's PC still hold the values of 2002? | Open the file. 2048 everywhere means that it was replaced |
 | What are search curves on a healthy machine like? | Send 6E08 0001 after a good focus and keep the answer |
 
 **Settled from the programs and drawings, without a measurement:**
@@ -70,11 +77,13 @@ One program split over two EPROMs, labelled TR0105-002, version 2.05: [U22](../.
 
 ## How this was checked
 
-- **Comparison:** all 1,082 routines of V1.24 were matched with the 1,059 of V2.05. 841 are identical apart from addresses. The changed ones were read.
+- **Comparison:** all 1,083 routines of V1.24 were matched with the 1,056 of V2.05. 841 are identical apart from addresses. The changed ones were read.
 - **Disassembly:** all 44,080 instructions agree with `ndisasm` in length, operation and branch targets.
 - **Emulator:** 37 scenarios with 65 checks, all pass. They run the real program with the real scan tables from Filipe's U65 and U75. The 23 scenarios of V1.24 are all included.
+- **Difficult conditions:** 25 more tests with 40 checks, all pass: samples, noise, distances, faults, stops, lost messages and the values of 2002.
+- **The complete start-up of the PC,** with the values of 2002 and with those of 5.26, was sent to the program. It accepted every message.
 - **PC side:** the start-up of `SEM32.DLL` 5.26 was run with four model names.
 - **Ports:** every port the program uses matches GAL U53 and sheet 21. Every register it writes on another board was found on that board's sheet.
 - **Tables:** the kV codes match the tables in EOS and HT. The magnification codes come from the PC program's `_MAG.DAT`.
 - **Backscatter and low vacuum detector:** run with an invented detector. This shows that the functions run and end, not how good they are on the machine.
-- **Not checked:** the LaB6 case, and signals 01, 04, 07 and 0A to 15.
+- **Not checked:** the LaB6 case.

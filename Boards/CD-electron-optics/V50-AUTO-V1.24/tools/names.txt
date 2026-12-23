@@ -718,7 +718,7 @@ ED62:0A04 scan_until_1E20 # Scans until 1E20 comes. Test loop (not used)
 EE09:000A set_timeout_left # Sets the time-out counter
 EE09:001C timeout_running # Reads the time-out counter
 EE09:002C start_timeout # Installs the time-out interrupt
-EE09:0070 start_timer0_reports # Timer 0 interrupt every 5 ms for the 1E87 and 4B reports
+EE09:0070 start_timer0_reports # Timer 0 interrupt every 10 ms for the 1E87 and 4B reports
 EE09:00AC stop_timeout # Removes it
 EE09:00CF start_timer1_reports # Timer 1 interrupt for contrast and brightness reports
 EE09:010B stop_timer1_reports # Stops the 4B reports
@@ -776,7 +776,7 @@ EF9C:11D8 COMPO_gain_relay1_3_by_distance # The same with relay 1, above 7FF wit
 EF9C:139E get_COMPO_gain_total # Returns COMPO gain total (not used)
 EF9C:13AE COMPO_gain_by_distance # Last resort when no peak-to-peak is found. Fails to gain A00 with relay 3
 EF9C:142A COMPO_contrast_search # Relay 5, relays 1 and 3, then the search by mean distance
-EF9C:14BC COMPO_keep_average # Brightness correction if the average leaves 60 to A0 (not used)
+EF9C:14BC COMPO_keep_average # Brightness correction if the average leaves 70 to 90 (not used)
 EF9C:1548 COMPO_brightness_search # First search, start and step by condenser
 EF9C:165C COMPO_brightness_search_old_unused # Older version, not used: COMPO brightness from 2C0 up. The end and the step follow the condenser. The coil is at FFF meanwhile
 EF9C:1784 COMPO_brightness_medium # Not used

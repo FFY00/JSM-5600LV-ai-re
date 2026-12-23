@@ -93,6 +93,36 @@ One point takes 4 × N / 4.9152 MHz, where N is the count in V50 timer 2. *[F: 0
 
 These are durations, not a list of the combinations in use. The program uses N from 40 to 320, and 80 with pattern BA is the most common pair. That pass lasts one 60 Hz mains period, perhaps to cancel hum *[I]*.
 
+### What an oscilloscope should show
+
+All combinations that both versions of the program use. Frequencies in Hz, decimal. They follow from the point time and the cycles in the table above (C).
+
+| Function | Pattern | N (hex) | One pass | TP13, V | TP11, H |
+|---|---|---|---|---|---|
+| Brightness | BA | 28 | 8.3 ms | 480 | 360 |
+| **Contrast (ACB)** | BA | 50 | 16.7 ms | **240** | **180** |
+| Check before focus, second medium focus | BA | 3C | 12.5 ms | 320 | 240 |
+| First, wide focus. Full focus below ×2000 and above ×70,000 | BA | 64 | 20.8 ms | 192 | 144 |
+| COMPO, fine brightness | BA | 78 | 25 ms | 160 | 120 |
+| **Fine focus** | BA | C8 | 41.7 ms | **96** | **72** |
+| **No function running, 1 of 3.** Also quick contrast | 00 | 28 | 4.2 ms | **480** | **240** |
+| **No function running, 2 of 3** | FC | FA | 104 ms | **38** | **29** |
+| **No function running, 3 of 3** | BA | 140 | 66.7 ms | **60** | **45** |
+| **Gun alignment,** medium focus | 00 | 3C | 6.3 ms | **320** | **160** |
+| Full focus, ×2000 to ×70,000 | 00 | 50 | 8.3 ms | 240 | 120 |
+| **Stigmator** | FC | 82 | 54.2 ms | **74** | **55** |
+| Finest focus | FC | C8 | 83.3 ms | 48 | 36 |
+| Focus with LVSE (V2.05), 00 | 00 | 113 | 28.6 ms | 70 | 35 |
+| Focus with LVSE (V2.05), BA | BA | 113 | 57.3 ms | 70 | 52 |
+| Medium focus below ×2000 | 96 or FC | 78 or 46 | 50 or 29.2 ms | 40 to 137 | 20 to 103 |
+| Fine focus below ×2000 | 96 | E6 or B4 | 95.8 or 75 ms | 21 or 27 | 10 or 13 |
+
+*[F: every caller of the pattern routine, listed in the [algorithm page](../V50-AUTO-V2.05/6-algorithms.md)]*
+
+**U65 and U75 can be checked completely without starting a function.** While nothing runs, the program repeats three passes about five times per second, and together they use every page of the chips that the program needs, except page 6 to 9. *[F: E00A6; E: `idle` in [conditions](../V50-AUTO-V2.05/listings/emulator-conditions.txt)]* **No bursts at all on TP11 and TP13 means that the V50 is not running or hangs,** or that a line scan is active.
+
+Between two passes there is a pause while the lens or detector settles, so look at one burst. A frequency that is wrong by the same factor on both test points means a wrong sample clock (U38, timer 2). A wrong ratio between V and H means the wrong page of the pattern (U45, U30).
+
 ## What the pattern is used for
 
 1. The V50 sets the AUTO bit on the scan generator (CH). U17 there swaps the normal ramps for AUTO H and AUTO V, through cable CD13–CH11. *[F: 29C4; S: sheets 35, 37]*
@@ -104,9 +134,9 @@ The stigmator outputs *[F: 724A, 7256; S: sheet 28]* and video board settings *[
 
 A curve crosses details in several directions and has no flyback, which suits focus and astigmatism better than horizontal lines *[I]*.
 
-**Magnification changes the pattern.** The focus searches compare the magnification code at RAM 0040:017C with 42 hex, which is ×2000. Below ×2000 they use only the 512-point patterns 96 and FC. From ×2000 up they mostly use the shorter 00 and BA, and FC in one search. *[F: B04A, B16E, B1E4; the code's meaning is from the [V50-AUTO page](../V50-AUTO-V1.24/4-firmware.md), its scale from `_MAG.DAT` in the JSM-5610 V5.26 PC program]*
+**Magnification changes the pattern.** The focus searches compare the magnification code at RAM 0040:017C with 42 hex, which is ×2000. Below ×2000 the medium and fine searches use the 512-point patterns 96 and FC. From ×2000 up they use the shorter 00 and BA, and FC for the finest search. *[F: B04A, B16E, B1E4; the code's meaning is from the [V50-AUTO page](../V50-AUTO-V1.24/4-firmware.md), its scale from `_MAG.DAT` in the JSM-5610 V5.26 PC program]*
 
-The [V50-AUTO page](../V50-AUTO-V1.24/1-hardware.md#scan-pattern-sheet-23) lists which function uses which pattern: mainly BA for focus, contrast and brightness, FC for the stigmator, and 00 for average brightness, gun alignment and the Z sensor.
+The [V50-AUTO page](../V50-AUTO-V1.24/1-hardware.md#scan-pattern-sheet-23) lists which function uses which pattern: mainly BA for contrast, brightness and fine focus, FC for the stigmator, and 00 for gun alignment, medium focus and the Z sensor.
 
 ## Expected signals
 
@@ -123,24 +153,26 @@ Calculated from the resistors on sheet 23. The range is there because U74 loads 
 
 ![Simulated U65 faults](u65-faults.png)
 
-**Normal pictures stay perfect in every case.** Only auto functions suffer, and no fault code points here. The pattern shapes are calculated from the dump. The effects on the microscope are inferred. *[I]*
+**Normal pictures stay perfect in every case.** Only auto functions suffer, and no fault code points here. The pattern shapes are calculated from the dump. The effects on the microscope are inferred from tests of the real program in the emulator, with an invented sample. *[E: `faults`; I]*
 
 | Fault | At TP13 | On the machine |
 |---|---|---|
-| U65 erased, or reads all FF | Flat at the FF level | The beam runs along one horizontal line. Auto focus may still work on some samples. Auto stigmator becomes unreliable |
+| U65 erased, or reads all FF | Flat at the FF level | The beam runs along one horizontal line. **On a sample with detail in all directions everything still works.** On horizontal lines the beam sees no detail: contrast goes too high, focus and stigmator are wrong |
 | U65 missing or not driving | Unpredictable, the bus floats. It may copy H | As above, or a diagonal line |
 | Upper data bit stuck | Large jumps, half the height | Poor or inconsistent auto results |
 | Lower data bit stuck | Small steps on the curve | Probably not noticeable |
 | Address pin stuck | Repeated or missing parts of the curve | Depends on the pin. A7–A10 mix up the patterns |
 | **Both TP11 and TP13 wrong** | | Not one EPROM. Suspect U74, U72, U73, the +2.5 V reference, the counters or the GALs |
 | TP11 and TP13 good, auto still fails | | Look at cable CD13–CH11, U17 on CH, or the video input |
+| The beam does not move at all (cable, U17) | Good | Contrast rises to about AE0, focus and stigmator are wrong every time. Gun alignment still works, because it only needs the brightness |
+| U65 and U75 swapped | H and V exchanged | Nothing noticeable. The curve lies on its side, and every function still works |
 
 ### Checking and replacing the chip
 
-1. Start auto focus and look at TP11 and TP13, with ground on AG1. In X-Y mode the scope should draw the shapes at the top of this page.
+1. Look at TP11 and TP13, with ground on AG1. [No function needs to run](#what-an-oscilloscope-should-show). In X-Y mode the scope should draw the shapes at the top of this page.
 2. With power off, reseat U65. It is in a socket *[P]*.
 3. Read it as a 27C256 and compare the SHA-256 with the dump here.
-4. A new 27C256 can be programmed directly from the `.bin`. **Do not swap U65 and U75.** The patterns would lie on their side and still look plausible.
+4. A new 27C256 can be programmed directly from the `.bin`. **Do not swap U65 and U75.** The patterns would lie on their side. Everything would seem to work, and a later search for a fault would be confusing.
 
 ## Open questions
 
@@ -154,4 +186,5 @@ Calculated from the resistors on sheet 23. The range is there because U74 loads 
 - `scan_pattern.py` rebuilds both tables and runs the address logic for all six codes. Result: PASS.
 - The five GALs were decoded twice, with a separate decoder and with [`galdis.py`](../../../Tools/galdis.py). The equations agree.
 - The pattern codes were first predicted from the table layout. 00, 21, 96, BA and FC were then found in the program. A self-test style loop also uses 10, which covers 000–0FF *[F: 08A5, 08C2]*.
-- The program was read from a plain disassembly, so code reached only through indirect calls could have been missed. The full [V50-AUTO analysis](../V50-AUTO-V1.24/README.md) later also found no caller for AA36.
+- The program was read from a plain disassembly, so code reached only through indirect calls could have been missed. The full V50-AUTO analysis of [V1.24](../V50-AUTO-V1.24/README.md) and [V2.05](../V50-AUTO-V2.05/README.md) followed the message tables too, and also found no caller for the routine with pattern 21.
+- Seven faults of the scan and video path were run with the real V50-AUTO program, both versions. *[E: `faults` in [conditions](../V50-AUTO-V2.05/listings/emulator-conditions.txt)]*

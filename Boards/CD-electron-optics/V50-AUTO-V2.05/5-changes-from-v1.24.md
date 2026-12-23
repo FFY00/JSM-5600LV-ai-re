@@ -1,6 +1,6 @@
 # Changes from V1.24 to V2.05
 
-V1.24 is dated 1999-06-16 and V2.05 is dated 2002-08-05. Of 1,082 routines, 841 are the same apart from addresses. The scan patterns, the A/D targets and the hardware are the same. Commands are hexadecimal, and code addresses are V2.05.
+V1.24 is dated 1999-06-16 and V2.05 is dated 2002-08-05. Of 1,083 routines, 841 are the same apart from addresses. The scan patterns, the A/D targets and the hardware are the same. Commands are hexadecimal, and code addresses are V2.05.
 
 Both versions were run in the emulator. Effects marked I are what the change should mean on the machine. None has been seen on one.
 
@@ -13,8 +13,13 @@ Both versions were run in the emulator. Effects marked I are what the change sho
 | **Low vacuum detector, 0C and 17** | Focus, stigmator, contrast did nothing | All work *[F: E7446; E: `lvse`]* | Automatic functions with LVSE |
 | **Automatic focus after a kV change** | Started after 2.5 s even with the beam blanked | Not started, sends 5F02 only. After 3E01 as before *[E: `after_kv_blanked`]* | No nonsense focus on a black screen |
 | **Contrast or brightness search fails** | Result could be undefined | Other methods, or a fixed value *[F: E6BD0]*. At most 20 steps when halving | Fewer strange results (I) |
+| **Gun alignment stopped during the search** | Filament stays at C8, its highest search value | The filament search still runs, except when the stop comes before the first search *[E: `gun_stop`]* | Less risk of an overheated filament |
+| **Gun alignment on a black picture** | Filament goes to **C6**, almost the highest value of the search | Filament goes to 6A, the lowest *[F: E7F12, jump `jae` changed to `ja`; E: `gun_no_picture`]* | Less risk of an overheated filament |
+| **COMPO contrast search** | Brightness fixed while the gain rises | Brightness is corrected at each step *[F: F12B2]* | Search does not run into white or black (I) |
+| **Brightness by halving** | Ends within 1 of the target | Ends within 2 *[F: E61B0]* | Not noticeable |
+| **Quick contrast before focus and gun alignment** | Brightness 620, contrast steps of 8 | Brightness 680, steps of 10 *[F: E69E7]* | Gun alignment takes 36 s instead of 41 s in the emulator |
 | **Z sensor type 7804** | Unknown, sensor used as it is | 12.5 mm subtracted *[E: `z_offset`]* | For another sensor position (I). PC software 5.26 never sends it |
-| **Search curves** | 6E01 | 6E08, 6E09, 6E0A *[E: `curves`]* | [Diagnosis](4-firmware.md#search-curves) |
+| **Search curves** | 6Exx answers with an empty list | 6E08, 6E09, 6E0A send the curves *[E: `curves`]* | [Diagnosis](4-firmware.md#search-curves) |
 
 ## What matters on the bus
 
@@ -36,7 +41,6 @@ The bus program changed in the same way as in [FIS V3.14](../../../Communication
 | 4191, 41A1, 41B1 | Own meaning. Answers 4194, 4192, 41A4, 41A2, 41B4, 41B2 |
 | 6A0x | New, with answer 6A8x |
 | 6E08, 6E09, 6E0A with 0001 | New meaning, answers 6E08 to 6E12 |
-| 6E01 | Gone |
 | 7804 | New |
 | 40xx | Also switches the low vacuum detector relay |
 | 4F0C, 4F17 | Now supported |
@@ -51,6 +55,8 @@ The bus program changed in the same way as in [FIS V3.14](../../../Communication
 - The stigmator search, its table and its undefined result when all scores are 0. *[F: E791A, E763A; E: `asd_no_signal`]*
 - The widest focus search is never reached when the Z sensor is out of range. *[F: EBB97–EBBAD]*
 - 3E01 limits gun alignment to the filament.
+- All limits of the focus and stigmator searches, the table of expected objective settings, and how the PC's adjustment values are used. **So the values of 2002 mean the same in both versions.** *[F: compared routine by routine; E: `stig_2002`, `acb_targets`, `bei_brightness`]*
+- Lost settings during a function, the weak first focus, the stigmator grid without its centre, the scaling fault in the third tilt grid, and the faults of 1E10 and 1E14. *[E: the same [conditions](listings/emulator-conditions.txt) give the same decisions]*
 
 ## Swapping the chips
 

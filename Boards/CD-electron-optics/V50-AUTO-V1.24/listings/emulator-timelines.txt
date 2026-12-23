@@ -338,4 +338,4 @@ no_bus: 5901, but the RS485 bus never takes a message (as when the master stops)
     stuck: transmit queue full
     PASS  stops for ever when the queue is full
 
-23 scenarios, all checks pass
+23 run, all checks pass

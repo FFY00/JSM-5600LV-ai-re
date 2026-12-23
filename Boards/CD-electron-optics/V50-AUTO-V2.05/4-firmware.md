@@ -37,7 +37,8 @@ During a line scan only F1FA4 and the message reading run. **Automatic functions
 | Message | Effect | Answer |
 |---|---|---|
 | 1Bcb | Contrast and brightness target, [levels −4 to +4](2-auto-functions.md#acb-contrast-and-brightness) | |
-| 1Dxx | Correction subtracted from the Z sensor distance, mm (I) | |
+| 1C00–1C15, value | Brightness offsets for COMPO and SHADOW, `[BEIW1]` to `[BEIW3]` of `adjust.ini`. [Formula](6-algorithms.md#compo-and-shadow-signals-03-04) | |
+| 1Dxx | Correction subtracted from the Z sensor distance, mm | |
 | **3Exx** | **Low digit 1: every gun command does the filament only.** [PC software 5.26 sends it for some model names](2-auto-functions.md#the-model-name-in-the-pc-decides) | |
 | 4101, **4191** | Full gun alignment | 4104, 4102; 4194, 4192 |
 | **41A1** | Filament only | 41A4, 41A2 |
@@ -50,7 +51,7 @@ During a line scan only F1FA4 and the message reading run. **Automatic functions
 | **6A0x** | Gun alignment below 5 kV: 1 = at 5 kV, 0 = at 30 kV | 6A8x |
 | **6E08, 6E09, 6E0A**, second word 0001 | The last focus, stigmator, contrast [search curve](#search-curves) | 6E08 to 6E12 |
 | 6F00 | Version | EF21 0200 0502 0805 |
-| 72, second word | Two settings, use not known | |
+| 7204, second word | Line scan: high byte = number of lines, 0 = endless. Low byte = speed 0 or 1 | |
 | 7801–7803 | Fixed working distance of 20 mm | |
 | **7804** | Z sensor, less 12.5 mm. Not sent by PC software 5.26 | |
 
@@ -95,10 +96,11 @@ The magnification code selects the longer scan patterns. Codes below 42 are belo
 | 1E0C | Scale of the contrast and brightness reports | 1E8C |
 | 1E0D | Middle values of the contrast and brightness targets, for three groups of signals | 1E8D |
 | 1E0F | Measure the contrast now | 1E8F |
-| 1E10 xxx1 | Gun bias adjustment. Lowers the bias until the load current fits the kV | 02xx, 03xx |
-| 1E12 xxx1 | Contrast, then focus for the working distance calibration | 5304, 5302 |
+| 1E10 0001 kkuu | [Gun bias search](6-algorithms.md#service-searches): kk = kV code, uu = wanted load current in µA. 1E11 stops it | 1E10 0004, 1F01, 02xx, 03xx, 1F02, 1F01, 1E10 0002 |
+| 1E12 xxx1 | ACB, then a narrow objective sweep around the expected setting | 5304, 8900, 1F01, 5302 |
 | 1E13 xxx1 | Find the video offset: raises it from 64 to C7 until the average is 80 | 1E13 0004, 1E86 twice, 1E87, 1E13 0002 |
-| 1E14 1401, 3001 | Z sensor calibration, two methods | 1E14 0004, 1E85, 1E87, 1E14 0002 |
+| 1E14 1401 | Z sensor calibration. **The stage must be at 20 mm** | 1E14 1404, 1E85 twice, 1E87, 1E14 1402 |
+| 1E14 3001 | Meant as a check at 48 mm. [Never changes anything](6-algorithms.md#service-searches) | 1E14 3004, 1E14 3002 |
 | 1E15, 1E16 | Stigmator X, Y wobble, 1 on, 0 off | 0004, 0002 |
 | 1F01 | Bias table entry | |
 | 1F03–1F05 | Focus coil alignment table | |
@@ -186,7 +188,9 @@ It is probably the "normal again" partner of 5B01, the PC's stop command, left o
 | ECD34 | cmd_6E | Search curves |
 | F94E0, F916E | isr_serial_rx, isr_serial_tx | RS485 protocol |
 
-The program also contains a second copy of the EOS lens and scan code. Its hardware writes have no callers, only the versions that track the state are used. *[F: no references to F7AE2, F5EDC, F6E53, F7BEE, F7C7A]* In total 157 routines have no caller that was found.
+The program also contains a second copy of the EOS lens and scan code. Its hardware writes have no callers, only the versions that track the state are used. *[F: no references to F7AE2, F5EDC, F6E53, F7BEE, F7C7A]* In total 725 of the 1,056 routines can be reached from the start of the program, an interrupt or a message table. The other 331 are never used.
+
+**Every routine and variable is explained in a table:** [routines.tsv](listings/routines.tsv) and [variables.tsv](listings/variables.tsv).
 
 ## Running the tools
 
@@ -196,7 +200,7 @@ From the `tools` folder. All generic tools are in [../../../Tools](../../../Tool
 python3 -B scenarios.py
 ```
 
-Give names to run only some scenarios, for example `scenarios.py afd gun`. All together take about 40 s. `board.py` is the model of the hardware, sample and gun.
+Give names to run only some scenarios, for example `scenarios.py afd gun`. All together take about 2 minutes. `conditions.py` works the same way and tries difficult samples, faults and an odd order of commands. It takes several minutes. `board.py` is the model of the hardware, sample and gun.
 
 To make the disassembly again:
 

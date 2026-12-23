@@ -28455,7 +28455,7 @@ start_timeout:
   EE0FF  .data 90                                               .
 
 ; ---------------- start_timer0_reports   linear EE100
-; Timer 0 interrupt every 5 ms for the 1E87 and 4B reports
+; Timer 0 interrupt every 10 ms for the 1E87 and 4B reports
 ; called from E079:0713, E079:07FC, ED62:03F7, F3CD:020F
 start_timer0_reports:
   EE09:0070  55             push bp
@@ -33423,7 +33423,7 @@ loc_EF9C_14AC:
   EF9C:14BB  cb             retf 
 
 ; ---------------- COMPO_keep_average   linear F0E7C
-; Brightness correction if the average leaves 60 to A0 (not used)
+; Brightness correction if the average leaves 70 to 90 (not used)
 ; called from nowhere directly
 COMPO_keep_average:
   EF9C:14BC  55             push bp

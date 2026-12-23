@@ -6,7 +6,8 @@
 
 1. **Does the normal picture work, with manual focus, contrast and magnification?** If not, start with [EOS](../EOS-V1.34/3-troubleshooting.md), HT and EVAC. The V50 has no part in the normal picture.
 2. **Look at LD2 (orange) on board CD.** Blinking: the V50 runs and the bus is working. Dark or steady: see [the V50 is dead](#the-v50-is-dead).
-3. **Record the RS485 bus** (CD3 pins 2 and 3, 9600 baud, 8N1) while starting the function, and use the table below.
+3. **Look at TP11 and TP13 on board CD with no function running.** Expect three bursts, repeated about five times per second: 480, 38 and 60 Hz on TP13, 240, 29 and 45 Hz on TP11. No bursts: the program [hangs](#the-v50-hangs), even if LD2 still blinks. *[E: `idle`; C]*
+4. **Record the RS485 bus** (CD3 pins 2 and 3, 9600 baud, 8N1) while starting the function, and use the table below.
 
 **Only a beep, and nothing on the bus?** The PC is still [waiting for an earlier function](2-auto-functions.md#what-the-pc-does).
 
@@ -38,7 +39,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 
 **Signs:** the function never ends. EOS controls (focus, magnification, contrast) stop working. After a while the PC loses the other boards too. LD2 may keep blinking, because the serial interrupts still run.
 
-**Cause:** the program waits for AUTO_OFF, which says that sampling is finished. There is no time limit. *[F: E0762; E: `no_sampling_end`]* The main loop also samples the Z sensor, so with this fault **it hangs at power-up**. It still logs in on the bus, so the bus starts, runs for about 40 messages and then stops working. *[F: E00A6, EA48A; E: `no_sampling_at_start`]*
+**Cause:** the program waits for AUTO_OFF, which says that sampling is finished. There is no time limit. *[F: E0762; E: `no_sampling_end`]* The main loop also samples the Z sensor and the picture, so with this fault **it hangs at power-up**. It still logs in on the bus, so the bus starts, runs for about 40 messages and then stops working. *[F: E00A6, EA48A; E: `no_sampling_at_start`]*
 
 **To recover:** power-cycle the electronics. Restarting only the PC program does not reset the V50 (I), and EOS waits for 5D00 or a reset. **Restart the JEOL software too,** because it still [waits for the end of the function](2-auto-functions.md#what-the-pc-does) (I).
 
@@ -46,7 +47,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 |---|---|
 | U14 INTP5 | A pulse at the end of each pass |
 | TOUT2 of U14 (2S_CLK) | Sample clock, 4.9152 MHz divided by 28 to 140 hex |
-| TP11, TP13 | The scan curve, about 60 passes per second or fewer |
+| TP11, TP13 | Three bursts about five times per second, also without a function. **None while it hangs** |
 | U31, U38, U49 (GALs), counters U45, U46 | They make the clock and the stop signal |
 
 *[S: sheets 21–23; [GALs](../GALs/README.md)]*
@@ -55,22 +56,35 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 
 ## It runs, but the result is bad
 
+**One wrong chip on the scan pattern does not explain a total failure.** In the emulator all functions still worked on a normal sample with U65 or U75 erased or swapped, with half the video level, and with one dead bit in the A/D converter. Only a missing scan or missing video broke them. *[E: `faults`]*
+
 | Symptom | Likely cause | Check |
 |---|---|---|
 | Focus and stigmator are wrong every time, contrast works | Video reference missing or wrong. It is lost at power-off | Look for 1E06 or 1E13 on the bus after start-up, and the answer 1E87 01xx. See finding 6 in the [README](README.md) |
 | Everything is wrong, normal picture good | Video path to the V50, or the scan pattern | CD TP1 and TP2 must show video. TP11 and TP13 must show the pattern. Cables CD11–DH13 and CD13–CH11 |
 | Focus runs to one end, or a random value | No detail in the picture: flat sample, wrong place, magnification too low, too noisy | Try a sharp edge or gold on carbon at ×5000. **The program does not report this** *[E: `black`]* |
-| First focus after power-up is good, later ones are slow | Z sensor reading wrong, so it always does the full search | 3Fxx on the bus. CD TP3 |
-| Stigmator gets worse than the manual setting | It starts from its table, not your setting, and only moves ±A0 | Set 1F06 table through the PC's calibration, or correct by hand |
+| **Focus is always slow, but right** | The full search runs every time, because the height reading changes or does not fit the lens. One step (0.32 mm) is enough | Leave the stage alone and watch 3Fxx on the bus. It must stay the same, and be within 5 mm of 1F00 (0.1 mm). CD TP3 must be steady: one step is 1/256 of the A/D range. Suspect the Z sensor, its cable CD12, or wrong 1E05 values *[E: `focus_levels`, `sensor_mismatch`]* |
+| **First focus after power-up is far off, the second is right** | Noise stopped the first, wide search too early | Normal for this program. Focus twice, or use a slower beam or more contrast *[E: `first_focus`]* |
+| Focus also changes contrast and brightness | Contrast is below 4C0 (strong beam), or the average is far from the target | Normal. Use a smaller spot size |
+| Stigmator makes a good picture slightly worse | It never tries the table value itself, only 20 beside it | Normal for this program. Correct by hand *[E: `stig_grid`]* |
+| **Stigmator is far off, always in the same way** | The right setting is more than A0 from the table | The 1F06 messages at start-up, or `stigma.ini` on the PC. [Values of 2002](2-auto-functions.md#the-table-of-2002) *[E: `stig_2002`]* |
+| Focus and stigmator never agree | Focus settles on one line focus when the stigmators are wrong | Do focus, stigmator, focus *[E: `focus_before_stigmator`]* |
+| Automatic functions are wrong after a change of kV, detector or magnification | The change came while a function was running and was lost | Change that setting once more *[E: `lost_state`]* |
+| All distances (3Fxx) are wrong after a Z sensor calibration | 1E14 1401 was run with the stage not at 20 mm. It then stores offset 00 without an error | The answer: 1E85 0000 means it failed. Put the stage at 20 mm and repeat *[E: `z_wrong_place`]* |
+| Picture turns brighter, load current too high after a bias adjustment | 1E10 only lowers the bias. It accepts any current above the target | Compare 62xx with wanted µA × 1.28. Set the bias by hand *[E: `bias`]* |
 | Stigmator jumps to an extreme value | Perfectly constant video, for example CD11 unplugged. The program then sends an uninitialised value | CD TP2. Set the stigmators by hand afterwards *[F: E763A; E: `asd_no_signal`]* |
 | Brightness runs to its end, focus fails and gun alignment goes to a dark corner | The picture is inverted while SEI is selected | 5C00 on the bus. Send 5C01, or select SEI again in the PC. [Why](1-hardware.md#direction-of-the-video-signal) *[E: `inverted`]* |
 | Only gun alignment goes to a dark corner | An inverted backscatter picture is selected | Select SEI, then repeat it. [Why](1-hardware.md#direction-of-the-video-signal) |
-| Contrast goes to maximum | No signal from the detector | PMT voltage at DH TP2, detector, beam |
+| Contrast **and** brightness go to maximum (above FD0), ACB takes over 6 s | No video at the converter: the signal is constant | CD TP2 during ACB. Then CD11, DH13. Normal: about 2 s *[E: `faults`]* |
+| Contrast goes high, brightness does not | Weak signal, or a sample without detail | PMT voltage at DH TP2, detector, beam *[E: `acb_samples`]* |
+| Focus and stigmator wrong, contrast right but higher than usual | The beam does not follow the scan pattern | TP11 and TP13, cable CD13–CH11, AUTO bit on CH *[E: `faults`]* |
 | **Gun alignment only changes the filament** | The PC sent 3E01, because `sem.ini` names another model | `Type` in `sem.ini`, [details](2-auto-functions.md#the-model-name-in-the-pc-decides). 3E00 or 3E01 on the bus at start-up |
 | Gun alignment does not start | Filament open or cold. HT sends 61FF | [HT filament test](../../BJ-high-voltage/HT-V1.21/2-operation.md#filament-test-61xx) |
 | Low vacuum detector black after ACB | Relay bit is off until HT reports 4004 | DH address A0 bit 6, BC and BD |
 | Works in SEI, does nothing for another detector | Signal not supported | [Table](2-auto-functions.md#which-signals-are-supported) |
 | Works in high vacuum, not in low vacuum | A different focus method is used | Compare with 4402 and 4404 on the bus |
+| **Shift ends at exactly 70 or 9F** | The search only covers 70 to 9F, the right value is outside | Set shift by hand. Check the mechanical gun alignment. In 2002 Filipe's shift Y was 70 *[E: `gun_positions`; D]* |
+| Filament or alignment is strange after a stopped alignment | Nothing is restored after 5B01 | Set filament, tilt and shift by hand. **The filament may be at C8** *[E: `gun_stop`]* |
 | Gun alignment makes the picture darker or black | No beam or no video while it ran. It still stores the result | Restore the old alignment by hand. Check emission first *[E: `gun_no_beam`]* |
 | Gun alignment changes nothing, although 84 to 87 are on the bus | The gun alignment circuit on board CE, or the wrong lens board (PK02137 has no such circuit) | Filipe has PP02132-2, which has it. Measure as in [EOS](../EOS-V1.34/1-hardware.md#lenses-board-ce-group-0-sheets-2831-or-2427) |
 | Good at one kV only | Table entries per kV | The PC calibration |
@@ -93,10 +107,17 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | No time limit while waiting for the end of sampling | Hang, then a blocked bus | E0762 callers |
 | No failure message | The PC says "finished" after a skipped or failed run | E0A6E, E0AE6, E0B60 |
 | Score 0 at all 36 stigmator points | Uninitialised values go to the stigmators | E763A |
-| Wait loops drop messages | Any message that arrives while waiting for 5D04 or 5D02 is read and thrown away | E08D8, E0942 |
+| Wait loops drop messages | Any message that arrives during a function is read and thrown away when the bus is handed back, also HT, kV and detector changes *[E: `lost_state`]* | E08D8, E0942 |
 | **A message can get lost** | If several boards refuse it at the same moment, their answers collide. This version takes that as "accepted". V1.24 repeated. A lost xx02 would leave the PC waiting (I) | F94E0; E: `refused` |
 | Sending retries for ever when the queue is full | Hang if the bus stops at the wrong moment | E0846 and others; E: `no_bus` |
 | A comparison treats −1 as a large number | The widest focus search is never used when the Z sensor is out of range. Harmless | EBB97 |
 | Video reference starts at 0 | Bad focus if the PC skips the calibration | E2286 |
+| Five falling scores stop the wide search | The first focus on a noisy picture can end far off *[E: `first_focus`]* | E2CBE |
+| The stigmator grid leaves out its centre | A perfect setting becomes 20 worse | E791A |
+| Third tilt grid scaled by 2 instead of 8 | None, the lines after it repair it | E8924 |
+| Stop of the gun alignment restores nothing | Filament can stay at C8 *[E: `gun_stop`]* | E95E6 |
+| 1E14 1401 does not check the stage position | Offset 00 is stored *[E: `z_wrong_place`]* | F24F4 |
+| 1E14 3001 looks in an empty list | It never corrects anything | F266A |
+| 1E10 has no start value for other kV codes | Random start value *[E: `bias`]* | F2F9C |
 
 A "finished" from this board proves only that the program came to its end.

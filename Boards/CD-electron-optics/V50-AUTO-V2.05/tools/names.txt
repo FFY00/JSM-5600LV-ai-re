@@ -700,7 +700,7 @@ EDDD:09E6 scan_until_1E20 # Scans until 1E20 comes. Test loop (not used)
 EE82:000C set_timeout_left # Sets the time-out counter
 EE82:001E timeout_running # Reads the time-out counter
 EE82:002E start_timeout # Installs the time-out interrupt
-EE82:0072 start_timer0_reports # Timer 0 interrupt every 5 ms for the 1E87 and 4B reports
+EE82:0072 start_timer0_reports # Timer 0 interrupt every 10 ms for the 1E87 and 4B reports
 EE82:00AE stop_timeout # Removes it
 EE82:00D1 start_timer1_reports # Timer 1 interrupt for contrast and brightness reports
 EE82:010D stop_timer1_reports # Stops the 4B reports

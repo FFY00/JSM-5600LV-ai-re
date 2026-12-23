@@ -700,7 +700,7 @@ EE7B6	EDDD:09E6	scan_until_1E20	no		Scans until 1E20 comes. Test loop
 EE82C	EE82:000C	set_timeout_left	yes	isr_timer0_countdown, start_timeout, stig_X_wobble, stig_Y_wobble	Sets the time-out counter
 EE83E	EE82:001E	timeout_running	yes	isr_timer0_countdown, after_kv_change, wait_beam_on, set_kV_and_wait_4702, stig_X_wobble, stig_Y_wobble	Reads the time-out counter
 EE84E	EE82:002E	start_timeout	yes	cmd_1E_service, after_kv_change, wait_beam_on, set_kV_and_wait_4702	Installs the time-out interrupt
-EE892	EE82:0072	start_timer0_reports	yes	svc_1E07_reports, after_kv_change, wait_beam_on, set_kV_and_wait_4702	Timer 0 interrupt every 5 ms for the 1E87 and 4B reports
+EE892	EE82:0072	start_timer0_reports	yes	svc_1E07_reports, after_kv_change, wait_beam_on, set_kV_and_wait_4702	Timer 0 interrupt every 10 ms for the 1E87 and 4B reports
 EE8CE	EE82:00AE	stop_timeout	yes	isr_timer0_countdown, cmd_1E_service, svc_1E07_reports, after_kv_change, wait_beam_on, set_kV_and_wait_4702, and 2 more	Removes it
 EE8F1	EE82:00D1	start_timer1_reports	yes	rx_4B_scan_mode	Timer 1 interrupt for contrast and brightness reports
 EE92D	EE82:010D	stop_timer1_reports	yes	rx_4B_scan_mode	Stops the 4B reports

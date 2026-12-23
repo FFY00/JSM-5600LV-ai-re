@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""Runs the V50-AUTO V2.05 program on different samples, with faults, and with commands in an odd order.
+
+  python3 -B conditions.py [NAME ...]       all tests, or only the named ones
+
+scenarios.py checks each function once. This file asks how the functions behave when something is
+not ideal. The program is real. The sample, the optics, the noise and the faults are invented (see
+Scene in board.py), so the decisions are proven but the distances in counts are only a guide.
+"""
+import math, random, struct, sys, traceback
+from board import Machine, Scene, expected_ol, magnification, z_code
+from scenarios import CAL, HT_ON, KV20, STATE, bad, check, gun_host, heads, ol
+
+# RAM addresses in V2.05: level of the last focus, video zero, HT state, kV code, magnification,
+# 1C00-1C15 table, stigmator table
+LEVEL, ZERO, HT, KV, MAGN, BEI, STIG = 0x6F0, 0x4B08, 0x770, 0x4A9C, 0x5C8, 0x4AB0, 0x572C
+RELAYS, BRIGHTNESS, SHADOW = (0xE38E, 0x0406), (0xF043, 0x0058), (0xEBFB, 0x1C68)      # routines called by bei_brightness
+
+
+def send(m, *words, s=0.3): m.queue += list(words); m.run(until=lambda m: not m.queue, seconds=20); m.run(seconds=s)
+
+
+def scene(mm, kv=KV20, mag=0x50, seed=None, zerr=0, state=True, **k):
+    """A microscope with a sample at MM millimetres. zerr: error of the height sensor in mm."""
+    k.setdefault('noise', 0.05)
+    m = Machine(zsensor=z_code(mm + zerr)); m.run(seconds=1); m.reg[2].update({0xA4: 0xFF, 0xA8: 0xF7})
+    m.sp = Scene(m, kv, mm, **k); m.mag = mag
+    if seed is not None: m.sp.r.seed(seed)
+    if state:
+        m.queue += [[0x8000 | kv]] + STATE[1:] + [[0x8D00 | mag]] + CAL + HT_ON
+        m.run(until=lambda m: not m.queue, seconds=5); m.run(seconds=0.2)
+    return m
+
+
+def eos(m, **k):
+    """EOS sets an output on the lens board and reports it. ol, sx, sy."""
+    for n, v in k.items():
+        r, msg = {'ol': (4, 0x8900), 'sx': (0xD, 0x8A00), 'sy': (0xC, 0x8B00)}[n]
+        m.reg[0][r] = v & 255; m.reg[0][r | 2] = m.reg[0].get(r | 2, 0) & 0xF0 | v >> 8; send(m, [msg, v], s=0.05)
+
+
+def command(m, word, later=(), seconds=300):
+    """Send one command, and the messages LATER [(seconds, words)] while it runs. Returns seconds, passes, words sent."""
+    k, t, p, late, tick = len(m.sent), m.t, m.passes, list(later), m.ticks
+    def ticks():
+        while late and m.t - t >= late[0][0]: m.queue.append(late.pop(0)[1])
+        tick()
+    m.ticks = ticks; m.queue.append([word])
+    m.run(until=lambda m: any(x[0] == word + 1 for _, x in m.sent[k:]), seconds=seconds); m.ticks = tick
+    return m.t - t, m.passes - p, [w for _, w in m.sent[k:]]
+
+
+def focus(m):
+    s, p, _ = command(m, 0x5301); return ol(m) - m.sp.ol, s, m.rb(LEVEL)
+
+
+def picture(m):
+    """Average and swing of the picture now, on the A/D scale, measured as the program does."""
+    m.sp.prepare(m); b = m.sp.line([(m.tabh[0x500 + i] / 128 - 1, m.tabv[0x500 + i] / 128 - 1) for i in range(256)], 1)
+    w = [max(b[i:i + 32]) - min(b[i:i + 32]) for i in range(0, 512, 32)]; return sum(b) / 512, sum(w) / 16
+
+
+def gun(m, best=(0x98, 0x70, 0x88, 0x78), sat=0x90):
+    gun_host(m)
+    def beam(m):
+        g = lambda a: m.reg[0].get(a, 0x80); d = [g(a) - b for a, b in zip((0x31, 0x35, 0x30, 0x34), best)]
+        return math.exp(-(d[0]**2 + d[1]**2) / 1800 - (d[2]**2 + d[3]**2) / 3200) / (1 + math.exp(-(m.fil - sat) / 4))
+    m.beam = beam
+def gun_now(m): return [m.reg[0].get(a, 0x80) for a in (0x31, 0x35, 0x30, 0x34)]
+def hx(v): return ' '.join('%02X' % x for x in v)
+
+
+# ---- focus
+
+def focus_distances():
+    "Focus at several voltages and distances, first and second time"
+    e = []
+    for kv, mm in ((0, 10), (KV20, 6), (KV20, 48), (0x19, 20), (0x2C, 10)):
+        m = scene(mm, kv=kv); a = focus(m); b = focus(m); e.append(abs(b[0]))
+        print('    kV code %02X, %2d mm: error %.1f counts in %.1f s, then %.1f in %.1f s (level %d)' % (kv, mm, a[0], a[1], b[0], b[1], b[2]))
+    check('the second focus is always within 3 counts', max(e) < 3)
+
+
+def focus_levels():
+    "Repeat focus without a change, then change the height by one step of the sensor"
+    m = scene(22); focus(m); focus(m); r = [focus(m) for _ in range(4)]
+    print('    unchanged: ' + ', '.join('level %d %.1f s' % (x[2], x[1]) for x in r))
+    m.z += 1; m.run(seconds=1); c = focus(m); print('    sensor one step (0.32 mm) higher: level %d, %.1f s' % (c[2], c[1]))
+    check('unchanged: the quick levels 3 and 2 in turn', [x[2] for x in r] in ([3, 2, 3, 2], [2, 3, 2, 3]))
+    check('one step of the sensor: full search', c[2] == 0 and c[1] > 1.5 * min(x[1] for x in r))
+
+
+def sensor_mismatch():
+    "The height sensor disagrees with the lens by 8 mm (wrong 1E05 values, or a fault)"
+    m = scene(20, zerr=8); focus(m); r = [focus(m) for _ in range(3)]
+    print('    ' + ', '.join('level %d, error %.1f, %.1f s' % (x[2], x[0], x[1]) for x in r))
+    check('focus is right, but every time by the full search', all(x[2] == 0 and abs(x[0]) < 3 for x in r))
+
+
+def first_focus():
+    "The first focus after power-up, 6 runs with different random noise at each distance"
+    n = {}; late = []
+    for mm in (6, 20):
+        r = []
+        for seed in range(56, 62): m = scene(mm, seed=seed); r.append(focus(m)[0]); late.append(focus(m)[0])
+        n[mm] = sum(abs(x) > 50 for x in r); print('    %2d mm: %d of 6 stopped too early. Errors %s' % (mm, n[mm], '  '.join('%.0f' % x for x in r)))
+    check('some stop hundreds of counts away, and 5302 is still sent', sum(n.values()) > 0)
+    check('the second focus is right every time', all(abs(x) < 5 for x in late))
+
+
+def focus_samples():
+    "Focus on lines in one direction, coarse detail, charging, and a flickering beam"
+    e = {}
+    for n, k in (('all directions', {}), ('lines, x only', {'detail': 'x'}), ('lines, y only', {'detail': 'y'}), ('coarse', {'detail': 'coarse'}), ('charging', {'rise': 20}), ('flicker 10 %', {'flicker': 0.1})):
+        m = scene(20, **k); focus(m); a = focus(m); e[n] = a[0]; print('    %-15s error %.1f counts, %.1f s' % (n, a[0], a[1]))
+    check('all within 12 counts', all(abs(x) < 12 for x in e.values()))
+
+
+def focus_before_stigmator():
+    "Focus while the stigmators are 40h away from the right setting"
+    m = scene(20, stig=(0x840, 0x7C0)); focus(m); a = focus(m); print('    error %.1f counts' % a[0])
+    check('settles on one of the two line foci, not in the middle', 8 < abs(a[0]) < 30)
+
+
+# ---- stigmator
+
+def stig_grid():
+    "5401 with the best setting at the stored value, between grid points, and out of reach"
+    r = {}
+    for best in ((0x800, 0x800), (0x820, 0x7E0), (0x860, 0x7A0), (0x810, 0x7F0), (0x940, 0x6C0)):
+        m = scene(20, stig=best); eos(m, sx=best[0], sy=best[1], ol=round(m.sp.ol)); s, p, _ = command(m, 0x5401)
+        r[best] = (m.dac(0, 0xD, 0), m.dac(0, 0xC, 0)); print('    best %03X/%03X, set to %03X/%03X  (%.1f s, %d passes)' % (*best, *r[best], s, p))
+    check('a perfect setting at the stored value becomes 20h wrong on both axes', all(abs(x - 0x800) == 0x20 for x in r[(0x800, 0x800)]))
+    check('grid points are found exactly', r[(0x860, 0x7A0)] == (0x860, 0x7A0) and r[(0x820, 0x7E0)] == (0x820, 0x7E0))
+    check('out of reach: stays on the grid, at most A0 from the stored value', all(0x40 <= abs(x - 0x800) <= 0xA0 for x in r[(0x940, 0x6C0)]))
+
+
+def stig_2002():
+    "20 kV and 20 mm: right setting 1809/2160 (Filipe's microscope in 2002), with the 2002 table and with the table of the 5.26 disc"
+    r = {}
+    for name, v in (('2002 table', (1809, 2160)), ('5.26 disc', (2048, 2048))):
+        m = scene(20, stig=(1809, 2160)); send(m, [0x1F06, 0x0023, *v]); eos(m, sx=1809, sy=2160, ol=round(m.sp.ol)); command(m, 0x5401)
+        r[name] = (m.dac(0, 0xD, 0), m.dac(0, 0xC, 0)); print('    %-11s set to %d/%d' % (name, *r[name]))
+    check('2002 table: 32 away at most', all(abs(a - b) <= 32 for a, b in zip(r['2002 table'], (1809, 2160))))
+    check('5.26 table: X cannot be reached', abs(r['5.26 disc'][0] - 1809) > 64)
+
+
+# ---- contrast and brightness
+
+def acb_samples():
+    "5201 twice on samples with little, normal and much contrast, and with a weak and a strong beam"
+    ok = []
+    for n, k, beam in (('normal', {}, 1), ('little contrast', {'texture': 0.1}, 1), ('much contrast', {'texture': 20}, 1), ('no detail at all', {'texture': 0}, 1), ('beam x0.01', {}, .01), ('beam x30', {}, 30)):
+        m = scene(20, **k); m.beam = lambda _, b=beam: b; eos(m, ol=round(m.sp.ol)); a = command(m, 0x5201); b = command(m, 0x5201); v = picture(m)
+        print('    %-17s %.1f s, then %.1f s. Average %02X, swing %02X, contrast %03X, brightness %03X' % (n, a[0], b[0], *map(round, v), (~m.reg[2][0xA8] & 15) << 8 | ~m.reg[2][0xA4] & 255, m.dac(2, 0xAD, 0)))
+        ok.append(abs(v[0] - 0x80) < 8 and abs(v[1] - 0x30) < 8 and b[0] < a[0])
+    check('average 80 and swing 30 on every one, also without detail (then the swing is noise)', all(ok))
+
+
+def acb_targets():
+    "1E0D and 1Bcb: target values of the PC, 2002 values 53 and 133"
+    r = []
+    for w in ([[0x1E0D, 0x8030, 0x8030, 0x8030]], [[0x1E0D, 0x8535, 0x8234, 0x8234]], [[0x1BCC]], [[0x1B44]]):
+        m = scene(20); eos(m, ol=round(m.sp.ol)); send(m, *w); command(m, 0x5201); v = picture(m); r.append(v)
+        print('    %-20s average %02X, swing %02X' % (' '.join('%04X' % x for x in w[0]), round(v[0]), round(v[1])))
+    check('2002 values: average about 85, swing about 35', abs(r[1][0] - 0x85) < 5 and abs(r[1][1] - 0x35) < 6)
+
+
+def call(m, routine, *args):
+    """Call one routine of the program and return AX."""
+    from unicorn.x86_const import UC_X86_REG_SP as SP, UC_X86_REG_SS as SS, UC_X86_REG_CS as CS, UC_X86_REG_IP as IP, UC_X86_REG_AX as AX
+    u = m.u; keep = u.context_save(); ss = u.reg_read(SS); sp = u.reg_read(SP) - 0x40 & 0xFFFE
+    u.mem_write((ss << 4) + sp, struct.pack('<HH%dH' % len(args), 0x7F00, 0, *args)); u.reg_write(SP, sp)
+    u.reg_write(CS, routine[0]); u.reg_write(IP, routine[1]); u.emu_start((routine[0] << 4) + routine[1], 0x7F00, 0, 2000000)
+    a = u.reg_read(AX); u.context_restore(keep); return a
+
+
+def bei_formula(T, v, relays, inverted, shadow):
+    """Brightness on the detector board (BD, BF). T: values 1C00-1C15. shadow: None, or level 0-9."""
+    clamp = lambda x: max(0, min(0xFFF, x))
+    if not relays & 4: v += T[relays & 3]
+    else:
+        if inverted: v = 0xFFF - v
+        v = clamp(v + T[6] - int((0xB00 - v) * (T[6] - T[7]) / 0x600))
+        if inverted: v = 0xFFF - v
+        v += T[relays & 3]
+        if shadow is not None: v += T[12 + shadow]
+    v = clamp(v); return 0xFFF - v if inverted else v
+
+
+def bei_brightness():
+    "Offsets 1C00-1C15 for COMPO and SHADOW: the program against bei_formula, with the 2002 values"
+    T = [0] * 6 + [-1173, -284, 0, 0, -1177, -284, -7, -7, -7, -10, -14, -15, -15, -17, -16, -14]
+    m = scene(20); send(m, *[[0x1C00 + i, v & 0xFFFF] for i, v in enumerate(T)]); got = [m.rw(BEI + 2 * i) for i in range(22)]
+    check('the table is stored', got == [v & 0xFFFF for v in T]); n = 0; wrong = []
+    for inv in (False, True):
+        for sig in (3, 4):
+            send(m, [0x5C00] if inv else [0x5C01], [0x5C02] if inv else [0x5C04], [0x4F80 | sig])
+            for relays in (1, 3, 5, 7):
+                call(m, RELAYS, relays); row = []
+                for v in (0, 0x2C0, 0x400, 0x800, 0xB00, 0xC00, 0xFFF):
+                    call(m, BRIGHTNESS, v); g = m.dac(2, 0xBD, 0); n += 1; row.append(g)
+                    if g != bei_formula(T, v, relays, inv, call(m, SHADOW) & 0xFF if sig == 4 else None): wrong.append((inv, sig, relays, v, g))
+                if sig == 3 and relays in (1, 5): print('    %-8s relays %d: 000 2C0 400 800 B00 C00 FFF become %s' % ('inverted' if inv else 'normal', relays, ' '.join('%03X' % x for x in row)))
+    print('    %d cases, %d differ from the formula %s' % (n, len(wrong), wrong[:3])); check('the formula is exact', not wrong)
+
+
+def idle():
+    "What runs while no function is active: scan pattern, clock N and time of every pass in 3 s"
+    m = scene(20); log = []; s0 = m._sample; m.run(seconds=1)
+    m._sample = lambda: (log.append((m.t, m.pattern, m.t2)), s0())[1]
+    k = len(m.sent); t = m.t; m.run(seconds=3); n = {}
+    for a, p, c in log: n[p, c] = n.get((p, c), 0) + 1
+    for (p, c), x in sorted(n.items()): print('    pattern %02X, clock %02X: %d passes in 3 s' % (p, c, x))
+    print('    order: ' + ' '.join('%02X' % p for _, p, _ in log[:7]) + '. Messages sent: %d' % (len(m.sent) - k))
+    check('all three pages of the pattern chips are used', {p for p, _ in n} == {0x00, 0xBA, 0xFC})
+
+
+def signals():
+    "5201 and 5301 with every signal that the program supports except SEI and LVSE, high and low vacuum"
+    e = []; short = []
+    for sig in (1, 2, 3, 4, 7, 0x0A, 0x0B, 0x10, 0x11, 0x12, 0x13, 0x15):
+        for vac in (2, 4) if sig in (2, 3) else (2,):
+            m = scene(20); m.signal = sig; m.reg[2].update({0xBD: 0, 0xBF: 8}); eos(m, ol=round(m.sp.ol)); send(m, [0x5C01], [0x5C04], [0x4400 | vac], [0x4F80 | sig], [0x8800, 0x300])
+            a = command(m, 0x5201); b = focus(m); e.append(abs(b[0])); short.append(0x5204 in heads(a[2]))
+            print('    signal %02X, 44%02X: 5201 %.1f s, %d passes. Focus error %.1f, %.1f s' % (sig, vac, a[0], a[1], b[0], b[1]))
+    check('all start with 5204, and focus is within 5 counts', all(short) and max(e) < 5)
+
+
+def lvse_clock():
+    "Focus with the low vacuum detector: scan pattern and clock N of every pass"
+    m = scene(20); m.signal = 0x0C; m.reg[2].update({0xBD: 0, 0xBF: 8, 0xBC: 0}); eos(m, ol=round(m.sp.ol)); send(m, [0x5C00], [0x4404], [0x4F8C], [0x8800, 0x300]); command(m, 0x5201)
+    log = []; s0 = m._sample; m._sample = lambda: (log.append((m.pattern, m.t2)), s0())[1]; s, p, _ = command(m, 0x5301)
+    print('    %.1f s: ' % s + ', '.join('pattern %02X clock %X, %d passes' % (*k, log.count(k)) for k in sorted(set(log))))
+    check('every focus pass uses clock 113', {k[1] for k in log if k[1] not in (0x28, 0x140)} == {0x113})
+
+
+# ---- gun
+
+def gun_positions():
+    "4101 with the best alignment in the middle, far away, and out of reach of the shift search"
+    r = {}
+    for b in ((0x98, 0x70, 0x88, 0x78), (0x40, 0xC0, 0x80, 0x80), (0x80, 0x80, 0x60, 0xA0)):
+        m = scene(20); gun(m, b); s, p, _ = command(m, 0x4101); r[b] = gun_now(m); print('    best %s, found %s, filament %02X, %.0f s, %d passes' % (hx(b), hx(r[b]), m.fil, s, p))
+    check('in the middle: within 4', all(abs(x - y) <= 4 for x, y in zip(*list(r.items())[0])))
+    check('shift is only searched from 70 to 9F', r[(0x80, 0x80, 0x60, 0xA0)][2] <= 0x72 and 0x9D <= r[(0x80, 0x80, 0x60, 0xA0)][3] <= 0x9F)
+
+
+def gun_stop():
+    "5B01 at different times during 4101. Before: 90 74 84 7C, filament 88"
+    r = {}
+    for t in (0.2, 1, 5, 14, 40):
+        m = scene(20); gun(m); m.fil = 0x88; m.reg[0].update({0x31: 0x90, 0x35: 0x74, 0x30: 0x84, 0x34: 0x7C}); send(m, [0x8490], [0x8674], [0x8584], [0x877C])
+        s, p, _ = command(m, 0x4101, [(t, [0x5B01])]); r[t] = gun_now(m), m.fil, s; print('    stop at %4.1f s: ends at %.0f s with %s, filament sent %s' % (t, s, hx(r[t][0]), hx(m.fils[:1] + m.fils[-1:]) or 'never'))
+    check('the old alignment never comes back', all(x[0] != [0x90, 0x74, 0x84, 0x7C] for x in r.values()))
+    check('stopped during the first search: everything at 80', r[5][0] == [0x80] * 4)
+    check('some stops leave the filament at C8, the highest value of the search', r[1][1] == 0xC8)
+
+
+def gun_no_picture():
+    "4101 with a black picture: exactly constant, and with a little noise around the constant value"
+    r = []
+    for amp in (0, 1, 3):
+        m = scene(20); gun(m); rnd = random.Random(5); m.sp.line = lambda p, dc: bytearray(0x8E + rnd.randint(-amp, amp) for _ in range(2 * len(p)))
+        s, p, _ = command(m, 0x4101); r.append(m.fil); print('    noise +-%d: ends at %.0f s, tilt and shift %s, filament %02X' % (amp, s, hx(gun_now(m)), m.fil))
+    check('constant picture: filament goes to 6A', r[0] == 0x6A)
+
+
+# ---- orders and missing values
+
+def lost_state():
+    "HT off, kV, detector and magnification change while a function runs"
+    new = [[0x4002], [0x8019], [0x4F82], [0x8D30]]
+    def now(m): return m.rb(HT), m.rb(KV), m.rb(MAGN)
+    r = {}
+    for w in (0x5201, 0x5301, 0x5401):
+        m = scene(20); command(m, w, [(0.5 + i / 10, x) for i, x in enumerate(new)]); m.run(seconds=1); r[w] = now(m)
+        print('    during %04X: HT %02X, kV code %02X, magnification %02X' % (w, *r[w]))
+    m = scene(20); send(m, *new); r[0] = now(m); print('    while idle:  HT %02X, kV code %02X, magnification %02X' % r[0])
+    check('all are lost while a function runs', all(r[w][1:] == (KV20, 0x50) for w in (0x5201, 0x5301, 0x5401)))
+    check('all are accepted while idle', r[0][1:] == (0x19, 0x30))
+
+
+def lost_command():
+    "A second command while the first one runs"
+    m = scene(20); s, p, o = command(m, 0x5301, [(1, [0x5201])]); k = len(m.sent); m.run(seconds=5); o = heads([w for _, w in m.sent[k:]])
+    print('    5201 sent during 5301. After 5302: ' + (' '.join('%04X' % x for x in o) or 'nothing')); check('5201 is never carried out', 0x5202 not in o)
+
+
+def no_state():
+    "5301 after power-up when no board has told its state"
+    m = scene(37, state=False); a = command(m, 0x5301); print('    nothing sent: %.1f s, %d passes' % a[:2])
+    m = scene(37, state=False); send(m, [0x4004], *CAL); command(m, 0x5301); e = ol(m) - m.sp.ol; print('    only HT and 1E06: error %.0f counts' % e)
+    check('nothing sent: skipped, but still 5302', a[1] < 5); check('no kV and magnification: wrong focus, no error', abs(e) > 50)
+
+
+def wobble():
+    "1E15, stigmator X wobble, on and off, and 5301 while it runs"
+    m = scene(20); eos(m, sx=0x840); k = len(m.sent); t = m.t; send(m, [0x1E15, 1], s=5); w = [(a - t, x[1]) for a, x in m.sent[k:] if x[0] == 0x0A00]
+    print('    first at %.2f s, from %03X to %03X, one value every %.0f ms' % (w[0][0], min(x for _, x in w), max(x for _, x in w), 1000 * (w[-1][0] - w[0][0]) / (len(w) - 1)))
+    k = len(m.sent); command(m, 0x5301); n = sum(x[0] == 0x0A00 for _, x in m.sent[k:]); send(m, [0x1E15, 0], s=4); e = [x[1] for _, x in m.sent if x[0] == 0x0A00][-1]
+    print('    %d more values during 5301. After 1E15 0000 it stops at %03X' % (n, e)); check('stops at the starting value', e == 0x840)
+
+
+def scan_lines():
+    "7204, second word: high byte = number of lines"
+    r = []
+    for n in (0x0100, 0x0300):
+        m = scene(20); send(m, [0x7204, n]); a = command(m, 0x5901); b = [w for w in a[2] if w[0] >> 8 == 0x6B]; r.append(len(b)); print('    %04X: %d blocks, %.1f s' % (n, len(b), a[0]))
+    check('40 blocks for each line', r == [40, 120])
+
+
+# ---- service
+
+def bias():
+    "1E10, gun bias: a kV from the program's list, and one that is not in it"
+    r = {}
+    for kv in (0x00, 0x0A, 0x14, 0x1E):
+        m = scene(20); st = {2: 0, 3: 0}
+        def reply(w, m=m, st=st):
+            c, v = w[0] >> 8, w[0] & 255
+            if c == 0: m.queue += [[0x8000 | v], [0x4702]]
+            if c in st and len(w) == 1:
+                st[c] = v; m.queue += [[w[0] | 0x8000], [0x6200 | max(0, min(255, round(0x110 - st[2] + (0xC8 - st[3]) / 4)))]]
+        m.on_send = reply; k = len(m.sent); m.queue.append([0x1E10, 1, kv << 8 | 60]); m.run(until=lambda m: any(w[:2] == [0x1E10, 2] for _, w in m.sent[k:]), seconds=120)
+        v = [w for _, w in m.sent[k:] if w[0] == 0x1F01]; r[kv] = v; print('    kV code %02X: starts with coarse %02X fine %02X, ends with coarse %02X fine %02X' % (kv, *v[0][2:4], *v[-1][2:4]))
+    check('30 kV starts at FF/C8, 10 kV at A0/C8', r[0][0][2:4] == [0xFF, 0xC8] and r[0x14][0][2:4] == [0xA0, 0xC8])
+    check('a kV that is not in the list does not start at fine C8', r[0x1E][0][3] != 0xC8)
+
+
+def z_wrong_place():
+    "1E14 1401 with the stage at 20 mm, and at 48 mm"
+    class M(Machine):
+        z = property(lambda s: max(0, min(255, round((43 + (55 - s.mm) / 0.3235 - 128) * s.dacs.get(0x10, 0x99) / 0x99 + 128 + s.dacs.get(0x12, 0x82) - 0x82))), lambda s, v: None); mm = 20
+    r = {}
+    for mm in (20, 48):
+        m = M(); m.mm = mm; m.run(seconds=1); send(m, *STATE, *HT_ON, [0x1E05, 0x82], [0x1E05, 0x199]); k = len(m.sent); m.queue.append([0x1E14, 0x1401])
+        m.run(until=lambda m: any(w == [0x1E14, 0x1402] for _, w in m.sent[k:]), seconds=60); r[mm] = [w for _, w in m.sent[k:]]; print('    at %d mm: ' % mm + ' | '.join(' '.join('%04X' % x for x in w) for w in r[mm]))
+    check('at 20 mm it finds an offset', any(w[0] == 0x1E85 and 0x60 < w[1] < 0xA0 for w in r[20]))
+    check('at 48 mm it stores offset 00 and does not complain', [0x1E85, 0] in r[48] and [0x1E14, 0x1402] in r[48])
+
+
+# ---- faults in the video and scan path
+
+def faults():
+    "Faults of the scan pattern chips, the scan and the video input. Right values: focus 0, stigmator 860/7A0"
+    def wrap(m, g): old = m.sp.line; m.sp.line = lambda p, dc: bytearray(g(b) for b in old(p, dc))
+    def flat(m): m.tabv = m.tabh = b'\x80' * 32768
+    F = [('none', lambda m: None), ('U65 reads all FF', lambda m: setattr(m, 'tabv', b'\xff' * 32768)), ('U75 reads all FF', lambda m: setattr(m, 'tabh', b'\xff' * 32768)),
+         ('U65 and U75 swapped', lambda m: (setattr(m, 'x', m.tabv), setattr(m, 'tabv', m.tabh), setattr(m, 'tabh', m.x))), ('beam does not follow the pattern', flat),
+         ('no video, constant input', lambda m: wrap(m, lambda b: 0x8E)), ('video weak by half', lambda m: wrap(m, lambda b: int(0x8E + (b - 0x8E) / 2))), ('A/D bit 5 always 0', lambda m: wrap(m, lambda b: b & ~0x20))]
+    r = {}
+    for n, f in F:
+        m = scene(20, stig=(0x860, 0x7A0)); eos(m, sx=0x860, sy=0x7A0, ol=round(m.sp.ol)); f(m); send(m, *CAL); a = command(m, 0x5201); v = (~m.reg[2][0xA8] & 15) << 8 | ~m.reg[2][0xA4] & 255, m.dac(2, 0xAD, 0)
+        e = [focus(m)[0] for _ in range(2)]; command(m, 0x5401); s = m.dac(0, 0xD, 0), m.dac(0, 0xC, 0); r[n] = e, s, a, v
+        print('    %-33s 5201 %.1f s, contrast %03X, brightness %03X. Focus error %.0f, then %.0f. Stigmator %03X/%03X' % (n, a[0], *v, *e, *s))
+    check('one bad scan chip: second focus and stigmator still right on this sample', all(abs(r[n][0][1]) < 3 and r[n][1] == (0x860, 0x7A0) for n in ('U65 reads all FF', 'U75 reads all FF', 'U65 and U75 swapped')))
+    check('no scan: focus is wrong', abs(r['beam does not follow the pattern'][0][1]) > 50)
+    check('no video: contrast and brightness at their ends, stigmator off the grid', r['no video, constant input'][3][0] > 0xFD0 and r['no video, constant input'][3][1] > 0xFD0 and abs(r['no video, constant input'][1][1] - 0x800) > 0xA0)
+
+
+ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_2002, acb_samples, acb_targets, bei_brightness, signals, idle, lvse_clock,
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, wobble, scan_lines, bias, z_wrong_place, faults]
+
+if __name__ == '__main__':
+    pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]
+    for f in pick:
+        print('%s: %s' % (f.__name__, f.__doc__), flush=True)
+        try: f()
+        except Exception: traceback.print_exc(file=sys.stdout); bad.append(f.__name__)
+    print('\n%d tests, %s' % (len(pick), 'all checks pass' if not bad else 'FAILED: ' + '; '.join(bad)))
+    sys.exit(bool(bad))

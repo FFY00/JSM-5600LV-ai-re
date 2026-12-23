@@ -1,0 +1,158 @@
+focus_distances: Focus at several voltages and distances, first and second time
+    kV code 00, 10 mm: error 0.1 counts in 9.5 s, then -0.2 in 2.2 s (level 0)
+    kV code 0A,  6 mm: error -1517.6 counts in 10.6 s, then -0.2 in 2.2 s (level 0)
+    kV code 0A, 48 mm: error -0.0 counts in 6.9 s, then 0.0 in 2.6 s (level 0)
+    kV code 19, 20 mm: error -684.4 counts in 9.2 s, then -1.2 in 2.2 s (level 0)
+    kV code 2C, 10 mm: error -0.3 counts in 9.5 s, then -0.2 in 2.2 s (level 0)
+    PASS  the second focus is always within 3 counts
+focus_levels: Repeat focus without a change, then change the height by one step of the sensor
+    unchanged: level 3 1.6 s, level 2 1.2 s, level 3 1.5 s, level 2 1.2 s
+    sensor one step (0.32 mm) higher: level 0, 2.1 s
+    PASS  unchanged: the quick levels 3 and 2 in turn
+    PASS  one step of the sensor: full search
+sensor_mismatch: The height sensor disagrees with the lens by 8 mm (wrong 1E05 values, or a fault)
+    level 0, error -0.2, 2.4 s, level 0, error -0.2, 2.5 s, level 0, error 0.4, 2.5 s
+    PASS  focus is right, but every time by the full search
+first_focus: The first focus after power-up, 6 runs with different random noise at each distance
+     6 mm: 1 of 6 stopped too early. Errors -1518  0  0  0  0  0
+    20 mm: 2 of 6 stopped too early. Errors 0  0  0  -554  0  -676
+    PASS  some stop hundreds of counts away, and 5302 is still sent
+    PASS  the second focus is right every time
+focus_samples: Focus on lines in one direction, coarse detail, charging, and a flickering beam
+    all directions  error 0.1 counts, 2.2 s
+    lines, x only   error -0.6 counts, 2.2 s
+    lines, y only   error 0.1 counts, 2.2 s
+    coarse          error -5.7 counts, 2.5 s
+    charging        error 0.1 counts, 2.2 s
+    flicker 10 %    error 0.1 counts, 2.4 s
+    PASS  all within 12 counts
+focus_before_stigmator: Focus while the stigmators are 40h away from the right setting
+    error -18.4 counts
+    PASS  settles on one of the two line foci, not in the middle
+stig_grid: 5401 with the best setting at the stored value, between grid points, and out of reach
+    best 800/800, set to 820/7E0  (2.4 s, 37 passes)
+    best 820/7E0, set to 820/7E0  (2.4 s, 37 passes)
+    best 860/7A0, set to 860/7A0  (2.4 s, 37 passes)
+    best 810/7F0, set to 820/7E0  (2.4 s, 37 passes)
+    best 940/6C0, set to 860/760  (2.4 s, 37 passes)
+    PASS  a perfect setting at the stored value becomes 20h wrong on both axes
+    PASS  grid points are found exactly
+    PASS  out of reach: stays on the grid, at most A0 from the stored value
+stig_2002: 20 kV and 20 mm: right setting 1809/2160 (Filipe's microscope in 2002), with the 2002 table and with the table of the 5.26 disc
+    2002 table  set to 1841/2192
+    5.26 disc   set to 1888/2144
+    PASS  2002 table: 32 away at most
+    PASS  5.26 table: X cannot be reached
+acb_samples: 5201 twice on samples with little, normal and much contrast, and with a weak and a strong beam
+    normal            2.1 s, then 1.1 s. Average 81, swing 34, contrast 740, brightness 7DD
+    little contrast   2.3 s, then 1.1 s. Average 80, swing 31, contrast A00, brightness 5D5
+    much contrast     1.9 s, then 1.2 s. Average 80, swing 35, contrast 470, brightness 835
+    no detail at all  2.3 s, then 1.2 s. Average 80, swing 33, contrast AD0, brightness 469
+    beam x0.01        4.1 s, then 1.1 s. Average 81, swing 32, contrast F90, brightness 7DD
+    beam x30          2.0 s, then 1.1 s. Average 81, swing 34, contrast 420, brightness 7DD
+    PASS  average 80 and swing 30 on every one, also without detail (then the swing is noise)
+acb_targets: 1E0D and 1Bcb: target values of the PC, 2002 values 53 and 133
+    1E0D 8030 8030 8030  average 82, swing 31
+    1E0D 8535 8234 8234  average 86, swing 36
+    1BCC                 average B2, swing 16
+    1B44                 average 50, swing 51
+    PASS  2002 values: average about 85, swing about 35
+bei_brightness: Offsets 1C00-1C15 for COMPO and SHADOW: the program against bei_formula, with the 2002 values
+    PASS  the table is stored
+    normal   relays 1: 000 2C0 400 800 B00 C00 FFF become 000 2C0 400 800 B00 C00 FFF
+    normal   relays 5: 000 2C0 400 800 B00 C00 FFF become 1C8 2F1 378 527 66B 6D7 886
+    inverted relays 1: 000 2C0 400 800 B00 C00 FFF become FFF D3F BFF 7FF 4FF 3FF 000
+    inverted relays 5: 000 2C0 400 800 B00 C00 FFF become 886 75E 6D7 527 3E3 377 1C8
+    112 cases, 0 differ from the formula []
+    PASS  the formula is exact
+signals: 5201 and 5301 with every signal that the program supports except SEI and LVSE, high and low vacuum
+    signal 01, 4402: 5201 1.9 s, 49 passes. Focus error 0.1, 2.2 s
+    signal 02, 4402: 5201 1.1 s, 27 passes. Focus error 0.1, 2.2 s
+    signal 02, 4404: 5201 1.1 s, 27 passes. Focus error 0.1, 2.2 s
+    signal 03, 4402: 5201 1.9 s, 40 passes. Focus error 0.1, 2.2 s
+    signal 03, 4404: 5201 1.9 s, 40 passes. Focus error 0.1, 2.2 s
+    signal 04, 4402: 5201 1.9 s, 40 passes. Focus error 0.1, 2.2 s
+    signal 07, 4402: 5201 1.5 s, 14 passes. Focus error 0.1, 2.2 s
+    signal 0A, 4402: 5201 1.5 s, 14 passes. Focus error 0.1, 2.2 s
+    signal 0B, 4402: 5201 1.5 s, 14 passes. Focus error 0.1, 2.2 s
+    signal 10, 4402: 5201 1.5 s, 14 passes. Focus error 0.1, 2.2 s
+    signal 11, 4402: 5201 1.5 s, 14 passes. Focus error 0.1, 2.2 s
+    signal 12, 4402: 5201 1.5 s, 14 passes. Focus error 0.1, 2.2 s
+    signal 13, 4402: 5201 1.5 s, 14 passes. Focus error 0.1, 2.2 s
+    signal 15, 4402: 5201 1.5 s, 14 passes. Focus error 0.1, 2.2 s
+    PASS  all start with 5204, and focus is within 5 counts
+idle: What runs while no function is active: scan pattern, clock N and time of every pass in 3 s
+    pattern 00, clock 28: 16 passes in 3 s
+    pattern BA, clock 140: 16 passes in 3 s
+    pattern FC, clock FA: 16 passes in 3 s
+    order: BA 00 FC BA 00 FC BA. Messages sent: 0
+    PASS  all three pages of the pattern chips are used
+gun_positions: 4101 with the best alignment in the middle, far away, and out of reach of the shift search
+    best 98 70 88 78, found 99 71 87 76, filament 94, 41 s, 2871 passes
+    best 40 C0 80 80, found 2D BD 81 7F, filament 94, 43 s, 3394 passes
+    best 80 80 60 A0, found 7F 81 70 9E, filament 94, 42 s, 3073 passes
+    PASS  in the middle: within 4
+    PASS  shift is only searched from 70 to 9F
+gun_stop: 5B01 at different times during 4101. Before: 90 74 84 7C, filament 88
+    stop at  0.2 s: ends at 41 s with 96 71 89 79, filament sent C8 94
+    stop at  1.0 s: ends at 2 s with 80 80 80 80, filament sent C8 C8
+    stop at  5.0 s: ends at 6 s with 80 80 80 80, filament sent C8 C8
+    stop at 14.0 s: ends at 15 s with 80 50 80 80, filament sent C8 C8
+    stop at 40.0 s: ends at 41 s with 96 71 89 79, filament sent C8 94
+    PASS  the old alignment never comes back
+    PASS  stopped during the first search: everything at 80
+    PASS  some stops leave the filament at C8, the highest value of the search
+gun_no_picture: 4101 with a black picture: exactly constant, and with a little noise around the constant value
+    noise +-0: ends at 48 s, tilt and shift 0F 0F 87 87, filament C6
+    noise +-1: ends at 48 s, tilt and shift 6B B9 9E 90, filament C6
+    noise +-3: ends at 48 s, tilt and shift 07 7D 97 9E, filament C6
+    PASS  constant picture: filament goes to C6
+lost_state: HT off, kV, detector and magnification change while a function runs
+    during 5201: HT 04, kV code 0A, magnification 50
+    during 5301: HT 04, kV code 0A, magnification 50
+    during 5401: HT 04, kV code 0A, magnification 50
+    while idle:  HT 02, kV code 19, magnification 30
+    PASS  all are lost while a function runs
+    PASS  all are accepted while idle
+lost_command: A second command while the first one runs
+    5201 sent during 5301. After 5302: nothing
+    PASS  5201 is never carried out
+no_state: 5301 after power-up when no board has told its state
+    nothing sent: 0.0 s, 0 passes
+    only HT and 1E06: error -253 counts
+    PASS  nothing sent: skipped, but still 5302
+    PASS  no kV and magnification: wrong focus, no error
+wobble: 1E15, stigmator X wobble, on and off, and 5301 while it runs
+    first at 1.03 s, from 54C to B34, one value every 92 ms
+    92 more values during 5301. After 1E15 0000 it stops at 840
+    PASS  stops at the starting value
+scan_lines: 7204, second word: high byte = number of lines
+    0100: 40 blocks, 0.1 s
+    0300: 120 blocks, 0.1 s
+    PASS  40 blocks for each line
+bias: 1E10, gun bias: a kV from the program's list, and one that is not in it
+    kV code 00: starts with coarse FF fine C8, ends with coarse FC fine 00
+    kV code 0A: starts with coarse FF fine C8, ends with coarse FC fine 00
+    kV code 14: starts with coarse A0 fine C8, ends with coarse A0 fine C8
+    kV code 1E: starts with coarse 00 fine 40, ends with coarse 00 fine 40
+    PASS  30 kV starts at FF/C8, 10 kV at A0/C8
+    PASS  a kV that is not in the list does not start at fine C8
+z_wrong_place: 1E14 1401 with the stage at 20 mm, and at 48 mm
+    at 20 mm: 1E14 1404 | 1E85 0080 | 1E85 0199 | 1E87 0014 | 1E14 1402
+    at 48 mm: 1E14 1404 | 1E85 0000 | 1E85 0199 | 1E87 0032 | 1E14 1402
+    PASS  at 20 mm it finds an offset
+    PASS  at 48 mm it stores offset 00 and does not complain
+faults: Faults of the scan pattern chips, the scan and the video input. Right values: focus 0, stigmator 860/7A0
+    none                              5201 2.1 s, contrast 740, brightness 7DE. Focus error 0, then 0. Stigmator 860/7A0
+    U65 reads all FF                  5201 2.1 s, contrast 7C0, brightness 79E. Focus error 0, then 0. Stigmator 860/7A0
+    U75 reads all FF                  5201 2.2 s, contrast 760, brightness 7EE. Focus error 0, then 0. Stigmator 860/7A0
+    U65 and U75 swapped               5201 2.1 s, contrast 750, brightness 7DE. Focus error 0, then 0. Stigmator 860/7A0
+    beam does not follow the pattern  5201 2.5 s, contrast AE0, brightness 1DE. Focus error -433, then -203. Stigmator 860/860
+    no video, constant input          5201 7.3 s, contrast FF8, brightness FFE. Focus error -606, then 1165. Stigmator 721/36B
+    video weak by half                5201 1.1 s, contrast 820, brightness 7BF. Focus error 0, then 0. Stigmator 860/7A0
+    A/D bit 5 always 0                5201 2.2 s, contrast 6E0, brightness 7D6. Focus error 0, then -0. Stigmator 860/7E0
+    PASS  one bad scan chip: second focus and stigmator still right on this sample
+    PASS  no scan: focus is wrong
+    PASS  no video: contrast and brightness at their ends, stigmator off the grid
+
+24 run, all checks pass

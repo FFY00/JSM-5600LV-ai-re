@@ -28972,7 +28972,7 @@ start_timeout:
   EE891  .data 90                                               .
 
 ; ---------------- start_timer0_reports   linear EE892
-; Timer 0 interrupt every 5 ms for the 1E87 and 4B reports
+; Timer 0 interrupt every 10 ms for the 1E87 and 4B reports
 ; called from EDDD:03DB, EF4A:0366, EF4A:0469, F2D1:0211
 start_timer0_reports:
   EE82:0072  55             push bp

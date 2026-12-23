@@ -776,28 +776,28 @@ after_kv_blanked: 550C, then a kV change after which the beam never comes back (
     in: 550C
     time limit after 1.1 s, 17 passes
     in: 8005
-       3.20 s  5D01
-       3.20 s  5D00
-       3.20 s  8900 0800
-       3.20 s  4B01
-       3.20 s  5F02
+       3.21 s  5D01
+       3.21 s  5D00
+       3.21 s  8900 0800
+       3.21 s  4B01
+       3.21 s  5F02
     done after 3.2 s, 0 passes
     PASS  3E00: nothing is run, only 5F02
     in: 550C
     time limit after 1.1 s, 17 passes
     in: 8005
-       3.20 s  5D01
-       3.20 s  5F04
-      11.59 s  9500 0760
-      11.59 s  9600 07CE
-      11.59 s  9500 0760
-      11.59 s  9600 07CE
-      12.65 s  9500 0760
-      12.65 s  9600 07DD
-      12.65 s  5D00
-      12.65 s  8900 0A80
-      12.65 s  4B01
-      12.65 s  5F02
+       3.21 s  5D01
+       3.21 s  5F04
+      11.60 s  9500 0760
+      11.60 s  9600 07CE
+      11.60 s  9500 0760
+      11.60 s  9600 07CE
+      12.66 s  9500 0760
+      12.66 s  9600 07DD
+      12.66 s  5D00
+      12.66 s  8900 0A80
+      12.66 s  4B01
+      12.66 s  5F02
     done after 12.7 s, 343 passes
     PASS  3E01: starts anyway, 5F04 and 5F02
 curves: 6E08, 6E09 and 6E0A give the last focus, stigmator and contrast curves
@@ -890,4 +890,4 @@ refused: A message that the other boards refuse with F9, or answer with a damage
     PASS  after F9 it hands on the turn and repeats at its next turn
     PASS  after a damaged answer the message is lost
 
-37 scenarios, all checks pass
+37 run, all checks pass

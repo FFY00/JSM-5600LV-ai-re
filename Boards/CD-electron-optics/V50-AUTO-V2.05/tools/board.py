@@ -23,7 +23,6 @@ DELAY_S = 296 * 3 / CPU_HZ + 45 / CPU_HZ          # one E0462 unit
 DELAY, SAMPLED, WAITING, QUEUE = 0xE0462, 0xE0762, 0xF99A6, 0xF9070
 TX, TX_READ, TX_WRITE = 0x5838, 0x58B9, 0x58BC
 RX, RX_READ, RX_WRITE, RX_FRAME = 0x58E2, 0x5969, 0x596A, 0x5962
-TIMER_SEG = 0xE060
 
 
 def find(part):
@@ -93,6 +92,71 @@ class Specimen:
         return out
 
 
+MAG = {0: 18, 0x18: 100, 0x22: 200, 0x38: 1000, 0x42: 2000, 0x4E: 5000, 0x67: 30000, 0x72: 70000, 0x87: 300000}   # _MAG.DAT
+
+
+def magnification(code):
+    k = sorted(MAG); i = max(j for j, c in enumerate(k[:-1]) if c <= code)
+    a, b = k[i], k[i + 1]; return MAG[a] * (MAG[b] / MAG[a]) ** ((code - a) / (b - a))
+
+
+class Scene(Specimen):
+    """A specimen at a distance in mm, with the blur from geometry and the program's own lens table.
+
+    Invented: the sample, the beam half-angle (aperture radius / distance, 30 um aperture), the noise,
+    and the stigmators (right at 800 unless stig is given).
+    From the program: objective setting for each kV and distance (table OL_TABLE), so the slope in
+    mm per count. detail: 'all', 'x' or 'y' (lines in one direction only), 'coarse' (no fine detail).
+    noise: random part of each sample, as a fraction of the detector gain. rise: brightness change
+    per second (charging). flicker: beam change per pass, as a fraction.
+    offset: focus of the sample away from the table, in counts."""
+    def __init__(s, m, kv, mm, detail='all', noise=0.0, rise=0.0, flicker=0.0, offset=0, aperture=0.03, stig=(0x800, 0x800), **k):
+        s.m, s.kv, s.mm, s.detail, s.noise, s.rise, s.flicker, s.ap = m, kv, mm, detail, noise, rise, flicker, aperture
+        super().__init__(ol=expected_ol(m.rom, kv, mm) + offset, stig=stig, **k)
+        lo, hi = max(1, int(mm) - 2), min(50, int(mm) + 2)
+        s.slope = (hi - lo) / abs(expected_ol(m.rom, kv, hi) - expected_ol(m.rom, kv, lo))     # mm per count
+        if detail == 'x': s.waves = [(math.hypot(a, b), 0, p) for a, b, p in s.waves]
+        if detail == 'y': s.waves = [(0, math.hypot(a, b), p) for a, b, p in s.waves]
+        if detail == 'coarse': s.waves = [w for w in s.waves if math.hypot(w[0], w[1]) < 6]
+        s.t0 = m.t
+        import random
+        s.r = random.Random(56)
+    def prepare(s, m):
+        half = 60 / magnification(m.mag)         # half the picture width, mm
+        per_count = s.ap / s.mm * s.slope / half                        # blur per count, picture units
+        d = s.error(m)
+        ax, ay = (m.dac(0, 0x0D, 0x800) - s.stig[0]) / 4, (m.dac(0, 0x0C, 0x800) - s.stig[1]) / 4
+        super().prepare(m)
+        s.w = []
+        for kx, ky, p in s.waves:
+            t = 2 * math.atan2(ky, kx)
+            blur = 0.01 + per_count * abs(d + ax * math.cos(t) + ay * math.sin(t))
+            s.w.append((kx, ky, p, math.exp(-min(700, (kx * kx + ky * ky) * blur * blur / 2))))
+        if s.flicker: s.gain *= 1 + s.r.uniform(-s.flicker, s.flicker)
+        s.level += s.rise * (m.t - s.t0)
+    def line(s, points, dc):
+        out = super().line(points, dc)
+        if s.noise:
+            n = abs(s.gain) * s.noise
+            out = bytearray(max(0, min(255, int(b + s.r.gauss(0, n)))) for b in out)
+        return out
+
+
+OL_TABLE = 0xE0C5C                               # 30 rows of kV x 51 distances, 0 to 50 mm
+
+
+def expected_ol(rom, kv, mm):
+    """The program's own table: objective setting for a kV code and a distance in mm."""
+    row = kv if kv <= 0x1A else 0x1B if kv < 0x25 else 0x1C if kv < 0x2F else 0x1D if kv <= 0x34 else 0
+    g = lambda d: struct.unpack_from('<H', rom, OL_TABLE - 0xE0000 + 2 * (row * 51 + d))[0]
+    i = min(49, int(mm)); return g(i) + (g(i + 1) - g(i)) * (mm - i)
+
+
+def z_code(mm):
+    """The A/D number of the Z sensor for a distance (F: EA48A)."""
+    return round(43 + (55 - mm) / 0.3235)
+
+
 class Machine:
     def __init__(m, specimen=None, answer_bus=True, sampling=True, zsensor=0x60, bus=True):
         m.bus, m.stuck, m.signal = bus, 0, 0; m.garbled = False
@@ -103,11 +167,11 @@ class Machine:
         m.answer_bus, m.sampling, m.z = answer_bus, sampling, zsensor
         m.reg = {b: {} for b in range(8)}
         m.addr = {}
-        m.t = 0.0; m.t0_next = None; m.sent = []; m.queue = []; m.log = []
+        m.t = 0.0; m.tick = [None, None]; m.sent = []; m.queue = []; m.log = []
         m.data = 0xFF; m.ctl = 0xFF; m.pattern = m.mode = 0; m.count = 0; m.t2 = 30; m.t2w = 0
         m.imr = 0xFF; m.icw = 0; m.pend = False; m.passes = 0; m.dacs = {}
         m.dirs = m.rxbyte = 0; m.sermask = 3; m.wire = []
-        m.on_send = lambda words: None
+        m.on_send = lambda words: None; m.mag = 0x50
         m.stop = None; m.limit = None
         u = m.u = Uc(UC_ARCH_X86, UC_MODE_16)
         u.mem_map(0, 0x10000); u.mem_map(0xE0000, 0x20000); u.mem_write(0xE0000, m.rom)
@@ -218,7 +282,7 @@ class Machine:
     def _delay(m, u, a, s, d):
         m.drain()
         m.t += (m.stackw(4) or 65536) * DELAY_S
-        m._go(m._ret)
+        m._go(lambda: (m._ret(), m.ticks()))
     def _poll(m, u, a, s, d):
         m.drain()
         m.t += 40 / CPU_HZ
@@ -237,11 +301,20 @@ class Machine:
             for b in [len(words) * 2] + [x for w in words for x in (w >> 8, w & 255)]:
                 u.mem_write(RX + p, bytes([b])); p = (p + 1) % 128
             u.mem_write(RX_WRITE, bytes([p])); u.mem_write(RX_FRAME, bytes([p]))
-        if not m.imr & 1 and m.rw(0x3E2) == TIMER_SEG:       # timer 0, 10.17 ms
-            if m.t0_next is None: m.t0_next = m.t
-            if m.t >= m.t0_next:
-                m.t0_next = m.t + 50000 / TIMER_HZ; m._go(lambda: m._irq(0xF8))
-        else: m.t0_next = None
+        if m.due(): m._go(m.ticks)
+    def due(m):
+        "Timers 0 (vector F8) and 1 (FA) every 10.17 ms, once the program has installed and unmasked them"
+        r = []
+        for n, (vec, bit) in enumerate(((0xF8, 1), (0xFA, 4))):
+            if m.imr & bit or m.rw(vec * 4 + 2) < 0xE000: m.tick[n] = None
+            elif m.tick[n] is None: m.tick[n] = m.t + 50000 / TIMER_HZ
+            elif m.t >= m.tick[n]: r.append((n, vec))
+        return r
+    def ticks(m):
+        for i in range(1000):
+            d = m.due()
+            if not d: break
+            for n, vec in d: m.tick[n] += 50000 / TIMER_HZ; m.interrupt(vec)
     def _tx(m, u, a, s, d):
         m.drain()
         m.stuck = 0 if m.bus else m.stuck + 1

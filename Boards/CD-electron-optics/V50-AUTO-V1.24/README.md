@@ -12,7 +12,8 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 | [2-auto-functions.md](2-auto-functions.md) | What each automatic function does, step by step, with ranges and times |
 | [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, failure modes, how to tell this board from others |
 | [4-firmware.md](4-firmware.md) | RS485 messages, memory map, routines, how to run the tools |
-| [listings/](listings/) | Disassembly, pseudo-C and emulator timelines |
+| [5-algorithms.md](5-algorithms.md) | Every search as an algorithm, with all limits and constants, and what it does in difficult cases |
+| [listings/](listings/) | Disassembly, pseudo-C, [all routines](listings/routines.tsv) and [variables](listings/variables.tsv) explained, the [expected objective setting](listings/expected-objective.tsv) for every kV and distance, emulator output |
 | [tools/](tools/) | Names for the disassembler, board model and test scenarios |
 
 ## Key findings
@@ -27,6 +28,10 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 8. **Full gun alignment asks for 30 kV,** whatever kV was set, and goes back afterwards. EOS passes the request on to HT with 6000. *[F: E91FE, E90FC; E: `gun`; [EOS](../EOS-V1.23/4-firmware.md), [HT](../../BJ-high-voltage/HT-V1.18/2-operation.md)]*
 9. **The Z sensor affects automatic focus.** A bad reading does not stop it, but forces the slow full search each time. *[F: EA49A, EB3C2]*
 10. **The orange LED LD2 blinks when the V50 sends on its serial line.** Blinking means that the processor, its program and its clock are alive. *[S: sheet 21; F: F962A]*
+11. **Gun alignment can leave the filament almost at the maximum.** On a black picture it ends at C6 *[E: `gun_no_picture`]*, after a stop at C8. Set it back by hand. *[F: E91FE; E: `gun_stop`]*
+12. **Settings changed while a function runs are lost.** HT, kV, detector, magnification and vacuum messages are thrown away, and the program goes on with the old values. *[F: E0A9E; E: `lost_state`]*
+13. **The first focus after power-up can stop far too early on a noisy picture.** The second is right. *[E: `focus_distances`, `first_focus`]*
+14. **A height sensor that flickers by one step makes every focus slow.** *[E: `focus_levels`]*
 
 ## How far to trust each statement
 
@@ -35,7 +40,7 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 | **F: address** | Proven. Read in the firmware at that address in the processor's memory (E0000 to FFFFF). The headers in the pseudo-C listing show the same address |
 | **S: sheet** | Proven. Drawn on that schematic sheet (PDF page = sheet + 3) |
 | **G: chip** | Proven. From the logic of that GAL, see [Boards/CD-electron-optics/GALs](../GALs/README.md) |
-| **E: scenario** | Tested. The real program did this in an emulator (see [timelines](listings/emulator-timelines.txt)). Its decisions are real. **The sample, optics, detector and gun are invented, and times are estimates** |
+| **E: scenario** | Tested. The real program did this in an emulator (see [scenarios](listings/emulator-timelines.txt) and [conditions](listings/emulator-conditions.txt)). Its decisions are real. **The sample, optics, detector and gun are invented, and times are estimates** |
 | **D** | From the data files of the PC program. With an address: read in PC software 5.26 at that address |
 | **I** | Inferred. Likely, but not proven |
 
@@ -46,7 +51,7 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 | Question | What settles it |
 |---|---|
 | What is a normal video reference? | Watch for the 1E87 01xx message during start-up, on a healthy machine |
-| How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives about 9 s for the first focus and 5 to 7 s for later ones |
+| How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives 7 to 12 s for the first focus and 1.6 to 4 s for later ones |
 | What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
 
 **Settled from the programs and drawings, without a measurement:**
@@ -59,6 +64,7 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 
 - **Disassembly:** all 43,967 instructions agree with `ndisasm` in length, operation and branch targets.
 - **Emulator:** 23 scenarios with 32 checks, all pass. They run the real program with the real scan tables from U65 and U75.
+- **Difficult conditions:** 24 more tests with 39 checks, all pass: samples, noise, distances, faults, stops and lost messages.
 - **Ports:** every port the program uses matches GAL U53 and sheet 21. Every register it writes on another board was found on that board's sheet.
 - **Tables:** the kV codes match the tables in EOS and HT. The magnification codes come from the PC program's `_MAG.DAT`.
-- **Not checked:** backscatter (BEI) automatic functions were read but not run. The LaB6 case is not covered.
+- **Not checked:** the LaB6 case.

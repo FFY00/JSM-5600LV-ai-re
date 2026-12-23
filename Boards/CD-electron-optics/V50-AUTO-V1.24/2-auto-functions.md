@@ -2,6 +2,8 @@
 
 All numbers after a register, setting or message are hexadecimal, unless a unit follows. Lens and video settings go from 000 to FFF. Times are emulator estimates.
 
+This page is the short version. [5-algorithms.md](5-algorithms.md) has every step, limit and constant.
+
 ## How every function runs
 
 ```mermaid
@@ -27,7 +29,7 @@ The order of the last messages varies a little. *[F: E0B58–E0DAA; E: `acb`, `a
 | Message | Function | Emulator time |
 |---|---|---|
 | 5201 | ACB, contrast and brightness | 2.3 s |
-| 5301 | AFD, focus | 9 s the first time, then 5–7 s |
+| 5301 | AFD, focus | 7 to 12 s the first time, then 1.6 to 4 s |
 | 5401 | ASD, stigmator | 2.4 s |
 | 4101 | Gun alignment. Only the filament when 3E01 was sent before | 41 s |
 
@@ -39,6 +41,10 @@ The program checks these before it starts. If one fails, it sends xx02 without x
 - No kV change is going on: the last 47xx was not 4701 or 4704.
 - No line scan is going on (59xx).
 - EOS answered 5D01 with 5D04. The V50 looks 4096 times, about 0.2 s in the emulator.
+
+### What must not change while a function runs
+
+**HT, kV, detector, magnification and vacuum changes are ignored during a function.** The program throws those messages away and goes on with the old values, also afterwards. A second command (52, 53, 54) is lost too, and the PC then waits for its end. *[F: E0A9E; E: `lost_state`, `lost_command`]* **Wait for the end, then change the setting. If it already happened, change it once more.**
 
 ### Chains
 
@@ -71,7 +77,7 @@ After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS, then starts a
 
 *[F: E7160, E6EE3, E6E4F, E6DEB, E6D4F, E6CD5; E: `acb`]*
 
-1. Measure once. If the average is within 10 counts of its target and the contrast within 7, skip to step 4.
+1. Measure once. If the average is within 10 counts of its target and the contrast within 7, go to step 4. The second press of ACB therefore takes about half the time.
 2. Set brightness to 680. Raise contrast from 180 to FFF in steps of 40, until the picture's peak-to-peak value reaches its target. If it never does, a second method is tried.
 3. Find the brightness that gives the target average, by halving the range 000–FFF.
 4. Fine contrast, ±100 in steps of 10. Fine brightness, ±100.
@@ -84,7 +90,7 @@ After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS, then starts a
 | Peak-to-peak | 16 | 1D | 24 | 2B | 32 | 39 | 40 | 47 | 4E |
 | Average | B0 | A4 | 98 | 8C | 80 | 74 | 68 | 5C | 50 |
 
-A brighter level has a lower number, because [the A/D input is inverted](1-hardware.md#direction-of-the-video-signal). Backscatter signals have their own tables. The PC can move the middle value with 1E0D. *[F: E456E]*
+A brighter level has a lower number, because [the A/D input is inverted](1-hardware.md#direction-of-the-video-signal). Backscatter signals have their own tables. The PC can move the middle value with 1E0D. *[F: E456E]* In 2002 Filipe's PC used 133 (average) and 53 (contrast), decimal, instead of 128 and 48. *[D: [2002 values](../../../sem-ffy00-adjustment-2002.md)]*
 
 For SEI, contrast is the PMT high voltage and the video gain stays at 400. *[F: E4120]*
 
@@ -94,19 +100,24 @@ The sharpness score is the sum of the distances between each sample and a **stor
 
 **First time after power-up:** quick contrast, then the whole objective range from 666 to FFF. The step is 8 below 800 and 10 above. It stops after five falling scores. Then a finer search and ACB. Only 8900 (objective) is sent. *[F: EB3C2, EF0AC; E: `afd`]*
 
+**This first focus can go wrong on a noisy picture.** Far from focus the scores are random, and five falling ones in a row stop the search too early. It still reports success. **Press focus a second time:** that one starts from a table and was right every time. *[E: `first_focus`]* [Why](5-algorithms.md#full-search-objective)
+
 **After that**, the search range depends on what changed. *[F: EB3C2]*
 
 | Change since the last focus | Search |
 |---|---|
-| Objective setting moved less than 3 | Finest |
+| Objective setting moved less than 3 | Finest. Medium if the last one was already the finest |
 | Moved 3–4, or magnification or condenser changed | Medium |
 | Moved 5–7 | Fast focus coil, then medium |
 | Moved 8 or more, kV changed, low contrast | Full, by magnification and working distance |
 | Z sensor and EOS (1F00) disagree by 6 mm or more, or one is out of range | Full |
+| **Z sensor distance changed by 0.3 mm or more. One step of the sensor is 0.32 mm** | Full |
 
-The fine search does not use the objective lens. It uses the **fast focus coil** (AFC, lens board address 08), because that reacts faster (I). It then moves the objective so that the coil returns to its middle. One objective step equals about 23 to 28 coil steps, depending on the working distance. *[F: E35E6, E284C]* Both 9000 (coil) and 8900 (objective) are sent.
+The fine search does not use the objective lens. It uses the **fast focus coil** (AFC, lens board address 08), because that reacts faster (I). It then moves the objective so that the coil returns to its middle. One objective step equals 19 to 28 coil steps (decimal), depending on the working distance. *[F: E35E6, E284C]* Both 9000 (coil) and 8900 (objective) are sent.
 
 A separate, wider search was planned for a sensor out of range, but a comparison error makes it unreachable. *[F: EB4DA–EB4E8]*
+
+In the emulator the finest search takes about 1.6 s and the full one 2.2 to 4 s. *[E: `focus_levels`]* A detector other than SEI has slightly different limits, and no wide first search.
 
 The magnification limits of the full search are codes 42 (×2000) and 72 (×70,000). *[F: EB22E; D: `_MAG.DAT`]*
 
@@ -119,6 +130,7 @@ The magnification limits of the full search are codes 42 (×2000) and 72 (×70,0
 3. Set the best pair and send 8A00 and 8B00.
 
 - There is no finer search. The result is always one of the 36 grid points, so it can be up to half a step (20) off.
+- **It never tries the table value itself,** only 20 above and below it. Stigmators that were already right get 20 worse on both axes. *[E: `stig_grid`]* Use it to correct a visible error, not to improve a good picture.
 - It does not focus. Focus first.
 - The PC loads the table with 1F06. It is empty after power-up. *[F: EDABA]*
 
@@ -133,14 +145,14 @@ The magnification limits of the full search are codes 42 (×2000) and 72 (×70,0
 
 1. Unless it is already at 30 kV, give the bus back, send 0000 (**kV code 0 = 30 kV**), wait for 4702 for up to about 4 s, and take the bus again.
 2. Filament setting C8, condenser 369, gun tilt and shift to the middle (80).
-3. **Tilt:** a 16 × 16 grid over the whole range, then two finer 8 × 8 grids, then single lines. Lowest A/D average (brightest picture) wins.
-4. **Shift:** condenser 065, then lines in X, Y and X again.
-5. **Filament:** lowered from C8 by 2, 47 times, down to 6C. The program picks the saturation point from the brightness curve.
+3. **Tilt:** a 16 × 16 grid over the whole range, then an 8 × 8 grid in steps of 8, one more grid that adds nothing because of a [scaling fault](5-algorithms.md#order), then single lines. Lowest A/D average (brightest picture) wins.
+4. **Shift:** condenser 065, then lines in X, Y and X again. **Only 70 to 9F is searched.**
+5. **Filament:** lowered from C8 by 2, 47 times, down to 6C. It takes the setting just below the point where a fifth of the brightness range is lost.
 6. Back to the old kV. Sends 5B04 ([no effect](4-firmware.md#message-5b04)), then 84, 86 (tilt X, Y), 85, 87 (shift X, Y), brightness, contrast and condenser.
 
 With 3E01 active, only step 5 runs, at the present kV with condenser 297, followed by ACB. *[F: E95F8, E916C]*
 
-**A message equal to 5B01 stops the gun alignment.** *[F: E8356, start value of 0040:0152]*
+**A message equal to 5B01 stops the gun alignment.** *[F: E8356, start value of 0040:0152]* **After a stop during the tilt or shift search the filament stays at C8,** the highest value of the search and above saturation. The old tilt and shift do not come back either. **Set all of them by hand.** *[E: `gun_stop`]* [Table](5-algorithms.md#stop-5b01-and-what-is-left-behind)
 
 If there is no beam, it still finishes, and sends whatever values came out. In the emulator the tilt went to 0F, near the end of its range. *[E: `gun_no_beam`]*
 
@@ -152,8 +164,8 @@ The main loop samples the Z sensor all the time and sends **3Fxx**, the distance
 |---|---|---|---|---|---|---|---|
 | Distance, mm | 0 | 48 | 37 | 27 | 17 | 6 | 0 |
 
-Usable readings are limited to 5–48 mm. A reading outside the sensor's range gives 0. **7801, 7802 or 7803 makes the program use a fixed 20 mm for its own searches.** *[F: E9DBA, E9ECA]* This is not the distance that EOS sends as 1F00, which is calculated from the lens current.
+Distance = 55 − (code − 43) × 0.3235, all decimal, so one step of the code is 0.32 mm. Usable readings are limited to 5–48 mm. A reading outside the sensor's range gives 0. **7801, 7802 or 7803 makes the program use a fixed 20 mm for its own searches.** *[F: E9DBA, E9ECA]* This is not the distance that EOS sends as 1F00, which is calculated from the lens current.
 
 ## Line scan
 
-5901 starts it. The program sends 5904, then blocks of 16 samples as 6Bxx messages, 40 blocks for each line, then 5902. *[F: EC430, F2F62; E: `line_scan`]* Automatic functions are refused meanwhile.
+5901 starts it. The program sends 5904, then blocks of 16 samples as 6Bxx messages, 40 blocks for each line, then 5902. The high byte of the second word of 7204 is the number of lines, 0 = without end. *[E: `scan_lines`]* *[F: EC430, F2F62; E: `line_scan`]* Automatic functions are refused meanwhile.

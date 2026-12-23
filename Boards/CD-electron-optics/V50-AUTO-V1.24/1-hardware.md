@@ -109,13 +109,14 @@ DH13 → CD11 → filter → **U64** (selects video or Z sensor, AC or DC) → U
 
 U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Their contents, circuit and faults are described in [CD-U65](../U65/README.md). One pass lasts 4 × points × N / 4.9152 MHz, where N is the timer 2 count. This program uses:
 
-| Pattern | Points | N (hex) | Used for |
+| Pattern | Points (decimal) | N (hex) | Used for |
 |---|---|---|---|
-| BA | 256 | 50, 28 | Focus, contrast, brightness |
-| FC | 512 | 82 | Stigmator |
-| 00 | 128 | 3C, 28 | Average brightness, gun alignment, Z sensor |
+| BA | 256 | 28, 3C, 50, 64, 78, C8, 140 | Contrast, brightness, wide and fine focus |
+| FC | 512 | 82, C8, FA, 46, 78 | Stigmator, finest focus |
+| 00 | 128 | 28, 3C, 50 | Height sensor, gun alignment, medium and full focus |
+| 96 | 512 | 46, 78, B4, E6 | Focus below ×2000 |
 
-*[F: E03F4 and its callers. Points: E2A44, Boards/CD-electron-optics/U65]*. Fine focus also uses a 512-point pattern below ×2000. *[F: EB04A, EB16E]*
+*[F: E03F4 and its callers. Points: E2A44, Boards/CD-electron-optics/U65]*. Each combination with its length and frequencies: [CD-U65](../U65/README.md#what-an-oscilloscope-should-show). While no function runs, three passes repeat all the time: [between functions](5-algorithms.md#between-functions).
 
 ## The shared bus to the other boards, sheets 20 and 21
 

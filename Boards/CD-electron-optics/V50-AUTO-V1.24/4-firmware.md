@@ -37,7 +37,8 @@ During a line scan only F2F62 runs. **Automatic functions run inside step 1,** s
 | Message | Effect | Answer |
 |---|---|---|
 | 1Bcb | Contrast and brightness target, [levels −4 to +4](2-auto-functions.md#acb-contrast-and-brightness) | |
-| 1Dxx | Correction subtracted from the Z sensor distance, mm (I) | |
+| 1C00–1C15, value | Brightness offsets for COMPO and SHADOW, `[BEIW1]` to `[BEIW3]` of `adjust.ini`. [Formula](5-algorithms.md#compo-and-shadow-signals-03-04) | |
+| 1Dxx | Correction subtracted from the Z sensor distance, mm | |
 | 3Exx | Low digit 1: gun alignment does the filament only | |
 | 4101 | Gun alignment | 4104, 4102 |
 | 4B80 / other 4Bxx | Start / stop contrast and brightness reports, about every 0.7 s | |
@@ -45,9 +46,9 @@ During a line scan only F2F62 runs. **Automatic functions run inside step 1,** s
 | 55xx | Chain options, [see here](2-auto-functions.md#chains) | |
 | 5901, 59FF, 5900 | Line scan start, continue, stop | 5904, 6Bxx, 5902 |
 | 5E01–5E03 | Focus; contrast; both | 5E04, 5E02 |
-| 6E01 | Dump of internal values | |
+| 6Exx 0001 | Meant to send the last focus curve. The value that selects it is never set, so only the start and the end come | 6E08 0004, 6E08 0000 |
 | 6F00 | Version | EF21 0102 0499 0616 |
-| 72, second word | Two settings, use not known | |
+| 7204, second word | Line scan: high byte = number of lines, 0 = endless. Low byte = speed 0 or 1 | |
 | 7801–7803 | Fixed working distance of 20 mm | |
 
 ### Received: state of the microscope
@@ -73,7 +74,7 @@ The program never asks for these. It uses whatever was sent last.
 
 **The requests without the 80 bit (00xx, 0Dxx, 0A00) are only stored.** The program follows the confirmed values from EOS and HT. *[F: tables at 0040:03CE and 0040:05CE]*
 
-0040:017C is the byte that selects the longer scan patterns, an open question in [CD-U65](../U65/README.md#open-questions). Codes below 42 are below ×2000. Pattern 21 (routine EAA36) has no caller.
+0040:017C is the byte that selects the longer scan patterns. Codes below 42 are below ×2000. Pattern 21 (routine EAA36) has no caller.
 
 | Magnification code | 00 | 18 | 22 | 38 | 42 | 4E | 67 | 72 | 87 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -91,10 +92,11 @@ The program never asks for these. It uses whatever was sent last.
 | 1E0C | Scale of the contrast and brightness reports | 1E8C |
 | 1E0D | Middle values of the contrast and brightness targets, for three groups of signals | 1E8D |
 | 1E0F | Measure the contrast now | 1E8F |
-| 1E10 xxx1 | Gun bias adjustment. Lowers the bias until the load current fits the kV | 02xx, 03xx |
-| 1E12 xxx1 | Contrast, then focus for the working distance calibration | 5304, 5302 |
+| 1E10 0001 kkuu | [Gun bias search](5-algorithms.md#service-searches): kk = kV code, uu = wanted load current in µA. 1E11 stops it | 1E10 0004, 1F01, 02xx, 03xx, 1F02, 1F01, 1E10 0002 |
+| 1E12 xxx1 | ACB, then a narrow objective sweep around the expected setting | 5304, 8900, 1F01, 5302 |
 | 1E13 xxx1 | Find the video offset: raises it from 64 to C7 until the average is 80 | 1E13 0004, 1E86 twice, 1E87, 1E13 0002 |
-| 1E14 1401, 3001 | Z sensor calibration, two methods | 1E14 0004, 1E85, 1E87, 1E14 0002 |
+| 1E14 1401 | Z sensor calibration. **The stage must be at 20 mm** | 1E14 1404, 1E85 twice, 1E87, 1E14 1402 |
+| 1E14 3001 | Meant as a check at 48 mm. [Never changes anything](5-algorithms.md#service-searches) | 1E14 3004, 1E14 3002 |
 | 1E15, 1E16 | Stigmator X, Y wobble, 1 on, 0 off | 0004, 0002 |
 | 1F01 | Bias table entry | |
 | 1F03–1F05 | Focus coil alignment table | |
@@ -156,7 +158,9 @@ It is probably the "normal again" partner of 5B01, the PC's stop command, left o
 | F91D6 | io_board_write | Every write to the other boards |
 | F99B8, F962A | isr_serial_rx, isr_serial_tx | RS485 protocol |
 
-The program also contains a second copy of the EOS lens and scan code. Its hardware writes have no callers, only the versions that track the state are used. *[F: no references to F7D88, F6424, F70F9, F7E94, F7F20]* In total 253 routines have no caller that was found.
+The program also contains a second copy of the EOS lens and scan code. Its hardware writes have no callers, only the versions that track the state are used. *[F: no references to F7D88, F6424, F70F9, F7E94, F7F20]* In total 705 of the 1,083 routines can be reached from the start of the program, an interrupt or a message table. The other 378 are never used.
+
+**Every routine and variable is explained in a table:** [routines.tsv](listings/routines.tsv) and [variables.tsv](listings/variables.tsv).
 
 ## Running the tools
 
@@ -166,7 +170,7 @@ From the `tools` folder. All generic tools are in [../../../Tools](../../../Tool
 python3 -B scenarios.py
 ```
 
-Give names to run only some scenarios, for example `scenarios.py afd gun`. All together take about 40 s. `board.py` is the model of the hardware, sample and gun.
+Give names to run only some scenarios, for example `scenarios.py afd gun`. All together take about 2 minutes. `conditions.py` works the same way and tries difficult samples, faults and an odd order of commands. It takes several minutes. `board.py` is the model of the hardware, sample and gun.
 
 To make the disassembly again:
 

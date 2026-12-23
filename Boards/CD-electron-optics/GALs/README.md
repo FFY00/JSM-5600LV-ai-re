@@ -63,7 +63,7 @@ Pin 19 is V50_ENA, the inverse. It opens the V50's data latch, and the H8 reads 
 | WE, writes a sample into RAM | HALF_CLK high inside the write window | Same, but only until WE_ENA goes high |
 
 1. Port 0C sets U48, SAMPLING goes high, and U38 starts the clocks.
-2. The address IM0–IM6 drives the scan pattern ROMs U65 and U75. ADDCLK high selects U75, low selects U65.
+2. The address IM0–IM6 drives the scan pattern ROMs U65 and U75. Their enable inputs are active when low, and U65 gets the inverse from U49 pin 15. So **ADDCLK low selects U75 (H), high selects U65 (V)**. *[D, S: 23]*
 3. At IM = 0, U49 pin 18 pulses. R18 and C59 delay it before it clocks the start counter.
 4. At IM = 127, U49 pin 13 goes high. If the line counter STA0–3 equals END0–3 and LSP is off, U31 pin 17 clears U48 and sampling stops.
 5. In LSP mode U31 never stops the scan. The program or the photo system does.

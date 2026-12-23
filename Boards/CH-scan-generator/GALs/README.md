@@ -58,7 +58,7 @@ H-SM0 and H-SM1 are wired to U34 and U35, but both versions ignore them.
 
 **When the relay switches:** EOS sets both mode bits for SLOW1 and SLOW2 only, so RY1 should click when you change between those and SLOW3 or photo. *[D, F: [scan modes](../../CD-electron-optics/EOS-V1.34/2-operation.md#scan-modes)]*
 
-**EMP is active when low.** In EMP mode EOS clears bit 7 of CH address 80. SCAN12 then goes high and adds current through R56, which changes the level of the horizontal ramp. Without the GAL, U45 and U48 also stop bypassing R74 (78.7 kΩ, in series with R75, 23.2 kΩ), so the ramp in SLOW1 and SLOW2 becomes slower. The relay does not depend on EMP. *[D, S: 36, F: 741C]*
+**EMP is active when low.** In EMP mode EOS clears bit 7 of CH address 80. SCAN12 then goes high and adds current through R56, which changes the level of the horizontal ramp. Without the GAL, U45 and U48 also stop bypassing R74 (78.7 kΩ, in series with R75, 23.2 kΩ), so the ramp in SLOW1 and SLOW2 becomes slower. The relay does not depend on EMP. *[D, S: 36, F: 741C]* These are the values of the revised drawing. The colours on Filipe's board fit them. The terminus board has other values. *[[photos](../../../sem-ffy00-photos.md#other-boards)]*
 
 **Keep program and chip together.** EOS V1.23 never sets the EMP bit, so with PA00422B the board would always be in EMP mode. *[D, F; I]*
 

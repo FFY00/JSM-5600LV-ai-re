@@ -141,9 +141,9 @@ code	meaning	from	acted on by	value	answer	remarks	group
 4002	HT is off	HT	EOS, AUTO			AUTO V2.05 also switches the LVSE relay off	High voltage and filament
 4004	HT is on	HT	EOS, AUTO			AUTO V2.05 also switches the LVSE relay on	High voltage and filament
 4008	data for EOS	PC				also 4020 and 4081, with more bytes. EOS V1.23 and V1.34 and all other programs ignore them	High voltage and filament
-40FF	HT permitted? asks a host	EVAC	PC		40F4, 40F2	only with S2-3 ON, once a second at the start. Nobody answers	High voltage and filament
-40F2	host: HT not permitted	PC	EVAC			only with S2-3 ON	High voltage and filament
-40F4	host: HT permitted	PC	EVAC			only with S2-3 ON	High voltage and filament
+40FF	HT permitted? asks the gun unit	EVAC	LBG?		40F4, 40F2	only with S2-3 ON, once a second at the start. Without an LBG nobody answers	High voltage and filament
+40F2	answer of the gun unit: HT not permitted	LBG?	EVAC			only with S2-3 ON	High voltage and filament
+40F4	answer of the gun unit: HT permitted	LBG?	EVAC			only with S2-3 ON	High voltage and filament
 4101	start full gun alignment	HT	AUTO		4104, 4102	HT sends it after 6180, not the PC. Only the filament if 3E01 was sent before	High voltage and filament
 4102	gun alignment finished	AUTO					High voltage and filament
 4104	gun alignment started	AUTO					High voltage and filament
@@ -180,9 +180,9 @@ code	meaning	from	acted on by	value	answer	remarks	group
 4202	pump-down refused	EVAC					Vacuum
 4204	pump-down accepted	EVAC					Vacuum
 4280	may I pump down?	EVAC	FIS		4201 from the PC or FIS	only with S2-3 ON	Vacuum
-42F2	host: pump-down not permitted	PC	EVAC				Vacuum
-42F4	host: pump-down permitted	PC	EVAC				Vacuum
-42FF	pump-down permitted? asks a host	EVAC	PC		42F4, 42F2	only with S2-3 ON, at the start and after 4201. Nobody answers	Vacuum
+42F2	answer of the gun unit: pump-down not permitted	LBG?	EVAC, FIS			only with S2-3 ON. FIS register F6	Vacuum
+42F4	answer of the gun unit: pump-down permitted	LBG?	EVAC, FIS			only with S2-3 ON. FIS register F6	Vacuum
+42FF	pump-down permitted? asks the gun unit	EVAC	LBG?		42F4, 42F2	only with S2-3 ON, at the start and after 4201. Without an LBG nobody answers	Vacuum
 4301	start venting (VENT)	PC	EVAC		4304, 4302	dangerous	Vacuum
 4302	vent refused	EVAC					Vacuum
 4304	vent accepted	EVAC	LV			LV V1.07 acts, V1.04 does not	Vacuum
@@ -194,26 +194,26 @@ code	meaning	from	acted on by	value	answer	remarks	group
 4321	vent option on	PC	EVAC		4324	only EVAC V2.07. A box in the specimen window. Not in PC software 4.04	Vacuum
 4322	vent option is off	EVAC	LV			only EVAC V2.07 and LV V1.07	Vacuum
 4324	vent option is on	EVAC	LV			only EVAC V2.07 and LV V1.07	Vacuum
-43F2	host: vent not permitted	PC	EVAC				Vacuum
-43F4	host: vent permitted	PC	EVAC				Vacuum
-43FF	vent permitted? asks a host	EVAC	PC		43F4, 43F2	only with S2-3 ON	Vacuum
+43F2	answer of the gun unit: vent not permitted	LBG?	EVAC, FIS			only with S2-3 ON. FIS register F7	Vacuum
+43F4	answer of the gun unit: vent permitted	LBG?	EVAC, FIS			only with S2-3 ON. FIS register F7	Vacuum
+43FF	vent permitted? asks the gun unit	EVAC	LBG?		43F4, 43F2	only with S2-3 ON	Vacuum
 4400	high vacuum mode	PC	EVAC		4402		Vacuum
 4401	low vacuum mode	PC	EVAC		4404		Vacuum
 4402	vacuum mode is high	EVAC	HT, LV, AUTO, OPTION				Vacuum
 4404	vacuum mode is low	EVAC	HT, LV, AUTO, OPTION				Vacuum
-44F2	host: low vacuum not permitted	PC	EVAC				Vacuum
-44F4	host: low vacuum permitted	PC	EVAC				Vacuum
-44FF	mode change permitted? asks a host	EVAC	PC		44F4, 44F2	only with S2-3 ON	Vacuum
+44F2	answer of the gun unit: low vacuum not permitted	LBG?	EVAC, FIS			only with S2-3 ON. FIS register F8	Vacuum
+44F4	answer of the gun unit: low vacuum permitted	LBG?	EVAC, FIS			only with S2-3 ON. FIS register F8	Vacuum
+44FF	mode change permitted? asks the gun unit	EVAC	LBG?		44F4, 44F2	only with S2-3 ON	Vacuum
 4501	airlock: pump	PC	EVAC		4504		Vacuum
 4502	airlock pumping refused	EVAC					Vacuum
 4504	airlock pumping accepted	EVAC					Vacuum
-45Fx	host: airlock pumping permission	PC	EVAC	2 no, 4 yes			Vacuum
-45FF	airlock pumping permitted? asks a host	EVAC	PC		45F4, 45F2	only with S2-3 ON	Vacuum
+45Fx	answer of the gun unit: airlock pumping permission	LBG?	EVAC, FIS	2 no, 4 yes		only with S2-3 ON. FIS register F9	Vacuum
+45FF	airlock pumping permitted? asks the gun unit	EVAC	LBG?		45F4, 45F2	only with S2-3 ON	Vacuum
 4601	airlock: vent	PC	EVAC				Vacuum
 4602	airlock vent refused	EVAC					Vacuum
 4604	airlock vent accepted	EVAC					Vacuum
-46Fx	host: airlock vent permission	PC	EVAC	2 no, 4 yes			Vacuum
-46FF	airlock vent permitted? asks a host	EVAC	PC		46F4, 46F2	only with S2-3 ON	Vacuum
+46Fx	answer of the gun unit: airlock vent permission	LBG?	EVAC, FIS	2 no, 4 yes		only with S2-3 ON. FIS register FA	Vacuum
+46FF	airlock vent permitted? asks the gun unit	EVAC	LBG?		46F4, 46F2	only with S2-3 ON	Vacuum
 6300	vacuum: starting or locked	EVAC	OPTION				Vacuum
 6301	vacuum: DP BACK	EVAC	OPTION				Vacuum
 6302	vacuum: PRE EVAC	EVAC	OPTION				Vacuum
@@ -234,8 +234,8 @@ code	meaning	from	acted on by	value	answer	remarks	group
 7401	venting blocked	OPTION, PC	EVAC		7404		Vacuum
 7402	venting is allowed	EVAC					Vacuum
 7404	venting is blocked	EVAC					Vacuum
-7730	SET-H not reached	EVAC					Vacuum
-7731	SET-H reached	EVAC					Vacuum
+7730	SET-H not reached	EVAC	LBG?				Vacuum
+7731	SET-H reached	EVAC	LBG?				Vacuum
 773F	report SET-H	PC	EVAC		7730, 7731		Vacuum
 77E0	EVAC front panel off	PC	EVAC				Vacuum
 77E1	EVAC front panel on	PC, FIS	EVAC			FIS sends it when the PC falls silent	Vacuum

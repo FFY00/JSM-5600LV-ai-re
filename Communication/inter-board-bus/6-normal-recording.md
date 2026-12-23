@@ -175,7 +175,7 @@ The [table of failures](5-troubleshooting.md#what-each-failure-looks-like) has t
 | What happens | On the bus | What the PC shows |
 |---|---|---|
 | **The HT board restarts** | `24` ten times, log-in, and **no** `4002` | "HT on", though it is off. [Danger](5-troubleshooting.md#an-ht-board-that-restarts-does-not-say-so) |
-| **FIS restarts while HT is on** | Silence of 3 s or more, then a full log-in | "Disconnected". After a restart of the PC: HT off, though it is on |
+| **FIS restarts while HT is on** | Silence of 3 s or more, then a full log-in | "Disconnected!!", and the window closes. After the program is started again: "HT Ready", so off, **though it is on**. [Danger](5-troubleshooting.md#fis-restarts-while-ht-is-on) |
 | EOS or AUTO restarts | `22` or `21` ten times, log-in after 2 s, EOS sends its start list again | Nothing. HT stays on |
 | The LV board dies | `31` ten times, then log-ins for ever | Nothing. **HT stays on, and no command arrives any more** |
 | The filament breaks | `6100`, `6200` | HT stays on, load current 0 |

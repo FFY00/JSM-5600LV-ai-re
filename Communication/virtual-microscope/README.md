@@ -25,7 +25,7 @@ These are the versions of Filipe's machine, except EVAC: its V2.07 dump is [only
 
 1. **The PC does not notice most board failures.** If the bus stops, the PC keeps the last values and shows no error. HT stays on.
 2. **After a restart of only the HT board the PC shows wrong values, and the next HT ON gives 30 kV.** [What to do](../inter-board-bus/5-troubleshooting.md#an-ht-board-that-restarts-does-not-say-so).
-3. **After a restart of FIS with HT on, FIS tells the PC that HT is off.** Restarting the PC as well does not help. HT ON, then HT OFF does.
+3. **After a restart of FIS with HT on, the PC shows "Disconnected!!" and closes. Started again, it shows HT off, though HT is still on.** HT ON, then HT OFF really switches it off. [What to do](../inter-board-bus/5-troubleshooting.md#fis-restarts-while-ht-is-on).
 4. **Vent with HT on is safe** as long as the HT READY contact opens: HT goes off before any valve moves. If the contact sticks, HT stays on during the vent.
 5. **Pulling the SCSI cable does not switch HT off.** Use the key switch.
 6. **A PC that starts again after a crash sets the kV of its last normal exit, with HT still on.** In the test from 20 to 30 kV.

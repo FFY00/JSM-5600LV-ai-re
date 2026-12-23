@@ -14,7 +14,7 @@
 | Only one board does not respond | Its own fault, not the bus. If it were missing, all would stop | The page of [that board](../../Boards) |
 | Low vacuum functions missing, the rest works | The LV board was not found at start-up | Switch HT off, check the board, then reset FIS. [Why HT off first](#fis-restarts-while-ht-is-on) |
 | ACU functions missing, the rest works | The ACU was not found, or no kV has been set yet: it starts its options only at the first kV change. Any change of the scan mode also ends its external scan, without a message | Set the kV once. Otherwise check the board |
-| The PC shows "HT off", but HT is on | HT sent a [wrong message](3-messages.md#wrong-messages-from-the-ht-board) | HT button twice: ON, then OFF |
+| **The PC shows "HT off" (HT Ready), but HT is on** | [FIS restarted](#fis-restarts-while-ht-is-on), or HT sent a [wrong message](3-messages.md#wrong-messages-from-the-ht-board) | HT button twice: ON, 3 s, OFF. If it does nothing: key switch to START |
 | The PC shows "HT on", but HT is off | [The HT board restarted](#an-ht-board-that-restarts-does-not-say-so) | **Set the kV again before HT ON** |
 | A single command had no effect | "Busy" from FIS, a refused value, or a lost message | [PC link](../pc-to-hardware/4-troubleshooting.md), [refusals](2-protocol.md#refusals) |
 | Bus is fine, PC still gets nothing | FIS or the PC link | [PC link](../pc-to-hardware/4-troubleshooting.md) |
@@ -145,6 +145,7 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 | FIS dead or unplugged | Only `FA`, never `FB` | No |
 | AUTO program hangs | One message and `F9`, over and over. Every 15 ms with V1.32, every round with V3.14 | No. Reset the CD board |
 | LV program hangs | The same as for AUTO: it blocks all boards *[E: LV V1.07]* | No. Press S1 on the FP board |
+| A report from a timer falls into a reply that is just being stored, in EOS or LV (rare) | EOS: the same old or meaningless messages at every turn of `22`, with no question before them. LV: pieces of old messages at the turn of `31`. *[E: [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults), [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#a-pressure-report-can-break-the-send-queue)]* | EOS: no. HT off, then reset or restart the microscope. LV: by itself after 1 to 3 s |
 | HT board queues two reports at once (rare) | One wrong message `nn 02`, sometimes one of 131 bytes. [Details](3-messages.md#wrong-messages-from-the-ht-board) | By itself |
 | Message damaged for one board | One `F9`, then the message again, at once or a round later | By itself |
 | Message damaged for all, sent by FIS V1.32 or AUTO V1.24 | Garbage instead of `F9`, the message again at once | By itself |
@@ -157,11 +158,24 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 
 ## FIS restarts while HT is on
 
-**If FIS alone restarts while HT is on, the PC shows HT off, but HT stays on.** To get a true display, press HT ON, then HT OFF. *[E: whole system, `fis_restarts`, `fis_and_pc`]* The boards report a value only when it changes, and FIS starts with every value at 0. So **switch HT off before you reset or unplug FIS.**
+> **⚠ Danger: the PC then shows "HT Ready", which means off, but HT is still on.** *[E: JEOL's program 5.26 in Wine with the real programs of all boards, 2026-12-23; not tried on a microscope]*
+
+Why: FIS starts with every value at 0, and the boards report HT and kV only when they change.
+
+| Step | What the PC shows | HT in fact |
+|---|---|---|
+| FIS restarts or loses its supply | "Disconnected!!". The main window closes | **On** |
+| JEOL's program is started again | HT button blue, "HT Ready" | **On.** The start may also [change the kV](../pc-to-hardware/4-troubleshooting.md#the-pc-crashed-or-lost-the-connection) |
+| HT button pressed once | Green, "HT ON" | On |
+| **HT button pressed again** | Blue, "HT Ready" | **Off** |
+
+**So switch HT off like this: start the program, press HT, wait 3 s until it shows ON, press HT again.** If the filament is on, lower it to 0 and wait 3 s before the last press, because of a [fault of the HT board](../../Boards/BJ-high-voltage/HT-V1.21/README.md#read-this-first-the-filament-can-stay-at-full-heat-after-ht-off). The button needs the vacuum state from EVAC. The program asks for it at its start (`63FF`), so in the test the button worked. **If the button does nothing, or the program does not start, turn the key switch to START.** This resets the HT board, and HT is off after that. *[S: 6, 15; E: reset of the HT board alone]* The main switch works too.
+
+After START the HT board is back at 30 kV. **Before you reset or unplug FIS yourself, switch HT off.**
 
 ## An HT board that restarts does not say so
 
-**After a restart of only the HT board, the PC still shows the old kV and "HT on". In fact HT is off, and the next HT ON gives 30 kV**, whatever the screen says. *[E: `ht_restarts`, with FIS V3.14 and HT V1.21; not tried on a microscope]*
+> **⚠ Danger:** **After a restart of only the HT board, the PC still shows the old kV and "HT on". In fact HT is off, and the next HT ON gives 30 kV**, whatever the screen says. *[E: `ht_restarts`, with FIS V3.14 and HT V1.21; not tried on a microscope]*
 
 Why: the board starts with kV code 00, which is 30 kV, and sends no report. FIS keeps the old values for the PC and does not send the kV again.
 

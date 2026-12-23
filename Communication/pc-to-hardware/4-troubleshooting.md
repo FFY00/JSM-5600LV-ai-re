@@ -103,7 +103,7 @@ If an optional board such as LV dies later, the bus stops too. On V3.14 it runs 
 
 **HT is not switched off by this message.** Follow [the steps above](#the-pc-crashed-or-lost-the-connection).
 
-> **⚠** **If FIS alone restarts while HT is on, the PC shows HT off, but HT stays on.** To get a true display, press HT ON, then HT OFF. *[E: whole system, `fis_restarts`, `fis_and_pc`]*
+> **⚠ Danger: if FIS restarted, the program shows "HT Ready" after its next start although HT is still on.** Press HT, wait 3 s, press HT again. If the button does nothing, turn the key switch to START. [All steps](../inter-board-bus/5-troubleshooting.md#fis-restarts-while-ht-is-on)
 
 Then: SCSI cable and plugs, terminator, supply of the FIS board (Filipe: +5 V at TM1 on NP *[S: 48]*). If it happens when a pump or valve switches, suspect supply or grounding. *[I]*
 

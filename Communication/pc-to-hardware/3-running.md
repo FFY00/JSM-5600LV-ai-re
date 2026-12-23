@@ -153,16 +153,18 @@ What FIS does when the PC crashes, is switched off or loses its cable. V3.14 is 
 
 ### With S2-3 ON
 
-S2-3 on the FH board makes EVAC ask a host computer before it acts. **Leave it OFF.** With it ON, FIS and the JEOL software 5.26 do not finish the conversation, and the microscope does not pump:
+**S2-3 means "a LaB6 gun with its own pump unit (LBG) is fitted".** Then EVAC asks before it acts, because the gun has its own vacuum. *[I, from two facts: the PC function `sem_GetLbgStatus` takes this switch as "LBG fitted" (value 1 in command `C7`), and the answers `42F4` reach FIS over the board bus, so another board sends them. D: SEMMGR32 401458; F 3.14: F41D0, F7207]* That the LBG board itself answers is likely but not seen, because no firmware of it is known. **Leave S2-3 OFF** on a microscope with a tungsten gun. With it ON and no LBG it does not pump:
 
 | Step | Message | Who answers |
 |---|---|---|
 | After power-on, once a second | EVAC: `40FF` and `42FF`, "HT and pump-down permitted?" | Nobody. **10 s after its power-on EVAC has fault 40 and goes to VENT** |
 | EVAC button | `4280` | FIS: `4201` after 0.5 s, unless the PC sends command `02` regularly. Then the PC must send `42 01` |
-| Then | `42FF`. EVAC waits for `42F4` | **Nobody.** No function of SEM32.DLL 5.26 that was seen sends it. Sent by hand, the pump-down starts |
+| Then | `42FF`. EVAC waits for `42F4` | **Nobody.** No code that sends it was found in SEM32.DLL 5.26. Sent by hand, the pump-down starts |
 | VENT button | `43FF`. EVAC waits for `43F4` | Nobody |
 
-*[F: EVAC V2.01 0C9E, 1184, 120E, 6CF6, 6D20; E: FIS V3.14 with EVAC V2.01 and S2-3 ON. The readable half of V2.07 has the same questions]* Perhaps for a microscope that is controlled by another computer, for example in a production line. *[I]*
+If the LBG refuses (`42F2` to `46F2`), the PC program switches the front panel off (`77 E0`) and passes "LBG Message 4" to the main window. *[D: SEMMGR32 401458 to 40160D]*
+
+*[F: EVAC V2.01 0C9E, 1184, 120E, 6CF6, 6D20; E: FIS V3.14 with EVAC V2.01 and S2-3 ON. The readable half of V2.07 has the same questions]*
 
 ## Versions
 

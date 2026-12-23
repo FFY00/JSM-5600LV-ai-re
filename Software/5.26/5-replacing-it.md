@@ -20,7 +20,7 @@ A summary for someone who wants to write new software. The commands themselves a
 | Image and photo functions (03–0A) | C3, with 2 subtracted from the first byte |
 | Write a port of FIS (0D) | DD |
 
-**Errors:** if the answer is "check condition" with key 9 and code 81 (bus buffer full) or 82 (no reply from the board), it waits 100 ms and tries again, 8 times at most. Each SCSI command may take 5 s. After that the function fails, and most callers ignore it.
+**Errors:** if the answer is "check condition" with key 9 and code 81 (bus buffer full) or 82 (no reply from the board), it waits 100 ms and tries again. With any other code it tries again at once. The limit is 8 tries in total. Any other bad status, such as "busy" (8), ends it at once without another try. Each SCSI command may take 5 s. After that the function fails, and most callers ignore it.
 
 ## How it reads
 

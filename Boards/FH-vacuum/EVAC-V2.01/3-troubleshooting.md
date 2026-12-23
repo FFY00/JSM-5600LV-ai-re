@@ -169,8 +169,8 @@ Clicks on the sound track fit the LEDs: the start, RP2, FT1 and the shutdown.
 | 04 | 3 | 6403 | DP HEATER FAULT | Did not recover (67FC) | 15 min after 02 | as 03 |
 | 05 | 2 | 6404 | EVACUATION FAILURE | No SET-L in 7 min (6642) | PRE EVAC | [see above](#pc-says-evacuation-failure) |
 | 06 | 2 | 6404 | EVACUATION FAILURE | Vacuum fell below SET-L (6666) | EVAC | Leak, DP |
-| 07 | 1 | 6405 | RP STOPPED | RP1 signal lost (6312) | about 2 s | **RP1 motor-protector reset button (on the motor)**, then F3, RP1, A+1, LV-PS RY5, FH16 |
-| 08 | 1 | 6405 | RP STOPPED | RP2 signal lost, LV only (6364) | about 2 s | **RP2 motor-protector reset button (on the motor)**, then F1, RP2, LV box RY2, RY4, RY5, FH17 |
+| 07 | 1 | 6405 | RP STOPPED | RP1 signal lost (6312) | about 1.6 s | **RP1 motor-protector reset button (on the motor)**, then F3, RP1, A+1, LV-PS RY5, FH16 |
+| 08 | 1 | 6405 | RP STOPPED | RP2 signal lost, LV only (6364) | about 8 s (after the LV-box timer) | **RP2 motor-protector reset button (on the motor)**, then F1, RP2, LV box RY2, RY4, RY5, FH17 |
 | 09 | 1 | 6489 | Vacuum system trouble | Gauge at 4.96 V or more (667E) | at once | Gauge filament open, FH1 unplugged |
 | 40 | 2 | 6409 | ILLEGAL OPERATION | No host reply, S2-3 ON | 10 s | Bus, or set S2-3 OFF |
 | 41 | 2 | 6409 | ILLEGAL OPERATION | Host sent 77F1 | any | PC side |
@@ -189,6 +189,8 @@ All of these show "Vacuum system trouble" on the PC.
 | 0F | 648F | VS1 or VS2 on at rest | Airlock option |
 | 12 / 13 | 6492 / 6493 | V5 / V8 current lost | Coil, FH13 |
 | 14 | 6494 | VV5 signal lost | VV5, LV box, FH12 15/14 |
+
+**When these fire (V2.01 emulator, cold start):** 01 and 09 under 1 s; 07, 12 and 13 at ~1.6 s; the self-test group 0B–0F at ~5 s; 08 at ~8 s. The pumping faults come later: 05 after 7 min of PRE EVAC, 31 (VV3) at the start of PRE EVAC (~15 min), 27 (V4) ~3 min into EVAC.
 
 | Valve | Will not close | Will not open | Notes |
 |---|---|---|---|

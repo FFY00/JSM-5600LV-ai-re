@@ -146,7 +146,7 @@ As a test, plug the A-10 cable straight into FH9. A machine without an ACU is wi
 | No dots | AT9 pin 2 or 4 | TTL pulses | Analyser |
 | | TP9 | A pulse per dot | U16. X-RAY CLK at AT11 pin 6 must pulse low, else only one dot appears |
 | Line profile flat | AT9 pin 6 or 8 | 0 to 1 V | Ratemeter |
-| | TP5 | Follows, −2.5 V to +2.5 V at most | U5, U10 |
+| | TP5 | Follows, −2.5 V to +2.5 V at most | U5, U10, U6 |
 | Automatic focus and contrast fail | AT12 | Video when no ratemeter is chosen | Cable AT12–CD11, AT13 |
 | Spot at the wrong place | | | Calibration, [SPOT1 and SPOT2](2-operation.md#bcx-x-ray-and-beam-position-s1-1) |
 | Spot at the opposite edge near the bottom | | | Firmware bug. Stay above row 464 |

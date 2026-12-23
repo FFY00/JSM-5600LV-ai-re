@@ -60,6 +60,7 @@ Mains from the main power unit (TM1) ─ breaker NB1, 15 A ─┬─ RY1 ─ fil
 | C1, R1, D1 | 10,000 µF 50 V, 5 Ω 5 W, PG4004 | Keeps VV3 open for a moment after the 24 V goes *[I]* |
 | C2, R2, D2 | 6,800 µF 50 V, 5 Ω 5 W, PG4004 | Keeps RY4 and RY2, so RP2, on for a moment *[I]* |
 | S2 | 30 minute timer, HR1 | Limits the heating time of FT1. Set by hand *[I]* |
+| PS1 to PS3 plugs | In (IN6, IN7, IN8): 1 BK live, 3 WE neutral, 5 GN earth. Out (OT6, OT7, OT8): 4 and 3 plus, 2 and 1 minus. **The three have the same plugs, so mark them** *[S: 58]* | |
 | PS1 to PS3 ratings | 12 V 0.9 A, 12 V 0.9 A, 5 V 2 A | |
 | NF1 | GT22001V, 20 A | Filter and breaker |
 

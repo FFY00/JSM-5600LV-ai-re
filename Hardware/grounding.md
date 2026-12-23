@@ -58,6 +58,17 @@ Thickness in mm². Measure each with the mains plug out: well under 1 Ω.
 - Sheet 39 has the TM1 to TM2 link on DH crossed out (revision A), while sheet 3 still shows it.
 - FH TM1 and TM2, CD TM1 and TM2, DH TM3 and BJ TM3 have no wire on sheet 3.
 
+## Test points that are only ground
+
+These carry a TP number but no signal. Do not look for a voltage there, and do not use them as 0 V for another ground. *[S: 19, 40, 45, 60]*
+
+| Board | Points | Joined to |
+|---|---|---|
+| CD | TP6 to TP10, TP12 | Digital 0 V |
+| DH | TP5, TP7, TP15, TP18 | Chassis ground (GRD) |
+| FH | TP6 to TP9 | Chassis ground (GRD), with TM1, TM3, TM6 |
+| FP | TP7 to TP10 | Digital 0 V, with TM2, TM3 |
+
 ## Shielding
 
 - Cables to FH9, BJ10, CE3, CE8, BJ7 and DH5 run in a shielded zipper tube, grounded at both ends. JEOL's part: SEIWA E06A100, 30 cm. *[S: 4]*

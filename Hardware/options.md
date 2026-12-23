@@ -46,6 +46,7 @@ Cables only, no board. It gives the ACU a view of the video, the scan and the X-
 | W4 | AT9 | Four rear BNC sockets, signal/ground: BX4 8/7 ratemeter 2, BX3 6/5 ratemeter 1, BX2 4/3 X-ray 2, BX1 2/1 X-ray 1. Ferrite ring ESD-SR-25 since revision A |
 
 - **With BCX the original cable from DH13 to CD11 is not used.** The video for the automatic functions then comes through the ACU. If BCX is removed, that cable must go back, or autofocus, autostigmator and autocontrast get no signal. *[S: 68; effect I]*
+- JEOL's note: do not lead these cables over the boards. *[S: 68]*
 - The sheet draws NP4 on PK02182, the older image board. Filipe's PK02183 has an NP4 with the same purpose.
 
 ## Backscatter detector BEI
@@ -175,6 +176,19 @@ scan oscillators U15 on PRD-2 ─ two PK03020 amplifiers ─ yoke VX1
 | −5 V analogue | F1 2 A | 7905, LP1 | LD1 | Video |
 | +5 V logic | F6, value unclear on the print (5, 6 or 8 A) | 78T05, LP11 | LD6 | PRD-1 |
 
+The transformer comes in on two plugs. Measure AC between the two pins, plugged in: *[S: 81, 90]*
+
+| Pins | AC on sheet 90 | On sheet 81 | Rail |
+|---|---|---|---|
+| LP4 10, 9 | 23.3 V | 28 V 0.8 A | +24 V |
+| LP4 8, 7 | 16.2 V | 19 V 0.8 A | +15 V |
+| LP4 6, 5 | 16.2 V | 19 V 0.8 A | −15 V |
+| LP4 4, 3 | 8.5 V | 9 V 0.8 A | +5 V analogue |
+| LP4 2, 1 | 8.5 V | 9 V 0.8 A | −5 V analogue |
+| LP10 2, 1 | 8.5 V | 9 V 2.4 A | +5 V logic |
+
+The two sheets disagree and the book does not say why. Expect a value near one of the two. *[I]*
+
 The regulators are on the chassis, each on a three-wire plug. **78xx: 1 in, 2 common, 3 out. 79xx: 1 common, 2 in, 3 out.** Swapping LP5 with LP7, or LP1 with LP3, destroys parts.
 
 | Seen | Look at |
@@ -182,6 +196,7 @@ The regulators are on the chassis, each on a three-wire plug. **78xx: 1 in, 2 co
 | Tube dark, all LEDs on | LD2 on PRD-2 (tube on), PS1, LN10, brightness knob, TP5 (G1 voltage) |
 | Tube heater dark | −15 V, R143 33 Ω. The heater runs from −15 V |
 | A single line | LN1 or LN3, the PK03020 of that axis, R73 or R17 (4.7 Ω 10 W), TP1 or TP2 |
+| No deflection at all, ±15 V present | +12 V from U11 (7812) on PRD-2. Both scan oscillators run from it *[S: 87, 89]* |
 | Amplifier QR | OPA541 (U11), current limit resistors R11 and R12 1 Ω, C11 and C14 220 µF 50 V *[S: 91]* |
 | Line amplifiers: **swap test** | LN1 and LN3 have the same pins, so the two amplifiers can be exchanged *[I]* |
 | Shutter does not open | LD1 on PRD-2, relay RY1 (HD1, 5 V). It connects LN9 pin 2 to 0 V |

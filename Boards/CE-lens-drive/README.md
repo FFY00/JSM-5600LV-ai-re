@@ -108,7 +108,7 @@ Only four trimmers, all for the stigmator alignment: VR1–VR4, 10 kΩ. They set
 | VR1 | Y stigmator, horizontal shift |
 | VR3 | Y stigmator, vertical shift |
 
-**JEOL's note on sheet 31 (translated):** if the stigmator alignment runs out of range at the maximum end, change R83, R84, R89 and R90 from 75 kΩ to 150 kΩ (ERO-S2CKF1503, JEOL part number 33915039). If it runs out at the minimum end, suspect the lens axis, and do not change them. Sheet 27 adds that the maximum is the clockwise end of the trimmer and the minimum the counterclockwise end.
+**JEOL's note on sheets 27 and 31 (translated):** if the stigmator alignment runs out of range at the maximum end, change R83, R84, R89 and R90 from 75 kΩ to 150 kΩ. If it runs out at the minimum end, suspect the lens axis. Only sheet 27 gives the part (ERO-S2CKF1503, JEOL part number 33915039), says not to change the resistors in the second case, and says that the maximum is the clockwise end of the trimmer and the minimum the counterclockwise end.
 
 These four were 150 kΩ before revision E (1999-02-28).
 

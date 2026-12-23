@@ -55,7 +55,7 @@ The firmware gives none. **Use the strictest of these:**
 | Y | About −0.75 to 40, centre 25 | y = 25 − Y, centre 0 |
 | Z | 5 to 48. **Never below 8 with a 32 mm specimen or the backscatter detector in, nor below 10 with the 51 or 76 mm holder** | The same |
 
-- **Tilt is turned by hand and the controller does not know it.** Your software must ask for it. At 90° Y moves the specimen up and down.
+- **Tilt is turned by hand and the controller does not know it.** Your software must ask for it. **At 90° Y moves the specimen up and down.** The manual then allows only Y 20 to 25 with a 10 mm specimen and 9 to 25 with a 32 mm one. **Above 25 is forbidden,** on the PC screen that is a negative y.
 - **A specimen higher than its holder** comes that much closer to the lens. Add its extra height to the smallest Z.
 - **Before you trust any limit, do an origin search.** Also if JEOL's program ran before: with holder 3 it [shifts Z by 10 mm](2-operation.md#holder-3-shifts-z-by-10-mm).
 

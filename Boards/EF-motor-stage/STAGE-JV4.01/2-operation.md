@@ -57,6 +57,7 @@ For a JSM-5600 without tilt, in **controller** coordinates *[D: 404840, 40CB90]*
 - The program takes a height correction off Z before it compares.
 - Above the largest Z it refuses nothing new.
 - **The manual is stricter,** because it also counts the specimen and the backscatter detector: [tilt, X and Y for each working distance](../../../Documents/manuals.md#how-far-the-stage-may-go). Its X and Y are controller coordinates *[I]*. **Follow the manual.**
+- **Tilted to 90°, the manual allows only Y 20 to 25** (10 mm specimen) **or 9 to 25** (32 mm specimen). In the stage window that is y 0 to 5 or 0 to 16, so **a negative y is the forbidden side.**
 - Which holder has which number is not known. It shows as a drawing in the stage window.
 
 ### Holder 3 shifts Z by 10 mm

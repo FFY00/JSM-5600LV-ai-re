@@ -32,6 +32,7 @@ Find the problem, open the board page, and pick the firmware version on your chi
 | [Boards](Boards) | Documentation, one folder per circuit board. The two letters are the label on the board |
 | [Hardware](Hardware/README.md) | The whole machine from the circuit drawings: power-on order, interlocks, cables, grounding, signal paths, fuses, options, sheet index |
 | [Documents](Documents/README.md) | What the JEOL manuals and other papers say |
+| [Research](Research/README.md) | What was found on the web, with links |
 | [Firmware](Firmware/README.md) | The chip dumps, split by who made them, with known problems |
 | [Software](Software/README.md) | The JEOL PC software: programs, settings, messages, service tools and factory limits. One folder per version |
 | `Communication` | How the parts talk to each other: [PC to microscope](Communication/pc-to-hardware/README.md), with every command and its dangers. and the [bus between the boards](Communication/inter-board-bus/README.md), with every message and how to listen |

@@ -30,6 +30,20 @@ These four letters never move anything. **Do not try other letters to see what t
 | `1` | EH board not seen: ribbon cable, EH supply |
 | `3` with the link on Z | Both Z limit switches read as active at power-on. Look at the switch connector |
 
+## Do the switches also work without the program?
+
+Not known, and worth testing once. While the program waits for the rest of a command, it does not watch the switches. *[E: `cut_command`]* So a switch that stops the motor then works without the program.
+
+> **⚠ Chamber open, specimen out, X in the middle of its travel, a hand on the power switch.** Keep fingers away from the moving parts.
+
+1. Send `P1` Enter for a slow range, then `X50` Enter. X runs slowly.
+2. Send `Y` alone, without Enter. The program is now waiting.
+3. Press the X switch at the end X is running to.
+4. **The motor stops:** the switch also acts directly. **It runs on:** only the program protects the stage.
+5. Send Enter five times, then `A`. If it still runs, switch the power off.
+
+Repeat for Y with `Y50`, then `X` alone. For Z use `Z-20`, which moves away from the lens, then `X` alone. The steps work in the emulator, but were not tried on a machine.
+
 ## Check the limit switches
 
 **They are the only protection inside the controller, so test them first after any repair.** With the stage standing still and far from everything, press one switch at a time by hand, and send `H` (X, Y) or `c` (Z).

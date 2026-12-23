@@ -165,7 +165,7 @@ Try your own bytes without any risk before sending them to a real stage:
 python3 Boards/EF-motor-stage/STAGE-JV4.01/tools/stage_sim.py Firmware/FFY00/EF/JV4.01-EF-IC4.bin --send 'gM5\r3\r2\r'
 ```
 
-The program code, the counters, directions and switch inputs are real. **Clock, motor speeds, speed ranges and where the switches sit are invented.**
+The program code, the counters, directions and switch inputs are real. The X and Y speeds are [calculated](2-operation.md#expected-speeds). **The clock, the speed of Z and R and the place of the switches are assumed.**
 
 Make the listings again (needs `capstone`):
 

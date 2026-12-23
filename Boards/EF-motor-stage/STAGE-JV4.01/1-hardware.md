@@ -26,7 +26,7 @@ flowchart LR
 | Two HCTL-2000, marked X and Y | Encoder counters, 12 bits | X and Y position |
 | IC20 | PM7528, two DACs | X and Y speed *[I: which DAC chip]* |
 | Two AD654 | Voltage to frequency | Turn the DAC voltage into a motor clock *[I]* |
-| CD4052 | Analog switch | Speed range *[I]* |
+| CD4052 | Analog switch | Speed range: picks one of four capacitors for each AD654. Eight capacitors stand next to it, and four next to the one on EH *[P; use I]* |
 
 ![Encoder counters, DAC and latches on EF](ef-axis-chips.jpg)
 
@@ -94,6 +94,14 @@ These are controller coordinates. On the PC screen X and Y run the other way: x 
 
 **There is no switch input for rotation.** *[F: 98E6]*
 
+**Do the switches also cut the motors directly?** Not answered by the drawings or photos:
+
+- **Not in the cables.** The four motor wires run only through their fuses to the motor plug. No switch is in series with them. *[S: 76, 77]*
+- **The Z switches do go to the logic on EF.** The ribbon plug EH2 has contacts marked `L+/-`. *[P; meaning I]*
+- **Not visible:** whether a GAL on EH or the drive on EF also uses them. The tracks run under the chips, the cable and the upper board, and those GALs have not been read. Inside the stage nothing is known.
+
+**Until [tested](3-troubleshooting.md#do-the-switches-also-work-without-the-program), assume that only the program stops the motors.**
+
 An unplugged switch reads as free or as active depending on its wiring, which is not known. **Test each switch before trusting it,** see [troubleshooting](3-troubleshooting.md#check-the-limit-switches).
 
 ## Position scale
@@ -104,7 +112,7 @@ An unplugged switch reads as free or as active depending on its wiring, which is
 | Z | 0.0001 mm | 0.41 mm |
 | R | 0.0225° | 92° |
 
-*[F: 64C2, 6EE2]* The program reads the counters often enough to follow them past the end of their range. **If an axis moves more than about half a range between two readings, the position is off by a whole range:** 1.024 mm in X or Y, 0.41 mm in Z. *[F: 6B60]* At normal speed this is not expected.
+*[F: 64C2, 6EE2]* The program reads the counters often enough to follow them past the end of their range. **If an axis moves more than about half a range between two readings, the position is off by a whole range:** 1.024 mm in X or Y, 0.41 mm in Z. *[F: 6B60]* At the [calculated](2-operation.md#expected-speeds) 2 mm/s that takes half a second between two readings, so it is not expected.
 
 ## Address map
 

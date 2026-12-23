@@ -5,7 +5,8 @@ Usage: stage_sim.py DUMP             all scenarios, a few seconds
        stage_sim.py DUMP NAME...     only these
        stage_sim.py DUMP --send 'gM5\\r3\\r2\\r' [SECONDS]    your own bytes
 
-Needs a C compiler. No serial port is opened. Motor speeds are invented, so times mean nothing.
+Needs a C compiler. No serial port is opened. X and Y speeds are calculated from the firmware, Z, R and the clock are
+assumed. Nothing was measured.
 """
 import ctypes as C, inspect, multiprocessing, pathlib, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent
@@ -152,12 +153,30 @@ def origin(s):
     s.fresh(); s.hi[0] = s.hi[1] = 20000; s.lo[2] = -60000; s.move(b'gM-97.000\r-55.000\r60.000\r'); s.say('status', s.ask(b'H'), s.ask(b'b'))
     s.ask(b'O-0.75\r-0.75\r\r', 2); s.ask(b'e48.75\r\r', 2); s.say('declared', s.ask(b'a')); s.move(b'gM21.500\r27.250\r20.000\r', 400); s.say('a', s.ask(b'a'))
 
+def speeds(s):
+    """Calculated times, if the firmware's speed unit is mm/s. Z assumes the same counts/s as X and Y. Two clocks, because the real one is not known"""
+    hz = C.c_double.in_dll(s.L, 'HZ')
+    def rest(b, wait=.15):
+        s.tx(); s.send(b); t = s.L.now(); last = t
+        while s.L.now() - t < 200 and s.L.now() - last < 1.5:
+            s.run(.02)
+            if any(s.dac()): last = s.L.now()
+        return round(last - t, 1)
+    for f in (1e6, 2e6):
+        hz.value = f; r = []
+        for b in (b'GX1\r', b'GX5\r', b'GX25\r', b'gZ10\r'): s.fresh(); r.append('%s %s s' % (b.decode().strip(), rest(b)))
+        for p in (b'', b'F3-0.05\r', b'F3-0.05\rF4-0.05\r'):
+            for b in (b'L', b'w'):
+                s.fresh(); s.ask(p, 3) if p else None; r.append('%s%s %s s' % (p.decode().replace('\r', ' '), b.decode(), rest(b)))
+        s.say('%d MHz:' % (f / 1e6), ', '.join(r))
+    hz.value = 2e6
+
 def r_stage(s):
     """Rotation instead of Z. The invented motor speed matters most here"""
     s.fresh(3, 1); s.move(b'kR90\r'); s.say('h', s.ask(b'h')); s.move(b'kM1\r2\r45\r'); s.say('h', s.ask(b'h')); s.move(b'kR370\r', 10)
 
 
-ALL = [replies, axes_types, moves, path, bad_input, pc_backlash, pc_start, lost_letter, switch_move, jog_signs, jog_switch, pc_silent, cut_command, rescue, new_command, encoder_dead, set_position, power_cycle, origin, r_stage]
+ALL = [replies, axes_types, moves, path, bad_input, pc_backlash, pc_start, lost_letter, switch_move, jog_signs, jog_switch, pc_silent, cut_command, rescue, new_command, encoder_dead, set_position, power_cycle, origin, speeds, r_stage]
 
 
 def job(a):

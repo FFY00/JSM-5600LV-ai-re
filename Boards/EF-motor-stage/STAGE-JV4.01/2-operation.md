@@ -94,8 +94,26 @@ During any movement, the letters `G`, `g`, `k` and `A` stop it. After a normal m
 
 **When can this happen?**
 
-- **During the backlash correction of the PC software.** `MS.EXE` accepts a new move meanwhile. *[D: 402E10 does not look at 41CC1C]* Whether the main program blocks it is not known.
+- **During the backlash correction of the PC software.** `MS.EXE` accepts a new move meanwhile. *[D: 402E10 does not look at 41CC1C]* See the table below.
 - **Right after the PC software has started,** with an XYZ stage. The PC then sends `F5` and `5`, meant as "rotation backlash 5°". Without a rotation axis the controller ignores `F5` and takes the `5` as `L`. *[F: 6026; E: `pc_start`]*
+
+**Does the rest of the PC software 5.26 prevent it?** `MS.EXE` reports "correction running" (message E6) to the other programs. *[D: 4040D0]* This is the JSM-5610 version. The JSM-5600 program may differ.
+
+| Program | What it does with the report |
+|---|---|
+| Main program `Jsm5000.exe` | **Ignores it.** Its stage position boxes and image moves stay usable *[D: Jsm5000 4B4CD3, case E6 is the empty default 4CB638]* |
+| `SEM32.DLL`, which passes the moves on | No check *[D: SEM32 100258B1, 10025385]* |
+| Stage window `941Stage.exe`, where the correction is started | **Hides its own move buttons and shows only Stop until the end** *[D: 941Stage 409B5F, 409E19, 40971A]*. Its map and other controls were not all checked |
+
+So during a correction, do not touch the stage controls of the main window. **The correction that comes with the program start is not reported at all.** *[D: 401010]*
+
+**How long is the danger?** *[C, E: `speeds`]*
+
+| Correction | About |
+|---|---|
+| At program start, X and Y by 0.05 mm | 2 s |
+| "Backlash correction" with the supplied settings | 3 s |
+| The same with 0.5 mm | 4 to 7 s |
 
 **How to avoid it:**
 
@@ -108,6 +126,45 @@ During any movement, the letters `G`, `g`, `k` and `A` stop it. After a normal m
 `X`, `Y`, `Z`, `R` and `W` set a speed in percent. **The stage then runs until `A`, a speed of 0, another command for it, or a switch.** *[F: 994B to 9B2F]*
 
 How fast that is depends on the magnification code, which comes from the image board on EF5 *[S: 76]*: with a valid code, the program slows down as the magnification rises. Without one it uses the range set with `P`. *[F: 91EB, 94DE]* Z and R have their own ranges, `d` and `l`.
+
+### Expected speeds
+
+**Calculated from the program, not measured.** The program turns a speed into a DAC value with one fixed factor for each range: 100, 460, 2100 and 10000. *[F: 91EB, 8A7C]*
+
+| Range | Set with | Speed for one DAC step | At the largest value, 200 |
+|---|---|---|---|
+| 3, fastest | `P3`, power-on | 0.01 mm/s | **2 mm/s** |
+| 2 | `P2` | 0.0022 mm/s | 0.43 mm/s |
+| 1 | `P1` | 0.00048 mm/s | 0.095 mm/s |
+| 0 | Magnification code only | 0.0001 mm/s | 0.02 mm/s |
+
+X and Y at 100 %, with a magnification code *[F: table at AD15; C]*:
+
+| Magnification | Speed |
+|---|---|
+| ×100 and less | 2 mm/s |
+| ×1000 | 0.28 mm/s |
+| ×10,000 | 0.09 mm/s |
+| Above ×30,000 | 0.02 mm/s |
+
+**How sure is this?**
+
+- **The ratios between the ranges are firm.** They fit four capacitors in steps of about 4.7, and the photo shows four for each axis. *[F, P]*
+- **The unit mm/s is inferred.** The program does not name it. It fits: one count is 0.00025 mm, so 2 mm/s is 8000 counts per second. Ten times more or less would be odd for such a stage. *[I]*
+- **Z is a guess:** 0.8 mm/s at most, if its motor and encoder turn as fast as those of X and Y. Then `Z20` moves at about 0.16 mm/s, or 1 mm in 6 seconds. *[I]*
+
+Times for whole moves *[C, E: `speeds`]*. The unknown processor clock changes them by less than 15 %:
+
+| Move | About |
+|---|---|
+| X by 1 mm | 3 s |
+| X by 5 mm | 5 s |
+| X by 25 mm | 15 s |
+| Z by 10 mm | 15 s, as unsure as the Z speed |
+
+An axis with a dead encoder creeps at DAC value 4, about 0.04 mm/s in the fastest range. That is 2.4 mm in a minute. *[C]*
+
+**Check it:** with the specimen out, time 5 mm in X with a stopwatch.
 
 ## Position and origin
 

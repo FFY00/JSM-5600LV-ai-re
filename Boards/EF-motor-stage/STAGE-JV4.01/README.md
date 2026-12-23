@@ -32,27 +32,28 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 | Mark | Meaning |
 |---|---|
 | **F: address** | Proven. Read in this firmware |
-| **D: address** | Proven for software 5.26. Read in `MS.EXE` |
+| **D: address** | Proven for software 5.26. Read in `MS.EXE` unless another program is named. **This is the JSM-5610 version** |
 | **E: scenario** | Tested. The real firmware did this on a model of the boards, see [tools](4-firmware.md#emulator) |
 | **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3) |
 | **P** | Seen in Filipe's photos |
 | **I** | Inferred. Likely, but not proven |
+| **C** | Calculated |
 
-**Nothing here has been measured, and nothing has been sent to a real stage.** Motor speeds, the clock and the behaviour of the drive circuits are invented in the emulator, so its times mean nothing. The drawings show the cables only, not the circuits on the two boards.
+**Nothing here has been measured, and nothing has been sent to a real stage.** The speeds are [calculated](2-operation.md#expected-speeds), the clock and the drive circuits are assumed. The drawings show the cables only, not the circuits on the two boards.
 
 ## Open questions
 
 | Question | What settles it |
 |---|---|
-| Do the limit switches also cut the motor power directly, without the program? | Trace the switch inputs on EF and EH |
+| Do the limit switches also stop the drive directly, without the program? The drawings and photos do not show it, see [limit switches](1-hardware.md#limit-switches) | [Test with a switch pressed by hand](3-troubleshooting.md#do-the-switches-also-work-without-the-program) |
 | Is a motor stage really attached to Filipe's machine, and is it XYZ? The link on EH says Z | Send `C`. Expected answer: `2` |
-| Does the JEOL main program block moves during a backlash correction? `MS.EXE` itself does not | The main program of the JSM-5600. It is not in the project |
-| What are the real speeds? | Watch the position while the stage runs far from everything |
+| Does the older main program of the JSM-5600 block moves during a backlash correction? The 5.26 version does not | That program. It is not in the project |
+| Are the [calculated speeds](2-operation.md#expected-speeds) right? | Watch the position while the stage runs far from everything |
 
 ## How this was checked
 
 - **Dump:** one read, 64 KB. No stuck data or address line. The start and interrupt addresses are right, and every byte of the program area is accounted for as code or constants. A second read would confirm it.
 - **Disassembly:** 11,805 instructions. Every program address between 3000 and A666 was reached or decoded cleanly.
-- **Emulation:** [20 scenarios](listings/emulator-results.txt), no unknown instruction.
+- **Emulation:** [21 scenarios](listings/emulator-results.txt), no unknown instruction.
 - **Both ends of the cable:** the exact bytes of `MS.EXE` were taken from the program itself and fed to the firmware.
 - The files in `Debugging/` were not used.

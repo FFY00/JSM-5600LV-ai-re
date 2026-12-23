@@ -1,18 +1,19 @@
 /* Model of the stage boards EF and EH around the 6809 core, to run firmware JV4.01. stage_sim.py builds it.
    Axis 0 = X, 1 = Y, 2 = Z or R. Positions are encoder counts.
-   INVENTED, not known: clock 2 MHz, motor speed, step between speed ranges, switches 200 counts before a hard end.
+   INVENTED, not known: clock, switches 200 counts before a hard end, speed of Z and R (taken as the same counts/s as X and Y).
+   CALCULATED from the firmware (91EB): X and Y speed and the steps between their ranges, if its speed unit is mm/s.
    The encoder scale and the direction of each axis come from the firmware. */
 #include <string.h>
 static unsigned char M[65536];
 #include "m6809.h"      /* Output/Tools */
-#define HZ 2000000.0                   /* bus clock: assumed */
+double HZ=2000000.0;                   /* bus clock: assumed */
 double cnt[3],lo[3]={-1e12,-1e12,-1e12},hi[3]={1e12,1e12,1e12},gain[3]={12,12,12}; /* counts, switch positions, counts/s per DAC step at full range */
 int fitted=3,rjump=0,stuck[3],mag=0xff,keyrow=0; static int dac[3],ctl; unsigned char rx[65536],tx[262144]; int rxn,rxi,txn; static unsigned long long rxt,last;
 static int rdr,rdrf,dtr; int wild; unsigned short wildpc,wildad; double txtime[262144];
 static double basec[3];
 static int limits(void){int v=0;for(int i=0;i<3;i++){if(i==2&&(fitted<3))continue;if(i==2&&rjump)continue;if(cnt[i]<=lo[i])v|=1<<(2*i);if(cnt[i]>=hi[i])v|=2<<(2*i);}
  if(fitted==3){v|=128;if(rjump)v|=48;}return v;}
-static const double rf[4]={1,.1,.01,.001};   /* speed range bits 6-5: 0 = fastest; ratios assumed 10:1 */
+static const double rf[4]={1,100/460.,100/2100.,.01};   /* speed range bits 6-5: 0 = fastest; steps from the firmware, 91EB */
 static void motion(void){double dt=(R.cyc-last)/HZ;last=R.cyc;if(!(ctl&16))return;for(int i=0;i<3;i++){double v=dac[i]*gain[i]*rf[(ctl>>5)&3]*((ctl>>i&1)?1:-1)*dt;
  if(i==2)v=dac[i]*gain[i]*((ctl>>2&1)?1:-1)*dt;
  if(stuck[i])v=0;cnt[i]+=v;double m=200;if(cnt[i]>hi[i]+m)cnt[i]=hi[i]+m;if(cnt[i]<lo[i]-m)cnt[i]=lo[i]-m;}}

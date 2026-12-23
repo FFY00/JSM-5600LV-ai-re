@@ -236,6 +236,19 @@ def block_reads():
     P('C7 00 after 7704, 7711, 7722, 7731, 7741, 7751, 7761, 7771:', g(0xC7, 0, 0, 0, 18, 0)); P('C7 01:', g(0xC7, 1, 0, 0, 18, 0))
     for c in ((0xCB, 0xE5, 0, 0, 4, 0), (0xCB, 0xE6, 0, 0, 30, 0), (0xCB, 0xE7, 0, 0, 4, 0), (0xD1, 0, 0, 0, 30, 0), (0xCE, 0x80, 0, 0, 80, 0), (0xCE, 0x81, 0, 0, 4, 0), (0xED, 0x82, 0, 0, 0, 0, 0, 0, 16, 0)):
         P(' '.join('%02X' % x for x in c) + ':', g(*c) or 'no data')
+def block_too_high():
+    """A line profile message 6B with a block number above 39. Which stored values change?"""
+    names = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'names.txt')
+    at = sorted((int(x[1], 16), x[2]) for x in re.finditer(r'(?m)^D:(\w{4}) (\S+)', open(names).read()))
+    m = up(); n = node(m, 0x21); start = dict((b, a) for a, b in at)['line_profile']; hit = {}
+    for b in range(40, 256):
+        a = start + b * 16
+        old = bytes(m.mu.mem_read(0x400 + a, 16)); n.send([0x6B, 0, b] + [x ^ 0xFF for x in old]); m.run(200_000)
+        now = bytes(m.mu.mem_read(0x400 + a, 16)); m.mu.mem_write(0x400 + a, old)
+        for k in range(16):
+            if now[k] != old[k]: hit.setdefault([x for x in at if x[0] <= a + k][-1][1], []).append(b)
+    for name, l in hit.items(): P('block%s %s: %s' % ('s' if l[0] != l[-1] else '', l[0] if l[0] == l[-1] else '%d to %d' % (l[0], l[-1]), name))
+    P('still answers:', m.scsi([0x12, 0, 0, 0, 36, 0])[0] == 0)
 def lv_tables():
     """The tables of messages 6E 08 to 6E 0C, and the line profile."""
     m = up(); n = node(m, 0x21)

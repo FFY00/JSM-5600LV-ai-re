@@ -176,5 +176,5 @@ It lists every wrong entry with mode and line.
 
 - `line_table.py check` compares both dumps with the rule. A stuck address or data line, or a half-empty read, would show up as differences.
 - Only one read of each chip exists. The exact match makes a second one unnecessary.
-- The scan routine and the test picture routine of V3.14 were read by hand, not run.
+- The scan routine and the test picture routine of V3.14 were read by hand, and later [run in an emulator](../FIS-V3.14/listings/emulator-runs.txt) with every scan command.
 - The memory size of U37 is from [copies of its data sheet](https://dtsheet.com/model/1920862).

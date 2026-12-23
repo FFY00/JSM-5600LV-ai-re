@@ -23,7 +23,7 @@ The device calls itself `JEOL    PCSEM           0.00`, type 3 (processor). Comm
 | C7 00 | Nine values of a LaB6 gun in one answer: switch S2-3 of EVAC (1 = ON, from register 03), then registers 19, E9, EA, EB, EC, ED, EE, EF. 2 bytes each, high byte first, no marks. Other numbers repeat this answer *[E: `block_reads`]* | 18 bytes in |
 | CC 80 | Size of the register table: 568 bytes, 142 registers | 4 bytes in |
 | D0 | **All registers**: changed flag, number, value (low byte first). Removes the flags | 568 bytes in |
-| D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide. Leaves the memory frozen, some pixels are wrong | none |
+| D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide. [Never more](#more-program-faults). Leaves the memory frozen, some pixels are wrong | none |
 | D3 | Fill half of a 256 KB block. Byte 1 = block, byte 2 = value. Leaves the memory frozen | none |
 | D4 | Head of LV table 0 to 3 (byte 1): complete, 3 size words, step. Low byte first. Length in byte 4, 10 bytes | in |
 | D5 | Values of LV table 0 to 3 (byte 1), low byte first. Byte 4 = number of values, 2 bytes each, 0 = 256. The tables come from the messages 6E 08 to 6E 0C. Which board sends them is not known: AUTO V1.24 sends only a start and an end *[E: `lv_tables`]* | in |
@@ -280,7 +280,9 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | **C0 or C3 with length 0** | The SCSI side hangs until FIS is reset: no status, no answer to later commands | E: `odd_lengths` |
 | C3 copies up to 255 bytes into a buffer of 64 | With 70 bytes the program runs into nonsense and stops. C0 checks its length | E: `too_long` |
 | Horizontal cursor position loses its high byte | Positions from pixel 512 on jump to the left side | F67FE, F6811; E: `cursor` |
+| D2 with byte 1 above 2 | The picture size is whatever the memory held before. It took 0 to 4 s here, and up to 40 s with V3.14 | F6383; E: `random_commands.py` |
 | Test picture D2 skips the last byte before each 256 KB border | 257, 2,564 or 19,474 wrong pixels | E: `test_pictures` |
+| A message 6B with a block number above 39 writes behind the line profile | From block 53 on the tables of the low vacuum change, in blocks 189 and 190 the stored settings of the picture memory and the scan. AUTO sends only blocks 0 to 39 | F302B; E: `block_too_high` |
 
 ## Timed jobs
 

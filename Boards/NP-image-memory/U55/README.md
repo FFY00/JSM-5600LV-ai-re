@@ -157,4 +157,4 @@ The table only affects **rows**. Noise, wrong brightness, focus trouble or verti
 
 - The rules in `np_line_table.py` rebuild all 65,536 bytes of the two chips with no differences.
 - The memory chip decoding was worked out by evaluating the GAL equations from [`galdis.py`](../../../Tools/galdis.py) for all 16 inputs.
-- The CPU program was read by hand in `ndisasm` around the addresses quoted. It was not emulated.
+- The CPU program was read by hand around the addresses quoted, and later [run in an emulator](../../NM-image-processor/FIS-V1.32/listings/emulator-runs.txt) with every scan command.

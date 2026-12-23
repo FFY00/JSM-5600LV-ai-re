@@ -26,7 +26,7 @@ The device calls itself `JEOL    PCSEM           0.00`. Commands have 6 bytes, o
 | **CC 81** | Machine model from S1, for example `15 E0` = 5600, high byte first | 4 bytes in |
 | D0 | **All registers**: new mark, number, value (low byte first). Removes the marks | 608 bytes in |
 | **D1** | Event list of the JSM-5900 family: E0 to E4, 6 bytes each. Clears the five marks. Empty on a JSM-5600 *[E: `block_reads`]* | 30 bytes in |
-| D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide, more = undefined size. Leaves the memory frozen, [some pixels are wrong](7-image-path.md#text-and-test-pictures) | none |
+| D2 | Test picture. Byte 1: 0 = 640, 1 = 1280, 2 = 2560 wide. [Never more](#program-faults). Leaves the memory frozen, [some pixels are wrong](7-image-path.md#text-and-test-pictures) | none |
 | D3 | Fill half of a 256 KB block. Byte 1 = block, byte 2 = value. Leaves the memory frozen | none |
 | D4, D5 | **Do nothing in V3.14**, and set no status: the PC gets the status of the command before. V1.32 read tables with them | none |
 | CE 83, CE 85 | [Search curve](#search-curve): complete (1) or not (0), and its size in bytes. High byte first | 4 bytes in |
@@ -197,9 +197,10 @@ None of these is needed to run the microscope with JEOL's software. They matter 
 | Frame counters are not cleared at the start of a capture | [A capture after a broken one ends at the wrong time](7-image-path.md#get-one-finished-picture) | F05E9; E: `capture_interrupted` |
 | Horizontal cursor position loses its high byte | [Right fifth of the picture out of reach](7-image-path.md#cursor-lines) | F5752, F5765; E: `cursor` |
 | C2 10, unknown C2 commands, D4 and D5 do not set a status | They report the status of the command before. The setting still works | F3712; E: `status_left_over` |
+| D2 with byte 1 above 2 | The picture size is whatever the memory held before. It took 0 to 40 s, and once it had not ended after 20 s. The bus goes on | F52A2; E: `random_commands.py` |
 | Test picture D2 skips the last byte before each 256 KB border | 257 to 19,474 wrong pixels | E: `test_pictures` |
 | The end of a recording takes about 1.4 s in one piece | The bus stops and starts again | E: `record`, and the [bus with all real programs](../../../Communication/inter-board-bus/README.md) |
-| A message 6B with a block number above 39 writes behind the line profile | None known, the bytes there are unused | F921C |
+| A message 6B with a block number above 39 writes behind the line profile | Block 40 changes the position counter of the [search curve](#search-curve), blocks 45 to 255 the curve itself. AUTO sends only blocks 0 to 39 | F921C; E: `block_too_high` |
 
 **A small trap:** a message whose first byte is `FF`, or `1E FF`, makes the main program wait for the PC. FF is its own mark for "waiting for nothing", so it takes such a message for an awaited answer. *[F: F86D4; E: `code_ff`]*
 

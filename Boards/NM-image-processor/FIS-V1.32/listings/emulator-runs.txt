@@ -263,3 +263,38 @@ D1 00 00 00 1E 00: no data
 CE 80 00 00 50 00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 CE 81 00 00 04 00: 00 00 00 00
 ED 82 00 00 00 00 00 00 10 00: no data
+
+## block_too_high
+block 40: lv_table_now
+block 40: lv_table_position
+block 40: dc_buffer
+block 40: dd_buffer
+block 40: c0_buffer_2
+blocks 40 to 41: c0_buffer_4
+blocks 41 to 42: c0_buffer_8
+blocks 42 to 50: c0_buffer_n
+block 50: c8_answer
+block 50: c6_answer
+blocks 50 to 51: c7_answer
+blocks 51 to 52: c4_answer
+block 52: c5_answer
+block 52: ca_answer
+block 52: cc_answer
+blocks 52 to 53: ce_answer
+block 53: lv_table_0
+block 53: lv_table_size_1
+block 53: lv_table_size_2
+block 53: lv_table_size_3
+block 53: lv_table_step
+blocks 53 to 85: lv_table_values
+blocks 85 to 118: lv_table_1
+blocks 118 to 150: lv_table_2
+blocks 151 to 183: lv_table_3
+blocks 183 to 189: lv_table
+block 189: memory_mode
+block 190: port218_copy
+block 190: port210_copy
+block 190: freeze_pending
+block 190: mains_60hz
+blocks 190 to 255: meter_saved_text
+still answers: True

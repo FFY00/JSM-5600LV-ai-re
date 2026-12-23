@@ -461,3 +461,12 @@ D1 00 00 00 1E 00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0
 CE 80 00 00 50 00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 CE 81 00 00 04 00: 00 00 00 00
 ED 82 00 00 00 00 00 00 10 00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+## block_too_high
+block 40: lv_picture_blocks
+block 40: lv_picture_block_number
+block 40: lv_picture_position
+block 40: auto_data_position
+blocks 40 to 45: spot_strings
+blocks 45 to 255: auto_data
+still answers: True

@@ -1,0 +1,16 @@
+{
+ "CD-U7":{"1":"nUBE","2":"A0","3":"TXD","4":"A17","5":"A18","6":"A19","7":"HLDAK","8":"nMWE","11":"A16",
+  "13":"nCS_RAM","15":"nHLDAK","16":"nWE_HIGH","17":"nWE_LOW","18":"nCS_ROM","19":"nTXD"},
+ "CD-U53":{"1":"nIOWR","2":"nIORD","3":"A1","4":"A7","5":"A6","6":"A5","7":"A4","8":"A3","9":"A2","11":"HLDAK",
+  "12":"nSMPL_ON","13":"nSC_SET","14":"nDA_CS","15":"nWR_08","16":"nRS_CS","17":"nMOD_CS","18":"nADD_CS","19":"nWR_0A"},
+ "CD-U34":{"1":"Q0","2":"Q1","3":"Q2","4":"Q3","5":"Q4","6":"Q5","8":"nH8_ENA",
+  "12":"WR_G2","13":"AL_G2","15":"CS_G2","16":"EXT_C","17":"EXT_B","18":"EXT_A","19":"nV50_ENA"},
+ "CD-U38":{"2":"DIV_2048","3":"DIV_4096","5":"SAMPLING","7":"LSP_SYNC","8":"S_CLK","9":"DIV_2","11":"LSP",
+  "13":"L_SYNC","14":"ADDCLK","15":"U44_CLR","16":"U44_CLK","17":"WE_WINDOW","18":"LOW18","19":"AD_CLK"},
+ "CD-U19":{"1":"HALF_CLK","2":"HLDAK_LAT","3":"CLK_2S","4":"WE_WINDOW","5":"L_SYNC","6":"WE_ENA","7":"AD_CLK","9":"LSP","11":"LS_HLDRQ",
+  "14":"WR_7528","15":"n2S_CLK","16":"WE_WINDOW_SYNC","17":"nWE","18":"HLDAK_BUF","19":"HLDRQ"},
+ "CD-U49":{"1":"WE_ENA_","3":"SUB1","4":"IM4","5":"IM3","6":"IM2","7":"IM1","8":"IM5","9":"IM0","11":"SUB2","12":"IM6","19":"ADDCLK",
+  "13":"LINE_END","15":"nADDCLK","16":"LS_HLDRQ","18":"LINE_START"},
+ "CD-U31":{"1":"STA_NE_END_in","3":"END3","4":"END2","5":"END1","6":"END0","7":"STA3","8":"STA2","9":"STA1","12":"STA0","11":"LSP","19":"LINE_END",
+  "16":"STA_NE_END","17":"nSMPL_OFF"}
+}

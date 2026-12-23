@@ -1,0 +1,79 @@
+== CD-U19-PA00424A  (simple mode)
+WR_7528      = AD_CLK
+             # CLK_2S
+!n2S_CLK     = CLK_2S
+WE_WINDOW_SYNC = WE_WINDOW & L_SYNC
+!nWE         = HALF_CLK & WE_WINDOW & L_SYNC & !WE_ENA
+             # HALF_CLK & WE_WINDOW & L_SYNC & !LSP
+HLDAK_BUF    = HLDAK_LAT
+HLDRQ        = WE_WINDOW & L_SYNC & !LSP
+             # LSP & LS_HLDRQ
+
+== CD-U31-PA00425  (simple mode)
+STA_NE_END   = !END0 & STA0
+             # END0 & !STA0
+             # !END1 & STA1
+             # END1 & !STA1
+             # !END2 & STA2
+             # END2 & !STA2
+             # !END3 & STA3
+             # END3 & !STA3
+!nSMPL_OFF   = !STA_NE_END_in & !LSP & LINE_END
+
+== CD-U34-PA00426  (complex mode)
+WR_G2        = Q4
+WR_G2.oe     = nH8_ENA
+AL_G2        = Q5
+AL_G2.oe     = nH8_ENA
+CS_G2        = Q3
+CS_G2.oe     = nH8_ENA
+EXT_C        = Q2
+EXT_C.oe     = nH8_ENA
+EXT_B        = Q1
+EXT_B.oe     = nH8_ENA
+EXT_A        = Q0
+EXT_A.oe     = nH8_ENA
+!nV50_ENA    = nH8_ENA
+
+== CD-U38-PA00427A  (simple mode)
+L_SYNC       = !LSP_SYNC & LSP
+             # SAMPLING
+ADDCLK       = SAMPLING & DIV_2
+             # DIV_4096 & LSP
+!U44_CLR     = !LSP_SYNC & LSP
+             # SAMPLING
+!U44_CLK     = S_CLK
+WE_WINDOW    = SAMPLING & !S_CLK & DIV_2
+             # DIV_2048 & DIV_4096 & LSP
+LOW18        = 0
+AD_CLK       = SAMPLING & !S_CLK
+             # DIV_2048 & LSP
+
+== CD-U49-PA00428A  (simple mode)
+LINE_END     = WE_ENA_ & IM4 & IM3 & IM2 & IM1 & IM5 & IM0 & IM6 & ADDCLK
+!nADDCLK     = ADDCLK
+LS_HLDRQ     = SUB1 & SUB2
+LINE_START   = !IM4 & !IM3 & !IM2 & !IM1 & !IM5 & !IM0 & !IM6 & !ADDCLK
+
+== CD-U53-PA00429  (simple mode)
+!nSMPL_ON    = !nIOWR & !A1 & !A7 & !A6 & !A5 & !A4 & A3 & A2 & !HLDAK
+!nSC_SET     = !nIOWR & !A1 & !A7 & !A6 & !A5 & !A4 & !A3 & !A2 & !HLDAK
+!nDA_CS      = !A7 & !A6 & !A5 & A4 & !A3 & !A2 & !HLDAK
+!nWR_08      = !nIOWR & !A1 & !A7 & !A6 & !A5 & !A4 & A3 & !A2 & !HLDAK
+!nRS_CS      = !nIOWR & A1 & !A7 & !A6 & !A5 & !A4 & !A3 & A2 & !HLDAK
+!nMOD_CS     = !nIOWR & !A1 & !A7 & !A6 & !A5 & !A4 & !A3 & A2 & !HLDAK
+!nADD_CS     = !nIORD & A1 & !A7 & !A6 & !A5 & !A4 & !A3 & !A2 & !HLDAK
+!nWR_0A      = !nIOWR & A1 & !A7 & !A6 & !A5 & !A4 & A3 & !A2 & !HLDAK
+
+== CD-U7-PA00423  (complex mode)
+!nCS_RAM     = !A17 & !A18 & !A19 & !HLDAK & !A16
+nCS_RAM.oe   = !HLDAK
+!nHLDAK      = HLDAK
+!nWE_HIGH    = !nUBE & !A17 & !A18 & !A19 & !nMWE & !A16
+nWE_HIGH.oe  = !HLDAK
+!nWE_LOW     = !A0 & !A17 & !A18 & !A19 & !nMWE & !A16
+nWE_LOW.oe   = !HLDAK
+!nCS_ROM     = A17 & A18 & A19 & !HLDAK
+nCS_ROM.oe   = !HLDAK
+!nTXD        = TXD
+

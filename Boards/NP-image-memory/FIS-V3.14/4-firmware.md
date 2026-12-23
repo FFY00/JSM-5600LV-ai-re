@@ -33,7 +33,7 @@ The device calls itself `JEOL    PCSEM           0.00`. Commands have 6 bytes, o
 | CE 80, CE 81 | Spot size texts, and "low vacuum picture complete". JSM-5900 family only, zero on a JSM-5600 | in |
 | **ED 82** | That low vacuum picture. Length in bytes 7 and 8. Zero on a JSM-5600 | in |
 | DC | Read an I/O port. Bytes 2 and 3 = address, high byte first. Byte 1: 0 = one byte, 1 = a word | in |
-| DD | Write an I/O port | out |
+| DD | Write an I/O port. Address and byte 1 as for DC, byte 4 = number of data bytes (1 or 2), a word **low byte first**. Without data the last value is written again *[E: `port_write`]* | out |
 | DE | Version of a board, number in byte 1 | 24 bytes in |
 | E0 | Write half of the mixing table, [for averaging](7-image-path.md#averaging-the-mixing-table) | out |
 | E8 | Read image memory, [any address and length](7-image-path.md#read-e8-write-ea) | in |

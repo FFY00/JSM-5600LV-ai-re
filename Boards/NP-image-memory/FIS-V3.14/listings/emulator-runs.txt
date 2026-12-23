@@ -701,3 +701,13 @@ dots - (um x magnification / 400), all 136 codes: -0.25 to 0.50
 1F 03 11 23 33 44 55 66: reg A8 = B, reg AA = 44, reg AB = 66
 1F 06 11 23 33 44 55 66: reg A4 = 1A, reg A6 = 3344, reg A7 = 5566
 1F 0A 11 23 33 44 55 66: reg AC = 23, reg AE = 44, reg AF = 66
+
+## port_write
+DD one byte 12 status 0, port: 170 = 12 | still answers: True
+DD word 34 56  status 0, port: 170 = 5634 | still answers: True
+DD mode 2      status 0, port: nothing | still answers: True
+DD length 0    status 0, port: 170 = 77 | still answers: True
+DD 255 bytes   status 0, port: 170 = 01 | still answers: True
+C1 length 0    status 0, port: nothing | still answers: True
+FA length 0    status 0, port: nothing | still answers: True
+EC length 0    status 0, port: nothing | still answers: True

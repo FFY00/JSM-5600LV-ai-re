@@ -182,6 +182,16 @@ def odd_lengths():
         i = m.now; r = m.scsi(c, d, wait=2_000_000); m.run(300_000); ok = len(m.scsi([0x12, 0, 0, 0, 36, 0], wait=2_000_000)[1]) == 36
         P('%-14s status %s, read %d, took %d | bus: %s' % (name, r[0], len(r[1]), r[2], frames(m, i)), '| still answers: %s' % ok)
         if not ok: m = up()                     # start again after a hang
+def port_write():
+    """DD with one byte, a word, no data and too much data. Only on port 170, the magnification code. Also C1 and FA without data."""
+    m = up()
+    for name, c, d in (('DD one byte 12', [0xDD, 0, 1, 0x70, 1], b'\x12'), ('DD word 34 56', [0xDD, 1, 1, 0x70, 2], b'\x34\x56'), ('DD mode 2', [0xDD, 2, 1, 0x70, 1], b'\x77'), ('DD length 0', [0xDD, 0, 1, 0x70, 0], b''), ('DD 255 bytes', [0xDD, 0, 1, 0x70, 255], bytes(range(1, 256))),
+                       ('C1 length 0', [0xC1, 0, 0, 0, 0], b''), ('FA length 0', [0xFA] + [0] * 9, b''), ('EC length 0', [0xEC] + [0] * 9, b'')):
+        got = []; old = m.out; m.out = lambda p, n, v: (got.append((p, n, v)) if p in (0x170, 0x171) else None, old(p, n, v))[1]
+        r = m.scsi(c, d, wait=2_000_000); m.out = old
+        m.run(300_000); ok = len(m.scsi([0x12, 0, 0, 0, 36, 0], wait=2_000_000)[1]) == 36
+        P('%-14s status %s, port: %s | still answers: %s' % (name, r[0], ', '.join('%X = %0*X' % (p, 2 * n, v) for p, n, v in got) or 'nothing', ok))
+        if not ok: m = up()
 def cursor():
     """Horizontal cursor positions above 255: what reaches ports 21E and 21C?"""
     m = up()

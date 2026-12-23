@@ -227,11 +227,11 @@ FIS writes kV, magnification, scale bar and the rest by itself, from the values 
 
 | Do not send | V3.14 | V1.32 |
 |---|---|---|
-| C0 or C3 with length 0 | C0: status 2. C3: nothing happens | **SCSI hangs** |
+| C0, C3 or DD with length 0 | C0: status 2. C3: nothing happens. DD writes the last value again | **SCSI hangs** |
 | C1 or C3 with more than 64 bytes | **SCSI hangs** (70 bytes) or worse | The same for C3 |
 | A transfer that is broken off | [SCSI hangs](3-troubleshooting.md#scsi) until a bus reset | Until FIS is reset |
 
-*[E: `odd_lengths`, `too_long`]* C1 and C3 copy the data into a buffer of 64 bytes without a check, and the rest overwrites the return address. Unknown commands, unknown mode numbers and unknown C3 functions do nothing and return "good". *[E]*
+*[E: `odd_lengths`, `too_long`, `port_write`]* C1 and C3 copy the data into a buffer of 64 bytes without a check, and the rest overwrites the return address. Unknown commands, unknown mode numbers and unknown C3 functions do nothing and return "good". *[E]*
 
 ## How fast can it be?
 

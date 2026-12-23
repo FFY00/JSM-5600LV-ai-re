@@ -28,7 +28,7 @@ The device calls itself `JEOL    PCSEM           0.00`, type 3 (processor). Comm
 | D4 | Head of LV table 0 to 3 (byte 1): complete, 3 size words, step. Low byte first. Length in byte 4, 10 bytes | in |
 | D5 | Values of LV table 0 to 3 (byte 1), low byte first. Byte 4 = number of values, 2 bytes each, 0 = 256. The tables come from the messages 6E 08 to 6E 0C. Which board sends them is not known: AUTO V1.24 sends only a start and an end *[E: `lv_tables`]* | in |
 | DC | Read an I/O port. Bytes 2 and 3 = address, high byte first. Byte 1: 0 = one byte, 1 = a word | in |
-| DD | Write an I/O port | out |
+| DD | Write an I/O port. Address and byte 1 as for DC, byte 4 = number of data bytes (1 or 2), a word **low byte first**. [Never without data](#more-program-faults) *[E: `port_write`]* | out |
 | DE | Version of a board, number in byte 1 | 24 bytes in |
 | E0 | Write half of the mixing table, for averaging | out |
 | E8 | Read image memory | in |
@@ -277,7 +277,7 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | Fault | Effect | Proof |
 |---|---|---|
 | **C2 00 gives the status of the command before it** | After one refused command, every scan mode command reports an error too, although it works. Any command other than C2 clears it, for example 00. Ignore the status of C2 00 in your own software | F397E; E: `status_left_over` |
-| **C0 or C3 with length 0** | The SCSI side hangs until FIS is reset: no status, no answer to later commands | E: `odd_lengths` |
+| **C0, C3 or DD with length 0** | The SCSI side hangs until FIS is reset: no status, no answer to later commands | E: `odd_lengths`, `port_write` |
 | C3 copies up to 255 bytes into a buffer of 64 | With 70 bytes the program runs into nonsense and stops. C0 checks its length | E: `too_long` |
 | Horizontal cursor position loses its high byte | Positions from pixel 512 on jump to the left side | F67FE, F6811; E: `cursor` |
 | D2 with byte 1 above 2 | The picture size is whatever the memory held before. It took 0 to 4 s here, and up to 40 s with V3.14 | F6383; E: `random_commands.py` |

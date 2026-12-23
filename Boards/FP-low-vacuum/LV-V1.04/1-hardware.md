@@ -54,9 +54,9 @@ U9 is a Hitachi H8/338 (HD6473388CP10). *[S: 59, 60; F: 20B6]*
 | **FP1** VV6 | 1 motor −, 2 motor +, 3 pot 0 V, 4 pot wiper, 5 pot +10 V | Motor and 10 kΩ potentiometer on VV6 |
 | **FP2** power | 1 = 0 V, 2 = +5 V, 3 = −12 V, 4 = 0 V, 5 = +12 V, 6 not used on the board | LV power box, supplies PS1 to PS3 |
 | **FP3** gauge | 1 = 0 V, 2 signal, 4 = 0 V, 5 = +12 V out | F-37, gauge PI4 |
-| **FP4** reset | 3 and 2 signal, 1 guard | HT board BJ14 |
-| **FP6** RS485 | 3 and 2 data pair, 1 guard | HT board BJ13, then BJ12 to FH7 |
-| FP5, FP7 | Second reset and RS485 sockets | Empty |
+| **FP4** reset | 3 and 2 signal. **1 is only passed on to FP5, it is not this board's 0 V** | HT board BJ14 |
+| **FP6** RS485 | 3 and 2 data pair, **1 = GND, the board's digital 0 V** | HT board BJ13, then BJ12 to FH7 |
+| FP5, FP7 | Second reset and RS485 sockets, same pins as FP4 and FP6. **A recorder's ground goes to FP7 pin 1,** never to FP4 or FP5 | Empty |
 | FP8 to FP12 | Options | Empty |
 
 *[S: 57–60, 15; P: FP.jpg shows cables only on FP1, FP2, FP3, FP4 and FP6]*

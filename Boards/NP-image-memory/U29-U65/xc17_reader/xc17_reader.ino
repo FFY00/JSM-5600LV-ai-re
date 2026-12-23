@@ -1,7 +1,9 @@
 /* Read an XC17S40 (U29, U65 on JEOL board NP PP02183-1) with a 5 V Arduino, for example an Uno.
  *
  * It only reads. The chip needs 5 V, two fixed levels and a clock. Nothing here can program it.
- * Wiring, with everything switched off:
+ * LOAD THIS SKETCH BEFORE THE CHIP IS CONNECTED. Read the marking first: 17S40 is the 5 V type.
+ * A 17S40L is a 3.3 V type and can be destroyed by 5 V. All steps: README.md, one folder up.
+ * Wiring, with everything switched off. 1 kOhm in series in each of the lines to 2, 3, 4 and 5:
  *   chip 1 DATA     - Arduino 2        chip 5 GND      - GND
  *   chip 2 CLK      - Arduino 3        chip 6          - leave open
  *   chip 3 OE/RESET - Arduino 4        chip 7 VPP, 8 VCC - both to 5 V, with 100 nF to GND

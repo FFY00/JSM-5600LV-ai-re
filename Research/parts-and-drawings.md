@@ -13,6 +13,8 @@ What the web says about the parts on the supply, relay, lens, scan, detector and
 
 **Still open:** the true values of [F2, F3, F7 and F9](#fuses-f2-f3-f7-and-f9), and the [missing drawings](#missing-drawings).
 
+Searched in English, Japanese, German, French, Italian, Russian and Chinese. The last two rounds gave nothing new on the fuses and drawings. The index of the Internet Archive was offline that evening, so [one retry is left](not-found.md).
+
 ## Mains filter GT-22001V
 
 | Item | |
@@ -77,16 +79,28 @@ The [maker's page](https://www.apexanalog.com/) no longer has a PA45 sheet. No r
 | 2SD381 | NPN, 1.5 A. Obsolete. Voltage 120 V or 130 V, depending on the source | [Octopart](https://octopart.com/part/nec/2SD381), second-hand |
 | PST518A | Reset chip, trips at 4.2 ± 0.2 V, open collector, TO-92. PST518B trips at 4.4 V | [Electrelic](https://electrelic.com/electrelic/node/1001), a hobby page that lists the maker's data sheet |
 
+## Converters and filters
+
+| Part | Finding | Source |
+|---|---|---|
+| ADV478 | Obsolete. The maker calls ADV471 pin and software compatible | [Analog Devices](https://www.analog.com/en/products/adv478.html) |
+| AD602 | Versions with lead ended in 2015. Order the lead-free ones, ending in Z | [Notice](https://www.analog.com/media/en/PCN/ADI_PDN_14_0014_Rev_-_Form.pdf) |
+| DAC8248 | DAC8248FP is obsolete. DAC8248FPZ is named as the direct substitute | [DigiKey](https://www.digikey.com/en/products/detail/analog-devices-inc/DAC8248FP/612599) |
+| MP8775 | The old Exar chip was not found, only third-party listings that call it an 8-bit, 20 MSPS **analog to digital** converter. **Beware:** Monolithic Power sells a voltage regulator under the same number | Search result only |
+| BNX002-01 | Obsolete since 2019. BNX002-11 is the direct substitute: 50 V, 10 A | [DigiKey](https://www.digikey.co.uk/en/products/detail/murata-electronics/BNX002-01/1825574) |
+
+From search results, except where a page was opened. Status of 2026-12-23.
+
 ## Switching supplies
 
 | Fitted | Successor named by Cosel | Source |
 |---|---|---|
 | LDA10 | LHA10F | [LDA10F](https://www.cosel.com/en/product/powersupply/LDA/LDA10F/) |
 | LDA50 | LHA50F | [LDA50F](https://www.cosel.com/en/product/powersupply/LDA/LDA50F/) |
-| LDA100-24 | LHA100F, or LHP150F for lower voltages | [LDA100W](https://www.cosel.com/en/product/powersupply/LDA/LDA100W/) |
+| LDA100-24 | LHA100F-24, also 4.3 A. **Smaller:** 62 × 27 × 155 mm, the old one 62 × 35 × 222 mm | [LDA100W](https://www.cosel.com/en/product/powersupply/LDA/LDA100W/) |
 | LDA150-24 | LHA150F-24 is listed as similar by a distributor | Search result only |
 
-Maker's pages, so reliable. Cosel ended the series on 2022-11-18. The pages are for the variants F and W, while the drawings give no such letter. **Compare size, screw holes and plugs before ordering.** They were not compared here.
+Maker's pages, so reliable. Cosel ended the series on 2022-11-18. The pages are for the variants F and W, while the drawings give no such letter. **Compare screw holes and plugs before ordering.** The sizes above show that the 100 W type does not drop in. The other types were not compared.
 
 **Capacitors decide the life of these supplies.** [Cosel says so itself](https://www.cosel.com/en/coselplus/technical/99): the electrolyte slowly dries out through the rubber seal.
 
@@ -117,6 +131,12 @@ Fuji Electric, two poles, sold with 10 to 30 A and 15 or 30 mA. [Discontinued](h
 They have other pumps, so they decide nothing. The rule stays: read the fitted fuse, and do not go above the [lower value](../Boards/AA-power-supply/1-distribution.md#fuses-in-the-unit).
 
 The repair notes add two useful points. A fuse can fail from age alone, with clear glass. If the glass is dark with metal, there is a fault elsewhere.
+
+**A way to settle F2 by measurement:** with the plug out and the heater cable off, measure the heater. At 100 V, 12.5 Ω draws 8 A and 10 Ω draws 10 A. Clearly more than 12.5 Ω means that 8 A is enough. *[C]* No heater value for this machine was found.
+
+## Another repaired JEOL
+
+A [JSM-5200](https://hackaday.com/2024/12/13/saving-an-electron-microscope-from-the-trash/) (Hackaday, 2024-12-13, second-hand) did not turn on. Found: a blown fuse, a shorted transformer, bad DC-DC converters, a broken vacuum pump, and hard hoses and seals. Older model, but the same causes are likely here. *[I]*
 
 ## Missing drawings
 

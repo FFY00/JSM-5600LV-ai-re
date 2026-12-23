@@ -105,8 +105,8 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | 2SD718, 2SD381, 2SC4467 | AD, BH | 2SC4467 and 2SD718 have the same ratings: 120 V, 8 A, 80 W. Otherwise: same voltage, current, gain and case or better |
 | PST518 | FH, CD, AT | Reset chip, [4.2 V for the A type, 4.4 V for the B type](../Research/parts-and-drawings.md#other-amplifiers-and-transistors) |
 | PST600, last digits blurred | NP U83 | Reset chip. The letter after the number is not on the drawing, so read the fitted part *[S: 49]* |
-| MP8775, AD602, DAC8248, ADV478 | CD, CE, CF, CH, DH, CJ, AT, NP | Buy only the exact part |
-| BNX002 | AF, FH, BJ, FP, AT, NP, PRD-1 | Filter block. In an emergency a wire can bridge it for a test *[I]* |
+| MP8775, AD602, DAC8248, ADV478 | CD, CE, CF, CH, DH, CJ, AT, NP | Buy only the exact part, [or the substitute its maker names](../Research/parts-and-drawings.md#converters-and-filters) |
+| BNX002 | AF, FH, BJ, FP, AT, NP, PRD-1 | Filter block, [substitute BNX002-11](../Research/parts-and-drawings.md#converters-and-filters). In an emergency a wire can bridge it for a test *[I]* |
 | LDA100-24, LDA50-05, LDA10-05, LDA10-12, LDA150-24 | Supplies | Isolated supply of the same voltage and at least the same current. [Successors](../Research/parts-and-drawings.md#switching-supplies) |
 | GAL chips | CD, CH, AT, ES, NM, PRD | [How to copy](../Boards/GALs.md) |
 | XC17S40 U29 and U65 | NP | **No copy exists.** [Risk](../Boards/NP-image-memory/image-circuits.md#logic-chips-and-what-happens-if-they-are-lost) |

@@ -6,6 +6,10 @@ What the firmware should do, and the fault each failure gives, for the switch se
 
 **Which times are fixed and which are assumed.** Some come straight from firmware constants and are solid: the **5 s** valve self-test, the **10 s** point where FT1 comes on (which also matches the 2022 video), the **15-minute** warm-up (constant at 6718), and the **7-minute** SET-L limit before it vents (constant at 6642). Others — how long V4 and VV1 take to move, and how fast the vacuum falls to each set point — depend on piston and pumping speeds that are assumed in the model, so the ~3-minute figures for faults 27 and 2D, and the exact moment SET-L or SET-H is reached, are rougher. All of them are V2.01's, as predictions for V2.07.
 
+## Before power: refit the missing ground wires
+
+Three thick green ground wires to the desk's ground bar TM2 are off in the 2026 photos and must go back before the machine is switched on: BJ TM2 "GND(+5V)" (W188), CE TM2 (W189) and CE TM3 (W254), on sheet 3. Also check the column grounds TM10 → TM9 (W184, W185). Without them these boards return current through thin 0 V wires, which can give wrong readings, noise or damage. See [the missing ground wires](../../../sem-ffy00.md#three-ground-wires-are-missing). FH itself has no such wire, so this does not explain the 2022 failure, but refit them regardless.
+
 ## What a good cold start looks like
 
 | Time from power-on | Event (LEDs) |

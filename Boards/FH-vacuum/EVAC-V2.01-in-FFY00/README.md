@@ -178,7 +178,8 @@ Do steps 1 and 2 with the **original chip**. Go on only if it fails and the reas
 
 **1. Before power**
 
-1. Mains off and isolated. Do the [checks on the FH board](../../../sem-ffy00-photos.md#vacuum-board-fh): R53, the leads of U18, U20 and TR21, and the joints at U1.
+1. **Refit the missing ground wires first.** Three thick green wires to the desk's ground bar TM2 are off in the 2026 photos: BJ TM2 "GND(+5V)" (W188), CE TM2 (W189) and CE TM3 (W254), on sheet 3. Also check the column grounds TM10 → TM9 (W184, W185). Without them these boards return their current through thin 0 V wires, which can give wrong readings, noise or damage. See [the missing ground wires](../../../sem-ffy00.md#three-ground-wires-are-missing). FH has no such wire, so this does not explain the 2022 failure, but put them back before power regardless.
+2. Mains off and isolated. Do the [checks on the FH board](../../../sem-ffy00-photos.md#vacuum-board-fh): R53, the leads of U18, U20 and TR21, and the joints at U1.
 2. S2-1 and S2-7 ON, all others OFF.
 3. Cooling water running, column closed, no sample that matters.
 4. **Disable HT by unplugging BJ1** (the HT READY cable) with the power off. An open contact means "not ready", so the HT board refuses HT. Follow the [warnings for the HT board](../../BJ-high-voltage/HT-V1.21/3-troubleshooting.md) first. **Never bridge BJ1.**

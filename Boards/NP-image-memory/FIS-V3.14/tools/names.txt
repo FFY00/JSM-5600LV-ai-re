@@ -596,7 +596,7 @@ D:039C mag_table # 6 bytes for each code 00 to 87: text pointer, scale text, bar
 D:0CFC scale_shown
 D:0D01 scale_text_column
 D:0D02 scale_text_row
-D:0D04 scale_texts # 15 x 5: 1mm to 50nm
+D:0D04 scale_texts # 14 x 5: 1mm to 50nm, then an empty one
 D:0D50 scale_bar_shown
 D:0D55 scale_bar_column
 D:0D56 scale_bar_row
@@ -759,7 +759,7 @@ D:4C7E autodata_size
 D:4C80 autodata_position
 D:4C82 holder
 D:4C84 link_auto_running
-D:4C86 registers # 150 x 4 bytes: new mark, number, value. Not in the order of the numbers
+D:4C86 registers # 152 x 4 bytes: new mark, number, value. Not in the order of the numbers
 D:4C86 reg_00_new # register 00, EvacMode: 1 = new
 D:4C88 reg_00_value
 D:4C8A reg_01_new # register 01, EvacSeq: 1 = new

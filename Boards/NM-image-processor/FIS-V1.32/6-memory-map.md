@@ -74,7 +74,7 @@ Offsets in segment 0040. Linear address = offset + 400 (hex). The first part is 
 | 0B4A | scale_shown |  | show_scale_value | photo_text_draw_all, photo_text_refresh, show_scale_value |
 | 0B4F | scale_text_column |  |  | blank_scale_value, draw_scale_value |
 | 0B50 | scale_text_row |  |  | blank_scale_value, draw_scale_value |
-| 0B52 | scale_texts | 15 x 5: 1mm to 50nm |  |  |
+| 0B52 | scale_texts | 14 x 5: 1mm to 50nm, then an empty one |  |  |
 | 0B98 | scale_bar_shown |  | show_scale_bar | show_scale_bar |
 | 0B9D | scale_bar_column |  |  | blank_scale_bar, draw_scale_bar |
 | 0B9E | scale_bar_row |  |  | blank_scale_bar, draw_scale_bar |

@@ -611,7 +611,7 @@ D:0357 mag_bar_number
 D:0B4A scale_shown
 D:0B4F scale_text_column
 D:0B50 scale_text_row
-D:0B52 scale_texts # 15 x 5: 1mm to 50nm
+D:0B52 scale_texts # 14 x 5: 1mm to 50nm, then an empty one
 D:0B98 scale_bar_shown
 D:0B9D scale_bar_column
 D:0B9E scale_bar_row

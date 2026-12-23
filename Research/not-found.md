@@ -12,3 +12,7 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | HPM-1.1N-NT, high voltage for the photomultiplier | Matsusada site, search | 2026-12-23 | Only the later HPMS series |
 | E849-18, socket of the photomultiplier | Hamamatsu catalogues | 2026-12-23 | Others of the E849 family only |
 | TG-01A motor, EWS-L7, MQT8K60XD, E-Z-204, KE320 | Part numbers, Japanese makers | 2026-12-23 | Nothing. Read the label of the fitted part |
+| JEOL software between 5.26 and 8.20 (5.50, 1.23.0.4) and lists of changes | Version numbers with the model names, `jsm5000.exe`, `semmgr32` | 2026-12-23 | [Only 8.20 is named](software.md#versions-of-the-software) |
+| Code of the replacement `FP3D32.DLL` and the SCSI recorder for the JSM-6060 | The wiki's page, pictures, category, GitHub | 2026-12-23 | [Described, not published](software.md#1-a-jsm-6060-back-to-life-on-windows-7) |
+| Repair reports on the PC of a JSM-5600 or 5610 in Japanese, Korean or Chinese | Models with PC, SCSI, capture card, repair | 2026-12-23 | Only the Chinese [Linux project](software.md#2-linux-connected-to-a-real-jsm-5600) |
+| How EDS programs (Bruker, EDAX, Oxford, Thermo) talk to a JSM-5600 | Makers with JEOL, RS-232, network, remote control | 2026-12-23 | General manuals only |

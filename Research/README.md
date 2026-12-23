@@ -11,6 +11,7 @@ Each topic has one page. Add your row when you add a page.
 | Page | What it covers |
 |---|---|
 | [Parts, spares and missing drawings](parts-and-drawings.md) | Data sheets, replacements, capacitor ageing, fuses, boards for sale |
+| [PC software and the PC](software.md) | JEOL's program on newer computers, SCSI and capture cards, other owners' projects, versions |
 | [Searches without a result](not-found.md) | What was looked for and not found, so that nobody repeats it |
 
 ## Rules for this folder

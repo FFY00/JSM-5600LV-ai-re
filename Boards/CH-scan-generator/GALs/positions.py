@@ -32,6 +32,6 @@ for folder in sys.argv[1:] or [os.path.join(out, 'Firmware', s, 'CH') for s in (
         on = '+'.join(str(i + 1) for i in range(4) if n >> i & 1) or 'none'
         diff = [c for c in range(4096) if r[c] != c]
         if len(set(r)) == 1: text = f'always {r[0]}'
-        elif not diff: text = 'the line count'
-        else: text = f'the line count, except {diff[0]}-{diff[-1]} ({len(diff)} values), which give {min(r[c] for c in diff)}-{max(r[c] for c in diff)}'
+        elif not diff: text = 'the count'
+        else: text = f'the count, except {diff[0]}-{diff[-1]} ({len(diff)} values), which give {min(r[c] for c in diff)}-{max(r[c] for c in diff)}'
         print(f'  S1 ON: {on:8} {text}')

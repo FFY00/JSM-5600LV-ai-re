@@ -105,6 +105,18 @@ Each stigmator coil has 47 Ω in series and a 34.8 Ω sense resistor from its re
 
 LED LD1 (green) is driven by EOS. See [EOS](../CD-electron-optics/EOS-V1.34/1-hardware.md).
 
+### Coil check with a multimeter
+
+Machine off, key OFF, breaker off, mains plug out. Unplug the cable and measure **at the cable**, not at the board. Capacitors sit across the coils on the board.
+
+| Cable | Pins | Expected | Coil |
+|---|---|---|---|
+| CE2 | 3 and 2 | About 18 Ω | Objective |
+| CE1 | 5 and 4 | About 21 Ω | CL1 |
+| CE1 | 3 and 2 | About 21 Ω | CL2 |
+
+The values come from [another owner's 5600LV column](../../Research/lens-and-scan.md#coil-resistance), read from a video, so allow about 10 %. **Compare CL1 and CL2 with each other:** they should be nearly equal *[I]*. No reading means an open coil or cable. A much lower one means a short. Also measure from each coil to its shield pin 1 and to bare metal of the column: there should be no connection *[I]*.
+
 ## Adjustments
 
 Only four trimmers, all for the stigmator alignment: VR1–VR4, 10 kΩ. They set how much the image shifts when the stigmators change.

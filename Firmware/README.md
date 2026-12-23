@@ -66,7 +66,7 @@ The H8/338 programs answer a version request with a fixed record: message code, 
 
 ## Board AT
 
-ATT CPU B. (ACU option). Labels are visible in [AT.jpg](../../Documentation/Board%20Close-ups/AT.jpg).
+ATT CPU B. (ACU option). Labels are visible in [AT.jpg](../../Documentation/Board%20Close-ups%20%28terminus%29/AT.jpg).
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
@@ -78,7 +78,7 @@ ATT CPU B. (ACU option). Labels are visible in [AT.jpg](../../Documentation/Boar
 
 ## Board BJ
 
-HT I/O B. Labels are visible in [BJ.jpg](../../Documentation/Board%20Close-ups/BJ.jpg).
+HT I/O B. Labels are visible in [BJ.jpg](../../Documentation/Board%20Close-ups%20%28terminus%29/BJ.jpg).
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
@@ -87,7 +87,7 @@ HT I/O B. Labels are visible in [BJ.jpg](../../Documentation/Board%20Close-ups/B
 
 ## Board CD
 
-EOS I/O B. Labels are visible in [CD.jpg](../../Documentation/Board%20Close-ups/CD.jpg).
+EOS I/O B. Labels are visible in [CD.jpg](../../Documentation/Board%20Close-ups%20%28terminus%29/CD.jpg).
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
@@ -107,7 +107,7 @@ EOS I/O B. Labels are visible in [CD.jpg](../../Documentation/Board%20Close-ups/
 
 ## Board CH
 
-SCAN GEN. B. Labels are visible in [CH.jpg](../../Documentation/Board%20Close-ups/CH.jpg).
+SCAN GEN. B. Labels are visible in [CH.jpg](../../Documentation/Board%20Close-ups%20%28terminus%29/CH.jpg).
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
@@ -117,7 +117,7 @@ SCAN GEN. B. Labels are visible in [CH.jpg](../../Documentation/Board%20Close-up
 
 ## Board ES
 
-ESITF CTRL B. (ESITF option). Labels are visible in [ES.jpg](../../Documentation/Board%20Close-ups/ES.jpg).
+ESITF CTRL B. (ESITF option). Labels are visible in [ES.jpg](../../Documentation/Board%20Close-ups%20%28terminus%29/ES.jpg).
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
@@ -125,7 +125,7 @@ ESITF CTRL B. (ESITF option). Labels are visible in [ES.jpg](../../Documentation
 
 ## Board FH
 
-EVAC. CTRL B. Labels are visible in [FH.jpg](../../Documentation/Board%20Close-ups/FH.jpg).
+EVAC. CTRL B. Labels are visible in [FH.jpg](../../Documentation/Board%20Close-ups%20%28terminus%29/FH.jpg).
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
@@ -135,7 +135,7 @@ EVAC. CTRL B. Labels are visible in [FH.jpg](../../Documentation/Board%20Close-u
 
 ## Board FP
 
-LV CTRL B. Labels are visible in [FP.jpg](../../Documentation/Board%20Close-ups/FP.jpg).
+LV CTRL B. Labels are visible in [FP.jpg](../../Documentation/Board%20Close-ups%20%28terminus%29/FP.jpg).
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
@@ -152,7 +152,7 @@ OP B. (OKB option, operation panel). No photo of this board.
 
 ## Board NM
 
-FIS CPU (from its chip labels). Labels are visible in [NM.jpg](../../Documentation/Board%20Close-ups/NM.jpg).
+FIS CPU (from its chip labels). Labels are visible in [NM.jpg](../../Documentation/Board%20Close-ups%20%28terminus%29/NM.jpg).
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
@@ -168,7 +168,7 @@ FIS CPU (from its chip labels). Labels are visible in [NM.jpg](../../Documentati
 
 ## Board NP
 
-FIS B. Labels are visible in [NP.jpg](../../Documentation/Board%20Close-ups/NP.jpg).
+FIS B. Labels are visible in [NP.jpg](../../Documentation/Board%20Close-ups%20%28terminus%29/NP.jpg).
 
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|

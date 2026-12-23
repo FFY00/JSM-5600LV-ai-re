@@ -21,7 +21,7 @@ White is a 1 bit. Read the code as row then column: `A` is 41, µ is 12.
 | **D** | Proven. Read from the ROM dump and checked by [`font_rom.py`](font_rom.py) |
 | **F: address** | Proven. Read in the FIS CPU program, V1.32. Address = position in the U28/U31 interleaved file + E0000 |
 | **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3). **These sheets show a later NP board**, see below |
-| **P** | Seen in `Documentation/Board Close-ups/NP.jpg` |
+| **P** | Seen in `Documentation/Board Close-ups (terminus)/NP.jpg` |
 | **M: page** | JEOL JSM-5600LV manual |
 | **I** | Inferred. Likely, but not proven |
 

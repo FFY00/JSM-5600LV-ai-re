@@ -1,6 +1,6 @@
 # ACU hardware
 
-Board AT, "ATT CPU B.", PK02591, sheets 62–65. Photos are from the "terminus" set (`Documentation/Board Close-ups/AT.jpg`). Wiring: sheet 61, and 67, 68 and 74 for the options. Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+Board AT, "ATT CPU B.", PK02591, sheets 62–65. Photos are from the "terminus" set (`Documentation/Board Close-ups (terminus)/AT.jpg`). Wiring: sheet 61, and 67, 68 and 74 for the options. Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
 ## DIP switch S1
 

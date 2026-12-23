@@ -1,6 +1,6 @@
 # GAL logic chips
 
-A GAL is a small programmable chip that replaces a handful of logic gates. The microscope's boards use 60 of them, mostly to select chips and to make timing signals. This folder turns each dump into readable equations and explains what the chip does.
+A GAL is a small programmable chip that replaces a handful of logic gates. The microscope's boards use 60 of them, mostly to select chips and to make timing signals. The `GALs` folder of each board turns the dumps into readable equations and explains what each chip does.
 
 **All 60 dumps are good.** None is blank, read-protected or damaged, so any of these chips can be replaced by programming a new GAL16V8 from its `.jed` file.
 
@@ -15,7 +15,7 @@ A GAL is a small programmable chip that replaces a handful of logic gates. The m
 
 BJ (HT), FP (LV) and FH (EVAC) have no GALs among the dumps.
 
-Each board folder has a `README.md`, the equations in `equations.txt` and the pin names in `pins.json`.
+Each `GALs` folder has a `README.md`, the equations in `equations.txt` and the pin names in `pins.json`.
 
 ## Findings useful for repair
 

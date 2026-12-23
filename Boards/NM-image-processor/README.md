@@ -9,3 +9,5 @@ The FIS CPU connects the PC to the microscope. It answers the PC over SCSI, is t
 No other version has been dumped. **The version in Filipe's machine (FFY00) is not known.**
 
 The two chips hold one program: U28 has the even bytes, U31 the odd bytes. Both dumps are in [`Firmware`](../../Firmware). Tools shared by all versions are in [`Tools`](../../Tools/README.md). Versions on other microscopes are in [compatibility.md](../../compatibility.md).
+
+The board also has [7 logic chips](GALs/README.md), and it controls the image system on the [NP board](../NP-image-memory/README.md).

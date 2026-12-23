@@ -1,6 +1,6 @@
 # JSM-5600 firmware, named by chip label
 
-These are copies of the chip dumps in the project's original firmware folders. The contents are unchanged. There is one folder per circuit board, and different versions of the same chip sit next to each other.
+These are copies of the chip dumps in the project's original firmware folders. The contents are unchanged. There is one folder per source, `FFY00` and `terminus`, and inside it one folder per circuit board.
 
 Which versions belong to which microscope and software version is in [compatibility.md](../compatibility.md).
 

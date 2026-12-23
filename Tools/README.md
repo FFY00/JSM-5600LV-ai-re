@@ -105,10 +105,10 @@ python3 galdis.py ../Firmware/terminus/CD/CD-U7-PA00423.jed
 ```
 
 ```bash
-python3 galdis.py --check ../Firmware/*/*.jed
+python3 galdis.py --check ../Firmware/*/*/*.jed
 ```
 
-With `--pins FILE.json` the equations use signal names instead of pin numbers. The files are in [`../Boards`](../Boards). `--verilog` writes a model for simulation and `--table` prints a truth table. All three GAL16V8 modes are supported.
+With `--pins FILE.json` the equations use signal names instead of pin numbers. The files are in each board's `GALs` folder in [`../Boards`](../Boards). `--verilog` writes a model for simulation and `--table` prints a truth table. All three GAL16V8 modes are supported.
 
 **Checked:** the fuse-to-pin map is identical to the one in MAME's `jedutil` for all three modes. The equations of the CD board fit its schematic: for example U7 comes out as the address decoder that the drawing shows.
 

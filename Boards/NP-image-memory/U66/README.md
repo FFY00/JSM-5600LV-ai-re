@@ -1,5 +1,7 @@
 # FIS font ROM (NP board, U66)
 
+**This is the terminus board. For Filipe's board, with the same font in U70, see [U70](../U70/README.md).**
+
 The character set for the text the microscope draws over its image: the photograph data line (kV, magnification, micron marker, number, note), the text editor and the contrast and brightness meters. Dump: [`FIS-FONT-NP-U66-V1.00-TR0101-003.bin`](../../../Firmware/terminus/NP/FIS-FONT-NP-U66-V1.00-TR0101-003.bin).
 
 ![Character set](character-set.png)

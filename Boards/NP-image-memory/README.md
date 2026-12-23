@@ -8,7 +8,7 @@
 | Processor and FIS program | On the NM board, V1.32 | **On this board: U1, program V3.14 in U20 and U21** |
 | SCSI, RS485, LD1, LD2, fuse F1 | On the NM board | On this board. Connectors are still called NM1, NM6, NM7 |
 | Logic | 38 GALs | Two XCS40 (U19, U32) and one XC95144XL (U67) |
-| Data chips | U55, U63, U64, U66, U81 | U33 to U36 (V1.01), font U70 (V1.00) |
+| Data chips | U55, U63, U64, U66, U81 | U33 to U36 (V1.01), font [U70](U70/README.md) (V1.00, same as terminus' U66) |
 | Schematic | None | **Sheets 48–56** |
 
 **The FIS CPU part of Filipe's board, and how to read U20 and U21: [FIS V3.14](FIS-V3.14/README.md).**

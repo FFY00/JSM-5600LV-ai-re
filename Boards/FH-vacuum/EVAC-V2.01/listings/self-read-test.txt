@@ -1,0 +1,23 @@
+$ python3 self_read_test.py
+
+Planted: all RAM F780-FF7F = 0xAA; callback slots F7E4/F7EC/F7F4 -> 0xF790 (in RAM).
+Question: is any planted pointer followed (ram_exec>0), or are the slots cleared
+before interrupts are enabled (slotN_clr < I_clr)?
+
+scenario          steps  ram_exec  slot0_clr slot1_clr slot2_clr     I_clr first_irq
+sc_cold_nolv   530998074         0       834      802      770      1842      1905
+sc_hot_nolv    184099102         0       834      802      770      1842      1905
+sc_vent_nolv   386823701         0       834      802      770      1842      1905
+sc_vent_lv     390380643         0       834      802      770      1844      1907
+sc_lvmode      351312994         0       834      802      770      1844      1907
+
+Reading:
+- ram_exec = 0 everywhere: the firmware never fetches an instruction from RAM, so
+  no planted pointer is ever followed.
+- Every callback slot (F7E4, F7EC, F7F4) is overwritten by the firmware's early
+  variable-area clear at step ~770-834.
+- Interrupts are first enabled (I bit cleared) only at step ~1842, and the first
+  interrupt fires at ~1905 -- about 1000 instructions AFTER the slots are wiped.
+- The timer-callback ISR is the only code that calls through those slots, and it
+  cannot run until interrupts are enabled. By then the planted pointers are gone.
+Conclusion: a dumper planted in RAM cannot survive to run. Idea fails.

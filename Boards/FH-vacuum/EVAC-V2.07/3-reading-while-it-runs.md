@@ -48,3 +48,25 @@ The lock is: ROM visible means factory code runs; your own code runs only with t
 **Nothing is to be tried on the installed board while it drives valves and pumps.** The address and data lines are the valve-driver and input pins (ports 1, 2, 3), so bringing up an external bus there would move valves.
 
 **Recommendation:** read a V2.07 chip from another machine. Everything else either cannot work or risks the only chip Filipe has.
+
+## The two bench ideas, examined in detail (2026-12-23)
+
+Two ways to beat the mode lock were proposed. Both fail; here is exactly why.
+
+### Idea A — plant a dumper in RAM, then warm-reset into mode 2/3
+
+Keep the power on, run external code in mode 1 (ROM off) to fill the on-chip RAM (F780–FF7F) with a dumper and aim the firmware's three software-timer callback slots (F7E4, F7EC, F7F4) at it, then reset with the mode pins set to 2 or 3 so the factory firmware runs with the ROM readable — hoping it calls a planted pointer before it clears RAM.
+
+**It does not work.** RAM contents *do* survive a warm reset (the manual initialises the RAME *enable* bit on reset but never says reset clears RAM, and the emulator confirms reset leaves memory untouched). But the firmware clears its variable area almost at once (0172 → 01D2/01DE), and that clear destroys the planted pointers long before anything could use them. The [emulator test](../EVAC-V2.01/tools/self_read_test.py) ([result](../EVAC-V2.01/listings/self-read-test.txt)) plants all of RAM with 0xAA and the three callback slots with a pointer into RAM, resets, and measures (steps = instructions from reset):
+
+| slot F7E4 cleared | slot F7EC cleared | slot F7F4 cleared | interrupts first enabled (I=0) | first interrupt | code run from RAM |
+|---|---|---|---|---|---|
+| 834 | 802 | 770 | **1842** | 1905 | **never (0)** |
+
+All three callback pointers are overwritten by step ~830, about a thousand instructions before interrupts are enabled at step 1842 — and the timer-callback ISR, the only code that calls through those pointers, cannot fire until then (every interrupt is gated by the I bit, which reset sets to 1). Execution never enters RAM in any scenario. **NMI is not a way in either:** its vector (ROM 0x0002) is **0x0000**, an unused/null handler, so an NMI would land at 0x0000 and run the vector table as code — and the stack pointer is not set that early, so it would crash, not divert cleanly. *[E: [self_read_test](../EVAC-V2.01/tools/self_read_test.py); manual §2 reset and RAME; ROM vector table.]*
+
+### Idea B — switch the mode pins live to reveal the ROM
+
+Run external code in the space that is external in both modes (above the 48 KB ROM in mode 2), start in mode 1 (ROM off), then toggle MD1/MD0 to mode 2 so the ROM appears, without a reset.
+
+**It does not work.** The manual sets the operating mode — the address map and ROM-enable — **when the chip comes out of reset** (§2). The MDCR's MDS1/MDS0 bits only *report* the pin levels when the register is read; they do not re-map memory, and the manual gives no mechanism for the map to follow the pins while running. So changing the pins mid-run does not make the ROM readable; only a reset re-latches the mode, and a reset runs the factory firmware — which is idea A. *[Manual §2 and MDCR §2.3.]*

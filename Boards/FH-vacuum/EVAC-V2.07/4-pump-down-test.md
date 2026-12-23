@@ -28,6 +28,19 @@ Three thick green ground wires to the desk's ground bar TM2 are off in the 2026 
 
 **The 15-minute warm-up is real.** If the DP thermostat is unplugged the firmware reads "hot" and skips it, which is a hazard, not a convenience.
 
+## Reference pump-down times from other machines
+
+The phase times above come from the V2.01 emulator's assumed pumping speeds, so they are rough. Two real machines — both a different, unknown EVAC/FIS version, marked **M** — give better yardsticks:
+
+| Phase | This firmware's own limit | Real 5600LV (Aug 2017) | Real recording (FIS V1.21) | V2.01 sim |
+|---|---|---|---|---|
+| PRE EVAC (roughing, to SET-L) | **7 min**, then vents (fault 05) | ~2 min, normal | **96 s** (vacuum state 2 → 3) | ~14 s (model) |
+| EVAC (to SET-H → HT READY) | no limit — waits for ever | ~2 min, normal | **> 125 s**, no READY before the log ended | ~14 s (model) |
+
+So on a healthy cold machine expect **roughly 1.5–2 minutes per phase**, not the sim's seconds: the firmware just waits for the Pirani to cross SET-L then SET-H, and real pumping is that slow. The sim's short times are an artefact of its assumed pumping speed, not a firmware constant — the only hard firmware time here is the 7-minute SET-L limit.
+
+**The case closest to Filipe's board:** a 5600LV that **stuck in EVAC with no error message**, where PRE EVAC had taken its normal ~2 min — the cause was **dust fibres on the chamber O-ring**, not the electronics ([owners-and-repairs](../../../Research/owners-and-repairs.md#vacuum)). If Filipe's machine reaches EVAC and hangs with no fault and the EVAC lamp blinking, that is the [never-reaches-READY](../EVAC-V2.01/3-troubleshooting.md#never-reaches-ht-ready) path: suspect a small chamber leak or the O-ring before the board. The state numbers and sources are in [the real recording](../../../Communication/pc-to-hardware/6-real-recording.md). *[M: two other machines, unknown EVAC version.]*
+
 ## Faults, in the order they can appear
 
 Fault class decides what the board does. Class 1 latches everything off with both panel lamps blinking; class 2 vents; class 3 waits in DP BACK. To read the exact code, listen on RS485 (see [V2.01 troubleshooting](../EVAC-V2.01/3-troubleshooting.md#reading-the-exact-fault-code)).

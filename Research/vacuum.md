@@ -54,8 +54,19 @@ says to **"pay attention to thermal conditions."**
 
 ## 2. Pumping down: what makes a system fail to reach vacuum
 
-No JSM-5600-specific report was found; these are general vacuum sources and one JEOL third-party
-guide. They agree on method.
+**Real JSM-5600LV cases now exist** — the manuals thread collected them from the Microscopy mailing
+list (1997–2020) in [owners-and-repairs.md](owners-and-repairs.md#vacuum). The most useful:
+- A **5600LV stuck in EVAC with no error message**, caused by **dust fibres on the chamber O-ring**
+  (Aug 2017) — the **closest match to Filipe's symptom.** There PRE EVAC took its usual **~2 min** and
+  EVAC normally **~2 min**; it then hung past an hour with no fault, exactly our [never-reaches-READY](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#never-reaches-ht-ready) behaviour.
+- A **5600LV that would not vent** because a **valve piston moved too slowly** (Mar 2011) — a gentle
+  push finished it; old grease on the big column valve is the usual cause.
+- A cold-start **"DP TEMPERATURE LOW"** traced to a **bad TH2 thermostat contact** (open looks "hot",
+  so the board skips the 15-min warm-up, then faults) — checked against our firmware there.
+- A **5800LV with good vacuum but no READY**, fixed when JEOL **adjusted the set points TP1/TP2**
+  (Jan 2008) — the values match our board's calculated range (see that page).
+
+The general sources below agree on method.
 
 | Source | Who / reliability | What it says |
 |---|---|---|
@@ -65,10 +76,12 @@ guide. They agree on method.
 | [Cambridge: diffusion pumps & chillers](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AF335E8DFB815D4D49CCB06016B7A65C/S1551929500056947a.pdf/diffusion-pumps-and-water-chillers.pdf) | Microscopy society / general | DP has a **thermal cutoff**; a trip usually means **restricted cooling water** (corroded coils/tubes). Foreline pressure separates causes: **below** normal → DP suspect; **above** normal → high gas load or leak. |
 | [Teardown of an Oxford EDS detector](https://www.21ic.com/article/854170.html) (Chinese, 2020) — via [accessories page](accessories-and-detectors.md#eds-systems) | First-hand teardown / a JSM-5600LV part | The detector came off **a JSM-5600LV**; its window was **broken and leaked air into the chamber**. **If an EDS detector or its flange is fitted, a cracked window / bad port seal is an accessory-port leak to rule out** before blaming the pump. |
 
-**For Filipe's pump-down test:** isolate the rotary pump and check it reaches its own base pressure
-first; if it does, hunt a **chamber/door O-ring leak or outgassing**; the **backing-line (foreline)
-pressure** is the quickest way to tell a tired pump from a leak. These are open questions in
-[open-questions.md](../open-questions.md) that only measurement will settle.
+**For Filipe's pump-down test:** the Aug 2017 O-ring case is the pattern to keep in mind — stuck in
+EVAC, no message, PRE EVAC normal. So isolate the rotary pump and check it reaches its own base
+pressure first; if it does, hunt a **chamber/door O-ring leak or outgassing** (a few dust fibres were
+enough); the **backing-line (foreline) pressure** is the quickest way to tell a tired pump from a
+leak. These are open questions in [open-questions.md](../open-questions.md) that only measurement will
+settle.
 
 ---
 
@@ -79,7 +92,8 @@ pressure** is the quickest way to tell a tired pump from a leak. These are open 
 | **Stock rough pump** | **ULVAC G-100** series — the JSM-6060 ran a G-100DB, and a JSM-5600LV restorer names the "stock ULVAC G-100" (≈100 L/min, 0.07 Pa). **Two independent sightings** for this family. | [williamivy](https://www.williamivy.com/posts/garage-sem/), [recessim JSM-6060](https://wiki.recessim.com/view/JEOL_JSM-6060) / first-hand, relatives |
 | **Cooling water** | The JEOL DP is cooled by a chiller (CW-5200 on both restorations). One restorer quotes the chiller spec as **2 L/min, 20 °C ±5 °C**, coolant **25 % propylene glycol / 75 % distilled water**. A plausible target for this machine's water loop, not a JEOL figure. | [williamivy](https://www.williamivy.com/posts/garage-sem/) / first-hand on a relative |
 | Gauges | **Pirani** reads low vacuum (rotary-pump range) by thermal conductivity; **Penning** reads high vacuum (DP range). Matches EVAC's Pirani + the Penning on the column. | [globalsino EM vacuum](https://www.globalsino.com/EM/page4462.html) / general |
-| Diffusion-pump oil | A **low-vapour-pressure silicone** fluid is standard for EM diffusion pumps, to cut specimen contamination and backstreaming. Use the pump nameplate / JEOL manual for the exact fluid; don't substitute. | [EM vacuum basics (Cambridge)](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2B002E22433950D22C70925CD359C2E4/S1551929500055942a.pdf/electron_microscopy_vacuum_pump_basics.pdf) / general |
+| Diffusion-pump oil | A **low-vapour-pressure** fluid is standard for EM diffusion pumps. A JEOL 4-inch pump on a 6060 was refilled with ~100 ml **Santovac 5** (a polyphenyl ether). JEOL's exact spec for the 5600's pump is still unconfirmed — use the pump nameplate. | [owners-and-repairs](owners-and-repairs.md#diffusion-pump-heater), [Cambridge](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2B002E22433950D22C70925CD359C2E4/S1551929500055942a.pdf/electron_microscopy_vacuum_pump_basics.pdf) / owner report, general |
+| **DP heater** | A 5600LV heater is a **100 V, 600 W** plate, ~10.5 cm OD → about **6 A, 16.7 Ω hot** (less when cold; near-open = broken). Dew can short a cold heater to earth if cooling water runs on after switch-off, so stop the water ~15 min after shutdown. | [owners-and-repairs](owners-and-repairs.md#diffusion-pump-heater) / owner reports |
 | DP baffle | A **water-cooled baffle** sits above the DP to stop oil vapour reaching the column. | globalsino / general |
 | Rotary-pump oil | Keep the level up and change on schedule; rough guide ~yearly service. A hands-on SEM rotary-pump oil change is written up at [RS DesignSpark](https://www.rs-online.com/designspark/sem-adventures-pt-3-oil-change-new-filament-and-testing). | general |
 
@@ -131,6 +145,5 @@ What it gives us:
 - **No EVAC V2.07 dump, and no dump published at all.** No firmware version strings, no EVAC mention, no shared-files or contact link on the page. So the "prize" (a second V2.07 dump) is not here.
 
 ## Still to find
-- The JSM-5600's **diffusion-pump model and the DP oil JEOL specifies** (rough pump now looks like the ULVAC G-100 family, from two restorations).
-- Normal Pirani/Penning readings and SET-L/SET-H pressures for this machine.
-- A genuine JSM-5600/5600LV pump-down failure report with a named cause (none found yet; the nearest is the cracked EDS window above).
+- The JSM-5600's exact **diffusion-pump model** (rough pump = ULVAC G-100 family; heater 100 V 600 W; a 6060 JEOL pump used Santovac 5 — the 5600's own fluid is still unconfirmed).
+- Filipe's own machine's **TP1/TP2/TP3 and the vacuum reading at each set point**, to compare with the JSM-5800LV's TP1 2.754 / TP2 1.584 ([owners-and-repairs](owners-and-repairs.md#set-points-tp1-and-tp2)).

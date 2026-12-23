@@ -133,6 +133,17 @@ In the emulator the finest search takes about 1.6 s and the full one 2.2 to 4 s.
 
 The magnification limits of the full search are codes 42 (×2000) and 72 (×70,000). *[F: EB22E; D: `_MAG.DAT`]*
 
+### Focus also moves the stigmators
+
+**While it changes the objective, the program sets the stigmators too.** It uses the same formula as EOS: stigmator = table value for the kV and distance (interpolated between the columns) + the correction that was set by hand or by the stigmator function. The correction stays the same. *[F: F81D2; E: `stig_follows`]*
+
+- With 2048 (800) in every entry, as on the 5.26 disc, nothing moves. **With the table of 2002 the stigmators follow the working distance.**
+- The correction is worked out from the last 8A00 and 8B00. The program starts with a table of zeros. If focus runs after the PC has loaded the table and the kV was set, but before EOS has reported 8A00 and 8B00, the stigmators go to their ends (FFF/000). EOS normally reports them after each change. *[E: `stig_follows`]*
+
+### Wrong height sensor
+
+**A dead sensor does little harm.** With the code stuck at 00 or FF the program searches the whole range and was right in every test. **A sensor that gives a believable but wrong distance does:** with 55 mm shown and 10 mm real, focus ended far off each time after the first. *[E: `distances_and_kv`]* To check, compare the reported height 3Fxx with the real distance. What the program reads with the sensor cable (CD12) unplugged is not known.
+
 ### Magnification matters
 
 Focus error in objective steps in the emulator. The sample is invented, so take the pattern, not the numbers. *[E: `magnifications`]*

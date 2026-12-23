@@ -405,6 +405,37 @@ def weak_backscatter():
     check('TOPO ends at gain 800 with relays 3', r[2, 0x90] == r[2, 0x80] == (0x800, 3))
 
 
+def stig_follows():
+    "Stigmators during focus, with a table that rises by 20 for each distance column (X up, Y down)"
+    table = [[0x1F06, k << 4 | w, 0x800 + 0x20 * w, 0x800 - 0x20 * w] for k in range(8) for w in range(7)]; r = {}
+    for off in (0, 0x30):
+        for mm in (10, 25, 40):
+            m = scene(mm); send(m, *table, [0x800A], [0x8900, 0x9A0], [0x8A00, 0x860 + off], [0x8B00, 0x7A0]); focus(m); focus(m)
+            r[off, mm] = m.dac(0, 0xD, 0), m.dac(0, 0xC, 0); print('    user correction %02X, %d mm: stigmators end at %03X/%03X' % (off, mm, *r[off, mm]))
+    check('stigmators follow the distance', r[0, 10][0] < r[0, 25][0] < r[0, 40][0] and r[0, 10][1] > r[0, 25][1] > r[0, 40][1])
+    # the table part cancels in X + Y, whatever distance the program found
+    check('the correction of the user stays', all(abs(sum(r[o, d]) - 0x1000 - o) <= 2 for o, d in r))
+    r = []
+    for late in (0, 1):
+        m = scene(20); new = [[0x8A00, 0x800], [0x8B00, 0x800]]; send(m, *([0x1F06, k << 4 | w, 0x800, 0x800] for k in range(8) for w in range(7)), *([[0x800A]] + new if late else new + [[0x800A]])); focus(m)
+        r.append((m.dac(0, 0xD, 0), m.dac(0, 0xC, 0))); print('    first table, then 8A and 8B %s the kV: stigmators %03X/%03X after focus' % (('before', 'after')[late], *r[-1]))
+    check('right only if EOS reports 8A and 8B after the kV', r[0] != (0x800, 0x800) and r[1] == (0x800, 0x800))
+
+
+def distances_and_kv():
+    "Focus error of the second and a full search at many kV codes, and with a dead height sensor"
+    e = []
+    for kv in (0, 0xA, 0x19, 0x20, 0x2A, 0x36):
+        for mm in (8, 20, 45):
+            m = scene(mm, kv=kv); focus(m); a = focus(m)[0]; send(m, [0x8000 | kv], [0x4702]); e += [a, focus(m)[0]]; print('    kV code %02X, %d mm: %+.1f  %+.1f' % (kv, mm, *e[-2:]))
+    check('right at every kV and distance', all(abs(x) < 3 for x in e)); e = []
+    for z in (0, 0xFF):
+        for mm in (10, 45):
+            m = scene(mm); m.z = z; m.run(seconds=1); focus(m); send(m, [0x800A], [0x4702]); e.append(focus(m)[0]); print('    sensor stuck at %02X, %d mm: %+.1f' % (z, mm, e[-1]))
+    check('sensor stuck at 00 or FF: focus still right', all(abs(x) < 3 for x in e))
+    m = scene(10); m.z = 0x43; m.run(seconds=1); focus(m); x = focus(m)[0]; print('    sensor says 55 mm, real 10 mm: %+.1f' % x); check('sensor plausible but wrong: focus far off', abs(x) > 300)
+
+
 # ---- faults in the video and scan path
 
 def faults():
@@ -425,7 +456,7 @@ def faults():
 
 
 ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, signals, idle,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, magnifications, reports, wobble, scan_lines, bias, z_wrong_place, faults]
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, magnifications, reports, wobble, scan_lines, bias, z_wrong_place, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

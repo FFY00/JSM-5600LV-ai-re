@@ -66,6 +66,8 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Stigmator run ruins a good picture, focus also off | Stigmator is combined with focus (55xx bit 10, `[ASD] AFD=ON`) and the stigmator table was not loaded | Look for 1F06 on the bus after start-up. Switch the combination off *[E: `stig_with_focus`]* |
 | Nothing happens before a photo, only 5E04 and 5E02 | Bits 01 and 02 of 55xx are 0 | Settings `[PHOTO] AFD` and `ACB`, and the last 55xx on the bus *[E: `photo_chain`]* |
 | **COMPO or SHADOW: the picture disappears after ACB, contrast is 0** | The picture was too weak, and the video reference is not near 80 | More beam current. Look at 1E87 01rr on the bus: rr should be 7A to 86. V2.05 does not have this fault *[E: `weak_backscatter`]* |
+| Stigmators jump to an end (FFF or 000) when focus runs | EOS did not report 8A00 and 8B00 after the table was loaded | Move both stigmators once, then focus. Look for 8A00 and 8B00 on the bus *[E: `stig_follows`]* |
+| Focus far off every time, first one after power-up right | Height sensor gives a wrong distance | Compare 3Fxx with the real distance *[E: `distances_and_kv`]* |
 | **First focus after power-up is far off, the second is right** | Noise stopped the first, wide search too early | Normal for this program. Focus twice, or use a slower beam or more contrast *[E: `first_focus`]* |
 | Focus also changes contrast and brightness | Contrast is below 4C0 (strong beam), or the average is far from the target | Normal. Use a smaller spot size |
 | Stigmator makes a good picture slightly worse | It never tries the table value itself, only 20 beside it | Normal for this program. Correct by hand *[E: `stig_grid`]* |
@@ -86,7 +88,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Filament or alignment is strange after a stopped alignment | Nothing is restored after 5B01 | Set filament, tilt and shift by hand. **The filament may be at C8** *[E: `gun_stop`]* |
 | **Load current high after a gun alignment** | It ran on a black picture and left the filament at C6 | Turn the filament down first, with the PC's filament control. Then find out why the picture was black *[E: `gun_no_picture`]* |
 | Gun alignment makes the picture darker or black | No beam or no video while it ran. It still stores the result | Restore the old alignment by hand. Check emission first *[E: `gun_no_beam`]* |
-| Gun alignment changes nothing | Lens board PK02137 has no gun alignment circuit | Number on board CE |
+| Gun alignment changes nothing | Lens board without the gun alignment circuit | Look for CE4 and the 2.2 Ω resistors R20, R30, R40, R50. The board number is no proof |
 | Good at one kV only | Table entries per kV | The PC calibration |
 | Automatic focus after a kV change is bad | It started while the beam was still blanked, because 4702 came more than 2.5 s after 80xx | Time between 80xx and 4702 on the bus *[F: E0DAA; I]* |
 

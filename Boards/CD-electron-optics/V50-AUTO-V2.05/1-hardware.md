@@ -132,7 +132,7 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 
 **EOS has priority in hardware.** U34 lets the V50 drive the bus only while H8-ENA_ is high. The V50 asks for the bus with message 5D01, and gives it back with 5D00. *[S: sheet 21; G: U34; F: E08D8, E0942]* **U17 pin 71 is high while the V50 has the bus.** *[S: sheet 19; [EOS](../EOS-V1.34/3-troubleshooting.md)]*
 
-Filipe's lens board is PP02132-2, which has the gun alignment circuit. The other one, PK02137, has none: with it, gun alignment runs but cannot change anything. *[S: sheets 24–31; I: effect]*
+**Some lens boards have no gun alignment circuit.** The JSM-5500 drawing (PK02137, sheets 24–27) leaves it out, the JSM-5600 drawing (PK02132, sheets 28–31) has it. Without it, gun alignment runs but cannot change anything (I). **The number on the board does not tell them apart:** sheet 24 gives PP02132-2 for the JSM-5500 too. Look for plug CE4 and the four 2.2 Ω resistors R20, R30, R40 and R50. *[S: 24, 29]* Filipe's board has them. *[P: `CE.jpg`]*
 
 **The low vacuum detector follows the HT.** With signal 0C or 17 the relay bit goes on when HT reports 4004 and off at 4002. *[F: F6B8C]* The 1997 drawing of board DH shows nothing on that bit, see [EOS](../EOS-V1.34/README.md#open-questions).
 
@@ -149,7 +149,7 @@ Filipe's lens board is PP02132-2, which has the gun alignment circuit. The other
 | Gun shift X | 30 | 85 | U15 A | TP6, output TP8 | CE4 pins 3, 4 |
 | Gun shift Y | 34 | 87 | U21 A | TP12, output TP10 | CE4 pins 7, 8 |
 
-*[S: sheets 29 and 31. The gun names are handwritten beside CE4. F: EOS commands 04 to 07, 0A and 0B]*. **X is at the higher address for the stigmator,** so do not assume A = X. Sheet 29 is the PK02132 board. PK02137 has no gun alignment.
+*[S: sheets 29 and 31. The gun names are handwritten beside CE4. F: EOS commands 04 to 07, 0A and 0B]*. **X is at the higher address for the stigmator,** so do not assume A = X. Sheet 29 belongs to PK02132.
 
 ## Connectors on CD that matter here
 

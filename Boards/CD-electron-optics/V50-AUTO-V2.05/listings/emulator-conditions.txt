@@ -160,6 +160,45 @@ stig_with_focus: Stigmator with focus (5510) before and after the PC has loaded 
     table loaded: stigmator 820/7E0, focus error 0
     PASS  table empty: stigmator and focus wrong
     PASS  table loaded: both right
+stig_follows: Stigmators during focus, with a table that rises by 20 for each distance column (X up, Y down)
+    user correction 00, 10 mm: stigmators end at 833/7CD
+    user correction 00, 25 mm: stigmators end at 878/788
+    user correction 00, 40 mm: stigmators end at 8B2/74E
+    user correction 30, 10 mm: stigmators end at 85E/7D2
+    user correction 30, 25 mm: stigmators end at 8A8/788
+    user correction 30, 40 mm: stigmators end at 8EC/744
+    PASS  stigmators follow the distance
+    PASS  the correction of the user stays
+    first table, then 8A and 8B before the kV: stigmators FFF/000 after focus
+    first table, then 8A and 8B after the kV: stigmators 800/800 after focus
+    PASS  right only if EOS reports 8A and 8B after the kV
+distances_and_kv: Focus error of the second and a full search at many kV codes, and with a dead height sensor
+    kV code 00, 8 mm: +0.1  +0.1
+    kV code 00, 20 mm: +0.1  +0.1
+    kV code 00, 45 mm: +0.0  +0.0
+    kV code 0A, 8 mm: +0.1  -0.2
+    kV code 0A, 20 mm: +0.1  +0.1
+    kV code 0A, 45 mm: +0.0  +0.0
+    kV code 19, 8 mm: +0.1  +0.7
+    kV code 19, 20 mm: +0.1  +0.1
+    kV code 19, 45 mm: +0.1  +0.1
+    kV code 20, 8 mm: +0.1  +0.1
+    kV code 20, 20 mm: +0.1  +0.4
+    kV code 20, 45 mm: +0.0  -0.3
+    kV code 2A, 8 mm: +0.1  +0.1
+    kV code 2A, 20 mm: +0.1  +0.1
+    kV code 2A, 45 mm: +0.1  -0.2
+    kV code 36, 8 mm: +0.1  +0.1
+    kV code 36, 20 mm: +0.1  +0.1
+    kV code 36, 45 mm: +0.0  +0.0
+    PASS  right at every kV and distance
+    sensor stuck at 00, 10 mm: +0.0
+    sensor stuck at 00, 45 mm: +0.4
+    sensor stuck at FF, 10 mm: +0.0
+    sensor stuck at FF, 45 mm: +0.4
+    PASS  sensor stuck at 00 or FF: focus still right
+    sensor says 55 mm, real 10 mm: -1184.2
+    PASS  sensor plausible but wrong: focus far off
 magnifications: Focus error of the first, the second and a full search, at magnification codes 18 to 87
     code 18 (x100), 10 mm: +1.8  -8.0  +1.0
     code 18 (x100), 20 mm: +1.9  -1.8  -6.3
@@ -217,4 +256,4 @@ faults: Faults of the scan pattern chips, the scan and the video input. Right va
     PASS  no scan: focus is wrong
     PASS  no video: contrast and brightness at their ends, stigmator off the grid
 
-32 run, all checks pass
+34 run, all checks pass

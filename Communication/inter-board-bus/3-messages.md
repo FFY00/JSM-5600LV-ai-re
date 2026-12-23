@@ -440,19 +440,21 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 
 | Code | Meaning | From | Acted on by | Value | Answer | Remarks |
 |---|---|---|---|---|---|---|
-| 7001 | start the photo | PC | | | | |
-| 7010 | adjustment cursor off | PC | | | | |
-| 7011 | adjustment cursor on | PC | | | | |
-| 702x | which adjustment cursor | PC | | 0-6 and F | | |
-| 7030 | merge text into the picture | PC | | | | |
-| 7031 | photo unit: start of a new picture | PC | | | | sent at every change of the scan or freeze. The name is inferred |
-| 7038 | clear the text | PC | | | | |
-| 7040 | one character on the picture | PC | | character, column, row as three words | | |
-| 7050 | what the photo shows | PC | | bits: 01 title, 02 number, 04 micron bar, 08 magnification, 10 kV, 40 count up, 80 background | | |
-| 7060 | photo number | PC | | 4 characters | | |
-| 7061 | title | PC | | 10 characters | | |
-| 7062 | date | PC | | 9 characters | | |
-| 707x | data of a numbering unit (PNU) | PC | | | | from sem_SetPnuData |
+| 7001 | start the photo | PC | PRD | | 7004, 7002 | |
+| 7002 | photo ended | PRD | FIS | | | FIS register C0 = 0. Meaning inferred, no firmware of the photo unit is known |
+| 7004 | photo is running | PRD | FIS | | | FIS register C0 = 1. Meaning inferred |
+| 7010 | adjustment cursor off | PC | PRD | | | |
+| 7011 | adjustment cursor on | PC | PRD | | | |
+| 702x | which adjustment cursor | PC | PRD | 0-6 and F | | |
+| 7030 | merge text into the picture | PC | PRD | | | |
+| 7031 | photo unit: start of a new picture | PC | PRD | | | sent at every change of the scan or freeze. The name is inferred |
+| 7038 | clear the text | PC | PRD | | | |
+| 7040 | one character on the picture | PC | PRD | character, column, row as three words | | |
+| 7050 | what the photo shows | PC | PRD | bits: 01 title, 02 number, 04 micron bar, 08 magnification, 10 kV, 40 count up, 80 background | | |
+| 7060 | photo number | PC | PRD | 4 characters | | |
+| 7061 | title | PC | PRD | 10 characters | | |
+| 7062 | date | PC | PRD | 9 characters | | |
+| 707x | data of a numbering unit (PNU) | PC | PRD | | | from sem_SetPnuData |
 
 ## Versions
 

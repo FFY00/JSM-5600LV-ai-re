@@ -1,0 +1,49 @@
+00 f0c4:04e7 accepts  | not in list: 
+02 f0c4:05b7 accepts 00-FF | not in list: 
+04 f0c4:0004 accepts 00-FF | not in list: 
+08 f0c4:0922 accepts  | not in list: 
+09 f0c4:075e accepts 00-FF | not in list: 02-FF
+0A f0c4:0795 accepts 00-FF | not in list: 01-FF
+0E f0c4:0650 accepts  | not in list: 
+0F f0c4:0044 accepts  | not in list: 
+10 f0c4:0d73 accepts  | not in list: 
+1E f70c:13db accepts 10 12-16 80-87 8E-8F | not in list: 
+1F f70c:123e accepts 00-01 03 06 0A | not in list: 
+24 f0c4:0497 accepts  | not in list: 
+40 f70c:0047 accepts 02 04 | not in list: 
+41 f70c:008a accepts 02 04 92 94 A2 A4 B2 B4 | not in list: 
+42 f70c:0147 accepts F2 F4 | not in list: 
+43 f70c:019a accepts 22 24 F2 F4 | not in list: 
+44 f70c:022c accepts 02 04 F2 F4 | not in list: 
+45 f70c:028d accepts F2 F4 | not in list: 
+46 f70c:02c5 accepts F2 F4 | not in list: 
+47 f70c:02fd accepts 02 04 | not in list: 
+48 f70c:0340 accepts 02 04 12 14 | not in list: 
+49 f70c:0390 accepts 02 04 | not in list: 
+4A f70c:03d3 accepts 02 04 | not in list: 
+4B f70c:0416 accepts 80-8F | not in list: 
+4D f70c:0452 accepts 02 04 | not in list: 
+4E f70c:049a accepts  | not in list: 
+4F f70c:04dd accepts 00-FF | not in list: 20-7F A0-FF
+50 f70c:04fb accepts 02 04 | not in list: 
+52 f70c:0561 accepts 02 04 | not in list: 
+53 f70c:05ad accepts 02 04 | not in list: 
+54 f70c:05f9 accepts 02 04 | not in list: 
+59 f70c:0645 accepts 02 04 | not in list: 
+5C f70c:067c accepts 02 04 | not in list: 
+5E f70c:06c4 accepts 02 04 | not in list: 
+5F f70c:0710 accepts 02 04 | not in list: 
+61 f6e7:00dc accepts  | not in list: 
+6B f91f:002c accepts  | not in list: 
+6E f70c:075c accepts 0B-0D 0F-12 | not in list: 
+70 f70c:0819 accepts 02 04 | not in list: 
+71 f70c:0861 accepts 00-02 07-0B 85-86 CF | not in list: 
+72 f70c:0aad accepts 00-04 90-93 FF | not in list: 
+73 f70c:0bb0 accepts 02 04 14 EF FF | not in list: 
+74 f70c:0c05 accepts 02 04 FF | not in list: 
+75 f70c:0c42 accepts 02 04 20-2F 90-92 EF FF | not in list: 
+77 f70c:0cda accepts 02 04 10-11 20-22 30-31 40-41 50-51 60-61 70-71 C0 D2 D4 | not in list: 
+78 f70c:0e34 accepts 80-83 | not in list: 
+79 f70c:13a9 accepts 02 04 | not in list: 
+89 f70c:11fe accepts 00-01 | not in list: 
+EF f70c:0eae accepts  | not in list: 

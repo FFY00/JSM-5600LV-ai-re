@@ -89,4 +89,4 @@ python3 scenarios.py
 python3 probe.py EVAC201
 ```
 
-`scenarios.py` plays all situations, `scenarios.py request` only one. `probe.py` sends all 65,536 possible first words to one board and lists the reactions. `check_messages.py ../listings/probe` compares those with [messages.tsv](messages.tsv).
+`scenarios.py` plays all situations, `scenarios.py request` only one. `probe.py` sends all 65,536 possible first words to one board and lists the reactions. `check_messages.py ../listings/probe` compares those with [messages.tsv](messages.tsv). `fis_accepts.py 3.14` or `1.32` does the same with every message routine of FIS.

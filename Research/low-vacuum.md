@@ -33,11 +33,43 @@ Note 886 in our words:
 - The backscatter detector has two halves. Their sum shows composition, their difference shows relief. A third element adds the "shadow" picture.
 - Element analysis is less local in LV, because the gas scatters the beam past its target.
 
+### 1 Pa or 6 Pa at the lower end?
+
+JEOL gave two figures for the same model: **about 6 Pa** in the brochure saved in June 1998, and **about 1 Pa** on [its Japanese page saved in March 2001](http://web.archive.org/web/20010310005054/http://pyxis.jeol.co.jp:80/Products/00SM/2000SEM3.html).
+
+**LV V1.07 does not explain it.** Its pressure and needle tables are the same as in V1.04 of August 1999. *[F]* Both programs do this:
+
+- The gauge table ends at **7 Pa**. The board cannot show or control anything lower.
+- **1 Pa is a setting, not a measured pressure.** The needle goes to 0 and valve VV2 closes, so no air is let in. The chamber then falls as low as pump RP2 and small leaks allow.
+
+So both figures fit the same hardware: about 6 Pa is where control ends, 1 Pa is the state with the air shut off. *(our reading)* Not known: whether LV programs older than V1.04 already had the 1 Pa setting. We have none, so it could also have been added between 1998 and 1999. Nothing found points to other parts.
+
+**Try it:** set 1 Pa and read an independent gauge. Our display cannot answer this.
+
+### Resolution in low vacuum
+
+The page of 2001 gives **4.5 nm** in LV for the JSM-5600LV and 5500LV, the brochure of 1998 gives 5.0 nm. High vacuum stays 3.5 nm. The page gives no reason. Filipe's machine is from 2001, so 4.5 nm is the figure of its time.
+
+### A secondary electron detector for low vacuum
+
+[JEOL's Analytical News 47](http://web.archive.org/web/20040721001913/http://www.datum.jeol.co.jp:80/ana-news/ana-47.pdf), in Japanese, around 2001, presents a newly developed one:
+
+- The normal SE detector does not work in LV. The new one gives good pictures at about **50 to 100 Pa**, the usual LV pressures.
+- It can be used together with EDS. The text does not name the models it fits.
+
+It is probably the detector our programs call LVSE *(inferred)*:
+
+| Where | What our pages say |
+|---|---|
+| [EOS V1.34](../Boards/CD-electron-optics/EOS-V1.34/2-operation.md), Filipe's | Supports it. V1.23 does not work with it |
+| [FIS V3.14](../Boards/NP-image-memory/FIS-V3.14/4-firmware.md) | Has two fast scans for it, which program 5.26 does not use on a JSM-5600 |
+| Board DH in Filipe's machine | **Plug DH16, where its signal would arrive, has no cable in the photo.** So it is probably not fitted *(inferred)* |
+
 ### The brochure of 1998
 
 | Point | Brochure | Our pages | Agree? |
 |---|---|---|---|
-| LV range | About 6 to 270 Pa | [Manual](../Documents/manuals.md): 10 to 270 Pa and a fixed 1 Pa step. The LV program takes 1 Pa and 10 to 270 Pa | **Upper end yes.** The lower end is worded three ways. No target between 1 and 10 Pa exists in the program, so 6 Pa can only be reached by hand *(our reading)* |
+| LV range | About 6 to 270 Pa | [Manual](../Documents/manuals.md): 10 to 270 Pa and a fixed 1 Pa step. The LV program takes 1 Pa and 10 to 270 Pa | **Upper end yes.** The lower end is worded three ways. See [above](#1-pa-or-6-pa-at-the-lower-end) |
 | Foreline trap | Standard, with heater and timer | Trap FT1, relay RY3, timer S2 | Yes. It keeps pump oil out of the chamber |
 | Setting the pressure | Automatic, by a processor | LV board FP | Yes |
 | Orifice | **Separate** from the lens aperture, unlike the JSM-5200LV | 400 or 800 µm, screwed into the lens | Yes. A dirty aperture can be changed without touching the orifice |
@@ -69,8 +101,8 @@ Handling advice from laboratories. None is for the 5600LV unless the table says 
 
 | Item | JSM-5600LV | Relatives |
 |---|---|---|
-| LV range | **About 6 to 270 Pa, [JEOL 1998](#the-brochure-of-1998)**. 10 to 270 Pa, from a [seller](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600lv/9105934) | 1 to 270 Pa: JSM-5510LV, JSM-6490LV |
-| LV resolution at 30 kV | 5.0 nm in most lists, 4.5 nm in one | 4.5 nm: JSM-5510LV |
+| LV range | **About 6 to 270 Pa, [JEOL 1998](#the-brochure-of-1998). About 1 to 270 Pa, [JEOL 2001](#1-pa-or-6-pa-at-the-lower-end)**. 10 to 270 Pa, from a [seller](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600lv/9105934) | 1 to 270 Pa: JSM-5510LV, JSM-6490LV |
+| LV resolution at 30 kV | 5.0 nm, JEOL 1998. 4.5 nm, JEOL 2001. Other lists give one or the other | 4.5 nm: JSM-5510LV |
 | High vacuum resolution | 3.5 nm | |
 
 Figures without a JEOL source come from universities and sellers.
@@ -148,6 +180,8 @@ Kept on Genesis in `downloads/low-vacuum/`, not in the repository.
 | `msu-6610lv.docx` | `0d7cbb9f057b5ab19ab9fb7ea73d61589982bbbe2c70403c0f21355a8318d616` | MSU manual |
 | `nest5800.pdf` | `24a44d821b08a5eced1dd4bcd0fad09d7a590fb72373d1db1965cf47eb1ab046` | Instructions JSM-5800LV |
 | `sendai-5600lv.pdf` | `079e14b4ddf206972eff612ae224f7444f63bfc69066bc5f21894c5d28d70387` | Data JSM-5600LV |
+| `jeol-2000sem3.html` | `7d813697350d079f2856b7bfae4d79ceb87ceec1ba2d42ea538aecae145b8fda` | JEOL page of 2001, link above |
+| `ana-47.pdf` | `9ab74f178c16cc1526db74242b135a5488d2daa0d0374c2d50213dae012dad64` | JEOL Analytical News 47, link above |
 | `brochure-5600lv-1998.pdf` | `8d2b84f83cd6a134cddb8d494b8fa0c6201076c184e736d0c4a4d6d2e9380631` | JEOL brochure, link above |
 | `spilde-5800lv.pdf` | `8cf93ed1490aae34e988e67a01f3eb6031663b483627aeac82c425b4c26467e0` | Laboratory manual JSM-5800LV |
 | `t330a-maint.pdf` | `773c82a2c01458b5abfeabcdd28f551f1ee5437bd5a8381121d1301fdfb10a0d` | T220A/T330A maintenance manual |

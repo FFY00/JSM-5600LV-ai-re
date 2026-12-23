@@ -90,14 +90,14 @@ All have 2 bytes. *[F: table 93FE]*
 | 5700 / 5701 | Mains frequency. V1.23 only replies and changes nothing | 5702 / 5704 |
 | 5801 | Stigmators back to the table value | 5804 |
 | 5901 / 5902 | Automatic scan start / end | |
-| 5A00 / 5A01 | External scan off / on | 5A02 / 5A04 |
+| 5A00 / 5A01 | External scan off / on. **4A00, 4A01 and every 4B also switch it off,** without sending 5A02 | 5A02 / 5A04 |
 | 5C00 / 5C01 | Set / clear the invert bit | 5C02 / 5C04 |
 | 5D00 / 5D01 | Outputs to EOS / to the V50 | 5D02 / 5D04 |
 | 6F22 | Version | EF22 010203 990719 |
 | 7720, 7722 | Blank and lock | 4704 |
 | 7721 | Unlock | None |
 | 77D0 / 77D1 | EMP mode. Writes 00 / 80 to lens board address 14 | 77D2 / 77D4 |
-| 83–98 | Values from the V50, stored only while it owns the outputs | None |
+| 83–98 | Values from the V50. EOS stores them and does not write them, whoever owns the outputs. 89 and 90 also make it work out and write the magnification, raster, AFC alignment and stigmators, and send 1F00 | None |
 
 One more has 4 bytes: 7204 with 0000 or 0001 chooses the variant of 5901. *[F: 5DD6, 40F2, 5C1C; E]*
 
@@ -141,6 +141,11 @@ These are errors in the original program.
 | **The objective lens stays off.** An ACC ramp that starts while the objective lens ramps (a kV change or 4801 within about 2 s of 4811, or of a kV change after 3E01) takes over the ramp timer. The objective DAC stays at 0, but EOS keeps the old focus number | No focus, and no message about it. Any focus command, or 4811 again, repairs it. The other order is harmless | 68CE, 69E4; E: `ramp_cut` |
 | **EOS can hang for ever 2 s after 4900 (wobbler off).** The timer routine waits for room in the send queue. If the bus is silent and the queue is full, nothing can empty it, because the wait is inside an interrupt | EOS leaves the bus and the outputs freeze. Only a reset or power-off helps. Needs a bus interruption within those 2 s and other replies waiting, for example during a repeated image shift or a kV change | 899C; E: `wobbler_hang` |
 | A timer interrupt between the address and the data of a write sends one byte to address FF | One value is wrong in the hardware, while EOS replies with the right one. The gap is about 0.05 ms, so it is rare, and only happens while the coil sweep, an image shift or a lens ramp runs. In 50,000 random commands during sweeps it happened 101 times, without a sweep never. Sending the value again repairs it | 41B4; E: `write_race` |
+| **Dynamic focus switches itself off** if 4A01 comes within 2 s of 4900 (wobbler off). The timer that stops the wobbler also clears the outputs of the dynamic focus | EOS still reports it as on. On a tilted specimen the picture is then sharp in one strip only. 4A01 again repairs it | 899C; E: `focus_aids` |
+| **The coil sweep forgets the autofocus value.** After 4D00 the coil goes to its middle, 800, and not back to the value set with 10 | The picture is slightly out of focus if the coil was not in the middle. Sending 10 with the stored value repairs it | 257A; E: `focus_aids` |
+| 5901 sent twice stores the automatic scan mode as the normal one | 5902 then returns to the automatic scan mode, and not to the mode from before. Select the mode again | 5C1C; E: `focus_aids` |
+| 4004 (HT on) always restores the contrast of signal 00, even when signal 01 (REF) is selected | With REF, the detector voltage is wrong after HT off and on, until the next contrast command | 4BC4; E: tested |
+| After 4002 (HT off), a contrast, signal or CL1 command raises the PMT control voltage again | None as long as the HT board holds *PMT_ON off. EOS alone does not keep the PMT off | 38BA, 4CA0; E: tested |
 | A kV code above 36 is not refused | EOS reads past its tables. The ACC reference gets a wrong value, for example 1000 for code 37 and 1 for 7F. The PC never sends such a code | 1DA0 |
 | 4900 followed by 4901 within 2 s | The wobbler stops anyway, 1.5 to 2 s later | 87C0, 899C |
 | 4701 before or during a kV change or lens reset | The beam stays blanked and 4702 never comes. A program that waits for 4702 waits for ever. 4700 during the ramp unblanks at once, with the lenses still moving | 2B76, 2BF0 |

@@ -194,7 +194,7 @@ def sc_v50_gun(r,so):
     s=Sim(r,so); s.cmd('0005',4,0); s.cmd('5D01'); a=s.cmd('0000',4,0); s.ok(not io(a,'ACC ref') and '6000' not in tx(a),'while the V50 owns the outputs, a kV code is ignored')
     s.cmd('5D00'); a=s.cmd('0000',4,0); s.ok('6000' in tx(a) and io(a,'ACC ref')[-1]==T(r,0xa13c,55)[0],'after 5D00, 0000 is accepted: 6000 is sent and the lenses go to the 30 kV setting')
     s.note('4702 at %.2f s'%([x[0] for x in a if x[1]=='tx' and x[2].hex()=='4702'][0]-a[0][0])); s.cmd('5D01'); return s
-# The next four scenarios read only bus messages and DAC writes, so they also run with the ROM of V1.23 and the board file of V1.34.
+# The next five scenarios read only bus messages and DAC writes, so they also run with the ROM of V1.23 and the board file of V1.34.
 def sc_ramp_cut(r,so):
     def go(seq):
         s=Sim(r,so); d={}
@@ -221,6 +221,20 @@ def sc_write_race(r,so):
         res.setdefault(', '.join(w[j] for j in i),[]).append(k)
     for a,b in res.items(): s.note('%2d of %d timings: %s'%(len(b),sum(map(len,res.values())),a))
     s.ok(any('WRONG' in a for a in res),'a timer step in the middle of a write sends one byte to address FF'); return s
+def sc_focus_aids(r,so):
+    def go(*seq):
+        s=Sim(r,so); d={}; t=[]
+        for c,w in seq:
+            a=s.cmd(c,w,0); t+=tx(a)
+            for x in a:
+                if x[1]=='io': d[x[2]]=x[3]
+        return s,d,t
+    s,d,t=go(('4901',1),('4900',.5),('4A01',4)); s.ok(d['CH wobbler']==0x11 and d['CE latch']==0x1e and s.m(0xf7bc)==1,'dynamic focus 0.5 s after wobbler off: outputs off again after 2 s, but EOS holds it as on')
+    s2,d,t=go(('4901',1),('4900',3),('4A01',4)); s.ok(d['CH wobbler']==0x21,'dynamic focus 3 s after wobbler off: stays on')
+    s2,d,t=go(('10000900',1),('4D01',1.5),('4D00',2)); s.ok(d['AFC coil']==2048 and s2.w(0xf7aa)==2304,'after the coil sweep the coil is at 2048, the stored value is still 2304')
+    s2,d,t=go(('5901',1),('5901',1),('5902',1)); s.ok('4B82' in t,'5901 twice: 5902 goes to scan mode 2, not back to mode 1')
+    for c in ('4A00','4B01'): s2,d,t=go(('5A01',1),(c,1)); s.ok(d['CH mode']==0 and '5A02' not in t,'external scan ends with %s, without 5A02'%c)
+    return s
 def sc_odd_values(r,so):
     out=[]; hit={}
     for c in ('5A02','4A02','5D02','5105','5002','5702','5902','5C02','4902','4D02','4702','3E02','7730','7902','4005','4805','1F0A','1E0C01','1300','3300'):

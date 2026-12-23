@@ -78,6 +78,12 @@ class Digital:
             if X(i)>cl1>=X(i+1): r=(T(i)-(T(i)-T(i+1))*(X(i)-cl1)//(X(i)-X(i+1)),s.b(0xa0f4+i),s.b(0xa108+i))
         return r
 # ---------------------------------------------------------------- analogue half: volts from codes, resistors in kilo-ohm
+STIG_WD=(60,80,150,200,300,380,480); STIG_KV=(300,250,200,150,100,50,10,5)       # 0.1 mm and 0.1 kV of the table entries
+def stig_table(T,kv,wd):
+    """stigmator value from the table T[kV zone 0-7][distance 0-6], for a kV code and a working distance in 0.1 mm. The program adds the difference that was set by hand"""
+    e=300-10*kv if kv<=0x1a else 57-kv; k=sum(kv>=x for x in (5,10,15,20,25,47)); w=sum(wd>x for x in STIG_WD[1:-1]); a,b=STIG_WD[w:w+2]; top,span=STIG_KV[k],STIG_KV[k]-STIG_KV[k+1]
+    x,y=(T[k][i]-int((T[k][i]-T[k+1][i])*(top-e)/span) for i in (w,w+1)); return max(0,min(4095,x-int((x-y)*(a-wd)/(a-b))))
+def afc_entry(kv,wd): return (kv>=0x15)+(kv>=0x1b),(wd>=100)+(wd>=260)       # which entry of the 3 x 3 AFC alignment table is used, no interpolation
 def acc_ref(n): return 2.5*n/4096                                            # CE TP16
 def ce(A,ol=0,fine=0,cl1=0,afc=2048):
     r={'TP16 ACC-REF':A,'TP4 objective':0.9*(A*ol/4096/1.43+A*fine/4096/5880-2.5/1960),'TP3 CL1':A*(cl1/4096/2.35+1/7.42)-2.5/2785,'TP1 CL2':A*6.81/14,'TP14 AFC':A*14.3*(afc/4096/4.99-0.1)}

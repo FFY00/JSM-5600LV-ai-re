@@ -59,7 +59,7 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../../Firmware/terminus/CD/EOS-CD-
 - **Disassembly:** all 13,920 instructions agree with rizin's H8/300 disassembler, including branch targets.
 - **Emulator:** 25 scenarios, none hit an unknown instruction, address or strobe. They use the real serial protocol, including log-in and checksums.
 - **Pins:** the emulator decodes the actual port signals. Every address the firmware writes was then found on a sheet, except lens address 14 and C8, which only reaches an option connector.
-- **Newer tests:** the scenarios `ramp_cut`, `wobbler_hang`, `write_race` and `odd_values` are in the [V1.34 test program](../EOS-V1.34/tools/eos_sim.py). It also runs with this ROM.
-- **Formulas:** a copy of the arithmetic gives the same numbers as the real program for 1,728 random settings.
+- **Newer tests:** the scenarios `ramp_cut`, `wobbler_hang`, `write_race`, `focus_aids` and `odd_values` are in the [V1.34 test program](../EOS-V1.34/tools/eos_sim.py). It also runs with this ROM.
+- **Formulas:** a copy of the arithmetic gives the same numbers as the real program for 1,728 random settings, and for 816 more with the stigmator and coil alignment tables.
 - **Tables:** all 55 kV codes were sent and the final DAC value compared with the table.
 - **Not checked:** the older and newer firmware versions. See [V1.34](../EOS-V1.34/) for the version in Filipe's own microscope.

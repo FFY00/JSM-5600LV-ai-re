@@ -8,7 +8,7 @@ From a command, to the number in the DAC, to the voltage at a test point. **Use 
 
 | Part | Status |
 |---|---|
-| Command to DAC number | **Proven.** A copy of the program's arithmetic gave the same results as the real program for 1,728 random settings, in each of the two versions. *[E: `tools/check_calc.py`]* |
+| Command to DAC number | **Proven.** A copy of the program's arithmetic gave the same results as the real program for 1,728 random settings, and for 816 more with the stigmator and coil alignment tables, in each of the two versions. *[E: `tools/check_calc.py`]* |
 | DAC number to voltage | **Calculated** from the resistors on the sheets, with ideal parts. Expect a few percent, and up to about 10 % where there is a trimmer. The 2002 settings of Filipe's machine [support the scan part](#check-against-2002) |
 | Measured on a microscope | **Nothing yet** |
 
@@ -166,6 +166,38 @@ At 30 kV, with the other value at 128:
 
 Trimmers VR1 to VR4 then change the coil current by about 10 %. Sheet 31 has a note for the adjustment: if the image still moves with a trimmer at MAX, change R83, R84, R89 and R90 from 75 kΩ to 150 kΩ. If it still moves at MIN, suspect a bad axis.
 
+### Automatic stigmator
+
+EOS works out a basic value from the table of `stigma.ini` whenever the kV or focus changes. *[F: 7EE4; checked with random tables and with Filipe's table, 896 settings for each version, no differences]*
+
+1. **Table entries:** 30, 25, 20, 15, 10, 5, 1 and 0.5 kV, at 6, 8, 15, 20, 30, 38 and 48 mm.
+2. **Between entries** EOS draws a straight line, first over the kV and then over the distance. Below 6 mm and above 48 mm it extends the line.
+3. **Correction by hand:** new value = new basic value + (old value - old basic value). So a correction made with the knobs stays when kV or focus changes. It is lost when the result is cut off at 0 or 4095.
+
+`stig_table()` in [eos_calc.py](tools/eos_calc.py) does the same sum. For **Filipe's table of March 2002**, without a correction by hand, X, Y and the voltages at TP17 and TP15 are:
+
+| kV | 8 mm | 10 mm | 15 mm | 20 mm | 30 mm |
+|---|---|---|---|---|---|
+| 30 | 1946, 2271 (+0.12, -0.27 V) | 1916, 2240 (+0.16, -0.23 V) | 1841, 2162 (+0.25, -0.14 V) | 1761, 2176 (+0.35, -0.16 V) | 1761, 2216 (+0.35, -0.21 V) |
+| 20 | 1863, 2128 (+0.23, -0.10 V) | 1847, 2128 (+0.25, -0.10 V) | 1804, 2127 (+0.30, -0.10 V) | 1809, 2160 (+0.29, -0.14 V) | 1812, 2197 (+0.29, -0.18 V) |
+| 15 | 1881, 2134 (+0.20, -0.10 V) | 1876, 2133 (+0.21, -0.10 V) | 1861, 2130 (+0.23, -0.10 V) | 1848, 2144 (+0.24, -0.12 V) | 1847, 2185 (+0.25, -0.17 V) |
+| 10 | 1916, 2116 (+0.16, -0.08 V) | 1913, 2113 (+0.16, -0.08 V) | 1903, 2104 (+0.18, -0.07 V) | 1881, 2136 (+0.20, -0.11 V) | 1885, 2176 (+0.20, -0.16 V) |
+| 5 | 1950, 2079 (+0.12, -0.04 V) | 1952, 2083 (+0.12, -0.04 V) | 1957, 2093 (+0.11, -0.05 V) | 1930, 2121 (+0.14, -0.09 V) | 1935, 2169 (+0.14, -0.15 V) |
+| 3 | 1996, 2074 (+0.06, -0.03 V) | 1996, 2074 (+0.06, -0.03 V) | 1999, 2076 (+0.06, -0.03 V) | 1984, 2107 (+0.08, -0.07 V) | 1989, 2172 (+0.07, -0.15 V) |
+| 1 | 2043, 2068 (+0.01, -0.02 V) | 2043, 2066 (+0.01, -0.02 V) | 2042, 2059 (+0.01, -0.01 V) | 2039, 2093 (+0.01, -0.05 V) | 2044, 2175 (+0.00, -0.16 V) |
+
+### Autofocus coil alignment
+
+The coil alignment (commands 11 and 12) comes from a 3 × 3 table, `afcalin.ini`. EOS takes the nearest group and does not draw a line. *[F: 23D0; same check]*
+
+| | Below 10 mm | 10 to 25.9 mm | 26 mm and more |
+|---|---|---|---|
+| 10 kV and higher | Entry 30 kV, 6 mm | 30 kV, 20 mm | 30 kV, 48 mm |
+| 4 to 9 kV | 5 kV, 6 mm | 5 kV, 20 mm | 5 kV, 48 mm |
+| 3 kV and lower | 1.0 kV, 6 mm | 1.0 kV, 20 mm | 1.0 kV, 48 mm |
+
+In Filipe's file only the entry for 30 kV and 6 mm is different (179, 57). All others are 161, 15. So the image may jump a little when the working distance passes 10 mm at 10 kV or higher, if the coil is not centred. *[I]*
+
 ## Scan and magnification, board CF
 
 *[F: 6476, 65FC–66E0; S: sheets 32–34; C]*
@@ -188,7 +220,7 @@ Trimmers VR1 to VR4 then change the coil current by about 10 %. Sheet 31 has a n
 | ×100 | 2210 Ω | 136 Ω | 0.0166 A |
 | ×1000 | 2210 Ω | 1430 Ω | 0.0018 A |
 
-**×100, ×1,000, ×10,000 and ×100,000 use the same DAC numbers,** only the range changes. So compare these four: the voltages before the relays must be equal, and any difference in the picture comes from the relays, Rs or the gain values. The magnification DAC is 552 in all four. The correction DAC is:
+**×100, ×1,000, ×10,000 and ×100,000 use the same DAC numbers,** only the range changes. So compare these four: the voltages before the relays must be equal, and any difference in the picture comes from the range switches, Rs or the gain values. The magnification DAC is 552 in all four. The correction DAC is:
 
 | Working distance | 30 kV | 20 kV | 15 kV | 10 kV | 5 kV |
 |---|---|---|---|---|---|
@@ -207,7 +239,7 @@ Four settings in the 2002 files confirm the formulas for CF. If the picture is t
 | ×10 to ×100 | 81, 95 | 10.08 | 79, 93 | 10.07 |
 | ×100 to ×1000 | 95, 64 | 10.03 | 93, 65 | 9.96 |
 
-The first step is 5 % off. About 0.05 Ω more in the ×1 range, in relay contacts and tracks, would explain it. *[C, I; values from [2002](../../../sem-ffy00-adjustment-2002.md)]* **These gains are what a healthy scan board needs. If the picture size today needs very different gains in one range, suspect the relay or Rs of that range.**
+The first step is 5 % off. About 0.05 Ω more in the ×1 range would explain it. The likely source is the solid state relays PC1 and PC2, which switch the sense resistors of that range. *[C, I; values from [2002](../../../sem-ffy00-adjustment-2002.md)]* **These gains are what a healthy scan board needs. If the picture size today needs very different gains in one range, suspect the solid state relay (PC1 to PC6) or Rs of that range.** The [table of the CF board](../CF-scan-drive/README.md#ranges) tells which one.
 
 ## Raster, board CH
 

@@ -82,7 +82,7 @@ The lowest magnification depends on the working distance. EOS raises a lower req
 | 11 to 17.9 mm | ×50 |
 | Below 11 mm | ×70 |
 
-For each change EOS sets the range relays, the magnification DAC, a size correction for kV and lens current, the offset and gain for that range, and the raster size and position. When the range changes, it first sets the scan to zero, which protects the relays from switching under load (I).
+For each change EOS sets the range relays, the magnification DAC, a size correction for kV and lens current, the offset and gain for that range, and the raster size and position. When the range changes, it first sets the scan to zero, so the coils carry no scan current while the range switches (I).
 
 ## Step sizes
 
@@ -182,7 +182,7 @@ For LVSE, brightness goes to DH address BD, inverted, and video gain stays at 40
 |---|---|---|
 | Wobbler | 49 | 01 on, 00 off. After 00 it runs on for 2.0 s. *[F: 93A6; E: `wobbler`]* |
 | Dynamic focus | 4A, amount 0C | Depends on kV, working distance and magnification. *[F: 3DDA]* |
-| Autofocus coil sweep | 4D | One full sine wave, 72 steps of 14.3 ms, about 1.0 s. *[F: 2584; E: `wobbler`]* |
+| Autofocus coil sweep | 4D | A sine wave, 72 steps of 14.3 ms, about 1.0 s for each wave. It repeats until 4D00, and then finishes the wave. *[F: 2584; E: `wobbler`]* |
 | Lens reset | 48 | 01 ramps all lenses, 11 ramps the objective only. **Both blank the beam for 3.0 s.** *[F: 6D30; E: `reset`]* |
 
 ## Calibration
@@ -215,7 +215,7 @@ Both tables can be adjusted at the machine. *[F: 84D4, 2066, 1E16; E: tested in 
 
 ## Handing the outputs to the V50
 
-5D01 gives the bus to the V50. EOS then only accepts 5D, and 83 to 98, which tell it what the V50 has set. It stores those values without writing them. 5D00 takes the bus back. *[F: 2B36, 410E, 4298, 88FC; E: `video_v50`]*
+5D01 gives the bus to the V50. EOS then only accepts 5D, and 83 to 98, which tell it what the V50 has set. It stores those values without writing them. After 89 (objective) and 90 (autofocus coil) it also works out the working distance, magnification and stigmators again and writes them. While the V50 has the bus these writes do not reach the boards. So the V50 first sends 5D00, and then its new values. 5D00 takes the bus back, but writes nothing. *[F: 2B36, 410E, 4298, 88FC; E: `video_v50`]*
 
 **Automatic gun alignment changes the kV.** The V50 gives the bus back, sends 0000 (30 kV), waits for 4702 and takes the bus again. EOS V1.34 accepts this. It passes the change on with 6000 and sends 4702 after 3.0 s. A kV code sent while the V50 still owns the bus is ignored. *[E: `v50_gun`; the V50 side is from the [V50 notes](../V50-AUTO-V1.24/2-auto-functions.md), made from another microscope's version]*
 

@@ -82,9 +82,9 @@ As listed by Filipe on 2026-12-23. More detail in [compatibility.md](../../../co
 
 - **Dump:** 48 KB of content, SHA-256 of the file starts with `f35023da`. It disassembles with no invalid instruction, so there is no sign of damage.
 - **Disassembly:** all 15,131 instructions agree with rizin's H8/300 disassembler, including the 2,140 branch and call targets.
-- **Emulator:** 38 scenarios, all checks pass. None hit an unknown instruction, address or strobe. They use the real serial protocol, including log-in and checksums.
+- **Emulator:** 39 scenarios, all checks pass. None hit an unknown instruction, address or strobe. They use the real serial protocol, including log-in and checksums.
 - **Bus with the other boards:** EOS V1.34 ran on one simulated wire with FIS V3.14, AUTO V2.05, HT V1.21, EVAC V2.01 and LV V1.07. It came back by itself after every interruption, 18 of 18 runs. *[`rejoin_eos` in the [bus tools](../../../Communication/inter-board-bus/tools/)]*
-- **Formulas:** a copy of the arithmetic gives the same numbers as the real program for 1,728 random settings.
+- **Formulas:** a copy of the arithmetic gives the same numbers as the real program for 1,728 random settings, and for 816 more with the stigmator and coil alignment tables.
 - **Tables:** all 55 kV codes were sent and the final DAC value compared with the table.
 - **V1.23 notes:** used as a starting point. Addresses were matched routine by routine, and the behaviour was tested again on this dump.
 - **PC program:** read, not run. It is the JSM-5610 version of the software. The 5600 version may differ.

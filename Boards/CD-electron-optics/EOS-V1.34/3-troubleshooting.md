@@ -125,7 +125,7 @@ They tell in a few minutes which board to look at. Set 30 kV on the PC, with the
 | Symptom | Likely area |
 |---|---|
 | A single line, vertical or horizontal | One axis is dead. Fuses F1, F2 (H) or F3, F4 (V) on CF, then U1 or U2 |
-| Image wrong in one magnification range only | One range relay. Use the table in [1-hardware.md](1-hardware.md#scan-drive-board-cf-group-1-pk02133-sheets-3234) |
+| Image size wrong in one magnification range only | One of the solid state relays PC1 to PC6 on CF, or feedback relay RY4 to RY6. Both axes or one, too large or too small: the [table of the CF board](../CF-scan-drive/README.md#ranges) tells which part |
 | Wrong size or position in one range or scan mode only | Missing or bad calibration values for that range or mode |
 | Picture width wrong in SLOW3 and photo modes, but right in SLOW1 and SLOW2 | Mains setting (I). Check `[POWERSYNC] FEQ=` in ADJUST.INI on the PC. It needs the CH board's 50/60 Hz line, U49 bit 4 |
 | Wrong only in SLOW1 and SLOW2 | EMP mode left on (77D1). The PC offers it only with a LaB6 gun, so this is unlikely with a tungsten filament. Turn off the EMP option on the PC, or send 77D0 and then a scan command |
@@ -144,6 +144,9 @@ EOS answers with the value in its memory, not with what it wrote. These are [fau
 | **No focus after a kV change or lens reset.** The focus number is normal, CE TP4 is about 0 V | A second kV change or lens reset came within about 2 s of an objective reset. The objective DAC stayed at 0 | TP4 against the [table](6-formulas-and-voltages.md#objective-focus-code-and-tp4-for-each-working-distance) | Move the focus one step, or reset the objective again |
 | **EOS stops answering for ever**, and the image stays as it is, or black | The bus was interrupted within 2 s of switching the wobbler off | LD1 does not react, and EOS is missing in the log-in | Switch off and on. Nothing else helps |
 | One stigmator, alignment or shift value is clearly off, for no reason | A timer interrupted a write. Rare, and only while the coil sweep or an image shift runs | Test point against the formula | Send the same setting again |
+| Dynamic focus is shown as on, but only one strip of a tilted specimen is sharp | It was switched on within 2 s of switching the wobbler off, or the wobbler was used after it | CH address 88 is at 11 and the CE latch at 1E, the values for off. On a bus trace: 4900, then 4A01 within 2 s | Switch dynamic focus off and on again |
+| Slightly out of focus after the autofocus coil sweep (4D) | The coil stays in its middle, not at its stored value | CE TP14 against the formula | Send the coil value again, or focus |
+| Wrong brightness or noise with signal REF after HT off and on | EOS restored the contrast of SEI | DH TP2 against the contrast setting | Move the contrast one step |
 | Image black after a kV change | 4701 (blank) was active before or during the change. EOS then never unblanks | U17 pin 38 is low, no 4702 was sent | Unblank from the PC (4700) |
 
 ## Settings do nothing

@@ -24,17 +24,17 @@ The size runs to the next routine, so it includes small data tables.
 | Address | Bytes | Name | What it does | In V1.34 |
 |---|---|---|---|---|
 | 0818 | 60 | `tmr0_init` | Starts timer chip TMR0, tick 201.8 µs | 0832 |
-| 08DA | 122 | `timer_a_start` | Starts or stops timer A: lens ramp | 08F4 |
+| 08DA | 122 | `timer_a_start` | Starts or stops timer A: lens ramp. A new start always replaces the old one | 08F4 |
 | 0954 | 106 | `tmr0a_isr` | Interrupt of timer A. Counts, then calls the stored routine | 096E |
-| 09BE | 134 | `timer_b_start` | Timer B: image shift, AFC sweep, end of a 3D move. If it already runs for ever, a new start is ignored | 09D8 |
+| 09BE | 134 | `timer_b_start` | Timer B: image shift, AFC sweep, end of a 3D move. A new start replaces an endless series, but is ignored while a limited number of steps is running | 09D8 |
 | 0AC0 | 108 | `tmr0b_isr` | The same for timer B | 0ADA |
 | 0B2C | 60 | `tmr1_init` | Starts TMR1, tick 25.1 ms | 0B46 |
-| 0BEE | 120 | `timer_c_start` | Timer C: unblank | 0C08 |
+| 0BEE | 120 | `timer_c_start` | Timer C: unblank. As timer A | 0C08 |
 | 0C66 | 106 | `tmr1a_isr` | The same for timer C | 0C80 |
 | 0D56 | 120 | `timer_d_start` | Timer D: working distance report. A new start replaces the old one | 0D70 |
 | 0DCE | 106 | `tmr1b_isr` | The same for timer D | 0DE8 |
 | 0E38 | 86 | `frt_init` | Starts FRT, tick 100 ms | 0E52 |
-| 0E8E | 136 | `timer_e_start` | Timer E: wobbler stop | 0EA8 |
+| 0E8E | 136 | `timer_e_start` | Timer E: wobbler stop. As timer B | 0EA8 |
 | 0F92 | 106 | `frt_ocia_isr` | The same for timer E | 0FAC |
 
 ### RS485 bus and queues
@@ -86,7 +86,7 @@ The size runs to the next routine, so it includes small data tables.
 | 231C | 170 | `cmd12_afc_align_a` | 12: alignment, other axis | 2326 |
 | 23C6 | 218 | `apply_afc_align` | Takes the alignment for kV and distance from the table and writes it | 23D0 |
 | 24A0 | 218 | `cmd10_afc` | 10, 30: autofocus coil | 24AA |
-| 257A | 428 | `afc_sweep_step` | One step of 5 degrees every 14.3 ms: 2048 + 1024 × sine | 2584 |
+| 257A | 428 | `afc_sweep_step` | One step of 5 degrees every 14.3 ms: 2048 + 1024 × sine. The sweep repeats until 4D00, then ends at the next zero | 2584 |
 | 2796 | 98 | `cmd4d_afc_sweep` | 4D: starts or stops the coil sweep | 27A0 |
 | 3C0E | 574 | `cmd0c_dfu_amount` | 0C, 2C: dynamic focus amount. Calculates the amplitude and the range | 3DDA |
 | 3E4C | 200 | `cmd4a_dfu` | 4A: dynamic focus on or off | 4018 |
@@ -135,8 +135,8 @@ The size runs to the next routine, so it includes small data tables.
 | 729C | 176 | `cmd1e09_v_pos` | 1E09: V position | 7D40 |
 | 80C8 | 102 | `cmd1e03_v_gain` | 1E03: V gain | 8C4E |
 | 812E | 108 | `cmd1e01_v_offset` | 1E01: V offset | 8CB4 |
-| 8CAC | 298 | `cmd3d_rotated_shift` | 3D: moves the image at an angle | 989E |
-| 8DD6 | 1348 | `rotated_shift_step` | One step of 3D, with the sine table | 99C8 |
+| 8CAC | 298 | `cmd3d_rotated_shift` | 3D: moves the image at an angle. Stopping it holds the main loop for 0.4 s | 989E |
+| 8DD6 | 1348 | `rotated_shift_step` | One step of 3D, with the sine table. A step that would leave the range is not made at all, while 4C goes to the edge | 99C8 |
 | 931A | 40 | `rotated_shift_wait_over` | Ends the 0.4 s wait after a 3D move | 9F0C |
 | 9342 | 124 | `cmd0e01_shift_both` | 0E01: both axes | 9F34 |
 
@@ -211,9 +211,9 @@ The size runs to the next routine, so it includes small data tables.
 
 | Address | Bytes | Name | What it does | In V1.34 |
 |---|---|---|---|---|
-| 0854 | 134 | `unused_timer_a_variant` | Starts timer A only if it is not counting | 086E |
+| 0854 | 134 | `unused_timer_a_variant` | Starts timer A by the rule of timer B | 086E |
 | 0A44 | 124 | `unused_timer_b_restart` | Always restarts timer B | 0A5E |
-| 0B68 | 134 | `unused_timer_c_variant` | Starts timer C only if it is not counting | 0B82 |
+| 0B68 | 134 | `unused_timer_c_variant` | Starts timer C by the rule of timer B | 0B82 |
 | 0CD0 | 134 | `unused_timer_d_variant` | The same for timer D | 0CEA |
 | 0F16 | 124 | `unused_timer_e_variant` | Always restarts timer E | 0F30 |
 | 12A6 | 30 | `unused_empty` | Empty | 12C0 |

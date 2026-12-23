@@ -95,12 +95,12 @@ The second condenser, CL2, has no DAC. It follows the ACC reference alone.
 | 58, 59 | U4 A, B | H offset, H gain |
 | 74, 75 | U16 A, B | Alignment of the autofocus coil |
 
-| Range bits | Relays | Range | Magnification, 30 kV, WD about 26 mm |
-|---|---|---|---|
-| 1 | RY4, RY6 | ×1 | Below 140 |
-| 2 | RY3, RY5 | ×10 | 140 to 1,300 |
-| 3 | RY2 | ×100 | 1,400 to 13,000 |
-| 0 | RY1 | ×1000 | 14,000 and above |
+| Range bits | Relays | Sense resistor switch, H / V | Range | Magnification, 30 kV, WD about 26 mm |
+|---|---|---|---|---|
+| 1 | RY4, RY6 | PC1 / PC2 | ×1 | Below 140 |
+| 2 | RY3, RY5 | PC5 / PC6 | ×10 | 140 to 1,300 |
+| 3 | RY2 | PC3 / PC4 | ×100 | 1,400 to 13,000 |
+| 0 | RY1 | None | ×1000 | 14,000 and above |
 
 *[S: sheet 34; E: `mag`]*. The change points move with working distance: at 9.5 mm they are ×180, ×1,800 and ×18,000. *[E]*
 

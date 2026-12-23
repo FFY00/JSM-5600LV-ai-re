@@ -2995,6 +2995,14 @@
             14 of 94 timings: WRONG ADDRESS FF = 9, stig B = 823
             PASS a timer step in the middle of a write sends one byte to address FF
 
+=== focus_aids
+            PASS dynamic focus 0.5 s after wobbler off: outputs off again after 2 s, but EOS holds it as on
+            PASS dynamic focus 3 s after wobbler off: stays on
+            PASS after the coil sweep the coil is at 2048, the stored value is still 2304
+            PASS 5901 twice: 5902 goes to scan mode 2, not back to mode 1
+            PASS external scan ends with 4A00, without 5A02
+            PASS external scan ends with 4B01, without 5A02
+
 === odd_values
             5A02   CH mode = B4, 0302
             4A02   CH mode = 0, CH wobbler = 3, 0129
@@ -3018,4 +3026,4 @@
             3300   nothing
             PASS 5A, 4A and 5D with an undefined value send leftover words
 
-38 scenarios, 0 failed checks
+39 scenarios, 0 failed checks

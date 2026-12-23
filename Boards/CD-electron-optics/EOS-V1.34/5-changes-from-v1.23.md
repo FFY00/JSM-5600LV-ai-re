@@ -10,7 +10,7 @@ Both versions were run in the emulator with the same commands. Effects marked I 
 |---|---|---|---|
 | **Start magnification** | Code 12, ×70 | Code 09, ×35 *[F: 6476; E: `boot`]* | Different first image until the PC sets it. V1.34 already knows a working distance when it applies the lowest limit |
 | **Working distance at power-on** | Sent after 1 s | Not sent *[F: 254C; E: `startup_reports`]* | PC may show none until the first focus or kV change |
-| **Working distance after an autofocus coil change** | Sent | Calculated, not sent *[F: 254C; E: `startup_reports`]* | Fewer messages. The display does not follow the coil |
+| **Working distance after an autofocus coil change** | Sent | Calculated, not sent *[F: 254C; E: `startup_reports`]*. A coil change within 0.75 s of a focus change also cancels the report of that focus change *[E: tested]* | Fewer messages. The display does not follow the coil |
 | **Focus change** | Image size and stigmators corrected after 0.75 s | Corrected at once, reported after 0.75 s *[F: 6C20, 8D68, 8F52; E: `ol`]* | No late jump of the image after focusing (I) |
 | **Mains frequency, 57** | Answered, ignored | Stored and used for the scan ramp in SLOW3 and photo modes *[F: 8D20, 7524; E: `mains`]* | The PC setting now matters. A wrong one can disturb the scan (I) |
 | **LVSE detector, 4F0C and 4F17** | Wrote undefined brightness and gain | Works *[F: 50C6, 5210; E: `newsig`]* | Needed for low vacuum secondary electron images |

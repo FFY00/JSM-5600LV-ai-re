@@ -114,7 +114,7 @@ Supply ±5 V comes from DH9 to BE14: pin 3 +5 V, pin 1 −5 V. Capacitors: C107,
 
 ## Specimen current and Faraday cup
 
-Sheets 72 and 73 show the unit 5800-DMACBL for the JSM-5800: relays that connect the holder or a Faraday cup to a current meter (Keithley 485). RY1 chooses the cup, RY2 and RY3 the holder. The relay board PK01221 and connectors EK7 and EK8 belong to the older machine. **On a JSM-5600 the ACU does this,** through AT18 (cup) and AT19 (meter switch). *[S: 61]* The drawings of those two, PK02222 and PK02631, are not in the book.
+Sheets 72 and 73 show the unit 5800-DMACBL for the JSM-5800: relays that connect the holder or a Faraday cup to a current meter (Keithley 485). There are two versions. Without a cup (sheet 72) the relay board is PK01149, and only RY3 leads the holder to the meter. With a cup (sheet 73) it is PK01221: RY1 leads the cup to the meter, RY3 and RY2 in series the holder. On both, RY4 leads the holder to the touch alarm, and RY5 allows only one of RY3 and RY4 at a time. These boards belong to the older machine. **On a JSM-5600 the ACU does this,** through AT18 (cup) and AT19 (meter switch). *[S: 61]* The drawings of those two, PK02222 and PK02631, are not in the book.
 
 What carries over: the meter reads the current that leaves the holder, and the **touch alarm uses the same wire**. While a current meter is connected, the alarm does not work. *[S: 72; for the 5600 I]*
 
@@ -224,7 +224,7 @@ The speed number is H-SM1, H-SM0 read as binary. A fault at one speed only point
 
 S1 to S4 are test switches: S1 and S2 reset the scans, S3 gives a 2 ms line, S4 a 2 s picture. **Leave them OFF.** Test points: TP1 horizontal and TP2 vertical oscillator, TP3 horizontal after correction, TP4 video, TP5 grid G1.
 
-**The recorder must match the image board.** Revision J of PRD-2 (2000-07-09) changes the line times for the new board PP02183-1, the one in Filipe's machine: R33 and R34 out, R53 332 kΩ and R56 56.2 kΩ in. An older recorder on that board would draw a wrong picture width at some speeds *[S: 87; effect I]*. The plug NP6 also moved to the left edge of the board. *[S: 83]*
+**The recorder must match the image board.** Revision J of PRD-2 (July 2000, the day is hard to read) changes the line times for the new board PP02183-1, the one in Filipe's machine: R33 and R34 out, R53 332 kΩ and R56 56.2 kΩ in. An older recorder on that board would draw a wrong picture width at some speeds *[S: 87; effect I]*. The plug NP6 also moved to the left edge of the board. *[S: 83]*
 
 **LN18 and LN15 have the same shape.** One is reset, the other the bus. A handwritten note on sheet 84 says to exchange the two cables, "just for length". It means the cables, not the signals *[I]*. Check both ends before plugging in.
 

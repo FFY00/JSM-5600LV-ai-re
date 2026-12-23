@@ -64,7 +64,8 @@ Two filter stages in series, U84 and U48, with the same corner frequency but dif
 | NP17 | Copy of the NP5 video, before the filter | Option |
 | NP18 | Second video in, 75 Ω, chosen by RM_ON | Option |
 | NP19, NP20, NP21 | Filtered video, three outputs | Photo recorder (NP21) and others |
-| NP30, NP31 | Loading connectors of the logic chips U19 and U32, same pins | Service |
+| NP30, NP31 | Loading connectors of the logic chips U19 (NP30) and U32 (NP31). Both: 1 +5 V, 2 0 V, 3 CCLK, 4 DONE, 5 PROGRAM, 6 DIN, 7 CPU reset, 8 INIT. **Pins 9 and 10 differ.** NP30: 10 MODE0, 9 to 0 V through R92 1 kΩ. NP31: 10 DOUT, 9 MODE1, which R90 1 kΩ holds at 0 V *[S: 50, 51]* | Service |
+| NM12 | Eight data lines through U28, for the [JSM-5900 family](FIS-V3.14/1-hardware.md). Not used on a JSM-5600 | None |
 | NP32 | JTAG of U67: 6 TCK, 5 TDI, 4 TDO, 3 TMS, 2 0 V, 1 +5 V | Service |
 | TM1 | 2 +5 V, 1 0 V, main supply | A-27 |
 

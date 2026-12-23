@@ -95,7 +95,7 @@ Every sheet of the JEOL circuit diagram book for the JSM-5500, 5600 and 5600LV, 
 | 84 | LN | PRD B.-1 1/3: processor | PK02177 | 1994-08-11 | C 2000-09-07 | [Page](options.md#photo-recorder-prd) |
 | 85 | LN | PRD B.-1 2/3: stored image | PK02177 | 1994-08-11 |  | [Page](options.md#photo-recorder-prd) |
 | 86 | LN | PRD B.-1 3/3: supply, links | PK02177 | 1994-08-11 |  | [Page](options.md#photo-recorder-prd) |
-| 87 | LN | PRD B.-2 1/3: scan oscillators | PK02178 | 1997-07-15 | J 2000-07-07 | [Page](options.md#photo-recorder-prd) |
+| 87 | LN | PRD B.-2 1/3: scan oscillators | PK02178 | 1997-07-15 | J 2000-07, day unclear | [Page](options.md#photo-recorder-prd) |
 | 88 | LN | PRD B.-2 2/3: video, deflection, high voltage | PK02178 | 1997-07-15 |  | [Page](options.md#photo-recorder-prd) |
 | 89 | LN | PRD B.-2 3/3: supply | PK02178 | 1997-07-15 |  | [Page](options.md#photo-recorder-prd) |
 | 90 | LP | PRD POWER | PK02176 | 1996-01-25 | A 1997-08-11 | [Page](options.md#photo-recorder-prd) |

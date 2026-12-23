@@ -128,7 +128,7 @@ LV-box C1 sits directly across the VV3 coil. When VV3 opens, it charges through 
 | W20, plug F±10 | 3 BK, 2 GN (earth), 1 WE | **Mains** to RP2, after fuse F1 |
 | W20, plug F±18 | 3 BK, 1 WE | **Mains** back from RP2 to the coil of RY5, the run signal |
 | W18, plug F±6 or F±8 | 3, 1 | **Mains** to valve VV5, before fuse F1. The print is unclear. F±8 is already cable W11, so F±6 is likelier *[I]* |
-| W8, plug probably F±16 | 3 BK, 1 WE | **Mains**: timer S2, in the feed of the FT1 heater. F±10 and F±18 are taken, so F±16 is likelier *[I]* |
+| W8, plug probably F±16 | 3 BK, 1 WE | **Mains**: timer S2, in the feed of the FT1 heater. F±10 and F±18 are taken, so F±16 is likelier *[I]*. The [airlock option](../../Hardware/options.md#airlock-als) also has a plug F±16, a 24 V plug with 4 pins. **Do not go by the number alone** *[S: 66]* |
 | W15 | TM2 to TM3 on FP | Crossed out on sheet 57 |
 | W21 | | The loose fuse F2, 10 A, of revision D |
 

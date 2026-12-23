@@ -59,7 +59,16 @@ A light test without HT is not possible for the same reason, unless DH20 pin 2 i
 | 2 | C91 1000 pF |
 | 3 | C93 1000 pF |
 
-Settings 2 and 3 have the same value on the drawing. U31, which once served setting 0, was removed in revision A.
+Settings 2 and 3 have the same value on the drawing. U31, which once served setting 0, was removed in revision A. A jumper drawn by hand joins its old output to TP14, so U32 now serves all four settings. *[S: 41]*
+
+**Setting 0 still takes its own way out of U32:**
+
+| Setting | Path from TP14 | If only this one gives no picture |
+|---|---|---|
+| 0 | Jumper, then switch U25 pins 15 to 14 | The jumper at U31 pin 6, or U25 |
+| 1, 2, 3 | Switch U25 pins 2 to 3, turned on through inverter U15 | U25 or U15 |
+
+*[S: 41; faults I]* A board where U31 was taken out without the jumper gives no picture at setting 0.
 
 ## Inputs
 

@@ -95,12 +95,12 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | TD62308 | FH U1, U3, U5, U11 | 4 low-side drivers, 1.5 A, clamp diodes. TBD62308APG is the maker's successor, [fitted by Filipe](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md#why-the-fh-drivers-overheat-filipes-board) |
 | PA45 | CF U1, U2 | ±48 V, several A, same pins. Expensive. Test with the [swap test](../Boards/CF-scan-drive/README.md#the-power-amplifiers) first |
 | 2SK405 | CE TR1 to TR3 | N-channel MOSFET. Must conduct fully at about 4 V gate voltage *[I]* |
-| TA7272 | CE, CF, FP | Dual power op amp |
+| TA7272 | CE, CF, FP, BJ | Dual power op amp |
 | HD6473388CP | CD, FH, BJ, FP, AT | Processor with the program inside. A replacement must be programmed with [the dump](../Firmware/README.md) |
 | 2SD718, 2SD381, 2SC4467 | AD, BH | Power transistors: same voltage, current, gain and case or better |
 | PST518 | FH, CD | Reset chip, about 4.2 V *[I]* |
-| MP8775, AD602, DAC8248, ADV478 | CD, DH, CJ, NP | Buy only the exact part |
-| BNX002 | AF, FH, BJ | Filter block. In an emergency a wire can bridge it for a test *[I]* |
+| MP8775, AD602, DAC8248, ADV478 | CD, CE, CF, CH, DH, CJ, AT, NP | Buy only the exact part |
+| BNX002 | AF, FH, BJ, FP, AT, NP, PRD-1 | Filter block. In an emergency a wire can bridge it for a test *[I]* |
 | LDA100-24, LDA50-05, LDA10-05, LDA10-12, LDA150-24 | Supplies | Isolated supply of the same voltage and at least the same current |
 | GAL chips | CD, CH, AT, ES, NM, PRD | [How to copy](../Boards/GALs.md) |
 | XC17S40 U29 and U65 | NP | **No copy exists.** [Risk](../Boards/NP-image-memory/image-circuits.md#logic-chips-and-what-happens-if-they-are-lost) |

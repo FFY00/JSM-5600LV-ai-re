@@ -35,4 +35,4 @@ Find the problem, open the board page, and pick the firmware version on your chi
 
 Inside a board folder, `EVAC-V2.01` is a program and its version, `U65` is a data chip, and `GALs` holds the logic chips. How to read and replace those is in [Boards/GALs.md](Boards/GALs.md).
 
-[sem-ffy00.md](sem-ffy00.md) is about Filipe's own microscope, and [sem-ffy00-photos.md](sem-ffy00-photos.md) shows what its board photos revealed. [compatibility.md](compatibility.md) lists which firmware goes with which microscope and PC software.
+[sem-ffy00.md](sem-ffy00.md) is about Filipe's own microscope, and [sem-ffy00-photos.md](sem-ffy00-photos.md) shows what its board photos revealed. Its own settings from when it worked are in [sem-ffy00-adjustment-2002.md](sem-ffy00-adjustment-2002.md). [compatibility.md](compatibility.md) lists which firmware goes with which microscope and PC software.

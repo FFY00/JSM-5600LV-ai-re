@@ -5,7 +5,7 @@ One folder per version. Each explains the programs, settings, messages and servi
 | Version | Date | Source | Documentation |
 |---|---|---|---|
 | **5.26** | 2005-01-19 | `JSM-5610LV.iso`. Filipe says the microscope runs this version | [5.26](5.26/README.md) |
-| **4.04**, the original JSM-5600 version | 2000 | Two disk backups of a microscope PC from 2002, found on the 5.26 disc | [4.04](4.04/README.md): programs, differences from 5.26, network control |
+| **4.04**, the original JSM-5600 version | 2000 | Two disk backups from 2002 of the PC of [Filipe's microscope](../sem-ffy00.md), found on the 5.26 disc | [4.04](4.04/README.md): programs, differences from 5.26, network control |
 | Floppy disks for the JSM-5600 | 1997 to 2005 | Added by Filipe | [JSM-5600 floppies](JSM-5600-floppies/README.md): real adjustment data, option disks, drivers |
 
 According to Filipe, the JSM-5610 software was the update to Windows XP, and the original JSM-5600 software ran on older Windows. The 5.26 change list names Windows XP at 5.25.

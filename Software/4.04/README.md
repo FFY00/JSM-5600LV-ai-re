@@ -14,7 +14,7 @@ Two disk backups on the 5.26 disc, `EMU-DELL.PQI` (18 February 2002) and `EMU-DE
 
 **The backups also hold other people's personal folders and measurements. Those were not opened. Do not publish the backups.**
 
-**It is the same microscope as the one of the [backup floppy](../JSM-5600-floppies/README.md#the-backup-data).** `AFCALIN.INI`, `GUNBIAS.INI`, `STIGMA.INI` and `Lbg.ini` on the first disk are identical to the floppy, byte for byte. Whether it is Filipe's microscope is not confirmed.
+**It is the same microscope as the one of the [backup floppy](../JSM-5600-floppies/README.md#the-backup-data).** `AFCALIN.INI`, `GUNBIAS.INI`, `STIGMA.INI` and `Lbg.ini` on the first disk are identical to the floppy, byte for byte. **It is [Filipe's microscope](../../sem-ffy00.md):** the number on the floppy matches JEOL's label.
 
 `Sem.ini` says `Type=JSM-5600`, `Version=4.04`. So this microscope used the model name that gives [full gun alignment](../5.26/2-settings.md#the-model-name).
 
@@ -68,21 +68,11 @@ Settings that only 5.26 reads: `adjust.ini` `[FINESHIFT] ANGLE`, `[STAGE] MAGXOF
 
 ## Adjustment data
 
-The main values are in the [floppy pages](../JSM-5600-floppies/README.md#the-backup-data). New here is how they changed within three weeks:
+All values, their meaning and how they changed are on their own page: [adjustment values of Filipe's SEM](../../sem-ffy00-adjustment-2002.md).
 
-| | 18 February 2002 | 6 March 2002 |
-|---|---|---|
-| Gun bias VR2 at 15 kV | 55 | **47** |
-| Gun bias VR2 at 3 kV | 15 | **14** |
-| LV 10 Pa, `Data` / `Pos` | 17 / 9 | 13 / 3 |
-| LV 30 Pa | 70 / 33 | 73 / 32 |
-| LV 50 Pa | 99 / 55 | 102 / 51 |
-| LV 70 Pa | 125 / 76 | 124 / 71 |
-| LV 100 Pa | 153 / 103 | 155 / 100 |
+Between the two disks only the gun bias at 15 and 3 kV and the low vacuum table changed. Equipment that was switched on: operation panel at COM1, JEOL backscatter detector. No motor stage. Mains 50 Hz.
 
-The gun bias on the second disk is dated 28 February 2002. So the machine was adjusted after the installation, and the LV table drifts by a few steps or was made again. *[I]*
-
-Other settings of this machine: operation panel ON at COM1, no motor stage, JEOL backscatter detector ON, mains 50 Hz.
+The backups hold no firmware versions and no log. 4.04 shows the versions on a page but does not save them, and `[LOGFILE]` was OFF.
 
 ## Not known
 

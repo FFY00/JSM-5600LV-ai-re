@@ -33,7 +33,7 @@ The complete list, with defaults and the program that uses each line, is in [lis
 
 ## The model name
 
-**The disc installs `Type=JSM-5610`. On a JSM-5600 with gun alignment coils, such as Filipe's, it should probably be `Type=JSM-5600`.** *[I]* What Filipe's PC has is not known yet. The PC of the microscope on the [backup floppy](../JSM-5600-floppies/README.md) had `Type=JSM-5600` in 2002, with [version 4.04](../4.04/README.md).
+**The disc installs `Type=JSM-5610`. On a JSM-5600 with gun alignment coils, such as Filipe's, it should probably be `Type=JSM-5600`.** *[I]* What Filipe's PC has is not known yet. In 2002 it had `Type=JSM-5600`, with [version 4.04](../4.04/README.md).
 
 `SEM32.DLL` sends one message at every start that depends on this line: *[SEM32 1002A157]*
 

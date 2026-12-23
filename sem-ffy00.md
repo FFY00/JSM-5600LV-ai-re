@@ -8,16 +8,17 @@ Photos of its boards are in `Documentation/Board Close-ups (FFY00)`. What they s
 
 | Item | Value | Where it comes from |
 |---|---|---|
-| Model | JSM-5600LV, not confirmed | Name of Filipe's video, `JSM-5600LV-failed-evac.mp4`. Check the type plate |
-| Serial number | **Unknown** | |
+| Model | **JSM-5600LV** | JEOL's label on the console, photo from Filipe, 2026-12-23 |
+| Built | 2001, probably January | Label "2001 1" next to it. *The meaning of the 1 is inferred* |
+| Serial number | Known, left out here because this repository is public | The same label |
 | Low vacuum (LV) parts | Fitted, inferred | Video of 2022-12-11: the lights for RP2 and VV5, which only LV machines have, come on, and connector FH12 is wired. An LV firmware chip was dumped too |
-| PC software | 5.26 | Filipe, 2026-12-23 |
-| Adjustment backup | On a floppy for a JSM-5600LV, December 2000, `adjust.ini` December 2005. Two disk backups from 2002 are of the same microscope, with [software 4.04](Software/4.04/README.md). That it is this machine is not confirmed | [Floppy disks](Software/JSM-5600-floppies/README.md#the-backup-data) |
+| PC software | 5.26. In 2002 it was [4.04](Software/4.04/README.md) | Filipe, 2026-12-23. Disk backups of 2002 |
+| **Own adjustment values** | From December 2000, February and March 2002. **The floppy and both disk backups are from this microscope:** the number on the floppy matches JEOL's label. For comparing, do not restore them yet | [Adjustment values 2002](sem-ffy00-adjustment-2002.md) |
 | Operation panel (OKB option) | Has its board (HJ), inferred | Filipe dumped its chip |
 | ACU board (AT, chip U44) | Missing. No sign that it was ever fitted: CD4, CH5 and CH14 are empty | Filipe, and [photos](sem-ffy00-photos.md#other-boards) |
 | **FIS CPU board (NM)** | **Not fitted. The NP board, PP02183-1, does its job** | Filipe, and [photos](sem-ffy00-photos.md#there-is-no-nm-board) |
 | Lens board (CE) | PP02132-2, the one with electronic gun alignment | [Photo](sem-ffy00-photos.md#boards) |
-| Motor stage | Has the Deben [driver boards](Boards/EF-motor-stage/README.md), EF PP02146-2 and EH PP02147-1. The link on EH is set to Z, so an XYZ stage is expected. Not confirmed | Photo |
+| Motor stage | Not fitted in 2002, its setting was OFF. Now has the Deben [driver boards](Boards/EF-motor-stage/README.md), EF PP02146-2 and EH PP02147-1. The link on EH is set to Z, so an XYZ stage is expected. Not confirmed | Photo |
 
 ## Firmware
 
@@ -66,14 +67,13 @@ Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-t
 
 | Question | How | Answer |
 |---|---|---|
-| Model and serial number | Type plate | |
 | Is a specimen airlock fitted? | Look for one on the chamber | Probably not: FH11 is empty |
 | Which lens board (CE) is fitted? | Number printed on it. The schematics show two versions, 02132 and 02137 | PP02132-2 |
 | When were U1, U3 and U5 on FH replaced, and why? | Ask Filipe | |
 | Has a pump-down been tried with only S2-1 and S2-7 ON? | Ask Filipe | |
 | Is R53 on FH still 82 Ω? | Measure, power off, FH9 unplugged | |
 | Are the V4 and VV1 position switches two-wire? | S2-7 is on, which means two-wire. Count the wires at the switches | |
-| Which model does the PC software name? With anything but JSM-5600, gun alignment adjusts only the filament. [Why](Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-model-name-in-the-pc-decides) | `sem.ini` in the Windows folder, section `[System]`, line `Type` | |
+| Which model does the PC software name? With anything but JSM-5600, gun alignment adjusts only the filament. [Why](Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-model-name-in-the-pc-decides) | `sem.ini` in the Windows folder, section `[System]`, line `Type` | In 2002 it was `JSM-5600`. Today's PC: not checked |
 | Voltages at TP1, TP2 and TP3 on FH | Measure once the machine pumps down | |
 
 ## Known firmware problems on this machine

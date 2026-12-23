@@ -2,11 +2,11 @@
 
 Copies of floppy disks for the original JSM-5600 software, added by Filipe on 2026-12-23.
 
-**The main program is not on them,** but it was found in a disk backup of the same microscope: [version 4.04](../4.04/README.md). **The most useful disk is the system backup: it holds real adjustment data of a JSM-5600LV.**
+**The main program is not on them,** but it was found in a disk backup of the same microscope, which is **[Filipe's](../../sem-ffy00.md)**: [version 4.04](../4.04/README.md). **The most useful disk is the system backup: it holds the original adjustment data of Filipe's microscope.** [What the values mean](../../sem-ffy00-adjustment-2002.md)
 
 | Disk | Contents | Date |
 |---|---|---|
-| **System Backup Data** (TR0101-016) | Adjustment files of one microscope, and the program that saves and restores them | December 2000, one file December 2005 |
+| **System Backup Data** (TR0101-016) | Adjustment files of Filipe's microscope, and the program that saves and restores them | December 2000, one file December 2005 |
 | SCL install disk, 1.20 (TR0101-025, MP-65180) | Switches on the scaler option | March 1998 |
 | IFS install disk, 1.00 (TR0101-043, MP-65300) | Switches on the image album option | December 1999 |
 | Adaptec EZ-SCSI 5.0, four disks | SCSI drivers with ASPI for Windows 3.1, 95, 98 and NT. Two are for PC-AT, two for the Japanese NEC PC-9800 | December 1998 |
@@ -38,9 +38,9 @@ The names and layout of all settings match 5.26, so 5.26 can read these files. *
 
 **There is no `sem.ini` on the disk,** and the backup program does not save it. The PC of this microscope had `Type=JSM-5600` in 2002, see [the model name](../5.26/2-settings.md#the-model-name).
 
-Which microscope the disk belongs to is not written in the files. The disk label has a number that looks like a serial number. It is left out here on purpose. *[I]* **Compare it with the type plate before restoring anything.**
+**The disk belongs to Filipe's microscope.** The number on its label is the one on JEOL's label on the console. It is left out here on purpose.
 
-`ADJUST.INI` is five years newer than the rest (13 December 2005). So the machine was adjusted again after the other files were saved. **If a newer copy exists on the microscope's PC, that one is better.**
+`ADJUST.INI` is dated 13 December 2005, five years after the rest. **Its contents are older:** they are from before February 2002, see [why](../../sem-ffy00-adjustment-2002.md#the-four-sets). **If a newer copy exists on the microscope's PC, that one is better.**
 
 ### LV table
 

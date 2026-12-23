@@ -70,7 +70,7 @@ CPU U1 ─> U19 ─codes─> character RAM U69 ─CD0–CD7─> font U70 ─8 bi
 
 ## What the FIS program V3.14 shows
 
-The dump of U20 and U21 has only the upper half of the program, addresses F0000–FFFFF. That half contains the text tables known from V1.32. *[F, V3.14]*
+The program contains the text tables known from V1.32. Addresses are positions in the joined U20/U21 image + E0000. *[F, V3.14]*
 
 | Table | Address | Compared with V1.32 |
 |---|---|---|

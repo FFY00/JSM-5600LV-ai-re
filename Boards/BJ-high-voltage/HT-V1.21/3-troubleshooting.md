@@ -146,7 +146,7 @@ In the last two cases the gun alignment never starts, and the PC keeps waiting f
 
 ### Poor secondary electron image at 8 kV and below
 
-V1.18 lowers the collector voltage there by itself. **V1.21 does not.** Check the collector setting in the PC program. If the EOS board or PC software is older than this firmware, it may not send 69xx at all. *[F: 2B0C; E: `collector`; the effect on the image is I]* On the 1998 drawing, [the low setting seems to have no effect](1-hardware.md#collector-voltage), so this may not matter on every board.
+V1.18 lowers the collector voltage there by itself. **V1.21 does not.** Check the collector setting in the PC program. If the EOS board or PC software is older than this firmware, it may not send 69xx at all. *[F: 2B0C; E: `collector`; the effect on the image is I]* On the drawing, [the low setting seems to have no effect](1-hardware.md#collector-voltage), so this may not matter on every board.
 
 ### No secondary electron image, HT works
 

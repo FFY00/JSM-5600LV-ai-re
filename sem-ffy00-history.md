@@ -5,6 +5,7 @@ Put together from labels, chip dates, firmware dates, disk backups and pictures.
 | When | What | How sure |
 |---|---|---|
 | About October 2000 | Newest original parts on the boards | Inferred, [chip codes](sem-ffy00-parts.md#what-the-codes-say) |
+| After 2000-08-11 | Scan generator board CH built or changed to revision I or later | Sure, [parts on the photo](Documents/drawing-revisions.md#which-version-is-in-which-microscope) match that revision |
 | December 2000 | First adjustment values on the floppy | Sure, [file dates](sem-ffy00-adjustment-2002.md) |
 | January 2001 | Built. JEOL's label says "2001 1" | Year sure, month inferred |
 | February and March 2002 | Disk backups made. PC software 4.04. No motor stage set | Sure |

@@ -28,4 +28,18 @@ The two programs on V50 processors, from the chip labels in the photos. The FIS 
 - **FFY00 also has** a motor stage controller, [JV4.01](Firmware/FFY00/EF/JV4.01-EF-IC4.bin), made by Deben. It [works with software 5.26](Boards/EF-motor-stage/STAGE-JV4.01/4-firmware.md#what-msexe-526-uses), with two dangers. Whether other machines have one is unknown.
 - "Not listed" means the list does not mention that chip. It does not mean the microscope lacks the board.
 
+## Board versions
+
+The boards changed too, and the printed board number does not always show it. Read from photos and compared with [the changes on the drawings](Documents/drawing-revisions.md).
+
+| Board | terminus | FFY00 (Filipe) |
+|---|---|---|
+| CH scan generator | Before revision E. Logic chips PA00422A, PA00497A, PA00498A | Revision I or J. PA00422B, PA00497B, PA00498C |
+| NP and NM image boards | PP02182-3 and PP02181-4 | PP02183-1 only |
+| AT, accessories | Revision E | None seen |
+| BJ high voltage control | Revision C | Probably C |
+| CE, CF, DH | No close photos | Revisions E, D and D |
+
+**Do not swap CH boards between the two machines, or only their logic chips.** The timing parts and the chips were changed together with the new NP board. *[inferred]*
+
 The dumps, their sources and known problems are in [Firmware/README.md](Firmware/README.md).

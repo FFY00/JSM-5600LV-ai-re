@@ -3,6 +3,7 @@
 Every source file that is not firmware, software or the main schematics, what it holds and what it was used for. The files are in `Documentation` and `Debugging`, outside this repository.
 
 - [What the manuals say](manuals.md): limits, times, settings, maintenance, and where they disagree with the firmware or the drawings.
+- [Changes noted on the schematics](drawing-revisions.md), sheet by sheet, and which version is in which microscope.
 - [Parts and date codes](../sem-ffy00-parts.md) read from the photos of both microscopes.
 - [History of Filipe's microscope](../sem-ffy00-history.md).
 
@@ -32,14 +33,7 @@ The JEOL **service manual** ("SVC manual") is mentioned in the user manual and i
 | `JSM-5500-…-schematics-….pdf` | 96 pages. Used on all board pages. **Not a 1998 book, although its file name says so:** JEOL changed the sheets until **2000-09-07** (sheets 35 and 84), so it was printed after that *[inferred]*. **The small plot date under a title block can be two years too early.** Sheet 35 has a change of 2000-08-11 but says "Aug 11 1998", and sheet 49 was drawn on 2000-05-30 but says "May 29 1998". The plotter's clock was probably set back in 2000 *[inferred]*. Trust the dates in the title block and its stamps, not the plot date. That is after terminus' machine and shortly before Filipe's. The handwritten notes beside the title blocks are JEOL's own changes. The cover says TS248021, the file name TS248031. Someone traced the **VV3** valve circuit by hand in colour on PDF pages 49 and 60, the only such marks in the book. Whoever did it was looking for a VV3 fault |
 | `Additional schematics.pdf` | Three option sheets of 1997, stamped as issued on 1999-11-04 and 1999-11-19: scan rotation PK02600 and PK02601 (MP-60050), and the vent interlock VSITF PK02340 (MP-Z2456) |
 
-**Changes in the drawings that fall between the two machines.** A machine built before the date may be wired the older way.
-
-| Date | Sheet | Change |
-|---|---|---|
-| 1999-12-27 | 1 and 43 | Connector A+1 / A-1, which carries the running signal of rotary pump 1. What it was before is not shown |
-| 2000-04-11 | 44 | The SYS-ON transistor on FH is TR17. The sheet said another number before |
-| 2000-05-30 | 49 to 56 | The larger NP board of Filipe's machine |
-| 2000-04-07 to 2000-09-07 | 35 and 36 | Six changes on CH. Those of 2000-08-11 are R102 added, R78 from 2.87 to 2.67 kΩ, and logic chip U35 in version C. The rest is on the [CH page](../Boards/CH-scan-generator/circuits.md#revisions) |
+**Changes in the drawings.** JEOL kept changing them while the machines were built, so a machine made before a date may be wired or fitted the older way. [All changes, sheet by sheet](drawing-revisions.md), with the version of each board as far as the photos show it.
 
 ## Photos and pictures
 

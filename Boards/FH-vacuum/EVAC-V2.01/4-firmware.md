@@ -38,6 +38,31 @@ For anyone continuing the reverse engineering. Addresses are ROM addresses in `O
 | 6B14, 74EA | Fault handling, fault sending |
 | 6C74, 7146, 7D9C | Receive messages, send status, send word |
 
+## Timers and interrupts
+
+The firmware keeps time with three hardware timers, each raising one compare-match interrupt that drives one software-timer slot. A slot is four RAM words: a running counter, a limit, a repeat count, and the address of a callback to run when it fires.
+
+| Hardware timer | Tick | Interrupt vector | Handler | Slot (counter, limit, count, callback) | Armed by |
+|---|---|---|---|---|---|
+| TMR0 (8-bit) | 25.1 ms | CMI0A | 03E6 | F7DE, F7E0, F7E2, F7E4 | `start_timer_25ms` at 02E6 |
+| TMR1 (8-bit) | 10.1 ms | CMI1A | 058A | F7E6, F7E8, F7EA, F7EC | `start_timer_10ms` at 048C |
+| FRT (16-bit) | 100 ms | OCIA | 074E | F7EE, F7F0, F7F2, F7F4 | 05F4 (config from 09D0) |
+
+Each handler decrements its counter, and on reaching the limit calls the stored callback through a pointer (`*F7E4`, `*F7EC`, `*F7F4`). So a routine starts a timer by loading the callback address into R6 and calling the arm routine; the callback then runs in interrupt context when the time is up. The per-state callbacks (76xx–78xx, e.g. 7812, 7840, 7870, 77B6, 5C1A) reach their slots this way, which is why they have no direct caller in the listing.
+
+The 10 ms timer (TMR1 / 048C) is the main scheduler tick: almost every state routine in 26E0–4330 arms it with its own callback. The 25 ms timer (02E6) and the 100 ms free-running timer carry the slower counters (the 100 ms counters at 605E, and the 0.5 s safety sweep at 621C).
+
+## Routines present but never called in this image
+
+These are reached by nothing in the listing (no call and no stored pointer). They are accounted for, not gaps:
+
+| Address | What it is |
+|---|---|
+| 036C, 0512, 06D2 | A second set of timer-channel setup routines, one per channel (TMR0, TMR1, FRT). The build configures the channels through 0450/05F4/064A instead, so these variants are unused |
+| 7E80 | An empty routine: it only returns |
+
+Everything else in the ROM up to ~89A2 is reached from the reset vector (015E), the interrupt vectors, or a stored timer callback.
+
 6840 and 69C2 (tables 897A–89A1) have no callers and are probably unused.
 
 ## Main variables

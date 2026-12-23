@@ -61,6 +61,7 @@ The basic ones are on the [4.04 page](../4.04/1-network-control.md#commands). Th
 | `IFSS`, `IFFS` | file name, zero | Start the same without waiting, always BMP without text. `IFSS` takes the next complete picture, `IFFS` about one picture later *[I, from the times 8 and 19 s]* |
 | `IFSR` | none | 1 while a picture is being saved |
 | `DXRS` | **0 to 3 = buttons Scan 1 to 4** | Scan speed. View cannot be chosen |
+| `PIST` | none | **Asks for the model.** Two bytes, here `56 00` for a JSM-5600. Changes nothing, so it is a good first test of a connection. Not in 4.04 *[E]* |
 | `IFRZ` | -1 = ask, 0, 1 | Freeze |
 | `WSCS` | X, Y | Moves this point of the 640 × 480 picture to the centre with the image shift, `EOS 0E 01`. Does nothing more in a direction where the shift is at its end. It always answers "good" *[E]* |
 | `ERAS` | degrees + 180 | Scan rotation |

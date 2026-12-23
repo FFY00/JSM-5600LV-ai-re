@@ -46,15 +46,18 @@ At a normal exit the PC reads the LV table back: `7141 FF`, answered by about 50
 
 **All of it: 939 messages and 103 refusals in 52 s.** The time depends on the size of the settings and on the PC.
 
-**The log-in time and the number of refusals depend on how fast the V50 processors of FIS and AUTO really are.** We do not know that exactly. The same start with other speeds: *[E: `V50_SPEED`, whole system]*
+**The log-in time and the number of refusals depend on how fast the V50 processors of FIS and AUTO really are.** NEC's clock tables give about 0.83 µs for an average instruction of FIS, which is **1.2 in this table and our best estimate.** *[C: [real times](../../Boards/NM-image-processor/FIS-V1.32/2-operation.md#real-times), V1.32, not counted for AUTO]* The same start with other speeds: *[E: `V50_SPEED`, whole system]*
 
 | V50 speed in the simulation | First turn at | Messages | Refused (`F9`) |
 |---|---|---|---|
 | Half | 13.1 s | 1326 | 409 |
 | Normal, 1 million instructions per second | 7.4 s | 939 | 103 |
+| **1.2 times, best estimate** | **6.5 s** | **870** | **62** |
 | Double | 4.6 s | 778 | **0** |
 
-So anything from no refusal to about 400 is normal while the PC loads its tables. Every refused message is repeated, and FIS delivered the same commands at all three speeds.
+So anything from no refusal to about 400 is normal while the PC loads its tables. Every refused message is repeated, and FIS delivered the same commands at half, normal and double speed.
+
+The real time can lie on either side of 6.5 s: small waits are not in the calculation, and filling memory is faster than in the simulation.
 
 With the PC off, everything after 9 s is missing.
 

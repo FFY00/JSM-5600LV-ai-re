@@ -37,3 +37,10 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | H8/330: time from writing a byte to its start | Manuals of the H8/330 and H8/3042, migration guide, errata, forums, MAME | 2026-12-23 | [Not stated anywhere](operation-panel.md#processor-h8330). Needs a measurement |
 | Faults or repairs of the operation panel | Panel, knob, joystick, keyboard with model names 5500 to 6510, in seven languages | 2026-12-23 | Only the [JSM-6060 report](operation-panel.md#a-panel-brought-back-to-life-jsm-6060) |
 | Other programs or adapters for the operation panel | GitHub, Hackaday, EEVblog, `OKB.EXE`, protocol, emulator | 2026-12-23 | Nothing |
+| Firmware JV4.01, boards PP02146 and PP02147, chips B032, B3001 and B30.. | The numbers with Deben, JEOL, stage, GAL, EPROM, in six languages | 2026-12-23 | Nothing. [The sister product's manual exists](motor-stage.md) |
+| Deben's test program in C for the Sprite, protocol of JV4.x | Deben's old sites in the Internet Archive, GitHub, search | 2026-12-23 | Only mentioned, never published |
+| Open replacement for a JEOL or Deben stage controller | Stage, stepper, encoder, SEM, retrofit, GitHub, Hackaday | 2026-12-23 | [Commercial ones only](motor-stage.md#replacement-controllers) |
+| Repair reports on Deben stages, their drive boards or motors | Deben with creep, stall, fuse, driver, lost position | 2026-12-23 | Nothing |
+| MP number of the 5600 motor stage, drive units in JEOL's stage | JSM-5600 option lists, brochures, sellers | 2026-12-23 | Only 61090(MS) for the JSM-6360LV |
+| U632H64 data sheet | ZMD, Simtek, data sheet sites | 2026-12-23 | Sites refused access. Search text only |
+| JSM-5800LV operator's manual with RS-232 stage commands | Seller's site | 2026-12-23 | The link gives a web page, not the PDF. **Retry**, older machine with another stage |

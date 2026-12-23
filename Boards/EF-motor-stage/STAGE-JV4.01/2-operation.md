@@ -202,8 +202,8 @@ X and Y at 100 %, with a magnification code *[F: table at AD15; C]*:
 **How sure is this?**
 
 - **The ratios between the ranges are firm.** They fit four capacitors in steps of about 4.7, and the photo shows four for each axis. *[F, P]*
-- **The unit mm/s is inferred.** The program does not name it. It fits: one count is 0.00025 mm, so 2 mm/s is 8000 counts per second. Ten times more or less would be odd for such a stage. *[I]*
-- **Z is a guess:** 0.8 mm/s at most, if its motor and encoder turn as fast as those of X and Y. Then `Z20` moves at about 0.16 mm/s, or 1 mm in 6 seconds. *[I]*
+- **The unit mm/s is inferred, and Deben's own figures support it.** The program does not name it. But the manual of its sister product, the Sprite, gives [about 2.5 mm/s for speed code 255](../../../Research/motor-stage.md#deben-sprite-manual-jv301). Our factor gives 2.55. *[I]*
+- **Z is a guess:** 0.8 mm/s at most, if its motor and encoder are of the same type as those of X and Y. Then `Z20` moves at about 0.16 mm/s, or 1 mm in 6 seconds. *[I]*
 
 Times for whole moves *[C, E: `speeds`]*. The unknown processor clock changes them by less than 15 %:
 

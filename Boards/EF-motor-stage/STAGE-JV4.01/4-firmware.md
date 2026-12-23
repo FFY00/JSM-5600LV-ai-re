@@ -10,7 +10,7 @@ Addresses are those of the processor, which are the same as in `Output/Firmware/
 | Program | 3000–A666 code, A667–AF57 constants and texts, FFF0–FFFF vectors. The rest is empty (FF) |
 | Start | 3000, then main loop 9D55 |
 | Interrupts | FIRQ (3076): received byte into a buffer of 2048 at 1928. **No check for a full buffer.** IRQ (6B56) does nothing |
-| Version | The label says JV4.01. The program itself says "STAGE CONTROL Version 0.0" *[F: 6178]* |
+| Version | The label says JV4.01. The program itself says "STAGE CONTROL Version 0.0" *[F: 6178]*. Deben's Sprite controllers carry [JV3.01 and JV3.14](../../../Research/motor-stage.md) |
 | Language | C, compiled without optimisation. Decimal numbers use 4 bytes: exponent, then 3 bytes of signed fraction |
 | Constants | Kept as text, for example "0.00025", and converted at start |
 
@@ -72,7 +72,7 @@ All of them are listed in [6-reference.md](6-reference.md).
 
 ## Emulator
 
-Needs Python 3 and a C compiler. Run from the `Output` folder. All 55 scenarios take about four minutes. Add names to run only some, for example `long_z hunting`.
+Needs Python 3 and a C compiler. Run from the `Output` folder. All 56 scenarios take about four minutes. Add names to run only some, for example `long_z hunting`.
 
 ```bash
 python3 Boards/EF-motor-stage/STAGE-JV4.01/tools/stage_sim.py Firmware/FFY00/EF/JV4.01-EF-IC4.bin

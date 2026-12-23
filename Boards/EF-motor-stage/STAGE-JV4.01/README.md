@@ -35,6 +35,8 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 13. **A new or damaged IC5 gives wrong or incomplete positions,** until `T` and an origin search. *[E: `empty_memory`]*
 14. **The program has unused parts for software limits, homing, an exchange position and a stage lock.** No command reaches them. *[F: 5E2A, 6092, 8CEF]*
 
+15. **⚠ Drivers for "Deben" stages in other programs are dangerous here.** They are made for the Sprite, and some of their commands leave Y or Z running. *[E: `sprite_driver`]* See [what the web says about this stage](../../../Research/motor-stage.md).
+
 ## How far to trust each statement
 
 | Mark | Meaning |
@@ -64,6 +66,6 @@ What the motor stage controller does, which limits it keeps, how the PC talks to
 
 - **Dump:** one read, 64 KB. No stuck data or address line. The start and interrupt addresses are right, and every byte of the program area is accounted for as code or constants. A second read would confirm it.
 - **Disassembly:** 11,797 instructions in 179 routines, each named. Every address between 3000 and AF57 is code or a named constant, and the listing gives back the dump byte for byte.
-- **Emulation:** [55 scenarios](listings/emulator-results.txt), no unknown instruction. They include every single byte value, every byte during a move, 300 random series of commands, stuck inputs and damaged memory. After all 300 series, five CR and `A` stopped the stage.
+- **Emulation:** [56 scenarios](listings/emulator-results.txt), no unknown instruction. They include every single byte value, every byte during a move, 300 random series of commands, stuck inputs and damaged memory. After all 300 series, five CR and `A` stopped the stage.
 - **Both ends of the cable:** the exact bytes of `MS.EXE` were taken from the program itself and fed to the firmware.
 - The files in `Debugging/` were not used.

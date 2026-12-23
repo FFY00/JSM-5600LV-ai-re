@@ -21,8 +21,8 @@ flowchart LR
 |---|---|---|
 | Large chip under the sticker | 6809-type processor, 40 pins | Runs the program. The type comes from the code, the marking is hidden |
 | IC4 | 64 KB EPROM, 28 pins, label JV4.01 | Program. Only 3000 to AF57 and the vectors are used |
-| IC5 | ZMD U632H64, 8 KB | Memory that keeps its contents without power, and without a battery. **Holds the position** |
-| IC6 | CMD G65SC51PI-2 | Serial port. It has its own crystal |
+| IC5 | ZMD U632H64, 8 KB | Memory that keeps its contents without power, and without a battery. **Holds the position.** It saves itself at power-off with energy from a capacitor beside it *[web, [second-hand](../../../Research/motor-stage.md#position-memory-ic5)]* |
+| IC6 | CMD G65SC51PI-2 | Serial port. It has its own crystal. **Do not replace it with a W65C51N,** [that does not work](../../../Research/motor-stage.md#serial-chip-ic6) |
 | Next to EF4 | 16 pins, marking not readable, four small capacitors around it | RS-232 level converter *[I]* |
 | IC2 | ADM1232AN | Reset and watchdog |
 | IC3, IC9 | ST, 14 and 16 pins, not readable | Logic *[I]* |
@@ -43,7 +43,7 @@ flowchart LR
 | LK1 | Link with three pins, empty | Use not known |
 | SU1, SU2 | Diodes at the supply inputs | Protection against high voltage *[I]* |
 
-The date codes are from 1998 to 2004. The crystals carry no readable marking, so **the processor clock stays unknown**.
+The date codes are from 1998 to 2004. The crystals carry no readable marking, so **the processor clock stays unknown**. The "-2" on IC6 allows [at most 2 MHz](../../../Research/motor-stage.md#serial-chip-ic6) *[I]*.
 
 ![Encoder counters, DAC and latches on EF](ef-axis-chips.jpg)
 
@@ -69,7 +69,7 @@ The date codes are from 1998 to 2004. The crystals carry no readable marking, so
 | TZ1 to TZ4, eight diodes at EH1 | | Protect the drive from motor voltage *[I]* |
 | VR1 | Trimmer, 1 kΩ (marked 102) | Sets a reference, probably the motor current *[I]*. **Do not turn it** |
 
-**What this suggests:** a stepper motor with four fused wires, driven in small steps from a table in the 28-pin chip. Not proven. **That chip and the GALs have not been read.** A dump of them would answer it, and whether the switches act directly. If you remove EH, photograph both sides, and the hidden part of EF.
+**What this suggests:** a stepper motor with four fused wires, driven in small steps from a table in the 28-pin chip. Deben's sister product, the Sprite, uses [exactly such motors](../../../Research/motor-stage.md#motors-encoders-and-limits), with 50,000 small steps for each turn. Not proven for this stage. **That chip and the GALs have not been read.** A dump of them would answer it, and whether the switches act directly. If you remove EH, photograph both sides, and the hidden part of EF.
 
 ![The link on EH, set to Z](eh-link-z.jpg)
 
@@ -90,7 +90,7 @@ The program finds out by itself at power-on *[F: 9D55; E: `axes_types`]*:
 | **EF1** | X motor, 15 pins |
 | **EF2** | Y motor, 15 pins |
 | **EH1** | Z motor, 15 pins |
-| **EF4** | PC, "5600-RS board", 9-pin connector CN3. Pins 1 to 9 are wired straight through, pin 10 is free. TX and GND are printed on EF |
+| **EF4** | PC, "5600-RS board", 9-pin connector CN3. Pins 1 to 9 are wired straight through, pin 10 is free. **So use a straight cable, not a null modem cable.** An owner of a JSM-6060 [found the same](../../../Research/motor-stage.md#a-jsm-6060-stage-brought-back-to-life). TX and GND are printed on EF |
 | **EF5** | NM11 on the image board: magnification code, D0 to D7 and GND. Ten wires straight through |
 | **EF6** | Power, see below |
 | EH2 | 26-pin ribbon cable to EF. Printed on EH: 0V, 24V, 5V/0V, ±15, D0 to D7, `CS4/A0`, `CS7/5`, `L+/-`, `CK` |
@@ -136,7 +136,7 @@ These are controller coordinates. On the PC screen X and Y run the other way: x 
 
 - **Not in the cables.** The four motor wires run only through their fuses to the motor plug. No switch is in series with them. *[S: 76, 77]*
 - **The Z switches do go to the logic on EF.** The ribbon plug EH2 has contacts marked `L+/-`. *[P; meaning I]*
-- **Not visible:** whether a GAL on EH or the drive on EF also uses them. The tracks run under the chips, the cable and the upper board, and those GALs have not been read. Inside the stage nothing is known.
+- **Not visible:** whether a GAL on EH or the drive on EF also uses them. The tracks run under the chips, the cable and the upper board, and those GALs have not been read. Inside the stage nothing is known. Deben's Sprite has its limits [inside the drive units](../../../Research/motor-stage.md#motors-encoders-and-limits), so look there too.
 
 **Until [tested](3-troubleshooting.md#do-the-switches-also-work-without-the-program), assume that only the program stops the motors.**
 
@@ -150,7 +150,9 @@ An unplugged switch reads as free or as active depending on its wiring, which is
 | Z | 0.0001 mm | 0.41 mm |
 | R | 0.0225° | 92° |
 
-*[F: 64C2, 6EE2]* The program reads the counters often enough to follow them past the end of their range. **If an axis moves more than about half a range between two readings, the position is off by a whole range:** 1.024 mm in X or Y, 0.41 mm in Z. *[F: 6B60]* At the [calculated](2-operation.md#expected-speeds) 2 mm/s that takes half a second between two readings, so it is not expected.
+*[F: 64C2, 6EE2]* Deben names the same 0.00025 mm for its Sprite, with an encoder of 2000 counts for each turn. [One turn is then 0.5 mm in X and Y](../../../Research/motor-stage.md#motors-encoders-and-limits). *[C, I]*
+
+The program reads the counters often enough to follow them past the end of their range. **If an axis moves more than about half a range between two readings, the position is off by a whole range:** 1.024 mm in X or Y, 0.41 mm in Z. *[F: 6B60]* At the [calculated](2-operation.md#expected-speeds) 2 mm/s that takes half a second between two readings, so it is not expected.
 
 ## Address map
 

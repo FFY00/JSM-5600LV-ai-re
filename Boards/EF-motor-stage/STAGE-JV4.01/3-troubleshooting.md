@@ -35,7 +35,7 @@ These four letters never move anything. **Do not try other letters to see what t
 
 | Answer to `C` | Meaning |
 |---|---|
-| None | Wrong port, cable EF4, no 5 V, program not running, or **waiting for the rest of a command.** Press Enter five times and try again |
+| None | Wrong port, a null modem cable instead of a straight one, cable EF4, no 5 V, program not running, or **waiting for the rest of a command.** Press Enter five times and try again |
 | Garbage | Wrong baud rate. After power-on it is always 19200 |
 | `2` | XYZ, normal for link Z |
 | `1` | EH board not seen: ribbon cable, EH supply |
@@ -113,7 +113,7 @@ Cure: **origin search**, with the specimen holder out, the tilt at 0 and **any h
 
 ### Position is zero in all axes after every power-on
 
-IC5 does not keep its contents. *[I]* It is a U632H64, a memory that saves itself when the supply falls. Until it is replaced, do an origin search after every power-on. Another cause: the keypad input that means key `9` is stuck. Then the direction of R is also reversed. *[E: `keypad`]*
+IC5 does not keep its contents. *[I]* It is a U632H64, a memory that saves itself when the supply falls. **Check the capacitor beside it first:** [it supplies the energy for saving](../../../Research/motor-stage.md#position-memory-ic5). More than ten years without power can also empty the chip. Until it is replaced, do an origin search after every power-on. Another cause: the keypad input that means key `9` is stuck. Then the direction of R is also reversed. *[E: `keypad`]*
 
 **After fitting a new IC5,** send `T` once and then do an origin search. Without `T` the program may [give nonsense](#answers-are-too-short-or-the-numbers-are-absurd), because it does not check what is in the chip. *[F: 87E7; E: `empty_memory`]*
 
@@ -150,6 +150,10 @@ The motor sounds busy at the end of a Z move, and `b` changes by a few hundredth
 | `No mag`, and `P3` makes it fast | Someone sent `P0`, `P1` or `<` |
 | `No mag`, `P3` helps only for a moment | A data line at the keypad port is stuck and "presses" `<` all the time *[E: `keypad`; I]* |
 
+### Answers are garbled, but commands work
+
+If IC6 was replaced by a W65C51N: [that type cannot work with this program](../../../Research/motor-stage.md#serial-chip-ic6). *[E: `sprite_driver`]*
+
 ### Answers are too short, or the numbers are absurd
 
 `a` gives fewer than 23 characters, only spaces, or positions like −354587. **The contents of IC5 are damaged.** This happens with a new chip, or if IC5 did not save itself. Of 100 random contents in the emulator, 32 gave short answers and 25 wrong numbers. *[E: `empty_memory`]*
@@ -157,7 +161,7 @@ The motor sounds busy at the end of a Z move, and `b` changes by a few hundredth
 1. Send `T`. It sets all positions to 0.
 2. Send `a`. Expected: three times `0.000`.
 3. Do an origin search. **Until then every limit is wrong.**
-4. If it comes back after the next power-off, replace IC5.
+4. If it comes back after the next power-off, check the capacitor beside IC5, then replace IC5.
 
 The PC software does not cure it completely: its start commands repair X and Y, not Z. *[E: `empty_memory`]*
 
@@ -177,6 +181,7 @@ The port at 0800 reads 4. Meant for the keypad box, which is not fitted. A stuck
 ### The stage moved although nobody asked for it
 
 - Another program, a modem search or a wrong baud rate sent bytes to this port. In about half of 200 trials 100 random bytes moved the stage. *[E: `noise`]* **Close every program that may open the port.**
+- **A driver for "Deben" stages** in another program. It is made for the Sprite and [leaves motors running here](../../../Research/motor-stage.md#drivers-for-the-sprite-are-dangerous-here).
 - A [refused number](5-serial-protocol.md#a-refused-number) in your own software.
 - `F5` at the start of the PC software, see above.
 
@@ -188,7 +193,7 @@ Do the [first look](#first-look) first. Expected values are from the drawings an
 |---|---|---|---|---|
 | No answer to `C`, all dead | Supply or processor | EF pads 5V to 0V | 5 V | A11 supply, SU1/SU2 shorted |
 | | | IC2 pin 5 (reset) and pin 6 | One low, one high, both steady. **Pulsing = the watchdog resets again and again** *[I: usual pins of the ADM1232]* | IC4, IC5, IC7 |
-| No answer, 5 V good | Serial link | TX on EF4 to GND | −5 to −12 V at rest, moves when `C` is sent | Level converter next to EF4, IC6, its crystal |
+| No answer, 5 V good | Serial link | TX on EF4 to GND | −5 to −12 V at rest, moves when `C` is sent | Level converter next to EF4, IC6, its crystal. [Not every new 65C51 works as IC6](../../../Research/motor-stage.md#serial-chip-ic6) |
 | `C` gives `1` | EH not seen | Ribbon EH2, 5 V on EH | 5 V | Ribbon cable, EH |
 | `C` gives `3`, link on Z | Both Z switches active | `c` with the plug EH1 pulled, power off first | Changes | Z switches, their common wire |
 | All axes dead, status shows driving | 24 V missing | EF6 pin 2 to pin 1 | 24 V | F2, PS1, F1 |

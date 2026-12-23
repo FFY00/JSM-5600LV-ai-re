@@ -17,6 +17,7 @@ Each topic has one page. Add your row when you add a page.
 | [Operation panel](operation-panel.md) | Panel MP-65150 (OKB), its processor, knobs and joystick, a panel revived on a JSM-6060 |
 | [Accessories and electron detectors](accessories-and-detectors.md) | Photomultiplier and scintillator replacement, external scan, EDS, lithography, JEOL options |
 | [Operation panel](operation-panel.md) | Panel MP-65150 (OKB), its processor, knobs and joystick, a panel revived on a JSM-6060 |
+| [Motor stage](motor-stage.md) | Deben's stage controller, its sister product Sprite, motors and encoders, spare chips, dangerous drivers |
 | [Searches without a result](not-found.md) | What was looked for and not found, so that nobody repeats it |
 
 ## Rules for this folder

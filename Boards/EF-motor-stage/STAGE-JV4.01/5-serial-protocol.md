@@ -16,6 +16,8 @@ Everything needed to write your own stage software. Marks are explained in the [
 >
 > **To stop: send `A`, five CR, `A`, in one go.** Then ask `a` twice, half a second apart. The numbers must be the same. If not, or if there is no answer, switch the microscope off. **Closing the port or pulling the cable stops nothing.** *[E: `stop_first`, `refused_number`, `wrong_axis`, `lost_letter`, `type_changed`, `pc_silent`]*
 
+> **⚠ Do not use a ready-made driver for "Deben" or "Sprite" stages.** The letters are the same, the meaning is not: its `R20` CR `20` CR runs Z towards the lens until the switch. [Comparison](../../../Research/motor-stage.md#drivers-for-the-sprite-are-dangerous-here) *[E: `sprite_driver`]*
+
 ## Quick start
 
 1. **19200 baud, 8 data bits, no parity, 1 stop bit, no handshake.** After every power-on it is this rate again.

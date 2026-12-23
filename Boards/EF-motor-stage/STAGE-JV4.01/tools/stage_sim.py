@@ -489,8 +489,15 @@ def speed_sequence(s):
     for b in (b'GY1\r', b'gZ5\r'): s.fresh(); s.send(b'X20\r'); s.run(1); s.send(b); s.run(15); s.say('X20 then', b, s.where(), s.dac())
 
 
+def sprite_driver(s):
+    """Commands of Deben's older controller (Sprite JV3.01 manual, chapter 17), as a ready-made "Deben" driver would send them"""
+    for n, b in (('go to 1.234 5.678', b'G1.234\r5.678\r'), ('go to 25 25', b'G25.000\r25.000\r'), ('go to 31 12.5', b'G31.000\r12.500\r'), ('five axes', b'G1.234\r5.678\r34.5\r360.0\r45.0\r'), ('move by 1 1', b'R1.000\r1.000\r'), ('move by 20 20', b'R20.000\r20.000\r'), ('recall 23', b'B23\r'), ('moving?', b'H')):
+        s.fresh(); s.ask(b'O5\r3\r', 2); s.ask(b'e20\r', 2); s.tx(); s.send(b); s.run(30); r = s.tx(); d = s.dac(); s.say(n, b, 'answer', r, '| after 30 s: speed values', d, 'STILL RUNNING' if any(d) else 'still', '| a', s.ask(STOP + b'a'))
+    for q in b'a': s.tx(); s.send(bytes([q])); s.run(.6); n = s.int('txn').value; g = [(C.c_double * n).in_dll(s.L, 'txtime')[i] for i in range(n)]; s.say(chr(q), 'time between answer bytes if the serial chip always says ready: min %.0f us, one byte takes 521 us' % min([(y - x) * 1e6 for x, y in zip(g, g[1:])] or [0]))
+
+
 ALL = [replies, axes_types, moves, path, bad_input, pc_backlash, pc_start, lost_letter, switch_move, jog_signs, jog_switch, pc_silent, cut_command, rescue, new_command, encoder_dead, set_position, power_cycle, origin, speeds, r_stage,
-       every_byte, byte_in_move, refused_number, number_text, wrong_axis, type_changed, long_z, set_details, reply_width, ranges, mag_codes, menus, stuck_switch, power_on_ports, reversed_encoder, power_loss, empty_memory, keypad, overflow, noise, odd_orders, timing, fast_axis, model_number, origin_example, hunting, client, stop_first, empty_baud, r_numbers, first_answer, holder3, range_test, speed_sequence]
+       every_byte, byte_in_move, refused_number, number_text, wrong_axis, type_changed, long_z, set_details, reply_width, ranges, mag_codes, menus, stuck_switch, power_on_ports, reversed_encoder, power_loss, empty_memory, keypad, overflow, noise, odd_orders, timing, fast_axis, model_number, origin_example, hunting, client, stop_first, empty_baud, r_numbers, first_answer, holder3, range_test, speed_sequence, sprite_driver]
 
 
 def job(a):

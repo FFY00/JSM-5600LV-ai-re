@@ -651,3 +651,15 @@
    X20 then b'GY1\r' [0.264, 1.0, 0.0] (0, 0, 0)
    X20 then b'gZ5\r' [0.264, 0.0, 5.0] (0, 0, 0)
 
+
+== sprite_driver: Commands of Deben's older controller (Sprite JV3.01 manual, chapter 17), as a ready-made "Deben" driver would send them
+   go to 1.234 5.678 b'G1.234\r5.678\r' answer b'' | after 30 s: speed values (0, 0, 0) still | a b'  0.234   5.678  20.000'
+   go to 25 25 b'G25.000\r25.000\r' answer b'' | after 30 s: speed values (0, 0, 0) still | a b'  5.000   3.000  20.000'
+   go to 31 12.5 b'G31.000\r12.500\r' answer b'' | after 30 s: speed values (0, 0, 0) still | a b'  5.000   1.000  20.000'
+   five axes b'G1.234\r5.678\r34.5\r360.0\r45.0\r' answer b'' | after 30 s: speed values (0, 0, 0) still | a b'  0.234   5.678  20.000'
+   move by 1 1 b'R1.000\r1.000\r' answer b'' | after 30 s: speed values (0, 0, 2) STILL RUNNING | a b'  5.000   3.000  19.761'
+   move by 20 20 b'R20.000\r20.000\r' answer b'' | after 30 s: speed values (0, 0, 40) STILL RUNNING | a b'  5.000   3.000  15.280'
+   recall 23 b'B23\r' answer b'' | after 30 s: speed values (0, 6, 0) STILL RUNNING | a b'  5.000   4.796  20.000'
+   moving? b'H' answer b'S' | after 30 s: speed values (0, 0, 0) still | a b'  5.000   3.000  20.000'
+   a time between answer bytes if the serial chip always says ready: min 80 us, one byte takes 521 us
+

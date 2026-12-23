@@ -183,13 +183,13 @@ All are in IC5 (1000–2FFF) and survive power-off. Decimal numbers use 4 bytes.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **mm/s at 100 %** | 2 | 1 | 0.6 | 0.36 | 0.28 | 0.22 | 0.166 | 0.13 | 0.09 | 0.06 | 0.03 | 0.02 |
 
-Values between two steps are interpolated. *[F: 91EB]* The unit is [inferred](2-operation.md#expected-speeds).
+Values between two steps are interpolated. *[F: 91EB]* The unit is [inferred, with support from Deben](2-operation.md#expected-speeds).
 
 **A harmless fault:** three constants for "×2000" (AD2D, AD31, AF50) are in another number format than the rest of the program uses. They never match, so a special case for this magnification never runs.
 
 ## Texts for the display
 
-The program drives a display with 2 × 20 characters and 24 keys. **None is fitted here.** The commands do the same through the serial port. *[E: `keypad`]*
+The program drives a display with 2 × 20 characters and 24 keys. **None is fitted here.** They belong to [Deben's Sprite](../../../Research/motor-stage.md#motors-encoders-and-limits), whose brochure shows the same texts and number of keys. The commands do the same through the serial port. *[E: `keypad`]*
 
 | Shown | When |
 |---|---|

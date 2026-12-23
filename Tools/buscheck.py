@@ -28,7 +28,7 @@ ANSWERS = [
 ]
 VAC = {'6300': 'starting or locked', '6301': 'DP BACK', '6302': 'PRE EVAC', '6303': 'EVAC', '6304': 'HT READY', '6305': 'VENT', '6306': 'good, but airlock contact open'}
 SHOW = {'4004': 'HT is on', '4002': 'HT is off', '6101': 'filament current present', '6100': 'no filament current', '61FF': 'filament open', '4404': 'low vacuum mode', '4402': 'high vacuum mode',
-        '4304': 'vent accepted', '4204': 'pump-down accepted', '772F': 'EOS start-up finished', '5302': 'automatic focus finished', '5402': 'automatic stigmator finished', '5202': 'automatic contrast finished',
+        '4304': 'vent accepted', '4204': 'pump-down accepted', '772F': 'EOS has started', '5302': 'automatic focus finished', '5402': 'automatic stigmator finished', '5202': 'automatic contrast finished',
         '6904': 'HT collector voltage low', '77E1': 'FIS: the PC is silent'}
 
 

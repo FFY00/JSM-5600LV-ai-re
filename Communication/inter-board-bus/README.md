@@ -37,6 +37,8 @@ The circuit boards of the microscope talk over one shared RS485 line. This is th
 | 32 | OPTION, the ACU (AT board) | No |
 | 23, 30, 33 | PANEL, PRD (photo), LBG (LaB6 gun). No firmware known | No |
 
+**What the LBG board does, from the other programs:** it runs the LaB6 gun with its own pump: valves VT1 and VT3, gun pressure, ion pump. EVAC asks it before pumping or venting when [S2-3 is ON](../pc-to-hardware/3-running.md#with-s2-3-on), EOS blanks the beam unless VT3 is in state 1, and HT takes the filament type from it. FIS collects its values, and the PC reads them together with command `C7 00`. *[F 3.14: F7D9A, F41D0; D: SEM32 1000FE25, `sem_GetLbgStatus`; that these messages come from the LBG is I]*
+
 *[Names: FIS stores the version of each address under that name; E: `board_names`]*
 
 **The operation panel (OKB, HJ board) is not on this bus.** It has its own RS-232 cable to the PC.

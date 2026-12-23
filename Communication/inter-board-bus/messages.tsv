@@ -44,8 +44,8 @@ code	meaning	from	acted on by	value	answer	remarks	group
 32xx	change by a step, 12	PC	EOS	nn signed	92		Requests to EOS (column, scan, detectors)
 35xx	change by a step, 15	PC	EOS	nn signed	95		Requests to EOS (column, scan, detectors)
 36xx	change by a step, 16	PC	EOS	nn signed	96		Requests to EOS (column, scan, detectors)
-37xx	change by a step, 17	PC	EOS	nn signed	97		Requests to EOS (column, scan, detectors)
-38xx	change by a step, 18	PC	EOS	nn signed	98		Requests to EOS (column, scan, detectors)
+37xx	change by a step, 17	PC	EOS	nn signed	97	not found in PC software 5.26	Requests to EOS (column, scan, detectors)
+38xx	change by a step, 18	PC	EOS	nn signed	98	not found in PC software 5.26	Requests to EOS (column, scan, detectors)
 22xx	bias coarse, one step	PC	HT	00 down, 01 up	82nn		Requests to EOS (column, scan, detectors)
 23xx	bias fine, one step	PC	HT	00 down, 01 up	83nn		Requests to EOS (column, scan, detectors)
 3Dxx	move the image at an angle	PC	EOS	vvvv = degrees	8E00, 8F00, 3DFF		Requests to EOS (column, scan, detectors)
@@ -89,8 +89,8 @@ code	meaning	from	acted on by	value	answer	remarks	group
 5704	mains 60 Hz set	EOS	FIS				Requests to EOS (column, scan, detectors)
 5801	stigmators to the table value	PC	EOS		5804		Requests to EOS (column, scan, detectors)
 5804	stigmators reset	EOS					Requests to EOS (column, scan, detectors)
-5A00	external scan off	OPTION, PC	EOS		5A02		Requests to EOS (column, scan, detectors)
-5A01	external scan on	OPTION, PC	EOS		5A04		Requests to EOS (column, scan, detectors)
+5A00	external scan off	OPTION	EOS		5A02	not found in PC software 5.26	Requests to EOS (column, scan, detectors)
+5A01	external scan on	OPTION	EOS		5A04	not found in PC software 5.26	Requests to EOS (column, scan, detectors)
 5A02	external scan is off	EOS	OPTION				Requests to EOS (column, scan, detectors)
 5A04	external scan is on	EOS	OPTION				Requests to EOS (column, scan, detectors)
 5C0x	picture polarity	PC	EOS, AUTO	0 inverted, 1 normal	5C02, 5C04		Requests to EOS (column, scan, detectors)
@@ -100,10 +100,10 @@ code	meaning	from	acted on by	value	answer	remarks	group
 6800	raw value behind the working distance	EOS		vvvv			Requests to EOS (column, scan, detectors)
 7202	X-ray input	PC, EOS	OPTION	vvvv = 0, 1. EOS sends it for signal 05 or 06	7202		Requests to EOS (column, scan, detectors)
 7204	line scan variant	PC	EOS, AUTO, OPTION	vvvv: AUTO takes the high byte as number of lines (0 = endless) and the low byte as speed (0, 1)			Requests to EOS (column, scan, detectors)
-772F	EOS start-up finished	EOS					Requests to EOS (column, scan, detectors)
-7720	blank and lock	PC	EOS		4704		Requests to EOS (column, scan, detectors)
-7721	unlock the blanking	PC	EOS				Requests to EOS (column, scan, detectors)
-7722	blank and lock	PC	EOS		4704		Requests to EOS (column, scan, detectors)
+772F	asks for the gun valve VT3, at the start	EOS	LBG?		7720 to 7722	without an LBG nobody answers. A sign that EOS has started	Requests to EOS (column, scan, detectors)
+7720	gun valve VT3: state 0. EOS blanks and locks	LBG?	EOS, FIS		4704	FIS register EA	Requests to EOS (column, scan, detectors)
+7721	gun valve VT3: state 1. EOS unlocks the blanking	LBG?	EOS, FIS			FIS register EA. Probably open	Requests to EOS (column, scan, detectors)
+7722	gun valve VT3: state 2. EOS blanks and locks	LBG?	EOS, FIS		4704	FIS register EA	Requests to EOS (column, scan, detectors)
 77D0	EMP mode off	PC	EOS		77D2		Requests to EOS (column, scan, detectors)
 77D1	EMP mode on	PC	EOS		77D4		Requests to EOS (column, scan, detectors)
 77D2	EMP mode is off	EOS					Requests to EOS (column, scan, detectors)
@@ -159,7 +159,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 6100	no filament current	HT					High voltage and filament
 6101	filament current present	HT					High voltage and filament
 6180	filament test	PC	HT		4101 or 61FF		High voltage and filament
-6190	filament test, second kind	PC	HT		4191 or 61FF	only V1.21	High voltage and filament
+6190	filament test, second kind	PC	HT		4191 or 61FF	only V1.21. not found in PC software 5.26	High voltage and filament
 61A0	filament test, third kind	PC	HT		41A1 or 61FF	only V1.21. PC software 4.04 never sends it	High voltage and filament
 61B0	filament test, fourth kind	PC	HT		41B1 or 61FF	only V1.21. PC software 4.04 never sends it	High voltage and filament
 61FF	filament open	HT				sent once, and only when the filament output is 80 or more	High voltage and filament
@@ -169,8 +169,11 @@ code	meaning	from	acted on by	value	answer	remarks	group
 6904	collector voltage low	HT				only V1.21	High voltage and filament
 6A0x	full gun alignment below 5 kV	PC	AUTO	0 at 30 kV, 1 at 5 kV	6A8x	only V2.05	High voltage and filament
 6A8x	setting for alignment below 5 kV	AUTO		low digit = setting		only V2.05	High voltage and filament
-7702	tungsten filament	PC	HT				High voltage and filament
-7704	LaB6 filament	PC	HT				High voltage and filament
+7702	filament type is tungsten	LBG?	HT, FIS			FIS register 19	High voltage and filament
+7704	filament type is LaB6	LBG?	HT, FIS			FIS register 19	High voltage and filament
+7700	filament type: tungsten	PC, FIS	LBG		7702	PC: only with the vacuum in VENT, sem_SetFilaMode. FIS: its answer to 770F. HT ignores it	High voltage and filament
+7701	filament type: LaB6	PC, FIS	LBG		7704	PC: only with the vacuum in VENT, sem_SetFilaMode. FIS: its answer to 770F. HT ignores it	High voltage and filament
+770F	asks for the filament type	LBG?	FIS		7700, 7701	no known board sends it	High voltage and filament
 77C0	LaB6 heating	HT		00nn progress, 01nn reached, 02nn accepted			High voltage and filament
 80xx	kV code now	HT	AUTO	nn			High voltage and filament
 81xx	filament setting reached	HT	AUTO	nn		V1.21 also sends it when the setting arrives	High voltage and filament
@@ -230,20 +233,25 @@ code	meaning	from	acted on by	value	answer	remarks	group
 65xx	switches S2	EVAC		nn, 1 = ON		the PC library can also send 6500-6523 (sem_SetEvacSysType). No program reacts	Vacuum
 66xx	contrast and brightness for the exposure marker	AUTO		xx = contrast, then bb00 = brightness. Both from F8 to 08 = -8 to +8		Only in scan mode 0, every 0.7 s after 4B80. No known program uses it: not FIS, EOS, HT, EVAC, LV or ACU	Automatic functions
 670x	airlock state	EVAC		0-3			Vacuum
-7400	venting allowed	OPTION, PC	EVAC		7402		Vacuum
-7401	venting blocked	OPTION, PC	EVAC		7404		Vacuum
+7400	venting allowed	OPTION	EVAC		7402	not found in PC software 5.26	Vacuum
+7401	venting blocked	OPTION	EVAC		7404	not found in PC software 5.26	Vacuum
 7402	venting is allowed	EVAC					Vacuum
 7404	venting is blocked	EVAC					Vacuum
-7730	SET-H not reached	EVAC	LBG?				Vacuum
-7731	SET-H reached	EVAC	LBG?				Vacuum
-773F	report SET-H	PC	EVAC		7730, 7731		Vacuum
+7730	SET-H not reached	EVAC	LBG?, FIS			only with S2-3 ON. FIS register EB, chamber pressure	Vacuum
+7731	SET-H reached	EVAC	LBG?, FIS			only with S2-3 ON. FIS register EB, chamber pressure	Vacuum
+771x	gun valve VT1	LBG?	FIS	0, 1		FIS register E9	Vacuum
+774x	gun pressure reached	LBG?	FIS	0 no, 1 yes		FIS register EC. Meaning of the values inferred	Vacuum
+775x	ion pump, mode	LBG?	FIS	0, 1		FIS register ED, SipMode	Vacuum
+776x	ion pump, power mode	LBG?	FIS	0, 1		FIS register EE, SipPowerMode	Vacuum
+777x	ultra-high vacuum protection	LBG?	FIS	0, 1		FIS register EF, UHV_ProtectionMode	Vacuum
+773F	asks for SET-H	LBG?	EVAC		7730, 7731		Vacuum
 77E0	EVAC front panel off	PC	EVAC				Vacuum
 77E1	EVAC front panel on	PC, FIS	EVAC			FIS sends it when the PC falls silent	Vacuum
 77F1	force fault 41 or 42		EVAC		64nn	dangerous. V2.01 fault class 2, V2.07 class 6. No sender found	Vacuum
 77F2	airlock step		EVAC			only V2.01. No sender found	Vacuum
-780x	stage type request	FIS, PC	EVAC, AUTO	0 STD, 1 CRU, 2 TSLD, 3 HS, 4 SHIC	7880 + type	FIS sends 7800 once after start. PC software 5.26 never sends 7804. With it AUTO V2.05 takes 12.5 mm off the Z sensor	Vacuum
+780x	stage type	FIS, PC	EVAC, AUTO	0 STD, 1 CRU, 2 TSLD, 3 HS, 4 SHIC	7880 + type	FIS sends 7800 once after start. PC software 5.26 never sends 7804. With it AUTO V2.05 takes 12.5 mm off the Z sensor	Vacuum
 788x	stage type	EVAC					Vacuum
-78FF	stage type, at start-up	EVAC					Vacuum
+78FF	asks for the stage type, at the start	EVAC	FIS		780x	FIS answers with the type in its register FC, 0 after a start	Vacuum
 7100	pressure control manual or automatic	PC, LV	LV	to LV: 0 manual, 1 automatic. From LV: 2, 4	7100		Low vacuum pressure
 7101	pressure search	PC, LV	LV	to LV: 1 start. From LV: 2 stopped, 4 started	7101		Low vacuum pressure
 7102	orifice	PC, LV	LV	to LV: 0 = 800, 1 = 400 um. From LV: 2, 4	7102		Low vacuum pressure
@@ -338,7 +346,7 @@ code	meaning	from	acted on by	value	answer	remarks	group
 752x	external channels asking	OPTION		bits			Accessories (ACU board, address 32)
 759x	external channel chosen	OPTION					Accessories (ACU board, address 32)
 75EF	external scan refused	OPTION					Accessories (ACU board, address 32)
-760x	DMASW line	PC	OPTION	0 low, 1 high			Accessories (ACU board, address 32)
+760x	DMASW line	PC	OPTION	0 low, 1 high		not found in PC software 5.26	Accessories (ACU board, address 32)
 72FF	option present: BCX	OPTION					Accessories (ACU board, address 32)
 73FF	option present: PCD	OPTION					Accessories (ACU board, address 32)
 74FF	option present: VSITF	OPTION					Accessories (ACU board, address 32)

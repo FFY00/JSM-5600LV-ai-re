@@ -78,8 +78,8 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 32xx | change by a step, 12 | PC | EOS | nn signed | 92 | |
 | 35xx | change by a step, 15 | PC | EOS | nn signed | 95 | |
 | 36xx | change by a step, 16 | PC | EOS | nn signed | 96 | |
-| 37xx | change by a step, 17 | PC | EOS | nn signed | 97 | |
-| 38xx | change by a step, 18 | PC | EOS | nn signed | 98 | |
+| 37xx | change by a step, 17 | PC | EOS | nn signed | 97 | not found in PC software 5.26 |
+| 38xx | change by a step, 18 | PC | EOS | nn signed | 98 | not found in PC software 5.26 |
 | 22xx | bias coarse, one step | PC | HT | 00 down, 01 up | 82nn | |
 | 23xx | bias fine, one step | PC | HT | 00 down, 01 up | 83nn | |
 | 3Dxx | move the image at an angle | PC | EOS | vvvv = degrees | 8E00, 8F00, 3DFF | |
@@ -123,8 +123,8 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 5704 | mains 60 Hz set | EOS | FIS | | | |
 | 5801 | stigmators to the table value | PC | EOS | | 5804 | |
 | 5804 | stigmators reset | EOS | | | | |
-| 5A00 | external scan off | OPTION, PC | EOS | | 5A02 | |
-| 5A01 | external scan on | OPTION, PC | EOS | | 5A04 | |
+| 5A00 | external scan off | OPTION | EOS | | 5A02 | not found in PC software 5.26 |
+| 5A01 | external scan on | OPTION | EOS | | 5A04 | not found in PC software 5.26 |
 | 5A02 | external scan is off | EOS | OPTION | | | |
 | 5A04 | external scan is on | EOS | OPTION | | | |
 | 5C0x | picture polarity | PC | EOS, AUTO | 0 inverted, 1 normal | 5C02, 5C04 | |
@@ -134,10 +134,10 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 6800 | raw value behind the working distance | EOS | | vvvv | | |
 | 7202 | X-ray input | PC, EOS | OPTION | vvvv = 0, 1. EOS sends it for signal 05 or 06 | 7202 | |
 | 7204 | line scan variant | PC | EOS, AUTO, OPTION | vvvv: AUTO takes the high byte as number of lines (0 = endless) and the low byte as speed (0, 1) | | |
-| 772F | EOS start-up finished | EOS | | | | |
-| 7720 | blank and lock | PC | EOS | | 4704 | |
-| 7721 | unlock the blanking | PC | EOS | | | |
-| 7722 | blank and lock | PC | EOS | | 4704 | |
+| 772F | asks for the gun valve VT3, at the start | EOS | LBG? | | 7720 to 7722 | without an LBG nobody answers. A sign that EOS has started |
+| 7720 | gun valve VT3: state 0. EOS blanks and locks | LBG? | EOS, FIS | | 4704 | FIS register EA |
+| 7721 | gun valve VT3: state 1. EOS unlocks the blanking | LBG? | EOS, FIS | | | FIS register EA. Probably open |
+| 7722 | gun valve VT3: state 2. EOS blanks and locks | LBG? | EOS, FIS | | 4704 | FIS register EA |
 | 77D0 | EMP mode off | PC | EOS | | 77D2 | |
 | 77D1 | EMP mode on | PC | EOS | | 77D4 | |
 | 77D2 | EMP mode is off | EOS | | | | |
@@ -203,7 +203,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 6100 | no filament current | HT | | | | |
 | 6101 | filament current present | HT | | | | |
 | 6180 | filament test | PC | HT | | 4101 or 61FF | |
-| 6190 | filament test, second kind | PC | HT | | 4191 or 61FF | only V1.21 |
+| 6190 | filament test, second kind | PC | HT | | 4191 or 61FF | only V1.21. not found in PC software 5.26 |
 | 61A0 | filament test, third kind | PC | HT | | 41A1 or 61FF | only V1.21. PC software 4.04 never sends it |
 | 61B0 | filament test, fourth kind | PC | HT | | 41B1 or 61FF | only V1.21. PC software 4.04 never sends it |
 | 61FF | filament open | HT | | | | sent once, and only when the filament output is 80 or more |
@@ -213,8 +213,11 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 6904 | collector voltage low | HT | | | | only V1.21 |
 | 6A0x | full gun alignment below 5 kV | PC | AUTO | 0 at 30 kV, 1 at 5 kV | 6A8x | only V2.05 |
 | 6A8x | setting for alignment below 5 kV | AUTO | | low digit = setting | | only V2.05 |
-| 7702 | tungsten filament | PC | HT | | | |
-| 7704 | LaB6 filament | PC | HT | | | |
+| 7702 | filament type is tungsten | LBG? | HT, FIS | | | FIS register 19 |
+| 7704 | filament type is LaB6 | LBG? | HT, FIS | | | FIS register 19 |
+| 7700 | filament type: tungsten | PC, FIS | LBG | | 7702 | PC: only with the vacuum in VENT, sem_SetFilaMode. FIS: its answer to 770F. HT ignores it |
+| 7701 | filament type: LaB6 | PC, FIS | LBG | | 7704 | PC: only with the vacuum in VENT, sem_SetFilaMode. FIS: its answer to 770F. HT ignores it |
+| 770F | asks for the filament type | LBG? | FIS | | 7700, 7701 | no known board sends it |
 | 77C0 | LaB6 heating | HT | | 00nn progress, 01nn reached, 02nn accepted | | |
 | 80xx | kV code now | HT | AUTO | nn | | |
 | 81xx | filament setting reached | HT | AUTO | nn | | V1.21 also sends it when the setting arrives |
@@ -289,20 +292,25 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | Code | Meaning | From | Acted on by | Value | Answer | Remarks |
 |---|---|---|---|---|---|---|
 | 670x | airlock state | EVAC | | 0-3 | | |
-| 7400 | venting allowed | OPTION, PC | EVAC | | 7402 | |
-| 7401 | venting blocked | OPTION, PC | EVAC | | 7404 | |
+| 7400 | venting allowed | OPTION | EVAC | | 7402 | not found in PC software 5.26 |
+| 7401 | venting blocked | OPTION | EVAC | | 7404 | not found in PC software 5.26 |
 | 7402 | venting is allowed | EVAC | | | | |
 | 7404 | venting is blocked | EVAC | | | | |
-| 7730 | SET-H not reached | EVAC | LBG? | | | |
-| 7731 | SET-H reached | EVAC | LBG? | | | |
-| 773F | report SET-H | PC | EVAC | | 7730, 7731 | |
+| 7730 | SET-H not reached | EVAC | LBG?, FIS | | | only with S2-3 ON. FIS register EB, chamber pressure |
+| 7731 | SET-H reached | EVAC | LBG?, FIS | | | only with S2-3 ON. FIS register EB, chamber pressure |
+| 771x | gun valve VT1 | LBG? | FIS | 0, 1 | | FIS register E9 |
+| 774x | gun pressure reached | LBG? | FIS | 0 no, 1 yes | | FIS register EC. Meaning of the values inferred |
+| 775x | ion pump, mode | LBG? | FIS | 0, 1 | | FIS register ED, SipMode |
+| 776x | ion pump, power mode | LBG? | FIS | 0, 1 | | FIS register EE, SipPowerMode |
+| 777x | ultra-high vacuum protection | LBG? | FIS | 0, 1 | | FIS register EF, UHV_ProtectionMode |
+| 773F | asks for SET-H | LBG? | EVAC | | 7730, 7731 | |
 | 77E0 | EVAC front panel off | PC | EVAC | | | |
 | 77E1 | EVAC front panel on | PC, FIS | EVAC | | | FIS sends it when the PC falls silent |
 | **77F1** | force fault 41 or 42 | | EVAC | | 64nn | dangerous. V2.01 fault class 2, V2.07 class 6. No sender found |
 | 77F2 | airlock step | | EVAC | | | only V2.01. No sender found |
-| 780x | stage type request | FIS, PC | EVAC, AUTO | 0 STD, 1 CRU, 2 TSLD, 3 HS, 4 SHIC | 7880 + type | FIS sends 7800 once after start. PC software 5.26 never sends 7804. With it AUTO V2.05 takes 12.5 mm off the Z sensor |
+| 780x | stage type | FIS, PC | EVAC, AUTO | 0 STD, 1 CRU, 2 TSLD, 3 HS, 4 SHIC | 7880 + type | FIS sends 7800 once after start. PC software 5.26 never sends 7804. With it AUTO V2.05 takes 12.5 mm off the Z sensor |
 | 788x | stage type | EVAC | | | | |
-| 78FF | stage type, at start-up | EVAC | | | | |
+| 78FF | asks for the stage type, at the start | EVAC | FIS | | 780x | FIS answers with the type in its register FC, 0 after a start |
 
 ## Low vacuum pressure
 
@@ -417,7 +425,7 @@ If a load current report falls into the 45 µs in which HT queues its answer to 
 | 752x | external channels asking | OPTION | | bits | | |
 | 759x | external channel chosen | OPTION | | | | |
 | 75EF | external scan refused | OPTION | | | | |
-| 760x | DMASW line | PC | OPTION | 0 low, 1 high | | |
+| 760x | DMASW line | PC | OPTION | 0 low, 1 high | | not found in PC software 5.26 |
 | 72FF | option present: BCX | OPTION | | | | |
 | 73FF | option present: PCD | OPTION | | | | |
 | 74FF | option present: VSITF | OPTION | | | | |

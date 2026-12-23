@@ -79,6 +79,17 @@ python3 tools/check_dump.py NEW.bin
 
 Three reads, the first in 2023, failed in the same way, so suspect this chip's pin or its contact first.
 
+### Reads so far
+
+| Read | A10 | Result |
+|---|---|---|
+| 2023-10-18, 2026-11-26, 2026-12-23 13:54 | from the programmer | Lower half, clean |
+| 2026-12-23 15:04 and 15:05 | 1 kΩ to +5 V, programmer pin 23 disconnected | **Lower half again**, with bad contacts: D3 always 1, A4 and A12 often wrong, A8 sometimes. Not usable |
+
+In the last two files every byte is explained by the known half, so A10 was still seen as 0. That makes a dead A10 input likely. It is not proven, because the other contacts were bad and no voltage at lead 67 is known.
+
+Leads to check: D3 = 82 (socket 17), A4 = 74 (8), A12 = 65 (4), A8 = 69 (27).
+
 ### Finding a pin on the chip
 
 With the lettering upright and seen from above, the pin 1 dot is at the top centre and the numbers run counter-clockwise. **A10 (67) is the 8th pin from the top on the right side.** On the board the chip sits turned 90° clockwise. *[Manual, figure 1-3; photo of the FH board]*
@@ -100,7 +111,7 @@ No corner pin can cause the A10 fault.
 
 **Idea:** the lower half is already known, so one read with A10 held high gives the other half.
 
-**It has little chance if the resistor is only on adapter pin 23.** The programmer already drives that pin high for half of the read. The contact at lead 67 is the first thing to check. The read of 2026-12-23 gave the lower half again; it is not known yet whether a pull-up was fitted.
+**It has little chance if the resistor is only on adapter pin 23.** The programmer already drives that pin high for half of the read. The contact at lead 67 is the first thing to check. See [the reads so far](#reads-so-far).
 
 *[Pins: H8/338 manual, figure 13-2. Limits: tables 13-5 and 16-1. A10 needs at least 2.4 V to read as high, and draws at most 2 µA]*
 
@@ -129,7 +140,7 @@ python3 tools/join_halves.py OLD.bin NEW1.bin JOINED.bin
 
 The script writes a file only if the two halves fit: calls from one half must land on routine starts in the other, and the program must run on correctly across the block borders. It was tested by splitting and joining V2.01, which gave back the original exactly. It refused a wrong version, shifted blocks and an unsteady read.
 
-**On the board, pin 67 drives VV3** (chamber valve to RP2). If the pin itself is damaged, VV3 may fail too. There is no evidence of that yet, and it would not explain the 2022 stop, which came before VV3 is used.
+**On the board, pin 67 drives VV3** (chamber valve to RP2). If the pin itself is damaged, VV3 may fail too. A dead input alone does not stop the output from working. In the 2022 video the self-test ran past 5 s, so VV3 was not stuck on then (0D test, timing from V2.01). Its LED must be off in the self-test and on in PRE EVAC. It would not explain the 2022 stop, which came before VV3 is used.
 
 ## When a good dump arrives
 

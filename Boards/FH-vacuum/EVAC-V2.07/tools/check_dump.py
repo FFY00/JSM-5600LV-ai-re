@@ -3,7 +3,7 @@
 usage: check_dump.py DUMP.bin [ANOTHER_READ.bin]
 If only A10 is stuck it also says which half the file holds. Two such halves can be joined with join_halves.py.
 Looks only at 0000-BFFF, the ROM of the H8/338. The rest of a 128 KB read is filler."""
-import sys
+import sys,os
 ROM=0xC000
 def check(name):
     m=open(name,'rb').read()[:ROM]; bad=[]
@@ -22,11 +22,17 @@ def check(name):
         if m[:2]!=b'\x01\x5e': bad.append('start is %s, not the usual reset vector 015e'%m[:2].hex())
     text=[]
     if 'A10' in bad:
-        low=m[:2]==b'\x01\x5e'
+        low=(m[0]|ones,m[1]|ones)==(1|ones,0x5e|ones)             # also with a data bit stuck at 1
         text.append('A10 stayed at %s: the file holds the %s'%(('0','lower half (0000-03FF, 0800-0BFF, ...), the one already known') if low else ('1','UPPER half (0400-07FF, 0C00-0FFF, ...), if the rest of the read is good')))
         if not low:
             bad=[b for b in bad if not b.startswith('start is')]
             if bad==['A10']: text.append('this can be the missing half: join it with the old dump, see join_halves.py')
+    known=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../../Firmware/FFY00/FH/EVAC-FH-U16-V2.07-PS00009.bin')
+    if len(m)==ROM and bad and os.path.exists(known):             # every byte against the known lower half, allowing wrong A4, A8, A12
+        o=open(known,'rb').read(); n=0
+        for i in range(ROM):
+            n+=m[i] in [o[(i^f)&~0x400]|ones for f in(0,16,256,272,4096,4112,4352,4368) if (i^f)<ROM]
+        if m!=o[:ROM]: text.append('%.1f%% of the bytes are known lower-half data of V2.07, allowing for wrong A4, A8, A12 (about 20%% is chance)'%(100*n/ROM))
     i=m.find(bytes.fromhex('7906ef25'))
     if i>0:
         d,y,v=[m[i-k:i-k+2].hex() for k in(16,10,4)]                # pushed before EF25: month and day, version and year, format

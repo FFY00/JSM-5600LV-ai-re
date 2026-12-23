@@ -76,6 +76,38 @@ On BJ and BH, HT READY then has to agree with HT ON from the HT program. Without
 
 **Solenoid SL1, "10 kV ON/OFF",** at the oil tank is switched by EVAC through FH12 pins 6 and 5 in LV mode. The drawings do not show what it does mechanically. Sheet 57 calls it "10KV ON/OFF", sheet 46 "10K OFF", so current in the coil probably means 10 kV off. By its name and place it disconnects the 10 kV of the detector. *[S: 46, 57; I]* The Everhart-Thornley detector voltage would flash over in low vacuum.
 
+## Switching HT off with the key
+
+For the case that the PC or the bus hangs with HT on. Traced on the sheets, **not tested on a machine.**
+
+**START switches HT off in two ways at once.** Neither needs the bus, the PC, EOS or a working HT program. The supplies stay on.
+
+| Way | Path | Sure? |
+|---|---|---|
+| **1. HT READY opens** | START → relay RY2 on PS CTRL → reset line → FH5 → PC8 clears the HT READY latch U14 → relay RY1 on FH drops → loop open at BJ1 → on BH, PC2 stops the clock U2 of both high voltage transformers, and PC1 blocks the kV transistor *[S: 6, 10, 44, 45, 16, 14]* | Pure hardware. The main reason why it works |
+| **2. The HT processor is reset** | The same line, on through FH15 to BJ15 → PC13 → reset of U21. When it restarts, its program switches HT off *[S: 12, 15; F]* | Only after the key springs back. While the key is held, the inputs of driver U15 have no drawn pull-up, so its outputs are not defined *[I]* |
+
+**A weak point:** both ways share relay RY2, the cable A-17 to FH5 and the +5 V of PS3. If one of the first two is missing, START does nothing. Without the PS3 supply HT is off anyway, because it also feeds the optocouplers that switch HT on. *[S: 1, 10, 13]* If FH15 or BJ15 is unplugged, way 1 still works.
+
+**Passing through START is enough by calculation,** about 0.05 s. *[C: 220 µF through 47 Ω, 47 µF through 330 Ω, plus the relays]* **Hold it for 1 to 2 s all the same.**
+
+**After the key springs back HT stays off.** The latch stays cleared until EVAC has pumped down again, and the HT program starts with HT off. **But the PC can switch it on again:** it may still show HT on, and it has a setting that sends HT ON after the pump-down. So close the PC program right after START. *[S: 44; F; D: [HT page](../Boards/BJ-high-voltage/HT-V1.21/2-operation.md#if-only-this-board-restarts), [first HT ON](../Software/5.26/15-first-ht-on.md)]*
+
+### What it costs, and the other ways
+
+| Way | HT | Vacuum |
+|---|---|---|
+| **Key to START** | Off, two ways | EVAC restarts. All valve coils lose power, RP1, RP2 and the diffusion pump heater stop, then the pump-down starts again by itself. The chamber is closed off, not vented *[S: 44, 45; I]* |
+| **Key to OFF**, with [S1](../Boards/AA-power-supply/2-control-board.md#s1-service-switch) at NOR | **Off, surer than START.** The supplies of the HT boards go. It needs no reset line, no EVAC and no HT READY *[S: 1, 6, 13, 14]* | The same valves close and the pumps stop, but nothing restarts until START |
+| Key to OFF, S1 at SVC | Off as well. RY3 and RY4 drop | The vacuum half runs on *[S: 1, 6]* |
+| **Main breaker NB1** | Off, even if a main relay sticks | As OFF. The low vacuum box has its own feed *[S: 1, 58]* |
+| RESET S3 on FH | Off by way 1 only | As START. The button is inside, so not a way for normal use *[S: 44]* |
+| VENT on the panel | Off by way 1 only, and only if the EVAC program runs and accepts it | **The worst.** Air enters a few seconds later while the filament is still warm *[F; I]* |
+
+**So:** PC does not answer and HT is on: key to START for 1 to 2 s, close the PC program. **If anything is unclear, or before anyone touches the machine: key to OFF, breaker off, plug out.** OFF costs the vacuum hardly more than START. The tank stays charged for a while in every case.
+
+**A check without high voltage:** with HT off and the vacuum ready, LD2 on FH and LD2 on BJ are lit. Both must go dark at START and stay dark until the pump-down is done. Look only if no protective cover has to come off. *[S: 16, 44; I]*
+
 ## Resets
 
 One pair of wires, +5 V and a line that START pulls to 0 V. The +5 V comes from PS3 through filter FL1, so **no PS3 means no reset by key.** *[S: 6, 10]*

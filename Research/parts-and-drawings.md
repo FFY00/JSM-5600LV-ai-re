@@ -11,6 +11,7 @@ What the web says about the parts on the supply, relay, lens, scan, detector and
 | A 24 V HE2 coil has 300 Ω | The coil of RY1 behind R53 should read [about 18.8 V](../Hardware/power-on-and-interlocks.md#chain-1-pumps-and-valves) |
 | The LDA supplies ended on 2022-11-18, with named successors | [Supplies](#switching-supplies) |
 | HC4DP should be the solder version of HC4D. A 120 V AC coil may not pull in on 100 V | [Buy only the 100 V AC coil](#other-relays) |
+| An older JEOL, the T330A, has 8 A for the diffusion pump too | [Supports the 8 A of the drawing for F2](#fuses-f2-f3-f7-and-f9), no proof |
 | Murata is ending the filter block BNX002-11 too | [Last orders by 2027-09-30](#converters-and-filters) |
 
 **Still open:** the true values of [F2, F3, F7 and F9](#fuses-f2-f3-f7-and-f9), and the [missing drawings](#missing-drawings).
@@ -141,6 +142,7 @@ Fuji Electric, two poles, sold with 10 to 30 A and 15 or 30 mA. [Discontinued](h
 |---|---|---|---|
 | JSM-T200 | Inside "vacuum system", 20 A | 8 A | [JEOL manual](https://richardandersson.net/wp-content/uploads/2015/02/FullManual_small.pdf), page 5-13 |
 | JXA-733 | 8 A | 5 A | [Repair notes](http://www.jepspectro.com/htm/jeol733-repair.htm), first-hand |
+| JSM-T330A, T220A | No fuse of its own, only the 20 A of the vacuum half | 8 A | [JEOL's circuit diagrams](#jeols-circuit-diagrams-of-the-jsm-t330a), PDF pages 3, 9 and 14, and the maintenance manual, page 6-46 |
 
 Sale photos do not help either. They show rating plates, but no open power unit with its fuse holders. See [below](#photos-in-sale-listings).
 
@@ -148,7 +150,13 @@ They have other pumps, so they decide nothing. The rule stays: read the fitted f
 
 The repair notes add two useful points. A fuse can fail from age alone, with clear glass. If the glass is dark with metal, there is a fault elsewhere.
 
-**A way to settle F2 by measurement:** with the plug out and the heater cable off, measure the heater. At 100 V, 12.5 Ω draws 8 A and 10 Ω draws 10 A. Clearly more than 12.5 Ω means that 8 A is enough. *[C]* No heater value for this machine was found.
+**F2: everything found so far fits 8 A or less.** The T330A and the T200 have 8 A there. A 5600LV owner's heater is a plate of [100 V, 600 W](owners-and-repairs.md#diffusion-pump-heater), which is 6 A. *[C]* This is support for the value in the drawing, not proof.
+
+**F7: do not take the T330A as support for 8 A.** Its transformer T1 has an 8 A fuse, the value that our manual gives for F7. But that T1 feeds nearly all electronics of the T330A. The T1 of the 5600 feeds only the lenses, the detector and a few small supplies. The 3 A of the drawing stays the safe value. *[I]*
+
+F3 and F9: nothing useful in the T330A.
+
+**A way to settle F2 by measurement:** with the plug out and the heater cable off, measure the heater. At 100 V, 12.5 Ω draws 8 A and 10 Ω draws 10 A. Clearly more than 12.5 Ω means that 8 A is enough. *[C]* An owner's 600 W plate would be about 16.7 Ω hot. *[C]*
 
 ## Another repaired JEOL
 
@@ -168,6 +176,37 @@ Status notes of the Michigan Tech microscope lab, first-hand but short. The JSM-
 **What to take from it:** if the image goes dark together with a gun alignment fault, measure the supply voltages first, then refit the boards. *[I]*
 
 Another owner is [restoring a JSM-6400](https://semgarage.com/power-issues) (2023). That page says that its supply has transformers for the pumps and logic that come on first, and a relay that adds the rest. The idea is the same as [here](../Hardware/power-on-and-interlocks.md). No fuse values, no drawings.
+
+## JEOL's circuit diagrams of the JSM-T330A
+
+> **Another, older model.** Nothing here is a value for the JSM-5600. Do not repair by it.
+
+| Item | |
+|---|---|
+| Link | [Circuit diagrams JSM-T330A and T220A](https://wiki.fa-fo.de/_media/equipment:jeol-t330a:t330a-t220a-scanning-microscope-circuit-diagrams.pdf) |
+| Who and when | JEOL, 70 PDF pages, mostly 1981 to 1987 |
+| Reliability | JEOL's own drawings, some with handwritten changes |
+| Checksum | In the [download list of the high voltage page](high-voltage.md) |
+| Fits this machine? | No. Useful to see which circuits JEOL kept |
+| Read | Mains, supplies, vacuum, lens and scan drive closely. Logic, camera, display and panel sheets only looked through. The tank is on the [high voltage page](high-voltage.md#jeols-drawings-of-a-similar-tank) |
+
+| Circuit (PDF page) | JSM-T330A | JSM-5600 | Kept? |
+|---|---|---|---|
+| Mains (3, 9) | Key relays with a holding contact, then one half for vacuum and one for electronics, each with its own relay | [Two halves, more relays](../Boards/AA-power-supply/1-distribution.md) | The idea |
+| Pump too warm, TH1 (5, 9, 46) | A 60 °C switch **on the diffusion pump**, in series with the key relays. Too warm: **the whole machine goes off** and stays off | TH1 is in the cooling water. [Pumps and valves stop, the electronics stay on](../Hardware/power-on-and-interlocks.md) | Changed |
+| Pump temperature, TH2 (5, 46) | A second 60 °C switch reports to the vacuum board | The same task, type MQT8K60XD | Yes. Both use 60 °C |
+| Valves (46, 47) | Two small motors turn the valves. Light barriers report the position | Solenoid valves, driven by a program | No |
+| Aperture (48) | A supply heats the objective aperture | No such supply found on our sheets | No |
+| **Stigmators (35, 36)** | 8 coils, one amplifier each. Shift correction with 150 kΩ, 7.5 kΩ and 46.4 kΩ | [The same layout](../Boards/CE-lens-drive/README.md#adjustments), with 75 kΩ (150 kΩ before revision E), 7.5 kΩ and 47.5 kΩ *[S: 31]* | **Yes, almost the same values.** The coil current is different |
+| Lenses (35) | One condenser and one objective current, transistors 2SD880 | Two condensers and the objective, 2SK405, scaled with kV | No |
+| Scan coils (53) | Four ranges ×1 to ×1000. **Relay contacts carry the coil current**, through 24 Ω, 270 Ω, about 2.8 kΩ or 24.9 kΩ | [The same four ranges](../Boards/CF-scan-drive/README.md#ranges), but solid state switches, and the amplifier measures the coil current | Only the ranges |
+
+**What this helps with**
+
+- **Stigmator resistors:** JEOL's note allows a change from 75 kΩ back to 150 kΩ. The T330A shows that 150 kΩ was JEOL's older normal value for this circuit, so it is not an odd emergency value. *[I]*
+- **Advice for T series owners about dirty scan relays does not apply here.** On the 5600 no relay contact carries the coil current.
+- **After overheating the two behave differently.** A 5600 that goes completely dark has another cause than TH1.
+- **Unknown parts and missing drawings:** nothing. The thermostats are another type (K-2A), and the book has only older drawing numbers.
 
 ## Missing drawings
 

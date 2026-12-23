@@ -81,6 +81,18 @@ The bus program changed in the same way as in FIS: no `00` after `F1`, 10 tries 
 
 **Mixed sets:** AUTO V1.24 with FIS V3.14 answers every gun alignment with 4102, but FIS waits for 41A2 and 41B2. The PC would not see the partial alignments end *[I]*. LV V1.07 waits for venting messages that EVAC V2.01 never sends. Its vent functions then do nothing. An old LV with a new EVAC never answers 4310 and 4311. EVAC V2.07 ignores these answers. *[F: 8048–8324]*
 
+## FIS V3.14 on a JSM-5900: it also sends for the column controller
+
+**Not on a JSM-5600.** On models of the 5900 family FIS V3.14 also talks to the column controller on plug NM12. What this controller reports, FIS passes on to the bus under its own address 20. On a recording these look like messages from the PC. *[F 3.14: read in the program, not run]*
+
+| FIS sends | When | At |
+|---|---|---|
+| `5201` `5301` `5401` `4101`, `4100` at the end | The controller starts an automatic function | F18F6 to F199F |
+| `4310` `4311` `4322` `4324` | Events of low vacuum operation and of the vent setting, only while the controller reports HT ready | F105F |
+| `7104 0002`, `7104 0004` | Events 0444 of the controller | F0FA2 |
+| `5A00` `5A01` | External scan by an EDS system | F1786 |
+| `630x` `4402` `4404` `80xx` `4F8x` `8Dxx` `88xx` `1F00` `7202` | A changed value, so that the other boards see it as if EVAC, HT or EOS had sent it | F97C9 to F9CE6 |
+
 ## EVAC V2.07
 
 In every second block of 1 KB the dump holds no usable program. For the bus this means:

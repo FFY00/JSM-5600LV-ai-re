@@ -151,6 +151,23 @@ def curve_and_profile():
     snd(0x6E, 8, 0, 2); show('after 6E08 0002'); r = s([0xED, 0x84, 0, 0, 0, 0, 0, 0, 26, 0])[1]; P('ED 84:', ' '.join('%04X' % (r[i] | r[i + 1] << 8) for i in range(0, len(r), 2))); show('after reading')
     s([3, 0, 0, 0, 18, 0]); a = s([0x12, 0, 0, 0, 36, 0])[0], s([0xD4, 0, 0, 0, 8, 0]); b = s([2])[0], s([0xD5, 0, 0, 0, 8, 0]); P('D4 after status %d: status %d, %d bytes. D5 after status %d: status %d, %d bytes' % (a[0], a[1][0], len(a[1][1]), b[0], b[1][0], len(b[1][1])))
     old.profile(m, n)
+def photo_text():
+    """The text under the picture, read from the character memory after settings of C3 01. = is a graphic character, INV an inverse line."""
+    m = up(); n = node(m, 0x22)
+    def show(title):
+        m.run(400_000); b = m.banks[0x9D]; P(title)
+        for r in range(32):
+            l = b[r * 64:r * 64 + 64]
+            if any(c != 32 for c in l): P('  row %2d |%s|%s' % (r, ''.join(chr(c & 127) if 32 <= c & 127 < 127 else '=' for c in l[:40]), ' INV' if any(c & 128 for c in l) else ''))
+    c3 = lambda *b: m.scsi([0xC3, 0, 0, 0, len(b), 0], bytes(b))[0]
+    show('after power-on')
+    for b in ([0x80, 0x0F], [0x8D, 0x30], [0x1F, 0, 0, 0xC8], [0x88, 0, 8, 0], [0x4F, 0x80]): n.send(b); m.run(150_000)
+    c3(1, 0, 0x1F, 2); show('01 00 1F 02'); c3(1, 1, *b'0012', 0); c3(1, 2, *b'TITLE 1234', 0); c3(1, 3, *b'SECOND 12', 0); show('01 01 "0012", 01 02 "TITLE 1234", 01 03 "SECOND 12"')
+    for k in (0, 1, 0x82): c3(1, 0, 0x1F, k); show('01 00 1F %02X' % k)
+    for k in (0x10, 8, 4, 2, 1): c3(1, 0, k, 2); show('01 00 %02X 02' % k)
+    label = 1, 5, 0x0F, 0x30, *b'0034\0', *b'LABEL TEXT\0', *b'SECOND 34\0', 0, 0xC8, 8, 0, 0x20, 0, 50
+    c3(1, 0, 0x1F, 2); c3(*label); show('01 05 with a complete label'); m.run(2_000_000); show('2 s later'); c3(1, 6, 0x40, 0); c3(1, 4); show('01 06 40 00, 01 04'); c3(*label); show('the label again')
+    c3(3, 0, 0x41, 10, 5); show('03 00 41 0A 05'); c3(4, 0); show('04 00')
 def code_ff():
     """First byte FF, or 1E FF, equals the program's own mark for 'waiting for nothing'. Register 13 shows whether values arrive."""
     reg = lambda: m.scsi([0xC6, 0x13, 0, 0, 4, 0])

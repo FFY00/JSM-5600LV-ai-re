@@ -49,7 +49,7 @@ The device calls itself `JEOL    PCSEM           0.00`, type 3 (processor). Comm
 
 > **DD can write any port, including the ones that control the processor.** A wrong value can stop FIS. Reading with DC can also disturb some chips.
 
-**C3 functions** (first data byte): 1 photo text, 2 start print, 3 one character, 4 clear text, 5 [cursor lines](../../NP-image-memory/FIS-V3.14/7-image-path.md#cursor-lines) (ports 21A, 21E, 21C, 214 and 212), 6 live picture on, 7 scan on, 8 freeze. *[F: F3AA1]*
+**C3 functions** (first data byte): 1 [photo text](../../NP-image-memory/FIS-V3.14/7-image-path.md#the-line-under-the-picture) (the program part is the same as in V3.14), 2 start print, 3 one character, 4 clear text, 5 [cursor lines](../../NP-image-memory/FIS-V3.14/7-image-path.md#cursor-lines) (ports 21A, 21E, 21C, 214 and 212), 6 live picture on, 7 scan on, 8 freeze. *[F: F3AA1]*
 
 ## Scan modes
 

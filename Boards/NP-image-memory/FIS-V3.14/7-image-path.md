@@ -173,10 +173,34 @@ The two bytes serve two pixels at a time, one after the other. *[S: 52]* If they
 
 | Command | Effect |
 |---|---|
-| `C3 00 00 00 05 00`, `03 00 character column row` | One character in the live picture. *[F: F545B]* Font: [U70](../U70/README.md) |
-| `C3 00 00 00 02 00`, `04 00` | Clears the text |
+| `C3 00 00 00 05 00`, `03 00 character column row` | One character in the live picture. Code + 80 = inverse. *[F: F545B]* Font: [U70](../U70/README.md) |
+| `C3 00 00 00 02 00`, `04 00` | Clears the free area: rows 2 to 25, columns 2 to 37. The line under the picture stays *[E: `photo_text`]* |
 | `D2 00`, `D2 01`, `D2 02` | Grey ramp of 640, 1280 or 2560 pixels width. Takes 0.2, 0.8 or 2.9 s. **Leaves the memory frozen** |
 | `D3 bb vv 00 00 00` | Fills parts of 256 KB block bb with vv, 1.7 s. Leaves it frozen |
+
+### The line under the picture
+
+FIS writes kV, magnification, scale bar and the rest by itself, from the values that the boards report. Your program only sets what is shown: `C3 00 00 00 nn 00`, nn = number of data bytes. *[F: F38A1, F5DB8; E: `photo_text`]*
+
+```
+                  ====
+   15kV     X600  20µm 0012 20 17 SEI        WD 20 mm, spot size 17, signal SEI
+```
+
+| Data | Effect |
+|---|---|
+| `01 00 ff cc` | ff, fields: 10 kV, 08 magnification, 04 scale, 02 number, 01 the last field. 1F = all, 00 = nothing. cc, last field: 0 = title, 1 = second text, 2 = working distance, spot size and signal, or the pressure in low vacuum. **Add 80 to cc for inverse** |
+| `01 01` + text + `00` | Picture number, at most **4** characters |
+| `01 02` + text + `00` | Title, at most **10** |
+| `01 03` + text + `00` | Second text, at most **9** |
+| `01 04` | Clears the four lines. The values stay stored |
+| `01 05` + 35 bytes | Draws a stored label in place of the present values: kV code, magnification code, number (5 bytes), title (11), second text (10), then high byte first working distance, condenser, signal (1 byte), pressure |
+| `01 06 hh ll` | Which fields are drawn at all: 8000 kV, 4000 magnification and scale, 2000 number, 1000 title, 0800 second text, 0400 working distance, 0200 spot size, 0100 signal, 0080 pressure |
+| `02` | Starts the photo printer |
+
+**Keep to the lengths.** FIS copies the texts without a check, and a longer one runs into the next. *[F: F6653, F6798, F6832]*
+
+### Test pictures
 
 **The ramp is not perfect, and that is a program fault, not a broken memory:** each pixel should be the column number (lowest 8 bits), but 257, 2,564 or 19,474 pixels are wrong. The last byte before each 256 KB border is missing, and the rest of that line is shifted by one pixel. In the small picture this is line 409 from column 383. *[E: `test_pictures`]* D3 fills only half of its block, in stripes of 32 KB.
 

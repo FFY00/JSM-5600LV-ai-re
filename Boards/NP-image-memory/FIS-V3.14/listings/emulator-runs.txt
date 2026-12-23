@@ -399,3 +399,51 @@ D4 after status 0: status 0, 0 bytes. D5 after status 2: status 2, 0 bytes
 line profile: 640 bytes, first 10, last AA
   after 20 with averaging: first 18
 
+## photo_text
+after power-on
+01 00 1F 02
+  row 26 |                  ====                  |
+  row 27 |   15kV     X600  20=m 0000 20 17 SEI   |
+01 01 "0012", 01 02 "TITLE 1234", 01 03 "SECOND 12"
+  row 26 |                  ====                  |
+  row 27 |   15kV     X600  20=m 0012 20 17 SEI   |
+01 00 1F 00
+  row 26 |                  ====                  |
+  row 27 |   15kV     X600  20=m 0012 TITLE 1234  |
+01 00 1F 01
+  row 26 |                  ====                  |
+  row 27 |   15kV     X600  20=m 0012 SECOND 12   |
+01 00 1F 82
+  row 26 |                  ====                  | INV
+  row 27 |   15kV     X600  20=m 0012 20 17 SEI   | INV
+  row 28 |                                        | INV
+  row 29 |                                        | INV
+01 00 10 02
+  row 27 |   15kV                                 |
+01 00 08 02
+  row 27 |            X600                        |
+01 00 04 02
+  row 26 |                  ====                  |
+  row 27 |                  20=m                  |
+01 00 02 02
+  row 27 |                       0012             |
+01 00 01 02
+  row 27 |                            20 17 SEI   |
+01 05 with a complete label
+  row 26 |                  ====                  |
+  row 27 |   15kV     X600  20=m 0034 20 17 LSE   |
+2 s later
+  row 26 |                  ====                  |
+  row 27 |   15kV     X600  20=m 0034 20 17 LSE   |
+01 06 40 00, 01 04
+the label again
+  row 26 |                  ====                  |
+  row 27 |            X600  20=m                  |
+03 00 41 0A 05
+  row  5 |          A                             |
+  row 26 |                  ====                  |
+  row 27 |            X600  20=m                  |
+04 00
+  row 26 |                  ====                  |
+  row 27 |            X600  20=m                  |
+

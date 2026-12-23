@@ -108,6 +108,8 @@ The tables are in RAM and return to built-in values at every reset. The PC has t
 
 **HT and the filament stay on for as long as the machine has power, and nothing watches the load current.** *[E: `pc_silent`, `silent_overload`]* Do not leave it like that. If the PC program does not come back quickly, use the machine's main switch. [Details](2-operation.md#when-the-pc-or-the-bus-goes-silent). Venting also removes HT, but wait 3 s after any filament or kV change.
 
+**If you restart the PC software while HT is still on,** it sends its stored filament setting near the end of its start, which can lower the filament. Wait about 10 s after the main window opens before pressing HT OFF, or it can cause the [filament fault](#filament-stays-at-maximum-after-ht-off). *[D: [start of the PC software](../../../Communication/pc-to-hardware/3-running.md#start-up-of-pc-software-526); the 10 s is an estimate]*
+
 ## Failure modes
 
 | Failure | Result | Seen as |

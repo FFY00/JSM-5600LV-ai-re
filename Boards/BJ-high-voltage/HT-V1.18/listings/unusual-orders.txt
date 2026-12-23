@@ -1283,3 +1283,21 @@ C8, from  45 us: turns without answer 0, HT OFF ignored 0 times, state F3: 02625
   14 of 1200 HT on, filament test pending in state 1 (first: series 1052)
    7 of 1200 HT on, filament latch does not fit the setting (first: series 1120)
 336 mixed reports, each followed by another command 1 to 7 turns later: up to 99 long messages, no end within 120 turns in 116, HT OFF not carried out at once in 0, HT OFF failed at the end in 0; otherwise the last message of any kind after 1.4 s at most
+
+==== --qrace
+Interrupt sends the load current 62xx, 2 bytes
+  01xx answer 77C0 02xx, 4 bytes   150 moments: damaged length  84, longest message 129 bytes, still sending at turn 60   0, HT OFF failed 0, no version answer   0, after a new log-in 0
+  01xx answer 81xx, 2 bytes        cannot meet: that interrupt is off then
+  4001 again: 4004, 2 bytes        132 moments: damaged length   0, longest message   2 bytes, still sending at turn 60   0, HT OFF failed 0, no version answer   0, after a new log-in 0
+  4000 HT OFF: 4002, 2 bytes       cannot meet: that interrupt is off then
+  4000 HT OFF: 6100, 2 bytes       cannot meet: that interrupt is off then
+  22xx bias: 82xx, 2 bytes         132 moments: damaged length   0, longest message   2 bytes, still sending at turn 60   0, HT OFF failed 0, no version answer   0, after a new log-in 0
+  6F24 version, 8 bytes            150 moments: damaged length   0, longest message   8 bytes, still sending at turn 60  84, HT OFF failed 0, no version answer   0, after a new log-in 0
+Interrupt sends the LaB6 filament report 77C0 xxxx, 4 bytes
+  01xx answer 77C0 02xx, 4 bytes   150 moments: damaged length   0, longest message   4 bytes, still sending at turn 60   0, HT OFF failed 0, no version answer   0, after a new log-in 0
+  01xx answer 81xx, 2 bytes        cannot meet: that interrupt is off then
+  4001 again: 4004, 2 bytes        132 moments: damaged length  55, longest message 192 bytes, still sending at turn 60   0, HT OFF failed 0, no version answer   0, after a new log-in 0
+  4000 HT OFF: 4002, 2 bytes       132 moments: damaged length   0, longest message   4 bytes, still sending at turn 60   0, HT OFF failed 0, no version answer   0, after a new log-in 0
+  4000 HT OFF: 6100, 2 bytes       132 moments: damaged length   0, longest message   4 bytes, still sending at turn 60  55, HT OFF failed 0, no version answer   0, after a new log-in 0
+  22xx bias: 82xx, 2 bytes         132 moments: damaged length  55, longest message 192 bytes, still sending at turn 60   0, HT OFF failed 0, no version answer   0, after a new log-in 0
+  6F24 version, 8 bytes            150 moments: damaged length  84, longest message 153 bytes, still sending at turn 60   0, HT OFF failed 0, no version answer   0, after a new log-in 0

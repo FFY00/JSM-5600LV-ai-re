@@ -21,7 +21,7 @@ How the high tension (HT) supply is controlled: accelerating voltage, filament, 
 
 <a id="read-this-first-the-filament-can-stay-at-full-heat-after-ht-off"></a>
 
-## Read this first: after HT OFF, the filament command can stay at maximum
+## Read this first: treat the filament as hot after HT OFF
 
 **A firmware fault.** If HT goes off while the filament setting is still going down, the filament output jumps to its maximum and stays there with HT off. *[E]*
 
@@ -39,7 +39,7 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 
 | Way | Works when | Remember |
 |---|---|---|
-| 1. HT button on the PC. If the PC shows HT off but you doubt it, [HT ON, 3 s, HT OFF](3-troubleshooting.md#pc-shows-ht-off-but-ht-may-be-on) | The PC, the bus and this board run, **and the PC shows vacuum ready** (state 4). Otherwise the button does nothing, also for switching off *[D: Jsm5000 46CCA0–46CCBE]* | |
+| 1. HT button on the PC. If the PC shows HT off but you doubt it, [start the software again, HT ON, 3 s, HT OFF](3-troubleshooting.md#pc-shows-ht-off-but-ht-may-be-on) | The PC, the bus and this board run, **and the PC shows vacuum ready** (state 4). Otherwise the button does nothing, also for switching off *[D: Jsm5000 46CCA0–46CCBE]* | |
 | 2. Close the JEOL program normally | The PC and the bus run. It sends HT OFF even while the vacuum is not ready and the button does nothing *[D: Jsm5000 4763DD–476425; E: software 5.26 and 4.04 on the simulated microscope]* | Useless if the program has crashed |
 | 3. **Key switch to START** | Always, if the reset cable FH5, FH15, BJ15 is plugged in *[S: 6, 12, 15]* | It also resets the vacuum system. Next HT ON is 30 kV: [restart the PC software](2-operation.md#if-only-this-board-restarts) |
 | 4. **Main switch** | Always | The surest way, also for the filament. Charge remains in the tank |

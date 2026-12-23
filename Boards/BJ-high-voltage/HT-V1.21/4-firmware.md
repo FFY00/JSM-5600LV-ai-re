@@ -256,6 +256,25 @@ Every filament setting 01xx is answered with the long message 77C0 02xx. If the 
 
 **V1.21 then goes on normally,** in all 336 variants tried. **V1.18 is worse:** in about a third of them it did not find its place in the queue again and kept sending old contents, up to 99 long messages in 19 s, until the test ended. HT OFF worked at once in every case, in both versions. A reset clears the queue. *[E: `--queue`; F: 0E48, 0E4A]* How the other boards take the long message was not tested. The window is about 45 µs, at most once per 0.32 s, so about **1 in 7000** filament settings sent while the load current changes. *[C]* **A single odd kV display or a short bus disturbance while moving the slider can come from this.** *[I]*
 
+### Can the send queue get stuck for good?
+
+**Yes, but only rarely, and HT OFF still works.** The lens board EOS has [the same fault](../../CD-electron-optics/EOS-V1.34/4-firmware.md). Here two interrupts send reports: the 5 ms timer (62xx, 61xx, 4101, all 2 bytes) and, **with a LaB6 filament only,** the filament timer (77C0 xxxx, 4 bytes, every 8 counts). *[F: 3414, 2E84]* The queue breaks when the report and the answer being queued have different lengths. *[F: 18DE–194E]*
+
+| The main program is sending | Load current comes in between | LaB6 report comes in between |
+|---|---|---|
+| Answer to a filament setting, 77C0 02xx | **Breaks,** recovers in V1.21, can last in V1.18 ([above](#garbled-messages-from-two-reports-at-once)) | Same length: one message mixed or lost |
+| Answer 81xx to a filament setting | One message mixed or lost | **Breaks and can last** (V1.21. V1.18 does not send it at that time) |
+| 4004 for a second HT ON, 82xx for a bias | One message mixed or lost | **Breaks,** over within 60 turns |
+| **Version, asked at a start of FIS or the PC** | **Breaks and can last** | **Breaks and can last** in V1.21, over within 60 turns in V1.18 |
+| 4002, 6100 after HT OFF | Cannot happen, the 5 ms timer is off then | 4002: one message mixed. 6100: **old messages can go on** |
+
+*[E: `--qrace`: up to 150 moments for each case and version, 1 instruction apart]* So with tungsten, only filament settings and the version request matter.
+
+- **HT OFF was carried out in every case.** Receiving does not use the send queue. It can come later by the length of one false message, up to about 0.2 s. *[E; C]*
+- **The PC may not see it.** If 4002 is lost, the PC keeps showing HT on. With FIS V3.14 its library then repeats HT OFF, which is harmless. *[D: 1000FFEA, 10021AEE]* Look at the load current, or press again.
+- **What clears it:** often the next commands. After HT OFF the board answered a version request again in all cases except LaB6 with 81xx. A new log-in of the bus did not reliably help. A reset always clears the queue, with [the 30 kV warning](2-operation.md#if-only-this-board-restarts).
+- **No test forced a stuck queue on a real bus** with all boards. The moments were set by hand in the emulator. The dangerous time is below 0.1 ms, so the real fault should be very rare. *[I]*
+
 ### Values that are not checked
 
 A kV code above 52 gives a wrong voltage in the low range, and a bias entry with an index above 52 writes to other variables. *[F: 2F18, 1E8E; E: `kv_bad`, `bias_index`]* All 65,536 one-word messages were tried with HT off: only those in the message table had any effect. *[E: `--words`]* The PC library sends neither. It matters only for your own programs.
@@ -298,6 +317,6 @@ python3 -B ../../HT-V1.18/tools/ht_sim.py --rom ../../../../Firmware/FFY00/BJ/HT
 python3 -B ht_extra.py
 ```
 
-`ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--fuzz`, `--words`, `--noise`, `--queue`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
+`ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--qrace`, `--fuzz`, `--words`, `--noise`, `--queue`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
 
 The rest is in [listings/emulator-timelines.txt](listings/emulator-timelines.txt). The load current and the setting where the filament starts to conduct are invented.

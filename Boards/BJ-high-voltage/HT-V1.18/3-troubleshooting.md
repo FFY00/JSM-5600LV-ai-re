@@ -12,7 +12,9 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 > - Do not bridge BJ1 to fake HT READY. It is the interlock that keeps HT off when the vacuum is bad.
 > - After a filament burns out, the Wehnelt stays hot for about an hour. *[M: 2.2.1]*
 
-## Filament stays at maximum after HT OFF
+<a id="filament-stays-at-maximum-after-ht-off"></a>
+
+## Filament command stays at maximum after HT OFF
 
 **A firmware fault, also present in V1.21.** HT OFF sets the filament DAC to 0 but does not cancel the next ramp step. If the filament was going down, that step calculates 0 − 1, which becomes 255, the maximum. **It stays at 255 for as long as HT is off.** *[F: 1E38, 2DFC–2E20; E: `off_in_ramp`, `fil_stuck`]* With HT off the filament should still get no power, because [its supply needs the detector supply](../HT-V1.21/1-hardware.md#what-ht-ready-and-ht-on-switch-off-and-what-they-do-not). *[S: 11, 14; I]* **At the next HT ON it gets full power at once,** then falls to its setting by 1 count per 10 ms. *[E: `clear_on_off`]* Not checked on a machine, so treat the filament as hot after HT OFF.
 
@@ -136,7 +138,7 @@ Normal after a reset. The tables are in RAM and the PC must reload them. If "Set
 ### PC shows the wrong HT state
 
 - **HT board restarted alone:** the PC still shows HT on, though it is off, and the next HT ON gives 30 kV. Restart the PC software first.
-- **FIS restarted alone:** the PC shows HT off, though it may be on. Press HT ON, wait 3 s, then HT OFF. [Details](../HT-V1.21/3-troubleshooting.md#pc-shows-ht-off-but-ht-may-be-on)
+- **FIS restarted alone:** the PC shows HT off, though it may be on. Start the PC software again (its main window closes with "Disconnected!!"), then press HT ON, wait 3 s, and press HT OFF. [Details](../HT-V1.21/3-troubleshooting.md#pc-shows-ht-off-but-ht-may-be-on)
 
 *[E: whole microscope with V1.21. This version reports HT the same way (`on_twice`), but its PC software and FIS version were not tested together]*
 

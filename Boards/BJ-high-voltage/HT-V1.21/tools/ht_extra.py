@@ -10,6 +10,7 @@
   python3 -B ht_extra.py --fuzz          400 random series of valid commands, checked against 7 rules
   python3 -B ht_extra.py --words         all 65536 one-word messages with HT off: which ones have any effect
   python3 -B ht_extra.py --noise         random bytes and damaged messages on the bus with HT on
+  python3 -B ht_extra.py --qrace         the same for every kind of answer, with both interrupts that send reports
   python3 -B ht_extra.py --queue         a load current report queued in the middle of the answer to a filament setting
   python3 -B ht_extra.py --tables        latch values and test point voltages for every kV"""
 import multiprocessing as mp, os, subprocess, sys
@@ -190,6 +191,51 @@ def endless(job):
     end = big > 10; turn(s, (0x4000,)); s.run(.05); return val, n, w, big, last, end, late, v(s, 0xf8f8)
 
 
+RACE = [('01xx answer 77C0 02xx, 4 bytes', 0x0170, 0), ('01xx answer 81xx, 2 bytes', 0x0170, 1), ('4001 again: 4004, 2 bytes', 0x4001, 0), ('4000 HT OFF: 4002, 2 bytes', 0x4000, 0),
+        ('4000 HT OFF: 6100, 2 bytes', 0x4000, 1), ('22xx bias: 82xx, 2 bytes', 0x2280, 0), ('6F24 version, 8 bytes', 0x6f24, 0)]
+
+
+def qrace(job):
+    """An interrupt that sends a report comes k instructions after the main program begins to queue an answer. lab: the 4-byte filament report of LaB6 mode,
+    otherwise the 2-byte load current. Then 60 turns, HT OFF, a new log-in, and a version request to see whether the board still answers"""
+    lab, c, k = job; _, w, nth = RACE[c]
+    if lab and c == 1 and ROM == OLD: return job, None                       # V1.18 sends 81xx only after the last filament step
+    s = H.Sim(open(ROM, 'rb').read(), ''); s.volt(10)
+    if lab: s.send(0x7704)
+    s.send(0x0130 if lab else 0x01c8); s.send(0x4001, after=2)
+    if lab: s.send(0x01c8, after=1)
+    s.G.load = 60; s.bus(1.2); p = s.L.emu_peek; q = s.L.emu_poke; d = -s.shift + 2; a, e = (0x187e, 0x196c) if ROM == NEW else (0x187a, 0x1968)
+    f = [2, w >> 8, w & 255]; s.put([0xf1] + f + [-sum(f) & 255])
+    for n in range(nth + 1):
+        t = s.L.emu_now()
+        while s.L.emu_pc() != a:
+            s.L.emu_run(2.1e-7)
+            if s.L.emu_now() - t > .5: return job, None
+        if n < nth: s.L.emu_run(2.1e-7)
+    for j in range(k):
+        s.L.emu_run(2.1e-7)
+        if s.L.emu_pc() == e: return job, None
+    if lab:
+        if not p(0xffd0) & 0x40: return job, None                            # no filament step is pending
+        for x, y in ((0xf874, 0), (0xf875, 1), (0xf876, 0), (0xf877, 1), (0xf903, 0x2f if p(0xf902 - d) == 1 else 0x31)): q(x - d, y)
+        q(0xffd1, p(0xffd1) | 0x40)
+    else:
+        if not p(0xff90) & 8: return job, None                               # 5 ms interrupt already stopped by HT OFF
+        s.G.load = 90; q(0xf868, 90); q(0xf869, 60); q(0xf8fd - d, 0x3f); q(0xff91, p(0xff91) | 8)
+    s.run(.01); big = 0; busy = 0
+    for n in range(60):
+        x, ok = turn(s)
+        if x: big = max(big, len(x) - 2); busy = n + 1
+    turn(s, (0x4000,)); turn(s); hot = v(s, 0xf8f8) or not p(0xffc1) & 0x80
+    def alive():
+        r = [bytes(turn(s, (0x6f24,))[0] or b'').hex()]
+        for n in range(12): r.append(bytes(turn(s)[0] or b'').hex())
+        return any('ef24' in x[:8] for x in r)
+    ok1 = alive(); s.run(1)                                                  # the bus stops, then all boards log in again
+    for part in ([0xfa, 0xfb, 0x24, 0xfd], [0x20], [0x24], [0xfe]): s.put(part); s.run(.012)
+    return job, (big, busy, hot, ok1, alive())
+
+
 def patched(r):
     """HT OFF calls a small new routine that stops the ramp before it clears the filament latch. Paper study, never written to a file"""
     r = bytearray(r); new = r[0x3500] != 0xff; call, latch, free = (0x1e00, 0x2d02, 0x35a0) if new else (0x1e3e, 0x2cc0, 0x34b0); d = 2 if new else 0
@@ -311,6 +357,16 @@ if __name__ == '__main__':
                     elif g and g[-1][1] == lo - 1 and len(r) > 40: g[-1][1] = lo
                     else: g.append([lo, lo, x, [x]])
                 for i, j, x, _ in g: print('%02X%02X%s  %s' % (hi, i, '' if i == j else ' to %02X%02X' % (hi, j), x))
+            sys.exit()
+        if '--qrace' in a:
+            z = p.map(qrace, [(l, c, k) for l in (0, 1) for c in range(len(RACE)) for k in range(150)], 8)
+            for l in (0, 1):
+                print('Interrupt sends', ('the load current 62xx, 2 bytes', 'the LaB6 filament report 77C0 xxxx, 4 bytes')[l])
+                for c, x in enumerate(RACE):
+                    r = [y for j, y in z if j[0] == l and j[1] == c and y]
+                    if not r: print('  %-32s cannot meet: that interrupt is off then' % x[0]); continue
+                    print('  %-32s %3d moments: damaged length %3d, longest message %3d bytes, still sending at turn 60 %3d, HT OFF failed %d, no version answer %3d, after a new log-in %d' % (
+                        x[0], len(r), sum(y[0] > 8 for y in r), max(y[0] for y in r), sum(y[1] == 60 for y in r), sum(bool(y[2]) for y in r), sum(not y[3] for y in r), sum(not y[4] for y in r)))
             sys.exit()
         if '--queue' in a:
             for val in (0x80, 0xa0, 0xc8):

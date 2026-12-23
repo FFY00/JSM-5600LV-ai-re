@@ -12,7 +12,9 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 > - Do not bridge BJ1 to fake HT READY. It keeps HT off when the vacuum is bad.
 > - After a filament burns out, the Wehnelt stays hot for about an hour. *[M]*
 
-## Filament stays at maximum after HT OFF
+<a id="filament-stays-at-maximum-after-ht-off"></a>
+
+## Filament command stays at maximum after HT OFF
 
 **A firmware fault, also present in V1.18.** The filament moves in small timed steps. HT OFF sets the output to 0 but forgets to cancel the next step. If the filament was going down, that step calculates 0 − 1, which becomes 255, the maximum. Nothing corrects it while HT is off. *[F: 1DFA, 2E3C–2E62; E: `fil_stuck`]*
 
@@ -72,7 +74,7 @@ Voltages are against ground on BJ, for the settings shown on the PC. Full tables
 | Load current wrong | Measuring circuit | TP7 with HT off | About 0.4 V | 0 V: U2, −15 V, R22 |
 | | Converter | TP7 with HT on | 0.38 V + 0.050 V per µA shown | U14, P2.5 |
 | **PC shows HT on after a loss of HT or a dip in the supply** | [This board restarted](2-operation.md#if-only-this-board-restarts). HT is off, and the next HT ON gives 30 kV | LD7 (+5 V) | On | Restart the PC software before HT ON. Often: +5 V, BJ10 |
-| **PC shows HT off, picture or load current still there** | [FIS alone restarted](#pc-shows-ht-off-but-ht-may-be-on) | HT ON, 3 s, HT OFF | 4004, then 4002 on the bus | Supply of the FIS board |
+| **PC shows HT off, picture or load current still there** | [FIS alone restarted](#pc-shows-ht-off-but-ht-may-be-on) | Start the PC software again, HT ON, 3 s, HT OFF | 4004, then 4002 on the bus | Supply of the FIS board |
 | "FILAMENT ABNORMAL." | Emission above 150 µA | TP7, TP6, TP3 | Below 7.9 V, bias as above | Wehnelt, centring, leakage |
 | **Filament slider has no effect** | [Stuck filament test](#filament-setting-is-ignored) | 81xx on the bus after moving it | Within 0.1 s | None: reset. No part is broken |
 | No picture, no message, load current 0 at low kV | [Broken filament not reported](#a-broken-filament-is-not-reported) | LD3 | On | Filament |
@@ -172,7 +174,14 @@ Go down [this list](README.md#how-to-switch-ht-off-and-what-protects-you-if-that
 
 **This happens when the FIS board alone restarts while HT is on.** FIS forgets everything, and this board reports HT only when it changes. A restart of the PC does not correct the display. *[E: [whole microscope](../../../Communication/virtual-microscope/README.md), `fis_restarts`]*
 
-**Press HT ON, wait 3 s, then HT OFF.** With HT already on, HT ON only makes the board answer 4004, so the display is right again, and HT OFF then really switches it off. *[E: `on_twice`; whole microscope, `fis_and_pc`]* The test called the PC library directly. The button itself also needs the display "vacuum ready", which FIS may have forgotten too *[I]*. **If the button does nothing, turn the key switch to START.**
+1. The main window has closed with "Disconnected!!". **Start the PC software again.** HT stays on during this, and [the kV may change](#pc-froze-while-ht-was-on).
+2. The button shows blue, "HT Ready", although HT is on. **Press it once.** The display changes to on. The board only answers 4004, and nothing changes at the gun.
+3. Wait 3 s. If the software has just started, wait 10 s, because it also sets the filament.
+4. **Press it again.** This HT OFF is real.
+
+*[E: JEOL's 5.26 programs on the simulated microscope, FIS without power for 6 s; `on_twice`; the waiting times are for the [filament fault](#filament-stays-at-maximum-after-ht-off)]* A shorter FIS reset and software 4.04 were not tried.
+
+**If that does not work, turn the key switch to START.** By the drawings it resets this board, which switches HT off. *[S: 6, 15; E: restart of this board; the key itself was not tested]* The PC may still show HT on, and the board is back at 30 kV: [restart the PC software](2-operation.md#if-only-this-board-restarts) before the next HT ON.
 
 ### PC froze while HT was on
 

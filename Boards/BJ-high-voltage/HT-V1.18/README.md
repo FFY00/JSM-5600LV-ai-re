@@ -13,7 +13,9 @@ How the high tension (HT) supply is controlled: accelerating voltage, filament, 
 >
 > The checks in [3-troubleshooting.md](3-troubleshooting.md) use the low voltage BJ board, its LEDs and the messages. Even there, BJ sits next to the high voltage boards.
 
-## Read this first: after HT OFF, the filament command can stay at maximum
+<a id="read-this-first-the-filament-can-stay-at-full-heat-after-ht-off"></a>
+
+## Read this first: treat the filament as hot after HT OFF
 
 **A firmware fault.** If HT goes off while the filament setting is still going down, the filament output jumps to its maximum within 10 ms **and stays there with HT off**. With HT off the filament should still get no power, because its supply needs the detector supply. *[S: 11, 14; I]* **At the next HT ON it gets full power at once,** for up to about 2.5 s with tungsten. Until someone has checked this on a machine, treat the filament as hot after HT OFF.
 

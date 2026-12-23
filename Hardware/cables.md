@@ -128,7 +128,7 @@ A-15 to CD2, A-16 to NM8, A-17 to FH5, FH15 to BJ15, BJ14 to FP4. See [resets](p
 | V5 | 5 / 4 | GN / YW | F±2 6 / 5 |
 | V8 | 3 / 2 | OE / RD | F±2 2 / 1. The V8 capacitor (C1 on sheet 43), 22,000 µF, hangs on F±6 |
 
-Each valve has a diode 4007 across it on the valve side. Measured one way round an ohmmeter shows the diode, so measure both ways and take the higher reading as the coil. *[S: 43; I]*
+Each valve has a diode 4007 across it, in the cable **on the FH side** of joints F∓1 and F±2. At plug FH13 an ohmmeter sees coil and diode together, so measure both ways and take the higher reading as the coil. With the joint open, its valve half shows the coil alone. For V8 the capacitor is on the FH side too: [how to measure](../Boards/FP-low-vacuum/unit-wiring.md#measure-the-coil-and-the-capacitor). *[S: 43; I]*
 
 ## Expected plug check after transport
 

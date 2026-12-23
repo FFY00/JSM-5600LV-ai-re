@@ -78,7 +78,7 @@ CD1 (external input) or EOS → line B7 of CD6 → CE9 → gun alignment on CE j
 | Gauge PI1 | FH1 | FH TP3, higher is better |
 | Limits | FH VR1, VR2 | TP1, TP2 |
 | Valve command | FH U16 | |
-| Valve current | FH, across the 2.2 Ω resistor of that valve | LED of the valve |
+| Valve current | FH, across the 2.2 Ω resistor of that valve. **V3 and VV2 have none** | LED of the valve. For V3 and VV2 it shows the voltage at the driver, not the current *[S: 45, 46]* |
 | Valve moved | Position switches of V4 and VV1 only | LEDs V4, VV1 |
 
 Pages: [vacuum hardware](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md), [low vacuum unit](../Boards/FP-low-vacuum/unit-wiring.md).

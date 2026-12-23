@@ -75,6 +75,8 @@ Fault 06 needs F821 = 2 ("was ready and fell"). That value is set only when a 0.
 
 ## RS485 bus
 
+The full reference for all boards is [the bus between the boards](../../../Communication/inter-board-bus/README.md).
+
 9600 baud, 8N1. The bus passes a token using control bytes from F0 up.
 
 | Address | Board | Source |
@@ -89,9 +91,9 @@ Fault 06 needs F821 = 2 ("was ready and fell"). That value is set only when a 0.
 
 - **Frames from FIS have an extra `00` between `F1` and the length** *(FIS V1.32 analysis)*. EVAC skips it, because it ignores zero bytes before the length. It is not part of the checksum. *[F: 84FC; E: a version request gets the same answer with and without the `00`]*
 - **Frames from EVAC have no `00` there.** For example `F1 02 63 00 9B`. *[F: 82AC–8328; E]*
-- Extra `00` bytes can follow a frame, because EVAC uses them for timing.
+- An extra `00` comes before each frame, because EVAC uses such bytes for timing. *[E: [simulated bus](../../../Communication/inter-board-bus/2-protocol.md#extra-bytes)]*
 
-**The master needs its boards.** According to the FIS V1.32 analysis, FIS starts the bus only after 22, 24, 21 and 25 have answered, in that order. If an optional board such as LV (31) was found once and then stops answering, the whole bus stops until FIS is reset. This was read in the FIS firmware (F8046, F83DA) and cannot be checked from the EVAC side. EVAC itself keeps pumping without the bus, unless S2-3 is ON.
+**The master needs its boards.** According to the FIS V1.32 analysis, FIS starts the bus only after 22, 24, 21 and 25 have answered, in that order. If an optional board such as LV (31) was found once and then stops answering, the whole bus stops until that board returns or FIS is reset. *[F: FIS F8046, F83DA; E: [`optional_dies`](../../../Communication/inter-board-bus/listings/scenarios.txt)]* EVAC itself keeps pumping without the bus, unless S2-3 is ON.
 
 | Received by EVAC | Meaning |
 |---|---|

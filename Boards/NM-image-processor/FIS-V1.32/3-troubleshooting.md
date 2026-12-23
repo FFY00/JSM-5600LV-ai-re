@@ -22,7 +22,9 @@
 
 FIS needs EOS, HT, AUTO and EVAC. If one is missing, it repeats its search forever. *[E: `missing_*`]*
 
-**What you need:** a USB to RS485 adapter and a terminal program that shows hexadecimal. Set 9600 baud, 8 data bits, no parity, 1 stop bit. Connect it to pins 2 and 3 of NM6 or NM7, in parallel with the cable. **Only listen, do not send.** If you see nonsense, swap the two wires.
+**What you need:** a USB to RS485 adapter and a terminal program that shows hexadecimal. Set 9600 baud, 8 data bits, no parity, 1 stop bit. Connect it to pins 2 and 3 of NM6 or NM7, in parallel with the cable. **Only listen, do not send.** Pin 2 is A (D+), pin 3 is B (D−). If you see nonsense, swap the two wires. More on this and a decoder: [bus fault finding](../../../Communication/inter-board-bus/5-troubleshooting.md).
+
+**The real bus has extra `00` bytes** between these, for example `FA 00 FB 22 00`. They are left out here. *[E: [simulated bus](../../../Communication/inter-board-bus/2-protocol.md#extra-bytes)]*
 
 | What repeats | Missing board |
 |---|---|
@@ -30,7 +32,7 @@ FIS needs EOS, HT, AUTO and EVAC. If one is missing, it repeats its search forev
 | `FA FB 22 22 FB 24` | **HT** (BJ board) |
 | `FA FB 22 22 FB 24 24 FB 21` | **AUTO** (CD board, V50 processor) |
 | `FA FB 22 22 FB 24 24 FB 21 21 FB 25` | **EVAC** (FH board) |
-| `... FB 25 25 FB 31`, then `FA` | **LV** (FP board). It worked earlier and then stopped. Reset FIS to run without it |
+| `... FB 25 25 FB 31`, then `FA` | **LV** (FP board). It worked earlier and then stopped. The bus runs again when it returns. To run without it, reset FIS |
 | `25 21 24 22 20` over and over | None. **The bus is running** |
 | `31 25 21 24 22 20` over and over | None, and LV is present |
 | Nothing at all | FIS is not sending. See [below](#fis-does-not-start) |

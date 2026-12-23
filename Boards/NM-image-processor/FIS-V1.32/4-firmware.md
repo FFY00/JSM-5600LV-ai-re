@@ -59,6 +59,8 @@ What each mode looks like is in the [NP line table notes](../../NP-image-memory/
 
 ## RS485 bus
 
+The full reference for all boards is [the bus between the boards](../../../Communication/inter-board-bus/README.md).
+
 9600 baud, 8N1. FIS is address 20 and the master.
 
 | Address | Board | Needed to start |
@@ -80,7 +82,7 @@ What each mode looks like is in the [NP line table notes](../../NP-image-memory/
 |---|---|
 | F1 | A message follows |
 | F9 | Message refused, checksum wrong |
-| FA | Reset the bus |
+| FA | Reset the bus. Any board can send it |
 | FB | Search, followed by an address |
 | FD | Address list follows |
 | FE | End of the list, bus runs |
@@ -92,7 +94,7 @@ What each mode looks like is in the [NP line table notes](../../NP-image-memory/
 
 *[F: F8046 sends, F83DA receives, F8A78 takes messages out, F7F4A queues them]*
 
-**A refused message (`F9`) is sent again.** FIS repeats it at once. HT V1.18 and V1.21 give up the turn and repeat it at their next turn. *[E: `damaged_frame`; [h8_refused.py](tools/h8_refused.py) with the real HT programs]*
+**A refused message (`F9`) is sent again.** FIS repeats it at once. HT V1.18 and V1.21 give up the turn and repeat it at their next turn. **If several boards refuse at once,** the `F9` bytes collide. FIS still repeats, the H8 boards (EOS, HT, EVAC, LV, ACU) do not, and [the message is lost](../../../Communication/inter-board-bus/2-protocol.md#refusals). *[E: `damaged_frame`; [h8_refused.py](tools/h8_refused.py) with the real HT programs]*
 
 **`F0` and `FC` never appear on the bus.** They are values of the driver's state variable (`bus_state`): F0 = message sent, waiting for a refusal, FC = give the turn to the next board. In that state the older HT program does not start its transmitter again, but this does no harm, because the transmitter is still running as a clock. *[F: F8046, F83DA; E: `h8_refused.py`]* The programs of the other boards have the same code. It was not run for them.
 

@@ -52,7 +52,7 @@ The full list is in [tools/symbols.txt](tools/symbols.txt).
 
 ## RS485 messages
 
-Bus address 32. The frame is described in the [EVAC reference](../../FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus). Data frames carry no address, so every board sees every message. Values are hexadecimal. "+ n" is a 16-bit value after the message.
+Bus address 32. The [bus reference](../../../Communication/inter-board-bus/README.md) covers all boards. The frame is described in the [EVAC reference](../../FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus). Data frames carry no address, so every board sees every message. Values are hexadecimal. "+ n" is a 16-bit value after the message.
 
 | Received | From | Meaning |
 |---|---|---|

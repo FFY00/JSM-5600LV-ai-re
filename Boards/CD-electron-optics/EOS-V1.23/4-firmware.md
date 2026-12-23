@@ -28,6 +28,8 @@ H8/338, 48 KB ROM. Code is at 0000–93BD, tables at 93BE–9AED, and the rest i
 | F1 *length data checksum* | A message. Length + data + checksum = 0 (mod 256) |
 | F9 | Message was bad, send it again |
 
+More: [the bus between the boards](../../../Communication/inter-board-bus/README.md).
+
 - A 00 at the start of a byte group is ignored. The FIS CPU sends F1 00 *length*, and EOS accepts it. *[F: 1764; E: all]*
 - Messages have no destination address. Every node sees every message.
 - No answer means the message was accepted.

@@ -30,7 +30,7 @@ During a line scan only F2F62 runs. **Automatic functions run inside step 1,** s
 
 ## RS485
 
-9600 baud, 8N1, board address **21**. A frame is `F1`, length, data, checksum. Words are sent high byte first. The frames are the same as in [HT](../../BJ-high-voltage/HT-V1.18/4-firmware.md#rs485) and EVAC. The queues hold 128 bytes each way. *[F: FA0C2, F952C, F99B8; E: `hung_blocks_bus`]*
+9600 baud, 8N1, board address **21**. A frame is `F1`, length, data, checksum. Words are sent high byte first. The frames are the same as in [HT](../../BJ-high-voltage/HT-V1.18/4-firmware.md#rs485) and EVAC. The [bus reference](../../../Communication/inter-board-bus/README.md) covers the turns, errors and all other boards. The queues hold 128 bytes each way. *[F: FA0C2, F952C, F99B8; E: `hung_blocks_bus`]*
 
 ### Received: commands
 

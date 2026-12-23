@@ -70,7 +70,7 @@ Code 0 to 26 = 30 to 4 kV in steps of 1: kV = 30 − code. Code 27 to 52 = 3.0 t
 
 9600 baud, 8N1. HT is address **24**. *[F: 19E8]* Data frame: `F1`, length, data, checksum. Length to checksum add up to 0. Frames carry no destination, so every board hears every frame.
 
-HT may send when it receives its own address byte. It sends one frame, waits about 13 ms, then passes the turn on by sending the address of the next board. A receiver that finds a bad checksum, or has no room, sends `F9` and the frame is repeated. *[F: 12CC, 15C0, 171E–173E; E]* After its turn, HT needs about 3 ms before it listens again.
+HT may send when it receives its own address byte. It sends one frame, waits about 13 ms, then passes the turn on by sending the address of the next board. A receiver that finds a bad checksum, or has no room, sends `F9` and the frame is repeated at HT's next turn. If several boards refuse at once, their answers collide and [the frame is lost](../../../Communication/inter-board-bus/2-protocol.md#refusals). *[F: 12CC, 15C0, 171E–173E; E]* After its turn, HT needs about 3 ms before it listens again.
 
 Log-in, as used in the emulator: `FA FB 24 FD 20 24 FE`, with HT answering its own address. *[E]*
 

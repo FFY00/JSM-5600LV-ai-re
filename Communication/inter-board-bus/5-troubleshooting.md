@@ -1,0 +1,119 @@
+# Bus fault finding
+
+> - **Only the small bus connectors and LEDs are used here.** The bus boards sit next to high voltage. On the BJ board read the [warning](../../Boards/BJ-high-voltage/HT-V1.18/1-hardware.md#dangerous-points-do-not-touch-do-not-probe) first, and prefer the connectors on FH, CD or FP.
+> - **Plug and unplug with the power off.**
+> - **Only listen. Never send.**
+
+## Symptoms
+
+| Symptom | Likely cause | Go to |
+|---|---|---|
+| Nothing responds to the PC, though the vacuum system may still run | The bus does not start. EVAC keeps pumping without it | [Find the missing board](#find-the-missing-board) |
+| Everything stops responding after working for a while | A board dropped out, or AUTO hangs | [What you see](#what-each-failure-looks-like) |
+| Everything stops for about 3 s, then works | One board restarted. Check its supply and reset | [What you see](#what-each-failure-looks-like) |
+| Only one board does not respond | Its own fault, not the bus. If it were missing, all would stop | The page of [that board](../../Boards) |
+| Low vacuum or ACU functions missing, the rest works | That board was not found at start-up | Check it, then reset FIS |
+| A single command had no effect | "Busy" from FIS, a refused value, or a lost message | [PC link](../pc-to-hardware/4-troubleshooting.md), [refusals](2-protocol.md#refusals) |
+| Bus is fine, PC still gets nothing | FIS or the PC link | [PC link](../pc-to-hardware/4-troubleshooting.md) |
+
+**Without an adapter:** look at the LEDs on FH (LD4), CD (LD2) and the FIS board (LD1, LD2). They only show that somebody sends. A bus that searches for a missing board flickers too. *[S: 21, 44, 49; I]*
+
+## Listen to the bus
+
+**You need** a USB to RS485 adapter, best an isolated one.
+
+1. **Remove its terminator** (120 Ω, often a jumper) and pull-up resistors, if you can. The bus has its own.
+2. **If the adapter has a "send enable" pin, tie it to "receive".** If not, never type in the terminal window.
+3. Power off. Connect in parallel with the cable:
+
+   | Adapter | Bus connector |
+   |---|---|
+   | A, D+ | Pin 2 |
+   | B, D− | Pin 3 |
+   | GND | Pin 1 |
+
+   Good places: **FP7** (free socket on the FP board), **AT3** (free, on the AT board), **CD4** when no AT board is fitted. No cable has to be removed there.
+4. Start recording, then switch on.
+
+```bash
+python3 busdecode.py --listen /dev/ttyUSB0 --save bus.bin
+```
+
+Run it in [`Tools`](../../Tools). It needs `pyserial` and never sends. A terminal program with a hexadecimal view works too: 9600 baud, 8 data bits, no parity, 1 stop bit. Decode its file later with `busdecode.py --bin FILE`.
+
+**Only nonsense?** Swap A and B. **Nonsense only in the first 6 s** is normal, several boards send `FA` at the same time.
+
+**A healthy start looks like this:**
+
+```
+     5.095  log-in wanted (FA), 11 times in 0.55 s
+     5.650  search in 1.70 s: 99 questions, last FB 7F. Answered: 22 EOS, 24 HT, 21 AUTO, 25 EVAC, 31 LV, 32 OPTION
+     7.364  log-in finished: FIS, EOS, HT, AUTO, EVAC, LV, OPTION
+     7.448  turns: 32 31
+     7.456  LV    sends 7107 0007  chamber pressure
+```
+
+*From the [sample recording](listings/sample-capture.txt), made by the simulation.* The whole start-up list is in [scenarios.txt](listings/scenarios.txt) under `messages_terminus` and `start_filipe`.
+
+**The adapter has been tried only on simulated data.** It adds a small load to the line. That is normally harmless. *[I]*
+
+## Find the missing board
+
+Zeros left out. Look at what repeats. *[E: `missing_*`, `optional_dies`]*
+
+| Repeats | Every | Missing |
+|---|---|---|
+| `FA FB 22` | 23 ms | **EOS** (CD board) |
+| `FA FB 22 22 FB 24` | 33 ms | **HT** (BJ board) |
+| `FA FB 22 22 FB 24 24 FB 21` | 44 ms | **AUTO** (CD board) |
+| `FA FB 22 22 FB 24 24 FB 21 21 FB 25` | 54 ms | **EVAC** (FH board) |
+| `... FB 25 25 FB 31` | 65 ms | **LV** (FP board), found earlier and now gone |
+| Only `FA`, in two groups, never `FB` | 60 ms | **FIS**, or its cable |
+| `25 21 24 22 20`, also with 31 or 32 in front | 27–38 ms | None, **the bus runs** |
+| Nothing at all | | All boards without supply, line shorted, or adapter wrong |
+
+**Rule: the last address after `FB` does not answer.**
+
+**A broken cable can look like a missing board.** Everything behind the break is gone, and only the first missing board in the order 22, 24, 21, 25 is shown:
+
+| Shown as missing | Cable to check, besides the board |
+|---|---|
+| EOS | NM6 to CD3 |
+| HT | FH7 to BJ12, and NM7 to FH6 |
+
+To tell the two HT cables apart, listen on FH7. If you see `FB 22` there, NM7 to FH6 is good.
+
+*[I, from the [cable plan](1-wiring.md#cables)]*
+
+Then check that board: supply, reset, processor, and at last its driver chip ADM485.
+
+## What each failure looks like
+
+| Failure | On the bus | Recovers? |
+|---|---|---|
+| EOS, HT, AUTO or EVAC missing at start | Search repeats for ever | When the board answers |
+| Optional board missing at start | Nothing special. It is not in the list | Works without it |
+| Optional board dies later | Its address 3 times, then up to 9 short log-ins `FA 20 22 ...` in 1 s, then the search repeats | When it returns, or after a FIS reset |
+| A board restarts | The same, then a full search. 2.7 s for EVAC | By itself |
+| FIS restarts | `20` ten times, then only `FA` for about 5 s, then a normal start | By itself |
+| FIS dead or unplugged | Only `FA`, never `FB` | No |
+| AUTO program hangs | One message and `F9`, over and over, every 15 ms | No. Reset the CD board |
+| Message damaged for one board | One `F9`, then the message again | By itself |
+| Message damaged for all, sent by FIS or AUTO | Garbage instead of `F9`, the message again at once | By itself |
+| Message damaged for all, sent by an H8 board | Garbage, then the next turn | **The message is lost** |
+| Message too long for a board | Nothing | That board ignores it |
+
+*[E: scenarios of the same kind in [scenarios.txt](listings/scenarios.txt)]*
+
+**A driver chip that stays on** holds the line at one level, and nothing gets through. This was not simulated. To find it, unplug boards one after another with the power off, starting at the far ends, and look at the line each time. With a required board unplugged the bus will not run, but clean `FA` and `FB` bytes show that the line is free again. *[I]*
+
+## Check the line
+
+Power off for resistance, on for voltage. The voltages are expected values, nobody has measured them. *[I, from S: 12, 15, 49]*
+
+| Measure | Expected |
+|---|---|
+| Pin 2 to pin 3, power off | About 150 Ω with the terminator plug, several kΩ without |
+| Pin 2 or pin 3 to pin 1, power off | No short |
+| Pin 2 to pin 3, bus quiet | Pin 2 higher, at least 0.2 V |
+| Pin 2 to pin 3, oscilloscope | About ±1.5 to ±5 V when somebody sends |

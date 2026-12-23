@@ -493,3 +493,14 @@ later:
   14.9301  a:FA a:00
   14.9896  h:00! ehv:FA
 
+## front_panel - VENT is pressed on the EVAC panel while the PC is off, then EVAC.
+    12.003  quiet: 9242 turns in 49.77 s, order 22 20 31 25 21 24 (45 stray bytes)
+    61.778  EVAC  sends 6303  vacuum: EVAC
+    61.800  quiet: 2427 turns in 13.20 s, order 21 24 22 20 31 25 (3 stray bytes)
+VENT pressed at 75.00 s
+    75.005  quiet: 184 turns in 1.01 s, order 22 20 31 25 21 24
+    76.017  EVAC  sends 4304  vent accepted
+    76.040  quiet: 969 turns in 5.23 s, order 21 24 22 20 31 25 (7 stray bytes)
+    81.271  EVAC  sends 6305  vacuum: VENT
+    81.294  quiet: 1319 turns in 7.20 s, order 21 24 22 20 31 25 (1 stray bytes)
+

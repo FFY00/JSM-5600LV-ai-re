@@ -17,7 +17,7 @@ Addresses are ROM addresses in `Output/Firmware/FFY00/FP/LV-FP-U9-V1.07-PS00015.
 
 ## RS485 messages
 
-Bus address 31. The driver is of the same family as [EVAC's](../../FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus). Data frames have no destination, so every board hears every message. Numbers are hex. The second word is a 16-bit parameter unless one byte is shown.
+Bus address 31. The [bus reference](../../../Communication/inter-board-bus/README.md) covers all boards. The driver is of the same family as [EVAC's](../../FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus). Data frames have no destination, so every board hears every message. Numbers are hex. The second word is a 16-bit parameter unless one byte is shown.
 
 ### Received
 

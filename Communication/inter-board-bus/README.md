@@ -1,0 +1,88 @@
+# The bus between the boards
+
+The circuit boards of the microscope talk over one shared RS485 line. This is the single reference for it: wiring, the way boards take turns, every known message, version differences and fault finding.
+
+**The microscope does not respond, or one board seems to stop all others? Go to [5-troubleshooting.md](5-troubleshooting.md).**
+
+> ## ⚠ Listen only
+>
+> A single wrong byte can stop the bus, and some messages switch on the high voltage or open the vacuum system. **Never send on this bus on a running microscope.** Connecting an adapter: [listen to the bus](5-troubleshooting.md#listen-to-the-bus).
+
+| File | Contents |
+|---|---|
+| [1-wiring.md](1-wiring.md) | Cables, pins, polarity, terminator, LEDs |
+| [2-protocol.md](2-protocol.md) | Addresses, turns, log-in, message format, errors, timing |
+| [3-messages.md](3-messages.md) | Every message: who sends it, who acts on it, value, answer |
+| [4-versions.md](4-versions.md) | Differences between firmware versions, terminus' set and Filipe's set |
+| [5-troubleshooting.md](5-troubleshooting.md) | What each failure looks like, and how to listen |
+| [listings/](listings/) | Results of the simulations and a sample recording |
+| [tools/](tools/) | The simulated bus. The decoder is [`Tools/busdecode.py`](../../Tools/busdecode.py) |
+
+## In short
+
+- **It is a token bus.** One board at a time has the turn, may send one message, and then names the next board. The master is the FIS processor. It decides the order at start-up.
+- **9600 baud, 8N1**, two wires, all boards in parallel.
+- **Messages have no destination.** Every board hears every message and picks out what it knows.
+- **A quiet round takes about 27 ms with 5 boards** and 38 ms with 7. *[E: `round_time`]*
+
+| Address (hex) | Board | Must be present? |
+|---|---|---|
+| 20 | **FIS**, the master | Yes |
+| 21 | AUTO, automatic functions (CD board) | Yes |
+| 22 | EOS, electron optics (CD board) | Yes |
+| 24 | HT, high voltage (BJ board) | Yes |
+| 25 | EVAC, vacuum (FH board) | Yes |
+| 31 | LV, low vacuum (FP board) | No |
+| 32 | OPTION, the ACU (AT board) | No |
+| 23, 30, 33 | PANEL, PRD, LBG. No firmware known *[I: that these names belong to these addresses]* | No |
+
+**The operation panel (OKB, HJ board) is not on this bus.** It has its own RS-232 cable to the PC.
+
+**The FIS processor is on the NM board in terminus' microscope and on the NP board in Filipe's.** See [versions](4-versions.md).
+
+## Key findings
+
+1. **One missing board stops everything.** Without EOS, HT, AUTO or EVAC the bus never starts. *[F: F1FD3; E: `missing_*`]*
+2. **An optional board that dies later also stops everything**, until it comes back or FIS is reset. *[E: `optional_dies`]*
+3. **The bus shows which board is missing.** The last address after `FB` before the pattern repeats. See the [table](5-troubleshooting.md#find-the-missing-board).
+4. **A message damaged for all boards is lost without a trace if an H8 board (EOS, HT, EVAC, LV, ACU) sent it.** Their refusals collide, and those programs ignore a garbled refusal. FIS repeats its own. In the simulation 60 of 60 messages from EOS, HT and EVAC were lost, 12 of 12 from FIS were repeated. *[F: HT V1.18 1340–13A6, FIS F840D–F842B; E: `repeats_*`]* How often a message is damaged on a real cable is not known.
+5. **A hung AUTO processor blocks the bus.** It keeps answering, but refuses every message after about 40. FIS then repeats the same message for ever. *[E: `hung_auto`]*
+6. **A long message is skipped by boards with a small buffer, without a refusal.** EVAC takes 4 bytes at most. *[F: 8860; E: `long_message`]*
+7. **JEOL's + and − are the opposite of the usual A and B.** Pin 2 is A, pin 3 is B. *[S: 15, 19, 21, 44, 59, 62]*
+
+## How far to trust each statement
+
+| Mark | Meaning |
+|---|---|
+| **F: address** | Proven. Read in the firmware at that address |
+| **S: sheet** | Proven. On that sheet of the schematics (PDF page = sheet + 3) |
+| **E: scenario** | Tested. The real firmwares did this together on a [simulated wire](tools/cobus.py). Results in [scenarios.txt](listings/scenarios.txt) |
+| **P** | Seen on a photo of terminus' boards |
+| **D** | From the PC program |
+| **I** | Inferred. Likely, but not proven |
+
+**Nothing here has been measured on a microscope.** The simulation runs the real programs of up to seven boards, but the wire is ideal: no reflections, no noise, and if two drivers fight, the 0 wins. The speed of the two V50 processors is approximate, so times can be off by some percent.
+
+**What was compared:** FIS V1.32, AUTO V1.24, EOS V1.23 and V1.34, HT V1.18 and V1.21, EVAC V2.01, LV V1.04 and V1.07, ACU V1.08. EVAC V2.07 only as far as its [incomplete dump](4-versions.md#evac-v207) allows.
+
+## Open questions
+
+| Question | What settles it |
+|---|---|
+| Do FIS V3.14 and AUTO V2.05 in Filipe's machine run the bus the same way? | Dumps of NP U20, U21 and CD U22, U23, or a recording |
+| Where is the terminator when an LV board is fitted? | Look for a resistor on the plugs of FP6 and FP7. Power off, measure pin 2 to pin 3 |
+| How often are messages refused in practice? | Count `F9` in a long recording |
+| Which board is not needed at 23, 30 and 33? | A recording from a machine with that option |
+
+## Run the simulation
+
+Needs Python 3 with `unicorn`, and `gcc`. Run from the `tools` folder.
+
+```bash
+python3 scenarios.py
+```
+```bash
+python3 probe.py EVAC201
+```
+
+`scenarios.py` plays all situations, `scenarios.py request` only one. `probe.py` sends all 65,536 possible first words to one board and lists the reactions. `check_messages.py ../listings/probe` compares those with [messages.tsv](messages.tsv).

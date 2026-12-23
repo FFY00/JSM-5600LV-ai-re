@@ -42,7 +42,7 @@ Note 886 in our words:
 | Setting the pressure | Automatic, by a processor | LV board FP | Yes |
 | Orifice | **Separate** from the lens aperture, unlike the JSM-5200LV | 400 or 800 µm, screwed into the lens | Yes. A dirty aperture can be changed without touching the orifice |
 | Backscatter detector | One detector, three pictures: relief, composition, shadow | [Detector pages](../Hardware/options.md) | Yes |
-| Resolution | 5.0 nm in LV, 3.5 nm in high vacuum | Same in the lists below | Yes |
+| Resolution | 5.0 nm in LV, 3.5 nm in high vacuum | [4.5 nm in LV](#resolution-in-low-vacuum) from 2001 | High vacuum yes |
 | Below 10 kV | LV also works there | Manual advises 10 to 20 kV | No conflict |
 
 Its pollen example still charges at 13 Pa and no longer at 60 Pa.

@@ -164,7 +164,7 @@ The PC side sends these after start-up. EOS keeps them only in RAM. *[F: 5168, 4
 | H and V size and position of the raster | 6 scan modes × 4 | 800 |
 | Stigmator table | 8 × 7 pairs | 800 |
 | Autofocus coil alignment | 3 × 3 pairs | 80 |
-| Objective zero, F7C4 | 1 | See 6AD8 |
+| Objective zero, F7C4 | 1 | 0 |
 
 The PC sets the focus to 1638 + `OFFSET` (ADJUST.INI, `[OLWD]`) and then sends 1E04 ([formula](../EOS-V1.34/6-formulas-and-voltages.md#the-zero-point-comes-from-the-pc)). Objective zero is taken from the current focus by 1E04, but only if the coarse DAC is between 1720 and 1844 (decimal). Outside that range the command is ignored without any reply. *[F: 6AD8]*
 

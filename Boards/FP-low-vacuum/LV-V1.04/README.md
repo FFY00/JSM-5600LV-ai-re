@@ -23,7 +23,7 @@ For valves, pumps and pump-down, see [EVAC V2.01](../../FH-vacuum/EVAC-V2.01/REA
 2. **EVAC does not detect this board, and this side confirms it.** At start-up the board sends one message, 7186 (needle position), besides pressure readings. EVAC has no code for either. DIP switch S2-1 on FH is what enables LV. *[F: LV 1FE2, 2ED4; EVAC 6C74–7106]*
 3. **The link is only RS485 messages.** EVAC announces LV mode (4404) or HV mode (4402). The LV board can ask EVAC to close or open air inlet VV2 (7104). *[F: LV 1AA6, 1AD8, 2202; EVAC 70BC]*
 4. **If this board is dead, EVAC still enters LV mode, opens VV2 and raises no fault.** The needle stays where it was, so the pressure is not controlled. *[E: `board_dead`]*
-5. **The two boards can disagree about LV mode.** If the PC asks for LV while the machine is already in LV, EVAC answers 4402. This board takes that as "HV" and stops controlling, while the machine stays in LV. A status request (63FF) to EVAC repairs it. *[F: EVAC 1712–172C, LV 1AD8; E: `repeat_lv`]* Whether the PC ever does this is unknown.
+5. **The two boards can disagree about LV mode.** If the PC asks for LV while the machine is already in LV, EVAC answers 4402. This board takes that as "HV" and stops controlling, while the machine stays in LV. A status request (63FF) to EVAC repairs it. *[F: EVAC 1712–172C, LV 1AD8; E: `repeat_lv`]* PC software 5.26 always asks for the opposite of the mode it sees, but it [can repeat a request](../../../Communication/pc-to-hardware/3-running.md#low-vacuum-requests). *[D]* The software of this machine may differ.
 6. **The gauge cannot read below 7 Pa.** A display of "1 Pa" only means VV2 is closed and the gauge is at its lower end. *[F: table 3ADE, 2EA2–2EB6]*
 7. **LD1 on means the motor is disconnected.** That is normal for the first 6 to 36 s after power-on. Later, it is a fault. *[S: 60; F: 1EFA, 200A; E: `start`, `start_between`]*
 8. **Learned needle positions are kept in RAM only.** They are lost at every reset unless the PC writes them back. *[F: 0132–013A, 342A]*
@@ -33,6 +33,7 @@ For valves, pumps and pump-down, see [EVAC V2.01](../../FH-vacuum/EVAC-V2.01/REA
 | Mark | Meaning |
 |---|---|
 | **F: address** | Proven. Read in the firmware. LV addresses unless marked EVAC |
+| **D: address** | Proven. Read in the PC software 5.26 at that address, program `SEM32.DLL` or `Jsm5000.exe`. The software of a given machine can differ |
 | **S: sheet** | Proven. Drawn on that schematic sheet (PDF page = sheet + 3) |
 | **E: scenario** | Tested. The real firmware did this in the emulator. Needle speed and chamber behaviour are invented |
 | **C** | Calculated from component values on sheet 60. Good to a few percent at best |
@@ -59,13 +60,12 @@ Part numbers: EOS PS00011, EVAC PS00009, HT PS00010, LV PS00015, ACU PS00021.
 
 | Question | What settles it |
 |---|---|
-| Does the PC send a second LV request, or a status request during the change to LV? Both upset this board | Record RS485 while switching to LV. Look for 4402 from EVAC while the machine goes to, or is in, LV |
+| Does a second LV request happen in practice? Software 5.26 can repeat one, but sends no status request during the change ([details](../../../Communication/pc-to-hardware/3-running.md#low-vacuum-requests)). Both upset this board | Record RS485 while switching to LV. Look for 4402 from EVAC while the machine goes to, or is in, LV |
 | Are TP3 and TP2 as calculated? | Record both at several displayed pressures ([table](3-troubleshooting.md#baseline-to-record)) |
 | How far is the ROM pressure table from the truth? | Compare the display with a reference gauge on the chamber |
 | Is TP1 set above 4.7 V? If not, high pressures with the 400 µm orifice trip the motor cut-off | Measure TP1 |
 | Does start-up sometimes miss the needle and drive it to 0? By calculation about 1 position in 8 can be missed | Note how long LD1 stays on at each power-on. About 35 s, with the needle not near 255, means a miss |
 | What happens mechanically with the FP1 plug off? By calculation the motor is driven with no cut-off | Do not test. Check the end stops or a slip clutch on VV6 by eye |
-| Does the PC save the learned table? | Record RS485 at PC start and look for 7140 or 7141 |
 | Do the 5600 PC messages match? The text comes from the manual and the 5610 program | Compare with a real message and a bus recording |
 
 ## How this was checked

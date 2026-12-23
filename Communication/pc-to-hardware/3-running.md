@@ -10,13 +10,42 @@ All bytes are hexadecimal. Marks are explained in the [README](README.md#how-far
 4. **Size and model:** `CC 80`, `CC 81`. Model 5600 is `15 E0`, 5500 `15 7C`. V3.14 takes it from [switch S1](1-links.md#switch-s1-on-the-np-board). V1.32 does not know this command and answers with the table size instead. An unknown model is treated as a 5600, without a message. *[D: 10029990; E: `replay.py`]*
 5. **`02`:** if FIS was restarted, the vacuum state is asked again.
 6. **State and settings,** about 330 commands in the order of the [start-up list](listings/start-up-5.26.txt): vacuum state, beam on, backscatter table, scan speed, mains frequency, photo text, gun bias, stigmator and focus tables, filament 0, gun alignment, focus, magnification, contrast, kV.
-   - **If EVAC reports a low vacuum machine,** the LV table follows: 50 `71 40` messages, 20 ms apart, from `adjust.ini`. **A missing line is sent as 0,** so a new installation without the old `adjust.ini` overwrites the table in the LV board with zeros. *[D: 10013A50, 1001404B]* A real table from a JSM-5600 is in the [floppy notes](../../Software/JSM-5600-floppies/README.md#lv-table).
+   - **If EVAC reports a low vacuum machine,** the LV table follows: 50 `71 40` messages, 20 ms apart, from `adjust.ini`. **A missing line is sent as 0,** so a new installation without the old `adjust.ini` overwrites the table in the LV board with zeros. *[D: 10013A50, 1001404B]* That is the same as after a reset of the LV board: it uses its built-in table until it has learned new positions. *[F: LV V1.07, 3270, 2E6C; I]* A real table from a JSM-5600 is in the [floppy notes](../../Software/JSM-5600-floppies/README.md#lv-table).
 7. **Versions:** `6F aa`, then `DE nn`, for ten boards. Up to 16 tries of 0.1 s for each, so **every missing board adds about 1.6 s**. A missing version stops nothing. *[D: 10029990]*
 8. The program starts reading values, opens port 22301, and starts the panel and stage programs if they are switched on in `semmgr.ini`. *[D: SEMMGR32 408122]*
 
 **No version is compared with anything.** *[D: 10029990]*
 
 HT ON, EVAC and VENT are not among the start-up commands. *[E: start-up list]*
+
+**The kV is always sent,** from `seminfo.ini`, line `ACCV`, before the main window with the HT button opens. *[D: 1002F569, 1001012B; E: start-up list, line 331]* So the first HT ON of a session never uses the HT board's own value of 30 kV, unless the message was given up. If only the HT board restarts later, nothing sends the kV again. *[I]*
+
+**At a normal exit** the software switches HT off if it is on, and saves the LV needle table in `adjust.ini`. *[D: Jsm5000 476425, 476562; 10029B51, 10013BB7]* After a crash or power cut, needle positions learned since the last exit are lost.
+
+### When the PC switches HT
+
+| When | Sends |
+|---|---|
+| HT button, only with vacuum state 4 (HT READY) *[Jsm5000 46CC00]* | `40 01` or `40 00` |
+| **The vacuum becomes ready,** HT is off, and the box "switch HT on automatically after the pump-down" is ticked in the specimen or filament window *[Jsm5000 4B5AE5]* | **`40 01`, without a click** |
+| Load current above 150 µA, not during gun alignment *[SEMMGR32 4064F0, Jsm5000 4B7475]* | `40 00` |
+| The program is closed with HT on *[Jsm5000 476425]* | `40 00` |
+| Chamber scope is switched on *[100201F0]* | `40 00` |
+
+*[D]* **One click is one HT OFF, but it has flag 1.** So on Filipe's V3.14 the library repeats it if no report comes back, up to 8 times in about 9 s, and then beeps. V1.32 always answers "good", so there it is sent only once. *[D: 1000FFEA, 10021AEE; E: `replay314.py`, `replay.py`]*
+
+### Automatic functions
+
+After a start the library sets a mark "automatic function running". Only the end report (02) of a function clears it. *[D: 10002BC2, SEMMGR32 401375]* **There is no time limit.** If AUTO hangs or the report is lost:
+
+- ACB, AUTO FOCUS, AUTO STIG, gun alignment, chamber scope and every scan speed change are refused, with only a beep. *[D: 100189CA]*
+- Closing the JEOL software completely and starting it again should clear the mark. *[I]* If AUTO itself hangs, [it needs a reset too](../../Boards/CD-electron-optics/V50-AUTO-V2.05/3-troubleshooting.md).
+
+### Low vacuum requests
+
+- **`44 01` and `44 00` are sent when you confirm a click on the vacuum mode,** and when a user file or recipe with the other mode is loaded. They are always the opposite of the mode that FIS reports. *[D: Jsm5000 47ABF0, 1002F569, 10016D15]*
+- **A repeated request is still possible:** they have flag 1, so the library repeats them if no `44` report arrives within 1 s. A second request before the reported mode has changed does the same. *[D: 1000B13B, 10021AEE; the second case is I]* What a repeat does: [LV V1.07](../../Boards/FP-low-vacuum/LV-V1.07/README.md#key-findings), finding 5.
+- **The status request `63 FF`, `65 FF`, `64 FF` is not sent during a change.** It is sent only at the start, if FIS was restarted, and after two airlock messages. *[D: 1000B122, Jsm5000 5CE962]*
 
 ### The model name in sem.ini
 

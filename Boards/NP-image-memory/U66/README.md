@@ -25,6 +25,7 @@ White is a 1 bit. Read the code as row then column: `A` is 41, µ is 12.
 | **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3). **These sheets show a later NP board**, see below |
 | **P** | Seen in `Documentation/Board Close-ups (terminus)/NP.jpg` |
 | **M: page** | JEOL JSM-5600LV manual |
+| **D: address** | Read in the PC software 5.26, program `Jsm5000.exe` |
 | **I** | Inferred. Likely, but not proven |
 
 Nothing here has been measured on the microscope.
@@ -89,7 +90,7 @@ Codes 20 to 7E follow ASCII, with small differences: 22 is a closing quote, 60 a
 | 1C–1F | → ← ↑ ↓ | Text editor *[M: 3-63]* |
 | 80–FF | Inverse of 00–7F | Text with the background flag set |
 
-The manual lists the special characters in the same order as the codes, apart from the two horizontal arrows.
+**The text editor of PC software 5.26 sends exactly these codes.** Its symbol window has 14 buttons. The first ten send 0E to 17, the last four 1C to 1F, and the pictures on the buttons show the same characters in the same order as this font. *[D: 503EC7–503F04, compared with the button pictures]* The manual lists them in the same order too, apart from the two horizontal arrows.
 
 ## Where the text appears
 
@@ -137,7 +138,6 @@ These are simulated from the ROM contents. The black or white surroundings depen
 |---|---|
 | Is PP02182-3 wired like sheet 55? | Power off, continuity: U66 pins 23, 2, 26, 27, 20 and 22 to ground; U66 pin 21 to U65 pin 19; U66 pins 11–13 and 15–19 to U50 |
 | How does the inverted half become a black background? The DAC palette allows white text, a black layer or the plain image *[F: F5DF8, 0040:00E8; S: sheet 54]*, but the logic between is not traced. The GAL fuse maps do not settle it: none is recognisable as the text path | Power off, continuity from U50's serial output (pin 9, or its inverse on pin 7, if it is an HC165; pin 13 if an HC166). Try the nearest GALs, U1 and U2, first. Or watch that output with both background settings |
-| Does the PC send codes 0E to 1F for the special characters? | Type each one in the text editor and compare it with the chart |
 | Is the text in saved image files drawn by this ROM? | Compare the letter shapes in a saved file with the chart |
 
 ## Rebuild the pictures

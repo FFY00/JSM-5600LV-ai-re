@@ -106,7 +106,7 @@ The filter gets heavier as the scan gets slower (I). The PC program of the JSM-5
 
 *[F: 4CA0, 38BA, 2DFC; E: `signal`, `video`]*
 
-The same PC program calls the signals 00 SEI, 01 REF, 02 TOPO, 03 COMPO, 04 SHADOW, 05 XR1, 06 XR2, 07 CLI, 09 TEI, 0A AUX, 0B BEI, 0C LVSE, 10 BEIC, 11 BEIR, 12 BEIY, 13 CLI, 14 EMF, 15 and 16 AUX, 17 LVSE. **V1.23 has no code for the low vacuum detector (LVSE).** *[F: 4DFE, 4E7E; names from the V1.34 documents]*
+The same PC program sends 00 SEI, 01 REF, 02 TOPO, 03 COMPO, 04 SHADOW, 05 XR1, 06 XR2, 07 CLI, 08 EMF, 0A AUX, 0B BEI, 0C LVSE. Numbers 10 to 17 are for a microscope with the optional signal switch: 10 BEIC, 11 BEIR, 12 BEIY, 13 CLI, 14 EMF, 15 and 16 AUX, 17 LVSE. It never sends 09 and 0D to 0F. *[D: SEM32 100117BA; [table](../../../Communication/pc-to-hardware/2-commands.md#scan-modes-and-signals)]* **V1.23 has no code for the low vacuum detector (LVSE).** *[F: 4DFE, 4E7E]*
 
 **With the PMT, contrast sets the detector voltage and the video gain is fixed at 400.** So noise that rises with contrast is normal, and no response to contrast points to the high voltage rather than the video amplifier.
 

@@ -20,6 +20,8 @@ sequenceDiagram
   V50->>PC: xx02, finished
 ```
 
+**What PC software 5.26 does:** ACB sends 5201, AUTO FOCUS 5301, AUTO STIG 5401. *[D: Jsm5000 46BFC0, SEM32 10002BC2–10002DBE]* It checks HT, blanking and external scan first. **It does not notice a missing xx04, and it waits for xx02 without a limit.** Until xx02 arrives it refuses every automatic function and scan speed change, with only a beep. *[D: SEMMGR32 401375, SEM32 100189CA]* [More](../../../Communication/pc-to-hardware/3-running.md#automatic-functions)
+
 The order of the last messages varies a little. *[F: E0B58–E0DAA; E: `acb`, `afd`, `gun`]*
 
 | Message | Function | Emulator time |

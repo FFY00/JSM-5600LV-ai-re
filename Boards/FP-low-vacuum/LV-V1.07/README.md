@@ -23,8 +23,8 @@ What the low vacuum board (FP) does, how it works with the EVAC board (FH), how 
 4. **In automatic, once settled, the display shows the target and not the gauge.** Use manual control to see the real reading. *[F: 2C52–2C70; E: `shows_target`]*
 5. **The two boards can disagree about LV mode.** If the PC asks for LV while the machine is already in LV, EVAC V2.01 answers 4402, and this board stops controlling. A status request (63FF) repairs it. *[E: `repeat_lv`]* Whether EVAC V2.07 still does this is unknown.
 6. **If this board is dead, EVAC V2.01 still enters LV mode, opens VV2 and raises no fault.** The pressure is then not controlled. *[E: `board_dead`]*
-7. **EVAC V2.07 and this board share a new vent option.** The needle opens fully while EVAC draws air through the LV line before a vent. It is off until something on the bus asks for it. *[F: 3D66; E: `vent_option`]*
-8. **The gauge cannot read below 7 Pa,** and learned needle positions are lost at every reset. Both as in V1.04. *[F: table 3E44, 0128]*
+7. **EVAC V2.07 and this board share a new vent option.** The needle opens fully while EVAC draws air through the LV line before a vent. It is off until the PC asks for it, with a [box in the specimen window](2-operation.md). *[F: 3D66; E: `vent_option`; D: Jsm5000 5685CD]*
+8. **The gauge cannot read below 7 Pa,** and learned needle positions are lost at every reset. Both as in V1.04. *[F: table 3E44, 0128]* The PC software [saves them and sends them back](2-operation.md#learning-run) when it starts.
 
 ## What changed since V1.04
 
@@ -50,6 +50,7 @@ Compared instruction by instruction: about 5,100 of 5,789 are the same once move
 | Mark | Meaning |
 |---|---|
 | **F: address** | Proven. Read in the firmware. LV addresses unless marked EVAC |
+| **D: address** | Proven. Read in the PC software 5.26 at that address, program `SEM32.DLL` or `Jsm5000.exe`. The software of a given machine can differ |
 | **S: sheet** | Proven. Drawn on that schematic sheet (PDF page = sheet + 3) |
 | **E: scenario** | Tested. The real firmware did this in the emulator. Needle speed and chamber behaviour are invented |
 | **C** | Calculated from component values on sheet 60. Good to a few percent at best |
@@ -80,7 +81,6 @@ Part numbers: EOS PS00011, EVAC PS00009, HT PS00010, LV PS00015, ACU PS00021.
 |---|---|
 | Does the needle really go to 0 at every power-on? | Open the needle, note TP2, restart, and look at TP2 and LD1. Expected: LD1 off in under a second, TP2 about 0.25 V. V1.04 would take 6 to 36 s and leave TP2 where it was |
 | Does it trip the lower cut-off on the way? | The same test. LD1 coming back on means yes |
-| Who switches the vent option on? | Record RS485 while starting and venting. Look for 4320, 4321, 4322, 4324 |
 | Does EVAC V2.07 detect this board or answer a repeated LV request differently? | Read the EVAC chip again, with address line A10 working |
 | Are TP3 and TP2 as calculated? | Record both at several pressures in manual ([table](3-troubleshooting.md#baseline-to-record)) |
 | Is TP1 set above 4.7 V? If not, high pressures with the 400 µm orifice trip the motor cut-off | Measure TP1 |

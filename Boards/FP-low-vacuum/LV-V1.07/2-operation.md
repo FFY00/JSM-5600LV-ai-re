@@ -57,7 +57,7 @@ sequenceDiagram
 | Does EVAC check that this board exists? | **No sign of it.** V2.01 does not. The readable half of V2.07 acts only on 7104 and 7185 from this board, and ignores its answers 4312 and 4314 *[F: EVAC V2.07 8048–8324]* |
 | Does this board tell EVAC it is there? | No message is meant for that. EVAC acts only on 7104 and 7185. The bus master does know which boards answer, see [below](#the-bus-itself) |
 | What enables LV on EVAC? | DIP switch S2-1, as found in the [EVAC analysis](../../FH-vacuum/EVAC-V2.01/README.md) |
-| Can the PC detect this board? | It could. The board answers a version request (6F31) with its version. Whether the PC asks is unknown |
+| Can the PC detect this board? | It could. The board answers a version request (6F31) with its version. PC software 5.26 asks at every start, and shows the answer on its version page *[D: SEM32 10029990]* |
 | Does this board check for EVAC? | No. It stays idle until it hears 4404 |
 
 **Effect of each EVAC message**
@@ -84,7 +84,7 @@ New in this version, and matched by EVAC V2.07. *[F: LV 3D66; EVAC V2.07 40B6–
 | 6303, 6304 or 4322 | Hold released |
 
 - **What it is for:** EVAC opens VV4, V2, VV3, VV2 and V1, waits, closes VV3 and VV2 again and only then opens vent valve V6. So air is drawn through the wide open needle for a while before the vent. A purge of the LV line fits this. *[F: EVAC V2.07 40CE–436A; purpose I]*
-- **Off after every power-on.** EVAC announces 4324 or 4322 when it is sent 4321 or 4320, and allows it only with S2-1 ON. Who sends those is unknown. *[F: LV 1D9C; EVAC V2.07 0BA2, 8092–80B6, 9058–90B8]*
+- **Off after every power-on.** EVAC announces 4324 or 4322 when it is sent 4321 or 4320, and allows it only with S2-1 ON. The PC sends those: 4321 when the box "vent the chamber after setting 270 Pa" in the specimen window is ticked, 4320 when it is cleared. It sends neither at its start, so the box has to be set again after every power-on. *[D: SEM32 1000B3C7, Jsm5000 5685CD, 5685EF; the last part I]* *[F: LV 1D9C; EVAC V2.07 0BA2, 8092–80B6, 9058–90B8]*
 - With the option off, 4310 and 4311 are ignored. *[E: `vent_option_off`]*
 - **If 4310 gets lost, the needle stays fully open after the next pump-down,** until the first control step or manual move. The board still remembers the old position, and has not reported the change. *[E: `vent_option_cut`]*
 
@@ -155,4 +155,8 @@ This also happens when automatic is selected but not started: after a reset it t
 
 Message 7142 01 makes the board settle at 10 Pa, then 20 Pa and so on to the last target. It stores the needle position of each and fills in the values between. It took 10 minutes in the emulator. If the needle keeps reversing direction at one target it reports 710B and goes on. *[F: 34EA, 3724; E: `learn`]*
 
-The table can be read with 7141 and written with 7140, so the PC could save it. *[I]*
+**The PC keeps this table.** Software 5.26 reads it with 7141 FF when it is closed normally and saves it in `adjust.ini`, section `[LV]`. It writes it back with 7140 at every start, if EVAC reports a low vacuum machine. *[D: SEM32 10013BB7, 10013A50, 1001404B]* So:
+
+- Learned positions come back after a power-off, but only when the PC software starts again.
+- After a PC crash or power cut, positions learned since the last normal exit are lost.
+- A PC without saved values sends 50 entries of 0. That clears what the board has learned, and it uses the table in the ROM again, as after a reset. *[D; effect I]*

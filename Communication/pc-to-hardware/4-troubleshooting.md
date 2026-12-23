@@ -82,7 +82,8 @@ If an optional board such as LV dies later, the bus stops too. On V3.14 it runs 
 1. **All commands of one board fail,** and on Filipe's machine each one takes about 9 s: look at that board. Its version is missing too. Which command belongs to which board is in the [command tables](2-commands.md#board-messages).
 2. **It changes from start to start:** commands may get lost because the queue in FIS is full. This was seen with V1.32 in the emulator. After a start with wrong magnification, focus or bias, close the program and start it again. *[I]*
 3. **An automatic function ends without effect:** AUTO does not report failure. See AUTO [V2.05](../../Boards/CD-electron-optics/V50-AUTO-V2.05/3-troubleshooting.md) (Filipe) or [V1.24](../../Boards/CD-electron-optics/V50-AUTO-V1.24/README.md) (terminus).
-4. **Automatic gun alignment changes only the filament:** look at `Type` in `sem.ini`. See [the model name](3-running.md#the-model-name-in-semini).
+4. **All automatic functions and scan speeds only beep:** the PC is still waiting for the end of an automatic function. See [automatic functions](3-running.md#automatic-functions). They also beep with HT off, a blanked beam or external scan.
+5. **Automatic gun alignment changes only the filament:** look at `Type` in `sem.ini`. See [the model name](3-running.md#the-model-name-in-semini).
 
 ## The PC crashed or lost the connection
 
@@ -90,9 +91,9 @@ If an optional board such as LV dies later, the bus stops too. On V3.14 it runs 
 
 1. Look at the HT lamp on the microscope, if yours has one. A dark lamp alone is not proof.
 2. Restart the PC and the JEOL software. Then switch HT off there and check that it shows off. **Lower the filament, wait 3 s, then HT off,** because of a [known fault of the HT board](../../Boards/BJ-high-voltage/HT-V1.21/README.md#read-this-first-the-filament-can-stay-at-full-heat-after-ht-off).
-3. **If the software does not come back quickly, use the main switch of the microscope.** Do not leave the machine alone with HT on and a frozen PC.
+3. **If the software does not come back quickly, use the main switch of the microscope.** Turning the key switch to START [resets the HT board](../../Boards/BJ-high-voltage/HT-V1.21/1-hardware.md#what-can-reset-this-board) and also switches HT off, but it resets the vacuum system and the other boards too. *[S: 6, 15]* Do not leave the machine alone with HT on and a frozen PC.
 
-Restarting only the PC does not count as HT off. Whether it also resets the HT board was not checked. If the board bus has stopped too, the HT board ignores HT OFF until the bus runs again. *[HT V1.21, E]* Then only the main switch is left.
+**Restarting only the PC does not switch HT off.** Neither the PC nor FIS can reset the HT board. *[S: 15, 49]* If the board bus has stopped too, the HT board ignores HT OFF until the bus runs again. *[HT V1.21, E]* Then only the key switch or the main switch is left.
 
 **The pump-down does not need the PC.** After the EVAC button FIS starts it by itself after about 0.5 s. *[E 3.14]*
 

@@ -31,6 +31,7 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../../Firmware/terminus/CD/EOS-CD-
 | Mark | Meaning |
 |---|---|
 | **F: address** | Proven. Read in the firmware at that ROM address |
+| **D: address** | Proven. Read in the PC software 5.26 at that address, program `SEM32.DLL` or `Jsm5000.exe`. The software of a given machine can differ |
 | **S: sheet** | Proven. Drawn on that schematic sheet (PDF page = sheet + 3) |
 | **E: scenario** | Tested. The real firmware did this in an emulator (see [timelines](listings/emulator-timelines.txt)). Bus traffic, DAC codes and delays are real. Lenses, beam and video are not modelled |
 | **P** | Seen in a board photo |
@@ -43,11 +44,10 @@ Firmware: [`EOS-CD-U17-V1.23-PS00011.bin`](../../../Firmware/terminus/CD/EOS-CD-
 | Question | What settles it |
 |---|---|
 | Which lens board is fitted, PK02132 or PK02137? Only PK02132 has electronic gun alignment | Read the number printed on board CE. There is no photo of terminus' board. Filipe's is PP02132-2 |
-| What does lens board address 14 do? Commands 77D0 and 77D1 write it, and the PC calls them EMP mode. Neither drawing connects it | Look for a chip or wire on decoder output 14 on board CE |
+| What does lens board address 14 do? Commands 77D0 and 77D1 write it. The PC uses them for the emission pattern (EMP), a view for aligning a LaB6 gun *[D: SEM32 10011436, 100114F5]*. Neither drawing connects it | Look for a chip or wire on decoder output 14 on board CE |
 | What are normal lens test point voltages? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. This is the most useful baseline |
 | Which way do X and Y, and A and B, move the image? | Send one command and watch the screen |
 | Does the ramp at each kV change really demagnetise the lenses? | Compare focus after a kV change with and without it (command 3E01 replaces the blanked ACC ramp with an objective ramp) |
-| What are signals 08 to 17 of command 4F? | Read the PC program, or watch the bus while changing detectors |
 
 ## How this was checked
 

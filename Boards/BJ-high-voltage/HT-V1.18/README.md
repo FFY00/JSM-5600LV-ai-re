@@ -46,7 +46,7 @@ V1.21 differs, so do not assume that everything here holds for it. A short compa
 4. **The filament fault described above.** *[F: 2DFC–2E20; E: `off_in_ramp`, `fil_stuck`, `lost_in_ramp`; S: 14. That the filament really stays hot is I]*
 5. **The board never switches HT off for a broken filament or a high load current.** It only reports them. *[F: 31E6, 33A4–3420; E: `open_fil`, `overload`]* The PC program (version 5.26) switches HT off above 150 µA, unless automatic gun control is running, but does not do so for a broken filament. *[D: SEMMGR32 4064F0, Jsm5000 4B7475, 4B7482]* The PC software of this machine is unknown.
 6. **If the PC or the RS485 bus dies, HT stays on.** There is no timeout, and then no overcurrent protection either. Losing HT READY still switches it off. *[E: `bus_dead`]* Restarting the PC or FIS does not reset this board. The key switch in START does, and [switches HT and the filament off](../HT-V1.21/1-hardware.md#what-can-reset-this-board). *[S: 6, 15; F: 1ADA–1B96]*
-7. **After a reset the board is set to 30 kV.** HT ON without a kV command first would give 30 kV. *[F: 1B50, 1B5A; E: `on_no_kv`]* Whether the PC always sends the kV first is not checked.
+7. **After a reset the board is set to 30 kV.** HT ON without a kV command first would give 30 kV. *[F: 1B50, 1B5A; E: `on_no_kv`]* PC software 5.26 sends the kV [at every start](../../../Communication/pc-to-hardware/3-running.md#start-up-of-pc-software-526), before the HT button can be used. *[D: SEM32 1002F569, 1001012B]* If only this board restarts while the PC runs, nothing sends it again. *[I]*
 8. **Bias settings are kept in RAM only** and return to defaults at every reset. The PC reloads them from its own file. *[F: 0100–01E9]*
 9. **Firmware fault: LaB6 bias interpolation is wrong between the stored point and the next higher kV point.** It mixes in the tungsten table. It matters only with a LaB6 filament. *[F: 28EC, 2920; E: `store`]*
 
@@ -72,7 +72,7 @@ None of these need a measurement on a high voltage point.
 | Question | What settles it |
 |---|---|
 | Does the filament really stay heated after the fault? | See whether LD3 on BJ stays lit after HT OFF, if it is visible without removing a cover. **Do not provoke the fault with a filament you want to keep** |
-| Does the PC always send the kV before the first HT ON? | Record the bus from power-on to the first HT ON |
+| Does the PC software of this machine also send the kV before the first HT ON? 5.26 does, but it does not fit this machine's FIS V1.32 | Record the bus from power-on to the first HT ON |
 | What are normal values for TP1 to TP7 on BJ? | Record them on a healthy machine at a few kV settings, on the BJ board only |
 | Does the filament monitor work at low filament settings? | Note the setting at which LD3 lights |
 | Do the bias motors reach their position in the 2 s a kV change takes? | Compare TP5 with TP6, and TP2 with TP3, on BJ after a kV change |

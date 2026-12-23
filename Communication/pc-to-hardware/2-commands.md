@@ -163,7 +163,7 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetScanSpeed 1
 
 TEI has a name in the library but no number, so 09 is never sent. Neither are 0D, 0E and 0F.
 
-**Inverted picture, `5C`.** The library sends it just before every signal change: 01 (normal) for all signals except LVSE, 00 (inverted) for LVSE, and the stored setting for TOPO, COMPO and SHADOW. *[D: 100117BA, 10007AD9]* **The user cannot invert an SEI picture.** The library has a function for it, `sem_SetPolarity`, but nothing in the main program calls it. *[D: no call to 431708 in Jsm5000]* The automatic functions do not check or change it. *[D: 10002BC2, 10002CC0, 10002DBE]*
+**Inverted picture, `5C`.** The library sends it just before every signal change: 01 (normal) for most signals, 00 (inverted) for LVSE, and the stored setting for TOPO, COMPO and SHADOW. For XR1 and XR2 it sends none. *[D: 100117BA, 10007AD9]* **The user cannot invert an SEI picture.** The library has a function for it, `sem_SetPolarity`, but nothing in the main program calls it. *[D: no call to 4316F8 in Jsm5000]* The automatic functions do not check or change it. *[D: 10002BC2, 10002CC0, 10002DBE]*
 
 **Scan mode 0A is sent only for a "Scan 3" speed that is not 0,** together with FIS scan mode 0E. *[D: 10019E76, 1001999D]* The box for it is shown only on the models JSM-6060, 6360 and 6460. *[D: Jsm5000 54538A]* On a JSM-5600 or 5610 it needs a changed `SCAN3SPEED`, or `PHOTOSPEED=3`, in `seminfo.ini`. The setup window offers neither. EOS V1.23 and V1.34 [have no values for this mode](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md).
 

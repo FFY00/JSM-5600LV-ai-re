@@ -36,7 +36,7 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 | **S: sheet** | Proven. Drawn on that schematic sheet (PDF page = sheet + 3) |
 | **G: chip** | Proven. From the logic of that GAL, see [Boards/CD-electron-optics/GALs](../GALs/README.md) |
 | **E: scenario** | Tested. The real program did this in an emulator (see [timelines](listings/emulator-timelines.txt)). Its decisions are real. **The sample, optics, detector and gun are invented, and times are estimates** |
-| **D** | From the data files of the PC program |
+| **D** | From the data files of the PC program. With an address: read in PC software 5.26 at that address |
 | **I** | Inferred. Likely, but not proven |
 
 **Nothing here has been measured on a microscope.** The schematics are from 1998 with later revisions, so a machine may differ.
@@ -48,8 +48,6 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 | What is a normal video reference? | Watch for the 1E87 01xx message during start-up, on a healthy machine |
 | How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives about 9 s for the first focus and 5 to 7 s for later ones |
 | What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
-| Which button sends which message? | Watch the bus while pressing ACB, AUTO FOCUS and AUTO STIG |
-| Does the PC program notice a missing 5304? | Read its handling of 52xx to 54xx, or start a function with HT off |
 
 **Settled from the programs and drawings, without a measurement:**
 

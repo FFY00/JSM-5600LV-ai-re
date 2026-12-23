@@ -53,7 +53,7 @@ sequenceDiagram
 | Does EVAC check that this board exists? | **No.** It receives and ignores 7186 and 7107 |
 | Does this board tell EVAC it is there? | No message is meant for that. EVAC acts only on 7104 and 7185 |
 | What enables LV on EVAC? | DIP switch S2-1, as found in the [EVAC analysis](../../FH-vacuum/EVAC-V2.01/README.md) |
-| Can the PC detect this board? | It could. The board answers a version request (6F31) with its version. Whether the PC asks is unknown |
+| Can the PC detect this board? | It could. The board answers a version request (6F31) with its version. PC software 5.26 asks at every start, and shows the answer on its version page *[D: SEM32 10029990]* |
 | Does this board check for EVAC? | No. It stays idle until it hears 4404 |
 
 **Effect of each EVAC message**
@@ -116,4 +116,8 @@ Needs LV mode, automatic (7100 01), a target (7105) and start (7101 01).
 
 Message 7142 01 makes the board settle at 10 Pa, then 20 Pa and so on to the last target. It stores the needle position of each and fills in the values between. It took 10 minutes in the emulator. If the needle keeps reversing direction at one target it reports 710B and goes on. *[F: 3686, 38AE; E: `learn`]*
 
-The table can be read with 7141 and written with 7140, so the PC could save it. *[I]*
+**The PC keeps this table.** Software 5.26 reads it with 7141 FF when it is closed normally and saves it in `adjust.ini`, section `[LV]`. It writes it back with 7140 at every start, if EVAC reports a low vacuum machine. *[D: SEM32 10013BB7, 10013A50, 1001404B]* So:
+
+- Learned positions come back after a power-off, but only when the PC software starts again.
+- After a PC crash or power cut, positions learned since the last normal exit are lost.
+- A PC without saved values sends 50 entries of 0. That clears what the board has learned, and it uses the table in the ROM again, as after a reset. *[D; effect I]*

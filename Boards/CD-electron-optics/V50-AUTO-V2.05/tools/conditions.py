@@ -328,6 +328,59 @@ def bias():
     check('a kV that is not in the list does not start at fine C8', r[0x1E][0][3] != 0xC8)
 
 
+def bias_stop():
+    "1E11, stop of the bias search: during the search, and before it while the kV changes"
+    def go(step):
+        m = scene(20); st = {2: 0, 3: 0}; late = []; n = [0]; due = m.due
+        def reply(w):
+            c, v = w[0] >> 8, w[0] & 255
+            if c == 0: late.append((m.t + 0.2, [0x8000 | v])); late.append((m.t + 0.5, [0x4702])); step == 'kV' and late.append((m.t + 0.3, [0x1E11]))
+            if c in st and len(w) == 1:
+                st[c] = v; n[0] += 1
+                if n[0] == step: late.append((m.t + 0.005, [0x1E11]))
+                late.extend([(m.t + 0.01, [w[0] | 0x8000]), (m.t + 0.02, [0x6200 | max(0, min(255, round(0x110 - st[2] + (0xC8 - st[3]) / 4)))])])
+            late.sort()
+        def tick():
+            while late and m.t >= late[0][0]: m.queue.append(late.pop(0)[1])
+            return due()
+        m.due = tick; m.on_send = reply; k = len(m.sent); m.queue.append([0x1E10, 1, 60]); m.run(until=lambda m: any(w[:2] == [0x1E10, 2] for _, w in m.sent[k:]), seconds=60)
+        w = [w for _, w in m.sent[k:]]; s = any(x[:2] == [0x1E11, 4] for x in w); print('    1E11 at %-8s %3d steps, ends at coarse %02X fine %02X, 1E11 0004 %s' % (step, n[0], *[x for x in w if x[0] == 0x1F01][-1][2:4], 'sent' if s else 'not sent')); return n[0], s
+    a, b, c = go(None), go(12), go('kV')
+    check('1E11 stops the search at once', b == (12, True) and a[0] > 50 and not a[1])
+    check('1E11 during the kV change is ignored', c == a)
+
+
+def acb_after_gun():
+    "The wait at the start of ACB when the last gun command was 4101 (written into the variable)"
+    r = []
+    for w in (0x4102, 0x4101): m = scene(20); m.u.mem_write(0x400 + 0x372, bytes([w & 255, w >> 8])); r.append(command(m, 0x5201)[0])
+    print('    after 4102 %.2f s, after 4101 %.2f s' % tuple(r)); check('ACB waits about 0.3 s after 4101', 0.25 < r[1] - r[0] < 0.4)
+
+
+def working_distance_1F09():
+    "1F09, objective for a distance in mm: calculated and kept, nothing is sent"
+    r = {}
+    for mm in (3, 5, 10, 20, 39, 48, 53, 2, 55):
+        m = scene(20); a = ol(m), m.rw(0x400 + 0x1A4), len(m.sent), dict(m.reg[0]); send(m, [0x1F09, mm]); r[mm] = m.rw(0x400 + 0x1A4); print('    %2d mm: %03X -> %03X' % (mm, a[1], r[mm])); r[-mm] = (a[1] == r[mm], len(m.sent) == a[2], m.reg[0] == a[3])
+    check('the setting falls from 5 to 48 mm', r[5] > r[10] > r[20] > r[39] > r[48])
+    check('outside 3 to 53 mm nothing changes', r[-2][0] and r[-55][0] and not r[-3][0] and not r[-53][0])
+    check('nothing is sent and the lens board is not touched', all(r[-mm][1:] == (True, True) for mm in (3, 5, 10, 20, 39, 48, 53)))
+
+
+def reports_1E07():
+    "1E07 00xx starts the 1E87 reports, 01xx stops them"
+    m = scene(20); k = len(m.sent); send(m, [0x1E07, 0], s=3); a = [(t, w) for t, w in m.sent[k:] if w[0] == 0x1E87]; send(m, [0x1E07, 0x100]); k = len(m.sent); m.run(seconds=3); b = [w for _, w in m.sent[k:] if w[0] == 0x1E87]
+    d = [t for t, w in a if w[1] < 0x100]; print('    %s, every %.2f s. After the stop: %d' % (' '.join('%04X' % w[1] for _, w in a[:2]), d[-1] - d[-2], len(b)))
+    check('distance (00dd) and reference (01rr) in turn until 1E07 0100', a[0][1][1] == 0x14 and a[1][1][1] >> 8 == 1 and not b)
+
+
+def filament_only():
+    "4101 after 3E01: only the filament, at the present kV"
+    m = scene(20); gun(m); send(m, [0x8800, 0x250], [0x3E01]); s, p, o = command(m, 0x4101); w = heads(o); cl = m.reg[0][5] | (m.reg[0][7] & 15) << 8
+    print('    %.0f s, filament %02X, condenser register %03X' % (s, m.fil, cl))
+    check('no kV change, no tilt or shift, condenser back', cl == 0x250 and not any(x[0] >> 8 in (0, 0x84, 0x85, 0x86, 0x87) for x in o) and abs(m.fil - 0x92) <= 4)
+
+
 def z_wrong_place():
     "1E14 1401 with the stage at 20 mm, and at 48 mm"
     class M(Machine):
@@ -491,7 +544,7 @@ def faults():
 
 
 ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, signals, idle, lvse_clock,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, z_wrong_place, faults]
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, z_wrong_place, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

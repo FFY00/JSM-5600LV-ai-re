@@ -102,7 +102,7 @@ After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS, then starts a
 | Peak-to-peak | 16 | 1D | 24 | 2B | 32 | 39 | 40 | 47 | 4E |
 | Average | B0 | A4 | 98 | 8C | 80 | 74 | 68 | 5C | 50 |
 
-A brighter level has a lower number, because [the A/D input is inverted](1-hardware.md#direction-of-the-video-signal). Backscatter signals have their own tables. The PC can move the middle value with 1E0D. *[F: E456E]* In 2002 Filipe's PC used 133 (average) and 53 (contrast), decimal, instead of 128 and 48. *[D: [2002 values](../../../sem-ffy00-adjustment-2002.md)]*
+A brighter level has a lower number, because [the A/D input is inverted](1-hardware.md#direction-of-the-video-signal). Backscatter signals have their own tables. The PC can move the middle value with 1E0D. *[F: E456E]* In 2002 Filipe's PC used 133 (average) and 53 (contrast), decimal. The 5.26 disc has 128 and 48. *[D: [2002 values](../../../sem-ffy00-adjustment-2002.md)]*
 
 For SEI, contrast is the PMT high voltage and the video gain stays at 400. *[F: E4120]*
 
@@ -112,7 +112,7 @@ The sharpness score is the sum of the distances between each sample and a **stor
 
 **First time after power-up:** quick contrast, then the whole objective range from 666 to FFF. The step is 8 below 800 and 10 above. It stops after five falling scores. Then a finer search and ACB. Only 8900 (objective) is sent. *[F: EB3C2, EF0AC; E: `afd`]*
 
-**This first focus can go wrong on a noisy picture.** Far from focus the scores are random, and five falling ones in a row stop the search too early. It still reports success. **Press focus a second time:** that one starts from a table and was right every time. *[E: `first_focus`]* [Why](5-algorithms.md#full-search-objective)
+**This first focus can go wrong on a noisy picture.** Far from focus the scores are random, and five falling ones in a row stop the search too early. It still reports success. **Press focus a second time:** that one starts from a table and was right every time at the tested magnification (code 50). *[E: `first_focus`]* [Why](5-algorithms.md#full-search-objective)
 
 **After that**, the search range depends on what changed. *[F: EB3C2]*
 

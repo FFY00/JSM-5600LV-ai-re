@@ -46,7 +46,7 @@ Enough detail to write these functions again, or to predict what the program doe
 
 *[F: E7160, E6EE3, E6E4F, E6DEB, E6D4F, E6CD5, E66DB]*
 
-1. Wait for the load current to settle. Measure average (DC, clock 28) and swing (AC, clock 50), both with pattern BA and 200 samples.
+1. If the last gun command was 4101, wait for the next 62xx (load current), at most 0.3 s. Its value is not looked at. *[F: E7109]* Afterwards the program notes 4102, so only the contrast runs inside the alignment wait. *[F: EC188]* Measure average (DC, clock 28) and swing (AC, clock 50), both with pattern BA and 200 samples.
 2. **If the average is within 0A and the swing within 7 of the target, go to step 5.** This is the normal case when it is pressed twice: about 1.1 s instead of 2.1 s. *[E: `acb_samples`]*
 3. Brightness 680. Contrast 180…FFF /40 until the swing reaches the target. If never: the same again with groups of 40 samples. If that fails too, contrast stays at the end of its range.
 4. Brightness: halve the range 000…FFF, at most 20 steps (decimal), until the average is within 1 of the target. If that fails: 000…FFF /40.
@@ -80,7 +80,7 @@ The condenser CL decides the start, because it sets the beam current:
 | 703 and up | relays 1, 400 | 2C0…4C0 | 2 |
 
 1. Defocus on purpose: AFC to FFF. Search the brightness, then AFC back.
-2. Gain with relays 5: 000…DE0 /40, else relays 1 and 3: 200…F80 /40, with groups of 20 samples. If that also fails: relays 5, then 1 and 3, in steps of 60, with twice the mean distance from the fixed value 80 as the measure (not from the video reference). The last resort is relays 3, gain A00. **If the A/D rests 7 or more counts away from 80, this search ends at its first step with gain 000, and the picture is gone.** *[E: `weak_backscatter`]* Below CL 1E4 the swing target is 0C lower.
+2. Gain with relays 5: 000…DE0 /40, else relays 1 and 3: 200…F80 /40, with groups of 20 samples. If that also fails: relays 5, then 1 and 3, in steps of 60, with twice the mean distance from the fixed value 80 as the measure (not from the video reference). The last resort is relays 3, gain A00. **If the A/D rests 7 or more counts away from 80, this search ends at its first step with gain 000, and the picture is gone.** *[E: `weak_backscatter`]* Those 7 counts are for contrast level 0. With COMPO the limit goes from 4 counts at level −4 to 12 at level +4, with SHADOW it is always 7. *[E: variable 0040:0056 read at three levels]* Below CL 1E4 the swing target is 0C lower.
 3. Fine brightness: ±80 below CL 1E3, ±50 below 369, ±30 below 942, else ±20. Clock 78.
 
 **The brightness that reaches the detector board is not the number that is sent as 98.** With relays 5 or 7 the program first bends the scale, with values that the PC loads as 1C00 to 1C15 (`[BEIW1]` to `[BEIW3]` of `adjust.ini`): *[F: EFA22] [E: `bei_brightness`, exact in 112 cases]*
@@ -162,7 +162,7 @@ The centre is the program's own [expected objective setting](#expected-objective
 
 **Wide search:** OL 666…FFF, step 8 below 800 and 10 above, pattern BA, clock 64, 200 samples. *[F: EF0AC]*
 
-**The wide search is the weak point.** Far from focus all scores are nearly equal, so noise alone can give five falling scores in a row. Then it stops long before the real focus. In the emulator, on slightly noisy pictures, between none and one in four first focuses ended 550 to 1650 counts (decimal) too low, and the program reported success. **The second focus was right every time,** because it uses the table. *[E: `first_focus`]* With pure noise, five falls in a row have a chance of about 1 in 720 at each step (C). The sweep has about 25 to 140 steps before the focus, more at a short distance and high kV.
+**The wide search is the weak point.** Far from focus all scores are nearly equal, so noise alone can give five falling scores in a row. Then it stops long before the real focus. In the emulator, on slightly noisy pictures, between none and one in four first focuses ended 550 to 1650 counts (decimal) too low, and the program reported success. **The second focus was right every time** at the tested magnification code 50, because it uses the table. *[E: `first_focus`]* With pure noise, five falls in a row have a chance of about 1 in 720 at each step (C). The sweep has about 25 to 140 steps before the focus, more at a short distance and high kV.
 
 ### AFC loop, medium, fine
 
@@ -342,7 +342,8 @@ kV codes 1B–24 share one row, 25–2E one, 2F–34 one. Codes above 34 use the
 
 1. Change to that kV. Lower the coarse value (02xx) until the current is at most 6 below the target: by 3 while 29 or more is missing, by 2 while 15 or more is missing, else by 1.
 2. Then lower the fine value (03xx) in the same way until the target is reached.
-3. Send the result as 1F01. If both searches fail, coarse and fine go to FF.
+3. Send the result as 1F01. If both searches fail, coarse and fine go to FF. If only the fine search fails, fine stays at 00. *[E: `bias_stop`]*
+4. **1E11 stops the search.** The bias then stays at its last step, and the kV is not changed back. A 1E11 that comes while the program still waits for the kV is ignored. *[F: F402A]* *[E: `bias_stop`]*
 
 - **It only lowers.** If the start value already gives enough current, it is accepted as it is, even when the current is far too high. *[E: `bias`]*
 - **Other kV codes have no start value.** The program then uses whatever is on the stack, 00 and 40 in the emulator. *[E: `bias`]* That is a low bias value, so the load current can be high (I). Use only the codes above.

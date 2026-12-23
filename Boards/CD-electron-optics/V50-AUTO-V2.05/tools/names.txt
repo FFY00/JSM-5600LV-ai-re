@@ -187,7 +187,7 @@ E38E:382A get_flag_unused_b # Returns flag 018E (not used)
 E38E:3839 acb_already_good # 1 if average and peak-to-peak are near their targets
 E38E:3A01 acb_mode2 # Contrast and brightness, mode 2
 E38E:3A3D acb_mode1 # Contrast and brightness, mode 1
-E38E:3A8A wait_load_current # Waits for a steady load current
+E38E:3A8A wait_load_current # If the last gun command was 4101: waits for the next 62xx (load current), at most 0.3 s. The value is not used
 E38E:3AE1 acb_standard # Contrast and brightness with the SEI detector
 E38E:3B66 acb_BEI_signals # Contrast and brightness for the BEI signals
 E38E:3BC9 auto_contrast_brightness # Chooses the contrast and brightness function by signal
@@ -1298,7 +1298,7 @@ D:08ED z_dac_gain # A/D gain for the Z sensor
 D:08EE video_dac_offset # A/D offset for the video
 D:08EF video_dac_gain # A/D gain for the video
 D:08F0 report_ticks_1E07 # Counts 46 ticks down to the next 1E87
-D:08F2 report_1E07_on # 1 while 1E07 0001 is active
+D:08F2 report_1E07_on # 1 after 1E07 00xx, 0 after 01xx
 D:08F4 timeout_left # Ticks of 10 ms
 D:08F6 levels_contrast # 19 limits for the contrast level in the 4B report
 D:091C levels_brightness # 19 limits for the brightness level
@@ -1390,10 +1390,10 @@ D:46B0 BEI_tables # 1C00-1C15: offsets from [BEIW1] to [BEIW3] of adjust.ini
 D:46DC BEI_levels_2 # Second copy of 1C0C-1C15
 D:46F0 four_readings # For 1E0F
 D:4708 video_zero # Average of the grounded input
-D:47EA AFC_align_table_X # Coil alignment by kV and distance
+D:47EA AFC_align_table_X # Second copy of table 1F03, coil alignment by kV and distance. Written, never read: AFC_align_table is the one in use
 D:47F4 AFC_align_table_Y # The same for Y
-D:47FE AFC_align_last_X # Last entry of the two tables above
-D:4808 AFC_align_last_Y
+D:47FE AFC_align_last_X # Last entry received with 1F03. Written, never read
+D:4808 AFC_align_last_Y # The same for Y
 D:4812 idle_reading_old # Work area of an unused routine
 D:4818 idle_contrast_reading # Work area of idle_contrast
 D:481E idle_brightness_reading # Work area of idle_brightness

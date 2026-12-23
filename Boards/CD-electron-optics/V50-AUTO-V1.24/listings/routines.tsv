@@ -204,7 +204,7 @@ E6ED4	E405:2E84	get_flag_unused_b	no		Returns flag 018E	dead code
 E6EE3	E405:2E93	acb_already_good	yes	acb_standard, quick_contrast_if_needed	1 if average and peak-to-peak are near their targets	active
 E70AB	E405:305B	acb_mode2	yes	auto_contrast_brightness	Contrast and brightness, mode 2	active
 E70D5	E405:3085	acb_mode1	yes	auto_contrast_brightness	Contrast and brightness, mode 1	active
-E7109	E405:30B9	wait_load_current	yes	acb_standard, find_filament_saturation, auto_filament, find_filament_old_a	Waits for a steady load current	active
+E7109	E405:30B9	wait_load_current	yes	acb_standard, find_filament_saturation, auto_filament, find_filament_old_a	If the last gun command was 4101: waits for the next 62xx (load current), at most 0.3 s. The value is not used	active
 E7160	E405:3110	acb_standard	yes	auto_contrast_brightness	Contrast and brightness with the SEI detector	active
 E71A0	E405:3150	auto_contrast_brightness	yes	function 2, auto_stig_SEI, auto_filament, afd_secondary, after_chain, chain_all_old	Chooses the contrast and brightness function by signal	active
 E722A	E721:001A	set_stig_Y	yes	pick_best_stig, stig_grid, chain_focus_stig_fine, chain_focus_stig, stig_grid_with_arguments, chain_all_old	Stigmator Y	active
@@ -244,7 +244,7 @@ E9096	E778:1916	agun_request_bus	yes	auto_filament, auto_gun_full	Start of a gun
 E90FC	E778:197C	agun_set_kV_and_wait	yes	auto_gun_full	Changes the kV and waits	active
 E916C	E778:19EC	auto_filament	yes	auto_gun	Filament only	active
 E91FE	E778:1A7E	auto_gun_full	yes	auto_gun	kV down, alignment, filament, kV back	active
-E95F8	E778:1E78	auto_gun	yes	function 1	Chooses between auto_filament and auto_gun_full. Not used	active
+E95F8	E778:1E78	auto_gun	yes	function 1	Entry of 4101: auto_filament after 3E01, else auto_gun_full	active
 E9628	E962:0008	now_80_kV	yes	message 80xx (value)	Message 80xx: stores the value that the board reports	active
 E9662	E962:0042	now_81_filament	yes	message 81xx (value)	Message 81xx: stores the value that the board reports	active
 E9674	E962:0054	now_82_bias_coarse	yes	message 82xx (value)	Message 82xx: stores the value that the board reports	active

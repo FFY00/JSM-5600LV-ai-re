@@ -258,6 +258,34 @@ bias: 1E10, gun bias: a kV from the program's list, and one that is not in it
     kV code 1E: starts with coarse 00 fine 40, ends with coarse 00 fine 40
     PASS  30 kV starts at FF/C8, 10 kV at A0/C8
     PASS  a kV that is not in the list does not start at fine C8
+bias_stop: 1E11, stop of the bias search: during the search, and before it while the kV changes
+    1E11 at None     123 steps, ends at coarse FC fine 00, 1E11 0004 not sent
+    1E11 at 12        12 steps, ends at coarse FC fine B3, 1E11 0004 sent
+    1E11 at kV       123 steps, ends at coarse FC fine 00, 1E11 0004 not sent
+    PASS  1E11 stops the search at once
+    PASS  1E11 during the kV change is ignored
+acb_after_gun: The wait at the start of ACB when the last gun command was 4101 (written into the variable)
+    after 4102 2.38 s, after 4101 2.69 s
+    PASS  ACB waits about 0.3 s after 4101
+working_distance_1F09: 1F09, objective for a distance in mm: calculated and kept, nothing is sent
+     3 mm: 800 -> 1015
+     5 mm: 800 -> DCE
+    10 mm: 800 -> BA5
+    20 mm: 800 -> 97E
+    39 mm: 800 -> 76E
+    48 mm: 800 -> 6F3
+    53 mm: 800 -> 6B8
+     2 mm: 800 -> 800
+    55 mm: 800 -> 800
+    PASS  the setting falls from 5 to 48 mm
+    PASS  outside 3 to 53 mm nothing changes
+    PASS  nothing is sent and the lens board is not touched
+reports_1E07: 1E07 00xx starts the 1E87 reports, 01xx stops them
+    0014 018F, every 0.65 s. After the stop: 0
+    PASS  distance (00dd) and reference (01rr) in turn until 1E07 0100
+filament_only: 4101 after 3E01: only the filament, at the present kV
+    13 s, filament 92, condenser register 250
+    PASS  no kV change, no tilt or shift, condenser back
 z_wrong_place: 1E14 1401 with the stage at 20 mm, and at 48 mm
     at 20 mm: 1E14 1404 | 1E85 0080 | 1E85 0199 | 1E87 0014 | 1E14 1402
     at 48 mm: 1E14 1404 | 1E85 0000 | 1E85 0199 | 1E87 0032 | 1E14 1402
@@ -276,4 +304,4 @@ faults: Faults of the scan pattern chips, the scan and the video input. Right va
     PASS  no scan: focus is wrong
     PASS  no video: contrast and brightness at their ends, stigmator off the grid
 
-36 run, all checks pass
+41 run, all checks pass

@@ -191,6 +191,21 @@ def load_names(path):
     return code, data, port
 
 
+def track(i, const):
+    "Follows constants through straight-line code: mov ax, 40 / mov es, ax. Anything not understood is forgotten"
+    o = i.operands
+    if i.mnemonic == 'mov' and len(o) == 2 and o[0].type == X86_OP_REG:
+        r = i.reg_name(o[0].reg); v = o[1].imm & 0xffff if o[1].type == X86_OP_IMM and o[1].size == 2 else const.get(i.reg_name(o[1].reg)) if o[1].type == X86_OP_REG else None
+        if r[-1] in 'lh': r = r[0] + 'x'; v = None
+        const.pop(r, None)
+        if v is not None: const[r] = v
+        return
+    if i.id in (X86_INS_CALL, X86_INS_LCALL, X86_INS_INT) or i.id in (X86_INS_JMP, X86_INS_LJMP, X86_INS_RET, X86_INS_RETF, X86_INS_IRET): const.clear(); return
+    if i.mnemonic in ('les', 'lds') or i.mnemonic == 'pop' and i.op_str in ('es', 'ds'): const.pop('es', None)
+    for r in i.regs_access()[1]:
+        n = i.reg_name(r); const.pop(n[0] + 'x' if n[-1] in 'lh' and len(n) == 2 else n, None)
+
+
 def emit(d, path, names):
     code, data, port = names
     def sa(a, cs): return f'{cs:04X}:{(a - (cs << 4)) & 0xffff:04X}'
@@ -201,6 +216,7 @@ def emit(d, path, names):
         if d.ram is None or d.ds is None: return None
         p = (d.ds << 4) + off; s = d.ram[p:p + 60].split(b'\0')[0]
         if len(s) >= 3 and all(32 <= c < 127 or c in (9, 10, 13) for c in s): return repr(s.decode())
+    const = {}      # registers with a known value, to name es: accesses to the data segment
     out = open(path, 'w'); a = d.base; end = d.base + len(d.img)
     while a < end:
         if a in d.ins:
@@ -214,6 +230,7 @@ def emit(d, path, names):
                 out.write('; called from ' + (', '.join(who[:12]) + (f' and {len(who)-12} more' if len(who) > 12 else '') if who else 'nowhere directly') + '\n')
                 out.write(f'{label(a)}:\n')
             elif refs: out.write(f'{label(a)}:\n')
+            if a in d.funcs or refs: const.clear()
             note = []; op = i.op_str
             if i.id in JCC or i.id in (X86_INS_JMP, X86_INS_CALL) and i.operands[0].type == X86_OP_IMM:
                 op = label((cs << 4) + (i.operands[0].imm & 0xffff))
@@ -226,6 +243,9 @@ def emit(d, path, names):
                     k = [t for f, t in users if f == a]
                     s = text(off) if 'a' in k else None
                     if s: note.append(s)
+            if d.ds is not None and const.get('es') == d.ds:
+                note += [data[o.mem.disp & 0xffff] for o in i.operands if o.type == X86_OP_MEM and o.mem.segment == X86_REG_ES and o.mem.disp & 0xffff in data and data[o.mem.disp & 0xffff] not in note]
+            track(i, const)
             if i.id in (X86_INS_IN, X86_INS_OUT):
                 for p, us in d.ports.items():
                     for f, k, v in us:

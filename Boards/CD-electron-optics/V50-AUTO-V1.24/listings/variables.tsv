@@ -13,7 +13,7 @@ offset	bytes	name	used by	meaning
 004A	4	saved_WD_mm	save_WD_mm, get_saved_WD_mm	Z sensor distance at the last focus, floating point
 004E	4	target_peak_to_peak	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, set_targets_other, step_BEI_gain_5, and 9 more	Contrast target of the running search
 0052	4	target_average	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, set_targets_other, step_brightness_down_to_target, and 17 more	Brightness target of the running search
-0056	4	report_target_contrast	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, COMPO_gain_relay5_by_distance, COMPO_gain_relay1_3_by_distance	Copied from the report table, never read
+0056	4	report_target_contrast	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, COMPO_gain_relay5_by_distance, COMPO_gain_relay1_3_by_distance	Target of the last COMPO gain search: twice the mean distance from 80. 0E at level 0
 005A	4	report_target_brightness	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, set_targets_other	Copied from the report table, never read
 005E	36	targets_avg_SEI	main, after_kv_change, wait_beam_on, set_brightness, svc_1E0D_targets, set_targets_SEI, and 15 more	Average target for the levels +4 to -4, SEI. Middle value from 1E0D
 0082	36	targets_pp_SEI	svc_1E0D_targets, set_targets_SEI, set_targets_PMT2, auto_stig_grid, AFC_fine_WD_below_40, afd_secondary, and 9 more	Peak-to-peak target for the levels -4 to +4, SEI
@@ -233,7 +233,7 @@ offset	bytes	name	used by	meaning
 0894	1	video_dac_offset	store_video_offset, get_video_offset	A/D offset for the video
 0895	1	video_dac_gain	store_video_gain, get_video_gain	A/D gain for the video
 0896	2	report_ticks_1E07	report_calibration	Counts 46 ticks down to the next 1E87
-0898	2	report_1E07_on	get_1E07_running, svc_1E07_reports	1 while 1E07 0001 is active
+0898	2	report_1E07_on	get_1E07_running, svc_1E07_reports	1 after 1E07 00xx, 0 after 01xx
 089A	2	timeout_left	set_timeout_left, timeout_running	Ticks of 10 ms
 089C	38	levels_contrast	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, idle_contrast_level, build_contrast_levels	19 limits for the contrast level in the 4B report
 08C2	38	levels_brightness	set_targets_SEI, set_targets_PMT2, set_targets_TOPO, set_targets_COMPO, set_targets_other, idle_brightness_level, and 1 more	19 limits for the brightness level
@@ -320,10 +320,10 @@ offset	bytes	name	used by	meaning
 46FC	20	BEI_levels_2	cmd_1C_BEI_tables	Second copy of 1C0C-1C15
 4710	24	four_readings	measure_swing_4, measure_average_4	For 1E0F
 4728	2	video_zero	set_video_zero, get_video_zero	Average of the grounded input
-480A	10	AFC_align_table_X	store_AFC_alignment_default	Coil alignment by kV and distance
+480A	10	AFC_align_table_X	store_AFC_alignment_default	Second copy of table 1F03, coil alignment by kV and distance. Written, never read: AFC_align_table is the one in use
 4814	10	AFC_align_table_Y	store_AFC_alignment_default	The same for Y
-481E	2	AFC_align_last_X	store_AFC_alignment_default	Last entry of the two tables above
-4828	2	AFC_align_last_Y	store_AFC_alignment_default	
+481E	2	AFC_align_last_X	store_AFC_alignment_default	Last entry received with 1F03. Written, never read
+4828	2	AFC_align_last_Y	store_AFC_alignment_default	The same for Y
 4832	6	idle_reading_old	idle_swing_old (not used)	Work area of an unused routine
 4838	6	idle_contrast_reading	idle_swing_measure	Work area of idle_contrast
 483E	6	idle_brightness_reading	idle_average_measure	Work area of idle_brightness
@@ -355,7 +355,7 @@ offset	bytes	name	used by	meaning
 54F2	4	scan_offsets_1E03		1E03
 54F6	2	focus_distance	update_focus_distance, calc_focus_distance, store_focus_distance, get_focus_distance, eos_AFC_alignment_hw, eos_AFC_alignment_shadow, and 8 more	Focus distance from the lens current, 0.1 mm
 54F8	1	scan_range	write_scan_fine_tables_hw, write_scan_offsets_hw, eos_magnification_limits_hw, eos_magnification_limits_shadow, set_scan_width_EOS_copy (not used), get_scan_range (not used)	EOS copy: range relay for the magnification
-54FA	4	scan_widths	eos_lens_currents_hw, eos_lens_currents_shadow, get_scan_widths (not used)	EOS copy: scan width X and Y
+54FA	4	scan_widths	update_focus_distance, eos_lens_currents_hw, eos_lens_currents_shadow, get_scan_widths (not used)	EOS copy: scan width X and Y
 54FE	1	tx_write	queue_message, tx_space, isr_serial_rx, init_rs485	Write position
 54FF	1	bus_byte_number	isr_serial_tx, isr_serial_rx	Byte number in the bytes being sent
 5500	128	tx_ring	queue_message, isr_serial_tx	Ring of bytes to send: length, then the message

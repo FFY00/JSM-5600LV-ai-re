@@ -46,7 +46,7 @@ Enough detail to write these functions again, or to predict what the program doe
 
 *[F: E73C1, E7119, E6EE1, E6BD0, E6AFD, E6A4B, E61B0]*
 
-1. Wait for the load current to settle. Measure average (DC, clock 28) and swing (AC, clock 50), both with pattern BA and 200 samples.
+1. If the last gun command was 4101, wait for the next 62xx (load current), at most 0.3 s. Its value is not looked at. *[F: E736A]* The number of that command is never cleared, so every contrast run after a full alignment waits, until another 41xx comes. Measure average (DC, clock 28) and swing (AC, clock 50), both with pattern BA and 200 samples.
 2. **If the average is within 0A and the swing within 7 of the target, go to step 5.** This is the normal case when it is pressed twice: about 1.1 s instead of 2.1 s. *[E: `acb_samples`]*
 3. Brightness 680. Contrast 180…FFF /40 until the swing reaches the target. If never: the same again with groups of 40 samples. If that fails too, contrast stays at the end of its range.
 4. Brightness: halve the range 000…FFF, at most 20 steps (decimal), until the average is within 2 of the target. If that fails: 000…FFF /40.
@@ -167,7 +167,7 @@ The centre is the program's own [expected objective setting](#expected-objective
 
 **Wide search:** OL 666…FFF, step 8 below 800 and 10 above, pattern BA, clock 64, 200 samples. *[F: EFA3A]*
 
-**The wide search is the weak point.** Far from focus all scores are nearly equal, so noise alone can give five falling scores in a row. Then it stops long before the real focus. In the emulator, on slightly noisy pictures, between none and one in four first focuses ended 550 to 1650 counts (decimal) too low, and the program reported success. **The second focus was right every time,** because it uses the table. *[E: `first_focus`]* With pure noise, five falls in a row have a chance of about 1 in 720 at each step (C). The sweep has about 25 to 140 steps before the focus, more at a short distance and high kV.
+**The wide search is the weak point.** Far from focus all scores are nearly equal, so noise alone can give five falling scores in a row. Then it stops long before the real focus. In the emulator, on slightly noisy pictures, between none and one in four first focuses ended 550 to 1650 counts (decimal) too low, and the program reported success. **The second focus was right every time** at the tested magnification code 50, because it uses the table. *[E: `first_focus`]* With pure noise, five falls in a row have a chance of about 1 in 720 at each step (C). The sweep has about 25 to 140 steps before the focus, more at a short distance and high kV.
 
 ### AFC loop, medium, fine
 
@@ -348,7 +348,8 @@ kV codes 1B–24 share one row, 25–2E one, 2F–34 one. Codes above 34 use the
 
 1. Change to that kV. Lower the coarse value (02xx) until the current is at most 6 below the target: by 3 while 29 or more is missing, by 2 while 15 or more is missing, else by 1.
 2. Then lower the fine value (03xx) in the same way until the target is reached.
-3. Send the result as 1F01. If both searches fail, coarse and fine go to FF.
+3. Send the result as 1F01. If both searches fail, coarse and fine go to FF. If only the fine search fails, fine stays at 00. *[E: `bias_stop`]*
+4. **1E11 stops the search.** The bias then stays at its last step, and the kV is not changed back. A 1E11 that comes while the program still waits for the kV is ignored. *[F: F306C]* *[E: `bias_stop`]*
 
 - **It only lowers.** If the start value already gives enough current, it is accepted as it is, even when the current is far too high. *[E: `bias`]*
 - **Other kV codes have no start value.** The program then uses whatever is on the stack, 00 and 40 in the emulator. *[E: `bias`]* That is a low bias value, so the load current can be high (I). Use only the codes above.

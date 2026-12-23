@@ -3064,12 +3064,12 @@ WD_to_raw_unused:
   E079:18AA  8946ea         mov word ptr [bp - 0x16], ax
   E079:18AD  b84000         mov ax, 0x40
   E079:18B0  8ec0           mov es, ax
-  E079:18B2  26803ebc460a   cmp byte ptr es:[0x46bc], 0xa
+  E079:18B2  26803ebc460a   cmp byte ptr es:[0x46bc], 0xa          ; kV_index
   E079:18B8  7351           jae loc_E079_190B
   E079:18BA  c646f102       mov byte ptr [bp - 0xf], 2
   E079:18BE  817eea7009     cmp word ptr [bp - 0x16], 0x970
   E079:18C3  7212           jb loc_E079_18D7
-  E079:18C5  26803ebc4604   cmp byte ptr es:[0x46bc], 4
+  E079:18C5  26803ebc4604   cmp byte ptr es:[0x46bc], 4            ; kV_index
   E079:18CB  7606           jbe loc_E079_18D3
   E079:18CD  c646f109       mov byte ptr [bp - 0xf], 9
   E079:18D1  eb04           jmp loc_E079_18D7
@@ -3080,9 +3080,9 @@ loc_E079_18D7:
   E079:18DC  727d           jb loc_E079_195B
   E079:18DE  b84000         mov ax, 0x40
   E079:18E1  8ec0           mov es, ax
-  E079:18E3  26803ebc4604   cmp byte ptr es:[0x46bc], 4
+  E079:18E3  26803ebc4604   cmp byte ptr es:[0x46bc], 4            ; kV_index
   E079:18E9  7614           jbe loc_E079_18FF
-  E079:18EB  26803ebc4606   cmp byte ptr es:[0x46bc], 6
+  E079:18EB  26803ebc4606   cmp byte ptr es:[0x46bc], 6            ; kV_index
   E079:18F1  7606           jbe loc_E079_18F9
   E079:18F3  c646f10a       mov byte ptr [bp - 0xf], 0xa
   E079:18F7  eb62           jmp loc_E079_195B
@@ -3128,7 +3128,7 @@ loc_E079_195B:
   E079:195B  8b46ea         mov ax, word ptr [bp - 0x16]
   E079:195E  b94000         mov cx, 0x40
   E079:1961  8ec1           mov es, cx
-  E079:1963  262b063209     sub ax, word ptr es:[0x932]
+  E079:1963  262b063209     sub ax, word ptr es:[0x932]            ; WD_zero_offset
   E079:1968  8946f2         mov word ptr [bp - 0xe], ax
   E079:196B  2bd2           sub dx, dx
   E079:196D  52             push dx
@@ -3226,15 +3226,15 @@ loc_E079_1A4B:
 loc_E079_1A55:
   E079:1A55  b94000         mov cx, 0x40
   E079:1A58  8ec1           mov es, cx
-  E079:1A5A  26a07c01       mov al, byte ptr es:[0x17c]
+  E079:1A5A  26a07c01       mov al, byte ptr es:[0x17c]            ; magnification
   E079:1A5E  3a46fd         cmp al, byte ptr [bp - 3]
   E079:1A61  7307           jae loc_E079_1A6A
   E079:1A63  8a46fd         mov al, byte ptr [bp - 3]
-  E079:1A66  26a27c01       mov byte ptr es:[0x17c], al
+  E079:1A66  26a27c01       mov byte ptr es:[0x17c], al            ; magnification
 loc_E079_1A6A:
   E079:1A6A  b94000         mov cx, 0x40
   E079:1A6D  8ec1           mov es, cx
-  E079:1A6F  26a07c01       mov al, byte ptr es:[0x17c]
+  E079:1A6F  26a07c01       mov al, byte ptr es:[0x17c]            ; magnification
   E079:1A73  8846fd         mov byte ptr [bp - 3], al
   E079:1A76  2ae4           sub ah, ah
   E079:1A78  b105           mov cl, 5
@@ -3309,7 +3309,7 @@ loc_E079_1B0C:
   E079:1B1D  50             push ax
   E079:1B1E  b84000         mov ax, 0x40
   E079:1B21  8ec0           mov es, ax
-  E079:1B23  268a1ebc46     mov bl, byte ptr es:[0x46bc]
+  E079:1B23  268a1ebc46     mov bl, byte ptr es:[0x46bc]           ; kV_index
   E079:1B28  2aff           sub bh, bh
   E079:1B2A  d1e3           shl bx, 1
   E079:1B2C  b874f4         mov ax, 0xf474
@@ -3371,7 +3371,7 @@ loc_E079_1BBF:
   E079:1BC5  8846fe         mov byte ptr [bp - 2], al
   E079:1BC8  b94000         mov cx, 0x40
   E079:1BCB  8ec1           mov es, cx
-  E079:1BCD  26a2f854       mov byte ptr es:[0x54f8], al
+  E079:1BCD  26a2f854       mov byte ptr es:[0x54f8], al           ; scan_range
   E079:1BD1  2ae4           sub ah, ah
   E079:1BD3  50             push ax
   E079:1BD4  2bc0           sub ax, ax
@@ -3433,7 +3433,7 @@ update_focus_distance:
   E143:0FA2  b84000         mov ax, 0x40
   E143:0FA5  8ec0           mov es, ax
   E143:0FA7  26ff36fc54     push word ptr es:[0x54fc]
-  E143:0FAC  26ff36fa54     push word ptr es:[0x54fa]
+  E143:0FAC  26ff36fa54     push word ptr es:[0x54fa]              ; scan_widths
   E143:0FB1  bb920f         mov bx, 0xf92
   E143:0FB4  0e             push cs
   E143:0FB5  07             pop es
@@ -3465,7 +3465,7 @@ loc_E143_0FF1:
   E143:0FFA  051e00         add ax, 0x1e
   E143:0FFD  b94000         mov cx, 0x40
   E143:1000  8ec1           mov es, cx
-  E143:1002  26a3f654       mov word ptr es:[0x54f6], ax
+  E143:1002  26a3f654       mov word ptr es:[0x54f6], ax           ; focus_distance
   E143:1006  9a0a00b1f8     lcall eos_magnification_limits_hw
   E143:100B  9a040062f5     lcall write_scan_offsets_hw
   E143:1010  9a060053f5     lcall write_scan_fine_tables_hw
@@ -3488,7 +3488,7 @@ set_OL:
   E143:102D  8b4606         mov ax, word ptr [bp + 6]
   E143:1030  b94000         mov cx, 0x40
   E143:1033  8ec1           mov es, cx
-  E143:1035  26a35801       mov word ptr es:[0x158], ax
+  E143:1035  26a35801       mov word ptr es:[0x158], ax            ; OL
   E143:1039  9a0a00ebf8     lcall eos_lens_currents_hw
   E143:103E  e855ff         call update_focus_distance
   E143:1041  9a040062f5     lcall write_scan_offsets_hw
@@ -3497,7 +3497,7 @@ set_OL:
   E143:1050  9a000009f8     lcall eos_AFC_alignment_hw
   E143:1055  b84000         mov ax, 0x40
   E143:1058  8ec0           mov es, ax
-  E143:105A  26ff365801     push word ptr es:[0x158]
+  E143:105A  26ff365801     push word ptr es:[0x158]               ; OL
   E143:105F  b82400         mov ax, 0x24
   E143:1062  50             push ax
   E143:1063  b004           mov al, 4
@@ -3524,7 +3524,7 @@ set_OL_fine:
   E143:1081  8b4606         mov ax, word ptr [bp + 6]
   E143:1084  b94000         mov cx, 0x40
   E143:1087  8ec1           mov es, cx
-  E143:1089  26a35a01       mov word ptr es:[0x15a], ax
+  E143:1089  26a35a01       mov word ptr es:[0x15a], ax            ; OL_fine
   E143:108D  50             push ax
   E143:108E  b82000         mov ax, 0x20
   E143:1091  50             push ax
@@ -4158,7 +4158,7 @@ set_AFC:
   E143:1571  8b4606         mov ax, word ptr [bp + 6]
   E143:1574  b94000         mov cx, 0x40
   E143:1577  8ec1           mov es, cx
-  E143:1579  26a37a01       mov word ptr es:[0x17a], ax
+  E143:1579  26a37a01       mov word ptr es:[0x17a], ax            ; AFC
   E143:157D  50             push ax
   E143:157E  b82800         mov ax, 0x28
   E143:1581  50             push ax
@@ -4507,7 +4507,7 @@ loc_E143_1815:
   E143:182F  d1e3           shl bx, 1
   E143:1831  b94000         mov cx, 0x40
   E143:1834  8ec1           mov es, cx
-  E143:1836  268987262d     mov word ptr es:[bx + 0x2d26], ax
+  E143:1836  268987262d     mov word ptr es:[bx + 0x2d26], ax      ; block_swings
   E143:183B  268997282d     mov word ptr es:[bx + 0x2d28], dx
   E143:1840  c646f100       mov byte ptr [bp - 0xf], 0
   E143:1844  c646f0ff       mov byte ptr [bp - 0x10], 0xff
@@ -4524,7 +4524,7 @@ loc_E143_185A:
   E143:185F  d1e3           shl bx, 1
   E143:1861  b84000         mov ax, 0x40
   E143:1864  8ec0           mov es, ax
-  E143:1866  268b87262d     mov ax, word ptr es:[bx + 0x2d26]
+  E143:1866  268b87262d     mov ax, word ptr es:[bx + 0x2d26]      ; block_swings
   E143:186B  268b97282d     mov dx, word ptr es:[bx + 0x2d28]
   E143:1870  0146fc         add word ptr [bp - 4], ax
   E143:1873  1156fe         adc word ptr [bp - 2], dx
@@ -6462,7 +6462,7 @@ send_distance_debug:
 loc_E143_2909:
   E143:2909  b84000         mov ax, 0x40
   E143:290C  8ec0           mov es, ax
-  E143:290E  26ff36f654     push word ptr es:[0x54f6]
+  E143:290E  26ff36f654     push word ptr es:[0x54f6]              ; focus_distance
   E143:2913  b8001f         mov ax, 0x1f00
   E143:2916  50             push ax
   E143:2917  9a0c00f1f9     lcall send_2_words
@@ -7004,13 +7004,13 @@ loc_E405_009C:
   E405:009C  8b4606         mov ax, word ptr [bp + 6]
   E405:009F  b94000         mov cx, 0x40
   E405:00A2  8ec1           mov es, cx
-  E405:00A4  26a37401       mov word ptr es:[0x174], ax
+  E405:00A4  26a37401       mov word ptr es:[0x174], ax            ; brightness_other
   E405:00A8  eb0c           jmp loc_E405_00B6
 loc_E405_00AA:
   E405:00AA  8b4606         mov ax, word ptr [bp + 6]
   E405:00AD  b94000         mov cx, 0x40
   E405:00B0  8ec1           mov es, cx
-  E405:00B2  26a36201       mov word ptr es:[0x162], ax
+  E405:00B2  26a36201       mov word ptr es:[0x162], ax            ; brightness
 loc_E405_00B6:
   E405:00B6  ff7606         push word ptr [bp + 6]
   E405:00B9  b8c000         mov ax, 0xc0
@@ -7072,13 +7072,13 @@ loc_E405_0125:
   E405:0125  8b4606         mov ax, word ptr [bp + 6]
   E405:0128  b94000         mov cx, 0x40
   E405:012B  8ec1           mov es, cx
-  E405:012D  26a37601       mov word ptr es:[0x176], ax
+  E405:012D  26a37601       mov word ptr es:[0x176], ax            ; contrast_other
   E405:0131  eb0c           jmp loc_E405_013F
 loc_E405_0133:
   E405:0133  8b4606         mov ax, word ptr [bp + 6]
   E405:0136  b94000         mov cx, 0x40
   E405:0139  8ec1           mov es, cx
-  E405:013B  26a36401       mov word ptr es:[0x164], ax
+  E405:013B  26a36401       mov word ptr es:[0x164], ax            ; contrast
 loc_E405_013F:
   E405:013F  8d46fe         lea ax, [bp - 2]
   E405:0142  16             push ss
@@ -7179,25 +7179,25 @@ loc_E405_01FB:
   E405:01FB  8b4606         mov ax, word ptr [bp + 6]
   E405:01FE  b94000         mov cx, 0x40
   E405:0201  8ec1           mov es, cx
-  E405:0203  26a36e01       mov word ptr es:[0x16e], ax
+  E405:0203  26a36e01       mov word ptr es:[0x16e], ax            ; contrast_TOPO
   E405:0207  eb28           jmp loc_E405_0231
 loc_E405_0209:
   E405:0209  8b4606         mov ax, word ptr [bp + 6]
   E405:020C  b94000         mov cx, 0x40
   E405:020F  8ec1           mov es, cx
-  E405:0211  26a37201       mov word ptr es:[0x172], ax
+  E405:0211  26a37201       mov word ptr es:[0x172], ax            ; contrast_COMPO
   E405:0215  eb1a           jmp loc_E405_0231
 loc_E405_0217:
   E405:0217  8b4606         mov ax, word ptr [bp + 6]
   E405:021A  b94000         mov cx, 0x40
   E405:021D  8ec1           mov es, cx
-  E405:021F  26a38e01       mov word ptr es:[0x18e], ax
+  E405:021F  26a38e01       mov word ptr es:[0x18e], ax            ; contrast_SHADOW
   E405:0223  eb0c           jmp loc_E405_0231
 loc_E405_0225:
   E405:0225  8b4606         mov ax, word ptr [bp + 6]
   E405:0228  b94000         mov cx, 0x40
   E405:022B  8ec1           mov es, cx
-  E405:022D  26a36401       mov word ptr es:[0x164], ax
+  E405:022D  26a36401       mov word ptr es:[0x164], ax            ; contrast
 loc_E405_0231:
   E405:0231  ff7606         push word ptr [bp + 6]
   E405:0234  b8c000         mov ax, 0xc0
@@ -7239,25 +7239,25 @@ loc_E405_0275:
   E405:0275  8b4606         mov ax, word ptr [bp + 6]
   E405:0278  b94000         mov cx, 0x40
   E405:027B  8ec1           mov es, cx
-  E405:027D  26a36c01       mov word ptr es:[0x16c], ax
+  E405:027D  26a36c01       mov word ptr es:[0x16c], ax            ; brightness_TOPO
   E405:0281  eb28           jmp loc_E405_02AB
 loc_E405_0283:
   E405:0283  8b4606         mov ax, word ptr [bp + 6]
   E405:0286  b94000         mov cx, 0x40
   E405:0289  8ec1           mov es, cx
-  E405:028B  26a37001       mov word ptr es:[0x170], ax
+  E405:028B  26a37001       mov word ptr es:[0x170], ax            ; brightness_COMPO
   E405:028F  eb1a           jmp loc_E405_02AB
 loc_E405_0291:
   E405:0291  8b4606         mov ax, word ptr [bp + 6]
   E405:0294  b94000         mov cx, 0x40
   E405:0297  8ec1           mov es, cx
-  E405:0299  26a39001       mov word ptr es:[0x190], ax
+  E405:0299  26a39001       mov word ptr es:[0x190], ax            ; brightness_SHADOW
   E405:029D  eb0c           jmp loc_E405_02AB
 loc_E405_029F:
   E405:029F  8b4606         mov ax, word ptr [bp + 6]
   E405:02A2  b94000         mov cx, 0x40
   E405:02A5  8ec1           mov es, cx
-  E405:02A7  26a36201       mov word ptr es:[0x162], ax
+  E405:02A7  26a36201       mov word ptr es:[0x162], ax            ; brightness
 loc_E405_02AB:
   E405:02AB  ff7606         push word ptr [bp + 6]
   E405:02AE  b8c000         mov ax, 0xc0
@@ -7286,7 +7286,7 @@ set_shadow_contrast:
   E405:02CF  8b4606         mov ax, word ptr [bp + 6]
   E405:02D2  b94000         mov cx, 0x40
   E405:02D5  8ec1           mov es, cx
-  E405:02D7  26a36a01       mov word ptr es:[0x16a], ax
+  E405:02D7  26a36a01       mov word ptr es:[0x16a], ax            ; shadow_contrast
   E405:02DB  50             push ax
   E405:02DC  b8c400         mov ax, 0xc4
   E405:02DF  50             push ax
@@ -7313,7 +7313,7 @@ set_COMPO_brightness:
   E405:02FB  8b4606         mov ax, word ptr [bp + 6]
   E405:02FE  b94000         mov cx, 0x40
   E405:0301  8ec1           mov es, cx
-  E405:0303  26a37801       mov word ptr es:[0x178], ax
+  E405:0303  26a37801       mov word ptr es:[0x178], ax            ; COMPO_brightness_now
   E405:0307  50             push ax
   E405:0308  b8c400         mov ax, 0xc4
   E405:030B  50             push ax
@@ -7367,11 +7367,11 @@ set_BEI_gain_relays:
   E405:0353  7729           ja loc_E405_037E
   E405:0355  b94000         mov cx, 0x40
   E405:0358  8ec1           mov es, cx
-  E405:035A  26a08d01       mov al, byte ptr es:[0x18d]
+  E405:035A  26a08d01       mov al, byte ptr es:[0x18d]            ; BEI_gain_relays
   E405:035E  2480           and al, 0x80
   E405:0360  8846ff         mov byte ptr [bp - 1], al
   E405:0363  0a4606         or al, byte ptr [bp + 6]
-  E405:0366  26a28d01       mov byte ptr es:[0x18d], al
+  E405:0366  26a28d01       mov byte ptr es:[0x18d], al            ; BEI_gain_relays
   E405:036A  2ae4           sub ah, ah
   E405:036C  50             push ax
   E405:036D  2bc0           sub ax, ax
@@ -7400,7 +7400,7 @@ get_BEI_gain_relays:
   E405:038B  8ed8           mov ds, ax
   E405:038D  b94000         mov cx, 0x40
   E405:0390  8ec1           mov es, cx
-  E405:0392  26a08d01       mov al, byte ptr es:[0x18d]
+  E405:0392  26a08d01       mov al, byte ptr es:[0x18d]            ; BEI_gain_relays
   E405:0396  250f00         and ax, 0xf
   E405:0399  1f             pop ds
   E405:039A  5d             pop bp
@@ -12445,7 +12445,7 @@ acb_mode1:
   E405:30B8  cb             retf 
 
 ; ---------------- wait_load_current   linear E7109
-; Waits for a steady load current
+; If the last gun command was 4101: waits for the next 62xx (load current), at most 0.3 s. The value is not used
 ; called from E405:311A, E778:0442, E778:07E1, E778:1A59
 wait_load_current:
   E405:30B9  55             push bp
@@ -12613,7 +12613,7 @@ set_stig_Y:
   E721:0023  8b4606         mov ax, word ptr [bp + 6]
   E721:0026  b94000         mov cx, 0x40
   E721:0029  8ec1           mov es, cx
-  E721:002B  26a36001       mov word ptr es:[0x160], ax
+  E721:002B  26a36001       mov word ptr es:[0x160], ax            ; stig_Y
   E721:002F  50             push ax
   E721:0030  b82c00         mov ax, 0x2c
   E721:0033  50             push ax
@@ -12640,7 +12640,7 @@ set_stig_X:
   E721:004F  8b4606         mov ax, word ptr [bp + 6]
   E721:0052  b94000         mov cx, 0x40
   E721:0055  8ec1           mov es, cx
-  E721:0057  26a35e01       mov word ptr es:[0x15e], ax
+  E721:0057  26a35e01       mov word ptr es:[0x15e], ax            ; stig_X
   E721:005B  50             push ax
   E721:005C  b82c00         mov ax, 0x2c
   E721:005F  50             push ax
@@ -16485,7 +16485,7 @@ loc_E778_1E6A:
   E95F7  .data 90                                               .
 
 ; ---------------- auto_gun   linear E95F8
-; Chooses between auto_filament and auto_gun_full. Not used
+; Entry of 4101: auto_filament after 3E01, else auto_gun_full
 ; pointer to it in data at 0016
 ; called from nowhere directly
 auto_gun:
@@ -18203,7 +18203,7 @@ loc_E9FC_0023:
   E9FC:002A  b84000         mov ax, 0x40
   E9FC:002D  8ec0           mov es, ax
   E9FC:002F  2bc0           sub ax, ax
-  E9FC:0031  2689874448     mov word ptr es:[bx + 0x4844], ax
+  E9FC:0031  2689874448     mov word ptr es:[bx + 0x4844], ax      ; curve_OL
   E9FC:0036  2689874648     mov word ptr es:[bx + 0x4846], ax
   E9FC:003B  ff46fe         inc word ptr [bp - 2]
 loc_E9FC_003E:
@@ -18218,7 +18218,7 @@ loc_E9FC_004C:
   E9FC:0053  b84000         mov ax, 0x40
   E9FC:0056  8ec0           mov es, ax
   E9FC:0058  2bc0           sub ax, ax
-  E9FC:005A  268987e60d     mov word ptr es:[bx + 0xde6], ax
+  E9FC:005A  268987e60d     mov word ptr es:[bx + 0xde6], ax       ; curve_AFC_full
   E9FC:005F  268987e80d     mov word ptr es:[bx + 0xde8], ax
   E9FC:0064  ff46fe         inc word ptr [bp - 2]
 loc_E9FC_0067:
@@ -18233,7 +18233,7 @@ loc_E9FC_0075:
   E9FC:007C  b84000         mov ax, 0x40
   E9FC:007F  8ec0           mov es, ax
   E9FC:0081  2bc0           sub ax, ax
-  E9FC:0083  268987ea0f     mov word ptr es:[bx + 0xfea], ax
+  E9FC:0083  268987ea0f     mov word ptr es:[bx + 0xfea], ax       ; curve_AFC_medium
   E9FC:0088  268987ec0f     mov word ptr es:[bx + 0xfec], ax
   E9FC:008D  ff46fe         inc word ptr [bp - 2]
 loc_E9FC_0090:
@@ -18248,7 +18248,7 @@ loc_E9FC_009E:
   E9FC:00A5  b84000         mov ax, 0x40
   E9FC:00A8  8ec0           mov es, ax
   E9FC:00AA  2bc0           sub ax, ax
-  E9FC:00AC  268987ea11     mov word ptr es:[bx + 0x11ea], ax
+  E9FC:00AC  268987ea11     mov word ptr es:[bx + 0x11ea], ax      ; curve_AFC_fine
   E9FC:00B1  268987ec11     mov word ptr es:[bx + 0x11ec], ax
   E9FC:00B6  ff46fe         inc word ptr [bp - 2]
 loc_E9FC_00B9:
@@ -18263,7 +18263,7 @@ loc_E9FC_00C7:
   E9FC:00CE  b84000         mov ax, 0x40
   E9FC:00D1  8ec0           mov es, ax
   E9FC:00D3  2bc0           sub ax, ax
-  E9FC:00D5  268987ea13     mov word ptr es:[bx + 0x13ea], ax
+  E9FC:00D5  268987ea13     mov word ptr es:[bx + 0x13ea], ax      ; curve_AFC_finest
   E9FC:00DA  268987ec13     mov word ptr es:[bx + 0x13ec], ax
   E9FC:00DF  ff46fe         inc word ptr [bp - 2]
 loc_E9FC_00E2:
@@ -18669,7 +18669,7 @@ min_swing_for_focus:
   E9FC:036D  26833e500000   cmp word ptr es:[0x50], 0
   E9FC:0373  7712           ja loc_E9FC_0387
   E9FC:0375  7508           jne loc_E9FC_037F
-  E9FC:0377  26833e4e0014   cmp word ptr es:[0x4e], 0x14
+  E9FC:0377  26833e4e0014   cmp word ptr es:[0x4e], 0x14           ; target_peak_to_peak
   E9FC:037D  7308           jae loc_E9FC_0387
 loc_E9FC_037F:
   E9FC:037F  b82000         mov ax, 0x20
@@ -18680,7 +18680,7 @@ loc_E9FC_037F:
 loc_E9FC_0387:
   E9FC:0387  b94000         mov cx, 0x40
   E9FC:038A  8ec1           mov es, cx
-  E9FC:038C  26a14e00       mov ax, word ptr es:[0x4e]
+  E9FC:038C  26a14e00       mov ax, word ptr es:[0x4e]             ; target_peak_to_peak
   E9FC:0390  2d0e00         sub ax, 0xe
   E9FC:0393  8946fe         mov word ptr [bp - 2], ax
   E9FC:0396  1f             pop ds
@@ -19026,7 +19026,7 @@ loc_E9FC_067E:
 loc_E9FC_0686:
   E9FC:0686  b94000         mov cx, 0x40
   E9FC:0689  8ec1           mov es, cx
-  E9FC:068B  26a15200       mov ax, word ptr es:[0x52]
+  E9FC:068B  26a15200       mov ax, word ptr es:[0x52]             ; target_average
   E9FC:068F  268b165400     mov dx, word ptr es:[0x54]
   E9FC:0694  3b16cc46       cmp dx, word ptr [0x46cc]
   E9FC:0698  7220           jb loc_E9FC_06BA
@@ -19036,7 +19036,7 @@ loc_E9FC_0686:
 loc_E9FC_06A2:
   E9FC:06A2  b94000         mov cx, 0x40
   E9FC:06A5  8ec1           mov es, cx
-  E9FC:06A7  26a15200       mov ax, word ptr es:[0x52]
+  E9FC:06A7  26a15200       mov ax, word ptr es:[0x52]             ; target_average
   E9FC:06AB  268b165400     mov dx, word ptr es:[0x54]
   E9FC:06B0  2b06ca46       sub ax, word ptr [0x46ca]              ; usable_reading
   E9FC:06B4  1b16cc46       sbb dx, word ptr [0x46cc]
@@ -19046,7 +19046,7 @@ loc_E9FC_06BA:
   E9FC:06BD  8b16cc46       mov dx, word ptr [0x46cc]
   E9FC:06C1  b94000         mov cx, 0x40
   E9FC:06C4  8ec1           mov es, cx
-  E9FC:06C6  262b065200     sub ax, word ptr es:[0x52]
+  E9FC:06C6  262b065200     sub ax, word ptr es:[0x52]             ; target_average
   E9FC:06CB  261b165400     sbb dx, word ptr es:[0x54]
 loc_E9FC_06D0:
   E9FC:06D0  8946fa         mov word ptr [bp - 6], ax
@@ -21318,7 +21318,7 @@ rx_08_CL:
   EB8E:00BF  8b4608         mov ax, word ptr [bp + 8]
   EB8E:00C2  b94000         mov cx, 0x40
   EB8E:00C5  8ec1           mov es, cx
-  EB8E:00C7  26a35c01       mov word ptr es:[0x15c], ax
+  EB8E:00C7  26a35c01       mov word ptr es:[0x15c], ax            ; CL
   EB8E:00CB  1f             pop ds
   EB8E:00CC  5d             pop bp
   EB8E:00CD  cb             retf 
@@ -23888,7 +23888,7 @@ rx_80_kV:
   EB8E:0EB9  8a4606         mov al, byte ptr [bp + 6]
   EB8E:0EBC  b94000         mov cx, 0x40
   EB8E:0EBF  8ec1           mov es, cx
-  EB8E:0EC1  26a2bc46       mov byte ptr es:[0x46bc], al
+  EB8E:0EC1  26a2bc46       mov byte ptr es:[0x46bc], al           ; kV_index
   EB8E:0EC5  2bc0           sub ax, ax
   EB8E:0EC7  50             push ax
   EB8E:0EC8  9a0207fce9     lcall set_afd_level
@@ -24031,7 +24031,7 @@ rx_88_CL:
   EB8E:0F7D  8b4608         mov ax, word ptr [bp + 8]
   EB8E:0F80  b94000         mov cx, 0x40
   EB8E:0F83  8ec1           mov es, cx
-  EB8E:0F85  26a35c01       mov word ptr es:[0x15c], ax
+  EB8E:0F85  26a35c01       mov word ptr es:[0x15c], ax            ; CL
   EB8E:0F89  1f             pop ds
   EB8E:0F8A  5d             pop bp
   EB8E:0F8B  cb             retf 
@@ -24053,7 +24053,7 @@ rx_89_OL:
   EB8E:0FA2  8b4608         mov ax, word ptr [bp + 8]
   EB8E:0FA5  b94000         mov cx, 0x40
   EB8E:0FA8  8ec1           mov es, cx
-  EB8E:0FAA  26a35801       mov word ptr es:[0x158], ax
+  EB8E:0FAA  26a35801       mov word ptr es:[0x158], ax            ; OL
   EB8E:0FAE  9a7d01ebf8     lcall eos_lens_currents_shadow
   EB8E:0FB3  9a5c0128f5     lcall calc_focus_distance
   EB8E:0FB8  9a0802b1f8     lcall eos_magnification_limits_shadow
@@ -31482,7 +31482,7 @@ loc_EF9C_0285:
   EF9C:02C5  26ffb72815     push word ptr es:[bx + 0x1528]
   EF9C:02CA  b94000         mov cx, 0x40
   EF9C:02CD  8ec1           mov es, cx
-  EF9C:02CF  26a15200       mov ax, word ptr es:[0x52]
+  EF9C:02CF  26a15200       mov ax, word ptr es:[0x52]             ; target_average
   EF9C:02D3  268b165400     mov dx, word ptr es:[0x54]
   EF9C:02D8  59             pop cx
   EF9C:02D9  3bca           cmp cx, dx
@@ -31580,7 +31580,7 @@ loc_EF9C_036F:
   EF9C:03AF  26ffb72815     push word ptr es:[bx + 0x1528]
   EF9C:03B4  b94000         mov cx, 0x40
   EF9C:03B7  8ec1           mov es, cx
-  EF9C:03B9  26a15200       mov ax, word ptr es:[0x52]
+  EF9C:03B9  26a15200       mov ax, word ptr es:[0x52]             ; target_average
   EF9C:03BD  268b165400     mov dx, word ptr es:[0x54]
   EF9C:03C2  59             pop cx
   EF9C:03C3  3bca           cmp cx, dx
@@ -31691,7 +31691,7 @@ loc_EF9C_045E:
   EF9C:04B9  26ffb72815     push word ptr es:[bx + 0x1528]
   EF9C:04BE  b94000         mov cx, 0x40
   EF9C:04C1  8ec1           mov es, cx
-  EF9C:04C3  26a15200       mov ax, word ptr es:[0x52]
+  EF9C:04C3  26a15200       mov ax, word ptr es:[0x52]             ; target_average
   EF9C:04C7  268b165400     mov dx, word ptr es:[0x54]
   EF9C:04CC  59             pop cx
   EF9C:04CD  3bca           cmp cx, dx
@@ -31804,7 +31804,7 @@ loc_EF9C_0570:
   EF9C:05CB  26ffb72815     push word ptr es:[bx + 0x1528]
   EF9C:05D0  b94000         mov cx, 0x40
   EF9C:05D3  8ec1           mov es, cx
-  EF9C:05D5  26a15200       mov ax, word ptr es:[0x52]
+  EF9C:05D5  26a15200       mov ax, word ptr es:[0x52]             ; target_average
   EF9C:05D9  268b165400     mov dx, word ptr es:[0x54]
   EF9C:05DE  59             pop cx
   EF9C:05DF  3bca           cmp cx, dx
@@ -31962,7 +31962,7 @@ loc_EF9C_0721:
   EF9C:0749  26ffb72815     push word ptr es:[bx + 0x1528]
   EF9C:074E  b94000         mov cx, 0x40
   EF9C:0751  8ec1           mov es, cx
-  EF9C:0753  26a15200       mov ax, word ptr es:[0x52]
+  EF9C:0753  26a15200       mov ax, word ptr es:[0x52]             ; target_average
   EF9C:0757  268b165400     mov dx, word ptr es:[0x54]
   EF9C:075C  59             pop cx
   EF9C:075D  3bca           cmp cx, dx
@@ -32122,7 +32122,7 @@ loc_EF9C_089D:
   EF9C:08C5  26ffb72815     push word ptr es:[bx + 0x1528]
   EF9C:08CA  b94000         mov cx, 0x40
   EF9C:08CD  8ec1           mov es, cx
-  EF9C:08CF  26a15200       mov ax, word ptr es:[0x52]
+  EF9C:08CF  26a15200       mov ax, word ptr es:[0x52]             ; target_average
   EF9C:08D3  268b165400     mov dx, word ptr es:[0x54]
   EF9C:08D8  59             pop cx
   EF9C:08D9  3bca           cmp cx, dx
@@ -32253,7 +32253,7 @@ loc_EF9C_09D6:
   EF9C:09EE  263b165400     cmp dx, word ptr es:[0x54]
   EF9C:09F3  7741           ja loc_EF9C_0A36
   EF9C:09F5  7507           jne loc_EF9C_09FE
-  EF9C:09F7  263b065200     cmp ax, word ptr es:[0x52]
+  EF9C:09F7  263b065200     cmp ax, word ptr es:[0x52]             ; target_average
   EF9C:09FC  7338           jae loc_EF9C_0A36
 loc_EF9C_09FE:
   EF9C:09FE  8b46fa         mov ax, word ptr [bp - 6]
@@ -32270,7 +32270,7 @@ loc_EF9C_09FE:
   EF9C:0A19  50             push ax
   EF9C:0A1A  b94000         mov cx, 0x40
   EF9C:0A1D  8ec1           mov es, cx
-  EF9C:0A1F  26a15200       mov ax, word ptr es:[0x52]
+  EF9C:0A1F  26a15200       mov ax, word ptr es:[0x52]             ; target_average
   EF9C:0A23  268b165400     mov dx, word ptr es:[0x54]
   EF9C:0A28  59             pop cx
   EF9C:0A29  2bc1           sub ax, cx
@@ -32293,7 +32293,7 @@ loc_EF9C_0A36:
   EF9C:0A4E  263b165400     cmp dx, word ptr es:[0x54]
   EF9C:0A53  7234           jb loc_EF9C_0A89
   EF9C:0A55  7507           jne loc_EF9C_0A5E
-  EF9C:0A57  263b065200     cmp ax, word ptr es:[0x52]
+  EF9C:0A57  263b065200     cmp ax, word ptr es:[0x52]             ; target_average
   EF9C:0A5C  762b           jbe loc_EF9C_0A89
 loc_EF9C_0A5E:
   EF9C:0A5E  8b46fa         mov ax, word ptr [bp - 6]
@@ -32308,7 +32308,7 @@ loc_EF9C_0A5E:
   EF9C:0A73  9ac11218fa     lcall long_divide_unsigned
   EF9C:0A78  b94000         mov cx, 0x40
   EF9C:0A7B  8ec1           mov es, cx
-  EF9C:0A7D  262b065200     sub ax, word ptr es:[0x52]
+  EF9C:0A7D  262b065200     sub ax, word ptr es:[0x52]             ; target_average
   EF9C:0A82  261b165400     sbb dx, word ptr es:[0x54]
   EF9C:0A87  eba5           jmp loc_EF9C_0A2E
 loc_EF9C_0A89:
@@ -32442,7 +32442,7 @@ loc_EF9C_0B82:
   EF9C:0B9A  263b165400     cmp dx, word ptr es:[0x54]
   EF9C:0B9F  7741           ja loc_EF9C_0BE2
   EF9C:0BA1  7507           jne loc_EF9C_0BAA
-  EF9C:0BA3  263b065200     cmp ax, word ptr es:[0x52]
+  EF9C:0BA3  263b065200     cmp ax, word ptr es:[0x52]             ; target_average
   EF9C:0BA8  7338           jae loc_EF9C_0BE2
 loc_EF9C_0BAA:
   EF9C:0BAA  8b46fa         mov ax, word ptr [bp - 6]
@@ -32459,7 +32459,7 @@ loc_EF9C_0BAA:
   EF9C:0BC5  50             push ax
   EF9C:0BC6  b94000         mov cx, 0x40
   EF9C:0BC9  8ec1           mov es, cx
-  EF9C:0BCB  26a15200       mov ax, word ptr es:[0x52]
+  EF9C:0BCB  26a15200       mov ax, word ptr es:[0x52]             ; target_average
   EF9C:0BCF  268b165400     mov dx, word ptr es:[0x54]
   EF9C:0BD4  59             pop cx
   EF9C:0BD5  2bc1           sub ax, cx
@@ -32482,7 +32482,7 @@ loc_EF9C_0BE2:
   EF9C:0BFA  263b165400     cmp dx, word ptr es:[0x54]
   EF9C:0BFF  7234           jb loc_EF9C_0C35
   EF9C:0C01  7507           jne loc_EF9C_0C0A
-  EF9C:0C03  263b065200     cmp ax, word ptr es:[0x52]
+  EF9C:0C03  263b065200     cmp ax, word ptr es:[0x52]             ; target_average
   EF9C:0C08  762b           jbe loc_EF9C_0C35
 loc_EF9C_0C0A:
   EF9C:0C0A  8b46fa         mov ax, word ptr [bp - 6]
@@ -32497,7 +32497,7 @@ loc_EF9C_0C0A:
   EF9C:0C1F  9ac11218fa     lcall long_divide_unsigned
   EF9C:0C24  b94000         mov cx, 0x40
   EF9C:0C27  8ec1           mov es, cx
-  EF9C:0C29  262b065200     sub ax, word ptr es:[0x52]
+  EF9C:0C29  262b065200     sub ax, word ptr es:[0x52]             ; target_average
   EF9C:0C2E  261b165400     sbb dx, word ptr es:[0x54]
   EF9C:0C33  eba5           jmp loc_EF9C_0BDA
 loc_EF9C_0C35:
@@ -32558,7 +32558,7 @@ lower_target_at_low_current:
   EF9C:0C8B  8946fe         mov word ptr [bp - 2], ax
   EF9C:0C8E  b94000         mov cx, 0x40
   EF9C:0C91  8ec1           mov es, cx
-  EF9C:0C93  26a14e00       mov ax, word ptr es:[0x4e]
+  EF9C:0C93  26a14e00       mov ax, word ptr es:[0x4e]             ; target_peak_to_peak
   EF9C:0C97  268b165000     mov dx, word ptr es:[0x50]
   EF9C:0C9C  8946fc         mov word ptr [bp - 4], ax
   EF9C:0C9F  8956fe         mov word ptr [bp - 2], dx
@@ -32895,7 +32895,7 @@ loc_EF9C_0FD1:
   EF9C:0FE2  26ffb72821     push word ptr es:[bx + 0x2128]
   EF9C:0FE7  b94000         mov cx, 0x40
   EF9C:0FEA  8ec1           mov es, cx
-  EF9C:0FEC  26a14e00       mov ax, word ptr es:[0x4e]
+  EF9C:0FEC  26a14e00       mov ax, word ptr es:[0x4e]             ; target_peak_to_peak
   EF9C:0FF0  268b165000     mov dx, word ptr es:[0x50]
   EF9C:0FF5  59             pop cx
   EF9C:0FF6  3bca           cmp cx, dx
@@ -33057,7 +33057,7 @@ loc_EF9C_116B:
   EF9C:117C  26ffb72821     push word ptr es:[bx + 0x2128]
   EF9C:1181  b94000         mov cx, 0x40
   EF9C:1184  8ec1           mov es, cx
-  EF9C:1186  26a15600       mov ax, word ptr es:[0x56]
+  EF9C:1186  26a15600       mov ax, word ptr es:[0x56]             ; report_target_contrast
   EF9C:118A  268b165800     mov dx, word ptr es:[0x58]
   EF9C:118F  59             pop cx
   EF9C:1190  3bca           cmp cx, dx
@@ -33238,7 +33238,7 @@ loc_EF9C_1331:
   EF9C:1342  26ffb72821     push word ptr es:[bx + 0x2128]
   EF9C:1347  b94000         mov cx, 0x40
   EF9C:134A  8ec1           mov es, cx
-  EF9C:134C  26a15600       mov ax, word ptr es:[0x56]
+  EF9C:134C  26a15600       mov ax, word ptr es:[0x56]             ; report_target_contrast
   EF9C:1350  268b165800     mov dx, word ptr es:[0x58]
   EF9C:1355  59             pop cx
   EF9C:1356  3bca           cmp cx, dx
@@ -37276,7 +37276,7 @@ loc_F2E1_025B:
   F2E1:0260  75eb           jne loc_F2E1_024D
   F2E1:0262  b84000         mov ax, 0x40
   F2E1:0265  8ec0           mov es, ax
-  F2E1:0267  26c70652030200 mov word ptr es:[0x352], 2
+  F2E1:0267  26c70652030200 mov word ptr es:[0x352], 2             ; st_59_line_scan
   F2E1:026E  0e             push cs
   F2E1:026F  e84efe         call reset_line_scan
 loc_F2E1_0272:
@@ -37348,7 +37348,7 @@ loc_F2E1_0307:
   F2E1:030B  75ec           jne loc_F2E1_02F9
   F2E1:030D  b84000         mov ax, 0x40
   F2E1:0310  8ec0           mov es, ax
-  F2E1:0312  26c70652030200 mov word ptr es:[0x352], 2
+  F2E1:0312  26c70652030200 mov word ptr es:[0x352], 2             ; st_59_line_scan
   F2E1:0319  0e             push cs
   F2E1:031A  e8a3fd         call reset_line_scan
 loc_F2E1_031D:
@@ -37436,7 +37436,7 @@ loc_F313_008E:
   F313:00D7  8b56fe         mov dx, word ptr [bp - 2]
   F313:00DA  b94000         mov cx, 0x40
   F313:00DD  8ec1           mov es, cx
-  F313:00DF  26a3c046       mov word ptr es:[0x46c0], ax
+  F313:00DF  26a3c046       mov word ptr es:[0x46c0], ax           ; working_distance_fp
   F313:00E3  268916c246     mov word ptr es:[0x46c2], dx
   F313:00E8  c45e04         les bx, ptr [bp + 4]
   F313:00EB  8b46fc         mov ax, word ptr [bp - 4]
@@ -37467,7 +37467,7 @@ zsensor_result_mm:
   F313:0117  8946fa         mov word ptr [bp - 6], ax
   F313:011A  b94000         mov cx, 0x40
   F313:011D  8ec1           mov es, cx
-  F313:011F  26a1c046       mov ax, word ptr es:[0x46c0]
+  F313:011F  26a1c046       mov ax, word ptr es:[0x46c0]           ; working_distance_fp
   F313:0123  268b16c246     mov dx, word ptr es:[0x46c2]
   F313:0128  8946f8         mov word ptr [bp - 8], ax
   F313:012B  8956fa         mov word ptr [bp - 6], dx
@@ -39483,7 +39483,7 @@ loc_F437_0092:
   F437:00A2  99             cdq 
   F437:00A3  52             push dx
   F437:00A4  50             push ax
-  F437:00A5  bb5a00         mov bx, 0x5a                           ; report_target_brightness
+  F437:00A5  bb5a00         mov bx, 0x5a
   F437:00A8  2b1e2409       sub bx, word ptr [0x924]               ; wobble_angle
   F437:00AC  d1e3           shl bx, 1
   F437:00AE  b874f4         mov ax, 0xf474
@@ -39667,7 +39667,7 @@ loc_F437_0250:
   F437:0260  99             cdq 
   F437:0261  52             push dx
   F437:0262  50             push ax
-  F437:0263  bb5a00         mov bx, 0x5a                           ; report_target_brightness
+  F437:0263  bb5a00         mov bx, 0x5a
   F437:0266  2b1e2409       sub bx, word ptr [0x924]               ; wobble_angle
   F437:026A  d1e3           shl bx, 1
   F437:026C  b874f4         mov ax, 0xf474
@@ -49463,7 +49463,7 @@ fp_status_d:
   FA18:068B  b84000         mov ax, 0x40
   FA18:068E  8ec0           mov es, ax
   FA18:0690  58             pop ax
-  FA18:0691  26a23656       mov byte ptr es:[0x5636], al
+  FA18:0691  26a23656       mov byte ptr es:[0x5636], al           ; fp_error
   FA18:0695  07             pop es
   FA18:0696  c3             ret 
   FA817  .data 0e b1                                            ..
@@ -49774,7 +49774,7 @@ fp_status_f:
   FA18:0ABB  b84000         mov ax, 0x40
   FA18:0ABE  8ec0           mov es, ax
   FA18:0AC0  58             pop ax
-  FA18:0AC1  26a23656       mov byte ptr es:[0x5636], al
+  FA18:0AC1  26a23656       mov byte ptr es:[0x5636], al           ; fp_error
   FA18:0AC5  07             pop es
   FA18:0AC6  c3             ret 
   FAC47  .data 0e b1 16 b1 1e 07                                ......

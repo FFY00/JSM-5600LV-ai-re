@@ -204,7 +204,7 @@ E405:2E84 get_flag_unused_b # Returns flag 018E (not used)
 E405:2E93 acb_already_good # 1 if average and peak-to-peak are near their targets
 E405:305B acb_mode2 # Contrast and brightness, mode 2
 E405:3085 acb_mode1 # Contrast and brightness, mode 1
-E405:30B9 wait_load_current # Waits for a steady load current
+E405:30B9 wait_load_current # If the last gun command was 4101: waits for the next 62xx (load current), at most 0.3 s. The value is not used
 E405:3110 acb_standard # Contrast and brightness with the SEI detector
 E405:3150 auto_contrast_brightness # Chooses the contrast and brightness function by signal
 E721:001A set_stig_Y # Stigmator Y
@@ -244,7 +244,7 @@ E778:1916 agun_request_bus # Start of a gun function
 E778:197C agun_set_kV_and_wait # Changes the kV and waits
 E778:19EC auto_filament # Filament only
 E778:1A7E auto_gun_full # kV down, alignment, filament, kV back
-E778:1E78 auto_gun # Chooses between auto_filament and auto_gun_full. Not used
+E778:1E78 auto_gun # Entry of 4101: auto_filament after 3E01, else auto_gun_full
 E962:0008 now_80_kV # Message 80xx: stores the value that the board reports
 E962:0042 now_81_filament # Message 81xx: stores the value that the board reports
 E962:0054 now_82_bias_coarse # Message 82xx: stores the value that the board reports
@@ -1096,7 +1096,7 @@ D:0048 saved_contrast # The same for the contrast
 D:004A saved_WD_mm # Z sensor distance at the last focus, floating point
 D:004E target_peak_to_peak # Contrast target of the running search
 D:0052 target_average # Brightness target of the running search
-D:0056 report_target_contrast # Copied from the report table, never read
+D:0056 report_target_contrast # Target of the last COMPO gain search: twice the mean distance from 80. 0E at level 0
 D:005A report_target_brightness # Copied from the report table, never read
 D:005E targets_avg_SEI # Average target for the levels +4 to -4, SEI. Middle value from 1E0D
 D:0082 targets_pp_SEI # Peak-to-peak target for the levels -4 to +4, SEI
@@ -1316,7 +1316,7 @@ D:0893 z_dac_gain # A/D gain for the Z sensor
 D:0894 video_dac_offset # A/D offset for the video
 D:0895 video_dac_gain # A/D gain for the video
 D:0896 report_ticks_1E07 # Counts 46 ticks down to the next 1E87
-D:0898 report_1E07_on # 1 while 1E07 0001 is active
+D:0898 report_1E07_on # 1 after 1E07 00xx, 0 after 01xx
 D:089A timeout_left # Ticks of 10 ms
 D:089C levels_contrast # 19 limits for the contrast level in the 4B report
 D:08C2 levels_brightness # 19 limits for the brightness level
@@ -1403,10 +1403,10 @@ D:46D0 BEI_tables # 1C00-1C15: offsets from [BEIW1] to [BEIW3] of adjust.ini
 D:46FC BEI_levels_2 # Second copy of 1C0C-1C15
 D:4710 four_readings # For 1E0F
 D:4728 video_zero # Average of the grounded input
-D:480A AFC_align_table_X # Coil alignment by kV and distance
+D:480A AFC_align_table_X # Second copy of table 1F03, coil alignment by kV and distance. Written, never read: AFC_align_table is the one in use
 D:4814 AFC_align_table_Y # The same for Y
-D:481E AFC_align_last_X # Last entry of the two tables above
-D:4828 AFC_align_last_Y
+D:481E AFC_align_last_X # Last entry received with 1F03. Written, never read
+D:4828 AFC_align_last_Y # The same for Y
 D:4832 idle_reading_old # Work area of an unused routine
 D:4838 idle_contrast_reading # Work area of idle_contrast
 D:483E idle_brightness_reading # Work area of idle_brightness

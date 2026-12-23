@@ -187,7 +187,7 @@ E710A	E38E:382A	get_flag_unused_b	no		Returns flag 018E	dead code
 E7119	E38E:3839	acb_already_good	yes	acb_standard, quick_contrast_if_needed	1 if average and peak-to-peak are near their targets	active
 E72E1	E38E:3A01	acb_mode2	yes	auto_contrast_brightness	Contrast and brightness, mode 2	active
 E731D	E38E:3A3D	acb_mode1	yes	auto_contrast_brightness	Contrast and brightness, mode 1	active
-E736A	E38E:3A8A	wait_load_current	yes	acb_standard, find_filament_saturation, auto_filament, find_filament_old_a	Waits for a steady load current	active
+E736A	E38E:3A8A	wait_load_current	yes	acb_standard, find_filament_saturation, auto_filament, find_filament_old_a	If the last gun command was 4101: waits for the next 62xx (load current), at most 0.3 s. The value is not used	active
 E73C1	E38E:3AE1	acb_standard	yes	auto_contrast_brightness	Contrast and brightness with the SEI detector	active
 E7446	E38E:3B66	acb_BEI_signals	yes	auto_contrast_brightness	Contrast and brightness for the BEI signals	active
 E74A9	E38E:3BC9	auto_contrast_brightness	yes	function 2, auto_stig_SEI, auto_filament, auto_gun_align_only, afd_secondary, after_chain, chain_all_old	Chooses the contrast and brightness function by signal	active

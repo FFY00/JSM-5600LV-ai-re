@@ -26,7 +26,7 @@ FFFF0 → FAD50 (stack, variables) → E035A (V50 peripherals) → **E00A6** (ma
 3. Measure contrast (EEB66) and brightness (EEBB6).
 4. Send the working distance if it changed (EA75E).
 
-During a line scan only F1FA4 and the message reading run. **Automatic functions run inside step 1,** so no other message is handled until they end. Only gun alignment looks at new messages, for its answers and the stop word.
+During a line scan only F1FA4 and the message reading run. **Automatic functions run inside step 1,** so no other message is handled until they end. Gun alignment, the bias search (1E10) and the wait for 62xx in ACB do read new messages. They look for their own answers and the stop word, and drop the rest.
 
 The stack starts at 0040:6370 and grows down. The C library allows it 3,072 bytes, to 5770. Its own start-up data reaches up to 5B5F, but is not used again. The deepest use seen was 598 bytes, during gun alignment. Each kV change that waits inside another one takes 134 bytes more. *[F: FAD50, FC7D2; E]*
 
@@ -120,7 +120,7 @@ The magnification code selects the longer scan patterns. Codes below 42 are belo
 | 1F01 | Bias table entry | |
 | 1F03–1F05 | Focus coil alignment table | |
 | 1F06–1F08 | Stigmator start table, [8 × 7](2-auto-functions.md#asd-stigmator). Second word 00kw: kV row, distance column | |
-| 1F09 | Focus for a working distance | |
+| 1F09 | Second word = distance, 3 to 53 mm. Calculates the objective setting for it, as EOS does, and keeps it for the next focus. At 3 mm and 30 kV that is 1015, above the end of the range, and it is not limited here. The lens itself is set by EOS *[E: `working_distance_1F09`]* | None from this board |
 
 *[F: EC2DC, EDFC0, EE092, EE24E, F2970, F330A; E: `video_zero`]*
 

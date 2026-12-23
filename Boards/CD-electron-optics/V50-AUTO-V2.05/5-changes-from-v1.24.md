@@ -18,6 +18,7 @@ Both versions were run in the emulator. Effects marked I are what the change sho
 | **COMPO or SHADOW too weak for the target** | Last search uses the fixed value 80. If the A/D does not rest near 80, contrast ends at 000 *[F: F0D6E]* | That search is gone. Gain ends at F40 *[E: `weak_backscatter`]* | The picture no longer disappears after ACB |
 | **COMPO contrast search** | Brightness fixed while the gain rises | Brightness is corrected at each step *[F: F12B2]* | Search does not run into white or black (I) |
 | **Brightness by halving** | Ends within 1 of the target | Ends within 2 *[F: E61B0]* | Not noticeable |
+| **Contrast after a full gun alignment (4101)** | Starts at once | Every run waits 0.3 s first, until another gun command comes. The number of the last gun command is no longer cleared *[F: E736A, EC860; E: ACB timed with both values]* | Not noticeable |
 | **Quick contrast before focus and gun alignment** | Brightness 620, contrast steps of 8 | Brightness 680, steps of 10 *[F: E69E7]* | Gun alignment takes 36 s instead of 41 s in the emulator |
 | **Z sensor type 7804** | Unknown, sensor used as it is | 12.5 mm subtracted *[E: `z_offset`]* | For another sensor position (I). PC software 5.26 never sends it |
 | **Search curves** | 6Exx answers with an empty list | 6E08, 6E09, 6E0A send the curves *[E: `curves`]* | [Diagnosis](4-firmware.md#search-curves) |

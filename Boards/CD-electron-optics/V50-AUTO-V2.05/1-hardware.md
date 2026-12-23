@@ -140,7 +140,7 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 | CF 74, 75 | Table 1F03 |
 
 - **Image shift (CF 44, 45) and scan rotation (CH 98 to 9D) are not touched.** They stay as EOS left them.
-- **All these tables are 0 until the PC sends them.** The V50 then writes 00 for offset, gain and position. Whether the beam still scans with gain 00 is not known.
+- **All these tables are 0 until the PC sends them.** The V50 then writes 00 for offset, gain and position. **The beam still scans:** with gain 00 the field is 72% of the field with 80, so the magnification is 1.4 times too high, and offset 00 moves the scan by −81 mV at TP3 and TP4 of CF. *[S: sheet 33; C; [CF](../../CF-scan-drive/README.md)]*
 - EOS writes its own values again after the function, when it gets 8900.
 
 **EOS has priority in hardware.** U34 lets the V50 drive the bus only while H8-ENA_ is high. The V50 asks for the bus with message 5D01, and gives it back with 5D00. *[S: sheet 21; G: U34; F: E08D8, E0942]* **U17 pin 71 is high while the V50 has the bus.** *[S: sheet 19; [EOS](../EOS-V1.34/3-troubleshooting.md)]*

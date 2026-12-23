@@ -26,7 +26,7 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 6. **Focus and stigmator need a calibration from the PC after every power-up.** Without message 1E06 or 1E13 the video reference is 0 and the focus score is meaningless. *[F: ED6B0, E2A92; E: `no_calibration`]*
 7. **The automatic stigmator ignores the present setting.** It starts from a stored value for the kV and working distance, and looks only ±A0 around it. If a large correction is needed, it cannot find it. *[F: E75F6, EDB26; E: `asd_own_start`]*
 8. **Full gun alignment asks for 30 kV,** whatever kV was set, and goes back afterwards. EOS passes the request on to HT with 6000. *[F: E91FE, E90FC; E: `gun`; [EOS](../EOS-V1.23/4-firmware.md), [HT](../../BJ-high-voltage/HT-V1.18/2-operation.md)]*
-9. **The Z sensor affects automatic focus.** A bad reading does not stop it, but forces the slow full search each time. *[F: EA49A, EB3C2]*
+9. **The Z sensor affects automatic focus.** A reading that is unsteady or does not fit the lens forces the slow full search each time. *[F: EA49A, EB3C2]*
 10. **The orange LED LD2 blinks when the V50 sends on its serial line.** Blinking means that the processor, its program and its clock are alive. *[S: sheet 21; F: F962A]*
 11. **Gun alignment can leave the filament almost at the maximum.** On a black picture it ends at C6 *[E: `gun_no_picture`]*, after a stop at C8. Set it back by hand. *[F: E91FE; E: `gun_stop`]*
 12. **Settings changed while a function runs are lost.** HT, kV, detector, magnification and vacuum messages are thrown away, and the program goes on with the old values. *[F: E0A9E; E: `lost_state`]*
@@ -66,7 +66,7 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 
 - **Disassembly:** all 43,967 instructions agree with `ndisasm` in length, operation and branch targets.
 - **Emulator:** 23 scenarios with 32 checks, all pass. They run the real program with the real scan tables from U65 and U75.
-- **Difficult conditions:** 35 more tests with 73 checks, all pass: samples, noise, distances, faults, stops and lost messages.
+- **Difficult conditions:** 40 more tests with 81 checks, all pass: samples, noise, distances, faults, stops and lost messages.
 - **Ports:** every port the program uses matches GAL U53 and sheet 21. Every register it writes on another board was found on that board's sheet.
 - **Tables:** the kV codes match the tables in EOS and HT. The magnification codes come from the PC program's `_MAG.DAT`.
 - **Not checked:** the LaB6 case.

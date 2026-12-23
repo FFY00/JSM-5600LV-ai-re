@@ -6,13 +6,15 @@ One folder per firmware version. Start with the version on your chip label.
 |---|---|---|---|
 | 1.08 | 1998-10-23 | terminus | [V1.08](ACU-V1.08/README.md) |
 
+**Looking for something else?** [Connect or build equipment](ACU-V1.08/5-interfaces.md) · [What Filipe's machine would need](#what-it-takes-to-add-the-board) · [Logic chips](GALs/README.md)
+
 This is the only ACU dump. The board is optional. Filipe's microscope does not have it, and the aToms and 55555 sets list no ACU chip.
 
 ## A microscope without this board
 
 Filipe's microscope (FFY00) has no AT board. **That is a normal configuration. Nothing has to be bridged, and it does not explain the failed pump-down.**
 
-Marks: **S** = drawn on that schematic sheet, **F** = read in firmware, **V** = Filipe's 2022 video, **I** = inferred.
+Marks: **S** = drawn on that schematic sheet, **F** = read in firmware, **E** = tested in the emulator, **P** = seen in a photo, **V** = Filipe's 2022 video, **I** = inferred.
 
 ### Why nothing is missing
 
@@ -23,7 +25,7 @@ The board belongs to an add-on kit, "5600-ACU" (PK02590), with its own cables W1
 | **EVAC power and pump relay** | **Cable W110: A-10 straight to FH9** *[S: 1, 43]* | W3 and W4: A-10 to AT6, AT7 to FH9 |
 | EVAC RS485 | From the FIS board, NM7 to FH6 *[S: 43]* | The same. AT is not in this path |
 | RS485 at EOS | CD3 to NM6. CD4 is a parallel option socket, left empty *[S: 21]* | AT2 plugs into CD4 |
-| Reset | EOS and EVAC each have their own cable from the LV-PS. CD14 is an empty option socket *[S: 1, 21]* | AT4 plugs into CD14 |
+| Reset | EOS and EVAC each have their own cable from the LV-PS. **CD14 passes the reset on to the high voltage board, BJ14** *[S: 1, 15, 21]* | AT4 plugs into CD14. The BJ14 cable moves to AT5 *[I]* |
 | Scan | Made and switched inside the CH board. CH5 and CH14 are option sockets, left empty *[S: 37]* | AT15 to CH5, AT14 to CH14 |
 | Video to EOS (automatic functions) | DH13 straight to CD11 *[S: 39]* | The same, or AT12 to CD11 with the X-ray option |
 | Regulator output AC10 | Empty *[S: 2]* | AT20 or AT8 |
@@ -38,8 +40,9 @@ The board belongs to an add-on kit, "5600-ACU" (PK02590), with its own cables W1
 | EVAC V2.01 | The same *[F: 0B4C, 6EC0]* |
 | EOS V1.34 | Listens for 72xx messages (42D4), but does not wait for them *[F]* |
 | HT V1.21, LV V1.07 | No use of ACU messages found *[F: search for 72xx to 76xx]* |
-| FIS V1.32 (terminus) | The ACU's address, 32, is optional. The bus starts without it. [Details](../NM-image-processor/FIS-V1.32/README.md). Filipe's machine has V3.14, which has not been read *[F]* |
-| PC software 5.26 | Not traced. The ACU announces its options itself, so without it they should show as absent *[I]* |
+| FIS V1.32 (terminus) | The ACU's address, 32, is optional. The bus starts without it. [Details](../NM-image-processor/FIS-V1.32/README.md) *[F]* |
+| FIS V3.14 (Filipe) | The same *[F, E: [FIS V3.14](../NP-image-memory/FIS-V3.14/4-firmware.md)]* |
+| PC software 5.26 | Asks address 32 for its version and goes on without an answer. The option menus depend on the announcements of the ACU *[PC; I: menus]* |
 
 ### Could it cause the failed pump-down?
 
@@ -62,17 +65,58 @@ The only two places where a removed ACU could leave a gap are the ones it was pl
 | **FH9** on the EVAC board | One 10-wire cable, straight to A-10 on the power supply, firmly seated | A joint in the cable, or a cable from A-10 labelled W3, means the ACU was once fitted. W3 has the same plug and pin order as W110, so it can go straight into FH9 *[S: 1, 61]* |
 | Continuity, both plugs disconnected | A-10 pin 1 to FH9 pin 1, and so on up to 10. A-10 pins 11 and 12 are unused | Repair the cable |
 | **CD11** on the EOS board | Cable to the round socket DH13 on the video board | Automatic focus, contrast and brightness get no picture signal *[S: 39; I: effect]* |
-| CD4, CD14, CH5, CH14, AC10 | Empty, or used by another option | A loose cable end from these can short out. AC10 carries +15 V and ±5 V. Unplug it at the live end *[S: 7, 21, 37]* |
+| **CD14** on the EOS board | Cable to BJ14 on the high voltage board | The high voltage board is not reset together with the others *[S: 15; I: effect]* |
+| CD4, CH5, CH14, AC10 | Empty, or used by another option | A loose cable end from these can short out. AC10 carries +15 V and ±5 V. Unplug it at the live end *[S: 7, 21, 37]* |
 
-**Photos of 2026-12-23:** CD4, CH5 and CH14 are empty and CD11 has its cable. FH9's cable marking, CD14 and AC10 cannot be seen. So far nothing points to a removed ACU.
+**Photos of 2026-12-23:** CD4, CH5 and CH14 are empty and CD11 has its cable. A connector is partly visible at the place of CD14. The place of the AT board, above the CH board, is empty. FH9's cable marking and AC10 cannot be seen. So far nothing points to a removed ACU.
 
 If all standard cables are original and no option socket has a cable, the ACU was most likely never fitted. *[I]*
 
 ### What the microscope cannot do without it
 
 - External scan, X-ray analyser control, automatic Faraday cup, and vent interlock or HT READY contacts for external equipment.
-- **Do not select external scan.** Input CH5 is tied to 0 V through 1 kΩ, so the beam would stop at one point of the specimen. *[S: 37; I]*
+- **Do not send `5A 01`** (external scan) with nothing connected to CH5. Input CH5 is tied to 0 V through 1 kΩ, so the beam would stop at one point of the specimen. *[S: 37; I]*
 - **A detector that needs the vent interlock is not protected.**
+
+You can still [record images with your own digitiser](ACU-V1.08/5-interfaces.md#record-images-without-an-at-board), and with some work [drive the beam](ACU-V1.08/5-interfaces.md#drive-the-beam-without-an-at-board).
+
+## What it takes to add the board
+
+**Electrically and in software Filipe's machine is ready for it.** ACU V1.08 was run on one simulated bus with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21 and EVAC V2.01. It starts, blocks venting and takes over the scan. *[E: [real-bus.txt](ACU-V1.08/listings/real-bus.txt)]* EVAC V2.07 handles the same two messages, but only half of its program could be read. *[F: 8200–8224]*
+
+| Part | What to look for |
+|---|---|
+| Board | "ATT CPU B.", PK02591. Label on terminus' machine: MP-66230 |
+| Chips on it | U44 labelled PS00021 (ACU), the GALs U22, U23, U36, U37. All are dumped, so a board with missing chips can be repaired |
+| Cables, kit PK02590 | See the table below. W3 and W4 are not strictly needed: AT6 only needs power, and FH9 can keep its cable if the board gets +5 V and +24 V in another way *[I]* |
+| For external scan | The ES board PK02321 with its rear panel (kit PK02320), and cables AT10–ES5, AT17–ES4, AT21–ES6 |
+| For the vent interlock | Cable 5600-VSITF, PK02340, with its **two shorting plugs** |
+| Mounting | terminus' board sits above the CH board and to the right of the CD board. In Filipe's photo this place is empty and has four holes that seem to fit *[P; I]* |
+
+| Cable | From | To | Pins |
+|---|---|---|---|
+| W1 | AT2 | CD4 (RS485) | 3, 2, 1 shield |
+| W2 | AT4 | CD14 (reset). Plug the old CD14 cable into AT5 *[I]* | 3, 2 |
+| W3 | AT6 | A-10 on the power supply | 10-way, straight |
+| W4 | AT7 | FH9 on the EVAC board | 10-way, straight |
+| W5 | AT20 | AC10 (±5 V) | 5-way, straight |
+| W6 | AT13 | DH11 on the video board | 3 signal, 1 shield |
+| W7 | AT15 | CH5 on the scan board | 5, 4, 3, 2, 1 |
+| W8 | AT2 | LN17. Only with the photo option | |
+
+*[S: 61]*
+
+**Steps:**
+
+1. Photograph every plug, then switch off and unplug the mains.
+2. **Set S1 before the first start:** ON only for what is really connected. S1-3 (vent interlock) ON without the cable and both shorting plugs blocks venting from the first HT READY.
+3. Before plugging AT6, check that +5 V and +24 V are not shorted to 0 V on the board.
+4. Connect W1, W2, power and W5 first, with S1 all OFF. Start the machine and the PC program. Ask for the version of address 32. The answer is 1.08. PC software 4.04 asks too early after a cold start: close and start it once more.
+5. Then switch on one option after another.
+
+**Two things to accept:** once the board has been found on the bus, the bus stops if the board fails or is unplugged. And the vent block has [gaps](ACU-V1.08/5-interfaces.md#vent-lock-at16).
+
+**No other setting is needed in the PC software, as far as its files show.** *[PC; I]*
 
 ## Firmware sets and PC software
 
@@ -85,4 +129,4 @@ Supplied by Filipe on 2026-12-23. All chips carry the part number shown in the h
 | 55555 | 1.23.0.4 | 1.19 | 1.14 | 1.13 | not listed | not listed |
 | **terminus** | unknown | 1.23 | 2.01 | 1.18 | 1.04 | **1.08** |
 
-The analysis of ACU V1.08 uses the terminus versions of EVAC and EOS for the other end of the bus. How it behaves with the newer versions has not been checked.
+The analysis of ACU V1.08 uses the terminus versions of EVAC and EOS for the other end of the bus. Its behaviour with Filipe's newer versions was checked in the simulation above.

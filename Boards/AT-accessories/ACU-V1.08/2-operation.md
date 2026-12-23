@@ -1,6 +1,6 @@
 # What the ACU does
 
-Source marks are explained in the [README](README.md#how-far-to-trust-each-statement). Four-digit messages are explained in [4-firmware.md](4-firmware.md#rs485-messages).
+Source marks are explained in the [README](README.md#how-far-to-trust-each-statement). For connecting equipment see [5-interfaces.md](5-interfaces.md). Four-digit messages are explained in [4-firmware.md](4-firmware.md#rs485-messages).
 
 ## Start-up
 
@@ -8,7 +8,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 flowchart TD
   A[Reset] --> B[Scan and signal switches to internal<br/>U21 = 00]
   B --> C[Join the RS485 bus as address 32]
-  C --> D{Message 6000<br/>from EOS?}
+  C --> D{Message 6000 from EOS?<br/>Sent at each kV change}
   D -- "no, waits forever" --> D
   D -- yes --> E[Read S1 until 100 readings agree]
   E --> F[Set up each enabled option and<br/>announce it: 72FF 73FF 74FF 75FF 76FF]
@@ -17,7 +17,12 @@ flowchart TD
 
 *[F: 26A6, 2EE4–3096; E: `boot_all_on`, `bus_dead`]*
 
-- The EOS board sends 6000 as part of its own start-up. If only the ACU restarts later, it may never get it. *[F: EOS 1E2C, 57EC; I: consequence]*
+- **The ACU starts when the kV is set for the first time, not at power-on.** EOS sends 6000 only when it gets a kV command. The PC program sends one near the end of its start-up. Until then the ACU throws all messages away and watches no input: no vent interlock, no HT READY contact, no external scan. *[F: EOS V1.34 1DBC, 1E50; E: `real_bus`; [start-up list](../../../Communication/pc-to-hardware/listings/start-up-5.26.txt), line 331]*
+- **If the machine is already at HT READY when the PC program starts, the ACU does not learn it.** The PC asks for the vacuum state before it sends the kV, and EVAC reports only changes. The HT READY contacts stay open, and venting is not blocked, until EVAC reports HT READY again. *[E: `real_bus`]*
+- **PC software 4.04 asks for the ACU's version before it sends the kV,** so after a cold start it gets no answer from a healthy board. Version 5.26 asks after it. *[[start-up 4.04](../../../Communication/pc-to-hardware/listings/start-up-4.04.txt), lines 15 and 342; [5.26](../../../Communication/pc-to-hardware/listings/start-up-5.26.txt), lines 331 and 353]*
+- If only the ACU restarts later, it stays dead until the next kV change. A second 6000 does nothing to a running ACU. *[E: `real_bus`, `start_message_again`]*
+- S1 is read only during the start. *[E: `switch_changed_while_running`]*
+- Setting up takes 7 ms with one option, and about 0.13 s with all five, because the message queue is small. *[E: `before_and_during_start`]*
 - **Outputs of options that are switched OFF are never written.** U20 and U24 then keep whatever they had at power-on, so do not connect anything to an option whose switch is OFF. *[F: 309C, 30E4, 2D30; I: random state at power-on]*
 
 ## VSITF: vent interlock (S1-3)
@@ -42,8 +47,9 @@ The message goes out only when **all** of this is true: the input changed, or wa
 | Cold start with the external unit off | Venting works until the first HT READY, then it is blocked |
 | Unit switched on again at HT READY | Unblocked within 0.1 s |
 | Unit switched on again while in LV mode, or after HT READY was lost | **EVAC stays blocked** until HT READY in HV mode |
+| EVAC restarts alone while the lock is set | **EVAC is no longer blocked, and the ACU does not send 7401 again,** not even at the next HT READY. Venting is possible although the unit is locked |
 
-*[E: `vent_lock`, `vent_lock_lv`; EVAC side read from code]*
+*[E: `vent_lock`, `vent_lock_lv`, `evac_restarts_alone`, and with the real EVAC V2.01 `real_bus`]* All 1,296 orders of four events were tested. *[E: `vent_all_orders`]*
 
 ## ESITF: external scan (S1-4)
 
@@ -64,6 +70,10 @@ The PC can do the same: 7501 on, 7500 off, 7510 to 7512 select the channel.
 | Two devices ask together | The lowest channel wins |
 | The winner stops, the other still asks | External scan **ends**. The other must release and ask again *[F: 347A–348E, 34DC–34FE; E: `esitf_two_channels`]* |
 | A device already asks at start-up | It gets the beam at once *[E: `esitf_active_at_boot`]* |
+| **The scan mode or focus aid is changed at the microscope** (4Bxx, 4A00, 4A01) | **EOS ends external scan without a message.** The ACU, and so the PC, still show it as on. 7501, or letting go and asking again, repairs it *[E: EOS V1.23 and V1.34; `real_bus`]* |
+| EOS does not answer 5A01 | The ACU's own switch is already on external. It does not ask again *[E: `esitf_no_answer_from_eos`]* |
+| The PC sends 7500 while a device asks | The device loses the beam and does not get it back by itself *[E: `pc_and_device`]* |
+| The PC selects another channel (751x) during external scan | The switch follows at once *[E: `pc_and_device`]* |
 | External scan ends | The EXT_SCAN switch stays set. Only a BCX start (7200) or a restart clears it. The scan board has already gone back to its own scan *[F: 1FC6 is the only place that clears it; I: effect]* |
 
 ## PCD: probe current detector (S1-2)
@@ -72,10 +82,12 @@ The PC can do the same: 7501 on, 7500 off, 7510 to 7512 select the channel.
 
 | Sent | Meaning |
 |---|---|
-| 7304 | Cup is in, as commanded |
+| 7304 | Cup is in, as commanded. Also sent at once if "in" is asked again, even before the cup has arrived |
 | 7302 | Cup is out |
 | 7314 | Cup is in, but the ACU did not command it (moved by hand or by the external control) |
 | 73EF | Warning: cup is in although it should be out, or "in" was asked while it was already in by external control |
+
+The rules hold for all orders of up to four commands and movements. *[E: `pcd_all_orders`]*
 
 **There is no timeout.** If the cup never arrives, or never leaves, nothing further is sent. *[E: `pcd_stuck`]*
 
@@ -102,22 +114,27 @@ For an X-ray analyser connected by BNC: X-ray pulses for dot maps, ratemeter sig
 *[F: 1E44, 37BC, 3A66, 3558; E: `bcx_geometry`]*
 
 - The area is given in screen pixels, 640 × 480: 9900 and 9901 are X start and end, 9A00 and 9A01 are Y start and end. *[F: 2394, 23D2]*
-- In line mode the Y position drives the **horizontal** output and the vertical output sweeps, so the axes are exchanged. *[F: 380E–3850]*
+- In line mode the Y position drives the **horizontal** output and the vertical output sweeps. This is right: the automatic line scan (5901) makes the CH board exchange the two axes, so the line on the specimen is horizontal, at the chosen Y. *[F: 380E–3850; S: 37, CROSS; E: EOS]*
+- BCX and ESITF share the scan switch. The one that asks last gets it, and the other is not told. *[E: `bcx_and_esitf`]*
 
 **Signal, 7203:** 0 = normal video, 1 and 2 = the two ratemeter inputs. **X-ray input, 7202:** 0 = input 1, 1 = input 2. *[F: 1D6C, 3C98]*
 
 **Calibration.** Position is calculated from two reference spots 280 pixels apart in X and 210 in Y: (319, 239) and (599, 29). Line mode has two settings, for LINE10 and LINE80. *[F: 2C00–2D02, 2056–20FE]*
 
-| Setting | Firmware default H, V (gain) | PC file `ADJUST.INI` |
-|---|---|---|
-| SPOT1 | 2157, 2112 | 2024, 2013 |
-| SPOT2 | 3752, 292 | 3624, 270 |
-| LINE10 | 2040, 2127 (1793) | 2038, 2044 (1836) |
-| LINE80 | 2040, 2127 (1793) | 2035, 2055 (1856) |
+| Setting | Firmware default H, V (gain) | PC software 5.26, as delivered | Filipe's file, 2000 to 2002 |
+|---|---|---|---|
+| SPOT1 | 2157, 2112 | 2024, 2013 | 2020, 2127 |
+| SPOT2 | 3752, 292 | 3624, 270 | 3562, 285 |
+| LINE10 | 2040, 2127 (1793) | 2038, 2044 (1836) | 2020, 2105 (1760) |
+| LINE80 | 2040, 2127 (1793) | 2035, 2055 (1856) | 1948, 2118 (1779) |
 
-The names 10 and 80 are probably seconds per line. *[I]*
+LINE10 and LINE80 are lines of 10 and 80 seconds, scan modes 2 and 3 of the automatic line scan. *[E: EOS; F: FIS scan table]*
+
+**Filipe's file has its own values, although the machine has no AT board.** They may be the values of another machine or of JEOL's test, or a sign that a board was once fitted. The file alone cannot tell. *[I]*
+
+The PC sends the SPOT and LINE values when it loads them. A bad value cannot stop the program: with two equal points every spot lands on that point. *[E: `bcx_equal_points`]*
 
 ### Two firmware bugs in BCX
 
-- **Positions can wrap around.** Results are not limited to the DAC range of 0 to 4095. With the firmware defaults, a spot below about row 467, or a line in rows 0–3 or 477–479, jumps to the opposite side. With the PC values above, spots stay in range. *[F: 3A66, 37BC; E: `bcx_geometry`; calculated]*
+- **Positions can wrap around.** Results are not limited to the DAC range of 0 to 4095. With the firmware defaults a spot in rows 468 to 479, or a line in rows 0–3 or 477–479, jumps to the opposite side. With Filipe's values a spot in rows 464 to 479 does. With the delivered PC values all spots stay in range. *[F: 3A66, 37BC; E: `bcx_wrap`, `bcx_geometry`]*
 - **Negative horizontal steps go the wrong way.** 7220 and 7222 with −5 add 251. The vertical commands 7221 and 7223 are correct. The PC adjustment program lists only absolute commands for BCX, which would hide this. *[F: 1B74–1B7E, 1C16–1C20, compare 227C–2288; E: `bcx_adjust`; PC]*

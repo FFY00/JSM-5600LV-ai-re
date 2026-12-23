@@ -1,6 +1,6 @@
 # ACU hardware
 
-Board AT, "ATT CPU B.", PK02591, sheets 62–65. Photos are from the "terminus" set (`Documentation/Board Close-ups (terminus)/AT.jpg`). Wiring: sheet 61, and 67, 68 and 74 for the options. Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+Board AT, "ATT CPU B.", PK02591, sheets 62–65. Photos are from the "terminus" set (`Documentation/Board Close-ups (terminus)/AT.jpg`). Wiring: sheet 61, and 67, 68 and 74 for the options. For levels, currents and wiring examples see [5-interfaces.md](5-interfaces.md). Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
 ## DIP switch S1
 
@@ -17,7 +17,7 @@ ON is up, towards the word "ON". ON connects the input to 0 V, and the firmware 
 | S1-5 | **DMASW**: specimen current meter switch | 76xx | off |
 | S1-6 to S1-8 | Not used by the firmware | | off |
 
-The option names are from sheets 61 and 63. The full name of VSITF is not written anywhere.
+The option names are from sheets 61 and 63. VSITF is the kit 5600-VSITF, PK02340 (MP-Z2456). Its drawing is on page 3 of `Documentation/Additional schematics.pdf`. What the letters stand for is not written there.
 
 ## MCU pins
 
@@ -86,10 +86,10 @@ Bits 1 and 7 are not connected. An input must read the same three times, 25 ms a
 | Connector | Goes to | Pins | Photo |
 |---|---|---|---|
 | AT2, AT3 | RS485: EOS board CD4, next board | 3 and 2 data, 1 guard | AT2 used |
-| AT4, AT5 | Reset, from EOS CD14 | 3 and 2 | AT4 used |
+| AT4, AT5 | Reset, from EOS CD14. Without an AT board, CD14 feeds BJ14, so that cable probably goes to AT5 *[I]* | 3 and 2 | AT4 used |
 | AT6 | LV-PS A-10 | 10 +5 V, 9 0 V, 6–8 +24 V, 1–3 0 V, 4–5 pump relay | used |
-| AT7 | EVAC board FH9 | same, straight through | |
-| AT8, AT20 | Regulator board AC10, ±5 V | 3 +5 V, 1 −5 V, 2 0 V | one used |
+| AT7 | EVAC board FH9 | same, straight through | **empty** |
+| AT8, AT20 | Regulator board AC10, ±5 V | 3 +5 V, 1 −5 V, 2 0 V. The two are in parallel | one used |
 | AT9 | BCX input panel | 2 and 4 X-ray 1, 2. 6 and 8 ratemeter 1, 2 | empty |
 | AT10 | External scan from ES board | 5 and 4 horizontal, 3 and 2 vertical | used |
 | AT11 | FIS board NP4 | 8 X-ray dot, 6 X-ray clock | empty |
@@ -106,20 +106,26 @@ Bits 1 and 7 are not connected. An input must read the same three times, 25 ms a
 
 *[S: 61–65, 67, 74; P: AT.jpg]*
 
-**AT16 (VSITF).** Drawn for two external units, CH1 and CH2. *[S: 63]*
+**AT7 is empty in the photo of the terminus board.** So on that machine, at that time, EVAC did not get its power through the ACU as sheet 61 shows, or the machine was partly dismantled. *[P]*
+
+**AT16 (VSITF).** For two external units, CH1 and CH2. *[S: 63, PK02340]*
 
 | Pins | Function |
 |---|---|
-| 2, with 1 = 0 V | VENT LOCK CH1. Pull to 0 V to **allow** vent (24 V relay coil RY3) |
+| 2, with 1 = 0 V | VENT LOCK CH1. Connect to pin 1 to **allow** vent (24 V relay coil RY3) |
 | 4, with 3 = 0 V | VENT LOCK CH2. Same, RY4 |
 | 5, 6, 7 | HT READY CH1: common, closed at HT READY, open at HT READY |
 | 8, 9, 10 | HT READY CH2: same order |
+
+The cable ends in four round connectors, VS1 to VS4. **An unused VENT LOCK channel needs its shorting plug, V-1 or V-2.**
+
+**AT6 power** comes from two supplies: +5 V, 2 A, and +24 V, 4.3 A. *[S: 1]* BNX002 filters follow the connector. *[S: 65]*
 
 ## Analog path
 
 **Scan:** internal scan from AT14 passes the DACs, then switch U2, then AT15. External scan from AT10 goes straight to U2.
 
-Output = scan × gain / 4096 + 2.5 V × (offset / 2044 − 1). An offset near 2048 is therefore centred. *[S: 64, calculated from R33–R41]*
+Output = scan × gain / 4096 + 2.5 V × (offset / 2044 − 1). An offset near 2048 is therefore centred. A full picture is about ±2.23 V horizontally and ±2.54 V vertically at AT15. *[S: 64, calculated from R33–R41 and the area formula]*
 
 **Video:** AT13 is buffered and sent to AT21, and through U10 to AT12.
 
@@ -133,6 +139,7 @@ Sheets 62–64 carry later changes by hand. This is what the photo of the termin
 | R8 and R12 from 9.09 kΩ to 4.99 kΩ | **Yes**, by colour code |
 | Ratemeter amplifier U5: 1 kΩ changed to 825 Ω and about 1.24 kΩ | **Yes.** Both values are fitted beside U5, by colour code |
 | Scan op-amps changed from TL082 to 4558 (note dated 2000-01-12) | **No.** U3, U7 and U12 are still TL082. U1 is hidden by cables |
+| X-ray dot output AT11-8 straight from the flip-flop, 0 and 5 V, instead of about 2.1 and 3.6 V | Not visible |
 | **Scan amplifier: R100, R101, R102 at U19, switched by LSP_EN** | **Not visible.** No extra parts or wires on the component side near U19 or the visible part of U2. The solder side is not in the photo |
 
 If the amplifier is missing, LSP_EN does nothing, and BCX line scans are 2.2 times smaller vertically. Normal imaging and external scan are not affected. *[S: 64; I]*

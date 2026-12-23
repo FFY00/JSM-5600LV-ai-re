@@ -1,73 +1,157 @@
 # ACU troubleshooting
 
-Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+Source marks are explained in the [README](README.md#how-far-to-trust-each-statement). Expected values come from the drawing and the firmware. None was measured.
 
-> **Safety.** AT16, AT18 and AT19 carry +24 V. The vent interlock may protect an expensive detector window. Before defeating it, find out what is connected to AT16. Change S1 only with the power off. It is read only at start-up.
+> **Safety.** AT6, AT7, AT16, AT18 and AT19 carry +24 V. The vent interlock may protect an expensive detector window: find out what is connected to AT16 before you defeat it. **Plug cables and change S1 only with the power off and the mains unplugged.** S1 is read only at the start.
 
-## VENT does nothing
+| Symptom | Go to |
+|---|---|
+| VENT is refused, or HV and LV cannot be changed | [Vent](#vent-is-refused) |
+| Venting works although the external unit is locked | [Interlock does not block](#the-interlock-does-not-block) |
+| HT READY never reaches the external unit | [HT READY](#ht-ready-does-not-arrive) |
+| No image, frozen image, one point or one line | [Image](#no-image-or-a-strange-image) |
+| External scan does not start or stops by itself | [External scan](#external-scan-does-not-work) |
+| Every option is dead | [Board](#every-option-is-dead) |
+| **No board reacts any more, the PC gets no answers** | [Bus](#the-whole-bus-has-stopped) |
+| EVAC board has no power, or RP1 does not start | [EVAC power](#evac-board-has-no-power) |
+| Cup, X-ray map, line scan | [PCD and BCX](#probe-current-detector-s1-2-on) |
 
-Also use this when the machine **refuses to switch between HV and LV**.
+## VENT is refused
 
-1. **Did it work before HT READY, and stop after?** That is the pattern of the ACU interlock.
-2. **Is S1-3 ON?** It is in the photo of the terminus board. If OFF, the ACU never blocks venting.
-3. **Is the unit on the AT16 cable switched on?** If it is off or unplugged, both inputs are open and venting is blocked.
-4. **Measure AT16 pins 2 and 4 against pin 1:**
+Pattern of this interlock: venting works before the first HT READY, and is refused after it.
 
-| Pin 2 | Pin 4 | Meaning |
+| Step | Measure | Expected if venting is allowed | If not |
+|---|---|---|---|
+| 1 | S1-3 | OFF means the ACU never blocks. Look at [EVAC](../../FH-vacuum/EVAC-V2.01/3-troubleshooting.md) | ON: go on |
+| 2 | AT16 pin 2 to pin 1 | Near 0 V | About 24 V: channel 1 is open. External unit off, cable, or **shorting plug V-1 missing** |
+| 3 | AT16 pin 4 to pin 3 | Near 0 V | About 24 V: channel 2 is open. Shorting plug V-2 missing |
+| 4 | AT6 pins 6 to 8 to pins 1 to 3 | +24 V | No +24 V: the relays cannot pull in, although both pins read 0 V |
+| 5 | U29 inputs for RY3 and RY4 | Low | High with steps 2 to 4 good: relay RY3 or RY4 |
+| 6 | Set the kV once more in the PC, wait for HT READY in high vacuum mode | `74 00` on the bus | The release was missed. See below |
+
+**The lock was released, but EVAC still refuses.** The ACU sends a release only at HT READY in high vacuum mode. Go to HV mode and wait for HT READY. If that is impossible, press RESET on the EVAC board. That closes the valves, restarts its self-test **and removes the block for good, even if the unit is locked.** *[E: `real_bus`]*
+
+**The external unit no longer exists:** use the two shorting plugs, or set S1-3 to OFF.
+
+On the bus: `F1 02 74 01 89` is the block, `F1 02 74 00 8A` the release, and EVAC answers `74 04` or `74 02`. A refused VENT gives `64 06`.
+
+## The interlock does not block
+
+| Possible cause | Check |
+|---|---|
+| The PC program was started after HT READY, or not at all | Normal. The ACU learns nothing before the first kV command |
+| EVAC was reset while the unit was locked | Normal for this firmware. Open and close the lock once at HT READY |
+| S1-3 OFF | |
+| A shorting plug on the channel that the unit should use | Look at VS3 and VS4 |
+| Cable shorted | AT16 pin 2 to 1 stays at 0 V with the plug pulled |
+| Low vacuum mode | A lock set in low vacuum mode is not sent |
+
+## HT READY does not arrive
+
+| Measure | Expected at HT READY | If not |
 |---|---|---|
-| near 0 V | near 0 V | Vent allowed. If still refused, see step 5 |
-| about 24 V | any | CH1 blocks |
-| any | about 24 V | CH2 blocks. **Both are needed.** A single unit must drive both, or have the other one linked |
+| Mode | High vacuum. In low vacuum mode the contacts stay open | |
+| AT16 pin 5 to 6, power on, external unit unplugged | Connected | Go on |
+| Coil of RY1 | +5 V across it | No: U24, or the ACU has not started. Yes: relay contact |
+| Bus | `63 04` from EVAC after the ACU has started | PC started after HT READY: wait for the next one |
 
-If +24 V is missing at AT6 pins 6–8, the relays cannot pull in and venting is blocked, although both pins may read 0 V.
-
-5. **The lock was released, but EVAC still refuses.** The release was probably missed. Return to HV mode and wait for HT READY. If that is impossible, press RESET on the EVAC board, which also clears the inhibit. A reset closes the valves and restarts its self-test. *[F: 2936–2946, EVAC 0B4C]*
-
-**If the external unit no longer exists:** with the power off, set S1-3 to OFF. The ACU then sends no vent messages. *[F: 300A, 3380; E: `messages_ignored_when_switch_off`]*
-
-EVAC has its own reasons to refuse venting. See [EVAC troubleshooting](../../FH-vacuum/EVAC-V2.01/3-troubleshooting.md). On the bus, a refusal by this interlock shows as `7401` earlier and `6406` when VENT is pressed.
-
-## No image, or the image is frozen or strange
+## No image, or a strange image
 
 An external device may own the beam.
 
-1. Unplug the three external scan connectors CH1 to CH3 at the rear. The scan should return to normal in under a second.
-2. If it does, that device holds EXT SCAN ENA low. A device that is **powered off** can do this too. *[I]*
-3. If not, measure AT17 pins 2, 3 and 4. About 5 V means no request, near 0 V means a request.
-4. As a test, set S1-4 to OFF with the power off. The ACU then never asks for external scan.
+| Step | Do | Result |
+|---|---|---|
+| 1 | Change the scan mode once, for example to slow scan and back | Normal picture: a device had the beam. EOS drops external scan at every scan mode change |
+| 2 | Unplug the three D-sub plugs CH1 to CH3 | Normal picture within a second: that device holds pin 6 low. A device without power can do this too *[I]* |
+| 3 | AT17 pins 2, 3, 4 | About 5 V = no request. Near 0 V with nothing plugged in: U11 on the ES board, or cable AT17–ES4 |
+| 4 | Set S1-4 to OFF | The ACU never asks again. If the fault stays, it is not here. See the [scan board](../../CH-scan-generator/README.md) |
+
+**One bright point:** external scan is on, but the device sends no voltage, or CH5 has no cable. Lower the magnification or blank the beam at once.
 
 ## External scan does not work
 
-| Check | Points to |
+Go down the table and stop at the first wrong value. Let the device hold pin 6 low.
+
+| Step | Measure | Expected | Suspect |
+|---|---|---|---|
+| 1 | D-sub pin 6 to 10 | Below 0.8 V | The device |
+| 2 | AT17 pin 2, 3 or 4 (CH1, 2, 3) | Below 0.8 V | ES board: U10, U11, U12, cable ES1–ES3 or ES4 |
+| 3 | Bus | `75 21`, `75 22` or `75 24`, then `75 90` to `92`, `5A 01` | S1-4 OFF, or the ACU has not started |
+| 4 | Bus | `5A 04` from EOS, `75 04` from the ACU | EOS or the bus |
+| 5 | AT17 pins 6 and 7 | Both low = CH1. Pin 7 high = CH2. Pin 6 high = CH3 | U24 |
+| 6 | ES board TP1, TP2 | The device's voltages × 0.5 | U6 and amplifiers on the ES board, ±5 V at ES4 |
+| 7 | TP4, TP3 on the AT board | The same | Cable ES5–AT10, U1, U2, U3 |
+| 8 | CH5 pins 5 and 3 | The same | Cable AT15–CH5 |
+| 9 | BNC VIDEO OUT, into 75 Ω | The same as at DH11 | **AT13 empty,** U4, U11, cable AT21–ES6 |
+
+| Behaviour | Reason |
 |---|---|
-| S1-4 OFF | Option disabled |
-| AT17 pins 2–4 stay high when the device asks | Cable, or GAL U11 on the ES board |
-| PC reports an error when turning it on (75EF) | No device is asking. The device must pull the line low first |
-| Beam moves, but the device gets no picture | **AT13 is empty in the photo.** Video from DH11 should arrive there |
-| TP4 and TP3 do not follow the device | AT10, U1, U2, U3 |
-| Second device ignored after the first stops | Normal. It must release and ask again |
+| It stops when somebody changes the scan mode, and the PC still shows it as on | Normal. Let go and ask again |
+| The second device gets nothing after the first stops | Normal. It must let go and ask again |
+| The PC shows an error when switching it on (`75 EF`) | No device asks. The PC cannot start it alone |
+| "EXT SCAN UNABLE" in the PC | The same *[PC; I]* |
+| Picture is half or twice the size | Gain of the ES board: 0.5 or, before the change of 1997, 1.0 |
+| Picture mirrored or turned | Exchange or invert the voltages in the device |
 
-## All options are dead
+## Every option is dead
 
-1. **LD2 INT** in a dark room: a very faint glow means the program is running. Completely dark means it is waiting for message 6000, or not running.
-2. Check +5 V at AT6 pin 10 and ±5 V at AT20 or AT8.
-3. Check the RS485 cable AT2 to CD4 and the reset cable AT4 to CD14.
-4. **Restart the whole machine**, not just this board. Message 6000 is sent when EOS starts.
-5. Record the bus (settings in [EVAC troubleshooting](../../FH-vacuum/EVAC-V2.01/3-troubleshooting.md#reading-the-exact-fault-code)). A working ACU sends `F1 02 74 FF 8B` and `F1 02 75 FF 8A` soon after `F1 02 60 00 9E`. An ACU that has not been accepted sends a single `FA` every 0.11 s. *[E]*
+| Step | Check | Expected | If not |
+|---|---|---|---|
+| 1 | PC program running and the kV set | | The ACU starts only then. Change the kV once |
+| 2 | AT6 pin 10 to 9 | +5 V | Supply or cable |
+| 3 | AT20 or AT8, pins 3 and 1 to 2 | +5 V, −5 V | Regulator board, AC10 |
+| 4 | U44 pin 12 (reset) | High | Reset cable AT4, U41 |
+| 5 | LD2 INT in a dark room | A very faint glow after the start | Dark: waiting for 6000, or not running |
+| 6 | Bus | The ACU takes its turns: byte `32` is followed by an answer | A single `FA` every 0.11 s: not accepted, or it hears nothing. Cable AT2–CD4, RS485 driver |
+| 7 | Bus, after a kV change | `F1 02 74 FF 8B`, `F1 02 75 FF 8A` for the options on S1 | S1, U27 |
+
+A single dead option with the others working: its S1 switch.
+
+## The whole bus has stopped
+
+**If the ACU was found once and then stops answering, no board can send any more.** The PC program loses all boards at once. In the test, 3 seconds after the failure only turn bytes were on the wire. When the ACU came back, the bus went on. *[E: `real_bus`, with FIS V3.14]*
+
+| Test | Result |
+|---|---|
+| Switch the whole machine off, unplug AT2 (or CD4), start again | Everything else works: AT board, its power or its cable |
+| With AT2 unplugged the fault stays | Not the AT board. See the [bus reference](../../../Communication/inter-board-bus/README.md) |
+
+The microscope runs without the AT board, except for the options. Leave S1 and the other cables as they are, but note that **EVAC may get its power through AT6 and AT7.**
 
 ## EVAC board has no power
 
-Power for EVAC passes through AT6 and AT7 without any active part. Compare the voltages at AT6, AT7 and FH9. The pump relay lines (pins 4 and 5) go the same way, so a bad contact there stops RP1 and the DP heater while everything else works. *[S: 61, 65]*
+Power for EVAC passes through AT6 and AT7 without any active part. *[S: 61, 65]*
 
-As a test, plug the A-10 cable straight into FH9. A machine without ACU is wired this way, with the same plug and pin order. *[S: 1, 61; I: the cable may not reach]*
+| Measure at AT6, AT7, FH9 | Expected | If not |
+|---|---|---|
+| Pin 10 to 9 | +5 V | Contact at the plug where it gets lost |
+| Pins 6 to 8 to 1 to 3 | +24 V | The same |
+| Pins 4 and 5 | The same at all three | RP1 and the DP heater do not start while everything else works |
 
-## Probe current detector (only with S1-2 ON)
+As a test, plug the A-10 cable straight into FH9. A machine without an ACU is wired this way. *[S: 1, 61; I: the cable may not reach]*
 
-| Symptom | Check |
-|---|---|
-| Cup does not move | AT18 pin 2 should drop to 0 V on "in". If it does, the fault is in the PCD unit |
-| Cup moves, but the PC waits forever | AT18 pin 3 must go to 0 V when the cup is in. There is no timeout |
-| Warning although nobody asked for it (73EF) | Sense line shorted to 0 V, or the cup is moved by its own switch |
+## Probe current detector, S1-2 ON
+
+| Symptom | Measure | Expected | Suspect |
+|---|---|---|---|
+| Cup does not move | AT18 pin 2 to 1 | Near 0 V after "in", about 24 V after "out" | Right values: the PCD unit. Wrong: U20 or its transistor |
+| Cup moves, but the PC waits for ever | AT18 pin 3 to 1 | Near 0 V with the cup in | Position switch or cable. If right: optocoupler, U29 |
+| Warning although nobody asked (`73 EF`) | AT18 pin 3 with the plug pulled | About 24 V | 0 V: short on the board. Else the cup's own switch |
+| "In" is reported, but the current is wrong | Look at the cup | | `73 04` is sent again on every repeated "in", even if the cup has not arrived |
+
+## X-ray and beam position, S1-1 ON
+
+| Symptom | Measure | Expected | Suspect |
+|---|---|---|---|
+| No dots | AT9 pin 2 or 4 | TTL pulses | Analyser |
+| | TP9 | A pulse per dot | U16. X-RAY CLK at AT11 pin 6 must pulse low, else only one dot appears |
+| Line profile flat | AT9 pin 6 or 8 | 0 to 1 V | Ratemeter |
+| | TP5 | Follows, −2.5 V to +2.5 V at most | U5, U10 |
+| Automatic focus and contrast fail | AT12 | Video when no ratemeter is chosen | Cable AT12–CD11, AT13 |
+| Spot at the wrong place | | | Calibration, [SPOT1 and SPOT2](2-operation.md#bcx-x-ray-and-beam-position-s1-1) |
+| Spot at the opposite edge near the bottom | | | Firmware bug. Stay above row 464 |
+| Beam does not follow at all | TP7 | +2.5 V | Reference of the DACs |
+| | TP1, TP2 | Change with the position | U14 (horizontal), U9 (vertical) |
 
 ## Faults the firmware cannot see
 
@@ -76,8 +160,11 @@ As a test, plug the A-10 cable straight into FH9. A machine without ACU is wired
 | VENT LOCK wiring broken | Looks like a locked unit. Vent blocked, no error |
 | VENT LOCK wiring shorted to 0 V | **Interlock lost.** Vent always allowed |
 | RY1 or RY2 welded or open | HT READY to the external unit is wrong. Not read back |
+| EVAC has forgotten the block | Not noticed |
+| EOS has left external scan | Not noticed |
 | Cup stuck half way | Nothing sent |
 | DAC, analog switch or ±5 V failure | Never checked |
-| RS485 lost while running | The ACU drops off after about 0.1 s of silence and tries to join again. Outputs keep their last state *[E]* |
+| Its own message was lost because the queue was full | Not noticed. Needs six messages without a turn |
+| RS485 lost while running | After 0.11 s of silence it tries to join again. Outputs keep their last state. Inputs still act on its own switches. Waiting messages are sent later *[E: `bus_lost_and_back`]* |
 
 The board has no fault codes and no error LED.

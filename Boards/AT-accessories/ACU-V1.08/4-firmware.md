@@ -157,7 +157,7 @@ Bus address 32. The [bus reference](../../../Communication/inter-board-bus/READM
 
 "host" means a request from the PC, sent on by FIS unchanged. EOS also sends 7202 itself, for signals 05 and 06. *[F: EOS V1.23 4DCE, 4DEE]*
 
-**The PC program 5.26 has functions for 72xx, 73xx, 75xx, 99xx and 9Axx, but none for 74xx or 76xx.** So DMASW can be switched by hand only with a [test command](../../../Communication/pc-to-hardware/2-commands.md), or by the ACU itself together with the PCD. *[PC: all functions]*
+**The PC program 5.26 has functions for 72xx, 73xx, 75xx, 99xx and 9Axx, but none for 74xx or 76xx.** So DMASW can be switched only with the general function `sem_SendTestCom`, or by the ACU itself together with the PCD. *[PC: all functions]*
 
 ### Missing and wrong values
 

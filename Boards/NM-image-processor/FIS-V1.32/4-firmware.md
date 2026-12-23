@@ -121,35 +121,35 @@ The commands that the PC program can send are listed in [pc-bus-commands.txt](li
 
 ## Registers
 
-How to read the message column: `63` = first byte of the message. `4402` = first two bytes. "Byte 2" or "bytes 3-4" = where the value is, high byte first. Where nothing is given, the value depends on the second byte, or was not worked out.
+How to read the message column: `63` = first byte of the message. `4402` = first two bytes. "Byte 2" or "bytes 3-4" = where the value is, high byte first. **Where a pair such as `4002 4004` is given, 02 stores 0 (off) and 04 stores 1 (on).** Where a range such as `4B80-8F` is given, the low digit is stored. A message with FF or EF as its second byte stores 1. *[E: `register_values`]*
 
 *[Messages: E, from the test of all messages, and F. Names: D. They come from version 5.26, which translates some numbers, so a few may not fit this older firmware.]* "Read with" is the SCSI command. Its byte 1 is the register number, or the second number given here. For example, `CE 02 00 00 04 00` reads register C2. *[E: `single_reads`]* All registers can be read with D0. With a number that it does not know, a command repeats its own last answer and says "good". So compare the register number in byte 1 of the answer.
 
 | Reg | Name in SEMMGR | Bus message that sets it | Read with |
 |---|---|---|---|
-| 00 | EvacMode | 4402 4404 | C4 |
+| 00 | EvacMode | 4402 4404. Both also set register 07 to 0 | C4 |
 | 01 | EvacSeq | 63, byte 2 | C4 |
 | 02 | EvacErr | 64, byte 2 | C4 |
 | 03 | EvacAtt | 65, byte 2 | C4 |
-| 04 | PressureAdjMode | 7100 | C5 |
-| 05 | Orifice | 7102 | C5 |
+| 04 | PressureAdjMode | 7100: byte 4 = 02 or 04 | C5 |
+| 05 | Orifice | 7102: byte 4 = 02 or 04 | C5 |
 | 06 | ArrivalPressure | 7108, bytes 3-4 | C5 |
 | 07 | ManualPressure | 7107, bytes 3-4 | C5 |
-| 08 | ValveLockStatus | 7109 | C5 |
+| 08 | ValveLockStatus | 7109, byte 4, low digit | C5 |
 | 09 | ValvePosition | 7186, byte 4 | C5 |
-| 0A | SearchStatus | 7101 | C5 |
+| 0A | SearchStatus | 7101: byte 4 = 02 or 04 | C5 |
 | 0B | AutoPressure | 7185, bytes 3-4 | C5 |
-| 0C | SearchError | 710A | D0 |
+| 0C | SearchError | 710A, always 0 | D0 |
 | 0F | AlcSeq | 67, byte 2 | C4 04 |
 | 10 | HT | 4002 4004 | C6 |
 | 11 | Accv | 80, byte 2 | C6 |
-| 12 | Fila | 77C0; 81, byte 2 | C6 |
+| 12 | Fila | 77C0 02, byte 4; 81, byte 2 | C6 |
 | 13 | GunBiasC | 82, byte 2 | C6 |
 | 14 | GunBiasF | 83, byte 2 | C6 |
 | 15 | LoadCurr | 62, byte 2 | C6 |
 | 16 | FilaLamp | 61, byte 2 | C6 |
 | 19 | FilaMode | 7702 7704 | D0 |
-| 1A | Fila_D_A | 77C0, byte 4 | C6 17 |
+| 1A | Fila_D_A | 77C0, not followed by 02: byte 4 | C6 17 |
 | 20 | GunAlinXT | 84, byte 2 | C8 |
 | 21 | GunAlinYT | 86, byte 2 | C8 |
 | 22 | GunAlinXS | 85, byte 2 | C8 |
@@ -167,8 +167,8 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | 40 | StigX | 8A, bytes 3-4 | C8 |
 | 41 | StigY | 8B, bytes 3-4 | C8 |
 | 48 | ValveErr | 710B, bytes 3-4 | D0 |
-| 49 | LvValveAdjMode | 7142 | D0 |
-| 4A | LvMonMode | 7143 | D0 |
+| 49 | LvValveAdjMode | 7142: byte 3 = 02 or 04 | D0 |
+| 4A | LvMonMode | 7143: byte 3 = 02 or 04 | D0 |
 | 4B | LvTableEnd | 71CF | C5 11 |
 | 50 | Mag | 8D, byte 2 | C8 |
 | 51 | ScanSpeed | 4B80-8F | C8 |
@@ -180,7 +180,7 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | 62 | AfcAlinX | 91, byte 2 | C8 |
 | 63 | AfcAlinY | 92, byte 2 | C8 |
 | 64 | FineShiftSpeed | never (its routine F5273 is not called) | C8 |
-| 65 | FineShiftMode | 3D00-FF | C8 |
+| 65 | FineShiftMode | 3DFF = 0 (stopped), other 3Dxx = 1 (moving) | C8 |
 | 70 | AfcCurr | 90, bytes 3-4 | C8 |
 | 71 | AfcWobb | 4D04 | C8 |
 | 80 | Cont | 95, bytes 3-4 | C8 |
@@ -200,10 +200,10 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | A0 | ? | 1F01, byte 4 | D0 |
 | A2 | ? | 1F01, byte 6 | D0 |
 | A3 | ? | 1F01, byte 8 | D0 |
-| A4 | ? | 1F06 | D0 |
+| A4 | ? | 1F06, byte 4: low digit × 8 + high digit | D0 |
 | A6 | ? | 1F06, bytes 5-6 | D0 |
 | A7 | ? | 1F06, bytes 7-8 | D0 |
-| A8 | ? | 1F03 | D0 |
+| A8 | ? | 1F03, byte 4: low digit × 3 + high digit | D0 |
 | AA | ? | 1F03, byte 6 | D0 |
 | AB | ? | 1F03, byte 8 | D0 |
 | AC | ? | 1F0A, byte 4 | D0 |
@@ -214,12 +214,12 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | B2 | ? | 1E82, bytes 3-4 | D0 |
 | B3 | ? | 1E83, bytes 3-4 | D0 |
 | B4 | OL_WD | 1E84, bytes 3-4 | D0 |
-| B5 | ZsensorOff | 1E85 | D0 |
-| B6 | ZsensorGain | 1E85, byte 4 | D0 |
-| B7 | VideoOff | 1E86 | D0 |
-| B8 | VideoGain | 1E86, byte 4 | D0 |
-| B9 | Zsensor_A_D | 1E87 | D0 |
-| BA | Video_A_D | 1E87, byte 4 | D0 |
+| B5 | ZsensorOff | 1E85 00, byte 4 | D0 |
+| B6 | ZsensorGain | 1E85, not followed by 00: byte 4 | D0 |
+| B7 | VideoOff | 1E86 00, byte 4 | D0 |
+| B8 | VideoGain | 1E86, not followed by 00: byte 4 | D0 |
+| B9 | Zsensor_A_D | 1E87 00, byte 4 | D0 |
+| BA | Video_A_D | 1E87, not followed by 00: byte 4 | D0 |
 | BB | ? | 1E8E, bytes 3-4 | D0 |
 | BC | ? | 1E8F, bytes 3-4 | D0 |
 | BD | WdZsensor | 3F, byte 2 | CA 95 |
@@ -230,22 +230,22 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | C4 | EsitfCh | 7590-92 | CE 04 |
 | C5 | EsitfPort | 7520-2F | CE 05 |
 | C6 | EsitfErr | 75EF | D0 |
-| C7 | AGB | 1E10 | CA 96 |
-| C8 | OLWD_AdjMode | 1E12 | CA 97 |
-| C9 | AD_AdjMode | 1E13 | CA 98 |
-| CA | Zsensor_AdjMode | 1E14 | CA 99 |
-| CB | StigXWobbMode | 1E15 | CA 9A |
-| CC | StigYWobbMode | 1E16 | CA 9B |
+| C7 | AGB | 1E10, byte 4 ÷ 4 | CA 96 |
+| C8 | OLWD_AdjMode | 1E12, byte 4 ÷ 4 | CA 97 |
+| C9 | AD_AdjMode | 1E13, byte 4 ÷ 4 | CA 98 |
+| CA | Zsensor_AdjMode | 1E14, byte 4 ÷ 4 | CA 99 |
+| CB | StigXWobbMode | 1E15, byte 4 ÷ 4 | CA 9A |
+| CC | StigYWobbMode | 1E16, byte 4 ÷ 4 | CA 9B |
 | D0 | V_BLK | set by the FIS itself at the end of a frame | D0 |
-| D1 | ? | 6E08 | D0 |
+| D1 | ? | 6E08 0000 = 0, 6E08 0004 = 1 and clears the LV tables | D0 |
 | D2 | BcxLsp | 5902 5904 | D0 |
 | D3 | BcxStatus | 72FF | CE 0B |
-| D4 | BcxMode | 7200 | D0 |
-| D5 | BcxPosMode | 7201 | D0 |
-| D6 | BcxCh | 7202 | D0 |
-| D7 | BcxSignal | 7203 | D0 |
+| D4 | BcxMode | 7200, bytes 3-4 ÷ 4 | D0 |
+| D5 | BcxPosMode | 7201, byte 4, low digit | D0 |
+| D6 | BcxCh | 7202, bytes 3-4 ÷ 4 | D0 |
+| D7 | BcxSignal | 7203, byte 4, low digit | D0 |
 | D8 | BcxTime | 7204, bytes 3-4 | D0 |
-| D9 | BcxLspData_Line | 6B, byte 2 | D0 |
+| D9 | BcxLspData_Line | 6B, bytes 2-3 | D0 |
 | DA | BcxHorGain | 7290, bytes 3-4 | D0 |
 | DB | BcxVertGain | 7291, bytes 3-4 | D0 |
 | DC | BcxHorOffset | 7292, bytes 3-4 | D0 |
@@ -259,7 +259,7 @@ How to read the message column: `63` = first byte of the message. `4402` = first
 | EF | UHV_ProtectionMode | 7770-71 | D0 |
 | F0 | VsitfStatus | 74FF | CE 00 |
 | F1 | VentLockMode | 7402 7404 | CE 01 |
-| F2 | PcdMode | 7302 7304 7314 | CE 09 |
+| F2 | PcdMode | 7302 = 0, 7304 = 1, 7314 = 2 | CE 09 |
 | F3 | PcdStatus | 73FF | CE 08 |
 | F4 | PcdWarning | 73EF | CE 0A |
 | F6 | EvacPermission | 42F2 42F4 | D0 |

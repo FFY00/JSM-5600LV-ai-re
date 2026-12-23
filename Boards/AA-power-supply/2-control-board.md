@@ -20,7 +20,7 @@ PK01101, sheet 6. A relay board from 1990, older than the JSM-5600. It turns the
 6. RY1 (2–13) closes the circuit of AB5. The main relays RY3 and RY4 pull. **Detectors, lenses, scan, PC and image board get power.**
 7. RY2 on this board (2–13) shorts the reset line. It opens when the key leaves START, and the processors on that line run.
 
-**After a mains failure everything stays off until someone turns the key to START.** Key contact ON alone cannot start it. This is also a safety feature: the pumps never restart by themselves. *[S; I]*
+**With S1 at NOR, everything stays off after a mains failure until someone turns the key to START.** Key contact ON alone cannot start it. So the pumps do not restart by themselves. *[S: 1, 6; I]* **With S1 at [SVC](#s1-service-switch) they can.**
 
 The board and the main unit both have relays called RY1, RY2 and RY3. They are different parts. "Main relay" here means the large HE2 relays in the unit.
 

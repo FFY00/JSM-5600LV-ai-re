@@ -46,7 +46,11 @@ Every lens current passes a sense resistor, and its test point shows it directly
 
 **If all lenses are wrong together,** measure TP5, TP2 and TP16 first. All lens values are multiplied by TP16.
 
-**TP1 is the quickest health check.** It depends on nothing but TP16. If TP1 is right and TP3 or TP4 is not, the reference, supply and interface are fine.
+**TP1 is the quickest health check.** No setting except the kV scaling at TP16 changes it. If TP1 is right, then TP5, TP16, ±5 V and the condenser supply +15 V CL are good, and data reached the kV converter U8. *[S: 28, 30]* It does **not** prove these:
+
+- **TP4 wrong:** the objective has its own +24 V on CE3 pin 10. Measure it first.
+- **TP3 and TP4 both wrong:** converter U7 and its own select lines from U33 and U34.
+- TP2, the +2.5 V reference. The path to TP1 does not use it.
 
 | Test point value | Lens output | Meaning |
 |---|---|---|

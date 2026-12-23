@@ -65,7 +65,7 @@ Then check that board: its supply, its own reset, its bus cable. A broken cable 
 
 ## PC software that does not match
 
-FIS V1.32 receives bus commands with SCSI command **C0**. PC software 5.26 sends them with **FA**, and also uses C1 and D1. *[D]* V1.32 does not know these three. It takes no data and answers "good", so **the PC software sees no error**. *[F: F2D06; E: `newer_commands`]*
+FIS V1.32 receives bus commands with SCSI command **C0**. PC software 5.26 sends them with **FA**, and also uses C1. D1 is sent only for the JSM-5900 family. *[D]* V1.32 does not know these three. It takes no data and answers "good", so **the PC software sees no error**. *[F: F2D06; E: `newer_commands`]*
 
 Expected result: values appear, but no command works.
 

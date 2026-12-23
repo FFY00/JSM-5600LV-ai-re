@@ -1,0 +1,1874 @@
+_sem_SaveBrtFine@0 
+                 C8 82 ; C8 82
+_sem_SaveSpotSizeData@4 (int)
+    0            C8 82 ; C8 82 ; C8 82
+ReadIOByte (int)
+    0            DC 00
+ReadIOWord (int)
+    0            DC 01
+RS485Dlong (int, int, int, int)
+    0,0,0,0      FF[0] 00 00 00 00 00 00 00 00
+    1,1,1,1      FF[0] 00 01 00 01 00 01 00 01
+    2,2,2,2      FF[0] 00 02 00 02 00 02 00 02
+    3,3,3,3      FF[0] 00 03 00 03 00 03 00 03
+    5,5,5,5      FF[0] 00 05 00 05 00 05 00 05
+    16,16,16,16  FF[0] 00 10 00 10 00 10 00 10
+    128,128,128,128 FF[0] 00 80 00 80 00 80 00 80
+    291,291,291,291 FF[0] 01 23 01 23 01 23 01 23
+    -1,-1,-1,-1  FF[0] FF FF FF FF FF FF FF FF
+    1,2,3,4      FF[0] 00 01 00 02 00 03 00 04
+RS485Int (int)
+    0            FF[0] 00 00
+    1            FF[0] 00 01
+    2            FF[0] 00 02
+    3            FF[0] 00 03
+    5            FF[0] 00 05
+    16           FF[0] 00 10
+    128          FF[0] 00 80
+    291          FF[0] 01 23
+    -1           FF[0] FF FF
+RS485Long (int, int)
+    0,0          FF[0] 00 00 00 00
+    0,1          FF[0] 00 00 00 01
+    0,128        FF[0] 00 00 00 80
+    0,291        FF[0] 00 00 01 23
+    1,0          FF[0] 00 01 00 00
+    1,1          FF[0] 00 01 00 01
+    1,128        FF[0] 00 01 00 80
+    1,291        FF[0] 00 01 01 23
+    2,0          FF[0] 00 02 00 00
+    2,1          FF[0] 00 02 00 01
+    2,128        FF[0] 00 02 00 80
+    2,291        FF[0] 00 02 01 23
+    291,0        FF[0] 01 23 00 00
+    291,1        FF[0] 01 23 00 01
+    291,128      FF[0] 01 23 00 80
+    291,291      FF[0] 01 23 01 23
+RS485LongTest (int, int)
+    0,0          F0[0] 00 00 00 00
+    0,1          F0[0] 00 00 00 01
+    0,128        F0[0] 00 00 00 80
+    0,291        F0[0] 00 00 01 23
+    1,0          F0[0] 00 01 00 00
+    1,1          F0[0] 00 01 00 01
+    1,128        F0[0] 00 01 00 80
+    1,291        F0[0] 00 01 01 23
+    2,0          F0[0] 00 02 00 00
+    2,1          F0[0] 00 02 00 01
+    2,128        F0[0] 00 02 00 80
+    2,291        F0[0] 00 02 01 23
+    291,0        F0[0] 01 23 00 00
+    291,1        F0[0] 01 23 00 01
+    291,128      F0[0] 01 23 00 80
+    291,291      F0[0] 01 23 01 23
+sem_CalcFineShift 
+                 C6 11
+sem_CalcMagRatio 
+                 C8 38 ; C6 11
+sem_CalcWdLinkData 
+                 C8 70 ; C8 32
+sem_CancelSrtAdjData 
+                 EOS[1] 14 00 0F FF 08 00 08 00 0F FF
+sem_ChangeXYcurSize 
+                 C8 50 ; C8 50 ; C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+sem_ClearTextData 
+                 C3 < 04 00 ; PRD[0] 70 38
+sem_CloseBeiAdjustMode 
+                 EOS[0] 1C 00 00 00 ; EOS[0] 1C 01 00 00 ; EOS[0] 1C 02 00 00 ; EOS[0] 1C 03 00 00 ; EOS[0] 1C 04 00 00 ; EOS[0] 1C 05 00 00 ; EOS[0] 1C 06 FB 63 ; EOS[0] 1C 07 FE F0 ; EOS[0] 1C 08 00 00 ; EOS[0] 1C 09 00 00 ; EOS[0] 1C 0A FB 60 ; EOS[0] 1C 0B FE F0 ; EOS[0] 1C 0C FF FC ; EOS[0] 1C 0D FF FC ; EOS[0] 1C 0E FF FA ; EOS[0] 1C 0F FF F8 ; EOS[0] 1C 10 FF F7 ; EOS[0] 1C 11 FF FA ; EOS[0] 1C 12 FF FE ; EOS[0] 1C 13 FF FB ; EOS[0] 1C 14 FF FC ; EOS[0] 1C 15 FF FD ; EOS[1] 18 00 0F FF
+sem_CloseLv 
+                 C4 03
+sem_CreateDIB (int)
+    0            E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00
+    1            E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00
+    2            E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; ... 75 commands
+    3            E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00 ; ... 943 commands (stopped: UcError)
+sem_CreateRecipeFile (int)
+    0            C4 00 ; C5 04 ; C5 07 ; C6 11 ; C8 20 ; C8 21 ; C8 22 ; C8 23 ; C8 30 ; C8 30 ; C8 32 ; C8 33 ; C8 36 ; C8 35 ; C8 70 ; C8 50 ; C8 60 ; C8 61 ; C8 40 ; C8 41 ; C8 82 ; C8 82 ; C8 82 ; C8 82 ; ... 25 commands
+    -1           C4 00 (stopped: UcError)
+sem_End 
+                 C4 00 ; C5 04 ; C5 07 ; C6 11 ; C8 32 ; C8 33 ; C8 36 ; C8 35 ; C8 70 ; C8 50 ; C8 60 ; C8 61 ; C8 40 ; C8 41 ; C8 82 ; C4 03
+sem_GetACB 
+                 CA 90
+sem_GetAccv 
+                 C6 11
+sem_GetAfc 
+                 C8 70
+sem_GetAfcAlinX 
+                 C8 62
+sem_GetAfcAlinY 
+                 C8 63
+sem_GetAfcWobb 
+                 C8 71
+sem_GetAFD 
+                 CA 92
+sem_GetAFS 
+                 CA 9E
+sem_GetAFTMode 
+                 CA 9C
+sem_GetAGA 
+                 CA 9F
+sem_GetAGB 
+                 CA 96
+sem_GetAGC 
+                 CA 93
+sem_GetAGCType 
+                 CA 9D
+sem_GetAlcSeq 
+                 C4 04
+sem_GetAlsStatus 
+                 C4 03
+sem_GetArrivalPressure 
+                 C5 06
+sem_GetASD 
+                 CA 91
+sem_GetAutoADAdj 
+                 CA 98
+sem_GetBcxLineData (pointer)
+    0            EC 00
+sem_GetBcxStatus 
+                 CE 0B
+sem_GetBeamBlank 
+                 C8 24
+sem_GetBrt 
+                 C8 82 ; C8 82 ; C8 81
+sem_GetCL 
+                 C8 30
+sem_GetCLEx 
+                 C8 30
+sem_GetCont 
+                 C8 82 ; C8 82 ; C8 82 ; C8 80
+sem_GetDfu 
+                 C8 36
+sem_GetDfuLevel 
+                 C8 35
+sem_GetDIBHandle 
+                 E8 00 ; E8 00 ; E8 00 ; E8 00 ; E8 00
+sem_GetEbsdMode 
+                 CE 0E
+sem_GetEbsdStatus 
+                 CE 0D
+sem_GetEmpMode 
+                 C8 25
+sem_GetEmpStatus 
+                 C7 00
+sem_GetEsitfCh 
+                 CE 04
+sem_GetEsitfExt 
+                 CE 03
+sem_GetEsitfPortMode (int)
+    0            CE 05
+    3            nothing
+sem_GetEsitfStatus 
+                 CE 02
+sem_GetEvacSystemType 
+                 C4 06
+sem_GetExpMode 
+                 CC 02
+sem_GetFila 
+                 C6 12
+sem_GetFilaDA 
+                 C6 17
+sem_GetFilaLamp 
+                 C6 16
+sem_GetFilter 
+                 C8 87
+sem_GetFineShiftX 
+                 C8 60
+sem_GetFineShiftY 
+                 C8 61
+sem_GetGain 
+                 C8 87
+sem_GetGunAlinShiftX 
+                 C8 22
+sem_GetGunAlinShiftY 
+                 C8 23
+sem_GetGunAlinTiltX 
+                 C8 20
+sem_GetGunAlinTiltY 
+                 C8 21
+sem_GetGunBiasCrs 
+                 C6 13
+sem_GetGunBiasFine 
+                 C6 14
+sem_GetHT 
+                 C6 10
+sem_GetHtStatus 
+                 C6 19
+sem_GetIms 
+                 C8 82
+sem_GetLbgStatus (pointer)
+    0            C7 00
+sem_GetLcd (pointer)
+    0            CE 80
+sem_GetLoadCurrent 
+                 C6 15
+sem_GetLvStatus 
+                 C4 03
+sem_GetLvTableData 
+                 C5 10
+sem_GetLvTableStatus 
+                 C5 11
+sem_GetMag 
+                 C8 50
+sem_GetMplMode 
+                 CE 0F
+sem_GetOLCrs 
+                 C8 32
+sem_GetOLCrsRaw 
+                 C8 32
+sem_GetOLFine 
+                 C8 33
+sem_GetOLWDAdj 
+                 CA 97
+sem_GetOLWobb 
+                 C8 37
+sem_GetOrificeDiam 
+                 C5 05
+sem_GetPcdMode 
+                 CE 09
+sem_GetPcdStatus 
+                 CE 08
+sem_GetPHAuto 
+                 CA 94
+sem_GetPixelSize 
+                 C8 50
+sem_GetPressureAdjMode 
+                 C5 04
+sem_GetPressureAuto 
+                 C5 0B
+sem_GetPressureManual 
+                 C5 07
+sem_GetRomVersion (int, int)
+    0,0          DE 00
+    0,1          DE 01
+    0,128        DE 80
+    0,291        DE 23
+sem_GetScsMode 
+                 CE 0C
+sem_GetSearchStatus 
+                 C5 0A
+sem_GetShadow 
+                 C8 83
+sem_GetShadowLevel (int)
+    0            nothing
+    1            C8 84
+sem_GetSpotSize 
+                 C8 30
+sem_GetStigX 
+                 C8 40
+sem_GetStigXWobb 
+                 CA 9A
+sem_GetStigY 
+                 C8 41
+sem_GetStigYWobb 
+                 CA 9B
+sem_GetSuppress 
+                 C8 86
+sem_GetVacuumMode 
+                 C4 00
+sem_GetVacuumStatus 
+                 C4 01
+sem_GetValveLockStatus 
+                 C5 08
+sem_GetValvePos 
+                 C5 09
+sem_GetValveStatus (pointer)
+    0            C4 07
+sem_GetVentLockMode 
+                 CE 01
+sem_GetVentMode 
+                 C4 05
+sem_GetVsitfStatus 
+                 CE 00
+sem_GetWD 
+                 C8 38
+sem_GetZsensor 
+                 CA 95
+sem_GetZsensorAdj 
+                 CA 99
+sem_IncPhotoNumber 
+                 C3 < 01 01 30 30 30 31 00 ; PRD[0] 70 60 30 30 30 31
+sem_InitAuto 
+                 AUTO[0] 55 00 ; AUTO[0] 1B 00
+sem_InitBei 
+                 EOS[0] 1C 00 00 00 ; EOS[0] 1C 01 00 00 ; EOS[0] 1C 02 00 00 ; EOS[0] 1C 03 00 00 ; EOS[0] 1C 04 00 00 ; EOS[0] 1C 05 00 00 ; EOS[0] 1C 06 FB 63 ; EOS[0] 1C 07 FE F0 ; EOS[0] 1C 08 00 00 ; EOS[0] 1C 09 00 00 ; EOS[0] 1C 0A FB 60 ; EOS[0] 1C 0B FE F0 ; EOS[0] 1C 0C FF FC ; EOS[0] 1C 0D FF FC ; EOS[0] 1C 0E FF FA ; EOS[0] 1C 0F FF F8 ; EOS[0] 1C 10 FF F7 ; EOS[0] 1C 11 FF FA ; EOS[0] 1C 12 FF FE ; EOS[0] 1C 13 FF FB ; EOS[0] 1C 14 FF FC ; EOS[0] 1C 15 FF FD
+sem_InitCom 
+                 12 00 ; 12 00 ; 12 00 ; 12 00 ; CC 81
+sem_InitCru 
+                 C4 03 ; EVAC[0] 78 00
+sem_InitIms (int)
+    0            C4 00
+sem_InitLv (int)
+    0            C4 03
+sem_InitPhotoData 
+                 C3 < 01 01 30 30 30 30 00 ; PRD[0] 70 60 30 30 30 30 ; C3 < 01 03 31 39 2F 4A 41 4E 2F 30 35 00 ; PRD[0] 70 62 31 39 2F 4A 41 4E 2F 30 35 ; PRD[0] 70 50 1F 00
+sem_InitPowerSync 
+                 EOS[1] 57 00
+sem_InitRrd 
+                 C8 70 ; C8 32
+sem_InitText 
+                 C3 < 04 00 ; PRD[0] 70 38
+sem_IsAlsEnabled 
+                 C4 03
+sem_LoadAdjustData 
+                 AUTO[0] 1E 0D 80 30 80 30 80 30 ; AUTO[0] 1E 0C 00 00 ; AUTO[0] 1E 0C 00 00 ; EOS[1] 09 00 06 EB ; EOS[1] 1E 04 ; AUTO[1] 1E 05 00 85 ; AUTO[1] 1E 05 01 99 ; AUTO[1] 1E 06 00 9A ; AUTO[1] 1E 06 01 80 ; EOS[1] 1E 0A 00 06 2E ; EOS[1] 1E 08 00 06 97 ; EOS[1] 1E 0B 00 06 F7 ; EOS[1] 1E 09 00 0A 17 ; EOS[1] 1E 0A 01 05 DC ; EOS[1] 1E 08 01 06 D1 ; EOS[1] 1E 0B 01 07 00 ; EOS[1] 1E 09 01 0A 10 ; EOS[1] 1E 0A 02 05 F6 ; EOS[1] 1E 08 02 06 D8 ; EOS[1] 1E 0B 02 07 00 ; EOS[1] 1E 09 02 0A 10 ; EOS[1] 1E 0A 03 06 06 ; EOS[1] 1E 08 03 06 EE ; EOS[1] 1E 0B 03 07 00 ; ... 121 commands
+sem_LoadAfcAlinData 
+                 EOS[1] 1F 03 00 00 00 80 00 80 ; EOS[1] 1F 03 00 01 00 80 00 80 ; EOS[1] 1F 03 00 02 00 80 00 80 ; EOS[1] 1F 03 00 10 00 80 00 80 ; EOS[1] 1F 03 00 11 00 80 00 80 ; EOS[1] 1F 03 00 12 00 80 00 80 ; EOS[1] 1F 03 00 20 00 80 00 80 ; EOS[1] 1F 03 00 21 00 80 00 80 ; EOS[1] 1F 03 00 22 00 80 00 80
+sem_LoadAfcAlinData2 
+                 EOS[1] 11 80 ; EOS[1] 12 80
+sem_LoadBcxAdjData 
+                 OPTION[0] 72 30 00 00 07 E8 07 DD ; OPTION[0] 72 30 00 01 0E 28 01 0E ; OPTION[0] 72 36 00 01 07 F6 00 00 ; OPTION[0] 72 36 00 00 07 FC 07 2C ; OPTION[0] 72 36 00 11 07 F3 00 00 ; OPTION[0] 72 36 00 10 08 07 07 40
+sem_LoadDefUserFile 
+                 C4 00 ; C4 00 ; CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; ... 150 commands
+sem_LoadGunBiasData 
+                 HT[1] 1F 01 00 00 00 78 00 BE ; HT[1] 1F 01 00 05 00 69 00 92 ; HT[1] 1F 01 00 0A 00 4D 00 A3 ; HT[1] 1F 01 00 0F 00 3C 00 A3 ; HT[1] 1F 01 00 14 00 1D 00 B9 ; HT[1] 1F 01 00 19 00 05 00 B1 ; HT[1] 1F 01 00 1B 00 00 00 75 ; HT[1] 1F 01 00 20 00 00 00 5F ; HT[1] 1F 01 00 25 00 00 00 52 ; HT[1] 1F 01 00 2A 00 00 00 41 ; HT[1] 1F 01 00 2F 00 00 00 2B
+sem_LoadLbgGunBiasData 
+                 HT[1] 1F 0A 00 00 00 70 00 80 ; HT[1] 1F 0A 00 05 00 6A 00 80 ; HT[1] 1F 0A 00 0A 00 50 00 80 ; HT[1] 1F 0A 00 0F 00 40 00 30 ; HT[1] 1F 0A 00 14 00 28 00 30 ; HT[1] 1F 0A 00 19 00 14 00 10 ; HT[1] 1F 0A 00 1B 00 0A 00 10 ; HT[1] 1F 0A 00 20 00 08 00 15 ; HT[1] 1F 0A 00 25 00 00 00 45 ; HT[1] 1F 0A 00 2A 00 00 00 2D ; HT[1] 1F 0A 00 2F 00 00 00 15
+sem_LoadRecipeFile (int, pointer, int)
+    0,0,0        AUTO[0] 55 00 ; HT[1] 00 00 ; EOS[1] 04 80 ; EOS[1] 06 80 ; EOS[1] 05 80 ; EOS[1] 07 80 ; C4 00 ; EOS[1] 09 00 0F D5 ; EOS[1] 09 01 00 00 ; EOS[1] 4A 00 ; EOS[0] 0C 00 ; EOS[1] 10 00 08 00 ; EOS[1] 14 00 0F FF 08 00 08 00 0F FF ; EOS[1] 14 00 0F FF 08 00 08 00 0F FF ; EOS[1] 0D 09 ; EOS[1] 0E 00 00 80 ; EOS[1] 0F 00 00 80 ; AUTO[0] 55 00
+    1,1,1        AUTO[0] 55 00 ; HT[1] 00 00 ; EOS[1] 04 80 ; EOS[1] 06 80 ; EOS[1] 05 80 ; EOS[1] 07 80 ; C4 00 ; EOS[1] 09 00 0F D5 ; EOS[1] 09 01 00 00 ; EOS[1] 4A 00 ; EOS[0] 0C 00 ; EOS[1] 10 00 08 00 ; EOS[1] 14 00 0F FF 08 00 08 00 0F FF ; EOS[1] 14 00 0F FF 08 00 08 00 0F FF ; EOS[1] 0D 09 ; EOS[1] 0E 00 00 80 ; EOS[1] 0F 00 00 80 ; EOS[1] 0A 00 08 00 ; EOS[1] 0B 00 08 00 ; AUTO[0] 55 00
+    -1,-1,-1     AUTO[0] 55 00 (stopped: UcError)
+sem_LoadRecipeFileEx (int, int, int, int)
+    0,0,0,0      AUTO[0] 55 00 ; HT[1] 00 00 ; CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 01 ; EOS[1] 4F 00 ; HT[1] 69 00 ; EOS[1] 08 00 0F FF ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; ... 49 commands
+    1,1,1,1      AUTO[0] 55 00 ; HT[1] 00 00 ; C4 00 ; CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 01 ; EOS[1] 4F 00 ; HT[1] 69 00 ; EOS[1] 08 00 0F FF ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; ... 52 commands
+    2,2,2,2      AUTO[0] 55 00 ; HT[1] 00 00 ; C4 00 ; CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 01 ; EOS[1] 4F 00 ; HT[1] 69 00 ; EOS[1] 08 00 0F FF ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; ... 50 commands
+    -1,-1,-1,-1  AUTO[0] 55 00 (stopped: UcError)
+sem_LoadScanMagAdjData 
+                 EOS[1] 1E 0A 00 06 2E ; EOS[1] 1E 08 00 06 97 ; EOS[1] 1E 0B 00 06 F7 ; EOS[1] 1E 09 00 0A 17 ; EOS[1] 1E 0A 01 05 DC ; EOS[1] 1E 08 01 06 D1 ; EOS[1] 1E 0B 01 07 00 ; EOS[1] 1E 09 01 0A 10 ; EOS[1] 1E 0A 02 05 F6 ; EOS[1] 1E 08 02 06 D8 ; EOS[1] 1E 0B 02 07 00 ; EOS[1] 1E 09 02 0A 10 ; EOS[1] 1E 0A 03 06 06 ; EOS[1] 1E 08 03 06 EE ; EOS[1] 1E 0B 03 07 00 ; EOS[1] 1E 09 03 0A 10 ; EOS[1] 1E 0A 10 0C 7E ; EOS[1] 1E 08 10 05 3C ; EOS[1] 1E 0B 10 0E 00 ; EOS[1] 1E 09 10 06 CB ; EOS[1] 1E 0A 11 0B C9 ; EOS[1] 1E 08 11 05 A0 ; EOS[1] 1E 0B 11 0E 00 ; EOS[1] 1E 09 11 06 CB ; ... 112 commands
+sem_LoadStigmaData 
+                 EOS[1] 1F 06 00 00 08 00 08 00 ; EOS[1] 1F 06 00 01 08 24 08 00 ; EOS[1] 1F 06 00 02 08 00 08 00 ; EOS[1] 1F 06 00 03 08 00 08 00 ; EOS[1] 1F 06 00 04 08 00 08 00 ; EOS[1] 1F 06 00 05 08 00 08 00 ; EOS[1] 1F 06 00 06 08 00 08 00 ; EOS[1] 1F 06 00 10 08 00 08 00 ; EOS[1] 1F 06 00 11 08 00 08 00 ; EOS[1] 1F 06 00 12 08 00 08 00 ; EOS[1] 1F 06 00 13 08 00 08 00 ; EOS[1] 1F 06 00 14 08 00 08 00 ; EOS[1] 1F 06 00 15 08 00 08 00 ; EOS[1] 1F 06 00 16 08 00 08 00 ; EOS[1] 1F 06 00 20 08 00 08 00 ; EOS[1] 1F 06 00 21 08 00 08 00 ; EOS[1] 1F 06 00 22 08 00 08 00 ; EOS[1] 1F 06 00 23 08 00 08 00 ; EOS[1] 1F 06 00 24 08 00 08 00 ; EOS[1] 1F 06 00 25 08 00 08 00 ; EOS[1] 1F 06 00 26 08 00 08 00 ; EOS[1] 1F 06 00 30 08 00 08 00 ; EOS[1] 1F 06 00 31 08 00 08 00 ; EOS[1] 1F 06 00 32 08 00 08 00 ; ... 56 commands
+sem_LoadStigmaData2 
+                 EOS[1] 1F 06 00 00 08 00 08 00 ; EOS[1] 1F 06 00 01 08 00 08 00 ; EOS[1] 1F 06 00 02 08 00 08 00 ; EOS[1] 1F 06 00 03 08 00 08 00 ; EOS[1] 1F 06 00 04 08 00 08 00 ; EOS[1] 1F 06 00 05 08 00 08 00 ; EOS[1] 1F 06 00 06 08 00 08 00 ; EOS[1] 1F 06 00 10 08 00 08 00 ; EOS[1] 1F 06 00 11 08 00 08 00 ; EOS[1] 1F 06 00 12 08 00 08 00 ; EOS[1] 1F 06 00 13 08 00 08 00 ; EOS[1] 1F 06 00 14 08 00 08 00 ; EOS[1] 1F 06 00 15 08 00 08 00 ; EOS[1] 1F 06 00 16 08 00 08 00 ; EOS[1] 1F 06 00 20 08 00 08 00 ; EOS[1] 1F 06 00 21 08 00 08 00 ; EOS[1] 1F 06 00 22 08 00 08 00 ; EOS[1] 1F 06 00 23 08 00 08 00 ; EOS[1] 1F 06 00 24 08 00 08 00 ; EOS[1] 1F 06 00 25 08 00 08 00 ; EOS[1] 1F 06 00 26 08 00 08 00 ; EOS[1] 1F 06 00 30 08 00 08 00 ; EOS[1] 1F 06 00 31 08 00 08 00 ; EOS[1] 1F 06 00 32 08 00 08 00 ; ... 56 commands
+sem_LoadUserFile (pointer)
+    0            C4 00 ; C5 04 ; C5 07 ; C6 11 ; C8 32 ; C8 33 ; C8 36 ; C8 35 ; C8 70 ; C8 50 ; C8 60 ; C8 61 ; C8 40 ; C8 41 ; C8 82 ; CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; ... 104 commands
+sem_MoveImage (int, pointer)
+    0,0          C8 50 ; EOS[1] 0E 01 00 00 00 00
+    1,0          C8 50 ; EOS[1] 0E 01 00 00 00 00 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01 ; EOS[1] 2D 01
+    2,0          C8 50 ; EOS[1] 0E 01 0F FF 0F FF
+    291,0        nothing
+sem_OLCLReset 
+                 EOS[1] 48 01
+sem_PresetAfcAlin 
+                 EOS[1] 1F 05
+sem_PresetGunBias 
+                 HT[0] 1F 02
+sem_PresetGunBiasData (int, int, int)
+    0,0,0        HT[1] 1F 01 00 34 00 00 00 00
+    1,1,1        HT[1] 1F 01 00 34 00 01 00 01
+    2,2,2        HT[1] 1F 01 00 34 00 02 00 02
+    3,3,3        HT[1] 1F 01 00 34 00 03 00 03
+    5,5,5        HT[1] 1F 01 00 34 00 05 00 05
+    16,16,16     HT[1] 1F 01 00 34 00 10 00 10
+    128,128,128  HT[1] 1F 01 00 34 00 80 00 80
+    291,291,291  HT[1] 1F 01 00 34 00 23 00 23
+    -1,-1,-1     HT[1] 1F 01 00 34 00 FF 00 FF
+    1,2,3        HT[1] 1F 01 00 34 00 02 00 03
+sem_PresetLbgGunBias 
+                 HT[0] 1F 0B
+sem_PresetLbgGunBiasData (int, int, int)
+    0,0,0        HT[1] 1F 0A 00 34 00 00 00 00
+    1,1,1        HT[1] 1F 0A 00 34 00 01 00 01
+    2,2,2        HT[1] 1F 0A 00 34 00 02 00 02
+    3,3,3        HT[1] 1F 0A 00 34 00 03 00 03
+    5,5,5        HT[1] 1F 0A 00 34 00 05 00 05
+    16,16,16     HT[1] 1F 0A 00 34 00 10 00 10
+    128,128,128  HT[1] 1F 0A 00 34 00 80 00 80
+    291,291,291  HT[1] 1F 0A 00 34 00 23 00 23
+    -1,-1,-1     HT[1] 1F 0A 00 34 00 FF 00 FF
+    1,2,3        HT[1] 1F 0A 00 34 00 02 00 03
+sem_PresetOLWDOffset 
+                 EOS[1] 1E 04
+sem_PresetStigma 
+                 EOS[1] 1F 08
+sem_ReleaseValveLock 
+                 LV[0] 71 03 00 00
+sem_ReqLvTableData 
+                 LV[0] 71 41 FF
+sem_ReqRomVersion 
+                 FIS[0] 6F 20 ; DE 00 ; AUTO[0] 6F 21 ; DE 01 ; EOS[0] 6F 22 ; DE 02 ; FF[0] 6F 23 ; DE 03 ; HT[0] 6F 24 ; DE 04 ; EVAC[0] 6F 25 ; DE 05 ; PRD[0] 6F 30 ; DE 06 ; LV[0] 6F 31 ; DE 07 ; OPTION[0] 6F 32 ; DE 08 ; LBG[0] 6F 33 ; DE 09
+sem_ReqVacuumStatus 
+                 EVAC[1] 63 FF ; EVAC[1] 65 FF ; EVAC[1] 64 FF
+sem_ReqVideoAD 
+                 AUTO[1] 1E 07 00 01
+sem_ReqZsensorAD 
+                 AUTO[1] 1E 07 00 00
+sem_ResetBcxBeamMode 
+                 OPTION[0] 72 00 00 00
+sem_ResetFineShift 
+                 EOS[0] 4C 80
+sem_ResetGunBias 
+                 C7 00 ; HT[0] 1F 82
+sem_ResetStigma 
+                 EOS[1] 58 01
+sem_ReviseBeiAcbData 
+                 C8 87 ; C8 87 ; C8 82 ; C8 82 ; C8 82 ; C8 80 ; C8 82 ; C8 82 ; C8 82 ; C8 80 ; C8 82 ; C8 82 ; C8 82 ; C8 82 ; C8 82 ; C8 82 ; C8 81 ; C8 82 ; C8 82 ; C8 82 ; C8 82
+sem_ReviseSuppressData 
+                 EOS[1] 18 00 0F FF
+sem_SaveAutoData (int)
+    0            AUTO[0] 6E 08 00 01 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; ... 601 commands
+    1            AUTO[0] 6E 09 00 01 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; ... 601 commands
+    2            AUTO[0] 6E 0A 00 01 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; CE 83 ; ... 601 commands
+sem_SaveBrightness 
+                 C8 82 ; C8 82 ; C8 82 ; C8 82 ; C8 81 ; C8 82 ; C8 82
+sem_SaveContrast 
+                 C8 82 ; C8 82 ; C8 82 ; C8 80 ; C8 82 ; C8 82
+sem_SaveSemData 
+                 EOS[0] 40 08 0F 02 00 01 42 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; CE 81 ; ... 301 commands
+sem_SaveSuppress 
+                 C8 82 ; C8 82
+sem_SetAcbAdjCompoBrt (int)
+    0            AUTO[0] 1E 0D 80 30 80 30 00 30
+    1            AUTO[0] 1E 0D 80 30 80 30 01 30
+    2            AUTO[0] 1E 0D 80 30 80 30 02 30
+    3            AUTO[0] 1E 0D 80 30 80 30 03 30
+    5            AUTO[0] 1E 0D 80 30 80 30 05 30
+    16           AUTO[0] 1E 0D 80 30 80 30 10 30
+    128          AUTO[0] 1E 0D 80 30 80 30 80 30
+    291          AUTO[0] 1E 0D 80 30 80 30 23 30
+    -1           AUTO[0] 1E 0D 80 30 80 30 FF 30
+sem_SetAcbAdjCompoCont (int)
+    0            AUTO[0] 1E 0D 80 30 80 30 80 00
+    1            AUTO[0] 1E 0D 80 30 80 30 80 01
+    2            AUTO[0] 1E 0D 80 30 80 30 80 02
+    3            AUTO[0] 1E 0D 80 30 80 30 80 03
+    5            AUTO[0] 1E 0D 80 30 80 30 80 05
+    16           AUTO[0] 1E 0D 80 30 80 30 80 10
+    128          AUTO[0] 1E 0D 80 30 80 30 80 80
+    291          AUTO[0] 1E 0D 80 30 80 30 80 23
+    -1           AUTO[0] 1E 0D 80 30 80 30 80 FF
+sem_SetAcbAdjSeiBrt (int)
+    0            AUTO[0] 1E 0D 00 30 80 30 80 30
+    1            AUTO[0] 1E 0D 01 30 80 30 80 30
+    2            AUTO[0] 1E 0D 02 30 80 30 80 30
+    3            AUTO[0] 1E 0D 03 30 80 30 80 30
+    5            AUTO[0] 1E 0D 05 30 80 30 80 30
+    16           AUTO[0] 1E 0D 10 30 80 30 80 30
+    128          AUTO[0] 1E 0D 80 30 80 30 80 30
+    291          AUTO[0] 1E 0D 23 30 80 30 80 30
+    -1           AUTO[0] 1E 0D FF 30 80 30 80 30
+sem_SetAcbAdjSeiCont (int)
+    0            AUTO[0] 1E 0D 80 00 80 30 80 30
+    1            AUTO[0] 1E 0D 80 01 80 30 80 30
+    2            AUTO[0] 1E 0D 80 02 80 30 80 30
+    3            AUTO[0] 1E 0D 80 03 80 30 80 30
+    5            AUTO[0] 1E 0D 80 05 80 30 80 30
+    16           AUTO[0] 1E 0D 80 10 80 30 80 30
+    128          AUTO[0] 1E 0D 80 80 80 30 80 30
+    291          AUTO[0] 1E 0D 80 23 80 30 80 30
+    -1           AUTO[0] 1E 0D 80 FF 80 30 80 30
+sem_SetAcbAdjTopoBrt (int)
+    0            AUTO[0] 1E 0D 80 30 00 30 80 30
+    1            AUTO[0] 1E 0D 80 30 01 30 80 30
+    2            AUTO[0] 1E 0D 80 30 02 30 80 30
+    3            AUTO[0] 1E 0D 80 30 03 30 80 30
+    5            AUTO[0] 1E 0D 80 30 05 30 80 30
+    16           AUTO[0] 1E 0D 80 30 10 30 80 30
+    128          AUTO[0] 1E 0D 80 30 80 30 80 30
+    291          AUTO[0] 1E 0D 80 30 23 30 80 30
+    -1           AUTO[0] 1E 0D 80 30 FF 30 80 30
+sem_SetAcbAdjTopoCont (int)
+    0            AUTO[0] 1E 0D 80 30 80 00 80 30
+    1            AUTO[0] 1E 0D 80 30 80 01 80 30
+    2            AUTO[0] 1E 0D 80 30 80 02 80 30
+    3            AUTO[0] 1E 0D 80 30 80 03 80 30
+    5            AUTO[0] 1E 0D 80 30 80 05 80 30
+    16           AUTO[0] 1E 0D 80 30 80 10 80 30
+    128          AUTO[0] 1E 0D 80 30 80 80 80 30
+    291          AUTO[0] 1E 0D 80 30 80 23 80 30
+    -1           AUTO[0] 1E 0D 80 30 80 FF 80 30
+sem_SetACBBrtAbs (int)
+    0            AUTO[0] 1B 00
+    1            AUTO[0] 1B 01
+    2            AUTO[0] 1B 02
+    3            AUTO[0] 1B 03
+    5            AUTO[0] 1B 04
+    -1           AUTO[0] 1B 0F
+sem_SetACBBrtRel (int)
+    0            AUTO[0] 1B 00
+    1            AUTO[0] 1B 01
+    2            AUTO[0] 1B 02
+    3            AUTO[0] 1B 03
+    5            AUTO[0] 1B 04
+    -1           AUTO[0] 1B 0F
+sem_SetACBContAbs (int)
+    0            AUTO[0] 1B 00
+    1            AUTO[0] 1B 10
+    2            AUTO[0] 1B 20
+    3            AUTO[0] 1B 30
+    5            AUTO[0] 1B 40
+    -1           AUTO[0] 1B F0
+sem_SetACBContRel (int)
+    0            AUTO[0] 1B 00
+    1            AUTO[0] 1B 10
+    2            AUTO[0] 1B 20
+    3            AUTO[0] 1B 30
+    5            AUTO[0] 1B 40
+    -1           AUTO[0] 1B F0
+sem_SetAccvAbs (int)
+    0            HT[1] 00 34
+sem_SetAccvAutoMode (int)
+    0            AUTO[0] 55 00
+    1            AUTO[0] 55 08
+    2            AUTO[0] 55 04
+    3            AUTO[0] 55 0C
+sem_SetAccvDispMode (int)
+    0            PRD[0] 70 50 0F 00
+    1            PRD[0] 70 50 1F 00
+sem_SetAccvRel (int)
+    0            HT[1] 20 00
+    1            HT[1] 20 01
+    2            HT[1] 20 02
+    3            HT[1] 20 03
+    5            HT[1] 20 05
+    16           HT[1] 20 10
+    128          HT[1] 20 80
+    291          HT[1] 20 23
+    -1           HT[1] 20 FF
+sem_SetAdjMode (int)
+    0            EOS[0] 40 81 00 01 00 00
+    1            EOS[0] 40 81 00 01 00 01
+    2            EOS[0] 40 81 00 01 00 02
+    3            EOS[0] 40 81 00 01 00 03
+    5            EOS[0] 40 81 00 01 00 05
+    16           EOS[0] 40 81 00 01 00 10
+    128          EOS[0] 40 81 00 01 00 80
+    291          EOS[0] 40 81 00 01 00 23
+    -1           EOS[0] 40 81 00 01 00 FF
+sem_SetAfcAbs (int)
+    0            EOS[1] 10 00 00 00
+    1            EOS[1] 10 00 00 01
+    2            EOS[1] 10 00 00 02
+    3            EOS[1] 10 00 00 03
+    5            EOS[1] 10 00 00 05
+    16           EOS[1] 10 00 00 10
+    128          EOS[1] 10 00 00 80
+    291          EOS[1] 10 00 01 23
+    -1           EOS[1] 10 00 FF FF
+sem_SetAfcAlinPos (int, int)
+    0,0          EOS[1] 1F 04 00 20
+    291,0        EOS[1] 1F 04 00 22
+sem_SetAfcAlinXAbs (int)
+    0            EOS[1] 11 00
+    1            EOS[1] 11 01
+    2            EOS[1] 11 02
+    3            EOS[1] 11 03
+    5            EOS[1] 11 05
+    16           EOS[1] 11 10
+    128          EOS[1] 11 80
+    291          EOS[1] 11 23
+    -1           EOS[1] 11 FF
+sem_SetAfcAlinXRel (int)
+    0            EOS[1] 31 00
+    1            EOS[1] 31 01
+    2            EOS[1] 31 02
+    3            EOS[1] 31 03
+    5            EOS[1] 31 05
+    16           EOS[1] 31 10
+    128          EOS[1] 31 80
+    291          EOS[1] 31 23
+    -1           EOS[1] 31 FF
+sem_SetAfcAlinYAbs (int)
+    0            EOS[1] 12 00
+    1            EOS[1] 12 01
+    2            EOS[1] 12 02
+    3            EOS[1] 12 03
+    5            EOS[1] 12 05
+    16           EOS[1] 12 10
+    128          EOS[1] 12 80
+    291          EOS[1] 12 23
+    -1           EOS[1] 12 FF
+sem_SetAfcAlinYRel (int)
+    0            EOS[1] 32 00
+    1            EOS[1] 32 01
+    2            EOS[1] 32 02
+    3            EOS[1] 32 03
+    5            EOS[1] 32 05
+    16           EOS[1] 32 10
+    128          EOS[1] 32 80
+    291          EOS[1] 32 23
+    -1           EOS[1] 32 FF
+sem_SetAfcRel (int)
+    0            EOS[1] 30 00
+    1            EOS[1] 30 01
+    2            EOS[1] 30 02
+    3            EOS[1] 30 03
+    5            EOS[1] 30 05
+    16           EOS[1] 30 10
+    128          EOS[1] 30 80
+    291          EOS[1] 30 23
+    -1           EOS[1] 30 FF
+sem_SetAfcWobb (int)
+    0            EOS[1] 4D 00
+    1            EOS[1] 4D 01
+    2            EOS[1] 4D 02
+    3            EOS[1] 4D 03
+    5            EOS[1] 4D 05
+    16           EOS[1] 4D 10
+    128          EOS[1] 4D 80
+    291          EOS[1] 4D 23
+    -1           EOS[1] 4D FF
+sem_SetAFDMode (int)
+    0            AUTO[0] 55 00
+    1            AUTO[0] 55 80
+sem_SetAFTMode (int)
+    0            EOS[0] 40 02 02 02 00 01 01
+    1            EOS[0] 40 02 02 02 00 00 00
+sem_SetAGCType (int)
+    0            AUTO[0] 6A 00
+    1            AUTO[0] 6A 01
+sem_SetASDMode (int)
+    0            AUTO[0] 55 00
+    1            AUTO[0] 55 20
+    2            AUTO[0] 55 10
+    3            AUTO[0] 55 30
+sem_SetAutoIncMode (int)
+    0            PRD[0] 70 50 1F 00
+    1            PRD[0] 70 50 1F 40
+sem_SetAutoScanFreeze 
+                 C3 < 06 00 ; EOS[0] 56 01 ; C2 01 00 00 01
+sem_SetAutoVideoGainAbs (int)
+    0            AUTO[1] 1E 06 01 00
+    1            AUTO[1] 1E 06 01 01
+    2            AUTO[1] 1E 06 01 02
+    3            AUTO[1] 1E 06 01 03
+    5            AUTO[1] 1E 06 01 05
+    16           AUTO[1] 1E 06 01 10
+    128          AUTO[1] 1E 06 01 80
+    291          AUTO[1] 1E 06 01 23
+    -1           AUTO[1] 1E 06 01 FF
+sem_SetAutoVideoGainRel (int)
+    0            AUTO[1] 1E 06 01 80
+    1            AUTO[1] 1E 06 01 81
+    2            AUTO[1] 1E 06 01 82
+    3            AUTO[1] 1E 06 01 83
+    5            AUTO[1] 1E 06 01 85
+    16           AUTO[1] 1E 06 01 90
+    128          AUTO[1] 1E 06 01 FF
+    -1           AUTO[1] 1E 06 01 7F
+sem_SetAutoVideoOffsetAbs (int)
+    0            AUTO[1] 1E 06 00 00
+    1            AUTO[1] 1E 06 00 01
+    2            AUTO[1] 1E 06 00 02
+    3            AUTO[1] 1E 06 00 03
+    5            AUTO[1] 1E 06 00 05
+    16           AUTO[1] 1E 06 00 10
+    128          AUTO[1] 1E 06 00 80
+    291          AUTO[1] 1E 06 00 23
+    -1           AUTO[1] 1E 06 00 FF
+sem_SetAutoVideoOffsetRel (int)
+    0            AUTO[1] 1E 06 00 9A
+    1            AUTO[1] 1E 06 00 9B
+    2            AUTO[1] 1E 06 00 9C
+    3            AUTO[1] 1E 06 00 9D
+    5            AUTO[1] 1E 06 00 9F
+    16           AUTO[1] 1E 06 00 AA
+    128          AUTO[1] 1E 06 00 FF
+    -1           AUTO[1] 1E 06 00 99
+sem_SetAverage (int, int)
+    0,0          nothing
+    2,0          C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+    2,1          C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+    2,128        C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 01 01 01 01 01 01 01 01 ... ; E0 00 01 < 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+sem_SetBackgroundMode (int)
+    0            PRD[0] 70 50 1F 00
+    1            PRD[0] 70 50 1F 80
+sem_SetBcxAdj (int)
+    0            C3 < 05 00 00
+    1            OPTION[0] 72 00 00 00 ; C3 < 05 00 06 ; C3 < 05 01 00 9C ; C3 < 05 03 00 74 ; C3 < 05 02 00 A3 ; C3 < 05 04 00 7B
+sem_SetBcxAdjType (int)
+    0            C3 < 05 00 06 ; C3 < 05 01 00 9C ; C3 < 05 03 00 74 ; C3 < 05 02 00 A3 ; C3 < 05 04 00 7B
+    1            C3 < 05 00 05 ; C3 < 05 01 00 9F ; C3 < 05 03 00 77 ; C3 < 05 02 00 03 ; C3 < 05 04 00 02
+    2            OPTION[0] 72 12 07 F6 ; OPTION[0] 72 13 07 FC ; C3 < 05 00 00
+sem_SetBcxArea (pointer)
+    0            C3 < 06 00 ; C3 < 07 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C3 < 07 01 ; OPTION[0] 99 00 00 01 ; OPTION[0] 9A 00 00 02 ; OPTION[0] 99 01 00 04 ; OPTION[0] 9A 01 00 06 ; OPTION[0] 72 01 00 02 ; OPTION[0] 72 00 00 01
+sem_SetBcxLine (pointer)
+    0            C3 < 06 00 ; C3 < 07 00 ; C2 00 00 00 0D ; OPTION[0] 72 04 07 06 ; OPTION[0] 9A 00 00 02 ; OPTION[0] 72 01 00 00 ; OPTION[0] 72 03 00 05 ; OPTION[0] 72 00 00 11 ; OPTION[0] 59 01
+sem_SetBcxMode (int)
+    0            nothing
+    1            C8 24
+sem_SetBcxSpot (pointer)
+    0            OPTION[0] 99 00 00 01 ; OPTION[0] 9A 00 00 02 ; OPTION[0] 72 01 00 01 ; OPTION[0] 72 00 00 01
+sem_SetBeamBlank (int)
+    0            EOS[1] 47 00
+    1            EOS[1] 47 01
+    2            EOS[1] 47 02
+    3            EOS[1] 47 03
+    5            EOS[1] 47 05
+    16           EOS[1] 47 10
+    128          EOS[1] 47 80
+    291          EOS[1] 47 23
+    -1           EOS[1] 47 FF
+sem_SetBeiAdjustMode (int)
+    0            EOS[0] 1C 00 00 00 ; EOS[0] 1C 01 00 00 ; EOS[0] 1C 02 00 00 ; EOS[0] 1C 03 00 00 ; EOS[0] 1C 04 00 00 ; EOS[0] 1C 05 00 00 ; EOS[0] 1C 06 FB 63 ; EOS[0] 1C 07 FE F0 ; EOS[0] 1C 08 00 00 ; EOS[0] 1C 09 00 00 ; EOS[0] 1C 0A FB 60 ; EOS[0] 1C 0B FE F0 ; EOS[0] 1C 0C FF FC ; EOS[0] 1C 0D FF FC ; EOS[0] 1C 0E FF FA ; EOS[0] 1C 0F FF F8 ; EOS[0] 1C 10 FF F7 ; EOS[0] 1C 11 FF FA ; EOS[0] 1C 12 FF FE ; EOS[0] 1C 13 FF FB ; EOS[0] 1C 14 FF FC ; EOS[0] 1C 15 FF FD ; EOS[1] 18 00 0F FF
+    1            EOS[1] 18 00 0F FF
+sem_SetBeiRange (int)
+    0            C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 0E 00
+    1            C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 0D E0
+sem_SetBrtAbs (int)
+    0            C8 82 ; C8 82 ; EOS[1] 16 00 00 00
+    1            C8 82 ; C8 82 ; EOS[1] 16 00 00 01
+    2            C8 82 ; C8 82 ; EOS[1] 16 00 00 02
+    3            C8 82 ; C8 82 ; EOS[1] 16 00 00 03
+    5            C8 82 ; C8 82 ; EOS[1] 16 00 00 05
+    16           C8 82 ; C8 82 ; EOS[1] 16 00 00 10
+    128          C8 82 ; C8 82 ; EOS[1] 16 00 00 80
+    291          C8 82 ; C8 82 ; EOS[1] 16 00 01 23
+    -1           C8 82 ; C8 82 ; EOS[1] 16 00 FF FF
+sem_SetBrtCrsRel (int)
+    0            C8 82 ; C8 82 ; EOS[1] 36 00
+    1            C8 82 ; C8 82 ; EOS[1] 36 08
+    2            C8 82 ; C8 82 ; EOS[1] 36 10
+    3            C8 82 ; C8 82 ; EOS[1] 36 18
+    5            C8 82 ; C8 82 ; EOS[1] 36 28
+    16           C8 82 ; C8 82 ; EOS[1] 36 7F
+    -1           C8 82 ; C8 82 ; EOS[1] 36 F8
+sem_SetBrtFineRel (int)
+    0            EOS[1] 36 00
+    1            EOS[1] 36 01
+    2            EOS[1] 36 02
+    3            EOS[1] 36 03
+    5            EOS[1] 36 05
+    16           EOS[1] 36 10
+    128          EOS[1] 36 7F
+    -1           EOS[1] 36 FF
+sem_SetBrtRel (int)
+    0            EOS[1] 36 00
+    1            EOS[1] 36 01
+    2            EOS[1] 36 02
+    3            EOS[1] 36 03
+    5            EOS[1] 36 05
+    16           EOS[1] 36 10
+    128          EOS[1] 36 80
+    291          EOS[1] 36 23
+    -1           EOS[1] 36 FF
+sem_SetCharData (pointer, int, int, int)
+    0,0,0,0      C3 < 03 00 30 00 00 ; PRD[0] 70 40 00 30 00 00 00 00
+    1,1,1,1      C3 < 03 00 30 01 01 ; PRD[0] 70 40 00 30 00 01 00 01
+    2,2,2,2      C3 < 03 00 30 02 02 ; PRD[0] 70 40 00 30 00 02 00 02
+    3,3,3,3      C3 < 03 00 30 03 03 ; PRD[0] 70 40 00 30 00 03 00 03
+    5,5,5,5      C3 < 03 00 30 05 05 ; PRD[0] 70 40 00 30 00 05 00 05
+    16,16,16,16  C3 < 03 00 30 10 10 ; PRD[0] 70 40 00 30 00 10 00 10
+    128,128,128,128 C3 < 03 00 30 80 80 ; PRD[0] 70 40 00 30 00 80 00 80
+    291,291,291,291 C3 < 03 00 30 23 23 ; PRD[0] 70 40 00 30 00 23 00 23
+    -1,-1,-1,-1  C3 < 03 00 30 FF FF ; PRD[0] 70 40 00 30 00 FF 00 FF
+    1,2,3,4      C3 < 03 00 30 02 03 ; PRD[0] 70 40 00 30 00 02 00 03
+sem_SetCharDataEx (pointer, pointer)
+    0,0          C3 < 03 00 03 01 02 ; PRD[0] 70 40 00 03 00 01 00 02
+sem_SetCLAbs (int)
+    0            EOS[1] 08 00 00 00
+    1            EOS[1] 08 00 00 01
+    2            EOS[1] 08 00 00 02
+    3            EOS[1] 08 00 00 03
+    5            EOS[1] 08 00 00 05
+    16           EOS[1] 08 00 00 10
+    128          EOS[1] 08 00 00 80
+    291          EOS[1] 08 00 01 23
+    -1           EOS[1] 08 00 FF FF
+sem_SetCLAbsEx (int)
+    0            EOS[1] 08 00 0F FF
+    1            EOS[1] 08 00 0F FD
+    2            EOS[1] 08 00 0F FC
+    3            EOS[1] 08 00 0F FB
+    5            EOS[1] 08 00 0F F9
+    16           EOS[1] 08 00 0F EC
+    128          EOS[1] 08 00 0F 6B
+    291          EOS[1] 08 00 0E B0
+    -1           nothing
+sem_SetClAlinPos (int)
+    0            C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+sem_SetCLCrsRel (int)
+    0            EOS[1] 28 00
+    1            EOS[1] 28 FE
+    2            EOS[1] 28 FC
+    3            EOS[1] 28 FA
+    5            EOS[1] 28 F6
+    16           EOS[1] 28 E0
+    128          EOS[1] 28 80
+    -1           EOS[1] 28 02
+sem_SetCLFineRel (int)
+    0            EOS[1] 08 01 00 00
+    1            EOS[1] 08 01 FF FF
+    2            EOS[1] 08 01 FF FE
+    3            EOS[1] 08 01 FF FD
+    5            EOS[1] 08 01 FF FB
+    16           EOS[1] 08 01 FF F0
+    128          EOS[1] 08 01 FF 80
+    291          EOS[1] 08 01 FE DD
+    -1           EOS[1] 08 01 00 01
+sem_SetCLRel (int)
+    0            EOS[1] 28 00
+    1            EOS[1] 28 01
+    2            EOS[1] 28 02
+    3            EOS[1] 28 03
+    5            EOS[1] 28 05
+    16           EOS[1] 28 10
+    128          EOS[1] 28 80
+    291          EOS[1] 28 23
+    -1           EOS[1] 28 FF
+sem_SetCmdChr (pointer)
+    0            EOS[0] 40 20 0A 03 00 00 01 0D
+sem_SetCollectorMode (int)
+    0            HT[1] 69 00
+    1            HT[1] 69 01
+sem_SetContAbs (int)
+    0            C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 00 00
+    1            C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 00 01
+    2            C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 00 02
+    3            C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 00 03
+    5            C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 00 05
+    16           C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 00 10
+    128          C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 00 80
+    291          C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 01 23
+    -1           C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 FF FF
+sem_SetContCrsRel (int)
+    0            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 00
+    1            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 08
+    2            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 10
+    3            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 18
+    5            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 28
+    16           C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 7F
+    -1           C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 F8
+sem_SetContFineRel (int)
+    0            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 00
+    1            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 01
+    2            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 02
+    3            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 03
+    5            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 05
+    16           C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 10
+    128          C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 7F
+    -1           C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 FF
+sem_SetContRel (int)
+    0            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 00
+    1            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 01
+    2            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 02
+    3            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 03
+    5            C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 05
+    16           C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 10
+    128          C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 80
+    291          C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 23
+    -1           C8 82 ; C8 82 ; C8 82 ; EOS[1] 35 FF
+sem_SetDetector (int, int)
+    0,0          C8 82 ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 00 00
+    0,1          C8 82 ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 00 01
+    0,128        C8 82 ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 00 80
+    0,291        C8 82 ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 01 23
+    1,0          C8 82 ; C8 82 ; C8 82 ; EOS[1] 16 00 00 00
+    1,1          C8 82 ; C8 82 ; C8 82 ; EOS[1] 16 00 00 01
+    1,128        C8 82 ; C8 82 ; C8 82 ; EOS[1] 16 00 00 80
+    1,291        C8 82 ; C8 82 ; C8 82 ; EOS[1] 16 00 01 23
+    2,0          C8 82
+    291,0        nothing
+sem_SetDfu (int)
+    0            EOS[1] 4A 00
+    1            EOS[1] 4A 01
+    2            EOS[1] 4A 02
+    3            EOS[1] 4A 03
+    5            EOS[1] 4A 05
+    16           EOS[1] 4A 10
+    128          EOS[1] 4A 80
+    291          EOS[1] 4A 23
+    -1           EOS[1] 4A FF
+sem_SetDfuLevelAbs (int)
+    0            EOS[0] 0C 00
+    1            EOS[0] 0C 01
+    2            EOS[0] 0C 02
+    3            EOS[0] 0C 03
+    5            EOS[0] 0C 05
+    16           EOS[0] 0C 10
+    128          EOS[0] 0C 80
+    291          EOS[0] 0C 23
+    -1           EOS[0] 0C FF
+sem_SetDfuLevelRel (int)
+    0            EOS[1] 2C 00
+    1            EOS[1] 2C 01
+    2            EOS[1] 2C 02
+    3            EOS[1] 2C 03
+    5            EOS[1] 2C 05
+    16           EOS[1] 2C 10
+    128          EOS[1] 2C 80
+    291          EOS[1] 2C 23
+    -1           EOS[1] 2C FF
+sem_SetEmpMode (int)
+    0            LBG[0] 77 D0
+    1            LBG[0] 77 D1
+    2            LBG[0] 77 D2
+    3            LBG[0] 77 D3
+    5            LBG[0] 77 D5
+    16           LBG[0] 77 E0
+    128          LBG[0] 77 50
+    291          LBG[0] 77 F3
+    -1           LBG[0] 77 CF
+sem_SetEsitfCh (int)
+    0            OPTION[0] 75 10
+    1            OPTION[0] 75 11
+    2            OPTION[0] 75 12
+    3            nothing
+sem_SetEsitfExt (int)
+    0            OPTION[0] 75 00
+    1            OPTION[0] 75 01
+    2            nothing
+sem_SetEvacOperationMode (int)
+    0            EVAC[0] 77 E1
+    1            EVAC[0] 77 E0
+sem_SetEvacSysType (int)
+    0            F0[0] 65 00
+    1            F0[0] 65 20
+    2            F0[0] 65 01
+    3            F0[0] 65 21
+    5            F0[0] 65 22
+    -1           F0[0] 65 23
+sem_SetExpAdjBrtData (int)
+    0            AUTO[0] 1E 0C 00 00
+    1            AUTO[0] 1E 0C 01 00
+    2            AUTO[0] 1E 0C 02 00
+    3            AUTO[0] 1E 0C 03 00
+    5            AUTO[0] 1E 0C 05 00
+    16           nothing
+    -1           AUTO[0] 1E 0C FF 00
+sem_SetExpAdjContData (int)
+    0            AUTO[0] 1E 0C 00 00
+    1            AUTO[0] 1E 0C 00 01
+    2            AUTO[0] 1E 0C 00 02
+    3            AUTO[0] 1E 0C 00 03
+    5            AUTO[0] 1E 0C 00 05
+    16           nothing
+    -1           AUTO[0] 1E 0C 00 FF
+sem_SetExpMode (int)
+    0            C2 02 00 00 00
+    1            C2 02 00 00 01
+    2            C2 02 00 00 02
+    3            C2 02 00 00 03
+    5            C2 02 00 00 05
+    16           C2 02 00 00 10
+    128          C2 02 00 00 80
+    291          C2 02 00 01 23
+    -1           C2 02 00 FF FF
+sem_SetFilaAbs (int)
+    0            C7 00 ; C6 10 ; HT[1] 01 00
+    1            C7 00 ; C6 10 ; HT[1] 01 01
+    2            C7 00 ; C6 10 ; HT[1] 01 02
+    3            C7 00 ; C6 10 ; HT[1] 01 03
+    5            C7 00 ; C6 10 ; HT[1] 01 05
+    16           C7 00 ; C6 10 ; HT[1] 01 10
+    128          C7 00 ; C6 10 ; HT[1] 01 80
+    291          C7 00 ; C6 10 ; HT[1] 01 23
+    -1           C7 00 ; C6 10 ; HT[1] 01 FF
+sem_SetFilaMode (int)
+    0            C4 01
+sem_SetFilaRel (int)
+    0            C7 00 ; C6 10 ; HT[1] 21 00
+    1            C7 00 ; C6 10 ; HT[1] 21 01
+    2            C7 00 ; C6 10 ; HT[1] 21 02
+    3            C7 00 ; C6 10 ; HT[1] 21 03
+    5            C7 00 ; C6 10 ; HT[1] 21 05
+    16           C7 00 ; C6 10 ; HT[1] 21 10
+    128          C7 00 ; C6 10 ; HT[1] 21 80
+    291          C7 00 ; C6 10 ; HT[1] 21 23
+    -1           C7 00 ; C6 10 ; HT[1] 21 FF
+sem_SetFilter (int)
+    0            EOS[1] 51 00
+    1            EOS[1] 51 01
+    2            EOS[1] 51 02
+    3            EOS[1] 51 03
+    5            EOS[1] 51 05
+    16           EOS[1] 51 10
+    128          EOS[1] 51 80
+    291          EOS[1] 51 23
+    -1           EOS[1] 51 FF
+sem_SetFineShiftData 
+                 C8 60 ; C8 61
+sem_SetFineShiftPoint (int, int)
+    0,0          EOS[0] 3D 00 00 00
+    1,0          EOS[0] 3D 20 00 00
+    1,1          EOS[0] 3D 30 00 00
+    2,0          EOS[0] 3D 20 00 2D
+    2,1          EOS[0] 3D 30 00 2D
+    291,0        EOS[0] 3D 20 00 5A
+    291,1        EOS[0] 3D 30 00 5A
+sem_SetFineShiftXAbs (int)
+    0            EOS[1] 0E 00 00 00
+    1            EOS[1] 0E 00 00 01
+    2            EOS[1] 0E 00 00 02
+    3            EOS[1] 0E 00 00 03
+    5            EOS[1] 0E 00 00 05
+    16           EOS[1] 0E 00 00 10
+    128          EOS[1] 0E 00 00 80
+    291          EOS[1] 0E 00 01 23
+    -1           EOS[1] 0E 00 FF FF
+sem_SetFineShiftXRel (int)
+    0            EOS[1] 2E 00
+    1            EOS[1] 2E 01
+    2            EOS[1] 2E 02
+    3            EOS[1] 2E 03
+    5            EOS[1] 2E 05
+    16           EOS[1] 2E 10
+    128          EOS[1] 2E 80
+    291          EOS[1] 2E 23
+    -1           EOS[1] 2E FF
+sem_SetFineShiftXYRel (float, float)
+    0,0          EOS[1] 0E 01 00 00 0F FF
+    0,1          EOS[1] 0E 01 00 00 00 00
+    1,0          EOS[1] 0E 01 0F FF 0F FF
+    1,1          EOS[1] 0E 01 0F FF 00 00
+sem_SetFineShiftYAbs (int)
+    0            EOS[1] 0F 00 00 00
+    1            EOS[1] 0F 00 00 01
+    2            EOS[1] 0F 00 00 02
+    3            EOS[1] 0F 00 00 03
+    5            EOS[1] 0F 00 00 05
+    16           EOS[1] 0F 00 00 10
+    128          EOS[1] 0F 00 00 80
+    291          EOS[1] 0F 00 01 23
+    -1           EOS[1] 0F 00 FF FF
+sem_SetFineShiftYRel (int)
+    0            EOS[1] 2F 00
+    1            EOS[1] 2F 01
+    2            EOS[1] 2F 02
+    3            EOS[1] 2F 03
+    5            EOS[1] 2F 05
+    16           EOS[1] 2F 10
+    128          EOS[1] 2F 80
+    291          EOS[1] 2F 23
+    -1           EOS[1] 2F FF
+sem_SetFreeze (int)
+    0            CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+    1            C3 < 06 00 ; EOS[0] 56 01 ; C2 01 00 00 01 ; C3 < 08 00 ; C8 50 ; C3 < 01 00 1F 00 ; C8 24 ; EOS[1] 47 01
+    2            nothing
+sem_SetFreezeEx (int, int)
+    0,0          CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+    1,0          nothing
+    1,1          C3 < 06 00 ; EOS[0] 56 01 ; C2 01 00 00 01 ; C3 < 08 00 ; C8 50 ; C3 < 01 00 1F 00 ; C8 24 ; EOS[1] 47 01
+sem_SetFreezeMode (int)
+    0            CE 03 ; CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; ... 25 commands
+    1            CE 03 ; C8 37 ; C3 < 06 00 ; EOS[0] 56 01 ; C2 01 00 00 01 ; C3 < 08 00 ; C8 50 ; C3 < 01 00 1F 00 ; C8 24 ; EOS[1] 47 01
+sem_SetGain (int)
+    0            EOS[1] 51 03
+    1            EOS[1] 51 07
+sem_SetGunAlinShiftXAbs (int)
+    0            EOS[1] 05 00
+    1            EOS[1] 05 01
+    2            EOS[1] 05 02
+    3            EOS[1] 05 03
+    5            EOS[1] 05 05
+    16           EOS[1] 05 10
+    128          EOS[1] 05 80
+    291          EOS[1] 05 23
+    -1           EOS[1] 05 FF
+sem_SetGunAlinShiftXRel (int)
+    0            EOS[1] 25 00
+    1            EOS[1] 25 01
+    2            EOS[1] 25 02
+    3            EOS[1] 25 03
+    5            EOS[1] 25 05
+    16           EOS[1] 25 10
+    128          EOS[1] 25 80
+    291          EOS[1] 25 23
+    -1           EOS[1] 25 FF
+sem_SetGunAlinShiftYAbs (int)
+    0            EOS[1] 07 00
+    1            EOS[1] 07 01
+    2            EOS[1] 07 02
+    3            EOS[1] 07 03
+    5            EOS[1] 07 05
+    16           EOS[1] 07 10
+    128          EOS[1] 07 80
+    291          EOS[1] 07 23
+    -1           EOS[1] 07 FF
+sem_SetGunAlinShiftYRel (int)
+    0            EOS[1] 27 00
+    1            EOS[1] 27 01
+    2            EOS[1] 27 02
+    3            EOS[1] 27 03
+    5            EOS[1] 27 05
+    16           EOS[1] 27 10
+    128          EOS[1] 27 80
+    291          EOS[1] 27 23
+    -1           EOS[1] 27 FF
+sem_SetGunAlinTiltXAbs (int)
+    0            EOS[1] 04 00
+    1            EOS[1] 04 01
+    2            EOS[1] 04 02
+    3            EOS[1] 04 03
+    5            EOS[1] 04 05
+    16           EOS[1] 04 10
+    128          EOS[1] 04 80
+    291          EOS[1] 04 23
+    -1           EOS[1] 04 FF
+sem_SetGunAlinTiltXRel (int)
+    0            EOS[1] 24 00
+    1            EOS[1] 24 01
+    2            EOS[1] 24 02
+    3            EOS[1] 24 03
+    5            EOS[1] 24 05
+    16           EOS[1] 24 10
+    128          EOS[1] 24 80
+    291          EOS[1] 24 23
+    -1           EOS[1] 24 FF
+sem_SetGunAlinTiltYAbs (int)
+    0            EOS[1] 06 00
+    1            EOS[1] 06 01
+    2            EOS[1] 06 02
+    3            EOS[1] 06 03
+    5            EOS[1] 06 05
+    16           EOS[1] 06 10
+    128          EOS[1] 06 80
+    291          EOS[1] 06 23
+    -1           EOS[1] 06 FF
+sem_SetGunAlinTiltYRel (int)
+    0            EOS[1] 26 00
+    1            EOS[1] 26 01
+    2            EOS[1] 26 02
+    3            EOS[1] 26 03
+    5            EOS[1] 26 05
+    16           EOS[1] 26 10
+    128          EOS[1] 26 80
+    291          EOS[1] 26 23
+    -1           EOS[1] 26 FF
+sem_SetGunBiasCrsAbs (int)
+    0            HT[1] 02 00
+    1            HT[1] 02 01
+    2            HT[1] 02 02
+    3            HT[1] 02 03
+    5            HT[1] 02 05
+    16           HT[1] 02 10
+    128          HT[1] 02 80
+    291          HT[1] 02 23
+    -1           HT[1] 02 FF
+sem_SetGunBiasCrsRel (int)
+    0            HT[1] 22 01
+    -1           HT[1] 22 00
+sem_SetGunBiasFineAbs (int)
+    0            HT[1] 03 00
+    1            HT[1] 03 01
+    2            HT[1] 03 02
+    3            HT[1] 03 03
+    5            HT[1] 03 05
+    16           HT[1] 03 10
+    128          HT[1] 03 80
+    291          HT[1] 03 23
+    -1           HT[1] 03 FF
+sem_SetGunBiasFineRel (int)
+    0            HT[1] 23 01
+    -1           HT[1] 23 00
+sem_SetHT (int)
+    0            HT[1] 40 00
+    1            HT[1] 40 01
+    2            HT[1] 40 02
+    3            HT[1] 40 03
+    5            HT[1] 40 05
+    16           HT[1] 40 10
+    128          HT[1] 40 80
+    291          HT[1] 40 23
+    -1           HT[1] 40 FF
+sem_SetIms (int)
+    0            CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 01 ; EOS[1] 4F 00 ; HT[1] 69 00 ; EOS[1] 08 00 0F FF ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; ... 36 commands
+    1            CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 01 ; EOS[1] 4F 01 ; EOS[1] 08 00 0F FF ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; ... 35 commands
+    2            CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 00 ; EOS[1] 17 00 0A C0 ; EOS[1] 4F 02 ; EOS[1] 08 00 0F FF ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; ... 36 commands
+    3            CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 00 ; EOS[1] 17 00 0A C0 ; EOS[1] 4F 03 ; EOS[1] 08 00 0F FF ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; ... 39 commands
+    5            CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 4F 05 ; EOS[1] 08 00 0F FF ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; ... 34 commands
+    16           CE 03 ; C3 < 08 00 ; C3 < 07 00
+sem_SetImsEx (int, int)
+    0,0          CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 01 ; EOS[1] 4F 00 ; HT[1] 69 00 ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; ... 35 commands
+    0,1          CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 01 ; EOS[1] 4F 00 ; HT[1] 69 00 ; EOS[1] 08 00 0F FF ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; ... 36 commands
+    1,0          CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 01 ; EOS[1] 4F 01 ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; ... 34 commands
+    1,1          CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 01 ; EOS[1] 4F 01 ; EOS[1] 08 00 0F FF ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; ... 35 commands
+    2,0          CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 00 ; EOS[1] 17 00 0A C0 ; EOS[1] 4F 02 ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; ... 35 commands
+    2,1          CE 03 ; C3 < 08 00 ; C3 < 07 00 ; EOS[1] 5C 00 ; EOS[1] 17 00 0A C0 ; EOS[1] 4F 02 ; EOS[1] 08 00 0F FF ; C8 82 ; C8 82 ; C8 82 ; EOS[1] 15 00 08 00 ; C8 82 ; C8 82 ; EOS[1] 16 00 08 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; ... 36 commands
+    291,0        CE 03 ; C3 < 08 00 ; C3 < 07 00
+sem_SetInstMagMode (int)
+    0            CE 03 ; EOS[1] 0D 00
+    1            CE 03 ; EOS[1] 0D 09
+sem_SetIntegrationMode (int, int)
+    0,0          nothing
+    2,0          C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+sem_SetLineScanMode (int)
+    0            OPTION[0] 72 00 00 00
+    1            nothing
+sem_SetLvAdjTable 
+                 LV[0] 71 40 00 00 00 ; LV[0] 71 40 01 00 00 ; LV[0] 71 40 02 00 00 ; LV[0] 71 40 03 00 00 ; LV[0] 71 40 04 00 00 ; LV[0] 71 40 05 00 00 ; LV[0] 71 40 06 00 00 ; LV[0] 71 40 07 00 00 ; LV[0] 71 40 08 00 00 ; LV[0] 71 40 09 00 00 ; LV[0] 71 40 0A 00 00 ; LV[0] 71 40 0B 00 00 ; LV[0] 71 40 0C 00 00 ; LV[0] 71 40 0D 00 00 ; LV[0] 71 40 0E 00 00 ; LV[0] 71 40 0F 00 00 ; LV[0] 71 40 10 00 00 ; LV[0] 71 40 11 00 00 ; LV[0] 71 40 12 00 00 ; LV[0] 71 40 13 00 00 ; LV[0] 71 40 14 00 00 ; LV[0] 71 40 15 00 00 ; LV[0] 71 40 16 00 00 ; LV[0] 71 40 17 00 00 ; ... 50 commands
+sem_SetMagAbs (int)
+    0            EOS[1] 0D 00
+    128          EOS[1] 0D 1B
+    291          EOS[1] 0D 27
+sem_SetMagDispMode (int)
+    0            PRD[0] 70 50 17 00
+    1            PRD[0] 70 50 1F 00
+sem_SetMagRel (int)
+    0            EOS[1] 2D 00
+    1            EOS[1] 2D 01
+    2            EOS[1] 2D 02
+    3            EOS[1] 2D 03
+    5            EOS[1] 2D 05
+    16           EOS[1] 2D 10
+    128          EOS[1] 2D 80
+    291          EOS[1] 2D 23
+    -1           EOS[1] 2D FF
+sem_SetMergeMode (int)
+    0            nothing
+    1            C3 < 01 04 ; PRD[0] 70 30
+sem_SetMicronDispMode (int)
+    0            PRD[0] 70 50 1B 00
+    1            PRD[0] 70 50 1F 00
+sem_SetMplMode (int)
+    0            OPTION[1] 40 66 04 02 00 00 00
+    1            nothing
+sem_SetNumDispMode (int)
+    0            PRD[0] 70 50 1D 00
+    1            PRD[0] 70 50 1F 00
+sem_SetOLCrsAbs (int)
+    0            EOS[1] 09 00 06 66
+    1            EOS[1] 09 00 06 67
+    2            EOS[1] 09 00 06 68
+    3            EOS[1] 09 00 06 69
+    5            EOS[1] 09 00 06 6B
+    16           EOS[1] 09 00 06 76
+    128          EOS[1] 09 00 06 E6
+    291          EOS[1] 09 00 07 89
+    -1           EOS[1] 09 00 06 65
+sem_SetOLCrsRel (int)
+    0            EOS[1] 29 10 00 00
+    1            EOS[1] 29 10 00 14
+    2            EOS[1] 29 10 00 28
+    3            EOS[1] 29 10 00 3C
+    5            EOS[1] 29 10 00 64
+    16           EOS[1] 29 10 01 40
+    128          EOS[1] 29 10 0A 00
+    291          EOS[1] 29 10 16 BC
+    -1           EOS[1] 29 10 FF EC
+sem_SetOLFineAbs (int)
+    0            EOS[1] 09 01 00 00
+    1            EOS[1] 09 01 00 01
+    2            EOS[1] 09 01 00 02
+    3            EOS[1] 09 01 00 03
+    5            EOS[1] 09 01 00 05
+    16           EOS[1] 09 01 00 10
+    128          EOS[1] 09 01 00 80
+    291          EOS[1] 09 01 01 23
+    -1           EOS[1] 09 01 FF FF
+sem_SetOLFineRel (int)
+    0            EOS[1] 29 10 00 00
+    1            EOS[1] 29 10 00 01
+    2            EOS[1] 29 10 00 02
+    3            EOS[1] 29 10 00 03
+    5            EOS[1] 29 10 00 05
+    16           EOS[1] 29 10 00 10
+    128          EOS[1] 29 10 00 80
+    291          EOS[1] 29 10 01 23
+    -1           EOS[1] 29 10 FF FF
+sem_SetOLWobb (int)
+    0            EOS[1] 49 00
+    1            CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 00 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 00 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+    2            EOS[1] 49 02
+    3            EOS[1] 49 03
+    5            EOS[1] 49 05
+    16           EOS[1] 49 10
+    128          EOS[1] 49 80
+    291          EOS[1] 49 23
+    -1           EOS[1] 49 FF
+sem_SetOrificeDiam (int)
+    0            LV[0] 71 02 00 00
+    1            LV[0] 71 02 00 01
+    2            LV[0] 71 02 00 02
+    3            LV[0] 71 02 00 03
+    5            LV[0] 71 02 00 05
+    16           LV[0] 71 02 00 10
+    128          LV[0] 71 02 00 80
+    291          LV[0] 71 02 01 23
+    -1           LV[0] 71 02 FF FF
+sem_SetPcdMode (int)
+    0            OPTION[1] 73 00
+    1            OPTION[1] 73 01
+    2            OPTION[1] 73 02
+    3            OPTION[1] 73 03
+    5            OPTION[1] 73 05
+    16           OPTION[1] 73 10
+    128          OPTION[1] 73 80
+    291          OPTION[1] 73 23
+    -1           OPTION[1] 73 FF
+sem_SetPhotoAutoMode (int)
+    0            AUTO[0] 55 00
+    1            AUTO[0] 55 02
+    2            AUTO[0] 55 01
+    3            AUTO[0] 55 03
+sem_SetPhotoNumber (pointer)
+    0            C3 < 01 01 01 00 90 82 04 ; PRD[0] 70 60 01 00 90 82
+sem_SetPnuData (pointer)
+    0            C3 < 01 06 FE 80 ; C3 < 01 05 34 87 0D 00 39 34 39 00 37 32 ... ; PRD[0] 70 70 00 34 ; PRD[0] 70 71 00 87 ; PRD[0] 70 72 0D 00 00 00 ; PRD[0] 70 73 20 20 20 20 20 20 20 20 20 20 ; PRD[0] 70 74 00 20 20 20 20 20 20 20 20 ; PRD[0] 70 75 00 00 ; PRD[0] 70 76 0F FF ; PRD[0] 70 77 FF FF ; PRD[0] 70 78 00 00
+    1            C3 < 01 06 FE 80 ; C3 < 01 05 34 87 0D 00 17 60 8F 00 00 10 ... ; PRD[0] 70 70 00 34 ; PRD[0] 70 71 00 87 ; PRD[0] 70 72 0D 00 00 00 ; PRD[0] 70 73 20 20 20 20 20 20 20 20 20 20 ; PRD[0] 70 74 00 20 20 20 20 20 20 20 20 ; PRD[0] 70 75 00 00 ; PRD[0] 70 76 0F FF ; PRD[0] 70 77 FF FF ; PRD[0] 70 78 00 00
+sem_SetPolarity (int)
+    0            EOS[1] 5C 00
+    1            EOS[1] 5C 01
+    2            EOS[1] 5C 02
+    3            EOS[1] 5C 03
+    5            EOS[1] 5C 05
+    16           EOS[1] 5C 10
+    128          EOS[1] 5C 80
+    291          EOS[1] 5C 23
+    -1           EOS[1] 5C FF
+sem_SetPrdCurMode (int)
+    0            PRD[0] 70 10
+    1            PRD[0] 70 11 ; PRD[0] 70 21
+    2            PRD[0] 70 11 ; PRD[0] 70 22
+    3            PRD[0] 70 11 ; PRD[0] 70 23
+    5            PRD[0] 70 11 ; PRD[0] 70 25
+    16           PRD[0] 70 11 ; PRD[0] 70 20
+    -1           PRD[0] 70 11 ; PRD[0] 70 2F
+sem_SetPrdCurXe (int)
+    0            PRD[0] 99 01 00 00
+    1            PRD[0] 99 01 00 01
+    2            PRD[0] 99 01 00 02
+    3            PRD[0] 99 01 00 03
+    5            PRD[0] 99 01 00 05
+    16           PRD[0] 99 01 00 10
+    128          PRD[0] 99 01 00 80
+    291          PRD[0] 99 01 01 23
+    -1           PRD[0] 99 01 FF FF
+sem_SetPrdCurXs (int)
+    0            PRD[0] 99 00 00 00
+    1            PRD[0] 99 00 00 01
+    2            PRD[0] 99 00 00 02
+    3            PRD[0] 99 00 00 03
+    5            PRD[0] 99 00 00 05
+    16           PRD[0] 99 00 00 10
+    128          PRD[0] 99 00 00 80
+    291          PRD[0] 99 00 01 23
+    -1           PRD[0] 99 00 FF FF
+sem_SetPrdCurYe (int)
+    0            PRD[0] 9A 01 00 00
+    1            PRD[0] 9A 01 00 01
+    2            PRD[0] 9A 01 00 02
+    3            PRD[0] 9A 01 00 03
+    5            PRD[0] 9A 01 00 05
+    16           PRD[0] 9A 01 00 10
+    128          PRD[0] 9A 01 00 80
+    291          PRD[0] 9A 01 01 23
+    -1           PRD[0] 9A 01 FF FF
+sem_SetPrdCurYs (int)
+    0            PRD[0] 9A 00 00 00
+    1            PRD[0] 9A 00 00 01
+    2            PRD[0] 9A 00 00 02
+    3            PRD[0] 9A 00 00 03
+    5            PRD[0] 9A 00 00 05
+    16           PRD[0] 9A 00 00 10
+    128          PRD[0] 9A 00 00 80
+    291          PRD[0] 9A 00 01 23
+    -1           PRD[0] 9A 00 FF FF
+sem_SetPressureAdjMode (int)
+    0            LV[0] 71 00 00 00
+    1            LV[0] 71 00 00 01
+    2            LV[0] 71 00 00 02
+    3            LV[0] 71 00 00 03
+    5            LV[0] 71 00 00 05
+    16           LV[0] 71 00 00 10
+    128          LV[0] 71 00 00 80
+    291          LV[0] 71 00 01 23
+    -1           LV[0] 71 00 FF FF
+sem_SetPressureAuto (int)
+    0            LV[0] 71 05 00 00
+    1            LV[0] 71 05 00 01
+    2            LV[0] 71 05 00 02
+    3            LV[0] 71 05 00 03
+    5            LV[0] 71 05 00 05
+    16           LV[0] 71 05 00 10
+    128          LV[0] 71 05 00 80
+    291          LV[0] 71 05 01 23
+    -1           LV[0] 71 05 FF FF
+sem_SetPressureManual (int)
+    0            nothing
+    1            LV[0] 71 16 00 01
+    2            LV[0] 71 16 00 02
+    3            LV[0] 71 16 00 03
+    5            LV[0] 71 16 00 05
+    16           LV[0] 71 16 00 10
+    128          LV[0] 71 16 00 80
+    291          LV[0] 71 16 00 23
+    -1           LV[0] 71 16 00 FF
+sem_SetRrd (int)
+    0            EOS[1] 14 00 0F FF 08 00 08 00 0F FF
+sem_SetScanHorGain (int, int, int)
+    0,0,0        EOS[1] 1E 0A 00 00 00
+    1,1,1        EOS[1] 1E 0A 11 00 01
+    2,2,2        EOS[1] 1E 0A 22 00 02
+    3,3,3        EOS[1] 1E 0A 33 00 03
+    5,5,5        EOS[1] 1E 0A 55 00 05
+    16,16,16     EOS[1] 1E 0A 10 00 10
+    128,128,128  EOS[1] 1E 0A 80 00 80
+    291,291,291  EOS[1] 1E 0A 53 01 23
+    -1,-1,-1     EOS[1] 1E 0A EF FF FF
+    1,2,3        EOS[1] 1E 0A 21 00 03
+sem_SetScanHorOffset (int, int, int)
+    0,0,0        EOS[1] 1E 08 00 00 00
+    1,1,1        EOS[1] 1E 08 11 00 01
+    2,2,2        EOS[1] 1E 08 22 00 02
+    3,3,3        EOS[1] 1E 08 33 00 03
+    5,5,5        EOS[1] 1E 08 55 00 05
+    16,16,16     EOS[1] 1E 08 10 00 10
+    128,128,128  EOS[1] 1E 08 80 00 80
+    291,291,291  EOS[1] 1E 08 53 01 23
+    -1,-1,-1     EOS[1] 1E 08 EF FF FF
+    1,2,3        EOS[1] 1E 08 21 00 03
+sem_SetScanMagAdjCur (int)
+    0            C3 < 05 00 00 ; PRD[0] 70 10
+sem_SetScanMagAdjCurAspectMode (int)
+    0            nothing
+    1            C8 50 ; C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+sem_SetScanMagAdjCurCenter 
+                 C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+sem_SetScanMagAdjCurHor (int)
+    0            C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    1            C3 < 05 01 00 A1 ; C3 < 05 02 00 A1 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    2            C3 < 05 01 00 A2 ; C3 < 05 02 00 A2 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    3            C3 < 05 01 00 A3 ; C3 < 05 02 00 A3 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    5            C3 < 05 01 00 A5 ; C3 < 05 02 00 A5 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    16           C3 < 05 01 00 B0 ; C3 < 05 02 00 B0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    128          C3 < 05 01 01 20 ; C3 < 05 02 01 20 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    291          C3 < 05 01 00 00 ; C3 < 05 02 00 00 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    -1           C3 < 05 01 00 9F ; C3 < 05 02 00 9F ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+sem_SetScanMagAdjCurMode (int)
+    0            C3 < 05 00 00 ; PRD[0] 70 10
+    1            C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78 ; C3 < 05 00 06 ; PRD[0] 70 11 ; PRD[0] 70 26
+sem_SetScanMagAdjCurScaleMode (int)
+    0            C8 50 ; C8 50 ; C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78 ; C8 50 ; C8 50
+sem_SetScanMagAdjCurVert (int)
+    0            C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    1            C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 77 ; C3 < 05 04 00 77
+    2            C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 76 ; C3 < 05 04 00 76
+    3            C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 75 ; C3 < 05 04 00 75
+    5            C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 73 ; C3 < 05 04 00 73
+    16           C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 68 ; C3 < 05 04 00 68
+    128          C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 00 ; C3 < 05 04 00 00
+    -1           C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 79 ; C3 < 05 04 00 79
+sem_SetScanMagAdjPrdCurAddr 
+                 PRD[0] 99 00 00 00 ; PRD[0] 99 01 00 00 ; PRD[0] 9A 00 00 00 ; PRD[0] 9A 01 00 00
+sem_SetScanMagAdjPresetCur (int)
+    0            EOS[1] 0D 18 ; C8 50 ; C3 < 05 01 00 95 ; C3 < 05 02 00 AC ; C3 < 05 03 00 78 ; C3 < 05 04 00 78 ; C8 50 ; C3 < 05 01 00 95 ; C3 < 05 02 00 AC ; C3 < 05 03 00 6D ; C3 < 05 04 00 84
+    1            EOS[1] 0D 38 ; C8 50 ; C3 < 05 01 00 9F ; C3 < 05 02 00 A1 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78 ; C8 50 ; C3 < 05 01 00 9F ; C3 < 05 02 00 A1 ; C3 < 05 03 00 77 ; C3 < 05 04 00 79
+    2            EOS[1] 0D 42 ; C8 50 ; C3 < 05 01 00 A0 ; C3 < 05 02 00 A1 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78 ; C8 50 ; C3 < 05 01 00 A0 ; C3 < 05 02 00 A1 ; C3 < 05 03 00 78 ; C3 < 05 04 00 79
+    3            EOS[1] 0D 5C ; C8 50 ; C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78 ; C8 50 ; C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    5            nothing
+sem_SetScanMagAdjXcurAbs (int, int)
+    0,0          C8 50 ; C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+sem_SetScanMagAdjXcurRel (int)
+    0            C8 50 ; C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    -1           nothing
+sem_SetScanMagAdjYcurAbs (int, int)
+    0,0          C8 50 ; C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+sem_SetScanMagAdjYcurRel (int)
+    0            C8 50 ; C3 < 05 01 00 A0 ; C3 < 05 02 00 A0 ; C3 < 05 03 00 78 ; C3 < 05 04 00 78
+    -1           nothing
+sem_SetScanSpeed (int)
+    0            CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 00 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 00 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+    1            CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+    2            CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 02 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 02 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+    3            CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 03 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 03 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C8 82 ; C8 82 ; ... 25 commands
+    5            CE 03 ; C8 37
+sem_SetScanSpeedEx (int)
+    0            C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 00 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 00 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+    1            C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+    2            C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 02 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 02 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00
+    3            C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 03 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 03 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C8 82 ; C8 82 ; C3 < 08 01
+    5            C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 05 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 05 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C8 82 ; C8 82 ; C3 < 08 01
+    16           C8 37
+sem_SetScanVertGain (int, int, int)
+    0,0,0        EOS[1] 1E 0B 00 00 00
+    1,1,1        EOS[1] 1E 0B 11 00 01
+    2,2,2        EOS[1] 1E 0B 22 00 02
+    3,3,3        EOS[1] 1E 0B 33 00 03
+    5,5,5        EOS[1] 1E 0B 55 00 05
+    16,16,16     EOS[1] 1E 0B 10 00 10
+    128,128,128  EOS[1] 1E 0B 80 00 80
+    291,291,291  EOS[1] 1E 0B 53 01 23
+    -1,-1,-1     EOS[1] 1E 0B EF FF FF
+    1,2,3        EOS[1] 1E 0B 21 00 03
+sem_SetScanVertOffset (int, int, int)
+    0,0,0        EOS[1] 1E 09 00 00 00
+    1,1,1        EOS[1] 1E 09 11 00 01
+    2,2,2        EOS[1] 1E 09 22 00 02
+    3,3,3        EOS[1] 1E 09 33 00 03
+    5,5,5        EOS[1] 1E 09 55 00 05
+    16,16,16     EOS[1] 1E 09 10 00 10
+    128,128,128  EOS[1] 1E 09 80 00 80
+    291,291,291  EOS[1] 1E 09 53 01 23
+    -1,-1,-1     EOS[1] 1E 09 EF FF FF
+    1,2,3        EOS[1] 1E 09 21 00 03
+sem_SetScsMode (int)
+    0            EOS[1] 79 00
+    1            CE 03 ; C6 10 ; C8 24 ; EOS[1] 79 01
+    2            EOS[1] 79 02
+    3            EOS[1] 79 03
+    5            EOS[1] 79 05
+    16           EOS[1] 79 10
+    128          EOS[1] 79 80
+    291          EOS[1] 79 23
+    -1           EOS[1] 79 FF
+sem_SetShadow (int)
+    0            EOS[1] 50 00
+    1            EOS[1] 50 01
+    2            EOS[1] 50 02
+    3            EOS[1] 50 03
+    5            EOS[1] 50 05
+    16           EOS[1] 50 10
+    128          EOS[1] 50 80
+    291          EOS[1] 50 23
+    -1           EOS[1] 50 FF
+sem_SetShadowLevel (pointer, int, int)
+    0,0,0        EOS[1] 17 00 05 80
+    1,1,1        EOS[1] 17 00 0E 30
+sem_SetSignal (int)
+    0            C4 03
+sem_SetSnapShotParam (int)
+    0            C8 50
+    2            nothing
+sem_SetSpotSize (int)
+    0            EOS[1] 08 00 0F FF
+    1            EOS[1] 08 00 0F 8C
+    2            EOS[1] 08 00 0F 19
+    3            EOS[1] 08 00 0E A6
+    5            EOS[1] 08 00 0D C0
+    16           EOS[1] 08 00 08 CF
+    128          nothing
+sem_SetSrtAdj (int)
+    0            C3 < 05 00 00 ; EOS[1] 14 00 0F FF 08 00 08 00 0F FF
+    1            C3 < 05 00 05 ; C3 < 05 01 00 9F ; C3 < 05 03 00 77
+    2            nothing
+sem_SetSrtAdjHorRel (float)
+    0            EOS[1] 14 00 0F FF 08 00 08 00 0F FF
+    1            EOS[1] 14 00 0F FF 08 00 07 DC 0F FF
+    2            EOS[1] 14 00 0F FE 08 00 07 B8 0F FF
+    3            EOS[1] 14 00 0F FD 08 00 07 94 0F FF
+    5            EOS[1] 14 00 0F F8 08 00 07 4D 0F FF
+    16           EOS[1] 14 00 0F B0 08 00 05 CB 0F FF
+    128          EOS[1] 14 00 03 13 08 00 01 B2 0F FF
+    291          EOS[1] 14 00 0A DD 08 00 0F 77 0F FF
+    -1           EOS[1] 14 00 0F FF 08 00 08 23 0F FF
+sem_SetSrtAdjMode (int)
+    0            EOS[1] 14 00 0F FF 08 00 08 00 0F FF
+    1            EOS[1] 14 00 08 00 0F FF 00 00 08 00
+    2            EOS[1] 14 00 00 00 08 00 07 FF 00 00
+    3            EOS[1] 14 00 07 FF 00 00 0F FF 07 FF
+sem_SetSrtAdjVertRel (float)
+    0            EOS[1] 14 00 0F FF 08 00 08 00 0F FF
+    1            EOS[1] 14 00 0F FF 08 23 08 00 0F FF
+    2            EOS[1] 14 00 0F FF 08 47 08 00 0F FE
+    3            EOS[1] 14 00 0F FF 08 6B 08 00 0F FD
+    5            EOS[1] 14 00 0F FF 08 B2 08 00 0F F8
+    16           EOS[1] 14 00 0F FF 0A 34 08 00 0F B0
+    128          EOS[1] 14 00 0F FF 0E 4D 08 00 03 13
+    291          EOS[1] 14 00 0F FF 00 88 08 00 0A DD
+    -1           EOS[1] 14 00 0F FF 07 DC 08 00 0F FF
+sem_SetStageType (int)
+    0            EVAC[0] 78 00
+    1            EVAC[0] 78 01
+    2            EVAC[0] 78 02
+    3            EVAC[0] 78 03
+    5            EVAC[0] 78 05
+    16           EVAC[0] 78 10
+    128          EVAC[0] 78 80
+    291          EVAC[0] 78 23
+    -1           EVAC[0] 78 FF
+sem_SetStigmaPos (int, int)
+    0,0          EOS[1] 1F 07 00 70
+    291,0        EOS[1] 1F 07 00 75
+sem_SetStigXAbs (int)
+    0            EOS[1] 0A 00 00 00
+    1            EOS[1] 0A 00 00 01
+    2            EOS[1] 0A 00 00 02
+    3            EOS[1] 0A 00 00 03
+    5            EOS[1] 0A 00 00 05
+    16           EOS[1] 0A 00 00 10
+    128          EOS[1] 0A 00 00 80
+    291          EOS[1] 0A 00 01 23
+    -1           EOS[1] 0A 00 FF FF
+sem_SetStigXCrsRel (int)
+    0            EOS[1] 2A 02 00 00
+    1            EOS[1] 2A 02 00 10
+    2            EOS[1] 2A 02 00 20
+    3            EOS[1] 2A 02 00 30
+    5            EOS[1] 2A 02 00 50
+    16           EOS[1] 2A 02 01 00
+    128          EOS[1] 2A 02 07 FF
+    -1           EOS[1] 2A 02 FF F0
+sem_SetStigXFineRel (int)
+    0            EOS[1] 2A 02 00 00
+    1            EOS[1] 2A 02 00 08
+    2            EOS[1] 2A 02 00 10
+    3            EOS[1] 2A 02 00 18
+    5            EOS[1] 2A 02 00 28
+    16           EOS[1] 2A 02 00 7F
+    -1           EOS[1] 2A 02 FF F8
+sem_SetStigXWobb (int)
+    0            AUTO[0] 1E 15 00 00
+    1            AUTO[0] 1E 15 00 01
+    2            AUTO[0] 1E 15 00 02
+    3            AUTO[0] 1E 15 00 03
+    5            AUTO[0] 1E 15 00 05
+    16           AUTO[0] 1E 15 00 10
+    128          AUTO[0] 1E 15 00 80
+    291          AUTO[0] 1E 15 00 23
+    -1           AUTO[0] 1E 15 00 FF
+sem_SetStigYAbs (int)
+    0            EOS[1] 0B 00 00 00
+    1            EOS[1] 0B 00 00 01
+    2            EOS[1] 0B 00 00 02
+    3            EOS[1] 0B 00 00 03
+    5            EOS[1] 0B 00 00 05
+    16           EOS[1] 0B 00 00 10
+    128          EOS[1] 0B 00 00 80
+    291          EOS[1] 0B 00 01 23
+    -1           EOS[1] 0B 00 FF FF
+sem_SetStigYCrsRel (int)
+    0            EOS[1] 2B 02 00 00
+    1            EOS[1] 2B 02 00 10
+    2            EOS[1] 2B 02 00 20
+    3            EOS[1] 2B 02 00 30
+    5            EOS[1] 2B 02 00 50
+    16           EOS[1] 2B 02 01 00
+    128          EOS[1] 2B 02 07 FF
+    -1           EOS[1] 2B 02 FF F0
+sem_SetStigYFineRel (int)
+    0            EOS[1] 2B 02 00 00
+    1            EOS[1] 2B 02 00 08
+    2            EOS[1] 2B 02 00 10
+    3            EOS[1] 2B 02 00 18
+    5            EOS[1] 2B 02 00 28
+    16           EOS[1] 2B 02 00 7F
+    -1           EOS[1] 2B 02 FF F8
+sem_SetStigYWobb (int)
+    0            AUTO[0] 1E 16 00 00
+    1            AUTO[0] 1E 16 00 01
+    2            AUTO[0] 1E 16 00 02
+    3            AUTO[0] 1E 16 00 03
+    5            AUTO[0] 1E 16 00 05
+    16           AUTO[0] 1E 16 00 10
+    128          AUTO[0] 1E 16 00 80
+    291          AUTO[0] 1E 16 00 23
+    -1           AUTO[0] 1E 16 00 FF
+sem_SetSuppress (int)
+    0            EOS[1] 18 00 00 00
+    1            EOS[1] 18 00 00 01
+    2            EOS[1] 18 00 00 02
+    3            EOS[1] 18 00 00 03
+    5            EOS[1] 18 00 00 05
+    16           EOS[1] 18 00 00 10
+    128          EOS[1] 18 00 00 80
+    291          EOS[1] 18 00 01 23
+    -1           EOS[1] 18 00 FF FF
+sem_SetSuppressOff (int)
+    0            EOS[1] 18 00 00 00
+    1            EOS[1] 18 00 00 01
+    2            EOS[1] 18 00 00 02
+    3            EOS[1] 18 00 00 03
+    5            EOS[1] 18 00 00 05
+    16           EOS[1] 18 00 00 10
+    128          EOS[1] 18 00 00 80
+    291          EOS[1] 18 00 01 23
+sem_SetTitleData (int)
+    0            C3 < 01 02 FF FF FF FF 20 20 20 20 20 20 ... ; PRD[0] 70 61 FF FF FF FF 20 20 20 20 20 20
+    1            C3 < 01 02 FF FF FF 20 20 20 20 20 20 20 ... ; PRD[0] 70 61 FF FF FF 20 20 20 20 20 20 20
+    2            C3 < 01 02 FF FF 20 20 20 20 20 20 20 20 ... ; PRD[0] 70 61 FF FF 20 20 20 20 20 20 20 20
+    3            C3 < 01 02 FF 20 20 20 20 20 20 20 20 20 ... ; PRD[0] 70 61 FF 20 20 20 20 20 20 20 20 20
+    5            nothing
+    -1            (stopped: UcError)
+sem_SetTitleDispMode (int)
+    0            PRD[0] 70 50 1E 00
+    1            PRD[0] 70 50 1F 00
+sem_SetTitleDispType (int)
+    0            PRD[0] 70 50 1F 00
+    1            PRD[0] 70 50 1F 01
+    2            PRD[0] 70 50 1F 02
+sem_SetTxChr (int)
+    0            EOS[0] 40 01 00 01 00 00
+    1            EOS[0] 40 01 00 01 00 01
+    2            EOS[0] 40 01 00 01 00 02
+    3            EOS[0] 40 01 00 01 00 03
+    5            EOS[0] 40 01 00 01 00 05
+    16           EOS[0] 40 01 00 01 00 10
+    128          EOS[0] 40 01 00 01 00 80
+    291          EOS[0] 40 01 00 01 00 23
+    -1           EOS[0] 40 01 00 01 00 FF
+sem_SetVacuumMode (int)
+    0            EVAC[1] 44 00
+    1            EVAC[1] 44 01
+    2            EVAC[1] 44 02
+    3            EVAC[1] 44 03
+    5            EVAC[1] 44 05
+    16           EVAC[1] 44 10
+    128          EVAC[1] 44 80
+    291          EVAC[1] 44 23
+    -1           EVAC[1] 44 FF
+sem_SetValveAdjMode (int)
+    0            LV[0] 71 42 00 00
+    1            LV[0] 71 42 01 00
+sem_SetValveMonMode (int)
+    0            LV[0] 71 43 00
+    1            LV[0] 71 43 01
+    2            LV[0] 71 43 02
+    3            LV[0] 71 43 03
+    5            LV[0] 71 43 05
+    16           LV[0] 71 43 10
+    128          LV[0] 71 43 80
+    291          LV[0] 71 43 23
+    -1           LV[0] 71 43 FF
+sem_SetValveStatus (pointer)
+    0            F0[0] 63 80 00 22 88 03
+sem_SetVentMode (int)
+    0            EVAC[1] 43 20
+    1            EVAC[1] 43 21
+sem_SetViewMode (int)
+    0            CE 03 ; EOS[1] 0D 00 ; CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 00 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 00 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; ... 26 commands
+    1            CE 03 ; C8 37 ; EOS[1] 0D 00 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; ... 25 commands
+sem_SetWD (int)
+    0            EOS[0] 1F 09 00 00 ; EOS[1] 48 01
+    1            EOS[0] 1F 09 00 01 ; EOS[1] 48 01
+    2            EOS[0] 1F 09 00 02 ; EOS[1] 48 01
+    3            EOS[0] 1F 09 00 03 ; EOS[1] 48 01
+    5            EOS[0] 1F 09 00 05 ; EOS[1] 48 01
+    16           EOS[0] 1F 09 00 10 ; EOS[1] 48 01
+    128          EOS[0] 1F 09 00 80 ; EOS[1] 48 01
+    291          EOS[0] 1F 09 00 23 ; EOS[1] 48 01
+    -1           EOS[0] 1F 09 00 FF ; EOS[1] 48 01
+sem_SetWDCorrectAbs (int)
+    0            EOS[0] 1D 00
+    1            EOS[0] 1D 01
+    2            EOS[0] 1D 02
+    3            EOS[0] 1D 03
+    5            EOS[0] 1D 05
+    16           EOS[0] 1D 10
+    128          nothing
+sem_SetWDCorrectRel (int)
+    0            EOS[0] 1D 00
+    1            EOS[0] 1D 01
+    2            EOS[0] 1D 02
+    3            EOS[0] 1D 03
+    5            nothing
+sem_SetWdLinkMode (int)
+    0            EOS[1] 14 00 0F FF 08 00 08 00 0F FF
+    1            EOS[1] 14 00 0B FE 01 11 0E EE 0B FE
+sem_SetZsensorGainAbs (int)
+    0            AUTO[1] 1E 05 01 00
+    1            AUTO[1] 1E 05 01 01
+    2            AUTO[1] 1E 05 01 02
+    3            AUTO[1] 1E 05 01 03
+    5            AUTO[1] 1E 05 01 05
+    16           AUTO[1] 1E 05 01 10
+    128          AUTO[1] 1E 05 01 80
+    291          AUTO[1] 1E 05 01 23
+    -1           AUTO[1] 1E 05 01 FF
+sem_SetZsensorGainRel (int)
+    0            AUTO[1] 1E 05 01 99
+    1            AUTO[1] 1E 05 01 9A
+    2            AUTO[1] 1E 05 01 9B
+    3            AUTO[1] 1E 05 01 9C
+    5            AUTO[1] 1E 05 01 9E
+    16           AUTO[1] 1E 05 01 A9
+    128          AUTO[1] 1E 05 01 FF
+    -1           AUTO[1] 1E 05 01 98
+sem_SetZsensorOffsetAbs (int)
+    0            AUTO[1] 1E 05 00 00
+    1            AUTO[1] 1E 05 00 01
+    2            AUTO[1] 1E 05 00 02
+    3            AUTO[1] 1E 05 00 03
+    5            AUTO[1] 1E 05 00 05
+    16           AUTO[1] 1E 05 00 10
+    128          AUTO[1] 1E 05 00 80
+    291          AUTO[1] 1E 05 00 23
+    -1           AUTO[1] 1E 05 00 FF
+sem_SetZsensorOffsetRel (int)
+    0            AUTO[1] 1E 05 00 85
+    1            AUTO[1] 1E 05 00 86
+    2            AUTO[1] 1E 05 00 87
+    3            AUTO[1] 1E 05 00 88
+    5            AUTO[1] 1E 05 00 8A
+    16           AUTO[1] 1E 05 00 95
+    128          AUTO[1] 1E 05 00 FF
+    -1           AUTO[1] 1E 05 00 84
+sem_StartACB 
+                 C8 24 ; CE 03 ; C6 10
+sem_StartAcqScan 
+                 CE 03 ; C8 37 ; C3 < 08 00 ; C3 < 07 00 ; C3 < 06 01 ; C3 < 06 01 ; EOS[0] 56 00 ; C2 01 00 00 00 ; PRD[0] 70 31 ; C3 < 01 00 00 00 ; C2 00 00 00 01 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 01 ; C8 82 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 07 00 ; C3 < 07 01 ; C3 < 08 00 ; ... 40 commands
+sem_StartAFD 
+                 C8 24 ; CE 03 ; C6 10
+sem_StartAFS 
+                 C7 00 ; C8 24 ; CE 03 ; C6 10
+sem_StartAGA 
+                 C7 00 ; C8 24 ; CE 03 ; C6 10
+sem_StartAGB (int, int)
+    0,0          C6 10
+sem_StartAGC 
+                 C7 00 ; C8 24 ; CE 03 ; C6 10
+sem_StartAlcEvac 
+                 EVAC[1] 45 01
+sem_StartAlcVent 
+                 EVAC[1] 46 01
+sem_StartASD 
+                 C8 24 ; CE 03 ; C6 10
+sem_StartAutoADAdj 
+                 C8 37 ; AUTO[0] 1E 13 00 01
+sem_StartEvac 
+                 C7 00 ; EVAC[1] 42 01
+sem_StartLbgEvac 
+                 EVAC[1] 42 01
+sem_StartLineScan 
+                 C3 < 07 01
+sem_StartOLWDAdj (int)
+    0            C8 37 ; AUTO[0] 1E 12 00 01
+    1            C8 37 ; AUTO[0] 1E 12 01 01
+    2            C8 37 ; AUTO[0] 1E 12 02 01
+    3            C8 37 ; AUTO[0] 1E 12 03 01
+    5            C8 37 ; AUTO[0] 1E 12 05 01
+    16           C8 37 ; AUTO[0] 1E 12 10 01
+    128          C8 37 ; AUTO[0] 1E 12 80 01
+    291          C8 37 ; AUTO[0] 1E 12 23 01
+    -1           C8 37 ; AUTO[0] 1E 12 FF 01
+sem_StartPHAuto 
+                 C6 10
+sem_StartPhoto 
+                 CE 03 ; C8 37 ; C3 < 06 01 ; C3 < 08 00 ; C3 < 07 00 ; C2 00 00 00 03 ; C8 82 ; C8 82 ; EOS[1] 51 03 ; EOS[1] 4B 03 ; C8 82 ; C8 82 ; E0 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; E0 00 01 < 00 00 01 01 02 02 03 03 04 04 05 05 ... ; C3 < 07 01 ; C3 < 08 01 ; PRD[0] 70 01
+sem_StartPrint 
+                 C3 < 02 00 00 01
+sem_StartScan 
+                 C3 < 07 01
+sem_StartSearch 
+                 LV[0] 71 01 00 01
+sem_StartVent 
+                 EVAC[1] 43 01
+sem_StartZsensorAdj (int)
+    0            C8 37 ; AUTO[0] 1E 14 00 01
+    1            C8 37 ; AUTO[0] 1E 14 01 01
+    2            C8 37 ; AUTO[0] 1E 14 02 01
+    3            C8 37 ; AUTO[0] 1E 14 03 01
+    5            C8 37 ; AUTO[0] 1E 14 05 01
+    16           C8 37 ; AUTO[0] 1E 14 10 01
+    128          C8 37 ; AUTO[0] 1E 14 80 01
+    291          C8 37 ; AUTO[0] 1E 14 23 01
+    -1           C8 37 ; AUTO[0] 1E 14 FF 01
+sem_StopAGB 
+                 AUTO[0] 1E 11 00 01
+sem_StopAuto 
+                 AUTO[0] 5B 01
+sem_StopVideoAD 
+                 AUTO[0] 1E 07 01 01
+sem_StopZsensorAD 
+                 AUTO[0] 1E 07 01 00
+sem_StoreGunBias 
+                 C7 00 ; HT[0] 1F 02 ; C6 11 ; C6 14 ; C6 13
+sem_StoreGunBiasData 
+                 C6 11 ; C6 14 ; C6 13
+sem_UpdateCurUserFile 
+                 C4 00 ; C5 04 ; C5 07 ; C6 11 ; C8 32 ; C8 33 ; C8 36 ; C8 35 ; C8 70 ; C8 50 ; C8 60 ; C8 61 ; C8 40 ; C8 41 ; C8 82
+WriteIOByte (int, int)
+    0,0          DD 00 < 00 00
+    0,1          DD 00 < 01 00
+    0,128        DD 00 < 80 00
+    0,291        DD 00 < 23 00
+WriteIOWord (int, int)
+    0,0          DD 01 < 00 00
+    0,1          DD 01 < 01 00
+    0,128        DD 01 < 80 00
+    0,291        DD 01 < 23 01
+
+No SCSI command with any of the tried values:
+_sem_GetEdsiHandle@0 _sem_SetEdsiHandle@4 _sem_SetHdacAbs@4 _sem_SetVdacAbs@4 sem_AdjustStgZ sem_CancelBcxAdjData sem_CancelScanMagAdjData sem_ChangeSSHolder sem_CheckAcqEnd sem_CheckAutoFreeze sem_CheckAutoScanFreeze sem_CheckDate sem_CheckFrameEnd sem_CheckInit sem_CheckMagLink sem_CheckOLWobb sem_CheckPhoto sem_CheckPhotoEnd sem_CheckPhotoStart sem_CheckScan3Freeze sem_CheckScan4Freeze sem_CheckSem sem_CheckStageStatus sem_CopyAveDib sem_CopyDib sem_CopyStageFile sem_CopyStageInfo sem_CopyStageInfoEx sem_CorrectBacklashXY sem_CreateStageFile sem_CreateUserFile sem_DelCbkAddr sem_GetAcbAdjCompoBrt sem_GetAcbAdjCompoCont sem_GetAcbAdjSeiBrt sem_GetAcbAdjSeiCont sem_GetAcbAdjTopoBrt sem_GetAcbAdjTopoCont sem_GetACBBrt sem_GetACBCont sem_GetAccvAutoMode sem_GetAccvDispMode sem_GetAfcAlinPresetMode sem_GetAFDMode sem_GetAfdThreshold sem_GetAllStatus sem_GetASDMode sem_GetAutoIncMode sem_GetAutoMode sem_GetAutoVideoGain sem_GetAutoVideoOffset sem_GetAverage sem_GetBackgroundMode sem_GetBackUpInstMag sem_GetBcxAdjCurHor sem_GetBcxAdjCurVert sem_GetBcxHorGain sem_GetBcxHorOffset sem_GetBcxMode sem_GetBcxVertGain sem_GetBcxVertOffset sem_GetBeiAdjustMode sem_GetBeiBrtMode sem_GetBeiRange sem_GetBeiType sem_GetCheck sem_GetCheck2 sem_GetCollectorMode sem_GetCruStatus sem_GetCurStatus sem_GetCurUserPath sem_GetDetector sem_GetDetectorStatus sem_GetExpAdjBrtData sem_GetExpAdjContData sem_GetFineShiftPosX sem_GetFineShiftPosY sem_GetFisScanSpeed sem_GetFreezeMode sem_GetGuiHandle sem_GetGunBiasPresetMode sem_GetHdwType sem_GetHolderType sem_GetHsStatus sem_GetHtWaitMode sem_GetHvLvSig sem_GetImageDataFlag sem_GetImsSpotSize sem_GetInstMagData sem_GetInstMagMode sem_GetIntegrationMode sem_GetIntegThreshold sem_GetLastTimePos sem_GetMagDispMode sem_GetMagFreeze sem_GetMagHorGain sem_GetMagHorOffset sem_GetMagRange sem_GetMagVertGain sem_GetMagVertOffset sem_GetManagerHandle sem_GetMicronDispMode sem_GetMsHandle sem_GetNote sem_GetNumDispMode sem_GetOkbHandle sem_GetOLWDOffset sem_GetOperationMode sem_GetOrgPos sem_GetPhotoAutoMode sem_GetPhotoMode sem_GetPhotoNumber sem_GetPhotoNumberEx sem_GetPhotoSpeed sem_GetPolarity sem_GetPrdStatus sem_GetPrinterStatus sem_GetPrintMode sem_GetRrd sem_GetRrdAngle sem_GetRrdStatus sem_GetSaveMode sem_GetScan3 sem_GetScan3FreezeMode sem_GetScan4 sem_GetScan4FreezeMode sem_GetScanHorGain sem_GetScanHorOffset sem_GetScanMagAdjCurSize sem_GetScanMagAdjMode sem_GetScanMagAdjPresetCurInfo sem_GetScanningMode sem_GetScanSpeed sem_GetScanSpeedEx sem_GetScanVertGain sem_GetScanVertOffset sem_GetSemStatePtr sem_GetSemStateSize sem_GetSemStatus sem_GetSemType sem_GetShicStatus sem_GetSrtAdjHor sem_GetSrtAdjVert sem_GetSSHandle sem_GetSSMinimizeMode sem_GetSSStatus sem_GetStageAxisInfo sem_GetStageCurPos sem_GetStageFilePath sem_GetStageGuiHandle sem_GetStageInfo sem_GetStageMoveStatus sem_GetStagePosR sem_GetStagePosT sem_GetStagePosX sem_GetStagePosY sem_GetStagePosZ sem_GetStageTempPos sem_GetStageType sem_GetStageZStatus sem_GetStatusCount sem_GetStatusSize sem_GetStigmaPresetMode sem_GetSuppressOff sem_GetTitleData sem_GetTitleDispMode sem_GetTitleDispType sem_GetTsldStatus sem_GetViewMode sem_GetWDCorrect sem_GetWdLinkAngle sem_GetWdLinkMode sem_GetZsensorGain sem_GetZsensorOffset sem_Init sem_InitImageShift sem_InitStage sem_InitVideo sem_IsStandardFile sem_LoadSemData sem_LoadStageFile sem_PaletteChanged sem_PresetBcxAdjData sem_PresetBeiData sem_PresetScanMagAdjData sem_PresetSrtAdjData sem_ResetBcxAdjBeamMode sem_ResetHtWaitMode sem_ReviseFilterMode sem_SendTestCom sem_SetAbsCommMode sem_SetAdj1Rel sem_SetAdj2Rel sem_SetAdj3Rel sem_SetAfdThresholdAbs sem_SetAfdThresholdAdj sem_SetAfdThresholdRel sem_SetAutoMode sem_SetBcxAdjBeamMode sem_SetBcxAdjCurCenter sem_SetBcxAdjCurHor sem_SetBcxAdjCurHorWidth sem_SetBcxAdjCurVert sem_SetBcxAdjCurVertWidth sem_SetBcxAdjLineSpeed sem_SetBcxAdjLineType sem_SetBcxAdjPos sem_SetBcxAdjSpotPosType sem_SetBcxHorGainAbs sem_SetBcxHorOffsetAbs sem_SetBcxVertGainAbs sem_SetBcxVertOffsetAbs sem_SetBeiBrtMode sem_SetBeiType sem_SetBuzzer sem_SetCbkAddr sem_SetDIBHandle sem_SetGuiHandle sem_SetHolderType sem_SetHvLvSig sem_SetImageDataFlag sem_SetInitFlag sem_SetInstMagData sem_SetIntegThreshold sem_SetLastPos sem_SetLogData sem_SetMagData sem_SetMagHorGainAbs sem_SetMagHorGainRel sem_SetMagHorOffsetAbs sem_SetMagHorOffsetRel sem_SetMagRange sem_SetMagRatio sem_SetMagVertGainAbs sem_SetMagVertGainRel sem_SetMagVertOffsetAbs sem_SetMagVertOffsetRel sem_SetManagerHandle sem_SetManualMode sem_SetMsHandle sem_SetNote sem_SetOkbHandle sem_SetOperationMode sem_SetOrgPos sem_SetPhotoSpeed sem_SetPrintMode sem_SetRrdAngleAbs sem_SetRrdAngleRel sem_SetScan3 sem_SetScan3FreezeMode sem_SetScan4 sem_SetScan4FreezeMode sem_SetScanHorGainAbs sem_SetScanHorGainRel sem_SetScanHorOffsetAbs sem_SetScanHorOffsetRel sem_SetScanMagAdj sem_SetScanMagAdjMode sem_SetScanMagAdjPresetMode sem_SetScanVertGainAbs sem_SetScanVertGainRel sem_SetScanVertOffsetAbs sem_SetScanVertOffsetRel sem_SetSSHandle sem_SetSSMode sem_SetStageGuiHandle sem_SetStageIms sem_SetStagePosAbs sem_SetStagePosRAbs sem_SetStagePosRE sem_SetStagePosRel sem_SetStagePosRRel sem_SetStagePosTAbs sem_SetStagePosTRel sem_SetStagePosXAbs sem_SetStagePosXRel sem_SetStagePosXYAbs sem_SetStagePosXYRel sem_SetStagePosYAbs sem_SetStagePosYRel sem_SetStagePosZ sem_SetStagePosZAbs sem_SetStagePosZRel sem_SetStgPosData sem_SetValvePos sem_SetWindowHandle sem_StartStageR sem_StartStageT sem_StartStageTZ sem_StartStageX sem_StartStageXY sem_StartStageY sem_StartStageZ sem_StgJoystick sem_StopStage sem_StopStageR
+
+Not called, they open windows or start programs:
+sem_BitBlt sem_CallApp sem_CloseApp sem_InitSystem sem_SaveDlg sem_SetDirDlg

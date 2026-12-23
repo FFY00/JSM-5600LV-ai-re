@@ -1,0 +1,37 @@
+port open (COM2):
+    COM2
+    baud 19200, flags 00000000, 8 data bits, parity 0, stop 0
+    baud 19200, flags 00000000, 8 data bits, parity 0, stop 0
+    COM2
+    baud 19200, flags 00000000, 8 data bits, parity 0, stop 0
+    baud 19200, flags 00000000, 8 data bits, parity 0, stop 0
+00410320  sent b'A'
+00410330  sent b'Z5\r'
+004103a0  sent b'R5\r'
+00410410  sent b'G12.345\r'
+004104a0  sent b'g12.345\r'
+00410530  sent b'k12.345\r'
+004105c0  sent b'O12.345\r\r'
+00410660  sent b'e12.345\r\r'
+00410700  sent b'm12.345\r\r'
+004107a0  sent b'L'
+004107b0  sent b'w'
+004107c0  sent b'F312.345\r'
+00410840  sent b'F412.345\r'
+004108c0  sent b'F512.345\r'
+00410940  sent b'W7\r9\r'
+004109e0  sent b'P5\r'
+00410a50  sent b'd5\r'
+00410ac0  sent b'l5\r'
+00410b30  sent b'C'
+00410b70  sent b'?', takes 17 bytes, keeps '+12.345 +06.789\r\n'
+00410c00  sent b'a', takes 23 bytes, keeps 'xxxxxxxxxxxxxxxxxxxxxxx'
+00410c90  sent b'h', takes 21 bytes, keeps 'xxxxxxxxxxxxxxxxxxxxx'
+move, stage type 1, axes XYTZR (1, 1, 0, 0, 0) to (1.5, -2.25, 0, 0, 0): sent b'GM21.500\r27.250\r'
+move, stage type 1, axes XYTZR (1, 0, 0, 0, 0) to (1.5, 0, 0, 0, 0): sent b'GX21.500\r'
+move, stage type 1, axes XYTZR (0, 1, 0, 0, 0) to (0, 3, 0, 0, 0): sent b'GY22.000\r'
+move, stage type 2, axes XYTZR (1, 1, 0, 1, 0) to (1.5, -2.25, 0, 20, 0): sent b'gM21.500\r27.250\r20.000\r'
+move, stage type 2, axes XYTZR (0, 0, 0, 1, 0) to (0, 0, 0, 20, 0): sent b'gZ20.000\r'
+move, stage type 3, axes XYTZR (1, 1, 0, 0, 1) to (1.5, -2.25, 0, 0, 90): sent b'kM21.500\r27.250\r270.00\r'
+move, stage type 3, axes XYTZR (0, 0, 0, 0, 1) to (0, 0, 0, 0, 90): sent b'kR270.00\r'
+move, stage type 1, axes XYTZR (0, 0, 0, 1, 1) to (0, 0, 0, 20, 90): sent b''

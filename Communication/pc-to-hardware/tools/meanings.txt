@@ -1,0 +1,136 @@
+# Command prefix, tab, meaning. S = SCSI command (byte 0, then bytes 1-2; for C1 and C3 the data), B = board message. Capitals: moves, switches or vents something.
+S 00	device ready?
+S 02	anything new, or restarted?
+S 12	identity
+S C1	image function, 5.26 only
+S C0	board message, old form
+S C200	set scan mode (last byte)
+S C201	running (0) or frozen (1) picture
+S C202	exposure meter
+S C301	photo text
+S C302	START PRINT
+S C303	draw one character
+S C304	clear text
+S C305	on-screen cursor lines
+S C306	picture switch, port 218
+S C307	picture switch, port 218
+S C308	freeze switch
+S C4	read vacuum value
+S C403	read EVAC DIP switches
+S C5	read LV value
+S C6	read gun value
+S C610	read HT on/off
+S C7	read LBG gun status
+S C8	read optics value
+S C870	read focus coil current
+S C832	read objective coarse
+S C837	read wobbler
+S C882	read signal
+S C850	read magnification
+S C824	read beam blank
+S CA	read automatic-function value
+S CB	read stage and other values, newer models
+S CC80	size of the value table
+S CC81	model number
+S CC	read other value
+S CE	read option value
+S CE03	read external scan on/off
+S DC	read an I/O port
+S DD	WRITE AN I/O PORT
+S DE	version of board (byte 1)
+S E0	load brightness look-up table
+S E8	read picture memory
+S EA	write picture memory
+S EC	read line profile
+B 00	kV code
+B 01	FILAMENT setting
+B 02	gun bias coarse
+B 03	gun bias fine
+B 04	gun tilt X
+B 05	gun shift X
+B 06	gun tilt Y
+B 07	gun shift Y
+B 08	spot size (condenser CL1)
+B 09	focus (objective)
+B 0A	stigmator X
+B 0B	stigmator Y
+B 0C	dynamic focus amount
+B 0D	magnification code
+B 0E	image shift X
+B 0F	image shift Y
+B 10	fast focus coil
+B 11	focus coil alignment X
+B 12	focus coil alignment Y
+B 14	scan rotation and tilt correction
+B 15	contrast (detector voltage)
+B 16	brightness
+B 17	backscatter shadow contrast
+B 18	COMPO brightness
+B 1B	auto contrast and brightness target
+B 1C	backscatter detector table
+B 1D	working distance correction
+B 1E00	H offset for a magnification range
+B 1E01	V offset for a magnification range
+B 1E02	H gain for a magnification range
+B 1E03	V gain for a magnification range
+B 1E04	objective zero from the present focus
+B 1E05	Z sensor offset or gain
+B 1E06	video offset or gain
+B 1E07	start or stop sensor reports
+B 1E08	H position of a scan mode
+B 1E09	V position of a scan mode
+B 1E0A	H size of a scan mode
+B 1E0B	V size of a scan mode
+B 1E0C	exposure report scale
+B 1E0D	ACB middle values
+B 1F01	gun bias table entry
+B 1F0A	gun bias table entry, LaB6
+B 1F03	focus coil alignment table entry
+B 1F06	stigmator table entry
+B 1F09	focus for a working distance
+B 3E	kV change type
+B 40	HIGH VOLTAGE on/off
+B 42	START PUMP-DOWN
+B 43	VENT
+B 4320	vent mode
+B 4321	vent mode
+B 44	high or low vacuum
+B 45	AIRLOCK PUMP
+B 46	AIRLOCK VENT
+B 47	beam blank off/on
+B 48	reset lenses
+B 49	focus wobbler
+B 4A	dynamic focus off/on
+B 4B	scan mode
+B 4C	centre the image shift
+B 4F	signal
+B 50	shadow off/on
+B 51	backscatter filter and gain
+B 55	automatic-function options
+B 56	freeze off/on, meaning for the boards not known
+B 57	mains 50/60 Hz
+B 5B	stop the automatic function
+B 5C	picture polarity
+B 63	ask vacuum state
+B 64	ask fault
+B 65	ask DIP switches
+B 6380	OVERRIDE THE VALVE PICTURE, effect in EVAC not known
+B 69	detector collector voltage
+B 6A	type of automatic gun alignment
+B 6F	ask version
+B 70	photo and text (PRD)
+B 71	LV pressure control
+B 7101	NEEDLE VALVE search
+B 7116	NEEDLE VALVE by hand
+B 7142	NEEDLE VALVE learning run
+B 72	X-ray scan (BCX)
+B 73	PROBE CURRENT DETECTOR in/out
+B 74	vent lock
+B 75	external scan
+B 77	EMP mode or operation mode
+B 77E0	EVAC front panel off
+B 77E1	EVAC front panel on
+B 78	stage type
+B 79	chamber scope
+B 99	X-ray scan X range
+B 9A	X-ray scan Y range

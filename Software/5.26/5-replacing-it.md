@@ -1,6 +1,6 @@
 # What replacement software would need
 
-A summary for someone who wants to write new software. The commands themselves are documented separately in the PC to hardware pages (`Communication`, in progress) and in the [FIS pages](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md).
+A summary for someone who wants to write new software. The commands themselves are documented separately in the [PC to microscope pages](../../Communication/pc-to-hardware/README.md) and in the [FIS pages](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md).
 
 ## The link
 

@@ -1,0 +1,122 @@
+# The links
+
+All bytes are hexadecimal. Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+
+## SCSI
+
+| Item | Value | Source |
+|---|---|---|
+| Identity | `JEOL    PCSEM`, type 3 (processor), LUN 0 | F: F284D |
+| Address of the microscope | Switch on the rear panel, read only when FIS is reset | F: F26E9 |
+| What the PC looks for | Every adapter, address 0 to 7. Takes the first device whose maker name starts with `JEOL` | D: 10022BB9 |
+| Search passes | Up to 10, then "Not found SEM" | D: 10022BB9 |
+| Driver | `WNASPI32.DLL` (ASPI) | D: 10022B51 |
+| Longest wait | 5 s for each command, then it is cancelled | D: 10021AEE |
+
+The SCSI address does not have to be set on the PC. It only has to be free, and not the address of the SCSI card (usually 7). *[D, I]*
+
+Commands have 6 bytes, or 10 if the first byte is E0 or higher. Two programs send them: `SEM32.DLL` (all commands) and `SEMMGR32.EXE` (reads the values).
+
+## Packing a board message
+
+The boards talk in short messages on the RS485 bus, for example `40 01` for HT on. The PC puts such a message into a SCSI command. **There are two ways, and they do not mix.**
+
+### New way, `FA`: PC software 5.26
+
+```
+FA 00 00 00 00 00 00 LH LL 00      LH LL = length of the data, header included
+data:  board  flag  NH NL  message      NH NL = length of the message
+```
+
+Example, HT on:
+
+```
+FA 00 00 00 00 00 00 00 06 00      data: 02 01 00 02 40 01
+```
+
+*[D: 10021AEE; E: `pc_commands.py`]*
+
+| Board byte | Board | Bus address |
+|---|---|---|
+| 00 | FIS itself | 20 |
+| 01 | EVAC | 25 |
+| 02 | HT | 24 |
+| 03 | EOS | 22 |
+| 04 | AUTO | 21 |
+| 05 | LV | 31 |
+| 06 | PRD, photo | 30 |
+| 07 | LBG, LaB6 gun | 33 |
+| 08 | OPTION (ACU) | 32 |
+| 09 | Stage, JSM-5900 family only | |
+| F0, FF | Raw and service messages. FF also for asking the panel version | |
+
+The flag is 0 or 1. It is 1 mostly for commands that a board confirms. It could mean "wait for an answer". *[I]* **To be safe, use the same flag as JEOL**, see the number in brackets in the [function list](listings/all-functions-5.26.txt).
+
+### Old way, `C0`: FIS V1.32
+
+```
+C0 00 00 00 N 00                   N = length of the message + 1
+data:  message  00
+```
+
+Example, HT on: `C0 00 00 00 03 00`, data `40 01 00`. There is no board byte. *[F: F3723; E: `replay.py --old`]*
+
+On the bus itself every board hears every message in both cases, and picks what it knows.
+
+`SEMMGR32.EXE` 5.26 still contains a routine that sends `C0`, but nothing uses it. *[D: SEMMGR32 405BC4]*
+
+## Operation panel
+
+RS-232, 9600 baud, 8N1, one byte for each event. The port is `[OKB] PORT` in `semmgr.ini`, supplied value COM1. All bytes are in the [OKB pages](../../Boards/HJ-operation-panel/OKB-V1.02/4-firmware.md#rs-232-protocol).
+
+The panel never talks to the microscope directly. The PC receives a key and sends the matching SCSI command.
+
+## Motor stage
+
+**Only on a microscope with a motor stage.** The supplied `semmgr.ini` has `[STAGE] STAGE=OFF`. Then `MS.EXE` is not started and the port stays unused. *[D: SEMMGR32 408122]*
+
+| Item | Value |
+|---|---|
+| Port | `[STAGE] PORT` in `semmgr.ini`, supplied value COM2 |
+| Settings | **19200 baud, 8N1** |
+| Format | Plain text. Numbers in mm or degrees with 2 or 3 decimals. CR (0D) after each number |
+| Checks | None. No checksum, and a move is not confirmed |
+| Longest wait | 1 s + 50 ms for each expected byte |
+
+*[E: `stage.py`]* The program asks for the position every 0.3 s. *[D]*
+
+> **⚠ These bytes move the stage at once.** It can hit the objective lens or a detector. `MS.EXE` checks the limits for the holder, height and tilt before it sends. The link has no such check. *[D: MS 40CB90, 40C5F0]*
+
+| Sent | Meaning | Answer |
+|---|---|---|
+| `C` | Which stage? | 1 byte: `1` XY, `2` XYZ, `3` XYR, `4` XYT, `5` XYZR, `6` XYZT, `7` XYTR, `8` XYZTR |
+| `?` | Position, XY stage | 17 bytes, X at 0, Y at 8 |
+| `a` | Position, XYZ stage | 23 bytes, X at 0, Y at 8, Z at 16 |
+| `h` | Position, XYR stage | 21 bytes, X, Y, R |
+| **`A`** | **Stop.** No CR | |
+| `GM` x CR y CR | Move X and Y | |
+| `GX` x CR, `GY` y CR | Move one axis | |
+| `gM` x CR y CR z CR, `gZ` z CR | Move, XYZ stage | |
+| `kM` x CR y CR r CR, `kR` r CR | Move, XYR stage | |
+| `W` speed CR angle CR | Run in a direction until `A` *[I: until]* | |
+| `Z` ± n CR, `R` ± n CR | Run Z or R at a speed | |
+| `P` n CR, `d` n CR, `l` n CR | Speed range for XY, Z, R | |
+| `L`, `w` | **Drive to the reference position.** `w` includes Z | |
+| `O` x CR y CR CR, `e` z CR CR, `m` r CR CR | Declare the present position to be x, y / z / r | |
+| `F3`, `F4`, `F5` v CR | Backlash correction XY, Z, R *[meaning partly I]* | |
+
+**The controller counts differently from the screen:** X = 23 − x, Y = 25 − y, R = 360 − r. Example: a move to x 1.5, y −2.25 is sent as `GM21.500` CR `27.250` CR. *[E: `stage.py`]*
+
+Moves are only written for types 1 to 3. For the other types this version of the program sends no move. *[D, E]*
+
+The JSM-5900 family has no such cable. Its stage commands go over SCSI.
+
+## Network port 22301
+
+`SEMMGR32.EXE` opens TCP port 22301 on all network connections of the PC, for up to 20 programs. *[D: SEMMGR32 40AC39, 40A3B0]*
+
+1. The other program connects and sends a line with its name.
+2. It gets `SRV UID` and its number, and `SRV MEMB` lines with the others.
+3. After that it gets 12 bytes for every changed value: length, `STAT`, register number, value. High byte first.
+
+Text that a program sends is passed on to the other programs. **It never reaches the microscope,** so the port can be used to watch but not to control. There is no password. *[D: SEMMGR32 40A3B0, 40AB82]* The bytes are listed on the [software pages](../../Software/5.26/5-replacing-it.md#status-over-the-network).

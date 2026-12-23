@@ -16,7 +16,7 @@ Find the problem, open the board page, and pick the firmware version on your chi
 | Only the automatic focus, stigmator or contrast fails | [CD, electron optics](Boards/CD-electron-optics/README.md) |
 | One bright line instead of a picture | [CH, scan generator](Boards/CH-scan-generator/README.md) |
 | Live or stored image is scrambled, shifted or banded, or the text on it is wrong | [NP, image memory](Boards/NP-image-memory/README.md) |
-| The PC cannot find the microscope, or nothing responds | [PC software, start problems](Software/5.26/3-messages-and-troubleshooting.md#start-problems), then [NM, image processor](Boards/NM-image-processor/README.md) |
+| The PC cannot find the microscope, or nothing responds | [PC software, start problems](Software/5.26/3-messages-and-troubleshooting.md#start-problems), then [PC link checks](Communication/pc-to-hardware/4-troubleshooting.md) |
 | A message is on the PC screen | [PC software, messages](Software/5.26/3-messages-and-troubleshooting.md#messages) |
 | Knobs or keys on the operation panel do nothing | [HJ, operation panel](Boards/HJ-operation-panel/README.md) |
 | External scan does not work | [AT, accessories](Boards/AT-accessories/README.md), then [ES, external scan](Boards/ES-external-scan/README.md) |
@@ -28,7 +28,7 @@ Find the problem, open the board page, and pick the firmware version on your chi
 | [Boards](Boards) | Documentation, one folder per circuit board. The two letters are the label on the board |
 | [Firmware](Firmware/README.md) | The chip dumps, split by who made them, with known problems |
 | [Software](Software/README.md) | The JEOL PC software: programs, settings, messages, service tools and factory limits. One folder per version |
-| `Communication` | How the parts talk to each other: `inter-board-bus` and `pc-to-hardware`. In progress |
+| `Communication` | How the parts talk to each other: [PC to microscope](Communication/pc-to-hardware/README.md), with every command and its dangers. `inter-board-bus` is in progress |
 | [Tools](Tools/README.md) | Disassemblers, emulator core and other tools that work for any board |
 
 Inside a board folder, `EVAC-V2.01` is a program and its version, `U65` is a data chip, and `GALs` holds the logic chips. How to read and replace those is in [Boards/GALs.md](Boards/GALs.md).

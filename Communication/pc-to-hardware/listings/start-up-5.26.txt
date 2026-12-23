@@ -1,0 +1,357 @@
+  1  12 00 00 00 24 00 > 36 bytes                               identity
+  2  12 00 00 00 24 00 > 36 bytes                               identity
+  3  12 00 00 00 24 00 > 36 bytes                               identity
+  4  12 00 00 00 24 00 > 36 bytes                               identity
+  5  CC 80 00 00 04 00 > 4 bytes                                size of the value table
+  6  CC 81 00 00 04 00 > 4 bytes                                model number
+  7  EOS[0] 3E 01                                               kV change type
+  8  02 00 00 00 00 00                                          anything new, or restarted?
+  9  EVAC[1] 63 FF                                              ask vacuum state
+ 10  EVAC[1] 65 FF                                              ask DIP switches
+ 11  EVAC[1] 64 FF                                              ask fault
+ 12  EOS[1] 47 00                                               beam blank off/on
+ 13  EOS[0] 1C 00 00 00                                         backscatter detector table
+ 14  EOS[0] 1C 01 00 00                                         backscatter detector table
+ 15  EOS[0] 1C 02 00 00                                         backscatter detector table
+ 16  EOS[0] 1C 03 00 00                                         backscatter detector table
+ 17  EOS[0] 1C 04 00 00                                         backscatter detector table
+ 18  EOS[0] 1C 05 00 00                                         backscatter detector table
+ 19  EOS[0] 1C 06 FB 63                                         backscatter detector table
+ 20  EOS[0] 1C 07 FE F0                                         backscatter detector table
+ 21  EOS[0] 1C 08 00 00                                         backscatter detector table
+ 22  EOS[0] 1C 09 00 00                                         backscatter detector table
+ 23  EOS[0] 1C 0A FB 60                                         backscatter detector table
+ 24  EOS[0] 1C 0B FE F0                                         backscatter detector table
+ 25  EOS[0] 1C 0C FF FC                                         backscatter detector table
+ 26  EOS[0] 1C 0D FF FC                                         backscatter detector table
+ 27  EOS[0] 1C 0E FF FA                                         backscatter detector table
+ 28  EOS[0] 1C 0F FF F8                                         backscatter detector table
+ 29  EOS[0] 1C 10 FF F7                                         backscatter detector table
+ 30  EOS[0] 1C 11 FF FA                                         backscatter detector table
+ 31  EOS[0] 1C 12 FF FE                                         backscatter detector table
+ 32  EOS[0] 1C 13 FF FB                                         backscatter detector table
+ 33  EOS[0] 1C 14 FF FC                                         backscatter detector table
+ 34  EOS[0] 1C 15 FF FD                                         backscatter detector table
+ 35  C8 50 00 00 04 00 > 4 bytes                                read magnification
+ 36  CE 03 00 00 04 00 > 4 bytes                                read external scan on/off
+ 37  C8 37 00 00 04 00 > 4 bytes                                read wobbler
+ 38  C3 00 00 00 02 00 < 08 00                                  freeze switch
+ 39  C3 00 00 00 02 00 < 07 00                                  picture switch, port 218
+ 40  C3 00 00 00 02 00 < 06 01                                  picture switch, port 218
+ 41  C3 00 00 00 02 00 < 06 01                                  picture switch, port 218
+ 42  EOS[0] 56 00                                               freeze off/on, meaning for the boards not known
+ 43  C2 01 00 00 00 00                                          running (0) or frozen (1) picture
+ 44  PRD[0] 70 31                                               photo and text (PRD)
+ 45  C3 00 00 00 04 00 < 01 00 00 00                            photo text
+ 46  C2 00 00 00 01 00                                          set scan mode (last byte)
+ 47  C8 82 00 00 04 00 > 4 bytes                                read signal
+ 48  C8 82 00 00 04 00 > 4 bytes                                read signal
+ 49  EOS[1] 51 03                                               backscatter filter and gain
+ 50  EOS[1] 4B 01                                               scan mode
+ 51  C8 82 00 00 04 00 > 4 bytes                                read signal
+ 52  C8 82 00 00 04 00 > 4 bytes                                read signal
+ 53  C8 82 00 00 04 00 > 4 bytes                                read signal
+ 54  E0 00 00 00 00 00 00 00 00 00 < 00 00 01 01 01 01 01 01 02 02 02 02 03 03 03 03 ... (65536 bytes) load brightness look-up table
+ 55  E0 00 01 00 00 00 00 00 00 00 < 40 40 40 40 41 41 41 41 42 42 42 42 43 43 43 43 ... (65536 bytes) load brightness look-up table
+ 56  C3 00 00 00 02 00 < 07 01                                  picture switch, port 218
+ 57  C3 00 00 00 02 00 < 07 00                                  picture switch, port 218
+ 58  C3 00 00 00 02 00 < 07 01                                  picture switch, port 218
+ 59  C3 00 00 00 02 00 < 08 00                                  freeze switch
+ 60  EOS[1] 57 00                                               mains 50/60 Hz
+ 61  C8 70 00 00 04 00 > 4 bytes                                read focus coil current
+ 62  C8 32 00 00 04 00 > 4 bytes                                read objective coarse
+ 63  C4 03 00 00 04 00 > 4 bytes                                read EVAC DIP switches
+ 64  C4 03 00 00 04 00 > 4 bytes                                read EVAC DIP switches
+ 65  EVAC[0] 78 00                                              stage type
+ 66  AUTO[0] 1E 0D 80 30 80 30 80 30                            ACB middle values
+ 67  AUTO[0] 1E 0C 00 00                                        exposure report scale
+ 68  AUTO[0] 1E 0C 00 00                                        exposure report scale
+ 69  EOS[1] 09 00 06 EB                                         focus (objective)
+ 70  EOS[1] 1E 04                                               objective zero from the present focus
+ 71  AUTO[1] 1E 05 00 85                                        Z sensor offset or gain
+ 72  AUTO[1] 1E 05 01 99                                        Z sensor offset or gain
+ 73  AUTO[1] 1E 06 00 9A                                        video offset or gain
+ 74  AUTO[1] 1E 06 01 80                                        video offset or gain
+ 75  EOS[1] 1E 0A 00 06 2E                                      H size of a scan mode
+ 76  EOS[1] 1E 08 00 06 97                                      H position of a scan mode
+ 77  EOS[1] 1E 0B 00 06 F7                                      V size of a scan mode
+ 78  EOS[1] 1E 09 00 0A 17                                      V position of a scan mode
+ 79  EOS[1] 1E 0A 01 05 DC                                      H size of a scan mode
+ 80  EOS[1] 1E 08 01 06 D1                                      H position of a scan mode
+ 81  EOS[1] 1E 0B 01 07 00                                      V size of a scan mode
+ 82  EOS[1] 1E 09 01 0A 10                                      V position of a scan mode
+ 83  EOS[1] 1E 0A 02 05 F6                                      H size of a scan mode
+ 84  EOS[1] 1E 08 02 06 D8                                      H position of a scan mode
+ 85  EOS[1] 1E 0B 02 07 00                                      V size of a scan mode
+ 86  EOS[1] 1E 09 02 0A 10                                      V position of a scan mode
+ 87  EOS[1] 1E 0A 03 06 06                                      H size of a scan mode
+ 88  EOS[1] 1E 08 03 06 EE                                      H position of a scan mode
+ 89  EOS[1] 1E 0B 03 07 00                                      V size of a scan mode
+ 90  EOS[1] 1E 09 03 0A 10                                      V position of a scan mode
+ 91  EOS[1] 1E 0A 10 0C 7E                                      H size of a scan mode
+ 92  EOS[1] 1E 08 10 05 3C                                      H position of a scan mode
+ 93  EOS[1] 1E 0B 10 0E 00                                      V size of a scan mode
+ 94  EOS[1] 1E 09 10 06 CB                                      V position of a scan mode
+ 95  EOS[1] 1E 0A 11 0B C9                                      H size of a scan mode
+ 96  EOS[1] 1E 08 11 05 A0                                      H position of a scan mode
+ 97  EOS[1] 1E 0B 11 0E 00                                      V size of a scan mode
+ 98  EOS[1] 1E 09 11 06 CB                                      V position of a scan mode
+ 99  EOS[1] 1E 0A 12 0B E3                                      H size of a scan mode
+100  EOS[1] 1E 08 12 05 BA                                      H position of a scan mode
+101  EOS[1] 1E 0B 12 0E 00                                      V size of a scan mode
+102  EOS[1] 1E 09 12 06 CB                                      V position of a scan mode
+103  EOS[1] 1E 0A 13 0B E5                                      H size of a scan mode
+104  EOS[1] 1E 08 13 05 EF                                      H position of a scan mode
+105  EOS[1] 1E 0B 13 0E 00                                      V size of a scan mode
+106  EOS[1] 1E 09 13 06 CB                                      V position of a scan mode
+107  EOS[1] 1E 0A 20 0C 4F                                      H size of a scan mode
+108  EOS[1] 1E 08 20 06 F5                                      H position of a scan mode
+109  EOS[1] 1E 0B 20 0E 00                                      V size of a scan mode
+110  EOS[1] 1E 09 20 06 DB                                      V position of a scan mode
+111  EOS[1] 1E 0A 21 0C 3A                                      H size of a scan mode
+112  EOS[1] 1E 08 21 07 0A                                      H position of a scan mode
+113  EOS[1] 1E 0B 21 0E 00                                      V size of a scan mode
+114  EOS[1] 1E 09 21 06 DB                                      V position of a scan mode
+115  EOS[1] 1E 0A 22 0C 3A                                      H size of a scan mode
+116  EOS[1] 1E 08 22 07 0A                                      H position of a scan mode
+117  EOS[1] 1E 0B 22 0E 00                                      V size of a scan mode
+118  EOS[1] 1E 09 22 06 DB                                      V position of a scan mode
+119  EOS[1] 1E 0A 23 0C 3A                                      H size of a scan mode
+120  EOS[1] 1E 08 23 07 0A                                      H position of a scan mode
+121  EOS[1] 1E 0B 23 0E 00                                      V size of a scan mode
+122  EOS[1] 1E 09 23 06 DB                                      V position of a scan mode
+123  EOS[1] 1E 0A 30 0C 3C                                      H size of a scan mode
+124  EOS[1] 1E 08 30 07 32                                      H position of a scan mode
+125  EOS[1] 1E 0B 30 0E 00                                      V size of a scan mode
+126  EOS[1] 1E 09 30 06 DB                                      V position of a scan mode
+127  EOS[1] 1E 0A 31 0C 3C                                      H size of a scan mode
+128  EOS[1] 1E 08 31 07 32                                      H position of a scan mode
+129  EOS[1] 1E 0B 31 0E 00                                      V size of a scan mode
+130  EOS[1] 1E 09 31 06 DB                                      V position of a scan mode
+131  EOS[1] 1E 0A 32 0C 3C                                      H size of a scan mode
+132  EOS[1] 1E 08 32 07 32                                      H position of a scan mode
+133  EOS[1] 1E 0B 32 0E 00                                      V size of a scan mode
+134  EOS[1] 1E 09 32 06 DB                                      V position of a scan mode
+135  EOS[1] 1E 0A 33 0C 3C                                      H size of a scan mode
+136  EOS[1] 1E 08 33 07 32                                      H position of a scan mode
+137  EOS[1] 1E 0B 33 0E 00                                      V size of a scan mode
+138  EOS[1] 1E 09 33 06 DB                                      V position of a scan mode
+139  EOS[1] 1E 0A 40 0C 30                                      H size of a scan mode
+140  EOS[1] 1E 08 40 07 3E                                      H position of a scan mode
+141  EOS[1] 1E 0B 40 0E 00                                      V size of a scan mode
+142  EOS[1] 1E 09 40 06 DB                                      V position of a scan mode
+143  EOS[1] 1E 0A 41 0C 30                                      H size of a scan mode
+144  EOS[1] 1E 08 41 07 3E                                      H position of a scan mode
+145  EOS[1] 1E 0B 41 0E 00                                      V size of a scan mode
+146  EOS[1] 1E 09 41 06 DB                                      V position of a scan mode
+147  EOS[1] 1E 0A 42 0C 30                                      H size of a scan mode
+148  EOS[1] 1E 08 42 07 3E                                      H position of a scan mode
+149  EOS[1] 1E 0B 42 0E 00                                      V size of a scan mode
+150  EOS[1] 1E 09 42 06 DB                                      V position of a scan mode
+151  EOS[1] 1E 0A 43 0C 30                                      H size of a scan mode
+152  EOS[1] 1E 08 43 07 3E                                      H position of a scan mode
+153  EOS[1] 1E 0B 43 0E 00                                      V size of a scan mode
+154  EOS[1] 1E 09 43 06 DB                                      V position of a scan mode
+155  EOS[1] 1E 0A 50 0C 3C                                      H size of a scan mode
+156  EOS[1] 1E 08 50 07 32                                      H position of a scan mode
+157  EOS[1] 1E 0B 50 0E 00                                      V size of a scan mode
+158  EOS[1] 1E 09 50 06 DB                                      V position of a scan mode
+159  EOS[1] 1E 0A 51 0C 3C                                      H size of a scan mode
+160  EOS[1] 1E 08 51 07 32                                      H position of a scan mode
+161  EOS[1] 1E 0B 51 0E 00                                      V size of a scan mode
+162  EOS[1] 1E 09 51 06 DB                                      V position of a scan mode
+163  EOS[1] 1E 0A 52 0C 3C                                      H size of a scan mode
+164  EOS[1] 1E 08 52 07 32                                      H position of a scan mode
+165  EOS[1] 1E 0B 52 0E 00                                      V size of a scan mode
+166  EOS[1] 1E 09 52 06 DB                                      V position of a scan mode
+167  EOS[1] 1E 0A 53 0C 3C                                      H size of a scan mode
+168  EOS[1] 1E 08 53 07 32                                      H position of a scan mode
+169  EOS[1] 1E 0B 53 0E 00                                      V size of a scan mode
+170  EOS[1] 1E 09 53 06 DB                                      V position of a scan mode
+171  EOS[1] 1E 02 00 8B                                         H gain for a magnification range
+172  EOS[1] 1E 00 00 84                                         H offset for a magnification range
+173  EOS[1] 1E 03 00 7B                                         V gain for a magnification range
+174  EOS[1] 1E 01 00 78                                         V offset for a magnification range
+175  EOS[1] 1E 02 01 57                                         H gain for a magnification range
+176  EOS[1] 1E 00 01 84                                         H offset for a magnification range
+177  EOS[1] 1E 03 01 48                                         V gain for a magnification range
+178  EOS[1] 1E 01 01 78                                         V offset for a magnification range
+179  EOS[1] 1E 02 02 60                                         H gain for a magnification range
+180  EOS[1] 1E 00 02 84                                         H offset for a magnification range
+181  EOS[1] 1E 03 02 52                                         V gain for a magnification range
+182  EOS[1] 1E 01 02 78                                         V offset for a magnification range
+183  EOS[1] 1E 02 03 42                                         H gain for a magnification range
+184  EOS[1] 1E 00 03 84                                         H offset for a magnification range
+185  EOS[1] 1E 03 03 38                                         V gain for a magnification range
+186  EOS[1] 1E 01 03 78                                         V offset for a magnification range
+187  C4 00 00 00 04 00 > 4 bytes                                read vacuum value
+188  C4 00 00 00 04 00 > 4 bytes                                read vacuum value
+189  CE 03 00 00 04 00 > 4 bytes                                read external scan on/off
+190  C8 37 00 00 04 00 > 4 bytes                                read wobbler
+191  C3 00 00 00 02 00 < 08 00                                  freeze switch
+192  C3 00 00 00 02 00 < 07 00                                  picture switch, port 218
+193  C3 00 00 00 02 00 < 06 01                                  picture switch, port 218
+194  C3 00 00 00 02 00 < 06 01                                  picture switch, port 218
+195  EOS[0] 56 00                                               freeze off/on, meaning for the boards not known
+196  C2 01 00 00 00 00                                          running (0) or frozen (1) picture
+197  PRD[0] 70 31                                               photo and text (PRD)
+198  C3 00 00 00 04 00 < 01 00 00 00                            photo text
+199  C2 00 00 00 01 00                                          set scan mode (last byte)
+200  C8 82 00 00 04 00 > 4 bytes                                read signal
+201  C8 82 00 00 04 00 > 4 bytes                                read signal
+202  EOS[1] 51 03                                               backscatter filter and gain
+203  EOS[1] 4B 01                                               scan mode
+204  C8 82 00 00 04 00 > 4 bytes                                read signal
+205  C8 82 00 00 04 00 > 4 bytes                                read signal
+206  C8 82 00 00 04 00 > 4 bytes                                read signal
+207  E0 00 00 00 00 00 00 00 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 06 06 07 07 ... (65536 bytes) load brightness look-up table
+208  E0 00 01 00 00 00 00 00 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 06 06 07 07 ... (65536 bytes) load brightness look-up table
+209  C3 00 00 00 02 00 < 07 01                                  picture switch, port 218
+210  C3 00 00 00 02 00 < 07 00                                  picture switch, port 218
+211  C3 00 00 00 02 00 < 07 01                                  picture switch, port 218
+212  C3 00 00 00 02 00 < 08 00                                  freeze switch
+213  EOS[1] 5C 01                                               picture polarity
+214  EOS[1] 4F 00                                               signal
+215  HT[1] 69 00                                                detector collector voltage
+216  EOS[1] 08 00 0F FF                                         spot size (condenser CL1)
+217  C8 82 00 00 04 00 > 4 bytes                                read signal
+218  C8 82 00 00 04 00 > 4 bytes                                read signal
+219  C8 82 00 00 04 00 > 4 bytes                                read signal
+220  EOS[1] 15 00 08 00                                         contrast (detector voltage)
+221  C8 82 00 00 04 00 > 4 bytes                                read signal
+222  C8 82 00 00 04 00 > 4 bytes                                read signal
+223  EOS[1] 16 00 08 00                                         brightness
+224  EOS[0] 1D 00                                               working distance correction
+225  C2 02 00 00 00 00                                          exposure meter
+226  E0 00 00 00 00 00 00 00 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 06 06 07 07 ... (65536 bytes) load brightness look-up table
+227  E0 00 01 00 00 00 00 00 00 00 < 00 00 01 01 02 02 03 03 04 04 05 05 06 06 07 07 ... (65536 bytes) load brightness look-up table
+228  AUTO[0] 55 00                                              automatic-function options
+229  AUTO[0] 1B 00                                              auto contrast and brightness target
+230  C3 00 00 00 07 00 < 01 01 30 30 30 30 00                   photo text
+231  PRD[0] 70 60 30 30 30 30                                   photo and text (PRD)
+232  C3 00 00 00 0C 00 < 01 03 31 39 2F 4A 41 4E 2F 30 35 00    photo text
+233  PRD[0] 70 62 31 39 2F 4A 41 4E 2F 30 35                    photo and text (PRD)
+234  PRD[0] 70 50 1F 00                                         photo and text (PRD)
+235  C3 00 00 00 02 00 < 04 00                                  clear text
+236  PRD[0] 70 38                                               photo and text (PRD)
+237  HT[1] 1F 01 00 00 00 78 00 BE                              gun bias table entry
+238  HT[1] 1F 01 00 05 00 69 00 92                              gun bias table entry
+239  HT[1] 1F 01 00 0A 00 4D 00 A3                              gun bias table entry
+240  HT[1] 1F 01 00 0F 00 3C 00 A3                              gun bias table entry
+241  HT[1] 1F 01 00 14 00 1D 00 B9                              gun bias table entry
+242  HT[1] 1F 01 00 19 00 05 00 B1                              gun bias table entry
+243  HT[1] 1F 01 00 1B 00 00 00 75                              gun bias table entry
+244  HT[1] 1F 01 00 20 00 00 00 5F                              gun bias table entry
+245  HT[1] 1F 01 00 25 00 00 00 52                              gun bias table entry
+246  HT[1] 1F 01 00 2A 00 00 00 41                              gun bias table entry
+247  HT[1] 1F 01 00 2F 00 00 00 2B                              gun bias table entry
+248  EOS[1] 1F 06 00 00 08 00 08 00                             stigmator table entry
+249  EOS[1] 1F 06 00 01 08 24 08 00                             stigmator table entry
+250  EOS[1] 1F 06 00 02 08 00 08 00                             stigmator table entry
+251  EOS[1] 1F 06 00 03 08 00 08 00                             stigmator table entry
+252  EOS[1] 1F 06 00 04 08 00 08 00                             stigmator table entry
+253  EOS[1] 1F 06 00 05 08 00 08 00                             stigmator table entry
+254  EOS[1] 1F 06 00 06 08 00 08 00                             stigmator table entry
+255  EOS[1] 1F 06 00 10 08 00 08 00                             stigmator table entry
+256  EOS[1] 1F 06 00 11 08 00 08 00                             stigmator table entry
+257  EOS[1] 1F 06 00 12 08 00 08 00                             stigmator table entry
+258  EOS[1] 1F 06 00 13 08 00 08 00                             stigmator table entry
+259  EOS[1] 1F 06 00 14 08 00 08 00                             stigmator table entry
+260  EOS[1] 1F 06 00 15 08 00 08 00                             stigmator table entry
+261  EOS[1] 1F 06 00 16 08 00 08 00                             stigmator table entry
+262  EOS[1] 1F 06 00 20 08 00 08 00                             stigmator table entry
+263  EOS[1] 1F 06 00 21 08 00 08 00                             stigmator table entry
+264  EOS[1] 1F 06 00 22 08 00 08 00                             stigmator table entry
+265  EOS[1] 1F 06 00 23 08 00 08 00                             stigmator table entry
+266  EOS[1] 1F 06 00 24 08 00 08 00                             stigmator table entry
+267  EOS[1] 1F 06 00 25 08 00 08 00                             stigmator table entry
+268  EOS[1] 1F 06 00 26 08 00 08 00                             stigmator table entry
+269  EOS[1] 1F 06 00 30 08 00 08 00                             stigmator table entry
+270  EOS[1] 1F 06 00 31 08 00 08 00                             stigmator table entry
+271  EOS[1] 1F 06 00 32 08 00 08 00                             stigmator table entry
+272  EOS[1] 1F 06 00 33 08 00 08 00                             stigmator table entry
+273  EOS[1] 1F 06 00 34 08 00 08 00                             stigmator table entry
+274  EOS[1] 1F 06 00 35 08 00 08 00                             stigmator table entry
+275  EOS[1] 1F 06 00 36 08 00 08 00                             stigmator table entry
+276  EOS[1] 1F 06 00 40 08 00 08 00                             stigmator table entry
+277  EOS[1] 1F 06 00 41 08 00 08 00                             stigmator table entry
+278  EOS[1] 1F 06 00 42 08 00 08 00                             stigmator table entry
+279  EOS[1] 1F 06 00 43 08 00 08 00                             stigmator table entry
+280  EOS[1] 1F 06 00 44 08 00 08 00                             stigmator table entry
+281  EOS[1] 1F 06 00 45 08 00 08 00                             stigmator table entry
+282  EOS[1] 1F 06 00 46 08 00 08 00                             stigmator table entry
+283  EOS[1] 1F 06 00 50 08 00 08 00                             stigmator table entry
+284  EOS[1] 1F 06 00 51 08 00 08 00                             stigmator table entry
+285  EOS[1] 1F 06 00 52 08 00 08 00                             stigmator table entry
+286  EOS[1] 1F 06 00 53 08 00 08 00                             stigmator table entry
+287  EOS[1] 1F 06 00 54 08 00 08 00                             stigmator table entry
+288  EOS[1] 1F 06 00 55 08 00 08 00                             stigmator table entry
+289  EOS[1] 1F 06 00 56 08 00 08 00                             stigmator table entry
+290  EOS[1] 1F 06 00 60 08 00 08 00                             stigmator table entry
+291  EOS[1] 1F 06 00 61 08 00 08 00                             stigmator table entry
+292  EOS[1] 1F 06 00 62 08 00 08 00                             stigmator table entry
+293  EOS[1] 1F 06 00 63 08 00 08 00                             stigmator table entry
+294  EOS[1] 1F 06 00 64 08 00 08 00                             stigmator table entry
+295  EOS[1] 1F 06 00 65 08 00 08 00                             stigmator table entry
+296  EOS[1] 1F 06 00 66 08 00 08 00                             stigmator table entry
+297  EOS[1] 1F 06 00 70 08 00 08 00                             stigmator table entry
+298  EOS[1] 1F 06 00 71 08 00 08 00                             stigmator table entry
+299  EOS[1] 1F 06 00 72 08 00 08 00                             stigmator table entry
+300  EOS[1] 1F 06 00 73 08 00 08 00                             stigmator table entry
+301  EOS[1] 1F 06 00 74 08 00 08 00                             stigmator table entry
+302  EOS[1] 1F 06 00 75 08 00 08 00                             stigmator table entry
+303  EOS[1] 1F 06 00 76 08 00 08 00                             stigmator table entry
+304  EOS[1] 1F 03 00 00 00 80 00 80                             focus coil alignment table entry
+305  EOS[1] 1F 03 00 01 00 80 00 80                             focus coil alignment table entry
+306  EOS[1] 1F 03 00 02 00 80 00 80                             focus coil alignment table entry
+307  EOS[1] 1F 03 00 10 00 80 00 80                             focus coil alignment table entry
+308  EOS[1] 1F 03 00 11 00 80 00 80                             focus coil alignment table entry
+309  EOS[1] 1F 03 00 12 00 80 00 80                             focus coil alignment table entry
+310  EOS[1] 1F 03 00 20 00 80 00 80                             focus coil alignment table entry
+311  EOS[1] 1F 03 00 21 00 80 00 80                             focus coil alignment table entry
+312  EOS[1] 1F 03 00 22 00 80 00 80                             focus coil alignment table entry
+313  C7 00 00 00 12 00 > 18 bytes                               read LBG gun status
+314  C6 10 00 00 04 00 > 4 bytes                                read HT on/off
+315  HT[1] 01 00                                                FILAMENT setting
+316  EOS[1] 04 80                                               gun tilt X
+317  EOS[1] 06 80                                               gun tilt Y
+318  EOS[1] 05 80                                               gun shift X
+319  EOS[1] 07 80                                               gun shift Y
+320  EOS[1] 09 00 0F D5                                         focus (objective)
+321  EOS[1] 09 01 00 00                                         focus (objective)
+322  EOS[1] 4A 00                                               dynamic focus off/on
+323  EOS[0] 0C 00                                               dynamic focus amount
+324  EOS[1] 10 00 08 00                                         fast focus coil
+325  EOS[1] 14 00 0F FF 08 00 08 00 0F FF                       scan rotation and tilt correction
+326  EOS[1] 14 00 0F FF 08 00 08 00 0F FF                       scan rotation and tilt correction
+327  EOS[1] 0D 09                                               magnification code
+328  EOS[1] 0E 00 00 00                                         image shift X
+329  EOS[1] 0F 00 00 00                                         image shift Y
+330  AUTO[0] 55 00                                              automatic-function options
+331  HT[1] 00 00                                                kV code
+332  AUTO[0] 55 00                                              automatic-function options
+333  EOS[1] 0A 00 08 00                                         stigmator X
+334  EOS[1] 0B 00 08 00                                         stigmator Y
+335  AUTO[0] 6A 00                                              type of automatic gun alignment
+336  C7 00 00 00 12 00 > 18 bytes                               read LBG gun status
+337  FIS[0] 6F 20                                               ask version
+338  DE 00 00 00 18 00 > 24 bytes                               version of board (byte 1)
+339  AUTO[0] 6F 21                                              ask version
+340  DE 01 00 00 18 00 > 24 bytes                               version of board (byte 1)
+341  EOS[0] 6F 22                                               ask version
+342  DE 02 00 00 18 00 > 24 bytes                               version of board (byte 1)
+343  FF[0] 6F 23                                                ask version
+344  DE 03 00 00 18 00 > 24 bytes                               version of board (byte 1)
+345  HT[0] 6F 24                                                ask version
+346  DE 04 00 00 18 00 > 24 bytes                               version of board (byte 1)
+347  EVAC[0] 6F 25                                              ask version
+348  DE 05 00 00 18 00 > 24 bytes                               version of board (byte 1)
+349  PRD[0] 6F 30                                               ask version
+350  DE 06 00 00 18 00 > 24 bytes                               version of board (byte 1)
+351  LV[0] 6F 31                                                ask version
+352  DE 07 00 00 18 00 > 24 bytes                               version of board (byte 1)
+353  OPTION[0] 6F 32                                            ask version
+354  DE 08 00 00 18 00 > 24 bytes                               version of board (byte 1)
+355  LBG[0] 6F 33                                               ask version
+356  DE 09 00 00 18 00 > 24 bytes                               version of board (byte 1)
+returned 1 | message boxes: none

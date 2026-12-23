@@ -154,6 +154,8 @@ On Filipe's board CH5 and CH14 are empty. *[P]*
 
 There is no −15 V. *[S: 35]*
 
+**For measurements use TM1, TM3 or TM5 as 0 V.** TM2, TM4 and TM6 are the shield, the other way round from most boards. *[S: 35]* [All lugs](../../Hardware/grounding.md#which-lug-is-0-v-and-which-is-the-shield)
+
 ## Revisions
 
 | Revision | Date | Change that can be read |

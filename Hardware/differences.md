@@ -56,6 +56,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | Wires at BJ | 12: W203, W204 | 3: W189, W198, W312 | Sheet 3 |
 | TM1–TM2 on DH | 3: fitted | 39: crossed out | Unknown |
 | TM1–TM2 on CD and FH | 3: no wire | 18: link on CD. 43: two wires on FH | No wire, on both machines *[P]* |
+| TM1 and TM2 on CH | 18: TM1 guard, TM2 ground | 35: TM1 0 V, TM2 chassis | Sheet 35. [All lugs](grounding.md#which-lug-is-0-v-and-which-is-the-shield) |
 | ACU supply AC10 | 61: AT20 | 67, 74: AT8 | The two sockets are joined on the board *[S: 65]* |
 | BCX number | 61: PK02610 | 67: PK02620 | PK02620. PK02610 is the motor stage |
 | NP4 partner of BCX | 67, 68: PK02182 | 49: PK02183 | Depends on the machine |

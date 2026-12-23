@@ -43,6 +43,7 @@ Thickness in mm². Measure each with the mains plug out: well under 1 Ω.
 | W196, W200 | TM3 | CF chassis, CH chassis | 5.5 | Scan boards | Wavy edges *[I]* |
 | W317 again, W318 | NP TM2 | NP TM3, chassis | 1.25 | Image board | Noise |
 | links | TM1 | TM2 on CE, CF, CH, DH | 1.25 | Joins shield and 0 V on each board | Noise |
+| W14 | TM10 | Low vacuum box, earth stud G31 | not given | Second earth of the box, beside the earth wire in its mains cable W9 *[S: 58]* | The box still has the earth in W9 |
 
 **Bold:** missing on Filipe's machine in the photos of 2026-12-23.
 
@@ -59,6 +60,28 @@ Thickness in mm². Measure each with the mains plug out: well under 1 Ω.
 - FH TM1 and TM2, CD TM1 and TM2, DH TM3 and BJ TM3 have no wire on sheet 3.
 - **Links on CD and FH that sheet 3 does not have.** Sheet 18 draws a link from TM1 to TM2 for CD, and sheet 43 two twisted wires from TM1 to TM2 for FH. They would join shield and 0 V on these boards. Neither machine has them: the screw posts that can be seen are empty. Leave it so. *[S: 3, 18, 43; P]*
 - **CD TM3 (0 V) on terminus' machine carries two thick green wires that no sheet shows.** They run down past the image board, and their other ends cannot be seen. On Filipe's board TM3 is empty, as on sheet 3. The image boards of the two machines differ, so this need not be a missing wire. *[S: 3, 19; P; reason I]*
+
+## Which lug is 0 V, and which is the shield
+
+For the black lead of the meter use a 0 V lug, not a shield lug. **The numbers do not mean the same on every board: on CH, TM1 is 0 V and TM2 is the shield, the reverse of CE, CF, DH and FH.**
+
+| Board | 0 V | Shield and chassis |
+|---|---|---|
+| CE | TM2 (reference and sense resistors), TM3 (supplies and logic) | TM1 |
+| CF | TM2, TM3 | TM1, TM4, TM5 |
+| **CH** | **TM1**, TM3, TM5 | **TM2**, TM4, TM6 |
+| DH | TM2, TM3, TM5, TM7, TM9 | TM1, TM4, TM6, TM8, TM10 |
+| CD | TM1, TM3, TM11, TM12 digital. TM6, TM7 analogue | TM2 |
+| FH | TM2, TM4, TM5 | TM1, TM3, TM6 |
+| BJ | TM1 analogue. TM2 for the +5 V side | TM3 |
+| BH | TM1 | |
+| FP | TM1 analogue. TM2, TM3 digital | |
+| NP (Filipe) | TM2 analogue. TM3 digital. TM1 is the +5 V terminal, not a lug | |
+
+*[S: 13, 17, 19, 21, 22, 28, 31, 32, 35, 40, 45, 53, 60]*
+
+- **Two labels are misleading.** Sheet 31 prints "GRD" at CE TM2, but its wiring is 0 V. Sheet 18 calls CH TM1 the guard and TM2 the ground, but sheet 35, the drawing of the board itself, has it the other way.
+- With the TM1 to TM2 link fitted, both lugs of CE, CF, CH and DH are joined, so either one works. Without the link only the 0 V lug does.
 
 ## Test points that are only ground
 

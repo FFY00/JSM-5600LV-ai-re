@@ -25,6 +25,7 @@ These were tagged "needs a measurement" by their own page, but another area sett
 | **Does EVAC clear the vent inhibit any other way?** — *ACU* | EVAC firmware settles it: only `7400` and a restart (`F: 0B4C, 6EA8`), in V2.01 and in V2.07's readable half. A firmware fact, not a measurement. | Nothing, bar the unreadable half of the V2.07 dump |
 | **Do A0–A11 carry the scan line, A12–A14 the bank?** — *NP U33/U35/U55/U63* | Sheet 51 (PK02183, Filipe's own board) draws it: counters `V0–V11` → ROM `A0–A11`, and `MD0–MD2` → `A12–A14` (bank/mode), `PH_MOD` → the paired ROMs. The bank/line split inferred from the dumps is on the drawing. | The logic-probe check becomes a double-check, not the only path. Which GAL drives `MD0–2`, and the `U50`→display-DAC text path, are the parts the drawing does **not** show |
 | **Which way do X and Y, A and B name the image axes?** — *EOS* | *V50-AUTO* already settled, from the programs, that the X/Y and stigmator/gun **names** match EOS and the drawings. The axis identity is fixed. | Only the on-screen **sign** (needs a beam, so HT) |
+| **Does the filament stay hot after HT OFF?** — *HT* | **By the drawings, no.** The filament pair `TR1`/`TR3` (plugged into `BH10`) takes its a.c. base drive from the **detector** transformer `T2`'s windings (in on `BH11`), and the clock `U2` is held in reset without HT (`RY3`). So with HT off, or the detector supply off, the filament gets no power; the command alone sets only the DC at `TP6`. The earlier "self-oscillating, stays hot" reading was **wrong**. | **By the drawings, not measured.** Confirm `LD2`/`LD3`/`TP4` fall at HT OFF on the bench; until then treat the filament as possibly still live |
 | **Is a motor stage attached, and is it XYZ?** — *STAGE* | The desk holds boards **EF and EH** (`Documents/README`), and EH (PP02147-1) carries an **HCTL-2000** quadrature motor decoder (`sem-ffy00-parts.md`); with EH's link wired Z the firmware's stage-type table gives `C` = `2` (XYZ). So the **controller is present and set up for XYZ**. | This does **not** show a stage is on the **column now** — one look by Filipe settles that |
 | **Is an airlock fitted?** — *EVAC* | The 2026 photo `fh-fh11.jpg` shows the FH11/airlock-area connectors empty, matching the 2022 video. | A power-off look at FH11 confirms it |
 | **Does the PC send kV before the first HT ON?** — *HT V1.18* | For software 5.26 the start-up list sends kV, filament 0 and unblank but no HT ON (`pc-to-hardware`), and `virtual-sem` can reproduce it. | Only the software version that matches FIS **V1.32**, which the project does not have (see *acquire*) |
@@ -50,6 +51,8 @@ Ordered so the **vacuum repair comes first** (that is the machine's actual fault
 
 ### Stage A — power off, mains unplugged (safe; several are prerequisites)
 
+> **⚠ Pull the mains plug — switching off is not enough.** The LV power box (sheet 58, `PK02210`) takes its mains from the LV-PS board's `TM1` (sheet 1), **ahead of the 30 A main breaker `NB1`**, and it has its own 15 A breaker (also marked `NB1`). So the LV box feed, and the box's own input terminals, stay live with either breaker off. **Unplug the machine at the wall before any power-off work.**
+
 | Check | Settles / helps | Tool |
 |---|---|---|
 | **Refit the three desk ground wires** (W189 BJ-TM2, W188 CE-TM2, W254 CE-TM3) and verify the two column shock wires (W184/W185, TM10→TM9, well under 1 Ω) | Prerequisite and shock protection for all powered work | Multimeter (continuity) |
@@ -72,26 +75,26 @@ Vacuum diagnosis first, then the analogue baselines and the logic/timing checks.
 | **One RS485 bus recording from power-on** (NM6 pins 2–3, 9600 8N1) | **High leverage** — bus start order, what 5.26 sends, kV-before-HT, LV-request handling, `F9` rate, auto-function timing, EVAC state messages. Much is also *runnable here* | RS485 adapter + laptop |
 | **Supply rails** (AA): ±15, ±48, ±6, ±5, ±20, ±10, +43, +24 V at the regulator output plugs, each against its 0 V earth lug | Confirms the power supply before trusting any other reading | Multimeter |
 | **CE lens baselines** `TP3`, `TP4`, `TP16` at a few kV settings (the lenses follow the kV **request**, present without HT) | The most-asked EOS/CE baseline | Multimeter |
-| **Scan and image logic (scope / logic probe):** NP line-table pins on U33/U35/U55/U63 while changing scan (bank + line); CH count-to-4000 (U40-1), steps per line (CH8-9 vs CH8-8), S1 positions (TP9), SCAN12 (U48-6, TP10); NP TV timing (V29-16 = 15.75 kHz), V46 scan marks, the memory write pulse; scan length (U38-5); U65 timer (TP11/TP13) | ~20 scan / image-memory / timing questions, in one or two sessions | Oscilloscope + logic probe |
+| **Scan and image logic (scope / logic probe):** NP line-table pins on U33/U35/U55/U63 while changing scan (bank + line); CH count-to-4000 (U40-1), steps per line (CH8-9 vs CH8-8), H-SYNC width (CH8-8 low, ~10 µs?) and the U30-1 ramp start (~3.5–4 V), S1 positions (TP9), SCAN12 (U48-6, TP10); NP TV timing (V29-16 = 15.75 kHz), V46 scan marks, the memory write pulse; scan length (U38-5); U65 timer (TP11/TP13) | ~20 scan / image-memory / timing questions, in one or two sessions | Oscilloscope + logic probe |
 | **Stage:** send `C` (expect `2`); time a slow and a fast Z move; limit switches by hand | Stage type, clock/speed, limit-switch behaviour | Serial terminal + stopwatch |
 | **Operation panel (OKB):** joystick and knob codes, and the panel's expected voltages | The 8 OKB questions | Serial terminal + multimeter |
 | **Video / Z sensor:** DH output levels `TP12/13/16/17`; CD `TP3` (Z sensor) against the `3Fxx` bus value | Video chain and Z-sensor questions | Multimeter / scope |
 
 ### Stage C — HT on (only after the ground wires are fitted and pump-down works)
 
-> **⚠ Up to 30 kV. BJ board, its LEDs and the RS485 bus only — never the oil tank, its cables, the gun or the BH board, and never reach in. These test points show what is requested; they never prove the high voltage is off.** Do HT work only once the vacuum is healthy and the grounds are back.
+> **⚠ Up to 30 kV. BJ board, its LEDs and the RS485 bus only — never the oil tank, its cables, the gun or the BH board, and never reach in. These test points show what is requested; they never prove the high voltage is off.** Do HT work only once the vacuum is healthy and the grounds are back. **Always wait at least 3 s after lowering the filament command before HT OFF or VENT.**
 
 | Check | Settles / helps | Tool |
 |---|---|---|
 | **BJ `TP1`–`TP7` at 5, 15 and 30 kV** (TP1 is also readable with HT off); do the bias motors reach position within the 2 s a kV change takes (TP5/TP2 still moving after 2 s?); does the filament monitor light `LD3` at low settings; load current `TP7` | The HT baseline — the most useful HT record | Multimeter, BJ board only |
 | **Confirm CE `TP3/TP4/TP16`** at kV if not already captured in Stage B | Lens-current baseline under HT | Multimeter |
 | **EOS demagnetise ramp** — focus after a kV change, with and without it (`3E01`); and which way X/Y move the image | EOS ramp and axis-sign questions | Watch the screen |
-| **Filament-stays-hot fault** — *observe only*: whether `LD3`/`TP4` stay up after HT OFF | The latched-filament fault | Multimeter. **Do not provoke it with a filament you want to keep** |
+| **Does the filament go cold at HT OFF?** — *observe only*: watch whether `LD2` (BH), `LD3` and `TP4` fall after HT OFF. **By the drawings it should** — `U2` is held in reset without HT, and the detector transformer `T2` that drives the filament pair stops switching — **but this is by the drawings, not measured; until you have seen them fall, treat the filament as possibly still live.** `LD2` lit = filament current flowing; `LD2` dark only means under ~0.4 A, not proven off | Whether the filament really loses power at HT OFF | Multimeter / eyes, BJ side only |
 
 ### Leave these alone (unsafe — not in the plan)
 
 - **FP1 plug off while powered** — the needle motor then runs with no cut-off. Check the end stops or slip clutch on VV6 by eye instead.
-- **Provoking the filament-stays-hot fault** with a filament you want to keep.
+- **Deliberately trying to latch the filament on after HT OFF** with a filament you want to keep — by the drawings it should lose power at HT OFF, but that is unmeasured, so do not force it to find out.
 - **Testing the fast-vacuum-loss case (finding 5) with HT on** — log `TP3` during a normal vent instead.
 - **Sending raw messages on a running microscope** (e.g. the `63 80` valve command, or anything from the bus tables) — `4001` switches on 30 kV, and a wrong bias or filament value can destroy the filament.
 - **Anything on the oil tank, gun, BH board or HV points, or the low-collector `R102` check** — only someone equipped for HV, with the machine isolated and discharged.
@@ -123,7 +126,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 
 | Question | How to settle it |
 |---|---|
-| Which PC software belongs to V1.32? **Not 5.26 and not [4.04](../../../Software/4.04/README.md)** (2000): with both, no message reaches the boards *[tested in an [emulator](../../../Communication/pc-to-hardware/listings/start-4.04-with-fis.txt)]*. Probably an older one *[I]* | Look in its SEM32.DLL for commands C0 (used by V1.32) or FA (not known to V1.32) |
+| Which PC software belongs to V1.32? **Not 5.26 and not [4.04](Software/4.04/README.md)** (2000): with both, no message reaches the boards *[tested in an [emulator](Communication/pc-to-hardware/listings/start-4.04-with-fis.txt)]*. Probably an older one *[I]* | Look in its SEM32.DLL for commands C0 (used by V1.32) or FA (not known to V1.32) |
 
 **pc-to-hardware** — `Communication/pc-to-hardware`
 
@@ -144,13 +147,13 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 | Question | How to settle it |
 |---|---|
 | What is in the 28-pin chip and the GALs of EH, and what is hidden under EH? | Read the chips, photograph the boards apart |
-| What is in IC5 at 11E0? A 7, 8 or 10 there would [change the program](6-reference.md#stage-types-the-program-knows) | Read IC5 |
+| What is in IC5 at 11E0? A 7, 8 or 10 there would [change the program](Boards/EF-motor-stage/STAGE-JV4.01/6-reference.md#stage-types-the-program-knows) | Read IC5 |
 
 **EVAC-V2.01** — `Boards/FH-vacuum/EVAC-V2.01`
 
 | Question | How to settle it |
 |---|---|
-| Does V2.07 use the S2 switches and fault 37 the same way? | A good dump of Filipe's U16. Both existing dumps miss half of the program ([details](../README.md)) |
+| Does V2.07 use the S2 switches and fault 37 the same way? | A good dump of Filipe's U16. Both existing dumps miss half of the program ([details](Boards/FH-vacuum/README.md)) |
 
 **LV-V1.07** — `Boards/FP-low-vacuum/LV-V1.07`
 
@@ -195,13 +198,13 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 
 | Question | How to settle it |
 |---|---|
-| Is that unit still in use? | If not, S1-3 can be OFF. See [the check](3-troubleshooting.md#vent-is-refused) |
+| Is that unit still in use? | If not, S1-3 can be OFF. See [the check](Boards/AT-accessories/ACU-V1.08/3-troubleshooting.md#vent-is-refused) |
 | What does the DMASW line switch exactly? The drawing (PK02631) is not in the PDF. By the older JSM-5800 circuit, high = specimen to the meter | Find board DA, or check AT19 pin 3 while the cup moves |
 | Which way do the BCX axes and positions move on screen? | Needs the BCX option. Send 7230 and look |
 | Are the scan voltages at CH4, CH5 and the D-sub sockets as calculated? | Measure TP4 and TP3 with an oscilloscope while a device scans a full picture |
 | Does PCD pin 3 show the real position of the cup? | Needs the PCD drawing PK02222, or a measurement |
 | Which other chips and values does an AT board of a newer revision have? | Only PK02591 is drawn |
-| Was the handwritten scan amplifier (R100–R102) fitted? | Not visible on the component side in the photo. [Measure U2 pin 9 to 11](1-hardware.md#handwritten-changes-on-the-drawing), or look at the back |
+| Was the handwritten scan amplifier (R100–R102) fitted? | Not visible on the component side in the photo. [Measure U2 pin 9 to 11](Boards/AT-accessories/ACU-V1.08/1-hardware.md#handwritten-changes-on-the-drawing), or look at the back |
 | What unit is connected through AT16 on the terminus machine? | Follow the cable to the round plugs VS1 to VS4. Shorting plugs V-1 and V-2 there mean nothing is connected |
 | Is the video cable to AT13 missing, or only unplugged for the photo? | Look for a loose cable from DH11 on the video board |
 
@@ -209,24 +212,25 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 
 | Question | How to settle it |
 |---|---|
-| Are the [calculated values for TP1 to TP7](../HT-V1.21/5-expected-voltages.md) right? | Record them on a healthy machine at a few kV settings, on the BJ board only |
+| Are the [calculated values for TP1 to TP7](Boards/BJ-high-voltage/HT-V1.21/5-expected-voltages.md) right? | Record them on a healthy machine at a few kV settings, on the BJ board only |
 | Does the filament monitor work at low filament settings? | Note the setting at which LD3 lights |
 | Do the bias motors reach their position in the 2 s a kV change takes? | On BJ, watch whether TP5 and TP2 still move 2 s after a kV change |
-| Does the filament really stay heated after the fault? | See whether LD3 on BJ stays lit after HT OFF, if it is visible without removing a cover. **Do not provoke the fault with a filament you want to keep** |
+| Does the filament lose power at HT OFF, as the drawings say? | See whether `LD2` (BH) and `LD3` (BJ) go out after HT OFF, if visible without removing a cover. By the drawings the filament needs HT READY, HT ON and detector ON, so it should; this is unmeasured. **Do not force a latch with a filament you want to keep** |
 
 **HT-V1.21** — `Boards/BJ-high-voltage/HT-V1.21`
 
 | Question | How to settle it |
 |---|---|
-| Does the filament really stay heated after the fault? | Compare LD3 or TP4 on BJ, as in [the fault's section](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). **Do not provoke the fault for this with a filament you want to keep** |
+| Does the filament lose power at HT OFF, as the drawings say? | Watch `LD2` (BH), `LD3`/`TP4` (BJ) fall at HT OFF; see [the fault's section](Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). By the drawings the filament pair is driven by the detector transformer T2 and gated by HT READY + HT ON + detector ON, so it should go cold; **by the drawings, not measured.** Do not force a latch with a filament you want to keep |
 | Does the low collector setting do anything on this machine? | With the machine isolated and discharged by someone equipped for it, see whether R102 is fitted on BH. Without that, compare images at low kV with both settings |
 | Is overcurrent protection enabled? | Look in `semmgr.ini`, section `[HT]`, for `OVERCURRENT`. Missing or `ON` means enabled *[D]* |
+| A broken filament may not read open | `R201`/`R202` (82 Ω each, sheet 11) sit in series across the filament contacts, so a broken filament measured while still connected reads about 164 Ω, not open. Disconnect the filament to test it on its own *[S: 11]* |
 
 **EOS-V1.23** — `Boards/CD-electron-optics/EOS-V1.23`
 
 | Question | How to settle it |
 |---|---|
-| Are the [calculated test point voltages](../EOS-V1.34/6-formulas-and-voltages.md) right? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. This is the most useful baseline |
+| Are the [calculated test point voltages](Boards/CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md) right? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. This is the most useful baseline |
 | Does the ramp at each kV change really demagnetise the lenses? | Compare focus after a kV change with and without it (command 3E01 replaces the blanked ACC ramp with an objective ramp) |
 | What does lens board address 14 do? Commands 77D0 and 77D1 write it. The PC uses them for the emission pattern (EMP), a view for aligning a LaB6 gun *[D: SEM32 10011436, 100114F5]*. Neither drawing connects it | Look for a chip or wire on decoder output 14 on board CE |
 
@@ -234,8 +238,8 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 
 | Question | How to settle it |
 |---|---|
-| Are the [calculated test point voltages](6-formulas-and-voltages.md) right? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. **This is the most useful baseline** |
-| Does this machine's CH board have the EMP line (U49 bit 7, added in 2000)? **Almost certainly yes**, see [the photo](1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538) | R97 and the wires are not visible from the front. Look at the solder side around U44, U45 and U48 |
+| Are the [calculated test point voltages](Boards/CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md) right? | Record CE TP3, TP4 and TP16 at 5, 15 and 30 kV on a healthy machine. **This is the most useful baseline** |
+| Does this machine's CH board have the EMP line (U49 bit 7, added in 2000)? **Almost certainly yes**, see [the photo](Boards/CD-electron-optics/EOS-V1.34/1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538) | R97 and the wires are not visible from the front. Look at the solder side around U44, U45 and U48 |
 | What does lens board address 14 do? EOS writes it only for EMP, and EMP is only for LaB6 guns | The photo shows nothing added at U34 pin 10 on board CE. Look at the solder side. **Not important with a tungsten filament** |
 | Is DH latch bit 6 wired, for the LVSE detector? | The 1997 drawing shows nothing at U9 pin 18, and the photo shows no added wire. Look at the solder side of board DH |
 | Is an LVSE detector fitted? Its signal comes in at AUX, and **DH16 (AUX) had no cable** in the photo | Look for a cable marked for DH16, or for the detector on the column |
@@ -259,6 +263,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 
 | Question | How to settle it |
 |---|---|
+| **`[ASD] AFD=ON` with no stigmator table wrecks the stigmators and focus.** With auto-focus-and-stigmator enabled but no stigmator calibration table loaded, the routine drives the stigmators and focus to garbage and still reports success *[D]* | Keep `AFD=OFF` unless a stigmator table is loaded; check `[ASD]` in the PC's ini |
 | What are search curves on a healthy machine like? | Send 6E08 0001 after a good focus and keep the answer |
 | What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
 | **Which model does Filipe's PC name?** It decides whether gun alignment works | Open `sem.ini` in the Windows folder, section `[System]`, line `Type` |
@@ -270,6 +275,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 |---|---|
 | Does Filipe's board really count to about 4000? | Scope U40 pin 1 (the highest bit). It should go high halfway through every frame, in all scans |
 | Is it 16, 8, 4 and 2 steps per line? | Count the pulses on CH8 pin 9 (V_CLK) between two pulses on pin 8 (H-SYNC) |
+| Is H-SYNC about 10 µs long in SLOW1 and SLOW2? | Scope the low time on CH8 pin 8; `U30` pin 1 (the ramp) should start at about 3.5–4 V. Background in `Boards/CH-scan-generator/GALs/README.md` and `circuits.md` |
 | Are the S1 positions top, middle and bottom? | Measure TP9 (V-SCAN) with S1 at each setting and the beam off |
 | What does SCAN12 do to the picture? | Measure U48 pin 6 and TP10 (H-SCAN) with EMP off and on |
 
@@ -277,9 +283,9 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 
 | Question | How to settle it |
 |---|---|
-| What is the processor clock, and how fast is Z really? They decide whether Z can [move to and fro](3-troubleshooting.md#z-moves-to-and-fro-around-the-target) at the end of a move | Time a slow and a fast Z move. Read the crystals |
-| Are the [calculated speeds](2-operation.md#expected-speeds) right? | Watch the position while the stage runs far from everything |
-| Do the limit switches also stop the drive directly, without the program? The drawings and photos do not show it, see [limit switches](1-hardware.md#limit-switches) | [Test with a switch pressed by hand](3-troubleshooting.md#do-the-switches-also-work-without-the-program) |
+| What is the processor clock, and how fast is Z really? They decide whether Z can [move to and fro](Boards/EF-motor-stage/STAGE-JV4.01/3-troubleshooting.md#z-moves-to-and-fro-around-the-target) at the end of a move | Time a slow and a fast Z move. Read the crystals |
+| Are the [calculated speeds](Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md#expected-speeds) right? | Watch the position while the stage runs far from everything |
+| Do the limit switches also stop the drive directly, without the program? The drawings and photos do not show it, see [limit switches](Boards/EF-motor-stage/STAGE-JV4.01/1-hardware.md#limit-switches) | [Test with a switch pressed by hand](Boards/EF-motor-stage/STAGE-JV4.01/3-troubleshooting.md#do-the-switches-also-work-without-the-program) |
 
 **EVAC-V2.01** — `Boards/FH-vacuum/EVAC-V2.01`
 
@@ -297,8 +303,8 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 
 | Question | How to settle it |
 |---|---|
-| Does a second LV request happen in practice? Software 5.26 can repeat one, but sends no status request during the change ([details](../../../Communication/pc-to-hardware/3-running.md#low-vacuum-requests)). Both upset this board | Record RS485 while switching to LV. Look for 4402 from EVAC while the machine goes to, or is in, LV |
-| Are TP3 and TP2 as calculated? | Record both at several displayed pressures ([table](3-troubleshooting.md#baseline-to-record)) |
+| Does a second LV request happen in practice? Software 5.26 can repeat one, but sends no status request during the change ([details](Communication/pc-to-hardware/3-running.md#low-vacuum-requests)). Both upset this board | Record RS485 while switching to LV. Look for 4402 from EVAC while the machine goes to, or is in, LV |
+| Are TP3 and TP2 as calculated? | Record both at several displayed pressures ([table](Boards/FP-low-vacuum/LV-V1.04/3-troubleshooting.md#baseline-to-record)) |
 | How far is the ROM pressure table from the truth? | Compare the display with a reference gauge on the chamber |
 | Is TP1 set above 4.7 V? If not, high pressures with the 400 µm orifice trip the motor cut-off | Measure TP1 |
 | Does start-up sometimes miss the needle and drive it to 0? By calculation about 1 position in 8 can be missed | Note how long LD1 stays on at each power-on. About 35 s, with the needle not near 255, means a miss |
@@ -309,7 +315,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 | Question | How to settle it |
 |---|---|
 | Does it trip the lower cut-off on the way? | The same test. LD1 coming back on means yes |
-| Are TP3 and TP2 as calculated? | Record both at several pressures in manual ([table](3-troubleshooting.md#baseline-to-record)) |
+| Are TP3 and TP2 as calculated? | Record both at several pressures in manual ([table](Boards/FP-low-vacuum/LV-V1.07/3-troubleshooting.md#baseline-to-record)) |
 | Is TP1 set above 4.7 V? If not, high pressures with the 400 µm orifice trip the motor cut-off | Measure TP1 |
 | Does the needle really go to 0 at every power-on? | Open the needle, note TP2, restart, and look at TP2 and LD1. Expected: LD1 off in under a second, TP2 about 0.25 V. V1.04 would take 6 to 36 s and leave TP2 where it was |
 
@@ -333,7 +339,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 | 5 | Is the chip an H8/330, and what is on its label? |
 | 6 | Are the encoders electronic, and can they only pull low? |
 | 7 | Which bytes arrive when a second key is pressed while one is held? |
-| 8 | Are the [expected voltages](1-hardware.md#expected-voltages) right? |
+| 8 | Are the [expected voltages](Boards/HJ-operation-panel/OKB-V1.02/1-hardware.md#expected-voltages) right? |
 
 **FIS-V1.32** — `Boards/NM-image-processor/FIS-V1.32`
 
@@ -341,7 +347,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 |---|---|
 | Does the bus really start in this order, and stop without a board? | Record NM6 pins 2 and 3 with an RS485 adapter at 9600 baud, 8N1, during power-on |
 | Do a stopped bus and a running bus look different on LD1 and LD2? | Watch both LEDs in normal operation, then record what they do when the bus is down |
-| What drives port 150 bit 7? | On the newer NP board this bit is the signal CPUENA from the image logic *[S: 49]*. For this board, trace pin 17 of U22 and the data bus buffer next to it. See the [GAL notes](../GALs/README.md) |
+| What drives port 150 bit 7? | On the newer NP board this bit is the signal CPUENA from the image logic *[S: 49]*. For this board, trace pin 17 of U22 and the data bus buffer next to it. See the [GAL notes](Boards/NM-image-processor/GALs/README.md) |
 | Does the real SCSI chip also leave the program hanging after an abort? | Send a bus reset during a transfer from a test PC, then ask for the version |
 | What does the RS-232C connector NM2 do? | The program never uses it. Trace the USART (U12). The newer NP board has the same connector |
 
@@ -361,7 +367,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 |---|---|
 | Does the real bus behave like this? | Record NM6 pins 2 and 3 with an RS485 adapter at 9600 baud, 8N1, during power-on |
 | Does a SCSI bus reset free the real board too? | Break off a transfer from a test PC, reset the SCSI bus, then ask for the version |
-| Does the debug text really appear on NM2? | Set S1 switch 8 OFF with the power off, connect a serial adapter, switch on. See [debug text](3-troubleshooting.md#debug-text-on-nm2) |
+| Does the debug text really appear on NM2? | Set S1 switch 8 OFF with the power off, connect a serial adapter, switch on. See [debug text](Boards/NP-image-memory/FIS-V3.14/3-troubleshooting.md#debug-text-on-nm2) |
 
 **GALs** — `Boards/NP-image-memory/GALs`
 
@@ -389,7 +395,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 | Question | How to settle it |
 |---|---|
 | Does the table value start at DWA4? | With the power off this cannot be seen, because U32 is in between. In SCAN1, compare U36 pin 11 with DWA4 on U74 pin 18 at the start of a line: both should be high |
-| Are the lines that share a row averaged, skipped, or does the last one win? The manual says averaged, but on terminus' board a logic chip [looks like it skips](../GALs/README.md#live-picture-format-v35). The simulation keeps the last one | Compare the live and saved picture of a fine horizontal pattern in SCAN4 |
+| Are the lines that share a row averaged, skipped, or does the last one win? The manual says averaged, but on terminus' board a logic chip [looks like it skips](Boards/NP-image-memory/GALs/README.md#live-picture-format-v35). The simulation keeps the last one | Compare the live and saved picture of a fine horizontal pattern in SCAN4 |
 
 **U55** — `Boards/NP-image-memory/U55`
 
@@ -398,7 +404,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 | Is this the S pair of sheet 51? | Power off, continuity from U55 and U81 data pins to the inputs of U78–U80 and U85–U87 |
 | Do the top 4 bits reach GALs V15, V24 and V30? | Power off, continuity from U55 pins 16–19 towards the counters, and from the counters to pins 5–8 of those GALs |
 | Does anything get stored on FFFF lines? At the start of the line nothing: FFFF is chip number 15, and V15, V24 and V30 have no output for it *[D]*. But the counters could carry over from FFFF to 0000 during the line, and then chip 0 would be selected | Scope V15 pins 18 and 19 during the blank lines. They should stay high, apart from refresh |
-| Does the live picture pass through image memory? On Filipe's newer board there is a [path without it](../U33/README.md#does-the-live-picture-need-u37), at least without averaging | Pull U55 with power off, then see whether the live picture survives |
+| Does the live picture pass through image memory? On Filipe's newer board there is a [path without it](Boards/NP-image-memory/U33/README.md#does-the-live-picture-need-u37), at least without averaging | Pull U55 with power off, then see whether the live picture survives |
 
 **U63** — `Boards/NP-image-memory/U63`
 
@@ -406,7 +412,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 |---|---|
 | Do the outputs load U45–U49? | Power off, check continuity from U63 and U64 pins 11–13 and 15–19 to pins 3–6 of those counters |
 | Does GAL V35 select the bank? | Power off, continuity from V35 pin 16 to U63 pin 2 (A12), and V35 pin 15 to U63 pin 26 (A13). If not, try U1 and V37 |
-| Are the lines that share a row averaged, or does the last one win? The MP-65270 manual says averaged. V35 pins 14, 17 and 18 look like a gate that passes 1 of 2 × 2 pixels at 960 lines and 1 of 4 × 4 at 1920, which would mean skipped *[[GALs](../GALs/README.md#live-picture-format-v35)]*. The simulation keeps the last one | Compare the live and saved image of a fine horizontal pattern in SCAN4 |
+| Are the lines that share a row averaged, or does the last one win? The MP-65270 manual says averaged. V35 pins 14, 17 and 18 look like a gate that passes 1 of 2 × 2 pixels at 960 lines and 1 of 4 × 4 at 1920, which would mean skipped *[[GALs](Boards/NP-image-memory/GALs/README.md#live-picture-format-v35)]*. The simulation keeps the last one | Compare the live and saved image of a fine horizontal pattern in SCAN4 |
 | Is the memory written outside the active lines? Those entries point to the first row | Scope the video memory write pulse during vertical blanking |
 | Is bank 2 used on this machine? | Only with the MP-65270 option, a software release. Look for 2560 x 1920 in the list for scan 4 (Setup, Frame Store). In software 5.26 it is the line `EIM=ON` in `sem.ini` |
 
@@ -441,12 +447,14 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 
 | Question | How to settle it |
 |---|---|
-| Is the handwritten scan amplifier on the solder side? The other changes [are answered](../ACU-V1.08/1-hardware.md#handwritten-changes-on-the-drawing) | Look at the back of the board near U2 and U19 |
+| Is the handwritten scan amplifier on the solder side? The other changes [are answered](Boards/AT-accessories/ACU-V1.08/1-hardware.md#handwritten-changes-on-the-drawing) | Look at the back of the board near U2 and U19 |
 
 **V50-AUTO-V1.24** — `Boards/CD-electron-optics/V50-AUTO-V1.24`
 
 | Question | How to settle it |
 |---|---|
+| **Can auto-contrast end at 000 (black) on a weak image?** On V1.24 it walks brightness/contrast to rest the video A/D near 80; a weak COMPO or SHADOW signal that never reaches ~80 can bottom it out at contrast 000 and still report success *[D]* | Avoid auto-contrast on a weak detector signal; if the image blacks out, reset contrast by hand |
+| **`[ASD] AFD=ON` with no stigmator table wrecks the stigmators and focus.** With auto-focus-and-stigmator enabled but no stigmator calibration table loaded, the routine drives the stigmators and focus to garbage and still reports success *[D]* | Keep `AFD=OFF` unless a stigmator table is loaded; check `[ASD]` in the PC's ini |
 | What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
 
 **GALs** — `Boards/ES-external-scan/GALs`

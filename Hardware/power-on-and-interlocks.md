@@ -51,7 +51,7 @@ What must happen before the microscope pumps and before it makes high voltage, i
 3. LED CW1 on. Dark: TH1 is wired to FH3 pins 6 and 5. It must read closed when cold.
 4. LED LD3 on: the chain is complete.
 5. FH13 pin 5 against 0 V: about 24 V, the feed of V5 behind RY3.
-6. FH9 pin 5 against pin 4: the coil of RY1. Expect less than 24 V, because R53 (82 Ω) is in series. How much less depends on the coil resistance, which is not on the drawings. *[I]* The full 24 V means that the coil is not connected, 0 V that R53 is open or the coil is shorted.
+6. FH9 pin 5 against pin 4: the coil of RY1. Expect about 18.8 V, because R53 (82 Ω) is in series with [a coil of about 300 Ω](../Research/parts-and-drawings.md#relay-he2). *[C]* The full 24 V means that the coil is not connected, 0 V that R53 is open or the coil is shorted.
 7. A-3 pins 3 and 1: 100 V AC for RP1. **Mains, only for people trained for it.** With the plug out, check F3 instead.
 
 ## Chain 2: high voltage

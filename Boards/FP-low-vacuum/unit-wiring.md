@@ -64,7 +64,7 @@ Mains from the main power unit (TM1) ─ breaker NB1, 15 A ─┬─ RY1 ─ fil
 | S2 | 30 minute timer, HR1 | Limits the heating time of FT1. Set by hand *[I]* |
 | PS1 to PS3 plugs | In (IN6, IN7, IN8): 1 BK live, 3 WE neutral, 5 GN earth. Out (OT6, OT7, OT8): 4 and 3 plus, 2 and 1 minus. **The three have the same plugs, so mark them** *[S: 58]* | |
 | PS1 to PS3 ratings | 12 V 0.9 A, 12 V 0.9 A, 5 V 2 A | |
-| NF1 | GT22001V, 20 A | Noise filter, not a breaker. [Why](../AA-power-supply/1-distribution.md#mains-path) *[I]* |
+| NF1 | GT22001V, 20 A | Noise filter, not a breaker. [Data sheet](../../Research/parts-and-drawings.md#mains-filter-gt-22001v) |
 
 **C1 and C2 are the parts most likely to age here.** A leaky C1 takes voltage from VV3 and loads its driver. A leaky C2 can keep RP2 from starting. *[I]*
 
@@ -116,7 +116,7 @@ LV-box C1 sits directly across the VV3 coil. When VV3 opens, it charges through 
 
 - LV-box C1: near 10,000 µF. V8 capacitor: near 22,000 µF. Neither may leak steadily.
 - LV-box R1: 5 Ω. LV-box D1: conducts one way only.
-- RY3 coil: unplug FH12, cable side, pins 2 and 1. The value is not on the drawings. **Below about 450 Ω**, or the FT1 monitor on FH could not work. *[S: 46; C]* About 10 Ω is a fault.
+- RY3 coil: unplug FH12, cable side, pins 2 and 1. **About 300 Ω** by the [data sheet of the series](../../Research/parts-and-drawings.md#relay-he2), and surely below about 450 Ω, or the FT1 monitor on FH could not work. *[S: 46; C]* About 10 Ω is a fault.
 
 **Plug names repeat.** F5 on sheet 43 is the thermostat of the diffusion pump, and the LV box has a **mains** plug for VV5 marked F6 or F8 (unclear print, F6 is likelier). The plugs of VV3 and of the V8 capacitor have 2 pins (XLP02, XLR02). The mains plugs have 3 pins (350766, 350767).
 

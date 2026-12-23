@@ -29,7 +29,7 @@ TM1 (60 A terminal: L black, N white, E green)
             └ A-6  outlets on the FIS panel for PC and monitor (no fuse here)
 ```
 
-**NF1 and NF2 are very likely noise filters, not breakers.** Sheet 1 draws them with inputs 1 and 2, outputs 3 and 4, and a terminal E wired to earth. A breaker needs no earth. The real breakers are called NB1, here and in the low vacuum box, and on the photo recorder JEOL gives the names NF1 and NF2 to ferrite rings against noise. *[S: 1, 58, 81; I]* So **NB1 with its 30 A is the only breaker in this unit.** It is also all that protects the wiring before the fuses, the feeds of PS1 to PS5, and outlet A-5. If only one half is dead, there is no breaker to reset.
+**NF1 and NF2 are noise filters, not breakers.** The [data sheet](../../Research/parts-and-drawings.md#mains-filter-gt-22001v) of GT-22001V says so. Sheet 1 draws them with inputs 1 and 2, outputs 3 and 4, and a terminal E wired to earth. A breaker needs no earth. The real breakers are called NB1, here and in the low vacuum box, and on the photo recorder JEOL gives the names NF1 and NF2 to ferrite rings against noise. *[S: 1, 58, 81]* So **NB1 with its 30 A is the only breaker in this unit.** It is also all that protects the wiring before the fuses, the feeds of PS1 to PS5, and outlet A-5. If only one half is dead, there is no breaker to reset.
 
 All mains relays are type HE2. RY5 is one too: its 100 V coil sits on plug A-1. The rotary pump cable has a second plug that goes there, so RY5 closes only when the pump really gets power. Its contact goes through A-18 to FH16. *[S: 1, 43]* What the program does with it is on the [vacuum page](../FH-vacuum/README.md).
 
@@ -66,7 +66,7 @@ There is no F1, F5 or F6 on this drawing. The other fuses are on the [regulator 
 | PS4 | LDA10-05, connected in reverse | −5 V 2 A | CD, NP |
 | PS5 | LDA10-12 | +12 V 0.9 A | PS CTRL and the coils of RY2, RY3, RY4 |
 
-Mains input plug of each: 1 live (black), 3 neutral (white), 5 earth (green). The LDA series is adjustable and has long been out of production. A replacement needs the same voltage, at least the same current, and an isolated output. PS4 must be isolated, because its plus is tied to 0 V. *[I]*
+Mains input plug of each: 1 live (black), 3 neutral (white), 5 earth (green). The LDA series is made by Cosel, is adjustable and ended in November 2022. [Cosel names successors](../../Research/parts-and-drawings.md#switching-supplies). A replacement needs the same voltage, at least the same current, and an isolated output. PS4 must be isolated, because its plus is tied to 0 V. *[I]*
 
 **If one of them dies:** *[S: 1, 10, 23, 44, 45, 53; I]*
 

@@ -71,7 +71,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | RY3 | JZ1, 24 V | FH | All valves dead |
 | RY1, RY4, RY5 | HD1, 5 V | FH | HT READY, water, SYS ON |
 | RY2, RY6 | TQ2, 5 V | FH | SL1, lamp |
-| RY4 | H3Y-2 timer, 24 V, set to 3 s | LV box | RP2 does not start |
+| RY4 | H3Y-2 timer, 24 V, set to 3 s. [Successor H3YN-2](../Research/parts-and-drawings.md#other-relays) | LV box | RP2 does not start |
 | RY1 to RY10 | HD1, RY5 is DB1, 12 V | BH | HT, range |
 | RY1 to RY6 | TQ2, 5 V | CF | One axis 20 to 25% too large in one range, or ringing. [Which one](../Boards/CF-scan-drive/README.md#ranges) |
 | PC1 to PC6 | AQZ202, solid state | CF | One axis or both far too small in one range |
@@ -98,16 +98,16 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | TD62308 | FH U1, U3, U5, U11 | 4 low-side drivers, 1.5 A, clamp diodes. TBD62308APG is the maker's successor, [fitted by Filipe](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md#why-the-fh-drivers-overheat-filipes-board) |
 | PA45 | CF U1, U2 | ±48 V, several A, same pins. Expensive. Test with the [swap test](../Boards/CF-scan-drive/README.md#the-power-amplifiers) first |
 | 2SK405 | CE TR1 to TR3 | N-channel MOSFET. Must conduct fully at about 4 V gate voltage *[I]* |
-| TA7272 | CE, CF, FP, BJ | Dual power op amp |
+| TA7272 | CE, CF, FP, BJ | Dual power op amp, ±18 V, 1.2 A peak. No drop-in part found |
 | HD6473388CP | CD, FH, BJ, FP, AT | Processor with the program inside. A replacement must be programmed with [the dump](../Firmware/README.md) |
 | HD6473308 | HJ, operation panel | The same, with [its own dump](../Firmware/README.md). Before revision D (1998-01-21) the board had an HD6473388 *[S: 80]* |
 | HD6473388 U52 | PRD-1, photo recorder | **Not read out:** this project has no copy of its program *[S: 84]* |
-| 2SD718, 2SD381, 2SC4467 | AD, BH | Power transistors: same voltage, current, gain and case or better |
-| PST518 | FH, CD, AT | Reset chip, about 4.2 V *[I]* |
+| 2SD718, 2SD381, 2SC4467 | AD, BH | 2SC4467 and 2SD718 have the same ratings: 120 V, 8 A, 80 W. Otherwise: same voltage, current, gain and case or better |
+| PST518 | FH, CD, AT | Reset chip, [4.2 V for the A type, 4.4 V for the B type](../Research/parts-and-drawings.md#other-amplifiers-and-transistors) |
 | PST600, last digits blurred | NP U83 | Reset chip. The letter after the number is not on the drawing, so read the fitted part *[S: 49]* |
 | MP8775, AD602, DAC8248, ADV478 | CD, CE, CF, CH, DH, CJ, AT, NP | Buy only the exact part |
 | BNX002 | AF, FH, BJ, FP, AT, NP, PRD-1 | Filter block. In an emergency a wire can bridge it for a test *[I]* |
-| LDA100-24, LDA50-05, LDA10-05, LDA10-12, LDA150-24 | Supplies | Isolated supply of the same voltage and at least the same current |
+| LDA100-24, LDA50-05, LDA10-05, LDA10-12, LDA150-24 | Supplies | Isolated supply of the same voltage and at least the same current. [Successors](../Research/parts-and-drawings.md#switching-supplies) |
 | GAL chips | CD, CH, AT, ES, NM, PRD | [How to copy](../Boards/GALs.md) |
 | XC17S40 U29 and U65 | NP | **No copy exists.** [Risk](../Boards/NP-image-memory/image-circuits.md#logic-chips-and-what-happens-if-they-are-lost) |
 
@@ -121,4 +121,4 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | Z sensor | EWS-L7 | Wrong working distance |
 | Key switch | KE320 | Carries mains |
 | Breakers | NB1 30 A, LV box NB1 15 A | |
-| Mains noise filters | GT22001V, 20 A: NF1 and NF2 in the main supply, NF1 in the LV box | [Very likely filters, not breakers](../Boards/AA-power-supply/1-distribution.md#mains-path). Shorted: a breaker trips. Open: that half is dead *[I]* |
+| Mains noise filters | GT22001V, 20 A: NF1 and NF2 in the main supply, NF1 in the LV box | [Filters, not breakers](../Research/parts-and-drawings.md#mains-filter-gt-22001v). Shorted: a breaker trips. Open: that half is dead *[I]* |

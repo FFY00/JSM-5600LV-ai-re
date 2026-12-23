@@ -1,0 +1,158 @@
+# Parts, spares and missing drawings
+
+What the web says about the parts on the supply, relay, lens, scan, detector and high voltage boards. Searched on 2026-12-23. Rules and columns as in the [README](README.md).
+
+**Results that change something here:**
+
+| Finding | Effect |
+|---|---|
+| GT-22001V is a noise filter | NF1 and NF2 are confirmed as filters. [NB1 is the only breaker in the main unit](../Boards/AA-power-supply/1-distribution.md#mains-path) |
+| A PA45 drives from pin 8 and senses current at pin 1 | [Sheet 18 is right, sheet 34 has the two names swapped](../Boards/CF-scan-drive/README.md#the-power-amplifiers) |
+| A 24 V HE2 coil has 300 Ω | The coil of RY1 behind R53 should read [about 18.8 V](../Hardware/power-on-and-interlocks.md#chain-1-pumps-and-valves) |
+| The LDA supplies ended on 2022-11-18, with named successors | [Supplies](#switching-supplies) |
+
+**Still open:** the true values of [F2, F3, F7 and F9](#fuses-f2-f3-f7-and-f9), and the [missing drawings](#missing-drawings).
+
+## Mains filter GT-22001V
+
+| Item | |
+|---|---|
+| Link | [Data sheet, copy at ChipDip](https://static.chipdip.ru/lib/419/DOC012419836.pdf) |
+| Who and when | KEMET, 2020-12-02 |
+| What it says | Single-phase noise filter in a metal box, 250 V AC, 20 A, screw terminals, at most 0.5 mA leakage at 250 V, 285 g. Not rated for DC |
+| Reliability | Data sheet |
+| Fits this machine? | Same part number as NF1 and NF2, and NF1 in the LV box |
+| Answers | Filter or breaker: filter |
+
+[DigiKey](https://www.digikey.at/en/products/detail/kemet/GT-22001V/9655744) calls it obsolete. Other sellers still list it.
+
+## Relay HE2
+
+| Item | |
+|---|---|
+| Link | [Data sheet, copy at RS](https://assets.rs-online.com/v1698859677/Datasheets/7f48d4d9c23dc8e163de8e654a1fc276.pdf), [older copy at Farnell](https://www.farnell.com/datasheets/69057.pdf), [product page](https://industry.panasonic.com/global/en/products/control/relay/power/number/ahe2212) |
+| Who and when | Panasonic. Dates not noted |
+| What it says | Coils: 12 V DC 75 Ω, 160 mA. 24 V DC 300 Ω, 80 mA. Both ±10%. Pulls in at 70% of the voltage or less, drops out at 10% or more. Contacts 25 A at 277 V AC for the two-contact type |
+| Reliability | Data sheet, of the later series HE2aN. The drawings say only HE2, so the fitted part can differ a little |
+| Fits this machine? | RY1 to RY5 in the main unit and in the LV box |
+| Answers | Coil voltage of RY1 behind R53, coil value of RY3 in the LV box |
+
+Calculated from it: *[C]*
+
+- **RY1 in the main unit:** 24 V × 300 / (300 + 82) = 18.8 V, 63 mA. R53 turns 0.32 W into heat. That is little for a 3 W part. A shorted coil would give 7 W, more than it can stand.
+- **Margin:** the relay may need up to 16.8 V. The +24 V must then be at least 21.4 V. A weak PS1 can stop the pumps while the valves still work.
+- **PS5:** the coils of RY2, RY3 and RY4 take 0.48 A together. PS5 gives 0.9 A.
+
+## Other relays
+
+| Part | Finding | Source |
+|---|---|---|
+| HC4D, 100 V AC | Discontinued by Panasonic. No successor named on its page. The type on the drawing, HC4DP, was not found under that name | [Panasonic](https://industry.panasonic.com/global/en/products/control/relay/general/number/ap4344k) |
+| H3Y-2, 24 V DC | Discontinued. Distributor names H3YN-2 DC24 as the replacement: 0.1 s to 10 min, 5 A. Check the socket wiring and set 3 s | [OnlineComponents](https://www.onlinecomponents.com/en/productdetail/omron-automation/h3y2dc2460s-44310286.html), [DigiKey](https://www.digikey.ca/en/products/detail/omron-automation-and-safety/H3YN-2-DC24/1812826) |
+| AQZ202 | 60 V, 3 A. Closed: 0.11 Ω typical, 0.18 Ω at most. Still in the May 2026 catalogue | [Data sheet](https://www.tti.com/content/dam/tti-commons/supplier/panasonic/ecom/panasonic-aqz-series-datasheet.pdf) |
+
+**Do not fit AQZ202G in place of AQZ202 without a check.** It has only 0.015 Ω. The lowest range on CF uses a sense resistor of 1.1 Ω, so the missing 0.1 Ω could change the picture size there. *[I]*
+
+## Power amplifier PA45
+
+| Item | |
+|---|---|
+| Link | [Product page of 2001, Internet Archive](http://web.archive.org/web/20011006121546/http://www.apexmicrotech.com:80/products/pages/op_amps/pa45.html), [application notes](https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/chip_specs/A-L/apex/apex_appnotes.pdf) with a PA45 deflection circuit |
+| Who and when | Apex Microtechnology. Page of October 2001, notes undated |
+| What it says | 150 V in total, 5 A, 85 W, 27 V/µs, 8-pin TO-3, meant for magnetic deflection. **Already "no longer supported for design-in" in 2001.** In the circuit, the current limit resistor goes from pin 8 to pin 1, and the coil hangs on pin 1. Supplies on 3 and 6, inputs 4 and 5, compensation 2 and 7 |
+| Reliability | Maker's documents. The PA45 data sheet itself was not reachable |
+| Fits this machine? | U1 and U2 on the scan drive board, same pins |
+| Answers | Pins 1 and 8 |
+
+The [maker's page](https://www.apexanalog.com/) no longer has a PA45 sheet. No replacement was found. The can contains beryllium oxide: never open, grind or crush it.
+
+## Other amplifiers and transistors
+
+| Part | Finding | Source, reliability |
+|---|---|---|
+| TA7272P | Dual, supply up to ±18 V, 1.2 A peak, 12.5 W, built-in current limit. At ±15 V and 0.3 A the output reaches about ±12 V. Pins: 1 and 9 current sense, 2 and 8 outputs, 5 minus, 10 plus | [Toshiba data sheet, 2001-08-27](https://www.rcscomponents.kiev.ua/datasheets/toshiba_ta7272p.pdf). No drop-in replacement found |
+| 2SK405 | N-channel, 160 V, 8 A, 100 W, 2 S. Discontinued. Sold in gate voltage grades O and Y. **Fakes are reported** | [Extract](https://datasheet4u.com/datasheet/Toshiba/2SK405-1535540), [parts page](https://www.datasheets360.com/part/detail/2sk405/2899426327635457715/), [seller](https://sansui-vintage.com/product/toshiba-2sk405-k405-plus-2sj115-j115-for-sansui-highend/). The gate threshold was not found |
+| 2SC4467 | NPN, 120 V, 8 A, 80 W, gain 50 to 180 at 3 A. Grades O, P, Y | [Inchange data sheet](https://mantech.co.za/datasheets/products/2SC4467-181127A.pdf), a second maker. [DigiKey](https://www.digikey.ch/en/products/detail/sanken/2SC4467/3929397): active, not stocked |
+| 2SD718 | NPN, 120 V, 8 A, 80 W. **The same ratings as 2SC4467,** which JEOL fitted later | [DigiKey](https://www.digikey.com/en/products/detail/evvo/2SD718/25603988). A [DigiKey forum answer](https://forum.digikey.com/t/alternates-for-toshiba-transistors-2sb688-and-2sd718/5040) suggests 2SC5200N |
+| 2SD381 | NPN, 1.5 A. Obsolete. Voltage 120 V or 130 V, depending on the source | [Octopart](https://octopart.com/part/nec/2SD381), second-hand |
+| PST518A | Reset chip, trips at 4.2 ± 0.2 V, open collector, TO-92. PST518B trips at 4.4 V | [Electrelic](https://electrelic.com/electrelic/node/1001), a hobby page that lists the maker's data sheet |
+
+## Switching supplies
+
+| Fitted | Successor named by Cosel | Source |
+|---|---|---|
+| LDA10 | LHA10F | [LDA10F](https://www.cosel.com/en/product/powersupply/LDA/LDA10F/) |
+| LDA50 | LHA50F | [LDA50F](https://www.cosel.com/en/product/powersupply/LDA/LDA50F/) |
+| LDA100-24 | LHA100F, or LHP150F for lower voltages | [LDA100W](https://www.cosel.com/en/product/powersupply/LDA/LDA100W/) |
+| LDA150-24 | LHA150F-24 is listed as similar by a distributor | Search result only |
+
+Maker's pages, so reliable. Cosel ended the series on 2022-11-18. The pages are for the variants F and W, while the drawings give no such letter. **Compare size, screw holes and plugs before ordering.** They were not compared here.
+
+**Capacitors decide the life of these supplies.** [Cosel says so itself](https://www.cosel.com/en/coselplus/technical/99): the electrolyte slowly dries out through the rubber seal.
+
+## Old electrolytic capacitors
+
+| Source | What it says |
+|---|---|
+| [Nichicon technical note](https://www.ttiinc.com/content/dam/ttiinc/manufacturers/nichicon/doc/nichicon-aluminium-electrolytic-capacitors-technical-note.pdf) | Life doubles for every 10 °C less. After more than 2 years without voltage the leakage current can rise. Remedy: charge through 1 kΩ. Leaked electrolyte conducts |
+| [Chemi-Con technical note](https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/al-technote-e.pdf) | Same rule. No calculated life above 15 years should be trusted |
+
+Both are makers' documents and hold for every electrolytic capacitor. All those in this machine are past 15 years. After a long time in storage, the large ones should be charged slowly before the first power-on. *[I]*
+
+**A first-hand report about a JSM-5600LV:** [William Ivy, Garage SEM](https://www.williamivy.com/posts/garage-sem/). The bulging capacitors were on the mainboard of the **PC**. The report names no failed capacitor in the microscope itself, but it ends before the first power-on.
+
+## Earth leakage breaker EG32A
+
+Fuji Electric, two poles, sold with 10 to 30 A and 15 or 30 mA. [Discontinued](https://www.fujielectric.co.jp/fcs/discontinue/). A [Japanese shop](https://www.monotaro.com/p/0851/2262/) names the EW32AAG-2P series as the substitute. Read the current and the mA value on the fitted breaker before ordering. The substitute may need other mounting holes.
+
+## Fuses F2, F3, F7 and F9
+
+**Not settled.** No source for the JSM-5600 was found. Other JEOL machines, only for comparison:
+
+| Machine | Rotary pump | Diffusion pump heater | Source |
+|---|---|---|---|
+| JSM-T200 | Inside "vacuum system", 20 A | 8 A | [JEOL manual](https://richardandersson.net/wp-content/uploads/2015/02/FullManual_small.pdf), page 5-13 |
+| JXA-733 | 8 A | 5 A | [Repair notes](http://www.jepspectro.com/htm/jeol733-repair.htm), first-hand |
+
+They have other pumps, so they decide nothing. The rule stays: read the fitted fuse, and do not go above the [lower value](../Boards/AA-power-supply/1-distribution.md#fuses-in-the-unit).
+
+The repair notes add two useful points. A fuse can fail from age alone, with clear glass. If the glass is dark with metal, there is a fault elsewhere.
+
+## Missing drawings
+
+No trace of PK02135, PK02181, PK02182, PK02222 or PK02631 in any language tried. A [5800 electrical service guide](https://www.scribd.com/document/1002607838/5800-Service-Guide-Electrical) is listed on Scribd. The page did not open without a script check, so it is **not known whether it is for the JEOL machine.** Another maker sells a water sampler called 5800, with a "service guide" too.
+
+## Boards offered for sale
+
+eBay listings, seen in search results only. Sellers' statements, so second-hand. They still help to see which revisions exist.
+
+| Board | Offered as from | Link |
+|---|---|---|
+| PP02183-1, image memory | JSM-5600LV, JSM-5900LV and JSM-6060LV | [Search page](https://www.ebay.ca/sch/i.html?_nkw=jeol+jsm&_sacat=0) |
+| PP02132-2, lens drive | JSM-5600LV | [Listing](https://www.ebay.com/itm/204876747600) |
+| PP02151-6, vacuum control (FH) | JSM-5600LV | [Listing](https://www.ebay.com/itm/326192042922) |
+| PP02591-1, accessory unit | JSM-6060LV | [Search page](https://www.ebay.com/sch/i.html?_nkw=jeol+sem&ssPageName=GSTL) |
+| PP02904-A | JSM-6060LV | [Listing](https://www.ebay.com/itm/157990527579) |
+
+**So JSM-5900LV and JSM-6060LV machines are possible donors** for the image memory board. *[I]* A board from another model can hold other programs and settings.
+
+## Downloaded files
+
+In `Research/downloads/parts/`, not in the repository.
+
+| File | Source | SHA-256 |
+|---|---|---|
+| `GT-filter-kemet.pdf` | ChipDip link above | `94275f194e11f58295ad9de80476f86139d9f7647e8d118aa827209e36834fc4` |
+| `HE-relay-panasonic.pdf` | RS link above | `14a3e743320c5f47bca4da03683651920312cdfe30bf3cf1991b2f3d0b77c1b7` |
+| `HE-relay-farnell.pdf` | Farnell link above | `891a739a354265b3695ba3a1e0705c7c4bcecdb8a400c484f1f824ffb2efa761` |
+| `aqz-panasonic.pdf` | TTI link above | `edc8c09bc86b3bce8eb6b692e80cc81ac5f77014e9cb2c77302f7bdd808f03ba` |
+| `pa45-2001.html` | Internet Archive link above | `64337fa82bb07a7d4971405fa0323be34805cfa1edd04e59249ea7a6d9e327c3` |
+| `apex-appnotes.pdf` | JLab link above | `9db0c00e67a5bc5c80f50d5f2d22d270c18ce9ed4fa149b50d5f18f5addcc300` |
+| `TA7272P-toshiba.pdf` | RCS link above | `a19fe5748b00e4bbcc0a5eeb8015fa50bdf41925ecb11f3fc72238de51f636cb` |
+| `2SC4467-sanken.pdf` | Mantech link above. Despite the name, from Inchange | `1519d23aa9ad185e5a64a4e98ba61bf6ee05799c9e6dbbbebc148d549af8a323` |
+| `cosel-lifetime.html` | Cosel link above | `dca7099659ac97a3c0cc26d6dbd654ffb3166a493cc4504662dcb6742fba4364` |
+| `nichicon-technote.pdf` | TTI link above | `ec7f6f9d954d10802c97b8c28e56240f69b292b055ed70151b525ef49dbc2879` |
+| `chemicon-technote.pdf` | Chemi-Con link above | `d85aaf9a8a0314ff6fb2c7587ebafbc316756ca4f05bc03cbba8a36be198cea6` |
+| `jeol-t200-manual.pdf` | JSM-T200 link above | `6b25ceadec44544d53a6090fa5483c0f59888ee128310045aa320016e850c445` |
+| `hamamatsu-sockets.pdf` | [JLab](https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/data_sheets-manuals/G-I/H/hamamatsu/TACC0003E01.pdf). Does not list E849-18 | `7aea57b13364ccba3b80435d2ecd2608a1d646d5dd13fdb4208f270859ab904f` |
+| `sem-repair-cn-2024.pdf` | [Two repairs of another SEM, in Chinese](https://lhjywlfc.mat-test.com/cn/article/pdf/preview/10.11973/lhjy-wl202404019.pdf). Both faults came at switch-on: a fuse, and a shorted switching supply | `a341893053902f0fe1fdbba2acbfc07c1c1b3e0168da038295819d1ffcb22647` |

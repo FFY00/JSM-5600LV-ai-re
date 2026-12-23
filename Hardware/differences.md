@@ -77,7 +77,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | ES1 | 75: "PK02330" | 74: PK02320 | PK02320 |
 | Source of LN18, photo recorder reset | 84: NM5 | 81: NM8 | NM8 |
 | Plugs called F5 and F6 | 43: DP thermostat and V8 capacitor | 58: VV3, and a mains plug marked F6 or F8 | Different plugs with the same name. [How to tell them apart](../Boards/FP-low-vacuum/unit-wiring.md#measure-the-coil-and-the-capacitor) |
-| PA45 pins 1 and 8 | 18: 8 output, 1 current limit | 34: 1 output, 8 current limit | [Probably sheet 18](../Boards/CF-scan-drive/README.md#the-power-amplifiers) |
+| PA45 pins 1 and 8 | 18: 8 output, 1 current limit | 34: 1 output, 8 current limit | [Sheet 18](../Boards/CF-scan-drive/README.md#the-power-amplifiers) |
 | Wire numbers W312, W317, W254 | Used twice | | [Grounding](grounding.md#unclear-on-the-drawings) |
 | Backscatter board | 41, 42: PK01251 | 69 to 71: PK02251 | PK02251 |
 | Name of the low vacuum unit | 58, label at plug F+9: "5800-LV" | Titles of 57 and 58: 5600-LV | 5600-LV |

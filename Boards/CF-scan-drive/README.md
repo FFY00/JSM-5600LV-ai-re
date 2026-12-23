@@ -125,12 +125,12 @@ U1 and U2 are PA45 on their own heat sinks, next to the board. *[S: 18; P: termi
 | 3 | OE | 2, compensation |
 | 4 | YW | 4, + input |
 | 5 | GN | 5, − input |
-| 6 | BE | 8, see below |
+| 6 | BE | 8, output |
 | 7 | | 7, compensation |
-| 8 | GY | 1, see below. The coil hangs on this pin |
+| 8 | GY | 1, current sense. The coil hangs on this pin |
 | 9 | WE | 6, −48 V |
 
-**Pins 1 and 8 of the PA45 have opposite names on the two sheets.** Sheet 18 draws 8 as the output and 1 as the current limit, sheet 34 the reverse. The wires are the same on both. The limiting resistors sit between them, and the coil is on the side of pin 1, which fits sheet 18. *[S: 18, 34; I]* Check the PA45 data sheet before measuring at the amplifier itself.
+**Pins 1 and 8 of the PA45 have opposite names on the two sheets.** Sheet 18 draws 8 as the output and 1 as the current limit, sheet 34 the reverse. The wires are the same on both. **Sheet 18 is right:** in the [maker's own circuit](../../Research/parts-and-drawings.md#power-amplifier-pa45) pin 8 drives, the limiting resistor goes from 8 to 1, and the coil hangs on pin 1. *[S: 18, 34]*
 
 **Swap test:** CF7 and CF11 have the same pins. With the power off, swapping the two plugs moves a dead amplifier to the other axis. *[I. Both channels use the same values on sheet 34]*
 

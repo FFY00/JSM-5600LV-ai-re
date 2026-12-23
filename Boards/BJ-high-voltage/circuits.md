@@ -37,6 +37,8 @@ Oscillator U2 (555 type) drives the first two. It runs only while HT ON and HT R
 | R6, R8 | 100 MΩ, 680 kΩ | R6 is in series with the detector output. A changeover contact puts the output on R6, or on R8 to ground. The drawing does not say what moves this contact |
 | R5, C7 | 200 kΩ, 2200 pF 8 kV | Smallest gun bias resistance, and smoothing across it |
 | D307, D303 | | −120 V and +550 V for the collector |
+| R100 | 1.96 MΩ ½ W | In series with the +550 V. 1.5 MΩ before revision A (1998-08-13) |
+| C5, C6 | 1000 pF 30 kV | Beside the feedback divider |
 
 VR1 was 2 MΩ and VR2 20 MΩ before revision E (1998-12-01). A machine with an older tank has a smaller bias range.
 

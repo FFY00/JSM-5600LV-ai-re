@@ -104,7 +104,7 @@ Both have the same primary taps: 4 = 105 V, 3 = 100 V, 2 = 95 V, 1 = 0 V, 0 = sc
 
 Bleeders on the detector and HT rails: 15 kΩ ½ W each. With a good bleeder the +43 V capacitor needs about four minutes to empty. *[C]* A bleeder can be open, so measure. Mains sync: 5.5 V AC through R11 620 Ω into PC1 (PC817), output on AC1 pin 2 with 1.2 kΩ pull-up to the +5 V that NP sends on pin 3.
 
-Output plugs: AC7 → DH5, AC6 → BJ7, AC8 → CH7, AC9 → CF6, AC1 → NP2. AC10 has the same pins as AC8 and AC9 and is free, or feeds an ACU at AT20.
+Output plugs: AC7 → DH5, AC6 → BJ7, AC8 → CH7, AC9 → CF6, AC1 → NP2. AC10 has the same pins as AC8 and AC9 and is free, or feeds an ACU at AT20. Sheet 7 still names an older partner, PK02135 plug CJ6, which is not in the book.
 
 | Plug | Pins |
 |---|---|
@@ -118,8 +118,15 @@ Output plugs: AC7 → DH5, AC6 → BJ7, AC8 → CH7, AC9 → CF6, AC1 → NP2. A
 | Regulator | Capacitors | Circuit |
 |---|---|---|
 | A, D | 6800 µF 35 V each (A: C2, C7. D: C12, C19) | LM317, both rails, so the negative rail is a second floating positive supply. 47 µF 50 V at the adjust pin, 100 µF 25 V out |
-| B, E | 3300 µF 80 V each (B: C30, C22) | Discrete. Pass transistor D718, driver D381, op amp 358, 12 V zener reference. 47 µF 100 V out |
+| B, E | 3300 µF 80 V each (B: C30, C22. E: C36, C42) | Discrete. Pass transistor D718, driver D381, op amp 358, 12 V zener reference. 47 µF 100 V out |
 | C, F | 6800 µF 35 V each (C: C46, C52. F: C57, C63) | 7806 and 7906. 220 µF 10 V out |
+
+| Rail | Pass, driver, limiter | Op amp |
+|---|---|---|
+| B +48 V, B −48 V (vertical) | TR9, TR4, TR2. TR12, TR5, TR3 | U3. U4 |
+| E +48 V, E −48 V (horizontal) | TR1, TR10, TR6. TR7, TR11, TR8 | U9. U10 |
+| A, D | | LM317: U1, U2. U7, U8 |
+| C, F | | 7806 and 7906: U5, U6. U11, U12 |
 
 **Current limit of B and E:** three 2.2 Ω 1 W resistors in parallel (0.73 Ω), a C1815, and a divider of 620 Ω and 22 kΩ. This folds back: about 2.8 A at full voltage, but only about 0.9 A into a short. *[C, with 0.65 V]* So a shorted load gives a low voltage and a dim or dark LED while the fuse may stay whole. Unplug CF2 and measure again.
 

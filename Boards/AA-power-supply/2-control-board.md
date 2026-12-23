@@ -54,7 +54,7 @@ If your machine has a wire in AB4 pin 2, it is wired the old way, and AB6 pins 5
 | Connector | Pins |
 |---|---|
 | AB1, key switch | 1–6, same numbers as the key contacts. Mains |
-| AB2, reset to AF3 | 5 and 2 reset, 4 and 1 0 V. Shorted while START is held |
+| AB2, reset to AF3 | 5 and 2 reset, 4 and 1 0 V. Shorted while START is held. **The cable is crossed:** AB2 pin 4 goes to AF3 pin 2, and pin 2 to pin 4 *[S: 1]*. A straight cable would hold every processor in reset *[I]* |
 | AB3, mains in | 3 live, 2 earth, 1 neutral |
 | AB4 | 3 +12 V, 1 0 V: coil of main RY2. 2 is the switched output of the board RY3, not used |
 | AB5 | 3 +12 V, 1 coils of main RY3 and RY4 |

@@ -48,7 +48,7 @@ Two identical filter stages in series. The processor sets both with FIL0 and FIL
 | Connector | Pins | To |
 |---|---|---|
 | NP2 | 3 +5 V out, 2 mains sync in, 1 0 V | AC1 |
-| NP3, NP9 | 2 video, 1 0 V. Both carry the same picture from two outputs of U61 | FIS panel, VIDEO 1 and VIDEO 2 |
+| NP3, NP9 | 2 video, 1 0 V. Both carry the same picture from two outputs of U61 | NP3 to VIDEO 1, a round four-contact socket, for the PC. NP9 to VIDEO 2, a BNC socket, added in revision A (2000-05-12). At VIDEO 1 the other two contacts only have a 75 Ω resistor, R1. It looks like an S-video socket with the picture on one pair *[S: 48; I]* |
 | NP4 | 10 +5 V out, 8 X-ray dots in, 6 X-ray clock out, 1 0 V | ACU AT11 or external analyser |
 | NP5 | Video in, 75 Ω | DH12 |
 | NP6 | A1–A16 stored image data, A17 V blank, B13 ADC clock, B14 spare, B15 H blank, B16 V scan, B17 H scan, rest 0 V | Photo recorder |

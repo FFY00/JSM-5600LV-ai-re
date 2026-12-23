@@ -36,6 +36,8 @@ All four have their own amplifier and 75 Ω in series. **If the picture is dead 
 | 7 | TP9, brightness | −2.5 to +2.5 V | U22, U20 |
 | 8 | TP13 | Video, amplified | U24, relay RY1, U28, U27 |
 
+For the backscatter option: TP6 0 to −2.7 V gives COMPO brightness of about −1.0 to +3.0 V at DH9 pin 4. TP8 0 to −2.7 V gives shadow contrast of 0 to +1.6 V at DH10 pin 2. *[S: 42; C]*
+
 **TP2 is 0 V whenever the HT board does not allow the photomultiplier.** Latches U6 and U8 are then disabled and pulled up, which means zero. So "no picture with HT off" is normal. *[S: 41]*
 
 A light test without HT is not possible for the same reason, unless DH20 pin 2 is pulled to 0 V. **Do not do that with the chamber open: light destroys a powered photomultiplier.** *[I]*

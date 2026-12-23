@@ -111,4 +111,4 @@ Every sheet of the JEOL circuit diagram book for the JSM-5500, 5600 and 5600LV, 
 | Page 2 | SRT B., same as sheet 93 | PK02601 | [Scan rotation](options.md#scan-rotation-srt) |
 | Page 3 | 5600-VSITF, vent interlock cable, 1997-04-16, A 1997-12-04 | PK02340 | [Vent interlock](options.md#vent-interlock-vsitf) |
 
-**Named on the sheets, but no drawing found:** PK02181 and PK02182 (terminus' image boards), PK02222 (probe current detector), PK02631 (meter switch), PK03185 (a source of the photo recorder video), PP02146 and PP02147 (motor stage boards, made by Deben).
+**Named on the sheets, but no drawing found:** PK02135 (mark CJ, on sheet 7, probably an older scan rotation board *[I]*), PK02181 and PK02182 (terminus' image boards), PK02222 (probe current detector), PK02631 (meter switch), PK03185 (a source of the photo recorder video), PP02146 and PP02147 (motor stage boards, made by Deben).

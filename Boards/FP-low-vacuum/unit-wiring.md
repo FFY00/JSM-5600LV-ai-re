@@ -101,7 +101,7 @@ LV-box C1 sits directly across the VV3 coil. When VV3 opens, it charges through 
 - LV-box R1: 5 Ω. LV-box D1: conducts one way only.
 - RY3 coil: unplug FH12, cable side, pins 2 and 1. The value is not on the drawings. **Below about 450 Ω**, or the FT1 monitor on FH could not work. *[S: 46; C]* About 10 Ω is a fault.
 
-**Plug names repeat.** F5 on sheet 43 is the thermostat of the diffusion pump, and the LV box has a **mains** plug for VV5 marked F6 or F8 (unclear print). The plugs of VV3 and of the V8 capacitor have 2 pins (XLP02, XLR02). The mains plugs have 3 pins (350766, 350767).
+**Plug names repeat.** F5 on sheet 43 is the thermostat of the diffusion pump, and the LV box has a **mains** plug for VV5 marked F6 or F8 (unclear print, F6 is likelier). The plugs of VV3 and of the V8 capacitor have 2 pins (XLP02, XLR02). The mains plugs have 3 pins (350766, 350767).
 
 ## Cables
 
@@ -124,7 +124,10 @@ LV-box C1 sits directly across the VV3 coil. When VV3 opens, it charges through 
 | W16, W17 | F±12, F±13 | VV2, VV4. 2 red, 1 black |
 | W5 | FP1 to the needle valve VV6 | 5 GN, 4 YW, 3 OE: potentiometer. 2 RD, 1 BN: motor |
 | W19 | F∓5 | VV3 |
-| W8, W18, W20 | Plug numbers unclear in print | Timer S2, valve VV5 (**mains**), and the RP2 run signal |
+| W20, plug F±10 | 3 BK, 2 GN (earth), 1 WE | **Mains** to RP2, after fuse F1 |
+| W20, plug F±18 | 3 BK, 1 WE | **Mains** back from RP2 to the coil of RY5, the run signal |
+| W18, plug F±6 or F±8 | 3, 1 | **Mains** to valve VV5, before fuse F1. The print is unclear. F±8 is already cable W11, so F±6 is likelier *[I]* |
+| W8, plug probably F±16 | 3 BK, 1 WE | **Mains**: timer S2, in the feed of the FT1 heater. F±10 and F±18 are taken, so F±16 is likelier *[I]* |
 | W15 | TM2 to TM3 on FP | Crossed out on sheet 57 |
 | W21 | | The loose fuse F2, 10 A, of revision D |
 

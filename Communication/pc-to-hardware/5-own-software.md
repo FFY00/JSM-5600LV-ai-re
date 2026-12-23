@@ -10,7 +10,7 @@
 | 4. [EDSI, port 22300](#4-control-through-jeols-program) | Control through JEOL's own program | **Yes** | Running |
 | 5. [Own SCSI program](#5-replace-the-pc-software) | Everything | **Yes, the most** | Must be closed |
 
-**No step has been tried on a real microscope.** Steps 3 to 5 were tried with the simulated one.
+**We have not tried any step on a real microscope.** Steps 3 to 5 were tried with the simulated one. Someone else has run [JEOL's program through a bridge](6-real-recording.md) on a real one.
 
 > ## ⚠ Before steps 4 and 5
 >
@@ -102,6 +102,16 @@ The 3 s are needed because of a [firmware fault](../../Boards/BJ-high-voltage/HT
 The start of 5.26 and 4.04 keeps this order. **After a restart of AUTO alone it may be wrong** *[I]*: turn the focus a little, then move both stigmators.
 
 **What is missing for a full replacement:** the tables of this machine, which the JEOL software sends at every start. Without them bias, focus and stigmator are wrong. [The complete list of what a replacement needs](../../Software/5.26/5-replacing-it.md), [rules for your own program](3-running.md#writing-your-own-program).
+
+### A bridge between JEOL's program and FIS
+
+A replacement for `wnaspi32.dll` can pass the commands on, for example to a Linux PC with the SCSI card. This has [worked on a real JSM-5600](6-real-recording.md), as far as its old FIS allowed. *[M]*
+
+- **Pass on the SCSI status and all 18 bytes of sense data.** The library needs them for three things: `70 .. 06 .. 29` after power-on, and key 9 with code 81 (queue full) or 82 (no report), where it repeats the command. *[D: 10021475, 10021AEE]* Without them, commands get lost on Filipe's V3.14 without a message.
+- **Linux may take the power-on message itself** before the bridge starts. By the authors' report it did. Then the program does not ask EVAC for its state. **That does not stop the pumps,** the three messages are only questions.
+- **Allow at least 5 s for each command,** as the library does. With flag 1, FIS V3.14 may hold a command for 1 s.
+- **Do not unpack `FA`.** For an old FIS, repack it: `C0 00 00 00 N 00`, with the message and a `00` as data. [Format](1-links.md#old-way-c0-fis-v132-terminus). Tested only with V1.32 in the emulator. *[E: `replay.py --old`]*
+- **If the bridge fails, HT stays on.**
 
 ## A first session on the real machine
 

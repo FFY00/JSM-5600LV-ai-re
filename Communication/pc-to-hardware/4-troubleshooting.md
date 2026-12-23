@@ -60,8 +60,9 @@ In this order:
 
 | Check | Result | Cause |
 |---|---|---|
-| FIS version, on the version page of the software or the chip labels. Filipe: NP U20 and U21, **V3.14, which fits 5.26** *[F 3.14, E 3.14]*. terminus: NM U28 and U31, V1.32 | V1.32 or older with software 5.26 | **They do not fit.** The program starts without an error and every command is lost. *[E: `replay.py`]* |
+| FIS version, on the version page of the software or the chip labels. Filipe: NP U20 and U21, **V3.14, which fits 5.26** *[F 3.14, E 3.14]*. terminus: NM U28 and U31, V1.32 | V1.32 or older with software 5.26 | **They do not fit.** The program starts without an error and every command is lost. *[E: `replay.py`]* Seen on a real microscope with [V1.21](6-real-recording.md#why-nothing-reacted) *[M]* |
 | | V3.14 with 5.26 | Go on |
+| Own driver, SCSI converter or network bridge between PC and FIS | It hides errors | It must pass on status and sense data. [Rules](5-own-software.md#a-bridge-between-jeols-program-and-fis) |
 | Do values change when you use the front panel of the microscope? | No | The bus stands still, see [No values](#no-values) |
 | Is the beam blanked, or external scan, photo or an automatic function on? | Yes | Many functions are blocked then |
 

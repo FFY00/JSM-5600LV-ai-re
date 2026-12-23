@@ -11,7 +11,7 @@ All bytes are hexadecimal. Marks are explained in the [README](README.md#how-far
 5. **`02`:** if FIS was restarted, the vacuum state is asked again.
 6. **State and settings,** about 330 commands in the order of the [start-up list](listings/start-up-5.26.txt): vacuum state, beam on, backscatter table, scan speed, mains frequency, photo text, gun bias, stigmator and focus tables, filament 0, gun alignment, focus, magnification, contrast, kV.
    - **If EVAC reports a low vacuum machine,** the LV table follows: 50 `71 40` messages, 20 ms apart, from `adjust.ini`. **A missing line is sent as 0,** so a new installation without the old `adjust.ini` overwrites the table in the LV board with zeros. *[D: 10013A50, 1001404B]* That is the same as after a reset of the LV board: it uses its built-in table until it has learned new positions. *[F: LV V1.07, 3270, 2E6C; I]* A real table from a JSM-5600 is in the [floppy notes](../../Software/JSM-5600-floppies/README.md#lv-table).
-7. **Versions:** `6F aa`, then `DE nn`, for ten boards. Up to 16 tries of 0.1 s for each, so **every missing board adds about 1.6 s**. A missing version stops nothing. *[D: 10029990]*
+7. **Versions:** `6F aa`, then `DE nn`, for ten boards. Up to 16 tries of 0.1 s for each, so **every missing board adds about 1.6 s**, on a slow link more (3.8 s in a [real recording](6-real-recording.md#times) *[M]*). A missing version stops nothing. *[D: 10029990]*
 8. The program starts reading values, opens port 22301, and starts the panel and stage programs if they are switched on in `semmgr.ini`. *[D: SEMMGR32 408122]*
 
 **No version is compared with anything.** *[D: 10029990]*

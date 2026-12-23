@@ -28,6 +28,7 @@ The PC talks to the FIS processor. It is on a different board in each of the two
 | [3-running.md](3-running.md) | Start-up, reading values, pictures, errors, versions, writing your own program |
 | [4-troubleshooting.md](4-troubleshooting.md) | Symptoms and checks |
 | [5-own-software.md](5-own-software.md) | **Listening and controlling with your own software, from the safest way to the most powerful** |
+| [6-real-recording.md](6-real-recording.md) | What a published recording from a real JSM-5600 confirms, with real times |
 | [listings/](listings/) | All start-up commands of 5.26 and 4.04, the commands of every library function, the stage bytes |
 | [tools/](tools/) | Run the PC library without a microscope and see what it sends |
 
@@ -50,7 +51,7 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 ## Key findings
 
 1. **A "good" answer proves nothing.** On V1.32 it means only that FIS took the command. *[F: F3723; E: `replay.py`]* On V3.14 it means that some board sent a report with the right first byte, and only for commands with [flag 1](1-links.md#the-flag). The value in the report is not compared. *[F 3.14: F29C7, F86D4]* The best proof is a changed value in the [value table](3-running.md#reading-values).
-2. **PC software 5.26 starts without any error on FIS V1.32, but controls nothing.** All 413 of its board commands were answered with "good", and none reached the boards. It sends them with SCSI command `FA`, V1.32 knows only `C0`. *[E: `replay.py`]* **With Filipe's V3.14 the same start works.** 474 messages reached the bus and none was given up. *[E: [`replay314.py`](listings/start-with-fis-v314.txt)]*
+2. **PC software 5.26 starts without any error on FIS V1.32, but controls nothing.** All 413 of its board commands were answered with "good", and none reached the boards. It sends them with SCSI command `FA`, V1.32 knows only `C0`. *[E: `replay.py`]* A real JSM-5600 with FIS V1.21 [behaves the same](6-real-recording.md#why-nothing-reacted). *[M]* **With Filipe's V3.14 the same start works.** 474 messages reached the bus and none was given up. *[E: [`replay314.py`](listings/start-with-fis-v314.txt)]*
 3. **The PC software does not check the firmware versions.** It reads them, but starts with any answer. *[D: 10029990; E: `replay.py`]*
 4. **A command can get lost without a message.** If FIS answers "busy" (status 8), the library gives up at once. V1.32 answers this way. V3.14 uses status 2 with code 81, which the library repeats, so Filipe's machine is much safer here. *[E 3.14]* The library repeats only after a "check condition" (status 2). *[D: 10021AEE; E: `replay.py --old`]*
 5. **A damaged picture transfer is not noticed.** The program does not check the result of the single blocks. *[D: 1000F432]*
@@ -70,11 +71,12 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 | **F 3.14**, **E 3.14** | The same for V3.14, Filipe's FIS. Most were found in the [FIS V3.14 work](../../Boards/NP-image-memory/FIS-V3.14/README.md) and are taken over from there. Address F29C7 was also read for these pages |
 | **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3). Sheets 48 to 56 show the kind of NP board that Filipe has |
 | **E: tool** | Tested. The real program code did this in an emulator, see [tools](#tools) |
+| **M** | Measured by someone else on another JSM-5600 with an older FIS, see [the recording](6-real-recording.md) |
 | **P** | Seen in a board photo |
 | **C** | Calculated |
 | **I** | Inferred. Likely, but not proven |
 
-**Nothing here has been measured or sent to a microscope.**
+**Nothing here has been measured on, or sent to, either of our two microscopes.** One [recording from a third one](6-real-recording.md) confirms the start-up list and the format of the values.
 
 **Whole sessions with all real board programs** were run later on the [virtual microscope](../virtual-microscope/README.md). **The gap that remains:** the SCSI bus, the pumps, the gun and the picture are models.
 
@@ -83,7 +85,7 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 | Question | What settles it |
 |---|---|
 | Does EVAC act on the valve command `63 80`? It is not in the table of V2.01 | Read the service part of a complete V2.07 dump. **Do not try it on a running microscope** |
-| What does software 5.50 or 1.23 send? Which version belongs to FIS V1.32, which needs `C0`? 4.04 and 5.26 do not | Their `SEM32.DLL` |
+| What does software 5.50 or 1.23 send? Which version belongs to FIS V1.32, which needs `C0`, and to V1.21? 4.04 and 5.26 do not | Their `SEM32.DLL` |
 
 ## Tools
 

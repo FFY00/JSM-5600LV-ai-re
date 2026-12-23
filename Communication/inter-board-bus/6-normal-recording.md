@@ -55,7 +55,7 @@ At a normal exit the PC reads the LV table back: `7141 FF`, answered by about 50
 | `6303` | EVAC | 23.9 s |
 | `6304` | HT READY | 49 s |
 
-On the real machine the last two take minutes, more with a cold diffusion pump. *[I]* **Without `6304`, HT ON does nothing.** If the list stops at one step, look up that step in the [FH pages](../../Boards/FH-vacuum/README.md).
+**A real JSM-5600 needs much longer:** 96 s from `6302` to `6303`, and more than 125 s from there to `6304`, which the recording did not reach. *[[Recording by someone else](../pc-to-hardware/6-real-recording.md#times), unknown EVAC version]* A cold diffusion pump adds its warm-up. **Without `6304`, HT ON does nothing.** If the list stops at one step, look up that step in the [FH pages](../../Boards/FH-vacuum/README.md).
 
 ## Changing the kV
 

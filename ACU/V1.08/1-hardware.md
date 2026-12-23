@@ -1,0 +1,142 @@
+# ACU hardware
+
+Board AT, "ATT CPU B.", PK02591, sheets 62–65. Photos are from the "terminus" set (`Documentation/Board Close-ups/AT.jpg`). Wiring: sheet 61, and 67, 68 and 74 for the options. Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
+
+## DIP switch S1
+
+![S1 on the photographed board, 3 and 4 ON](dip-switch-s1.jpg)
+
+ON is up, towards the word "ON". ON connects the input to 0 V, and the firmware treats 0 as ON. It is read only once, at start-up. *[S: 63; F: 2F5E–305E]*
+
+| Switch | Option it enables | Messages | Photo |
+|---|---|---|---|
+| S1-1 | **BCX**: X-ray and ratemeter signals, scan area control | 72xx, 99xx, 9Axx | off |
+| S1-2 | **PCD**: probe current detector (Faraday cup) | 73xx | off |
+| **S1-3** | **VSITF**: vent interlock and HT READY contacts | 74xx | **ON** |
+| **S1-4** | **ESITF**: external scan, three channels | 75xx | **ON** |
+| S1-5 | **DMASW**: specimen current meter switch | 76xx | off |
+| S1-6 to S1-8 | Not used by the firmware | | off |
+
+The option names are from sheets 61 and 63. The full name of VSITF is not written anywhere.
+
+## MCU pins
+
+U44 is a Hitachi H8/338 (HD6473388CP, PLCC-84), 19.66 MHz. *[S: 62; F: 2E34]*
+
+| Port | MCU pins | Drives or reads |
+|---|---|---|
+| P1.0–P1.7 | 78, 77, 76, 75, 74, 73, 72, 71 | AD0–AD7: address and output data |
+| P3.0–P3.3 | 79, 80, 81, 82 | Board code ADD0–ADD3 |
+| P3.4 | 83 | Address strobe, active low |
+| P3.5 | 84 | Write strobe, active low |
+| P3.6 | 1 | Read strobe, active low |
+| P3.7 | 3 | 0 = internal bus, 1 = external connector AT1 |
+| P4.0–P4.7 | 52–59 | Input data |
+| P6.0 | 33 | RS485 driver enable, 1 = send |
+| P6.1 | 34 | RS485 receiver enable, always 0 = on |
+| TXD0, RXD0 | 22, 21 | RS485 data |
+| RES | 12 | Reset, from U41 at power-on or from AT4 / AT5 |
+
+Port 2, the A/D inputs and all interrupt inputs are unused. **P9.0–P9.2 and P6.6–P6.7 are set as outputs, although the drawing uses them as interrupt inputs INT0–2 and INT6–7.** This does no harm unless something drives AT1 pin A13 (INT0). *[F: 2E56–2E5E; S: 62]*
+
+## Internal bus
+
+The MCU side and the analog side are isolated by optocouplers. The four GALs decode the bus. *[S: 62, 63; G: U22, U23, U36, U37]*
+
+| P3 code | Address | Chip | Function |
+|---|---|---|---|
+| 70 | 00 read | U27 | DIP switch S1 |
+| 70 | 80 write | U20 | PCD and DMASW outputs |
+| 71 | 10–13 write, 18 | U14 | Horizontal DAC, then update |
+| 71 | 20–23 write, 28 | U9 | Vertical DAC, then update |
+| 71 | 2A write | U21 | Signal and scan selection |
+| 72 | 00 write | U24 | HT READY relays, ESITF channel |
+| 72 | 80 read | U29 | Option inputs |
+
+The DACs take two bytes. Address bit 0 selects gain (0) or offset (1), and bit 1 selects the high byte.
+
+### Outputs
+
+| Chip | Bit | Signal | 1 means |
+|---|---|---|---|
+| U20 | 0 | PCD, AT18 pin 2 | cup out. **0 = cup in**, line pulled to 0 V |
+| U20 | 1 | DMASW, AT19 pin 3 | line high (+24 V through 10 kΩ), 0 = pulled to 0 V |
+| U21 | 0 | XRAY1_2 | X-ray pulse input 2 instead of 1 |
+| U21 | 1 | RM1_2 | ratemeter amplifier selection |
+| U21 | 2 | LSP | ratemeter instead of video to the EOS board |
+| U21 | 3 | EXT_SCAN | external scan instead of internal |
+| U21 | 4 | LSP_EN | vertical scan × 2.2 (handwritten change) |
+| U24 | 0, 1 | RY1, RY2 | HT READY contacts closed |
+| U24 | 2, 3 | ES0, ES1 | ESITF channel: 00 = CH1, ES1 = CH2, ES0 = CH3 |
+
+*[S: 63, 64]*
+
+### Inputs (U29)
+
+| Bit | Signal | 0 means |
+|---|---|---|
+| 0 | PCD sense, AT18 pin 3 | cup is in |
+| 2, 3 | RY3, RY4 contacts | VENT LOCK input 1, 2 pulled to 0 V: vent allowed |
+| 4, 5, 6 | ES_SL0–2, AT17 pins 2, 3, 4 | CH1, CH2, CH3 asks for external scan |
+
+Bits 1 and 7 are not connected. An input must read the same three times, 25 ms apart, before the firmware acts. *[F: 328E–32A6, 306A; S: 63]*
+
+## Connectors
+
+| Connector | Goes to | Pins | Photo |
+|---|---|---|---|
+| AT2, AT3 | RS485: EOS board CD4, next board | 3 and 2 data, 1 guard | AT2 used |
+| AT4, AT5 | Reset, from EOS CD14 | 3 and 2 | AT4 used |
+| AT6 | LV-PS A-10 | 10 +5 V, 9 0 V, 6–8 +24 V, 1–3 0 V, 4–5 pump relay | used |
+| AT7 | EVAC board FH9 | same, straight through | |
+| AT8, AT20 | Regulator board AC10, ±5 V | 3 +5 V, 1 −5 V, 2 0 V | one used |
+| AT9 | BCX input panel | 2 and 4 X-ray 1, 2. 6 and 8 ratemeter 1, 2 | empty |
+| AT10 | External scan from ES board | 5 and 4 horizontal, 3 and 2 vertical | used |
+| AT11 | FIS board NP4 | 8 X-ray dot, 6 X-ray clock | empty |
+| AT12 | EOS CD11, ratemeter or video | 3 signal, 1 0 V | empty |
+| **AT13** | Video from video board DH11 | 3 signal, 1 0 V | **empty** |
+| AT14 | Internal scan from CH14 | 5 horizontal, 3 vertical | empty |
+| AT15 | Scan to CH5 | 5 horizontal, 3 vertical | used |
+| **AT16** | VSITF | see below | **used** |
+| AT17 | ES board, control | 2–4 requests, 6 and 7 channel, 8 −5 V, 10 +5 V | used |
+| AT18 | PCD | 1 0 V, 2 drive, 3 sense, 4 +24 V | hidden |
+| AT19 | DMASW | 1, 2 0 V, 3 drive, 4 +24 V | empty |
+| AT21 | Video to ES board | 3 signal, 1 0 V | used |
+| AT1 | External expansion bus | firmware never uses it | empty |
+
+*[S: 61–65, 67, 74; P: AT.jpg]*
+
+**AT16 (VSITF).** Drawn for two external units, CH1 and CH2. *[S: 63]*
+
+| Pins | Function |
+|---|---|
+| 2, with 1 = 0 V | VENT LOCK CH1. Pull to 0 V to **allow** vent (24 V relay coil RY3) |
+| 4, with 3 = 0 V | VENT LOCK CH2. Same, RY4 |
+| 5, 6, 7 | HT READY CH1: common, closed at HT READY, open at HT READY |
+| 8, 9, 10 | HT READY CH2: same order |
+
+## Analog path
+
+**Scan:** internal scan from AT14 passes the DACs, then switch U2, then AT15. External scan from AT10 goes straight to U2.
+
+Output = scan × gain / 4096 + 2.5 V × (offset / 2044 − 1). An offset near 2048 is therefore centred. *[S: 64, calculated from R33–R41]*
+
+**Video:** AT13 is buffered and sent to AT21, and through U10 to AT12.
+
+## Test points and LEDs
+
+| Point | Signal |
+|---|---|
+| TP8, TP6 | Internal scan in, horizontal and vertical |
+| TP1, TP2 | The same after the DACs |
+| TP4, TP3 | Scan output to CH5, horizontal and vertical |
+| TP5 | Ratemeter or video to AT12 |
+| TP7 | +2.5 V reference |
+| TP9 | X-ray dot signal |
+| AG1, AG2 | Analog 0 V |
+| DG1, LG1 | Digital 0 V, +24 V return |
+
+| LED | Meaning |
+|---|---|
+| LD2 INT | Internal bus access. Lit only 0.2 % of the time when running, so at best a very faint glow. Dark while waiting for message 6000 *[S: 62; G: U36; E]* |
+| LD1 EXT | External bus access. Never lights, because the firmware never uses it *[F: all calls of 2410 and 25CC]* |

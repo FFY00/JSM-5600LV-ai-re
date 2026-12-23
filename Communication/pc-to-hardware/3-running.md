@@ -7,7 +7,7 @@ All bytes are hexadecimal. Marks are explained in the [README](README.md#how-far
 1. `SEMMGR32.EXE` starts and loads `SEM32.DLL`. *[D: SEMMGR32 406743]*
 2. **ASPI** is checked. Failure: box "ASPI for windows failed init".
 3. **Search:** identity command `12` to every address. Nothing found: box "Not found SEM". *[D: 10022BB9]*
-4. **Size and model:** `CC 80`, `CC 81`. Model 5600 is `15 E0`, 5500 `15 7C`. An unknown model is treated as a 5600, without a message. *[D: 10029990; E: `replay.py`]*
+4. **Size and model:** `CC 80`, `CC 81`. Model 5600 is `15 E0`, 5500 `15 7C`. V3.14 takes it from [switch S1](1-links.md#switch-s1-on-the-np-board). V1.32 does not know this command and answers with the table size instead. An unknown model is treated as a 5600, without a message. *[D: 10029990; E: `replay.py`]*
 5. **`02`:** if FIS was restarted, the vacuum state is asked again.
 6. **State and settings,** about 330 commands in the order of the [start-up list](listings/start-up-5.26.txt): vacuum state, beam on, backscatter table, scan speed, mains frequency, photo text, gun bias, stigmator and focus tables, filament 0, gun alignment, focus, magnification, contrast, kV.
    - **If EVAC reports a low vacuum machine,** the LV table follows: 50 `71 40` messages, 20 ms apart, from `adjust.ini`. **A missing line is sent as 0,** so a new installation without the old `adjust.ini` overwrites the table in the LV board with zeros. *[D: 10013A50, 1001404B]* A real table from a JSM-5600 is in the [floppy notes](../../Software/JSM-5600-floppies/README.md#lv-table).
@@ -20,7 +20,7 @@ HT ON, EVAC and VENT are not among the start-up commands. *[E: start-up list]*
 
 ## Reading values
 
-`SEMMGR32.EXE` sends `D0` on a 10 ms timer. *[D: SEMMGR32 40113E, 4057AF]* The number of values comes from `CC 80`. V1.32 has 142. For V3.14 it is not known. The answer has 4 bytes for each value:
+`SEMMGR32.EXE` sends `D0` on a 10 ms timer. *[D: SEMMGR32 40113E, 4057AF]* The number of values comes from `CC 80`. V3.14 has 152, V1.32 has 142. *[E 3.14; E]* The answer has 4 bytes for each value:
 
 | Byte | Content |
 |---|---|
@@ -80,25 +80,31 @@ This is the PC side, so it is valid for both microscopes.
 
 *[D: 10021AEE]* Most callers ignore a failure. Only the `D0` reading stops the program, with "Disconnected !!", after a single failed read. *[D: SEMMGR32 406743]*
 
-**The next two points are about terminus' V1.32. How V3.14 behaves is not known.**
+### FIS V3.14, Filipe
 
-**FIS V1.32 uses status 8 for a full queue, not code 81.** In the test, 27 of 410 start-up messages were lost this way, although they came 40 ms apart. The bus carries about 19 messages per second. *[E: `replay.py --old`; the emulated boards are simplified, so the real rate can differ]*
+- **Queue full: status 2, code 81,** as 5.26 expects. About 42 short messages fit. *[E 3.14]*
+- **Board silent: status 2, code 82** after 1 s, for commands with flag 1. With 8 tries the library needs about 9 s for one such command. *[calculated from D: 10021AEE and F 3.14]*
+- 226 of the start-up commands have flag 1. *[E: start-up list]* **So if the bus does not run, the start takes minutes instead of seconds.** The main window waits only 120 s and then closes without a message. *[[software pages](../../Software/5.26/README.md); the result is I]*
+- **Interrupted transfer:** FIS waits without a limit, but a SCSI bus reset frees it. The first command after that gets a wrong answer, the next one is right. *[F 3.14: F25F4; E 3.14, with a model of the SCSI chip made from NEC's manual]*
+
+### FIS V1.32, terminus
+
+**It uses status 8 for a full queue, not code 81.** In the test, 27 of 410 start-up messages were lost this way, although they came 40 ms apart. The bus carries about 19 messages per second. *[E: `replay.py --old`; the emulated boards are simplified, so the real rate can differ]*
 
 FIS V1.32 also has a command 02 rule: if the PC sends `77 E0` and then no `02` for about 2.5 s, FIS switches the front panel on again. Software 5.26 sends `02` only at its start. *[F: F1FA3; D]*
 
 ## Versions
 
-Which commands fit together. FIS V3.14 is missing here because it has not been dumped.
+| | FIS V1.32 (terminus) | FIS V3.14 (Filipe) | PC software 5.26 (Filipe) |
+|---|---|---|---|
+| Message to a board | `C0` | `FA`, also `C0` | `FA` |
+| `C1`, `CB`, `D1` | Unknown, answered "good" without data | Known | Sent, `CB` and `D1` only for the JSM-5900 family |
+| Queue full | Status 8 | Status 2, code 81 | Repeats after code 81 or 82, not after status 8 |
+| Values | 142 | 152 | Asks for the number |
+| Command 02 | Expected regularly | Known. What it depends on is not checked yet | Only at the start |
+| Reading values, pictures, versions, brightness tables | Same | Same commands | Same |
 
-| | FIS V1.32 (terminus) | PC software 5.26 (Filipe) |
-|---|---|---|
-| Message to a board | `C0` | `FA` |
-| `C1`, `CB`, `D1` | Unknown, answered "good" without data | Sent, `CB` and `D1` only for the JSM-5900 family |
-| Queue full | Status 8 | Expects status 2 with 81 or 82 |
-| Command 02 | Expected regularly | Only at the start |
-| Reading values, pictures, versions, brightness tables | Same | Same |
-
-So 5.26 needs a newer FIS, such as Filipe's V3.14. *[I]* Software for V1.32 must be older than 5.26. Its library sends `C0`. *[I]*
+**So 5.26 fits Filipe's V3.14 and not V1.32.** *[F 3.14, E 3.14; E: `replay.py`]* Software for V1.32 must be older than 5.26. Its library sends `C0`. *[I]*
 
 **Check a `SEM32.DLL` before you install it.** This shows `FA` or another command for a known message:
 
@@ -120,7 +126,7 @@ Identity:
 sudo sg_raw -r 36 /dev/sg2 12 00 00 00 24 00
 ```
 
-FIS version, **the first thing to find out**. V1.32 answers with the text `FIS     Ver1.32 99/07/19`. Filipe's should show 3.14, its label. *[I]*
+FIS version, **the first thing to find out**. V1.32 answers with the text `FIS     Ver1.32 99/07/19`. Filipe's should give `FIS     Ver3.14 01/11/28`. *[F 3.14: text at FC2B6]*
 
 ```bash
 sudo sg_raw -r 24 /dev/sg2 DE 00 00 00 18 00
@@ -132,13 +138,19 @@ Number of values. The last byte of the answer is what goes into the fifth byte o
 sudo sg_raw -r 4 /dev/sg2 CC 80 00 00 04 00
 ```
 
-All values, here for the 142 (`8E`) of V1.32:
+All values, 152 (`98`) on Filipe's V3.14:
+
+```bash
+sudo sg_raw -r 608 /dev/sg2 D0 00 00 00 98 00
+```
+
+142 (`8E`) on V1.32:
 
 ```bash
 sudo sg_raw -r 568 /dev/sg2 D0 00 00 00 8E 00
 ```
 
-Next step, the first message to a board. It asks EVAC for its version and changes nothing in the vacuum. The first command is for Filipe's V3.14 *[I]*, the second for V1.32:
+Next step, the first message to a board. It asks EVAC for its version and changes nothing in the vacuum. The first command is for Filipe's V3.14, the second for V1.32:
 
 ```bash
 printf '\x01\x00\x00\x02\x6f\x25' | sudo sg_raw -s 6 /dev/sg2 FA 00 00 00 00 00 00 00 06 00
@@ -153,16 +165,16 @@ Then read it:
 sudo sg_raw -r 24 /dev/sg2 DE 05 00 00 18 00
 ```
 
-If a version appears only after one of the two, that is the right form for this microscope. *[I]*
+If the version of EVAC appears, the whole chain works: PC, SCSI, FIS, bus and EVAC.
 
 ## Writing your own program
 
-1. Find the device by `JEOL`, read `DE 00`, choose `FA` (V3.14 *[I]*) or `C0` (V1.32).
+1. Find the device by `JEOL`, read `DE 00`, choose `FA` (V3.14) or `C0` (V1.32).
 2. Read `D0` regularly, about 10 times a second is enough for display. *[I]*
-3. **Send one message at a time and wait for its register** before the next. Leave at least 60 ms between messages. If FIS answers status 8, wait and repeat.
+3. **Send one message at a time and wait for its register** before the next. Leave at least 60 ms between messages. If FIS answers status 8, or status 2 with code 81, wait and repeat. On V3.14, flag 1 does the waiting for you. Before you repeat after code 82, read the register: the board may have done it.
 4. Send the settings of this microscope at the start. They are in the JEOL settings files, not in the boards. Without them the magnification, bias and focus tables are wrong or empty. Record what the JEOL software sends and copy it.
 5. **Build in the protections that the JEOL program has:** no HT unless register 01 is 4, HT off above 150 µA, HT off at exit, 3 s between lowering the filament and HT off, stage limits.
-6. Answer register FB. On V1.32 you can also leave out command 02, because there the EVAC button works without the PC if no 02 comes for 0.5 s. *[F: F0BBF]* On V3.14 this is not known.
-7. If your program crashes, HT stays as it was. FIS does not switch it off. *[I: no such code was found in V1.32. V3.14 is not known, so expect the worst]*
+6. Answer register FB. On V1.32 you can also leave out command 02, because there the EVAC button works without the PC if no 02 comes for 0.5 s. *[F: F0BBF]* On V3.14 this is not checked yet.
+7. If your program crashes, HT stays as it was. FIS does not switch it off. *[I: no such code was found in V1.32. V3.14 is not checked for this yet, so expect the worst]*
 
 More on the PC side: [what a replacement needs](../../Software/5.26/5-replacing-it.md).

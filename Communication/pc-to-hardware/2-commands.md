@@ -25,7 +25,7 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | **F0 `63 80 ...`** | Valve picture of the service tool: opens and closes single valves | **Air into a hot diffusion pump, oil into the column** | Not known. V2.01 does not list it |
 | F0 `65 nn` | Changes the vacuum system type | Wrong pump sequence. Whether EVAC accepts it is not known | Not known |
 | EVAC `77 F1`, `77 F2` | Force a fault, move the airlock step. No JEOL function sends them | Stops the pump-down | |
-| EVAC `77 E0` | Front panel off | EVAC and VENT buttons do nothing | V1.32 switches it on again after 2.5 s without command 02. **V3.14: not known, so do not count on it** |
+| EVAC `77 E0` | Front panel off | EVAC and VENT buttons do nothing | V1.32 switches it on again after 2.5 s without command 02. **V3.14: not checked yet, so do not count on it** |
 | LV `71 01`, `71 06`, `71 16`, `71 42` | Moves the needle valve | Gas into the chamber. `71 01` can move it even in high vacuum | Partly none, see [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#received) |
 | OPTION `73 01` | Moves the probe current detector in | Can hit something under the lens *[I]* | |
 | Stage moves | Drives the stage | **Hits the lens or a detector** | Only `MS.EXE`. See [motor stage](1-links.md#motor-stage) |
@@ -34,9 +34,9 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 
 ## SCSI commands
 
-**What 5.26 sends is proven, and that is what Filipe's FIS V3.14 has to handle.** The answers were checked with terminus' V1.32 only. The linked register and scan mode tables are also from V1.32. For V3.14 they are a good guide, because 5.26 uses the same numbers, but not proven. *[I]*
+**Filipe's FIS V3.14 knows every command in this table.** *[F 3.14: command list at F26D6]* The details of the answers were checked with terminus' V1.32. The linked register and scan mode tables are also from V1.32. For V3.14 they are a good guide, because 5.26 uses the same numbers, but not proven. *[I]*
 
-"New" means that 5.26 uses it and FIS V1.32 does not know it. `02`, `03` and `C0` come from V1.32. 5.26 sends `02` only at its start and `03` and `C0` never.
+"New" means that 5.26 uses it and FIS V1.32 does not know it. `02`, `03` and `C0` are known to both FIS versions. 5.26 sends `02` only at its start and `03` and `C0` never.
 
 | Command | Meaning | Data |
 |---|---|---|
@@ -44,7 +44,7 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | `12 00 00 00 24 00` | Identity | 36 bytes in |
 | `02` | Anything new? Status 2 = yes, or FIS was restarted | |
 | `03` | Reason for the last status 2 | 18 bytes in |
-| **`D0 00 00 00 nn 00`** | **All values.** nn = number of values, 8E for 142 | 4 bytes for each value |
+| **`D0 00 00 00 nn 00`** | **All values.** nn = number of values: 98 (152) on V3.14, 8E (142) on V1.32 | 4 bytes for each value |
 | `CC 80`, `CC 81` + `00 00 04 00` | Size of the table and number of values / model number | 4 bytes in |
 | `C4`, `C5`, `C6`, `C7`, `C8`, `CA`, `CC`, `CE` + `rr 00 00 04 00` | One value, register rr. [Which command for which register](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md#registers) | 4 bytes in. `C7`: 18 bytes |
 | `DE nn 00 00 18 00` | Version of a board. 0 FIS, 1 AUTO, 2 EOS, 3 PANEL, 4 HT, 5 EVAC, 6 PRD, 7 LV, 8 OPTION, 9 LBG | 24 bytes in |

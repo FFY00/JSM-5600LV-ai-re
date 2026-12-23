@@ -15,11 +15,11 @@ The PC talks to the FIS processor. It is on a different board in each of the two
 | | Filipe (FFY00) | terminus |
 |---|---|---|
 | FIS board | **NP PP02183-1. There is no NM board** | NM PP02181-4 |
-| FIS version | **V3.14, not dumped** | V1.32 |
+| FIS version | **V3.14**, 2001-11-28 | V1.32, 1999-07-19 |
 | PC software | 5.26 | unknown |
-| What these pages can say | PC side: proven. Cables and parts: from the drawings. **How FIS reacts: not known** | FIS side: proven. PC side: unknown |
+| What these pages can say | PC side and FIS commands: proven. Cables and parts: from the drawings | FIS side: proven. PC side: unknown |
 
-**Everything marked V1.32 or F: F... is about terminus' FIS.** It may be different on Filipe's. More: [FIS V3.14](../../Boards/NP-image-memory/FIS-V3.14/README.md).
+**The two FIS programs differ,** so each statement about FIS names its version. V3.14 was dumped on 2026-12-23. What has not been checked in it yet is marked. More: [FIS V3.14](../../Boards/NP-image-memory/FIS-V3.14/README.md).
 
 | File | Contents |
 |---|---|
@@ -48,10 +48,10 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 
 ## Key findings
 
-1. **A "good" answer proves nothing.** On V1.32 it means FIS took the command, not that a board did it. *[F: F3723; E: `replay.py`]* Assume the same for V3.14. *[I]* The only proof is a changed value in the [value table](3-running.md#reading-values).
-2. **PC software 5.26 starts without any error on FIS V1.32, but controls nothing.** All 413 of its board commands were answered with "good", and none reached the boards. It sends them with SCSI command `FA`, V1.32 knows only `C0`. *[E: `replay.py`]* **This is not Filipe's combination.** That has V3.14, which should know `FA`, because it is used with 5.26. *[I]*
+1. **A "good" answer proves nothing.** On V1.32 it means only that FIS took the command. *[F: F3723; E: `replay.py`]* On V3.14 it means that the board reported the value, but only for commands with [flag 1](1-links.md#the-flag). *[F 3.14: F29C7]* The best proof is a changed value in the [value table](3-running.md#reading-values).
+2. **PC software 5.26 starts without any error on FIS V1.32, but controls nothing.** All 413 of its board commands were answered with "good", and none reached the boards. It sends them with SCSI command `FA`, V1.32 knows only `C0`. *[E: `replay.py`]* **Filipe's V3.14 knows `FA`,** and an `FA` message reached all boards in the emulator. *[F 3.14: F29C7; E 3.14]*
 3. **The PC software does not check the firmware versions.** It reads them, but starts with any answer. *[D: 10029990; E: `replay.py`]*
-4. **A command can get lost without a message.** If FIS answers "busy" (status 8), the library gives up at once. V1.32 does answer this way, V3.14 is not known. It repeats only after a "check condition" (status 2). *[D: 10021AEE; E: `replay.py --old`]*
+4. **A command can get lost without a message.** If FIS answers "busy" (status 8), the library gives up at once. V1.32 answers this way. V3.14 uses status 2 with code 81, which the library repeats, so Filipe's machine is much safer here. *[E 3.14]* The library repeats only after a "check condition" (status 2). *[D: 10021AEE; E: `replay.py --old`]*
 5. **A damaged picture transfer is not noticed.** The program does not check the result of the single blocks. *[D: 1000F432]*
 6. **Every start sends commands to the column.** Among them filament 0, unblank the beam, kV and lens values. It sends neither HT ON nor a pump or vent command. *[E: [start-up list](listings/start-up-5.26.txt)]*
 7. **The limits that keep the motor stage from hitting something are only in `MS.EXE`.** Bytes sent straight to the stage controller bypass them. *[D: MS 40CB90, 40C5F0; that the controller has no limits of its own is not known]*
@@ -62,6 +62,7 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 |---|---|
 | **D: address** | Proven. Read in the PC program at that address. `SEM32.DLL` unless another program is named. All version 5.26 |
 | **F: address** | Proven for that version only. Read in the firmware of FIS V1.32 (terminus), or of the board that is named |
+| **F 3.14**, **E 3.14** | The same for V3.14, Filipe's FIS. Most were found in the [FIS V3.14 work](../../Boards/NP-image-memory/FIS-V3.14/README.md) and are taken over from there. Address F29C7 was also read for these pages |
 | **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3). Sheets 48 to 56 show the kind of NP board that Filipe has |
 | **E: tool** | Tested. The real program code did this in an emulator, see [tools](#tools) |
 | **P** | Seen in a board photo |
@@ -70,15 +71,13 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 
 **Nothing here has been measured or sent to a microscope.**
 
-**The gap in this work:** no firmware that understands `FA` has been dumped. The PC side of `FA` is proven. What V3.14 does with it is inferred from the PC side.
+**The gap in this work:** the PC library has not been run against V3.14 in one emulator, only against V1.32. For V3.14 the two sides were compared by reading. The dump of V3.14 holds the upper 64 KB of the program space. The lower half was not read and is probably empty, see [Firmware](../../Firmware/README.md).
 
 ## Open questions
 
 | Question | What settles it |
 |---|---|
-| Does FIS V3.14 take command `FA`? Filipe's machine has V3.14, on [NP U20 and U21](../../sem-ffy00-photos.md#there-is-no-nm-board). It has no NM board | A dump of those two chips |
-| What does the second header byte of `FA` do? | A dump of that newer FIS |
-| Does a newer FIS answer errors 81 and 82, as 5.26 expects? | The same dump |
+| Does V3.14 start the pump-down by itself and switch the front panel on again if the PC is silent, as V1.32 does? | Reading V3.14 further |
 | Does EVAC act on the valve command `63 80`? It is not in the table of V2.01 | Read the service part of a complete V2.07 dump. **Do not try it on a running microscope** |
 | What does software 5.50 or 1.23 send? | Its `SEM32.DLL` |
 | Does the motor stage controller have its own limits? In Filipe's machine it is made by Deben: boards EF PP02146-2 and EH PP02147-1 | A dump of its program chip, or its manual |
@@ -104,6 +103,6 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetHT 1
 |---|---|---|
 | `pc_commands.py ... start` | Lists the start-up commands | 2 s |
 | `pc_commands.py ... all` | Calls all 694 functions with several values | 30 s |
-| `replay.py` | Connects `SEM32.DLL` to the real FIS V1.32 firmware (terminus). There is no dump of Filipe's V3.14 to do the same. `--old` rewrites `FA` as `C0` | 10 to 20 s |
+| `replay.py` | Connects `SEM32.DLL` to the real FIS V1.32 firmware (terminus). V3.14 needs a model of its other SCSI chip and does not run here. `--old` rewrites `FA` as `C0` | 10 to 20 s |
 | `images.py` | Transfers three test pictures and compares every pixel | 16 s |
 | `stage.py /tmp/sem/_MS.EXE /tmp/windows` | Shows the exact bytes to the motor stage | 2 s |

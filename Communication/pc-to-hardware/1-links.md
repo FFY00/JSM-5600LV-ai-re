@@ -11,12 +11,31 @@ All bytes are hexadecimal. Marks are explained in the [README](README.md#how-far
 | Connector on the board | NM1. The name stays although the board is NP *[S: 48, 52]* | NM1 *[P]* |
 | Socket on the rear | SCSI, 50 pins *[S: 48]* | Not known, no drawing of this machine |
 | SCSI chip | U8, uPD72611 *[S: 52; P]* | U2, MB89352A *[P, F]* |
-| Address switch | Probably **STATUS** on the rear, connected to NM3, values 1, 2, 4, 8 *[S: 48; its use is I]* | Rear switch on NM3, read only when FIS is reset *[F: F26E9]* |
+| Address switch | Probably **STATUS** on the rear, connected to NM3, values 1, 2, 4, 8 *[S: 48; its use is I]*. **Not S1 on the board,** see [below](#switch-s1-on-the-np-board) | Rear switch on NM3, read only when FIS is reset *[F: F26E9]* |
 | Terminator | Fixed on the board, RB13 to RB18 *[S: 52]* | Not drawn |
 | Fuse F1, 1 A | Feeds **only** the TERMPWR pin of the cable. The terminator on the board works without it *[S: 52]* | Terminator power *[P, I]* |
-| Identity | Starts with `JEOL`, or 5.26 would not find it. The rest is not known *[D]* | `JEOL    PCSEM`, type 3 (processor), LUN 0 *[F: F284D]* |
+| Identity | The program holds `JEOL    PCSEM` and `JEOL    JSM-`. Which one is sent was not checked. 5.26 accepts both *[F 3.14: FC808, FC82C; D]* | `JEOL    PCSEM`, type 3 (processor), LUN 0 *[F: F284D]* |
 
-**On the PC, software 5.26:**
+### Switch S1 on the NP board
+
+Filipe's board only. **S1 tells FIS which microscope this is, so leave it as it is.** ON = 0, switch 1 is the lowest bit. *[F 3.14, E 3.14; S: 50]*
+
+| Switches 1 to 4 | Value | Model |
+|---|---|---|
+| all ON | 0 | 5000 |
+| 1 OFF | 1 | 5500 |
+| **2 OFF. Filipe's setting** | **2** | **5600** |
+| 1, 2 OFF | 3 | 5900 |
+| 3 OFF | 4 | 5901 |
+| 1, 3 OFF | 5 | 5550 |
+| 2, 3 OFF | 6 | 5650 |
+| 1, 2, 3 OFF | 7 | 5950 |
+
+The PC gets this model at the start with `CC 81` and behaves accordingly. With 5900, 5901 and 5950 both sides use a different way to the column. **With such a setting a JSM-5600 cannot be controlled.** *[I]*
+
+Switch 8 OFF makes FIS send text messages on the RS-232 connector NM2. *[F 3.14, E 3.14]* It could help in a repair. The speed was not checked for these pages.
+
+### On the PC, software 5.26
 
 | Item | Value | Source |
 |---|---|---|
@@ -35,7 +54,7 @@ The boards talk in short messages on the RS485 bus, for example `40 01` for HT o
 
 ### New way, `FA`: PC software 5.26
 
-Filipe's microscope runs with 5.26, so its FIS V3.14 should take this form. *[I]*
+This is what Filipe's microscope uses. FIS V3.14 takes it. *[F 3.14: F29C7; E 3.14]*
 
 ```
 FA 00 00 00 00 00 00 LH LL 00      LH LL = length of the data, header included
@@ -64,11 +83,33 @@ FA 00 00 00 00 00 00 00 06 00      data: 02 01 00 02 40 01
 | 09 | Stage, JSM-5900 family only | |
 | F0, FF | Raw and service messages. FF also for asking the panel version | |
 
-The flag is 0 or 1. It is 1 mostly for commands that a board confirms. It could mean "wait for an answer". *[I]* **To be safe, use the same flag as JEOL**, see the number in brackets in the [function list](listings/all-functions-5.26.txt).
+**V3.14 does not send the message to one board only.** Any board byte except 00 puts it on the bus, where every board hears it. With 00 nothing goes to the bus. *[F 3.14: F2A10 to F2A34]* The exact board byte matters only on the JSM-5900 family. *[F 3.14: F2A39]* Still use the right one.
+
+#### The flag
+
+*[F 3.14: F2C01 to F2CB5; E 3.14]*
+
+| Flag | FIS V3.14 |
+|---|---|
+| 0 | Puts the message in the queue and answers "good" at once |
+| **1** | Holds the command until a board reports the value, then answers "good". **No report within 1 s: status 2, key 9, code 82** |
+
+The report that FIS waits for:
+
+| First byte sent | Report |
+|---|---|
+| 00 to 1D | + 80. `0D` waits for `8D` |
+| 1E with 00 to 0F | Second byte + 80 |
+| 20 to 3F | + 60. `30` waits for `90` |
+| 1F, 40 to 5F, 63, 64, 65, 69, 71, 73, 79 | The same byte |
+| Any other | **Never recognised, always code 82 after 1 s**, even if the board did it |
+
+- **Use the same flag as JEOL.** It is the number in brackets in the [function list](listings/all-functions-5.26.txt). JEOL never sets flag 1 for a message from the last row. *[E: function list, compared with F 3.14]*
+- Code 82 does not prove that nothing happened. The message was sent, only the report is missing. The library then sends it again, up to 8 times. *[D: 10021AEE]* **A relative step could be done more than once.** *[I]*
 
 ### Old way, `C0`: FIS V1.32 (terminus)
 
-Whether V3.14 still takes `C0` is not known. 5.26 never sends it.
+V3.14 still takes `C0` too. *[E 3.14]* 5.26 never sends it.
 
 ```
 C0 00 00 00 N 00                   N = length of the message + 1

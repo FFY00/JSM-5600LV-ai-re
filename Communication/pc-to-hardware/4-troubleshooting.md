@@ -16,6 +16,7 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 | Program opens, **values are right, no button works** | Commands do not reach the boards | [No reaction](#values-show-but-nothing-reacts) |
 | Program opens, **values are empty or never change** | The board bus stands still | [No values](#no-values) |
 | Some commands work, some do not | One board, or lost commands | [Some commands](#only-some-commands-work) |
+| **Start picture, then nothing after about 2 minutes** | On Filipe's machine probably a stopped board bus: the start then takes minutes, and the window gives up *[I]* | [No values](#no-values) |
 | "Disconnected !!" | One read of the values failed or took over 5 s | [Disconnected](#disconnected) |
 | Stored picture is fine, live picture is missing | A different cable | VIDEO 1 on the rear, and the video card. [Live picture](1-links.md#live-picture) |
 | Live picture is fine, stored picture has a wrong stripe or block | A 64 KB block was lost in the transfer. The program does not notice | SCSI cable, terminator |
@@ -45,19 +46,19 @@ In this order:
 3. **Address:** it must not be the number of the SCSI card (usually 7) or of another device.
    - Filipe: probably the STATUS switch on the rear *[S: 48; I]*. **Note its position before you turn it.**
    - terminus: the switch on the rear. *[F: F26E9]*
-   - Switch the microscope off and on after a change. V1.32 reads the switch only at a reset, and V3.14 may do the same.
+   - Switch the microscope off and on after a change. V1.32 reads the switch only at a reset. For V3.14 this was not checked.
 4. **Cable and terminator:** both ends of the SCSI chain need a terminator, and the microscope should be at one end.
    - Filipe: the terminator is fixed on the NP board and works without fuse F1. F1 (1 A) only feeds the pin that supplies a terminator at the other end. So a blown F1 matters only if that one has no supply of its own. *[S: 52; the effect is I]*
    - terminus: F1 (1 A) on the NM board supplies the terminator. *[P, I]*
-5. **FIS hangs:** if the PC crashed during a transfer, switch the microscope off and on.
-   - terminus: V1.32 can wait forever while its LEDs still blink. *[E: `abort`, [FIS V1.32](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#scsi)]*
-   - Filipe: not known, other SCSI chip and other program. Switching off and on is still worth trying.
+5. **FIS hangs:** if the PC crashed during a transfer, the microscope can wait forever while its LEDs still blink.
+   - terminus: only switching the microscope off and on helps. *[E: `abort`, [FIS V1.32](../../Boards/NM-image-processor/FIS-V1.32/3-troubleshooting.md#scsi)]*
+   - Filipe: **restart the PC.** A SCSI bus reset frees V3.14, and most SCSI cards do one at start. *[E 3.14; the card is I]* If that does not help, switch the microscope off and on.
 
 ## Values show, but nothing reacts
 
 | Check | Result | Cause |
 |---|---|---|
-| FIS version, on the version page of the software or the chip labels. Filipe: NP U20 and U21, **V3.14, which should fit 5.26** *[I]*. terminus: NM U28 and U31, V1.32 | V1.32 or older with software 5.26 | **They do not fit.** The program starts without an error and every command is lost. *[E: `replay.py`]* |
+| FIS version, on the version page of the software or the chip labels. Filipe: NP U20 and U21, **V3.14, which fits 5.26** *[F 3.14, E 3.14]*. terminus: NM U28 and U31, V1.32 | V1.32 or older with software 5.26 | **They do not fit.** The program starts without an error and every command is lost. *[E: `replay.py`]* |
 | | V3.14 with 5.26 | Go on |
 | Do values change when you use the front panel of the microscope? | No | The bus stands still, see [No values](#no-values) |
 | Is the beam blanked, or external scan, photo or an automatic function on? | Yes | Many functions are blocked then |
@@ -66,15 +67,15 @@ In this order:
 
 ## No values
 
-On terminus' V1.32 the bus starts only if EOS, HT, AUTO and EVAC all answer. One dead or unplugged board stops everything, and the PC still sees a healthy SCSI device.
+On both microscopes the bus starts only if EOS, HT, AUTO and EVAC all answer. *[F, E; F 3.14, E 3.14]* One dead or unplugged board stops everything, and the PC still sees a healthy SCSI device.
 
-**Whether Filipe's V3.14 needs the same boards is not known.** It is worth checking them all the same, and a recording of the bus would answer it.
+**Filipe's NP board:** check switch S1 as well. Only switch 2 may be OFF among 1 to 4. For the models 5900, 5901 and 5950 FIS starts the bus differently and looks for the column on another connector. [S1](1-links.md#switch-s1-on-the-np-board) *[F 3.14, E 3.14]*
 
 Both microscopes: [listen to the bus](../inter-board-bus/5-troubleshooting.md#listen-to-the-bus). The connectors NM6 and NM7 have the same names on both boards. *[S: 48, 49]* The patterns in [find the missing board](../inter-board-bus/5-troubleshooting.md#find-the-missing-board) come from V1.32.
 
 ## Only some commands work
 
-1. **All commands of one board fail:** look at that board. Its version is missing too. Which command belongs to which board is in the [command tables](2-commands.md#board-messages).
+1. **All commands of one board fail,** and on Filipe's machine each one takes about 9 s: look at that board. Its version is missing too. Which command belongs to which board is in the [command tables](2-commands.md#board-messages).
 2. **It changes from start to start:** commands may get lost because the queue in FIS is full. This was seen with V1.32 in the emulator. After a start with wrong magnification, focus or bias, close the program and start it again. *[I]*
 3. **An automatic function ends without effect:** AUTO does not report failure. See [V50-AUTO](../../Boards/CD-electron-optics/V50-AUTO-V1.24/README.md).
 
@@ -96,7 +97,7 @@ The version page of the software shows what each board answered. An empty line m
 |---|---|
 | `Found Sem` / `Not found Sem` | Result of the search |
 | `485COM Busy`, `RS485 buffer full` | FIS has too many messages waiting. Repeated |
-| `RS485 no reply` | FIS says the board does not answer. Repeated |
+| `RS485 no reply` | FIS got no report from the board within 1 s. Repeated. On V3.14 only |
 | `Retry Error` | Given up after 8 tries. **This command was lost** |
 | `NG` | Given up at once. **This command was lost** |
 | `SS_ABORTED`, `SS_ABORT_FAIL` | No answer within 5 s |

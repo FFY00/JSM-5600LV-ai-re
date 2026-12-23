@@ -15,7 +15,7 @@ What the web says about the parts on the supply, relay, lens, scan, detector and
 
 **Still open:** the true values of [F2, F3, F7 and F9](#fuses-f2-f3-f7-and-f9), and the [missing drawings](#missing-drawings).
 
-Searched in English, Japanese, German, French, Italian, Russian and Chinese. The last rounds gave nothing new on the fuses and drawings. The index of the Internet Archive came back late that evening and was searched too.
+Searched in English, Japanese, German, French, Italian, Russian, Chinese and Korean, and in the Internet Archive. **The search ended on 2026-12-23 after two rounds in a row without anything new.**
 
 ## Mains filter GT-22001V
 
@@ -173,7 +173,7 @@ Another owner is [restoring a JSM-6400](https://semgarage.com/power-issues) (202
 
 No trace of PK02135, PK02181, PK02182, PK02222 or PK02631 in any language tried. A [5800 electrical service guide](https://www.scribd.com/document/1002607838/5800-Service-Guide-Electrical) is listed on Scribd. The page did not open without a script check, so it is **not known whether it is for the JEOL machine.** Another maker sells a water sampler called 5800, with a "service guide" too.
 
-The index of the Internet Archive was searched for the old sites of JEOL in Japan, the USA, Europe, France and the UK, and of JEOL Datum. It holds product pages, brochures, magazines and lists of specimen holders, but no drawings, lists of electronic parts or service manuals.
+The index of the Internet Archive was searched for the sites of JEOL in Japan, the USA, Europe, Germany, France, the UK and Australia, and of JEOL Datum. The years after 2004, and the German, French, British and Australian sites, were searched by file name only. The French list was cut at 3000 entries. It holds product pages, brochures, magazines and lists of specimen holders, but no drawings, lists of electronic parts or service manuals.
 
 ## Boards offered for sale
 

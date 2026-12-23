@@ -108,7 +108,11 @@ For Filipe the 32-bit Windows 7 way is better proven today. The Linux way needs 
 | 4.04 | Filipe's disk backups | JSM-5600, Windows NT 4 |
 | **5.26** | Filipe's disc, and [Internet Archive](https://archive.org/details/jeol-jsm-5610-e-ver-526.tar) since 2022 | JSM-5600, 5600LV, 5610, 5610LV. Not downloaded, so not compared |
 | 8.20 | [ResearchGate question](https://www.researchgate.net/post/Jeol_software_for_jsm_6390_scanning_electron_microscope_ver_820_does_not_start_on_windows_XP), seen only in search results | JSM-6390. The program is still called `jsm5000.exe`. A bad hard disk was the cause of the trouble there |
-| Unknown | [Microwiki](https://microwiki.org/wiki/index.php/SEM_I-O) | JEOL sold an upgrade from 5600 to 5610 for about a year. "As far as I know" only software, Windows 95 to XP. Second-hand |
+| Unknown | [JEOL's page of January 2002](http://web.archive.org/web/20020110054850/http://www.jeol.co.jp:80/hi-performance/sem/jsm5600.html), in Japanese | **JEOL document:** the JSM-5610 and 5610LV came with Windows 2000 and network support. The page still has the file name `jsm5600.html` |
+| Unknown | [JEOL's page of 2003](http://web.archive.org/web/20031227014217/http://www.jeol.co.jp:80/english/products/product/jsm-lv-series/jsm-5510lv/index.htm) | **JEOL document:** JSM-5510LV with Windows 2000, Ethernet, live picture 640 × 480, stored pictures 1280 × 960 |
+| Unknown | [Microwiki](https://microwiki.org/wiki/index.php/SEM_I-O) | JEOL sold an upgrade from 5600 to 5610 for about a year. "As far as I know" only software, Windows 95 to XP. Second-hand, and may come from an owner of one of these machines |
+
+A [dealer's list](https://caeonline.com/buy/jeol/jsm-5600lv) names two used JSM-5600LV with "Windows 7". No details, so weak evidence.
 
 **JEOL's own support:** in Japan the PC upgrades for the JSM-6390, JSM-6490 and JCM-5700 [ended in March 2019](https://www.jeol.co.jp/news/detail/20170929.2207.html). JEOL gave two reasons: 64-bit PCs, and control parts that are no longer made. There is no version for Windows 10. The JSM-5600 is older and not mentioned. *(Read in search results, the page itself did not load.)*
 
@@ -166,7 +170,18 @@ Source: [savagetaylor.com](https://www.savagetaylor.com/2018/02/11/scsi-on-windo
 | [VISIONx](https://www.visionxinc.com/downloads/flashpoint_3d_installation.pdf), a dealer of these cards | **FlashPoint 3D driver for Windows 2000 and XP is described:** choose `s3Savage.inf` in the folder `WinNT`. The card then appears as "S3 Savage". The onboard graphics may have to be switched off. The dealer's [download page](https://www.visionxinc.com/machine-vision/fp3dinstall.html) offers version 1.54. Not downloaded |
 | [Vision Systems Design](https://www.vision-systems.com/cameras-accessories/article/16736167/frame-grabber-comes-in-dual-formats-the-flashpoint-3d-plus-video-frame-grabber-is-available-in), 1999 | FlashPoint 3D **Plus**: PCI or AGP, takes NTSC, PAL and RS-170 |
 
-1.54 is also the setup version on Filipe's PC in 2002. The VISIONx text does not say which FlashPoint 3D model it means.
+1.54 is also the setup version on Filipe's PC in 2002. **The dealer's text fits the older card:** `s3Savage.inf` is the file name of the FlashPoint 3D driver on Filipe's disc, the 3Dx uses `S3SAVMX.INF`. So the 3D may run under 2000 and XP as well *[I, not tried]*.
+
+**The maker's old site is in the Internet Archive.** Integral Technologies is gone, but its site of 2002 and 2003 was saved with these files. *Listed only. Nothing was downloaded or tried.*
+
+| File | Saved |
+|---|---|
+| FlashPoint 3D user manual, September 2001 | [2003-08-09](http://web.archive.org/web/20030809003823/http://www.integraltech.com:80/art/downloaded%20from%20current%20site/fp3dx/documents/FP3D%20User%20Manual%20(9-01).pdf) |
+| `FP3D_Setup_v2.exe`, newer than the 1.54 on the PC | [2003-08-08](http://web.archive.org/web/20030808155307/http://www.integraltech.com:80/art/downloaded%20from%20current%20site/fp3dnew/FP3D_Setup_v2.exe) |
+| FlashPoint 3Dx setup 2.0.3 | [2003-02-10](http://web.archive.org/web/20030210010252/http://www.integraltech.com:80/art/downloaded%20from%20current%20site/fp3dx/software/FlashPoint%203Dx%20Setup%20Version%202.0.3.exe) |
+| Linux driver for the FlashPoint 3D, 1.0-1 | [2002-12-22](http://web.archive.org/web/20021222145556/http://www.integraltech.com:80/art/downloaded%20from%20current%20site/legacyproducts/flashpoint%203D/software/FlashPoint3D-1.0-1.i386.rpm) |
+
+The programming kit was behind a password there and was left alone.
 
 ## Picture files
 

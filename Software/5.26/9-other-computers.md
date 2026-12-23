@@ -45,7 +45,7 @@ A virtual machine helps only with the installer. It must also get direct use of 
 | FlashPoint 3Dx | 3282 | Yes | Yes | Yes | Yes, by the maker's readme |
 
 - **Look at the card before you install Windows.** Without the right driver there is no live picture. The PCI number tells which one it is: `5333:8A20` or `8A21` is the 3D, `5333:8C12` the 3Dx. *[driver files]*
-- A dealer describes a [2000 and XP driver](../../Research/software.md#capture-cards) for a "FlashPoint 3D" too, without saying which model.
+- A dealer describes installing the 3D under [2000 and XP](../../Research/software.md#capture-cards) too, with the same driver file name as on this disc. Not tried. The maker's own old files are in the Internet Archive.
 - JEOL also used Matrox Orion and Euresys Picolo cards. This disc has no drivers for them.
 - The card is also the graphics card of the PC. The maker says: display driver first, then the FlashPoint setup, on every Windows up to NT 4. The 3Dx setup installs both on 2000 and XP.
 - Install the capture card before the JEOL software. *[I]*

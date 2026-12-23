@@ -122,7 +122,7 @@ A shorted coil would explain both the dead drivers and the brown resistors, and 
 - **CD12 has a cable.** That is the input of the Z sensor.
 - **CH:** S1 is all OFF, as it should be. Two resistors stand upright, in series, in the place of R71, where terminus has one flat resistor. That fits R71 with R102 added, from drawing revision I (2000-08-11, sheet 36). The [EMP change](Boards/CD-electron-optics/EOS-V1.34/1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538) is older than that, so the board almost certainly has it too. The colours of R74 and R75 fit this. R97 itself is not visible.
 - **DH16 (AUX) has no cable.** The low vacuum detector (LVSE) comes in there, so it was not connected when the photo was taken. DH15, DH17 and DH18 have cables.
-- **NP switch S1:** 2 is OFF, the rest ON. The processor reads it *[sheet 50]*. What it sets is unknown without a dump.
+- **NP switch S1:** 2 is OFF, the rest ON. It sets the machine model, here 5600. [All settings](Boards/NP-image-memory/FIS-V3.14/1-hardware.md#switch-s1). Copy it if the board is ever replaced.
 - **No sign of an ACU board.** CD4, CH5 and CH14 are empty. CD14 and AC10 are not visible.
 
 ## Pictures still needed

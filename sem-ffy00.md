@@ -69,15 +69,17 @@ Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-t
 
 **Put these back before the machine is switched on again.** Three thick green wires (5.5 mm²) should connect the column boards to the ground bar TM2 in the desk's power unit. In the photos of 2026-12-23 the screws are there, the wires are not.
 
-| Point in the picture | Wire's label on the drawing | Board | Terminus' machine |
-|---|---|---|---|
-| 1 | H-TM2 | BJ, high voltage, TM2, printed "GND(+5V)" | Fitted |
-| 2 | L-TM2 | CE, lens, TM2. Only the short jumper to TM1 is there | Fitted |
-| 3 | L-TM3 | CE, lens, TM3 | Fitted |
+| Point in the picture | Wire, and its label at the board | Board | Screw on TM2 in the desk, from the left | Terminus' machine |
+|---|---|---|---|---|
+| 1 | W189, H-TM2 | BJ, high voltage, TM2, printed "GND(+5V)" | 4th, together with W187 | Fitted |
+| 2 | W188, L-TM2 | CE, lens, TM2. Only the short jumper to TM1 is there | 2nd | Fitted |
+| 3 | W254, L-TM3 | CE, lens, TM3 | 2nd, together with W188 | Fitted |
 
 ![Left: Filipe's column boards without the three wires. Right: terminus' boards with them](sem-ffy00-photos/missing-grounds.jpg)
 
-- **Drawing:** sheet 3 (PDF page 6) shows the three wires, W188, W189 and W254, all ending at TM2 in the desk.
+- **Drawing:** sheet 3 (PDF page 6). It says to leave the 3rd and 5th screw of TM2 empty.
+- **The manual warns of electric shock** if ground wires are removed. *[Safety precautions]*
+- **The other ground wires that sheet 3 draws at the photographed boards are there:** BJ to the oil tank, BJ to DH, and the wires at CF, CH and NP.
 - **Probably removed for transport, inferred.** The cable list `JSM-5600LV-Connections-guide.png` of 2022-10-14 names "TM2 (Ground)" three times among the cables between desk and microscope. It fits this machine: NP5, NM7, CD11 and CD12 are used here and empty at terminus.
 - **What it can cause:** without them, the return currents of these boards have to go through the thin 0 V wires of the supply cables. Expect wrong readings, noise or damage. How bad it gets is unknown. No link to the failed pump-down is known: FH has no such wire on the drawing. Whether they were already missing in the 2022 video cannot be seen.
 - **Check the other end too.** The same list names TM10, the ground bar of the column. Sheet 3 shows two thick wires (14 mm², W184 and W185) from it to TM9 in the desk. No photo of this machine shows them. Terminus' has thick green and yellow wires there.

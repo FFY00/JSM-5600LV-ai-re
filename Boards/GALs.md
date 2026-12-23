@@ -25,7 +25,7 @@ These are terminus' chips, plus the three on Filipe's CH board, which are other 
 | CD | Same labels on all seven *[P; U7 read on the chip by Filipe]*, so probably the same contents. Not dumped |
 | CH | Other versions, dumped and [described](CH-scan-generator/GALs/README.md) |
 | AT, ES | Options. Not known to be fitted |
-| EF, EH | At least two GALs, B032 and B3001, [not dumped](#filipes-undumped-gals) |
+| EF, EH | Three GALs, B032, B3001 and B300., [not read, leave them alone](#filipes-unread-stage-chips) |
 
 BJ (HT), FP (LV) and FH (EVAC) have no GALs among the dumps.
 
@@ -70,7 +70,7 @@ Each `GALs` folder has a `README.md`, the equations in `equations.txt` (CH: one 
 
 ## Replacing a GAL
 
-1. With the power off, reseat the old chip first. They are socketed.
+1. With the power off, reseat the old chip first, if it is in a socket. The GALs on EF and EH are not all in sockets.
 2. Read the old chip in a programmer and compare it with the dump. No chip is protected.
 3. Program a GAL16V8D, or an ATF16V8B, from the `.jed` file **of your own machine and board version**. The speed grade of the originals was not recorded, so copy the one printed on the chip or use a faster one.
 4. Never swap chips between positions, even with similar labels.
@@ -94,7 +94,7 @@ To rebuild a listing, from the `Output` folder:
 python3 Tools/galdis.py --pins Boards/CD-electron-optics/GALs/pins.json Firmware/terminus/CD/*.jed
 ```
 
-## Filipe's undumped GALs
+## Filipe's unread stage chips
 
 **B032 is IC7 on EF, the motor stage board.** It is probably the address decoder. The [stage program](EF-motor-stage/STAGE-JV4.01/1-hardware.md#address-map) shows what it must select: *[F for the addresses; job I]*
 
@@ -108,7 +108,15 @@ python3 Tools/galdis.py --pins Boards/CD-electron-optics/GALs/pins.json Firmware
 
 If it fails, the stage program cannot run and the PC finds no stage. **A replacement could be written from this table,** but the pin numbers would have to be traced first.
 
-**B3001 is on EF or EH.** The photos do not show its connections, so its job is unknown. EH has three GALs next to the counter, the speed converter and the motor drive. Steps and direction for the motor drive are the likely work. *[I, weak]* If a GAL there also stops the motor at a limit switch, this chip would hold that answer, so it is worth reading.
+**The EH board (Z axis) carries three more unread chips.** *[P: [EH chips](EF-motor-stage/STAGE-JV4.01/1-hardware.md)]*
+
+| Label | Chip | Job |
+|---|---|---|
+| B3001 | GAL, 24 pins | Unknown. Probably steps and direction for the motor drive *[I, weak]* |
+| B300. (last digit hidden by a cable) | GAL, 24 pins | Unknown, same guess |
+| B30.. (rest hidden) | 28 pins, shaped like an EPROM | Probably a table of step patterns *[I]* |
+
+**Leave B032 and B3001 alone.** Filipe found that they are soldered in. Removing them risks the stage board, and nothing suggests they are faulty. So one question stays open: whether these GALs stop the motor at a limit switch by themselves. The [switch test](EF-motor-stage/STAGE-JV4.01/3-troubleshooting.md#do-the-switches-also-work-without-the-program) answers it without reading them.
 
 ## Open questions
 
@@ -116,7 +124,7 @@ The board pages list their own. These matter most:
 
 | Question | What settles it |
 |---|---|
-| What is in Filipe's undumped chips? | Read NP U29, U65 and the EF and EH GALs |
+| What is in Filipe's undumped chips? | Copy NP U29 and U65. The soldered GALs on EF and EH stay as they are |
 | Is the NP bank select in V35? | Continuity from V35 pins 16 and 15 to U63 pins 2 and 26 |
 | Is the NP TV timing as calculated? | Scope V29 pin 16: 15.75 kHz |
 | Are the NM names right? | Continuity from U22 and U26 pin 1 to the V50's DMAAK pins |

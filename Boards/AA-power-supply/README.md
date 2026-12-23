@@ -1,6 +1,8 @@
 # AA: low voltage power supply
 
-The LV-PS unit makes every low voltage in the microscope, and switches the mains to the rotary pump, the diffusion pump heater, the PC outlets and the options. Drawing PK02100, sheets 1 to 10.
+The LV-PS unit makes the low voltages for the boards of the basic microscope, and switches the mains to the rotary pump, the diffusion pump heater, the PC outlets and the options. Drawing PK02100, sheets 1 to 10.
+
+**Three units have their own supplies:** the [low vacuum box](../FP-low-vacuum/unit-wiring.md), the [motor stage](../../Hardware/options.md#motor-stage-supply) and the [photo recorder](../../Hardware/options.md#photo-recorder-prd). *[S: 58, 76, 90]*
 
 > **⚠ Mains voltage is present inside this unit while the plug is in, even with the key at OFF.** The breakers NF1 and NF2, the PS CTRL board (connector AB3, fuse F1) and switch S1 are live. Several rails store charge: 3300 µF at 80 V in four places on AD and one on AC. Pull the plug, wait, and measure before touching.
 >

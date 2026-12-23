@@ -19,7 +19,7 @@ The whole microscope as the JEOL circuit drawings show it: how the boards work t
 
 | Mark | Board | Job | Page |
 |---|---|---|---|
-| AA–AF | Power supply | All low voltages, mains switching | [AA](../Boards/AA-power-supply/README.md) |
+| AA–AF | Power supply | Low voltages of the basic microscope, mains switching | [AA](../Boards/AA-power-supply/README.md) |
 | BB, BH, BJ | High voltage | 0.5 to 30 kV, filament, detector voltage | [Circuits](../Boards/BJ-high-voltage/circuits.md) |
 | CD | EOS I/O | Two processors: electron optics and automatic functions | [CD](../Boards/CD-electron-optics/README.md) |
 | CE | Lens drive | Lens, stigmator and gun alignment currents | [CE](../Boards/CE-lens-drive/README.md) |

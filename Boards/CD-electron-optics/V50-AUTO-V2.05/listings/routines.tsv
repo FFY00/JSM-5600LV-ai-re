@@ -13,7 +13,7 @@ E032C	E01B:017C	init_timers	yes	init_v50	Timers 0, 1 and 2 at start-up	active
 E035A	E01B:01AA	init_v50	yes	reset_entry	Set-up of the processor's built-in units: wait states, addresses of timers, serial and interrupt units	active
 E03CE	E01B:021E	load_timer0	yes	start_timeout, start_timer0_reports	Timer 0 with a new divisor	active
 E03F0	E01B:0240	load_timer1	yes	start_timer1_reports	Timer 1 with a new divisor	active
-E0412	E01B:0262	set_sample_clock	yes	brightness_search_BEI, gain_search, gain_search_coarse, quick_contrast_DC, fine_brightness, fine_contrast, and 56 more	Divisor of the sample clock (timer 2)	active
+E0412	E01B:0262	set_sample_clock	yes	brightness_search_BEI, gain_search, gain_search_long, quick_contrast_DC, fine_brightness, fine_contrast, and 56 more	Divisor of the sample clock (timer 2)	active
 E0462	E046:0002	delay_100us_units	yes	delay_1000, delay_100, delay_10, delay_300_units	Waits by counting loops. The base of the three delays	active
 E0471	E046:0011	delay_loop_empty	no		Loop around an empty routine, a remainder	dead code
 E0484	E046:0024	empty_E0484	yes	delay_100us_units	Empty	active
@@ -66,9 +66,9 @@ E1FFA	E0C5:13AA	clamp_OL_666_FFF	yes	focus_from_WD, move_AFC_offset_into_OL, afd
 E2024	E0C5:13D4	clamp_FFF	no		Limits a setting to FFF	dead code
 E2040	E0C5:13F0	move_AFC_offset_into_OL	yes	afd_AFC_loop, move_OL_and_AFC_again	Moves the offset of the fine focus coil into the objective and sets the coil to 800	active
 E218C	E0C5:153C	set_AFC	yes	move_AFC_offset_into_OL, scan_AFC_all, scan_OL_all, scan_AFC_until_peak, sweep_OL_wide, sweep_OL, and 18 more	Fine focus coil	active
-E21B8	E0C5:1568	scan_auto_AC	yes	step_BEI_gain_5, step_BEI_gain_5_long, step_contrast_to_peak, step_contrast_wide, gain_search, gain_search_coarse, and 24 more	AUTO scan on, video AC coupled	active
+E21B8	E0C5:1568	scan_auto_AC	yes	step_BEI_gain_5, step_BEI_gain_5_long, step_contrast_to_peak, step_contrast_wide, gain_search, gain_search_long, and 24 more	AUTO scan on, video AC coupled	active
 E2202	E0C5:15B2	scan_auto_off	yes	measure_video_zero	AUTO scan off	active
-E2238	E0C5:15E8	set_scan_pattern	yes	brightness_search_BEI, gain_search, gain_search_coarse, quick_contrast_DC, fine_brightness, fine_contrast, and 55 more	Number of the scan pattern (U65 and U75)	active
+E2238	E0C5:15E8	set_scan_pattern	yes	brightness_search_BEI, gain_search, gain_search_long, quick_contrast_DC, fine_brightness, fine_contrast, and 55 more	Number of the scan pattern (U65 and U75)	active
 E224A	E0C5:15FA	start_sampling	yes	scan_AFC_all, scan_OL_all, scan_AFC_until_peak, sweep_OL_wide, sweep_OL, sweep_AFC, and 41 more	Starts one pass of the pattern and the A/D	active
 E225C	E0C5:160C	select_video_input	yes	scan_auto_AC, sample_zsensor, measure_video_zero, svc_1E06_video_dac, idle_swing_measure, idle_average_measure, and 2 more	A/D converter input: video (port 04 = 0)	active
 E226C	E0C5:161C	set_video_adc_dacs	yes	scan_auto_AC, scan_auto_DC, sample_zsensor, measure_video_zero, svc_1E06_video_dac, idle_swing_measure, and 2 more	Gain and offset of the video A/D	active
@@ -120,11 +120,11 @@ E3744	E0C5:2AF4	contrast_into_600_E00	no		Moves the contrast into 600 to E00	dea
 E3794	E0C5:2B44	restore_contrast	no		Puts back the contrast	dead code
 E37B0	E0C5:2B60	contrast_FF00_loop	no		Not used, and faulty: sets contrast FF00	dead code
 E3836	E0C5:2BE6	auto_focus_by_signal	yes	function 3, chain_focus, chain_focus_stig_fine, chain_focus_stig, chain_all_old	SEI: afd by level. Other signals: the BEI focus	active
-E38E0	E38E:0000	add_max_FFF	yes	fine_brightness, fine_contrast, fine_brightness_BEI, fine_contrast_BEI, brightness_first_guess_c	Sum, at most FFF	active
-E3902	E38E:0022	sub_min_0	yes	fine_brightness, fine_contrast, fine_brightness_BEI, fine_contrast_BEI, brightness_first_guess_c	Difference, at least 0	active
-E3926	E38E:0046	set_brightness	yes	step_brightness, bisect_brightness, quick_contrast_DC, contrast_search_BEI, acb_mode1, acb_standard, and 2 more	Brightness of the present signal	active
+E38E0	E38E:0000	add_max_FFF	yes	fine_brightness, fine_contrast, fine_brightness_LVSE, fine_contrast_LVSE, brightness_first_guess_c	Sum, at most FFF	active
+E3902	E38E:0022	sub_min_0	yes	fine_brightness, fine_contrast, fine_brightness_LVSE, fine_contrast_LVSE, brightness_first_guess_c	Difference, at least 0	active
+E3926	E38E:0046	set_brightness	yes	step_brightness, bisect_brightness, quick_contrast_DC, contrast_search_LVSE, acb_mode1, acb_standard, and 2 more	Brightness of the present signal	active
 E39FA	E38E:011A	set_contrast_PMT	yes	step_contrast_to_average, step_contrast_to_peak, step_contrast_wide, auto_gun_full, restore_contrast_if_changed, contrast_into_600_E00, and 4 more	Contrast as detector voltage of the present signal	active
-E3B78	E38E:0298	set_gain	yes	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, gain_search, gain_search_coarse, and 6 more	Gain of the BEI amplifier	active
+E3B78	E38E:0298	set_gain	yes	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, gain_search, gain_search_long, and 6 more	Gain of the BEI amplifier	active
 E3BF2	E38E:0312	set_brightness_by_signal	yes	step_brightness_down_to_target, bisect_brightness_BEI, acb_mode2, before_chain, COMPO_start_gain	Brightness to the register of the signal. Stores it under TOPO, COMPO, SHADOW or SEI	active
 E3C6C	E38E:038C	set_shadow_contrast	no		Shadow contrast, register F2 BC	dead code
 E3C98	E38E:03B8	set_COMPO_brightness	yes	set_COMPO_brightness_gain	Shadow and COMPO brightness, register F2 BD	active
@@ -145,7 +145,7 @@ E4702	E38E:0E22	set_targets_TOPO	yes	set_targets	Targets for TOPO	active
 E4982	E38E:10A2	set_targets_COMPO	yes	set_targets	Targets for COMPO and SHADOW	active
 E4BF8	E38E:1318	set_targets_other	yes	set_targets	Targets for the other signals	active
 E4DD6	E38E:14F6	set_targets	yes	rx_1B_ACB_target, cmd_1E_service, rx_4F_signal, rx_50_shadow, rx_5C_polarity	Targets for the signal, called after 1B, 4F, 50 and 5C	active
-E4E5C	E38E:157C	send_contrast_brightness	yes	acb_mode2, acb_mode1, acb_standard, acb_BEI_signals, acb_mode3_4, fine_COMPO	Tells the other boards contrast and brightness	active
+E4E5C	E38E:157C	send_contrast_brightness	yes	acb_mode2, acb_mode1, acb_standard, acb_LVSE, acb_mode3_4, fine_COMPO	Tells the other boards contrast and brightness	active
 E4EB6	E38E:15D6	send_COMPO_brightness	yes	acb_mode3_4, fine_COMPO	Sends 98vv, turned round if the picture is inverted	active
 E4F16	E38E:1636	send_BEI_gain	yes	acb_mode2, acb_mode3_4, fine_COMPO	Sends 518x	active
 E4F58	E38E:1678	average_level	yes	step_brightness_down_to_target, bisect_brightness_BEI, step_contrast_to_average, step_brightness, bisect_brightness, acb_already_good, and 11 more	Sum of the samples	active
@@ -157,39 +157,39 @@ E53CA	E38E:1AEA	step_brightness_down_to_target	yes	brightness_search_BEI	Brightn
 E553A	E38E:1C5A	bisect_brightness_BEI	yes	brightness_search_BEI	BEI brightness by halving	active
 E576C	E38E:1E8C	step_BEI_gain_5	yes	gain_search	Contrast for BEI with gain relay 5, until the swing reaches its target	active
 E58E5	E38E:2005	step_BEI_gain_1_3	yes	gain_search	The same with relay 1, from 800 on with relay 3	active
-E5A81	E38E:21A1	step_BEI_gain_5_long	yes	gain_search_coarse	step_BEI_gain_5 with blocks of 40 samples instead of 20 (hex)	active
-E5BFA	E38E:231A	step_BEI_gain_1_3_long	yes	gain_search_coarse	step_BEI_gain_1_3 with blocks of 40 samples instead of 20 (hex)	active
+E5A81	E38E:21A1	step_BEI_gain_5_long	yes	gain_search_long	step_BEI_gain_5 with blocks of 40 samples instead of 20 (hex)	active
+E5BFA	E38E:231A	step_BEI_gain_1_3_long	yes	gain_search_long	step_BEI_gain_1_3 with blocks of 40 samples instead of 20 (hex)	active
 E5D96	E38E:24B6	get_BEI_gain_total	no		Gain on one scale over all relays	dead code
 E5DA5	E38E:24C5	step_contrast_to_average	yes	quick_contrast_DC	Contrast in steps until the average reaches its target	active
 E5E86	E38E:25A6	bisect_contrast	no		Contrast by halving	dead code
-E6037	E38E:2757	step_brightness	yes	fine_brightness, full_brightness, fine_brightness_BEI, brightness_first_guess_a, brightness_first_guess_b, brightness_first_guess_c	Brightness in steps until the average reaches its target	active
-E61B0	E38E:28D0	bisect_brightness	yes	fine_brightness, full_brightness, fine_brightness_BEI	Brightness by halving	active
-E63DF	E38E:2AFF	step_contrast_to_peak	yes	fine_contrast, full_contrast, contrast_search_BEI, fine_contrast_BEI, quick_contrast_AC_old	Contrast in steps until the peak-to-peak reaches its target	active
+E6037	E38E:2757	step_brightness	yes	fine_brightness, full_brightness, fine_brightness_LVSE, brightness_first_guess_a, brightness_first_guess_b, brightness_first_guess_c	Brightness in steps until the average reaches its target	active
+E61B0	E38E:28D0	bisect_brightness	yes	fine_brightness, full_brightness, fine_brightness_LVSE	Brightness by halving	active
+E63DF	E38E:2AFF	step_contrast_to_peak	yes	fine_contrast, full_contrast, contrast_search_LVSE, fine_contrast_LVSE, quick_contrast_AC_old	Contrast in steps until the peak-to-peak reaches its target	active
 E659D	E38E:2CBD	step_contrast_wide	yes	fine_contrast, full_contrast	The same with longer blocks of samples	active
 E66FE	E38E:2E1E	brightness_search_BEI	yes	acb_mode2	BEI brightness, whole range	active
 E67A3	E38E:2EC3	gain_search	yes	gain_search_all	BEI gain: relay 5, then relays 1 and 3	active
-E68AF	E38E:2FCF	gain_search_coarse	yes	gain_search_all	The same with longer blocks of samples	active
-E69C1	E38E:30E1	gain_search_all	yes	acb_mode2	gain_search, then gain_search_coarse if it fails	active
-E69E7	E38E:3107	quick_contrast_DC	yes	fine_contrast, acb_BEI_signals, auto_stig_SEI, gun_tilt_search, gun_shift_search, auto_filament, and 6 more	Fixed brightness, then contrast until the average is at its target	active
+E68AF	E38E:2FCF	gain_search_long	yes	gain_search_all	The same with longer blocks of samples	active
+E69C1	E38E:30E1	gain_search_all	yes	acb_mode2	gain_search, then gain_search_long if it fails	active
+E69E7	E38E:3107	quick_contrast_DC	yes	fine_contrast, acb_LVSE, auto_stig_SEI, gun_tilt_search, gun_shift_search, auto_filament, and 6 more	Fixed brightness, then contrast until the average is at its target	active
 E6A4B	E38E:316B	fine_brightness	yes	acb_mode1, acb_standard	Brightness near the present value	active
 E6AFD	E38E:321D	fine_contrast	yes	acb_mode1, acb_standard	Contrast near the present value	active
 E6BD0	E38E:32F0	full_brightness	yes	fine_contrast, acb_mode1, acb_standard	Brightness, whole range	active
 E6C6F	E38E:338F	brightness_first_guess_a	no		Unused start value for brightness	dead code
 E6CEF	E38E:340F	brightness_first_guess_b	no		Unused start value for brightness	dead code
-E6D67	E38E:3487	fine_brightness_BEI	yes	acb_BEI_signals	BEI brightness near the present value	active
+E6D67	E38E:3487	fine_brightness_LVSE	yes	acb_LVSE	Brightness near the present value, for the low vacuum detector	active
 E6E31	E38E:3551	brightness_first_guess_c	no		Unused fine step for brightness	dead code
 E6EE1	E38E:3601	full_contrast	yes	acb_mode1, acb_standard	Contrast, whole range	active
-E6F7F	E38E:369F	contrast_search_BEI	yes	acb_BEI_signals	BEI contrast, whole range	active
-E7033	E38E:3753	fine_contrast_BEI	yes	acb_BEI_signals	BEI contrast near the present value	active
+E6F7F	E38E:369F	contrast_search_LVSE	yes	acb_LVSE	Contrast over the whole range while the brightness steps down, for the low vacuum detector	active
+E7033	E38E:3753	fine_contrast_LVSE	yes	acb_LVSE	Contrast near the present value, for the low vacuum detector	active
 E70E7	E38E:3807	set_flag_unused_b	no		Sets a flag that nothing needs	dead code
 E70F9	E38E:3819	clear_flag_unused_b	no		Clears a flag that nothing needs	dead code
 E710A	E38E:382A	get_flag_unused_b	no		Returns flag 018E	dead code
 E7119	E38E:3839	acb_already_good	yes	acb_standard, quick_contrast_if_needed	1 if average and peak-to-peak are near their targets	active
-E72E1	E38E:3A01	acb_mode2	yes	auto_contrast_brightness	Contrast and brightness, mode 2	active
-E731D	E38E:3A3D	acb_mode1	yes	auto_contrast_brightness	Contrast and brightness, mode 1	active
+E72E1	E38E:3A01	acb_mode2	yes	auto_contrast_brightness	Contrast and brightness for TOPO (signal 02)	active
+E731D	E38E:3A3D	acb_mode1	yes	auto_contrast_brightness	Contrast and brightness for signal 01	active
 E736A	E38E:3A8A	wait_load_current	yes	acb_standard, find_filament_saturation, auto_filament, find_filament_old_a	If the last gun command was 4101: waits for the next 62xx (load current), at most 0.3 s. The value is not used	active
-E73C1	E38E:3AE1	acb_standard	yes	auto_contrast_brightness	Contrast and brightness with the SEI detector	active
-E7446	E38E:3B66	acb_BEI_signals	yes	auto_contrast_brightness	Contrast and brightness for the BEI signals	active
+E73C1	E38E:3AE1	acb_standard	yes	auto_contrast_brightness	Contrast and brightness for SEI and the other PMT signals	active
+E7446	E38E:3B66	acb_LVSE	yes	auto_contrast_brightness	Contrast and brightness for the low vacuum detector (signals 0C, 17)	active
 E74A9	E38E:3BC9	auto_contrast_brightness	yes	function 2, auto_stig_SEI, auto_filament, auto_gun_align_only, afd_secondary, after_chain, chain_all_old	Chooses the contrast and brightness function by signal	active
 E753E	E752:001E	set_stig_Y	yes	pick_best_stig, stig_grid, chain_focus_stig_fine, chain_focus_stig, stig_grid_with_arguments, chain_all_old	Stigmator Y	active
 E756A	E752:004A	set_stig_X	yes	pick_best_stig, stig_grid, chain_focus_stig_fine, chain_focus_stig, stig_grid_with_arguments, chain_all_old	Stigmator X	active
@@ -287,7 +287,7 @@ EA27E	E9DB:04CE	get_now_92_AFC_align_Y	no		Returns the last 92xx	dead code
 EA290	E9DB:04E0	empty_EA290	no		Returns 0	dead code
 EA29E	E9DB:04EE	get_scan_rotation_deg	no		Returns scan rotation deg	dead code
 EA2AE	E9DB:04FE	get_contrast	yes	send_contrast_brightness, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, step_contrast_to_average, and 13 more	Returns contrast	active
-EA336	E9DB:0586	get_brightness	yes	send_contrast_brightness, step_brightness_down_to_target, step_brightness, fine_brightness, fine_brightness_BEI, auto_gun_full, and 1 more	Returns brightness	active
+EA336	E9DB:0586	get_brightness	yes	send_contrast_brightness, step_brightness_down_to_target, step_brightness, fine_brightness, fine_brightness_LVSE, auto_gun_full, and 1 more	Returns brightness	active
 EA3BE	E9DB:060E	get_now_97_shadow_contrast	no		Returns the last 97xx	dead code
 EA3CE	E9DB:061E	get_now_98_COMPO_brightness	no		Returns the last 98xx	dead code
 EA3DE	E9DB:062E	empty_EA3DE	no		Returns 1	dead code
@@ -828,12 +828,12 @@ F3BA0	F377:0430	get_stig_method	yes	dump_stig_curve	Returns stig method	active
 F3BB0	F377:0440	keep_stig_curve	yes	auto_stig_grid	Files the stigmator grid for 6E09	active
 F3C22	F377:04B2	send_stig_curve	yes	dump_stig_curve	Sends the stigmator grid	active
 F3D34	F377:05C4	dump_stig_curve	yes	cmd_6E	Answer to 6E09	active
-F3DB6	F377:0646	set_contrast_method	yes	acb_mode2, acb_mode1, acb_standard, acb_BEI_signals, acb_mode3_4	Number of the contrast method, for 6E0A	active
+F3DB6	F377:0646	set_contrast_method	yes	acb_mode2, acb_mode1, acb_standard, acb_LVSE, acb_mode3_4	Number of the contrast method, for 6E0A	active
 F3DC8	F377:0658	get_contrast_method	yes	dump_contrast_curves	Returns contrast method	active
-F3DD8	F377:0668	keep_contrast_curve	yes	brightness_search_BEI, gain_search, gain_search_coarse, fine_brightness, fine_contrast, full_brightness, and 11 more	Files a contrast or brightness sweep for 6E0A	active
+F3DD8	F377:0668	keep_contrast_curve	yes	brightness_search_BEI, gain_search, gain_search_long, fine_brightness, fine_contrast, full_brightness, and 11 more	Files a contrast or brightness sweep for 6E0A	active
 F3F62	F377:07F2	send_contrast_curve	yes	dump_contrast_curves	Sends a sweep	active
 F4074	F377:0904	dump_contrast_curves	yes	cmd_6E	Answer to 6E0A	active
-F41DC	F377:0A6C	set_curve_pass	yes	acb_mode2, acb_mode1, acb_standard, acb_BEI_signals, acb_mode3_4	First or second pass	active
+F41DC	F377:0A6C	set_curve_pass	yes	acb_mode2, acb_mode1, acb_standard, acb_LVSE, acb_mode3_4	First or second pass	active
 F41EE	F377:0A7E	get_curve_pass	yes	step_brightness_down_to_target, bisect_brightness_BEI, step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, and 12 more	Returns curve pass	active
 F47FE	F377:108E	svc_1E0B_scan_table_hw	no		EOS routine with hardware writes	dead code
 F48AE	F47F:00BE	svc_1E0B_scan_table_shadow	yes	message 1E0B	Same as EOS, without hardware writes. Keeps the numbers in step	active

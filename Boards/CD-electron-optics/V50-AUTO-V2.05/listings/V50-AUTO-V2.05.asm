@@ -11183,10 +11183,10 @@ loc_E38E_2FB0:
   E38E:2FCD  5d             pop bp
   E38E:2FCE  cb             retf 
 
-; ---------------- gain_search_coarse   linear E68AF
+; ---------------- gain_search_long   linear E68AF
 ; The same with longer blocks of samples
 ; called from E38E:30F3
-gain_search_coarse:
+gain_search_long:
   E38E:2FCF  55             push bp
   E38E:2FD0  8bec           mov bp, sp
   E38E:2FD2  83ec0c         sub sp, 0xc
@@ -11287,7 +11287,7 @@ loc_E38E_30C8:
   E38E:30E0  cb             retf 
 
 ; ---------------- gain_search_all   linear E69C1
-; gain_search, then gain_search_coarse if it fails
+; gain_search, then gain_search_long if it fails
 ; called from E38E:3A27
 gain_search_all:
   E38E:30E1  55             push bp
@@ -11300,7 +11300,7 @@ gain_search_all:
   E38E:30EE  0ac0           or al, al
   E38E:30F0  7512           jne loc_E38E_3104
   E38E:30F2  0e             push cs
-  E38E:30F3  e8d9fe         call gain_search_coarse
+  E38E:30F3  e8d9fe         call gain_search_long
   E38E:30F6  0ac0           or al, al
   E38E:30F8  750a           jne loc_E38E_3104
   E38E:30FA  b80008         mov ax, 0x800
@@ -11696,10 +11696,10 @@ loc_E38E_346A:
   E38E:3485  5d             pop bp
   E38E:3486  cb             retf 
 
-; ---------------- fine_brightness_BEI   linear E6D67
-; BEI brightness near the present value
+; ---------------- fine_brightness_LVSE   linear E6D67
+; Brightness near the present value, for the low vacuum detector
 ; called from E38E:3BA9, E38E:3BBD
-fine_brightness_BEI:
+fine_brightness_LVSE:
   E38E:3487  55             push bp
   E38E:3488  8bec           mov bp, sp
   E38E:348A  83ec0a         sub sp, 0xa
@@ -11920,10 +11920,10 @@ loc_E38E_3683:
   E38E:369D  5d             pop bp
   E38E:369E  cb             retf 
 
-; ---------------- contrast_search_BEI   linear E6F7F
-; BEI contrast, whole range
+; ---------------- contrast_search_LVSE   linear E6F7F
+; Contrast over the whole range while the brightness steps down, for the low vacuum detector
 ; called from E38E:3B91
-contrast_search_BEI:
+contrast_search_LVSE:
   E38E:369F  55             push bp
   E38E:36A0  8bec           mov bp, sp
   E38E:36A2  83ec0c         sub sp, 0xc
@@ -11994,10 +11994,10 @@ loc_E38E_3731:
   E38E:3751  5d             pop bp
   E38E:3752  cb             retf 
 
-; ---------------- fine_contrast_BEI   linear E7033
-; BEI contrast near the present value
+; ---------------- fine_contrast_LVSE   linear E7033
+; Contrast near the present value, for the low vacuum detector
 ; called from E38E:3BAD
-fine_contrast_BEI:
+fine_contrast_LVSE:
   E38E:3753  55             push bp
   E38E:3754  8bec           mov bp, sp
   E38E:3756  83ec0e         sub sp, 0xe
@@ -12305,7 +12305,7 @@ loc_E38E_39F8:
   E38E:3A00  cb             retf 
 
 ; ---------------- acb_mode2   linear E72E1
-; Contrast and brightness, mode 2
+; Contrast and brightness for TOPO (signal 02)
 ; called from E38E:3C32
 acb_mode2:
   E38E:3A01  55             push bp
@@ -12339,7 +12339,7 @@ acb_mode2:
   E38E:3A3C  cb             retf 
 
 ; ---------------- acb_mode1   linear E731D
-; Contrast and brightness, mode 1
+; Contrast and brightness for signal 01
 ; called from E38E:3C29
 acb_mode1:
   E38E:3A3D  55             push bp
@@ -12423,7 +12423,7 @@ loc_E38E_3ADC:
   E38E:3AE0  cb             retf 
 
 ; ---------------- acb_standard   linear E73C1
-; Contrast and brightness with the SEI detector
+; Contrast and brightness for SEI and the other PMT signals
 ; called from E38E:3C20
 acb_standard:
   E38E:3AE1  55             push bp
@@ -12488,10 +12488,10 @@ loc_E38E_3B5D:
   E38E:3B64  5d             pop bp
   E38E:3B65  cb             retf 
 
-; ---------------- acb_BEI_signals   linear E7446
-; Contrast and brightness for the BEI signals
+; ---------------- acb_LVSE   linear E7446
+; Contrast and brightness for the low vacuum detector (signals 0C, 17)
 ; called from E38E:3C45
-acb_BEI_signals:
+acb_LVSE:
   E38E:3B66  55             push bp
   E38E:3B67  8bec           mov bp, sp
   E38E:3B69  83ec04         sub sp, 4
@@ -12508,7 +12508,7 @@ acb_BEI_signals:
   E38E:3B88  9a6c0a77f3     lcall set_curve_pass
   E38E:3B8D  83c404         add sp, 4
   E38E:3B90  0e             push cs
-  E38E:3B91  e80bfb         call contrast_search_BEI
+  E38E:3B91  e80bfb         call contrast_search_LVSE
   E38E:3B94  3dffff         cmp ax, 0xffff
   E38E:3B97  7506           jne loc_E38E_3B9F
   E38E:3B99  0e             push cs
@@ -12519,15 +12519,15 @@ loc_E38E_3B9F:
   E38E:3BA2  50             push ax
   E38E:3BA3  9a6c0a77f3     lcall set_curve_pass
   E38E:3BA8  0e             push cs
-  E38E:3BA9  e8dbf8         call fine_brightness_BEI
+  E38E:3BA9  e8dbf8         call fine_brightness_LVSE
   E38E:3BAC  0e             push cs
-  E38E:3BAD  e8a3fb         call fine_contrast_BEI
+  E38E:3BAD  e8a3fb         call fine_contrast_LVSE
   E38E:3BB0  b80200         mov ax, 2
   E38E:3BB3  50             push ax
   E38E:3BB4  9a6c0a77f3     lcall set_curve_pass
   E38E:3BB9  83c404         add sp, 4
   E38E:3BBC  0e             push cs
-  E38E:3BBD  e8c7f8         call fine_brightness_BEI
+  E38E:3BBD  e8c7f8         call fine_brightness_LVSE
 loc_E38E_3BC0:
   E38E:3BC0  0e             push cs
   E38E:3BC1  e8b8d9         call send_contrast_brightness
@@ -12610,7 +12610,7 @@ loc_E38E_3C3A:
   E38E:3C43  cb             retf 
 loc_E38E_3C44:
   E38E:3C44  0e             push cs
-  E38E:3C45  e81eff         call acb_BEI_signals
+  E38E:3C45  e81eff         call acb_LVSE
 loc_E38E_3C48:
   E38E:3C48  1f             pop ds
   E38E:3C49  8be5           mov sp, bp

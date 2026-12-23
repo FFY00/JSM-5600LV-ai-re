@@ -11853,7 +11853,7 @@ loc_E405_2C0C:
   E405:2C13  cb             retf 
 
 ; ---------------- gain_search_all   linear E6C64
-; gain_search, then gain_search_coarse if it fails
+; gain_search, then gain_search_long if it fails
 ; called from E405:306F
 gain_search_all:
   E405:2C14  55             push bp
@@ -12385,7 +12385,7 @@ loc_E405_3052:
   E405:305A  cb             retf 
 
 ; ---------------- acb_mode2   linear E70AB
-; Contrast and brightness, mode 2
+; Contrast and brightness for TOPO (signal 02)
 ; called from E405:31AE
 acb_mode2:
   E405:305B  55             push bp
@@ -12414,7 +12414,7 @@ acb_mode2:
   E405:3084  cb             retf 
 
 ; ---------------- acb_mode1   linear E70D5
-; Contrast and brightness, mode 1
+; Contrast and brightness for signal 01
 ; called from E405:31A5
 acb_mode1:
   E405:3085  55             push bp
@@ -12489,7 +12489,7 @@ loc_E405_310B:
   E405:310F  cb             retf 
 
 ; ---------------- acb_standard   linear E7160
-; Contrast and brightness with the SEI detector
+; Contrast and brightness for SEI and the other PMT signals
 ; called from E405:31C1
 acb_standard:
   E405:3110  55             push bp

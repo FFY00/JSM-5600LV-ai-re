@@ -192,7 +192,7 @@ E69A3	E405:2953	step_contrast_wide	yes	fine_contrast, full_contrast	As step_cont
 E6ADF	E405:2A8F	brightness_search_BEI	yes	acb_mode2	BEI brightness by halving, or by steps if that fails	active
 E6B30	E405:2AE0	gain_search	yes	gain_search_all	Relay 5, then relays 1 and 3. Returns 0 if the target was not reached	active
 E6BCA	E405:2B7A	gain_search_long	yes	gain_search_all	The same with the longer blocks	active
-E6C64	E405:2C14	gain_search_all	yes	acb_mode2	gain_search, then gain_search_coarse if it fails	active
+E6C64	E405:2C14	gain_search_all	yes	acb_mode2	gain_search, then gain_search_long if it fails	active
 E6C8A	E405:2C3A	quick_contrast_DC	yes	fine_contrast, auto_stig_SEI, gun_tilt_search, gun_shift_search, auto_filament, auto_gun_full, and 3 more	Fixed brightness, then contrast until the average is at its target	active
 E6CD5	E405:2C85	fine_brightness	yes	acb_mode1, acb_standard	Brightness near the present value	active
 E6D4F	E405:2CFF	fine_contrast	yes	acb_mode1, acb_standard	Contrast near the present value	active
@@ -202,10 +202,10 @@ E6EB1	E405:2E61	set_flag_unused_b	no		Sets a flag that nothing needs	dead code
 E6EC3	E405:2E73	clear_flag_unused_b	no		Clears a flag that nothing needs	dead code
 E6ED4	E405:2E84	get_flag_unused_b	no		Returns flag 0144	dead code
 E6EE3	E405:2E93	acb_already_good	yes	acb_standard, quick_contrast_if_needed	1 if average and peak-to-peak are near their targets	active
-E70AB	E405:305B	acb_mode2	yes	auto_contrast_brightness	Contrast and brightness, mode 2	active
-E70D5	E405:3085	acb_mode1	yes	auto_contrast_brightness	Contrast and brightness, mode 1	active
+E70AB	E405:305B	acb_mode2	yes	auto_contrast_brightness	Contrast and brightness for TOPO (signal 02)	active
+E70D5	E405:3085	acb_mode1	yes	auto_contrast_brightness	Contrast and brightness for signal 01	active
 E7109	E405:30B9	wait_load_current	yes	acb_standard, find_filament_saturation, auto_filament, find_filament_old_a	If the last gun command was 4101: waits for the next 62xx (load current), at most 0.3 s. The value is not used	active
-E7160	E405:3110	acb_standard	yes	auto_contrast_brightness	Contrast and brightness with the SEI detector	active
+E7160	E405:3110	acb_standard	yes	auto_contrast_brightness	Contrast and brightness for SEI and the other PMT signals	active
 E71A0	E405:3150	auto_contrast_brightness	yes	function 2, auto_stig_SEI, auto_filament, afd_secondary, after_chain, chain_all_old	Chooses the contrast and brightness function by signal	active
 E722A	E721:001A	set_stig_Y	yes	pick_best_stig, stig_grid, chain_focus_stig_fine, chain_focus_stig, stig_grid_with_arguments, chain_all_old	Stigmator Y	active
 E7256	E721:0046	set_stig_X	yes	pick_best_stig, stig_grid, chain_focus_stig_fine, chain_focus_stig, stig_grid_with_arguments, chain_all_old	Stigmator X	active

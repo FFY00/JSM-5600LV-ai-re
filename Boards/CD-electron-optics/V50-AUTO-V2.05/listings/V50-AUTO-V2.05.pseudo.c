@@ -3298,8 +3298,8 @@ undefined2 gain_search(void)
 LAB_e000_6890:
  keep_contrast_curve(local_a,local_c,0x40,local_6,0);
  return C11(xo_AH,local_7);
-/* ==== E68AF E38E:2FCF gain_search_coarse */
-undefined2 gain_search_coarse(void)
+/* ==== E68AF E38E:2FCF gain_search_long */
+undefined2 gain_search_long(void)
  
  scan_auto_AC();
  set_sample_clock(0,0x50);
@@ -3338,7 +3338,7 @@ void gain_search_all(void)
  
  uVar1 = gain_search();
  if ((char)uVar1 == '\0') {
-  uVar1 = gain_search_coarse();
+  uVar1 = gain_search_long();
   if ((char)uVar1 == '\0') {
    set_gain(0x800); } }
  return;
@@ -3428,8 +3428,8 @@ void brightness_first_guess_b(void)
   local_a = 0xdf; }
  keep_contrast_curve(0x200,0xfff,0x10,local_a,1);
  return;
-/* ==== E6D67 E38E:3487 fine_brightness_BEI */
-void fine_brightness_BEI(void)
+/* ==== E6D67 E38E:3487 fine_brightness_LVSE */
+void fine_brightness_LVSE(void)
  
  scan_auto_DC();
  set_sample_clock(0,0x28);
@@ -3487,8 +3487,8 @@ void full_contrast(void)
   local_6 = 0x39; }
  keep_contrast_curve(0x180,0xfff,0x40,local_6,0);
  return;
-/* ==== E6F7F E38E:369F contrast_search_BEI */
-int contrast_search_BEI(void)
+/* ==== E6F7F E38E:369F contrast_search_LVSE */
+int contrast_search_LVSE(void)
  
  scan_auto_AC();
  delay_1000(1);
@@ -3506,8 +3506,8 @@ int contrast_search_BEI(void)
   iVar1 = local_6; }
  keep_contrast_curve(0x600,0xe00,0x80,iVar1,0);
  return local_6;
-/* ==== E7033 E38E:3753 fine_contrast_BEI */
-uint fine_contrast_BEI(void)
+/* ==== E7033 E38E:3753 fine_contrast_LVSE */
+uint fine_contrast_LVSE(void)
  
  scan_auto_AC();
  delay_1000(1);
@@ -3653,20 +3653,20 @@ void acb_standard(void)
   fine_brightness(); }
  send_contrast_brightness();
  return;
-/* ==== E7446 E38E:3B66 acb_BEI_signals */
-void acb_BEI_signals(void)
+/* ==== E7446 E38E:3B66 acb_LVSE */
+void acb_LVSE(void)
  
  set_contrast_method(3);
  set_curve_pass(0);
- iVar1 = contrast_search_BEI();
+ iVar1 = contrast_search_LVSE();
  if (iVar1 == -1) {
   quick_contrast_DC(); }
  else {
   set_curve_pass(1);
-  fine_brightness_BEI();
-  fine_contrast_BEI();
+  fine_brightness_LVSE();
+  fine_contrast_LVSE();
   set_curve_pass(2);
-  fine_brightness_BEI(); }
+  fine_brightness_LVSE(); }
  send_contrast_brightness();
  return;
 /* ==== E74A9 E38E:3BC9 auto_contrast_brightness */
@@ -3689,7 +3689,7 @@ void auto_contrast_brightness(void)
    acb_mode3_4();
    return;
   case 0xe7524:
-   acb_BEI_signals(); } }
+   acb_LVSE(); } }
  return;
 /* ==== E753E E752:001E set_stig_Y */
 void set_stig_Y(uint param_1)

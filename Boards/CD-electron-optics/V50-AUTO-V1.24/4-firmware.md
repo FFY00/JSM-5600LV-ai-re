@@ -175,7 +175,7 @@ It is probably the "normal again" partner of 5B01, the PC's stop command, left o
 | 0152 | stop_word | 5B01, stops gun alignment |
 | 02A0 | afd_level | Search range for the next focus. 0 = full, 3 = finest |
 | 4728 | video_zero | Video reference |
-| 472A, 479A | | Stigmator start tables, X and Y |
+| 472A, 479A | stig_start_X, stig_start_Y | Stigmator start tables, X and Y |
 | 5500, 55AC | tx ring, rx_ring | RS485 queues |
 | 5634 | bus_state | State of the RS485 log-in |
 

@@ -168,28 +168,28 @@ E38E:2AFF step_contrast_to_peak # Contrast in steps until the peak-to-peak reach
 E38E:2CBD step_contrast_wide # The same with longer blocks of samples
 E38E:2E1E brightness_search_BEI # BEI brightness, whole range
 E38E:2EC3 gain_search # BEI gain: relay 5, then relays 1 and 3
-E38E:2FCF gain_search_coarse # The same with longer blocks of samples
-E38E:30E1 gain_search_all # gain_search, then gain_search_coarse if it fails
+E38E:2FCF gain_search_long # The same with longer blocks of samples
+E38E:30E1 gain_search_all # gain_search, then gain_search_long if it fails
 E38E:3107 quick_contrast_DC # Fixed brightness, then contrast until the average is at its target
 E38E:316B fine_brightness # Brightness near the present value
 E38E:321D fine_contrast # Contrast near the present value
 E38E:32F0 full_brightness # Brightness, whole range
 E38E:338F brightness_first_guess_a # Unused start value for brightness (not used)
 E38E:340F brightness_first_guess_b # Unused start value for brightness (not used)
-E38E:3487 fine_brightness_BEI # BEI brightness near the present value
+E38E:3487 fine_brightness_LVSE # Brightness near the present value, for the low vacuum detector
 E38E:3551 brightness_first_guess_c # Unused fine step for brightness (not used)
 E38E:3601 full_contrast # Contrast, whole range
-E38E:369F contrast_search_BEI # BEI contrast, whole range
-E38E:3753 fine_contrast_BEI # BEI contrast near the present value
+E38E:369F contrast_search_LVSE # Contrast over the whole range while the brightness steps down, for the low vacuum detector
+E38E:3753 fine_contrast_LVSE # Contrast near the present value, for the low vacuum detector
 E38E:3807 set_flag_unused_b # Sets a flag that nothing needs (not used)
 E38E:3819 clear_flag_unused_b # Clears a flag that nothing needs (not used)
 E38E:382A get_flag_unused_b # Returns flag 018E (not used)
 E38E:3839 acb_already_good # 1 if average and peak-to-peak are near their targets
-E38E:3A01 acb_mode2 # Contrast and brightness, mode 2
-E38E:3A3D acb_mode1 # Contrast and brightness, mode 1
+E38E:3A01 acb_mode2 # Contrast and brightness for TOPO (signal 02)
+E38E:3A3D acb_mode1 # Contrast and brightness for signal 01
 E38E:3A8A wait_load_current # If the last gun command was 4101: waits for the next 62xx (load current), at most 0.3 s. The value is not used
-E38E:3AE1 acb_standard # Contrast and brightness with the SEI detector
-E38E:3B66 acb_BEI_signals # Contrast and brightness for the BEI signals
+E38E:3AE1 acb_standard # Contrast and brightness for SEI and the other PMT signals
+E38E:3B66 acb_LVSE # Contrast and brightness for the low vacuum detector (signals 0C, 17)
 E38E:3BC9 auto_contrast_brightness # Chooses the contrast and brightness function by signal
 E752:001E set_stig_Y # Stigmator Y
 E752:004A set_stig_X # Stigmator X

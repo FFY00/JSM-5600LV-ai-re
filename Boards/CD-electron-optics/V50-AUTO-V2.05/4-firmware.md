@@ -231,7 +231,7 @@ It is probably the "normal again" partner of 5B01, the PC's stop command, left o
 | 019E | stop_word | 5B01, stops gun alignment |
 | 02F0 | afd_level | Search range for the next focus. 0 = full, 3 = finest |
 | 4708 | video_zero | Video reference |
-| 470A, 477A | | Stigmator start tables, X and Y |
+| 470A, 477A | stig_start_X, stig_start_Y | Stigmator start tables, X and Y |
 | 5438, 54E2 | tx ring, rx_ring | RS485 queues |
 | 5568 | bus_state | State of the RS485 log-in |
 
@@ -251,7 +251,7 @@ It is probably the "normal again" partner of 5B01, the PC's stop command, left o
 | E95E6 | auto_gun_full | Gun alignment |
 | F8F30 | io_board_write | Every write to the other boards |
 | E9D50, E94DA, E99DC | auto_gun_dispatch, auto_filament, auto_gun_align_only | The three gun commands |
-| E7446 | acb_BEI_signals | Contrast for the low vacuum detector |
+| E7446 | acb_LVSE | Contrast for the low vacuum detector |
 | ECD34 | cmd_6E | Search curves |
 | F94E0, F916E | isr_serial_rx, isr_serial_tx | RS485 protocol |
 

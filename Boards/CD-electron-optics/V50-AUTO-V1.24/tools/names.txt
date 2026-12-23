@@ -192,7 +192,7 @@ E405:2953 step_contrast_wide # As step_contrast_to_peak with blocks of 64 sample
 E405:2A8F brightness_search_BEI # BEI brightness by halving, or by steps if that fails
 E405:2AE0 gain_search # Relay 5, then relays 1 and 3. Returns 0 if the target was not reached
 E405:2B7A gain_search_long # The same with the longer blocks
-E405:2C14 gain_search_all # gain_search, then gain_search_coarse if it fails
+E405:2C14 gain_search_all # gain_search, then gain_search_long if it fails
 E405:2C3A quick_contrast_DC # Fixed brightness, then contrast until the average is at its target
 E405:2C85 fine_brightness # Brightness near the present value
 E405:2CFF fine_contrast # Contrast near the present value
@@ -202,10 +202,10 @@ E405:2E61 set_flag_unused_b # Sets a flag that nothing needs (not used)
 E405:2E73 clear_flag_unused_b # Clears a flag that nothing needs (not used)
 E405:2E84 get_flag_unused_b # Returns flag 0144 (not used)
 E405:2E93 acb_already_good # 1 if average and peak-to-peak are near their targets
-E405:305B acb_mode2 # Contrast and brightness, mode 2
-E405:3085 acb_mode1 # Contrast and brightness, mode 1
+E405:305B acb_mode2 # Contrast and brightness for TOPO (signal 02)
+E405:3085 acb_mode1 # Contrast and brightness for signal 01
 E405:30B9 wait_load_current # If the last gun command was 4101: waits for the next 62xx (load current), at most 0.3 s. The value is not used
-E405:3110 acb_standard # Contrast and brightness with the SEI detector
+E405:3110 acb_standard # Contrast and brightness for SEI and the other PMT signals
 E405:3150 auto_contrast_brightness # Chooses the contrast and brightness function by signal
 E721:001A set_stig_Y # Stigmator Y
 E721:0046 set_stig_X # Stigmator X

@@ -161,7 +161,7 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetScanSpeed 1
 | `5B 01` | Stop | |
 | `1B nn`, `55 nn` | Target values, options | |
 
-*[F: [V50-AUTO V1.24](../../Boards/CD-electron-optics/V50-AUTO-V1.24/4-firmware.md), terminus. Filipe's V2.05 is not dumped]* **"Finished" does not mean that it worked.** AUTO does not report failure. The library starts them only with HT on, beam not blanked, and no external scan. *[D: 10002BC2]*
+*[F: [V50-AUTO V1.24](../../Boards/CD-electron-optics/V50-AUTO-V1.24/4-firmware.md), terminus. Filipe's V2.05 has been dumped but was not compared for this table]* **"Finished" does not mean that it worked.** AUTO does not report failure. The library starts them only with HT on, beam not blanked, and no external scan. *[D: 10002BC2]*
 
 ### Low vacuum (LV)
 

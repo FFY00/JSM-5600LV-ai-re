@@ -38,6 +38,7 @@ If the bus fails later, EOS keeps the last settings and LD1 stays lit. It leaves
 | DH TP2, PMT control voltage | It should follow the contrast setting. It is 0 after the HT board reports HT off (4002), until HT on (4004). If it is 0, check *PMT_ON on DH20. That comes from the HT board, not EOS |
 | DH TP9 and TP10 | Brightness and video gain. With the PMT the gain must not change with contrast |
 | Image went flat after leaving an option detector signal (4F10 to 4F17)? | [Firmware fault](4-firmware.md#firmware-faults). Change the contrast once |
+| No LVSE image at all? | Is there a cable on DH16 (AUX)? There was none in the photo |
 | LVSE image dark? | Contrast and brightness go to DH addresses BC and BD, not to the PMT. Is DH latch bit 6 set? It needs 4004 from the HT board, sent when the HT goes on |
 | Was the chamber scope just used? | The PC turns the HT off when the scope is switched on. *[W: sem_SetScsMode]* |
 | Emission, HT and vacuum | Not EOS. See the [HT](../../BJ-high-voltage/HT-V1.21/README.md) and [EVAC](../../FH-vacuum/) documents |

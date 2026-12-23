@@ -36,7 +36,7 @@ PC side -- RS485 (CD3) -- U2 -- U17 EOS --+-- CD6 -- CE  lenses, stigmators, gun
 
 *[S: sheet 19; F: 53D8 sets the directions, 4390 drives the bus, 2B94 blanks]*
 
-**P4.0 is not connected on the drawing** (sheet 19, revision C, 1998-03-30). It is low after start-up, 7901 sets it high and 7900 sets it low. The PC program sends these when the *Specimen Chamber Scope* is switched. If the machine uses it, there must be a wire or a changed board. *[F: 616E, 9FB0; S: sheet 19; E: `p40`; W: sem_SetScsMode]*
+**P4.0 is not connected on the drawing** (sheet 19, revision C, 1998-03-30). It is low after start-up, 7901 sets it high and 7900 sets it low. The PC program sends these when the *Specimen Chamber Scope* is switched. If the machine uses it, there must be a wire or a changed board. The photo shows no wire at pin 52 on the component side. Pin 52 is on the lower edge of the socket, second from the right. *[P: CD; F: 616E, 9FB0; S: sheet 19; E: `p40`; W: sem_SetScsMode]*
 
 Clock: X1, 19.6608 MHz. Reset: U1 (PST518) at power-up, or from outside through CD2 and opto-coupler PC1. *[S: sheets 19, 21]*
 
@@ -78,7 +78,7 @@ All addresses and values below are hexadecimal.
 | 10 | U22 | Bit 0 wobbler, 1 EMP, 2–4 dynamic focus range | |
 | 30, 34 | U15 A, U21 A | Gun shift X, Y. **PK02132 only** | |
 | 31, 35 | U15 B, U21 B | Gun tilt X, Y. **PK02132 only** | |
-| 14 | None found | Bit 7 is 1 while EMP mode is on (77D1). See [open questions](README.md#open-questions) | |
+| 14 | None found | Bit 7 is 1 while EMP mode is on (77D1). The address decodes to U34 pin 10, which is not connected on sheet 28. The photo shows nothing added there | |
 
 The second condenser, CL2, has no DAC. It follows the ACC reference alone.
 
@@ -110,7 +110,7 @@ The power amplifiers are U1 (horizontal) and U2 (vertical), both PA45 on ±48 V.
 
 | Address / update | Chip | Sets | Test point |
 |---|---|---|---|
-| A0 | U9 | Bits 0–1 signal input, 2–3 noise filter, 7 invert relay RY1. Bit 6 is new: 1 while the LVSE detector is on. It is not connected on the drawing | |
+| A0 | U9 | Bits 0–1 signal input, 2–3 noise filter, 7 invert relay RY1. Bit 6 is new: 1 while the LVSE detector is on. It is U9 pin 18, not connected on the drawing, and the photo shows no added wire | |
 | A4, A8 | U1 | PMT high voltage control, low and high byte, inverted. 0–6 V on DH2 | TP2 |
 | AC / C0 | U22 A | Video gain (contrast) | TP10 |
 | AD / C0 | U22 B | Brightness | TP9 |
@@ -120,6 +120,8 @@ The power amplifiers are U1 (horizontal) and U2 (vertical), both PA45 on ±48 V.
 | C8 | | Option connector DH21 | |
 
 Signal input: 0 PMT, 1 AUX, 2 backscatter TOPO, 3 backscatter COMPO.
+
+**DH16 (AUX) has no cable in the photo.** LVSE and the other AUX signals then give no image, whatever EOS does. DH15 (PMT), DH17 and DH18 (backscatter) have cables. *[P: DH]*
 
 The PMT control voltage also needs *PMT_ON from the HT board, on DH20 from BJ11. **EOS cannot switch the PMT on by itself.** *[S: sheets 40–42]*
 
@@ -144,5 +146,12 @@ The PMT control voltage also needs *PMT_ON from the HT board, on DH20 from BJ11.
 - **Bits 2 and 3 together** switch relay RY1, and with it the ramp capacitors, through U29 pin 19. EMP has no part in that.
 
 The EMP line was added to the drawing in revision G, 2000-05-12. An older CH board may not have it.
+
+**Filipe's board almost certainly has it.** *[P: CH; S: sheet 36; the conclusion is I]*
+
+- Two resistors stand upright, in series, in the place of R71. The drawing has R102 added in series with R71 in revision I, 2000-08-11, which is later than the EMP change.
+- The colours of R74 and R75 fit the new values, 78.7 kΩ and 23.2 kΩ. The terminus board has other values there, and R71 is one flat resistor.
+- U29 is PA00422B, the version with the EMP function.
+- R97 itself is not visible. The board has no printed place for it, so it is probably on the solder side.
 
 *[F: 741C, 6228; S: sheets 35, 36; U29: decoded from Filipe's own chip, PA00422B, see the [CH logic chips](../../CH-scan-generator/GALs/README.md)]*

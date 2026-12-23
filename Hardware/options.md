@@ -22,13 +22,13 @@ A specimen exchange chamber with its own small valves, a switch on the airlock d
 
 | FH11 pin | Colour | Goes to |
 |---|---|---|
-| 9 | RD | Valve switch VC1, normally open contact |
-| 8 | BK | Valve switch VC1, normally closed contact |
-| 7 | WE | Valve switch VC1, common |
+| 9 | RD | Valve switch S1 on VC1. Closed = 0 V, and LED VC1 on FH lights *[S: 46, 66]* |
+| 8 | BK | Plug check. Sheet 66 calls it "VC1-NC", but the wire ends at the jack and **does not reach the valve switch** |
+| 7 | WE | Valve switch S1, common, 0 V |
 | 5, 4 | GN, YW | VS2 + and −, lets air into the airlock. Through plug F±17, pins 4 and 2 |
 | 3, 2 | OE, RD | VS1 + and −, pumps the airlock through RP1. Through plug F±16, pins 3 and 1 |
 
-The switch goes through a small jack (PJ-3057). If it is unplugged, the vacuum board does not know the position of VC1. FH has a separate input that sees whether the plug is there. *[S: 46]*
+The switch goes through a small jack (PJ-3057). If it is unplugged, FH reads the same as with an open switch. The black wire goes to an input of its own, VC1-CONN, whose name says that it checks the plug. **Unknown** how the jack does that: the drawing shows no contact for it. *[S: 46, 66]*
 
 **Lamp:** 6.3 V AC from AC4 (pins 3 and 1) to FH18, through relay RY6 on FH, out on FH19 pins 3 and 1. It shares fuse F8 on AC with the [mains sync](../Boards/AA-power-supply/3-regulators.md#which-rail-feeds-what). **A short at the lamp also takes the mains sync away.**
 
@@ -124,7 +124,7 @@ Supply ±5 V comes from DH9 to BE14: pin 3 +5 V, pin 1 −5 V. Capacitors: C107,
 
 Sheets 72 and 73 show the unit 5800-DMACBL for the JSM-5800: relays that connect the holder or a Faraday cup to a current meter (Keithley 485). There are two versions. Without a cup (sheet 72) the relay board is PK01149, and only RY3 leads the holder to the meter. With a cup (sheet 73) it is PK01221: RY1 leads the cup to the meter, RY3 and RY2 in series the holder. On both, RY4 leads the holder to the touch alarm, and RY5 allows only one of RY3 and RY4 at a time. These boards belong to the older machine. **On a JSM-5600 the ACU does this,** through AT18 (cup) and AT19 (meter switch). *[S: 61]* The drawings of those two, PK02222 and PK02631, are not in the book.
 
-What carries over: the meter reads the current that leaves the holder, and the **touch alarm uses the same wire**. While a current meter is connected, the alarm does not work. *[S: 72; for the 5600 I]*
+What carries over: the meter reads the current that leaves the holder, and the **touch alarm uses the same wire**. Relay RY5 chooses one of the two. **At rest the holder goes to the meter,** and the alarm works only while the line RELAY+ is high. *[S: 72]* Whether the 5600 rests the same way is not drawn.
 
 ## Motor stage supply
 
@@ -140,7 +140,7 @@ A-4 (LV-PS) ─ W106 ─ E+8 / EF8 ─ TM1 ─┬─ W107 ─ A+5, passes the ma
 - **The plug names on this sheet are A5 and A+5, but the text beside it says "PK02100 A4, LV REMOTE".** By the text, the stage taps the feed of the low vacuum unit and passes it on. By the plug names, it uses the free outlet A-5. **Which is true must be looked up on the machine.** It matters: on A-4 the stage shares the 3 A fuse F4, and a blown F4 stops both the stage and the low vacuum unit. *[S: 76, 1; I]*
 - W104 taps the +5 V of the operation panel (A-11) and ±15 V from AD7, regulator D. **So fuses F7 and F8 on AD are not "unused" on a machine with a motor stage.**
 - JEOL's note: put W104 inside the shielded zipper tube of the main cables.
-- **Z board:** four 1.6 A fuses of its own, F3 to F6, in clips F61B. *[S: 77]*
+- **Motor fuses, 1.6 A each, sit in the cables, not on the boards:** X F3 to F6 in W100, Y F7 to F10 in W101, Z again F3 to F6 in W120. *[S: 76, 77]*
 
 ## Photo recorder PRD
 

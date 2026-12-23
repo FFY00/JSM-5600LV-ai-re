@@ -49,6 +49,8 @@ Ordered so the **vacuum repair comes first** (that is the machine's actual fault
 
 **Highest-leverage, do early:** (1) refit and verify the ground wires — a safety prerequisite for all powered work; (2) one RS485 bus recording from power-on — it settles a dozen bus, PC and timing questions at once; (3) the EVAC gauge baseline `TP3` — the key to the pump-down fault.
 
+> **Meter and scope 0 V — read before any reading.** Put the black (common) lead on a **0 V** lug, never a shield or guard lug. **The lug numbers are not the same on every board:** on **CH** and **FK**, TM1 is 0 V and TM2 is the shield — the reverse of CE, CF, DH and FH; on **NP** (Filipe's board) TM1 is the +5 V terminal, so use TM2 (analogue) or TM3 (digital). Some sheets even print the labels the wrong way round (sheet 18 for CH, sheet 39 for DH), so follow the [0 V / shield lug table](Hardware/grounding.md#which-lug-is-0-v-and-which-is-the-shield), which goes by the wiring, not the printed label.
+
 ### Stage A — power off, mains unplugged (safe; several are prerequisites)
 
 > **⚠ Pull the mains plug — switching off is not enough.** The LV power box (sheet 58, `PK02210`) takes its mains from the LV-PS board's `TM1` (sheet 1), **ahead of the 30 A main breaker `NB1`**, and it has its own 15 A breaker (also marked `NB1`). So the LV box feed, and the box's own input terminals, stay live with either breaker off. **Unplug the machine at the wall before any power-off work**, and before opening the LV box discharge C1 (10,000 µF) and C2 (6,800 µF) and check 0 V with a meter.
@@ -75,7 +77,7 @@ Vacuum diagnosis first, then the analogue baselines and the logic/timing checks.
 | **One RS485 bus recording from power-on** (NM6 pins 2–3, 9600 8N1) | **High leverage** — bus start order, what 5.26 sends, kV-before-HT, LV-request handling, `F9` rate, auto-function timing, EVAC state messages. Much is also *runnable here* | RS485 adapter + laptop |
 | **Supply rails** (AA): ±15, ±48, ±6, ±5, ±20, ±10, +43, +24 V at the regulator output plugs, each against its 0 V earth lug | Confirms the power supply before trusting any other reading | Multimeter |
 | **CE lens baselines** `TP3`, `TP4`, `TP16` at a few kV settings (the lenses follow the kV **request**, present without HT) | The most-asked EOS/CE baseline | Multimeter |
-| **Scan and image logic (scope / logic probe):** NP line-table pins on U33/U35/U55/U63 while changing scan (bank + line); CH count-to-4000 (U40-1), steps per line (CH8-9 vs CH8-8), H-SYNC width (CH8-8 low, ~10 µs?) and the U30-1 ramp start (~3.5–4 V), S1 positions (TP9), SCAN12 (U48-6, TP10); NP TV timing (V29-16 = 15.75 kHz), V46 scan marks, the memory write pulse; scan length (U38-5); U65 timer (TP11/TP13) | ~20 scan / image-memory / timing questions, in one or two sessions | Oscilloscope + logic probe |
+| **Scan and image logic (scope / logic probe; scope common on each board's 0 V lug — [table](Hardware/grounding.md#which-lug-is-0-v-and-which-is-the-shield): CH TM1 = 0 V, NP TM1 = +5 V):** NP line-table pins on U33/U35/U55/U63 while changing scan (bank + line); CH count-to-4000 (U40-1), steps per line (CH8-9 vs CH8-8), H-SYNC width (CH8-8 low, ~10 µs?) and the U30-1 ramp start (~3.5–4 V), S1 positions (TP9), SCAN12 (U48-6, TP10); NP TV timing (V29-16 = 15.75 kHz), V46 scan marks, the memory write pulse; scan length (U38-5); U65 timer (TP11/TP13) | ~20 scan / image-memory / timing questions, in one or two sessions | Oscilloscope + logic probe |
 | **Stage:** send `C` (expect `2`); time a slow and a fast Z move; limit switches by hand | Stage type, clock/speed, limit-switch behaviour | Serial terminal + stopwatch |
 | **Operation panel (OKB):** joystick and knob codes, and the panel's expected voltages | The 8 OKB questions | Serial terminal + multimeter |
 | **Video / Z sensor:** DH output levels `TP12/13/16/17`; CD `TP3` (Z sensor) against the `3Fxx` bus value | Video chain and Z-sensor questions | Multimeter / scope |
@@ -275,7 +277,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 |---|---|
 | Does Filipe's board really count to about 4000? | Scope U40 pin 1 (the highest bit). It should go high halfway through every frame, in all scans |
 | Is it 16, 8, 4 and 2 steps per line? | Count the pulses on CH8 pin 9 (V_CLK) between two pulses on pin 8 (H-SYNC) |
-| Is H-SYNC about 10 µs long in SLOW1 and SLOW2? | Scope the low time on CH8 pin 8; `U30` pin 1 (the ramp) should start at about 3.5–4 V. Background in `Boards/CH-scan-generator/GALs/README.md` and `circuits.md` |
+| Is H-SYNC about 10 µs long in SLOW1 and SLOW2? | Scope the low time on CH8 pin 8; `U30` pin 1 (the ramp) should start at about 3.5–4 V. Put the scope common on a **CH 0 V** lug (TM1, TM3 or TM5 — on CH, TM2 is the shield). Background in `Boards/CH-scan-generator/GALs/README.md` and `circuits.md` |
 | Are the S1 positions top, middle and bottom? | Measure TP9 (V-SCAN) with S1 at each setting and the beam off |
 | What does SCAN12 do to the picture? | Measure U48 pin 6 and TP10 (H-SCAN) with EMP off and on |
 
@@ -426,7 +428,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 
 | Question | How to settle it |
 |---|---|
-| Is PP02182-3 wired like sheet 55? | Power off, continuity: U66 pins 23, 2, 26, 27, 20 and 22 to ground; U66 pin 21 to U65 pin 19; U66 pins 11–13 and 15–19 to U50 |
+| Is PP02182-3 wired like sheet 55? | Power off, continuity: U66 pins 23, 2, 26, 27, 20 and 22 to ground (reference a confirmed 0 V lug — see the [grounding table](Hardware/grounding.md#which-lug-is-0-v-and-which-is-the-shield); on an NP board TM1 can be the +5 V terminal); U66 pin 21 to U65 pin 19; U66 pins 11–13 and 15–19 to U50 |
 | How does the inverted half become a black background? The DAC palette allows white text, a black layer or the plain image *[F: F5DF8, 0040:00E8; S: sheet 54]*, but the logic between is not traced. The GAL fuse maps do not settle it: none is recognisable as the text path | Power off, continuity from U50's serial output (pin 9, or its inverse on pin 7, if it is an HC165; pin 13 if an HC166). Try the nearest GALs, U1 and U2, first. Or watch that output with both background settings |
 | Is the text in saved image files drawn by this ROM? | Compare the letter shapes in a saved file with the chart |
 

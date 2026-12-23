@@ -1,8 +1,10 @@
-# EVAC system knowledge base (JSM-5600 / 5600LV)
+# EVAC system knowledge base, firmware V2.01 (JSM-5600 / 5600LV)
 
 How the vacuum system is controlled, how it pumps down, how it fails and what to measure. Based on the EVAC firmware (FH board, U16, V2.01), the LV firmware (FP board, U9, V1.04) and the 1998 schematics.
 
-The version labels on the chips in the board photos are right. Both dumps report the same numbers over RS485: EVAC 2.01 of 1999-05-20 and LV 1.04 of 1999-08-18. *[F: EVAC 7732–7744, LV 1D3A–1D4C; the split into version and date is I]*
+> **Not confirmed for Filipe's machine.** Filipe's board runs V2.07. The results here come from V2.01, a dump of another microscope. Finding 7, the switch advice and the 2022 case need checking against V2.07.
+
+This is the **terminus** set: the firmware dumps and the board photos in the project come from that microscope. The version labels on the chips in the board photos are right. Both dumps report the same numbers over RS485: EVAC 2.01 of 1999-05-20 and LV 1.04 of 1999-08-18. *[F: EVAC 7732–7744, LV 1D3A–1D4C; the split into version and date is I]*
 
 **The machine will not start or pump down? Go straight to [3-troubleshooting.md](3-troubleshooting.md).**
 
@@ -23,7 +25,7 @@ The version labels on the chips in the board photos are right. Both dumps report
 4. **If the vacuum never reaches SET-H, no fault is ever raised.** The machine stays in EVAC with the EVAC lamp blinking. *[F: 65E8–6676; E: `f_leak_seth`]*
 5. **A very fast vacuum loss can be missed.** If the gauge falls through both set points in under about 0.5 s while HT is ready, the firmware leaves V4 open to the hot DP and raises no fault. The comparators still remove HT READY in hardware. *[F: 64D0, 65E8, 6656; E: `f_drop_sudden`]*
 6. **Most hardware faults look the same on the PC** ("Vacuum system trouble"). The exact code can be read from the RS485 bus. See [reading the exact fault code](3-troubleshooting.md#reading-the-exact-fault-code).
-7. **Filipe's failed pump-down (video, 2022) matches fault 37, caused by S2-5 being ON.** The firmware opens airlock valve VS2 and sees no current. Since then S2-6 has also been turned ON, which gives fault 0A instead. See [the case](3-troubleshooting.md#case-the-2022-failed-pump-down). *[V; E: `video_157_cold`]*
+7. **Filipe's failed pump-down (video, 2022) looks like fault 37, caused by S2-5 being ON. Not confirmed for V2.07.** V2.01 opens airlock valve VS2 and sees no current, at the same time as the shutdown in the video. Since then S2-6 has also been turned ON, which gives fault 0A in V2.01. See [the case](3-troubleshooting.md#case-the-2022-failed-pump-down). *[V; E: `video_157_cold`]*
 
 ## How far to trust each statement
 
@@ -37,13 +39,14 @@ The version labels on the chips in the board photos are right. Both dumps report
 | **M** | JEOL manual |
 | **I** | Inferred. Likely, but not proven |
 
-Nothing here has been measured on the microscope yet, apart from the LED timing in that one video. The schematics are from 1998 with later revisions, so the machine may differ.
+Nothing here has been measured on the microscope yet, apart from the LED timing in that one video. The video shows a machine with V2.07, not V2.01. The schematics are from 1998 with later revisions, so a machine may differ.
 
 ## Open questions
 
 | Question | What settles it |
 |---|---|
-| Does the machine pump down with only S2-1 and S2-7 ON? | Set S2 with the power off, then watch the LEDs. VV4 should light at 11 s |
+| Does V2.07 use the S2 switches and fault 37 the same way? | A good dump of Filipe's U16. Both existing dumps miss half of the program ([details](../README.md)) |
+| Does Filipe's machine pump down with only S2-1 and S2-7 ON? | Set S2 with the power off, then watch the LEDs. VV4 should light at 11 s |
 | Is an airlock fitted? | Look for a cable on FH11 going to valves VS1 and VS2. If fitted, S2-5 may be right and the fault is in VS2 or its wiring |
 | What do SET-H and SET-L mean in Pa on this machine? The diagram says 0.013 Pa and 26 Pa | Record TP1 and TP2, then TP3 against a reference gauge |
 | What are normal TP3 voltages? | Record TP3 when vented, at PRE EVAC and at HT READY while the machine is healthy. This is the most useful baseline to have |

@@ -113,11 +113,13 @@ If two faults happen together, only the last one is sent.
 
 ## Case: the 2022 failed pump-down
 
+> **Not confirmed for Filipe's machine.** Filipe's board runs V2.07. The results here come from V2.01, a dump of another microscope. The match below is strong evidence, not proof, and the switch advice waits for V2.07.
+
 Source: `Debugging/JSM-5600LV-failed-evac.mp4`, 14.7 s, file dated 2022-12-11. *[V]* marks what is seen in it.
 
 ![LEDs just before the shutdown, and S2 at 3 s](failed-evac-2022-frame.png)
 
-| Seen *[V]* | After LD3 on | Emulator, S2-1, 5, 7 ON |
+| Seen *[V]* | After LD3 on | V2.01 in the emulator, S2-1, 5, 7 ON |
 |---|---|---|
 | LD3 on, then RP1, V5 and V8 within 0.1 s. CW1 was already on | 0 s | 0 s |
 | RP2 and VV5 on | 3.7 s | LV box timer, about 3 s |
@@ -128,9 +130,9 @@ Source: `Debugging/JSM-5600LV-failed-evac.mp4`, 14.7 s, file dated 2022-12-11. *
 
 Clicks on the sound track fit the LEDs: the start, RP2, FT1 and the shutdown.
 
-**Cause: fault 37.** S2-5 is ON, so the firmware opens airlock valve VS2 and stops when no current flows. The code itself is not visible, so this is a match by timing, LEDs and switch setting.
+**Most likely cause: fault 37.** S2-5 is ON, so the firmware opens airlock valve VS2 and stops when no current flows. The code itself is not visible, so this is a match by timing, LEDs and switch setting.
 
-| Other cause | Verdict |
+| Other cause | Verdict, if V2.07 acts like V2.01 |
 |---|---|
 | 0A, S2-1 with S2-6 | Ruled out. S2-6 is OFF in the video, and 0A stops at 10.04 s, at the same moment as FT1 lights |
 | Water, RP1, RP2, V5, V8, VV5 | Very unlikely. Their LEDs stay on until the shutdown |
@@ -138,9 +140,9 @@ Clicks on the sound track fit the LEDs: the start, RP2, FT1 and the shutdown.
 | V2, V3, VV3, VV4, leaks, DP | Ruled out. Not reached yet |
 | 34, VS1 on when it should be off | Unlikely. Its LED is off |
 
-**It does not depend on vacuum.** The machine stops before it opens any pumping valve, so the video says nothing about leaks or the DP.
+**It does not depend on vacuum.** No pumping valve LED lights before the stop, so the video says nothing about leaks or the DP.
 
-**Next step:** with the power off, look at FH11.
+**Next step:** with the power off, look at FH11. This is safe in any case. Change S2 only after the points below are confirmed for V2.07:
 
 - **No airlock:** set S2-5 and S2-6 OFF, leave S2-1 and S2-7 ON. Expect VV4 at 11 s, V1 about 9 s after VV1 opens, and pumping to start after 15 minutes of DP warm-up *[E: `video_17_cold`]*.
 - **Airlock fitted:** keep S2-5, set S2-6 OFF, and check the VS2 coil and cable at FH11 pins 5 and 4.

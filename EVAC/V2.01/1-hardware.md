@@ -85,7 +85,7 @@ RP1 running comes from relay RY5 in the LV-PS (sheet 1). Its AC 100 V coil is wi
 
 The FH board is at the lower right of the board compartment in the column console, below FP (`Board Mapping/column_overview_1_annotated.jpg`). S2 is in the upper half of the board, just above and left of TP1, between U6 and U4. Position 1 is at the top and ON is to the right.
 
-| Switch | ON means | Project photos |
+| Switch | ON means in V2.01 | Project photos (terminus) |
 |---|---|---|
 | **S2-1** | **LV hardware fitted** | **ON** |
 | S2-2 | Airlock (ALS) option | off |
@@ -105,9 +105,11 @@ ON connects the input to 0 V, and the firmware treats 0 as ON. *[S: 45; F: 0E92â
 
 ![S2 on Filipe's board](dip-switch-filipe-2026-12-23.png)
 
-**Photo from Filipe, 2026-12-23: 1, 5, 6 and 7 ON, 2, 3, 4 and 8 OFF.** This replaces an earlier reading of "all off". The project photos show only 1 and 7 ON.
+> **Not confirmed for Filipe's machine.** Filipe's board runs V2.07. The results here come from V2.01, a dump of another microscope. The meaning of the switches may differ, so do not change S2 on the strength of this table alone.
 
-**In firmware V2.01 this setting cannot pump down.** What each combination does with LV hardware, two-wire switches and no airlock:
+**Photo from Filipe, 2026-12-23: 1, 5, 6 and 7 ON, 2, 3, 4 and 8 OFF.** The project photos, which show the terminus machine, have only 1 and 7 ON.
+
+**In firmware V2.01 this setting cannot pump down.** What each combination does in V2.01 with LV hardware, two-wire switches and no airlock:
 
 | ON | Result |
 |---|---|
@@ -122,7 +124,7 @@ ON connects the input to 0 V, and the firmware treats 0 as ON. *[S: 45; F: 0E92â
 - **S2-6** and S2-1 are not allowed together. The firmware treats it as a configuration error.
 - **S2-5** turns on an airlock mode. The firmware then expects valves VS1 and VS2 on FH11. It makes sense only if an airlock is fitted.
 
-**The setting changed at some point.** In the video from December 2022, 1, 5 and 7 are ON and 6 is OFF. That run stopped with the timing of fault 37, as V2.01 predicts. See [the case](3-troubleshooting.md#case-the-2022-failed-pump-down).
+**The setting changed at some point.** In the video from December 2022, 1, 5 and 7 are ON and 6 is OFF. That run stopped with the timing of fault 37, as V2.01 predicts. That suggests V2.07 behaves the same here, but does not prove it. See [the case](3-troubleshooting.md#case-the-2022-failed-pump-down).
 
 ### Which path is running
 

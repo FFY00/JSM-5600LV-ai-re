@@ -1,0 +1,2205 @@
+=== boot
+     0.001  BEAM ON
+     0.016  PMT HV lo = FF
+     0.016  PMT HV hi = F5
+     0.016  DH latch = 0
+     0.016  brightness = 800
+     0.016  video gain = 400
+     0.016  gun shift X = 80
+     0.016  gun shift Y = 80
+     0.017  gun tilt X = 80
+     0.017  gun tilt Y = 80
+     0.017  video gain = 400
+     0.017  PMT HV lo = DE
+     0.018  PMT HV hi = F8
+     0.018  CL1 = 800
+     0.018  H offset = 80
+     0.018  H gain = 80
+     0.018  V offset = 80
+     0.018  V gain = 80
+     0.018  H pos = 800
+     0.018  H size = 800
+     0.019  V pos = 800
+     0.019  V size = 800
+     0.019  stig B = 800
+     0.019  stig A = 800
+     0.020  AFC align 75 = 80
+     0.020  AFC align 74 = 80
+     0.020  OL coarse = 97E
+     0.081  send 4F 80
+     0.115  send 85 80
+     0.130  OL fine = 800
+     0.148  send 87 80
+     0.163  BEAM BLANKED
+     0.182  send 84 80
+     0.197  AFC coil = 800
+     0.216  send 86 80
+     0.223  ACC ref = F7F
+     0.231  mag A = 0
+     0.232  mag B = 0
+     0.232  range = 1
+     0.232  mag A = 315
+     0.232  mag B = 315
+     0.232  scan corr A = 7B4
+     0.232  scan corr B = 7B4
+     0.232  H offset = 80
+     0.232  H gain = 80
+     0.232  V offset = 80
+     0.232  V gain = 80
+     0.232  H pos = 800
+     0.232  H size = 800
+     0.233  V pos = 800
+     0.233  V size = 800
+     0.233  stig B = 800
+     0.234  stig A = 800
+     0.234  AFC align 75 = 80
+     0.234  AFC align 74 = 80
+     0.234  CH mode = 0
+     0.234  DH latch = 0
+     0.234  CH speed = D
+     0.234  range = 1
+     0.235  mag A = 315
+     0.235  mag B = 315
+     0.235  scan corr A = 7B4
+     0.235  scan corr B = 7B4
+     0.235  H offset = 80
+     0.235  H gain = 80
+     0.235  V offset = 80
+     0.235  V gain = 80
+     0.235  H pos = 800
+     0.235  H size = 800
+     0.235  V pos = 800
+     0.236  V size = 800
+     0.236  AFC align 75 = 80
+     0.236  AFC align 74 = 80
+     0.236  range = 1
+     0.236  mag A = 315
+     0.236  mag B = 315
+     0.237  scan corr A = 7B4
+     0.237  scan corr B = 7B4
+     0.237  H offset = 80
+     0.237  H gain = 80
+     0.237  V offset = 80
+     0.237  V gain = 80
+     0.237  H pos = 800
+     0.237  H size = 800
+     0.237  V pos = 800
+     0.237  V size = 800
+     0.238  CH mode = 0
+     0.238  stig B = 800
+     0.238  stig A = 800
+     0.238  AFC coil = 800
+     0.239  range = 1
+     0.239  mag A = 315
+     0.239  mag B = 315
+     0.239  scan corr A = 7B4
+     0.239  scan corr B = 7B4
+     0.239  H offset = 80
+     0.239  H gain = 80
+     0.239  V offset = 80
+     0.239  V gain = 80
+     0.239  H pos = 800
+     0.240  H size = 800
+     0.240  V pos = 800
+     0.240  V size = 800
+     0.249  ACC ref = EFF
+     0.252  send 95 00 07 21
+     0.267  AFC align 75 = 80
+     0.267  AFC align 74 = 80
+     0.267  shift B = 800
+     0.267  shift A = 800
+     0.268  CE latch = 1E
+     0.268  CH mode = 0
+     0.268  CH wobbler = 1
+     0.268  CH wobbler = 17
+     0.268  BEI latch = FF
+     0.268  option C8 = 0
+     0.268  CE 14 = 0
+     0.275  ACC ref = E7F
+     0.288  send 88 00 08 00
+     0.301  ACC ref = DFF
+     0.324  send 8A 00 08 00
+     0.327  ACC ref = D7F
+     0.352  ACC ref = CFF
+     0.360  send 89 00 09 7E
+     0.378  ACC ref = C7F
+     0.396  send 89 01 08 00
+     0.404  ACC ref = BFF
+     0.429  send 60 00
+     0.430  ACC ref = B7F
+     0.456  ACC ref = AFF
+     0.463  send 48 04
+     0.482  ACC ref = A7F
+     0.499  send 90 00 08 00
+     0.507  ACC ref = 9FF
+     0.533  send 77 2F
+     0.533  ACC ref = 97F
+     0.559  ACC ref = 8FF
+     0.585  ACC ref = 87F
+     0.611  ACC ref = 7FF
+     0.637  ACC ref = 77F
+     0.662  ACC ref = 6FF
+     0.688  ACC ref = 67F
+     0.714  ACC ref = 5FF
+     0.740  ACC ref = 57F
+     0.766  ACC ref = 4FF
+     0.792  ACC ref = 47F
+     0.817  ACC ref = 3FF
+     0.843  ACC ref = 37F
+     0.869  ACC ref = 2FF
+     0.895  ACC ref = 27F
+     0.921  ACC ref = 1FF
+     0.947  ACC ref = 17F
+     0.972  ACC ref = FF
+     0.994  range = 1
+     0.994  mag A = 315
+     0.994  mag B = 315
+     0.994  scan corr A = 7B4
+     0.994  scan corr B = 7B4
+     0.994  H offset = 80
+     0.994  H gain = 80
+     0.994  V offset = 80
+     0.994  V gain = 80
+     0.994  H pos = 800
+     0.994  H size = 800
+     0.994  V pos = 800
+     0.995  V size = 800
+     0.995  AFC align 75 = 80
+     0.995  AFC align 74 = 80
+     0.995  stig B = 800
+     0.995  stig A = 800
+     1.001  ACC ref = 0
+     1.007  send 1F 00 00 C9
+     1.027  ACC ref = 0
+     1.043  send 68 00 27 81
+     1.053  ACC ref = 0
+     1.079  send 8A 00 08 00
+     1.104  ACC ref = 0
+     1.115  send 8B 00 08 00
+     1.130  ACC ref = 0
+     1.492  ACC ref = 80
+     1.518  ACC ref = 100
+     1.543  ACC ref = 180
+     1.569  ACC ref = 200
+     1.595  ACC ref = 280
+     1.621  ACC ref = 300
+     1.647  ACC ref = 380
+     1.673  ACC ref = 400
+     1.698  ACC ref = 480
+     1.724  ACC ref = 500
+     1.750  ACC ref = 580
+     1.776  ACC ref = 600
+     1.802  ACC ref = 680
+     1.828  ACC ref = 700
+     1.853  ACC ref = 780
+     1.879  ACC ref = 800
+     1.905  ACC ref = 880
+     1.931  ACC ref = 900
+     1.957  ACC ref = 980
+     1.983  ACC ref = A00
+     2.008  ACC ref = A80
+     2.034  ACC ref = B00
+     2.060  ACC ref = B80
+     2.086  ACC ref = C00
+     2.112  ACC ref = C80
+     2.138  ACC ref = D00
+     2.163  ACC ref = D80
+     2.189  ACC ref = E00
+     2.200  CH wobbler = 11
+     2.200  CE latch = 1E
+     2.213  send 49 02
+     2.215  ACC ref = E80
+     2.241  ACC ref = FFF
+     2.258  send 48 02
+     2.267  ACC ref = FFF
+     2.292  send 48 02
+     3.216  BEAM ON
+     3.233  send 47 02
+            PASS ready message 772F
+            PASS beam unblanked at the end
+
+=== nobus
+            PASS start-up stops before the magnification is set
+            PASS P6.4 stays high: green LED LD1 stays dark
+            PASS continues when the bus appears, LD1 lights
+
+=== version
+  >> 6F 22
+     0.051  send EF 22 01 02 03 99 07 19
+            PASS version
+
+=== blank
+  >> 47 01
+     0.016  BEAM BLANKED
+     0.044  send 47 04
+            PASS 4701 blanks
+  >> 47 00
+     0.009  BEAM ON
+     0.038  send 47 02
+            PASS 4700 unblanks
+  >> 77 20
+     0.012  BEAM BLANKED
+     0.041  send 47 04
+  >> 47 00
+     0.034  send 03 02
+            PASS after 7720, 4700 does not unblank
+  >> 77 21
+  >> 47 00
+     0.010  BEAM ON
+     0.039  send 47 02
+            PASS after 7721 it does
+
+=== blank_kv
+  >> 77 20
+     0.016  BEAM BLANKED
+     0.044  send 47 04
+  >> 00 00
+     0.009  AFC coil = 800
+     0.010  range = 1
+     0.010  mag A = 315
+     0.010  mag B = 315
+     0.010  scan corr A = 7B4
+     0.010  scan corr B = 7B4
+     0.010  H offset = 80
+     0.011  H gain = 80
+     0.011  V offset = 80
+     0.011  V gain = 80
+     0.011  H pos = 800
+     0.011  H size = 800
+     0.011  V pos = 800
+     0.011  V size = 800
+     0.012  stig B = 800
+     0.012  stig A = 800
+     0.012  AFC align 75 = 80
+     0.012  AFC align 74 = 80
+     0.035  ACC ref = F7F
+     0.038  send 47 04
+     0.061  ACC ref = EFF
+     0.071  send 60 00
+     0.087  ACC ref = E7F
+     0.105  send 47 04
+     0.113  ACC ref = DFF
+     0.139  ACC ref = D7F
+     0.141  send 90 00 08 00
+     0.164  ACC ref = CFF
+     0.175  send 48 04
+     0.190  ACC ref = C7F
+     0.211  send 8A 00 08 00
+     0.216  ACC ref = BFF
+     0.242  ACC ref = B7F
+     0.247  send 8B 00 08 00
+     0.268  ACC ref = AFF
+     0.294  ACC ref = A7F
+     0.319  ACC ref = 9FF
+     0.345  ACC ref = 97F
+     0.371  ACC ref = 8FF
+     0.397  ACC ref = 87F
+     0.423  ACC ref = 7FF
+     0.449  ACC ref = 77F
+     0.474  ACC ref = 6FF
+     0.500  ACC ref = 67F
+     0.526  ACC ref = 5FF
+     0.552  ACC ref = 57F
+     0.578  ACC ref = 4FF
+     0.604  ACC ref = 47F
+     0.629  ACC ref = 3FF
+     0.655  ACC ref = 37F
+     0.681  ACC ref = 2FF
+     0.707  ACC ref = 27F
+     0.733  ACC ref = 1FF
+     0.759  ACC ref = 17F
+     0.766  range = 1
+     0.766  mag A = 315
+     0.766  mag B = 315
+     0.766  scan corr A = 7B4
+     0.766  scan corr B = 7B4
+     0.766  H offset = 80
+     0.767  H gain = 80
+     0.767  V offset = 80
+     0.767  V gain = 80
+     0.767  H pos = 800
+     0.767  H size = 800
+     0.767  V pos = 800
+     0.767  V size = 800
+     0.767  AFC align 75 = 80
+     0.767  AFC align 74 = 80
+     0.768  stig B = 800
+     0.768  stig A = 800
+     0.786  send 1F 00 00 C9
+     0.787  ACC ref = FF
+     0.813  ACC ref = 0
+     0.822  send 68 00 27 81
+     0.839  ACC ref = 0
+     0.858  send 8A 00 08 00
+     0.865  ACC ref = 0
+     0.894  send 8B 00 08 00
+     0.916  ACC ref = 0
+     1.304  ACC ref = 80
+     1.330  ACC ref = 100
+     1.355  ACC ref = 180
+     1.381  ACC ref = 200
+     1.407  ACC ref = 280
+     1.433  ACC ref = 300
+     1.459  ACC ref = 380
+     1.485  ACC ref = 400
+     1.510  ACC ref = 480
+     1.536  ACC ref = 500
+     1.562  ACC ref = 580
+     1.588  ACC ref = 600
+     1.614  ACC ref = 680
+     1.640  ACC ref = 700
+     1.665  ACC ref = 780
+     1.691  ACC ref = 800
+     1.717  ACC ref = 880
+     1.743  ACC ref = 900
+     1.769  ACC ref = 980
+     1.795  ACC ref = A00
+     1.820  ACC ref = A80
+     1.846  ACC ref = B00
+     1.872  ACC ref = B80
+     1.898  ACC ref = C00
+     1.924  ACC ref = C80
+     1.950  ACC ref = D00
+     1.975  ACC ref = D80
+     2.001  ACC ref = E00
+     2.027  ACC ref = E80
+     2.053  ACC ref = FFF
+     2.065  send 48 02
+     2.079  ACC ref = FFF
+     2.099  send 48 02
+            PASS lock 7720 survives a kV change
+  >> 48 01
+     0.007  AFC coil = 800
+     0.033  ACC ref = F7F
+     0.036  send 47 04
+     0.059  ACC ref = EFF
+     0.072  send 90 00 08 00
+     0.085  ACC ref = E7F
+     0.106  send 48 04
+     0.111  ACC ref = DFF
+     0.137  ACC ref = D7F
+     0.163  ACC ref = CFF
+     0.188  ACC ref = C7F
+     0.214  ACC ref = BFF
+     0.240  ACC ref = B7F
+     0.266  ACC ref = AFF
+     0.292  ACC ref = A7F
+     0.318  ACC ref = 9FF
+     0.343  ACC ref = 97F
+     0.369  ACC ref = 8FF
+     0.395  ACC ref = 87F
+     0.421  ACC ref = 7FF
+     0.447  ACC ref = 77F
+     0.473  ACC ref = 6FF
+     0.498  ACC ref = 67F
+     0.524  ACC ref = 5FF
+     0.550  ACC ref = 57F
+     0.576  ACC ref = 4FF
+     0.602  ACC ref = 47F
+     0.628  ACC ref = 3FF
+     0.653  ACC ref = 37F
+     0.679  ACC ref = 2FF
+     0.705  ACC ref = 27F
+     0.731  ACC ref = 1FF
+     0.757  ACC ref = 17F
+     0.761  range = 1
+     0.761  mag A = 315
+     0.761  mag B = 315
+     0.761  scan corr A = 7B4
+     0.762  scan corr B = 7B4
+     0.762  H offset = 80
+     0.762  H gain = 80
+     0.762  V offset = 80
+     0.762  V gain = 80
+     0.762  H pos = 800
+     0.762  H size = 800
+     0.762  V pos = 800
+     0.762  V size = 800
+     0.762  AFC align 75 = 80
+     0.762  AFC align 74 = 80
+     0.763  stig B = 800
+     0.763  stig A = 800
+     0.780  send 1F 00 00 C9
+     0.785  ACC ref = FF
+     0.811  ACC ref = 0
+     0.816  send 68 00 27 81
+     0.837  ACC ref = 0
+     0.852  send 8A 00 08 00
+     0.863  ACC ref = 0
+     0.888  send 8B 00 08 00
+     0.889  ACC ref = 0
+     1.302  ACC ref = 80
+     1.328  ACC ref = 100
+     1.354  ACC ref = 180
+     1.379  ACC ref = 200
+     1.405  ACC ref = 280
+     1.431  ACC ref = 300
+     1.457  ACC ref = 380
+     1.483  ACC ref = 400
+     1.509  ACC ref = 480
+     1.534  ACC ref = 500
+     1.560  ACC ref = 580
+     1.586  ACC ref = 600
+     1.612  ACC ref = 680
+     1.638  ACC ref = 700
+     1.664  ACC ref = 780
+     1.689  ACC ref = 800
+     1.715  ACC ref = 880
+     1.741  ACC ref = 900
+     1.767  ACC ref = 980
+     1.793  ACC ref = A00
+     1.819  ACC ref = A80
+     1.844  ACC ref = B00
+     1.870  ACC ref = B80
+     1.896  ACC ref = C00
+     1.922  ACC ref = C80
+     1.948  ACC ref = D00
+     1.974  ACC ref = D80
+     1.999  ACC ref = E00
+     2.025  ACC ref = E80
+     2.051  ACC ref = FFF
+     2.060  send 48 02
+     2.077  ACC ref = FFF
+     2.094  send 48 02
+            PASS and a lens reset
+
+=== kv
+            []
+            PASS all 55 kV codes end at the ACC reference in table 94FE
+  >> 00 37
+     0.007  AFC coil = 800
+     0.008  mag A = 0
+     0.008  mag B = 0
+     0.008  range = 0
+     0.008  mag A = 315
+     0.008  mag B = 315
+     0.008  scan corr A = 580
+     0.008  scan corr B = 580
+     0.008  H offset = 80
+     0.008  H gain = 80
+     0.009  V offset = 80
+     0.009  V gain = 80
+     0.009  H pos = 800
+     0.009  H size = 800
+     0.009  V pos = 800
+     0.009  V size = 800
+     0.010  stig B = 800
+     0.010  stig A = 800
+     0.010  AFC align 75 = 80
+     0.010  AFC align 74 = 80
+     0.033  ACC ref = 368
+     0.035  send 47 04
+     0.059  ACC ref = 2E8
+     0.069  send 60 00
+     0.085  ACC ref = 268
+     0.103  send 47 04
+     0.110  ACC ref = 1E8
+     0.136  ACC ref = 168
+     0.139  send 90 00 08 00
+     0.162  ACC ref = E8
+     0.172  send 48 04
+     0.188  ACC ref = 0
+     0.208  send 8A 00 08 00
+     0.214  ACC ref = 0
+     0.244  send 8B 00 08 00
+     0.265  ACC ref = 0
+     0.764  range = 0
+     0.764  mag A = 315
+     0.764  mag B = 315
+     0.764  scan corr A = 580
+     0.764  scan corr B = 580
+     0.765  H offset = 80
+     0.765  H gain = 80
+     0.765  V offset = 80
+     0.765  V gain = 80
+     0.765  H pos = 800
+     0.765  H size = 800
+     0.765  V pos = 800
+     0.765  V size = 800
+     0.765  AFC align 75 = 80
+     0.765  AFC align 74 = 80
+     0.766  stig B = 800
+     0.766  stig A = 800
+     0.783  send 1F 00 00 C9
+     0.785  ACC ref = 0
+     0.819  send 68 00 27 7D
+     0.836  ACC ref = 0
+     0.855  send 8A 00 08 00
+     0.862  ACC ref = 0
+     0.891  send 8B 00 08 00
+     0.914  ACC ref = 0
+     1.921  ACC ref = 80
+     1.947  ACC ref = 100
+     1.973  ACC ref = 180
+     1.999  ACC ref = 200
+     2.025  ACC ref = 280
+     2.051  ACC ref = 3E8
+     2.062  send 48 02
+     2.077  ACC ref = 3E8
+     2.096  send 48 02
+     3.011  BEAM ON
+     3.027  send 47 02
+  >> 00 14
+     0.007  BEAM BLANKED
+     0.007  AFC coil = 800
+     0.008  mag A = 0
+     0.008  mag B = 0
+     0.008  range = 1
+     0.008  mag A = 315
+     0.008  mag B = 315
+     0.009  scan corr A = 472
+     0.009  scan corr B = 472
+     0.009  H offset = 80
+     0.009  H gain = 80
+     0.009  V offset = 80
+     0.009  V gain = 80
+     0.009  H pos = 800
+     0.009  H size = 800
+     0.009  V pos = 800
+     0.009  V size = 800
+     0.010  stig B = 800
+     0.010  stig A = 800
+     0.011  AFC align 75 = 80
+     0.011  AFC align 74 = 80
+     0.033  ACC ref = 884
+     0.036  send 47 04
+     0.059  ACC ref = 804
+     0.069  send 60 00
+     0.085  ACC ref = 784
+     0.103  send 47 04
+     0.111  ACC ref = 704
+     0.137  ACC ref = 684
+     0.139  send 90 00 08 00
+     0.162  ACC ref = 604
+     0.173  send 48 04
+     0.188  ACC ref = 584
+     0.209  send 8A 00 08 00
+     0.214  ACC ref = 504
+     0.240  ACC ref = 484
+     0.245  send 8B 00 08 00
+     0.266  ACC ref = 404
+     0.292  ACC ref = 384
+     0.317  ACC ref = 304
+     0.343  ACC ref = 284
+     0.369  ACC ref = 204
+     0.395  ACC ref = 184
+     0.421  ACC ref = 104
+     0.447  ACC ref = 84
+     0.472  ACC ref = 0
+     0.764  range = 1
+     0.764  mag A = 315
+     0.765  mag B = 315
+     0.765  scan corr A = 472
+     0.765  scan corr B = 472
+     0.765  H offset = 80
+     0.765  H gain = 80
+     0.765  V offset = 80
+     0.765  V gain = 80
+     0.765  H pos = 800
+     0.765  H size = 800
+     0.765  V pos = 800
+     0.765  V size = 800
+     0.765  AFC align 75 = 80
+     0.766  AFC align 74 = 80
+     0.766  stig B = 800
+     0.766  stig A = 800
+     0.784  send 1F 00 00 C7
+     0.785  ACC ref = 0
+     0.820  send 68 00 27 88
+     0.837  ACC ref = 0
+     0.856  send 8A 00 08 00
+     0.863  ACC ref = 0
+     0.892  send 8B 00 08 00
+     0.914  ACC ref = 0
+     1.638  ACC ref = 80
+     1.663  ACC ref = 100
+     1.689  ACC ref = 180
+     1.715  ACC ref = 200
+     1.741  ACC ref = 280
+     1.767  ACC ref = 300
+     1.793  ACC ref = 380
+     1.818  ACC ref = 400
+     1.844  ACC ref = 480
+     1.870  ACC ref = 500
+     1.896  ACC ref = 580
+     1.922  ACC ref = 600
+     1.948  ACC ref = 680
+     1.973  ACC ref = 700
+     1.999  ACC ref = 780
+     2.025  ACC ref = 800
+     2.051  ACC ref = 904
+     2.064  send 48 02
+     2.077  ACC ref = 904
+     2.097  send 48 02
+     3.011  BEAM ON
+     3.028  send 47 02
+  >> 20 01
+     0.008  BEAM BLANKED
+     0.008  AFC coil = 800
+     0.009  range = 1
+     0.009  mag A = 315
+     0.009  mag B = 315
+     0.009  scan corr A = 4AB
+     0.010  scan corr B = 4AB
+     0.010  H offset = 80
+     0.010  H gain = 80
+     0.010  V offset = 80
+     0.010  V gain = 80
+     0.010  H pos = 800
+     0.010  H size = 800
+     0.010  V pos = 800
+     0.010  V size = 800
+     0.011  stig B = 800
+     0.011  stig A = 800
+     0.012  AFC align 75 = 80
+     0.012  AFC align 74 = 80
+     0.034  ACC ref = 8F6
+     0.037  send 47 04
+     0.060  ACC ref = 876
+     0.070  send 60 00
+     0.086  ACC ref = 7F6
+     0.104  send 47 04
+     0.112  ACC ref = 776
+     0.138  ACC ref = 6F6
+     0.140  send 90 00 08 00
+     0.164  ACC ref = 676
+     0.174  send 48 04
+     0.189  ACC ref = 5F6
+     0.210  send 8A 00 08 00
+     0.215  ACC ref = 576
+     0.241  ACC ref = 4F6
+     0.246  send 8B 00 08 00
+     0.267  ACC ref = 476
+     0.293  ACC ref = 3F6
+     0.319  ACC ref = 376
+     0.344  ACC ref = 2F6
+     0.370  ACC ref = 276
+     0.396  ACC ref = 1F6
+     0.422  ACC ref = 176
+     0.448  ACC ref = F6
+     0.474  ACC ref = 0
+     0.765  range = 1
+     0.765  mag A = 315
+     0.765  mag B = 315
+     0.766  scan corr A = 4AB
+     0.766  scan corr B = 4AB
+     0.766  H offset = 80
+     0.766  H gain = 80
+     0.766  V offset = 80
+     0.766  V gain = 80
+     0.766  H pos = 800
+     0.766  H size = 800
+     0.766  V pos = 800
+     0.766  V size = 800
+     0.766  AFC align 75 = 80
+     0.766  AFC align 74 = 80
+     0.767  stig B = 800
+     0.767  stig A = 800
+     0.785  send 1F 00 00 C7
+     0.786  ACC ref = 0
+     0.821  send 68 00 27 88
+     0.838  ACC ref = 0
+     0.857  send 8A 00 08 00
+     0.864  ACC ref = 0
+     0.893  send 8B 00 08 00
+     0.916  ACC ref = 0
+     1.639  ACC ref = 80
+     1.665  ACC ref = 100
+     1.691  ACC ref = 180
+     1.716  ACC ref = 200
+     1.742  ACC ref = 280
+     1.768  ACC ref = 300
+     1.794  ACC ref = 380
+     1.820  ACC ref = 400
+     1.846  ACC ref = 480
+     1.871  ACC ref = 500
+     1.897  ACC ref = 580
+     1.923  ACC ref = 600
+     1.949  ACC ref = 680
+     1.975  ACC ref = 700
+     2.001  ACC ref = 780
+     2.026  ACC ref = 800
+     2.052  ACC ref = 976
+     2.065  send 48 02
+     2.078  ACC ref = 976
+     2.098  send 48 02
+     3.012  BEAM ON
+     3.029  send 47 02
+  >> 20 00
+     0.009  BEAM BLANKED
+     0.009  AFC coil = 800
+     0.010  range = 1
+     0.010  mag A = 315
+     0.010  mag B = 315
+     0.010  scan corr A = 472
+     0.011  scan corr B = 472
+     0.011  H offset = 80
+     0.011  H gain = 80
+     0.011  V offset = 80
+     0.011  V gain = 80
+     0.011  H pos = 800
+     0.011  H size = 800
+     0.011  V pos = 800
+     0.011  V size = 800
+     0.012  stig B = 800
+     0.012  stig A = 800
+     0.012  AFC align 75 = 80
+     0.013  AFC align 74 = 80
+     0.035  ACC ref = 884
+     0.038  send 47 04
+     0.061  ACC ref = 804
+     0.071  send 60 00
+     0.087  ACC ref = 784
+     0.105  send 47 04
+     0.113  ACC ref = 704
+     0.139  ACC ref = 684
+     0.141  send 90 00 08 00
+     0.165  ACC ref = 604
+     0.175  send 48 04
+     0.190  ACC ref = 584
+     0.211  send 8A 00 08 00
+     0.216  ACC ref = 504
+     0.242  ACC ref = 484
+     0.247  send 8B 00 08 00
+     0.268  ACC ref = 404
+     0.294  ACC ref = 384
+     0.320  ACC ref = 304
+     0.345  ACC ref = 284
+     0.371  ACC ref = 204
+     0.397  ACC ref = 184
+     0.423  ACC ref = 104
+     0.449  ACC ref = 84
+     0.475  ACC ref = 0
+     0.766  range = 1
+     0.766  mag A = 315
+     0.766  mag B = 315
+     0.766  scan corr A = 472
+     0.767  scan corr B = 472
+     0.767  H offset = 80
+     0.767  H gain = 80
+     0.767  V offset = 80
+     0.767  V gain = 80
+     0.767  H pos = 800
+     0.767  H size = 800
+     0.767  V pos = 800
+     0.767  V size = 800
+     0.767  AFC align 75 = 80
+     0.767  AFC align 74 = 80
+     0.768  stig B = 800
+     0.768  stig A = 800
+     0.786  send 1F 00 00 C7
+     0.787  ACC ref = 0
+     0.822  send 68 00 27 88
+     0.839  ACC ref = 0
+     0.858  send 8A 00 08 00
+     0.865  ACC ref = 0
+     0.894  send 8B 00 08 00
+     0.916  ACC ref = 0
+     1.640  ACC ref = 80
+     1.666  ACC ref = 100
+     1.691  ACC ref = 180
+     1.717  ACC ref = 200
+     1.743  ACC ref = 280
+     1.769  ACC ref = 300
+     1.795  ACC ref = 380
+     1.821  ACC ref = 400
+     1.846  ACC ref = 480
+     1.872  ACC ref = 500
+     1.898  ACC ref = 580
+     1.924  ACC ref = 600
+     1.950  ACC ref = 680
+     1.976  ACC ref = 700
+     2.001  ACC ref = 780
+     2.027  ACC ref = 800
+     2.053  ACC ref = 904
+     2.065  send 48 02
+     2.079  ACC ref = 904
+     2.099  send 48 02
+     3.013  BEAM ON
+     3.030  send 47 02
+
+=== option_gain
+  >> 4F 10
+     0.016  HV2 lo = FF
+     0.016  HV2 hi = F7
+     0.016  PMT HV lo = FF
+     0.016  PMT HV hi = FF
+     0.016  option C8 = 0
+     0.016  option C8 = 80
+     0.016  DH latch = 1
+     0.016  brightness = 800
+     0.016  video gain = 400
+     0.044  send 4F 90
+  >> 4F 00
+     0.009  PMT HV lo = DE
+     0.009  PMT HV hi = F8
+     0.009  HV2 lo = FF
+     0.009  HV2 hi = FF
+     0.009  option C8 = 0
+     0.009  DH latch = 0
+     0.009  brightness = 800
+     0.009  video gain = 0
+     0.038  send 4F 80
+            PASS leaving option signal 10 for signal 00 sets the video gain to 0 instead of 400
+  >> 15 00 07 21
+     0.014  video gain = 400
+     0.015  PMT HV lo = DE
+     0.015  PMT HV hi = F8
+     0.045  send 95 00 07 21
+            PASS the next contrast command repairs it
+
+=== led
+            LD1 lights at 0.16 s
+            PASS LD1 is dark first, then lights
+
+=== kv_noblank
+  >> 3E 01
+     0.044  send 3E 81
+            PASS after 3E01 a kV change ramps the objective lens and does not blank
+            PASS and sets the ACC reference without a ramp
+
+=== ol
+  >> 09 00 08 00
+     0.018  H offset = 80
+     0.018  H gain = 80
+     0.018  V offset = 80
+     0.018  V gain = 80
+     0.018  H pos = 800
+     0.018  H size = 800
+     0.018  V pos = 800
+     0.019  V size = 800
+     0.019  stig B = 800
+     0.019  stig A = 800
+     0.020  AFC align 75 = 80
+     0.020  AFC align 74 = 80
+     0.020  OL coarse = 800
+     0.049  send 8A 00 08 00
+     0.085  send 8B 00 08 00
+     0.120  send 89 00 08 00
+     0.774  range = 1
+     0.774  mag A = 315
+     0.774  mag B = 315
+     0.774  scan corr A = 572
+     0.774  scan corr B = 572
+     0.774  H offset = 80
+     0.774  H gain = 80
+     0.774  V offset = 80
+     0.774  V gain = 80
+     0.774  H pos = 800
+     0.774  H size = 800
+     0.774  V pos = 800
+     0.775  V size = 800
+     0.775  AFC align 75 = 80
+     0.775  AFC align 74 = 80
+     0.775  stig B = 800
+     0.775  stig A = 800
+     0.795  send 1F 00 01 3D
+     0.831  send 68 00 1B EF
+     0.867  send 8A 00 08 00
+     0.902  send 8B 00 08 00
+  >> 09 01 01 23
+     0.017  OL fine = 123
+     0.048  send 89 01 01 23
+  >> 29 00 00 01
+     0.015  range = 1
+     0.015  mag A = 315
+     0.015  mag B = 315
+     0.015  scan corr A = 590
+     0.015  scan corr B = 590
+     0.015  H offset = 80
+     0.015  H gain = 80
+     0.015  V offset = 80
+     0.015  V gain = 80
+     0.015  H pos = 800
+     0.015  H size = 800
+     0.015  V pos = 800
+     0.016  V size = 800
+     0.016  stig B = 800
+     0.016  stig A = 800
+     0.017  AFC align 75 = 80
+     0.017  AFC align 74 = 80
+     0.017  OL fine = 123
+     0.017  OL coarse = 814
+     0.045  send 8A 00 08 00
+     0.081  send 8B 00 08 00
+     0.117  send 89 00 08 14
+     0.153  send 89 01 01 23
+  >> 29 01 00 01
+     0.015  range = 1
+     0.015  mag A = 315
+     0.015  mag B = 315
+     0.016  scan corr A = 592
+     0.016  scan corr B = 592
+     0.016  H offset = 80
+     0.016  H gain = 80
+     0.016  V offset = 80
+     0.016  V gain = 80
+     0.016  H pos = 800
+     0.016  H size = 800
+     0.016  V pos = 800
+     0.016  V size = 800
+     0.017  stig B = 800
+     0.017  stig A = 800
+     0.017  AFC align 75 = 80
+     0.017  AFC align 74 = 80
+     0.018  OL fine = 123
+     0.018  OL coarse = 815
+     0.046  send 8A 00 08 00
+     0.082  send 8B 00 08 00
+     0.118  send 89 00 08 15
+     0.153  send 89 01 01 23
+  >> 29 00 FF FF
+     0.016  range = 1
+     0.016  mag A = 315
+     0.016  mag B = 315
+     0.016  scan corr A = 574
+     0.016  scan corr B = 574
+     0.017  H offset = 80
+     0.017  H gain = 80
+     0.017  V offset = 80
+     0.017  V gain = 80
+     0.017  H pos = 800
+     0.017  H size = 800
+     0.017  V pos = 800
+     0.017  V size = 800
+     0.018  stig B = 800
+     0.018  stig A = 800
+     0.018  AFC align 75 = 80
+     0.018  AFC align 74 = 80
+     0.018  OL fine = 123
+     0.018  OL coarse = 801
+     0.046  send 8A 00 08 00
+     0.082  send 8B 00 08 00
+     0.118  send 89 00 08 01
+     0.154  send 89 01 01 23
+  >> 09 00 01 00
+     0.017  H offset = 80
+     0.017  H gain = 80
+     0.017  V offset = 80
+     0.017  V gain = 80
+     0.017  H pos = 800
+     0.017  H size = 800
+     0.017  V pos = 800
+     0.017  V size = 800
+     0.018  stig B = 800
+     0.018  stig A = 800
+     0.018  AFC align 75 = 80
+     0.018  AFC align 74 = 80
+     0.018  OL coarse = 100
+     0.047  send 8A 00 08 00
+     0.083  send 8B 00 08 00
+     0.119  send 89 00 01 00
+     0.772  mag A = 0
+     0.772  mag B = 0
+     0.772  range = 0
+     0.772  mag A = 315
+     0.772  mag B = 315
+     0.773  scan corr A = 371
+     0.773  scan corr B = 371
+     0.773  H offset = 80
+     0.773  H gain = 80
+     0.773  V offset = 80
+     0.773  V gain = 80
+     0.773  H pos = 800
+     0.773  H size = 800
+     0.773  V pos = 800
+     0.773  V size = 800
+     0.773  AFC align 75 = 80
+     0.773  AFC align 74 = 80
+     0.774  stig B = 800
+     0.774  stig A = 800
+     0.793  send 1F 00 00 1F
+     0.829  send 68 00 6E F3
+     0.865  send 8A 00 08 00
+     0.901  send 8B 00 08 00
+  >> 29 00 FF FF
+     0.016  mag A = 0
+     0.016  mag B = 0
+     0.016  range = 1
+     0.016  mag A = 315
+     0.016  mag B = 315
+     0.016  scan corr A = 307
+     0.017  scan corr B = 307
+     0.017  H offset = 80
+     0.017  H gain = 80
+     0.017  V offset = 80
+     0.017  V gain = 80
+     0.017  H pos = 800
+     0.017  H size = 800
+     0.017  V pos = 800
+     0.017  V size = 800
+     0.018  stig B = 800
+     0.018  stig A = 800
+     0.018  AFC align 75 = 80
+     0.018  AFC align 74 = 80
+     0.018  OL fine = 0
+     0.018  OL coarse = 666
+     0.046  send 8A 00 08 00
+     0.082  send 8B 00 08 00
+     0.118  send 89 00 06 66
+     0.154  send 89 01 00 00
+
+=== wd
+            30 kV, OL coarse 1300: WD  54.1 mm, magnification x18, sent ['1F00021D', '6800054F']
+            30 kV, OL coarse 1500: WD  54.1 mm, magnification x18, sent ['1F00021D', '68000B5C']
+            30 kV, OL coarse 1700: WD  54.1 mm, magnification x18, sent ['1F00021D', '68001168']
+            30 kV, OL coarse 1779: WD  48.1 mm, magnification x18, sent ['1F0001E1', '680013CC']
+            30 kV, OL coarse 1800: WD  46.3 mm, magnification x18, sent ['1F0001CF', '6800146F']
+            30 kV, OL coarse 1900: WD  39.1 mm, magnification x25, sent ['1F000187', '68001775']
+            30 kV, OL coarse 2000: WD  33.7 mm, magnification x25, sent ['1F000151', '68001A7B']
+            30 kV, OL coarse 2100: WD  29.5 mm, magnification x35, sent ['1F000127', '68001D81']
+            30 kV, OL coarse 2200: WD  25.9 mm, magnification x35, sent ['1F000103', '68002088']
+            30 kV, OL coarse 2300: WD  23.1 mm, magnification x35, sent ['1F0000E7', '6800238E']
+            30 kV, OL coarse 2430: WD  20.1 mm, magnification x35, sent ['1F0000C9', '68002781']
+            30 kV, OL coarse 2600: WD  16.5 mm, magnification x50, sent ['1F0000A5', '68002CD8']
+            30 kV, OL coarse 2800: WD  12.9 mm, magnification x50, sent ['1F000081', '68003321']
+            30 kV, OL coarse 3000: WD  10.3 mm, magnification x70, sent ['1F000067', '68003969']
+            30 kV, OL coarse 3200: WD   8.5 mm, magnification x70, sent ['1F000055', '68003EAF']
+            30 kV, OL coarse 3400: WD   7.3 mm, magnification x70, sent ['1F000049', '68004292']
+            30 kV, OL coarse 3600: WD   6.3 mm, magnification x70, sent ['1F00003F', '68004675']
+            30 kV, OL coarse 3800: WD   5.5 mm, magnification x70, sent ['1F000037', '68004A58']
+            30 kV, OL coarse 4000: WD   4.7 mm, magnification x70, sent ['1F00002F', '68004E3B']
+
+=== lenses
+  >> 08 00 01 23
+     0.018  video gain = 400
+     0.018  PMT HV lo = C1
+     0.018  PMT HV hi = FB
+     0.018  CL1 = 123
+     0.049  send 95 00 04 3E
+     0.085  send 88 00 01 23
+  >> 28 00 00 10
+  >> 0A 00 09 00
+     0.012  stig B = 900
+     0.043  send 8A 00 09 00
+  >> 0B 00 0A 00
+     0.010  stig A = A00
+     0.041  send 8B 00 0A 00
+  >> 2A 00 FF F0
+     0.018  stig B = 880
+     0.048  send 8A 00 08 80
+  >> 10 00 09 00
+     0.015  AFC coil = 900
+     0.015  range = 1
+     0.015  mag A = 315
+     0.016  mag B = 315
+     0.016  scan corr A = 7C3
+     0.016  scan corr B = 7C3
+     0.016  H offset = 80
+     0.016  H gain = 80
+     0.016  V offset = 80
+     0.016  V gain = 80
+     0.016  H pos = 800
+     0.016  H size = 800
+     0.016  V pos = 800
+     0.016  V size = 800
+     0.046  send 90 00 09 00
+     0.770  range = 1
+     0.770  mag A = 315
+     0.770  mag B = 315
+     0.770  scan corr A = 7C3
+     0.771  scan corr B = 7C3
+     0.771  H offset = 80
+     0.771  H gain = 80
+     0.771  V offset = 80
+     0.771  V gain = 80
+     0.771  H pos = 800
+     0.771  H size = 800
+     0.771  V pos = 800
+     0.771  V size = 800
+     0.771  AFC align 75 = 80
+     0.771  AFC align 74 = 80
+     0.772  stig B = 880
+     0.772  stig A = A00
+     0.783  send 1F 00 00 C5
+     0.819  send 68 00 27 D2
+     0.855  send 8A 00 08 80
+     0.891  send 8B 00 0A 00
+  >> 11 40
+     0.015  AFC align 75 = 40
+     0.044  send 91 40
+  >> 12 50
+     0.008  AFC align 74 = 50
+     0.037  send 92 50
+  >> 04 11
+     0.012  gun tilt X = 11
+     0.041  send 84 11
+  >> 05 22
+     0.015  gun shift X = 22
+     0.044  send 85 22
+  >> 06 33
+     0.008  gun tilt Y = 33
+     0.037  send 86 33
+  >> 07 44
+     0.012  gun shift Y = 44
+     0.041  send 87 44
+  >> 25 FE
+     0.016  gun shift X = 20
+     0.044  send 85 20
+
+=== shift
+  >> 0E 00 09 00
+     0.018  shift B = 900
+     0.049  send 8E 00 09 00
+  >> 0F 00 07 00
+     0.013  shift A = 700
+     0.044  send 8F 00 07 00
+  >> 0E 01 09 00 07 00
+     0.011  shift B = 900
+     0.011  shift A = 700
+     0.042  send 8E 00 09 00
+     0.078  send 8F 00 07 00
+  >> 4C 20
+     0.009  shift B = 900
+     0.009  shift A = 6BD
+     0.040  send 8F 00 06 BD
+     0.076  send 8E 00 09 00
+     0.095  shift B = 900
+     0.096  shift A = 67A
+     0.112  send 8F 00 06 7A
+     0.148  send 8E 00 09 00
+     0.182  shift B = 900
+     0.182  shift A = 637
+     0.194  send 8F 00 06 37
+     0.230  send 8E 00 09 00
+     0.268  shift B = 900
+     0.268  shift A = 5F4
+     0.287  send 8F 00 05 F4
+     0.323  send 8E 00 09 00
+     0.355  shift B = 900
+     0.355  shift A = 5B1
+     0.369  send 8F 00 05 B1
+     0.405  send 8E 00 09 00
+     0.441  shift B = 900
+     0.441  shift A = 56E
+     0.462  send 8F 00 05 6E
+     0.498  send 8E 00 09 00
+     0.527  shift B = 900
+     0.527  shift A = 52B
+     0.544  send 8F 00 05 2B
+     0.580  send 8E 00 09 00
+  >> 4C 80
+     0.010  shift B = 800
+     0.011  shift A = 800
+     0.014  shift B = 800
+     0.014  shift A = 7BD
+     0.041  send 8F 00 08 00
+     0.077  send 8E 00 08 00
+     0.100  shift B = 800
+     0.100  shift A = 77A
+     0.113  send 8F 00 07 BD
+     0.149  send 8E 00 08 00
+     0.185  send 8F 00 07 7A
+     0.186  shift B = 800
+     0.187  shift A = 737
+     0.221  send 8E 00 08 00
+     0.257  send 8F 00 07 37
+     0.273  shift B = 800
+     0.273  shift A = 6F4
+     0.293  send 8E 00 08 00
+     0.329  send 8F 00 06 F4
+     0.359  shift B = 800
+     0.359  shift A = 6B1
+     0.365  send 8E 00 08 00
+     0.401  send 8F 00 06 B1
+     0.437  send 8E 00 08 00
+     0.446  shift B = 800
+     0.446  shift A = 66E
+     0.473  send 8F 00 06 6E
+     0.509  send 8E 00 08 00
+     0.532  shift B = 800
+     0.532  shift A = 62B
+     0.545  send 8F 00 06 2B
+     0.581  send 8E 00 08 00
+  >> 4C 00
+     0.040  send 4C FF
+  >> 3D 22 00 00
+     0.015  shift B = 800
+     0.016  shift A = 5E8
+     0.046  send 8F 00 05 E8
+     0.082  send 8E 00 08 00
+     0.102  shift B = 800
+     0.102  shift A = 5A5
+     0.118  send 8F 00 05 A5
+     0.154  send 8E 00 08 00
+     0.189  shift B = 800
+     0.189  shift A = 562
+     0.201  send 8F 00 05 62
+     0.237  send 8E 00 08 00
+     0.276  shift B = 800
+     0.276  shift A = 51F
+     0.294  send 8F 00 05 1F
+     0.330  send 8E 00 08 00
+     0.363  shift B = 800
+     0.363  shift A = 4DC
+     0.376  send 8F 00 04 DC
+     0.412  send 8E 00 08 00
+     0.449  shift B = 800
+     0.450  shift A = 499
+     0.470  send 8F 00 04 99
+     0.506  send 8E 00 08 00
+     0.536  shift B = 800
+     0.536  shift A = 456
+     0.552  send 8F 00 04 56
+     0.588  send 8E 00 08 00
+  >> 3D 22 00 5A
+     0.022  shift B = 843
+     0.022  shift A = 456
+     0.052  send 8F 00 04 56
+     0.088  send 8E 00 08 43
+     0.109  shift B = 886
+     0.109  shift A = 456
+     0.124  send 8F 00 04 56
+     0.160  send 8E 00 08 86
+     0.195  shift B = 8C9
+     0.195  shift A = 456
+     0.206  send 8F 00 04 56
+     0.242  send 8E 00 08 C9
+     0.282  shift B = 90C
+     0.282  shift A = 456
+     0.299  send 8F 00 04 56
+     0.335  send 8E 00 09 0C
+     0.369  shift B = 94F
+     0.369  shift A = 456
+     0.382  send 8F 00 04 56
+     0.418  send 8E 00 09 4F
+     0.456  shift B = 992
+     0.456  shift A = 456
+     0.475  send 8F 00 04 56
+     0.511  send 8E 00 09 92
+     0.542  shift B = 9D5
+     0.543  shift A = 456
+     0.557  send 8F 00 04 56
+     0.593  send 8E 00 09 D5
+  >> 3D 22 00 2D
+     0.027  shift B = A04
+     0.027  shift A = 427
+     0.057  send 8F 00 04 27
+     0.093  send 8E 00 0A 04
+     0.113  shift B = A33
+     0.114  shift A = 3F8
+     0.129  send 8F 00 03 F8
+     0.165  send 8E 00 0A 33
+     0.200  shift B = A62
+     0.200  shift A = 3C9
+     0.211  send 8F 00 03 C9
+     0.247  send 8E 00 0A 62
+     0.287  shift B = A91
+     0.287  shift A = 39A
+     0.304  send 8F 00 03 9A
+     0.340  send 8E 00 0A 91
+     0.374  shift B = AC0
+     0.374  shift A = 36B
+     0.387  send 8F 00 03 6B
+     0.422  send 8E 00 0A C0
+     0.461  shift B = AEF
+     0.461  shift A = 33C
+     0.480  send 8F 00 03 3C
+     0.516  send 8E 00 0A EF
+     0.547  shift B = B1E
+     0.547  shift A = 30D
+     0.562  send 8F 00 03 0D
+     0.598  send 8E 00 0B 1E
+  >> 3D 80 00 00
+     0.031  shift B = 800
+     0.031  shift A = 800
+     0.034  shift B = 800
+     0.034  shift A = 7BD
+     0.062  send 8F 00 08 00
+     0.098  send 8E 00 08 00
+     0.121  shift B = 800
+     0.121  shift A = 77A
+     0.134  send 8F 00 07 BD
+     0.169  send 8E 00 08 00
+     0.205  send 8F 00 07 7A
+     0.208  shift B = 800
+     0.208  shift A = 737
+     0.242  send 8E 00 08 00
+     0.278  send 8F 00 07 37
+     0.294  shift B = 800
+     0.295  shift A = 6F4
+     0.314  send 8E 00 08 00
+     0.350  send 8F 00 06 F4
+     0.381  shift B = 800
+     0.381  shift A = 6B1
+     0.386  send 8E 00 08 00
+     0.422  send 8F 00 06 B1
+     0.458  send 8E 00 08 00
+     0.468  shift B = 800
+     0.468  shift A = 66E
+     0.494  send 8F 00 06 6E
+     0.530  send 8E 00 08 00
+     0.555  shift B = 800
+     0.555  shift A = 62B
+     0.566  send 8F 00 06 2B
+  >> 3D 00 00 00
+     0.002  send 8E 00 08 00
+     0.449  send 3D FF
+
+=== mag
+            code 00 -> used 09 = x35, range 1, mag DAC 1579, corr [1623]
+            code 01 -> used 09 = x35, range 1, mag DAC 1579, corr [1623]
+            code 1C -> used 1C = x140, range 2, mag DAC 3940, corr [1623]
+            code 20 -> used 20 = x180, range 2, mag DAC 3072, corr [1623]
+            code 3C -> used 3C = x1400, range 3, mag DAC 3940, corr [1623]
+            code 40 -> used 40 = x1800, range 3, mag DAC 3072, corr [1623]
+            code 5C -> used 5C = x14000, range 0, mag DAC 3940, corr [1623]
+            code 60 -> used 60 = x18000, range 0, mag DAC 3072, corr [1623]
+            code 80 -> used 80 = x180000, range 0, mag DAC 307, corr [1623]
+            code 87 -> used 87 = x300000, range 0, mag DAC 184, corr [1623]
+  >> 0D 88
+     0.014  range = 0
+     0.014  mag A = B8
+     0.014  mag B = B8
+     0.014  scan corr A = 657
+     0.014  scan corr B = 657
+     0.014  H offset = 80
+     0.014  H gain = 80
+     0.014  V offset = 80
+     0.014  V gain = 80
+     0.014  H pos = 800
+     0.015  H size = 800
+     0.015  V pos = 800
+     0.015  V size = 800
+     0.042  send 8D 87
+  >> 2D FF
+     0.013  range = 0
+     0.013  mag A = CC
+     0.013  mag B = CC
+     0.013  scan corr A = 657
+     0.013  scan corr B = 657
+     0.013  H offset = 80
+     0.014  H gain = 80
+     0.014  V offset = 80
+     0.014  V gain = 80
+     0.014  H pos = 800
+     0.014  H size = 800
+     0.014  V pos = 800
+     0.014  V size = 800
+     0.041  send 8D 86
+  >> 2D 01
+     0.012  range = 0
+     0.012  mag A = B8
+     0.012  mag B = B8
+     0.012  scan corr A = 657
+     0.013  scan corr B = 657
+     0.013  H offset = 80
+     0.013  H gain = 80
+     0.013  V offset = 80
+     0.013  V gain = 80
+     0.013  H pos = 800
+     0.013  H size = 800
+     0.013  V pos = 800
+     0.013  V size = 800
+     0.041  send 8D 87
+
+=== scan
+  >> 4B 00
+     0.016  CH mode = 0
+     0.016  DH latch = 0
+     0.016  CH speed = C
+     0.016  range = 1
+     0.016  mag A = 315
+     0.016  mag B = 315
+     0.016  scan corr A = 7B4
+     0.016  scan corr B = 7B4
+     0.017  H offset = 80
+     0.017  H gain = 80
+     0.017  V offset = 80
+     0.017  V gain = 80
+     0.017  H pos = 800
+     0.017  H size = 800
+     0.017  V pos = 800
+     0.017  V size = 800
+     0.017  AFC align 75 = 80
+     0.017  AFC align 74 = 80
+     0.044  send 4B 80
+  >> 4B 01
+     0.009  CH mode = 0
+     0.009  DH latch = 0
+     0.009  CH speed = D
+     0.009  range = 1
+     0.009  mag A = 315
+     0.009  mag B = 315
+     0.009  scan corr A = 7B4
+     0.010  scan corr B = 7B4
+     0.010  H offset = 80
+     0.010  H gain = 80
+     0.010  V offset = 80
+     0.010  V gain = 80
+     0.010  H pos = 800
+     0.010  H size = 800
+     0.010  V pos = 800
+     0.010  V size = 800
+     0.010  AFC align 75 = 80
+     0.010  AFC align 74 = 80
+     0.038  send 4B 81
+  >> 4B 02
+     0.012  CH mode = 0
+     0.012  DH latch = 4
+     0.012  CH speed = 9
+     0.013  range = 1
+     0.013  mag A = 315
+     0.013  mag B = 315
+     0.013  scan corr A = 7B4
+     0.013  scan corr B = 7B4
+     0.013  H offset = 80
+     0.013  H gain = 80
+     0.013  V offset = 80
+     0.013  V gain = 80
+     0.013  H pos = 800
+     0.014  H size = 800
+     0.014  V pos = 800
+     0.014  V size = 800
+     0.014  AFC align 75 = 80
+     0.014  AFC align 74 = 80
+     0.041  send 4B 82
+  >> 4B 03
+     0.005  CH mode = 0
+     0.005  DH latch = 8
+     0.006  CH speed = 2
+     0.006  range = 1
+     0.006  mag A = 315
+     0.006  mag B = 315
+     0.006  scan corr A = 7B4
+     0.006  scan corr B = 7B4
+     0.006  H offset = 80
+     0.006  H gain = 80
+     0.006  V offset = 80
+     0.006  V gain = 80
+     0.007  H pos = 800
+     0.007  H size = 800
+     0.007  V pos = 800
+     0.007  V size = 800
+     0.007  AFC align 75 = 80
+     0.007  AFC align 74 = 80
+     0.034  send 4B 83
+  >> 4B 04
+     0.009  CH mode = 0
+     0.009  DH latch = C
+     0.009  CH speed = 6
+     0.009  range = 1
+     0.009  mag A = 315
+     0.010  mag B = 315
+     0.010  scan corr A = 7B4
+     0.010  scan corr B = 7B4
+     0.010  H offset = 80
+     0.010  H gain = 80
+     0.010  V offset = 80
+     0.010  V gain = 80
+     0.010  H pos = 800
+     0.010  H size = 800
+     0.010  V pos = 800
+     0.010  V size = 800
+     0.011  AFC align 75 = 80
+     0.011  AFC align 74 = 80
+     0.038  send 4B 84
+  >> 4B 05
+     0.012  CH mode = 0
+     0.013  DH latch = C
+     0.013  CH speed = 3
+     0.013  range = 1
+     0.013  mag A = 315
+     0.013  mag B = 315
+     0.013  scan corr A = 7B4
+     0.013  scan corr B = 7B4
+     0.013  H offset = 80
+     0.013  H gain = 80
+     0.013  V offset = 80
+     0.014  V gain = 80
+     0.014  H pos = 800
+     0.014  H size = 800
+     0.014  V pos = 800
+     0.014  V size = 800
+     0.014  AFC align 75 = 80
+     0.014  AFC align 74 = 80
+     0.041  send 4B 85
+  >> 4B 06
+     0.006  CH mode = 0
+     0.006  DH latch = C
+     0.006  CH speed = 6
+     0.006  range = 1
+     0.006  mag A = 315
+     0.006  mag B = 315
+     0.006  scan corr A = 7B4
+     0.006  scan corr B = 7B4
+     0.006  H offset = 80
+     0.007  H gain = 80
+     0.007  V offset = 80
+     0.007  V gain = 80
+     0.007  H pos = 800
+     0.007  H size = 800
+     0.007  V pos = 800
+     0.007  V size = 800
+     0.007  AFC align 75 = 80
+     0.007  AFC align 74 = 80
+     0.034  send 4B 86
+  >> 4F 05
+     0.009  DH latch = C
+     0.009  brightness = ADE
+     0.009  video gain = ADE
+     0.040  send 72 02 00 00
+     0.074  send 4F 85
+  >> 4F 06
+     0.007  DH latch = C
+     0.007  brightness = ADE
+     0.007  video gain = ADE
+     0.038  send 72 02 00 01
+     0.071  send 4F 86
+  >> 4F 00
+     0.015  PMT HV lo = DE
+     0.015  PMT HV hi = F8
+     0.015  DH latch = C
+     0.015  brightness = 800
+     0.015  video gain = 400
+     0.044  send 4F 80
+  >> 5A 01
+     0.008  CH mode = 8
+     0.037  send 5A 04
+  >> 5A 00
+     0.012  CH mode = 0
+     0.040  send 5A 02
+  >> 59 01
+     0.015  DH latch = 4
+     0.015  CH speed = 9
+     0.016  range = 1
+     0.016  mag A = 315
+     0.016  mag B = 315
+     0.016  scan corr A = 7B4
+     0.016  scan corr B = 7B4
+     0.016  H offset = 80
+     0.016  H gain = 80
+     0.016  V offset = 80
+     0.016  V gain = 80
+     0.016  H pos = 800
+     0.016  H size = 800
+     0.016  V pos = 800
+     0.017  V size = 800
+     0.017  CH mode = C
+  >> 59 02
+     0.006  CH mode = 0
+     0.006  DH latch = C
+     0.006  CH speed = 6
+     0.006  range = 1
+     0.006  mag A = 315
+     0.006  mag B = 315
+     0.006  scan corr A = 7B4
+     0.007  scan corr B = 7B4
+     0.007  H offset = 80
+     0.007  H gain = 80
+     0.007  V offset = 80
+     0.007  V gain = 80
+     0.007  H pos = 800
+     0.007  H size = 800
+     0.007  V pos = 800
+     0.007  V size = 800
+     0.007  AFC align 75 = 80
+     0.007  AFC align 74 = 80
+     0.034  send 4B 86
+  >> 72 01
+  >> 59 01
+     0.010  DH latch = 4
+     0.010  CH speed = 9
+     0.011  range = 1
+     0.011  mag A = 315
+     0.011  mag B = 315
+     0.011  scan corr A = 7B4
+     0.011  scan corr B = 7B4
+     0.011  H offset = 80
+     0.011  H gain = 80
+     0.011  V offset = 80
+     0.011  V gain = 80
+     0.011  H pos = 800
+     0.012  H size = 800
+     0.012  V pos = 800
+     0.012  V size = 800
+     0.012  CH mode = C
+  >> 59 02
+     0.011  CH mode = 0
+     0.011  DH latch = C
+     0.011  CH speed = 6
+     0.012  range = 1
+     0.012  mag A = 315
+     0.012  mag B = 315
+     0.012  scan corr A = 7B4
+     0.012  scan corr B = 7B4
+     0.012  H offset = 80
+     0.012  H gain = 80
+     0.012  V offset = 80
+     0.012  V gain = 80
+     0.013  H pos = 800
+     0.013  H size = 800
+     0.013  V pos = 800
+     0.013  V size = 800
+     0.013  AFC align 75 = 80
+     0.013  AFC align 74 = 80
+     0.040  send 4B 86
+
+=== signal
+  >> 4F 00
+     0.016  PMT HV lo = DE
+     0.016  PMT HV hi = F8
+     0.016  DH latch = 0
+     0.016  brightness = 800
+     0.016  video gain = 400
+     0.044  send 4F 80
+  >> 4F 01
+     0.009  PMT HV lo = FF
+     0.009  PMT HV hi = F7
+     0.009  DH latch = 0
+     0.009  brightness = 800
+     0.009  video gain = 400
+     0.038  send 4F 81
+  >> 4F 02
+     0.012  BEI latch = FF
+     0.012  DH latch = 2
+     0.013  brightness = 800
+     0.013  video gain = 800
+     0.041  send 50 02
+     0.075  send 4F 82
+  >> 4F 03
+     0.008  BEI latch = FF
+     0.008  DH latch = 3
+     0.008  brightness = 800
+     0.008  video gain = 800
+     0.037  send 50 02
+     0.070  send 4F 83
+  >> 4F 04
+     0.014  BEI latch = 7F
+     0.014  DH latch = 3
+     0.014  brightness = 800
+     0.014  video gain = 800
+     0.043  send 50 04
+     0.076  send 4F 84
+  >> 4F 05
+     0.010  DH latch = 3
+     0.010  brightness = ADE
+     0.010  video gain = ADE
+     0.040  send 72 02 00 00
+     0.074  send 4F 85
+  >> 4F 06
+     0.007  DH latch = 3
+     0.007  brightness = ADE
+     0.007  video gain = ADE
+     0.038  send 72 02 00 01
+     0.072  send 4F 86
+  >> 4F 07
+     0.015  HV2 lo = FF
+     0.015  HV2 hi = F7
+     0.015  DH latch = 1
+     0.016  brightness = 800
+     0.016  video gain = 400
+     0.044  send 4F 87
+  >> 4F 08
+     0.008  DH latch = 3
+     0.009  brightness = ADE
+     0.009  video gain = ADE
+     0.037  send 4F 88
+  >> 4F 09
+     0.012  HV2 lo = FF
+     0.012  HV2 hi = F7
+     0.012  DH latch = 1
+     0.012  brightness = 800
+     0.012  video gain = 400
+     0.041  send 4F 89
+  >> 4F 0A
+     0.015  HV2 lo = FF
+     0.016  HV2 hi = F7
+     0.016  DH latch = 1
+     0.016  brightness = 800
+     0.016  video gain = 400
+     0.044  send 4F 8A
+  >> 4F 0B
+     0.009  HV2 lo = FF
+     0.009  HV2 hi = F7
+     0.009  DH latch = 1
+     0.009  brightness = 800
+     0.009  video gain = 400
+     0.037  send 4F 8B
+  >> 4F 0C
+     0.012  DH latch = 3
+     0.012  brightness = ADE
+     0.012  video gain = ADE
+     0.041  send 4F 8C
+  >> 4F 0D
+     0.016  DH latch = 3
+     0.016  brightness = ADE
+     0.016  video gain = ADE
+     0.044  send 4F 8D
+  >> 4F 0E
+     0.009  DH latch = 3
+     0.009  brightness = ADE
+     0.009  video gain = ADE
+     0.037  send 4F 8E
+  >> 4F 0F
+     0.012  DH latch = 3
+     0.012  brightness = ADE
+     0.012  video gain = ADE
+     0.041  send 4F 8F
+  >> 4F 10
+     0.016  HV2 lo = FF
+     0.016  HV2 hi = F7
+     0.016  PMT HV lo = FF
+     0.016  PMT HV hi = FF
+     0.016  option C8 = 0
+     0.016  option C8 = 80
+     0.016  DH latch = 1
+     0.016  brightness = 800
+     0.016  video gain = 400
+     0.045  send 4F 90
+  >> 4F 11
+     0.009  HV2 lo = FF
+     0.009  HV2 hi = F7
+     0.009  option C8 = 0
+     0.009  option C8 = 81
+     0.009  DH latch = 1
+     0.009  brightness = 800
+     0.009  video gain = 400
+     0.038  send 4F 91
+  >> 4F 12
+     0.012  HV2 lo = FF
+     0.012  HV2 hi = F7
+     0.013  option C8 = 0
+     0.013  option C8 = 82
+     0.013  DH latch = 1
+     0.013  brightness = 800
+     0.013  video gain = 400
+     0.041  send 4F 92
+  >> 4F 13
+     0.005  HV2 lo = FF
+     0.006  HV2 hi = F7
+     0.006  option C8 = 0
+     0.006  option C8 = 83
+     0.006  DH latch = 1
+     0.006  brightness = 800
+     0.006  video gain = 400
+     0.034  send 4F 93
+  >> 4F 14
+     0.009  option C8 = 0
+     0.009  option C8 = 84
+     0.009  DH latch = 1
+     0.009  brightness = 800
+     0.009  video gain = 400
+     0.038  send 4F 94
+  >> 4F 15
+     0.013  HV2 lo = FF
+     0.013  HV2 hi = F7
+     0.013  option C8 = 0
+     0.013  option C8 = 85
+     0.013  DH latch = 1
+     0.013  brightness = 800
+     0.013  video gain = 400
+     0.041  send 4F 95
+  >> 4F 16
+     0.006  option C8 = 0
+     0.006  option C8 = 86
+     0.006  DH latch = 1
+     0.006  brightness = 800
+     0.006  video gain = 400
+     0.034  send 4F 96
+  >> 4F 17
+     0.009  DH latch = 3
+     0.009  brightness = ADE
+     0.009  video gain = ADE
+     0.038  send 4F 97
+  >> 4F 00
+     0.013  PMT HV lo = DE
+     0.013  PMT HV hi = F8
+     0.013  HV2 lo = FF
+     0.013  HV2 hi = FF
+     0.013  option C8 = 0
+     0.013  DH latch = 0
+     0.013  brightness = 800
+     0.013  video gain = 0
+     0.041  send 4F 80
+
+=== video
+  >> 40 04
+     0.016  PMT HV lo = DE
+     0.016  PMT HV hi = F8
+  >> 40 02
+     0.006  PMT HV lo = FF
+     0.006  PMT HV hi = FF
+  >> 15 00 09 00
+     0.010  video gain = 400
+     0.010  PMT HV lo = FF
+     0.010  PMT HV hi = F6
+     0.040  send 95 00 09 00
+  >> 16 00 09 00
+     0.017  brightness = 900
+     0.048  send 96 00 09 00
+  >> 4F 01
+     0.012  PMT HV lo = FF
+     0.013  PMT HV hi = F7
+     0.013  DH latch = 0
+     0.013  brightness = 800
+     0.013  video gain = 400
+     0.041  send 4F 81
+  >> 15 00 09 00
+     0.008  video gain = 400
+     0.008  PMT HV lo = FF
+     0.008  PMT HV hi = F6
+     0.039  send 95 00 09 00
+  >> 16 00 09 00
+     0.015  brightness = 900
+     0.046  send 96 00 09 00
+  >> 4F 02
+     0.011  BEI latch = FF
+     0.011  DH latch = 2
+     0.011  brightness = 800
+     0.011  video gain = 800
+     0.039  send 50 02
+     0.073  send 4F 82
+  >> 15 00 09 00
+     0.008  video gain = 900
+     0.039  send 95 00 09 00
+  >> 16 00 09 00
+     0.016  brightness = 900
+     0.047  send 96 00 09 00
+  >> 4F 03
+     0.011  BEI latch = FF
+     0.011  DH latch = 3
+     0.012  brightness = 800
+     0.012  video gain = 800
+     0.040  send 50 02
+     0.074  send 4F 83
+  >> 15 00 09 00
+     0.009  video gain = 900
+     0.040  send 95 00 09 00
+  >> 16 00 09 00
+     0.017  brightness = 900
+     0.048  send 96 00 09 00
+  >> 17 00 01 23
+     0.014  shadow contrast = 123
+     0.045  send 97 00 01 23
+  >> 18 00 02 34
+     0.011  compo brightness = 234
+     0.042  send 98 00 02 34
+  >> 50 01
+     0.007  BEI latch = 7F
+     0.035  send 50 04
+  >> 50 00
+     0.010  BEI latch = FF
+     0.039  send 50 02
+  >> 51 03
+     0.014  BEI latch = 83
+     0.042  send 51 83
+  >> 51 00
+     0.007  BEI latch = 80
+     0.036  send 51 80
+  >> 5C 00
+     0.010  DH latch = 83
+     0.039  send 5C 02
+  >> 5C 01
+     0.014  DH latch = 3
+     0.043  send 5C 04
+
+=== video_v50
+  >> 5D 01
+     0.016  I/O bus to V50
+     0.044  send 5D 04
+  >> 15 00 09 00
+  >> 95 00 09 00
+  >> 95 00 0A 00
+  >> 96 00 09 00
+  >> 97 00 01 23
+  >> 8D 33
+  >> 5D 00
+     0.015  I/O bus to EOS
+     0.044  send 5D 02
+  >> 15 00 09 00
+     0.010  video gain = 400
+     0.010  PMT HV lo = FF
+     0.011  PMT HV hi = F6
+     0.041  send 95 00 09 00
+
+=== wobbler
+  >> 49 01
+     0.016  wobbler/DFU amplitude = FFF
+     0.016  CH wobbler = 4
+     0.016  CH wobbler = F
+     0.016  CE latch = 1E
+     0.044  send 4A 02
+     0.078  send 49 04
+  >> 49 00
+     0.016  CH wobbler = 17
+     2.000  CH wobbler = 11
+     2.000  CE latch = 1E
+     2.016  send 49 02
+  >> 4A 01
+     0.016  CH mode = 0
+     0.016  CH wobbler = 21
+     0.016  wobbler/DFU amplitude = 7FF
+     0.016  CE latch = 1
+     0.016  CH mode = 0
+     0.016  CH wobbler = 21
+     0.044  send 49 02
+     0.078  send 8C FF
+     0.112  send 4A 04
+  >> 0C 40
+     0.008  CH mode = 0
+     0.008  CH wobbler = 21
+     0.008  wobbler/DFU amplitude = 201
+     0.008  CE latch = 1
+     0.036  send 8C 40
+  >> 4A 00
+     0.015  CE latch = 1E
+     0.015  CH mode = 0
+     0.015  CH wobbler = 1
+     0.044  send 4A 02
+  >> 4D 01
+     0.027  AFC coil = 800
+     0.041  send 4D 04
+     0.042  AFC coil = 859
+     0.056  AFC coil = 8B1
+     0.071  AFC coil = 909
+     0.085  AFC coil = 95E
+     0.100  AFC coil = 9B0
+     0.114  AFC coil = A00
+     0.129  AFC coil = A4B
+     0.143  AFC coil = A92
+     0.158  AFC coil = AD4
+     0.173  AFC coil = B10
+     0.187  AFC coil = B46
+     0.202  AFC coil = B76
+     0.216  AFC coil = BA0
+     0.231  AFC coil = BC2
+     0.245  AFC coil = BDD
+     0.260  AFC coil = BF0
+     0.274  AFC coil = BFC
+     0.289  AFC coil = C00
+     0.303  AFC coil = BFC
+     0.318  AFC coil = BF0
+     0.332  AFC coil = BDD
+     0.347  AFC coil = BC2
+     0.361  AFC coil = BA0
+     0.376  AFC coil = B76
+     0.390  AFC coil = B46
+     0.405  AFC coil = B10
+     0.420  AFC coil = AD4
+     0.434  AFC coil = A92
+     0.449  AFC coil = A4B
+     0.463  AFC coil = A00
+     0.478  AFC coil = 9B0
+     0.492  AFC coil = 95E
+  >> 4D 00
+     0.007  AFC coil = 909
+     0.021  AFC coil = 8B1
+     0.036  AFC coil = 859
+     0.050  AFC coil = 800
+     0.065  AFC coil = 7A7
+     0.079  AFC coil = 74F
+     0.094  AFC coil = 6F7
+     0.108  AFC coil = 6A2
+     0.123  AFC coil = 650
+     0.138  AFC coil = 600
+     0.152  AFC coil = 5B5
+     0.167  AFC coil = 56E
+     0.181  AFC coil = 52C
+     0.196  AFC coil = 4F0
+     0.210  AFC coil = 4BA
+     0.225  AFC coil = 48A
+     0.239  AFC coil = 460
+     0.254  AFC coil = 43E
+     0.268  AFC coil = 423
+     0.283  AFC coil = 410
+     0.297  AFC coil = 404
+     0.312  AFC coil = 400
+     0.326  AFC coil = 404
+     0.341  AFC coil = 410
+     0.355  AFC coil = 423
+     0.370  AFC coil = 43E
+     0.385  AFC coil = 460
+     0.399  AFC coil = 48A
+     0.414  AFC coil = 4BA
+     0.428  AFC coil = 4F0
+     0.443  AFC coil = 52C
+     0.457  AFC coil = 56E
+     0.472  AFC coil = 5B5
+     0.486  AFC coil = 600
+
+=== reset
+            ACC ref steps: 3967 3839 3711 3583 3455 3327 3199 3071 2943 2815 2687 2559 2431 2303 2175 2047 1919 1791 1663 1535 1407 1279 1151 1023 895 767 639 511 383 255 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 128 256 384 512 640 768 896 1024 1152 1280 1408 1536 1664 1792 1920 2048 2176 2304 2432 2560 2688 2816 2944 3072 3200 3328 3456 3584 3712 4095 4095
+     0.000  BEAM BLANKED
+     0.029  send 47 04
+     0.065  send 90 00 08 00
+     0.098  send 48 04
+     0.773  send 1F 00 00 C9
+     0.809  send 68 00 27 81
+     0.845  send 8A 00 08 00
+     0.881  send 8B 00 08 00
+     2.053  send 48 02
+     3.001  BEAM ON
+     3.017  send 47 02
+            OL coarse steps: 2302 2174 2046 1918 1790 1662 1534 1406 1278 1150 1022 894 766 638 510 382 254 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 128 256 384 512 640 768 896 1024 1152 1280 1408 1536 1664 1792 1920 2048 2430 2430
+     0.031  send 90 00 08 00
+     0.065  send 48 14
+     0.769  send 1F 00 00 C9
+     0.805  send 68 00 27 81
+     0.841  send 8A 00 08 00
+     0.877  send 8B 00 08 00
+     2.069  send 48 12
+  >> 48 03
+
+=== cal
+  >> 1E 00 01 00 01 00
+     0.020  H offset = 0
+     0.051  send 1E 80 01 00
+  >> 1E 01 01 00 01 00
+     0.013  V offset = 0
+     0.044  send 1E 81 01 00
+  >> 1E 02 01 00 01 00
+     0.017  H gain = 0
+     0.048  send 1E 82 01 00
+  >> 1E 03 01 00 01 00
+     0.010  V gain = 0
+     0.041  send 1E 83 01 00
+  >> 1E 04 01 00 01 00
+  >> 1E 05 01 00 01 00
+  >> 1E 06 01 00 01 00
+  >> 1E 07 01 00 01 00
+  >> 1E 08 01 00 01 00
+     0.011  H pos = 1
+  >> 1E 09 01 00 01 00
+     0.020  V pos = 1
+  >> 1E 0A 01 00 01 00
+     0.019  H size = 1
+  >> 1E 0B 01 00 01 00
+     0.018  V size = 1
+  >> 1F 03
+     0.048  send 1F 03 01 00 00 00 00 00
+  >> 1F 05
+  >> 1F 06
+     0.048  send 1F 06 01 00 01 00 00 00
+  >> 1F 08
+  >> 1F 09 00 0A
+     0.017  H offset = 80
+     0.017  H gain = 80
+     0.017  V offset = 80
+     0.017  V gain = 80
+     0.017  H pos = 800
+     0.017  H size = 800
+     0.017  V pos = 800
+     0.018  V size = 800
+     0.018  stig B = 800
+     0.018  stig A = 800
+     0.019  AFC align 75 = 80
+     0.019  AFC align 74 = 80
+     0.019  OL coarse = BCF
+     0.019  AFC coil = 800
+     0.046  send 8A 00 08 00
+     0.082  send 8B 00 08 00
+     0.118  send 89 00 0B CF
+     0.154  send 90 00 08 00
+     0.190  send 1F 09 01 0A
+     0.773  range = 1
+     0.773  mag A = 315
+     0.773  mag B = 315
+     0.773  scan corr A = B56
+     0.773  scan corr B = B56
+     0.773  H offset = 80
+     0.773  H gain = 80
+     0.773  V offset = 80
+     0.774  V gain = 80
+     0.774  H pos = 800
+     0.774  H size = 800
+     0.774  V pos = 800
+     0.774  V size = 800
+     0.774  AFC align 75 = 80
+     0.774  AFC align 74 = 80
+     0.775  stig B = 800
+     0.775  stig A = 800
+     0.791  send 1F 00 00 65
+     0.827  send 68 00 3A 22
+     0.863  send 8A 00 08 00
+     0.899  send 8B 00 08 00
+  >> 1F 09 00 30
+     0.016  H offset = 80
+     0.016  H gain = 80
+     0.016  V offset = 80
+     0.017  V gain = 80
+     0.017  H pos = 800
+     0.017  H size = 800
+     0.017  V pos = 800
+     0.017  V size = 800
+     0.018  stig B = 800
+     0.018  stig A = 800
+     0.018  AFC align 75 = 80
+     0.018  AFC align 74 = 80
+     0.018  OL coarse = 6F3
+     0.018  AFC coil = 800
+     0.046  send 8A 00 08 00
+     0.082  send 8B 00 08 00
+     0.117  send 89 00 06 F3
+     0.153  send 90 00 08 00
+     0.189  send 1F 09 01 30
+     0.772  range = 1
+     0.772  mag A = 315
+     0.772  mag B = 315
+     0.772  scan corr A = 3DC
+     0.773  scan corr B = 3DC
+     0.773  H offset = 80
+     0.773  H gain = 80
+     0.773  V offset = 80
+     0.773  V gain = 80
+     0.773  H pos = 800
+     0.773  H size = 800
+     0.773  V pos = 800
+     0.773  V size = 800
+     0.773  AFC align 75 = 80
+     0.773  AFC align 74 = 80
+     0.774  stig B = 800
+     0.774  stig A = 800
+     0.790  send 1F 00 01 E1
+     0.826  send 68 00 13 CC
+     0.862  send 8A 00 08 00
+     0.898  send 8B 00 08 00
+
+=== rot
+  >> 14 00 00 01 00 02 00 03 00 04
+     0.024  rot 99 = 1
+     0.024  rot 98 = 2
+     0.024  rot 9D = 3
+     0.024  rot 9C = 4
+     0.061  send 94 00 00 01 00 02 00 03 00 04
+  >> 14 01 01 11
+     0.017  rot 99 = 111
+     0.048  send 94 01 01 11
+  >> 14 02 02 22
+     0.015  rot 98 = 222
+     0.046  send 94 02 02 22
+  >> 14 03 03 33
+     0.012  rot 9D = 333
+     0.043  send 94 03 03 33
+  >> 14 04 04 44
+     0.009  rot 9C = 444
+     0.040  send 94 04 04 44
+
+=== misc
+  >> 77 D0
+     0.016  CE 14 = 0
+     0.044  send 77 D2
+  >> 77 D1
+     0.009  CE 14 = 80
+     0.038  send 77 D4
+  >> 57 01
+     0.041  send 57 04
+  >> 57 00
+     0.034  send 57 02
+  >> 58 01
+     0.009  stig B = 800
+     0.009  stig A = 800
+     0.040  send 8A 00 08 00
+     0.076  send 8B 00 08 00
+     0.109  send 58 04
+  >> 3E 00
+     0.040  send 3E 80
+  >> 3E 01
+     0.044  send 3E 81
+  >> 41 00
+  >> 46 00
+  >> 5F 00
+  >> 01 00
+  >> 19 00
+
+23 scenarios, 0 failed checks

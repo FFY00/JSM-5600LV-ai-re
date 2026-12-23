@@ -1,0 +1,14312 @@
+.data 0000: 01 4c 00 00 00 00 ff ff ff ff ff ff ff ff ff ff
+.data 0010: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 0020: 0f 92 ff ff ff ff 09 54 0a c0 ff ff 0c 66 0d ce
+.data 0030: ff ff ff ff ff ff 16 e2 16 e2 12 c4 12 c4 ff ff
+.data 0040: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 0050: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 0060: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 0070: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 0080: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 0090: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 00a0: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 00b0: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 00c0: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 00d0: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 00e0: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 00f0: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+.data 0100: 09 7e 08 00 08 00 08 00 08 00 08 00 0a 00 0a 00
+.data 0110: 08 00 08 00 08 00 08 00 08 00 08 00 08 00 08 00
+.data 0120: 08 00 08 00 08 00 08 00 08 00 08 00 08 00 08 00
+.data 0130: 09 80 80 80 80 80 80 00 00 ff 01 ff 00 00 08 00
+.data 0140: 08 00 ff ff 00 00 00 00 00 00 64 64
+
+; ==== vec_RESET  called from: 
+ 014c: 7907ff80     mov.w #hff80,r7
+ 0150: 5e000812     jsr @h0812
+ 0154: 0cee         mov.b r6l,r6l
+ 0156: 4704         beq h015c
+ 0158: 5e000160     jsr @h0160
+*015c: 5e003f14     jsr @h3f14
+
+; ==== sub_0160  called from: 0158
+ 0160: 7900fa42     mov.w #hfa42,r0
+ 0164: 7901fa42     mov.w #hfa42,r1
+ 0168: 5e0001cc     jsr @h01cc
+ 016c: 7900f7cc     mov.w #hf7cc,r0
+ 0170: 7901fa41     mov.w #hfa41,r1
+ 0174: 5e0001cc     jsr @h01cc
+ 0178: 79010100     mov.w #h0100,r1
+ 017c: 79000100     mov.w #h0100,r0
+ 0180: 7902fa42     mov.w #hfa42,r2
+ 0184: 5e0001c0     jsr @h01c0
+ 0188: 7901014c     mov.w #h014c,r1
+ 018c: 79000100     mov.w #h0100,r0
+ 0190: 7902f780     mov.w #hf780,r2
+ 0194: 5e0001c0     jsr @h01c0
+ 0198: 790493be     mov.w #h93be,r4
+ 019c: 790593be     mov.w #h93be,r5
+*01a0: 1d45         cmp.w r4,r5
+ 01a2: 470a         beq h01ae
+ 01a4: 6d40         mov.w @r4+,r0
+ 01a6: 6d41         mov.w @r4+,r1
+ 01a8: 5e0001cc     jsr @h01cc
+ 01ac: 40f2         bra h01a0
+*01ae: 79009ade     mov.w #h9ade,r0
+ 01b2: 79019ade     mov.w #h9ade,r1
+ 01b6: 7902fa42     mov.w #hfa42,r2
+ 01ba: 5e0001c0     jsr @h01c0
+ 01be: 5470         rts
+
+; ==== sub_01c0  called from: 0184 0194 01ba
+*01c0: 1d01         cmp.w r0,r1
+ 01c2: 4712         beq h01d6
+ 01c4: 6c0b         mov.b @r0+,r3l
+ 01c6: 68ab         mov.b r3l,@r2
+ 01c8: 0b02         adds #1,r2
+ 01ca: 40f4         bra h01c0
+
+; ==== sub_01cc  called from: 0168 0174 01a8
+ 01cc: fa00         mov.b #h00,r2l
+*01ce: 1d01         cmp.w r0,r1
+ 01d0: 4704         beq h01d6
+ 01d2: 6c9a         mov.b r2l,@-r1
+ 01d4: 40f8         bra h01ce
+*01d6: 5470         rts
+
+; ==== sub_01d8  called from: 6022 5f44 7d1a 7c42 3d54 64f2 303e 4a48 4946
+ 01d8: 6df4         mov.w r4,@-r7
+ 01da: 0d64         mov.w r6,r4
+ 01dc: 5054         mulxu r5h,r4
+ 01de: 0c64         mov.b r6h,r4h
+ 01e0: 50d6         mulxu r5l,r6
+ 01e2: 08c6         add.b r4l,r6h
+ 01e4: 5045         mulxu r4h,r5
+ 01e6: 08d6         add.b r5l,r6h
+ 01e8: 6d74         mov.w @r7+,r4
+ 01ea: 5470         rts
+.data 01ec: 6d f6 0d 56 6d 75 55 72 0d 56 54 70 6d f6 0d 56
+.data 01fc: 6d 75 0d 55 4b 14 0d 66 4a 20 17 86 17 8e b6 00
+.data 020c: 55 58 17 86 17 8e b6 00 54 70 17 85 17 8d b5 00
+.data 021c: 0d 66 4a ec 17 86 17 8e b6 00 55 3e 54 70 6d f6
+.data 022c: 0d 56 6d 75 0d 66 4b 10 0d 55 4a 06 17 85 17 8d
+.data 023c: b5 00 55 26 0d 56 54 70 17 86 17 8e b6 00 0d 55
+.data 024c: 4a 06 17 85 17 8d b5 00 55 10 17 85 17 8d b5 00
+.data 025c: 0d 56 54 70 6d f6 0d 56 6d 75
+
+; ==== sub_0266  called from: 8eba 1f76 1f96 5ffa 6056 5f10 5f2a 5f5a 3d78 4768
+ 0266: a500         cmp.b #h00,r5h
+ 0268: 4614         bne h027e
+ 026a: 6df0         mov.w r0,@-r7
+ 026c: f000         mov.b #h00,r0h
+ 026e: 0c68         mov.b r6h,r0l
+ 0270: 51d0         divxu r5l,r0
+ 0272: 0c06         mov.b r0h,r6h
+ 0274: 51d6         divxu r5l,r6
+ 0276: 0c6d         mov.b r6h,r5l
+ 0278: 0c86         mov.b r0l,r6h
+ 027a: 6d70         mov.w @r7+,r0
+ 027c: 5470         rts
+*027e: 6df0         mov.w r0,@-r7
+ 0280: 6df3         mov.w r3,@-r7
+ 0282: 0d53         mov.w r5,r3
+ 0284: 0c6d         mov.b r6h,r5l
+ 0286: f808         mov.b #h08,r0l
+ 0288: f500         mov.b #h00,r5h
+*028a: 120e         rotxl r6l
+ 028c: 120d         rotxl r5l
+ 028e: 1205         rotxl r5h
+ 0290: 1935         sub.w r3,r5
+ 0292: 4402         bcc h0296
+ 0294: 0935         add.w r3,r5
+*0296: 1a08         dec r0l
+ 0298: 46f0         bne h028a
+ 029a: 120e         rotxl r6l
+ 029c: 170e         not r6l
+ 029e: f600         mov.b #h00,r6h
+ 02a0: 6d73         mov.w @r7+,r3
+ 02a2: 6d70         mov.w @r7+,r0
+ 02a4: 5470         rts
+
+; ==== sub_02a6  called from: 91c8 91ec 921a 9248 90d0 90fc 9122 9158 8fe8 900c 903a 9068 8ef0 8f1c 8f42 8f78 882c 8874 1fb8 1fdc 8548 85d4 8592 5fb2 6036 3d14 3d38 3db6 651e 6238 6278 376e 3794 3706 34e8 350e 3480 3262 3288 31fa
+ 02a6: 6df1         mov.w r1,@-r7
+ 02a8: 6df2         mov.w r2,@-r7
+ 02aa: 6df0         mov.w r0,@-r7
+ 02ac: 0d51         mov.w r5,r1
+ 02ae: 0d62         mov.w r6,r2
+ 02b0: 0d40         mov.w r4,r0
+ 02b2: 50c6         mulxu r4l,r6
+ 02b4: 50c5         mulxu r4l,r5
+ 02b6: 5020         mulxu r2h,r0
+ 02b8: 0886         add.b r0l,r6h
+ 02ba: 0e0d         addx r0h,r5l
+ 02bc: 9500         addx #h00,r5h
+ 02be: 0c48         mov.b r4h,r0l
+ 02c0: 50a0         mulxu r2l,r0
+ 02c2: 0886         add.b r0l,r6h
+ 02c4: 0e0d         addx r0h,r5l
+ 02c6: 9500         addx #h00,r5h
+ 02c8: 0c28         mov.b r2h,r0l
+ 02ca: 5040         mulxu r4h,r0
+ 02cc: 088d         add.b r0l,r5l
+ 02ce: 0e05         addx r0h,r5h
+ 02d0: 0ca8         mov.b r2l,r0l
+ 02d2: 50b0         mulxu r3l,r0
+ 02d4: 088d         add.b r0l,r5l
+ 02d6: 0e05         addx r0h,r5h
+ 02d8: 0c98         mov.b r1l,r0l
+ 02da: 5040         mulxu r4h,r0
+ 02dc: 0885         add.b r0l,r5h
+ 02de: 5014         mulxu r1h,r4
+ 02e0: 08c5         add.b r4l,r5h
+ 02e2: 0ca8         mov.b r2l,r0l
+ 02e4: 5030         mulxu r3h,r0
+ 02e6: 0885         add.b r0l,r5h
+ 02e8: 5023         mulxu r2h,r3
+ 02ea: 08b5         add.b r3l,r5h
+ 02ec: 6d70         mov.w @r7+,r0
+ 02ee: 6d72         mov.w @r7+,r2
+ 02f0: 6d71         mov.w @r7+,r1
+ 02f2: 5470         rts
+.data 02f4: 6d f3 0d 53 0d 65 0d 46 0d 54 6d 75
+
+; ==== sub_0300  called from: 9224 9252 912c 9162 9044 9072 8f4c 8f82
+ 0300: 5e0003ae     jsr @h03ae
+ 0304: 0d35         mov.w r3,r5
+ 0306: 0d46         mov.w r4,r6
+ 0308: 5470         rts
+.data 030a: 6d f3 0d 53 0d 65 0d 46 0d 54 6d 75
+
+; ==== sub_0316  called from: 6530 377a 34f4 326e
+ 0316: 6df5         mov.w r5,@-r7
+ 0318: 5552         bsr h036c
+ 031a: 5e0003ae     jsr @h03ae
+ 031e: 7c707370     btst #7,@r7
+ 0322: 0b87         adds #2,r7
+ 0324: 4710         beq h0336
+ 0326: 170e         not r6l
+ 0328: 1706         not r6h
+ 032a: 170d         not r5l
+ 032c: 1705         not r5h
+ 032e: 8e01         add.b #h01,r6l
+ 0330: 9600         addx #h00,r6h
+ 0332: 9d00         addx #h00,r5l
+ 0334: 9500         addx #h00,r5h
+*0336: 5470         rts
+.data 0338: 6d f3 0d 53 0d 65 0d 46 0d 54 6d 75
+
+; ==== sub_0344  called from: 654c 37a0 351a 3294
+ 0344: 6df5         mov.w r5,@-r7
+ 0346: 6df5         mov.w r5,@-r7
+ 0348: 5522         bsr h036c
+ 034a: 5562         bsr h03ae
+ 034c: 6d75         mov.w @r7+,r5
+ 034e: 7c707370     btst #7,@r7
+ 0352: 0b87         adds #2,r7
+ 0354: 4710         beq h0366
+ 0356: 170c         not r4l
+ 0358: 1704         not r4h
+ 035a: 170b         not r3l
+ 035c: 1703         not r3h
+ 035e: 8c01         add.b #h01,r4l
+ 0360: 9400         addx #h00,r4h
+ 0362: 9b00         addx #h00,r3l
+ 0364: 9300         addx #h00,r3h
+*0366: 0d35         mov.w r3,r5
+ 0368: 0d46         mov.w r4,r6
+ 036a: 5470         rts
+
+; ==== sub_036c  called from: 0348 0318
+ 036c: 4a10         bpl h037e
+ 036e: 170e         not r6l
+ 0370: 1706         not r6h
+ 0372: 170d         not r5l
+ 0374: 1705         not r5h
+ 0376: 8e01         add.b #h01,r6l
+ 0378: 9600         addx #h00,r6h
+ 037a: 9d00         addx #h00,r5l
+ 037c: 9500         addx #h00,r5h
+*037e: 7373         btst #7,r3h
+ 0380: 471e         beq h03a0
+ 0382: 170c         not r4l
+ 0384: 1704         not r4h
+ 0386: 170b         not r3l
+ 0388: 1703         not r3h
+ 038a: 8c01         add.b #h01,r4l
+ 038c: 9400         addx #h00,r4h
+ 038e: 9b00         addx #h00,r3l
+ 0390: 9300         addx #h00,r3h
+ 0392: 6df4         mov.w r4,@-r7
+ 0394: 6f740004     mov.w @(h0004,r7),r4
+ 0398: 7174         bnot #7,r4h
+ 039a: 6ff40004     mov.w r4,@(h0004,r7)
+ 039e: 6d74         mov.w @r7+,r4
+*03a0: 5470         rts
+.data 03a2: 6d f3 0d 53 0d 65 0d 46 0d 54 6d 75
+
+; ==== sub_03ae  called from: 91d2 91f6 0300 90da 9106 8ff2 9016 8efa 8f26 8838 889c 8618 5fbc 3d20 3d42 3dc0 034a 031a 6244 629e 370e 3488 3202 25ca 2612 2660 26aa
+ 03ae: a300         cmp.b #h00,r3h
+ 03b0: 4664         bne h0416
+ 03b2: ab00         cmp.b #h00,r3l
+ 03b4: 4660         bne h0416
+ 03b6: a400         cmp.b #h00,r4h
+ 03b8: 4620         bne h03da
+ 03ba: 0c5b         mov.b r5h,r3l
+ 03bc: 51c3         divxu r4l,r3
+ 03be: 0cb5         mov.b r3l,r5h
+ 03c0: 0cdb         mov.b r5l,r3l
+ 03c2: 51c3         divxu r4l,r3
+ 03c4: 0cbd         mov.b r3l,r5l
+ 03c6: 0c6b         mov.b r6h,r3l
+ 03c8: 51c3         divxu r4l,r3
+ 03ca: 0cb6         mov.b r3l,r6h
+ 03cc: 0ceb         mov.b r6l,r3l
+ 03ce: 51c3         divxu r4l,r3
+ 03d0: 0cbe         mov.b r3l,r6l
+ 03d2: 0c3c         mov.b r3h,r4l
+ 03d4: 79030000     mov.w #h0000,r3
+ 03d8: 5470         rts
+*03da: 6df1         mov.w r1,@-r7
+ 03dc: 6df2         mov.w r2,@-r7
+ 03de: 0d42         mov.w r4,r2
+ 03e0: 0c5c         mov.b r5h,r4l
+ 03e2: f918         mov.b #h18,r1l
+ 03e4: f400         mov.b #h00,r4h
+*03e6: 120e         rotxl r6l
+ 03e8: 1206         rotxl r6h
+ 03ea: 120d         rotxl r5l
+ 03ec: 120c         rotxl r4l
+ 03ee: 1204         rotxl r4h
+ 03f0: 4406         bcc h03f8
+ 03f2: 1924         sub.w r2,r4
+ 03f4: 06fe         andc #hfe,ccr
+ 03f6: 4006         bra h03fe
+*03f8: 1924         sub.w r2,r4
+ 03fa: 4402         bcc h03fe
+ 03fc: 0924         add.w r2,r4
+*03fe: 1a09         dec r1l
+ 0400: 46e4         bne h03e6
+ 0402: 120e         rotxl r6l
+ 0404: 1206         rotxl r6h
+ 0406: 120d         rotxl r5l
+ 0408: 170e         not r6l
+ 040a: 1706         not r6h
+ 040c: 170d         not r5l
+ 040e: f500         mov.b #h00,r5h
+ 0410: 6d72         mov.w @r7+,r2
+ 0412: 6d71         mov.w @r7+,r1
+ 0414: 5470         rts
+*0416: 6df1         mov.w r1,@-r7
+ 0418: 6df2         mov.w r2,@-r7
+ 041a: 0d31         mov.w r3,r1
+ 041c: 0d42         mov.w r4,r2
+ 041e: 0d54         mov.w r5,r4
+ 0420: fd10         mov.b #h10,r5l
+ 0422: 79030000     mov.w #h0000,r3
+*0426: 120e         rotxl r6l
+ 0428: 1206         rotxl r6h
+ 042a: 120c         rotxl r4l
+ 042c: 1204         rotxl r4h
+ 042e: 120b         rotxl r3l
+ 0430: 1203         rotxl r3h
+ 0432: 1924         sub.w r2,r4
+ 0434: 1e9b         subx r1l,r3l
+ 0436: 1e13         subx r1h,r3h
+ 0438: 4406         bcc h0440
+ 043a: 0924         add.w r2,r4
+ 043c: 0e9b         addx r1l,r3l
+ 043e: 0e13         addx r1h,r3h
+*0440: 1a0d         dec r5l
+ 0442: 46e2         bne h0426
+ 0444: 120e         rotxl r6l
+ 0446: 1206         rotxl r6h
+ 0448: 170e         not r6l
+ 044a: 1706         not r6h
+ 044c: 79050000     mov.w #h0000,r5
+ 0450: 6d72         mov.w @r7+,r2
+ 0452: 6d71         mov.w @r7+,r1
+ 0454: 5470         rts
+
+; ==== sub_0456  called from: 7540 75d8 764a 7746 77de 7850 203a 8368 82c4 81fa 5fd6
+ 0456: 0d55         mov.w r5,r5
+ 0458: 4604         bne h045e
+ 045a: 5a000540     jmp @h0540
+*045e: 0d33         mov.w r3,r3
+ 0460: 4604         bne h0466
+ 0462: 5a000540     jmp @h0540
+*0466: 6df3         mov.w r3,@-r7
+ 0468: 6df4         mov.w r4,@-r7
+ 046a: 6df1         mov.w r1,@-r7
+ 046c: 6df2         mov.w r2,@-r7
+ 046e: 6df0         mov.w r0,@-r7
+ 0470: 5e00063e     jsr @h063e
+ 0474: 15a8         xor r2l,r0l
+ 0476: 8281         add.b #h81,r2h
+ 0478: 450a         bcs h0484
+ 047a: 1782         neg r2h
+ 047c: 1820         sub.b r2h,r0h
+ 047e: 440c         bcc h048c
+ 0480: 5a000536     jmp @h0536
+*0484: 0820         add.b r2h,r0h
+ 0486: 4404         bcc h048c
+ 0488: 5a000518     jmp @h0518
+*048c: 6df5         mov.w r5,@-r7
+ 048e: 0d62         mov.w r6,r2
+ 0490: 0d41         mov.w r4,r1
+ 0492: 50e1         mulxu r6l,r1
+ 0494: 50b6         mulxu r3l,r6
+ 0496: 50b5         mulxu r3l,r5
+ 0498: 5023         mulxu r2h,r3
+ 049a: 08b6         add.b r3l,r6h
+ 049c: 0e3d         addx r3h,r5l
+ 049e: 9500         addx #h00,r5h
+ 04a0: 0c4b         mov.b r4h,r3l
+ 04a2: 5023         mulxu r2h,r3
+ 04a4: 0936         add.w r3,r6
+ 04a6: 9d00         addx #h00,r5l
+ 04a8: 9500         addx #h00,r5h
+ 04aa: 0c2b         mov.b r2h,r3l
+ 04ac: 50c3         mulxu r4l,r3
+ 04ae: 08b1         add.b r3l,r1h
+ 04b0: 0e3e         addx r3h,r6l
+ 04b2: 9600         addx #h00,r6h
+ 04b4: 9d00         addx #h00,r5l
+ 04b6: 9500         addx #h00,r5h
+ 04b8: 5042         mulxu r4h,r2
+ 04ba: 08a1         add.b r2l,r1h
+ 04bc: 0e2e         addx r2h,r6l
+ 04be: 9600         addx #h00,r6h
+ 04c0: 9d00         addx #h00,r5l
+ 04c2: 9500         addx #h00,r5h
+ 04c4: 0ccb         mov.b r4l,r3l
+ 04c6: 6d72         mov.w @r7+,r2
+ 04c8: 50a3         mulxu r2l,r3
+ 04ca: 0936         add.w r3,r6
+ 04cc: 9d00         addx #h00,r5l
+ 04ce: 9500         addx #h00,r5h
+ 04d0: 5042         mulxu r4h,r2
+ 04d2: 08a6         add.b r2l,r6h
+ 04d4: 0e2d         addx r2h,r5l
+ 04d6: 9500         addx #h00,r5h
+ 04d8: 7375         btst #7,r5h
+ 04da: 4706         beq h04e2
+ 04dc: 8001         add.b #h01,r0h
+ 04de: 4538         bcs h0518
+ 04e0: 4010         bra h04f2
+*04e2: 0c00         mov.b r0h,r0h
+ 04e4: 4750         beq h0536
+ 04e6: 1009         shll r1l
+ 04e8: 1201         rotxl r1h
+ 04ea: 120e         rotxl r6l
+ 04ec: 1206         rotxl r6h
+ 04ee: 120d         rotxl r5l
+ 04f0: 1205         rotxl r5h
+*04f2: 1419         or r1h,r1l
+ 04f4: 0ce1         mov.b r6l,r1h
+ 04f6: 0c6e         mov.b r6h,r6l
+ 04f8: 0cd6         mov.b r5l,r6h
+ 04fa: 0c5d         mov.b r5h,r5l
+ 04fc: f500         mov.b #h00,r5h
+ 04fe: 7371         btst #7,r1h
+ 0500: 471e         beq h0520
+*0502: 730e         btst #0,r6l
+ 0504: 4606         bne h050c
+ 0506: 7271         bclr #7,r1h
+ 0508: 1419         or r1h,r1l
+*050a: 4714         beq h0520
+*050c: 8e01         add.b #h01,r6l
+ 050e: 9600         addx #h00,r6h
+ 0510: 9d00         addx #h00,r5l
+ 0512: 440c         bcc h0520
+ 0514: 8001         add.b #h01,r0h
+ 0516: 4408         bcc h0520
+*0518: 79057fff     mov.w #h7fff,r5
+ 051c: 7906ffff     mov.w #hffff,r6
+*0520: 727d         bclr #7,r5l
+ 0522: 7708         bld #0,r0l
+ 0524: 1300         rotxr r0h
+ 0526: 677d         bst #7,r5l
+ 0528: 1405         or r0h,r5h
+ 052a: 6d70         mov.w @r7+,r0
+ 052c: 6d72         mov.w @r7+,r2
+ 052e: 6d71         mov.w @r7+,r1
+ 0530: 6d74         mov.w @r7+,r4
+ 0532: 6d73         mov.w @r7+,r3
+ 0534: 5470         rts
+*0536: 6d70         mov.w @r7+,r0
+ 0538: 6d72         mov.w @r7+,r2
+ 053a: 6d71         mov.w @r7+,r1
+ 053c: 6d74         mov.w @r7+,r4
+ 053e: 6d73         mov.w @r7+,r3
+*0540: 79050000     mov.w #h0000,r5
+ 0544: 79060000     mov.w #h0000,r6
+ 0548: 5470         rts
+.data 054a: 6d f5 0d 35 0d 63 0d 46 0d 34 6d 73
+
+; ==== sub_0556  called from: 755e 75f6 7672 7764 77fc 7878
+ 0556: 0d55         mov.w r5,r5
+ 0558: 47e6         beq h0540
+ 055a: 0d33         mov.w r3,r3
+ 055c: 460a         bne h0568
+ 055e: 7906ffff     mov.w #hffff,r6
+ 0562: c57f         or #h7f,r5h
+ 0564: cdff         or #hff,r5l
+ 0566: 5470         rts
+*0568: 6df3         mov.w r3,@-r7
+ 056a: 6df4         mov.w r4,@-r7
+ 056c: 6df1         mov.w r1,@-r7
+ 056e: 6df2         mov.w r2,@-r7
+ 0570: 6df0         mov.w r0,@-r7
+ 0572: 5e00063e     jsr @h063e
+ 0576: 15a8         xor r2l,r0l
+ 0578: 8281         add.b #h81,r2h
+ 057a: 4508         bcs h0584
+ 057c: 1782         neg r2h
+ 057e: 0820         add.b r2h,r0h
+ 0580: 4406         bcc h0588
+ 0582: 4094         bra h0518
+*0584: 1820         sub.b r2h,r0h
+ 0586: 43ae         bls h0536
+*0588: 0d44         mov.w r4,r4
+ 058a: 476c         beq h05f8
+ 058c: 0d62         mov.w r6,r2
+ 058e: 0d51         mov.w r5,r1
+ 0590: fe00         mov.b #h00,r6l
+ 0592: 1942         sub.w r4,r2
+ 0594: 1eb9         subx r3l,r1l
+ 0596: 1e31         subx r3h,r1h
+ 0598: 4412         bcc h05ac
+ 059a: 80ff         add.b #hff,r0h
+ 059c: 4798         beq h0536
+ 059e: 100a         shll r2l
+ 05a0: 1202         rotxl r2h
+ 05a2: 1209         rotxl r1l
+ 05a4: 1201         rotxl r1h
+ 05a6: 0942         add.w r4,r2
+ 05a8: 0eb9         addx r3l,r1l
+ 05aa: 0e31         addx r3h,r1h
+*05ac: 100a         shll r2l
+ 05ae: 1202         rotxl r2h
+ 05b0: 1209         rotxl r1l
+ 05b2: 1201         rotxl r1h
+ 05b4: 6df0         mov.w r0,@-r7
+ 05b6: f817         mov.b #h17,r0l
+*05b8: 1942         sub.w r4,r2
+ 05ba: 1eb9         subx r3l,r1l
+ 05bc: 1e31         subx r3h,r1h
+ 05be: 4406         bcc h05c6
+ 05c0: 0942         add.w r4,r2
+ 05c2: 0eb9         addx r3l,r1l
+ 05c4: 0e31         addx r3h,r1h
+*05c6: 120e         rotxl r6l
+ 05c8: 1206         rotxl r6h
+ 05ca: 120d         rotxl r5l
+ 05cc: 100a         shll r2l
+ 05ce: 1202         rotxl r2h
+ 05d0: 1209         rotxl r1l
+ 05d2: 1201         rotxl r1h
+ 05d4: 1a08         dec r0l
+ 05d6: 46e0         bne h05b8
+ 05d8: 170d         not r5l
+ 05da: 1706         not r6h
+ 05dc: 170e         not r6l
+ 05de: 6d70         mov.w @r7+,r0
+ 05e0: 1942         sub.w r4,r2
+ 05e2: 1eb9         subx r3l,r1l
+ 05e4: 1e31         subx r3h,r1h
+ 05e6: 4404         bcc h05ec
+ 05e8: 5a000520     jmp @h0520
+*05ec: 4704         beq h05f2
+ 05ee: 5a00050c     jmp @h050c
+*05f2: 730e         btst #0,r6l
+ 05f4: 5a00050a     jmp @h050a
+*05f8: 51b5         divxu r3l,r5
+ 05fa: 0c51         mov.b r5h,r1h
+ 05fc: 0c69         mov.b r6h,r1l
+ 05fe: 0cd5         mov.b r5l,r5h
+ 0600: 51b1         divxu r3l,r1
+ 0602: 0c9d         mov.b r1l,r5l
+ 0604: 0ce9         mov.b r6l,r1l
+ 0606: 51b1         divxu r3l,r1
+ 0608: 0c96         mov.b r1l,r6h
+ 060a: f900         mov.b #h00,r1l
+ 060c: 51b1         divxu r3l,r1
+ 060e: 0c9e         mov.b r1l,r6l
+ 0610: 7305         btst #0,r5h
+ 0612: 4618         bne h062c
+ 0614: 80ff         add.b #hff,r0h
+ 0616: 4604         bne h061c
+ 0618: 5a000536     jmp @h0536
+*061c: 0c19         mov.b r1h,r1l
+ 061e: 18b1         sub.b r3l,r1h
+ 0620: 0891         add.b r1l,r1h
+ 0622: 4504         bcs h0628
+ 0624: 5a000520     jmp @h0520
+*0628: 5a000502     jmp @h0502
+*062c: 1105         shlr r5h
+ 062e: 130d         rotxr r5l
+ 0630: 1306         rotxr r6h
+ 0632: 130e         rotxr r6l
+ 0634: 4504         bcs h063a
+ 0636: 5a000520     jmp @h0520
+*063a: 5a000502     jmp @h0502
+
+; ==== sub_063e  called from: 0572 0470
+ 063e: 0d32         mov.w r3,r2
+ 0640: 777a         bld #7,r2l
+ 0642: 1202         rotxl r2h
+ 0644: 120a         rotxl r2l
+ 0646: ea01         and #h01,r2l
+ 0648: f300         mov.b #h00,r3h
+ 064a: 707b         bset #7,r3l
+
+; ==== sub_064c  called from: 075c
+ 064c: 0d50         mov.w r5,r0
+ 064e: 7778         bld #7,r0l
+ 0650: 1200         rotxl r0h
+ 0652: 1208         rotxl r0l
+ 0654: e801         and #h01,r0l
+ 0656: f500         mov.b #h00,r5h
+ 0658: 707d         bset #7,r5l
+ 065a: 5470         rts
+.data 065c: 6d f5 0d 35 0d 63 0d 46 0d 34 6d 73 0d 33 46 02
+.data 066c: 54 70 71 73 6d f3 6d f4 6d f1 6d f2 6d f0 0d 50
+.data 067c: 0d 32 72 75 72 73 0d 41 19 61 1e db 1e 53 43 0c
+.data 068c: 0d 61 0d 46 0d 14 0d 21 0d 02 0d 10 0d 05 0d 23
+.data 069c: 55 a0 17 82 46 04 5a 00 05 20 79 01 00 00 08 02
+.data 06ac: 47 48 a2 18 47 06 43 12 5a 00 05 20 14 4c 0c c9
+.data 06bc: 0c b1 fb 00 79 04 00 00 40 30 73 32 47 0a 72 32
+.data 06cc: 0c c1 0c 4c 0c b4 fb 00 73 42 47 1a 72 42 0d 41
+.data 06dc: 0c bc f4 00 fb 00 40 0e 11 0b 13 04 13 0c 13 01
+.data 06ec: 13 09 44 02 70 09 82 ff 4a ee 15 8a 73 0a 47 30
+.data 06fc: 17 09 17 01 89 00 b9 ff b1 ff 1e ce 1e 46 1e bd
+.data 070c: 46 04 5a 00 05 36 4a 04 5a 00 04 fe 80 ff 46 04
+.data 071c: 5a 00 05 36 10 09 12 01 12 0e 12 06 12 0d 40 e6
+.data 072c: 09 46 0e bd 45 04 5a 00 04 fe 13 0d 13 06 13 0e
+.data 073c: 13 01 13 09 80 01 44 04 5a 00 05 18 5a 00 04 fe
+.data 074c: 6d f5 0d 35 0d 63 0d 46 0d 34 6d 73
+
+; ==== sub_0758  called from: 7562 75fa 7676 7768 7800 787c 836c 82c8 81fe 5fda
+ 0758: 6df0         mov.w r0,@-r7
+ 075a: 6df2         mov.w r2,@-r7
+ 075c: 5e00064c     jsr @h064c
+ 0760: a07f         cmp.b #h7f,r0h
+ 0762: 4408         bcc h076c
+ 0764: 6d72         mov.w @r7+,r2
+ 0766: 6d70         mov.w @r7+,r0
+ 0768: 5a000540     jmp @h0540
+*076c: a09e         cmp.b #h9e,r0h
+ 076e: 4220         bhi h0790
+ 0770: fa96         mov.b #h96,r2l
+ 0772: 18a0         sub.b r2l,r0h
+ 0774: 4b0e         bmi h0784
+*0776: 4720         beq h0798
+ 0778: 100e         shll r6l
+ 077a: 1206         rotxl r6h
+ 077c: 120d         rotxl r5l
+ 077e: 1205         rotxl r5h
+ 0780: 80ff         add.b #hff,r0h
+ 0782: 40f2         bra h0776
+*0784: 110d         shlr r5l
+ 0786: 1306         rotxr r6h
+ 0788: 130e         rotxr r6l
+ 078a: 8001         add.b #h01,r0h
+ 078c: 46f6         bne h0784
+ 078e: 4008         bra h0798
+*0790: 79057fff     mov.w #h7fff,r5
+ 0794: 7906ffff     mov.w #hffff,r6
+*0798: 7308         btst #0,r0l
+ 079a: 4710         beq h07ac
+ 079c: 170e         not r6l
+ 079e: 1706         not r6h
+ 07a0: 170d         not r5l
+ 07a2: 1705         not r5h
+ 07a4: 8e01         add.b #h01,r6l
+ 07a6: 9600         addx #h00,r6h
+ 07a8: 9d00         addx #h00,r5l
+ 07aa: 9500         addx #h00,r5h
+*07ac: 6d72         mov.w @r7+,r2
+ 07ae: 6d70         mov.w @r7+,r0
+ 07b0: 0d77         mov.w r7,r7
+ 07b2: 5470         rts
+
+; ==== sub_07b4  called from: 753c 75d4 7630 7646 7666 7742 77da 7836 784c 786c
+ 07b4: 0d55         mov.w r5,r5
+ 07b6: 4a1a         bpl h07d2
+ 07b8: 6df3         mov.w r3,@-r7
+ 07ba: 170e         not r6l
+ 07bc: 1706         not r6h
+ 07be: 170d         not r5l
+ 07c0: 1705         not r5h
+ 07c2: 8e01         add.b #h01,r6l
+ 07c4: 9600         addx #h00,r6h
+ 07c6: 9d00         addx #h00,r5l
+ 07c8: 9500         addx #h00,r5h
+ 07ca: 79038096     mov.w #h8096,r3
+ 07ce: 4010         bra h07e0
+
+; ==== sub_07d0  called from: 752a 7552 75be 75ea 7730 7758 77c4 77f0 202e 5fca
+ 07d0: 0d55         mov.w r5,r5
+*07d2: 4606         bne h07da
+ 07d4: 0d66         mov.w r6,r6
+ 07d6: 4602         bne h07da
+ 07d8: 5470         rts
+*07da: 6df3         mov.w r3,@-r7
+ 07dc: 79030096     mov.w #h0096,r3
+*07e0: a500         cmp.b #h00,r5h
+ 07e2: 461a         bne h07fe
+ 07e4: ad80         cmp.b #h80,r5l
+ 07e6: 4416         bcc h07fe
+*07e8: 8bff         add.b #hff,r3l
+ 07ea: 100e         shll r6l
+ 07ec: 1206         rotxl r6h
+ 07ee: 120d         rotxl r5l
+ 07f0: 4af6         bpl h07e8
+ 07f2: 400e         bra h0802
+*07f4: 1105         shlr r5h
+ 07f6: 130d         rotxr r5l
+ 07f8: 1306         rotxr r6h
+ 07fa: 130e         rotxr r6l
+ 07fc: 8b01         add.b #h01,r3l
+*07fe: a500         cmp.b #h00,r5h
+ 0800: 46f2         bne h07f4
+*0802: 727d         bclr #7,r5l
+ 0804: 1435         or r3h,r5h
+ 0806: 110b         shlr r3l
+ 0808: 677d         bst #7,r5l
+ 080a: 14b5         or r3l,r5h
+ 080c: 6d73         mov.w @r7+,r3
+ 080e: 0d55         mov.w r5,r5
+ 0810: 5470         rts
+
+; ==== sub_0812  called from: 0150
+ 0812: fe01         mov.b #h01,r6l
+ 0814: 5470         rts
+.data 0816: 40 fe
+
+; ==== sub_0818  called from: 50ee
+ 0818: 6df0         mov.w r0,@-r7
+ 081a: 6df1         mov.w r1,@-r7
+ 081c: 6df2         mov.w r2,@-r7
+ 081e: 6df3         mov.w r3,@-r7
+ 0820: 6df4         mov.w r4,@-r7
+ 0822: 6df5         mov.w r5,@-r7
+ 0824: 6df6         mov.w r6,@-r7
+ 0826: 6e7e0001     mov.b @(h0001,r7),r6l
+ 082a: 3ec8         mov.b r6l,@TMR0_TCR
+ 082c: 6e7e0011     mov.b @(h0011,r7),r6l
+ 0830: 3ec9         mov.b r6l,@TMR0_TCSR
+ 0832: 6e7e0013     mov.b @(h0013,r7),r6l
+ 0836: 3ecc         mov.b r6l,@TMR0_TCNT
+ 0838: 6e7e0015     mov.b @(h0015,r7),r6l
+ 083c: 3eca         mov.b r6l,@TMR0_TCORA
+ 083e: 6e7e0017     mov.b @(h0017,r7),r6l
+ 0842: 3ecb         mov.b r6l,@TMR0_TCORB
+ 0844: 0b87         adds #2,r7
+ 0846: 6d75         mov.w @r7+,r5
+ 0848: 6d74         mov.w @r7+,r4
+ 084a: 6d73         mov.w @r7+,r3
+ 084c: 6d72         mov.w @r7+,r2
+ 084e: 6d71         mov.w @r7+,r1
+ 0850: 6d70         mov.w @r7+,r0
+ 0852: 5470         rts
+
+; ==== sub_0854  called from: 
+ 0854: 6df0         mov.w r0,@-r7
+ 0856: 6df1         mov.w r1,@-r7
+ 0858: 6df2         mov.w r2,@-r7
+ 085a: 6df3         mov.w r3,@-r7
+ 085c: 6df4         mov.w r4,@-r7
+ 085e: 6df5         mov.w r5,@-r7
+ 0860: 6df6         mov.w r6,@-r7
+ 0862: 1b87         subs #2,r7
+ 0864: 18ee         sub.b r6l,r6l
+ 0866: 68fe         mov.b r6l,@r7
+ 0868: 6f760014     mov.w @(h0014,r7),r6
+ 086c: 4746         beq h08b4
+ 086e: 6b06f7d0     mov.w @hf7d0,r6
+ 0872: 4706         beq h087a
+ 0874: aeff         cmp.b #hff,r6l
+ 0876: b600         subx #h00,r6h
+ 0878: 4638         bne h08b2
+*087a: fe01         mov.b #h01,r6l
+ 087c: 68fe         mov.b r6l,@r7
+ 087e: 0480         orc #h80,ccr
+ 0880: 7fc87260     bclr #6,@TMR0_TCR
+ 0884: 6f760012     mov.w @(h0012,r7),r6
+ 0888: 6b86f7cc     mov.w r6,@hf7cc
+ 088c: 79060001     mov.w #h0001,r6
+ 0890: 6b86f7ce     mov.w r6,@hf7ce
+ 0894: 6f760014     mov.w @(h0014,r7),r6
+ 0898: 6b86f7d0     mov.w r6,@hf7d0
+ 089c: 6f760002     mov.w @(h0002,r7),r6
+ 08a0: 6b86f7d2     mov.w r6,@hf7d2
+ 08a4: 7fc97260     bclr #6,@TMR0_TCSR
+ 08a8: 067f         andc #h7f,ccr
+ 08aa: 18ee         sub.b r6l,r6l
+ 08ac: 3ecc         mov.b r6l,@TMR0_TCNT
+ 08ae: 7fc87060     bset #6,@TMR0_TCR
+*08b2: 4012         bra h08c6
+*08b4: fe01         mov.b #h01,r6l
+ 08b6: 68fe         mov.b r6l,@r7
+ 08b8: 1966         sub.w r6,r6
+ 08ba: 6b86f7d0     mov.w r6,@hf7d0
+ 08be: 0480         orc #h80,ccr
+ 08c0: 7fc87260     bclr #6,@TMR0_TCR
+ 08c4: 067f         andc #h7f,ccr
+*08c6: 687e         mov.b @r7,r6l
+ 08c8: 0b87         adds #2,r7
+ 08ca: 0b87         adds #2,r7
+ 08cc: 6d75         mov.w @r7+,r5
+ 08ce: 6d74         mov.w @r7+,r4
+ 08d0: 6d73         mov.w @r7+,r3
+ 08d2: 6d72         mov.w @r7+,r2
+ 08d4: 6d71         mov.w @r7+,r1
+ 08d6: 6d70         mov.w @r7+,r0
+ 08d8: 5470         rts
+
+; ==== sub_08da  called from: 686e 6894
+ 08da: 6df0         mov.w r0,@-r7
+ 08dc: 6df1         mov.w r1,@-r7
+ 08de: 6df2         mov.w r2,@-r7
+ 08e0: 6df3         mov.w r3,@-r7
+ 08e2: 6df4         mov.w r4,@-r7
+ 08e4: 6df5         mov.w r5,@-r7
+ 08e6: 6df6         mov.w r6,@-r7
+ 08e8: 1b87         subs #2,r7
+ 08ea: 18ee         sub.b r6l,r6l
+ 08ec: 68fe         mov.b r6l,@r7
+ 08ee: 6f760014     mov.w @(h0014,r7),r6
+ 08f2: 473a         beq h092e
+ 08f4: fe01         mov.b #h01,r6l
+ 08f6: 68fe         mov.b r6l,@r7
+ 08f8: 0480         orc #h80,ccr
+ 08fa: 7fc87260     bclr #6,@TMR0_TCR
+ 08fe: 6f760012     mov.w @(h0012,r7),r6
+ 0902: 6b86f7cc     mov.w r6,@hf7cc
+ 0906: 79060001     mov.w #h0001,r6
+ 090a: 6b86f7ce     mov.w r6,@hf7ce
+ 090e: 6f760014     mov.w @(h0014,r7),r6
+ 0912: 6b86f7d0     mov.w r6,@hf7d0
+ 0916: 6f760002     mov.w @(h0002,r7),r6
+ 091a: 6b86f7d2     mov.w r6,@hf7d2
+ 091e: 7fc97260     bclr #6,@TMR0_TCSR
+ 0922: 067f         andc #h7f,ccr
+ 0924: 18ee         sub.b r6l,r6l
+ 0926: 3ecc         mov.b r6l,@TMR0_TCNT
+ 0928: 7fc87060     bset #6,@TMR0_TCR
+ 092c: 4012         bra h0940
+*092e: fe01         mov.b #h01,r6l
+ 0930: 68fe         mov.b r6l,@r7
+ 0932: 1966         sub.w r6,r6
+ 0934: 6b86f7d0     mov.w r6,@hf7d0
+ 0938: 0480         orc #h80,ccr
+ 093a: 7fc87260     bclr #6,@TMR0_TCR
+ 093e: 067f         andc #h7f,ccr
+*0940: 687e         mov.b @r7,r6l
+ 0942: 0b87         adds #2,r7
+ 0944: 0b87         adds #2,r7
+ 0946: 6d75         mov.w @r7+,r5
+ 0948: 6d74         mov.w @r7+,r4
+ 094a: 6d73         mov.w @r7+,r3
+ 094c: 6d72         mov.w @r7+,r2
+ 094e: 6d71         mov.w @r7+,r1
+ 0950: 6d70         mov.w @r7+,r0
+ 0952: 5470         rts
+
+; ==== vec_CMI0A  called from: 
+ 0954: 6df0         mov.w r0,@-r7
+ 0956: 6df1         mov.w r1,@-r7
+ 0958: 6df2         mov.w r2,@-r7
+ 095a: 6df3         mov.w r3,@-r7
+ 095c: 6df4         mov.w r4,@-r7
+ 095e: 6df5         mov.w r5,@-r7
+ 0960: 6df6         mov.w r6,@-r7
+ 0962: 1b87         subs #2,r7
+ 0964: 6b06f7cc     mov.w @hf7cc,r6
+ 0968: 6b05f7ce     mov.w @hf7ce,r5
+ 096c: 1d56         cmp.w r5,r6
+ 096e: 4e2e         bgt h099e
+ 0970: 6b06f7d2     mov.w @hf7d2,r6
+ 0974: 5d60         jsr @r6
+ 0976: 6b06f7d0     mov.w @hf7d0,r6
+ 097a: aeff         cmp.b #hff,r6l
+ 097c: b600         subx #h00,r6h
+ 097e: 4c14         bge h0994
+ 0980: 6b06f7d0     mov.w @hf7d0,r6
+ 0984: 1b06         subs #1,r6
+ 0986: 6b86f7d0     mov.w r6,@hf7d0
+ 098a: 0d66         mov.w r6,r6
+ 098c: 4606         bne h0994
+ 098e: 0480         orc #h80,ccr
+ 0990: 7fc87260     bclr #6,@TMR0_TCR
+*0994: 79060001     mov.w #h0001,r6
+ 0998: 6b86f7ce     mov.w r6,@hf7ce
+ 099c: 4006         bra h09a4
+*099e: 0b05         adds #1,r5
+ 09a0: 6b85f7ce     mov.w r5,@hf7ce
+*09a4: 0480         orc #h80,ccr
+ 09a6: 7fc97260     bclr #6,@TMR0_TCSR
+ 09aa: 067f         andc #h7f,ccr
+ 09ac: 0b87         adds #2,r7
+ 09ae: 6d76         mov.w @r7+,r6
+ 09b0: 6d75         mov.w @r7+,r5
+ 09b2: 6d74         mov.w @r7+,r4
+ 09b4: 6d73         mov.w @r7+,r3
+ 09b6: 6d72         mov.w @r7+,r2
+ 09b8: 6d71         mov.w @r7+,r1
+ 09ba: 6d70         mov.w @r7+,r0
+ 09bc: 5670         rte
+
+; ==== sub_09be  called from: 8d12 8d2a 8d48 45ea 4602 27c8 414a
+ 09be: 6df0         mov.w r0,@-r7
+ 09c0: 6df1         mov.w r1,@-r7
+ 09c2: 6df2         mov.w r2,@-r7
+ 09c4: 6df3         mov.w r3,@-r7
+ 09c6: 6df4         mov.w r4,@-r7
+ 09c8: 6df5         mov.w r5,@-r7
+ 09ca: 6df6         mov.w r6,@-r7
+ 09cc: 1b87         subs #2,r7
+ 09ce: 18ee         sub.b r6l,r6l
+ 09d0: 68fe         mov.b r6l,@r7
+ 09d2: 6f760014     mov.w @(h0014,r7),r6
+ 09d6: 4746         beq h0a1e
+ 09d8: 6b06f7d8     mov.w @hf7d8,r6
+ 09dc: 4706         beq h09e4
+ 09de: aeff         cmp.b #hff,r6l
+ 09e0: b600         subx #h00,r6h
+ 09e2: 4638         bne h0a1c
+*09e4: fe01         mov.b #h01,r6l
+ 09e6: 68fe         mov.b r6l,@r7
+ 09e8: 0480         orc #h80,ccr
+ 09ea: 7fc87270     bclr #7,@TMR0_TCR
+ 09ee: 6f760012     mov.w @(h0012,r7),r6
+ 09f2: 6b86f7d4     mov.w r6,@hf7d4
+ 09f6: 79060001     mov.w #h0001,r6
+ 09fa: 6b86f7d6     mov.w r6,@hf7d6
+ 09fe: 6f760014     mov.w @(h0014,r7),r6
+ 0a02: 6b86f7d8     mov.w r6,@hf7d8
+ 0a06: 6f760002     mov.w @(h0002,r7),r6
+ 0a0a: 6b86f7da     mov.w r6,@hf7da
+ 0a0e: 7fc97270     bclr #7,@TMR0_TCSR
+ 0a12: 067f         andc #h7f,ccr
+ 0a14: 18ee         sub.b r6l,r6l
+ 0a16: 3ecc         mov.b r6l,@TMR0_TCNT
+ 0a18: 7fc87070     bset #7,@TMR0_TCR
+*0a1c: 4012         bra h0a30
+*0a1e: fe01         mov.b #h01,r6l
+ 0a20: 68fe         mov.b r6l,@r7
+ 0a22: 1966         sub.w r6,r6
+ 0a24: 6b86f7d8     mov.w r6,@hf7d8
+ 0a28: 0480         orc #h80,ccr
+ 0a2a: 7fc87270     bclr #7,@TMR0_TCR
+ 0a2e: 067f         andc #h7f,ccr
+*0a30: 687e         mov.b @r7,r6l
+ 0a32: 0b87         adds #2,r7
+ 0a34: 0b87         adds #2,r7
+ 0a36: 6d75         mov.w @r7+,r5
+ 0a38: 6d74         mov.w @r7+,r4
+ 0a3a: 6d73         mov.w @r7+,r3
+ 0a3c: 6d72         mov.w @r7+,r2
+ 0a3e: 6d71         mov.w @r7+,r1
+ 0a40: 6d70         mov.w @r7+,r0
+ 0a42: 5470         rts
+
+; ==== sub_0a44  called from: 
+ 0a44: 6df0         mov.w r0,@-r7
+ 0a46: 6df1         mov.w r1,@-r7
+ 0a48: 6df2         mov.w r2,@-r7
+ 0a4a: 6df3         mov.w r3,@-r7
+ 0a4c: 6df4         mov.w r4,@-r7
+ 0a4e: 6df5         mov.w r5,@-r7
+ 0a50: 6df6         mov.w r6,@-r7
+ 0a52: 1b87         subs #2,r7
+ 0a54: 18ee         sub.b r6l,r6l
+ 0a56: 68fe         mov.b r6l,@r7
+ 0a58: 6f760014     mov.w @(h0014,r7),r6
+ 0a5c: 473c         beq h0a9a
+ 0a5e: fe01         mov.b #h01,r6l
+ 0a60: 68fe         mov.b r6l,@r7
+ 0a62: 0480         orc #h80,ccr
+ 0a64: 7fc87270     bclr #7,@TMR0_TCR
+ 0a68: 067f         andc #h7f,ccr
+ 0a6a: 6f760012     mov.w @(h0012,r7),r6
+ 0a6e: 6b86f7d4     mov.w r6,@hf7d4
+ 0a72: 79060001     mov.w #h0001,r6
+ 0a76: 6b86f7d6     mov.w r6,@hf7d6
+ 0a7a: 6f760014     mov.w @(h0014,r7),r6
+ 0a7e: 6b86f7d8     mov.w r6,@hf7d8
+ 0a82: 6f760002     mov.w @(h0002,r7),r6
+ 0a86: 6b86f7da     mov.w r6,@hf7da
+ 0a8a: 7fc97270     bclr #7,@TMR0_TCSR
+ 0a8e: 067f         andc #h7f,ccr
+ 0a90: 18ee         sub.b r6l,r6l
+ 0a92: 3ecc         mov.b r6l,@TMR0_TCNT
+ 0a94: 7fc87070     bset #7,@TMR0_TCR
+ 0a98: 4012         bra h0aac
+*0a9a: fe01         mov.b #h01,r6l
+ 0a9c: 68fe         mov.b r6l,@r7
+ 0a9e: 1966         sub.w r6,r6
+ 0aa0: 6b86f7d8     mov.w r6,@hf7d8
+ 0aa4: 0480         orc #h80,ccr
+ 0aa6: 7fc87270     bclr #7,@TMR0_TCR
+ 0aaa: 067f         andc #h7f,ccr
+*0aac: 687e         mov.b @r7,r6l
+ 0aae: 0b87         adds #2,r7
+ 0ab0: 0b87         adds #2,r7
+ 0ab2: 6d75         mov.w @r7+,r5
+ 0ab4: 6d74         mov.w @r7+,r4
+ 0ab6: 6d73         mov.w @r7+,r3
+ 0ab8: 6d72         mov.w @r7+,r2
+ 0aba: 6d71         mov.w @r7+,r1
+ 0abc: 6d70         mov.w @r7+,r0
+ 0abe: 5470         rts
+
+; ==== vec_CMI0B  called from: 
+ 0ac0: 6df0         mov.w r0,@-r7
+ 0ac2: 6df1         mov.w r1,@-r7
+ 0ac4: 6df2         mov.w r2,@-r7
+ 0ac6: 6df3         mov.w r3,@-r7
+ 0ac8: 6df4         mov.w r4,@-r7
+ 0aca: 6df5         mov.w r5,@-r7
+ 0acc: 6df6         mov.w r6,@-r7
+ 0ace: 1b87         subs #2,r7
+ 0ad0: 6b06f7d4     mov.w @hf7d4,r6
+ 0ad4: 6b05f7d6     mov.w @hf7d6,r5
+ 0ad8: 1d56         cmp.w r5,r6
+ 0ada: 4e24         bgt h0b00
+ 0adc: 6b06f7da     mov.w @hf7da,r6
+ 0ae0: 5d60         jsr @r6
+ 0ae2: 6b06f7d8     mov.w @hf7d8,r6
+ 0ae6: aeff         cmp.b #hff,r6l
+ 0ae8: b600         subx #h00,r6h
+ 0aea: 4c0a         bge h0af6
+ 0aec: 6b06f7d8     mov.w @hf7d8,r6
+ 0af0: 1b06         subs #1,r6
+ 0af2: 6b86f7d8     mov.w r6,@hf7d8
+*0af6: 79060001     mov.w #h0001,r6
+ 0afa: 6b86f7d6     mov.w r6,@hf7d6
+ 0afe: 4006         bra h0b06
+*0b00: 0b05         adds #1,r5
+ 0b02: 6b85f7d6     mov.w r5,@hf7d6
+*0b06: 6b06f7d8     mov.w @hf7d8,r6
+ 0b0a: 4606         bne h0b12
+ 0b0c: 0480         orc #h80,ccr
+ 0b0e: 7fc87270     bclr #7,@TMR0_TCR
+*0b12: 0480         orc #h80,ccr
+ 0b14: 7fc97270     bclr #7,@TMR0_TCSR
+ 0b18: 067f         andc #h7f,ccr
+ 0b1a: 0b87         adds #2,r7
+ 0b1c: 6d76         mov.w @r7+,r6
+ 0b1e: 6d75         mov.w @r7+,r5
+ 0b20: 6d74         mov.w @r7+,r4
+ 0b22: 6d73         mov.w @r7+,r3
+ 0b24: 6d72         mov.w @r7+,r2
+ 0b26: 6d71         mov.w @r7+,r1
+ 0b28: 6d70         mov.w @r7+,r0
+ 0b2a: 5670         rte
+
+; ==== sub_0b2c  called from: 510e
+ 0b2c: 6df0         mov.w r0,@-r7
+ 0b2e: 6df1         mov.w r1,@-r7
+ 0b30: 6df2         mov.w r2,@-r7
+ 0b32: 6df3         mov.w r3,@-r7
+ 0b34: 6df4         mov.w r4,@-r7
+ 0b36: 6df5         mov.w r5,@-r7
+ 0b38: 6df6         mov.w r6,@-r7
+ 0b3a: 6e7e0001     mov.b @(h0001,r7),r6l
+ 0b3e: 3ed0         mov.b r6l,@TMR1_TCR
+ 0b40: 6e7e0011     mov.b @(h0011,r7),r6l
+ 0b44: 3ed1         mov.b r6l,@TMR1_TCSR
+ 0b46: 6e7e0013     mov.b @(h0013,r7),r6l
+ 0b4a: 3ed4         mov.b r6l,@TMR1_TCNT
+ 0b4c: 6e7e0015     mov.b @(h0015,r7),r6l
+ 0b50: 3ed2         mov.b r6l,@TMR1_TCORA
+ 0b52: 6e7e0017     mov.b @(h0017,r7),r6l
+ 0b56: 3ed3         mov.b r6l,@TMR1_TCORB
+ 0b58: 0b87         adds #2,r7
+ 0b5a: 6d75         mov.w @r7+,r5
+ 0b5c: 6d74         mov.w @r7+,r4
+ 0b5e: 6d73         mov.w @r7+,r3
+ 0b60: 6d72         mov.w @r7+,r2
+ 0b62: 6d71         mov.w @r7+,r1
+ 0b64: 6d70         mov.w @r7+,r0
+ 0b66: 5470         rts
+
+; ==== sub_0b68  called from: 
+ 0b68: 6df0         mov.w r0,@-r7
+ 0b6a: 6df1         mov.w r1,@-r7
+ 0b6c: 6df2         mov.w r2,@-r7
+ 0b6e: 6df3         mov.w r3,@-r7
+ 0b70: 6df4         mov.w r4,@-r7
+ 0b72: 6df5         mov.w r5,@-r7
+ 0b74: 6df6         mov.w r6,@-r7
+ 0b76: 1b87         subs #2,r7
+ 0b78: 18ee         sub.b r6l,r6l
+ 0b7a: 68fe         mov.b r6l,@r7
+ 0b7c: 6f760014     mov.w @(h0014,r7),r6
+ 0b80: 4746         beq h0bc8
+ 0b82: 6b06f7e0     mov.w @hf7e0,r6
+ 0b86: 4706         beq h0b8e
+ 0b88: aeff         cmp.b #hff,r6l
+ 0b8a: b600         subx #h00,r6h
+ 0b8c: 4638         bne h0bc6
+*0b8e: 0480         orc #h80,ccr
+ 0b90: 7fd07260     bclr #6,@TMR1_TCR
+ 0b94: 6f760012     mov.w @(h0012,r7),r6
+ 0b98: 6b86f7dc     mov.w r6,@hf7dc
+ 0b9c: 79060001     mov.w #h0001,r6
+ 0ba0: 6b86f7de     mov.w r6,@hf7de
+ 0ba4: 6f760014     mov.w @(h0014,r7),r6
+ 0ba8: 6b86f7e0     mov.w r6,@hf7e0
+ 0bac: 6f760002     mov.w @(h0002,r7),r6
+ 0bb0: 6b86f7e2     mov.w r6,@hf7e2
+ 0bb4: 7fd17260     bclr #6,@TMR1_TCSR
+ 0bb8: 067f         andc #h7f,ccr
+ 0bba: 18ee         sub.b r6l,r6l
+ 0bbc: 3ed4         mov.b r6l,@TMR1_TCNT
+ 0bbe: 7fd07060     bset #6,@TMR1_TCR
+ 0bc2: fe01         mov.b #h01,r6l
+ 0bc4: 68fe         mov.b r6l,@r7
+*0bc6: 4012         bra h0bda
+*0bc8: 1966         sub.w r6,r6
+ 0bca: 6b86f7e0     mov.w r6,@hf7e0
+ 0bce: 0480         orc #h80,ccr
+ 0bd0: 7fd07260     bclr #6,@TMR1_TCR
+ 0bd4: 067f         andc #h7f,ccr
+ 0bd6: fe01         mov.b #h01,r6l
+ 0bd8: 68fe         mov.b r6l,@r7
+*0bda: 687e         mov.b @r7,r6l
+ 0bdc: 0b87         adds #2,r7
+ 0bde: 0b87         adds #2,r7
+ 0be0: 6d75         mov.w @r7+,r5
+ 0be2: 6d74         mov.w @r7+,r4
+ 0be4: 6d73         mov.w @r7+,r3
+ 0be6: 6d72         mov.w @r7+,r2
+ 0be8: 6d71         mov.w @r7+,r1
+ 0bea: 6d70         mov.w @r7+,r0
+ 0bec: 5470         rts
+
+; ==== sub_0bee  called from: 6770
+ 0bee: 6df0         mov.w r0,@-r7
+ 0bf0: 6df1         mov.w r1,@-r7
+ 0bf2: 6df2         mov.w r2,@-r7
+ 0bf4: 6df3         mov.w r3,@-r7
+ 0bf6: 6df4         mov.w r4,@-r7
+ 0bf8: 6df5         mov.w r5,@-r7
+ 0bfa: 6df6         mov.w r6,@-r7
+ 0bfc: 1b87         subs #2,r7
+ 0bfe: 18ee         sub.b r6l,r6l
+ 0c00: 68fe         mov.b r6l,@r7
+ 0c02: 6f760014     mov.w @(h0014,r7),r6
+ 0c06: 473a         beq h0c42
+ 0c08: 0480         orc #h80,ccr
+ 0c0a: 7fd07260     bclr #6,@TMR1_TCR
+ 0c0e: 6f760012     mov.w @(h0012,r7),r6
+ 0c12: 6b86f7dc     mov.w r6,@hf7dc
+ 0c16: 79060001     mov.w #h0001,r6
+ 0c1a: 6b86f7de     mov.w r6,@hf7de
+ 0c1e: 6f760014     mov.w @(h0014,r7),r6
+ 0c22: 6b86f7e0     mov.w r6,@hf7e0
+ 0c26: 6f760002     mov.w @(h0002,r7),r6
+ 0c2a: 6b86f7e2     mov.w r6,@hf7e2
+ 0c2e: 7fd17260     bclr #6,@TMR1_TCSR
+ 0c32: 067f         andc #h7f,ccr
+ 0c34: 18ee         sub.b r6l,r6l
+ 0c36: 3ed4         mov.b r6l,@TMR1_TCNT
+ 0c38: 7fd07060     bset #6,@TMR1_TCR
+ 0c3c: fe01         mov.b #h01,r6l
+ 0c3e: 68fe         mov.b r6l,@r7
+ 0c40: 4012         bra h0c54
+*0c42: 1966         sub.w r6,r6
+ 0c44: 6b86f7e0     mov.w r6,@hf7e0
+ 0c48: 0480         orc #h80,ccr
+ 0c4a: 7fd07260     bclr #6,@TMR1_TCR
+ 0c4e: 067f         andc #h7f,ccr
+ 0c50: fe01         mov.b #h01,r6l
+ 0c52: 68fe         mov.b r6l,@r7
+*0c54: 0b87         adds #2,r7
+ 0c56: 0b87         adds #2,r7
+ 0c58: 6d75         mov.w @r7+,r5
+ 0c5a: 6d74         mov.w @r7+,r4
+ 0c5c: 6d73         mov.w @r7+,r3
+ 0c5e: 6d72         mov.w @r7+,r2
+ 0c60: 6d71         mov.w @r7+,r1
+ 0c62: 6d70         mov.w @r7+,r0
+ 0c64: 5470         rts
+
+; ==== vec_CMI1A  called from: 
+ 0c66: 6df0         mov.w r0,@-r7
+ 0c68: 6df1         mov.w r1,@-r7
+ 0c6a: 6df2         mov.w r2,@-r7
+ 0c6c: 6df3         mov.w r3,@-r7
+ 0c6e: 6df4         mov.w r4,@-r7
+ 0c70: 6df5         mov.w r5,@-r7
+ 0c72: 6df6         mov.w r6,@-r7
+ 0c74: 1b87         subs #2,r7
+ 0c76: 6b06f7dc     mov.w @hf7dc,r6
+ 0c7a: 6b05f7de     mov.w @hf7de,r5
+ 0c7e: 1d56         cmp.w r5,r6
+ 0c80: 4e2e         bgt h0cb0
+ 0c82: 6b06f7e2     mov.w @hf7e2,r6
+ 0c86: 5d60         jsr @r6
+ 0c88: 6b06f7e0     mov.w @hf7e0,r6
+ 0c8c: aeff         cmp.b #hff,r6l
+ 0c8e: b600         subx #h00,r6h
+ 0c90: 4c14         bge h0ca6
+ 0c92: 6b06f7e0     mov.w @hf7e0,r6
+ 0c96: 1b06         subs #1,r6
+ 0c98: 6b86f7e0     mov.w r6,@hf7e0
+ 0c9c: 0d66         mov.w r6,r6
+ 0c9e: 4606         bne h0ca6
+ 0ca0: 0480         orc #h80,ccr
+ 0ca2: 7fd07260     bclr #6,@TMR1_TCR
+*0ca6: 79060001     mov.w #h0001,r6
+ 0caa: 6b86f7de     mov.w r6,@hf7de
+ 0cae: 4006         bra h0cb6
+*0cb0: 0b05         adds #1,r5
+ 0cb2: 6b85f7de     mov.w r5,@hf7de
+*0cb6: 0480         orc #h80,ccr
+ 0cb8: 7fd17260     bclr #6,@TMR1_TCSR
+ 0cbc: 067f         andc #h7f,ccr
+ 0cbe: 0b87         adds #2,r7
+ 0cc0: 6d76         mov.w @r7+,r6
+ 0cc2: 6d75         mov.w @r7+,r5
+ 0cc4: 6d74         mov.w @r7+,r4
+ 0cc6: 6d73         mov.w @r7+,r3
+ 0cc8: 6d72         mov.w @r7+,r2
+ 0cca: 6d71         mov.w @r7+,r1
+ 0ccc: 6d70         mov.w @r7+,r0
+ 0cce: 5670         rte
+
+; ==== sub_0cd0  called from: 
+ 0cd0: 6df0         mov.w r0,@-r7
+ 0cd2: 6df1         mov.w r1,@-r7
+ 0cd4: 6df2         mov.w r2,@-r7
+ 0cd6: 6df3         mov.w r3,@-r7
+ 0cd8: 6df4         mov.w r4,@-r7
+ 0cda: 6df5         mov.w r5,@-r7
+ 0cdc: 6df6         mov.w r6,@-r7
+ 0cde: 1b87         subs #2,r7
+ 0ce0: 18ee         sub.b r6l,r6l
+ 0ce2: 68fe         mov.b r6l,@r7
+ 0ce4: 6f760014     mov.w @(h0014,r7),r6
+ 0ce8: 4746         beq h0d30
+ 0cea: 6b06f7e8     mov.w @hf7e8,r6
+ 0cee: 4706         beq h0cf6
+ 0cf0: aeff         cmp.b #hff,r6l
+ 0cf2: b600         subx #h00,r6h
+ 0cf4: 4638         bne h0d2e
+*0cf6: 0480         orc #h80,ccr
+ 0cf8: 7fd07270     bclr #7,@TMR1_TCR
+ 0cfc: 6f760012     mov.w @(h0012,r7),r6
+ 0d00: 6b86f7e4     mov.w r6,@hf7e4
+ 0d04: 79060001     mov.w #h0001,r6
+ 0d08: 6b86f7e6     mov.w r6,@hf7e6
+ 0d0c: 6f760014     mov.w @(h0014,r7),r6
+ 0d10: 6b86f7e8     mov.w r6,@hf7e8
+ 0d14: 6f760002     mov.w @(h0002,r7),r6
+ 0d18: 6b86f7ea     mov.w r6,@hf7ea
+ 0d1c: 7fd17270     bclr #7,@TMR1_TCSR
+ 0d20: 067f         andc #h7f,ccr
+ 0d22: 18ee         sub.b r6l,r6l
+ 0d24: 3ed4         mov.b r6l,@TMR1_TCNT
+ 0d26: 7fd07070     bset #7,@TMR1_TCR
+ 0d2a: fe01         mov.b #h01,r6l
+ 0d2c: 68fe         mov.b r6l,@r7
+*0d2e: 4012         bra h0d42
+*0d30: 1966         sub.w r6,r6
+ 0d32: 6b86f7e8     mov.w r6,@hf7e8
+ 0d36: 0480         orc #h80,ccr
+ 0d38: 7fd07270     bclr #7,@TMR1_TCR
+ 0d3c: 067f         andc #h7f,ccr
+ 0d3e: fe01         mov.b #h01,r6l
+ 0d40: 68fe         mov.b r6l,@r7
+*0d42: 687e         mov.b @r7,r6l
+ 0d44: 0b87         adds #2,r7
+ 0d46: 0b87         adds #2,r7
+ 0d48: 6d75         mov.w @r7+,r5
+ 0d4a: 6d74         mov.w @r7+,r4
+ 0d4c: 6d73         mov.w @r7+,r3
+ 0d4e: 6d72         mov.w @r7+,r2
+ 0d50: 6d71         mov.w @r7+,r1
+ 0d52: 6d70         mov.w @r7+,r0
+ 0d54: 5470         rts
+
+; ==== sub_0d56  called from: 87a2 6b34 67be 66bc 663e 2542 1e64
+ 0d56: 6df0         mov.w r0,@-r7
+ 0d58: 6df1         mov.w r1,@-r7
+ 0d5a: 6df2         mov.w r2,@-r7
+ 0d5c: 6df3         mov.w r3,@-r7
+ 0d5e: 6df4         mov.w r4,@-r7
+ 0d60: 6df5         mov.w r5,@-r7
+ 0d62: 6df6         mov.w r6,@-r7
+ 0d64: 1b87         subs #2,r7
+ 0d66: 18ee         sub.b r6l,r6l
+ 0d68: 68fe         mov.b r6l,@r7
+ 0d6a: 6f760014     mov.w @(h0014,r7),r6
+ 0d6e: 473a         beq h0daa
+ 0d70: 0480         orc #h80,ccr
+ 0d72: 7fd07270     bclr #7,@TMR1_TCR
+ 0d76: 6f760012     mov.w @(h0012,r7),r6
+ 0d7a: 6b86f7e4     mov.w r6,@hf7e4
+ 0d7e: 79060001     mov.w #h0001,r6
+ 0d82: 6b86f7e6     mov.w r6,@hf7e6
+ 0d86: 6f760014     mov.w @(h0014,r7),r6
+ 0d8a: 6b86f7e8     mov.w r6,@hf7e8
+ 0d8e: 6f760002     mov.w @(h0002,r7),r6
+ 0d92: 6b86f7ea     mov.w r6,@hf7ea
+ 0d96: 7fd17270     bclr #7,@TMR1_TCSR
+ 0d9a: 067f         andc #h7f,ccr
+ 0d9c: 18ee         sub.b r6l,r6l
+ 0d9e: 3ed4         mov.b r6l,@TMR1_TCNT
+ 0da0: 7fd07070     bset #7,@TMR1_TCR
+ 0da4: fe01         mov.b #h01,r6l
+ 0da6: 68fe         mov.b r6l,@r7
+ 0da8: 4012         bra h0dbc
+*0daa: 1966         sub.w r6,r6
+ 0dac: 6b86f7e8     mov.w r6,@hf7e8
+ 0db0: 0480         orc #h80,ccr
+ 0db2: 7fd07270     bclr #7,@TMR1_TCR
+ 0db6: 067f         andc #h7f,ccr
+ 0db8: fe01         mov.b #h01,r6l
+ 0dba: 68fe         mov.b r6l,@r7
+*0dbc: 0b87         adds #2,r7
+ 0dbe: 0b87         adds #2,r7
+ 0dc0: 6d75         mov.w @r7+,r5
+ 0dc2: 6d74         mov.w @r7+,r4
+ 0dc4: 6d73         mov.w @r7+,r3
+ 0dc6: 6d72         mov.w @r7+,r2
+ 0dc8: 6d71         mov.w @r7+,r1
+ 0dca: 6d70         mov.w @r7+,r0
+ 0dcc: 5470         rts
+
+; ==== vec_CMI1B  called from: 
+ 0dce: 6df0         mov.w r0,@-r7
+ 0dd0: 6df1         mov.w r1,@-r7
+ 0dd2: 6df2         mov.w r2,@-r7
+ 0dd4: 6df3         mov.w r3,@-r7
+ 0dd6: 6df4         mov.w r4,@-r7
+ 0dd8: 6df5         mov.w r5,@-r7
+ 0dda: 6df6         mov.w r6,@-r7
+ 0ddc: 1b87         subs #2,r7
+ 0dde: 6b06f7e4     mov.w @hf7e4,r6
+ 0de2: 6b05f7e6     mov.w @hf7e6,r5
+ 0de6: 1d56         cmp.w r5,r6
+ 0de8: 4e2e         bgt h0e18
+ 0dea: 6b06f7ea     mov.w @hf7ea,r6
+ 0dee: 5d60         jsr @r6
+ 0df0: 6b06f7e8     mov.w @hf7e8,r6
+ 0df4: aeff         cmp.b #hff,r6l
+ 0df6: b600         subx #h00,r6h
+ 0df8: 4c14         bge h0e0e
+ 0dfa: 6b06f7e8     mov.w @hf7e8,r6
+ 0dfe: 1b06         subs #1,r6
+ 0e00: 6b86f7e8     mov.w r6,@hf7e8
+ 0e04: 0d66         mov.w r6,r6
+ 0e06: 4606         bne h0e0e
+ 0e08: 0480         orc #h80,ccr
+ 0e0a: 7fd07270     bclr #7,@TMR1_TCR
+*0e0e: 79060001     mov.w #h0001,r6
+ 0e12: 6b86f7e6     mov.w r6,@hf7e6
+ 0e16: 4006         bra h0e1e
+*0e18: 0b05         adds #1,r5
+ 0e1a: 6b85f7e6     mov.w r5,@hf7e6
+*0e1e: 0480         orc #h80,ccr
+ 0e20: 7fd17270     bclr #7,@TMR1_TCSR
+ 0e24: 067f         andc #h7f,ccr
+ 0e26: 0b87         adds #2,r7
+ 0e28: 6d76         mov.w @r7+,r6
+ 0e2a: 6d75         mov.w @r7+,r5
+ 0e2c: 6d74         mov.w @r7+,r4
+ 0e2e: 6d73         mov.w @r7+,r3
+ 0e30: 6d72         mov.w @r7+,r2
+ 0e32: 6d71         mov.w @r7+,r1
+ 0e34: 6d70         mov.w @r7+,r0
+ 0e36: 5670         rte
+
+; ==== sub_0e38  called from: 513c
+ 0e38: 6df0         mov.w r0,@-r7
+ 0e3a: 6df1         mov.w r1,@-r7
+ 0e3c: 6df2         mov.w r2,@-r7
+ 0e3e: 6df3         mov.w r3,@-r7
+ 0e40: 6df4         mov.w r4,@-r7
+ 0e42: 6df5         mov.w r5,@-r7
+ 0e44: 6df6         mov.w r6,@-r7
+ 0e46: 6e7e0001     mov.b @(h0001,r7),r6l
+ 0e4a: 3e90         mov.b r6l,@FRT_TIER
+ 0e4c: 6e7e0011     mov.b @(h0011,r7),r6l
+ 0e50: 3e91         mov.b r6l,@FRT_TCSR
+ 0e52: 6f760012     mov.w @(h0012,r7),r6
+ 0e56: 6b86ff92     mov.w r6,@FRCH
+ 0e5a: 7f977240     bclr #4,@FRT_TOCR
+ 0e5e: 6f760014     mov.w @(h0014,r7),r6
+ 0e62: 6b86ff94     mov.w r6,@OCRH
+ 0e66: 7f977040     bset #4,@FRT_TOCR
+ 0e6a: 6f760016     mov.w @(h0016,r7),r6
+ 0e6e: 6b86ff94     mov.w r6,@OCRH
+ 0e72: 6e7e0019     mov.b @(h0019,r7),r6l
+ 0e76: 3e96         mov.b r6l,@FRT_TCR
+ 0e78: 6e7e001b     mov.b @(h001b,r7),r6l
+ 0e7c: 3e97         mov.b r6l,@FRT_TOCR
+ 0e7e: 0b87         adds #2,r7
+ 0e80: 6d75         mov.w @r7+,r5
+ 0e82: 6d74         mov.w @r7+,r4
+ 0e84: 6d73         mov.w @r7+,r3
+ 0e86: 6d72         mov.w @r7+,r2
+ 0e88: 6d71         mov.w @r7+,r1
+ 0e8a: 6d70         mov.w @r7+,r0
+ 0e8c: 5470         rts
+
+; ==== sub_0e8e  called from: 8980 684e
+ 0e8e: 6df0         mov.w r0,@-r7
+ 0e90: 6df1         mov.w r1,@-r7
+ 0e92: 6df2         mov.w r2,@-r7
+ 0e94: 6df3         mov.w r3,@-r7
+ 0e96: 6df4         mov.w r4,@-r7
+ 0e98: 6df5         mov.w r5,@-r7
+ 0e9a: 6df6         mov.w r6,@-r7
+ 0e9c: 1b87         subs #2,r7
+ 0e9e: 18ee         sub.b r6l,r6l
+ 0ea0: 68fe         mov.b r6l,@r7
+ 0ea2: 6f760014     mov.w @(h0014,r7),r6
+ 0ea6: 4748         beq h0ef0
+ 0ea8: 6b06f7f0     mov.w @hf7f0,r6
+ 0eac: 4706         beq h0eb4
+ 0eae: aeff         cmp.b #hff,r6l
+ 0eb0: b600         subx #h00,r6h
+ 0eb2: 463a         bne h0eee
+*0eb4: 0480         orc #h80,ccr
+ 0eb6: 7f907230     bclr #3,@FRT_TIER
+ 0eba: 6f760012     mov.w @(h0012,r7),r6
+ 0ebe: 6b86f7ec     mov.w r6,@hf7ec
+ 0ec2: 79060001     mov.w #h0001,r6
+ 0ec6: 6b86f7ee     mov.w r6,@hf7ee
+ 0eca: 6f760014     mov.w @(h0014,r7),r6
+ 0ece: 6b86f7f0     mov.w r6,@hf7f0
+ 0ed2: 6f760002     mov.w @(h0002,r7),r6
+ 0ed6: 6b86f7f2     mov.w r6,@hf7f2
+ 0eda: 7f917230     bclr #3,@FRT_TCSR
+ 0ede: 067f         andc #h7f,ccr
+ 0ee0: 1966         sub.w r6,r6
+ 0ee2: 6b86ff92     mov.w r6,@FRCH
+ 0ee6: 7f907030     bset #3,@FRT_TIER
+ 0eea: fe01         mov.b #h01,r6l
+ 0eec: 68fe         mov.b r6l,@r7
+*0eee: 4012         bra h0f02
+*0ef0: 1966         sub.w r6,r6
+ 0ef2: 6b86f7f0     mov.w r6,@hf7f0
+ 0ef6: 0480         orc #h80,ccr
+ 0ef8: 7f907230     bclr #3,@FRT_TIER
+ 0efc: 067f         andc #h7f,ccr
+ 0efe: fe01         mov.b #h01,r6l
+ 0f00: 68fe         mov.b r6l,@r7
+*0f02: 687e         mov.b @r7,r6l
+ 0f04: 0b87         adds #2,r7
+ 0f06: 0b87         adds #2,r7
+ 0f08: 6d75         mov.w @r7+,r5
+ 0f0a: 6d74         mov.w @r7+,r4
+ 0f0c: 6d73         mov.w @r7+,r3
+ 0f0e: 6d72         mov.w @r7+,r2
+ 0f10: 6d71         mov.w @r7+,r1
+ 0f12: 6d70         mov.w @r7+,r0
+ 0f14: 5470         rts
+
+; ==== sub_0f16  called from: 
+ 0f16: 6df0         mov.w r0,@-r7
+ 0f18: 6df1         mov.w r1,@-r7
+ 0f1a: 6df2         mov.w r2,@-r7
+ 0f1c: 6df3         mov.w r3,@-r7
+ 0f1e: 6df4         mov.w r4,@-r7
+ 0f20: 6df5         mov.w r5,@-r7
+ 0f22: 6df6         mov.w r6,@-r7
+ 0f24: 1b87         subs #2,r7
+ 0f26: 18ee         sub.b r6l,r6l
+ 0f28: 68fe         mov.b r6l,@r7
+ 0f2a: 6f760014     mov.w @(h0014,r7),r6
+ 0f2e: 473e         beq h0f6e
+ 0f30: 0480         orc #h80,ccr
+ 0f32: 7f907230     bclr #3,@FRT_TIER
+ 0f36: 067f         andc #h7f,ccr
+ 0f38: 6f760012     mov.w @(h0012,r7),r6
+ 0f3c: 6b86f7ec     mov.w r6,@hf7ec
+ 0f40: 79060001     mov.w #h0001,r6
+ 0f44: 6b86f7ee     mov.w r6,@hf7ee
+ 0f48: 6f760014     mov.w @(h0014,r7),r6
+ 0f4c: 6b86f7f0     mov.w r6,@hf7f0
+ 0f50: 6f760002     mov.w @(h0002,r7),r6
+ 0f54: 6b86f7f2     mov.w r6,@hf7f2
+ 0f58: 7f917230     bclr #3,@FRT_TCSR
+ 0f5c: 067f         andc #h7f,ccr
+ 0f5e: 1966         sub.w r6,r6
+ 0f60: 6b86ff92     mov.w r6,@FRCH
+ 0f64: 7f907030     bset #3,@FRT_TIER
+ 0f68: fe01         mov.b #h01,r6l
+ 0f6a: 68fe         mov.b r6l,@r7
+ 0f6c: 4012         bra h0f80
+*0f6e: 1966         sub.w r6,r6
+ 0f70: 6b86f7f0     mov.w r6,@hf7f0
+ 0f74: 0480         orc #h80,ccr
+ 0f76: 7f907230     bclr #3,@FRT_TIER
+ 0f7a: 067f         andc #h7f,ccr
+ 0f7c: fe01         mov.b #h01,r6l
+ 0f7e: 68fe         mov.b r6l,@r7
+*0f80: 0b87         adds #2,r7
+ 0f82: 0b87         adds #2,r7
+ 0f84: 6d75         mov.w @r7+,r5
+ 0f86: 6d74         mov.w @r7+,r4
+ 0f88: 6d73         mov.w @r7+,r3
+ 0f8a: 6d72         mov.w @r7+,r2
+ 0f8c: 6d71         mov.w @r7+,r1
+ 0f8e: 6d70         mov.w @r7+,r0
+ 0f90: 5470         rts
+
+; ==== vec_OCIA  called from: 
+ 0f92: 6df0         mov.w r0,@-r7
+ 0f94: 6df1         mov.w r1,@-r7
+ 0f96: 6df2         mov.w r2,@-r7
+ 0f98: 6df3         mov.w r3,@-r7
+ 0f9a: 6df4         mov.w r4,@-r7
+ 0f9c: 6df5         mov.w r5,@-r7
+ 0f9e: 6df6         mov.w r6,@-r7
+ 0fa0: 1b87         subs #2,r7
+ 0fa2: 6b06f7ec     mov.w @hf7ec,r6
+ 0fa6: 6b05f7ee     mov.w @hf7ee,r5
+ 0faa: 1d56         cmp.w r5,r6
+ 0fac: 4e2e         bgt h0fdc
+ 0fae: 6b06f7f2     mov.w @hf7f2,r6
+ 0fb2: 5d60         jsr @r6
+ 0fb4: 6b06f7f0     mov.w @hf7f0,r6
+ 0fb8: aeff         cmp.b #hff,r6l
+ 0fba: b600         subx #h00,r6h
+ 0fbc: 4c14         bge h0fd2
+ 0fbe: 6b06f7f0     mov.w @hf7f0,r6
+ 0fc2: 1b06         subs #1,r6
+ 0fc4: 6b86f7f0     mov.w r6,@hf7f0
+ 0fc8: 0d66         mov.w r6,r6
+ 0fca: 4606         bne h0fd2
+ 0fcc: 0480         orc #h80,ccr
+ 0fce: 7f907230     bclr #3,@FRT_TIER
+*0fd2: 79060001     mov.w #h0001,r6
+ 0fd6: 6b86f7ee     mov.w r6,@hf7ee
+ 0fda: 4006         bra h0fe2
+*0fdc: 0b05         adds #1,r5
+ 0fde: 6b85f7ee     mov.w r5,@hf7ee
+*0fe2: 0480         orc #h80,ccr
+ 0fe4: 7f917230     bclr #3,@FRT_TCSR
+ 0fe8: 067f         andc #h7f,ccr
+ 0fea: 0b87         adds #2,r7
+ 0fec: 6d76         mov.w @r7+,r6
+ 0fee: 6d75         mov.w @r7+,r5
+ 0ff0: 6d74         mov.w @r7+,r4
+ 0ff2: 6d73         mov.w @r7+,r3
+ 0ff4: 6d72         mov.w @r7+,r2
+ 0ff6: 6d71         mov.w @r7+,r1
+ 0ff8: 6d70         mov.w @r7+,r0
+ 0ffa: 5670         rte
+
+; ==== sub_0ffc  called from: 1c84
+ 0ffc: 6df0         mov.w r0,@-r7
+ 0ffe: 6df1         mov.w r1,@-r7
+ 1000: 6df2         mov.w r2,@-r7
+ 1002: 6df3         mov.w r3,@-r7
+ 1004: 6df4         mov.w r4,@-r7
+ 1006: 6df5         mov.w r5,@-r7
+ 1008: 1b87         subs #2,r7
+ 100a: 6a0ef815     mov.b @hf815,r6l
+ 100e: 6a0df818     mov.b @hf818,r5l
+ 1012: 1cde         cmp.b r5l,r6l
+ 1014: 4306         bls h101c
+ 1016: 18de         sub.b r5l,r6l
+ 1018: 68fe         mov.b r6l,@r7
+ 101a: 4008         bra h1024
+*101c: 18ed         sub.b r6l,r5l
+ 101e: fe20         mov.b #h20,r6l
+ 1020: 18de         sub.b r5l,r6l
+ 1022: 68fe         mov.b r6l,@r7
+*1024: 0cee         mov.b r6l,r6l
+ 1026: 4604         bne h102c
+ 1028: fe20         mov.b #h20,r6l
+ 102a: 68fe         mov.b r6l,@r7
+*102c: 687e         mov.b @r7,r6l
+ 102e: ae02         cmp.b #h02,r6l
+ 1030: 4506         bcs h1038
+ 1032: 8efe         add.b #hfe,r6l
+ 1034: 68fe         mov.b r6l,@r7
+ 1036: 4004         bra h103c
+*1038: 18ee         sub.b r6l,r6l
+ 103a: 68fe         mov.b r6l,@r7
+*103c: 0b87         adds #2,r7
+ 103e: 6d75         mov.w @r7+,r5
+ 1040: 6d74         mov.w @r7+,r4
+ 1042: 6d73         mov.w @r7+,r3
+ 1044: 6d72         mov.w @r7+,r2
+ 1046: 6d71         mov.w @r7+,r1
+ 1048: 6d70         mov.w @r7+,r0
+ 104a: 5470         rts
+
+; ==== sub_104c  called from: 1096 566e 5688 56ac 56d0 56f4 5718 5738 5778 57b8 57f2 5828 585e 589e 58d4 5914 5954 5994 59d4 5a14 5a54 5a94 5aca 5b00 5b36 5bb8 3f28
+ 104c: 6df0         mov.w r0,@-r7
+ 104e: 6df1         mov.w r1,@-r7
+ 1050: 6df2         mov.w r2,@-r7
+ 1052: 6df3         mov.w r3,@-r7
+ 1054: 6df4         mov.w r4,@-r7
+ 1056: 6df5         mov.w r5,@-r7
+ 1058: 1b87         subs #2,r7
+ 105a: feff         mov.b #hff,r6l
+ 105c: 68fe         mov.b r6l,@r7
+ 105e: 6a0ef862     mov.b @hf862,r6l
+ 1062: 6a0df863     mov.b @hf863,r5l
+ 1066: 1cde         cmp.b r5l,r6l
+ 1068: 4704         beq h106e
+ 106a: 18ee         sub.b r6l,r6l
+ 106c: 68fe         mov.b r6l,@r7
+*106e: 687e         mov.b @r7,r6l
+ 1070: 0b87         adds #2,r7
+ 1072: 6d75         mov.w @r7+,r5
+ 1074: 6d74         mov.w @r7+,r4
+ 1076: 6d73         mov.w @r7+,r3
+ 1078: 6d72         mov.w @r7+,r2
+ 107a: 6d71         mov.w @r7+,r1
+ 107c: 6d70         mov.w @r7+,r0
+ 107e: 5470         rts
+
+; ==== sub_1080  called from: 51a8 51e4 5220 525c 5298 52d4 5310 5348 5380 53b8 53e4 5410 5458 54a0 54e8 5530 5578 55c0 5608 5650 567c 5696 56ba 56de 5702 5726 5746 5786 57c6 5800 5836 586c 58ac 58e2 5922 5962 59a2 59e2 5a22 5a62 5aa2 5ad8 5b0e 5b44 5bc6 3f3a
+ 1080: 6df0         mov.w r0,@-r7
+ 1082: 6df1         mov.w r1,@-r7
+ 1084: 6df2         mov.w r2,@-r7
+ 1086: 6df3         mov.w r3,@-r7
+ 1088: 6df4         mov.w r4,@-r7
+ 108a: 6df5         mov.w r5,@-r7
+ 108c: 6df6         mov.w r6,@-r7
+ 108e: 1b87         subs #2,r7
+ 1090: 1b87         subs #2,r7
+ 1092: 18ee         sub.b r6l,r6l
+ 1094: 68fe         mov.b r6l,@r7
+ 1096: 5e00104c     jsr @h104c
+ 109a: 6efe0001     mov.b r6l,@(h0001,r7)
+ 109e: 0cee         mov.b r6l,r6l
+ 10a0: 4704         beq h10a6
+ 10a2: 5a001168     jmp @h1168
+*10a6: 6a0ef862     mov.b @hf862,r6l
+ 10aa: 1866         sub.b r6h,r6h
+ 10ac: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 10b0: 6efd0001     mov.b r5l,@(h0001,r7)
+*10b4: 687e         mov.b @r7,r6l
+ 10b6: 6e7d0001     mov.b @(h0001,r7),r5l
+ 10ba: 1cde         cmp.b r5l,r6l
+ 10bc: 443a         bcc h10f8
+ 10be: 6a0ef862     mov.b @hf862,r6l
+ 10c2: 6a0df863     mov.b @hf863,r5l
+ 10c6: 1cde         cmp.b r5l,r6l
+ 10c8: 472e         beq h10f8
+ 10ca: 0a0e         inc r6l
+ 10cc: 6a8ef862     mov.b r6l,@hf862
+ 10d0: ae20         cmp.b #h20,r6l
+ 10d2: 4606         bne h10da
+ 10d4: 18ee         sub.b r6l,r6l
+ 10d6: 6a8ef862     mov.b r6l,@hf862
+*10da: 6f760004     mov.w @(h0004,r7),r6
+ 10de: 687d         mov.b @r7,r5l
+ 10e0: 08de         add.b r5l,r6l
+ 10e2: 9600         addx #h00,r6h
+ 10e4: 6a0df862     mov.b @hf862,r5l
+ 10e8: 1855         sub.b r5h,r5h
+ 10ea: 6e5cf83b     mov.b @(hf83b,r5),r4l
+ 10ee: 68ec         mov.b r4l,@r6
+ 10f0: 687e         mov.b @r7,r6l
+ 10f2: 0a0e         inc r6l
+ 10f4: 68fe         mov.b r6l,@r7
+ 10f6: 40bc         bra h10b4
+*10f8: 6a0ef862     mov.b @hf862,r6l
+ 10fc: 0a0e         inc r6l
+ 10fe: 6a8ef862     mov.b r6l,@hf862
+ 1102: ae20         cmp.b #h20,r6l
+ 1104: 4606         bne h110c
+ 1106: 18ee         sub.b r6l,r6l
+ 1108: 6a8ef862     mov.b r6l,@hf862
+*110c: fe01         mov.b #h01,r6l
+ 110e: 68fe         mov.b r6l,@r7
+ 1110: 18ee         sub.b r6l,r6l
+ 1112: 6efe0002     mov.b r6l,@(h0002,r7)
+*1116: 687e         mov.b @r7,r6l
+ 1118: 6e7d0001     mov.b @(h0001,r7),r5l
+ 111c: 1cde         cmp.b r5l,r6l
+ 111e: 4246         bhi h1166
+ 1120: 6e7e0002     mov.b @(h0002,r7),r6l
+ 1124: 1866         sub.b r6h,r6h
+ 1126: 0966         add.w r6,r6
+ 1128: 6f750004     mov.w @(h0004,r7),r5
+ 112c: 0956         add.w r5,r6
+ 112e: 687c         mov.b @r7,r4l
+ 1130: 08cd         add.b r4l,r5l
+ 1132: 9500         addx #h00,r5h
+ 1134: 6e5dffff     mov.b @(hffff,r5),r5l
+ 1138: 1855         sub.b r5h,r5h
+ 113a: 0cd5         mov.b r5l,r5h
+ 113c: 18dd         sub.b r5l,r5l
+ 113e: 6f740004     mov.w @(h0004,r7),r4
+ 1142: 687b         mov.b @r7,r3l
+ 1144: 08bc         add.b r3l,r4l
+ 1146: 9400         addx #h00,r4h
+ 1148: 684c         mov.b @r4,r4l
+ 114a: 1844         sub.b r4h,r4h
+ 114c: 14cd         or r4l,r5l
+ 114e: 1445         or r4h,r5h
+ 1150: 6fe5000c     mov.w r5,@(h000c,r6)
+ 1154: 687e         mov.b @r7,r6l
+ 1156: 8e02         add.b #h02,r6l
+ 1158: 68fe         mov.b r6l,@r7
+ 115a: 6e7e0002     mov.b @(h0002,r7),r6l
+ 115e: 0a0e         inc r6l
+ 1160: 6efe0002     mov.b r6l,@(h0002,r7)
+ 1164: 40b0         bra h1116
+*1166: 4042         bra h11aa
+*1168: 18ee         sub.b r6l,r6l
+ 116a: 68fe         mov.b r6l,@r7
+*116c: 687e         mov.b @r7,r6l
+ 116e: ae0a         cmp.b #h0a,r6l
+ 1170: 4216         bhi h1188
+ 1172: 6f760004     mov.w @(h0004,r7),r6
+ 1176: 687d         mov.b @r7,r5l
+ 1178: 08de         add.b r5l,r6l
+ 117a: 9600         addx #h00,r6h
+ 117c: 18dd         sub.b r5l,r5l
+ 117e: 68ed         mov.b r5l,@r6
+ 1180: 687e         mov.b @r7,r6l
+ 1182: 0a0e         inc r6l
+ 1184: 68fe         mov.b r6l,@r7
+ 1186: 40e4         bra h116c
+*1188: 18ee         sub.b r6l,r6l
+ 118a: 68fe         mov.b r6l,@r7
+*118c: 687e         mov.b @r7,r6l
+ 118e: ae05         cmp.b #h05,r6l
+ 1190: 4218         bhi h11aa
+ 1192: 1866         sub.b r6h,r6h
+ 1194: 0966         add.w r6,r6
+ 1196: 6f750004     mov.w @(h0004,r7),r5
+ 119a: 0956         add.w r5,r6
+ 119c: 1955         sub.w r5,r5
+ 119e: 6fe5000c     mov.w r5,@(h000c,r6)
+ 11a2: 687e         mov.b @r7,r6l
+ 11a4: 0a0e         inc r6l
+ 11a6: 68fe         mov.b r6l,@r7
+ 11a8: 40e2         bra h118c
+*11aa: 6e7e0001     mov.b @(h0001,r7),r6l
+ 11ae: 0b87         adds #2,r7
+ 11b0: 0b87         adds #2,r7
+ 11b2: 0b87         adds #2,r7
+ 11b4: 6d75         mov.w @r7+,r5
+ 11b6: 6d74         mov.w @r7+,r4
+ 11b8: 6d73         mov.w @r7+,r3
+ 11ba: 6d72         mov.w @r7+,r2
+ 11bc: 6d71         mov.w @r7+,r1
+ 11be: 6d70         mov.w @r7+,r0
+ 11c0: 5470         rts
+
+; ==== sub_11c2  called from: 8d5c 8a82 8ac2 8afe 8a26 8a3c 89ec 88d8 8940 5eca 81b4 81c2 7bbe 6f42 6f76 6eec 6dba 6a8a 3e7c 3efc 3e34 6996 675c 6818 68b0 62c8 5094 5bb0 23ae 2304 4598 1e16 1e2c 2ac4 2a1a 2970 28c6 460e 2c68 2c9c 2c18 2bd2 2b5a 27d4 26d2
+ 11c2: 6df0         mov.w r0,@-r7
+ 11c4: 6df1         mov.w r1,@-r7
+ 11c6: 6df2         mov.w r2,@-r7
+ 11c8: 6df3         mov.w r3,@-r7
+ 11ca: 6df4         mov.w r4,@-r7
+ 11cc: 6df5         mov.w r5,@-r7
+ 11ce: 6df6         mov.w r6,@-r7
+ 11d0: 1b87         subs #2,r7
+ 11d2: 1b87         subs #2,r7
+ 11d4: 6e7e0004     mov.b @(h0004,r7),r6l
+ 11d8: 6efe0001     mov.b r6l,@(h0001,r7)
+ 11dc: 6e7e0005     mov.b @(h0005,r7),r6l
+ 11e0: 6efe0002     mov.b r6l,@(h0002,r7)
+ 11e4: 0d76         mov.w r7,r6
+ 11e6: 0b06         adds #1,r6
+ 11e8: 6df6         mov.w r6,@-r7
+ 11ea: fe02         mov.b #h02,r6l
+ 11ec: 5e001c3a     jsr @h1c3a
+ 11f0: 0b87         adds #2,r7
+ 11f2: 68fe         mov.b r6l,@r7
+ 11f4: 0b87         adds #2,r7
+ 11f6: 0b87         adds #2,r7
+ 11f8: 0b87         adds #2,r7
+ 11fa: 6d75         mov.w @r7+,r5
+ 11fc: 6d74         mov.w @r7+,r4
+ 11fe: 6d73         mov.w @r7+,r3
+ 1200: 6d72         mov.w @r7+,r2
+ 1202: 6d71         mov.w @r7+,r1
+ 1204: 6d70         mov.w @r7+,r0
+ 1206: 5470         rts
+
+; ==== sub_1208  called from: 3f20
+ 1208: 6df0         mov.w r0,@-r7
+ 120a: 6df1         mov.w r1,@-r7
+ 120c: 6df2         mov.w r2,@-r7
+ 120e: 6df3         mov.w r3,@-r7
+ 1210: 6df4         mov.w r4,@-r7
+ 1212: 6df5         mov.w r5,@-r7
+ 1214: 6df6         mov.w r6,@-r7
+ 1216: 0480         orc #h80,ccr
+ 1218: 6e7e0001     mov.b @(h0001,r7),r6l
+ 121c: 6a8ef85f     mov.b r6l,@hf85f
+ 1220: 18ee         sub.b r6l,r6l
+ 1222: 6a8ef85e     mov.b r6l,@hf85e
+ 1226: fe02         mov.b #h02,r6l
+ 1228: 3ed8         mov.b r6l,@SMR0
+ 122a: fe01         mov.b #h01,r6l
+ 122c: 3ed9         mov.b r6l,@BRR0
+ 122e: 2edc         mov.b @SSR0,r6l
+ 1230: eef8         and #hf8,r6l
+ 1232: 470a         beq h123e
+ 1234: 2edd         mov.b @RDR0,r6l
+ 1236: 6efe0001     mov.b r6l,@(h0001,r7)
+ 123a: fe87         mov.b #h87,r6l
+ 123c: 3edc         mov.b r6l,@SSR0
+*123e: 18ee         sub.b r6l,r6l
+ 1240: 6a8ef85b     mov.b r6l,@hf85b
+ 1244: 6a8ef817     mov.b r6l,@hf817
+ 1248: 6a8ef862     mov.b r6l,@hf862
+ 124c: 6a8ef863     mov.b r6l,@hf863
+ 1250: 6a8ef815     mov.b r6l,@hf815
+ 1254: 6a8ef818     mov.b r6l,@hf818
+ 1258: feff         mov.b #hff,r6l
+ 125a: 6a8ef83a     mov.b r6l,@hf83a
+ 125e: fefa         mov.b #hfa,r6l
+ 1260: 6a8ef861     mov.b r6l,@hf861
+ 1264: 6a0ef85f     mov.b @hf85f,r6l
+ 1268: ae20         cmp.b #h20,r6l
+ 126a: 4614         bne h1280
+ 126c: 2eb3         mov.b @P2DR,r6l
+ 126e: ee3f         and #h3f,r6l
+ 1270: ce40         or #h40,r6l
+ 1272: 3eb3         mov.b r6l,@P2DR
+ 1274: 18ee         sub.b r6l,r6l
+ 1276: 6a8ef814     mov.b r6l,@hf814
+ 127a: 6a8ef860     mov.b r6l,@hf860
+ 127e: 4010         bra h1290
+*1280: 2eb3         mov.b @P2DR,r6l
+ 1282: ee3f         and #h3f,r6l
+ 1284: 3eb3         mov.b r6l,@P2DR
+ 1286: fe01         mov.b #h01,r6l
+ 1288: 6a8ef814     mov.b r6l,@hf814
+ 128c: 6a8ef860     mov.b r6l,@hf860
+*1290: fef0         mov.b #hf0,r6l
+ 1292: 3eda         mov.b r6l,@SCR0
+ 1294: 067f         andc #h7f,ccr
+ 1296: 0b87         adds #2,r7
+ 1298: 6d75         mov.w @r7+,r5
+ 129a: 6d74         mov.w @r7+,r4
+ 129c: 6d73         mov.w @r7+,r3
+ 129e: 6d72         mov.w @r7+,r2
+ 12a0: 6d71         mov.w @r7+,r1
+ 12a2: 6d70         mov.w @r7+,r0
+ 12a4: 5470         rts
+
+; ==== sub_12a6  called from: 
+ 12a6: 6df0         mov.w r0,@-r7
+ 12a8: 6df1         mov.w r1,@-r7
+ 12aa: 6df2         mov.w r2,@-r7
+ 12ac: 6df3         mov.w r3,@-r7
+ 12ae: 6df4         mov.w r4,@-r7
+ 12b0: 6df5         mov.w r5,@-r7
+ 12b2: 6a0ef85c     mov.b @hf85c,r6l
+ 12b6: 6d75         mov.w @r7+,r5
+ 12b8: 6d74         mov.w @r7+,r4
+ 12ba: 6d73         mov.w @r7+,r3
+ 12bc: 6d72         mov.w @r7+,r2
+ 12be: 6d71         mov.w @r7+,r1
+ 12c0: 6d70         mov.w @r7+,r0
+ 12c2: 5470         rts
+
+; ==== vec_TXI0  called from: 
+ 12c4: 6df0         mov.w r0,@-r7
+ 12c6: 6df1         mov.w r1,@-r7
+ 12c8: 6df2         mov.w r2,@-r7
+ 12ca: 6df3         mov.w r3,@-r7
+ 12cc: 6df4         mov.w r4,@-r7
+ 12ce: 6df5         mov.w r5,@-r7
+ 12d0: 6df6         mov.w r6,@-r7
+ 12d2: 1b87         subs #2,r7
+ 12d4: 18ee         sub.b r6l,r6l
+ 12d6: 68fe         mov.b r6l,@r7
+ 12d8: 7fda7270     bclr #7,@SCR0
+ 12dc: 6a0ef814     mov.b @hf814,r6l
+ 12e0: 4604         bne h12e6
+ 12e2: 5a0013d8     jmp @h13d8
+*12e6: 2eb3         mov.b @P2DR,r6l
+ 12e8: ee3f         and #h3f,r6l
+ 12ea: 3eb3         mov.b r6l,@P2DR
+ 12ec: 7fda7040     bset #4,@SCR0
+ 12f0: 6a0ef860     mov.b @hf860,r6l
+ 12f4: 1a0e         dec r6l
+ 12f6: 6a8ef860     mov.b r6l,@hf860
+ 12fa: 0cee         mov.b r6l,r6l
+ 12fc: 4704         beq h1302
+ 12fe: 5a0013cc     jmp @h13cc
+*1302: 18ee         sub.b r6l,r6l
+ 1304: 6a8ef814     mov.b r6l,@hf814
+ 1308: 6a0ef861     mov.b @hf861,r6l
+ 130c: aef0         cmp.b #hf0,r6l
+ 130e: 4612         bne h1322
+ 1310: 6a0ef817     mov.b @hf817,r6l
+ 1314: 6a8ef815     mov.b r6l,@hf815
+ 1318: fefc         mov.b #hfc,r6l
+ 131a: 6a8ef861     mov.b r6l,@hf861
+ 131e: 5a0013b8     jmp @h13b8
+*1322: aefe         cmp.b #hfe,r6l
+ 1324: 460a         bne h1330
+ 1326: fefa         mov.b #hfa,r6l
+ 1328: 6a8ef861     mov.b r6l,@hf861
+ 132c: 5a0013b8     jmp @h13b8
+*1330: aef3         cmp.b #hf3,r6l
+ 1332: 4624         bne h1358
+ 1334: 6a0ef864     mov.b @hf864,r6l
+ 1338: 0a0e         inc r6l
+ 133a: 6a8ef864     mov.b r6l,@hf864
+ 133e: ae0a         cmp.b #h0a,r6l
+ 1340: 430e         bls h1350
+ 1342: fefa         mov.b #hfa,r6l
+ 1344: 6a8ef861     mov.b r6l,@hf861
+ 1348: fe01         mov.b #h01,r6l
+ 134a: 6a8ef864     mov.b r6l,@hf864
+ 134e: 4006         bra h1356
+*1350: fefc         mov.b #hfc,r6l
+ 1352: 6a8ef861     mov.b r6l,@hf861
+*1356: 4060         bra h13b8
+*1358: aefb         cmp.b #hfb,r6l
+ 135a: 4642         bne h139e
+ 135c: 6a0ef85e     mov.b @hf85e,r6l
+ 1360: ae5f         cmp.b #h5f,r6l
+ 1362: 431a         bls h137e
+ 1364: fefe         mov.b #hfe,r6l
+ 1366: 6a8ef861     mov.b r6l,@hf861
+ 136a: 18ee         sub.b r6l,r6l
+ 136c: 6a8ef85e     mov.b r6l,@hf85e
+ 1370: fe01         mov.b #h01,r6l
+ 1372: 6a8ef864     mov.b r6l,@hf864
+ 1376: 18ee         sub.b r6l,r6l
+ 1378: 6a8ef816     mov.b r6l,@hf816
+ 137c: 401e         bra h139c
+*137e: 0cee         mov.b r6l,r6l
+ 1380: 461a         bne h139c
+ 1382: feff         mov.b #hff,r6l
+ 1384: 6a8ef85c     mov.b r6l,@hf85c
+ 1388: fefa         mov.b #hfa,r6l
+ 138a: 6a8ef861     mov.b r6l,@hf861
+ 138e: 18ee         sub.b r6l,r6l
+ 1390: 6a8ef85e     mov.b r6l,@hf85e
+ 1394: 6a8ef816     mov.b r6l,@hf816
+ 1398: 6a8ef817     mov.b r6l,@hf817
+*139c: 401a         bra h13b8
+*139e: feff         mov.b #hff,r6l
+ 13a0: 6a8ef85c     mov.b r6l,@hf85c
+ 13a4: fefa         mov.b #hfa,r6l
+ 13a6: 6a8ef861     mov.b r6l,@hf861
+ 13aa: 18ee         sub.b r6l,r6l
+ 13ac: 6a8ef85e     mov.b r6l,@hf85e
+ 13b0: 6a8ef816     mov.b r6l,@hf816
+ 13b4: 6a8ef817     mov.b r6l,@hf817
+*13b8: feff         mov.b #hff,r6l
+ 13ba: 6a8ef83a     mov.b r6l,@hf83a
+ 13be: 6a0ef863     mov.b @hf863,r6l
+ 13c2: 6a8ef85b     mov.b r6l,@hf85b
+ 13c6: 18ee         sub.b r6l,r6l
+ 13c8: 6a8ef85d     mov.b r6l,@hf85d
+*13cc: 687e         mov.b @r7,r6l
+ 13ce: 3edb         mov.b r6l,@TDR0
+ 13d0: 7fda7070     bset #7,@SCR0
+ 13d4: 5a0016c8     jmp @h16c8
+*13d8: 6a0ef860     mov.b @hf860,r6l
+ 13dc: 4620         bne h13fe
+ 13de: 7fda7240     bclr #4,@SCR0
+ 13e2: 18ee         sub.b r6l,r6l
+ 13e4: 6a8ef819     mov.b r6l,@hf819
+ 13e8: 6a0ef860     mov.b @hf860,r6l
+ 13ec: 0a0e         inc r6l
+ 13ee: 6a8ef860     mov.b r6l,@hf860
+ 13f2: 687e         mov.b @r7,r6l
+ 13f4: 3edb         mov.b r6l,@TDR0
+ 13f6: 7fda7070     bset #7,@SCR0
+ 13fa: 5a0016c8     jmp @h16c8
+*13fe: ae02         cmp.b #h02,r6l
+ 1400: 4204         bhi h1406
+ 1402: 5a0015c8     jmp @h15c8
+*1406: ae03         cmp.b #h03,r6l
+ 1408: 4304         bls h140e
+ 140a: 5a0015c8     jmp @h15c8
+*140e: 2eb3         mov.b @P2DR,r6l
+ 1410: ee3f         and #h3f,r6l
+ 1412: ce40         or #h40,r6l
+ 1414: 3eb3         mov.b r6l,@P2DR
+ 1416: 6a0ef861     mov.b @hf861,r6l
+ 141a: aefe         cmp.b #hfe,r6l
+ 141c: 4662         bne h1480
+ 141e: 6a0ef816     mov.b @hf816,r6l
+ 1422: 1866         sub.b r6h,r6h
+ 1424: 6e6df81a     mov.b @(hf81a,r6),r5l
+ 1428: 68fd         mov.b r5l,@r7
+ 142a: 6a0ef816     mov.b @hf816,r6l
+ 142e: 6e6df81a     mov.b @(hf81a,r6),r5l
+ 1432: 6a8df85c     mov.b r5l,@hf85c
+ 1436: 0ced         mov.b r6l,r5l
+ 1438: 1855         sub.b r5h,r5h
+ 143a: 6e5ef81a     mov.b @(hf81a,r5),r6l
+ 143e: 4618         bne h1458
+ 1440: fefe         mov.b #hfe,r6l
+ 1442: 68fe         mov.b r6l,@r7
+ 1444: fefc         mov.b #hfc,r6l
+ 1446: 6a8ef861     mov.b r6l,@hf861
+ 144a: 18ee         sub.b r6l,r6l
+ 144c: 6a8ef860     mov.b r6l,@hf860
+ 1450: fe01         mov.b #h01,r6l
+ 1452: 6a8ef864     mov.b r6l,@hf864
+ 1456: 4024         bra h147c
+*1458: 6a0ef819     mov.b @hf819,r6l
+ 145c: 4614         bne h1472
+ 145e: 6a0ef860     mov.b @hf860,r6l
+ 1462: 1a0e         dec r6l
+ 1464: 6a8ef860     mov.b r6l,@hf860
+ 1468: 6a0ef816     mov.b @hf816,r6l
+ 146c: 0a0e         inc r6l
+ 146e: 6a8ef816     mov.b r6l,@hf816
+*1472: 6a0ef819     mov.b @hf819,r6l
+ 1476: 0a0e         inc r6l
+ 1478: 6a8ef819     mov.b r6l,@hf819
+*147c: 5a0015b2     jmp @h15b2
+*1480: aefb         cmp.b #hfb,r6l
+ 1482: 465c         bne h14e0
+ 1484: 6a0ef819     mov.b @hf819,r6l
+ 1488: 4610         bne h149a
+ 148a: 6a0ef860     mov.b @hf860,r6l
+ 148e: 1a0e         dec r6l
+ 1490: 6a8ef860     mov.b r6l,@hf860
+ 1494: fefb         mov.b #hfb,r6l
+ 1496: 68fe         mov.b r6l,@r7
+ 1498: 4038         bra h14d2
+*149a: 6a0ef816     mov.b @hf816,r6l
+ 149e: 1866         sub.b r6h,r6h
+ 14a0: 6e6df81a     mov.b @(hf81a,r6),r5l
+ 14a4: 461c         bne h14c2
+ 14a6: 6a0ef85e     mov.b @hf85e,r6l
+ 14aa: 8e21         add.b #h21,r6l
+ 14ac: 68fe         mov.b r6l,@r7
+ 14ae: 6a0ef85e     mov.b @hf85e,r6l
+ 14b2: 0a0e         inc r6l
+ 14b4: 6a8ef85e     mov.b r6l,@hf85e
+ 14b8: ae5f         cmp.b #h5f,r6l
+ 14ba: 4304         bls h14c0
+ 14bc: fefd         mov.b #hfd,r6l
+ 14be: 68fe         mov.b r6l,@r7
+*14c0: 4010         bra h14d2
+*14c2: 0ced         mov.b r6l,r5l
+ 14c4: 1855         sub.b r5h,r5h
+ 14c6: 6e56f81a     mov.b @(hf81a,r5),r6h
+ 14ca: 68f6         mov.b r6h,@r7
+ 14cc: 0a0e         inc r6l
+ 14ce: 6a8ef816     mov.b r6l,@hf816
+*14d2: 6a0ef819     mov.b @hf819,r6l
+ 14d6: 0a0e         inc r6l
+ 14d8: 6a8ef819     mov.b r6l,@hf819
+ 14dc: 5a0015b2     jmp @h15b2
+*14e0: aefd         cmp.b #hfd,r6l
+ 14e2: 4704         beq h14e8
+ 14e4: aef5         cmp.b #hf5,r6l
+ 14e6: 460a         bne h14f2
+*14e8: 6a0ef85f     mov.b @hf85f,r6l
+ 14ec: 68fe         mov.b r6l,@r7
+ 14ee: 5a0015b2     jmp @h15b2
+*14f2: aefa         cmp.b #hfa,r6l
+ 14f4: 4608         bne h14fe
+ 14f6: fefa         mov.b #hfa,r6l
+ 14f8: 68fe         mov.b r6l,@r7
+ 14fa: 5a0015b2     jmp @h15b2
+*14fe: aefc         cmp.b #hfc,r6l
+ 1500: 460a         bne h150c
+ 1502: 6a0ef85e     mov.b @hf85e,r6l
+ 1506: 68fe         mov.b r6l,@r7
+ 1508: 5a0015b2     jmp @h15b2
+*150c: aef1         cmp.b #hf1,r6l
+ 150e: 4704         beq h1514
+ 1510: 5a0015aa     jmp @h15aa
+*1514: 6a0ef860     mov.b @hf860,r6l
+ 1518: 1a0e         dec r6l
+ 151a: 6a8ef860     mov.b r6l,@hf860
+ 151e: 6a0ef819     mov.b @hf819,r6l
+ 1522: 4620         bne h1544
+ 1524: fef1         mov.b #hf1,r6l
+ 1526: 68fe         mov.b r6l,@r7
+ 1528: 6a0ef815     mov.b @hf815,r6l
+ 152c: 1866         sub.b r6h,r6h
+ 152e: 6e6df7f4     mov.b @(hf7f4,r6),r5l
+ 1532: 8d02         add.b #h02,r5l
+ 1534: 6a8df816     mov.b r5l,@hf816
+ 1538: 6a8ef817     mov.b r6l,@hf817
+ 153c: 18ee         sub.b r6l,r6l
+ 153e: 6a8ef85d     mov.b r6l,@hf85d
+ 1542: 4050         bra h1594
+*1544: 6a0ef816     mov.b @hf816,r6l
+ 1548: 4734         beq h157e
+ 154a: 6a0ef817     mov.b @hf817,r6l
+ 154e: 1866         sub.b r6h,r6h
+ 1550: 6e6df7f4     mov.b @(hf7f4,r6),r5l
+ 1554: 6a0ef85d     mov.b @hf85d,r6l
+ 1558: 08ed         add.b r6l,r5l
+ 155a: 6a8df85d     mov.b r5l,@hf85d
+ 155e: 6a0ef817     mov.b @hf817,r6l
+ 1562: 6e6df7f4     mov.b @(hf7f4,r6),r5l
+ 1566: 68fd         mov.b r5l,@r7
+ 1568: 6a0ef817     mov.b @hf817,r6l
+ 156c: 0a0e         inc r6l
+ 156e: 6a8ef817     mov.b r6l,@hf817
+ 1572: ae20         cmp.b #h20,r6l
+ 1574: 4506         bcs h157c
+ 1576: 18ee         sub.b r6l,r6l
+ 1578: 6a8ef817     mov.b r6l,@hf817
+*157c: 4016         bra h1594
+*157e: 6a0ef85d     mov.b @hf85d,r6l
+ 1582: 1866         sub.b r6h,r6h
+ 1584: 18dd         sub.b r5l,r5l
+ 1586: 18ed         sub.b r6l,r5l
+ 1588: 68fd         mov.b r5l,@r7
+ 158a: 6a0ef860     mov.b @hf860,r6l
+ 158e: 0a0e         inc r6l
+ 1590: 6a8ef860     mov.b r6l,@hf860
+*1594: 6a0ef819     mov.b @hf819,r6l
+ 1598: 0a0e         inc r6l
+ 159a: 6a8ef819     mov.b r6l,@hf819
+ 159e: 6a0ef816     mov.b @hf816,r6l
+ 15a2: 1a0e         dec r6l
+ 15a4: 6a8ef816     mov.b r6l,@hf816
+ 15a8: 4008         bra h15b2
+*15aa: aef9         cmp.b #hf9,r6l
+ 15ac: 4604         bne h15b2
+ 15ae: fef9         mov.b #hf9,r6l
+ 15b0: 68fe         mov.b r6l,@r7
+*15b2: 6a0ef860     mov.b @hf860,r6l
+ 15b6: 0a0e         inc r6l
+ 15b8: 6a8ef860     mov.b r6l,@hf860
+ 15bc: 687e         mov.b @r7,r6l
+ 15be: 3edb         mov.b r6l,@TDR0
+ 15c0: 7fda7070     bset #7,@SCR0
+ 15c4: 5a0016c8     jmp @h16c8
+*15c8: 0a0e         inc r6l
+ 15ca: 6a8ef860     mov.b r6l,@hf860
+ 15ce: ae05         cmp.b #h05,r6l
+ 15d0: 4204         bhi h15d6
+ 15d2: 5a0016c0     jmp @h16c0
+*15d6: 2eb3         mov.b @P2DR,r6l
+ 15d8: ee3f         and #h3f,r6l
+ 15da: 3eb3         mov.b r6l,@P2DR
+ 15dc: 6a0ef861     mov.b @hf861,r6l
+ 15e0: aefa         cmp.b #hfa,r6l
+ 15e2: 465e         bne h1642
+ 15e4: 6a0ef85f     mov.b @hf85f,r6l
+ 15e8: ae20         cmp.b #h20,r6l
+ 15ea: 463e         bne h162a
+ 15ec: 18ee         sub.b r6l,r6l
+ 15ee: 6a8ef860     mov.b r6l,@hf860
+ 15f2: 6a8ef814     mov.b r6l,@hf814
+ 15f6: 6a0ef864     mov.b @hf864,r6l
+ 15fa: 460e         bne h160a
+ 15fc: fefb         mov.b #hfb,r6l
+ 15fe: 6a8ef861     mov.b r6l,@hf861
+ 1602: fe01         mov.b #h01,r6l
+ 1604: 6a8ef816     mov.b r6l,@hf816
+ 1608: 401e         bra h1628
+*160a: 0a0e         inc r6l
+ 160c: 6a8ef864     mov.b r6l,@hf864
+ 1610: ae0a         cmp.b #h0a,r6l
+ 1612: 4308         bls h161c
+ 1614: 18ee         sub.b r6l,r6l
+ 1616: 6a8ef864     mov.b r6l,@hf864
+ 161a: 400c         bra h1628
+*161c: fefe         mov.b #hfe,r6l
+ 161e: 6a8ef861     mov.b r6l,@hf861
+ 1622: 18ee         sub.b r6l,r6l
+ 1624: 6a8ef816     mov.b r6l,@hf816
+*1628: 400c         bra h1636
+*162a: fe01         mov.b #h01,r6l
+ 162c: 6a8ef814     mov.b r6l,@hf814
+ 1630: fe66         mov.b #h66,r6l
+ 1632: 6a8ef860     mov.b r6l,@hf860
+*1636: 18ee         sub.b r6l,r6l
+ 1638: 6a8ef85e     mov.b r6l,@hf85e
+ 163c: 7fda7070     bset #7,@SCR0
+ 1640: 4078         bra h16ba
+*1642: aefb         cmp.b #hfb,r6l
+ 1644: 4612         bne h1658
+ 1646: fe0c         mov.b #h0c,r6l
+ 1648: 6a8ef860     mov.b r6l,@hf860
+ 164c: fe01         mov.b #h01,r6l
+ 164e: 6a8ef814     mov.b r6l,@hf814
+ 1652: 7fda7070     bset #7,@SCR0
+ 1656: 4062         bra h16ba
+*1658: aefe         cmp.b #hfe,r6l
+ 165a: 4612         bne h166e
+ 165c: fe34         mov.b #h34,r6l
+ 165e: 6a8ef860     mov.b r6l,@hf860
+ 1662: fe01         mov.b #h01,r6l
+ 1664: 6a8ef814     mov.b r6l,@hf814
+ 1668: 7fda7070     bset #7,@SCR0
+ 166c: 404c         bra h16ba
+*166e: aefc         cmp.b #hfc,r6l
+ 1670: 4618         bne h168a
+ 1672: fef3         mov.b #hf3,r6l
+ 1674: 6a8ef861     mov.b r6l,@hf861
+ 1678: fe01         mov.b #h01,r6l
+ 167a: 6a8ef814     mov.b r6l,@hf814
+ 167e: fe0c         mov.b #h0c,r6l
+ 1680: 6a8ef860     mov.b r6l,@hf860
+ 1684: 7fda7070     bset #7,@SCR0
+ 1688: 4030         bra h16ba
+*168a: aef1         cmp.b #hf1,r6l
+ 168c: 4618         bne h16a6
+ 168e: fe0c         mov.b #h0c,r6l
+ 1690: 6a8ef860     mov.b r6l,@hf860
+ 1694: fef0         mov.b #hf0,r6l
+ 1696: 6a8ef861     mov.b r6l,@hf861
+ 169a: fe01         mov.b #h01,r6l
+ 169c: 6a8ef814     mov.b r6l,@hf814
+ 16a0: 7fda7070     bset #7,@SCR0
+ 16a4: 4014         bra h16ba
+*16a6: aef9         cmp.b #hf9,r6l
+ 16a8: 460c         bne h16b6
+ 16aa: fef3         mov.b #hf3,r6l
+ 16ac: 6a8ef861     mov.b r6l,@hf861
+ 16b0: 7fda7040     bset #4,@SCR0
+ 16b4: 4004         bra h16ba
+*16b6: 7fda7040     bset #4,@SCR0
+*16ba: 687e         mov.b @r7,r6l
+ 16bc: 3edb         mov.b r6l,@TDR0
+ 16be: 4008         bra h16c8
+*16c0: 687e         mov.b @r7,r6l
+ 16c2: 3edb         mov.b r6l,@TDR0
+ 16c4: 7fda7070     bset #7,@SCR0
+*16c8: 0480         orc #h80,ccr
+ 16ca: 7fdc7270     bclr #7,@SSR0
+ 16ce: 067f         andc #h7f,ccr
+ 16d0: 0b87         adds #2,r7
+ 16d2: 6d76         mov.w @r7+,r6
+ 16d4: 6d75         mov.w @r7+,r5
+ 16d6: 6d74         mov.w @r7+,r4
+ 16d8: 6d73         mov.w @r7+,r3
+ 16da: 6d72         mov.w @r7+,r2
+ 16dc: 6d71         mov.w @r7+,r1
+ 16de: 6d70         mov.w @r7+,r0
+ 16e0: 5670         rte
+
+; ==== vec_ERI0  called from: 
+ 16e2: 6df0         mov.w r0,@-r7
+ 16e4: 6df1         mov.w r1,@-r7
+ 16e6: 6df2         mov.w r2,@-r7
+ 16e8: 6df3         mov.w r3,@-r7
+ 16ea: 6df4         mov.w r4,@-r7
+ 16ec: 6df5         mov.w r5,@-r7
+ 16ee: 6df6         mov.w r6,@-r7
+ 16f0: 6a0ef85b     mov.b @hf85b,r6l
+ 16f4: 1866         sub.b r6h,r6h
+ 16f6: 2ddd         mov.b @RDR0,r5l
+ 16f8: 6eedf83b     mov.b r5l,@(hf83b,r6)
+ 16fc: 2edc         mov.b @SSR0,r6l
+ 16fe: ee38         and #h38,r6l
+ 1700: 4718         beq h171a
+ 1702: 2edc         mov.b @SSR0,r6l
+ 1704: eec7         and #hc7,r6l
+ 1706: 3edc         mov.b r6l,@SSR0
+ 1708: 6a0ef863     mov.b @hf863,r6l
+ 170c: 0ced         mov.b r6l,r5l
+ 170e: 6a8ef85b     mov.b r6l,@hf85b
+ 1712: 1855         sub.b r5h,r5h
+ 1714: 18ee         sub.b r6l,r6l
+ 1716: 6edef83b     mov.b r6l,@(hf83b,r5)
+*171a: 7fdc7260     bclr #6,@SSR0
+ 171e: 6a0ef85b     mov.b @hf85b,r6l
+ 1722: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 1726: 6a0ef85d     mov.b @hf85d,r6l
+ 172a: 08ed         add.b r6l,r5l
+ 172c: 6a8df85d     mov.b r5l,@hf85d
+ 1730: 6a0ef814     mov.b @hf814,r6l
+ 1734: 470a         beq h1740
+ 1736: 6a0ef860     mov.b @hf860,r6l
+ 173a: 0a0e         inc r6l
+ 173c: 6a8ef860     mov.b r6l,@hf860
+*1740: 6a0ef85b     mov.b @hf85b,r6l
+ 1744: 6a0df863     mov.b @hf863,r5l
+ 1748: 1cde         cmp.b r5l,r6l
+ 174a: 4704         beq h1750
+ 174c: 5a001ac4     jmp @h1ac4
+*1750: 6a0ef83a     mov.b @hf83a,r6l
+ 1754: aeff         cmp.b #hff,r6l
+ 1756: 4704         beq h175c
+ 1758: 5a001ac4     jmp @h1ac4
+*175c: 6a0ef85b     mov.b @hf85b,r6l
+ 1760: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 1764: 4604         bne h176a
+ 1766: 5a001ac4     jmp @h1ac4
+*176a: 18ee         sub.b r6l,r6l
+ 176c: 6a8ef85d     mov.b r6l,@hf85d
+ 1770: fe34         mov.b #h34,r6l
+ 1772: 6a8ef860     mov.b r6l,@hf860
+ 1776: fe01         mov.b #h01,r6l
+ 1778: 6a8ef814     mov.b r6l,@hf814
+ 177c: 6a0ef85b     mov.b @hf85b,r6l
+ 1780: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 1784: adfa         cmp.b #hfa,r5l
+ 1786: 4650         bne h17d8
+ 1788: 6a0ef861     mov.b @hf861,r6l
+ 178c: aef4         cmp.b #hf4,r6l
+ 178e: 4748         beq h17d8
+ 1790: 18ee         sub.b r6l,r6l
+ 1792: 6a8ef85e     mov.b r6l,@hf85e
+ 1796: 6a8ef816     mov.b r6l,@hf816
+ 179a: 6a8ef817     mov.b r6l,@hf817
+ 179e: 6a0ef85f     mov.b @hf85f,r6l
+ 17a2: ae20         cmp.b #h20,r6l
+ 17a4: 461a         bne h17c0
+ 17a6: 18ee         sub.b r6l,r6l
+ 17a8: 6a8ef860     mov.b r6l,@hf860
+ 17ac: 6a8ef814     mov.b r6l,@hf814
+ 17b0: fefa         mov.b #hfa,r6l
+ 17b2: 6a8ef861     mov.b r6l,@hf861
+ 17b6: 18ee         sub.b r6l,r6l
+ 17b8: 3edb         mov.b r6l,@TDR0
+ 17ba: 7fda7070     bset #7,@SCR0
+ 17be: 4014         bra h17d4
+*17c0: 6a0ef864     mov.b @hf864,r6l
+ 17c4: 4608         bne h17ce
+ 17c6: fef5         mov.b #hf5,r6l
+ 17c8: 6a8ef861     mov.b r6l,@hf861
+ 17cc: 4006         bra h17d4
+*17ce: fefd         mov.b #hfd,r6l
+ 17d0: 6a8ef861     mov.b r6l,@hf861
+*17d4: 5a001ac4     jmp @h1ac4
+*17d8: 6a0ef861     mov.b @hf861,r6l
+ 17dc: aef3         cmp.b #hf3,r6l
+ 17de: 4658         bne h1838
+ 17e0: 6a0ef85b     mov.b @hf85b,r6l
+ 17e4: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 17e8: 6a0ef85f     mov.b @hf85f,r6l
+ 17ec: 1ced         cmp.b r6l,r5l
+ 17ee: 462c         bne h181c
+ 17f0: 6a0ef815     mov.b @hf815,r6l
+ 17f4: 6a0df818     mov.b @hf818,r5l
+ 17f8: 1cde         cmp.b r5l,r6l
+ 17fa: 4608         bne h1804
+ 17fc: fefc         mov.b #hfc,r6l
+ 17fe: 6a8ef861     mov.b r6l,@hf861
+ 1802: 4006         bra h180a
+*1804: fef1         mov.b #hf1,r6l
+ 1806: 6a8ef861     mov.b r6l,@hf861
+*180a: 18ee         sub.b r6l,r6l
+ 180c: 6a8ef860     mov.b r6l,@hf860
+ 1810: 6a8ef814     mov.b r6l,@hf814
+ 1814: 3edb         mov.b r6l,@TDR0
+ 1816: 7fda7070     bset #7,@SCR0
+ 181a: 4012         bra h182e
+*181c: 6a0ef85b     mov.b @hf85b,r6l
+ 1820: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 1824: adf1         cmp.b #hf1,r5l
+ 1826: 4606         bne h182e
+ 1828: fef4         mov.b #hf4,r6l
+ 182a: 6a8ef861     mov.b r6l,@hf861
+*182e: fe01         mov.b #h01,r6l
+ 1830: 6a8ef864     mov.b r6l,@hf864
+ 1834: 5a001ac4     jmp @h1ac4
+*1838: aefd         cmp.b #hfd,r6l
+ 183a: 4662         bne h189e
+ 183c: 6a0ef85b     mov.b @hf85b,r6l
+ 1840: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 1844: 6a0ef85f     mov.b @hf85f,r6l
+ 1848: 1ced         cmp.b r6l,r5l
+ 184a: 4622         bne h186e
+ 184c: 6a0ef817     mov.b @hf817,r6l
+ 1850: 6a0df85f     mov.b @hf85f,r5l
+ 1854: 1cde         cmp.b r5l,r6l
+ 1856: 4714         beq h186c
+ 1858: 18ee         sub.b r6l,r6l
+ 185a: 6a8ef860     mov.b r6l,@hf860
+ 185e: 6a8ef814     mov.b r6l,@hf814
+ 1862: 6a8df817     mov.b r5l,@hf817
+ 1866: 3edb         mov.b r6l,@TDR0
+ 1868: 7fda7070     bset #7,@SCR0
+*186c: 402c         bra h189a
+*186e: 6a0ef85b     mov.b @hf85b,r6l
+ 1872: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 1876: adfe         cmp.b #hfe,r5l
+ 1878: 4608         bne h1882
+ 187a: fef3         mov.b #hf3,r6l
+ 187c: 6a8ef861     mov.b r6l,@hf861
+ 1880: 4018         bra h189a
+*1882: 6a0ef817     mov.b @hf817,r6l
+ 1886: 6a0df85f     mov.b @hf85f,r5l
+ 188a: 1cde         cmp.b r5l,r6l
+ 188c: 470c         beq h189a
+ 188e: 6a0ef85b     mov.b @hf85b,r6l
+ 1892: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 1896: 6a8df85e     mov.b r5l,@hf85e
+*189a: 5a001ac4     jmp @h1ac4
+*189e: aef5         cmp.b #hf5,r6l
+ 18a0: 466e         bne h1910
+ 18a2: 6a0ef85b     mov.b @hf85b,r6l
+ 18a6: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 18aa: adfb         cmp.b #hfb,r5l
+ 18ac: 4610         bne h18be
+ 18ae: 6a0ef816     mov.b @hf816,r6l
+ 18b2: aefd         cmp.b #hfd,r6l
+ 18b4: 4708         beq h18be
+ 18b6: fefb         mov.b #hfb,r6l
+ 18b8: 6a8ef816     mov.b r6l,@hf816
+ 18bc: 4036         bra h18f4
+*18be: 6a0ef816     mov.b @hf816,r6l
+ 18c2: aefb         cmp.b #hfb,r6l
+ 18c4: 462e         bne h18f4
+ 18c6: 18ee         sub.b r6l,r6l
+ 18c8: 6a8ef816     mov.b r6l,@hf816
+ 18cc: 6a0ef85b     mov.b @hf85b,r6l
+ 18d0: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 18d4: 6a0ef85f     mov.b @hf85f,r6l
+ 18d8: 1ced         cmp.b r6l,r5l
+ 18da: 4618         bne h18f4
+ 18dc: 18ee         sub.b r6l,r6l
+ 18de: 6a8ef860     mov.b r6l,@hf860
+ 18e2: 6a8ef814     mov.b r6l,@hf814
+ 18e6: fefd         mov.b #hfd,r6l
+ 18e8: 6a8ef816     mov.b r6l,@hf816
+ 18ec: 18ee         sub.b r6l,r6l
+ 18ee: 3edb         mov.b r6l,@TDR0
+ 18f0: 7fda7070     bset #7,@SCR0
+*18f4: 6a0ef85b     mov.b @hf85b,r6l
+ 18f8: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 18fc: adfd         cmp.b #hfd,r5l
+ 18fe: 460c         bne h190c
+ 1900: fefd         mov.b #hfd,r6l
+ 1902: 6a8ef861     mov.b r6l,@hf861
+ 1906: fe01         mov.b #h01,r6l
+ 1908: 6a8ef864     mov.b r6l,@hf864
+*190c: 5a001ac4     jmp @h1ac4
+*1910: aefb         cmp.b #hfb,r6l
+ 1912: 466a         bne h197e
+ 1914: 6a0ef85e     mov.b @hf85e,r6l
+ 1918: 4738         beq h1952
+ 191a: 6a0ef85b     mov.b @hf85b,r6l
+ 191e: 6e6ef83b     mov.b @(hf83b,r6),r6l
+ 1922: 6a0df85e     mov.b @hf85e,r5l
+ 1926: 1855         sub.b r5h,r5h
+ 1928: 8d20         add.b #h20,r5l
+ 192a: 9500         addx #h00,r5h
+ 192c: 1d56         cmp.w r5,r6
+ 192e: 4620         bne h1950
+ 1930: 6a0ef816     mov.b @hf816,r6l
+ 1934: 6a0df85b     mov.b @hf85b,r5l
+ 1938: 1855         sub.b r5h,r5h
+ 193a: 6e5cf83b     mov.b @(hf83b,r5),r4l
+ 193e: 6eecf81a     mov.b r4l,@(hf81a,r6)
+ 1942: 0a0e         inc r6l
+ 1944: 0ced         mov.b r6l,r5l
+ 1946: 6a8ef816     mov.b r6l,@hf816
+ 194a: 18ee         sub.b r6l,r6l
+ 194c: 6edef81a     mov.b r6l,@(hf81a,r5)
+*1950: 401e         bra h1970
+*1952: 6a0ef816     mov.b @hf816,r6l
+ 1956: 6e6df819     mov.b @(hf819,r6),r5l
+ 195a: 6a0ef85b     mov.b @hf85b,r6l
+ 195e: 6e65f83b     mov.b @(hf83b,r6),r5h
+ 1962: 1c5d         cmp.b r5h,r5l
+ 1964: 470a         beq h1970
+ 1966: 6a0ef816     mov.b @hf816,r6l
+ 196a: 1a0e         dec r6l
+ 196c: 6a8ef816     mov.b r6l,@hf816
+*1970: 18ee         sub.b r6l,r6l
+ 1972: 6a8ef860     mov.b r6l,@hf860
+ 1976: 6a8ef814     mov.b r6l,@hf814
+ 197a: 5a001ac4     jmp @h1ac4
+*197e: aef0         cmp.b #hf0,r6l
+ 1980: 4614         bne h1996
+ 1982: fefc         mov.b #hfc,r6l
+ 1984: 6a8ef861     mov.b r6l,@hf861
+ 1988: 18ee         sub.b r6l,r6l
+ 198a: 6a8ef860     mov.b r6l,@hf860
+ 198e: 6a8ef814     mov.b r6l,@hf814
+ 1992: 5a001ac4     jmp @h1ac4
+*1996: aef4         cmp.b #hf4,r6l
+ 1998: 462a         bne h19c4
+ 199a: 6a0ef85b     mov.b @hf85b,r6l
+ 199e: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 19a2: 8d01         add.b #h01,r5l
+ 19a4: 6a8df866     mov.b r5l,@hf866
+ 19a8: 0ced         mov.b r6l,r5l
+ 19aa: 1855         sub.b r5h,r5h
+ 19ac: 6e56f83b     mov.b @(hf83b,r5),r6h
+ 19b0: 6a86f83a     mov.b r6h,@hf83a
+ 19b4: 0c6e         mov.b r6h,r6l
+ 19b6: 6a0df85d     mov.b @hf85d,r5l
+ 19ba: 08de         add.b r5l,r6l
+ 19bc: 6a8ef85d     mov.b r6l,@hf85d
+ 19c0: 5a001ac4     jmp @h1ac4
+*19c4: aef2         cmp.b #hf2,r6l
+ 19c6: 4704         beq h19cc
+ 19c8: 5a001a86     jmp @h1a86
+*19cc: 6a0ef85b     mov.b @hf85b,r6l
+ 19d0: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 19d4: adf1         cmp.b #hf1,r5l
+ 19d6: 4612         bne h19ea
+ 19d8: 6a0ef819     mov.b @hf819,r6l
+ 19dc: aef4         cmp.b #hf4,r6l
+ 19de: 470a         beq h19ea
+ 19e0: fef1         mov.b #hf1,r6l
+ 19e2: 6a8ef819     mov.b r6l,@hf819
+ 19e6: 5a001a84     jmp @h1a84
+*19ea: 6a0ef819     mov.b @hf819,r6l
+ 19ee: aef1         cmp.b #hf1,r6l
+ 19f0: 4616         bne h1a08
+ 19f2: fef4         mov.b #hf4,r6l
+ 19f4: 6a8ef819     mov.b r6l,@hf819
+ 19f8: 6a0ef85b     mov.b @hf85b,r6l
+ 19fc: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 1a00: 8d01         add.b #h01,r5l
+ 1a02: 6a8df866     mov.b r5l,@hf866
+ 1a06: 407c         bra h1a84
+*1a08: aef4         cmp.b #hf4,r6l
+ 1a0a: 4636         bne h1a42
+ 1a0c: 6a0ef866     mov.b @hf866,r6l
+ 1a10: 4624         bne h1a36
+ 1a12: feff         mov.b #hff,r6l
+ 1a14: 6a8ef83a     mov.b r6l,@hf83a
+ 1a18: 6a0ef863     mov.b @hf863,r6l
+ 1a1c: 6a8ef85b     mov.b r6l,@hf85b
+ 1a20: 18ee         sub.b r6l,r6l
+ 1a22: 6a8ef85d     mov.b r6l,@hf85d
+ 1a26: 6a0ef863     mov.b @hf863,r6l
+ 1a2a: 18dd         sub.b r5l,r5l
+ 1a2c: 6eedf83b     mov.b r5l,@(hf83b,r6)
+ 1a30: 18ee         sub.b r6l,r6l
+ 1a32: 6a8ef819     mov.b r6l,@hf819
+*1a36: 6a0ef866     mov.b @hf866,r6l
+ 1a3a: 1a0e         dec r6l
+ 1a3c: 6a8ef866     mov.b r6l,@hf866
+ 1a40: 4042         bra h1a84
+*1a42: 6a0ef85b     mov.b @hf85b,r6l
+ 1a46: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 1a4a: 6a0ef85f     mov.b @hf85f,r6l
+ 1a4e: 1ced         cmp.b r6l,r5l
+ 1a50: 462c         bne h1a7e
+ 1a52: 6a0ef815     mov.b @hf815,r6l
+ 1a56: 6a0df818     mov.b @hf818,r5l
+ 1a5a: 1cde         cmp.b r5l,r6l
+ 1a5c: 4608         bne h1a66
+ 1a5e: fefc         mov.b #hfc,r6l
+ 1a60: 6a8ef861     mov.b r6l,@hf861
+ 1a64: 4006         bra h1a6c
+*1a66: fef1         mov.b #hf1,r6l
+ 1a68: 6a8ef861     mov.b r6l,@hf861
+*1a6c: 18ee         sub.b r6l,r6l
+ 1a6e: 6a8ef860     mov.b r6l,@hf860
+ 1a72: 6a8ef814     mov.b r6l,@hf814
+ 1a76: 3edb         mov.b r6l,@TDR0
+ 1a78: 7fda7070     bset #7,@SCR0
+ 1a7c: 4006         bra h1a84
+*1a7e: fef3         mov.b #hf3,r6l
+ 1a80: 6a8ef861     mov.b r6l,@hf861
+*1a84: 403e         bra h1ac4
+*1a86: aefe         cmp.b #hfe,r6l
+ 1a88: 463a         bne h1ac4
+ 1a8a: 18ee         sub.b r6l,r6l
+ 1a8c: 6a8ef860     mov.b r6l,@hf860
+ 1a90: 6a8ef814     mov.b r6l,@hf814
+ 1a94: 6a0ef85b     mov.b @hf85b,r6l
+ 1a98: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 1a9c: 6a8df85e     mov.b r5l,@hf85e
+ 1aa0: 0ced         mov.b r6l,r5l
+ 1aa2: 1855         sub.b r5h,r5h
+ 1aa4: 6e5ef83b     mov.b @(hf83b,r5),r6l
+ 1aa8: 6a0df816     mov.b @hf816,r5l
+ 1aac: 6e56f81a     mov.b @(hf81a,r5),r6h
+ 1ab0: 1c6e         cmp.b r6h,r6l
+ 1ab2: 4710         beq h1ac4
+ 1ab4: fefa         mov.b #hfa,r6l
+ 1ab6: 6a8ef861     mov.b r6l,@hf861
+ 1aba: 18ee         sub.b r6l,r6l
+ 1abc: 6a8ef85e     mov.b r6l,@hf85e
+ 1ac0: 6a8ef817     mov.b r6l,@hf817
+*1ac4: 6a0ef83a     mov.b @hf83a,r6l
+ 1ac8: ae0a         cmp.b #h0a,r6l
+ 1aca: 4268         bhi h1b34
+ 1acc: 6a0ef866     mov.b @hf866,r6l
+ 1ad0: 4656         bne h1b28
+ 1ad2: 6a0ef85d     mov.b @hf85d,r6l
+ 1ad6: 4618         bne h1af0
+ 1ad8: 6a0ef865     mov.b @hf865,r6l
+ 1adc: ae03         cmp.b #h03,r6l
+ 1ade: 4310         bls h1af0
+ 1ae0: 6a0ef85b     mov.b @hf85b,r6l
+ 1ae4: 6a8ef863     mov.b r6l,@hf863
+ 1ae8: fef2         mov.b #hf2,r6l
+ 1aea: 6a8ef861     mov.b r6l,@hf861
+ 1aee: 4018         bra h1b08
+*1af0: 18ee         sub.b r6l,r6l
+ 1af2: 6a8ef860     mov.b r6l,@hf860
+ 1af6: fef9         mov.b #hf9,r6l
+ 1af8: 6a8ef861     mov.b r6l,@hf861
+ 1afc: 18ee         sub.b r6l,r6l
+ 1afe: 6a8ef814     mov.b r6l,@hf814
+ 1b02: 3edb         mov.b r6l,@TDR0
+ 1b04: 7fda7070     bset #7,@SCR0
+*1b08: feff         mov.b #hff,r6l
+ 1b0a: 6a8ef83a     mov.b r6l,@hf83a
+ 1b0e: 6a0ef863     mov.b @hf863,r6l
+ 1b12: 6a8ef85b     mov.b r6l,@hf85b
+ 1b16: 18ee         sub.b r6l,r6l
+ 1b18: 6a8ef85d     mov.b r6l,@hf85d
+ 1b1c: 6a0ef863     mov.b @hf863,r6l
+ 1b20: 1866         sub.b r6h,r6h
+ 1b22: 18dd         sub.b r5l,r5l
+ 1b24: 6eedf83b     mov.b r5l,@(hf83b,r6)
+*1b28: 6a0ef866     mov.b @hf866,r6l
+ 1b2c: 1a0e         dec r6l
+ 1b2e: 6a8ef866     mov.b r6l,@hf866
+ 1b32: 403a         bra h1b6e
+*1b34: aeff         cmp.b #hff,r6l
+ 1b36: 4736         beq h1b6e
+ 1b38: 6a0ef866     mov.b @hf866,r6l
+ 1b3c: 4626         bne h1b64
+ 1b3e: feff         mov.b #hff,r6l
+ 1b40: 6a8ef83a     mov.b r6l,@hf83a
+ 1b44: 6a0ef863     mov.b @hf863,r6l
+ 1b48: 6a8ef85b     mov.b r6l,@hf85b
+ 1b4c: 18ee         sub.b r6l,r6l
+ 1b4e: 6a8ef85d     mov.b r6l,@hf85d
+ 1b52: 6a0ef863     mov.b @hf863,r6l
+ 1b56: 1866         sub.b r6h,r6h
+ 1b58: 18dd         sub.b r5l,r5l
+ 1b5a: 6eedf83b     mov.b r5l,@(hf83b,r6)
+ 1b5e: fef2         mov.b #hf2,r6l
+ 1b60: 6a8ef861     mov.b r6l,@hf861
+*1b64: 6a0ef866     mov.b @hf866,r6l
+ 1b68: 1a0e         dec r6l
+ 1b6a: 6a8ef866     mov.b r6l,@hf866
+*1b6e: 6a0ef83a     mov.b @hf83a,r6l
+ 1b72: ae0a         cmp.b #h0a,r6l
+ 1b74: 425a         bhi h1bd0
+ 1b76: 6a0ef862     mov.b @hf862,r6l
+ 1b7a: 6a0df85b     mov.b @hf85b,r5l
+ 1b7e: 1cde         cmp.b r5l,r6l
+ 1b80: 4308         bls h1b8a
+ 1b82: 18de         sub.b r5l,r6l
+ 1b84: 6a8ef865     mov.b r6l,@hf865
+ 1b88: 400a         bra h1b94
+*1b8a: 18ed         sub.b r6l,r5l
+ 1b8c: fe20         mov.b #h20,r6l
+ 1b8e: 18de         sub.b r5l,r6l
+ 1b90: 6a8ef865     mov.b r6l,@hf865
+*1b94: 0cee         mov.b r6l,r6l
+ 1b96: 4606         bne h1b9e
+ 1b98: fe1f         mov.b #h1f,r6l
+ 1b9a: 6a8ef865     mov.b r6l,@hf865
+*1b9e: 6a0ef865     mov.b @hf865,r6l
+ 1ba2: ae02         cmp.b #h02,r6l
+ 1ba4: 4316         bls h1bbc
+ 1ba6: 6a0ef85b     mov.b @hf85b,r6l
+ 1baa: 0a0e         inc r6l
+ 1bac: 6a8ef85b     mov.b r6l,@hf85b
+ 1bb0: ae20         cmp.b #h20,r6l
+ 1bb2: 4606         bne h1bba
+ 1bb4: 18ee         sub.b r6l,r6l
+ 1bb6: 6a8ef85b     mov.b r6l,@hf85b
+*1bba: 4014         bra h1bd0
+*1bbc: 6a0ef85b     mov.b @hf85b,r6l
+ 1bc0: 1866         sub.b r6h,r6h
+ 1bc2: 6e6df83b     mov.b @(hf83b,r6),r5l
+ 1bc6: 6a0ef85d     mov.b @hf85d,r6l
+ 1bca: 18de         sub.b r5l,r6l
+ 1bcc: 6a8ef85d     mov.b r6l,@hf85d
+*1bd0: 067f         andc #h7f,ccr
+ 1bd2: 6d76         mov.w @r7+,r6
+ 1bd4: 6d75         mov.w @r7+,r5
+ 1bd6: 6d74         mov.w @r7+,r4
+ 1bd8: 6d73         mov.w @r7+,r3
+ 1bda: 6d72         mov.w @r7+,r2
+ 1bdc: 6d71         mov.w @r7+,r1
+ 1bde: 6d70         mov.w @r7+,r0
+ 1be0: 5670         rte
+
+; ==== sub_1be2  called from: 9398 93a8 92ee 92fe 8dac 8dbc 8768 8778 878c 7930 7940 832a 8260 8270 8180 8116 2f34 3b76 7d6a 7c92 7ba4 7bb4 7a74 6c8c 6ccc 6d0a 6d48 6b1a 67a4 66a0 6702 6618 6628 4dce 4dee 30f0 389e 3618 3392 309c 4a9e 499c 255c 4bac 4b46 4888 4898 465e 466e 2de2 2d3c 2780 2198
+ 1be2: 6df0         mov.w r0,@-r7
+ 1be4: 6df1         mov.w r1,@-r7
+ 1be6: 6df2         mov.w r2,@-r7
+ 1be8: 6df3         mov.w r3,@-r7
+ 1bea: 6df4         mov.w r4,@-r7
+ 1bec: 6df5         mov.w r5,@-r7
+ 1bee: 6df6         mov.w r6,@-r7
+ 1bf0: 1b87         subs #2,r7
+ 1bf2: 1b87         subs #2,r7
+ 1bf4: 1b87         subs #2,r7
+ 1bf6: 6e7e0006     mov.b @(h0006,r7),r6l
+ 1bfa: 6efe0001     mov.b r6l,@(h0001,r7)
+ 1bfe: 6e7e0007     mov.b @(h0007,r7),r6l
+ 1c02: 6efe0002     mov.b r6l,@(h0002,r7)
+ 1c06: 6e7e0016     mov.b @(h0016,r7),r6l
+ 1c0a: 6efe0003     mov.b r6l,@(h0003,r7)
+ 1c0e: 6e7e0017     mov.b @(h0017,r7),r6l
+ 1c12: 6efe0004     mov.b r6l,@(h0004,r7)
+ 1c16: 0d76         mov.w r7,r6
+ 1c18: 0b06         adds #1,r6
+ 1c1a: 6df6         mov.w r6,@-r7
+ 1c1c: fe04         mov.b #h04,r6l
+ 1c1e: 5e001c3a     jsr @h1c3a
+ 1c22: 0b87         adds #2,r7
+ 1c24: 68fe         mov.b r6l,@r7
+ 1c26: 79040008     mov.w #h0008,r4
+ 1c2a: 0947         add.w r4,r7
+ 1c2c: 6d75         mov.w @r7+,r5
+ 1c2e: 6d74         mov.w @r7+,r4
+ 1c30: 6d73         mov.w @r7+,r3
+ 1c32: 6d72         mov.w @r7+,r2
+ 1c34: 6d71         mov.w @r7+,r1
+ 1c36: 6d70         mov.w @r7+,r0
+ 1c38: 5470         rts
+
+; ==== sub_1c3a  called from: 1c1e 11ec 1d82 6c4c
+ 1c3a: 6df0         mov.w r0,@-r7
+ 1c3c: 6df1         mov.w r1,@-r7
+ 1c3e: 6df2         mov.w r2,@-r7
+ 1c40: 6df3         mov.w r3,@-r7
+ 1c42: 6df4         mov.w r4,@-r7
+ 1c44: 6df5         mov.w r5,@-r7
+ 1c46: 6df6         mov.w r6,@-r7
+ 1c48: 1b87         subs #2,r7
+ 1c4a: 1b87         subs #2,r7
+ 1c4c: feff         mov.b #hff,r6l
+ 1c4e: 68fe         mov.b r6l,@r7
+ 1c50: 6a0ef862     mov.b @hf862,r6l
+ 1c54: 6a0df863     mov.b @hf863,r5l
+ 1c58: 1cde         cmp.b r5l,r6l
+ 1c5a: 4308         bls h1c64
+ 1c5c: 18de         sub.b r5l,r6l
+ 1c5e: 6efe0001     mov.b r6l,@(h0001,r7)
+ 1c62: 400a         bra h1c6e
+*1c64: 18ed         sub.b r6l,r5l
+ 1c66: fe20         mov.b #h20,r6l
+ 1c68: 18de         sub.b r5l,r6l
+ 1c6a: 6efe0001     mov.b r6l,@(h0001,r7)
+*1c6e: 0cee         mov.b r6l,r6l
+ 1c70: 4606         bne h1c78
+ 1c72: fe1f         mov.b #h1f,r6l
+ 1c74: 6efe0001     mov.b r6l,@(h0001,r7)
+*1c78: 6e7e0001     mov.b @(h0001,r7),r6l
+ 1c7c: ae02         cmp.b #h02,r6l
+ 1c7e: 4204         bhi h1c84
+ 1c80: 5a001d10     jmp @h1d10
+*1c84: 5e000ffc     jsr @h0ffc
+ 1c88: 6e7d0005     mov.b @(h0005,r7),r5l
+ 1c8c: 6efe0001     mov.b r6l,@(h0001,r7)
+ 1c90: 1ced         cmp.b r6l,r5l
+ 1c92: 427a         bhi h1d0e
+ 1c94: 6a0ef818     mov.b @hf818,r6l
+ 1c98: 0ced         mov.b r6l,r5l
+ 1c9a: 6efe0001     mov.b r6l,@(h0001,r7)
+ 1c9e: 1855         sub.b r5h,r5h
+ 1ca0: 6e7e0005     mov.b @(h0005,r7),r6l
+ 1ca4: 6edef7f4     mov.b r6l,@(hf7f4,r5)
+ 1ca8: 18ee         sub.b r6l,r6l
+ 1caa: 6efe0002     mov.b r6l,@(h0002,r7)
+*1cae: 6e7e0005     mov.b @(h0005,r7),r6l
+ 1cb2: 6e7d0002     mov.b @(h0002,r7),r5l
+ 1cb6: 1cde         cmp.b r5l,r6l
+ 1cb8: 4334         bls h1cee
+ 1cba: 6e7e0001     mov.b @(h0001,r7),r6l
+ 1cbe: 0a0e         inc r6l
+ 1cc0: 6efe0001     mov.b r6l,@(h0001,r7)
+ 1cc4: ae20         cmp.b #h20,r6l
+ 1cc6: 4606         bne h1cce
+ 1cc8: 18ee         sub.b r6l,r6l
+ 1cca: 6efe0001     mov.b r6l,@(h0001,r7)
+*1cce: 1866         sub.b r6h,r6h
+ 1cd0: 6f750014     mov.w @(h0014,r7),r5
+ 1cd4: 6e7c0002     mov.b @(h0002,r7),r4l
+ 1cd8: 08cd         add.b r4l,r5l
+ 1cda: 9500         addx #h00,r5h
+ 1cdc: 685c         mov.b @r5,r4l
+ 1cde: 6eecf7f4     mov.b r4l,@(hf7f4,r6)
+ 1ce2: 6e7e0002     mov.b @(h0002,r7),r6l
+ 1ce6: 0a0e         inc r6l
+ 1ce8: 6efe0002     mov.b r6l,@(h0002,r7)
+ 1cec: 40c0         bra h1cae
+*1cee: 6e7e0001     mov.b @(h0001,r7),r6l
+ 1cf2: 0a0e         inc r6l
+ 1cf4: 6efe0001     mov.b r6l,@(h0001,r7)
+ 1cf8: ae20         cmp.b #h20,r6l
+ 1cfa: 4606         bne h1d02
+ 1cfc: 18ee         sub.b r6l,r6l
+ 1cfe: 6efe0001     mov.b r6l,@(h0001,r7)
+*1d02: 18ee         sub.b r6l,r6l
+ 1d04: 68fe         mov.b r6l,@r7
+ 1d06: 6e7e0001     mov.b @(h0001,r7),r6l
+ 1d0a: 6a8ef818     mov.b r6l,@hf818
+*1d0e: 4004         bra h1d14
+*1d10: fe80         mov.b #h80,r6l
+ 1d12: 68fe         mov.b r6l,@r7
+*1d14: 687e         mov.b @r7,r6l
+ 1d16: 0b87         adds #2,r7
+ 1d18: 0b87         adds #2,r7
+ 1d1a: 0b87         adds #2,r7
+ 1d1c: 6d75         mov.w @r7+,r5
+ 1d1e: 6d74         mov.w @r7+,r4
+ 1d20: 6d73         mov.w @r7+,r3
+ 1d22: 6d72         mov.w @r7+,r2
+ 1d24: 6d71         mov.w @r7+,r1
+ 1d26: 6d70         mov.w @r7+,r0
+ 1d28: 5470         rts
+
+; ==== sub_1d2a  called from: 7b0e 7a22 2248 2132 4124
+ 1d2a: 6df0         mov.w r0,@-r7
+ 1d2c: 6df1         mov.w r1,@-r7
+ 1d2e: 6df2         mov.w r2,@-r7
+ 1d30: 6df3         mov.w r3,@-r7
+ 1d32: 6df4         mov.w r4,@-r7
+ 1d34: 6df5         mov.w r5,@-r7
+ 1d36: 6df6         mov.w r6,@-r7
+ 1d38: 7906fff6     mov.w #hfff6,r6
+ 1d3c: 0967         add.w r6,r7
+ 1d3e: 6e7e000a     mov.b @(h000a,r7),r6l
+ 1d42: 68fe         mov.b r6l,@r7
+ 1d44: 6e7e000b     mov.b @(h000b,r7),r6l
+ 1d48: 6efe0001     mov.b r6l,@(h0001,r7)
+ 1d4c: 6e7e001a     mov.b @(h001a,r7),r6l
+ 1d50: 6efe0002     mov.b r6l,@(h0002,r7)
+ 1d54: 6e7e001b     mov.b @(h001b,r7),r6l
+ 1d58: 6efe0003     mov.b r6l,@(h0003,r7)
+ 1d5c: 6e7e001c     mov.b @(h001c,r7),r6l
+ 1d60: 6efe0004     mov.b r6l,@(h0004,r7)
+ 1d64: 6e7e001d     mov.b @(h001d,r7),r6l
+ 1d68: 6efe0005     mov.b r6l,@(h0005,r7)
+ 1d6c: 6e7e001e     mov.b @(h001e,r7),r6l
+ 1d70: 6efe0006     mov.b r6l,@(h0006,r7)
+ 1d74: 6e7e001f     mov.b @(h001f,r7),r6l
+ 1d78: 6efe0007     mov.b r6l,@(h0007,r7)
+ 1d7c: 0d76         mov.w r7,r6
+ 1d7e: 6df6         mov.w r6,@-r7
+ 1d80: fe08         mov.b #h08,r6l
+ 1d82: 5e001c3a     jsr @h1c3a
+ 1d86: 0b87         adds #2,r7
+ 1d88: 6efe0008     mov.b r6l,@(h0008,r7)
+ 1d8c: 7904000c     mov.w #h000c,r4
+ 1d90: 0947         add.w r4,r7
+ 1d92: 6d75         mov.w @r7+,r5
+ 1d94: 6d74         mov.w @r7+,r4
+ 1d96: 6d73         mov.w @r7+,r3
+ 1d98: 6d72         mov.w @r7+,r2
+ 1d9a: 6d71         mov.w @r7+,r1
+ 1d9c: 6d70         mov.w @r7+,r0
+ 1d9e: 5470         rts
+
+; ==== sub_1da0  called from: 57ec
+ 1da0: 6df0         mov.w r0,@-r7
+ 1da2: 6df1         mov.w r1,@-r7
+ 1da4: 6df2         mov.w r2,@-r7
+ 1da6: 6df3         mov.w r3,@-r7
+ 1da8: 6df4         mov.w r4,@-r7
+ 1daa: 6df5         mov.w r5,@-r7
+ 1dac: 6df6         mov.w r6,@-r7
+ 1dae: 1b87         subs #2,r7
+ 1db0: 6f760002     mov.w @(h0002,r7),r6
+ 1db4: ee00         and #h00,r6l
+ 1db6: e6ff         and #hff,r6h
+ 1db8: 0d66         mov.w r6,r6
+ 1dba: 460c         bne h1dc8
+ 1dbc: 6e7e0003     mov.b @(h0003,r7),r6l
+ 1dc0: eeff         and #hff,r6l
+ 1dc2: 6a8ef872     mov.b r6l,@hf872
+ 1dc6: 402e         bra h1df6
+*1dc8: 6f760002     mov.w @(h0002,r7),r6
+ 1dcc: ae01         cmp.b #h01,r6l
+ 1dce: b620         subx #h20,r6h
+ 1dd0: 460c         bne h1dde
+ 1dd2: 6a0ef872     mov.b @hf872,r6l
+ 1dd6: 4706         beq h1dde
+ 1dd8: 1a0e         dec r6l
+ 1dda: 6a8ef872     mov.b r6l,@hf872
+*1dde: 6f760002     mov.w @(h0002,r7),r6
+ 1de2: ae00         cmp.b #h00,r6l
+ 1de4: b620         subx #h20,r6h
+ 1de6: 460e         bne h1df6
+ 1de8: 6a0ef872     mov.b @hf872,r6l
+ 1dec: ae36         cmp.b #h36,r6l
+ 1dee: 4406         bcc h1df6
+ 1df0: 0a0e         inc r6l
+ 1df2: 6a8ef872     mov.b r6l,@hf872
+*1df6: feff         mov.b #hff,r6l
+ 1df8: 6a8ef7c2     mov.b r6l,@hf7c2
+ 1dfc: 6a8ef7c3     mov.b r6l,@hf7c3
+ 1e00: fe11         mov.b #h11,r6l
+ 1e02: 6efe0001     mov.b r6l,@(h0001,r7)
+ 1e06: 6a0ef7c9     mov.b @hf7c9,r6l
+ 1e0a: 4614         bne h1e20
+ 1e0c: 2ebb         mov.b @P6DR,r6l
+ 1e0e: ee1f         and #h1f,r6l
+ 1e10: 3ebb         mov.b r6l,@P6DR
+ 1e12: 79064704     mov.w #h4704,r6
+ 1e16: 5e0011c2     jsr @h11c2
+ 1e1a: fe01         mov.b #h01,r6l
+ 1e1c: 6efe0001     mov.b r6l,@(h0001,r7)
+*1e20: feff         mov.b #hff,r6l
+ 1e22: 68fe         mov.b r6l,@r7
+*1e24: 687e         mov.b @r7,r6l
+ 1e26: 470c         beq h1e34
+ 1e28: 79066000     mov.w #h6000,r6
+ 1e2c: 5e0011c2     jsr @h11c2
+ 1e30: 68fe         mov.b r6l,@r7
+ 1e32: 40f0         bra h1e24
+*1e34: 6e7e0001     mov.b @(h0001,r7),r6l
+ 1e38: 5e006726     jsr @h6726
+ 1e3c: 5e001e7e     jsr @h1e7e
+ 1e40: 5e005e58     jsr @h5e58
+ 1e44: 5e0062e0     jsr @h62e0
+ 1e48: 5e0070ec     jsr @h70ec
+ 1e4c: 5e00734c     jsr @h734c
+ 1e50: 5e0023c6     jsr @h23c6
+ 1e54: 79060001     mov.w #h0001,r6
+ 1e58: 6df6         mov.w r6,@-r7
+ 1e5a: 7906001e     mov.w #h001e,r6
+ 1e5e: 6df6         mov.w r6,@-r7
+ 1e60: 790681d6     mov.w #h81d6,r6
+ 1e64: 5e000d56     jsr @h0d56
+ 1e68: 0b87         adds #2,r7
+ 1e6a: 0b87         adds #2,r7
+ 1e6c: 0b87         adds #2,r7
+ 1e6e: 0b87         adds #2,r7
+ 1e70: 6d75         mov.w @r7+,r5
+ 1e72: 6d74         mov.w @r7+,r4
+ 1e74: 6d73         mov.w @r7+,r3
+ 1e76: 6d72         mov.w @r7+,r2
+ 1e78: 6d71         mov.w @r7+,r1
+ 1e7a: 6d70         mov.w @r7+,r0
+ 1e7c: 5470         rts
+
+; ==== sub_1e7e  called from: 8716 8640 7e96 7e2c 6b20 67aa 665c 65c2 2522 1e3c
+ 1e7e: 6df0         mov.w r0,@-r7
+ 1e80: 6df1         mov.w r1,@-r7
+ 1e82: 6df2         mov.w r2,@-r7
+ 1e84: 6df3         mov.w r3,@-r7
+ 1e86: 6df4         mov.w r4,@-r7
+ 1e88: 6df5         mov.w r5,@-r7
+ 1e8a: 6df6         mov.w r6,@-r7
+ 1e8c: 7906ffe6     mov.w #hffe6,r6
+ 1e90: 0967         add.w r6,r7
+ 1e92: 6a0ef872     mov.b @hf872,r6l
+ 1e96: ae0a         cmp.b #h0a,r6l
+ 1e98: 4456         bcc h1ef0
+ 1e9a: fe02         mov.b #h02,r6l
+ 1e9c: 6efe0010     mov.b r6l,@(h0010,r7)
+ 1ea0: 6b06f780     mov.w @hf780,r6
+ 1ea4: ae70         cmp.b #h70,r6l
+ 1ea6: b609         subx #h09,r6h
+ 1ea8: 4516         bcs h1ec0
+ 1eaa: 6a0ef872     mov.b @hf872,r6l
+ 1eae: ae04         cmp.b #h04,r6l
+ 1eb0: 4308         bls h1eba
+ 1eb2: fe09         mov.b #h09,r6l
+ 1eb4: 6efe0010     mov.b r6l,@(h0010,r7)
+ 1eb8: 4006         bra h1ec0
+*1eba: fe03         mov.b #h03,r6l
+ 1ebc: 6efe0010     mov.b r6l,@(h0010,r7)
+*1ec0: 6b06f780     mov.w @hf780,r6
+ 1ec4: ae3a         cmp.b #h3a,r6l
+ 1ec6: b60c         subx #h0c,r6h
+ 1ec8: 4524         bcs h1eee
+ 1eca: 6a0ef872     mov.b @hf872,r6l
+ 1ece: ae04         cmp.b #h04,r6l
+ 1ed0: 4314         bls h1ee6
+ 1ed2: ae06         cmp.b #h06,r6l
+ 1ed4: 4308         bls h1ede
+ 1ed6: fe0a         mov.b #h0a,r6l
+ 1ed8: 6efe0010     mov.b r6l,@(h0010,r7)
+ 1edc: 4006         bra h1ee4
+*1ede: fe0b         mov.b #h0b,r6l
+ 1ee0: 6efe0010     mov.b r6l,@(h0010,r7)
+*1ee4: 4008         bra h1eee
+*1ee6: fd08         mov.b #h08,r5l
+ 1ee8: 18ed         sub.b r6l,r5l
+ 1eea: 6efd0010     mov.b r5l,@(h0010,r7)
+*1eee: 4062         bra h1f52
+*1ef0: ae2b         cmp.b #h2b,r6l
+ 1ef2: 4536         bcs h1f2a
+ 1ef4: 6b06f780     mov.w @hf780,r6
+ 1ef8: ae6f         cmp.b #h6f,r6l
+ 1efa: b609         subx #h09,r6h
+ 1efc: 4324         bls h1f22
+ 1efe: 6a0ef872     mov.b @hf872,r6l
+ 1f02: ae30         cmp.b #h30,r6l
+ 1f04: 4314         bls h1f1a
+ 1f06: ae33         cmp.b #h33,r6l
+ 1f08: 4308         bls h1f12
+ 1f0a: fe02         mov.b #h02,r6l
+ 1f0c: 6efe0010     mov.b r6l,@(h0010,r7)
+ 1f10: 4006         bra h1f18
+*1f12: fe03         mov.b #h03,r6l
+ 1f14: 6efe0010     mov.b r6l,@(h0010,r7)
+*1f18: 4006         bra h1f20
+*1f1a: fe09         mov.b #h09,r6l
+ 1f1c: 6efe0010     mov.b r6l,@(h0010,r7)
+*1f20: 4006         bra h1f28
+*1f22: 18ee         sub.b r6l,r6l
+ 1f24: 6efe0010     mov.b r6l,@(h0010,r7)
+*1f28: 4028         bra h1f52
+*1f2a: 6b06f780     mov.w @hf780,r6
+ 1f2e: ae70         cmp.b #h70,r6l
+ 1f30: b609         subx #h09,r6h
+ 1f32: 4418         bcc h1f4c
+ 1f34: 6a0ef872     mov.b @hf872,r6l
+ 1f38: ae19         cmp.b #h19,r6l
+ 1f3a: 4308         bls h1f44
+ 1f3c: fe01         mov.b #h01,r6l
+ 1f3e: 6efe0010     mov.b r6l,@(h0010,r7)
+ 1f42: 4006         bra h1f4a
+*1f44: fe02         mov.b #h02,r6l
+ 1f46: 6efe0010     mov.b r6l,@(h0010,r7)
+*1f4a: 4006         bra h1f52
+*1f4c: fe0c         mov.b #h0c,r6l
+ 1f4e: 6efe0010     mov.b r6l,@(h0010,r7)
+*1f52: 6b06f780     mov.w @hf780,r6
+ 1f56: 6b05f7c4     mov.w @hf7c4,r5
+ 1f5a: 1956         sub.w r5,r6
+ 1f5c: 6ff6000c     mov.w r6,@(h000c,r7)
+ 1f60: 6b06f7aa     mov.w @hf7aa,r6
+ 1f64: ae00         cmp.b #h00,r6l
+ 1f66: b608         subx #h08,r6h
+ 1f68: 431c         bls h1f86
+ 1f6a: 6b06f7aa     mov.w @hf7aa,r6
+ 1f6e: 8e00         add.b #h00,r6l
+ 1f70: 96f8         addx #hf8,r6h
+ 1f72: 79050018     mov.w #h0018,r5
+ 1f76: 5e000266     jsr @h0266
+ 1f7a: 6f75000c     mov.w @(h000c,r7),r5
+ 1f7e: 0956         add.w r5,r6
+ 1f80: 6ff6000c     mov.w r6,@(h000c,r7)
+ 1f84: 401e         bra h1fa4
+*1f86: 6b06f7aa     mov.w @hf7aa,r6
+ 1f8a: 79050800     mov.w #h0800,r5
+ 1f8e: 1965         sub.w r6,r5
+ 1f90: 0d56         mov.w r5,r6
+ 1f92: 79050018     mov.w #h0018,r5
+ 1f96: 5e000266     jsr @h0266
+ 1f9a: 6f75000c     mov.w @(h000c,r7),r5
+ 1f9e: 1965         sub.w r6,r5
+ 1fa0: 6ff5000c     mov.w r5,@(h000c,r7)
+*1fa4: 6e7e0010     mov.b @(h0010,r7),r6l
+ 1fa8: 1866         sub.b r6h,r6h
+ 1faa: 0966         add.w r6,r6
+ 1fac: 6f6695da     mov.w @(h95da,r6),r6
+ 1fb0: 1955         sub.w r5,r5
+ 1fb2: 6f74000c     mov.w @(h000c,r7),r4
+ 1fb6: 1933         sub.w r3,r3
+ 1fb8: 5e0002a6     jsr @h02a6
+ 1fbc: 6ff60002     mov.w r6,@(h0002,r7)
+ 1fc0: 69f5         mov.w r5,@r7
+ 1fc2: 6e7e0010     mov.b @(h0010,r7),r6l
+ 1fc6: 1866         sub.b r6h,r6h
+ 1fc8: 0966         add.w r6,r6
+ 1fca: 0966         add.w r6,r6
+ 1fcc: 6f6595f4     mov.w @(h95f4,r6),r5
+ 1fd0: 0d64         mov.w r6,r4
+ 1fd2: 6f4695f6     mov.w @(h95f6,r4),r6
+ 1fd6: 1933         sub.w r3,r3
+ 1fd8: 79040064     mov.w #h0064,r4
+ 1fdc: 5e0002a6     jsr @h02a6
+ 1fe0: 6ff60006     mov.w r6,@(h0006,r7)
+ 1fe4: 6ff50004     mov.w r5,@(h0004,r7)
+ 1fe8: 6e7e0010     mov.b @(h0010,r7),r6l
+ 1fec: ae08         cmp.b #h08,r6l
+ 1fee: 461e         bne h200e
+ 1ff0: 6f760002     mov.w @(h0002,r7),r6
+ 1ff4: 6975         mov.w @r7,r5
+ 1ff6: 6f740006     mov.w @(h0006,r7),r4
+ 1ffa: 6f730004     mov.w @(h0004,r7),r3
+ 1ffe: 0946         add.w r4,r6
+ 2000: 0ebd         addx r3l,r5l
+ 2002: 0e35         addx r3h,r5h
+ 2004: 6ff6000a     mov.w r6,@(h000a,r7)
+ 2008: 6ff50008     mov.w r5,@(h0008,r7)
+ 200c: 401c         bra h202a
+*200e: 6f760002     mov.w @(h0002,r7),r6
+ 2012: 6975         mov.w @r7,r5
+ 2014: 6f740006     mov.w @(h0006,r7),r4
+ 2018: 6f730004     mov.w @(h0004,r7),r3
+ 201c: 1946         sub.w r4,r6
+ 201e: 1ebd         subx r3l,r5l
+ 2020: 1e35         subx r3h,r5h
+ 2022: 6ff6000a     mov.w r6,@(h000a,r7)
+ 2026: 6ff50008     mov.w r5,@(h0008,r7)
+*202a: 6f76000a     mov.w @(h000a,r7),r6
+ 202e: 5e0007d0     jsr @h07d0
+ 2032: 790333d6     mov.w #h33d6,r3
+ 2036: 7904bf95     mov.w #hbf95,r4
+ 203a: 5e000456     jsr @h0456
+ 203e: 6b86f86a     mov.w r6,@hf86a
+ 2042: 6b85f868     mov.w r5,@hf868
+ 2046: 7906001a     mov.w #h001a,r6
+ 204a: 0967         add.w r6,r7
+ 204c: 6d76         mov.w @r7+,r6
+ 204e: 6d75         mov.w @r7+,r5
+ 2050: 6d74         mov.w @r7+,r4
+ 2052: 6d73         mov.w @r7+,r3
+ 2054: 6d72         mov.w @r7+,r2
+ 2056: 6d71         mov.w @r7+,r1
+ 2058: 6d70         mov.w @r7+,r0
+ 205a: 5470         rts
+
+; ==== sub_205c  called from: 
+ 205c: 6df0         mov.w r0,@-r7
+ 205e: 6df1         mov.w r1,@-r7
+ 2060: 6df2         mov.w r2,@-r7
+ 2062: 6df3         mov.w r3,@-r7
+ 2064: 6df4         mov.w r4,@-r7
+ 2066: 6df5         mov.w r5,@-r7
+ 2068: 6df6         mov.w r6,@-r7
+ 206a: 1b87         subs #2,r7
+ 206c: 1b87         subs #2,r7
+ 206e: 6e7e0015     mov.b @(h0015,r7),r6l
+ 2072: ae03         cmp.b #h03,r6l
+ 2074: 4704         beq h207a
+ 2076: 5a002148     jmp @h2148
+*207a: 6e7e0017     mov.b @(h0017,r7),r6l
+ 207e: 68fe         mov.b r6l,@r7
+ 2080: ee0f         and #h0f,r6l
+ 2082: 687d         mov.b @r7,r5l
+ 2084: 110d         shlr r5l
+ 2086: 110d         shlr r5l
+ 2088: 110d         shlr r5l
+ 208a: 110d         shlr r5l
+ 208c: 6efd0001     mov.b r5l,@(h0001,r7)
+ 2090: 6efe0002     mov.b r6l,@(h0002,r7)
+ 2094: ae03         cmp.b #h03,r6l
+ 2096: 4504         bcs h209c
+ 2098: 5a002148     jmp @h2148
+*209c: 6e7e0001     mov.b @(h0001,r7),r6l
+ 20a0: ae03         cmp.b #h03,r6l
+ 20a2: 4504         bcs h20a8
+ 20a4: 5a002148     jmp @h2148
+*20a8: 6e7e0017     mov.b @(h0017,r7),r6l
+ 20ac: 6a8ef7c3     mov.b r6l,@hf7c3
+ 20b0: 6e7e0001     mov.b @(h0001,r7),r6l
+ 20b4: fd06         mov.b #h06,r5l
+ 20b6: 50e5         mulxu r6l,r5
+ 20b8: 6e7e0002     mov.b @(h0002,r7),r6l
+ 20bc: 1866         sub.b r6h,r6h
+ 20be: 0966         add.w r6,r6
+ 20c0: 0965         add.w r6,r5
+ 20c2: 6e7e0019     mov.b @(h0019,r7),r6l
+ 20c6: 6edefa16     mov.b r6l,@(hfa16,r5)
+ 20ca: 6e7e0001     mov.b @(h0001,r7),r6l
+ 20ce: fd06         mov.b #h06,r5l
+ 20d0: 50e5         mulxu r6l,r5
+ 20d2: 6e7e0002     mov.b @(h0002,r7),r6l
+ 20d6: 1866         sub.b r6h,r6h
+ 20d8: 0966         add.w r6,r6
+ 20da: 0965         add.w r6,r5
+ 20dc: 6e7e001b     mov.b @(h001b,r7),r6l
+ 20e0: 6edefa17     mov.b r6l,@(hfa17,r5)
+ 20e4: feff         mov.b #hff,r6l
+ 20e6: 6efe0003     mov.b r6l,@(h0003,r7)
+*20ea: 6e7e0003     mov.b @(h0003,r7),r6l
+ 20ee: 4752         beq h2142
+ 20f0: 6e7e0001     mov.b @(h0001,r7),r6l
+ 20f4: fd06         mov.b #h06,r5l
+ 20f6: 50e5         mulxu r6l,r5
+ 20f8: 6e7e0002     mov.b @(h0002,r7),r6l
+ 20fc: 1866         sub.b r6h,r6h
+ 20fe: 0966         add.w r6,r6
+ 2100: 0965         add.w r6,r5
+ 2102: 6e5dfa17     mov.b @(hfa17,r5),r5l
+ 2106: 1855         sub.b r5h,r5h
+ 2108: 6df5         mov.w r5,@-r7
+ 210a: 6e7e0003     mov.b @(h0003,r7),r6l
+ 210e: fd06         mov.b #h06,r5l
+ 2110: 50e5         mulxu r6l,r5
+ 2112: 6e7e0004     mov.b @(h0004,r7),r6l
+ 2116: 1866         sub.b r6h,r6h
+ 2118: 0966         add.w r6,r6
+ 211a: 0965         add.w r6,r5
+ 211c: 6e5dfa16     mov.b @(hfa16,r5),r5l
+ 2120: 1855         sub.b r5h,r5h
+ 2122: 6df5         mov.w r5,@-r7
+ 2124: 6a0ef7c3     mov.b @hf7c3,r6l
+ 2128: 1866         sub.b r6h,r6h
+ 212a: c601         or #h01,r6h
+ 212c: 6df6         mov.w r6,@-r7
+ 212e: 79061f03     mov.w #h1f03,r6
+ 2132: 5e001d2a     jsr @h1d2a
+ 2136: 0b87         adds #2,r7
+ 2138: 0b87         adds #2,r7
+ 213a: 0b87         adds #2,r7
+ 213c: 6efe0003     mov.b r6l,@(h0003,r7)
+ 2140: 40a8         bra h20ea
+*2142: feff         mov.b #hff,r6l
+ 2144: 6a8ef7c3     mov.b r6l,@hf7c3
+*2148: 6e7e0015     mov.b @(h0015,r7),r6l
+ 214c: ae04         cmp.b #h04,r6l
+ 214e: 4654         bne h21a4
+ 2150: 6e7e0017     mov.b @(h0017,r7),r6l
+ 2154: 68fe         mov.b r6l,@r7
+ 2156: ee0f         and #h0f,r6l
+ 2158: 687d         mov.b @r7,r5l
+ 215a: 110d         shlr r5l
+ 215c: 110d         shlr r5l
+ 215e: 110d         shlr r5l
+ 2160: 110d         shlr r5l
+ 2162: 6efd0001     mov.b r5l,@(h0001,r7)
+ 2166: 6efe0002     mov.b r6l,@(h0002,r7)
+ 216a: ae03         cmp.b #h03,r6l
+ 216c: 4436         bcc h21a4
+ 216e: 6e7e0001     mov.b @(h0001,r7),r6l
+ 2172: ae03         cmp.b #h03,r6l
+ 2174: 442e         bcc h21a4
+ 2176: 6e7e0017     mov.b @(h0017,r7),r6l
+ 217a: 6a8ef7c3     mov.b r6l,@hf7c3
+ 217e: feff         mov.b #hff,r6l
+ 2180: 6efe0003     mov.b r6l,@(h0003,r7)
+*2184: 6e7e0003     mov.b @(h0003,r7),r6l
+ 2188: 471a         beq h21a4
+ 218a: 6a0ef7c3     mov.b @hf7c3,r6l
+ 218e: 1866         sub.b r6h,r6h
+ 2190: c601         or #h01,r6h
+ 2192: 6df6         mov.w r6,@-r7
+ 2194: 79061f04     mov.w #h1f04,r6
+ 2198: 5e001be2     jsr @h1be2
+ 219c: 0b87         adds #2,r7
+ 219e: 6efe0003     mov.b r6l,@(h0003,r7)
+ 21a2: 40e0         bra h2184
+*21a4: 6e7e0015     mov.b @(h0015,r7),r6l
+ 21a8: ae05         cmp.b #h05,r6l
+ 21aa: 4704         beq h21b0
+ 21ac: 5a00225e     jmp @h225e
+*21b0: 6a0ef7c3     mov.b @hf7c3,r6l
+ 21b4: aeff         cmp.b #hff,r6l
+ 21b6: 4604         bne h21bc
+ 21b8: 5a00225e     jmp @h225e
+*21bc: ee0f         and #h0f,r6l
+ 21be: 6a0df7c3     mov.b @hf7c3,r5l
+ 21c2: 110d         shlr r5l
+ 21c4: 110d         shlr r5l
+ 21c6: 110d         shlr r5l
+ 21c8: 110d         shlr r5l
+ 21ca: fc06         mov.b #h06,r4l
+ 21cc: 50d4         mulxu r5l,r4
+ 21ce: 0ceb         mov.b r6l,r3l
+ 21d0: 1833         sub.b r3h,r3h
+ 21d2: 0933         add.w r3,r3
+ 21d4: 0934         add.w r3,r4
+ 21d6: 6a06f7b5     mov.b @hf7b5,r6h
+ 21da: 6ec6fa16     mov.b r6h,@(hfa16,r4)
+ 21de: fc06         mov.b #h06,r4l
+ 21e0: 50d4         mulxu r5l,r4
+ 21e2: 6efd0001     mov.b r5l,@(h0001,r7)
+ 21e6: 0ced         mov.b r6l,r5l
+ 21e8: 6efe0002     mov.b r6l,@(h0002,r7)
+ 21ec: 1855         sub.b r5h,r5h
+ 21ee: 0955         add.w r5,r5
+ 21f0: 0954         add.w r5,r4
+ 21f2: 6a0ef7b6     mov.b @hf7b6,r6l
+ 21f6: 6ecefa17     mov.b r6l,@(hfa17,r4)
+ 21fa: feff         mov.b #hff,r6l
+ 21fc: 6efe0003     mov.b r6l,@(h0003,r7)
+*2200: 6e7e0003     mov.b @(h0003,r7),r6l
+ 2204: 4752         beq h2258
+ 2206: 6e7e0001     mov.b @(h0001,r7),r6l
+ 220a: fd06         mov.b #h06,r5l
+ 220c: 50e5         mulxu r6l,r5
+ 220e: 6e7e0002     mov.b @(h0002,r7),r6l
+ 2212: 1866         sub.b r6h,r6h
+ 2214: 0966         add.w r6,r6
+ 2216: 0965         add.w r6,r5
+ 2218: 6e5dfa17     mov.b @(hfa17,r5),r5l
+ 221c: 1855         sub.b r5h,r5h
+ 221e: 6df5         mov.w r5,@-r7
+ 2220: 6e7e0003     mov.b @(h0003,r7),r6l
+ 2224: fd06         mov.b #h06,r5l
+ 2226: 50e5         mulxu r6l,r5
+ 2228: 6e7e0004     mov.b @(h0004,r7),r6l
+ 222c: 1866         sub.b r6h,r6h
+ 222e: 0966         add.w r6,r6
+ 2230: 0965         add.w r6,r5
+ 2232: 6e5dfa16     mov.b @(hfa16,r5),r5l
+ 2236: 1855         sub.b r5h,r5h
+ 2238: 6df5         mov.w r5,@-r7
+ 223a: 6a0ef7c3     mov.b @hf7c3,r6l
+ 223e: 1866         sub.b r6h,r6h
+ 2240: c601         or #h01,r6h
+ 2242: 6df6         mov.w r6,@-r7
+ 2244: 79061f03     mov.w #h1f03,r6
+ 2248: 5e001d2a     jsr @h1d2a
+ 224c: 0b87         adds #2,r7
+ 224e: 0b87         adds #2,r7
+ 2250: 0b87         adds #2,r7
+ 2252: 6efe0003     mov.b r6l,@(h0003,r7)
+ 2256: 40a8         bra h2200
+*2258: feff         mov.b #hff,r6l
+ 225a: 6a8ef7c3     mov.b r6l,@hf7c3
+*225e: 0b87         adds #2,r7
+ 2260: 0b87         adds #2,r7
+ 2262: 6d76         mov.w @r7+,r6
+ 2264: 6d75         mov.w @r7+,r5
+ 2266: 6d74         mov.w @r7+,r4
+ 2268: 6d73         mov.w @r7+,r3
+ 226a: 6d72         mov.w @r7+,r2
+ 226c: 6d71         mov.w @r7+,r1
+ 226e: 6d70         mov.w @r7+,r0
+ 2270: 5470         rts
+
+; ==== sub_2272  called from: 59ce
+ 2272: 6df0         mov.w r0,@-r7
+ 2274: 6df1         mov.w r1,@-r7
+ 2276: 6df2         mov.w r2,@-r7
+ 2278: 6df3         mov.w r3,@-r7
+ 227a: 6df4         mov.w r4,@-r7
+ 227c: 6df5         mov.w r5,@-r7
+ 227e: 6df6         mov.w r6,@-r7
+ 2280: 1b87         subs #2,r7
+ 2282: 1b87         subs #2,r7
+ 2284: 6e7e0005     mov.b @(h0005,r7),r6l
+ 2288: 68fe         mov.b r6l,@r7
+ 228a: 6f760004     mov.w @(h0004,r7),r6
+ 228e: ee00         and #h00,r6l
+ 2290: e6ff         and #hff,r6h
+ 2292: ae00         cmp.b #h00,r6l
+ 2294: b611         subx #h11,r6h
+ 2296: 4606         bne h229e
+ 2298: 687e         mov.b @r7,r6l
+ 229a: 6a8ef7b5     mov.b r6l,@hf7b5
+*229e: 6f760004     mov.w @(h0004,r7),r6
+ 22a2: ee00         and #h00,r6l
+ 22a4: e6ff         and #hff,r6h
+ 22a6: ae00         cmp.b #h00,r6l
+ 22a8: b631         subx #h31,r6h
+ 22aa: 4634         bne h22e0
+ 22ac: 687e         mov.b @r7,r6l
+ 22ae: 777e         bld #7,r6l
+ 22b0: 1e66         subx r6h,r6h
+ 22b2: 6a0df7b5     mov.b @hf7b5,r5l
+ 22b6: 08de         add.b r5l,r6l
+ 22b8: 9600         addx #h00,r6h
+ 22ba: 6ff60002     mov.w r6,@(h0002,r7)
+ 22be: 6a8ef7b5     mov.b r6l,@hf7b5
+ 22c2: 6f760002     mov.w @(h0002,r7),r6
+ 22c6: aeff         cmp.b #hff,r6l
+ 22c8: b600         subx #h00,r6h
+ 22ca: 4f06         ble h22d2
+ 22cc: feff         mov.b #hff,r6l
+ 22ce: 6a8ef7b5     mov.b r6l,@hf7b5
+*22d2: 6f760002     mov.w @(h0002,r7),r6
+ 22d6: 0d66         mov.w r6,r6
+ 22d8: 4c06         bge h22e0
+ 22da: 18ee         sub.b r6l,r6l
+ 22dc: 6a8ef7b5     mov.b r6l,@hf7b5
+*22e0: 6a0ef7b5     mov.b @hf7b5,r6l
+ 22e4: 1866         sub.b r6h,r6h
+ 22e6: 6df6         mov.w r6,@-r7
+ 22e8: 18ee         sub.b r6l,r6l
+ 22ea: 6df6         mov.w r6,@-r7
+ 22ec: fe75         mov.b #h75,r6l
+ 22ee: 6df6         mov.w r6,@-r7
+ 22f0: fef1         mov.b #hf1,r6l
+ 22f2: 5e0041b4     jsr @h41b4
+ 22f6: 0b87         adds #2,r7
+ 22f8: 0b87         adds #2,r7
+ 22fa: 0b87         adds #2,r7
+ 22fc: 6a0ef7b5     mov.b @hf7b5,r6l
+ 2300: 1866         sub.b r6h,r6h
+ 2302: c691         or #h91,r6h
+ 2304: 5e0011c2     jsr @h11c2
+ 2308: 0b87         adds #2,r7
+ 230a: 0b87         adds #2,r7
+ 230c: 0b87         adds #2,r7
+ 230e: 6d75         mov.w @r7+,r5
+ 2310: 6d74         mov.w @r7+,r4
+ 2312: 6d73         mov.w @r7+,r3
+ 2314: 6d72         mov.w @r7+,r2
+ 2316: 6d71         mov.w @r7+,r1
+ 2318: 6d70         mov.w @r7+,r0
+ 231a: 5470         rts
+
+; ==== sub_231c  called from: 5a0e
+ 231c: 6df0         mov.w r0,@-r7
+ 231e: 6df1         mov.w r1,@-r7
+ 2320: 6df2         mov.w r2,@-r7
+ 2322: 6df3         mov.w r3,@-r7
+ 2324: 6df4         mov.w r4,@-r7
+ 2326: 6df5         mov.w r5,@-r7
+ 2328: 6df6         mov.w r6,@-r7
+ 232a: 1b87         subs #2,r7
+ 232c: 1b87         subs #2,r7
+ 232e: 6e7e0005     mov.b @(h0005,r7),r6l
+ 2332: 68fe         mov.b r6l,@r7
+ 2334: 6f760004     mov.w @(h0004,r7),r6
+ 2338: ee00         and #h00,r6l
+ 233a: e6ff         and #hff,r6h
+ 233c: ae00         cmp.b #h00,r6l
+ 233e: b612         subx #h12,r6h
+ 2340: 4606         bne h2348
+ 2342: 687e         mov.b @r7,r6l
+ 2344: 6a8ef7b6     mov.b r6l,@hf7b6
+*2348: 6f760004     mov.w @(h0004,r7),r6
+ 234c: ee00         and #h00,r6l
+ 234e: e6ff         and #hff,r6h
+ 2350: ae00         cmp.b #h00,r6l
+ 2352: b632         subx #h32,r6h
+ 2354: 4634         bne h238a
+ 2356: 687e         mov.b @r7,r6l
+ 2358: 777e         bld #7,r6l
+ 235a: 1e66         subx r6h,r6h
+ 235c: 6a0df7b6     mov.b @hf7b6,r5l
+ 2360: 08de         add.b r5l,r6l
+ 2362: 9600         addx #h00,r6h
+ 2364: 6ff60002     mov.w r6,@(h0002,r7)
+ 2368: 6a8ef7b6     mov.b r6l,@hf7b6
+ 236c: 6f760002     mov.w @(h0002,r7),r6
+ 2370: aeff         cmp.b #hff,r6l
+ 2372: b600         subx #h00,r6h
+ 2374: 4f06         ble h237c
+ 2376: feff         mov.b #hff,r6l
+ 2378: 6a8ef7b6     mov.b r6l,@hf7b6
+*237c: 6f760002     mov.w @(h0002,r7),r6
+ 2380: 0d66         mov.w r6,r6
+ 2382: 4c06         bge h238a
+ 2384: 18ee         sub.b r6l,r6l
+ 2386: 6a8ef7b6     mov.b r6l,@hf7b6
+*238a: 6a0ef7b6     mov.b @hf7b6,r6l
+ 238e: 1866         sub.b r6h,r6h
+ 2390: 6df6         mov.w r6,@-r7
+ 2392: 18ee         sub.b r6l,r6l
+ 2394: 6df6         mov.w r6,@-r7
+ 2396: fe74         mov.b #h74,r6l
+ 2398: 6df6         mov.w r6,@-r7
+ 239a: fef1         mov.b #hf1,r6l
+ 239c: 5e0041b4     jsr @h41b4
+ 23a0: 0b87         adds #2,r7
+ 23a2: 0b87         adds #2,r7
+ 23a4: 0b87         adds #2,r7
+ 23a6: 6a0ef7b6     mov.b @hf7b6,r6l
+ 23aa: 1866         sub.b r6h,r6h
+ 23ac: c692         or #h92,r6h
+ 23ae: 5e0011c2     jsr @h11c2
+ 23b2: 0b87         adds #2,r7
+ 23b4: 0b87         adds #2,r7
+ 23b6: 0b87         adds #2,r7
+ 23b8: 6d75         mov.w @r7+,r5
+ 23ba: 6d74         mov.w @r7+,r4
+ 23bc: 6d73         mov.w @r7+,r3
+ 23be: 6d72         mov.w @r7+,r2
+ 23c0: 6d71         mov.w @r7+,r1
+ 23c2: 6d70         mov.w @r7+,r0
+ 23c4: 5470         rts
+
+; ==== sub_23c6  called from: 8726 8282 7eaa 7e40 6eda 666c 65d6 1e50
+ 23c6: 6df0         mov.w r0,@-r7
+ 23c8: 6df1         mov.w r1,@-r7
+ 23ca: 6df2         mov.w r2,@-r7
+ 23cc: 6df3         mov.w r3,@-r7
+ 23ce: 6df4         mov.w r4,@-r7
+ 23d0: 6df5         mov.w r5,@-r7
+ 23d2: 6df6         mov.w r6,@-r7
+ 23d4: 1b87         subs #2,r7
+ 23d6: 6a0ef7c3     mov.b @hf7c3,r6l
+ 23da: aeff         cmp.b #hff,r6l
+ 23dc: 4704         beq h23e2
+ 23de: 5a00248e     jmp @h248e
+*23e2: 6a0ef872     mov.b @hf872,r6l
+ 23e6: ae15         cmp.b #h15,r6l
+ 23e8: 4406         bcc h23f0
+ 23ea: 18ee         sub.b r6l,r6l
+ 23ec: 68fe         mov.b r6l,@r7
+ 23ee: 400e         bra h23fe
+*23f0: ae1b         cmp.b #h1b,r6l
+ 23f2: 4406         bcc h23fa
+ 23f4: fe01         mov.b #h01,r6l
+ 23f6: 68fe         mov.b r6l,@r7
+ 23f8: 4004         bra h23fe
+*23fa: fe02         mov.b #h02,r6l
+ 23fc: 68fe         mov.b r6l,@r7
+*23fe: 6b06fa3e     mov.w @hfa3e,r6
+ 2402: ae64         cmp.b #h64,r6l
+ 2404: b600         subx #h00,r6h
+ 2406: 4408         bcc h2410
+ 2408: 18ee         sub.b r6l,r6l
+ 240a: 6efe0001     mov.b r6l,@(h0001,r7)
+ 240e: 4018         bra h2428
+*2410: 6b06fa3e     mov.w @hfa3e,r6
+ 2414: ae04         cmp.b #h04,r6l
+ 2416: b601         subx #h01,r6h
+ 2418: 4408         bcc h2422
+ 241a: fe01         mov.b #h01,r6l
+ 241c: 6efe0001     mov.b r6l,@(h0001,r7)
+ 2420: 4006         bra h2428
+*2422: fe02         mov.b #h02,r6l
+ 2424: 6efe0001     mov.b r6l,@(h0001,r7)
+*2428: 687e         mov.b @r7,r6l
+ 242a: fd06         mov.b #h06,r5l
+ 242c: 50e5         mulxu r6l,r5
+ 242e: 6e7e0001     mov.b @(h0001,r7),r6l
+ 2432: 1866         sub.b r6h,r6h
+ 2434: 0966         add.w r6,r6
+ 2436: 0965         add.w r6,r5
+ 2438: 6e5efa16     mov.b @(hfa16,r5),r6l
+ 243c: 687d         mov.b @r7,r5l
+ 243e: fc06         mov.b #h06,r4l
+ 2440: 50d4         mulxu r5l,r4
+ 2442: 6e7d0001     mov.b @(h0001,r7),r5l
+ 2446: 1855         sub.b r5h,r5h
+ 2448: 0955         add.w r5,r5
+ 244a: 0954         add.w r5,r4
+ 244c: 6e4dfa17     mov.b @(hfa17,r4),r5l
+ 2450: 0cec         mov.b r6l,r4l
+ 2452: 6a8ef7b5     mov.b r6l,@hf7b5
+ 2456: 1844         sub.b r4h,r4h
+ 2458: 6df4         mov.w r4,@-r7
+ 245a: 18ee         sub.b r6l,r6l
+ 245c: 6a8df7b6     mov.b r5l,@hf7b6
+ 2460: 6df6         mov.w r6,@-r7
+ 2462: fe75         mov.b #h75,r6l
+ 2464: 6df6         mov.w r6,@-r7
+ 2466: fef1         mov.b #hf1,r6l
+ 2468: 5e0041b4     jsr @h41b4
+ 246c: 0b87         adds #2,r7
+ 246e: 0b87         adds #2,r7
+ 2470: 0b87         adds #2,r7
+ 2472: 6a0ef7b6     mov.b @hf7b6,r6l
+ 2476: 1866         sub.b r6h,r6h
+ 2478: 6df6         mov.w r6,@-r7
+ 247a: 18ee         sub.b r6l,r6l
+ 247c: 6df6         mov.w r6,@-r7
+ 247e: fe74         mov.b #h74,r6l
+ 2480: 6df6         mov.w r6,@-r7
+ 2482: fef1         mov.b #hf1,r6l
+ 2484: 5e0041b4     jsr @h41b4
+ 2488: 0b87         adds #2,r7
+ 248a: 0b87         adds #2,r7
+ 248c: 0b87         adds #2,r7
+*248e: 0b87         adds #2,r7
+ 2490: 6d76         mov.w @r7+,r6
+ 2492: 6d75         mov.w @r7+,r5
+ 2494: 6d74         mov.w @r7+,r4
+ 2496: 6d73         mov.w @r7+,r3
+ 2498: 6d72         mov.w @r7+,r2
+ 249a: 6d71         mov.w @r7+,r1
+ 249c: 6d70         mov.w @r7+,r0
+ 249e: 5470         rts
+
+; ==== sub_24a0  called from: 598e
+ 24a0: 6df0         mov.w r0,@-r7
+ 24a2: 6df1         mov.w r1,@-r7
+ 24a4: 6df2         mov.w r2,@-r7
+ 24a6: 6df3         mov.w r3,@-r7
+ 24a8: 6df4         mov.w r4,@-r7
+ 24aa: 6df5         mov.w r5,@-r7
+ 24ac: 6df6         mov.w r6,@-r7
+ 24ae: 1b87         subs #2,r7
+ 24b0: 1b87         subs #2,r7
+ 24b2: 6f760004     mov.w @(h0004,r7),r6
+ 24b6: ae00         cmp.b #h00,r6l
+ 24b8: b610         subx #h10,r6h
+ 24ba: 4608         bne h24c4
+ 24bc: 6f760014     mov.w @(h0014,r7),r6
+ 24c0: 6b86f7aa     mov.w r6,@hf7aa
+*24c4: 6f760004     mov.w @(h0004,r7),r6
+ 24c8: ee00         and #h00,r6l
+ 24ca: e6ff         and #hff,r6h
+ 24cc: ae00         cmp.b #h00,r6l
+ 24ce: b630         subx #h30,r6h
+ 24d0: 4636         bne h2508
+ 24d2: 6e7e0005     mov.b @(h0005,r7),r6l
+ 24d6: 0ced         mov.b r6l,r5l
+ 24d8: 68fe         mov.b r6l,@r7
+ 24da: 777d         bld #7,r5l
+ 24dc: 1e55         subx r5h,r5h
+ 24de: 6b06f7aa     mov.w @hf7aa,r6
+ 24e2: 0965         add.w r6,r5
+ 24e4: 6ff50002     mov.w r5,@(h0002,r7)
+ 24e8: 6b85f7aa     mov.w r5,@hf7aa
+ 24ec: 0d56         mov.w r5,r6
+ 24ee: aeff         cmp.b #hff,r6l
+ 24f0: b60f         subx #h0f,r6h
+ 24f2: 4f08         ble h24fc
+ 24f4: 79060fff     mov.w #h0fff,r6
+ 24f8: 6b86f7aa     mov.w r6,@hf7aa
+*24fc: 0d56         mov.w r5,r6
+ 24fe: 0d66         mov.w r6,r6
+ 2500: 4c06         bge h2508
+ 2502: 1966         sub.w r6,r6
+ 2504: 6b86f7aa     mov.w r6,@hf7aa
+*2508: 6b06f7aa     mov.w @hf7aa,r6
+ 250c: 6df6         mov.w r6,@-r7
+ 250e: fe28         mov.b #h28,r6l
+ 2510: 6df6         mov.w r6,@-r7
+ 2512: fe08         mov.b #h08,r6l
+ 2514: 6df6         mov.w r6,@-r7
+ 2516: fef0         mov.b #hf0,r6l
+ 2518: 5e0041b4     jsr @h41b4
+ 251c: 0b87         adds #2,r7
+ 251e: 0b87         adds #2,r7
+ 2520: 0b87         adds #2,r7
+ 2522: 5e001e7e     jsr @h1e7e
+ 2526: 5e005e58     jsr @h5e58
+ 252a: 5e0062e0     jsr @h62e0
+ 252e: 5e0070ec     jsr @h70ec
+ 2532: 79060001     mov.w #h0001,r6
+ 2536: 6df6         mov.w r6,@-r7
+ 2538: 7906001e     mov.w #h001e,r6
+ 253c: 6df6         mov.w r6,@-r7
+ 253e: 790681d6     mov.w #h81d6,r6
+ 2542: 5e000d56     jsr @h0d56
+ 2546: 0b87         adds #2,r7
+ 2548: 0b87         adds #2,r7
+ 254a: feff         mov.b #hff,r6l
+ 254c: 68fe         mov.b r6l,@r7
+*254e: 687e         mov.b @r7,r6l
+ 2550: 4714         beq h2566
+ 2552: 6b06f7aa     mov.w @hf7aa,r6
+ 2556: 6df6         mov.w r6,@-r7
+ 2558: 79069000     mov.w #h9000,r6
+ 255c: 5e001be2     jsr @h1be2
+ 2560: 0b87         adds #2,r7
+ 2562: 68fe         mov.b r6l,@r7
+ 2564: 40e8         bra h254e
+*2566: 0b87         adds #2,r7
+ 2568: 0b87         adds #2,r7
+ 256a: 0b87         adds #2,r7
+ 256c: 6d75         mov.w @r7+,r5
+ 256e: 6d74         mov.w @r7+,r4
+ 2570: 6d73         mov.w @r7+,r3
+ 2572: 6d72         mov.w @r7+,r2
+ 2574: 6d71         mov.w @r7+,r1
+ 2576: 6d70         mov.w @r7+,r0
+ 2578: 5470         rts
+
+; ==== sub_257a  called from: 
+ 257a: 6df0         mov.w r0,@-r7
+ 257c: 6df1         mov.w r1,@-r7
+ 257e: 6df2         mov.w r2,@-r7
+ 2580: 6df3         mov.w r3,@-r7
+ 2582: 6df4         mov.w r4,@-r7
+ 2584: 6df5         mov.w r5,@-r7
+ 2586: 6df6         mov.w r6,@-r7
+ 2588: 1b87         subs #2,r7
+ 258a: 1b87         subs #2,r7
+ 258c: 6b06f86e     mov.w @hf86e,r6
+ 2590: ae5a         cmp.b #h5a,r6l
+ 2592: b600         subx #h00,r6h
+ 2594: 4242         bhi h25d8
+ 2596: 6b06f86e     mov.w @hf86e,r6
+ 259a: 0d66         mov.w r6,r6
+ 259c: 4d3a         blt h25d8
+ 259e: 6b06f86e     mov.w @hf86e,r6
+ 25a2: 7905005a     mov.w #h005a,r5
+ 25a6: 1965         sub.w r6,r5
+ 25a8: 0955         add.w r5,r5
+ 25aa: 6f559628     mov.w @(h9628,r5),r5
+ 25ae: 1966         sub.w r6,r6
+ 25b0: 0d54         mov.w r5,r4
+ 25b2: 0d63         mov.w r6,r3
+ 25b4: fe0a         mov.b #h0a,r6l
+*25b6: 0944         add.w r4,r4
+ 25b8: 120b         rotxl r3l
+ 25ba: 1203         rotxl r3h
+ 25bc: 1a0e         dec r6l
+ 25be: 46f6         bne h25b6
+ 25c0: 0d35         mov.w r3,r5
+ 25c2: 0d46         mov.w r4,r6
+ 25c4: 1933         sub.w r3,r3
+ 25c6: 79042710     mov.w #h2710,r4
+ 25ca: 5e0003ae     jsr @h03ae
+ 25ce: 6ff60002     mov.w r6,@(h0002,r7)
+ 25d2: 8e00         add.b #h00,r6l
+ 25d4: 9608         addx #h08,r6h
+ 25d6: 69f6         mov.w r6,@r7
+*25d8: 6b06f86e     mov.w @hf86e,r6
+ 25dc: aeb4         cmp.b #hb4,r6l
+ 25de: b600         subx #h00,r6h
+ 25e0: 423e         bhi h2620
+ 25e2: 6b06f86e     mov.w @hf86e,r6
+ 25e6: ae5a         cmp.b #h5a,r6l
+ 25e8: b600         subx #h00,r6h
+ 25ea: 4334         bls h2620
+ 25ec: 6b06f86e     mov.w @hf86e,r6
+ 25f0: 0966         add.w r6,r6
+ 25f2: 6f669574     mov.w @(h9574,r6),r6
+ 25f6: 1955         sub.w r5,r5
+ 25f8: 0d64         mov.w r6,r4
+ 25fa: 0d53         mov.w r5,r3
+ 25fc: fe0a         mov.b #h0a,r6l
+*25fe: 0944         add.w r4,r4
+ 2600: 120b         rotxl r3l
+ 2602: 1203         rotxl r3h
+ 2604: 1a0e         dec r6l
+ 2606: 46f6         bne h25fe
+ 2608: 0d35         mov.w r3,r5
+ 260a: 0d46         mov.w r4,r6
+ 260c: 1933         sub.w r3,r3
+ 260e: 79042710     mov.w #h2710,r4
+ 2612: 5e0003ae     jsr @h03ae
+ 2616: 6ff60002     mov.w r6,@(h0002,r7)
+ 261a: 8e00         add.b #h00,r6l
+ 261c: 9608         addx #h08,r6h
+ 261e: 69f6         mov.w r6,@r7
+*2620: 6b06f86e     mov.w @hf86e,r6
+ 2624: ae0e         cmp.b #h0e,r6l
+ 2626: b601         subx #h01,r6h
+ 2628: 4246         bhi h2670
+ 262a: 6b06f86e     mov.w @hf86e,r6
+ 262e: aeb4         cmp.b #hb4,r6l
+ 2630: b600         subx #h00,r6h
+ 2632: 433c         bls h2670
+ 2634: 6b06f86e     mov.w @hf86e,r6
+ 2638: 7905010e     mov.w #h010e,r5
+ 263c: 1965         sub.w r6,r5
+ 263e: 0955         add.w r5,r5
+ 2640: 6f559628     mov.w @(h9628,r5),r5
+ 2644: 1966         sub.w r6,r6
+ 2646: 0d54         mov.w r5,r4
+ 2648: 0d63         mov.w r6,r3
+ 264a: fe0a         mov.b #h0a,r6l
+*264c: 0944         add.w r4,r4
+ 264e: 120b         rotxl r3l
+ 2650: 1203         rotxl r3h
+ 2652: 1a0e         dec r6l
+ 2654: 46f6         bne h264c
+ 2656: 0d35         mov.w r3,r5
+ 2658: 0d46         mov.w r4,r6
+ 265a: 1933         sub.w r3,r3
+ 265c: 79042710     mov.w #h2710,r4
+ 2660: 5e0003ae     jsr @h03ae
+ 2664: 79050800     mov.w #h0800,r5
+ 2668: 1965         sub.w r6,r5
+ 266a: 6ff60002     mov.w r6,@(h0002,r7)
+ 266e: 69f5         mov.w r5,@r7
+*2670: 6b06f86e     mov.w @hf86e,r6
+ 2674: ae68         cmp.b #h68,r6l
+ 2676: b601         subx #h01,r6h
+ 2678: 4440         bcc h26ba
+ 267a: 6b06f86e     mov.w @hf86e,r6
+ 267e: ae0e         cmp.b #h0e,r6l
+ 2680: b601         subx #h01,r6h
+ 2682: 4336         bls h26ba
+ 2684: 6b06f86e     mov.w @hf86e,r6
+ 2688: 0966         add.w r6,r6
+ 268a: 6f66940c     mov.w @(h940c,r6),r6
+ 268e: 1955         sub.w r5,r5
+ 2690: 0d64         mov.w r6,r4
+ 2692: 0d53         mov.w r5,r3
+ 2694: fe0a         mov.b #h0a,r6l
+*2696: 0944         add.w r4,r4
+ 2698: 120b         rotxl r3l
+ 269a: 1203         rotxl r3h
+ 269c: 1a0e         dec r6l
+ 269e: 46f6         bne h2696
+ 26a0: 0d35         mov.w r3,r5
+ 26a2: 0d46         mov.w r4,r6
+ 26a4: 1933         sub.w r3,r3
+ 26a6: 79042710     mov.w #h2710,r4
+ 26aa: 5e0003ae     jsr @h03ae
+ 26ae: 79050800     mov.w #h0800,r5
+ 26b2: 1965         sub.w r6,r5
+ 26b4: 6ff60002     mov.w r6,@(h0002,r7)
+ 26b8: 69f5         mov.w r5,@r7
+*26ba: 6a0ef7bc     mov.b @hf7bc,r6l
+ 26be: 732e         btst #2,r6l
+ 26c0: 461c         bne h26de
+ 26c2: 6b06f86e     mov.w @hf86e,r6
+ 26c6: 4616         bne h26de
+ 26c8: 79060800     mov.w #h0800,r6
+ 26cc: 69f6         mov.w r6,@r7
+ 26ce: 79064d02     mov.w #h4d02,r6
+ 26d2: 5e0011c2     jsr @h11c2
+ 26d6: fe08         mov.b #h08,r6l
+ 26d8: 6a8ef7bc     mov.b r6l,@hf7bc
+ 26dc: 400c         bra h26ea
+*26de: 6b06f86e     mov.w @hf86e,r6
+ 26e2: 8e05         add.b #h05,r6l
+ 26e4: 9600         addx #h00,r6h
+ 26e6: 6b86f86e     mov.w r6,@hf86e
+*26ea: 6b06f86e     mov.w @hf86e,r6
+ 26ee: ae68         cmp.b #h68,r6l
+ 26f0: b601         subx #h01,r6h
+ 26f2: 4506         bcs h26fa
+ 26f4: 1966         sub.w r6,r6
+ 26f6: 6b86f86e     mov.w r6,@hf86e
+*26fa: 6976         mov.w @r7,r6
+ 26fc: 6df6         mov.w r6,@-r7
+ 26fe: fe28         mov.b #h28,r6l
+ 2700: 6df6         mov.w r6,@-r7
+ 2702: fe08         mov.b #h08,r6l
+ 2704: 6df6         mov.w r6,@-r7
+ 2706: fef0         mov.b #hf0,r6l
+ 2708: 5e0041b4     jsr @h41b4
+ 270c: 0b87         adds #2,r7
+ 270e: 0b87         adds #2,r7
+ 2710: 0b87         adds #2,r7
+ 2712: 0b87         adds #2,r7
+ 2714: 0b87         adds #2,r7
+ 2716: 6d76         mov.w @r7+,r6
+ 2718: 6d75         mov.w @r7+,r5
+ 271a: 6d74         mov.w @r7+,r4
+ 271c: 6d73         mov.w @r7+,r3
+ 271e: 6d72         mov.w @r7+,r2
+ 2720: 6d71         mov.w @r7+,r1
+ 2722: 6d70         mov.w @r7+,r0
+ 2724: 5470         rts
+
+; ==== sub_2726  called from: 
+ 2726: 6df0         mov.w r0,@-r7
+ 2728: 6df1         mov.w r1,@-r7
+ 272a: 6df2         mov.w r2,@-r7
+ 272c: 6df3         mov.w r3,@-r7
+ 272e: 6df4         mov.w r4,@-r7
+ 2730: 6df5         mov.w r5,@-r7
+ 2732: 6df6         mov.w r6,@-r7
+ 2734: 6976         mov.w @r7,r6
+ 2736: ae00         cmp.b #h00,r6l
+ 2738: b613         subx #h13,r6h
+ 273a: 460a         bne h2746
+ 273c: 6f760010     mov.w @(h0010,r7),r6
+ 2740: 6b86f86c     mov.w r6,@hf86c
+ 2744: 4030         bra h2776
+*2746: 6976         mov.w @r7,r6
+ 2748: ae01         cmp.b #h01,r6l
+ 274a: b633         subx #h33,r6h
+ 274c: 4614         bne h2762
+ 274e: 6b06f86c     mov.w @hf86c,r6
+ 2752: aeff         cmp.b #hff,r6l
+ 2754: b607         subx #h07,r6h
+ 2756: 440a         bcc h2762
+ 2758: 6b06f86c     mov.w @hf86c,r6
+ 275c: 0b06         adds #1,r6
+ 275e: 6b86f86c     mov.w r6,@hf86c
+*2762: 6976         mov.w @r7,r6
+ 2764: ae00         cmp.b #h00,r6l
+ 2766: b633         subx #h33,r6h
+ 2768: 460c         bne h2776
+ 276a: 6b06f86c     mov.w @hf86c,r6
+ 276e: 4706         beq h2776
+ 2770: 1b06         subs #1,r6
+ 2772: 6b86f86c     mov.w r6,@hf86c
+*2776: 6b06f86c     mov.w @hf86c,r6
+ 277a: 6df6         mov.w r6,@-r7
+ 277c: 79069300     mov.w #h9300,r6
+ 2780: 5e001be2     jsr @h1be2
+ 2784: 0b87         adds #2,r7
+ 2786: 0b87         adds #2,r7
+ 2788: 6d75         mov.w @r7+,r5
+ 278a: 6d74         mov.w @r7+,r4
+ 278c: 6d73         mov.w @r7+,r3
+ 278e: 6d72         mov.w @r7+,r2
+ 2790: 6d71         mov.w @r7+,r1
+ 2792: 6d70         mov.w @r7+,r0
+ 2794: 5470         rts
+
+; ==== sub_2796  called from: 
+ 2796: 6df0         mov.w r0,@-r7
+ 2798: 6df1         mov.w r1,@-r7
+ 279a: 6df2         mov.w r2,@-r7
+ 279c: 6df3         mov.w r3,@-r7
+ 279e: 6df4         mov.w r4,@-r7
+ 27a0: 6df5         mov.w r5,@-r7
+ 27a2: 6df6         mov.w r6,@-r7
+ 27a4: 6e7e0001     mov.b @(h0001,r7),r6l
+ 27a8: ae01         cmp.b #h01,r6l
+ 27aa: 462c         bne h27d8
+ 27ac: 1966         sub.w r6,r6
+ 27ae: 6b86f86e     mov.w r6,@hf86e
+ 27b2: fe04         mov.b #h04,r6l
+ 27b4: 6a8ef7bc     mov.b r6l,@hf7bc
+ 27b8: 790600ff     mov.w #h00ff,r6
+ 27bc: 6df6         mov.w r6,@-r7
+ 27be: 79060047     mov.w #h0047,r6
+ 27c2: 6df6         mov.w r6,@-r7
+ 27c4: 7906257a     mov.w #h257a,r6
+ 27c8: 5e0009be     jsr @h09be
+ 27cc: 0b87         adds #2,r7
+ 27ce: 0b87         adds #2,r7
+ 27d0: 79064d04     mov.w #h4d04,r6
+ 27d4: 5e0011c2     jsr @h11c2
+*27d8: 6e7e0001     mov.b @(h0001,r7),r6l
+ 27dc: 460a         bne h27e8
+ 27de: 6a0ef7bc     mov.b @hf7bc,r6l
+ 27e2: ee00         and #h00,r6l
+ 27e4: 6a8ef7bc     mov.b r6l,@hf7bc
+*27e8: 0b87         adds #2,r7
+ 27ea: 6d75         mov.w @r7+,r5
+ 27ec: 6d74         mov.w @r7+,r4
+ 27ee: 6d73         mov.w @r7+,r3
+ 27f0: 6d72         mov.w @r7+,r2
+ 27f2: 6d71         mov.w @r7+,r1
+ 27f4: 6d70         mov.w @r7+,r0
+ 27f6: 5470         rts
+
+; ==== sub_27f8  called from: 
+ 27f8: 6df0         mov.w r0,@-r7
+ 27fa: 6df1         mov.w r1,@-r7
+ 27fc: 6df2         mov.w r2,@-r7
+ 27fe: 6df3         mov.w r3,@-r7
+ 2800: 6df4         mov.w r4,@-r7
+ 2802: 6df5         mov.w r5,@-r7
+ 2804: 6df6         mov.w r6,@-r7
+ 2806: 1b87         subs #2,r7
+ 2808: 6e7e0003     mov.b @(h0003,r7),r6l
+ 280c: ae01         cmp.b #h01,r6l
+ 280e: 4606         bne h2816
+ 2810: fe02         mov.b #h02,r6l
+ 2812: 6a8ef7bd     mov.b r6l,@hf7bd
+*2816: 6e7e0003     mov.b @(h0003,r7),r6l
+ 281a: 4606         bne h2822
+ 281c: 18ee         sub.b r6l,r6l
+ 281e: 6a8ef7bd     mov.b r6l,@hf7bd
+*2822: 0b87         adds #2,r7
+ 2824: 0b87         adds #2,r7
+ 2826: 6d75         mov.w @r7+,r5
+ 2828: 6d74         mov.w @r7+,r4
+ 282a: 6d73         mov.w @r7+,r3
+ 282c: 6d72         mov.w @r7+,r2
+ 282e: 6d71         mov.w @r7+,r1
+ 2830: 6d70         mov.w @r7+,r0
+ 2832: 5470         rts
+
+; ==== sub_2834  called from: 56a6
+ 2834: 6df0         mov.w r0,@-r7
+ 2836: 6df1         mov.w r1,@-r7
+ 2838: 6df2         mov.w r2,@-r7
+ 283a: 6df3         mov.w r3,@-r7
+ 283c: 6df4         mov.w r4,@-r7
+ 283e: 6df5         mov.w r5,@-r7
+ 2840: 6df6         mov.w r6,@-r7
+ 2842: 1b87         subs #2,r7
+ 2844: 1b87         subs #2,r7
+ 2846: 6e7e0005     mov.b @(h0005,r7),r6l
+ 284a: 68fe         mov.b r6l,@r7
+ 284c: 6f760004     mov.w @(h0004,r7),r6
+ 2850: ee00         and #h00,r6l
+ 2852: e6ff         and #hff,r6h
+ 2854: ae00         cmp.b #h00,r6l
+ 2856: b605         subx #h05,r6h
+ 2858: 4606         bne h2860
+ 285a: 687e         mov.b @r7,r6l
+ 285c: 6a8ef7b1     mov.b r6l,@hf7b1
+*2860: 6f760004     mov.w @(h0004,r7),r6
+ 2864: ee00         and #h00,r6l
+ 2866: e6ff         and #hff,r6h
+ 2868: ae00         cmp.b #h00,r6l
+ 286a: b625         subx #h25,r6h
+ 286c: 4634         bne h28a2
+ 286e: 687e         mov.b @r7,r6l
+ 2870: 777e         bld #7,r6l
+ 2872: 1e66         subx r6h,r6h
+ 2874: 6a0df7b1     mov.b @hf7b1,r5l
+ 2878: 08de         add.b r5l,r6l
+ 287a: 9600         addx #h00,r6h
+ 287c: 6ff60002     mov.w r6,@(h0002,r7)
+ 2880: 6a8ef7b1     mov.b r6l,@hf7b1
+ 2884: 6f760002     mov.w @(h0002,r7),r6
+ 2888: aeff         cmp.b #hff,r6l
+ 288a: b600         subx #h00,r6h
+ 288c: 4f06         ble h2894
+ 288e: feff         mov.b #hff,r6l
+ 2890: 6a8ef7b1     mov.b r6l,@hf7b1
+*2894: 6f760002     mov.w @(h0002,r7),r6
+ 2898: 0d66         mov.w r6,r6
+ 289a: 4c06         bge h28a2
+ 289c: 18ee         sub.b r6l,r6l
+ 289e: 6a8ef7b1     mov.b r6l,@hf7b1
+*28a2: 6a0ef7b1     mov.b @hf7b1,r6l
+ 28a6: 1866         sub.b r6h,r6h
+ 28a8: 6df6         mov.w r6,@-r7
+ 28aa: 18ee         sub.b r6l,r6l
+ 28ac: 6df6         mov.w r6,@-r7
+ 28ae: fe30         mov.b #h30,r6l
+ 28b0: 6df6         mov.w r6,@-r7
+ 28b2: fef0         mov.b #hf0,r6l
+ 28b4: 5e0041b4     jsr @h41b4
+ 28b8: 0b87         adds #2,r7
+ 28ba: 0b87         adds #2,r7
+ 28bc: 0b87         adds #2,r7
+ 28be: 6a0ef7b1     mov.b @hf7b1,r6l
+ 28c2: 1866         sub.b r6h,r6h
+ 28c4: c685         or #h85,r6h
+ 28c6: 5e0011c2     jsr @h11c2
+ 28ca: 0b87         adds #2,r7
+ 28cc: 0b87         adds #2,r7
+ 28ce: 0b87         adds #2,r7
+ 28d0: 6d75         mov.w @r7+,r5
+ 28d2: 6d74         mov.w @r7+,r4
+ 28d4: 6d73         mov.w @r7+,r3
+ 28d6: 6d72         mov.w @r7+,r2
+ 28d8: 6d71         mov.w @r7+,r1
+ 28da: 6d70         mov.w @r7+,r0
+ 28dc: 5470         rts
+
+; ==== sub_28de  called from: 56ca
+ 28de: 6df0         mov.w r0,@-r7
+ 28e0: 6df1         mov.w r1,@-r7
+ 28e2: 6df2         mov.w r2,@-r7
+ 28e4: 6df3         mov.w r3,@-r7
+ 28e6: 6df4         mov.w r4,@-r7
+ 28e8: 6df5         mov.w r5,@-r7
+ 28ea: 6df6         mov.w r6,@-r7
+ 28ec: 1b87         subs #2,r7
+ 28ee: 1b87         subs #2,r7
+ 28f0: 6e7e0005     mov.b @(h0005,r7),r6l
+ 28f4: 68fe         mov.b r6l,@r7
+ 28f6: 6f760004     mov.w @(h0004,r7),r6
+ 28fa: ee00         and #h00,r6l
+ 28fc: e6ff         and #hff,r6h
+ 28fe: ae00         cmp.b #h00,r6l
+ 2900: b607         subx #h07,r6h
+ 2902: 4606         bne h290a
+ 2904: 687e         mov.b @r7,r6l
+ 2906: 6a8ef7b2     mov.b r6l,@hf7b2
+*290a: 6f760004     mov.w @(h0004,r7),r6
+ 290e: ee00         and #h00,r6l
+ 2910: e6ff         and #hff,r6h
+ 2912: ae00         cmp.b #h00,r6l
+ 2914: b627         subx #h27,r6h
+ 2916: 4634         bne h294c
+ 2918: 687e         mov.b @r7,r6l
+ 291a: 777e         bld #7,r6l
+ 291c: 1e66         subx r6h,r6h
+ 291e: 6a0df7b2     mov.b @hf7b2,r5l
+ 2922: 08de         add.b r5l,r6l
+ 2924: 9600         addx #h00,r6h
+ 2926: 6ff60002     mov.w r6,@(h0002,r7)
+ 292a: 6a8ef7b2     mov.b r6l,@hf7b2
+ 292e: 6f760002     mov.w @(h0002,r7),r6
+ 2932: aeff         cmp.b #hff,r6l
+ 2934: b600         subx #h00,r6h
+ 2936: 4f06         ble h293e
+ 2938: feff         mov.b #hff,r6l
+ 293a: 6a8ef7b2     mov.b r6l,@hf7b2
+*293e: 6f760002     mov.w @(h0002,r7),r6
+ 2942: 0d66         mov.w r6,r6
+ 2944: 4c06         bge h294c
+ 2946: 18ee         sub.b r6l,r6l
+ 2948: 6a8ef7b2     mov.b r6l,@hf7b2
+*294c: 6a0ef7b2     mov.b @hf7b2,r6l
+ 2950: 1866         sub.b r6h,r6h
+ 2952: 6df6         mov.w r6,@-r7
+ 2954: 18ee         sub.b r6l,r6l
+ 2956: 6df6         mov.w r6,@-r7
+ 2958: fe34         mov.b #h34,r6l
+ 295a: 6df6         mov.w r6,@-r7
+ 295c: fef0         mov.b #hf0,r6l
+ 295e: 5e0041b4     jsr @h41b4
+ 2962: 0b87         adds #2,r7
+ 2964: 0b87         adds #2,r7
+ 2966: 0b87         adds #2,r7
+ 2968: 6a0ef7b2     mov.b @hf7b2,r6l
+ 296c: 1866         sub.b r6h,r6h
+ 296e: c687         or #h87,r6h
+ 2970: 5e0011c2     jsr @h11c2
+ 2974: 0b87         adds #2,r7
+ 2976: 0b87         adds #2,r7
+ 2978: 0b87         adds #2,r7
+ 297a: 6d75         mov.w @r7+,r5
+ 297c: 6d74         mov.w @r7+,r4
+ 297e: 6d73         mov.w @r7+,r3
+ 2980: 6d72         mov.w @r7+,r2
+ 2982: 6d71         mov.w @r7+,r1
+ 2984: 6d70         mov.w @r7+,r0
+ 2986: 5470         rts
+
+; ==== sub_2988  called from: 56ee
+ 2988: 6df0         mov.w r0,@-r7
+ 298a: 6df1         mov.w r1,@-r7
+ 298c: 6df2         mov.w r2,@-r7
+ 298e: 6df3         mov.w r3,@-r7
+ 2990: 6df4         mov.w r4,@-r7
+ 2992: 6df5         mov.w r5,@-r7
+ 2994: 6df6         mov.w r6,@-r7
+ 2996: 1b87         subs #2,r7
+ 2998: 1b87         subs #2,r7
+ 299a: 6e7e0005     mov.b @(h0005,r7),r6l
+ 299e: 68fe         mov.b r6l,@r7
+ 29a0: 6f760004     mov.w @(h0004,r7),r6
+ 29a4: ee00         and #h00,r6l
+ 29a6: e6ff         and #hff,r6h
+ 29a8: ae00         cmp.b #h00,r6l
+ 29aa: b604         subx #h04,r6h
+ 29ac: 4606         bne h29b4
+ 29ae: 687e         mov.b @r7,r6l
+ 29b0: 6a8ef7b3     mov.b r6l,@hf7b3
+*29b4: 6f760004     mov.w @(h0004,r7),r6
+ 29b8: ee00         and #h00,r6l
+ 29ba: e6ff         and #hff,r6h
+ 29bc: ae00         cmp.b #h00,r6l
+ 29be: b624         subx #h24,r6h
+ 29c0: 4634         bne h29f6
+ 29c2: 687e         mov.b @r7,r6l
+ 29c4: 777e         bld #7,r6l
+ 29c6: 1e66         subx r6h,r6h
+ 29c8: 6a0df7b3     mov.b @hf7b3,r5l
+ 29cc: 08de         add.b r5l,r6l
+ 29ce: 9600         addx #h00,r6h
+ 29d0: 6ff60002     mov.w r6,@(h0002,r7)
+ 29d4: 6a8ef7b3     mov.b r6l,@hf7b3
+ 29d8: 6f760002     mov.w @(h0002,r7),r6
+ 29dc: aeff         cmp.b #hff,r6l
+ 29de: b600         subx #h00,r6h
+ 29e0: 4f06         ble h29e8
+ 29e2: feff         mov.b #hff,r6l
+ 29e4: 6a8ef7b3     mov.b r6l,@hf7b3
+*29e8: 6f760002     mov.w @(h0002,r7),r6
+ 29ec: 0d66         mov.w r6,r6
+ 29ee: 4c06         bge h29f6
+ 29f0: 18ee         sub.b r6l,r6l
+ 29f2: 6a8ef7b3     mov.b r6l,@hf7b3
+*29f6: 6a0ef7b3     mov.b @hf7b3,r6l
+ 29fa: 1866         sub.b r6h,r6h
+ 29fc: 6df6         mov.w r6,@-r7
+ 29fe: 18ee         sub.b r6l,r6l
+ 2a00: 6df6         mov.w r6,@-r7
+ 2a02: fe31         mov.b #h31,r6l
+ 2a04: 6df6         mov.w r6,@-r7
+ 2a06: fef0         mov.b #hf0,r6l
+ 2a08: 5e0041b4     jsr @h41b4
+ 2a0c: 0b87         adds #2,r7
+ 2a0e: 0b87         adds #2,r7
+ 2a10: 0b87         adds #2,r7
+ 2a12: 6a0ef7b3     mov.b @hf7b3,r6l
+ 2a16: 1866         sub.b r6h,r6h
+ 2a18: c684         or #h84,r6h
+ 2a1a: 5e0011c2     jsr @h11c2
+ 2a1e: 0b87         adds #2,r7
+ 2a20: 0b87         adds #2,r7
+ 2a22: 0b87         adds #2,r7
+ 2a24: 6d75         mov.w @r7+,r5
+ 2a26: 6d74         mov.w @r7+,r4
+ 2a28: 6d73         mov.w @r7+,r3
+ 2a2a: 6d72         mov.w @r7+,r2
+ 2a2c: 6d71         mov.w @r7+,r1
+ 2a2e: 6d70         mov.w @r7+,r0
+ 2a30: 5470         rts
+
+; ==== sub_2a32  called from: 5712
+ 2a32: 6df0         mov.w r0,@-r7
+ 2a34: 6df1         mov.w r1,@-r7
+ 2a36: 6df2         mov.w r2,@-r7
+ 2a38: 6df3         mov.w r3,@-r7
+ 2a3a: 6df4         mov.w r4,@-r7
+ 2a3c: 6df5         mov.w r5,@-r7
+ 2a3e: 6df6         mov.w r6,@-r7
+ 2a40: 1b87         subs #2,r7
+ 2a42: 1b87         subs #2,r7
+ 2a44: 6e7e0005     mov.b @(h0005,r7),r6l
+ 2a48: 68fe         mov.b r6l,@r7
+ 2a4a: 6f760004     mov.w @(h0004,r7),r6
+ 2a4e: ee00         and #h00,r6l
+ 2a50: e6ff         and #hff,r6h
+ 2a52: ae00         cmp.b #h00,r6l
+ 2a54: b606         subx #h06,r6h
+ 2a56: 4606         bne h2a5e
+ 2a58: 687e         mov.b @r7,r6l
+ 2a5a: 6a8ef7b4     mov.b r6l,@hf7b4
+*2a5e: 6f760004     mov.w @(h0004,r7),r6
+ 2a62: ee00         and #h00,r6l
+ 2a64: e6ff         and #hff,r6h
+ 2a66: ae00         cmp.b #h00,r6l
+ 2a68: b626         subx #h26,r6h
+ 2a6a: 4634         bne h2aa0
+ 2a6c: 687e         mov.b @r7,r6l
+ 2a6e: 777e         bld #7,r6l
+ 2a70: 1e66         subx r6h,r6h
+ 2a72: 6a0df7b4     mov.b @hf7b4,r5l
+ 2a76: 08de         add.b r5l,r6l
+ 2a78: 9600         addx #h00,r6h
+ 2a7a: 6ff60002     mov.w r6,@(h0002,r7)
+ 2a7e: 6a8ef7b4     mov.b r6l,@hf7b4
+ 2a82: 6f760002     mov.w @(h0002,r7),r6
+ 2a86: aeff         cmp.b #hff,r6l
+ 2a88: b600         subx #h00,r6h
+ 2a8a: 4f06         ble h2a92
+ 2a8c: feff         mov.b #hff,r6l
+ 2a8e: 6a8ef7b4     mov.b r6l,@hf7b4
+*2a92: 6f760002     mov.w @(h0002,r7),r6
+ 2a96: 0d66         mov.w r6,r6
+ 2a98: 4c06         bge h2aa0
+ 2a9a: 18ee         sub.b r6l,r6l
+ 2a9c: 6a8ef7b4     mov.b r6l,@hf7b4
+*2aa0: 6a0ef7b4     mov.b @hf7b4,r6l
+ 2aa4: 1866         sub.b r6h,r6h
+ 2aa6: 6df6         mov.w r6,@-r7
+ 2aa8: 18ee         sub.b r6l,r6l
+ 2aaa: 6df6         mov.w r6,@-r7
+ 2aac: fe35         mov.b #h35,r6l
+ 2aae: 6df6         mov.w r6,@-r7
+ 2ab0: fef0         mov.b #hf0,r6l
+ 2ab2: 5e0041b4     jsr @h41b4
+ 2ab6: 0b87         adds #2,r7
+ 2ab8: 0b87         adds #2,r7
+ 2aba: 0b87         adds #2,r7
+ 2abc: 6a0ef7b4     mov.b @hf7b4,r6l
+ 2ac0: 1866         sub.b r6h,r6h
+ 2ac2: c686         or #h86,r6h
+ 2ac4: 5e0011c2     jsr @h11c2
+ 2ac8: 0b87         adds #2,r7
+ 2aca: 0b87         adds #2,r7
+ 2acc: 0b87         adds #2,r7
+ 2ace: 6d75         mov.w @r7+,r5
+ 2ad0: 6d74         mov.w @r7+,r4
+ 2ad2: 6d73         mov.w @r7+,r3
+ 2ad4: 6d72         mov.w @r7+,r2
+ 2ad6: 6d71         mov.w @r7+,r1
+ 2ad8: 6d70         mov.w @r7+,r0
+ 2ada: 5470         rts
+
+; ==== sub_2adc  called from: 
+ 2adc: 6df0         mov.w r0,@-r7
+ 2ade: 6df1         mov.w r1,@-r7
+ 2ae0: 6df2         mov.w r2,@-r7
+ 2ae2: 6df3         mov.w r3,@-r7
+ 2ae4: 6df4         mov.w r4,@-r7
+ 2ae6: 6df5         mov.w r5,@-r7
+ 2ae8: 6df6         mov.w r6,@-r7
+ 2aea: 1b87         subs #2,r7
+ 2aec: 6e7e0003     mov.b @(h0003,r7),r6l
+ 2af0: ae01         cmp.b #h01,r6l
+ 2af2: 4606         bne h2afa
+ 2af4: fe03         mov.b #h03,r6l
+ 2af6: 6a8ef7bd     mov.b r6l,@hf7bd
+*2afa: 6e7e0003     mov.b @(h0003,r7),r6l
+ 2afe: 4606         bne h2b06
+ 2b00: 18ee         sub.b r6l,r6l
+ 2b02: 6a8ef7bd     mov.b r6l,@hf7bd
+*2b06: 0b87         adds #2,r7
+ 2b08: 0b87         adds #2,r7
+ 2b0a: 6d75         mov.w @r7+,r5
+ 2b0c: 6d74         mov.w @r7+,r4
+ 2b0e: 6d73         mov.w @r7+,r3
+ 2b10: 6d72         mov.w @r7+,r2
+ 2b12: 6d71         mov.w @r7+,r1
+ 2b14: 6d70         mov.w @r7+,r0
+ 2b16: 5470         rts
+
+; ==== sub_2b18  called from: 
+ 2b18: 6df0         mov.w r0,@-r7
+ 2b1a: 6df1         mov.w r1,@-r7
+ 2b1c: 6df2         mov.w r2,@-r7
+ 2b1e: 6df3         mov.w r3,@-r7
+ 2b20: 6df4         mov.w r4,@-r7
+ 2b22: 6df5         mov.w r5,@-r7
+ 2b24: 6df6         mov.w r6,@-r7
+ 2b26: 1b87         subs #2,r7
+ 2b28: 6e7e0003     mov.b @(h0003,r7),r6l
+ 2b2c: ae01         cmp.b #h01,r6l
+ 2b2e: 460a         bne h2b3a
+ 2b30: 7fb27070     bset #7,@P1DR
+ 2b34: 79065d04     mov.w #h5d04,r6
+ 2b38: 69f6         mov.w r6,@r7
+*2b3a: 6e7e0003     mov.b @(h0003,r7),r6l
+ 2b3e: 460c         bne h2b4c
+ 2b40: 2eb2         mov.b @P1DR,r6l
+ 2b42: ee3f         and #h3f,r6l
+ 2b44: 3eb2         mov.b r6l,@P1DR
+ 2b46: 79065d02     mov.w #h5d02,r6
+ 2b4a: 69f6         mov.w r6,@r7
+*2b4c: feff         mov.b #hff,r6l
+ 2b4e: 6efe0003     mov.b r6l,@(h0003,r7)
+*2b52: 6e7e0003     mov.b @(h0003,r7),r6l
+ 2b56: 470c         beq h2b64
+ 2b58: 6976         mov.w @r7,r6
+ 2b5a: 5e0011c2     jsr @h11c2
+ 2b5e: 6efe0003     mov.b r6l,@(h0003,r7)
+ 2b62: 40ee         bra h2b52
+*2b64: 0b87         adds #2,r7
+ 2b66: 0b87         adds #2,r7
+ 2b68: 6d75         mov.w @r7+,r5
+ 2b6a: 6d74         mov.w @r7+,r4
+ 2b6c: 6d73         mov.w @r7+,r3
+ 2b6e: 6d72         mov.w @r7+,r2
+ 2b70: 6d71         mov.w @r7+,r1
+ 2b72: 6d70         mov.w @r7+,r0
+ 2b74: 5470         rts
+
+; ==== sub_2b76  called from: 
+ 2b76: 6df0         mov.w r0,@-r7
+ 2b78: 6df1         mov.w r1,@-r7
+ 2b7a: 6df2         mov.w r2,@-r7
+ 2b7c: 6df3         mov.w r3,@-r7
+ 2b7e: 6df4         mov.w r4,@-r7
+ 2b80: 6df5         mov.w r5,@-r7
+ 2b82: 6df6         mov.w r6,@-r7
+ 2b84: 1b87         subs #2,r7
+ 2b86: 1b87         subs #2,r7
+ 2b88: 6e7e0005     mov.b @(h0005,r7),r6l
+ 2b8c: ae01         cmp.b #h01,r6l
+ 2b8e: 4618         bne h2ba8
+ 2b90: 6a0ef7c8     mov.b @hf7c8,r6l
+ 2b94: 4612         bne h2ba8
+ 2b96: 2ebb         mov.b @P6DR,r6l
+ 2b98: ee1f         and #h1f,r6l
+ 2b9a: 3ebb         mov.b r6l,@P6DR
+ 2b9c: fe01         mov.b #h01,r6l
+ 2b9e: 6a8ef7c7     mov.b r6l,@hf7c7
+ 2ba2: 79064704     mov.w #h4704,r6
+ 2ba6: 69f6         mov.w r6,@r7
+*2ba8: 6e7e0005     mov.b @(h0005,r7),r6l
+ 2bac: 4616         bne h2bc4
+ 2bae: 6a0ef7c8     mov.b @hf7c8,r6l
+ 2bb2: 4610         bne h2bc4
+ 2bb4: 7fbb7050     bset #5,@P6DR
+ 2bb8: 18ee         sub.b r6l,r6l
+ 2bba: 6a8ef7c7     mov.b r6l,@hf7c7
+ 2bbe: 79064702     mov.w #h4702,r6
+ 2bc2: 69f6         mov.w r6,@r7
+*2bc4: feff         mov.b #hff,r6l
+ 2bc6: 6efe0002     mov.b r6l,@(h0002,r7)
+*2bca: 6e7e0002     mov.b @(h0002,r7),r6l
+ 2bce: 470c         beq h2bdc
+ 2bd0: 6976         mov.w @r7,r6
+ 2bd2: 5e0011c2     jsr @h11c2
+ 2bd6: 6efe0002     mov.b r6l,@(h0002,r7)
+ 2bda: 40ee         bra h2bca
+*2bdc: 0b87         adds #2,r7
+ 2bde: 0b87         adds #2,r7
+ 2be0: 0b87         adds #2,r7
+ 2be2: 6d75         mov.w @r7+,r5
+ 2be4: 6d74         mov.w @r7+,r4
+ 2be6: 6d73         mov.w @r7+,r3
+ 2be8: 6d72         mov.w @r7+,r2
+ 2bea: 6d71         mov.w @r7+,r1
+ 2bec: 6d70         mov.w @r7+,r0
+ 2bee: 5470         rts
+
+; ==== sub_2bf0  called from: 
+ 2bf0: 6df0         mov.w r0,@-r7
+ 2bf2: 6df1         mov.w r1,@-r7
+ 2bf4: 6df2         mov.w r2,@-r7
+ 2bf6: 6df3         mov.w r3,@-r7
+ 2bf8: 6df4         mov.w r4,@-r7
+ 2bfa: 6df5         mov.w r5,@-r7
+ 2bfc: 6df6         mov.w r6,@-r7
+ 2bfe: 6a0ef7c7     mov.b @hf7c7,r6l
+ 2c02: 4618         bne h2c1c
+ 2c04: 6a0ef7c8     mov.b @hf7c8,r6l
+ 2c08: 4612         bne h2c1c
+ 2c0a: 18ee         sub.b r6l,r6l
+ 2c0c: 6a8ef7c7     mov.b r6l,@hf7c7
+ 2c10: 7fbb7050     bset #5,@P6DR
+ 2c14: 79064702     mov.w #h4702,r6
+ 2c18: 5e0011c2     jsr @h11c2
+*2c1c: 6d76         mov.w @r7+,r6
+ 2c1e: 6d75         mov.w @r7+,r5
+ 2c20: 6d74         mov.w @r7+,r4
+ 2c22: 6d73         mov.w @r7+,r3
+ 2c24: 6d72         mov.w @r7+,r2
+ 2c26: 6d71         mov.w @r7+,r1
+ 2c28: 6d70         mov.w @r7+,r0
+ 2c2a: 5470         rts
+
+; ==== sub_2c2c  called from: 
+ 2c2c: 6df0         mov.w r0,@-r7
+ 2c2e: 6df1         mov.w r1,@-r7
+ 2c30: 6df2         mov.w r2,@-r7
+ 2c32: 6df3         mov.w r3,@-r7
+ 2c34: 6df4         mov.w r4,@-r7
+ 2c36: 6df5         mov.w r5,@-r7
+ 2c38: 6df6         mov.w r6,@-r7
+ 2c3a: 6e7e0001     mov.b @(h0001,r7),r6l
+ 2c3e: 462c         bne h2c6c
+ 2c40: 7906f873     mov.w #hf873,r6
+ 2c44: 7d607070     bset #7,@r6
+ 2c48: 6a0ef873     mov.b @hf873,r6l
+ 2c4c: 1866         sub.b r6h,r6h
+ 2c4e: 6df6         mov.w r6,@-r7
+ 2c50: 18ee         sub.b r6l,r6l
+ 2c52: 6df6         mov.w r6,@-r7
+ 2c54: fea0         mov.b #ha0,r6l
+ 2c56: 6df6         mov.w r6,@-r7
+ 2c58: fef2         mov.b #hf2,r6l
+ 2c5a: 5e0041b4     jsr @h41b4
+ 2c5e: 0b87         adds #2,r7
+ 2c60: 0b87         adds #2,r7
+ 2c62: 0b87         adds #2,r7
+ 2c64: 79065c02     mov.w #h5c02,r6
+ 2c68: 5e0011c2     jsr @h11c2
+*2c6c: 6e7e0001     mov.b @(h0001,r7),r6l
+ 2c70: ae01         cmp.b #h01,r6l
+ 2c72: 462c         bne h2ca0
+ 2c74: 7906f873     mov.w #hf873,r6
+ 2c78: 7d607270     bclr #7,@r6
+ 2c7c: 6a0ef873     mov.b @hf873,r6l
+ 2c80: 1866         sub.b r6h,r6h
+ 2c82: 6df6         mov.w r6,@-r7
+ 2c84: 18ee         sub.b r6l,r6l
+ 2c86: 6df6         mov.w r6,@-r7
+ 2c88: fea0         mov.b #ha0,r6l
+ 2c8a: 6df6         mov.w r6,@-r7
+ 2c8c: fef2         mov.b #hf2,r6l
+ 2c8e: 5e0041b4     jsr @h41b4
+ 2c92: 0b87         adds #2,r7
+ 2c94: 0b87         adds #2,r7
+ 2c96: 0b87         adds #2,r7
+ 2c98: 79065c04     mov.w #h5c04,r6
+ 2c9c: 5e0011c2     jsr @h11c2
+*2ca0: 0b87         adds #2,r7
+ 2ca2: 6d75         mov.w @r7+,r5
+ 2ca4: 6d74         mov.w @r7+,r4
+ 2ca6: 6d73         mov.w @r7+,r3
+ 2ca8: 6d72         mov.w @r7+,r2
+ 2caa: 6d71         mov.w @r7+,r1
+ 2cac: 6d70         mov.w @r7+,r0
+ 2cae: 5470         rts
+
+; ==== sub_2cb0  called from: 
+ 2cb0: 6df0         mov.w r0,@-r7
+ 2cb2: 6df1         mov.w r1,@-r7
+ 2cb4: 6df2         mov.w r2,@-r7
+ 2cb6: 6df3         mov.w r3,@-r7
+ 2cb8: 6df4         mov.w r4,@-r7
+ 2cba: 6df5         mov.w r5,@-r7
+ 2cbc: 6df6         mov.w r6,@-r7
+ 2cbe: 1b87         subs #2,r7
+ 2cc0: 1b87         subs #2,r7
+ 2cc2: 6f760004     mov.w @(h0004,r7),r6
+ 2cc6: ae00         cmp.b #h00,r6l
+ 2cc8: b618         subx #h18,r6h
+ 2cca: 4608         bne h2cd4
+ 2ccc: 6f760014     mov.w @(h0014,r7),r6
+ 2cd0: 6b86f7a8     mov.w r6,@hf7a8
+*2cd4: 6f760004     mov.w @(h0004,r7),r6
+ 2cd8: ee00         and #h00,r6l
+ 2cda: e6ff         and #hff,r6h
+ 2cdc: ae00         cmp.b #h00,r6l
+ 2cde: b638         subx #h38,r6h
+ 2ce0: 4636         bne h2d18
+ 2ce2: 6e7e0005     mov.b @(h0005,r7),r6l
+ 2ce6: 0ced         mov.b r6l,r5l
+ 2ce8: 68fe         mov.b r6l,@r7
+ 2cea: 777d         bld #7,r5l
+ 2cec: 1e55         subx r5h,r5h
+ 2cee: 6b06f7a8     mov.w @hf7a8,r6
+ 2cf2: 0965         add.w r6,r5
+ 2cf4: 6ff50002     mov.w r5,@(h0002,r7)
+ 2cf8: 6b85f7a8     mov.w r5,@hf7a8
+ 2cfc: 0d56         mov.w r5,r6
+ 2cfe: aeff         cmp.b #hff,r6l
+ 2d00: b60f         subx #h0f,r6h
+ 2d02: 4f08         ble h2d0c
+ 2d04: 79060fff     mov.w #h0fff,r6
+ 2d08: 6b86f7a8     mov.w r6,@hf7a8
+*2d0c: 0d56         mov.w r5,r6
+ 2d0e: 0d66         mov.w r6,r6
+ 2d10: 4c06         bge h2d18
+ 2d12: 1966         sub.w r6,r6
+ 2d14: 6b86f7a8     mov.w r6,@hf7a8
+*2d18: 6b06f7a8     mov.w @hf7a8,r6
+ 2d1c: 6df6         mov.w r6,@-r7
+ 2d1e: fec4         mov.b #hc4,r6l
+ 2d20: 6df6         mov.w r6,@-r7
+ 2d22: febd         mov.b #hbd,r6l
+ 2d24: 6df6         mov.w r6,@-r7
+ 2d26: fef2         mov.b #hf2,r6l
+ 2d28: 5e0041b4     jsr @h41b4
+ 2d2c: 0b87         adds #2,r7
+ 2d2e: 0b87         adds #2,r7
+ 2d30: 0b87         adds #2,r7
+ 2d32: 6b06f7a8     mov.w @hf7a8,r6
+ 2d36: 6df6         mov.w r6,@-r7
+ 2d38: 79069800     mov.w #h9800,r6
+ 2d3c: 5e001be2     jsr @h1be2
+ 2d40: 0b87         adds #2,r7
+ 2d42: 0b87         adds #2,r7
+ 2d44: 0b87         adds #2,r7
+ 2d46: 0b87         adds #2,r7
+ 2d48: 6d75         mov.w @r7+,r5
+ 2d4a: 6d74         mov.w @r7+,r4
+ 2d4c: 6d73         mov.w @r7+,r3
+ 2d4e: 6d72         mov.w @r7+,r2
+ 2d50: 6d71         mov.w @r7+,r1
+ 2d52: 6d70         mov.w @r7+,r0
+ 2d54: 5470         rts
+
+; ==== sub_2d56  called from: 
+ 2d56: 6df0         mov.w r0,@-r7
+ 2d58: 6df1         mov.w r1,@-r7
+ 2d5a: 6df2         mov.w r2,@-r7
+ 2d5c: 6df3         mov.w r3,@-r7
+ 2d5e: 6df4         mov.w r4,@-r7
+ 2d60: 6df5         mov.w r5,@-r7
+ 2d62: 6df6         mov.w r6,@-r7
+ 2d64: 1b87         subs #2,r7
+ 2d66: 1b87         subs #2,r7
+ 2d68: 6f760004     mov.w @(h0004,r7),r6
+ 2d6c: ae00         cmp.b #h00,r6l
+ 2d6e: b617         subx #h17,r6h
+ 2d70: 4608         bne h2d7a
+ 2d72: 6f760014     mov.w @(h0014,r7),r6
+ 2d76: 6b86f794     mov.w r6,@hf794
+*2d7a: 6f760004     mov.w @(h0004,r7),r6
+ 2d7e: ee00         and #h00,r6l
+ 2d80: e6ff         and #hff,r6h
+ 2d82: ae00         cmp.b #h00,r6l
+ 2d84: b637         subx #h37,r6h
+ 2d86: 4636         bne h2dbe
+ 2d88: 6e7e0005     mov.b @(h0005,r7),r6l
+ 2d8c: 0ced         mov.b r6l,r5l
+ 2d8e: 68fe         mov.b r6l,@r7
+ 2d90: 777d         bld #7,r5l
+ 2d92: 1e55         subx r5h,r5h
+ 2d94: 6b06f794     mov.w @hf794,r6
+ 2d98: 0965         add.w r6,r5
+ 2d9a: 6ff50002     mov.w r5,@(h0002,r7)
+ 2d9e: 6b85f794     mov.w r5,@hf794
+ 2da2: 0d56         mov.w r5,r6
+ 2da4: aeff         cmp.b #hff,r6l
+ 2da6: b60f         subx #h0f,r6h
+ 2da8: 4f08         ble h2db2
+ 2daa: 79060fff     mov.w #h0fff,r6
+ 2dae: 6b86f794     mov.w r6,@hf794
+*2db2: 0d56         mov.w r5,r6
+ 2db4: 0d66         mov.w r6,r6
+ 2db6: 4c06         bge h2dbe
+ 2db8: 1966         sub.w r6,r6
+ 2dba: 6b86f794     mov.w r6,@hf794
+*2dbe: 6b06f794     mov.w @hf794,r6
+ 2dc2: 6df6         mov.w r6,@-r7
+ 2dc4: fec4         mov.b #hc4,r6l
+ 2dc6: 6df6         mov.w r6,@-r7
+ 2dc8: febc         mov.b #hbc,r6l
+ 2dca: 6df6         mov.w r6,@-r7
+ 2dcc: fef2         mov.b #hf2,r6l
+ 2dce: 5e0041b4     jsr @h41b4
+ 2dd2: 0b87         adds #2,r7
+ 2dd4: 0b87         adds #2,r7
+ 2dd6: 0b87         adds #2,r7
+ 2dd8: 6b06f794     mov.w @hf794,r6
+ 2ddc: 6df6         mov.w r6,@-r7
+ 2dde: 79069700     mov.w #h9700,r6
+ 2de2: 5e001be2     jsr @h1be2
+ 2de6: 0b87         adds #2,r7
+ 2de8: 0b87         adds #2,r7
+ 2dea: 0b87         adds #2,r7
+ 2dec: 0b87         adds #2,r7
+ 2dee: 6d75         mov.w @r7+,r5
+ 2df0: 6d74         mov.w @r7+,r4
+ 2df2: 6d73         mov.w @r7+,r3
+ 2df4: 6d72         mov.w @r7+,r2
+ 2df6: 6d71         mov.w @r7+,r1
+ 2df8: 6d70         mov.w @r7+,r0
+ 2dfa: 5470         rts
+
+; ==== sub_2dfc  called from: 7ee4
+ 2dfc: 6df0         mov.w r0,@-r7
+ 2dfe: 6df1         mov.w r1,@-r7
+ 2e00: 6df2         mov.w r2,@-r7
+ 2e02: 6df3         mov.w r3,@-r7
+ 2e04: 6df4         mov.w r4,@-r7
+ 2e06: 6df5         mov.w r5,@-r7
+ 2e08: 6df6         mov.w r6,@-r7
+ 2e0a: 7906fff8     mov.w #hfff8,r6
+ 2e0e: 0967         add.w r6,r7
+ 2e10: 6a0ef874     mov.b @hf874,r6l
+ 2e14: 4608         bne h2e1e
+ 2e16: 6b06f78a     mov.w @hf78a,r6
+ 2e1a: 6ff60002     mov.w r6,@(h0002,r7)
+*2e1e: 6a0ef874     mov.b @hf874,r6l
+ 2e22: ae01         cmp.b #h01,r6l
+ 2e24: 4608         bne h2e2e
+ 2e26: 6b06f790     mov.w @hf790,r6
+ 2e2a: 6ff60002     mov.w r6,@(h0002,r7)
+*2e2e: 6a0ef874     mov.b @hf874,r6l
+ 2e32: ae02         cmp.b #h02,r6l
+ 2e34: 4608         bne h2e3e
+ 2e36: 6b06f796     mov.w @hf796,r6
+ 2e3a: 6ff60002     mov.w r6,@(h0002,r7)
+*2e3e: 6a0ef874     mov.b @hf874,r6l
+ 2e42: ae03         cmp.b #h03,r6l
+ 2e44: 4608         bne h2e4e
+ 2e46: 6b06f79a     mov.w @hf79a,r6
+ 2e4a: 6ff60002     mov.w r6,@(h0002,r7)
+*2e4e: 6a0ef874     mov.b @hf874,r6l
+ 2e52: ae04         cmp.b #h04,r6l
+ 2e54: 4608         bne h2e5e
+ 2e56: 6b06f79e     mov.w @hf79e,r6
+ 2e5a: 6ff60002     mov.w r6,@(h0002,r7)
+*2e5e: 6a0ef874     mov.b @hf874,r6l
+ 2e62: ae07         cmp.b #h07,r6l
+ 2e64: 4510         bcs h2e76
+ 2e66: ae0c         cmp.b #h0c,r6l
+ 2e68: 440c         bcc h2e76
+ 2e6a: ae08         cmp.b #h08,r6l
+ 2e6c: 4708         beq h2e76
+ 2e6e: 6b06f7a2     mov.w @hf7a2,r6
+ 2e72: 6ff60002     mov.w r6,@(h0002,r7)
+*2e76: 6a0ef874     mov.b @hf874,r6l
+ 2e7a: ae10         cmp.b #h10,r6l
+ 2e7c: 4510         bcs h2e8e
+ 2e7e: ae15         cmp.b #h15,r6l
+ 2e80: 420c         bhi h2e8e
+ 2e82: ae14         cmp.b #h14,r6l
+ 2e84: 4708         beq h2e8e
+ 2e86: 6b06f7a2     mov.w @hf7a2,r6
+ 2e8a: 6ff60002     mov.w r6,@(h0002,r7)
+*2e8e: 6a0ef874     mov.b @hf874,r6l
+ 2e92: ae05         cmp.b #h05,r6l
+ 2e94: 4608         bne h2e9e
+ 2e96: ae06         cmp.b #h06,r6l
+ 2e98: 4604         bne h2e9e
+ 2e9a: 5a002f3a     jmp @h2f3a
+*2e9e: 6f760008     mov.w @(h0008,r7),r6
+ 2ea2: ae00         cmp.b #h00,r6l
+ 2ea4: b696         subx #h96,r6h
+ 2ea6: 460c         bne h2eb4
+ 2ea8: 6f760018     mov.w @(h0018,r7),r6
+ 2eac: 6ff60002     mov.w r6,@(h0002,r7)
+ 2eb0: 5a002f3a     jmp @h2f3a
+*2eb4: 6f760008     mov.w @(h0008,r7),r6
+ 2eb8: ae00         cmp.b #h00,r6l
+ 2eba: b616         subx #h16,r6h
+ 2ebc: 4608         bne h2ec6
+ 2ebe: 6f760018     mov.w @(h0018,r7),r6
+ 2ec2: 6ff60002     mov.w r6,@(h0002,r7)
+*2ec6: 6f760008     mov.w @(h0008,r7),r6
+ 2eca: ee00         and #h00,r6l
+ 2ecc: e6ff         and #hff,r6h
+ 2ece: ae00         cmp.b #h00,r6l
+ 2ed0: b636         subx #h36,r6h
+ 2ed2: 463c         bne h2f10
+ 2ed4: 6e7e0009     mov.b @(h0009,r7),r6l
+ 2ed8: 0ced         mov.b r6l,r5l
+ 2eda: 6efe0004     mov.b r6l,@(h0004,r7)
+ 2ede: 777d         bld #7,r5l
+ 2ee0: 1e55         subx r5h,r5h
+ 2ee2: 6f760002     mov.w @(h0002,r7),r6
+ 2ee6: 0965         add.w r6,r5
+ 2ee8: 6ff50006     mov.w r5,@(h0006,r7)
+ 2eec: 6ff50002     mov.w r5,@(h0002,r7)
+ 2ef0: 6f760006     mov.w @(h0006,r7),r6
+ 2ef4: aeff         cmp.b #hff,r6l
+ 2ef6: b60f         subx #h0f,r6h
+ 2ef8: 4f08         ble h2f02
+ 2efa: 79060fff     mov.w #h0fff,r6
+ 2efe: 6ff60002     mov.w r6,@(h0002,r7)
+*2f02: 6f760006     mov.w @(h0006,r7),r6
+ 2f06: 0d66         mov.w r6,r6
+ 2f08: 4c06         bge h2f10
+ 2f0a: 1966         sub.w r6,r6
+ 2f0c: 6ff60002     mov.w r6,@(h0002,r7)
+*2f10: 6f760002     mov.w @(h0002,r7),r6
+ 2f14: 6df6         mov.w r6,@-r7
+ 2f16: fec0         mov.b #hc0,r6l
+ 2f18: 6df6         mov.w r6,@-r7
+ 2f1a: fead         mov.b #had,r6l
+ 2f1c: 6df6         mov.w r6,@-r7
+ 2f1e: fef2         mov.b #hf2,r6l
+ 2f20: 5e0041b4     jsr @h41b4
+ 2f24: 0b87         adds #2,r7
+ 2f26: 0b87         adds #2,r7
+ 2f28: 0b87         adds #2,r7
+ 2f2a: 6f760002     mov.w @(h0002,r7),r6
+ 2f2e: 6df6         mov.w r6,@-r7
+ 2f30: 79069600     mov.w #h9600,r6
+ 2f34: 5e001be2     jsr @h1be2
+ 2f38: 0b87         adds #2,r7
+*2f3a: 6a0ef874     mov.b @hf874,r6l
+ 2f3e: 4608         bne h2f48
+ 2f40: 6f760002     mov.w @(h0002,r7),r6
+ 2f44: 6b86f78a     mov.w r6,@hf78a
+*2f48: 6a0ef874     mov.b @hf874,r6l
+ 2f4c: ae01         cmp.b #h01,r6l
+ 2f4e: 4608         bne h2f58
+ 2f50: 6f760002     mov.w @(h0002,r7),r6
+ 2f54: 6b86f790     mov.w r6,@hf790
+*2f58: 6a0ef874     mov.b @hf874,r6l
+ 2f5c: ae02         cmp.b #h02,r6l
+ 2f5e: 4608         bne h2f68
+ 2f60: 6f760002     mov.w @(h0002,r7),r6
+ 2f64: 6b86f796     mov.w r6,@hf796
+*2f68: 6a0ef874     mov.b @hf874,r6l
+ 2f6c: ae03         cmp.b #h03,r6l
+ 2f6e: 4608         bne h2f78
+ 2f70: 6f760002     mov.w @(h0002,r7),r6
+ 2f74: 6b86f79a     mov.w r6,@hf79a
+*2f78: 6a0ef874     mov.b @hf874,r6l
+ 2f7c: ae04         cmp.b #h04,r6l
+ 2f7e: 4608         bne h2f88
+ 2f80: 6f760002     mov.w @(h0002,r7),r6
+ 2f84: 6b86f79e     mov.w r6,@hf79e
+*2f88: 6a0ef874     mov.b @hf874,r6l
+ 2f8c: ae07         cmp.b #h07,r6l
+ 2f8e: 4510         bcs h2fa0
+ 2f90: ae0c         cmp.b #h0c,r6l
+ 2f92: 440c         bcc h2fa0
+ 2f94: ae08         cmp.b #h08,r6l
+ 2f96: 4708         beq h2fa0
+ 2f98: 6f760002     mov.w @(h0002,r7),r6
+ 2f9c: 6b86f7a2     mov.w r6,@hf7a2
+*2fa0: 6a0ef874     mov.b @hf874,r6l
+ 2fa4: ae10         cmp.b #h10,r6l
+ 2fa6: 4510         bcs h2fb8
+ 2fa8: ae15         cmp.b #h15,r6l
+ 2faa: 420c         bhi h2fb8
+ 2fac: ae14         cmp.b #h14,r6l
+ 2fae: 4708         beq h2fb8
+ 2fb0: 6f760002     mov.w @(h0002,r7),r6
+ 2fb4: 6b86f7a2     mov.w r6,@hf7a2
+*2fb8: 7906000a     mov.w #h000a,r6
+ 2fbc: 0967         add.w r6,r7
+ 2fbe: 6d75         mov.w @r7+,r5
+ 2fc0: 6d74         mov.w @r7+,r4
+ 2fc2: 6d73         mov.w @r7+,r3
+ 2fc4: 6d72         mov.w @r7+,r2
+ 2fc6: 6d71         mov.w @r7+,r1
+ 2fc8: 6d70         mov.w @r7+,r0
+ 2fca: 5470         rts
+
+; ==== sub_2fcc  called from: 5e34 5732
+ 2fcc: 6df0         mov.w r0,@-r7
+ 2fce: 6df1         mov.w r1,@-r7
+ 2fd0: 6df2         mov.w r2,@-r7
+ 2fd2: 6df3         mov.w r3,@-r7
+ 2fd4: 6df4         mov.w r4,@-r7
+ 2fd6: 6df5         mov.w r5,@-r7
+ 2fd8: 6df6         mov.w r6,@-r7
+ 2fda: 1b87         subs #2,r7
+ 2fdc: 1b87         subs #2,r7
+ 2fde: 6f760004     mov.w @(h0004,r7),r6
+ 2fe2: 4704         beq h2fe8
+ 2fe4: fe01         mov.b #h01,r6l
+ 2fe6: 4002         bra h2fea
+*2fe8: 18ee         sub.b r6l,r6l
+*2fea: 1866         sub.b r6h,r6h
+ 2fec: 1c6e         cmp.b r6h,r6l
+ 2fee: b628         subx #h28,r6h
+ 2ff0: 4704         beq h2ff6
+ 2ff2: 5a0030aa     jmp @h30aa
+*2ff6: 6e7e0005     mov.b @(h0005,r7),r6l
+ 2ffa: 6efe0002     mov.b r6l,@(h0002,r7)
+ 2ffe: 79060001     mov.w #h0001,r6
+ 3002: 69f6         mov.w r6,@r7
+ 3004: 6b06f784     mov.w @hf784,r6
+ 3008: ae5b         cmp.b #h5b,r6l
+ 300a: b600         subx #h00,r6h
+ 300c: 4306         bls h3014
+ 300e: 79060004     mov.w #h0004,r6
+ 3012: 69f6         mov.w r6,@r7
+*3014: 6b06f784     mov.w @hf784,r6
+ 3018: ae20         cmp.b #h20,r6l
+ 301a: b600         subx #h00,r6h
+ 301c: 4306         bls h3024
+ 301e: 79060008     mov.w #h0008,r6
+ 3022: 69f6         mov.w r6,@r7
+*3024: 6b06f784     mov.w @hf784,r6
+ 3028: aede         cmp.b #hde,r6l
+ 302a: b600         subx #h00,r6h
+ 302c: 4306         bls h3034
+ 302e: 79060010     mov.w #h0010,r6
+ 3032: 69f6         mov.w r6,@r7
+*3034: 6e7e0002     mov.b @(h0002,r7),r6l
+ 3038: 777e         bld #7,r6l
+ 303a: 1e66         subx r6h,r6h
+ 303c: 6975         mov.w @r7,r5
+ 303e: 5e0001d8     jsr @h01d8
+ 3042: 6b05f784     mov.w @hf784,r5
+ 3046: 0956         add.w r5,r6
+ 3048: 69f6         mov.w r6,@r7
+ 304a: 6b86f784     mov.w r6,@hf784
+ 304e: aeff         cmp.b #hff,r6l
+ 3050: b60f         subx #h0f,r6h
+ 3052: 4f08         ble h305c
+ 3054: 79060fff     mov.w #h0fff,r6
+ 3058: 6b86f784     mov.w r6,@hf784
+*305c: 6976         mov.w @r7,r6
+ 305e: 0d66         mov.w r6,r6
+ 3060: 4c06         bge h3068
+ 3062: 1966         sub.w r6,r6
+ 3064: 6b86f784     mov.w r6,@hf784
+*3068: 5e003110     jsr @h3110
+ 306c: 6b06f784     mov.w @hf784,r6
+ 3070: 6df6         mov.w r6,@-r7
+ 3072: fe24         mov.b #h24,r6l
+ 3074: 6df6         mov.w r6,@-r7
+ 3076: fe05         mov.b #h05,r6l
+ 3078: 6df6         mov.w r6,@-r7
+ 307a: fef0         mov.b #hf0,r6l
+ 307c: 5e0041b4     jsr @h41b4
+ 3080: 0b87         adds #2,r7
+ 3082: 0b87         adds #2,r7
+ 3084: 0b87         adds #2,r7
+ 3086: feff         mov.b #hff,r6l
+ 3088: 6efe0002     mov.b r6l,@(h0002,r7)
+*308c: 6e7e0002     mov.b @(h0002,r7),r6l
+ 3090: 4716         beq h30a8
+ 3092: 6b06f784     mov.w @hf784,r6
+ 3096: 6df6         mov.w r6,@-r7
+ 3098: 79068800     mov.w #h8800,r6
+ 309c: 5e001be2     jsr @h1be2
+ 30a0: 0b87         adds #2,r7
+ 30a2: 6efe0002     mov.b r6l,@(h0002,r7)
+ 30a6: 40e4         bra h308c
+*30a8: 4052         bra h30fc
+*30aa: 6f760004     mov.w @(h0004,r7),r6
+ 30ae: ae00         cmp.b #h00,r6l
+ 30b0: b608         subx #h08,r6h
+ 30b2: 4648         bne h30fc
+ 30b4: 6f760014     mov.w @(h0014,r7),r6
+ 30b8: 6b86f784     mov.w r6,@hf784
+ 30bc: 5e003110     jsr @h3110
+ 30c0: 6b06f784     mov.w @hf784,r6
+ 30c4: 6df6         mov.w r6,@-r7
+ 30c6: fe24         mov.b #h24,r6l
+ 30c8: 6df6         mov.w r6,@-r7
+ 30ca: fe05         mov.b #h05,r6l
+ 30cc: 6df6         mov.w r6,@-r7
+ 30ce: fef0         mov.b #hf0,r6l
+ 30d0: 5e0041b4     jsr @h41b4
+ 30d4: 0b87         adds #2,r7
+ 30d6: 0b87         adds #2,r7
+ 30d8: 0b87         adds #2,r7
+ 30da: feff         mov.b #hff,r6l
+ 30dc: 6efe0002     mov.b r6l,@(h0002,r7)
+*30e0: 6e7e0002     mov.b @(h0002,r7),r6l
+ 30e4: 4716         beq h30fc
+ 30e6: 6b06f784     mov.w @hf784,r6
+ 30ea: 6df6         mov.w r6,@-r7
+ 30ec: 79068800     mov.w #h8800,r6
+ 30f0: 5e001be2     jsr @h1be2
+ 30f4: 0b87         adds #2,r7
+ 30f6: 6efe0002     mov.b r6l,@(h0002,r7)
+ 30fa: 40e4         bra h30e0
+*30fc: 0b87         adds #2,r7
+ 30fe: 0b87         adds #2,r7
+ 3100: 0b87         adds #2,r7
+ 3102: 6d75         mov.w @r7+,r5
+ 3104: 6d74         mov.w @r7+,r4
+ 3106: 6d73         mov.w @r7+,r3
+ 3108: 6d72         mov.w @r7+,r2
+ 310a: 6d71         mov.w @r7+,r1
+ 310c: 6d70         mov.w @r7+,r0
+ 310e: 5470         rts
+
+; ==== sub_3110  called from: 30bc 3068
+ 3110: 6df0         mov.w r0,@-r7
+ 3112: 6df1         mov.w r1,@-r7
+ 3114: 6df2         mov.w r2,@-r7
+ 3116: 6df3         mov.w r3,@-r7
+ 3118: 6df4         mov.w r4,@-r7
+ 311a: 6df5         mov.w r5,@-r7
+ 311c: 6df6         mov.w r6,@-r7
+ 311e: 7906ffee     mov.w #hffee,r6
+ 3122: 0967         add.w r6,r7
+ 3124: 6a0ef874     mov.b @hf874,r6l
+ 3128: 4704         beq h312e
+ 312a: 5a00339c     jmp @h339c
+*312e: 6b06f78c     mov.w @hf78c,r6
+ 3132: 6b05f78e     mov.w @hf78e,r5
+ 3136: 1956         sub.w r5,r6
+ 3138: 6b05946a     mov.w @h946a,r5
+ 313c: 6ff50006     mov.w r5,@(h0006,r7)
+ 3140: 6b85f78e     mov.w r5,@hf78e
+ 3144: 6ff6000c     mov.w r6,@(h000c,r7)
+ 3148: 0d66         mov.w r6,r6
+ 314a: 4d0a         blt h3156
+ 314c: 6a0e94b6     mov.b @h94b6,r6l
+ 3150: 6efe000b     mov.b r6l,@(h000b,r7)
+ 3154: 4008         bra h315e
+*3156: 6a0e94ca     mov.b @h94ca,r6l
+ 315a: 6efe000b     mov.b r6l,@(h000b,r7)
+*315e: 18ee         sub.b r6l,r6l
+ 3160: 6efe000a     mov.b r6l,@(h000a,r7)
+*3164: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3168: ae13         cmp.b #h13,r6l
+ 316a: 4504         bcs h3170
+ 316c: 5a003250     jmp @h3250
+*3170: 1866         sub.b r6h,r6h
+ 3172: 0966         add.w r6,r6
+ 3174: 6f669490     mov.w @(h9490,r6),r6
+ 3178: 6b05f784     mov.w @hf784,r5
+ 317c: 1d56         cmp.w r5,r6
+ 317e: 4204         bhi h3184
+ 3180: 5a003242     jmp @h3242
+*3184: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3188: 1866         sub.b r6h,r6h
+ 318a: 0966         add.w r6,r6
+ 318c: 6f669492     mov.w @(h9492,r6),r6
+ 3190: 1d56         cmp.w r5,r6
+ 3192: 4304         bls h3198
+ 3194: 5a003242     jmp @h3242
+*3198: 6e7e000a     mov.b @(h000a,r7),r6l
+ 319c: 1866         sub.b r6h,r6h
+ 319e: 0966         add.w r6,r6
+ 31a0: 6f66946c     mov.w @(h946c,r6),r6
+ 31a4: 6e7d000a     mov.b @(h000a,r7),r5l
+ 31a8: 1855         sub.b r5h,r5h
+ 31aa: 0955         add.w r5,r5
+ 31ac: 6f55946a     mov.w @(h946a,r5),r5
+ 31b0: 1965         sub.w r6,r5
+ 31b2: 6e7e000a     mov.b @(h000a,r7),r6l
+ 31b6: 1866         sub.b r6h,r6h
+ 31b8: 0966         add.w r6,r6
+ 31ba: 6f669492     mov.w @(h9492,r6),r6
+ 31be: 6e7c000a     mov.b @(h000a,r7),r4l
+ 31c2: 1844         sub.b r4h,r4h
+ 31c4: 0944         add.w r4,r4
+ 31c6: 6f449490     mov.w @(h9490,r4),r4
+ 31ca: 1964         sub.w r6,r4
+ 31cc: 6e7e000a     mov.b @(h000a,r7),r6l
+ 31d0: 1866         sub.b r6h,r6h
+ 31d2: 0966         add.w r6,r6
+ 31d4: 6f669490     mov.w @(h9490,r6),r6
+ 31d8: 6b03f784     mov.w @hf784,r3
+ 31dc: 1936         sub.w r3,r6
+ 31de: 0d53         mov.w r5,r3
+ 31e0: 6ff50002     mov.w r5,@(h0002,r7)
+ 31e4: 1922         sub.w r2,r2
+ 31e6: 0d25         mov.w r2,r5
+ 31e8: 6ff60004     mov.w r6,@(h0004,r7)
+ 31ec: 0d36         mov.w r3,r6
+ 31ee: 6f730004     mov.w @(h0004,r7),r3
+ 31f2: 0d31         mov.w r3,r1
+ 31f4: 0d23         mov.w r2,r3
+ 31f6: 69f4         mov.w r4,@r7
+ 31f8: 0d14         mov.w r1,r4
+ 31fa: 5e0002a6     jsr @h02a6
+ 31fe: 6974         mov.w @r7,r4
+ 3200: 1933         sub.w r3,r3
+ 3202: 5e0003ae     jsr @h03ae
+ 3206: 6e7d000a     mov.b @(h000a,r7),r5l
+ 320a: 1855         sub.b r5h,r5h
+ 320c: 0955         add.w r5,r5
+ 320e: 6f55946a     mov.w @(h946a,r5),r5
+ 3212: 1965         sub.w r6,r5
+ 3214: 6ff50006     mov.w r5,@(h0006,r7)
+ 3218: 6b85f78e     mov.w r5,@hf78e
+ 321c: 6f76000c     mov.w @(h000c,r7),r6
+ 3220: 0d66         mov.w r6,r6
+ 3222: 4d10         blt h3234
+ 3224: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3228: 1866         sub.b r6h,r6h
+ 322a: 6e6d94b6     mov.b @(h94b6,r6),r5l
+ 322e: 6efd000b     mov.b r5l,@(h000b,r7)
+ 3232: 400e         bra h3242
+*3234: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3238: 1866         sub.b r6h,r6h
+ 323a: 6e6d94ca     mov.b @(h94ca,r6),r5l
+ 323e: 6efd000b     mov.b r5l,@(h000b,r7)
+*3242: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3246: 0a0e         inc r6l
+ 3248: 6efe000a     mov.b r6l,@(h000a,r7)
+ 324c: 5a003164     jmp @h3164
+*3250: 6e7e000b     mov.b @(h000b,r7),r6l
+ 3254: 1866         sub.b r6h,r6h
+ 3256: 1955         sub.w r5,r5
+ 3258: 6f74000c     mov.w @(h000c,r7),r4
+ 325c: 7774         bld #7,r4h
+ 325e: 1ebb         subx r3l,r3l
+ 3260: 1e33         subx r3h,r3h
+ 3262: 5e0002a6     jsr @h02a6
+ 3266: 6a0cf7ca     mov.b @hf7ca,r4l
+ 326a: 1844         sub.b r4h,r4h
+ 326c: 1933         sub.w r3,r3
+ 326e: 5e000316     jsr @h0316
+ 3272: 6ff6000e     mov.w r6,@(h000e,r7)
+ 3276: 6e7e000b     mov.b @(h000b,r7),r6l
+ 327a: 1866         sub.b r6h,r6h
+ 327c: 1955         sub.w r5,r5
+ 327e: 6f74000c     mov.w @(h000c,r7),r4
+ 3282: 7774         bld #7,r4h
+ 3284: 1ebb         subx r3l,r3l
+ 3286: 1e33         subx r3h,r3h
+ 3288: 5e0002a6     jsr @h02a6
+ 328c: 6a0cf7ca     mov.b @hf7ca,r4l
+ 3290: 1844         sub.b r4h,r4h
+ 3292: 1933         sub.w r3,r3
+ 3294: 5e000344     jsr @h0344
+ 3298: 6a0df7ca     mov.b @hf7ca,r5l
+ 329c: 110d         shlr r5l
+ 329e: 1855         sub.b r5h,r5h
+ 32a0: 1d56         cmp.w r5,r6
+ 32a2: 4f0c         ble h32b0
+ 32a4: 6f76000e     mov.w @(h000e,r7),r6
+ 32a8: 0b06         adds #1,r6
+ 32aa: 6ff6000c     mov.w r6,@(h000c,r7)
+ 32ae: 4008         bra h32b8
+*32b0: 6f76000e     mov.w @(h000e,r7),r6
+ 32b4: 6ff6000c     mov.w r6,@(h000c,r7)
+*32b8: 6e7e000b     mov.b @(h000b,r7),r6l
+ 32bc: 6a8ef7ca     mov.b r6l,@hf7ca
+ 32c0: 6f760006     mov.w @(h0006,r7),r6
+ 32c4: 6f75000c     mov.w @(h000c,r7),r5
+ 32c8: 0956         add.w r5,r6
+ 32ca: 6ff60006     mov.w r6,@(h0006,r7)
+ 32ce: 6b06f78e     mov.w @hf78e,r6
+ 32d2: 6f75000c     mov.w @(h000c,r7),r5
+ 32d6: 0956         add.w r5,r6
+ 32d8: aeff         cmp.b #hff,r6l
+ 32da: b60f         subx #h0f,r6h
+ 32dc: 4f18         ble h32f6
+ 32de: 79060fff     mov.w #h0fff,r6
+ 32e2: 6ff60006     mov.w r6,@(h0006,r7)
+ 32e6: 6f76000c     mov.w @(h000c,r7),r6
+ 32ea: 79050fff     mov.w #h0fff,r5
+ 32ee: 1965         sub.w r6,r5
+ 32f0: 6b85f78e     mov.w r5,@hf78e
+ 32f4: 4018         bra h330e
+*32f6: 6b06f78e     mov.w @hf78e,r6
+ 32fa: 0956         add.w r5,r6
+ 32fc: 0d66         mov.w r6,r6
+ 32fe: 4e0e         bgt h330e
+ 3300: 1966         sub.w r6,r6
+ 3302: 6ff60006     mov.w r6,@(h0006,r7)
+ 3306: 6f76000c     mov.w @(h000c,r7),r6
+ 330a: 6b86f78e     mov.w r6,@hf78e
+*330e: 0d76         mov.w r7,r6
+ 3310: 8e09         add.b #h09,r6l
+ 3312: 9600         addx #h00,r6h
+ 3314: 6df6         mov.w r6,@-r7
+ 3316: 0d76         mov.w r7,r6
+ 3318: 8e0a         add.b #h0a,r6l
+ 331a: 9600         addx #h00,r6h
+ 331c: 6df6         mov.w r6,@-r7
+ 331e: 6f76000a     mov.w @(h000a,r7),r6
+ 3322: 5e004ab8     jsr @h4ab8
+ 3326: 0b87         adds #2,r7
+ 3328: 0b87         adds #2,r7
+ 332a: 79060400     mov.w #h0400,r6
+ 332e: 6df6         mov.w r6,@-r7
+ 3330: fec0         mov.b #hc0,r6l
+ 3332: 6df6         mov.w r6,@-r7
+ 3334: feac         mov.b #hac,r6l
+ 3336: 6df6         mov.w r6,@-r7
+ 3338: fef2         mov.b #hf2,r6l
+ 333a: 5e0041b4     jsr @h41b4
+ 333e: 0b87         adds #2,r7
+ 3340: 0b87         adds #2,r7
+ 3342: 0b87         adds #2,r7
+ 3344: 6e7e0009     mov.b @(h0009,r7),r6l
+ 3348: 1866         sub.b r6h,r6h
+ 334a: deff         xor #hff,r6l
+ 334c: d6ff         xor #hff,r6h
+ 334e: 6df6         mov.w r6,@-r7
+ 3350: 18ee         sub.b r6l,r6l
+ 3352: 6df6         mov.w r6,@-r7
+ 3354: fea4         mov.b #ha4,r6l
+ 3356: 6df6         mov.w r6,@-r7
+ 3358: fef2         mov.b #hf2,r6l
+ 335a: 5e0041b4     jsr @h41b4
+ 335e: 0b87         adds #2,r7
+ 3360: 0b87         adds #2,r7
+ 3362: 0b87         adds #2,r7
+ 3364: 6e7e0008     mov.b @(h0008,r7),r6l
+ 3368: 1866         sub.b r6h,r6h
+ 336a: deff         xor #hff,r6l
+ 336c: d6ff         xor #hff,r6h
+ 336e: 6df6         mov.w r6,@-r7
+ 3370: 18ee         sub.b r6l,r6l
+ 3372: 6df6         mov.w r6,@-r7
+ 3374: fea8         mov.b #ha8,r6l
+ 3376: 6df6         mov.w r6,@-r7
+ 3378: fef2         mov.b #hf2,r6l
+ 337a: 5e0041b4     jsr @h41b4
+ 337e: 0b87         adds #2,r7
+ 3380: 0b87         adds #2,r7
+ 3382: 0b87         adds #2,r7
+ 3384: 6f760006     mov.w @(h0006,r7),r6
+ 3388: 6b86f78c     mov.w r6,@hf78c
+ 338c: 6df6         mov.w r6,@-r7
+ 338e: 79069500     mov.w #h9500,r6
+ 3392: 5e001be2     jsr @h1be2
+ 3396: 0b87         adds #2,r7
+ 3398: 5a0038a4     jmp @h38a4
+*339c: ae07         cmp.b #h07,r6l
+ 339e: 4404         bcc h33a4
+ 33a0: 5a003622     jmp @h3622
+*33a4: ae0c         cmp.b #h0c,r6l
+ 33a6: 4504         bcs h33ac
+ 33a8: 5a003622     jmp @h3622
+*33ac: ae08         cmp.b #h08,r6l
+ 33ae: 4604         bne h33b4
+ 33b0: 5a003622     jmp @h3622
+*33b4: 6b06f7a4     mov.w @hf7a4,r6
+ 33b8: 6b05f7a6     mov.w @hf7a6,r5
+ 33bc: 1956         sub.w r5,r6
+ 33be: 6b05946a     mov.w @h946a,r5
+ 33c2: 6ff50006     mov.w r5,@(h0006,r7)
+ 33c6: 6b85f7a6     mov.w r5,@hf7a6
+ 33ca: 6ff6000c     mov.w r6,@(h000c,r7)
+ 33ce: 0d66         mov.w r6,r6
+ 33d0: 4d0a         blt h33dc
+ 33d2: 6a0e94b6     mov.b @h94b6,r6l
+ 33d6: 6efe000b     mov.b r6l,@(h000b,r7)
+ 33da: 4008         bra h33e4
+*33dc: 6a0e94ca     mov.b @h94ca,r6l
+ 33e0: 6efe000b     mov.b r6l,@(h000b,r7)
+*33e4: 18ee         sub.b r6l,r6l
+ 33e6: 6efe000a     mov.b r6l,@(h000a,r7)
+*33ea: 6e7e000a     mov.b @(h000a,r7),r6l
+ 33ee: ae13         cmp.b #h13,r6l
+ 33f0: 4504         bcs h33f6
+ 33f2: 5a0034d6     jmp @h34d6
+*33f6: 1866         sub.b r6h,r6h
+ 33f8: 0966         add.w r6,r6
+ 33fa: 6f669490     mov.w @(h9490,r6),r6
+ 33fe: 6b05f784     mov.w @hf784,r5
+ 3402: 1d56         cmp.w r5,r6
+ 3404: 4204         bhi h340a
+ 3406: 5a0034c8     jmp @h34c8
+*340a: 6e7e000a     mov.b @(h000a,r7),r6l
+ 340e: 1866         sub.b r6h,r6h
+ 3410: 0966         add.w r6,r6
+ 3412: 6f669492     mov.w @(h9492,r6),r6
+ 3416: 1d56         cmp.w r5,r6
+ 3418: 4304         bls h341e
+ 341a: 5a0034c8     jmp @h34c8
+*341e: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3422: 1866         sub.b r6h,r6h
+ 3424: 0966         add.w r6,r6
+ 3426: 6f66946c     mov.w @(h946c,r6),r6
+ 342a: 6e7d000a     mov.b @(h000a,r7),r5l
+ 342e: 1855         sub.b r5h,r5h
+ 3430: 0955         add.w r5,r5
+ 3432: 6f55946a     mov.w @(h946a,r5),r5
+ 3436: 1965         sub.w r6,r5
+ 3438: 6e7e000a     mov.b @(h000a,r7),r6l
+ 343c: 1866         sub.b r6h,r6h
+ 343e: 0966         add.w r6,r6
+ 3440: 6f669492     mov.w @(h9492,r6),r6
+ 3444: 6e7c000a     mov.b @(h000a,r7),r4l
+ 3448: 1844         sub.b r4h,r4h
+ 344a: 0944         add.w r4,r4
+ 344c: 6f449490     mov.w @(h9490,r4),r4
+ 3450: 1964         sub.w r6,r4
+ 3452: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3456: 1866         sub.b r6h,r6h
+ 3458: 0966         add.w r6,r6
+ 345a: 6f669490     mov.w @(h9490,r6),r6
+ 345e: 6b03f784     mov.w @hf784,r3
+ 3462: 1936         sub.w r3,r6
+ 3464: 0d53         mov.w r5,r3
+ 3466: 6ff50002     mov.w r5,@(h0002,r7)
+ 346a: 1922         sub.w r2,r2
+ 346c: 0d25         mov.w r2,r5
+ 346e: 6ff60004     mov.w r6,@(h0004,r7)
+ 3472: 0d36         mov.w r3,r6
+ 3474: 6f730004     mov.w @(h0004,r7),r3
+ 3478: 0d31         mov.w r3,r1
+ 347a: 0d23         mov.w r2,r3
+ 347c: 69f4         mov.w r4,@r7
+ 347e: 0d14         mov.w r1,r4
+ 3480: 5e0002a6     jsr @h02a6
+ 3484: 6974         mov.w @r7,r4
+ 3486: 1933         sub.w r3,r3
+ 3488: 5e0003ae     jsr @h03ae
+ 348c: 6e7d000a     mov.b @(h000a,r7),r5l
+ 3490: 1855         sub.b r5h,r5h
+ 3492: 0955         add.w r5,r5
+ 3494: 6f55946a     mov.w @(h946a,r5),r5
+ 3498: 1965         sub.w r6,r5
+ 349a: 6ff50006     mov.w r5,@(h0006,r7)
+ 349e: 6b85f7a6     mov.w r5,@hf7a6
+ 34a2: 6f76000c     mov.w @(h000c,r7),r6
+ 34a6: 0d66         mov.w r6,r6
+ 34a8: 4d10         blt h34ba
+ 34aa: 6e7e000a     mov.b @(h000a,r7),r6l
+ 34ae: 1866         sub.b r6h,r6h
+ 34b0: 6e6d94b6     mov.b @(h94b6,r6),r5l
+ 34b4: 6efd000b     mov.b r5l,@(h000b,r7)
+ 34b8: 400e         bra h34c8
+*34ba: 6e7e000a     mov.b @(h000a,r7),r6l
+ 34be: 1866         sub.b r6h,r6h
+ 34c0: 6e6d94ca     mov.b @(h94ca,r6),r5l
+ 34c4: 6efd000b     mov.b r5l,@(h000b,r7)
+*34c8: 6e7e000a     mov.b @(h000a,r7),r6l
+ 34cc: 0a0e         inc r6l
+ 34ce: 6efe000a     mov.b r6l,@(h000a,r7)
+ 34d2: 5a0033ea     jmp @h33ea
+*34d6: 6e7e000b     mov.b @(h000b,r7),r6l
+ 34da: 1866         sub.b r6h,r6h
+ 34dc: 1955         sub.w r5,r5
+ 34de: 6f74000c     mov.w @(h000c,r7),r4
+ 34e2: 7774         bld #7,r4h
+ 34e4: 1ebb         subx r3l,r3l
+ 34e6: 1e33         subx r3h,r3h
+ 34e8: 5e0002a6     jsr @h02a6
+ 34ec: 6a0cf7cb     mov.b @hf7cb,r4l
+ 34f0: 1844         sub.b r4h,r4h
+ 34f2: 1933         sub.w r3,r3
+ 34f4: 5e000316     jsr @h0316
+ 34f8: 6ff6000e     mov.w r6,@(h000e,r7)
+ 34fc: 6e7e000b     mov.b @(h000b,r7),r6l
+ 3500: 1866         sub.b r6h,r6h
+ 3502: 1955         sub.w r5,r5
+ 3504: 6f74000c     mov.w @(h000c,r7),r4
+ 3508: 7774         bld #7,r4h
+ 350a: 1ebb         subx r3l,r3l
+ 350c: 1e33         subx r3h,r3h
+ 350e: 5e0002a6     jsr @h02a6
+ 3512: 6a0cf7cb     mov.b @hf7cb,r4l
+ 3516: 1844         sub.b r4h,r4h
+ 3518: 1933         sub.w r3,r3
+ 351a: 5e000344     jsr @h0344
+ 351e: 6a0df7cb     mov.b @hf7cb,r5l
+ 3522: 110d         shlr r5l
+ 3524: 1855         sub.b r5h,r5h
+ 3526: 1d56         cmp.w r5,r6
+ 3528: 4f0c         ble h3536
+ 352a: 6f76000e     mov.w @(h000e,r7),r6
+ 352e: 0b06         adds #1,r6
+ 3530: 6ff6000c     mov.w r6,@(h000c,r7)
+ 3534: 4008         bra h353e
+*3536: 6f76000e     mov.w @(h000e,r7),r6
+ 353a: 6ff6000c     mov.w r6,@(h000c,r7)
+*353e: 6e7e000b     mov.b @(h000b,r7),r6l
+ 3542: 6a8ef7cb     mov.b r6l,@hf7cb
+ 3546: 6f760006     mov.w @(h0006,r7),r6
+ 354a: 6f75000c     mov.w @(h000c,r7),r5
+ 354e: 0956         add.w r5,r6
+ 3550: 6ff60006     mov.w r6,@(h0006,r7)
+ 3554: 6b06f7a6     mov.w @hf7a6,r6
+ 3558: 6f75000c     mov.w @(h000c,r7),r5
+ 355c: 0956         add.w r5,r6
+ 355e: aeff         cmp.b #hff,r6l
+ 3560: b60f         subx #h0f,r6h
+ 3562: 4f18         ble h357c
+ 3564: 79060fff     mov.w #h0fff,r6
+ 3568: 6ff60006     mov.w r6,@(h0006,r7)
+ 356c: 6f76000c     mov.w @(h000c,r7),r6
+ 3570: 79050fff     mov.w #h0fff,r5
+ 3574: 1965         sub.w r6,r5
+ 3576: 6b85f7a6     mov.w r5,@hf7a6
+ 357a: 4018         bra h3594
+*357c: 6b06f7a6     mov.w @hf7a6,r6
+ 3580: 0956         add.w r5,r6
+ 3582: 0d66         mov.w r6,r6
+ 3584: 4e0e         bgt h3594
+ 3586: 1966         sub.w r6,r6
+ 3588: 6ff60006     mov.w r6,@(h0006,r7)
+ 358c: 6f76000c     mov.w @(h000c,r7),r6
+ 3590: 6b86f7a6     mov.w r6,@hf7a6
+*3594: 0d76         mov.w r7,r6
+ 3596: 8e09         add.b #h09,r6l
+ 3598: 9600         addx #h00,r6h
+ 359a: 6df6         mov.w r6,@-r7
+ 359c: 0d76         mov.w r7,r6
+ 359e: 8e0a         add.b #h0a,r6l
+ 35a0: 9600         addx #h00,r6h
+ 35a2: 6df6         mov.w r6,@-r7
+ 35a4: 6f76000a     mov.w @(h000a,r7),r6
+ 35a8: 5e004ab8     jsr @h4ab8
+ 35ac: 0b87         adds #2,r7
+ 35ae: 0b87         adds #2,r7
+ 35b0: 79060400     mov.w #h0400,r6
+ 35b4: 6df6         mov.w r6,@-r7
+ 35b6: fec0         mov.b #hc0,r6l
+ 35b8: 6df6         mov.w r6,@-r7
+ 35ba: feac         mov.b #hac,r6l
+ 35bc: 6df6         mov.w r6,@-r7
+ 35be: fef2         mov.b #hf2,r6l
+ 35c0: 5e0041b4     jsr @h41b4
+ 35c4: 0b87         adds #2,r7
+ 35c6: 0b87         adds #2,r7
+ 35c8: 0b87         adds #2,r7
+ 35ca: 6e7e0009     mov.b @(h0009,r7),r6l
+ 35ce: 1866         sub.b r6h,r6h
+ 35d0: deff         xor #hff,r6l
+ 35d2: d6ff         xor #hff,r6h
+ 35d4: 6df6         mov.w r6,@-r7
+ 35d6: 18ee         sub.b r6l,r6l
+ 35d8: 6df6         mov.w r6,@-r7
+ 35da: feb4         mov.b #hb4,r6l
+ 35dc: 6df6         mov.w r6,@-r7
+ 35de: fef2         mov.b #hf2,r6l
+ 35e0: 5e0041b4     jsr @h41b4
+ 35e4: 0b87         adds #2,r7
+ 35e6: 0b87         adds #2,r7
+ 35e8: 0b87         adds #2,r7
+ 35ea: 6e7e0008     mov.b @(h0008,r7),r6l
+ 35ee: 1866         sub.b r6h,r6h
+ 35f0: deff         xor #hff,r6l
+ 35f2: d6ff         xor #hff,r6h
+ 35f4: 6df6         mov.w r6,@-r7
+ 35f6: 18ee         sub.b r6l,r6l
+ 35f8: 6df6         mov.w r6,@-r7
+ 35fa: feb8         mov.b #hb8,r6l
+ 35fc: 6df6         mov.w r6,@-r7
+ 35fe: fef2         mov.b #hf2,r6l
+ 3600: 5e0041b4     jsr @h41b4
+ 3604: 0b87         adds #2,r7
+ 3606: 0b87         adds #2,r7
+ 3608: 0b87         adds #2,r7
+ 360a: 6f760006     mov.w @(h0006,r7),r6
+ 360e: 6b86f7a4     mov.w r6,@hf7a4
+ 3612: 6df6         mov.w r6,@-r7
+ 3614: 79069500     mov.w #h9500,r6
+ 3618: 5e001be2     jsr @h1be2
+ 361c: 0b87         adds #2,r7
+ 361e: 5a0038a4     jmp @h38a4
+*3622: ae10         cmp.b #h10,r6l
+ 3624: 4404         bcc h362a
+ 3626: 5a0038a4     jmp @h38a4
+*362a: ae15         cmp.b #h15,r6l
+ 362c: 4304         bls h3632
+ 362e: 5a0038a4     jmp @h38a4
+*3632: ae14         cmp.b #h14,r6l
+ 3634: 4604         bne h363a
+ 3636: 5a0038a4     jmp @h38a4
+*363a: 6b06f7a4     mov.w @hf7a4,r6
+ 363e: 6b05f7a6     mov.w @hf7a6,r5
+ 3642: 1956         sub.w r5,r6
+ 3644: 6b05946a     mov.w @h946a,r5
+ 3648: 6ff50006     mov.w r5,@(h0006,r7)
+ 364c: 6b85f7a6     mov.w r5,@hf7a6
+ 3650: 6ff6000c     mov.w r6,@(h000c,r7)
+ 3654: 0d66         mov.w r6,r6
+ 3656: 4d0a         blt h3662
+ 3658: 6a0e94b6     mov.b @h94b6,r6l
+ 365c: 6efe000b     mov.b r6l,@(h000b,r7)
+ 3660: 4008         bra h366a
+*3662: 6a0e94ca     mov.b @h94ca,r6l
+ 3666: 6efe000b     mov.b r6l,@(h000b,r7)
+*366a: 18ee         sub.b r6l,r6l
+ 366c: 6efe000a     mov.b r6l,@(h000a,r7)
+*3670: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3674: ae13         cmp.b #h13,r6l
+ 3676: 4504         bcs h367c
+ 3678: 5a00375c     jmp @h375c
+*367c: 1866         sub.b r6h,r6h
+ 367e: 0966         add.w r6,r6
+ 3680: 6f669490     mov.w @(h9490,r6),r6
+ 3684: 6b05f784     mov.w @hf784,r5
+ 3688: 1d56         cmp.w r5,r6
+ 368a: 4204         bhi h3690
+ 368c: 5a00374e     jmp @h374e
+*3690: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3694: 1866         sub.b r6h,r6h
+ 3696: 0966         add.w r6,r6
+ 3698: 6f669492     mov.w @(h9492,r6),r6
+ 369c: 1d56         cmp.w r5,r6
+ 369e: 4304         bls h36a4
+ 36a0: 5a00374e     jmp @h374e
+*36a4: 6e7e000a     mov.b @(h000a,r7),r6l
+ 36a8: 1866         sub.b r6h,r6h
+ 36aa: 0966         add.w r6,r6
+ 36ac: 6f66946c     mov.w @(h946c,r6),r6
+ 36b0: 6e7d000a     mov.b @(h000a,r7),r5l
+ 36b4: 1855         sub.b r5h,r5h
+ 36b6: 0955         add.w r5,r5
+ 36b8: 6f55946a     mov.w @(h946a,r5),r5
+ 36bc: 1965         sub.w r6,r5
+ 36be: 6e7e000a     mov.b @(h000a,r7),r6l
+ 36c2: 1866         sub.b r6h,r6h
+ 36c4: 0966         add.w r6,r6
+ 36c6: 6f669492     mov.w @(h9492,r6),r6
+ 36ca: 6e7c000a     mov.b @(h000a,r7),r4l
+ 36ce: 1844         sub.b r4h,r4h
+ 36d0: 0944         add.w r4,r4
+ 36d2: 6f449490     mov.w @(h9490,r4),r4
+ 36d6: 1964         sub.w r6,r4
+ 36d8: 6e7e000a     mov.b @(h000a,r7),r6l
+ 36dc: 1866         sub.b r6h,r6h
+ 36de: 0966         add.w r6,r6
+ 36e0: 6f669490     mov.w @(h9490,r6),r6
+ 36e4: 6b03f784     mov.w @hf784,r3
+ 36e8: 1936         sub.w r3,r6
+ 36ea: 0d53         mov.w r5,r3
+ 36ec: 6ff50002     mov.w r5,@(h0002,r7)
+ 36f0: 1922         sub.w r2,r2
+ 36f2: 0d25         mov.w r2,r5
+ 36f4: 6ff60004     mov.w r6,@(h0004,r7)
+ 36f8: 0d36         mov.w r3,r6
+ 36fa: 6f730004     mov.w @(h0004,r7),r3
+ 36fe: 0d31         mov.w r3,r1
+ 3700: 0d23         mov.w r2,r3
+ 3702: 69f4         mov.w r4,@r7
+ 3704: 0d14         mov.w r1,r4
+ 3706: 5e0002a6     jsr @h02a6
+ 370a: 6974         mov.w @r7,r4
+ 370c: 1933         sub.w r3,r3
+ 370e: 5e0003ae     jsr @h03ae
+ 3712: 6e7d000a     mov.b @(h000a,r7),r5l
+ 3716: 1855         sub.b r5h,r5h
+ 3718: 0955         add.w r5,r5
+ 371a: 6f55946a     mov.w @(h946a,r5),r5
+ 371e: 1965         sub.w r6,r5
+ 3720: 6ff50006     mov.w r5,@(h0006,r7)
+ 3724: 6b85f7a6     mov.w r5,@hf7a6
+ 3728: 6f76000c     mov.w @(h000c,r7),r6
+ 372c: 0d66         mov.w r6,r6
+ 372e: 4d10         blt h3740
+ 3730: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3734: 1866         sub.b r6h,r6h
+ 3736: 6e6d94b6     mov.b @(h94b6,r6),r5l
+ 373a: 6efd000b     mov.b r5l,@(h000b,r7)
+ 373e: 400e         bra h374e
+*3740: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3744: 1866         sub.b r6h,r6h
+ 3746: 6e6d94ca     mov.b @(h94ca,r6),r5l
+ 374a: 6efd000b     mov.b r5l,@(h000b,r7)
+*374e: 6e7e000a     mov.b @(h000a,r7),r6l
+ 3752: 0a0e         inc r6l
+ 3754: 6efe000a     mov.b r6l,@(h000a,r7)
+ 3758: 5a003670     jmp @h3670
+*375c: 6e7e000b     mov.b @(h000b,r7),r6l
+ 3760: 1866         sub.b r6h,r6h
+ 3762: 1955         sub.w r5,r5
+ 3764: 6f74000c     mov.w @(h000c,r7),r4
+ 3768: 7774         bld #7,r4h
+ 376a: 1ebb         subx r3l,r3l
+ 376c: 1e33         subx r3h,r3h
+ 376e: 5e0002a6     jsr @h02a6
+ 3772: 6a0cf7cb     mov.b @hf7cb,r4l
+ 3776: 1844         sub.b r4h,r4h
+ 3778: 1933         sub.w r3,r3
+ 377a: 5e000316     jsr @h0316
+ 377e: 6ff6000e     mov.w r6,@(h000e,r7)
+ 3782: 6e7e000b     mov.b @(h000b,r7),r6l
+ 3786: 1866         sub.b r6h,r6h
+ 3788: 1955         sub.w r5,r5
+ 378a: 6f74000c     mov.w @(h000c,r7),r4
+ 378e: 7774         bld #7,r4h
+ 3790: 1ebb         subx r3l,r3l
+ 3792: 1e33         subx r3h,r3h
+ 3794: 5e0002a6     jsr @h02a6
+ 3798: 6a0cf7cb     mov.b @hf7cb,r4l
+ 379c: 1844         sub.b r4h,r4h
+ 379e: 1933         sub.w r3,r3
+ 37a0: 5e000344     jsr @h0344
+ 37a4: 6a0df7cb     mov.b @hf7cb,r5l
+ 37a8: 110d         shlr r5l
+ 37aa: 1855         sub.b r5h,r5h
+ 37ac: 1d56         cmp.w r5,r6
+ 37ae: 4f0c         ble h37bc
+ 37b0: 6f76000e     mov.w @(h000e,r7),r6
+ 37b4: 0b06         adds #1,r6
+ 37b6: 6ff6000c     mov.w r6,@(h000c,r7)
+ 37ba: 4008         bra h37c4
+*37bc: 6f76000e     mov.w @(h000e,r7),r6
+ 37c0: 6ff6000c     mov.w r6,@(h000c,r7)
+*37c4: 6e7e000b     mov.b @(h000b,r7),r6l
+ 37c8: 6a8ef7cb     mov.b r6l,@hf7cb
+ 37cc: 6f760006     mov.w @(h0006,r7),r6
+ 37d0: 6f75000c     mov.w @(h000c,r7),r5
+ 37d4: 0956         add.w r5,r6
+ 37d6: 6ff60006     mov.w r6,@(h0006,r7)
+ 37da: 6b06f7a6     mov.w @hf7a6,r6
+ 37de: 6f75000c     mov.w @(h000c,r7),r5
+ 37e2: 0956         add.w r5,r6
+ 37e4: aeff         cmp.b #hff,r6l
+ 37e6: b60f         subx #h0f,r6h
+ 37e8: 4f18         ble h3802
+ 37ea: 79060fff     mov.w #h0fff,r6
+ 37ee: 6ff60006     mov.w r6,@(h0006,r7)
+ 37f2: 6f76000c     mov.w @(h000c,r7),r6
+ 37f6: 79050fff     mov.w #h0fff,r5
+ 37fa: 1965         sub.w r6,r5
+ 37fc: 6b85f7a6     mov.w r5,@hf7a6
+ 3800: 4018         bra h381a
+*3802: 6b06f7a6     mov.w @hf7a6,r6
+ 3806: 0956         add.w r5,r6
+ 3808: 0d66         mov.w r6,r6
+ 380a: 4e0e         bgt h381a
+ 380c: 1966         sub.w r6,r6
+ 380e: 6ff60006     mov.w r6,@(h0006,r7)
+ 3812: 6f76000c     mov.w @(h000c,r7),r6
+ 3816: 6b86f7a6     mov.w r6,@hf7a6
+*381a: 0d76         mov.w r7,r6
+ 381c: 8e09         add.b #h09,r6l
+ 381e: 9600         addx #h00,r6h
+ 3820: 6df6         mov.w r6,@-r7
+ 3822: 0d76         mov.w r7,r6
+ 3824: 8e0a         add.b #h0a,r6l
+ 3826: 9600         addx #h00,r6h
+ 3828: 6df6         mov.w r6,@-r7
+ 382a: 6f76000a     mov.w @(h000a,r7),r6
+ 382e: 5e004ab8     jsr @h4ab8
+ 3832: 0b87         adds #2,r7
+ 3834: 0b87         adds #2,r7
+ 3836: 79060400     mov.w #h0400,r6
+ 383a: 6df6         mov.w r6,@-r7
+ 383c: fec0         mov.b #hc0,r6l
+ 383e: 6df6         mov.w r6,@-r7
+ 3840: feac         mov.b #hac,r6l
+ 3842: 6df6         mov.w r6,@-r7
+ 3844: fef2         mov.b #hf2,r6l
+ 3846: 5e0041b4     jsr @h41b4
+ 384a: 0b87         adds #2,r7
+ 384c: 0b87         adds #2,r7
+ 384e: 0b87         adds #2,r7
+ 3850: 6e7e0009     mov.b @(h0009,r7),r6l
+ 3854: 1866         sub.b r6h,r6h
+ 3856: deff         xor #hff,r6l
+ 3858: d6ff         xor #hff,r6h
+ 385a: 6df6         mov.w r6,@-r7
+ 385c: 18ee         sub.b r6l,r6l
+ 385e: 6df6         mov.w r6,@-r7
+ 3860: feb4         mov.b #hb4,r6l
+ 3862: 6df6         mov.w r6,@-r7
+ 3864: fef2         mov.b #hf2,r6l
+ 3866: 5e0041b4     jsr @h41b4
+ 386a: 0b87         adds #2,r7
+ 386c: 0b87         adds #2,r7
+ 386e: 0b87         adds #2,r7
+ 3870: 6e7e0008     mov.b @(h0008,r7),r6l
+ 3874: 1866         sub.b r6h,r6h
+ 3876: deff         xor #hff,r6l
+ 3878: d6ff         xor #hff,r6h
+ 387a: 6df6         mov.w r6,@-r7
+ 387c: 18ee         sub.b r6l,r6l
+ 387e: 6df6         mov.w r6,@-r7
+ 3880: feb8         mov.b #hb8,r6l
+ 3882: 6df6         mov.w r6,@-r7
+ 3884: fef2         mov.b #hf2,r6l
+ 3886: 5e0041b4     jsr @h41b4
+ 388a: 0b87         adds #2,r7
+ 388c: 0b87         adds #2,r7
+ 388e: 0b87         adds #2,r7
+ 3890: 6f760006     mov.w @(h0006,r7),r6
+ 3894: 6b86f7a4     mov.w r6,@hf7a4
+ 3898: 6df6         mov.w r6,@-r7
+ 389a: 79069500     mov.w #h9500,r6
+ 389e: 5e001be2     jsr @h1be2
+ 38a2: 0b87         adds #2,r7
+*38a4: 79060012     mov.w #h0012,r6
+ 38a8: 0967         add.w r6,r7
+ 38aa: 6d76         mov.w @r7+,r6
+ 38ac: 6d75         mov.w @r7+,r5
+ 38ae: 6d74         mov.w @r7+,r4
+ 38b0: 6d73         mov.w @r7+,r3
+ 38b2: 6d72         mov.w @r7+,r2
+ 38b4: 6d71         mov.w @r7+,r1
+ 38b6: 6d70         mov.w @r7+,r0
+ 38b8: 5470         rts
+
+; ==== sub_38ba  called from: 7ed2
+ 38ba: 6df0         mov.w r0,@-r7
+ 38bc: 6df1         mov.w r1,@-r7
+ 38be: 6df2         mov.w r2,@-r7
+ 38c0: 6df3         mov.w r3,@-r7
+ 38c2: 6df4         mov.w r4,@-r7
+ 38c4: 6df5         mov.w r5,@-r7
+ 38c6: 6df6         mov.w r6,@-r7
+ 38c8: 7906fff8     mov.w #hfff8,r6
+ 38cc: 0967         add.w r6,r7
+ 38ce: 6a0ef874     mov.b @hf874,r6l
+ 38d2: 4608         bne h38dc
+ 38d4: 6b06f78c     mov.w @hf78c,r6
+ 38d8: 6ff60002     mov.w r6,@(h0002,r7)
+*38dc: 6a0ef874     mov.b @hf874,r6l
+ 38e0: ae01         cmp.b #h01,r6l
+ 38e2: 4608         bne h38ec
+ 38e4: 6b06f792     mov.w @hf792,r6
+ 38e8: 6ff60002     mov.w r6,@(h0002,r7)
+*38ec: 6a0ef874     mov.b @hf874,r6l
+ 38f0: ae02         cmp.b #h02,r6l
+ 38f2: 4608         bne h38fc
+ 38f4: 6b06f798     mov.w @hf798,r6
+ 38f8: 6ff60002     mov.w r6,@(h0002,r7)
+*38fc: 6a0ef874     mov.b @hf874,r6l
+ 3900: ae03         cmp.b #h03,r6l
+ 3902: 4608         bne h390c
+ 3904: 6b06f79c     mov.w @hf79c,r6
+ 3908: 6ff60002     mov.w r6,@(h0002,r7)
+*390c: 6a0ef874     mov.b @hf874,r6l
+ 3910: ae04         cmp.b #h04,r6l
+ 3912: 4608         bne h391c
+ 3914: 6b06f7a0     mov.w @hf7a0,r6
+ 3918: 6ff60002     mov.w r6,@(h0002,r7)
+*391c: 6a0ef874     mov.b @hf874,r6l
+ 3920: ae07         cmp.b #h07,r6l
+ 3922: 4510         bcs h3934
+ 3924: ae0c         cmp.b #h0c,r6l
+ 3926: 440c         bcc h3934
+ 3928: ae08         cmp.b #h08,r6l
+ 392a: 4708         beq h3934
+ 392c: 6b06f7a4     mov.w @hf7a4,r6
+ 3930: 6ff60002     mov.w r6,@(h0002,r7)
+*3934: 6a0ef874     mov.b @hf874,r6l
+ 3938: ae10         cmp.b #h10,r6l
+ 393a: 4510         bcs h394c
+ 393c: ae15         cmp.b #h15,r6l
+ 393e: 420c         bhi h394c
+ 3940: ae14         cmp.b #h14,r6l
+ 3942: 4708         beq h394c
+ 3944: 6b06f7a4     mov.w @hf7a4,r6
+ 3948: 6ff60002     mov.w r6,@(h0002,r7)
+*394c: 6a0ef874     mov.b @hf874,r6l
+ 3950: ae05         cmp.b #h05,r6l
+ 3952: 4608         bne h395c
+ 3954: ae06         cmp.b #h06,r6l
+ 3956: 4604         bne h395c
+ 3958: 5a003b7c     jmp @h3b7c
+*395c: 6f760008     mov.w @(h0008,r7),r6
+ 3960: ae00         cmp.b #h00,r6l
+ 3962: b695         subx #h95,r6h
+ 3964: 460c         bne h3972
+ 3966: 6f760018     mov.w @(h0018,r7),r6
+ 396a: 6ff60002     mov.w r6,@(h0002,r7)
+ 396e: 5a003b7c     jmp @h3b7c
+*3972: 6f760008     mov.w @(h0008,r7),r6
+ 3976: ae00         cmp.b #h00,r6l
+ 3978: b615         subx #h15,r6h
+ 397a: 4608         bne h3984
+ 397c: 6f760018     mov.w @(h0018,r7),r6
+ 3980: 6ff60002     mov.w r6,@(h0002,r7)
+*3984: 6f760008     mov.w @(h0008,r7),r6
+ 3988: ee00         and #h00,r6l
+ 398a: e6ff         and #hff,r6h
+ 398c: ae00         cmp.b #h00,r6l
+ 398e: b635         subx #h35,r6h
+ 3990: 463c         bne h39ce
+ 3992: 6e7e0009     mov.b @(h0009,r7),r6l
+ 3996: 0ced         mov.b r6l,r5l
+ 3998: 6efe0004     mov.b r6l,@(h0004,r7)
+ 399c: 777d         bld #7,r5l
+ 399e: 1e55         subx r5h,r5h
+ 39a0: 6f760002     mov.w @(h0002,r7),r6
+ 39a4: 0965         add.w r6,r5
+ 39a6: 6ff50006     mov.w r5,@(h0006,r7)
+ 39aa: 6ff50002     mov.w r5,@(h0002,r7)
+ 39ae: 6f760006     mov.w @(h0006,r7),r6
+ 39b2: aeff         cmp.b #hff,r6l
+ 39b4: b60f         subx #h0f,r6h
+ 39b6: 4f08         ble h39c0
+ 39b8: 79060fff     mov.w #h0fff,r6
+ 39bc: 6ff60002     mov.w r6,@(h0002,r7)
+*39c0: 6f760006     mov.w @(h0006,r7),r6
+ 39c4: 0d66         mov.w r6,r6
+ 39c6: 4c06         bge h39ce
+ 39c8: 1966         sub.w r6,r6
+ 39ca: 6ff60002     mov.w r6,@(h0002,r7)
+*39ce: 6a0ef874     mov.b @hf874,r6l
+ 39d2: ae02         cmp.b #h02,r6l
+ 39d4: 4470         bcc h3a46
+ 39d6: 0d76         mov.w r7,r6
+ 39d8: 0b06         adds #1,r6
+ 39da: 6df6         mov.w r6,@-r7
+ 39dc: 0d76         mov.w r7,r6
+ 39de: 0b86         adds #2,r6
+ 39e0: 6df6         mov.w r6,@-r7
+ 39e2: 6f760006     mov.w @(h0006,r7),r6
+ 39e6: 5e004ab8     jsr @h4ab8
+ 39ea: 0b87         adds #2,r7
+ 39ec: 0b87         adds #2,r7
+ 39ee: 79060400     mov.w #h0400,r6
+ 39f2: 6df6         mov.w r6,@-r7
+ 39f4: fec0         mov.b #hc0,r6l
+ 39f6: 6df6         mov.w r6,@-r7
+ 39f8: feac         mov.b #hac,r6l
+ 39fa: 6df6         mov.w r6,@-r7
+ 39fc: fef2         mov.b #hf2,r6l
+ 39fe: 5e0041b4     jsr @h41b4
+ 3a02: 0b87         adds #2,r7
+ 3a04: 0b87         adds #2,r7
+ 3a06: 0b87         adds #2,r7
+ 3a08: 6e7e0001     mov.b @(h0001,r7),r6l
+ 3a0c: 1866         sub.b r6h,r6h
+ 3a0e: deff         xor #hff,r6l
+ 3a10: d6ff         xor #hff,r6h
+ 3a12: 6df6         mov.w r6,@-r7
+ 3a14: 18ee         sub.b r6l,r6l
+ 3a16: 6df6         mov.w r6,@-r7
+ 3a18: fea4         mov.b #ha4,r6l
+ 3a1a: 6df6         mov.w r6,@-r7
+ 3a1c: fef2         mov.b #hf2,r6l
+ 3a1e: 5e0041b4     jsr @h41b4
+ 3a22: 0b87         adds #2,r7
+ 3a24: 0b87         adds #2,r7
+ 3a26: 0b87         adds #2,r7
+ 3a28: 687e         mov.b @r7,r6l
+ 3a2a: 1866         sub.b r6h,r6h
+ 3a2c: deff         xor #hff,r6l
+ 3a2e: d6ff         xor #hff,r6h
+ 3a30: 6df6         mov.w r6,@-r7
+ 3a32: 18ee         sub.b r6l,r6l
+ 3a34: 6df6         mov.w r6,@-r7
+ 3a36: fea8         mov.b #ha8,r6l
+ 3a38: 6df6         mov.w r6,@-r7
+ 3a3a: fef2         mov.b #hf2,r6l
+ 3a3c: 5e0041b4     jsr @h41b4
+ 3a40: 0b87         adds #2,r7
+ 3a42: 0b87         adds #2,r7
+ 3a44: 0b87         adds #2,r7
+*3a46: 6a0ef874     mov.b @hf874,r6l
+ 3a4a: ae02         cmp.b #h02,r6l
+ 3a4c: 451e         bcs h3a6c
+ 3a4e: ae05         cmp.b #h05,r6l
+ 3a50: 441a         bcc h3a6c
+ 3a52: 6f760002     mov.w @(h0002,r7),r6
+ 3a56: 6df6         mov.w r6,@-r7
+ 3a58: fec0         mov.b #hc0,r6l
+ 3a5a: 6df6         mov.w r6,@-r7
+ 3a5c: feac         mov.b #hac,r6l
+ 3a5e: 6df6         mov.w r6,@-r7
+ 3a60: fef2         mov.b #hf2,r6l
+ 3a62: 5e0041b4     jsr @h41b4
+ 3a66: 0b87         adds #2,r7
+ 3a68: 0b87         adds #2,r7
+ 3a6a: 0b87         adds #2,r7
+*3a6c: 6a0ef874     mov.b @hf874,r6l
+ 3a70: ae07         cmp.b #h07,r6l
+ 3a72: 4578         bcs h3aec
+ 3a74: ae0c         cmp.b #h0c,r6l
+ 3a76: 4474         bcc h3aec
+ 3a78: ae08         cmp.b #h08,r6l
+ 3a7a: 4770         beq h3aec
+ 3a7c: 0d76         mov.w r7,r6
+ 3a7e: 0b06         adds #1,r6
+ 3a80: 6df6         mov.w r6,@-r7
+ 3a82: 0d76         mov.w r7,r6
+ 3a84: 0b86         adds #2,r6
+ 3a86: 6df6         mov.w r6,@-r7
+ 3a88: 6f760006     mov.w @(h0006,r7),r6
+ 3a8c: 5e004ab8     jsr @h4ab8
+ 3a90: 0b87         adds #2,r7
+ 3a92: 0b87         adds #2,r7
+ 3a94: 79060400     mov.w #h0400,r6
+ 3a98: 6df6         mov.w r6,@-r7
+ 3a9a: fec0         mov.b #hc0,r6l
+ 3a9c: 6df6         mov.w r6,@-r7
+ 3a9e: feac         mov.b #hac,r6l
+ 3aa0: 6df6         mov.w r6,@-r7
+ 3aa2: fef2         mov.b #hf2,r6l
+ 3aa4: 5e0041b4     jsr @h41b4
+ 3aa8: 0b87         adds #2,r7
+ 3aaa: 0b87         adds #2,r7
+ 3aac: 0b87         adds #2,r7
+ 3aae: 6e7e0001     mov.b @(h0001,r7),r6l
+ 3ab2: 1866         sub.b r6h,r6h
+ 3ab4: deff         xor #hff,r6l
+ 3ab6: d6ff         xor #hff,r6h
+ 3ab8: 6df6         mov.w r6,@-r7
+ 3aba: 18ee         sub.b r6l,r6l
+ 3abc: 6df6         mov.w r6,@-r7
+ 3abe: feb4         mov.b #hb4,r6l
+ 3ac0: 6df6         mov.w r6,@-r7
+ 3ac2: fef2         mov.b #hf2,r6l
+ 3ac4: 5e0041b4     jsr @h41b4
+ 3ac8: 0b87         adds #2,r7
+ 3aca: 0b87         adds #2,r7
+ 3acc: 0b87         adds #2,r7
+ 3ace: 687e         mov.b @r7,r6l
+ 3ad0: 1866         sub.b r6h,r6h
+ 3ad2: deff         xor #hff,r6l
+ 3ad4: d6ff         xor #hff,r6h
+ 3ad6: 6df6         mov.w r6,@-r7
+ 3ad8: 18ee         sub.b r6l,r6l
+ 3ada: 6df6         mov.w r6,@-r7
+ 3adc: feb8         mov.b #hb8,r6l
+ 3ade: 6df6         mov.w r6,@-r7
+ 3ae0: fef2         mov.b #hf2,r6l
+ 3ae2: 5e0041b4     jsr @h41b4
+ 3ae6: 0b87         adds #2,r7
+ 3ae8: 0b87         adds #2,r7
+ 3aea: 0b87         adds #2,r7
+*3aec: 6a0ef874     mov.b @hf874,r6l
+ 3af0: ae10         cmp.b #h10,r6l
+ 3af2: 4578         bcs h3b6c
+ 3af4: ae15         cmp.b #h15,r6l
+ 3af6: 4274         bhi h3b6c
+ 3af8: ae14         cmp.b #h14,r6l
+ 3afa: 4770         beq h3b6c
+ 3afc: 0d76         mov.w r7,r6
+ 3afe: 0b06         adds #1,r6
+ 3b00: 6df6         mov.w r6,@-r7
+ 3b02: 0d76         mov.w r7,r6
+ 3b04: 0b86         adds #2,r6
+ 3b06: 6df6         mov.w r6,@-r7
+ 3b08: 6f760006     mov.w @(h0006,r7),r6
+ 3b0c: 5e004ab8     jsr @h4ab8
+ 3b10: 0b87         adds #2,r7
+ 3b12: 0b87         adds #2,r7
+ 3b14: 79060400     mov.w #h0400,r6
+ 3b18: 6df6         mov.w r6,@-r7
+ 3b1a: fec0         mov.b #hc0,r6l
+ 3b1c: 6df6         mov.w r6,@-r7
+ 3b1e: feac         mov.b #hac,r6l
+ 3b20: 6df6         mov.w r6,@-r7
+ 3b22: fef2         mov.b #hf2,r6l
+ 3b24: 5e0041b4     jsr @h41b4
+ 3b28: 0b87         adds #2,r7
+ 3b2a: 0b87         adds #2,r7
+ 3b2c: 0b87         adds #2,r7
+ 3b2e: 6e7e0001     mov.b @(h0001,r7),r6l
+ 3b32: 1866         sub.b r6h,r6h
+ 3b34: deff         xor #hff,r6l
+ 3b36: d6ff         xor #hff,r6h
+ 3b38: 6df6         mov.w r6,@-r7
+ 3b3a: 18ee         sub.b r6l,r6l
+ 3b3c: 6df6         mov.w r6,@-r7
+ 3b3e: feb4         mov.b #hb4,r6l
+ 3b40: 6df6         mov.w r6,@-r7
+ 3b42: fef2         mov.b #hf2,r6l
+ 3b44: 5e0041b4     jsr @h41b4
+ 3b48: 0b87         adds #2,r7
+ 3b4a: 0b87         adds #2,r7
+ 3b4c: 0b87         adds #2,r7
+ 3b4e: 687e         mov.b @r7,r6l
+ 3b50: 1866         sub.b r6h,r6h
+ 3b52: deff         xor #hff,r6l
+ 3b54: d6ff         xor #hff,r6h
+ 3b56: 6df6         mov.w r6,@-r7
+ 3b58: 18ee         sub.b r6l,r6l
+ 3b5a: 6df6         mov.w r6,@-r7
+ 3b5c: feb8         mov.b #hb8,r6l
+ 3b5e: 6df6         mov.w r6,@-r7
+ 3b60: fef2         mov.b #hf2,r6l
+ 3b62: 5e0041b4     jsr @h41b4
+ 3b66: 0b87         adds #2,r7
+ 3b68: 0b87         adds #2,r7
+ 3b6a: 0b87         adds #2,r7
+*3b6c: 6f760002     mov.w @(h0002,r7),r6
+ 3b70: 6df6         mov.w r6,@-r7
+ 3b72: 79069500     mov.w #h9500,r6
+ 3b76: 5e001be2     jsr @h1be2
+ 3b7a: 0b87         adds #2,r7
+*3b7c: 6a0ef874     mov.b @hf874,r6l
+ 3b80: 4608         bne h3b8a
+ 3b82: 6f760002     mov.w @(h0002,r7),r6
+ 3b86: 6b86f78c     mov.w r6,@hf78c
+*3b8a: 6a0ef874     mov.b @hf874,r6l
+ 3b8e: ae01         cmp.b #h01,r6l
+ 3b90: 4608         bne h3b9a
+ 3b92: 6f760002     mov.w @(h0002,r7),r6
+ 3b96: 6b86f792     mov.w r6,@hf792
+*3b9a: 6a0ef874     mov.b @hf874,r6l
+ 3b9e: ae02         cmp.b #h02,r6l
+ 3ba0: 4608         bne h3baa
+ 3ba2: 6f760002     mov.w @(h0002,r7),r6
+ 3ba6: 6b86f798     mov.w r6,@hf798
+*3baa: 6a0ef874     mov.b @hf874,r6l
+ 3bae: ae03         cmp.b #h03,r6l
+ 3bb0: 4608         bne h3bba
+ 3bb2: 6f760002     mov.w @(h0002,r7),r6
+ 3bb6: 6b86f79c     mov.w r6,@hf79c
+*3bba: 6a0ef874     mov.b @hf874,r6l
+ 3bbe: ae04         cmp.b #h04,r6l
+ 3bc0: 4608         bne h3bca
+ 3bc2: 6f760002     mov.w @(h0002,r7),r6
+ 3bc6: 6b86f7a0     mov.w r6,@hf7a0
+*3bca: 6a0ef874     mov.b @hf874,r6l
+ 3bce: ae07         cmp.b #h07,r6l
+ 3bd0: 4510         bcs h3be2
+ 3bd2: ae0c         cmp.b #h0c,r6l
+ 3bd4: 440c         bcc h3be2
+ 3bd6: ae08         cmp.b #h08,r6l
+ 3bd8: 4708         beq h3be2
+ 3bda: 6f760002     mov.w @(h0002,r7),r6
+ 3bde: 6b86f7a4     mov.w r6,@hf7a4
+*3be2: 6a0ef874     mov.b @hf874,r6l
+ 3be6: ae10         cmp.b #h10,r6l
+ 3be8: 4510         bcs h3bfa
+ 3bea: ae15         cmp.b #h15,r6l
+ 3bec: 420c         bhi h3bfa
+ 3bee: ae14         cmp.b #h14,r6l
+ 3bf0: 4708         beq h3bfa
+ 3bf2: 6f760002     mov.w @(h0002,r7),r6
+ 3bf6: 6b86f7a4     mov.w r6,@hf7a4
+*3bfa: 7906000a     mov.w #h000a,r6
+ 3bfe: 0967         add.w r6,r7
+ 3c00: 6d75         mov.w @r7+,r5
+ 3c02: 6d74         mov.w @r7+,r4
+ 3c04: 6d73         mov.w @r7+,r3
+ 3c06: 6d72         mov.w @r7+,r2
+ 3c08: 6d71         mov.w @r7+,r1
+ 3c0a: 6d70         mov.w @r7+,r0
+ 3c0c: 5470         rts
+
+; ==== sub_3c0e  called from: 3e90 61e0
+ 3c0e: 6df0         mov.w r0,@-r7
+ 3c10: 6df1         mov.w r1,@-r7
+ 3c12: 6df2         mov.w r2,@-r7
+ 3c14: 6df3         mov.w r3,@-r7
+ 3c16: 6df4         mov.w r4,@-r7
+ 3c18: 6df5         mov.w r5,@-r7
+ 3c1a: 6df6         mov.w r6,@-r7
+ 3c1c: 7906fff8     mov.w #hfff8,r6
+ 3c20: 0967         add.w r6,r7
+ 3c22: 6e7e0009     mov.b @(h0009,r7),r6l
+ 3c26: 6efe0004     mov.b r6l,@(h0004,r7)
+ 3c2a: 6f760008     mov.w @(h0008,r7),r6
+ 3c2e: ee00         and #h00,r6l
+ 3c30: e6ff         and #hff,r6h
+ 3c32: ae00         cmp.b #h00,r6l
+ 3c34: b60c         subx #h0c,r6h
+ 3c36: 4608         bne h3c40
+ 3c38: 6e7e0004     mov.b @(h0004,r7),r6l
+ 3c3c: 6a8ef7bb     mov.b r6l,@hf7bb
+*3c40: 6f760008     mov.w @(h0008,r7),r6
+ 3c44: ee00         and #h00,r6l
+ 3c46: e6ff         and #hff,r6h
+ 3c48: ae00         cmp.b #h00,r6l
+ 3c4a: b62c         subx #h2c,r6h
+ 3c4c: 463a         bne h3c88
+ 3c4e: 6a0ef7bb     mov.b @hf7bb,r6l
+ 3c52: 6e7d0004     mov.b @(h0004,r7),r5l
+ 3c56: 777d         bld #7,r5l
+ 3c58: 1e55         subx r5h,r5h
+ 3c5a: 08ed         add.b r6l,r5l
+ 3c5c: 9500         addx #h00,r5h
+ 3c5e: 6efe0002     mov.b r6l,@(h0002,r7)
+ 3c62: 6ff50006     mov.w r5,@(h0006,r7)
+ 3c66: 6a8df7bb     mov.b r5l,@hf7bb
+ 3c6a: 6f760006     mov.w @(h0006,r7),r6
+ 3c6e: aeff         cmp.b #hff,r6l
+ 3c70: b600         subx #h00,r6h
+ 3c72: 4f06         ble h3c7a
+ 3c74: feff         mov.b #hff,r6l
+ 3c76: 6a8ef7bb     mov.b r6l,@hf7bb
+*3c7a: 6f760006     mov.w @(h0006,r7),r6
+ 3c7e: 0d66         mov.w r6,r6
+ 3c80: 4c06         bge h3c88
+ 3c82: 18ee         sub.b r6l,r6l
+ 3c84: 6a8ef7bb     mov.b r6l,@hf7bb
+*3c88: 6a0ef7bc     mov.b @hf7bc,r6l
+ 3c8c: ae01         cmp.b #h01,r6l
+ 3c8e: 4704         beq h3c94
+ 3c90: 5a003e38     jmp @h3e38
+*3c94: 6a0ef872     mov.b @hf872,r6l
+ 3c98: 1866         sub.b r6h,r6h
+ 3c9a: 0966         add.w r6,r6
+ 3c9c: 6f6594fe     mov.w @(h94fe,r6),r5
+ 3ca0: 69f5         mov.w r5,@r7
+ 3ca2: 6a0ef7b0     mov.b @hf7b0,r6l
+ 3ca6: 128e         rotl r6l
+ 3ca8: 128e         rotl r6l
+ 3caa: 128e         rotl r6l
+ 3cac: ee07         and #h07,r6l
+ 3cae: 6efe0002     mov.b r6l,@(h0002,r7)
+ 3cb2: 6a0ef7b0     mov.b @hf7b0,r6l
+ 3cb6: ee1f         and #h1f,r6l
+ 3cb8: 0ced         mov.b r6l,r5l
+ 3cba: 1855         sub.b r5h,r5h
+ 3cbc: 6e5e94de     mov.b @(h94de,r5),r6l
+ 3cc0: 6efe0003     mov.b r6l,@(h0003,r7)
+ 3cc4: fe12         mov.b #h12,r6l
+ 3cc6: 6efe0004     mov.b r6l,@(h0004,r7)
+ 3cca: 6b06fa3e     mov.w @hfa3e,r6
+ 3cce: aec2         cmp.b #hc2,r6l
+ 3cd0: b601         subx #h01,r6h
+ 3cd2: 4406         bcc h3cda
+ 3cd4: fe19         mov.b #h19,r6l
+ 3cd6: 6efe0004     mov.b r6l,@(h0004,r7)
+*3cda: 6b06fa3e     mov.w @hfa3e,r6
+ 3cde: ae2c         cmp.b #h2c,r6l
+ 3ce0: b601         subx #h01,r6h
+ 3ce2: 4406         bcc h3cea
+ 3ce4: fe23         mov.b #h23,r6l
+ 3ce6: 6efe0004     mov.b r6l,@(h0004,r7)
+*3cea: 6b06fa3e     mov.w @hfa3e,r6
+ 3cee: aeb4         cmp.b #hb4,r6l
+ 3cf0: b600         subx #h00,r6h
+ 3cf2: 4406         bcc h3cfa
+ 3cf4: fe32         mov.b #h32,r6l
+ 3cf6: 6efe0004     mov.b r6l,@(h0004,r7)
+*3cfa: 6b06fa3e     mov.w @hfa3e,r6
+ 3cfe: ae6e         cmp.b #h6e,r6l
+ 3d00: b600         subx #h00,r6h
+ 3d02: 4406         bcc h3d0a
+ 3d04: fe46         mov.b #h46,r6l
+ 3d06: 6efe0004     mov.b r6l,@(h0004,r7)
+*3d0a: 6976         mov.w @r7,r6
+ 3d0c: 1955         sub.w r5,r5
+ 3d0e: 1933         sub.w r3,r3
+ 3d10: 79040012     mov.w #h0012,r4
+ 3d14: 5e0002a6     jsr @h02a6
+ 3d18: 6e7c0003     mov.b @(h0003,r7),r4l
+ 3d1c: 1844         sub.b r4h,r4h
+ 3d1e: 1933         sub.w r3,r3
+ 3d20: 5e0003ae     jsr @h03ae
+ 3d24: 6e7d0004     mov.b @(h0004,r7),r5l
+ 3d28: 1855         sub.b r5h,r5h
+ 3d2a: 1944         sub.w r4,r4
+ 3d2c: 0d53         mov.w r5,r3
+ 3d2e: 0d45         mov.w r4,r5
+ 3d30: 69f6         mov.w r6,@r7
+ 3d32: 0d36         mov.w r3,r6
+ 3d34: 6974         mov.w @r7,r4
+ 3d36: 1933         sub.w r3,r3
+ 3d38: 5e0002a6     jsr @h02a6
+ 3d3c: 1933         sub.w r3,r3
+ 3d3e: 79040012     mov.w #h0012,r4
+ 3d42: 5e0003ae     jsr @h03ae
+ 3d46: 69f6         mov.w r6,@r7
+ 3d48: aeff         cmp.b #hff,r6l
+ 3d4a: b600         subx #h00,r6h
+ 3d4c: 4416         bcc h3d64
+ 3d4e: 6976         mov.w @r7,r6
+ 3d50: 7905000a     mov.w #h000a,r5
+ 3d54: 5e0001d8     jsr @h01d8
+ 3d58: 69f6         mov.w r6,@r7
+ 3d5a: 6e7e0002     mov.b @(h0002,r7),r6l
+ 3d5e: 0a0e         inc r6l
+ 3d60: 6efe0002     mov.b r6l,@(h0002,r7)
+*3d64: 6976         mov.w @r7,r6
+ 3d66: aeff         cmp.b #hff,r6l
+ 3d68: b60f         subx #h0f,r6h
+ 3d6a: 4324         bls h3d90
+ 3d6c: 6e7e0002     mov.b @(h0002,r7),r6l
+ 3d70: 4718         beq h3d8a
+ 3d72: 6976         mov.w @r7,r6
+ 3d74: 7905000a     mov.w #h000a,r5
+ 3d78: 5e000266     jsr @h0266
+ 3d7c: 69f6         mov.w r6,@r7
+ 3d7e: 6e7e0002     mov.b @(h0002,r7),r6l
+ 3d82: 1a0e         dec r6l
+ 3d84: 6efe0002     mov.b r6l,@(h0002,r7)
+ 3d88: 4006         bra h3d90
+*3d8a: 79060fff     mov.w #h0fff,r6
+ 3d8e: 69f6         mov.w r6,@r7
+*3d90: 6e7e0002     mov.b @(h0002,r7),r6l
+ 3d94: ae04         cmp.b #h04,r6l
+ 3d96: 4508         bcs h3da0
+ 3d98: fe1f         mov.b #h1f,r6l
+ 3d9a: 6efe0002     mov.b r6l,@(h0002,r7)
+ 3d9e: 400a         bra h3daa
+*3da0: 100e         shll r6l
+ 3da2: 100e         shll r6l
+ 3da4: 8e01         add.b #h01,r6l
+ 3da6: 6efe0002     mov.b r6l,@(h0002,r7)
+*3daa: 6976         mov.w @r7,r6
+ 3dac: 1955         sub.w r5,r5
+ 3dae: 6a0cf7bb     mov.b @hf7bb,r4l
+ 3db2: 1844         sub.b r4h,r4h
+ 3db4: 1933         sub.w r3,r3
+ 3db6: 5e0002a6     jsr @h02a6
+ 3dba: 1933         sub.w r3,r3
+ 3dbc: 790400ff     mov.w #h00ff,r4
+ 3dc0: 5e0003ae     jsr @h03ae
+ 3dc4: 1955         sub.w r5,r5
+ 3dc6: 6df5         mov.w r5,@-r7
+ 3dc8: 6ff60002     mov.w r6,@(h0002,r7)
+ 3dcc: 6df5         mov.w r5,@-r7
+ 3dce: fe84         mov.b #h84,r6l
+ 3dd0: 6df6         mov.w r6,@-r7
+ 3dd2: fef3         mov.b #hf3,r6l
+ 3dd4: 5e0041b4     jsr @h41b4
+ 3dd8: 0b87         adds #2,r7
+ 3dda: 0b87         adds #2,r7
+ 3ddc: 0b87         adds #2,r7
+ 3dde: 79060021     mov.w #h0021,r6
+ 3de2: 6df6         mov.w r6,@-r7
+ 3de4: 18ee         sub.b r6l,r6l
+ 3de6: 6df6         mov.w r6,@-r7
+ 3de8: fe88         mov.b #h88,r6l
+ 3dea: 6df6         mov.w r6,@-r7
+ 3dec: fef3         mov.b #hf3,r6l
+ 3dee: 5e0041b4     jsr @h41b4
+ 3df2: 0b87         adds #2,r7
+ 3df4: 0b87         adds #2,r7
+ 3df6: 0b87         adds #2,r7
+ 3df8: 6976         mov.w @r7,r6
+ 3dfa: 6df6         mov.w r6,@-r7
+ 3dfc: fe28         mov.b #h28,r6l
+ 3dfe: 6df6         mov.w r6,@-r7
+ 3e00: fe09         mov.b #h09,r6l
+ 3e02: 6df6         mov.w r6,@-r7
+ 3e04: fef0         mov.b #hf0,r6l
+ 3e06: 5e0041b4     jsr @h41b4
+ 3e0a: 0b87         adds #2,r7
+ 3e0c: 0b87         adds #2,r7
+ 3e0e: 0b87         adds #2,r7
+ 3e10: 6e7e0002     mov.b @(h0002,r7),r6l
+ 3e14: 1866         sub.b r6h,r6h
+ 3e16: 6df6         mov.w r6,@-r7
+ 3e18: 18ee         sub.b r6l,r6l
+ 3e1a: 6df6         mov.w r6,@-r7
+ 3e1c: fe10         mov.b #h10,r6l
+ 3e1e: 6df6         mov.w r6,@-r7
+ 3e20: fef0         mov.b #hf0,r6l
+ 3e22: 5e0041b4     jsr @h41b4
+ 3e26: 0b87         adds #2,r7
+ 3e28: 0b87         adds #2,r7
+ 3e2a: 0b87         adds #2,r7
+ 3e2c: 6a0ef7bb     mov.b @hf7bb,r6l
+ 3e30: 1866         sub.b r6h,r6h
+ 3e32: c68c         or #h8c,r6h
+ 3e34: 5e0011c2     jsr @h11c2
+*3e38: 7906000a     mov.w #h000a,r6
+ 3e3c: 0967         add.w r6,r7
+ 3e3e: 6d75         mov.w @r7+,r5
+ 3e40: 6d74         mov.w @r7+,r4
+ 3e42: 6d73         mov.w @r7+,r3
+ 3e44: 6d72         mov.w @r7+,r2
+ 3e46: 6d71         mov.w @r7+,r1
+ 3e48: 6d70         mov.w @r7+,r0
+ 3e4a: 5470         rts
+
+; ==== sub_3e4c  called from: 6a74 6980 5ac6
+ 3e4c: 6df0         mov.w r0,@-r7
+ 3e4e: 6df1         mov.w r1,@-r7
+ 3e50: 6df2         mov.w r2,@-r7
+ 3e52: 6df3         mov.w r3,@-r7
+ 3e54: 6df4         mov.w r4,@-r7
+ 3e56: 6df5         mov.w r5,@-r7
+ 3e58: 6df6         mov.w r6,@-r7
+ 3e5a: 1b87         subs #2,r7
+ 3e5c: 1b87         subs #2,r7
+ 3e5e: 6e7e0005     mov.b @(h0005,r7),r6l
+ 3e62: ae01         cmp.b #h01,r6l
+ 3e64: 4630         bne h3e96
+ 3e66: 79064a04     mov.w #h4a04,r6
+ 3e6a: 6ff60002     mov.w r6,@(h0002,r7)
+ 3e6e: fe21         mov.b #h21,r6l
+ 3e70: 68fe         mov.b r6l,@r7
+ 3e72: fe01         mov.b #h01,r6l
+ 3e74: 6a8ef7bc     mov.b r6l,@hf7bc
+ 3e78: 79064902     mov.w #h4902,r6
+ 3e7c: 5e0011c2     jsr @h11c2
+ 3e80: 6a0ef7bb     mov.b @hf7bb,r6l
+ 3e84: 1866         sub.b r6h,r6h
+ 3e86: 6df6         mov.w r6,@-r7
+ 3e88: 0ced         mov.b r6l,r5l
+ 3e8a: 1855         sub.b r5h,r5h
+ 3e8c: c50c         or #h0c,r5h
+ 3e8e: 0d56         mov.w r5,r6
+ 3e90: 5e003c0e     jsr @h3c0e
+ 3e94: 0b87         adds #2,r7
+*3e96: 6e7e0005     mov.b @(h0005,r7),r6l
+ 3e9a: 462c         bne h3ec8
+ 3e9c: 79064a02     mov.w #h4a02,r6
+ 3ea0: 6ff60002     mov.w r6,@(h0002,r7)
+ 3ea4: fe01         mov.b #h01,r6l
+ 3ea6: 68fe         mov.b r6l,@r7
+ 3ea8: 18ee         sub.b r6l,r6l
+ 3eaa: 6a8ef7bc     mov.b r6l,@hf7bc
+ 3eae: 7906001e     mov.w #h001e,r6
+ 3eb2: 6df6         mov.w r6,@-r7
+ 3eb4: 18ee         sub.b r6l,r6l
+ 3eb6: 6df6         mov.w r6,@-r7
+ 3eb8: fe10         mov.b #h10,r6l
+ 3eba: 6df6         mov.w r6,@-r7
+ 3ebc: fef0         mov.b #hf0,r6l
+ 3ebe: 5e0041b4     jsr @h41b4
+ 3ec2: 0b87         adds #2,r7
+ 3ec4: 0b87         adds #2,r7
+ 3ec6: 0b87         adds #2,r7
+*3ec8: 1966         sub.w r6,r6
+ 3eca: 6df6         mov.w r6,@-r7
+ 3ecc: 6df6         mov.w r6,@-r7
+ 3ece: fe84         mov.b #h84,r6l
+ 3ed0: 6df6         mov.w r6,@-r7
+ 3ed2: fef3         mov.b #hf3,r6l
+ 3ed4: 5e0041b4     jsr @h41b4
+ 3ed8: 0b87         adds #2,r7
+ 3eda: 0b87         adds #2,r7
+ 3edc: 0b87         adds #2,r7
+ 3ede: 687e         mov.b @r7,r6l
+ 3ee0: 1866         sub.b r6h,r6h
+ 3ee2: 6df6         mov.w r6,@-r7
+ 3ee4: 18ee         sub.b r6l,r6l
+ 3ee6: 6df6         mov.w r6,@-r7
+ 3ee8: fe88         mov.b #h88,r6l
+ 3eea: 6df6         mov.w r6,@-r7
+ 3eec: fef3         mov.b #hf3,r6l
+ 3eee: 5e0041b4     jsr @h41b4
+ 3ef2: 0b87         adds #2,r7
+ 3ef4: 0b87         adds #2,r7
+ 3ef6: 0b87         adds #2,r7
+ 3ef8: 6f760002     mov.w @(h0002,r7),r6
+ 3efc: 5e0011c2     jsr @h11c2
+ 3f00: 0b87         adds #2,r7
+ 3f02: 0b87         adds #2,r7
+ 3f04: 0b87         adds #2,r7
+ 3f06: 6d75         mov.w @r7+,r5
+ 3f08: 6d74         mov.w @r7+,r4
+ 3f0a: 6d73         mov.w @r7+,r3
+ 3f0c: 6d72         mov.w @r7+,r2
+ 3f0e: 6d71         mov.w @r7+,r1
+ 3f10: 6d70         mov.w @r7+,r0
+ 3f12: 5470         rts
+
+; ==== sub_3f14  called from: 015c
+ 3f14: 7906ffd4     mov.w #hffd4,r6
+ 3f18: 0967         add.w r6,r7
+ 3f1a: 5e0050ac     jsr @h50ac
+ 3f1e: fe22         mov.b #h22,r6l
+ 3f20: 5e001208     jsr @h1208
+ 3f24: 5e005168     jsr @h5168
+*3f28: 5e00104c     jsr @h104c
+ 3f2c: 0cee         mov.b r6l,r6l
+ 3f2e: 4704         beq h3f34
+ 3f30: 5a00412e     jmp @h412e
+*3f34: 0d76         mov.w r7,r6
+ 3f36: 8e04         add.b #h04,r6l
+ 3f38: 9600         addx #h00,r6h
+ 3f3a: 5e001080     jsr @h1080
+ 3f3e: 7fbb7040     bset #4,@P6DR
+ 3f42: 7eb27370     btst #7,@P1DR
+ 3f46: 470c         beq h3f54
+ 3f48: 6e7e0004     mov.b @(h0004,r7),r6l
+ 3f4c: ae5d         cmp.b #h5d,r6l
+ 3f4e: 4704         beq h3f54
+ 3f50: 5a0040b6     jmp @h40b6
+*3f54: 6e7e0004     mov.b @(h0004,r7),r6l
+ 3f58: ae1f         cmp.b #h1f,r6l
+ 3f5a: 4632         bne h3f8e
+ 3f5c: 6e7e0005     mov.b @(h0005,r7),r6l
+ 3f60: ae09         cmp.b #h09,r6l
+ 3f62: 422a         bhi h3f8e
+ 3f64: 0ced         mov.b r6l,r5l
+ 3f66: 68fe         mov.b r6l,@r7
+ 3f68: 1855         sub.b r5h,r5h
+ 3f6a: 0955         add.w r5,r5
+ 3f6c: 6f56943e     mov.w @(h943e,r5),r6
+ 3f70: 0d75         mov.w r7,r5
+ 3f72: 8d1c         add.b #h1c,r5l
+ 3f74: 9500         addx #h00,r5h
+ 3f76: fb0c         mov.b #h0c,r3l
+*3f78: 1b85         subs #2,r5
+ 3f7a: 6954         mov.w @r5,r4
+ 3f7c: 6df4         mov.w r4,@-r7
+ 3f7e: 8bff         add.b #hff,r3l
+ 3f80: 46f6         bne h3f78
+ 3f82: 6ff6001a     mov.w r6,@(h001a,r7)
+ 3f86: 5d60         jsr @r6
+ 3f88: 79060018     mov.w #h0018,r6
+ 3f8c: 0967         add.w r6,r7
+*3f8e: 6f760010     mov.w @(h0010,r7),r6
+ 3f92: ae00         cmp.b #h00,r6l
+ 3f94: b61e         subx #h1e,r6h
+ 3f96: 4538         bcs h3fd0
+ 3f98: 6f760010     mov.w @(h0010,r7),r6
+ 3f9c: ae0c         cmp.b #h0c,r6l
+ 3f9e: b61e         subx #h1e,r6h
+ 3fa0: 442e         bcc h3fd0
+ 3fa2: 6e7e0005     mov.b @(h0005,r7),r6l
+ 3fa6: 0ced         mov.b r6l,r5l
+ 3fa8: 68fe         mov.b r6l,@r7
+ 3faa: 1855         sub.b r5h,r5h
+ 3fac: 0955         add.w r5,r5
+ 3fae: 6f569452     mov.w @(h9452,r5),r6
+ 3fb2: 0d75         mov.w r7,r5
+ 3fb4: 8d1c         add.b #h1c,r5l
+ 3fb6: 9500         addx #h00,r5h
+ 3fb8: fb0c         mov.b #h0c,r3l
+*3fba: 1b85         subs #2,r5
+ 3fbc: 6954         mov.w @r5,r4
+ 3fbe: 6df4         mov.w r4,@-r7
+ 3fc0: 8bff         add.b #hff,r3l
+ 3fc2: 46f6         bne h3fba
+ 3fc4: 6ff6001a     mov.w r6,@(h001a,r7)
+ 3fc8: 5d60         jsr @r6
+ 3fca: 79060018     mov.w #h0018,r6
+ 3fce: 0967         add.w r6,r7
+*3fd0: 6e7e0004     mov.b @(h0004,r7),r6l
+ 3fd4: ae40         cmp.b #h40,r6l
+ 3fd6: 4448         bcc h4020
+ 3fd8: ae1f         cmp.b #h1f,r6l
+ 3fda: 4744         beq h4020
+ 3fdc: ae1e         cmp.b #h1e,r6l
+ 3fde: 4740         beq h4020
+ 3fe0: ae14         cmp.b #h14,r6l
+ 3fe2: 473c         beq h4020
+ 3fe4: 6f760010     mov.w @(h0010,r7),r6
+ 3fe8: ae01         cmp.b #h01,r6l
+ 3fea: b60e         subx #h0e,r6h
+ 3fec: 4732         beq h4020
+ 3fee: 6e7e0004     mov.b @(h0004,r7),r6l
+ 3ff2: ee1f         and #h1f,r6l
+ 3ff4: 0ced         mov.b r6l,r5l
+ 3ff6: 68fe         mov.b r6l,@r7
+ 3ff8: 1855         sub.b r5h,r5h
+ 3ffa: 0955         add.w r5,r5
+ 3ffc: 6f5693be     mov.w @(h93be,r5),r6
+ 4000: 6f750010     mov.w @(h0010,r7),r5
+ 4004: 6f740012     mov.w @(h0012,r7),r4
+ 4008: 6df4         mov.w r4,@-r7
+ 400a: 6ff4002a     mov.w r4,@(h002a,r7)
+ 400e: 6ff60004     mov.w r6,@(h0004,r7)
+ 4012: 0d56         mov.w r5,r6
+ 4014: 6ff6002c     mov.w r6,@(h002c,r7)
+ 4018: 6f750004     mov.w @(h0004,r7),r5
+ 401c: 5d50         jsr @r5
+ 401e: 0b87         adds #2,r7
+*4020: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4024: ae14         cmp.b #h14,r6l
+ 4026: 4640         bne h4068
+ 4028: 18ee         sub.b r6l,r6l
+ 402a: 6efe0026     mov.b r6l,@(h0026,r7)
+*402e: 6e7e0026     mov.b @(h0026,r7),r6l
+ 4032: ae04         cmp.b #h04,r6l
+ 4034: 4228         bhi h405e
+ 4036: 1866         sub.b r6h,r6h
+ 4038: 0966         add.w r6,r6
+ 403a: 0976         add.w r7,r6
+ 403c: 6e7d0026     mov.b @(h0026,r7),r5l
+ 4040: 1855         sub.b r5h,r5h
+ 4042: 0955         add.w r5,r5
+ 4044: 0d74         mov.w r7,r4
+ 4046: 8c10         add.b #h10,r4l
+ 4048: 9400         addx #h00,r4h
+ 404a: 0945         add.w r4,r5
+ 404c: 6954         mov.w @r5,r4
+ 404e: 6fe4001c     mov.w r4,@(h001c,r6)
+ 4052: 6e7e0026     mov.b @(h0026,r7),r6l
+ 4056: 0a0e         inc r6l
+ 4058: 6efe0026     mov.b r6l,@(h0026,r7)
+ 405c: 40d0         bra h402e
+*405e: 0d76         mov.w r7,r6
+ 4060: 8e1c         add.b #h1c,r6l
+ 4062: 9600         addx #h00,r6h
+ 4064: 5e006b4c     jsr @h6b4c
+*4068: 6f760010     mov.w @(h0010,r7),r6
+ 406c: ae01         cmp.b #h01,r6l
+ 406e: b60e         subx #h0e,r6h
+ 4070: 4610         bne h4082
+ 4072: 6f760014     mov.w @(h0014,r7),r6
+ 4076: 6df6         mov.w r6,@-r7
+ 4078: 6f760014     mov.w @(h0014,r7),r6
+ 407c: 5e009342     jsr @h9342
+ 4080: 0b87         adds #2,r7
+*4082: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4086: ae40         cmp.b #h40,r6l
+ 4088: 451c         bcs h40a6
+ 408a: ae60         cmp.b #h60,r6l
+ 408c: 4418         bcc h40a6
+ 408e: 8ec0         add.b #hc0,r6l
+ 4090: 0ced         mov.b r6l,r5l
+ 4092: 1855         sub.b r5h,r5h
+ 4094: 0955         add.w r5,r5
+ 4096: 6f5493fe     mov.w @(h93fe,r5),r4
+ 409a: 6e7e0005     mov.b @(h0005,r7),r6l
+ 409e: 68fe         mov.b r6l,@r7
+ 40a0: 6ff40002     mov.w r4,@(h0002,r7)
+ 40a4: 5d40         jsr @r4
+*40a6: 6e7e0004     mov.b @(h0004,r7),r6l
+ 40aa: ae77         cmp.b #h77,r6l
+ 40ac: 4608         bne h40b6
+ 40ae: 6e7e0005     mov.b @(h0005,r7),r6l
+ 40b2: 5e008a50     jsr @h8a50
+*40b6: 6e7e0004     mov.b @(h0004,r7),r6l
+ 40ba: ae83         cmp.b #h83,r6l
+ 40bc: 4520         bcs h40de
+ 40be: ae99         cmp.b #h99,r6l
+ 40c0: 441c         bcc h40de
+ 40c2: 0d76         mov.w r7,r6
+ 40c4: 8e1c         add.b #h1c,r6l
+ 40c6: 9600         addx #h00,r6h
+ 40c8: fc0c         mov.b #h0c,r4l
+*40ca: 1b86         subs #2,r6
+ 40cc: 6965         mov.w @r6,r5
+ 40ce: 6df5         mov.w r5,@-r7
+ 40d0: 8cff         add.b #hff,r4l
+ 40d2: 46f6         bne h40ca
+ 40d4: 5e007d84     jsr @h7d84
+ 40d8: 79060018     mov.w #h0018,r6
+ 40dc: 0967         add.w r6,r7
+*40de: 6e7e0004     mov.b @(h0004,r7),r6l
+ 40e2: ae51         cmp.b #h51,r6l
+ 40e4: 460c         bne h40f2
+ 40e6: 6e7e0005     mov.b @(h0005,r7),r6l
+ 40ea: ae80         cmp.b #h80,r6l
+ 40ec: 4504         bcs h40f2
+ 40ee: 5e006d62     jsr @h6d62
+*40f2: 6f760010     mov.w @(h0010,r7),r6
+ 40f6: ae04         cmp.b #h04,r6l
+ 40f8: b672         subx #h72,r6h
+ 40fa: 4608         bne h4104
+ 40fc: 6e7e0007     mov.b @(h0007,r7),r6l
+ 4100: 5e005dd6     jsr @h5dd6
+*4104: 6f760010     mov.w @(h0010,r7),r6
+ 4108: ae22         cmp.b #h22,r6l
+ 410a: b66f         subx #h6f,r6h
+ 410c: 4620         bne h412e
+ 410e: 79060719     mov.w #h0719,r6
+ 4112: 6df6         mov.w r6,@-r7
+ 4114: 79060399     mov.w #h0399,r6
+ 4118: 6df6         mov.w r6,@-r7
+ 411a: 79060102     mov.w #h0102,r6
+ 411e: 6df6         mov.w r6,@-r7
+ 4120: 7906ef22     mov.w #hef22,r6
+ 4124: 5e001d2a     jsr @h1d2a
+ 4128: 0b87         adds #2,r7
+ 412a: 0b87         adds #2,r7
+ 412c: 0b87         adds #2,r7
+*412e: 6a0ef7bc     mov.b @hf7bc,r6l
+ 4132: ae08         cmp.b #h08,r6l
+ 4134: 461c         bne h4152
+ 4136: 18ee         sub.b r6l,r6l
+ 4138: 6a8ef7bc     mov.b r6l,@hf7bc
+ 413c: 1966         sub.w r6,r6
+ 413e: 6df6         mov.w r6,@-r7
+ 4140: 79060001     mov.w #h0001,r6
+ 4144: 6df6         mov.w r6,@-r7
+ 4146: 7906257a     mov.w #h257a,r6
+ 414a: 5e0009be     jsr @h09be
+ 414e: 0b87         adds #2,r7
+ 4150: 0b87         adds #2,r7
+*4152: 7fbb7240     bclr #4,@P6DR
+ 4156: 5a003f28     jmp @h3f28
+
+; ==== sub_415a  called from: 
+ 415a: 6df0         mov.w r0,@-r7
+ 415c: 6df1         mov.w r1,@-r7
+ 415e: 6df2         mov.w r2,@-r7
+ 4160: 6df3         mov.w r3,@-r7
+ 4162: 6df4         mov.w r4,@-r7
+ 4164: 6df5         mov.w r5,@-r7
+ 4166: 6df6         mov.w r6,@-r7
+ 4168: 0b87         adds #2,r7
+ 416a: 6d75         mov.w @r7+,r5
+ 416c: 6d74         mov.w @r7+,r4
+ 416e: 6d73         mov.w @r7+,r3
+ 4170: 6d72         mov.w @r7+,r2
+ 4172: 6d71         mov.w @r7+,r1
+ 4174: 6d70         mov.w @r7+,r0
+ 4176: 5470         rts
+
+; ==== sub_4178  called from: 
+ 4178: 6df0         mov.w r0,@-r7
+ 417a: 6df1         mov.w r1,@-r7
+ 417c: 6df2         mov.w r2,@-r7
+ 417e: 6df3         mov.w r3,@-r7
+ 4180: 6df4         mov.w r4,@-r7
+ 4182: 6df5         mov.w r5,@-r7
+ 4184: 6df6         mov.w r6,@-r7
+ 4186: 0b87         adds #2,r7
+ 4188: 6d75         mov.w @r7+,r5
+ 418a: 6d74         mov.w @r7+,r4
+ 418c: 6d73         mov.w @r7+,r3
+ 418e: 6d72         mov.w @r7+,r2
+ 4190: 6d71         mov.w @r7+,r1
+ 4192: 6d70         mov.w @r7+,r0
+ 4194: 5470         rts
+
+; ==== sub_4196  called from: 
+ 4196: 6df0         mov.w r0,@-r7
+ 4198: 6df1         mov.w r1,@-r7
+ 419a: 6df2         mov.w r2,@-r7
+ 419c: 6df3         mov.w r3,@-r7
+ 419e: 6df4         mov.w r4,@-r7
+ 41a0: 6df5         mov.w r5,@-r7
+ 41a2: 6df6         mov.w r6,@-r7
+ 41a4: 0b87         adds #2,r7
+ 41a6: 6d75         mov.w @r7+,r5
+ 41a8: 6d74         mov.w @r7+,r4
+ 41aa: 6d73         mov.w @r7+,r3
+ 41ac: 6d72         mov.w @r7+,r2
+ 41ae: 6d71         mov.w @r7+,r1
+ 41b0: 6d70         mov.w @r7+,r0
+ 41b2: 5470         rts
+
+; ==== sub_41b4  called from: 936a 9384 92c0 92da 8d7e 8d98 8aa8 8ae4 89bc 89d6 8966 88b8 88f2 890c 8926 873a 8754 2468 2484 7902 791c 7140 7170 71a0 71d0 6320 633e 635c 637a 6080 6098 60ba 60d4 60ee 6108 6122 816c 8102 2f20 39fe 3a1e 3a3c 3a62 3aa4 3ac4 3ae2 3b24 3b44 3b62 7d56 7c7e 7b76 7b90 732c 727c 70cc 701c 6f34 6f68 6e84 6ea0 6ebc 6d9e 6c78 6cb8 6cf6 6d34 6ba4 6bbe 6bd8 6bf2 6ab8 3ebe 3ed4 3eee 3dd4 3dee 3e06 3e22 68fe 69c4 6790 67de 67f4 680a 6834 6680 66e2 65ea 6604 62b6 4fea 500a 5020 504a 5064 507c 4ec2 4ee2 4f2a 4f4a 4f74 4f9a 4e48 4e68 4d1c 4d3c 30d0 3846 3866 3886 35c0 35e0 3600 333a 335a 337a 307c 5db8 5c86 5ca2 5ce2 5d0a 5d32 5d5a 5d74 5b80 5b96 4a8a 4988 239c 22f2 2518 458a 2ab2 2a08 295e 28b4 4c0a 4c28 4c66 4c84 4b98 4b32 485a 4874 4630 464a 2dce 2d28 2c5a 2c8e 2708
+ 41b4: 6df0         mov.w r0,@-r7
+ 41b6: 6df1         mov.w r1,@-r7
+ 41b8: 6df2         mov.w r2,@-r7
+ 41ba: 6df3         mov.w r3,@-r7
+ 41bc: 6df4         mov.w r4,@-r7
+ 41be: 6df5         mov.w r5,@-r7
+ 41c0: 6df6         mov.w r6,@-r7
+ 41c2: 7906fff8     mov.w #hfff8,r6
+ 41c6: 0967         add.w r6,r7
+ 41c8: 2eb2         mov.b @P1DR,r6l
+ 41ca: 6e7d0009     mov.b @(h0009,r7),r5l
+ 41ce: 16de         and r5l,r6l
+ 41d0: 6efe0009     mov.b r6l,@(h0009,r7)
+ 41d4: ee87         and #h87,r6l
+ 41d6: ce10         or #h10,r6l
+ 41d8: 68fe         mov.b r6l,@r7
+ 41da: 6e7e0009     mov.b @(h0009,r7),r6l
+ 41de: ee87         and #h87,r6l
+ 41e0: ce20         or #h20,r6l
+ 41e2: 6efe0002     mov.b r6l,@(h0002,r7)
+ 41e6: 6e7e0009     mov.b @(h0009,r7),r6l
+ 41ea: ee87         and #h87,r6l
+ 41ec: ce30         or #h30,r6l
+ 41ee: 6efe0003     mov.b r6l,@(h0003,r7)
+ 41f2: 6e7e0019     mov.b @(h0019,r7),r6l
+ 41f6: ce02         or #h02,r6l
+ 41f8: 6efe0001     mov.b r6l,@(h0001,r7)
+ 41fc: 6e7e001b     mov.b @(h001b,r7),r6l
+ 4200: 4604         bne h4206
+ 4202: 5a004286     jmp @h4286
+*4206: 6e7e001d     mov.b @(h001d,r7),r6l
+ 420a: 6efe0005     mov.b r6l,@(h0005,r7)
+ 420e: 6f76001c     mov.w @(h001c,r7),r6
+ 4212: 0c6e         mov.b r6h,r6l
+ 4214: 1866         sub.b r6h,r6h
+ 4216: 6ff6001c     mov.w r6,@(h001c,r7)
+ 421a: 6efe0006     mov.b r6l,@(h0006,r7)
+ 421e: 6e7e0001     mov.b @(h0001,r7),r6l
+ 4222: 3eb6         mov.b r6l,@P3DR
+ 4224: 6e7e0003     mov.b @(h0003,r7),r6l
+ 4228: 3eb2         mov.b r6l,@P1DR
+ 422a: 3eb2         mov.b r6l,@P1DR
+ 422c: 18ee         sub.b r6l,r6l
+ 422e: 6efe0004     mov.b r6l,@(h0004,r7)
+*4232: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4236: ae01         cmp.b #h01,r6l
+ 4238: 4410         bcc h424a
+ 423a: 687e         mov.b @r7,r6l
+ 423c: 3eb2         mov.b r6l,@P1DR
+ 423e: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4242: 0a0e         inc r6l
+ 4244: 6efe0004     mov.b r6l,@(h0004,r7)
+ 4248: 40e8         bra h4232
+*424a: 6e7e0003     mov.b @(h0003,r7),r6l
+ 424e: 3eb2         mov.b r6l,@P1DR
+ 4250: 3eb2         mov.b r6l,@P1DR
+ 4252: 6e7d0006     mov.b @(h0006,r7),r5l
+ 4256: 3db6         mov.b r5l,@P3DR
+ 4258: 3eb2         mov.b r6l,@P1DR
+ 425a: 3eb2         mov.b r6l,@P1DR
+ 425c: 18ee         sub.b r6l,r6l
+ 425e: 6efe0004     mov.b r6l,@(h0004,r7)
+*4262: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4266: ae01         cmp.b #h01,r6l
+ 4268: 4412         bcc h427c
+ 426a: 6e7e0002     mov.b @(h0002,r7),r6l
+ 426e: 3eb2         mov.b r6l,@P1DR
+ 4270: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4274: 0a0e         inc r6l
+ 4276: 6efe0004     mov.b r6l,@(h0004,r7)
+ 427a: 40e6         bra h4262
+*427c: 6e7e0003     mov.b @(h0003,r7),r6l
+ 4280: 3eb2         mov.b r6l,@P1DR
+ 4282: 3eb2         mov.b r6l,@P1DR
+ 4284: 4010         bra h4296
+*4286: 6e7e001d     mov.b @(h001d,r7),r6l
+ 428a: 6efe0005     mov.b r6l,@(h0005,r7)
+ 428e: 6e7e001d     mov.b @(h001d,r7),r6l
+ 4292: 6efe0006     mov.b r6l,@(h0006,r7)
+*4296: 6e7e0019     mov.b @(h0019,r7),r6l
+ 429a: 3eb6         mov.b r6l,@P3DR
+ 429c: 6e7e0003     mov.b @(h0003,r7),r6l
+ 42a0: 3eb2         mov.b r6l,@P1DR
+ 42a2: 3eb2         mov.b r6l,@P1DR
+ 42a4: 18ee         sub.b r6l,r6l
+ 42a6: 6efe0004     mov.b r6l,@(h0004,r7)
+*42aa: 6e7e0004     mov.b @(h0004,r7),r6l
+ 42ae: ae01         cmp.b #h01,r6l
+ 42b0: 4410         bcc h42c2
+ 42b2: 687e         mov.b @r7,r6l
+ 42b4: 3eb2         mov.b r6l,@P1DR
+ 42b6: 6e7e0004     mov.b @(h0004,r7),r6l
+ 42ba: 0a0e         inc r6l
+ 42bc: 6efe0004     mov.b r6l,@(h0004,r7)
+ 42c0: 40e8         bra h42aa
+*42c2: 6e7e0003     mov.b @(h0003,r7),r6l
+ 42c6: 3eb2         mov.b r6l,@P1DR
+ 42c8: 3eb2         mov.b r6l,@P1DR
+ 42ca: 6e7d0005     mov.b @(h0005,r7),r5l
+ 42ce: 3db6         mov.b r5l,@P3DR
+ 42d0: 3eb2         mov.b r6l,@P1DR
+ 42d2: 3eb2         mov.b r6l,@P1DR
+ 42d4: 18ee         sub.b r6l,r6l
+ 42d6: 6efe0004     mov.b r6l,@(h0004,r7)
+*42da: 6e7e0004     mov.b @(h0004,r7),r6l
+ 42de: ae01         cmp.b #h01,r6l
+ 42e0: 4412         bcc h42f4
+ 42e2: 6e7e0002     mov.b @(h0002,r7),r6l
+ 42e6: 3eb2         mov.b r6l,@P1DR
+ 42e8: 6e7e0004     mov.b @(h0004,r7),r6l
+ 42ec: 0a0e         inc r6l
+ 42ee: 6efe0004     mov.b r6l,@(h0004,r7)
+ 42f2: 40e6         bra h42da
+*42f4: 6e7e0003     mov.b @(h0003,r7),r6l
+ 42f8: 3eb2         mov.b r6l,@P1DR
+ 42fa: 3eb2         mov.b r6l,@P1DR
+ 42fc: 6e7e001b     mov.b @(h001b,r7),r6l
+ 4300: 4760         beq h4362
+ 4302: 6e7e0003     mov.b @(h0003,r7),r6l
+ 4306: 3eb2         mov.b r6l,@P1DR
+ 4308: 3eb2         mov.b r6l,@P1DR
+ 430a: 6e7d001b     mov.b @(h001b,r7),r5l
+ 430e: 3db6         mov.b r5l,@P3DR
+ 4310: 3eb2         mov.b r6l,@P1DR
+ 4312: 3eb2         mov.b r6l,@P1DR
+ 4314: 18ee         sub.b r6l,r6l
+ 4316: 6efe0004     mov.b r6l,@(h0004,r7)
+*431a: 6e7e0004     mov.b @(h0004,r7),r6l
+ 431e: ae01         cmp.b #h01,r6l
+ 4320: 4410         bcc h4332
+ 4322: 687e         mov.b @r7,r6l
+ 4324: 3eb2         mov.b r6l,@P1DR
+ 4326: 6e7e0004     mov.b @(h0004,r7),r6l
+ 432a: 0a0e         inc r6l
+ 432c: 6efe0004     mov.b r6l,@(h0004,r7)
+ 4330: 40e8         bra h431a
+*4332: 6e7e0003     mov.b @(h0003,r7),r6l
+ 4336: 3eb2         mov.b r6l,@P1DR
+ 4338: 3eb2         mov.b r6l,@P1DR
+ 433a: 18ee         sub.b r6l,r6l
+ 433c: 6efe0004     mov.b r6l,@(h0004,r7)
+*4340: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4344: ae01         cmp.b #h01,r6l
+ 4346: 4412         bcc h435a
+ 4348: 6e7e0002     mov.b @(h0002,r7),r6l
+ 434c: 3eb2         mov.b r6l,@P1DR
+ 434e: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4352: 0a0e         inc r6l
+ 4354: 6efe0004     mov.b r6l,@(h0004,r7)
+ 4358: 40e6         bra h4340
+*435a: 6e7e0003     mov.b @(h0003,r7),r6l
+ 435e: 3eb2         mov.b r6l,@P1DR
+ 4360: 3eb2         mov.b r6l,@P1DR
+*4362: feff         mov.b #hff,r6l
+ 4364: 3eb6         mov.b r6l,@P3DR
+ 4366: 6e7e0003     mov.b @(h0003,r7),r6l
+ 436a: 3eb2         mov.b r6l,@P1DR
+ 436c: 3eb2         mov.b r6l,@P1DR
+ 436e: 18ee         sub.b r6l,r6l
+ 4370: 6efe0004     mov.b r6l,@(h0004,r7)
+*4374: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4378: ae01         cmp.b #h01,r6l
+ 437a: 4410         bcc h438c
+ 437c: 687e         mov.b @r7,r6l
+ 437e: 3eb2         mov.b r6l,@P1DR
+ 4380: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4384: 0a0e         inc r6l
+ 4386: 6efe0004     mov.b r6l,@(h0004,r7)
+ 438a: 40e8         bra h4374
+*438c: 6e7e0003     mov.b @(h0003,r7),r6l
+ 4390: 3eb2         mov.b r6l,@P1DR
+ 4392: 3eb2         mov.b r6l,@P1DR
+ 4394: 2eb2         mov.b @P1DR,r6l
+ 4396: ce3f         or #h3f,r6l
+ 4398: 3eb2         mov.b r6l,@P1DR
+ 439a: 7906000a     mov.w #h000a,r6
+ 439e: 0967         add.w r6,r7
+ 43a0: 6d75         mov.w @r7+,r5
+ 43a2: 6d74         mov.w @r7+,r4
+ 43a4: 6d73         mov.w @r7+,r3
+ 43a6: 6d72         mov.w @r7+,r2
+ 43a8: 6d71         mov.w @r7+,r1
+ 43aa: 6d70         mov.w @r7+,r0
+ 43ac: 5470         rts
+
+; ==== sub_43ae  called from: 
+ 43ae: 6df0         mov.w r0,@-r7
+ 43b0: 6df1         mov.w r1,@-r7
+ 43b2: 6df2         mov.w r2,@-r7
+ 43b4: 6df3         mov.w r3,@-r7
+ 43b6: 6df4         mov.w r4,@-r7
+ 43b8: 6df5         mov.w r5,@-r7
+ 43ba: 6df6         mov.w r6,@-r7
+ 43bc: 1b87         subs #2,r7
+ 43be: 1b87         subs #2,r7
+ 43c0: 1b87         subs #2,r7
+ 43c2: 2eb2         mov.b @P1DR,r6l
+ 43c4: 6e7d0007     mov.b @(h0007,r7),r5l
+ 43c8: 16de         and r5l,r6l
+ 43ca: 6efe0007     mov.b r6l,@(h0007,r7)
+ 43ce: ee87         and #h87,r6l
+ 43d0: ce10         or #h10,r6l
+ 43d2: 68fe         mov.b r6l,@r7
+ 43d4: 6e7e0007     mov.b @(h0007,r7),r6l
+ 43d8: ee87         and #h87,r6l
+ 43da: ce20         or #h20,r6l
+ 43dc: 6efe0002     mov.b r6l,@(h0002,r7)
+ 43e0: 6e7e0007     mov.b @(h0007,r7),r6l
+ 43e4: ee87         and #h87,r6l
+ 43e6: ce30         or #h30,r6l
+ 43e8: 6e7d0017     mov.b @(h0017,r7),r5l
+ 43ec: cd02         or #h02,r5l
+ 43ee: 3db6         mov.b r5l,@P3DR
+ 43f0: 6efd0001     mov.b r5l,@(h0001,r7)
+ 43f4: 3eb2         mov.b r6l,@P1DR
+ 43f6: 3eb2         mov.b r6l,@P1DR
+ 43f8: 6efe0003     mov.b r6l,@(h0003,r7)
+ 43fc: 18ee         sub.b r6l,r6l
+ 43fe: 6efe0004     mov.b r6l,@(h0004,r7)
+*4402: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4406: ae01         cmp.b #h01,r6l
+ 4408: 4410         bcc h441a
+ 440a: 687e         mov.b @r7,r6l
+ 440c: 3eb2         mov.b r6l,@P1DR
+ 440e: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4412: 0a0e         inc r6l
+ 4414: 6efe0004     mov.b r6l,@(h0004,r7)
+ 4418: 40e8         bra h4402
+*441a: 6e7e0003     mov.b @(h0003,r7),r6l
+ 441e: 3eb2         mov.b r6l,@P1DR
+ 4420: 3eb2         mov.b r6l,@P1DR
+ 4422: 6e7d001b     mov.b @(h001b,r7),r5l
+ 4426: 3db6         mov.b r5l,@P3DR
+ 4428: 3eb2         mov.b r6l,@P1DR
+ 442a: 3eb2         mov.b r6l,@P1DR
+ 442c: 18ee         sub.b r6l,r6l
+ 442e: 6efe0004     mov.b r6l,@(h0004,r7)
+*4432: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4436: ae01         cmp.b #h01,r6l
+ 4438: 4412         bcc h444c
+ 443a: 6e7e0002     mov.b @(h0002,r7),r6l
+ 443e: 3eb2         mov.b r6l,@P1DR
+ 4440: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4444: 0a0e         inc r6l
+ 4446: 6efe0004     mov.b r6l,@(h0004,r7)
+ 444a: 40e6         bra h4432
+*444c: 6e7e0003     mov.b @(h0003,r7),r6l
+ 4450: 3eb2         mov.b r6l,@P1DR
+ 4452: 3eb2         mov.b r6l,@P1DR
+ 4454: 6e7d0017     mov.b @(h0017,r7),r5l
+ 4458: 3db6         mov.b r5l,@P3DR
+ 445a: 3eb2         mov.b r6l,@P1DR
+ 445c: 3eb2         mov.b r6l,@P1DR
+ 445e: 18ee         sub.b r6l,r6l
+ 4460: 6efe0004     mov.b r6l,@(h0004,r7)
+*4464: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4468: ae01         cmp.b #h01,r6l
+ 446a: 4410         bcc h447c
+ 446c: 687e         mov.b @r7,r6l
+ 446e: 3eb2         mov.b r6l,@P1DR
+ 4470: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4474: 0a0e         inc r6l
+ 4476: 6efe0004     mov.b r6l,@(h0004,r7)
+ 447a: 40e8         bra h4464
+*447c: 6e7e0003     mov.b @(h0003,r7),r6l
+ 4480: 3eb2         mov.b r6l,@P1DR
+ 4482: 3eb2         mov.b r6l,@P1DR
+ 4484: 6e7d001d     mov.b @(h001d,r7),r5l
+ 4488: 3db6         mov.b r5l,@P3DR
+ 448a: 3eb2         mov.b r6l,@P1DR
+ 448c: 3eb2         mov.b r6l,@P1DR
+ 448e: 18ee         sub.b r6l,r6l
+ 4490: 6efe0004     mov.b r6l,@(h0004,r7)
+*4494: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4498: ae01         cmp.b #h01,r6l
+ 449a: 4412         bcc h44ae
+ 449c: 6e7e0002     mov.b @(h0002,r7),r6l
+ 44a0: 3eb2         mov.b r6l,@P1DR
+ 44a2: 6e7e0004     mov.b @(h0004,r7),r6l
+ 44a6: 0a0e         inc r6l
+ 44a8: 6efe0004     mov.b r6l,@(h0004,r7)
+ 44ac: 40e6         bra h4494
+*44ae: 6e7e0003     mov.b @(h0003,r7),r6l
+ 44b2: 3eb2         mov.b r6l,@P1DR
+ 44b4: 3eb2         mov.b r6l,@P1DR
+ 44b6: 3eb2         mov.b r6l,@P1DR
+ 44b8: 3eb2         mov.b r6l,@P1DR
+ 44ba: 6e7d0019     mov.b @(h0019,r7),r5l
+ 44be: 3db6         mov.b r5l,@P3DR
+ 44c0: 3eb2         mov.b r6l,@P1DR
+ 44c2: 3eb2         mov.b r6l,@P1DR
+ 44c4: 18ee         sub.b r6l,r6l
+ 44c6: 6efe0004     mov.b r6l,@(h0004,r7)
+*44ca: 6e7e0004     mov.b @(h0004,r7),r6l
+ 44ce: ae01         cmp.b #h01,r6l
+ 44d0: 4410         bcc h44e2
+ 44d2: 687e         mov.b @r7,r6l
+ 44d4: 3eb2         mov.b r6l,@P1DR
+ 44d6: 6e7e0004     mov.b @(h0004,r7),r6l
+ 44da: 0a0e         inc r6l
+ 44dc: 6efe0004     mov.b r6l,@(h0004,r7)
+ 44e0: 40e8         bra h44ca
+*44e2: 6e7e0003     mov.b @(h0003,r7),r6l
+ 44e6: 3eb2         mov.b r6l,@P1DR
+ 44e8: 3eb2         mov.b r6l,@P1DR
+ 44ea: fdff         mov.b #hff,r5l
+ 44ec: 3db6         mov.b r5l,@P3DR
+ 44ee: 3eb2         mov.b r6l,@P1DR
+ 44f0: 3eb2         mov.b r6l,@P1DR
+ 44f2: 18ee         sub.b r6l,r6l
+ 44f4: 6efe0004     mov.b r6l,@(h0004,r7)
+*44f8: 6e7e0004     mov.b @(h0004,r7),r6l
+ 44fc: ae01         cmp.b #h01,r6l
+ 44fe: 4410         bcc h4510
+ 4500: 687e         mov.b @r7,r6l
+ 4502: 3eb2         mov.b r6l,@P1DR
+ 4504: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4508: 0a0e         inc r6l
+ 450a: 6efe0004     mov.b r6l,@(h0004,r7)
+ 450e: 40e8         bra h44f8
+*4510: 6e7e0003     mov.b @(h0003,r7),r6l
+ 4514: 3eb2         mov.b r6l,@P1DR
+ 4516: 3eb2         mov.b r6l,@P1DR
+ 4518: 2eb2         mov.b @P1DR,r6l
+ 451a: ce3f         or #h3f,r6l
+ 451c: 3eb2         mov.b r6l,@P1DR
+ 451e: 79060008     mov.w #h0008,r6
+ 4522: 0967         add.w r6,r7
+ 4524: 6d75         mov.w @r7+,r5
+ 4526: 6d74         mov.w @r7+,r4
+ 4528: 6d73         mov.w @r7+,r3
+ 452a: 6d72         mov.w @r7+,r2
+ 452c: 6d71         mov.w @r7+,r1
+ 452e: 6d70         mov.w @r7+,r0
+ 4530: 5470         rts
+
+; ==== sub_4532  called from: 58d0
+ 4532: 6df0         mov.w r0,@-r7
+ 4534: 6df1         mov.w r1,@-r7
+ 4536: 6df2         mov.w r2,@-r7
+ 4538: 6df3         mov.w r3,@-r7
+ 453a: 6df4         mov.w r4,@-r7
+ 453c: 6df5         mov.w r5,@-r7
+ 453e: 6df6         mov.w r6,@-r7
+ 4540: 1b87         subs #2,r7
+ 4542: 1b87         subs #2,r7
+ 4544: 1b87         subs #2,r7
+ 4546: 6e7e0007     mov.b @(h0007,r7),r6l
+ 454a: ae01         cmp.b #h01,r6l
+ 454c: 461c         bne h456a
+ 454e: 79060008     mov.w #h0008,r6
+ 4552: 69f6         mov.w r6,@r7
+ 4554: 6a0ef7b7     mov.b @hf7b7,r6l
+ 4558: 733e         btst #3,r6l
+ 455a: 4706         beq h4562
+ 455c: 7906000c     mov.w #h000c,r6
+ 4560: 69f6         mov.w r6,@r7
+*4562: 79065a04     mov.w #h5a04,r6
+ 4566: 6ff60002     mov.w r6,@(h0002,r7)
+*456a: 6e7e0007     mov.b @(h0007,r7),r6l
+ 456e: 460c         bne h457c
+ 4570: 1966         sub.w r6,r6
+ 4572: 69f6         mov.w r6,@r7
+ 4574: 79065a02     mov.w #h5a02,r6
+ 4578: 6ff60002     mov.w r6,@(h0002,r7)
+*457c: 6976         mov.w @r7,r6
+ 457e: 6df6         mov.w r6,@-r7
+ 4580: 18ee         sub.b r6l,r6l
+ 4582: 6df6         mov.w r6,@-r7
+ 4584: fe84         mov.b #h84,r6l
+ 4586: 6df6         mov.w r6,@-r7
+ 4588: fef3         mov.b #hf3,r6l
+ 458a: 5e0041b4     jsr @h41b4
+ 458e: 0b87         adds #2,r7
+ 4590: 0b87         adds #2,r7
+ 4592: 0b87         adds #2,r7
+ 4594: 6f760002     mov.w @(h0002,r7),r6
+ 4598: 5e0011c2     jsr @h11c2
+ 459c: 79060008     mov.w #h0008,r6
+ 45a0: 0967         add.w r6,r7
+ 45a2: 6d75         mov.w @r7+,r5
+ 45a4: 6d74         mov.w @r7+,r4
+ 45a6: 6d73         mov.w @r7+,r3
+ 45a8: 6d72         mov.w @r7+,r2
+ 45aa: 6d71         mov.w @r7+,r1
+ 45ac: 6d70         mov.w @r7+,r0
+ 45ae: 5470         rts
+
+; ==== sub_45b0  called from: 
+ 45b0: 6df0         mov.w r0,@-r7
+ 45b2: 6df1         mov.w r1,@-r7
+ 45b4: 6df2         mov.w r2,@-r7
+ 45b6: 6df3         mov.w r3,@-r7
+ 45b8: 6df4         mov.w r4,@-r7
+ 45ba: 6df5         mov.w r5,@-r7
+ 45bc: 6df6         mov.w r6,@-r7
+ 45be: 1b87         subs #2,r7
+ 45c0: 1b87         subs #2,r7
+ 45c2: 6e7e0005     mov.b @(h0005,r7),r6l
+ 45c6: 6a8ef870     mov.b r6l,@hf870
+ 45ca: 737e         btst #7,r6l
+ 45cc: 4646         bne h4614
+ 45ce: 735e         btst #5,r6l
+ 45d0: 4722         beq h45f4
+ 45d2: 5e004688     jsr @h4688
+ 45d6: 790600ff     mov.w #h00ff,r6
+ 45da: 6df6         mov.w r6,@-r7
+ 45dc: 790601aa     mov.w #h01aa,r6
+ 45e0: 6ff60004     mov.w r6,@(h0004,r7)
+ 45e4: 6df6         mov.w r6,@-r7
+ 45e6: 79064688     mov.w #h4688,r6
+ 45ea: 5e0009be     jsr @h09be
+ 45ee: 0b87         adds #2,r7
+ 45f0: 0b87         adds #2,r7
+ 45f2: 401e         bra h4612
+*45f4: 1966         sub.w r6,r6
+ 45f6: 6df6         mov.w r6,@-r7
+ 45f8: 79060001     mov.w #h0001,r6
+ 45fc: 6df6         mov.w r6,@-r7
+ 45fe: 79064688     mov.w #h4688,r6
+ 4602: 5e0009be     jsr @h09be
+ 4606: 0b87         adds #2,r7
+ 4608: 0b87         adds #2,r7
+ 460a: 79064cff     mov.w #h4cff,r6
+ 460e: 5e0011c2     jsr @h11c2
+*4612: 4060         bra h4674
+*4614: 79060800     mov.w #h0800,r6
+ 4618: 6df6         mov.w r6,@-r7
+ 461a: fe78         mov.b #h78,r6l
+ 461c: 79050800     mov.w #h0800,r5
+ 4620: 6b85f7ae     mov.w r5,@hf7ae
+ 4624: 6b85f7ac     mov.w r5,@hf7ac
+ 4628: 6df6         mov.w r6,@-r7
+ 462a: fe45         mov.b #h45,r6l
+ 462c: 6df6         mov.w r6,@-r7
+ 462e: fef1         mov.b #hf1,r6l
+ 4630: 5e0041b4     jsr @h41b4
+ 4634: 0b87         adds #2,r7
+ 4636: 0b87         adds #2,r7
+ 4638: 0b87         adds #2,r7
+ 463a: 6b06f7ae     mov.w @hf7ae,r6
+ 463e: 6df6         mov.w r6,@-r7
+ 4640: fe78         mov.b #h78,r6l
+ 4642: 6df6         mov.w r6,@-r7
+ 4644: fe44         mov.b #h44,r6l
+ 4646: 6df6         mov.w r6,@-r7
+ 4648: fef1         mov.b #hf1,r6l
+ 464a: 5e0041b4     jsr @h41b4
+ 464e: 0b87         adds #2,r7
+ 4650: 0b87         adds #2,r7
+ 4652: 0b87         adds #2,r7
+ 4654: 6b06f7ae     mov.w @hf7ae,r6
+ 4658: 6df6         mov.w r6,@-r7
+ 465a: 79068f00     mov.w #h8f00,r6
+ 465e: 5e001be2     jsr @h1be2
+ 4662: 0b87         adds #2,r7
+ 4664: 6b06f7ac     mov.w @hf7ac,r6
+ 4668: 6df6         mov.w r6,@-r7
+ 466a: 79068e00     mov.w #h8e00,r6
+ 466e: 5e001be2     jsr @h1be2
+ 4672: 0b87         adds #2,r7
+*4674: 0b87         adds #2,r7
+ 4676: 0b87         adds #2,r7
+ 4678: 0b87         adds #2,r7
+ 467a: 6d75         mov.w @r7+,r5
+ 467c: 6d74         mov.w @r7+,r4
+ 467e: 6d73         mov.w @r7+,r3
+ 4680: 6d72         mov.w @r7+,r2
+ 4682: 6d71         mov.w @r7+,r1
+ 4684: 6d70         mov.w @r7+,r0
+ 4686: 5470         rts
+
+; ==== sub_4688  called from: 45d2
+ 4688: 6df0         mov.w r0,@-r7
+ 468a: 6df1         mov.w r1,@-r7
+ 468c: 6df2         mov.w r2,@-r7
+ 468e: 6df3         mov.w r3,@-r7
+ 4690: 6df4         mov.w r4,@-r7
+ 4692: 6df5         mov.w r5,@-r7
+ 4694: 6df6         mov.w r6,@-r7
+ 4696: 7906fff6     mov.w #hfff6,r6
+ 469a: 0967         add.w r6,r7
+ 469c: 6a0ef7b0     mov.b @hf7b0,r6l
+ 46a0: ae7e         cmp.b #h7e,r6l
+ 46a2: 4314         bls h46b8
+ 46a4: 79060003     mov.w #h0003,r6
+ 46a8: 6ff60002     mov.w r6,@(h0002,r7)
+ 46ac: 79060009     mov.w #h0009,r6
+ 46b0: 6ff60004     mov.w r6,@(h0004,r7)
+ 46b4: 5a00474c     jmp @h474c
+*46b8: ae77         cmp.b #h77,r6l
+ 46ba: 4312         bls h46ce
+ 46bc: 79060006     mov.w #h0006,r6
+ 46c0: 6ff60002     mov.w r6,@(h0002,r7)
+ 46c4: 7906000f     mov.w #h000f,r6
+ 46c8: 6ff60004     mov.w r6,@(h0004,r7)
+ 46cc: 407e         bra h474c
+*46ce: ae6e         cmp.b #h6e,r6l
+ 46d0: 4312         bls h46e4
+ 46d2: 79060009     mov.w #h0009,r6
+ 46d6: 6ff60002     mov.w r6,@(h0002,r7)
+ 46da: 7906001b     mov.w #h001b,r6
+ 46de: 6ff60004     mov.w r6,@(h0004,r7)
+ 46e2: 4068         bra h474c
+*46e4: ae66         cmp.b #h66,r6l
+ 46e6: 4312         bls h46fa
+ 46e8: 79060012     mov.w #h0012,r6
+ 46ec: 6ff60002     mov.w r6,@(h0002,r7)
+ 46f0: 79060033     mov.w #h0033,r6
+ 46f4: 6ff60004     mov.w r6,@(h0004,r7)
+ 46f8: 4052         bra h474c
+*46fa: ae5e         cmp.b #h5e,r6l
+ 46fc: 4312         bls h4710
+ 46fe: 7906001e     mov.w #h001e,r6
+ 4702: 6ff60002     mov.w r6,@(h0002,r7)
+ 4706: 7906005a     mov.w #h005a,r6
+ 470a: 6ff60004     mov.w r6,@(h0004,r7)
+ 470e: 403c         bra h474c
+*4710: ae57         cmp.b #h57,r6l
+ 4712: 4312         bls h4726
+ 4714: 79060033     mov.w #h0033,r6
+ 4718: 6ff60002     mov.w r6,@(h0002,r7)
+ 471c: 79060096     mov.w #h0096,r6
+ 4720: 6ff60004     mov.w r6,@(h0004,r7)
+ 4724: 4026         bra h474c
+*4726: ae4e         cmp.b #h4e,r6l
+ 4728: 4312         bls h473c
+ 472a: 79060063     mov.w #h0063,r6
+ 472e: 6ff60002     mov.w r6,@(h0002,r7)
+ 4732: 7906012c     mov.w #h012c,r6
+ 4736: 6ff60004     mov.w r6,@(h0004,r7)
+ 473a: 4010         bra h474c
+*473c: 790600c9     mov.w #h00c9,r6
+ 4740: 6ff60002     mov.w r6,@(h0002,r7)
+ 4744: 79060258     mov.w #h0258,r6
+ 4748: 6ff60004     mov.w r6,@(h0004,r7)
+*474c: 6a0ef870     mov.b @hf870,r6l
+ 4750: 68fe         mov.b r6l,@r7
+ 4752: 7c707340     btst #4,@r7
+ 4756: 4708         beq h4760
+ 4758: 6f760004     mov.w @(h0004,r7),r6
+ 475c: 6ff60002     mov.w r6,@(h0002,r7)
+*4760: 6f760002     mov.w @(h0002,r7),r6
+ 4764: 79050003     mov.w #h0003,r5
+ 4768: 5e000266     jsr @h0266
+ 476c: 687d         mov.b @r7,r5l
+ 476e: ed0f         and #h0f,r5l
+ 4770: 79041000     mov.w #h1000,r4
+ 4774: 1964         sub.w r6,r4
+ 4776: 6ff40006     mov.w r4,@(h0006,r7)
+ 477a: 6ff60002     mov.w r6,@(h0002,r7)
+ 477e: 1b06         subs #1,r6
+ 4780: 6ff60008     mov.w r6,@(h0008,r7)
+ 4784: 68fd         mov.b r5l,@r7
+ 4786: 0cdd         mov.b r5l,r5l
+ 4788: 470a         beq h4794
+ 478a: 687e         mov.b @r7,r6l
+ 478c: ae02         cmp.b #h02,r6l
+ 478e: 4704         beq h4794
+ 4790: ae0e         cmp.b #h0e,r6l
+ 4792: 4622         bne h47b6
+*4794: 6b06f7ae     mov.w @hf7ae,r6
+ 4798: 6f750008     mov.w @(h0008,r7),r5
+ 479c: 1d56         cmp.w r5,r6
+ 479e: 4310         bls h47b0
+ 47a0: 6f760002     mov.w @(h0002,r7),r6
+ 47a4: 6b05f7ae     mov.w @hf7ae,r5
+ 47a8: 1965         sub.w r6,r5
+ 47aa: 6b85f7ae     mov.w r5,@hf7ae
+ 47ae: 4006         bra h47b6
+*47b0: 1966         sub.w r6,r6
+ 47b2: 6b86f7ae     mov.w r6,@hf7ae
+*47b6: 687e         mov.b @r7,r6l
+ 47b8: ae06         cmp.b #h06,r6l
+ 47ba: 4708         beq h47c4
+ 47bc: ae08         cmp.b #h08,r6l
+ 47be: 4704         beq h47c4
+ 47c0: ae0a         cmp.b #h0a,r6l
+ 47c2: 4624         bne h47e8
+*47c4: 6b06f7ae     mov.w @hf7ae,r6
+ 47c8: 6f750006     mov.w @(h0006,r7),r5
+ 47cc: 1d56         cmp.w r5,r6
+ 47ce: 4410         bcc h47e0
+ 47d0: 6f760002     mov.w @(h0002,r7),r6
+ 47d4: 6b05f7ae     mov.w @hf7ae,r5
+ 47d8: 0965         add.w r6,r5
+ 47da: 6b85f7ae     mov.w r5,@hf7ae
+ 47de: 4008         bra h47e8
+*47e0: 79060fff     mov.w #h0fff,r6
+ 47e4: 6b86f7ae     mov.w r6,@hf7ae
+*47e8: 687e         mov.b @r7,r6l
+ 47ea: ae0a         cmp.b #h0a,r6l
+ 47ec: 4708         beq h47f6
+ 47ee: ae0c         cmp.b #h0c,r6l
+ 47f0: 4704         beq h47f6
+ 47f2: ae0e         cmp.b #h0e,r6l
+ 47f4: 4622         bne h4818
+*47f6: 6b06f7ac     mov.w @hf7ac,r6
+ 47fa: 6f750008     mov.w @(h0008,r7),r5
+ 47fe: 1d56         cmp.w r5,r6
+ 4800: 4310         bls h4812
+ 4802: 6f760002     mov.w @(h0002,r7),r6
+ 4806: 6b05f7ac     mov.w @hf7ac,r5
+ 480a: 1965         sub.w r6,r5
+ 480c: 6b85f7ac     mov.w r5,@hf7ac
+ 4810: 4006         bra h4818
+*4812: 1966         sub.w r6,r6
+ 4814: 6b86f7ac     mov.w r6,@hf7ac
+*4818: 687e         mov.b @r7,r6l
+ 481a: ae02         cmp.b #h02,r6l
+ 481c: 4708         beq h4826
+ 481e: ae04         cmp.b #h04,r6l
+ 4820: 4704         beq h4826
+ 4822: ae06         cmp.b #h06,r6l
+ 4824: 4624         bne h484a
+*4826: 6b06f7ac     mov.w @hf7ac,r6
+ 482a: 6f750006     mov.w @(h0006,r7),r5
+ 482e: 1d56         cmp.w r5,r6
+ 4830: 4410         bcc h4842
+ 4832: 6f760002     mov.w @(h0002,r7),r6
+ 4836: 6b05f7ac     mov.w @hf7ac,r5
+ 483a: 0965         add.w r6,r5
+ 483c: 6b85f7ac     mov.w r5,@hf7ac
+ 4840: 4008         bra h484a
+*4842: 79060fff     mov.w #h0fff,r6
+ 4846: 6b86f7ac     mov.w r6,@hf7ac
+*484a: 6b06f7ac     mov.w @hf7ac,r6
+ 484e: 6df6         mov.w r6,@-r7
+ 4850: fe78         mov.b #h78,r6l
+ 4852: 6df6         mov.w r6,@-r7
+ 4854: fe45         mov.b #h45,r6l
+ 4856: 6df6         mov.w r6,@-r7
+ 4858: fef1         mov.b #hf1,r6l
+ 485a: 5e0041b4     jsr @h41b4
+ 485e: 0b87         adds #2,r7
+ 4860: 0b87         adds #2,r7
+ 4862: 0b87         adds #2,r7
+ 4864: 6b06f7ae     mov.w @hf7ae,r6
+ 4868: 6df6         mov.w r6,@-r7
+ 486a: fe78         mov.b #h78,r6l
+ 486c: 6df6         mov.w r6,@-r7
+ 486e: fe44         mov.b #h44,r6l
+ 4870: 6df6         mov.w r6,@-r7
+ 4872: fef1         mov.b #hf1,r6l
+ 4874: 5e0041b4     jsr @h41b4
+ 4878: 0b87         adds #2,r7
+ 487a: 0b87         adds #2,r7
+ 487c: 0b87         adds #2,r7
+ 487e: 6b06f7ae     mov.w @hf7ae,r6
+ 4882: 6df6         mov.w r6,@-r7
+ 4884: 79068f00     mov.w #h8f00,r6
+ 4888: 5e001be2     jsr @h1be2
+ 488c: 0b87         adds #2,r7
+ 488e: 6b06f7ac     mov.w @hf7ac,r6
+ 4892: 6df6         mov.w r6,@-r7
+ 4894: 79068e00     mov.w #h8e00,r6
+ 4898: 5e001be2     jsr @h1be2
+ 489c: 0b87         adds #2,r7
+ 489e: 7906000a     mov.w #h000a,r6
+ 48a2: 0967         add.w r6,r7
+ 48a4: 6d76         mov.w @r7+,r6
+ 48a6: 6d75         mov.w @r7+,r5
+ 48a8: 6d74         mov.w @r7+,r4
+ 48aa: 6d73         mov.w @r7+,r3
+ 48ac: 6d72         mov.w @r7+,r2
+ 48ae: 6d71         mov.w @r7+,r1
+ 48b0: 6d70         mov.w @r7+,r0
+ 48b2: 5470         rts
+
+; ==== sub_48b4  called from: 5a4e
+ 48b4: 6df0         mov.w r0,@-r7
+ 48b6: 6df1         mov.w r1,@-r7
+ 48b8: 6df2         mov.w r2,@-r7
+ 48ba: 6df3         mov.w r3,@-r7
+ 48bc: 6df4         mov.w r4,@-r7
+ 48be: 6df5         mov.w r5,@-r7
+ 48c0: 6df6         mov.w r6,@-r7
+ 48c2: 1b87         subs #2,r7
+ 48c4: 1b87         subs #2,r7
+ 48c6: 1b87         subs #2,r7
+ 48c8: 6e7e0007     mov.b @(h0007,r7),r6l
+ 48cc: 68fe         mov.b r6l,@r7
+ 48ce: 6f760006     mov.w @(h0006,r7),r6
+ 48d2: ee00         and #h00,r6l
+ 48d4: e6ff         and #hff,r6h
+ 48d6: ae00         cmp.b #h00,r6l
+ 48d8: b60e         subx #h0e,r6h
+ 48da: 4608         bne h48e4
+ 48dc: 6f760016     mov.w @(h0016,r7),r6
+ 48e0: 6b86f7ac     mov.w r6,@hf7ac
+*48e4: 6f760006     mov.w @(h0006,r7),r6
+ 48e8: ee00         and #h00,r6l
+ 48ea: e6ff         and #hff,r6h
+ 48ec: ae00         cmp.b #h00,r6l
+ 48ee: b62e         subx #h2e,r6h
+ 48f0: 4704         beq h48f6
+ 48f2: 5a004978     jmp @h4978
+*48f6: 6a0ef7b0     mov.b @hf7b0,r6l
+ 48fa: ae77         cmp.b #h77,r6l
+ 48fc: 4308         bls h4906
+ 48fe: 79060001     mov.w #h0001,r6
+ 4902: 6ff60002     mov.w r6,@(h0002,r7)
+*4906: 6a0ef7b0     mov.b @hf7b0,r6l
+ 490a: ae66         cmp.b #h66,r6l
+ 490c: 430a         bls h4918
+ 490e: 79060002     mov.w #h0002,r6
+ 4912: 6ff60002     mov.w r6,@(h0002,r7)
+ 4916: 4024         bra h493c
+*4918: ae58         cmp.b #h58,r6l
+ 491a: 430a         bls h4926
+ 491c: 79060004     mov.w #h0004,r6
+ 4920: 6ff60002     mov.w r6,@(h0002,r7)
+ 4924: 4016         bra h493c
+*4926: ae4e         cmp.b #h4e,r6l
+ 4928: 430a         bls h4934
+ 492a: 79060005     mov.w #h0005,r6
+ 492e: 6ff60002     mov.w r6,@(h0002,r7)
+ 4932: 4008         bra h493c
+*4934: 7906000a     mov.w #h000a,r6
+ 4938: 6ff60002     mov.w r6,@(h0002,r7)
+*493c: 687e         mov.b @r7,r6l
+ 493e: 777e         bld #7,r6l
+ 4940: 1e66         subx r6h,r6h
+ 4942: 6f750002     mov.w @(h0002,r7),r5
+ 4946: 5e0001d8     jsr @h01d8
+ 494a: 6b05f7ac     mov.w @hf7ac,r5
+ 494e: 0965         add.w r6,r5
+ 4950: 6ff60002     mov.w r6,@(h0002,r7)
+ 4954: 6ff50004     mov.w r5,@(h0004,r7)
+ 4958: 6b85f7ac     mov.w r5,@hf7ac
+ 495c: 0d56         mov.w r5,r6
+ 495e: aeff         cmp.b #hff,r6l
+ 4960: b60f         subx #h0f,r6h
+ 4962: 4f08         ble h496c
+ 4964: 79060fff     mov.w #h0fff,r6
+ 4968: 6b86f7ac     mov.w r6,@hf7ac
+*496c: 0d56         mov.w r5,r6
+ 496e: 0d66         mov.w r6,r6
+ 4970: 4c06         bge h4978
+ 4972: 1966         sub.w r6,r6
+ 4974: 6b86f7ac     mov.w r6,@hf7ac
+*4978: 6b06f7ac     mov.w @hf7ac,r6
+ 497c: 6df6         mov.w r6,@-r7
+ 497e: fe78         mov.b #h78,r6l
+ 4980: 6df6         mov.w r6,@-r7
+ 4982: fe45         mov.b #h45,r6l
+ 4984: 6df6         mov.w r6,@-r7
+ 4986: fef1         mov.b #hf1,r6l
+ 4988: 5e0041b4     jsr @h41b4
+ 498c: 0b87         adds #2,r7
+ 498e: 0b87         adds #2,r7
+ 4990: 0b87         adds #2,r7
+ 4992: 6b06f7ac     mov.w @hf7ac,r6
+ 4996: 6df6         mov.w r6,@-r7
+ 4998: 79068e00     mov.w #h8e00,r6
+ 499c: 5e001be2     jsr @h1be2
+ 49a0: 0b87         adds #2,r7
+ 49a2: 79060008     mov.w #h0008,r6
+ 49a6: 0967         add.w r6,r7
+ 49a8: 6d75         mov.w @r7+,r5
+ 49aa: 6d74         mov.w @r7+,r4
+ 49ac: 6d73         mov.w @r7+,r3
+ 49ae: 6d72         mov.w @r7+,r2
+ 49b0: 6d71         mov.w @r7+,r1
+ 49b2: 6d70         mov.w @r7+,r0
+ 49b4: 5470         rts
+
+; ==== sub_49b6  called from: 5a8e
+ 49b6: 6df0         mov.w r0,@-r7
+ 49b8: 6df1         mov.w r1,@-r7
+ 49ba: 6df2         mov.w r2,@-r7
+ 49bc: 6df3         mov.w r3,@-r7
+ 49be: 6df4         mov.w r4,@-r7
+ 49c0: 6df5         mov.w r5,@-r7
+ 49c2: 6df6         mov.w r6,@-r7
+ 49c4: 1b87         subs #2,r7
+ 49c6: 1b87         subs #2,r7
+ 49c8: 1b87         subs #2,r7
+ 49ca: 6e7e0007     mov.b @(h0007,r7),r6l
+ 49ce: 68fe         mov.b r6l,@r7
+ 49d0: 6f760006     mov.w @(h0006,r7),r6
+ 49d4: ee00         and #h00,r6l
+ 49d6: e6ff         and #hff,r6h
+ 49d8: ae00         cmp.b #h00,r6l
+ 49da: b60f         subx #h0f,r6h
+ 49dc: 4608         bne h49e6
+ 49de: 6f760016     mov.w @(h0016,r7),r6
+ 49e2: 6b86f7ae     mov.w r6,@hf7ae
+*49e6: 6f760006     mov.w @(h0006,r7),r6
+ 49ea: ee00         and #h00,r6l
+ 49ec: e6ff         and #hff,r6h
+ 49ee: ae00         cmp.b #h00,r6l
+ 49f0: b62f         subx #h2f,r6h
+ 49f2: 4704         beq h49f8
+ 49f4: 5a004a7a     jmp @h4a7a
+*49f8: 6a0ef7b0     mov.b @hf7b0,r6l
+ 49fc: ae77         cmp.b #h77,r6l
+ 49fe: 4308         bls h4a08
+ 4a00: 79060001     mov.w #h0001,r6
+ 4a04: 6ff60004     mov.w r6,@(h0004,r7)
+*4a08: 6a0ef7b0     mov.b @hf7b0,r6l
+ 4a0c: ae66         cmp.b #h66,r6l
+ 4a0e: 430a         bls h4a1a
+ 4a10: 79060002     mov.w #h0002,r6
+ 4a14: 6ff60004     mov.w r6,@(h0004,r7)
+ 4a18: 4024         bra h4a3e
+*4a1a: ae58         cmp.b #h58,r6l
+ 4a1c: 430a         bls h4a28
+ 4a1e: 79060004     mov.w #h0004,r6
+ 4a22: 6ff60004     mov.w r6,@(h0004,r7)
+ 4a26: 4016         bra h4a3e
+*4a28: ae4e         cmp.b #h4e,r6l
+ 4a2a: 430a         bls h4a36
+ 4a2c: 79060005     mov.w #h0005,r6
+ 4a30: 6ff60004     mov.w r6,@(h0004,r7)
+ 4a34: 4008         bra h4a3e
+*4a36: 7906000a     mov.w #h000a,r6
+ 4a3a: 6ff60004     mov.w r6,@(h0004,r7)
+*4a3e: 687e         mov.b @r7,r6l
+ 4a40: 777e         bld #7,r6l
+ 4a42: 1e66         subx r6h,r6h
+ 4a44: 6f750004     mov.w @(h0004,r7),r5
+ 4a48: 5e0001d8     jsr @h01d8
+ 4a4c: 6b05f7ae     mov.w @hf7ae,r5
+ 4a50: 0965         add.w r6,r5
+ 4a52: 6ff60004     mov.w r6,@(h0004,r7)
+ 4a56: 6ff50002     mov.w r5,@(h0002,r7)
+ 4a5a: 6b85f7ae     mov.w r5,@hf7ae
+ 4a5e: 0d56         mov.w r5,r6
+ 4a60: aeff         cmp.b #hff,r6l
+ 4a62: b60f         subx #h0f,r6h
+ 4a64: 4f08         ble h4a6e
+ 4a66: 79060fff     mov.w #h0fff,r6
+ 4a6a: 6b86f7ae     mov.w r6,@hf7ae
+*4a6e: 0d56         mov.w r5,r6
+ 4a70: 0d66         mov.w r6,r6
+ 4a72: 4c06         bge h4a7a
+ 4a74: 1966         sub.w r6,r6
+ 4a76: 6b86f7ae     mov.w r6,@hf7ae
+*4a7a: 6b06f7ae     mov.w @hf7ae,r6
+ 4a7e: 6df6         mov.w r6,@-r7
+ 4a80: fe78         mov.b #h78,r6l
+ 4a82: 6df6         mov.w r6,@-r7
+ 4a84: fe44         mov.b #h44,r6l
+ 4a86: 6df6         mov.w r6,@-r7
+ 4a88: fef1         mov.b #hf1,r6l
+ 4a8a: 5e0041b4     jsr @h41b4
+ 4a8e: 0b87         adds #2,r7
+ 4a90: 0b87         adds #2,r7
+ 4a92: 0b87         adds #2,r7
+ 4a94: 6b06f7ae     mov.w @hf7ae,r6
+ 4a98: 6df6         mov.w r6,@-r7
+ 4a9a: 79068f00     mov.w #h8f00,r6
+ 4a9e: 5e001be2     jsr @h1be2
+ 4aa2: 0b87         adds #2,r7
+ 4aa4: 79060008     mov.w #h0008,r6
+ 4aa8: 0967         add.w r6,r7
+ 4aaa: 6d75         mov.w @r7+,r5
+ 4aac: 6d74         mov.w @r7+,r4
+ 4aae: 6d73         mov.w @r7+,r3
+ 4ab0: 6d72         mov.w @r7+,r2
+ 4ab2: 6d71         mov.w @r7+,r1
+ 4ab4: 6d70         mov.w @r7+,r0
+ 4ab6: 5470         rts
+
+; ==== sub_4ab8  called from: 39e6 3a8c 3b0c 4fcc 4ea4 4f0c 4e2a 4cfe 382e 35a8 3322 4bec 4c48
+ 4ab8: 6df0         mov.w r0,@-r7
+ 4aba: 6df1         mov.w r1,@-r7
+ 4abc: 6df2         mov.w r2,@-r7
+ 4abe: 6df3         mov.w r3,@-r7
+ 4ac0: 6df4         mov.w r4,@-r7
+ 4ac2: 6df5         mov.w r5,@-r7
+ 4ac4: 6df6         mov.w r6,@-r7
+ 4ac6: 1b87         subs #2,r7
+ 4ac8: 6e7e0003     mov.b @(h0003,r7),r6l
+ 4acc: 6f750014     mov.w @(h0014,r7),r5
+ 4ad0: 68de         mov.b r6l,@r5
+ 4ad2: 6f750002     mov.w @(h0002,r7),r5
+ 4ad6: 0c5d         mov.b r5h,r5l
+ 4ad8: 1855         sub.b r5h,r5h
+ 4ada: 6ff50002     mov.w r5,@(h0002,r7)
+ 4ade: 6f760012     mov.w @(h0012,r7),r6
+ 4ae2: 68ed         mov.b r5l,@r6
+ 4ae4: 68fd         mov.b r5l,@r7
+ 4ae6: 0b87         adds #2,r7
+ 4ae8: 0b87         adds #2,r7
+ 4aea: 6d75         mov.w @r7+,r5
+ 4aec: 6d74         mov.w @r7+,r4
+ 4aee: 6d73         mov.w @r7+,r3
+ 4af0: 6d72         mov.w @r7+,r2
+ 4af2: 6d71         mov.w @r7+,r1
+ 4af4: 6d70         mov.w @r7+,r0
+ 4af6: 5470         rts
+
+; ==== sub_4af8  called from: 
+ 4af8: 6df0         mov.w r0,@-r7
+ 4afa: 6df1         mov.w r1,@-r7
+ 4afc: 6df2         mov.w r2,@-r7
+ 4afe: 6df3         mov.w r3,@-r7
+ 4b00: 6df4         mov.w r4,@-r7
+ 4b02: 6df5         mov.w r5,@-r7
+ 4b04: 6df6         mov.w r6,@-r7
+ 4b06: 1b87         subs #2,r7
+ 4b08: 6e7e0015     mov.b @(h0015,r7),r6l
+ 4b0c: 6efe0001     mov.b r6l,@(h0001,r7)
+ 4b10: 6e7e0014     mov.b @(h0014,r7),r6l
+ 4b14: 68fe         mov.b r6l,@r7
+ 4b16: ae04         cmp.b #h04,r6l
+ 4b18: 4432         bcc h4b4c
+ 4b1a: 1866         sub.b r6h,r6h
+ 4b1c: 6e7d0001     mov.b @(h0001,r7),r5l
+ 4b20: 6eedfa2c     mov.b r5l,@(hfa2c,r6)
+ 4b24: 0cde         mov.b r5l,r6l
+ 4b26: 6df6         mov.w r6,@-r7
+ 4b28: 18ee         sub.b r6l,r6l
+ 4b2a: 6df6         mov.w r6,@-r7
+ 4b2c: fe59         mov.b #h59,r6l
+ 4b2e: 6df6         mov.w r6,@-r7
+ 4b30: fef1         mov.b #hf1,r6l
+ 4b32: 5e0041b4     jsr @h41b4
+ 4b36: 0b87         adds #2,r7
+ 4b38: 0b87         adds #2,r7
+ 4b3a: 0b87         adds #2,r7
+ 4b3c: 6f760020     mov.w @(h0020,r7),r6
+ 4b40: 6df6         mov.w r6,@-r7
+ 4b42: 79061e82     mov.w #h1e82,r6
+ 4b46: 5e001be2     jsr @h1be2
+ 4b4a: 0b87         adds #2,r7
+*4b4c: 0b87         adds #2,r7
+ 4b4e: 6d76         mov.w @r7+,r6
+ 4b50: 6d75         mov.w @r7+,r5
+ 4b52: 6d74         mov.w @r7+,r4
+ 4b54: 6d73         mov.w @r7+,r3
+ 4b56: 6d72         mov.w @r7+,r2
+ 4b58: 6d71         mov.w @r7+,r1
+ 4b5a: 6d70         mov.w @r7+,r0
+ 4b5c: 5470         rts
+
+; ==== sub_4b5e  called from: 
+ 4b5e: 6df0         mov.w r0,@-r7
+ 4b60: 6df1         mov.w r1,@-r7
+ 4b62: 6df2         mov.w r2,@-r7
+ 4b64: 6df3         mov.w r3,@-r7
+ 4b66: 6df4         mov.w r4,@-r7
+ 4b68: 6df5         mov.w r5,@-r7
+ 4b6a: 6df6         mov.w r6,@-r7
+ 4b6c: 1b87         subs #2,r7
+ 4b6e: 6e7e0015     mov.b @(h0015,r7),r6l
+ 4b72: 6efe0001     mov.b r6l,@(h0001,r7)
+ 4b76: 6e7e0014     mov.b @(h0014,r7),r6l
+ 4b7a: 68fe         mov.b r6l,@r7
+ 4b7c: ae04         cmp.b #h04,r6l
+ 4b7e: 4432         bcc h4bb2
+ 4b80: 1866         sub.b r6h,r6h
+ 4b82: 6e7d0001     mov.b @(h0001,r7),r5l
+ 4b86: 6eedfa28     mov.b r5l,@(hfa28,r6)
+ 4b8a: 0cde         mov.b r5l,r6l
+ 4b8c: 6df6         mov.w r6,@-r7
+ 4b8e: 18ee         sub.b r6l,r6l
+ 4b90: 6df6         mov.w r6,@-r7
+ 4b92: fe58         mov.b #h58,r6l
+ 4b94: 6df6         mov.w r6,@-r7
+ 4b96: fef1         mov.b #hf1,r6l
+ 4b98: 5e0041b4     jsr @h41b4
+ 4b9c: 0b87         adds #2,r7
+ 4b9e: 0b87         adds #2,r7
+ 4ba0: 0b87         adds #2,r7
+ 4ba2: 6f760020     mov.w @(h0020,r7),r6
+ 4ba6: 6df6         mov.w r6,@-r7
+ 4ba8: 79061e80     mov.w #h1e80,r6
+ 4bac: 5e001be2     jsr @h1be2
+ 4bb0: 0b87         adds #2,r7
+*4bb2: 0b87         adds #2,r7
+ 4bb4: 6d76         mov.w @r7+,r6
+ 4bb6: 6d75         mov.w @r7+,r5
+ 4bb8: 6d74         mov.w @r7+,r4
+ 4bba: 6d73         mov.w @r7+,r3
+ 4bbc: 6d72         mov.w @r7+,r2
+ 4bbe: 6d71         mov.w @r7+,r1
+ 4bc0: 6d70         mov.w @r7+,r0
+ 4bc2: 5470         rts
+
+; ==== sub_4bc4  called from: 566a
+ 4bc4: 6df0         mov.w r0,@-r7
+ 4bc6: 6df1         mov.w r1,@-r7
+ 4bc8: 6df2         mov.w r2,@-r7
+ 4bca: 6df3         mov.w r3,@-r7
+ 4bcc: 6df4         mov.w r4,@-r7
+ 4bce: 6df5         mov.w r5,@-r7
+ 4bd0: 6df6         mov.w r6,@-r7
+ 4bd2: 1b87         subs #2,r7
+ 4bd4: 6e7e0003     mov.b @(h0003,r7),r6l
+ 4bd8: ae04         cmp.b #h04,r6l
+ 4bda: 4656         bne h4c32
+ 4bdc: 0d76         mov.w r7,r6
+ 4bde: 0b06         adds #1,r6
+ 4be0: 6df6         mov.w r6,@-r7
+ 4be2: 0d76         mov.w r7,r6
+ 4be4: 0b86         adds #2,r6
+ 4be6: 6df6         mov.w r6,@-r7
+ 4be8: 6b06f78c     mov.w @hf78c,r6
+ 4bec: 5e004ab8     jsr @h4ab8
+ 4bf0: 0b87         adds #2,r7
+ 4bf2: 0b87         adds #2,r7
+ 4bf4: 6e7e0001     mov.b @(h0001,r7),r6l
+ 4bf8: 1866         sub.b r6h,r6h
+ 4bfa: deff         xor #hff,r6l
+ 4bfc: d6ff         xor #hff,r6h
+ 4bfe: 6df6         mov.w r6,@-r7
+ 4c00: 18ee         sub.b r6l,r6l
+ 4c02: 6df6         mov.w r6,@-r7
+ 4c04: fea4         mov.b #ha4,r6l
+ 4c06: 6df6         mov.w r6,@-r7
+ 4c08: fef2         mov.b #hf2,r6l
+ 4c0a: 5e0041b4     jsr @h41b4
+ 4c0e: 0b87         adds #2,r7
+ 4c10: 0b87         adds #2,r7
+ 4c12: 0b87         adds #2,r7
+ 4c14: 687e         mov.b @r7,r6l
+ 4c16: 1866         sub.b r6h,r6h
+ 4c18: deff         xor #hff,r6l
+ 4c1a: d6ff         xor #hff,r6h
+ 4c1c: 6df6         mov.w r6,@-r7
+ 4c1e: 18ee         sub.b r6l,r6l
+ 4c20: 6df6         mov.w r6,@-r7
+ 4c22: fea8         mov.b #ha8,r6l
+ 4c24: 6df6         mov.w r6,@-r7
+ 4c26: fef2         mov.b #hf2,r6l
+ 4c28: 5e0041b4     jsr @h41b4
+ 4c2c: 0b87         adds #2,r7
+ 4c2e: 0b87         adds #2,r7
+ 4c30: 0b87         adds #2,r7
+*4c32: 6e7e0003     mov.b @(h0003,r7),r6l
+ 4c36: ae02         cmp.b #h02,r6l
+ 4c38: 4654         bne h4c8e
+ 4c3a: 0d76         mov.w r7,r6
+ 4c3c: 0b06         adds #1,r6
+ 4c3e: 6df6         mov.w r6,@-r7
+ 4c40: 0d76         mov.w r7,r6
+ 4c42: 0b86         adds #2,r6
+ 4c44: 6df6         mov.w r6,@-r7
+ 4c46: 1966         sub.w r6,r6
+ 4c48: 5e004ab8     jsr @h4ab8
+ 4c4c: 0b87         adds #2,r7
+ 4c4e: 0b87         adds #2,r7
+ 4c50: 6e7e0001     mov.b @(h0001,r7),r6l
+ 4c54: 1866         sub.b r6h,r6h
+ 4c56: deff         xor #hff,r6l
+ 4c58: d6ff         xor #hff,r6h
+ 4c5a: 6df6         mov.w r6,@-r7
+ 4c5c: 18ee         sub.b r6l,r6l
+ 4c5e: 6df6         mov.w r6,@-r7
+ 4c60: fea4         mov.b #ha4,r6l
+ 4c62: 6df6         mov.w r6,@-r7
+ 4c64: fef2         mov.b #hf2,r6l
+ 4c66: 5e0041b4     jsr @h41b4
+ 4c6a: 0b87         adds #2,r7
+ 4c6c: 0b87         adds #2,r7
+ 4c6e: 0b87         adds #2,r7
+ 4c70: 687e         mov.b @r7,r6l
+ 4c72: 1866         sub.b r6h,r6h
+ 4c74: deff         xor #hff,r6l
+ 4c76: d6ff         xor #hff,r6h
+ 4c78: 6df6         mov.w r6,@-r7
+ 4c7a: 18ee         sub.b r6l,r6l
+ 4c7c: 6df6         mov.w r6,@-r7
+ 4c7e: fea8         mov.b #ha8,r6l
+ 4c80: 6df6         mov.w r6,@-r7
+ 4c82: fef2         mov.b #hf2,r6l
+ 4c84: 5e0041b4     jsr @h41b4
+ 4c88: 0b87         adds #2,r7
+ 4c8a: 0b87         adds #2,r7
+ 4c8c: 0b87         adds #2,r7
+*4c8e: 0b87         adds #2,r7
+ 4c90: 0b87         adds #2,r7
+ 4c92: 6d75         mov.w @r7+,r5
+ 4c94: 6d74         mov.w @r7+,r4
+ 4c96: 6d73         mov.w @r7+,r3
+ 4c98: 6d72         mov.w @r7+,r2
+ 4c9a: 6d71         mov.w @r7+,r1
+ 4c9c: 6d70         mov.w @r7+,r0
+ 4c9e: 5470         rts
+
+; ==== sub_4ca0  called from: 5e26 5e44 5684
+ 4ca0: 6df0         mov.w r0,@-r7
+ 4ca2: 6df1         mov.w r1,@-r7
+ 4ca4: 6df2         mov.w r2,@-r7
+ 4ca6: 6df3         mov.w r3,@-r7
+ 4ca8: 6df4         mov.w r4,@-r7
+ 4caa: 6df5         mov.w r5,@-r7
+ 4cac: 6df6         mov.w r6,@-r7
+ 4cae: 7906fff6     mov.w #hfff6,r6
+ 4cb2: 0967         add.w r6,r7
+ 4cb4: 6e7e000b     mov.b @(h000b,r7),r6l
+ 4cb8: ae10         cmp.b #h10,r6l
+ 4cba: 4504         bcs h4cc0
+ 4cbc: 5a004e7c     jmp @h4e7c
+*4cc0: ae01         cmp.b #h01,r6l
+ 4cc2: 4304         bls h4cc8
+ 4cc4: 5a004d54     jmp @h4d54
+*4cc8: ae01         cmp.b #h01,r6l
+ 4cca: 4610         bne h4cdc
+ 4ccc: 6b06f790     mov.w @hf790,r6
+ 4cd0: 6ff60002     mov.w r6,@(h0002,r7)
+ 4cd4: 6b06f792     mov.w @hf792,r6
+ 4cd8: 69f6         mov.w r6,@r7
+ 4cda: 400e         bra h4cea
+*4cdc: 6b06f78a     mov.w @hf78a,r6
+ 4ce0: 6ff60002     mov.w r6,@(h0002,r7)
+ 4ce4: 6b06f78c     mov.w @hf78c,r6
+ 4ce8: 69f6         mov.w r6,@r7
+*4cea: 0d76         mov.w r7,r6
+ 4cec: 8e05         add.b #h05,r6l
+ 4cee: 9600         addx #h00,r6h
+ 4cf0: 6df6         mov.w r6,@-r7
+ 4cf2: 0d76         mov.w r7,r6
+ 4cf4: 8e06         add.b #h06,r6l
+ 4cf6: 9600         addx #h00,r6h
+ 4cf8: 6df6         mov.w r6,@-r7
+ 4cfa: 6f760004     mov.w @(h0004,r7),r6
+ 4cfe: 5e004ab8     jsr @h4ab8
+ 4d02: 0b87         adds #2,r7
+ 4d04: 0b87         adds #2,r7
+ 4d06: 6e7e0005     mov.b @(h0005,r7),r6l
+ 4d0a: 1866         sub.b r6h,r6h
+ 4d0c: deff         xor #hff,r6l
+ 4d0e: d6ff         xor #hff,r6h
+ 4d10: 6df6         mov.w r6,@-r7
+ 4d12: 18ee         sub.b r6l,r6l
+ 4d14: 6df6         mov.w r6,@-r7
+ 4d16: fea4         mov.b #ha4,r6l
+ 4d18: 6df6         mov.w r6,@-r7
+ 4d1a: fef2         mov.b #hf2,r6l
+ 4d1c: 5e0041b4     jsr @h41b4
+ 4d20: 0b87         adds #2,r7
+ 4d22: 0b87         adds #2,r7
+ 4d24: 0b87         adds #2,r7
+ 4d26: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4d2a: 1866         sub.b r6h,r6h
+ 4d2c: deff         xor #hff,r6l
+ 4d2e: d6ff         xor #hff,r6h
+ 4d30: 6df6         mov.w r6,@-r7
+ 4d32: 18ee         sub.b r6l,r6l
+ 4d34: 6df6         mov.w r6,@-r7
+ 4d36: fea8         mov.b #ha8,r6l
+ 4d38: 6df6         mov.w r6,@-r7
+ 4d3a: fef2         mov.b #hf2,r6l
+ 4d3c: 5e0041b4     jsr @h41b4
+ 4d40: 0b87         adds #2,r7
+ 4d42: 0b87         adds #2,r7
+ 4d44: 0b87         adds #2,r7
+ 4d46: 79060400     mov.w #h0400,r6
+ 4d4a: 69f6         mov.w r6,@r7
+ 4d4c: 6efe0006     mov.b r6l,@(h0006,r7)
+ 4d50: 5a004e78     jmp @h4e78
+*4d54: ae02         cmp.b #h02,r6l
+ 4d56: 461a         bne h4d72
+ 4d58: 18ee         sub.b r6l,r6l
+ 4d5a: 5e006f04     jsr @h6f04
+ 4d5e: fe02         mov.b #h02,r6l
+ 4d60: 6efe0006     mov.b r6l,@(h0006,r7)
+ 4d64: 6b06f798     mov.w @hf798,r6
+ 4d68: 69f6         mov.w r6,@r7
+ 4d6a: 6b06f796     mov.w @hf796,r6
+ 4d6e: 6ff60002     mov.w r6,@(h0002,r7)
+*4d72: 6e7e000b     mov.b @(h000b,r7),r6l
+ 4d76: ae03         cmp.b #h03,r6l
+ 4d78: 461a         bne h4d94
+ 4d7a: 18ee         sub.b r6l,r6l
+ 4d7c: 5e006f04     jsr @h6f04
+ 4d80: fe03         mov.b #h03,r6l
+ 4d82: 6efe0006     mov.b r6l,@(h0006,r7)
+ 4d86: 6b06f79c     mov.w @hf79c,r6
+ 4d8a: 69f6         mov.w r6,@r7
+ 4d8c: 6b06f79a     mov.w @hf79a,r6
+ 4d90: 6ff60002     mov.w r6,@(h0002,r7)
+*4d94: 6e7e000b     mov.b @(h000b,r7),r6l
+ 4d98: ae04         cmp.b #h04,r6l
+ 4d9a: 461a         bne h4db6
+ 4d9c: fe01         mov.b #h01,r6l
+ 4d9e: 5e006f04     jsr @h6f04
+ 4da2: fe03         mov.b #h03,r6l
+ 4da4: 6efe0006     mov.b r6l,@(h0006,r7)
+ 4da8: 6b06f7a0     mov.w @hf7a0,r6
+ 4dac: 69f6         mov.w r6,@r7
+ 4dae: 6b06f79e     mov.w @hf79e,r6
+ 4db2: 6ff60002     mov.w r6,@(h0002,r7)
+*4db6: 6e7e000b     mov.b @(h000b,r7),r6l
+ 4dba: ae05         cmp.b #h05,r6l
+ 4dbc: 4616         bne h4dd4
+ 4dbe: 6a0ef873     mov.b @hf873,r6l
+ 4dc2: 6efe0006     mov.b r6l,@(h0006,r7)
+ 4dc6: 1966         sub.w r6,r6
+ 4dc8: 6df6         mov.w r6,@-r7
+ 4dca: 79067202     mov.w #h7202,r6
+ 4dce: 5e001be2     jsr @h1be2
+ 4dd2: 0b87         adds #2,r7
+*4dd4: 6e7e000b     mov.b @(h000b,r7),r6l
+ 4dd8: ae06         cmp.b #h06,r6l
+ 4dda: 4618         bne h4df4
+ 4ddc: 6a0ef873     mov.b @hf873,r6l
+ 4de0: 6efe0006     mov.b r6l,@(h0006,r7)
+ 4de4: 79060001     mov.w #h0001,r6
+ 4de8: 6df6         mov.w r6,@-r7
+ 4dea: 79067202     mov.w #h7202,r6
+ 4dee: 5e001be2     jsr @h1be2
+ 4df2: 0b87         adds #2,r7
+*4df4: 6e7e000b     mov.b @(h000b,r7),r6l
+ 4df8: ae07         cmp.b #h07,r6l
+ 4dfa: 457c         bcs h4e78
+ 4dfc: ae0c         cmp.b #h0c,r6l
+ 4dfe: 4478         bcc h4e78
+ 4e00: ae08         cmp.b #h08,r6l
+ 4e02: 4774         beq h4e78
+ 4e04: fe01         mov.b #h01,r6l
+ 4e06: 6efe0006     mov.b r6l,@(h0006,r7)
+ 4e0a: 6b06f7a4     mov.w @hf7a4,r6
+ 4e0e: 6b05f7a2     mov.w @hf7a2,r5
+ 4e12: 6ff50002     mov.w r5,@(h0002,r7)
+ 4e16: 0d75         mov.w r7,r5
+ 4e18: 8d05         add.b #h05,r5l
+ 4e1a: 9500         addx #h00,r5h
+ 4e1c: 6df5         mov.w r5,@-r7
+ 4e1e: 0d75         mov.w r7,r5
+ 4e20: 8d06         add.b #h06,r5l
+ 4e22: 9500         addx #h00,r5h
+ 4e24: 6ff60002     mov.w r6,@(h0002,r7)
+ 4e28: 6df5         mov.w r5,@-r7
+ 4e2a: 5e004ab8     jsr @h4ab8
+ 4e2e: 0b87         adds #2,r7
+ 4e30: 0b87         adds #2,r7
+ 4e32: 6e7e0005     mov.b @(h0005,r7),r6l
+ 4e36: 1866         sub.b r6h,r6h
+ 4e38: deff         xor #hff,r6l
+ 4e3a: d6ff         xor #hff,r6h
+ 4e3c: 6df6         mov.w r6,@-r7
+ 4e3e: 18ee         sub.b r6l,r6l
+ 4e40: 6df6         mov.w r6,@-r7
+ 4e42: feb4         mov.b #hb4,r6l
+ 4e44: 6df6         mov.w r6,@-r7
+ 4e46: fef2         mov.b #hf2,r6l
+ 4e48: 5e0041b4     jsr @h41b4
+ 4e4c: 0b87         adds #2,r7
+ 4e4e: 0b87         adds #2,r7
+ 4e50: 0b87         adds #2,r7
+ 4e52: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4e56: 1866         sub.b r6h,r6h
+ 4e58: deff         xor #hff,r6l
+ 4e5a: d6ff         xor #hff,r6h
+ 4e5c: 6df6         mov.w r6,@-r7
+ 4e5e: 18ee         sub.b r6l,r6l
+ 4e60: 6df6         mov.w r6,@-r7
+ 4e62: feb8         mov.b #hb8,r6l
+ 4e64: 6df6         mov.w r6,@-r7
+ 4e66: fef2         mov.b #hf2,r6l
+ 4e68: 5e0041b4     jsr @h41b4
+ 4e6c: 0b87         adds #2,r7
+ 4e6e: 0b87         adds #2,r7
+ 4e70: 0b87         adds #2,r7
+ 4e72: 79060400     mov.w #h0400,r6
+ 4e76: 69f6         mov.w r6,@r7
+*4e78: 5a004fa4     jmp @h4fa4
+*4e7c: ae16         cmp.b #h16,r6l
+ 4e7e: 4304         bls h4e84
+ 4e80: 5a004fa4     jmp @h4fa4
+*4e84: ae16         cmp.b #h16,r6l
+ 4e86: 4764         beq h4eec
+ 4e88: ae14         cmp.b #h14,r6l
+ 4e8a: 4760         beq h4eec
+ 4e8c: 6b06f7a4     mov.w @hf7a4,r6
+ 4e90: 0d75         mov.w r7,r5
+ 4e92: 8d05         add.b #h05,r5l
+ 4e94: 9500         addx #h00,r5h
+ 4e96: 6df5         mov.w r5,@-r7
+ 4e98: 0d75         mov.w r7,r5
+ 4e9a: 8d06         add.b #h06,r5l
+ 4e9c: 9500         addx #h00,r5h
+ 4e9e: 6ff60002     mov.w r6,@(h0002,r7)
+ 4ea2: 6df5         mov.w r5,@-r7
+ 4ea4: 5e004ab8     jsr @h4ab8
+ 4ea8: 0b87         adds #2,r7
+ 4eaa: 0b87         adds #2,r7
+ 4eac: 6e7e0005     mov.b @(h0005,r7),r6l
+ 4eb0: 1866         sub.b r6h,r6h
+ 4eb2: deff         xor #hff,r6l
+ 4eb4: d6ff         xor #hff,r6h
+ 4eb6: 6df6         mov.w r6,@-r7
+ 4eb8: 18ee         sub.b r6l,r6l
+ 4eba: 6df6         mov.w r6,@-r7
+ 4ebc: feb4         mov.b #hb4,r6l
+ 4ebe: 6df6         mov.w r6,@-r7
+ 4ec0: fef2         mov.b #hf2,r6l
+ 4ec2: 5e0041b4     jsr @h41b4
+ 4ec6: 0b87         adds #2,r7
+ 4ec8: 0b87         adds #2,r7
+ 4eca: 0b87         adds #2,r7
+ 4ecc: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4ed0: 1866         sub.b r6h,r6h
+ 4ed2: deff         xor #hff,r6l
+ 4ed4: d6ff         xor #hff,r6h
+ 4ed6: 6df6         mov.w r6,@-r7
+ 4ed8: 18ee         sub.b r6l,r6l
+ 4eda: 6df6         mov.w r6,@-r7
+ 4edc: feb8         mov.b #hb8,r6l
+ 4ede: 6df6         mov.w r6,@-r7
+ 4ee0: fef2         mov.b #hf2,r6l
+ 4ee2: 5e0041b4     jsr @h41b4
+ 4ee6: 0b87         adds #2,r7
+ 4ee8: 0b87         adds #2,r7
+ 4eea: 0b87         adds #2,r7
+*4eec: 6a0ef874     mov.b @hf874,r6l
+ 4ef0: ae10         cmp.b #h10,r6l
+ 4ef2: 4460         bcc h4f54
+ 4ef4: 0d76         mov.w r7,r6
+ 4ef6: 8e05         add.b #h05,r6l
+ 4ef8: 9600         addx #h00,r6h
+ 4efa: 6df6         mov.w r6,@-r7
+ 4efc: 0d76         mov.w r7,r6
+ 4efe: 8e06         add.b #h06,r6l
+ 4f00: 9600         addx #h00,r6h
+ 4f02: 1955         sub.w r5,r5
+ 4f04: 6ff50002     mov.w r5,@(h0002,r7)
+ 4f08: 6df6         mov.w r6,@-r7
+ 4f0a: 0d56         mov.w r5,r6
+ 4f0c: 5e004ab8     jsr @h4ab8
+ 4f10: 0b87         adds #2,r7
+ 4f12: 0b87         adds #2,r7
+ 4f14: 6e7e0005     mov.b @(h0005,r7),r6l
+ 4f18: 1866         sub.b r6h,r6h
+ 4f1a: deff         xor #hff,r6l
+ 4f1c: d6ff         xor #hff,r6h
+ 4f1e: 6df6         mov.w r6,@-r7
+ 4f20: 18ee         sub.b r6l,r6l
+ 4f22: 6df6         mov.w r6,@-r7
+ 4f24: fea4         mov.b #ha4,r6l
+ 4f26: 6df6         mov.w r6,@-r7
+ 4f28: fef2         mov.b #hf2,r6l
+ 4f2a: 5e0041b4     jsr @h41b4
+ 4f2e: 0b87         adds #2,r7
+ 4f30: 0b87         adds #2,r7
+ 4f32: 0b87         adds #2,r7
+ 4f34: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4f38: 1866         sub.b r6h,r6h
+ 4f3a: deff         xor #hff,r6l
+ 4f3c: d6ff         xor #hff,r6h
+ 4f3e: 6df6         mov.w r6,@-r7
+ 4f40: 18ee         sub.b r6l,r6l
+ 4f42: 6df6         mov.w r6,@-r7
+ 4f44: fea8         mov.b #ha8,r6l
+ 4f46: 6df6         mov.w r6,@-r7
+ 4f48: fef2         mov.b #hf2,r6l
+ 4f4a: 5e0041b4     jsr @h41b4
+ 4f4e: 0b87         adds #2,r7
+ 4f50: 0b87         adds #2,r7
+ 4f52: 0b87         adds #2,r7
+*4f54: fe01         mov.b #h01,r6l
+ 4f56: 6efe0006     mov.b r6l,@(h0006,r7)
+ 4f5a: 6b06f7a2     mov.w @hf7a2,r6
+ 4f5e: 6ff60002     mov.w r6,@(h0002,r7)
+ 4f62: 79060400     mov.w #h0400,r6
+ 4f66: 69f6         mov.w r6,@r7
+ 4f68: 1966         sub.w r6,r6
+ 4f6a: 6df6         mov.w r6,@-r7
+ 4f6c: 6df6         mov.w r6,@-r7
+ 4f6e: fec8         mov.b #hc8,r6l
+ 4f70: 6df6         mov.w r6,@-r7
+ 4f72: fef2         mov.b #hf2,r6l
+ 4f74: 5e0041b4     jsr @h41b4
+ 4f78: 0b87         adds #2,r7
+ 4f7a: 0b87         adds #2,r7
+ 4f7c: 0b87         adds #2,r7
+ 4f7e: 6e7e000b     mov.b @(h000b,r7),r6l
+ 4f82: ee07         and #h07,r6l
+ 4f84: ce80         or #h80,r6l
+ 4f86: 0ced         mov.b r6l,r5l
+ 4f88: 6efe0008     mov.b r6l,@(h0008,r7)
+ 4f8c: 1855         sub.b r5h,r5h
+ 4f8e: 6df5         mov.w r5,@-r7
+ 4f90: 18ee         sub.b r6l,r6l
+ 4f92: 6df6         mov.w r6,@-r7
+ 4f94: fec8         mov.b #hc8,r6l
+ 4f96: 6df6         mov.w r6,@-r7
+ 4f98: fef2         mov.b #hf2,r6l
+ 4f9a: 5e0041b4     jsr @h41b4
+ 4f9e: 0b87         adds #2,r7
+ 4fa0: 0b87         adds #2,r7
+ 4fa2: 0b87         adds #2,r7
+*4fa4: 6e7e000b     mov.b @(h000b,r7),r6l
+ 4fa8: ae10         cmp.b #h10,r6l
+ 4faa: 447e         bcc h502a
+ 4fac: 6a0ef874     mov.b @hf874,r6l
+ 4fb0: ae10         cmp.b #h10,r6l
+ 4fb2: 4576         bcs h502a
+ 4fb4: 0d76         mov.w r7,r6
+ 4fb6: 8e05         add.b #h05,r6l
+ 4fb8: 9600         addx #h00,r6h
+ 4fba: 6df6         mov.w r6,@-r7
+ 4fbc: 0d76         mov.w r7,r6
+ 4fbe: 8e06         add.b #h06,r6l
+ 4fc0: 9600         addx #h00,r6h
+ 4fc2: 1955         sub.w r5,r5
+ 4fc4: 6ff50002     mov.w r5,@(h0002,r7)
+ 4fc8: 6df6         mov.w r6,@-r7
+ 4fca: 0d56         mov.w r5,r6
+ 4fcc: 5e004ab8     jsr @h4ab8
+ 4fd0: 0b87         adds #2,r7
+ 4fd2: 0b87         adds #2,r7
+ 4fd4: 6e7e0005     mov.b @(h0005,r7),r6l
+ 4fd8: 1866         sub.b r6h,r6h
+ 4fda: deff         xor #hff,r6l
+ 4fdc: d6ff         xor #hff,r6h
+ 4fde: 6df6         mov.w r6,@-r7
+ 4fe0: 18ee         sub.b r6l,r6l
+ 4fe2: 6df6         mov.w r6,@-r7
+ 4fe4: feb4         mov.b #hb4,r6l
+ 4fe6: 6df6         mov.w r6,@-r7
+ 4fe8: fef2         mov.b #hf2,r6l
+ 4fea: 5e0041b4     jsr @h41b4
+ 4fee: 0b87         adds #2,r7
+ 4ff0: 0b87         adds #2,r7
+ 4ff2: 0b87         adds #2,r7
+ 4ff4: 6e7e0004     mov.b @(h0004,r7),r6l
+ 4ff8: 1866         sub.b r6h,r6h
+ 4ffa: deff         xor #hff,r6l
+ 4ffc: d6ff         xor #hff,r6h
+ 4ffe: 6df6         mov.w r6,@-r7
+ 5000: 18ee         sub.b r6l,r6l
+ 5002: 6df6         mov.w r6,@-r7
+ 5004: feb8         mov.b #hb8,r6l
+ 5006: 6df6         mov.w r6,@-r7
+ 5008: fef2         mov.b #hf2,r6l
+ 500a: 5e0041b4     jsr @h41b4
+ 500e: 0b87         adds #2,r7
+ 5010: 0b87         adds #2,r7
+ 5012: 0b87         adds #2,r7
+ 5014: 1966         sub.w r6,r6
+ 5016: 6df6         mov.w r6,@-r7
+ 5018: 6df6         mov.w r6,@-r7
+ 501a: fec8         mov.b #hc8,r6l
+ 501c: 6df6         mov.w r6,@-r7
+ 501e: fef2         mov.b #hf2,r6l
+ 5020: 5e0041b4     jsr @h41b4
+ 5024: 0b87         adds #2,r7
+ 5026: 0b87         adds #2,r7
+ 5028: 0b87         adds #2,r7
+*502a: 6a0ef873     mov.b @hf873,r6l
+ 502e: eefc         and #hfc,r6l
+ 5030: 6e7d0006     mov.b @(h0006,r7),r5l
+ 5034: 14de         or r5l,r6l
+ 5036: 0ced         mov.b r6l,r5l
+ 5038: 6a8ef873     mov.b r6l,@hf873
+ 503c: 1855         sub.b r5h,r5h
+ 503e: 6df5         mov.w r5,@-r7
+ 5040: 18ee         sub.b r6l,r6l
+ 5042: 6df6         mov.w r6,@-r7
+ 5044: fea0         mov.b #ha0,r6l
+ 5046: 6df6         mov.w r6,@-r7
+ 5048: fef2         mov.b #hf2,r6l
+ 504a: 5e0041b4     jsr @h41b4
+ 504e: 0b87         adds #2,r7
+ 5050: 0b87         adds #2,r7
+ 5052: 0b87         adds #2,r7
+ 5054: 6f760002     mov.w @(h0002,r7),r6
+ 5058: 6df6         mov.w r6,@-r7
+ 505a: fec0         mov.b #hc0,r6l
+ 505c: 6df6         mov.w r6,@-r7
+ 505e: fead         mov.b #had,r6l
+ 5060: 6df6         mov.w r6,@-r7
+ 5062: fef2         mov.b #hf2,r6l
+ 5064: 5e0041b4     jsr @h41b4
+ 5068: 0b87         adds #2,r7
+ 506a: 0b87         adds #2,r7
+ 506c: 0b87         adds #2,r7
+ 506e: 6976         mov.w @r7,r6
+ 5070: 6df6         mov.w r6,@-r7
+ 5072: fec0         mov.b #hc0,r6l
+ 5074: 6df6         mov.w r6,@-r7
+ 5076: feac         mov.b #hac,r6l
+ 5078: 6df6         mov.w r6,@-r7
+ 507a: fef2         mov.b #hf2,r6l
+ 507c: 5e0041b4     jsr @h41b4
+ 5080: 0b87         adds #2,r7
+ 5082: 0b87         adds #2,r7
+ 5084: 0b87         adds #2,r7
+ 5086: 6e7e000b     mov.b @(h000b,r7),r6l
+ 508a: 6a8ef874     mov.b r6l,@hf874
+ 508e: 1866         sub.b r6h,r6h
+ 5090: ce80         or #h80,r6l
+ 5092: c64f         or #h4f,r6h
+ 5094: 5e0011c2     jsr @h11c2
+ 5098: 7906000c     mov.w #h000c,r6
+ 509c: 0967         add.w r6,r7
+ 509e: 6d75         mov.w @r7+,r5
+ 50a0: 6d74         mov.w @r7+,r4
+ 50a2: 6d73         mov.w @r7+,r3
+ 50a4: 6d72         mov.w @r7+,r2
+ 50a6: 6d71         mov.w @r7+,r1
+ 50a8: 6d70         mov.w @r7+,r0
+ 50aa: 5470         rts
+
+; ==== sub_50ac  called from: 3f1a
+ 50ac: 6df0         mov.w r0,@-r7
+ 50ae: 6df1         mov.w r1,@-r7
+ 50b0: 6df2         mov.w r2,@-r7
+ 50b2: 6df3         mov.w r3,@-r7
+ 50b4: 6df4         mov.w r4,@-r7
+ 50b6: 6df5         mov.w r5,@-r7
+ 50b8: 6df6         mov.w r6,@-r7
+ 50ba: 1b87         subs #2,r7
+ 50bc: fec5         mov.b #hc5,r6l
+ 50be: 3ec4         mov.b r6l,@SYSCR
+ 50c0: febf         mov.b #hbf,r6l
+ 50c2: 3eb0         mov.b r6l,@P1DDR
+ 50c4: feff         mov.b #hff,r6l
+ 50c6: 3eb1         mov.b r6l,@P2DDR
+ 50c8: 3eb4         mov.b r6l,@P3DDR
+ 50ca: 3eb5         mov.b r6l,@P4DDR
+ 50cc: 3eb9         mov.b r6l,@P6DDR
+ 50ce: fe80         mov.b #h80,r6l
+ 50d0: 3ebd         mov.b r6l,@P8DDR
+ 50d2: feff         mov.b #hff,r6l
+ 50d4: 3ec0         mov.b r6l,@P9DDR
+ 50d6: 0480         orc #h80,ccr
+ 50d8: fe1e         mov.b #h1e,r6l
+ 50da: 6df6         mov.w r6,@-r7
+ 50dc: fe0f         mov.b #h0f,r6l
+ 50de: fd12         mov.b #h12,r5l
+ 50e0: 6efd0002     mov.b r5l,@(h0002,r7)
+ 50e4: 6df6         mov.w r6,@-r7
+ 50e6: 18ee         sub.b r6l,r6l
+ 50e8: 6df6         mov.w r6,@-r7
+ 50ea: 6df6         mov.w r6,@-r7
+ 50ec: 0cde         mov.b r5l,r6l
+ 50ee: 5e000818     jsr @h0818
+ 50f2: 79060008     mov.w #h0008,r6
+ 50f6: 0967         add.w r6,r7
+ 50f8: fef0         mov.b #hf0,r6l
+ 50fa: 6df6         mov.w r6,@-r7
+ 50fc: fe80         mov.b #h80,r6l
+ 50fe: fd13         mov.b #h13,r5l
+ 5100: 6efd0002     mov.b r5l,@(h0002,r7)
+ 5104: 6df6         mov.w r6,@-r7
+ 5106: 18ee         sub.b r6l,r6l
+ 5108: 6df6         mov.w r6,@-r7
+ 510a: 6df6         mov.w r6,@-r7
+ 510c: 0cde         mov.b r5l,r6l
+ 510e: 5e000b2c     jsr @h0b2c
+ 5112: 79060008     mov.w #h0008,r6
+ 5116: 0967         add.w r6,r7
+ 5118: 18ee         sub.b r6l,r6l
+ 511a: 6df6         mov.w r6,@-r7
+ 511c: fe02         mov.b #h02,r6l
+ 511e: 0ced         mov.b r6l,r5l
+ 5120: 6efd0002     mov.b r5l,@(h0002,r7)
+ 5124: 6df6         mov.w r6,@-r7
+ 5126: 79063c00     mov.w #h3c00,r6
+ 512a: 6df6         mov.w r6,@-r7
+ 512c: 79067800     mov.w #h7800,r6
+ 5130: 6df6         mov.w r6,@-r7
+ 5132: 1966         sub.w r6,r6
+ 5134: 6df6         mov.w r6,@-r7
+ 5136: fe01         mov.b #h01,r6l
+ 5138: 6df6         mov.w r6,@-r7
+ 513a: 18ee         sub.b r6l,r6l
+ 513c: 5e000e38     jsr @h0e38
+ 5140: 7906000c     mov.w #h000c,r6
+ 5144: 0967         add.w r6,r7
+ 5146: 067f         andc #h7f,ccr
+ 5148: feff         mov.b #hff,r6l
+ 514a: 3ebb         mov.b r6l,@P6DR
+ 514c: fe3f         mov.b #h3f,r6l
+ 514e: 3eb2         mov.b r6l,@P1DR
+ 5150: feff         mov.b #hff,r6l
+ 5152: 3eb6         mov.b r6l,@P3DR
+ 5154: 3eb3         mov.b r6l,@P2DR
+ 5156: 0b87         adds #2,r7
+ 5158: 6d76         mov.w @r7+,r6
+ 515a: 6d75         mov.w @r7+,r5
+ 515c: 6d74         mov.w @r7+,r4
+ 515e: 6d73         mov.w @r7+,r3
+ 5160: 6d72         mov.w @r7+,r2
+ 5162: 6d71         mov.w @r7+,r1
+ 5164: 6d70         mov.w @r7+,r0
+ 5166: 5470         rts
+
+; ==== sub_5168  called from: 3f24
+ 5168: 6df0         mov.w r0,@-r7
+ 516a: 6df1         mov.w r1,@-r7
+ 516c: 6df2         mov.w r2,@-r7
+ 516e: 6df3         mov.w r3,@-r7
+ 5170: 6df4         mov.w r4,@-r7
+ 5172: 6df5         mov.w r5,@-r7
+ 5174: 6df6         mov.w r6,@-r7
+ 5176: 7906ffe4     mov.w #hffe4,r6
+ 517a: 0967         add.w r6,r7
+ 517c: 18ee         sub.b r6l,r6l
+ 517e: 6efe0018     mov.b r6l,@(h0018,r7)
+*5182: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5186: ae08         cmp.b #h08,r6l
+ 5188: 442e         bcc h51b8
+ 518a: fd1c         mov.b #h1c,r5l
+ 518c: 50e5         mulxu r6l,r5
+ 518e: 79060800     mov.w #h0800,r6
+ 5192: 6fd6f936     mov.w r6,@(hf936,r5)
+ 5196: 6e7e0018     mov.b @(h0018,r7),r6l
+ 519a: fd1c         mov.b #h1c,r5l
+ 519c: 50e5         mulxu r6l,r5
+ 519e: 79060800     mov.w #h0800,r6
+ 51a2: 6fd6f938     mov.w r6,@(hf938,r5)
+ 51a6: 0d76         mov.w r7,r6
+ 51a8: 5e001080     jsr @h1080
+ 51ac: 6e7e0018     mov.b @(h0018,r7),r6l
+ 51b0: 0a0e         inc r6l
+ 51b2: 6efe0018     mov.b r6l,@(h0018,r7)
+ 51b6: 40ca         bra h5182
+*51b8: 18ee         sub.b r6l,r6l
+ 51ba: 6efe0018     mov.b r6l,@(h0018,r7)
+*51be: 6e7e0018     mov.b @(h0018,r7),r6l
+ 51c2: ae08         cmp.b #h08,r6l
+ 51c4: 442e         bcc h51f4
+ 51c6: fd1c         mov.b #h1c,r5l
+ 51c8: 50e5         mulxu r6l,r5
+ 51ca: 79060800     mov.w #h0800,r6
+ 51ce: 6fd6f93a     mov.w r6,@(hf93a,r5)
+ 51d2: 6e7e0018     mov.b @(h0018,r7),r6l
+ 51d6: fd1c         mov.b #h1c,r5l
+ 51d8: 50e5         mulxu r6l,r5
+ 51da: 79060800     mov.w #h0800,r6
+ 51de: 6fd6f93c     mov.w r6,@(hf93c,r5)
+ 51e2: 0d76         mov.w r7,r6
+ 51e4: 5e001080     jsr @h1080
+ 51e8: 6e7e0018     mov.b @(h0018,r7),r6l
+ 51ec: 0a0e         inc r6l
+ 51ee: 6efe0018     mov.b r6l,@(h0018,r7)
+ 51f2: 40ca         bra h51be
+*51f4: 18ee         sub.b r6l,r6l
+ 51f6: 6efe0018     mov.b r6l,@(h0018,r7)
+*51fa: 6e7e0018     mov.b @(h0018,r7),r6l
+ 51fe: ae08         cmp.b #h08,r6l
+ 5200: 442e         bcc h5230
+ 5202: fd1c         mov.b #h1c,r5l
+ 5204: 50e5         mulxu r6l,r5
+ 5206: 79060800     mov.w #h0800,r6
+ 520a: 6fd6f93e     mov.w r6,@(hf93e,r5)
+ 520e: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5212: fd1c         mov.b #h1c,r5l
+ 5214: 50e5         mulxu r6l,r5
+ 5216: 79060800     mov.w #h0800,r6
+ 521a: 6fd6f940     mov.w r6,@(hf940,r5)
+ 521e: 0d76         mov.w r7,r6
+ 5220: 5e001080     jsr @h1080
+ 5224: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5228: 0a0e         inc r6l
+ 522a: 6efe0018     mov.b r6l,@(h0018,r7)
+ 522e: 40ca         bra h51fa
+*5230: 18ee         sub.b r6l,r6l
+ 5232: 6efe0018     mov.b r6l,@(h0018,r7)
+*5236: 6e7e0018     mov.b @(h0018,r7),r6l
+ 523a: ae08         cmp.b #h08,r6l
+ 523c: 442e         bcc h526c
+ 523e: fd1c         mov.b #h1c,r5l
+ 5240: 50e5         mulxu r6l,r5
+ 5242: 79060800     mov.w #h0800,r6
+ 5246: 6fd6f942     mov.w r6,@(hf942,r5)
+ 524a: 6e7e0018     mov.b @(h0018,r7),r6l
+ 524e: fd1c         mov.b #h1c,r5l
+ 5250: 50e5         mulxu r6l,r5
+ 5252: 79060800     mov.w #h0800,r6
+ 5256: 6fd6f944     mov.w r6,@(hf944,r5)
+ 525a: 0d76         mov.w r7,r6
+ 525c: 5e001080     jsr @h1080
+ 5260: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5264: 0a0e         inc r6l
+ 5266: 6efe0018     mov.b r6l,@(h0018,r7)
+ 526a: 40ca         bra h5236
+*526c: 18ee         sub.b r6l,r6l
+ 526e: 6efe0018     mov.b r6l,@(h0018,r7)
+*5272: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5276: ae08         cmp.b #h08,r6l
+ 5278: 442e         bcc h52a8
+ 527a: fd1c         mov.b #h1c,r5l
+ 527c: 50e5         mulxu r6l,r5
+ 527e: 79060800     mov.w #h0800,r6
+ 5282: 6fd6f946     mov.w r6,@(hf946,r5)
+ 5286: 6e7e0018     mov.b @(h0018,r7),r6l
+ 528a: fd1c         mov.b #h1c,r5l
+ 528c: 50e5         mulxu r6l,r5
+ 528e: 79060800     mov.w #h0800,r6
+ 5292: 6fd6f948     mov.w r6,@(hf948,r5)
+ 5296: 0d76         mov.w r7,r6
+ 5298: 5e001080     jsr @h1080
+ 529c: 6e7e0018     mov.b @(h0018,r7),r6l
+ 52a0: 0a0e         inc r6l
+ 52a2: 6efe0018     mov.b r6l,@(h0018,r7)
+ 52a6: 40ca         bra h5272
+*52a8: 18ee         sub.b r6l,r6l
+ 52aa: 6efe0018     mov.b r6l,@(h0018,r7)
+*52ae: 6e7e0018     mov.b @(h0018,r7),r6l
+ 52b2: ae08         cmp.b #h08,r6l
+ 52b4: 442e         bcc h52e4
+ 52b6: fd1c         mov.b #h1c,r5l
+ 52b8: 50e5         mulxu r6l,r5
+ 52ba: 79060800     mov.w #h0800,r6
+ 52be: 6fd6f94a     mov.w r6,@(hf94a,r5)
+ 52c2: 6e7e0018     mov.b @(h0018,r7),r6l
+ 52c6: fd1c         mov.b #h1c,r5l
+ 52c8: 50e5         mulxu r6l,r5
+ 52ca: 79060800     mov.w #h0800,r6
+ 52ce: 6fd6f94c     mov.w r6,@(hf94c,r5)
+ 52d2: 0d76         mov.w r7,r6
+ 52d4: 5e001080     jsr @h1080
+ 52d8: 6e7e0018     mov.b @(h0018,r7),r6l
+ 52dc: 0a0e         inc r6l
+ 52de: 6efe0018     mov.b r6l,@(h0018,r7)
+ 52e2: 40ca         bra h52ae
+*52e4: 18ee         sub.b r6l,r6l
+ 52e6: 6efe0018     mov.b r6l,@(h0018,r7)
+*52ea: 6e7e0018     mov.b @(h0018,r7),r6l
+ 52ee: ae08         cmp.b #h08,r6l
+ 52f0: 442e         bcc h5320
+ 52f2: fd1c         mov.b #h1c,r5l
+ 52f4: 50e5         mulxu r6l,r5
+ 52f6: 79060800     mov.w #h0800,r6
+ 52fa: 6fd6f94e     mov.w r6,@(hf94e,r5)
+ 52fe: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5302: fd1c         mov.b #h1c,r5l
+ 5304: 50e5         mulxu r6l,r5
+ 5306: 79060800     mov.w #h0800,r6
+ 530a: 6fd6f950     mov.w r6,@(hf950,r5)
+ 530e: 0d76         mov.w r7,r6
+ 5310: 5e001080     jsr @h1080
+ 5314: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5318: 0a0e         inc r6l
+ 531a: 6efe0018     mov.b r6l,@(h0018,r7)
+ 531e: 40ca         bra h52ea
+*5320: 18ee         sub.b r6l,r6l
+ 5322: 6efe0018     mov.b r6l,@(h0018,r7)
+*5326: 6e7e0018     mov.b @(h0018,r7),r6l
+ 532a: ae03         cmp.b #h03,r6l
+ 532c: 442a         bcc h5358
+ 532e: fd06         mov.b #h06,r5l
+ 5330: 50e5         mulxu r6l,r5
+ 5332: fe80         mov.b #h80,r6l
+ 5334: 6edefa16     mov.b r6l,@(hfa16,r5)
+ 5338: 6e7e0018     mov.b @(h0018,r7),r6l
+ 533c: fd06         mov.b #h06,r5l
+ 533e: 50e5         mulxu r6l,r5
+ 5340: fe80         mov.b #h80,r6l
+ 5342: 6edefa17     mov.b r6l,@(hfa17,r5)
+ 5346: 0d76         mov.w r7,r6
+ 5348: 5e001080     jsr @h1080
+ 534c: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5350: 0a0e         inc r6l
+ 5352: 6efe0018     mov.b r6l,@(h0018,r7)
+ 5356: 40ce         bra h5326
+*5358: 18ee         sub.b r6l,r6l
+ 535a: 6efe0018     mov.b r6l,@(h0018,r7)
+*535e: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5362: ae03         cmp.b #h03,r6l
+ 5364: 442a         bcc h5390
+ 5366: fd06         mov.b #h06,r5l
+ 5368: 50e5         mulxu r6l,r5
+ 536a: fe80         mov.b #h80,r6l
+ 536c: 6edefa18     mov.b r6l,@(hfa18,r5)
+ 5370: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5374: fd06         mov.b #h06,r5l
+ 5376: 50e5         mulxu r6l,r5
+ 5378: fe80         mov.b #h80,r6l
+ 537a: 6edefa19     mov.b r6l,@(hfa19,r5)
+ 537e: 0d76         mov.w r7,r6
+ 5380: 5e001080     jsr @h1080
+ 5384: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5388: 0a0e         inc r6l
+ 538a: 6efe0018     mov.b r6l,@(h0018,r7)
+ 538e: 40ce         bra h535e
+*5390: 18ee         sub.b r6l,r6l
+ 5392: 6efe0018     mov.b r6l,@(h0018,r7)
+*5396: 6e7e0018     mov.b @(h0018,r7),r6l
+ 539a: ae03         cmp.b #h03,r6l
+ 539c: 442a         bcc h53c8
+ 539e: fd06         mov.b #h06,r5l
+ 53a0: 50e5         mulxu r6l,r5
+ 53a2: fe80         mov.b #h80,r6l
+ 53a4: 6edefa1a     mov.b r6l,@(hfa1a,r5)
+ 53a8: 6e7e0018     mov.b @(h0018,r7),r6l
+ 53ac: fd06         mov.b #h06,r5l
+ 53ae: 50e5         mulxu r6l,r5
+ 53b0: fe80         mov.b #h80,r6l
+ 53b2: 6edefa1b     mov.b r6l,@(hfa1b,r5)
+ 53b6: 0d76         mov.w r7,r6
+ 53b8: 5e001080     jsr @h1080
+ 53bc: 6e7e0018     mov.b @(h0018,r7),r6l
+ 53c0: 0a0e         inc r6l
+ 53c2: 6efe0018     mov.b r6l,@(h0018,r7)
+ 53c6: 40ce         bra h5396
+*53c8: 18ee         sub.b r6l,r6l
+ 53ca: 6efe0018     mov.b r6l,@(h0018,r7)
+*53ce: 6e7e0018     mov.b @(h0018,r7),r6l
+ 53d2: ae04         cmp.b #h04,r6l
+ 53d4: 441e         bcc h53f4
+ 53d6: 1866         sub.b r6h,r6h
+ 53d8: fd80         mov.b #h80,r5l
+ 53da: 6eedfa28     mov.b r5l,@(hfa28,r6)
+ 53de: 6eedfa30     mov.b r5l,@(hfa30,r6)
+ 53e2: 0d76         mov.w r7,r6
+ 53e4: 5e001080     jsr @h1080
+ 53e8: 6e7e0018     mov.b @(h0018,r7),r6l
+ 53ec: 0a0e         inc r6l
+ 53ee: 6efe0018     mov.b r6l,@(h0018,r7)
+ 53f2: 40da         bra h53ce
+*53f4: 18ee         sub.b r6l,r6l
+ 53f6: 6efe0018     mov.b r6l,@(h0018,r7)
+*53fa: 6e7e0018     mov.b @(h0018,r7),r6l
+ 53fe: ae04         cmp.b #h04,r6l
+ 5400: 441e         bcc h5420
+ 5402: 1866         sub.b r6h,r6h
+ 5404: fd80         mov.b #h80,r5l
+ 5406: 6eedfa2c     mov.b r5l,@(hfa2c,r6)
+ 540a: 6eedfa34     mov.b r5l,@(hfa34,r6)
+ 540e: 0d76         mov.w r7,r6
+ 5410: 5e001080     jsr @h1080
+ 5414: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5418: 0a0e         inc r6l
+ 541a: 6efe0018     mov.b r6l,@(h0018,r7)
+ 541e: 40da         bra h53fa
+*5420: 18ee         sub.b r6l,r6l
+ 5422: 6efe0018     mov.b r6l,@(h0018,r7)
+*5426: 6e7e0018     mov.b @(h0018,r7),r6l
+ 542a: ae06         cmp.b #h06,r6l
+ 542c: 443a         bcc h5468
+ 542e: 1866         sub.b r6h,r6h
+ 5430: fd03         mov.b #h03,r5l
+*5432: 0966         add.w r6,r6
+ 5434: 1a0d         dec r5l
+ 5436: 46fa         bne h5432
+ 5438: 79050800     mov.w #h0800,r5
+ 543c: 6fe5f876     mov.w r5,@(hf876,r6)
+ 5440: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5444: 1866         sub.b r6h,r6h
+ 5446: fd03         mov.b #h03,r5l
+*5448: 0966         add.w r6,r6
+ 544a: 1a0d         dec r5l
+ 544c: 46fa         bne h5448
+ 544e: 79050800     mov.w #h0800,r5
+ 5452: 6fe5f8d6     mov.w r5,@(hf8d6,r6)
+ 5456: 0d76         mov.w r7,r6
+ 5458: 5e001080     jsr @h1080
+ 545c: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5460: 0a0e         inc r6l
+ 5462: 6efe0018     mov.b r6l,@(h0018,r7)
+ 5466: 40be         bra h5426
+*5468: 18ee         sub.b r6l,r6l
+ 546a: 6efe0018     mov.b r6l,@(h0018,r7)
+*546e: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5472: ae06         cmp.b #h06,r6l
+ 5474: 443a         bcc h54b0
+ 5476: 1866         sub.b r6h,r6h
+ 5478: fd03         mov.b #h03,r5l
+*547a: 0966         add.w r6,r6
+ 547c: 1a0d         dec r5l
+ 547e: 46fa         bne h547a
+ 5480: 79050800     mov.w #h0800,r5
+ 5484: 6fe5f878     mov.w r5,@(hf878,r6)
+ 5488: 6e7e0018     mov.b @(h0018,r7),r6l
+ 548c: 1866         sub.b r6h,r6h
+ 548e: fd03         mov.b #h03,r5l
+*5490: 0966         add.w r6,r6
+ 5492: 1a0d         dec r5l
+ 5494: 46fa         bne h5490
+ 5496: 79050800     mov.w #h0800,r5
+ 549a: 6fe5f8d8     mov.w r5,@(hf8d8,r6)
+ 549e: 0d76         mov.w r7,r6
+ 54a0: 5e001080     jsr @h1080
+ 54a4: 6e7e0018     mov.b @(h0018,r7),r6l
+ 54a8: 0a0e         inc r6l
+ 54aa: 6efe0018     mov.b r6l,@(h0018,r7)
+ 54ae: 40be         bra h546e
+*54b0: 18ee         sub.b r6l,r6l
+ 54b2: 6efe0018     mov.b r6l,@(h0018,r7)
+*54b6: 6e7e0018     mov.b @(h0018,r7),r6l
+ 54ba: ae06         cmp.b #h06,r6l
+ 54bc: 443a         bcc h54f8
+ 54be: 1866         sub.b r6h,r6h
+ 54c0: fd03         mov.b #h03,r5l
+*54c2: 0966         add.w r6,r6
+ 54c4: 1a0d         dec r5l
+ 54c6: 46fa         bne h54c2
+ 54c8: 79050800     mov.w #h0800,r5
+ 54cc: 6fe5f87a     mov.w r5,@(hf87a,r6)
+ 54d0: 6e7e0018     mov.b @(h0018,r7),r6l
+ 54d4: 1866         sub.b r6h,r6h
+ 54d6: fd03         mov.b #h03,r5l
+*54d8: 0966         add.w r6,r6
+ 54da: 1a0d         dec r5l
+ 54dc: 46fa         bne h54d8
+ 54de: 79050800     mov.w #h0800,r5
+ 54e2: 6fe5f8da     mov.w r5,@(hf8da,r6)
+ 54e6: 0d76         mov.w r7,r6
+ 54e8: 5e001080     jsr @h1080
+ 54ec: 6e7e0018     mov.b @(h0018,r7),r6l
+ 54f0: 0a0e         inc r6l
+ 54f2: 6efe0018     mov.b r6l,@(h0018,r7)
+ 54f6: 40be         bra h54b6
+*54f8: 18ee         sub.b r6l,r6l
+ 54fa: 6efe0018     mov.b r6l,@(h0018,r7)
+*54fe: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5502: ae06         cmp.b #h06,r6l
+ 5504: 443a         bcc h5540
+ 5506: 1866         sub.b r6h,r6h
+ 5508: fd03         mov.b #h03,r5l
+*550a: 0966         add.w r6,r6
+ 550c: 1a0d         dec r5l
+ 550e: 46fa         bne h550a
+ 5510: 79050800     mov.w #h0800,r5
+ 5514: 6fe5f87c     mov.w r5,@(hf87c,r6)
+ 5518: 6e7e0018     mov.b @(h0018,r7),r6l
+ 551c: 1866         sub.b r6h,r6h
+ 551e: fd03         mov.b #h03,r5l
+*5520: 0966         add.w r6,r6
+ 5522: 1a0d         dec r5l
+ 5524: 46fa         bne h5520
+ 5526: 79050800     mov.w #h0800,r5
+ 552a: 6fe5f8dc     mov.w r5,@(hf8dc,r6)
+ 552e: 0d76         mov.w r7,r6
+ 5530: 5e001080     jsr @h1080
+ 5534: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5538: 0a0e         inc r6l
+ 553a: 6efe0018     mov.b r6l,@(h0018,r7)
+ 553e: 40be         bra h54fe
+*5540: 18ee         sub.b r6l,r6l
+ 5542: 6efe0018     mov.b r6l,@(h0018,r7)
+*5546: 6e7e0018     mov.b @(h0018,r7),r6l
+ 554a: ae06         cmp.b #h06,r6l
+ 554c: 443a         bcc h5588
+ 554e: 1866         sub.b r6h,r6h
+ 5550: fd03         mov.b #h03,r5l
+*5552: 0966         add.w r6,r6
+ 5554: 1a0d         dec r5l
+ 5556: 46fa         bne h5552
+ 5558: 79050800     mov.w #h0800,r5
+ 555c: 6fe5f8a6     mov.w r5,@(hf8a6,r6)
+ 5560: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5564: 1866         sub.b r6h,r6h
+ 5566: fd03         mov.b #h03,r5l
+*5568: 0966         add.w r6,r6
+ 556a: 1a0d         dec r5l
+ 556c: 46fa         bne h5568
+ 556e: 79050800     mov.w #h0800,r5
+ 5572: 6fe5f906     mov.w r5,@(hf906,r6)
+ 5576: 0d76         mov.w r7,r6
+ 5578: 5e001080     jsr @h1080
+ 557c: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5580: 0a0e         inc r6l
+ 5582: 6efe0018     mov.b r6l,@(h0018,r7)
+ 5586: 40be         bra h5546
+*5588: 18ee         sub.b r6l,r6l
+ 558a: 6efe0018     mov.b r6l,@(h0018,r7)
+*558e: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5592: ae06         cmp.b #h06,r6l
+ 5594: 443a         bcc h55d0
+ 5596: 1866         sub.b r6h,r6h
+ 5598: fd03         mov.b #h03,r5l
+*559a: 0966         add.w r6,r6
+ 559c: 1a0d         dec r5l
+ 559e: 46fa         bne h559a
+ 55a0: 79050800     mov.w #h0800,r5
+ 55a4: 6fe5f8a8     mov.w r5,@(hf8a8,r6)
+ 55a8: 6e7e0018     mov.b @(h0018,r7),r6l
+ 55ac: 1866         sub.b r6h,r6h
+ 55ae: fd03         mov.b #h03,r5l
+*55b0: 0966         add.w r6,r6
+ 55b2: 1a0d         dec r5l
+ 55b4: 46fa         bne h55b0
+ 55b6: 79050800     mov.w #h0800,r5
+ 55ba: 6fe5f908     mov.w r5,@(hf908,r6)
+ 55be: 0d76         mov.w r7,r6
+ 55c0: 5e001080     jsr @h1080
+ 55c4: 6e7e0018     mov.b @(h0018,r7),r6l
+ 55c8: 0a0e         inc r6l
+ 55ca: 6efe0018     mov.b r6l,@(h0018,r7)
+ 55ce: 40be         bra h558e
+*55d0: 18ee         sub.b r6l,r6l
+ 55d2: 6efe0018     mov.b r6l,@(h0018,r7)
+*55d6: 6e7e0018     mov.b @(h0018,r7),r6l
+ 55da: ae06         cmp.b #h06,r6l
+ 55dc: 443a         bcc h5618
+ 55de: 1866         sub.b r6h,r6h
+ 55e0: fd03         mov.b #h03,r5l
+*55e2: 0966         add.w r6,r6
+ 55e4: 1a0d         dec r5l
+ 55e6: 46fa         bne h55e2
+ 55e8: 79050800     mov.w #h0800,r5
+ 55ec: 6fe5f8aa     mov.w r5,@(hf8aa,r6)
+ 55f0: 6e7e0018     mov.b @(h0018,r7),r6l
+ 55f4: 1866         sub.b r6h,r6h
+ 55f6: fd03         mov.b #h03,r5l
+*55f8: 0966         add.w r6,r6
+ 55fa: 1a0d         dec r5l
+ 55fc: 46fa         bne h55f8
+ 55fe: 79050800     mov.w #h0800,r5
+ 5602: 6fe5f90a     mov.w r5,@(hf90a,r6)
+ 5606: 0d76         mov.w r7,r6
+ 5608: 5e001080     jsr @h1080
+ 560c: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5610: 0a0e         inc r6l
+ 5612: 6efe0018     mov.b r6l,@(h0018,r7)
+ 5616: 40be         bra h55d6
+*5618: 18ee         sub.b r6l,r6l
+ 561a: 6efe0018     mov.b r6l,@(h0018,r7)
+*561e: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5622: ae06         cmp.b #h06,r6l
+ 5624: 443a         bcc h5660
+ 5626: 1866         sub.b r6h,r6h
+ 5628: fd03         mov.b #h03,r5l
+*562a: 0966         add.w r6,r6
+ 562c: 1a0d         dec r5l
+ 562e: 46fa         bne h562a
+ 5630: 79050800     mov.w #h0800,r5
+ 5634: 6fe5f8ac     mov.w r5,@(hf8ac,r6)
+ 5638: 6e7e0018     mov.b @(h0018,r7),r6l
+ 563c: 1866         sub.b r6h,r6h
+ 563e: fd03         mov.b #h03,r5l
+*5640: 0966         add.w r6,r6
+ 5642: 1a0d         dec r5l
+ 5644: 46fa         bne h5640
+ 5646: 79050800     mov.w #h0800,r5
+ 564a: 6fe5f90c     mov.w r5,@(hf90c,r6)
+ 564e: 0d76         mov.w r7,r6
+ 5650: 5e001080     jsr @h1080
+ 5654: 6e7e0018     mov.b @(h0018,r7),r6l
+ 5658: 0a0e         inc r6l
+ 565a: 6efe0018     mov.b r6l,@(h0018,r7)
+ 565e: 40be         bra h561e
+*5660: 18ee         sub.b r6l,r6l
+ 5662: 6a8ef7c7     mov.b r6l,@hf7c7
+ 5666: 6a8ef7c8     mov.b r6l,@hf7c8
+ 566a: 5e004bc4     jsr @h4bc4
+*566e: 5e00104c     jsr @h104c
+ 5672: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5676: aeff         cmp.b #hff,r6l
+ 5678: 4708         beq h5682
+ 567a: 0d76         mov.w r7,r6
+ 567c: 5e001080     jsr @h1080
+ 5680: 40ec         bra h566e
+*5682: 18ee         sub.b r6l,r6l
+ 5684: 5e004ca0     jsr @h4ca0
+*5688: 5e00104c     jsr @h104c
+ 568c: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5690: aeff         cmp.b #hff,r6l
+ 5692: 4708         beq h569c
+ 5694: 0d76         mov.w r7,r6
+ 5696: 5e001080     jsr @h1080
+ 569a: 40ec         bra h5688
+*569c: 79060080     mov.w #h0080,r6
+ 56a0: 6df6         mov.w r6,@-r7
+ 56a2: 79060580     mov.w #h0580,r6
+ 56a6: 5e002834     jsr @h2834
+ 56aa: 0b87         adds #2,r7
+*56ac: 5e00104c     jsr @h104c
+ 56b0: 6efe001b     mov.b r6l,@(h001b,r7)
+ 56b4: aeff         cmp.b #hff,r6l
+ 56b6: 4708         beq h56c0
+ 56b8: 0d76         mov.w r7,r6
+ 56ba: 5e001080     jsr @h1080
+ 56be: 40ec         bra h56ac
+*56c0: 79060080     mov.w #h0080,r6
+ 56c4: 6df6         mov.w r6,@-r7
+ 56c6: 79060780     mov.w #h0780,r6
+ 56ca: 5e0028de     jsr @h28de
+ 56ce: 0b87         adds #2,r7
+*56d0: 5e00104c     jsr @h104c
+ 56d4: 6efe001b     mov.b r6l,@(h001b,r7)
+ 56d8: aeff         cmp.b #hff,r6l
+ 56da: 4708         beq h56e4
+ 56dc: 0d76         mov.w r7,r6
+ 56de: 5e001080     jsr @h1080
+ 56e2: 40ec         bra h56d0
+*56e4: 79060080     mov.w #h0080,r6
+ 56e8: 6df6         mov.w r6,@-r7
+ 56ea: 79060480     mov.w #h0480,r6
+ 56ee: 5e002988     jsr @h2988
+ 56f2: 0b87         adds #2,r7
+*56f4: 5e00104c     jsr @h104c
+ 56f8: 6efe001b     mov.b r6l,@(h001b,r7)
+ 56fc: aeff         cmp.b #hff,r6l
+ 56fe: 4708         beq h5708
+ 5700: 0d76         mov.w r7,r6
+ 5702: 5e001080     jsr @h1080
+ 5706: 40ec         bra h56f4
+*5708: 79060080     mov.w #h0080,r6
+ 570c: 6df6         mov.w r6,@-r7
+ 570e: 79060680     mov.w #h0680,r6
+ 5712: 5e002a32     jsr @h2a32
+ 5716: 0b87         adds #2,r7
+*5718: 5e00104c     jsr @h104c
+ 571c: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5720: aeff         cmp.b #hff,r6l
+ 5722: 4708         beq h572c
+ 5724: 0d76         mov.w r7,r6
+ 5726: 5e001080     jsr @h1080
+ 572a: 40ec         bra h5718
+*572c: 79060800     mov.w #h0800,r6
+ 5730: 6df6         mov.w r6,@-r7
+ 5732: 5e002fcc     jsr @h2fcc
+ 5736: 0b87         adds #2,r7
+*5738: 5e00104c     jsr @h104c
+ 573c: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5740: aeff         cmp.b #hff,r6l
+ 5742: 4724         beq h5768
+ 5744: 0d76         mov.w r7,r6
+ 5746: 5e001080     jsr @h1080
+ 574a: 0d76         mov.w r7,r6
+ 574c: 8e18         add.b #h18,r6l
+ 574e: 9600         addx #h00,r6h
+ 5750: fc0c         mov.b #h0c,r4l
+*5752: 1b86         subs #2,r6
+ 5754: 6965         mov.w @r6,r5
+ 5756: 6df5         mov.w r5,@-r7
+ 5758: 8cff         add.b #hff,r4l
+ 575a: 46f6         bne h5752
+ 575c: 5e008b1c     jsr @h8b1c
+ 5760: 79060018     mov.w #h0018,r6
+ 5764: 0967         add.w r6,r7
+ 5766: 40d0         bra h5738
+*5768: 7906097e     mov.w #h097e,r6
+ 576c: 6df6         mov.w r6,@-r7
+ 576e: 79060900     mov.w #h0900,r6
+ 5772: 5e00639a     jsr @h639a
+ 5776: 0b87         adds #2,r7
+*5778: 5e00104c     jsr @h104c
+ 577c: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5780: aeff         cmp.b #hff,r6l
+ 5782: 4724         beq h57a8
+ 5784: 0d76         mov.w r7,r6
+ 5786: 5e001080     jsr @h1080
+ 578a: 0d76         mov.w r7,r6
+ 578c: 8e18         add.b #h18,r6l
+ 578e: 9600         addx #h00,r6h
+ 5790: fc0c         mov.b #h0c,r4l
+*5792: 1b86         subs #2,r6
+ 5794: 6965         mov.w @r6,r5
+ 5796: 6df5         mov.w r5,@-r7
+ 5798: 8cff         add.b #hff,r4l
+ 579a: 46f6         bne h5792
+ 579c: 5e008b1c     jsr @h8b1c
+ 57a0: 79060018     mov.w #h0018,r6
+ 57a4: 0967         add.w r6,r7
+ 57a6: 40d0         bra h5778
+*57a8: 79060800     mov.w #h0800,r6
+ 57ac: 6df6         mov.w r6,@-r7
+ 57ae: 79060901     mov.w #h0901,r6
+ 57b2: 5e00639a     jsr @h639a
+ 57b6: 0b87         adds #2,r7
+*57b8: 5e00104c     jsr @h104c
+ 57bc: 6efe001b     mov.b r6l,@(h001b,r7)
+ 57c0: aeff         cmp.b #hff,r6l
+ 57c2: 4724         beq h57e8
+ 57c4: 0d76         mov.w r7,r6
+ 57c6: 5e001080     jsr @h1080
+ 57ca: 0d76         mov.w r7,r6
+ 57cc: 8e18         add.b #h18,r6l
+ 57ce: 9600         addx #h00,r6h
+ 57d0: fc0c         mov.b #h0c,r4l
+*57d2: 1b86         subs #2,r6
+ 57d4: 6965         mov.w @r6,r5
+ 57d6: 6df5         mov.w r5,@-r7
+ 57d8: 8cff         add.b #hff,r4l
+ 57da: 46f6         bne h57d2
+ 57dc: 5e008b1c     jsr @h8b1c
+ 57e0: 79060018     mov.w #h0018,r6
+ 57e4: 0967         add.w r6,r7
+ 57e6: 40d0         bra h57b8
+*57e8: 1966         sub.w r6,r6
+ 57ea: 6df6         mov.w r6,@-r7
+ 57ec: 5e001da0     jsr @h1da0
+ 57f0: 0b87         adds #2,r7
+*57f2: 5e00104c     jsr @h104c
+ 57f6: 6efe001b     mov.b r6l,@(h001b,r7)
+ 57fa: aeff         cmp.b #hff,r6l
+ 57fc: 4724         beq h5822
+ 57fe: 0d76         mov.w r7,r6
+ 5800: 5e001080     jsr @h1080
+ 5804: 0d76         mov.w r7,r6
+ 5806: 8e18         add.b #h18,r6l
+ 5808: 9600         addx #h00,r6h
+ 580a: fc0c         mov.b #h0c,r4l
+*580c: 1b86         subs #2,r6
+ 580e: 6965         mov.w @r6,r5
+ 5810: 6df5         mov.w r5,@-r7
+ 5812: 8cff         add.b #hff,r4l
+ 5814: 46f6         bne h580c
+ 5816: 5e008b1c     jsr @h8b1c
+ 581a: 79060018     mov.w #h0018,r6
+ 581e: 0967         add.w r6,r7
+ 5820: 40d0         bra h57f2
+*5822: 18ee         sub.b r6l,r6l
+ 5824: 6a8ef7b7     mov.b r6l,@hf7b7
+*5828: 5e00104c     jsr @h104c
+ 582c: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5830: aeff         cmp.b #hff,r6l
+ 5832: 4724         beq h5858
+ 5834: 0d76         mov.w r7,r6
+ 5836: 5e001080     jsr @h1080
+ 583a: 0d76         mov.w r7,r6
+ 583c: 8e18         add.b #h18,r6l
+ 583e: 9600         addx #h00,r6h
+ 5840: fc0c         mov.b #h0c,r4l
+*5842: 1b86         subs #2,r6
+ 5844: 6965         mov.w @r6,r5
+ 5846: 6df5         mov.w r5,@-r7
+ 5848: 8cff         add.b #hff,r4l
+ 584a: 46f6         bne h5842
+ 584c: 5e008b1c     jsr @h8b1c
+ 5850: 79060018     mov.w #h0018,r6
+ 5854: 0967         add.w r6,r7
+ 5856: 40d0         bra h5828
+*5858: fe01         mov.b #h01,r6l
+ 585a: 5e006df6     jsr @h6df6
+*585e: 5e00104c     jsr @h104c
+ 5862: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5866: aeff         cmp.b #hff,r6l
+ 5868: 4724         beq h588e
+ 586a: 0d76         mov.w r7,r6
+ 586c: 5e001080     jsr @h1080
+ 5870: 0d76         mov.w r7,r6
+ 5872: 8e18         add.b #h18,r6l
+ 5874: 9600         addx #h00,r6h
+ 5876: fc0c         mov.b #h0c,r4l
+*5878: 1b86         subs #2,r6
+ 587a: 6965         mov.w @r6,r5
+ 587c: 6df5         mov.w r5,@-r7
+ 587e: 8cff         add.b #hff,r4l
+ 5880: 46f6         bne h5878
+ 5882: 5e008b1c     jsr @h8b1c
+ 5886: 79060018     mov.w #h0018,r6
+ 588a: 0967         add.w r6,r7
+ 588c: 40d0         bra h585e
+*588e: 79060009     mov.w #h0009,r6
+ 5892: 6df6         mov.w r6,@-r7
+ 5894: 79060d09     mov.w #h0d09,r6
+ 5898: 5e006142     jsr @h6142
+ 589c: 0b87         adds #2,r7
+*589e: 5e00104c     jsr @h104c
+ 58a2: 6efe001b     mov.b r6l,@(h001b,r7)
+ 58a6: aeff         cmp.b #hff,r6l
+ 58a8: 4724         beq h58ce
+ 58aa: 0d76         mov.w r7,r6
+ 58ac: 5e001080     jsr @h1080
+ 58b0: 0d76         mov.w r7,r6
+ 58b2: 8e18         add.b #h18,r6l
+ 58b4: 9600         addx #h00,r6h
+ 58b6: fc0c         mov.b #h0c,r4l
+*58b8: 1b86         subs #2,r6
+ 58ba: 6965         mov.w @r6,r5
+ 58bc: 6df5         mov.w r5,@-r7
+ 58be: 8cff         add.b #hff,r4l
+ 58c0: 46f6         bne h58b8
+ 58c2: 5e008b1c     jsr @h8b1c
+ 58c6: 79060018     mov.w #h0018,r6
+ 58ca: 0967         add.w r6,r7
+ 58cc: 40d0         bra h589e
+*58ce: 18ee         sub.b r6l,r6l
+ 58d0: 5e004532     jsr @h4532
+*58d4: 5e00104c     jsr @h104c
+ 58d8: 6efe001b     mov.b r6l,@(h001b,r7)
+ 58dc: aeff         cmp.b #hff,r6l
+ 58de: 4724         beq h5904
+ 58e0: 0d76         mov.w r7,r6
+ 58e2: 5e001080     jsr @h1080
+ 58e6: 0d76         mov.w r7,r6
+ 58e8: 8e18         add.b #h18,r6l
+ 58ea: 9600         addx #h00,r6h
+ 58ec: fc0c         mov.b #h0c,r4l
+*58ee: 1b86         subs #2,r6
+ 58f0: 6965         mov.w @r6,r5
+ 58f2: 6df5         mov.w r5,@-r7
+ 58f4: 8cff         add.b #hff,r4l
+ 58f6: 46f6         bne h58ee
+ 58f8: 5e008b1c     jsr @h8b1c
+ 58fc: 79060018     mov.w #h0018,r6
+ 5900: 0967         add.w r6,r7
+ 5902: 40d0         bra h58d4
+*5904: 79060800     mov.w #h0800,r6
+ 5908: 6df6         mov.w r6,@-r7
+ 590a: 79060a00     mov.w #h0a00,r6
+ 590e: 5e007bd4     jsr @h7bd4
+ 5912: 0b87         adds #2,r7
+*5914: 5e00104c     jsr @h104c
+ 5918: 6efe001b     mov.b r6l,@(h001b,r7)
+ 591c: aeff         cmp.b #hff,r6l
+ 591e: 4724         beq h5944
+ 5920: 0d76         mov.w r7,r6
+ 5922: 5e001080     jsr @h1080
+ 5926: 0d76         mov.w r7,r6
+ 5928: 8e18         add.b #h18,r6l
+ 592a: 9600         addx #h00,r6h
+ 592c: fc0c         mov.b #h0c,r4l
+*592e: 1b86         subs #2,r6
+ 5930: 6965         mov.w @r6,r5
+ 5932: 6df5         mov.w r5,@-r7
+ 5934: 8cff         add.b #hff,r4l
+ 5936: 46f6         bne h592e
+ 5938: 5e008b1c     jsr @h8b1c
+ 593c: 79060018     mov.w #h0018,r6
+ 5940: 0967         add.w r6,r7
+ 5942: 40d0         bra h5914
+*5944: 79060800     mov.w #h0800,r6
+ 5948: 6df6         mov.w r6,@-r7
+ 594a: 79060b00     mov.w #h0b00,r6
+ 594e: 5e007cac     jsr @h7cac
+ 5952: 0b87         adds #2,r7
+*5954: 5e00104c     jsr @h104c
+ 5958: 6efe001b     mov.b r6l,@(h001b,r7)
+ 595c: aeff         cmp.b #hff,r6l
+ 595e: 4724         beq h5984
+ 5960: 0d76         mov.w r7,r6
+ 5962: 5e001080     jsr @h1080
+ 5966: 0d76         mov.w r7,r6
+ 5968: 8e18         add.b #h18,r6l
+ 596a: 9600         addx #h00,r6h
+ 596c: fc0c         mov.b #h0c,r4l
+*596e: 1b86         subs #2,r6
+ 5970: 6965         mov.w @r6,r5
+ 5972: 6df5         mov.w r5,@-r7
+ 5974: 8cff         add.b #hff,r4l
+ 5976: 46f6         bne h596e
+ 5978: 5e008b1c     jsr @h8b1c
+ 597c: 79060018     mov.w #h0018,r6
+ 5980: 0967         add.w r6,r7
+ 5982: 40d0         bra h5954
+*5984: 79060800     mov.w #h0800,r6
+ 5988: 6df6         mov.w r6,@-r7
+ 598a: 79061000     mov.w #h1000,r6
+ 598e: 5e0024a0     jsr @h24a0
+ 5992: 0b87         adds #2,r7
+*5994: 5e00104c     jsr @h104c
+ 5998: 6efe001b     mov.b r6l,@(h001b,r7)
+ 599c: aeff         cmp.b #hff,r6l
+ 599e: 4724         beq h59c4
+ 59a0: 0d76         mov.w r7,r6
+ 59a2: 5e001080     jsr @h1080
+ 59a6: 0d76         mov.w r7,r6
+ 59a8: 8e18         add.b #h18,r6l
+ 59aa: 9600         addx #h00,r6h
+ 59ac: fc0c         mov.b #h0c,r4l
+*59ae: 1b86         subs #2,r6
+ 59b0: 6965         mov.w @r6,r5
+ 59b2: 6df5         mov.w r5,@-r7
+ 59b4: 8cff         add.b #hff,r4l
+ 59b6: 46f6         bne h59ae
+ 59b8: 5e008b1c     jsr @h8b1c
+ 59bc: 79060018     mov.w #h0018,r6
+ 59c0: 0967         add.w r6,r7
+ 59c2: 40d0         bra h5994
+*59c4: 79060080     mov.w #h0080,r6
+ 59c8: 6df6         mov.w r6,@-r7
+ 59ca: 79061180     mov.w #h1180,r6
+ 59ce: 5e002272     jsr @h2272
+ 59d2: 0b87         adds #2,r7
+*59d4: 5e00104c     jsr @h104c
+ 59d8: 6efe001b     mov.b r6l,@(h001b,r7)
+ 59dc: aeff         cmp.b #hff,r6l
+ 59de: 4724         beq h5a04
+ 59e0: 0d76         mov.w r7,r6
+ 59e2: 5e001080     jsr @h1080
+ 59e6: 0d76         mov.w r7,r6
+ 59e8: 8e18         add.b #h18,r6l
+ 59ea: 9600         addx #h00,r6h
+ 59ec: fc0c         mov.b #h0c,r4l
+*59ee: 1b86         subs #2,r6
+ 59f0: 6965         mov.w @r6,r5
+ 59f2: 6df5         mov.w r5,@-r7
+ 59f4: 8cff         add.b #hff,r4l
+ 59f6: 46f6         bne h59ee
+ 59f8: 5e008b1c     jsr @h8b1c
+ 59fc: 79060018     mov.w #h0018,r6
+ 5a00: 0967         add.w r6,r7
+ 5a02: 40d0         bra h59d4
+*5a04: 79060080     mov.w #h0080,r6
+ 5a08: 6df6         mov.w r6,@-r7
+ 5a0a: 79061280     mov.w #h1280,r6
+ 5a0e: 5e00231c     jsr @h231c
+ 5a12: 0b87         adds #2,r7
+*5a14: 5e00104c     jsr @h104c
+ 5a18: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5a1c: aeff         cmp.b #hff,r6l
+ 5a1e: 4724         beq h5a44
+ 5a20: 0d76         mov.w r7,r6
+ 5a22: 5e001080     jsr @h1080
+ 5a26: 0d76         mov.w r7,r6
+ 5a28: 8e18         add.b #h18,r6l
+ 5a2a: 9600         addx #h00,r6h
+ 5a2c: fc0c         mov.b #h0c,r4l
+*5a2e: 1b86         subs #2,r6
+ 5a30: 6965         mov.w @r6,r5
+ 5a32: 6df5         mov.w r5,@-r7
+ 5a34: 8cff         add.b #hff,r4l
+ 5a36: 46f6         bne h5a2e
+ 5a38: 5e008b1c     jsr @h8b1c
+ 5a3c: 79060018     mov.w #h0018,r6
+ 5a40: 0967         add.w r6,r7
+ 5a42: 40d0         bra h5a14
+*5a44: 79060800     mov.w #h0800,r6
+ 5a48: 6df6         mov.w r6,@-r7
+ 5a4a: 79060e80     mov.w #h0e80,r6
+ 5a4e: 5e0048b4     jsr @h48b4
+ 5a52: 0b87         adds #2,r7
+*5a54: 5e00104c     jsr @h104c
+ 5a58: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5a5c: aeff         cmp.b #hff,r6l
+ 5a5e: 4724         beq h5a84
+ 5a60: 0d76         mov.w r7,r6
+ 5a62: 5e001080     jsr @h1080
+ 5a66: 0d76         mov.w r7,r6
+ 5a68: 8e18         add.b #h18,r6l
+ 5a6a: 9600         addx #h00,r6h
+ 5a6c: fc0c         mov.b #h0c,r4l
+*5a6e: 1b86         subs #2,r6
+ 5a70: 6965         mov.w @r6,r5
+ 5a72: 6df5         mov.w r5,@-r7
+ 5a74: 8cff         add.b #hff,r4l
+ 5a76: 46f6         bne h5a6e
+ 5a78: 5e008b1c     jsr @h8b1c
+ 5a7c: 79060018     mov.w #h0018,r6
+ 5a80: 0967         add.w r6,r7
+ 5a82: 40d0         bra h5a54
+*5a84: 79060800     mov.w #h0800,r6
+ 5a88: 6df6         mov.w r6,@-r7
+ 5a8a: 79060f80     mov.w #h0f80,r6
+ 5a8e: 5e0049b6     jsr @h49b6
+ 5a92: 0b87         adds #2,r7
+*5a94: 5e00104c     jsr @h104c
+ 5a98: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5a9c: aeff         cmp.b #hff,r6l
+ 5a9e: 4724         beq h5ac4
+ 5aa0: 0d76         mov.w r7,r6
+ 5aa2: 5e001080     jsr @h1080
+ 5aa6: 0d76         mov.w r7,r6
+ 5aa8: 8e18         add.b #h18,r6l
+ 5aaa: 9600         addx #h00,r6h
+ 5aac: fc0c         mov.b #h0c,r4l
+*5aae: 1b86         subs #2,r6
+ 5ab0: 6965         mov.w @r6,r5
+ 5ab2: 6df5         mov.w r5,@-r7
+ 5ab4: 8cff         add.b #hff,r4l
+ 5ab6: 46f6         bne h5aae
+ 5ab8: 5e008b1c     jsr @h8b1c
+ 5abc: 79060018     mov.w #h0018,r6
+ 5ac0: 0967         add.w r6,r7
+ 5ac2: 40d0         bra h5a94
+*5ac4: 18ee         sub.b r6l,r6l
+ 5ac6: 5e003e4c     jsr @h3e4c
+*5aca: 5e00104c     jsr @h104c
+ 5ace: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5ad2: aeff         cmp.b #hff,r6l
+ 5ad4: 4724         beq h5afa
+ 5ad6: 0d76         mov.w r7,r6
+ 5ad8: 5e001080     jsr @h1080
+ 5adc: 0d76         mov.w r7,r6
+ 5ade: 8e18         add.b #h18,r6l
+ 5ae0: 9600         addx #h00,r6h
+ 5ae2: fc0c         mov.b #h0c,r4l
+*5ae4: 1b86         subs #2,r6
+ 5ae6: 6965         mov.w @r6,r5
+ 5ae8: 6df5         mov.w r5,@-r7
+ 5aea: 8cff         add.b #hff,r4l
+ 5aec: 46f6         bne h5ae4
+ 5aee: 5e008b1c     jsr @h8b1c
+ 5af2: 79060018     mov.w #h0018,r6
+ 5af6: 0967         add.w r6,r7
+ 5af8: 40d0         bra h5aca
+*5afa: 18ee         sub.b r6l,r6l
+ 5afc: 5e0087c0     jsr @h87c0
+*5b00: 5e00104c     jsr @h104c
+ 5b04: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5b08: aeff         cmp.b #hff,r6l
+ 5b0a: 4724         beq h5b30
+ 5b0c: 0d76         mov.w r7,r6
+ 5b0e: 5e001080     jsr @h1080
+ 5b12: 0d76         mov.w r7,r6
+ 5b14: 8e18         add.b #h18,r6l
+ 5b16: 9600         addx #h00,r6h
+ 5b18: fc0c         mov.b #h0c,r4l
+*5b1a: 1b86         subs #2,r6
+ 5b1c: 6965         mov.w @r6,r5
+ 5b1e: 6df5         mov.w r5,@-r7
+ 5b20: 8cff         add.b #hff,r4l
+ 5b22: 46f6         bne h5b1a
+ 5b24: 5e008b1c     jsr @h8b1c
+ 5b28: 79060018     mov.w #h0018,r6
+ 5b2c: 0967         add.w r6,r7
+ 5b2e: 40d0         bra h5b00
+*5b30: 18ee         sub.b r6l,r6l
+ 5b32: 5e006f04     jsr @h6f04
+*5b36: 5e00104c     jsr @h104c
+ 5b3a: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5b3e: aeff         cmp.b #hff,r6l
+ 5b40: 4724         beq h5b66
+ 5b42: 0d76         mov.w r7,r6
+ 5b44: 5e001080     jsr @h1080
+ 5b48: 0d76         mov.w r7,r6
+ 5b4a: 8e18         add.b #h18,r6l
+ 5b4c: 9600         addx #h00,r6h
+ 5b4e: fc0c         mov.b #h0c,r4l
+*5b50: 1b86         subs #2,r6
+ 5b52: 6965         mov.w @r6,r5
+ 5b54: 6df5         mov.w r5,@-r7
+ 5b56: 8cff         add.b #hff,r4l
+ 5b58: 46f6         bne h5b50
+ 5b5a: 5e008b1c     jsr @h8b1c
+ 5b5e: 79060018     mov.w #h0018,r6
+ 5b62: 0967         add.w r6,r7
+ 5b64: 40d0         bra h5b36
+*5b66: 18ee         sub.b r6l,r6l
+ 5b68: 6a8ef7c6     mov.b r6l,@hf7c6
+ 5b6c: 6a0ef7ba     mov.b @hf7ba,r6l
+ 5b70: 6a8efa38     mov.b r6l,@hfa38
+ 5b74: 1966         sub.w r6,r6
+ 5b76: 6df6         mov.w r6,@-r7
+ 5b78: 6df6         mov.w r6,@-r7
+ 5b7a: fec8         mov.b #hc8,r6l
+ 5b7c: 6df6         mov.w r6,@-r7
+ 5b7e: fef2         mov.b #hf2,r6l
+ 5b80: 5e0041b4     jsr @h41b4
+ 5b84: 0b87         adds #2,r7
+ 5b86: 0b87         adds #2,r7
+ 5b88: 0b87         adds #2,r7
+ 5b8a: 1966         sub.w r6,r6
+ 5b8c: 6df6         mov.w r6,@-r7
+ 5b8e: 6df6         mov.w r6,@-r7
+ 5b90: fe14         mov.b #h14,r6l
+ 5b92: 6df6         mov.w r6,@-r7
+ 5b94: fef0         mov.b #hf0,r6l
+ 5b96: 5e0041b4     jsr @h41b4
+ 5b9a: 0b87         adds #2,r7
+ 5b9c: 0b87         adds #2,r7
+ 5b9e: 0b87         adds #2,r7
+ 5ba0: feff         mov.b #hff,r6l
+ 5ba2: 6efe001a     mov.b r6l,@(h001a,r7)
+*5ba6: 6e7e001a     mov.b @(h001a,r7),r6l
+ 5baa: 475a         beq h5c06
+ 5bac: 7906772f     mov.w #h772f,r6
+ 5bb0: 5e0011c2     jsr @h11c2
+ 5bb4: 6efe001a     mov.b r6l,@(h001a,r7)
+*5bb8: 5e00104c     jsr @h104c
+ 5bbc: 6efe001b     mov.b r6l,@(h001b,r7)
+ 5bc0: aeff         cmp.b #hff,r6l
+ 5bc2: 4740         beq h5c04
+ 5bc4: 0d76         mov.w r7,r6
+ 5bc6: 5e001080     jsr @h1080
+ 5bca: 0d76         mov.w r7,r6
+ 5bcc: 8e18         add.b #h18,r6l
+ 5bce: 9600         addx #h00,r6h
+ 5bd0: fc0c         mov.b #h0c,r4l
+*5bd2: 1b86         subs #2,r6
+ 5bd4: 6965         mov.w @r6,r5
+ 5bd6: 6df5         mov.w r5,@-r7
+ 5bd8: 8cff         add.b #hff,r4l
+ 5bda: 46f6         bne h5bd2
+ 5bdc: 5e008b1c     jsr @h8b1c
+ 5be0: 79060018     mov.w #h0018,r6
+ 5be4: 0967         add.w r6,r7
+ 5be6: 0d76         mov.w r7,r6
+ 5be8: 8e18         add.b #h18,r6l
+ 5bea: 9600         addx #h00,r6h
+ 5bec: fc0c         mov.b #h0c,r4l
+*5bee: 1b86         subs #2,r6
+ 5bf0: 6965         mov.w @r6,r5
+ 5bf2: 6df5         mov.w r5,@-r7
+ 5bf4: 8cff         add.b #hff,r4l
+ 5bf6: 46f6         bne h5bee
+ 5bf8: 5e007f14     jsr @h7f14
+ 5bfc: 79060018     mov.w #h0018,r6
+ 5c00: 0967         add.w r6,r7
+ 5c02: 40b4         bra h5bb8
+*5c04: 40a0         bra h5ba6
+*5c06: 7906001c     mov.w #h001c,r6
+ 5c0a: 0967         add.w r6,r7
+ 5c0c: 6d76         mov.w @r7+,r6
+ 5c0e: 6d75         mov.w @r7+,r5
+ 5c10: 6d74         mov.w @r7+,r4
+ 5c12: 6d73         mov.w @r7+,r3
+ 5c14: 6d72         mov.w @r7+,r2
+ 5c16: 6d71         mov.w @r7+,r1
+ 5c18: 6d70         mov.w @r7+,r0
+ 5c1a: 5470         rts
+
+; ==== sub_5c1c  called from: 
+ 5c1c: 6df0         mov.w r0,@-r7
+ 5c1e: 6df1         mov.w r1,@-r7
+ 5c20: 6df2         mov.w r2,@-r7
+ 5c22: 6df3         mov.w r3,@-r7
+ 5c24: 6df4         mov.w r4,@-r7
+ 5c26: 6df5         mov.w r5,@-r7
+ 5c28: 6df6         mov.w r6,@-r7
+ 5c2a: 1b87         subs #2,r7
+ 5c2c: 1b87         subs #2,r7
+ 5c2e: 6e7e0005     mov.b @(h0005,r7),r6l
+ 5c32: ae01         cmp.b #h01,r6l
+ 5c34: 4704         beq h5c3a
+ 5c36: 5a005d86     jmp @h5d86
+*5c3a: 6a0ef7c6     mov.b @hf7c6,r6l
+ 5c3e: 4610         bne h5c50
+ 5c40: fe09         mov.b #h09,r6l
+ 5c42: 6efe0001     mov.b r6l,@(h0001,r7)
+ 5c46: fe04         mov.b #h04,r6l
+ 5c48: 68fe         mov.b r6l,@r7
+ 5c4a: fe02         mov.b #h02,r6l
+ 5c4c: 6efe0002     mov.b r6l,@(h0002,r7)
+*5c50: 6a0ef7c6     mov.b @hf7c6,r6l
+ 5c54: ae01         cmp.b #h01,r6l
+ 5c56: 4610         bne h5c68
+ 5c58: fe02         mov.b #h02,r6l
+ 5c5a: 6efe0001     mov.b r6l,@(h0001,r7)
+ 5c5e: fe08         mov.b #h08,r6l
+ 5c60: 68fe         mov.b r6l,@r7
+ 5c62: fe03         mov.b #h03,r6l
+ 5c64: 6efe0002     mov.b r6l,@(h0002,r7)
+*5c68: 6a0ef873     mov.b @hf873,r6l
+ 5c6c: eef3         and #hf3,r6l
+ 5c6e: 687d         mov.b @r7,r5l
+ 5c70: 14de         or r5l,r6l
+ 5c72: 0ced         mov.b r6l,r5l
+ 5c74: 6a8ef873     mov.b r6l,@hf873
+ 5c78: 1855         sub.b r5h,r5h
+ 5c7a: 6df5         mov.w r5,@-r7
+ 5c7c: 18ee         sub.b r6l,r6l
+ 5c7e: 6df6         mov.w r6,@-r7
+ 5c80: fea0         mov.b #ha0,r6l
+ 5c82: 6df6         mov.w r6,@-r7
+ 5c84: fef2         mov.b #hf2,r6l
+ 5c86: 5e0041b4     jsr @h41b4
+ 5c8a: 0b87         adds #2,r7
+ 5c8c: 0b87         adds #2,r7
+ 5c8e: 0b87         adds #2,r7
+ 5c90: 6e7e0001     mov.b @(h0001,r7),r6l
+ 5c94: 1866         sub.b r6h,r6h
+ 5c96: 6df6         mov.w r6,@-r7
+ 5c98: 18ee         sub.b r6l,r6l
+ 5c9a: 6df6         mov.w r6,@-r7
+ 5c9c: fe80         mov.b #h80,r6l
+ 5c9e: 6df6         mov.w r6,@-r7
+ 5ca0: fef3         mov.b #hf3,r6l
+ 5ca2: 5e0041b4     jsr @h41b4
+ 5ca6: 0b87         adds #2,r7
+ 5ca8: 0b87         adds #2,r7
+ 5caa: 0b87         adds #2,r7
+ 5cac: 6a0ef7ba     mov.b @hf7ba,r6l
+ 5cb0: 6a8efa38     mov.b r6l,@hfa38
+ 5cb4: 6e7e0002     mov.b @(h0002,r7),r6l
+ 5cb8: 6a8ef7ba     mov.b r6l,@hf7ba
+ 5cbc: 5e005e58     jsr @h5e58
+ 5cc0: 5e0062e0     jsr @h62e0
+ 5cc4: 6e7e0002     mov.b @(h0002,r7),r6l
+ 5cc8: 1866         sub.b r6h,r6h
+ 5cca: fd03         mov.b #h03,r5l
+*5ccc: 0966         add.w r6,r6
+ 5cce: 1a0d         dec r5l
+ 5cd0: 46fa         bne h5ccc
+ 5cd2: 6f66f878     mov.w @(hf878,r6),r6
+ 5cd6: 6df6         mov.w r6,@-r7
+ 5cd8: feac         mov.b #hac,r6l
+ 5cda: 6df6         mov.w r6,@-r7
+ 5cdc: fe8d         mov.b #h8d,r6l
+ 5cde: 6df6         mov.w r6,@-r7
+ 5ce0: fef3         mov.b #hf3,r6l
+ 5ce2: 5e0041b4     jsr @h41b4
+ 5ce6: 0b87         adds #2,r7
+ 5ce8: 0b87         adds #2,r7
+ 5cea: 0b87         adds #2,r7
+ 5cec: 6e7e0002     mov.b @(h0002,r7),r6l
+ 5cf0: 1866         sub.b r6h,r6h
+ 5cf2: fd03         mov.b #h03,r5l
+*5cf4: 0966         add.w r6,r6
+ 5cf6: 1a0d         dec r5l
+ 5cf8: 46fa         bne h5cf4
+ 5cfa: 6f66f8a8     mov.w @(hf8a8,r6),r6
+ 5cfe: 6df6         mov.w r6,@-r7
+ 5d00: feac         mov.b #hac,r6l
+ 5d02: 6df6         mov.w r6,@-r7
+ 5d04: fe8c         mov.b #h8c,r6l
+ 5d06: 6df6         mov.w r6,@-r7
+ 5d08: fef3         mov.b #hf3,r6l
+ 5d0a: 5e0041b4     jsr @h41b4
+ 5d0e: 0b87         adds #2,r7
+ 5d10: 0b87         adds #2,r7
+ 5d12: 0b87         adds #2,r7
+ 5d14: 6e7e0002     mov.b @(h0002,r7),r6l
+ 5d18: 1866         sub.b r6h,r6h
+ 5d1a: fd03         mov.b #h03,r5l
+*5d1c: 0966         add.w r6,r6
+ 5d1e: 1a0d         dec r5l
+ 5d20: 46fa         bne h5d1c
+ 5d22: 6f66f8d8     mov.w @(hf8d8,r6),r6
+ 5d26: 6df6         mov.w r6,@-r7
+ 5d28: feb0         mov.b #hb0,r6l
+ 5d2a: 6df6         mov.w r6,@-r7
+ 5d2c: fe91         mov.b #h91,r6l
+ 5d2e: 6df6         mov.w r6,@-r7
+ 5d30: fef3         mov.b #hf3,r6l
+ 5d32: 5e0041b4     jsr @h41b4
+ 5d36: 0b87         adds #2,r7
+ 5d38: 0b87         adds #2,r7
+ 5d3a: 0b87         adds #2,r7
+ 5d3c: 6e7e0002     mov.b @(h0002,r7),r6l
+ 5d40: 1866         sub.b r6h,r6h
+ 5d42: fd03         mov.b #h03,r5l
+*5d44: 0966         add.w r6,r6
+ 5d46: 1a0d         dec r5l
+ 5d48: 46fa         bne h5d44
+ 5d4a: 6f66f908     mov.w @(hf908,r6),r6
+ 5d4e: 6df6         mov.w r6,@-r7
+ 5d50: feb0         mov.b #hb0,r6l
+ 5d52: 6df6         mov.w r6,@-r7
+ 5d54: fe90         mov.b #h90,r6l
+ 5d56: 6df6         mov.w r6,@-r7
+ 5d58: fef3         mov.b #hf3,r6l
+ 5d5a: 5e0041b4     jsr @h41b4
+ 5d5e: 0b87         adds #2,r7
+ 5d60: 0b87         adds #2,r7
+ 5d62: 0b87         adds #2,r7
+ 5d64: 7906000c     mov.w #h000c,r6
+ 5d68: 6df6         mov.w r6,@-r7
+ 5d6a: 18ee         sub.b r6l,r6l
+ 5d6c: 6df6         mov.w r6,@-r7
+ 5d6e: fe84         mov.b #h84,r6l
+ 5d70: 6df6         mov.w r6,@-r7
+ 5d72: fef3         mov.b #hf3,r6l
+ 5d74: 5e0041b4     jsr @h41b4
+ 5d78: 0b87         adds #2,r7
+ 5d7a: 0b87         adds #2,r7
+ 5d7c: 0b87         adds #2,r7
+ 5d7e: 7906f7b7     mov.w #hf7b7,r6
+ 5d82: 7d607030     bset #3,@r6
+*5d86: 6e7e0005     mov.b @(h0005,r7),r6l
+ 5d8a: ae02         cmp.b #h02,r6l
+ 5d8c: 4634         bne h5dc2
+ 5d8e: 6a0ef7b7     mov.b @hf7b7,r6l
+ 5d92: 733e         btst #3,r6l
+ 5d94: 4716         beq h5dac
+ 5d96: 6a0efa38     mov.b @hfa38,r6l
+ 5d9a: 6efe0002     mov.b r6l,@(h0002,r7)
+ 5d9e: 5e006df6     jsr @h6df6
+ 5da2: 7906f7b7     mov.w #hf7b7,r6
+ 5da6: 7d607230     bclr #3,@r6
+ 5daa: 4016         bra h5dc2
+*5dac: 1966         sub.w r6,r6
+ 5dae: 6df6         mov.w r6,@-r7
+ 5db0: 6df6         mov.w r6,@-r7
+ 5db2: fe84         mov.b #h84,r6l
+ 5db4: 6df6         mov.w r6,@-r7
+ 5db6: fef3         mov.b #hf3,r6l
+ 5db8: 5e0041b4     jsr @h41b4
+ 5dbc: 0b87         adds #2,r7
+ 5dbe: 0b87         adds #2,r7
+ 5dc0: 0b87         adds #2,r7
+*5dc2: 0b87         adds #2,r7
+ 5dc4: 0b87         adds #2,r7
+ 5dc6: 0b87         adds #2,r7
+ 5dc8: 6d75         mov.w @r7+,r5
+ 5dca: 6d74         mov.w @r7+,r4
+ 5dcc: 6d73         mov.w @r7+,r3
+ 5dce: 6d72         mov.w @r7+,r2
+ 5dd0: 6d71         mov.w @r7+,r1
+ 5dd2: 6d70         mov.w @r7+,r0
+ 5dd4: 5470         rts
+
+; ==== sub_5dd6  called from: 4100
+ 5dd6: 6df0         mov.w r0,@-r7
+ 5dd8: 6df1         mov.w r1,@-r7
+ 5dda: 6df2         mov.w r2,@-r7
+ 5ddc: 6df3         mov.w r3,@-r7
+ 5dde: 6df4         mov.w r4,@-r7
+ 5de0: 6df5         mov.w r5,@-r7
+ 5de2: 6df6         mov.w r6,@-r7
+ 5de4: 6e7e0001     mov.b @(h0001,r7),r6l
+ 5de8: 4606         bne h5df0
+ 5dea: 18ee         sub.b r6l,r6l
+ 5dec: 6a8ef7c6     mov.b r6l,@hf7c6
+*5df0: 6e7e0001     mov.b @(h0001,r7),r6l
+ 5df4: ae01         cmp.b #h01,r6l
+ 5df6: 4606         bne h5dfe
+ 5df8: fe01         mov.b #h01,r6l
+ 5dfa: 6a8ef7c6     mov.b r6l,@hf7c6
+*5dfe: 0b87         adds #2,r7
+ 5e00: 6d75         mov.w @r7+,r5
+ 5e02: 6d74         mov.w @r7+,r4
+ 5e04: 6d73         mov.w @r7+,r3
+ 5e06: 6d72         mov.w @r7+,r2
+ 5e08: 6d71         mov.w @r7+,r1
+ 5e0a: 6d70         mov.w @r7+,r0
+ 5e0c: 5470         rts
+
+; ==== sub_5e0e  called from: 
+ 5e0e: 6df0         mov.w r0,@-r7
+ 5e10: 6df1         mov.w r1,@-r7
+ 5e12: 6df2         mov.w r2,@-r7
+ 5e14: 6df3         mov.w r3,@-r7
+ 5e16: 6df4         mov.w r4,@-r7
+ 5e18: 6df5         mov.w r5,@-r7
+ 5e1a: 6df6         mov.w r6,@-r7
+ 5e1c: 6e7e0001     mov.b @(h0001,r7),r6l
+ 5e20: ae04         cmp.b #h04,r6l
+ 5e22: 4616         bne h5e3a
+ 5e24: fe03         mov.b #h03,r6l
+ 5e26: 5e004ca0     jsr @h4ca0
+ 5e2a: 79060b81     mov.w #h0b81,r6
+ 5e2e: 6df6         mov.w r6,@-r7
+ 5e30: 79060800     mov.w #h0800,r6
+ 5e34: 5e002fcc     jsr @h2fcc
+ 5e38: 0b87         adds #2,r7
+*5e3a: 6e7e0001     mov.b @(h0001,r7),r6l
+ 5e3e: ae02         cmp.b #h02,r6l
+ 5e40: 4606         bne h5e48
+ 5e42: 18ee         sub.b r6l,r6l
+ 5e44: 5e004ca0     jsr @h4ca0
+*5e48: 0b87         adds #2,r7
+ 5e4a: 6d75         mov.w @r7+,r5
+ 5e4c: 6d74         mov.w @r7+,r4
+ 5e4e: 6d73         mov.w @r7+,r3
+ 5e50: 6d72         mov.w @r7+,r2
+ 5e52: 6d71         mov.w @r7+,r1
+ 5e54: 6d70         mov.w @r7+,r0
+ 5e56: 5470         rts
+
+; ==== sub_5e58  called from: 8276 7e9e 7e34 6ece 65c6 61bc 5cbc 2526 1e40
+ 5e58: 6df0         mov.w r0,@-r7
+ 5e5a: 6df1         mov.w r1,@-r7
+ 5e5c: 6df2         mov.w r2,@-r7
+ 5e5e: 6df3         mov.w r3,@-r7
+ 5e60: 6df4         mov.w r4,@-r7
+ 5e62: 6df5         mov.w r5,@-r7
+ 5e64: 6df6         mov.w r6,@-r7
+ 5e66: 7906fff4     mov.w #hfff4,r6
+ 5e6a: 0967         add.w r6,r7
+ 5e6c: 18ee         sub.b r6l,r6l
+ 5e6e: 6efe0002     mov.b r6l,@(h0002,r7)
+ 5e72: 6b06fa3e     mov.w @hfa3e,r6
+ 5e76: aec2         cmp.b #hc2,r6l
+ 5e78: b601         subx #h01,r6h
+ 5e7a: 4406         bcc h5e82
+ 5e7c: fe05         mov.b #h05,r6l
+ 5e7e: 6efe0002     mov.b r6l,@(h0002,r7)
+*5e82: 6b06fa3e     mov.w @hfa3e,r6
+ 5e86: ae2c         cmp.b #h2c,r6l
+ 5e88: b601         subx #h01,r6h
+ 5e8a: 4406         bcc h5e92
+ 5e8c: fe09         mov.b #h09,r6l
+ 5e8e: 6efe0002     mov.b r6l,@(h0002,r7)
+*5e92: 6b06fa3e     mov.w @hfa3e,r6
+ 5e96: aeb4         cmp.b #hb4,r6l
+ 5e98: b600         subx #h00,r6h
+ 5e9a: 4406         bcc h5ea2
+ 5e9c: fe0e         mov.b #h0e,r6l
+ 5e9e: 6efe0002     mov.b r6l,@(h0002,r7)
+*5ea2: 6b06fa3e     mov.w @hfa3e,r6
+ 5ea6: ae6e         cmp.b #h6e,r6l
+ 5ea8: b600         subx #h00,r6h
+ 5eaa: 4406         bcc h5eb2
+ 5eac: fe12         mov.b #h12,r6l
+ 5eae: 6efe0002     mov.b r6l,@(h0002,r7)
+*5eb2: 6a0ef7b0     mov.b @hf7b0,r6l
+ 5eb6: 6e7d0002     mov.b @(h0002,r7),r5l
+ 5eba: 1cde         cmp.b r5l,r6l
+ 5ebc: 4410         bcc h5ece
+ 5ebe: 0cde         mov.b r5l,r6l
+ 5ec0: 6a8ef7b0     mov.b r6l,@hf7b0
+ 5ec4: 1855         sub.b r5h,r5h
+ 5ec6: c58d         or #h8d,r5h
+ 5ec8: 0d56         mov.w r5,r6
+ 5eca: 5e0011c2     jsr @h11c2
+*5ece: 6a0ef7b0     mov.b @hf7b0,r6l
+ 5ed2: 0ced         mov.b r6l,r5l
+ 5ed4: 128d         rotl r5l
+ 5ed6: 128d         rotl r5l
+ 5ed8: 128d         rotl r5l
+ 5eda: ed07         and #h07,r5l
+ 5edc: 6efe0002     mov.b r6l,@(h0002,r7)
+ 5ee0: ee1f         and #h1f,r6l
+ 5ee2: 0cec         mov.b r6l,r4l
+ 5ee4: 1844         sub.b r4h,r4h
+ 5ee6: 6e4e94de     mov.b @(h94de,r4),r6l
+ 5eea: 6efe0002     mov.b r6l,@(h0002,r7)
+ 5eee: 68fd         mov.b r5l,@r7
+ 5ef0: 6efd0001     mov.b r5l,@(h0001,r7)
+ 5ef4: 18ee         sub.b r6l,r6l
+ 5ef6: 6efe000a     mov.b r6l,@(h000a,r7)
+*5efa: 6e7e000a     mov.b @(h000a,r7),r6l
+ 5efe: 4704         beq h5f04
+ 5f00: 5a005f9e     jmp @h5f9e
+*5f04: 6e7e0002     mov.b @(h0002,r7),r6l
+ 5f08: 1866         sub.b r6h,r6h
+ 5f0a: 0d65         mov.w r6,r5
+ 5f0c: 7906d800     mov.w #hd800,r6
+ 5f10: 5e000266     jsr @h0266
+ 5f14: 6ff60004     mov.w r6,@(h0004,r7)
+ 5f18: 6e7e0001     mov.b @(h0001,r7),r6l
+ 5f1c: 687d         mov.b @r7,r5l
+ 5f1e: 1cde         cmp.b r5l,r6l
+ 5f20: 4410         bcc h5f32
+ 5f22: 6f760004     mov.w @(h0004,r7),r6
+ 5f26: 7905000a     mov.w #h000a,r5
+ 5f2a: 5e000266     jsr @h0266
+ 5f2e: 6ff60004     mov.w r6,@(h0004,r7)
+*5f32: 6e7e0001     mov.b @(h0001,r7),r6l
+ 5f36: 687d         mov.b @r7,r5l
+ 5f38: 1cde         cmp.b r5l,r6l
+ 5f3a: 4310         bls h5f4c
+ 5f3c: 6f760004     mov.w @(h0004,r7),r6
+ 5f40: 7905000a     mov.w #h000a,r5
+ 5f44: 5e0001d8     jsr @h01d8
+ 5f48: 6ff60004     mov.w r6,@(h0004,r7)
+*5f4c: 687e         mov.b @r7,r6l
+ 5f4e: ae04         cmp.b #h04,r6l
+ 5f50: 4610         bne h5f62
+ 5f52: 6f760004     mov.w @(h0004,r7),r6
+ 5f56: 7905000a     mov.w #h000a,r5
+ 5f5a: 5e000266     jsr @h0266
+ 5f5e: 6ff60004     mov.w r6,@(h0004,r7)
+*5f62: 6f760004     mov.w @(h0004,r7),r6
+ 5f66: ae99         cmp.b #h99,r6l
+ 5f68: b601         subx #h01,r6h
+ 5f6a: 441e         bcc h5f8a
+ 5f6c: 6e7e0001     mov.b @(h0001,r7),r6l
+ 5f70: ae03         cmp.b #h03,r6l
+ 5f72: 4408         bcc h5f7c
+ 5f74: 0a0e         inc r6l
+ 5f76: 6efe0001     mov.b r6l,@(h0001,r7)
+ 5f7a: 400c         bra h5f88
+*5f7c: fe03         mov.b #h03,r6l
+ 5f7e: 6efe0001     mov.b r6l,@(h0001,r7)
+ 5f82: fe01         mov.b #h01,r6l
+ 5f84: 6efe000a     mov.b r6l,@(h000a,r7)
+*5f88: 4010         bra h5f9a
+*5f8a: 6f760004     mov.w @(h0004,r7),r6
+ 5f8e: aeff         cmp.b #hff,r6l
+ 5f90: b60f         subx #h0f,r6h
+ 5f92: 4406         bcc h5f9a
+ 5f94: fe01         mov.b #h01,r6l
+ 5f96: 6efe000a     mov.b r6l,@(h000a,r7)
+*5f9a: 5a005efa     jmp @h5efa
+*5f9e: 6a0ef872     mov.b @hf872,r6l
+ 5fa2: 1866         sub.b r6h,r6h
+ 5fa4: 0966         add.w r6,r6
+ 5fa6: 6f66956c     mov.w @(h956c,r6),r6
+ 5faa: 1955         sub.w r5,r5
+ 5fac: 1933         sub.w r3,r3
+ 5fae: 7904079e     mov.w #h079e,r4
+ 5fb2: 5e0002a6     jsr @h02a6
+ 5fb6: 1933         sub.w r3,r3
+ 5fb8: 790403e8     mov.w #h03e8,r4
+ 5fbc: 5e0003ae     jsr @h03ae
+ 5fc0: 0d65         mov.w r6,r5
+ 5fc2: 6ff60008     mov.w r6,@(h0008,r7)
+ 5fc6: 1944         sub.w r4,r4
+ 5fc8: 0d45         mov.w r4,r5
+ 5fca: 5e0007d0     jsr @h07d0
+ 5fce: 6b03f868     mov.w @hf868,r3
+ 5fd2: 6b04f86a     mov.w @hf86a,r4
+ 5fd6: 5e000456     jsr @h0456
+ 5fda: 5e000758     jsr @h0758
+ 5fde: 6ff60006     mov.w r6,@(h0006,r7)
+ 5fe2: aeff         cmp.b #hff,r6l
+ 5fe4: b60f         subx #h0f,r6h
+ 5fe6: 431a         bls h6002
+ 5fe8: 6e7e0001     mov.b @(h0001,r7),r6l
+ 5fec: 1a0e         dec r6l
+ 5fee: 6efe0001     mov.b r6l,@(h0001,r7)
+ 5ff2: 6f760006     mov.w @(h0006,r7),r6
+ 5ff6: 7905000a     mov.w #h000a,r5
+ 5ffa: 5e000266     jsr @h0266
+ 5ffe: 6ff60006     mov.w r6,@(h0006,r7)
+*6002: 6f760006     mov.w @(h0006,r7),r6
+ 6006: aec0         cmp.b #hc0,r6l
+ 6008: b600         subx #h00,r6h
+ 600a: 441e         bcc h602a
+ 600c: 6e7e0001     mov.b @(h0001,r7),r6l
+ 6010: ae03         cmp.b #h03,r6l
+ 6012: 4416         bcc h602a
+ 6014: 0a0e         inc r6l
+ 6016: 6efe0001     mov.b r6l,@(h0001,r7)
+ 601a: 6f760006     mov.w @(h0006,r7),r6
+ 601e: 7905000a     mov.w #h000a,r5
+ 6022: 5e0001d8     jsr @h01d8
+ 6026: 6ff60006     mov.w r6,@(h0006,r7)
+*602a: 6f760004     mov.w @(h0004,r7),r6
+ 602e: 1955         sub.w r5,r5
+ 6030: 6f740006     mov.w @(h0006,r7),r4
+ 6034: 1933         sub.w r3,r3
+ 6036: 5e0002a6     jsr @h02a6
+ 603a: aedb         cmp.b #hdb,r6l
+ 603c: b606         subx #h06,r6h
+ 603e: bd8d         subx #h8d,r5l
+ 6040: b500         subx #h00,r5h
+ 6042: 431a         bls h605e
+ 6044: 6e7e0001     mov.b @(h0001,r7),r6l
+ 6048: 1a0e         dec r6l
+ 604a: 6efe0001     mov.b r6l,@(h0001,r7)
+ 604e: 6f760004     mov.w @(h0004,r7),r6
+ 6052: 7905000a     mov.w #h000a,r5
+ 6056: 5e000266     jsr @h0266
+ 605a: 6ff60004     mov.w r6,@(h0004,r7)
+*605e: 6e7e0001     mov.b @(h0001,r7),r6l
+ 6062: 8e01         add.b #h01,r6l
+ 6064: ee03         and #h03,r6l
+ 6066: 6a0dfa3c     mov.b @hfa3c,r5l
+ 606a: 6efe0001     mov.b r6l,@(h0001,r7)
+ 606e: 1ced         cmp.b r6l,r5l
+ 6070: 4730         beq h60a2
+ 6072: 1966         sub.w r6,r6
+ 6074: 6df6         mov.w r6,@-r7
+ 6076: fe60         mov.b #h60,r6l
+ 6078: 6df6         mov.w r6,@-r7
+ 607a: fe40         mov.b #h40,r6l
+ 607c: 6df6         mov.w r6,@-r7
+ 607e: fef1         mov.b #hf1,r6l
+ 6080: 5e0041b4     jsr @h41b4
+ 6084: 0b87         adds #2,r7
+ 6086: 0b87         adds #2,r7
+ 6088: 0b87         adds #2,r7
+ 608a: 1966         sub.w r6,r6
+ 608c: 6df6         mov.w r6,@-r7
+ 608e: fe60         mov.b #h60,r6l
+ 6090: 6df6         mov.w r6,@-r7
+ 6092: fe41         mov.b #h41,r6l
+ 6094: 6df6         mov.w r6,@-r7
+ 6096: fef1         mov.b #hf1,r6l
+ 6098: 5e0041b4     jsr @h41b4
+ 609c: 0b87         adds #2,r7
+ 609e: 0b87         adds #2,r7
+ 60a0: 0b87         adds #2,r7
+*60a2: 6e7e0001     mov.b @(h0001,r7),r6l
+ 60a6: 0ced         mov.b r6l,r5l
+ 60a8: 6a8efa3c     mov.b r6l,@hfa3c
+ 60ac: 1855         sub.b r5h,r5h
+ 60ae: 6df5         mov.w r5,@-r7
+ 60b0: 18ee         sub.b r6l,r6l
+ 60b2: 6df6         mov.w r6,@-r7
+ 60b4: fe50         mov.b #h50,r6l
+ 60b6: 6df6         mov.w r6,@-r7
+ 60b8: fef1         mov.b #hf1,r6l
+ 60ba: 5e0041b4     jsr @h41b4
+ 60be: 0b87         adds #2,r7
+ 60c0: 0b87         adds #2,r7
+ 60c2: 0b87         adds #2,r7
+ 60c4: 6f760004     mov.w @(h0004,r7),r6
+ 60c8: 6df6         mov.w r6,@-r7
+ 60ca: fe60         mov.b #h60,r6l
+ 60cc: 6df6         mov.w r6,@-r7
+ 60ce: fe40         mov.b #h40,r6l
+ 60d0: 6df6         mov.w r6,@-r7
+ 60d2: fef1         mov.b #hf1,r6l
+ 60d4: 5e0041b4     jsr @h41b4
+ 60d8: 0b87         adds #2,r7
+ 60da: 0b87         adds #2,r7
+ 60dc: 0b87         adds #2,r7
+ 60de: 6f760004     mov.w @(h0004,r7),r6
+ 60e2: 6df6         mov.w r6,@-r7
+ 60e4: fe60         mov.b #h60,r6l
+ 60e6: 6df6         mov.w r6,@-r7
+ 60e8: fe41         mov.b #h41,r6l
+ 60ea: 6df6         mov.w r6,@-r7
+ 60ec: fef1         mov.b #hf1,r6l
+ 60ee: 5e0041b4     jsr @h41b4
+ 60f2: 0b87         adds #2,r7
+ 60f4: 0b87         adds #2,r7
+ 60f6: 0b87         adds #2,r7
+ 60f8: 6f760006     mov.w @(h0006,r7),r6
+ 60fc: 6df6         mov.w r6,@-r7
+ 60fe: fea0         mov.b #ha0,r6l
+ 6100: 6df6         mov.w r6,@-r7
+ 6102: fe94         mov.b #h94,r6l
+ 6104: 6df6         mov.w r6,@-r7
+ 6106: fef3         mov.b #hf3,r6l
+ 6108: 5e0041b4     jsr @h41b4
+ 610c: 0b87         adds #2,r7
+ 610e: 0b87         adds #2,r7
+ 6110: 0b87         adds #2,r7
+ 6112: 6f760006     mov.w @(h0006,r7),r6
+ 6116: 6df6         mov.w r6,@-r7
+ 6118: fea0         mov.b #ha0,r6l
+ 611a: 6df6         mov.w r6,@-r7
+ 611c: fe95         mov.b #h95,r6l
+ 611e: 6df6         mov.w r6,@-r7
+ 6120: fef3         mov.b #hf3,r6l
+ 6122: 5e0041b4     jsr @h41b4
+ 6126: 0b87         adds #2,r7
+ 6128: 0b87         adds #2,r7
+ 612a: 0b87         adds #2,r7
+ 612c: 7906000c     mov.w #h000c,r6
+ 6130: 0967         add.w r6,r7
+ 6132: 6d76         mov.w @r7+,r6
+ 6134: 6d75         mov.w @r7+,r5
+ 6136: 6d74         mov.w @r7+,r4
+ 6138: 6d73         mov.w @r7+,r3
+ 613a: 6d72         mov.w @r7+,r2
+ 613c: 6d71         mov.w @r7+,r1
+ 613e: 6d70         mov.w @r7+,r0
+ 6140: 5470         rts
+
+; ==== sub_6142  called from: 5898
+ 6142: 6df0         mov.w r0,@-r7
+ 6144: 6df1         mov.w r1,@-r7
+ 6146: 6df2         mov.w r2,@-r7
+ 6148: 6df3         mov.w r3,@-r7
+ 614a: 6df4         mov.w r4,@-r7
+ 614c: 6df5         mov.w r5,@-r7
+ 614e: 6df6         mov.w r6,@-r7
+ 6150: 7906fff4     mov.w #hfff4,r6
+ 6154: 0967         add.w r6,r7
+ 6156: 6f76000c     mov.w @(h000c,r7),r6
+ 615a: ee00         and #h00,r6l
+ 615c: e6ff         and #hff,r6h
+ 615e: ae00         cmp.b #h00,r6l
+ 6160: b60d         subx #h0d,r6h
+ 6162: 4612         bne h6176
+ 6164: 6e7e000d     mov.b @(h000d,r7),r6l
+ 6168: 6a8ef7b0     mov.b r6l,@hf7b0
+ 616c: ae87         cmp.b #h87,r6l
+ 616e: 4306         bls h6176
+ 6170: fe87         mov.b #h87,r6l
+ 6172: 6a8ef7b0     mov.b r6l,@hf7b0
+*6176: 6f76000c     mov.w @(h000c,r7),r6
+ 617a: ee00         and #h00,r6l
+ 617c: e6ff         and #hff,r6h
+ 617e: ae00         cmp.b #h00,r6l
+ 6180: b62d         subx #h2d,r6h
+ 6182: 4638         bne h61bc
+ 6184: 6e7e000d     mov.b @(h000d,r7),r6l
+ 6188: 0ced         mov.b r6l,r5l
+ 618a: 68fe         mov.b r6l,@r7
+ 618c: 777d         bld #7,r5l
+ 618e: 1e55         subx r5h,r5h
+ 6190: 6a0ef7b0     mov.b @hf7b0,r6l
+ 6194: 08ed         add.b r6l,r5l
+ 6196: 9500         addx #h00,r5h
+ 6198: 6ff50002     mov.w r5,@(h0002,r7)
+ 619c: 0d55         mov.w r5,r5
+ 619e: 4c06         bge h61a6
+ 61a0: 1966         sub.w r6,r6
+ 61a2: 6ff60002     mov.w r6,@(h0002,r7)
+*61a6: 6f760002     mov.w @(h0002,r7),r6
+ 61aa: ae87         cmp.b #h87,r6l
+ 61ac: b600         subx #h00,r6h
+ 61ae: 4f08         ble h61b8
+ 61b0: 79060087     mov.w #h0087,r6
+ 61b4: 6ff60002     mov.w r6,@(h0002,r7)
+*61b8: 6a8ef7b0     mov.b r6l,@hf7b0
+*61bc: 5e005e58     jsr @h5e58
+ 61c0: 5e0062e0     jsr @h62e0
+ 61c4: 5e0070ec     jsr @h70ec
+ 61c8: 6a0ef7bc     mov.b @hf7bc,r6l
+ 61cc: ae01         cmp.b #h01,r6l
+ 61ce: 4616         bne h61e6
+ 61d0: 6a0ef7bb     mov.b @hf7bb,r6l
+ 61d4: 1866         sub.b r6h,r6h
+ 61d6: 6df6         mov.w r6,@-r7
+ 61d8: 0ced         mov.b r6l,r5l
+ 61da: 1855         sub.b r5h,r5h
+ 61dc: c50c         or #h0c,r5h
+ 61de: 0d56         mov.w r5,r6
+ 61e0: 5e003c0e     jsr @h3c0e
+ 61e4: 0b87         adds #2,r7
+*61e6: 6a0ef7bc     mov.b @hf7bc,r6l
+ 61ea: ae02         cmp.b #h02,r6l
+ 61ec: 4704         beq h61f2
+ 61ee: 5a0062c0     jmp @h62c0
+*61f2: 6a0ef872     mov.b @hf872,r6l
+ 61f6: 1866         sub.b r6h,r6h
+ 61f8: 0966         add.w r6,r6
+ 61fa: 6f6594fe     mov.w @(h94fe,r6),r5
+ 61fe: 6ff50004     mov.w r5,@(h0004,r7)
+ 6202: 6a0ef7b0     mov.b @hf7b0,r6l
+ 6206: ae4e         cmp.b #h4e,r6l
+ 6208: 4204         bhi h620e
+ 620a: 5a0062a6     jmp @h62a6
+*620e: 0ced         mov.b r6l,r5l
+ 6210: 128d         rotl r5l
+ 6212: 128d         rotl r5l
+ 6214: 128d         rotl r5l
+ 6216: ed07         and #h07,r5l
+ 6218: ee1f         and #h1f,r6l
+ 621a: 0cec         mov.b r6l,r4l
+ 621c: 1844         sub.b r4h,r4h
+ 621e: 6e4e94de     mov.b @(h94de,r4),r6l
+ 6222: 6f740004     mov.w @(h0004,r7),r4
+ 6226: 1933         sub.w r3,r3
+ 6228: 6efd0006     mov.b r5l,@(h0006,r7)
+ 622c: 0d35         mov.w r3,r5
+ 622e: 6efe0007     mov.b r6l,@(h0007,r7)
+ 6232: 0d46         mov.w r4,r6
+ 6234: 79040032     mov.w #h0032,r4
+ 6238: 5e0002a6     jsr @h02a6
+ 623c: 6e7c0007     mov.b @(h0007,r7),r4l
+ 6240: 1844         sub.b r4h,r4h
+ 6242: 1933         sub.w r3,r3
+ 6244: 5e0003ae     jsr @h03ae
+ 6248: 6ff60004     mov.w r6,@(h0004,r7)
+ 624c: 6e7e0006     mov.b @(h0006,r7),r6l
+ 6250: 8efe         add.b #hfe,r6l
+ 6252: 6efe0006     mov.b r6l,@(h0006,r7)
+ 6256: 79060001     mov.w #h0001,r6
+ 625a: 6ff6000a     mov.w r6,@(h000a,r7)
+ 625e: 1955         sub.w r5,r5
+ 6260: 6ff50008     mov.w r5,@(h0008,r7)
+*6264: 6e7e0006     mov.b @(h0006,r7),r6l
+ 6268: 4726         beq h6290
+ 626a: 6f750008     mov.w @(h0008,r7),r5
+ 626e: 6f76000a     mov.w @(h000a,r7),r6
+ 6272: 1933         sub.w r3,r3
+ 6274: 7904000a     mov.w #h000a,r4
+ 6278: 5e0002a6     jsr @h02a6
+ 627c: 6ff6000a     mov.w r6,@(h000a,r7)
+ 6280: 6ff50008     mov.w r5,@(h0008,r7)
+ 6284: 6e7e0006     mov.b @(h0006,r7),r6l
+ 6288: 1a0e         dec r6l
+ 628a: 6efe0006     mov.b r6l,@(h0006,r7)
+ 628e: 40d4         bra h6264
+*6290: 6f760004     mov.w @(h0004,r7),r6
+ 6294: 1955         sub.w r5,r5
+ 6296: 6f730008     mov.w @(h0008,r7),r3
+ 629a: 6f74000a     mov.w @(h000a,r7),r4
+ 629e: 5e0003ae     jsr @h03ae
+ 62a2: 6ff60004     mov.w r6,@(h0004,r7)
+*62a6: 6f760004     mov.w @(h0004,r7),r6
+ 62aa: 6df6         mov.w r6,@-r7
+ 62ac: fe28         mov.b #h28,r6l
+ 62ae: 6df6         mov.w r6,@-r7
+ 62b0: fe09         mov.b #h09,r6l
+ 62b2: 6df6         mov.w r6,@-r7
+ 62b4: fef0         mov.b #hf0,r6l
+ 62b6: 5e0041b4     jsr @h41b4
+ 62ba: 0b87         adds #2,r7
+ 62bc: 0b87         adds #2,r7
+ 62be: 0b87         adds #2,r7
+*62c0: 6a0ef7b0     mov.b @hf7b0,r6l
+ 62c4: 1866         sub.b r6h,r6h
+ 62c6: c68d         or #h8d,r6h
+ 62c8: 5e0011c2     jsr @h11c2
+ 62cc: 7906000e     mov.w #h000e,r6
+ 62d0: 0967         add.w r6,r7
+ 62d2: 6d75         mov.w @r7+,r5
+ 62d4: 6d74         mov.w @r7+,r4
+ 62d6: 6d73         mov.w @r7+,r3
+ 62d8: 6d72         mov.w @r7+,r2
+ 62da: 6d71         mov.w @r7+,r1
+ 62dc: 6d70         mov.w @r7+,r0
+ 62de: 5470         rts
+
+; ==== sub_62e0  called from: 871a 827a 7ea2 7e38 6ed2 6660 65ca 61c0 5cc0 252a 1e44
+ 62e0: 6df0         mov.w r0,@-r7
+ 62e2: 6df1         mov.w r1,@-r7
+ 62e4: 6df2         mov.w r2,@-r7
+ 62e6: 6df3         mov.w r3,@-r7
+ 62e8: 6df4         mov.w r4,@-r7
+ 62ea: 6df5         mov.w r5,@-r7
+ 62ec: 6df6         mov.w r6,@-r7
+ 62ee: 1b87         subs #2,r7
+ 62f0: 1b87         subs #2,r7
+ 62f2: 1b87         subs #2,r7
+ 62f4: 6a0efa3c     mov.b @hfa3c,r6l
+ 62f8: ee0f         and #h0f,r6l
+ 62fa: 68fe         mov.b r6l,@r7
+ 62fc: 0cee         mov.b r6l,r6l
+ 62fe: 4604         bne h6304
+ 6300: fe04         mov.b #h04,r6l
+ 6302: 68fe         mov.b r6l,@r7
+*6304: 687e         mov.b @r7,r6l
+ 6306: 1a0e         dec r6l
+ 6308: 68fe         mov.b r6l,@r7
+ 630a: ae04         cmp.b #h04,r6l
+ 630c: 4476         bcc h6384
+ 630e: 1866         sub.b r6h,r6h
+ 6310: 6e6efa28     mov.b @(hfa28,r6),r6l
+ 6314: 6df6         mov.w r6,@-r7
+ 6316: 18ee         sub.b r6l,r6l
+ 6318: 6df6         mov.w r6,@-r7
+ 631a: fe58         mov.b #h58,r6l
+ 631c: 6df6         mov.w r6,@-r7
+ 631e: fef1         mov.b #hf1,r6l
+ 6320: 5e0041b4     jsr @h41b4
+ 6324: 0b87         adds #2,r7
+ 6326: 0b87         adds #2,r7
+ 6328: 0b87         adds #2,r7
+ 632a: 687e         mov.b @r7,r6l
+ 632c: 1866         sub.b r6h,r6h
+ 632e: 6e6efa2c     mov.b @(hfa2c,r6),r6l
+ 6332: 6df6         mov.w r6,@-r7
+ 6334: 18ee         sub.b r6l,r6l
+ 6336: 6df6         mov.w r6,@-r7
+ 6338: fe59         mov.b #h59,r6l
+ 633a: 6df6         mov.w r6,@-r7
+ 633c: fef1         mov.b #hf1,r6l
+ 633e: 5e0041b4     jsr @h41b4
+ 6342: 0b87         adds #2,r7
+ 6344: 0b87         adds #2,r7
+ 6346: 0b87         adds #2,r7
+ 6348: 687e         mov.b @r7,r6l
+ 634a: 1866         sub.b r6h,r6h
+ 634c: 6e6efa30     mov.b @(hfa30,r6),r6l
+ 6350: 6df6         mov.w r6,@-r7
+ 6352: 18ee         sub.b r6l,r6l
+ 6354: 6df6         mov.w r6,@-r7
+ 6356: fe54         mov.b #h54,r6l
+ 6358: 6df6         mov.w r6,@-r7
+ 635a: fef1         mov.b #hf1,r6l
+ 635c: 5e0041b4     jsr @h41b4
+ 6360: 0b87         adds #2,r7
+ 6362: 0b87         adds #2,r7
+ 6364: 0b87         adds #2,r7
+ 6366: 687e         mov.b @r7,r6l
+ 6368: 1866         sub.b r6h,r6h
+ 636a: 6e6efa34     mov.b @(hfa34,r6),r6l
+ 636e: 6df6         mov.w r6,@-r7
+ 6370: 18ee         sub.b r6l,r6l
+ 6372: 6df6         mov.w r6,@-r7
+ 6374: fe55         mov.b #h55,r6l
+ 6376: 6df6         mov.w r6,@-r7
+ 6378: fef1         mov.b #hf1,r6l
+ 637a: 5e0041b4     jsr @h41b4
+ 637e: 0b87         adds #2,r7
+ 6380: 0b87         adds #2,r7
+ 6382: 0b87         adds #2,r7
+*6384: 0b87         adds #2,r7
+ 6386: 0b87         adds #2,r7
+ 6388: 0b87         adds #2,r7
+ 638a: 6d76         mov.w @r7+,r6
+ 638c: 6d75         mov.w @r7+,r5
+ 638e: 6d74         mov.w @r7+,r4
+ 6390: 6d73         mov.w @r7+,r3
+ 6392: 6d72         mov.w @r7+,r2
+ 6394: 6d71         mov.w @r7+,r1
+ 6396: 6d70         mov.w @r7+,r0
+ 6398: 5470         rts
+
+; ==== sub_639a  called from: 5772 57b2
+ 639a: 6df0         mov.w r0,@-r7
+ 639c: 6df1         mov.w r1,@-r7
+ 639e: 6df2         mov.w r2,@-r7
+ 63a0: 6df3         mov.w r3,@-r7
+ 63a2: 6df4         mov.w r4,@-r7
+ 63a4: 6df5         mov.w r5,@-r7
+ 63a6: 6df6         mov.w r6,@-r7
+ 63a8: 7906fff2     mov.w #hfff2,r6
+ 63ac: 0967         add.w r6,r7
+ 63ae: 7fbb7040     bset #4,@P6DR
+ 63b2: 6f76000e     mov.w @(h000e,r7),r6
+ 63b6: ee00         and #h00,r6l
+ 63b8: e6ff         and #hff,r6h
+ 63ba: ae00         cmp.b #h00,r6l
+ 63bc: b629         subx #h29,r6h
+ 63be: 4704         beq h63c4
+ 63c0: 5a00664a     jmp @h664a
+*63c4: 6a0ef7b0     mov.b @hf7b0,r6l
+ 63c8: ae4e         cmp.b #h4e,r6l
+ 63ca: 430e         bls h63da
+ 63cc: 79060001     mov.w #h0001,r6
+ 63d0: 69f6         mov.w r6,@r7
+ 63d2: 790600c8     mov.w #h00c8,r6
+ 63d6: 6ff60002     mov.w r6,@(h0002,r7)
+*63da: 6a0ef7b0     mov.b @hf7b0,r6l
+ 63de: ae4e         cmp.b #h4e,r6l
+ 63e0: 420e         bhi h63f0
+ 63e2: 7906012c     mov.w #h012c,r6
+ 63e6: 6ff60002     mov.w r6,@(h0002,r7)
+ 63ea: 79060002     mov.w #h0002,r6
+ 63ee: 69f6         mov.w r6,@r7
+*63f0: 6a0ef7b0     mov.b @hf7b0,r6l
+ 63f4: ae46         cmp.b #h46,r6l
+ 63f6: 420e         bhi h6406
+ 63f8: 79060002     mov.w #h0002,r6
+ 63fc: 69f6         mov.w r6,@r7
+ 63fe: 79060190     mov.w #h0190,r6
+ 6402: 6ff60002     mov.w r6,@(h0002,r7)
+*6406: 6a0ef7b0     mov.b @hf7b0,r6l
+ 640a: ae3e         cmp.b #h3e,r6l
+ 640c: 420e         bhi h641c
+ 640e: 79060003     mov.w #h0003,r6
+ 6412: 69f6         mov.w r6,@r7
+ 6414: 79060258     mov.w #h0258,r6
+ 6418: 6ff60002     mov.w r6,@(h0002,r7)
+*641c: 6a0ef7b0     mov.b @hf7b0,r6l
+ 6420: ae37         cmp.b #h37,r6l
+ 6422: 420e         bhi h6432
+ 6424: 79060004     mov.w #h0004,r6
+ 6428: 69f6         mov.w r6,@r7
+ 642a: 79060320     mov.w #h0320,r6
+ 642e: 6ff60002     mov.w r6,@(h0002,r7)
+*6432: 6a0ef7b0     mov.b @hf7b0,r6l
+ 6436: ae2e         cmp.b #h2e,r6l
+ 6438: 420e         bhi h6448
+ 643a: 79060006     mov.w #h0006,r6
+ 643e: 69f6         mov.w r6,@r7
+ 6440: 790604b0     mov.w #h04b0,r6
+ 6444: 6ff60002     mov.w r6,@(h0002,r7)
+*6448: 6a0ef7b0     mov.b @hf7b0,r6l
+ 644c: ae26         cmp.b #h26,r6l
+ 644e: 420e         bhi h645e
+ 6450: 7906000a     mov.w #h000a,r6
+ 6454: 69f6         mov.w r6,@r7
+ 6456: 790607d0     mov.w #h07d0,r6
+ 645a: 6ff60002     mov.w r6,@(h0002,r7)
+*645e: 6a0ef7b0     mov.b @hf7b0,r6l
+ 6462: ae1e         cmp.b #h1e,r6l
+ 6464: 420e         bhi h6474
+ 6466: 7906000f     mov.w #h000f,r6
+ 646a: 69f6         mov.w r6,@r7
+ 646c: 79060bb8     mov.w #h0bb8,r6
+ 6470: 6ff60002     mov.w r6,@(h0002,r7)
+*6474: 6a0ef7b0     mov.b @hf7b0,r6l
+ 6478: ae17         cmp.b #h17,r6l
+ 647a: 4220         bhi h649c
+ 647c: 6f76000e     mov.w @(h000e,r7),r6
+ 6480: ae01         cmp.b #h01,r6l
+ 6482: b629         subx #h29,r6h
+ 6484: 4610         bne h6496
+ 6486: 79062900     mov.w #h2900,r6
+ 648a: 6ff6000e     mov.w r6,@(h000e,r7)
+ 648e: 79060001     mov.w #h0001,r6
+ 6492: 69f6         mov.w r6,@r7
+ 6494: 4006         bra h649c
+*6496: 79060014     mov.w #h0014,r6
+ 649a: 69f6         mov.w r6,@r7
+*649c: 6f76000e     mov.w @(h000e,r7),r6
+ 64a0: ae10         cmp.b #h10,r6l
+ 64a2: b629         subx #h29,r6h
+ 64a4: 470a         beq h64b0
+ 64a6: 6f76000e     mov.w @(h000e,r7),r6
+ 64aa: ae11         cmp.b #h11,r6l
+ 64ac: b629         subx #h29,r6h
+ 64ae: 4620         bne h64d0
+*64b0: 6f76001e     mov.w @(h001e,r7),r6
+ 64b4: 6ff60008     mov.w r6,@(h0008,r7)
+ 64b8: 79060001     mov.w #h0001,r6
+ 64bc: 69f6         mov.w r6,@r7
+ 64be: 6ff60002     mov.w r6,@(h0002,r7)
+ 64c2: 6f76000e     mov.w @(h000e,r7),r6
+ 64c6: ee0f         and #h0f,r6l
+ 64c8: e6ff         and #hff,r6h
+ 64ca: 6ff6000e     mov.w r6,@(h000e,r7)
+ 64ce: 4012         bra h64e2
+*64d0: 6e7e001f     mov.b @(h001f,r7),r6l
+ 64d4: 0ced         mov.b r6l,r5l
+ 64d6: 6efe0004     mov.b r6l,@(h0004,r7)
+ 64da: 777d         bld #7,r5l
+ 64dc: 1e55         subx r5h,r5h
+ 64de: 6ff50008     mov.w r5,@(h0008,r7)
+*64e2: 6f76000e     mov.w @(h000e,r7),r6
+ 64e6: ae00         cmp.b #h00,r6l
+ 64e8: b629         subx #h29,r6h
+ 64ea: 4614         bne h6500
+ 64ec: 6976         mov.w @r7,r6
+ 64ee: 6f750008     mov.w @(h0008,r7),r5
+ 64f2: 5e0001d8     jsr @h01d8
+ 64f6: 6b05f780     mov.w @hf780,r5
+ 64fa: 0956         add.w r5,r6
+ 64fc: 6b86f780     mov.w r6,@hf780
+*6500: 6f76000e     mov.w @(h000e,r7),r6
+ 6504: ae01         cmp.b #h01,r6l
+ 6506: b629         subx #h29,r6h
+ 6508: 4704         beq h650e
+ 650a: 5a006594     jmp @h6594
+*650e: 6f760002     mov.w @(h0002,r7),r6
+ 6512: 1955         sub.w r5,r5
+ 6514: 6f740008     mov.w @(h0008,r7),r4
+ 6518: 7774         bld #7,r4h
+ 651a: 1ebb         subx r3l,r3l
+ 651c: 1e33         subx r3h,r3h
+ 651e: 5e0002a6     jsr @h02a6
+ 6522: 6ff6000c     mov.w r6,@(h000c,r7)
+ 6526: 6ff5000a     mov.w r5,@(h000a,r7)
+ 652a: 1933         sub.w r3,r3
+ 652c: 79040fff     mov.w #h0fff,r4
+ 6530: 5e000316     jsr @h0316
+ 6534: 6b05f780     mov.w @hf780,r5
+ 6538: 0965         add.w r6,r5
+ 653a: 6b85f780     mov.w r5,@hf780
+ 653e: 6f75000a     mov.w @(h000a,r7),r5
+ 6542: 6f76000c     mov.w @(h000c,r7),r6
+ 6546: 1933         sub.w r3,r3
+ 6548: 79040fff     mov.w #h0fff,r4
+ 654c: 5e000344     jsr @h0344
+ 6550: 6b05f782     mov.w @hf782,r5
+ 6554: 0965         add.w r6,r5
+ 6556: 6ff50006     mov.w r5,@(h0006,r7)
+ 655a: 6b85f782     mov.w r5,@hf782
+ 655e: 0d56         mov.w r5,r6
+ 6560: 0d66         mov.w r6,r6
+ 6562: 4c14         bge h6578
+ 6564: 0d56         mov.w r5,r6
+ 6566: 8eff         add.b #hff,r6l
+ 6568: 960f         addx #h0f,r6h
+ 656a: 6b86f782     mov.w r6,@hf782
+ 656e: 6b06f780     mov.w @hf780,r6
+ 6572: 1b06         subs #1,r6
+ 6574: 6b86f780     mov.w r6,@hf780
+*6578: 0d56         mov.w r5,r6
+ 657a: aeff         cmp.b #hff,r6l
+ 657c: b60f         subx #h0f,r6h
+ 657e: 4f14         ble h6594
+ 6580: 0d56         mov.w r5,r6
+ 6582: 8e01         add.b #h01,r6l
+ 6584: 96f0         addx #hf0,r6h
+ 6586: 6b86f782     mov.w r6,@hf782
+ 658a: 6b06f780     mov.w @hf780,r6
+ 658e: 0b06         adds #1,r6
+ 6590: 6b86f780     mov.w r6,@hf780
+*6594: 6b06f780     mov.w @hf780,r6
+ 6598: aeff         cmp.b #hff,r6l
+ 659a: b60f         subx #h0f,r6h
+ 659c: 430c         bls h65aa
+ 659e: 79060fff     mov.w #h0fff,r6
+ 65a2: 6b86f780     mov.w r6,@hf780
+ 65a6: 6b86f782     mov.w r6,@hf782
+*65aa: 6b06f780     mov.w @hf780,r6
+ 65ae: ae66         cmp.b #h66,r6l
+ 65b0: b606         subx #h06,r6h
+ 65b2: 440e         bcc h65c2
+ 65b4: 79060666     mov.w #h0666,r6
+ 65b8: 6b86f780     mov.w r6,@hf780
+ 65bc: 1966         sub.w r6,r6
+ 65be: 6b86f782     mov.w r6,@hf782
+*65c2: 5e001e7e     jsr @h1e7e
+ 65c6: 5e005e58     jsr @h5e58
+ 65ca: 5e0062e0     jsr @h62e0
+ 65ce: 5e0070ec     jsr @h70ec
+ 65d2: 5e00734c     jsr @h734c
+ 65d6: 5e0023c6     jsr @h23c6
+ 65da: 6b06f782     mov.w @hf782,r6
+ 65de: 6df6         mov.w r6,@-r7
+ 65e0: fe20         mov.b #h20,r6l
+ 65e2: 6df6         mov.w r6,@-r7
+ 65e4: 18ee         sub.b r6l,r6l
+ 65e6: 6df6         mov.w r6,@-r7
+ 65e8: fef0         mov.b #hf0,r6l
+ 65ea: 5e0041b4     jsr @h41b4
+ 65ee: 0b87         adds #2,r7
+ 65f0: 0b87         adds #2,r7
+ 65f2: 0b87         adds #2,r7
+ 65f4: 6b06f780     mov.w @hf780,r6
+ 65f8: 6df6         mov.w r6,@-r7
+ 65fa: fe24         mov.b #h24,r6l
+ 65fc: 6df6         mov.w r6,@-r7
+ 65fe: fe04         mov.b #h04,r6l
+ 6600: 6df6         mov.w r6,@-r7
+ 6602: fef0         mov.b #hf0,r6l
+ 6604: 5e0041b4     jsr @h41b4
+ 6608: 0b87         adds #2,r7
+ 660a: 0b87         adds #2,r7
+ 660c: 0b87         adds #2,r7
+ 660e: 6b06f780     mov.w @hf780,r6
+ 6612: 6df6         mov.w r6,@-r7
+ 6614: 79068900     mov.w #h8900,r6
+ 6618: 5e001be2     jsr @h1be2
+ 661c: 0b87         adds #2,r7
+ 661e: 6b06f782     mov.w @hf782,r6
+ 6622: 6df6         mov.w r6,@-r7
+ 6624: 79068901     mov.w #h8901,r6
+ 6628: 5e001be2     jsr @h1be2
+ 662c: 0b87         adds #2,r7
+ 662e: 79060001     mov.w #h0001,r6
+ 6632: 6df6         mov.w r6,@-r7
+ 6634: 7906001e     mov.w #h001e,r6
+ 6638: 6df6         mov.w r6,@-r7
+ 663a: 790681d6     mov.w #h81d6,r6
+ 663e: 5e000d56     jsr @h0d56
+ 6642: 0b87         adds #2,r7
+ 6644: 0b87         adds #2,r7
+ 6646: 5a00670e     jmp @h670e
+*664a: 6f76000e     mov.w @(h000e,r7),r6
+ 664e: ae00         cmp.b #h00,r6l
+ 6650: b609         subx #h09,r6h
+ 6652: 4670         bne h66c4
+ 6654: 6f76001e     mov.w @(h001e,r7),r6
+ 6658: 6b86f780     mov.w r6,@hf780
+ 665c: 5e001e7e     jsr @h1e7e
+ 6660: 5e0062e0     jsr @h62e0
+ 6664: 5e0070ec     jsr @h70ec
+ 6668: 5e00734c     jsr @h734c
+ 666c: 5e0023c6     jsr @h23c6
+ 6670: 6b06f780     mov.w @hf780,r6
+ 6674: 6df6         mov.w r6,@-r7
+ 6676: fe24         mov.b #h24,r6l
+ 6678: 6df6         mov.w r6,@-r7
+ 667a: fe04         mov.b #h04,r6l
+ 667c: 6df6         mov.w r6,@-r7
+ 667e: fef0         mov.b #hf0,r6l
+ 6680: 5e0041b4     jsr @h41b4
+ 6684: 0b87         adds #2,r7
+ 6686: 0b87         adds #2,r7
+ 6688: 0b87         adds #2,r7
+ 668a: feff         mov.b #hff,r6l
+ 668c: 6efe0004     mov.b r6l,@(h0004,r7)
+*6690: 6e7e0004     mov.b @(h0004,r7),r6l
+ 6694: 4716         beq h66ac
+ 6696: 6b06f780     mov.w @hf780,r6
+ 669a: 6df6         mov.w r6,@-r7
+ 669c: 79068900     mov.w #h8900,r6
+ 66a0: 5e001be2     jsr @h1be2
+ 66a4: 0b87         adds #2,r7
+ 66a6: 6efe0004     mov.b r6l,@(h0004,r7)
+ 66aa: 40e4         bra h6690
+*66ac: 79060001     mov.w #h0001,r6
+ 66b0: 6df6         mov.w r6,@-r7
+ 66b2: 7906001e     mov.w #h001e,r6
+ 66b6: 6df6         mov.w r6,@-r7
+ 66b8: 790681d6     mov.w #h81d6,r6
+ 66bc: 5e000d56     jsr @h0d56
+ 66c0: 0b87         adds #2,r7
+ 66c2: 0b87         adds #2,r7
+*66c4: 6f76000e     mov.w @(h000e,r7),r6
+ 66c8: ae01         cmp.b #h01,r6l
+ 66ca: b609         subx #h09,r6h
+ 66cc: 4640         bne h670e
+ 66ce: 6f76001e     mov.w @(h001e,r7),r6
+ 66d2: 6df6         mov.w r6,@-r7
+ 66d4: 6b86f782     mov.w r6,@hf782
+ 66d8: fe20         mov.b #h20,r6l
+ 66da: 6df6         mov.w r6,@-r7
+ 66dc: 18ee         sub.b r6l,r6l
+ 66de: 6df6         mov.w r6,@-r7
+ 66e0: fef0         mov.b #hf0,r6l
+ 66e2: 5e0041b4     jsr @h41b4
+ 66e6: 0b87         adds #2,r7
+ 66e8: 0b87         adds #2,r7
+ 66ea: 0b87         adds #2,r7
+ 66ec: feff         mov.b #hff,r6l
+ 66ee: 6efe0004     mov.b r6l,@(h0004,r7)
+*66f2: 6e7e0004     mov.b @(h0004,r7),r6l
+ 66f6: 4716         beq h670e
+ 66f8: 6b06f782     mov.w @hf782,r6
+ 66fc: 6df6         mov.w r6,@-r7
+ 66fe: 79068901     mov.w #h8901,r6
+ 6702: 5e001be2     jsr @h1be2
+ 6706: 0b87         adds #2,r7
+ 6708: 6efe0004     mov.b r6l,@(h0004,r7)
+ 670c: 40e4         bra h66f2
+*670e: 7fbb7240     bclr #4,@P6DR
+ 6712: 79060010     mov.w #h0010,r6
+ 6716: 0967         add.w r6,r7
+ 6718: 6d75         mov.w @r7+,r5
+ 671a: 6d74         mov.w @r7+,r4
+ 671c: 6d73         mov.w @r7+,r3
+ 671e: 6d72         mov.w @r7+,r2
+ 6720: 6d71         mov.w @r7+,r1
+ 6722: 6d70         mov.w @r7+,r0
+ 6724: 5470         rts
+
+; ==== sub_6726  called from: 1e38
+ 6726: 6df0         mov.w r0,@-r7
+ 6728: 6df1         mov.w r1,@-r7
+ 672a: 6df2         mov.w r2,@-r7
+ 672c: 6df3         mov.w r3,@-r7
+ 672e: 6df4         mov.w r4,@-r7
+ 6730: 6df5         mov.w r5,@-r7
+ 6732: 6df6         mov.w r6,@-r7
+ 6734: 1b87         subs #2,r7
+ 6736: 1b87         subs #2,r7
+ 6738: 18ee         sub.b r6l,r6l
+ 673a: 6a8ef875     mov.b r6l,@hf875
+ 673e: 6e7e0005     mov.b @(h0005,r7),r6l
+ 6742: ae01         cmp.b #h01,r6l
+ 6744: 4708         beq h674e
+ 6746: ae11         cmp.b #h11,r6l
+ 6748: 4704         beq h674e
+ 674a: 5a0068ba     jmp @h68ba
+*674e: ae01         cmp.b #h01,r6l
+ 6750: 4626         bne h6778
+ 6752: 2ebb         mov.b @P6DR,r6l
+ 6754: ee1f         and #h1f,r6l
+ 6756: 3ebb         mov.b r6l,@P6DR
+ 6758: 79064704     mov.w #h4704,r6
+ 675c: 5e0011c2     jsr @h11c2
+ 6760: 79060001     mov.w #h0001,r6
+ 6764: 6df6         mov.w r6,@-r7
+ 6766: 79060078     mov.w #h0078,r6
+ 676a: 6df6         mov.w r6,@-r7
+ 676c: 79062bf0     mov.w #h2bf0,r6
+ 6770: 5e000bee     jsr @h0bee
+ 6774: 0b87         adds #2,r7
+ 6776: 0b87         adds #2,r7
+*6778: 79060800     mov.w #h0800,r6
+ 677c: 6df6         mov.w r6,@-r7
+ 677e: fe28         mov.b #h28,r6l
+ 6780: 79050800     mov.w #h0800,r5
+ 6784: 6b85f7aa     mov.w r5,@hf7aa
+ 6788: 6df6         mov.w r6,@-r7
+ 678a: 0c5e         mov.b r5h,r6l
+ 678c: 6df6         mov.w r6,@-r7
+ 678e: fef0         mov.b #hf0,r6l
+ 6790: 5e0041b4     jsr @h41b4
+ 6794: 0b87         adds #2,r7
+ 6796: 0b87         adds #2,r7
+ 6798: 0b87         adds #2,r7
+ 679a: 6b06f7aa     mov.w @hf7aa,r6
+ 679e: 6df6         mov.w r6,@-r7
+ 67a0: 79069000     mov.w #h9000,r6
+ 67a4: 5e001be2     jsr @h1be2
+ 67a8: 0b87         adds #2,r7
+ 67aa: 5e001e7e     jsr @h1e7e
+ 67ae: 79060001     mov.w #h0001,r6
+ 67b2: 6df6         mov.w r6,@-r7
+ 67b4: 7906001e     mov.w #h001e,r6
+ 67b8: 6df6         mov.w r6,@-r7
+ 67ba: 790681d6     mov.w #h81d6,r6
+ 67be: 5e000d56     jsr @h0d56
+ 67c2: 0b87         adds #2,r7
+ 67c4: 0b87         adds #2,r7
+ 67c6: 6a0ef7bc     mov.b @hf7bc,r6l
+ 67ca: ae01         cmp.b #h01,r6l
+ 67cc: 464e         bne h681c
+ 67ce: 7906000f     mov.w #h000f,r6
+ 67d2: 6df6         mov.w r6,@-r7
+ 67d4: 18ee         sub.b r6l,r6l
+ 67d6: 6df6         mov.w r6,@-r7
+ 67d8: fe10         mov.b #h10,r6l
+ 67da: 6df6         mov.w r6,@-r7
+ 67dc: fef0         mov.b #hf0,r6l
+ 67de: 5e0041b4     jsr @h41b4
+ 67e2: 0b87         adds #2,r7
+ 67e4: 0b87         adds #2,r7
+ 67e6: 0b87         adds #2,r7
+ 67e8: 1966         sub.w r6,r6
+ 67ea: 6df6         mov.w r6,@-r7
+ 67ec: 6df6         mov.w r6,@-r7
+ 67ee: fe84         mov.b #h84,r6l
+ 67f0: 6df6         mov.w r6,@-r7
+ 67f2: fef3         mov.b #hf3,r6l
+ 67f4: 5e0041b4     jsr @h41b4
+ 67f8: 0b87         adds #2,r7
+ 67fa: 0b87         adds #2,r7
+ 67fc: 0b87         adds #2,r7
+ 67fe: 1966         sub.w r6,r6
+ 6800: 6df6         mov.w r6,@-r7
+ 6802: 6df6         mov.w r6,@-r7
+ 6804: fe88         mov.b #h88,r6l
+ 6806: 6df6         mov.w r6,@-r7
+ 6808: fef3         mov.b #hf3,r6l
+ 680a: 5e0041b4     jsr @h41b4
+ 680e: 0b87         adds #2,r7
+ 6810: 0b87         adds #2,r7
+ 6812: 0b87         adds #2,r7
+ 6814: 79064a02     mov.w #h4a02,r6
+ 6818: 5e0011c2     jsr @h11c2
+*681c: 6a0ef7bc     mov.b @hf7bc,r6l
+ 6820: ae02         cmp.b #h02,r6l
+ 6822: 4632         bne h6856
+ 6824: 79060017     mov.w #h0017,r6
+ 6828: 6df6         mov.w r6,@-r7
+ 682a: 18ee         sub.b r6l,r6l
+ 682c: 6df6         mov.w r6,@-r7
+ 682e: fe88         mov.b #h88,r6l
+ 6830: 6df6         mov.w r6,@-r7
+ 6832: fef3         mov.b #hf3,r6l
+ 6834: 5e0041b4     jsr @h41b4
+ 6838: 0b87         adds #2,r7
+ 683a: 0b87         adds #2,r7
+ 683c: 0b87         adds #2,r7
+ 683e: 79060001     mov.w #h0001,r6
+ 6842: 6df6         mov.w r6,@-r7
+ 6844: 7906000b     mov.w #h000b,r6
+ 6848: 6df6         mov.w r6,@-r7
+ 684a: 7906899c     mov.w #h899c,r6
+ 684e: 5e000e8e     jsr @h0e8e
+ 6852: 0b87         adds #2,r7
+ 6854: 0b87         adds #2,r7
+*6856: 6e7e0005     mov.b @(h0005,r7),r6l
+ 685a: ae01         cmp.b #h01,r6l
+ 685c: 461e         bne h687c
+ 685e: 79060050     mov.w #h0050,r6
+ 6862: 6df6         mov.w r6,@-r7
+ 6864: 79060080     mov.w #h0080,r6
+ 6868: 6df6         mov.w r6,@-r7
+ 686a: 790669e4     mov.w #h69e4,r6
+ 686e: 5e0008da     jsr @h08da
+ 6872: 0b87         adds #2,r7
+ 6874: 0b87         adds #2,r7
+ 6876: 79064804     mov.w #h4804,r6
+ 687a: 69f6         mov.w r6,@r7
+*687c: 6e7e0005     mov.b @(h0005,r7),r6l
+ 6880: ae11         cmp.b #h11,r6l
+ 6882: 461e         bne h68a2
+ 6884: 79060050     mov.w #h0050,r6
+ 6888: 6df6         mov.w r6,@-r7
+ 688a: 79060080     mov.w #h0080,r6
+ 688e: 6df6         mov.w r6,@-r7
+ 6890: 790668ce     mov.w #h68ce,r6
+ 6894: 5e0008da     jsr @h08da
+ 6898: 0b87         adds #2,r7
+ 689a: 0b87         adds #2,r7
+ 689c: 79064814     mov.w #h4814,r6
+ 68a0: 69f6         mov.w r6,@r7
+*68a2: feff         mov.b #hff,r6l
+ 68a4: 6efe0002     mov.b r6l,@(h0002,r7)
+*68a8: 6e7e0002     mov.b @(h0002,r7),r6l
+ 68ac: 470c         beq h68ba
+ 68ae: 6976         mov.w @r7,r6
+ 68b0: 5e0011c2     jsr @h11c2
+ 68b4: 6efe0002     mov.b r6l,@(h0002,r7)
+ 68b8: 40ee         bra h68a8
+*68ba: 0b87         adds #2,r7
+ 68bc: 0b87         adds #2,r7
+ 68be: 0b87         adds #2,r7
+ 68c0: 6d75         mov.w @r7+,r5
+ 68c2: 6d74         mov.w @r7+,r4
+ 68c4: 6d73         mov.w @r7+,r3
+ 68c6: 6d72         mov.w @r7+,r2
+ 68c8: 6d71         mov.w @r7+,r1
+ 68ca: 6d70         mov.w @r7+,r0
+ 68cc: 5470         rts
+
+; ==== sub_68ce  called from: 
+ 68ce: 6df0         mov.w r0,@-r7
+ 68d0: 6df1         mov.w r1,@-r7
+ 68d2: 6df2         mov.w r2,@-r7
+ 68d4: 6df3         mov.w r3,@-r7
+ 68d6: 6df4         mov.w r4,@-r7
+ 68d8: 6df5         mov.w r5,@-r7
+ 68da: 6df6         mov.w r6,@-r7
+ 68dc: 1b87         subs #2,r7
+ 68de: 1b87         subs #2,r7
+ 68e0: 1b87         subs #2,r7
+ 68e2: 6a0ef872     mov.b @hf872,r6l
+ 68e6: 1866         sub.b r6h,r6h
+ 68e8: 0966         add.w r6,r6
+ 68ea: 6f6594fe     mov.w @(h94fe,r6),r5
+ 68ee: 6df5         mov.w r5,@-r7
+ 68f0: fe20         mov.b #h20,r6l
+ 68f2: 6ff50002     mov.w r5,@(h0002,r7)
+ 68f6: 6df6         mov.w r6,@-r7
+ 68f8: fe01         mov.b #h01,r6l
+ 68fa: 6df6         mov.w r6,@-r7
+ 68fc: fef0         mov.b #hf0,r6l
+ 68fe: 5e0041b4     jsr @h41b4
+ 6902: 0b87         adds #2,r7
+ 6904: 0b87         adds #2,r7
+ 6906: 0b87         adds #2,r7
+ 6908: 6b06f780     mov.w @hf780,r6
+ 690c: 69f6         mov.w r6,@r7
+ 690e: fd07         mov.b #h07,r5l
+*6910: 1106         shlr r6h
+ 6912: 130e         rotxr r6l
+ 6914: 1a0d         dec r5l
+ 6916: 46f8         bne h6910
+ 6918: 0ced         mov.b r6l,r5l
+ 691a: 100d         shll r5l
+ 691c: f650         mov.b #h50,r6h
+ 691e: 18d6         sub.b r5l,r6h
+ 6920: 6ef60003     mov.b r6h,@(h0003,r7)
+ 6924: 6a0df875     mov.b @hf875,r5l
+ 6928: 0a0d         inc r5l
+ 692a: 6a8df875     mov.b r5l,@hf875
+ 692e: 6efe0002     mov.b r6l,@(h0002,r7)
+ 6932: 1ced         cmp.b r6l,r5l
+ 6934: 4416         bcc h694c
+ 6936: 6a0ef875     mov.b @hf875,r6l
+ 693a: 1866         sub.b r6h,r6h
+ 693c: fd07         mov.b #h07,r5l
+*693e: 0966         add.w r6,r6
+ 6940: 1a0d         dec r5l
+ 6942: 46fa         bne h693e
+ 6944: 6975         mov.w @r7,r5
+ 6946: 1965         sub.w r6,r5
+ 6948: 69f5         mov.w r5,@r7
+ 694a: 406a         bra h69b6
+*694c: 6a0ef875     mov.b @hf875,r6l
+ 6950: ae4f         cmp.b #h4f,r6l
+ 6952: 4422         bcc h6976
+ 6954: 6e7e0003     mov.b @(h0003,r7),r6l
+ 6958: 1866         sub.b r6h,r6h
+ 695a: 6e7d0002     mov.b @(h0002,r7),r5l
+ 695e: 08de         add.b r5l,r6l
+ 6960: 9600         addx #h00,r6h
+ 6962: 6a0df875     mov.b @hf875,r5l
+ 6966: 1855         sub.b r5h,r5h
+ 6968: 1965         sub.w r6,r5
+ 696a: fe07         mov.b #h07,r6l
+*696c: 0955         add.w r5,r5
+ 696e: 1a0e         dec r6l
+ 6970: 46fa         bne h696c
+ 6972: 69f5         mov.w r5,@r7
+ 6974: 4024         bra h699a
+*6976: 6a0ef7bc     mov.b @hf7bc,r6l
+ 697a: ae01         cmp.b #h01,r6l
+ 697c: 4606         bne h6984
+ 697e: fe01         mov.b #h01,r6l
+ 6980: 5e003e4c     jsr @h3e4c
+*6984: 6a0ef7bc     mov.b @hf7bc,r6l
+ 6988: ae02         cmp.b #h02,r6l
+ 698a: 4606         bne h6992
+ 698c: fe01         mov.b #h01,r6l
+ 698e: 5e0087c0     jsr @h87c0
+*6992: 79064812     mov.w #h4812,r6
+ 6996: 5e0011c2     jsr @h11c2
+*699a: 6e7e0003     mov.b @(h0003,r7),r6l
+ 699e: 1866         sub.b r6h,r6h
+ 69a0: 6e7d0002     mov.b @(h0002,r7),r5l
+ 69a4: 08de         add.b r5l,r6l
+ 69a6: 9600         addx #h00,r6h
+ 69a8: 6a0df875     mov.b @hf875,r5l
+ 69ac: 1855         sub.b r5h,r5h
+ 69ae: 1d56         cmp.w r5,r6
+ 69b0: 4f04         ble h69b6
+ 69b2: 1966         sub.w r6,r6
+ 69b4: 69f6         mov.w r6,@r7
+*69b6: 6976         mov.w @r7,r6
+ 69b8: 6df6         mov.w r6,@-r7
+ 69ba: fe24         mov.b #h24,r6l
+ 69bc: 6df6         mov.w r6,@-r7
+ 69be: fe04         mov.b #h04,r6l
+ 69c0: 6df6         mov.w r6,@-r7
+ 69c2: fef0         mov.b #hf0,r6l
+ 69c4: 5e0041b4     jsr @h41b4
+ 69c8: 0b87         adds #2,r7
+ 69ca: 0b87         adds #2,r7
+ 69cc: 0b87         adds #2,r7
+ 69ce: 0b87         adds #2,r7
+ 69d0: 0b87         adds #2,r7
+ 69d2: 0b87         adds #2,r7
+ 69d4: 6d76         mov.w @r7+,r6
+ 69d6: 6d75         mov.w @r7+,r5
+ 69d8: 6d74         mov.w @r7+,r4
+ 69da: 6d73         mov.w @r7+,r3
+ 69dc: 6d72         mov.w @r7+,r2
+ 69de: 6d71         mov.w @r7+,r1
+ 69e0: 6d70         mov.w @r7+,r0
+ 69e2: 5470         rts
+
+; ==== sub_69e4  called from: 
+ 69e4: 6df0         mov.w r0,@-r7
+ 69e6: 6df1         mov.w r1,@-r7
+ 69e8: 6df2         mov.w r2,@-r7
+ 69ea: 6df3         mov.w r3,@-r7
+ 69ec: 6df4         mov.w r4,@-r7
+ 69ee: 6df5         mov.w r5,@-r7
+ 69f0: 6df6         mov.w r6,@-r7
+ 69f2: 1b87         subs #2,r7
+ 69f4: 1b87         subs #2,r7
+ 69f6: 1b87         subs #2,r7
+ 69f8: 6a0ef872     mov.b @hf872,r6l
+ 69fc: 1866         sub.b r6h,r6h
+ 69fe: 0966         add.w r6,r6
+ 6a00: 6f6594fe     mov.w @(h94fe,r6),r5
+ 6a04: 69f5         mov.w r5,@r7
+ 6a06: fe07         mov.b #h07,r6l
+*6a08: 1105         shlr r5h
+ 6a0a: 130d         rotxr r5l
+ 6a0c: 1a0e         dec r6l
+ 6a0e: 46f8         bne h6a08
+ 6a10: 0cde         mov.b r5l,r6l
+ 6a12: 100e         shll r6l
+ 6a14: f650         mov.b #h50,r6h
+ 6a16: 18e6         sub.b r6l,r6h
+ 6a18: 6ef60003     mov.b r6h,@(h0003,r7)
+ 6a1c: 6a0ef875     mov.b @hf875,r6l
+ 6a20: 0a0e         inc r6l
+ 6a22: 6a8ef875     mov.b r6l,@hf875
+ 6a26: 6efd0002     mov.b r5l,@(h0002,r7)
+ 6a2a: 1cde         cmp.b r5l,r6l
+ 6a2c: 4416         bcc h6a44
+ 6a2e: 6a0ef875     mov.b @hf875,r6l
+ 6a32: 1866         sub.b r6h,r6h
+ 6a34: fd07         mov.b #h07,r5l
+*6a36: 0966         add.w r6,r6
+ 6a38: 1a0d         dec r5l
+ 6a3a: 46fa         bne h6a36
+ 6a3c: 6975         mov.w @r7,r5
+ 6a3e: 1965         sub.w r6,r5
+ 6a40: 69f5         mov.w r5,@r7
+ 6a42: 4066         bra h6aaa
+*6a44: 6a0ef875     mov.b @hf875,r6l
+ 6a48: ae4f         cmp.b #h4f,r6l
+ 6a4a: 441e         bcc h6a6a
+ 6a4c: 6e7e0003     mov.b @(h0003,r7),r6l
+ 6a50: 1866         sub.b r6h,r6h
+ 6a52: 08de         add.b r5l,r6l
+ 6a54: 9600         addx #h00,r6h
+ 6a56: 6a0df875     mov.b @hf875,r5l
+ 6a5a: 1855         sub.b r5h,r5h
+ 6a5c: 1965         sub.w r6,r5
+ 6a5e: fe07         mov.b #h07,r6l
+*6a60: 0955         add.w r5,r5
+ 6a62: 1a0e         dec r6l
+ 6a64: 46fa         bne h6a60
+ 6a66: 69f5         mov.w r5,@r7
+ 6a68: 4024         bra h6a8e
+*6a6a: 6a0ef7bc     mov.b @hf7bc,r6l
+ 6a6e: ae01         cmp.b #h01,r6l
+ 6a70: 4606         bne h6a78
+ 6a72: fe01         mov.b #h01,r6l
+ 6a74: 5e003e4c     jsr @h3e4c
+*6a78: 6a0ef7bc     mov.b @hf7bc,r6l
+ 6a7c: ae02         cmp.b #h02,r6l
+ 6a7e: 4606         bne h6a86
+ 6a80: fe01         mov.b #h01,r6l
+ 6a82: 5e0087c0     jsr @h87c0
+*6a86: 79064802     mov.w #h4802,r6
+ 6a8a: 5e0011c2     jsr @h11c2
+*6a8e: 6e7e0003     mov.b @(h0003,r7),r6l
+ 6a92: 1866         sub.b r6h,r6h
+ 6a94: 6e7d0002     mov.b @(h0002,r7),r5l
+ 6a98: 08de         add.b r5l,r6l
+ 6a9a: 9600         addx #h00,r6h
+ 6a9c: 6a0df875     mov.b @hf875,r5l
+ 6aa0: 1855         sub.b r5h,r5h
+ 6aa2: 1d56         cmp.w r5,r6
+ 6aa4: 4f04         ble h6aaa
+ 6aa6: 1966         sub.w r6,r6
+ 6aa8: 69f6         mov.w r6,@r7
+*6aaa: 6976         mov.w @r7,r6
+ 6aac: 6df6         mov.w r6,@-r7
+ 6aae: fe20         mov.b #h20,r6l
+ 6ab0: 6df6         mov.w r6,@-r7
+ 6ab2: fe01         mov.b #h01,r6l
+ 6ab4: 6df6         mov.w r6,@-r7
+ 6ab6: fef0         mov.b #hf0,r6l
+ 6ab8: 5e0041b4     jsr @h41b4
+ 6abc: 0b87         adds #2,r7
+ 6abe: 0b87         adds #2,r7
+ 6ac0: 0b87         adds #2,r7
+ 6ac2: 0b87         adds #2,r7
+ 6ac4: 0b87         adds #2,r7
+ 6ac6: 0b87         adds #2,r7
+ 6ac8: 6d76         mov.w @r7+,r6
+ 6aca: 6d75         mov.w @r7+,r5
+ 6acc: 6d74         mov.w @r7+,r4
+ 6ace: 6d73         mov.w @r7+,r3
+ 6ad0: 6d72         mov.w @r7+,r2
+ 6ad2: 6d71         mov.w @r7+,r1
+ 6ad4: 6d70         mov.w @r7+,r0
+ 6ad6: 5470         rts
+
+; ==== sub_6ad8  called from: 
+ 6ad8: 6df0         mov.w r0,@-r7
+ 6ada: 6df1         mov.w r1,@-r7
+ 6adc: 6df2         mov.w r2,@-r7
+ 6ade: 6df3         mov.w r3,@-r7
+ 6ae0: 6df4         mov.w r4,@-r7
+ 6ae2: 6df5         mov.w r5,@-r7
+ 6ae4: 6df6         mov.w r6,@-r7
+ 6ae6: 6f76001c     mov.w @(h001c,r7),r6
+ 6aea: ae04         cmp.b #h04,r6l
+ 6aec: b61e         subx #h1e,r6h
+ 6aee: 464c         bne h6b3c
+ 6af0: 6b06f780     mov.w @hf780,r6
+ 6af4: ae34         cmp.b #h34,r6l
+ 6af6: b607         subx #h07,r6h
+ 6af8: 4242         bhi h6b3c
+ 6afa: 6b06f780     mov.w @hf780,r6
+ 6afe: aeb8         cmp.b #hb8,r6l
+ 6b00: b606         subx #h06,r6h
+ 6b02: 4538         bcs h6b3c
+ 6b04: 6b06f780     mov.w @hf780,r6
+ 6b08: 8e0d         add.b #h0d,r6l
+ 6b0a: 96f9         addx #hf9,r6h
+ 6b0c: 6b86f7c4     mov.w r6,@hf7c4
+ 6b10: 6b06f780     mov.w @hf780,r6
+ 6b14: 6df6         mov.w r6,@-r7
+ 6b16: 79061e84     mov.w #h1e84,r6
+ 6b1a: 5e001be2     jsr @h1be2
+ 6b1e: 0b87         adds #2,r7
+ 6b20: 5e001e7e     jsr @h1e7e
+ 6b24: 79060001     mov.w #h0001,r6
+ 6b28: 6df6         mov.w r6,@-r7
+ 6b2a: 7906001e     mov.w #h001e,r6
+ 6b2e: 6df6         mov.w r6,@-r7
+ 6b30: 790681d6     mov.w #h81d6,r6
+ 6b34: 5e000d56     jsr @h0d56
+ 6b38: 0b87         adds #2,r7
+ 6b3a: 0b87         adds #2,r7
+*6b3c: 6d76         mov.w @r7+,r6
+ 6b3e: 6d75         mov.w @r7+,r5
+ 6b40: 6d74         mov.w @r7+,r4
+ 6b42: 6d73         mov.w @r7+,r3
+ 6b44: 6d72         mov.w @r7+,r2
+ 6b46: 6d71         mov.w @r7+,r1
+ 6b48: 6d70         mov.w @r7+,r0
+ 6b4a: 5470         rts
+
+; ==== sub_6b4c  called from: 4064
+ 6b4c: 6df0         mov.w r0,@-r7
+ 6b4e: 6df1         mov.w r1,@-r7
+ 6b50: 6df2         mov.w r2,@-r7
+ 6b52: 6df3         mov.w r3,@-r7
+ 6b54: 6df4         mov.w r4,@-r7
+ 6b56: 6df5         mov.w r5,@-r7
+ 6b58: 6df6         mov.w r6,@-r7
+ 6b5a: 7906ffea     mov.w #hffea,r6
+ 6b5e: 0967         add.w r6,r7
+ 6b60: 6f760016     mov.w @(h0016,r7),r6
+ 6b64: 6965         mov.w @r6,r5
+ 6b66: 6ff50014     mov.w r5,@(h0014,r7)
+ 6b6a: ad00         cmp.b #h00,r5l
+ 6b6c: b514         subx #h14,r5h
+ 6b6e: 4704         beq h6b74
+ 6b70: 5a006c56     jmp @h6c56
+*6b74: 6f760016     mov.w @(h0016,r7),r6
+ 6b78: 6f650002     mov.w @(h0002,r6),r5
+ 6b7c: 6f640004     mov.w @(h0004,r6),r4
+ 6b80: 6f630006     mov.w @(h0006,r6),r3
+ 6b84: 6f620008     mov.w @(h0008,r6),r2
+ 6b88: 6df5         mov.w r5,@-r7
+ 6b8a: fea4         mov.b #ha4,r6l
+ 6b8c: 6ff20014     mov.w r2,@(h0014,r7)
+ 6b90: 6ff30012     mov.w r3,@(h0012,r7)
+ 6b94: 6ff40010     mov.w r4,@(h0010,r7)
+ 6b98: 6ff5000e     mov.w r5,@(h000e,r7)
+ 6b9c: 6df6         mov.w r6,@-r7
+ 6b9e: fe99         mov.b #h99,r6l
+ 6ba0: 6df6         mov.w r6,@-r7
+ 6ba2: fef3         mov.b #hf3,r6l
+ 6ba4: 5e0041b4     jsr @h41b4
+ 6ba8: 0b87         adds #2,r7
+ 6baa: 0b87         adds #2,r7
+ 6bac: 0b87         adds #2,r7
+ 6bae: 6f76000e     mov.w @(h000e,r7),r6
+ 6bb2: 6df6         mov.w r6,@-r7
+ 6bb4: fea4         mov.b #ha4,r6l
+ 6bb6: 6df6         mov.w r6,@-r7
+ 6bb8: fe98         mov.b #h98,r6l
+ 6bba: 6df6         mov.w r6,@-r7
+ 6bbc: fef3         mov.b #hf3,r6l
+ 6bbe: 5e0041b4     jsr @h41b4
+ 6bc2: 0b87         adds #2,r7
+ 6bc4: 0b87         adds #2,r7
+ 6bc6: 0b87         adds #2,r7
+ 6bc8: 6f760010     mov.w @(h0010,r7),r6
+ 6bcc: 6df6         mov.w r6,@-r7
+ 6bce: fea8         mov.b #ha8,r6l
+ 6bd0: 6df6         mov.w r6,@-r7
+ 6bd2: fe9d         mov.b #h9d,r6l
+ 6bd4: 6df6         mov.w r6,@-r7
+ 6bd6: fef3         mov.b #hf3,r6l
+ 6bd8: 5e0041b4     jsr @h41b4
+ 6bdc: 0b87         adds #2,r7
+ 6bde: 0b87         adds #2,r7
+ 6be0: 0b87         adds #2,r7
+ 6be2: 6f760012     mov.w @(h0012,r7),r6
+ 6be6: 6df6         mov.w r6,@-r7
+ 6be8: fea8         mov.b #ha8,r6l
+ 6bea: 6df6         mov.w r6,@-r7
+ 6bec: fe9c         mov.b #h9c,r6l
+ 6bee: 6df6         mov.w r6,@-r7
+ 6bf0: fef3         mov.b #hf3,r6l
+ 6bf2: 5e0041b4     jsr @h41b4
+ 6bf6: 0b87         adds #2,r7
+ 6bf8: 0b87         adds #2,r7
+ 6bfa: 0b87         adds #2,r7
+ 6bfc: fe94         mov.b #h94,r6l
+ 6bfe: 68fe         mov.b r6l,@r7
+ 6c00: 18ee         sub.b r6l,r6l
+ 6c02: 6efe0001     mov.b r6l,@(h0001,r7)
+ 6c06: 6e7e000c     mov.b @(h000c,r7),r6l
+ 6c0a: 6efe0002     mov.b r6l,@(h0002,r7)
+ 6c0e: 6e7e000d     mov.b @(h000d,r7),r6l
+ 6c12: 6efe0003     mov.b r6l,@(h0003,r7)
+ 6c16: 6e7e000e     mov.b @(h000e,r7),r6l
+ 6c1a: 6efe0004     mov.b r6l,@(h0004,r7)
+ 6c1e: 6e7e000f     mov.b @(h000f,r7),r6l
+ 6c22: 6efe0005     mov.b r6l,@(h0005,r7)
+ 6c26: 6e7e0010     mov.b @(h0010,r7),r6l
+ 6c2a: 6efe0006     mov.b r6l,@(h0006,r7)
+ 6c2e: 6e7e0011     mov.b @(h0011,r7),r6l
+ 6c32: 6efe0007     mov.b r6l,@(h0007,r7)
+ 6c36: 6e7e0012     mov.b @(h0012,r7),r6l
+ 6c3a: 6efe0008     mov.b r6l,@(h0008,r7)
+ 6c3e: 6e7e0013     mov.b @(h0013,r7),r6l
+ 6c42: 6efe0009     mov.b r6l,@(h0009,r7)
+ 6c46: 0d76         mov.w r7,r6
+ 6c48: 6df6         mov.w r6,@-r7
+ 6c4a: fe0a         mov.b #h0a,r6l
+ 6c4c: 5e001c3a     jsr @h1c3a
+ 6c50: 0b87         adds #2,r7
+ 6c52: 5a006d4e     jmp @h6d4e
+*6c56: 6f760014     mov.w @(h0014,r7),r6
+ 6c5a: ae01         cmp.b #h01,r6l
+ 6c5c: b614         subx #h14,r6h
+ 6c5e: 4636         bne h6c96
+ 6c60: 6f760016     mov.w @(h0016,r7),r6
+ 6c64: 6f650002     mov.w @(h0002,r6),r5
+ 6c68: 6df5         mov.w r5,@-r7
+ 6c6a: fea4         mov.b #ha4,r6l
+ 6c6c: 6ff5000e     mov.w r5,@(h000e,r7)
+ 6c70: 6df6         mov.w r6,@-r7
+ 6c72: fe99         mov.b #h99,r6l
+ 6c74: 6df6         mov.w r6,@-r7
+ 6c76: fef3         mov.b #hf3,r6l
+ 6c78: 5e0041b4     jsr @h41b4
+ 6c7c: 0b87         adds #2,r7
+ 6c7e: 0b87         adds #2,r7
+ 6c80: 0b87         adds #2,r7
+ 6c82: 6f76000c     mov.w @(h000c,r7),r6
+ 6c86: 6df6         mov.w r6,@-r7
+ 6c88: 79069401     mov.w #h9401,r6
+ 6c8c: 5e001be2     jsr @h1be2
+ 6c90: 0b87         adds #2,r7
+ 6c92: 5a006d4e     jmp @h6d4e
+*6c96: 6f760014     mov.w @(h0014,r7),r6
+ 6c9a: ae02         cmp.b #h02,r6l
+ 6c9c: b614         subx #h14,r6h
+ 6c9e: 4634         bne h6cd4
+ 6ca0: 6f760016     mov.w @(h0016,r7),r6
+ 6ca4: 6f650002     mov.w @(h0002,r6),r5
+ 6ca8: 6df5         mov.w r5,@-r7
+ 6caa: fea4         mov.b #ha4,r6l
+ 6cac: 6ff50010     mov.w r5,@(h0010,r7)
+ 6cb0: 6df6         mov.w r6,@-r7
+ 6cb2: fe98         mov.b #h98,r6l
+ 6cb4: 6df6         mov.w r6,@-r7
+ 6cb6: fef3         mov.b #hf3,r6l
+ 6cb8: 5e0041b4     jsr @h41b4
+ 6cbc: 0b87         adds #2,r7
+ 6cbe: 0b87         adds #2,r7
+ 6cc0: 0b87         adds #2,r7
+ 6cc2: 6f76000e     mov.w @(h000e,r7),r6
+ 6cc6: 6df6         mov.w r6,@-r7
+ 6cc8: 79069402     mov.w #h9402,r6
+ 6ccc: 5e001be2     jsr @h1be2
+ 6cd0: 0b87         adds #2,r7
+ 6cd2: 407a         bra h6d4e
+*6cd4: 6f760014     mov.w @(h0014,r7),r6
+ 6cd8: ae03         cmp.b #h03,r6l
+ 6cda: b614         subx #h14,r6h
+ 6cdc: 4634         bne h6d12
+ 6cde: 6f760016     mov.w @(h0016,r7),r6
+ 6ce2: 6f650002     mov.w @(h0002,r6),r5
+ 6ce6: 6df5         mov.w r5,@-r7
+ 6ce8: fea8         mov.b #ha8,r6l
+ 6cea: 6ff50012     mov.w r5,@(h0012,r7)
+ 6cee: 6df6         mov.w r6,@-r7
+ 6cf0: fe9d         mov.b #h9d,r6l
+ 6cf2: 6df6         mov.w r6,@-r7
+ 6cf4: fef3         mov.b #hf3,r6l
+ 6cf6: 5e0041b4     jsr @h41b4
+ 6cfa: 0b87         adds #2,r7
+ 6cfc: 0b87         adds #2,r7
+ 6cfe: 0b87         adds #2,r7
+ 6d00: 6f760010     mov.w @(h0010,r7),r6
+ 6d04: 6df6         mov.w r6,@-r7
+ 6d06: 79069403     mov.w #h9403,r6
+ 6d0a: 5e001be2     jsr @h1be2
+ 6d0e: 0b87         adds #2,r7
+ 6d10: 403c         bra h6d4e
+*6d12: 6f760014     mov.w @(h0014,r7),r6
+ 6d16: ae04         cmp.b #h04,r6l
+ 6d18: b614         subx #h14,r6h
+ 6d1a: 4632         bne h6d4e
+ 6d1c: 6f760016     mov.w @(h0016,r7),r6
+ 6d20: 6f650002     mov.w @(h0002,r6),r5
+ 6d24: 6df5         mov.w r5,@-r7
+ 6d26: fea8         mov.b #ha8,r6l
+ 6d28: 6ff50014     mov.w r5,@(h0014,r7)
+ 6d2c: 6df6         mov.w r6,@-r7
+ 6d2e: fe9c         mov.b #h9c,r6l
+ 6d30: 6df6         mov.w r6,@-r7
+ 6d32: fef3         mov.b #hf3,r6l
+ 6d34: 5e0041b4     jsr @h41b4
+ 6d38: 0b87         adds #2,r7
+ 6d3a: 0b87         adds #2,r7
+ 6d3c: 0b87         adds #2,r7
+ 6d3e: 6f760012     mov.w @(h0012,r7),r6
+ 6d42: 6df6         mov.w r6,@-r7
+ 6d44: 79069404     mov.w #h9404,r6
+ 6d48: 5e001be2     jsr @h1be2
+ 6d4c: 0b87         adds #2,r7
+*6d4e: 79060018     mov.w #h0018,r6
+ 6d52: 0967         add.w r6,r7
+ 6d54: 6d75         mov.w @r7+,r5
+ 6d56: 6d74         mov.w @r7+,r4
+ 6d58: 6d73         mov.w @r7+,r3
+ 6d5a: 6d72         mov.w @r7+,r2
+ 6d5c: 6d71         mov.w @r7+,r1
+ 6d5e: 6d70         mov.w @r7+,r0
+ 6d60: 5470         rts
+
+; ==== sub_6d62  called from: 40ee
+ 6d62: 6df0         mov.w r0,@-r7
+ 6d64: 6df1         mov.w r1,@-r7
+ 6d66: 6df2         mov.w r2,@-r7
+ 6d68: 6df3         mov.w r3,@-r7
+ 6d6a: 6df4         mov.w r4,@-r7
+ 6d6c: 6df5         mov.w r5,@-r7
+ 6d6e: 6df6         mov.w r6,@-r7
+ 6d70: 1b87         subs #2,r7
+ 6d72: 6e7e0003     mov.b @(h0003,r7),r6l
+ 6d76: ae07         cmp.b #h07,r6l
+ 6d78: 424a         bhi h6dc4
+ 6d7a: 6a0ef7b9     mov.b @hf7b9,r6l
+ 6d7e: ee80         and #h80,r6l
+ 6d80: 6e7d0003     mov.b @(h0003,r7),r5l
+ 6d84: 14ed         or r6l,r5l
+ 6d86: 0cdc         mov.b r5l,r4l
+ 6d88: 6a8df7b9     mov.b r5l,@hf7b9
+ 6d8c: 1844         sub.b r4h,r4h
+ 6d8e: 6df4         mov.w r4,@-r7
+ 6d90: 18dd         sub.b r5l,r5l
+ 6d92: 6efe0002     mov.b r6l,@(h0002,r7)
+ 6d96: 6df5         mov.w r5,@-r7
+ 6d98: feb0         mov.b #hb0,r6l
+ 6d9a: 6df6         mov.w r6,@-r7
+ 6d9c: fef2         mov.b #hf2,r6l
+ 6d9e: 5e0041b4     jsr @h41b4
+ 6da2: 0b87         adds #2,r7
+ 6da4: 0b87         adds #2,r7
+ 6da6: 0b87         adds #2,r7
+ 6da8: feff         mov.b #hff,r6l
+ 6daa: 68fe         mov.b r6l,@r7
+*6dac: 687e         mov.b @r7,r6l
+ 6dae: 4712         beq h6dc2
+ 6db0: 6e7e0003     mov.b @(h0003,r7),r6l
+ 6db4: 1866         sub.b r6h,r6h
+ 6db6: ce80         or #h80,r6l
+ 6db8: c651         or #h51,r6h
+ 6dba: 5e0011c2     jsr @h11c2
+ 6dbe: 68fe         mov.b r6l,@r7
+ 6dc0: 40ea         bra h6dac
+*6dc2: 4020         bra h6de4
+*6dc4: ae80         cmp.b #h80,r6l
+ 6dc6: 4404         bcc h6dcc
+ 6dc8: ae87         cmp.b #h87,r6l
+ 6dca: 4218         bhi h6de4
+*6dcc: 6a0ef7b9     mov.b @hf7b9,r6l
+ 6dd0: ee80         and #h80,r6l
+ 6dd2: 6e7d0003     mov.b @(h0003,r7),r5l
+ 6dd6: ed7f         and #h7f,r5l
+ 6dd8: 6efd0003     mov.b r5l,@(h0003,r7)
+ 6ddc: 14ed         or r6l,r5l
+ 6dde: 68fe         mov.b r6l,@r7
+ 6de0: 6a8df7b9     mov.b r5l,@hf7b9
+*6de4: 0b87         adds #2,r7
+ 6de6: 0b87         adds #2,r7
+ 6de8: 6d75         mov.w @r7+,r5
+ 6dea: 6d74         mov.w @r7+,r4
+ 6dec: 6d73         mov.w @r7+,r3
+ 6dee: 6d72         mov.w @r7+,r2
+ 6df0: 6d71         mov.w @r7+,r1
+ 6df2: 6d70         mov.w @r7+,r0
+ 6df4: 5470         rts
+
+; ==== sub_6df6  called from: 5d9e 585a
+ 6df6: 6df0         mov.w r0,@-r7
+ 6df8: 6df1         mov.w r1,@-r7
+ 6dfa: 6df2         mov.w r2,@-r7
+ 6dfc: 6df3         mov.w r3,@-r7
+ 6dfe: 6df4         mov.w r4,@-r7
+ 6e00: 6df5         mov.w r5,@-r7
+ 6e02: 6df6         mov.w r6,@-r7
+ 6e04: 1b87         subs #2,r7
+ 6e06: 1b87         subs #2,r7
+ 6e08: 1b87         subs #2,r7
+ 6e0a: 6e7e0007     mov.b @(h0007,r7),r6l
+ 6e0e: ae03         cmp.b #h03,r6l
+ 6e10: 442c         bcc h6e3e
+ 6e12: ae01         cmp.b #h01,r6l
+ 6e14: 421c         bhi h6e32
+ 6e16: ae01         cmp.b #h01,r6l
+ 6e18: 460c         bne h6e26
+ 6e1a: fe0d         mov.b #h0d,r6l
+ 6e1c: 6efe0001     mov.b r6l,@(h0001,r7)
+ 6e20: 18ee         sub.b r6l,r6l
+ 6e22: 68fe         mov.b r6l,@r7
+ 6e24: 400a         bra h6e30
+*6e26: fe0c         mov.b #h0c,r6l
+ 6e28: 6efe0001     mov.b r6l,@(h0001,r7)
+ 6e2c: 18ee         sub.b r6l,r6l
+ 6e2e: 68fe         mov.b r6l,@r7
+*6e30: 400a         bra h6e3c
+*6e32: fe09         mov.b #h09,r6l
+ 6e34: 6efe0001     mov.b r6l,@(h0001,r7)
+ 6e38: fe04         mov.b #h04,r6l
+ 6e3a: 68fe         mov.b r6l,@r7
+*6e3c: 402c         bra h6e6a
+*6e3e: ae04         cmp.b #h04,r6l
+ 6e40: 440c         bcc h6e4e
+ 6e42: fe02         mov.b #h02,r6l
+ 6e44: 6efe0001     mov.b r6l,@(h0001,r7)
+ 6e48: fe08         mov.b #h08,r6l
+ 6e4a: 68fe         mov.b r6l,@r7
+ 6e4c: 400a         bra h6e58
+*6e4e: fe06         mov.b #h06,r6l
+ 6e50: 6efe0001     mov.b r6l,@(h0001,r7)
+ 6e54: fe0c         mov.b #h0c,r6l
+ 6e56: 68fe         mov.b r6l,@r7
+*6e58: 6e7e0007     mov.b @(h0007,r7),r6l
+ 6e5c: ae05         cmp.b #h05,r6l
+ 6e5e: 460a         bne h6e6a
+ 6e60: fe03         mov.b #h03,r6l
+ 6e62: 6efe0001     mov.b r6l,@(h0001,r7)
+ 6e66: fe0c         mov.b #h0c,r6l
+ 6e68: 68fe         mov.b r6l,@r7
+*6e6a: 6a0ef873     mov.b @hf873,r6l
+ 6e6e: eef3         and #hf3,r6l
+ 6e70: 687d         mov.b @r7,r5l
+ 6e72: 14de         or r5l,r6l
+ 6e74: 1955         sub.w r5,r5
+ 6e76: 6df5         mov.w r5,@-r7
+ 6e78: 6a8ef873     mov.b r6l,@hf873
+ 6e7c: 6df5         mov.w r5,@-r7
+ 6e7e: fe84         mov.b #h84,r6l
+ 6e80: 6df6         mov.w r6,@-r7
+ 6e82: fef3         mov.b #hf3,r6l
+ 6e84: 5e0041b4     jsr @h41b4
+ 6e88: 0b87         adds #2,r7
+ 6e8a: 0b87         adds #2,r7
+ 6e8c: 0b87         adds #2,r7
+ 6e8e: 6a0ef873     mov.b @hf873,r6l
+ 6e92: 1866         sub.b r6h,r6h
+ 6e94: 6df6         mov.w r6,@-r7
+ 6e96: 18ee         sub.b r6l,r6l
+ 6e98: 6df6         mov.w r6,@-r7
+ 6e9a: fea0         mov.b #ha0,r6l
+ 6e9c: 6df6         mov.w r6,@-r7
+ 6e9e: fef2         mov.b #hf2,r6l
+ 6ea0: 5e0041b4     jsr @h41b4
+ 6ea4: 0b87         adds #2,r7
+ 6ea6: 0b87         adds #2,r7
+ 6ea8: 0b87         adds #2,r7
+ 6eaa: 6e7e0001     mov.b @(h0001,r7),r6l
+ 6eae: 1866         sub.b r6h,r6h
+ 6eb0: 6df6         mov.w r6,@-r7
+ 6eb2: 18ee         sub.b r6l,r6l
+ 6eb4: 6df6         mov.w r6,@-r7
+ 6eb6: fe80         mov.b #h80,r6l
+ 6eb8: 6df6         mov.w r6,@-r7
+ 6eba: fef3         mov.b #hf3,r6l
+ 6ebc: 5e0041b4     jsr @h41b4
+ 6ec0: 0b87         adds #2,r7
+ 6ec2: 0b87         adds #2,r7
+ 6ec4: 0b87         adds #2,r7
+ 6ec6: 6e7e0007     mov.b @(h0007,r7),r6l
+ 6eca: 6a8ef7ba     mov.b r6l,@hf7ba
+ 6ece: 5e005e58     jsr @h5e58
+ 6ed2: 5e0062e0     jsr @h62e0
+ 6ed6: 5e0070ec     jsr @h70ec
+ 6eda: 5e0023c6     jsr @h23c6
+ 6ede: 6e7e0007     mov.b @(h0007,r7),r6l
+ 6ee2: 6a8ef7ba     mov.b r6l,@hf7ba
+ 6ee6: 1866         sub.b r6h,r6h
+ 6ee8: ce80         or #h80,r6l
+ 6eea: c64b         or #h4b,r6h
+ 6eec: 5e0011c2     jsr @h11c2
+ 6ef0: 79060008     mov.w #h0008,r6
+ 6ef4: 0967         add.w r6,r7
+ 6ef6: 6d75         mov.w @r7+,r5
+ 6ef8: 6d74         mov.w @r7+,r4
+ 6efa: 6d73         mov.w @r7+,r3
+ 6efc: 6d72         mov.w @r7+,r2
+ 6efe: 6d71         mov.w @r7+,r1
+ 6f00: 6d70         mov.w @r7+,r0
+ 6f02: 5470         rts
+
+; ==== sub_6f04  called from: 4d5a 4d7c 4d9e 5b32
+ 6f04: 6df0         mov.w r0,@-r7
+ 6f06: 6df1         mov.w r1,@-r7
+ 6f08: 6df2         mov.w r2,@-r7
+ 6f0a: 6df3         mov.w r3,@-r7
+ 6f0c: 6df4         mov.w r4,@-r7
+ 6f0e: 6df5         mov.w r5,@-r7
+ 6f10: 6df6         mov.w r6,@-r7
+ 6f12: 1b87         subs #2,r7
+ 6f14: 6e7e0003     mov.b @(h0003,r7),r6l
+ 6f18: 462c         bne h6f46
+ 6f1a: 6a0ef7b9     mov.b @hf7b9,r6l
+ 6f1e: ce80         or #h80,r6l
+ 6f20: 0ced         mov.b r6l,r5l
+ 6f22: 6a8ef7b9     mov.b r6l,@hf7b9
+ 6f26: 1855         sub.b r5h,r5h
+ 6f28: 6df5         mov.w r5,@-r7
+ 6f2a: 18ee         sub.b r6l,r6l
+ 6f2c: 6df6         mov.w r6,@-r7
+ 6f2e: feb0         mov.b #hb0,r6l
+ 6f30: 6df6         mov.w r6,@-r7
+ 6f32: fef2         mov.b #hf2,r6l
+ 6f34: 5e0041b4     jsr @h41b4
+ 6f38: 0b87         adds #2,r7
+ 6f3a: 0b87         adds #2,r7
+ 6f3c: 0b87         adds #2,r7
+ 6f3e: 79065002     mov.w #h5002,r6
+ 6f42: 5e0011c2     jsr @h11c2
+*6f46: 6e7e0003     mov.b @(h0003,r7),r6l
+ 6f4a: ae01         cmp.b #h01,r6l
+ 6f4c: 462c         bne h6f7a
+ 6f4e: 6a0ef7b9     mov.b @hf7b9,r6l
+ 6f52: ee7f         and #h7f,r6l
+ 6f54: 0ced         mov.b r6l,r5l
+ 6f56: 6a8ef7b9     mov.b r6l,@hf7b9
+ 6f5a: 1855         sub.b r5h,r5h
+ 6f5c: 6df5         mov.w r5,@-r7
+ 6f5e: 18ee         sub.b r6l,r6l
+ 6f60: 6df6         mov.w r6,@-r7
+ 6f62: feb0         mov.b #hb0,r6l
+ 6f64: 6df6         mov.w r6,@-r7
+ 6f66: fef2         mov.b #hf2,r6l
+ 6f68: 5e0041b4     jsr @h41b4
+ 6f6c: 0b87         adds #2,r7
+ 6f6e: 0b87         adds #2,r7
+ 6f70: 0b87         adds #2,r7
+ 6f72: 79065004     mov.w #h5004,r6
+ 6f76: 5e0011c2     jsr @h11c2
+*6f7a: 0b87         adds #2,r7
+ 6f7c: 0b87         adds #2,r7
+ 6f7e: 6d75         mov.w @r7+,r5
+ 6f80: 6d74         mov.w @r7+,r4
+ 6f82: 6d73         mov.w @r7+,r3
+ 6f84: 6d72         mov.w @r7+,r2
+ 6f86: 6d71         mov.w @r7+,r1
+ 6f88: 6d70         mov.w @r7+,r0
+ 6f8a: 5470         rts
+
+; ==== sub_6f8c  called from: 
+ 6f8c: 6df0         mov.w r0,@-r7
+ 6f8e: 6df1         mov.w r1,@-r7
+ 6f90: 6df2         mov.w r2,@-r7
+ 6f92: 6df3         mov.w r3,@-r7
+ 6f94: 6df4         mov.w r4,@-r7
+ 6f96: 6df5         mov.w r5,@-r7
+ 6f98: 6df6         mov.w r6,@-r7
+ 6f9a: 7906fff4     mov.w #hfff4,r6
+ 6f9e: 0967         add.w r6,r7
+ 6fa0: 6e7e001e     mov.b @(h001e,r7),r6l
+ 6fa4: ee0f         and #h0f,r6l
+ 6fa6: 6e7d001e     mov.b @(h001e,r7),r5l
+ 6faa: 110d         shlr r5l
+ 6fac: 110d         shlr r5l
+ 6fae: 110d         shlr r5l
+ 6fb0: 110d         shlr r5l
+ 6fb2: 6efd0001     mov.b r5l,@(h0001,r7)
+ 6fb6: 68fe         mov.b r6l,@r7
+ 6fb8: ae04         cmp.b #h04,r6l
+ 6fba: 446a         bcc h7026
+ 6fbc: 6e7e0001     mov.b @(h0001,r7),r6l
+ 6fc0: ae06         cmp.b #h06,r6l
+ 6fc2: 4462         bcc h7026
+ 6fc4: 6e7e001f     mov.b @(h001f,r7),r6l
+ 6fc8: 1866         sub.b r6h,r6h
+ 6fca: 0ce6         mov.b r6l,r6h
+ 6fcc: 18ee         sub.b r6l,r6l
+ 6fce: 6e7d0020     mov.b @(h0020,r7),r5l
+ 6fd2: 1855         sub.b r5h,r5h
+ 6fd4: 14ed         or r6l,r5l
+ 6fd6: 1465         or r6h,r5h
+ 6fd8: 6e7e0001     mov.b @(h0001,r7),r6l
+ 6fdc: 1866         sub.b r6h,r6h
+ 6fde: fc03         mov.b #h03,r4l
+*6fe0: 0966         add.w r6,r6
+ 6fe2: 1a0c         dec r4l
+ 6fe4: 46fa         bne h6fe0
+ 6fe6: 687c         mov.b @r7,r4l
+ 6fe8: 1844         sub.b r4h,r4h
+ 6fea: 0944         add.w r4,r4
+ 6fec: 0946         add.w r4,r6
+ 6fee: 6fe5f8a6     mov.w r5,@(hf8a6,r6)
+ 6ff2: 6ff5000a     mov.w r5,@(h000a,r7)
+ 6ff6: 6e7e0001     mov.b @(h0001,r7),r6l
+ 6ffa: 1866         sub.b r6h,r6h
+ 6ffc: fd03         mov.b #h03,r5l
+*6ffe: 0966         add.w r6,r6
+ 7000: 1a0d         dec r5l
+ 7002: 46fa         bne h6ffe
+ 7004: 687d         mov.b @r7,r5l
+ 7006: 1855         sub.b r5h,r5h
+ 7008: 0955         add.w r5,r5
+ 700a: 0956         add.w r5,r6
+ 700c: 6f66f8a6     mov.w @(hf8a6,r6),r6
+ 7010: 6df6         mov.w r6,@-r7
+ 7012: feac         mov.b #hac,r6l
+ 7014: 6df6         mov.w r6,@-r7
+ 7016: fe8c         mov.b #h8c,r6l
+ 7018: 6df6         mov.w r6,@-r7
+ 701a: fef3         mov.b #hf3,r6l
+ 701c: 5e0041b4     jsr @h41b4
+ 7020: 0b87         adds #2,r7
+ 7022: 0b87         adds #2,r7
+ 7024: 0b87         adds #2,r7
+*7026: 7906000c     mov.w #h000c,r6
+ 702a: 0967         add.w r6,r7
+ 702c: 6d76         mov.w @r7+,r6
+ 702e: 6d75         mov.w @r7+,r5
+ 7030: 6d74         mov.w @r7+,r4
+ 7032: 6d73         mov.w @r7+,r3
+ 7034: 6d72         mov.w @r7+,r2
+ 7036: 6d71         mov.w @r7+,r1
+ 7038: 6d70         mov.w @r7+,r0
+ 703a: 5470         rts
+
+; ==== sub_703c  called from: 
+ 703c: 6df0         mov.w r0,@-r7
+ 703e: 6df1         mov.w r1,@-r7
+ 7040: 6df2         mov.w r2,@-r7
+ 7042: 6df3         mov.w r3,@-r7
+ 7044: 6df4         mov.w r4,@-r7
+ 7046: 6df5         mov.w r5,@-r7
+ 7048: 6df6         mov.w r6,@-r7
+ 704a: 7906fff6     mov.w #hfff6,r6
+ 704e: 0967         add.w r6,r7
+ 7050: 6e7e001c     mov.b @(h001c,r7),r6l
+ 7054: ee0f         and #h0f,r6l
+ 7056: 6e7d001c     mov.b @(h001c,r7),r5l
+ 705a: 110d         shlr r5l
+ 705c: 110d         shlr r5l
+ 705e: 110d         shlr r5l
+ 7060: 110d         shlr r5l
+ 7062: 6efd0001     mov.b r5l,@(h0001,r7)
+ 7066: 68fe         mov.b r6l,@r7
+ 7068: ae04         cmp.b #h04,r6l
+ 706a: 446a         bcc h70d6
+ 706c: 6e7e0001     mov.b @(h0001,r7),r6l
+ 7070: ae06         cmp.b #h06,r6l
+ 7072: 4462         bcc h70d6
+ 7074: 6e7e001d     mov.b @(h001d,r7),r6l
+ 7078: 1866         sub.b r6h,r6h
+ 707a: 0ce6         mov.b r6l,r6h
+ 707c: 18ee         sub.b r6l,r6l
+ 707e: 6e7d001e     mov.b @(h001e,r7),r5l
+ 7082: 1855         sub.b r5h,r5h
+ 7084: 14ed         or r6l,r5l
+ 7086: 1465         or r6h,r5h
+ 7088: 6e7e0001     mov.b @(h0001,r7),r6l
+ 708c: 1866         sub.b r6h,r6h
+ 708e: fc03         mov.b #h03,r4l
+*7090: 0966         add.w r6,r6
+ 7092: 1a0c         dec r4l
+ 7094: 46fa         bne h7090
+ 7096: 687c         mov.b @r7,r4l
+ 7098: 1844         sub.b r4h,r4h
+ 709a: 0944         add.w r4,r4
+ 709c: 0946         add.w r4,r6
+ 709e: 6fe5f876     mov.w r5,@(hf876,r6)
+ 70a2: 6ff50008     mov.w r5,@(h0008,r7)
+ 70a6: 6e7e0001     mov.b @(h0001,r7),r6l
+ 70aa: 1866         sub.b r6h,r6h
+ 70ac: fd03         mov.b #h03,r5l
+*70ae: 0966         add.w r6,r6
+ 70b0: 1a0d         dec r5l
+ 70b2: 46fa         bne h70ae
+ 70b4: 687d         mov.b @r7,r5l
+ 70b6: 1855         sub.b r5h,r5h
+ 70b8: 0955         add.w r5,r5
+ 70ba: 0956         add.w r5,r6
+ 70bc: 6f66f876     mov.w @(hf876,r6),r6
+ 70c0: 6df6         mov.w r6,@-r7
+ 70c2: feac         mov.b #hac,r6l
+ 70c4: 6df6         mov.w r6,@-r7
+ 70c6: fe8d         mov.b #h8d,r6l
+ 70c8: 6df6         mov.w r6,@-r7
+ 70ca: fef3         mov.b #hf3,r6l
+ 70cc: 5e0041b4     jsr @h41b4
+ 70d0: 0b87         adds #2,r7
+ 70d2: 0b87         adds #2,r7
+ 70d4: 0b87         adds #2,r7
+*70d6: 7906000a     mov.w #h000a,r6
+ 70da: 0967         add.w r6,r7
+ 70dc: 6d76         mov.w @r7+,r6
+ 70de: 6d75         mov.w @r7+,r5
+ 70e0: 6d74         mov.w @r7+,r4
+ 70e2: 6d73         mov.w @r7+,r3
+ 70e4: 6d72         mov.w @r7+,r2
+ 70e6: 6d71         mov.w @r7+,r1
+ 70e8: 6d70         mov.w @r7+,r0
+ 70ea: 5470         rts
+
+; ==== sub_70ec  called from: 871e 827e 7ea6 7e3c 6ed6 6664 65ce 61c4 252e 1e48
+ 70ec: 6df0         mov.w r0,@-r7
+ 70ee: 6df1         mov.w r1,@-r7
+ 70f0: 6df2         mov.w r2,@-r7
+ 70f2: 6df3         mov.w r3,@-r7
+ 70f4: 6df4         mov.w r4,@-r7
+ 70f6: 6df5         mov.w r5,@-r7
+ 70f8: 6df6         mov.w r6,@-r7
+ 70fa: 1b87         subs #2,r7
+ 70fc: 6a0efa3c     mov.b @hfa3c,r6l
+ 7100: ee0f         and #h0f,r6l
+ 7102: 68fe         mov.b r6l,@r7
+ 7104: 0cee         mov.b r6l,r6l
+ 7106: 4604         bne h710c
+ 7108: fe04         mov.b #h04,r6l
+ 710a: 68fe         mov.b r6l,@r7
+*710c: 687e         mov.b @r7,r6l
+ 710e: 1a0e         dec r6l
+ 7110: 6a0df7ba     mov.b @hf7ba,r5l
+ 7114: 0cdc         mov.b r5l,r4l
+ 7116: 1844         sub.b r4h,r4h
+ 7118: f603         mov.b #h03,r6h
+*711a: 0944         add.w r4,r4
+ 711c: 1a06         dec r6h
+ 711e: 46fa         bne h711a
+ 7120: 0ceb         mov.b r6l,r3l
+ 7122: 1833         sub.b r3h,r3h
+ 7124: 0933         add.w r3,r3
+ 7126: 0934         add.w r3,r4
+ 7128: 6f44f876     mov.w @(hf876,r4),r4
+ 712c: 6df4         mov.w r4,@-r7
+ 712e: fcac         mov.b #hac,r4l
+ 7130: 6efd0003     mov.b r5l,@(h0003,r7)
+ 7134: 6efe0002     mov.b r6l,@(h0002,r7)
+ 7138: 6df4         mov.w r4,@-r7
+ 713a: fe8d         mov.b #h8d,r6l
+ 713c: 6df6         mov.w r6,@-r7
+ 713e: fef3         mov.b #hf3,r6l
+ 7140: 5e0041b4     jsr @h41b4
+ 7144: 0b87         adds #2,r7
+ 7146: 0b87         adds #2,r7
+ 7148: 0b87         adds #2,r7
+ 714a: 6e7e0001     mov.b @(h0001,r7),r6l
+ 714e: 1866         sub.b r6h,r6h
+ 7150: fd03         mov.b #h03,r5l
+*7152: 0966         add.w r6,r6
+ 7154: 1a0d         dec r5l
+ 7156: 46fa         bne h7152
+ 7158: 687d         mov.b @r7,r5l
+ 715a: 1855         sub.b r5h,r5h
+ 715c: 0955         add.w r5,r5
+ 715e: 0956         add.w r5,r6
+ 7160: 6f66f8a6     mov.w @(hf8a6,r6),r6
+ 7164: 6df6         mov.w r6,@-r7
+ 7166: 0cce         mov.b r4l,r6l
+ 7168: 6df6         mov.w r6,@-r7
+ 716a: fe8c         mov.b #h8c,r6l
+ 716c: 6df6         mov.w r6,@-r7
+ 716e: fef3         mov.b #hf3,r6l
+ 7170: 5e0041b4     jsr @h41b4
+ 7174: 0b87         adds #2,r7
+ 7176: 0b87         adds #2,r7
+ 7178: 0b87         adds #2,r7
+ 717a: 6e7e0001     mov.b @(h0001,r7),r6l
+ 717e: 1866         sub.b r6h,r6h
+ 7180: fd03         mov.b #h03,r5l
+*7182: 0966         add.w r6,r6
+ 7184: 1a0d         dec r5l
+ 7186: 46fa         bne h7182
+ 7188: 687d         mov.b @r7,r5l
+ 718a: 1855         sub.b r5h,r5h
+ 718c: 0955         add.w r5,r5
+ 718e: 0956         add.w r5,r6
+ 7190: 6f66f8d6     mov.w @(hf8d6,r6),r6
+ 7194: 6df6         mov.w r6,@-r7
+ 7196: feb0         mov.b #hb0,r6l
+ 7198: 6df6         mov.w r6,@-r7
+ 719a: fe91         mov.b #h91,r6l
+ 719c: 6df6         mov.w r6,@-r7
+ 719e: fef3         mov.b #hf3,r6l
+ 71a0: 5e0041b4     jsr @h41b4
+ 71a4: 0b87         adds #2,r7
+ 71a6: 0b87         adds #2,r7
+ 71a8: 0b87         adds #2,r7
+ 71aa: 6e7e0001     mov.b @(h0001,r7),r6l
+ 71ae: 1866         sub.b r6h,r6h
+ 71b0: fd03         mov.b #h03,r5l
+*71b2: 0966         add.w r6,r6
+ 71b4: 1a0d         dec r5l
+ 71b6: 46fa         bne h71b2
+ 71b8: 687d         mov.b @r7,r5l
+ 71ba: 1855         sub.b r5h,r5h
+ 71bc: 0955         add.w r5,r5
+ 71be: 0956         add.w r5,r6
+ 71c0: 6f66f906     mov.w @(hf906,r6),r6
+ 71c4: 6df6         mov.w r6,@-r7
+ 71c6: feb0         mov.b #hb0,r6l
+ 71c8: 6df6         mov.w r6,@-r7
+ 71ca: fe90         mov.b #h90,r6l
+ 71cc: 6df6         mov.w r6,@-r7
+ 71ce: fef3         mov.b #hf3,r6l
+ 71d0: 5e0041b4     jsr @h41b4
+ 71d4: 0b87         adds #2,r7
+ 71d6: 0b87         adds #2,r7
+ 71d8: 0b87         adds #2,r7
+ 71da: 0b87         adds #2,r7
+ 71dc: 6d76         mov.w @r7+,r6
+ 71de: 6d75         mov.w @r7+,r5
+ 71e0: 6d74         mov.w @r7+,r4
+ 71e2: 6d73         mov.w @r7+,r3
+ 71e4: 6d72         mov.w @r7+,r2
+ 71e6: 6d71         mov.w @r7+,r1
+ 71e8: 6d70         mov.w @r7+,r0
+ 71ea: 5470         rts
+
+; ==== sub_71ec  called from: 
+ 71ec: 6df0         mov.w r0,@-r7
+ 71ee: 6df1         mov.w r1,@-r7
+ 71f0: 6df2         mov.w r2,@-r7
+ 71f2: 6df3         mov.w r3,@-r7
+ 71f4: 6df4         mov.w r4,@-r7
+ 71f6: 6df5         mov.w r5,@-r7
+ 71f8: 6df6         mov.w r6,@-r7
+ 71fa: 7906fff6     mov.w #hfff6,r6
+ 71fe: 0967         add.w r6,r7
+ 7200: 6e7e001c     mov.b @(h001c,r7),r6l
+ 7204: ee0f         and #h0f,r6l
+ 7206: 6e7d001c     mov.b @(h001c,r7),r5l
+ 720a: 110d         shlr r5l
+ 720c: 110d         shlr r5l
+ 720e: 110d         shlr r5l
+ 7210: 110d         shlr r5l
+ 7212: 6efd0001     mov.b r5l,@(h0001,r7)
+ 7216: 68fe         mov.b r6l,@r7
+ 7218: ae04         cmp.b #h04,r6l
+ 721a: 446a         bcc h7286
+ 721c: 6e7e0001     mov.b @(h0001,r7),r6l
+ 7220: ae06         cmp.b #h06,r6l
+ 7222: 4462         bcc h7286
+ 7224: 6e7e001d     mov.b @(h001d,r7),r6l
+ 7228: 1866         sub.b r6h,r6h
+ 722a: 0ce6         mov.b r6l,r6h
+ 722c: 18ee         sub.b r6l,r6l
+ 722e: 6e7d001e     mov.b @(h001e,r7),r5l
+ 7232: 1855         sub.b r5h,r5h
+ 7234: 14ed         or r6l,r5l
+ 7236: 1465         or r6h,r5h
+ 7238: 6e7e0001     mov.b @(h0001,r7),r6l
+ 723c: 1866         sub.b r6h,r6h
+ 723e: fc03         mov.b #h03,r4l
+*7240: 0966         add.w r6,r6
+ 7242: 1a0c         dec r4l
+ 7244: 46fa         bne h7240
+ 7246: 687c         mov.b @r7,r4l
+ 7248: 1844         sub.b r4h,r4h
+ 724a: 0944         add.w r4,r4
+ 724c: 0946         add.w r4,r6
+ 724e: 6fe5f906     mov.w r5,@(hf906,r6)
+ 7252: 6ff50008     mov.w r5,@(h0008,r7)
+ 7256: 6e7e0001     mov.b @(h0001,r7),r6l
+ 725a: 1866         sub.b r6h,r6h
+ 725c: fd03         mov.b #h03,r5l
+*725e: 0966         add.w r6,r6
+ 7260: 1a0d         dec r5l
+ 7262: 46fa         bne h725e
+ 7264: 687d         mov.b @r7,r5l
+ 7266: 1855         sub.b r5h,r5h
+ 7268: 0955         add.w r5,r5
+ 726a: 0956         add.w r5,r6
+ 726c: 6f66f906     mov.w @(hf906,r6),r6
+ 7270: 6df6         mov.w r6,@-r7
+ 7272: feb0         mov.b #hb0,r6l
+ 7274: 6df6         mov.w r6,@-r7
+ 7276: fe90         mov.b #h90,r6l
+ 7278: 6df6         mov.w r6,@-r7
+ 727a: fef3         mov.b #hf3,r6l
+ 727c: 5e0041b4     jsr @h41b4
+ 7280: 0b87         adds #2,r7
+ 7282: 0b87         adds #2,r7
+ 7284: 0b87         adds #2,r7
+*7286: 7906000a     mov.w #h000a,r6
+ 728a: 0967         add.w r6,r7
+ 728c: 6d76         mov.w @r7+,r6
+ 728e: 6d75         mov.w @r7+,r5
+ 7290: 6d74         mov.w @r7+,r4
+ 7292: 6d73         mov.w @r7+,r3
+ 7294: 6d72         mov.w @r7+,r2
+ 7296: 6d71         mov.w @r7+,r1
+ 7298: 6d70         mov.w @r7+,r0
+ 729a: 5470         rts
+
+; ==== sub_729c  called from: 
+ 729c: 6df0         mov.w r0,@-r7
+ 729e: 6df1         mov.w r1,@-r7
+ 72a0: 6df2         mov.w r2,@-r7
+ 72a2: 6df3         mov.w r3,@-r7
+ 72a4: 6df4         mov.w r4,@-r7
+ 72a6: 6df5         mov.w r5,@-r7
+ 72a8: 6df6         mov.w r6,@-r7
+ 72aa: 7906fff6     mov.w #hfff6,r6
+ 72ae: 0967         add.w r6,r7
+ 72b0: 6e7e001c     mov.b @(h001c,r7),r6l
+ 72b4: ee0f         and #h0f,r6l
+ 72b6: 6e7d001c     mov.b @(h001c,r7),r5l
+ 72ba: 110d         shlr r5l
+ 72bc: 110d         shlr r5l
+ 72be: 110d         shlr r5l
+ 72c0: 110d         shlr r5l
+ 72c2: 6efd0001     mov.b r5l,@(h0001,r7)
+ 72c6: 68fe         mov.b r6l,@r7
+ 72c8: ae04         cmp.b #h04,r6l
+ 72ca: 446a         bcc h7336
+ 72cc: 6e7e0001     mov.b @(h0001,r7),r6l
+ 72d0: ae06         cmp.b #h06,r6l
+ 72d2: 4462         bcc h7336
+ 72d4: 6e7e001d     mov.b @(h001d,r7),r6l
+ 72d8: 1866         sub.b r6h,r6h
+ 72da: 0ce6         mov.b r6l,r6h
+ 72dc: 18ee         sub.b r6l,r6l
+ 72de: 6e7d001e     mov.b @(h001e,r7),r5l
+ 72e2: 1855         sub.b r5h,r5h
+ 72e4: 14ed         or r6l,r5l
+ 72e6: 1465         or r6h,r5h
+ 72e8: 6e7e0001     mov.b @(h0001,r7),r6l
+ 72ec: 1866         sub.b r6h,r6h
+ 72ee: fc03         mov.b #h03,r4l
+*72f0: 0966         add.w r6,r6
+ 72f2: 1a0c         dec r4l
+ 72f4: 46fa         bne h72f0
+ 72f6: 687c         mov.b @r7,r4l
+ 72f8: 1844         sub.b r4h,r4h
+ 72fa: 0944         add.w r4,r4
+ 72fc: 0946         add.w r4,r6
+ 72fe: 6fe5f8d6     mov.w r5,@(hf8d6,r6)
+ 7302: 6ff50008     mov.w r5,@(h0008,r7)
+ 7306: 6e7e0001     mov.b @(h0001,r7),r6l
+ 730a: 1866         sub.b r6h,r6h
+ 730c: fd03         mov.b #h03,r5l
+*730e: 0966         add.w r6,r6
+ 7310: 1a0d         dec r5l
+ 7312: 46fa         bne h730e
+ 7314: 687d         mov.b @r7,r5l
+ 7316: 1855         sub.b r5h,r5h
+ 7318: 0955         add.w r5,r5
+ 731a: 0956         add.w r5,r6
+ 731c: 6f66f8d6     mov.w @(hf8d6,r6),r6
+ 7320: 6df6         mov.w r6,@-r7
+ 7322: feb0         mov.b #hb0,r6l
+ 7324: 6df6         mov.w r6,@-r7
+ 7326: fe91         mov.b #h91,r6l
+ 7328: 6df6         mov.w r6,@-r7
+ 732a: fef3         mov.b #hf3,r6l
+ 732c: 5e0041b4     jsr @h41b4
+ 7330: 0b87         adds #2,r7
+ 7332: 0b87         adds #2,r7
+ 7334: 0b87         adds #2,r7
+*7336: 7906000a     mov.w #h000a,r6
+ 733a: 0967         add.w r6,r7
+ 733c: 6d76         mov.w @r7+,r6
+ 733e: 6d75         mov.w @r7+,r5
+ 7340: 6d74         mov.w @r7+,r4
+ 7342: 6d73         mov.w @r7+,r3
+ 7344: 6d72         mov.w @r7+,r2
+ 7346: 6d71         mov.w @r7+,r1
+ 7348: 6d70         mov.w @r7+,r0
+ 734a: 5470         rts
+
+; ==== sub_734c  called from: 8722 8286 7eae 7e44 6668 65d2 1e4c
+ 734c: 6df0         mov.w r0,@-r7
+ 734e: 6df1         mov.w r1,@-r7
+ 7350: 6df2         mov.w r2,@-r7
+ 7352: 6df3         mov.w r3,@-r7
+ 7354: 6df4         mov.w r4,@-r7
+ 7356: 6df5         mov.w r5,@-r7
+ 7358: 6df6         mov.w r6,@-r7
+ 735a: 7906ffe8     mov.w #hffe8,r6
+ 735e: 0967         add.w r6,r7
+ 7360: 6a0ef872     mov.b @hf872,r6l
+ 7364: ae1a         cmp.b #h1a,r6l
+ 7366: 4310         bls h7378
+ 7368: 0ced         mov.b r6l,r5l
+ 736a: 1855         sub.b r5h,r5h
+ 736c: 79060039     mov.w #h0039,r6
+ 7370: 1956         sub.w r5,r6
+ 7372: 6ff60004     mov.w r6,@(h0004,r7)
+ 7376: 400e         bra h7386
+*7378: fd0a         mov.b #h0a,r5l
+ 737a: 50e5         mulxu r6l,r5
+ 737c: 7906012c     mov.w #h012c,r6
+ 7380: 1956         sub.w r5,r6
+ 7382: 6ff60004     mov.w r6,@(h0004,r7)
+*7386: 18ee         sub.b r6l,r6l
+ 7388: 6efe0001     mov.b r6l,@(h0001,r7)
+ 738c: 7906012c     mov.w #h012c,r6
+ 7390: 6ff60006     mov.w r6,@(h0006,r7)
+ 7394: 79060032     mov.w #h0032,r6
+ 7398: 6ff60008     mov.w r6,@(h0008,r7)
+ 739c: 6a0ef872     mov.b @hf872,r6l
+ 73a0: ae05         cmp.b #h05,r6l
+ 73a2: 450e         bcs h73b2
+ 73a4: fe01         mov.b #h01,r6l
+ 73a6: 6efe0001     mov.b r6l,@(h0001,r7)
+ 73aa: 790600fa     mov.w #h00fa,r6
+ 73ae: 6ff60006     mov.w r6,@(h0006,r7)
+*73b2: 6a0ef872     mov.b @hf872,r6l
+ 73b6: ae0a         cmp.b #h0a,r6l
+ 73b8: 450e         bcs h73c8
+ 73ba: fe02         mov.b #h02,r6l
+ 73bc: 6efe0001     mov.b r6l,@(h0001,r7)
+ 73c0: 790600c8     mov.w #h00c8,r6
+ 73c4: 6ff60006     mov.w r6,@(h0006,r7)
+*73c8: 6a0ef872     mov.b @hf872,r6l
+ 73cc: ae0f         cmp.b #h0f,r6l
+ 73ce: 450e         bcs h73de
+ 73d0: fe03         mov.b #h03,r6l
+ 73d2: 6efe0001     mov.b r6l,@(h0001,r7)
+ 73d6: 79060096     mov.w #h0096,r6
+ 73da: 6ff60006     mov.w r6,@(h0006,r7)
+*73de: 6a0ef872     mov.b @hf872,r6l
+ 73e2: ae14         cmp.b #h14,r6l
+ 73e4: 450e         bcs h73f4
+ 73e6: fe04         mov.b #h04,r6l
+ 73e8: 6efe0001     mov.b r6l,@(h0001,r7)
+ 73ec: 79060064     mov.w #h0064,r6
+ 73f0: 6ff60006     mov.w r6,@(h0006,r7)
+*73f4: 6a0ef872     mov.b @hf872,r6l
+ 73f8: ae19         cmp.b #h19,r6l
+ 73fa: 4516         bcs h7412
+ 73fc: fe05         mov.b #h05,r6l
+ 73fe: 6efe0001     mov.b r6l,@(h0001,r7)
+ 7402: 79060032     mov.w #h0032,r6
+ 7406: 6ff60006     mov.w r6,@(h0006,r7)
+ 740a: 79060028     mov.w #h0028,r6
+ 740e: 6ff60008     mov.w r6,@(h0008,r7)
+*7412: 6a0ef872     mov.b @hf872,r6l
+ 7416: ae2f         cmp.b #h2f,r6l
+ 7418: 4516         bcs h7430
+ 741a: fe06         mov.b #h06,r6l
+ 741c: 6efe0001     mov.b r6l,@(h0001,r7)
+ 7420: 7906000a     mov.w #h000a,r6
+ 7424: 6ff60006     mov.w r6,@(h0006,r7)
+ 7428: 79060005     mov.w #h0005,r6
+ 742c: 6ff60008     mov.w r6,@(h0008,r7)
+*7430: 18ee         sub.b r6l,r6l
+ 7432: 68fe         mov.b r6l,@r7
+ 7434: 7906003c     mov.w #h003c,r6
+ 7438: 6ff60014     mov.w r6,@(h0014,r7)
+ 743c: 79060050     mov.w #h0050,r6
+ 7440: 6ff60016     mov.w r6,@(h0016,r7)
+ 7444: 6b05fa3e     mov.w @hfa3e,r5
+ 7448: 1d56         cmp.w r5,r6
+ 744a: 4414         bcc h7460
+ 744c: fe01         mov.b #h01,r6l
+ 744e: 68fe         mov.b r6l,@r7
+ 7450: 6f760016     mov.w @(h0016,r7),r6
+ 7454: 6ff60014     mov.w r6,@(h0014,r7)
+ 7458: 79060096     mov.w #h0096,r6
+ 745c: 6ff60016     mov.w r6,@(h0016,r7)
+*7460: 6b05fa3e     mov.w @hfa3e,r5
+ 7464: 1d56         cmp.w r5,r6
+ 7466: 4414         bcc h747c
+ 7468: fe02         mov.b #h02,r6l
+ 746a: 68fe         mov.b r6l,@r7
+ 746c: 6f760016     mov.w @(h0016,r7),r6
+ 7470: 6ff60014     mov.w r6,@(h0014,r7)
+ 7474: 790600c8     mov.w #h00c8,r6
+ 7478: 6ff60016     mov.w r6,@(h0016,r7)
+*747c: 6b05fa3e     mov.w @hfa3e,r5
+ 7480: 1d56         cmp.w r5,r6
+ 7482: 4414         bcc h7498
+ 7484: fe03         mov.b #h03,r6l
+ 7486: 68fe         mov.b r6l,@r7
+ 7488: 6f760016     mov.w @(h0016,r7),r6
+ 748c: 6ff60014     mov.w r6,@(h0014,r7)
+ 7490: 7906012c     mov.w #h012c,r6
+ 7494: 6ff60016     mov.w r6,@(h0016,r7)
+*7498: 6b05fa3e     mov.w @hfa3e,r5
+ 749c: 1d56         cmp.w r5,r6
+ 749e: 4414         bcc h74b4
+ 74a0: fe04         mov.b #h04,r6l
+ 74a2: 68fe         mov.b r6l,@r7
+ 74a4: 6f760016     mov.w @(h0016,r7),r6
+ 74a8: 6ff60014     mov.w r6,@(h0014,r7)
+ 74ac: 7906017c     mov.w #h017c,r6
+ 74b0: 6ff60016     mov.w r6,@(h0016,r7)
+*74b4: 6b05fa3e     mov.w @hfa3e,r5
+ 74b8: 1d56         cmp.w r5,r6
+ 74ba: 4414         bcc h74d0
+ 74bc: fe05         mov.b #h05,r6l
+ 74be: 68fe         mov.b r6l,@r7
+ 74c0: 6f760016     mov.w @(h0016,r7),r6
+ 74c4: 6ff60014     mov.w r6,@(h0014,r7)
+ 74c8: 790601e0     mov.w #h01e0,r6
+ 74cc: 6ff60016     mov.w r6,@(h0016,r7)
+*74d0: 6a0ef7c2     mov.b @hf7c2,r6l
+ 74d4: aeff         cmp.b #hff,r6l
+ 74d6: 4704         beq h74dc
+ 74d8: 5a0078f2     jmp @h78f2
+*74dc: 6b06f786     mov.w @hf786,r6
+ 74e0: 6b05f7be     mov.w @hf7be,r5
+ 74e4: 1956         sub.w r5,r6
+ 74e6: 6ff6000a     mov.w r6,@(h000a,r7)
+ 74ea: 6e7e0001     mov.b @(h0001,r7),r6l
+ 74ee: fd1c         mov.b #h1c,r5l
+ 74f0: 50e5         mulxu r6l,r5
+ 74f2: 687e         mov.b @r7,r6l
+ 74f4: 1866         sub.b r6h,r6h
+ 74f6: 0966         add.w r6,r6
+ 74f8: 0966         add.w r6,r6
+ 74fa: 0965         add.w r6,r5
+ 74fc: 6f55f936     mov.w @(hf936,r5),r5
+ 7500: 6e7e0001     mov.b @(h0001,r7),r6l
+ 7504: fc1c         mov.b #h1c,r4l
+ 7506: 50e4         mulxu r6l,r4
+ 7508: 687e         mov.b @r7,r6l
+ 750a: 1866         sub.b r6h,r6h
+ 750c: 0966         add.w r6,r6
+ 750e: 0966         add.w r6,r6
+ 7510: 0964         add.w r6,r4
+ 7512: 6f44f952     mov.w @(hf952,r4),r4
+ 7516: 1945         sub.w r4,r5
+ 7518: 6f760006     mov.w @(h0006,r7),r6
+ 751c: 6f740004     mov.w @(h0004,r7),r4
+ 7520: 1946         sub.w r4,r6
+ 7522: 1944         sub.w r4,r4
+ 7524: 6ff50010     mov.w r5,@(h0010,r7)
+ 7528: 0d45         mov.w r4,r5
+ 752a: 5e0007d0     jsr @h07d0
+ 752e: 0d53         mov.w r5,r3
+ 7530: 0d64         mov.w r6,r4
+ 7532: 6f760010     mov.w @(h0010,r7),r6
+ 7536: 7776         bld #7,r6h
+ 7538: 1edd         subx r5l,r5l
+ 753a: 1e55         subx r5h,r5h
+ 753c: 5e0007b4     jsr @h07b4
+ 7540: 5e000456     jsr @h0456
+ 7544: 6f740008     mov.w @(h0008,r7),r4
+ 7548: 1933         sub.w r3,r3
+ 754a: 6df6         mov.w r6,@-r7
+ 754c: 6df5         mov.w r5,@-r7
+ 754e: 0d35         mov.w r3,r5
+ 7550: 0d46         mov.w r4,r6
+ 7552: 5e0007d0     jsr @h07d0
+ 7556: 0d53         mov.w r5,r3
+ 7558: 0d64         mov.w r6,r4
+ 755a: 6d75         mov.w @r7+,r5
+ 755c: 6d76         mov.w @r7+,r6
+ 755e: 5e000556     jsr @h0556
+ 7562: 5e000758     jsr @h0758
+ 7566: 6e7d0001     mov.b @(h0001,r7),r5l
+ 756a: fc1c         mov.b #h1c,r4l
+ 756c: 50d4         mulxu r5l,r4
+ 756e: 687d         mov.b @r7,r5l
+ 7570: 1855         sub.b r5h,r5h
+ 7572: 0955         add.w r5,r5
+ 7574: 0955         add.w r5,r5
+ 7576: 0954         add.w r5,r4
+ 7578: 6f44f936     mov.w @(hf936,r4),r4
+ 757c: 1964         sub.w r6,r4
+ 757e: 6e7e0001     mov.b @(h0001,r7),r6l
+ 7582: fd1c         mov.b #h1c,r5l
+ 7584: 50e5         mulxu r6l,r5
+ 7586: 687e         mov.b @r7,r6l
+ 7588: 1866         sub.b r6h,r6h
+ 758a: 0966         add.w r6,r6
+ 758c: 0966         add.w r6,r6
+ 758e: 0965         add.w r6,r5
+ 7590: 6f55f93a     mov.w @(hf93a,r5),r5
+ 7594: 6e7e0001     mov.b @(h0001,r7),r6l
+ 7598: fb1c         mov.b #h1c,r3l
+ 759a: 50e3         mulxu r6l,r3
+ 759c: 687e         mov.b @r7,r6l
+ 759e: 1866         sub.b r6h,r6h
+ 75a0: 0966         add.w r6,r6
+ 75a2: 0966         add.w r6,r6
+ 75a4: 0963         add.w r6,r3
+ 75a6: 6f33f956     mov.w @(hf956,r3),r3
+ 75aa: 1935         sub.w r3,r5
+ 75ac: 6f760006     mov.w @(h0006,r7),r6
+ 75b0: 6f730004     mov.w @(h0004,r7),r3
+ 75b4: 1936         sub.w r3,r6
+ 75b6: 1933         sub.w r3,r3
+ 75b8: 6ff50012     mov.w r5,@(h0012,r7)
+ 75bc: 0d35         mov.w r3,r5
+ 75be: 5e0007d0     jsr @h07d0
+ 75c2: 0d53         mov.w r5,r3
+ 75c4: 6ff40010     mov.w r4,@(h0010,r7)
+ 75c8: 0d64         mov.w r6,r4
+ 75ca: 6f760012     mov.w @(h0012,r7),r6
+ 75ce: 7776         bld #7,r6h
+ 75d0: 1edd         subx r5l,r5l
+ 75d2: 1e55         subx r5h,r5h
+ 75d4: 5e0007b4     jsr @h07b4
+ 75d8: 5e000456     jsr @h0456
+ 75dc: 6f740008     mov.w @(h0008,r7),r4
+ 75e0: 1933         sub.w r3,r3
+ 75e2: 6df6         mov.w r6,@-r7
+ 75e4: 6df5         mov.w r5,@-r7
+ 75e6: 0d35         mov.w r3,r5
+ 75e8: 0d46         mov.w r4,r6
+ 75ea: 5e0007d0     jsr @h07d0
+ 75ee: 0d53         mov.w r5,r3
+ 75f0: 0d64         mov.w r6,r4
+ 75f2: 6d75         mov.w @r7+,r5
+ 75f4: 6d76         mov.w @r7+,r6
+ 75f6: 5e000556     jsr @h0556
+ 75fa: 5e000758     jsr @h0758
+ 75fe: 6e7d0001     mov.b @(h0001,r7),r5l
+ 7602: fc1c         mov.b #h1c,r4l
+ 7604: 50d4         mulxu r5l,r4
+ 7606: 687d         mov.b @r7,r5l
+ 7608: 1855         sub.b r5h,r5h
+ 760a: 0955         add.w r5,r5
+ 760c: 0955         add.w r5,r5
+ 760e: 0954         add.w r5,r4
+ 7610: 6f44f93a     mov.w @(hf93a,r4),r4
+ 7614: 1964         sub.w r6,r4
+ 7616: 6ff40012     mov.w r4,@(h0012,r7)
+ 761a: 6f760010     mov.w @(h0010,r7),r6
+ 761e: 1964         sub.w r6,r4
+ 7620: 6f760014     mov.w @(h0014,r7),r6
+ 7624: 6b05fa3e     mov.w @hfa3e,r5
+ 7628: 1956         sub.w r5,r6
+ 762a: 7776         bld #7,r6h
+ 762c: 1edd         subx r5l,r5l
+ 762e: 1e55         subx r5h,r5h
+ 7630: 5e0007b4     jsr @h07b4
+ 7634: 0d53         mov.w r5,r3
+ 7636: 6ff4000e     mov.w r4,@(h000e,r7)
+ 763a: 0d64         mov.w r6,r4
+ 763c: 6f76000e     mov.w @(h000e,r7),r6
+ 7640: 7776         bld #7,r6h
+ 7642: 1edd         subx r5l,r5l
+ 7644: 1e55         subx r5h,r5h
+ 7646: 5e0007b4     jsr @h07b4
+ 764a: 5e000456     jsr @h0456
+ 764e: 6f740016     mov.w @(h0016,r7),r4
+ 7652: 6f730014     mov.w @(h0014,r7),r3
+ 7656: 1934         sub.w r3,r4
+ 7658: 7774         bld #7,r4h
+ 765a: 1ebb         subx r3l,r3l
+ 765c: 1e33         subx r3h,r3h
+ 765e: 6df6         mov.w r6,@-r7
+ 7660: 6df5         mov.w r5,@-r7
+ 7662: 0d35         mov.w r3,r5
+ 7664: 0d46         mov.w r4,r6
+ 7666: 5e0007b4     jsr @h07b4
+ 766a: 0d53         mov.w r5,r3
+ 766c: 0d64         mov.w r6,r4
+ 766e: 6d75         mov.w @r7+,r5
+ 7670: 6d76         mov.w @r7+,r6
+ 7672: 5e000556     jsr @h0556
+ 7676: 5e000758     jsr @h0758
+ 767a: 6f750010     mov.w @(h0010,r7),r5
+ 767e: 1965         sub.w r6,r5
+ 7680: 6b85f7be     mov.w r5,@hf7be
+ 7684: 6f750010     mov.w @(h0010,r7),r5
+ 7688: 1965         sub.w r6,r5
+ 768a: 6ff6000e     mov.w r6,@(h000e,r7)
+ 768e: adff         cmp.b #hff,r5l
+ 7690: b50f         subx #h0f,r5h
+ 7692: 4f08         ble h769c
+ 7694: 79060fff     mov.w #h0fff,r6
+ 7698: 6b86f7be     mov.w r6,@hf7be
+*769c: 6f760010     mov.w @(h0010,r7),r6
+ 76a0: 6f75000e     mov.w @(h000e,r7),r5
+ 76a4: 1956         sub.w r5,r6
+ 76a6: 0d66         mov.w r6,r6
+ 76a8: 4c06         bge h76b0
+ 76aa: 1966         sub.w r6,r6
+ 76ac: 6b86f7be     mov.w r6,@hf7be
+*76b0: 6b06f7be     mov.w @hf7be,r6
+ 76b4: 6f75000a     mov.w @(h000a,r7),r5
+ 76b8: 0956         add.w r5,r6
+ 76ba: 6b86f786     mov.w r6,@hf786
+ 76be: 6b06f7be     mov.w @hf7be,r6
+ 76c2: 0956         add.w r5,r6
+ 76c4: aeff         cmp.b #hff,r6l
+ 76c6: b60f         subx #h0f,r6h
+ 76c8: 4f08         ble h76d2
+ 76ca: 79060fff     mov.w #h0fff,r6
+ 76ce: 6b86f786     mov.w r6,@hf786
+*76d2: 6b06f7be     mov.w @hf7be,r6
+ 76d6: 0956         add.w r5,r6
+ 76d8: 0d66         mov.w r6,r6
+ 76da: 4c06         bge h76e2
+ 76dc: 1966         sub.w r6,r6
+ 76de: 6b86f786     mov.w r6,@hf786
+*76e2: 6b06f788     mov.w @hf788,r6
+ 76e6: 6b05f7c0     mov.w @hf7c0,r5
+ 76ea: 1956         sub.w r5,r6
+ 76ec: 6ff6000c     mov.w r6,@(h000c,r7)
+ 76f0: 6e7e0001     mov.b @(h0001,r7),r6l
+ 76f4: fd1c         mov.b #h1c,r5l
+ 76f6: 50e5         mulxu r6l,r5
+ 76f8: 687e         mov.b @r7,r6l
+ 76fa: 1866         sub.b r6h,r6h
+ 76fc: 0966         add.w r6,r6
+ 76fe: 0966         add.w r6,r6
+ 7700: 0965         add.w r6,r5
+ 7702: 6f55f938     mov.w @(hf938,r5),r5
+ 7706: 6e7e0001     mov.b @(h0001,r7),r6l
+ 770a: fc1c         mov.b #h1c,r4l
+ 770c: 50e4         mulxu r6l,r4
+ 770e: 687e         mov.b @r7,r6l
+ 7710: 1866         sub.b r6h,r6h
+ 7712: 0966         add.w r6,r6
+ 7714: 0966         add.w r6,r6
+ 7716: 0964         add.w r6,r4
+ 7718: 6f44f954     mov.w @(hf954,r4),r4
+ 771c: 1945         sub.w r4,r5
+ 771e: 6f760006     mov.w @(h0006,r7),r6
+ 7722: 6f740004     mov.w @(h0004,r7),r4
+ 7726: 1946         sub.w r4,r6
+ 7728: 1944         sub.w r4,r4
+ 772a: 6ff50010     mov.w r5,@(h0010,r7)
+ 772e: 0d45         mov.w r4,r5
+ 7730: 5e0007d0     jsr @h07d0
+ 7734: 0d53         mov.w r5,r3
+ 7736: 0d64         mov.w r6,r4
+ 7738: 6f760010     mov.w @(h0010,r7),r6
+ 773c: 7776         bld #7,r6h
+ 773e: 1edd         subx r5l,r5l
+ 7740: 1e55         subx r5h,r5h
+ 7742: 5e0007b4     jsr @h07b4
+ 7746: 5e000456     jsr @h0456
+ 774a: 6f740008     mov.w @(h0008,r7),r4
+ 774e: 1933         sub.w r3,r3
+ 7750: 6df6         mov.w r6,@-r7
+ 7752: 6df5         mov.w r5,@-r7
+ 7754: 0d35         mov.w r3,r5
+ 7756: 0d46         mov.w r4,r6
+ 7758: 5e0007d0     jsr @h07d0
+ 775c: 0d53         mov.w r5,r3
+ 775e: 0d64         mov.w r6,r4
+ 7760: 6d75         mov.w @r7+,r5
+ 7762: 6d76         mov.w @r7+,r6
+ 7764: 5e000556     jsr @h0556
+ 7768: 5e000758     jsr @h0758
+ 776c: 6e7d0001     mov.b @(h0001,r7),r5l
+ 7770: fc1c         mov.b #h1c,r4l
+ 7772: 50d4         mulxu r5l,r4
+ 7774: 687d         mov.b @r7,r5l
+ 7776: 1855         sub.b r5h,r5h
+ 7778: 0955         add.w r5,r5
+ 777a: 0955         add.w r5,r5
+ 777c: 0954         add.w r5,r4
+ 777e: 6f44f938     mov.w @(hf938,r4),r4
+ 7782: 1964         sub.w r6,r4
+ 7784: 6e7e0001     mov.b @(h0001,r7),r6l
+ 7788: fd1c         mov.b #h1c,r5l
+ 778a: 50e5         mulxu r6l,r5
+ 778c: 687e         mov.b @r7,r6l
+ 778e: 1866         sub.b r6h,r6h
+ 7790: 0966         add.w r6,r6
+ 7792: 0966         add.w r6,r6
+ 7794: 0965         add.w r6,r5
+ 7796: 6f55f93c     mov.w @(hf93c,r5),r5
+ 779a: 6e7e0001     mov.b @(h0001,r7),r6l
+ 779e: fb1c         mov.b #h1c,r3l
+ 77a0: 50e3         mulxu r6l,r3
+ 77a2: 687e         mov.b @r7,r6l
+ 77a4: 1866         sub.b r6h,r6h
+ 77a6: 0966         add.w r6,r6
+ 77a8: 0966         add.w r6,r6
+ 77aa: 0963         add.w r6,r3
+ 77ac: 6f33f958     mov.w @(hf958,r3),r3
+ 77b0: 1935         sub.w r3,r5
+ 77b2: 6f760006     mov.w @(h0006,r7),r6
+ 77b6: 6f730004     mov.w @(h0004,r7),r3
+ 77ba: 1936         sub.w r3,r6
+ 77bc: 1933         sub.w r3,r3
+ 77be: 6ff50012     mov.w r5,@(h0012,r7)
+ 77c2: 0d35         mov.w r3,r5
+ 77c4: 5e0007d0     jsr @h07d0
+ 77c8: 0d53         mov.w r5,r3
+ 77ca: 6ff40010     mov.w r4,@(h0010,r7)
+ 77ce: 0d64         mov.w r6,r4
+ 77d0: 6f760012     mov.w @(h0012,r7),r6
+ 77d4: 7776         bld #7,r6h
+ 77d6: 1edd         subx r5l,r5l
+ 77d8: 1e55         subx r5h,r5h
+ 77da: 5e0007b4     jsr @h07b4
+ 77de: 5e000456     jsr @h0456
+ 77e2: 6f740008     mov.w @(h0008,r7),r4
+ 77e6: 1933         sub.w r3,r3
+ 77e8: 6df6         mov.w r6,@-r7
+ 77ea: 6df5         mov.w r5,@-r7
+ 77ec: 0d35         mov.w r3,r5
+ 77ee: 0d46         mov.w r4,r6
+ 77f0: 5e0007d0     jsr @h07d0
+ 77f4: 0d53         mov.w r5,r3
+ 77f6: 0d64         mov.w r6,r4
+ 77f8: 6d75         mov.w @r7+,r5
+ 77fa: 6d76         mov.w @r7+,r6
+ 77fc: 5e000556     jsr @h0556
+ 7800: 5e000758     jsr @h0758
+ 7804: 6e7d0001     mov.b @(h0001,r7),r5l
+ 7808: fc1c         mov.b #h1c,r4l
+ 780a: 50d4         mulxu r5l,r4
+ 780c: 687d         mov.b @r7,r5l
+ 780e: 1855         sub.b r5h,r5h
+ 7810: 0955         add.w r5,r5
+ 7812: 0955         add.w r5,r5
+ 7814: 0954         add.w r5,r4
+ 7816: 6f44f93c     mov.w @(hf93c,r4),r4
+ 781a: 1964         sub.w r6,r4
+ 781c: 6ff40012     mov.w r4,@(h0012,r7)
+ 7820: 6f760010     mov.w @(h0010,r7),r6
+ 7824: 1964         sub.w r6,r4
+ 7826: 6f760014     mov.w @(h0014,r7),r6
+ 782a: 6b05fa3e     mov.w @hfa3e,r5
+ 782e: 1956         sub.w r5,r6
+ 7830: 7776         bld #7,r6h
+ 7832: 1edd         subx r5l,r5l
+ 7834: 1e55         subx r5h,r5h
+ 7836: 5e0007b4     jsr @h07b4
+ 783a: 0d53         mov.w r5,r3
+ 783c: 6ff4000e     mov.w r4,@(h000e,r7)
+ 7840: 0d64         mov.w r6,r4
+ 7842: 6f76000e     mov.w @(h000e,r7),r6
+ 7846: 7776         bld #7,r6h
+ 7848: 1edd         subx r5l,r5l
+ 784a: 1e55         subx r5h,r5h
+ 784c: 5e0007b4     jsr @h07b4
+ 7850: 5e000456     jsr @h0456
+ 7854: 6f740016     mov.w @(h0016,r7),r4
+ 7858: 6f730014     mov.w @(h0014,r7),r3
+ 785c: 1934         sub.w r3,r4
+ 785e: 7774         bld #7,r4h
+ 7860: 1ebb         subx r3l,r3l
+ 7862: 1e33         subx r3h,r3h
+ 7864: 6df6         mov.w r6,@-r7
+ 7866: 6df5         mov.w r5,@-r7
+ 7868: 0d35         mov.w r3,r5
+ 786a: 0d46         mov.w r4,r6
+ 786c: 5e0007b4     jsr @h07b4
+ 7870: 0d53         mov.w r5,r3
+ 7872: 0d64         mov.w r6,r4
+ 7874: 6d75         mov.w @r7+,r5
+ 7876: 6d76         mov.w @r7+,r6
+ 7878: 5e000556     jsr @h0556
+ 787c: 5e000758     jsr @h0758
+ 7880: 6f750010     mov.w @(h0010,r7),r5
+ 7884: 1965         sub.w r6,r5
+ 7886: 6b85f7c0     mov.w r5,@hf7c0
+ 788a: 6f750010     mov.w @(h0010,r7),r5
+ 788e: 1965         sub.w r6,r5
+ 7890: 6ff6000e     mov.w r6,@(h000e,r7)
+ 7894: adff         cmp.b #hff,r5l
+ 7896: b50f         subx #h0f,r5h
+ 7898: 4f08         ble h78a2
+ 789a: 79060fff     mov.w #h0fff,r6
+ 789e: 6b86f7c0     mov.w r6,@hf7c0
+*78a2: 6f760010     mov.w @(h0010,r7),r6
+ 78a6: 6f75000e     mov.w @(h000e,r7),r5
+ 78aa: 1956         sub.w r5,r6
+ 78ac: 0d66         mov.w r6,r6
+ 78ae: 4c06         bge h78b6
+ 78b0: 1966         sub.w r6,r6
+ 78b2: 6b86f7c0     mov.w r6,@hf7c0
+*78b6: 6b06f7c0     mov.w @hf7c0,r6
+ 78ba: 6f75000c     mov.w @(h000c,r7),r5
+ 78be: 0956         add.w r5,r6
+ 78c0: 6b86f788     mov.w r6,@hf788
+ 78c4: 6b06f7c0     mov.w @hf7c0,r6
+ 78c8: 0956         add.w r5,r6
+ 78ca: aeff         cmp.b #hff,r6l
+ 78cc: b60f         subx #h0f,r6h
+ 78ce: 4f08         ble h78d8
+ 78d0: 79060fff     mov.w #h0fff,r6
+ 78d4: 6b86f788     mov.w r6,@hf788
+*78d8: 6b06f7c0     mov.w @hf7c0,r6
+ 78dc: 0956         add.w r5,r6
+ 78de: 0d66         mov.w r6,r6
+ 78e0: 4c06         bge h78e8
+ 78e2: 1966         sub.w r6,r6
+ 78e4: 6b86f788     mov.w r6,@hf788
+*78e8: 6b06f7c0     mov.w @hf7c0,r6
+ 78ec: 0956         add.w r5,r6
+ 78ee: 6b86f788     mov.w r6,@hf788
+*78f2: 6b06f786     mov.w @hf786,r6
+ 78f6: 6df6         mov.w r6,@-r7
+ 78f8: fe2c         mov.b #h2c,r6l
+ 78fa: 6df6         mov.w r6,@-r7
+ 78fc: fe0d         mov.b #h0d,r6l
+ 78fe: 6df6         mov.w r6,@-r7
+ 7900: fef0         mov.b #hf0,r6l
+ 7902: 5e0041b4     jsr @h41b4
+ 7906: 0b87         adds #2,r7
+ 7908: 0b87         adds #2,r7
+ 790a: 0b87         adds #2,r7
+ 790c: 6b06f788     mov.w @hf788,r6
+ 7910: 6df6         mov.w r6,@-r7
+ 7912: fe2c         mov.b #h2c,r6l
+ 7914: 6df6         mov.w r6,@-r7
+ 7916: fe0c         mov.b #h0c,r6l
+ 7918: 6df6         mov.w r6,@-r7
+ 791a: fef0         mov.b #hf0,r6l
+ 791c: 5e0041b4     jsr @h41b4
+ 7920: 0b87         adds #2,r7
+ 7922: 0b87         adds #2,r7
+ 7924: 0b87         adds #2,r7
+ 7926: 6b06f786     mov.w @hf786,r6
+ 792a: 6df6         mov.w r6,@-r7
+ 792c: 79068a00     mov.w #h8a00,r6
+ 7930: 5e001be2     jsr @h1be2
+ 7934: 0b87         adds #2,r7
+ 7936: 6b06f788     mov.w @hf788,r6
+ 793a: 6df6         mov.w r6,@-r7
+ 793c: 79068b00     mov.w #h8b00,r6
+ 7940: 5e001be2     jsr @h1be2
+ 7944: 0b87         adds #2,r7
+ 7946: 79060018     mov.w #h0018,r6
+ 794a: 0967         add.w r6,r7
+ 794c: 6d76         mov.w @r7+,r6
+ 794e: 6d75         mov.w @r7+,r5
+ 7950: 6d74         mov.w @r7+,r4
+ 7952: 6d73         mov.w @r7+,r3
+ 7954: 6d72         mov.w @r7+,r2
+ 7956: 6d71         mov.w @r7+,r1
+ 7958: 6d70         mov.w @r7+,r0
+ 795a: 5470         rts
+
+; ==== sub_795c  called from: 
+ 795c: 6df0         mov.w r0,@-r7
+ 795e: 6df1         mov.w r1,@-r7
+ 7960: 6df2         mov.w r2,@-r7
+ 7962: 6df3         mov.w r3,@-r7
+ 7964: 6df4         mov.w r4,@-r7
+ 7966: 6df5         mov.w r5,@-r7
+ 7968: 6df6         mov.w r6,@-r7
+ 796a: 1b87         subs #2,r7
+ 796c: 1b87         subs #2,r7
+ 796e: 6e7e0015     mov.b @(h0015,r7),r6l
+ 7972: ae06         cmp.b #h06,r6l
+ 7974: 4704         beq h797a
+ 7976: 5a007a32     jmp @h7a32
+*797a: 6e7e0017     mov.b @(h0017,r7),r6l
+ 797e: 6efe0002     mov.b r6l,@(h0002,r7)
+ 7982: ee0f         and #h0f,r6l
+ 7984: 6e7d0002     mov.b @(h0002,r7),r5l
+ 7988: 110d         shlr r5l
+ 798a: 110d         shlr r5l
+ 798c: 110d         shlr r5l
+ 798e: 110d         shlr r5l
+ 7990: 68fd         mov.b r5l,@r7
+ 7992: 6efe0001     mov.b r6l,@(h0001,r7)
+ 7996: ae07         cmp.b #h07,r6l
+ 7998: 4504         bcs h799e
+ 799a: 5a007a32     jmp @h7a32
+*799e: 687e         mov.b @r7,r6l
+ 79a0: ae08         cmp.b #h08,r6l
+ 79a2: 4504         bcs h79a8
+ 79a4: 5a007a32     jmp @h7a32
+*79a8: 6e7e0017     mov.b @(h0017,r7),r6l
+ 79ac: 687d         mov.b @r7,r5l
+ 79ae: fc1c         mov.b #h1c,r4l
+ 79b0: 50d4         mulxu r5l,r4
+ 79b2: 6e7d0001     mov.b @(h0001,r7),r5l
+ 79b6: 1855         sub.b r5h,r5h
+ 79b8: 0955         add.w r5,r5
+ 79ba: 0955         add.w r5,r5
+ 79bc: 0954         add.w r5,r4
+ 79be: 6f750024     mov.w @(h0024,r7),r5
+ 79c2: 6fc5f936     mov.w r5,@(hf936,r4)
+ 79c6: 687d         mov.b @r7,r5l
+ 79c8: fc1c         mov.b #h1c,r4l
+ 79ca: 50d4         mulxu r5l,r4
+ 79cc: 6e7d0001     mov.b @(h0001,r7),r5l
+ 79d0: 1855         sub.b r5h,r5h
+ 79d2: 0955         add.w r5,r5
+ 79d4: 0955         add.w r5,r5
+ 79d6: 0954         add.w r5,r4
+ 79d8: 6f750026     mov.w @(h0026,r7),r5
+ 79dc: 6fc5f938     mov.w r5,@(hf938,r4)
+ 79e0: 687d         mov.b @r7,r5l
+ 79e2: fc1c         mov.b #h1c,r4l
+ 79e4: 50d4         mulxu r5l,r4
+ 79e6: 6e7d0001     mov.b @(h0001,r7),r5l
+ 79ea: 1855         sub.b r5h,r5h
+ 79ec: 0955         add.w r5,r5
+ 79ee: 0955         add.w r5,r5
+ 79f0: 0954         add.w r5,r4
+ 79f2: 6f44f938     mov.w @(hf938,r4),r4
+ 79f6: 6df4         mov.w r4,@-r7
+ 79f8: 6e7d0002     mov.b @(h0002,r7),r5l
+ 79fc: fc1c         mov.b #h1c,r4l
+ 79fe: 50d4         mulxu r5l,r4
+ 7a00: 6e7d0003     mov.b @(h0003,r7),r5l
+ 7a04: 1855         sub.b r5h,r5h
+ 7a06: 0955         add.w r5,r5
+ 7a08: 0955         add.w r5,r5
+ 7a0a: 0954         add.w r5,r4
+ 7a0c: 6f44f936     mov.w @(hf936,r4),r4
+ 7a10: 6a8ef7c2     mov.b r6l,@hf7c2
+ 7a14: 6df4         mov.w r4,@-r7
+ 7a16: 0ced         mov.b r6l,r5l
+ 7a18: 1855         sub.b r5h,r5h
+ 7a1a: c501         or #h01,r5h
+ 7a1c: 6df5         mov.w r5,@-r7
+ 7a1e: 79061f06     mov.w #h1f06,r6
+ 7a22: 5e001d2a     jsr @h1d2a
+ 7a26: 0b87         adds #2,r7
+ 7a28: 0b87         adds #2,r7
+ 7a2a: 0b87         adds #2,r7
+ 7a2c: feff         mov.b #hff,r6l
+ 7a2e: 6a8ef7c2     mov.b r6l,@hf7c2
+*7a32: 6e7e0015     mov.b @(h0015,r7),r6l
+ 7a36: ae07         cmp.b #h07,r6l
+ 7a38: 4640         bne h7a7a
+ 7a3a: 6e7e0017     mov.b @(h0017,r7),r6l
+ 7a3e: 6efe0002     mov.b r6l,@(h0002,r7)
+ 7a42: ee0f         and #h0f,r6l
+ 7a44: 6e7d0002     mov.b @(h0002,r7),r5l
+ 7a48: 110d         shlr r5l
+ 7a4a: 110d         shlr r5l
+ 7a4c: 110d         shlr r5l
+ 7a4e: 110d         shlr r5l
+ 7a50: 68fd         mov.b r5l,@r7
+ 7a52: 6efe0001     mov.b r6l,@(h0001,r7)
+ 7a56: ae07         cmp.b #h07,r6l
+ 7a58: 4420         bcc h7a7a
+ 7a5a: 687e         mov.b @r7,r6l
+ 7a5c: ae08         cmp.b #h08,r6l
+ 7a5e: 441a         bcc h7a7a
+ 7a60: 6e7e0017     mov.b @(h0017,r7),r6l
+ 7a64: 0ced         mov.b r6l,r5l
+ 7a66: 6a8ef7c2     mov.b r6l,@hf7c2
+ 7a6a: 1855         sub.b r5h,r5h
+ 7a6c: c501         or #h01,r5h
+ 7a6e: 6df5         mov.w r5,@-r7
+ 7a70: 79061f07     mov.w #h1f07,r6
+ 7a74: 5e001be2     jsr @h1be2
+ 7a78: 0b87         adds #2,r7
+*7a7a: 6e7e0015     mov.b @(h0015,r7),r6l
+ 7a7e: ae08         cmp.b #h08,r6l
+ 7a80: 4704         beq h7a86
+ 7a82: 5a007b2e     jmp @h7b2e
+*7a86: 6a0ef7c2     mov.b @hf7c2,r6l
+ 7a8a: aeff         cmp.b #hff,r6l
+ 7a8c: 4604         bne h7a92
+ 7a8e: 5a007b2e     jmp @h7b2e
+*7a92: 6efe0002     mov.b r6l,@(h0002,r7)
+ 7a96: ee0f         and #h0f,r6l
+ 7a98: 6e7d0002     mov.b @(h0002,r7),r5l
+ 7a9c: 110d         shlr r5l
+ 7a9e: 110d         shlr r5l
+ 7aa0: 110d         shlr r5l
+ 7aa2: 110d         shlr r5l
+ 7aa4: fc1c         mov.b #h1c,r4l
+ 7aa6: 50d4         mulxu r5l,r4
+ 7aa8: 0ceb         mov.b r6l,r3l
+ 7aaa: 1833         sub.b r3h,r3h
+ 7aac: 0933         add.w r3,r3
+ 7aae: 0933         add.w r3,r3
+ 7ab0: 0934         add.w r3,r4
+ 7ab2: 6b03f786     mov.w @hf786,r3
+ 7ab6: 6fc3f936     mov.w r3,@(hf936,r4)
+ 7aba: fc1c         mov.b #h1c,r4l
+ 7abc: 50d4         mulxu r5l,r4
+ 7abe: 0cea         mov.b r6l,r2l
+ 7ac0: 1822         sub.b r2h,r2h
+ 7ac2: 0922         add.w r2,r2
+ 7ac4: 0922         add.w r2,r2
+ 7ac6: 0924         add.w r2,r4
+ 7ac8: 6b02f788     mov.w @hf788,r2
+ 7acc: 6fc2f938     mov.w r2,@(hf938,r4)
+ 7ad0: fc1c         mov.b #h1c,r4l
+ 7ad2: 50d4         mulxu r5l,r4
+ 7ad4: 0ce9         mov.b r6l,r1l
+ 7ad6: 1811         sub.b r1h,r1h
+ 7ad8: 0911         add.w r1,r1
+ 7ada: 0911         add.w r1,r1
+ 7adc: 0914         add.w r1,r4
+ 7ade: 6f44f938     mov.w @(hf938,r4),r4
+ 7ae2: 6df4         mov.w r4,@-r7
+ 7ae4: fc1c         mov.b #h1c,r4l
+ 7ae6: 50d4         mulxu r5l,r4
+ 7ae8: 6efd0002     mov.b r5l,@(h0002,r7)
+ 7aec: 0ced         mov.b r6l,r5l
+ 7aee: 6efe0003     mov.b r6l,@(h0003,r7)
+ 7af2: 1855         sub.b r5h,r5h
+ 7af4: 0955         add.w r5,r5
+ 7af6: 0955         add.w r5,r5
+ 7af8: 0954         add.w r5,r4
+ 7afa: 6f44f936     mov.w @(hf936,r4),r4
+ 7afe: 6df4         mov.w r4,@-r7
+ 7b00: 6a0ef7c2     mov.b @hf7c2,r6l
+ 7b04: 1866         sub.b r6h,r6h
+ 7b06: c601         or #h01,r6h
+ 7b08: 6df6         mov.w r6,@-r7
+ 7b0a: 79061f06     mov.w #h1f06,r6
+ 7b0e: 5e001d2a     jsr @h1d2a
+ 7b12: 0b87         adds #2,r7
+ 7b14: 0b87         adds #2,r7
+ 7b16: 0b87         adds #2,r7
+ 7b18: 6b06f786     mov.w @hf786,r6
+ 7b1c: 6b86f7be     mov.w r6,@hf7be
+ 7b20: 6b06f788     mov.w @hf788,r6
+ 7b24: 6b86f7c0     mov.w r6,@hf7c0
+ 7b28: feff         mov.b #hff,r6l
+ 7b2a: 6a8ef7c2     mov.b r6l,@hf7c2
+*7b2e: 0b87         adds #2,r7
+ 7b30: 0b87         adds #2,r7
+ 7b32: 6d76         mov.w @r7+,r6
+ 7b34: 6d75         mov.w @r7+,r5
+ 7b36: 6d74         mov.w @r7+,r4
+ 7b38: 6d73         mov.w @r7+,r3
+ 7b3a: 6d72         mov.w @r7+,r2
+ 7b3c: 6d71         mov.w @r7+,r1
+ 7b3e: 6d70         mov.w @r7+,r0
+ 7b40: 5470         rts
+
+; ==== sub_7b42  called from: 
+ 7b42: 6df0         mov.w r0,@-r7
+ 7b44: 6df1         mov.w r1,@-r7
+ 7b46: 6df2         mov.w r2,@-r7
+ 7b48: 6df3         mov.w r3,@-r7
+ 7b4a: 6df4         mov.w r4,@-r7
+ 7b4c: 6df5         mov.w r5,@-r7
+ 7b4e: 6df6         mov.w r6,@-r7
+ 7b50: 1b87         subs #2,r7
+ 7b52: 6e7e0003     mov.b @(h0003,r7),r6l
+ 7b56: ae01         cmp.b #h01,r6l
+ 7b58: 4668         bne h7bc2
+ 7b5a: 6b06f7be     mov.w @hf7be,r6
+ 7b5e: 6b05f7c0     mov.w @hf7c0,r5
+ 7b62: 6df6         mov.w r6,@-r7
+ 7b64: fc2c         mov.b #h2c,r4l
+ 7b66: 6b85f788     mov.w r5,@hf788
+ 7b6a: 6b86f786     mov.w r6,@hf786
+ 7b6e: 6df4         mov.w r4,@-r7
+ 7b70: fe0d         mov.b #h0d,r6l
+ 7b72: 6df6         mov.w r6,@-r7
+ 7b74: fef0         mov.b #hf0,r6l
+ 7b76: 5e0041b4     jsr @h41b4
+ 7b7a: 0b87         adds #2,r7
+ 7b7c: 0b87         adds #2,r7
+ 7b7e: 0b87         adds #2,r7
+ 7b80: 6b06f788     mov.w @hf788,r6
+ 7b84: 6df6         mov.w r6,@-r7
+ 7b86: 0cce         mov.b r4l,r6l
+ 7b88: 6df6         mov.w r6,@-r7
+ 7b8a: fe0c         mov.b #h0c,r6l
+ 7b8c: 6df6         mov.w r6,@-r7
+ 7b8e: fef0         mov.b #hf0,r6l
+ 7b90: 5e0041b4     jsr @h41b4
+ 7b94: 0b87         adds #2,r7
+ 7b96: 0b87         adds #2,r7
+ 7b98: 0b87         adds #2,r7
+ 7b9a: 6b06f786     mov.w @hf786,r6
+ 7b9e: 6df6         mov.w r6,@-r7
+ 7ba0: 79068a00     mov.w #h8a00,r6
+ 7ba4: 5e001be2     jsr @h1be2
+ 7ba8: 0b87         adds #2,r7
+ 7baa: 6b06f788     mov.w @hf788,r6
+ 7bae: 6df6         mov.w r6,@-r7
+ 7bb0: 79068b00     mov.w #h8b00,r6
+ 7bb4: 5e001be2     jsr @h1be2
+ 7bb8: 0b87         adds #2,r7
+ 7bba: 79065804     mov.w #h5804,r6
+ 7bbe: 5e0011c2     jsr @h11c2
+*7bc2: 0b87         adds #2,r7
+ 7bc4: 0b87         adds #2,r7
+ 7bc6: 6d75         mov.w @r7+,r5
+ 7bc8: 6d74         mov.w @r7+,r4
+ 7bca: 6d73         mov.w @r7+,r3
+ 7bcc: 6d72         mov.w @r7+,r2
+ 7bce: 6d71         mov.w @r7+,r1
+ 7bd0: 6d70         mov.w @r7+,r0
+ 7bd2: 5470         rts
+
+; ==== sub_7bd4  called from: 590e
+ 7bd4: 6df0         mov.w r0,@-r7
+ 7bd6: 6df1         mov.w r1,@-r7
+ 7bd8: 6df2         mov.w r2,@-r7
+ 7bda: 6df3         mov.w r3,@-r7
+ 7bdc: 6df4         mov.w r4,@-r7
+ 7bde: 6df5         mov.w r5,@-r7
+ 7be0: 6df6         mov.w r6,@-r7
+ 7be2: 1b87         subs #2,r7
+ 7be4: 1b87         subs #2,r7
+ 7be6: 6f760004     mov.w @(h0004,r7),r6
+ 7bea: ae00         cmp.b #h00,r6l
+ 7bec: b60a         subx #h0a,r6h
+ 7bee: 4608         bne h7bf8
+ 7bf0: 6f760014     mov.w @(h0014,r7),r6
+ 7bf4: 6b86f786     mov.w r6,@hf786
+*7bf8: 6f760004     mov.w @(h0004,r7),r6
+ 7bfc: ee00         and #h00,r6l
+ 7bfe: e6ff         and #hff,r6h
+ 7c00: ae00         cmp.b #h00,r6l
+ 7c02: b62a         subx #h2a,r6h
+ 7c04: 4668         bne h7c6e
+ 7c06: 6f760004     mov.w @(h0004,r7),r6
+ 7c0a: ae02         cmp.b #h02,r6l
+ 7c0c: b62a         subx #h2a,r6h
+ 7c0e: 4608         bne h7c18
+ 7c10: 79060001     mov.w #h0001,r6
+ 7c14: 69f6         mov.w r6,@r7
+ 7c16: 4024         bra h7c3c
+*7c18: 79060004     mov.w #h0004,r6
+ 7c1c: 69f6         mov.w r6,@r7
+ 7c1e: 6f760004     mov.w @(h0004,r7),r6
+ 7c22: 4608         bne h7c2c
+ 7c24: 6976         mov.w @r7,r6
+ 7c26: 0d65         mov.w r6,r5
+ 7c28: 0965         add.w r6,r5
+ 7c2a: 69f5         mov.w r5,@r7
+*7c2c: 6a0ef7b0     mov.b @hf7b0,r6l
+ 7c30: ae66         cmp.b #h66,r6l
+ 7c32: 4208         bhi h7c3c
+ 7c34: 6976         mov.w @r7,r6
+ 7c36: 0d65         mov.w r6,r5
+ 7c38: 0965         add.w r6,r5
+ 7c3a: 69f5         mov.w r5,@r7
+*7c3c: 6f760014     mov.w @(h0014,r7),r6
+ 7c40: 6975         mov.w @r7,r5
+ 7c42: 5e0001d8     jsr @h01d8
+ 7c46: 6b05f786     mov.w @hf786,r5
+ 7c4a: 0965         add.w r6,r5
+ 7c4c: 69f5         mov.w r5,@r7
+ 7c4e: 6b85f786     mov.w r5,@hf786
+ 7c52: 0d56         mov.w r5,r6
+ 7c54: aeff         cmp.b #hff,r6l
+ 7c56: b60f         subx #h0f,r6h
+ 7c58: 4f08         ble h7c62
+ 7c5a: 79060fff     mov.w #h0fff,r6
+ 7c5e: 6b86f786     mov.w r6,@hf786
+*7c62: 0d56         mov.w r5,r6
+ 7c64: 0d66         mov.w r6,r6
+ 7c66: 4c06         bge h7c6e
+ 7c68: 1966         sub.w r6,r6
+ 7c6a: 6b86f786     mov.w r6,@hf786
+*7c6e: 6b06f786     mov.w @hf786,r6
+ 7c72: 6df6         mov.w r6,@-r7
+ 7c74: fe2c         mov.b #h2c,r6l
+ 7c76: 6df6         mov.w r6,@-r7
+ 7c78: fe0d         mov.b #h0d,r6l
+ 7c7a: 6df6         mov.w r6,@-r7
+ 7c7c: fef0         mov.b #hf0,r6l
+ 7c7e: 5e0041b4     jsr @h41b4
+ 7c82: 0b87         adds #2,r7
+ 7c84: 0b87         adds #2,r7
+ 7c86: 0b87         adds #2,r7
+ 7c88: 6b06f786     mov.w @hf786,r6
+ 7c8c: 6df6         mov.w r6,@-r7
+ 7c8e: 79068a00     mov.w #h8a00,r6
+ 7c92: 5e001be2     jsr @h1be2
+ 7c96: 0b87         adds #2,r7
+ 7c98: 0b87         adds #2,r7
+ 7c9a: 0b87         adds #2,r7
+ 7c9c: 0b87         adds #2,r7
+ 7c9e: 6d75         mov.w @r7+,r5
+ 7ca0: 6d74         mov.w @r7+,r4
+ 7ca2: 6d73         mov.w @r7+,r3
+ 7ca4: 6d72         mov.w @r7+,r2
+ 7ca6: 6d71         mov.w @r7+,r1
+ 7ca8: 6d70         mov.w @r7+,r0
+ 7caa: 5470         rts
+
+; ==== sub_7cac  called from: 594e
+ 7cac: 6df0         mov.w r0,@-r7
+ 7cae: 6df1         mov.w r1,@-r7
+ 7cb0: 6df2         mov.w r2,@-r7
+ 7cb2: 6df3         mov.w r3,@-r7
+ 7cb4: 6df4         mov.w r4,@-r7
+ 7cb6: 6df5         mov.w r5,@-r7
+ 7cb8: 6df6         mov.w r6,@-r7
+ 7cba: 1b87         subs #2,r7
+ 7cbc: 1b87         subs #2,r7
+ 7cbe: 6f760004     mov.w @(h0004,r7),r6
+ 7cc2: ae00         cmp.b #h00,r6l
+ 7cc4: b60b         subx #h0b,r6h
+ 7cc6: 4608         bne h7cd0
+ 7cc8: 6f760014     mov.w @(h0014,r7),r6
+ 7ccc: 6b86f788     mov.w r6,@hf788
+*7cd0: 6f760004     mov.w @(h0004,r7),r6
+ 7cd4: ee00         and #h00,r6l
+ 7cd6: e6ff         and #hff,r6h
+ 7cd8: ae00         cmp.b #h00,r6l
+ 7cda: b62b         subx #h2b,r6h
+ 7cdc: 4668         bne h7d46
+ 7cde: 6f760004     mov.w @(h0004,r7),r6
+ 7ce2: ae02         cmp.b #h02,r6l
+ 7ce4: b62b         subx #h2b,r6h
+ 7ce6: 4608         bne h7cf0
+ 7ce8: 79060001     mov.w #h0001,r6
+ 7cec: 69f6         mov.w r6,@r7
+ 7cee: 4024         bra h7d14
+*7cf0: 79060004     mov.w #h0004,r6
+ 7cf4: 69f6         mov.w r6,@r7
+ 7cf6: 6f760004     mov.w @(h0004,r7),r6
+ 7cfa: 4608         bne h7d04
+ 7cfc: 6976         mov.w @r7,r6
+ 7cfe: 0d65         mov.w r6,r5
+ 7d00: 0965         add.w r6,r5
+ 7d02: 69f5         mov.w r5,@r7
+*7d04: 6a0ef7b0     mov.b @hf7b0,r6l
+ 7d08: ae66         cmp.b #h66,r6l
+ 7d0a: 4208         bhi h7d14
+ 7d0c: 6976         mov.w @r7,r6
+ 7d0e: 0d65         mov.w r6,r5
+ 7d10: 0965         add.w r6,r5
+ 7d12: 69f5         mov.w r5,@r7
+*7d14: 6f760014     mov.w @(h0014,r7),r6
+ 7d18: 6975         mov.w @r7,r5
+ 7d1a: 5e0001d8     jsr @h01d8
+ 7d1e: 6b05f788     mov.w @hf788,r5
+ 7d22: 0965         add.w r6,r5
+ 7d24: 69f5         mov.w r5,@r7
+ 7d26: 6b85f788     mov.w r5,@hf788
+ 7d2a: 0d56         mov.w r5,r6
+ 7d2c: aeff         cmp.b #hff,r6l
+ 7d2e: b60f         subx #h0f,r6h
+ 7d30: 4f08         ble h7d3a
+ 7d32: 79060fff     mov.w #h0fff,r6
+ 7d36: 6b86f788     mov.w r6,@hf788
+*7d3a: 0d56         mov.w r5,r6
+ 7d3c: 0d66         mov.w r6,r6
+ 7d3e: 4c06         bge h7d46
+ 7d40: 1966         sub.w r6,r6
+ 7d42: 6b86f788     mov.w r6,@hf788
+*7d46: 6b06f788     mov.w @hf788,r6
+ 7d4a: 6df6         mov.w r6,@-r7
+ 7d4c: fe2c         mov.b #h2c,r6l
+ 7d4e: 6df6         mov.w r6,@-r7
+ 7d50: fe0c         mov.b #h0c,r6l
+ 7d52: 6df6         mov.w r6,@-r7
+ 7d54: fef0         mov.b #hf0,r6l
+ 7d56: 5e0041b4     jsr @h41b4
+ 7d5a: 0b87         adds #2,r7
+ 7d5c: 0b87         adds #2,r7
+ 7d5e: 0b87         adds #2,r7
+ 7d60: 6b06f788     mov.w @hf788,r6
+ 7d64: 6df6         mov.w r6,@-r7
+ 7d66: 79068b00     mov.w #h8b00,r6
+ 7d6a: 5e001be2     jsr @h1be2
+ 7d6e: 0b87         adds #2,r7
+ 7d70: 0b87         adds #2,r7
+ 7d72: 0b87         adds #2,r7
+ 7d74: 0b87         adds #2,r7
+ 7d76: 6d75         mov.w @r7+,r5
+ 7d78: 6d74         mov.w @r7+,r4
+ 7d7a: 6d73         mov.w @r7+,r3
+ 7d7c: 6d72         mov.w @r7+,r2
+ 7d7e: 6d71         mov.w @r7+,r1
+ 7d80: 6d70         mov.w @r7+,r0
+ 7d82: 5470         rts
+
+; ==== sub_7d84  called from: 40d4
+ 7d84: 6df0         mov.w r0,@-r7
+ 7d86: 6df1         mov.w r1,@-r7
+ 7d88: 6df2         mov.w r2,@-r7
+ 7d8a: 6df3         mov.w r3,@-r7
+ 7d8c: 6df4         mov.w r4,@-r7
+ 7d8e: 6df5         mov.w r5,@-r7
+ 7d90: 6df6         mov.w r6,@-r7
+ 7d92: 1b87         subs #2,r7
+ 7d94: 6e7e0012     mov.b @(h0012,r7),r6l
+ 7d98: 68fe         mov.b r6l,@r7
+ 7d9a: 8e7c         add.b #h7c,r6l
+ 7d9c: ae14         cmp.b #h14,r6l
+ 7d9e: 4304         bls h7da4
+ 7da0: 5a007f00     jmp @h7f00
+*7da4: 1866         sub.b r6h,r6h
+ 7da6: 0966         add.w r6,r6
+ 7da8: 6f667dae     mov.w @(h7dae,r6),r6
+ 7dac: 5960         jmp @r6
+.data 7dae: 7d d8 7d e4 7d f0 7d fc 7e 08 7e 14 7e 4c 7e 58
+.data 7dbe: 7f 00 7e 64 7e 7a 7e 84 7e 8e 7e b4 7e be 7f 00
+.data 7dce: 7f 00 7e c8 7e da 7e ec 7e f6
+
+; ==== sub_7dd8  called from: 
+ 7dd8: 6e7e0013     mov.b @(h0013,r7),r6l
+ 7ddc: 6a8ef7b3     mov.b r6l,@hf7b3
+ 7de0: 5a007f02     jmp @h7f02
+
+; ==== sub_7de4  called from: 
+ 7de4: 6e7e0013     mov.b @(h0013,r7),r6l
+ 7de8: 6a8ef7b1     mov.b r6l,@hf7b1
+ 7dec: 5a007f02     jmp @h7f02
+
+; ==== sub_7df0  called from: 
+ 7df0: 6e7e0013     mov.b @(h0013,r7),r6l
+ 7df4: 6a8ef7b4     mov.b r6l,@hf7b4
+ 7df8: 5a007f02     jmp @h7f02
+
+; ==== sub_7dfc  called from: 
+ 7dfc: 6e7e0013     mov.b @(h0013,r7),r6l
+ 7e00: 6a8ef7b2     mov.b r6l,@hf7b2
+ 7e04: 5a007f02     jmp @h7f02
+
+; ==== sub_7e08  called from: 
+ 7e08: 6f760020     mov.w @(h0020,r7),r6
+ 7e0c: 6b86f784     mov.w r6,@hf784
+ 7e10: 5a007f02     jmp @h7f02
+
+; ==== sub_7e14  called from: 
+ 7e14: 6e7e0013     mov.b @(h0013,r7),r6l
+ 7e18: 460a         bne h7e24
+ 7e1a: 6f760020     mov.w @(h0020,r7),r6
+ 7e1e: 6b86f780     mov.w r6,@hf780
+ 7e22: 4008         bra h7e2c
+*7e24: 6f760020     mov.w @(h0020,r7),r6
+ 7e28: 6b86f782     mov.w r6,@hf782
+*7e2c: 5e001e7e     jsr @h1e7e
+ 7e30: 5e0082a0     jsr @h82a0
+ 7e34: 5e005e58     jsr @h5e58
+ 7e38: 5e0062e0     jsr @h62e0
+ 7e3c: 5e0070ec     jsr @h70ec
+ 7e40: 5e0023c6     jsr @h23c6
+ 7e44: 5e00734c     jsr @h734c
+ 7e48: 5a007f02     jmp @h7f02
+
+; ==== sub_7e4c  called from: 
+ 7e4c: 6f760020     mov.w @(h0020,r7),r6
+ 7e50: 6b86f786     mov.w r6,@hf786
+ 7e54: 5a007f02     jmp @h7f02
+
+; ==== sub_7e58  called from: 
+ 7e58: 6f760020     mov.w @(h0020,r7),r6
+ 7e5c: 6b86f788     mov.w r6,@hf788
+ 7e60: 5a007f02     jmp @h7f02
+
+; ==== sub_7e64  called from: 
+ 7e64: 6e7e0013     mov.b @(h0013,r7),r6l
+ 7e68: ae87         cmp.b #h87,r6l
+ 7e6a: 4506         bcs h7e72
+ 7e6c: fe87         mov.b #h87,r6l
+ 7e6e: 6efe0013     mov.b r6l,@(h0013,r7)
+*7e72: 6a8ef7b0     mov.b r6l,@hf7b0
+ 7e76: 5a007f02     jmp @h7f02
+
+; ==== sub_7e7a  called from: 
+ 7e7a: 6f760020     mov.w @(h0020,r7),r6
+ 7e7e: 6b86f7ac     mov.w r6,@hf7ac
+ 7e82: 407e         bra h7f02
+
+; ==== sub_7e84  called from: 
+ 7e84: 6f760020     mov.w @(h0020,r7),r6
+ 7e88: 6b86f7ae     mov.w r6,@hf7ae
+ 7e8c: 4074         bra h7f02
+
+; ==== sub_7e8e  called from: 
+ 7e8e: 6f760020     mov.w @(h0020,r7),r6
+ 7e92: 6b86f7aa     mov.w r6,@hf7aa
+ 7e96: 5e001e7e     jsr @h1e7e
+ 7e9a: 5e0082a0     jsr @h82a0
+ 7e9e: 5e005e58     jsr @h5e58
+ 7ea2: 5e0062e0     jsr @h62e0
+ 7ea6: 5e0070ec     jsr @h70ec
+ 7eaa: 5e0023c6     jsr @h23c6
+ 7eae: 5e00734c     jsr @h734c
+ 7eb2: 404e         bra h7f02
+
+; ==== sub_7eb4  called from: 
+ 7eb4: 6e7e0013     mov.b @(h0013,r7),r6l
+ 7eb8: 6a8ef7b5     mov.b r6l,@hf7b5
+ 7ebc: 4044         bra h7f02
+
+; ==== sub_7ebe  called from: 
+ 7ebe: 6e7e0013     mov.b @(h0013,r7),r6l
+ 7ec2: 6a8ef7b6     mov.b r6l,@hf7b6
+ 7ec6: 403a         bra h7f02
+
+; ==== sub_7ec8  called from: 
+ 7ec8: 6f760020     mov.w @(h0020,r7),r6
+ 7ecc: 6df6         mov.w r6,@-r7
+ 7ece: 6f760020     mov.w @(h0020,r7),r6
+ 7ed2: 5e0038ba     jsr @h38ba
+ 7ed6: 0b87         adds #2,r7
+ 7ed8: 4028         bra h7f02
+
+; ==== sub_7eda  called from: 
+ 7eda: 6f760020     mov.w @(h0020,r7),r6
+ 7ede: 6df6         mov.w r6,@-r7
+ 7ee0: 6f760020     mov.w @(h0020,r7),r6
+ 7ee4: 5e002dfc     jsr @h2dfc
+ 7ee8: 0b87         adds #2,r7
+ 7eea: 4016         bra h7f02
+
+; ==== sub_7eec  called from: 
+ 7eec: 6f760020     mov.w @(h0020,r7),r6
+ 7ef0: 6b86f794     mov.w r6,@hf794
+ 7ef4: 400c         bra h7f02
+
+; ==== sub_7ef6  called from: 
+ 7ef6: 6f760020     mov.w @(h0020,r7),r6
+ 7efa: 6b86f7a8     mov.w r6,@hf7a8
+ 7efe: 4002         bra h7f02
+
+; ==== sub_7f00  called from: 
+*7f00: 4000         bra h7f02
+*7f02: 0b87         adds #2,r7
+ 7f04: 6d76         mov.w @r7+,r6
+ 7f06: 6d75         mov.w @r7+,r5
+ 7f08: 6d74         mov.w @r7+,r4
+ 7f0a: 6d73         mov.w @r7+,r3
+ 7f0c: 6d72         mov.w @r7+,r2
+ 7f0e: 6d71         mov.w @r7+,r1
+ 7f10: 6d70         mov.w @r7+,r0
+ 7f12: 5470         rts
+
+; ==== sub_7f14  called from: 5bf8
+ 7f14: 6df0         mov.w r0,@-r7
+ 7f16: 6df1         mov.w r1,@-r7
+ 7f18: 6df2         mov.w r2,@-r7
+ 7f1a: 6df3         mov.w r3,@-r7
+ 7f1c: 6df4         mov.w r4,@-r7
+ 7f1e: 6df5         mov.w r5,@-r7
+ 7f20: 6df6         mov.w r6,@-r7
+ 7f22: 1b87         subs #2,r7
+ 7f24: 6e7e0012     mov.b @(h0012,r7),r6l
+ 7f28: 68fe         mov.b r6l,@r7
+ 7f2a: 79040026     mov.w #h0026,r4
+ 7f2e: 79057f47     mov.w #h7f47,r5
+*7f32: 6c56         mov.b @r5+,r6h
+ 7f34: 1ce6         cmp.b r6l,r6h
+ 7f36: 4708         beq h7f40
+ 7f38: 8cfe         add.b #hfe,r4l
+ 7f3a: 46f6         bne h7f32
+ 7f3c: 5a0080b4     jmp @h80b4
+*7f40: 6f447f58     mov.w @(h7f58,r4),r4
+ 7f44: 5940         jmp @r4
+.data 7f46: 00 04 05 06 07 08 09 0a 0b 0d 0e 0f 10 11 12 15
+.data 7f56: 16 17 18 77 80 aa 80 a0 80 96 80 84 80 72 80 68
+.data 7f66: 80 5e 80 38 80 2e 80 22 80 0c 80 00 7f f4 7f bc
+.data 7f76: 7f b0 7f a4 7f 98 7f 8c 7f 80 6e 7e 00 13 6a 8e
+.data 7f86: f7 b3 5a 00 80 b6 6e 7e 00 13 6a 8e f7 b1 5a 00
+.data 7f96: 80 b6 6e 7e 00 13 6a 8e f7 b4 5a 00 80 b6 6e 7e
+.data 7fa6: 00 13 6a 8e f7 b2 5a 00 80 b6 6f 76 00 20 6b 86
+.data 7fb6: f7 84 5a 00 80 b6 6e 7e 00 13 46 0a 6f 76 00 20
+.data 7fc6: 6b 86 f7 80 40 08 6f 76 00 20 6b 86 f7 82 5e 00
+.data 7fd6: 1e 7e 5e 00 82 a0 5e 00 5e 58 5e 00 62 e0 5e 00
+.data 7fe6: 70 ec 5e 00 23 c6 5e 00 73 4c 5a 00 80 b6 6f 76
+.data 7ff6: 00 20 6b 86 f7 86 5a 00 80 b6 6f 76 00 20 6b 86
+.data 8006: f7 88 5a 00 80 b6 6e 7e 00 13 ae 87 45 06 fe 87
+.data 8016: 6e fe 00 13 6a 8e f7 b0 5a 00 80 b6 6f 76 00 20
+.data 8026: 6b 86 f7 ac 5a 00 80 b6 6f 76 00 20 6b 86 f7 ae
+.data 8036: 40 7e 6f 76 00 20 6b 86 f7 aa 5e 00 1e 7e 5e 00
+.data 8046: 82 a0 5e 00 5e 58 5e 00 62 e0 5e 00 70 ec 5e 00
+.data 8056: 23 c6 5e 00 73 4c 40 58 6e 7e 00 13 6a 8e f7 b5
+.data 8066: 40 4e 6e 7e 00 13 6a 8e f7 b6 40 44 6f 76 00 20
+.data 8076: 6d f6 6f 76 00 20 5e 00 38 ba 0b 87 40 32 6f 76
+.data 8086: 00 20 6d f6 6f 76 00 20 5e 00 2d fc 0b 87 40 20
+.data 8096: 6f 76 00 20 6b 86 f7 94 40 16 6f 76 00 20 6b 86
+.data 80a6: f7 a8 40 0c 6e 7e 00 13 5e 00 8a 50 40 02
+*80b4: 4000         bra h80b6
+*80b6: 0b87         adds #2,r7
+ 80b8: 6d76         mov.w @r7+,r6
+ 80ba: 6d75         mov.w @r7+,r5
+ 80bc: 6d74         mov.w @r7+,r4
+ 80be: 6d73         mov.w @r7+,r3
+ 80c0: 6d72         mov.w @r7+,r2
+ 80c2: 6d71         mov.w @r7+,r1
+ 80c4: 6d70         mov.w @r7+,r0
+ 80c6: 5470         rts
+
+; ==== sub_80c8  called from: 
+ 80c8: 6df0         mov.w r0,@-r7
+ 80ca: 6df1         mov.w r1,@-r7
+ 80cc: 6df2         mov.w r2,@-r7
+ 80ce: 6df3         mov.w r3,@-r7
+ 80d0: 6df4         mov.w r4,@-r7
+ 80d2: 6df5         mov.w r5,@-r7
+ 80d4: 6df6         mov.w r6,@-r7
+ 80d6: 1b87         subs #2,r7
+ 80d8: 6e7e0015     mov.b @(h0015,r7),r6l
+ 80dc: 6efe0001     mov.b r6l,@(h0001,r7)
+ 80e0: 6e7e0014     mov.b @(h0014,r7),r6l
+ 80e4: 68fe         mov.b r6l,@r7
+ 80e6: ae04         cmp.b #h04,r6l
+ 80e8: 4432         bcc h811c
+ 80ea: 1866         sub.b r6h,r6h
+ 80ec: 6e7d0001     mov.b @(h0001,r7),r5l
+ 80f0: 6eedfa34     mov.b r5l,@(hfa34,r6)
+ 80f4: 0cde         mov.b r5l,r6l
+ 80f6: 6df6         mov.w r6,@-r7
+ 80f8: 18ee         sub.b r6l,r6l
+ 80fa: 6df6         mov.w r6,@-r7
+ 80fc: fe55         mov.b #h55,r6l
+ 80fe: 6df6         mov.w r6,@-r7
+ 8100: fef1         mov.b #hf1,r6l
+ 8102: 5e0041b4     jsr @h41b4
+ 8106: 0b87         adds #2,r7
+ 8108: 0b87         adds #2,r7
+ 810a: 0b87         adds #2,r7
+ 810c: 6f760020     mov.w @(h0020,r7),r6
+ 8110: 6df6         mov.w r6,@-r7
+ 8112: 79061e83     mov.w #h1e83,r6
+ 8116: 5e001be2     jsr @h1be2
+ 811a: 0b87         adds #2,r7
+*811c: 0b87         adds #2,r7
+ 811e: 6d76         mov.w @r7+,r6
+ 8120: 6d75         mov.w @r7+,r5
+ 8122: 6d74         mov.w @r7+,r4
+ 8124: 6d73         mov.w @r7+,r3
+ 8126: 6d72         mov.w @r7+,r2
+ 8128: 6d71         mov.w @r7+,r1
+ 812a: 6d70         mov.w @r7+,r0
+ 812c: 5470         rts
+
+; ==== sub_812e  called from: 
+ 812e: 6df0         mov.w r0,@-r7
+ 8130: 6df1         mov.w r1,@-r7
+ 8132: 6df2         mov.w r2,@-r7
+ 8134: 6df3         mov.w r3,@-r7
+ 8136: 6df4         mov.w r4,@-r7
+ 8138: 6df5         mov.w r5,@-r7
+ 813a: 6df6         mov.w r6,@-r7
+ 813c: 1b87         subs #2,r7
+ 813e: 1b87         subs #2,r7
+ 8140: 6e7e0017     mov.b @(h0017,r7),r6l
+ 8144: 6efe0002     mov.b r6l,@(h0002,r7)
+ 8148: 6e7e0016     mov.b @(h0016,r7),r6l
+ 814c: 6efe0001     mov.b r6l,@(h0001,r7)
+ 8150: ae04         cmp.b #h04,r6l
+ 8152: 4432         bcc h8186
+ 8154: 1866         sub.b r6h,r6h
+ 8156: 6e7d0002     mov.b @(h0002,r7),r5l
+ 815a: 6eedfa30     mov.b r5l,@(hfa30,r6)
+ 815e: 0cde         mov.b r5l,r6l
+ 8160: 6df6         mov.w r6,@-r7
+ 8162: 18ee         sub.b r6l,r6l
+ 8164: 6df6         mov.w r6,@-r7
+ 8166: fe54         mov.b #h54,r6l
+ 8168: 6df6         mov.w r6,@-r7
+ 816a: fef1         mov.b #hf1,r6l
+ 816c: 5e0041b4     jsr @h41b4
+ 8170: 0b87         adds #2,r7
+ 8172: 0b87         adds #2,r7
+ 8174: 0b87         adds #2,r7
+ 8176: 6f760022     mov.w @(h0022,r7),r6
+ 817a: 6df6         mov.w r6,@-r7
+ 817c: 79061e81     mov.w #h1e81,r6
+ 8180: 5e001be2     jsr @h1be2
+ 8184: 0b87         adds #2,r7
+*8186: 0b87         adds #2,r7
+ 8188: 0b87         adds #2,r7
+ 818a: 6d76         mov.w @r7+,r6
+ 818c: 6d75         mov.w @r7+,r5
+ 818e: 6d74         mov.w @r7+,r4
+ 8190: 6d73         mov.w @r7+,r3
+ 8192: 6d72         mov.w @r7+,r2
+ 8194: 6d71         mov.w @r7+,r1
+ 8196: 6d70         mov.w @r7+,r0
+ 8198: 5470         rts
+
+; ==== sub_819a  called from: 
+ 819a: 6df0         mov.w r0,@-r7
+ 819c: 6df1         mov.w r1,@-r7
+ 819e: 6df2         mov.w r2,@-r7
+ 81a0: 6df3         mov.w r3,@-r7
+ 81a2: 6df4         mov.w r4,@-r7
+ 81a4: 6df5         mov.w r5,@-r7
+ 81a6: 6df6         mov.w r6,@-r7
+ 81a8: 6e7e0001     mov.b @(h0001,r7),r6l
+ 81ac: ae01         cmp.b #h01,r6l
+ 81ae: 4608         bne h81b8
+ 81b0: 79065704     mov.w #h5704,r6
+ 81b4: 5e0011c2     jsr @h11c2
+*81b8: 6e7e0001     mov.b @(h0001,r7),r6l
+ 81bc: 4608         bne h81c6
+ 81be: 79065702     mov.w #h5702,r6
+ 81c2: 5e0011c2     jsr @h11c2
+*81c6: 0b87         adds #2,r7
+ 81c8: 6d75         mov.w @r7+,r5
+ 81ca: 6d74         mov.w @r7+,r4
+ 81cc: 6d73         mov.w @r7+,r3
+ 81ce: 6d72         mov.w @r7+,r2
+ 81d0: 6d71         mov.w @r7+,r1
+ 81d2: 6d70         mov.w @r7+,r0
+ 81d4: 5470         rts
+
+; ==== sub_81d6  called from: 
+ 81d6: 6df0         mov.w r0,@-r7
+ 81d8: 6df1         mov.w r1,@-r7
+ 81da: 6df2         mov.w r2,@-r7
+ 81dc: 6df3         mov.w r3,@-r7
+ 81de: 6df4         mov.w r4,@-r7
+ 81e0: 6df5         mov.w r5,@-r7
+ 81e2: 6df6         mov.w r6,@-r7
+ 81e4: 1b87         subs #2,r7
+ 81e6: 1b87         subs #2,r7
+ 81e8: 1b87         subs #2,r7
+ 81ea: 6b05f868     mov.w @hf868,r5
+ 81ee: 6b06f86a     mov.w @hf86a,r6
+ 81f2: 7903461c     mov.w #h461c,r3
+ 81f6: 79044000     mov.w #h4000,r4
+ 81fa: 5e000456     jsr @h0456
+ 81fe: 5e000758     jsr @h0758
+ 8202: 6ff60004     mov.w r6,@(h0004,r7)
+ 8206: 79060100     mov.w #h0100,r6
+ 820a: 6ff60002     mov.w r6,@(h0002,r7)
+ 820e: 79060080     mov.w #h0080,r6
+ 8212: 69f6         mov.w r6,@r7
+*8214: 6976         mov.w @r7,r6
+ 8216: 4736         beq h824e
+ 8218: 6f760002     mov.w @(h0002,r7),r6
+ 821c: 0966         add.w r6,r6
+ 821e: 6f6696de     mov.w @(h96de,r6),r6
+ 8222: 6f750004     mov.w @(h0004,r7),r5
+ 8226: 1d56         cmp.w r5,r6
+ 8228: 430e         bls h8238
+ 822a: 6f760002     mov.w @(h0002,r7),r6
+ 822e: 6975         mov.w @r7,r5
+ 8230: 0956         add.w r5,r6
+ 8232: 6ff60002     mov.w r6,@(h0002,r7)
+ 8236: 400c         bra h8244
+*8238: 6f760002     mov.w @(h0002,r7),r6
+ 823c: 6975         mov.w @r7,r5
+ 823e: 1956         sub.w r5,r6
+ 8240: 6ff60002     mov.w r6,@(h0002,r7)
+*8244: 6976         mov.w @r7,r6
+ 8246: 1106         shlr r6h
+ 8248: 130e         rotxr r6l
+ 824a: 69f6         mov.w r6,@r7
+ 824c: 40c6         bra h8214
+*824e: 6f760002     mov.w @(h0002,r7),r6
+ 8252: 8e1e         add.b #h1e,r6l
+ 8254: 9600         addx #h00,r6h
+ 8256: 6df6         mov.w r6,@-r7
+ 8258: 6b86fa3e     mov.w r6,@hfa3e
+ 825c: 79061f00     mov.w #h1f00,r6
+ 8260: 5e001be2     jsr @h1be2
+ 8264: 0b87         adds #2,r7
+ 8266: 6f760004     mov.w @(h0004,r7),r6
+ 826a: 6df6         mov.w r6,@-r7
+ 826c: 79066800     mov.w #h6800,r6
+ 8270: 5e001be2     jsr @h1be2
+ 8274: 0b87         adds #2,r7
+ 8276: 5e005e58     jsr @h5e58
+ 827a: 5e0062e0     jsr @h62e0
+ 827e: 5e0070ec     jsr @h70ec
+ 8282: 5e0023c6     jsr @h23c6
+ 8286: 5e00734c     jsr @h734c
+ 828a: 0b87         adds #2,r7
+ 828c: 0b87         adds #2,r7
+ 828e: 0b87         adds #2,r7
+ 8290: 6d76         mov.w @r7+,r6
+ 8292: 6d75         mov.w @r7+,r5
+ 8294: 6d74         mov.w @r7+,r4
+ 8296: 6d73         mov.w @r7+,r3
+ 8298: 6d72         mov.w @r7+,r2
+ 829a: 6d71         mov.w @r7+,r1
+ 829c: 6d70         mov.w @r7+,r0
+ 829e: 5470         rts
+
+; ==== sub_82a0  called from: 7e9a 7e30
+ 82a0: 6df0         mov.w r0,@-r7
+ 82a2: 6df1         mov.w r1,@-r7
+ 82a4: 6df2         mov.w r2,@-r7
+ 82a6: 6df3         mov.w r3,@-r7
+ 82a8: 6df4         mov.w r4,@-r7
+ 82aa: 6df5         mov.w r5,@-r7
+ 82ac: 6df6         mov.w r6,@-r7
+ 82ae: 1b87         subs #2,r7
+ 82b0: 1b87         subs #2,r7
+ 82b2: 1b87         subs #2,r7
+ 82b4: 6b05f868     mov.w @hf868,r5
+ 82b8: 6b06f86a     mov.w @hf86a,r6
+ 82bc: 7903461c     mov.w #h461c,r3
+ 82c0: 79044000     mov.w #h4000,r4
+ 82c4: 5e000456     jsr @h0456
+ 82c8: 5e000758     jsr @h0758
+ 82cc: 6ff60004     mov.w r6,@(h0004,r7)
+ 82d0: 79060100     mov.w #h0100,r6
+ 82d4: 6ff60002     mov.w r6,@(h0002,r7)
+ 82d8: 79060080     mov.w #h0080,r6
+ 82dc: 69f6         mov.w r6,@r7
+*82de: 6976         mov.w @r7,r6
+ 82e0: 4736         beq h8318
+ 82e2: 6f760002     mov.w @(h0002,r7),r6
+ 82e6: 0966         add.w r6,r6
+ 82e8: 6f6696de     mov.w @(h96de,r6),r6
+ 82ec: 6f750004     mov.w @(h0004,r7),r5
+ 82f0: 1d56         cmp.w r5,r6
+ 82f2: 430e         bls h8302
+ 82f4: 6f760002     mov.w @(h0002,r7),r6
+ 82f8: 6975         mov.w @r7,r5
+ 82fa: 0956         add.w r5,r6
+ 82fc: 6ff60002     mov.w r6,@(h0002,r7)
+ 8300: 400c         bra h830e
+*8302: 6f760002     mov.w @(h0002,r7),r6
+ 8306: 6975         mov.w @r7,r5
+ 8308: 1956         sub.w r5,r6
+ 830a: 6ff60002     mov.w r6,@(h0002,r7)
+*830e: 6976         mov.w @r7,r6
+ 8310: 1106         shlr r6h
+ 8312: 130e         rotxr r6l
+ 8314: 69f6         mov.w r6,@r7
+ 8316: 40c6         bra h82de
+*8318: 6f760002     mov.w @(h0002,r7),r6
+ 831c: 8e1e         add.b #h1e,r6l
+ 831e: 9600         addx #h00,r6h
+ 8320: 6df6         mov.w r6,@-r7
+ 8322: 6b86fa3e     mov.w r6,@hfa3e
+ 8326: 79061f00     mov.w #h1f00,r6
+ 832a: 5e001be2     jsr @h1be2
+ 832e: 0b87         adds #2,r7
+ 8330: 0b87         adds #2,r7
+ 8332: 0b87         adds #2,r7
+ 8334: 0b87         adds #2,r7
+ 8336: 6d76         mov.w @r7+,r6
+ 8338: 6d75         mov.w @r7+,r5
+ 833a: 6d74         mov.w @r7+,r4
+ 833c: 6d73         mov.w @r7+,r3
+ 833e: 6d72         mov.w @r7+,r2
+ 8340: 6d71         mov.w @r7+,r1
+ 8342: 6d70         mov.w @r7+,r0
+ 8344: 5470         rts
+
+; ==== sub_8346  called from: 8650
+ 8346: 6df0         mov.w r0,@-r7
+ 8348: 6df1         mov.w r1,@-r7
+ 834a: 6df2         mov.w r2,@-r7
+ 834c: 6df3         mov.w r3,@-r7
+ 834e: 6df4         mov.w r4,@-r7
+ 8350: 6df5         mov.w r5,@-r7
+ 8352: 1b87         subs #2,r7
+ 8354: 1b87         subs #2,r7
+ 8356: 1b87         subs #2,r7
+ 8358: 6b05f868     mov.w @hf868,r5
+ 835c: 6b06f86a     mov.w @hf86a,r6
+ 8360: 7903461c     mov.w #h461c,r3
+ 8364: 79044000     mov.w #h4000,r4
+ 8368: 5e000456     jsr @h0456
+ 836c: 5e000758     jsr @h0758
+ 8370: 6ff60004     mov.w r6,@(h0004,r7)
+ 8374: 79060100     mov.w #h0100,r6
+ 8378: 6ff60002     mov.w r6,@(h0002,r7)
+ 837c: 79060080     mov.w #h0080,r6
+ 8380: 69f6         mov.w r6,@r7
+*8382: 6976         mov.w @r7,r6
+ 8384: 4736         beq h83bc
+ 8386: 6f760002     mov.w @(h0002,r7),r6
+ 838a: 0966         add.w r6,r6
+ 838c: 6f6696de     mov.w @(h96de,r6),r6
+ 8390: 6f750004     mov.w @(h0004,r7),r5
+ 8394: 1d56         cmp.w r5,r6
+ 8396: 430e         bls h83a6
+ 8398: 6f760002     mov.w @(h0002,r7),r6
+ 839c: 6975         mov.w @r7,r5
+ 839e: 0956         add.w r5,r6
+ 83a0: 6ff60002     mov.w r6,@(h0002,r7)
+ 83a4: 400c         bra h83b2
+*83a6: 6f760002     mov.w @(h0002,r7),r6
+ 83aa: 6975         mov.w @r7,r5
+ 83ac: 1956         sub.w r5,r6
+ 83ae: 6ff60002     mov.w r6,@(h0002,r7)
+*83b2: 6976         mov.w @r7,r6
+ 83b4: 1106         shlr r6h
+ 83b6: 130e         rotxr r6l
+ 83b8: 69f6         mov.w r6,@r7
+ 83ba: 40c6         bra h8382
+*83bc: 6f760002     mov.w @(h0002,r7),r6
+ 83c0: 8e1e         add.b #h1e,r6l
+ 83c2: 9600         addx #h00,r6h
+ 83c4: 6ff60004     mov.w r6,@(h0004,r7)
+ 83c8: 0b87         adds #2,r7
+ 83ca: 0b87         adds #2,r7
+ 83cc: 0b87         adds #2,r7
+ 83ce: 6d75         mov.w @r7+,r5
+ 83d0: 6d74         mov.w @r7+,r4
+ 83d2: 6d73         mov.w @r7+,r3
+ 83d4: 6d72         mov.w @r7+,r2
+ 83d6: 6d71         mov.w @r7+,r1
+ 83d8: 6d70         mov.w @r7+,r0
+ 83da: 5470         rts
+
+; ==== sub_83dc  called from: 
+ 83dc: 6df0         mov.w r0,@-r7
+ 83de: 6df1         mov.w r1,@-r7
+ 83e0: 6df2         mov.w r2,@-r7
+ 83e2: 6df3         mov.w r3,@-r7
+ 83e4: 6df4         mov.w r4,@-r7
+ 83e6: 6df5         mov.w r5,@-r7
+ 83e8: 6df6         mov.w r6,@-r7
+ 83ea: 7906ffde     mov.w #hffde,r6
+ 83ee: 0967         add.w r6,r7
+ 83f0: 6e7e0035     mov.b @(h0035,r7),r6l
+ 83f4: fd0a         mov.b #h0a,r5l
+ 83f6: 50e5         mulxu r6l,r5
+ 83f8: 6ff50020     mov.w r5,@(h0020,r7)
+ 83fc: ad1e         cmp.b #h1e,r5l
+ 83fe: b500         subx #h00,r5h
+ 8400: 4404         bcc h8406
+ 8402: 5a0087aa     jmp @h87aa
+*8406: 6f760020     mov.w @(h0020,r7),r6
+ 840a: ae1e         cmp.b #h1e,r6l
+ 840c: b602         subx #h02,r6h
+ 840e: 4504         bcs h8414
+ 8410: 5a0087aa     jmp @h87aa
+*8414: 6f760020     mov.w @(h0020,r7),r6
+ 8418: 0966         add.w r6,r6
+ 841a: 6f6596a2     mov.w @(h96a2,r6),r5
+ 841e: 69f5         mov.w r5,@r7
+ 8420: fe02         mov.b #h02,r6l
+ 8422: 6efe0003     mov.b r6l,@(h0003,r7)
+ 8426: fe03         mov.b #h03,r6l
+ 8428: 6efe0004     mov.b r6l,@(h0004,r7)
+ 842c: fe08         mov.b #h08,r6l
+ 842e: 6efe0005     mov.b r6l,@(h0005,r7)
+ 8432: 6a0ef872     mov.b @hf872,r6l
+ 8436: 4706         beq h843e
+ 8438: fe07         mov.b #h07,r6l
+ 843a: 6efe0005     mov.b r6l,@(h0005,r7)
+*843e: 6a0ef872     mov.b @hf872,r6l
+ 8442: ae01         cmp.b #h01,r6l
+ 8444: 4306         bls h844c
+ 8446: fe06         mov.b #h06,r6l
+ 8448: 6efe0005     mov.b r6l,@(h0005,r7)
+*844c: 6a0ef872     mov.b @hf872,r6l
+ 8450: ae02         cmp.b #h02,r6l
+ 8452: 4306         bls h845a
+ 8454: fe05         mov.b #h05,r6l
+ 8456: 6efe0005     mov.b r6l,@(h0005,r7)
+*845a: 6a0ef872     mov.b @hf872,r6l
+ 845e: ae03         cmp.b #h03,r6l
+ 8460: 4306         bls h8468
+ 8462: fe04         mov.b #h04,r6l
+ 8464: 6efe0005     mov.b r6l,@(h0005,r7)
+*8468: 6a0ef872     mov.b @hf872,r6l
+ 846c: ae04         cmp.b #h04,r6l
+ 846e: 430c         bls h847c
+ 8470: fe09         mov.b #h09,r6l
+ 8472: 6efe0004     mov.b r6l,@(h0004,r7)
+ 8476: fe0b         mov.b #h0b,r6l
+ 8478: 6efe0005     mov.b r6l,@(h0005,r7)
+*847c: 6a0ef872     mov.b @hf872,r6l
+ 8480: ae06         cmp.b #h06,r6l
+ 8482: 4306         bls h848a
+ 8484: fe0a         mov.b #h0a,r6l
+ 8486: 6efe0005     mov.b r6l,@(h0005,r7)
+*848a: 6a0ef872     mov.b @hf872,r6l
+ 848e: ae09         cmp.b #h09,r6l
+ 8490: 430a         bls h849c
+ 8492: fe0c         mov.b #h0c,r6l
+ 8494: 6efe0004     mov.b r6l,@(h0004,r7)
+ 8498: 6efe0005     mov.b r6l,@(h0005,r7)
+*849c: 6a0ef872     mov.b @hf872,r6l
+ 84a0: ae19         cmp.b #h19,r6l
+ 84a2: 4306         bls h84aa
+ 84a4: fe01         mov.b #h01,r6l
+ 84a6: 6efe0003     mov.b r6l,@(h0003,r7)
+*84aa: 6a0ef872     mov.b @hf872,r6l
+ 84ae: ae2a         cmp.b #h2a,r6l
+ 84b0: 4310         bls h84c2
+ 84b2: 18ee         sub.b r6l,r6l
+ 84b4: 6efe0003     mov.b r6l,@(h0003,r7)
+ 84b8: fe09         mov.b #h09,r6l
+ 84ba: 6efe0004     mov.b r6l,@(h0004,r7)
+ 84be: 6efe0005     mov.b r6l,@(h0005,r7)
+*84c2: 6a0ef872     mov.b @hf872,r6l
+ 84c6: ae30         cmp.b #h30,r6l
+ 84c8: 430a         bls h84d4
+ 84ca: fe03         mov.b #h03,r6l
+ 84cc: 6efe0004     mov.b r6l,@(h0004,r7)
+ 84d0: 6efe0005     mov.b r6l,@(h0005,r7)
+*84d4: 6a0ef872     mov.b @hf872,r6l
+ 84d8: ae33         cmp.b #h33,r6l
+ 84da: 430a         bls h84e6
+ 84dc: fe02         mov.b #h02,r6l
+ 84de: 6efe0004     mov.b r6l,@(h0004,r7)
+ 84e2: 6efe0005     mov.b r6l,@(h0005,r7)
+*84e6: 79060800     mov.w #h0800,r6
+ 84ea: 6b86f7aa     mov.w r6,@hf7aa
+ 84ee: 7906ffff     mov.w #hffff,r6
+ 84f2: 6ff6001e     mov.w r6,@(h001e,r7)
+ 84f6: 18ee         sub.b r6l,r6l
+ 84f8: 6efe0006     mov.b r6l,@(h0006,r7)
+*84fc: 6e7e0006     mov.b @(h0006,r7),r6l
+ 8500: ae03         cmp.b #h03,r6l
+ 8502: 4504         bcs h8508
+ 8504: 5a008708     jmp @h8708
+*8508: 1866         sub.b r6h,r6h
+ 850a: 0976         add.w r7,r6
+ 850c: 6e6d0003     mov.b @(h0003,r6),r5l
+ 8510: 6efd0002     mov.b r5l,@(h0002,r7)
+ 8514: ad08         cmp.b #h08,r5l
+ 8516: 464a         bne h8562
+ 8518: 6e7e0006     mov.b @(h0006,r7),r6l
+ 851c: 1866         sub.b r6h,r6h
+ 851e: 0966         add.w r6,r6
+ 8520: 0966         add.w r6,r6
+ 8522: 0976         add.w r7,r6
+ 8524: 1855         sub.b r5h,r5h
+ 8526: 0955         add.w r5,r5
+ 8528: 0955         add.w r5,r5
+ 852a: 6f5495f6     mov.w @(h95f6,r5),r4
+ 852e: 6f5395f4     mov.w @(h95f4,r5),r3
+ 8532: 6975         mov.w @r7,r5
+ 8534: 1922         sub.w r2,r2
+ 8536: 0d51         mov.w r5,r1
+ 8538: 0d25         mov.w r2,r5
+ 853a: 6df6         mov.w r6,@-r7
+ 853c: 0d16         mov.w r1,r6
+ 853e: 6df4         mov.w r4,@-r7
+ 8540: 6df3         mov.w r3,@-r7
+ 8542: 1933         sub.w r3,r3
+ 8544: 7904000a     mov.w #h000a,r4
+ 8548: 5e0002a6     jsr @h02a6
+ 854c: 6d73         mov.w @r7+,r3
+ 854e: 6d74         mov.w @r7+,r4
+ 8550: 1946         sub.w r4,r6
+ 8552: 1ebd         subx r3l,r5l
+ 8554: 1e35         subx r3h,r5h
+ 8556: 6d73         mov.w @r7+,r3
+ 8558: 6fb6000a     mov.w r6,@(h000a,r3)
+ 855c: 6fb50008     mov.w r5,@(h0008,r3)
+ 8560: 4048         bra h85aa
+*8562: 6e7e0006     mov.b @(h0006,r7),r6l
+ 8566: 1866         sub.b r6h,r6h
+ 8568: 0966         add.w r6,r6
+ 856a: 0966         add.w r6,r6
+ 856c: 0976         add.w r7,r6
+ 856e: 1855         sub.b r5h,r5h
+ 8570: 0955         add.w r5,r5
+ 8572: 0955         add.w r5,r5
+ 8574: 6f5495f6     mov.w @(h95f6,r5),r4
+ 8578: 6f5395f4     mov.w @(h95f4,r5),r3
+ 857c: 6975         mov.w @r7,r5
+ 857e: 1922         sub.w r2,r2
+ 8580: 0d51         mov.w r5,r1
+ 8582: 0d25         mov.w r2,r5
+ 8584: 6df6         mov.w r6,@-r7
+ 8586: 0d16         mov.w r1,r6
+ 8588: 6df4         mov.w r4,@-r7
+ 858a: 6df3         mov.w r3,@-r7
+ 858c: 1933         sub.w r3,r3
+ 858e: 7904000a     mov.w #h000a,r4
+ 8592: 5e0002a6     jsr @h02a6
+ 8596: 6d73         mov.w @r7+,r3
+ 8598: 6d74         mov.w @r7+,r4
+ 859a: 0964         add.w r6,r4
+ 859c: 0edb         addx r5l,r3l
+ 859e: 0e53         addx r5h,r3h
+ 85a0: 6d75         mov.w @r7+,r5
+ 85a2: 6fd4000a     mov.w r4,@(h000a,r5)
+ 85a6: 6fd30008     mov.w r3,@(h0008,r5)
+*85aa: 6e7e0006     mov.b @(h0006,r7),r6l
+ 85ae: 1866         sub.b r6h,r6h
+ 85b0: 0966         add.w r6,r6
+ 85b2: 0966         add.w r6,r6
+ 85b4: 0976         add.w r7,r6
+ 85b6: 6e7d0006     mov.b @(h0006,r7),r5l
+ 85ba: 1855         sub.b r5h,r5h
+ 85bc: 0955         add.w r5,r5
+ 85be: 0955         add.w r5,r5
+ 85c0: 0975         add.w r7,r5
+ 85c2: 0d54         mov.w r5,r4
+ 85c4: 6f450008     mov.w @(h0008,r4),r5
+ 85c8: 6df6         mov.w r6,@-r7
+ 85ca: 6f46000a     mov.w @(h000a,r4),r6
+ 85ce: 1933         sub.w r3,r3
+ 85d0: 79040064     mov.w #h0064,r4
+ 85d4: 5e0002a6     jsr @h02a6
+ 85d8: 6d73         mov.w @r7+,r3
+ 85da: 6fb6000a     mov.w r6,@(h000a,r3)
+ 85de: 6fb50008     mov.w r5,@(h0008,r3)
+ 85e2: 6e7e0006     mov.b @(h0006,r7),r6l
+ 85e6: 1866         sub.b r6h,r6h
+ 85e8: 0966         add.w r6,r6
+ 85ea: 0966         add.w r6,r6
+ 85ec: 0976         add.w r7,r6
+ 85ee: 6e7d0002     mov.b @(h0002,r7),r5l
+ 85f2: 1855         sub.b r5h,r5h
+ 85f4: 0955         add.w r5,r5
+ 85f6: 6f5595da     mov.w @(h95da,r5),r5
+ 85fa: 1944         sub.w r4,r4
+ 85fc: 0d43         mov.w r4,r3
+ 85fe: 0d54         mov.w r5,r4
+ 8600: 6e7d0006     mov.b @(h0006,r7),r5l
+ 8604: 1855         sub.b r5h,r5h
+ 8606: 0955         add.w r5,r5
+ 8608: 0955         add.w r5,r5
+ 860a: 0975         add.w r7,r5
+ 860c: 0d52         mov.w r5,r2
+ 860e: 6f250008     mov.w @(h0008,r2),r5
+ 8612: 6df6         mov.w r6,@-r7
+ 8614: 6f26000a     mov.w @(h000a,r2),r6
+ 8618: 5e0003ae     jsr @h03ae
+ 861c: 6d73         mov.w @r7+,r3
+ 861e: 6fb6000a     mov.w r6,@(h000a,r3)
+ 8622: 6fb50008     mov.w r5,@(h0008,r3)
+ 8626: 6e7e0006     mov.b @(h0006,r7),r6l
+ 862a: 1866         sub.b r6h,r6h
+ 862c: 0966         add.w r6,r6
+ 862e: 0966         add.w r6,r6
+ 8630: 0976         add.w r7,r6
+ 8632: 6f66000a     mov.w @(h000a,r6),r6
+ 8636: 6b05f7c4     mov.w @hf7c4,r5
+ 863a: 0956         add.w r5,r6
+ 863c: 6b86f780     mov.w r6,@hf780
+ 8640: 5e001e7e     jsr @h1e7e
+ 8644: 6e7e0006     mov.b @(h0006,r7),r6l
+ 8648: 1866         sub.b r6h,r6h
+ 864a: 0966         add.w r6,r6
+ 864c: 0976         add.w r7,r6
+ 864e: 6df6         mov.w r6,@-r7
+ 8650: 5e008346     jsr @h8346
+ 8654: 6d75         mov.w @r7+,r5
+ 8656: 6fd60018     mov.w r6,@(h0018,r5)
+ 865a: 6e7e0006     mov.b @(h0006,r7),r6l
+ 865e: 1866         sub.b r6h,r6h
+ 8660: 0966         add.w r6,r6
+ 8662: 0976         add.w r7,r6
+ 8664: 6f660018     mov.w @(h0018,r6),r6
+ 8668: 6f750020     mov.w @(h0020,r7),r5
+ 866c: 1d56         cmp.w r5,r6
+ 866e: 4424         bcc h8694
+ 8670: 6e7e0006     mov.b @(h0006,r7),r6l
+ 8674: 1866         sub.b r6h,r6h
+ 8676: 0966         add.w r6,r6
+ 8678: 0976         add.w r7,r6
+ 867a: 6e7d0006     mov.b @(h0006,r7),r5l
+ 867e: 1855         sub.b r5h,r5h
+ 8680: 0955         add.w r5,r5
+ 8682: 0975         add.w r7,r5
+ 8684: 6f550018     mov.w @(h0018,r5),r5
+ 8688: 6f740020     mov.w @(h0020,r7),r4
+ 868c: 1954         sub.w r5,r4
+ 868e: 6fe40018     mov.w r4,@(h0018,r6)
+ 8692: 4022         bra h86b6
+*8694: 6e7e0006     mov.b @(h0006,r7),r6l
+ 8698: 1866         sub.b r6h,r6h
+ 869a: 0966         add.w r6,r6
+ 869c: 0976         add.w r7,r6
+ 869e: 6e7d0006     mov.b @(h0006,r7),r5l
+ 86a2: 1855         sub.b r5h,r5h
+ 86a4: 0955         add.w r5,r5
+ 86a6: 0975         add.w r7,r5
+ 86a8: 6f550018     mov.w @(h0018,r5),r5
+ 86ac: 6f740020     mov.w @(h0020,r7),r4
+ 86b0: 1945         sub.w r4,r5
+ 86b2: 6fe50018     mov.w r5,@(h0018,r6)
+*86b6: 6e7e0006     mov.b @(h0006,r7),r6l
+ 86ba: 1866         sub.b r6h,r6h
+ 86bc: 0966         add.w r6,r6
+ 86be: 0976         add.w r7,r6
+ 86c0: 6f660018     mov.w @(h0018,r6),r6
+ 86c4: 6f75001e     mov.w @(h001e,r7),r5
+ 86c8: 1d56         cmp.w r5,r6
+ 86ca: 442e         bcc h86fa
+ 86cc: 6e7e0006     mov.b @(h0006,r7),r6l
+ 86d0: 1866         sub.b r6h,r6h
+ 86d2: 0966         add.w r6,r6
+ 86d4: 0976         add.w r7,r6
+ 86d6: 6f650018     mov.w @(h0018,r6),r5
+ 86da: 6ff5001e     mov.w r5,@(h001e,r7)
+ 86de: 6e7e0006     mov.b @(h0006,r7),r6l
+ 86e2: 1866         sub.b r6h,r6h
+ 86e4: 0966         add.w r6,r6
+ 86e6: 0966         add.w r6,r6
+ 86e8: 0976         add.w r7,r6
+ 86ea: 6f65000a     mov.w @(h000a,r6),r5
+ 86ee: 6f640008     mov.w @(h0008,r6),r4
+ 86f2: 6ff50016     mov.w r5,@(h0016,r7)
+ 86f6: 6ff40014     mov.w r4,@(h0014,r7)
+*86fa: 6e7e0006     mov.b @(h0006,r7),r6l
+ 86fe: 0a0e         inc r6l
+ 8700: 6efe0006     mov.b r6l,@(h0006,r7)
+ 8704: 5a0084fc     jmp @h84fc
+*8708: 6f760016     mov.w @(h0016,r7),r6
+ 870c: 6b05f7c4     mov.w @hf7c4,r5
+ 8710: 0956         add.w r5,r6
+ 8712: 6b86f780     mov.w r6,@hf780
+ 8716: 5e001e7e     jsr @h1e7e
+ 871a: 5e0062e0     jsr @h62e0
+ 871e: 5e0070ec     jsr @h70ec
+ 8722: 5e00734c     jsr @h734c
+ 8726: 5e0023c6     jsr @h23c6
+ 872a: 6b06f780     mov.w @hf780,r6
+ 872e: 6df6         mov.w r6,@-r7
+ 8730: fe24         mov.b #h24,r6l
+ 8732: 6df6         mov.w r6,@-r7
+ 8734: fe04         mov.b #h04,r6l
+ 8736: 6df6         mov.w r6,@-r7
+ 8738: fef0         mov.b #hf0,r6l
+ 873a: 5e0041b4     jsr @h41b4
+ 873e: 0b87         adds #2,r7
+ 8740: 0b87         adds #2,r7
+ 8742: 0b87         adds #2,r7
+ 8744: 6b06f7aa     mov.w @hf7aa,r6
+ 8748: 6df6         mov.w r6,@-r7
+ 874a: fe28         mov.b #h28,r6l
+ 874c: 6df6         mov.w r6,@-r7
+ 874e: fe08         mov.b #h08,r6l
+ 8750: 6df6         mov.w r6,@-r7
+ 8752: fef0         mov.b #hf0,r6l
+ 8754: 5e0041b4     jsr @h41b4
+ 8758: 0b87         adds #2,r7
+ 875a: 0b87         adds #2,r7
+ 875c: 0b87         adds #2,r7
+ 875e: 6b06f780     mov.w @hf780,r6
+ 8762: 6df6         mov.w r6,@-r7
+ 8764: 79068900     mov.w #h8900,r6
+ 8768: 5e001be2     jsr @h1be2
+ 876c: 0b87         adds #2,r7
+ 876e: 6b06f7aa     mov.w @hf7aa,r6
+ 8772: 6df6         mov.w r6,@-r7
+ 8774: 79069000     mov.w #h9000,r6
+ 8778: 5e001be2     jsr @h1be2
+ 877c: 0b87         adds #2,r7
+ 877e: 6e7e0035     mov.b @(h0035,r7),r6l
+ 8782: 1866         sub.b r6h,r6h
+ 8784: c601         or #h01,r6h
+ 8786: 6df6         mov.w r6,@-r7
+ 8788: 79061f09     mov.w #h1f09,r6
+ 878c: 5e001be2     jsr @h1be2
+ 8790: 0b87         adds #2,r7
+ 8792: 79060001     mov.w #h0001,r6
+ 8796: 6df6         mov.w r6,@-r7
+ 8798: 7906001e     mov.w #h001e,r6
+ 879c: 6df6         mov.w r6,@-r7
+ 879e: 790681d6     mov.w #h81d6,r6
+ 87a2: 5e000d56     jsr @h0d56
+ 87a6: 0b87         adds #2,r7
+ 87a8: 0b87         adds #2,r7
+*87aa: 79060022     mov.w #h0022,r6
+ 87ae: 0967         add.w r6,r7
+ 87b0: 6d76         mov.w @r7+,r6
+ 87b2: 6d75         mov.w @r7+,r5
+ 87b4: 6d74         mov.w @r7+,r4
+ 87b6: 6d73         mov.w @r7+,r3
+ 87b8: 6d72         mov.w @r7+,r2
+ 87ba: 6d71         mov.w @r7+,r1
+ 87bc: 6d70         mov.w @r7+,r0
+ 87be: 5470         rts
+
+; ==== sub_87c0  called from: 6a82 698e 5afc
+ 87c0: 6df0         mov.w r0,@-r7
+ 87c2: 6df1         mov.w r1,@-r7
+ 87c4: 6df2         mov.w r2,@-r7
+ 87c6: 6df3         mov.w r3,@-r7
+ 87c8: 6df4         mov.w r4,@-r7
+ 87ca: 6df5         mov.w r5,@-r7
+ 87cc: 6df6         mov.w r6,@-r7
+ 87ce: 7906fff2     mov.w #hfff2,r6
+ 87d2: 0967         add.w r6,r7
+ 87d4: 6e7e000f     mov.b @(h000f,r7),r6l
+ 87d8: ae01         cmp.b #h01,r6l
+ 87da: 4704         beq h87e0
+ 87dc: 5a00894a     jmp @h894a
+*87e0: 6a0ef872     mov.b @hf872,r6l
+ 87e4: 1866         sub.b r6h,r6h
+ 87e6: 0966         add.w r6,r6
+ 87e8: 6f6694fe     mov.w @(h94fe,r6),r6
+ 87ec: 1955         sub.w r5,r5
+ 87ee: 6ff60008     mov.w r6,@(h0008,r7)
+ 87f2: 6ff50006     mov.w r5,@(h0006,r7)
+ 87f6: 6a0ef7b0     mov.b @hf7b0,r6l
+ 87fa: ae4e         cmp.b #h4e,r6l
+ 87fc: 4204         bhi h8802
+ 87fe: 5a0088a8     jmp @h88a8
+*8802: 0ced         mov.b r6l,r5l
+ 8804: 128d         rotl r5l
+ 8806: 128d         rotl r5l
+ 8808: 128d         rotl r5l
+ 880a: ed07         and #h07,r5l
+ 880c: ee1f         and #h1f,r6l
+ 880e: 0cec         mov.b r6l,r4l
+ 8810: 1844         sub.b r4h,r4h
+ 8812: 6e4e94de     mov.b @(h94de,r4),r6l
+ 8816: 6efd0002     mov.b r5l,@(h0002,r7)
+ 881a: 6f750006     mov.w @(h0006,r7),r5
+ 881e: 6efe0003     mov.b r6l,@(h0003,r7)
+ 8822: 6f760008     mov.w @(h0008,r7),r6
+ 8826: 1933         sub.w r3,r3
+ 8828: 79040032     mov.w #h0032,r4
+ 882c: 5e0002a6     jsr @h02a6
+ 8830: 6e7c0003     mov.b @(h0003,r7),r4l
+ 8834: 1844         sub.b r4h,r4h
+ 8836: 1933         sub.w r3,r3
+ 8838: 5e0003ae     jsr @h03ae
+ 883c: 0d65         mov.w r6,r5
+ 883e: 1944         sub.w r4,r4
+ 8840: 6ff50008     mov.w r5,@(h0008,r7)
+ 8844: 6ff40006     mov.w r4,@(h0006,r7)
+ 8848: 6e7e0002     mov.b @(h0002,r7),r6l
+ 884c: 8efe         add.b #hfe,r6l
+ 884e: 6efe0002     mov.b r6l,@(h0002,r7)
+ 8852: 79060001     mov.w #h0001,r6
+ 8856: 6ff6000c     mov.w r6,@(h000c,r7)
+ 885a: 1955         sub.w r5,r5
+ 885c: 6ff5000a     mov.w r5,@(h000a,r7)
+*8860: 6e7e0002     mov.b @(h0002,r7),r6l
+ 8864: 4726         beq h888c
+ 8866: 6f75000a     mov.w @(h000a,r7),r5
+ 886a: 6f76000c     mov.w @(h000c,r7),r6
+ 886e: 1933         sub.w r3,r3
+ 8870: 7904000a     mov.w #h000a,r4
+ 8874: 5e0002a6     jsr @h02a6
+ 8878: 6ff6000c     mov.w r6,@(h000c,r7)
+ 887c: 6ff5000a     mov.w r5,@(h000a,r7)
+ 8880: 6e7e0002     mov.b @(h0002,r7),r6l
+ 8884: 1a0e         dec r6l
+ 8886: 6efe0002     mov.b r6l,@(h0002,r7)
+ 888a: 40d4         bra h8860
+*888c: 6f750006     mov.w @(h0006,r7),r5
+ 8890: 6f760008     mov.w @(h0008,r7),r6
+ 8894: 6f73000a     mov.w @(h000a,r7),r3
+ 8898: 6f74000c     mov.w @(h000c,r7),r4
+ 889c: 5e0003ae     jsr @h03ae
+ 88a0: 6ff60008     mov.w r6,@(h0008,r7)
+ 88a4: 6ff50006     mov.w r5,@(h0006,r7)
+*88a8: 6f760008     mov.w @(h0008,r7),r6
+ 88ac: 6df6         mov.w r6,@-r7
+ 88ae: fe28         mov.b #h28,r6l
+ 88b0: 6df6         mov.w r6,@-r7
+ 88b2: fe09         mov.b #h09,r6l
+ 88b4: 6df6         mov.w r6,@-r7
+ 88b6: fef0         mov.b #hf0,r6l
+ 88b8: 5e0041b4     jsr @h41b4
+ 88bc: 0b87         adds #2,r7
+ 88be: 0b87         adds #2,r7
+ 88c0: 0b87         adds #2,r7
+ 88c2: fe02         mov.b #h02,r6l
+ 88c4: 6a8ef7bc     mov.b r6l,@hf7bc
+ 88c8: feff         mov.b #hff,r6l
+ 88ca: 6efe0004     mov.b r6l,@(h0004,r7)
+*88ce: 6e7e0004     mov.b @(h0004,r7),r6l
+ 88d2: 470e         beq h88e2
+ 88d4: 79064a02     mov.w #h4a02,r6
+ 88d8: 5e0011c2     jsr @h11c2
+ 88dc: 6efe0004     mov.b r6l,@(h0004,r7)
+ 88e0: 40ec         bra h88ce
+*88e2: 79060004     mov.w #h0004,r6
+ 88e6: 6df6         mov.w r6,@-r7
+ 88e8: 18ee         sub.b r6l,r6l
+ 88ea: 6df6         mov.w r6,@-r7
+ 88ec: fe88         mov.b #h88,r6l
+ 88ee: 6df6         mov.w r6,@-r7
+ 88f0: fef3         mov.b #hf3,r6l
+ 88f2: 5e0041b4     jsr @h41b4
+ 88f6: 0b87         adds #2,r7
+ 88f8: 0b87         adds #2,r7
+ 88fa: 0b87         adds #2,r7
+ 88fc: 7906000f     mov.w #h000f,r6
+ 8900: 6df6         mov.w r6,@-r7
+ 8902: 18ee         sub.b r6l,r6l
+ 8904: 6df6         mov.w r6,@-r7
+ 8906: fe88         mov.b #h88,r6l
+ 8908: 6df6         mov.w r6,@-r7
+ 890a: fef3         mov.b #hf3,r6l
+ 890c: 5e0041b4     jsr @h41b4
+ 8910: 0b87         adds #2,r7
+ 8912: 0b87         adds #2,r7
+ 8914: 0b87         adds #2,r7
+ 8916: 7906001e     mov.w #h001e,r6
+ 891a: 6df6         mov.w r6,@-r7
+ 891c: 18ee         sub.b r6l,r6l
+ 891e: 6df6         mov.w r6,@-r7
+ 8920: fe10         mov.b #h10,r6l
+ 8922: 6df6         mov.w r6,@-r7
+ 8924: fef0         mov.b #hf0,r6l
+ 8926: 5e0041b4     jsr @h41b4
+ 892a: 0b87         adds #2,r7
+ 892c: 0b87         adds #2,r7
+ 892e: 0b87         adds #2,r7
+ 8930: feff         mov.b #hff,r6l
+ 8932: 6efe0004     mov.b r6l,@(h0004,r7)
+*8936: 6e7e0004     mov.b @(h0004,r7),r6l
+ 893a: 470e         beq h894a
+ 893c: 79064904     mov.w #h4904,r6
+ 8940: 5e0011c2     jsr @h11c2
+ 8944: 6efe0004     mov.b r6l,@(h0004,r7)
+ 8948: 40ec         bra h8936
+*894a: 6e7e000f     mov.b @(h000f,r7),r6l
+ 894e: 4638         bne h8988
+ 8950: 18ee         sub.b r6l,r6l
+ 8952: 6a8ef7bc     mov.b r6l,@hf7bc
+ 8956: 79060017     mov.w #h0017,r6
+ 895a: 6df6         mov.w r6,@-r7
+ 895c: 18ee         sub.b r6l,r6l
+ 895e: 6df6         mov.w r6,@-r7
+ 8960: fe88         mov.b #h88,r6l
+ 8962: 6df6         mov.w r6,@-r7
+ 8964: fef3         mov.b #hf3,r6l
+ 8966: 5e0041b4     jsr @h41b4
+ 896a: 0b87         adds #2,r7
+ 896c: 0b87         adds #2,r7
+ 896e: 0b87         adds #2,r7
+ 8970: 79060001     mov.w #h0001,r6
+ 8974: 6df6         mov.w r6,@-r7
+ 8976: 79060014     mov.w #h0014,r6
+ 897a: 6df6         mov.w r6,@-r7
+ 897c: 7906899c     mov.w #h899c,r6
+ 8980: 5e000e8e     jsr @h0e8e
+ 8984: 0b87         adds #2,r7
+ 8986: 0b87         adds #2,r7
+*8988: 79060010     mov.w #h0010,r6
+ 898c: 0967         add.w r6,r7
+ 898e: 6d75         mov.w @r7+,r5
+ 8990: 6d74         mov.w @r7+,r4
+ 8992: 6d73         mov.w @r7+,r3
+ 8994: 6d72         mov.w @r7+,r2
+ 8996: 6d71         mov.w @r7+,r1
+ 8998: 6d70         mov.w @r7+,r0
+ 899a: 5470         rts
+
+; ==== sub_899c  called from: 
+ 899c: 6df0         mov.w r0,@-r7
+ 899e: 6df1         mov.w r1,@-r7
+ 89a0: 6df2         mov.w r2,@-r7
+ 89a2: 6df3         mov.w r3,@-r7
+ 89a4: 6df4         mov.w r4,@-r7
+ 89a6: 6df5         mov.w r5,@-r7
+ 89a8: 6df6         mov.w r6,@-r7
+ 89aa: 1b87         subs #2,r7
+ 89ac: 79060011     mov.w #h0011,r6
+ 89b0: 6df6         mov.w r6,@-r7
+ 89b2: 18ee         sub.b r6l,r6l
+ 89b4: 6df6         mov.w r6,@-r7
+ 89b6: fe88         mov.b #h88,r6l
+ 89b8: 6df6         mov.w r6,@-r7
+ 89ba: fef3         mov.b #hf3,r6l
+ 89bc: 5e0041b4     jsr @h41b4
+ 89c0: 0b87         adds #2,r7
+ 89c2: 0b87         adds #2,r7
+ 89c4: 0b87         adds #2,r7
+ 89c6: 7906001e     mov.w #h001e,r6
+ 89ca: 6df6         mov.w r6,@-r7
+ 89cc: 18ee         sub.b r6l,r6l
+ 89ce: 6df6         mov.w r6,@-r7
+ 89d0: fe10         mov.b #h10,r6l
+ 89d2: 6df6         mov.w r6,@-r7
+ 89d4: fef0         mov.b #hf0,r6l
+ 89d6: 5e0041b4     jsr @h41b4
+ 89da: 0b87         adds #2,r7
+ 89dc: 0b87         adds #2,r7
+ 89de: 0b87         adds #2,r7
+ 89e0: feff         mov.b #hff,r6l
+ 89e2: 68fe         mov.b r6l,@r7
+*89e4: 687e         mov.b @r7,r6l
+ 89e6: 470c         beq h89f4
+ 89e8: 79064902     mov.w #h4902,r6
+ 89ec: 5e0011c2     jsr @h11c2
+ 89f0: 68fe         mov.b r6l,@r7
+ 89f2: 40f0         bra h89e4
+*89f4: 0b87         adds #2,r7
+ 89f6: 6d76         mov.w @r7+,r6
+ 89f8: 6d75         mov.w @r7+,r5
+ 89fa: 6d74         mov.w @r7+,r4
+ 89fc: 6d73         mov.w @r7+,r3
+ 89fe: 6d72         mov.w @r7+,r2
+ 8a00: 6d71         mov.w @r7+,r1
+ 8a02: 6d70         mov.w @r7+,r0
+ 8a04: 5470         rts
+
+; ==== sub_8a06  called from: 
+ 8a06: 6df0         mov.w r0,@-r7
+ 8a08: 6df1         mov.w r1,@-r7
+ 8a0a: 6df2         mov.w r2,@-r7
+ 8a0c: 6df3         mov.w r3,@-r7
+ 8a0e: 6df4         mov.w r4,@-r7
+ 8a10: 6df5         mov.w r5,@-r7
+ 8a12: 6df6         mov.w r6,@-r7
+ 8a14: 6976         mov.w @r7,r6
+ 8a16: ae00         cmp.b #h00,r6l
+ 8a18: b63e         subx #h3e,r6h
+ 8a1a: 460e         bne h8a2a
+ 8a1c: 18ee         sub.b r6l,r6l
+ 8a1e: 6a8ef7c9     mov.b r6l,@hf7c9
+ 8a22: 79063e80     mov.w #h3e80,r6
+ 8a26: 5e0011c2     jsr @h11c2
+*8a2a: 6976         mov.w @r7,r6
+ 8a2c: ae01         cmp.b #h01,r6l
+ 8a2e: b63e         subx #h3e,r6h
+ 8a30: 460e         bne h8a40
+ 8a32: fe01         mov.b #h01,r6l
+ 8a34: 6a8ef7c9     mov.b r6l,@hf7c9
+ 8a38: 79063e81     mov.w #h3e81,r6
+ 8a3c: 5e0011c2     jsr @h11c2
+*8a40: 0b87         adds #2,r7
+ 8a42: 6d75         mov.w @r7+,r5
+ 8a44: 6d74         mov.w @r7+,r4
+ 8a46: 6d73         mov.w @r7+,r3
+ 8a48: 6d72         mov.w @r7+,r2
+ 8a4a: 6d71         mov.w @r7+,r1
+ 8a4c: 6d70         mov.w @r7+,r0
+ 8a4e: 5470         rts
+
+; ==== sub_8a50  called from: 40b2
+ 8a50: 6df0         mov.w r0,@-r7
+ 8a52: 6df1         mov.w r1,@-r7
+ 8a54: 6df2         mov.w r2,@-r7
+ 8a56: 6df3         mov.w r3,@-r7
+ 8a58: 6df4         mov.w r4,@-r7
+ 8a5a: 6df5         mov.w r5,@-r7
+ 8a5c: 6df6         mov.w r6,@-r7
+ 8a5e: 1b87         subs #2,r7
+ 8a60: 1b87         subs #2,r7
+ 8a62: 6e7e0005     mov.b @(h0005,r7),r6l
+ 8a66: ae20         cmp.b #h20,r6l
+ 8a68: 4704         beq h8a6e
+ 8a6a: ae22         cmp.b #h22,r6l
+ 8a6c: 4618         bne h8a86
+*8a6e: 2ebb         mov.b @P6DR,r6l
+ 8a70: ee1f         and #h1f,r6l
+ 8a72: 3ebb         mov.b r6l,@P6DR
+ 8a74: fe01         mov.b #h01,r6l
+ 8a76: 6a8ef7c7     mov.b r6l,@hf7c7
+ 8a7a: 6a8ef7c8     mov.b r6l,@hf7c8
+ 8a7e: 79064704     mov.w #h4704,r6
+ 8a82: 5e0011c2     jsr @h11c2
+*8a86: 6e7e0005     mov.b @(h0005,r7),r6l
+ 8a8a: ae21         cmp.b #h21,r6l
+ 8a8c: 4606         bne h8a94
+ 8a8e: 18ee         sub.b r6l,r6l
+ 8a90: 6a8ef7c8     mov.b r6l,@hf7c8
+*8a94: 6e7e0005     mov.b @(h0005,r7),r6l
+ 8a98: aed0         cmp.b #hd0,r6l
+ 8a9a: 4630         bne h8acc
+ 8a9c: 1966         sub.w r6,r6
+ 8a9e: 6df6         mov.w r6,@-r7
+ 8aa0: 6df6         mov.w r6,@-r7
+ 8aa2: fe14         mov.b #h14,r6l
+ 8aa4: 6df6         mov.w r6,@-r7
+ 8aa6: fef0         mov.b #hf0,r6l
+ 8aa8: 5e0041b4     jsr @h41b4
+ 8aac: 0b87         adds #2,r7
+ 8aae: 0b87         adds #2,r7
+ 8ab0: 0b87         adds #2,r7
+ 8ab2: feff         mov.b #hff,r6l
+ 8ab4: 6efe0002     mov.b r6l,@(h0002,r7)
+*8ab8: 6e7e0002     mov.b @(h0002,r7),r6l
+ 8abc: 470e         beq h8acc
+ 8abe: 790677d2     mov.w #h77d2,r6
+ 8ac2: 5e0011c2     jsr @h11c2
+ 8ac6: 6efe0002     mov.b r6l,@(h0002,r7)
+ 8aca: 40ec         bra h8ab8
+*8acc: 6e7e0005     mov.b @(h0005,r7),r6l
+ 8ad0: aed1         cmp.b #hd1,r6l
+ 8ad2: 4634         bne h8b08
+ 8ad4: 79060080     mov.w #h0080,r6
+ 8ad8: 6df6         mov.w r6,@-r7
+ 8ada: 18ee         sub.b r6l,r6l
+ 8adc: 6df6         mov.w r6,@-r7
+ 8ade: fe14         mov.b #h14,r6l
+ 8ae0: 6df6         mov.w r6,@-r7
+ 8ae2: fef0         mov.b #hf0,r6l
+ 8ae4: 5e0041b4     jsr @h41b4
+ 8ae8: 0b87         adds #2,r7
+ 8aea: 0b87         adds #2,r7
+ 8aec: 0b87         adds #2,r7
+ 8aee: feff         mov.b #hff,r6l
+ 8af0: 6efe0002     mov.b r6l,@(h0002,r7)
+*8af4: 6e7e0002     mov.b @(h0002,r7),r6l
+ 8af8: 470e         beq h8b08
+ 8afa: 790677d4     mov.w #h77d4,r6
+ 8afe: 5e0011c2     jsr @h11c2
+ 8b02: 6efe0002     mov.b r6l,@(h0002,r7)
+ 8b06: 40ec         bra h8af4
+*8b08: 0b87         adds #2,r7
+ 8b0a: 0b87         adds #2,r7
+ 8b0c: 0b87         adds #2,r7
+ 8b0e: 6d75         mov.w @r7+,r5
+ 8b10: 6d74         mov.w @r7+,r4
+ 8b12: 6d73         mov.w @r7+,r3
+ 8b14: 6d72         mov.w @r7+,r2
+ 8b16: 6d71         mov.w @r7+,r1
+ 8b18: 6d70         mov.w @r7+,r0
+ 8b1a: 5470         rts
+
+; ==== sub_8b1c  called from: 575c 579c 57dc 5816 584c 5882 58c2 58f8 5938 5978 59b8 59f8 5a38 5a78 5ab8 5aee 5b24 5b5a 5bdc
+ 8b1c: 6df0         mov.w r0,@-r7
+ 8b1e: 6df1         mov.w r1,@-r7
+ 8b20: 6df2         mov.w r2,@-r7
+ 8b22: 6df3         mov.w r3,@-r7
+ 8b24: 6df4         mov.w r4,@-r7
+ 8b26: 6df5         mov.w r5,@-r7
+ 8b28: 6df6         mov.w r6,@-r7
+ 8b2a: 1b87         subs #2,r7
+ 8b2c: 1b87         subs #2,r7
+ 8b2e: 6f760020     mov.w @(h0020,r7),r6
+ 8b32: ae00         cmp.b #h00,r6l
+ 8b34: b61e         subx #h1e,r6h
+ 8b36: 4568         bcs h8ba0
+ 8b38: 6f760020     mov.w @(h0020,r7),r6
+ 8b3c: ae03         cmp.b #h03,r6l
+ 8b3e: b61e         subx #h1e,r6h
+ 8b40: 425e         bhi h8ba0
+ 8b42: 6e7e0016     mov.b @(h0016,r7),r6l
+ 8b46: 6efe0001     mov.b r6l,@(h0001,r7)
+ 8b4a: 6e7e0015     mov.b @(h0015,r7),r6l
+ 8b4e: 460e         bne h8b5e
+ 8b50: 6e7e0001     mov.b @(h0001,r7),r6l
+ 8b54: 1866         sub.b r6h,r6h
+ 8b56: 6e7d0017     mov.b @(h0017,r7),r5l
+ 8b5a: 6eedfa28     mov.b r5l,@(hfa28,r6)
+*8b5e: 6e7e0015     mov.b @(h0015,r7),r6l
+ 8b62: ae01         cmp.b #h01,r6l
+ 8b64: 460e         bne h8b74
+ 8b66: 6e7e0001     mov.b @(h0001,r7),r6l
+ 8b6a: 1866         sub.b r6h,r6h
+ 8b6c: 6e7d0017     mov.b @(h0017,r7),r5l
+ 8b70: 6eedfa30     mov.b r5l,@(hfa30,r6)
+*8b74: 6e7e0015     mov.b @(h0015,r7),r6l
+ 8b78: ae02         cmp.b #h02,r6l
+ 8b7a: 460e         bne h8b8a
+ 8b7c: 6e7e0001     mov.b @(h0001,r7),r6l
+ 8b80: 1866         sub.b r6h,r6h
+ 8b82: 6e7d0017     mov.b @(h0017,r7),r5l
+ 8b86: 6eedfa2c     mov.b r5l,@(hfa2c,r6)
+*8b8a: 6e7e0015     mov.b @(h0015,r7),r6l
+ 8b8e: ae03         cmp.b #h03,r6l
+ 8b90: 460e         bne h8ba0
+ 8b92: 6e7e0001     mov.b @(h0001,r7),r6l
+ 8b96: 1866         sub.b r6h,r6h
+ 8b98: 6e7d0017     mov.b @(h0017,r7),r5l
+ 8b9c: 6eedfa34     mov.b r5l,@(hfa34,r6)
+*8ba0: 6f760020     mov.w @(h0020,r7),r6
+ 8ba4: ae09         cmp.b #h09,r6l
+ 8ba6: b61e         subx #h1e,r6h
+ 8ba8: 4404         bcc h8bae
+ 8baa: 5a008c98     jmp @h8c98
+*8bae: 6f760020     mov.w @(h0020,r7),r6
+ 8bb2: ae0b         cmp.b #h0b,r6l
+ 8bb4: b61e         subx #h1e,r6h
+ 8bb6: 4304         bls h8bbc
+ 8bb8: 5a008c98     jmp @h8c98
+*8bbc: 6e7e0016     mov.b @(h0016,r7),r6l
+ 8bc0: ee0f         and #h0f,r6l
+ 8bc2: 6e7d0016     mov.b @(h0016,r7),r5l
+ 8bc6: 110d         shlr r5l
+ 8bc8: 110d         shlr r5l
+ 8bca: 110d         shlr r5l
+ 8bcc: 110d         shlr r5l
+ 8bce: 6efd0001     mov.b r5l,@(h0001,r7)
+ 8bd2: 68fe         mov.b r6l,@r7
+ 8bd4: ae04         cmp.b #h04,r6l
+ 8bd6: 4504         bcs h8bdc
+ 8bd8: 5a008c98     jmp @h8c98
+*8bdc: 6e7e0001     mov.b @(h0001,r7),r6l
+ 8be0: ae06         cmp.b #h06,r6l
+ 8be2: 4504         bcs h8be8
+ 8be4: 5a008c98     jmp @h8c98
+*8be8: 6e7e0017     mov.b @(h0017,r7),r6l
+ 8bec: 1866         sub.b r6h,r6h
+ 8bee: 0ce6         mov.b r6l,r6h
+ 8bf0: 18ee         sub.b r6l,r6l
+ 8bf2: 6e7d0018     mov.b @(h0018,r7),r5l
+ 8bf6: 1855         sub.b r5h,r5h
+ 8bf8: 14ed         or r6l,r5l
+ 8bfa: 1465         or r6h,r5h
+ 8bfc: 6ff50002     mov.w r5,@(h0002,r7)
+ 8c00: 6e7e0015     mov.b @(h0015,r7),r6l
+ 8c04: ae08         cmp.b #h08,r6l
+ 8c06: 461e         bne h8c26
+ 8c08: 6e7e0001     mov.b @(h0001,r7),r6l
+ 8c0c: 1866         sub.b r6h,r6h
+ 8c0e: fd03         mov.b #h03,r5l
+*8c10: 0966         add.w r6,r6
+ 8c12: 1a0d         dec r5l
+ 8c14: 46fa         bne h8c10
+ 8c16: 687d         mov.b @r7,r5l
+ 8c18: 1855         sub.b r5h,r5h
+ 8c1a: 0955         add.w r5,r5
+ 8c1c: 0956         add.w r5,r6
+ 8c1e: 6f750002     mov.w @(h0002,r7),r5
+ 8c22: 6fe5f876     mov.w r5,@(hf876,r6)
+*8c26: 6e7e0015     mov.b @(h0015,r7),r6l
+ 8c2a: ae09         cmp.b #h09,r6l
+ 8c2c: 461e         bne h8c4c
+ 8c2e: 6e7e0001     mov.b @(h0001,r7),r6l
+ 8c32: 1866         sub.b r6h,r6h
+ 8c34: fd03         mov.b #h03,r5l
+*8c36: 0966         add.w r6,r6
+ 8c38: 1a0d         dec r5l
+ 8c3a: 46fa         bne h8c36
+ 8c3c: 687d         mov.b @r7,r5l
+ 8c3e: 1855         sub.b r5h,r5h
+ 8c40: 0955         add.w r5,r5
+ 8c42: 0956         add.w r5,r6
+ 8c44: 6f750002     mov.w @(h0002,r7),r5
+ 8c48: 6fe5f8d6     mov.w r5,@(hf8d6,r6)
+*8c4c: 6e7e0015     mov.b @(h0015,r7),r6l
+ 8c50: ae0a         cmp.b #h0a,r6l
+ 8c52: 461e         bne h8c72
+ 8c54: 6e7e0001     mov.b @(h0001,r7),r6l
+ 8c58: 1866         sub.b r6h,r6h
+ 8c5a: fd03         mov.b #h03,r5l
+*8c5c: 0966         add.w r6,r6
+ 8c5e: 1a0d         dec r5l
+ 8c60: 46fa         bne h8c5c
+ 8c62: 687d         mov.b @r7,r5l
+ 8c64: 1855         sub.b r5h,r5h
+ 8c66: 0955         add.w r5,r5
+ 8c68: 0956         add.w r5,r6
+ 8c6a: 6f750002     mov.w @(h0002,r7),r5
+ 8c6e: 6fe5f8a6     mov.w r5,@(hf8a6,r6)
+*8c72: 6e7e0015     mov.b @(h0015,r7),r6l
+ 8c76: ae0b         cmp.b #h0b,r6l
+ 8c78: 461e         bne h8c98
+ 8c7a: 6e7e0001     mov.b @(h0001,r7),r6l
+ 8c7e: 1866         sub.b r6h,r6h
+ 8c80: fd03         mov.b #h03,r5l
+*8c82: 0966         add.w r6,r6
+ 8c84: 1a0d         dec r5l
+ 8c86: 46fa         bne h8c82
+ 8c88: 687d         mov.b @r7,r5l
+ 8c8a: 1855         sub.b r5h,r5h
+ 8c8c: 0955         add.w r5,r5
+ 8c8e: 0956         add.w r5,r6
+ 8c90: 6f750002     mov.w @(h0002,r7),r5
+ 8c94: 6fe5f906     mov.w r5,@(hf906,r6)
+*8c98: 0b87         adds #2,r7
+ 8c9a: 0b87         adds #2,r7
+ 8c9c: 6d76         mov.w @r7+,r6
+ 8c9e: 6d75         mov.w @r7+,r5
+ 8ca0: 6d74         mov.w @r7+,r4
+ 8ca2: 6d73         mov.w @r7+,r3
+ 8ca4: 6d72         mov.w @r7+,r2
+ 8ca6: 6d71         mov.w @r7+,r1
+ 8ca8: 6d70         mov.w @r7+,r0
+ 8caa: 5470         rts
+
+; ==== sub_8cac  called from: 
+ 8cac: 6df0         mov.w r0,@-r7
+ 8cae: 6df1         mov.w r1,@-r7
+ 8cb0: 6df2         mov.w r2,@-r7
+ 8cb2: 6df3         mov.w r3,@-r7
+ 8cb4: 6df4         mov.w r4,@-r7
+ 8cb6: 6df5         mov.w r5,@-r7
+ 8cb8: 6df6         mov.w r6,@-r7
+ 8cba: 1b87         subs #2,r7
+ 8cbc: 1b87         subs #2,r7
+ 8cbe: 6f760004     mov.w @(h0004,r7),r6
+ 8cc2: ee00         and #h00,r6l
+ 8cc4: e6ff         and #hff,r6h
+ 8cc6: ae00         cmp.b #h00,r6l
+ 8cc8: b63d         subx #h3d,r6h
+ 8cca: 4704         beq h8cd0
+ 8ccc: 5a008dc2     jmp @h8dc2
+*8cd0: 6f760014     mov.w @(h0014,r7),r6
+ 8cd4: 6b86fa3a     mov.w r6,@hfa3a
+ 8cd8: ae67         cmp.b #h67,r6l
+ 8cda: b601         subx #h01,r6h
+ 8cdc: 430c         bls h8cea
+ 8cde: 6f760014     mov.w @(h0014,r7),r6
+ 8ce2: 8e98         add.b #h98,r6l
+ 8ce4: 96fe         addx #hfe,r6h
+ 8ce6: 6b86fa3a     mov.w r6,@hfa3a
+*8cea: 6e7e0005     mov.b @(h0005,r7),r6l
+ 8cee: 6a8ef870     mov.b r6l,@hf870
+ 8cf2: 737e         btst #7,r6l
+ 8cf4: 466c         bne h8d62
+ 8cf6: 735e         btst #5,r6l
+ 8cf8: 4722         beq h8d1c
+ 8cfa: 5e008dd6     jsr @h8dd6
+ 8cfe: 790600ff     mov.w #h00ff,r6
+ 8d02: 6df6         mov.w r6,@-r7
+ 8d04: 790601aa     mov.w #h01aa,r6
+ 8d08: 6ff60002     mov.w r6,@(h0002,r7)
+ 8d0c: 6df6         mov.w r6,@-r7
+ 8d0e: 79068dd6     mov.w #h8dd6,r6
+ 8d12: 5e0009be     jsr @h09be
+ 8d16: 0b87         adds #2,r7
+ 8d18: 0b87         adds #2,r7
+ 8d1a: 4044         bra h8d60
+*8d1c: 1966         sub.w r6,r6
+ 8d1e: 6df6         mov.w r6,@-r7
+ 8d20: 79060001     mov.w #h0001,r6
+ 8d24: 6df6         mov.w r6,@-r7
+ 8d26: 79068dd6     mov.w #h8dd6,r6
+ 8d2a: 5e0009be     jsr @h09be
+ 8d2e: 0b87         adds #2,r7
+ 8d30: 0b87         adds #2,r7
+ 8d32: fe01         mov.b #h01,r6l
+ 8d34: 6a8efa40     mov.b r6l,@hfa40
+ 8d38: 79060001     mov.w #h0001,r6
+ 8d3c: 6df6         mov.w r6,@-r7
+ 8d3e: 790607d0     mov.w #h07d0,r6
+ 8d42: 6df6         mov.w r6,@-r7
+ 8d44: 7906931a     mov.w #h931a,r6
+ 8d48: 5e0009be     jsr @h09be
+ 8d4c: 0b87         adds #2,r7
+ 8d4e: 0b87         adds #2,r7
+*8d50: 6a0efa40     mov.b @hfa40,r6l
+ 8d54: 4702         beq h8d58
+ 8d56: 40f8         bra h8d50
+*8d58: 79063dff     mov.w #h3dff,r6
+ 8d5c: 5e0011c2     jsr @h11c2
+*8d60: 4060         bra h8dc2
+*8d62: 79060800     mov.w #h0800,r6
+ 8d66: 6df6         mov.w r6,@-r7
+ 8d68: fe78         mov.b #h78,r6l
+ 8d6a: 79050800     mov.w #h0800,r5
+ 8d6e: 6b85f7ae     mov.w r5,@hf7ae
+ 8d72: 6b85f7ac     mov.w r5,@hf7ac
+ 8d76: 6df6         mov.w r6,@-r7
+ 8d78: fe45         mov.b #h45,r6l
+ 8d7a: 6df6         mov.w r6,@-r7
+ 8d7c: fef1         mov.b #hf1,r6l
+ 8d7e: 5e0041b4     jsr @h41b4
+ 8d82: 0b87         adds #2,r7
+ 8d84: 0b87         adds #2,r7
+ 8d86: 0b87         adds #2,r7
+ 8d88: 6b06f7ae     mov.w @hf7ae,r6
+ 8d8c: 6df6         mov.w r6,@-r7
+ 8d8e: fe78         mov.b #h78,r6l
+ 8d90: 6df6         mov.w r6,@-r7
+ 8d92: fe44         mov.b #h44,r6l
+ 8d94: 6df6         mov.w r6,@-r7
+ 8d96: fef1         mov.b #hf1,r6l
+ 8d98: 5e0041b4     jsr @h41b4
+ 8d9c: 0b87         adds #2,r7
+ 8d9e: 0b87         adds #2,r7
+ 8da0: 0b87         adds #2,r7
+ 8da2: 6b06f7ae     mov.w @hf7ae,r6
+ 8da6: 6df6         mov.w r6,@-r7
+ 8da8: 79068f00     mov.w #h8f00,r6
+ 8dac: 5e001be2     jsr @h1be2
+ 8db0: 0b87         adds #2,r7
+ 8db2: 6b06f7ac     mov.w @hf7ac,r6
+ 8db6: 6df6         mov.w r6,@-r7
+ 8db8: 79068e00     mov.w #h8e00,r6
+ 8dbc: 5e001be2     jsr @h1be2
+ 8dc0: 0b87         adds #2,r7
+*8dc2: 0b87         adds #2,r7
+ 8dc4: 0b87         adds #2,r7
+ 8dc6: 0b87         adds #2,r7
+ 8dc8: 6d75         mov.w @r7+,r5
+ 8dca: 6d74         mov.w @r7+,r4
+ 8dcc: 6d73         mov.w @r7+,r3
+ 8dce: 6d72         mov.w @r7+,r2
+ 8dd0: 6d71         mov.w @r7+,r1
+ 8dd2: 6d70         mov.w @r7+,r0
+ 8dd4: 5470         rts
+
+; ==== sub_8dd6  called from: 8cfa
+ 8dd6: 6df0         mov.w r0,@-r7
+ 8dd8: 6df1         mov.w r1,@-r7
+ 8dda: 6df2         mov.w r2,@-r7
+ 8ddc: 6df3         mov.w r3,@-r7
+ 8dde: 6df4         mov.w r4,@-r7
+ 8de0: 6df5         mov.w r5,@-r7
+ 8de2: 6df6         mov.w r6,@-r7
+ 8de4: 7906fff2     mov.w #hfff2,r6
+ 8de8: 0967         add.w r6,r7
+ 8dea: 6b06fa3a     mov.w @hfa3a,r6
+ 8dee: 6ff60004     mov.w r6,@(h0004,r7)
+ 8df2: 6a0ef7b0     mov.b @hf7b0,r6l
+ 8df6: ae7e         cmp.b #h7e,r6l
+ 8df8: 4314         bls h8e0e
+ 8dfa: 79060003     mov.w #h0003,r6
+ 8dfe: 6ff60006     mov.w r6,@(h0006,r7)
+ 8e02: 79060009     mov.w #h0009,r6
+ 8e06: 6ff60008     mov.w r6,@(h0008,r7)
+ 8e0a: 5a008ea2     jmp @h8ea2
+*8e0e: ae77         cmp.b #h77,r6l
+ 8e10: 4312         bls h8e24
+ 8e12: 79060006     mov.w #h0006,r6
+ 8e16: 6ff60006     mov.w r6,@(h0006,r7)
+ 8e1a: 7906000f     mov.w #h000f,r6
+ 8e1e: 6ff60008     mov.w r6,@(h0008,r7)
+ 8e22: 407e         bra h8ea2
+*8e24: ae6e         cmp.b #h6e,r6l
+ 8e26: 4312         bls h8e3a
+ 8e28: 79060009     mov.w #h0009,r6
+ 8e2c: 6ff60006     mov.w r6,@(h0006,r7)
+ 8e30: 7906001b     mov.w #h001b,r6
+ 8e34: 6ff60008     mov.w r6,@(h0008,r7)
+ 8e38: 4068         bra h8ea2
+*8e3a: ae66         cmp.b #h66,r6l
+ 8e3c: 4312         bls h8e50
+ 8e3e: 79060012     mov.w #h0012,r6
+ 8e42: 6ff60006     mov.w r6,@(h0006,r7)
+ 8e46: 79060033     mov.w #h0033,r6
+ 8e4a: 6ff60008     mov.w r6,@(h0008,r7)
+ 8e4e: 4052         bra h8ea2
+*8e50: ae5e         cmp.b #h5e,r6l
+ 8e52: 4312         bls h8e66
+ 8e54: 7906001e     mov.w #h001e,r6
+ 8e58: 6ff60006     mov.w r6,@(h0006,r7)
+ 8e5c: 7906005a     mov.w #h005a,r6
+ 8e60: 6ff60008     mov.w r6,@(h0008,r7)
+ 8e64: 403c         bra h8ea2
+*8e66: ae57         cmp.b #h57,r6l
+ 8e68: 4312         bls h8e7c
+ 8e6a: 79060033     mov.w #h0033,r6
+ 8e6e: 6ff60006     mov.w r6,@(h0006,r7)
+ 8e72: 79060096     mov.w #h0096,r6
+ 8e76: 6ff60008     mov.w r6,@(h0008,r7)
+ 8e7a: 4026         bra h8ea2
+*8e7c: ae4e         cmp.b #h4e,r6l
+ 8e7e: 4312         bls h8e92
+ 8e80: 79060063     mov.w #h0063,r6
+ 8e84: 6ff60006     mov.w r6,@(h0006,r7)
+ 8e88: 7906012c     mov.w #h012c,r6
+ 8e8c: 6ff60008     mov.w r6,@(h0008,r7)
+ 8e90: 4010         bra h8ea2
+*8e92: 790600c9     mov.w #h00c9,r6
+ 8e96: 6ff60006     mov.w r6,@(h0006,r7)
+ 8e9a: 79060258     mov.w #h0258,r6
+ 8e9e: 6ff60008     mov.w r6,@(h0008,r7)
+*8ea2: 6a0ef870     mov.b @hf870,r6l
+ 8ea6: 734e         btst #4,r6l
+ 8ea8: 4708         beq h8eb2
+ 8eaa: 6f760008     mov.w @(h0008,r7),r6
+ 8eae: 6ff60006     mov.w r6,@(h0006,r7)
+*8eb2: 6f760006     mov.w @(h0006,r7),r6
+ 8eb6: 79050003     mov.w #h0003,r5
+ 8eba: 5e000266     jsr @h0266
+ 8ebe: 6ff60006     mov.w r6,@(h0006,r7)
+ 8ec2: 6f760004     mov.w @(h0004,r7),r6
+ 8ec6: ae5a         cmp.b #h5a,r6l
+ 8ec8: b600         subx #h00,r6h
+ 8eca: 4304         bls h8ed0
+ 8ecc: 5a008fb0     jmp @h8fb0
+*8ed0: 6f760004     mov.w @(h0004,r7),r6
+ 8ed4: 0d66         mov.w r6,r6
+ 8ed6: 4c04         bge h8edc
+ 8ed8: 5a008fb0     jmp @h8fb0
+*8edc: 6f760004     mov.w @(h0004,r7),r6
+ 8ee0: 0966         add.w r6,r6
+ 8ee2: 6f669628     mov.w @(h9628,r6),r6
+ 8ee6: 1955         sub.w r5,r5
+ 8ee8: 0d53         mov.w r5,r3
+ 8eea: 0d64         mov.w r6,r4
+ 8eec: 6f760006     mov.w @(h0006,r7),r6
+ 8ef0: 5e0002a6     jsr @h02a6
+ 8ef4: 1933         sub.w r3,r3
+ 8ef6: 79042710     mov.w #h2710,r4
+ 8efa: 5e0003ae     jsr @h03ae
+ 8efe: 69f6         mov.w r6,@r7
+ 8f00: 6f760004     mov.w @(h0004,r7),r6
+ 8f04: 7905005a     mov.w #h005a,r5
+ 8f08: 1965         sub.w r6,r5
+ 8f0a: 0955         add.w r5,r5
+ 8f0c: 6f559628     mov.w @(h9628,r5),r5
+ 8f10: 1966         sub.w r6,r6
+ 8f12: 0d63         mov.w r6,r3
+ 8f14: 0d54         mov.w r5,r4
+ 8f16: 6f760006     mov.w @(h0006,r7),r6
+ 8f1a: 1955         sub.w r5,r5
+ 8f1c: 5e0002a6     jsr @h02a6
+ 8f20: 1933         sub.w r3,r3
+ 8f22: 79042710     mov.w #h2710,r4
+ 8f26: 5e0003ae     jsr @h03ae
+ 8f2a: 6ff60002     mov.w r6,@(h0002,r7)
+ 8f2e: 6f760004     mov.w @(h0004,r7),r6
+ 8f32: 0966         add.w r6,r6
+ 8f34: 6f669628     mov.w @(h9628,r6),r6
+ 8f38: 1955         sub.w r5,r5
+ 8f3a: 0d53         mov.w r5,r3
+ 8f3c: 0d64         mov.w r6,r4
+ 8f3e: 6f760006     mov.w @(h0006,r7),r6
+ 8f42: 5e0002a6     jsr @h02a6
+ 8f46: 1933         sub.w r3,r3
+ 8f48: 79042710     mov.w #h2710,r4
+ 8f4c: 5e000300     jsr @h0300
+ 8f50: ae88         cmp.b #h88,r6l
+ 8f52: b613         subx #h13,r6h
+ 8f54: 4506         bcs h8f5c
+ 8f56: 6976         mov.w @r7,r6
+ 8f58: 0b06         adds #1,r6
+ 8f5a: 69f6         mov.w r6,@r7
+*8f5c: 6f760004     mov.w @(h0004,r7),r6
+ 8f60: 7905005a     mov.w #h005a,r5
+ 8f64: 1965         sub.w r6,r5
+ 8f66: 0955         add.w r5,r5
+ 8f68: 6f559628     mov.w @(h9628,r5),r5
+ 8f6c: 1966         sub.w r6,r6
+ 8f6e: 0d63         mov.w r6,r3
+ 8f70: 0d54         mov.w r5,r4
+ 8f72: 6f760006     mov.w @(h0006,r7),r6
+ 8f76: 1955         sub.w r5,r5
+ 8f78: 5e0002a6     jsr @h02a6
+ 8f7c: 1933         sub.w r3,r3
+ 8f7e: 79042710     mov.w #h2710,r4
+ 8f82: 5e000300     jsr @h0300
+ 8f86: ae88         cmp.b #h88,r6l
+ 8f88: b613         subx #h13,r6h
+ 8f8a: 450a         bcs h8f96
+ 8f8c: 6f760002     mov.w @(h0002,r7),r6
+ 8f90: 0b06         adds #1,r6
+ 8f92: 6ff60002     mov.w r6,@(h0002,r7)
+*8f96: 6b06f7ae     mov.w @hf7ae,r6
+ 8f9a: 6975         mov.w @r7,r5
+ 8f9c: 1956         sub.w r5,r6
+ 8f9e: 6ff6000c     mov.w r6,@(h000c,r7)
+ 8fa2: 6f760002     mov.w @(h0002,r7),r6
+ 8fa6: 6b05f7ac     mov.w @hf7ac,r5
+ 8faa: 0956         add.w r5,r6
+ 8fac: 6ff6000a     mov.w r6,@(h000a,r7)
+*8fb0: 6f760004     mov.w @(h0004,r7),r6
+ 8fb4: aeb4         cmp.b #hb4,r6l
+ 8fb6: b600         subx #h00,r6h
+ 8fb8: 4304         bls h8fbe
+ 8fba: 5a0090a0     jmp @h90a0
+*8fbe: 6f760004     mov.w @(h0004,r7),r6
+ 8fc2: ae5a         cmp.b #h5a,r6l
+ 8fc4: b600         subx #h00,r6h
+ 8fc6: 4204         bhi h8fcc
+ 8fc8: 5a0090a0     jmp @h90a0
+*8fcc: 6f760004     mov.w @(h0004,r7),r6
+ 8fd0: 790500b4     mov.w #h00b4,r5
+ 8fd4: 1965         sub.w r6,r5
+ 8fd6: 0955         add.w r5,r5
+ 8fd8: 6f559628     mov.w @(h9628,r5),r5
+ 8fdc: 1966         sub.w r6,r6
+ 8fde: 0d63         mov.w r6,r3
+ 8fe0: 0d54         mov.w r5,r4
+ 8fe2: 6f760006     mov.w @(h0006,r7),r6
+ 8fe6: 1955         sub.w r5,r5
+ 8fe8: 5e0002a6     jsr @h02a6
+ 8fec: 1933         sub.w r3,r3
+ 8fee: 79042710     mov.w #h2710,r4
+ 8ff2: 5e0003ae     jsr @h03ae
+ 8ff6: 69f6         mov.w r6,@r7
+ 8ff8: 6f760004     mov.w @(h0004,r7),r6
+ 8ffc: 0966         add.w r6,r6
+ 8ffe: 6f669574     mov.w @(h9574,r6),r6
+ 9002: 1955         sub.w r5,r5
+ 9004: 0d53         mov.w r5,r3
+ 9006: 0d64         mov.w r6,r4
+ 9008: 6f760006     mov.w @(h0006,r7),r6
+ 900c: 5e0002a6     jsr @h02a6
+ 9010: 1933         sub.w r3,r3
+ 9012: 79042710     mov.w #h2710,r4
+ 9016: 5e0003ae     jsr @h03ae
+ 901a: 6ff60002     mov.w r6,@(h0002,r7)
+ 901e: 6f760004     mov.w @(h0004,r7),r6
+ 9022: 790500b4     mov.w #h00b4,r5
+ 9026: 1965         sub.w r6,r5
+ 9028: 0955         add.w r5,r5
+ 902a: 6f559628     mov.w @(h9628,r5),r5
+ 902e: 1966         sub.w r6,r6
+ 9030: 0d63         mov.w r6,r3
+ 9032: 0d54         mov.w r5,r4
+ 9034: 6f760006     mov.w @(h0006,r7),r6
+ 9038: 1955         sub.w r5,r5
+ 903a: 5e0002a6     jsr @h02a6
+ 903e: 1933         sub.w r3,r3
+ 9040: 79042710     mov.w #h2710,r4
+ 9044: 5e000300     jsr @h0300
+ 9048: ae88         cmp.b #h88,r6l
+ 904a: b613         subx #h13,r6h
+ 904c: 4506         bcs h9054
+ 904e: 6976         mov.w @r7,r6
+ 9050: 0b06         adds #1,r6
+ 9052: 69f6         mov.w r6,@r7
+*9054: 6f760004     mov.w @(h0004,r7),r6
+ 9058: 0966         add.w r6,r6
+ 905a: 6f669574     mov.w @(h9574,r6),r6
+ 905e: 1955         sub.w r5,r5
+ 9060: 0d53         mov.w r5,r3
+ 9062: 0d64         mov.w r6,r4
+ 9064: 6f760006     mov.w @(h0006,r7),r6
+ 9068: 5e0002a6     jsr @h02a6
+ 906c: 1933         sub.w r3,r3
+ 906e: 79042710     mov.w #h2710,r4
+ 9072: 5e000300     jsr @h0300
+ 9076: ae88         cmp.b #h88,r6l
+ 9078: b613         subx #h13,r6h
+ 907a: 450a         bcs h9086
+ 907c: 6f760002     mov.w @(h0002,r7),r6
+ 9080: 0b06         adds #1,r6
+ 9082: 6ff60002     mov.w r6,@(h0002,r7)
+*9086: 6976         mov.w @r7,r6
+ 9088: 6b05f7ae     mov.w @hf7ae,r5
+ 908c: 0956         add.w r5,r6
+ 908e: 6ff6000c     mov.w r6,@(h000c,r7)
+ 9092: 6f760002     mov.w @(h0002,r7),r6
+ 9096: 6b05f7ac     mov.w @hf7ac,r5
+ 909a: 0956         add.w r5,r6
+ 909c: 6ff6000a     mov.w r6,@(h000a,r7)
+*90a0: 6f760004     mov.w @(h0004,r7),r6
+ 90a4: ae0e         cmp.b #h0e,r6l
+ 90a6: b601         subx #h01,r6h
+ 90a8: 4304         bls h90ae
+ 90aa: 5a009190     jmp @h9190
+*90ae: 6f760004     mov.w @(h0004,r7),r6
+ 90b2: aeb4         cmp.b #hb4,r6l
+ 90b4: b600         subx #h00,r6h
+ 90b6: 4204         bhi h90bc
+ 90b8: 5a009190     jmp @h9190
+*90bc: 6f760004     mov.w @(h0004,r7),r6
+ 90c0: 0966         add.w r6,r6
+ 90c2: 6f6694c0     mov.w @(h94c0,r6),r6
+ 90c6: 1955         sub.w r5,r5
+ 90c8: 0d53         mov.w r5,r3
+ 90ca: 0d64         mov.w r6,r4
+ 90cc: 6f760006     mov.w @(h0006,r7),r6
+ 90d0: 5e0002a6     jsr @h02a6
+ 90d4: 1933         sub.w r3,r3
+ 90d6: 79042710     mov.w #h2710,r4
+ 90da: 5e0003ae     jsr @h03ae
+ 90de: 69f6         mov.w r6,@r7
+ 90e0: 6f760004     mov.w @(h0004,r7),r6
+ 90e4: 7905010e     mov.w #h010e,r5
+ 90e8: 1965         sub.w r6,r5
+ 90ea: 0955         add.w r5,r5
+ 90ec: 6f559628     mov.w @(h9628,r5),r5
+ 90f0: 1966         sub.w r6,r6
+ 90f2: 0d63         mov.w r6,r3
+ 90f4: 0d54         mov.w r5,r4
+ 90f6: 6f760006     mov.w @(h0006,r7),r6
+ 90fa: 1955         sub.w r5,r5
+ 90fc: 5e0002a6     jsr @h02a6
+ 9100: 1933         sub.w r3,r3
+ 9102: 79042710     mov.w #h2710,r4
+ 9106: 5e0003ae     jsr @h03ae
+ 910a: 6ff60002     mov.w r6,@(h0002,r7)
+ 910e: 6f760004     mov.w @(h0004,r7),r6
+ 9112: 0966         add.w r6,r6
+ 9114: 6f6694c0     mov.w @(h94c0,r6),r6
+ 9118: 1955         sub.w r5,r5
+ 911a: 0d53         mov.w r5,r3
+ 911c: 0d64         mov.w r6,r4
+ 911e: 6f760006     mov.w @(h0006,r7),r6
+ 9122: 5e0002a6     jsr @h02a6
+ 9126: 1933         sub.w r3,r3
+ 9128: 79042710     mov.w #h2710,r4
+ 912c: 5e000300     jsr @h0300
+ 9130: ae88         cmp.b #h88,r6l
+ 9132: b613         subx #h13,r6h
+ 9134: 4506         bcs h913c
+ 9136: 6976         mov.w @r7,r6
+ 9138: 0b06         adds #1,r6
+ 913a: 69f6         mov.w r6,@r7
+*913c: 6f760004     mov.w @(h0004,r7),r6
+ 9140: 7905010e     mov.w #h010e,r5
+ 9144: 1965         sub.w r6,r5
+ 9146: 0955         add.w r5,r5
+ 9148: 6f559628     mov.w @(h9628,r5),r5
+ 914c: 1966         sub.w r6,r6
+ 914e: 0d63         mov.w r6,r3
+ 9150: 0d54         mov.w r5,r4
+ 9152: 6f760006     mov.w @(h0006,r7),r6
+ 9156: 1955         sub.w r5,r5
+ 9158: 5e0002a6     jsr @h02a6
+ 915c: 1933         sub.w r3,r3
+ 915e: 79042710     mov.w #h2710,r4
+ 9162: 5e000300     jsr @h0300
+ 9166: ae88         cmp.b #h88,r6l
+ 9168: b613         subx #h13,r6h
+ 916a: 450a         bcs h9176
+ 916c: 6f760002     mov.w @(h0002,r7),r6
+ 9170: 0b06         adds #1,r6
+ 9172: 6ff60002     mov.w r6,@(h0002,r7)
+*9176: 6976         mov.w @r7,r6
+ 9178: 6b05f7ae     mov.w @hf7ae,r5
+ 917c: 0956         add.w r5,r6
+ 917e: 6ff6000c     mov.w r6,@(h000c,r7)
+ 9182: 6b06f7ac     mov.w @hf7ac,r6
+ 9186: 6f750002     mov.w @(h0002,r7),r5
+ 918a: 1956         sub.w r5,r6
+ 918c: 6ff6000a     mov.w r6,@(h000a,r7)
+*9190: 6f760004     mov.w @(h0004,r7),r6
+ 9194: ae68         cmp.b #h68,r6l
+ 9196: b601         subx #h01,r6h
+ 9198: 4304         bls h919e
+ 919a: 5a009280     jmp @h9280
+*919e: 6f760004     mov.w @(h0004,r7),r6
+ 91a2: ae0e         cmp.b #h0e,r6l
+ 91a4: b601         subx #h01,r6h
+ 91a6: 4204         bhi h91ac
+ 91a8: 5a009280     jmp @h9280
+*91ac: 6f760004     mov.w @(h0004,r7),r6
+ 91b0: 79050168     mov.w #h0168,r5
+ 91b4: 1965         sub.w r6,r5
+ 91b6: 0955         add.w r5,r5
+ 91b8: 6f559628     mov.w @(h9628,r5),r5
+ 91bc: 1966         sub.w r6,r6
+ 91be: 0d63         mov.w r6,r3
+ 91c0: 0d54         mov.w r5,r4
+ 91c2: 6f760006     mov.w @(h0006,r7),r6
+ 91c6: 1955         sub.w r5,r5
+ 91c8: 5e0002a6     jsr @h02a6
+ 91cc: 1933         sub.w r3,r3
+ 91ce: 79042710     mov.w #h2710,r4
+ 91d2: 5e0003ae     jsr @h03ae
+ 91d6: 69f6         mov.w r6,@r7
+ 91d8: 6f760004     mov.w @(h0004,r7),r6
+ 91dc: 0966         add.w r6,r6
+ 91de: 6f66940c     mov.w @(h940c,r6),r6
+ 91e2: 1955         sub.w r5,r5
+ 91e4: 0d53         mov.w r5,r3
+ 91e6: 0d64         mov.w r6,r4
+ 91e8: 6f760006     mov.w @(h0006,r7),r6
+ 91ec: 5e0002a6     jsr @h02a6
+ 91f0: 1933         sub.w r3,r3
+ 91f2: 79042710     mov.w #h2710,r4
+ 91f6: 5e0003ae     jsr @h03ae
+ 91fa: 6ff60002     mov.w r6,@(h0002,r7)
+ 91fe: 6f760004     mov.w @(h0004,r7),r6
+ 9202: 79050168     mov.w #h0168,r5
+ 9206: 1965         sub.w r6,r5
+ 9208: 0955         add.w r5,r5
+ 920a: 6f559628     mov.w @(h9628,r5),r5
+ 920e: 1966         sub.w r6,r6
+ 9210: 0d63         mov.w r6,r3
+ 9212: 0d54         mov.w r5,r4
+ 9214: 6f760006     mov.w @(h0006,r7),r6
+ 9218: 1955         sub.w r5,r5
+ 921a: 5e0002a6     jsr @h02a6
+ 921e: 1933         sub.w r3,r3
+ 9220: 79042710     mov.w #h2710,r4
+ 9224: 5e000300     jsr @h0300
+ 9228: ae88         cmp.b #h88,r6l
+ 922a: b613         subx #h13,r6h
+ 922c: 4506         bcs h9234
+ 922e: 6976         mov.w @r7,r6
+ 9230: 0b06         adds #1,r6
+ 9232: 69f6         mov.w r6,@r7
+*9234: 6f760004     mov.w @(h0004,r7),r6
+ 9238: 0966         add.w r6,r6
+ 923a: 6f66940c     mov.w @(h940c,r6),r6
+ 923e: 1955         sub.w r5,r5
+ 9240: 0d53         mov.w r5,r3
+ 9242: 0d64         mov.w r6,r4
+ 9244: 6f760006     mov.w @(h0006,r7),r6
+ 9248: 5e0002a6     jsr @h02a6
+ 924c: 1933         sub.w r3,r3
+ 924e: 79042710     mov.w #h2710,r4
+ 9252: 5e000300     jsr @h0300
+ 9256: ae88         cmp.b #h88,r6l
+ 9258: b613         subx #h13,r6h
+ 925a: 450a         bcs h9266
+ 925c: 6f760002     mov.w @(h0002,r7),r6
+ 9260: 0b06         adds #1,r6
+ 9262: 6ff60002     mov.w r6,@(h0002,r7)
+*9266: 6b06f7ae     mov.w @hf7ae,r6
+ 926a: 6975         mov.w @r7,r5
+ 926c: 1956         sub.w r5,r6
+ 926e: 6ff6000c     mov.w r6,@(h000c,r7)
+ 9272: 6b06f7ac     mov.w @hf7ac,r6
+ 9276: 6f750002     mov.w @(h0002,r7),r5
+ 927a: 1956         sub.w r5,r6
+ 927c: 6ff6000a     mov.w r6,@(h000a,r7)
+*9280: 6f76000a     mov.w @(h000a,r7),r6
+ 9284: 0d66         mov.w r6,r6
+ 9286: 4d5c         blt h92e4
+ 9288: 6f76000a     mov.w @(h000a,r7),r6
+ 928c: ae00         cmp.b #h00,r6l
+ 928e: b610         subx #h10,r6h
+ 9290: 4c52         bge h92e4
+ 9292: 6f76000c     mov.w @(h000c,r7),r6
+ 9296: 0d66         mov.w r6,r6
+ 9298: 4d4a         blt h92e4
+ 929a: 6f76000c     mov.w @(h000c,r7),r6
+ 929e: ae00         cmp.b #h00,r6l
+ 92a0: b610         subx #h10,r6h
+ 92a2: 4c40         bge h92e4
+ 92a4: 6f76000a     mov.w @(h000a,r7),r6
+ 92a8: 6f75000c     mov.w @(h000c,r7),r5
+ 92ac: 6df6         mov.w r6,@-r7
+ 92ae: 6b86f7ac     mov.w r6,@hf7ac
+ 92b2: fe78         mov.b #h78,r6l
+ 92b4: 6b85f7ae     mov.w r5,@hf7ae
+ 92b8: 6df6         mov.w r6,@-r7
+ 92ba: fe45         mov.b #h45,r6l
+ 92bc: 6df6         mov.w r6,@-r7
+ 92be: fef1         mov.b #hf1,r6l
+ 92c0: 5e0041b4     jsr @h41b4
+ 92c4: 0b87         adds #2,r7
+ 92c6: 0b87         adds #2,r7
+ 92c8: 0b87         adds #2,r7
+ 92ca: 6b06f7ae     mov.w @hf7ae,r6
+ 92ce: 6df6         mov.w r6,@-r7
+ 92d0: fe78         mov.b #h78,r6l
+ 92d2: 6df6         mov.w r6,@-r7
+ 92d4: fe44         mov.b #h44,r6l
+ 92d6: 6df6         mov.w r6,@-r7
+ 92d8: fef1         mov.b #hf1,r6l
+ 92da: 5e0041b4     jsr @h41b4
+ 92de: 0b87         adds #2,r7
+ 92e0: 0b87         adds #2,r7
+ 92e2: 0b87         adds #2,r7
+*92e4: 6b06f7ae     mov.w @hf7ae,r6
+ 92e8: 6df6         mov.w r6,@-r7
+ 92ea: 79068f00     mov.w #h8f00,r6
+ 92ee: 5e001be2     jsr @h1be2
+ 92f2: 0b87         adds #2,r7
+ 92f4: 6b06f7ac     mov.w @hf7ac,r6
+ 92f8: 6df6         mov.w r6,@-r7
+ 92fa: 79068e00     mov.w #h8e00,r6
+ 92fe: 5e001be2     jsr @h1be2
+ 9302: 0b87         adds #2,r7
+ 9304: 7906000e     mov.w #h000e,r6
+ 9308: 0967         add.w r6,r7
+ 930a: 6d76         mov.w @r7+,r6
+ 930c: 6d75         mov.w @r7+,r5
+ 930e: 6d74         mov.w @r7+,r4
+ 9310: 6d73         mov.w @r7+,r3
+ 9312: 6d72         mov.w @r7+,r2
+ 9314: 6d71         mov.w @r7+,r1
+ 9316: 6d70         mov.w @r7+,r0
+ 9318: 5470         rts
+
+; ==== sub_931a  called from: 
+ 931a: 6df0         mov.w r0,@-r7
+ 931c: 6df1         mov.w r1,@-r7
+ 931e: 6df2         mov.w r2,@-r7
+ 9320: 6df3         mov.w r3,@-r7
+ 9322: 6df4         mov.w r4,@-r7
+ 9324: 6df5         mov.w r5,@-r7
+ 9326: 6df6         mov.w r6,@-r7
+ 9328: 1b87         subs #2,r7
+ 932a: 18ee         sub.b r6l,r6l
+ 932c: 6a8efa40     mov.b r6l,@hfa40
+ 9330: 0b87         adds #2,r7
+ 9332: 6d76         mov.w @r7+,r6
+ 9334: 6d75         mov.w @r7+,r5
+ 9336: 6d74         mov.w @r7+,r4
+ 9338: 6d73         mov.w @r7+,r3
+ 933a: 6d72         mov.w @r7+,r2
+ 933c: 6d71         mov.w @r7+,r1
+ 933e: 6d70         mov.w @r7+,r0
+ 9340: 5470         rts
+
+; ==== sub_9342  called from: 407c
+ 9342: 6df0         mov.w r0,@-r7
+ 9344: 6df1         mov.w r1,@-r7
+ 9346: 6df2         mov.w r2,@-r7
+ 9348: 6df3         mov.w r3,@-r7
+ 934a: 6df4         mov.w r4,@-r7
+ 934c: 6df5         mov.w r5,@-r7
+ 934e: 6df6         mov.w r6,@-r7
+ 9350: 6976         mov.w @r7,r6
+ 9352: 6f750010     mov.w @(h0010,r7),r5
+ 9356: 6df6         mov.w r6,@-r7
+ 9358: fc78         mov.b #h78,r4l
+ 935a: 6b85f7ae     mov.w r5,@hf7ae
+ 935e: 6b86f7ac     mov.w r6,@hf7ac
+ 9362: 6df4         mov.w r4,@-r7
+ 9364: fe45         mov.b #h45,r6l
+ 9366: 6df6         mov.w r6,@-r7
+ 9368: fef1         mov.b #hf1,r6l
+ 936a: 5e0041b4     jsr @h41b4
+ 936e: 0b87         adds #2,r7
+ 9370: 0b87         adds #2,r7
+ 9372: 0b87         adds #2,r7
+ 9374: 6b06f7ae     mov.w @hf7ae,r6
+ 9378: 6df6         mov.w r6,@-r7
+ 937a: 0cce         mov.b r4l,r6l
+ 937c: 6df6         mov.w r6,@-r7
+ 937e: fe44         mov.b #h44,r6l
+ 9380: 6df6         mov.w r6,@-r7
+ 9382: fef1         mov.b #hf1,r6l
+ 9384: 5e0041b4     jsr @h41b4
+ 9388: 0b87         adds #2,r7
+ 938a: 0b87         adds #2,r7
+ 938c: 0b87         adds #2,r7
+ 938e: 6b06f7ac     mov.w @hf7ac,r6
+ 9392: 6df6         mov.w r6,@-r7
+ 9394: 79068e00     mov.w #h8e00,r6
+ 9398: 5e001be2     jsr @h1be2
+ 939c: 0b87         adds #2,r7
+ 939e: 6b06f7ae     mov.w @hf7ae,r6
+ 93a2: 6df6         mov.w r6,@-r7
+ 93a4: 79068f00     mov.w #h8f00,r6
+ 93a8: 5e001be2     jsr @h1be2
+ 93ac: 0b87         adds #2,r7
+ 93ae: 0b87         adds #2,r7
+ 93b0: 6d75         mov.w @r7+,r5
+ 93b2: 6d74         mov.w @r7+,r4
+ 93b4: 6d73         mov.w @r7+,r3
+ 93b6: 6d72         mov.w @r7+,r2
+ 93b8: 6d71         mov.w @r7+,r1
+ 93ba: 6d70         mov.w @r7+,r0
+ 93bc: 5470         rts
+.data 93be: 1d a0 41 5a 41 5a

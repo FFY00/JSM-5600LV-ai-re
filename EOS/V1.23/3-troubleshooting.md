@@ -1,0 +1,93 @@
+# Troubleshooting
+
+EOS reports no faults. A correct reply only proves that EOS received the command and wrote the value to the bus. It does not prove that the lens, coil or detector works. Commands are hexadecimal.
+
+**The EHT supply, the scan amplifiers (±48 V) and the detector supply carry dangerous voltages.** Test points TP1 and TP2 on board CF sit in the ±48 V scan circuit.
+
+## Start here
+
+1. Look at LED LD1 (green) on board CD.
+2. If it stays dark, go to [EOS is stuck](#eos-is-stuck).
+3. If it is lit and blinks off when you change a setting, EOS is running and receives commands. Go to the symptom below.
+4. If it is lit but never blinks, no commands arrive. Check the bus and the PC side.
+
+The blink is short, often only a few milliseconds, so use an oscilloscope on U17 pin 37 if you cannot see it.
+
+## EOS is stuck
+
+LD1 stays dark after power-on. Most likely causes, in this order (order is I):
+
+| Cause | Check |
+|---|---|
+| The RS485 bus does not run | Look for traffic on CD3 pins 2 and 3 at 9600 baud. The FIS CPU does not start the bus until EOS, HT, EVAC and node 21 answer, so check those boards too |
+| No +5 V on CD | Measure it. If the orange LED LD2 lights at all, +5 V is present. The V50 side drives it (sheet 21) |
+| No reset or clock | U17 pin 12 must be high. X1 pin 8 must show 19.6608 MHz |
+| U2 (ADM485) dead | Traffic on U2 pins 6 and 7 but none on pin 1 |
+
+While EOS is stuck, the ACC reference and the magnification have never been set, so the lenses and scan are undefined. If the bus starts later, EOS continues by itself. *[E: `nobus`]*
+
+If the bus fails later, EOS keeps the last settings and LD1 stays lit. *[F: the main loop waits at 3F28; I: consequence]*
+
+## No image, screen is dark
+
+| Check | Why |
+|---|---|
+| Is the beam blanked? U17 pin 38 low means EOS blanks it | It should go high 3.0 s after a kV change |
+| Pin 38 high but still blanked? | CD1 can blank the beam from outside. See U9 and PC2 on sheet 20 |
+| Was 7720 or 7722 sent? | It blanks and **locks**. 4700 then has no effect. 7721 unlocks, but 4700 must still follow. *[F: 8A50, 2B76; E: `blank`]* |
+| DH TP2, PMT control voltage | It should follow the contrast setting. If it is 0, check *PMT_ON on DH20. That comes from the HT board, not EOS |
+| DH TP9 and TP10 | Brightness and video gain. With the PMT the gain must not change with contrast |
+| Image went flat after using an option detector signal (4F10 to 4F16)? | [Firmware fault](4-firmware.md#firmware-faults). Change the contrast once |
+| Emission, HT and vacuum | Not EOS. See the HT and [EVAC](../../EVAC/V2.01/README.md) documents |
+
+## Image is out of focus, or cannot be focused
+
+| Symptom | Likely area |
+|---|---|
+| Wrong at every kV, CE TP16 does not change with kV | ACC reference, U8 on CE. All lenses depend on it |
+| TP4 follows the focus control but the image does not | Objective driver or coil, after the DAC |
+| TP4 does not follow | DAC U7, the CD6 to CE9 cable, or EOS |
+| Displayed working distance is wrong but the image is sharp | Objective current differs from the DAC setting, kV is wrong, or the zero value F7C4 is wrong |
+| Working distance stuck at 54.1 mm or 3.0 mm | The setting is outside the calculated range. This is a limit, not a measurement |
+| Image keeps moving in and out of focus | Wobbler left on, send 4900. It stops after 2.0 s |
+| Image disappears for 3 s at each kV change | Normal |
+| Focus drifts slowly after a kV change | Lens hysteresis or temperature (I) |
+
+## Astigmatism
+
+| Symptom | Likely area |
+|---|---|
+| Stigmator setting changes by itself with kV or focus | Normal. EOS uses its table |
+| Correction lost after each power-off | Normal for EOS. The PC side must send the table again. If it does not, look at the PC |
+| Control has no effect | CE TP15 and TP17 should follow it |
+
+## Scan and magnification
+
+| Symptom | Likely area |
+|---|---|
+| A single line, vertical or horizontal | One axis is dead. Fuses F1, F2 (H) or F3, F4 (V) on CF, then U1 or U2 |
+| Image wrong in one magnification range only | One range relay. Use the table in [1-hardware.md](1-hardware.md#scan-drive-board-cf-group-1-pk02133-sheets-3234) |
+| Wrong size or position in one range or scan mode only | Missing or bad calibration values for that range or mode |
+| Magnification will not go below a value | Normal. The limit depends on the working distance |
+| Image size changes with kV or focus | Correction DAC U14 on CH |
+| Everything wrong after power-on, right on an earlier day | Calibration was not sent. EOS starts with mid-scale values |
+| Magnification right, but no scan at all | Scan generator CH, or ±48 V |
+
+## Settings do nothing
+
+| Check | Why |
+|---|---|
+| U17 pin 71 high | The V50 owns the outputs. EOS ignores normal commands. It happens during automatic functions. If it stays high, the automatic function hung |
+| LD1 blinks but the DAC test point does not change | The I/O bus. Check that board's cable and the driver U11, U21, U33 or U62 on CD |
+| One function only | The DAC or driver on that board |
+| Gun shift and tilt do nothing | Lens board PK02137 has no circuit for them |
+
+## Finding the faulty board
+
+EOS writes the same way to all boards, so compare them:
+
+- **One board dead, others good:** the cable, the bus driver on CD, or the board itself.
+- **All boards dead, LD1 blinks:** U12, U13, U20, U32 or U50 on CD, or pin 71 high.
+- **All boards dead, LD1 dark or steady:** EOS or RS485.
+
+On a board connector, pin A7 (monitor) goes low when EOS addresses that board, A6 is the address strobe and B6 the data strobe. *[S: sheet 20]*

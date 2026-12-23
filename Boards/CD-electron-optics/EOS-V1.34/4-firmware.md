@@ -66,7 +66,7 @@ The first byte is the command. For a 2-byte command, the second byte is the valu
 
 | Command | Bytes | Meaning | Reply |
 |---|---|---|---|
-| 3D | 4 | Image shift at an angle, 0–359 degrees. 0 lowers Y (8F), 90 raises X (8E) | 8E, 8F for each step, 3DFF when it stops |
+| 3D | 4 | Image shift at an angle, 0–359 degrees. 0 lowers the value of 0F, 90 raises the value of 0E | 8E, 8F for each step, 3DFF when it stops |
 | 3E00 / 3E01 | 2 | kV change with ACC ramp / with objective ramp. Blanked in both cases | 3E80 / 3E81 |
 
 ## Commands with a function

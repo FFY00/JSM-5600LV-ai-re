@@ -77,7 +77,9 @@ The bus program changed in the same way as in FIS: no `00` after `F1`, 10 tries 
 
 *[E: [probe results](listings/probe), all 65,536 first words sent to each H8 program. AUTO from the [V2.05 study](../../Boards/CD-electron-optics/V50-AUTO-V2.05/5-changes-from-v1.24.md); 6A0x, 4192, 41A2 and 6E08 also seen on the simulated bus here. EVAC V2.07 from its [own page](../../Boards/FH-vacuum/EVAC-V2.07/README.md)]*
 
-**Mixed sets:** AUTO V1.24 with FIS V3.14 answers every gun alignment with 4102, but FIS waits for 41A2 and 41B2. The PC would not see the partial alignments end *[I]*. LV V1.07 waits for venting messages that EVAC V2.01 never sends. Its vent functions then do nothing. An old LV with a new EVAC never answers 4310 and 4311. How EVAC V2.07 reacts to that is in the missing half of the dump.
+**EVAC V2.01 reports VV2 in two ways, and the LV board hears only one.** When the LV board asks for VV2, EVAC answers 7104 with 0004 (closed) or 0002 (open) *[F: V2.01 6C30, 6C54]*. When EVAC moves VV2 in its own pump or vent sequence, it sends 0084 or 0082 *[F: 5764, 5808; E: LV V1.07 [timeline](../../Boards/FP-low-vacuum/LV-V1.07/listings/emulator-timelines.txt)]*. LV V1.04 and V1.07 both ignore 0084 and 0082 *[F: V1.04 33E0–33F8, V1.07 3226–323E; E: `vv2_reports`]*. EVAC V2.07 sends 0004 or 0002 there. **This should do little harm:** the LV board marks VV2 as open when LV mode starts, and it is suspended during venting. *[I]*
+
+**Mixed sets:** AUTO V1.24 with FIS V3.14 answers every gun alignment with 4102, but FIS waits for 41A2 and 41B2. The PC would not see the partial alignments end *[I]*. LV V1.07 waits for venting messages that EVAC V2.01 never sends. Its vent functions then do nothing. An old LV with a new EVAC never answers 4310 and 4311. EVAC V2.07 ignores these answers. *[F: 8048–8324]*
 
 ## EVAC V2.07
 

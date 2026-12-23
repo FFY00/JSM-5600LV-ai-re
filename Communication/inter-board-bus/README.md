@@ -34,7 +34,9 @@ The circuit boards of the microscope talk over one shared RS485 line. This is th
 | 25 | EVAC, vacuum (FH board) | Yes |
 | 31 | LV, low vacuum (FP board) | No |
 | 32 | OPTION, the ACU (AT board) | No |
-| 23, 30, 33 | PANEL, PRD, LBG. No firmware known *[I: that these names belong to these addresses]* | No |
+| 23, 30, 33 | PANEL, PRD (photo), LBG (LaB6 gun). No firmware known | No |
+
+*[Names: FIS stores the version of each address under that name; E: `board_names`]*
 
 **The operation panel (OKB, HJ board) is not on this bus.** It has its own RS-232 cable to the PC.
 
@@ -71,7 +73,6 @@ The circuit boards of the microscope talk over one shared RS485 line. This is th
 |---|---|
 | Where is the terminator when an LV board is fitted? | Look for a resistor on the plugs of FP6 and FP7. Power off, measure pin 2 to pin 3 |
 | How often are messages refused in practice? | Count `F9` in a long recording |
-| Which board is not needed at 23, 30 and 33? | A recording from a machine with that option |
 
 ## Run the simulation
 

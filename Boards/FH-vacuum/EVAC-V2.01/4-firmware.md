@@ -117,7 +117,10 @@ The full reference for all boards is [the bus between the boards](../../../Commu
 | 6406 | Vent refused |
 | 4402 / 4404 | HV / LV. Sent at the start of a change and as the answer to 63FF. **A repeated or blocked request can get the opposite word**, see below |
 | 4204, 4304 / 4202, 4302 | EVAC, VENT accepted / refused |
+| 6306 | Vacuum good, but the airlock contact is open. Stage type 1 only *[F: 71C6, 7B3A]* |
 | 6700–6703 | Airlock status |
+| 7104 0004 / 0002 | VV2 closed / open, after a request from FP *[F: 6C30, 6C54]* |
+| 7104 0084 / 0082 | VV2 closed / open, moved by EVAC itself *[F: 5764, 5808]*. **FP ignores these two** ([details](../../../Communication/inter-board-bus/4-versions.md#messages)) |
 | 7731 / 7730 | SET-H passed / not (S2-3 ON) |
 
 **4402 and 4404 do not always give the real mode:**

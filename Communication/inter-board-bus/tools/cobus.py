@@ -193,7 +193,7 @@ class Tap:
 class Wire:
     def __init__(s, *names):
         s.nodes = {n: V50(n) if n in ('FIS132', 'FIS314', 'AUTO124', 'AUTO205') else H8Node(n) for n in names}
-        s.k = 0; s.line = 1; s.tap = Tap(); s.fights = []; s.hurt = None; s.hits = 0; s.down = {}
+        s.k = 0; s.line = 1; s.tap = Tap(); s.fights = []; s.hurt = None; s.hits = 0; s.down = {}; s.cut = set()
         s.overlap = []
     now = property(lambda s: s.k * Q)
     def __getitem__(s, n): return next(v for k, v in s.nodes.items() if k.startswith(n))
@@ -203,6 +203,8 @@ class Wire:
             line, who = 1, []
             lv = 0
             for n in nodes:
+                if n.name in s.cut:                       # its bus cable is out: the program runs on and hears only itself
+                    n.tick(0 if n.drive == 0 else 1); continue
                 n.tick(s.line)
                 d = n.drive
                 if d != 2:

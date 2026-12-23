@@ -5,7 +5,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 - **Code:** the first two bytes. `x` or `nn` = any digit, `vvvv` = a second word. Messages have 2 data bytes, or 4 if there is a second word, unless another length is given.
 - **PC** means the PC program. Its commands are put on the bus by FIS, which does not change them. With FIS V3.14 it can also wait for the board's report, see the [PC link](../pc-to-hardware/README.md).
 - **FIS stores nearly every report** and passes it to the PC, so it is not named each time. See its [register table](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md#registers).
-- **?** means the sender is not known. **(I)** means inferred.
+- **No sender** means that none was found. **(I)** means inferred.
 
 **How this was checked:** all 65,536 first words were sent to the real programs of EOS, HT, EVAC V2.01, LV and ACU, once with 2 bytes and once with 4. The reactions fit this table ([results](listings/probe)). FIS and AUTO were not tested that way. Their entries, and the meaning of each message, come from the pages of the single boards, which give the addresses. *[F, E]*
 
@@ -79,8 +79,8 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 4D0x | focus coil sweep | PC | EOS | 0 off, 1 on | 4D02, 4D04 | |
 | 4D02 | focus coil sweep is off | EOS | | | | |
 | 4D04 | focus coil sweep is on | EOS | | | | |
-| 4F0x | choose the signal | PC | EOS | signal | 4F80 + signal | |
-| 4F1x | choose an option signal | PC | EOS | signal | 4F80 + signal | |
+| 4F0x | choose the signal | PC | EOS | 0 SEI, 1 REF, 2 TOPO, 3 COMPO, 4 SHADOW, 5 XR1, 6 XR2, 7 CLI, 8 EMF, A AUX, B BEI, C LVSE | 4F80 + signal | 5.26 never sends 9, D, E, F |
+| 4F1x | choose an option signal | PC | EOS | 0 BEIC, 1 BEIR, 2 BEIY, 3 CLI, 4 EMF, 5 or 6 AUX, 7 LVSE | 4F80 + signal | only with the optional signal switch (SSU) |
 | 4F8x | signal chosen | EOS | HT, AUTO | low digit = signal | | 4F80 = secondary electrons |
 | 4F9x | option signal chosen | EOS | HT, AUTO | | | |
 | 500x | backscatter shadow | PC | EOS | 0 off, 1 on | 5002, 5004 | |
@@ -156,12 +156,12 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 4004 | HT is on | HT | EOS, AUTO | | | AUTO V2.05 also switches the LVSE relay on |
 | 40F2 | host: HT not permitted | PC | EVAC | | | only with S2-3 ON |
 | 40F4 | host: HT permitted | PC | EVAC | | | only with S2-3 ON |
-| 4101 | start full gun alignment | PC, HT | AUTO | | 4104, 4102 | HT sends it after 6180. Only the filament if 3E01 was sent before |
+| 4101 | start full gun alignment | HT | AUTO | | 4104, 4102 | HT sends it after 6180, not the PC. Only the filament if 3E01 was sent before |
 | 4102 | gun alignment finished | AUTO | | | | |
 | 4104 | gun alignment started | AUTO | | | | |
-| 4191 | start full gun alignment, answer to 6190 | HT, PC | AUTO | | V2.05: 4194, 4192 | from HT V1.21. AUTO V1.24 answers 4104, 4102 |
-| 41A1 | start filament alignment, answer to 61A0 | HT, PC | AUTO | | V2.05: 41A4, 41A2 | from HT V1.21. AUTO V1.24 runs the full alignment, answers 4104, 4102 |
-| 41B1 | start gun tilt and shift alignment, answer to 61B0 | HT, PC | AUTO | | V2.05: 41B4, 41B2 | from HT V1.21. AUTO V1.24 runs the full alignment, answers 4104, 4102 |
+| 4191 | start full gun alignment, answer to 6190 | HT | AUTO | | V2.05: 4194, 4192 | from HT V1.21. AUTO V1.24 answers 4104, 4102 |
+| 41A1 | start filament alignment, answer to 61A0 | HT | AUTO | | V2.05: 41A4, 41A2 | from HT V1.21. AUTO V1.24 runs the full alignment, answers 4104, 4102 |
+| 41B1 | start gun tilt and shift alignment, answer to 61B0 | HT | AUTO | | V2.05: 41B4, 41B2 | from HT V1.21. AUTO V1.24 runs the full alignment, answers 4104, 4102 |
 | 4192 | gun alignment finished, after 4191 | AUTO | | | | only V2.05 |
 | 4194 | gun alignment started, after 4191 | AUTO | | | | only V2.05 |
 | 41A2 | filament alignment finished | AUTO | | | | only V2.05 |
@@ -206,10 +206,10 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 4311 | VV2 is about to open | EVAC | LV | | 4314 | only EVAC V2.07 and LV V1.07 |
 | 4312 | needle put back | LV | | | | only V1.07 |
 | 4314 | needle opened for the vent option | LV | | | | only V1.07 |
-| 4320 | vent option off | ? | EVAC | | 4322 (I) | only EVAC V2.07, sender not known |
-| 4321 | vent option on | PC | EVAC | | 4324 (I) | only EVAC V2.07. PC: SetVentMode |
-| 4322 | vent option is off | EVAC | LV | | | only EVAC V2.07 (I) and LV V1.07 |
-| 4324 | vent option is on | EVAC | LV | | | only EVAC V2.07 (I) and LV V1.07 |
+| 4320 | vent option off | PC | EVAC | | 4322 | only EVAC V2.07. A box in the specimen window |
+| 4321 | vent option on | PC | EVAC | | 4324 | only EVAC V2.07. A box in the specimen window |
+| 4322 | vent option is off | EVAC | LV | | | only EVAC V2.07 and LV V1.07 |
+| 4324 | vent option is on | EVAC | LV | | | only EVAC V2.07 and LV V1.07 |
 | 43F2 | host: vent not permitted | PC | EVAC | | | |
 | 43F4 | host: vent permitted | PC | EVAC | | | |
 | 4400 | high vacuum mode | PC | EVAC | | 4402 | |
@@ -232,6 +232,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 6303 | vacuum: EVAC | EVAC | LV, OPTION | | | |
 | 6304 | vacuum: HT READY | EVAC | LV, OPTION | | | |
 | 6305 | vacuum: VENT | EVAC | LV, OPTION | | | |
+| 6306 | vacuum: good, but airlock contact open | EVAC | | | | stage type 1 only. HT is not ready |
 | 63FF | report the vacuum state | PC | EVAC | | 4402 or 4404, 630x, 670x | |
 | 6400 | no vacuum fault | EVAC | | | | |
 | 64FF | report the vacuum fault | PC | EVAC | | 64nn | |
@@ -248,9 +249,9 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 773F | report SET-H | PC | EVAC | | 7730, 7731 | |
 | 77E0 | EVAC front panel off | PC | EVAC | | | |
 | 77E1 | EVAC front panel on | PC, FIS | EVAC | | | FIS sends it when the PC falls silent |
-| **77F1** | force fault 41 or 42 | ? | EVAC | | 64nn | dangerous |
-| 77F2 | airlock step | ? | EVAC | | | |
-| 780x | stage type request | FIS, PC | EVAC, AUTO | | 7880 + type | FIS sends 7800 once after start. 7804: AUTO V2.05 takes 12.5 mm off the Z sensor |
+| **77F1** | force fault 41 or 42 | | EVAC | | 64nn | dangerous. V2.01 fault class 2, V2.07 class 6. No sender found |
+| 77F2 | airlock step | | EVAC | | | only V2.01. No sender found |
+| 780x | stage type request | FIS, PC | EVAC, AUTO | 0 STD, 1 CRU, 2 TSLD, 3 HS, 4 SHIC | 7880 + type | FIS sends 7800 once after start. PC software 5.26 never sends 7804. With it AUTO V2.05 takes 12.5 mm off the Z sensor |
 | 788x | stage type | EVAC | | | | |
 | 78FF | stage type, at start-up | EVAC | | | | |
 
@@ -262,7 +263,7 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | 7101 | pressure search | PC, LV | LV | to LV: 1 start. From LV: 2 stopped, 4 started | 7101 | |
 | 7102 | orifice | PC, LV | LV | to LV: 0 = 800, 1 = 400 um. From LV: 2, 4 | 7102 | |
 | 7103 | release a valve lock | PC | LV | | 7183, 7109 | |
-| 7104 | air inlet valve VV2 | LV, EVAC | EVAC, LV | LV asks: 0 open, 1 close. EVAC reports: 2 open, 4 closed | 7104 | |
+| 7104 | air inlet valve VV2 | LV, EVAC | EVAC, LV | LV asks: 0 open, 1 close. EVAC reports: 2 open, 4 closed. V2.01 also 0082, 0084 | 7104 | LV ignores 0082 and 0084, see versions |
 | 7105 | target pressure | PC | LV | vvvv = Pa | 7185 | |
 | 7106 | needle to a position | PC | LV | 00nn | 7186 | |
 | 7107 | chamber pressure | LV | | vvvv = Pa | | |
@@ -286,26 +287,26 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 | Code | Meaning | From | Acted on by | Value | Answer | Remarks |
 |---|---|---|---|---|---|---|
 | 1Bxx | contrast and brightness target | PC | AUTO | | | |
-| 1Dxx | working distance correction | PC | AUTO | nn, mm (I) | | |
+| 1Dxx | working distance correction | PC | AUTO | nn = mm | | |
 | 3Fxx | working distance from the Z sensor | AUTO | | nn = mm | | |
-| 5201 | automatic contrast and brightness | PC | AUTO | | 5204, 5202 | |
+| 5201 | automatic contrast and brightness | PC | AUTO | | 5204, 5202 | button ACB |
 | 5202 | automatic contrast finished | AUTO | | | | |
 | 5204 | automatic contrast started | AUTO | | | | |
-| 5301 | automatic focus | PC | AUTO | | 5304, 5302 | |
+| 5301 | automatic focus | PC | AUTO | | 5304, 5302 | button AUTO FOCUS |
 | 5302 | automatic focus finished | AUTO | | | | |
 | 5304 | automatic focus started | AUTO | | | | |
-| 5401 | automatic stigmator | PC | AUTO | | 5404, 5402 | |
+| 5401 | automatic stigmator | PC | AUTO | | 5404, 5402 | button AUTO STIG |
 | 5402 | automatic stigmator finished | AUTO | | | | |
 | 5404 | automatic stigmator started | AUTO | | | | |
 | 55xx | options for automatic chains | PC | AUTO | | | |
-| 56xx | picture freeze | PC | | handled by FIS (I) | | |
+| 56xx | picture freeze | PC | | 00 off, 01 on | | no board does anything visible with it. FIS freezes by its own SCSI command |
 | 5900 | line scan off | PC | AUTO | | 5902 | |
 | 5901 | line scan on | PC | AUTO, EOS | | 5904, 6Bnn | EOS prepares the automatic scan |
 | 5902 | line scan is off | AUTO, PC | EOS | | | |
 | 5904 | line scan is on | AUTO | | | | |
 | 59FF | line scan: next block | PC | AUTO | | 6Bnn | |
-| 5B01 | stop gun alignment | PC | AUTO | | | |
-| 5B04 | end of gun alignment | AUTO | | | | meaning open |
+| 5B01 | stop gun alignment | PC | AUTO | | | 5.26 sends it when the filament burns out, no button does |
+| 5B04 | end of gun alignment | AUTO | | | | no effect, no board uses it |
 | 5D00 | give the outputs back | AUTO | EOS | | 5D02 | |
 | 5D01 | give me the outputs | AUTO | EOS | | 5D04 | |
 | 5D02 | EOS has the outputs | EOS | AUTO | | | AUTO waits for this |
@@ -379,11 +380,11 @@ Every message known on the bus. This page is made from [messages.tsv](messages.t
 
 | Code | Meaning | From | Acted on by | Value | Answer | Remarks |
 |---|---|---|---|---|---|---|
-| 6F00 | report your version | PC | AUTO | | EF21 | |
+| 6F00 | report your version (AUTO) | PC | AUTO | | EF21 | |
 | 6F22 | report your version | PC | EOS | | EF22 | |
 | 6F24 | report your version | PC | HT | | EF24 | |
 | 6F25 | report your version | PC | EVAC | | EF25 | |
 | 6F31 | report your version | PC | LV | | EF31 | |
 | 6F32 | report your version | PC | OPTION | | EF32 | |
-| 6Fxx | report your version | PC | | | | AUTO seems to answer every 6F |
+| 6Fxx | report your version | PC | AUTO | | EF21 | AUTO answers every 6F, also those meant for other boards |
 | EFxx | version | all | | nn = address, version, date | | 8 bytes |

@@ -142,6 +142,62 @@ def board_resets(boards=None):
 def fis_resets(boards=None):
     """FIS restarts, the others keep running."""
     w = wire(*(boards or OLD), secs=12); t = w.now; w['FIS'].reset(); w.run(9); P('FIS reset at %.2f s' % t); P(text(w, t - .05, t + .8)); P(decoded(w, t + 5))
+def _back(w, t, node, secs=8):
+    """Run on and tell how `node` came back after t."""
+    w.run(secs); b = [(a, v, who) for a, v, who in w.tap.out if a >= t and v not in (0, None)]
+    fis = [(a, v) for a, v, who in b if who[:1] == (w['FIS'].name,)]
+    fa = [a for a, v in fis if v == 0xFA]; full = any(v == 0x7F for a, v in fis)
+    turns = [a for a, v, who in b if who == (node.name,) and 0x20 <= v < 0x80 and a > (fa[-1] if fa else t) + .15]
+    ok = turns and w.now - turns[-1] < .1 and len(turns) > 10
+    return ('back after %.1f s, %s' % (turns[0] - t, 'full search' if full else 'short log-in' if fa else 'no log-in') if ok else 'NOT BACK')
+def _rejoin(name, boards):
+    w = wire(*boards, 'LV107', secs=12); n = w[name]
+    for k in range(3):
+        for what in ('reset', 'cable out 0.05 s', 'cable out 0.5 s', 'cable out 3 s', 'no power for 3 s', 'FIS reset'):
+            w.run(.013 * k + .5)
+            if what == 'reset': n.reset()
+            elif what == 'FIS reset': w['FIS'].reset()
+            elif what[:2] == 'no': n.on = False; w.run(3); n.on = True; n.reset()
+            else: w.cut = {n.name}; w.run(float(what.split()[2])); w.cut = set()
+            t = w.now; P('%-8s %-17s %s' % (n.name, what, _back(w, t, n, 12 if what[0] == 'F' else 7)))
+def rejoin_auto():
+    """Does AUTO come back by itself? Three times each, FIS V3.14."""
+    _rejoin('AUTO', FFY)
+def rejoin_eos():
+    """Does EOS come back by itself?"""
+    _rejoin('EOS', FFY)
+def rejoin_ht():
+    """Does HT come back by itself?"""
+    _rejoin('HT', FFY)
+def rejoin_evac():
+    """Does EVAC V2.01 come back by itself?"""
+    _rejoin('EVAC', FFY)
+def rejoin_lv():
+    """Does LV come back by itself?"""
+    _rejoin('LV', FFY)
+def vv2_reports():
+    """Which VV2 reports (7104) does the LV board take? The flag means: EVAC reports VV2 closed."""
+    for lv, flag in ('LV104', 0xF84D), ('LV107', 0xF84F):
+        w = wire(*OLD, lv, secs=10); n = w['LV']
+        for v in (0x84, 0x82, 4, 2):
+            r = []
+            for start in (0, 1): n.poke(flag, start); pc(w, 0x71, 4, 0, v); w.run(.4); r.append('%d -> %d' % (start, n.peek(flag)))
+            P(lv, '7104 %04X' % v, 'flag', ', '.join(r), '' if r[0][-1] == r[1][-1] else 'IGNORED')
+def board_names():
+    """Under which name does FIS V1.32 store the version of each address? AUTO sends made-up versions, SCSI DE reads them."""
+    w = wire('FIS132', 'AUTO205', 'EOS134', 'HT121', 'EVAC201', secs=11); a, m = w['AUTO'].m, w['FIS'].m
+    for ad in (0x21, 0x22, 0x23, 0x24, 0x25, 0x30, 0x31, 0x32, 0x33):
+        i = a.r(0x54BC)
+        for x in [8, 0xEF] + [ad] * 7: a.w(0x5438 + i, x); i = (i + 1) % 128      # send queue of AUTO V2.05
+        a.w(0x54BC, i); w.run(.25)
+    for n in range(1, 10):
+        m.sc = c = {'cdb': [0xDE, n, 0, 0, 24, 0], 'out': b'', 'in': b'', 'took': 0}; m.ints |= 0x80; w.run(1, lambda: 'done' in c); m.sc = None
+        P('address %s: %s' % (bytes(c['in'])[-2:].decode(), bytes(c['in'])[:8].decode()))
+def version_requests():
+    """AUTO answers every 6F."""
+    w = wire(*FFY, secs=11.5)
+    for x in (0x00, 0x21, 0x24, 0x99, 0xFF):
+        t = w.now; pc(w, 0x6F, x); w.run(.3); P('6F%02X:' % x, ', '.join(l.split('sends')[1].split()[0] for l in decoded(w, t).split('\n') if 'sends EF' in l))
 def fis_dead():
     """No FIS at all."""
     w = wire(*OLD[1:], secs=6); P(text(w, 4, 5))
@@ -253,7 +309,7 @@ def unplugged():
 
 
 ALL = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == __name__ and v.__doc__ or k.startswith(('missing_', 'ffy00_'))}
-for k in ('_repeats', 'wire', 'text', 'decoded', 'pc', 'pc_alive', 'rounds', 'searches', 'hurt_once', 'taken'): ALL.pop(k, None)
+for k in ('_repeats', '_back', '_rejoin', 'wire', 'text', 'decoded', 'pc', 'pc_alive', 'rounds', 'searches', 'hurt_once', 'taken'): ALL.pop(k, None)
 if __name__ == '__main__':
     a = sys.argv[1:]; cap = None
     if a[:1] == ['--capture']: cap = a[1]; a = a[2:]

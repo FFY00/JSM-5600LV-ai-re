@@ -104,6 +104,24 @@ To tell the two HT cables apart, listen on FH7. If you see `FB` there, NM7 to FH
 
 Then check that board: supply, reset, processor, and at last its driver chip ADM485.
 
+## Which board needs a reset?
+
+**None, after a bus fault.** Every board comes back by itself, as soon as it answers again. *[E: `rejoin_*`, 90 of 90 runs]*
+
+| What happened | Back after |
+|---|---|
+| FIS was reset alone | 7.6 s, all boards |
+| AUTO, EOS, HT, EVAC or LV was reset alone | 2.6–3.1 s |
+| Bus cable of one board out for 0.05 s | 0.2–0.5 s |
+| Bus cable out for 0.5 s | 2.3–2.6 s after it is back |
+| Bus cable out for 3 s, or no power for 3 s | About 2 s after it is back |
+
+This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC V2.01.
+
+**A board that is still missing after 10 s has its own fault:** supply, cable, driver chip or a program that does not run. Reset that board, not FIS. If its reset does not help, resetting FIS will not help either. **The exception is a hung program:** the board may still answer on the bus but refuse every message. That board needs a reset.
+
+**Plugging or unplugging cables with the power on was only simulated.** Do not do it on the microscope.
+
 ## What each failure looks like
 
 | Failure | On the bus | Recovers? |

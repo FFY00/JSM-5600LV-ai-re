@@ -28,7 +28,7 @@ Bus address 31. The [bus reference](../../../Communication/inter-board-bus/READM
 | 6305, 4304 | VENT, vent accepted: suspend | | 3C9C |
 | 4324 / 4322 | Vent option on / off | | 3D7A, 3D88 |
 | 4311 / 4310 | VV2 about to open / close: needle to 255 / back | Vent option on | 3DE4, 3D9A |
-| 7104 0004 / 0002 | From EVAC: VV2 closed / open | | 3216 |
+| 7104 0004 / 0002 | From EVAC: VV2 closed / open. 0084 and 0082, which EVAC V2.01 sends when it moves VV2 by itself, are ignored ([details](../../../Communication/inter-board-bus/4-versions.md#messages)) | | 3216 |
 | 7100 0001 / 0000 | Automatic / manual | | 38D0 |
 | 7105 pppp | Target in Pa. 1 = lowest | Automatic and LV | 3AD6 |
 | 7101 0001 | Start the search | **Neither is checked** | 369A |

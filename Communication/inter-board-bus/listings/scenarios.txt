@@ -798,3 +798,131 @@ VENT pressed at 75.00 s
     81.271  EVAC  sends 6305  vacuum: VENT
     81.294  quiet: 1319 turns in 7.20 s, order 21 24 22 20 31 25 (1 stray bytes)
 
+## rejoin_auto - Does AUTO come back by itself? Three times each, FIS V3.14.
+AUTO205  reset             back after 2.6 s, full search
+AUTO205  cable out 0.05 s  back after 0.2 s, no log-in
+AUTO205  cable out 0.5 s   back after 2.3 s, full search
+AUTO205  cable out 3 s     back after 2.0 s, full search
+AUTO205  no power for 3 s  back after 2.1 s, full search
+AUTO205  FIS reset         back after 7.6 s, full search
+AUTO205  reset             back after 2.8 s, full search
+AUTO205  cable out 0.05 s  back after 0.2 s, no log-in
+AUTO205  cable out 0.5 s   back after 2.3 s, full search
+AUTO205  cable out 3 s     back after 2.0 s, full search
+AUTO205  no power for 3 s  back after 2.1 s, full search
+AUTO205  FIS reset         back after 7.6 s, full search
+AUTO205  reset             back after 2.8 s, full search
+AUTO205  cable out 0.05 s  back after 0.2 s, no log-in
+AUTO205  cable out 0.5 s   back after 2.3 s, full search
+AUTO205  cable out 3 s     back after 2.0 s, full search
+AUTO205  no power for 3 s  back after 2.1 s, full search
+AUTO205  FIS reset         back after 7.6 s, full search
+
+## rejoin_eos - Does EOS come back by itself?
+EOS134   reset             back after 2.9 s, full search
+EOS134   cable out 0.05 s  back after 0.2 s, no log-in
+EOS134   cable out 0.5 s   back after 2.4 s, full search
+EOS134   cable out 3 s     back after 2.0 s, full search
+EOS134   no power for 3 s  back after 2.0 s, full search
+EOS134   FIS reset         back after 7.6 s, full search
+EOS134   reset             back after 2.9 s, full search
+EOS134   cable out 0.05 s  back after 0.2 s, no log-in
+EOS134   cable out 0.5 s   back after 2.4 s, full search
+EOS134   cable out 3 s     back after 2.0 s, full search
+EOS134   no power for 3 s  back after 2.0 s, full search
+EOS134   FIS reset         back after 7.6 s, full search
+EOS134   reset             back after 2.7 s, full search
+EOS134   cable out 0.05 s  back after 0.2 s, no log-in
+EOS134   cable out 0.5 s   back after 2.4 s, full search
+EOS134   cable out 3 s     back after 2.0 s, full search
+EOS134   no power for 3 s  back after 2.0 s, full search
+EOS134   FIS reset         back after 7.6 s, full search
+
+## rejoin_ht - Does HT come back by itself?
+HT121    reset             back after 3.0 s, full search
+HT121    cable out 0.05 s  back after 0.2 s, no log-in
+HT121    cable out 0.5 s   back after 2.5 s, full search
+HT121    cable out 3 s     back after 2.0 s, full search
+HT121    no power for 3 s  back after 2.0 s, full search
+HT121    FIS reset         back after 7.7 s, full search
+HT121    reset             back after 2.8 s, full search
+HT121    cable out 0.05 s  back after 0.2 s, no log-in
+HT121    cable out 0.5 s   back after 2.5 s, full search
+HT121    cable out 3 s     back after 2.0 s, full search
+HT121    no power for 3 s  back after 2.0 s, full search
+HT121    FIS reset         back after 7.7 s, full search
+HT121    reset             back after 3.0 s, full search
+HT121    cable out 0.05 s  back after 0.2 s, no log-in
+HT121    cable out 0.5 s   back after 2.5 s, full search
+HT121    cable out 3 s     back after 2.0 s, full search
+HT121    no power for 3 s  back after 2.0 s, full search
+HT121    FIS reset         back after 7.6 s, full search
+
+## rejoin_evac - Does EVAC V2.01 come back by itself?
+EVAC201  reset             back after 2.9 s, full search
+EVAC201  cable out 0.05 s  back after 0.2 s, no log-in
+EVAC201  cable out 0.5 s   back after 2.5 s, full search
+EVAC201  cable out 3 s     back after 2.0 s, full search
+EVAC201  no power for 3 s  back after 2.0 s, full search
+EVAC201  FIS reset         back after 7.6 s, full search
+EVAC201  reset             back after 3.1 s, full search
+EVAC201  cable out 0.05 s  back after 0.5 s, short log-in
+EVAC201  cable out 0.5 s   back after 2.6 s, full search
+EVAC201  cable out 3 s     back after 2.0 s, full search
+EVAC201  no power for 3 s  back after 2.0 s, full search
+EVAC201  FIS reset         back after 7.6 s, full search
+EVAC201  reset             back after 2.8 s, full search
+EVAC201  cable out 0.05 s  back after 0.2 s, no log-in
+EVAC201  cable out 0.5 s   back after 2.6 s, full search
+EVAC201  cable out 3 s     back after 2.0 s, full search
+EVAC201  no power for 3 s  back after 2.0 s, full search
+EVAC201  FIS reset         back after 7.6 s, full search
+
+## rejoin_lv - Does LV come back by itself?
+LV107    reset             back after 3.0 s, full search
+LV107    cable out 0.05 s  back after 0.2 s, no log-in
+LV107    cable out 0.5 s   back after 2.6 s, full search
+LV107    cable out 3 s     back after 2.0 s, full search
+LV107    no power for 3 s  back after 2.1 s, full search
+LV107    FIS reset         back after 7.6 s, full search
+LV107    reset             back after 3.1 s, full search
+LV107    cable out 0.05 s  back after 0.2 s, no log-in
+LV107    cable out 0.5 s   back after 2.6 s, full search
+LV107    cable out 3 s     back after 2.0 s, full search
+LV107    no power for 3 s  back after 2.0 s, full search
+LV107    FIS reset         back after 7.6 s, full search
+LV107    reset             back after 2.9 s, full search
+LV107    cable out 0.05 s  back after 0.2 s, no log-in
+LV107    cable out 0.5 s   back after 2.6 s, full search
+LV107    cable out 3 s     back after 2.0 s, full search
+LV107    no power for 3 s  back after 2.0 s, full search
+LV107    FIS reset         back after 7.6 s, full search
+
+## vv2_reports - Which VV2 reports (7104) does the LV board take? The flag means: EVAC reports VV2 closed.
+LV104 7104 0084 flag 0 -> 0, 1 -> 1 IGNORED
+LV104 7104 0082 flag 0 -> 0, 1 -> 1 IGNORED
+LV104 7104 0004 flag 0 -> 1, 1 -> 1 
+LV104 7104 0002 flag 0 -> 0, 1 -> 0 
+LV107 7104 0084 flag 0 -> 0, 1 -> 1 IGNORED
+LV107 7104 0082 flag 0 -> 0, 1 -> 1 IGNORED
+LV107 7104 0004 flag 0 -> 1, 1 -> 1 
+LV107 7104 0002 flag 0 -> 0, 1 -> 0 
+
+## board_names - Under which name does FIS V1.32 store the version of each address? AUTO sends made-up versions, SCSI DE reads them.
+address 21: AUTO    
+address 22: EOS     
+address 23: PANEL   
+address 24: HT      
+address 25: EVAC    
+address 30: PRD     
+address 31: LV      
+address 32: OPTION  
+address 33: LBG     
+
+## version_requests - AUTO answers every 6F.
+6F00: EF21
+6F21: EF21
+6F24: EF24, EF21
+6F99: EF21
+6FFF: EF21
+

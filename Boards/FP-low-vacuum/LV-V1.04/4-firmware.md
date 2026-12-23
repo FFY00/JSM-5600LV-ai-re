@@ -26,7 +26,7 @@ Bus address 31. The driver is of the same family as [EVAC's](../../FH-vacuum/EVA
 | 4404 / 4402 | LV mode on / off | | 1AA6, 1AD8 |
 | 6303, 6304 | EVAC, HT READY: resume | | 1BC0 |
 | 6305 | VENT: suspend | | 1B3A |
-| 7104 0004 / 0002 | From EVAC: VV2 closed / open | | 33D0 |
+| 7104 0004 / 0002 | From EVAC: VV2 closed / open. 0084 and 0082, which EVAC V2.01 sends when it moves VV2 by itself, are ignored ([details](../../../Communication/inter-board-bus/4-versions.md#messages)) | | 33D0 |
 | 7100 0001 / 0000 | Automatic / manual | | 3A5A |
 | 7105 pppp | Target in Pa. 1 = lowest | Automatic and LV | 1C78 |
 | 7101 0001 | Start the search | **Neither is checked** | 3836 |

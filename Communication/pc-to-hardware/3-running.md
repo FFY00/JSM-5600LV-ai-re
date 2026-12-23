@@ -97,7 +97,7 @@ What FIS does when the PC crashes, is switched off or loses its cable. V3.14 is 
 
 | | FIS V3.14 | FIS V1.32 |
 |---|---|---|
-| **HT is on** | **Nothing. HT stays on.** Not one HT message in 20 s *[E 3.14]* | No code found that would switch it off *[I]* |
+| **HT is on** | **Nothing. HT stays on.** FIS sends no HT message *[E 3.14]*, and the HT board V1.21 has [no time limit of its own](../../Boards/BJ-high-voltage/HT-V1.21/2-operation.md#when-the-pc-or-the-bus-goes-silent) | No code found that would switch it off *[I]* |
 | **EVAC button pressed** | Pump-down starts after about 0.5 s. This also works from power-on without a PC *[E 3.14]* | The same *[F: F0BBF]* |
 | **Front panel was off** (`77 E0`) | **Stays off if it was switched off with `FA`,** as 5.26 does. With `C0` it comes back 2.5 to 5 s after the last command 02 *[F 3.14: F3487, F29C7; E 3.14]* | Comes back after about 2.5 s *[F: F1FA3]* |
 
@@ -188,7 +188,7 @@ If the version of EVAC appears, the whole chain works: PC, SCSI, FIS, bus and EV
 4. Send the settings of this microscope at the start. They are in the JEOL settings files, not in the boards. Without them the magnification, bias and focus tables are wrong or empty. Record what the JEOL software sends and copy it.
 5. **Build in the protections that the JEOL program has:** no HT unless register 01 is 4, HT off above 150 µA, HT off at exit, 3 s between lowering the filament and HT off, stage limits.
 6. Either send command `02` regularly and answer register FB, or never send it. See [if the PC goes silent](#if-the-pc-goes-silent).
-7. **If your program crashes, HT stays on.** *[E 3.14]* Plan for it, and never leave the microscope alone with HT on.
+7. **If your program crashes, HT stays on.** *[E 3.14]* Plan for it, and never leave the microscope alone with HT on. The HT board has no current limit of its own either.
 8. **Never send the message `1E FF`.** FIS V3.14 then waits until the next PC command and answers that one wrongly. *[F 3.14: F86D4; E 3.14]*
 
 More on the PC side: [what a replacement needs](../../Software/5.26/5-replacing-it.md).

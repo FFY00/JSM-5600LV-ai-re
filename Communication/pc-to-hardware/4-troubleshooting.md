@@ -83,11 +83,13 @@ Both microscopes: [listen to the bus](../inter-board-bus/5-troubleshooting.md#li
 
 ## The PC crashed or lost the connection
 
-> **⚠ High voltage stays on.** The FIS board does not switch HT off when the PC is gone. *[E 3.14: HT on, then 20 s without the PC, no HT message]* Whether the HT board does it by itself is not known. **Treat HT as on until you have seen that it is off.** Do not open or touch anything at the gun, the column or the HT parts.
+> **⚠ High voltage stays on.** Neither the FIS board nor the HT board switches it off when the PC is gone. *[E 3.14; [HT V1.21](../../Boards/BJ-high-voltage/HT-V1.21/2-operation.md#when-the-pc-or-the-bus-goes-silent), 10 minutes in the emulator, not measured]* The accelerating voltage, the filament and the 10 kV of the detector all stay on. The limit of 150 µA is also gone, because only the PC watches it. **Treat HT as on until you have seen that it is off.** Do not open or touch anything at the gun, the column or the HT parts.
 
 1. Look at the HT lamp on the microscope, if yours has one. A dark lamp alone is not proof.
 2. Restart the PC and the JEOL software. Then switch HT off there and check that it shows off. **Lower the filament, wait 3 s, then HT off,** because of a [known fault of the HT board](../../Boards/BJ-high-voltage/HT-V1.21/README.md#read-this-first-the-filament-can-stay-at-full-heat-after-ht-off).
-3. If the software does not start, switch the microscope off by its normal procedure.
+3. **If the software does not come back quickly, use the main switch of the microscope.** Do not leave the machine alone with HT on and a frozen PC.
+
+Restarting only the PC does not count as HT off. Whether it also resets the HT board was not checked. If the board bus has stopped too, the HT board ignores HT OFF until the bus runs again. *[HT V1.21, E]* Then only the main switch is left.
 
 **The pump-down does not need the PC.** After the EVAC button FIS starts it by itself after about 0.5 s. *[E 3.14]*
 

@@ -81,6 +81,6 @@ Only from the good half, and not complete:
 - The routine for state 6, EVAC LOCK, is reordered (38D4–3B48).
 - **New vent option** (40B6–436C): VV4, V2, VV3 and VV2 open, then V1. After a wait VV3 closes, after another VV2 closes, then V6 opens. EVAC sends 4311 just before VV2 opens and 4310 just before it closes. The LV board answers by opening its needle valve fully, then moving it back ([LV V1.07](../../LV/V1.07/2-operation.md)).
 - Messages 4320 and 4321 switch that option off and on, and only with S2-1 ON (8092–80B4, 9058–90CA). Not known: who sends them, and how the sequence is entered.
-- LV V1.07, HT V1.21 and EOS V1.34 answer control byte F0 with FC. The V2.01 code that handles F0 has its counterpart in missing blocks, so this is unknown for EVAC V2.07.
+- LV V1.07, HT V1.21 and EOS V1.34 start the transmitter again when they pass the turn after a message (driver state F0, then FC). The older programs do not, which was harmless in the HT test. In V2.07 that code is in a missing block, so it is unknown here.
 - New handling of host airlock requests, 78xx (82A8–82C4).
 - V2.01 answers a redundant LV request with 4402 and a redundant HV request with 4404. In V2.07 that code is in a missing block, so this is unknown.

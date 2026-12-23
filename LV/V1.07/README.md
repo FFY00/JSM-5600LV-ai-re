@@ -40,7 +40,7 @@ Compared instruction by instruction: about 5,100 of 5,789 are the same once move
 | **Manual limit with 800 µm** | Always position 140 | 140, or the average of the learned positions for 130 and 140 Pa *[F: 3106]* | The highest manual pressure can shift |
 | **HT READY in LV** | Pressure sent when it changes | Also sent at once *[F: 3C28]* | Display updates sooner |
 | **7101 other than 1** | No answer | Answers "stopped", but goes on *[F: 3704]* | The PC can be told something wrong |
-| **Bus answer to F0** | Prepared, not sent | Sent *[F: 1546]* | Less likely to seem dead. HT V1.21 and EOS V1.34 have the same fix |
+| **Passing the turn after its own message** | Transmitter not started again | Started again *[F: 1546]* | None expected, it was already running. HT V1.21 and EOS V1.34 have the same change |
 | **Bus queue almost full** | Drops bytes | Refuses the message with F9 *[F: 169A, 1780]* | Fewer damaged messages |
 
 **Swapping chips:** LV V1.04 ignores the vent option messages, so it may well work with EVAC V2.07, but half of that program is unread. LV V1.07 also ran with EVAC V2.01 in the emulator. Neither mix has been tried on a machine. *[I; E: `normal`]*

@@ -42,7 +42,7 @@ Bus address 31. The driver is of the same family as [EVAC's](../../EVAC/V2.01/4-
 
 - **7101 without a target moves the needle once,** even in HV mode. After reset the target is 0 and the result is unpredictable. *[F: 1C2E, 3836; E: `no_4404`]*
 - **7101 with any parameter other than 1 is ignored without an answer.** *[F: 3848–384A]*
-- **Control byte F0 gets no direct answer.** The firmware stores the reply FC but does not start the transmitter, unlike the other replies. What a bus master would make of that is unknown. *[F: 1530–1544, compare 14A0–14A2]*
+- **F0 and FC are states of the bus driver, not bytes on the bus.** F0 means the message was sent and could still be refused. FC means pass the turn. When it goes from F0 to FC, the firmware does not start the transmitter again. The [FIS analysis](../../FIS/V1.32/4-firmware.md) found this harmless, because the transmitter is still running, but tested it only with HT V1.18 and V1.21. *[F: 1530–1544, compare 14A0–14A2; that it is harmless here is I]*
 
 ### Sent
 

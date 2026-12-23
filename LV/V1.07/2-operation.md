@@ -94,10 +94,10 @@ This version changes the bus driver. The same first change is in HT V1.21 and EO
 
 | Change | V1.04 | V1.07 |
 |---|---|---|
-| Control byte F0 received | Prepares the answer FC but does not send it | Sends it *[F: 1532–154C]* |
+| After its own message was not refused (driver state F0, then FC, pass the turn) | Does not start the transmitter again. It is still running, so this should do no harm | Starts it again *[F: 1532–154C]* |
 | Receive queue almost full | Drops bytes and corrects the checksum | Refuses the message with F9 *[F: 169A–16C8, 1780]* |
 
-Both make it less likely that this board fails to answer. *[I]* That matters because the bus master, the FIS CPU on board NM, is reported to **stop the whole bus until it is reset** if LV was found once and then stops answering. This comes from the analysis of the terminus FIS firmware, V1.32 (F8046, F83DA), and is not confirmed for other versions.
+The first change should make no difference on the bus. F0 and FC are values inside the driver, never bytes on the bus. The [FIS analysis](../../FIS/V1.32/4-firmware.md) ran the old and new form in HT V1.18 and V1.21, not in LV. The second change makes it less likely that a message is lost. *[I]* Neither explains a bus that stops when LV goes silent. That comes from the bus master: the FIS CPU on board NM is reported to **stop the whole bus until it is reset** if LV was found once and then stops answering. This comes from the analysis of the terminus FIS firmware, V1.32 (F8046, F83DA), and is not confirmed for other versions.
 
 ### Where the two can disagree
 

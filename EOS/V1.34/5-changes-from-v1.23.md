@@ -36,7 +36,7 @@ Both versions were run in the emulator with the same commands. Effects marked I 
 | **No bus at power-on** | Stops before the magnification is set | Stops later, at message 8901 *[F: 6D16; E: `nobus`]* |
 | **1F09, set working distance** | Reports after 0.75 s | Reports after 0.28 s *[F: 9388; E: `cal`]* |
 | **Receive queue full** | Can lose a message | Asks for a repeat *[F: 16FC, flag F881]* |
-| **Answer to bus byte F0** | Prepared, not sent | Sent *[F: 1B28]*. HT V1.21 and LV V1.07 have the same fix |
+| **Passing the turn after its own message** (driver state F0, then FC) | Transmitter not started again. It is still running, so no harm expected | Started again *[F: 19AC]*. HT V1.21 and LV V1.07 have the same change |
 
 ## Still the same
 

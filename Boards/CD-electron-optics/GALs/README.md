@@ -31,7 +31,7 @@ Full equations: [equations.txt](equations.txt). Pin names: [pins.json](pins.json
 
 | Port | Direction | Pin | Effect |
 |---|---|---|---|
-| 00 | write | 13 | SC_SET: load the scan start and end |
+| 00 | write | 13 | SC_SET: low digit = first line, high digit = last line, each of 128 points. BA means lines A and B, 256 points |
 | 02 | read | 18 | Read the sample address counter IM0–IM13 |
 | 04 | write | 17 | Mode latch U26. D7–D0 = SM3, SM2, SM1, SM0, DC-ON, MULTI, Z_SENCE, LSP |
 | 06 | write | 16 | RS485. D0 = transmit on, D1 = receive off |
@@ -67,6 +67,10 @@ Pin 19 is V50_ENA, the inverse. It opens the V50's data latch, and the H8 reads 
 3. At IM = 0, U49 pin 18 pulses. R18 and C59 delay it before it clocks the start counter.
 4. At IM = 127, U49 pin 13 goes high. If the line counter STA0–3 equals END0–3 and LSP is off, U31 pin 17 clears U48 and sampling stops.
 5. In LSP mode U31 never stops the scan. The program or the photo system does.
+
+**Each point gives two samples, stored together as one 16-bit word.** U27 keeps the first one when ADDCLK rises (low byte), and U35 passes the second one directly (high byte). The write happens while ADDCLK is high. *[D, S: 22]*
+
+**The last word is not lost.** U49 waits for WE_ENA, which the write itself sets, before it signals the end of the line. *[D, S: 22, 23; I for the purpose]* If U55 fails, sampling never stops.
 
 U31 compares the counters with its output on pin 16, wired back into pin 1. *[S]*
 

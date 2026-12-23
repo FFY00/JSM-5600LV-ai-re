@@ -227,14 +227,14 @@ The logic is certain, the purpose is not. Neighbours are from the photo. *[D, P;
 | U22 | PA00457 | Two pairs of active-low strobes, enabled by p1. Pins 17 and 18 = p6 and p7 | Video memory U38: write strobes, one per byte |
 | U32 | PA00458 | All outputs recognise **count 59 of 64** (pin 17: 58 and 59) | Video memory: loads its output register just before the next block |
 | V62 | PA00471 | Pin 15 = **count 59**, pins 14 and 16 = count 63 | End of a block of 64 |
-| V39 | PA00467 | Pin 18 = count 63. Pin 15 inverts p7 if p8, p9 or p12 is high | Carry of the 6-bit counter |
+| V39 | PA00467 | Pin 18 = count 63. Pin 15 = p7, inverted while p8, p9 and p12 are all low | Carry of the 6-bit counter |
 | V40, V49, V55 | PA00468A, 469, 470A | State decodes. V40 has separate outputs for p6 low and high. p11 and p12 both low force most outputs | Cycles of the video memory, with two requests on p11 and p12 |
 | U29 | PA00442 | AND gates and inverters on p1–p3 | Data path strobes, next to HC574 latches |
 | U31 | PA00447 | Pins 14 and 17 = p1 and p7 | Printer buffers or SRAM U41 |
 | U84 | PA00437 | Three gated selectors, two buffers | A/D converter and averaging clocks |
-| V25 | PA00439 | Two flip-flops clocked by p1. **Pins 16 and 18 = p2 and p3, inverted when p7 is low** | Cursor lines from the comparators V7–V10 next to it (ports 212–21E) |
+| V25 | PA00439 | Two flip-flops clocked by p1. **Pins 16 and 18 = p2 and p3, inverted when p7 is high** | Cursor lines from the comparators V7–V10 next to it (ports 212–21E) |
 | V26 | PA00443 | Gates enabled while p1 and p2 are low, with a choice by p6, p8, p12 and p19 | Kind of cursor (port 21A), or clock gating |
-| V37 | PA00455 | Pin 14 = p8 or p5, chosen by p2 and p9. Two state decodes | TV timing |
+| V37 | PA00455 | Pin 14 = inverse of p8, or of p5 if p2 or p9 is high. Two state decodes | TV timing |
 | V46 | PA00456 | Recognises single counts, [see below](#v46) | Sequence along a scan line |
 | V51 | PA00446 | Six mode inputs choose which of p3–p8 reach five outputs | Picks the right pulses for each scan mode |
 

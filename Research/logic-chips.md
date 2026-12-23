@@ -107,7 +107,7 @@ Also note the polarity of the reset pin, which is stored separately. On this boa
 
 ### Way 2: record it while the machine starts
 
-The whole content passes over the pin rows at each power-on. Any logic analyser with 5 V inputs will do. Connect it with the power off.
+The whole content passes over the pin rows at each power-on. Any logic analyser with 5 V inputs will do. Connect it with the power off. **Full steps: [Recording U29 and U65](../Boards/NP-image-memory/U29-U65/recording.md).**
 
 | Signal | NP30 (for U29) and NP31 (for U65) |
 |---|---|

@@ -52,7 +52,9 @@ The main window stops external scan and switches HT off. *[Jsm5000 475E90]* It d
 
 **MS.EXE** talks to the stage controller at 19200 baud, 8N1, in plain text lines that end with CR. The speed depends on the magnification. It writes which axes exist (`AXIS_X` and so on) into `semmgr.ini` by itself. *[MS 401010, 40ED70]* How it checks the limits is in the [stage pages](../../Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md). **A refused move gives no message,** and a stop at a limit switch gives none either. *[E: virtual-sem with JV4.01]*
 
-**SEMMGR32.EXE** has a hidden window that shows if the helpers run and can start and stop them. It opens from the menu of its icon next to the clock. *[SEMMGR32 407529]* **This is the way to restart `OKB.EXE` after the panel was off.** *[I, not tried]*
+**SEMMGR32.EXE** has a hidden window that shows if the helpers run and can start and stop them. It opens from the menu of its icon next to the clock. *[SEMMGR32 407529]* 
+
+**Panel dead because it was off when the software started?** Switch the panel on, then start `C:\SEM\OKB.EXE` by hand. The panel is found at once. The microscope software can keep running. *[E: virtual-sem with a simulated panel: silent at the start, 16 × `FF`, `OKB.EXE` ended; started again, it found the panel]*
 
 ## Version history
 

@@ -19,6 +19,8 @@ How the high tension (HT) supply is controlled: accelerating voltage, filament, 
 > - **Never defeat the HT READY interlock**, and never run the supply with a tank cable unplugged.
 > - **HT also means X-rays.** Do not run HT with the gun or column open.
 
+<a id="read-this-first-the-filament-can-stay-at-full-heat-after-ht-off"></a>
+
 ## Read this first: after HT OFF, the filament command can stay at maximum
 
 **A firmware fault.** If HT goes off while the filament setting is still going down, the filament output jumps to its maximum and stays there with HT off. *[E]*

@@ -5,7 +5,7 @@ The EVAC controller runs the pumps, valves and vacuum safety. The documentation 
 | Version | Date in the firmware | Machine | PC software | Documentation |
 |---|---|---|---|---|
 | 2.01 | 1999-05-20 | terminus | unknown | [V2.01](V2.01/README.md) |
-| 2.07 | 2001-04-10 | FFY00 (Filipe) | 5.26 | `V2.07`, in progress |
+| 2.07 | 2001-04-10 | FFY00 (Filipe) | 5.26 | [V2.07](V2.07/README.md), waiting for a new read of the chip |
 
 Versions on other microscopes are in [compatibility.md](../compatibility.md).
 

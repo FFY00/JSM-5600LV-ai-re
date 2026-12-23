@@ -125,7 +125,7 @@ They tell in a few minutes which board to look at. Set 30 kV on the PC, with the
 | Symptom | Likely area |
 |---|---|
 | A single line, vertical or horizontal | One axis is dead. Fuses F1, F2 (H) or F3, F4 (V) on CF, then U1 or U2 |
-| Image size wrong in one magnification range only | One of the solid state relays PC1 to PC6 on CF, or feedback relay RY4 to RY6. Both axes or one, too large or too small: the [table of the CF board](../CF-scan-drive/README.md#ranges) tells which part |
+| Image size wrong in one magnification range only | One of the solid state relays PC1 to PC6 on CF, or feedback relay RY4 to RY6. Both axes or one, too large or too small: the [table of the CF board](../../CF-scan-drive/README.md#ranges) tells which part |
 | Wrong size or position in one range or scan mode only | Missing or bad calibration values for that range or mode |
 | Picture width wrong in SLOW3 and photo modes, but right in SLOW1 and SLOW2 | Mains setting (I). Check `[POWERSYNC] FEQ=` in ADJUST.INI on the PC. It needs the CH board's 50/60 Hz line, U49 bit 4 |
 | Wrong only in SLOW1 and SLOW2 | EMP mode left on (77D1). The PC offers it only with a LaB6 gun, so this is unlikely with a tungsten filament. Turn off the EMP option on the PC, or send 77D0 and then a scan command |

@@ -109,7 +109,7 @@ They tell in a few minutes which board to look at. Set 30 kV on the PC, with the
 | Symptom | Likely area |
 |---|---|
 | A single line, vertical or horizontal | One axis is dead. Fuses F1, F2 (H) or F3, F4 (V) on CF, then U1 or U2 |
-| Image size wrong in one magnification range only | One of the solid state relays PC1 to PC6 on CF, or feedback relay RY4 to RY6. Both axes or one, too large or too small: the [table of the CF board](../CF-scan-drive/README.md#ranges) tells which part |
+| Image size wrong in one magnification range only | One of the solid state relays PC1 to PC6 on CF, or feedback relay RY4 to RY6. Both axes or one, too large or too small: the [table of the CF board](../../CF-scan-drive/README.md#ranges) tells which part |
 | Wrong size or position in one range or scan mode only | Missing or bad calibration values for that range or mode |
 | Magnification will not go below a value | Normal. The limit depends on the working distance |
 | Image size changes with kV or focus | Correction DAC U14 on CH |

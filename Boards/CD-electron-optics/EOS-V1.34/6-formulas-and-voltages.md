@@ -239,7 +239,7 @@ Four settings in the 2002 files confirm the formulas for CF. If the picture is t
 | ×10 to ×100 | 81, 95 | 10.08 | 79, 93 | 10.07 |
 | ×100 to ×1000 | 95, 64 | 10.03 | 93, 65 | 9.96 |
 
-The first step is 5 % off. About 0.05 Ω more in the ×1 range would explain it. The likely source is the solid state relays PC1 and PC2, which switch the sense resistors of that range. *[C, I; values from [2002](../../../sem-ffy00-adjustment-2002.md)]* **These gains are what a healthy scan board needs. If the picture size today needs very different gains in one range, suspect the solid state relay (PC1 to PC6) or Rs of that range.** The [table of the CF board](../CF-scan-drive/README.md#ranges) tells which one.
+The first step is 5 % off. About 0.05 Ω more in the ×1 range would explain it. The likely source is the solid state relays PC1 and PC2, which switch the sense resistors of that range. *[C, I; values from [2002](../../../sem-ffy00-adjustment-2002.md)]* **These gains are what a healthy scan board needs. If the picture size today needs very different gains in one range, suspect the solid state relay (PC1 to PC6) or Rs of that range.** The [table of the CF board](../../CF-scan-drive/README.md#ranges) tells which one.
 
 ## Raster, board CH
 

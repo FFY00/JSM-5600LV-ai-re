@@ -35,6 +35,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 
 | Topic | One place | Another | Use |
 |---|---|---|---|
+| Cooling water fails | 1, 45: valves, pumps and DP heater lose their supply. Electronics, PC outlets and high voltage are not in that chain | [Manual](../Documents/manuals.md): the main power switches off by itself | **Do not count on a full switch-off.** No wire for it is drawn: the CW-TEMP plug AB6 is [not used](../Boards/AA-power-supply/2-control-board.md#ab6-and-the-board-relay-ry3-are-not-used-here) *[I]* |
 | Fuses F2, F3, F7, F9 | Sheet 1 | Manuals | [Lower value](../Boards/AA-power-supply/1-distribution.md#fuses-in-the-unit) |
 | OT4 pins | Label on 10 | Wiring on 10 | Wiring. Measure first |
 | Supply of DH5 | 39, 40: AC9, ±18 and ±8 V | 2, 7: AC7, ±20 and ±10 V | AC7 |

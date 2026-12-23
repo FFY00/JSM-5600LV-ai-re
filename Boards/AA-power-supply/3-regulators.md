@@ -53,7 +53,7 @@ F8 on AC feeds both the airlock lamp and the mains sync. **A shorted airlock lam
 | ±6, ±5 and the other ±15 V | Nominal, about ±4% | Fixed regulators 78xx and 79xx |
 | +43, +35, ±20, ±10 V | About the printed value under load, higher without load | Unregulated |
 
-There is **no trimmer anywhere** in the low voltage supply. A wrong voltage is a fault, not a setting.
+**AC, AD and AE have no trimmer.** A wrong voltage there is a fault, not a setting. *[S: 7, 8, 9]* The ready-made modules PS1 to PS5 are not drawn inside. The LDA series is [adjustable](1-distribution.md), so a slightly wrong +24, +12 or ±5 V from them can be a moved setting.
 
 ## Transformers
 
@@ -87,7 +87,7 @@ Both have the same primary taps: 4 = 105 V, 3 = 100 V, 2 = 95 V, 1 = 0 V, 0 = sc
 | 8–7, 6–5 | 8.5 V 1.4 A | AC2: ±5 V scan boards |
 
 **F7 blown:** no lens electronics, no lens current, no gun alignment, no detector, no sync. HT and scan ±48 V stay.
-**F8 blown:** no HT supply, no ±48 V, no logic supply on CH and CF. *[from the tables above]*
+**F8 blown:** no HT supply, no ±48 V, no logic supply on CH and CF, no ±15 V for the image shift and none for a motor stage. *[from the tables above]*
 
 ## AC (RGLTR-1), sheet 7
 

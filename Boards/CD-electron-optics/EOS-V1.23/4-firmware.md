@@ -66,7 +66,7 @@ The first byte is the command. For a 2-byte command, the second byte is the valu
 
 | Command | Bytes | Meaning | Reply |
 |---|---|---|---|
-| 3D *how, angle* | 4 | Image shift at an angle, 0–359 degrees. 0 lowers the value of 0F, 90 raises the value of 0E. *How*: **20 moves in slow steps, 30 in fast steps,** one every 86 ms, until 3D00 stops it. 80 centres the shift and needs no angle. Without 20 there is no step at all. *[F: 8CAC; E: tested]* | 8E, 8F for each step, 3DFF about 0.4 s after the stop |
+| 3D *how, angle* | 4 | Image shift at an angle, 0–359 degrees. 0 lowers the value of 0F, 90 raises the value of 0E. *How*: **20 moves in slow steps, 30 in fast steps,** one every 86 ms, until 3D00 or 4C00 stops it. 80 centres the shift and needs no angle, **but a running move then goes on from the centre.** Without 20 there is no step at all. *[F: 8CAC; E: tested]* | 8E, 8F for each step, 3DFF about 0.4 s after the stop |
 | 3E00 / 3E01 | 2 | kV change with blanked ACC ramp / with objective ramp | 3E80 / 3E81 |
 
 ## Commands with a function

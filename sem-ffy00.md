@@ -34,7 +34,7 @@ Versions as given by Filipe on 2026-12-23. The labels in the photos confirm all 
 | **V50-AUTO, CD U22 and U23** | **V2.05** | Label, and its answer to a version request (2.05, 2002-08-05). An old text inside says 2.03 | Complete, one read only: [U22](Firmware/FFY00/CD/V50-AUTO-CD-U22-V2.05-TR0105-002.bin), [U23](Firmware/FFY00/CD/V50-AUTO-CD-U23-V2.05-TR0105-002.bin). The first 37 bytes of U23 are doubtful, text only | [V50-AUTO V2.05](Boards/CD-electron-optics/V50-AUTO-V2.05/README.md) |
 | Motor stage, EF IC4 | JV4.01 | Label | No fault found, one read only: [JV4.01](Firmware/FFY00/EF/JV4.01-EF-IC4.bin) | [Stage JV4.01](Boards/EF-motor-stage/STAGE-JV4.01/README.md) |
 
-Tables and logic chips are in the [list of labels](sem-ffy00-photos.md#programmed-chips). CD U65 and U75, NP U33 to U36, the font U70 and the logic chips CH U34 and U35 have been dumped from this machine, the others have not. The start of the font dump is [doubtful](Firmware/README.md#things-to-know). Other microscopes are in [compatibility.md](compatibility.md).
+Tables and logic chips are in the [list of labels](sem-ffy00-photos.md#programmed-chips). CD U65 and U75, NP U33 to U36, the font U70 and the logic chips CH U29, U34 and U35 have been dumped from this machine, the others have not. The start of the font dump is [doubtful](Firmware/README.md#things-to-know). Other microscopes are in [compatibility.md](compatibility.md).
 
 ## DIP switch S2 on the FH board
 

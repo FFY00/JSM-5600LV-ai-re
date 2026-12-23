@@ -12,9 +12,13 @@ Filipe's board is PP02133-4. The drawing does not give this number, so later cha
 CH3 → CF1 ─ buffers U9 ─ magnification DAC U11 ─ gain and offset U4 (H), U8 (V)
       TP5 (H), TP7 (V)       TP6 (H), TP8 (V)          TP3 (H), TP4 (V)
                                                              │
-   scan coils ← CF9 ← fuses ← range relays RY1–RY6 ← PA45: U1 (H), U2 (V), off the board
-                              TP1 (H), TP2 (V)
+      PA45: U1 (H), U2 (V), off the board ←──────────────────┘
+        │
+      fuse F2 (H), F3 (V) → CF9 → scan coil → CF9 → 2 × 2.2 Ω → TP1 (H), TP2 (V)
+        → fuse F1 (H), F4 (V) → sense resistor → solid state switch PC1–PC6 → 0 V
 ```
+
+The amplifier compares its input with the voltage on the sense resistor, so that resistor sets the coil current. *[S: 34]*
 
 **Follow the ramp with an oscilloscope along this line.** The first test point where one direction is missing shows the fault. H and V are two identical channels, so compare them point by point.
 
@@ -23,24 +27,37 @@ CH3 → CF1 ─ buffers U9 ─ magnification DAC U11 ─ gain and offset U4 (H),
 | Seen | Look at |
 |---|---|
 | No vertical, or no horizontal deflection, in every magnification | Fuses F3, F4 (V) or F1, F2 (H). Then the ±48 V of that axis: [AD B is V, AD E is H](../AA-power-supply/3-regulators.md#which-rail-feeds-what). Then U2 (V) or U1 (H) and their plugs CF7, CF11 |
-| Deflection missing or wrong in one magnification range only | The relay of that range, below |
-| Picture jumps in size or position when passing a range limit | Relay contact, or the sense resistor of one range |
+| Deflection wrong in one magnification range only | The switch or relay of that range, [below](#ranges) |
+| Picture jumps in size or position when passing a range limit | Solid state switch, sense resistor or feedback relay of one range |
 | Wrong shape at one range, ringing at the left edge | The trimmer and capacitor of that range |
 | Both axes wrong | CF1 and CH, ±5 V, +15 V, reference TP and U5 |
 | Image shift does nothing or drifts | U24, U21, U22, TP9, TP11, and the ±15 V on CF13 |
 
 ## Ranges
 
-| Range | Selected by | Relay | Sense resistor, each axis | Damping trimmer |
-|---|---|---|---|---|
-| ×1 (lowest magnification) | 1 | RY4 and RY6 | 2 × 2.2 Ω 3 W, read through PC1 or PC2 | VR1, VR2 |
-| ×10 | 2 | RY3 and RY5 | 2 × 22 Ω ½ W, through PC5 or PC6 | VR3, VR4 |
-| ×100 | 3 | RY2 | 150 Ω, through PC3 or PC4 | VR3, VR4 |
-| ×1000 (highest) | 0 | RY1 | 1.43 kΩ, always in circuit | VR3, VR4 |
+| Range | Selected by | Sense resistor, each axis | Switched by, H / V | Relays | Damping trimmer |
+|---|---|---|---|---|---|
+| ×1 (lowest magnification) | 1 | 2 × 2.2 Ω 3 W in parallel, 1.1 Ω | PC1 / PC2 | RY4, RY6 | VR1, VR2 |
+| ×10 | 2 | 2 × 22 Ω ½ W in parallel, 11 Ω | PC5 / PC6 | RY3, RY5 | VR3, VR4 |
+| ×100 | 3 | 150 Ω | PC3 / PC4 | RY2 | VR3, VR4 |
+| ×1000 (highest) | 0 | 1.43 kΩ, always in circuit | none | RY1 | VR3, VR4 |
 
 After power-up, before EOS sets it, the range is unknown.
 
-**The high magnification ranges use tiny currents.** Dirt or oxide on a relay contact shows there first. *[I]* The relays carry only signal level, so contact cleaning by use does not happen. *[I]*
+**The coil current does not pass through a relay contact.** The sense resistors are switched by the solid state relays PC1 to PC6 (AQZ202). RY1 to RY6 only change the feedback and the compensation of the amplifiers. *[S: 34]*
+
+| Part | What it does | If it fails *[C, I]* |
+|---|---|---|
+| PC1 to PC6, stays open | | That axis is far too small in that range. The next lower ranges use other switches and stay good |
+| PC1 to PC6, stays closed | | That axis is far too large in every higher range |
+| LED of one PC open | The LEDs of H and V are in series: PC1 with PC2, PC5 with PC6, PC3 with PC4 | **Both axes** are far too small in that range |
+| RY4 (H), RY6 (V), contact to R27, R34 | Feedback in ×1. Also selects the damping trimmer | One axis about 25% too large in ×1 |
+| RY5, both contacts, to R28, R35 | Feedback in ×10 | One axis about 20% too large in ×10 |
+| RY1, RY2, RY3 | Compensation capacitors | Ringing or slow edges, not a wrong size |
+
+"Too large" means the beam sweeps too far, so the picture shows too low a magnification in that direction.
+
+The relay contacts carry only signal level, so use does not clean them. *[I]*
 
 VR1–VR4 (20 kΩ, 10 kΩ before revision C) set the damping of the amplifiers. They do not set magnification. Do not turn them without an oscilloscope on TP1 and TP2.
 

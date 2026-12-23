@@ -38,15 +38,18 @@ All are more than 20 years old. The ones that carry ripple or sit near heat go f
 | 3 | AC, AD, AE | [All large ones](../Boards/AA-power-supply/3-regulators.md): 6,800 µF 35 V and 50 V, 3,300 µF 80 V |
 | 4 | Switching supplies PS1 to PS5 | Inside the supplies, not on the drawings |
 | 5 | BJ, BH | [List](../Boards/BJ-high-voltage/circuits.md#parts-that-age) |
-| 6 | Reset delays | BJ C4 47 µF 25 V, FH C19, C20 220 µF 10 V, CD C4 47 µF 25 V, BJ C47 220 µF 10 V, FP C44 220 µF 10 V |
+| 6 | Reset delays | BJ C4 47 µF 25 V, FH C19, C20 220 µF 10 V, CD C4 47 µF 25 V, BJ C47 220 µF 10 V, FP C44 220 µF 10 V, NP C2 47 µF 25 V |
 | 7 | CE, CF, CH, DH, CD, NP, FH | 220 µF 10 V, 100 µF 25 V, 220 µF 25 V, 47 µF 100 V, [per board page](../Boards) |
+| 8 | FP | C49 220 µF 10 V, C50, C51, C56 100 µF 25 V |
+| 9 | NP | C17, C18, C19, C140, C154 220 µF 10 V, C149 22 µF 25 V, C4 to C7 4.7 µF 25 V |
+| 10 | AT, only with the accessory option | C38, C39, C42, C43, C49, C50, C55, C95, C97 220 µF 10 V, C70 220 µF 50 V, C72 47 µF 50 V, C105 47 µF 25 V |
 
 | Value | How many places | Replace with |
 |---|---|---|
 | 220 µF 10 V | Every logic board | 220 µF, 16 V or more, 105 °C, low ESR |
 | 47 µF 25 V and 50 V, 100 µF 25 V, 220 µF 25 V | Regulator outputs, resets | Same µF, same or higher voltage, 105 °C |
 | 47 µF 100 V | CF C19 to C22, AD outputs | Same, 100 V or more |
-| 220 µF 50 V | BJ, BH, CE C12 and C9 | Same, 63 V |
+| 220 µF 50 V | BJ, BH, CE C12 and C9, FH C17 | Same, 63 V |
 | 6,800 µF 35 V | AC, AD, AE | Same or up to about 20% larger, 35 V or more, 105 °C |
 | 6,800 µF 50 V | AC C27, AE C2 and C4 | Same, 63 V |
 | 3,300 µF 80 V | AC C31, AD four | Same, 80 or 100 V |
@@ -66,7 +69,8 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | RY2, RY6 | TQ2, 5 V | FH | SL1, lamp |
 | RY4 | H3Y-2 timer, 24 V, set to 3 s | LV box | RP2 does not start |
 | RY1 to RY10 | HD1, RY5 is DB1, 12 V | BH | HT, range |
-| RY1 to RY6 | TQ2 type | CF | One magnification range bad |
+| RY1 to RY6 | TQ2, 5 V | CF | One axis 20 to 25% wrong in one range, or ringing. [Which one](../Boards/CF-scan-drive/README.md#ranges) |
+| PC1 to PC6 | AQZ202, solid state | CF | One axis or both far too small in one range |
 | RY1 | TQ2 | CH, DH | Scan speed, picture invert |
 
 ## Resistors that run hot
@@ -88,7 +92,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | TD62308 | FH U1, U3, U5, U11 | 4 low-side drivers, 1.5 A, clamp diodes. TBD62308APG is the maker's successor, [fitted by Filipe](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md#why-the-fh-drivers-overheat-filipes-board) |
 | PA45 | CF U1, U2 | ±48 V, several A, same pins. Expensive. Test with the [swap test](../Boards/CF-scan-drive/README.md#the-power-amplifiers) first |
 | 2SK405 | CE TR1 to TR3 | N-channel MOSFET. Must conduct fully at about 4 V gate voltage *[I]* |
-| TA7272 | CE, CF | Dual power op amp |
+| TA7272 | CE, CF, FP | Dual power op amp |
 | HD6473388CP | CD, FH, BJ, FP, AT | Processor with the program inside. A replacement must be programmed with [the dump](../Firmware/README.md) |
 | 2SD718, 2SD381, 2SC4467 | AD, BH | Power transistors: same voltage, current, gain and case or better |
 | PST518 | FH, CD | Reset chip, about 4.2 V *[I]* |
@@ -96,7 +100,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | BNX002 | AF, FH, BJ | Filter block. In an emergency a wire can bridge it for a test *[I]* |
 | LDA100-24, LDA50-05, LDA10-05, LDA10-12, LDA150-24 | Supplies | Isolated supply of the same voltage and at least the same current |
 | GAL chips | CD, CH, AT, ES, NM, PRD | [How to copy](../Boards/GALs.md) |
-| XC17S40 U65 | NP | **No copy exists.** [Risk](../Boards/NP-image-memory/image-circuits.md#logic-chips-and-what-happens-if-they-are-lost) |
+| XC17S40 U29 and U65 | NP | **No copy exists.** [Risk](../Boards/NP-image-memory/image-circuits.md#logic-chips-and-what-happens-if-they-are-lost) |
 
 ## Mechanical and vacuum parts on the drawings
 

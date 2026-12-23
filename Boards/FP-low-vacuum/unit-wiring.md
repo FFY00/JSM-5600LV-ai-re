@@ -122,6 +122,26 @@ LV-box C1 sits directly across the VV3 coil. When VV3 opens, it charges through 
 | W10 | F±11 | A-4 to the coil of RY1 |
 | W11 | F±8, 8 pins | 8, 4 SL1 (FH12 6, 5). 6, 2 and 5, 1 are the two valves VV4 (FH12 10, 9) and VV2 (FH12 4, 3) |
 | W16, W17 | F±12, F±13 | VV2, VV4. 2 red, 1 black |
+| W5 | FP1 to the needle valve VV6 | 5 GN, 4 YW, 3 OE: potentiometer. 2 RD, 1 BN: motor |
+| W19 | F∓5 | VV3 |
+| W8, W18, W20 | Plug numbers unclear in print | Timer S2, valve VV5 (**mains**), and the RP2 run signal |
+| W15 | TM2 to TM3 on FP | Crossed out on sheet 57 |
+| W21 | | The loose fuse F2, 10 A, of revision D |
+
+**The colours inside the power box differ from the colours of cable W2.** VV3 is GY + and VT − in W2, but YW + and OE − inside the box. Follow the pin numbers. *[S: 57, 58]*
+
+## Unused sockets on the FP board
+
+| Socket | Pins |
+|---|---|
+| FP8, FP12 | 2 +5 V out, 1 0 V |
+| FP9 | 5 +5 V out, 3 input B, 2 input A, 1 0 V |
+| FP10 | B1 +5 V out, A1 0 V. A6 to B9 outputs OD7 to OD0, A10 to B13 inputs ID7 to ID0, A2 to B3 outputs OA3 to OA0, A4 to B5 outputs IA3 to IA0. In each group the order is A, B, next A, next B |
+| FP11, RS-232 | 8 CTS, 7 RTS, 6 DSR, 5 0 V, 4 DTR, 3 TXD, 2 RXD |
+
+*[S: 59, 60]* The firmware [does not use them](LV-V1.07/1-hardware.md#mcu-pins), so FP11 sends nothing.
+
+On FH, sheets 43 and 57 also show an option socket FH8: 4 +24 V out, 3 0 V, 2 +5 V out, 1 0 V. The FH board drawing (sheets 44 to 46) does not have it.
 
 ## Revisions
 

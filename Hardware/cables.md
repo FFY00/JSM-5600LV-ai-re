@@ -47,7 +47,7 @@ Pins are in the connector table of each board page.
 | CD9 | CH10 | 16-way flat | Scan generator |
 | NM1 | SCSI socket Q4 on the FIS panel, to the PC | 50-way | Everything between PC and microscope |
 | BJ2 | BH1 | 34-way flat | HT control |
-| FH4 | FK1 | 10 wires | Front panel switches |
+| FH4 | FK1. Sheet 45 calls it FJ1 and sheet 57 FH14 | 10 wires | Front panel switches |
 | NM3 | STATUS switch S1 on the FIS panel | 5 wires: 5 = 8, 4 = 4, 3 = 2, 2 = 1, 1 common | Read by FIS |
 
 More about RS485: [bus wiring](../Communication/inter-board-bus/1-wiring.md).

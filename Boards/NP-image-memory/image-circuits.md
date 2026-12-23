@@ -52,12 +52,14 @@ Two identical filter stages in series. The processor sets both with FIL0 and FIL
 | NP4 | 10 +5 V out, 8 X-ray dots in, 6 X-ray clock out, 1 0 V | ACU AT11 or external analyser |
 | NP5 | Video in, 75 Ω | DH12 |
 | NP6 | A1–A16 stored image data, A17 V blank, B13 ADC clock, B14 spare, B15 H blank, B16 V scan, B17 H scan, rest 0 V | Photo recorder |
-| NP7 | 10 +5 V out, 9 vertical clock, 8 H scan, 7 V scan, 6 H blank, 5 V blank, 4 ADC clock, 3 and 2 0 V | CH8 |
+| NP7 | 10 +5 V out, 9 vertical clock, 8 H scan, 7 V scan, 6 H blank, 5 V blank, 4 ADC clock, 3 and 2 0 V, 1 not connected on the board | CH8 |
 | NP8 | 3 +5 V, 2 0 V, 1 −5 V, analogue supply | A-14 |
 | NP11 | 64 pins: image data and memory addresses out, +5 V on A32 and B32 | Option |
 | NP13 | A1 V blank, A2 H blank, A3 V scan, A4 H scan, A5 330 ns clock, A6 picture clock, A7 from NP15 pin 3, B1–B8 0 V | Option |
 | NP14 | 3 and 2: vertical and horizontal blanking of the auto scan, 1 0 V | Option |
-| NP15 | 3 signal to NP13, 1 0 V | Option |
+| NP15 | 3 signal to NP13 pin A7 through R71 100 Ω, 1 0 V | Option |
+| Socket at U23, number blurred on sheet 50, probably NP12 *[I]* | The same signals and pins as NP14 | Option |
+| NM11 | 2 to 9 magnification code, bits 0 to 7. 1 0 V. Sheet 48 calls this socket NM3, a name that belongs to the STATUS switch *[S: 48, 50]* | Option |
 | NP16 | 5 +5 V out, 4 external clock in, 3 and 2 external signals in, 1 0 V, through U24 | Option |
 | NP17 | Copy of the NP5 video, before the filter | Option |
 | NP18 | Second video in, 75 Ω, chosen by RM_ON | Option |
@@ -74,6 +76,7 @@ Two identical filter stages in series. The processor sets both with FIL0 and FIL
 |---|---|---|---|
 | U32 | XCS40 | Loaded at each power-on from U65 | none |
 | U65 | XC17S40, serial memory | The program of U32 | **No. If it fails the board cannot be repaired without a second board** |
+| U29 | XC17S40, serial memory | The program of U19, the logic chip of the processor part | **No.** Without it [the whole FIS is dead](FIS-V3.14/1-hardware.md). [Save both chips while they work](GALs/README.md#save-u29-and-u65-while-they-work) |
 | U67 | XC95144XL | Drives the image memory. Keeps its own program | **No.** Could be read through NP32 if it is not locked *[I]* |
 | U61 | ADV478 | Video output. Colours set by the processor | not needed |
 
@@ -85,3 +88,5 @@ U19, the other XCS40, belongs to the [processor part](FIS-V3.14/1-hardware.md).
 - U61: sheet 54 connects TV_BLK to the pin named SYNC and TV_SYNC to the pin named BLANK. Probably two swapped names on the drawing. *[I]*
 - The socket at U70 uses only the first 2 KB of the font chip. The upper address lines are tied to 0 V. *[S: 55]*
 - Parts that age: C17, C18, C19, C140, C154, all 220 µF 10 V.
+- C2, 47 µF 25 V, sets the reset time of the processor together with R2. R2 was changed from 10 to 30.1 kΩ on 2000-08-11, which makes the delay three times longer, about 1.4 s for one time constant. *[S: 48, 49; C]* A dried-out C2 shortens it. *[I]*
+- C149, 22 µF 25 V, clears the bus and printer latches at power-on. C4 to C7, 4.7 µF 25 V, belong to the RS-232 chip. *[S: 49]*

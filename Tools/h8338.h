@@ -2,7 +2,8 @@
 
    CPU: H8/300 instruction set; daa and das are not implemented and count as bad opcodes.
    Peripherals, only as far as the JSM-5600 EVAC firmware needs them: TMR0/TMR1 compare A at
-   phi/1024, FRT compare A at phi/32, SCI0 transmit timing, A/D scan. No SCI receive, no SCI1,
+   phi/1024 (define TMR_FULL before including for compare A and B, all internal clocks and both
+   clear modes), FRT compare A at phi/32, SCI0 transmit timing, A/D scan. No SCI receive, no SCI1,
    no external interrupts, no watchdog. Cycle counts are approximate.
 
    The board file must define these, all static:
@@ -29,7 +30,7 @@ static void board_reset(void); static u8 board_read(u16 a,u8 v); static void boa
 typedef struct {double t; int kind,a,b;} Ev; Ev ev[NL]; int nev;
 static double now(void){return cyc/PHI;}
 static void lg(int k,int a,int b){ if(nev<NL){ev[nev].t=now();ev[nev].kind=k;ev[nev].a=a;ev[nev].b=b;nev++;} }
-static u16 ocra=0xffff; static u64 t0base,t1base,frbase,txdone,addone; static int t0run,t1run;
+static u16 ocra=0xffff; static u64 t0base,t1base,frbase,txdone,addone; static int t0run,t1run; static u8 tseen[2]; /* compare matches already flagged in this period */
 static u8 rd8(u16 a){
   if(a<0xFF88) return M[a];
   switch(a){
@@ -42,8 +43,8 @@ static void wr8(u16 a,u8 v){
   board_write(a,v);
   switch(a){
    case 0xFFC9: case 0xFFD1: case 0xFF91: v&=(M[a]&0xE0)|0x1f; break; /* flags clear only */
-   case 0xFFCC: t0base=cyc; break;
-   case 0xFFD4: t1base=cyc; break;
+   case 0xFFCC: t0base=cyc; tseen[0]=0; break;
+   case 0xFFD4: t1base=cyc; tseen[1]=0; break;
    case 0xFF94: if(!(M[0xFF97]&0x10))ocra=(ocra&0xff)|v<<8; break; /* OCRS selects OCRA/OCRB at the same address */
    case 0xFF95: if(!(M[0xFF97]&0x10))ocra=(ocra&0xff00)|v; break;
    case 0xFFDB: txdone=cyc+10240; break;
@@ -119,19 +120,32 @@ void emu_init(const u8*rom,int n){memset(M,0xff,0xC000);memcpy(M,rom,n>0xC000?0x
   M[0xFFC9]=0x10;M[0xFFD1]=0x10;M[0xFFDC]=0x84;M[0xFFD9]=0xff;M[0xFFCA]=M[0xFFCB]=0xff;
   nev=0;cyc=0;icount=0;bad=0;t0base=t1base=frbase=0;txdone=0;addone=0;I_=1;pc=M[0]<<8|M[1];
   board_reset();}
+#ifdef TMR_FULL /* t = address of TCR; assumes STCR = 0 */
+static void tmr(u16 t,u64*base){ static const int pre[8]={0,8,64,1024}; int p=pre[M[t]&7],clr=M[t]>>3&3; if(!p)return;
+  u64 n=(cyc-*base)/p; int a=M[t+2],b=M[t+3],top=clr==1?a:clr==2?b:255; if(t0run==0)t0run=1;
+  if(n>=(u64)a&&a<=top&&!(tseen[t==0xFFD0]&1)){M[t+1]|=0x40;tseen[t==0xFFD0]|=1;}
+  if(n>=(u64)b&&b<=top&&!(tseen[t==0xFFD0]&2)){M[t+1]|=0x80;tseen[t==0xFFD0]|=2;}
+  if(n>(u64)top){*base+=(u64)p*(top+1);tseen[t==0xFFD0]=0;} }
+#endif
 double emu_run(double secs){ u64 endc=cyc+(u64)(secs*PHI);
   while(cyc<endc&&!bad){
     if(!I_){ /* priority order by vector number */
       if((M[0xFF90]&8)&&(M[0xFF91]&8))irq(16);
       else if((M[0xFFC8]&0x40)&&(M[0xFFC9]&0x40))irq(19);
+      else if((M[0xFFC8]&0x80)&&(M[0xFFC9]&0x80))irq(20);
       else if((M[0xFFD0]&0x40)&&(M[0xFFD1]&0x40))irq(22);
+      else if((M[0xFFD0]&0x80)&&(M[0xFFD1]&0x80))irq(23);
       else if((M[0xFFDA]&0x80)&&cyc>=txdone)irq(29);
       else if((M[0xFFE8]&0xC0)==0xC0)irq(35);
     }
     board_step();
     cyc+=(u64)step()*speed;
+#ifdef TMR_FULL
+    tmr(0xFFC8,&t0base); tmr(0xFFD0,&t1base);
+#else
     if((M[0xFFC8]&7)==3){ t0run=1; if((cyc-t0base)/1024>M[0xFFCA]){M[0xFFC9]|=0x40;t0base+=1024*(M[0xFFCA]+1);} }
     if((M[0xFFD0]&7)==3){ if((cyc-t1base)/1024>M[0xFFD2]){M[0xFFD1]|=0x40;t1base+=1024*(M[0xFFD2]+1);} }
+#endif
     if((M[0xFF90]|M[0xFF96])!=0){ /* FRT phi/32, clear on OCRA */
       if(cyc-frbase>=32*(u64)(ocra+1)){M[0xFF91]|=8;frbase+=32*(u64)(ocra+1);} }
     if((M[0xFFE8]&0x20)&&cyc>=addone){ for(int i=0;i<4;i++)M[0xFFE0+2*i]=board_adc(i); M[0xFFE8]|=0x80;addone=cyc+122*3; }

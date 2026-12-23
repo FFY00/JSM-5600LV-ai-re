@@ -20,6 +20,7 @@
 | Chips | What they hold | Look here when | Documentation |
 |---|---|---|---|
 | U33, U34 | Where each scan line goes in image memory | The stored image is scrambled or stays empty | [U33](U33/README.md), [U34](U34/README.md) |
+| U35, U36 | Where each scan line goes in the live picture | The live picture is scrambled and the saved one is fine | [U35](U35/README.md), [U36](U36/README.md) |
 
 ## The terminus board
 

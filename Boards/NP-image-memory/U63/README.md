@@ -28,7 +28,7 @@ The newer board has two EPROM pairs on sheet 51 that do this kind of job:
 | U35, U36 | V0–V11 on A0–A11, MD0–MD2 on A12–A14 | DWALD D8–D15, D0–D7 | **U63, U64** |
 | U33, U34 | V0–V11 on A0–A11, PH MOD0–2 on A12–A14 | S8–S15, S0–S7 | U55, U81 |
 
-There, the outputs go only to a logic chip and never to the CPU bus, and the EPROMs are always enabled. *[S: 51]*
+Filipe's U35 and U36 have since been dumped: [they follow the same rule](../U35/README.md), with other first lines and three more banks. There, the outputs go only to a logic chip and never to the CPU bus, and the EPROMs are always enabled. *[S: 51]*
 
 ## Contents
 

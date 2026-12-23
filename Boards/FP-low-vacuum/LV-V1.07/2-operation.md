@@ -109,10 +109,27 @@ Tested against EVAC V2.01, because the V2.07 dump is incomplete.
 | HV requested while already in HV | EVAC sends 4404. This board believes it is in LV | E: `repeat_hv` |
 | EVAC is asked for its status (63FF) in the seconds between 4404 and the real change | EVAC answers 4402. This board is still idle at HT READY | E: `poll_midway` |
 | This board restarts alone while in LV | It waits for a 4404 that EVAC does not repeat by itself | F: EVAC V2.01 7146, 1722 |
+| Status question 63FF while VV2 is closed for the 1 Pa setting. The PC side asks it at every program start | EVAC answers 4404, and this board takes that as "VV2 is open". **Manual steps then no longer open VV2:** the needle moves, the pressure stays at the bottom. Starting an automatic pressure, releasing a lock (7103), venting, or HV and back all open it again | E: `lv_pair_fuzz.py` 1pa_manual, 1pa_auto |
 
-In every case the next 63FF to EVAC, or switching to HV and back, puts it right. *[F: EVAC V2.01 7164–7174; E: `repeat_lv`]*
+In every case but the last the next 63FF to EVAC, or switching to HV and back, puts it right. *[F: EVAC V2.01 7164–7174; E: `repeat_lv`]*
 
 The LV button on the panel cannot cause the first two, because EVAC always asks for the opposite of the present mode. A PC command can. *[F: EVAC V2.01 1404–1414, 6D7C–6DC0]*
+
+### How often the LV valves switch
+
+From the two programs running together. Times are simulated: pumping speed is assumed, the order and the number of openings come from the firmware.
+
+| Event | VV3 opens | VV2 opens | Then |
+|---|---|---|---|
+| Power-on (pump oil still hot) to HT READY in HV | 1 time, about 45 s | – | VV3 and VV2 off. FT1 and VV4 stay on |
+| HV to LV | 2 times, first for about 3 s | 1 time | **VV3 and VV2 stay on as long as LV lasts.** FT1 and VV4 off |
+| Regulating at any pressure, or a new target | – | – | Only the needle moves |
+| 1 Pa setting and back | – | 1 time | VV3 stays on |
+| Vent and pump again in LV | 2 times | 1 time | Both stay on |
+| Vent and pump again in HV | 1 time | – | |
+| LV to HV | 1 time, about 3 s | – | Both off |
+
+*[E: `lv_pair_fuzz.py` count_*, with EVAC V2.01]* **Switching is rare, so it is not what heats the FH drivers. In LV mode VV3 is on all the time, and a leaky capacitor C1 across it would load driver U5 just as long.** *[I]* The check of C1 is on the [EVAC hardware page](../../FH-vacuum/EVAC-V2.01/1-hardware.md).
 
 ## Automatic pressure control
 

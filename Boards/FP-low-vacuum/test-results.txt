@@ -333,3 +333,48 @@ Made by tools/lv_odd.py (this board alone) and tools/lv_bus.py (with FIS V3.14, 
 ######## RANDOM TESTS
 lv_fuzz.py 24 240: 3385 random messages and faults per version in 24 runs. No unknown instruction, no hang, no undefined state, both always obeyed again after 4404 and 6304.
 lv_rules.py 12000: the control rules of code-reference.md against both programs, 12000 random situations each. No difference.
+
+######## LV BOARD AND EVAC V2.01 TOGETHER (lv_pair_fuzz.py cases). Hot start; pumping speed is assumed
+== V1.04 count_change
+   power-on to HT READY         FT1 on 10.1 s, VV4 on 11.1 s, VV3 on 12.4 s, VV3 off 58.5 s
+   HV to LV                     VV4 off 3.0 s, FT1 off 6.6 s, VV3 on 7.8 s, VV3 off 11.2 s, VV3 on 15.6 s, VV2 on 15.7 s
+   LV to HV                     VV2 off 3.3 s, VV3 off 3.4 s, FT1 on 5.6 s, VV4 on 6.6 s, VV3 on 7.9 s, VV3 off 11.0 s
+== V1.04 count_regulate
+   30 Pa, 150 s                 no switching
+   100 Pa, 100 s                no switching
+   1 Pa, after 20 s 30 Pa       VV2 off 0.2 s, VV2 on 20.5 s
+== V1.04 count_vent_lv
+   vent and pump in LV          VV2 off 1.7 s, VV3 off 1.8 s, VV4 on 5.0 s, VV4 off 92.3 s, VV3 on 96.6 s, VV3 off 142.9 s, VV3 on 147.2 s, VV2 on 147.3 s
+== V1.04 count_vent_hv
+   vent and pump in HV          VV3 on 95.5 s, VV3 off 141.4 s
+== V1.04 1pa_manual
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 6 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 5 Pa
+   manual position 60           VV2 closed, LV board believes open, needle 60, 1 Pa
+== V1.04 1pa_auto
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 6 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 5 Pa
+   automatic 30 Pa              VV2 open, LV board believes open, needle 32, 31 Pa
+== V1.07 count_change
+   power-on to HT READY         FT1 on 10.1 s, VV4 on 11.1 s, VV3 on 12.4 s, VV3 off 58.5 s
+   HV to LV                     VV4 off 3.0 s, FT1 off 6.6 s, VV3 on 7.8 s, VV3 off 11.1 s, VV3 on 15.4 s, VV2 on 15.5 s
+   LV to HV                     VV2 off 2.8 s, VV3 off 2.9 s, FT1 on 5.1 s, VV4 on 6.1 s, VV3 on 7.4 s, VV3 off 10.5 s
+== V1.07 count_regulate
+   30 Pa, 150 s                 no switching
+   100 Pa, 100 s                no switching
+   1 Pa, after 20 s 30 Pa       VV2 off 0.2 s, VV2 on 20.5 s
+== V1.07 count_vent_lv
+   vent and pump in LV          VV2 off 1.7 s, VV3 off 1.8 s, VV4 on 5.0 s, VV4 off 91.3 s, VV3 on 95.7 s, VV3 off 142.1 s, VV3 on 146.5 s, VV2 on 146.7 s
+== V1.07 count_vent_hv
+   vent and pump in HV          VV3 on 96.0 s, VV3 off 141.9 s
+== V1.07 1pa_manual
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 2 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 2 Pa
+   manual position 60           VV2 closed, LV board believes open, needle 60, 1 Pa
+== V1.07 1pa_auto
+   1 Pa                         VV2 closed, LV board believes closed, needle 10, 2 Pa
+   status question 63FF         VV2 closed, LV board believes open, needle 10, 2 Pa
+   automatic 30 Pa              VV2 open, LV board believes open, needle 32, 31 Pa
+
+######## RANDOM ORDERS, LV BOARD AND EVAC V2.01 (lv_pair_fuzz.py)
+42 rounds per version. Once EVAC was at HT READY and had been asked for its status (63FF), LV mode always agreed. The only difference left was the VV2 one of 1pa_manual. No hang, no unknown instruction.

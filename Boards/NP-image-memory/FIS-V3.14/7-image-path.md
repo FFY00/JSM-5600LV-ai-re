@@ -59,7 +59,9 @@ E8 00 00 AH AM AL 00 LH LL 00
 | 7, 8 | Number of bytes. **0000 = 65,536** |
 | 1, 2, 6, 9 | Ignored |
 
-- **Any address and any length up to 64 KB work,** also odd ones and blocks across a 64 KB or 256 KB border. JEOL's software uses only full 64 KB blocks. *[E: `image_addresses`]*
+- **Use even addresses and even lengths.** The board moves 16 bits at a time, and NEC says that a transfer from an odd address starts one byte too early. So the picture would probably be shifted by one pixel. The emulator does not show this. *[N: [data book](../../../Research/fis-and-imaging.md#scsi-speed); I]*
+- Otherwise any address and any length up to 64 KB work, also across a 64 KB or 256 KB border. JEOL's software uses only full 64 KB blocks. *[E: `image_addresses`]*
+- **Expect at least 17 ms for 64 KB,** about 0.35 s for a 1280 × 960 picture. That is the limit of the processor's transfer unit. The real speed was not measured. *[C]*
 - So you can read a small part for focusing. A line starts at `row × width`.
 - **During E8 the memory is frozen for a moment**, then it returns to what it was: frozen stays frozen, running runs on. *[E]* A running picture can therefore be read without a freeze, but its parts come from different frames.
 - **After EA the memory stays frozen** until `C2 01 00 00 00 00`. *[E: `image_addresses`]*

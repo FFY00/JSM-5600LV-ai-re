@@ -1148,15 +1148,15 @@ P:F822 v50_dma_count # length - 1
 P:F824 v50_dma_address # low 16 bits
 P:F826 v50_dma_address_high
 P:F828 v50_dma_control
-P:F82A v50_dma_mode # 5 into memory, 9 out of memory
+P:F82A v50_dma_mode # 5 into memory, 9 out of memory: 16 bits at a time, as long as the SCSI chip asks
 P:F82F v50_dma_mask # E = only channel 0
 P:FFE9 v50h_baud_divider # 40
 P:FFED v50h_register # 0
 P:FFF0 v50_timer_clock # TCKS, 0 = all from the external clock input
-P:FFF2 v50_refresh # RFC
-P:FFF4 v50_wait_memory # WMB
-P:FFF5 v50_wait_1 # WCY1
-P:FFF6 v50_wait_2 # WCY2
+P:FFF2 v50_refresh # RFC, 92 = every 15.5 µs
+P:FFF4 v50_wait_memory # WMB, 73 = low 512 KB, middle 80000-DFFFF, high 128 KB
+P:FFF5 v50_wait_1 # WCY1, 44 = one wait for ports and middle memory, none for the rest
+P:FFF6 v50_wait_2 # WCY2, 04 = one wait for DMA, none for refresh
 P:FFF7 v50h_control # SCTL
 P:FFF8 v50_serial_at # 10: serial port at F810
 P:FFF9 v50_timer_at # 08: timers at F808

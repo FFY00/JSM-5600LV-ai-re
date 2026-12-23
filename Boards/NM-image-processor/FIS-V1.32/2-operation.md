@@ -135,13 +135,16 @@ Later versions of that project take the data out of FA and send it as if it were
 
 ### Real times
 
-| Step | Real, V1.21 | Emulator, V1.32 |
-|---|---|---|
-| `E0`, 64 KB to FIS | 70 ms, always | not modelled |
-| `C2 00` with mode 1, which erases the memory | 150 ms | 283 ms |
-| `D0`, 512 bytes | about 3 ms | |
+| Step | Real, V1.21 | Calculated, V1.32 | Emulator, V1.32 |
+|---|---|---|---|
+| `E0`, 64 KB to FIS | 70 ms, always | 0.8 ms and the transfer | transfer not modelled |
+| `C2 00` with mode 1, which erases the memory | 150 ms | **152 ms** | 283 ms |
+| `C2 00` with mode 4 | | 380 ms | 706 ms |
+| `D0`, 512 bytes | about 3 ms | 1.9 ms and the transfer | 1.8 ms |
+| First command after power-on | | 289 ms | 800 ms |
+| One instruction of ordinary code | | 0.83 µs on average | 1 µs |
 
-- **The real SCSI connection carries about 0.9 MB/s to FIS,** or a little more, because the time includes the Linux program. A 1280 × 960 picture should take about 1.3 s to read. *[calculated; reading was not recorded]*
-- **Filling memory is about twice as fast as in the emulator.** Nearly all of the 150 ms goes into erasing 262,144 words, so one word takes about 0.57 µs. The emulator counts 1 µs. *[calculated; F: F6ACC, F6ADE, F6AF0, F6B02]*
-- **This says nothing about ordinary program code.** How far its times in the emulator differ from the real ones is not known.
+- **The calculated times count the clocks of every instruction** from NEC's tables, with the wait states and the memory refresh that this program sets, at 9.83 MHz. The one time that can be compared agrees within 2%. *[C: [clocks.py](tools/clocks.py); [sources](../../../Research/fis-and-imaging.md#the-v50-processor)]* They are lower limits.
+- **So the emulator is about right for ordinary code, and about half as fast as the real board when it fills memory.**
+- **The real SCSI connection carries about 0.9 MB/s to FIS,** or a little more, because the time includes the Linux program. A 1280 × 960 picture should take about 1.3 s to read. *[C; reading was not recorded]* The limit is the processor, which moves [one byte at a time](../../../Research/fis-and-imaging.md#scsi-speed). *[I]*
 - More from the same recording: [start-up list and times](../../../Communication/pc-to-hardware/6-real-recording.md).

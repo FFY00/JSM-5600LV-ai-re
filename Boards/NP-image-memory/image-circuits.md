@@ -88,7 +88,7 @@ Two filter stages in series, U84 and U48, with the same corner frequency but dif
 |---|---|---|---|
 | U32 | XCS40 | Loaded at each power-on from U65 | none |
 | U65 | XC17S40, serial memory | The program of U32 | **No. If it fails the board cannot be repaired without a second board** |
-| U29 | XC17S40, serial memory | The program of U19, the logic chip of the processor part | **No.** Without it [the whole FIS is dead](FIS-V3.14/1-hardware.md). [Save both chips while they work](GALs/README.md#save-u29-and-u65-while-they-work) |
+| U29 | XC17S40, serial memory | The program of U19, the logic chip of the processor part | **No.** Without it [the whole FIS is dead](FIS-V3.14/1-hardware.md). [Read both chips while they work](U29-U65/README.md) |
 | U67 | XC95144XL | Only a level converter between the 5 V logic and the 3.3 V image memory. Keeps its own program | No, but [it could be written again from the drawing](GALs/README.md#u67-could-be-written-again-from-the-drawing) *[I]* |
 | U61 | ADV478 | Video output. Colours set by the processor | not needed |
 

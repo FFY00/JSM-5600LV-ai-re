@@ -23,6 +23,7 @@ Each topic has one page. Add your row when you add a page.
 | [Accessories and electron detectors](accessories-and-detectors.md) | Photomultiplier and scintillator replacement, external scan, EDS, lithography, JEOL options |
 | [Motor stage](motor-stage.md) | Deben's stage controller, its sister product Sprite, motors and encoders, spare chips, dangerous drivers |
 | [Logic, memory and converter chips](logic-chips.md) | How long GALs and EPROMs last, how to copy NP U29, U65 and U67, replacements, video and D/A chips |
+| [FIS and imaging](fis-and-imaging.md) | Real speed of the V50, SCSI speed, reading and checking U29 and U65, open image capture devices |
 | [Low vacuum](low-vacuum.md) | Using LV, JEOL's description, data sheets of board FP and the power box, pump G-100D |
 | [Searches without a result](not-found.md) | What was looked for and not found, so that nobody repeats it |
 

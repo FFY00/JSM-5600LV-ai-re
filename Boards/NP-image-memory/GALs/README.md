@@ -301,12 +301,12 @@ On sheet 55 every input of U67 has a partner with the same name and `OUT`: 13 ad
 
 - They are the start-up memories of U19 and U32. **Without a copy, a failure of either one means a new NP board.**
 - They were promised to last 20 years and are older than that. Neither they nor the logic chips are made any more.
-- **They are 8-pin chips, apparently in sockets.** *[P]* An ordinary programmer such as the TL866II Plus, T48 or T56 cannot read them. Elnec programmers and one free design can.
+- **They are 8-pin chips, apparently in sockets.** *[P]* **[Read them with an Arduino](../U29-U65/README.md).** An ordinary programmer such as the TL866II Plus, T48 or T56 cannot.
 - **They can also be recorded in the machine,** with a logic analyser on pin rows NP30 (U29) and NP31 (U65). Every power-on sends the whole contents over them. *[S: 50, 51; I]*
 - With a copy, an AT17LV010, which is still made, should be able to replace either one. *[I]*
 - U67 is read through connector NP32 (JTAG), if it is not protected. *[S: 55]*
 
-**Pins, settings and how to check a copy:** [Copying U29, U65 and U67](../../../Research/logic-chips.md#copying-u29-u65-and-u67).
+**A program tells whether a copy is right to the last bit:** [check_copy.py](../U29-U65/README.md#is-the-copy-good). Pins and settings: [Copying U29, U65 and U67](../../../Research/logic-chips.md#copying-u29-u65-and-u67).
 
 **What carries over:** the picture formats, the scan times, the TV standard and the order of the memory signals. The frame counts do not: Filipe's [line tables](../U33/README.md) start at half the line numbers.
 

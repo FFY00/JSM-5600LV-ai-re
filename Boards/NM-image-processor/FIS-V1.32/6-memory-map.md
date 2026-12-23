@@ -467,15 +467,15 @@ Each has 4 bytes: new mark, number, value (low byte first). What they mean: [reg
 | F824 | v50_dma_address low 16 bits | dma_setup, dma_setup_2 |
 | F826 | v50_dma_address_high  | dma_setup, dma_setup_2 |
 | F828 | v50_dma_control  | scsi_init |
-| F82A | v50_dma_mode 5 into memory, 9 out of memory | dma_setup, dma_setup_2 |
+| F82A | v50_dma_mode 44 into memory, 48 out of memory: one byte at a time | dma_setup, dma_setup_2 |
 | F82F | v50_dma_mask E = only channel 0 | dma_setup, dma_setup_2 |
 | FFE9 | v50h_baud_divider 40 | bus_init, serial_init |
 | FFED | v50h_register 0 | cpu_init |
 | FFF0 | v50_timer_clock TCKS, 0 = all from the external clock input | cpu_init, cpu_init_unused |
-| FFF2 | v50_refresh RFC | cpu_init, cpu_init_unused |
-| FFF4 | v50_wait_memory WMB | cpu_init, cpu_init_unused |
-| FFF5 | v50_wait_1 WCY1 | cpu_init, cpu_init_unused |
-| FFF6 | v50_wait_2 WCY2 | cpu_init |
+| FFF2 | v50_refresh RFC, 92 = every 15.5 µs | cpu_init, cpu_init_unused |
+| FFF4 | v50_wait_memory WMB, 73 = low 512 KB, middle 80000-DFFFF, high 128 KB | cpu_init, cpu_init_unused |
+| FFF5 | v50_wait_1 WCY1, 44 = one wait for ports and middle memory, none for the rest | cpu_init, cpu_init_unused |
+| FFF6 | v50_wait_2 WCY2, 04 = one wait for DMA, none for refresh | cpu_init |
 | FFF7 | v50h_control SCTL | cpu_init, cpu_init_unused |
 | FFF8 | v50_serial_at 10: serial port at F810 | cpu_init, cpu_init_unused |
 | FFF9 | v50_timer_at 08: timers at F808 | cpu_init, cpu_init_unused |

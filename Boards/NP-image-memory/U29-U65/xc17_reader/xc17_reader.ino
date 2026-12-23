@@ -1,0 +1,55 @@
+/* Read an XC17S40 (U29, U65 on JEOL board NP PP02183-1) with a 5 V Arduino, for example an Uno.
+ *
+ * It only reads. The chip needs 5 V, two fixed levels and a clock. Nothing here can program it.
+ * Wiring, with everything switched off:
+ *   chip 1 DATA     - Arduino 2        chip 5 GND      - GND
+ *   chip 2 CLK      - Arduino 3        chip 6          - leave open
+ *   chip 3 OE/RESET - Arduino 4        chip 7 VPP, 8 VCC - both to 5 V, with 100 nF to GND
+ *   chip 4 CE       - Arduino 5
+ * Use a 5 V board only. A 3.3 V board would be damaged by the 5 V on DATA.
+ *
+ * Serial monitor or terminal at 115200. Send one letter:
+ *   r   read. OE/RESET is held high, as on the NP board
+ *   R   read with OE/RESET held low, for a chip set the other way round
+ * Save what comes out as a text file and check it with check_copy.py.
+ * Timing: XC17S00 data sheet DS030, 5 V types. Everything here is far slower than required.
+ */
+const byte DATA = 2, CLK = 3, OE = 4, CE = 5;
+const unsigned long BYTES = 65536;   // the whole chip. The contents end after 41,164 bytes
+
+void readChip(byte enabled) {
+  digitalWrite(CE, HIGH); digitalWrite(CLK, LOW);
+  digitalWrite(OE, !enabled); delay(1);      // address counter to 0
+  digitalWrite(CE, LOW); delay(1);
+  digitalWrite(OE, enabled); delay(1);       // the first bit is on DATA now
+  uint16_t sum = 0;
+  Serial.println(F("BEGIN"));
+  for (unsigned long n = 0; n < BYTES; n++) {
+    byte b = 0;
+    for (byte i = 0; i < 8; i++) {
+      b = b << 1 | digitalRead(DATA);        // first bit = highest bit
+      digitalWrite(CLK, HIGH); delayMicroseconds(2);
+      digitalWrite(CLK, LOW); delayMicroseconds(2);
+    }
+    sum += b;
+    if (b < 16) Serial.print('0');
+    Serial.print(b, HEX);
+    if (n % 32 == 31) Serial.println();
+  }
+  Serial.print(F("END ")); Serial.println(sum, HEX);
+  digitalWrite(CE, HIGH);
+}
+
+void setup() {
+  digitalWrite(CE, HIGH);
+  pinMode(CE, OUTPUT); pinMode(OE, OUTPUT); pinMode(CLK, OUTPUT);
+  pinMode(DATA, INPUT_PULLUP);               // a chip that is not enabled reads as FF
+  Serial.begin(115200);
+  Serial.println(F("XC17S40 reader. r = read, R = read with the other reset polarity"));
+}
+
+void loop() {
+  int c = Serial.read();
+  if (c == 'r') readChip(HIGH);
+  if (c == 'R') readChip(LOW);
+}

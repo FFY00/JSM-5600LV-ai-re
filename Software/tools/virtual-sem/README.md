@@ -23,6 +23,8 @@ virtual_sem.py                            answers like FIS V3.14, with simple mo
 
 `fp3d32.dll` stands in for the library of the video card. Its functions do nothing, so the live picture stays empty. Frozen pictures come over SCSI and work.
 
+To connect a different simulator, see [interface](interface.md).
+
 ## Start
 
 Needs Wine with 32-bit support, clang, lld and Python 3. The JEOL files are not included. Use your own disc.
@@ -54,6 +56,7 @@ Type into the first terminal while it runs. Each line is a message from a board,
 | `send EVAC 6401` | Cooling water fault |
 | `send EVAC 64B7` | Fault 37 of EVAC. JEOL's window shows it as **183** |
 | `send EVAC 6303`, `send EVAC 6304` | Vacuum not ready, ready |
+| `send EVAC 73FF`, `send EVAC 75FF` **before** JEOL's software starts | The accessory unit reports probe current detector, external scan. Their menus become active. Later they stay grey |
 | `send HT 61FF` | Filament burnt out |
 | `send HT 62C5` with HT on | Load current 153 µA. The software switches HT off |
 | `regs` | Shows all values that are not 0 |

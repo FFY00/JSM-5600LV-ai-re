@@ -6,7 +6,7 @@ What the files show about installing 5.26 and 4.04 on a new, old or virtual comp
 
 | You want | What works |
 |---|---|
-| **The microscope running with the least risk** | A PC of its time with Windows XP, 98 or NT 4, an Adaptec SCSI card and the FlashPoint capture card. Keep the old PC, and make an image of its disk first |
+| **The microscope running with the least risk** | A PC of its time with Windows 98 or NT 4, or XP if the capture card is a [3Dx](#which-windows-for-which-capture-card), an Adaptec SCSI card and the FlashPoint capture card. Keep the old PC, and make an image of its disk first |
 | To look at the software or train | Any Linux PC with the [simulated microscope](../tools/virtual-sem/README.md) |
 | To open old pictures and reports | Any computer: pictures are normal bitmaps, [dpread.py](8-file-formats.md#reports-dp1-to-dp5) opens reports |
 | The microscope on a new computer | Not solved. The things that stand in the way are below |
@@ -29,11 +29,24 @@ What the files show about installing 5.26 and 4.04 on a new, old or virtual comp
 | Obstacle | Why | Way around |
 |---|---|---|
 | **ASPI** | `SEM32.DLL` and `SEMMGR32.EXE` talk to the SCSI card only through `wnaspi32.dll`. New Windows has none | A replacement `wnaspi32.dll`. Ours sends every command over the network to a [simulator](../tools/virtual-sem/interface.md). The same file could talk to a program on a Linux PC that passes the commands on to a real SCSI card *[I, not built]* |
-| **The capture card** | A PCI card with drivers up to Windows 2000 and XP | The program also runs without it, after a message about `fp3d32.dll`. **Then there is no live picture,** but frozen pictures arrive over SCSI. The live picture is a separate [video signal](../../Communication/pc-to-hardware/1-links.md#live-picture) that other equipment may show *[I]* |
+| **The capture card** | A video card with [drivers for old Windows only](#which-windows-for-which-capture-card) | The program also runs without it, after a message about `fp3d32.dll`. **Then there is no live picture,** but frozen pictures arrive over SCSI. The live picture is a separate [video signal](../../Communication/pc-to-hardware/1-links.md#live-picture) that other equipment may show *[I]* |
 | **`SendKeys`** | Three windows of 5.26 press the Tab key by program: new recipe, delete recipe, new user. *[5E528C, 5E2DE5, 5DF48A]* Where Windows forbids it, the program stops with "Run-time error '70': Permission denied". Seen in Wine. Visual Basic 6 is known for the same fault on Windows Vista and later *[I, not tried]* | Do not open these windows. Recipes can be written in a [text editor](8-file-formats.md#user-files-and-recipes), executing them works. In a **copy** of `Jsm5000.exe`, replacing the three calls `FF 15 EC 10 40 00` by `83 C4 08 90 90 90` removes the fault *[E: Wine]* |
 | **The installer** | `Setup.exe` is a 16-bit program. 64-bit Windows cannot start those | The programs themselves are 32-bit. Copy the files: [install.sh](../tools/virtual-sem/install.sh) shows which file goes where |
 
 A virtual machine helps only with the installer. It must also get direct use of the SCSI card and the capture card. *[I]*
+
+### Which Windows for which capture card
+
+**The older card limits the choice of Windows.** The disc has these drivers in `VideoCapture`: *[folders and readme files on the disc]*
+
+| Card | Models | Windows 95, 98 | NT 4 | 2000 | XP |
+|---|---|---|---|---|---|
+| **FlashPoint 3D**, in Filipe's PC in 2002 | 3252, 3255 | Yes | Yes | **None on the disc** | **None on the disc** |
+| FlashPoint 3Dx | 3282 | Yes | Yes | Yes | Yes, by the maker's readme |
+
+- **Look at the card before you install Windows.** Without the right driver there is no live picture. The PCI number tells which one it is: `5333:8A20` or `8A21` is the 3D, `5333:8C12` the 3Dx. *[driver files]*
+- The card is also the graphics card of the PC. The maker says: display driver first, then the FlashPoint setup, on every Windows up to NT 4. The 3Dx setup installs both on 2000 and XP.
+- Install the capture card before the JEOL software. *[I]*
 
 ## Installing by hand
 

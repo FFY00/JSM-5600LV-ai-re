@@ -2,6 +2,8 @@
 
 What the 13 close-ups of Filipe's boards show, and how the files were renamed. The pictures are in `Documentation/Board Close-ups (FFY00)`. They are not in this repository. Only small crops are.
 
+All readable parts with their date codes are in [sem-ffy00-parts.md](sem-ffy00-parts.md), and what they say about the machine's past in [sem-ffy00-history.md](sem-ffy00-history.md).
+
 **Clear** means legible in the picture. **Guess** means it only looks that way.
 
 ## Boards
@@ -14,15 +16,15 @@ What the 13 close-ups of Filipe's boards show, and how the files were renamed. T
 | CD, electron optics | PP02161-2 | Same | 19–23 |
 | **NP, image and FIS CPU** | **PP02183-1** | **Different. Terminus has NP PP02182-3 plus a separate NM board** | 48–56, this board |
 | CH, scan generator | PP02134-3A (sticker) | PP02134-3, with older logic chips | 35–38 |
-| **CE, lens** | **PP02132-2** | No terminus photo | 28–31 |
-| CF, scan drive | PP02133-4 | No terminus photo | |
-| DH, video | PP02143-4. A cable covers part of it, so the middle digits are a guess | No terminus photo | |
-| EF, motor stage | PP02146-2, made by Deben | No terminus photo | 76–77 |
-| EH, motor stage Z | PP02147-1, made by Deben, "Mod 28/1/99" | No terminus photo | 76–77 |
+| **CE, lens** | **PP02132-2** | Same, seen in terminus' overview | 28–31 |
+| CF, scan drive | PP02133-4 | Looks the same in terminus' overview, number hidden | |
+| DH, video | PP02143-4. A cable covers part of it, so the middle digits are a guess | Looks the same in terminus' overview, number hidden | |
+| EF, motor stage | PP02146-2, made by Deben | Terminus has none | 76–77 |
+| EH, motor stage Z | PP02147-1, made by Deben, "Mod 28/1/99" | Terminus has none | 76–77 |
 
 ![Number on the CE board](sem-ffy00-photos/ce-number.jpg)
 
-Every JEOL board has a sticker "85-3". Its meaning is unknown.
+The JEOL boards have a sticker "85-3", except FP, where none is visible. **It is probably a number for this one machine:** terminus' boards and power unit are stamped "55 2" or "55-2" in the same way. *[inferred]*
 
 ## There is no NM board
 
@@ -78,10 +80,44 @@ All clear in the pictures.
 ![R53 with a brown spot](sem-ffy00-photos/fh-r53.jpg)
 ![U18, U20 and TR21 leaning together](sem-ffy00-photos/fh-u18-u20-tr21.jpg)
 
-None of this proves why the machine did not pump down. The repair could be older or newer than the 2022 video.
+None of this proves why the machine did not pump down.
+
+### The valve drivers were replaced after the video
+
+In the video of 2022-12-11, U1, U3 and U5 are soldered straight to the board. There is no residue beside U1, and the resistors below them have white tops. In the photo of 2026 all three sit in sockets, and their code 3153 reads as week 15 of 2023.
+
+![Top: 2022, soldered drivers. Bottom: 2026, sockets](sem-ffy00-photos/fh-drivers-2022-2026.jpg)
+
+**Three of the 2.2 Ω resistors have browned since then:** R2 (valve V8), R5 (V5) and R9 (V1). R13 (V2) is faintly brown. These carry the valve current *[sheet 45]*. The browning could come from an overload or from the soldering.
+
+**Before the next pump-down**, with the power off and the valve plugs out, measure:
+
+| What | Expect |
+|---|---|
+| R2, R5, R9, R13 | 2.2 Ω |
+| The coils of V8, V5, V1 and V2 | None shorted. Compare them with each other |
+| R53 | 82 Ω |
+
+A shorted coil would explain both the dead drivers and the brown resistors, and would kill the new drivers too. *[inferred]*
+
+## Trimmers as they stood on 2026-12-23
+
+**Compare with this before and after touching any trimmer.** A cross slot looks the same after a quarter turn, so also mark the trimmer with a pen first.
+
+![All trimmers on the photographed boards](sem-ffy00-photos/trimmers.jpg)
+
+- FH VR1 and VR2 look the same in the 2022 video, so they were probably not turned during the repair.
+- The names of BJ VR2 and CF VR3 are partly hidden and come from their position.
+- The value is printed below the screw: 101 is 100 Ω, 102 is 1 kΩ, 202 is 2 kΩ, 502 is 5 kΩ, 103 is 10 kΩ, 203 is 20 kΩ.
 
 ## Other boards
 
+- **Three ground wires to BJ and CE are missing.** See [the machine page](sem-ffy00.md#three-ground-wires-are-missing).
+- **The loose 3-pin plug beside CE2 is normal.** Terminus' machine has the same unused plug and white coupler.
+- **MAIN POWER has no key switch.** The front panel shows an empty hole where the switch belongs. It was probably taken out for the work.
+- **Every program chip on NP and the CD chips U22 and U23 have a new label on top of an older one**, so their contents were updated at least once.
+- **C176 to C179 on NP** are leaded capacitors added by hand. Probably by JEOL.
+- **Other cables:** CD6, CD7, CD11, CD12, CF9, NP5, NM7 and those of CE are plugged in. Shield wires with red lugs are screwed down wherever the end is visible.
 - **FP, BJ, CD, CE, CF, DH:** no burnt parts or leaking capacitors in the visible areas. Fuses F1, F2 and F4 on CF look intact. F3 is partly covered.
 - **CD12 has a cable.** That is the input of the Z sensor.
 - **CH:** S1 is all OFF, as it should be. Two resistors stand upright, in series, in the place of R71, where terminus has one flat resistor. That fits R71 with R102 added, from drawing revision I (2000-08-11, sheet 36). The [EMP change](Boards/CD-electron-optics/EOS-V1.34/1-hardware.md#scan-generator-board-ch-group-3-pk02134-sheets-3538) is older than that, so the board almost certainly has it too. The colours of R74 and R75 fit this. R97 itself is not visible.

@@ -1,0 +1,184 @@
+# What the manuals say
+
+Facts from the JSM-5600LV instruction manual (1999) that matter for repair and use. Page numbers are the printed ones. Where another book differs, that is said. **Nothing here was measured on a microscope of ours.**
+
+## Agrees or disagrees with our findings
+
+| Point | Manual | Our finding | Result |
+|---|---|---|---|
+| Valves V1 to V8, VV1 to VV6 in each state | Table on 2-13 | [EVAC firmware](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) | Agree |
+| Warm-up | About 20 minutes | Set by the diffusion pump temperature | Agree |
+| VENT and EVAC lamps both flash | Rotary pump failure, 3-6 | Same in the firmware | Agree |
+| Pressure search gives up | After 5 minutes | 315 s in the [LV firmware](../Boards/FP-low-vacuum/LV-V1.07/2-operation.md) | Agree |
+| **Fuses F2, F3, F7, F9** | 10, 8, 8 and 3 A, 5-17 | Drawing PK02100 says 8, 10, 3 and 2 A | **Disagree, not settled.** In terminus' photo the panel shows only the names F7 to F9, no values. Read the value on the fuse that is in the machine, and do not fit a larger one than the lower of the two until this is settled |
+| Resolution in low vacuum | 5.0 nm | Brochure says 4.5 nm | Disagree, no effect on repair |
+| Lowest pressure in low vacuum | 10 to 270 Pa adjustable, and a fixed 1 Pa mode | Brochure says 1 to 270 Pa | Same thing, worded differently |
+
+F4 (3 A) and F8 (5 A) are the same in both.
+
+## Starting and stopping
+
+1. Cooling water on, 1.5 to 2.0 l/min.
+2. Breaker on.
+3. Key to START, then let go. It returns to ON. *[3-2]*
+4. Wait about 10 s, then start the PC.
+5. The state goes from Wait to HT Ready in about 20 minutes.
+
+| State on the screen | Meaning |
+|---|---|
+| Wait | Diffusion pump oil is heating |
+| Vent | Chamber and column are being filled with air |
+| Pre Evac | Rough pumping |
+| Evac | Fine pumping |
+| HT Ready | High voltage may be switched on |
+
+**Stopping:** close the program, shut down the PC, key to OFF, breaker off, **wait 15 minutes, then close the water**. *[3-3]*
+
+**In a very cold room** the rotary pump can draw too much current and its protector stops it. *[3-2]* The motor is hot right after that. *[3-6]*
+
+**After a water failure** let the water run for 5 minutes before starting again. *[3-5]*
+
+## Alarms
+
+| Message | What the manual says |
+|---|---|
+| DP HEATER FAULT | Call JEOL. The heater test is below |
+| COOLING WATER FAILURE | Check the water, run it for 5 minutes, restart |
+| RP FAULT | Call JEOL. Both lamps flash. Thermal protector or fuse |
+| VALVE CONTROL FAILURE | The automatic pressure search did not finish in 5 minutes |
+
+What they really mean inside is on the [vacuum](../Boards/FH-vacuum/README.md), [low vacuum](../Boards/FP-low-vacuum/README.md) and [PC message](../Software/5.26/3-messages-and-troubleshooting.md) pages.
+
+**Causes the manual gives for slow or no pump-down:** loose parts, wet or gassing specimen, twisted or dirty O-rings, torn O-rings, a freshly cleaned Wehnelt, too little or old pump oil, broken diffusion pump heater or blown fuse. *[3-117]*
+
+## Pump-down
+
+Which valves are open. *[2-13]*
+
+| State | High vacuum | Low vacuum |
+|---|---|---|
+| Pumping the diffusion pump (DP BACK) | V1, V5, VV1, VV4 | Same |
+| Rough pumping (PRE EVAC) | V2, V3, V5, VV1, VV3, VV4 | V2, V3, V5, VV3 |
+| Fine pumping (EVAC) | V1, V4, V5, V7, VV1, VV4 | V1, V4, V5, V7, VV2, VV3 |
+| 1 Pa mode | | Same as above without VV2 |
+| Venting | V1, V2, V5, V6, VV1, VV4 | Same |
+| LOCK | V5 | V5 |
+| Switched off | V8, VV5 | V8, VV5 |
+
+- V8 and VV5 are open without power, so **their lamp on means closed**.
+- V7 drives V4, and VV4 drives VV1. V4 and VV1 are the large piston valves.
+- VV6 is the needle valve. It is drawn as free in every state.
+- The plain JSM-5600 has V1 to V8 only.
+
+The flow chart gives the same order with times and limits:
+
+| Step | Wait for |
+|---|---|
+| LOCK, V5 open | 10 s |
+| VV4 and VV1 open | 8 s, then V1 opens |
+| DP BACK | Diffusion pump at 60 °C or more |
+| V1 closes. Rough pumping if the chamber is above 26 Pa | 26 Pa or less |
+| V7 and V4 open | 8 s, then V1 opens |
+| Fine pumping | 0.013 Pa or less, then 10 s more, then HT Ready |
+
+The chart is a general JEOL one. It names no model.
+
+## Speed and limits
+
+| Item | JSM-5600LV | JSM-5600 |
+|---|---|---|
+| Time from air to ready | 1 min 40 s, low vacuum 1 min 30 s | About 2.5 min |
+| Rotary pumps | Two, 100 l/min each | One |
+| Diffusion pump | 420 l/s | |
+| Power | 100 V ±10 %, 3.0 kVA | 2.5 kVA |
+| Weight, all parts | 536 kg | 483 kg |
+
+| Supply | Needed |
+|---|---|
+| Ground | 100 Ω or less |
+| Water | 2 l/min, 0.05 to 0.2 MPa, 15 to 25 °C. Tap 14 mm outside or Rc 1/4, drain 25 mm inside |
+| Room | 15 to 25 °C, 60 % humidity or less, 2.5 × 2.5 m, 1.8 m high, door 850 mm |
+| Stray magnetic field | 0.3 µT or less |
+| Floor vibration | 2 µm or less above 5 Hz |
+
+| Part | Weight |
+|---|---|
+| Column unit | 260 kg |
+| Desk | 195 kg |
+| Rotary pump | 23 kg each |
+| Foreline trap | 25 kg |
+| Stage | 21.5 kg |
+| Electron gun chamber | 14.3 kg |
+| Condenser lens section | 15 kg |
+
+## Settings for normal use
+
+**Load current to expect** at correct filament heating *[3-36 to 3-42]*:
+
+| kV | 15 to 30 | 10 | 5 | 2.5 to 3 | 1.5 to 2 | 1 |
+|---|---|---|---|---|---|---|
+| µA, about | 85 | 75 | 60 | 50 | 45 | 40 |
+
+- Above 150 µA the program shows a warning.
+- Coarse bias cannot be changed at 2 kV or less.
+- **Filament tip:** about 0.2 mm behind the Wehnelt surface. Spacers with 2, 3 and 4 lines are 2.0, 2.1 and 2.2 mm. The factory fits 3 lines.
+- After cleaning the Wehnelt, leave the vacuum for 1 hour before using HT.
+- Automatic gun alignment works only with the SEI signal and in high vacuum.
+- Spot size runs from 0 to 99. About 20 is normal, about 30 in low vacuum.
+
+| Working distance, mm | 5 to 10.9 | 11 to 17.9 | 18 to 29.9 | 30 to 44.9 | 45 to 48 |
+|---|---|---|---|---|---|
+| Lowest magnification | ×70 | ×50 | ×35 | ×25 | ×18 |
+
+**Low vacuum:** 10 to 20 kV, working distance 10 to 15 mm. Dry specimens 20 to 30 Pa, wet ones 50 to 70 Pa.
+
+| Orifice | Range |
+|---|---|
+| 400 µm | 1 to about 270 Pa |
+| 800 µm, fitted at the factory | 1 to about 130 Pa |
+
+**Objective aperture:** position 1 is 30 µm, 2 is 60 µm, 3 is 120 µm, 0 is none.
+
+**Stage:** X 80 mm, Y 40 mm, Z 5 to 48 mm, tilt −10 to +90°, rotation endless. Centre is X 23, Y 25 mm. With the backscatter detector fitted, stay at 8 mm or more.
+
+## Scan times
+
+At 50 Hz mains. At 60 Hz, scans 3 and 4 are faster by 5/6.
+
+| Scan | Line | Picture | Size |
+|---|---|---|---|
+| 1 | 0.256 ms | 0.064 s | 320 × 240 |
+| 2 | 0.256 ms | 0.128 s | 640 × 480 |
+| 3 | 20 ms | 10 s | 640 × 480 |
+| 4 and photo | 80 or 160 ms | 80 or 160 s | 1280 × 960 |
+
+Slow scans follow the mains. If scan 1 and 2 work and scan 3 and 4 do not, suspect the mains sync. *[inferred from the line times]*
+
+## Maintenance
+
+| What | When or how |
+|---|---|
+| Rotary pump oil | Check level and colour every 3 months. *[3-1]* |
+| **Foreline trap** | **Bake every 72 hours of MAIN POWER time.** High vacuum only, timer at 30 min, then 30 min cooling. Do not switch to low vacuum meanwhile. *[4-20]* |
+| Anode, column liner | Clean every 1 to 2 years |
+| Diffusion pump heater | It is near 300 °C. Water for at least 30 min after a failure. Power off, unplug it, measure between the pins for an open heater. *[5-14]* |
+| Fuses | Behind the rear cover of the desk. Key and breaker off first. *[5-17]* |
+| Stage removal | First X 0, Y 0, R 0, T 0, Z 35 |
+| Z sensor cable | Connect only with the power off |
+| Detector | 10 kV on the scintillator ring. After work on it, stay at HT Ready for 30 min before using it |
+| Taking the column apart | Vent first, then switch off |
+
+## Options
+
+| Option | Points that matter |
+|---|---|
+| Backscatter detector BEIW | Working distance 8 to 48 mm, 1 Hz to 120 kHz, two gain steps. Not together with BEIC or BEIR, or with an optical microscope or cathodoluminescence detector in place |
+| Scan rotation SRT | ±180°, follows the working distance |
+| Large images EIM | Software key only |
+| Operation keyboard OKB | The T/Z and R switches work only with a motor stage |
+| External scan | Through ES on a BNC panel. A low TTL level hands the scan over |
+| Others in the brochure | Photo recorder, scaler, motor stage, airlock, cooling stage, probe current detector, X-ray beam controller, EDS, WDS |
+
+## Not in these books
+
+Trimmer settings, test voltages, alignment of the electronics, and spare part numbers. They belong to the service manual, which we do not have.

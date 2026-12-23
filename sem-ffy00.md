@@ -2,7 +2,7 @@
 
 What is known about Filipe's own microscope. In this project it is called **FFY00**. Last updated 2026-12-23. **Unknown** means nobody has checked yet, so please fill it in when you do.
 
-Photos of its boards are in `Documentation/Board Close-ups (FFY00)`. What they show is in [sem-ffy00-photos.md](sem-ffy00-photos.md). The photos in `Board Close-ups (terminus)` show another microscope.
+Photos of its boards are in `Documentation/Board Close-ups (FFY00)`. What they show is in [sem-ffy00-photos.md](sem-ffy00-photos.md). See also the [parts list](sem-ffy00-parts.md), the [history](sem-ffy00-history.md) and the [manuals](Documents/manuals.md). The photos in `Board Close-ups (terminus)` show another microscope.
 
 ## Machine
 
@@ -18,7 +18,7 @@ Photos of its boards are in `Documentation/Board Close-ups (FFY00)`. What they s
 | ACU board (AT, chip U44) | Missing. No sign that it was ever fitted: CD4, CH5 and CH14 are empty | Filipe, and [photos](sem-ffy00-photos.md#other-boards) |
 | **FIS CPU board (NM)** | **Not fitted. The NP board, PP02183-1, does its job** | Filipe, and [photos](sem-ffy00-photos.md#there-is-no-nm-board) |
 | Lens board (CE) | PP02132-2, the one with electronic gun alignment | [Photo](sem-ffy00-photos.md#boards) |
-| Motor stage | Not fitted in 2002, its setting was OFF. Now has the Deben [driver boards](Boards/EF-motor-stage/README.md), EF PP02146-2 and EH PP02147-1. The link on EH is set to Z, so an XYZ stage is expected. Not confirmed | Photo |
+| Motor stage | Not fitted in 2002, its setting was OFF. Now has the Deben [driver boards](Boards/EF-motor-stage/README.md), EF PP02146-2 and EH PP02147-1. The link on EH is set to Z, so an XYZ stage is expected. Not confirmed. The boards were built in or after November 2004 | Photo, [history](sem-ffy00-history.md#about-2004-or-2005-a-large-upgrade) |
 
 ## Firmware
 
@@ -61,7 +61,9 @@ Add a row whenever they are changed.
 
 Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-the-2022-failed-pump-down) and [what holds for V2.07](Boards/FH-vacuum/EVAC-V2.07/README.md#does-the-switch-advice-hold).
 
-**The valve drivers on FH were replaced, and R53 has a brown spot.** Before the next attempt, check [what the photo shows](sem-ffy00-photos.md#vacuum-board-fh).
+**The valve drivers on FH were replaced after the video. R53 and three valve resistors have browned.** Before the next attempt, [measure those resistors and the valve coils](sem-ffy00-photos.md#the-valve-drivers-were-replaced-after-the-video).
+
+**In the video the relays or valves click and at least one pump seems to run.** [Lamp and sound times](sem-ffy00-history.md#the-video-of-2022-12-11).
 
 ## Three ground wires are missing
 
@@ -78,7 +80,7 @@ Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-t
 - **Drawing:** sheet 3 (PDF page 6) shows the three wires, W188, W189 and W254, all ending at TM2 in the desk.
 - **Probably removed for transport, inferred.** The cable list `JSM-5600LV-Connections-guide.png` of 2022-10-14 names "TM2 (Ground)" three times among the cables between desk and microscope. It fits this machine: NP5, NM7, CD11 and CD12 are used here and empty at terminus.
 - **What it can cause:** without them, the return currents of these boards have to go through the thin 0 V wires of the supply cables. Expect wrong readings, noise or damage. How bad it gets is unknown. No link to the failed pump-down is known: FH has no such wire on the drawing. Whether they were already missing in the 2022 video cannot be seen.
-- **Check the other end too.** The same list names TM10, the ground bar of the column. Sheet 3 shows two thick wires (14 mm², W184 and W185) from it to TM9 in the desk. No photo shows them.
+- **Check the other end too.** The same list names TM10, the ground bar of the column. Sheet 3 shows two thick wires (14 mm², W184 and W185) from it to TM9 in the desk. No photo of this machine shows them. Terminus' has thick green and yellow wires there.
 
 ## Still to check
 

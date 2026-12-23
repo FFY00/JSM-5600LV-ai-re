@@ -53,7 +53,7 @@ F4 (3 A) and F8 (5 A) are the same in both.
 
 | Source | What it says |
 |---|---|
-| Safety pages, "General cautions", PDF page 10 (page 7 in the JSM-5600 book, same words) | "the main power is shut down auto-matically" after a water failure. No model or option is named |
+| Safety pages, "General cautions", PDF page 10 (page 7 in the JSM-5600 book, same words) | "the main power is shut down automatically" after a water failure. No model or option is named |
 | 3-5, what to do after a water failure | The PC still runs and shows COOLING WATER FAILURE. **You turn MAIN POWER off yourself,** so it was still on |
 | 3-117, troubleshooting | Lists a water failure as a reason why the *evacuation system* has no power |
 | 1-7, specifications | Only that a protection against water failure exists |

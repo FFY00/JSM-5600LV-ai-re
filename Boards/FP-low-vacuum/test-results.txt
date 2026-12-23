@@ -517,3 +517,34 @@ Times in brackets: us after an arbitrary start, just before a real report. Every
      300 us  as it should be                  (3300 to 3657) e.g. 71C1050000 7107004C EF31010007010209
       60 us  QUEUE BROKEN                     (3393 to 3450) e.g. 7107004C  EF31010007010209
              after a break: good again after 1 s (6 of 6)
+
+######## NEEDLE WRITE AND MOTOR CUT-OFF (lv_ports.py)
+The single cases "position signal lost ... motor on" are those where the program still held the last good position. It then reconnects at once, as in limit_glitch.
+== V1.04 manual position 80 (71060050). 660 moments, 0.36 ms after the message. Interrupted at 32 different instructions of the write routines
+    571 x interrupt seen, needle value right, motor on, 7109 0000
+     48 x interrupt seen, needle value right, motor on, 7109 lost
+     41 x interrupt seen, needle value right, motor on, 7109 0050
+== V1.04 manual position 80, position signal lost (71060050). 660 moments, 0.36 ms after the message. Interrupted at 33 different instructions of the write routines
+    574 x interrupt seen, needle value right, motor off, 7109 0001
+     45 x interrupt seen, needle value right, motor off, 7109 lost
+     40 x interrupt seen, needle value right, motor off, 7109 0050
+      1 x interrupt seen, needle value right, motor on, 7109 0000
+== V1.04 release 7103 (7103). 660 moments, 0.32 ms after the message. Interrupted at 53 different instructions of the write routines
+    607 x interrupt seen, needle value right, motor on, 7109 0000
+     41 x interrupt seen, needle value right, motor on, 7109 0000/0064
+      8 x interrupt seen, needle value right, motor on, 7109 lost, SEND QUEUE BROKEN
+      4 x interrupt seen, needle value right, motor on, 7109 0471, SEND QUEUE BROKEN
+== V1.07 manual position 80 (71060050). 660 moments, 0.38 ms after the message. Interrupted at 36 different instructions of the write routines
+    660 x interrupt seen, needle value right, motor on, 7109 0000
+== V1.07 manual position 80, position signal lost (71060050). 660 moments, 0.38 ms after the message. Interrupted at 36 different instructions of the write routines
+    659 x interrupt seen, needle value right, motor off, 7109 0001
+      1 x interrupt seen, needle value right, motor on, 7109 0000
+== V1.07 release 7103 (7103). 660 moments, 0.34 ms after the message. Interrupted at 56 different instructions of the write routines
+    602 x interrupt seen, needle value right, motor on, 7109 0000
+     40 x interrupt seen, needle value right, motor on, 7109 lost, SEND QUEUE BROKEN
+     18 x interrupt seen, needle value right, motor on, 7109 0471, SEND QUEUE BROKEN
+== V1.07 vent option 4311, needle full open (4311). 660 moments, 0.36 ms after the message. Interrupted at 18 different instructions of the write routines
+    596 x interrupt seen, needle value right, motor on, 7109 0000
+      5 x interrupt seen, needle value right, motor on, 7109 lost
+     38 x interrupt seen, needle value right, motor on, 7109 lost, SEND QUEUE BROKEN
+     21 x interrupt seen, needle value right, motor on, 7109 0000, SEND QUEUE BROKEN

@@ -7,7 +7,7 @@ import os, pickle, subprocess, sys, tempfile
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import lv_odd
-LEN={'7100':4,'7101':4,'7102':4,'7104':4,'7107':4,'7108':4,'7109':4,'7185':4,'7186':4,'7183':2,'710A':2,'7142':3,'71C1':5,'71CF':2,'EF31':8}
+LEN={'7100':4,'7101':4,'7102':4,'7104':4,'7107':4,'7108':4,'7109':4,'7185':4,'7186':4,'7183':2,'710A':2,'7142':3,'71C1':5,'71CF':2,'EF31':8,'4312':2,'4314':2}
 good=lambda x:LEN.get(x[:4])==len(x)//2
 CMD=(('6F31','EF31','8 bytes, version'),('7103','7183','2 bytes, lock released'),('714201','7142','3 bytes, learning'),('71000001','7100','4 bytes, automatic'),('714105','71C1','5 bytes, one table entry'))
 def one(s):                                        # the bus takes one message per turn

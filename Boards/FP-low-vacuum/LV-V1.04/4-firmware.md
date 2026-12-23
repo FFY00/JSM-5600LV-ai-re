@@ -88,7 +88,26 @@ Messages are put in the send queue with interrupts enabled. The pressure report 
 - **It needs a changing pressure.** Then a report comes every 0.84 s at most. With a steady display there is no report and no danger. *[F: 2EC0; E]*
 - **It is rare:** about 1 in 9,000 for one version question while the pressure changes. **Reading the whole table (7141 FF) is the most exposed case,** 50 replies in a row, about 1 in 300. PC software 5.26 does that when it is closed in the normal way. *[C]*
 - Regulation goes on. Lost can be replies, reports and a request to open or close VV2. *[I]*
-- The cut-off report 7109 also comes from an interrupt (213E), so it can do the same. *[F; not tested]*
+- **The cut-off report 7109 can do the same.** It also comes from an interrupt (213E). If the motor cut-off trips within about 0.05 ms of another message being queued, the PC can get no report or a wrong number in it, and the queue can break. The cut-off itself still works. *[E: `lv_ports.py`]*
+
+### A needle write cannot be spoiled by an interrupt
+
+On the ACU board an interrupt can [send an output to the wrong address](../../AT-accessories/ACU-V1.08/4-firmware.md#two-timing-faults). **That cannot happen here.**
+
+| Output | Written by the main program | Written by an interrupt |
+|---|---|---|
+| Port 4, needle value | Yes | No, after start-up |
+| Port 6, chip select, write, motor connect | Yes *[F: 23EC–241C]* | Yes, by the motor cut-off *[F: 213E]* |
+| Port 9, RS485 direction | At start-up only | Yes, bus only |
+| Ports 1 and 3 | Set as outputs, never written | No |
+
+There is no shared internal bus: the needle DAC is the only chip behind these ports. The cut-off interrupt leaves port 6 at FF, the same rest state the main program uses, and does not touch port 4.
+
+Tested with the cut-off tripping at 660 moments around each kind of write, on up to 32 different instructions for a manual position and 53 for a release: the needle value was right every time, and the motor was connected or off as it should be. *[E: `lv_ports.py`: manual position, release 7103]*
+
+- Valves and pumps are not on this board. They are switched by EVAC, so only a lost message can affect them, [see above](#a-pressure-report-can-break-the-send-queue).
+- The needle value is written once per change and not repeated. A write that was lost for another reason would stay wrong until the next step. *[F]*
+- During start-up a timer interrupt does write the needle: needle_search_tick at 2F06, and the main program throws messages away meanwhile *[F: 1FC4–1FD4]*
 
 ## Routines
 

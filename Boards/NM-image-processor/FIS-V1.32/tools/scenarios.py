@@ -249,6 +249,22 @@ def block_too_high():
             if now[k] != old[k]: hit.setdefault([x for x in at if x[0] <= a + k][-1][1], []).append(b)
     for name, l in hit.items(): P('block%s %s: %s' % ('s' if l[0] != l[-1] else '', l[0] if l[0] == l[-1] else '%d to %d' % (l[0], l[-1]), name))
     P('still answers:', m.scsi([0x12, 0, 0, 0, 36, 0])[0] == 0)
+def bus_noise():
+    """One bit of a random byte on the bus is turned over, for all boards at once. 60 s, with one message per second in each direction."""
+    import random
+    for every in (0, 1000, 200, 50, 20):
+        random.seed(5); m = up(); n = node(m, 0x25); real = m.bus.deliver; hits = [0]; stop = 0; wrong = 0
+        def deliver(src, v):
+            if every and random.randrange(every) == 0: hits[0] += 1; v ^= 1 << random.randrange(8)
+            real(src, v)
+        m.bus.deliver = deliver; n.got.clear(); there = 0
+        for k in range(60):
+            a = len(m.bus.log); pc_send(m, 0x42, k + 1); n.send([0x64, k + 1]); m.run(1_000_000); L = m.bus.log[a:] + [(m.now,)]
+            stop += sum(y[0] - x[0] for x, y in zip(L, L[1:]) if y[0] - x[0] > 50_000)
+            v = m.regs(True)[2]; there += v == k + 1; wrong += v not in range(k - 6, k + 2)
+        want = [bytes([0x42, k + 1]) for k in range(60)]
+        P('%-22s bytes hit %4d | from FIS: arrived %d of 60, twice %d, wrong %d | to FIS: in time %d of 60, wrong value %d | bus silent %.1f of 60 s' % (
+            '1 of %d bytes bad:' % every if every else 'clean line:', hits[0], sum(w in n.got for w in want), sum(n.got.count(w) > 1 for w in want), sum(g not in want for g in n.got if g[0] == 0x42 or g[:1] not in b'\x42'), there, wrong, stop / 1e6))
 def lv_tables():
     """The tables of messages 6E 08 to 6E 0C, and the line profile."""
     m = up(); n = node(m, 0x21)

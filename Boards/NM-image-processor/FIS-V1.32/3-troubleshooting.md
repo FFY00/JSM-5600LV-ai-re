@@ -59,6 +59,19 @@ Then check that board: its supply, its own reset, its bus cable. A broken cable 
    - Clip a logic probe on pin 17 of U22. Steady pulses that never end mean the program is waiting there.
 4. **ROMs:** U28 and U31 must not be swapped. Compare them with the [dumps](../../../Firmware).
 
+## A bad connection or noise on the bus
+
+**A bad contact makes single commands fail. It hardly ever stores wrong values.** One bit of random bytes was turned over for 60 s, with one message per second in each direction: *[E: `bus_noise`]*
+
+| Damaged bytes | Messages from FIS that arrived | Values that reached FIS in time | Bus silent |
+|---|---|---|---|
+| 1 of 1000 | 60 of 60 | 58 of 60 | never |
+| 1 of 200 | 60 of 60 | 55 of 60 | 0.6 s |
+| 1 of 50 | 57 of 60 | 55 of 60 | 1.4 s |
+| 1 of 20 | 53 of 60 | 54 of 60 | 2.7 s |
+
+No wrong value was stored, and the bus always went on by itself. The boards were played by FIS' own bus driver, so real boards may [lose more](../../../Communication/inter-board-bus/5-troubleshooting.md).
+
 ## SCSI
 
 1. **Address:** the rear switch is read only at reset. After changing it, reset FIS. *[F: F26E9]* It must differ from the PC's adapter, usually 7.

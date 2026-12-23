@@ -470,3 +470,10 @@ block 40: auto_data_position
 blocks 40 to 45: spot_strings
 blocks 45 to 255: auto_data
 still answers: True
+
+## bus_noise
+clean line:            bytes hit    0 | from FIS: arrived 60 of 60, twice 0, wrong 0 | to FIS: in time 60 of 60, wrong value 0 | bus silent 0.0 of 60 s
+1 of 1000 bytes bad:   bytes hit   12 | from FIS: arrived 60 of 60, twice 0, wrong 0 | to FIS: in time 58 of 60, wrong value 0 | bus silent 0.0 of 60 s
+1 of 200 bytes bad:    bytes hit   61 | from FIS: arrived 60 of 60, twice 0, wrong 0 | to FIS: in time 55 of 60, wrong value 0 | bus silent 0.6 of 60 s
+1 of 50 bytes bad:     bytes hit  234 | from FIS: arrived 57 of 60, twice 0, wrong 0 | to FIS: in time 55 of 60, wrong value 0 | bus silent 1.4 of 60 s
+1 of 20 bytes bad:     bytes hit  574 | from FIS: arrived 53 of 60, twice 0, wrong 0 | to FIS: in time 54 of 60, wrong value 0 | bus silent 2.7 of 60 s

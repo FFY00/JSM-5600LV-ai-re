@@ -62,6 +62,6 @@ This dump is from the **terminus** machine. The hardware described here is termi
 - The complete firmware runs in an emulator from its first instruction. The other boards on the bus are played by this same program's bus driver, set to other addresses.
 - All 72 bus commands were sent with all 256 second bytes and four different contents each, to find which value each one changes.
 - 7,500 random PC commands and 700 random bus messages did not stop it. Commands already known to do so were left out. *[[random_commands.py](../../NP-image-memory/FIS-V3.14/tools/random_commands.py)]*
-- In 37 scenarios the answers, delays and bus traffic were recorded. [Results](listings/emulator-runs.txt)
+- In 38 scenarios the answers, delays and bus traffic were recorded. [Results](listings/emulator-runs.txt)
 
 **Limits of the emulator:** it is not cycle accurate, so times are good to roughly 10%. The other boards answer at once, unlike the real ones. The SCSI chip model covers only what this program uses. The image memory is plain RAM.

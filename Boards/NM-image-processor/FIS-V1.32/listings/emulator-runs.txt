@@ -298,3 +298,10 @@ block 190: freeze_pending
 block 190: mains_60hz
 blocks 190 to 255: meter_saved_text
 still answers: True
+
+## bus_noise
+clean line:            bytes hit    0 | from FIS: arrived 60 of 60, twice 0, wrong 0 | to FIS: in time 60 of 60, wrong value 0 | bus silent 0.0 of 60 s
+1 of 1000 bytes bad:   bytes hit   12 | from FIS: arrived 60 of 60, twice 0, wrong 0 | to FIS: in time 60 of 60, wrong value 0 | bus silent 0.0 of 60 s
+1 of 200 bytes bad:    bytes hit   61 | from FIS: arrived 59 of 60, twice 0, wrong 0 | to FIS: in time 60 of 60, wrong value 0 | bus silent 0.0 of 60 s
+1 of 50 bytes bad:     bytes hit  219 | from FIS: arrived 55 of 60, twice 0, wrong 0 | to FIS: in time 53 of 60, wrong value 0 | bus silent 0.8 of 60 s
+1 of 20 bytes bad:     bytes hit  505 | from FIS: arrived 45 of 60, twice 0, wrong 0 | to FIS: in time 42 of 60, wrong value 0 | bus silent 4.0 of 60 s

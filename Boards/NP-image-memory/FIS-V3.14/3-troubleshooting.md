@@ -14,6 +14,7 @@ For Filipe's NP board. **Nothing on this page has been tried on a microscope.** 
 | Software 5.26 does not finish starting, without a message | Bus stopped, or a board is silent. A normal start took about 30 s, and with EVAC missing or EOS silent it was not done after 130 s *[E: [start-up run](../../../Communication/pc-to-hardware/listings/start-with-fis-v314.txt)]* | [Find the board](#find-the-board-that-stops-the-bus) |
 | SCSI error key 9, code **81** | Queue full: the bus is stopped | [Find the board](#find-the-board-that-stops-the-bus) |
 | SCSI error key 9, code **82** | A board did not report the new value within 1 s | [Code 82](#code-82) |
+| Commands fail now and then, not always at the same board | Bad contact or noise on the bus | [Bad connection](#a-bad-connection-or-noise-on-the-bus) |
 | Everything stopped during use, for example when LV failed | A board died or lost its cable | [Find the board](#find-the-board-that-stops-the-bus) |
 | EVAC and VENT buttons do nothing after a PC crash | The panel is still switched off | Restart the software, or the microscope *[I]* |
 | Bus works, but the picture is wrong | Image part | [Image](#image) |
@@ -48,6 +49,22 @@ Then check that board: its supply, its reset, its bus cable, its RS485 driver. A
 **A quick test without an adapter:** if the bus stopped during use and LV is a suspect, switch the microscope off, unplug LV from the bus and switch on. FIS starts without it. *[E: `optional_dies`]* This works only for optional boards.
 
 **The LEDs cannot replace the adapter.** A bus that searches makes them blink too.
+
+## A bad connection or noise on the bus
+
+**A bad contact makes single commands fail. It hardly ever stores wrong values.** In the test one bit of random bytes was turned over for 60 s, with one message per second in each direction: *[E: `bus_noise`]*
+
+| Damaged bytes | Messages from FIS that arrived | Values that reached FIS in time | Bus silent |
+|---|---|---|---|
+| 1 of 1000 | 60 of 60 | 60 of 60 | never |
+| 1 of 200 | 59 of 60 | 60 of 60 | never |
+| 1 of 50 | 55 of 60 | 53 of 60 | 0.8 s |
+| 1 of 20 | 45 of 60 | 42 of 60 | 4 s |
+
+- **No wrong value was stored and no wrong command arrived,** because every message has a checksum. Two errors in one message can cancel each other, so it is not impossible *[I]*. The bus always went on by itself.
+- So **code 82 now and then, with a different board each time**, points to the cable, a plug or a terminator, not to a board. *[I]*
+- The boards were played by FIS' own bus driver. Real boards [lose more](../../../Communication/inter-board-bus/5-troubleshooting.md).
+- With the adapter connected, look for `F9`. It means "damaged, send it again". On a good line there should be almost none. *[I]*
 
 ## Code 82
 

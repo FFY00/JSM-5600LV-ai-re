@@ -48,7 +48,7 @@ The CD board blanks the beam from two sources, joined together: P6.5, and an ext
 |---|---|---|
 | CD1 | Option | External beam blanking |
 | CD2 | Board PK02100, A15 | Reset |
-| CD3 | Board PK02181, NM6 | RS485. Pin 3 +, pin 2 −, pin 1 guard |
+| CD3 | Board PK02181, NM6 | RS485. Pin 3 +, pin 2 −. **Pin 1 is only the shield,** wired to lug TM2. It is not the 0 V of the board, so do not use it as the ground of a recorder ([where to connect](../../../Communication/inter-board-bus/1-wiring.md)) |
 | CD4 | Option | RS485, in parallel with CD3 |
 | CD5 | CF5 | Scan drive |
 | CD6 | CE9 | Lenses, and beam blanking on pin B7 |

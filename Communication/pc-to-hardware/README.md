@@ -55,7 +55,8 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 5. **A damaged picture transfer is not noticed.** The program does not check the result of the single blocks. *[D: 1000F432]*
 6. **Every start sends commands to the column.** Among them filament 0, unblank the beam, kV and lens values. It sends neither HT ON nor a pump or vent command. *[E: [start-up list](listings/start-up-5.26.txt)]*
 7. **If the PC crashes while HT is on, HT stays on.** Neither FIS nor the HT board switches it off. *[E 3.14; [HT V1.21](../../Boards/BJ-high-voltage/HT-V1.21/2-operation.md#when-the-pc-or-the-bus-goes-silent)]* See [if the PC goes silent](3-running.md#if-the-pc-goes-silent).
-8. **The limits that keep the motor stage from hitting something are only in `MS.EXE`.** Bytes sent straight to the stage controller bypass them. *[D: MS 40CB90, 40C5F0; that the controller has no limits of its own is not known]*
+8. **The limits that keep the motor stage from hitting something are only in `MS.EXE`.** The controller itself stops at its limit switches only, so bytes sent straight to it bypass the rest. *[D: MS 40CB90, 40C5F0; F: [JV4.01](../../Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md#who-keeps-which-limit)]* `MS.EXE` checks the end of a move, not the way there.
+9. **A stage move sent during a backlash correction can run Z towards the lens.** `MS.EXE` does not prevent it. *[D: MS 402E10; [the lost letter](../../Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md#the-lost-letter)]*
 
 ## How far to trust each statement
 
@@ -81,7 +82,6 @@ PC program ──> SEM32.DLL ──> ASPI ──> SCSI ──> FIS ──> RS485
 | Does restarting the PC or FIS also reset the HT board, and so switch HT off? | Tracing the reset lines on the drawings |
 | Does EVAC act on the valve command `63 80`? It is not in the table of V2.01 | Read the service part of a complete V2.07 dump. **Do not try it on a running microscope** |
 | What does software 5.50 or 1.23 send? | Its `SEM32.DLL` |
-| Does the motor stage controller have its own limits? In Filipe's machine it is made by Deben: boards EF PP02146-2 and EH PP02147-1 | A dump of its program chip, or its manual |
 
 ## Tools
 

@@ -134,7 +134,7 @@ The panel never talks to the microscope directly. The PC receives a key and send
 
 ## Motor stage
 
-**Only on a microscope with a motor stage.** Filipe's has Deben driver boards for one (EF, EH). *[P: [photos](../../sem-ffy00-photos.md)]* The supplied `semmgr.ini` has `[STAGE] STAGE=OFF`. Then `MS.EXE` is not started and the port stays unused. *[D: SEMMGR32 408122]*
+**Only on a microscope with a motor stage.** Filipe's has Deben driver boards for one (EF, EH), documented in [motor stage controller](../../Boards/EF-motor-stage/STAGE-JV4.01/README.md). *[P: [photos](../../sem-ffy00-photos.md)]* The supplied `semmgr.ini` has `[STAGE] STAGE=OFF`. Then `MS.EXE` is not started and the port stays unused. *[D: SEMMGR32 408122]*
 
 | Item | Value |
 |---|---|
@@ -146,7 +146,9 @@ The panel never talks to the microscope directly. The PC receives a key and send
 
 *[E: `stage.py`]* The program asks for the position every 0.3 s. *[D]*
 
-> **⚠ These bytes move the stage at once.** It can hit the objective lens or a detector. `MS.EXE` checks the limits for the holder, height and tilt before it sends. The link has no such check. *[D: MS 40CB90, 40C5F0]*
+> **⚠ These bytes move the stage at once.** It can hit the objective lens or a detector. `MS.EXE` checks the limits for the holder, height and tilt before it sends. *[D: MS 40CB90, 40C5F0]* **The controller stops only at its limit switches.** *[F JV4.01: 7514, [who keeps which limit](../../Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md#who-keeps-which-limit)]*
+>
+> **Never send a move while a backlash correction (`L`, `w`) is running.** The controller loses its first letter, and Z can run towards the lens. Send `A` first. *[[the lost letter](../../Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md#the-lost-letter)]*
 
 | Sent | Meaning | Answer |
 |---|---|---|
@@ -159,12 +161,12 @@ The panel never talks to the microscope directly. The PC receives a key and send
 | `GX` x CR, `GY` y CR | Move one axis | |
 | `gM` x CR y CR z CR, `gZ` z CR | Move, XYZ stage | |
 | `kM` x CR y CR r CR, `kR` r CR | Move, XYR stage | |
-| `W` speed CR angle CR | Run in a direction until `A` *[I: until]* | |
-| `Z` ± n CR, `R` ± n CR | Run Z or R at a speed | |
+| `W` speed CR angle CR | Run in a direction until `A` or a limit switch *[F JV4.01: 9D55]* | |
+| `Z` ± n CR, `R` ± n CR | Run Z or R at a speed. **`Z` + goes towards the lens** *[F JV4.01: 9840]* | |
 | `P` n CR, `d` n CR, `l` n CR | Speed range for XY, Z, R | |
-| `L`, `w` | **Drive to the reference position.** `w` includes Z | |
+| `L`, `w` | Backlash correction: moves each axis a little and back. `w` includes Z *[F JV4.01: 5780, 57FD]* | |
 | `O` x CR y CR CR, `e` z CR CR, `m` r CR CR | Declare the present position to be x, y / z / r | |
-| `F3`, `F4`, `F5` v CR | Backlash correction XY, Z, R *[meaning partly I]* | |
+| `F3`, `F4`, `F5` v CR | Backlash value XY, Z, R *[F JV4.01: 5F5C, 5FBA, 6026]* | |
 
 **The controller counts differently from the screen:** X = 23 − x, Y = 25 − y, R = 360 − r. Example: a move to x 1.5, y −2.25 is sent as `GM21.500` CR `27.250` CR. *[E: `stage.py`]*
 

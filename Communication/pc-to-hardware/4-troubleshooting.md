@@ -127,4 +127,4 @@ The version page of the software shows what each board answered. An empty line m
 2. Test with a serial terminal at **19200 baud, 8N1**, with the JEOL software closed. Send only a capital `C`. One digit from 1 to 8 must come back.
 3. `?` (XY stage), `a` (XYZ) or `h` (XYR) gives the position.
 
-**Send nothing else.** Most other letters move the stage without any limit check. See [motor stage](1-links.md#motor-stage).
+**Send nothing else.** Most other letters move the stage without any limit check. More tests and symptoms: [motor stage troubleshooting](../../Boards/EF-motor-stage/STAGE-JV4.01/3-troubleshooting.md).

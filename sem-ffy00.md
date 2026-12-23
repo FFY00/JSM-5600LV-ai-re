@@ -17,7 +17,7 @@ Photos of its boards are in `Documentation/Board Close-ups (FFY00)`. What they s
 | ACU board (AT, chip U44) | Missing. No sign that it was ever fitted: CD4, CH5 and CH14 are empty | Filipe, and [photos](sem-ffy00-photos.md#other-boards) |
 | **FIS CPU board (NM)** | **Not fitted. The NP board, PP02183-1, does its job** | Filipe, and [photos](sem-ffy00-photos.md#there-is-no-nm-board) |
 | Lens board (CE) | PP02132-2, the one with electronic gun alignment | [Photo](sem-ffy00-photos.md#boards) |
-| Motor stage | Has the Deben driver boards, EF PP02146-2 and EH PP02147-1 | Photo |
+| Motor stage | Has the Deben [driver boards](Boards/EF-motor-stage/README.md), EF PP02146-2 and EH PP02147-1. The link on EH is set to Z, so an XYZ stage is expected. Not confirmed | Photo |
 
 ## Firmware
 
@@ -32,7 +32,7 @@ Versions as given by Filipe on 2026-12-23. The labels in the photos confirm all 
 | OKB, HJ U6 | V1.02 | No version found inside | No fault found, one read only | [OKB V1.02](Boards/HJ-operation-panel/OKB-V1.02/README.md) |
 | **FIS, NP U20 and U21** | **V3.14** | Label, and stored inside, 2001-11-28 | No fault found. Complete, and the program half was read twice with the same result | [FIS V3.14](Boards/NP-image-memory/FIS-V3.14/README.md). The older [V1.32](Boards/NM-image-processor/FIS-V1.32/README.md) is for other hardware |
 | **V50-AUTO, CD U22 and U23** | **V2.05** | Label. The text inside says 2.03, 2002-04-19 | Complete, one read only: [U22](Firmware/FFY00/CD/V50-AUTO-CD-U22-V2.05-TR0105-002.bin), [U23](Firmware/FFY00/CD/V50-AUTO-CD-U23-V2.05-TR0105-002.bin). The first 37 bytes of U23 are doubtful, text only | Only the older [V1.24](Boards/CD-electron-optics/V50-AUTO-V1.24/README.md) |
-| Motor stage, EF IC4 | JV4.01 | Label | No fault found, one read only: [JV4.01](Firmware/FFY00/EF/JV4.01-EF-IC4.bin) | Not written yet |
+| Motor stage, EF IC4 | JV4.01 | Label | No fault found, one read only: [JV4.01](Firmware/FFY00/EF/JV4.01-EF-IC4.bin) | [Stage JV4.01](Boards/EF-motor-stage/STAGE-JV4.01/README.md) |
 
 Tables and logic chips are in the [list of labels](sem-ffy00-photos.md#programmed-chips). CD U65 and U75, NP U33 to U36 and the font U70 have been dumped from this machine, the others have not. The start of the font dump is [doubtful](Firmware/README.md#things-to-know). Other microscopes are in [compatibility.md](compatibility.md).
 

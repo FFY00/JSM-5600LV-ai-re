@@ -23,6 +23,7 @@ The two programs on V50 processors, from the chip labels in the photos. The FIS 
 - **55555** is known by version number only. There are no dumps of those versions.
 - **terminus:** the software version is unknown, confirmed by Filipe on 2026-12-23. The README in `Firmware (terminus)/` says "Compatible with software version 5.50 and 5.26", but that is outdated.
 - **FFY00 also has** an operation panel chip, [OKB V1.02](Firmware/FFY00/HJ/OKB-HJ-U6-V1.02-PS00014.bin), which is not in the list.
+- **FFY00 also has** a motor stage controller, [JV4.01](Firmware/FFY00/EF/JV4.01-EF-IC4.bin), made by Deben. It [works with software 5.26](Boards/EF-motor-stage/STAGE-JV4.01/4-firmware.md#what-msexe-526-uses), with two dangers. Whether other machines have one is unknown.
 - "Not listed" means the list does not mention that chip. It does not mean the microscope lacks the board.
 
 The dumps, their sources and known problems are in [Firmware/README.md](Firmware/README.md).

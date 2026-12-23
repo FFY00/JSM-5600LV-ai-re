@@ -20,6 +20,7 @@ Find the problem, open the board page, and pick the firmware version on your chi
 | One board seems to stop all the others, or all boards are silent | [Bus between the boards](Communication/inter-board-bus/5-troubleshooting.md) |
 | A message is on the PC screen | [PC software, messages](Software/5.26/3-messages-and-troubleshooting.md#messages) |
 | Knobs or keys on the operation panel do nothing | [HJ, operation panel](Boards/HJ-operation-panel/README.md) |
+| The motor stage does not move, stops early or runs away | [EF, motor stage](Boards/EF-motor-stage/README.md) |
 | External scan does not work | [AT, accessories](Boards/AT-accessories/README.md), then [ES, external scan](Boards/ES-external-scan/README.md) |
 
 ## What is in each folder

@@ -14,9 +14,11 @@ Tools that are not tied to one board. Board-specific parts live with the board, 
 | `v50boot.py` | Runs a V50 program's start-up and saves the memory, so `v50dis.py` can show variables and strings |
 | `v50dis_check.py` | Compares a V50 listing with `ndisasm` |
 | `galdis.py` | Turns GAL16V8 fuse maps (`.jed`) into logic equations or Verilog, and checks dumps for damage |
+| `m6809dis.py` | Disassembler for Motorola 6809 programs (EF motor stage board) |
+| `m6809.h` | 6809 emulator core, in C. Needs a small board file |
 | `isz_extract.py` | Unpacks InstallShield 3 archives (`.z`), as used by the JEOL PC software |
 
-Python 3 is enough for most. `h8dis_check.py` needs `rizin`, `v50dis_check.py` needs `ndisasm`, and the H8 emulator needs a C compiler. `v50dis.py` needs the Python package `capstone`, and `v50boot.py` needs `unicorn`.
+Python 3 is enough for most. `h8dis_check.py` needs `rizin`, `v50dis_check.py` needs `ndisasm`, and the H8 emulator needs a C compiler. `v50dis.py` and `m6809dis.py` need the Python package `capstone`, and `v50boot.py` needs `unicorn`.
 
 Ghidra and REA do not support the H8/300. They do support the V50, as 16-bit x86.
 
@@ -100,6 +102,18 @@ gcc -O2 -shared -fPIC -o board.so board.c
 Load it from Python with `ctypes`: `emu_init(rom, size)`, `emu_run(seconds)`, `emu_peek(address)`, and `emu_bad()`, which is not 0 after an unknown instruction. `emu_run` and `emu_now` work in `double`. [`evac_board.c`](../Boards/FH-vacuum/EVAC-V2.01/tools/evac_board.c) and [`evac_sim.py`](../Boards/FH-vacuum/EVAC-V2.01/tools/evac_sim.py) are a complete example.
 
 For the serial port at bit level, receiving included, define `SCI_FULL` before the include. [`node.c`](../Communication/inter-board-bus/tools/node.c) uses it to put several boards on one wire.
+
+## Disassemble and emulate a 6809 program
+
+`--code` is where program code may be, `--table` a list of routine addresses. Read both from the dump.
+
+```bash
+python3 m6809dis.py ../Firmware/FFY00/EF/JV4.01-EF-IC4.bin /tmp/stage.asm --code 3000-A666 --end AF57 --table AEE8-AF4F
+```
+
+For `m6809.h`, supply `rd()` and `wr()`, then call `reset6809()` and `step6809()`. [`stage_board.c`](../Boards/EF-motor-stage/STAGE-JV4.01/tools/stage_board.c) is a complete example.
+
+**Checked** with one program only, 11,805 instructions. The core ran all of its commands without an unknown instruction. It has not been compared with another 6809 emulator.
 
 ## Decode the bus between the boards
 

@@ -210,6 +210,8 @@ The tank has four sockets, BF1 to BF4. The cable plugs are marked BF101 to BF104
 | BH11, filament drive | BF104 | 3 BK to 4, 7 BE to 3, 8 RD to 2. Shields on tank pins 5 and 1 |
 | BH9, collector supplies | BF103 | 5 GN +550 V, 3 OE −120 V, 1 BN 0 V, each to the same number |
 
+**BH17 and BH14 probably have no plug on BH.** Revision J (1998-12-01) crosses both sockets out on sheet 14, and sheet 11 draws them with round contacts instead of plug contacts. So the wires are most likely soldered to the board, and these two cables come off only at the tank, at BF101 and BF104. BF104 also carries the filament drive. An older board can still have the sockets. In terminus' photo other cables cover the place. *[S: 11, 14; soldering I]*
+
 **BF102 and BF104 are both 10-pin plugs of the same type, and BF101 and BF103 both 5-pin.** Label them before unplugging. *[S: 11]*
 
 With the mains plug out and everything discharged, at the tank sockets: BF2 pin 10 to 9 about 100 kΩ (R401), pin 2 to 1 about 1 MΩ (R402), pin 8 to 7 and pin 6 to 5 joined. *[C]*

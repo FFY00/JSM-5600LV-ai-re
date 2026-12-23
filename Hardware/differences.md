@@ -92,7 +92,7 @@ The book is a copy of drawings with corrections in pen. Those that change a valu
 - Terminus' NM and NP boards, the PC, the inside of the switching supplies.
 - The motor stage boards EF and EH (made by Deben). Only their cables are drawn.
 - The probe current unit PK02222 and the meter switch PK02631.
-- The contents of the logic chips. [Most were read](../Boards/GALs.md), U65 and U67 on NP were not.
+- The contents of the logic chips. [Most were read](../Boards/GALs.md), U29, U65 and U67 on NP were not.
 - The vacuum pipes in real size, water connections, and any transformer in front of the machine.
 - What SL1 moves, and where fuse F2 of the LV box sits.
-- Values that cannot be read: F1 on PS CTRL, R92 on CH, R46 and R57 on DH, F6 of the photo recorder, and the dates of CF revision D, DH revisions B and D, and ES revision B.
+- Values that cannot be read: F1 on PS CTRL, R92 on CH, the crossed-out older hand values of R45, R46 and R57 on DH, F6 of the photo recorder, and the dates of CF revision D, DH revisions B and D, and ES revision B.

@@ -7,7 +7,7 @@ The whole microscope as the JEOL circuit drawings show it: how the boards work t
 | Page | Use it for |
 |---|---|
 | [Power-on and interlocks](power-on-and-interlocks.md) | Why it does not start, pump or allow HT. Resets, front panel switches |
-| [Cables](cables.md) | Every cable with both ends, colours and pins |
+| [Cables](cables.md) | The cables between boards with both ends, colours and pins |
 | [Grounding](grounding.md) | Every ground wire, and what happens without it |
 | [Signals](signals.md) | Following image, scan, lens and HT from start to end, with test points |
 | [Fuses and wear](fuses-and-wear.md) | All fuses, capacitors, relays, hard to find parts |

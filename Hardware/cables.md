@@ -1,6 +1,6 @@
 # Cables and connectors
 
-Every cable between boards and units, with both ends. Sheets 1 to 5, 11, 12, 18, 39, 43, 48, 57, 58. Option cables are on the [options page](options.md), ground wires on the [grounding page](grounding.md). Marks as in the [README](README.md#marks).
+The cables between boards and units, with both ends. Cables inside one unit are on the page of that unit. Sheets 1 to 5, 11, 12, 18, 39, 43, 48, 57, 58. Option cables are on the [options page](options.md), ground wires on the [grounding page](grounding.md). Marks as in the [README](README.md#marks).
 
 **How to read a name.** The two letters name the board or unit: CD5 is connector 5 on board CD. `A-13` is a plug and `A+13` the socket that fits it. `F∓5` means both halves of one joint.
 
@@ -20,7 +20,7 @@ Mains plugs A-1 to A-9 and low voltage plugs A-10 to A-18, with pins, are on [Di
 | A-13 | W104 | CD10 | ±5 V | CD dead |
 | A-14 | W105 | NP8 | ±5 V analogue | No picture |
 | A-27 | W315 | NP TM1 | +5 V main | NP dead |
-| AC1 | W153 | NP2 | Mains sync | Hum bars drift through the picture *[I]* |
+| AC1 | W153 | NP2 | Mains sync | Slow scans that wait for the mains never end. The fast ones still work. [More](../Boards/NP-image-memory/FIS-V3.14/8-image-logic.md#what-a-failure-looks-like) *[I]* |
 | AC6 | W152 | BJ7 | +43, +35, ±20 V | No HT, no filament |
 | AC7 | W151 | DH5 | ±20, ±10 V | No picture |
 | AC8 | W149 | CH7 | +15, ±5 V | No scan |
@@ -46,8 +46,9 @@ Pins are in the connector table of each board page.
 | CD7 | DH8 | 16-way flat | Video |
 | CD9 | CH10 | 16-way flat | Scan generator |
 | NM1 | SCSI socket Q4 on the FIS panel, to the PC | 50-way | Everything between PC and microscope |
-| BJ2 | BH1 | 34-way flat | HT control |
+| BJ2 | BH1 | 34-way flat | HT control. The other cables of the HT unit (BJ3, BJ4, BH to the tank) are on the [HT page](../Boards/BJ-high-voltage/circuits.md#connectors) |
 | FH4 | FK1. Sheet 45 calls it FJ1 and sheet 57 FH14 | 10 wires | Front panel switches |
+| AB1 | Key switch S2 on the switch panel | 6 wires: 6 BK, 5 GN, 4 YW, 3 WE, 2 RD, 1 BN | **Mains, also with the key at OFF** *[S: 6, 43]* |
 | NM3 | STATUS switch S1 on the FIS panel | 5 wires: 5 = 8, 4 = 4, 3 = 2, 2 = 1, 1 common | Read by FIS |
 
 More about RS485: [bus wiring](../Communication/inter-board-bus/1-wiring.md).
@@ -68,6 +69,7 @@ More about RS485: [bus wiring](../Communication/inter-board-bus/1-wiring.md).
 
 | From | To | Carries |
 |---|---|---|
+| Photomultiplier socket VX1 | DH15 | Signal of the secondary electron detector *[S: 39]* |
 | DH12 | NP5 | Video for the picture |
 | DH13 | CD11 | Video for the automatic functions: 2 RD signal, 1 BN shield. **Pin 3 stays empty.** Before revision A of sheet 39 (1998-02-05) the signal wire was orange and on pin 3, which is not connected on CD. With such a cable the automatic functions get no picture *[S: 22, 39; effect I]* |
 | NP7 | CH8 | Scan timing, 10 wires |

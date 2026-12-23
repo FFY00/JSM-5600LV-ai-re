@@ -141,6 +141,6 @@ Capacitors: C11–C14 100 µF 25 V at the inputs, C16, C17, C20, C21, C29, C31 2
 
 ## Differences and open points
 
-- The drawing has hand changes on U32 (318 → AD847) and on R57 and R46. R57 is 18.2 kΩ, as on Filipe's board *[S: 41; P]*, and R46 953 Ω. C104 is crossed out, and is empty on Filipe's board. [Revisions](../../Documents/drawing-revisions.md#detector-and-video)
+- The drawing has hand changes on U32 (318 → AD847) and on R57 and R46. R57 is 18.2 kΩ, as on Filipe's board *[S: 41; P]*, and R46 953 Ω. The first digits of the handwritten R46 and R45 (4.99 kΩ) are hard to read, but these are the printed values too, and the only standard 1% values that fit *[I]*. C104 is crossed out, and is empty on Filipe's board. [Revisions](../../Documents/drawing-revisions.md#detector-and-video)
 - Filipe's board is probably PP02143-4 ([photo page](../../sem-ffy00-photos.md)). The drawing shows no board number that can be compared.
 - The backscatter boards are called PK01251 on these sheets. The drawing in the book is [PK02251](../../Hardware/options.md).

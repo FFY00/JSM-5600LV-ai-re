@@ -6,13 +6,13 @@
  * Wiring, with everything switched off. 1 kOhm in series in each of the lines to 2, 3, 4 and 5:
  *   chip 1 DATA     - Arduino 2        chip 5 GND      - GND
  *   chip 2 CLK      - Arduino 3        chip 6          - leave open
- *   chip 3 OE/RESET - Arduino 4        chip 7 VPP, 8 VCC - both to 5 V, with 100 nF to GND
+ *   chip 3 OE/RESET - Arduino 4        chip 7, 8 VCC   - both to 5 V, with 100 nF to GND. Never more than 5.25 V
  *   chip 4 CE       - Arduino 5
  * Use a 5 V board only. A 3.3 V board would be damaged by the 5 V on DATA.
  *
  * Serial monitor or terminal at 115200. Send one letter:
  *   r   read. OE/RESET is held high, as on the NP board
- *   R   read with OE/RESET held low, for a chip set the other way round
+ *   R   read with OE/RESET held low. This is the factory setting, so try it if r gives only FF
  * Save what comes out as a text file and check it with check_copy.py.
  * Timing: XC17S00 data sheet DS030, 5 V types. Everything here is far slower than required.
  */

@@ -3,15 +3,16 @@
 
   python3 check_copy.py copy1 [copy2 ...]     check each, and compare them
   python3 check_copy.py copy1 -o u29.bin      also write the 41,164 useful bytes, first bit = highest bit
-  python3 check_copy.py trace.csv --csv CLK DATA     a logic analyser recording: names or numbers (from 0) of the columns
+  python3 check_copy.py start.bin --raw 0 1          a recording from sigrok-cli -O binary: channel numbers of clock and data
+  python3 check_copy.py start.csv --csv CLK DATA     a recording as CSV: names or numbers (from 0) of the columns
 
-A copy can be a binary file from a programmer, the text that xc17_reader.ino prints, or a CSV recording.
+A copy can be a binary file from a programmer, the text that xc17_reader.ino prints, or a recording.
 Bit order and inversion are found by themselves.
 
 The format is in Xilinx DS060, tables 16 and 17: 1076 frames of 306 bits, each with 4 check bits at its end.
 How the check bits are calculated is not in the data sheet. It was worked out by Project Combine
 (prjcombine, public/xilinx-bitstream, licence 0BSD) and is written again here.
-So a single wrong bit is always found. It is in the first frame that is named, or one or two frames before it.
+So a single wrong bit is always found, and nearly always its exact place. The file written with -o is not corrected.
 """
 import argparse, csv, re, sys
 
@@ -35,8 +36,20 @@ def from_csv(path, clk, data):
     return ''.join(bits)
 
 
-def load(path, cols):
-    if cols: return from_csv(path, *cols)
+def from_raw(path, clk, data, least):
+    """The same from raw samples, one byte each. A clock level shorter than 'least' samples is taken for noise."""
+    letter = bytes(99 if s >> clk & 1 else 97 + (s >> data & 1) for s in range(256))      # c = clock high, a and b = low with data 0 and 1
+    s = open(path, 'rb').read().translate(letter)
+    if least > 1:
+        k = least - 1
+        s = re.sub(rb'(?<=[ab])c{1,%d}([ab])' % k, lambda m: m.group(1) * len(m.group()), s)
+        s = re.sub(rb'(?<=c)[ab]{1,%d}(?=c)' % k, lambda m: b'c' * len(m.group()), s)
+    return b''.join(re.findall(rb'([ab])c', s)).translate(bytes.maketrans(b'ab', b'01')).decode()
+
+
+def load(path, a):
+    if a.csv: return from_csv(path, *a.csv)
+    if a.raw: return from_raw(path, *a.raw, a.least)
     raw = open(path, 'rb').read()
     text = raw.decode('latin-1')
     if 'BEGIN' in text and 'END' in text:
@@ -61,43 +74,76 @@ def step(crc, b):
     return (crc << 1 & 0xffff) ^ (0x8005 if top else 0)
 
 
+def run(b, crc, f, frames, size):
+    """The check value after frame f, and whether the frame is right."""
+    fr = b[40 + f * size:40 + (f + 1) * size]
+    for c in ('1' + fr[1] * 2 + fr[3:]) if f == 0 else fr: crc = step(crc, c == '0')           # the bits go in inverted
+    return crc, fr[0] == '0' and not crc & (0x7ff if f == frames - 1 else 15)
+
+
+def find_bit(b, crcs, f, frames, size):
+    """Positions where changing one bit makes frame f and those after it right. The check value carries on
+    from frame to frame, so one wrong bit spoils nearly everything behind it."""
+    first, found = max(0, f - 3), []
+    for pos in range(40 + first * size, 40 + (f + 1) * size):
+        if pos == 42: continue                                                                # this one switches the check bits on
+        x = b[:pos] + '10'[int(b[pos])] + b[pos + 1:40 + (f + 11) * size]
+        g = (pos - 40) // size; crc = crcs[g]
+        while g < min(frames, f + 10):
+            crc, ok = run(x, crc, g, frames, size)
+            if not ok: break
+            g += 1
+        else: found.append(pos)
+    return found
+
+
 def check(bits):
-    """(what it is, list of bad frames, list of remarks, useful bits) or None if there is no header."""
-    for m in re.finditer('(?=1{8}0010([01]{24})1111)', bits[:4000]):
+    """(what it is, good or not, list of remarks, useful bits) or None if there is no header."""
+    for m in re.finditer('(?=1{8}0010([01]{24})1111)', bits[:100000]):
         start, length = m.start(), int(m.group(1), 2)
         for name, (frames, n) in SIZES.items():
             if abs(length - (40 + frames * (n + 5) + 8)) <= 64: break       # tools count the filling a little differently
         else: continue
-        b = bits[start:]
-        total = 40 + frames * (n + 5) + 8
-        size = (total + 8 + 7) // 8 * 8
-        if len(b) < total: return name, None, ['only %d of %d bits are there' % (len(b), total)], b
-        pos, crc, bad, notes = 40, 0, [], []
-        with_crc = b[pos + 2] == '0'
-        for f in range(frames):
-            fr = b[pos:pos + n + 5]; pos += n + 5
-            if with_crc:
-                feed = ('1' + fr[1] * 2 + fr[3:]) if f == 0 else fr
-                for c in feed: crc = step(crc, c == '0')           # the bits go in inverted
-                ok = fr[0] == '0' and crc & 15 == 0
-                if f == frames - 1: ok = ok and crc & 0x7ff == 0
-                if not ok: bad.append(f)
-            elif fr[0] != '0' or fr[-4:] != '0110': bad.append(f)
-        notes.append('check bits: ' + ('calculated for each frame' if with_crc else 'fixed pattern 0110. They find lost bits, but not every wrong one'))
-        if b[pos:pos + 8] != '01111111': notes.append('the end mark is wrong')
+        b, size = bits[start:], n + 5
+        total = 40 + frames * size + 8
+        if len(b) < total: return name, False, ['only %d of %d bits are there' % (len(b), total)], b
+        useful = b[:(total + 15) // 8 * 8]
+        good, notes = True, []
         if start: notes.append('%d bits before the start' % start)
-        return name, bad, notes, b[:size].ljust(size, '1')
+        if b[42] == '0':
+            notes.append('check bits: calculated for each frame')
+            crcs, f = [0], 0
+            while f < frames:
+                crc, ok = run(b, crcs[f], f, frames, size)
+                if ok: crcs.append(crc); f += 1; continue
+                good = False
+                at = find_bit(b, crcs, f, frames, size)
+                if len(at) != 1 or len(notes) > 40:
+                    notes.append('frame %d: %s. The rest was not checked' % (f, 'more than one place could be the wrong bit' if at else
+                                 'no single wrong bit explains it. Either bits are missing or added here, or several are wrong'))
+                    break
+                k = at[0]
+                notes.append('frame %d: ONE WRONG BIT, number %d from the start mark, byte %05X. It was read as %s' % ((k - 40) // size, k, k // 8, b[k]))
+                b = b[:k] + '10'[int(b[k])] + b[k + 1:]
+                f = (k - 40) // size; del crcs[f + 1:]
+        else:
+            notes.append('check bits: fixed pattern 0110. They find lost bits, but not every wrong one. Make a third copy under other conditions')
+            bad = [f for f in range(frames) if b[40 + f * size] != '0' or b[36 + (f + 1) * size:40 + (f + 1) * size] != '0110']
+            if bad: good = False; notes.append('%d frames without their marks, the first is frame %d' % (len(bad), bad[0]))
+        if b[total - 8:total] != '01111111': good = False; notes.append('the end mark is wrong')
+        return name, good, notes, useful
     return None
 
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('copy', nargs='+'); a.add_argument('-o', '--out'); a.add_argument('--csv', nargs=2, metavar=('CLK', 'DATA'))
+    a.add_argument('--raw', nargs=2, type=int, metavar=('CLK', 'DATA')); a.add_argument('--least', type=int, default=1, metavar='SAMPLES')
     a = a.parse_args()
     good, seen = True, []
     for path in a.copy:
         print(path)
-        bits = load(path, a.csv)
+        bits = load(path, a)
         print('  %d bits' % len(bits))
         if not bits or len(set(bits)) == 1:
             print('  BAD: all bits are the same. The chip was not enabled, or not connected.'); good = False; continue
@@ -106,14 +152,11 @@ def main():
             if r: break
         else:
             print('  BAD: no start mark of an XCS40 found.'); good = False; continue
-        kind, bad, notes, useful = r
+        kind, ok, notes, useful = r
         print('  contents for: %s, %s' % (kind, name))
         for n in notes: print('  ' + n)
-        if bad is None or bad or 'the end mark is wrong' in notes:
-            good = False
-            if bad: print('  BAD: %d frames with errors, the first is frame %d' % (len(bad), bad[0]))
-            else: print('  BAD')
-        else: print('  GOOD: all %d frames are right' % SIZES[kind][0])
+        if ok: print('  GOOD: all %d frames are right' % SIZES[kind][0])
+        else: good = False; print('  BAD')
         seen.append((path, useful))
     for path, u in seen[1:]:
         n = sum(x != y for x, y in zip(seen[0][1], u)) + abs(len(seen[0][1]) - len(u))

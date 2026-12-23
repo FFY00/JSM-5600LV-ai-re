@@ -125,7 +125,7 @@ Supply ±5 V comes from DH9 to BE14: pin 3 +5 V, pin 1 −5 V. Capacitors: C107,
 
 Sheets 72 and 73 show the unit 5800-DMACBL for the JSM-5800: relays that connect the holder or a Faraday cup to a current meter (Keithley 485). There are two versions. Without a cup (sheet 72) the relay board is PK01149, and only RY3 leads the holder to the meter. With a cup (sheet 73) it is PK01221: RY1 leads the cup to the meter, RY3 and RY2 in series the holder. On both, RY4 leads the holder to the touch alarm, and RY5 allows only one of RY3 and RY4 at a time. These boards belong to the older machine. **On a JSM-5600 the ACU does this,** through AT18 (cup) and AT19 (meter switch). *[S: 61]* The drawings of those two, PK02222 and PK02631, are not in the book.
 
-What carries over: the meter reads the current that leaves the holder, and the **touch alarm uses the same wire**. Relay RY5 chooses one of the two. **At rest the holder goes to the meter,** and the alarm works only while the line RELAY+ is high. *[S: 72]* Whether the 5600 rests the same way is not drawn.
+What carries over: the meter reads the current that leaves the holder, and the **touch alarm uses the same wire**. Relay RY5 chooses one of the two. **At rest the holder goes to the meter,** and the alarm works only while the line RELAY+ is high. *[S: 72]* The 5600 probably works the same way, because plug AT19 has +24 V, the control line and 0 V on the same pins as EK8. Then **low at AT19 pin 3 means holder to the meter, and high means holder to ground,** since pin 1, the touch line of the 5800, is 0 V on AT19. *[S: 63, 72; I]*
 
 ## Motor stage supply
 

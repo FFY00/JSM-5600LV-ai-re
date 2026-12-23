@@ -3,7 +3,7 @@
 Every sheet of the JEOL circuit diagram book for the JSM-5500, 5600 and 5600LV, and the page here that explains it. **PDF page = sheet number + 3.** The drawings themselves are not in this repository.
 
 - Drawings are called PK, boards PP, with the same digits. Two letters mark the board and start its connector names.
-- "Last revision" is the newest one written on the sheet with a readable date. An empty field means none is written there. Smaller notes without a letter are left out. A multi-page drawing often lists the revisions on its first sheet only, **so look there for the state of the whole drawing.** The later sheets can carry changes of those revisions without a date.
+- "Last revision" is the newest one written on the sheet with a readable date. An empty field means none is written there. On sheets 12 and 58 only the letter is written, and the date comes from the first sheet of the drawing. Smaller notes without a letter are left out. A multi-page drawing often lists the revisions on its first sheet only, **so look there for the state of the whole drawing.** The later sheets can carry changes of those revisions without a date.
 - What each revision letter changed: [drawing revisions](../Documents/drawing-revisions.md).
 - JEOL's own notice in the book: circuits may differ a little from the delivered instrument.
 

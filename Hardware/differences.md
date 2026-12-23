@@ -80,7 +80,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | PA45 pins 1 and 8 | 18: 8 output, 1 current limit | 34: 1 output, 8 current limit | [Probably sheet 18](../Boards/CF-scan-drive/README.md#the-power-amplifiers) |
 | Wire numbers W312, W317, W254 | Used twice | | [Grounding](grounding.md#unclear-on-the-drawings) |
 | Backscatter board | 41, 42: PK01251 | 69 to 71: PK02251 | PK02251 |
-| Sheet 58 title | "5800-LV" | Index: 5600-LV | 5600-LV |
+| Name of the low vacuum unit | 58, label at plug F+9: "5800-LV" | Titles of 57 and 58: 5600-LV | 5600-LV |
 
 ## Hand changes in the book
 

@@ -25,6 +25,7 @@ Each topic has one page. Add your row when you add a page.
 | [Logic, memory and converter chips](logic-chips.md) | How long GALs and EPROMs last, how to copy NP U29, U65 and U67, replacements, video and D/A chips |
 | [FIS and imaging](fis-and-imaging.md) | Real speed of the V50, SCSI speed, reading and checking U29 and U65, open image capture devices |
 | [Low vacuum](low-vacuum.md) | Using LV, JEOL's description, data sheets of board FP and the power box, pump G-100D |
+| [Automatic functions](automatic-functions.md) | JEOL's patents on focus, stigmator and contrast, the height sensor, a replacement for the A/D converter MP8775 |
 | [Searches without a result](not-found.md) | What was looked for and not found, so that nobody repeats it |
 
 ## Rules for this folder

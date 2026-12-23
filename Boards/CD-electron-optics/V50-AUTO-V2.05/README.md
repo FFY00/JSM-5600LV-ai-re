@@ -65,7 +65,7 @@ One program split over two EPROMs, labelled TR0105-002, version 2.05: [U22](../.
 | **Which model does Filipe's PC name?** It decides whether gun alignment works | Open `sem.ini` in the Windows folder, section `[System]`, line `Type` |
 | What is a normal video reference? The calibration 1E13 aims at exactly **80**, so a value near 80 is expected *[F: F2970; I]*. In 2002 Filipe's PC stored OFFSET 151 (97h) and GAIN 128 (80h) *[D: [2002 values](../../../sem-ffy00-adjustment-2002.md)]*. That is one machine, not a norm, and the reference it gave was not recorded | Watch for the 1E87 01xx message during start-up, on a healthy machine |
 | How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives 6 to 12 s for the first focus and 1.6 to 4 s for later ones. It leaves out the computing, see [how exact these times are](2-auto-functions.md#how-exact-these-times-are) |
-| What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
+| Does the height sensor give [the calculated voltages](2-auto-functions.md#the-height-sensor-is-a-potentiometer)? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
 | Does `stigma.ini` on Filipe's PC still hold the values of 2002? | Open the file. 2048 everywhere means that it was replaced |
 | What are search curves on a healthy machine like? | Send 6E08 0001 after a good focus and keep the answer. Until then, compare with the [simulated curves](4-firmware.md#search-curves) |
 
@@ -82,7 +82,7 @@ One program split over two EPROMs, labelled TR0105-002, version 2.05: [U22](../.
 - **Comparison:** all 1,083 routines of V1.24 were matched with the 1,056 of V2.05. 841 are identical apart from addresses. The changed ones were read.
 - **Disassembly:** all 44,080 instructions agree with `ndisasm` in length, operation and branch targets.
 - **Emulator:** 37 scenarios with 65 checks, all pass. They run the real program with the real scan tables from Filipe's U65 and U75. The 23 scenarios of V1.24 are all included.
-- **Difficult conditions:** 53 more tests with 110 checks, all pass: samples, noise, distances, faults, stops, lost messages and the values of 2002.
+- **Difficult conditions:** 54 more tests with 113 checks, all pass: samples, noise, distances, faults, stops, lost messages and the values of 2002.
 - **The complete start-up of the PC,** with the values of 2002 and with those of 5.26, was sent to the program. It accepted every message.
 - **PC side:** the start-up of `SEM32.DLL` 5.26 was run with four model names.
 - **Ports:** every port the program uses matches GAL U53 and sheet 21. Every register it writes on another board was found on that board's sheet.

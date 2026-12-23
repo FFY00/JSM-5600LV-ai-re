@@ -71,7 +71,7 @@ DH13 → CD11 → filter → **U64** (selects video or Z sensor, AC or DC) → U
 |---|---|
 | TP1 | Video from DH |
 | TP2 | Input of the A/D converter U58 |
-| TP3 | Z sensor |
+| TP3 | Z sensor: 1.0 V − voltage at CD12 pin 3. [Expected values](2-auto-functions.md#the-height-sensor-is-a-potentiometer) |
 | TP4, TP5 | Offset and gain from U59 |
 | TP11, TP13 | Scan pattern H, V. See [CD-U65](../U65/README.md#expected-signals) |
 
@@ -172,7 +172,7 @@ U65 (V) and U75 (H) hold curves that replace the normal scan during sampling. Th
 | CD5–CD9 | CF, CE, DH, option, CH | Shared bus |
 | CD10 | Power | 1: −5 V, 2: analog ground, 3: digital ground, 4: +5 V |
 | CD11 | DH13 | Video on pin 2, shield on pin 1. [A cable from before revision A of sheet 39 (1998-02-05) has it on pin 3](../../../Hardware/cables.md#signals), which is not connected here: no picture for the automatic functions *[S: 22, 39; effect I]* |
-| CD12 | Z sensor | 3: signal, 5: 2 V |
+| CD12 | Z sensor, [a potentiometer](2-auto-functions.md#the-height-sensor-is-a-potentiometer) | 5: 2 V out, 3: signal, 1 and 2: ground. 1 MΩ from 3 to ground |
 | CD13 | CH11 | Scan pattern H and V |
 
 *[S: sheets 19–23]*

@@ -54,7 +54,7 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 |---|---|
 | What is a normal video reference? The calibration 1E13 aims at exactly **80**, so a value near 80 is expected *[F: F392C; I]*. In 2002 Filipe's PC stored OFFSET 151 (97h) and GAIN 128 (80h) *[D: [2002 values](../../../sem-ffy00-adjustment-2002.md)]*. That is one machine, not a norm, and the reference it gave was not recorded | Watch for the 1E87 01xx message during start-up, on a healthy machine |
 | How long does each function really take? | Time from 5304 to 5302 on the RS485 bus. The emulator gives 7 to 12 s for the first focus and 1.6 to 4 s for later ones. It leaves out the computing, see [how exact these times are](2-auto-functions.md#how-exact-these-times-are) |
-| What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
+| Does the height sensor give [the calculated voltages](2-auto-functions.md#the-height-sensor-is-a-potentiometer)? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
 
 **Settled from the programs and drawings, without a measurement:**
 
@@ -66,7 +66,7 @@ The firmware is one program split over two EPROMs: [U22](../../../Firmware/termi
 
 - **Disassembly:** all 43,967 instructions agree with `ndisasm` in length, operation and branch targets.
 - **Emulator:** 23 scenarios with 32 checks, all pass. They run the real program with the real scan tables from U65 and U75.
-- **Difficult conditions:** 52 more tests with 110 checks, all pass: samples, noise, distances, faults, stops and lost messages.
+- **Difficult conditions:** 53 more tests with 113 checks, all pass: samples, noise, distances, faults, stops and lost messages.
 - **Ports:** every port the program uses matches GAL U53 and sheet 21. Every register it writes on another board was found on that board's sheet.
 - **Tables:** the kV codes match the tables in EOS and HT. The magnification codes come from the PC program's `_MAG.DAT`.
 - **Not checked:** the LaB6 case.

@@ -41,15 +41,15 @@ The order of the last messages varies a little. *[F: E09FC, E0A6E, EF6F6; E: `ac
 
 | One run, sample at 20 mm | Emulator | Of it delays | Of it sampling and waiting for answers | Computing, not counted |
 |---|---|---|---|---|
-| Contrast, 5201 | 2.4 s | 1.3 s | 1.0 s | about 0.5 s |
-| Focus, first time | 7.8 s | 3.9 s | 3.9 s | about 2.2 s |
-| Focus, again | 2.2 s | 1.0 s | 1.2 s | about 0.7 s |
-| Stigmator, 5401 | 2.4 s | 0.4 s | 2.0 s | about 0.8 s |
+| Contrast, 5201 | 2.4 s | 1.3 s | 1.0 s | 0.5 s |
+| Focus, first time | 7.8 s | 3.9 s | 3.9 s | 2.1 s |
+| Focus, again | 2.2 s | 1.0 s | 1.2 s | 0.6 s |
+| Stigmator, 5401 | 2.4 s | 0.4 s | 2.0 s | 0.7 s |
 | Full gun alignment | 36.5 s | 27.7 s | 8.8 s | about 0.3 s |
 
 - **Sampling** is set by the timer crystal, so it is exact for the clocks in the listing. *[C]*
-- **Delays** are counting loops at E0462. One unit is 0.095 ms at 9.83 MHz. The program sets no wait states for memory (port FFF5 = 00). If the board adds some, the delays get longer. *[C; F]*
-- **Computing** is estimated from the instructions that ran, at about 9 clocks each. It may be wrong by half. *[C, rough]*
+- **Delays** are counting loops at E0462. One unit is 0.095 ms at 9.83 MHz. The program sets no wait states for memory (port FFF5 = 00). Memory refresh adds 3%. If the board adds waits, the delays get longer. *[C; F]*
+- **Computing** is added up from NEC's clock table for each instruction that ran, on average 0.9 µs. It is a lower limit. The same method gave 152 ms for the FIS program, where [a recording shows 150 ms](../../../Research/fis-and-imaging.md). This board has the same crystal and refresh. *[C]*
 - **Answers** of the other boards are simulated and come quickly. Slow boards add time.
 
 ### When a function is skipped
@@ -209,7 +209,28 @@ The cause is a programming fault. "No distance" is stored as −1 and should sta
 | 8 mm | Right up to ×18,000, not certain above |
 | 12 mm | Right at ×5,800, wrong at ×185,000 |
 
-To check, compare the reported height 3Fxx with the real distance. What the program reads with the sensor cable (CD12) unplugged is not known.
+**To check, measure the sensor with a meter,** see the next section.
+
+### The height sensor is a potentiometer
+
+**VR1 has three wires: 2 V on one end, ground on the other, the slider to CD12 pin 3.** *[S: sheets 18 and 22]* Its full travel corresponds to **55 mm**. Three things agree: the circuit gives 170 steps of the A/D converter for 2 V, the program's formula gives 170 steps for 55 mm, and `ADJUST.INI` holds the gain (153) that this needs. *[C; F; D]*
+
+| Height, mm | 5 | 10 | 20 | 30 | 48 |
+|---|---|---|---|---|---|
+| CD12 pin 3, V | 1.82 | 1.64 | 1.27 | 0.91 | 0.25 |
+| CD TP3, V | −0.81 | −0.63 | −0.27 | +0.10 | +0.75 |
+
+*[C; E: `sensor_wires`]* 1 mm is 36 mV. **The change from one height to another is more reliable than the single value,** because the offset is adjusted for each machine. With the offset of 2002 (130 instead of 125) pin 3 is about 0.04 V higher.
+
+| Fault | Pin 3 | What the program does |
+|---|---|---|
+| Unplugged, or the 2 V wire (red) or slider wire (white) open | 0 V | About 56 mm. 52 mm or more counts as **no sensor**, 3F00. Same as a dead sensor, see above |
+| **Ground wire (green) open** | 2 V | **Taken for a real 5 mm,** 3F05 at every height. Focus misses at medium and high magnification |
+| Worn track | Jumps while the stage moves | Full search each time, or a miss |
+
+*[C; E: `sensor_wires`]* **Test with the power on:** pin 5 must have 2.0 V, and pin 3 must rise smoothly while the stage goes up. **Plug and unplug only with the power off,** as the manual says.
+
+**Do not start the calibration (1E14 1401) with the sensor unplugged or away from 20 mm.** It then stores offset 00, and the program finds no distance at 20 mm. Write down `[ZSENSOR]` in `adjust.ini` first. *[F; C]*
 
 ### Magnification matters
 

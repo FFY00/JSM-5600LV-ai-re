@@ -197,7 +197,7 @@ For DAC8248 and AD602 see [Converters and filters](parts-and-drawings.md#convert
 |---|---|---|---|
 | AD7541 | CH, picture height D/A U32 | AD7541A: not for new designs. **LTC7541A and MX7541A: in production,** described by the maker as direct replacements | [LTC7541A](https://www.analog.com/en/products/ltc7541a.html), [MX7541A](https://www.analog.com/en/products/mx7541a.html) |
 | AD7528, PM7528 | CD, CE, CF, CH, FP, EF, EH | TLC7528 is interchangeable and still sold | [Texas Instruments](https://www.ti.com/product/TLC7528) |
-| MP8775 | CD | No maker's replacement found. The [TLC5510](https://www.ti.com/product/TLC5510) does the same job, but has 24 pins instead of 20 | [Summary page](https://dtsheet.com/model/2681905), search result only |
+| MP8775 | CD | No maker's replacement found. The [TLC5510](https://www.ti.com/product/TLC5510) does the same job, but has 24 pins instead of 20. **[Pin table for an adapter](automatic-functions.md#mp8775-to-tlc5510a)** | [Summary page](https://dtsheet.com/model/2681905), search result only |
 | MB89352A | NM, SCSI | Obsolete. No replacement found | [Listing](https://datasheets360.com/part/detail/mb89352psh/3143697986521264260/) |
 
 ## Downloaded files

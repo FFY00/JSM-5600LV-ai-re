@@ -395,6 +395,27 @@ def dead_sensor():
     check('below 42 and from 72 up: all but the first end far too high', all(min(e[1:]) > 200 for (z, g), e in r.items() if not 0x42 <= g <= 0x71))
 
 
+def z_volts(v, offset=130, gain=153):
+    "A/D number for a voltage on CD12 pin 3, calculated from sheet 22 (R27, R32, R41, R20 to R26). Offset and gain as in the settings of 2002"
+    return max(0, min(255, round(256 * (v - 4.03 * 4.99 / 20 + 4.03 * 5.62 / 9.09 - 4.03 * offset / 256 * 5.62 / 11.3) / (4.03 * gain / 256 * (1 + 499 / 2000)))))
+
+
+def sensor_wires():
+    "Height sensor as a potentiometer on 2 V: voltages for each height, an open wire, and offset 00"
+    r = {}
+    for mm in (5, 10, 20, 30, 48):
+        v = 2 * (1 - mm / 55); m = scene(20); m.z = z_volts(v, 125); m.run(seconds=1); r[mm] = [w[0] & 255 for _, w in m.sent if w[0] >> 8 == 0x3F][-1]
+        print('    %2d mm: pin 3 %.2f V, TP3 %+.2f V, code %02X, reported %d mm' % (mm, v, 1.005 - v, m.z, r[mm]))
+    check('voltage and program agree within 1 mm', all(abs(r[k] - k) <= 1 for k in r))
+    for name, v in (('unplugged, or pin 3 or 5 open: 0 V', 0), ('pin 2 open: 2 V', 2)):
+        for mag in (0x38, 0x50, 0x80):
+            m = scene(20, mag=mag); m.z = z_volts(v); m.run(seconds=1); d = [w[0] & 255 for _, w in m.sent if w[0] >> 8 == 0x3F][-1]; r[v, mag] = d, [focus(m)[0] for _ in range(3)]
+            print('    %s, code %02X, reported %d mm. Focus at magnification %02X: %s' % (name, m.z, d, mag, '  '.join('%+.0f' % x for x in r[v, mag][1])))
+    check('0 V counts as no sensor', all(r[0, g][0] == 0 for g in (0x38, 0x50, 0x80)))
+    check('2 V is taken for a real distance of 5 mm', all(r[2, g][0] == 5 for g in (0x38, 0x50, 0x80)))
+    a = z_volts(1.31) , z_volts(1.31, 0); print('    20 mm with offset 130: %.0f mm. With offset 00: %.0f mm' % tuple(55 - (x - 43) * 0.3235 for x in a))
+
+
 def sensor_error():
     "Second focus when the height sensor is wrong by a few mm, at three magnifications"
     r = {}
@@ -753,7 +774,7 @@ def chain_signals():
 
 
 ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_magnifications, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, relay_step_back, flat_picture, signals, idle,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, sensor_error, dead_sensor_backscatter, bias_no_current, stigmator_chains, chain_signals, z_wrong_place, send_race, report_queue_full, faults]
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, sensor_error, sensor_wires, dead_sensor_backscatter, bias_no_current, stigmator_chains, chain_signals, z_wrong_place, send_race, report_queue_full, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

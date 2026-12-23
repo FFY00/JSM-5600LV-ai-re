@@ -269,7 +269,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 |---|---|
 | **`[ASD] AFD=ON` with no stigmator table wrecks the stigmators and focus.** With auto-focus-and-stigmator enabled but no stigmator calibration table loaded, the routine drives the stigmators and focus to garbage and still reports success *[D]* | Keep `AFD=OFF` unless a stigmator table is loaded; check `[ASD]` in the PC's ini |
 | What are search curves on a healthy machine like? | Send 6E08 0001 after a good focus and keep the answer |
-| What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
+| Does the height sensor give [the calculated voltages](Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-height-sensor-is-a-potentiometer)? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
 | **Which model does Filipe's PC name?** It decides whether gun alignment works | Open `sem.ini` in the Windows folder, section `[System]`, line `Type` |
 | Does `stigma.ini` on Filipe's PC still hold the values of 2002? | Open the file. 2048 everywhere means that it was replaced |
 
@@ -459,7 +459,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 |---|---|
 | **Can auto-contrast end at 000 (black) on a weak image?** On V1.24 it walks brightness/contrast to rest the video A/D near 80; a weak COMPO or SHADOW signal that never reaches ~80 can bottom it out at contrast 000 and still report success *[D]* | Avoid auto-contrast on a weak detector signal; if the image blacks out, reset contrast by hand |
 | **`[ASD] AFD=ON` with no stigmator table wrecks the stigmators and focus.** With auto-focus-and-stigmator enabled but no stigmator calibration table loaded, the routine drives the stigmators and focus to garbage and still reports success *[D]* | Keep `AFD=OFF` unless a stigmator table is loaded; check `[ASD]` in the PC's ini |
-| What does the Z sensor give? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
+| Does the height sensor give [the calculated voltages](Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-height-sensor-is-a-potentiometer)? On Filipe's board CD12 has a cable, so it is probably fitted | CD TP3, or CD12 pin 3. Compare 3Fxx on the bus with the real distance |
 
 **GALs** — `Boards/ES-external-scan/GALs`
 

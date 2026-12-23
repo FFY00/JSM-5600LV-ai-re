@@ -118,7 +118,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | TH1, water thermostat | E-Z-204 | Closed when cold |
 | TH2, DP thermostat | MQT8K60XD, the first 8 may be a B | Opens when hot |
 | Bias motors, needle valve motor | TG-01A and similar, with 10 kΩ pots (22HP10, RA16) | Worn pot track: value jumps |
-| Z sensor | EWS-L7 | Wrong working distance |
+| Z sensor VR1 | EWS-L7, [a potentiometer on 2 V](../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-height-sensor-is-a-potentiometer) | Wrong working distance, automatic focus misses |
 | Key switch | KE320 | Carries mains |
 | Breakers | NB1 30 A, LV box NB1 15 A | |
 | Mains noise filters | GT22001V, 20 A: NF1 and NF2 in the main supply, NF1 in the LV box | [Filters, not breakers](../Research/parts-and-drawings.md#mains-filter-gt-22001v). Shorted: a breaker trips. Open: that half is dead *[I]* |

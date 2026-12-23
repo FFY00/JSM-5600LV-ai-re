@@ -13,6 +13,8 @@ This page covers the shared circuit, patterns, use and measurements. The [U75 pa
 | [scan-pattern.csv](scan-pattern.csv) | Every point of all six patterns, both axes |
 | [scan_pattern.py](scan_pattern.py) | Rebuilds the tables, simulates the address logic, draws the pictures |
 
+**Why not a normal picture?** JEOL's patent of 1993 says that a figure eight needs less current and time than a full raster, but can miss a detail that lies off its path. *[[Patents](../../../Research/automatic-functions.md#jeols-patents)]*
+
 ## Which microscopes this covers
 
 **Filipe's chip (FFY00) is identical to terminus', so this page applies to both microscopes.** All 32,768 bytes match, for U65 and for U75. *[D]*

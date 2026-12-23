@@ -67,3 +67,7 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Digital image capture fitted to a JSM-5600 | Scan generator, frame grabber, retrofit, FPGA, in seven languages | 2026-12-23 | [Devices for other models](fis-and-imaging.md#capturing-the-image-without-fis) |
 | Measured speed of an MB89352 | The number with speed, benchmark, X68000 | 2026-12-23 | Nothing |
 | Full data sheet of the MP8775 converter | Exar, Micro Power Systems, data sheet sites | 2026-12-23 | Sites refuse automatic reading. Search text only |
+| JEOL patent on automatic filament saturation, or on gun tilt and shift by picture brightness | English and Japanese terms, Google Patents, 1977 to 2005 | 2026-12-23 | Only [JPS567338A](automatic-functions.md#jeols-patents), a general axis alignment |
+| Faults of automatic focus, contrast or gun alignment on the 5000 and 6000 series | English, Japanese, German, Russian, mailing list 1997 to 2020 | 2026-12-23 | [One message, about a T330A](automatic-functions.md#owner-reports) |
+| Height sensor (Z sensor) of any JEOL SEM: type, fault, replacement | Model names with Z sensor, height sensor, potentiometer | 2026-12-23 | Nothing. [Solved from our drawings](automatic-functions.md#height-sensor) |
+| Relay gains and bandwidth of JEOL's backscatter amplifier, normal video level of a JEOL SEM | English and Japanese terms, patents, repair pages | 2026-12-23 | Nothing |

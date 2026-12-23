@@ -10,6 +10,7 @@ Facts from the JSM-5600LV instruction manual (1999) that matter for repair and u
 | Warm-up | About 20 minutes | Set by the diffusion pump temperature | Agree |
 | VENT and EVAC lamps both flash | Rotary pump failure, 3-6 | Same in the firmware | Agree |
 | Pressure search gives up | After 5 minutes | 315 s in the [LV firmware](../Boards/FP-low-vacuum/LV-V1.07/2-operation.md) | Agree |
+| Live picture | 15.75 kHz lines, 60 Hz, black and white, 1 V, 75 Ω *[JSM-5600 manual 1-7]* | The same, calculated from the [GAL chips](../Boards/NP-image-memory/GALs/README.md) | Agree |
 | **Fuses F2, F3, F7, F9** | 10, 8, 8 and 3 A, 5-17 | Drawing PK02100 says 8, 10, 3 and 2 A | **Disagree, not settled.** In terminus' photo the panel shows only the names F7 to F9, no values. Read the value on the fuse that is in the machine, and do not fit a larger one than the lower of the two until this is settled |
 | Resolution in low vacuum | 5.0 nm | Brochure says 4.5 nm | Disagree, no effect on repair |
 | Lowest pressure in low vacuum | 10 to 270 Pa adjustable, and a fixed 1 Pa mode | Brochure says 1 to 270 Pa | Same thing, worded differently |
@@ -79,6 +80,8 @@ What the manual lists, shortened. *[3-118, 3-119]*
 | Not sharp | Astigmatism, spot size too large, gun not aligned, specimen tilted, kV too low, aperture foil old, column dirty |
 | Noise or distortion | Specimen charging, spot size too small, wrong kV, specimen or parts loose, magnetic field, load current changing, aperture foil old, column dirty, **scintillator worn** |
 
+**Picture without the PC:** the plain JSM-5600 has a BNC socket for a TV monitor with this signal. The LV manual does not list it, but the [drawing](../Communication/pc-to-hardware/1-links.md#live-picture) shows VIDEO 2 as a BNC socket on the rear. A monitor for 525 lines and 60 Hz there would show whether the fault is in the microscope or in the PC. *[inferred, not tried]*
+
 Astigmatism that comes back after every correction means a worn aperture foil or a dirty column. *[3-46]*
 
 **Aligning the gun by hand,** when the automatic does not work *[3-39]*:
@@ -127,6 +130,7 @@ The chart is a general JEOL one. It names no model.
 | Time from air to ready | 1 min 40 s, low vacuum 1 min 30 s | About 2.5 min |
 | Rotary pumps | Two, 100 l/min each | One |
 | Diffusion pump | 420 l/s | |
+| Best pressure in the gun | 10⁻⁴ Pa range, 10⁻³ Pa range with 27 Pa in the chamber | 10⁻⁴ Pa range |
 | Power | 100 V ±10 %, 3.0 kVA | 2.5 kVA |
 | Weight, all parts | 536 kg | 483 kg |
 

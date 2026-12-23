@@ -1,6 +1,6 @@
 # A simulated microscope for the PC software
 
-**JEOL's software 5.26 runs on a present-day Linux computer without a microscope.** The main window opens, all values show, buttons work, simulated faults bring up JEOL's own messages, and a frozen picture arrives and can be saved. *[Tested 2026-12-23 with Wine 11.23]*
+**JEOL's software 5.26, and also 4.04, runs on a present-day Linux computer without a microscope.** The main window opens, all values show, buttons work, simulated faults bring up JEOL's own messages, and a frozen picture arrives and can be saved. *[Tested 2026-12-23 with Wine 11.23]*
 
 Use it to:
 
@@ -46,6 +46,18 @@ cd ~/virtual-sem/drive_c/SEM && WINEPREFIX=~/virtual-sem WINEDLLOVERRIDES='mscor
 ```
 
 The start takes about 30 s.
+
+## More programs that work with it
+
+| Program | How |
+|---|---|
+| Version 4.04 | A second Wine folder, made with `install.sh`. Then replace `C:\SEM`, `SEM32.DLL` and the settings files in `C:\windows` by those of 4.04 |
+| `dbmon.exe` | Start it after the main window, in its own terminal. Shows [every value by name](../../5.26/3-messages-and-troubleshooting.md#see-what-happens-inside-dbmonexe) |
+| `EDSI.EXE` | [Network control](../../5.26/11-network-control.md). `semnet.py 127.0.0.1` works with it |
+| Service tools | Copy the `Adjust` folder to `C:\Adjust`. All 25 open |
+| Reports, `DTP.exe` | **Need a printer in the system,** a PDF printer is enough. Else they crash |
+
+**`Run-time error '70'` when a window opens** comes from `SendKeys`, not from the simulator. [What to do](../../5.26/9-other-computers.md).
 
 ## Playing faults
 

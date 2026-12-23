@@ -1,6 +1,6 @@
 # What replacement software would need
 
-A summary for someone who wants to write new software. The commands themselves are documented separately in the [PC to microscope pages](../../Communication/pc-to-hardware/README.md) and in the [FIS V1.32 pages](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md), which are for terminus' machine.
+A summary for someone who wants to write new software. **To start, use the step by step guide [own software](../../Communication/pc-to-hardware/5-own-software.md)**, with tested programs. This page lists what JEOL's software does, so that nothing is forgotten. The commands themselves are documented separately in the [PC to microscope pages](../../Communication/pc-to-hardware/README.md) and in the [FIS V1.32 pages](../../Boards/NM-image-processor/FIS-V1.32/4-firmware.md), which are for terminus' machine.
 
 ## The link
 
@@ -45,7 +45,7 @@ A summary for someone who wants to write new software. The commands themselves a
 
 ## What the new software must also do
 
-The boards do not do these things by themselves. The JEOL software does.
+The boards do not do these things by themselves. The JEOL software does. **Order of the start-up:** [the list with about 330 commands](../../Communication/pc-to-hardware/3-running.md#start-up-of-pc-software-526).
 
 | Task | Where it is now |
 |---|---|
@@ -56,8 +56,11 @@ The boards do not do these things by themselves. The JEOL software does.
 | Look up gun bias, stigmator and focus alignment for the kV and working distance | `SEM32.DLL` with the tables of this microscope |
 | Forward panel keys and light its LEDs | `OKB.EXE` |
 | Move the motor stage | `MS.EXE` |
+| Convert spot number to lens value | `SEM32.DLL`, [table](7-controls-and-commands.md#spot-size) |
+| Correct focus and image shift after a kV change | `SEM32.DLL` with `afcalin.ini` and `adjust.ini` |
+| Get a picture only after "end of picture" (register D0) | Main window. Not in Scan 1 |
 
-Whether the HT and EVAC boards also block HT by themselves is in their own pages.
+The HT board switches off by itself when EVAC takes HT READY away. **No board notices that the PC is gone.**
 
 ## Other useful points
 

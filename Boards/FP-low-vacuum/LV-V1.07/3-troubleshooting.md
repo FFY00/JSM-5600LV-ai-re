@@ -2,7 +2,9 @@
 
 Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
-> **Safety.** The LV power box carries AC 100 V. Measure at the test points on FP instead. Switch off before unplugging FP1: with the position signal missing, the motor may be driven with no cut-off.
+> **⚠ The LV power box stays live with the main breaker off.** Its mains cable W9 starts at terminal TM1 of the power unit, before the main breaker NB1 (30 A). The key does not switch it off either. The box has its own breaker, also called NB1 (15 A), but that leaves its input terminals live. **Pull the mains plug before opening the box**, then discharge C1 (10,000 µF) and C2 (6,800 µF) through a resistor and check with a meter. *[S: 1, 58]*
+>
+> **Safety.** Measure at the test points on FP, not in the power box. Switch off before unplugging FP1: with the position signal missing, the motor may be driven with no cut-off.
 
 ## First look
 
@@ -43,7 +45,7 @@ Find the symptom, measure what the third column says, then follow the last colum
 | Pressure too high, TP2 between 0.25 and 0.35 V | Air from elsewhere. The needle often stops at position 1 to 5, not at 0 *[E: `leak_floor_all`]* | Pressure with VV2 closed (1 Pa setting) | Falls to the end of the scale | Leak, RP2, VV3, foreline trap |
 | Pressure too low, TP2 above 3.5 V | No air comes in | LED VV2 on FH, then whether VV2 clicks | On, clicks | VV2 coil, inlet filter, needle |
 | After a restart of the PC program the needle moves but the pressure stays at the bottom. VV2 dark on FH | This board had closed VV2 (1 Pa setting or manual position 0) and now believes it is open *[E: `lv_pair_fuzz.py` 1pa_manual, zero_steps]* | Choose 1 Pa, then the pressure you want | VV2 lights | Nothing is broken. [Why](2-operation.md#where-the-two-can-disagree) |
-| RP2 does not run | Its motor protector has tripped. *[M: 3-7 shows it for "the RP" without saying which. That RP2 has the same button is I]* | **First, with the key at OFF, press the manual reset button on the side of the RP2 motor housing** | RP2 starts and keeps running | It trips again: cold room, oil, motor. Never starts: relay RY2, fuse F1 and the 24 V from FH10 |
+| RP2 does not run | Its motor protector has tripped. *[M: 3-7 shows it for "the RP" without saying which. That RP2 has the same button is I]* | **First, with the key at OFF, press the manual reset button on the side of the RP2 motor housing** | RP2 starts and keeps running | It trips again: cold room, oil, motor. Never starts: the 24 V from FH10, then relay RY2 and fuse F1 in the power box. **Mains plug out first** |
 | Pressure too low, VV2 dark on FH | The request to open VV2 was lost. Neither board repeats it *[E: `lost_vv2`]* | Start the same pressure again. The board repeats the request at every start | VV2 lights | Bus cables FP6, BJ13, BJ12 |
 | Several boards lost, or the same bus message repeats for ever | **A hung LV program blocks the bus** *[E: `lv_bus.py` hung]* | Press S1 on FP | The bus recovers within seconds | Supplies of FP, U9, clock X1 |
 

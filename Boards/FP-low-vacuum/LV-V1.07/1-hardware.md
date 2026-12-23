@@ -2,6 +2,8 @@
 
 Board FP, "LV CTRL B.", PK02213, schematic sheets 59–60. Wiring: sheets 57–58. Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
+> **⚠ The LV power box stays live with the main breaker off.** Its mains cable W9 starts at terminal TM1 of the power unit, before the main breaker NB1 (30 A). The key does not switch it off either. The box has its own breaker, also called NB1 (15 A), but that leaves its input terminals live. **Pull the mains plug before opening the box**, then discharge C1 (10,000 µF) and C2 (6,800 µF) through a resistor and check with a meter. *[S: 1, 58]*
+
 The circuit is the same for V1.04 and V1.07. The firmware sets up and uses every pin in the same way in both, and both ROMs hold the same pressure and position tables. *[F: 1DE4, 3E44, 4044, compared byte by byte]* The picture below is Filipe's own board, PP02213-3, the same version as the terminus one.
 
 ## Block diagram
@@ -63,7 +65,7 @@ U9 is a Hitachi H8/338 (HD6473388CP10). *[S: 59, 60; F: 1DE4]*
 
 - **The RS485 and reset cables pass through the HT board.** A loose BJ12 or BJ13 cuts this board off from EVAC. *[S: 15, 57]*
 - The sockets for reset are printed "EP4" and "EP5" on sheet 60 and on the board, and "FP4" and "FP5" on sheet 57. They are the same parts.
-- The power box is fed through relay RY1, whose coil comes from A-4 on the LV-PS. *[S: 58]*
+- In the power box, relay RY1 switches the three supplies and the feed of the trap heater. Its coil comes from A-4 on the LV-PS. **The rest of the box, with RY2 and RP2, does not depend on RY1 and is live as soon as the mains plug is in and the breaker of the box is on.** *[S: 1, 58]*
 
 ## Test points, trimmers and LED
 

@@ -66,8 +66,21 @@ CROSS here is a signal from EOS. It is not the switch S2, which also has a CROSS
 | VR3, 2 kΩ | Horizontal ramp current, so the width at every scan speed |
 | VR2, 5 kΩ | How much vertical goes into the horizontal channel |
 | VR1, 5 kΩ | How much horizontal goes into the vertical channel. VR1 and VR2 make the axes square to each other |
-| S2, NOR or CROSS | Swaps the two outputs. **Leave it in NOR.** In CROSS the picture axes are swapped *[I]* |
+| S2, NOR or CROSS | Swaps the two outputs. **Leave it in NOR.** In CROSS the vertical signal goes to the horizontal output and the reverse *[S: 38]* |
 | S1, four switches | Test switches. **All OFF.** See [vertical position](GALs/README.md#vertical-position-u34-u35) |
+
+## JEOL's calibration points
+
+From [JEOL's scan calibration](../../Software/5.26/12-scan-calibration.md), for the scan Photo 2:
+
+| Point | Condition | Goal | Set with |
+|---|---|---|---|
+| TP10 | Normal scan | Middle of the waveform at 0 V | Horizontal position |
+| TP9 | S1-3 ON, which holds the vertical scan at the middle of the frame | **0 V** | Vertical position |
+
+With the values set on Filipe's machine in 2002, TP9 comes to 0.00 to 0.02 V in SLOW1 to SLOW3, PHOTO1 and PHOTO2. *[C, from sheet 36 and [S1](GALs/README.md#vertical-position-u34-u35)]* JEOL's text reads `3.0Vに調整`. This is step 3, "adjust to 0 V", not 3.0 V: the lines before it are numbered 1 and 2 in the same way. *[I, strong]*
+
+JEOL uses S2 in CROSS to compare the size of the two axes. Afterwards set S2 back to NOR and all of S1 OFF.
 
 ## Timing resistors of the horizontal ramp
 

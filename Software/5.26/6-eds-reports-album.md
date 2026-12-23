@@ -12,6 +12,15 @@ The main window has menus for spot, line, area and map analysis. **They only pas
 | `iXrfEDSObjects.ocx` | `EnableIntegrated` in `HKLM\Software\EdsObjects` *[4B1B37]* | IXRF *[I, from the name]* |
 | `EDSI.EXE` | See [network control](11-network-control.md) | Any EDS computer on the network |
 
+**The buttons EDS and SCS in the toolbar need two settings each.** With only one they stay grey: *[E: virtual-sem, all with and without; Jsm5000 4B17F1, 4B44FA]*
+
+| Button | `semmgr.ini` | Registry, `HKLM\Software\JEOL\Jsm5000\Option`, DWORD |
+|---|---|---|
+| EDS | `[EXT] EDSI=ON` | `Ixrf` = 1 |
+| SCS, camera in the specimen chamber | `[SCS] SCS=ON` | `SCS` = 1 |
+
+On 64-bit Windows the key is under `Software\Wow6432Node\JEOL`. *[I]* What the buttons do with real equipment was not tried.
+
 If none is set, the EDS functions stay off. That is the normal state without an EDS, not a fault.
 
 The installer of 5.26 does not install `EDSI.EXE`. **A version that fits is in another folder of the disc,** see [network control](11-network-control.md).

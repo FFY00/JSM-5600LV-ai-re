@@ -384,3 +384,38 @@ user file (*.usr)	SpecWin	AlcMode			R Jsm5000.exe W Jsm5000.exe	not in 4.04	Airl
 user file (*.usr)	SpecWin	AutoHtCheck	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Tick \"Image appears automatically\"
 user file (*.usr)	STAGE	FrameSize			R Jsm5000.exe W Jsm5000.exe	not in 4.04	Choices of the stage windows
 user file (*.usr)	STAGE	Init_Axis			R Jsm5000.exe	not in 4.04	Choices of the stage windows
+fis-opt.ini	LUT	LEVEL1_LOW			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Look-up Table window, last values
+fis-opt.ini	LUT	LEVEL1_HIGH			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Look-up Table window, last values
+fis-opt.ini	LUT	LEVEL2_LOW			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Look-up Table window, last values
+fis-opt.ini	LUT	LEVEL2_HIGH			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Look-up Table window, last values
+fis-opt.ini	LUT	GAMMA			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Look-up Table window, last values
+fis-opt.ini	LUT	STEP			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Look-up Table window, last values
+fis-opt.ini	LUT	ROISET_LOW			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Look-up Table window, last values
+fis-opt.ini	LUT	ROISET_HIGH			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Look-up Table window, last values
+fis-opt.ini	COLOR_SET	COLOR_MODE			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Look-up Table, last colours
+fis-opt.ini	COLOR_SET	COLOR_ and a number			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Look-up Table, last colours
+fis-opt.ini	DUAL	DUAL_FRAME_POS			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Dual Images, last half, folder and file type
+fis-opt.ini	DUAL	PATH_DIR			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Dual Images, last half, folder and file type
+fis-opt.ini	DUAL	FILE_EXT			R Jsm5000.exe W Jsm5000.exe	not in 4.04	Dual Images, last half, folder and file type
+fis-opt.ini	QUAD	QUAD_FRAME_POS			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Quad Images, the same. The file type is saved under DUAL by mistake, so it is not remembered
+fis-opt.ini	QUAD	PATH_DIR			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Quad Images, the same. The file type is saved under DUAL by mistake, so it is not remembered
+fis-opt.ini	QUAD	FILE_EXT			R Jsm5000.exe W Jsm5000.exe	not in 4.04	Quad Images, the same. The file type is saved under DUAL by mistake, so it is not remembered
+fis-opt.ini	ZOOM	ZOOM_MAG			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Digital Zoom, factor and place. File type: as QUAD
+fis-opt.ini	ZOOM	ZOOM_POS_X			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Digital Zoom, factor and place. File type: as QUAD
+fis-opt.ini	ZOOM	ZOOM_POS_Y			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Digital Zoom, factor and place. File type: as QUAD
+fis-opt.ini	ZOOM	PATH_DIR			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Digital Zoom, factor and place. File type: as QUAD
+fis-opt.ini	ZOOM	FILE_EXT			R Jsm5000.exe W Jsm5000.exe	not in 4.04	Digital Zoom, factor and place. File type: as QUAD
+fis-opt.ini	DMG	DMG_MAG			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Dual Magnification, factor and place. File type: as QUAD
+fis-opt.ini	DMG	DMG_POS			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Dual Magnification, factor and place. File type: as QUAD
+fis-opt.ini	DMG	DMG_POS_X			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Dual Magnification, factor and place. File type: as QUAD
+fis-opt.ini	DMG	DMG_POS_Y			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Dual Magnification, factor and place. File type: as QUAD
+fis-opt.ini	DMG	PATH_DIR			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Dual Magnification, factor and place. File type: as QUAD
+fis-opt.ini	DMG	FILE_EXT			R Jsm5000.exe W Jsm5000.exe	not in 4.04	Dual Magnification, factor and place. File type: as QUAD
+fis-opt.ini	SCL1	SCL_MODE			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Scalar, direction and places of the lines
+fis-opt.ini	SCL1	VLINE1			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Scalar, direction and places of the lines
+fis-opt.ini	SCL1	VLINE2			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Scalar, direction and places of the lines
+fis-opt.ini	SCL1	HLINE1			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Scalar, direction and places of the lines
+fis-opt.ini	SCL1	HLINE2			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Scalar, direction and places of the lines
+fis-opt.ini	SCL2	SCL_MODE			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Multi Point Measurement, line or circle
+registry HKLM	Software\JEOL\Jsm5000\Option	Ixrf			R Jsm5000.exe	not in 4.04	1 = EDS button usable, together with [EXT] EDSI=ON in semmgr.ini
+registry HKLM	Software\JEOL\Jsm5000\Option	SCS			R Jsm5000.exe	not in 4.04	1 = camera button usable, together with [SCS] SCS=ON in semmgr.ini

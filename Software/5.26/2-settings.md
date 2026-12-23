@@ -11,9 +11,10 @@ All settings are plain text files in the Windows folder. **Copy them before you 
 | `sem.ini` | Model, version, optional functions | this installation |
 | `semgui.ini` | Window positions, last user, stage program | this installation |
 | `seminfo.ini` | The last state of the microscope. Written all the time | nothing to keep |
+| `fis-opt.ini` | Last values of the windows in the menu Image | nothing to keep |
 | `C:\SEM\USER\*.usr` | One file per user, for example `General.usr` | the users |
 
-**All 385 settings, with default, supplied value, effect and the difference to 4.04,** are in [listings/settings.tsv](listings/settings.tsv).
+**All 420 settings, with default, supplied value, effect and the difference to 4.04,** are in [listings/settings.tsv](listings/settings.tsv).
 
 ## Settings that solve problems
 

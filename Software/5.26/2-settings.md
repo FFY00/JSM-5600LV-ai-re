@@ -13,7 +13,7 @@ All settings are plain text files in the Windows folder. **Copy them before you 
 | `seminfo.ini` | The last state of the microscope. Written all the time | nothing to keep |
 | `C:\SEM\USER\*.usr` | One file per user, for example `General.usr` | the users |
 
-The complete list, with defaults and the program that uses each line, is in [listings/settings.txt](listings/settings.txt).
+**All 383 settings, with default, supplied value, effect and the difference to 4.04,** are in [listings/settings.tsv](listings/settings.tsv).
 
 ## Settings that solve problems
 
@@ -99,6 +99,19 @@ Every one of these has a tool, see [service tools](4-service-tools.md).
 ## Settings that do nothing
 
 These lines are in the supplied files, but no program of 5.26 contains their names: `[LOGFILE]`, `[BACKUPDATA]`, `[ABSCOMM]`, `[TIMER]`, `[ADJUST] SCANMAG`, and all `SAVE` lines in `[GUNBIAS]`, `[AFCALIN]` and `[STIGMA]`. **Setting `[LOGFILE] SAVE=ON` gives no log file.** Use `dbmon.exe` instead.
+
+## Hidden settings that do something
+
+No window of the program shows these. *[SEM32 or SEMMGR32]*
+
+| Setting | Effect |
+|---|---|
+| `seminfo.ini` `[INTEGRATION] VIEW`, `SCAN1` to `SCAN3` = ON | **Adds the pictures up instead of averaging them,** for very weak signals. Only with the CL signal. `THRESHOLD` (0 to 255) leaves darker points out. Not in 4.04 *[10019B06, 1000FCB4]* |
+| `semmgr.ini` `[PositionControl] Threshold` = 5000 | When you point at a place in the picture: below this magnification the motor stage moves there, above it the image shift. Without a stage, always the image shift |
+| `semmgr.ini` `[PositionControl] ZoomStep` = 15 | Number of steps when the picture zooms to a point |
+| `semmgr.ini` `[GUNBIAS]`, `[STIGMA]`, `[AFCALIN]` `LOAD` = OFF | The table of this microscope is not used |
+| `semmgr.ini` `[FINESHIFT] ACCVLINK` | Only read for JSM-6060, 6360 and 6460. On all others the fine shift always follows the voltage *[10012F85]* |
+| `semmgr.ini` `[WEBSEM]` | Picture request of the [network control server](11-network-control.md) |
 
 ## Programming mistakes found
 

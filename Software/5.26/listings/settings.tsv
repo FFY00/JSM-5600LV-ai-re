@@ -1,0 +1,384 @@
+file	section	name	default if missing	value on the 5.26 disc	read R and written W by	default in 4.04	effect
+adjust.ini	ACBADJ	COMPOBRT	128	128	R SEM32.DLL	same	Target of automatic contrast and brightness for this signal
+adjust.ini	ACBADJ	COMPOCONT	48	48	R SEM32.DLL	same	Target of automatic contrast and brightness for this signal
+adjust.ini	ACBADJ	SEIBRT	128	128	R SEM32.DLL	same	Target of automatic contrast and brightness for this signal
+adjust.ini	ACBADJ	SEICONT	48	48	R SEM32.DLL	same	Target of automatic contrast and brightness for this signal
+adjust.ini	ACBADJ	TOPOBRT	128	128	R SEM32.DLL	same	Target of automatic contrast and brightness for this signal
+adjust.ini	ACBADJ	TOPOCONT	48	48	R SEM32.DLL	same	Target of automatic contrast and brightness for this signal
+adjust.ini	AFDSHRESHOLD	THRESHOLD	0		R SEM32.DLL	same	Focus threshold as set by the tool. Spelling mistake in the program
+adjust.ini	AFDTHRESHOLD	THRESHOLD	0		R SEM32.DLL	same	Focus threshold as read by the library
+adjust.ini	AUTOVIDEO	GAIN	128	128	R SEM32.DLL	same	Signal level for automatic focus and stigmator
+adjust.ini	AUTOVIDEO	OFFSET	128	154	R SEM32.DLL	same	Signal level for automatic focus and stigmator
+adjust.ini	BCX	LINE10HOFF	2048	2038	R SEM32.DLL	same	Position and length of the analysis spot and line, for this scan mode
+adjust.ini	BCX	LINE10VGAIN	4095	1836	R SEM32.DLL	same	Position and length of the analysis spot and line, for this scan mode
+adjust.ini	BCX	LINE10VOFF	2048	2044	R SEM32.DLL	same	Position and length of the analysis spot and line, for this scan mode
+adjust.ini	BCX	LINE80HOFF	2048	2035	R SEM32.DLL	same	Position and length of the analysis spot and line, for this scan mode
+adjust.ini	BCX	LINE80VGAIN	4095	1856	R SEM32.DLL	same	Position and length of the analysis spot and line, for this scan mode
+adjust.ini	BCX	LINE80VOFF	2048	2055	R SEM32.DLL	same	Position and length of the analysis spot and line, for this scan mode
+adjust.ini	BCX	SPOT1HOFF	2048	2024	R SEM32.DLL	same	Position and length of the analysis spot and line, for this scan mode
+adjust.ini	BCX	SPOT1VOFF	2048	2013	R SEM32.DLL	same	Position and length of the analysis spot and line, for this scan mode
+adjust.ini	BCX	SPOT2HOFF	3600	3624	R SEM32.DLL	same	Position and length of the analysis spot and line, for this scan mode
+adjust.ini	BCX	SPOT2VOFF	300	270	R SEM32.DLL	same	Position and length of the analysis spot and line, for this scan mode
+adjust.ini	EXP	BRIGHTNESS	0	0	R SEM32.DLL	same	Exposure marker
+adjust.ini	EXP	CONTRAST	0	0	R SEM32.DLL	same	Exposure marker
+adjust.ini	FINESHIFT	ANGLE	0		R SEM32.DLL	not in 4.04	Reach (mm) and direction of the fine image shift
+adjust.ini	FINESHIFT	XWIDTH		0.0304	W SEMMGR32.EXE	same	Reach (mm) and direction of the fine image shift
+adjust.ini	FINESHIFT	YWIDTH	0.02	0.0274	R SEM32.DLL W SEMMGR32.EXE	same	Reach (mm) and direction of the fine image shift
+adjust.ini	OLWD	OFFSET	2431	133	R SEM32.DLL	same	Working distance from the lens current
+adjust.ini	POWERSYNC	FEQ	50	50	R Jsm5000.exe, SEM32.DLL	same	Mains frequency, 50 or 60
+adjust.ini	STAGE	MAGXOFF	0		R SEM32.DLL	not in 4.04	Reference position of the motor stage
+adjust.ini	STAGE	MAGYOFF	0		R SEM32.DLL	not in 4.04	Reference position of the motor stage
+adjust.ini	STAGE	Origin_Z	48.75	48.75	R MS.EXE W MS.EXE	same	Reference position of the motor stage
+adjust.ini	STAGE	RSTEP	10.0		R SEMMGR32.EXE	same	Reference position of the motor stage
+adjust.ini	STAGE	XOFF	0	0.000	R SEM32.DLL, SEMMGR32.EXE	same	Reference position of the motor stage
+adjust.ini	STAGE	YOFF	0	0.000	R SEM32.DLL, SEMMGR32.EXE	same	Reference position of the motor stage
+adjust.ini	STEP	BRTCOARSE	8		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	BRTFINE	1		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	CLFINE	1		R SEM32.DLL	not in 4.04	Step of this control for one click of a knob or button
+adjust.ini	STEP	CONTCOARSE	8		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	CONTFINE	1		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE1	20		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE10	1		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE11	1		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE12	2048		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE13	2048		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE2	20		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE3	15		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE4	10		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE5	6		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE6	4		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE7	3		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE8	2		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLCOARSE9	2		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE1	1		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE10	200		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE11	100		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE12	50		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE13	20		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE2	1		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE3	3000		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE4	2000		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE5	1200		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE6	800		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE7	600		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE8	400		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	OLFINE9	300		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	STIGCOARSE1	16		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	STIGCOARSE2	8		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	STIGFINE1	8		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	STIGFINE2	4		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	STEP	SUPPRESS	1		R SEM32.DLL	same	Step of this control for one click of a knob or button
+adjust.ini	TEST	WAIT	100	230	R SEM32.DLL	same	Wait in a test function
+adjust.ini	VIDEO	BRIGHTNESS		120	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	VIDEO	COLOR_B			R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	VIDEO	COLOR_G			R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	VIDEO	COLOR_R			R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	VIDEO	CONTRAST		120	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	VIDEO	HUE		255	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	VIDEO	SATURATION		0	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	VIDEO	SHARPNESS		0	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	VIDEO	SOURCE		1	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	VIDEO	STANDARD		0	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	VIDEO	TYPE		1	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	ZSENSOR	GAIN	128	153	R SEM32.DLL	same	Height sensor for the working distance
+adjust.ini	ZSENSOR	OFFSET	128	133	R SEM32.DLL	same	Height sensor for the working distance
+sem.ini	Image File	SaveComp		50	R Jsm5000.exe	not in 4.04	Compression of saved JPEG pictures [I]
+sem.ini	Option	DFC	OFF		R Jsm5000.exe	name also in 4.04	Dynamic focus
+sem.ini	Option	DMG	OFF		R Jsm5000.exe	name also in 4.04	Dual magnification
+sem.ini	Option	DTP	OFF	ON	R Jsm5000.exe	name also in 4.04	Report program
+sem.ini	Option	EIM	OFF		R Jsm5000.exe	name also in 4.04	Pictures of 2560 x 1920
+sem.ini	Option	IFS	OFF		R Jsm5000.exe	name also in 4.04	Image album
+sem.ini	Option	IPS	OFF		R Jsm5000.exe	name also in 4.04	Look-up table and image tools
+sem.ini	Option	SCL	OFF		R Jsm5000.exe	name also in 4.04	Micron bar and text tools, option MP-65180
+sem.ini	Option	SMV	OFF		R Jsm5000.exe	not in 4.04	Smile View
+sem.ini	Option	VGP	OFF		R Jsm5000.exe	not in 4.04	Video printer
+sem.ini	Paste	Path			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Last folder of image paste
+sem.ini	System	Copyright	199x,2xxx	2001,2005	R Jsm5000.exe	not in 4.04	Text of the start picture
+sem.ini	System	Path	C:\SEM		R Jsm5000.exe	name also in 4.04	Folder of the program
+sem.ini	System	Type	JSM-5*** or JSM-5600	JSM-5610	R Jsm5000.exe, SEM32.DLL	same	Model. Decides how automatic gun alignment works
+sem.ini	System	UserMode		0	R Jsm5000.exe	name also in 4.04	Not worked out
+sem.ini	System	Version	0.00	5.26	R Jsm5000.exe	name also in 4.04	Version shown in the start picture
+semgui.ini	Control	SnapButton	OFF		R Jsm5000.exe	not in 4.04	Snapshot buttons above the side windows
+semgui.ini	Control	SsButton	OFF		R Jsm5000.exe	not in 4.04	Button SS
+semgui.ini	Debug	Debug	OFF		R Jsm5000.exe	not in 4.04	ON shows the menu Debug
+semgui.ini	Debug	Emulation	OFF	OFF	R Jsm5000.exe	not in 4.04	ON opens the window without a microscope
+semgui.ini	EDS	AreaMinDot		5	R Jsm5000.exe	not in 4.04	Smallest area that can be marked for analysis, in pixels [I]
+semgui.ini	Expert	AppName			R Jsm5000.exe	name also in 4.04	Name of a program for the menu [I]
+semgui.ini	Stage	ExeName		941stage.exe	R Jsm5000.exe	name also in 4.04	Stage program for multi-point work, for example 941Stage.exe [I]
+semgui.ini	Status	Current_Recipe			W Jsm5000.exe	not in 4.04	Recipe in use. Only written
+semgui.ini	Status	Current_User	GENERAL or General	General	R Jsm5000.exe W Jsm5000.exe	not in 4.04	User at the last exit
+semgui.ini	UserFile	SavePath	C:\		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Folder for the copy of user files
+semgui.ini	UserWin	Daily	OFF	OFF	R Jsm5000.exe W Jsm5000.exe	name also in 4.04	ON asks for the user at every start
+seminfo.ini	ACB	BRIGHTNESS	0	0	R SEM32.DLL W SEM32.DLL	same	Automatic contrast and brightness, last correction
+seminfo.ini	ACB	CONTRAST	0	0	R SEM32.DLL W SEM32.DLL	same	Automatic contrast and brightness, last correction
+seminfo.ini	ACCV	ACB	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Run this automatic function after a change of voltage
+seminfo.ini	ACCV	AFD	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Run this automatic function after a change of voltage
+seminfo.ini	AFC	AFC	2048		R SEM32.DLL W SEM32.DLL	same	Focus coil
+seminfo.ini	AFD	ACB	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Run ACB before automatic focus
+seminfo.ini	ASD	ACB	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Run this automatic function before the automatic stigmator
+seminfo.ini	ASD	AFD	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Run this automatic function before the automatic stigmator
+seminfo.ini	AUTO	AGCTYPE	0		R SEM32.DLL W SEMMGR32.EXE	same	Kind of automatic gun control used last [I]
+seminfo.ini	AUX	BRIGHTNESS	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	AUX	CONTRAST	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	AVERAGE	SCAN1	1	2	R SEM32.DLL W SEM32.DLL	same	Number of pictures averaged at this scan speed
+seminfo.ini	AVERAGE	SCAN2	1	2	R SEM32.DLL W SEM32.DLL	same	Number of pictures averaged at this scan speed
+seminfo.ini	AVERAGE	SCAN3	1	1	R SEM32.DLL W SEM32.DLL	same	Number of pictures averaged at this scan speed
+seminfo.ini	AVERAGE	VIEW	1	2	R SEM32.DLL W SEM32.DLL	same	Number of pictures averaged at this scan speed
+seminfo.ini	BEIW	POLARITY			W SEMMGR32.EXE	same	Polarity of the backscatter picture. Only written
+seminfo.ini	BEIW	SHADOWLEVEL	1		R SEM32.DLL W SEM32.DLL	same	Strength of SHADOW
+seminfo.ini	COMPO	BRIGHTNESS	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	COMPO	CONTRAST	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	COMPO	SUPPRESS	2048		R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	FINESHIFT	FINESHIFT-X	0		R SEM32.DLL W SEM32.DLL	same	Fine image shift
+seminfo.ini	FINESHIFT	FINESHIFT-Y	0		R SEM32.DLL W SEM32.DLL	same	Fine image shift
+seminfo.ini	GUN	ACCV	30000	30000	R SEM32.DLL W SEM32.DLL	same	Voltage, V
+seminfo.ini	GUN	FILAMENT	0	0	R SEM32.DLL	same	Filament setting
+seminfo.ini	GUN	TYPE	W		R SEM32.DLL W SEMMGR32.EXE	same	W or LaB6
+seminfo.ini	GUNALIN	SHIFT-X	128	128	R SEM32.DLL	same	Gun tilt and shift
+seminfo.ini	GUNALIN	SHIFT-Y	128	128	R SEM32.DLL	same	Gun tilt and shift
+seminfo.ini	GUNALIN	TILT-X	128	128	R SEM32.DLL	same	Gun tilt and shift
+seminfo.ini	GUNALIN	TILT-Y	128	128	R SEM32.DLL	same	Gun tilt and shift
+seminfo.ini	IMS	SIGNAL	SEI	SEI	R SEM32.DLL W SEM32.DLL, SEMMGR32.EXE	same	Signal shown
+seminfo.ini	INTEGRATION	SCAN1	OFF		R SEM32.DLL W SEM32.DLL	not in 4.04	Adds up pictures instead of averaging, only with the CL signal. THRESHOLD: darker points are not added. No program of the disc sets it
+seminfo.ini	INTEGRATION	SCAN2	OFF		R SEM32.DLL W SEM32.DLL	not in 4.04	Adds up pictures instead of averaging, only with the CL signal. THRESHOLD: darker points are not added. No program of the disc sets it
+seminfo.ini	INTEGRATION	SCAN3	OFF		R SEM32.DLL W SEM32.DLL	not in 4.04	Adds up pictures instead of averaging, only with the CL signal. THRESHOLD: darker points are not added. No program of the disc sets it
+seminfo.ini	INTEGRATION	THRESHOLD	0		R SEM32.DLL	not in 4.04	Adds up pictures instead of averaging, only with the CL signal. THRESHOLD: darker points are not added. No program of the disc sets it
+seminfo.ini	INTEGRATION	VIEW	OFF		R SEM32.DLL W SEM32.DLL	not in 4.04	Adds up pictures instead of averaging, only with the CL signal. THRESHOLD: darker points are not added. No program of the disc sets it
+seminfo.ini	LV	ORIFICE	400		R SEM32.DLL W SEMMGR32.EXE	SEI	Orifice for low vacuum, micrometres
+seminfo.ini	MPL	INSERT	OFF		R SEM32.DLL	not in 4.04	Multi-point holder is in
+seminfo.ini	OL	COARSE	2415	785	R SEM32.DLL W SEM32.DLL	same	Focus, coarse
+seminfo.ini	OL	DFC	0		R SEM32.DLL W SEM32.DLL	same	Dynamic focus amplitude
+seminfo.ini	OL	DFCMODE	OFF	OFF	R SEM32.DLL W SEM32.DLL, SEMMGR32.EXE	same	Dynamic focus on
+seminfo.ini	OL	FINE	0	0	R SEM32.DLL W SEM32.DLL	same	Focus, fine
+seminfo.ini	OL	WDCORRECT	0	0	R SEM32.DLL W SEM32.DLL	same	Correction of the working distance
+seminfo.ini	PHOTO	ACB	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Run this automatic function before a photo
+seminfo.ini	PHOTO	AFD	OFF	ON	R SEM32.DLL W SEM32.DLL	same	Run this automatic function before a photo
+seminfo.ini	PHOTODATA	ACCV	ON	ON	R SEM32.DLL W SEM32.DLL	same	What is written into the picture
+seminfo.ini	PHOTODATA	AUTOINC	OFF,ON	OFF	R SEM32.DLL W SEM32.DLL	same	What is written into the picture
+seminfo.ini	PHOTODATA	BACK	IMAGE	IMAGE	R SEM32.DLL W SEM32.DLL	same	What is written into the picture
+seminfo.ini	PHOTODATA	MAG	ON	ON	R SEM32.DLL W SEM32.DLL	same	What is written into the picture
+seminfo.ini	PHOTODATA	MICRON	ON	ON	R SEM32.DLL W SEM32.DLL	same	What is written into the picture
+seminfo.ini	PHOTODATA	NUMBER	ON	ON	R SEM32.DLL W SEM32.DLL	same	What is written into the picture
+seminfo.ini	PHOTODATA	NUMBERDATA	0000	0000	R SEM32.DLL W SEM32.DLL	same	What is written into the picture
+seminfo.ini	PHOTODATA	TITLE	ON	ON	R SEM32.DLL W SEM32.DLL	same	What is written into the picture
+seminfo.ini	PHOTODATA	TITLEDATA	,          ,JEOL		R SEM32.DLL W SEM32.DLL	same	What is written into the picture
+seminfo.ini	PHOTODATA	TITLETYPE	TITLE	TITLE	R SEM32.DLL W SEM32.DLL	same	What is written into the picture
+seminfo.ini	REF	BRIGHTNESS	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	REF	CONTRAST	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	SCAN	EXPMODE	OFF	ON	R SEM32.DLL W SEM32.DLL	same	Exposure marker on
+seminfo.ini	SCAN	INSTMAG1	100000	100000	R SEM32.DLL W SEM32.DLL	same	Preset magnification
+seminfo.ini	SCAN	INSTMAG2	10000	10000	R SEM32.DLL W SEM32.DLL	same	Preset magnification
+seminfo.ini	SCAN	INSTMAG3	1000	1000	R SEM32.DLL W SEM32.DLL	same	Preset magnification
+seminfo.ini	SCAN	INSTMAG4	100	100	R SEM32.DLL W SEM32.DLL	same	Preset magnification
+seminfo.ini	SCAN	INSTMAG5	35	35	R SEM32.DLL W SEM32.DLL	same	Preset magnification
+seminfo.ini	SCAN	MAG	35	35	R SEM32.DLL W SEM32.DLL	same	Magnification
+seminfo.ini	SCAN	PHOTOSPEED	0	1	R SEM32.DLL W SEM32.DLL	same	Photo speed
+seminfo.ini	SCAN	SCAN3FREEZE	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Freeze after Scan 3
+seminfo.ini	SCAN	SCAN3SPEED	0		R SEM32.DLL W SEM32.DLL	not in 4.04	Speed of Scan 3
+seminfo.ini	SCAN	SCAN4FREEZE	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Freeze after Scan 4
+seminfo.ini	SCAN	SCAN4SPEED	0	0	R SEM32.DLL W SEM32.DLL	same	Speed of Scan 4
+seminfo.ini	SCAN	SRTANGLE	0	0	R SEM32.DLL W SEM32.DLL	same	Scan rotation angle
+seminfo.ini	SCAN	SRTMODE	OFF	OFF	R SEM32.DLL W SEM32.DLL	same	Scan rotation on
+seminfo.ini	SCAN	WDLINK	OFF		R SEM32.DLL W SEM32.DLL	same	Rotation corrected for the working distance [I]
+seminfo.ini	SEI	BRIGHTNESS	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	SEI	CONTRAST	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	SHADOW	BRIGHTNESS	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	SHADOW	CONTRAST	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	SHADOW	SUPPRESS	2048		R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	STAGE	BACKUPHOLDER	0		R SEM32.DLL	not in 4.04	Last stage position, holder and stage type
+seminfo.ini	STAGE	HOLDER	0		R MS.EXE	same	Last stage position, holder and stage type
+seminfo.ini	STAGE	R	0		R SEM32.DLL W SEM32.DLL	same	Last stage position, holder and stage type
+seminfo.ini	STAGE	T	0		R SEM32.DLL W SEM32.DLL	same	Last stage position, holder and stage type
+seminfo.ini	STAGE	TYPE	STD	STD	R SEM32.DLL W SEM32.DLL, SEMMGR32.EXE	same	Last stage position, holder and stage type
+seminfo.ini	STAGE	X	0		R SEM32.DLL W SEM32.DLL	same	Last stage position, holder and stage type
+seminfo.ini	STAGE	Y	0		R SEM32.DLL W SEM32.DLL	same	Last stage position, holder and stage type
+seminfo.ini	STAGE	Z	20		R SEM32.DLL W SEM32.DLL	same	Last stage position, holder and stage type
+seminfo.ini	STIGMA	STIG-X	2048	2048	R SEM32.DLL W SEM32.DLL	same	Stigmator
+seminfo.ini	STIGMA	STIG-Y	2048	2048	R SEM32.DLL W SEM32.DLL	same	Stigmator
+seminfo.ini	TOPO	BRIGHTNESS	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	TOPO	CONTRAST	2048	2048	R SEM32.DLL W SEM32.DLL	same	Contrast, brightness (and suppress) of this signal
+seminfo.ini	VACUUM	LVMODE			W SEM32.DLL	same	Vacuum mode and pressure, only for recipes and user files
+seminfo.ini	VACUUM	MODE			W SEM32.DLL	same	Vacuum mode and pressure, only for recipes and user files
+seminfo.ini	VACUUM	PRESS			W SEM32.DLL	same	Vacuum mode and pressure, only for recipes and user files
+semmgr.ini	ADJUST	CUR1MAG	100		R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	CUR1SIZE	510	500	R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	CUR2MAG	1000		R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	CUR2SIZE	51	50	R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	CUR3MAG	2000		R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	CUR3SIZE	25.5	25	R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	CUR4MAG	14000		R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	CUR4SIZE	1.15	4	R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	RANGE1000MAG	14000		R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	RANGE100MAG	2000		R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	RANGE10MAG	1000		R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	RANGE1MAG	100		R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	SCAN1PARAM	0.5		R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	SCAN2PARAM	1.0		R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	ADJUST	SCAN3PARAM	1.0		R SEM32.DLL	same	Only for the scan adjustment tools: magnification and size (mm) of the test cursors, ranges, correction factors
+semmgr.ini	AFCALIN	LOAD	ON	ON	R SEM32.DLL	not in 4.04	Use afcalin.ini
+semmgr.ini	CRU	CRU	OFF		R SEM32.DLL	same	Cryo unit fitted
+semmgr.ini	DETECTOR	BEIC	OFF		R SEM32.DLL	same	Detector is fitted
+semmgr.ini	DETECTOR	BEIR	OFF		R SEM32.DLL	same	Detector is fitted
+semmgr.ini	DETECTOR	BEIW	OFF		R SEM32.DLL	same	Detector is fitted
+semmgr.ini	DETECTOR	BEIY	OFF		R SEM32.DLL	same	Detector is fitted
+semmgr.ini	DETECTOR	CLD	OFF		R SEM32.DLL	same	Detector is fitted
+semmgr.ini	DETECTOR	CLDIR	OFF		R SEM32.DLL	same	Detector is fitted
+semmgr.ini	DETECTOR	EMF	OFF		R SEM32.DLL	same	Detector is fitted
+semmgr.ini	DETECTOR	LVSE	OFF		R SEM32.DLL	not in 4.04	Detector is fitted
+semmgr.ini	DETECTOR	REF	ON		R SEM32.DLL	same	Detector is fitted
+semmgr.ini	DETECTOR	SED	ON		R SEM32.DLL	same	Detector is fitted
+semmgr.ini	EMP	EMP	OFF		R SEM32.DLL	same	EMP detector or option fitted
+semmgr.ini	EPSON	AcqFrame	1		R SEM32.DLL	not in 4.04	Pictures scanned before and during sem_StartAcqScan. Unused by the programs of the disc
+semmgr.ini	EPSON	PreScanFrame	16		R SEM32.DLL	not in 4.04	Pictures scanned before and during sem_StartAcqScan. Unused by the programs of the disc
+semmgr.ini	EXT	EDSI	OFF		R Jsm5000.exe	same	4.04: starts the network control server. 5.26: only the main window reads it
+semmgr.ini	EXT	FREEZE	ON		R SEMMGR32.EXE	same	Accept freeze from outside [I]
+semmgr.ini	File Dialog	CheckBoxText	Include Text	Merge Text	R SEM32.DLL	same	Save window of the library
+semmgr.ini	File Dialog	DefExt	BMP	BMP	R Jsm5000.exe, SEM32.DLL	same	Save window of the library
+semmgr.ini	File Dialog	Filter	BMP files (*.bmp)|*.bmp|TIFF files (*.tif)|*.tif|	BMP files (*.bmp)|*.bmp|TIFF files (*.tif)|*.tif|JPEG files (*.jpg)|*.jpg|All Files (*.*)|*.*||	R SEM32.DLL	same	Save window of the library
+semmgr.ini	File Dialog	FilterIndex	1		R SEM32.DLL	not in 4.04	Save window of the library
+semmgr.ini	File Dialog	Include	OFF		R SEM32.DLL W SEM32.DLL	same	Save window of the library
+semmgr.ini	File Dialog	InitDir	C: or C:\SEM\IMAGE	C:\SEM\IMAGE	R Jsm5000.exe, SEM32.DLL W Jsm5000.exe, SEM32.DLL	same	Save window of the library
+semmgr.ini	File Dialog	Title	Save As	Save Image File	R SEM32.DLL	same	Save window of the library
+semmgr.ini	FINESHIFT	ACCVLINK	OFF		R SEM32.DLL	not in 4.04	JSM-6060/6360/6460 only: fine shift follows the voltage. Always on for the others
+semmgr.ini	GUNBIAS	LOAD	ON	ON	R SEM32.DLL	not in 4.04	Use gunbias.ini
+semmgr.ini	HS	HS	OFF		R SEM32.DLL	same	Heating stage fitted
+semmgr.ini	HT	OVERCURRENT	ON		R SEMMGR32.EXE	same	ON switches HT off above 150 microampere. Leave it ON
+semmgr.ini	MPL	MPL	OFF		R SEM32.DLL	not in 4.04	Multi-point stage option fitted
+semmgr.ini	OKB	BAUDRATE	9600		R OKB.EXE	same	Serial port of the operation panel
+semmgr.ini	OKB	BYTESIZE	8		R OKB.EXE	same	Serial port of the operation panel
+semmgr.ini	OKB	OKB	OFF		R SEMMGR32.EXE	same	Serial port of the operation panel
+semmgr.ini	OKB	PARITY	0		R OKB.EXE	same	Serial port of the operation panel
+semmgr.ini	OKB	PORT	COM2	COM1	R OKB.EXE	same	Serial port of the operation panel
+semmgr.ini	OKB	STOPBITS	0		R OKB.EXE	same	Serial port of the operation panel
+semmgr.ini	PositionControl	Threshold	5000		R SEM32.DLL, SEMMGR32.EXE	same	Magnification from which a move inside the picture uses image shift instead of the motor stage
+semmgr.ini	PositionControl	ZoomStep	15		R SEM32.DLL, SEMMGR32.EXE	same	Steps of the zoom to a point
+semmgr.ini	PRD	PRD	OFF		R SEM32.DLL	same	Photo recording device fitted
+semmgr.ini	PRINTER	VPITF	OFF		R SEM32.DLL	same	Video printer interface fitted
+semmgr.ini	PSD	AUX	OFF		R SEM32.DLL	same	For this signal only: the flag is stored, no effect was found
+semmgr.ini	PSD	BEIC	OFF		R SEM32.DLL	same	For this signal only: the flag is stored, no effect was found
+semmgr.ini	PSD	BEIR	OFF		R SEM32.DLL	same	For this signal only: the flag is stored, no effect was found
+semmgr.ini	PSD	BEIY	OFF		R SEM32.DLL	same	For this signal only: the flag is stored, no effect was found
+semmgr.ini	PSD	CLD	OFF		R SEM32.DLL	same	For this signal only: the flag is stored, no effect was found
+semmgr.ini	SCS	OffsetX			R Jsm5000.exe	not in 4.04	Position of the camera picture
+semmgr.ini	SCS	OffsetY			R Jsm5000.exe	not in 4.04	Position of the camera picture
+semmgr.ini	SCS	SCS	OFF		R Jsm5000.exe	not in 4.04	Specimen chamber camera fitted
+semmgr.ini	SHIC	SHIC	OFF		R SEM32.DLL	not in 4.04	IC holder fitted
+semmgr.ini	SRT	SRT	OFF		R SEM32.DLL	same	Scan rotation fitted
+semmgr.ini	SSC	SSC	OFF		R Jsm5000.exe	name also in 4.04	Read by the main window next to the EDS settings. Not worked out
+semmgr.ini	SSU	AUX	1		R SEM32.DLL	same	Input of the signal switching unit for AUX
+semmgr.ini	SSU	SSU	OFF		R Jsm5000.exe, SEM32.DLL	same	Signal switching unit fitted
+semmgr.ini	STAGE	AXIS_R	OFF	OFF	R Jsm5000.exe, OKB.EXE, SEM32.DLL W MS.EXE	same	Stage has this axis
+semmgr.ini	STAGE	AXIS_T	OFF	OFF	R Jsm5000.exe, OKB.EXE, SEM32.DLL W MS.EXE	same	Stage has this axis
+semmgr.ini	STAGE	AXIS_X	OFF	OFF	R Jsm5000.exe, OKB.EXE, SEM32.DLL, SEMMGR32.EXE W MS.EXE	same	Stage has this axis
+semmgr.ini	STAGE	AXIS_Y	OFF	OFF	R Jsm5000.exe, OKB.EXE, SEM32.DLL, SEMMGR32.EXE W MS.EXE	same	Stage has this axis
+semmgr.ini	STAGE	AXIS_Z	OFF	OFF	R Jsm5000.exe, OKB.EXE, SEM32.DLL W MS.EXE	same	Stage has this axis
+semmgr.ini	STAGE	BACKLASH	0.1	-0.05	R MS.EXE	same	Extra way against play, mm
+semmgr.ini	STAGE	INITWAIT	1000		R MS.EXE	same	Wait after opening the port, ms
+semmgr.ini	STAGE	MAG10_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG10_H%	38	38	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG10_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG10_L%	36	36	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG11_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG11_H%	30	30	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG11_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG11_L%	40	40	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG12_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG12_H%	35	35	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG12_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG12_L%	35	35	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG13_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG13_H%	35	35	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG13_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG13_L%	45	45	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG14_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG14_H%	30	30	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG14_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG14_L%	40	40	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG1_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG1_H%	100	100	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG1_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG1_L%	70	70	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG2_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG2_H%	100	100	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG2_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG2_L%	70	70	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG3_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG3_H%	60	60	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG3_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG3_L%	50	50	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG4_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG4_H%	50	50	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG4_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG4_L%	40	40	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG5_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG5_H%	50	50	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG5_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG5_L%	40	40	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG6_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG6_H%	50	50	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG6_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG6_L%	50	50	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG7_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG7_H%	50	50	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG7_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG7_L%	50	50	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG8_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG8_H%	50	50	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG8_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG8_L%	50	50	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG9_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG9_H%	42	42	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG9_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	MAG9_L%	41	41	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	Origin	-0.75 -0.75	-0.75 -0.75	R MS.EXE	same	X and Y offset of the origin search, mm
+semmgr.ini	STAGE	Origin_R	00.00		R MS.EXE	same	Rotation offset
+semmgr.ini	STAGE	PORT	COM3	COM2	R MS.EXE	same	Serial port of the stage
+semmgr.ini	STAGE	R1_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	R1_H%	45	40	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	R1_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	R1_L%	30	40	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	RBACKLASH	0	5	R MS.EXE	not in 4.04	The same for rotation. Keep 5 with holder SHX
+semmgr.ini	STAGE	STAGE	OFF	OFF	R Jsm5000.exe, MS.EXE, OKB.EXE, SEM32.DLL, SEMMGR32.EXE	same	Motor stage fitted
+semmgr.ini	STAGE	STDFILEHOLDER	2	3	R SEM32.DLL	same	Highest holder number that uses them [I]
+semmgr.ini	STAGE	STDFILEPATH	C:\SEM\STAGE		R SEM32.DLL	same	Folder of the standard stage files
+semmgr.ini	STAGE	WD1_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	WD1_H%	50	50	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	WD1_L	1	1	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	WD1_L%	17	17	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	WD2_H	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	WD2_H%	100	100	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	WD2_L	3	3	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STAGE	WD2_L%	10	10	R MS.EXE	same	Speed of the stage buttons at this magnification or axis: L and H are the two speeds, first the range (1 to 3), % the part of it
+semmgr.ini	STIGMA	LOAD	ON	ON	R SEM32.DLL	not in 4.04	Use stigma.ini
+semmgr.ini	TSLD	TSLD	OFF		R SEM32.DLL	same	Tensile stage fitted
+semmgr.ini	USER	PATH	C:\SEM\USER		R SEM32.DLL	same	Folder of the user files
+semmgr.ini	WEBSEM	Format	BMP		R Jsm5000.exe	not in 4.04	Picture request from the network control server
+semmgr.ini	WEBSEM	Include	OFF		R Jsm5000.exe	not in 4.04	Picture request from the network control server
+semmgr.ini	WEBSEM	Path	C:\SEM\IMAGE\image.bmp		R Jsm5000.exe	name also in 4.04	Picture request from the network control server
+siviwer.ini	path	Smaker	C:\SEM\SIViwer\bin\Smaker.exe		R Jsm5000.exe	name also in 4.04	Stereo picture program, not on the disc
+user file (*.usr)	AutoSave	FileCount			R Jsm5000.exe W Jsm5000.exe	not in 4.04	Automatic saving after a photo: name, folder, type, next number
+user file (*.usr)	AutoSave	Name	Image or User		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Automatic saving after a photo: name, folder, type, next number
+user file (*.usr)	AutoSave	Path	\Image or \User		R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Automatic saving after a photo: name, folder, type, next number
+user file (*.usr)	AutoSave	Type			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Automatic saving after a photo: name, folder, type, next number
+user file (*.usr)	FilamentWin	AgcCheck	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Tick for automatic gun control in the filament window
+user file (*.usr)	Load Dialog	DefExt	BMP		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Last folder and type of the open window
+user file (*.usr)	Load Dialog	InitDir	C:\SEM\IMAGE		R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Last folder and type of the open window
+user file (*.usr)	RecDlgWin	ImagePaste	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Picture in the recipe
+user file (*.usr)	Recipe	Accv_Check	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Tick in the recipe window: this value belongs to a recipe
+user file (*.usr)	Recipe	GunAlin_Check	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Tick in the recipe window: this value belongs to a recipe
+user file (*.usr)	Recipe	Mag_Check	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Tick in the recipe window: this value belongs to a recipe
+user file (*.usr)	Recipe	Mode			R Jsm5000.exe W Jsm5000.exe	name also in 4.04	Tick in the recipe window: this value belongs to a recipe
+user file (*.usr)	Recipe	Pressure_Check	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Tick in the recipe window: this value belongs to a recipe
+user file (*.usr)	Recipe	Signal_Check	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Tick in the recipe window: this value belongs to a recipe
+user file (*.usr)	Recipe	Spot_Check	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Tick in the recipe window: this value belongs to a recipe
+user file (*.usr)	Recipe	Stage_Check	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Tick in the recipe window: this value belongs to a recipe
+user file (*.usr)	Recipe	Vacuum_Check	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Tick in the recipe window: this value belongs to a recipe
+user file (*.usr)	SetupWin	AutoSave	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Choices of the setup window
+user file (*.usr)	SetupWin	Init_Axis			W Jsm5000.exe	not in 4.04	Choices of the setup window
+user file (*.usr)	SetupWin	User_Mouse			R Jsm5000.exe W Jsm5000.exe	not in 4.04	Choices of the setup window
+user file (*.usr)	SetupWin	User_Stage			R Jsm5000.exe W Jsm5000.exe	not in 4.04	Choices of the setup window
+user file (*.usr)	SignalWin	SpotLink	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Spot size follows the signal
+user file (*.usr)	SpecWin	AlcMode			R Jsm5000.exe W Jsm5000.exe	not in 4.04	Airlock choice of the specimen window
+user file (*.usr)	SpecWin	AutoHtCheck	OFF		R Jsm5000.exe W Jsm5000.exe	not in 4.04	Tick \"Image appears automatically\"
+user file (*.usr)	STAGE	FrameSize			R Jsm5000.exe W Jsm5000.exe	not in 4.04	Choices of the stage windows
+user file (*.usr)	STAGE	Init_Axis			R Jsm5000.exe	not in 4.04	Choices of the stage windows

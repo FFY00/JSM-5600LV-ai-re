@@ -172,47 +172,58 @@ stig_follows: Stigmators during focus, with a table that rises by 20 for each di
     first table, then 8A and 8B before the kV: stigmators FFF/000 after focus
     first table, then 8A and 8B after the kV: stigmators 800/800 after focus
     PASS  right only if EOS reports 8A and 8B after the kV
-distances_and_kv: Focus error of the second and a full search at many kV codes, and with a dead height sensor
-    kV code 00, 8 mm: +0.1  +0.1
+distances_and_kv: Focus error of the second (full) and third (fine) search at many kV codes, and with a dead height sensor
+    kV code 00, 8 mm: +0.1  -0.2
     kV code 00, 20 mm: +0.1  +0.1
     kV code 00, 45 mm: +0.0  +0.0
-    kV code 0A, 8 mm: +0.1  -0.2
+    kV code 0A, 8 mm: +0.1  +0.1
     kV code 0A, 20 mm: +0.1  +0.1
-    kV code 0A, 45 mm: +0.0  +0.0
-    kV code 19, 8 mm: +0.1  +0.7
-    kV code 19, 20 mm: +0.1  +0.1
-    kV code 19, 45 mm: +0.1  +0.1
+    kV code 0A, 45 mm: +0.0  -0.3
+    kV code 19, 8 mm: +0.1  +0.4
+    kV code 19, 20 mm: +0.1  -0.2
+    kV code 19, 45 mm: +0.1  -0.2
     kV code 20, 8 mm: +0.1  +0.1
-    kV code 20, 20 mm: +0.1  +0.4
-    kV code 20, 45 mm: +0.0  -0.3
+    kV code 20, 20 mm: +0.1  +0.1
+    kV code 20, 45 mm: +0.0  +0.0
     kV code 2A, 8 mm: +0.1  +0.1
-    kV code 2A, 20 mm: +0.1  +0.1
-    kV code 2A, 45 mm: +0.1  -0.2
-    kV code 36, 8 mm: +0.1  +0.1
+    kV code 2A, 20 mm: +0.1  -0.2
+    kV code 2A, 45 mm: +0.1  +0.1
+    kV code 36, 8 mm: +0.1  -0.2
     kV code 36, 20 mm: +0.1  +0.1
     kV code 36, 45 mm: +0.0  +0.0
     PASS  right at every kV and distance
-    sensor stuck at 00, 10 mm: +0.0
-    sensor stuck at 00, 45 mm: +0.4
-    sensor stuck at FF, 10 mm: +0.0
-    sensor stuck at FF, 45 mm: +0.4
-    PASS  sensor stuck at 00 or FF: focus still right
+    code 50, sensor stuck at 00, 10 mm: +0.0
+    code 50, sensor stuck at 00, 45 mm: -0.3
+    code 50, sensor stuck at FF, 10 mm: +0.0
+    code 50, sensor stuck at FF, 45 mm: -0.3
+    PASS  sensor stuck at 00 or FF, code 50: focus still right
     sensor says 55 mm, real 10 mm: -1184.2
     PASS  sensor plausible but wrong: focus far off
-magnifications: Focus error of the first, the second and a full search, at magnification codes 18 to 87
-    code 18 (x100), 10 mm: +1.8  -8.0  +1.0
-    code 18 (x100), 20 mm: +1.9  -1.8  -6.3
-    code 41 (x1866), 10 mm: +0.4  +0.3  +0.6
+level_messages: Messages that ask for a full focus search by setting the level to 0. Does the next focus do one?
+    nothing                level before 3, after 2
+    4004                   level before 3, after 3
+    4402                   level before 3, after 3
+    4801                   level before 3, after 3
+    4F80                   level before 3, after 3
+    800A 4702              level before 3, after 3
+    8009 4702              level before 3, after 0
+    PASS  without a message: level 3, then 2
+    PASS  HT, vacuum, lens reset, detector, same kV: level 3, not 0
+    PASS  a different kV: level 0, the full search
+magnifications: Focus error of the first (wide), second (full) and third (fine) search, at magnification codes 18 to 87
+    code 18 (x100), 10 mm: +1.8  -8.0  -4.8
+    code 18 (x100), 20 mm: +1.9  -1.8  -3.4
+    code 41 (x1866), 10 mm: +0.4  +0.3  -0.3
     code 41 (x1866), 20 mm: +0.2  -0.6  -0.3
     code 60 (x18165), 10 mm: -0.3  -0.2  +0.1
     code 60 (x18165), 20 mm: +0.1  +0.1  +0.1
     code 72 (x70000), 10 mm: -1079.4  +0.0  +0.2
-    code 72 (x70000), 20 mm: +0.1  +0.1  -0.1
-    code 80 (x184691), 10 mm: -1079.4  +0.0  -0.2
-    code 80 (x184691), 20 mm: +0.1  +0.1  -0.1
-    code 87 (x300000), 10 mm: -1079.4  -195.8  -190.5
+    code 72 (x70000), 20 mm: +0.1  +0.1  +0.1
+    code 80 (x184691), 10 mm: -1079.4  +0.0  +0.2
+    code 80 (x184691), 20 mm: +0.1  +0.1  +0.1
+    code 87 (x300000), 10 mm: -1079.4  -195.8  -192.4
     code 87 (x300000), 20 mm: -554.4  -0.2  -0.1
-    PASS  codes 41 to 80: second and full search within 2
+    PASS  codes 41 to 80: second and third search within 2
     PASS  the first search is far off at 10 mm and code 72 or more
     PASS  x300,000 at 10 mm: never right
 reports: Exposure marker (66cc bb00 in scan mode 0), its scale 1E0C, and the measurement 1E0F
@@ -286,6 +297,35 @@ reports_1E07: 1E07 00xx starts the 1E87 reports, 01xx stops them
 filament_only: 4101 after 3E01: only the filament, at the present kV
     13 s, filament 92, condenser register 250
     PASS  no kV change, no tilt or shift, condenser back
+dead_sensor: Four focus runs in a row with the height sensor stuck at 00 or FF, at several magnifications
+    sensor 00, code 38 (x1000), 20 mm: +0  +349  +268  +368
+    sensor 00, code 41 (x1866), 20 mm: +0  +1470  +1306  +1299
+    sensor 00, code 42 (x2000), 20 mm: -0  -648  -1  +0
+    sensor 00, code 71 (x64810), 20 mm: +0  +0  +0  +0
+    sensor 00, code 72 (x70000), 20 mm: +0  +916  +1053  +1332
+    sensor 00, code 80 (x184691), 20 mm: -572  +1139  +815  +1260
+    sensor FF, code 38 (x1000), 20 mm: +0  +349  +268  +368
+    sensor FF, code 41 (x1866), 20 mm: +0  +1470  +1306  +1299
+    sensor FF, code 42 (x2000), 20 mm: -0  -648  -1  +0
+    sensor FF, code 71 (x64810), 20 mm: +0  +0  +0  +0
+    sensor FF, code 72 (x70000), 20 mm: +0  +916  +1053  +1332
+    sensor FF, code 80 (x184691), 20 mm: -572  +1139  +815  +1260
+    PASS  codes 42 to 71: never far beyond the focus, too low at most 4 times in 16 (weak wide search)
+    PASS  below 42 and from 72 up: all but the first end far too high
+bias_no_current: 1E10 when the load current reading is missing, always 0, or always full
+    no 62xx   lowest coarse 00, lowest fine 00, reported FF FF
+    always 0  lowest coarse 00, lowest fine 00, reported FF FF
+    always FF lowest coarse FF, lowest fine C8, reported FF C8
+    PASS  no reading: bias goes down to 00/00 first, then to FF/FF
+    PASS  reading always full: the start value is accepted
+stigmator_chains: 5401 with chain bits 00, 20 (contrast), 10 (focus) and 30 (both), and the zero point 1E04
+    5500: 2.4 s, contrast sent False, focus coil sent 0 times
+    5520: 4.6 s, contrast sent True, focus coil sent 0 times
+    5510: 5.8 s, contrast sent False, focus coil sent 2 times
+    5530: 7.9 s, contrast sent True, focus coil sent 2 times
+    PASS  contrast only with bit 20, focus only with bit 10, always 5402
+    1E04 at objective 6B7, 6B8, 734, 735: zero +0 -59 +65 +0
+    PASS  1E04 is accepted from 6B8 to 734 and stores the distance from 6F3
 z_wrong_place: 1E14 1401 with the stage at 20 mm, and at 48 mm
     at 20 mm: 1E14 1404 | 1E85 0080 | 1E85 0199 | 1E87 0014 | 1E14 1402
     at 48 mm: 1E14 1404 | 1E85 0000 | 1E85 0199 | 1E87 0032 | 1E14 1402
@@ -304,4 +344,4 @@ faults: Faults of the scan pattern chips, the scan and the video input. Right va
     PASS  no scan: focus is wrong
     PASS  no video: contrast and brightness at their ends, stigmator off the grid
 
-41 run, all checks pass
+45 run, all checks pass

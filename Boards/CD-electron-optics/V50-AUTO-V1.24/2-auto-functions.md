@@ -125,6 +125,8 @@ The sharpness score is the sum of the distances between each sample and a **stor
 | Z sensor and EOS (1F00) disagree by 6 mm or more, or one is out of range | Full |
 | **Z sensor distance changed by 0.3 mm or more. One step of the sensor is 0.32 mm** | Full |
 
+**HT off and on, another vacuum mode, another detector and a lens reset do not cause a full search,** although the program tries to. They set the level to "full", but the next focus calculates it again. If the objective was not moved, it even gets the *narrowest* search. *[F: EC15C, EB3C2; E: `level_messages`]* **If the picture is far out of focus after one of these, turn the focus by 8 objective steps or more, then press AFD.**
+
 The fine search does not use the objective lens. It uses the **fast focus coil** (AFC, lens board address 08), because that reacts faster (I). It then moves the objective so that the coil returns to its middle. One objective step equals 19 to 28 coil steps (decimal), depending on the working distance. *[F: E35E6, E284C]* Both 9000 (coil) and 8900 (objective) are sent.
 
 A separate, wider search was planned for a sensor out of range, but a comparison error makes it unreachable. *[F: EB4DA–EB4E8]*
@@ -142,25 +144,34 @@ The magnification limits of the full search are codes 42 (×2000) and 72 (×70,0
 
 ### Wrong height sensor
 
-**A dead sensor does little harm.** With the code stuck at 00 or FF the program searches the whole range every time, which is slow, and was right in every test. **A sensor that gives a believable but wrong distance does:** with 55 mm shown and 10 mm real, focus ended far off each time after the first. *[E: `distances_and_kv`]* To check, compare the reported height 3Fxx with the real distance. What the program reads with the sensor cable (CD12) unplugged is not known.
+**With a dead sensor (code stuck at 00 or FF), focus depends on the magnification:** *[F: EB4DA, EB22E; E: `dead_sensor`]*
+
+| Magnification | What happens |
+|---|---|
+| ×2,000 to just below ×70,000 (codes 42 to 71) | Every focus is the wide search over the whole range. Slow. Mostly right, but it can stop too early on a noisy picture, like the first focus after power-up |
+| Below ×2,000, and from ×70,000 up | **Every focus except the first after power-up misses.** It ends 270 to 1500 objective steps too high at 20 mm. The first is the wide search, so it is as good as without the fault. The program searches around the setting for 0 mm. It still reports success |
+
+The cause is a programming fault. "No distance" is stored as −1 and should start the wide search, but the comparison takes −1 as a large number and starts the normal full search. **Until the sensor is repaired, use automatic focus between ×2,000 and ×70,000,** or focus by hand.
+
+**A sensor that gives a believable but wrong distance also makes focus miss:** with 55 mm shown and 10 mm real, focus ended far off each time after the first. *[E: `distances_and_kv`]* To check, compare the reported height 3Fxx with the real distance. What the program reads with the sensor cable (CD12) unplugged is not known.
 
 ### Magnification matters
 
 Focus error in objective steps in the emulator. The sample is invented, so take the pattern, not the numbers. *[E: `magnifications`]*
 
-| Magnification (code) | Distance | First focus | Second | Full search after a kV change |
+| Magnification (code) | Distance | First focus (wide) | Second (full) | Third (fine) |
 |---|---|---|---|---|
-| ×100 (18) | 10 mm | 10 | -4 | 0 |
+| ×100 (18) | 10 mm | 10 | -4 | 3 |
 | ×100 (18) | 20 mm | 1 | 4 | 4 |
 | ×1,900 (41) | 10 mm | 0 | 0 | 0 |
-| ×1,900 (41) | 20 mm | 0 | 0 | 0 |
+| ×1,900 (41) | 20 mm | 0 | 0 | 1 |
 | ×18,200 (60) | 10 mm | **-1130** | 0 | 0 |
 | ×18,200 (60) | 20 mm | **-606** | 0 | 0 |
 | ×70,000 (72) | 10 mm | **-1111** | 0 | 0 |
 | ×70,000 (72) | 20 mm | **-586** | 0 | 0 |
 | ×184,700 (80) | 10 mm | **-1111** | 0 | 0 |
 | ×184,700 (80) | 20 mm | **-586** | 0 | 0 |
-| ×300,000 (87) | 10 mm | **-1111** | **-196** | **-190** |
+| ×300,000 (87) | 10 mm | **-1111** | **-196** | **-192** |
 | ×300,000 (87) | 20 mm | **-586** | 0 | 0 |
 
 - **Below about ×1,000 the focus is only rough,** because the depth of focus is large.

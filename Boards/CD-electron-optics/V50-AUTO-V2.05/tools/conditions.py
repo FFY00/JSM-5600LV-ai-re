@@ -381,6 +381,43 @@ def filament_only():
     check('no kV change, no tilt or shift, condenser back', cl == 0x250 and not any(x[0] >> 8 in (0, 0x84, 0x85, 0x86, 0x87) for x in o) and abs(m.fil - 0x92) <= 4)
 
 
+def dead_sensor():
+    "Four focus runs in a row with the height sensor stuck at 00 or FF, at several magnifications"
+    r = {}
+    for z in (0, 0xFF):
+        for mag in (0x38, 0x41, 0x42, 0x71, 0x72, 0x80):
+            m = scene(20, mag=mag); m.z = z; m.run(seconds=1); r[z, mag] = e = [focus(m)[0] for _ in range(4)]; print('    sensor %02X, code %02X (x%d), 20 mm: %s' % (z, mag, magnification(mag), '  '.join('%+.0f' % x for x in e)))
+    check('codes 42 to 71: never far beyond the focus, too low at most 4 times in 16 (weak wide search)', all(x < 3 for (z, g), e in r.items() if 0x42 <= g <= 0x71 for x in e) and sum(abs(x) >= 3 for (z, g), e in r.items() if 0x42 <= g <= 0x71 for x in e) <= 4)
+    check('below 42 and from 72 up: all but the first end far too high', all(min(e[1:]) > 200 for (z, g), e in r.items() if not 0x42 <= g <= 0x71))
+
+
+def bias_no_current():
+    "1E10 when the load current reading is missing, always 0, or always full"
+    r = {}
+    for name, f in (('no 62xx', None), ('always 0', 0), ('always FF', 255)):
+        m = scene(20)
+        def reply(w, m=m, f=f):
+            c, x = w[0] >> 8, w[0] & 255
+            if c == 0: m.queue += [[0x8000 | x], [0x4702]]
+            if c in (2, 3) and len(w) == 1: m.queue += [[w[0] | 0x8000]] + ([[0x6200 | f]] if f is not None else [])
+        m.on_send = reply; k = len(m.sent); m.queue.append([0x1E10, 1, 0x0A << 8 | 60]); m.run(until=lambda m: any(w[:2] == [0x1E10, 2] for _, w in m.sent[k:]), seconds=200)
+        s = [w for _, w in m.sent[k:]]; b = [w[0] for w in s if len(w) == 1 and w[0] >> 8 in (2, 3)]; r[name] = b, [w for w in s if w[0] == 0x1F01][-1][2:4]; print('    %-9s lowest coarse %02X, lowest fine %s, reported %02X %02X' % (name, min(x & 255 for x in b if x < 0x300), '%02X' % min([x & 255 for x in b if x >= 0x300], default=0xC8), *r[name][1]))
+    check('no reading: bias goes down to 00/00 first, then to FF/FF', all(0x200 in r[n][0] and 0x300 in r[n][0] and r[n][1] == [0xFF, 0xFF] for n in ('no 62xx', 'always 0')))
+    check('reading always full: the start value is accepted', r['always FF'][1] == [0xFF, 0xC8])
+
+
+def stigmator_chains():
+    "5401 with chain bits 00, 20 (contrast), 10 (focus) and 30 (both), and the zero point 1E04"
+    r = {}
+    for bits in (0, 0x20, 0x10, 0x30):
+        m = scene(20); send(m, *([0x1F06, k << 4 | w, 0x800, 0x800] for k in range(8) for w in range(7))); focus(m); command(m, 0x5201); send(m, [0x5500 | bits]); s, p, o = command(m, 0x5401); w = heads(o); r[bits] = 0x9500 in w, w.count(0x9000), w[-1]; print('    55%02X: %.1f s, contrast sent %s, focus coil sent %d times' % (bits, s, *r[bits][:2]))
+    check('contrast only with bit 20, focus only with bit 10, always 5402', [r[b] for b in (0, 0x20, 0x10, 0x30)] == [(False, 0, 0x5402), (True, 0, 0x5402), (False, 2, 0x5402), (True, 2, 0x5402)])
+    z = []
+    for x in (0x6B7, 0x6B8, 0x734, 0x735): m = scene(48); send(m, [0x8900, x], [0x9000, 0x800], [0x1E04]); z.append(m.rw(0x400 + 0x98E))
+    print('    1E04 at objective 6B7, 6B8, 734, 735: zero', *('%+d' % (x - 0x10000 if x > 0x7FFF else x) for x in z))
+    check('1E04 is accepted from 6B8 to 734 and stores the distance from 6F3', z == [0, 0x6B8 - 0x6F3 & 0xFFFF, 0x41, 0])
+
+
 def z_wrong_place():
     "1E14 1401 with the stage at 20 mm, and at 48 mm"
     class M(Machine):
@@ -433,13 +470,23 @@ def stig_with_focus():
     check('table empty: stigmator and focus wrong', abs(r[0][2]) > 20 and r[0][:2] != (0x820, 0x7E0)); check('table loaded: both right', r[1][:2] == (0x820, 0x7E0) and abs(r[1][2]) < 3)
 
 
+def level_messages():
+    "Messages that ask for a full focus search by setting the level to 0. Does the next focus do one?"
+    def levels(*w):
+        m = scene(20); focus(m); focus(m); r = [focus(m)[2]]; send(m, *w); r.append(focus(m)[2]); print('    %-22s level before %d, after %d' % (' '.join('%04X' % x[0] for x in w) or 'nothing', *r)); return r
+    r = [levels(*w) for w in ((), [[0x4004]], [[0x4402]], [[0x4801]], [[0x4F80]], [[0x800A], [0x4702]], [[0x8009], [0x4702]])]
+    check('without a message: level 3, then 2', r[0] == [3, 2])
+    check('HT, vacuum, lens reset, detector, same kV: level 3, not 0', all(x == [3, 3] for x in r[1:6]))
+    check('a different kV: level 0, the full search', r[6] == [3, 0])
+
+
 def magnifications():
-    "Focus error of the first, the second and a full search, at magnification codes 18 to 87"
+    "Focus error of the first (wide), second (full) and third (fine) search, at magnification codes 18 to 87"
     r = {}
     for mag in (0x18, 0x41, 0x60, 0x72, 0x80, 0x87):
         for mm in (10, 20):
-            m = scene(mm, mag=mag); e = [focus(m)[0], focus(m)[0]]; send(m, [0x800A], [0x4702]); e.append(focus(m)[0]); r[mag, mm] = e; print('    code %02X (x%d), %d mm: %s' % (mag, magnification(mag), mm, '  '.join('%+.1f' % x for x in e)))
-    check('codes 41 to 80: second and full search within 2', all(abs(x) < 2 for (g, d), e in r.items() if 0x41 <= g <= 0x80 for x in e[1:]))
+            m = scene(mm, mag=mag); e = [focus(m)[0] for _ in range(3)]; r[mag, mm] = e; print('    code %02X (x%d), %d mm: %s' % (mag, magnification(mag), mm, '  '.join('%+.1f' % x for x in e)))
+    check('codes 41 to 80: second and third search within 2', all(abs(x) < 2 for (g, d), e in r.items() if 0x41 <= g <= 0x80 for x in e[1:]))
     check('the first search is far off at 10 mm and code 72 or more', all(abs(r[g, 10][0]) > 500 for g in (0x72, 0x80, 0x87)))
     check('x300,000 at 10 mm: never right', all(abs(x) > 100 for x in r[0x87, 10]))
 
@@ -483,16 +530,16 @@ def stig_follows():
 
 
 def distances_and_kv():
-    "Focus error of the second and a full search at many kV codes, and with a dead height sensor"
+    "Focus error of the second (full) and third (fine) search at many kV codes, and with a dead height sensor"
     e = []
     for kv in (0, 0xA, 0x19, 0x20, 0x2A, 0x36):
         for mm in (8, 20, 45):
-            m = scene(mm, kv=kv); focus(m); a = focus(m)[0]; send(m, [0x8000 | kv], [0x4702]); e += [a, focus(m)[0]]; print('    kV code %02X, %d mm: %+.1f  %+.1f' % (kv, mm, *e[-2:]))
+            m = scene(mm, kv=kv); focus(m); e += [focus(m)[0], focus(m)[0]]; print('    kV code %02X, %d mm: %+.1f  %+.1f' % (kv, mm, *e[-2:]))
     check('right at every kV and distance', all(abs(x) < 3 for x in e)); e = []
     for z in (0, 0xFF):
         for mm in (10, 45):
-            m = scene(mm); m.z = z; m.run(seconds=1); focus(m); send(m, [0x800A], [0x4702]); e.append(focus(m)[0]); print('    sensor stuck at %02X, %d mm: %+.1f' % (z, mm, e[-1]))
-    check('sensor stuck at 00 or FF: focus still right', all(abs(x) < 3 for x in e))
+            m = scene(mm); m.z = z; m.run(seconds=1); focus(m); e.append(focus(m)[0]); print('    code 50, sensor stuck at %02X, %d mm: %+.1f' % (z, mm, e[-1]))
+    check('sensor stuck at 00 or FF, code 50: focus still right', all(abs(x) < 3 for x in e))
     m = scene(10); m.z = 0x43; m.run(seconds=1); focus(m); x = focus(m)[0]; print('    sensor says 55 mm, real 10 mm: %+.1f' % x); check('sensor plausible but wrong: focus far off', abs(x) > 300)
 
 
@@ -544,7 +591,7 @@ def faults():
 
 
 ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, signals, idle, lvse_clock,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, z_wrong_place, faults]
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, bias_no_current, stigmator_chains, z_wrong_place, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

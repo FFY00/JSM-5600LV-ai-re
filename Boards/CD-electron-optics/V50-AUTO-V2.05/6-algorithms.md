@@ -27,7 +27,7 @@ Enough detail to write these functions again, or to predict what the program doe
 
 **Outputs used:** contrast (PMT voltage), brightness, objective OL, focus coil AFC, stigmators, condenser CL, gun tilt and shift. Addresses are in [1-hardware.md](1-hardware.md#the-shared-bus-to-the-other-boards-sheets-20-and-21). OL is always kept inside 666…FFF.
 
-**Each step of OL sets more than OL.** The program calculates the lens distance from OL, and from that it writes the stigmators ([how](2-auto-functions.md#focus-also-moves-the-stigmators)), the raster size, range and offset, and the alignment of the focus coil. This is the same as EOS does. A copy of these functions that moves only OL would see the picture change in size and shift during the search. *[F: [F: E1C7E]; E: `stig_follows`, `raster`]*
+**Each step of OL sets more than OL.** The program calculates the lens distance from OL, and from that it writes the stigmators ([how](2-auto-functions.md#focus-also-moves-the-stigmators)), the raster size, range and offset, and the alignment of the focus coil. This is the same as EOS does. A copy of these functions that moves only OL would see the picture change in size and shift during the search. *[F: E1C7E] [E: `stig_follows`, `raster`]*
 
 ## Contrast and brightness (ACB)
 
@@ -138,9 +138,10 @@ level 3: fine
 What follows from this:
 
 - **Pressing focus again without a change alternates between level 3 and level 2.** *[E: `focus_levels`]*
+- **Messages 40, 44, 48, 4F, 09 and 80 set the level to 0, but this has the opposite effect.** The level is worked out again before it is used, and the old value only matters for the "last level was 3" test. So after them the next focus is level 3, not 0. *[F: EAEAE] [E: `level_messages`]*
 - **One step of the height sensor is 0.32 mm, so a sensor that flickers by one step forces the full search every time.** The result is still right, only slower. *[E: `focus_levels`]* The same happens if sensor and lens disagree by 6 mm. *[E: `sensor_mismatch`]*
 - **With a strong beam (contrast below 4C0) every focus also changes contrast and brightness.**
-- If the sensor gives no distance, or the lens distance is below 2 or above 60 mm, the difference is stored as −1. The comparison takes that as a large number, so it means level 0.
+- If the sensor gives no distance, or the lens distance is below 2 or above 60 mm, the difference is stored as −1. That should start the wide search, but the comparison takes −1 as a large number, so it means level 0. **With no sensor distance the centre of the full search is then the setting for 0 mm, and focus misses,** except from code 42 to 71, where distance 0 selects the wide search. *[E: `dead_sensor`]* To re-implement it correctly: no distance = wide search.
 
 ### Full search (objective)
 
@@ -348,7 +349,7 @@ kV codes 1B–24 share one row, 25–2E one, 2F–34 one. Codes above 34 use the
 
 1. Change to that kV. Lower the coarse value (02xx) until the current is at most 6 below the target: by 3 while 29 or more is missing, by 2 while 15 or more is missing, else by 1.
 2. Then lower the fine value (03xx) in the same way until the target is reached.
-3. Send the result as 1F01. If both searches fail, coarse and fine go to FF. If only the fine search fails, fine stays at 00. *[E: `bias_stop`]*
+3. Send the result as 1F01. If both searches fail, coarse and fine go to FF, and this is reported like a normal result. **Before that, both have gone down to 00.** The search does not notice that the current reading is missing or stuck at 0. *[E: `bias_no_current`]* If only the fine search fails, fine stays at 00. *[E: `bias_stop`]*
 4. **1E11 stops the search.** The bias then stays at its last step, and the kV is not changed back. A 1E11 that comes while the program still waits for the kV is ignored. *[F: F306C]* *[E: `bias_stop`]*
 
 - **It only lowers.** If the start value already gives enough current, it is accepted as it is, even when the current is far too high. *[E: `bias`]*

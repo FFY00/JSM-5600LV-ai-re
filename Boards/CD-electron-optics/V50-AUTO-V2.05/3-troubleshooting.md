@@ -69,6 +69,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Nothing happens before a photo, only 5E04 and 5E02 | Bits 01 and 02 of 55xx are 0 | Settings `[PHOTO] AFD` and `ACB`, and the last 55xx on the bus *[E: `photo_chain`]* |
 | Stigmators jump to an end (FFF or 000) when focus runs | EOS did not report 8A00 and 8B00 after the table was loaded | Move both stigmators once, then focus. Look for 8A00 and 8B00 on the bus *[E: `stig_follows`]* |
 | Focus far off every time, first one after power-up right | Height sensor gives a wrong distance | Compare 3Fxx with the real distance *[E: `distances_and_kv`]* |
+| The same, but right between ×2,000 and ×70,000 | **Height sensor dead** or disconnected | CD TP3. Until it is repaired, focus between ×2,000 and ×70,000 *[E: `dead_sensor`]* |
 | **First focus after power-up is far off, the second is right** | Noise stopped the first, wide search too early | Normal for this program. Focus twice, or use a slower beam or more contrast *[E: `first_focus`]* |
 | Focus also changes contrast and brightness | Contrast is below 4C0 (strong beam), or the average is far from the target | Normal. Use a smaller spot size |
 | Stigmator makes a good picture slightly worse | It never tries the table value itself, only 20 beside it | Normal for this program. Correct by hand *[E: `stig_grid`]* |
@@ -76,6 +77,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Focus and stigmator never agree | Focus settles on one line focus when the stigmators are wrong | Do focus, stigmator, focus *[E: `focus_before_stigmator`]* |
 | Automatic functions are wrong after a change of kV, detector or magnification | The change came while a function was running and was lost | Change that setting once more *[E: `lost_state`]* |
 | All distances (3Fxx) are wrong after a Z sensor calibration | 1E14 1401 was run with the stage not at 20 mm. It then stores offset 00 without an error | The answer: 1E85 0000 means it failed. Put the stage at 20 mm and repeat *[E: `z_wrong_place`]* |
+| **Bias adjustment ends at FF / FF** | The wanted load current was never seen. It is reported like a normal result. **On the way the bias goes down to 00 / 00, the lowest setting.** With a faulty current reading (62xx missing or always 0) the real current can then be very high for a moment (I) | Before 1E10, change the bias by hand and see that 62xx follows. Stop the search with 1E11 if 62xx stays at 0 *[E: `bias_no_current`]* |
 | Picture turns brighter, load current too high after a bias adjustment | 1E10 only lowers the bias. It accepts any current above the target | Compare 62xx with wanted µA × 1.28. Set the bias by hand *[E: `bias`]* |
 | Stigmator jumps to an extreme value | Perfectly constant video, for example CD11 unplugged. The program then sends an uninitialised value | CD TP2. Set the stigmators by hand afterwards *[F: E763A; E: `asd_no_signal`]* |
 | Brightness runs to its end, focus fails and gun alignment goes to a dark corner | The picture is inverted while SEI is selected | 5C00 on the bus. Send 5C01, or select SEI again in the PC. [Why](1-hardware.md#direction-of-the-video-signal) *[E: `inverted`]* |
@@ -116,7 +118,7 @@ The FIS CPU does not start the bus without it, so the PC cannot connect to any p
 | Wait loops drop messages | Any message that arrives during a function is read and thrown away when the bus is handed back, also HT, kV and detector changes *[E: `lost_state`]* | E08D8, E0942 |
 | **A message can get lost** | If several boards refuse it at the same moment, their answers collide. This version takes that as "accepted". V1.24 repeated. A lost xx02 would leave the PC waiting (I) | F94E0; E: `refused` |
 | Sending retries for ever when the queue is full | Hang if the bus stops at the wrong moment | E0846 and others; E: `no_bus` |
-| A comparison treats −1 as a large number | The widest focus search is never used when the Z sensor is out of range. Harmless | EBB97 |
+| A comparison treats −1 as a large number | When the Z sensor gives no distance, the wide search should run, but the normal one runs around the setting for 0 mm. **Focus then misses below ×2,000 and from ×70,000 up** *[E: `dead_sensor`]* | EBB97 |
 | Video reference starts at 0 | Bad focus if the PC skips the calibration | E2286 |
 | Five falling scores stop the wide search | The first focus on a noisy picture can end far off *[E: `first_focus`]* | E2CBE |
 | The stigmator grid leaves out its centre | A perfect setting becomes 20 worse | E791A |

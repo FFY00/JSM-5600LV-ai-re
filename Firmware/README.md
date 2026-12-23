@@ -42,6 +42,7 @@ Names and sheets come from the contents pages of the 1998 schematics PDF in `Doc
 - **Split programs:** CD U22/U23 and NM U28/U31 each hold one program split across two chips. Interleave them byte by byte, with U22 or U28 first, before disassembling for the NEC V50 (x86-compatible). Joined this way, NM contains the text `Ver1.32`, which matches its label, and CD contains `JSM-5600`, `AUTO FUNCTION CPU BOARD` and `16 JUN 1999`.
 - **H8/338 dumps are larger than the chip:** AT U44, BJ U21, CD U17, FH U16 and FP U9 are 128 KB files, but the H8/338 is believed to have only 48 KB of ROM (check the datasheet). What follows offset 0xC000 is mostly repeated filler, so it is probably not firmware. It has been left in place.
 - **Where the terminus versions come from:** the labels in the photos, which Filipe confirmed match the dumps (2026-12-23). The NM program also has its version number in readable text, and the H8/338 programs have a version record (next section).
+- **EVAC V2.07 is a bad dump:** in the program area (0x0000–0xBFFF) every 1 KB block with address line A10 high is a copy of the block before it. So 0x0400–0x07FF, 0x0C00–0x0FFF and so on are missing, which is half of the program. The other half looks real: 0x0000–0x03FF matches V2.01 in 1000 of 1024 bytes. The likely cause is A10 not reaching the chip while reading, for example a bad adapter contact. The chip needs to be read again.
 
 ## Version records inside the programs
 
@@ -57,6 +58,7 @@ The H8/338 programs answer a version request with a fixed record: message code, 
 | EOS-CD-U17-V1.34 | EF22 | 0103 0401 1026 | 1.34 | 2001-10-26 | 42EA |
 | HT-BJ-U21-V1.21 | EF24 | 0102 0101 0220 | 1.21 | 2001-02-20 | 323E |
 | LV-FP-U9-V1.07 | EF31 | 0100 0701 0209 | 1.07 | 2001-02-09 | 3B84 |
+| EVAC-FH-U16-V2.07 (both reads) | EF25 | 0200 0701 0410 | 2.07 | 2001-04-10 | 896A, repeated at 8D6A by the read fault |
 
 ## Board AT
 
@@ -124,6 +126,7 @@ EVAC. CTRL B. Labels are visible in [FH.jpg](../../Documentation/Board%20Close-u
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
 | [EVAC-FH-U16-V2.01-PS00009.bin](FH/EVAC-FH-U16-V2.01-PS00009.bin) | terminus | [FH-U16.BIN](../../Firmware%20%28terminus%29/FH-U16.BIN) | PS00009 5600 / EVAC FH U16 / VER 2.01 | H8/338 microcontroller (HD6473388CP10) |  |
+| [EVAC-FH-U16-V2.07-PS00009.bin](FH/EVAC-FH-U16-V2.07-PS00009.bin) | FFY00 | [EVAC-FH-U16-V2.07-PS00009.bin](../../Firmware%20%28FFY00%29/EVAC-FH-U16-V2.07-PS00009.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | BAD DUMP: half of the program is missing, see Things to know. Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
 
 ## Board FP
 

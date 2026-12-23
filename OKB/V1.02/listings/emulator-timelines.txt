@@ -1,0 +1,124 @@
+power
+  sent: 5.2 ms 3C, 20.2 ms 34, 40.2 ms 40
+  ok   start-up bytes: 3C 34 40
+  ok   LEDs: all keys off, green pair on
+  ok   port 3: P3.7 and P3.4 high, P3.6 and P3.5 driven low (9F)
+version
+  ok   reply to FF: FF 31 30 32 39 37 31 32 30 32  longest queue 8 of 9
+keys
+  ok   VIEW: 04 after 74 ms
+  ok   SCAN1: 05 after 74 ms
+  ok   SCAN2: 06 after 74 ms
+  ok   SCAN3: 07 after 74 ms
+  ok   SCAN4: 08 after 74 ms
+  ok   FREEZE: 09 after 74 ms
+  ok   INST_MAG: 0C after 74 ms
+  ok   COARSE: 0D after 74 ms
+  ok   STIG: 0B after 74 ms
+  ok   ACB: 0E after 74 ms
+  ok   AT_STIG: 0F after 74 ms
+  ok   AT_FC: 10 after 74 ms
+  ok   XY: 00 after 74 ms
+  ok   TZ: 01 after 74 ms
+  ok   R: 02 after 74 ms
+  ok   F_SFT: 03 after 74 ms
+  ok   PHOTO: 0A after 74 ms
+twokeys
+  ok   same column: (nothing)
+       then one released: 05
+  ok   two columns: last scanned wins: 00
+       INST_MAG stuck, then VIEW, then INST_MAG released: 0C 04
+short
+       pressed  20 ms: seen 0 of 20
+       pressed  50 ms: seen 0 of 20
+       pressed  60 ms: seen 5 of 20
+       pressed  70 ms: seen 13 of 20
+       pressed  80 ms: seen 20 of 20
+       pressed  90 ms: seen 20 of 20
+       pressed 100 ms: seen 20 of 20
+knobs
+  ok   STG-X: B high, then B low: 20 21
+  ok   STG-Y: B high, then B low: 22 23
+  ok   MAG: B high, then B low: 24 25
+  ok   FOCUS: B high, then B low: 26 27
+fast
+       FOCUS  200 steps/s: 110 of 100 reached the PC
+       FOCUS  500 steps/s: 260 of 250 reached the PC
+       FOCUS  900 steps/s: 477 of 450 reached the PC
+       FOCUS 1000 steps/s: 486 of 500 reached the PC
+       FOCUS 1500 steps/s: 485 of 750 reached the PC
+       FOCUS 3000 steps/s: 490 of 1500 reached the PC
+joystick
+  ok   AN0=  0 AN1=128: 30 38  back to centre: 30 40
+  ok   AN0= 70 AN1=128: 30  back to centre: 40
+  ok   AN0=180 AN1=128: 31  back to centre: 40
+  ok   AN0=255 AN1=128: 31 39  back to centre: 31 40
+  ok   AN0=128 AN1=  0: 32 3A  back to centre: 32 40
+  ok   AN0=128 AN1= 70: 32  back to centre: 40
+  ok   AN0=128 AN1=180: 33  back to centre: 40
+  ok   AN0=128 AN1=255: 33 3B  back to centre: 33 40
+  ok   AN0= 70 AN1= 70: 34  back to centre: 40
+  ok   AN0= 70 AN1=180: 35  back to centre: 40
+  ok   AN0=180 AN1= 70: 36  back to centre: 40
+  ok   AN0=180 AN1=180: 37  back to centre: 40
+  ok   AN0=  0 AN1=  0: 34 3C  back to centre: 34 40
+  ok   AN0=  0 AN1=255: 35 3D  back to centre: 35 40
+  ok   AN0=255 AN1=  0: 36 3E  back to centre: 36 40
+  ok   AN0=255 AN1=255: 37 3F  back to centre: 37 40
+  ok   AN0=  0 AN1= 70: 30 34 38  back to centre: 34 30 40
+  ok   AN0= 70 AN1=  0: 32 34 3A  back to centre: 34 32 40
+  ok   AN0=255 AN1=180: 31 37 39  back to centre: 37 31 40
+  ok   AN0=180 AN1=255: 33 37 3B  back to centre: 37 33 40
+       AN0 changes code at (of 255): [(51, '30'), (102, '40'), (154, '31'), (205, '39')]
+leds
+  ok   XY: 01 on, 00 off
+  ok   TZ: 03 on, 02 off
+  ok   R: 05 on, 04 off
+  ok   F_SFT: 07 on, 06 off
+  ok   VIEW: 09 on, 08 off
+  ok   SCAN1: 0B on, 0A off
+  ok   SCAN2: 0D on, 0C off
+  ok   SCAN3: 0F on, 0E off
+  ok   SCAN4: 11 on, 10 off
+  ok   FREEZE: 13 on, 12 off
+  ok   PHOTO: 15 on, 14 off
+  ok   STIG: 17 on, 16 off
+  ok   INST_MAG: 19 on, 18 off
+  ok   COARSE: 1B on, 1A off
+  ok   ACB: 1D on, 1C off
+  ok   AT_STIG: 1F on, 1E off
+  ok   AT_FC: 21 on, 20 off
+  ok   22 to FE: ignored
+burst
+  ok   600 bytes without a pause: 600 LED changes, 0 overruns
+stuck
+       SCAN1 stuck, XY pressed: 00, released: 05
+       SCAN1 stuck, VIEW pressed: (nothing), released: 05
+       INST_MAG stuck, VIEW pressed: (nothing), released: (nothing)
+       INST_MAG stuck, XY pressed: 00, released: 0C
+       XY stuck, SCAN1 pressed: (nothing), released: (nothing)
+       XY stuck, STIG pressed: (nothing), released: (nothing)
+txrace
+       transmitter takes over the byte after    0 clocks (0.0 us): VIEW sends 04 04 00 00 00 00 00 3C 34 40 04
+       transmitter takes over the byte after   16 clocks (1.6 us): VIEW sends 04 04 00 00 00 00 00 3C 34 40 04
+       transmitter takes over the byte after   32 clocks (3.3 us): VIEW sends 04 04 00 00 00 00 00 3C 34 40 04
+       transmitter takes over the byte after   48 clocks (4.9 us): VIEW sends 04 04
+       transmitter takes over the byte after   64 clocks (6.5 us): VIEW sends 04
+       transmitter takes over the byte after   80 clocks (8.1 us): VIEW sends 04
+       transmitter takes over the byte after   96 clocks (9.8 us): VIEW sends 04
+       transmitter takes over the byte after  128 clocks (13.0 us): VIEW sends 04
+       transmitter takes over the byte after 1024 clocks (104.2 us): VIEW sends 04
+replay
+       takeover after  128 clocks ( 13 us): 8000 steps, 15095 bytes, about 755 replays
+       takeover after  256 clocks ( 26 us): 8000 steps, 8242 bytes, about 25 replays
+       takeover after  512 clocks ( 52 us): 8000 steps, 8183 bytes, about 21 replays
+       takeover after 1024 clocks (104 us): 8000 steps, 8183 bytes, about 21 replays
+       example, one FOCUS step (26) after steps of the other knobs: 26 26 22 24 22 20 24 20 22 24 26
+overflow
+       1 knob steps during the version reply: bytes lost in 1 of 10 queue positions, fewest sent 10 of 11
+       2 knob steps during the version reply: bytes lost in 10 of 10 queue positions, fewest sent 2 of 12
+       3 knob steps during the version reply: bytes lost in 10 of 10 queue positions, fewest sent 2 of 13
+       4 knob steps during the version reply: bytes lost in 10 of 10 queue positions, fewest sent 3 of 14
+       6 knob steps during the version reply: bytes lost in 10 of 10 queue positions, fewest sent 5 of 16
+lowest RAM address written: FD80
+all checks passed

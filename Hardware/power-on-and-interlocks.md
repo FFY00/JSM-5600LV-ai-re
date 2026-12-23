@@ -66,7 +66,7 @@ HT READY is a closed contact from FH2 to BJ1. Three conditions on FH must all be
 
 **The contact is part of one loop that also runs through BH and BJ2,** fed by +15 V on BH. Two green LEDs on FH show its two contacts: LD2 for relay RY1, PL1 (SET-H) for optocoupler PC1, which the two comparators drive. **Both lit and LD2 on BJ still dark:** the vacuum is not the cause. PL1 dark: the gauge signal is outside its two limits. [The loop](../Boards/BJ-high-voltage/circuits.md#the-flat-cable-bj2-to-bh1) shows what else can be open. *[S: 14, 16, 45]*
 
-On BJ and BH, HT READY then has to agree with HT ON from the HT program. Without HT READY, relay RY3 and PC1 on BH stop the accelerating and detector voltages in hardware. **The filament is not in this chain.** It stays on until the HT program turns it off. [Why](../Boards/BJ-high-voltage/HT-V1.21/1-hardware.md#what-ht-ready-and-ht-on-switch-off-and-what-they-do-not).
+On BJ and BH, HT READY then has to agree with HT ON from the HT program. Without HT READY, relay RY3 and PC1 on BH stop the accelerating and detector voltages in hardware. **The filament should stop with them,** because its transistors are driven from the detector transformer. *[S: 11, 14; I, not measured]* Its command is not switched off by hardware, only by the HT program. [Details and what to check](../Boards/BJ-high-voltage/circuits.md#the-filament-needs-the-detector-supply).
 
 | Also controlled from BJ | Line |
 |---|---|

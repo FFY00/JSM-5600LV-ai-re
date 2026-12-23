@@ -10,14 +10,31 @@ What the three parts contain, with part values, connectors and parts that age. S
 |---|---|---|---|---|---|
 | Accelerating voltage | 0.5 to 30 kV | U1, TR1, PC1 | TR2 for the pass stage. TR3, TR4 (heat sink HS1) and T1 for the switch | TR9 pass, on BH18. TR8 switch, on BH16 | T1, multiplier of six diodes (three doubler stages) |
 | Detector (scintillator) | about 10 kV, fixed | U3, TR7, VR1 | TR8 for the pass stage. TR9, TR10 (heat sink HS2) and T2 for the switch | TR7 pass, on BH15. TR6 switch, on BH13 | T2, doubler |
-| Filament | Low voltage, floats at −30 kV | U8, TR11 | TR14 | TR5 pass, on BH12. TR1 and TR3 oscillator, on BH10 | T201, rectifier |
+| Filament | Low voltage, floats at −30 kV | U8, TR11 | TR14 | TR5 pass, on BH12. TR1 and TR3 switching pair, on BH10. Their bases are driven by T2 of the detector supply | T201, rectifier |
 | Collector | +300 V or −39 V | R104, R107, Z3 to Z5 | Relays RY9, RY10 and three AQV214 solid state switches | None | +550 and −120 V windings of T2 |
 
 *[S: 11, 14]*
 
 > **The same numbers are used twice.** TR1 to TR9 exist on the chassis (sheet 11) and again on the BH board (sheet 14), and they are different transistors. T1 and T2 exist on BH and again in the tank. Always name the plug or the place: "TR8 on BH16" is the HT switch, "TR8 on the board" is a small driver for the detector.
 
-Oscillator U2 (555 type) drives the first two. It runs only while HT ON and HT READY are both present. VR5 sets its frequency. The filament has its own oscillator and does not depend on it. [Why that matters](HT-V1.21/1-hardware.md#what-ht-ready-and-ht-on-switch-off-and-what-they-do-not).
+Oscillator U2 (555 type) drives the first two. It runs only while HT ON and HT READY are both present. VR5 sets its frequency. The filament depends on it too, through the detector supply:
+
+### The filament needs the detector supply
+
+**The filament supply has no oscillator of its own.** Its transformer T201 has only the winding for the two collectors. The bases of TR1 and TR3 get their signal from two windings of the **detector** transformer T2 in the tank. There is no starting resistor. *[S: 11, 14]*
+
+```
+U2 (runs with HT READY and HT ON, relay RY3) ─ TR9, TR10 (RY8, detector on) ─ TR6 on BH13 ─ T2 in the tank
+ ─ T2 windings 3 and 4 ─ BF4 pins 4, 3, 2 ─ BH11 pins 3, 7, 8 ─ R100, R101 ─ BH10 ─ bases of TR3, TR1 ─ T201 ─ filament
+```
+
+What follows from this: *[I; nobody has measured it]*
+
+- **Without HT READY, with HT off, or with the detector supply off, the filament should get no power,** even if its command (TP4) is at maximum. Only the DC voltage in front of the pair (TP6 on BH) stays.
+- **Detector voltage and filament dead together** point to U2, RY8, TR10, TR6 or T2, not to two faults. A dead detector supply alone can look like a broken filament.
+- LD3 on BJ shows the current into this pair, so it should be dark with HT off. Lit with HT off would prove this section wrong. Please report it.
+
+> **⚠ Keep treating the filament as hot after HT OFF until LD3 has been checked on a machine.** Follow the [HT page](HT-V1.21/3-troubleshooting.md#filament-stays-at-maximum-after-ht-off) and wait 3 seconds after lowering the filament. If the command is at maximum, the filament gets full power as soon as the detector supply runs again.
 
 ## Inside the oil tank
 
@@ -68,9 +85,9 @@ Power transistors: 2SC4467 since revision E of the tank drawing, 2SD718 before. 
 | VR2, VR3, VR4 | The manual values, used only in MAN |
 | VR1 | Detector voltage |
 | VR5 | Oscillator frequency |
-| VR6, VR7 | Filament sensing, 1 kΩ each |
+| VR6, VR7 | Base drive of the filament transistors TR3 and TR1, one each, 1 kΩ *[S: 14; purpose I]* |
 
-**JEOL's note on sheet 14:** if the filament terminal voltage is below the standard value, change R100 and R101 from 470 Ω to 390 or 430 Ω.
+**JEOL's note on sheet 14:** if the filament terminal voltage is below the standard value, change R100 and R101 from 470 Ω to 390 or 430 Ω. They carry the base drive from T2.
 
 ## BJ: supplies made on the board
 

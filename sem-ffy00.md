@@ -63,13 +63,32 @@ Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-t
 
 **The valve drivers on FH were replaced, and R53 has a brown spot.** Before the next attempt, check [what the photo shows](sem-ffy00-photos.md#vacuum-board-fh).
 
+## Three ground wires are missing
+
+**Put these back before the machine is switched on again.** Three thick green wires (5.5 mm²) should connect the column boards to the ground bar TM2 in the desk's power unit. In the photos of 2026-12-23 the screws are there, the wires are not.
+
+| Point in the picture | Wire's label on the drawing | Board | Terminus' machine |
+|---|---|---|---|
+| 1 | H-TM2 | BJ, high voltage, TM2, printed "GND(+5V)" | Fitted |
+| 2 | L-TM2 | CE, lens, TM2. Only the short jumper to TM1 is there | Fitted |
+| 3 | L-TM3 | CE, lens, TM3 | Fitted |
+
+![Left: Filipe's column boards without the three wires. Right: terminus' boards with them](sem-ffy00-photos/missing-grounds.jpg)
+
+- **Drawing:** sheet 3 (PDF page 6) shows the three wires, W188, W189 and W254, all ending at TM2 in the desk.
+- **Probably removed for transport, inferred.** The cable list `JSM-5600LV-Connections-guide.png` of 2022-10-14 names "TM2 (Ground)" three times among the cables between desk and microscope. It fits this machine: NP5, NM7, CD11 and CD12 are used here and empty at terminus.
+- **What it can cause:** without them, the return currents of these boards have to go through the thin 0 V wires of the supply cables. Expect wrong readings, noise or damage. How bad it gets is unknown. No link to the failed pump-down is known: FH has no such wire on the drawing. Whether they were already missing in the 2022 video cannot be seen.
+- **Check the other end too.** The same list names TM10, the ground bar of the column. Sheet 3 shows two thick wires (14 mm², W184 and W185) from it to TM9 in the desk. No photo shows them.
+
 ## Still to check
 
 | Question | How | Answer |
 |---|---|---|
 | Is a specimen airlock fitted? | Look for one on the chamber | Probably not: FH11 is empty |
 | Which lens board (CE) is fitted? | Number printed on it. The schematics show two versions, 02132 and 02137 | PP02132-2 |
-| When were U1, U3 and U5 on FH replaced, and why? | Ask Filipe | |
+| When were U1, U3 and U5 on FH replaced, and why? | Ask Filipe | After the video of 2022-12-11, which [still shows the old chips](sem-ffy00-photos.md#the-valve-drivers-were-replaced-after-the-video). Why: unknown |
+| Where are the three ground wires to BJ and CE? | Look in the desk at TM2, and at both ends of the cable bundle | |
+| Are the two thick wires between TM10 and TM9 fitted? | Look at both ground bars | |
 | Has a pump-down been tried with only S2-1 and S2-7 ON? | Ask Filipe | |
 | Is R53 on FH still 82 Ω? | Measure, power off, FH9 unplugged | |
 | Are the V4 and VV1 position switches two-wire? | S2-7 is on, which means two-wire. Count the wires at the switches | |

@@ -90,9 +90,9 @@ These are durations, not a list of the combinations in use. The program uses N f
 1. The V50 sets the AUTO bit on the scan generator (CH). U17 there swaps the normal ramps for AUTO H and AUTO V, through cable CD13–CH11. *[F: 29C4; S: sheets 35, 37]*
 2. It starts a pass. The video signal is digitised twice per point into the V50's memory. *[S: sheet 22; G: U38]*
 3. It adds up how far the samples lie from a reference level. More detail gives a higher score. *[F: 2A92, 2B0E]*
-4. It changes one setting, repeats, and keeps the best. For focus, that setting is the AFC coil on the lens board. *[F: 35E6, 2998; S: sheets 28, 30]*
+4. It changes one setting, repeats, and keeps the best. For fine focus, that setting is the AFC coil on the lens board *[F: 35E6, 2998; S: sheets 28, 30]*. Wider searches move the objective lens itself *[[V50-AUTO page](../../V50-AUTO/V1.24/2-auto-functions.md#afd-focus)]*.
 
-The stigmator outputs *[F: 71A0, 7256; S: sheet 28]* and video board settings *[F: 4098, 4222, 429C]* are adjusted by routines that use the same passes.
+The stigmator outputs *[F: 724A, 7256; S: sheet 28]* and video board settings *[F: 4098, 4222, 429C]* are adjusted by routines that use the same passes.
 
 A curve crosses details in several directions and has no flyback, which suits focus and astigmatism better than horizontal lines *[I]*.
 

@@ -60,6 +60,8 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | `DC mm pp pp 02 00`, `DD mm pp pp 02 00` | Read or write port pppp. mm: 0 = byte, 1 = word. **Dangerous** | 2 bytes |
 | `CB`, `D1` (new) | JSM-5900 family: stage values | in |
 | `ED 84` (new) | [Search curve](../../Boards/NP-image-memory/FIS-V3.14/4-firmware.md#search-curve) of an automatic function, low byte first. V1.32 has `D4` and `D5` instead, which do nothing on V3.14 | in |
+| `ED 82`, `CE 80`, `CE 81` (new) | Low vacuum picture, spot size texts, "picture complete". Only on a JSM-5900, zero on a JSM-5600 *[F 3.14: F945F, F9356]* | in |
+| ⚠ `D3` (new) | Fills half of a memory block with one value, for tests. **The picture memory stays frozen after it** *[F 3.14: F51EE]* | none |
 
 *[D: 1002177C to 10022970; E: `pc_commands.py`]* On V1.32 the result of a new command is "good" with no data.
 

@@ -42,7 +42,7 @@ Nothing here has been measured on the microscope.
 | Addresses | Port 00 | Points | V cycles | H cycles | Shape | Used by the program |
 |---|---|---|---|---|---|---|
 | 000–07F | 00 | 128 | 2 | 1 | Figure eight | Yes |
-| 080–17F | 21 | 256 | 2 | 1 | Figure eight | Only in AA36, which has no caller I could find |
+| 080–17F | 21 | 256 | 2 | 1 | Figure eight | No. Only routine AA36 selects it, and nothing calls that routine |
 | 180–2FF | 53 | 384 | 2 | 1 | Figure eight | No, never selected |
 | 300–4FF | 96 | 512 | 2 | 1 | Figure eight | Yes |
 | 500–5FF | BA | 256 | 4 | 3 | Lissajous 4:3 | Yes, by far the most often |
@@ -94,7 +94,11 @@ These are durations, not a list of the combinations in use. The program uses N f
 
 The stigmator outputs *[F: 71A0, 7256; S: sheet 28]* and video board settings *[F: 4098, 4222, 429C]* are adjusted by routines that use the same passes.
 
-A curve crosses details in several directions and has no flyback, which suits focus and astigmatism better than horizontal lines *[I]*. The program picks the 512-point patterns when the byte at RAM 0040:017C is below 42 hex *[F: B04A, B16E, B1E4]*. What that byte means is open.
+A curve crosses details in several directions and has no flyback, which suits focus and astigmatism better than horizontal lines *[I]*.
+
+**Magnification changes the pattern.** The focus searches compare the magnification code at RAM 0040:017C with 42 hex, which is ×2000. Below ×2000 they use only the 512-point patterns 96 and FC. From ×2000 up they mostly use the shorter 00 and BA, and FC in one search. *[F: B04A, B16E, B1E4; the code's meaning is from the [V50-AUTO page](../../V50-AUTO/V1.24/4-firmware.md), its scale from `_MAG.DAT` in the JSM-5610 V5.26 PC program]*
+
+The [V50-AUTO page](../../V50-AUTO/V1.24/1-hardware.md#scan-pattern-sheet-23) lists which function uses which pattern: mainly BA for focus, contrast and brightness, FC for the stigmator, and 00 for average brightness, gun alignment and the Z sensor.
 
 ## Expected signals
 
@@ -136,13 +140,10 @@ Calculated from the resistors on sheet 23. The range is there because U74 loads 
 |---|---|
 | Do the real voltages match the table, including the V offset? | Scope TP11 and TP13 during auto focus |
 | Is timer 2 clocked at 4.9152 MHz? | Time one pass at TP13. With BA and N = 80 it should last 16.7 ms and show 4 cycles |
-| What is the byte at 0040:017C that selects the longer patterns? | The V50-AUTO analysis, or see whether the pass length changes with magnification or accelerating voltage |
-| Is routine AA36 (pattern 21) really unused? | The V50-AUTO analysis of indirect calls |
-| Which routine belongs to which button? | Record TP13 while pressing ACB, AUTO FOCUS and AUTO STIG in turn |
 
 ## How this was checked
 
 - `scan_pattern.py` rebuilds both tables and runs the address logic for all six codes. Result: PASS.
 - The five GALs were decoded twice, with a separate decoder and with [`galdis.py`](../../Tools/galdis.py). The equations agree.
 - The pattern codes were first predicted from the table layout. 00, 21, 96, BA and FC were then found in the program. A self-test style loop also uses 10, which covers 000–0FF *[F: 08A5, 08C2]*.
-- The program was read from a plain disassembly, so code reached only through indirect calls may have been missed.
+- The program was read from a plain disassembly, so code reached only through indirect calls could have been missed. The full [V50-AUTO analysis](../../V50-AUTO/V1.24/README.md) later also found no caller for AA36.

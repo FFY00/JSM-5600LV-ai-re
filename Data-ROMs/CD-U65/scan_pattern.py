@@ -86,7 +86,7 @@ def pictures():
         ax.plot(x, y, "-", color=colour, lw=.8); ax.plot(x, y, ".", color=colour, ms=2.5)
         ax.set(title=title, xlim=(-8, 263), ylim=(-8, 263), aspect="equal", xticks=[0, 128, 255], yticks=[0, 128, 255])
 
-    used = {0: "used", 1: "in the code, no caller found", 3: "never selected", 6: "used", 10: "used most", 12: "used"}
+    used = {0: "used", 1: "in the code, but never called", 3: "never selected", 6: "used", 10: "used most", 12: "used"}
     fig, axs = plt.subplots(2, 3, figsize=(10, 7), dpi=150)
     for ax, (a, b, *_r) in zip(axs.flat, PATTERNS):
         s, e = a * 128, (b + 1) * 128

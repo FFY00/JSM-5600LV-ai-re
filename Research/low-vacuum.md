@@ -9,7 +9,7 @@ reference: [LV board V1.07](../Boards/FP-low-vacuum/LV-V1.07/), [LV board V1.04]
 | Finding | Consequence |
 |---|---|
 | The diffusion pump heater of a JSM-5600LV is a **100 V, 600 W** plate, 10.5 cm wide ([owner's report](owners-and-repairs.md#diffusion-pump-heater)) | It draws 6 A and should measure about 17 Ω. **An 8 A fuse F2 is enough**, which agrees with the drawing and not with the manual's 10 A |
-| A chamber that would not vent had a **slow, dirty main valve**; a gentle push finished the sequence | Fits our firmware: EVAC lets no air in until V4 is confirmed closed. Clean and grease the valve before suspecting electronics |
+| A chamber that would not vent had a **slow valve piston**; a gentle push finished the sequence. The report does not name the valve | Fits our firmware: EVAC lets no air in until V4 is confirmed closed. Clean and grease the valve before suspecting electronics |
 | The needle motor's driver limits its own current at **about 0.14 to 0.17 A** | A jammed needle warms U15, but **R34 stays cool**. 0.5 to 0.7 V across R34 means a stalled motor |
 | The needle's position sensor is a ten-turn potentiometer with a **weak end stop, about 0.35 N·m** | One more reason never to power the board with plug FP1 off |
 | The +10 V reference chip needs at least 12 V and is fed from +12 V | A slightly low +12 V shifts every pressure and position reading |

@@ -1,0 +1,150 @@
+# NP U55: image memory line table, high byte
+
+`FIS-B-NP-U55-V1.00-PS00023.bin`, 32 KB EPROM on the FIS B. (frame store) board. SHA-256 `b6f4bbee…e975038de`.
+
+**U55 is a lookup table, not a program. Together with [U81](../NP-U81/README.md) it says where in image memory each scan line is stored.** U55 holds the high byte and U81 the low byte of one 16-bit number per line. This page covers the pair and what is specific to U55.
+
+| File | Contents |
+|---|---|
+| [line-table.csv](line-table.csv) | All 4,560 programmed lines, decoded |
+| [np_line_table.py](np_line_table.py) | Rebuilds both chips from the rules below, writes the CSV and the plots |
+
+## Key findings
+
+1. **All 32,768 words of the pair are explained.** A short set of rules rebuilds both chips byte for byte. There is no program code, text, checksum or version number in either. *[D: `np_line_table.py check`]*
+2. **The top 3 address bits pick one of 8 scan modes, the lower 12 are the scan line number.** Five modes are filled: 0, 1, 3, 4 and 7. *[D; S: sheet 51, on the redesigned board]*
+3. **One table step is 128 bytes of image memory**, so rows are 640, 1280 or 2560 bytes long and follow each other without gaps. *[I, from four independent matches, see below]*
+4. **The top 4 bits, which are the top half of U55, pick one of the 10 memory chips.** *[I; the decoding itself is in the logic chips, D: PA00472–474]*
+5. **640 x 480 images use only the first memory chip.** 1280 x 960 uses three and 2560 x 1920 uses all ten. A fault that shows only at high resolution therefore points at the memory chips or at U55, not at the camera chain. *[I]*
+
+## How far to trust each statement
+
+| Mark | Meaning |
+|---|---|
+| **D** | Proven. Read from the chip dumps |
+| **F: address** | Proven. Read in the FIS CPU program (NM U28/U31, V1.32). Physical address, with the joined 128 KB image at E0000 |
+| **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3). **For this board it shows a later version**, see below |
+| **P** | Seen in the board photo `NP.jpg` |
+| **M** | JEOL manual |
+| **I** | Inferred. Likely, but not proven |
+
+Nothing here has been measured on the microscope.
+
+**The schematic is not of this board.** Sheets 49–56 are drawing PK02183, dated 2000-05-30, where large programmable chips do most of the work. The board in the machine is PP02182-3, built from GALs and 74-series logic. The part numbers do not carry over: U55 on the drawing is an analog switch. The equivalent of this pair is **U33 (high) and U34 (low)** on sheet 51.
+
+## Contents
+
+![Table values for the five modes](table.png)
+
+| Mode (A14–A12) | ROM addresses used | Blank lines first | Image lines | Step | Row length | Values | Memory chips |
+|---|---|---|---|---|---|---|---|
+| 0 | 0008–01E7 | 8 | 480 | 5 | 640 | 0–2395 | 0 |
+| 1 | 1014–13D3 | 20 | 960 | 10 | 1280 | 0–9590 | 0–2 |
+| 3 | 3028–37A7 | 40 | 1920 | 20 | 2560 | 0–38380 | 0–9 |
+| 4 | 4014–43D3 | 20 | 960, two per row | 5 | 640 | 0–2395 | 0 |
+| 7 | 7004–70F3 | 4 | 240 | 5 | 640 | 0–1195 | 0 |
+| 2, 5, 6 | none | – | – | – | – | all FFFF | – |
+
+*[D for the first five columns and the values. Row length and memory chips are I.]*
+
+- **Value** = image row x step. **Byte address** = value x 128. **Memory chip** = value ÷ 4096, rounded down.
+- **Lines before and after the image read FFFF**, which selects chip number 15. There are only 10 memory chips, and the logic chips decode number 15 to outputs of its own, not shared with any of the ten. So FFFF looks like "store nowhere". *[D: PA00473, PA00474; I]*
+- **7F80–7FFF is leftover data.** It is zero except 004D at 7FC8 and 0001 at 7FCA. It would need line 3968 or later in mode 7, a mode with about 250 lines, so it is never used. *[D; I]*
+
+### U55 on its own
+
+![U55 bytes at the start of mode 1](u55-bytes.png)
+
+U55 climbs by one roughly every 51 lines in modes 0 and 7, 102 in mode 4, 26 in mode 1 and 13 in mode 3. The largest value is 95 (hex). Any other value below FF means a bad read. *[D]*
+
+### Why one step is 128 bytes
+
+| Evidence | Match |
+|---|---|
+| Steps of 5, 10 and 20 x 128 | 640, 1280 and 2560, the image widths in the manuals *[M: manual PDF p. 23; MP-65270 p. 1]* |
+| Largest image: 38,400 steps x 128 | 4,915,200 bytes = 2560 x 1920 |
+| Ten TMS45160 memory chips of 512 KB *[P]* | 4096 steps each, so the top 4 bits count 0 to 9 exactly |
+| The CPU clears 2, 5 or 19 banks of 256 KB before a 640, 1280 or 2560 scan *[F: F39E1–F3A1C, F6A75]* | Each is the smallest number of banks that holds the image |
+
+The CPU's own test pattern also writes 640 x 480, 1280 x 960 and 2560 x 1920 pictures as rows with no gaps *[F: F6383–F653B]*.
+
+## What selects the mode
+
+The FIS CPU writes the mode into **bits 7–5 of I/O port 0218**, from the routine at F68DA. It takes a scan command from 0 to 13. *[F: F68DA, jump table F68F5]*
+
+The link from those bits to A14–A12 is inferred. The only values the program ever writes are 0, 1, 3, 4 and 7, which are exactly the five modes filled in the chips. *[F, D; I]*
+
+| Command | Mode | Port 0216 (alternative) | Probably |
+|---|---|---|---|
+| 0 | 7 | 00 | Scan1, 320 x 240 |
+| 1, 9 | 0 | 0C | Scan2, 640 x 480 |
+| 2, 12 | 0 | 51 (55) | Scan3, 640 x 480, 10 s |
+| 3, 7, 13 | 1 | 9A (9E) | Scan4 or photo, 1280 x 960, 80 s |
+| 4 | 1 | E2 (E6) | Scan4 or photo, 1280 x 960, 160 s |
+| 5, 8 | 3 | EB (EF) | 2560 x 1920, 160 s |
+| 6 | 4 | 9A (9E) | 80 s scan stored as 640 x 480, two lines per row |
+| 10 | 1 | 0A (0E) | Fast scan, 960 lines |
+| 11 | 3 | 0B (0F) | Fast scan, 1920 lines |
+
+*[Command, mode and port values: F. The last column is I, from the image size and the manual's times.]* The alternative is used when the variable at 0040:22D0 is not zero. It may be the 50/60 Hz setting *[I]*.
+
+**The line counts fit the manual's scan times.** Frame time ÷ line time gives 250, 500, 1000 and 2000 lines. The tables use 240, 480, 960 and 1920 of them and leave 4, 8, 20 and 40 blank at the start. *[M: manual PDF p. 23, MP-65270 p. 1]*
+
+## How it is wired
+
+| Pins | Signal on the redesigned board, sheet 51 |
+|---|---|
+| A0–A11 | V0–V11, the scan line counter |
+| A12, A13, A14 (pins 2, 26, 27) | PH MOD0, PH MOD1, PH MOD2 |
+| D0–D7 | S8–S15 for the high chip (U33), S0–S7 for the low chip (U34) |
+| /CE, /OE (pins 20, 22) | Ground, so always on |
+
+On the real board, U55 and U81 sit next to six 74F163A counters (U78–U80, U85–U87) and six 74F257 selectors (U57–U59, U70–U72), beside the ten memory chips *[P]*. The likely path is: table value loads the counters at the start of a line, the counters step along the row, and the selectors feed the address to the memory in two halves *[I]*.
+
+GALs U83, V4 and V32 (PA00472–474) each decode a 4-bit number into chip pairs: 0–3, 4–6 and 7–9. They stand beside the memory chips *[D, P]*. That those four bits come from this table is inferred.
+
+**The other pair, U63/U64, is not a copy.** It has the same layout but steps of 20 for 640 pixels and puts odd and even lines in separate halves, which fits the interlaced TV picture memory. This pair serves the full-size image memory *[D; I]*. The names S and DWALD on sheet 51 are assigned to the two pairs on that basis, not from a trace.
+
+## What a fault would look like
+
+![Simulated faults](simulated-faults.png)
+
+These pictures are **simulated** by running a test picture through a damaged copy of the table. *[I]*
+
+| Fault | Effect on the stored image |
+|---|---|
+| U55 missing or reads all FF | Nothing is stored. The image stays black or keeps the old picture |
+| U55 data bit 0 stuck | Bands about 26 rows high at 1280 x 960. Half are missing, and the rest is shifted sideways |
+| U55 data bit 4, 5, 6 or 7 stuck high | Lines go to the wrong memory chip or to none, even at 640 x 480 |
+| U55 data bit 4 or 5 stuck low | 640 x 480 is perfect. Large images lose and overwrite blocks of rows |
+| An address pin A0–A11 bad | Groups of lines repeat or vanish, but do not shift sideways |
+| A mode pin A12–A14 bad | Wrong row length: the picture is skewed or torn, or nothing is stored in modes 2, 5 and 6 |
+| One memory chip bad (not this EPROM) | One solid band: about 410 rows at 1280 x 960, 205 rows at 2560 x 1920. At 640 x 480 the whole picture if it is the first chip, otherwise nothing |
+
+The table only affects **rows**. Noise, wrong brightness, focus trouble or vertical stripes come from elsewhere.
+
+**Live picture good, frozen or saved image bad?** That may point at this pair, because the TV picture has its own table. It depends on whether the live picture passes through image memory, which is an open question.
+
+### Checking and replacing the chip
+
+1. With power off, reseat U55. It is in a socket *[P]*.
+2. Read it in a programmer as a 27C256 (the fitted part is AMD, 120 ns *[P]*) and compare it with the dump here. The simplest check is the SHA-256.
+3. A new 27C256 of 120 ns or faster can be programmed directly from the `.bin`. Do not swap U55 and U81.
+
+## Open questions
+
+| Question | What settles it |
+|---|---|
+| Do bits 7–5 of port 0218 really drive A14–A12? | Logic probe on U55 pins 27, 26 and 2 while changing scan mode. Expect low-low-low in Scan2, low-low-high at 1280 x 960 and all high in Scan1 |
+| Is this the S pair of sheet 51? | Power off, continuity from U55 and U81 data pins to the inputs of U78–U80 and U85–U87 |
+| Do the top 4 bits reach GALs U83, V4 and V32? | Power off, continuity from U55 pins 16–19 towards the counters, and from the counters to pins 4–7 of those GALs |
+| What stops storage on FFFF lines? The counters could carry over from FFFF to 0000 during the line | Scope the memory write strobe during the blank lines, or trace the GAL outputs for chip 15 |
+| Scan1 is 320 pixels wide, but its rows are 640 bytes apart. What is in the other half? | Dump image memory after a Scan1 freeze |
+| Does the live picture pass through image memory? | Pull U55 with power off, then see whether the live picture survives |
+| When is command 6 (mode 4) used, and are its two lines averaged or does the second replace the first? | Find who sends it in the EOS or PC program |
+
+## How this was checked
+
+- The rules in `np_line_table.py` rebuild all 65,536 bytes of the two chips with no differences.
+- The memory chip decoding was worked out by evaluating the GAL equations from [`galdis.py`](../../Tools/galdis.py) for all 16 inputs.
+- The CPU program was read by hand in `ndisasm` around the addresses quoted. It was not emulated.

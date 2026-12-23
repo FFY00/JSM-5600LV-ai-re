@@ -93,6 +93,17 @@ writes to 21A: ['77']
 written and read back: True
 test picture: 0 000102030405060708090a0b0c0d0e0f
 
+## board_names
+address 21 sent version byte 20: AUTO    VerP.01 01/00/01
+address 22 sent version byte 21: EOS     VerQ.11 01/00/01
+address 23 sent version byte 22: PANEL   VerR.21 01/00/01
+address 24 sent version byte 23: HT      VerS.31 01/00/01
+address 25 sent version byte 24: EVAC    VerT.41 01/00/01
+address 30 sent version byte 25: PRD     VerU.51 01/00/01
+address 31 sent version byte 26: LV      VerV.61 01/00/01
+address 32 sent version byte 27: OPTION  VerW.71 01/00/01
+address 33 sent version byte 28: LBG     VerX.81 01/00/01
+
 ## scan_modes
 77D2 50 Hz mode  0: 218=E1 216=00
 77D2 50 Hz mode  1: 218=01 216=0C

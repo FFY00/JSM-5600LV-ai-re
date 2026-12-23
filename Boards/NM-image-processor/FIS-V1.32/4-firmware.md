@@ -81,7 +81,7 @@ The full reference for all boards is [the bus between the boards](../../../Commu
 | 32 | OPTION | no |
 | 33 | LBG | no |
 
-*[Names: F, version table. Needed: F: F1FD3. That addresses 23, 30, 32 and 33 belong to these names is I]*
+*[Names: tested in the [bus emulator](../../../Communication/inter-board-bus/listings/scenarios.txt), `board_names`: FIS stores the version sent from each address under this name. Needed: F: F1FD3]*
 
 | Byte | Meaning |
 |---|---|

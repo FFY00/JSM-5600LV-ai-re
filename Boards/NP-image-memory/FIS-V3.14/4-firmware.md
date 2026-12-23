@@ -140,7 +140,7 @@ Set by `C2 00`. Port values are for 50 Hz mains, 60 Hz in brackets. *[ports E: `
 | 32 | OPTION | no |
 | 33 | LBG | no |
 
-*[Needed: F: F0011. That 23, 30, 32 and 33 belong to these names is I]*
+*[Names: E: `board_names`, FIS stores the version sent from each address under this name. Needed: F: F0011]*
 
 **Message:** `F1`, length, data, checksum. Length, data and checksum add up to 0 (lowest 8 bits). Example: `F1 02 42 01 BB`. V3.14 sends no `00` after `F1` but accepts one. *[E: `refused_message`, `short_frame`]*
 

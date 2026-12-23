@@ -158,6 +158,11 @@ def versions():
     m = up(); node(m, 0x25).send([0xEF, 0x25, 2, 0, 7, 1, 4, 0x10]); m.run(200_000)
     for i in (0, 5): P(m.scsi([0xDE, i, 0, 0, 24, 0])[1].decode())
     P('CC 80:', m.scsi([0xCC, 0x80, 0, 0, 4, 0])[1].hex(), ' CC 81:', m.scsi([0xCC, 0x81, 0, 0, 4, 0])[1].hex())
+def board_names():
+    """Under which name is the version of each address stored? Each address sends a made-up version, SCSI DE reads them."""
+    ids = [0x21, 0x22, 0x23, 0x24, 0x25, 0x30, 0x31, 0x32, 0x33]; m = up(ids)
+    for k, a in enumerate(ids): node(m, a).send([0xEF, a, 0x20 + k, k, 1, 1, 0, 1]); m.run(400_000)
+    for k, a in enumerate(ids): P('address %02X sent version byte %02X:' % (a, 0x20 + k), m.scsi([0xDE, k + 1, 0, 0, 24, 0])[1].decode())
 def scan_modes():
     m = up()
     for emp in (2, 4):

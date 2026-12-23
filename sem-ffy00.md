@@ -81,8 +81,10 @@ Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-t
 - **The manual warns of electric shock** if ground wires are removed. *[Safety precautions]*
 - **The other ground wires that sheet 3 draws at the photographed boards are there:** BJ to the oil tank, BJ to DH, and the wires at CF, CH and NP.
 - **Probably removed for transport, inferred.** The cable list `JSM-5600LV-Connections-guide.png` of 2022-10-14 names "TM2 (Ground)" three times among the cables between desk and microscope. It fits this machine: NP5, NM7, CD11 and CD12 are used here and empty at terminus.
-- **What it can cause:** without them, the return currents of these boards have to go through the thin 0 V wires of the supply cables. Expect wrong readings, noise or damage. How bad it gets is unknown. No link to the failed pump-down is known: FH has no such wire on the drawing. Whether they were already missing in the 2022 video cannot be seen.
-- **Check the other end too.** The same list names TM10, the ground bar of the column. Sheet 3 shows two thick wires (14 mm², W184 and W185) from it to TM9 in the desk. No photo of this machine shows them. Terminus' has thick green and yellow wires there.
+- **What it can cause:** without them, the return currents of these boards have to go through the thin 0 V wires of the supply cables. The lens board CE has the larger currents, so noise or wrong lens currents are possible there. *[inferred]* For BJ, wrong readings are unlikely, but [a discharge can disturb it more easily](Boards/BJ-high-voltage/HT-V1.21/1-hardware.md#what-the-missing-wire-does). No link to the failed pump-down is known: FH has no such wire on the drawing. Whether they were already missing in the 2022 video cannot be seen.
+- **Check the other end too.** The same list names TM10, the ground bar of the column. Sheet 3 shows two thick wires (14 mm², W184 and W185) from it to TM9 in the desk. **These two protect you from shock, so check them first.** At least two thick green and yellow wires with printing hang behind the desk, like the ones on terminus' column. They may be these two, or W186 and W187, which run from TM9 to TM2 inside the desk. **Which they are, and whether they are screwed down, cannot be seen.** Measure from bare metal of the column to TM9 with the mains plug out, and expect well under 1 Ω.
+
+![Left and middle: thick green and yellow wires behind Filipe's desk. Right: the wires at terminus' column](sem-ffy00-photos/column-ground-wires.jpg)
 
 ## Still to check
 
@@ -92,7 +94,7 @@ Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-t
 | Which lens board (CE) is fitted? | Number printed on it. The schematics show two versions, 02132 and 02137 | PP02132-2 |
 | When were U1, U3 and U5 on FH replaced, and why? | Ask Filipe | After the video of 2022-12-11, which [still shows the old chips](sem-ffy00-photos.md#the-valve-drivers-were-replaced-after-the-video). Why: unknown |
 | Where are the three ground wires to BJ and CE? | Look in the desk at TM2, and at both ends of the cable bundle | |
-| Are the two thick wires between TM10 and TM9 fitted? | Look at both ground bars | |
+| Are the two thick wires between TM10 and TM9 screwed down at both ends? | Look at both ground bars, or measure | Wires of that kind are in a photo, but not their ends |
 | Has a pump-down been tried with only S2-1 and S2-7 ON? | Ask Filipe | |
 | Is R53 on FH still 82 Ω? | Measure, power off, FH9 unplugged | |
 | Are the V4 and VV1 position switches two-wire? | S2-7 is on, which means two-wire. Count the wires at the switches | |

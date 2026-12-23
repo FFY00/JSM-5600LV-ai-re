@@ -126,7 +126,7 @@ START ─ LV-PS ─┬─ A-15 ─ CD2 ═ CD14 ─ W2 ─ AT4 ═ AT5 (free)
 
 1. Photograph every plug, then switch off and unplug the mains.
 2. **Set S1 before the first start:** ON only for what is really connected. S1-3 (vent interlock) ON without the cable and both shorting plugs blocks venting from the first HT READY.
-3. Before plugging AT6, check that +5 V and +24 V are not shorted to 0 V on the board.
+3. Before plugging AT6, check that +5 V is not shorted to TM4 (its 0 V), and +24 V not to TM1. All lugs are printed GRD ([which is which](../../Hardware/grounding.md#which-lug-is-0-v-and-which-is-the-shield)).
 4. Connect W1, W2, power and W5 first, with S1 all OFF. Start the machine and the PC program. Ask for the version of address 32. The answer is 1.08. PC software 4.04 asks too early after a cold start: close and start it once more. A missing answer only leaves the version empty in the program *[PC]*.
 5. Then switch on one option after another.
 

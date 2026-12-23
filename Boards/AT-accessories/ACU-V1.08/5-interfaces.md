@@ -2,7 +2,7 @@
 
 How each interface works electrically and in time, so that you can connect or build your own. Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
-> **Nothing here has been measured.** The drawing is a poor scan with later changes by hand. Before you connect anything, check each pin with a meter against this page. The three grounds (digital, analog, +24 V) are separate: use the ground pin named with each signal, and do not join them in your device. **Switch off and unplug the mains before plugging or unplugging any cable.** AT6, AT7, AT8, AT16, AT18 and AT19 carry supply voltages, up to +24 V.
+> **Nothing here has been measured.** The drawing is a poor scan with later changes by hand. Before you connect anything, check each pin with a meter against this page. The three grounds (digital, analog, +24 V) are separate ([which lug is which](../../../Hardware/grounding.md#which-lug-is-0-v-and-which-is-the-shield)): use the ground pin named with each signal, and do not join them in your device. **Switch off and unplug the mains before plugging or unplugging any cable.** AT6, AT7, AT8, AT16, AT18 and AT19 carry supply voltages, up to +24 V.
 
 **Which part do you want?**
 

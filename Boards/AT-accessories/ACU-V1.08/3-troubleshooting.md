@@ -4,11 +4,13 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 
 > **Use the right ground.** The board has separate grounds. A wrong one gives false readings. *[S: 62–65]*
 >
-> | Measure | Against |
-> |---|---|
-> | U44, bus, LEDs (+5 V from AT6) | DG1 |
-> | S1, U20 to U29, relays RY1 and RY2, scan, video, AT17 (±5 V from AT8 or AT20) | AG1 or AG2 |
-> | AT16 pin 1 to 4, AT18, AT19 (+24 V) | LG1 |
+> | Measure | Against | Or this lug |
+> |---|---|---|
+> | U44, bus, LEDs (+5 V from AT6) | DG1 | TM4 |
+> | S1, U20 to U29, relays RY1 and RY2, scan, video, AT17 (±5 V from AT8 or AT20) | AG1 or AG2 | TM2 |
+> | AT16 pin 1 to 4, AT18, AT19 (+24 V) | LG1 | TM1 |
+>
+> **All four lugs are printed GRD, but they are not the same.** TM3 is only the shield: do not measure against it. *[S: 65]* [Lugs of all boards](../../../Hardware/grounding.md#which-lug-is-0-v-and-which-is-the-shield)
 
 > **Safety.** AT6, AT7, AT16, AT18 and AT19 carry +24 V. The vent interlock may protect an expensive detector window: find out what is connected to AT16 before you defeat it. **Plug cables and change S1 only with the power off and the mains unplugged.** S1 is read only at the start.
 

@@ -49,6 +49,8 @@ flowchart LR
 
 ## Test points
 
+Measure against G1 or lug TM2, the 0 V of the board. Lug TM1 is only the shield, although both are printed GRD. *[S: 75]* [Lugs of all boards](../../Hardware/grounding.md#which-lug-is-0-v-and-which-is-the-shield)
+
 | Point | Expected |
 |---|---|
 | TP1 | Horizontal voltage of the chosen device × 0.5. Full picture about ±2.2 V *[C]* |

@@ -162,6 +162,7 @@ If the amplifier is missing, LSP_EN does nothing, and BCX line scans are 2.2 tim
 | TP9 | X-ray dot signal |
 | AG1, AG2 | Analog 0 V. Also for S1, the option inputs and outputs, and relays RY1 and RY2 |
 | DG1, LG1 | Digital 0 V (MCU, bus, LEDs), +24 V return |
+| Lugs TM4, TM2, TM1, TM3 | Joined to DG1, AG1 and AG2, LG1, and the shield (mounting holes H1 to H4). All are printed GRD *[S: 65]*. [Lugs of all boards](../../../Hardware/grounding.md#which-lug-is-0-v-and-which-is-the-shield) |
 
 | LED | Meaning |
 |---|---|

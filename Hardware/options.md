@@ -67,6 +67,8 @@ COMPO is A + B, the material contrast. TOPO is A − B, the relief. C is added t
 | 3 | WE | C |
 | 4 | GN | Common |
 
+The signals go to BE1 (A), BE2 (B) and BE3 (C): pin 3 signal, pin 1 common. **All three plugs are the same type,** so mark them: swapping A and B turns the relief of TOPO around. *[S: 69; I]* The two boards join through BE4 and BE15: A7 = A, A6 = B, A5 = C, B3 GAIN-B, A3 GAIN-A, B2 +5 V, A2 −5 V. B1, A1, A4 and B4 to B7 are 0 V. *[S: 70, 71]*
+
 | Test point | Signal |
 |---|---|
 | TP1, TP2, TP3 | First amplifier of A, B, C |
@@ -208,8 +210,17 @@ The regulators are on the chassis, each on a three-wire plug. **78xx: 1 in, 2 co
 | VR25, VR26 | Picture height, vertical position |
 | VR28 | Focus (G4) |
 | VR27 | Dark level (cathode voltage, TP5 for G1) *[I]* |
-| VR1 to VR16 | Length and height of each scan speed |
+| VR1 to VR16 | Line timing only, one pair for each speed and mains frequency. See below |
 | VR17, VR22, VR23, VR24 | Oscillator level and size |
+
+**VR1 to VR16 do not set the picture size.** They set two delays in U31 on PRD-1, one after the other, between the line trigger and the reset of the horizontal scan. Four speeds, two mains frequencies: *[S: 86, 87]*
+
+| Mains | First delay, speed 0, 1, 2, 3 | Second delay, speed 0, 1, 2, 3 |
+|---|---|---|
+| 50 Hz | VR1, VR5, VR9, VR13 | VR2, VR6, VR10, VR14 |
+| 60 Hz | VR3, VR7, VR11, VR15 | VR4, VR8, VR12, VR16 |
+
+The speed number is H-SM1, H-SM0 read as binary. A fault at one speed only points to its pair. The two boards join through the 64-pin plug LN22 (PRD-2) to LN23 (PRD-1), straight through. These trimmers, all control signals and the ±15 V of PRD-1 go through it, so reseat it first when several things fail together. *[S: 86, 87; I]*
 
 S1 to S4 are test switches: S1 and S2 reset the scans, S3 gives a 2 ms line, S4 a 2 s picture. **Leave them OFF.** Test points: TP1 horizontal and TP2 vertical oscillator, TP3 horizontal after correction, TP4 video, TP5 grid G1.
 

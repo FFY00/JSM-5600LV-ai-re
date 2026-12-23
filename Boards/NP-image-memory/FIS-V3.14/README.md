@@ -106,4 +106,4 @@ U20 holds the even bytes and U21 the odd ones. The chips look the same, and swap
 - 60 scenarios were recorded: [results](listings/emulator-runs.txt).
 - The bus was also run with the real programs of the other boards, see [the bus between the boards](../../../Communication/inter-board-bus/README.md).
 
-**Limits of the emulator:** times are good to roughly 10%. The other boards answer at once. The SCSI chip model covers only what this program uses and follows the manual, not measurements. The connection of the JSM-5900 family was read, but not run.
+**Limits of the emulator:** times that a timer sets are right, such as timeouts. Times that depend on the speed of the processor are probably too long. With V1.32 [the one that could be compared](../../NM-image-processor/FIS-V1.32/2-operation.md#real-times) was about half as long on a real machine. The other boards answer at once. The SCSI chip model covers only what this program uses and follows the manual, not measurements. The connection of the JSM-5900 family was read, but not run.

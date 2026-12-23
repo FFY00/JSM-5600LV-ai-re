@@ -1,0 +1,909 @@
+## start_hot - Power-on with a hot DP: log-in, self-test, pump-down to HT READY. Then the vacuum questions of software 5.26.
+    1.01  state = PRE EVAC
+    7.50        EVAC  sends 6300  vacuum: starting or locked
+    7.56        AUTO  sends 3F00  working distance from the Z sensor
+    7.62        EVAC  sends 78FF  stage type, at start-up
+    8.15        EOS   sends 772F  EOS start-up finished
+    8.48        FIS   sends 7800  stage type request
+    8.51        EVAC  sends 7880  stage type
+   10.05  FT1 on
+   10.05        EVAC  sends 7104 0084  air inlet valve VV2
+   10.11        EVAC  sends 6302  vacuum: PRE EVAC
+   10.16        EVAC  sends 6700  airlock state
+   10.69        EOS   sends 4702  beam on
+   11.06  VV4 on
+   11.11  VV1 open on
+   12.17  V2 on
+   12.27  V3 on
+   12.48  VV3 on
+   20.51  state = PRE EVAC LOCK
+   22.53  VV3 off
+   22.63  V3 off
+   22.73  V2 off
+   24.85  state = EVAC
+   24.86        EVAC  sends 6303  vacuum: EVAC
+   27.58  V7 on
+   27.64  V4 open on
+   36.78  V1 on
+   49.01  READY on
+   49.01  PASS  HT READY reached, contact at the HT board closed
+   49.03        EVAC  sends 6304  vacuum: HT READY
+   50.01  PC: 63 FF
+   50.02        FIS   sends 63FF  report the vacuum state
+   50.06        EVAC  sends 4402  vacuum mode is high
+   50.11        LV    sends 7104 0000  air inlet valve VV2
+   50.14        EVAC  sends 6304  vacuum: HT READY
+   50.19        LV    sends 7101 0002  pressure search
+   50.22        EVAC  sends 6700  airlock state
+   50.31  PC: 65 FF
+   50.34        FIS   sends 65FF  report the switches S2
+   50.37        EVAC  sends 6541  switches S2
+   50.61  PC: 64 FF
+   50.62        FIS   sends 64FF  report the vacuum fault
+   50.65        EVAC  sends 6400  no vacuum fault
+   50.91  PC: 78 00
+   50.94        FIS   sends 7800  stage type request
+   50.97        EVAC  sends 7880  stage type
+   51.21  PC: 6F 25
+   51.22        FIS   sends 6F25  report your version
+   51.25        EVAC  sends EF25 0200 0199 0520  version
+   51.30        AUTO  sends EF21 0200 0502 0805  version
+   51.51  PC: 77 E1
+   51.53        FIS   sends 77E1  EVAC front panel on
+   51.81  PC: 77 3F
+   51.82        FIS   sends 773F  report SET-H
+   51.85        EVAC  sends 7731  SET-H reached
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.00 s | unknown instructions: none
+
+## start_cold - Cold DP. The 15 minutes are shortened: after 20 s the warm-up counter F804 is set to 14 min 50 s.
+    7.50        EVAC  sends 6300  vacuum: starting or locked
+    7.56        AUTO  sends 3F00  working distance from the Z sensor
+    7.62        EVAC  sends 78FF  stage type, at start-up
+    8.15        EOS   sends 772F  EOS start-up finished
+    8.48        FIS   sends 7800  stage type request
+    8.51        EVAC  sends 7880  stage type
+   10.05  FT1 on
+   10.05        EVAC  sends 7104 0084  air inlet valve VV2
+   10.11        EVAC  sends 6301  vacuum: DP BACK
+   10.16        EVAC  sends 6700  airlock state
+   10.69        EOS   sends 4702  beam on
+   11.06  VV4 on
+   11.11  VV1 open on
+   20.36  V1 on
+   25.00  PASS  waits in DP BACK, V1 open, V4 closed
+   36.01  state = DP BACK LOCK
+   37.02  V1 off
+   39.14  state = PRE EVAC
+   39.14        EVAC  sends 6302  vacuum: PRE EVAC
+   40.76  V2 on
+   40.96  V3 on
+   41.06  VV3 on
+   49.01  state = PRE EVAC LOCK
+   50.02  VV3 off
+   50.12  V3 off
+   50.22  V2 off
+   52.34  state = EVAC
+   52.35        EVAC  sends 6303  vacuum: EVAC
+   56.08  V7 on
+   56.13  V4 open on
+   65.28  V1 on
+   77.51  READY on
+   77.51  PASS  HT READY reached, contact at the HT board closed
+   77.52        EVAC  sends 6304  vacuum: HT READY
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.00 s | unknown instructions: none
+
+## ht_and_vent - HT on, then VENT from the PC, then pump down again.
+   50.01  PC: 00 14
+   50.02        FIS   sends 0014  set kV code
+   50.07        EOS   sends 4704  beam blanked, kV change going on
+   50.13        EOS   sends 6000  kV change: start
+   50.18        EOS   sends 4704  beam blanked, kV change going on
+   52.76        log-in wanted (FA), 2 times until 52.77
+   53.01  PC: 01 40
+   53.03        FIS   sends 0140  filament setting
+   53.07        HT    sends 77C0 0240  LaB6 heating
+   53.10        EOS   sends 4702  beam on
+   53.26        HT    sends 77C0 0240  LaB6 heating
+   55.01  PC: 40 01
+   55.03        FIS   sends 4001  HT ON, up to 30 kV
+   55.04  HT on
+   55.07        HT    sends 4004  HT is on
+   55.31        HT    sends 6101  filament current present
+   55.37        HT    sends 6204  load current
+   55.76        HT    sends 6217  load current
+   56.01        HT    sends 621F  load current
+   57.01  PASS  HT is on
+   57.01  PC: 43 01
+   57.05        FIS   sends 4301  start venting (VENT)
+   57.06  state = EVAC LOCK
+   57.06  READY off
+   57.07  HT off
+   57.08        EVAC  sends 4304  vent accepted
+   57.09  LV board suspended on
+   57.11        HT    sends 4002  HT is off
+   57.16        HT    sends 6100  no filament current
+   57.22        HT    sends 4002  HT is off
+   58.07  V7 off
+   58.67  V1 off
+   59.01  V4 open off
+   60.80  state = VENT
+   60.82        EVAC  sends 6305  vacuum: VENT
+   63.42  V2 on
+   63.53  V6 on
+   68.68  V1 on
+   72.80  PASS  HT off, chamber vented
+   72.80  PC: 42 01
+   72.82        FIS   sends 4201  start pump-down (EVAC)
+   72.84  state = VENT LOCK
+   72.86        EVAC  sends 4204  pump-down accepted
+   73.85  V6 off
+   73.95  V2 off
+   74.05  V1 off
+   76.17  state = PRE EVAC
+   76.20        EVAC  sends 6302  vacuum: PRE EVAC
+   77.79  V2 on
+   77.89  V3 on
+   77.99  VV3 on
+   85.01  state = PRE EVAC LOCK
+   86.02  VV3 off
+   86.12  V3 off
+   86.22  V2 off
+   90.36  state = EVAC
+   90.40        EVAC  sends 6303  vacuum: EVAC
+   90.41  LV board suspended off
+   94.10  V7 on
+   94.15  V4 open on
+  103.30  V1 on
+  115.53  READY on
+  115.53  PASS  HT READY reached, contact at the HT board closed
+  115.55        EVAC  sends 6304  vacuum: HT READY
+  119.53  PASS  HT stays off by itself
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## panel - VENT and EVAC on the front panel, HT on.
+   57.01  PASS  HT is on
+   57.01  VENT pressed
+   58.02  state = EVAC LOCK
+   58.02  READY off
+   58.03  HT off
+   58.04        EVAC  sends 4304  vent accepted
+   58.05  LV board suspended on
+   58.07        HT    sends 4002  HT is off
+   58.12        HT    sends 6100  no filament current
+   58.18        HT    sends 4002  HT is off
+   59.03  V7 off
+   59.64  V1 off
+   59.97  V4 open off
+   61.76  state = VENT
+   61.78        EVAC  sends 6305  vacuum: VENT
+   63.38  V2 on
+   63.48  V6 on
+   68.64  V1 on
+   69.76  EVAC pressed
+   70.77  state = VENT LOCK
+   70.78        EVAC  sends 4204  pump-down accepted
+   71.78  V6 off
+   71.88  V2 off
+   71.98  V1 off
+   74.11  state = PRE EVAC
+   74.13        EVAC  sends 6302  vacuum: PRE EVAC
+   75.73  V2 on
+   75.83  V3 on
+   75.93  VV3 on
+   83.01  state = PRE EVAC LOCK
+   84.02  VV3 off
+   84.22  V3 off
+   84.32  V2 off
+   86.44  state = EVAC
+   86.45        EVAC  sends 6303  vacuum: EVAC
+   86.46  LV board suspended off
+   90.18  V7 on
+   90.23  V4 open on
+   99.38  V1 on
+  112.62  READY on
+  112.62  PASS  HT READY reached, contact at the HT board closed
+  112.63        EVAC  sends 6304  vacuum: HT READY
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## lv_mode - LV mode with automatic pressure, HT on in LV, the 1 Pa setting that closes VV2, then back to HV.
+   50.01  PC: 44 01
+   50.02        FIS   sends 4401  low vacuum mode
+   50.03  state = EVAC LOCK
+   50.03  READY off
+   50.06        EVAC  sends 4404  vacuum mode is low
+   50.07  LV board in LV on
+   50.11        LV    sends 7100 0002  pressure control manual or automatic
+   52.06  VV4 off
+   53.00  VV1 open off
+   53.17  V7 off
+   54.11  V4 open off
+   54.90        log-in wanted (FA), 2 times until 54.91
+   55.29  V1 off
+   57.41  FT1 off
+   57.41  state = LV PRE EVAC
+   57.41  LV mode = 1
+   57.42        EVAC  sends 6302  vacuum: PRE EVAC
+   58.42  V2 on
+   58.53  V3 on
+   58.63  VV3 on
+   60.75  state = LV PRE EVAC LOCK
+   61.76  V3 off
+   61.86  V2 off
+   61.96  VV3 off
+   64.09  state = LV EVAC
+   64.10        EVAC  sends 6303  vacuum: EVAC
+   66.21  VV3 on
+   66.31  VV2 on
+   66.41        EVAC  sends 7104 0082  air inlet valve VV2
+   66.51  V7 on
+   66.54        EVAC  sends 7104 0082  air inlet valve VV2 (again)
+   66.56  V4 open on
+   75.71  V1 on
+   87.94  READY on
+   87.94  PASS  HT READY reached, contact at the HT board closed
+   87.96        EVAC  sends 6304  vacuum: HT READY
+   88.94  PASS  LV board is in LV mode
+   88.94  PC: 71 00 00 01
+   88.96        FIS   sends 7100 0001  pressure control manual or automatic
+   88.99        LV    sends 7100 0004  pressure control manual or automatic
+   89.24  PC: 71 05 00 1E
+   89.27        FIS   sends 7105 001E  target pressure
+   89.30        LV    sends 7185 001E  target pressure accepted
+   89.54  PC: 71 01 00 01
+   89.56        FIS   sends 7101 0001  pressure search
+   89.64        LV    sends 7101 0004  pressure search
+  142.89  PASS  LV board has settled at 30 Pa: chamber 29 Pa
+  142.89  PC: 00 14
+  142.95        FIS   sends 0014  set kV code
+  143.01        EOS   sends 4704  beam blanked, kV change going on
+  143.07        EOS   sends 6000  kV change: start
+  143.13        EOS   sends 4704  beam blanked, kV change going on
+  145.89  PC: 01 40
+  145.92        FIS   sends 0140  filament setting
+  145.96        HT    sends 77C0 0240  LaB6 heating
+  145.99        EOS   sends 4702  beam on
+  146.15        HT    sends 77C0 0240  LaB6 heating
+  147.89  PC: 40 01
+  147.91        FIS   sends 4001  HT ON, up to 30 kV
+  147.92  HT on
+  148.18        HT    sends 6101  filament current present
+  148.26        HT    sends 6204  load current
+  148.63        HT    sends 6217  load current
+  148.90        HT    sends 621F  load current
+  149.89  PASS  HT is on
+  149.89  PC: 40 00
+  149.91        FIS   sends 4000  HT OFF
+  149.92  HT off
+  149.95        HT    sends 4002  HT is off
+  150.00        HT    sends 6100  no filament current
+  150.89  PC: 71 00 00 01
+  150.91        FIS   sends 7100 0001  pressure control manual or automatic
+  150.93        LV    sends 7100 0004  pressure control manual or automatic
+  151.19  PC: 71 05 00 01
+  151.20        FIS   sends 7105 0001  target pressure
+  151.23        LV    sends 7185 0001  target pressure accepted
+  151.49  PC: 71 01 00 01
+  151.52        FIS   sends 7101 0001  pressure search
+  151.55        LV    sends 7104 0001  air inlet valve VV2
+  151.56  VV2 off
+  151.58        EVAC  sends 7104 0004  air inlet valve VV2
+  151.69        LV    sends 7101 0004  pressure search
+  155.79  PASS  VV2 closed for 1 Pa
+  155.79  PC: 71 00 00 01
+  155.80        FIS   sends 7100 0001  pressure control manual or automatic
+  155.83        LV    sends 7100 0004  pressure control manual or automatic
+  156.09  PC: 71 05 00 1E
+  156.11        FIS   sends 7105 001E  target pressure
+  156.14        LV    sends 7185 001E  target pressure accepted
+  156.39  PC: 71 01 00 01
+  156.42        FIS   sends 7101 0001  pressure search
+  156.45        LV    sends 7104 0000  air inlet valve VV2
+  156.46  VV2 on
+  156.48        EVAC  sends 7104 0002  air inlet valve VV2
+  156.59        LV    sends 7101 0004  pressure search
+  160.69  PASS  VV2 open again
+  160.69  PC: 44 00
+  160.72        FIS   sends 4400  high vacuum mode
+  160.73  state = LV EVAC LOCK
+  160.73  READY off
+  160.75        EVAC  sends 4402  vacuum mode is high
+  160.76  LV board in LV off
+  160.80        LV    sends 7104 0000  air inlet valve VV2
+  160.86        LV    sends 7101 0002  pressure search
+  161.74  V7 off
+  162.35  V1 off
+  162.45  VV2 off
+  162.55  VV3 off
+  162.55        EVAC  sends 7104 0084  air inlet valve VV2
+  162.68  V4 open off
+  164.67  FT1 on
+  164.67  state = PRE EVAC
+  164.67  LV mode = 0
+  164.68        EVAC  sends 6302  vacuum: PRE EVAC
+  165.68  VV4 on
+  165.73  VV1 open on
+  166.80  V2 on
+  166.90  V3 on
+  167.00  VV3 on
+  169.12  state = PRE EVAC LOCK
+  171.14  VV3 off
+  171.24  V3 off
+  171.35  V2 off
+  173.47  state = EVAC
+  173.49        EVAC  sends 6303  vacuum: EVAC
+  176.70  V7 on
+  176.75  V4 open on
+  185.90  V1 on
+  198.13  READY on
+  198.13  PASS  HT READY reached, contact at the HT board closed
+  198.16        EVAC  sends 6304  vacuum: HT READY
+  199.13  PASS  LV board has left LV mode
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.00 s | unknown instructions: none
+
+## lv_button - LV button on the front panel, then VENT out of LV mode.
+   50.01  LV pressed
+   51.02  state = EVAC LOCK
+   51.02  READY off
+   51.05        EVAC  sends 4404  vacuum mode is low
+   51.06  LV board in LV on
+   51.10        LV    sends 7100 0002  pressure control manual or automatic
+   53.04  VV4 off
+   53.65  V7 off
+   53.98  VV1 open off
+   54.26  V1 off
+   54.59  V4 open off
+   56.38  FT1 off
+   56.38  state = LV PRE EVAC
+   56.38  LV mode = 1
+   56.39        EVAC  sends 6302  vacuum: PRE EVAC
+   57.39  V2 on
+   57.49  V3 on
+   57.59  VV3 on
+   59.72  state = LV PRE EVAC LOCK
+   60.73  V3 off
+   60.83  V2 off
+   60.93  VV3 off
+   63.05  state = LV EVAC
+   63.08        EVAC  sends 6303  vacuum: EVAC
+   65.17  VV3 on
+   65.28  VV2 on
+   65.38  V7 on
+   65.40        EVAC  sends 7104 0082  air inlet valve VV2
+   65.43  V4 open on
+   74.57  V1 on
+   86.80  READY on
+   86.80  PASS  HT READY reached, contact at the HT board closed
+   86.83        EVAC  sends 6304  vacuum: HT READY
+   87.80  VENT pressed
+   88.81  state = LV EVAC LOCK
+   88.81  READY off
+   88.82        EVAC  sends 4304  vent accepted
+   88.83  LV board suspended on
+   89.82  V7 off
+   90.43  V1 off
+   90.53  VV2 off
+   90.63  VV3 off
+   90.65        EVAC  sends 7104 0084  air inlet valve VV2
+   90.76  V4 open off
+   94.88  state = LV VENT
+   94.90        EVAC  sends 6305  vacuum: VENT
+   95.89  VV4 on
+   95.94  VV1 open on
+  105.59  V2 on
+  105.69  V6 on
+  110.69  PASS  vented, LV board suspended
+  110.69  EVAC pressed
+  110.85  V1 on
+  111.70  state = LV VENT LOCK
+  111.73        EVAC  sends 4204  pump-down accepted
+  112.97  VV4 off
+  113.57  V6 off
+  113.68  V2 off
+  113.78  V1 off
+  113.92  VV1 open off
+  115.90  state = LV PRE EVAC
+  115.91        EVAC  sends 6302  vacuum: PRE EVAC
+  116.91  V2 on
+  117.01  V3 on
+  117.11  VV3 on
+  123.51  state = LV PRE EVAC LOCK
+  124.52  V3 off
+  124.62  V2 off
+  124.72  VV3 off
+  126.85  state = LV EVAC
+  126.88        EVAC  sends 6303  vacuum: EVAC
+  126.89  LV board suspended off
+  128.97  VV3 on
+  129.07  VV2 on
+  129.17  V7 on
+  129.20        EVAC  sends 7104 0082  air inlet valve VV2
+  129.22  V4 open on
+  138.37  V1 on
+  150.60        EVAC  sends 6304  vacuum: HT READY
+  150.60  READY on
+  150.60  PASS  HT READY reached, contact at the HT board closed
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.00 s | unknown instructions: none
+
+## lv_repeated - The PC library repeats a request: LV asked twice.
+   50.01  PC: 44 01
+   50.02        FIS   sends 4401  low vacuum mode
+   50.03  state = EVAC LOCK
+   50.03  READY off
+   50.06        EVAC  sends 4404  vacuum mode is low
+   50.07  LV board in LV on
+   50.11        LV    sends 7100 0002  pressure control manual or automatic
+   52.06  VV4 off
+   53.00  VV1 open off
+   53.17  V7 off
+   54.11  V4 open off
+   54.90        log-in wanted (FA), 2 times until 54.91
+   55.29  V1 off
+   57.41  FT1 off
+   57.41  state = LV PRE EVAC
+   57.41  LV mode = 1
+   57.42        EVAC  sends 6302  vacuum: PRE EVAC
+   58.42  V2 on
+   58.53  V3 on
+   58.63  VV3 on
+   60.75  state = LV PRE EVAC LOCK
+   61.76  V3 off
+   61.86  V2 off
+   61.96  VV3 off
+   64.09  state = LV EVAC
+   64.10        EVAC  sends 6303  vacuum: EVAC
+   66.21  VV3 on
+   66.31  VV2 on
+   66.41        EVAC  sends 7104 0082  air inlet valve VV2
+   66.51  V7 on
+   66.54        EVAC  sends 7104 0082  air inlet valve VV2 (again)
+   66.56  V4 open on
+   75.71  V1 on
+   87.94  READY on
+   87.94  PASS  HT READY reached, contact at the HT board closed
+   87.96        EVAC  sends 6304  vacuum: HT READY
+   88.94  PC: 44 01
+   88.96        FIS   sends 4401  low vacuum mode
+   88.99        EVAC  sends 4402  vacuum mode is high
+   89.00  LV board in LV off
+   89.04        LV    sends 7104 0000  air inlet valve VV2
+   89.07        EVAC  sends 7104 0002  air inlet valve VV2
+   89.13        LV    sends 7101 0002  pressure search
+   89.94  PASS  known fault: EVAC in LV, LV board has left it
+   89.94  PC: 63 FF
+   89.96        FIS   sends 63FF  report the vacuum state
+   90.00        EVAC  sends 4404  vacuum mode is low
+   90.01  LV board in LV on
+   90.05        LV    sends 7100 0002  pressure control manual or automatic
+   90.08        EVAC  sends 6304  vacuum: HT READY
+   90.16        EVAC  sends 6700  airlock state
+   90.94  PASS  the status question repairs it
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.00 s | unknown instructions: none
+
+## vent_option - The vent option of software 5.26: 4321, repeated 8 times as the library does, then a vent.
+   50.01  PC: 43 21
+   50.02        FIS   sends 4321  vent option on
+   51.11  PC: 43 21
+   51.14        FIS   sends 4321  vent option on (again)
+   52.21  PC: 43 21
+   52.23        FIS   sends 4321  vent option on (again)
+   53.31  PC: 43 21
+   53.32        FIS   sends 4321  vent option on (again)
+   54.41  PC: 43 21
+   54.44        FIS   sends 4321  vent option on (again)
+   55.51  PC: 43 21
+   55.54        FIS   sends 4321  vent option on (again)
+   56.61  PC: 43 21
+   56.62        FIS   sends 4321  vent option on (again)
+   57.71  PC: 43 21
+   57.72        FIS   sends 4321  vent option on (again)
+   58.81  PC: 43 01
+   58.84        FIS   sends 4301  start venting (VENT)
+   58.85  state = EVAC LOCK
+   58.85  READY off
+   58.87        EVAC  sends 4304  vent accepted
+   58.88  LV board suspended on
+   59.86  V7 off
+   60.47  V1 off
+   60.80  V4 open off
+   64.61  state = VENT
+   64.62        EVAC  sends 6305  vacuum: VENT
+   66.23  V2 on
+   66.33  V6 on
+   71.48  V1 on
+   72.33  PC: 42 01
+   72.35        FIS   sends 4201  start pump-down (EVAC)
+   72.36  state = VENT LOCK
+   72.38        EVAC  sends 4204  pump-down accepted
+   73.60  V6 off
+   73.71  V2 off
+   73.81  V1 off
+   75.93  state = PRE EVAC
+   75.95        EVAC  sends 6302  vacuum: PRE EVAC
+   77.55  V2 on
+   77.65  V3 on
+   77.75  VV3 on
+   84.01  state = PRE EVAC LOCK
+   85.02  VV3 off
+   85.12  V3 off
+   85.22  V2 off
+   87.34  state = EVAC
+   87.35        EVAC  sends 6303  vacuum: EVAC
+   87.36  LV board suspended off
+   90.07  V7 on
+   90.13  V4 open on
+   99.27  V1 on
+  105.10        log-in wanted (FA), 2 times until 105.11
+  111.50  READY on
+  111.50  PASS  HT READY reached, contact at the HT board closed
+  111.50        EVAC  sends 6304  vacuum: HT READY
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.00 s | unknown instructions: none
+
+## fault_water - Cooling water stops with HT on.
+   57.01  PASS  HT is on
+   57.01  FAULT PUT IN: {'cw_ok': 0}
+   57.02  V1 off
+   57.02  V7 off
+   57.02  FT1 off
+   57.02  VV4 off
+   57.02  +24V-CTRL off
+   57.02  READY off
+   57.03  HT off
+   57.03        HT    sends 4002  HT is off
+   57.09        HT    sends 6100  no filament current
+   57.14        HT    sends 4002  HT is off
+   57.51  fault = 01
+   57.51        EVAC  sends 6303  vacuum: EVAC
+   57.57        EVAC  sends 6401  vacuum fault
+   57.96  V4 open off
+   57.96  VV1 open off
+   63.01  PASS  HT is off
+   63.01  PASS  V4 is closed
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## fault_rp1 - RP1 stops with HT on.
+   57.01  PASS  HT is on
+   57.01  FAULT PUT IN: {'rp1': 0}
+   59.01  V1 off
+   59.01  V7 off
+   59.01  FT1 off
+   59.01  VV4 off
+   59.01  +24V-CTRL off
+   59.01  fault = 07
+   59.01  READY off
+   59.02  HT off
+   59.03        EVAC  sends 6303  vacuum: EVAC
+   59.06        HT    sends 4002  HT is off
+   59.11        EVAC  sends 6405  vacuum fault
+   59.14        HT    sends 6100  no filament current
+   59.19        HT    sends 4002  HT is off
+   59.95  V4 open off
+   59.95  VV1 open off
+   63.01  PASS  HT is off
+   63.01  PASS  V4 is closed
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## fault_rp2 - RP2 stops with HT on.
+   57.01  PASS  HT is on
+   57.01  FAULT PUT IN: {'rp2': 0}
+   59.01  V1 off
+   59.01  V7 off
+   59.01  FT1 off
+   59.01  VV4 off
+   59.01  +24V-CTRL off
+   59.01  fault = 08
+   59.01  READY off
+   59.02  HT off
+   59.03        EVAC  sends 6303  vacuum: EVAC
+   59.06        HT    sends 4002  HT is off
+   59.11        EVAC  sends 6405  vacuum fault
+   59.14        HT    sends 6100  no filament current
+   59.19        HT    sends 4002  HT is off
+   59.95  V4 open off
+   59.95  VV1 open off
+   63.01  PASS  HT is off
+   63.01  PASS  V4 is closed
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## fault_dp_cold - DP thermostat falls back with HT on.
+   57.01  PASS  HT is on
+   57.01  FAULT PUT IN: {'dp_force': 0}
+   58.01  state = EVAC LOCK
+   58.01  fault = 02
+   58.01  READY off
+   58.02  HT off
+   58.04        EVAC  sends 6402  vacuum fault
+   58.07        HT    sends 4002  HT is off
+   58.12        HT    sends 6100  no filament current
+   58.18        HT    sends 4002  HT is off
+   59.02  V7 off
+   59.62  V1 off
+   59.96  V4 open off
+   61.75        EVAC  sends 6301  vacuum: DP BACK
+   61.75  state = DP BACK
+   67.01  PASS  HT is off
+   67.01  PASS  V4 is closed
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## fault_gauge - Pirani unplugged with HT on.
+   57.01  PASS  HT is on
+   57.01  FAULT PUT IN: {'pir': 5.0, 'hv': 5.0, 'pir_force': 255}
+   57.02  READY off
+   57.03  HT off
+   57.03        HT    sends 4002  HT is off
+   57.09        HT    sends 6100  no filament current
+   57.14        HT    sends 4002  HT is off
+   57.51  V1 off
+   57.51  V7 off
+   57.51  FT1 off
+   57.51  VV4 off
+   57.51  +24V-CTRL off
+   57.51  fault = 09
+   57.51        EVAC  sends 6303  vacuum: EVAC
+   57.57        EVAC  sends 6489  vacuum fault
+   58.45  V4 open off
+   58.45  VV1 open off
+   63.01  PASS  HT is off
+   63.01  PASS  V4 is closed
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## fault_leak - Vacuum falls slowly with HT on, about 1.5 s from SET-H to SET-L.
+   57.01  PASS  HT is on
+   57.01  FAULT PUT IN: {'hv': 0.4, 'rough': 0.4, 'tau_hv': 5, 'tau_rough': 5}
+   58.08  READY off
+   58.09  HT off
+   58.11        HT    sends 4002  HT is off
+   58.17        HT    sends 6100  no filament current
+   58.22        HT    sends 4002  HT is off
+   59.02        EVAC  sends 6303  vacuum: EVAC
+   61.51  state = EVAC LOCK
+   61.51  fault = 06
+   61.53        EVAC  sends 6404  vacuum fault
+   63.53  V7 off
+   64.14  V1 off
+   64.47  V4 open off
+   66.26  state = VENT
+   66.30        EVAC  sends 6305  vacuum: VENT
+   66.31  LV board suspended on
+   67.88  V2 on
+   67.98  V6 on
+   72.01  PASS  HT is off
+   72.01  PASS  V4 is closed
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## fault_leak_lv - The same in LV mode.
+   95.94  PASS  HT is on
+   95.94  FAULT PUT IN: {'hv': 0.4, 'rough': 0.4, 'tau_hv': 5, 'tau_rough': 5}
+   97.01  READY off
+   97.02  HT off
+   97.03        HT    sends 4002  HT is off
+   97.09        HT    sends 6100  no filament current
+   97.14        HT    sends 4002  HT is off
+   98.01        EVAC  sends 6303  vacuum: EVAC
+  100.01  state = LV EVAC LOCK
+  100.01  fault = 06
+  100.01        EVAC  sends 6404  vacuum fault
+  101.02  V7 off
+  101.63  V1 off
+  101.73  VV2 off
+  101.83  VV3 off
+  101.84        EVAC  sends 7104 0084  air inlet valve VV2
+  101.96  V4 open off
+  103.95  state = LV VENT
+  103.98        EVAC  sends 6305  vacuum: VENT
+  103.99  LV board suspended on
+  104.96  VV4 on
+  105.01  VV1 open on
+  110.94  PASS  HT is off
+  110.94  PASS  V4 is closed
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## fault_sudden - Vacuum lost in one step with HT on. V2.01 is known to miss this.
+   57.01  PASS  HT is on
+   57.01  FAULT PUT IN: {'pir': 0.4, 'hv': 0.4, 'rough': 0.4}
+   57.02  READY off
+   57.03  HT off
+   57.03        HT    sends 4002  HT is off
+   57.09        HT    sends 6100  no filament current
+   57.14        HT    sends 4002  HT is off
+   67.01  PASS  HT is off
+   67.01  PASS  known weakness: V4 stays open
+   67.01  PC: 43 01
+   67.02        FIS   sends 4301  start venting (VENT)
+   67.03  state = EVAC LOCK
+   67.05        EVAC  sends 4304  vent accepted
+   67.06  LV board suspended on
+   68.04  V7 off
+   68.64  V1 off
+   68.98  V4 open off
+   70.77        EVAC  sends 6305  vacuum: VENT
+   70.77  state = VENT
+   72.38  V2 on
+   72.48  V6 on
+   75.01  PASS  VENT closes V4
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## fault_v2_coil - V2 coil without current: a class 1 fault during the pump-down, then EVAC and VENT held to restart.
+    0.00  FAULT PUT IN: {'mon_stuck': 2, 'pir': 0.4}
+    1.01  state = PRE EVAC
+    7.50        EVAC  sends 6300  vacuum: starting or locked
+    7.56        AUTO  sends 3F00  working distance from the Z sensor
+    7.62        EVAC  sends 78FF  stage type, at start-up
+    8.15        EOS   sends 772F  EOS start-up finished
+    8.48        FIS   sends 7800  stage type request
+    8.51        EVAC  sends 7880  stage type
+   10.05  FT1 on
+   10.05        EVAC  sends 7104 0084  air inlet valve VV2
+   10.11        EVAC  sends 6302  vacuum: PRE EVAC
+   10.16        EVAC  sends 6700  airlock state
+   10.69        EOS   sends 4702  beam on
+   11.06  VV4 on
+   11.11  VV1 open on
+   12.17  V2 on
+   12.48        EVAC  sends 64A3  vacuum fault
+   12.48  V2 off
+   12.48  FT1 off
+   12.48  VV4 off
+   12.48  +24V-CTRL off
+   12.48  fault = 23
+   13.42  VV1 open off
+   15.48  PASS  everything switched off
+   15.48  coil works again
+   15.48  EVAC+VENT pressed
+   18.50  +24V-CTRL on
+   18.50  state = DP BACK
+   18.50  fault = 00
+   18.50        log-in wanted (FA), 21 times until 19.38
+   19.51  state = PRE EVAC
+   21.20        log-in wanted (FA)
+   21.27        EVAC  sends 6300  vacuum: starting or locked
+   21.32        EVAC  sends 78FF  stage type, at start-up
+   21.36        FIS   sends 7800  stage type request
+   21.39        EVAC  sends 7880  stage type
+   28.55  FT1 on
+   28.57        EVAC  sends 7104 0084  air inlet valve VV2
+   28.63        EVAC  sends 6302  vacuum: PRE EVAC
+   28.69        EVAC  sends 6700  airlock state
+   29.56  VV4 on
+   29.61  VV1 open on
+   31.17  V2 on
+   31.27  V3 on
+   31.38  VV3 on
+   39.41  state = PRE EVAC LOCK
+   40.42  VV3 off
+   40.52  V3 off
+   40.62  V2 off
+   42.74  state = EVAC
+   42.75        EVAC  sends 6303  vacuum: EVAC
+   45.47  V7 on
+   45.52  V4 open on
+   54.67  V1 on
+   66.90  READY on
+   66.90  PASS  HT READY reached, contact at the HT board closed
+   66.93        EVAC  sends 6304  vacuum: HT READY
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.00 s | unknown instructions: none
+
+## evac_reset - RESET (S3) on FH with HT on.
+   57.01  PASS  HT is on
+   57.01  EVAC reset
+   57.02  V1 off
+   57.02  V7 off
+   57.02  FT1 off
+   57.02  VV4 off
+   57.02  state = DP BACK
+   57.02  V4 open off
+   57.02  VV1 open off
+   57.02  READY off
+   57.03  HT off
+   57.22        log-in wanted (FA), 12 times until 58.10
+   58.02  state = EVAC
+   59.92        log-in wanted (FA)
+   59.99        EVAC  sends 6300  vacuum: starting or locked
+   60.01  PASS  HT is off
+   60.01        HT    sends 4002  HT is off
+   60.06        EVAC  sends 78FF  stage type, at start-up
+   60.09        HT    sends 6100  no filament current
+   60.13        FIS   sends 7800  stage type request
+   60.16        EVAC  sends 7880  stage type
+   60.19        HT    sends 4002  HT is off
+   67.06  FT1 on
+   67.08        EVAC  sends 7104 0084  air inlet valve VV2
+   67.14        EVAC  sends 6303  vacuum: EVAC
+   67.19        EVAC  sends 6700  airlock state
+   69.28  VV4 on
+   69.33  VV1 open on
+   70.39  V7 on
+   70.44  V4 open on
+   79.59  V1 on
+   92.83  READY on
+   92.83  PASS  HT READY reached, contact at the HT board closed
+   92.83        EVAC  sends 6304  vacuum: HT READY
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## bus_lost - FIS loses power with HT on: the bus stops. Does EVAC still protect? Then the water stops.
+   57.01  PASS  HT is on
+   57.01  FIS off
+   57.18        log-in wanted (FA), 78 times until 64.95
+   62.01  PASS  pumping and HT go on without the bus
+   62.01  FAULT PUT IN: {'cw_ok': 0}
+   62.02  V1 off
+   62.02  V7 off
+   62.02  FT1 off
+   62.02  VV4 off
+   62.02  +24V-CTRL off
+   62.02  READY off
+   62.03  HT off
+   62.51  fault = 01
+   62.96  V4 open off
+   62.96  VV1 open off
+   65.01  PASS  HT is off
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.01 s | unknown instructions: none
+
+## s2_157 - S2-1, 5, 7 ON as in the 2022 video, FH11 empty.
+    1.01  state = PRE EVAC
+    7.50        EVAC  sends 6300  vacuum: starting or locked
+    7.56        AUTO  sends 3F00  working distance from the Z sensor
+    7.62        EVAC  sends 78FF  stage type, at start-up
+    8.15        EOS   sends 772F  EOS start-up finished
+    8.48        FIS   sends 7800  stage type request
+    8.51        EVAC  sends 7880  stage type
+   10.05  FT1 on
+   10.05        EVAC  sends 7104 0084  air inlet valve VV2
+   10.15  VS2 on
+   10.45  FT1 off
+   10.45  VS2 off
+   10.45  +24V-CTRL off
+   10.45  fault = 37
+   10.48        EVAC  sends 6302  vacuum: PRE EVAC
+   10.54        EVAC  sends 6700  airlock state
+   10.59        EVAC  sends 64B7  vacuum fault
+   10.69        EOS   sends 4702  beam on
+   20.00  PASS  fault code 37
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.00 s | unknown instructions: none
+
+## s2_1567 - S2-1, 5, 6, 7 ON as in the first photo of 2026.
+    1.01  state = PRE EVAC
+    7.50        EVAC  sends 6300  vacuum: starting or locked
+    7.56        AUTO  sends 3F00  working distance from the Z sensor
+    7.62        EVAC  sends 78FF  stage type, at start-up
+    7.69        EVAC  sends 648A  vacuum fault
+    8.17        EOS   sends 772F  EOS start-up finished
+    8.49        FIS   sends 7800  stage type request
+    8.52        EVAC  sends 7880  stage type
+   10.05  +24V-CTRL off
+   10.08        EVAC  sends 7104 0084  air inlet valve VV2
+   10.13        EVAC  sends 6302  vacuum: PRE EVAC
+   10.19        EVAC  sends 6700  airlock state
+   10.69        EOS   sends 4702  beam on
+   20.00  PASS  fault code 0A
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.00 s | unknown instructions: none
+
+## vv3_dead - The VV3 output (pin 67) does not switch: pump-down with S2-1 and S2-7 ON.
+    0.00  FAULT PUT IN: {'mon_stuck': 128, 'pir': 0.4}
+    1.01  state = PRE EVAC
+    7.50        EVAC  sends 6300  vacuum: starting or locked
+    7.56        AUTO  sends 3F00  working distance from the Z sensor
+    7.62        EVAC  sends 78FF  stage type, at start-up
+    8.15        EOS   sends 772F  EOS start-up finished
+    8.48        FIS   sends 7800  stage type request
+    8.51        EVAC  sends 7880  stage type
+   10.05  FT1 on
+   10.05        EVAC  sends 7104 0084  air inlet valve VV2
+   10.11        EVAC  sends 6302  vacuum: PRE EVAC
+   10.16        EVAC  sends 6700  airlock state
+   10.69        EOS   sends 4702  beam on
+   11.06  VV4 on
+   11.11  VV1 open on
+   12.17  V2 on
+   12.27  V3 on
+   12.48  VV3 on
+   12.78  V2 off
+   12.78  V3 off
+   12.78  FT1 off
+   12.78  VV3 off
+   12.78  VV4 off
+   12.78  +24V-CTRL off
+   12.78  fault = 31
+   12.79        EVAC  sends 64B1  vacuum fault
+   13.72  VV1 open off
+air could enter under an open V4: never | longest time HT stayed on after READY fell: 0.00 s | unknown instructions: none
+

@@ -19,10 +19,11 @@ The two programs on V50 processors, from the chip labels in the photos. The FIS 
 
 **The two sets of image boards are different hardware. Do not swap their program chips.** *[inferred]*
 
-- **[Software 4.04](Software/4.04/README.md)** was on a JSM-5600LV in 2002. Which board versions that microscope had, and which microscope it is, is unknown. In an emulator it works with FIS V3.14 and not with V1.32.
+- **FFY00 ran [software 4.04](Software/4.04/README.md) in 2002.** Its firmware at that time is unknown. All its program chips listed here have dates after the machine was built (about January 2001), and AUTO V2.05 is even newer than the backups, so [chips were changed later](sem-ffy00-adjustment-2002.md#firmware-in-2002). In an emulator 4.04 works with FIS V3.14 and not with V1.32.
 - **aToms and FFY00** list the same four versions with different software, so by this list the set works with both 5.26 and 5.50. There is no dump from aToms.
 - **55555** is known by version number only. There are no dumps of those versions.
 - **terminus:** the software version is unknown, confirmed by Filipe on 2026-12-23. The README in `Firmware (terminus)/` says "Compatible with software version 5.50 and 5.26", but that is outdated. In an emulator, neither 5.26 nor 4.04 works with its FIS V1.32.
+- **EVAC V2.01 in FFY00:** compatible with limits. In simulation it works with all of FFY00's other board programs, but it lacks the vent option and has never been tried in the machine. See [the study](Boards/FH-vacuum/EVAC-V2.01-in-FFY00/README.md).
 - **FFY00 also has** an operation panel chip, [OKB V1.02](Firmware/FFY00/HJ/OKB-HJ-U6-V1.02-PS00014.bin), which is not in the list.
 - **FFY00 also has** a motor stage controller, [JV4.01](Firmware/FFY00/EF/JV4.01-EF-IC4.bin), made by Deben. It [works with software 5.26](Boards/EF-motor-stage/STAGE-JV4.01/4-firmware.md#what-msexe-526-uses), with two dangers. Whether other machines have one is unknown.
 - "Not listed" means the list does not mention that chip. It does not mean the microscope lacks the board.

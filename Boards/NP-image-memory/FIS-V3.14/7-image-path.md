@@ -236,7 +236,7 @@ FIS writes kV, magnification, scale bar and the rest by itself, from the values 
 ## How fast can it be?
 
 - **The scan sets the limit,** for example 0.128 s for scan 2.
-- The program copies and sends 64 KB in one DMA run. The real SCSI speed is not known. The [SCSI chip](1-hardware.md#main-parts) runs from 7.99 MHz.
+- The program copies and sends 64 KB in one DMA run. On another JSM-5600 with an old FIS, 64 KB took [70 ms](../../NM-image-processor/FIS-V1.32/2-operation.md#real-times), about 0.9 MB/s. This board has another SCSI chip, so its speed is not known. The [SCSI chip](1-hardware.md#main-parts) runs from 7.99 MHz.
 - The bus between the boards goes on during a transfer. *[E: `abort`]*
 
 ## A plan for your own acquisition program

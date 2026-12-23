@@ -516,3 +516,12 @@ DD 255 bytes   status 0, port: 170 = 01 | still answers: True
 C1 length 0    status 0, port: nothing | still answers: True
 FA length 0    status 0, port: nothing | still answers: True
 EC length 0    status 0, port: nothing | still answers: True
+
+## fa_on_old_fis
+FA                 status 0, bus: no messages
+data as a command  status 0, bus: no messages
+C0                 status 0, bus: 0.02 s FIS sends 4b01
+CC 80: 02 38 00 8E
+CC 81: 02 38 00 8E
+C8 37, never reported: 00 00 00 00
+C8 38, reported C9:    01 38 00 C9

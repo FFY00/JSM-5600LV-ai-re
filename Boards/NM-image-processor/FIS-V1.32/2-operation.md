@@ -96,3 +96,50 @@ The PC can switch the front panel off with `77E0`. FIS then checks that the PC i
 - **Picture transfer:** the PC reads the image memory with command E8 and writes it with EA. *[E: `images`]* How to do this from your own program: [guide](../../NP-image-memory/FIS-V3.14/7-image-path.md) and [differences](4-firmware.md#scsi-commands).
 - **Photo text:** kV, magnification, scale bar, number, title and date are drawn into the text memory by FIS from the register values. *[F: F6CB3]* The characters are in [ROM U66](../../NP-image-memory/U66).
 - **Photo:** port 160 starts the printer. FIS watches port 150 bit 0 and reports it as register C1. *[F: F3D53, F3D66]*
+
+## Compared with a real JSM-5600
+
+**Another owner recorded the SCSI traffic of a real JSM-5600 with an older FIS, V1.21.** Its answers have the same pattern as V1.32 in the emulator. This is the first check of these pages against real hardware. Source: [github.com/CyantusLYX/jsm5600-reverse-eng](https://github.com/CyantusLYX/jsm5600-reverse-eng), recording of 2026-02-01, and [our summary](../../../Research/software.md#2-linux-connected-to-a-real-jsm-5600).
+
+| Command | V1.21, real | V1.32, emulator | V3.14, emulator |
+|---|---|---|---|
+| First `02` after power-on | Status 2, key 6, code 29 | the same | the same |
+| `12`, first 16 bytes | `03 00 00 00 1F 00 00 00 JEOL` | the same | the same |
+| `CC 80`, size of the register table | `02 00 00 80`: 512 bytes, 128 registers | `02 38 00 8E`: 568, 142 | `02 60 00 98`: 608, 152 |
+| `CC 81` | The same bytes again | The same bytes again | `00 00 15 E0`: model 5600 |
+| A register that no board has reported | `00 00 00 00` | the same | `00`, number, `00 00` |
+| A reported register, here the working distance | `00 38 00 C9` | the same form | the same form |
+| `DE 00` | `FIS     Ver1.21` | `FIS     Ver1.32` | `FIS     Ver3.14` |
+| `DE 01` to `DE 08` | All zero | Zero until the boards were asked | the same |
+| `FA` | "Good", without effect | the same | Sends to the boards |
+
+*[Real: the recording and its report. Emulator: E: `fa_on_old_fis`, `newer_commands`]*
+
+- **A register that reads `00 00 00 00` was never reported.** With V1.21 and V1.32 this separates "off" from "not known".
+- **The bus between the boards was running there.** Values such as the working distance and the vacuum state arrived.
+
+### Why nothing worked on that machine
+
+Its owner looks for the cause in the lost power-on message. **The larger cause is FA:** software 5.26 sends all board messages with it, and V1.21 answers "good" and drops them, like V1.32. The version requests are lost in the same way, which fits the zeros of `DE`. *[I for V1.21, tested for V1.32]*
+
+Later versions of that project take the data out of FA and send it as if it were a SCSI command. **That cannot work either.** Data such as `03 01 00 02 4B 01` then reads as command 03, "reason for status 2". *[E: `fa_on_old_fis`]*
+
+**What does reach the boards is C0,** with the message and one `00` as data:
+
+| | Command | Data |
+|---|---|---|
+| 5.26 sends | `FA 00 00 00 00 00 00 00 06 00` | `03 01 00 02` `4B 01` |
+| An old FIS needs | `C0 00 00 00 03 00` | `4B 01` `00` |
+
+*[E: `fa_on_old_fis`]* So a program between 5.26 and the SCSI card could translate. Nobody has tried it. C0 has no wait flag, so the translator would have to watch the registers itself. **Vent, pump-down and HT commands would then really be carried out.** Try harmless ones first, such as the scan speed above.
+
+### Real times
+
+| Step | Real, V1.21 | Emulator, V1.32 |
+|---|---|---|
+| `E0`, 64 KB to FIS | 70 ms, always | not modelled |
+| `C2 00` with mode 1, which erases the memory | 150 ms | 283 ms |
+| `D0`, 512 bytes | about 3 ms | |
+
+- **The real SCSI connection carries about 0.9 MB/s to FIS,** or a little more, because the time includes the Linux program. A 1280 × 960 picture should take about 1.3 s to read. *[calculated; reading was not recorded]*
+- **The real processor is about twice as fast as the emulator,** which counts 1 µs for each instruction. Times of long routines on these pages, marked E, are therefore upper limits. *[from the one value above]*

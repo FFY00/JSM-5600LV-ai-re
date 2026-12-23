@@ -43,7 +43,7 @@ This dump is from the **terminus** machine. The hardware described here is termi
 | **D** | Read in the JEOL PC program (SEM32.DLL and SEMMGR of version 5.26) |
 | **I** | Inferred. Likely, but not proven |
 
-**Nothing here has been measured on a microscope.** There is also **no schematic of this board**. Sheets 49–56 show the newer NP board, the one in Filipe's machine. Only the connector names and the cables on sheet 48 were used from the drawings.
+**Nothing here has been measured on a microscope by us.** Recordings from another JSM-5600 with an older FIS [agree with these pages](2-operation.md#compared-with-a-real-jsm-5600). There is also **no schematic of this board**. Sheets 49–56 show the newer NP board, the one in Filipe's machine. Only the connector names and the cables on sheet 48 were used from the drawings.
 
 ## Open questions
 
@@ -62,6 +62,6 @@ This dump is from the **terminus** machine. The hardware described here is termi
 - The complete firmware runs in an emulator from its first instruction. The other boards on the bus are played by this same program's bus driver, set to other addresses.
 - All 72 bus commands were sent with all 256 second bytes and four different contents each, to find which value each one changes.
 - 7,500 random PC commands and 700 random bus messages did not stop it. Commands already known to do so were left out. *[[random_commands.py](../../NP-image-memory/FIS-V3.14/tools/random_commands.py)]*
-- In 41 scenarios the answers, delays and bus traffic were recorded. [Results](listings/emulator-runs.txt)
+- In 42 scenarios the answers, delays and bus traffic were recorded. [Results](listings/emulator-runs.txt)
 
-**Limits of the emulator:** it is not cycle accurate, so times are good to roughly 10%. The other boards answer at once, unlike the real ones. The SCSI chip model covers only what this program uses. The image memory is plain RAM.
+**Limits of the emulator:** times that a timer sets are right, such as timeouts. Times that depend on the speed of the processor are too long: [the one that could be compared](2-operation.md#real-times) was about half as long on a real machine. The other boards answer at once, unlike the real ones. The SCSI chip model covers only what this program uses. The image memory is plain RAM.

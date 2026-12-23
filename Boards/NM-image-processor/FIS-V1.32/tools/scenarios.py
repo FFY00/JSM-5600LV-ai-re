@@ -192,6 +192,13 @@ def port_write():
         m.run(300_000); ok = len(m.scsi([0x12, 0, 0, 0, 36, 0], wait=2_000_000)[1]) == 36
         P('%-14s status %s, port: %s | still answers: %s' % (name, r[0], ', '.join('%X = %0*X' % (p, 2 * n, v) for p, n, v in got) or 'nothing', ok))
         if not ok: m = up()
+def fa_on_old_fis():
+    """Software 5.26 sends board messages with FA. What reaches the bus: FA as it is, its data sent as if they were a SCSI command, and the same message with C0. Scan speed 1."""
+    m = up(); inner = [3, 1, 0, 2, 0x4B, 1]
+    for name, c, d in (('FA', [0xFA] + [0] * 7 + [6, 0], bytes(inner)), ('data as a command', inner, b''), ('C0', [0xC0, 0, 0, 0, 3, 0], bytes(inner[4:]) + b'\0')):
+        i = m.now; r = m.scsi(c, d); m.run(300_000); P('%-18s status %s, bus: %s' % (name, r[0], frames(m, i)))
+    for k in (0x80, 0x81): P('CC %02X: %s' % (k, m.scsi([0xCC, k, 0, 0, 4, 0])[1].hex(' ').upper()))
+    P('C8 37, never reported: %s' % m.scsi([0xC8, 0x37, 0, 0, 4, 0])[1].hex(' ').upper()); node(m, 0x22).send([0x1F, 0, 0, 0xC9]); m.run(300_000); P('C8 38, reported C9:    %s' % m.scsi([0xC8, 0x38, 0, 0, 4, 0])[1].hex(' ').upper())
 def cursor():
     """Horizontal cursor positions above 255: what reaches ports 21E and 21C?"""
     m = up()

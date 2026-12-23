@@ -68,7 +68,7 @@ The circuit, confirmed from the firmware and the hardware page: P2.2 = chip pin 
 So the direction in doubt is whether pin 67 can still pull **low**. If it cannot, VV3 never energises and the machine stops at fault 31 in PRE EVAC. A pin stuck **low** would instead leave VV3 on at rest and stop at fault 0D in the ~5 s self-test. The two levels are reached at very different times (off at rest, on only at PRE EVAC), and there is no low-risk way to force the on level earlier: driving pin 67 or U5's input fights the chip output.
 
 **Test A — power OFF, passive (rules the chip in or out):**
-1. VV3 coil resistance across F-9 pins 3/4 (or FH12-7/8): expect a defined solenoid value, tens to low-hundreds of ohms. Open = coil or cable fault, not the chip.
+1. VV3 coil resistance at FH12 8/7: expect a defined solenoid value, tens to low-hundreds of ohms. Open = coil or cable fault, not the chip. (For the exact plug, pins and wire colours — and to read the coil apart from its capacitor — follow the [driver checks](../EVAC-V2.01/1-hardware.md#checks-for-the-overheating-power-off-first); the LV box has mains inside, so pull the mains plug first.)
 2. Continuity U5 output pin → FH12-7, and R37 to FH12-8; check R37 against the board.
 3. U5 supply present; look for brown residue or reflow damage around U5.
 

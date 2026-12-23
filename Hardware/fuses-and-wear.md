@@ -42,7 +42,7 @@ All are more than 20 years old. The ones that carry ripple or sit near heat go f
 | 7 | CE, CF, CH, DH, CD, NP, FH | 220 µF 10 V, 100 µF 25 V, 220 µF 25 V, 47 µF 100 V, [per board page](../Boards) |
 | 8 | FP | C49 220 µF 10 V, C50, C51, C56 100 µF 25 V. C1, C2, C4, C5 4.7 µF 25 V belong to the unused RS-232 socket *[S: 59, 60]* |
 | 8 | FH | C1 (gauge signal), C23 (+5 V) 220 µF 10 V, C17 (+24 V) 220 µF 50 V *[S: 45]* |
-| 8 | CD | C94 47 µF 25 V (reference), C98, C110, C111 220 µF 10 V |
+| 8 | CD | C94 47 µF 25 V (reference), C96, C110, C111 220 µF 10 V *[S: 23]* |
 | 9 | NP | C17, C18, C19, C140, C154 220 µF 10 V, C149 22 µF 25 V, C4 to C7 4.7 µF 25 V |
 | 10 | AT, only with the accessory option | C38, C39, C42, C43, C49, C50, C55, C95, C97 220 µF 10 V, C70 220 µF 50 V, C72 47 µF 50 V, C105 47 µF 25 V |
 | 10 | HJ, operation panel | C22 220 µF 10 V, C16 (reset), C30 47 µF 25 V, C24 to C27 4.7 µF 25 V (RS-232 voltages) |
@@ -76,6 +76,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | RY1 to RY6 | TQ2, 5 V | CF | One axis 20 to 25% too large in one range, or ringing. [Which one](../Boards/CF-scan-drive/README.md#ranges) |
 | PC1 to PC6 | AQZ202, solid state | CF | One axis or both far too small in one range |
 | RY1 | TQ2 | CH, DH | Scan speed, picture invert |
+| RY1, RY2 (5 V), RY3, RY4 (24 V) | TQ2 | AT, only with the accessory option | HT READY contacts, vent lock *[S: 63]* |
 | R51 (a relay, despite its name) | TQ2, 5 V | FP | Needle valve VV6 does not move *[S: 60]* |
 
 ## Resistors that run hot
@@ -100,7 +101,7 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | TA7272 | CE, CF, FP, BJ | Dual power op amp |
 | HD6473388CP | CD, FH, BJ, FP, AT | Processor with the program inside. A replacement must be programmed with [the dump](../Firmware/README.md) |
 | 2SD718, 2SD381, 2SC4467 | AD, BH | Power transistors: same voltage, current, gain and case or better |
-| PST518 | FH, CD | Reset chip, about 4.2 V *[I]* |
+| PST518 | FH, CD, AT | Reset chip, about 4.2 V *[I]* |
 | MP8775, AD602, DAC8248, ADV478 | CD, CE, CF, CH, DH, CJ, AT, NP | Buy only the exact part |
 | BNX002 | AF, FH, BJ, FP, AT, NP, PRD-1 | Filter block. In an emergency a wire can bridge it for a test *[I]* |
 | LDA100-24, LDA50-05, LDA10-05, LDA10-12, LDA150-24 | Supplies | Isolated supply of the same voltage and at least the same current |

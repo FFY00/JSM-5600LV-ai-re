@@ -38,6 +38,8 @@ The names and layout of all settings match 5.26, so 5.26 can read these files. *
 
 **This shows that the files really differ from microscope to microscope.** Do not use the examples from the disc on a working machine.
 
+**There is no `sem.ini` on the disk,** and the backup program does not save it. So the disk does not tell which [model name](../5.26/2-settings.md#the-model-name) the PC used. The title "JSM-5600LV" in `GENERAL.USR` is only the text for photos.
+
 Which microscope the disk belongs to is not written in the files. The disk label has a number that looks like a serial number. It is left out here on purpose. *[I]* **Compare it with the type plate before restoring anything.**
 
 `ADJUST.INI` is five years newer than the rest (13 December 2005). So the machine was adjusted again after the other files were saved. **If a newer copy exists on the microscope's PC, that one is better.**

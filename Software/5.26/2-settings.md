@@ -26,10 +26,32 @@ The complete list, with defaults and the program that uses each line, is in [lis
 | `semmgr.ini` `[STAGE] PORT` | COM3 | Port of the stage. Supplied file: COM2 |
 | `semmgr.ini` `[HT] OVERCURRENT` | ON | **Leave it ON.** Any other value removes the 150 µA switch-off |
 | `adjust.ini` `[POWERSYNC] FEQ` | 50 | 50 or 60, the mains frequency. Any other number sends an undefined value. *[SEM32 1000DEE0]* |
-| `sem.ini` `[System] Type` | JSM-5600 in the driver | Model name. Selects which functions the window shows and what is sent to the microscope as model |
+| `sem.ini` `[System] Type` | JSM-5600 in the driver | **Model name. Decides how automatic gun alignment works,** see [below](#the-model-name). Also selects which functions the window shows |
 | `semgui.ini` `[Debug] Emulation` | OFF | ON opens the main window without starting `SEMMGR32.EXE`. *[Jsm5000 5D7C5E]* Useful to look at the program without a microscope. Not tried |
 | `semgui.ini` `[Debug] Debug` | OFF | ON makes one more item of the main window visible. *[Jsm5000 4743C4]* Which one was not worked out |
 | `semgui.ini` `[UserWin] Daily` | OFF | ON shows the user log-in at every start |
+
+## The model name
+
+**The disc installs `Type=JSM-5610`. On a JSM-5600 with gun alignment coils, such as Filipe's, it should probably be `Type=JSM-5600`.** *[I]* What Filipe's PC has is not known yet.
+
+`SEM32.DLL` sends one message at every start that depends on this line: *[SEM32 1002A157]*
+
+| `Type` | Sent | Automatic gun alignment with AUTO V2.05 | kV change in EOS |
+|---|---|---|---|
+| **JSM-5600**, or no line | 3E00 | Filament, tilt and shift | ACC reference ramps |
+| JSM-5500, 5510, **5610** | 3E01 | **Filament only.** Tilt and shift are skipped, and it still reports "finished" | Objective lens ramps |
+| Any other text | An undefined value | Not known | Not known |
+
+Read in the code and run in an emulator, **not tested on a microscope**. Details: [AUTO V2.05](../../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-model-name-in-the-pc-decides), [EOS V1.34](../../Boards/CD-electron-optics/EOS-V1.34/2-operation.md#changing-kv).
+
+To change it:
+
+1. Note the present line and keep a copy of `sem.ini`.
+2. Close the software, change the line, start it again. The message is sent only at the start.
+3. Write the name exactly as above, without `LV`. Do not delete the line: the main window would then take the machine for a JSM-5500. *[Jsm5000 5D761F]*
+
+No other difference between JSM-5600 and JSM-5610 was found in `Jsm5000.exe` or `SEM32.DLL`, apart from the name shown. *[comparisons with the model number, Jsm5000 5F7034 and SEM32 10058F10]*
 
 ## Options fitted
 

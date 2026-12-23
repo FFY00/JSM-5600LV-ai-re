@@ -62,6 +62,12 @@ It checks 5 s after HT ON and 0.5 s after each change of the load current. Then 
 - The board for that function may not answer on the internal bus. The PC then tries up to 8 times and gives up **without a message**. *[SEM32 10021AEE]* With V3.14 that can take about 9 s for each command. V1.32 answers "good" at once.
 - The automatic functions do nothing, without a message, during beam blanking, external scan, a photo, or another automatic function. *[SEM32 10002BC2]*
 
+## Gun alignment changes only the filament
+
+Automatic gun alignment reports "finished", but tilt and shift stay as they were.
+
+**Look at `[System] Type` in `sem.ini` first.** With `JSM-5610`, which the disc installs, AUTO V2.05 skips tilt and shift. With `JSM-5600` it does all three. See [the model name](2-settings.md#the-model-name). *[SEM32 1002A157; emulated with AUTO V2.05; not tested on a microscope]*
+
 ## Messages
 
 "Code" is the vacuum error number that the EVAC board reports. The causes on the board side are in the [FH pages](../../Boards/FH-vacuum/README.md).
@@ -117,7 +123,7 @@ The program looks for the vacuum code on every change, so **a message can come b
 
 1. Copy `adjust.ini`, `gunbias.ini`, `Lbg.ini`, `stigma.ini`, `afcalin.ini`, `semmgr.ini`, `sem.ini`, `semgui.ini` from the Windows folder, and `C:\SEM\USER`.
 2. Better: make an image of the whole disk.
-3. After a new installation, put the first five back. `AdjInst.exe` does this from a diskette in drive A. It copies `Adjust.ini`, `Afcalin.ini`, `Gunbias.ini`, `Stigma.ini`, `Lbg.ini` and `General.usr`.
+3. After a new installation, put the first five back. `AdjInst.exe` does this from a diskette in drive A. It copies `Adjust.ini`, `Afcalin.ini`, `Gunbias.ini`, `Stigma.ini`, `Lbg.ini` and `General.usr`. **It does not restore `sem.ini`,** so check [the model name](2-settings.md#the-model-name) by hand.
 4. Run `Option.exe`, `ComPort.exe` and `PwrSync2.exe`, or compare `semmgr.ini` and `adjust.ini` with the old ones.
 
 **If these files are lost, magnification, picture position, gun bias, focus and stigmator alignment must be adjusted again.** The microscope boards do not keep a copy. *[I: the PC sends the values at every start]*

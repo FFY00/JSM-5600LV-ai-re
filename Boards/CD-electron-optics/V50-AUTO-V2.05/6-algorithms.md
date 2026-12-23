@@ -63,7 +63,7 @@ Enough detail to write these functions again, or to predict what the program doe
 *[F: E72E1, E67A3, E66FE]*
 
 1. Brightness 800. Gain with relays 5: 100…E00 /40. If the swing is not reached, relays 1 and then 3 (from 800 up): 200…F80 /40. **If the first gain with relays 1 is already enough, it goes back to relays 5 with gain DFF** (COMPO does the same). *[F: E68AF] [E: `relay_step_back`]* Then the same with larger groups. If all fail, gain 800.
-2. Brightness: halve 200…F00, else step 200…E00 /10. That second search never runs, because the range starts at 200. *[E: `flat_picture`]*
+2. Brightness: halve 200…F00, else step 200…E00 /10. That second search never runs, because the range starts at 200. *[E: `flat_picture`]* It could not run anyway: the halving reports failure as FF, and the program compares it with FFFF. V1.24 compares correctly. *[F: E6747]*
 3. At slow scan (scan mode 2 or more) switch to the slow scan relays. Send contrast, brightness and gain (518x).
 
 ### COMPO and SHADOW (signals 03, 04)
@@ -81,7 +81,7 @@ The condenser CL decides the start, because it sets the beam current:
 | 703 and up | relays 1, 400 | 2C0…4C0 | 2 |
 
 1. Defocus on purpose: AFC to FFF. Search the brightness, then AFC back.
-2. Gain with relays 5: 000…DE0 /40, else relays 1 and 3: 200…F80 /40, first with groups of 20, then of 40 samples. If all fail, the gain ends at F40 with relays 3. *[E: `weak_backscatter`]* With relays 1 and 3, each step first corrects the brightness by up to ±100 if the average has left 60…A0. *[F: F12B2]* Below CL 1E4 the swing target is 0C lower.
+2. Gain with relays 5: 000…DE0 /40, else relays 1 and 3: 200…F80 /40, first with groups of 20, then of 40 samples. If all fail, the gain ends at F40 with relays 3. *[E: `weak_backscatter`]* With relays 1 and 3, each step first corrects the brightness by up to ±100 if the average has left 60…A0. *[F: F12B2]* If that halving fails, the step search meant to follow does not start: the program looks for the failure code 0F of V1.24, but this version returns FFFF. It can only matter when the brightness is below 100. *[F: F184E]* Below CL 1E4 the swing target is 0C lower.
 3. Fine brightness: ±80 below CL 1E3, ±50 below 369, ±30 below 942, else ±20. Clock 78.
 
 **The brightness that reaches the detector board is not the number that is sent as 98.** With relays 5 or 7 the program first bends the scale, with values that the PC loads as 1C00 to 1C15 (`[BEIW1]` to `[BEIW3]` of `adjust.ini`): *[F: F0488] [E: `bei_brightness`, exact in 112 cases]*

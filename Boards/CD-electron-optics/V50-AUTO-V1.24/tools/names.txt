@@ -176,7 +176,7 @@ E405:1627 mean_distance_from_zero # Average distance of the samples from 80
 E405:16B8 mean_peak_to_peak # Sum of the peak-to-peak of each block of samples
 E405:17B4 peak_to_peak_while_sampling # Block swings, read while sampling still runs (not used)
 E405:18D2 sort_samples # Shell sort of the samples (not used)
-E405:1A20 step_brightness_down_to_target # Raises the BEI brightness in steps until the average is at or below its target
+E405:1A20 step_brightness_down_to_target # Raises the BEI brightness in steps until the average is at or below its target. Never reached: the halving before it cannot fail
 E405:1B4B bisect_brightness_BEI # BEI brightness by halving
 E405:1CDB step_BEI_gain_5 # Raises the BEI gain with relay 5 until the peak-to-peak reaches its target
 E405:1E33 step_BEI_gain_1_3 # The same with relay 1, above 7FF with relay 3
@@ -766,7 +766,7 @@ EF9C:0406 step_COMPO_brightness_down_b_unused # Lowers it (not used)
 EF9C:0518 step_COMPO_brightness_up_b_unused # Raises it (not used)
 EF9C:062A step_COMPO_brightness # Raises the COMPO brightness until the average is at or below its target
 EF9C:07A6 step_COMPO_brightness_b # The same, used by the fine setting
-EF9C:0922 bisect_COMPO_brightness # By halving, at most 14 steps, stops within 2
+EF9C:0922 bisect_COMPO_brightness # By halving, at most 20 tries (decimal), stops within 1 of the target
 EF9C:0ACE bisect_COMPO_brightness_b # As bisect_COMPO_brightness, for the fine setting
 EF9C:0C7A lower_target_at_low_current # Contrast target less 0C with condenser below 1E4
 EF9C:0CCE COMPO_gain_relay5 # Raises the gain with relay 5 until the peak-to-peak reaches its target
@@ -1080,7 +1080,7 @@ FCAD:04B7 lib_set_pointer # Second copy of the C library, left over from another
 FCAD:04DB lib_long_shift # C library: long shift
 FCAD:0503 lib_normalise_pointer # C library: normalise pointer
 FCAD:054E lib_return_1 # Second copy of the C library, left over from another link (not used)
-FD04:0002 lib_assert # Second copy of the C library, left over from another link. Not used
+FD04:0002 lib_assert # C library: assert. Run at start-up
 FFFF:0000 reset_and_startup # Reset entry: jumps to init_v50, clears the variables, starts main
 D:000C first_afd_done # 0 until the first focus after power-up
 D:000E flag_unused_a # Set and cleared, never used

@@ -153,7 +153,7 @@ E4FD1	E38E:16F1	mean_distance_from_zero	yes	idle_swing_measure	Average distance 
 E5062	E38E:1782	mean_peak_to_peak	yes	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, step_contrast_to_peak, step_contrast_wide, and 6 more	Sum of the peak-to-peak of each block of samples	active
 E515E	E38E:187E	peak_to_peak_while_sampling	no		Block swings, read while sampling still runs	dead code
 E527C	E38E:199C	sort_samples	no		Shell sort of the samples	dead code
-E53CA	E38E:1AEA	step_brightness_down_to_target	yes	brightness_search_BEI	Brightness in steps until the average reaches its target	active
+E53CA	E38E:1AEA	step_brightness_down_to_target	yes	brightness_search_BEI	Brightness in steps until the average reaches its target. Never reached: the halving before it cannot fail, and its answer FF is compared with FFFF	active
 E553A	E38E:1C5A	bisect_brightness_BEI	yes	brightness_search_BEI	BEI brightness by halving	active
 E576C	E38E:1E8C	step_BEI_gain_5	yes	gain_search	Contrast for BEI with gain relay 5, until the swing reaches its target	active
 E58E5	E38E:2005	step_BEI_gain_1_3	yes	gain_search	The same with relay 1, from 800 on with relay 3	active
@@ -746,7 +746,7 @@ F0478	F043:0048	get_COMPO_brightness	yes	send_COMPO_brightness, step_COMPO_brigh
 F0488	F043:0058	set_COMPO_brightness_gain	yes	step_COMPO_brightness, step_COMPO_brightness_b, bisect_COMPO_brightness, bisect_COMPO_brightness_b, COMPO_gain_relay5, COMPO_gain_relay1_3, and 2 more	COMPO brightness with a correction for the gain relays, turned round if inverted	active
 F0658	F043:0228	step_COMPO_brightness	yes	COMPO_brightness_search, COMPO_brightness_medium	Steps until the average reaches its target	active
 F07BE	F043:038E	step_COMPO_brightness_b	yes	COMPO_brightness_fine, COMPO_brightness_100	As step_COMPO_brightness, for the fine setting	active
-F0924	F043:04F4	bisect_COMPO_brightness	yes	COMPO_brightness_search	By halving, at most 14 steps, stops within 2	active
+F0924	F043:04F4	bisect_COMPO_brightness	yes	COMPO_brightness_search	By halving, at most 20 tries (decimal), stops within 1 of the target	active
 F0B46	F043:0716	bisect_COMPO_brightness_b	yes	COMPO_brightness_fine, COMPO_brightness_100	As bisect_COMPO_brightness, for the fine setting	active
 F0D68	F043:0938	lower_target_at_low_current	yes	COMPO_gain_relay5	Contrast target less 0C with condenser below 1E4	active
 F0DBC	F043:098C	COMPO_gain_relay5	yes	COMPO_contrast_search	Raises the gain with relay 5	active

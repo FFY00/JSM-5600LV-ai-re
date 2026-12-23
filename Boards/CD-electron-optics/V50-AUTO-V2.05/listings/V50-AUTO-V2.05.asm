@@ -8917,7 +8917,7 @@ loc_E38E_1AE5:
   E38E:1AE9  c3             ret 
 
 ; ---------------- step_brightness_down_to_target   linear E53CA
-; Brightness in steps until the average reaches its target
+; Brightness in steps until the average reaches its target. Never reached: the halving before it cannot fail, and its answer FF is compared with FFFF
 ; called from E38E:2E89
 step_brightness_down_to_target:
   E38E:1AEA  55             push bp
@@ -32548,7 +32548,7 @@ loc_F043_04E2:
   F043:04F3  c3             ret 
 
 ; ---------------- bisect_COMPO_brightness   linear F0924
-; By halving, at most 14 steps, stops within 2
+; By halving, at most 20 tries (decimal), stops within 1 of the target
 ; called from F043:0FFD
 bisect_COMPO_brightness:
   F043:04F4  55             push bp

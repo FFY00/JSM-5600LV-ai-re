@@ -176,7 +176,7 @@ E5677	E405:1627	mean_distance_from_zero	yes	idle_swing_measure, COMPO_gain_relay
 E5708	E405:16B8	mean_peak_to_peak	yes	step_BEI_gain_5, step_BEI_gain_1_3, step_BEI_gain_5_long, step_BEI_gain_1_3_long, step_contrast_to_peak, step_contrast_wide, and 6 more	Sum of the peak-to-peak of each block of samples	active
 E5804	E405:17B4	peak_to_peak_while_sampling	no		Block swings, read while sampling still runs	dead code
 E5922	E405:18D2	sort_samples	no		Shell sort of the samples	dead code
-E5A70	E405:1A20	step_brightness_down_to_target	yes	brightness_search_BEI	Raises the BEI brightness in steps until the average is at or below its target	active
+E5A70	E405:1A20	step_brightness_down_to_target	yes	brightness_search_BEI	Raises the BEI brightness in steps until the average is at or below its target. Never reached: the halving before it cannot fail	active
 E5B9B	E405:1B4B	bisect_brightness_BEI	yes	brightness_search_BEI	BEI brightness by halving	active
 E5D2B	E405:1CDB	step_BEI_gain_5	yes	gain_search	Raises the BEI gain with relay 5 until the peak-to-peak reaches its target	active
 E5E83	E405:1E33	step_BEI_gain_1_3	yes	gain_search	The same with relay 1, above 7FF with relay 3	active
@@ -766,7 +766,7 @@ EFDC6	EF9C:0406	step_COMPO_brightness_down_b_unused	no		Lowers it	dead code
 EFED8	EF9C:0518	step_COMPO_brightness_up_b_unused	no		Raises it	dead code
 EFFEA	EF9C:062A	step_COMPO_brightness	yes	COMPO_brightness_search, COMPO_brightness_search_old_unused, COMPO_brightness_medium	Raises the COMPO brightness until the average is at or below its target	active
 F0166	EF9C:07A6	step_COMPO_brightness_b	yes	COMPO_brightness_fine, COMPO_brightness_fine_old_unused	The same, used by the fine setting	active
-F02E2	EF9C:0922	bisect_COMPO_brightness	yes	COMPO_brightness_search	By halving, at most 14 steps, stops within 2	active
+F02E2	EF9C:0922	bisect_COMPO_brightness	yes	COMPO_brightness_search	By halving, at most 20 tries (decimal), stops within 1 of the target	active
 F048E	EF9C:0ACE	bisect_COMPO_brightness_b	yes	COMPO_brightness_fine	As bisect_COMPO_brightness, for the fine setting	active
 F063A	EF9C:0C7A	lower_target_at_low_current	yes	COMPO_gain_relay5	Contrast target less 0C with condenser below 1E4	active
 F068E	EF9C:0CCE	COMPO_gain_relay5	yes	COMPO_contrast_search	Raises the gain with relay 5 until the peak-to-peak reaches its target	active
@@ -1080,5 +1080,5 @@ FCF87	FCAD:04B7	lib_set_pointer	yes	lib_init_next, lib_init_zero	Second copy of 
 FCFAB	FCAD:04DB	lib_long_shift	yes	lib_init_next	C library: long shift	library
 FCFD3	FCAD:0503	lib_normalise_pointer	yes	lib_init_next	C library: normalise pointer	library
 FD01E	FCAD:054E	lib_return_1	no		Second copy of the C library, left over from another link	dead library
-FD042	FD04:0002	lib_assert	yes	reset_entry, find_error_text, reset_and_startup	Second copy of the C library, left over from another link. Not used	library
+FD042	FD04:0002	lib_assert	yes	reset_entry, find_error_text, reset_and_startup	C library: assert. Run at start-up	library
 FFFF0	FFFF:0000	reset_and_startup	yes		Reset entry: jumps to init_v50, clears the variables, starts main	active

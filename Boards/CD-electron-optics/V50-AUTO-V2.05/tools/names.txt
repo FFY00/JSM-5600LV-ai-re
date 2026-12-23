@@ -153,7 +153,7 @@ E38E:16F1 mean_distance_from_zero # Average distance of the samples from 80
 E38E:1782 mean_peak_to_peak # Sum of the peak-to-peak of each block of samples
 E38E:187E peak_to_peak_while_sampling # Block swings, read while sampling still runs (not used)
 E38E:199C sort_samples # Shell sort of the samples (not used)
-E38E:1AEA step_brightness_down_to_target # Brightness in steps until the average reaches its target
+E38E:1AEA step_brightness_down_to_target # Brightness in steps until the average reaches its target. Never reached: the halving before it cannot fail, and its answer FF is compared with FFFF
 E38E:1C5A bisect_brightness_BEI # BEI brightness by halving
 E38E:1E8C step_BEI_gain_5 # Contrast for BEI with gain relay 5, until the swing reaches its target
 E38E:2005 step_BEI_gain_1_3 # The same with relay 1, from 800 on with relay 3
@@ -746,7 +746,7 @@ F043:0048 get_COMPO_brightness # Returns COMPO brightness
 F043:0058 set_COMPO_brightness_gain # COMPO brightness with a correction for the gain relays, turned round if inverted
 F043:0228 step_COMPO_brightness # Steps until the average reaches its target
 F043:038E step_COMPO_brightness_b # As step_COMPO_brightness, for the fine setting
-F043:04F4 bisect_COMPO_brightness # By halving, at most 14 steps, stops within 2
+F043:04F4 bisect_COMPO_brightness # By halving, at most 20 tries (decimal), stops within 1 of the target
 F043:0716 bisect_COMPO_brightness_b # As bisect_COMPO_brightness, for the fine setting
 F043:0938 lower_target_at_low_current # Contrast target less 0C with condenser below 1E4
 F043:098C COMPO_gain_relay5 # Raises the gain with relay 5

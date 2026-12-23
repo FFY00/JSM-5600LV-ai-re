@@ -9805,7 +9805,7 @@ loc_E405_1A1B:
   E405:1A1F  c3             ret 
 
 ; ---------------- step_brightness_down_to_target   linear E5A70
-; Raises the BEI brightness in steps until the average is at or below its target
+; Raises the BEI brightness in steps until the average is at or below its target. Never reached: the halving before it cannot fail
 ; called from E405:2AD7
 step_brightness_down_to_target:
   E405:1A20  55             push bp
@@ -32166,7 +32166,7 @@ loc_EF9C_0918:
   EF9C:0921  c3             ret 
 
 ; ---------------- bisect_COMPO_brightness   linear F02E2
-; By halving, at most 14 steps, stops within 2
+; By halving, at most 20 tries (decimal), stops within 1 of the target
 ; called from EF9C:162E
 bisect_COMPO_brightness:
   EF9C:0922  55             push bp
@@ -54243,7 +54243,7 @@ loc_FCAD_0568:
   FD041  .data ff                                               .
 
 ; ---------------- lib_assert   linear FD042
-; Second copy of the C library, left over from another link. Not used
+; C library: assert. Run at start-up
 ; called from FA18:1171, FA18:11E9
 lib_assert:
   FD04:0002  55             push bp

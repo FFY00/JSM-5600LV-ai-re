@@ -98,14 +98,14 @@ Settings 2 and 3 have the same value on the drawing. U31, which once served sett
 
 | Part | Type | Connection |
 |---|---|---|
-| V1 | Photomultiplier, JEOL part AP000380 | Socket VX1, Hamamatsu E849-18. Signal to DH15 |
+| V1 | Photomultiplier, JEOL part AP000380. **Very probably a Hamamatsu R647**, 13 mm: all its pins match the drawing *[I; [data and replacement](../../Research/accessories-and-detectors.md#photomultiplier)]* | Socket VX1, Hamamatsu E849-18. Signal to DH15 |
 | PS1 | HPM-1.1N-NT, 0 to −1,100 V *[polarity I, from the grounded anode]* | From DH2 |
 | Scintillator voltage | W403, from the HT tank output DET | See [HT circuits](../BJ-high-voltage/circuits.md) |
 | Collector grid | W404, from BH8 | 3 orange signal, 1 brown shield |
 
 DH2 to PS1: 1 WE +15 V (150 mA), 2 BE 0 V and case, 3 RD 0 V, 4 BK control 0–6 V, 5 GN shield. Control 6 V means full output, so about 183 V per volt. *[C]*
 
-The socket has capacitors only on the last three stages. **A weak photomultiplier needs more and more control voltage for the same picture.** Write down TP2 for a normal picture at a fixed kV and probe current. It is the best early warning. *[I]* The scintillator also ages, with the same effect.
+The socket has capacitors only on the last three stages. **A weak photomultiplier needs more and more control voltage for the same picture.** Write down TP2 for a normal picture at a fixed kV and probe current. It is the best early warning. *[I]* The scintillator also ages, with the same effect. [Which one to buy](../../Research/accessories-and-detectors.md#scintillator).
 
 ## Supplies
 

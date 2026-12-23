@@ -1,6 +1,6 @@
 # ES board: external scan
 
-The ES board lets external equipment, such as an EDS or lithography system, take over the scan. It carries the sockets at the rear, chooses one of three devices and passes its signals to the [AT board](../AT-accessories/README.md). It is board PP02321-0, PK02321, part of the kit ESITF, PK02320. It has no program, only [one logic chip](GALs/README.md), U11.
+The ES board lets external equipment, such as an EDS or lithography system, take over the scan. It carries the sockets at the rear, chooses one of three devices and passes its signals to the [AT board](../AT-accessories/README.md). It is board PP02321-0, PK02321, part of the kit ESITF, PK02320. JEOL sold it as option MP-65250 *[[web](../../Research/accessories-and-detectors.md#jeol-options)]*. It has no program, only [one logic chip](GALs/README.md), U11.
 
 **Filipe's microscope has neither this board nor the AT board.** This page is based on sheets 74 and 75 and on the terminus photos. Nothing was measured.
 

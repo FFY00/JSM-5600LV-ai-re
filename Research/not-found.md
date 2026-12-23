@@ -16,3 +16,19 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Code of the replacement `FP3D32.DLL` and the SCSI recorder for the JSM-6060 | The wiki's page, pictures, category, GitHub | 2026-12-23 | [Described, not published](software.md#1-a-jsm-6060-back-to-life-on-windows-7) |
 | Repair reports on the PC of a JSM-5600 or 5610 in Japanese, Korean or Chinese | Models with PC, SCSI, capture card, repair | 2026-12-23 | Only the Chinese [Linux project](software.md#2-linux-connected-to-a-real-jsm-5600) |
 | How EDS programs (Bruker, EDAX, Oxford, Thermo) talk to a JSM-5600 | Makers with JEOL, RS-232, network, remote control | 2026-12-23 | General manuals only |
+| A JSM-5600/5600LV report of failing to pump down, with a named cause | Model names with "won't pump down", "slow pump down", "vacuum fault", "high vacuum", forum/repair | 2026-12-23 | Only general vacuum troubleshooting and a [JSM-6460LV third-party guide](vacuum.md#2-pumping-down-what-makes-a-system-fail-to-reach-vacuum); no 5600-specific case |
+| The JSM-5600's rotary and diffusion pump models and JEOL's DP oil spec | Model names with pump model, ULVAC, diffusion pump oil, silicone fluid | 2026-12-23 | Only the [JSM-6060's ULVAC G-100DB](vacuum.md#4-first-hand-reviving-a-jsm-6060-a-close-relative) and general "silicone oil"; nothing for the 5600 |
+| Normal Pirani/Penning readings and SET-L/SET-H pressures for the JSM-5600 | Model with Pirani, Penning, SET-L, vacuum level, mbar/Pa/Torr | 2026-12-23 | General gauge theory only; needs measurement on the machine |
+| Joystick RKJXB12D-A or RKJXB120-A | Both spellings, RKJXB, Alps, data book, in English and Japanese | 2026-12-23 | [One dealer lists the number](operation-panel.md#joystick), no data |
+| Lit keys EP330 | The number with switch, LED, Japan | 2026-12-23 | Nothing |
+| H8/330: time from writing a byte to its start | Manuals of the H8/330 and H8/3042, migration guide, errata, forums, MAME | 2026-12-23 | [Not stated anywhere](operation-panel.md#processor-h8330). Needs a measurement |
+| Faults or repairs of the operation panel | Panel, knob, joystick, keyboard with model names 5500 to 6510, in seven languages | 2026-12-23 | Only the [JSM-6060 report](operation-panel.md#a-panel-brought-back-to-life-jsm-6060) |
+| Other programs or adapters for the operation panel | GitHub, Hackaday, EEVblog, `OKB.EXE`, protocol, emulator | 2026-12-23 | Nothing |
+| AP000380, JEOL's photomultiplier | The number, with JEOL, Hamamatsu, SEM | 2026-12-23 | [Type found from the pins](accessories-and-detectors.md#photomultiplier): very probably R647 |
+| Pins of JEOL's external scan sockets, MP-65250, ESITF, PK02321 | The numbers, "external scan" with the models 5600 to 6490, EDS, EBSD and lithography makers | 2026-12-23 | One owner's report and one sale. [Our own pins](../Boards/AT-accessories/ACU-V1.08/5-interfaces.md#external-scan) come from the drawings |
+| LBG board, LaB6 supply of the 5600 | LaB6 with the models, gun, bias, conversion | 2026-12-23 | Only that it was an option |
+| Beam blanker made for the 5600 | Blanker with the models, BBD-40, BBD-64 | 2026-12-23 | [General types for JEOL](accessories-and-detectors.md#beam-blanker) |
+| Scintillator size of the 5600 | Six sellers, JEOL supplies, seven languages | 2026-12-23 | [Probably 8.8 x 2 mm](accessories-and-detectors.md#scintillator). Measure the old one |
+| Spare part or repair of the backscatter detector | JEOL, BEI, diode, quadrant, with the models | 2026-12-23 | Nothing |
+| Airlock and probe current detector of the 5600 | Option lists, brochures, MP numbers | 2026-12-23 | Only later models |
+| EDAX "Beam Control Interface" 9499.089.08660 | EDAX service site, Internet Archive | 2026-12-23 | The server was down. **Retry** |

@@ -12,6 +12,10 @@ Each topic has one page. Add your row when you add a page.
 |---|---|
 | [Parts, spares and missing drawings](parts-and-drawings.md) | Data sheets, replacements, capacitor ageing, fuses, boards for sale |
 | [PC software and the PC](software.md) | JEOL's program on newer computers, SCSI and capture cards, other owners' projects, versions |
+| [Vacuum system](vacuum.md) | The FH driver chips (why they overheat), pumping-down faults, pumps, gauges, oil, a JSM-6060 revival log |
+| [H8/338 processor and its ROM](h8-338.md) | The processor, PROM mode, and how to read the chip despite the dead A10 pin |
+| [Operation panel](operation-panel.md) | Panel MP-65150 (OKB), its processor, knobs and joystick, a panel revived on a JSM-6060 |
+| [Accessories and electron detectors](accessories-and-detectors.md) | Photomultiplier and scintillator replacement, external scan, EDS, lithography, JEOL options |
 | [Searches without a result](not-found.md) | What was looked for and not found, so that nobody repeats it |
 
 ## Rules for this folder

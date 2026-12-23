@@ -11,7 +11,7 @@ Facts from the JSM-5600LV instruction manual (1999) that matter for repair and u
 | VENT and EVAC lamps both flash | Rotary pump failure, 3-6 | Same in the firmware | Agree |
 | Pressure search gives up | After 5 minutes | 315 s in the [LV firmware](../Boards/FP-low-vacuum/LV-V1.07/2-operation.md) | Agree |
 | Live picture | 15.75 kHz lines, 60 Hz, black and white, 1 V, 75 Ω *[JSM-5600 manual 1-7]* | The same, calculated from the [GAL chips](../Boards/NP-image-memory/GALs/README.md) | Agree |
-| **Fuses F2, F3, F7, F9** | 10, 8, 8 and 3 A, 5-17 | Drawing PK02100 says 8, 10, 3 and 2 A | **Disagree, not settled.** In terminus' photo the panel shows only the names F7 to F9, no values. **The drawing is more likely right:** its sheet was checked again on 2000-08-14, after the manual of 1999 *[stamp on sheet 1; inferred]*. Read the value on the fuse that is in the machine, and do not fit a larger one than the lower of the two until this is settled |
+| **Fuses F2, F3, F7, F9** | 10, 8, 8 and 3 A, 5-17 | Drawing PK02100 says 8, 10, 3 and 2 A | **Disagree, not settled.** In terminus' photo the panel shows only the names F7 to F9, no values. For F2 an owner's report supports the drawing: the heater is [100 V, 600 W](../Research/owners-and-repairs.md#diffusion-pump-heater), so 6 A. **The drawing is more likely right:** its sheet was checked again on 2000-08-14, after the manual of 1999 *[stamp on sheet 1; inferred]*. Read the value on the fuse that is in the machine, and do not fit a larger one than the lower of the two until this is settled |
 | Resolution in low vacuum | 5.0 nm | Brochure says 4.5 nm | Disagree, no effect on repair |
 | Lowest pressure in low vacuum | 10 to 270 Pa adjustable, and a fixed 1 Pa mode | Brochure says 1 to 270 Pa | Same thing, worded differently |
 
@@ -60,6 +60,8 @@ F4 (3 A) and F8 (5 A) are the same in both.
 | Drawings | Pumps, valves and DP heater lose their supply. The electronics, the PC outlets and the high voltage do not. [Details](../Hardware/power-on-and-interlocks.md) |
 
 **Most likely only the vacuum system stops,** and the safety page uses "main power" loosely. *[inferred]* The drawings also show **no flow switch**, only a thermostat, so the stop comes when the water circuit gets warm and not when the flow stops. *[S: 43]*
+
+**Other machines agree with that.** On a JSM-6060 the vacuum system locked at once when the water sensor was unplugged, and the PC stayed on to show the message. Only JEOL's much older machines switched off completely. [Sources, and a test that would settle it](../Research/cooling-water.md)
 
 After a water failure let the water run for 5 minutes before starting again. *[3-5]*
 

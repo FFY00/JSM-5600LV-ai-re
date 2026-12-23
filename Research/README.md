@@ -10,6 +10,9 @@ Each topic has one page. Add your row when you add a page.
 
 | Page | What it covers |
 |---|---|
+| [Other owners and their repairs](owners-and-repairs.md) | Real faults of other JSM-5600LV and their causes, diffusion pump heater, set points, rebuild projects |
+| [JEOL's own documents](jeol-documents.md) | Product pages, brochures and manuals of the family, compared with our two manuals |
+| [If the cooling water fails](cooling-water.md) | Does the microscope switch off? Evidence, and a test |
 | [Parts, spares and missing drawings](parts-and-drawings.md) | Data sheets, replacements, capacitor ageing, fuses, boards for sale |
 | [PC software and the PC](software.md) | JEOL's program on newer computers, SCSI and capture cards, other owners' projects, versions |
 | [High voltage](high-voltage.md) | Real faults of other JSM-5600LVs, high voltage cable, filament and Wehnelt, oil tank, first HT ON after storage |
@@ -17,7 +20,6 @@ Each topic has one page. Add your row when you add a page.
 | [H8/338 processor and its ROM](h8-338.md) | The processor, PROM mode, and how to read the chip despite the dead A10 pin |
 | [Operation panel](operation-panel.md) | Panel MP-65150 (OKB), its processor, knobs and joystick, a panel revived on a JSM-6060 |
 | [Accessories and electron detectors](accessories-and-detectors.md) | Photomultiplier and scintillator replacement, external scan, EDS, lithography, JEOL options |
-| [Operation panel](operation-panel.md) | Panel MP-65150 (OKB), its processor, knobs and joystick, a panel revived on a JSM-6060 |
 | [Motor stage](motor-stage.md) | Deben's stage controller, its sister product Sprite, motors and encoders, spare chips, dangerous drivers |
 | [Logic, memory and converter chips](logic-chips.md) | How long GALs and EPROMs last, how to copy NP U29, U65 and U67, replacements, video and D/A chips |
 | [Low vacuum](low-vacuum.md) | Using LV, JEOL's description, data sheets of board FP and the power box, pump G-100D |

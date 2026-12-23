@@ -1,0 +1,169 @@
+# Other owners and their repairs
+
+What owners of a JSM-5600, or of a close relative, reported on the web: faults, causes and cures. Read on 2026-12-23.
+
+**Most useful for this microscope:**
+
+1. **The diffusion pump heater is a plate of 100 V, 600 W, 10.5 cm.** That is 6 A and about 16.7 Ω *[calculated]*, so 8 A is enough for fuse F2. [Details](#diffusion-pump-heater)
+2. **A JSM-5600LV that stayed in EVAC for an hour had a few dust fibres on the O-ring of the chamber.** Clean that ring before anything is taken apart. [Details](#it-never-becomes-ready)
+3. **On a healthy one, PRE EVAC and EVAC took 2 minutes each.**
+4. **Real values for the two vacuum set points exist,** from a JSM-5800LV: TP1 2.754, TP2 1.584. [Details](#set-points-tp1-and-tp2)
+5. **HT READY can come before the vacuum is good.** One owner waits for a better vacuum on an extra gauge before heating the filament.
+
+## Where this comes from
+
+**The Microscopy Listserver** is a public mailing list of microscope users. All 63,116 messages in its yearly files from 1993 to 2020 were searched, and every message naming a JSM-5600 was read. The date in each table links to the file of that year. Search there for the subject line. [List of the files](http://www.microscopylistserver.com/MicroscopyArchives.html).
+
+These are **first-hand reports**, unless "advice" is written. Advice comes from other users who did not see the machine. Many reports come from one laboratory that owns two of these microscopes. There is no message about a JSM-5500 or JSM-5610.
+
+"5600LV" in the column "Machine" means the same model as Filipe's.
+
+## Vacuum
+
+### It never becomes READY
+
+| Date and subject | Machine | What happened | Cause or advice |
+|---|---|---|---|
+| [22 and 23 Aug 2017](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive17.txt), "evacuation arrest" | 5600LV | PRE EVAC took its usual 2 minutes. EVAC did not end within an hour. No error message | **A tiny bundle of dust fibres on the O-ring of the chamber.** Ready again after cleaning, but slower than before, so more dirt was suspected. Heater and Pirani gauge had been checked first and were good |
+| [30 Jan 2008](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive08.txt), "vacuum problems" | 5600LV | PRE EVAC and EVAC come in normal time, then EVAC stays for ever. Water, heater and oil good. The column holds vacuum for weeks | Not told. See the next row |
+| [31 Jan 2008](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive08.txt), reply | 5800LV | "Identical", came suddenly, although the vacuum was good | **JEOL's engineer [adjusted TP1 and TP2](#set-points-tp1-and-tp2)** |
+| [1 and 4 Apr 2011](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive11.txt), "need schematics for a JEOL 6060" | 6060LV | Reaches 3 × 10⁻⁵ Torr on a separate gauge, but does not become ready | Advice: look for a leak first. **Turn the potentiometer on the EVAC I/O board only when the vacuum is truly good,** at best about 4 × 10⁻⁶ mbar |
+| [17 and 21 Jul 2019](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive19.txt), "vacuum leak" | 5600LV, bought used | Vacuum about ten times worse than on the owner's second machine, compared with the same extra gauge. The pull on the stage door is weak. The rotary pump sounds as if it pumped open air for many seconds | Valves under the column suspected. The hose to the rotary pump loses its vacuum soon after switching off, the chamber does not. End not told |
+
+**Compared with our pages:** the first two rows are exactly the case [Never reaches HT READY](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#never-reaches-ht-ready): the program waits for ever and shows no fault. *[E]* The reports confirm that behaviour.
+
+About the last row: that the hose to the rotary pump loses its vacuum after switching off is **normal here**. V8 opens without current and [lets air into that hose](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md). It proves no leak. *[S; I]*
+
+### Set points TP1 and TP2
+
+JEOL's service report for the JSM-5800LV gave "TP1 set to 2.754, TP2 set to 1.584", as quoted by its owner ([31 Jan 2008](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive08.txt)). No unit was given. Volts fit.
+
+| Point | That machine | Possible on our drawing |
+|---|---|---|
+| TP1, SET-H | 2.754 | 2.34 to 3.40 V |
+| TP2, SET-L | 1.584 | 1.60 to 2.66 V |
+
+TP1 lies inside our range. TP2 lies 0.016 V below it, which resistor tolerance can explain. So the board of the 5800LV very probably works the same way. *[I]* **These are values to compare with, not values to set:** each gauge differs, and turning a set point hides a leak. Write down [your own TP1, TP2 and TP3](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) first.
+
+### Diffusion pump heater
+
+| Date and subject | Machine | What it says |
+|---|---|---|
+| [28 Sep 2015](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive15.txt), "broken diffusion pump heater" | **5600LV** | The heater broke. It is a plate of **100 V, 600 W, 10.5 cm** outside diameter. No label for the pump type |
+| [20 Apr 2015](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive15.txt), "SEM Diffusion pump heater element" | 6400, the larger of its two pumps | JEOL part **322000025**, 4 inches, 200 V, 600 W |
+| [20 Aug 2012](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive12.txt), "jet assembly" | 6060 | A 4-inch JEOL pump. Its aluminium screws seized in the jet stack when it was taken apart. Later filled with 100 ml of Santovac 5 |
+| [19 Jul 2017](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive17.txt), "JEOL 840A help needed" | 840A, advice | **Heaters often short to earth when water keeps running after switching off.** The cold pump gathers dew, and it drips on the heater. Test: plug out, measure from each heater pin to earth |
+
+- 600 W at 100 V is **6 A and 16.7 Ω** when hot. *[C]* Cold it can read less. Nearly open, or a low value to earth, means a broken heater.
+- **Fuse F2:** the drawing says 8 A, the manual 10 A. 6 A fits the [lower value](../Boards/AA-power-supply/1-distribution.md#fuses-in-the-unit) well. The heater alone gives no reason to fit 10 A.
+- The 6400 part has nearly the same size and the same power, but **needs 200 V. At 100 V it gives only a quarter of the heat,** and the pump would not get hot. *[C]*
+- A Chinese forum report on a JSM-5610 tells of a home-made heater. [See below](#other-reports-from-the-web).
+- So close the water about 15 minutes after switching off, as [the manual says](../Documents/manuals.md#starting-and-stopping). Do not let it run overnight.
+
+### DP TEMPERATURE LOW a few minutes after a cold start
+
+[10 Sep 2013](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive13.txt), "aberrant start-up procedure", 5600LV. The valves start **at once** after switching on, and not after the normal 15 minutes. After about 5 minutes comes "DP temperature low, please wait". Ten minutes later everything is normal.
+
+Two users advised to look at the thermostat of the diffusion pump and its wires. They disagreed about whether it is open or closed when cold. **Our drawing settles that: [closed when cold, open when hot](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md).** A bad contact or a broken wire therefore looks like a hot pump, and the board starts pumping too early. When the contact comes back, the board sees a pump that was hot and is now cold, which is [fault 02](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#pump-down-and-utilities). **Look for a bad contact at TH2 or on FH3 pins 1 and 2.** *[S, E; the link to this case is inferred]*
+
+### Other vacuum reports
+
+| Date and subject | Machine | What it says |
+|---|---|---|
+| [7 to 9 Mar 2011](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive11.txt), "venting procedure failed" | 5600LV | The chamber does not vent. **Cause found: the piston of a valve moved too slowly, so the sequence could not finish. A gentle push completed it.** Cleaning was still to be done. Advice for that: power off, beware of the spring inside, clean, new vacuum grease on the O-ring. Earlier advice: measure the vacuum levels at the check points on the vacuum card, look at oil and belt, and at the **big valve under the column with a switch on its axis: old grease makes it slow.** Another user: his older JEOL did this when its nitrogen bottle was empty |
+| [30 Aug 2012](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive12.txt), "woes continued" | 6060 | "Code 167" when EVAC starts, after the diffusion pump had been apart. The big valve V4 stayed open for too long |
+| [6 Jan 2020](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive20.txt), "JSM 6360 SEM error codes" | 6360 | Code 147 is "Vacuum system failure". No answer |
+| [10 Feb 2018](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive18.txt), "Tungsten filaments" | 5600 | **READY comes already in the high 10⁻⁴ Torr.** The owner has an extra gauge, waits for the middle of 10⁻⁵ Torr, and lets the filament cool 5 to 10 minutes before venting |
+| [31 Aug to 3 Sep 2009](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive09.txt), "water cooling tubes" | 5600LV | The supply and return hoses were wound around each other. The return then warms the supply. Advice: separate them |
+
+The numbers 147 and 167 belong to later PC software. They are not our [EVAC fault codes](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#reading-the-exact-fault-code).
+
+**These numbers do not agree with each other.** JEOL's diagram puts READY at 0.013 Pa, which is 1 × 10⁻⁴ Torr. One owner's 5600 was ready at several times that pressure, and the 6060LV was not ready at a third of it. Where a gauge sits and how old it is matters a lot, so only a [measurement on this machine](../open-questions.md) helps. *[I]*
+
+## High voltage and filament
+
+| Date and subject | Machine | What happened | Cause |
+|---|---|---|---|
+| [17 and 29 Nov 2017](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive17.txt), "burns filaments immediately" | 5600LV | After a thunderstorm the microscope went off and came back by itself. Next day every filament burnt at HT ON | The 39 V regulator had shorted. [What to measure before HT ON](../Boards/BJ-high-voltage/HT-V1.21/README.md#measure-39-v-before-the-first-ht-on). **After the repair with boards from another microscope the gun alignment numbers in the menu were wrong,** and the current swung for some seconds at HT ON |
+| [15 Jul 2020](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive20.txt), "SEM filaments blowing" | 5600 | "Exactly the same problem" | A blown transistor on the high tension control board. May be a short account of the case above, it comes from the same laboratory |
+| [1 Aug and 19 Sep 2011](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive11.txt), "filament heating current" | 5600LV | Load current jumped between 15 and 150 µA, then stayed too high | Damaged high voltage cable |
+| [19 Sep 2014](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive14.txt), "HT cable to replace" | 5600LV | Cable dead | Advice: firms that serve hospital X-ray machines can remake it. Another firm [offered in 2011](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive11.txt) to mould new ones |
+| [15 Jul 2014](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive14.txt), "Filament doesn't heat" | 5600LV | "Filament burnt out" at half of the heating range, but the filament is intact | Not told there. The same laboratory reported the dead cable two months later, so perhaps the cable *[I]* |
+
+**So two of these microscopes had a bad high voltage cable.** An intact filament with the message "burnt out", or a jumping load current, points there. *[I]*
+
+## Picture
+
+| Date and subject | Machine | What happened | Cause or advice |
+|---|---|---|---|
+| [8 Jun 2020](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive20.txt), "fussy image problem" | 5600LV | After half a minute at ×50 the picture at ×20,000 is blurred, and clears by itself in 5 minutes | Boards were swapped with a second machine, without effect. Advice: charging of dirt in the column. Clean the liner tube, change the apertures |
+| [22 Jan 2015](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive15.txt), "beam alignment problem" | 5600LV | The aperture cannot be centred in one direction, in all three positions. Worse with tilt | Not told |
+| [22 Apr 2010](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive10.txt), "calibration of X axis" | 5600LV, from the USA | Picture 12.5 % too narrow | Not told. See below |
+| [9 Feb 2019](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive19.txt), "Scan Rotation Issue" | 5600LV | Moving the stage moves the picture at an angle of about 3° | Not told |
+| [13 and 14 May 2008](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive08.txt), "Interference on an SEM" | 5600LV | Bars in the picture. JEOL blamed the room | Advice: magnetic fields are worse at low kV and long distance. Compare with the scan locked to the mains and not |
+| [26 Sep 2011](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive11.txt), "JEOL Service" | 6360LV | Picture stretched in Y. A knock on the door sometimes cures it | A loose contact |
+| [11 Feb 2013](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive13.txt), "aperture problem" | 6490LV | One aperture position seems to be missing | Advice: the strip is one position off. Move the long adjustment. **Turning and pulling the holder in the wrong order can twist the strip and drop it into the column** |
+
+About the narrow picture: size and position are set on the scan board, [separately for X (U28) and Y (U24)](../Boards/CH-scan-generator/circuits.md). A wrong size in one of them would look like this. *[S; I]*
+
+## PC, parts and other matters
+
+| Date and subject | Machine | What it says |
+|---|---|---|
+| [11 Dec 2007](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive07.txt) and [8 Jun 2020](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive20.txt) | 5600LV | The installation CD of this owner says **version 2.05**, and both machines still ran it in 2020. So it is a real version of JEOL's PC program, older than 4.04 *[I]*. Do not confuse it with version 2.05 of the AUTO board |
+| [12 Dec 2005](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive05.txt), "User Interface, v. 5.26" | 5600LV | PC and program were upgraded to 5.26. The owner suspected a fault in it when the photo recorder is fitted or enabled. No details |
+| [26 Jan 2012](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive12.txt), "which computer parts to store?" | 5600LV | JEOL had no spare graphics card |
+| [10 Mar 2016](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive16.txt) | 5900LV | The microscope appears in Windows as "JEOL PCSEM SCSI Processor Device". Switch the microscope on before the PC |
+| [2 Feb 2017](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive17.txt), "Jeol strip aperture sizes" | 5600LV | Aperture strip with 20, 30 and 100 µm, 9.0 × 2.35 × 0.10 mm |
+| [13 and 14 Nov 2014](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive14.txt), "Upgrade from Tungsten to LaB6" | 5600LV | A LaB₆ gun needs an ion pump of its own |
+| [14 Jun 2017](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive17.txt), "removing the stage" | 5600LV | How to take the stage out. No useful answer |
+| [19 Sep 2013](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive13.txt), "column circuit diagrams" | 5600LV | Someone else looked for the column drawings, without success |
+| [11 and 12 Oct 2010](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive10.txt), "sudden loss of all electronics" | 5800LV | After a short power cut the vacuum went on, but all displays were dead. Key OFF, wait, then START |
+
+**The last row fits our drawings.** After a short power cut the desk relays drop, and only the key starts them again. The vacuum supply [is separate](../Boards/AA-power-supply/1-distribution.md#switching-supplies). *[S; I]*
+
+## People who rebuild or connect these machines
+
+| Who | Machine | Useful for |
+|---|---|---|
+| [Garage SEM](https://www.williamivy.com/posts/garage-sem/) | 5600LV | [Pumps and cooling](vacuum.md), [PC](software.md) |
+| [Linux project from Taiwan](software.md#2-linux-connected-to-a-real-jsm-5600) | 5600 | Talking to the real microscope |
+| [JSM-6060 log](https://wiki.recessim.com/view/JEOL_JSM-6060) | 6060 | [Vacuum](vacuum.md), [panel](operation-panel.md), [PC](software.md) |
+| [Channel 163kaven](https://www.youtube.com/watch?v=PUhAYcHy2C4), 2020 to 2022 | 5600LV | A **5600LV column with home-made electronics**. 19 videos: [gun test](https://www.youtube.com/watch?v=WLzJ4bOejYc), [scan coils](https://www.youtube.com/watch?v=wFzHA8I8MCw), [detector](https://www.youtube.com/watch?v=KOc-4NWyIzE), [first picture](https://www.youtube.com/watch?v=PUhAYcHy2C4), [lenses](https://www.youtube.com/watch?v=3hZE3eUjDeE), [lens supply](https://www.youtube.com/watch?v=VugfVdwHwuE), [new detector amplifier](https://www.youtube.com/watch?v=wu3cTJWki3A). Titles and descriptions only were read, no values in them |
+| [21ic article](https://www.21ic.com/article/854170.html), 2020, in Chinese | 5600LV | A column without electronics, given away. Shows its EDS detector |
+| [JSM-T330A of a hackerspace](#jsm-t330a-with-a-new-vacuum-controller) | T330A | Vacuum controller, digital pictures |
+| [JSM-5900LV simulator](https://github.com/nickstergis/sem-simulator) | 5900LV | Magnification × field width = 120.8 mm there |
+| [JSM-5200 saved from the trash](https://hackaday.com/2024/12/13/saving-an-electron-microscope-from-the-trash/) | 5200 | [Causes found](parts-and-drawings.md#another-repaired-jeol) |
+
+### JSM-T330A with a new vacuum controller
+
+[Wiki](https://wiki.fa-fo.de/equipment:jeol-t330a:start) and [design files](https://git.fa-fo.de/fafo/jeol-t330a) of a German hackerspace, last changed 2026-02-14. First-hand. The T330A is ten years older than the 5600 and has other electronics.
+
+| Part | What it does | Of use here? |
+|---|---|---|
+| `succbone` | A small computer with relays **around** the original controller. It switches both pumps, presses the two buttons, watches the diffusion pump with three PT100 sensors, reads a new Pirani gauge (Pfeiffer TPR 280, 0 to 10 V) and tells the old controller "rough vacuum" and "high vacuum" | **The idea, not the design.** It shows that a dead gauge can be replaced by a new one plus two signals. On the 5600 that would be at the comparators for [SET-L and SET-H](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) *[I]* |
+| `obi` | [Open Beam Interface](https://github.com/nanographs/Open-Beam-Interface), makes digital pictures through the external scan input | Only with an [external scan board](accessories-and-detectors.md), which Filipe's microscope does not have |
+| `logs` | Pump-down curves, with a program to record them | The method: record pressure against time at each start. A slow change shows a leak early |
+
+**Do not copy it as a repair for EVAC.** Their controller stands in for safety functions of another machine. On the 5600 the water thermostat acts [without any program](cooling-water.md), and that must stay.
+
+## Other reports from the web
+
+| Source | Machine | What it says | Reliability |
+|---|---|---|---|
+| [Chinese instrument forum](https://bbs.instrument.com.cn/topic/2041198) | 5610 | Breaker tripped at switch-on because the DP heater had burnt. After a home-made heater was fitted: "DP HEATER FAULT", noisy picture, load current 23 to 25 µA where 65 to 75 µA was usual. A reply claims that the heater is a PTC type | Search result text only, the site refuses automatic reading. The PTC claim is **not supported** by the plate marking above |
+| [Paper on faults of a JSM-5600LV](https://faculty.dlut.edu.cn/2001011058/zh_CN/lwcg/740402/content/147026.htm), Dalian University of Technology, 2013 | **5600LV** | Upkeep and common faults. 实验室科学 vol. 16 no. 4, pages 180 to 182 | Abstract only. **The best paper still to get,** for example through a library |
+| [Paper on faults of a JSM-6360](https://search.napstic.cn/literature/periodical/010lhjy-wl202408016), 2024 | 6360 | Filaments burning too early, X and Y motors not turning, circlip of the Z rotation falling off, damaged DP heater | Abstract only |
+| [Paper on a JSM-35C](https://www.sciengine.com/parse/pdf/1006-3757/6588159671824AE192238811224B6C1E.pdf), 2003 | 35C, much older | Stopped 30 minutes after each start. A broken contact in the thermostat of the diffusion pump. Also a slipping pump belt, and a dead transistor in the photomultiplier supply | First-hand, read |
+
+## Machines for sale
+
+As donors of parts. Seen on 2026-12-23. Boards offered singly are on the [parts page](parts-and-drawings.md#boards-offered-for-sale).
+
+| Where | What |
+|---|---|
+| [CAE](https://caeonline.com/buy/jeol/jsm-5600lv) | Several 5600, 5600LV and 5610LV, some from 1998 |
+| [Fabsurplus](https://www.fabsurplus.com) no. 22364 | 5600LV of 2000, "as is" |
+| [SEMTech](https://www.semtechsolutions.com/product/win11-jeol-jsm-5600lv-refurbished-sem/) | Rebuilt 5600LV with their own electronics |
+
+Some adverts say "field emission gun". That is wrong for this model.

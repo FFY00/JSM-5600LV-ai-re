@@ -32,11 +32,6 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Spare part or repair of the backscatter detector | JEOL, BEI, diode, quadrant, with the models | 2026-12-23 | Nothing |
 | Airlock and probe current detector of the 5600 | Option lists, brochures, MP numbers | 2026-12-23 | Only later models |
 | EDAX "Beam Control Interface" 9499.089.08660 | EDAX service site, Internet Archive | 2026-12-23 | The server was down. **Retry** |
-| Joystick RKJXB12D-A or RKJXB120-A | Both spellings, RKJXB, Alps, data book, in English and Japanese | 2026-12-23 | [One dealer lists the number](operation-panel.md#joystick), no data |
-| Lit keys EP330 | The number with switch, LED, Japan | 2026-12-23 | Nothing |
-| H8/330: time from writing a byte to its start | Manuals of the H8/330 and H8/3042, migration guide, errata, forums, MAME | 2026-12-23 | [Not stated anywhere](operation-panel.md#processor-h8330). Needs a measurement |
-| Faults or repairs of the operation panel | Panel, knob, joystick, keyboard with model names 5500 to 6510, in seven languages | 2026-12-23 | Only the [JSM-6060 report](operation-panel.md#a-panel-brought-back-to-life-jsm-6060) |
-| Other programs or adapters for the operation panel | GitHub, Hackaday, EEVblog, `OKB.EXE`, protocol, emulator | 2026-12-23 | Nothing |
 | Firmware JV4.01, boards PP02146 and PP02147, chips B032, B3001 and B30.. | The numbers with Deben, JEOL, stage, GAL, EPROM, in six languages | 2026-12-23 | Nothing. [The sister product's manual exists](motor-stage.md) |
 | Deben's test program in C for the Sprite, protocol of JV4.x | Deben's old sites in the Internet Archive, GitHub, search | 2026-12-23 | Only mentioned, never published |
 | Open replacement for a JEOL or Deben stage controller | Stage, stepper, encoder, SEM, retrofit, GitHub, Hackaday | 2026-12-23 | [Commercial ones only](motor-stage.md#replacement-controllers) |
@@ -58,3 +53,7 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Solenoid SDC841, trap FT1, the "10 kV" solenoid | The numbers, foreline trap 60 W 100 V, JEOL | 2026-12-23 | Nothing |
 | JEOL brochure or LV manual of the JSM-5600LV | Model names, 5610LV, "low vacuum", in six languages. The Internet Archive index was offline | 2026-12-23 | [Relatives only](low-vacuum.md#using-low-vacuum). **Retry the archive** |
 | JEOL patent on the control of the LV needle valve | Needle valve, motor, pressure control, SEM, Japanese terms | 2026-12-23 | [Older LV patents](low-vacuum.md#how-jeol-describes-it) only |
+| Service, installation or parts manual of the JSM-5600 | Models with service manual, installation, parts list, サービスマニュアル, 维修手册, Internet Archive, Scribd | 2026-12-23 | [Only the JSM-T220A/T330A manual is open](jeol-documents.md) |
+| Brochure, JEOL News article or patent about the JSM-5600 itself | JEOL sites in the Internet Archive, patents, university libraries | 2026-12-23 | [Page of the JSM-5610 found](jeol-documents.md#jsm-5600-and-5610). The Archive often failed: **retry** `jeol.com` before 2003 and `jeoleuro.com` |
+| Full text of two Chinese papers on faults of the JSM-5600LV (2013) and JSM-6360 (2024) | Titles, journals, university page | 2026-12-23 | [Abstracts only](owners-and-repairs.md#other-reports-from-the-web). Ask a library |
+| Repair reports on a JSM-5600 in German, French, Spanish, Italian, Russian or Korean | Models with repair, fault, vacuum, forum | 2026-12-23 | Nothing beyond the [mailing list](owners-and-repairs.md) |

@@ -36,7 +36,7 @@ Some values need an answer from the PC:
 
 | Register | Meaning | What the JEOL program does |
 |---|---|---|
-| FB | EVAC button pressed, waiting for permission | Sends `42 01`. **On V1.32 the button does nothing without it** while the PC sends command 02 |
+| FB | EVAC button pressed, waiting for permission | Sends `42 01`. With 5.26 this should not happen after the start, see [if the PC goes silent](#if-the-pc-goes-silent) |
 | 02 = 9 or 0A | Two EVAC messages | Switches the front panel on, `77 E1` |
 | 10 = on | HT is on | Checks the load current after 5 s |
 | 15 | Load current changed, µA = value × 0.78125 | Above 150 µA: HT is switched off |
@@ -91,7 +91,20 @@ This is the PC side, so it is valid for both microscopes.
 
 **It uses status 8 for a full queue, not code 81.** In the test, 27 of 410 start-up messages were lost this way, although they came 40 ms apart. The bus carries about 19 messages per second. *[E: `replay.py --old`; the emulated boards are simplified, so the real rate can differ]*
 
-FIS V1.32 also has a command 02 rule: if the PC sends `77 E0` and then no `02` for about 2.5 s, FIS switches the front panel on again. Software 5.26 sends `02` only at its start. *[F: F1FA3; D]*
+### If the PC goes silent
+
+What FIS does when the PC crashes, is switched off or loses its cable. V3.14 is Filipe's.
+
+| | FIS V3.14 | FIS V1.32 |
+|---|---|---|
+| **HT is on** | **Nothing. HT stays on.** Not one HT message in 20 s *[E 3.14]* | No code found that would switch it off *[I]* |
+| **EVAC button pressed** | Pump-down starts after about 0.5 s. This also works from power-on without a PC *[E 3.14]* | The same *[F: F0BBF]* |
+| **Front panel was off** (`77 E0`) | **Stays off if it was switched off with `FA`,** as 5.26 does. With `C0` it comes back 2.5 to 5 s after the last command 02 *[F 3.14: F3487, F29C7; E 3.14]* | Comes back after about 2.5 s *[F: F1FA3]* |
+
+**"Silent" means: no command 02.** Only `02` counts, reading values with `D0` does not. *[F 3.14: F2743 is the only place that marks the PC as present; F4C5E uses the mark]* Software 5.26 sends `02` only at its start. So on Filipe's microscope:
+
+- FIS starts the pump-down by itself after 0.5 s even while 5.26 is running. The PC is not asked. *[I, from F 3.14 and D]*
+- A program of your own that sends `02` regularly takes over this decision. It must then answer register FB with `42 01`, or **the EVAC button does nothing**.
 
 ## Versions
 
@@ -101,7 +114,7 @@ FIS V1.32 also has a command 02 rule: if the PC sends `77 E0` and then no `02` f
 | `C1`, `CB`, `D1` | Unknown, answered "good" without data | Known | Sent, `CB` and `D1` only for the JSM-5900 family |
 | Queue full | Status 8 | Status 2, code 81 | Repeats after code 81 or 82, not after status 8 |
 | Values | 142 | 152 | Asks for the number |
-| Command 02 | Expected regularly | Known. What it depends on is not checked yet | Only at the start |
+| Command 02 | Expected regularly | Marks the PC as present, see [above](#if-the-pc-goes-silent) | Only at the start |
 | Reading values, pictures, versions, brightness tables | Same | Same commands | Same |
 
 **So 5.26 fits Filipe's V3.14 and not V1.32.** *[F 3.14, E 3.14; E: `replay.py`]* Software for V1.32 must be older than 5.26. Its library sends `C0`. *[I]*
@@ -174,7 +187,8 @@ If the version of EVAC appears, the whole chain works: PC, SCSI, FIS, bus and EV
 3. **Send one message at a time and wait for its register** before the next. Leave at least 60 ms between messages. If FIS answers status 8, or status 2 with code 81, wait and repeat. On V3.14, flag 1 does the waiting for you. Before you repeat after code 82, read the register: the board may have done it.
 4. Send the settings of this microscope at the start. They are in the JEOL settings files, not in the boards. Without them the magnification, bias and focus tables are wrong or empty. Record what the JEOL software sends and copy it.
 5. **Build in the protections that the JEOL program has:** no HT unless register 01 is 4, HT off above 150 µA, HT off at exit, 3 s between lowering the filament and HT off, stage limits.
-6. Answer register FB. On V1.32 you can also leave out command 02, because there the EVAC button works without the PC if no 02 comes for 0.5 s. *[F: F0BBF]* On V3.14 this is not checked yet.
-7. If your program crashes, HT stays as it was. FIS does not switch it off. *[I: no such code was found in V1.32. V3.14 is not checked for this yet, so expect the worst]*
+6. Either send command `02` regularly and answer register FB, or never send it. See [if the PC goes silent](#if-the-pc-goes-silent).
+7. **If your program crashes, HT stays on.** *[E 3.14]* Plan for it, and never leave the microscope alone with HT on.
+8. **Never send the message `1E FF`.** FIS V3.14 then waits until the next PC command and answers that one wrongly. *[F 3.14: F86D4; E 3.14]*
 
 More on the PC side: [what a replacement needs](../../Software/5.26/5-replacing-it.md).

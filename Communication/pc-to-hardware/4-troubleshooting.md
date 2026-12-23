@@ -17,6 +17,8 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 | Program opens, **values are empty or never change** | The board bus stands still | [No values](#no-values) |
 | Some commands work, some do not | One board, or lost commands | [Some commands](#only-some-commands-work) |
 | **Start picture, then nothing after about 2 minutes** | On Filipe's machine probably a stopped board bus: the start then takes minutes, and the window gives up *[I]* | [No values](#no-values) |
+| The PC crashed or lost its cable **while HT was on** | **HT is still on** | [PC crash](#the-pc-crashed-or-lost-the-connection) |
+| EVAC and VENT buttons do nothing after a PC crash | The PC had switched the front panel off | [PC crash](#the-pc-crashed-or-lost-the-connection) |
 | "Disconnected !!" | One read of the values failed or took over 5 s | [Disconnected](#disconnected) |
 | Stored picture is fine, live picture is missing | A different cable | VIDEO 1 on the rear, and the video card. [Live picture](1-links.md#live-picture) |
 | Live picture is fine, stored picture has a wrong stripe or block | A 64 KB block was lost in the transfer. The program does not notice | SCSI cable, terminator |
@@ -79,9 +81,21 @@ Both microscopes: [listen to the bus](../inter-board-bus/5-troubleshooting.md#li
 2. **It changes from start to start:** commands may get lost because the queue in FIS is full. This was seen with V1.32 in the emulator. After a start with wrong magnification, focus or bias, close the program and start it again. *[I]*
 3. **An automatic function ends without effect:** AUTO does not report failure. See [V50-AUTO](../../Boards/CD-electron-optics/V50-AUTO-V1.24/README.md).
 
+## The PC crashed or lost the connection
+
+> **⚠ High voltage stays on.** The FIS board does not switch HT off when the PC is gone. *[E 3.14: HT on, then 20 s without the PC, no HT message]* Whether the HT board does it by itself is not known. **Treat HT as on until you have seen that it is off.** Do not open or touch anything at the gun, the column or the HT parts.
+
+1. Look at the HT lamp on the microscope, if yours has one. A dark lamp alone is not proof.
+2. Restart the PC and the JEOL software. Then switch HT off there and check that it shows off. **Lower the filament, wait 3 s, then HT off,** because of a [known fault of the HT board](../../Boards/BJ-high-voltage/HT-V1.21/README.md#read-this-first-the-filament-can-stay-at-full-heat-after-ht-off).
+3. If the software does not start, switch the microscope off by its normal procedure.
+
+**The pump-down does not need the PC.** After the EVAC button FIS starts it by itself after about 0.5 s. *[E 3.14]*
+
+**EVAC and VENT buttons dead after a crash?** The PC may have switched the front panel off with `77 E0`. FIS V3.14 does not switch it on again when the command came from software 5.26. *[F 3.14, E 3.14]* Something has to send `77 E1`. The start-up commands of 5.26 do not contain it. *[E: start-up list]* Switching the microscope off and on should help, but this was not checked. *[I]*
+
 ## Disconnected
 
-**HT is not switched off by this message.** Look at the HT lamp on the microscope. If HT is on and the software cannot be started again, use the controls on the microscope or switch it off by its normal procedure.
+**HT is not switched off by this message.** Follow [the steps above](#the-pc-crashed-or-lost-the-connection).
 
 Then: SCSI cable and plugs, terminator, supply of the FIS board (Filipe: +5 V at TM1 on NP *[S: 48]*). If it happens when a pump or valve switches, suspect supply or grounding. *[I]*
 

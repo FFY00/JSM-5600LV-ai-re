@@ -25,7 +25,7 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | **F0 `63 80 ...`** | Valve picture of the service tool: opens and closes single valves | **Air into a hot diffusion pump, oil into the column** | Not known. V2.01 does not list it |
 | F0 `65 nn` | Changes the vacuum system type | Wrong pump sequence. Whether EVAC accepts it is not known | Not known |
 | EVAC `77 F1`, `77 F2` | Force a fault, move the airlock step. No JEOL function sends them | Stops the pump-down | |
-| EVAC `77 E0` | Front panel off | EVAC and VENT buttons do nothing | V1.32 switches it on again after 2.5 s without command 02. **V3.14: not checked yet, so do not count on it** |
+| EVAC `77 E0` | Front panel off | EVAC and VENT buttons do nothing | V1.32 switches it on again about 2.5 s after the last command 02. **V3.14 does not, if the message came with `FA`.** See [if the PC goes silent](3-running.md#if-the-pc-goes-silent) |
 | LV `71 01`, `71 06`, `71 16`, `71 42` | Moves the needle valve | Gas into the chamber. `71 01` can move it even in high vacuum | Partly none, see [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#received) |
 | OPTION `73 01` | Moves the probe current detector in | Can hit something under the lens *[I]* | |
 | Stage moves | Drives the stage | **Hits the lens or a detector** | Only `MS.EXE`. See [motor stage](1-links.md#motor-stage) |

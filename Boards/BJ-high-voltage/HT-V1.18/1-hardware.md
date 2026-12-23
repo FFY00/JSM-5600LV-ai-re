@@ -61,11 +61,11 @@ All outputs on P9 are **active low**.
 | Strobe | Latch, DAC | Sets | Test point on BJ |
 |---|---|---|---|
 | P6.0 | U16, U10 | Accelerating voltage | TP1, 0 to 9.96 V |
-| P6.1 | U17, U11 | Filament | TP4, about 0 to 6.6 V |
+| P6.1 | U17, U11 | Filament | TP4, 0 to **−6.63 V**, negative |
 | P6.2 | U18, U12 | Bias, coarse motor | TP6. Actual position on TP5 |
 | P6.3 | U19, U13 | Bias, fine motor | TP3. Actual position on TP2 |
 
-*[S: 16; voltages are C]* TP7 is the load current. The bias motors follow the DAC with an analogue circuit. **The firmware never checks that they arrived.** *[S: 16; F: 2A76, 2AB0]*
+*[S: 16; voltages are C]* **Every test point for every kV, filament and bias setting, and how TP5 and TP2 relate to TP6 and TP3: [expected voltages](../HT-V1.21/5-expected-voltages.md).** They hold for this version too, except the 2002 values, which are from Filipe's machine. TP7 is the load current. The bias motors follow the DAC with an analogue circuit. **The firmware never checks that they arrived.** *[S: 16; F: 2A76, 2AB0]*
 
 The 1000 MΩ feedback resistor and R13 (332 kΩ) on BH give 30 kV at TP1 = 9.96 V in the high range. This confirms the scale independently. *[S: 11, 14; C]*
 

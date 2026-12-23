@@ -24,51 +24,107 @@ The built-in bias tables and the filament percentages are identical. Variables f
 
 Hitachi H8/338, H8/300 core, 19.6608 MHz oscillator, 9.8304 MHz internal. ROM is used from 0000 to 3596. No watchdog.
 
+## Timers
+
+| Timer | Interrupt | Period | Used for | Started, stopped |
+|---|---|---|---|---|
+| Timer 0 | 086C | 25.1 ms, 20 of them = 0.50 s | 2E02, four half seconds of a kV change | By 6000. Stops by itself |
+| Timer 1 | 0A10 | 10.1 ms × 1, 2, 12 or 50 | 2E2A, one filament step | By 2B6C, one step at a time. **HT OFF does not stop it** |
+| Free-running timer | 0BD4 | 5.0 ms | 3414, measuring and supervision | HT ON, HT OFF |
+
+*[F: 1A7E–1AC2, 1BE6, 1DBA, 1E14, 2BD2–2C14]* All three use the same small driver: count, target, repeats (255 = endless) and the routine to call. So with HT off nothing is measured or supervised.
+
 ## Routines
 
-| Address | Purpose |
-|---|---|
-| 01EC | Reset, copies start values 0100–01E9 to RAM |
-| 19E4, 19F0 | Main program, main loop |
-| 1A3A, 1ADE | Port and timer setup, safe start state |
-| 1BBE, 2E02 | kV change, its half-second steps |
-| 1D1A | Range and transformer relays |
-| 1D7A | HT on and off |
-| 1E52, 1F3C, 20A8 | Load a bias table entry, store the bias, interpolate |
-| 2A38, 2A72 | Set bias coarse, fine |
-| 2AAC, 2B0C | BEI or SEI, collector voltage |
-| 2B6C, 2E2A | Filament ramp, one ramp step |
-| 2CAC, 326E | Filament monitor, open filament detection |
-| 33DA, 3348 | Filament test start, end |
-| 2D02 | Write an output latch |
-| 2D3E, 2DC8 | Load current average, clear it |
-| 2EA0 | HT READY check |
-| 2EDA | Handle a received message |
-| 3230 | Send version |
-| 3414 | 5 ms tick: ADC, load current, monitor, DET-ON |
-| 086C, 0A10, 0BD4 | Timer interrupts |
-| 0E4A, 1324, 0F06 | RS485 setup, receive, transmit |
-| 0E04, 1826, 196E | Send one, two, four words |
-| 0278–070D | Arithmetic library |
+Complete: these are all 68 routines of the program. V1.18 has the same ones except 2B0C.
+
+| V1.21 | V1.18 | Purpose |
+|---|---|---|
+| 01EC | 01EA | Reset |
+| 0200, 0260, 026C | 01FE, 025E, 026A | Clear RAM F86C–F910, copy start values 0100–01EB to F780–F86B. V1.18: F86A–F90B, 0100–01E9. 0260 copies, 026C clears |
+| 0278, 02D0, 0306 | 0276, 02CE, 0304 | Whole numbers: multiply, divide with sign, divide |
+| 0346, 0446, 0560 | 0344, 0444, 055E | Floating point: multiply, divide, add |
+| 052E, 053C | 052C, 053A | Floating point: take numbers apart |
+| 0648, 06A4, 06C0, 070E | 0646, 06A2, 06BE, 070C | Floating point: to whole number, from whole number (two entries), compare |
+| 072A | 0728 | Does nothing. Place for early hardware setup |
+| 0730, 08D6, 0A7A | 072E, 08D4, 0A78 | Set up timer 0, timer 1, free-running timer |
+| 076C, 0912, 0AD0 | 076A, 0910, 0ACE | Start or stop each timer, only if it is free |
+| 07F2, 0998, 0B58 | 07F0, 0996, 0B56 | The same without that check. **Never called** |
+| 086C, 0A10, 0BD4 | 086A, 0A0E, 0BD2 | Timer interrupts |
+| 0C3E | 0C3C | Free places in the send queue |
+| 0C8E, 0CC2 | 0C8C, 0CC0 | Is a message waiting, fetch it |
+| 0E04, 1826, 196E | 0E02, 1822, 196A | Send one, two, four words |
+| 0E4A | 0E48 | RS485 setup with the address, 24 |
+| 0EE8 | 0EE6 | Reads one variable and returns. **Never called** |
+| 0F06 | 0F04 | RS485 transmit interrupt |
+| 1324 | 1322 | RS485 receive and error interrupt. This and 0F06 also contain the bus master part for address 20, which never runs with address 24 |
+| 187E | 187A | Put a message in the send queue. See [lost reports](#reports-that-can-be-lost) |
+| 19E4 | 19E0 | Main program and endless loop: message, kV change, filament ramp, HT READY |
+| 1A14, 1A3A, 1ADE | 1A10, 1A36, 1ADA | Setup: calls the next two, ports and timers, safe start state |
+| 1BBE | 1BAC | kV change |
+| 1D1A | 1D08 | Range and transformer relays. In V1.18 the collector too |
+| 1D7A | 1DA2 | HT on and off |
+| 1E52, 1F3C, 20A8 | 1E90, 1F7A, 20E6 | Bias table: load one entry, store the present bias, fill in between |
+| 2A38, 2A72 | 2A76, 2AB0 | Set bias coarse, fine, and report it |
+| 2AAC | 2AEA | BEI or SEI |
+| 2B0C | none | Collector voltage |
+| 2B6C, 2E2A | 2B2A, 2DE8 | Filament ramp, one ramp step |
+| 2CAC | 2C6A | Filament current present or absent |
+| 2D02 | 2CC0 | Write an output latch. See [collision](#collision-in-the-output-routine) |
+| 2D3E, 2DC8 | 2CFC, 2D86 | Load current average of 16, clear it |
+| 2E02 | 2DC0 | Half-second counter of the kV change |
+| 2EA0 | 2E5E | HT READY check |
+| 2EDA | 2E98 | Handle a received message |
+| 3230 | 31A8 | Send version |
+| 326E | 31E6 | Broken filament detection, and the waiting part of the filament test |
+| 33DA, 3348 | 3332, 32C0 | Filament test start, end |
+| 3414 | 336C | 5 ms tick |
 
 ## Variables
+
+Complete. **V1.18 keeps everything from F86C up 2 bytes lower.** It has no F86A, F86B, F90E to F910.
 
 | RAM | Meaning |
 |---|---|
 | F780, F7B5 | Bias tables tungsten: coarse, fine. 53 bytes each |
+| F7EA–F7F9 | Last 16 load current readings |
 | F7FA, F82F | Bias tables LaB6: coarse, fine |
-| F868, F869 | Load current average, last value |
+| F865 | Step of the kV change: 0 waiting, 1 voltage set, 2 filament corrected |
+| F867 | kV change timer started |
+| F868, F869 | Load current average, last value compared |
 | F86A, F86B | Load current waiting to be sent, flag. New in V1.21 |
+| F86C–F872, F874–F87A, F87C–F882 | Drivers of timer 0, timer 1, free-running timer: target, count, repeats, routine |
+| F884–F8A3 | Send queue, 32 bytes |
+| F8A4 | RS485: 1 = waiting with the transmitter off |
+| F8A5, F8A8 | Send queue: read, write position |
+| F8A6, F8A7 | Bytes left, position in the frame being sent. Also used during log-in |
+| F8A9 | RS485: byte count, or log-in state |
+| F8AA–F8C9 | List of the boards on the bus |
+| F8CA, F8F6 | Length of the frame being received (FF = none), bytes still to come |
+| F8CB–F8EA | Receive queue, 32 bytes |
+| F8EB, F8F2, F8F3 | Receive queue: write position, read position, end of the last good frame |
+| F8EE | Next board on the bus |
+| F8EC | Board polled last, only as bus master. Nothing uses it |
+| F8ED | Checksum |
+| F8EF | Own address, 24 |
+| F8F0, F8F1 | RS485 wait counter, state |
+| F8F4 | Attempts |
+| F8F5, F8F7 | Free places for reception, "no room" flag |
 | F8F8 | HT on |
 | F8F9, F8FA | Bias coarse, fine |
+| F8FB | Set to 0 at reset, never used |
+| F8FC | Half seconds since 6000 |
+| F8FD, F8FE | 5 ms counts: measuring (0 to 3F), supervision (every 50) |
 | F8FF | kV code |
 | F900, F901 | Filament setting, setting saved during a test |
-| F902, F903, F904 | Ramp direction (1 up, FF down), present output, target |
+| F902, F903, F904 | Ramp direction (1 up, FF down, 0 none), present output, target |
 | F905, F906, F907 | DET-ON set, LV mode, filament current present |
 | F908, F909, F90D | kV change, ramp, ramp timer busy |
 | F90A | 1 = LaB6 |
-| F90B, F90C, F90E | Monitor count, filament test state, test code |
-| F90F | Last 4Fxx value |
+| F90B | Quarter seconds without filament current. During a test also negative, with current |
+| F90C | Filament test: 0 none, 1 heating and checking, 2 returning |
+| F90E | Test code, 80, 90, A0 or B0. New in V1.21 |
+| F90F | Last 4Fxx value. New in V1.21 |
 | F910 | Low collector voltage chosen. New in V1.21 |
 
 ## kV codes
@@ -126,7 +182,63 @@ Code 0 to 26 = 30 to 4 kV: kV = 30 − code. Code 27 to 52 = 3.0 to 0.5 kV: kV =
 
 After an upward ramp the result is 1, which is harmless. The one miss in 100 tries came when no step was pending.
 
-A fix would be to check F8F8 at the start of 2E2A, or to clear F902 in 1D7A. **Not tried.**
+## A correction for the filament fault, on paper
+
+> **⚠ For study only. Not on any chip, and no file with it exists.** The chip is one-time programmable (HD6473388CP10), so a change needs a new chip. The advice stays: [wait 3 seconds](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off).
+
+HT OFF calls the output routine to clear the filament latch. The correction sends this call through 18 new bytes in unused ROM, which first stop the ramp:
+
+| Version | Changed | From | To | New code at |
+|---|---|---|---|---|
+| V1.21 | 1E02–1E03 | `2D 02` | `35 A0` | 35A0: `6D F5 FD 00 6A 8D F9 02 6A 8D F9 03 6D 75 5A 00 2D 02` |
+| V1.18 | 1E40–1E41 | `2C C0` | `34 B0` | 34B0: `6D F5 FD 00 6A 8D F9 00 6A 8D F9 01 6D 75 5A 00 2C C0` |
+
+It saves R5, sets direction (F902) and output (F903) to 0 in this order, restores R5 and goes on to the output routine. A step that comes later then writes 0. The program has no checksum of its own, so nothing else has to change. *[F: 01EC–0200, 19E4]*
+
+| Test, 100 moments each, same result in V1.18 | Original | Corrected |
+|---|---|---|
+| HT OFF while the filament goes down | 255 in 99 (V1.18: 97) | **0 in all** |
+| HT OFF while it goes up | 1 in 95 (V1.18: 98) | **0 in all** |
+| Highest output at the next HT ON, setting 200 | 252 | 200 |
+
+The other scenarios gave the same timelines, except those that contain this fault or HT OFF during a ramp. In V1.18 one line of one more scenario moved by 1 ms. *[E: `--patch`]*
+
+**Order matters.** Clearing only F902, or clearing it after F903, leaves a gap in which a step can still set F903 to 255. The correction does not touch the other faults below. A stuck transistor, or a stopped processor, would still leave the filament on. *[F, S]*
+
+## Other faults in detail
+
+All are in both versions. None has been seen on a microscope.
+
+### Second kV command ignored for half a second
+
+Step F865 goes to 1 when the voltage is written, 1.5 s after 6000. A 6000 that arrives before the end at 2.0 s changes nothing, because the change counts as running. But 00xx has already replaced the kV code. So the bias (1CB4–1CF0) and the filament percentage follow the **new** kV, while voltage and range relays stay at the **old** one, and no 80xx is sent. It stays like this until the next 6000. *[F: 1BD4, 1C6C–1CFE, 2F18; E: `--kvsweep`, `kv_overlap`, `kv_broken_range`]*
+
+### Filament test that never ends
+
+| State | How it gets stuck | Code |
+|---|---|---|
+| F90C = 1 | The test starts while the output is still 128 or more, but on its way to less. The test then does not heat to 160, and below 128 it only waits | 33EE, 32CC |
+| F90C = 2 | HT goes off while the filament returns from 160. HT OFF clears count F90B, and with 0 neither "good" nor "broken" is chosen | 1E26, 337E–3396 |
+
+While F90C is not 0, 01xx is ignored (2F26) and a broken filament is not reported (3280). Only a new 61xx or a reset ends it. HT OFF and ON do not. *[E: `test_lowered`, `test_stuck2`]*
+
+A second 61xx during a test saves 160 as the "old" setting, so the filament stays at 160. *[F: 306C; E: `test_twice`]* With HT off, 61xx makes the board send 81A0 without end until HT ON or HT OFF. *[F: 2C58–2C9A, 3400; E: `test_off`]* The PC sends neither. *[D: SEM32 10002EBC–10002F3F]*
+
+### Collision in the output routine
+
+2D02 puts the value on P4 and then raises the strobe. A filament step (interrupt) between the two leaves the filament value on P4, and the strobe then stores that in the wrong latch. In the test 5 kV became 18 kV, with 5 kV reported. *[F: 2D20–2D2C; E: `--race`]*
+
+It needs a filament ramp during the write, and an interrupt within about 2 µs of every 10 ms. That is about **once in 5000** kV changes made while the filament is moving. *[C]* The bias latches can be hit too. The next kV change corrects it.
+
+### Reports that can be lost
+
+- 187E drops a new report if the send queue is full, and also if fewer than 3 bytes are free for **reception**. No caller checks the result, except for the load current. *[F: 18C2, 18D6]*
+- Interrupts and the main program write to the same queue without protection, so two reports at the same moment could overwrite each other. *[F: 18DE–194E; I]*
+- **61FF is sent only once,** at the 6th check. If it is lost, it does not come again. *[F: 3296–32AE; E: `broken_128`]*
+
+### Values that are not checked
+
+A kV code above 52 gives a wrong voltage in the low range, and a bias entry with an index above 52 writes to other variables. *[F: 2F18, 1E8E; E: `kv_bad`, `bias_index`]* The PC library sends neither. It matters only for your own programs.
 
 ## What the PC program does
 
@@ -162,4 +274,10 @@ python3 -B ht_v121.py --sweep
 python3 -B ../../HT-V1.18/tools/ht_sim.py --rom ../../../../Firmware/FFY00/BJ/HT-BJ-U21-V1.21-PS00010.bin
 ```
 
-All output is in [listings/emulator-timelines.txt](listings/emulator-timelines.txt). The load current and the setting where the filament starts to conduct are invented.
+```bash
+python3 -B ht_extra.py
+```
+
+`ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--fuzz`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
+
+The rest is in [listings/emulator-timelines.txt](listings/emulator-timelines.txt). The load current and the setting where the filament starts to conduct are invented.

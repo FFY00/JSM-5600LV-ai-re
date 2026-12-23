@@ -29,6 +29,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 **To notice it:**
 
 - LD3 "FIL MONI" on BJ stays lit with HT off. Look only if it can be seen without removing a protective cover. *[S, I]*
+- TP4 on BJ shows −6.63 V instead of 0 V. *[S: 16; C]*
 - At the next HT ON, the filament starts too hot and settles over about 2 s. *[E: `clear_on_off`]*
 - The PC program shows nothing. The board even reports 6100, "no filament current". *[E]*
 
@@ -44,6 +45,28 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 | A second HT OFF message, 1 s after the first | **Yes**, in 100 of 100 tries *[E: `off_repeat`, `--sweep`]* But the PC does not send it: it repeats HT OFF only if no report comes within 1 s, and this board reports at once *[D; E]* |
 
 **Before opening the gun, if you suspect it:** if HT READY is already gone, HT ON does not work. Switch the machine off so that the filament goes out. A filament at full heat in air will probably burn out at once. *[I]*
+
+## Quick finder
+
+Voltages are against ground on BJ, for the settings shown on the PC. Full tables: [expected voltages](5-expected-voltages.md). *[I] for the suspected parts, unless the section says more.*
+
+| Symptom | Likely cause | Measure or check next | Expected | If not, suspect |
+|---|---|---|---|---|
+| HT ON does nothing | No HT READY | LD2 | On | EVAC, cable BJ1, FH2 |
+| | Command not received | 4004 on the bus | Within 0.1 s | +5 V, BJ12/BJ13, reset line, U21, U27 |
+| HT on, no beam, load current 0 | Filament cold or broken | LD3, then TP4 | On, −0.026 V × output | TP4 right and LD3 dark: filament, its contacts, BH. TP4 wrong: U17, U11, U4, U5 |
+| Beam at one kV range only | Range relay | TP1 | As in the table, the same at 3 and 30 kV | TP1 right: P9.3, RY5 on BH. TP1 wrong: U16, U10, U9 |
+| Wrong only at 0.9 kV and below | Series/parallel relays | TP1 at 0.9 kV | 3.01 V | TP1 right: P9.2, RY1, RY2 on BH |
+| **PC shows one kV, picture looks like another** | [Two quick kV choices](2-operation.md#changing-the-kv-messages-00xx-then-6000), or [a rare collision](4-firmware.md#collision-in-the-output-routine) | Choose the kV again, wait 3 s, TP1 | As in the table | TP1 still wrong: U16, U10 |
+| Every kV wrong by the same factor | Reference | TP1 at 30 kV, TP4 with a known setting | 9.96 V, table | Both off: U9 (REF01). Only TP1: U10, U5 |
+| Dark or unstable picture, short filament life | Bias | TP6, TP3 | [Values of this machine](5-expected-voltages.md#bias) | Built-in values: the PC table did not arrive. Otherwise U18, U19, U12, U13, D19 |
+| | Bias motor | TP5, TP2 after a kV change | Move, then stand still | U1, U3, motor or position resistor in the tank |
+| Load current wrong | Measuring circuit | TP7 with HT off | About 0.4 V | 0 V: U2, −15 V, R22 |
+| | Converter | TP7 with HT on | 0.38 V + 0.050 V per µA shown | U14, P2.5 |
+| "FILAMENT ABNORMAL." | Emission above 150 µA | TP7, TP6, TP3 | Below 7.9 V, bias as above | Wehnelt, centring, leakage |
+| **Filament slider has no effect** | [Stuck filament test](#filament-setting-is-ignored) | 81xx on the bus after moving it | Within 0.1 s | None: reset. No part is broken |
+| No picture, no message, load current 0 at low kV | [Broken filament not reported](#a-broken-filament-is-not-reported) | LD3 | On | Filament |
+| LD3 lit with HT off | [Filament fault](#filament-stays-at-maximum-after-ht-off) | TP4 | 0 V | −6.63 V: the firmware fault. 0 V: monitor circuit |
 
 ## First look
 
@@ -75,7 +98,7 @@ Source marks are explained in the [README](README.md#how-far-to-trust-each-state
 
 The load current was above 150 µA and the PC switched HT off. *[D]* Causes in the manual include a filament that is off centre or has a whisker, and a dirty or freshly cleaned Wehnelt. *[M: 198]* Also possible: *[I]*
 
-- Wrong bias. On BJ, TP5 should follow TP6, and TP2 should follow TP3.
+- Wrong bias. On BJ, TP5 should move with TP6, and TP2 with TP3. [They are not equal](5-expected-voltages.md#at-a-glance).
 - Bias tables back at their built-in values after a reset.
 - Leakage or discharge in the gun or cable, which also makes the value jump.
 
@@ -86,11 +109,36 @@ The board sent 61FF. **HT is still on, so switch it off yourself.** *[E: `open_f
 1. Most likely the filament is broken. Replace it as in the manual, after the Wehnelt has cooled.
 2. If the filament is good, suspect its contacts, the HT cable or the monitor circuit. All of these need high voltage precautions.
 
-A filament that breaks at a low setting (output below 128) gives only 6100 and no message on screen. *[F: 3286; the screen part is I]*
+### A broken filament is not reported
+
+The board reports it only if the filament **output** is 128 or more. Below 15 kV the output is less than the setting. *[F: 3286, 3562; E: `broken_128`]*
+
+| kV | 15 and up | 10 to 14 | 8 to 9 | 7 | 5 to 6 | 4 | 2.1 to 3 | 2 and below |
+|---|---|---|---|---|---|---|---|---|
+| Lowest setting that gives a message | 128 | 131 | 134 | 135 | 137 | 141 | 144 | 148 |
+
+**In February 2002 this machine worked at 3 kV with setting 128.** At that setting a broken filament gives no "FILAMENT BURNT OUT.", only a dark picture and load current near 0. *[[2002 values](../../../sem-ffy00-adjustment-2002.md); E: `broken_128`; the picture is I]*
+
+**To check:** look at LD3, or start the gun alignment. It heats the filament to 160 first, which is enough at every kV. *[F: 33FA; E: `test_kv`, `tests`]* The board also stays silent while [a filament test is stuck](#filament-setting-is-ignored).
 
 ### Filament setting is ignored
 
-HT went off during a filament test. Switch HT on and wait about 5 s for the test to finish. A reset also clears it. *[E: `test_cut`]*
+A filament test, the first step of every gun alignment, did not finish. While it is pending the board ignores the slider **and does not report a broken filament**. *[F: 2F26, 3280]*
+
+| What happened | Does it end by itself? |
+|---|---|
+| HT went off while the filament was heating up to 160 | Yes, about 5 s after the next HT ON *[E: `test_cut`]* |
+| HT went off while the filament was returning to a setting that gives an output below 160, about 1 s | **No** *[E: `test_stuck2`]* |
+| The slider was moved from above 128 to below, and gun alignment was started before the filament got there | **No** *[E: `test_lowered`]* |
+
+In the last two cases the gun alignment never starts, and the PC keeps waiting for it. HT OFF and ON do not help.
+
+1. Switch HT off and wait 3 s.
+2. Close the PC software and start it again, so that it forgets the running alignment. *[I]*
+3. Switch HT on and run the gun alignment once. A new test clears the old one. *[E]*
+4. If that fails, turn the key switch to START, then [restart the PC software](2-operation.md#if-only-this-board-restarts). *[F: 1B52]*
+
+**To avoid it:** wait 3 s after moving the slider before a gun alignment, and do not switch HT off during one.
 
 ### Poor secondary electron image at 8 kV and below
 
@@ -119,10 +167,10 @@ The tables are in RAM and return to built-in values at every reset. The PC has t
 | P8.0 stuck high | HT ON is ignored | LD2 on, no 4004 |
 | Filament monitor stuck "current" | A broken filament is never reported | LD3 lit with HT off, TP4 at 0 V |
 | Filament latch wrong or stuck | Filament heated or cold whatever is set | TP4 does not follow the setting |
-| Filament monitor stuck "no current" | False 61FF at 128 and above | LD3 dark with an image |
+| Filament monitor stuck "no current" | False 61FF at output 128 and above | LD3 dark with an image |
 | RS485 lost | HT stays as it is. No overcurrent protection | No answers |
 | Processor hangs | HT and filament stay as they are. No watchdog is used. HT READY removes HT but not the filament | No answers |
-| Bias motor or position sensor | Wrong bias, never reported | TP5/TP6 or TP2/TP3 differ |
+| Bias motor or position sensor | Wrong bias, never reported | TP5 does not move with TP6, or TP2 with TP3 |
 | ADC U14 | Wrong load current, so the PC limit may not work | TP7 and display differ |
 
 These follow from the code and the schematic. Only those with an E mark above were run. *[F, S, I]*

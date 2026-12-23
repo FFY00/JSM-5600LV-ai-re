@@ -26,7 +26,8 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 | [1-hardware.md](1-hardware.md) | Processor pins and what they drive, interlock, LEDs, test points |
 | [2-operation.md](2-operation.md) | HT on and off, kV, filament, bias, load current |
 | [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, failure modes, safe checks |
-| [4-firmware.md](4-firmware.md) | Messages, routines, variables, **differences from V1.18** |
+| [4-firmware.md](4-firmware.md) | Every message, timer, routine and variable, all known faults, a correction on paper, **differences from V1.18** |
+| [5-expected-voltages.md](5-expected-voltages.md) | **What every test point should show** at each kV, filament and bias setting, with this machine's 2002 values |
 | [listings/](listings/) | Disassembly, pseudo-C, emulator timelines |
 | [tools/](tools/) | Extra emulator scenarios for this version |
 
@@ -57,6 +58,10 @@ Links to the dumps and notes on this list are in [compatibility.md](../../../com
 8. **After a reset the board is set to 30 kV**, so HT ON without a kV command first gives 30 kV. *[F: 1B62–1B6C; E: `on_no_kv`]* The PC sends the kV at every start of its software, before HT can be switched on. *[D: SEM32 1002F569, 1001012B]* **But if this board restarts while the PC software keeps running, the next HT ON gives 30 kV.** The board does not report the restart or the new kV. *[E: `restart`]* That the PC does not send it again is *[I]*. [What to do](2-operation.md#if-only-this-board-restarts)
 9. **V1.21 needs PC software that controls the collector voltage.** V1.18 lowered it by itself at 8 kV and below. V1.21 waits for a message. Version 5.26 has that function. *[F: 2B0C; E: `collector`; D: `sem_SetCollectorMode`]*
 10. **With a LaB6 filament, stored bias is interpolated wrongly** toward the next higher kV point. *[F: 28AE, 28E2; E: `store`]*
+11. **A broken filament is reported only at higher settings,** 144 and up at 3 kV. This machine ran at 128 there in 2002, so it would have got no message. *[F: 3286, 3562; E: `broken_128`]* [Table](3-troubleshooting.md#a-broken-filament-is-not-reported)
+12. **A filament test can hang for good.** Then the filament slider does nothing, gun alignment never starts and a broken filament is not reported. *[F: 32CC, 337E–3396; E: `test_lowered`, `test_stuck2`]* [How to clear it](3-troubleshooting.md#filament-setting-is-ignored)
+13. **Two kV choices within 2 s can leave the old voltage with the new bias.** On this machine the PC corrects it within 3 s. *[F: 1C6C–1CFE; E: `--kvsweep`, `pc_kv`]* [Details](2-operation.md#changing-the-kv-messages-00xx-then-6000)
+14. **Very rarely, about once in 5000 kV changes made while the filament is moving, a wrong voltage can be set.** *[F: 2D20–2D2C; E: `--race`; the rate is C]* [Details](4-firmware.md#collision-in-the-output-routine)
 
 ## How far to trust each statement
 
@@ -89,5 +94,6 @@ None of these needs a measurement on a high voltage point.
 - **Disassembly:** all 4,810 instructions agree with rizin's H8/300 disassembler.
 - **Comparison with V1.18:** every instruction of both programs was compared after correcting for moved addresses. The result agrees with the separate V1.18 study.
 - **Behaviour:** the 24 scenarios of V1.18 and 8 new ones were run on this dump, and later 5 more about a silent PC or bus and 2 about a repeated HT OFF and a restart, through the real RS485 protocol. None hit an unknown instruction.
+- **Unusual orders and failures:** 19 more scenarios, 60 moments for a second kV command, interrupts placed inside the output routine, and 400 random series of 40 commands. Every deviation belonged to a fault listed here. *[E: `ht_extra.py`]*
 - **Reset line:** followed on sheets 1, 6, 10, 15, 21, 44, 49 and 57.
 - **Filament supply:** the path from the output latch to the filament transformer was followed on sheets 11, 13, 14 and 16, and its +39 V supply on sheets 7 and 17.

@@ -57,6 +57,11 @@ All four outputs go off and the filament latch is set to 0. The board sends 4002
 
 *[F: 1BBE, 2E02; E: `kv_on`]* HT stays on during the change.
 
+**Wait 3 s between two kV choices.** A second one that arrives 1.5 to 2.0 s after the first is ignored for the voltage, but its bias is used. *[F: 1C6C–1CFE; E: `--kvsweep`]* [Details](4-firmware.md#second-kv-command-ignored-for-half-a-second)
+
+- **On this machine the PC repairs it by itself.** The board reports 80xx only after 1.5 s, but FIS V3.14 waits just 1 s. So the PC library sends **every kV choice twice,** 1.1 s apart. If you choose two kV values quickly, the second lands in the blind half second, no report comes, and the repeat sets it correctly. The wrong combination lasted 2.6 s in the test. *[D: 1001012B, 10021AEE; E: `pc_kv`. The PC and FIS side was imitated from their documents]*
+- FIS V1.32 never repeats. There the old voltage stays, with the bias of the new one, until the next kV choice. *[E: `pc_kv_old`]*
+
 ## Filament (message 01xx)
 
 The setting (0 to 255) is multiplied by a percentage that depends on the kV: *[F: table 3562, 2B8C–2BA8]*
@@ -74,7 +79,7 @@ A tungsten filament moves 1 count per 10 ms in both directions. LaB6 heats much 
 
 ## Filament monitor
 
-Every 0.25 s with HT on, the board checks for filament current. It sends 6101 when current appears and 6100 when it disappears. **61FF means no current for about 1.5 s while the filament output is 128 or more.** HT stays on. *[F: 2CAC, 3282–32A2; E: `open_fil`]*
+Every 0.25 s with HT on, the board checks for filament current. It sends 6101 when current appears and 6100 when it disappears. **61FF means no current for about 1.5 s while the filament output is 128 or more.** It is sent once. HT stays on. The output is [smaller than the setting](5-expected-voltages.md#by-kv) below 15 kV: at 3 kV it takes a setting of 144. *[F: 2CAC, 3282–32A2; E: `open_fil`]*
 
 With HT off nothing is checked, so the board does not notice a filament that is still heated.
 
@@ -89,7 +94,7 @@ If the filament is below 128, the board heats it to 160, checks for current, and
 | 61A0 | 41A1 | 61FF | `sem_StartAFS` (automatic filament saturation *[I]*) |
 | 61B0 | 41B1 | 61FF | `sem_StartAGA` (automatic gun alignment *[I]*) |
 
-New filament settings are ignored during the test. If HT goes off in the middle, the test stays pending and finishes only after the next HT ON. *[F: 2F22; E: `test_cut`]*
+New filament settings are ignored during the test. If HT goes off while it heats, the test stays pending and finishes after the next HT ON. *[F: 2F22; E: `test_cut`]* In two other cases [it never finishes](3-troubleshooting.md#filament-setting-is-ignored).
 
 ## Collector voltage (message 69xx)
 

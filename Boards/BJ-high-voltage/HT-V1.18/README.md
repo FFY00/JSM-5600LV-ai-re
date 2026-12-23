@@ -50,6 +50,7 @@ V1.21 differs, so do not assume that everything here holds for it. A short compa
 7. **After a reset the board is set to 30 kV.** HT ON without a kV command first would give 30 kV. *[F: 1B50, 1B5A; E: `on_no_kv`]* PC software 5.26 sends the kV [at every start](../../../Communication/pc-to-hardware/3-running.md#start-up-of-pc-software-526), before the HT button can be used. *[D: SEM32 1002F569, 1001012B]* **If only this board restarts while the PC runs, the next HT ON gives 30 kV.** Only a 00xx message changes the kV code *[F]*, and nothing was found in the PC that sends it again *[I]*. Close the PC software and start it again before HT ON. [Details, tested on V1.21](../HT-V1.21/2-operation.md#if-only-this-board-restarts)
 8. **Bias settings are kept in RAM only** and return to defaults at every reset. The PC reloads them from its own file. *[F: 0100–01E9]*
 9. **Firmware fault: LaB6 bias interpolation is wrong between the stored point and the next higher kV point.** It mixes in the tungsten table. It matters only with a LaB6 filament. *[F: 28EC, 2920; E: `store`]*
+10. **More firmware faults, the same as in V1.21:** two quick kV choices can leave the old voltage until the next choice, a filament test can hang for good, and a broken filament is reported only at higher settings. *[E: `ht_extra.py --old`]* [List](../HT-V1.21/README.md#key-findings), numbers 11 to 14
 
 ## How far to trust each statement
 
@@ -74,9 +75,9 @@ None of these need a measurement on a high voltage point.
 |---|---|
 | Does the filament really stay heated after the fault? | See whether LD3 on BJ stays lit after HT OFF, if it is visible without removing a cover. **Do not provoke the fault with a filament you want to keep** |
 | Does the PC software of this machine also send the kV before the first HT ON? 5.26 does, but it does not fit this machine's FIS V1.32 | Record the bus from power-on to the first HT ON |
-| What are normal values for TP1 to TP7 on BJ? | Record them on a healthy machine at a few kV settings, on the BJ board only |
+| Are the [calculated values for TP1 to TP7](../HT-V1.21/5-expected-voltages.md) right? | Record them on a healthy machine at a few kV settings, on the BJ board only |
 | Does the filament monitor work at low filament settings? | Note the setting at which LD3 lights |
-| Do the bias motors reach their position in the 2 s a kV change takes? | Compare TP5 with TP6, and TP2 with TP3, on BJ after a kV change |
+| Do the bias motors reach their position in the 2 s a kV change takes? | On BJ, watch whether TP5 and TP2 still move 2 s after a kV change |
 
 ## How this was checked
 

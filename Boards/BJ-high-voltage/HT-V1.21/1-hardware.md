@@ -107,10 +107,12 @@ Relays RY10 and RY9 choose what BH8 delivers to the detector collector: *[S: 13,
 
 ## Test points that matter most
 
+All test points at every kV, filament and bias setting: [expected voltages](5-expected-voltages.md).
+
 | Point | Expected |
 |---|---|
 | TP1 | Requested accelerating voltage. 9.96 V at 30 kV and at 3 kV. Present with HT off |
-| TP4 | Filament setting. 0 V with HT off, about 6.6 V at 255 |
-| TP7 | Load current |
+| TP4 | Filament output. 0 V with HT off, **−6.63 V** at 255. The voltage is negative |
+| TP7 | Load current. About 0.4 V at zero, 7.9 V at 150 µA |
 
 *[S: 16, 17; C]*

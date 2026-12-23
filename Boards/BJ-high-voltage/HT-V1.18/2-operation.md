@@ -44,6 +44,8 @@ The accelerating voltage DAC and the bias are not changed.
 
 HT stays on all the time. During the first 1.5 s the old voltage is still present.
 
+**Wait 3 s between two kV choices.** If the second arrives 1.5 to 2.0 s after the first, the old voltage stays and only the bias of the new kV is used, until the next kV choice. No 80xx is sent. *[F: 1C5A–1CF0; E: `--kvsweep`, `pc_kv_old`]* With FIS V1.32, as on this machine, nothing repeats the command. [Details](../HT-V1.21/4-firmware.md#second-kv-command-ignored-for-half-a-second)
+
 Relays by kV: *[F: 1D08]*
 
 | kV | Range | Transformer | Collector (HT on) |
@@ -81,11 +83,11 @@ LaB6 mode is chosen by 7704, tungsten by 7702. The mode returns to tungsten at r
 Every 0.25 s with HT on, the board checks for filament current: *[F: 344A–3456, 2C6A, 31E6]*
 
 - 6101 when current appears, 6100 when it disappears.
-- **61FF once, if there is no current for 1.5 s while the filament DAC is 128 or more.** HT stays on. Below 128 a broken filament gives only 6100.
+- **61FF once, if there is no current for 1.5 s while the filament DAC is 128 or more.** HT stays on. Below 128 a broken filament gives only 6100. The DAC value is smaller than the setting below 15 kV: at 3 kV it takes [a setting of 144](../HT-V1.21/3-troubleshooting.md#a-broken-filament-is-not-reported).
 
 **Filament test (6180).** The board heats the filament to 160 if it is below 128, waits for the monitor, returns to the old setting, and answers 4101 (good) or 61FF (open). It took 3.8 s from a setting of 50. *[F: 3332, 31E6, 32C0; E: `test_ok`, `test_open`]* The PC function that sends it is called `sem_StartAGC`, so it is part of automatic gun control. *[D]*
 
-If HT is switched off during the test, the test stays pending. New filament settings are then ignored, and the test finishes only after the next HT ON. *[F: 2EE4; E: `test_cut`]*
+If HT is switched off while the filament heats up, the test stays pending. New filament settings are then ignored, and the test finishes only after the next HT ON. In two other cases [it never finishes](3-troubleshooting.md#filament-setting-is-ignored). *[F: 2EE4; E: `test_cut`]*
 
 ## Bias
 

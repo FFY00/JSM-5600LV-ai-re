@@ -39,6 +39,8 @@ It can happen when HT goes off for any reason, including a vacuum trip or VENT, 
 
 **Before opening the gun, if you suspect it, switch the machine off.** Without HT READY, HT ON does not work, so it cannot clear the fault. A filament at full heat in air will probably burn out at once. *[I]*
 
+**A table with symptom, next measurement, expected value and suspected part** is on the [V1.21 page](../HT-V1.21/3-troubleshooting.md#quick-finder). It fits this version too, except for the collector voltage.
+
 ## First look
 
 1. **BJ LEDs LD1, LD4, LD5, LD6, LD7** should all be on. One dark means a missing supply.
@@ -86,7 +88,7 @@ The limit is 150 µA. *[M]* The board does not switch off. PC program 5.26 does,
 
 Causes in the manual: whisker on the filament, filament off centre, dirty Wehnelt, or a Wehnelt that was just cleaned. *[M: 3-117]* Other possible causes: *[I]*
 
-- Bias resistor or motor not at its position. On BJ, TP5 should follow TP6, and TP2 should follow TP3.
+- Bias resistor or motor not at its position. On BJ, TP5 should move with TP6, and TP2 with TP3. [They are not equal](../HT-V1.21/5-expected-voltages.md#at-a-glance).
 - Bias tables back at their defaults after a reset, or LaB6 values in use with a tungsten filament.
 - Leakage or discharge in the gun or cable. This also makes the value jump.
 
@@ -96,9 +98,13 @@ Compare TP7 on BJ with the display. If TP7 moves and the display does not, suspe
 
 ### Filament setting is ignored
 
-HT was switched off during a filament test. Switch HT on and wait about 5 seconds for the test to finish. *[E: `test_cut`]* A board reset also clears it.
+A filament test, the first step of gun alignment, did not finish. If HT went off while the filament was heating up, switch HT on and wait about 5 seconds. *[E: `test_cut`]*
+
+**It never ends** if HT went off while the filament was going back to its setting, or if the test was started while the filament was still going down from 128 or more to less. Meanwhile a broken filament is not reported either. A new filament test or a board reset clears it. *[F: 3244, 32F6–330E, 31F8; E: `test_stuck2`, `test_lowered`]* [Steps](../HT-V1.21/3-troubleshooting.md#filament-setting-is-ignored)
 
 ### Wrong kV or unstable image after a kV change
+
+First choose the kV again and wait 3 s. [Two quick kV choices](2-operation.md#changing-the-kv-messages-00xx-then-6000) can leave the old voltage.
 
 1. Wait 2 s. The bias changes last.
 2. Compare TP1 on BJ with the [table](1-hardware.md#dacs). If it is right, the firmware and DAC are right. The fault is after them, on the high voltage side.
@@ -143,7 +149,7 @@ How to read the bus is described in the [EVAC documents](../../FH-vacuum/EVAC-V2
 | Filament monitor stuck "no current" | False 61FF at setting 128 and above | LD3 dark with an image |
 | RS485 lost | HT stays as it is | No answers |
 | Processor hangs | HT and filament stay as they are. No watchdog is used. Losing HT READY removes HT, **but not the filament** | No answers |
-| Bias motor or position sensor | Wrong bias, never reported | TP5/TP6 or TP2/TP3 differ |
+| Bias motor or position sensor | Wrong bias, never reported | TP5 does not move with TP6, or TP2 with TP3 |
 | ADC U14 | Wrong load current, so the PC limit may not work | TP7 and display differ |
 
 The effects follow from the code and the schematic. Only those marked E above were run in the emulator. *[F, S, I]*

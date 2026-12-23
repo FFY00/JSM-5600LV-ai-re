@@ -8,7 +8,7 @@ What the firmware does, in order. Source marks are explained in the [README](REA
 
 HT, ACC, detector and PMT off, filament 0, SEI, kV setting 30 kV, both bias DACs 9A. *[F: 1ADA–1B96]* The board then waits for its turn on the RS485 bus.
 
-**A reset during operation switches HT off.** The outputs return to the off state, and the board does not remember that HT was on. *[F: 1AFC–1B1A, 1B2C]*
+**A reset during operation switches HT off.** The outputs return to the off state, and the board does not remember that HT was on. *[F: 1AFC–1B1A, 1B2C]* The filament output is set to 0 too, when the program starts again. *[F: 1B7C–1B82]* Only the key switch in START, or power, [resets the board](../HT-V1.21/1-hardware.md#what-can-reset-this-board). **Restarting the PC does not.**
 
 ## HT on (message 4001)
 
@@ -98,7 +98,7 @@ Two motors turn the bias resistors, coarse and fine. The board holds one table e
 
 ## Load current
 
-Measured every 20 ms, averaged over 16 samples and sent as 62xx every 0.32 s if it changed by more than 2 counts. *[F: 3396–3420]* The PC multiplies the count by 0.78 µA. *[D]* From the schematic I calculate 0.76 to 0.80 µA. *[C]*
+Measured every 20 ms, averaged over 16 samples and sent as 62xx every 0.32 s if it changed by more than 2 counts. *[F: 3396–3420]* The PC program (version 5.26) multiplies the count by exactly 0.78125 µA, which is 200 µA for 256 counts. *[D: SEMMGR32 404FD9, constant at 4154A0]* From the schematic I calculate 0.76 to 0.80 µA, so the two agree. *[C]*
 
 | LC | Count (hex) |
 |---|---|

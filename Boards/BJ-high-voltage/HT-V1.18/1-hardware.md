@@ -108,7 +108,9 @@ TP1 shows the **requested** voltage. It is there with HT off, and it does not pr
 | BJ10 | +5 V in |
 | BJ11 | PMT-ON |
 | BJ12, BJ13 | RS485. R10, 150 Ω, terminates BJ13 |
-| BJ14, BJ15 | Reset |
+| BJ14, BJ15 | Reset, wired in parallel. From EOS (CD14), and on to the LV board if fitted |
+
+**Only the key switch in the START position, and switching the power on, can reset this board.** Restarting the PC or FIS, or stopping the RS485 bus, does not. *[S: 1, 6, 10, 15, 21, 57]* The boards have only an optocoupler input on the reset line, so they cannot send a reset. For the FIS board of this machine that comes from [its parts in the photo](../../NM-image-processor/FIS-V1.32/1-hardware.md), because the drawing shows a later FIS board. *[P, I]* The path step by step is on the [V1.21 page](../HT-V1.21/1-hardware.md#what-can-reset-this-board).
 
 *[S: 15–17]* Ground points are G1 to G3 and TM1 to TM3.
 

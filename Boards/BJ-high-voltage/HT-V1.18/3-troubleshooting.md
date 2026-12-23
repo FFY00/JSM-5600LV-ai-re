@@ -30,7 +30,8 @@ It can happen when HT goes off for any reason, including a vacuum trip or VENT, 
 
 | Action | Works? |
 |---|---|
-| Switch the machine off, or reset the board | **Yes** *[F: 1B7C–1B82]* |
+| Switch the machine off, or turn the key switch to START | **Yes** *[F: 1B7C–1B82; S: 6, 15]* START also resets the other boards and the vacuum system: valves close and pumps stop for a while *[S: 44, 45]* |
+| Restart the PC, or press RESET (S3) on the EVAC board | No. Neither [resets this board](../HT-V1.21/1-hardware.md#what-can-reset-this-board) *[S: 15, 44]* |
 | HT ON, wait 4 s without touching filament or kV, HT OFF | **Yes**, if HT READY is present *[E: `clear_on_off`]* |
 | Change the filament or the kV with HT off | No *[E: `clear_slider`]* |
 | Press the HT button again | Not by itself. PC program 5.26 then sends HT ON, not a second HT OFF *[D: Jsm5000 46CD17–46CD4D]* |
@@ -113,7 +114,7 @@ Normal after a reset. The tables are in RAM and the PC must reload them. If "Set
 
 ### PC froze while HT was on
 
-**HT stays on.** *[E: `bus_dead`]* Venting from the EVAC board removes HT READY and so HT. The filament goes out too, as long as this board still runs. Otherwise use the machine's main switch.
+**HT stays on, and restarting the PC or FIS does not switch it off.** *[E: `bus_dead`; S: 15]* Turning the key switch to START does, because it [resets this board](../HT-V1.21/1-hardware.md#what-can-reset-this-board). It resets the other boards and the vacuum system too. Venting from the EVAC board removes HT READY and so HT. The filament goes out too, as long as this board still runs. Otherwise use the machine's main switch.
 
 ## What the messages mean
 

@@ -176,9 +176,21 @@ Source: [savagetaylor.com](https://www.savagetaylor.com/2018/02/11/scsi-on-windo
 | [VISIONx](https://www.visionxinc.com/downloads/flashpoint_3d_installation.pdf), a dealer of these cards | **FlashPoint 3D driver for Windows 2000 and XP is described:** choose `s3Savage.inf` in the folder `WinNT`. The card then appears as "S3 Savage". The onboard graphics may have to be switched off. The dealer's [download page](https://www.visionxinc.com/machine-vision/fp3dinstall.html) offers version 1.54. Not downloaded |
 | [Vision Systems Design](https://www.vision-systems.com/cameras-accessories/article/16736167/frame-grabber-comes-in-dual-formats-the-flashpoint-3d-plus-video-frame-grabber-is-available-in), 1999 | FlashPoint 3D **Plus**: PCI or AGP, takes NTSC, PAL and RS-170 |
 
-1.54 is also the setup version on Filipe's PC in 2002. **The dealer's text fits the older card:** `s3Savage.inf` is the file name of the FlashPoint 3D driver on Filipe's disc, the 3Dx uses `S3SAVMX.INF`. So the 3D may run under 2000 and XP as well *[I, not tried]*.
+1.54 is also the setup version on Filipe's PC in 2002. **The dealer's text fits the older card:** `s3Savage.inf` is the file name of the FlashPoint 3D driver on Filipe's disc, the 3Dx uses `S3SAVMX.INF`. 
 
-**The maker's old site is in the Internet Archive.** Integral Technologies is gone, but its site of 2002 and 2003 was saved with these files. *Listed only. Nothing was downloaded or tried.*
+**The maker's manual of 2001 settles most of it:** *[maker document]*
+
+| Question | Answer |
+|---|---|
+| Windows | 95, 98, NT with Service Pack 3, **2000** and ME, for the FlashPoint 3D and the 3Dx. The text is older than XP |
+| Driver folder on the maker's disc | `WinNT\3D` for both NT and 2000. **So the NT driver of the 3D was also meant for 2000.** Whether that holds for the older one on Filipe's disc is not tried |
+| XP | Only the dealer's text says so |
+| Inputs | Composite and S-Video on all models. RS-170 only on Plus and Pro, not on Lite |
+| Video standard | NTSC is the default, PAL can be chosen |
+
+A computer with its own graphics needs care: the [maker's note](http://web.archive.org/web/20030808200101/http://www.integraltech.com:80/art/downloaded%20from%20current%20site/fp3dx/tech%20notes/3dx%20%20dell%20optiplex.pdf) for a 3Dx in a Dell Optiplex with Windows 2000 needs VGA mode and 18 steps.
+
+**The maker's old site is in the Internet Archive.** Integral Technologies is gone, but its site of 2002 and 2003 was saved with these files. *Only the manual and two notes were read. No program was downloaded or tried.*
 
 | File | Saved |
 |---|---|
@@ -188,6 +200,8 @@ Source: [savagetaylor.com](https://www.savagetaylor.com/2018/02/11/scsi-on-windo
 | Linux driver for the FlashPoint 3D, 1.0-1 | [2002-12-22](http://web.archive.org/web/20021222145556/http://www.integraltech.com:80/art/downloaded%20from%20current%20site/legacyproducts/flashpoint%203D/software/FlashPoint3D-1.0-1.i386.rpm) |
 
 The programming kit was behind a password there and was left alone.
+
+Local copy of the manual, not published: `downloads/flashpoint-3d-user-manual-2001.pdf`, SHA-256 `e529bd2a1a5d22add8cc0629cfcf2418da66e602f9dda9d051909c0f4330d0ad`.
 
 ## Picture files
 

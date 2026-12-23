@@ -89,7 +89,7 @@ Fading turns programmed 0s into 1s. At a lower supply voltage the chip still see
 
 The photo of the board shows two helpful things: *[P]*
 
-- **U29 and U65 are 8-pin chips, and they appear to sit in sockets.** Check before pulling.
+- **U29 and U65 are 8-pin DIP chips in sockets.** Their pins enter the round contacts of a black socket, like those of the program chip U70 next to them. The pins of U29 are as far apart as those of U70, and twice as far apart as those of the soldered chip U69. The data sheets list the 5 V XC17S40 only as [8-pin DIP or 20-pin flat](https://yibeiic-shop.oss-cn-hangzhou.aliyuncs.com/media/collection/xc17s20xlvo8c0168-bG7MBA3P-KZYx7YVdj.pdf). Look once more before pulling. **If one is soldered after all, never unsolder it:** use Way 2.
 - **The pin rows NP30, NP31 and NP32 are fitted.** Nothing has to be soldered or clipped on.
 
 ### Way 1: read the chip in a programmer

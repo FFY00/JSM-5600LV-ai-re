@@ -12354,186 +12354,143 @@ L9F12:
 9F1C 1f02        tfr    d, y
 9F1E 3510        puls   x
 9F20 6eb4        jmp    [, y]
-
-; ---- sub_9F22 (9F22)  from nowhere
+L9F22:
 9F22 869d        lda    #-99
 9F24 3402        pshs   a
 9F26 bd6cd9      jsr    xy_speed_range
 9F29 3261        leas   1, s
 9F2B 7ea035      jmp    $a035
-
-; ---- sub_9F2E (9F2E)  from nowhere
+L9F2E:
 9F2E 8663        lda    #99
 9F30 3402        pshs   a
 9F32 bd6cd9      jsr    xy_speed_range
 9F35 3261        leas   1, s
 9F37 7ea035      jmp    $a035
-
-; ---- sub_9F3A (9F3A)  from nowhere
+L9F3A:
 9F3A bd46c1      jsr    cmd_query_xy
 9F3D bd6b60      jsr    read_encoders
 9F40 7ea035      jmp    $a035
-
-; ---- sub_9F43 (9F43)  from nowhere
+L9F43:
 9F43 bd4775      jsr    cmd_a_query_xyz
 9F46 7ea035      jmp    $a035
-
-; ---- sub_9F49 (9F49)  from nowhere
+L9F49:
 9F49 bd4992      jsr    cmd_b_query_z
 9F4C 7ea035      jmp    $a035
-
-; ---- sub_9F4F (9F4F)  from nowhere
+L9F4F:
 9F4F bd4b1b      jsr    cmd_c_status_z
 9F52 7ea035      jmp    $a035
-
-; ---- sub_9F55 (9F55)  from nowhere
+L9F55:
 9F55 bd6e34      jsr    cmd_d_z_range
 9F58 7ea035      jmp    $a035
-
-; ---- sub_9F5B (9F5B)  from nowhere
+L9F5B:
 9F5B bd487c      jsr    cmd_h_query_xyr
 9F5E 7ea035      jmp    $a035
-
-; ---- sub_9F61 (9F61)  from nowhere
+L9F61:
 9F61 bd4a0e      jsr    cmd_i_query_r
 9F64 7ea035      jmp    $a035
-
-; ---- sub_9F67 (9F67)  from nowhere
+L9F67:
 9F67 bd4b86      jsr    cmd_j_status_r
 9F6A 7ea035      jmp    $a035
-
-; ---- sub_9F6D (9F6D)  from nowhere
+L9F6D:
 9F6D bd6e71      jsr    cmd_l_r_range
 9F70 7ea035      jmp    $a035
-
-; ---- sub_9F73 (9F73)  from nowhere
+L9F73:
 9F73 bd4a8a      jsr    cmd_H_status_xy
 9F76 7ea035      jmp    $a035
-
-; ---- sub_9F79 (9F79)  from nowhere
+L9F79:
 9F79 bd9654      jsr    cmd_M_magnification
 9F7C 7ea035      jmp    $a035
-
-; ---- sub_9F7F (9F7F)  from nowhere
+L9F7F:
 9F7F bd967f      jsr    stop_all
 9F82 bd5456      jsr    cmd_O_set_xy
 9F85 7ea035      jmp    $a035
-
-; ---- sub_9F88 (9F88)  from nowhere
+L9F88:
 9F88 7ea035      jmp    $a035
-
-; ---- sub_9F8B (9F8B)  from nowhere
+L9F8B:
 9F8B bd6635      jsr    cmd_n
 9F8E 7ea035      jmp    $a035
-
-; ---- sub_9F91 (9F91)  from nowhere
+L9F91:
 9F91 bd6645      jsr    cmd_o
 9F94 7ea035      jmp    $a035
-
-; ---- sub_9F97 (9F97)  from nowhere
+L9F97:
 9F97 bd55b0      jsr    cmd_e_set_z
 9F9A 7ea035      jmp    $a035
-
-; ---- sub_9F9D (9F9D)  from nowhere
+L9F9D:
 9F9D bd5698      jsr    cmd_m_set_r
 9FA0 7ea035      jmp    $a035
-
-; ---- sub_9FA3 (9FA3)  from nowhere
+L9FA3:
 9FA3 bd994b      jsr    cmd_X_jog
 9FA6 7ea035      jmp    $a035
-
-; ---- sub_9FA9 (9FA9)  from nowhere
+L9FA9:
 9FA9 bd99c4      jsr    cmd_Y_jog
 9FAC 7ea035      jmp    $a035
-
-; ---- sub_9FAF (9FAF)  from nowhere
+L9FAF:
 9FAF bd9a3d      jsr    cmd_Z_jog
 9FB2 7ea035      jmp    $a035
-
-; ---- sub_9FB5 (9FB5)  from nowhere
+L9FB5:
 9FB5 bd9ab6      jsr    cmd_R_jog
 9FB8 7ea035      jmp    $a035
-
-; ---- sub_9FBB (9FBB)  from nowhere
+L9FBB:
 9FBB bd9b2f      jsr    cmd_W_vector
 9FBE 7ea035      jmp    $a035
-
-; ---- sub_9FC1 (9FC1)  from nowhere
+L9FC1:
 9FC1 bd6dc7      jsr    cmd_P_xy_range
 9FC4 7ea035      jmp    $a035
-
-; ---- sub_9FC7 (9FC7)  from nowhere
+L9FC7:
 9FC7 bd5780      jsr    cmd_L_backlash_xy
 9FCA 7ea035      jmp    $a035
-
-; ---- sub_9FCD (9FCD)  from nowhere
+L9FCD:
 9FCD bd5b4e      jsr    cmd_r_backlash
 9FD0 7ea035      jmp    $a035
-
-; ---- sub_9FD3 (9FD3)  from nowhere
+L9FD3:
 9FD3 bd58c4      jsr    cmd_v_backlash_xyr
 9FD6 7ea035      jmp    $a035
-
-; ---- sub_9FD9 (9FD9)  from nowhere
+L9FD9:
 9FD9 bd57fd      jsr    cmd_w_backlash_xyz
 9FDC 7ea035      jmp    $a035
-
-; ---- sub_9FDF (9FDF)  from nowhere
+L9FDF:
 9FDF bd59ad      jsr    cmd_x_backlash
 9FE2 7ea035      jmp    $a035
-
-; ---- sub_9FE5 (9FE5)  from nowhere
+L9FE5:
 9FE5 bd5a22      jsr    cmd_y_backlash
 9FE8 7ea035      jmp    $a035
-
-; ---- sub_9FEB (9FEB)  from nowhere
+L9FEB:
 9FEB bd5a97      jsr    cmd_z_backlash
 9FEE 7ea035      jmp    $a035
-
-; ---- sub_9FF1 (9FF1)  from nowhere
+L9FF1:
 9FF1 8647        lda    #71
 9FF3 b71100      sta    command
-
-; ---- sub_9FF6 (9FF6)  from nowhere
+L9FF6:
 9FF6 bd4bfe      jsr    goto_dispatch
 9FF9 7ea035      jmp    $a035
-
-; ---- sub_9FFC (9FFC)  from nowhere
+L9FFC:
 9FFC 8667        lda    #103
 9FFE b71100      sta    command
-
-; ---- sub_A001 (A001)  from nowhere
+LA001:
 A001 bd4bfe      jsr    goto_dispatch
 A004 7ea035      jmp    $a035
-
-; ---- sub_A007 (A007)  from nowhere
+LA007:
 A007 bd4bfe      jsr    goto_dispatch
 A00A 7ea035      jmp    $a035
-
-; ---- sub_A00D (A00D)  from nowhere
+LA00D:
 A00D bd967f      jsr    stop_all
 A010 7ea035      jmp    $a035
-
-; ---- sub_A013 (A013)  from nowhere
+LA013:
 A013 bd6655      jsr    cmd_F_menu
 A016 7ea035      jmp    $a035
-
-; ---- sub_A019 (A019)  from nowhere
+LA019:
 A019 bd4bc1      jsr    cmd_C_stage_type
 A01C 7ea035      jmp    $a035
-
-; ---- sub_A01F (A01F)  from nowhere
+LA01F:
 A01F bd9d29      jsr    cmd_T_reset_all
 A022 7ea035      jmp    $a035
-
-; ---- sub_A025 (A025)  from nowhere
+LA025:
 A025 cc0000      ldd    #0
 A028 3406        pshs   a, b
 A02A bda43a      jsr    $a43a
 A02D 3262        leas   2, s
 A02F 7ea035      jmp    $a035
-
-; ---- sub_A032 (A032)  from nowhere
+LA032:
 A032 7ea035      jmp    $a035
 LA035:
 A035 f6111b      ldb    mask_sw_x_pos

@@ -7,7 +7,7 @@ DUMP is a full 64 KB image, or a shorter one that ends at FFFF. All numbers are 
 --code   where program code may be. Code is followed from the reset, FIRQ, IRQ, NMI and SWI vectors,
          then every gap that decodes cleanly as a routine is added
 --end    last address to print
---table  list of routine addresses, used as extra starting points
+--table  list of routine addresses, used as extra starting points. They are shown as routines only if they start like one
 --names  one 'hexaddress name' per line
 """
 import argparse, re, sys
@@ -32,7 +32,7 @@ class Dis:
         s.seen, s.calls, s.jumps = {}, set(), set()
         vec = [s.w(a) for a in range(0xfff2, 0x10000, 2)]
         s.follow([v for v in vec if s.lo <= v < s.hi])
-        s.follow([v for a, b in tables for v in (s.w(x) for x in range(a, b, 2)) if s.lo <= v < s.hi])
+        s.follow([v for a, b in tables for v in (s.w(x) for x in range(a, b, 2)) if s.lo <= v < s.hi], False)
         s.fill()
 
     def w(s, a): return s.d[a] << 8 | s.d[a + 1]
@@ -56,11 +56,11 @@ class Dis:
                 if m in ('bra', 'lbra', 'jmp', 'rts', 'rti') or m in ('puls', 'pulu') and 'pc' in o or m == 'tfr' and o.endswith('pc'): break
         return new, c, j
 
-    def follow(s, starts):
+    def follow(s, starts, routine=True):
         for a in starts:
             r = s.flow([a])
             if r is None: print('warning: code from %04X runs into something that is not code' % a, file=sys.stderr); continue
-            s.seen.update(r[0]); s.calls |= r[1] | {a}; s.jumps |= r[2]
+            s.seen.update(r[0]); s.calls |= r[1]; s.jumps |= r[2]; (s.calls if routine or s.seen[a][1] in ('leas', 'pshs', 'pshu') else s.jumps).add(a)
 
     def gaps(s):
         cov = bytearray(65536)

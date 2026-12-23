@@ -219,7 +219,7 @@ Composition is A + B, topography A − B, shadow A + B + C, where A, B and C are
 
 **Objective aperture:** position 1 is 30 µm, 2 is 60 µm, 3 is 120 µm, 0 is none.
 
-**Stage:** X 80 mm, Y 40 mm, Z 5 to 48 mm, tilt −10 to +90°, rotation endless. Centre is X 23, Y 25 mm. With the backscatter detector inserted, stay at 8 mm or more. The specification page allows 32 mm holders from 6 mm *[1-3]*, but the table on 2-9 starts at 8 mm. **Use 8 mm.**
+**Stage:** X 80 mm, Y 40 mm, Z 5 to 48 mm, tilt −10 to +90°, rotation endless. Centre is X 23, Y 25 mm. The [motor stage window counts differently](#how-far-the-stage-may-go). With the backscatter detector inserted, stay at 8 mm or more. The specification page allows 32 mm holders from 6 mm *[1-3]*, but the table on 2-9 starts at 8 mm. **Use 8 mm.**
 
 **Largest specimen:** 152 mm across fits in. The beam reaches every point of one up to 125 mm, with rotation. *[1-3]* If a specimen stands higher than its holder, enter the height (0 to 43 mm) as *Specimen Height* in *Setup, Auto Functions*. It makes automatic focus faster *[3-35]*. Subtract it yourself from the distances below.
 
@@ -242,17 +242,23 @@ Allowed tilt in degrees:
 
 *[Manual 2-9, the same in both books; BEIW manual p. 8. "Detector in" is position 1 or 2]* For a Z between two rows, use the row with the smaller Z *[inferred]*.
 
-| Specimen | X | Y |
-|---|---|---|
-| 10 mm | 18 to 28 mm | 20 to 30 mm. Only 20 to 25 mm when tilted more than 70° |
-| 32 mm | 7 to 39 mm | 9 to 40 mm. Only 9 to 25 mm at Z = 48 mm |
+> **⚠ With a motor stage, do not type the manual's X and Y into the stage window.** The window counts from the centre, and the other way round: x = 23 − X, y = 25 − Y. Typing the manual's centre, 23 and 25, would send the stage to the corner X 0, Y 0. Z is the same in both.
+
+| Specimen | Manual X | Manual Y | Stage window x | Stage window y |
+|---|---|---|---|---|
+| 10 mm | 18 to 28 mm | 20 to 30 mm | −5 to 5 | −5 to 5 |
+| 10 mm, tilted more than 70° | 18 to 28 mm | 20 to 25 mm | −5 to 5 | 0 to 5 |
+| 32 mm | 7 to 39 mm | 9 to 40 mm | −16 to 16 | −15 to 16 |
+| 32 mm at Z = 48 mm | 7 to 39 mm | 9 to 25 mm | −16 to 16 | 0 to 16 |
+
+*[Manual columns 2-9.]* The window columns are calculated. The formula is [read from the PC program](../Boards/EF-motor-stage/STAGE-JV4.01/2-operation.md#directions). That the manual's X and Y are the numbers of the motor stage controller is *[inferred]*: the manual's drawing on 2-9 puts the specimen centre at X 23, Y 25, which is where the window shows 0, 0, and the travel is the same. The manual does not describe the stage window. **Before relying on it, move to 0, 0 at a large Z and see whether the specimen centre is under the beam,** then check the direction of X and Y with small moves.
 
 - **At 90° tilt, Y moves the specimen up and down,** so it can run into the lens. *[2-8]*
 - **Below 8 mm use only the 10 mm holder.** *[2-8]*
 - **Put the detector at position 3 (out)** before you change to a setting its columns do not allow. *[inferred]*
 - **The large holders of 51 and 76 mm need 10 mm or more.** With the older BEIS detector in, no tilt at all is allowed. *[T330-LGSHL]*
 
-**Large holders, 51 and 76 mm, no detector in.** The leaflet is for an older stage. X and Y are already swapped here, as it asks for the JSM-5600LV.
+**Large holders, 51 and 76 mm, no detector in.** The leaflet is for an older stage. X and Y are already swapped here, as it asks for the JSM-5600LV. They are the manual's X and Y. In the stage window X 0 to 10 is x 13 to 23, X 10 to 80 is x −57 to 13, and Y 0 to 10 is y 15 to 25 *[calculated, inferred as above]*.
 
 | Z | Tilt at X 0 to 10 mm | Tilt at X 10 to 80 mm |
 |---|---|---|
@@ -318,7 +324,7 @@ What the program lets a user set. The commands behind it are on the [PC link pag
 | Fuses F2 to F9 | Behind the rear cover of the desk. Key and breaker off first. *[5-17]* Both books and the drawing agree on what each one feeds, only the values differ |
 | Outlet fuses | Two on the rear panel with the PC outlets, 8 A and 5 A, one for each pair of outlets. *[5-18]* |
 | Foreline trap fuse | 10 A, under the trap's cover, below its own breaker. The timer knob comes off with the cover. *[5-19]* |
-| Stage removal | First X 0, Y 0, R 0, T 0, Z 35. Unplug the Z sensor cable. Do not lift it by the X and Y shafts |
+| Stage removal | First X 0, Y 0, R 0, T 0, Z 35. With a motor stage the window should then show x 23, y 25 *[inferred]*. Unplug the Z sensor cable. Do not lift it by the X and Y shafts |
 | Z sensor cable | Connect only with the power off |
 | Detector | 10 kV on the scintillator ring. After work on it, stay at HT Ready for 30 min before using it |
 | Light pipe of the detector | Clean with alcohol only. Never blow air straight at the scintillator tip, its metal layer comes off. *[5-11, 5-12]* |

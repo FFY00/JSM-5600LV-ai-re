@@ -39,7 +39,15 @@ With a mix of versions the S1 test positions are wrong. *[D]*
 
 **S1 must be all OFF.** It is on both boards. *[P]* With any switch ON the beam stops moving vertically and draws one line, which shows as the same line repeated from top to bottom. Left like that, it can burn a line into a sensitive sample.
 
-The switches look like adjustment positions: park the beam at the top, middle or bottom and set the vertical size and position. *[I]*
+**S1-3 is JEOL's adjustment position for the middle of the picture.** JEOL's [scan calibration](../../../Software/5.26/12-scan-calibration.md), step 8, turns S1-3 on and sets the vertical position at TP9. The middle must be at **0 V**. A calculation confirms it: with the values set on [Filipe's machine](../../../sem-ffy00-adjustment-2002.md) up to 2002 and Filipe's count of 1948, TP9 comes out within 0.02 V of 0 V in all scans. *[C: [formula for TP9](../../CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md#raster-board-ch)]*
+
+| S1 on Filipe's board | TP9, Photo and slow scans | TP9, SLOW1 (half size) |
+|---|---|---|
+| 1 only, bottom | +2.6 V | +1.3 V |
+| **3 only, middle** | **0 V** | **0 V** |
+| 2 or 4, top | −2.5 V | −1.25 V |
+
+*[C, with the 2002 values]* That 1 and 2 are the bottom and the top is inferred from the counts. **Set S1 back to all OFF afterwards.**
 
 ### What changed
 
@@ -101,7 +109,8 @@ Calculated from the resistors on sheet 36, not measured ([more on this circuit](
 
 - From the H size and H position of that time, the middle of the ramp in SLOW2 was only about 0.5 V lower than in SLOW3. SLOW3 always starts at −2 V. The ramp should be equally high in both, so SLOW2 started near −2.5 V, which takes 10 to 12 µs.
 - With a start near −5.7 V the picture could not have been centred. Even position 0 would not reach it.
-- Assumed: line times of 0.256 and 20 ms, a centred picture, and the revised resistors. R101 is hard to read on the sheet, but the 0.5 V comes out the same with 5.04, 6.04 or 11.5 kΩ.
+- A centred picture is what JEOL asks for: the middle of the waveform at TP10 must be at 0 V ([step 5](../../../Software/5.26/12-scan-calibration.md)).
+- Assumed: line times of 0.256 and 20 ms, and the revised resistors. R101 is hard to read on the sheet, but the 0.5 V comes out the same with 5.04, 6.04 or 11.5 kΩ.
 
 
 **Keep program and chip together.** EOS V1.23 never sets the EMP bit, so with PA00422B the board would always be in EMP mode. *[D, F; I]*
@@ -136,6 +145,6 @@ Pins 1 (50/60HZ) and 7 (CK3) are wired but ignored in both versions. terminus' c
 |---|---|
 | Does Filipe's board really count to about 4000? | Scope U40 pin 1 (the highest bit). It should go high halfway through every frame, in all scans |
 | Is it 16, 8, 4 and 2 steps per line? | Count the pulses on CH8 pin 9 (V_CLK) between two pulses on pin 8 (H-SYNC) |
-| Are the S1 positions top, middle and bottom? | Measure TP9 (V-SCAN) with S1 at each setting and the beam off |
+| Does TP9 show the calculated voltages at each S1 setting? | Measure TP9 (V-SCAN) with HT off, then set S1 back to all OFF |
 | Is H-SYNC about 10 µs long in SLOW1 and SLOW2? | Scope CH8 pin 8 (low time), and U30 pin 1: the ramp should start at about 3.5 to 4 V |
 | Does SCAN12 shift the ramp by 4 V as calculated, and what does that do to the picture? | Measure U26 pin 1 (+3 or +1 V), U30 pin 7 and TP10 (H-SCAN) with EMP off and on |

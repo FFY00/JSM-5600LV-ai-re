@@ -75,7 +75,23 @@ Fault 06 needs F821 = 2 ("was ready and fell"). That value is set only when a 0.
 
 ## RS485 bus
 
-Addresses: 20 host (EOS board, bus master), 25 EVAC, 31 FP. 9600 baud, 8N1. The bus passes a token using control bytes from F0 up. Data frame: `F1`, length, data, checksum. Length to checksum add up to 0.
+9600 baud, 8N1. The bus passes a token using control bytes from F0 up.
+
+| Address | Board | Source |
+|---|---|---|
+| 20 | **FIS CPU (NM), the bus master** | FIS V1.32 analysis. EVAC's code only shows that 20 is the master (7E44, 8382) |
+| 22 | EOS (CD) | its version reply is EF22 |
+| 24 | HT (BJ) | its version reply is EF24 |
+| 25 | EVAC (FH) | 07C0, version reply EF25 |
+| 31 | LV (FP) | its version reply is EF31 |
+
+**Data frame:** `F1`, length, data, checksum. Length to checksum add up to 0. After a good frame EVAC takes the data, after a bad one it answers `F9`.
+
+- **Frames from FIS have an extra `00` between `F1` and the length** *(FIS V1.32 analysis)*. EVAC skips it, because it ignores zero bytes before the length. It is not part of the checksum. *[F: 84FC; E: a version request gets the same answer with and without the `00`]*
+- **Frames from EVAC have no `00` there.** For example `F1 02 63 00 9B`. *[F: 82AC–8328; E]*
+- Extra `00` bytes can follow a frame, because EVAC uses them for timing.
+
+**The master needs its boards.** According to the FIS V1.32 analysis, FIS starts the bus only after 22, 24, 21 and 25 have answered, in that order. If an optional board such as LV (31) was found once and then stops answering, the whole bus stops until FIS is reset. This was read in the FIS firmware (F8046, F83DA) and cannot be checked from the EVAC side. EVAC itself keeps pumping without the bus, unless S2-3 is ON.
 
 | Received by EVAC | Meaning |
 |---|---|
@@ -123,7 +139,7 @@ Board PK02213, U9, same processor family, firmware V1.04, sheets 59–60.
 - Reads chamber gauge PI4 and drives the VV6 needle valve motor (TA7272 driver, AD7528 DAC, position potentiometer).
 - Starts on 4404 and stops on 4402 from EVAC. Also listens to 6303 to 6305.
 - At its lowest pressure setting it sends 7104 with parameter 1, and EVAC closes VV2. Parameter 0 opens it.
-- EVAC never checks that FP is present. **A dead FP board does not stop pump-down.** It only leaves the LV pressure uncontrolled. *[E: `lvmode` reaches HT READY in LV mode with no FP on the bus; I: effect on pressure]*
+- EVAC never checks that FP is present. **A dead FP board does not stop pump-down.** It leaves the LV pressure uncontrolled, and can stop the RS485 bus ([see above](#rs485-bus)). *[E: `lvmode` reaches HT READY in LV mode with no FP on the bus; I: effect on pressure]*
 
 ## PC messages
 

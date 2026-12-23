@@ -104,10 +104,11 @@ The PC shows only a general message for most class 1 faults. The FH board sends 
 
 - **Connect** a USB to RS485 adapter, receive only, to FH6 or FH7: pins 3 and 2 are the data pair, pin 1 is the guard. Swap the pair if you see only garbage.
 - **Settings:** 9600 baud, 8 data bits, no parity, 1 stop bit.
-- **Look for** the bytes `F1 02 64 xx cc`. `xx` is the "Sent" value below without its 64. `cc` makes the bytes from `02` to `cc` add up to 0. V4 failing to open is `F1 02 64 A7 F3`.
+- **Look for** the bytes `F1 02 64 xx cc`. `xx` is the "Sent" value below without its 64. `cc` makes the bytes from `02` to `cc` add up to 0. V4 failing to open is `F1 02 64 A7 F3`. Frames from the bus master (the FIS CPU) have an extra `00` after `F1`, but EVAC's do not.
+- **No traffic at all:** the bus itself may have stopped, for example because the LV board stopped answering. See [the bus](4-firmware.md#rs485-bus).
 - The code is sent when the fault happens, and only once unless the PC asks. **Start recording before power-on.**
 
-*[S: 44; F: 7DE2, 82A4–8332, 84B2–8886, 74EA. The frame format comes from the code and has not been tried on a real bus]*
+*[S: 44; F: 7DE2, 82A4–8332, 84B2–8886, 74EA. The frame format was checked in the emulator, not on a real bus]*
 
 If two faults happen together, only the last one is sent.
 

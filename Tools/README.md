@@ -8,10 +8,15 @@ Tools that are not tied to one board. Board-specific parts live with the board, 
 | `h8pseudo.py` | Turns the same dumps into rough pseudo-C. A reading aid, not compilable |
 | `h8dis_check.py` | Compares a listing with rizin's H8/300 disassembler |
 | `h8338.h` | H8/338 emulator core, in C. Needs a small board file |
+| `v50dis.py` | Disassembler for NEC V50 programs (NM board FIS CPU, AT board AUTO CPU). Joins the two EPROMs too |
+| `v50boot.py` | Runs a V50 program's start-up and saves the memory, so `v50dis.py` can show variables and strings |
+| `v50dis_check.py` | Compares a V50 listing with `ndisasm` |
 | `galdis.py` | Turns GAL16V8 fuse maps (`.jed`) into logic equations or Verilog, and checks dumps for damage |
 | `isz_extract.py` | Unpacks InstallShield 3 archives (`.z`), as used by the JEOL PC software |
 
-Python 3 is enough for all but two: `h8dis_check.py` needs `rizin`, and the emulator needs a C compiler. Ghidra and REA do not support this processor.
+Python 3 is enough for most. `h8dis_check.py` needs `rizin`, `v50dis_check.py` needs `ndisasm`, and the H8 emulator needs a C compiler. `v50dis.py` needs the Python package `capstone`, and `v50boot.py` needs `unicorn`.
+
+Ghidra and REA do not support the H8/300. They do support the V50, as 16-bit x86.
 
 ## Disassemble a dump
 
@@ -41,6 +46,35 @@ Code is found by following the vector table, calls, jump tables and the usual st
 | CD-U17 (EOS) | 13,920 |
 | FP-U9 (LV) | 5,480 |
 | BJ-U21 (HT) | 4,716 |
+
+## Disassemble a V50 program
+
+The V50 runs 8086 code, and its two EPROMs hold the even and odd bytes. Run from this folder.
+
+```bash
+python3 v50dis.py --bin /tmp/fis.bin ../Firmware/NM/FIS-CPU-NM-U28-V1.32-TR0101-001.bin ../Firmware/NM/FIS-CPU-NM-U31-V1.32-TR0101-001.bin /tmp/fis.asm
+```
+
+For readable strings and variables, run the start-up first and give its memory to the disassembler. `--ds` is the data segment that the program loads into DS.
+
+```bash
+python3 v50boot.py --until F911:0008 /tmp/fis.bin /tmp/fis.ram
+```
+
+```bash
+python3 v50dis.py --ds 40 --ram /tmp/fis.ram --names ../FIS/V1.32/tools/names.txt /tmp/fis.bin /tmp/fis.asm
+```
+
+`--ports` lists every I/O port and the places that use it. "Places to check" are addresses where two readings of the bytes overlap.
+
+**Checked against ndisasm, with no differences in length, operation or branch targets:**
+
+| Program | Instructions | Routines | Places to check |
+|---|---|---|---|
+| FIS CPU V1.32 (NM U28, U31) | 16,319 | 502 | 0 |
+| V50-AUTO (AT board) | 43,471 | 1,082 | 9 |
+
+The two programs come from the same Microsoft C compiler, and the switch table search depends on that.
 
 ## Emulate a dump
 

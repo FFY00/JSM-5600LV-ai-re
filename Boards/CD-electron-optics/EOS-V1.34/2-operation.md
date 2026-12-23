@@ -105,11 +105,11 @@ The filter gets heavier as the scan gets slower (I). Modes 6, 7 and A are not ha
 
 The PC sends 5700 for 50 Hz or 5701 for 60 Hz each time it starts, from `[POWERSYNC] FEQ=` in ADJUST.INI. EOS stores it and uses it **at the next scan command**, not at once. After power-on EOS assumes 50 Hz. *[F: 8D20, 7524; E: `mains`; W: sem_InitPowerSync]*
 
-A wrong setting gives the wrong ramp resistors, so the scan timing or size is probably off, and hum in the image may no longer stand still (I).
+A wrong setting gives the wrong ramp resistors in SLOW3 and the photo modes, so the picture width is probably off there. SLOW1 and SLOW2 are not affected. *[S: sheet 36; the effect is I]*
 
 ### EMP mode
 
-77D1 turns it on and 77D0 off. Modes 0 and 1 then use other ramp timing and their own raster size and position. The other modes do not change. It also acts only at the next scan command. *[F: 9680, 7444, 7986; E: `geometry`]*
+77D1 turns it on and 77D0 off. Modes 0 and 1 then use a slower horizontal ramp and their own raster size and position. The other modes do not change. It also acts only at the next scan command. *[F: 9680, 7444, 7986; E: `geometry`]*
 
 | | H position | H size | V position | V size |
 |---|---|---|---|---|

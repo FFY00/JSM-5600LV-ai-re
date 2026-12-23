@@ -12,7 +12,7 @@ Both versions were run in the emulator with the same commands. Effects marked I 
 | **Working distance at power-on** | Sent after 1 s | Not sent *[F: 254C; E: `startup_reports`]* | PC may show none until the first focus or kV change |
 | **Working distance after an autofocus coil change** | Sent | Calculated, not sent *[F: 254C; E: `startup_reports`]* | Fewer messages. The display does not follow the coil |
 | **Focus change** | Image size and stigmators corrected after 0.75 s | Corrected at once, reported after 0.75 s *[F: 6C20, 8D68, 8F52; E: `ol`]* | No late jump of the image after focusing (I) |
-| **Mains frequency, 57** | Answered, ignored | Stored and used for the scan ramp *[F: 8D20, 7524; E: `mains`]* | The PC setting now matters. A wrong one can disturb the scan (I) |
+| **Mains frequency, 57** | Answered, ignored | Stored and used for the scan ramp in SLOW3 and photo modes *[F: 8D20, 7524; E: `mains`]* | The PC setting now matters. A wrong one can disturb the scan (I) |
 | **LVSE detector, 4F0C and 4F17** | Wrote undefined brightness and gain | Works *[F: 50C6, 5210; E: `newsig`]* | Needed for low vacuum secondary electron images |
 | **Chamber scope, 79** | Unknown command | Switches pin P4.0 *[F: 9FB0; E: `p40`]* | Needed for the chamber camera, if it is wired there (I) |
 | **EMP mode, 77D1** | Only wrote lens address 14 | Also gives scan modes 0 and 1 their own timing, size and position *[F: 7444, 7986; E: `geometry`]* | Needed for the EMP option |
@@ -49,5 +49,5 @@ Both versions were run in the emulator with the same commands. Effects marked I 
 
 Both versions use the same pins and the same addresses on the other boards. No swap has been tried.
 
-- **V1.23 in a machine made for V1.34 (I):** no LVSE detector, chamber scope or 60 Hz scan timing. If the CH board has the EMP line, scanning runs with EMP timing all the time, because V1.23 never sets that bit. Expect wrong image size or timing.
+- **V1.23 in a machine made for V1.34 (I):** no LVSE detector, chamber scope or 60 Hz scan timing. If the CH board has the EMP line, it stays in the EMP setting all the time, because V1.23 never sets that bit. Expect a horizontal ramp that is too slow in SLOW1 and SLOW2, and at the wrong level in every mode.
 - **V1.34 in a machine made for V1.23 (I):** basic functions should work. The PC software must be able to handle the extra replies. The extra outputs do nothing on older boards.

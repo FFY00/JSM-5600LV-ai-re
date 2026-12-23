@@ -137,7 +137,12 @@ The PMT control voltage also needs *PMT_ON from the HT board, on DH20 from BJ11.
 
 **V1.34 uses bits 4 and 7 of address 80. V1.23 never did.**
 
-- **Bit 4** is 1 for 60 Hz and 0 for 50 Hz. It selects the resistors for the scan ramp (multiplexer U44).
-- **Bit 7** is 1 for normal scanning and 0 for EMP mode. It changes the ramp current (U45, U48, R97) and, through GAL U29, the ramp capacitors. It was added to the drawing in revision G, 2000-05-12. An older CH board may not have it.
+- **Bit 4** is 1 for 60 Hz and 0 for 50 Hz. It selects the resistors for the horizontal ramp (multiplexer U44) in SLOW3 and the photo modes. SLOW1 and SLOW2 use the same resistors for both.
+- **Bit 7** is 1 for normal scanning and 0 for EMP mode. At 0 it does two things:
+  - U45 opens a switch in U48, which puts R74 (78.7 kΩ) in series with R75 (23.2 kΩ). The ramp of SLOW1 and SLOW2 gets slower. Other modes do not use these resistors.
+  - GAL U29 pin 18 (SCAN12) goes high, and U48 connects R56 to amplifier U26. This changes the level of the horizontal ramp in every mode.
+- **Bits 2 and 3 together** switch relay RY1, and with it the ramp capacitors, through U29 pin 19. EMP has no part in that.
 
-*[F: 741C, 6228; S: sheets 35, 36]*
+The EMP line was added to the drawing in revision G, 2000-05-12. An older CH board may not have it.
+
+*[F: 741C, 6228; S: sheets 35, 36; U29: decoded from Filipe's own chip, PA00422B, see the [CH logic chips](../../CH-scan-generator/GALs/README.md)]*

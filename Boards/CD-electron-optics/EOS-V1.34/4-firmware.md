@@ -138,7 +138,7 @@ These are errors in the original program.
 | Leaving an option signal (4F10 or higher) for a signal below 10, LVSE 0C included, sets the video gain to 0. The program reuses the variable that holds the gain. For 07 and 09–0B it also sets the second detector voltage to 0, just after setting it | Flat or dark image until the next contrast command | 52DE–5356; E: `option_gain` |
 | Signals 05, 06, 08, 0D–0F write brightness and gain from memory that was never set | Unpredictable image levels. The emulator got 71C for both | 4F9C, 5390; E: `signal` |
 | Scan modes 06, 07 and 0A are accepted, but the program has no values for them and writes leftovers to the scan and video latches | Wrong scan and filter until the next good mode. The emulator got B4 and 10. The PC program can send 0A | 748A–74DE; E: `undefined` |
-| 5901 does not set the EMP bit of CH address 80, unlike scan mode 2 or 3 | Automatic scan may run with EMP ramp timing on a CH board that has the EMP line (I) | 624E; E: `scan` |
+| 5901 does not set the EMP bit of CH address 80, unlike scan mode 2 or 3 | On a CH board that has the EMP line, the level of the horizontal ramp may be off during automatic scan. Its speed is not affected (I) | 624E; E: `scan` |
 | No limit on waiting for the send queue | EOS stops if the bus stops while it has many replies to send. A kV change is the exception, it gives up after 7 tries | 6CB0, 6D16; E: `nobus` |
 | 1E08 sent very early in start-up is dropped, while 1E09 to 1E0B are stored. The limit in the program is one too high | Wrong H position after power-on, if the PC sends it that early | 9792; E: `startup_cal` |
 | Objective zero outside the accepted range gives no reply | The PC side cannot tell why calibration failed | 711E; E: `cal` |

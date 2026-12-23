@@ -72,7 +72,7 @@ This is the PC side, so it is valid for both microscopes.
 
 | FIS answers | Library 5.26 |
 |---|---|
-| Status 0 | Success. **Says nothing about the board** |
+| Status 0 | Success. **Says nothing about the board,** except on V3.14 with [flag 1](1-links.md#the-flag) |
 | Status 2, key 9, code 81 (buffer full) or 82 (board does not answer) | Waits 100 ms, repeats, 8 tries |
 | Status 2, anything else | Repeats at once, 8 tries. Gives up at once if the driver reports the command as finished without error |
 | **Status 8 (busy)** | **Gives up at once.** Pictures: also a beep |

@@ -54,6 +54,7 @@ The H8/338 programs answer a version request with a fixed record: message code, 
 | EOS-CD-U17-V1.23 | EF22 | 0102 0399 0719 | 1.23 | 1999-07-19 | 410E |
 | EVAC-FH-U16-V2.01 | EF25 | 0200 0199 0520 | 2.01 | 1999-05-20 | 7732 |
 | LV-FP-U9-V1.04 | EF31 | 0100 0499 0818 | 1.04 | 1999-08-18 | 1D3A |
+| EOS-CD-U17-V1.34 | EF22 | 0103 0401 1026 | 1.34 | 2001-10-26 | 42EA |
 
 ## Board AT
 
@@ -82,6 +83,7 @@ EOS I/O B. Labels are visible in [CD.jpg](../../Documentation/Board%20Close-ups/
 | File | Source | Original | Label text | Chip | Note |
 |---|---|---|---|---|---|
 | [EOS-CD-U17-V1.23-PS00011.bin](CD/EOS-CD-U17-V1.23-PS00011.bin) | terminus | [CD-U17.BIN](../../Firmware%20%28terminus%29/CD-U17.BIN) | PS00011 5600 / EOS CD U17 / VER 1.23 | H8/338 microcontroller (HD6473388CP10) |  |
+| [EOS-CD-U17-V1.34-PS00011.bin](CD/EOS-CD-U17-V1.34-PS00011.bin) | FFY00 | [EOS-CD-U17-V1.34-PS00011.bin](../../Firmware%20%28FFY00%29/EOS-CD-U17-V1.34-PS00011.bin) | no photo | H8/338 microcontroller (HD6473388CP10) | Chip type assumed from the terminus board; no photo. Matches the version record inside the program. Version as given by Filipe; no label photo. |
 | [V50-AUTO-CD-U22-V1.24-TR0101-002.bin](CD/V50-AUTO-CD-U22-V1.24-TR0101-002.bin) | terminus | [CD-U22.BIN](../../Firmware%20%28terminus%29/CD-U22.BIN) | TR0101-002 5600 / V50-AUTO CD U22 / VER 1.24 | EPROM, 64 KB | Even bytes of the V50 program; pairs with U23. |
 | [V50-AUTO-CD-U23-V1.24-TR0101-002.bin](CD/V50-AUTO-CD-U23-V1.24-TR0101-002.bin) | terminus | [CD-U23.BIN](../../Firmware%20%28terminus%29/CD-U23.BIN) | TR0101-002 5600 / V50-AUTO CD U23 / VER 1.24 | EPROM, 64 KB | Odd bytes of the V50 program; pairs with U22. |
 | [8-SCAN-CD-U65-V1.00-TR0101-004.bin](CD/8-SCAN-CD-U65-V1.00-TR0101-004.bin) | terminus | [CD-U65.BIN](../../Firmware%20%28terminus%29/CD-U65.BIN) | TR0101-004 5600 / 8-SCAN CD U65 / VER 1.00 | EPROM, 32 KB |  |

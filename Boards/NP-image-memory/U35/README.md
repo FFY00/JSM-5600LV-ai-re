@@ -12,7 +12,7 @@ U35 is a 32 KB EPROM, label "PS00024 5600, FIS B, NP U35, VER 1.01". It works as
 
 1. **The dump is complete and good.** The chips are ST M27C256B, which hold 32 KB, and both files have 32 KB. One short rule rebuilds all 32,768 entries with no difference, so a bad read is ruled out. *[P, D]*
 2. **It is a revised version of terminus' table.** The four main banks use the same rule, but the picture starts at an earlier scan line. *[D]*
-3. **Three banks are new:** 240-line pictures from the top, the middle and the lower half of the screen, all from the left edge. *[D]* What uses them is not known.
+3. **Three banks are new:** 240-line pictures from the top, the middle and the lower half of the screen, all from the left edge. *[D]* No scan of a JSM-5600 seems to need them, see [below](#banks-4-5-and-6).
 4. **A failed chip gives a wrong or missing live picture and no error message.** The outputs go only to logic chip U32, so the processor cannot read the table. *[S: 51; the effect is I]*
 
 ## How far to trust each statement
@@ -23,6 +23,7 @@ U35 is a 32 KB EPROM, label "PS00024 5600, FIS B, NP U35, VER 1.01". It works as
 | **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3). The sheets show this board |
 | **P** | Seen in the board photo |
 | **F: address** | Read in the [FIS program V3.14](../FIS-V3.14/README.md) (U20 and U21) at that CPU address |
+| **D: PC** | Read in the PC software 5.26, `SEM32.DLL` |
 | **M** | JEOL manual, PDF page |
 | **I** | Inferred. Likely, but not proven |
 
@@ -99,30 +100,36 @@ The pair is not a copy of U33 and U34 (terminus: U55 and U81). Those place the l
 
 ## Which scan uses which bank
 
-The program sets the scan with two ports: 218, bits 7–5, and 216. *[F: F583D]* It has no port that is clearly MD0–MD2, so U32 must work the bank out itself. *[I]* U32 is programmed from U65, which has not been dumped. The banks below follow from the line counts only.
+The program sets the scan with ports 218 and 216. *[F: F583D]* No port of the program is MD0–MD2. U32 is wired to the processor bus, sees both values and drives MD0–MD2 itself. *[S: 51]* How it does that is stored in U65, which has not been dumped. The banks below follow from the line counts.
 
-| Scan mode | Port 218 bits 7–5 | Port 216, 50 Hz (60 Hz) | Lines | Bank *[I]* |
+| Port 218 bits 7–5 | Port 216, low digit | Scan modes | Lines | Bank *[I]* |
 |---|---|---|---|---|
-| 0 | 7 | 00, or 30 | 240 | 3 (or 4 to 6) |
-| 15 | 7 | 30 | 240 | 3 to 6, unknown |
-| 1 | 0 | 0C, or 3C | 480 | 0 |
-| 9 | 0 | 0C | 480 | 0 |
-| 16 | 0 | 3C | 480 | 0 |
-| 2, 12 | 0 | 51 (55) | 480 | 0 |
-| 3, 7, 13 | 1 | 9A (9E) | 960 | 1 |
-| 4 | 1 | E2 (E6) | 960 | 1 |
-| 10 | 1 | 0A (0E) | 960 | 1 |
-| 14 | 1 | 52 (56) | 960 | 1 |
-| 6 | 4 | 9A (9E) | 960 | 1 |
-| 5, 8 | 3 | EB (EF) | 1920 | 2 |
-| 11 | 3 | 0B (0F) | 1920 | 2 |
+| 7 | 0 | 0, 15 | 240 | 3 |
+| 0 | C, 1 or 5 | 1, 2, 9, 12, 16 | 480 | 0 |
+| 1 or 4 | A or E | 3, 4, 6, 7, 10, 13, 14 | 960 | 1 |
+| 3 | B or F | 5, 8, 11 | 1920 | 2 |
 
-*[port values F: F583D–F5A28; line counts from the U33 and U34 bank with the 218 number, D; that this number selects that bank is I]*
+*[ports F: F583D–F5A28; line counts from the U33 and U34 table with the 218 number, D]*
 
-- **Mode 0 is SCAN1**, a 320 × 240 picture shown as "a small screen". Bank 3 puts it in the centre. *[M: scan speed table; I]*
-- **The second value for modes 0 and 1 is EMP mode** (register 25, set by bus message `77D4`). *[F: F5897, F58BD]* It is an option in the filament window of the PC program. In this mode the [EOS board](../../CD-electron-optics/EOS-V1.34/2-operation.md#emp-mode) also scans with another raster size and position. All port values are in the [FIS V3.14 table](../FIS-V3.14/4-firmware.md).
-- **Banks 4 to 6 are a puzzle.** They fit either a strip across the full width or a 320-pixel picture on the left. Mode 15 and mode 0 in EMP mode are new in V3.14, scan 240 lines and share the port 216 value 30, so they are the first candidates. The optional dual magnification display is another. *[I]*
-- The dual and quad split screens in the manual use saved files, not live scans, so they do not explain these banks. *[M: 151, 153]*
+**The low digit of port 216 alone gives the line count in every mode.** So U32 can pick the bank from it, without port 218. *[F; I]* What each mode is used for is in the [FIS V3.14 list](../FIS-V3.14/4-firmware.md#scan-modes).
+
+**Mode 0 is SCAN 1**, a 320 × 240 picture shown as "a small screen". Bank 3 puts it in the centre. *[M: scan speed table; I]*
+
+### Banks 4, 5 and 6
+
+**On a JSM-5600 probably nothing uses them.** They hold 240-line pictures at other positions, and the program has only two settings with 240 lines:
+
+| Setting | Used for |
+|---|---|
+| 216 = 00 | Scan 1 |
+| 216 = 30 | Scan 1 in EMP mode, or with the LVSE detector on newer models (mode 15). A slower scan *[I]* |
+
+*[F: F583D; D: PC, 1001999D]*
+
+- **Neither setting carries a position,** and there are three banks to choose from. *[F]*
+- **Dual magnification is ruled out as a FIS function.** All scan commands are known, and none belongs to it. *[F: F3712]*
+- **The best candidate is the JSM-5900.** Only on that model, and only for 240-line scans, the program also sets bits 1 and 2 of port 320. *[F: F3712, F5B77]* V1.32 does not know port 320, and terminus' table has no banks 4 to 6. That fits. *[F, D; the link is I]*
+- The split screens in the manual use saved files, not live scans. *[M: 151, 153]*
 
 ## What a fault looks like
 
@@ -165,8 +172,8 @@ A good U35 has SHA-256 `b4f288329738768f3e32bbdfaa98d8cbbba832d2cb2de827c9d91223
 
 | Question | What settles it |
 |---|---|
-| Which bank does each scan use? | Logic probe on U35 pins 27, 26 and 2 (MD2, MD1, MD0). Expected: SCAN1 = 0 1 1, SCAN2 and SCAN3 = 0 0 0, SCAN4 = 0 0 1 |
-| What uses banks 4, 5 and 6? | The same three pins in every scan and display mode the PC offers. Start with SCAN1, with EMP mode off and on. 1 0 0, 1 0 1 or 1 1 0 means one of them is in use |
+| Final proof of the bank for each scan | Logic probe on U35 pins 27, 26 and 2 (MD2, MD1, MD0). Expected: SCAN1 = 0 1 1, SCAN2 and SCAN3 = 0 0 0, SCAN4 = 0 0 1 |
+| What uses banks 4, 5 and 6? | The contents of U65, or the same three pins in SCAN1 with EMP mode off and on. Expected on a JSM-5600: always 0 1 1. 1 0 0, 1 0 1 or 1 1 0 means one of them is in use |
 | Does the table value start at DWA4? | With the power off this cannot be seen, because U32 is in between. In SCAN1, compare U36 pin 11 with DWA4 on U74 pin 18 at the start of a line: both should be high |
 | Are the lines that share a row averaged, or does the last one win? The simulation keeps the last one | Compare the live and saved picture of a fine horizontal pattern in SCAN4 |
 

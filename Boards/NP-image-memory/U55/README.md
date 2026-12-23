@@ -74,19 +74,17 @@ The FIS CPU writes the mode into **bits 7–5 of I/O port 0218**, from the routi
 
 The link from those bits to A14–A12 is inferred. The only values the program ever writes are 0, 1, 3, 4 and 7, which are exactly the five modes filled in the chips. *[F, D; I]*
 
-| Command | Mode | Port 0216 (alternative) | Probably |
-|---|---|---|---|
-| 0 | 7 | 00 | Scan1, 320 x 240 |
-| 1, 9 | 0 | 0C | Scan2, 640 x 480 |
-| 2, 12 | 0 | 51 (55) | Scan3, 640 x 480, 10 s |
-| 3, 7, 13 | 1 | 9A (9E) | Scan4 or photo, 1280 x 960, 80 s |
-| 4 | 1 | E2 (E6) | Scan4 or photo, 1280 x 960, 160 s |
-| 5, 8 | 3 | EB (EF) | 2560 x 1920, 160 s |
-| 6 | 4 | 9A (9E) | 80 s scan stored as 640 x 480, two lines per row |
-| 10 | 1 | 0A (0E) | Fast scan, 960 lines |
-| 11 | 3 | 0B (0F) | Fast scan, 1920 lines |
+| Mode | Commands | Picture |
+|---|---|---|
+| 7 | 0 | Scan 1, 320 x 240 |
+| 0 | 1, 2, 9, 12 | 640 x 480 |
+| 1 | 3, 4, 7, 10, 13 | 1280 x 960 |
+| 3 | 5, 8, 11 | 2560 x 1920 |
+| 4 | 6 | Photo of a frozen 640 x 480 picture, two photo lines for each stored row |
 
-*[Command, mode and port values: F. The last column is I, from the image size and the manual's times.]* The alternative is used when the variable at 0040:22D0 is not zero. It may be the 50/60 Hz setting *[I]*.
+*[Commands F: F68DA. Use: PC software 5.26, `SEM32.DLL`, which is newer than this firmware]* All commands with their port values are in the [FIS V1.32 list](../../NM-image-processor/FIS-V1.32/4-firmware.md#scan-modes). Port 216 has a second set of values for 60 Hz mains. *[F: F6B21, set by bus message 57]*
+
+**In mode 4 the two lines are neither averaged nor replaced.** The PC sends command 6 only while the picture is frozen, and FIS does not erase the memory first. *[SEM32 10018D9D, 1001A3D2; F: F397E]* So each stored row is only read, twice. *[I]*
 
 **The line counts fit the manual's scan times.** Frame time ÷ line time gives 250, 500, 1000 and 2000 lines. The tables use 240, 480, 960 and 1920 of them and leave 4, 8, 20 and 40 blank at the start. *[M: manual PDF p. 23, MP-65270 p. 1]*
 
@@ -146,13 +144,12 @@ The table only affects **rows**. Noise, wrong brightness, focus trouble or verti
 
 | Question | What settles it |
 |---|---|
-| Do bits 7–5 of port 0218 really drive A14–A12? | Logic probe on U55 pins 27, 26 and 2 while changing scan mode. Expect low-low-low in Scan2, low-low-high at 1280 x 960 and all high in Scan1 |
+| Final proof that bits 7–5 of port 0218 drive A14–A12 | Logic probe on U55 pins 27, 26 and 2 while changing scan mode. Expect low-low-low in Scan2, low-low-high at 1280 x 960 and all high in Scan1 |
 | Is this the S pair of sheet 51? | Power off, continuity from U55 and U81 data pins to the inputs of U78–U80 and U85–U87 |
 | Do the top 4 bits reach GALs U83, V4 and V32? | Power off, continuity from U55 pins 16–19 towards the counters, and from the counters to pins 4–7 of those GALs |
 | What stops storage on FFFF lines? The counters could carry over from FFFF to 0000 during the line | Scope the memory write strobe during the blank lines, or trace the GAL outputs for chip 15 |
-| Scan1 is 320 pixels wide, but its rows are 640 bytes apart. What is in the other half? | Dump image memory after a Scan1 freeze |
-| Does the live picture pass through image memory? | Pull U55 with power off, then see whether the live picture survives |
-| When is command 6 (mode 4) used, and are its two lines averaged or does the second replace the first? | Find who sends it in the EOS or PC program |
+| Scan1 is 320 pixels wide, but its rows are 640 bytes apart. What is in the other half? V1.32 does not erase the memory before Scan1, so probably remains of the last picture *[F: F397E; I]* | Dump image memory after a Scan1 freeze |
+| Does the live picture pass through image memory? On Filipe's newer board there is a [path without it](../U33/README.md#does-the-live-picture-need-u37), at least without averaging | Pull U55 with power off, then see whether the live picture survives |
 
 ## How this was checked
 

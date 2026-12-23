@@ -117,7 +117,24 @@ Selected inside U19. *[F, use from the program; names S: 49, 50, 52]*
 | 320, 330 | Image part. On a JSM-5600 they stay at their start values *[I]* |
 | F800–F82F, FFxx | Inside the V50: interrupts, timers, bus serial port, DMA |
 
-Bits of 218: 0 and 1 are single switches, 3 is freeze control, 5 to 7 are the scan format. The meaning of most single bits in 210 to 21E is unknown.
+**The image ports in detail.** The PC functions that use them show what they do. *[F; use D]*
+
+| Port | Bits | Meaning |
+|---|---|---|
+| 210 | 7 | Picture source: 1 = X-ray signal (XR1, XR2), 0 = all others *[F: F9BFA]* |
+| 210 | 0–3 | Always 0. The other bits are never set |
+| 212, 214 | all | Cursor lines on the picture: second and first vertical position |
+| 21C, 21E | all | The same, second and first horizontal position. Position units are 2 pixels |
+| 21A | all | Kind of cursor. 0 = off, 5 = one point *[I]*, 6 = a frame *[I]* |
+| 216 | all | Scan timing, see [scan modes](4-firmware.md#scan-modes) |
+| 218 | 5–7 | Scan format |
+| 218 | 3 | 1 = image memory frozen, or open for the processor |
+| 218 | 1 | 1 = keep the displayed picture as it is *[I: set for freeze, X-ray scans and photos of a frozen picture]* |
+| 218 | 0 | 0, then 1 = start the scan again |
+| 218 | 2, 4 | Never used |
+| 320 | 1, 2 | Set only for 240-line scans on a JSM-5900 *[F: F3712]* |
+
+**These ports are decoded in U32.** The address lines A1 to A10 and data lines D0 to D7 go straight to it, together with IOENA from U19. So U32 sees every value in the table. *[S: 51; that it also stores them is I]*
 
 <a id="checks-without-a-dump"></a>
 

@@ -17,9 +17,10 @@
 
 1. **Both dumps are complete and good.** One short rule rebuilds all 65,536 bytes with no difference. *[D]*
 2. **The chips are really 32 KB,** so nothing was missed when reading them. *[P: M27C256B; S: 51, 27C256]*
-3. **There is one table for each of five scan modes:** 0, 1, 3, 4 and 7. The other three are empty (FF). The FIS program V3.14 uses exactly these five numbers. *[D; F]*
-4. **The table is made for one 8 MB memory chip, U37.** One table step is 128 bytes, and 65,536 steps are exactly 8 MB. *[S: 55; P; the step size is I]*
-5. **A bad U33 or U34 scrambles or empties the stored image, and probably gives no error message.** *[I]*
+3. **There is one table for each of five scan formats:** 0, 1, 3, 4 and 7. The other three are empty (FF). The FIS program V3.14 uses exactly these five numbers. *[D; F]*
+4. **Format 4 is for photographing a frozen 640 x 480 picture.** Each stored row is read out twice, to fill the 960 lines of the photo. *[D: PC; F; the reading is I]*
+5. **The table is made for one 8 MB memory chip, U37.** One table step is 128 bytes, and 65,536 steps are exactly 8 MB. *[S: 55; P; the step size is I]*
+6. **A bad U33 or U34 scrambles or empties the stored image, and probably gives no error message.** *[I]*
 
 ## How far to trust each statement
 
@@ -27,6 +28,7 @@
 |---|---|
 | **D** | Proven. Read from the two dumps |
 | **F: address** | Proven. Read in Filipe's FIS program V3.14 (U20, U21), upper 64 KB, CPU address |
+| **D: PC** | Proven. Read in the PC software 5.26, `SEM32.DLL` |
 | **S: sheet** | Drawn on that schematic sheet (PDF page = sheet + 3). The drawing is for this board, PK02183 |
 | **P** | Seen in the photo of Filipe's board |
 | **M** | JEOL manual, scan speed table |
@@ -104,25 +106,28 @@ FFFF probably means "store nowhere" on terminus' board, because no memory chip h
 
 ### Who sets the mode
 
-The program writes the mode into **bits 7–5 of port 0218**. *[F: F583D–F5A2B, jump table F585E]* That these bits become PH MOD2–PH MOD0 inside U32 is *[I]*. The numbers fit exactly: the program only ever writes 0, 1, 3, 4 and 7. If two bits were swapped, 1, 3 or 4 would hit an empty table or the wrong image size. To prove it needs a measurement or the contents of U65, U32's start-up memory.
+The program writes the format into **bits 7–5 of port 0218**. *[F: F583D–F5A2B, jump table F585E]* U32 is wired to the processor bus and drives PH MOD0–2. *[S: 51]* That it passes these three bits on unchanged is *[I]*, but hardly in doubt:
 
-| Scan command | Mode | Port 0216 | Probably |
-|---|---|---|---|
-| 0 | 7 | 00, or 30 | Scan1, 320 x 240 |
-| 1 | 0 | 0C, or 3C | Scan2, 640 x 480 |
-| 2, 12 | 0 | 51 (55) | Scan3, 640 x 480 |
-| 3, 7, 13 | 1 | 9A (9E) | Scan4 or photo, 1280 x 960, 80 s |
-| 4 | 1 | E2 (E6) | Scan4 or photo, 1280 x 960, 160 s |
-| 5, 8 | 3 | EB (EF) | 2560 x 1920 |
-| 6 | 4 | 9A (9E) | 80 s scan kept as 640 x 480 |
-| 9 | 0 | 0C | Like 1 |
-| 10 | 1 | 0A (0E) | Fast scan, 960 rows |
-| 11 | 3 | 0B (0F) | Fast scan, 1920 rows |
-| 14 | 1 | 52 (56) | New in V3.14, 960 rows |
-| 15 | 7 | 30 | New in V3.14, 240 rows |
-| 16 | 0 | 3C | New in V3.14, 480 rows |
+- The program only ever writes 0, 1, 3, 4 and 7, the five filled tables. If two bits were swapped, 1, 3 or 4 would hit an empty table or the wrong image size.
+- The PC program uses each number for just the picture size that its table holds. *[D: PC]* For example, it sends the command for format 4 only when the frozen picture is 640 x 480.
 
-*[Command, mode and port values: F. Last column: I.]* Values in brackets are used when the word at 0040:2A1E is not 0, probably for 60 Hz mains *[I]*. The "or" values of commands 0 and 1 are used when the word at 0040:4EB4 is not 0.
+| Format | Scan commands | Picture |
+|---|---|---|
+| 7 | 0, 15 | Scan 1, 320 x 240 |
+| 0 | 1, 2, 9, 12, 16 | 640 x 480 |
+| 1 | 3, 4, 7, 10, 13, 14 | 1280 x 960 |
+| 3 | 5, 8, 11 | 2560 x 1920 |
+| 4 | 6 | Photo of a frozen 640 x 480 picture |
+
+*[F, D: PC]* Every command with its port values and use is in the [FIS V3.14 list](../FIS-V3.14/4-firmware.md#scan-modes).
+
+**Command 6 does not write to the memory.** The PC sends it only while the picture is frozen, and nothing releases the freeze first. *[D: PC, 10018D9D, 1001A3D2]* FIS does not erase the memory either, as it does before a normal scan. *[F: F3712]* So the two lines of a row are neither averaged nor replaced. Both read the same stored row. *[I]*
+
+### Does the live picture need U37?
+
+**There is a direct path without it.** The tables U46 and U47 put the new picture value on the lines ID0–ID15. The display memory U58 hangs on these lines, while U37 sits behind U19. *[S: 50, 52, 54, 55]* With averaging 1 the value depends only on the new signal. *[D: PC, 1000F312]* So the live picture should survive a bad U37, U33 or U34. *[I]*
+
+With averaging above 1 the old value is mixed in. Whether it comes from U37 or from U58 is not visible on the drawing.
 
 ## What a fault would look like
 
@@ -162,10 +167,9 @@ It lists every wrong entry with mode and line.
 
 | Question | What settles it |
 |---|---|
-| Do bits 7–5 of port 0218 drive A14–A12? | Logic probe on U33 pins 27, 26, 2 while changing the scan. Expected: 1 1 1 in Scan1, 0 0 0 in Scan2, 0 0 1 at 1280 x 960 |
+| Final proof that bits 7–5 of port 0218 drive A14–A12 | Logic probe on U33 pins 27, 26, 2 while changing the scan. Expected: 1 1 1 in Scan1, 0 0 0 in Scan2, 0 0 1 at 1280 x 960 |
 | Are the lines before and after the image really written? | Scope the write signal of U37 (pin 13) during those lines |
-| Does the live picture pass through U37? | Pull U33 and U34 with the power off, and see whether the live picture survives |
-| When is mode 4 used, and are its two lines averaged? | Follow scan command 6 back to the PC or EOS program |
+| Does averaging take the old value from U37 or from U58? | Set averaging above 1 with U33 and U34 removed (power off to pull them), and see whether the live picture still averages |
 | Why does the table run to twice the height? | Unknown. It may only be a safety margin |
 
 ## How this was checked

@@ -13,7 +13,7 @@ The device calls itself `JEOL    PCSEM           0.00`. Commands have 6 bytes, o
 | 03 | Reason for status 2, see [error codes](#error-codes) | 18 bytes in |
 | 12 | Identity | 36 bytes in |
 | C0 | Send a bus message. Length byte = message length + 1 | out |
-| **C1** | Photo and frame capture. Bytes `00 00` start photo, `00 01 n m` set frame counts, `01 00 n` capture after n frames *[F: FA2A4]* | out |
+| **C1** | Capture after a number of frames, see [below](#c1-capture-after-n-frames) | out |
 | C2 00 | Scan mode, in byte 4 | none |
 | C2 01, 02 | Displayed memory format, exposure meter | none |
 | C3 | Image and photo functions | out |
@@ -70,6 +70,16 @@ FA 00 00 00 00 00 00 LH LL 00     L = number of data bytes
 | 63, 64, 65, 69, 71, 73, 79 | the same |
 | **any other**, for example 61, 70, 77 | **None. Always ends with code 82** |
 
+### C1: capture after n frames
+
+| Data | Effect | Sent by 5.26 for |
+|---|---|---|
+| `01 00 00 00 n 00` | Start the scan again, then freeze after n frames | Freeze after averaging. n = the averaging number |
+| `00 01 00 04 n m 00 00` | Set two frame counts, n and m | `PreScanFrame` and `AcqFrame` in `semmgr.ini` `[EPSON]` |
+| `00 00 00 00` | Start: n frames ahead, then m frames into the picture, then hold it. The printer line pulses one frame before the picture begins | The same |
+
+*[F: FA2A4, F05E9; D: SEM32 1001A8DC, 100323DD, 10032487]*
+
 ### Error codes
 
 | Key | Code | Meaning |
@@ -85,29 +95,34 @@ FA 00 00 00 00 00 00 LH LL 00     L = number of data bytes
 
 ## Scan modes
 
-Written by `C2 00`. 50 Hz setting, 60 Hz in brackets. EMP mode = register 25 is on. *[E: `scan_modes`]*
+Set by `C2 00`. Port values are for 50 Hz mains, 60 Hz in brackets. *[ports E: `scan_modes`; use D: SEM32 10019B06, 1001A3D2, 1001A26F, 1000C135, 100065A1]*
 
-| Mode | Port 218 | Port 216 | Port 216 in EMP mode |
-|---|---|---|---|
-| 0 | E1 | 00 | 30 |
-| 1 | 01 | 0C | 3C |
-| 2 | 01 | 51 (55) | the same |
-| 3 | 21 | 9A (9E) | the same |
-| 4 | 21 | E2 (E6) | the same |
-| 5 | 61 | EB (EF) | the same |
-| 6 | 81 | 9A (9E) | the same |
-| 7 | 21 | 9A (9E) | the same |
-| 8 | 61 | EB (EF) | the same |
-| 9 | 01 | 0C | the same |
-| 10 | 21 | 0A (0E) | the same |
-| 11 | 61 | 0B (0F) | the same |
-| 12 | 01 | 51 (55) | the same |
-| 13 | 21 | 9A (9E) | the same |
-| 14 | 21 | 52 (56) | the same |
-| 15 | E1 | 30 | the same |
-| 16 | 01 | 3C | the same |
+| Mode | Port 218 | Port 216 | [U33/U34](../U33/README.md) bank | Used by PC software 5.26 for |
+|---|---|---|---|---|
+| 0 | E1 | 00 | 7 | Scan 1, 320 x 240 |
+| 1 | 01 | 0C | 0 | Scan 2, 640 x 480. Also X-ray area scan |
+| 2 | 01 | 51 (55) | 0 | Scan 3, 10 s, 640 x 480 |
+| 3 | 21 | 9A (9E) | 1 | Scan 4 or photo, 80 s, 1280 x 960 |
+| 4 | 21 | E2 (E6) | 1 | Scan 4 or photo, 160 s, 1280 x 960 |
+| 5 | 61 | EB (EF) | 3 | Scan 4 or photo, 160 s, 2560 x 1920. Only with [`EIM=ON`](../../../Software/5.26/2-settings.md#options-fitted) |
+| **6** | 81 | 9A (9E) | 4 | **Photo of a frozen 640 x 480 picture** |
+| 7 | 21 | 9A (9E) | 1 | Photo of a frozen 1280 x 960 picture |
+| 8 | 61 | EB (EF) | 3 | Photo of a frozen 2560 x 1920 picture |
+| 9 | 01 | 0C | 0 | Show a 640 x 480 picture sent by the PC |
+| 10 | 21 | 0A (0E) | 1 | The same, 1280 x 960 |
+| 11 | 61 | 0B (0F) | 3 | The same, 2560 x 1920 |
+| 12 | 01 | 51 (55) | 0 | X-ray line scan, 10 s |
+| 13 | 21 | 9A (9E) | 1 | X-ray line scan, 80 s |
+| **14** | 21 | 52 (56) | 1 | **Scan 3 at 20 s, 1280 x 960** |
+| **15** | E1 | 30 | 7 | **Scan 1 with the LVSE detector** |
+| **16** | 01 | 3C | 0 | **Scan 2 with the LVSE detector** |
 
-Modes 14, 15 and 16 and the EMP variants are new since V1.32. What the values select is in the [line table notes](../U33/README.md).
+- **5.26 does not use modes 14, 15 and 16 on a JSM-5600.** It shows the 20 s choice only for the JSM-6060, 6360 and 6460. It skips 15 and 16 if `sem.ini` says JSM-5500, 5510, 5600 or 5610. *[D: Jsm5000 54538A; SEM32 1001999D, 1002A157]* All three are new since V1.32.
+- **In EMP mode** (register 25 on) mode 0 uses 30 and mode 1 uses 3C, the same as modes 15 and 16. The other modes do not change. *[E]*
+- **Modes 6 to 11 work with a picture that is already stored.** FIS erases the image memory before modes 0 to 5 and 14 to 16, but not before these. *[F: F3712]*
+- **The 60 Hz value** is used after bus message `5704`, the EOS answer to the PC's mains setting. `5702` returns to 50 Hz. *[F: F8964; D: sem_InitPowerSync]*
+- **Low digit of port 216:** 0 = 240 lines, C = 480, 1 or 5 = 480, A or E = 960, B or F = 1920. The high digit goes with the speed. *[from the table; that the hardware decodes it this way is I]*
+- Modes above 16 change nothing. *[F: F583D]*
 
 ## RS485 bus
 

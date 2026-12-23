@@ -14,7 +14,7 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 
 | Message | Does | Danger | What protects against it |
 |---|---|---|---|
-| **HT `40 01`** | **High voltage on** | **Up to 30 kV. Can kill if a cover, cable or the gun is open** | The HT READY line from EVAC, in hardware. The PC button also checks the vacuum, the raw command does not. *[[HT](../../Boards/BJ-high-voltage/HT-V1.21/README.md); D: Jsm5000 46CC00]* |
+| **HT `40 01`** | **High voltage on** | **Up to 30 kV. Can kill if a cover, cable or the gun is open** | The HT READY line from EVAC, in hardware. The PC button also checks the vacuum, the raw command does not. **The PC can also send it [by itself](3-running.md#when-the-pc-switches-ht).** *[[HT](../../Boards/BJ-high-voltage/HT-V1.21/README.md); D: Jsm5000 46CC00]* |
 | HT `01 nn` | Filament setting, 00 to FF | FF is the maximum and can burn the filament | Nothing in the link. The library refuses it only with a LaB6 gun and HT off. *[D: 10010298]* |
 | HT `40 00` within 3 s of lowering the filament | High voltage off | **Known firmware fault: the filament can jump to its maximum and stay there** | Wait 3 s first. [Details](../../Boards/BJ-high-voltage/HT-V1.21/README.md#read-this-first-the-filament-can-stay-at-full-heat-after-ht-off) |
 | HT `69 01` | Lower collector voltage | Changes a voltage on the detector supply | |
@@ -53,7 +53,7 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | `C2 01 00 00 nn 00` | Picture memory: 0 running, 1 frozen | |
 | `C2 02` | Exposure meter | |
 | `C3 00 00 00 nn 00` | Photo and picture functions, see below | nn bytes out |
-| `C1 00 00 00 nn 00` (new) | A function for picture recording. Use not worked out | nn bytes out |
+| `C1 00 00 00 nn 00` (new) | Freeze or record after a number of frames, see [FIS V3.14](../../Boards/NP-image-memory/FIS-V3.14/4-firmware.md#c1-capture-after-n-frames) | nn bytes out |
 | `E0 00 tt 00 ...` | Brightness table tt, 0 or 1 | 64 KB out |
 | `E8`, `EA` | [Read or write the picture](3-running.md#pictures) | |
 | `EC 00 00 00 00 00 00 02 80 00` | Line profile | 640 bytes in |
@@ -69,8 +69,9 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 | 01 | Photo text: magnification, number, title, date |
 | 02 `00 00 01` | Start the print |
 | 03, 04 | Draw one character, clear the text |
-| 05 | Lines on the picture |
-| 06, 07 | Two picture switches. In V1.32 they are bits of port 218 |
+| 05 | Cursor lines on the picture. Second byte: 0 = kind, 1 to 4 = positions |
+| 06 | 00 = keep the displayed picture *[I]*, 01 = normal. Bit 1 of port 218, inverted |
+| 07 | 00, then 01 = start the scan again. Bit 0 of port 218 |
 | 08 | Freeze: 01 = wait for the end of the picture, then freeze *[I]*, 00 = off |
 
 ## Board messages
@@ -83,12 +84,12 @@ What one JEOL function sends is in the [function list](listings/all-functions-5.
 |---|---|---|---|
 | ⚠ `42 01` | sem_StartEvac | Pump down | 01 |
 | ⚠ `43 01` | sem_StartVent | Vent | 01 = 05 |
-| `43 20`, `43 21` | sem_SetVentMode | Vent option off, on *[I]* | |
+| `43 20`, `43 21` | sem_SetVentMode | [Vent option](../../Boards/FP-low-vacuum/LV-V1.07/2-operation.md) off, on: set 270 Pa before the chamber is vented. A box in the specimen window, never sent at the start *[D: 1000B3C7, Jsm5000 5685CD]* | |
 | ⚠ `44 00`, `44 01` | sem_SetVacuumMode | High, low vacuum | 00 |
 | ⚠ `45 01`, `46 01` | sem_StartAlcEvac, sem_StartAlcVent | Airlock pump, vent | 0F |
 | `63 FF`, `64 FF`, `65 FF` | sem_ReqVacuumStatus | Report state, fault, DIP switches | 01, 02, 03 |
 | `77 E1`, `77 E0` | sem_SetEvacOperationMode 0, 1 | Front panel on, off | |
-| `78 nn` | sem_SetStageType | Stage type | |
+| `78 nn` | sem_SetStageType | Stage type, from `seminfo.ini`: 00 STD, 01 CRU, 02 TSLD, 03 HS. Sent at every start and from the stage menu. For the fourth type, SHIC, the library sends nothing, so **5.26 never sends 04** *[D: 1000966C, 10009370]* | |
 
 Vacuum state in register 01: 0 starting or locked, 1 DP BACK, 2 PRE EVAC, 3 EVAC, 4 HT READY, 5 VENT. A refused vent gives fault 6. *[F: [EVAC V2.01](../../Boards/FH-vacuum/EVAC-V2.01/4-firmware.md#rs485-bus), terminus. For Filipe's V2.07 see [what is known](../../Boards/FH-vacuum/EVAC-V2.07/README.md)]*
 
@@ -133,11 +134,11 @@ Values and limits are in the [EOS V1.34 tables](../../Boards/CD-electron-optics/
 | `47 00/01` | Beam on, beam blanked | | 24 |
 | `48 01`, `48 11` | Reset all lenses, objective only | | 34 |
 | `49 00/01` | Focus wobbler | | 37 |
-| `4B nn` | Scan mode. Must fit `C2 00` | | 51 |
-| `4F nn` | Signal: 0 SEI, 1 BEI, see [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md) | | 82 |
-| `50 00/01`, `51 nn`, `5C 00/01` | Shadow, backscatter segments and gain, inverted picture | | 83, 87, 85 |
+| `4B nn` | Scan mode. Must fit `C2 00`. [Which ones the PC sends](#scan-modes-and-signals) | | 51 |
+| `4F nn` | [Signal](#scan-modes-and-signals) | | 82 |
+| `50 00/01`, `51 nn`, `5C 00/01` | Shadow, backscatter segments and gain, inverted picture. [When 5.26 sends `5C`](#scan-modes-and-signals) | | 83, 87, 85 |
 | `57 00/01` | Mains 50, 60 Hz | | |
-| `77 D0/D1` | EMP off, on | | 25 |
+| `77 D0/D1` | EMP off, on. **EMP is the emission pattern,** a view for aligning a LaB6 gun. The PC offers it only if a LaB6 gun (LBG) is reported *[D: 10011436, 100114F5, caption at Jsm5000 51D97D]* | | 25 |
 | `79 00/01` | Chamber scope off, on. **The library switches HT off first,** the raw command does not. *[D: 100201F0]* | | |
 | `1C`, `1E`, `1F` | [Alignment tables](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#calibration-commands), sent at every start | | A4 to BC |
 
@@ -146,6 +147,25 @@ A scan speed change is not one command. The library sends about 20 in a fixed or
 ```bash
 python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetScanSpeed 1
 ```
+
+#### Scan modes and signals
+
+**Signals that 5.26 sends with `4F`.** The second column is for a microscope with the optional signal switch, `[SSU] SSU=ON` in `semmgr.ini`. *[D: 100117BA]*
+
+| Signal | Normal | With signal switch |
+|---|---|---|
+| SEI, REF, TOPO, COMPO, SHADOW, XR1, XR2 | 00 to 06 | the same |
+| CLI | 07 | 13 |
+| EMF | 08 | 14 |
+| AUX | 0A | 15 if `[SSU] AUX=1`, otherwise 16 |
+| BEIC, BEIR, BEIY | 0B for all three | 10, 11, 12 |
+| LVSE | 0C | 17 |
+
+TEI has a name in the library but no number, so 09 is never sent. Neither are 0D, 0E and 0F.
+
+**Inverted picture, `5C`.** The library sends it just before every signal change: 01 (normal) for all signals except LVSE, 00 (inverted) for LVSE, and the stored setting for TOPO, COMPO and SHADOW. *[D: 100117BA, 10007AD9]* **The user cannot invert an SEI picture.** The library has a function for it, `sem_SetPolarity`, but nothing in the main program calls it. *[D: no call to 431708 in Jsm5000]* The automatic functions do not check or change it. *[D: 10002BC2, 10002CC0, 10002DBE]*
+
+**Scan mode 0A is sent only for a "Scan 3" speed that is not 0,** together with FIS scan mode 0E. *[D: 10019E76, 1001999D]* The box for it is shown only on the models JSM-6060, 6360 and 6460. *[D: Jsm5000 54538A]* On a JSM-5600 or 5610 it needs a changed `SCAN3SPEED`, or `PHOTOSPEED=3`, in `seminfo.ini`. The setup window offers neither. EOS V1.23 and V1.34 [have no values for this mode](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md).
 
 ### Automatic functions (AUTO)
 
@@ -156,11 +176,11 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetScanSpeed 1
 | ⚠ `61 80` | Complete gun alignment. Changes filament, tilt and shift | 93 |
 | ⚠ `61 A0` | Filament only | 97, FIS V3.14 only |
 | `61 B0` | Tilt and shift only | 98, FIS V3.14 only |
-| `52 01` | Contrast and brightness | 90 |
-| `53 01` | Focus | 92 |
-| `54 01` | Stigmator | 91 |
+| `52 01` | Contrast and brightness. Button ACB | 90 |
+| `53 01` | Focus. Button AUTO FOCUS | 92 |
+| `54 01` | Stigmator. Button AUTO STIG | 91 |
 | `5E 01`, `02`, `03` | Before a photo: focus, contrast, both | 94 |
-| `5B 01` | Stop | |
+| `5B 01` | Stop. 5.26 sends it only when the filament burns out during gun alignment, no button does *[D: SEMMGR32 401375; the reason is I]* | |
 | `1B nn`, `55 nn` | Target values, options | |
 | `6A 00`, `6A 01` | V2.05 only. 01 = complete alignment at 5 kV instead of 30 kV if the set kV is below 5 | 96, FIS V3.14 only |
 
@@ -168,7 +188,8 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetScanSpeed 1
 
 - **The PC starts a gun alignment with `61`, not `41`.** The HT board hears it, checks that the filament has current, and then starts AUTO with `41 01`, `41 A1` or `41 B1`. AUTO V2.05 answers with 04, A4 or B4 when it starts and 02, A2 or B2 when it ends. On terminus' boards only `61 80` fits: HT V1.18 knows only that one, and AUTO V1.24 always does the complete alignment. [Who sends them](../../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#who-sends-them)
 - **Gun alignment can be limited to the filament by a setting on the PC.** See [the model name](3-running.md#the-model-name-in-semini).
-- **"Finished" does not mean that it worked.** AUTO does not report failure. The library starts these functions only with HT on, beam not blanked, and no external scan. *[D: 10002BC2]*
+- **"Finished" does not mean that it worked.** AUTO does not report failure. The library starts these functions only with HT on, beam not blanked, and no external scan. *[D: 10002BC2]* The three buttons: *[D: Jsm5000 46BFC0]*
+- **The PC does not notice a missing start or end report.** See [automatic functions](3-running.md#automatic-functions).
 - The other differences are in [changes from V1.24](../../Boards/CD-electron-optics/V50-AUTO-V2.05/5-changes-from-v1.24.md).
 
 ### Low vacuum (LV)
@@ -183,7 +204,7 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetScanSpeed 1
 | `71 03 00 00` | Release a valve lock | 08 |
 | `71 40`, `71 41`, ⚠ `71 42`, `71 43` | Table write, table read, learning run, time limit | 49 to 4B |
 
-*[F: [LV V1.07](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#received)]* If EVAC reports a low vacuum machine, the PC sends the `71 40` table entries at every start. They replace the needle table in the board, [with zeros if the PC has no table](3-running.md#start-up-of-pc-software-526). *[D: 10013A50, 1001404B]* They are not in the start-up list here, because the emulated microscope has no low vacuum.
+*[F: [LV V1.07](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#received)]* If EVAC reports a low vacuum machine, the PC sends the `71 40` table entries at every start. They replace the learned needle table in the board, [with zeros if the PC has no table](3-running.md#start-up-of-pc-software-526). *[D: 10013A50, 1001404B]* When the software is closed normally, it reads the table back with `71 41 FF` and saves it in `adjust.ini`. *[D: 10013BB7]* They are not in the start-up list here, because the emulated microscope has no low vacuum.
 
 ### Accessories (OPTION) and photo (PRD)
 

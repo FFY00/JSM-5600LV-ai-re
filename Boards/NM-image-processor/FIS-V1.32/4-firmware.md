@@ -43,21 +43,24 @@ The device calls itself `JEOL    PCSEM           0.00`, type 3 (processor). Comm
 
 ## Scan modes
 
-Values written for `C2 00`, 50 Hz setting, and the 60 Hz timing in brackets. *[E: `scan_modes`]*
+Values written for `C2 00`, 50 Hz setting, and the 60 Hz timing in brackets. *[E: `scan_modes`; use D, from software 5.26, which is newer than this firmware]*
 
-| Mode | Port 218 | Port 216 |
-|---|---|---|
-| 0 | E1 | 00 |
-| 1, 9 | 01 | 0C |
-| 2, 12 | 01 | 51 (55) |
-| 3, 7, 13 | 21 | 9A (9E) |
-| 4 | 21 | E2 (E6) |
-| 5, 8 | 61 | EB (EF) |
-| 6 | 81 | 9A (9E) |
-| 10 | 21 | 0A (0E) |
-| 11 | 61 | 0B (0F) |
+| Mode | Port 218 | Port 216 | [U55/U81](../../NP-image-memory/U55/README.md) bank | Use |
+|---|---|---|---|---|
+| 0 | E1 | 00 | 7 | Scan 1, 320 x 240 |
+| 1 | 01 | 0C | 0 | Scan 2, 640 x 480 |
+| 2 | 01 | 51 (55) | 0 | Scan 3, 10 s, 640 x 480 |
+| 3 | 21 | 9A (9E) | 1 | Scan 4 or photo, 80 s, 1280 x 960 |
+| 4 | 21 | E2 (E6) | 1 | The same, 160 s |
+| 5 | 61 | EB (EF) | 3 | The same, 160 s, 2560 x 1920 |
+| 6 | 81 | 9A (9E) | 4 | Photo of a frozen 640 x 480 picture |
+| 7 | 21 | 9A (9E) | 1 | Photo of a frozen 1280 x 960 picture |
+| 8 | 61 | EB (EF) | 3 | Photo of a frozen 2560 x 1920 picture |
+| 9, 10, 11 | 01, 21, 61 | 0C, 0A (0E), 0B (0F) | 0, 1, 3 | Show a picture sent by the PC: 640, 1280, 2560 wide |
+| 12, 13 | 01, 21 | 51 (55), 9A (9E) | 0, 1 | X-ray line scan |
 
-What each mode looks like is in the [NP line table notes](../../NP-image-memory/U55/README.md).
+- **V1.32 ignores modes 14 and above.** The scan stays as it was. *[F: F68DA]*
+- **It erases the image memory only before modes 1 to 5.** *[F: F397E]* Modes 6 to 11 need the stored picture. Mode 0 is an exception that V3.14 no longer has.
 
 ## RS485 bus
 

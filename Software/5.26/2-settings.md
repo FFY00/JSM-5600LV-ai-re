@@ -72,7 +72,7 @@ No other difference between JSM-5600 and JSM-5610 was found in `Jsm5000.exe` or 
 
 The low vacuum system is **not** in this list. The program asks the microscope for it at every start. *[SEM32 1000B1EA]* `[DETECTOR] SED` and `REF` are ON by default and hide the detector when OFF.
 
-More keys in `sem.ini` `[Option]` that `Option.exe` does not show, all OFF by default: `DTP` (reports, ON in the supplied file), `IFS` (image album), `DFC` (dynamic focus), `IPS` (look-up table and image tools, *I*), `DMG` (dual magnification, *I*), `SCL` (scaler, *I*), `EIM` (*meaning unknown*). `DFC`, `IPS` and one more group are needed only on the JSM-5500, 5510 and 6060. *[Jsm5000 4B2C20, 4B2F56, 4B3AC7]*
+More keys in `sem.ini` `[Option]` that `Option.exe` does not show, all OFF by default: `DTP` (reports, ON in the supplied file), `IFS` (image album), `DFC` (dynamic focus), `IPS` (look-up table and image tools, *I*), `DMG` (dual magnification, *I*), `SCL` (scaler, *I*), `EIM` (2560 x 1920 pictures. It adds this size to the lists for scan 4 and photo. JEOL sold it as MP-65270, "Expanding Image Memory Soft"). `DFC`, `IPS` and one more group are needed only on the JSM-5500, 5510 and 6060. *[Jsm5000 4B2C20, 4B2F56, 4B3AC7; EIM: 4B3997, 5451C2]*
 
 ## Adjustment values in adjust.ini
 

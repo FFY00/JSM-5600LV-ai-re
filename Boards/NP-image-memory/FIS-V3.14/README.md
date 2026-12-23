@@ -46,6 +46,11 @@ The FIS CPU connects the PC to the microscope and is the master of the bus betwe
 
 > **Do not put V1.32 into this board, or V3.14 into an NM board.** The SCSI chips differ, and each program controls its own chip register by register. The PC would not find the microscope. *[F, S: 52; the result is I]*
 
+## Settled without a measurement
+
+- **Scan modes 14, 15 and 16** are a 20 s scan and the two fast scans for the LVSE detector. 5.26 does not use them on a JSM-5600. [Table](4-firmware.md#scan-modes)
+- **If the image logic is not ready, FIS never starts.** The program waits for port 150 bit 7, the signal CPUENA from U19 pin 210, without a limit. *[F: F5053; S: 49, 50; E: `np_not_ready`]* If the board is dead, measure this signal.
+
 ## How far to trust each statement
 
 | Mark | Meaning |
@@ -84,9 +89,7 @@ U20 holds the even bytes and U21 the odd ones. The chips look the same, and swap
 |---|---|
 | Does the real bus behave like this? | Record NM6 pins 2 and 3 with an RS485 adapter at 9600 baud, 8N1, during power-on |
 | Does a SCSI bus reset free the real board too? | Break off a transfer from a test PC, reset the SCSI bus, then ask for the version |
-| What does FIS do if the image logic is not ready? | The program waits without a limit. Measure U10 bit 7 (CPUENA) when the board does not start |
 | Does the debug text really appear on NM2? | Set S1 switch 8 OFF with the power off, connect a serial adapter, switch on. See [debug text](3-troubleshooting.md#debug-text-on-nm2) |
-| Which picture belongs to scan modes 14, 15 and 16? | Watch ports 216 and 218, or try them. See the [line table notes](../U35/README.md) |
 
 ## How this was checked
 

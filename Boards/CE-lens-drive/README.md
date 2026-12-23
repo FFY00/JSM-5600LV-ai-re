@@ -169,4 +169,4 @@ The dynamic focus and the wobbler share one path. Bit 0 of latch U22 (WOBB_ON) a
 | D | 1998-10-19 | R120, R121, R122 added: about 1 mV of negative offset on OL and CL1, probably so that they reach zero *[C; purpose I]* |
 | E | 1999-02-28 | R83, R84, R89, R90 150 → 75 kΩ. Filipe's board has 75 kΩ *[P]* |
 
-Labels on the drawing that are wrong: CE9 comes from "PK02131 CD2". It is CD6 on PK02161. CE6 goes to "PK02133 CN23". It is CH2. TM3 is called GUARD on sheet 18 and GND on sheet 28.
+Labels on the drawing that are wrong: CE9 comes from "PK02131 CD2". It is CD6 on PK02161. CE6 goes to "PK02133 CN23". It is CH2. TM3 is called GUARD on sheet 18, where the shield of the CE5 cable ends on it, and GND on sheet 28. On the board it is 0 V, not chassis: the chassis point is TM1.

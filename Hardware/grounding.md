@@ -33,8 +33,8 @@ Thickness in mm². Measure each with the mains plug out: well under 1 Ω.
 | no number | Oil tank G22 | HT DRIVE board TM1 | 1.25 | 0 V of BH | HT unstable, BH at risk *[I]* |
 | W312 | Oil tank G22 | BJ TM1 | 5.5 | Analogue 0 V of BJ | Wrong HT readings *[I]* |
 | **W189** | TM2, 4th screw | BJ TM2 | 5.5 | 0 V of the +5 V on BJ | See [three ground wires](../sem-ffy00.md#three-ground-wires-are-missing) |
-| **W188** | TM2, 2nd screw | CE TM2 | 5.5 | 0 V of the lens board | Same page |
-| **W254** | TM2, 2nd screw | CE TM3 | 5.5 | Shields of the lens board | Same page |
+| **W188** | TM2, 2nd screw | CE TM2 | 5.5 | 0 V at the current-sense resistors and the reference of the lens board *[S: 30, 31]* | Same page |
+| **W254** | TM2, 2nd screw | CE TM3 | 5.5 | 0 V of the supplies and the logic of the lens board *[S: 28]*. The shield of the stigmator cable CE5 also ends here *[S: 18]* | Same page |
 | W198 | BJ chassis | DH chassis | 1.25 | Shields | Noise in the picture *[I]* |
 | W182 | Supply TM1 | TM2 | 5.5 | Mains earth into the star | **Shock danger** |
 | W179 | TM2 | TM4 | 5.5 | | |

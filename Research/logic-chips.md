@@ -67,7 +67,7 @@ Fading turns programmed 0s into 1s. At a lower supply voltage the chip still see
 | Choice | Status | Good to know |
 |---|---|---|
 | GAL16V8D | [Ended by Lattice](https://www.latticesemi.com/Support/MatureAndDiscontinuedDevices). The last deliveries were due by the end of 2014, seen in search results only | Only old stock. Used or relabelled chips are possible, so test by programming |
-| **ATF16V8B** (Microchip) | [Data sheet](https://www.rcscomponents.kiev.ua/datasheets/ATF16V8B.pdf): 20 years, 100 rewrites. [Still sold as ATF16V8B-15PU](https://at.rs-online.com/web/p/splds/1278203), seen in search results only | **Best choice.** Same fuse file. Open inputs are pulled high, as in the GAL |
+| **ATF16V8B** (Microchip) | [Data sheet](https://www.rcscomponents.kiev.ua/datasheets/ATF16V8B.pdf): 20 years, 100 rewrites. [In production](https://www.microchip.com/en-us/product/ATF16V8B), 20-pin DIP type ATF16V8B-15PU, seen in search results only | **Best choice.** Same fuse file. Open inputs are pulled high, as in the GAL |
 | ATF16V8C (Microchip) | [In production](https://www.microchip.com/en-us/product/atf16v8c), [data sheet](https://www.farnell.com/datasheets/2295879.pdf) | Open inputs stay at their last level instead of going high. Pin 4 can become a power-down pin: choose "ATF16V8C", not "ATF16V8CEXT", in the programmer |
 
 **Avoid the low-power type ATF16V8BQL as well.** A [replacement project for the Apple SE/30](https://git.applefritter.com/Macintosh-HW/SE30/blame/commit/53c76a8ba022d7c707c2aea1b51e950eb0a666a4/README.md) reports that some low-power B chips do not work there, and also suspects the C type because of its inputs. *First-hand, one computer type, seen in search results only.*
@@ -146,7 +146,10 @@ The chip runs on 3.3 V but its inputs accept 5 V. AMD took the last orders on [2
 
 ### Replacing U29 or U65 with a copy
 
-**An AT17LV010 in the 8-pin case should fit,** once there is a copy to write into it. *[I, from the data sheets; nobody was found who has done it]*
+**An AT17LV010 in the 8-pin case should fit,** once there is a copy to write into it. *[I, from the data sheets; nobody was found who has done it]* The maker's own papers support this, seen in search results only:
+
+- Microchip advises [replacing Xilinx start-up memories by the AT17 series](https://www.microchip.com/content/dam/mchp/documents/FPGA/pld-design-resources/Conversion%20from%20Xilinx%20to%20FPGAs.PDF).
+- It calls the [AT17N series](https://dtsheet.com/model/867876) pin compatible with the 3.3 V sister types XC17S...XL, and names the AT17LV010 as the successor of the AT17N010. **Do not buy the AT17N itself:** it is for 3.3 V only.
 
 | | XC17S40 | [AT17LV010](https://static.chipdip.ru/lib/204/DOC000204533.pdf) |
 |---|---|---|
@@ -158,13 +161,13 @@ The chip runs on 3.3 V but its inputs accept 5 V. AMD took the last orders on [2
 | Supply | 5 V | 3.3 V or 5 V |
 | Made today | No | [Yes](https://www.microchip.com/en-us/product/AT17LV010) |
 
-The T56 programmer lists it, the TL866II Plus and T48 do not. Measure pins 6 and 7 of the empty socket first: the drawing does not show them. The bit order in the file can be reversed between programs, so check a written chip in a second reader or by recording its start.
+The T56 programmer lists it, the TL866II Plus and T48 do not. It can also be written over two wires by a small self-made programmer, [as the maker describes](https://extranet.mandieselturbo.com/electronics/datasheets/MicroChip/AT17LVxxx/doc0437.pdf). No ready-made free one was found. Measure pins 6 and 7 of the empty socket first: the drawing does not show them. The bit order in the file can be reversed between programs, so check a written chip in a second reader or by recording its start.
 
 **The logic chips can also be loaded from outside,** through NP30 and NP31. With MODE high, an XCS40 waits for data and clock from another device. So a saved copy can start the board even without U29 or U65. *[I, from the Spartan data sheet and sheets 50 and 51]*
 
 ### What a copy would tell us
 
-[Project Combine](https://prjunnamed.github.io/prjcombine/) has worked out the file format of the Spartan and XC9500XL chips. **So the logic in U29, U65 and U67 could be decoded,** like the GALs. That would be a large job for the two XCS40, and no ready-made tool that writes out the circuit was found. An attempt on an older Xilinx type in the [Weather STAR 4000 project](https://hackaday.io/project/178144-reverse-engineering-the-weather-star-4000/log/190204-the-fpgas) was given up because the scripts had faults, search result only.
+[Project Combine](https://prjunnamed.github.io/prjcombine/) has worked out the file format of the Spartan and XC9500XL chips. **So the logic in U29, U65 and U67 could be decoded,** like the GALs. That would be a large job for the two XCS40, and no ready-made tool that writes out the circuit was found. An attempt on an older Xilinx type in the [Weather STAR 4000 project](https://hackaday.io/project/178144-reverse-engineering-the-weather-star-4000/log/190204-the-fpgas) was given up because the scripts had faults, search result only. The owner of [another machine with XCS40 and XC17S40 chips](https://red.127.pp.ua/r/FPGA/comments/1kh5ivl/is_it_possible_to_view_the_configuration_of_a) asked on Reddit how to view the contents. The answers seen named no tool either, search result only.
 
 ## Program and table memories
 
@@ -209,6 +212,7 @@ In `Research/downloads/logic-chips/`, not in the repository. "Link above" and pl
 | `at17lv.pdf` | AT17LV data sheet | `3a10cd9b25503478e5d0ea394b1cea12bf7cccc40c0d8801f0cf4ff54cf01533` |
 | `atf16v8b.pdf` | ATF16V8B data sheet | `3bc25db4c562509890ec758c1cf0d379b7efa81f9657354fb554b6c82202ba56` |
 | `atf16v8c.pdf` | ATF16V8C data sheet | `695c065b7e1dc14adb458cbbe086c77dbae7e9c2210a447112a2d0acd7f83d96` |
+| `at17prog.pdf` | AT17 programming specification | `d43df3cc51d6c16b3432eaccf8b622de20d705d5b432228edae96a8f21b4a469` |
 | `bt481.pdf` | Bt481A data sheet | `bb013416835a6b432dd69d23a24187d8a1441a50c680d40f0470d348495d5a44` |
 | `digital2.html` | Aviation Today, opinion | `e86f342b013d4eee4187c4581c488528ff2e094bb7f032f78a75352bcd2921a7` |
 | `ds030-2008.pdf` | [Version of 2008](https://yibeiic-shop.oss-cn-hangzhou.aliyuncs.com/media/collection/xc17s20xlvo8c0168-bG7MBA3P-KZYx7YVdj.pdf), same facts | `4265b42d8a515655e6c1f6787c2da5b3e1523f26a4cdf78d077617ca77d1254d` |

@@ -4,7 +4,7 @@ What was looked for on the web and not found. "Not found" means that the listed 
 
 | Looked for | Search terms and places | Date | Note |
 |---|---|---|---|
-| Drawings PK02135, PK02181, PK02182, PK02222, PK02631 | The numbers, also with PP, with JEOL, JSM-5600, "service manual", "circuit diagram". Six more languages | 2026-12-23 | Only boards for sale. JEOL's old sites in the Internet Archive hold none. A [newer drawing book](parts-and-drawings.md#photos-in-sale-listings) exists on paper |
+| Drawings PK02135, PK02181, PK02182, PK02222, PK02631 | The numbers, also with PP, with JEOL, JSM-5600, "service manual", "circuit diagram". Seven more languages. Also books for the 5000, 5300, 5800, 5900 and 6000 series | 2026-12-23 | Only boards for sale. JEOL's old sites in the Internet Archive hold none. A [newer drawing book](parts-and-drawings.md#photos-in-sale-listings) exists on paper |
 | Values of fuses F2, F3, F7, F9 of the JSM-5600 | Model names 5600 to 6460 with fuse, power supply, diffusion pump, rotary pump, in seven languages | 2026-12-23 | [Other JEOL machines only](parts-and-drawings.md#fuses-f2-f3-f7-and-f9) |
 | Power or resistance of the diffusion pump heater | Models with heater, watt, ohm, "DP heater fault" | 2026-12-23 | Nothing for JEOL pumps. **Found later:** [100 V, 600 W, from an owner](owners-and-repairs.md#diffusion-pump-heater) |
 | PA45 data sheet | Maker, Cirrus, data sheet sites, Internet Archive | 2026-12-23 | [Found](parts-and-drawings.md#power-amplifier-pa45) on the second try, in the Internet Archive |

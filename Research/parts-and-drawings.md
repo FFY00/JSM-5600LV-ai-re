@@ -154,11 +154,26 @@ The repair notes add two useful points. A fuse can fail from age alone, with cle
 
 A [JSM-5200](https://hackaday.com/2024/12/13/saving-an-electron-microscope-from-the-trash/) (Hackaday, 2024-12-13, second-hand) did not turn on. Found: a blown fuse, a shorted transformer, bad DC-DC converters, a broken vacuum pump, and hard hoses and seals. Older model, but the same causes are likely here. *[I]*
 
+## A JSM-6400 whose gun alignment kept failing
+
+Status notes of the Michigan Tech microscope lab, first-hand but short. The JSM-6400 is older and has other boards.
+
+| Date | Note |
+|---|---|
+| [2018-11-29](https://blogs.mtu.edu/mcff/category/status/jeol-jsm-6400-sem/page/2/) | The memory battery was repaired, "so now we have all kvs aligned". So a flat battery had cost the alignment values. *[I]* |
+| [2019-04-01 to 04-17](https://blogs.mtu.edu/mcff/category/status/jeol-jsm-6400-sem/) | The gun alignment went wrong and the image signal fell to zero. Pulling and refitting the boards brought it back |
+| May 2019 | The fault returned. On May 23 the lab wrote that a **power supply problem** was behind the downtime, "not an easy fix" |
+| 2020-01-16 | Taken out of service |
+
+**What to take from it:** if the image goes dark together with a gun alignment fault, measure the supply voltages first, then refit the boards. *[I]*
+
+Another owner is [restoring a JSM-6400](https://semgarage.com/power-issues) (2023). That page says that its supply has transformers for the pumps and logic that come on first, and a relay that adds the rest. The idea is the same as [here](../Hardware/power-on-and-interlocks.md). No fuse values, no drawings.
+
 ## Missing drawings
 
 No trace of PK02135, PK02181, PK02182, PK02222 or PK02631 in any language tried. A [5800 electrical service guide](https://www.scribd.com/document/1002607838/5800-Service-Guide-Electrical) is listed on Scribd. The page did not open without a script check, so it is **not known whether it is for the JEOL machine.** Another maker sells a water sampler called 5800, with a "service guide" too.
 
-The index of the Internet Archive was searched for the old sites of JEOL in Japan, the USA, Europe, France and the UK, and of JEOL Datum. It holds product pages, brochures and magazines, but no drawings, parts lists or service manuals.
+The index of the Internet Archive was searched for the old sites of JEOL in Japan, the USA, Europe, France and the UK, and of JEOL Datum. It holds product pages, brochures, magazines and lists of specimen holders, but no drawings, lists of electronic parts or service manuals.
 
 ## Boards offered for sale
 
@@ -177,6 +192,8 @@ eBay listings, seen in search results only. Sellers' statements, so second-hand.
 | PP03137-0, PP03164-0, PP03121-0, PH01124-0, inside a high voltage control module | JSM-5900LV | [Listing](https://www.ebay.com/itm/276764522210) |
 | PP01151-3, "3rd CPU" | JSM-5800 | [Listing](https://www.ebay.com/itm/386775722405) |
 
+A [reseller's list](http://www.semistarcorp.com/product/jeol/) of about 650 JEOL parts was compared with every board number in our pages. **No match.** It is mostly JSM-6400F, JSM-840 and wafer machines, with AP numbers. One entry is a complete supply unit of a JSM-5800.
+
 **So JSM-5900LV and JSM-6060LV machines are possible donors** for the image memory board. *[I]* A board from another model can hold other programs and settings.
 
 ## JEOL's own pages on the 5600
@@ -188,6 +205,19 @@ From the Internet Archive. Only the points that our manuals do not have, or that
 | [Brochure of the 5000LV series](http://web.archive.org/web/19980628223145/http://www.jeol.co.jp:80/Products/97SM/jsm-5600lv.pdf), in Japanese, saved in June 1998 | JSM-5600LV: low vacuum from about 6 to 270 Pa. 3 kVA. About 513 kg, [our manual says 536 kg](../Documents/manuals.md#speed-and-limits). Foreline trap with heater and timer as standard |
 | [US page, October 1997](http://web.archive.org/web/19971018231246/http://www.jeol.com:80/sem/5600lv.html) | Low vacuum resolution 5.5 nm. Motor drive for two axes listed as standard. No automatic gun function |
 | [US page, December 1997](http://web.archive.org/web/19971221054134/http://picasso.jeol.com:80/sem/5600lv.html.bak) and [March 2001](http://web.archive.org/web/20010305111416/http://www.jeol.com:80/sem/jsm_5600lv.html) | 5.0 nm. The motor drive is now an option. Automatic gun saturation and alignment are named |
+| [Japanese page, saved in March 2001](http://web.archive.org/web/20010310005054/http://pyxis.jeol.co.jp:80/Products/00SM/2000SEM3.html) | JSM-5600LV: low vacuum from about 1 to 270 Pa, resolution 4.5 nm in low vacuum. The detector switches over by itself |
+| [Analytical News 47](http://web.archive.org/web/20040721001913/http://www.datum.jeol.co.jp:80/ana-news/ana-47.pdf), April 2001 | A new secondary electron detector for low vacuum. Good images at about 50 to 100 Pa. The usual detector does not work in low vacuum |
+| [Analytical News 48](http://web.archive.org/web/20040721030637/http://www.datum.jeol.co.jp:80/ana-news/ana-48.pdf), 2001 | JSM-5510, 5610 and 5910 come out with Windows 2000 and new software. The low vacuum secondary detector is an option |
+| [Analytical News 54](http://web.archive.org/web/20040720055206/http://www.datum.jeol.co.jp:80/ana-news/ana-54.pdf), January 2003 | The image filing system SemAfore takes 1920 × 1440 pixels from the JSM-5000 series |
+| [Animation of the JSM-5510LV vacuum](http://web.archive.org/web/20030902022348/http://www.jeol.com:80/sem/lvsystem_55.swf), 2003 | The gun and column keep the diffusion pump. The chamber gets its own rotary pump with a foreline trap. The orifice sits below the lens aperture and keeps it clean. Same layout as [our LV unit](../Boards/FP-low-vacuum/unit-wiring.md) |
+
+### Specimen holders
+
+JEOL USA listed holders by model:
+
+- The [list of 1999](http://web.archive.org/web/19990830213657/http://www.jeol.com:80/parts/5000_series.html) is for the JSM-5200, 5310 and 5410, not the 5800. It names 780106946 for 32 mm and 780106954 for 51 mm. The 76 mm holder carries the same number as the 51 mm one, so one of the two is a misprint.
+- [Parts Online of 2003](http://web.archive.org/web/20030408061742/http://www.jeol.com:80/parts/catalogue_new.html) sends the JSM-5200 to 5410, **5500, 5600, 5610**, 6360 and the T series to one common shop page. The 5800 and 5900 go to another page.
+- So holders of the older small models are likely to fit the JSM-5600, and those of the 5800 and 5900 not. *[I]* Check the fit by hand before moving the stage.
 
 ## Photos in sale listings
 
@@ -225,6 +255,13 @@ In `Research/downloads/parts/`, not in the repository.
 | `jeol-pages/us5600lv-1997.html` | US page of October 1997 | `4051c3477757ec0013e5594e9b41443c505ddaa7a5b10134aae6371d811222d9` |
 | `jeol-pages/us5600lv-bak.html` | US page of December 1997 | `c37bc03746a914d5ca5d38646b8e7a999ddd8414678a9e5800cbf6a0fee877f9` |
 | `jeol-pages/us5600lv.html` | US page of March 2001 | `9b8cfcc796783ab5302cb8d1782f7b1c7ac5b8ac5854da947d7949c1d3aa8c3c` |
+| `jeol-pages/jp-2000-5000lv.html` | Japanese page of 2000, link above | `7d813697350d079f2856b7bfae4d79ceb87ceec1ba2d42ea538aecae145b8fda` |
+| `jeol-pages/ana47.pdf` | Analytical News 47, link above | `9ab74f178c16cc1526db74242b135a5488d2daa0d0374c2d50213dae012dad64` |
+| `jeol-pages/ana48.pdf` | Analytical News 48, link above | `02da64675951743944106e2e037bf48aac7994943562ee398aca75d73b478977` |
+| `jeol-pages/ana54.pdf` | Analytical News 54, link above | `f49d19f4505613cad2bff74e9472fbb264c7b27605ff7be5dfd0140dc702645f` |
+| `jeol-pages/lvsystem_55.swf` | Animation, link above. Read with a script, never played | `6ba16d39c5584cbea993500ce9bdf08ab247296233567a9058a47b4376fb9f48` |
+| `jeol-pages/parts-5000.html` | Holder list of 1999, link above | `1f68596c402901a1780d16ad2dc38ca4a9fbb83f9e752c24280da868afba99bd` |
+| `jeol-pages/parts-catnew.html` | Parts Online of 2003, link above | `76492e7887195098d3c199cd55e9f3adc04582061fcfce08d1e2ee32ea23340b` |
 | `apex-appnotes.pdf` | JLab link above | `9db0c00e67a5bc5c80f50d5f2d22d270c18ce9ed4fa149b50d5f18f5addcc300` |
 | `TA7272P-toshiba.pdf` | RCS link above | `a19fe5748b00e4bbcc0a5eeb8015fa50bdf41925ecb11f3fc72238de51f636cb` |
 | `2SC4467-sanken.pdf` | Mantech link above. Despite the name, from Inchange | `1519d23aa9ad185e5a64a4e98ba61bf6ee05799c9e6dbbbebc148d549af8a323` |

@@ -22,6 +22,7 @@ Enough detail to write these functions again, or to predict what the program doe
 
 **Two ways to search:**
 
+- **Halving.** Used for brightness. low and high are the ends of the range; the middle is measured; then low = middle + 1 or high = middle − 1, until the target is met or the range is empty. **An empty range is not seen as a failure.** The program reports failure only after 20 steps (decimal), and a range is empty after about 12. The one exception: if high goes below 000, it becomes FFFF, and the search runs on to 20 steps. So "if halving fails" below really happens only when the range starts at 000 and the picture is still too bright there. In all other cases the brightness stays at the end of the range, and the program goes on as if it had worked. *[F: E61B0] [E: `flat_picture`]*
 - **Step until reached.** The program already sets the next value while it calculates the last one. When the target is reached, it goes back one step. So the result is right, but the output shows one step too much for a moment. *[F: E63DF]*
 - **Sweep and keep the best.** Used for focus. **It stops after five scores in a row that are neither a new best nor higher than the score before.** Equal scores count as falling. Then it sets the best value. *[F: E2CBE, E2752]*
 
@@ -62,7 +63,7 @@ Enough detail to write these functions again, or to predict what the program doe
 *[F: E72E1, E67A3, E66FE]*
 
 1. Brightness 800. Gain with relays 5: 100…E00 /40. If the swing is not reached, relays 1 and then 3 (from 800 up): 200…F80 /40. Then the same with larger groups. If all fail, gain 800.
-2. Brightness: halve 200…F00, else step 200…E00 /10.
+2. Brightness: halve 200…F00, else step 200…E00 /10. That second search never runs, because the range starts at 200. *[E: `flat_picture`]*
 3. At slow scan (scan mode 2 or more) switch to the slow scan relays. Send contrast, brightness and gain (518x).
 
 ### COMPO and SHADOW (signals 03, 04)
@@ -237,7 +238,7 @@ set the pair with the highest score.  The first one wins if two are equal
 
 - **The table value itself is never tried.** The grid lies at −20 and +20 around it. If the stigmators are already perfect, ASD makes them wrong by 20 on both axes. *[E: `stig_grid`]*
 - **Up to about ×18,000 and with exact focus,** the final error is at most 20 on each axis if the right setting is within C0 of the table, and larger if not. At higher magnification the peak becomes narrower than the grid of 40. If the right setting then lies between the grid points, a wrong point can win: 112 to 176 off (decimal) from ×185,000 up. *[E: `stig_magnifications`]*
-- Focus must be right first. A focus error of 10 counts (decimal, 0.26 mm at 20 mm) already moved the result by one grid step from ×1,900 up, and also at ×100. At ×560 and ×1,000 it did not. *[E: `stig_magnifications`]*
+- Focus must be right first. A focus error of 10 counts (decimal, 0.26 mm at 20 mm) already moved the result by one grid step from ×1,900 up, and also at ×100. At ×560 and ×1,000 it did not at 8 and 20 mm, but it did at 40 mm. *[E: `stig_magnifications`]*
 - **The table decides everything.** With Filipe's 2002 table, the setting for 20 kV and 20 mm is reached within 32 (decimal). With the table that 5.26 installs, 2048 everywhere, X cannot be reached. *[E: `stig_2002`]* [Which entries are out of reach](2-auto-functions.md#the-table-of-2002)
 
 ## Gun alignment

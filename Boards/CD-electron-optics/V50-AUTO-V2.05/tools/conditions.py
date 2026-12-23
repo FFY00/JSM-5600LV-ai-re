@@ -7,7 +7,7 @@ scenarios.py checks each function once. This file asks how the functions behave 
 not ideal. The program is real. The sample, the optics, the noise and the faults are invented (see
 Scene in board.py), so the decisions are proven but the distances in counts are only a guide.
 """
-import math, random, struct, sys, traceback
+import math, os, random, struct, sys, traceback
 from board import Machine, Scene, expected_ol, magnification, z_code
 from scenarios import CAL, HT_ON, KV20, STATE, bad, check, gun_host, heads, ol
 
@@ -547,6 +547,25 @@ def weak_backscatter():
     check('COMPO ends at gain F40, TOPO at 800, both with relays 3', all(r[3, x] == (0xF40, 3) and r[2, x] == (0x800, 3) for x in (0x90, 0x80)))
 
 
+def flat_picture():
+    "5201 on a picture without any detail, black (A/D FF) or white (A/D 00): time, result, and which searches run"
+    import csv
+    from unicorn import UC_HOOK_CODE
+    a = {r['name']: int(r['address'], 16) for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'listings', 'routines.tsv')), delimiter='\t')}
+    names = [n for n in a if n.startswith('step_') and 'bright' in n]; r = {}
+    for sig in (0, 2, 3):
+        for val in (0xFF, 0):
+            m = scene(20); m.signal = sig; n = []
+            if sig: m.reg[2].update({0xBD: 0, 0xBF: 8})
+            m.sp.line = lambda p, dc, f=m.sp.line, val=val: bytearray([val]) * len(f(p, dc))
+            for x in names: m.u.hook_add(UC_HOOK_CODE, lambda u, ad, s, x, n=n: n.append(x), x, a[x], a[x])
+            send(m, [0x5C01], [0x5C04], [0x4402], [0x4F80 | sig], [0x8800, 0x300]); s, p, o = command(m, 0x5201); r[sig, val] = s, n, 0x5204 in heads(o) and heads(o)[-1] == 0x5202
+            print('    signal %02X, A/D %02X: %.0f s, %d passes, %s. Step search for brightness: %s' % (sig, val, s, p, ' '.join('%04X %03X' % tuple(w[:2]) for w in o if len(w) > 1 and w[0] >> 8 in (0x95, 0x96, 0x98)), ', '.join(n) or 'none'))
+    check('always reported as finished', all(x[2] for x in r.values())); check('SEI: the step search runs only on the white picture', bool(r[0, 0][1]) and not r[0, 0xFF][1])
+    check('TOPO: the step search never runs', not r[2, 0][1] and not r[2, 0xFF][1])
+    check('COMPO takes more than 50 s', min(r[3, 0][0], r[3, 0xFF][0]) > 50)
+
+
 def stig_follows():
     "Stigmators during focus, with a table that rises by 20 for each distance column (X up, Y down)"
     table = [[0x1F06, k << 4 | w, 0x800 + 0x20 * w, 0x800 - 0x20 * w] for k in range(8) for w in range(7)]; r = {}
@@ -625,7 +644,7 @@ def faults():
     check('no video: contrast and brightness at their ends, stigmator off the grid', r['no video, constant input'][3][0] > 0xFD0 and r['no video, constant input'][3][1] > 0xFD0 and abs(r['no video, constant input'][1][1] - 0x800) > 0xA0)
 
 
-ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_magnifications, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, signals, idle, lvse_clock,
+ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_magnifications, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, flat_picture, signals, idle, lvse_clock,
        gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, sensor_error, dead_sensor_backscatter, bias_no_current, stigmator_chains, z_wrong_place, faults]
 
 if __name__ == '__main__':

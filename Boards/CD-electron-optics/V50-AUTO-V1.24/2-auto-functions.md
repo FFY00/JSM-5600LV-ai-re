@@ -198,7 +198,7 @@ Focus error in objective steps in the emulator. The sample is invented, so take 
 
 - There is no finer search. The result is always one of the 36 grid points, so it can be up to half a step (20) off.
 - **It never tries the table value itself,** only 20 above and below it. Stigmators that were already right get 20 worse on both axes. *[E: `stig_grid`]* Use it to correct a visible error, not to improve a good picture.
-- **It is most reliable at about ×500 to ×1,000.** There the result was at most 16 off, even with the focus 10 objective steps wrong. At ×185,000 and more it can end more than 100 off with perfect focus, because the peak is narrower than one step of the search. The sample in the emulator is invented, so the exact limits will differ on a real one. *[E: `stig_magnifications`]*
+- **It is most reliable at about ×500 to ×1,000.** There the result was at most 16 off at 8 and 20 mm, even with the focus 10 objective steps wrong. At 40 mm that focus error costs one step of the search (64). At ×185,000 and more it can end more than 100 off with perfect focus, because the peak is narrower than one step of the search. The sample in the emulator is invented, so the exact limits will differ on a real one. *[E: `stig_magnifications`]*
 - It does not focus. Focus first.
 - The PC loads the table with 1F06. It is empty after power-up. *[F: EDABA]*
 

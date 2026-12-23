@@ -83,6 +83,17 @@ weak_backscatter: ACB on a backscatter picture that is too weak for the target. 
     TOPO, A/D rests at 90: gain ends at 800 with relays 3
     TOPO, A/D rests at 80: gain ends at 800 with relays 3
     PASS  COMPO ends at gain F40, TOPO at 800, both with relays 3
+flat_picture: 5201 on a picture without any detail, black (A/D FF) or white (A/D 00): time, result, and which searches run
+    signal 00, A/D FF: 6 s, 407 passes, 9500 FF0 9600 FFE 9500 FF0 9600 FFE. Step search for brightness: none
+    signal 00, A/D 00: 5 s, 189 passes, 9500 280 9600 580 9500 280 9600 580. Step search for brightness: step_brightness
+    signal 02, A/D FF: 5 s, 228 passes, 9500 800 9600 EFF. Step search for brightness: none
+    signal 02, A/D 00: 5 s, 227 passes, 9500 800 9600 200. Step search for brightness: none
+    signal 03, A/D FF: 56 s, 1218 passes, 9500 F40 9600 800 9800 FFE. Step search for brightness: none
+    signal 03, A/D 00: 87 s, 2389 passes, 9500 F40 9600 800 9800 000. Step search for brightness: step_COMPO_brightness_b
+    PASS  always reported as finished
+    PASS  SEI: the step search runs only on the white picture
+    PASS  TOPO: the step search never runs
+    PASS  COMPO takes more than 50 s
 signals: 5201 and 5301 with every signal that the program supports except SEI and LVSE, high and low vacuum
     signal 01, 4402: 5201 1.9 s, 49 passes. Focus error 0.1, 2.2 s
     signal 02, 4402: 5201 1.1 s, 27 passes. Focus error 0.1, 2.2 s
@@ -371,4 +382,4 @@ faults: Faults of the scan pattern chips, the scan and the video input. Right va
     PASS  no scan: focus is wrong
     PASS  no video: contrast and brightness at their ends, stigmator off the grid
 
-48 run, all checks pass
+49 run, all checks pass

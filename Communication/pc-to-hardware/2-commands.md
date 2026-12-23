@@ -129,7 +129,7 @@ Values and limits are in the [EOS V1.34 tables](../../Boards/CD-electron-optics/
 | `14 ...` | Scan rotation and tilt correction | | |
 | `15 00 nnnn`, `16 00 nnnn` | Contrast, brightness | 35, 36 | 80, 81 |
 | `17 00 nnnn`, `18 00 nnnn` | Shadow contrast, COMPO brightness | | 84, 86 |
-| `3E 00/01` | How a kV change is done | | |
+| `3E 00/01` | How a kV change is done. **AUTO hears it too:** after 01, gun alignment does [only the filament](3-running.md#the-model-name-in-semini) | | |
 | `47 00/01` | Beam on, beam blanked | | 24 |
 | `48 01`, `48 11` | Reset all lenses, objective only | | 34 |
 | `49 00/01` | Focus wobbler | | 37 |
@@ -153,15 +153,23 @@ python3 tools/pc_commands.py /tmp/lib/_SEM32.DLL /tmp/windows sem_SetScanSpeed 1
 
 | Message | Function | Proof |
 |---|---|---|
-| `41 01` | Gun alignment | 93 |
+| ⚠ `61 80` | Complete gun alignment. Changes filament, tilt and shift | 93 |
+| ⚠ `61 A0` | Filament only | 97, FIS V3.14 only |
+| `61 B0` | Tilt and shift only | 98, FIS V3.14 only |
 | `52 01` | Contrast and brightness | 90 |
 | `53 01` | Focus | 92 |
 | `54 01` | Stigmator | 91 |
 | `5E 01`, `02`, `03` | Before a photo: focus, contrast, both | 94 |
 | `5B 01` | Stop | |
 | `1B nn`, `55 nn` | Target values, options | |
+| `6A 00`, `6A 01` | V2.05 only. 01 = complete alignment at 5 kV instead of 30 kV if the set kV is below 5 | 96, FIS V3.14 only |
 
-*[F: [V50-AUTO V1.24](../../Boards/CD-electron-optics/V50-AUTO-V1.24/4-firmware.md), terminus. Filipe's V2.05 has been dumped but was not compared for this table]* **"Finished" does not mean that it worked.** AUTO does not report failure. The library starts them only with HT on, beam not blanked, and no external scan. *[D: 10002BC2]*
+*[F, E: [AUTO V2.05](../../Boards/CD-electron-optics/V50-AUTO-V2.05/4-firmware.md#received-commands), Filipe; [V1.24](../../Boards/CD-electron-optics/V50-AUTO-V1.24/4-firmware.md), terminus; D: 10002EBC, 10003047, 1000315A for `61`]*
+
+- **The PC starts a gun alignment with `61`, not `41`.** The HT board hears it, checks that the filament has current, and then starts AUTO with `41 01`, `41 A1` or `41 B1`. AUTO V2.05 answers with 04, A4 or B4 when it starts and 02, A2 or B2 when it ends. On terminus' boards only `61 80` fits: HT V1.18 knows only that one, and AUTO V1.24 always does the complete alignment. [Who sends them](../../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#who-sends-them)
+- **Gun alignment can be limited to the filament by a setting on the PC.** See [the model name](3-running.md#the-model-name-in-semini).
+- **"Finished" does not mean that it worked.** AUTO does not report failure. The library starts these functions only with HT on, beam not blanked, and no external scan. *[D: 10002BC2]*
+- The other differences are in [changes from V1.24](../../Boards/CD-electron-optics/V50-AUTO-V2.05/5-changes-from-v1.24.md).
 
 ### Low vacuum (LV)
 

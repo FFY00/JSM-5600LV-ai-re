@@ -18,6 +18,19 @@ All bytes are hexadecimal. Marks are explained in the [README](README.md#how-far
 
 HT ON, EVAC and VENT are not among the start-up commands. *[E: start-up list]*
 
+### The model name in sem.ini
+
+One of the first messages is `3E 00` or `3E 01`. The PC takes it from `sem.ini` in the Windows folder, section `[System]`, line `Type`. It is not the same as the model number that FIS reports. *[D: 1002A157]*
+
+| Type | Sent | Gun alignment by AUTO |
+|---|---|---|
+| **JSM-5600** | `3E 00` | Complete |
+| JSM-5500, JSM-5510, **JSM-5610** | `3E 01` | **Filament only. Tilt and shift are never searched, and it still reports "finished"** |
+
+*[[AUTO V2.05](../../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-model-name-in-the-pc-decides)]* The message also changes how EOS ramps the lenses at a kV change.
+
+**The 5.26 disc in this project installs JSM-5610.** On a JSM-5600 with electronic gun alignment, such as Filipe's, check this line. The start-up list here was recorded with the settings of the disc, so it shows `3E 01`.
+
 ## Reading values
 
 `SEMMGR32.EXE` sends `D0` on a 10 ms timer. *[D: SEMMGR32 40113E, 4057AF]* The number of values comes from `CC 80`. V3.14 has 152, V1.32 has 142. *[E 3.14; E]* The answer has 4 bytes for each value:

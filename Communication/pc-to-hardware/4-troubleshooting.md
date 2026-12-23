@@ -81,7 +81,8 @@ If an optional board such as LV dies later, the bus stops too. On V3.14 it runs 
 
 1. **All commands of one board fail,** and on Filipe's machine each one takes about 9 s: look at that board. Its version is missing too. Which command belongs to which board is in the [command tables](2-commands.md#board-messages).
 2. **It changes from start to start:** commands may get lost because the queue in FIS is full. This was seen with V1.32 in the emulator. After a start with wrong magnification, focus or bias, close the program and start it again. *[I]*
-3. **An automatic function ends without effect:** AUTO does not report failure. See [V50-AUTO](../../Boards/CD-electron-optics/V50-AUTO-V1.24/README.md).
+3. **An automatic function ends without effect:** AUTO does not report failure. See AUTO [V2.05](../../Boards/CD-electron-optics/V50-AUTO-V2.05/3-troubleshooting.md) (Filipe) or [V1.24](../../Boards/CD-electron-optics/V50-AUTO-V1.24/README.md) (terminus).
+4. **Automatic gun alignment changes only the filament:** look at `Type` in `sem.ini`. See [the model name](3-running.md#the-model-name-in-semini).
 
 ## The PC crashed or lost the connection
 

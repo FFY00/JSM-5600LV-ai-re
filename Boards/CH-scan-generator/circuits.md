@@ -96,7 +96,7 @@ U30 then takes 6 V away, so U30 pin 7 starts each line near −2 V. In EMP mode 
 
 | Case | What the board does |
 |---|---|
-| Power-on | Latches U41, U46 and U49 have no reset. **Scan source, spot and speed are random until EOS writes them.** *[S: 35]* |
+| Power-on | Latches U41, U46 and U49 have no reset. **Scan source, spot and speed are random until EOS writes them.** So are picture size and position (U28, U24) and the kV correction (U14), whose reset pins are tied to +5 V *[S: 35, 36, 38; I]* |
 | Data cable CH10 unplugged, or EOS stopped | All settings stay as they were, and the scan goes on. LD1 is dark, because its +5 V comes through CH10 *[S: 35]* |
 | CH8 unplugged | The ramp runs by itself and the line counter U40 stops where it is: **one bright horizontal line on the sample.** The sync inputs of U40 and U43 go to "no sync" *[S: 36; I]* |
 | CH8 connected, but H-SYNC stuck low | The ramp is held at its start: no horizontal scan *[S: 36]* |

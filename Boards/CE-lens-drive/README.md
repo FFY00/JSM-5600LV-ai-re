@@ -130,7 +130,7 @@ A stuck blanking line gives a dark image with a good HT, and strange gun alignme
 
 | Case | What the board does |
 |---|---|
-| Power-on | No converter or latch is cleared by the wiring. **Lens currents are unknown until EOS writes them,** within the limits in the table above *[S: 28 to 31]* |
+| Power-on | No converter or latch is cleared by the wiring. **Lens, stigmator and gun alignment currents are unknown until EOS writes them,** within the limits in the table above *[S: 28 to 31]* |
 | Data cable CE9 unplugged | All currents stay as they were. LD1 is dark, because its +5 V comes through CE9. The beam is **not** blanked, because blanking needs current through PC1 *[S: 28, 29]* |
 | EOS stopped | All currents stay as they were, and so does the blanking *[S: 19, 28]* |
 | CE6 unplugged | No wobbler and no dynamic focus. R111 holds the input at 0 V *[S: 30]* |
@@ -138,6 +138,7 @@ A stuck blanking line gives a dark image with a good HT, and strange gun alignme
 | +24 V missing | Objective lens off, condensers good *[S: 28, 30]* |
 | +15 V CL missing | Both condensers off, objective good *[S: 28, 30]* |
 | +5 or −5 V missing | The reference fails and TP16 with it. No lens works as it should *[S: 28, 30]* |
+| ±15 V on CE8 missing | No current in the autofocus coil. Lenses and stigmators do not use it *[S: 28, 30]* |
 | ±6 V of one axis missing | No gun shift and tilt in that axis *[S: 28, 29]* |
 | HT OFF | Nothing changes in hardware. The lenses keep their current *[S: 28 to 31]* |
 

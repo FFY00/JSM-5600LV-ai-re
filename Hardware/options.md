@@ -242,7 +242,7 @@ Large parts that age: six smoothing capacitors 6,800 µF (C22 50 V; C2, C7, C12,
 
 **At power-on, and when PRD-1 is dead** *[S: 84, 88; I]*
 
-- The tube stays dark. PRD-1 has to drive CRT-ON (LD2 lit). Without it the cathode sits near +120 V.
+- The tube stays dark. PRD-1 has to drive CRT-ON (LD2 on PRD-2 lit). Without it the cathode sits near +120 V.
 - The line for the shutter floats until the program runs, so the shutter may click.
 - The mode registers U44, U45 and U46 have no reset. Speed and mains frequency are random until the program writes them.
 

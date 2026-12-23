@@ -3,6 +3,8 @@
 The parts of the LV system outside the FP board: the second rotary pump, the valves and the power box W1. Drawing PK02210, sheets 57 and 58. The board itself is on the [hardware page](LV-V1.07/1-hardware.md).
 
 > **⚠ Mains voltage** in the power box, on relays RY1, RY2, RY3, RY5, on pump RP2, on the foreline trap and on valve VV5.
+>
+> **The main breaker NB1 of the power unit does not switch this box off.** Its mains cable W9 starts at terminal TM1, which comes before that breaker. Neither the key nor the main breaker makes the box safe, and its own breaker leaves its input terminals live. **Pull the mains plug.** *[S: 1, 58]*
 
 ## What is where
 

@@ -33,7 +33,7 @@ All mains relays are type HE2. RY5 is one too: its 100 V coil sits on plug A-1. 
 
 **Three things follow from this:** *[I]*
 
-- The pumps need both RY2 (the key) and RY1 (the vacuum board). RY1 needs water flow and the SYS ON latch. See [the chain on the FH page](../FH-vacuum/EVAC-V2.01/1-hardware.md).
+- The pumps need both RY2 (the key) and RY1 (the vacuum board). RY1 needs the cooling water thermostat TH1 closed and the SYS ON latch. No sheet shows a flow switch. *[S: 43, 45]* See [the chain on the FH page](../FH-vacuum/EVAC-V2.01/1-hardware.md).
 - RY5 sits after fuse F3, so a blown F3 also shows as "RP1 does not run".
 - A-4 comes up with the key, together with the vacuum board, and does not wait for the pumps. It only tells the low vacuum unit to start. That unit has [its own mains feed and breaker](../FP-low-vacuum/unit-wiring.md).
 

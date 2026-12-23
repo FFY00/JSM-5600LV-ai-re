@@ -138,5 +138,5 @@ Pins 1 and 10 are 0 V. A pressed switch connects its pin to 0 V. You can test ev
 | DP too hot | TH2 opens and EVAC sees it. **The program must react.** There is no direct cut-off of the heater |
 | Air rushes in with HT on | Gauge comparator drops HT READY, chain 2 |
 | Power supply too warm | **None.** The thermostat input of PS CTRL is [not used](../Boards/AA-power-supply/2-control-board.md#ab6-and-the-board-relay-ry3-are-not-used-here) |
-| Mains leak to earth | NB1, earth leakage breaker |
+| Mains leak to earth | NB1, earth leakage breaker. It does not cover the low vacuum box, which is connected before it and has [its own breaker](../Boards/FP-low-vacuum/unit-wiring.md#power-box-w1) *[S: 1, 58]* |
 | Stage hits the lens | Only limit switches. See [motor stage](../Boards/EF-motor-stage/README.md) |

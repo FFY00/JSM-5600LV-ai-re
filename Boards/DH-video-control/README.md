@@ -56,7 +56,7 @@ A light test without HT is not possible for the same reason, unless DH20 pin 2 i
 
 | Case | What the board does |
 |---|---|
-| Power-on | Latches U6, U8 (photomultiplier), U9 (input, filter, invert) and U13 (backscatter) have no reset. **Input, filter and polarity are random until EOS writes them.** *[S: 41, 42]* |
+| Power-on | Latches U6, U8 (photomultiplier), U9 (input, filter, invert) and U13 (backscatter) have no reset. **Input, filter and polarity are random until EOS writes them.** The converters U22 (contrast, brightness) and U19 (backscatter) have their reset pins tied to +5 V, so they start at a random value too *[S: 41, 42; I]* |
 | Data cable DH8 unplugged, or EOS stopped | All settings stay as they were. The picture goes on, but contrast, brightness and signal choice do nothing. LD1 is dark, because its +5 V comes through DH8 *[S: 40]* |
 | Cable DH20 unplugged | TP2 stays at 0 V. No secondary electron picture, but backscatter still works *[S: 41]* |
 | HT READY lost | **No hardware stops the photomultiplier.** *PMT_ON is an output of the HT processor, so its program must switch it off *[S: 15, 41]* |

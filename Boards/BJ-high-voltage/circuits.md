@@ -42,7 +42,7 @@ What follows from this: *[I; nobody has measured it]*
 
 | Case | What the hardware does |
 |---|---|
-| Power-on | The command latches U16 to U19 on BJ have no reset, so kV and filament commands are random until the program writes them. HT READY is still missing at that time, so nothing runs |
+| Power-on | The command latches U16 to U19 on BJ have no reset, so the kV, filament and bias commands are random until the program writes them. HT READY is still missing at that time, so there is no HT and no filament. **The two bias motors do not need HT READY.** They can turn toward a random position for a moment, until the program sends [its start value](HT-V1.21/2-operation.md) *[S: 16; I]* |
 | HT processor held in reset | HT ON, detector ON and *PMT_ON are plain outputs of U21 through U15. No resistor sets them to "off". **During the reset their state is not defined.** With the key at START this does no harm, because EVAC is in reset too and takes HT READY away |
 | Flat cable BJ2 to BH1 unplugged, or +5 V missing on BJ | All optocouplers on BH are dark and all relays at rest: HT, detector and drive off. The safe direction |
 | +15 V missing | The relays on BH drop and the HT READY loop has no current. Off |
@@ -50,6 +50,8 @@ What follows from this: *[I; nobody has measured it]*
 | +30 V missing | No HT and no detector voltage, so no filament either |
 | +39 V missing | No filament. HT and detector work |
 | **HT feedback BH19 or detector feedback BH20 unplugged, or BF102 at the tank, which carries both** | **The regulator sees no output and drives to its maximum.** Never run the unit with a tank cable unplugged |
+| Wiper wire of a bias pot open (BJ3 pin 5 or 2) | R38 or R47 pulls the position reading to 0 V. The motor has nothing to stop it and keeps turning toward one end. TP5 or TP2 stays near 0 V. **Unknown** whether the motor has an end stop or a slipping clutch *[S: 12, 16; I]* |
+| BJ3 unplugged | Both bias motors stand still. The bias stays where it was *[S: 16]* |
 | BH11 unplugged | No filament. HT and detector work |
 
 ## Inside the oil tank

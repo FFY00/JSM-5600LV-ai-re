@@ -3,6 +3,8 @@
 The LV-PS unit makes every low voltage in the microscope, and switches the mains to the pumps, the PC and the detectors. Drawing PK02100, sheets 1 to 10.
 
 > **⚠ Mains voltage is present inside this unit while the plug is in, even with the key at OFF.** The breakers NF1 and NF2, the PS CTRL board (connector AB3, fuse F1) and switch S1 are live. Several rails store charge: 3300 µF at 80 V in four places on AD and one on AC. Pull the plug, wait, and measure before touching.
+>
+> **Breaker NB1 is not enough either.** Terminal TM1 stays live, and with it the [low vacuum box](../FP-low-vacuum/unit-wiring.md), which takes its mains from TM1. *[S: 1, 58]*
 
 | Page | Contents |
 |---|---|

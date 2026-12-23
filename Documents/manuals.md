@@ -148,7 +148,9 @@ The chart is a general JEOL one. It names no model.
 
 **Objective aperture:** position 1 is 30 µm, 2 is 60 µm, 3 is 120 µm, 0 is none.
 
-**Stage:** X 80 mm, Y 40 mm, Z 5 to 48 mm, tilt −10 to +90°, rotation endless. Centre is X 23, Y 25 mm. With the backscatter detector inserted, stay at 8 mm or more.
+**Stage:** X 80 mm, Y 40 mm, Z 5 to 48 mm, tilt −10 to +90°, rotation endless. Centre is X 23, Y 25 mm. With the backscatter detector inserted, stay at 8 mm or more. The specification page allows 32 mm holders from 6 mm *[1-3]*, but the table on 2-9 starts at 8 mm. **Use 8 mm.**
+
+**Largest specimen:** 152 mm across fits in. The beam reaches every point of one up to 125 mm, with rotation. *[1-3]* If a specimen stands higher than its holder, enter the height (0 to 43 mm) as *Specimen Height* in *Setup, Auto Functions*. It makes automatic focus faster *[3-35]*. Subtract it yourself from the distances below.
 
 ## How far the stage may go
 

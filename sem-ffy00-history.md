@@ -10,6 +10,7 @@ Put together from labels, chip dates, firmware dates, disk backups and pictures.
 | February and March 2002 | Disk backups made. PC software 4.04. No motor stage set | Sure |
 | February 2002 or later | FIS and V50-AUTO program chips replaced. The blank chips are of week 6, 2002, the V50-AUTO program is dated 2002-08-05 | Chip dates sure |
 | **About 2004 or 2005** | **Large upgrade, see below** | Inferred |
+| December 2005 | One file on the backup floppy carries this date, `ADJUST.INI`. **Its contents are older than February 2002**, so somebody saved or copied old values then | Date sure, [reason unknown](sem-ffy00-adjustment-2002.md#the-four-sets) |
 | 2022-10-14 | Cable list drawn, probably for a move | Date sure, reason inferred |
 | 2022-12-11 | Failed pump-down filmed | Sure |
 | 2023 or later | Valve drivers on FH replaced | Sure that it was after the video. Chip code 3153 read as 2023, week 15 |
@@ -21,7 +22,8 @@ Several things date from the same time:
 
 - The four H8 processors (EVAC, HT, EOS, LV) carry codes 4F1 and 4H1, read as June and August 2004. Terminus' carry 9F1 and 9J1.
 - The motor stage boards have parts of week 44, 2004. In 2002 the machine had no motor stage in its settings.
-- The main file of PC software 5.26 is dated 2004-05-18.
+- The main file of PC software 5.26 is dated 2004-05-18, and the disc January 2005.
+- One file of the backup floppy is dated December 2005. Putting in new software is a likely reason to take out that disk. *[inferred, weak]*
 
 **Likely explanation:** the motor stage was added in or after November 2004, together with new firmware and new PC software. *[inferred]* The firmware itself is older, from 2001, so the version number does not tell when a chip was fitted. A code starting with 4 could also mean 1994, but the program inside is from 2001 and the same position held a 1999 chip in terminus' machine.
 

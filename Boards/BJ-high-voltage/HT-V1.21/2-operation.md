@@ -43,7 +43,7 @@ This can happen after a dip of the +5 V supply, or after the key switch was turn
 
 - The board starts at 30 kV with filament 0 and logs in to the bus. **It sends nothing about the restart or its kV.** At the next HT ON it reports only 4004 and 8100. *[E: `restart`]*
 - Only message 00xx changes the kV code. *[F: 2F18 is the only write besides the reset at 1B62]*
-- The PC sends the kV when its software starts. *[D: SEM32 1002F569, 1001012B]* No code was found that sends it again later, so the PC may still show the old kV, and even HT on. *[I]*
+- The PC sends the kV when its software starts. *[D: SEM32 1002F569, 1001012B]* No code was found that sends it again later, so **the PC keeps showing the old kV, and even HT on, although HT is off.** *[E: [whole microscope](../../../Communication/virtual-microscope/README.md), `ht_restarts`]*
 - With the box for automatic HT ON ticked, the PC could then switch on 30 kV by itself after the vacuum recovers. *[I, from D: Jsm5000 4B5AE5]*
 
 **What to do: after START or an unexplained loss of HT, close the PC software and start it again before switching HT on.** *[D; not tried]*
@@ -165,7 +165,7 @@ What stays on: accelerating voltage, filament at its setting, detector 10 kV, ph
 - An HT OFF message. After the bus has stopped, it works only once the board has been logged in again. *[E: `silent_then_off`]*
 - A reset of this board, or loss of power.
 
-**Restarting the PC or FIS does not switch HT off.** Neither can reach the reset line of this board. *[S: 15, 49]* [What can reset this board](1-hardware.md#what-can-reset-this-board)
+**Restarting the PC or FIS does not switch HT off.** After a restart of FIS alone the PC even [shows HT off while it is on](3-troubleshooting.md#pc-shows-ht-off-but-ht-may-be-on). Neither can reach the reset line of this board. *[S: 15, 49]* [What can reset this board](1-hardware.md#what-can-reset-this-board)
 
 **Turning the key switch to START does.** It resets this board, FIS, EOS and EVAC together, and the LV board if fitted. HT goes off, and the filament output is set to 0 when the program starts again. *[S: 1, 6, 10, 12, 15, 44, 57; F: 1ADE–1BA0]* It also closes the vacuum valves and stops the pumps until EVAC switches them on again. *[S: 44, 45; [EVAC](../../FH-vacuum/EVAC-V2.01/1-hardware.md)]*
 

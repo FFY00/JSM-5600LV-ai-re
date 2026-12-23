@@ -39,7 +39,7 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 
 | Way | Works when | Remember |
 |---|---|---|
-| 1. HT button on the PC | The PC, the bus and this board run, **and the PC shows vacuum ready** (state 4). Otherwise the button does nothing, also for switching off *[D: Jsm5000 46CCA0–46CCBE]* | |
+| 1. HT button on the PC. If the PC shows HT off but you doubt it, [HT ON, 3 s, HT OFF](3-troubleshooting.md#pc-shows-ht-off-but-ht-may-be-on) | The PC, the bus and this board run, **and the PC shows vacuum ready** (state 4). Otherwise the button does nothing, also for switching off *[D: Jsm5000 46CCA0–46CCBE]* | |
 | 2. Close the JEOL program normally | The PC and the bus run. It sends HT OFF even while the vacuum is not ready and the button does nothing *[D: Jsm5000 4763DD–476425; E: software 5.26 and 4.04 on the simulated microscope]* | Useless if the program has crashed |
 | 3. **Key switch to START** | Always, if the reset cable FH5, FH15, BJ15 is plugged in *[S: 6, 12, 15]* | It also resets the vacuum system. Next HT ON is 30 kV: [restart the PC software](2-operation.md#if-only-this-board-restarts) |
 | 4. **Main switch** | Always | The surest way, also for the filament. Charge remains in the tank |
@@ -54,7 +54,7 @@ How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament
 | PC limit, **software 5.26 only** | HT OFF from count C2 (151.6 µA) *[D: SEMMGR32 406503 compares whole µA; E]*. **Software 4.04 only shows "FILAMENT ABNORMAL" and sends HT OFF when someone presses OK.** With nobody there, HT stays on *[E]* | The main window has crashed, **even if SEMMGR32 still runs** *[E]*. Also during gun alignment, or if switched off in `semmgr.ini` |
 | This board | **Nothing by itself.** No current limit, no time limit | |
 
-**If the HT READY line stays closed,** VENT lets air in with HT and filament on. Neither the hardware nor this board notices. Expect discharges and a burnt filament, and HT stays on with the chamber open unless the PC limit trips. *[F, S; the effects are I]*
+**If the HT READY line stays closed,** VENT lets air in with HT and filament on. Neither the hardware nor this board notices. Expect discharges and a burnt filament, and HT stays on with the chamber open unless the PC limit trips. *[F, S; E: [whole microscope](../../../Communication/virtual-microscope/README.md), `ready_stuck`; the effects are I]*
 
 On the vacuum board, two parts are in series in this line: relay contact RY1, opened by the program, and PC1, opened by the gauge when the vacuum gets worse. *[S: 45]* If only one sticks, the other still opens it. With RY1 stuck, that happens only once air is coming in. **A short in the cable or at a plug defeats both.**
 

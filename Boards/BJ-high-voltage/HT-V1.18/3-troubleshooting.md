@@ -131,6 +131,15 @@ Normal after a reset. The tables are in RAM and the PC must reload them. If "Set
 
 **HT stays on, and restarting the PC or FIS does not switch it off.** *[E: `bus_dead`; S: 15]* Turning the key switch to START does, because it [resets this board](../HT-V1.21/1-hardware.md#what-can-reset-this-board). It resets the other boards and the vacuum system too. Venting from the EVAC board removes HT READY and so HT. The filament goes out too, as long as this board still runs. Otherwise use the machine's main switch.
 
+**A PC that starts again with HT on sets the kV of its last normal exit.** In a test with V1.21 and PC software 5.26, HT jumped from 20 to 30 kV. *[E: [whole microscope](../../../Communication/virtual-microscope/README.md)]*
+
+### PC shows the wrong HT state
+
+- **HT board restarted alone:** the PC still shows HT on, though it is off, and the next HT ON gives 30 kV. Restart the PC software first.
+- **FIS restarted alone:** the PC shows HT off, though it may be on. Press HT ON, wait 3 s, then HT OFF. [Details](../HT-V1.21/3-troubleshooting.md#pc-shows-ht-off-but-ht-may-be-on)
+
+*[E: whole microscope with V1.21. This version reports HT the same way (`on_twice`), but its PC software and FIS version were not tested together]*
+
 ## What the messages mean
 
 | Message from HT | Meaning |

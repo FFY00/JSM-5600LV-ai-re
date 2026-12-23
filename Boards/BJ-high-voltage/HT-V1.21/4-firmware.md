@@ -240,6 +240,10 @@ The length byte of a message is believed before the checksum is known. If a dist
 - Interrupts and the main program write to the same queue without protection, so two reports at the same moment damage each other. *[F: 18DE–194E; E: `--queue`]* Next section.
 - **61FF is sent only once,** at the 6th check. If it is lost, it does not come again. *[F: 3296–32AE; E: `broken_128`]*
 
+### The next board can miss its turn
+
+After its last byte the board starts one unused byte, and switches its RS485 driver off in the interrupt that follows. *[F: 1202, 121C; in V1.18 121A]* If another interrupt holds that up by about 80 µs, a short pulse gets out and the next board, EOS, gives up its turn. **The bus is back after 0.2 s, and HT does not change.** *[E: [whole microscope](../../../Communication/inter-board-bus/6-normal-recording.md)]* How often this happens on a real machine is unknown. It is no sign of a broken part.
+
 ### Garbled messages from two reports at once
 
 Every filament setting 01xx is answered with the long message 77C0 02xx. If the 5 ms interrupt queues a load current report at that moment, the two are mixed. *[F: 2F3E, 34DC; E: `--queue`]* For setting 80, all boards then receive:

@@ -71,6 +71,8 @@ Voltages are against ground on BJ, for the settings shown on the PC. Full tables
 | | Bias motor | TP5, TP2 after a kV change | Move, then stand still | U1, U3, motor or position resistor in the tank |
 | Load current wrong | Measuring circuit | TP7 with HT off | About 0.4 V | 0 V: U2, −15 V, R22 |
 | | Converter | TP7 with HT on | 0.38 V + 0.050 V per µA shown | U14, P2.5 |
+| **PC shows HT on after a loss of HT or a dip in the supply** | [This board restarted](2-operation.md#if-only-this-board-restarts). HT is off, and the next HT ON gives 30 kV | LD7 (+5 V) | On | Restart the PC software before HT ON. Often: +5 V, BJ10 |
+| **PC shows HT off, picture or load current still there** | [FIS alone restarted](#pc-shows-ht-off-but-ht-may-be-on) | HT ON, 3 s, HT OFF | 4004, then 4002 on the bus | Supply of the FIS board |
 | "FILAMENT ABNORMAL." | Emission above 150 µA | TP7, TP6, TP3 | Below 7.9 V, bias as above | Wehnelt, centring, leakage |
 | **Filament slider has no effect** | [Stuck filament test](#filament-setting-is-ignored) | 81xx on the bus after moving it | Within 0.1 s | None: reset. No part is broken |
 | No picture, no message, load current 0 at low kV | [Broken filament not reported](#a-broken-filament-is-not-reported) | LD3 | On | Filament |
@@ -166,9 +168,17 @@ The tables are in RAM and return to built-in values at every reset. The PC has t
 
 Go down [this list](README.md#how-to-switch-ht-off-and-what-protects-you-if-that-fails): HT button, close the program, key switch to START, main switch.
 
+### PC shows HT off, but HT may be on
+
+**This happens when the FIS board alone restarts while HT is on.** FIS forgets everything, and this board reports HT only when it changes. A restart of the PC does not correct the display. *[E: [whole microscope](../../../Communication/virtual-microscope/README.md), `fis_restarts`]*
+
+**Press HT ON, wait 3 s, then HT OFF.** With HT already on, HT ON only makes the board answer 4004, so the display is right again, and HT OFF then really switches it off. *[E: `on_twice`; whole microscope, `fis_and_pc`]* The test called the PC library directly. The button itself also needs the display "vacuum ready", which FIS may have forgotten too *[I]*. **If the button does nothing, turn the key switch to START.**
+
 ### PC froze while HT was on
 
 **HT and the filament stay on for as long as the machine has power, and nothing watches the load current.** *[E: `pc_silent`, `silent_overload`]* Do not leave it like that. If the PC program does not come back quickly, use the machine's main switch. [Details](2-operation.md#when-the-pc-or-the-bus-goes-silent). Venting also removes HT, but wait 3 s after any filament or kV change.
+
+**When the PC software starts again, it sets the kV of its last normal exit, while HT is still on.** In the test HT jumped from 20 to 30 kV. *[E: [whole microscope](../../../Communication/virtual-microscope/README.md), `pc_crashes`]* If a higher kV would be a problem for the sample or the gun, use the key switch at START instead of restarting the PC.
 
 **If you restart the PC software while HT is still on,** it sends its stored filament setting near the end of its start, which can lower the filament. Wait about 10 s after the main window opens before pressing HT OFF, or it can cause the [filament fault](#filament-stays-at-maximum-after-ht-off). *[D: [start of the PC software](../../../Communication/pc-to-hardware/3-running.md#start-up-of-pc-software-526); the 10 s is an estimate]*
 

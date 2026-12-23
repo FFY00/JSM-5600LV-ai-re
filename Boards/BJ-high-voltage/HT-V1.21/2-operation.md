@@ -4,6 +4,8 @@ What the firmware does, in order. Source marks are explained in the [README](REA
 
 > **⚠** The voltages described here are lethal. See [the warning in the README](README.md).
 
+> **⚠ First fit the missing ground wires** and check W184 and W185, with the mains plug out. [What to do](README.md#-do-not-switch-this-machine-on-yet-ground-wires-are-missing)
+
 ## At power-on or reset
 
 HT, detector and photomultiplier off, filament 0, SEI, normal collector voltage, high range, kV setting 30 kV, both bias outputs 9A. *[F: 1ADE–1BA0]* The bias tables return to their built-in values, so the PC has to load the stored ones again. *[F: 01EC, 0100–01E9]*
@@ -98,7 +100,7 @@ New filament settings are ignored during the test. If HT goes off while it heats
 
 ## Collector voltage (message 69xx)
 
-6901 selects the low collector voltage and 6900 the normal one. It works only in SEI and not in LV mode. The answer shows the state: 6904 = low, 6902 = normal. *[F: 2B0C–2B58; E: `collector`]*
+6901 selects the low collector voltage and 6900 the normal one. It works only in SEI and not in LV mode. After a reset it also needs one 4F80 first, because the board does not know the signal yet. *[F: 2B2C, F90F is 0 at reset]* The answer shows the state: 6904 = low, 6902 = normal. *[F: 2B0C–2B58; E: `collector`]*
 
 The kV does not change it, and neither does HT OFF. The manual describes the setting. *[M: 224]*
 

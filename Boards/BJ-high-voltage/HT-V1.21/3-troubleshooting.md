@@ -2,6 +2,8 @@
 
 Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
+> **⚠ First fit the missing ground wires** and check W184 and W185, with the mains plug out. [What to do](README.md#-do-not-switch-this-machine-on-yet-ground-wires-are-missing)
+
 > ## ⚠ Lethal voltages
 >
 > - **Only the BJ board, its LEDs and the RS485 bus are used here.** Do not measure on the oil tank, its cables, the gun or the HT DRIVE board (BH).
@@ -70,6 +72,7 @@ Voltages are against ground on BJ, for the settings shown on the PC. Full tables
 
 ## First look
 
+0. **Ground wires.** On this machine [three were missing](README.md#-do-not-switch-this-machine-on-yet-ground-wires-are-missing) on 2026-12-23. Do not start before they are fitted and checked.
 1. **LD1, LD4, LD5, LD6, LD7 on BJ** should all be on. One dark means a missing supply.
 2. **LD2 (HT READY).** Dark means the problem is in the vacuum system or the wire to BJ1. See [the EVAC documents](../../FH-vacuum/README.md).
 3. **LD3 (filament)** should light soon after HT ON and go out after HT OFF.
@@ -164,6 +167,11 @@ The tables are in RAM and return to built-in values at every reset. The PC has t
 |---|---|---|
 | HT READY contact open | HT off in hardware and firmware | LD2 dark, 4002 twice |
 | P8.0 stuck low | Firmware misses the loss, so the filament stays heated. Hardware still removes HT | LD2 dark, LD3 lit, no 4002 |
+| +15 V lost | All relays on BH drop, and the DAC inputs go to 0. HT and filament requests off *[S: 13, 16; I]* | LD5 dark |
+| −15 V lost | The DACs and TP4 need it. Filament and kV requests about 0, HT relay may stay on *[S: 16; I]* | LD6 dark |
+| +39 V lost | No filament heating. The rest works *[S: 14, 17; I]* | LD1 dark, LD3 dark, TP4 right |
+| +30 V lost | No accelerating and detector voltage *[S: 14, 17; I]* | LD4 dark, TP1 right |
+| +5 V or its ground lost, ±15 V still there | HT relay, filament, kV and bias requests all go to 0. This is the safe direction. *[S: 16; I]* [Why](1-hardware.md#what-the-missing-wire-does) | LD7 dark, or TP1 and TP4 at 0 V, HT off the bus |
 | P8.0 stuck high | HT ON is ignored | LD2 on, no 4004 |
 | Filament monitor stuck "current" | A broken filament is never reported | LD3 lit with HT off, TP4 at 0 V |
 | Filament latch wrong or stuck | Filament heated or cold whatever is set | TP4 does not follow the setting |

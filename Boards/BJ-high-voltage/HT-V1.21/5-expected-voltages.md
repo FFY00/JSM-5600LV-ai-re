@@ -2,9 +2,11 @@
 
 What each test point on the BJ board should show, for every kV, filament and bias setting. **Calculated, not measured.** The output codes come from the firmware *[F]*, the voltages from the parts on sheets 15 and 16 *[S, C]*. Made with `python3 -B tools/ht_extra.py --tables`. The same values hold for V1.18, unless noted.
 
+> **⚠ First fit the missing ground wires** and check W184 and W185, with the mains plug out. [What to do](README.md#-do-not-switch-this-machine-on-yet-ground-wires-are-missing)
+>
 > **⚠ Only the BJ board, and never while reaching in.** Connect the leads with the machine isolated from the mains, stand clear, then power up. Nothing here is for the tank, its cables, the gun or the BH board. **These test points show what is requested. They never prove that high voltage is off.** Read [the warning](README.md) first.
 
-Measure against ground on BJ: G1 or TM1 to TM3 for TP1, TP4 and TP7, G2 for the bias points. *[S: 16]*
+Measure TP1, TP4 and TP7 against **G1 or TM1**, and the bias points against **G2**. *[S: 16]* **Not against G3, TM2 or TM3:** those are [other grounds](1-hardware.md#the-three-grounds-of-this-board), and the meter may show an error.
 
 ## At a glance
 

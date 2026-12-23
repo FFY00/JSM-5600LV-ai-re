@@ -2,6 +2,8 @@
 
 Source marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
+> **⚠ Check the ground wires before any power-on or HT test,** with the mains plug out: BJ TM1 and TM2, CE TM2 and TM3, and the two thick wires from TM10 (column) to TM9 (desk). On terminus' machine the ones on BJ and CE are fitted, on Filipe's they were missing. [Path and test](../HT-V1.21/1-hardware.md#the-three-grounds-of-this-board)
+
 > ## ⚠ Lethal voltages
 >
 > - **Only the BJ board, its LEDs and the RS485 bus are used here.** Do not measure on the oil tank, its cables, the gun or the HT DRIVE board (BH). See [dangerous points](1-hardware.md#dangerous-points-do-not-touch-do-not-probe).

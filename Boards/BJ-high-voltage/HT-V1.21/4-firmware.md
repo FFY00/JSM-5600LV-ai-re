@@ -146,7 +146,7 @@ Code 0 to 26 = 30 to 4 kV: kV = 30 − code. Code 27 to 52 = 3.0 to 0.5 kV: kV =
 | 4000, 4001 | HT off, on |
 | 4402, 4404 | From EVAC: now HV, LV |
 | 4F80 | SEI, or BEI in LV mode |
-| 4F81 | BEI |
+| 4F81 to 4FFF | BEI. Values below 80 are ignored |
 | 6180, 6190, 61A0, 61B0 | Filament test |
 | 6900, 6901 | Collector voltage normal, low |
 | 6F24 | Ask for the version |
@@ -230,6 +230,10 @@ A second 61xx during a test saves 160 as the "old" setting, so the filament stay
 
 It needs a filament ramp during the write, and an interrupt within about 2 µs of every 10 ms. That is about **once in 5000** kV changes made while the filament is moving. *[C]* The bias latches can be hit too. The next kV change corrects it.
 
+### Deaf for a while after a damaged message
+
+The length byte of a message is believed before the checksum is known. If a disturbance turns 2 into, say, 130, the board waits for that many bytes, up to 255, and **ignores everything in them, also HT OFF and log-in.** There is no time limit. *[F: 1626–168A]* In 200 runs with random and damaged bytes, 6 ended in this state. All worked again once the missing bytes had passed. The outputs never changed. *[E: `--noise`]* On a live bus that is a matter of seconds. *[I]* **Losing HT READY still switches HT off meanwhile,** because that does not use the bus. *[F: 2EA0]*
+
 ### Reports that can be lost
 
 - 187E drops a new report if the send queue is full, and also if fewer than 3 bytes are free for **reception**. No caller checks the result, except for the load current. *[F: 18C2, 18D6]*
@@ -238,7 +242,7 @@ It needs a filament ramp during the write, and an interrupt within about 2 µs o
 
 ### Values that are not checked
 
-A kV code above 52 gives a wrong voltage in the low range, and a bias entry with an index above 52 writes to other variables. *[F: 2F18, 1E8E; E: `kv_bad`, `bias_index`]* The PC library sends neither. It matters only for your own programs.
+A kV code above 52 gives a wrong voltage in the low range, and a bias entry with an index above 52 writes to other variables. *[F: 2F18, 1E8E; E: `kv_bad`, `bias_index`]* All 65,536 one-word messages were tried with HT off: only those in the message table had any effect. *[E: `--words`]* The PC library sends neither. It matters only for your own programs.
 
 ## What the PC program does
 
@@ -278,6 +282,6 @@ python3 -B ../../HT-V1.18/tools/ht_sim.py --rom ../../../../Firmware/FFY00/BJ/HT
 python3 -B ht_extra.py
 ```
 
-`ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--fuzz`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
+`ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--fuzz`, `--words`, `--noise`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
 
 The rest is in [listings/emulator-timelines.txt](listings/emulator-timelines.txt). The load current and the setting where the filament starts to conduct are invented.

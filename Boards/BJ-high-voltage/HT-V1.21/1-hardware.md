@@ -83,6 +83,53 @@ The filament supply takes +39 V through regulator TR14 to its own self-oscillati
 
 The filament regulator controls voltage. I found no current limit below the full setting: a latch value of 255 is the same as the highest filament setting a user can choose. *[S: 14; F: 2B8C–2BA8]*
 
+## The three grounds of this board
+
+BJ has three separate grounds. The drawings show no connection between them on the board. *[S: 15–17]*
+
+| Ground | Points on BJ | Used by | Way back | On this machine *[P]* |
+|---|---|---|---|---|
+| **+5 V ground** | G3, **TM2** | Processor, output latches, RS485 chip | 0 V wire in BJ10 (W103), and **the thick wire W189, label H-TM2, to TM2 in the desk** | BJ10 plugged in. **W189 missing** |
+| **Analog ground** | G1, G2, **TM1** | DACs, load current converter, ±15, 30 and 39 V, HT DRIVE board | 0 V wires in BJ7 (W152), and thick wire W312, label H-TM1, to the oil tank (G22) | Fitted at BJ |
+| **Frame** | TM3, mounting screws | Cable shields | Short wire W198 to the video board BG | Fitted at BJ |
+
+*[S: 3, 4, 5, 15–17]*
+
+### What the missing wire does
+
+| Question | Answer |
+|---|---|
+| Are the readings and settings wrong without it? | **Probably not.** Every signal between the processor side and the analog side goes through optocouplers (PC1 to PC12), and the load current returns through the analog ground. So kV, filament, bias and TP1 to TP7 do not depend on W189. *[S: 13, 16; conclusion I]* |
+| Can the board work without it? | Probably yes. The 0 V wire in BJ10 then carries all the +5 V current. *[S: 17; I]* |
+| What is worse? | That wire and its contact become the **only** ground of the processor, the latches and the RS485 chip. A discharge in the gun can disturb the processor more easily. A reset switches HT off and [leaves the board at 30 kV](2-operation.md#if-only-this-board-restarts). *[I]* |
+| What if the BJ10 ground contact then fails too? | The optocoupler LEDs lose their current. HT-ON goes off, and kV, filament and bias requests fall to 0: **the safe direction.** *[S: 13, 16; F: 2D1E; I]* But current can look for a way through the RS485 lines and damage U27 or the same chip on other boards. *[I]* |
+| Does it make the machine dangerous to touch? | **Not this wire by itself.** The column and the tank are grounded through other wires, below. *[S: 3]* |
+
+The two wires missing on the lens board CE are another matter. Its currents are larger. See the lens board pages.
+
+### The ground that protects you
+
+| From | To | Wires |
+|---|---|---|
+| Oil tank G22, HT DRIVE board | TM10, column | Two of 5.5 mm² |
+| Column and its frame | TM10 | W201 and W183, 14 mm² |
+| **TM10, column** | **TM9, desk** | **W184 and W185, 14 mm²** |
+| TM9, desk | TM2 in the desk's power unit | W186 and W187, 14 mm² |
+
+*[S: 3]* **If W184 and W185 were both missing,** the column and the tank would be grounded only through W312, the copper of this board and the thin wires of BJ7. A discharge of the 30 kV supply could then lift the metal you touch to a dangerous voltage for a moment, and send its current through BJ. *[S: 3, 17; I]*
+
+**Check with the mains plug out,** after refitting. Expect well under 1 Ω each, about the same as with the meter leads touching. *[I]*
+
+| Measure between | Tests |
+|---|---|
+| BJ TM2 and TM2 in the desk | W189 |
+| CE TM2, CE TM3 and TM2 in the desk | W188, W254 |
+| Bare metal of the column and TM9 | W201, W184, W185 |
+| BJ TM1 and TM10 | W312 and the tank wires |
+| Bare metal of the column and the earth pin of the mains plug | The whole path |
+
+One good wire hides a missing one beside it, so **look at both W184 and W185** as well.
+
 ## Collector voltage
 
 Relays RY10 and RY9 choose what BH8 delivers to the detector collector: *[S: 13, 14]*

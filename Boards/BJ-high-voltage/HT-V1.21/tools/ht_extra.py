@@ -226,7 +226,13 @@ def noise(seed):
         n += 1; s.run(.3)
         for part in ([0xfa, 0xfb, 0x24, 0xfd], [0x20], [0x24], [0xfe]): s.put(part); s.run(.012)
         s.send(0x4000, after=1)
-    return seed, a == b, n, s.L.emu_bad(), v(s, 0xf8f8)
+    left = v(s, 0xf8f6) if v(s, 0xf8f8) else 0           # bytes it still wants to skip
+    if left:
+        for i in range(left + 1): s.put([0x20]); s.run(.003)
+        s.run(.3)
+        for part in ([0xfa, 0xfb, 0x24, 0xfd], [0x20], [0x24], [0xfe]): s.put(part); s.run(.012)
+        s.send(0x4000, after=1)
+    return seed, a == b, n, s.L.emu_bad(), v(s, 0xf8f8), left
 
 
 W02 = {0: (99, 125), 5: (85, 100), 10: (75, 95), 15: (47, 80), 20: (40, 53), 25: (24, 30), 27: (14, 25), 32: (12, 17), 37: (0, 84), 42: (0, 60), 47: (0, 35)}
@@ -264,7 +270,7 @@ if __name__ == '__main__':
         if '--noise' in a:
             z = p.map(noise, range(200)); from collections import Counter
             print('200 runs of 20 s: outputs changed in %d, unknown instructions in %d' % (sum(not x[1] for x in z), sum(x[3] != 0 for x in z)))
-            print('log-ins needed until HT OFF worked: %s, still on in %d' % (dict(sorted(Counter(x[2] for x in z).items())), sum(x[4] for x in z))); sys.exit()
+            print('log-ins tried: %s; still skipping a frame of a false length in %d, bytes left %s; HT still on after those bytes and one more log-in in %d' % (dict(sorted(Counter(x[2] for x in z).items())), sum(x[5] > 0 for x in z), [x[5] for x in z if x[5]], sum(x[4] for x in z))); sys.exit()
         if '--fuzz' in a:
             from collections import Counter; c = Counter(); first = {}
             for seed, bad, last in p.imap(fuzz, range(400)):

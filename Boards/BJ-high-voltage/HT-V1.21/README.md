@@ -2,6 +2,14 @@
 
 How the high tension (HT) supply is controlled: accelerating voltage, filament, gun bias and detector voltages. Based on the firmware of the HT I/O board (BJ, chip U21, V1.21, 2001-02-20) and the 1998 schematics.
 
+> ## ⚠ Do not switch this machine on yet: ground wires are missing
+>
+> In the photos of 2026-12-23, the thick wire from **BJ TM2 "GND(+5V)"** to the ground bar TM2 in the desk is missing, and two more on the lens board CE. [Picture and list](../../../sem-ffy00.md#three-ground-wires-are-missing). **Before any power-on or HT test, with the mains plug out:**
+>
+> 1. Fit all three wires (W189 to BJ, W188 and W254 to CE).
+> 2. **Check the two thick wires W184 and W185** between ground bar TM10 (column) and TM9 (desk). No photo shows them. **They matter most:** they ground the column and the oil tank that you can touch.
+> 3. Check [the rest of the ground path](1-hardware.md#the-three-grounds-of-this-board) with a meter.
+
 > ## ⚠ High voltage. Read this before measuring anything
 >
 > - **The oil tank makes up to 30 kV.** Its cable, the gun, and the filament and bias circuits all sit at that voltage. An ordinary meter, probe or glove does not protect you. **Nothing here asks you to measure there, and you should not.**

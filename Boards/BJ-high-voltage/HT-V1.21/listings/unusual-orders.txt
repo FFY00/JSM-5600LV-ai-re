@@ -1455,3 +1455,30 @@ corrected, filament falling: latch after HT OFF {0: 100}; highest after the next
 corrected, filament rising: latch after HT OFF {0: 100}; highest after the next HT ON at setting 200: [200], final [200]
 scenarios with another result: ['test_cut', 'off_in_ramp', 'fil_stuck', 'clear_on_off', 'clear_slider', 'off_twice', 'lost_in_ramp', 'test_stuck2', 'off_on', 'lab6_fault'] of 43
 
+==== --words
+0000 to 00FF  1 change, no answer
+0100 to 01FF  0 changes, 77C0 0200 8100 8100
+0200 to 02FF  2 changes, 8200
+0300 to 03FF  2 changes, 8300
+1F02  0 changes, 1F01 010A 006C 006C
+1F0B  16 changes, 1F0A 010A 006C 006C
+1F82  0 changes, 826C 836C
+1F8B  0 changes, 826C 836C
+2200 to 22FF  2 changes, 826B
+2300 to 23FF  2 changes, 836B
+4000  0 changes, 4002 6100
+4001  5 changes, 4004 8100
+4404  1 change, no answer
+4F81 to 4FFF  2 changes, no answer
+6000  4 changes, no answer
+6180  4 changes, 81A0 77C0 02A0 81A0
+6190  3 changes, 81A0 77C0 02A0 81A0
+61A0  2 changes, 81A0 77C0 02A0 81A0
+61B0  2 changes, 81A0 77C0 02A0 81A0
+6900 to 69FF  0 changes, 6902
+6F24  0 changes, EF24 0102 0101 0220
+7704  1 change, no answer
+
+==== --noise
+200 runs of 20 s: outputs changed in 0, unknown instructions in 0
+log-ins tried: {1: 142, 2: 51, 4: 1, 5: 6}; still skipping a frame of a false length in 6, bytes left [109, 74, 17, 57, 82, 42]; HT still on after those bytes and one more log-in in 0

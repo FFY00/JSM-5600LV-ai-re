@@ -105,7 +105,7 @@ Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-t
 
 Found in the firmware and the emulator, never seen on the machine.
 
-- **HT V1.21:** the filament can stay at full heat after HT OFF. After lowering the filament or the kV, or after an automatic gun function, wait 3 seconds before HT OFF or VENT. [Details](Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md#filament-stays-at-maximum-after-ht-off)
+- **HT V1.21:** the filament command can stay at maximum after HT OFF. With HT off the filament should still get no power, because its supply depends on the detector supply *[inferred from the drawings, not measured]*. At the next HT ON it then gets full power for up to about 2.5 s, which can shorten its life. After lowering the filament or the kV, or after an automatic gun function, **wait 3 seconds before HT OFF or VENT, and treat the filament as hot.** [Details](Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md#filament-stays-at-maximum-after-ht-off)
 - **V50-AUTO V2.05:** automatic functions always report "finished", also when they did nothing. If the end-of-sampling signal is missing, it hangs and then blocks the bus. [Details](Boards/CD-electron-optics/V50-AUTO-V2.05/3-troubleshooting.md)
 - **LV V1.07:** in automatic, once settled, the pressure display shows the target and not the gauge. Use manual control to see the real reading. [Details](Boards/FP-low-vacuum/LV-V1.07/README.md#key-findings)
 - **LV V1.07:** the search for the needle valve's position never runs at power-on. The needle is driven to its lowest position instead. [Details](Boards/FP-low-vacuum/LV-V1.07/2-operation.md#why-the-search-does-not-run)

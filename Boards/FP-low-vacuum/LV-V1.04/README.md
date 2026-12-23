@@ -11,6 +11,8 @@ What the low vacuum board (FP) does, how it works with the EVAC board (FH), how 
 | [1-hardware.md](1-hardware.md) | MCU pins, connectors, test points, trimmers, LED, motor circuit |
 | [2-operation.md](2-operation.md) | Start-up, pressure control, learning run, and how the board works with EVAC |
 | [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, failure modes, measurements |
+| [../code-reference.md](../code-reference.md) | Every routine, variable, timer and bus state, for both versions |
+| [../test-results.txt](../test-results.txt) | Odd input orders and faults, both versions side by side, alone and on the bus |
 | [4-firmware.md](4-firmware.md) | Messages, routines, variables, tables, emulator |
 | [listings/](listings/) | Disassembly, named pseudo-C, emulator timelines |
 | [tools/](tools/) | Board model and scenarios, alone or together with the EVAC firmware |
@@ -27,6 +29,9 @@ For valves, pumps and pump-down, see [EVAC V2.01](../../FH-vacuum/EVAC-V2.01/REA
 6. **The gauge cannot read below 7 Pa.** A display of "1 Pa" only means VV2 is closed and the gauge is at its lower end. *[F: table 3ADE, 2EA2–2EB6]*
 7. **LD1 on means the motor is disconnected.** That is normal for the first 6 to 36 s after power-on. Later, it is a fault. *[S: 60; F: 1EFA, 200A; E: `start`, `start_between`]*
 8. **Learned needle positions are kept in RAM only.** They are lost at every reset unless the PC writes them back. *[F: 0132–013A, 342A]*
+
+9. **One bad gauge reading can stop pressure control until the next change to LV.** The display freezes and the buttons do nothing. *[E: [`vent_blip`](3-troubleshooting.md#display-frozen-and-the-buttons-do-nothing)]*
+10. **If this program hangs, it blocks the bus for all boards.** S1 on FP or a restart clears it. *[E: `hung`]*
 
 ## How far to trust each statement
 

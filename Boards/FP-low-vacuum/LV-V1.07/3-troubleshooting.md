@@ -24,6 +24,31 @@ Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
 *[S: 60; F: 1E6C; E: `limit`]*
 
+## Fault finder
+
+Find the symptom, measure what the third column says, then follow the last column. Voltages are against AG1. *[Values C unless marked, faults E or F. Details are below the table]*
+
+| Symptom | Likely cause | Measure next | Good value | If it is wrong, suspect |
+|---|---|---|---|---|
+| LD1 never goes off after power-on (longer than 2 s) | The program does not run | FP2 pins 2, 3, 5. Then U9 pin 12 (reset) | +5 V, −12 V, +12 V. Pin 12 high | Supplies PS1 to PS3. FP4 cable, S1, then clock X1 and U9 |
+| LD1 on, TP2 under 0.15 V | Position signal lost | FP1 pin 5 to pin 3, then TP6 | +10 V. TP6 at least 0.47 V | U12 (+10 V). Potentiometer or FP1 wires: with the power off, 10 kΩ between FP1 pins 3 and 5 |
+| LD1 on, TP2 above TP1 | Upper limit too low, or needle really too far open | TP1 | 4.7 to 5.0 V | VR2 |
+| LD1 flashes, 7109 0000 without 7109 0001 before it | TP1 is set inside the working range. **The firmware then reconnects at once and goes on, so the upper cut-off no longer protects** *[E: `trip_in_range`]* | TP1 | As above | VR2 |
+| Needle does not follow | Jam, motor, relay or amplifier | TP2 against the reported position, then U9 pin 47 while it should move | TP2 = 0.25 V + 0.0173 V × position. Pin 47: 2.5 V at rest, clearly off 2.5 V while driving | Pin 47 stays at 2.5 V: U1, U15. Pin 47 moves but TP2 does not: R51, R34, motor, needle |
+| TP2 wrong, but steady | Scaling | TP5 and TP6 | TP5 = −0.0346 V × position. TP6 at position 0: 0.47 to 0.55 V | TP6 wrong: potentiometer. TP6 right, TP5 wrong: VR1, VR5 and their amplifier |
+| Display stays at 7 Pa, needle opens | No gauge signal | **TP4** | Good vacuum: 1.5 to 1.9 V. **0 V means a dead gauge or cable** | +12 V at FP3 pin 5, cable F-37, gauge PI4 |
+| Display wrong, TP3 agrees with it | Gauge or its trimmers | TP4 minus TP3 | 1.5 to 1.9 V, always the same | VR4 (zero), VR3 (load), gauge PI4 |
+| Display wrong, TP3 does not agree | A/D side | U9 pin 43, U9 pin 42 | 3 × TP3. 5.0 V | U17, reference U12 and U13, U9 |
+| Display frozen, buttons ignored, it worked a moment ago | **One bad gauge reading can suspend the board for good,** [see below](#display-frozen-and-the-buttons-do-nothing) | TP4 while you move the gauge cable | Steady, under 4.1 V | FP3, cable F-37, gauge PI4, +12 V |
+| Pressure too high, TP2 between 0.25 and 0.35 V | Air from elsewhere. The needle often stops at position 1 to 5, not at 0 *[E: `leak_floor_all`]* | Pressure with VV2 closed (1 Pa setting) | Falls to the end of the scale | Leak, RP2, VV3, foreline trap |
+| Pressure too low, TP2 above 3.5 V | No air comes in | LED VV2 on FH, then whether VV2 clicks | On, clicks | VV2 coil, inlet filter, needle |
+| Pressure too low, VV2 dark on FH | The request to open VV2 was lost. Neither board repeats it *[E: `lost_vv2`]* | Start the same pressure again. The board repeats the request at every start | VV2 lights | Bus cables FP6, BJ13, BJ12 |
+| Several boards lost, or the same bus message repeats for ever | **A hung LV program blocks the bus** *[E: `lv_bus.py` hung]* | Press S1 on FP | The bus recovers within seconds | Supplies of FP, U9, clock X1 |
+
+The tests are in [test-results.txt](../test-results.txt) and in the scenarios of each version.
+
+**Check the gauge without low vacuum:** in HV mode with good vacuum, TP4 should be 1.5 to 1.9 V and TP3 about 0 V. With no gauge signal TP4 is 0 V and TP3 is −1.5 to −1.9 V. The display is 7 Pa in both cases. *[C]*
+
 ## By symptom
 
 ### PC says "VALVE CONTROL FAILURE"
@@ -62,6 +87,14 @@ The machine is in LV and HT READY, but the target is ignored. Check in this orde
 2. Bus cable: FP6 to BJ13, BJ12 to FH7.
 3. Board not running: supplies, LD1.
 4. The FH board has S2-1 OFF. Then LV mode never starts at all.
+
+### Display frozen and the buttons do nothing
+
+The gauge input is checked every time a bus message arrives. If it shows more than 4.125 V at that moment, the board takes it for a vent and stops control and pressure reports. **It does not start again when the reading is good again,** only at the next 6303 or 6304 from EVAC. A loose gauge cable can cause this in a fraction of a second. *[E: `vent_blip`]*
+
+- **To get out:** switch to HV and back to LV.
+- The needle stays where it was. A leak is then neither corrected nor shown. *[E: `vent_blip`]*
+- If it comes back, look for the contact fault: FP3, F-37, gauge PI4.
 
 ### Display shows 1 Pa
 
@@ -103,7 +136,9 @@ If this board stops answering after it was found, the bus master may stop the wh
 | Needle jammed | TP2 constant, U15 and R34 (3.9 Ω) warm | Automatic times out. **No jam message exists** |
 | Gauge open | TP3 at or below 0 V | Display 7 Pa, needle opens |
 | Gauge signal stuck high (over 4.125 V) | TP4 high | Board suspends itself, no reports |
-| RS485 lost | Board looks healthy | Ignores the PC, stays in its last mode |
+| RS485 lost | Board looks healthy | Ignores the PC, stays in its last mode. **Goes on regulating.** Back by itself after the cable is in again *[E: `cable_regulating`]* |
+| Board restarts in LV mode | LD1 on for a moment, needle goes to 0 | Pressure not controlled, **and nothing tells the PC**. Switch to HV and back *[E: `reset_regulating`]* |
+| Program hangs | LD1 off, needle stays | Blocks the bus for all boards after a few messages *[E: `hung`]* |
 
 ## Baseline to record
 

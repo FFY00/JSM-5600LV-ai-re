@@ -66,7 +66,7 @@ sequenceDiagram
 | 6303, 6304 | Control resumes. A search that was running continues with the old target *[E: `vent`]* |
 | 7104 0004 / 0002 | VV2 is closed / open |
 
-If the gauge input shows air pressure, the board also suspends itself, at the next message it receives of any kind. *[F: 1B3C]*
+If the gauge input shows air pressure, the board also suspends itself, at the next message it receives of any kind. It stays suspended even if that was only a [short disturbance](3-troubleshooting.md#display-frozen-and-the-buttons-do-nothing). *[F: 1B3C]*
 
 ### Where the two can disagree
 

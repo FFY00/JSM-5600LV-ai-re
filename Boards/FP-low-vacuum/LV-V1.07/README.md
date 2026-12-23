@@ -11,6 +11,8 @@ What the low vacuum board (FP) does, how it works with the EVAC board (FH), how 
 | [1-hardware.md](1-hardware.md) | MCU pins, connectors, test points, trimmers, LED, motor circuit |
 | [2-operation.md](2-operation.md) | Start-up, pressure control, vent option, and how the board works with EVAC |
 | [3-troubleshooting.md](3-troubleshooting.md) | Symptoms, failure modes, measurements |
+| [../code-reference.md](../code-reference.md) | Every routine, variable, timer and bus state, for both versions |
+| [../test-results.txt](../test-results.txt) | Odd input orders and faults, both versions side by side, alone and on the bus |
 | [4-firmware.md](4-firmware.md) | Messages, routines, variables, tables, emulator |
 | [listings/](listings/) | Disassembly, named pseudo-C, emulator timelines |
 | [tools/](tools/) | Board model and scenarios, alone or together with EVAC V2.01 |
@@ -25,6 +27,9 @@ What the low vacuum board (FP) does, how it works with the EVAC board (FH), how 
 6. **If this board is dead, EVAC V2.01 still enters LV mode, opens VV2 and raises no fault.** The pressure is then not controlled. *[E: `board_dead`]*
 7. **EVAC V2.07 and this board share a new vent option.** The needle opens fully while EVAC draws air through the LV line before a vent. It is off until the PC asks for it, with a [box in the specimen window](2-operation.md). *[F: 3D66; E: `vent_option`; D: Jsm5000 5685CD]*
 8. **The gauge cannot read below 7 Pa,** and learned needle positions are lost at every reset. Both as in V1.04. *[F: table 3E44, 0128]* The PC software [saves them and sends them back](2-operation.md#learning-run) when it starts.
+
+9. **One bad gauge reading can stop pressure control until the next change to LV.** The display freezes and the buttons do nothing. *[E: [`vent_blip`](3-troubleshooting.md#display-frozen-and-the-buttons-do-nothing)]*
+10. **If this program hangs, it blocks the bus for all boards.** S1 on FP or a restart clears it. *[E: `hung`]*
 
 ## What changed since V1.04
 
@@ -58,9 +63,9 @@ Compared instruction by instruction: about 5,100 of 5,789 are the same once move
 | **M** | JEOL manual, section 3.9 |
 | **I** | Inferred. Likely, but not proven |
 
-**Nothing here has been measured on the microscope.** The drawing is PK02213 of 1997. The photos and the board number PP02213-3 are from the board with V1.04, so check them against Filipe's board.
+**Nothing here has been measured on the microscope.** The drawing is PK02213 of 1997. Filipe's board and the terminus board both carry the number PP02213-3.
 
-**EVAC V2.07 is only half readable.** Everything at an address with bit 10 set is missing from both dumps. Statements about it come from the other half.
+**EVAC V2.07 is only half readable.** Everything at an address with bit 10 set is missing from every read so far. Statements about it come from the other half.
 
 ## Firmware sets
 
@@ -90,5 +95,5 @@ Part numbers: EOS PS00011, EVAC PS00009, HT PS00010, LV PS00015, ACU PS00021.
 - **Dump:** one read only. It differs from V1.04 in the ways a new version would, both tables are intact, and all code decodes cleanly. A second read would confirm it.
 - **Disassembly:** all 5,789 instructions agree with rizin's H8/300 disassembler in operation, registers and branch targets.
 - **Emulation:** 29 scenarios run this firmware alone and 5 beside EVAC V2.01. None hit an unknown instruction.
-- **Not emulated:** the RS485 wire and its token passing, so the two bus changes are read from the code only. EVAC V2.07 cannot run.
+- **On the simulated bus** with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21 and EVAC V2.01: 11 situations, [results](../test-results.txt). EVAC V2.07 cannot run.
 - The files in `Debugging/` were not used.

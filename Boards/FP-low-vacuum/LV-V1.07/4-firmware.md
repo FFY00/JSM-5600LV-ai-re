@@ -35,6 +35,7 @@ Bus address 31. The [bus reference](../../../Communication/inter-board-bus/READM
 | 7101 other | Only answers 7101 0002, **does not stop the search** | | 3704 |
 | 7106 00pp | Needle to position pp | Manual and LV | 2B60 |
 | 7116 0001 / 00FF | Needle one step up / down | Manual and LV | 2B10 |
+| ⚠ 7116 0000 | **Needle goes to an arbitrary position,** the program uses a byte that was never set. It was 5 in every test, and the new position is not reported. PC software 4.04 can send it, 5.26 cannot | Manual and LV | 2B46–2B5E |
 | 7102 0000 / 0001 | Orifice 800 µm / 400 µm. A change stops automatic | | 3138 |
 | 7103 | Release a valve lock | | 35CE |
 | 7140 ii gg pp | Write table entry ii: gauge code, needle position. ii = FF fills in between | | 3270 |
@@ -44,6 +45,10 @@ Bus address 31. The [bus reference](../../../Communication/inter-board-bus/READM
 | 6F31 | Version request | | 3B7E |
 
 - **7101 without a target moves the needle once,** even in HV mode. After reset the target is 0 and the result is unpredictable. *[F: 3A9E, 369A; E: `no_4404`]*
+
+- **Send in this order:** 7100 0001, 7105, 7101 0001. A target sent before automatic is ignored, one sent after the start needs a new 7101 0001. Software 5.26 keeps to it. *[E: `order_target_first`, `target_midway`; D: Jsm5000 5284C0]*
+- **Use only the targets of the PC software:** 1, 10 to 130 in steps of 5, 140 to 270 in steps of 10. Some others send the needle to an [arbitrary position](../code-reference.md#one-control-step) first.
+- **In steps by hand, stop at 255.** With the 800 µm orifice the board only checks whether the needle is exactly at its limit. If automatic left it above, for example with a blocked inlet, one step more at 255 goes to 0. *[E: `wrap_blocked`]*
 
 ### Sent
 
@@ -91,6 +96,8 @@ Bus address 31. The [bus reference](../../../Communication/inter-board-bus/READM
 **Never called:** 2D38, a faster pressure watch that would block needle moves above 250 Pa. It looks unfinished. *[F: no reference to it]*
 
 All names are in [`listings/names.txt`](listings/names.txt) and are used in the pseudo-C.
+
+**All of them, with every variable, are in the [code reference](../code-reference.md).**
 
 ## Variables
 

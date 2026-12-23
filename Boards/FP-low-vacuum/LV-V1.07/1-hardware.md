@@ -2,7 +2,7 @@
 
 Board FP, "LV CTRL B.", PK02213, schematic sheets 59–60. Wiring: sheets 57–58. Marks are explained in the [README](README.md#how-far-to-trust-each-statement).
 
-The circuit is the same for V1.04 and V1.07. The firmware sets up and uses every pin in the same way in both, and both ROMs hold the same pressure and position tables. *[F: 1DE4, 3E44, 4044, compared byte by byte]* The photos are from the board with V1.04.
+The circuit is the same for V1.04 and V1.07. The firmware sets up and uses every pin in the same way in both, and both ROMs hold the same pressure and position tables. *[F: 1DE4, 3E44, 4044, compared byte by byte]* The picture below is Filipe's own board, PP02213-3, the same version as the terminus one.
 
 ## Block diagram
 
@@ -69,16 +69,16 @@ U9 is a Hitachi H8/338 (HD6473388CP10). *[S: 59, 60; F: 1DE4]*
 
 ![Lower edge of the board](test-points.jpg)
 
-Left to right: LD1, then test points TP6, AG1, TP1, TP2, TP3, TP4, TP5, then trimmers VR5, VR1, VR2, VR3, VR4. *[P]* Measure against **AG1** (analog ground).
+Left to right: test points TP6, AG1, TP1, TP2, TP3, TP4, TP5, then trimmers VR5, VR1, VR2, VR3, VR4. LD1 is further left on the same edge. *[P]* Measure against **AG1** (analog ground).
 
 | Point | Signal | Expected |
 |---|---|---|
 | **TP3** | Gauge after zero offset. **Rises with pressure** | 0.44 V at 30 Pa, 1.00 V at 100 Pa *[C, F: 3E44]* |
-| TP4 | Gauge signal as received | TP3 plus 1.5 to 1.9 V. Above 4.125 V the board says "vented" *[C]* |
+| TP4 | Gauge signal as received | **0 V = no gauge signal, 1.5 to 1.9 V = good vacuum.** TP3 plus 1.5 to 1.9 V. Above 4.125 V the board says "vented" *[C]* |
 | **TP2** | Needle position | About 0.25 V at position 0, 4.66 V at 255 *[C]* |
 | TP1 | Upper position limit, set by VR2 | 3.5 to 5.4 V possible *[C]* |
-| TP6 | Position potentiometer, buffered | 0 to 10 V |
-| TP5 | Position after VR1 and VR5 | Falls as TP6 rises (inverting stage) *[S: 60]* |
+| TP6 | Position potentiometer, buffered | 0.47 to 0.55 V at position 0, 4.0 to 9.4 V at 255. It depends on VR1 and VR5 *[C]* |
+| TP5 | Position after VR1 and VR5 | 0 V at position 0, −8.82 V at 255: −0.0346 V × position *[S: 60, C]* |
 
 | Trimmer | Sets |
 |---|---|
@@ -86,11 +86,13 @@ Left to right: LD1, then test points TP6, AG1, TP1, TP2, TP3, TP4, TP5, then tri
 | VR2 | Upper position limit |
 | VR3 / VR4 | Load on the gauge signal / zero offset of the gauge |
 
-**Record TP1 to TP6 before turning any trimmer.** The firmware has no other calibration than its fixed tables, so the trimmers decide whether its pressures are right.
+**Record TP1 to TP6 before turning any trimmer.** The photo also shows how they stood on 23 December 2026. The firmware has no other calibration than its fixed tables, so the trimmers decide whether its pressures are right.
 
 > On this board the gauge voltage rises with pressure. TP3 on the FH board works the other way round: there, higher means better vacuum.
 
 **LD1 (red) on = motor disconnected.** At power-on it should go off after about 0.3 s. *[S: 60; E: `start`]*
+
+**Seen on Filipe's board:** no burnt parts, R34 looks intact, U9 sits in its socket with the label "LV FP U9 VER 1.07". There are brownish stains around TM1 to TM3. Cables go to FP1, FP2, FP3, FP4 and FP6, as on the terminus board. *[P]*
 
 ## Motor cut-off
 
@@ -98,7 +100,7 @@ Left to right: LD1, then test points TP6, AG1, TP1, TP2, TP3, TP4, TP5, then tri
 |---|---|
 | Comparators U20 | Trip when TP2 goes above TP1 or below 0.148 V |
 | Flip-flop U16, relay R51 | Hold the motor disconnected, light LD1 |
-| Firmware, IRQ0 (213E) | Reads the position. If it is in range (codes 11 to EF hex), reconnects at once. If not, leaves the motor off and reports 7109 0001 |
+| Firmware, IRQ0 (1E6C) | Reads the position. If it is in range (codes 11 to EF hex), reconnects at once. If not, leaves the motor off and reports 7109 0001 |
 
 **The cut-off acts only at the moment the limit is crossed**, because C31 passes only the edge. If the motor is reconnected while the position signal is still bad, nothing stops it again. *[S: 60; I: from the circuit; E: `limit_standing`, which uses this reading of the circuit]*
 

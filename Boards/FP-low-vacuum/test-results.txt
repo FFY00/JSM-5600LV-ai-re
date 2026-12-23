@@ -1,0 +1,319 @@
+What LV V1.04 and V1.07 do with faults and odd input orders. The real programs in an emulator. Needle speed and chamber are invented.
+Made by tools/lv_odd.py (this board alone) and tools/lv_bus.py (with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, EVAC V2.01 on one bus).
+
+######## ALONE
+
+== step_zero: 7116 0000, needle step 0, as PC software 4.04 sends it
+   V1.04   position 20, after 7116 0000: 5, needle reports [5], 7104 []
+   V1.04   position 80, after 7116 0000: 5, needle reports [5], 7104 []
+   V1.04   position 130, after 7116 0000: 5, needle reports [5], 7104 []
+   V1.07   position 20, after 7116 0000: 5, needle reports [], 7104 []
+   V1.07   position 80, after 7116 0000: 5, needle reports [], 7104 []
+   V1.07   position 130, after 7116 0000: 5, needle reports [], 7104 []
+
+== wrap: 800 um: steps up from a position above the manual limit
+   both    position 250, orifice flag set back to 800 um in memory
+   both    eight steps up: [251, 252, 253, 254, 255, 0, 1, 2]
+
+== wrap_real: The same reached with messages only: automatic at 200 Pa, then manual and steps up
+   both    automatic left the needle at 187 (limit 140), steps up give [188, 189, 190]
+
+== wrap_blocked: The same after a blocked air inlet: automatic opens the needle, then steps up by hand (800 um)
+   both    automatic gave up at 253, steps up: [254, 255, 0, 1, 2, 3]
+
+== vent_blip: Gauge above the vent level for 0.3 s while a message arrives, then good again
+   V1.04   suspended=1 after 60 s, pressure reports since: 0
+   V1.04   leak of 20 Pa: needle 32, reports 0, model 51 Pa
+   V1.04   after the next 6304: suspended=0, reports 6
+   V1.07   suspended=1 after 60 s, pressure reports since: 0
+   V1.07   leak of 20 Pa: needle 30, reports 0, model 49 Pa
+   V1.07   after the next 6304: suspended=0, reports 6
+
+== vent_quiet: The same, but no message arrives during the 0.3 s
+   both    suspended=0
+
+== vent_echo: Gauge above the vent level for good, search running: one report for every message heard
+   both    5 messages heard, 7108 sent: ['0001', '0001', '0001', '0001', '0001']
+
+== leak_floor: A leak keeps the pressure too high: how far does the needle close?
+   both    50 Pa asked: needle stopped at 5, timeout after 315 s
+
+== leak_floor_all: The same for several targets, a leak of target + 30 Pa
+   both    needle at the timeout: 10 Pa: 4, 20 Pa: 3, 30 Pa: 4, 70 Pa: 0, 100 Pa: 19
+
+== blocked: Air inlet blocked (pressure stays at 7 Pa): how far does the needle open?
+   V1.04   needle at the timeout: 30 Pa: 228, 100 Pa: 252
+   V1.07   needle at the timeout: 30 Pa: 205, 100 Pa: 253
+
+== learn_off: 7142 00 with only some table entries filled
+   V1.04   10-65 Pa gauge codes [0, 0, 0, 36, 72, 36, 0, 49, 99, 50, 0, 0]
+   V1.04   10-65 Pa positions   [0, 0, 0, 16, 32, 16, 0, 26, 52, 26, 0, 0]
+   V1.04   35 Pa then starts at 16 (table in the ROM: 36)
+   V1.04   settled after 128 s at 36
+   V1.07   10-65 Pa gauge codes [0, 0, 0, 32, 65, 33, 0, 49, 99, 50, 0, 0]
+   V1.07   10-65 Pa positions   [0, 0, 0, 15, 30, 15, 0, 26, 52, 26, 0, 0]
+   V1.07   35 Pa then starts at 15 (table in the ROM: 36)
+   V1.07   settled after 139 s at 36
+
+== ready_midway: 6304 during a search, without a vent before it
+   V1.04   target 100 Pa, model 69 Pa, direction FFFF: reports []
+   V1.04   next reports [70, 71, 72]
+   V1.07   target 100 Pa, model 73 Pa, direction FFFF: reports [73]
+   V1.07   next reports [74, 75, 76]
+
+== small_targets: Targets 0 and 5 Pa: the position comes from memory outside the table
+   V1.04   target 5 Pa, memory cell holds 0: needle 26, 7185 [5]
+   V1.04   target 5 Pa, memory cell holds 77: needle 77, 7185 [5]
+   V1.04   target 5 Pa, memory cell holds 200: needle 200, 7185 [5]
+   V1.04   target 0 Pa, memory cell holds 0: needle 4, 7185 [0]
+   V1.04   target 0 Pa, memory cell holds 77: needle 77, 7185 [0]
+   V1.04   target 0 Pa, memory cell holds 200: needle 200, 7185 [0]
+   V1.07   target 5 Pa, memory cell holds 0: needle 37, 7185 [5]
+   V1.07   target 5 Pa, memory cell holds 77: needle 77, 7185 [5]
+   V1.07   target 5 Pa, memory cell holds 200: needle 200, 7185 [5]
+   V1.07   target 0 Pa, memory cell holds 0: needle 5, 7185 [0]
+   V1.07   target 0 Pa, memory cell holds 77: needle 77, 7185 [0]
+   V1.07   target 0 Pa, memory cell holds 200: needle 200, 7185 [0]
+
+== big_target: Targets above 270 Pa
+   V1.04   target 280 Pa: first 100, after a minute 108, model 105 Pa
+   V1.04   target 300 Pa: first 100, after a minute 113, model 110 Pa
+   V1.04   target 400 Pa: first 139, after a minute 147, model 146 Pa
+   V1.04   target 1000 Pa: first 204, after a minute 217, model 231 Pa
+   V1.07   target 280 Pa: first 100, after a minute 107, model 104 Pa
+   V1.07   target 300 Pa: first 100, after a minute 113, model 110 Pa
+   V1.07   target 400 Pa: first 139, after a minute 147, model 146 Pa
+   V1.07   target 1000 Pa: first 204, after a minute 217, model 231 Pa
+
+== odd_targets: Targets that are not in the position table (all are above 135 Pa): where does the needle go first?
+   V1.04   needle 0 (7 Pa), target 136 Pa: needle to 58
+   V1.04   needle 40 (38 Pa), target 136 Pa: needle to 58
+   V1.04   needle 40 (38 Pa), target 183 Pa: needle to 58
+   V1.04   needle 100 (98 Pa), target 183 Pa: needle to 185
+   V1.04   needle 200 (216 Pa), target 136 Pa: needle to 58
+   V1.04   needle 200 (216 Pa), target 175 Pa: needle to 58
+   V1.07   needle 0 (7 Pa), target 136 Pa: needle to 68
+   V1.07   needle 40 (38 Pa), target 136 Pa: needle to 62
+   V1.07   needle 40 (38 Pa), target 183 Pa: needle to 62
+   V1.07   needle 100 (98 Pa), target 183 Pa: needle to 185
+   V1.07   needle 200 (216 Pa), target 136 Pa: needle to 62
+   V1.07   needle 200 (216 Pa), target 175 Pa: needle to 62
+
+== order_target_first: Target sent before automatic, then start
+   both    7185 [], searching 1, target used 0
+
+== order_start_first: Start before the target, target afterwards
+   V1.04   target asked 50, target used 0, needle 20
+   V1.07   target asked 50, target used 0, needle 5
+
+== target_midway: New target without a new start while regulating
+   V1.04   still regulates to 30 Pa, needle 32
+   V1.07   still regulates to 30 Pa, needle 30
+
+== lv_again: 4404 while regulating
+   V1.04   control=2 (2 manual), searching=0, sent ['71860020', '71080000', '71000002']
+   V1.07   control=2 (2 manual), searching=0, sent ['71080000', '7107001E', '71000002']
+
+== hv_midway: 4402 while regulating, then LV again
+   V1.04   needle stays at 32 (32 before)
+   V1.04   back in LV: control=2, needle 32
+   V1.07   needle stays at 30 (30 before)
+   V1.07   back in LV: control=2, needle 30
+
+== release_in_hv: 7103 in high vacuum
+   V1.04   needle goes to 100 in HV mode, sent ['71860064', '7183', '71090000', '71070010', '7107001F', '7107002C']
+   V1.07   needle goes to 100 in HV mode, sent ['7183', '71090000', '71070008', '71070016', '71070024']
+
+== orifice_midway: Orifice changed while regulating, and set to the same value
+   both    same value: searching=1. Changed: searching=0, control=2
+
+== jam: Needle jammed at 40
+   V1.04   timeout after 315 s, target ran to 251, 7186 reports the target (251), any 7109: []
+   V1.07   timeout after 315 s, target ran to 251, 7186 reports the target (0), any 7109: []
+
+== trip_in_range: Upper limit TP1 set too low: the cut-off trips at 4.0 V
+   both    7109 values [0], motor on=1, needle goes on to 255
+
+== lost_vv2: EVAC never hears 'open VV2' when leaving the 1 Pa setting
+   both    VV2 open=0, needle ran to 205, asked again: [], last pressures []
+
+== garbage_table: Table entries that make no sense
+   V1.04   30 Pa starts at 255
+   V1.04   needle 244, model 101 Pa
+   V1.04   settles at 171, entry now 255 255
+   V1.07   30 Pa starts at 255
+   V1.07   needle 204, model 69 Pa
+   V1.07   settles at 171, entry now 255 255
+
+== table_2002: The table of Filipe's machine of March 2002 written by the PC: manual limit and first jumps
+   V1.04   manual limit with 800 um: 140
+   V1.04   first positions: 10 Pa: 3, 30 Pa: 32, 50 Pa: 51, 100 Pa: 100, 130 Pa: 130
+   V1.07   manual limit with 800 um: 133
+   V1.07   first positions: 10 Pa: 3, 30 Pa: 32, 50 Pa: 51, 100 Pa: 100, 130 Pa: 130
+
+== zero_table: A PC without a saved table writes 50 zero entries
+   both    50 Pa starts at 53 (table in the ROM: 53)
+
+== full_queue: Transmit queue never emptied (no turn on the bus): what is lost, and does the program go on?
+   V1.04   needle still follows: 52
+   V1.04   table request with a full queue: next step obeyed=False
+   V1.07   needle still follows: 12
+   V1.07   table request with a full queue: next step obeyed=False
+
+== full_both: Table request while both queues are full, then the bus takes messages again
+   both    after the bus is free again: entries sent 50, end 1
+   both    unread messages: 0 bytes of 32
+   both    step obeyed=True
+
+######## ON THE BUS
+
+== table_burst: The PC writes all 50 table entries at once, as at its start
+  both versions:
+   entries stored: 50 and 50 of 50, refused (F9): 1 then the board obeys
+
+== table_read: The PC asks for the whole table, as at its normal end
+  V1.04:
+   0 messages, first [] last []
+   the board DOES NOT OBEY (40, 40)
+  V1.07:
+   51 messages, first ['71C10000', '71C10100'] last ['71C13100', '71CFend']
+   the board obeys
+
+== table_read_busy: The same while the PC sends 60 more messages without a pause
+  V1.04:
+   PC messages accepted: 24, entries sent: 0, F9 on the wire: 351
+   the board DOES NOT OBEY (40, 40) - F9 in this test: 39
+  V1.07:
+   PC messages accepted: 60, entries sent: 50, F9 on the wire: 0
+   the board obeys - F9 in this test: 0
+
+== hung: The LV program hangs, its bus driver goes on
+  V1.04:
+   main program stopped at 1A88, first F9 after 5 messages
+   PC asks EOS for its version: EOS sends [] , F9 seen: 20
+       11.453  REFUSED (F9)
+       11.458  turns: 25 24 22 21
+       11.480  AUTO  sends EF21 0200 0502 0805  version
+       11.495  REFUSED (F9)
+       11.500  turns: 20
+       11.505  FIS   sends 6F99  report your version
+       11.513  REFUSED (F9)
+       11.519  turns: 25 24 22 21
+       11.541  AUTO  sends EF21 0200 0502 0805  version
+       11.555  REFUSED (F9)
+       11.560  turns: 20
+       11.565  FIS   sends 6F99  report your version
+       11.574  REFUSED (F9)
+       11.579  turns: 25 24 22 21
+       11.601  AUTO  sends EF21 0200 0502 0805  version
+       11.616  REFUSED (F9)
+       11.621  turns: 20
+       11.626  FIS   sends 6F99  report your version
+       11.634  REFUSED (F9)
+       11.639  turns: 25 24 22 21
+       11.661  AUTO  sends EF21 0200 0502 0805  version
+       11.676  REFUSED (F9)
+       11.681  turns: 20
+       11.686  FIS   sends 6F99  report your version
+       11.695  REFUSED (F9)
+       11.700  turns: 25 24 22 21
+       11.722  AUTO  se
+   after a reset of LV: EOS sends ['EF220103'] the board DOES NOT OBEY (40, 40)
+  V1.07:
+   main program stopped at 1A82, first F9 after 6 messages
+   PC asks EOS for its version: EOS sends [] , F9 seen: 18
+       11.505  turns: 21
+       11.510  AUTO  sends EF21 0200 0502 0805  version
+       11.527  REFUSED (F9)
+       11.531  turns: 20
+       11.536  FIS   sends 6F99  report your version
+       11.545  REFUSED (F9)
+       11.550  turns: 31 25 24 22 21 (1 stray bytes)
+       11.577  AUTO  sends EF21 0200 0502 0805  version
+       11.594  REFUSED (F9)
+       11.598  turns: 20
+       11.603  FIS   sends 6F99  report your version
+       11.611  REFUSED (F9)
+       11.617  turns: 31 25 24 22 21
+       11.644  AUTO  sends EF21 0200 0502 0805  version
+       11.660  REFUSED (F9)
+       11.665  turns: 20
+       11.670  FIS   sends 6F99  report your version
+       11.678  REFUSED (F9)
+       11.683  turns: 31 25 24 22 21
+       11.710  AUTO  sends EF21 0200 0502 0805  version
+       11.727  REFUSED (F9)
+       11.731  turns: 20
+       11.736  FIS   sends 6F99  report your version
+       11.745  REFUSED (F9)
+       11.750  turns: 31 25 24 22 21 (1 stray bytes)
+       11.777
+   after a reset of LV: EOS sends ['EF220103'] the board obeys
+
+== reset_regulating: The LV board restarts while it regulates to 100 Pa
+  V1.04:
+   needle 103
+   5 s after the reset: needle 32, LV mode 0, control 0, sent []
+   messages of other boards caused by it: {}
+  V1.07:
+   needle 103
+   5 s after the reset: needle 0, LV mode 0, control 0, sent ['71070007', '71860000']
+   messages of other boards caused by it: {}
+
+== power_regulating: The LV board has no power for 3 s while it regulates
+  V1.04:
+   6 s later: needle 39, LV mode 0, sent []
+  V1.07:
+   6 s later: needle 0, LV mode 0, sent ['71070007', '71860000']
+
+== cable_regulating: The bus cable of LV is out for 3 s while it regulates
+  V1.04:
+   6 s later: needle 101, LV mode 1, control 1, sent []
+  V1.07:
+   6 s later: needle 101, LV mode 1, control 1, sent ['7107003F', '71070046', '7107004C', '71070050', '71070054', '71070057', '7107005A', '7107005B']
+
+== fis_reset: FIS restarts while LV regulates
+  V1.04:
+   11 s later: needle 101, LV mode 1, control 1, suspended 0, sent ['71070007', '71860028', '7107001F', '71070020', '71070021', '71070022', '71070060', '71070062']
+  V1.07:
+   11 s later: needle 101, LV mode 1, control 1, suspended 0, sent ['7107003F', '71070046', '7107004C', '71070050', '71070054', '71070057', '7107005E', '7107005F', '71070060']
+
+== start_of_automatic: Delay from the PC's start message to the needle report, with everything on the bus
+  V1.04:
+       11.741  turns: 22 21 20
+       11.756  FIS   sends 7100 0001  pressure control manual or automatic
+       11.779  quiet: 20 turns in 0.10 s, order 25 24 22 21 20
+       11.887  FIS   sends 7105 0032  target pressure
+       11.910  quiet: 15 turns in 0.08 s, order 25 24 22 21 20
+       11.992  FIS   sends 7101 0001  pressure search
+       12.014  quiet: 108 turns in 0.58 s, order 25 24 22 21 20
+  V1.07:
+       11.744  turns: 21 20
+       11.754  FIS   sends 7100 0001  pressure control manual or automatic
+       11.777  turns: 31
+       11.783  LV    sends 7100 0004  pressure control manual or automatic
+       11.808  quiet: 11 turns in 0.06 s, order 25 24 22 21 20 31
+       11.869  FIS   sends 7105 0032  target pressure
+       11.892  turns: 31
+       11.897  LV    sends 7185 0032  target pressure accepted
+       11.922  quiet: 17 turns in 0.09 s, order 25 24 22 21 20 31
+       12.017  FIS   sends 7101 0001  pressure search
+       12.039  turns: 31
+       12.045  LV    sends 7108 0001  pressure direction
+       12.070  turns: 25 24 22 21 20 31
+       12.104  LV    sends 7101 0004  pressure search
+       12.129  quiet: 85 turns in 0.47 s, order 25 24 22 21 20 31
+
+== step_zero: 7116 0000 over the bus, three times from different positions
+  V1.04:
+   position 20: afterwards 5, sent []
+   position 90: afterwards 5, sent []
+   position 130: afterwards 5, sent []
+  V1.07:
+   position 20: afterwards 5, sent []
+   position 90: afterwards 5, sent ['7107000A']
+   position 130: afterwards 5, sent ['7107000C']
+
+######## RANDOM TESTS
+lv_fuzz.py 24 240: 3385 random messages and faults per version in 24 runs. No unknown instruction, no hang, no undefined state, both always obeyed again after 4404 and 6304.
+lv_rules.py 12000: the control rules of code-reference.md against both programs, 12000 random situations each. No difference.

@@ -72,11 +72,11 @@ Left to right: LD1, then test points TP6, AG1, TP1, TP2, TP3, TP4, TP5, then tri
 | Point | Signal | Expected |
 |---|---|---|
 | **TP3** | Gauge after zero offset. **Rises with pressure** | 0.44 V at 30 Pa, 1.00 V at 100 Pa *[C, F: 3ADE]* |
-| TP4 | Gauge signal as received | TP3 plus 1.5 to 1.9 V. Above 4.125 V the board says "vented" *[C]* |
+| TP4 | Gauge signal as received | **0 V = no gauge signal, 1.5 to 1.9 V = good vacuum.** TP3 plus 1.5 to 1.9 V. Above 4.125 V the board says "vented" *[C]* |
 | **TP2** | Needle position | About 0.25 V at position 0, 4.66 V at 255 *[C]* |
 | TP1 | Upper position limit, set by VR2 | 3.5 to 5.4 V possible *[C]* |
-| TP6 | Position potentiometer, buffered | 0 to 10 V |
-| TP5 | Position after VR1 and VR5 | Falls as TP6 rises (inverting stage) *[S: 60]* |
+| TP6 | Position potentiometer, buffered | 0.47 to 0.55 V at position 0, 4.0 to 9.4 V at 255. It depends on VR1 and VR5 *[C]* |
+| TP5 | Position after VR1 and VR5 | 0 V at position 0, −8.82 V at 255: −0.0346 V × position *[S: 60, C]* |
 
 | Trimmer | Sets |
 |---|---|

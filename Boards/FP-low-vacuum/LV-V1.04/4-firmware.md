@@ -32,6 +32,7 @@ Bus address 31. The driver is of the same family as [EVAC's](../../FH-vacuum/EVA
 | 7101 0001 | Start the search | **Neither is checked** | 3836 |
 | 7106 00pp | Needle to position pp | Manual and LV | 2DF0 |
 | 7116 0001 / 00FF | Needle one step up / down | Manual and LV | 2DA2 |
+| ⚠ 7116 0000 | **Needle goes to an arbitrary position,** the program uses a byte that was never set. It was 5 in every test. PC software 4.04 can send it, 5.26 cannot | Manual and LV | 2DA2 |
 | 7102 0000 / 0001 | Orifice 800 µm / 400 µm. A change stops automatic | | 32F4 |
 | 7103 | Release a valve lock | | 376A |
 | 7140 ii gg pp | Write table entry ii: gauge code, needle position. ii = FF fills in between | | 342A |
@@ -43,6 +44,10 @@ Bus address 31. The driver is of the same family as [EVAC's](../../FH-vacuum/EVA
 - **7101 without a target moves the needle once,** even in HV mode. After reset the target is 0 and the result is unpredictable. *[F: 1C2E, 3836; E: `no_4404`]*
 - **7101 with any parameter other than 1 is ignored without an answer.** *[F: 3848–384A]*
 - **F0 and FC are states of the bus driver, not bytes on the bus.** F0 means the message was sent and could still be refused. FC means pass the turn. When it goes from F0 to FC, the firmware does not start the transmitter again. The [FIS analysis](../../NM-image-processor/FIS-V1.32/4-firmware.md) found this harmless, because the transmitter is still running, but tested it only with HT V1.18 and V1.21. *[F: 1530–1544, compare 14A0–14A2; that it is harmless here is I]*
+
+- **Send in this order:** 7100 0001, 7105, 7101 0001. A target sent before automatic is ignored, one sent after the start needs a new 7101 0001. Software 5.26 keeps to it. *[E: `order_target_first`, `target_midway`; D: Jsm5000 5284C0]*
+- **Use only the targets of the PC software:** 1, 10 to 130 in steps of 5, 140 to 270 in steps of 10. Some others send the needle to an [arbitrary position](../code-reference.md#one-control-step) first.
+- **In steps by hand, stop at 255.** With the 800 µm orifice the board only checks whether the needle is exactly at its limit. If automatic left it above, for example with a blocked inlet, one step more at 255 goes to 0. *[E: `wrap_blocked`]*
 
 ### Sent
 
@@ -85,6 +90,8 @@ Bus address 31. The driver is of the same family as [EVAC's](../../FH-vacuum/EVA
 | 1794, 1902, 0C32 | Send word with parameter, queue a message, read a message |
 
 All names are in [`listings/names.txt`](listings/names.txt) and are used in the pseudo-C.
+
+**All of them, with every variable, are in the [code reference](../code-reference.md).**
 
 ## Variables
 

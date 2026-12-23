@@ -71,7 +71,7 @@ sequenceDiagram
 | 6303, 6304 | Control resumes. A search that was running continues with the old target *[E: `vent`]* |
 | 7104 0004 / 0002 | VV2 is closed / open |
 
-If the gauge input shows air pressure, the board also suspends itself, at the next message it receives of any kind. *[F: 3CB2]*
+If the gauge input shows air pressure, the board also suspends itself, at the next message it receives of any kind. It stays suspended even if that was only a [short disturbance](3-troubleshooting.md#display-frozen-and-the-buttons-do-nothing). *[F: 3CB2]*
 
 ### Vent option
 
@@ -146,7 +146,7 @@ This also happens when automatic is selected but not started: after a reset it t
 
 *[F: 2B20, 2B70, 35EC–35FE, 3776–3792; E: `manual`, `limit_400`]* These agree with the manual: 1 to 130 Pa and 1 to 270 Pa, and "approx. 100 Pa" and "approx. 250 Pa" after a lock. *[M]*
 
-- **The limit follows learned positions.** Once there are entries for both 130 and 140 Pa, it is the average of those two needle positions. Only a settled run at 140 Pa, a learning run with 400 µm or a table written by the PC provides the second one. *[F: 3106–3120, 3322–333C; E: `manual_limit`]*
+- **The limit follows learned positions.** Once there are entries for both 130 and 140 Pa, it is the average of those two needle positions. Only a settled run at 140 Pa, a learning run with 400 µm or a table written by the PC provides the second one. *[F: 3106–3120, 3322–333C; E: `manual_limit`]* **With the 2002 table of Filipe's microscope the limit becomes 133.** *[E: `table_2002`]*
 - The learned table is shared by both orifices. After learning with 400 µm the 800 µm limit is therefore taken from 400 µm positions. *[F; effect I]*
 - The limit applies to manual moves and when the orifice is changed. **Automatic control does not apply it.** *[F: 259A–2A86; E: `learn` ends at position 158]*
 - In manual, a second request for position 0 closes VV2. Position 3 or higher opens it again. *[F: 2B84–2BC6]*
@@ -160,3 +160,12 @@ Message 7142 01 makes the board settle at 10 Pa, then 20 Pa and so on to the las
 - Learned positions come back after a power-off, but only when the PC software starts again.
 - After a PC crash or power cut, positions learned since the last normal exit are lost.
 - A PC without saved values sends 50 entries of 0. That clears what the board has learned, and it uses the table in the ROM again, as after a reset. *[D; effect I]*
+
+### What the saved table of this microscope shows
+
+The [table of December 2000 to March 2002](../../../sem-ffy00-adjustment-2002.md#low-vacuum) in `adjust.ini`, read with the rules of this program:
+
+- **It was first made with a learning run and the 400 µm orifice.** The entries for 35, 45, 55 … 125 Pa are exactly the rounded-down averages of their neighbours, which only the end of a learning run makes. A run with 800 µm stops at 130 Pa, and this table goes to 270 Pa. *[I]*
+- **Needle and gauge were healthy then.** Every stored gauge value lies within the window in which the program accepts a pressure as settled. A sticky needle would have left values outside. *[C, I]*
+- **Pressures in real use, February and March 2002:** 10 to 50 Pa mostly, then 70, 85, 100 and 105 Pa. These entries changed, the others did not. *[I]*
+- At 10 Pa the needle stood at 9 in 2000 and at 3 in 2002. So a little less inlet was needed later, or a little more air came from elsewhere. *[I]*

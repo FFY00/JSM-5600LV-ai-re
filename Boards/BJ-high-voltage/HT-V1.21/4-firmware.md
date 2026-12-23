@@ -237,8 +237,20 @@ The length byte of a message is believed before the checksum is known. If a dist
 ### Reports that can be lost
 
 - 187E drops a new report if the send queue is full, and also if fewer than 3 bytes are free for **reception**. No caller checks the result, except for the load current. *[F: 18C2, 18D6]*
-- Interrupts and the main program write to the same queue without protection, so two reports at the same moment could overwrite each other. *[F: 18DE–194E; I]*
+- Interrupts and the main program write to the same queue without protection, so two reports at the same moment damage each other. *[F: 18DE–194E; E: `--queue`]* Next section.
 - **61FF is sent only once,** at the 6th check. If it is lost, it does not come again. *[F: 3296–32AE; E: `broken_128`]*
+
+### Garbled messages from two reports at once
+
+Every filament setting 01xx is answered with the long message 77C0 02xx. If the 5 ms interrupt queues a load current report at that moment, the two are mixed. *[F: 2F3E, 34DC; E: `--queue`]* For setting 80, all boards then receive:
+
+| On the bus | Taken as |
+|---|---|
+| `02 62 C0`, `02 77 C0` or a correct 62xx | In the first case a false load current of 150.0 µA. The PC limit is *above* 150, so it should not trip *[D; I]* |
+| `02 80 02` | A message 8002, which nobody meant: "28 kV now active". With other settings xx02, for example C802, mostly unknown to all |
+| `81 80 02 …`, 131 bytes | Old contents of the queue as one long message of about 0.14 s. The checksum is right, but it is longer than any board accepts |
+
+**V1.21 then goes on normally,** in all 336 variants tried. **V1.18 is worse:** in about a third of them it did not find its place in the queue again and kept sending old contents, up to 99 long messages in 19 s, until the test ended. HT OFF worked at once in every case, in both versions. A reset clears the queue. *[E: `--queue`; F: 0E48, 0E4A]* How the other boards take the long message was not tested. The window is about 45 µs, at most once per 0.32 s, so about **1 in 7000** filament settings sent while the load current changes. *[C]* **A single odd kV display or a short bus disturbance while moving the slider can come from this.** *[I]*
 
 ### Values that are not checked
 
@@ -282,6 +294,6 @@ python3 -B ../../HT-V1.18/tools/ht_sim.py --rom ../../../../Firmware/FFY00/BJ/HT
 python3 -B ht_extra.py
 ```
 
-`ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--fuzz`, `--words`, `--noise`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
+`ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--fuzz`, `--words`, `--noise`, `--queue`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
 
 The rest is in [listings/emulator-timelines.txt](listings/emulator-timelines.txt). The load current and the setting where the filament starts to conduct are invented.

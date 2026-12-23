@@ -60,6 +60,7 @@ Voltages are against ground on BJ, for the settings shown on the PC. Full tables
 | Beam at one kV range only | Range relay | TP1 | As in the table, the same at 3 and 30 kV | TP1 right: P9.3, RY5 on BH. TP1 wrong: U16, U10, U9 |
 | Wrong only at 0.9 kV and below | Series/parallel relays | TP1 at 0.9 kV | 3.01 V | TP1 right: P9.2, RY1, RY2 on BH |
 | **PC shows one kV, picture looks like another** | [Two quick kV choices](2-operation.md#changing-the-kv-messages-00xx-then-6000), or [a rare collision](4-firmware.md#collision-in-the-output-routine) | Choose the kV again, wait 3 s, TP1 | As in the table | TP1 still wrong: U16, U10 |
+| PC shows a wrong kV or load current for a moment, while the filament slider moves | [Two reports mixed](4-firmware.md#garbled-messages-from-two-reports-at-once), rare | Set the kV again, TP1 | As in the table | Often: check the RS485 wiring, U27 |
 | Every kV wrong by the same factor | Reference | TP1 at 30 kV, TP4 with a known setting | 9.96 V, table | Both off: U9 (REF01). Only TP1: U10, U5 |
 | Dark or unstable picture, short filament life | Bias | TP6, TP3 | [Values of this machine](5-expected-voltages.md#bias) | Built-in values: the PC table did not arrive. Otherwise U18, U19, U12, U13, D19 |
 | | Bias motor | TP5, TP2 after a kV change | Move, then stand still | U1, U3, motor or position resistor in the tank |
@@ -84,7 +85,7 @@ Voltages are against ground on BJ, for the settings shown on the PC. Full tables
 | Check | Meaning |
 |---|---|
 | LD2 dark | No HT READY. The board ignores HT ON and sends no answer *[F: 1D90; E: `not_ready`]* |
-| LD2 on, no 4004 on the bus | The command did not arrive or the processor is not running. Check +5 V, BJ12/BJ13 and the reset line on BJ14/BJ15 |
+| LD2 on, no 4004 on the bus | The command did not arrive or the processor is not running. Check +5 V, BJ12/BJ13 and the reset line on BJ15 |
 | LD2 on, 4004 sent, but no HT | The firmware did its part. The fault is on the BH board or in the tank. **Stop here unless you are equipped for high voltage work** |
 
 ### HT drops out by itself

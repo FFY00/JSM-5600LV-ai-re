@@ -7,7 +7,7 @@ How the high tension (HT) supply is controlled: accelerating voltage, filament, 
 > In the photos of 2026-12-23, the thick wire from **BJ TM2 "GND(+5V)"** to the ground bar TM2 in the desk is missing, and two more on the lens board CE. [Picture and list](../../../sem-ffy00.md#three-ground-wires-are-missing). **Before any power-on or HT test, with the mains plug out:**
 >
 > 1. Fit all three wires (W189 to BJ, W188 and W254 to CE).
-> 2. **Check the two thick wires W184 and W185** between ground bar TM10 (column) and TM9 (desk). No photo shows them. **They matter most:** they ground the column and the oil tank that you can touch.
+> 2. **Check the two thick wires W184 and W185** between ground bar TM10 (column) and TM9 (desk). [A photo](../../../sem-ffy00-photos/column-ground-wires.jpg) shows two thick wires behind the desk, but not which ones or where they end, so measure. **They matter most:** they ground the column and the oil tank that you can touch.
 > 3. Check [the rest of the ground path](1-hardware.md#the-three-grounds-of-this-board) with a meter.
 
 > ## ⚠ High voltage. Read this before measuring anything
@@ -62,7 +62,7 @@ Links to the dumps and notes on this list are in [compatibility.md](../../../com
 4. **Without HT READY, an HT ON command is ignored and not answered.** *[F: 1D90; E: `not_ready`]*
 5. **The board never acts on a high load current.** The PC does: above 150 µA it switches HT off and shows "FILAMENT ABNORMAL.", unless this is disabled in `semmgr.ini` or automatic gun control is running. *[E: `overload`; D: SEMMGR32 406503, Jsm5000 4B7475]* So there is **no overcurrent protection if the PC has stopped**.
 6. **A burnt-out filament does not switch HT off**, on the board or in the PC program. *[E: `open_fil`; D: 4B7482]*
-7. **If the PC or the RS485 bus dies, HT, the filament and the detector voltage stay on, with no time limit.** The program has no timeout for it, and nothing changed in 10 minutes in the emulator. Only an HT OFF message, loss of HT READY, a processor reset or loss of power switches HT off. **Restarting the PC or FIS does not reset this board. The key switch in START does.** *[S: 6, 15, 49]* *[F: 2EBE, 2FEC; E: `pc_silent`, `bus_silent`]* [Details](2-operation.md#when-the-pc-or-the-bus-goes-silent)
+7. **If the PC or the RS485 bus dies, HT, the filament and the detector voltage stay on, with no time limit.** The program has no timeout for it, and nothing changed in 10 minutes in the emulator. Only an HT OFF message, loss of HT READY, a processor reset or loss of power switches HT off. **Restarting the PC or FIS does not reset this board. The key switch in START does.** *[S: 6, 12, 15, 49]* *[F: 2EBE, 2FEC; E: `pc_silent`, `bus_silent`]* [Details](2-operation.md#when-the-pc-or-the-bus-goes-silent)
 8. **After a reset the board is set to 30 kV**, so HT ON without a kV command first gives 30 kV. *[F: 1B62–1B6C; E: `on_no_kv`]* The PC sends the kV at every start of its software, before HT can be switched on. *[D: SEM32 1002F569, 1001012B]* **But if this board restarts while the PC software keeps running, the next HT ON gives 30 kV.** The board does not report the restart or the new kV. *[E: `restart`]* That the PC does not send it again is *[I]*. [What to do](2-operation.md#if-only-this-board-restarts)
 9. **V1.21 needs PC software that controls the collector voltage.** V1.18 lowered it by itself at 8 kV and below. V1.21 waits for a message. Version 5.26 has that function. *[F: 2B0C; E: `collector`; D: `sem_SetCollectorMode`]*
 10. **With a LaB6 filament, stored bias is interpolated wrongly** toward the next higher kV point. *[F: 28AE, 28E2; E: `store`]*
@@ -102,6 +102,7 @@ None of these needs a measurement on a high voltage point.
 - **Disassembly:** all 4,810 instructions agree with rizin's H8/300 disassembler.
 - **Comparison with V1.18:** every instruction of both programs was compared after correcting for moved addresses. The result agrees with the separate V1.18 study.
 - **Behaviour:** the 24 scenarios of V1.18 and 8 new ones were run on this dump, and later 5 more about a silent PC or bus and 2 about a repeated HT OFF and a restart, through the real RS485 protocol. None hit an unknown instruction.
-- **Unusual orders and failures:** 19 more scenarios, 60 moments for a second kV command, interrupts placed inside the output routine, and 400 random series of 40 commands. Every deviation belonged to a fault listed here. *[E: `ht_extra.py`]*
-- **Reset line:** followed on sheets 1, 6, 10, 15, 21, 44, 49 and 57.
+- **Unusual orders and failures:** 19 more scenarios, 60 moments for a second kV command, interrupts placed inside the output routine, and 400 random series of 40 commands. 1200 more series followed later. Every deviation belonged to a fault listed here. *[E: `ht_extra.py`]*
+- **Timers:** all scenarios were repeated with a fuller model of the processor's timers. The decisions were the same. Only times moved, by about 1 %, and the counts of the timing sweeps by 1 to 5 in 100.
+- **Reset line:** followed on sheets 1, 6, 10, 12, 15, 21, 44, 49 and 57, and checked against the cables in the photos.
 - **Filament supply:** the path from the output latch to the filament transformer was followed on sheets 11, 13, 14 and 16, and its +39 V supply on sheets 7 and 17.

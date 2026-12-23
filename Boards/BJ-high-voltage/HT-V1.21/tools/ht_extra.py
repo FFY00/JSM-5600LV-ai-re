@@ -10,6 +10,7 @@
   python3 -B ht_extra.py --fuzz          400 random series of valid commands, checked against 7 rules
   python3 -B ht_extra.py --words         all 65536 one-word messages with HT off: which ones have any effect
   python3 -B ht_extra.py --noise         random bytes and damaged messages on the bus with HT on
+  python3 -B ht_extra.py --queue         a load current report queued in the middle of the answer to a filament setting
   python3 -B ht_extra.py --tables        latch values and test point voltages for every kV"""
 import multiprocessing as mp, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -145,6 +146,50 @@ def race(job):
     acc, fil = lat(s, ACC), lat(s, FIL); s.run(3); return what, k, hit, at, acc, fil, lat(s, ACC), lat(s, FIL), v(s, 0xf8f8)
 
 
+def turn(s, words=()):
+    """One turn of the bus, as real boards see it: a message to HT, then its turn, waiting for the end of a frame of any length"""
+    if words: f = [2 * len(words)] + [x for w in words for x in (w >> 8, w & 255)]; s.put([0xf1] + f + [-sum(f) & 255])
+    while not s.L.bus_idle(): s.run(.0005)
+    s.tx = []; s.put([0x24]); r = None
+    if s.wait(1) and s.tx[0] == 0xf1 and s.wait(2) and s.wait(s.tx[1] + 3, .5): r = s.tx[1:s.tx[1] + 3]; s.tx = []
+    t = s.L.emu_now()
+    while 0x20 not in s.tx and s.L.emu_now() - t < .05: s.run(.0005)
+    ok = 0x20 in s.tx; s.run(.005); return r, ok
+
+
+def collide(job):
+    """Filament setting 01xx with HT on. The interrupt that queues a load current report comes k instructions after the answer 77C0 02xx begins to be queued"""
+    k, val = job; s = H.Sim(open(ROM, 'rb').read(), ''); ready(s); s.G.load = 60; s.bus(1); p = s.L.emu_peek; q = s.L.emu_poke; d = -s.shift + 2
+    a = 0x187e if ROM == NEW else 0x187a; f = [2, 1, val]; s.put([0xf1] + f + [-sum(f) & 255]); us = 0
+    while s.L.emu_pc() != a: s.L.emu_run(2.1e-7)
+    t = s.L.emu_now()
+    for j in range(k): s.L.emu_run(2.1e-7)
+    us = (s.L.emu_now() - t) * 1e6; s.G.load = 90; q(0xf868, 90); q(0xf869, 60); q(0xf8fd - d, 0x3f); q(0xff91, p(0xff91) | 8); s.run(.01); r = []; lost = 0
+    for n in range(60):
+        x, ok = turn(s); lost += not ok
+        if x: r.append(bytes(x).hex() if len(x) < 20 else '%s... (%d bytes)' % (bytes(x[:8]).hex(), len(x)))
+    dead = 0
+    for n in range(8):
+        turn(s, (0x4000,))
+        if v(s, 0xf8f8): dead += 1
+        else: break
+    return k, us, r[:9], lost, dead, v(s, 0xf8f1)
+
+
+def endless(job):
+    """As collide, 45 us after the start, with another command some turns later. Does the board find its place in the queue again?"""
+    val, n, w = job; s = H.Sim(open(ROM, 'rb').read(), ''); ready(s); s.G.load = 60; s.bus(1 + (val * 7 + n) % 11 * .37); p = s.L.emu_peek; q = s.L.emu_poke; d = -s.shift + 2
+    a = 0x187e if ROM == NEW else 0x187a; f = [2, 1, val]; s.put([0xf1] + f + [-sum(f) & 255])
+    while s.L.emu_pc() != a: s.L.emu_run(2.1e-7)
+    for j in range(76): s.L.emu_run(2.1e-7)
+    s.G.load = 90; q(0xf868, 90); q(0xf869, 60); q(0xf8fd - d, 0x3f); q(0xff91, p(0xff91) | 8); s.run(.01); t = s.L.emu_now(); last = 0; big = 0; late = 0
+    for k in range(120):
+        x, ok = turn(s, (w,) if k == n else ())
+        if x: last = s.L.emu_now() - t; big += len(x) > 11
+        if k == n and w == 0x4000: late = v(s, 0xf8f8)
+    end = big > 10; turn(s, (0x4000,)); s.run(.05); return val, n, w, big, last, end, late, v(s, 0xf8f8)
+
+
 def patched(r):
     """HT OFF calls a small new routine that stops the ramp before it clears the filament latch. Paper study, never written to a file"""
     r = bytearray(r); new = r[0x3500] != 0xff; call, latch, free = (0x1e00, 0x2d02, 0x35a0) if new else (0x1e3e, 0x2cc0, 0x34b0); d = 2 if new else 0
@@ -267,6 +312,15 @@ if __name__ == '__main__':
                     else: g.append([lo, lo, x, [x]])
                 for i, j, x, _ in g: print('%02X%02X%s  %s' % (hi, i, '' if i == j else ' to %02X%02X' % (hi, j), x))
             sys.exit()
+        if '--queue' in a:
+            for val in (0x80, 0xa0, 0xc8):
+                last = None
+                for k, us, r, lost, dead, st in p.imap(collide, [(k, val) for k in range(56, 120)]):
+                    if (r, lost, dead) != last: print('%02X, from %3d us: turns without answer %d, HT OFF ignored %d times, state %02X: %s' % (val, us, lost, dead, st, ' | '.join(r)))
+                    last = (r, lost, dead)
+            z = p.map(endless, [(val, n, w) for val in range(0x60, 0xe0, 8) for n in range(1, 8) for w in (0x4000, 0x0190, 0x4f80)])
+            print('%d mixed reports, each followed by another command 1 to 7 turns later: up to %d long messages, no end within 120 turns in %d, HT OFF not carried out at once in %d, HT OFF failed at the end in %d; otherwise the last message of any kind after %.1f s at most' % (
+                len(z), max(x[3] for x in z), sum(x[5] for x in z), sum(x[6] for x in z), sum(x[7] for x in z), max([x[4] for x in z if not x[5]] or [0]))); sys.exit()
         if '--noise' in a:
             z = p.map(noise, range(200)); from collections import Counter
             print('200 runs of 20 s: outputs changed in %d, unknown instructions in %d' % (sum(not x[1] for x in z), sum(x[3] != 0 for x in z)))

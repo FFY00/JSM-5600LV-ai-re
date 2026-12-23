@@ -74,7 +74,7 @@ class Sim:
             s.put([0xf1] + f + [-sum(f) & 255])
             while not s.L.bus_idle(): s.run(.0005)
         s.tx = []; s.put([0x24])                 # token to HT
-        if s.wait(1) and s.tx[0] == 0xf1 and s.wait(2) and s.wait(s.tx[1] + 3, .1):
+        if s.wait(1) and s.tx[0] == 0xf1 and s.wait(2) and s.wait(s.tx[1] + 3, .5):
             d = s.tx[1:s.tx[1] + 3]; assert sum(d) & 255 == 0, d
             w = [d[i] << 8 | d[i + 1] for i in range(1, d[0], 2)]; s.words += w
             s.say(s.L.emu_now(), 'HT -> PC/EOS  ' + ' '.join('%04X' % v for v in w))

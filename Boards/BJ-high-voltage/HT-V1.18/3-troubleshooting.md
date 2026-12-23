@@ -57,7 +57,7 @@ It can happen when HT goes off for any reason, including a vacuum trip or VENT, 
 | Check | Meaning |
 |---|---|
 | LD2 dark | No HT READY. The board ignores HT ON and sends no answer. *[F: 1DBC; E: `not_ready`]* |
-| LD2 on, no 4004 on the bus | The board did not get the command, or the processor is not running. Check +5 V, BJ12/BJ13 and the reset lines on BJ14/BJ15 |
+| LD2 on, no 4004 on the bus | The board did not get the command, or the processor is not running. Check +5 V, BJ12/BJ13 and the reset line on BJ15 |
 | LD2 on, 4004 sent, but no HT | The firmware did its part. The fault is after it: BJ2, BJ4, the BH board or the tank. **This is where high voltage work starts, so stop unless you are equipped for it** |
 
 ### HT drops out by itself
@@ -103,6 +103,10 @@ Compare TP7 on BJ with the display. If TP7 moves and the display does not, suspe
 A filament test, the first step of gun alignment, did not finish. If HT went off while the filament was heating up, switch HT on and wait about 5 seconds. *[E: `test_cut`]*
 
 **It never ends** if HT went off while the filament was going back to its setting, or if the test was started while the filament was still going down from 128 or more to less. Meanwhile a broken filament is not reported either. A new filament test or a board reset clears it. *[F: 3244, 32F6–330E, 31F8; E: `test_stuck2`, `test_lowered`]* [Steps](../HT-V1.21/3-troubleshooting.md#filament-setting-is-ignored)
+
+### Bus suddenly slow or full of strange long messages, HT still on
+
+Possible after moving the filament slider: two reports mixed in the send queue. HT OFF still works. Switch HT off, wait 3 s, then turn the key switch to START and restart the PC software. *[E: `--queue`; rare, about 1 in 7000 filament settings while the load current changes, C]* [Details](../HT-V1.21/4-firmware.md#garbled-messages-from-two-reports-at-once)
 
 ### Wrong kV or unstable image after a kV change
 

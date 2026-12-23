@@ -144,6 +144,6 @@ What stays on: accelerating voltage, filament at its setting, detector 10 kV, ph
 
 **Restarting the PC or FIS does not switch HT off.** Neither can reach the reset line of this board. *[S: 15, 49]* [What can reset this board](1-hardware.md#what-can-reset-this-board)
 
-**Turning the key switch to START does.** It resets this board, FIS, EOS and EVAC together, and the LV board if fitted. HT goes off, and the filament output is set to 0 when the program starts again. *[S: 1, 6, 10, 15, 21, 57; F: 1ADE–1BA0]* It also closes the vacuum valves and stops the pumps until EVAC switches them on again. *[S: 44, 45; [EVAC](../../FH-vacuum/EVAC-V2.01/1-hardware.md)]*
+**Turning the key switch to START does.** It resets this board, FIS, EOS and EVAC together, and the LV board if fitted. HT goes off, and the filament output is set to 0 when the program starts again. *[S: 1, 6, 10, 12, 15, 44, 57; F: 1ADE–1BA0]* It also closes the vacuum valves and stops the pumps until EVAC switches them on again. *[S: 44, 45; [EVAC](../../FH-vacuum/EVAC-V2.01/1-hardware.md)]*
 
 **The board has no overcurrent limit of its own.** The firmware only averages the load current and sends it. *[F: 347A–3512 are the only uses of the value]* On the drawings it goes only to the converter and TP7, not to anything that switches HT off. *[S: 13, 15, 16]* What remains in hardware is indirect: the limits of the regulators and the 2 A supply fuses. Neither is made to stop at 150 µA. *[S: 7, 14; I]*

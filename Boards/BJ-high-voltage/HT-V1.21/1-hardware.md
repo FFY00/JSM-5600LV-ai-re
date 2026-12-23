@@ -49,7 +49,7 @@ The P9 outputs and P2.0 are **active low**.
 
 ## What can reset this board
 
-**Only the key switch in the START position, and switching the power on.** Restarting the PC or FIS, or stopping the RS485 bus, does not. *[S: 1, 6, 10, 15, 21, 49, 57]*
+**Only the key switch in the START position, and switching the power on.** Restarting the PC or FIS, or stopping the RS485 bus, does not. *[S: 1, 6, 10, 12, 15, 44, 49, 57]*
 
 The reset line is one pair of wires, +5 V and RES. Every board on it has only the input LED of an optocoupler there, so **boards can receive a reset but none of them can send one.**
 
@@ -57,13 +57,14 @@ The reset line is one pair of wires, +5 V and RES. Every board on it has only th
 |---|---|---|
 | 1 | Key switch in START energises relay RY2 on the PS CTRL board | 6 |
 | 2 | An RY2 contact connects RES to 0 V, on AB2 | 6 |
-| 3 | The filter board passes it to EOS (CD2), FIS (NM8) and EVAC (FH5) | 1, 10 |
-| 4 | EOS passes it on through CD14 to this board, BJ14 or BJ15. The two are wired in parallel | 15, 21 |
+| 3 | The filter board passes it to EOS (CD2), FIS (NM8) and, through A-17, **EVAC (FH5)** | 1, 10 |
+| 4 | **EVAC passes it on from FH15 to BJ15 on this board.** BJ15 and BJ14 are wired in parallel | 12, 15, 44 |
 | 5 | On an LV machine it goes on from BJ14 to the LV board, FP4 | 57 |
 | 6 | Here, PC13 discharges C4, and U20 pulls the reset pin of U21 low | 15 |
 
-- Sheet 15 shows the EOS cable on BJ14, sheet 57 the LV cable. On an LV machine the EOS cable is then probably on BJ15. Both are plugged in on Filipe's board. *[P; which cable is which is I]*
-- **An unplugged CD2, CD14 or BJ14/BJ15 cable means START no longer resets this board.** *[S]*
+- **Both cables are in the photos of both machines:** orange, red and brown on BJ15, as on sheet 12, and a grey cable with black, white and brown on BJ14, as W13 on sheet 57. *[P; S: 12, 57]* Sheets 15 and 18 name CD14 on the EOS board as the source for BJ14. That cannot be fitted together with the LV cable, so CD14 is probably empty. *[I]* Earlier editions of this page followed those sheets.
+- **An unplugged FH5, FH15 or BJ15 cable means START no longer resets this board or the LV board.** *[S: 12, 44, 57]* EOS and FIS have their own cables.
+- **Pin 3 is +, pin 2 is the line that START pulls to 0 V,** although sheet 15 prints the signs the other way round. The LED of PC13 lights only this way. *[S: 15, 44]*
 - **RESET button S3 on the EVAC board does not reach this board's reset.** It resets EVAC and removes HT READY, so HT goes off that way. *[S: 44; F: 2EBE]*
 - **While the reset lasts, the output latches keep their last values.** They have no reset input. The filament output is set to 0 only when the program starts again, about 0.4 s after the key is released. *[S: 15, 16; F: 1B8E–1B94; C]*
 
@@ -93,7 +94,7 @@ BJ has three separate grounds. The drawings show no connection between them on t
 | **Analog ground** | G1, G2, **TM1** | DACs, load current converter, ±15, 30 and 39 V, HT DRIVE board | 0 V wires in BJ7 (W152), and thick wire W312, label H-TM1, to the oil tank (G22) | Fitted at BJ |
 | **Frame** | TM3, mounting screws | Cable shields | Short wire W198 to the video board BG | Fitted at BJ |
 
-*[S: 3, 4, 5, 15–17]*
+*[S: 3, 4, 5, 15–17]* Sheet 12 also shows a jumper W203 between TM1 and TM3, and a thin wire W204 from TM2 to the video board, TM3. Neither is in the photos of the two machines. *[P]* So on Filipe's board nothing at all is on TM2.
 
 ### What the missing wire does
 

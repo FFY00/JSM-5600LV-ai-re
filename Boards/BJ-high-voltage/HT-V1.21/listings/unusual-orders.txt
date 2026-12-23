@@ -1482,3 +1482,32 @@ scenarios with another result: ['test_cut', 'off_in_ramp', 'fil_stuck', 'clear_o
 ==== --noise
 200 runs of 20 s: outputs changed in 0, unknown instructions in 0
 log-ins tried: {1: 142, 2: 51, 4: 1, 5: 6}; still skipping a frame of a false length in 6, bytes left [109, 74, 17, 57, 82, 42]; HT still on after those bytes and one more log-in in 0
+
+==== --queue
+80, from  25 us: turns without answer 0, HT OFF ignored 0 times, state F3: 02625a42 | 0477c0028043 | 028180fd
+80, from  27 us: turns without answer 0, HT OFF ignored 0 times, state F3: 0477c0028043 | 028180fd
+80, from  29 us: turns without answer 0, HT OFF ignored 0 times, state F3: 0277c0c7 | 0280027c | 8180026217026226... (131 bytes) | 028180fd
+80, from  37 us: turns without answer 0, HT OFF ignored 0 times, state F3: 0262c0dc | 0280027c | 8180026217026226... (131 bytes) | 028180fd
+80, from  45 us: turns without answer 0, HT OFF ignored 0 times, state F3: 02625a42 | 0280027c | 8180026217026226... (131 bytes) | 028180fd
+A0, from  25 us: turns without answer 0, HT OFF ignored 0 times, state F3: 02625a42 | 0477c002a023 | 0281a0dd | 0281a0dd
+A0, from  27 us: turns without answer 0, HT OFF ignored 0 times, state F3: 0477c002a023 | 0281a0dd | 0281a0dd
+A0, from  29 us: turns without answer 0, HT OFF ignored 0 times, state F3: 0277c0c7 | 02a0025c | 81a0026217026226... (131 bytes) | 0281a0dd
+A0, from  37 us: turns without answer 0, HT OFF ignored 0 times, state F3: 0262c0dc | 02a0025c | 81a0026217026226... (131 bytes) | 0281a0dd
+A0, from  45 us: turns without answer 0, HT OFF ignored 0 times, state F3: 02625a42 | 02a0025c | 81a0026217026226... (131 bytes) | 0281a0dd
+C8, from  25 us: turns without answer 0, HT OFF ignored 0 times, state F3: 02625a42 | 0477c002c8fb | 0281c8b5 | 0281c8b5
+C8, from  27 us: turns without answer 0, HT OFF ignored 0 times, state F3: 0477c002c8fb | 0281c8b5 | 0281c8b5
+C8, from  29 us: turns without answer 0, HT OFF ignored 0 times, state F3: 0277c0c7 | 02c80234 | 81c80281c8026226... (131 bytes) | 0281c8b5
+C8, from  37 us: turns without answer 0, HT OFF ignored 0 times, state F3: 0262c0dc | 02c80234 | 81c80281c8026226... (131 bytes) | 0281c8b5
+C8, from  45 us: turns without answer 0, HT OFF ignored 0 times, state F3: 02625a42 | 02c80234 | 81c80281c8026226... (131 bytes) | 0281c8b5
+
+==== 1200 more random series, 1000 to 2199
+ 751 of 1200 nothing wrong (first: series 1000)
+ 281 of 1200 HT off, filament test pending in state 1 (first: series 1004)
+  81 of 1200 HT off, filament latch 1 (first: series 1035)
+  69 of 1200 ACC latch does not fit the kV code (first: series 1006)
+  35 of 1200 HT off, filament latch 255 (first: series 1029)
+  29 of 1200 HT off, filament test pending in state 2 (first: series 1029)
+  26 of 1200 HT on, filament test pending in state 2 (first: series 1052)
+  25 of 1200 HT on, filament test pending in state 1 (first: series 1011)
+   4 of 1200 HT on, filament latch does not fit the setting (first: series 1120)
+336 mixed reports, each followed by another command 1 to 7 turns later: up to 1 long messages, no end within 120 turns in 0, HT OFF not carried out at once in 0, HT OFF failed at the end in 0; otherwise the last message of any kind after 1.1 s at most

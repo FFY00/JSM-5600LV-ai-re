@@ -3,7 +3,7 @@
 FIS (V1.32 or V3.14) and AUTO (NEC V50) run in Unicorn, the H8/338 boards in Tools/h8338.h. The wire has a level that is
 worked out four times per bit from what every driver does. Every board has its own serial port, bit by bit.
 What is real:  the firmware, and the wiring of each driver chip (sheets 15, 19, 21, 44, 59, 62).
-What is not:   V50 speed (one instruction = 1 us), the rest of each board (see each board's own tools),
+What is not:   V50 speed (one instruction = 1 us, or V50_SPEED=2 for twice as fast), the rest of each board (see each board's own tools),
                two drivers fighting (the 0 wins here), cable effects. NM has no schematic of the version
                described, so its driver switching is taken from CD, which has the same bus driver program.
 Needs: python3 with unicorn, gcc.
@@ -95,7 +95,7 @@ class CWire(C.Structure): _fields_ = [('k', C.c_int64), ('tk', C.c_int64)] + [(n
 
 def wirelib():
     if not wirelib.L:
-        so = os.path.join(TMP, 'wire.so'); subprocess.run(['gcc', '-O2', '-shared', '-fPIC', '-o', so, os.path.join(HERE, 'wire.c')], check=True)
+        so = os.path.join(TMP, 'wire.so'); subprocess.run(['gcc', '-O2', '-shared', '-fPIC', '-DV50=%g' % float(os.environ.get('V50_SPEED', 1)), '-o', so, os.path.join(HERE, 'wire.c')], check=True)
         L = wirelib.L = C.CDLL(so); L.wire_run.argtypes = [C.c_void_p, C.c_int64, C.c_int]; assert L.wire_size() == C.sizeof(CWire)
     return wirelib.L
 wirelib.L = None

@@ -130,7 +130,7 @@ Then check that board: supply, reset, processor, and at last its driver chip ADM
 
 This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC V2.01.
 
-**A board that is still missing after 10 s has its own fault:** supply, cable, driver chip or a program that does not run. Reset that board, not FIS. If its reset does not help, resetting FIS will not help either. **The exception is a hung program:** the board may still answer on the bus but refuse every message. That board needs a reset.
+**A board that is still missing after 15 s has its own fault:** supply, cable, driver chip or a program that does not run. Reset that board, not FIS. If its reset does not help, resetting FIS will not help either. **The exception is a hung program:** the board may still answer on the bus but refuse every message. That board needs a reset.
 
 **Plugging or unplugging cables with the power on was only simulated.** Do not do it on the microscope.
 

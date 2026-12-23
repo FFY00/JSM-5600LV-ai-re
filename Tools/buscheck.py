@@ -77,7 +77,7 @@ class Check:
             s.bad.append('%s %s: %s' % (who, s.at(x[0]), 'it restarted or was unplugged. The bus ran again after %.1f s.' % (x[2] - x[0]) if x[2] else 'it stopped answering, and the bus did not run again.'))
             if x[1] == 0x24: s.bad.append('  After a restart HT is off and its kV is 30, whatever the PC shows. Set the kV again before HT ON.')
             if x[3]: s.bad.append('  After a restart of FIS the PC can show HT off although it is on. Press HT ON, then HT OFF.')
-        ref = n['refused']; m = max(1, len(s.msg)); s.add(ref < .25 * m, '%d refusals (F9) for %d messages.' % (ref, m), '%d refusals (F9) for only %d messages. A board refuses again and again: it hangs, or its receive buffer stays full.' % (ref, m))
+        ref = n['refused']; m = max(1, len(s.msg)); s.add(ref < .4 * m, '%d refusals (F9) for %d messages.' % (ref, m), '%d refusals (F9) for only %d messages. A board refuses again and again: it hangs, or its receive buffer stays full.' % (ref, m))
         dam = [i for i in s.i if 'DAMAGED' in i.text or 'broken off' in i.text]; s.add(not dam, 'No damaged message.', '%d damaged messages, first %s. Look at plugs, terminator and cable.' % (len(dam), s.at(dam[0].t) if dam else ''))
         rep, run, prev = 0, 0, None
         for i, w in s.msg: run = run + 1 if i.text.replace(' (again)', '') == prev else 0; rep = max(rep, run); prev = i.text.replace(' (again)', '')

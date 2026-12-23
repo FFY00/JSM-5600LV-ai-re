@@ -31,12 +31,15 @@ static void tap(Wire*w,int line,int who){                                       
   int b=w->tn>>2,v;
   if(b==0){ if(!line) return; v=256; } else if(b<9){ w->tv|=line<<(b-1); return; } else { v=line?w->tv:-1-w->tv; w->twait=!line; }
   w->tn=-1; w->b[w->nb++]=(Byte){w->tk,v,w->twho}; }
+#ifndef V50
+#define V50 1.0      /* instructions of a V50 per microsecond */
+#endif
 static void cpu(Wire*w,int i){
   Node*n=w->n+i; Uart*u=&n->u; n->now+=1e6/38400; int due=n->now>=n->next; int64_t c=(int64_t)(n->now-n->debt); if(c<26&&!due) return;
   uint64_t v=0; n->debt+=c;
   if(due||n->flag||u->rx>=0||(u->hold<0&&!(u->mask&2)&&(u->cmd&1))){ w->rd(n->uc,w->rfl,&v); if(due||(v&0x200)) w->irq(i); }
   uint64_t cs=0,ip=0; w->rd(n->uc,w->rcs,&cs); w->rd(n->uc,w->rip,&ip);
-  int e=w->start(n->uc,(cs&0xffff)*16+(ip&0xffff),0,0,c); if(e) w->bad=e; }
+  int e=w->start(n->uc,(cs&0xffff)*16+(ip&0xffff),0,0,(size_t)(c*V50)); if(e) w->bad=e; }
 /* Returns at `end`, after `part` steps, or when the lists are nearly full. */
 int wire_run(Wire*w,int64_t end,int part){ int64_t stop=part?w->k+part:end; if(stop>end) stop=end;
   while(w->k<stop){

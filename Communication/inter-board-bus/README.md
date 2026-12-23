@@ -66,7 +66,7 @@ The circuit boards of the microscope talk over one shared RS485 line. This is th
 | **D** | From the PC program |
 | **I** | Inferred. Likely, but not proven |
 
-**Nothing here has been measured on a microscope.** The simulation runs the real programs of up to seven boards, but the wire is ideal: no reflections, no noise, and if two drivers fight, the 0 wins. The speed of the two V50 processors is approximate, so times can be off by some percent.
+**Nothing here has been measured on a microscope.** The simulation runs the real programs of up to seven boards, but the wire is ideal: no reflections, no noise, and if two drivers fight, the 0 wins. **The speed of the two V50 processors is a guess.** The log-in time and the number of refusals at the start [depend strongly on it](6-normal-recording.md#power-on). The outcome of a normal day and of a restart of FIS or EOS with HT on was the same at half and at double speed. *[E: sessions `start`, `day`, `fis_restarts`, `eos_restarts`]*
 
 **What was compared:** FIS V1.32 and V3.14, AUTO V1.24 and V2.05, EOS V1.23 and V1.34, HT V1.18 and V1.21, EVAC V2.01, LV V1.04 and V1.07, ACU V1.08. EVAC V2.07 only as far as its [incomplete dump](4-versions.md#evac-v207) allows.
 
@@ -75,7 +75,7 @@ The circuit boards of the microscope talk over one shared RS485 line. This is th
 | Question | What settles it |
 |---|---|
 | Where is the terminator when an LV board is fitted? | Look for a resistor on the plugs of FP6 and FP7. Power off, measure pin 2 to pin 3 |
-| How often are messages refused in practice? In the simulation: 103 times in 939 messages while the PC loads its tables, never in about 300 messages of normal work after it | Count `F9` in a long recording |
+| How often are messages refused in practice? In the simulation: 0 to 409 times while the PC loads its tables, [depending on the processor speed](6-normal-recording.md#power-on), never in about 300 messages of normal work after it | Count `F9` in a long recording |
 | Does the LaB6 gun unit (LBG) really answer with `42F4`, `40F4` and so on? No program of it is known *[I]* | A dump of its firmware, or a recording from a microscope with a LaB6 gun |
 | How often does a board [lose its turn](6-normal-recording.md#short-interruptions)? | Count `FA` in a long recording |
 

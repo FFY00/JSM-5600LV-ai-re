@@ -20,7 +20,7 @@ python3 buscheck.py bus.bin
 |---|---|---|
 | One quiet round, all boards once | 31 to 33 ms with 6 boards, 36 to 38 ms with 7 | More than twice that |
 | Longest silence once the bus runs | 31 ms | More than 0.2 s |
-| `F9` (refusals) while the PC loads its settings | About 1 for 9 messages, only in the first 50 s | |
+| `F9` (refusals) while the PC loads its settings | None, up to about 1 for 3 messages, [depending on the processor speed](#power-on). Only in the first minute | |
 | `F9` later | None in 151 messages of a day with imaging, automatic functions, vent and pump-down, and none in 1007 messages of ten minutes of mixed work | The same message with `F9` again and again: a board hangs |
 | New log-in (`FA`) after the start | None, or one of 0.2 s in some minutes. [Why](#short-interruptions) | One that takes seconds: a board restarted |
 | Damaged messages | None | Any. Look at plugs, cable and terminator |
@@ -44,7 +44,19 @@ PC and diffusion pump already on, settings from the 2002 floppy of Filipe's mach
 
 At a normal exit the PC reads the LV table back: `7141 FF`, answered by about 50 `71C1`.
 
-**All of it: 939 messages and 103 refusals in 52 s.** The time depends on the size of the settings and on the PC. With the PC off, everything after 9 s is missing.
+**All of it: 939 messages and 103 refusals in 52 s.** The time depends on the size of the settings and on the PC.
+
+**The log-in time and the number of refusals depend on how fast the V50 processors of FIS and AUTO really are.** We do not know that exactly. The same start with other speeds: *[E: `V50_SPEED`, whole system]*
+
+| V50 speed in the simulation | First turn at | Messages | Refused (`F9`) |
+|---|---|---|---|
+| Half | 13.1 s | 1326 | 409 |
+| Normal, 1 million instructions per second | 7.4 s | 939 | 103 |
+| Double | 4.6 s | 778 | **0** |
+
+So anything from no refusal to about 400 is normal while the PC loads its tables. Every refused message is repeated, and FIS delivered the same commands at all three speeds.
+
+With the PC off, everything after 9 s is missing.
 
 **The pump-down runs at the same time and does not wait for the PC:**
 

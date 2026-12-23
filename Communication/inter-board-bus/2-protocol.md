@@ -84,7 +84,7 @@ A board sends `F9` if the checksum is wrong or its waiting room is nearly full.
 
 **Search:** `FB 22`, and EOS answers `22`. Each board answers this once.
 
-**The numbers above are from V1.32, V3.14 is within 0.03 s of them.** *[E: `start_ffy00`]*
+**The numbers above are from V1.32, V3.14 is within 0.03 s of them.** *[E: `start_ffy00`]* They are for a guessed processor speed. The first turn came at 4.6 s with twice that speed and at 13.1 s with half of it. *[E: whole system]*
 
 **FIS first waits for its image memory** (port 150 bit 7), without a limit. If that signal never comes, the bus never starts, and only `FA` is seen. *[F: V1.32 F6131, V3.14 F5053; E: tried with V3.14]*
 

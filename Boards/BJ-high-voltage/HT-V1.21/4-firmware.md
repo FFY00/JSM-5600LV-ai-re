@@ -246,7 +246,7 @@ Every filament setting 01xx is answered with the long message 77C0 02xx. If the 
 
 | On the bus | Taken as |
 |---|---|
-| `02 62 C0`, `02 77 C0` or a correct 62xx | In the first case a false load current of 150.0 µA. The PC limit is *above* 150, so it should not trip *[D; I]* |
+| `02 62 C0`, `02 77 C0` or a correct 62xx | In the first case a false load current of 150.0 µA. The PC acts only from C2, so it does not trip *[D: SEMMGR32 406503]* |
 | `02 80 02` | A message 8002, which nobody meant: "28 kV now active". With other settings xx02, for example C802, mostly unknown to all |
 | `81 80 02 …`, 131 bytes | Old contents of the queue as one long message of about 0.14 s. The checksum is right, but it is longer than any board accepts |
 

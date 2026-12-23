@@ -115,7 +115,7 @@ Two motors turn the bias resistors, coarse and fine. The board has a table for t
 
 ## Load current
 
-Measured every 20 ms, averaged over 16 samples, and sent as 62xx every 0.32 s if it changed by more than 2 counts. *[F: 3414–3512]* The PC multiplies the count by exactly 0.78125 µA, which is 200 µA for 256 counts. *[D: SEMMGR32 404FD9, constant at 4154A0]* The schematic gives 0.76 to 0.80 µA, so the two agree. *[C, from the [V1.18 page](../HT-V1.18/2-operation.md)]* The limit of 150 µA is count 192.
+Measured every 20 ms, averaged over 16 samples, and sent as 62xx every 0.32 s if it changed by more than 2 counts. *[F: 3414–3512]* The PC multiplies the count by exactly 0.78125 µA, which is 200 µA for 256 counts. *[D: SEMMGR32 404FD9, constant at 4154A0]* The schematic gives 0.76 to 0.80 µA, so the two agree. *[C, from the [V1.18 page](../HT-V1.18/2-operation.md)]* 150 µA is count 192 (C0h). The PC compares whole µA, so it acts from count 194 (C2h, 151.6 µA). *[D: SEMMGR32 406503; E]*
 
 **The board takes no action at any value.** *[E: `overload`]* The PC program does: *[D: SEMMGR32 4064F0–40654F, Jsm5000 4B745C–4B7475]*
 

@@ -27,6 +27,44 @@ How the high tension (HT) supply is controlled: accelerating voltage, filament, 
 
 How to notice and clear it: [3-troubleshooting.md](3-troubleshooting.md#filament-stays-at-maximum-after-ht-off). This was seen in the emulator, not on a machine.
 
+## How to switch HT off, and what protects you if that fails
+
+**Normally:** move the filament slider down or leave it alone, wait 3 s, then press the HT button on the PC. If it does nothing, go down this list:
+
+| Way | Works when | Remember |
+|---|---|---|
+| 1. HT button on the PC | The PC, the bus and this board run, **and the PC shows vacuum ready** (state 4). Otherwise the button does nothing, also for switching off *[D: Jsm5000 46CCA0–46CCBE]* | |
+| 2. Close the JEOL program normally | The PC and the bus run. No vacuum check was found there *[D: Jsm5000 4763DD–476425]* | Useless if the program has crashed |
+| 3. **Key switch to START** | Always, if the reset cable FH5, FH15, BJ15 is plugged in *[S: 6, 12, 15]* | It also resets the vacuum system. Next HT ON is 30 kV: [restart the PC software](2-operation.md#if-only-this-board-restarts) |
+| 4. **Main switch** | Always | The only sure way to stop the filament too. Charge remains in the tank |
+
+**Do not use VENT to switch HT off.** VENT does remove HT, but the PC sends no HT OFF first. It relies on the single HT READY line below. *[E: PC software 5.26 on the simulated microscope]*
+
+### What acts by itself
+
+| Protection | Stops | Fails if |
+|---|---|---|
+| **HT READY line,** FH2 to BJ1 | HT in hardware at once, and in the firmware within 1 ms of the contact opening. About 6 s later EVAC lets air in *[S: 13, 14, 16, 45; F: 2EA0; E]* | The two wires touch each other, or both parts below fail |
+| PC limit | HT OFF from count C2 (151.6 µA) *[D: SEMMGR32 406503 compares whole µA; E]* | The main window has crashed, **even if SEMMGR32 still runs** *[E]*. Also during gun alignment, or if switched off in `semmgr.ini` |
+| This board | **Nothing by itself.** No current limit, no time limit | |
+
+**If the HT READY line stays closed,** VENT lets air in with HT and filament on. Neither the hardware nor this board notices. Expect discharges and a burnt filament, and HT stays on with the chamber open unless the PC limit trips. *[F, S; the effects are I]*
+
+On the vacuum board, two parts are in series in this line: relay contact RY1, opened by the program, and PC1, opened by the gauge when the vacuum gets worse. *[S: 45]* If only one sticks, the other still opens it. With RY1 stuck, that happens only once air is coming in. **A short in the cable or at a plug defeats both.**
+
+### Test the line without HT
+
+HT stays off for the whole test, and the filament at 0. Untick "switch HT on automatically" first. Fit the ground wires first, as above. Look at LD2 on BJ from a distance, or let a camera look. Do not reach in.
+
+| Step | LD2 on BJ must be | If not |
+|---|---|---|
+| 1. Chamber vented | Dark | **Lit: the line is shorted, or both parts stick. Do not use HT** |
+| 2. Pumping, before the vacuum is ready | Dark | Lit: RY1 sticks, or a short |
+| 3. Vacuum ready | Lit, like LD2 on FH | Dark: cable, BJ1, FH2 or LED. HT will not start |
+| 4. Press VENT. Watch the first seconds, before air comes in | **Dark at once,** together with LD2 on FH, while PL1 on FH is still lit | Goes dark only later: RY1 sticks. **Do not use HT until it is replaced** |
+
+*[S: 16, 45; F: 2EA0; not tried on a machine]* Step 4 tests the relay by itself. PC1 cannot be tested alone this way. Repeat it now and then, and after any work on FH2 or BJ1.
+
 ## Files
 
 | File | Contents |
@@ -102,7 +140,7 @@ None of these needs a measurement on a high voltage point.
 - **Disassembly:** all 4,810 instructions agree with rizin's H8/300 disassembler.
 - **Comparison with V1.18:** every instruction of both programs was compared after correcting for moved addresses. The result agrees with the separate V1.18 study.
 - **Behaviour:** the 24 scenarios of V1.18 and 8 new ones were run on this dump, and later 5 more about a silent PC or bus and 2 about a repeated HT OFF and a restart, through the real RS485 protocol. None hit an unknown instruction.
-- **Unusual orders and failures:** 19 more scenarios, 60 moments for a second kV command, interrupts placed inside the output routine, and 400 random series of 40 commands. 1200 more series followed later. Every deviation belonged to a fault listed here. *[E: `ht_extra.py`]*
+- **Unusual orders and failures:** 19 more scenarios, 60 moments for a second kV command, interrupts placed inside the output routine, and 3600 random series of 40 commands per version, 1000 of them with LaB6 commands. Every deviation belonged to a fault listed here. *[E: `ht_extra.py`]*
 - **Timers:** all scenarios were repeated with a fuller model of the processor's timers. The decisions were the same. Only times moved, by about 1 %, and the counts of the timing sweeps by 1 to 5 in 100.
 - **Reset line:** followed on sheets 1, 6, 10, 12, 15, 21, 44, 49 and 57, and checked against the cables in the photos.
 - **Filament supply:** the path from the output latch to the filament transformer was followed on sheets 11, 13, 14 and 16, and its +39 V supply on sheets 7 and 17.

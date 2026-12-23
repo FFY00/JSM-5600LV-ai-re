@@ -101,7 +101,8 @@ During a kV change both outputs go to 255 (6.61 V) for 2 s. *[F: 1BF4; E: `kv_on
 | 0 | 0 | 0.38 |
 | 40 | 51 (33h) | 2.4 |
 | 85 | 109 (6Dh) | 4.6 |
-| 150, PC limit | 192 (C0h) | 7.9 |
+| 150 | 192 (C0h) | 7.9 |
+| 151.6, PC switches HT off | 194 (C2h) | 8.0 |
 | 191, end of the scale | 245 (F5h) | 10.0 |
 
 *[F: 3464–347A; S: 13, 16; C]* The reading contains about 1 µA per kV through the feedback resistor. *[I]*

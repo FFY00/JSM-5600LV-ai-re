@@ -43,6 +43,8 @@ It can happen when HT goes off for any reason, including a vacuum trip or VENT, 
 
 **A table with symptom, next measurement, expected value and suspected part** is on the [V1.21 page](../HT-V1.21/3-troubleshooting.md#quick-finder). It fits this version too, except for the collector voltage.
 
+**How to switch HT off if the button does nothing, and a test of the HT READY line without HT:** [V1.21 page](../HT-V1.21/README.md#how-to-switch-ht-off-and-what-protects-you-if-that-fails). It applies here too.
+
 ## First look
 
 1. **BJ LEDs LD1, LD4, LD5, LD6, LD7** should all be on. One dark means a missing supply.

@@ -114,7 +114,7 @@ Without a name it runs everything, which takes about 4 minutes.
 | Vents by itself after 7 min of PRE EVAC | 05 |
 | VV3 lights when PRE EVAC starts and pumping goes on | The VV3 output works |
 
-**Cold start, not hot.** The self-test (0A–0F, 01, 07–09, 12, 13) is in the first ~10 s. The pumping checks (VV3 at 31, V4 at 27, SET-L at 05) come only after the **15-minute DP warm-up**, when V2, V3 and VV3 are first used. On a cold start nothing happens to VV3 at 12.8 s; that figure is a hot-start number and does not apply here.
+**Cold start, not hot.** The self-test (0A–0F, 01, 07–09, 12, 13) is in the first ~10 s. The pumping checks (VV3 at 31, V4 at 27, SET-L at 05) come only after the **15-minute DP warm-up**, when V2, V3 and VV3 are first used. So VV3 is not exercised in the first minutes at all; watch for it at the start of PRE EVAC, about 15 minutes in.
 
 If the original pumps down normally, there is no reason to change the chip.
 
@@ -180,11 +180,11 @@ Do steps 1 and 2 with the **original chip**. Go on only if it fails and the reas
 
 1. **Refit the missing ground wires first.** Three thick green wires to the desk's ground bar TM2 are off in the 2026 photos: BJ TM2 "GND(+5V)" (W189), CE TM2 (W188) and CE TM3 (W254), on sheet 3. Also check the column grounds TM10 → TM9 (W184, W185). Without them these boards return their current through thin 0 V wires, which can give wrong readings, noise or damage. See [the missing ground wires](../../../sem-ffy00.md#three-ground-wires-are-missing). FH has no such wire, so this does not explain the 2022 failure, but put them back before power regardless.
 2. Mains off and isolated. Do the [checks on the FH board](../../../sem-ffy00-photos.md#vacuum-board-fh): R53, the leads of U18, U20 and TR21, and the joints at U1.
-3. **The drivers burned once, so find out why before trusting the new ones.** Power off, do the [driver-overheating checks](../EVAC-V2.01/1-hardware.md#checks-for-the-overheating-power-off-first): coil resistances, R2/R5/R9/R13, the clamp/COM pin to +24 V, and the driver seating. Then, at power-on, **measure +24V-CTRL before anything else** (expect ~24 V; above ~27 V switch off). The full reasoning is in [why the FH drivers overheat](../EVAC-V2.01/1-hardware.md#why-the-fh-drivers-overheat-filipes-board).
-2. S2-1 and S2-7 ON, all others OFF.
-3. Cooling water running, column closed, no sample that matters.
-4. **Disable HT by unplugging BJ1** (the HT READY cable) with the power off. An open contact means "not ready", so the HT board refuses HT. Follow the [warnings for the HT board](../../BJ-high-voltage/HT-V1.21/3-troubleshooting.md) first. **Never bridge BJ1.**
-5. Film the FH LEDs from the moment of switching on, **and keep filming until pumping starts or it stops.** The decisive VV3 step is about 15 minutes in, at the start of PRE EVAC, not in the first few seconds.
+3. **The drivers burned once, so find out why before trusting the new ones.** With the **mains plug pulled** (the LV power box has mains inside), do the [driver-overheating checks](../EVAC-V2.01/1-hardware.md#checks-for-the-overheating-power-off-first): the VV3 and V8 coils and their capacitors, the series resistors R9/R13/R37, the clamp pins 9/16 to +24 V, and the driver seating. The full reasoning — the VV3 capacitor is the leading U5 suspect, not FT1 — is in [why the FH drivers overheat](../EVAC-V2.01/1-hardware.md#why-the-fh-drivers-overheat-filipes-board).
+4. S2-1 and S2-7 ON, all others OFF.
+5. Cooling water running, column closed, no sample that matters.
+6. **Disable HT by unplugging BJ1** (the HT READY cable) with the power off. An open contact means "not ready", so the HT board refuses HT. Follow the [warnings for the HT board](../../BJ-high-voltage/HT-V1.21/3-troubleshooting.md) first. **Never bridge BJ1.**
+7. Film the FH LEDs from the moment of switching on, **and keep filming until pumping starts or it stops.** The decisive VV3 step is about 15 minutes in, at the start of PRE EVAC, not in the first few seconds.
 
 **2. Pump-down with the original chip**
 

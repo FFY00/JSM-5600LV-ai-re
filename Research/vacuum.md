@@ -8,8 +8,10 @@ machines; each row says so. The [EVAC board pages](../Boards/FH-vacuum/) stay th
 
 ## 1. The FH driver chips (TD62308 / TBD62308A) — why they overheat
 
-Filipe replaced burned driver chips on the FH board. These are Toshiba **TD62308** arrays (or the
-newer **TBD62308A**). The data sheet settles a lot about the overheating.
+Filipe replaced burned driver chips on the FH board. The schematic shows Toshiba **TD62308**; his
+board photo shows the fitted replacements (U1, U3, U5, in sockets) are **TBD62308APG**, the DMOS
+successor, read clearly from the markings ([board photos](../sem-ffy00-photos.md#vacuum-board-fh)).
+The data sheet settles a lot about the overheating.
 
 | Item | |
 |---|---|
@@ -39,8 +41,10 @@ says to **"pay attention to thermal conditions."**
 - With **no over-current protection**, a **capacitive load's switch-on inrush** (VV3's 10,000 µF C1 in
   the LV power box) is limited only by series resistance and can far exceed the 1.5 A/ch max — a
   classic way to destroy the output transistor. The built-in clamp diode guards against *inductive*
-  flyback (valve/relay coils), **not** capacitive inrush. This matches the FH overheating write-up's
-  lead suspect (VV3 cap inrush on U5). See [EVAC 1-hardware](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md#why-the-fh-drivers-overheat-filipes-board).
+  flyback (valve/relay coils), **not** capacitive inrush. The data sheet confirms only the *mechanism*
+  — the part has no defence against a capacitor inrush above its rating — which **fits** the FH
+  write-up's lead suspect (VV3 cap inrush on U5) but is **not** evidence that inrush cooked these
+  particular chips; that stays a bench suspicion to measure. See [EVAC 1-hardware](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md#why-the-fh-drivers-overheat-filipes-board).
 - The **TBD62308A** is the DMOS version: same 4-ch low-active sink shape and clamp diode, but a
   DMOS FET output with **lower loss, especially at low current**, so it runs cooler as a drop-in. It
   still has ~the same current class and no inrush protection, so the real cure is to **limit the inrush**

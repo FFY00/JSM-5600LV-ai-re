@@ -1,0 +1,157 @@
+# Automatic functions
+
+All numbers after a register, setting or message are hexadecimal, unless a unit follows. Lens and video settings go from 000 to FFF. Times are emulator estimates.
+
+## How every function runs
+
+```mermaid
+sequenceDiagram
+  participant PC
+  participant V50
+  participant EOS
+  PC->>V50: xx01, start
+  V50->>EOS: 5D01, asks for the outputs
+  EOS->>V50: 5D04
+  V50->>PC: xx04, started
+  Note over V50: scan, sample, change, repeat
+  V50->>EOS: 5D00, gives the outputs back
+  EOS->>V50: 5D02
+  V50->>EOS: 89, 90, 95, 96: new values
+  V50->>PC: xx02, finished
+```
+
+The order of the last messages varies a little. *[F: E0B58–E0DAA; E: `acb`, `afd`, `gun`]*
+
+| Message | Function | Emulator time |
+|---|---|---|
+| 5201 | ACB, contrast and brightness | 2.3 s |
+| 5301 | AFD, focus | 9 s the first time, then 5–7 s |
+| 5401 | ASD, stigmator | 2.4 s |
+| 4101 | Gun alignment. Only the filament when 3E01 was sent before | 41 s |
+
+### When a function is skipped
+
+The program checks these before it starts. If one fails, it sends xx02 without xx04. *[F: E0A34, E0B08]*
+
+- HT is on: the last 40xx was not 4000 or 4002.
+- No kV change is going on: the last 47xx was not 4701 or 4704.
+- No line scan is going on (59xx).
+- EOS answered 5D01 with 5D04. The V50 looks 4096 times, about 0.2 s in the emulator.
+
+### Chains
+
+Message 55 chooses extra steps. *[F: E0C34, E0CAE, E0DAA; E: `acb_around_focus`, `after_kv`]*
+
+| Bits in 55xx | Effect |
+|---|---|
+| 80 | Focus also does contrast and brightness, before and after |
+| 10, 20, 30 | Stigmator is combined with focus or contrast |
+| 04 | After a kV change: focus |
+| 08 | After a kV change: contrast and brightness |
+| 0C | After a kV change: both. Sends 5F04 and 5F02 |
+
+After 80xx (new kV active) it waits up to 2.5 s for 4702 from EOS, then starts anyway. *[F: E0DAA]* Message 5E01, 5E02 or 5E03 runs a chain once. *[F: E1000]*
+
+## Which signals are supported
+
+| Signal (4F) | Focus | Stigmator | Contrast and brightness |
+|---|---|---|---|
+| 00 SEI | Yes | Yes | Yes |
+| 01 PMT, second setting | BEI method | Yes | Own method |
+| 02 Backscatter TOPO | BEI method | Yes | Own method |
+| 03, 04 Backscatter COMPO | BEI method | Yes | Own method |
+| 07, 0A, 0B, 10–13, 15 | BEI method | Yes | Yes |
+| 05, 06, 08, 09, 0C–0F, 14 | **Nothing** | **Nothing** | **Nothing** |
+
+*[F: jump tables at E3FB4, E7724, E71A0; E: `signal_05`]*. The BEI focus method depends on the vacuum mode: 4402 high vacuum, 4404 low vacuum. *[F: E3FB4; the meaning of 44 is from [HT](../../HT/V1.18/4-firmware.md)]* The signal names are from [EOS](../../EOS/V1.23/2-operation.md#detectors-contrast-and-brightness).
+
+## ACB, contrast and brightness
+
+*[F: E7160, E6EE3, E6E4F, E6DEB, E6D4F, E6CD5; E: `acb`]*
+
+1. Measure once. If the average is within 10 counts of its target and the contrast within 7, skip to step 4.
+2. Set brightness to 680. Raise contrast from 180 to FFF in steps of 40, until the picture's peak-to-peak value reaches its target. If it never does, a second method is tried.
+3. Find the brightness that gives the target average, by halving the range 000–FFF.
+4. Fine contrast, ±100 in steps of 10. Fine brightness, ±100.
+5. Send 9500 (contrast) and 9600 (brightness).
+
+**Targets.** Message 1Bcb chooses one of nine levels, from −4 to +4, for contrast (c) and brightness (b). Each digit is C, D, E, F, 0, 1, 2, 3, 4 for −4 to +4. The normal level is 0. On the A/D scale (00–FF) these are the start-up values for SEI: *[F: EBB48, E48C0, tables at 0040:0082 and 0040:005E]*
+
+| Level | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 |
+|---|---|---|---|---|---|---|---|---|---|
+| Peak-to-peak | 16 | 1D | 24 | 2B | 32 | 39 | 40 | 47 | 4E |
+| Average | B0 | A4 | 98 | 8C | 80 | 74 | 68 | 5C | 50 |
+
+A brighter level has a lower number, which fits the inverted A/D input. Backscatter signals have their own tables. The PC can move the middle value with 1E0D. *[F: E456E]*
+
+For SEI, contrast is the PMT high voltage and the video gain stays at 400. *[F: E4120]*
+
+## AFD, focus
+
+The sharpness score is the sum of the distances between each sample and a **stored reference level**. More detail gives a higher score. *[F: E2A92, E2B0E]*
+
+**First time after power-up:** quick contrast, then the whole objective range from 666 to FFF. The step is 8 below 800 and 10 above. It stops after five falling scores. Then a finer search and ACB. Only 8900 (objective) is sent. *[F: EB3C2, EF0AC; E: `afd`]*
+
+**After that**, the search range depends on what changed. *[F: EB3C2]*
+
+| Change since the last focus | Search |
+|---|---|
+| Objective setting moved less than 3 | Finest |
+| Moved 3–4, or magnification or condenser changed | Medium |
+| Moved 5–7 | Fast focus coil, then medium |
+| Moved 8 or more, kV changed, low contrast | Full, by magnification and working distance |
+| Z sensor and EOS (1F00) disagree by 6 mm or more, or one is out of range | Full |
+
+The fine search does not use the objective lens. It uses the **fast focus coil** (AFC, lens board address 08), because that reacts faster (I). It then moves the objective so that the coil returns to its middle. One objective step equals about 23 to 28 coil steps, depending on the working distance. *[F: E35E6, E284C]* Both 9000 (coil) and 8900 (objective) are sent.
+
+A separate, wider search was planned for a sensor out of range, but a comparison error makes it unreachable. *[F: EB4DA–EB4E8]*
+
+The magnification limits of the full search are codes 42 (×2000) and 72 (×70,000). *[F: EB22E; D: `_MAG.DAT`]*
+
+## ASD, stigmator
+
+*[F: E75F6, E74F8, EDB26; E: `asd`, `asd_own_start`]*
+
+1. Take the start value from a table of 8 kV ranges × 7 working distance ranges. **The present setting is not used.** An empty entry counts as 800.
+2. Try a 6 × 6 grid around it: X and Y from −A0 to +A0 in steps of 40.
+3. Set the best pair and send 8A00 and 8B00.
+
+- There is no finer search. The result is always one of the 36 grid points, so it can be up to half a step (20) off.
+- It does not focus. Focus first.
+- The PC loads the table with 1F06. It is empty after power-up. *[F: EDABA]*
+
+| Table | Ranges |
+|---|---|
+| kV | 30–26, 25–21, 20–16, 15–11, 10–6, 5–1.1, 1.0–0.6, 0.5 or less |
+| Working distance, mm | 0–7, 8–14, 15–19, 20–29, 30–37, 38–44, 45–60 |
+
+## Gun alignment
+
+*[F: E91FE, E8AAC, E8EC0, E7882; E: `gun`]*
+
+1. Unless it is already at 30 kV, give the bus back, send 0000 (**kV code 0 = 30 kV**), wait for 4702 for up to about 4 s, and take the bus again.
+2. Filament setting C8, condenser 369, gun tilt and shift to the middle (80).
+3. **Tilt:** a 16 × 16 grid over the whole range, then two finer 8 × 8 grids, then single lines. Lowest A/D average (brightest picture) wins.
+4. **Shift:** condenser 065, then lines in X, Y and X again.
+5. **Filament:** lowered from C8 by 2, 47 times, down to 6C. The program picks the saturation point from the brightness curve.
+6. Back to the old kV. Sends 5B04, then 84, 86 (tilt X, Y), 85, 87 (shift X, Y), brightness, contrast and condenser.
+
+With 3E01 active, only step 5 runs, at the present kV with condenser 297, followed by ACB. *[F: E95F8, E916C]*
+
+**A message equal to 5B01 stops the gun alignment.** *[F: E8356, start value of 0040:0152]*
+
+If there is no beam, it still finishes, and sends whatever values came out. In the emulator the tilt went to 0F, near the end of its range. *[E: `gun_no_beam`]*
+
+## Working distance from the Z sensor
+
+The main loop samples the Z sensor all the time and sends **3Fxx**, the distance in mm, when it changes. *[F: E9CC8, E9F6E; E: `working_distance`]*
+
+| A/D code (hex) | 20 or less | 40 | 60 | 80 | A0 | C0 | FF |
+|---|---|---|---|---|---|---|---|
+| Distance, mm | 0 | 48 | 37 | 27 | 17 | 6 | 0 |
+
+Usable readings are limited to 5–48 mm. A reading outside the sensor's range gives 0. **7801, 7802 or 7803 makes the program use a fixed 20 mm for its own searches.** *[F: E9DBA, E9ECA]* This is not the distance that EOS sends as 1F00, which is calculated from the lens current.
+
+## Line scan
+
+5901 starts it. The program sends 5904, then blocks of 16 samples as 6Bxx messages, 40 blocks for each line, then 5902. *[F: EC430, F2F62; E: `line_scan`]* Automatic functions are refused meanwhile.

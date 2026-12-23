@@ -84,6 +84,7 @@ None of these needs a measurement on a high voltage point.
 | Is overcurrent protection enabled? | Look in `semmgr.ini`, section `[HT]`, for `OVERCURRENT`. Missing or `ON` means enabled *[D]* |
 | Does software 1.23.0.4 know the collector message? | Look for `sem_SetCollectorMode` in its `SEM32.DLL` |
 | Which BJ board revision does this machine have? | Read the PP number and chip label on the board, with the machine isolated |
+| Does the low collector setting do anything on this machine? | With the machine isolated and discharged by someone equipped for it, see whether R102 is fitted on BH. Without that, compare images at low kV with both settings |
 | Is the load current scale 0.78 µA per count? | Compare 62xx on the bus with the LC value on the screen |
 
 ## How this was checked

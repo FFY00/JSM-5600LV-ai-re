@@ -61,6 +61,18 @@ The filament supply takes +39 V through regulator TR14 to its own self-oscillati
 
 The filament regulator controls voltage. I found no current limit below the full setting: a latch value of 255 is the same as the highest filament setting a user can choose. *[S: 14; F: 2B8C–2BA8]*
 
+## Collector voltage
+
+Relays RY10 and RY9 choose what BH8 delivers to the detector collector: *[S: 13, 14]*
+
+| Selected | Relays | Source |
+|---|---|---|
+| BEI | RY10 on | Negative, about −39 V as labelled |
+| SEI, normal | both off | Positive, about +300 V as labelled, through R104 |
+| SEI, low | RY9 on | Originally a lower tap, through R102 |
+
+**On this drawing the low setting seems to do nothing.** Revision A crosses out R102 and joins its output to R104, so both SEI settings get the same voltage. *[S: 14; that the join belongs to revision A is I]* The firmware still has the function, so a later board may differ. **Do not check this by measuring: the circuit carries up to about 550 V.**
+
 ## LEDs on BJ
 
 | LED | Meaning |

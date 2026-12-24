@@ -62,7 +62,7 @@ The first byte is the command. For a 2-byte command, the second byte is the valu
 | 16 | 4 | Brightness | 96 |
 | 17, 18 | 4 | Shadow contrast, COMPO brightness | 97, 98 |
 
-**Add 20 for a relative step.** 2D01 is one step up and 2DFF is one down. The commands for the objective, 29, and for the stigmators, 2A and 2B, have the number of steps in the last two bytes, for example 2900 0001. [Size of a step](2-operation.md#step-sizes). *[F: 41AE–41E8, table 9FFC; E: `kv`, `ol`, `mag`, `cl1`]*
+**Add 20 for a relative step.** 2D01 is one step up and 2DFF is one down. The commands for the objective, 29, and for the stigmators, 2A and 2B, are 4 bytes long, for example 2900 0001. The stigmators use the last two bytes as the number of steps. **2900 and 2901 use only the last byte**, as a number from -128 to 127, so 2900 0100 does nothing. 2910 and 2911 use both bytes. All others have the number of steps in the second byte, also the image shift, for example 2E01, although 0E and 0F are 4 bytes long *[F: 6AEE, 6ACE; E: tested]*. [Size of a step](2-operation.md#step-sizes). *[F: 41AE–41E8, table 9FFC; E: `kv`, `ol`, `mag`, `cl1`]*
 
 | Command | Bytes | Meaning | Reply |
 |---|---|---|---|

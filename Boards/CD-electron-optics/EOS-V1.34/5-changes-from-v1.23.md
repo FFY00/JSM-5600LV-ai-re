@@ -30,6 +30,8 @@ Both versions were run in the emulator with the same commands. Effects marked I 
 | **Raster calibration, 1E08 to 1E0B** | No reply | Replies 1E88 to 1E8B. New targets 6 and 7 for EMP *[F: 77B6; E: `calraster`]* |
 | **Calibration sent during start-up** | Lost | 1E00 to 1E03 and 1E09 to 1E0B kept, 1E08 lost *[F: 970E; E: `startup_cal`]* |
 | **4700 while blanking is locked** | Undefined answer | 4704, still blanked *[F: 2C0E; E: `blank`]* |
+| **Large focus step down** (2900 or 2910) that would end below zero | Focus jumps to the **highest** value, 4095 | Focus stops at the lowest value, 1638 *[F: 6BBA, V1.23 6594; E: tested]*. It takes more than 1638 DAC steps down in one command, so at least 82 of the largest 2900 steps. Not expected in normal use (I) |
+| **47 with a second byte of 02 or more** | Undefined answer | No answer *[E: tested]* |
 | **4701 while blanking is locked** | Undefined answer | No answer *[E: tested]* |
 | **Dynamic focus amount, 0C** | No reply | Replies 8C and the amount *[E: tested]* |
 | **89 and 90 from the V50** | Sends 1F00, 8A and 8B | Sends only 1F00 *[E: tested]* |

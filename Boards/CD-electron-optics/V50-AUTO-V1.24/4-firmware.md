@@ -55,7 +55,7 @@ Two timing faults were found on other boards ([ACU](../../AT-accessories/ACU-V1.
 
 #### A broken queue can stop the bus, and with it HT OFF from the PC
 
-**Yes, this program can do it by itself, but only in Scan 1.** Scan 1 is scan mode 0, and only then the marker reports `66cc bb00` run. With View or Scan 2 to 4 no timer report comes, and the queue cannot break. The service functions 1E07 and wobble were not searched. *[F, E]*
+**Yes, this program can do it by itself, in Scan 1 and during the stigmator wobble.** Scan 1 is scan mode 0, and only then the marker reports `66cc bb00` run. With View or Scan 2 to 4 no timer report comes, and the queue cannot break. The one exception is the [stigmator wobble](#the-service-functions-1e07-and-wobble), a service function. *[F, E]*
 
 | Length byte the board finds | What it sends | Why |
 |---|---|---|
@@ -84,6 +84,34 @@ How a broken queue ends, 2000 tries for each line and value *[E: [`auto_stuck.py
 - These numbers come from a copy of the ring in Python. The real program in the emulator ended the same way in 24 of 24 tries, 5 of them with a blocked bus. Only the moment of the report was set by hand.
 
 **What to do:** use View or Scan 2 to 4 for the automatic functions. If the bus is blocked, HT OFF from the PC does not work: [turn the key to START](../../../Communication/inter-board-bus/5-troubleshooting.md#a-stuck-send-queue-blocks-the-bus).
+
+#### The service functions 1E07 and wobble
+
+**Wobble: yes, with some stigmator settings. 1E07: in practice no.** *[F, E: [`auto_stuck.py --service`](tools/auto_stuck.py), [all results](listings/stuck-queue.txt)]*
+
+| Function | What the timer puts in the queue | Can it bring a bad length byte? |
+|---|---|---|
+| 1E07 00xx, height sensor and video readings | `1E87 00dd` and `1E87 01zz` together, about every 0.5 s. dd = working distance in mm, zz = video zero | dd: no, it was 00 to 30 for every sensor value tried. zz: only if the video zero itself is FF or FE (or FD). About 8F is normal in the simulation. With 80 to 9F, under 0.1 % of the broken queues blocked the bus |
+| 1E15, 1E16, stigmator X, Y wobble | `0A00 vvvv` or `0B00 vvvv`, about every 0.1 s, 18 values for one turn | **Yes, if one of the 18 values ends in FF, FE or FD.** That is so for 27 of 256 low bytes of the starting value, about 1 in 10 settings. Example: X = 80B sends 0AFF twice in each turn |
+
+How a broken queue ends, 2000 tries for each line:
+
+| The report hits this message | 1E07, video zero FF or FE | Wobble, a value ends in FF, FE or FD | Wobble, no such value |
+|---|---|---|---|
+| 3Fxx, while the stage moves in Z | 14 to 16 % | 18 to 21 % | under 0.1 % |
+| 5204, 5304, 5404 | 3 % | 10 to 15 % | under 0.1 % |
+| 5202, 5302, 5402 | 17 to 18 % | 12 to 19 % | 0.1 to 0.2 % |
+| EF21, answer to a version request | 8 to 9 % | 15 to 20 % | under 0.1 % |
+
+- **The chance is small.** The wobble sends about 7 times as often as the Scan 1 reports, so about 1 in 2,500 of the 2-byte messages breaks the queue. With a bad stigmator setting, about 1 in 10,000 to 20,000 blocks the bus. *[C, rough]*
+- **The wobble alone cannot break the queue.** It needs a 2-byte or 8-byte message from the main program at the same moment. The answers to 1E15 and 1E16 have 4 bytes and are harmless. So the risk is only there if the stage moves in Z, an automatic function runs, or a version is requested during the wobble.
+- **The distance message 3Fxx counts in Scan 1 too.** The main program sends it at each new mm of working distance. If a Scan 1 report with FF or FE hits it while the stage goes on moving, 55 % of the broken queues block the bus: about 1 in 30,000 of these messages. *[E; C]*
+- **A length byte 7F is a third way to stick, but the bus goes on.** 7F + 1 is the size of the ring, so the board sends the same wrong message of 127 bytes at every turn, and none of its answers arrive. Up to 1 % of the broken queues with the wobble, else 0.1 % or less. *[E]*
+- The real program in the emulator ended the same way as the copy of the ring in 167 of 168 tries, 41 of them with a blocked bus. In the last one, the copy was in step again after 25 s and the program not yet. The bus was not blocked in either. Five of the wobble tries still sent wrong messages after 25 s. The moment of the report was set by hand, and for part of the tries the video zero too.
+
+**What to do:** during the wobble, and in Scan 1, do not move the stage in Z and do not start an automatic function.
+
+#### A full queue
 
 **A full queue can stop this version for ever.** The 1E07 report and both wobble routines wait for room inside the timer interrupt. The timer has a higher priority than RS485, so nothing can empty the queue in the meantime. Only a reset helps. It needs a silent bus while one of these service functions is on. The 4B80 report is dropped instead, and V2.05 drops them all. *[F: ED62A, F43CA, F458A; E: `report_queue_full` shows the wait; I: the blocked RS485 interrupt, from the interrupt controller setting]*
 

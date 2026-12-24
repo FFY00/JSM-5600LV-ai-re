@@ -14,8 +14,8 @@
   5201, bad moment in 5204,            bb = FF:           recovered 52.8 %, STUCK FF 47.2 % (half of them within 1.5 s)
   5201, bad moment in 5204,            bb = FE:           recovered 54.0 %, STUCK FF 0.1 %, STUCK FE 46.0 % (half of them within 1.5 s)
   5201, bad moment in 5204,            bb = FF and FE:    recovered 54.1 %, STUCK FF 30.2 %, STUCK FE 15.7 % (half of them within 1.6 s)
-  5201, bad moment in 5204,            cc = FF:           recovered 10.2 %, STUCK FF 89.8 % (half of them within 1.0 s)
-  5201, bad moment in 5204,            cc, bb = 00 to 08: recovered 100.0 % (half of them within 1.9 s)
+  5201, bad moment in 5204,            cc = FF:           recovered 10.2 %, STUCK FF 89.8 %, STUCK 7F 0.1 % (half of them within 1.0 s)
+  5201, bad moment in 5204,            cc, bb = 00 to 08: recovered 100.0 %, STUCK 7F 0.1 % (half of them within 1.9 s)
   5201, bad moment in 5D00,            bb = FF:           recovered 100.0 % 
   5201, bad moment in 5D00,            bb = FE:           recovered 100.0 % 
   5201, bad moment in 5D00,            bb = FF and FE:    recovered 100.0 % 
@@ -25,12 +25,12 @@
   5201, bad moment in 4B00,            bb = FE:           recovered 49.6 %, STUCK FE 50.4 % (half of them within 1.3 s)
   5201, bad moment in 4B00,            bb = FF and FE:    recovered 50.0 %, STUCK FF 34.4 %, STUCK FE 15.6 % (half of them within 1.3 s)
   5201, bad moment in 4B00,            cc = FF:           recovered 12.3 %, STUCK FF 87.7 % (half of them within 1.2 s)
-  5201, bad moment in 4B00,            cc, bb = 00 to 08: recovered 99.9 %, STUCK FE 0.1 % (half of them within 1.3 s)
+  5201, bad moment in 4B00,            cc, bb = 00 to 08: recovered 99.9 %, STUCK FE 0.1 %, STUCK 7F 0.1 % (half of them within 1.3 s)
   5201, bad moment in 5202,            bb = FF:           recovered 49.7 %, STUCK FF 50.3 % (half of them within 1.3 s)
   5201, bad moment in 5202,            bb = FE:           recovered 49.5 %, STUCK FF 0.1 %, STUCK FE 50.5 % (half of them within 1.3 s)
   5201, bad moment in 5202,            bb = FF and FE:    recovered 51.0 %, STUCK FF 33.4 %, STUCK FE 15.7 % (half of them within 1.3 s)
   5201, bad moment in 5202,            cc = FF:           recovered 10.8 %, STUCK FF 89.2 % (half of them within 1.2 s)
-  5201, bad moment in 5202,            cc, bb = 00 to 08: recovered 99.8 %, STUCK FE 0.1 % (half of them within 16.7 s)
+  5201, bad moment in 5202,            cc, bb = 00 to 08: recovered 99.8 %, STUCK FE 0.1 %, STUCK 7F 0.1 % (half of them within 16.7 s)
   5301, bad moment in 5D01,            bb = FF:           recovered 81.9 %, STUCK FF 18.1 % (half of them within 0.1 s)
   5301, bad moment in 5D01,            bb = FE:           recovered 80.6 %, STUCK FE 19.4 % (half of them within 0.1 s)
   5301, bad moment in 5D01,            bb = FF and FE:    recovered 83.0 %, STUCK FF 11.2 %, STUCK FE 5.8 % (half of them within 0.1 s)
@@ -40,7 +40,7 @@
   5301, bad moment in 5304,            bb = FE:           recovered 52.5 %, wrong messages go on 0.1 %, STUCK FE 47.5 % (half of them within 1.6 s)
   5301, bad moment in 5304,            bb = FF and FE:    recovered 52.0 %, STUCK FF 32.0 %, STUCK FE 16.0 % (half of them within 1.6 s)
   5301, bad moment in 5304,            cc = FF:           recovered 11.1 %, STUCK FF 89.0 % (half of them within 1.0 s)
-  5301, bad moment in 5304,            cc, bb = 00 to 08: recovered 99.8 %, wrong messages go on 0.1 %, STUCK FF 0.1 %, STUCK FE 0.1 % (half of them within 3.7 s)
+  5301, bad moment in 5304,            cc, bb = 00 to 08: recovered 99.8 %, wrong messages go on 0.1 %, STUCK FF 0.1 %, STUCK FE 0.1 %, STUCK 7F 0.1 % (half of them within 3.7 s)
   5301, bad moment in 5D00,            bb = FF:           recovered 46.5 %, STUCK FF 53.5 % (half of them within 1.0 s)
   5301, bad moment in 5D00,            bb = FE:           recovered 49.0 %, STUCK FE 51.0 % (half of them within 1.0 s)
   5301, bad moment in 5D00,            bb = FF and FE:    recovered 50.2 %, STUCK FF 32.8 %, STUCK FE 17.0 % (half of them within 0.9 s)
@@ -50,7 +50,7 @@
   5301, bad moment in 4B00,            bb = FE:           recovered 47.8 %, STUCK FE 52.2 % (half of them within 1.3 s)
   5301, bad moment in 4B00,            bb = FF and FE:    recovered 45.6 %, STUCK FF 37.8 %, STUCK FE 16.6 % (half of them within 1.3 s)
   5301, bad moment in 4B00,            cc = FF:           recovered 11.8 %, STUCK FF 88.2 % (half of them within 1.2 s)
-  5301, bad moment in 4B00,            cc, bb = 00 to 08: recovered 99.8 %, STUCK FE 0.1 % (half of them within 1.4 s)
+  5301, bad moment in 4B00,            cc, bb = 00 to 08: recovered 99.8 %, STUCK FE 0.1 %, STUCK 7F 0.1 % (half of them within 1.4 s)
   5301, bad moment in 5302,            bb = FF:           recovered 43.0 %, STUCK FF 57.0 % (half of them within 1.3 s)
   5301, bad moment in 5302,            bb = FE:           recovered 48.7 %, STUCK FE 51.3 % (half of them within 1.3 s)
   5301, bad moment in 5302,            bb = FF and FE:    recovered 45.4 %, STUCK FF 36.8 %, STUCK FE 17.9 % (half of them within 1.3 s)
@@ -63,7 +63,7 @@
   5401, bad moment in 5D01,            cc, bb = 00 to 08: recovered 100.0 % 
   5401, bad moment in 5404,            bb = FF:           recovered 52.6 %, STUCK FF 47.4 % (half of them within 1.6 s)
   5401, bad moment in 5404,            bb = FE:           recovered 53.4 %, wrong messages go on 0.1 %, STUCK FE 46.5 % (half of them within 1.6 s)
-  5401, bad moment in 5404,            bb = FF and FE:    recovered 54.9 %, STUCK FF 30.6 %, STUCK FE 14.5 % (half of them within 1.5 s)
+  5401, bad moment in 5404,            bb = FF and FE:    recovered 54.9 %, STUCK FF 30.6 %, STUCK FE 14.5 %, STUCK 7F 0.1 % (half of them within 1.5 s)
   5401, bad moment in 5404,            cc = FF:           recovered 11.6 %, STUCK FF 88.4 % (half of them within 1.0 s)
   5401, bad moment in 5404,            cc, bb = 00 to 08: recovered 100.0 %, STUCK FF 0.1 % (half of them within 7.1 s)
   5401, bad moment in 5D00,            bb = FF:           recovered 100.0 % 
@@ -71,7 +71,7 @@
   5401, bad moment in 5D00,            bb = FF and FE:    recovered 100.0 % 
   5401, bad moment in 5D00,            cc = FF:           recovered 100.0 % 
   5401, bad moment in 5D00,            cc, bb = 00 to 08: recovered 100.0 % 
-  5401, bad moment in 4B00,            bb = FF:           recovered 60.8 %, STUCK FF 39.1 %, STUCK FE 0.1 % (half of them within 1.2 s)
+  5401, bad moment in 4B00,            bb = FF:           recovered 60.8 %, STUCK FF 39.1 %, STUCK FE 0.1 %, STUCK 7F 0.1 % (half of them within 1.2 s)
   5401, bad moment in 4B00,            bb = FE:           recovered 56.8 %, STUCK FE 43.2 % (half of them within 1.2 s)
   5401, bad moment in 4B00,            bb = FF and FE:    recovered 57.2 %, STUCK FF 28.4 %, STUCK FE 14.3 % (half of them within 1.2 s)
   5401, bad moment in 4B00,            cc = FF:           recovered 10.8 %, STUCK FF 89.2 % (half of them within 1.2 s)
@@ -80,7 +80,7 @@
   5401, bad moment in 5402,            bb = FE:           recovered 54.1 %, STUCK FE 45.9 % (half of them within 1.2 s)
   5401, bad moment in 5402,            bb = FF and FE:    recovered 57.4 %, STUCK FF 28.9 %, STUCK FE 13.8 % (half of them within 1.2 s)
   5401, bad moment in 5402,            cc = FF:           recovered 11.7 %, STUCK FF 88.3 % (half of them within 1.2 s)
-  5401, bad moment in 5402,            cc, bb = 00 to 08: recovered 99.7 %, STUCK FF 0.1 %, STUCK FE 0.1 % (half of them within 16.4 s)
+  5401, bad moment in 5402,            cc, bb = 00 to 08: recovered 99.7 %, STUCK FF 0.1 %, STUCK FE 0.1 %, STUCK 7F 0.1 % (half of them within 16.4 s)
 
 # python3 -B auto_stuck.py --program      number, bad moment, end in the real program, end in the Python ring, first bytes sent after it, last bytes. Try 5 was run alone, with --only
     reports 6607 FF00
@@ -134,3 +134,281 @@
     45 5402 in step again in step again f104660600009000f1024b00b300f10454020000a600f1000000f104660600009000 f104660600009000
     46 4B00 in step again in step again f104890009610900f1044b0002535c00f1020600f800f1000000f104660600009000 f104660600009000
     47 5304 in step again in step again f10453040000a500f104660600009000f104660600009000f104660600009000f104660600009000 f104660600009000
+
+# python3 -B auto_stuck.py --service
+  Scan 1, bb = FF,                   bad moment in 3Fxx:   recovered 45.1 %, STUCK FF 54.9 % (half of them within 0.8 s)
+  Scan 1, bb = FF,                   bad moment in xx04:   recovered 50.6 %, STUCK FF 49.4 %, STUCK FE 0.1 % (half of them within 1.3 s)
+  Scan 1, bb = FF,                   bad moment in xx02:   recovered 50.0 %, STUCK FF 50.0 % (half of them within 1.3 s)
+  Scan 1, bb = FF,                   bad moment in EF21:   recovered 14.2 %, STUCK FF 85.8 % (half of them within 0.1 s)
+  Scan 1, bb = FE,                   bad moment in 3Fxx:   recovered 44.0 %, STUCK FE 56.0 % (half of them within 0.9 s)
+  Scan 1, bb = FE,                   bad moment in xx04:   recovered 50.3 %, STUCK FE 49.7 % (half of them within 1.5 s)
+  Scan 1, bb = FE,                   bad moment in xx02:   recovered 51.7 %, STUCK FE 48.3 % (half of them within 1.3 s)
+  Scan 1, bb = FE,                   bad moment in EF21:   recovered 16.4 %, STUCK FE 83.5 % (half of them within 0.1 s)
+  1E07, video zero 80 to 9F,         bad moment in 3Fxx:   recovered 100.0 % 
+  1E07, video zero 80 to 9F,         bad moment in xx04:   recovered 100.0 %, STUCK 7F 0.1 % (half of them within 0.1 s)
+  1E07, video zero 80 to 9F,         bad moment in xx02:   recovered 100.0 % 
+  1E07, video zero 80 to 9F,         bad moment in EF21:   recovered 100.0 % 
+  1E07, video zero FF,               bad moment in 3Fxx:   recovered 74.3 %, STUCK FF 25.6 % (half of them within 0.2 s)
+  1E07, video zero FF,               bad moment in xx04:   recovered 95.1 %, STUCK FF 4.9 % (half of them within 0.1 s)
+  1E07, video zero FF,               bad moment in xx02:   recovered 76.3 %, STUCK FF 23.7 % (half of them within 0.3 s)
+  1E07, video zero FF,               bad moment in EF21:   recovered 91.0 %, STUCK FF 9.1 % (half of them within 0.2 s)
+  1E07, video zero FE,               bad moment in 3Fxx:   recovered 75.0 %, STUCK FE 24.9 % (half of them within 0.3 s)
+  1E07, video zero FE,               bad moment in xx04:   recovered 95.4 %, STUCK FF 0.1 %, STUCK FE 4.5 %, STUCK 7F 0.1 % (half of them within 0.1 s)
+  1E07, video zero FE,               bad moment in xx02:   recovered 77.2 %, STUCK FE 22.8 % (half of them within 0.3 s)
+  1E07, video zero FE,               bad moment in EF21:   recovered 92.3 %, STUCK FF 0.1 %, STUCK FE 7.7 % (half of them within 0.2 s)
+  1E07 and Scan 1, bb = FF,          bad moment in 3Fxx:   recovered 67.9 %, STUCK FF 32.1 % (half of them within 0.9 s)
+  1E07 and Scan 1, bb = FF,          bad moment in xx04:   recovered 76.7 %, STUCK FF 23.3 % (half of them within 1.0 s)
+  1E07 and Scan 1, bb = FF,          bad moment in xx02:   recovered 50.3 %, STUCK FF 49.7 % (half of them within 0.3 s)
+  1E07 and Scan 1, bb = FF,          bad moment in EF21:   recovered 34.1 %, STUCK FF 65.8 % (half of them within 0.2 s)
+  wobble, a value ends in FF,        bad moment in 3Fxx:   recovered 82.0 %, STUCK FF 18.1 % (half of them within 0.7 s)
+  wobble, a value ends in FF,        bad moment in xx04:   recovered 90.4 %, STUCK FF 9.6 % (half of them within 1.2 s)
+  wobble, a value ends in FF,        bad moment in xx02:   recovered 87.7 %, STUCK FF 12.3 % (half of them within 1.1 s)
+  wobble, a value ends in FF,        bad moment in EF21:   recovered 84.6 %, STUCK FF 15.4 % (half of them within 0.6 s)
+  wobble, a value ends in FE,        bad moment in 3Fxx:   recovered 82.2 %, STUCK FE 17.8 % (half of them within 0.7 s)
+  wobble, a value ends in FE,        bad moment in xx04:   recovered 85.5 %, STUCK FE 14.6 % (half of them within 1.2 s)
+  wobble, a value ends in FE,        bad moment in xx02:   recovered 85.1 %, STUCK FF 0.1 %, STUCK FE 14.8 % (half of them within 1.0 s)
+  wobble, a value ends in FE,        bad moment in EF21:   recovered 81.7 %, STUCK FE 18.4 % (half of them within 0.7 s)
+  wobble, a value ends in FD,        bad moment in 3Fxx:   recovered 99.8 %, wrong messages go on 0.1 % 
+  wobble, a value ends in FD,        bad moment in xx04:   recovered 99.7 %, wrong messages go on 0.3 %, STUCK FF 0.1 % (half of them within 0.1 s)
+  wobble, a value ends in FD,        bad moment in xx02:   recovered 99.7 %, wrong messages go on 0.2 %, STUCK FE 0.1 %, STUCK 7F 0.1 % (half of them within 2.2 s)
+  wobble, a value ends in FD,        bad moment in EF21:   recovered 99.3 %, wrong messages go on 0.7 % 
+  wobble, no value ends in FD to FF, bad moment in 3Fxx:   recovered 99.5 %, STUCK 7F 0.6 % (half of them within 0.9 s)
+  wobble, no value ends in FD to FF, bad moment in xx04:   recovered 99.6 %, STUCK 7F 0.4 % (half of them within 1.3 s)
+  wobble, no value ends in FD to FF, bad moment in xx02:   recovered 99.5 %, STUCK FF 0.1 %, STUCK FE 0.1 %, STUCK 7F 0.4 % (half of them within 0.5 s)
+  wobble, no value ends in FD to FF, bad moment in EF21:   recovered 99.0 %, STUCK 7F 1.0 % (half of them within 0.5 s)
+
+# python3 -B auto_stuck.py --service --program   the same columns as with --program
+    Scan 1               sends 6606 FE00, 6606 FE00, 6606 FE00, 6606 FE00,
+    1E07, video zero 8F  sends 1E87 0014, 1E87 018F, 1E87 0014, 1E87 018F,
+    1E07, video zero FF  sends 1E87 0014, 1E87 01FF, 1E87 0014, 1E87 01FF,
+    wobble at 80B, FF    sends 0A00 080B, 0A00 0911, 0A00 09F8, 0A00 0AA4,
+    wobble at 80A, FE    sends 0A00 080A, 0A00 0910, 0A00 09F7, 0A00 0AA3,
+    wobble at 809, FD    sends 0A00 0809, 0A00 090F, 0A00 09F6, 0A00 0AA2,
+    wobble at 840        sends 0A00 0840, 0A00 0946, 0A00 0A2D, 0A00 0AD9,
+    1 1E07, video zero 8F, 3F in step again in step again f1041e87002d2a00f1041e87018fc700f1870030041e87018f041e870030041e87018f041e870030041e87018f041e870030041e87018f041e870030 f1041e87018fc700
+    0 Scan 1, 3F in step again in step again f1046606fe009200f106fe00046606fe8e00f1000000f1046606fe009200f1046606fe009200 f1046606fe009200
+    2 1E07, video zero FF, 3F in step again in step again f1041e8700292e00f1041e8701ff5700f1870026041e8701ff041e870026041e8701ff041e870026041e8701ff041e870026041e8701ff041e870026 f1041e8701ff5700
+    3 wobble at 80B, FF, 3F STUCK FF STUCK FF f1040a0009f8f100f1000000f10517040a0005d100f117040a000572040a00061e040a000705040a00080b040a00e900f10911040a0009f8040a00c9 f10000
+    4 wobble at 80A, FE, 3F in step again in step again f1043f17040a9800f1000000f10516040a000acd00f1a3040a0009f7040a000910040a00080a040a000704040a00061d040a000571040a000516040a f1040a000516d700
+    5 wobble at 809, FD, 3F in step again in step again f1043f10040a9f00f1000000f10809040a0009f6040ad400f1000000f10aa2040a000afd040a000a2700 f1040a000703e800
+    6 wobble at 840, 3F in step again in step again f1043f1008406500f1000000f10653040a0005a7ed00f1040a00054ca100f1040a00054ca100 f1040a000a2dbb00
+    7 Scan 1, 5302 in step again in step again f1046606fe009200f104890009690100f1024b00b300f1045302fe00a900f1000000 f1046606ff009100
+    11 wobble at 80A, FE, 5302 STUCK FE STUCK FE f1040a000aa34500f104890009610900f1024b01b200f1045302040a9900f1000000 f1fe040a000aa3040a0009f7
+    9 1E07, video zero FF, 5302 in step again in step again f10489000977f300f1024b01b200f1041e020017c500f1041e8701ff5700f117041e8701ff041e870017041e8701ff041e870017041e876e00 f1041e8701ff5700
+    10 wobble at 80B, FF, 5302 in step again in step again f104890009610900f1024b01b200f1040a02040ae200f1000000f1080b040a0007050a00c900 f1040a000705e600
+    8 1E07, video zero 8F, 5302 in step again in step again f10489000970fa00f1024b01b200f104530200218600f1041e87018fc700f121041e87018f041e870021041e87018f041e870021041e87018f041e87 f1041e87018fc700
+    12 wobble at 809, FD, 5302 in step again in step again f104890009610900f1024b01b200f1045302040a9900f1000000f109f6040a000aa20a00073600 f1040a000aa24600
+    14 Scan 1, EF21 STUCK FE STUCK FE f1046606fe009200f10502080566068000f1fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00 f1fe00046606fe00046606fe
+    15 1E07, video zero 8F, EF21 in step again in step again f1041e210200bb00f1050208058f87d600f1000000f12f041e87018f041e87002f041e87018f041e87002f041e87018f041e87002f041e87018f041e f1041e87018fc700
+    13 wobble at 840, 5302 in step again in step again f1040a0005a74600f104890009690100f1024b01b200f1045302040a9900f1000000 f1040a0005a74600
+    16 1E07, video zero FF, EF21 in step again in step again f1041e87002d2a00f105020805ff876600f1000000f12d041e8701ff041e87002d041e8701ff041e87002d041e8701ff041e87002d041e8701ff041e f1041e8701ff5700
+    17 wobble at 80B, FF, EF21 in step again in step again f1040a000aa44400f105020805040ade00f1000000f10aff0a00061e040a000705af00f1040a00080bdf00 f1040a000affe900
+    21 Scan 1, 3F moving STUCK FE STUCK FE f1046618fe008000f19500074004960007de049500074004960007de025d000489000961024b01025302046606fe00046606fe00046606fe00046606 f1fe00046606fe00046606fe
+    18 wobble at 80A, FE, EF21 in step again in step again f108ef21020005020805d200f1040a0009f7f200f1040a000910d900f1040a00080ae000f1040a000704e700 f1040a000910d900
+    19 wobble at 809, FD, EF21 in step again in step again f1040a0009f6f300f1050208050a00e200f1090f040a0009f6040a00cd00f10aa2040a000afd040a000a2700f1fd040a000aa2040a0009f6040a0009 f1040a000809e100
+    20 wobble at 840, EF21 in step again in step again f1040a0006539900f105020805040ade00f1000000f105a70a000ad96700f1040a000a2dbb00 f1040a00054ca100
+    22 1E07, video zero 8F, 3F moving in step again in step again f1041e87001c3b00f1041e87018fc700f1870017041e87018f041e870017041e87018f041e870017041e87018f041e870017041e87018f041e870017 f1041e87018fc700
+    23 1E07, video zero FF, 3F moving in step again in step again f1041e110011bc00f1041e8701ff5700f187000f041e8701ff041e87000f041e8701ff041e87000f041e8701ff041e87000f041e8701ff041e87000f f1041e8701ff5700
+    24 wobble at 80B, FF, 3F moving in step again in step again f1023f0fb000f1040a000aa44400f1040a0009f8f100f1040a000911d800f1040a00080bdf00 f1040a000911d800
+    25 wobble at 80A, FE, 3F moving STUCK FE STUCK FE f1040a00040ae400f1000000f10571040a00097300f110040a00080a040a000704040a00061d048200f10a000571040a000516040a4900 f1fe040a000aa3040a0009f7
+    26 wobble at 809, FD, 3F moving in step again in step again f1043f150aa2fc00f1000000f10515040a0005d300f170040a00061c040a000703040a000809040a00090f040a0009f6040a000aa2040a000afd040a f1040a000afdeb00
+    27 wobble at 840, 3F moving in step again in step again f1040a00040ae400f1000000f1054c040a000a9700f1d9040a000a2d040a000946040a000840040a00073a040a000653040a0005a7040a00054c040a f1040a00054ca100
+    29 1E07, video zero 8F, 5204 in step again in step again f1045204000b9b00f1041e87018fc700f1018f7000f1023f0bb400f1041e87000b4c00 f1041e87018fc700
+    32 wobble at 80A, FE, 5204 STUCK FE STUCK FE f1040a040516d300f1040a000910d900f1040a00080ae000f1040a000704e700f1040a00061dcf00 f1fe040a000afe040a000aa3
+    28 Scan 1, 5204 in step again in step again f1046604fe009400f1046606fe009200f1046606fe009200f1046606fe009200f1046606fe009200 f1046607ff009000
+    30 1E07, video zero FF, 5204 in step again in step again f1041e040014c600f1041e8701ff5700f1041e8701ff5700f1041e8700144300f1041e8701ff5700 f1041e8701ff5700
+    33 wobble at 809, FD, 5204 in step again in step again f1040a040afde700f1040a000703e800f1040a000809e100f1040a00090fda00f1040a0009f6f300 f1040a00090fda00
+    34 wobble at 840, 5204 in step again in step again f1040a000a2dbb00f1040a00054ca100f1040a0005a74600f1040a0006539900f1040a00073ab100 f1040a000b34b300
+    35 Scan 1, 5402 in step again in step again f1024b00b300f1045402fe00a800f1000000f1046606fe009200f1046606fe009200 f1046606ff009100
+    31 wobble at 80B, FF, 5204 STUCK FF STUCK FF f104520409118c00f1040a000517d600f1040a000517d600f1040a0005727b00f1040a00061ece00 f10000
+    36 1E07, video zero 8F, 5402 in step again in step again f1024b01b200f1041e020012ca00f1041e87018fc700f112041e87018f041e870012041e87018f041e871800f1000000 f1041e87018fc700
+    37 1E07, video zero FF, 5402 STUCK FF STUCK FF f1024b01b200f1041e87002c2b00f1041e8701ff5700f12c041e8701ff041e87002c041e8701ff041e87002c041e8701ff041e87002c041e8701ff04 f10000
+    38 wobble at 80B, FF, 5402 STUCK FF STUCK FF f1040a000aa44400f1024b01b200f1045402040a9800f1000000f10911040a00080b0a000ab100 f10000
+    39 wobble at 80A, FE, 5402 in step again in step again f1040a000aa34500f1024b01b200f1040a00040ae400f1000000f10afe040a000aa30a0009f73300 f1040a000aa34500
+    40 wobble at 809, FD, 5402 in step again in step again f1040a00090fda00f1024b01b200f1045402040a9800f1000000f10703040a00061c0abc00 f1040a00061cd000
+    42 Scan 1, 3F in step again in step again f1046606fe009200f106fe00046606fe8e00f1000000f1046606fe009200f1046606fe009200 f1046606fe009200
+    41 wobble at 840, 5402 in step again in step again f1040a000840aa00f1024b01b200f1045402040a9800f1000000f10653040a0005a7ed00 f1040a0005a74600
+    43 1E07, video zero 8F, 3F in step again in step again f1041e8700104700f1041e87018fc700f1041e8700104700f1041e87018fc700f1041e8700104700 f1041e87018fc700
+    44 1E07, video zero FF, 3F in step again in step again f1043f2700276f00f1041e8701ff5700f187002a041e8701ff041e87002a041e8701ff041e87002a041e8701ff041e87002a041e8701ff041e87002a f1041e8701ff5700
+    45 wobble at 80B, FF, 3F in step again in step again f1023f17a800f1040a000aa44400f1040a0009f8f100f1040a000911d800f1040a00080bdf00 f1040a0009f8f100
+    46 wobble at 80A, FE, 3F in step again in step again f1023f17a800f1040a000910d900f1040a0009f7f200f1040a000aa34500f1040a000afeea00 f1040a000aa34500
+    47 wobble at 809, FD, 3F in step again in step again f1043f170aa2fa00f1000000f10703040a00080904d300f10a00090f040a0009f6040ac300f1000000 f1040a00090fda00
+    48 wobble at 840, 3F in step again in step again f1040a170b349c00f1000000f10653040a00073a5800f1040a000840aa00f1040a000946a300 f1040a000a2dbb00
+    49 Scan 1, 5302 in step again in step again f104890009690100f1024b00b300f1045302fe00a900f1000000f1046606fe009200 f1046606ff009100
+    51 1E07, video zero FF, 5302 in step again in step again f104890009630700f1024b01b200f104530200169100f1041e8701ff5700f116041e8701ff041e870016041e8701ff041e870016041ef800 f1041e8701ff5700
+    50 1E07, video zero 8F, 5302 in step again in step again f1048900096bff00f1024b01b200f1041e8700273000f1041e87018fc700f127041e87018f041e870027041e87018f041e870027041e87018f041e87 f1041e87018fc700
+    52 wobble at 80B, FF, 5302 in step again in step again f104890009610900f1024b01b200f1025302a900f1040a000705e600f1040a00061ece00 f1040a00061ece00
+    56 Scan 1, EF21 STUCK FE STUCK FE f1046606fe009200f10502080566068000f1fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00 f1fe00046606fe00046606fe
+    53 wobble at 80A, FE, 5302 in step again in step again f104890009610900f1024b01b200f1045302040a9900f1000000f10aa3040a0009f70a000aa38e00 f1040a0009f7f200
+    55 wobble at 840, 5302 in step again in step again f1040a00073ab100f104890009690100f1024b01b200f1045302040a9900f1000000 f1040a00054ca100
+    54 wobble at 809, FD, 5302 in step again in step again f1040a000809e100f104890009610900f1024b01b200f1040a02040ae200f1000000 f1040a000aa24600
+    57 1E07, video zero 8F, EF21 in step again in step again f1041e8702005500f1050208058f87d600f1000000f12e041e87018f041e87002e041e87018f041e87002e041e87018f041e87002e041e87018f041e f1041e87018fc700
+    58 1E07, video zero FF, EF21 in step again in step again f1041e210200bb00f105020805ff876600f1000000f10a041e8701ff041e87000a9a00f1041e8701ff5700 f1041e8701ff5700
+    59 wobble at 80B, FF, EF21 STUCK FF STUCK FF f104ef210200ea00f105020805040ade00f1000000f109f80a000911040a0009c400f1f8040a000aa4040a000aff040a000aff040a000aa4040a0009 f10000
+    61 wobble at 809, FD, EF21 in step again in step again f1040a000afdeb00f1050208050a00e200f1061c040a000703c600f1040a000809e100f1040a00090fda00 f1040a000aa24600
+    60 wobble at 80A, FE, EF21 in step again in step again f104ef210200ea00f105020805040ade00f1000000f109f70a000910040a0009c600f1f7040a000aa3040a000afe040a000afe040a000aa3040a0009 f1040a000910d900
+    63 Scan 1, 3F moving STUCK FE STUCK FE f104660ffe008900f1960007de025d000489000961024b01025302046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606 f1fe00046606fe00046606fe
+    62 wobble at 840, EF21 in step again in step again f1040a000a00e800f1050208050a00e200f10840040a000946040a4d00f1000000f10a2d040a000ad9040a000bbf00 f1040a000840aa00
+    64 1E07, video zero 8F, 3F moving in step again in step again f1041e100010be00f1041e87018fc700f187000b041e87018f041e87000b041e87018f041e87000b041e87018f041e87000b041e87018f041e87000b f1023f10af00
+    65 1E07, video zero FF, 3F moving in step again in step again f1043f1400149500f1041e8701ff5700f187000f041e8701ff041e87000f041e8701ff041e87000f041e8701ff041e87000f041e8701ff041e87000f f1023f17a800
+    67 wobble at 80A, FE, 3F moving STUCK FE STUCK FE f1043f0f040aa000f1000000f10571040a00097300f110040a00080a040a000704040a00061d048200f10a000571040a000516040a4900 f1fe040a000aa3040a0009f7
+    66 wobble at 80B, FF, 3F moving STUCK FF STUCK FF f1043f150aa4fa00f1000000f10705040a00080b04cf00f10a000911040a0009f8040abf00f1000000 f10000
+    70 Scan 1, 5204 in step again in step again f1045204fe00a800f104049500075c00f14004960007de049500074004960007de025d000489000961024b01025302046606fe00046606fe00046606 f1046607ff009000
+    69 wobble at 840, 3F moving in step again in step again f1040a00040ae400f1000000f10b34040a0005a7040a000653a000f1040a00073ab100f1040a000840aa00 f1040a000b34b300
+    68 wobble at 809, FD, 3F moving in step again in step again f1043f0f0aa20200f1000000f10515040a0005d300f170040a00061c040a000703040a000809040a00090f040a0009f6040a000aa2040a000afd040a f1023f0fb000
+    74 wobble at 80A, FE, 5204 STUCK FE STUCK FE f1040a040516d300f1040a000910d900f1040a00080ae000f1040a000704e700f1040a00061dcf00 f1fe040a000afe040a000aa3
+    71 1E07, video zero 8F, 5204 in step again in step again f1025204a800f1041e8700193e00f1041e87018fc700f1041e8700193e00f1041e87018fc700 f1041e87018fc700
+    72 1E07, video zero FF, 5204 in step again in step again f1025204a800f1041e87000d4a00f1041e8701ff5700f1041e87000d4a00f1041e8701ff5700 f1041e8701ff5700
+    73 wobble at 80B, FF, 5204 in step again in step again f1045204061e8200f1040a000affe900f1040a000aa44400f1040a0009f8f100f1040a000911d800 f1040a000517d600
+    77 Scan 1, 5402 STUCK FE STUCK FE f1024b00b300f1046606fe009200f1000000f1046606fe009200f1046606fe009200 f1fe00025d01025404046606
+    75 wobble at 809, FD, 5204 in step again in step again f104520408099500f1040a000aa24600f1040a000afdeb00f1040a000afdeb00f1040a000aa24600 f1040a0005707d00
+    76 wobble at 840, 5204 in step again in step again f1040a0005a74600f1040a000840aa00f1040a00073ab100f1040a0006539900f1040a0005a74600 f1040a00073ab100
+    78 1E07, video zero 8F, 5402 in step again in step again f1024b01b200f104540200297d00f1041e87018fc700f129041e87018f041e870029041e87018f041e870029041e87018f041e870029041e87018f04 f1041e87018fc700
+    79 1E07, video zero FF, 5402 in step again in step again f1024b01b200f1041e020029b300f1041e8701ff5700f129041e8701ff041e870029041e8701ff041e870029041e8701ff041e870029041e8701ff04 f1041e8701ff5700
+    81 wobble at 80A, FE, 5402 STUCK FE STUCK FE f1040a00061dcf00f1024b01b200f1045402040a9800f1000000f10516040a0005d200 f1fe040a000aa3040a0009f7
+    80 wobble at 80B, FF, 5402 in step again in step again f1040a00080bdf00f1024b01b200f1040a02040ae200f1000000f109f8040a000aa40a00073200 f1040a000aa44400
+    82 wobble at 809, FD, 5402 in step again in step again f1040a000aa24600f1024b01b200f1040a00040ae400f1000000f1090f040a0008090a000ab500 f1040a000809e100
+    84 Scan 1, 3F in step again in step again f1043f17fe00a800f19500074004960007de049500074004960007de025d000489000961024b01025302046606fe00046606fe00046606fe00046606 f1046606fe009200
+    83 wobble at 840, 5402 in step again in step again f1040a000946a300f1024b01b200f1045402040a9800f1000000f1073a040a0006530a4e00 f1040a0006539900
+    85 1E07, video zero 8F, 3F in step again in step again f1041e8700213600f1041e87018fc700f187001e041e87018f041e87001e041e87018f041e87001e041e87018f041e87001e041e87018f041e87001e f1041e87018fc700
+    86 1E07, video zero FF, 3F in step again in step again f1041e180018ae00f1041e8701ff5700f1870015041e8701ff041e870015041e8701ff041e870015041e8701ff041e870015041e8701ff041e870015 f1041e8701ff5700
+    88 wobble at 80A, FE, 3F in step again in step again f1043f1009f7ad00f1000000f1080a040a000910040ab900f1000000f109f7040a000aa3040a003700 f1040a00080ae000
+    87 wobble at 80B, FF, 3F STUCK FF STUCK FF f1040a00040ae400f1000000f10911040a000572040a005300f10517040a0005d100f117040a000572040a00061e040a000705040a00080b040a00e9 f10000
+    90 wobble at 840, 3F in step again in step again f1000000f105a7040a00054100f14c040a00054c040a0005a7040a000653040a00073a040a000840040a000946040a000a2d040a000ad9040a000b34 f1040a000ad90f00
+    89 wobble at 809, FD, 3F in step again in step again f1040a000703e800f1000000f10703040a00061c04c200f10a000570040a000515040a4b00f1000000 f1040a00090fda00
+    91 Scan 1, 5302 in step again in step again f104890009690100f1024b00b300f1045302fe00a900f1000000f1046606fe009200 f1046606ff009100
+    92 1E07, video zero 8F, 5302 in step again in step again f1048900096a0000f1024b01b200f104530200218600f1041e87018fc700f121041e87018f041e870021041e87018f041e870021041e87018f041e87 f1041e87018fc700
+    93 1E07, video zero FF, 5302 in step again in step again f104890007df8d00f1024b01b200f1041e020028b400f1041e8701ff5700f128041e8701ff041e870028041e8701ff041e870028041e8701ff041e87 f1041e8701ff5700
+    95 wobble at 80A, FE, 5302 in step again in step again f1040a0009f7f200f104890009610900f1024b01b200f1040a00040ae400f1000000 f1040a000afeea00
+    94 wobble at 80B, FF, 5302 STUCK FF STUCK FF f104890009610900f1024b01b200f1040a02040ae200f1000000f10aa4040a000aff0a00080b1e00 f10000
+    96 wobble at 809, FD, 5302 in step again in step again f104890009610900f1024b01b200f1045302040a9900f1000000f1061c040a0005705b00 f1040a0005707d00
+    98 Scan 1, EF21 STUCK FE STUCK FE f1046606fe009200f10502080566068000f1fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00 f1fe00046606fe00046606fe
+    97 wobble at 840, 5302 in step again in step again f1040a000a2dbb00f104890009690100f1024b01b200f1040a02040ae200f1000000 f1040a000b34b300
+    99 1E07, video zero 8F, EF21 in step again in step again f1041e8700282f00f1040208058f5e00f1870028041e87018f041e870028041e87018f041e870028041e87018f041e870028041e87018f041e870028 f1041e87018fc700
+    102 wobble at 80A, FE, EF21 STUCK FE STUCK FE f1040a000aa34500f1050208050a00e200f10571040a00067600f11d040a000704040a00080a040a000910040a0009f7040a000aa3040a000aa200f1 f1fe040a000afe040a000aa3
+    101 wobble at 80B, FF, EF21 STUCK FF STUCK FF f105020805040ade00f1000000f10aff0a000705040a00080bc000f1040a000911d800f1040a0009f8f100 f10000
+    100 1E07, video zero FF, EF21 in step again in step again f1041e8700203700f104020805ffee00f1870020041e8701ff041e870020041e8701ff041e870020041e8701ff041e870020041e8701ff041e870020 f1041e8701ff5700
+    103 wobble at 809, FD, EF21 in step again in step again f1040a0009f6f300f105020805040ade00f1000000f1090f040a0008090a000ab500f1a2040a000afd040a000afd040a000aa2040a0009f6040a0009 f1040a000809e100
+    105 Scan 1, 3F moving in step again in step again f1046606fe009200f1960007de049500074004960007de025d000489000961024b01025302046606fe00046606fe00046606fe00046606fe00046606 f1046606fe009200
+    106 1E07, video zero 8F, 3F moving in step again in step again f1041e87000a4d00f1041e87018fc700f1870008041e87018f041e870008041e87018f041e870008041e87018f041e870008041e87018f041e870008 f1023f0ab500
+    104 wobble at 840, EF21 in step again in step again f1050208050a00e200f10840040a00073a040a5b00f1000000f10653040a0005a7ed00f1040a00054ca100 f1040a00073ab100
+    107 1E07, video zero FF, 3F moving in step again in step again f1041e8700055200f1041e8701ff5700f1870006041e8701ff041e870006041e8701ff041e870006041e8701ff041e870006041e8701ff041e870006 f1041e8701ff5700
+    109 wobble at 80A, FE, 3F moving in step again in step again f1040a00040ae400f1000000f1061d040a00080abd00f1040a000704e700f1040a00061dcf00 f1040a000704e700
+    108 wobble at 80B, FF, 3F moving in step again in step again f1023f0fb000f1040a0009f8f100f1040a000911d800f1040a00080bdf00f1040a000705e600 f1040a000911d800
+    110 wobble at 809, FD, 3F moving in step again in step again f1000000f1090f040a0009f6040a00cd00f10aa2040a000afd040a000a2700f1fd040a000aa2040a0009f6040a00090f040a000809040a000703040a f1040a000703e800
+    112 Scan 1, 5204 STUCK FE STUCK FE f1046606fe009200f14b01025302046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe0004 f1fe005302046606fe000466
+    111 wobble at 840, 3F moving in step again in step again f1043f15040a9a00f1000000f10840040a000a2d040a6500f1000000f10ad9040a000b34040a000bb700 f1040a00073ab100
+    113 1E07, video zero 8F, 5204 in step again in step again f1041e87002d2a00f1041e87018fc700f1041e87018fc700f1041e87002d2a00f1041e87018fc700 f1041e87018fc700
+    114 1E07, video zero FF, 5204 in step again in step again f104520400149200f1041e8701ff5700f1041e8701ff5700f1041e8700144300f1041e8701ff5700 f1041e8701ff5700
+    115 wobble at 80B, FF, 5204 in step again in step again f1040a0405727700f1040a00080bdf00f1040a000705e600f1040a00061ece00f1040a0005727b00 f1040a000705e600
+    116 wobble at 80A, FE, 5204 in step again in step again f10452040aa3f900f1040a00080ae000f1040a000910d900f1040a0009f7f200f1040a000aa34500 f1040a000910d900
+    117 wobble at 809, FD, 5204 in step again in step again f104520408099500f1040a0005707d00f1040a000515d800f1040a000515d800f1040a0005707d00 f1040a0009f6f300
+    118 wobble at 840, 5204 in step again in step again f1040a0006539900f1040a00073ab100f1040a0006539900f1040a0005a74600f1040a00054ca100 f1040a000840aa00
+    119 Scan 1, 5402 in step again in step again f1024b00b300f1025402a800f1046606fe009200f1046606fe009200f1046606fe009200 f1046606fe009200
+    120 1E07, video zero 8F, 5402 in step again in step again f1041e8700084f00f1041e87018fc700f1024b01b200f1041e020008d400f1041e87018fc700 f1041e87018fc700
+    121 1E07, video zero FF, 5402 in step again in step again f1024b01b200f1041e020013c900f1041e8701ff5700f113041e8701ff041e870013041e8701ff041e87003600f113041e8701ff041e870013041e87 f1041e8701ff5700
+    122 wobble at 80B, FF, 5402 in step again in step again f1040a000517d600f1024b01b200f1025402a800f1040a000517d600f1040a0005727b00 f1040a00061ece00
+    123 wobble at 80A, FE, 5402 in step again in step again f1040a0005717c00f1024b01b200f1040a02040ae200f1000000f10516040a0005d200 f1040a0005717c00
+    124 wobble at 809, FD, 5402 in step again in step again f1040a0005707d00f1024b01b200f1045402040a9800f1000000f10703040a0008090acd00 f1040a000809e100
+    125 wobble at 840, 5402 in step again in step again f1040a000a2dbb00f1024b01b200f1040a02040ae200f1000000f10b34040a000b340a000946041700 f1040a000b34b300
+    126 Scan 1, 3F in step again in step again f1046617fe008100f106fe00046606fe8e00f1000000f1046606fe009200f1046606fe009200 f1046606fe009200
+    127 1E07, video zero 8F, 3F in step again in step again f1023f0fb000f1041e87000f4800f1041e87018fc700f1041e87000f4800f1041e87018fc700 f1041e87018fc700
+    128 1E07, video zero FF, 3F in step again in step again f1041e3000307e00f1041e8701ff5700f187002f041e8701ff041e87002f041e8701ff041e87002f041e8701ff041e87002f041e8701ff041e87002f f1041e8701ff5700
+    130 wobble at 80A, FE, 3F STUCK FE STUCK FE f1043f17040a9800f1000000f109f7040a00080a040a00d200f10910040a0009f7040a00cb00f10aa3040a000afe040a000a2500 f1fe040a000aa3040a0009f7
+    131 wobble at 809, FD, 3F in step again in step again f1043f17040a9800f1000000f10809040a0009f6040ad400f1000000f10aa2040a000afd040a000a2700 f1040a000703e800
+    129 wobble at 80B, FF, 3F STUCK FF STUCK FF f1040a00040ae400f1000000f10705040a00070504d600f10a00061e040a000572040a3f00f1000000 f10000
+    133 Scan 1, 5302 in step again in step again f1046606fe009200f104890009690100f1024b00b300f1046602fe009600f1000000 f1046606ff009100
+    132 wobble at 840, 3F in step again in step again f1043f17040a9800f1000000f1054c040a000a9700f12d040a000946040a000840040a00073a040a000653040a0005a7040a00054c040a00054c040a f1040a0005a74600
+    134 1E07, video zero 8F, 5302 in step again in step again f1048900096a0000f1024b01b200f1045302000f9800f1041e87018fc700f10f041e87018f041e87000f041e87018fc700 f1041e87018fc700
+    135 1E07, video zero FF, 5302 STUCK FF STUCK FF f10489000d98ce00f1024b01b200f104530200099e00f1041e8701ff5700f11e870009041e8701ff025304041e870009041e8701ff041e870009041e f10000
+    136 wobble at 80B, FF, 5302 in step again in step again f104890009610900f1024b01b200f1040a02040ae200f1000000f1080b040a0009110a00bb00 f1040a000911d800
+    137 wobble at 80A, FE, 5302 in step again in step again f104890009610900f1024b01b200f1045302040a9900f1000000f10afe040a000aa30a0009f73300 f1040a000aa34500
+    138 wobble at 809, FD, 5302 in step again in step again f1040a000809e100f104890009610900f1024b01b200f1040a02040ae200f1000000 f1040a000aa24600
+    140 Scan 1, EF21 STUCK FE STUCK FE f1046606fe009200f10502080566068000f1fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00 f1fe00046606fe00046606fe
+    139 wobble at 840, 5302 in step again in step again f1040a000ad90f00f104890009690100f1024b01b200f1040a00040ae400f1000000 f1040a000ad90f00
+    144 wobble at 80A, FE, EF21 STUCK FE STUCK FE f1040a00061dcf00f105020805040ade00f1000000f10704040a00080a0acb00f1000000 f1fe040a000aa30a00080a04
+    142 1E07, video zero FF, EF21 in step again in step again f1041e8702005500f105020805ff876600f1000000f117041e8701ff041e870017041e8701ff041e870017041e876e00f101ff0000 f1041e8701ff5700
+    141 1E07, video zero 8F, EF21 in step again in step again f1041e8702005500f1050208058f87d600f1000000f10b041e87018f041e87000b040400f11e87018f041e87000b041e87018f041e87000b041e8701 f1041e87018fc700
+    147 Scan 1, 3F moving STUCK FE STUCK FE f104660ffe008900f1025302a900f1046606fe009200f1046606fe009200f1046606fe009200 f1fe00046606fe00046606fe
+    145 wobble at 809, FD, EF21 in step again in step again f104ef210200ea00f105020805040ade00f1000000f109f60a00090f040a0009c800f1f6040a000aa2040a000afd040a000afd040a000aa2040a0009 f1040a00090fda00
+    143 wobble at 80B, FF, EF21 in step again in step again f1040a000911d800f105020805040ade00f1000000f109f8040a000aa40a00053400f172040a00061e040a000705040a00080b040a000911040a0009 f1040a000aa44400
+    146 wobble at 840, EF21 in step again in step again f1040a000ad90f00f1050208050a00e200f10840040a000946040a4d00f1000000f10a2d040a000ad9040a000bbf00 f1040a000946a300
+    151 wobble at 80A, FE, 3F moving STUCK FE STUCK FE f1040a18040acc00f1000000f10571040a00097300f110040a00080a040a000704040a00061d048200f10a000571040a000516040a4900 f1fe040a000aa3040a0009f7
+    148 1E07, video zero 8F, 3F moving in step again in step again f1023f1ba400f1041e87001b3c00f1041e87018fc700f1023f1da200f1041e87001d3a00 f1023f1ba400
+    149 1E07, video zero FF, 3F moving in step again in step again f1043f1400149500f1041e8701ff5700f1870018041e8701ff041e870018041e8701ff041e870018041e8701ff041e870018041e8701ff041e870018 f1041e8701ff5700
+    150 wobble at 80B, FF, 3F moving in step again in step again f1040a00040ae400f1000000f10aff040a00061e040a0007b000f105040a00080bda00f1040a000911d800 f1040a000aa44400
+    154 Scan 1, 5204 STUCK FE STUCK FE f1046604fe009400f14b01025302046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe00046606fe0004 f1fe005302046606fe000466
+    153 wobble at 840, 3F moving in step again in step again f1040a0f040ad500f1000000f1073a040a00073a046c00f10a000653040a0005a7040ad500f1000000 f1040a000840aa00
+    152 wobble at 809, FD, 3F moving in step again in step again f1043f18040a9700f1000000f10515040a0009cf00f1f6040a00090f040a000809040a000703040a00061c040a000570040a000515040a000515040a f1040a0005707d00
+    155 1E07, video zero 8F, 5204 in step again in step again f1041e87002e2900f1041e87018fc700f1041e87018fc700f1041e87002e2900f1041e87018fc700 f1041e87018fc700
+    156 1E07, video zero FF, 5204 in step again in step again f104520400119500f1041e8701ff5700f1041e8701ff5700f1041e8700114600f1041e8701ff5700 f1041e8701ff5700
+    159 wobble at 809, FD, 5204 in step again in step again f1040a040515d400f1040a00090fda00f1040a000809e100f1040a000703e800f1040a00061cd000 f1040a00061cd000
+    157 wobble at 80B, FF, 5204 in step again in step again f1025204a800f1040a000705e600f1040a00061ece00f1040a0005727b00f1040a000517d600 f1040a00061ece00
+    158 wobble at 80A, FE, 5204 in step again in step again f1040a0405717800f1040a00080ae000f1040a000704e700f1040a00061dcf00f1040a0005717c00 f1040a000704e700
+    161 Scan 1, 5402 STUCK FE STUCK FE f1024b00b300f1046606fe009200f1000000f1046606fe009200f1046606fe009200 f1fe00025d01025404046606
+    160 wobble at 840, 5204 in step again in step again f1045204073a6500f1040a0006539900f1040a0005a74600f1040a00054ca100f1040a00054ca100 f1040a000946a300
+    162 1E07, video zero 8F, 5402 in step again in step again f1024b01b200f1041e02000fcd00f1041e87018fc700f10f041e87018f041e87000f041e87018fc700f1041e87000f4800 f1041e87018fc700
+    165 wobble at 80A, FE, 5402 STUCK FE STUCK FE f1040a00061dcf00f1024b01b200f1040a02040ae200f1000000f1080a040a0009100a00bd00 f1fe040a000afe040a000aa3
+    163 1E07, video zero FF, 5402 in step again in step again f1024b01b200f104540200119500f1041e8701ff5700f111041e8701ff041e870011041e8701ff041ec100f1870011041e8701ff041e870011041e87 f1041e8701ff5700
+    164 wobble at 80B, FF, 5402 STUCK FF STUCK FF f1040a000aa44400f1024b01b200f1040a02040ae200f1000000f10aff040a000aa40a0009f83000 f10000
+    166 wobble at 809, FD, 5402 in step again in step again f1040a000703e800f1024b01b200f1025402a800f1040a00090fda00f1040a0009f6f300 f1040a0009f6f300
+    167 wobble at 840, 5402 in step again in step again f1040a0006539900f1024b01b200f1045402040a9800f1000000f1054c040a00059c00 f1040a00054ca100
+  1E07, video zero 8F, 3F moving:  program in step again, Python ring in step again: 4
+  1E07, video zero 8F, 3F:         program in step again, Python ring in step again: 4
+  1E07, video zero 8F, 5204:       program in step again, Python ring in step again: 4
+  1E07, video zero 8F, 5302:       program in step again, Python ring in step again: 4
+  1E07, video zero 8F, 5402:       program in step again, Python ring in step again: 4
+  1E07, video zero 8F, EF21:       program in step again, Python ring in step again: 4
+  1E07, video zero FF, 3F moving:  program in step again, Python ring in step again: 4
+  1E07, video zero FF, 3F:         program in step again, Python ring in step again: 4
+  1E07, video zero FF, 5204:       program in step again, Python ring in step again: 4
+  1E07, video zero FF, 5302:       program STUCK FF, Python ring STUCK FF: 1
+  1E07, video zero FF, 5302:       program in step again, Python ring in step again: 3
+  1E07, video zero FF, 5402:       program STUCK FF, Python ring STUCK FF: 1
+  1E07, video zero FF, 5402:       program in step again, Python ring in step again: 3
+  1E07, video zero FF, EF21:       program in step again, Python ring in step again: 4
+  Scan 1, 3F moving:               program STUCK FE, Python ring STUCK FE: 3
+  Scan 1, 3F moving:               program in step again, Python ring in step again: 1
+  Scan 1, 3F:                      program in step again, Python ring in step again: 4
+  Scan 1, 5204:                    program STUCK FE, Python ring STUCK FE: 2
+  Scan 1, 5204:                    program in step again, Python ring in step again: 2
+  Scan 1, 5302:                    program in step again, Python ring in step again: 4
+  Scan 1, 5402:                    program STUCK FE, Python ring STUCK FE: 2
+  Scan 1, 5402:                    program in step again, Python ring in step again: 2
+  Scan 1, EF21:                    program STUCK FE, Python ring STUCK FE: 4
+  wobble at 809, FD, 3F moving:    program in step again, Python ring in step again: 4
+  wobble at 809, FD, 3F:           program in step again, Python ring in step again: 4
+  wobble at 809, FD, 5204:         program in step again, Python ring in step again: 4
+  wobble at 809, FD, 5302:         program in step again, Python ring in step again: 4
+  wobble at 809, FD, 5402:         program in step again, Python ring in step again: 4
+  wobble at 809, FD, EF21:         program in step again, Python ring in step again: 4
+  wobble at 80A, FE, 3F moving:    program STUCK FE, Python ring STUCK FE: 3
+  wobble at 80A, FE, 3F moving:    program in step again, Python ring in step again: 1
+  wobble at 80A, FE, 3F:           program STUCK FE, Python ring STUCK FE: 1
+  wobble at 80A, FE, 3F:           program in step again, Python ring in step again: 3
+  wobble at 80A, FE, 5204:         program STUCK FE, Python ring STUCK FE: 2
+  wobble at 80A, FE, 5204:         program in step again, Python ring in step again: 2
+  wobble at 80A, FE, 5302:         program STUCK FE, Python ring STUCK FE: 1
+  wobble at 80A, FE, 5302:         program in step again, Python ring in step again: 3
+  wobble at 80A, FE, 5402:         program STUCK FE, Python ring STUCK FE: 2
+  wobble at 80A, FE, 5402:         program in step again, Python ring in step again: 2
+  wobble at 80A, FE, EF21:         program STUCK FE, Python ring STUCK FE: 2
+  wobble at 80A, FE, EF21:         program in step again, Python ring in step again: 2
+  wobble at 80B, FF, 3F moving:    program STUCK FF, Python ring STUCK FF: 1
+  wobble at 80B, FF, 3F moving:    program in step again, Python ring in step again: 3
+  wobble at 80B, FF, 3F:           program STUCK FF, Python ring STUCK FF: 3
+  wobble at 80B, FF, 3F:           program in step again, Python ring in step again: 1
+  wobble at 80B, FF, 5204:         program STUCK FF, Python ring STUCK FF: 1
+  wobble at 80B, FF, 5204:         program in step again, Python ring in step again: 3
+  wobble at 80B, FF, 5302:         program STUCK FF, Python ring STUCK FF: 1
+  wobble at 80B, FF, 5302:         program in step again, Python ring in step again: 3
+  wobble at 80B, FF, 5402:         program STUCK FF, Python ring STUCK FF: 2
+  wobble at 80B, FF, 5402:         program in step again, Python ring in step again: 2
+  wobble at 80B, FF, EF21:         program STUCK FF, Python ring STUCK FF: 2
+  wobble at 80B, FF, EF21:         program in step again, Python ring in step again: 2
+  wobble at 840, 3F moving:        program in step again, Python ring in step again: 4
+  wobble at 840, 3F:               program in step again, Python ring in step again: 4
+  wobble at 840, 5204:             program in step again, Python ring in step again: 4
+  wobble at 840, 5302:             program in step again, Python ring in step again: 4
+  wobble at 840, 5402:             program in step again, Python ring in step again: 4
+  wobble at 840, EF21:             program in step again, Python ring in step again: 4

@@ -5,12 +5,16 @@ frames with a 0xFF byte        : 0
 highest byte in any frame      : 0xf1   (0xF1 is the fixed frame-start, never stored as a length)
 highest DATA byte              : 0xef   (version-frame header EF25; highest in the short control frames is 0x84, VV2 'moved by EVAC')
 highest checksum               : 0xba
+note: 0xEF == 15 (mod 16), so in the 16-byte ring it re-aliases the read index like 0xFF (see verdict)
 
 version frame  : f1 08 ef 25 02 00 01 99 05 20 23
 VV2 0084 frame : f1 04 71 04 00 84 03
 
-Verdict: no byte EVAC can enqueue is 0xFF, so the read index can never
-read a length of 255.  A send-queue race (4-firmware.md) can at worst
-desync the read index onto a small length byte -> one short wrong frame
--> re-sync.  The permanent 'length FF -> F1 00 for ever' stall is
-unreachable on EVAC by itself.
+Verdict: no byte EVAC enqueues is 0xFF or 0xFE, the lengths that fully stop
+the bus and block HT OFF (bus-thread whole-system test b49530a), so EVAC
+cannot cause that stall by itself.  BUT the ring is only 16 bytes, so any
+length == 15 (mod 16) -- 0F, 1F, ... EF, FF -- walks the read index back to
+the same spot.  0xEF IS a data byte of the version frame, so a send-queue
+race (4-firmware.md) can leave EVAC spraying wrong frames for tens of
+seconds (b49530a: still wrong 16-45 s later in 34 of 78 tries), not one
+short frame -- though HT OFF still worked within 0.6 s every time.

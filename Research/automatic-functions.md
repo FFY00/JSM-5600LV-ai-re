@@ -88,6 +88,8 @@ About 67 patents of JEOL were found in the first search. The database of the Jap
 - **JSM-5610LV with a dead MP8775, 2008.** Z showed 0 all the time, and automatic focus, contrast and stigmator did not work. A new MP8775AN cured it. *[Li and Yang, "Daily Maintenance and Familiar Faults Clearance of JSM-5610LV", 2008, vol. 14 no. 2, pages 125 and 126, fault 4. Copy and machine translation in [this folder](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/). First-hand, **our family of microscope**]*
   - The paper puts the chip on the EOS board. On our drawings it is **U58 on the CD board**, read by the V50 and not by EOS *[S: sheet 22]*.
   - **Our program would not refuse the functions.** With U58 stuck, all three run for 5 to 14 seconds and report "finished", but the settings they leave are wrong *[E: `dead_converter`, V1.24 and V2.05]*. Z shows 0 when the chip is stuck at 00 or FF, as in the paper. "Does not work" in the paper therefore means useless results, or another program version *[I]*. [What to check](../Boards/CD-electron-optics/V50-AUTO-V2.05/3-troubleshooting.md).
+- **JSM-5600LV, 14 years in use, paper of 2013.** Its authors saturate the filament by hand and use the automatic function rarely, to spare the filament. No picture after a change of sample: they press ACB first, because the new sample has another height. *[First-hand, exactly this model]* [All six faults](owners-and-repairs.md#six-faults-of-a-jsm-5600lv-in-14-years)
+  - This fits the program: each automatic run first heats the filament to C8, above saturation, and [can leave it too high](../Boards/CD-electron-optics/V50-AUTO-V2.05/6-algorithms.md#filament) *[I]*.
 - Nothing else was found for the 5000 and 6000 series. [What was searched](not-found.md).
 
 ## Height sensor
@@ -156,5 +158,3 @@ In `Research/downloads/automatic-functions/`, not in the repository. About 125 p
 J-PlatPat gave the patents, Google in the browser the 6360 manual and the MP8776, DuckDuckGo the data sheet of the MP8775. **The built-in search tool had shown none of these.** Crossref and OpenAlex gave the papers. Arquivo.pt, the Internet Archive's file search and a Chinese web search gave nothing on automatic functions. Espacenet, WIPO, J-GLOBAL and FreePatentsOnline refuse automatic reading.
 
 Later rounds with Qwant, Baidu, Naver, Seznam, Marginalia, Europe PMC, J-STAGE, Zenodo, OSTI, OpenAlex and J-PlatPat again gave only the false peak, one more patent and the papers on gun alignment.
-
-**One paper is still unread:** "JSM-5600LV: maintenance and removal of common faults" (translated title), Laboratory Science (China), 2013, no. 4, pages 180 to 182, doi 10.3969/j.issn.1672-4305.2013.04.055. [The abstract](https://www.zhangqiaokeyan.com/academic-journal-cn_laboratory-science_thesis/0201258918103.html) only says that it covers daily care and simple repairs. [The text at doc88](https://www.doc88.com/p-3595374556767.html) opens after a check that a person must solve.

@@ -552,3 +552,92 @@ The single cases "position signal lost ... motor on" are those where the program
       5 x interrupt seen, needle value right, motor on, 7109 lost
      38 x interrupt seen, needle value right, motor on, 7109 lost, SEND QUEUE BROKEN
      21 x interrupt seen, needle value right, motor on, 7109 0000, SEND QUEUE BROKEN
+
+######## CAN THE SEND QUEUE STOP AT A LENGTH BYTE FF OR FE (lv_stuck.py 40)
+V1.04
+  manual  no report within 4 s: 4
+  manual  6F31   version, 8 bytes       moments   7200, broken   275 (FF or FE in the ring     0): recovered 236, wrong messages go on 24, still at another byte 15
+  manual  714105 table entry, 5 bytes   moments   7200, broken   189 (FF or FE in the ring     0): recovered 189
+  manual  7103   lock released, 2 bytes moments   7200, broken    94 (FF or FE in the ring     0): recovered 82, wrong messages go on 12
+  manual  714201 learning, 3 bytes      moments   7200, broken   117 (FF or FE in the ring   117): STUCK at FF 117
+      stuck, e.g. history 0 714201 349: 31047107002f047107002904710700250471070021ffff047101000404710700
+      stuck, e.g. history 0 714201 350: 31047107002f047107002904710700250471070021ffff047101000404710700
+  auto    no report within 4 s: 6
+  auto    6F31   version, 8 bytes       moments   6800, broken   236 (FF or FE in the ring    75): recovered 181, wrong messages go on 9, STUCK at FF 39, still at another byte 7
+  auto    714105 table entry, 5 bytes   moments   6800, broken   155 (FF or FE in the ring    54): recovered 155
+  auto    7103   lock released, 2 bytes moments   6800, broken    75 (FF or FE in the ring     2): recovered 71, STUCK at FF 2, still at another byte 2
+  auto    714201 learning, 3 bytes      moments   6800, broken    98 (FF or FE in the ring    92): recovered 6, STUCK at FF 92
+      stuck, e.g. history 0 714201 349: 0471070023047107001e047107001a04710700170471070014ffff0471010004
+      stuck, e.g. history 0 714201 350: 0471070023047107001e047107001a04710700170471070014ffff0471010004
+  high    no report within 4 s: 3
+  high    6F31   version, 8 bytes       moments   7400, broken   256 (FF or FE in the ring    86): recovered 208, wrong messages go on 8, STUCK at FF 29, still at another byte 11
+  high    714105 table entry, 5 bytes   moments   7400, broken   170 (FF or FE in the ring    72): recovered 170
+  high    7103   lock released, 2 bytes moments   7400, broken    74 (FF or FE in the ring    17): recovered 47, wrong messages go on 16, STUCK at FF 7, still at another byte 4
+  high    714201 learning, 3 bytes      moments   7400, broken   124 (FF or FE in the ring   124): STUCK at FF 124
+      stuck, e.g. history 1 6F31 348: 188600ff047107010a047107010e04718600ff04718600b5047107010c049908
+      stuck, e.g. history 1 6F31 349: 188600ff047107010a047107010e04718600ff04718600b5047107010c049908
+  dump    7141FF whole table            moments  16000, broken     0 (FF or FE in the ring     0): 
+V1.07
+  manual  no report within 4 s: 4
+  manual  6F31   version, 8 bytes       moments   7200, broken   255 (FF or FE in the ring     0): recovered 190, wrong messages go on 44, still at another byte 21
+  manual  714105 table entry, 5 bytes   moments   7200, broken   179 (FF or FE in the ring     0): recovered 179
+  manual  7103   lock released, 2 bytes moments   7200, broken    69 (FF or FE in the ring     0): recovered 57, wrong messages go on 9, still at another byte 3
+  manual  714201 learning, 3 bytes      moments   7200, broken   113 (FF or FE in the ring   113): recovered 113
+  auto    no report within 4 s: 8
+  auto    6F31   version, 8 bytes       moments   6400, broken   275 (FF or FE in the ring    90): recovered 178, wrong messages go on 51, STUCK at FF 25, still at another byte 21
+  auto    714105 table entry, 5 bytes   moments   6400, broken   149 (FF or FE in the ring    52): recovered 149
+  auto    7103   lock released, 2 bytes moments   6400, broken    82 (FF or FE in the ring    13): recovered 76, wrong messages go on 3, STUCK at FF 3
+  auto    714201 learning, 3 bytes      moments   6400, broken   110 (FF or FE in the ring   106): recovered 110
+      stuck, e.g. history 24 6F31 342: 01000404710700710471070070047107006e07010209047107006c08ffff0471
+      stuck, e.g. history 24 6F31 343: 01000404710700710471070070047107006e07010209047107006c08ffff0471
+  high    no report within 4 s: 3
+  high    6F31   version, 8 bytes       moments   7400, broken   254 (FF or FE in the ring    50): recovered 174, wrong messages go on 6, STUCK at FF 6, still at another byte 68
+  high    714105 table entry, 5 bytes   moments   7400, broken   178 (FF or FE in the ring    30): recovered 178
+  high    7103   lock released, 2 bytes moments   7400, broken    78 (FF or FE in the ring    18): recovered 63, wrong messages go on 12, STUCK at FF 3
+  high    714201 learning, 3 bytes      moments   7400, broken   103 (FF or FE in the ring   103): recovered 103
+      stuck, e.g. history 1 6F31 346: e304710700e100ff04710700f604710700ee04710700ea04710700e604710700
+      stuck, e.g. history 1 6F31 347: e304710700e100ff04710700f604710700ee04710700ea04710700e604710700
+  dump    7141FF whole table            moments  16000, broken     0 (FF or FE in the ring     0): 
+
+######## THE SAME ON THE WHOLE BUS (lv_stuck_bus.py 24). LV104 with terminus' boards, LV107 with Filipe's
+LV104
+  7103     3780  moments
+  7103       43  moves on, no FF in the ring
+  6F31     3780  moments
+  6F31      123  moves on, no FF in the ring
+  6F31        6  still at 1F, no FF in the ring, bus works
+  6F31        3  still at 36, no FF in the ring, EOS answers late, within 15 s
+  6F31        3  still at 5E, no FF in the ring, EOS answers late, within 15 s
+  6F31       13  still at FF, FF was in the ring, BUS STOPPED, no answer in 15 s
+  714201   3780  moments
+  714201      7  moves on, no FF in the ring
+  714201     55  still at FF, FF was in the ring, BUS STOPPED, no answer in 15 s
+              3  no report
+  example, still at 1F, bus works: start 12, 6F31 at 1030 us, reading position and queue: 15 7107001c047107001b0499081807001f047107001e0471860024047107001d04
+  example, still at 36, EOS answers late, within 15 s: start 9, 6F31 at 1110 us, reading position and queue: 3 180700360471070030047107002b047107002704710700240471070100049908
+  example, still at 5E, EOS answers late, within 15 s: start 8, 6F31 at 1160 us, reading position and queue: 16 71070064047186007f047108ffff07005e049908180471070063047186007e04
+  example, still at FF, BUS STOPPED, no answer in 15 s: start 19, 714201 at 1030 us, reading position and queue: 22 3a047107003004710700270471070020047107001bffff047101000404710700
+LV107
+  7103     3420  moments
+  7103       49  moves on, no FF in the ring
+  6F31     3420  moments
+  6F31      101  moves on, no FF in the ring
+  6F31        8  moves on, FF was in the ring
+  6F31       10  still at 5B, no FF in the ring, bus works
+  6F31       13  still at 5E, no FF in the ring, EOS answers late, within 15 s
+  6F31        8  still at 5F, no FF in the ring, bus works
+  6F31        8  still at FF, no FF in the ring, BUS STOPPED, no answer in 15 s
+  714201   3420  moments
+  714201      5  moves on, no FF in the ring
+  714201     52  moves on, FF was in the ring
+              5  no report
+  example, still at 5B, bus works: start 14, 6F31 at 930 us, reading position and queue: 24 070051047107004e047107004a04710700480701020907005b04710700560471
+  example, still at 5E, EOS answers late, within 15 s: start 23, 6F31 at 1090 us, reading position and queue: 15 7108ffff04710700620209047107005e04710700600471070062047107006004
+  example, still at 5F, bus works: start 2, 6F31 at 1110 us, reading position and queue: 28 0060047107006207005c047107005d047107005e07010209047107005f047107
+  example, still at FF, BUS STOPPED, no answer in 15 s: start 0, 6F31 at 980 us, reading position and queue: 17 5c047107005d047107005e047107005fffff047107005a047107005b04710700
+
+######## HT OFF FROM PC SOFTWARE 5.26 WITH SUCH QUEUES OF V1.07 (virtual microscope, HT on, ring copied from the examples above, 4 tries each)
+length 5E: HT off after 4.0 to 4.1 s
+length 5F: HT off after 0.2 to 0.3 s
+length 5B: HT off after 1.6 to 1.7 s
+length FF: HT STILL ON after 40 s

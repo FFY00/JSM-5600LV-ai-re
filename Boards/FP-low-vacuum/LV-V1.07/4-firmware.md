@@ -86,12 +86,37 @@ Messages are put in the send queue with interrupts enabled. The pressure report 
 | 7183, lock released, 2 bytes | about 30 µs | Queue broken | After 3 s |
 | All with 4 bytes | about 35 µs | One of the two messages is lost, queue good | At once |
 
-"Good again" was tried with one version question a second. It is luck: the reading position happens to meet the end of the queue again. If it does not, only a reset (S1) helps. *[I]*
+"Good again" was tried with one version question a second. It is luck: the reading position happens to meet the end of the queue again. If it does not, only a reset (S1) helps. *[E: next section]*
 
 - **It needs a changing pressure.** Then a report comes every 0.84 s at most. With a steady display there is no report and no danger. *[F: 2C44; E]*
 - **It is rare:** about 1 in 9,000 for one version question while the pressure changes. **Reading the whole table (7141 FF) is the most exposed case,** 50 replies in a row, about 1 in 300. PC software 5.26 does that when it is closed in the normal way. *[C]*
 - Regulation goes on. Lost can be replies, reports and a request to open or close VV2. *[I]*
 - **The cut-off report 7109 can do the same.** It also comes from an interrupt (1E6C). If the motor cut-off trips within about 0.05 ms of another message being queued, the PC can get no report or a wrong number in it, and the queue can break. The cut-off itself still works. *[E: `lv_ports.py`]*
+
+### A broken send queue can stop the whole bus
+
+> **⚠ Danger: this can happen by itself, very rarely. HT OFF from the PC then does not work.** Turn the key to START. *[E: simulation only, never seen on a microscope]*
+
+If the reading position of the broken queue meets a byte `FF`, the program takes it for a length, adds 2 and gets 1. It sends `F1 00` at every turn and never moves on. *[F: 10D6 to 1158]* The `FF` mostly comes from this board's own message **7108 FFFF, pressure going down.** 7186 00FF and 7107 00FF can bring one too.
+
+| Reply being queued when the report came in | Stuck at FF, of all broken queues |
+|---|---|
+| Version, 6F31 | **25 of 275** in automatic control. 6 of 254 at positions and pressures near 255. 0 of 255 below 250 without automatic |
+| Lock released, 7103 | 3 of 82, and 3 of 78 near 255 |
+| Learning on, 7142 01 | 0 of 326. It always recovered |
+| Table entry, 7141 ii | 0 of 506. It always recovered |
+
+*[E: [`lv_stuck.py`](../tools/lv_stuck.py), the command put in at every 10 µs around real pressure reports, nothing in the program changed]*
+
+- **How rare:** about 1 in 100,000 version questions asked while automatic control is changing the pressure. PC software 5.26 asks for the version at its start. *[C]*
+- **On the simulated bus** 8 of 148 breaks at a version question ended in a stopped bus, with Filipe's set of boards (EVAC V2.01 in place of V2.07). *[E: [`lv_stuck_bus.py`](../tools/lv_stuck_bus.py)]*
+- **Closing the PC software is safe in this respect.** It reads the whole table (7141 FF). In 16,000 tries no queue was still broken 3.5 s later. *[E]*
+- **To end it,** press S1 on FP. The start empties the queue. *[F: 0DF4 to 0E0E]*
+- **Length `FE` also stops the bus,** but it never came up in the search. The board counts the bytes it has sent in 8 bits. After 256 bytes the count is 0 again, so it starts the same message once more, before the end, and never gives the turn away. *[F: 10D6 to 1158; E]* It would need a pressure or position of 254. *[I]*
+- **The board can also repeat one wrong message for ever while the bus goes on.** Seen at these lengths: 5F: the bus works. 5B, 5E: the bus works slowly. HT OFF then worked after 0.2 to 4 s, tried with three such queues. A length one less than a multiple of 32 brings the reading position back to the same place. Why 5B, 5E and 36 also stay was not traced. *[E]* Only S1 ends it. *[I]*
+- The cut-off report 7109 was not searched in this way.
+
+All numbers: [test-results.txt](../test-results.txt), at the end.
 
 ### A needle write cannot be spoiled by an interrupt
 

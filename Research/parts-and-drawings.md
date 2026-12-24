@@ -173,6 +173,8 @@ The repair notes add two useful points. A fuse can fail from age alone, with cle
 
 **F2: everything found so far fits 8 A or less.** The T330A, the T200 and the JSM-5200 have 8 A there. A 5600LV owner's heater is a plate of [100 V, 600 W](owners-and-repairs.md#diffusion-pump-heater), which is 6 A. *[C]* This is support for the value in the drawing, not proof.
 
+**A later relative leaves it open.** The [manual of the JSM-6510](https://clara.nz/docs/hardware/Jeol/JSM-6510LV/JSM-65102E_instruction_manual.pdf), PDF page 295, lists the supplied fuses: 0.2 A, 5 A, one of 8 A, four of 10 A, one of 20 A. It does not say which circuit each one is for.
+
 **F7: do not take the T330A or the JSM-5200 as support for 8 A.** In both, transformer T1 has an 8 A fuse, the value that our manual gives for F7. But that T1 feeds most of their electronics. Perhaps the fuse table of our manual was copied from an older model. *[I]* The T1 of the 5600 feeds only the lenses, the detector and a few small supplies. The 3 A of the drawing stays the safe value. *[I]*
 
 F3 and F9: nothing useful in the T330A or the JSM-5200.

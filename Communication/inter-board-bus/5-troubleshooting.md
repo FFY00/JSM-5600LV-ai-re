@@ -199,9 +199,21 @@ All boards with this bus program keep their messages in a ring: one length byte,
 
 *[F: EOS 154E–1598, AUTO isr_serial_tx, EVAC 82CC; E: the byte was put in by hand]*
 
-**This is the same in EOS, AUTO, HT, EVAC, LV and the ACU.** With FF put into the ring of each of them, 12 tries in all, HT OFF from the PC never worked within 20 s, once it did after 23 s. *[E: `stuck_queue.py length`]*
+**This is the same in EOS, AUTO, HT, EVAC, LV and the ACU.** With FF put into the ring of each of them, 12 tries in all, HT OFF from the PC never worked within 20 s, once it did after 23 s. *[E: `stuck_queue.py length`]* In 8 more tries with the HT board it came through after 3 to 15 s in 3, and not within 25 s in 5. Losing HT READY then switched HT off at once. *[E: [HT board](../../Boards/BJ-high-voltage/HT-V1.21/listings/stuck-queue.txt)]* So trying HT OFF does no harm, but do not wait for it.
 
-**Can it happen by itself?** The byte FF must be in the ring, for example from EOS `3DFF` (end of an image shift) or `8CFF`. Then the ring must break at the wrong moment. In the simulation the joystick was stopped and moved again, and the ring of EOS was broken then, by hand, 189 times in two runs. It found its place again in 175 cases. It went on with wrong messages in 11, and **HT OFF failed in 2 of these. It was stuck at FF in 3, and HT OFF failed in all 3.** With the image moving without a stop: 128 breaks, never stuck. *[E: `stuck_queue.py break`, [results](../virtual-microscope/listings/stuck_queue.txt)]* The break itself is already rare, [about 3 in 32,000 commands](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults) during an image shift, so nobody may ever see this. The other boards were not searched for a natural way.
+**Can it happen by itself?** The byte FF must be in the ring, for example from EOS `3DFF` (end of an image shift) or `8CFF`. Then the ring must break at the wrong moment. In the simulation the joystick was stopped and moved again, and the ring of EOS was broken then, by hand, 189 times in two runs. It found its place again in 175 cases. It went on with wrong messages in 11, and **HT OFF failed in 2 of these. It was stuck at FF in 3, and HT OFF failed in all 3.** With the image moving without a stop: 128 breaks, never stuck. *[E: `stuck_queue.py break`, [results](../virtual-microscope/listings/stuck_queue.txt)]* The break itself is already rare, [about 3 in 32,000 commands](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults) during an image shift, so nobody may ever see this.
+
+**The HT board was searched in the same way,** with only the moment of the break set by hand. *[E: [`ht_stuck.py`](../../Boards/BJ-high-voltage/HT-V1.21/tools/ht_stuck.py), [results](../../Boards/BJ-high-voltage/HT-V1.21/listings/stuck-queue.txt)]*
+
+| Version | Stuck at FF |
+|---|---|
+| V1.21 (Filipe) | **0 of 10,000 breaks** |
+| V1.18 (terminus), after an earlier `61FF` | 167 of 1500 |
+| V1.18, after a filament setting of 255 | 6 of 1500 |
+| V1.18, in the answer to the version request | 8 of 4000 |
+| V1.18, filament setting, no FF sent before | 0 of 3000 |
+
+The break itself is estimated at about 1 in 7000 filament settings. A LaB6 filament was not tried. AUTO, EVAC, LV and the ACU were not searched for a natural way.
 
 ## FIS restarts while HT is on
 

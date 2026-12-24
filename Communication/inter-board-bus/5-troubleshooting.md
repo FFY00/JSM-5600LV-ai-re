@@ -213,7 +213,7 @@ All boards with this bus program keep their messages in a ring: one length byte,
 | HT V1.21 | Not found in 12,500 breaks |
 | EVAC V2.01 | No. It never stores FF or FE |
 | EVAC V2.07 | Probably not. Half of the dump is missing *[I]* |
-| ACU V1.08 | Not searched yet |
+| ACU V1.08 (terminus only) | Yes, at FF, and at FE too with BCX |
 
 **EOS.** The byte FF or FE must be in the ring, for example from EOS `3DFF` (end of an image shift) or `8CFF`. Then the ring must break at the wrong moment. In the simulation the joystick was stopped and moved again, and the ring of EOS was broken then, by hand, 189 times in two runs. It found its place again in 175 cases. It went on with wrong messages in 11, and **HT OFF failed in 2 of these. It was stuck at FF in 3, and HT OFF failed in all 3.** With the image moving without a stop: 128 breaks, never stuck. *[E: `stuck_queue.py break`, [results](../virtual-microscope/listings/stuck_queue.txt)]* The break itself is already rare, [about 3 in 32,000 commands](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults) during an image shift, so nobody may ever see this.
 
@@ -238,7 +238,17 @@ HT OFF also failed in 17 cases that were not stuck at FF or FE: 9 with V1.34 at 
 | V1.18, in the answer to the version request | 8 of 5000 |
 | V1.18, filament setting, no FF sent before | 0 of 3000 |
 
-The break itself is estimated at about 1 in 7000 filament settings. A LaB6 filament was not tried. The ACU was not searched for a natural way.
+The break itself is estimated at about 1 in 7000 filament settings. A LaB6 filament was not tried. **The ACU can get stuck at FF or FE by itself.** The program was not changed. The command was put in every 10 µs around a real input change, when a device asks for external scan. *[E, run by the ACU work: [ACU](../../Boards/AT-accessories/ACU-V1.08/4-firmware.md#a-broken-queue-can-stop-the-bus-and-with-it-ht-off-from-the-pc), [results](../../Boards/AT-accessories/ACU-V1.08/listings/stuck-queue.txt)]*
+
+| Case | Stuck, of all broken queues |
+|---|---|
+| Options S1-3 and S1-4 on (terminus' board), version request `6F32` soon after the start | 63 of 661, all FF |
+| All five options on, the same | 113 of 822, all FF |
+| All five options on, `6F32` after other work | 7 of 654, all FF |
+| BCX command `7210` to `7213`, any value | 15 of 462, all FF |
+| The same, value ending in FF or FE | 41 of 436: 23 FF, 18 FE |
+
+The FF comes from the option announcements `72FF` to `76FF`, which stay in the ring after every start, and from the 12-bit values in the BCX answers. With five such rings copied in, HT was still on 40 s after HT OFF in 10 of 10 tries. The command and the input change must fall in the same 25 ms step. Even then it is about 1 in 6,000 to 9,000, calculated.
 
 **AUTO can get stuck at FF or FE by itself, but only in Scan 1.** *[E, C, run by the AUTO work: [V2.05](../../Boards/CD-electron-optics/V50-AUTO-V2.05/4-firmware.md#a-broken-queue-can-stop-the-bus-and-with-it-ht-off-from-the-pc), [V1.24](../../Boards/CD-electron-optics/V50-AUTO-V1.24/4-firmware.md#a-broken-queue-can-stop-the-bus-and-with-it-ht-off-from-the-pc)]*
 

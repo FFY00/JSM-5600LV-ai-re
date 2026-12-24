@@ -223,3 +223,22 @@ In `Research/downloads/fis-and-imaging/`, not in the repository.
 | `shop-boards/pp02161-2-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `7522364393dc6f141b0a37e75b7dbd31721f689b725909134d9b8c546c0b00a3` |
 | `shop-boards/pp02183-1-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `af329ac8a5573aef13328f6adeb89a491f71b3d2aa84e9ed5c3d0ab3ea28e073` |
 | `shop-boards/pp02183-1-6060-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `2e950da3354db7376eb0918c10c1d08248953e576dcd84228a143bda48fc55dc` |
+| `shop-boards/b1.jpg` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `1a8503e8e1e4adff38a9c5f5ed7696e44010b953821f78837062706a2440d6d3` |
+| `shop-boards/b2.jpg` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `abd4124189a8c07cf5cae856624242b0d84a254da726e88016ce44da8d0acfe0` |
+| `shop-boards/b3.jpg` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `a64dc9a46ab6d873920657712787901585794459c416875fb754aaabe4198bc6` |
+| `shop-boards/b4.jpg` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `de435b4dd965ec053a7a36dcf6322cbe5be4b56a13c5c904ad68c16e1993770b` |
+| `shop-boards/b5.jpg` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `252ff3c402a8d2477741c1875484764ee1db71cc8560c0d70b05da02773b52fb` |
+| `shop-boards/b6.jpg` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `8518d0cbc533aa8563005926eb27c61f2007343df4d7c533d7bf8568a0e1d7c0` |
+| `shop-boards/longi-pp02122-4-1.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `6a2e8e90bd70d05a906aa4a75c6adc39137a2fa9d06d8049e914f09d790cd378` |
+| `shop-boards/longi-pp02122-4-2.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `28402fab1978f5bf5efd880dd76098a822a6428a387c917e7ad328e42008679c` |
+| `shop-boards/longi-pp02122-4-3.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `34a0bfd38a5e95aa6a5ea67337746771cd0f3125ef8c0a6f2a309085f5f92636` |
+| `shop-boards/longi-pp02132-2-1.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `b057bd1d3cf7fa93823cecbd39e130cbd6e520f229e7b5b54f27059dc9b69d01` |
+| `shop-boards/longi-pp02132-2-2.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `4f518761dd57f9ebdc6aa2b388acfd229b1593287d2f2a55deb0a526e38555ad` |
+| `shop-boards/longi-pp02132-2-3.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `afa3a9ec93138821dbdfdad9cd9671486c523b185bf11c8ede914f4c4dddcf4d` |
+| `shop-boards/longi-pp02143-4-1.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `04bb2d1f99f0989210d65cfc5268b129924b526925fc175ca35d87f9f5a6600c` |
+| `shop-boards/longi-pp02143-4-2.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `29483a4ffdc14ff89b64c38eac02682e100ba7849190dd98a276c7d46a1bbd78` |
+| `shop-boards/longi-pp02143-4-3.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `1ec8e4ee21a746ff630c303596f0b746838e5bff97110b26fee2016542d94e41` |
+| `shop-boards/longi-pp02151-6-1.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `beb2a847b78a1886edd275b946bdd59a736f23b3625e26b99a5e66d26d613bd3` |
+| `shop-boards/longi-pp02151-6-2.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `b80cfb07a42191d344f97ca9f8855691c3ef2c2379e71cf2f465557f0c7db68f` |
+| `shop-boards/longi-pp02151-6-3.webp` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `ef773824cb029820fd0ed5ea3eb370a6f308a9a121df51256751d408fd906f72` |
+| `shop-boards/pp02161-2-second.jpg` | Shop photo, [boards for sale](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `9b03e18afe04313fecccf41c8421af9fd00f7661150e37cd4e8615f4740786ed` |

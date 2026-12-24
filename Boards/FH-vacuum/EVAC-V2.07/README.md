@@ -2,7 +2,7 @@
 
 **Half of the program is missing, so these pages are only half complete. The chip must be read again.** Everything readable is documented. Missing parts are marked, and nothing is filled in from V2.01.
 
-**A second V2.07 chip is for sale.** A shop offers an FH board PP02151-6 from a JSM-5600LV, and its photo shows the label "PS00009 EVAC FH U16 V2.07" on a socketed chip, seen on 2026-12-24. [Offer and price](../../../Research/parts-and-drawings.md#boards-of-one-jsm-5600lv)
+**Two more V2.07 chips are for sale,** each in the socket of an FH board PP02151-6, seen on 2026-12-24. The labels in the photos read "PS00009 55/56 EVAC FH U16 VER 2.07" (shown at 165 USD) and "PS00009 EVAC FH U16 V2.07" (725 USD). [Offers](../../../Research/parts-and-drawings.md#boards-of-one-jsm-5600lv)
 
 | Page | Content |
 |---|---|

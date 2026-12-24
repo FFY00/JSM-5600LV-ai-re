@@ -298,22 +298,28 @@ eBay listings, by title only. The photos were not studied. Sellers' statements, 
 
 ### Boards of one JSM-5600LV
 
-**Seen on 2026-12-24, and the best source of spares found so far.** The shop [SPW Industrial](https://spwindustrial.com/search.php?search_query=jeol+jsm-5600lv) lists almost a whole set "for JSM-5600LV". NP, CD, CE, DH and FH carry the same sticker, 89-6, so at least these come from one machine *[P; I]*. The versions were read in the shop's photos. Nothing was ordered and nobody was contacted.
+**The cheapest offer of a second EVAC V2.07 chip:** [FH, PP02151-6, at longi.net](https://www.longi.net/shop/jeol-pp02151-6-evac-ch-u16-microscope-control-board/), shown at 165 USD. The label reads "PS00009 55/56 EVAC FH U16 VER 2.07", and the chip sits in a socket. *[P]*
 
-| Board | Price, USD | Program on the label | Filipe's |
-|---|---|---|---|
-| **[FH, PP02151-6](https://spwindustrial.com/jeol-technics-pp02151-6-pc-board-for-jsm-5600lv/)** | 725 | **EVAC V2.07, in a socket** | **The same version. Filipe's chip can only be read by half** |
-| **[NP, PP02183-1](https://spwindustrial.com/jeol-technics-pp02183-1-pcb-for-jsm-5600lv-used/)** | 1160 | FIS 3.14, start-up memories 10002A and probably 10000B | [The same](fis-and-imaging.md#spare-np-boards) |
-| [CD, PP02161-2](https://spwindustrial.com/jeol-pp02161-2-pc-board-for-jsm-5600lv-used/) | 1160 | EOS 1.34, AUTO **1.30** | EOS 1.34, AUTO 2.05 |
-| [BJ, PP02122-4](https://spwindustrial.com/jeol-technics-pp02122-4-pc-board-for-jsm-5600lv/) | 725 | HT 1.21 | HT 1.21 |
-| [CE, PP02132-2](https://spwindustrial.com/jeol-technics-pp02132-2-pc-board-for-jsm-5600lv/) | 725 | - | Same board |
-| [CF, PP02133-4](https://spwindustrial.com/jeol-technics-pp02133-4-pc-board-for-jsm-5600lv/) | 725 | - | Same board |
-| [DH, PP02143-4](https://spwindustrial.com/jeol-technics-pp02143-4-pc-board-for-jsm-5600lv/) | 725 | - | Same board |
-| [CH, PP02134-3A](https://www.banyantec.co/products/jeol-technics-pp02134-3a-pc-board-for-jsm-5600lv), at BanyanTec | 400 | - | Same board |
-| [FP, PP02213-3](https://www.banyantec.co/products/jeol-technics-pp02213-3-pc-board-for-jsm-5600lv), at BanyanTec | 400 | LV, label not readable | Same board, LV 1.07 |
-| Supplies [PP02103A-2](https://spwindustrial.com/jeol-technics-pp02103a-2-pcb-for-jsm-5600lv/), [PP02103D-2](https://spwindustrial.com/jeol-technics-pp02103d-2-pc-board-for-jsm-5600lv-used/), [PP02104A-1](https://spwindustrial.com/jeol-technics-pp02104a-1-pcb-for-jsm-5600lv/) | 725 each | - | Not compared |
+**Seen on 2026-12-24, and the best source of spares found so far.** The shop [SPW Industrial](https://spwindustrial.com/search.php?search_query=jeol+jsm-5600lv) lists almost a whole set "for JSM-5600LV". NP, CD, CE, DH and FH carry the same sticker, 89-6, so at least these come from one machine *[P; I]*. The versions were read in the shops' photos. Nothing was ordered and nobody was contacted.
 
-- **⚠ The FH board matters most.** [Filipe's EVAC chip has a dead address input](../Boards/FH-vacuum/EVAC-V2.07/README.md), and a second V2.07 chip is the only known way to the missing half of the program. The chip sits in a socket, so it can be read without soldering. **An offer to buy only the chip, or only a copy of its contents, may be cheaper** *[I]*. The [eBay listing of a PP02151-6](https://www.ebay.com/itm/326192042922) may be the same board.
+**A second shop, [longi.net](https://www.longi.net/?s=PP02&post_type=product), shows lower prices** for boards of another 5500 or 5600: the labels say 55/56, and four of the five photographed boards carry the sticker 27-4 *[P]*. **It says that its prices are only for reference** and that the real price comes with a quotation.
+
+| Board | SPW or BanyanTec, USD | longi.net, USD | Program on the label | Filipe's |
+|---|---|---|---|---|
+| **[FH, PP02151-6](https://spwindustrial.com/jeol-technics-pp02151-6-pc-board-for-jsm-5600lv/)** | 725 | [165](https://www.longi.net/shop/jeol-pp02151-6-evac-ch-u16-microscope-control-board/) | **EVAC V2.07, in a socket** | **The same version. Filipe's chip can only be read by half** |
+| **[NP, PP02183-1](https://spwindustrial.com/jeol-technics-pp02183-1-pcb-for-jsm-5600lv-used/)** | 1160 | - | FIS 3.14, start-up memories 10002A and probably 10000B | [The same](fis-and-imaging.md#spare-np-boards) |
+| [CD, PP02161-2](https://spwindustrial.com/jeol-pp02161-2-pc-board-for-jsm-5600lv-used/) | 1160 | - | EOS 1.34, AUTO **1.30** | EOS 1.34, AUTO 2.05 |
+| **[CD, PP02161-2, second offer](https://spwindustrial.com/jeol-technics-pp02161-2-component-for-advanced-imaging/)**, sticker 43-2 | 1130 | - | **EOS 1.34, AUTO 2.05, scan tables 1.00** | **All the same** |
+| [BJ, PP02122-4](https://spwindustrial.com/jeol-technics-pp02122-4-pc-board-for-jsm-5600lv/) | 725 | [165](https://www.longi.net/shop/jeol-pp02122-4-ht-bp-u21-microscope-control-board/) | HT 1.21 | HT 1.21 |
+| [CE, PP02132-2](https://spwindustrial.com/jeol-technics-pp02132-2-pc-board-for-jsm-5600lv/) | 725 | [165](https://www.longi.net/shop/jeol-pp02132-2-microscope-control-board-with-wired-transistors/) | - | Same board |
+| [CF, PP02133-4](https://spwindustrial.com/jeol-technics-pp02133-4-pc-board-for-jsm-5600lv/) | 725 | - | - | Same board |
+| [DH, PP02143-4](https://spwindustrial.com/jeol-technics-pp02143-4-pc-board-for-jsm-5600lv/) | 725 | [165](https://www.longi.net/shop/jeol-pp02143-4-microscope-control-board-with-attached-leads/) | - | Same board |
+| [BH, PP02121-0](https://www.longi.net/shop/jeol-pp02121-0-5610-28-1-microscope-power-and-drive-board/) | - | 175 | - | Not photographed |
+| [CH, PP02134-3A](https://www.banyantec.co/products/jeol-technics-pp02134-3a-pc-board-for-jsm-5600lv), at BanyanTec | 400 | - | - | Same board |
+| [FP, PP02213-3](https://www.banyantec.co/products/jeol-technics-pp02213-3-pc-board-for-jsm-5600lv), at BanyanTec | 400 | - | LV, label not readable | Same board, LV 1.07 |
+| Supplies [PP02103A-2](https://spwindustrial.com/jeol-technics-pp02103a-2-pcb-for-jsm-5600lv/), [PP02103D-2](https://spwindustrial.com/jeol-technics-pp02103d-2-pc-board-for-jsm-5600lv-used/), [PP02104A-1](https://spwindustrial.com/jeol-technics-pp02104a-1-pcb-for-jsm-5600lv/) | 725 each | - | - | Not compared |
+
+- **⚠ The FH board matters most. Ask longi.net first.** The page has no test record and asks buyers to confirm shipping, returns and warranty in writing. [Filipe's EVAC chip has a dead address input](../Boards/FH-vacuum/EVAC-V2.07/README.md), and a second V2.07 chip is the only known way to the missing half of the program. The chip sits in a socket, so it can be read without soldering. **An offer to buy only the chip, or only a copy of its contents, may be cheaper** *[I]*. The [eBay listing of a PP02151-6](https://www.ebay.com/itm/326192042922) may be the same board.
 - **AUTO 1.30** is a version that we do not have.
 - **Prices look open to bargaining.** Another board of this kind [sold for 51 USD](fis-and-imaging.md#spare-np-boards) and came back at 425.
 - Whether the boards work is not known. **The same number does not prove the same parts,** see [drawing revisions](../Documents/drawing-revisions.md).

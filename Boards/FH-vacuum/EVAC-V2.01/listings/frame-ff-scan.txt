@@ -1,0 +1,16 @@
+$ python3 frame_ff_scan.py
+
+EVAC V2.01 send frames checked : 219
+frames with a 0xFF byte        : 0
+highest byte in any frame      : 0xf1   (0xF1 is the fixed frame-start, never stored as a length)
+highest DATA byte              : 0xef   (version-frame header EF25; highest in the short control frames is 0x84, VV2 'moved by EVAC')
+highest checksum               : 0xba
+
+version frame  : f1 08 ef 25 02 00 01 99 05 20 23
+VV2 0084 frame : f1 04 71 04 00 84 03
+
+Verdict: no byte EVAC can enqueue is 0xFF, so the read index can never
+read a length of 255.  A send-queue race (4-firmware.md) can at worst
+desync the read index onto a small length byte -> one short wrong frame
+-> re-sync.  The permanent 'length FF -> F1 00 for ever' stall is
+unreachable on EVAC by itself.

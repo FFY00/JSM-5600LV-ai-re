@@ -68,9 +68,30 @@ The last photo but one shows handwritten notes. We compared the wire colours wit
 
 ### The white wire of CF9
 
-Sheet 34 marks CF9 pin 6 as not connected, but sheet 18 has a white wire on it, and the board puts about −27 V there through 3.9 kΩ and 5.1 kΩ. *[S, C]* If the note is right, **the copper tube that the beam passes through sits at about −27 V** when CF9 is plugged in. *[I]* What for is unknown. It may push back stray electrons.
+Sheet 34 marks CF9 pin 6 as not connected, but sheet 18 has a white wire on it, and the board puts about −27.2 V there through 3.9 kΩ and 5.1 kΩ. *[S, C]* **It is almost certainly the voltage of an electrode at the beam.** *[I]* Two older JEOLs have the same thing, with the same voltage:
+
+| Model | Drawing | Voltage |
+|---|---|---|
+| JSM-T330A | Scan coil plug HJ13 pin 3, from the negative supply of the scan amplifier through R54 1 kΩ and R55 10 kΩ. On the column sheet somebody drew the wire by hand, to a small ring beside the coils. [Circuit book](parts-and-drawings.md#jeols-circuit-diagrams-of-the-jsm-t330a), PDF pages 11, 21 and 53 | The same divider, supply marked 30 V by hand: about **−27 V** *[C]* |
+| JSM-5200 | The same board and the same pin. The wire ends in a 2.6 mm ring lug, TB1. [Circuit book](https://archive.org/details/jeol-jsm-5200-SEM), PDF pages 8, 11, 15 and 54 | −30 V × 10 / 11 = **−27.3 V** *[C]* |
+| JSM-5600 | CF9 pin 6, sheets 18 and 34 | −48 V × 5.1 / 9 = **−27.2 V** *[C]* |
+
+JEOL changed the supply from 30 to 48 V and chose new resistors that give the same voltage again. So the value probably matters. *[I]*
+
+- **Which part gets it:** the [maintenance manual of the T330A](https://wiki.fa-fo.de/_media/equipment:jeol-t330a:jsm-t220a-t330a-scanning-microscope-maintenance-instructions_ocr.pdf), page 6-35, shows a flat round part named "Electrode", screwed to the lower end of the coil insert. Three metal pipes stand in the insert above it. The teardown says "copper pipe". On the 5600 it can be the electrode, the pipe or both. *[I]*
+- **What for:** probably to push slow secondary electrons away from the lens opening, towards the detector. *[I]* JEOL's books do not say.
+- **If it is missing** (R1 or R2 open, or the wire off after cleaning the column), expect at most a weaker or uneven secondary electron picture. *[I]*
 
 **Check, with the mains plug out and CF9 unplugged:** measure from pin 6 of the cable to the column. No connection fits the note. With a short to the column, R2 on the board carries about 12 mA and turns about 0.6 W into heat all the time. *[C]*
+
+## Taking the scan coil out
+
+JEOL describes it for the JSM-T330A (maintenance manual, pages 6-34 to 6-36). **Another, older model, so take only the idea.** The teardown photos show a similar insert. *[I]*
+
+- Power off, condenser lens out first. Undo the three screws, then put two long screws into the pulling holes and lift the insert **straight up**.
+- **The wires at the lower end, near the stigmator coils, are very thin.** Do not touch or trap them.
+- A spring and a retainer hold the metal pipes. Clean the pipes and the electrode. JEOL's interval there is 2 years.
+- Afterwards align the gun, the objective aperture and the stigmator coils again.
 
 ## The drawings of the JSM-5200
 
@@ -80,7 +101,7 @@ Sheet 34 marks CF9 pin 6 as not connected, but sheet 18 has a white wire on it, 
 |---|---|
 | Lens board PK00710 (pages 34 to 38 of the book): one condenser, one objective, eight stigmator coils with one op amp each | The same plan, with a second condenser |
 | The condenser and the objective are driven by transistors off the board (plug EJ3), type D880 | Also off the board, 2SK405 |
-| Column wiring PK00569 (page 13): scan coil and fine shift coil are two separate rings. The scan coil frame has its own ground lug | Fits the teardown above |
+| Column wiring PK00569 (printed page 13): scan coil and fine shift coil are two separate rings. A fifth wire in the scan plug ends in a ring lug | Fits the teardown above, and [the white wire of CF9](#the-white-wire-of-cf9) |
 | The magnification is corrected for distance and kV by analog multipliers on the lens board (MAC) | EOS calculates it |
 | **The lens is reset by itself after a change of kV or of the distance setting** (manual, section 3) | EOS does it after a kV change only |
 

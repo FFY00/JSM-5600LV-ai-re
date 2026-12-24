@@ -98,7 +98,7 @@ A-15 to CD2, A-16 to NM8, A-17 to FH5, FH15 to BJ15, BJ14 to FP4. See [resets](p
 | CE5 | Stigmator | 16-way |
 | CE7 | Autofocus coil | 3 BK, 2 RD, 1 GN shield |
 | CE10 | Lens transistors TR1 to TR3 | 10 BK, 9 WE, 8 GY: OL. 7 VT, 6 BE, 5 GN: CL1. 4 YW, 3 OE, 2 RD: CL2. 1 BN |
-| CF9 | Scan coils | 1 BN shield, 2 YW, 3 BK, 4 RD, 5 GN, 6 WE |
+| CF9 | Scan coils, and [an electrode at the beam](../Research/lens-and-scan.md#the-white-wire-of-cf9) on pin 6 *[I]* | 1 BN shield, 2 YW, 3 BK, 4 RD, 5 GN, 6 WE |
 | CF4 | Fine shift coils | 1 BN shield, 2 WE, 3 BK, 4 RD, 5 GN |
 | CF11, CF7 | Scan amplifiers U1, U2 | [CF page](../Boards/CF-scan-drive/README.md#the-power-amplifiers) |
 | DH2 | Photomultiplier supply PS1 | [DH page](../Boards/DH-video-control/README.md#detector-unit-dd) |

@@ -151,7 +151,7 @@ U1 and U2 are PA45 on their own heat sinks, next to the board. *[S: 18; P: termi
 | CF5 | Data from EOS, same layout as [CE9](../CE-lens-drive/README.md#connectors) without blanking | CD5 |
 | CF6 | 5 +15 V, 4 0 V, 3 +5 V, 2 0 V, 1 −5 V | AC9 |
 | CF7, CF11 | see above | U2, U1 |
-| CF9 | 5 GN and 4 RD: H coil. 2 YW and 3 BK: V coil. 1 BN shield. 6 WE: about −27 V *[C]* from the −48 V V rail through R2 3.9 kΩ and R1 5.1 kΩ. Marked NC on sheet 34, yet sheet 18 has a wire on it. **It probably goes to the copper tube around the beam** *[I, from a [teardown](../../Research/lens-and-scan.md#the-white-wire-of-cf9)]* | Scan coils |
+| CF9 | 5 GN and 4 RD: H coil. 2 YW and 3 BK: V coil. 1 BN shield. 6 WE: about −27 V *[C]* from the −48 V V rail through R2 3.9 kΩ and R1 5.1 kΩ. Marked NC on sheet 34, yet sheet 18 has a wire on it. **Almost certainly the voltage of an electrode at the beam,** as on two older JEOLs with the same −27 V *[I, [comparison](../../Research/lens-and-scan.md#the-white-wire-of-cf9)]* | Scan coils |
 | CF13 | 4 +15 V, 3, 2 0 V, 1 −15 V, for the image shift amplifier | AD1 |
 | CF12 | Same as CF13, in parallel. Older cable position | |
 

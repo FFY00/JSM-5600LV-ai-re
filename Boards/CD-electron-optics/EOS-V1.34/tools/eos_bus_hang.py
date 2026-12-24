@@ -8,7 +8,7 @@ usage: eos_bus_hang.py filipe|terminus TEST [tries]
   reset_wobbling       wobbler on and image shift running, then a lens reset (4801). The reset stops the wobbler for a while
   kv_wobbling          the same with a kV change
   reset_no_wobbler     image shift running, wobbler off, lens reset
-  empty_queue          a send queue broken as it was found in a random test: EOS sends only empty messages. Put into its memory by hand
+  empty_queue          a send queue broken as it was found in a random test: the reading position ends on a byte FF, and EOS sends only F1 00. Put into its memory by hand
 Needs what Communication/inter-board-bus/tools/cobus.py needs. Not real: beam, lenses, and EVAC V2.01 stands in for Filipe's V2.07."""
 import os,sys
 O=os.path.join(os.path.dirname(os.path.abspath(__file__)),*['..']*4); sys.path[:0]=[os.path.join(O,'Communication/inter-board-bus/tools'),os.path.join(O,'Tools')]

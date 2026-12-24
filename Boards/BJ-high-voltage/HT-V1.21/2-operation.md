@@ -44,9 +44,9 @@ This can happen after a dip of the +5 V supply, or after the key switch was turn
 - The board starts at 30 kV with filament 0 and logs in to the bus. **It sends nothing about the restart or its kV.** At the next HT ON it reports only 4004 and 8100. *[E: `restart`]*
 - Only message 00xx changes the kV code. *[F: 2F18 is the only write besides the reset at 1B62]*
 - The PC sends the kV when its software starts. *[D: SEM32 1002F569, 1001012B]* No code was found that sends it again later, so **the PC keeps showing the old kV, and even HT on, although HT is off.** *[E: [whole microscope](../../../Communication/virtual-microscope/README.md), `ht_restarts`]*
-- With the box for automatic HT ON ticked, the PC could then switch on 30 kV by itself after the vacuum recovers. *[I, from D: Jsm5000 4B5AE5]*
+- **With "Image appears automatically" ticked, the PC then switches HT on by itself, at 30 kV,** after the next vent and pump-down, although it already showed HT on. With the box empty it did not. *[E: 5.26 on the simulated microscope, one run each, [bus thread](../../../Communication/inter-board-bus/5-troubleshooting.md#an-ht-board-that-restarts-does-not-say-so); D: Jsm5000 4B5AE5]*
 
-**What to do: after START or an unexplained loss of HT, close the PC software and start it again before switching HT on.** *[D; not tried]*
+**What to do: after START or an unexplained loss of HT, close the PC software and start it again before switching HT on.** *[D; not tried]* After START it closes itself, because all boards restart. After a restart of this board alone it stays open.
 
 ## HT on (message 4001)
 

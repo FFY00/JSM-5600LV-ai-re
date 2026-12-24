@@ -110,7 +110,7 @@ A filament test, the first step of gun alignment, did not finish. If HT went off
 
 ### Bus suddenly slow or full of strange long messages, HT still on
 
-Possible after moving the filament slider: two reports mixed in the send queue. HT OFF still works. Switch HT off, wait 3 s, then turn the key switch to START and restart the PC software. *[E: `--queue`; rare, about 1 in 7000 filament settings while the load current changes, C]* [Details](../HT-V1.21/4-firmware.md#garbled-messages-from-two-reports-at-once)
+Possible after moving the filament slider: two reports mixed in the send queue. HT OFF normally still works. **If it does not, turn the key switch to START:** in this version the queue can, very rarely, [stop the whole bus](../HT-V1.21/4-firmware.md#can-the-send-queue-get-stuck-for-good), mostly after a "filament open" report. Otherwise switch HT off, wait 3 s, then turn the key switch to START and restart the PC software. *[E: `--queue`; rare, about 1 in 7000 filament settings while the load current changes, C]* [Details](../HT-V1.21/4-firmware.md#garbled-messages-from-two-reports-at-once)
 
 ### Wrong kV or unstable image after a kV change
 
@@ -131,11 +131,11 @@ Normal after a reset. The tables are in RAM and the PC must reload them. If "Set
 
 ### HT OFF on the PC does nothing
 
-The bus may be dead, for example after a [hang of the lens board EOS](../../CD-electron-optics/EOS-V1.23/3-troubleshooting.md). This board then keeps HT on. **Key switch to START for 1 to 2 s, and close the PC program at once.** V1.18 reacts exactly as V1.21, see [the steps and the test](../HT-V1.21/3-troubleshooting.md#ht-off-on-the-pc-does-nothing). *[E: `ht_deadbus.py`, `ht_deadbus_all.py`]*
+The bus may be dead, for example after a [hang of the lens board EOS](../../CD-electron-optics/EOS-V1.23/3-troubleshooting.md). This board then keeps HT on. **Key switch to START for 1 to 2 s, then close the PC program if it does not close itself.** V1.18 reacts exactly as V1.21, see [the steps and the test](../HT-V1.21/3-troubleshooting.md#ht-off-on-the-pc-does-nothing). *[E: `ht_deadbus.py`, `ht_deadbus_all.py`]*
 
 ### PC froze while HT was on
 
-**HT stays on, and restarting the PC or FIS does not switch it off.** *[E: `bus_dead`; S: 15]* Turning the key switch to START does, because it opens HT READY and [resets this board](../HT-V1.21/1-hardware.md#what-can-reset-this-board). Close the PC program right after it. It resets the other boards and the vacuum system too. Venting from the EVAC board removes HT READY and so HT. The filament goes out too, as long as this board still runs. Otherwise use the machine's main switch.
+**HT stays on, and restarting the PC or FIS does not switch it off.** *[E: `bus_dead`; S: 15]* Turning the key switch to START does, because it opens HT READY and [resets this board](../HT-V1.21/1-hardware.md#what-can-reset-this-board). Close the PC program after it, if it does not close itself. It resets the other boards and the vacuum system too. Venting from the EVAC board removes HT READY and so HT. The filament goes out too, as long as this board still runs. Otherwise use the machine's main switch.
 
 **A PC that starts again with HT on sets the kV of its last normal exit.** In a test with V1.21 and PC software 5.26, HT jumped from 20 to 30 kV. *[E: [whole microscope](../../../Communication/virtual-microscope/README.md)]*
 

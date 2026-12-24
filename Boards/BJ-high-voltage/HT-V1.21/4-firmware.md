@@ -286,11 +286,29 @@ Every filament setting 01xx is answered with the long message 77C0 02xx. If the 
 | `02 80 02` | A message 8002, which nobody meant: "28 kV now active". With other settings xx02, for example C802, mostly unknown to all |
 | `81 80 02 …`, 131 bytes | Old contents of the queue as one long message of about 0.14 s. The checksum is right, but it is longer than any board accepts |
 
-**V1.21 then goes on normally,** in all 336 variants tried. **V1.18 is worse:** in about a third of them it did not find its place in the queue again and kept sending old contents, up to 99 long messages in 19 s, until the test ended. HT OFF worked at once in every case, in both versions. A reset clears the queue. *[E: `--queue`; F: 0E48, 0E4A]* How the other boards take the long message was not tested. The window is about 45 µs, at most once per 0.32 s, so about **1 in 7000** filament settings sent while the load current changes. *[C]* **A single odd kV display or a short bus disturbance while moving the slider can come from this.** *[I]*
+**V1.21 then goes on normally,** in all 336 variants tried. **V1.18 is worse:** in about a third of them it did not find its place in the queue again and kept sending old contents, up to 99 long messages in 19 s, until the test ended. HT OFF worked at once in every one of these cases, in both versions, but [there is a rare exception in V1.18](#can-the-send-queue-get-stuck-for-good). A reset clears the queue. *[E: `--queue`; F: 0E48, 0E4A]* How the other boards take the long message was not tested. The window is about 45 µs, at most once per 0.32 s, so about **1 in 7000** filament settings sent while the load current changes. *[C]* **A single odd kV display or a short bus disturbance while moving the slider can come from this.** *[I]*
 
 ### Can the send queue get stuck for good?
 
-**Yes, but only rarely, and HT OFF still works.** The lens board EOS has [the same fault](../../CD-electron-optics/EOS-V1.34/4-firmware.md). Here two interrupts send reports: the 5 ms timer (62xx, 61xx, 4101, all 2 bytes) and, **with a LaB6 filament only,** the filament timer (77C0 xxxx, 4 bytes, every 8 counts). *[F: 3414, 2E84]* The queue breaks when the report and the answer being queued have different lengths. *[F: 18DE–194E]*
+**In V1.18 yes, very rarely. In V1.21 no way was found.** It matters because a queue stuck at a length byte FF stops the whole bus, and then **HT OFF from the PC usually does not arrive.**
+
+| Stuck at | What happens | HT OFF from the PC |
+|---|---|---|
+| **Length byte FF** | The program adds 2 to it and gets 1. It sends an empty message, `F1 00`, at every turn, and the reading position never moves. All boards lose their place and log in again, for ever *[F: 1170–117A; E: `ht_stuck.py`]* | **Does not arrive in most cases.** Still on after 25 s in 5 of 8 tries here, off after 3 to 15 s in the others. The bus thread found [the same in all boards](../../../Communication/inter-board-bus/5-troubleshooting.md#a-stuck-send-queue-blocks-the-bus). **Key switch to START.** Losing HT READY worked within 0.4 ms in all 5 |
+| Any other wrong place | Old messages go out again. The bus goes on | Works, at most about 0.2 s later |
+
+**How FF could get there by itself.** Two rare things must come together: the break described above, and an FF among the last 32 bytes, exactly where the program then looks for a length. FF comes from 61FF (open filament) or from a filament setting of 255. Only the moment of the break was set by hand:
+
+| The queue breaks during | V1.21 | V1.18 |
+|---|---|---|
+| Answer to a filament setting, after a 61FF | 0 of 1500 stuck at FF | **167 of 1500** |
+| The same, after a setting of 255 | 0 of 1500 | 6 of 1500 |
+| The same, no FF sent before | 0 of 3000 | 0 of 3000 |
+| Answer to the version request | 0 of 4000 | 8 of 4000, all after a 61FF |
+
+*[E: [listings/stuck-queue.txt](listings/stuck-queue.txt)]* **V1.21 is safe with filament settings for a simple reason:** it always sends 81xx as well. The program then takes this 81 as a length, reads 131 bytes, and so lands exactly at the end of the queue. *[C]* The break itself is rare too, about 1 in 7000 filament settings, so nobody may ever see this. LaB6 was not tried.
+
+**Where the queue can break.** The lens board EOS has [the same fault](../../CD-electron-optics/EOS-V1.34/4-firmware.md). Here two interrupts send reports: the 5 ms timer (62xx, 61xx, 4101, all 2 bytes) and, **with a LaB6 filament only,** the filament timer (77C0 xxxx, 4 bytes, every 8 counts). *[F: 3414, 2E84]* The queue breaks when the report and the answer being queued have different lengths. *[F: 18DE–194E]*
 
 | The main program is sending | Load current comes in between | LaB6 report comes in between |
 |---|---|---|
@@ -302,10 +320,10 @@ Every filament setting 01xx is answered with the long message 77C0 02xx. If the 
 
 *[E: `--qrace`: up to 150 moments for each case and version, 1 instruction apart]* So with tungsten, only filament settings and the version request matter.
 
-- **HT OFF was carried out in every case.** Receiving does not use the send queue. It can come later by the length of one false message, up to about 0.2 s. *[E; C]*
+- **HT OFF was carried out in every case of this table,** on this board alone. Receiving does not use the send queue. It can come later by the length of one false message, up to about 0.2 s. *[E; C]*
 - **The PC may not see it.** If 4002 is lost, the PC keeps showing HT on. With FIS V3.14 its library then repeats HT OFF, which is harmless. *[D: 1000FFEA, 10021AEE]* Look at the load current, or press again.
 - **What clears it:** often the next commands. After HT OFF the board answered a version request again in all cases except LaB6 with 81xx. A new log-in of the bus did not reliably help. A reset always clears the queue, with [the 30 kV warning](2-operation.md#if-only-this-board-restarts).
-- **No test forced a stuck queue on a real bus** with all boards. The moments were set by hand in the emulator. The dangerous time is below 0.1 ms, so the real fault should be very rare. *[I]*
+- **The moments were set by hand** in the emulator. The dangerous time is below 0.1 ms, so the real fault should be very rare. *[I]*
 
 ### Values that are not checked
 
@@ -351,6 +369,6 @@ python3 -B ht_extra.py
 
 `ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--qrace`, `--fuzz`, `--words`, `--noise`, `--queue`, `--lost`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
 
-`ht_deadbus.py` and `ht_deadbus_all.py` test a loss of HT READY and a reset while the bus is dead, the second with all boards. Output: [listings/dead-bus.txt](listings/dead-bus.txt).
+`ht_deadbus.py` and `ht_deadbus_all.py` test a loss of HT READY and a reset while the bus is dead, the second with all boards. Output: [listings/dead-bus.txt](listings/dead-bus.txt). `ht_stuck.py` breaks the send queue and looks for a stop at FF.
 
 The rest is in [listings/emulator-timelines.txt](listings/emulator-timelines.txt). The load current and the setting where the filament starts to conduct are invented.

@@ -178,16 +178,18 @@ Go down [this list](README.md#how-to-switch-ht-off-and-what-protects-you-if-that
 
 ### HT OFF on the PC does nothing
 
-**The bus may be dead while HT stays on.** The PC then gets no answer from any board, and no command arrives. One known cause is a [hang of the lens board EOS](../../CD-electron-optics/EOS-V1.34/3-troubleshooting.md#the-setting-is-accepted-but-the-hardware-does-something-else): the image was moved about 2 s after the focus wobbler was switched off. This board is healthy then. It keeps HT, filament and detector voltage on without a time limit. *[E: `bus_silent`; EOS thread: `wobbler_hang`]*
+**The bus may be dead while HT stays on.** The PC then gets no answer from any board, and no command arrives. One known cause is a [hang of the lens board EOS](../../CD-electron-optics/EOS-V1.34/3-troubleshooting.md#the-setting-is-accepted-but-the-hardware-does-something-else): the image was moved about 2 s after the focus wobbler was switched off. A [stuck send queue](4-firmware.md#can-the-send-queue-get-stuck-for-good) in any board does the same, but is much rarer. This board is healthy when another one hangs. It keeps HT, filament and detector voltage on without a time limit. *[E: `bus_silent`; EOS thread: `wobbler_hang`]*
 
 **First, is the vacuum shown as ready?** If not, the HT button does nothing even with a good bus. Closing the program normally still sends HT OFF.
 
 **If no board answers:**
 
 1. **Key switch to START, hold it 1 to 2 s.** [Why this works without the bus](../../../Hardware/power-on-and-interlocks.md#switching-ht-off-with-the-key)
-2. **Close the PC program at once.** It may send HT ON by itself after the pump-down.
+2. **The PC program then shows "Disconnected!!" and closes itself.** *[E: 5.26 on the simulated microscope, bus thread]* If it stays open, close it.
 3. If anything is unclear, or before anyone touches the machine: key to OFF, breaker off, plug out.
-4. Start the PC program again before the next HT ON, because this board is back at 30 kV.
+4. Start the PC program again before the next HT ON, because this board is back at 30 kV. **Untick "Image appears automatically"** in the windows Sample and Gun before the vacuum is ready. If it is ticked, HT comes on by itself after the pump-down.
+
+[The same case, seen from the bus](../../../Communication/inter-board-bus/5-troubleshooting.md#ht-is-on-and-the-pc-cannot-switch-it-off)
 
 What the two effects of START do to this board while the bus is dead, the same in V1.21 and V1.18:
 

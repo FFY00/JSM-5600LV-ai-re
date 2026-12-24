@@ -154,3 +154,15 @@ length byte FF, contents 1: HT STILL ON, tried after 30 s. Then still sending, l
 length byte FF, contents 1: HT STILL ON, tried after 30 s. Then still sending, length FF, 48 turns of EVAC in 5 s
 length byte FF, contents 2: HT STILL ON, tried after 30 s. Then still sending, length FF, 48 turns of EVAC in 5 s
 length byte FF, contents 2: HT STILL ON, tried after 30 s. Then still sending, length FF, 48 turns of EVAC in 5 s
+
+# stuck_queue.py auto124: AUTO V1.24 among the other boards of Filipe's set. FF makes it send F1 00 only
+AUTO V1.24 length byte FF: STUCK    HT STILL ON. In the last 6 s F1 00 FF 0 times, distances in bytes: -. Other boards send too
+AUTO V1.24 length byte FF: STUCK    HT STILL ON. In the last 6 s F1 00 FF 0 times, distances in bytes: -. Other boards send too
+AUTO V1.24 length byte FE: STUCK    HT STILL ON. In the last 6 s F1 00 FE 22 times, distances in bytes: 256. Only AUTO sends
+AUTO V1.24 length byte FE: STUCK    HT STILL ON. In the last 6 s F1 00 FE 22 times, distances in bytes: 256. Only AUTO sends
+AUTO V1.24 length byte FD: STUCK    HT STILL ON. In the last 6 s F1 00 FD 23 times, distances in bytes: 256. Only AUTO sends
+AUTO V1.24 length byte FD: STUCK    HT STILL ON. In the last 6 s F1 00 FD 23 times, distances in bytes: 256. Only AUTO sends
+AUTO V1.24 length byte FC: moved on HT off after 0.1 s. In the last 6 s F1 00 FC 0 times, distances in bytes: -. Other boards send too
+AUTO V1.24 length byte FC: moved on HT off after 0.1 s. In the last 6 s F1 00 FC 0 times, distances in bytes: -. Other boards send too
+AUTO V1.24 length byte 00: moved on HT off after 0.1 s. In the last 6 s F1 00 00 0 times, distances in bytes: -. Other boards send too
+AUTO V1.24 length byte 00: moved on HT off after 0.1 s. In the last 6 s F1 00 00 0 times, distances in bytes: -. Other boards send too

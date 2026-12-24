@@ -176,7 +176,7 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 | The same fault in the HT board (V1.18 and V1.21, dangerous time below 0.1 ms) | HT reports are missing or wrong. **`4002` can be lost, so the PC keeps showing HT on.** HT OFF was carried out in most cases, but not if the board is [stuck at FF or FE](#a-stuck-send-queue-blocks-the-bus), which was found in V1.18 only. *[E: [HT](../../Boards/BJ-high-voltage/HT-V1.21/4-firmware.md#can-the-send-queue-get-stuck-for-good)]* | Usually with the next commands, always by a reset |
 | The same fault in EVAC, only during a VENT or a switch of the LV mode | EVAC reports are wrong, the valves carry on. V2.01: the path is confirmed, but it never happened in about 580 000 timer interrupts. V2.07: expected to be the same *[I]*. *[[EVAC](../../Boards/FH-vacuum/EVAC-V2.01/listings/send-queue-race.txt)]* | By a reset |
 | The same fault in the ACU, with its 4-byte and 8-byte messages | The ACU still carries out commands, but its own reports no longer arrive. **This includes the vent lock, so EVAC may allow or refuse venting wrongly.** *[E: [ACU](../../Boards/AT-accessories/ACU-V1.08/4-firmware.md)]* | Mostly only by a reset |
-| The same fault in AUTO V1.24 and V2.05, only while timed reports are on (`4B80`, `1E07`, stigmator wobble) | AUTO carries out functions, but repeats old, mixed or empty messages. Roughly 1 in 10 000 to 20 000 messages of 2 bytes *(calculated)*. **V1.24 can also hang** if the bus is silent and its queue is full, and then [blocks the bus](README.md#key-findings). *[E: [AUTO](../../Boards/CD-electron-optics/V50-AUTO-V2.05/4-firmware.md#interrupts-and-the-send-queue)]* | No. A new log-in does not help. Switch HT off, then restart the microscope |
+| The same fault in AUTO V1.24 and V2.05, only while timed reports are on (`4B80`, `1E07`, stigmator wobble) | AUTO carries out functions, but repeats old, mixed or empty messages, usually for some seconds. It can also [stop the bus](#a-stuck-send-queue-blocks-the-bus). Roughly 1 in 10 000 to 20 000 messages of 2 bytes *(calculated)*. **V1.24 can also hang** if the bus is silent and its queue is full, and then [blocks the bus](README.md#key-findings). *[E: [AUTO](../../Boards/CD-electron-optics/V50-AUTO-V2.05/4-firmware.md#interrupts-and-the-send-queue)]* | Usually by itself within seconds. If not: key to START |
 | HT board queues two reports at once (rare) | One wrong message `nn 02`, sometimes one of 131 bytes. [Details](3-messages.md#wrong-messages-from-the-ht-board) | By itself |
 | Message damaged for one board | One `F9`, then the message again, at once or a round later | By itself |
 | Message damaged for all, sent by FIS V1.32 or AUTO V1.24 | Garbage instead of `F9`, the message again at once | By itself |
@@ -194,11 +194,11 @@ All boards with this bus program keep their messages in a ring: one length byte,
 | Length byte it finds | What happens |
 |---|---|
 | 01 to FD | A wrong message of that length, then it reads on. Usually it finds its place again, but **it can also repeat wrong messages without end.** The bus then runs on, slower. HT OFF mostly still works, but not always |
-| **FE** | **The bus stops for good, and HT OFF from the PC does not work,** in EOS, AUTO, HT, EVAC, LV and the ACU. The board sends `F1 FE` and the same 254 bytes again and again, without a pause, and never gives up the line. Its byte counter has 8 bits. After 256 bytes it is back at 0, just when the checksum is due, so the program starts the message again |
+| **FE** | **The bus stops for good, and HT OFF from the PC does not work,** in EOS, AUTO, HT, EVAC, LV and the ACU. The board sends `F1 FE` and the same 254 bytes again and again, without a pause, and never gives up the line. Its byte counter has 8 bits. After 256 bytes it is back at 0, just when the checksum is due, so the program starts the message again. **AUTO V1.24 (terminus) does this at FD too,** because it sends one more byte in each message |
 | 00 | An empty message, `F1 00 00`. The bus stumbles for a few seconds at most, then the board reads on |
 | **FF** | **An empty message, `F1 00`, for ever.** The program adds 2 to the length, FF becomes 1, and the reading position never moves |
 
-*[F: EOS 153C–1598, HT 1160–11E6, AUTO isr_serial_tx, EVAC 82BA–8340, LV 10D6–1132, ACU 1188–11E4: the same order of checks in all; E: the byte was put in by hand. With FE, each of them in turn sent `F1 FE` every 256 bytes, and no other board sent anything]*
+*[F: EOS 153C–1598, HT 1160–11E6, AUTO isr_serial_tx, EVAC 82BA–8340, LV 10D6–1132, ACU 1188–11E4: the same order of checks in all; E: the byte was put in by hand. With FE, each of them in turn sent `F1 FE` every 256 bytes, and no other board sent anything. AUTO V1.24, tried among Filipe's boards: HT OFF failed in 6 of 6 tries with FF, FE and FD, and worked in 4 of 4 with FC and 00: `stuck_queue.py auto124`]*
 
 **This is the same in EOS, AUTO, HT, EVAC, LV and the ACU.** With FF put into the ring of each of them, 12 tries in all, HT OFF from the PC never worked within 20 s, once it did after 23 s. *[E: `stuck_queue.py length`]* In 8 more tries with the HT board it came through after 3 to 15 s in 3, and not within 25 s in 5. Losing HT READY then switched HT off at once. *[E: [HT board](../../Boards/BJ-high-voltage/HT-V1.21/listings/stuck-queue.txt)]* So trying HT OFF does no harm, but do not wait for it.
 
@@ -225,7 +225,15 @@ HT OFF also failed in 17 cases that were not stuck at FF or FE: 9 with V1.34 at 
 | V1.18, in the answer to the version request | 8 of 5000 |
 | V1.18, filament setting, no FF sent before | 0 of 3000 |
 
-The break itself is estimated at about 1 in 7000 filament settings. A LaB6 filament was not tried. AUTO and the ACU were not searched for a natural way here.
+The break itself is estimated at about 1 in 7000 filament settings. A LaB6 filament was not tried. The ACU was not searched for a natural way.
+
+**AUTO can get stuck at FF or FE by itself, but only in Scan 1.** *[E, C, run by the AUTO work: [V2.05](../../Boards/CD-electron-optics/V50-AUTO-V2.05/4-firmware.md#a-broken-queue-can-stop-the-bus-and-with-it-ht-off-from-the-pc), [V1.24](../../Boards/CD-electron-optics/V50-AUTO-V1.24/4-firmware.md#a-broken-queue-can-stop-the-bus-and-with-it-ht-off-from-the-pc)]*
+
+- After `4B80` (Scan 1) a timer stores a report `66cc bb00` every 0.7 s. If it hits while the main program stores a message of 2 bytes or the version answer `EF21`, the ring breaks. In View and Scan 2 to 4 no such report runs. `1E07` and the wobble were not searched.
+- `bb` is the brightness of the exposure marker. One or two steps too low is FF or FE. What a real picture gives is not known.
+- **With bb = FF or FE** 0 to 57 % of the broken queues got stuck after an automatic function, depending on the message that was hit, and about 90 % after a version request. **With cc and bb from 00 to 08** it was 0.2 % or less. The moment of the report was set by hand.
+- Calculated, rough: about 1 in 7,000 to 11,000 automatic functions in Scan 1, if the reports contain FF or FE.
+- **To avoid it, run the automatic functions in View or Scan 2 to 4.**
 
 **The LV board can get stuck at FF by itself too, in both versions.** Here the program was not changed at all, only the moment of the command was varied around real pressure reports. The FF mostly comes from its own message `7108 FFFF`, pressure going down. FE never came up. *[E, run by the LV work: [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#a-broken-send-queue-can-stop-the-whole-bus), [results](../../Boards/FP-low-vacuum/test-results.txt)]*
 

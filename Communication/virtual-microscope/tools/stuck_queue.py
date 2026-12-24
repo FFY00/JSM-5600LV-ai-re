@@ -3,9 +3,11 @@
 
 usage: stuck_queue.py --sw FOLDER length             FOLDER as for sessions.py
        stuck_queue.py --sw FOLDER evac
+       stuck_queue.py --sw FOLDER auto124
        stuck_queue.py --sw FOLDER break [FROM TO]    numbers of the random cases, default 0 100
   length  puts a message with length byte FF, FE, FD or 00 into the queue of each board (EOS, HT, AUTO, EVAC, LV, ACU), then tries HT OFF
   evac    the same for EVAC only, with many length bytes and three invented contents of the rest of its queue
+  auto124 the same for AUTO V1.24, put among the other boards of Filipe's set in place of V2.05
   break   the image is moved with the joystick, stopped and moved again. Then the queue of EOS is broken as its timer would do it,
           when it interrupts the main program that is storing a reply. Only this one moment is made by hand, the rest is what the programs do
 STUCK = the reading position did not move for 20 to 30 s."""
@@ -47,6 +49,16 @@ def length(s, b, val, wait):
     return '%-4s length byte %02X: %-8s %s' % (b, val, 'STUCK' if get(rd) == a != get(wr) else 'moved on', ht_off(s)) + wire
 
 
+def auto124(s, val, wait):
+    """The program of AUTO V1.24 in place of V2.05. It sends an extra 00 after F1."""
+    s.run(wait); mu = s.a.m.mu; get, put = lambda a: mu.mem_read(a, 1)[0], lambda a, v: mu.mem_write(a, bytes([v])); ring, rd, wr = 0x5900, 0x59A3, 0x58FE; a = get(rd)
+    for i in range(128): put(ring + i, val if i == a else (2, 0x99, 0x99)[(i - a - 1) % 3])
+    put(wr, (a + 4) % 128); s.run(30); stuck = get(rd) == a != get(wr)
+    o = [(x if x >= 0 else -x - 1, w) for t, x, w in s.w.tap.out if x is not None and t > s.w.now - 6]; b = [x for x, _ in o]; k = [i for i in range(len(o) - 2) if b[i:i + 3] == [0xF1, 0, val]]
+    only = {n for _, w in o for n in w} == {s.w['AUTO'].name}
+    return 'AUTO V1.24 length byte %02X: %-8s %s. In the last 6 s F1 00 %02X %d times, distances in bytes: %s. %s' % (val, 'STUCK' if stuck else 'moved on', ht_off(s), val, len(k), '/'.join(map(str, sorted({y - x for x, y in zip(k, k[1:])}))) or '-', 'Only AUTO sends' if only else 'Other boards send too')
+
+
 FILL = (2, 0x63, 4), (2, 0x42, 4), (3, 0x84, 1, 0)
 def evac(s, val, fill, wait):
     """With the first contents HT OFF comes after 1 s, with the others after 30 s."""
@@ -75,11 +87,14 @@ def broken(s, k):
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('--sw', required=True); p.add_argument('test', choices=('length', 'evac', 'break')); p.add_argument('cases', nargs='*', type=int, default=(0, 100)); A = p.parse_args()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('--sw', required=True); p.add_argument('test', choices=('length', 'evac', 'auto124', 'break')); p.add_argument('cases', nargs='*', type=int, default=(0, 100)); A = p.parse_args()
     S.SW = A.sw; vscope.cobus.TMP = tempfile.mkdtemp(prefix='vscope_'); n = max(1, (os.cpu_count() or 2) * 3 // 4)
+    if A.test == 'auto124': vscope.cobus.auto205 = vscope.cobus.auto.image
     s = S.scope(**({'boards': vscope.FFY + ('ACU108',)} if A.test == 'length' else {})); S.beam(s)
     if A.test == 'length':
         for r in parallel([(length, (s, b, v, x)) for b in ('EOS', 'HT', 'AUTO', 'EVAC', 'LV', 'ACU') for v in (0xFF, 0xFE, 0xFD, 0) for x in (.1, .137)], n): print(r, flush=True)
+    elif A.test == 'auto124':
+        for r in parallel([(auto124, (s, v, x)) for v in (0xFF, 0xFE, 0xFD, 0xFC, 0) for x in (.1, .137)], n): print(r, flush=True)
     elif A.test == 'evac':
         for r in parallel([(evac, (s, v, f, x)) for v in (4, 0xF, 0x10, 0x20, 0x23, 0x42, 0x63, 0x65, 0x71, 0x84, 0x99, 0xBA, 0xEF, 0xFE, 0xFF) for f in range(3) for x in (.1, .137)], n): print(r, flush=True)
     else:

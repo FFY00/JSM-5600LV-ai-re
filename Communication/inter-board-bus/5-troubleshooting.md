@@ -193,7 +193,7 @@ All boards with this bus program keep their messages in a ring: one length byte,
 
 | Length byte it finds | What happens |
 |---|---|
-| 01 to FE | A wrong message of that length, then it reads on. Usually it finds its place again. HT OFF still works |
+| 01 to FE | A wrong message of that length, then it reads on. Usually it finds its place again. HT OFF mostly still works, but not always |
 | 00 | An empty message, `F1 00 00`. The bus stumbles for a few seconds at most, then the board reads on |
 | **FF** | **An empty message, `F1 00`, for ever.** The program adds 2 to the length, FF becomes 1, and the reading position never moves |
 
@@ -201,7 +201,7 @@ All boards with this bus program keep their messages in a ring: one length byte,
 
 **This is the same in EOS, AUTO, HT, EVAC, LV and the ACU.** With FF put into the ring of each of them, 12 tries in all, HT OFF from the PC never worked within 20 s, once it did after 23 s. *[E: `stuck_queue.py length`]*
 
-**Can it happen by itself?** The byte FF must be in the ring, for example from EOS `3DFF` (end of an image shift) or `8CFF`. Then the ring must break at the wrong moment. In the simulation the joystick was stopped and moved again, and the ring of EOS was broken then, by hand, 66 times. It found its place again in 59 cases, went on with wrong messages in 5, and **was stuck at FF in 2. Only in these 2 did HT OFF fail.** With the image moving without a stop: 128 breaks, never stuck. *[E: `stuck_queue.py break`]* The break itself is already rare, [about 3 in 32,000 commands](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults) during an image shift, so nobody may ever see this. The other boards were not searched for a natural way.
+**Can it happen by itself?** The byte FF must be in the ring, for example from EOS `3DFF` (end of an image shift) or `8CFF`. Then the ring must break at the wrong moment. In the simulation the joystick was stopped and moved again, and the ring of EOS was broken then, by hand, 189 times in two runs. It found its place again in 175 cases. It went on with wrong messages in 11, and **HT OFF failed in 2 of these. It was stuck at FF in 3, and HT OFF failed in all 3.** With the image moving without a stop: 128 breaks, never stuck. *[E: `stuck_queue.py break`, [results](../virtual-microscope/listings/stuck_queue.txt)]* The break itself is already rare, [about 3 in 32,000 commands](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults) during an image shift, so nobody may ever see this. The other boards were not searched for a natural way.
 
 ## FIS restarts while HT is on
 

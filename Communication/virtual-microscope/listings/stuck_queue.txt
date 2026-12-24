@@ -30,3 +30,11 @@ ACU  length byte 00: moved on HT off after 0.1 s
    5  goes on with wrong messages, HT OFF works
    2  STUCK at length byte FF, HT OFF FAILS
  331  no room in the queue, not tried
+
+# The same with stuck_queue.py break 0 400 (second run, HT OFF waited 25 s)
+   1  STUCK at length byte FF, HT OFF FAILS
+   2  goes on with wrong messages, HT OFF FAILS
+   4  goes on with wrong messages, HT OFF works
+ 277  no room in the queue, not tried
+ 115  recovered within 11 s
+   1  recovered within 31 s, HT OFF works

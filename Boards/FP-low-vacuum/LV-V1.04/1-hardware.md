@@ -74,7 +74,7 @@ Left to right: LD1, then test points TP6, AG1, TP1, TP2, TP3, TP4, TP5, then tri
 | Point | Signal | Expected |
 |---|---|---|
 | **TP3** | Gauge after zero offset. **Rises with pressure** | 0.44 V at 30 Pa, 1.00 V at 100 Pa *[C, F: 3ADE]* |
-| TP4 | Gauge signal as received | **0 V = no gauge signal, 1.5 to 1.9 V = good vacuum.** TP3 plus 1.5 to 1.9 V. Above 4.125 V the board says "vented" *[C]* |
+| TP4 | Gauge signal as received | **0 V = no gauge signal, about 0.9 to 1.1 V = good vacuum, 4.4 to 5.4 V = air**, if PI4 is the [Diavac PSG-1](../../../Research/low-vacuum.md#the-chamber-gauge-pi4-is-very-likely-a-diavac-psg-1) we expect. 1.5 to 1.9 V = about 7 Pa. TP3 plus 1.5 to 1.9 V. Above 4.125 V the board says "vented" *[C, I]* |
 | **TP2** | Needle position | About 0.25 V at position 0, 4.66 V at 255 *[C]* |
 | TP1 | Upper position limit, set by VR2 | 3.5 to 5.4 V possible *[C]* |
 | TP6 | Position potentiometer, buffered | 0.47 to 0.55 V at position 0, 4.0 to 9.4 V at 255. It depends on VR1 and VR5 *[C]* |

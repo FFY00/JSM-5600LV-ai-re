@@ -36,9 +36,9 @@ Find the symptom, measure what the third column says, then follow the last colum
 | LD1 on, TP2 under 0.15 V | Position signal lost | FP1 pin 5 to pin 3, then TP6 | +10 V. TP6 at least 0.47 V | U12 (+10 V). Potentiometer or FP1 wires: with the power off, 10 kΩ between FP1 pins 3 and 5 |
 | LD1 on, TP2 above TP1 | Upper limit too low, or needle really too far open | TP1 | 4.7 to 5.0 V | VR2 |
 | LD1 flashes, 7109 0000 without 7109 0001 before it | TP1 is set inside the working range. **The firmware then reconnects at once and goes on, so the upper cut-off no longer protects** *[E: `trip_in_range`]* | TP1 | As above | VR2 |
-| Needle does not follow | Jam, motor, relay or amplifier | TP2 against the reported position, then U9 pin 47 while it should move | TP2 = 0.25 V + 0.0173 V × position. Pin 47: 2.5 V at rest, clearly off 2.5 V while driving | Pin 47 stays at 2.5 V: U1, U15. Pin 47 moves but TP2 does not: R51, R34, motor, needle |
+| Needle does not follow | Jam, motor, relay or amplifier | TP2 against the reported position, then U9 pin 47 while it should move | TP2 = 0.25 V + 0.0173 V × position. Pin 47: 2.5 V at rest, clearly off 2.5 V while driving | Pin 47 stays at 2.5 V: U1, U15. Pin 47 moves but TP2 does not: R51, R34, motor, needle, or a [fuse in the motor wire](../../../Research/low-vacuum.md#the-needle-valve-seen-on-a-jsm-6060lv), if your cable has one |
 | TP2 wrong, but steady | Scaling | TP5 and TP6 | TP5 = −0.0346 V × position. TP6 at position 0: 0.47 to 0.55 V | TP6 wrong: potentiometer. TP6 right, TP5 wrong: VR1, VR5 and their amplifier |
-| Display stays at 7 Pa, needle opens | No gauge signal | **TP4** | Good vacuum: 1.5 to 1.9 V. **0 V means a dead gauge or cable** | +12 V at FP3 pin 5, cable F-37, gauge PI4 |
+| Display stays at 7 Pa, needle opens | No gauge signal | **TP4** | Good vacuum: about 0.9 to 1.1 V. **0 V means a dead gauge or cable** | +12 V at FP3 pin 5, cable F-37, gauge PI4 |
 | Display wrong, TP3 agrees with it | Gauge or its trimmers | TP4 minus TP3 | 1.5 to 1.9 V, always the same | VR4 (zero), VR3 (load), gauge PI4 |
 | Display wrong, TP3 does not agree | A/D side | U9 pin 43, U9 pin 42 | 3 × TP3. 5.0 V | U17, reference U12 and U13, U9 |
 | Display frozen, buttons ignored, it worked a moment ago | **One bad gauge reading can suspend the board for good,** [see below](#display-frozen-and-the-buttons-do-nothing) | TP4 while you move the gauge cable | Steady, under 4.1 V | FP3, cable F-37, gauge PI4, +12 V |
@@ -53,7 +53,7 @@ Find the symptom, measure what the third column says, then follow the last colum
 
 The tests are in [test-results.txt](../test-results.txt) and in the scenarios of each version.
 
-**Check the gauge without low vacuum:** in HV mode with good vacuum, TP4 should be 1.5 to 1.9 V and TP3 about 0 V. With no gauge signal TP4 is 0 V and TP3 is −1.5 to −1.9 V. The display is 7 Pa in both cases. *[C]*
+**Check the gauge without low vacuum:** in HV mode with good vacuum, TP4 should be about 0.9 to 1.1 V and TP3 about −0.5 to −1.1 V. With no gauge signal TP4 is 0 V and TP3 is −1.5 to −1.9 V. The display is 7 Pa in both cases. This assumes that PI4 is a [Diavac PSG-1](../../../Research/low-vacuum.md#the-chamber-gauge-pi4-is-very-likely-a-diavac-psg-1). *[C, I]*
 
 ## By symptom
 

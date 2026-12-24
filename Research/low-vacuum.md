@@ -13,7 +13,9 @@ reference: [LV board V1.07](../Boards/FP-low-vacuum/LV-V1.07/), [LV board V1.04]
 | The needle motor's driver limits its own current at **about 0.14 to 0.17 A** | A jammed needle warms U15, but **R34 stays cool**. 0.5 to 0.7 V across R34 means a stalled motor |
 | The needle's position sensor is a ten-turn potentiometer with a **weak end stop, about 0.35 N·m** | One more reason never to power the board with plug FP1 off |
 | The +10 V reference chip needs at least 12 V and is fed from +12 V | A slightly low +12 V shifts every pressure and position reading |
-| **JEOL's own manual of a later relative calls the chamber gauge a Pirani gauge**, and packs a screwdriver "for Pirani" | PI4 is almost surely a Pirani gauge too, and adjusting it is normal service. Its type is still open |
+| **The chamber gauge PI4 is very likely a [Diavac PSG-1](#the-chamber-gauge-pi4-is-very-likely-a-diavac-psg-1)**, a Pirani gauge with 4 to 20 mA output | It can be bought. Good vacuum should give about 1 V at TP4, not 1.5 to 1.9 V |
+| The needle valve unit of a JSM-6060LV has [a fuse in its motor wire](#the-needle-valve-seen-on-a-jsm-6060lv) | Look for one before suspecting the motor or the board |
+| JEOL's manual of a later relative packs a screwdriver "for Pirani" | Adjusting the gauge is normal service |
 | JEOL lists the orifice as a part to clean "when the astigmatism increases" | Clean the orifice before suspecting the stigmator electronics |
 | JEOL's drawing of the JSM-5610LV shows the same LV system as ours | Confirms how sheet 57 was read |
 
@@ -155,7 +157,7 @@ Capacitors, the solid-state relay, H3Y-2, HE2 replacements and the power supplie
 | Part | Source | What matters here |
 |---|---|---|
 | U15 TA7272P, motor driver | [Toshiba, 2001](https://www.rcscomponents.kiev.ua/datasheets/toshiba_ta7272p.pdf) | ±18 V at most, 1.2 A peak. Loses about 3 V. The resistor between pins 8 and 9 sets the current limit |
-| Potentiometer on VV6, 22HP10 10 kΩ | [Sakae 22HP](https://www.althensensors.com/uploads/products/datasheets/22hp-multi-turn-potentiometer-en.pdf) | Ten turns, wirewound. End stop holds about 0.35 N·m. A version with slip clutch exists |
+| Potentiometer on VV6, 22HP10 10 kΩ | [Sakae 22HP](https://www.althensensors.com/uploads/products/datasheets/22hp-multi-turn-potentiometer-en.pdf) | Ten turns, wirewound. End stop holds about 0.35 N·m. A version with slip clutch exists, [to order only](#the-needle-valve-seen-on-a-jsm-6060lv) |
 | Comparators LM2901 | [Texas Instruments](https://www.ti.com/lit/gpn/lm2901) | Inputs valid up to supply minus 2 V, so +10 V here. TP1, TP2 and TP4 stay below |
 | +10 V reference REF01 | Search text of Analog Devices' pages only, the data sheet did not load | Input 12 V or more. Older versions 13 V |
 | Relays TQ2-5V | [Panasonic](https://industry.panasonic.com/global/en/products/control/relay/signal/number/atq209) | Coil 178 Ω |
@@ -183,11 +185,56 @@ This is the pump a [restored 5600LV](vacuum.md) carries. Read the plate on Filip
 - Oil SMR-100, 800 mL. Change every 3,000 hours or 6 months, and when it is reddish brown, dark or cloudy. A body of 70 to 80 °C is normal.
 - **After long storage with an open inlet the vanes take up water and the pump can seize.** Our advice: check that it turns freely before the first start.
 
+## The chamber gauge PI4 is very likely a Diavac PSG-1
+
+Two sellers offered a **Diavac PSG-1** Pirani gauge, one [from a JSM-5800LV](https://www.ebay.com/itm/407259561884), one [from a JSM-5900LV](https://www.ebay.com/itm/276765788638) with a label "MP-5900LV" on it. Everything we can compare fits our PI4:
+
+| | PSG-1 | Our PI4 |
+|---|---|---|
+| Plug | 9-pin D-sub | 9-pin plug F-37 *[S: 57]* |
+| Pins 1 and 6 | Power and its return | +12 V and 0 V *[S: 57, 60]* |
+| Pins 2 and 7 | Output and its return | Signal and 0 V *[S: 57, 60]* |
+| Pins 3 and 8 | Status: reports a broken filament | **Not connected** *[S: 57]* |
+| Supply | 12 to 15 V or 24 V, 150 mA | +12 V |
+| Output | **4 to 20 mA** into at most 400 Ω | Load 220 to 270 Ω, set by VR3 *[S: 60; C]* |
+
+Pins from the label on the gauge, the rest from [Diavac's page of 2007](http://web.archive.org/web/20070703185457/http://www.diavac.co.jp:80/english/products/keisokuki/pirani/index.html). **No source names the JSM-5600LV, so read the label on yours.** *[I]*
+
+**How to recognise it:** a grey cylinder, 63 mm across and 120 mm long, with "PSG-1" and the pin list printed on the end. Two small holes in the side, marked HV and ATM, are its own adjustments.
+
+**What follows from it:**
+
+- **Good vacuum should give about 0.9 to 1.1 V at TP4**, which is 4 mA. **Air should give 4.4 to 5.4 V**, which is 20 mA. *[C]* The board's limit for "vented", 4.125 V, lies well below that.
+- Our older figure for good vacuum, 1.5 to 1.9 V, is really the level at about 7 Pa, where TP3 is 0 V. Below that TP3 goes negative and the board sees nothing. **This is why the display stops at 7 Pa.** The gauge itself reads down to about 0.5 Pa.
+- The table in the ROM agrees. The usual curve of a Pirani gauge fits it best if TP3 is 0.2 to 0.4 V **below** zero in good vacuum, and clearly worse if it is 0 V. *[F: 3E44; C]* That is a little less than the 0.45 V or more that 4 mA would give, so measure it.
+- **The board cannot tell a broken filament**, because pins 3 and 8 are not connected.
+- **The sensor can be replaced without the electronics**, says Diavac. A dealer [still lists the PSG-1](https://k-presto.com/products/vacuum/02indicator/01.php), in Japanese.
+- Shops give other figures, such as "0 to 10 Torr". They do not agree with the maker.
+
+Not found: the curve of current against pressure.
+
+## The needle valve, seen on a JSM-6060LV
+
+A seller offered the [whole needle valve unit](https://www.ebay.com/itm/157722571211) of a JSM-6060LV. Its label says **VV6**, and the plug and all five wire colours are those of our cable W5. *[S: 57]*
+
+| Part | What the photos show |
+|---|---|
+| Motor | Tsukasa TG-01**H**-RU-181, 12 V. By [the maker's table](https://www.tsukasa-d.co.jp/dcms_media/other/tg-01.pdf) 43 turns per minute at a rated 59 mN·m |
+| Potentiometer | Sakae 22HP, 10 kΩ. The end of the type number cannot be read, so the slip clutch stays open |
+| Drive | White plastic gears, held by small set screws. One gear drives the potentiometer, one the valve |
+| Valve | Body with Swagelok fittings, a hose on the side |
+| Cable | **A glass fuse in the red motor wire.** Our drawing shows none |
+
+- **If the needle motor is dead, look for this fuse first.** Its value cannot be read. *[I: our machine may differ]*
+- **Loose set screws or a worn gear** would let the motor turn without the needle or the potentiometer. *[I]*
+- **The slip clutch can be tested by hand.** Sakae makes it only to order, and it [slips at 20 to 60 mN·m](https://sakae-tsushin.co.jp/eng_page/pdf/pot/e_22HPM.pdf). The plain end stop holds about 350 mN·m. With the gear off, a shaft that turns on past the end with little force has the clutch.
+- The same seller had the [valves VV2 and VV4](https://www.ebay.com/itm/157723931832) on their pipe piece. The one marked VV4 is a CKD valve, model beginning with AG3, three ports, 24 V DC, 1.5 mm orifice, thread Rc 1/4.
+
+An [LV board of a JSM-5900](https://www.ebay.com/itm/114044471296) carries firmware **V1.05**, a version we do not have.
+
 ## Still open
 
-The type of gauge PI4, the maker of trap FT1, the solenoid SDC841, and the slip clutch. See [searches without a result](not-found.md).
-
-By calculation PI4 delivers about 6 to 8 mA in good vacuum, so it looks like a gauge with a current output. *(inferred)*
+The curve of gauge PI4, the maker of trap FT1, and whether the slip clutch is fitted. See [searches without a result](not-found.md). For the solenoid SDC841 see [high voltage](high-voltage.md).
 
 [Five "JEOL Pirani gauges"](https://www.ebay.com/itm/157722590153) were for sale on 2026-12-24, 350 US dollars each. The seller names no microscope and no type. They are bare tubes with a small round plug, **so they are not our PI4**, which has a 9-pin plug. Whether they match PI1 on the column is not known: compare the photos with the real gauge before thinking of buying.
 
@@ -196,7 +243,8 @@ By calculation PI4 delivers about 6 to 8 mA in good vacuum, so it looks like a g
 With DuckDuckGo, Bing, Google, Qwant, Seznam, Naver, Arquivo.pt, the Internet Archive and GitHub, in English, Japanese, Chinese, German, French, Russian, Czech and Korean.
 
 - **New:** the JEOL diagram of 2002, the JSM-6510LV manual, two guides for the JSM-5600LV itself, and the papers and the rebuild listed under [other owners](owners-and-repairs.md#other-reports-from-the-web).
-- **Still nothing** on the type of PI4, the trap, SDC841, the slip clutch, or a repair of the needle valve.
+- **Third round, by exact part number and by parts for sale:** the gauge PSG-1 and the needle valve unit above. The fourth and fifth round, in English, Japanese, German, French, Russian and Chinese, found nothing more. eBay, Google, Naver, Mojeek and the plain page of DuckDuckGo began to refuse us, so these two rounds rest mainly on Bing and one more search service.
+- **Still nothing** on the trap, on SDC841 by its number, on the slip clutch, or on a repair of the needle valve.
 - **Seen, not read:** an article of 2000 on commissioning a JSM-5600LV, 《酒钢科技》 2000 no. 2, pages 35 to 37 ([entry](https://wenku.baidu.com/view/d1526fcbf51fb7360b4c2e3f5727a5e9856a2782.html)). It covers performance, adjustment and use. The full text costs money. A library may have it.
 - JEOL patents found: [US 6,686,590](https://patents.google.com/patent/US6686590B2/en) on a bias voltage at the specimen, 10 to 300 Pa. Nothing on controlling the needle valve.
 
@@ -245,3 +293,9 @@ Kept on Genesis in `downloads/low-vacuum/`, not in the repository. Those of the 
 | `round2/jeol-lvsem-2002-fig1.gif` | `fffcce6c97dda88249b85f2053cb829be2d4d4bd2284c801fc27848090391f3f` | Its diagram |
 | `round2/jsm-6490la-brochure.txt` | `a3be2802423cc590d3185b22368c118c1e0e1ca450c781a83c55908235ad3763` | Text of the JSM-6490LV brochure |
 | `round2/6060lv-steps.txt` | `a19d5331264bde0b82200328407c45e28e13311e4131f3ef67bf9ea4d12a67b8` | Text of the JSM-6060LV steps |
+| `diavac/pirani-en-2007.html` | `e0b8733c866c0559db327c138a5192632a9ab4eb6947a279abb65d7884810361` | Diavac, English page of 2007, link above |
+| `diavac/pirani-2003.html` | `a94f88f14668522ca7c8ce91548de20c2d33d19c0a149b7f5fc27e80a7ca24d6` | Diavac, Japanese page of 2003, Internet Archive |
+| `diavac/PSG-1.pdf` | `b1adb80ffba01f9854f1e94f7f20cb8f4fa4964afd4b1b1c5cfd1442473caa7c` | Diavac, dimensions of the PSG-1, Internet Archive |
+| `diavac/tg-01.pdf` | `4954d2c02b8b15c3d9905f8b66928fe20bcf496bf77a19f3657422c573523e61` | Tsukasa, motors TG-01, link above |
+| `round3/sakae-22hp.pdf` | `4ba02862d4aea790e695a4d0ce73da138716f9b34a86cf654ed4065da9e39259` | Sakae 22HP, other copy, link above |
+| `round3/sakae-22hpm.pdf` | `859bef148c9d3872516b16d5e22e3a2d72890073dba880e4182dcb81e7602499` | Sakae 22HPM, link above |

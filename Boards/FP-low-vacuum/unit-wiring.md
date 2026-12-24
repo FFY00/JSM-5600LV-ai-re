@@ -19,7 +19,7 @@ The parts of the LV system outside the FP board: the second rotary pump, the val
 | FT1 | Foreline trap with a 60 W heater | FH12 2, 1 through RY3, and timer S2 |
 | RP2 | Second rotary pump | Relay RY2 in the box |
 | PI2 | Gauge | |
-| PI4 | Gauge of the LV chamber pressure | FP3 |
+| PI4 | Gauge of the LV chamber pressure, very likely a [Diavac PSG-1](../../Research/low-vacuum.md#the-chamber-gauge-pi4-is-very-likely-a-diavac-psg-1) *[I]* | FP3 |
 | RT1 | Reservoir tank | |
 | SL1 | Solenoid at the oil tank, "10 kV ON/OFF" | FH12 5/6 |
 

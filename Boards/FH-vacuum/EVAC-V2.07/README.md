@@ -63,7 +63,7 @@ If it still stops, note the time from LD3 on and which LEDs were lit.
 
 ## Getting a V2.07 chip from a seller
 
-At least two shops list a PP02151-6 board whose photo shows a **socketed** U16 marked V2.07 ([offers](../../../Research/parts-and-drawings.md#boards-of-one-jsm-5600lv)). Because U16 is in a socket, the chip can be lifted out and read without desoldering. The board number alone does **not** prove the version — a PP02151-6 can carry V2.01 or V2.07 — so the U16 label has to be confirmed on the actual board.
+Several shops list a PP02151-6 board whose photo shows a **socketed** U16 marked V2.07, the cheapest about US$165 ([offers](../../../Research/parts-and-drawings.md#boards-of-one-jsm-5600lv)). Because U16 is in a socket, the chip can be lifted out and read without desoldering. The board number alone does **not** prove the version — a PP02151-6 can carry V2.01 or V2.07 — so the U16 label has to be confirmed on the actual board.
 
 ### A question to send a seller
 
@@ -98,6 +98,7 @@ python3 -B tools/check_dump.py THEIR_READ.bin
 | `BAD: A10 ... UPPER half ... can be the missing half` | Also valuable: it completes Filipe's read ([join the halves](#when-a-good-dump-arrives-step-by-step)) |
 | `BAD: A10 ... lower half` | The **same** fault as Filipe's chip — adds nothing on its own |
 | `BAD: data bits always 0/1`, `shorter than 48 KB`, or `start is ... not ... 015e` | A bad read or wrong settings — ask for another read |
+| whole **64-byte stretches read as zeros** (even if no stuck line is flagged) | A **read-locked** chip: Hitachi [APPS/011](../../../Research/h8-338.md#why-filipes-v207-dump-lost-24-blocks--and-why-it-cant-simply-be-re-read) lets each 64-byte piece be locked to read as zeros. None of this project's chips is locked, so avoid such a board |
 
 The `version record` line is the proof of version: it must say **V2.07**. A board whose U16 reads cleanly as any other version is the wrong chip for this recovery.
 

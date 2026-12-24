@@ -15,6 +15,7 @@ reference: [LV board V1.07](../Boards/FP-low-vacuum/LV-V1.07/), [LV board V1.04]
 | The +10 V reference chip needs at least 12 V and is fed from +12 V | A slightly low +12 V shifts every pressure and position reading |
 | **The chamber gauge PI4 is very likely a [Diavac PSG-1](#the-chamber-gauge-pi4-is-very-likely-a-diavac-psg-1)**, a Pirani gauge with 4 to 20 mA output | It can be bought. Good vacuum should give about 1 V at TP4, not 1.5 to 1.9 V |
 | The needle valve unit of a JSM-6060LV has [a fuse in its motor wire](#the-needle-valve-seen-on-a-jsm-6060lv) | Look for one before suspecting the motor or the board |
+| The 400 µm orifice disc is **JEOL part 780129989**, by [JEOL's list for the JSM-6460 to 6610](https://www.jeol.co.jp/s3/catalog/FS/holder_jsm6610_j_02.pdf) (Japanese). The list does not name the JSM-5600 | A bare disc of 2 mm. JEOL draws it 0.02 mm thick, [a seller](https://www.ebay.com/itm/157411068309) wrote 0.1 mm. Measure your disc before ordering |
 | JEOL's manual of a later relative packs a screwdriver "for Pirani" | Adjusting the gauge is normal service |
 | JEOL lists the orifice as a part to clean "when the astigmatism increases" | Clean the orifice before suspecting the stigmator electronics |
 | JEOL's drawing of the JSM-5610LV shows the same LV system as ours | Confirms how sheet 57 was read |
@@ -299,3 +300,4 @@ Kept on Genesis in `downloads/low-vacuum/`, not in the repository. Those of the 
 | `diavac/tg-01.pdf` | `4954d2c02b8b15c3d9905f8b66928fe20bcf496bf77a19f3657422c573523e61` | Tsukasa, motors TG-01, link above |
 | `round3/sakae-22hp.pdf` | `4ba02862d4aea790e695a4d0ce73da138716f9b34a86cf654ed4065da9e39259` | Sakae 22HP, other copy, link above |
 | `round3/sakae-22hpm.pdf` | `859bef148c9d3872516b16d5e22e3a2d72890073dba880e4182dcb81e7602499` | Sakae 22HPM, link above |
+| `round3/holder_jsm6610_j_02.pdf` | `d6ebb18064db82923efffada4f730e16c175e21a7e82f8ed3486a2caa15a9600` | JEOL parts list, link above |

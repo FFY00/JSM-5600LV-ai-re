@@ -169,11 +169,11 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 | FIS restarts | `20` ten times (3 times if AUTO V1.24 says it), then only `FA` for about 5 s, then a normal start | By itself |
 | FIS dead or unplugged | Only `FA`, never `FB` | No |
 | **EOS program hangs.** The image was being moved (joystick) 2 s after the focus wobbler was switched off, or during a kV change or lens reset with the wobbler on | Looks like a missing EOS: `FA FB 21 21 FB 22` every 33 ms with V3.14, `FA FB 22` every 23 ms with V1.32. LD1 on CD stays lit. **HT OFF from the PC does not work.** Seen in 10 of 20 tries with the wobbler switched off in JEOL's program while the joystick was held *[E: [`eos_hangs`](../virtual-microscope/listings/eos_hangs.txt), [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults)]* | **No.** [Key to START](#ht-is-on-and-the-pc-cannot-switch-it-off). **To avoid it: wobbler off, wait 3 s, only then move the image** |
-| **A board is stuck at a length byte `FF` or `FE`** (very rare, follows from the next rows) | With `FF` that board sends an empty message, `F1 00`, at every turn. All boards lose their place, log in again after 1 to 3 s, and so on for ever. **HT OFF from the PC does not work.** [Details](#a-stuck-send-queue-blocks-the-bus) | **No.** Key to START |
+| **A board is stuck at a length byte `FF` or `FE`** (very rare, follows from the next rows) | With `FE` that board sends without a pause, `F1 FE` every 256 bytes. With `FF` it sends an empty message, `F1 00`, at every turn. All boards lose their place, log in again after 1 to 3 s, and so on for ever. **HT OFF from the PC does not work.** [Details](#a-stuck-send-queue-blocks-the-bus) | **No.** Key to START |
 | AUTO program hangs | One message and `F9`, over and over. Every 15 ms with V1.32, every round with V3.14 | No. Reset the CD board |
 | LV program hangs | The same as for AUTO: it blocks all boards *[E: LV V1.07]* | No. Press S1 on the FP board |
 | A report from a timer falls into a reply that is just being stored, in EOS or LV (rare) | EOS: the same old or meaningless messages at every turn of `22`, with no question before them. LV: pieces of old messages at the turn of `31`. *[E: [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults), [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#a-pressure-report-can-break-the-send-queue)]* | EOS: no. HT off, then reset or restart the microscope. LV: by itself after 1 to 3 s |
-| The same fault in the HT board (V1.18 and V1.21, dangerous time below 0.1 ms) | HT reports are missing or wrong. **`4002` can be lost, so the PC keeps showing HT on.** HT OFF was carried out in every case tried. *[E: [HT](../../Boards/BJ-high-voltage/HT-V1.21/4-firmware.md#can-the-send-queue-get-stuck-for-good)]* | Usually with the next commands, always by a reset |
+| The same fault in the HT board (V1.18 and V1.21, dangerous time below 0.1 ms) | HT reports are missing or wrong. **`4002` can be lost, so the PC keeps showing HT on.** HT OFF was carried out in most cases, but not if the board is [stuck at FF or FE](#a-stuck-send-queue-blocks-the-bus), which was found in V1.18 only. *[E: [HT](../../Boards/BJ-high-voltage/HT-V1.21/4-firmware.md#can-the-send-queue-get-stuck-for-good)]* | Usually with the next commands, always by a reset |
 | The same fault in EVAC, only during a VENT or a switch of the LV mode | EVAC reports are wrong, the valves carry on. V2.01: the path is confirmed, but it never happened in about 580 000 timer interrupts. V2.07: expected to be the same *[I]*. *[[EVAC](../../Boards/FH-vacuum/EVAC-V2.01/listings/send-queue-race.txt)]* | By a reset |
 | The same fault in the ACU, with its 4-byte and 8-byte messages | The ACU still carries out commands, but its own reports no longer arrive. **This includes the vent lock, so EVAC may allow or refuse venting wrongly.** *[E: [ACU](../../Boards/AT-accessories/ACU-V1.08/4-firmware.md)]* | Mostly only by a reset |
 | The same fault in AUTO V1.24 and V2.05, only while timed reports are on (`4B80`, `1E07`, stigmator wobble) | AUTO carries out functions, but repeats old, mixed or empty messages. Roughly 1 in 10 000 to 20 000 messages of 2 bytes *(calculated)*. **V1.24 can also hang** if the bus is silent and its queue is full, and then [blocks the bus](README.md#key-findings). *[E: [AUTO](../../Boards/CD-electron-optics/V50-AUTO-V2.05/4-firmware.md#interrupts-and-the-send-queue)]* | No. A new log-in does not help. Switch HT off, then restart the microscope |
@@ -194,24 +194,35 @@ All boards with this bus program keep their messages in a ring: one length byte,
 | Length byte it finds | What happens |
 |---|---|
 | 01 to FD | A wrong message of that length, then it reads on. Usually it finds its place again, but **it can also repeat wrong messages without end.** The bus then runs on, slower. HT OFF mostly still works, but not always |
-| **FE** | **The bus stops for good, and HT OFF from the PC does not work,** in EOS, AUTO, HT, EVAC, LV and the ACU. Why was not traced |
+| **FE** | **The bus stops for good, and HT OFF from the PC does not work,** in EOS, AUTO, HT, EVAC, LV and the ACU. The board sends `F1 FE` and the same 254 bytes again and again, without a pause, and never gives up the line. Its byte counter has 8 bits. After 256 bytes it is back at 0, just when the checksum is due, so the program starts the message again |
 | 00 | An empty message, `F1 00 00`. The bus stumbles for a few seconds at most, then the board reads on |
 | **FF** | **An empty message, `F1 00`, for ever.** The program adds 2 to the length, FF becomes 1, and the reading position never moves |
 
-*[F: EOS 154E–1598, AUTO isr_serial_tx, EVAC 82CC; E: the byte was put in by hand]*
+*[F: EOS 153C–1598, HT 1160–11E6, AUTO isr_serial_tx, EVAC 82BA–8340, LV 10D6–1132, ACU 1188–11E4: the same order of checks in all; E: the byte was put in by hand. With FE, each of them in turn sent `F1 FE` every 256 bytes, and no other board sent anything]*
 
 **This is the same in EOS, AUTO, HT, EVAC, LV and the ACU.** With FF put into the ring of each of them, 12 tries in all, HT OFF from the PC never worked within 20 s, once it did after 23 s. *[E: `stuck_queue.py length`]* In 8 more tries with the HT board it came through after 3 to 15 s in 3, and not within 25 s in 5. Losing HT READY then switched HT off at once. *[E: [HT board](../../Boards/BJ-high-voltage/HT-V1.21/listings/stuck-queue.txt)]* So trying HT OFF does no harm, but do not wait for it.
 
-**Can it happen by itself?** The byte FF must be in the ring, for example from EOS `3DFF` (end of an image shift) or `8CFF`. Then the ring must break at the wrong moment. In the simulation the joystick was stopped and moved again, and the ring of EOS was broken then, by hand, 189 times in two runs. It found its place again in 175 cases. It went on with wrong messages in 11, and **HT OFF failed in 2 of these. It was stuck at FF in 3, and HT OFF failed in all 3.** With the image moving without a stop: 128 breaks, never stuck. *[E: `stuck_queue.py break`, [results](../virtual-microscope/listings/stuck_queue.txt)]* The break itself is already rare, [about 3 in 32,000 commands](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults) during an image shift, so nobody may ever see this.
+**Can it happen by itself?** The byte FF or FE must be in the ring, for example from EOS `3DFF` (end of an image shift) or `8CFF`. Then the ring must break at the wrong moment. In the simulation the joystick was stopped and moved again, and the ring of EOS was broken then, by hand, 189 times in two runs. It found its place again in 175 cases. It went on with wrong messages in 11, and **HT OFF failed in 2 of these. It was stuck at FF in 3, and HT OFF failed in all 3.** With the image moving without a stop: 128 breaks, never stuck. *[E: `stuck_queue.py break`, [results](../virtual-microscope/listings/stuck_queue.txt)]* The break itself is already rare, [about 3 in 32,000 commands](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults) during an image shift, so nobody may ever see this.
+
+**It is more likely when one axis of the image shift rests at a value ending in FE or FF,** because every shift report then carries that byte. The break was again made by hand. *[E: [`eos_queue_break.py`](../../Boards/CD-electron-optics/EOS-V1.34/tools/eos_queue_break.py), run by the EOS work]*
+
+| Resting value | V1.34 (Filipe) | V1.23 (terminus) | HT OFF when stuck |
+|---|---|---|---|
+| 07FE | Stuck at FE in 12 of 38 | 22 of 43 | Failed in all 34 |
+| 07FF | Stuck at FF in 3 of 38 | 15 of 43 | Failed in all 18 |
+| 0810 | Never at FE | Never at FE, at FF twice | Failed in both |
+
+HT OFF also failed in 17 cases that were not stuck at FF or FE: 9 with V1.34 at 07FF, where the reading position stood still on another byte (cause not found), and 8 with wrong messages (5 V1.34, 3 V1.23).
 
 **The HT board was searched in the same way,** with only the moment of the break set by hand. *[E: [`ht_stuck.py`](../../Boards/BJ-high-voltage/HT-V1.21/tools/ht_stuck.py), [results](../../Boards/BJ-high-voltage/HT-V1.21/listings/stuck-queue.txt)]*
 
-| Version | Stuck at FF |
+| Version | Stuck at FF or FE |
 |---|---|
-| V1.21 (Filipe) | **0 of 10,000 breaks** |
+| V1.21 (Filipe) | **0 of 12,500 breaks** |
 | V1.18 (terminus), after an earlier `61FF` | 167 of 1500 |
 | V1.18, after a filament setting of 255 | 6 of 1500 |
-| V1.18, in the answer to the version request | 8 of 4000 |
+| V1.18, after a filament setting of 254 | 2 of 1500, both at FE |
+| V1.18, in the answer to the version request | 8 of 5000 |
 | V1.18, filament setting, no FF sent before | 0 of 3000 |
 
 The break itself is estimated at about 1 in 7000 filament settings. A LaB6 filament was not tried. AUTO, LV and the ACU were not searched for a natural way here.

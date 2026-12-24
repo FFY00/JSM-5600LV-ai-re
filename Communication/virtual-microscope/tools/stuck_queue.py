@@ -42,7 +42,9 @@ def length(s, b, val, wait):
     a = get(rd)
     for i in range(n): put(ring + i, val if i == a else (2, 0x99, 0x99)[(i - a - 1) % 3])
     put(wr, (a + 4) % n); s.run(30)
-    return '%-4s length byte %02X: %-8s %s' % (b, val, 'STUCK' if get(rd) == a != get(wr) else 'moved on', ht_off(s))
+    o = [(x if x >= 0 else -x - 1, w) for t, x, w in s.w.tap.out if x is not None and t > s.w.now - 6]; k = [i for i in range(len(o) - 1) if o[i][0] == 0xF1 and o[i + 1][0] == val]
+    wire = '. In the last 6 s F1 %02X %d times, every %s bytes, senders: %s' % (val, len(k), '/'.join(map(str, sorted({y - x for x, y in zip(k, k[1:])}))), ', '.join(sorted({n for _, w in o for n in w}))) if val == 0xFE else ''
+    return '%-4s length byte %02X: %-8s %s' % (b, val, 'STUCK' if get(rd) == a != get(wr) else 'moved on', ht_off(s)) + wire
 
 
 FILL = (2, 0x63, 4), (2, 0x42, 4), (3, 0x84, 1, 0)

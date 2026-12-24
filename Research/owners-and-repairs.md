@@ -1,6 +1,6 @@
 # Other owners and their repairs
 
-What owners of a JSM-5600, or of a close relative, reported on the web: faults, causes and cures. Read on 2026-12-23.
+What owners of a JSM-5600, or of a close relative, reported on the web: faults, causes and cures. Read on 2026-12-23 and 24.
 
 **Most useful for this microscope:**
 
@@ -8,7 +8,8 @@ What owners of a JSM-5600, or of a close relative, reported on the web: faults, 
 2. **A JSM-5600LV that stayed in EVAC for an hour had a few dust fibres on the O-ring of the chamber.** Clean that ring before anything is taken apart. [Details](#it-never-becomes-ready)
 3. **On a healthy one, PRE EVAC and EVAC took 2 minutes each.**
 4. **Real values for the two vacuum set points exist,** from a JSM-5800LV: TP1 2.754, TP2 1.584. [Details](#set-points-tp1-and-tp2)
-5. **HT READY can come before the vacuum is good.** One owner waits for a better vacuum on an extra gauge before heating the filament.
+5. **The endless EVAC, the lost water and the burnt heater are all reported on a JSM-5610LV,** the closest relative, with causes and cures. [Five faults](#five-faults-of-a-jsm-5610lv), [heater and 10 kV](#a-burnt-heater-and-a-lost-10-kv-jsm-5610)
+6. **HT READY can come before the vacuum is good.** One owner waits for a better vacuum on an extra gauge before heating the filament.
 
 ## Where this comes from
 
@@ -34,6 +35,14 @@ These are **first-hand reports**, unless "advice" is written. Advice comes from 
 
 About the last row: that the hose to the rotary pump loses its vacuum after switching off is **normal here**. V8 opens without current and [lets air into that hose](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md). It proves no leak. *[S; I]*
 
+**More from a [Chinese instrument forum](https://bbs.instrument.com.cn/topic/709497),** first-hand unless "advice":
+
+| Date | Machine | What it says |
+|---|---|---|
+| [January 2007](https://bbs.instrument.com.cn/topic/709497) | 5600LV | Does not pump down. A second owner of the same model: stays in EVAC for half an hour. Advice, in this order: see at which step it stops, look for leaks, clean and grease the O-rings of **gun and chamber**, and only then adjust the set point. Another user: never adjust it. No end told |
+| [October 2009](https://bbs.instrument.com.cn/topic/2154775) | 5610LV | At the morning start the chamber vents by itself and the PC shows "EVACUATION FAILURE". **The owner of a 5600LV has this often** and cleans both O-rings, their grooves and the door with alcohol. Other advice: a leaking EDS detector window, a wet sample. No end told |
+| [September 2009](https://bbs.instrument.com.cn/topic/2089194) | 5600LV | An owner after eight years: when pumping takes longer, they open the front panel and adjust "a current" there. Perhaps the same trimmer *[I]*. Column cleaned every two years |
+
 ### Set points TP1 and TP2
 
 JEOL's service report for the JSM-5800LV gave "TP1 set to 2.754, TP2 set to 1.584", as quoted by its owner ([31 Jan 2008](http://www.microscopylistserver.com/cgi-bin/ReadPrintEmailHTML.pl?filename=MicroscopyArchive08.txt)). No unit was given. Volts fit.
@@ -44,6 +53,20 @@ JEOL's service report for the JSM-5800LV gave "TP1 set to 2.754, TP2 set to 1.58
 | TP2, SET-L | 1.584 | 1.60 to 2.66 V |
 
 TP1 lies inside our range. TP2 lies 0.016 V below it, which resistor tolerance can explain. So the board of the 5800LV very probably works the same way. *[I]* **These are values to compare with, not values to set:** each gauge differs, and turning a set point hides a leak. Write down [your own TP1, TP2 and TP3](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) first.
+
+### Five faults of a JSM-5610LV
+
+From the [2007 paper](https://www.docin.com/p-512465088.html) of the university that also wrote [the one of 2008](software.md#5-a-jsm-5610lv-that-freezes-with-ht-on). Machine bought in November 2001. *[relative, first-hand]*
+
+| Fault | Cause and cure in the paper | Compared with our pages |
+|---|---|---|
+| **EVAC lamp blinks without end, no high vacuum** | First clean the chamber O-ring with alcohol. In their case: behind the front panel, green LEDs at the lower right of a board. The one that belongs to trimmer **VR1** was dark. They turned VR1 a little **clockwise** until it lit. After a restart EVAC stopped blinking within 2 minutes | **Fits our FH board exactly:** VR1 sets SET-H, and [LED PL1 shows it](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#never-reaches-ht-ready). The paper does not name the board *[I]* |
+| **EVAC and VENT lamps blink together, both rotary pumps stop** | Cooling water: low level, dirt in the hose, or its supply not switched on. After refilling, normal again | Fault 01, and [what a water failure really does](cooling-water.md) |
+| Screen suddenly black | Contrast and brightness. Then the load current: none means a burnt filament, some means bad alignment. Then a spot size that is too small | Good order for a first check |
+| Blurred at high magnification | Filament off centre, dirty column or aperture, spot size too large, working distance too long | |
+| Vertical stripes. Gone by themselves after a month | They suspect the cable of the EDS detector and a bright lamp close by. **They are not sure** | Move cables and lamps before opening anything |
+
+**⚠ Before turning VR1:** write down TP1 and TP3, mark the position, and rule out a leak. Turning it until PL1 lights makes the machine accept a **worse vacuum**, and that wears the filament. It is the same cure as the [JEOL engineer's](#set-points-tp1-and-tp2), who set a voltage and did not go by the lamp.
 
 ### Filaments burning out after a new PC
 
@@ -78,8 +101,25 @@ From the same paper. *[relative, first-hand]*
 - 600 W at 100 V is **6 A and 16.7 Ω** when hot. *[C]* The two agree. Cold it can read less. Nearly open, or a low value to earth, means a broken heater.
 - **Fuse F2:** the drawing says 8 A, the manual 10 A. 6 A fits the [lower value](../Boards/AA-power-supply/1-distribution.md#fuses-in-the-unit) well. The heater alone gives no reason to fit 10 A.
 - The 6400 part has nearly the same size and the same power, but **needs 200 V. At 100 V it gives only a quarter of the heat,** and the pump would not get hot. *[C]*
-- A Chinese forum report on a JSM-5610 tells of a home-made heater. [See below](#other-reports-from-the-web).
+- A home-made heater on a JSM-5610 did not work. [See below](#a-burnt-heater-and-a-lost-10-kv-jsm-5610).
 - So close the water about 15 minutes after switching off, as [the manual says](../Documents/manuals.md#starting-and-stopping). Do not let it run overnight.
+
+### A burnt heater and a lost 10 kV, JSM-5610
+
+[Forum thread](https://bbs.instrument.com.cn/topic/2041198), 4 to 31 August 2009, 19 posts. *[relative, first-hand]*
+
+1. The breaker tripped at the key. The diffusion pump heater had burnt.
+2. A heater made in the house was fitted. The PC showed "DP TEMPERATURE LOW", later "DP HEATER FAULT", although the heater felt hot.
+3. The picture was only snow. New filaments gave 23 to 25 µA, and 65 to 75 µA was usual there.
+4. **JEOL's engineer found a broken plastic rod on the lid of the oil tank below the gun. The 10 kV did not arrive.** It had probably been cracked before and gave way during the heater repair. With a new part the picture was back.
+
+A second owner in the same thread had "DP HEATER FAULT" two weeks after a new, original heater. **A new thermostat cured it.** The model is not named. That fits [TH2](parts-and-drawings.md#thermostat-th2-and-the-bias-motors): if it does not open when hot, EVAC never sees a hot pump and reports [fault 03](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md). A third owner had a burnt terminal at the heater and only renewed that.
+
+**For us:** *[I]*
+
+- "DP HEATER FAULT" with a hot pump: check the thermostat before buying a heater.
+- Snow with a normal load current: look for the detector's [10 kV](../Boards/BJ-high-voltage/circuits.md), which comes out of the tank. **Mains plug out, and discharge first.** Do not lean on the tank when working at the pump.
+- One reply says the heater is a PTC type, with almost no resistance when cold. Others doubt it. The [plate and the 16 Ω](#diffusion-pump-heater) speak against it.
 
 ### DP TEMPERATURE LOW a few minutes after a cold start
 
@@ -192,13 +232,21 @@ A 5600LV column, gun, sample chamber and detector that work with supplies made b
 
 | Source | Machine | What it says | Reliability |
 |---|---|---|---|
-| [Chinese instrument forum](https://bbs.instrument.com.cn/topic/2041198) | 5610 | Breaker tripped at switch-on because the DP heater had burnt. After a home-made heater was fitted: "DP HEATER FAULT", noisy picture, load current 23 to 25 µA where 65 to 75 µA was usual. A reply claims that the heater is a PTC type | Search result text only, the site refuses automatic reading. The PTC claim is **not supported** by the plate marking above |
-| [Paper on faults of a JSM-5600LV](https://faculty.dlut.edu.cn/2001011058/zh_CN/lwcg/740402/content/147026.htm), Dalian University of Technology, 2013 | **5600LV** | Upkeep and common faults. 实验室科学 vol. 16 no. 4, pages 180 to 182 | Abstract only. **The best paper still to get,** for example through a library |
+| [Chinese instrument forum](https://bbs.instrument.com.cn/topic/2041198), August 2009 | 5610 | Burnt pump heater, home-made spare, noisy picture. [The whole story](#a-burnt-heater-and-a-lost-10-kv-jsm-5610) | First-hand, now read in full |
+| [Paper on faults of a JSM-5600LV](https://faculty.dlut.edu.cn/2001011058/zh_CN/lwcg/740402/content/147026.htm), Dalian University of Technology, 2013 | **5600LV** | Upkeep and common faults. 实验室科学 vol. 16 no. 4, pages 180 to 182 | Abstract, and [the first page](https://max.book118.com/html/2017/0701/119513617.shtm). The rest needs an account. **The best paper still to get,** for example through a library |
 | [Paper on faults of a JSM-6360](https://m.anytesting.com/news/1950050.html), 2024, full text on a news site ([journal page](https://www.mat-test.com/cn/article/id/1020deca-cf5f-41d7-89cd-a41ed31aa5b2)) | 6360 | [Filaments that burn out at once](#filaments-burning-out-after-a-new-pc), [stuck X motor](#stuck-x-motor-on-a-jsm-6360), [dead pump heater](#diffusion-pump-heater), loose circlip on the Z drive | First-hand, read |
 | [Paper on daily care and faults of a **JSM-5610LV**](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/Daily-Maintenance-and-Familiar-Faults-Clearance-of-JSM-5610LV.pdf), 2008, 分析测试技术与仪器, vol. 14 no. 2, pages 125 to 126 | 5610LV | Five faults, [listed here](software.md#5-a-jsm-5610lv-that-freezes-with-ht-on). Upkeep: room at 15 to 25 °C and below 50 % humidity, pump down every 5 to 7 days when idle | First-hand, read |
-| Paper on general faults of a **JSM-5610LV**, 2007, 仪器仪表用户, vol. 14 no. 3, page 146 ([entry](https://www.doc88.com/p-3671240531663.html)) | 5610LV | **EVAC lamp blinks without end, no high vacuum.** Cure: with a small screwdriver they turned trimmer **VR1** on a board inside the console until a lamp on the board came on, as far as the text can be read. After a restart EVAC stopped blinking within 2 minutes. **Fits our FH board:** VR1 sets SET-H and LED PL1 shows it, see [never reaches HT READY](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#never-reaches-ht-ready). The board is not named in what we saw *[I]*. ⚠ Turning VR1 also accepts a **worse vacuum**. Look for a leak first, and write down TP1 before touching it | Search result text only, badly scanned. The site asks for proof that you are human. Same cure as the [JEOL engineer's](#set-points-tp1-and-tp2) |
+| [Paper on general faults of a **JSM-5610LV**](https://www.docin.com/p-512465088.html), 2007, 仪器仪表用户, vol. 14 no. 3, page 145 | 5610LV | Five faults. [Listed here](#five-faults-of-a-jsm-5610lv) | First-hand, now read in full as scanned pages |
 | [Rebuild of a scrapped **JSM-5610LV**](https://www.kechuang.org/t/91360), Chinese hobby forum, July 2025 to early 2026 | 5610LV | The electronics are replaced by own boards, the diffusion pump by a turbo pump. Lens supplies rebuilt as plain current sources. The author says they worked out the largest scan current and could not understand the backscatter amplifier. No figures given | First-hand, read. **Someone with the same boards** |
 | [Paper on a JSM-35C](https://www.sciengine.com/parse/pdf/1006-3757/6588159671824AE192238811224B6C1E.pdf), 2003 | 35C, much older | Stopped 30 minutes after each start. A broken contact in the thermostat of the diffusion pump. Also a slipping pump belt, and a dead transistor in the photomultiplier supply | First-hand, read |
+
+**Pages that need a person or an account.** Open them yourself, they look useful:
+
+| Page | What the search result shows |
+|---|---|
+| [Teardown of a JSM-5600LV electron gun](https://www.mydigit.cn/thread-179890-1-1.html), July 2020, in Chinese | Photos, only for members. The same author has it on [Toutiao](https://www.toutiao.com/article/6851500365972832771/), also behind a login |
+| [Full paper of 2013 on a JSM-5600LV](https://www.doc88.com/p-3595374556767.html) | Asks for proof that you are human |
+| Reddit: [information about the JSM-5600LV](https://www.reddit.com/r/electronmicroscopy/comments/15cenf8/information_about_jeol_jsm5600lv/), [JSM-5800LV repair](https://www.reddit.com/r/electronmicroscope/comments/159dj76/jeol_jsm5800lv_repair_help_needed/) | Titles only |
 
 ## Machines for sale
 

@@ -49,7 +49,7 @@ F4 (3 A) and F8 (5 A) are the same in both.
 
 ### If the cooling water fails
 
-> **⚠ Do not rely on the microscope switching itself off.** The manual says so in one place, but its own instructions and the drawings disagree. Nobody has tested it. **Switch it off yourself:** close the program, shut down the PC, MAIN POWER key to OFF. *[3-5]*
+> **⚠ Do not rely on the microscope switching itself off.** The manual says so in one place, but its own instructions and the drawings disagree. Nobody has tested it on this model. **Switch it off yourself:** close the program, shut down the PC, MAIN POWER key to OFF. *[3-5]*
 
 | Source | What it says |
 |---|---|
@@ -61,7 +61,7 @@ F4 (3 A) and F8 (5 A) are the same in both.
 
 **Most likely only the vacuum system stops,** and the safety page uses "main power" loosely. *[inferred]* The drawings also show **no flow switch**, only a thermostat, so the stop comes when the water circuit gets warm and not when the flow stops. *[S: 43]*
 
-**Other machines agree with that.** On a JSM-6060 the vacuum system locked at once when the water sensor was unplugged, and the PC stayed on to show the message. Only JEOL's much older machines switched off completely. [Sources, and a test that would settle it](../Research/cooling-water.md)
+**Other machines agree with that.** On a JSM-5610LV, the successor, lost water stopped both rotary pumps and made both lamps blink. On a JSM-6060 the vacuum system locked at once when the water sensor was unplugged, and the PC stayed on to show the message. JEOL's manual of the next model, the JSM-6360, has the same sentence on its safety pages, but its error list says that only the supply of the evacuation system is cut. Only JEOL's much older machines switched off completely. [Sources, and a test that would settle it](../Research/cooling-water.md)
 
 After a water failure let the water run for 5 minutes before starting again. *[3-5]*
 

@@ -1,12 +1,13 @@
 # JEOL's own documents on the web
 
-What JEOL published about the JSM-5600 and its relatives, and what can be read freely. Read on 2026-12-23.
+What JEOL published about the JSM-5600 and its relatives, and what can be read freely. Read on 2026-12-23 and 24.
 
 **Short answer**
 
 - **No service, installation or parts manual of the JSM-5600 is openly available.** Our two instruction manuals and the drawings remain the best sources.
 - **JEOL's brochure of the JSM-5600LV (November 1997) is in the Internet Archive,** and so are its product pages from Japan, the USA and Europe. They agree with our manual almost everywhere. [The differences](#jeols-brochure-and-pages-against-our-manual)
 - The Kumamoto University manual for a JSM-5600 agrees with our two manuals and adds small practical points.
+- **JEOL's complete instruction manual of a later relative, the JSM-6510, is open.** It has fault tables, service intervals and load currents. [What helps us](#jeols-manual-of-the-jsm-6510)
 - A newer JEOL brochure asks for the same mains, water and earth as ours.
 
 ## JSM-5600 and 5610
@@ -21,6 +22,8 @@ What JEOL published about the JSM-5600 and its relatives, and what can be read f
 | [Operating manual](https://www2.kanazawa-it.ac.jp/eco/jsm5610.pdf) and [filament change](https://www2.kanazawa-it.ac.jp/eco/filament.pdf) of a JSM-5610, 5 and 7 scanned pages with photos, in Japanese | Laboratory at Kanazawa Institute of Technology, 2012, scanned in 2024 | [Details below](#the-kanazawa-manual-jsm-5610) | First-hand. Successor, nearly the same machine and program |
 | Japanese product page of 2001, and Analytical News 41 to 67 | JEOL | [Details on the parts page](parts-and-drawings.md). In March 2001 JEOL gave the **5600LV 4.5 nm** in low vacuum. No article about the 5600 in any issue | JEOL document |
 | [Filament change tool](https://www.jeol.co.jp/products/supplies/32_filament_exchangetool.html), part 781186714, and [cap remover](https://www.jeol.co.jp/products/supplies/35_wehnelt_tool.html), part 783119682 | JEOL, read 2026 | Both name the 5600. **Cap and filament are the same from the T series and 5000 series up to the IT500** | JEOL document. So filaments for new small JEOL SEMs should fit *[I]* |
+| [Operating procedures](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/Procedures-For-Operation-Of-The-Jeol-5600LV-SEM-guide-UNKNOWN-2001-10.pdf) for a **JSM-5600LV**, author unknown, October 2001 | A laboratory that leaves it on all the time | Program ready after 1 to 1½ minutes. Venting takes about 30 s. Hold the door shut while pressing EVAC. Z at 20 mm or more before opening. HT off before moving the backscatter detector, which needs at least 8 mm. [Low vacuum part](low-vacuum.md) | First-hand. **This very model** |
+| [Changes to a JEOL 5600 for EBSD](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/), Montpellier, 2008 | University | Ports and sizes of the chamber. [Details](accessories-and-detectors.md) | First-hand. Same chamber |
 | "Circuit Diagrams" for the 5500, 5510, 5600 and 5610 | JEOL, printed book | Only [a photo in an advert](parts-and-drawings.md#photos-in-sale-listings) | It exists. No scan found |
 
 ### JEOL's brochure and pages against our manual
@@ -85,10 +88,29 @@ What it adds to our manuals:
 | [JSM-5510](http://web.archive.org/web/20031227/http://www.jeol.co.jp/english/products/product/jsm-5510/index.htm) and [5510LV](http://web.archive.org/web/20031227014217/http://www.jeol.co.jp:80/english/products/product/jsm-lv-series/jsm-5510lv/index.htm), JEOL, 2003 | 3.5 nm, 4.5 nm in low vacuum. Gun aligned by hand. 1 diffusion pump, 1 or 2 rotary pumps. Low vacuum 1 to 270 Pa | The small sister. **2 rotary pumps for LV** is our arrangement too |
 | [JSM-5910/5910LV](http://web.archive.org/web/20020110055232/http://www.jeol.co.jp:80/hi-performance/sem/jsm5900.html), JEOL, 2002, in Japanese | 3.0 nm, 0.3 to 30 kV in 55 steps, samples to 203 mm, stage 125 × 100 mm | The large sister |
 | [Press release JSM-6360 and 6460](http://web.archive.org/web/2002/http://www.jeol.co.jp/english/newsroom/jsm-6460_6360releasee2.pdf), JEOL, 2002-04-05 | New chamber with 8 ports instead of 5, lowest magnification ×5 instead of ×18, 3.0 nm | From here on the chamber differs. Be careful with parts of a 6360 |
+| [**Instruction manual JSM-6360/6360LV**](https://www.microscopia.ufmg.br/wp-content/uploads/JEOL-60-series.pdf), JEOL, 2003, 156 scanned pages | **Which part of the machine a message switches off:** COOLING WATER FAILURE and RP STOPPED cut the supply of the vacuum system only. DP TEMPERATURE LOW becomes DP HEATER FAULT after about 15 minutes. Same service intervals as the [6510](#jeols-manual-of-the-jsm-6510), and a new foreline trap cartridge every 2 to 3 years. After a burnt pump heater let the water run 30 minutes before touching the pump | The closest complete JEOL manual to ours. [Cooling water](cooling-water.md), [automatic functions](automatic-functions.md) |
 | [Brochure JSM-6490](https://documents.uow.edu.au/content/groups/public/@web/@aiim/documents/doc/uow154696.pdf), JEOL | 100 V, 3.0 kVA. Water 2 l/min, 0.05 to 0.2 MPa, 20 ± 5 °C. Earth 100 Ω or less. Stray field 0.3 µT. Vacuum diagram | **The same values as [our manual](../Documents/manuals.md#speed-and-limits)** |
 | [Manual JSM-T220A/T330A](https://wiki.fa-fo.de/_media/equipment:jeol-t330a:jsm-t220a-t330a-scanning-microscope-maintenance-instructions_ocr.pdf), JEOL, 90 pages | Upkeep, faults, how to change the diffusion pump heater (6.9), fuse 8 A for the diffusion pump | Older, but **the only JEOL maintenance manual found openly.** The 8 A agree with [our drawing for F2](../Boards/AA-power-supply/1-distribution.md#fuses-in-the-unit) |
 | [User manual JSM-7100F](https://infrabooking.aalto.fi/kokvar/tilakuvat/aaltoinfra/190704111718_sem_user_manual.pdf), Aalto University | What to do after a water failure | [Cooling water](cooling-water.md) |
 | [Shutdown advice for microscopes](https://www.jeol.co.jp/service_support/m_services/m-svc_stop/m-svcstop_sem.html), JEOL, in Japanese | [Below](#jeols-advice-for-stopping-in-an-emergency) | General, no model named |
+
+### JEOL's manual of the JSM-6510
+
+[Instruction manual](https://clara.nz/docs/hardware/Jeol/JSM-6510LV/JSM-65102E_instruction_manual.pdf), JEOL, January 2009, 297 pages. The same family ten years later: tungsten gun, one diffusion pump, two rotary pumps, same water and mains. **Use it as advice, not as data for our machine.** Its part on low vacuum is on [another page](low-vacuum.md#jeols-manual-of-the-jsm-6510lv).
+
+| Subject | What it says | For us |
+|---|---|---|
+| Fault tables, 4-143 to 4-147 | EVAC and VENT blink together when a rotary pump does not start or stops. Cause: its thermal protector or its fuse | Same meaning of the lamps |
+| Rotary pump | A reset button on the pump. Room at 15 to 25 °C. **Do not touch a pump that has stopped: hot** | [We have that button too](../Documents/manuals.md) |
+| Messages, 4-152 | DP TEMPERATURE LOW: wait. **After about 15 minutes** without heat it becomes DP HEATER FAULT | Ours waits [30 minutes](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md) |
+| Stage | Initialise it when the display and the real position differ. Normal limit Z 8 mm, 5 mm only for high resolution | Same limits as a good habit |
+| Service, 5-1, same in the 6360 | **Rotary pump oil every year. Diffusion pump oil every 3 to 5 years.** Anode and liner tube every 1 to 2 years. Aperture and orifice when the astigmatism grows | No reason for other intervals here *[I]* |
+
+**Load current it asks for,** page 4-130. Our manual gives [its own values](../Documents/manuals.md), and **those count.** The 6510 has another bias control.
+
+| kV | 15 to 30 | 10 | 5 | 3 | 2.5 | 2 | 1.5 | 1 |
+|---|---|---|---|---|---|---|---|---|
+| µA, about | 85 | 90 | 140 | 120 | 110 | 100 | 80 | 70 |
 
 ### JEOL's advice for stopping in an emergency
 
@@ -101,14 +123,37 @@ From JEOL's Japanese page for field emission microscopes, with one line for mach
 
 Our manual says [15 minutes](../Documents/manuals.md#starting-and-stopping). Use the longer time. JEOL's cooling unit KNO-1400G does this by itself: it runs on for about 10 minutes, says JEOL's page on it.
 
+## JEOL drawings and option manuals in the Internet Archive
+
+Found with the archive's own search, which no web engine shows. All for the JSM-T300, T220A and T330A of 1986 and 1987, so for older electronics.
+
+| Document | What it gives |
+|---|---|
+| [Circuit diagrams JSM-T330A/T220A](https://archive.org/details/jeol-t330a-t220a-scanning-microscope-circuit-diagrams), March 1987 | **The complete drawings of an older JEOL,** with power supplies and electron gun. Good to see how JEOL solved the same task before |
+| [Backscatter detector T300-BEIS2](https://archive.org/details/jeol-beis2-backscattered-electron-detector_ocr), June 1986, with circuit | **Preamplifier 0.1 V per picoampere, then up to 40 times. 0 to 30 kHz.** Working distance 8 to 48 mm. Not measured for ours, but the only JEOL figures found |
+| [Beam controller BCX](https://archive.org/details/jeol-bcx-beam-controller-for-xray-analysis_ocr), October 1986, with circuit | Beam position for X-ray analysis from outside |
+| JSM-5200 drawings | [High voltage](high-voltage.md), [parts](parts-and-drawings.md) |
+
+## An open collection of files
+
+[clara.nz](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/) has a folder for the JSM-5600LV and folders for about ten relatives. DuckDuckGo shows it first, the search tool of the first round never did. Read on 2026-12-24.
+
+| Part | Result |
+|---|---|
+| Firmware EOS V1.34, EVAC V2.07, HT V1.21, LV V1.07 | **Byte for byte the same as our dumps.** So also its EVAC V2.07 [lacks one half](../Boards/FH-vacuum/EVAC-V2.07/5-missing-half.md) |
+| Drawings, connection guide, instruction manual, software | Same names as ours. Nothing newer |
+| Papers and guides about the 5600LV | Three, in the table [above](#jsm-5600-and-5610) and with the [owners](owners-and-repairs.md) |
+| Guides for the 5800LV, 6060LV, 6360LV, 6380LV and 6390, by universities | Daily use only. The [JSM-6390 guide](https://clara.nz/docs/hardware/Jeol/) gives a load current of 30 to 60 µA |
+| JSM-35, brochure | Too old to help |
+
 ## Listed, but not readable here
 
 | Document | Why not |
 |---|---|
-| JSM-6360LV and JSM-6060LV manuals on Scribd and manualshive | Need an account, or refuse automatic reading |
+| JSM-6060LV manual on Scribd and manualshive | Needs an account, or refuses automatic reading. The [short guide](https://www.manualslib.com/manual/37014/Jeol-Jsm-6060lv.html) of 12 pages is open, for daily use only |
 | JSM-6390 user manual offered by an archive of design drawings | Only for sponsors |
 | JSM-6360LV safety manual, `microscopy.tll.org.sg` | Server does not answer. **Retry** |
-| JSM-6510LV instructions, Geneva | Link gives a web page instead of the PDF. Search text: water on, about 20 minutes to ready, water off 20 minutes after stopping |
+| JSM-6510LV instructions, Geneva. [JEOL's manual is open elsewhere](#jeols-manual-of-the-jsm-6510) | Link gives a web page instead of the PDF. Search text: water on, about 20 minutes to ready, water off 20 minutes after stopping |
 | JSM-5800LV manual, Richmond Scientific | Same |
 
 ## How long JEOL supports these machines
@@ -129,3 +174,16 @@ In `Research/downloads/jeol-documents/`, not in the repository. The sources are 
 | `jsm5610.pdf` | Kanazawa, operating manual | `8c774a7faf533de1fb9edda0b0855542bb32396f73c79a953f904929c7a47ac1` |
 | `filament.pdf` | Kanazawa, filament change | `7742edc697759f79d4e7e78b7d60a10ad5daf01e936ec46ecbca9f49c16383a8` |
 | `sc.pdf` | [Paper on a JSM-35C](owners-and-repairs.md#other-reports-from-the-web) | `6f74dcf5924e4155b1c60255b227a0b77a30eaf024d73cae0cc6e153620535cd` |
+
+From the open collection, in `Research/downloads/public-collection/`. The other files of it are listed on the [low vacuum page](low-vacuum.md).
+
+| File | Document | SHA-256 |
+|---|---|---|
+| `rel/6510.pdf` | JEOL manual JSM-6510 | `649567ebcf3c9178fb336ea84c3c48c5073b6251ea5545bb4e81f4b61fb06f92` |
+| `ext/Procedures…2001-10.pdf` | Operating procedures JSM-5600LV | `787f409aacc304e63b98cd6748a49ef9afdc27e9caa75bc24ad2227a9b5a0e11` |
+| `rel/6010.pdf` | Guide JSM-6010 | `e33c28d08cf98af38c38145aae16a70f6965df78c7e6a9dce58dbac52c46a679` |
+| `rel/35.pdf` | Brochure JSM-35 | `c282f22ed7f76573bc886dfa6d7f3e2271ca16bfb4b9094c3a27f5d2fba23972` |
+| `fw/EOS…V1.34` | EOS firmware | `f35023dab4149647f786485d7dce7fdadc2a3e90dbf3fbeac7b61f1be35c798d` |
+| `fw/EVAC…V2.07` | EVAC firmware | `d07649dfee13bd909d0ac8a87d76b9cd82df533f85b24bbb983d7bc69f25b3a8` |
+| `fw/HT…V1.21` | HT firmware | `341923500ce22293749c1af7fa403d4432698883e05fc538273355386e126cbb` |
+| `fw/LV…V1.07` | LV firmware | `2686e673adc6b4f181cef83cb043a70b509304f1122ded5cde91f4e00bbc4c6c` |

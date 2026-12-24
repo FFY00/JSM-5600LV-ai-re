@@ -56,27 +56,32 @@ If a source settles something, correct the board page too and link the source th
 
 ## Search engines and archives
 
-Tested on 2026-12-24 from Filipe's network. **No engine is enough alone.** The first two days used only one built-in search tool, plus the Internet Archive and direct links. DuckDuckGo and Bing then showed on the first page a [whole folder about this model](owners-and-repairs.md) that the built-in tool had never shown.
+Tested on 2026-12-24 from Filipe's network. **No engine is enough alone.** The first two days used only one built-in search tool, plus the Internet Archive and direct links. DuckDuckGo and Bing then showed on the first page a [whole folder about this model](jeol-documents.md#an-open-collection-of-files) that the built-in tool had never shown.
 
 | Engine or archive | Reached how | Useful for |
 |---|---|---|
-| DuckDuckGo (`html.duckduckgo.com/html/?q=`) | Plain request | **Best first choice.** Short lists, few adverts |
-| Bing | Plain request | Similar, also finds videos and forums |
-| Google | Browser pane | Largest. Its AI summary is not a source |
+| DuckDuckGo | **Browser pane.** By plain request it blocks after one or two questions | **Best first choice.** Short lists, few adverts |
+| Bing | Browser pane. **By plain request it gives unrelated pages.** Asks for a robot check after many questions | Similar, also finds videos and forums |
+| Google | **Not now, see below** | Largest. Its AI summary is not a source |
 | Qwant | Browser pane | Mostly Bing's results |
-| Brave | Plain request, few results | Good at Reddit threads |
-| Baidu | Browser pane only | Chinese shops, forums, papers |
-| Naver, Daum | Plain request | Korean, and papers in PDF |
+| Brave | One plain request, then it refuses | Reddit threads |
+| Baidu | Browser pane only, a few questions at a time | **Chinese forums and papers. Best second choice for repair reports** |
+| docin.com, bbs.instrument.com.cn | Browser pane | **Chinese papers as scanned pages, and a microscope forum.** Both readable without an account |
+| Naver | Plain request. Robot check after many questions. Daum refuses scripts | Korean, and papers in PDF |
 | Seznam | Plain request | Czech. Weak for this topic |
+| MetaGer, Right Dao | Plain request | Weak for this topic |
 | Marginalia | Plain request | Small personal sites |
 | YouTube, Bilibili | Plain request or browser pane | Videos. Read the meters, not the captions |
 | Internet Archive: `web.archive.org/cdx/search/cdx`, and `archive.org/advancedsearch.php` | Plain request | Old pages by address, and uploaded files |
 | Arquivo.pt (`arquivo.pt/textsearch?q=`) | Plain request | **Full text search in old web pages** |
 | Common Crawl (`index.commoncrawl.org`) | Plain request | Which addresses exist on a site |
 | OpenAlex, Crossref, Europe PMC, J-STAGE, CiNii (browser pane), NDL Search, Zenodo, OSTI | Plain request | Papers, theses, Japanese reports |
+| J-PlatPat (`j-platpat.inpit.go.jp`) | Browser pane | **Best source for JEOL's patents** |
 | GitHub (`api.github.com/search`) | Plain request | Code and repositories |
 
-**Not usable here:** Yandex, Sogou, Mojeek and Ecosia ask for proof that you are human. Do not get round that. Yahoo Japan is closed to Europe. Startpage needs a permission in the app that nobody could give at the time. goo and Stract are gone. CORE, Reddit's search and Semantic Scholar refuse or limit automatic requests.
+**⚠ Do not open Google or eBay in the browser pane for now** (rule of 2026-12-24, for everybody). Both answered with a block or a robot check after too many pages. **Open every other site slowly too:** all work here shares one address.
+
+**Not usable here:** Yandex, Sogou, Mojeek and Ecosia ask for proof that you are human. Do not get round that. Yahoo Japan is closed to Europe. Startpage needs a permission in the app that nobody could give at the time. goo and Stract are gone. CORE, Reddit's search and Semantic Scholar refuse or limit automatic requests. So do Espacenet, WIPO, J-GLOBAL, FreePatentsOnline, chipfind.ru and Swisscows.
 
 Wait a second or more between requests, and stop if an engine asks for proof that you are human.
 

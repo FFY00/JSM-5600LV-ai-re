@@ -26,7 +26,7 @@ Each topic has one page. Add your row when you add a page.
 | [FIS and imaging](fis-and-imaging.md) | Real speed of the V50, SCSI speed, reading and checking U29 and U65, open image capture devices |
 | [Low vacuum](low-vacuum.md) | Using LV, JEOL's description, data sheets of board FP and the power box, pump G-100D |
 | [Lenses and scan](lens-and-scan.md) | Coil resistances from another 5600LV column, lens reset, JEOL patents on lens control, signs of a dead lens, distortion |
-| [Automatic functions](automatic-functions.md) | JEOL's patents on focus, stigmator and contrast, the height sensor, a replacement for the A/D converter MP8775 |
+| [Automatic functions](automatic-functions.md) | JEOL's patents on focus, stigmator and contrast, the height sensor, a replacement for the A/D converter MP8775, gun alignment in the JSM-6360 manual |
 | [Searches without a result](not-found.md) | What was looked for and not found, so that nobody repeats it |
 
 ## Rules for this folder

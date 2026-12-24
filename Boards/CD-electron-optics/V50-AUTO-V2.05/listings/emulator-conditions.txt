@@ -346,6 +346,20 @@ dead_sensor: Four focus runs in a row with the height sensor stuck at 00 or FF, 
     sensor FF, code 80 (x184691), 20 mm: -572  +1139  +815  +1260
     PASS  codes 42 to 71: never far beyond the focus, too low at most 4 times in 16 (weak wide search)
     PASS  below 42 and from 72 up: all but the first end far too high
+dead_converter: The A/D converter U58 (MP8775) gives one value for everything, picture and height. Does the program refuse the automatic functions?
+    converter stuck at 00: distance message 3F00
+      5201 contrast    5.5 s, 189 passes, focus error   -1.9, stigmators 800 800, answers 5D01 5204 9500 9600 9500 9600 5D00 4B01 5202
+      5301 focus       9.8 s, 258 passes, focus error -809.0, stigmators 800 800, answers 5D01 5304 9000 9500 9600 9500 9600 5D00 8900 4B01 5302
+      5401 stigmator   8.1 s, 227 passes, focus error  -48.0, stigmators 760 760, answers 5D01 5404 9500 9600 9500 9600 8A00 8B00 5D00 4B01 5402
+    converter stuck at 80: distance message 3F1B
+      5201 contrast    4.8 s, 161 passes, focus error   -1.9, stigmators 800 800, answers 5D01 5204 9500 9600 9500 9600 5D00 4B01 5202
+      5301 focus       8.5 s, 230 passes, focus error -809.0, stigmators 800 800, answers 5D01 5304 9000 9500 9600 9500 9600 5D00 8900 4B01 5302
+      5401 stigmator   7.4 s, 199 passes, focus error  -48.0, stigmators 760 760, answers 5D01 5404 9500 9600 9500 9600 8A00 8B00 5D00 4B01 5402
+    converter stuck at FF: distance message 3F00
+      5201 contrast    6.4 s, 407 passes, focus error   -1.9, stigmators 800 800, answers 5D01 5204 9500 9600 9500 9600 5D00 4B01 5202
+      5301 focus      11.7 s, 691 passes, focus error -809.0, stigmators 800 800, answers 5D01 5304 9000 9500 9600 9500 9600 5D00 8900 4B01 5302
+      5401 stigmator  10.0 s, 660 passes, focus error  -48.0, stigmators 760 760, answers 5D01 5404 9500 9600 9500 9600 8A00 8B00 5D00 4B01 5402
+    PASS  no refusal and no fault message: every function runs and ends with its xx02
 sensor_error: Second focus when the height sensor is wrong by a few mm, at three magnifications
     code 50 (x5770), 10 mm: -3 mm: -0  +3 mm: +0  +8 mm: +0  +12 mm: +0
     code 50 (x5770), 20 mm: -12 mm: -0  -8 mm: +0  -3 mm: +0  +3 mm: +0  +8 mm: -0  +12 mm: -0
@@ -459,4 +473,4 @@ faults: Faults of the scan pattern chips, the scan and the video input. Right va
     PASS  no scan: focus is wrong
     PASS  no video: contrast and brightness at their ends, stigmator off the grid
 
-53 run, all checks pass
+54 run, all checks pass

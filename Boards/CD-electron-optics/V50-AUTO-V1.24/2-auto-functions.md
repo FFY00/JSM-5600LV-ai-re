@@ -195,6 +195,8 @@ The cause is a programming fault. "No distance" is stored as −1 and should sta
 
 **To check, measure the sensor with a meter,** see the next section.
 
+**If contrast and stigmator are bad too,** the fault is not the sensor but [the A/D converter U58](3-troubleshooting.md), which reads both.
+
 ### The height sensor is a potentiometer
 
 **VR1 has three wires: 2 V on one end, ground on the other, the slider to CD12 pin 3.** *[S: sheets 18 and 22]* Its full travel corresponds to **55 mm**. Three things agree: the circuit gives 170 steps of the A/D converter for 2 V, the program's formula gives 170 steps for 55 mm, and `ADJUST.INI` holds the gain (153) that this needs. *[C; F; D]*

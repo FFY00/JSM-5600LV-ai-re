@@ -385,6 +385,18 @@ def filament_only():
     check('no kV change, no tilt or shift, condenser back', cl == 0x250 and not any(x[0] >> 8 in (0, 0x84, 0x85, 0x86, 0x87) for x in o) and abs(m.fil - 0x92) <= 4)
 
 
+def dead_converter():
+    """The A/D converter U58 (MP8775) gives one value for everything, picture and height. Does the program refuse the automatic functions?"""
+    r = []
+    for v in (0, 0x80, 0xFF):
+        m = scene(20); command(m, 0x5201); command(m, 0x5301); m.z = v; m.sp.line = lambda pts, x, v=v: bytes([v]) * (2 * len(pts)); k = len(m.sent); m.run(seconds=1)
+        print('    converter stuck at %02X: distance message %s' % (v, ' '.join('%04X' % w[0] for _, w in m.sent[k:] if w[0] >> 8 == 0x3F) or 'none'))
+        for name, cmd in (('contrast', 0x5201), ('focus', 0x5301), ('stigmator', 0x5401)):
+            eos(m, ol=round(m.sp.ol), sx=0x800, sy=0x800); s, p, o = command(m, cmd); w = heads(o); r.append(w[-1] == cmd + 1)
+            print('      %04X %-9s %5.1f s, %3d passes, focus error %+6.1f, stigmators %03X %03X, answers %s' % (cmd, name, s, p, ol(m) - m.sp.ol, m.reg[0][0xD] | (m.reg[0][0xF] & 15) << 8, m.reg[0][0xC] | (m.reg[0][0xE] & 15) << 8, ' '.join('%04X' % x for x in w)))
+    check('no refusal and no fault message: every function runs and ends with its xx02', all(r))
+
+
 def dead_sensor():
     "Four focus runs in a row with the height sensor stuck at 00 or FF, at several magnifications"
     r = {}
@@ -774,7 +786,7 @@ def chain_signals():
 
 
 ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_magnifications, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, relay_step_back, flat_picture, signals, idle,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, sensor_error, sensor_wires, dead_sensor_backscatter, bias_no_current, stigmator_chains, chain_signals, z_wrong_place, send_race, report_queue_full, faults]
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, dead_converter, sensor_error, sensor_wires, dead_sensor_backscatter, bias_no_current, stigmator_chains, chain_signals, z_wrong_place, send_race, report_queue_full, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

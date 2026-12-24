@@ -85,7 +85,8 @@ Seen on eBay on 2026-12-24, found with Bing by the board number. All are **PP021
 
 *[Labels read in the sellers' photos]*
 
-- **What the offers are good for:** a board with working soldered parts, such as the logic chips U19, U32 and U67, the SCSI chip, the memories and the picture converter. **Move all nine of Filipe's own socketed chips over:** U20, U21, U29, U33 to U36, U65 and U70. Set S1 as on Filipe's board. *[I, not tried]*
+- **What the offers are good for:** a board with working soldered parts, such as the logic chips U19, U32 and U67, the SCSI chip, the memories and the picture converter. **Move all nine of Filipe's own socketed chips over:** U20, U21, U29, U33 to U36, U65 and U70. *[I, not tried]*
+- **⚠ Set S1 to 5600 first:** 1 ON, 2 OFF, 3 to 8 ON. Board A is set to 5950 and B to 5900, C cannot be seen. *[P]* With those settings the program [looks for hardware that a 5600 does not have](../Boards/NP-image-memory/FIS-V3.14/1-hardware.md#switch-s1).
 - **⚠ U29 and U65 from these boards are not copies of Filipe's.** U29 is one letter later, and U65 has another number, so its contents are probably a different design for other models *[I]*. **Reading Filipe's own two chips is still necessary.** The strange ones are good for practice with [our reader](../Boards/NP-image-memory/U29-U65/README.md).
 - **The green wire** joins U24 pins 14 and 7. It puts the X-ray clock on NP16 pin 2 and the input EXT2. *[P; S: 50]* Filipe's board works without it, so note it and compare before use.
 - **The price is negotiable by a lot:** board A was sold for **51 USD** on 2026-09-22 and came back at 425 USD. The torn label on U33 and a sticker show that it is the same board. *[P]*

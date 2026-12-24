@@ -144,6 +144,26 @@ What it gives us:
 - **Reading the H8 chips (for h8-338):** he dumped "most chips" with a universal programmer, but the **Hitachi H8/300 in the PLCC-84 package needed an adapter** — and he used **Filipe's own open design, [github.com/FFY00/H8-300-eeprom-adapters](https://github.com/FFY00/H8-300-eeprom-adapters)**, having the boards made and soldering one up. See [h8-338.md](h8-338.md#reading-the-chip-in-practice-the-ffy00-adapter).
 - **No EVAC V2.07 dump, and no dump published at all.** No firmware version strings, no EVAC mention, no shared-files or contact link on the page. So the "prize" (a second V2.07 dump) is not here.
 
+## 6. A 1990 JSM-5200 / JSM-T-series EVAC ROM, compared
+
+**Source:** the Internet Archive item [jeol-jsm-5200-SEM](https://archive.org/details/jeol-jsm-5200-SEM) (an older JSM-5200, c. 1990). It holds the instruction manual, a ~160 MB schematic set (the schematics thread takes the drawings as a whole), and three EPROM dumps — including the **evacuation-controller ROM**. *Reliability: first-hand dumps + a JEOL manual. Fits: an older relative, not the JSM-5600 — treat every carry-over as inferred.*
+
+Downloaded for study by the schematics thread (kept out of the public repo, in the git-ignored `Research/downloads/jsm-5200/`, which also holds the manual and the schematic PDFs):
+
+| File | What | SHA-256 |
+|---|---|---|
+| `U12_EVAC_UPD27C256A_DIP28.BIN` | EVAC-controller ROM, 32 KB | `ed668c73624a253627c1a1f9f481b8335974d27c41eae1ea0ef774a169a85e2d` |
+| `U47_UNK_UPD27C256A_DIP28.BIN` | unknown board, 32 KB | `c6d81ef6669482cab5e9dec30b236bc12be6bc53764c5acc446f83f6a095230a` |
+| `UPD27C512@DIP28@U36_MainCPU.BIN` | main CPU, 64 KB | `cb30ed97a404dfa4cc1c3c1654f5b3ca2afc67c05c3d11d5fec6606dd1f14eb6` |
+
+**What the EVAC ROM is.** U12 is a μPD27C256A (32 KB external EPROM). Its header reads **"JSM-T SERIES  EVACATION SYSTEM  Ver 1.04"** and **"LOCK JSM-5200"**, so one evacuation program served JEOL's compact "JSM-T" line (the JSM-T220/T330 relatives) and the JSM-5200. The CPU is a **Z80**: the reset bytes `31 00 82` / `C3 3B 00` are `LD SP,8200h` then `JP 003Bh` (vectors at the bottom, top of ROM all `FF` — not a 68xx), and the build strings left in the image (`EVAC7.MAC`, `C -WB B:EVAC7`, `/N/E`) are a CP/M **M80/L80** Z80-assembler tool-chain. *[E: strings + reset decode of the dump]*
+
+**How it compares with the JSM-5600 EVAC.** The manual shows the same high-level machine — an **oil diffusion pump + oil rotary pump**, a **Pirani** gauge, and a **VENT → EVAC → HT READY** sequence on the LCD — i.e. the same family idea as the 5600, one generation earlier and simpler. On the schematic the evacuation valves are driven at **+24 V through ULN2003 Darlington arrays** ("2003" next to the `+24V`/`Vv` valve nets). A ULN2003 is the **same class of part** as the 5600's TD62308 / TBD62308A: a low-side Darlington sink with a built-in flyback clamp diode and **no over-current protection**.
+
+**Does it answer the two open questions?**
+- **V2.07's missing half — no.** The 5200 EVAC is a Z80 with its own instruction set and memory map; the 5600 EVAC is a 16-bit Hitachi H8/338. The binaries are not interchangeable, so none of the Z80 image can reconstruct the 5600's missing A10 blocks. Only the *concept* (states, valve sequence, Pirani thresholds, DP warm-up) carries over, and even that is an older design. *[I]*
+- **The overheated FH drivers — weak, conceptual support only.** That JEOL also drove the 5200's evacuation valves with an unprotected Darlington sink array (ULN2003) shows a cross-generation habit consistent with the 5600 overheating mechanism (§1). But it is a different chip on a different, smaller machine, so it is context, not evidence about the 5600's own chips. *[I]*
+
 ## Still to find
 - The JSM-5600's exact **diffusion-pump model** (rough pump = ULVAC G-100 family; heater 100 V 600 W; a 6060 JEOL pump used Santovac 5 — the 5600's own fluid is still unconfirmed).
 - Filipe's own machine's **TP1/TP2/TP3 and the vacuum reading at each set point**, to compare with the JSM-5800LV's TP1 2.754 / TP2 1.584 ([owners-and-repairs](owners-and-repairs.md#set-points-tp1-and-tp2)).

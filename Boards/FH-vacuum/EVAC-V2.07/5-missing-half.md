@@ -8,6 +8,8 @@
 
 Use it to plan and to read a new dump quickly, never as the program itself. Where a block is at or past V2.01's code end, it is V2.07-only (the new vent option and the locks) and cannot be reconstructed from V2.01 at all.
 
+**No other JEOL EVAC firmware can fill the gap.** The only other JEOL evacuation ROM found on the web is the older **JSM-5200 / JSM-T-series "EVACATION SYSTEM Ver 1.04"**, and it is a **Z80** program (an external 27C256), not an H8/338 — a different instruction set and memory map, so none of its bytes map onto this one. See [Research vacuum §6](../../../Research/vacuum.md#6-a-1990-jsm-5200--jsm-t-series-evac-rom-compared). A healthy **V2.07 H8/338 chip from another JSM-5600** stays the only real source.
+
 ## Where each missing block maps in V2.01
 
 The shift grows through the ROM, so a block that straddles a shift step shows a wider V2.01 range. Treat the mapping as a guide of ±a few routines, not exact.

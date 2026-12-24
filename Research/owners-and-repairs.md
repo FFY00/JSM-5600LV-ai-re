@@ -5,7 +5,7 @@ What owners of a JSM-5600, or of a close relative, reported on the web: faults, 
 **Most useful for this microscope:**
 
 1. **The diffusion pump heater is a plate of 100 V, 600 W, 10.5 cm.** That is 6 A and about 16.7 Ω *[calculated]*, so 8 A is enough for fuse F2. A JSM-6360 paper measured **16 Ω** on a good one. [Details](#diffusion-pump-heater)
-2. **A JSM-5600LV that stayed in EVAC for an hour had a few dust fibres on the O-ring of the chamber.** Clean that ring before anything is taken apart. [Details](#it-never-becomes-ready)
+2. **Dust on the rubber ring of the chamber door is the most common vacuum fault.** One laboratory had it 12 times in 14 years, another lost an hour to a few fibres. Clean that ring before anything is taken apart. [Six faults of a JSM-5600LV](#six-faults-of-a-jsm-5600lv-in-14-years), [the other case](#it-never-becomes-ready)
 3. **On a healthy one, PRE EVAC and EVAC took 2 minutes each.**
 4. **Real values for the two vacuum set points exist,** from a JSM-5800LV: TP1 2.754, TP2 1.584. [Details](#set-points-tp1-and-tp2)
 5. **A third JSM-5600LV, shown in a video of December 2026, never pumped down.** Its boards, program versions and ground wires can be seen. [Details](#a-jsm-5600lv-that-never-pumped-down)
@@ -54,6 +54,38 @@ JEOL's service report for the JSM-5800LV gave "TP1 set to 2.754, TP2 set to 1.58
 | TP2, SET-L | 1.584 | 1.60 to 2.66 V |
 
 TP1 lies inside our range. TP2 lies 0.016 V below it, which resistor tolerance can explain. So the board of the 5800LV very probably works the same way. *[I]* **These are values to compare with, not values to set:** each gauge differs, and turning a set point hides a leak. Write down [your own TP1, TP2 and TP3](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) first.
+
+### Six faults of a JSM-5600LV in 14 years
+
+**The best repair report for this model.** Paper of 2013 by the university in Dalian that has run a **JSM-5600LV** since 1999: 实验室科学 (Laboratory Science), vol. 16 no. 4, pages 180 to 182, doi 10.3969/j.issn.1672-4305.2013.04.055. [At doc88](https://www.doc88.com/p-3595374556767.html), behind a check that a person must pass. Filipe saved it, and we read all three pages in Chinese. *[first-hand]*
+
+| Fault | Cause and cure in the paper | How often | Compared with our pages |
+|---|---|---|---|
+| **1. No good vacuum for a long time.** Rotary pump runs, diffusion pump does not come into use | **Dust on the rubber ring of the chamber door.** Wipe it with lens paper and 99.7 % alcohol until the paper stays clean, then rub in a thin, even film of vacuum grease | **12 times** | Same as [the dust fibres of 2017](#it-never-becomes-ready). In our firmware a leak gives [fault 05 after 7 minutes, or EVAC without end](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#never-reaches-ht-ready) |
+| **2. Rotary pump does not start** | A power supply board for the pump control was dead. **Its green LED was dark.** The part was a **bridge rectifier**, replaced by a common one | Once | The board is not named. [Which one it can be](#which-rectifiers-can-it-be) |
+| **3. HT on, no picture** | In this order: a) a new sample at another height: press ACB. b) The objective aperture is far off: set X and Y to the middle, choose position 3, the largest, then adjust. c) **The gun shows no current: power supply board, again a bridge rectifier** | c) twice | Position 3 is the largest [in our manual too](../Documents/manuals.md). For c) see [below](#which-rectifiers-can-it-be) |
+| **4. Heavy snow, or suddenly dark** | A new filament is not steady yet. Set the saturation again | - | Other causes of snow: [the lost 10 kV](#a-burnt-heater-and-a-lost-10-kv-jsm-5610) |
+| **5. Charging, or the picture drifts** | Sample does not conduct, or is damp. Coat it, dry it | - | Not a fault of the machine |
+| **6. The program freezes** | They blame heat after long use. Everything off for 5 to 10 minutes, room at 20 °C. A break of 2 hours at noon made it rare | Often | The cause is their guess. The same on a [JSM-5610LV](software.md#5-a-jsm-5610lv-that-freezes-with-ht-on). **HT may still be on while the program is frozen:** [switch it off first](../Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md#ht-cannot-be-switched-off) |
+
+**Upkeep they advise:** pump down before switching off, and every 3 to 5 days when idle. Saturate the filament by hand and use the automatic function rarely, to spare the filament. Change the rotary pump oil when it turns tea coloured or brown. Clean the grid cap with fine polish and alcohol, then in an ultrasonic bath. Clean the grille of the water chiller.
+
+#### Which rectifiers can it be
+
+The paper gives no board name and no part number. By our drawings: *[S, I]*
+
+| Fault | Candidates | How to tell |
+|---|---|---|
+| Rotary pump does not start | The pump relay needs +24 V from PS1, and the vacuum board +5 V from PS2. PS5, 12 V, starts the whole machine. These are closed switching supplies, and such supplies have a bridge at the mains input | [Measure in this order](../Hardware/power-on-and-interlocks.md#chain-1-pumps-and-valves) |
+| Gun without current | **D16 to D19 on power board AC,** one for each supply of the HT board | AC has no LED for them, but BJ has. **LD1 dark: D19 or fuse F12. LD4 dark: D16 or F9. LD5: D18 or F11. LD6: D17 or F10.** A regulator on BJ can be the cause too |
+
+**⚠ A shorted bridge usually blows its fuse.** So if a fuse on AC is blown, test the bridge before fitting a new one. The AC board holds more than 50 V after switching off, and the switching supplies hold rectified mains. *[I]*
+
+#### Does it explain the failed pump-down of 2022?
+
+**Probably not.** Filipe's machine stopped by itself after 10.5 seconds, before any pumping valve opened, with the rotary pumps running. That is [not a leak and not a dead supply](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-the-2022-failed-pump-down), and the switch setting explains it better. The paper does not mention valve drivers either.
+
+**It matters for the next try:** a machine that has stood for years very likely has dust on the door ring. **Clean the ring before the first pump-down.** It costs minutes, and it was their most common fault by far.
 
 ### A JSM-5600LV that never pumped down
 
@@ -282,7 +314,7 @@ A 5600LV column, gun, sample chamber and detector that work with supplies made b
 | Source | Machine | What it says | Reliability |
 |---|---|---|---|
 | [Chinese instrument forum](https://bbs.instrument.com.cn/topic/2041198), August 2009 | 5610 | Burnt pump heater, home-made spare, noisy picture. [The whole story](#a-burnt-heater-and-a-lost-10-kv-jsm-5610) | First-hand, now read in full |
-| [Paper on faults of a JSM-5600LV](https://faculty.dlut.edu.cn/2001011058/zh_CN/lwcg/740402/content/147026.htm), Dalian University of Technology, 2013 | **5600LV** | Upkeep and common faults. 实验室科学 vol. 16 no. 4, pages 180 to 182 | Abstract, and [the first page](https://max.book118.com/html/2017/0701/119513617.shtm). The rest needs an account. **The best paper still to get,** for example through a library |
+| [Paper on faults of a JSM-5600LV](https://faculty.dlut.edu.cn/2001011058/zh_CN/lwcg/740402/content/147026.htm), Dalian University of Technology, 2013 | **5600LV** | Six faults in 14 years. [Listed here](#six-faults-of-a-jsm-5600lv-in-14-years) | First-hand, now read in full |
 | [Paper on faults of a JSM-6360](https://m.anytesting.com/news/1950050.html), 2024, full text on a news site ([journal page](https://www.mat-test.com/cn/article/id/1020deca-cf5f-41d7-89cd-a41ed31aa5b2)) | 6360 | [Filaments that burn out at once](#filaments-burning-out-after-a-new-pc), [stuck X motor](#stuck-x-motor-on-a-jsm-6360), [dead pump heater](#diffusion-pump-heater), loose circlip on the Z drive | First-hand, read |
 | [Paper on daily care and faults of a **JSM-5610LV**](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/Daily-Maintenance-and-Familiar-Faults-Clearance-of-JSM-5610LV.pdf), 2008, 分析测试技术与仪器, vol. 14 no. 2, pages 125 to 126 | 5610LV | Five faults, [listed here](software.md#5-a-jsm-5610lv-that-freezes-with-ht-on). Upkeep: room at 15 to 25 °C and below 50 % humidity, pump down every 5 to 7 days when idle | First-hand, read |
 | [Paper on general faults of a **JSM-5610LV**](https://www.docin.com/p-512465088.html), 2007, 仪器仪表用户, vol. 14 no. 3, page 145 | 5610LV | Five faults. [Listed here](#five-faults-of-a-jsm-5610lv) | First-hand, now read in full as scanned pages |
@@ -294,7 +326,6 @@ A 5600LV column, gun, sample chamber and detector that work with supplies made b
 | Page | What the search result shows |
 |---|---|
 | [Teardown of a JSM-5600LV electron gun](https://www.mydigit.cn/thread-179890-1-1.html), July 2020, in Chinese | Photos, only for members. The same author has it on [Toutiao](https://www.toutiao.com/article/6851500365972832771/), also behind a login |
-| [Full paper of 2013 on a JSM-5600LV](https://www.doc88.com/p-3595374556767.html) | Asks for proof that you are human |
 | Reddit: [information about the JSM-5600LV](https://www.reddit.com/r/electronmicroscopy/comments/15cenf8/information_about_jeol_jsm5600lv/) and [JSM-5800LV repair](https://www.reddit.com/r/electronmicroscope/comments/159dj76/jeol_jsm5800lv_repair_help_needed/) | In the first one somebody writes: status READY, but **turning a stage control brings "evacuation failure"** and then VENT, also after new O-rings. A leak at the shaft seal of that control would fit *[I]* |
 
 ## Machines for sale

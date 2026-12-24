@@ -2,6 +2,8 @@
 
 **Half of the program is missing, so these pages are only half complete. The chip must be read again.** Everything readable is documented. Missing parts are marked, and nothing is filled in from V2.01.
 
+**A second V2.07 chip is for sale.** A shop offers an FH board PP02151-6 from a JSM-5600LV, and its photo shows the label "PS00009 EVAC FH U16 V2.07" on a socketed chip, seen on 2026-12-24. [Offer and price](../../../Research/parts-and-drawings.md#boards-of-one-jsm-5600lv)
+
 | Page | Content |
 |---|---|
 | [1-operation.md](1-operation.md) | States, valve sequences, the new vent option, safety checks, faults |

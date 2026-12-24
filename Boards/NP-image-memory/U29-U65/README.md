@@ -1,6 +1,6 @@
 # U29 and U65: read and check the two start-up memories
 
-For Filipe's NP board, PP02183-1. Both chips are XC17S40 memories. At every power-on U29 loads the logic chip U19, and U65 loads U32. **There is no copy yet.** Without one, a dead U29 or U65 cannot be replaced: [the NP boards offered for sale carry other versions of both](../../../Research/fis-and-imaging.md#spare-np-boards).
+For Filipe's NP board, PP02183-1. Both chips are XC17S40 memories. At every power-on U29 loads the logic chip U19, and U65 loads U32. **There is no copy yet.** Without one, a dead U29 or U65 cannot be replaced. Of [four NP boards for sale](../../../Research/fis-and-imaging.md#spare-np-boards), three carry other versions. The fourth, from a JSM-5600LV, seems to have the same two.
 
 > **Status:** `check_copy.py` was tested on a real file for a sister chip. `xc17_reader` was compiled and run against a simulated chip, **not yet on a real one**.
 

@@ -13,7 +13,7 @@ For the boards [NP](../Boards/NP-image-memory/FIS-V3.14/README.md) (Filipe) and 
 5. **The picture converter MP8775 has a maker's successor with the same 20 pins, the MP8776.** Not tried. [Details](#picture-converter-mp8775)
 6. **The live picture memory probably has a substitute too,** the Samsung KM4216C258. Not tried. [Details](#live-picture-memory-u58)
 7. **Filipe's NP board brings out everything needed to record the picture without the PC.** [How](#recording-only-without-moving-the-beam)
-8. **Filipe's board type is for sale,** PP02183-1, and works as a spare if Filipe's own socketed chips move over *[I]*. [Offers and differences](#spare-np-boards)
+8. **Filipe's board type is for sale,** PP02183-1. **One comes from a JSM-5600LV and seems to carry the same U29 and U65 as Filipe's.** [Offers and differences](#spare-np-boards)
 9. **An open image capture device fits the voltages of JEOL's external scan input.** Not tried on a 5600.
 
 ## U29 and U65
@@ -70,27 +70,28 @@ Both programs set the same values: *[F; NEC data book]*
 
 ## Spare NP boards
 
-Seen on eBay on 2026-12-24, found with Bing by the board number. All are **PP02183-1, the same board as Filipe's.** Prices without shipping. Sellers' statements on condition were not checked, and listings disappear.
+Seen on 2026-12-24, found with Bing and DuckDuckGo by the board number. D is at SPW Industrial, the others on eBay. All are **PP02183-1, the same board as Filipe's.** Prices without shipping. Sellers' statements on condition were not checked, and listings disappear.
 
-| | [A](https://www.ebay.com/itm/307232814626) | [B](https://www.ebay.com/itm/277451818423) | [C](https://www.ebay.com/itm/158158226093) | Filipe's *[P]* |
-|---|---|---|---|---|
-| Price | 425 USD | 526 USD | 750 USD | |
-| Model on the labels | 6460 | 5910 | 6060 | 55/56, 5600 |
-| FIS program U20, U21 | 3.16 | **3.14** | 3.23 | **3.14** |
-| Line tables U33 to U36 | 1.01 | 1.01 | 1.01 | 1.01 |
-| Font U70 | TR0102-006, 1.00 | TR0102-006, 1.00 | TR0101-003, 1.00 | TR0101-003, 1.00 |
-| Start-up memory U29 | 10000C | 10000C | 10000C | **10000B** |
-| Start-up memory U65 | 10001A | 10001A | 10001B | **10002A** |
-| Green wire at U24 | Yes | Yes | Yes | **No** |
+| | [A](https://www.ebay.com/itm/307232814626) | [B](https://www.ebay.com/itm/277451818423) | [C](https://www.ebay.com/itm/158158226093) | **[D](https://spwindustrial.com/jeol-technics-pp02183-1-pcb-for-jsm-5600lv-used/)** | Filipe's *[P]* |
+|---|---|---|---|---|---|
+| Price | 425 USD | 526 USD | 750 USD | 1160 USD | |
+| Model on the labels | 6460 | 5910 | 6060 | **55/56** | 55/56, 5600 |
+| FIS program U20, U21 | 3.16 | **3.14** | 3.23 | **3.14** | **3.14** |
+| Line tables U33 to U36 | 1.01 | 1.01 | 1.01 | 1.01 | 1.01 |
+| Font U70 | TR0102-006, 1.00 | TR0102-006, 1.00 | TR0101-003, 1.00 | TR0101-003, 1.00 | TR0101-003, 1.00 |
+| Start-up memory U29 | 10000C | 10000C | 10000C | **10000B, last letter blurred** | **10000B** |
+| Start-up memory U65 | 10001A | 10001A | 10001B | **10002A** | **10002A** |
+| Added wire at U24 | Yes | Yes | Yes | Yes, blue | **No** |
 
 *[Labels read in the sellers' photos]*
 
-- **What the offers are good for:** a board with working soldered parts, such as the logic chips U19, U32 and U67, the SCSI chip, the memories and the picture converter. **Move all nine of Filipe's own socketed chips over:** U20, U21, U29, U33 to U36, U65 and U70. *[I, not tried]*
-- **⚠ Set S1 to 5600 first:** 1 ON, 2 OFF, 3 to 8 ON. Board A is set to 5950 and B to 5900, C cannot be seen. *[P]* With those settings the program [looks for hardware that a 5600 does not have](../Boards/NP-image-memory/FIS-V3.14/1-hardware.md#switch-s1).
-- **⚠ U29 and U65 from these boards are not copies of Filipe's.** U29 is one letter later, and U65 has another number, so its contents are probably a different design for other models *[I]*. **Reading Filipe's own two chips is still necessary.** The strange ones are good for practice with [our reader](../Boards/NP-image-memory/U29-U65/README.md).
-- **The green wire** joins U24 pins 14 and 7. It puts the X-ray clock on NP16 pin 2 and the input EXT2. *[P; S: 50]* Filipe's board works without it, so note it and compare before use.
+- **D is the only one that fits as it is.** Its labels agree with Filipe's, and S1 seems to be set to 5600. *[P, small photo]* **If its U29 and U65 are the same, it is also a second source for these two chips.** Ask the seller for a close photo of both before buying.
+- **What A, B and C are good for:** a board with working soldered parts, such as the logic chips U19, U32 and U67, the SCSI chip, the memories and the picture converter. **Move all nine of Filipe's own socketed chips over:** U20, U21, U29, U33 to U36, U65 and U70. *[I, not tried]*
+- **⚠ On A, B and C set S1 to 5600 first:** 1 ON, 2 OFF, 3 to 8 ON. Board A is set to 5950 and B to 5900, on C it cannot be seen. *[P]* With those settings the program [looks for hardware that a 5600 does not have](../Boards/NP-image-memory/FIS-V3.14/1-hardware.md#switch-s1).
+- **⚠ U29 and U65 from A, B and C are not copies of Filipe's.** U29 is one letter later, and U65 has another number, so its contents are probably a different design for other models *[I]*. **Reading Filipe's own two chips is still the first step.** The strange ones are good for practice with [our reader](../Boards/NP-image-memory/U29-U65/README.md).
+- **The added wire** joins U24 pins 14 and 7. It puts the X-ray clock on NP16 pin 2 and the input EXT2. *[P; S: 50]* Filipe's board works without it, so note it and compare before use.
 - **The price is negotiable by a lot:** board A was sold for **51 USD** on 2026-09-22 and came back at 425 USD. The torn label on U33 and a sticker show that it is the same board. *[P]*
-- One more listing says "for JSM-5600LV" ([196489806954](https://www.ebay.com/itm/196489806954)). Its price and photos were not seen. Offers at Alibaba and module-dcs.com were seen in search results only.
+- An eBay listing also says "for JSM-5600LV" ([196489806954](https://www.ebay.com/itm/196489806954)). It may be board D at another price. Its price and photos were not seen. SPW also offers a 6060LV board for 1088 USD, and its photo looks like board C. Offers at Alibaba and module-dcs.com were seen in search results only.
 - The labels also show that FIS versions **3.16** and **3.23** exist. We have neither.
 
 ## Analogue chips on NP
@@ -211,3 +212,14 @@ In `Research/downloads/fis-and-imaging/`, not in the repository.
 | `ebay-np/b1.jpg` to `b5.jpg` | Photos of listing B | first file `9e6360d5d8628fda91767d17ab54db04f14cc640b04b3ee320dfaa704c187377` |
 | `ebay-np/c1.jpg` to `c7.jpg` | Photos of listing C | first file `4526ef62fc613b72225b963a6e19fdc665734c394bd9cdb72bca5344f3e1c605` |
 | `ebay-np/d1.jpg` to `d5.jpg` | Photos of the September sale of board A | first file `aa92262a6ce2e05e1991f934dbfe689332c6ce8d3ab783a8827beaf5b370fbce` |
+| `shop-boards/pp02103a-2-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `9c440a71ef0913f1cb653a782944571393f67e43bc9811e2ca62de5fcf8e7f40` |
+| `shop-boards/pp02103d-2-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `acd9e7c35511f41915a130c7086987727026254ea54b507c636a12043fa607b2` |
+| `shop-boards/pp02104a-1-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `4b3fcb57ddb8d036dbc7056c42b1040b4e4298bd50fb8318f1991712c6519e5d` |
+| `shop-boards/pp02122-4-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `76e7879f05d615093e7168fe08d7ba248e3381c63efb7ded18dfa0dafc305799` |
+| `shop-boards/pp02132-2-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `afbaf727c290076f026f828dee5dfbc83e270154273ab7956688130878369c41` |
+| `shop-boards/pp02133-4-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `35b1138b3baddc6ea2ec71b32a397437181c012dbabd532234e7d2a20c4ea6d8` |
+| `shop-boards/pp02143-4-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `f74ab9fd83756ed376c4a6e0198b3a6eedc2449ba6f9452efbdc45f1719e3857` |
+| `shop-boards/pp02151-6-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `de869c8ce32f6bfc6fa3145063a00966570b852a72c71e14e5d54f29cd23b4bb` |
+| `shop-boards/pp02161-2-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `7522364393dc6f141b0a37e75b7dbd31721f689b725909134d9b8c546c0b00a3` |
+| `shop-boards/pp02183-1-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `af329ac8a5573aef13328f6adeb89a491f71b3d2aa84e9ed5c3d0ab3ea28e073` |
+| `shop-boards/pp02183-1-6060-1.jpg` | Shop photo, [boards of one JSM-5600LV](parts-and-drawings.md#boards-of-one-jsm-5600lv) | `2e950da3354db7376eb0918c10c1d08248953e576dcd84228a143bda48fc55dc` |

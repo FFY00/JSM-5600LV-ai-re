@@ -44,7 +44,7 @@ Which firmware versions and PC software go together: [firmware sets](../README.m
 | C | Calculated |
 | I | Inferred, not proven |
 
-**Nothing here has been measured on a real panel, and there is no photo of the board.** The schematics book is from September 2000. The H8/330 manual could not be obtained, so interrupt vector 30 and the exact serial timing rest on how the program uses them.
+**Nothing here has been measured on a real panel, and there is no photo of the board.** The schematics book is from September 2000. [The H8/330 manual](../../../Research/operation-panel.md#processor-h8330) confirms interrupt 30, but it does not give the exact serial timing.
 
 ## The dump
 

@@ -139,7 +139,7 @@ The panel was sold and used for years, so the lines with wrong keys are unlikely
 - Later in use the last joystick code in the queue is the true one, so nothing keeps moving.
 - **Just after start the queue still holds the version answer `31 30 32 39 37 …`.** The PC takes these digits as joystick codes. The image shift then starts and does not stop, and PHOTO, ACB, auto and stage keys are ignored. **Moving the joystick once and letting go cures it.**
 
-**Possible cure, tried only in the emulator.** Replace the four bytes `5E 00 01 10` at 096E with `00 00 00 00`. Interrupts then stay off until the routine ends, and the fault is gone at every serial timing tried: 0 replays in 8000 steps. Keys, knobs, joystick and LEDs still pass all tests. Faults 2 to 6 stay. The program is inside U6, so this needs a second, empty chip of the same type, a programmer and [a socket adapter](../../../Research/operation-panel.md#processor-h8330). **Keep the original chip.** `OKB.EXE` does not check the program.
+**Possible cure, tried only in the emulator.** Replace the four bytes `5E 00 01 10` at 096E with `00 00 00 00`. Interrupts then stay off until the routine ends, and the fault is gone at every serial timing tried: 0 replays in 8000 steps. Keys, knobs, joystick and LEDs still pass all tests. Faults 2 to 6 stay. The program is inside U6, so this needs a second, empty chip of the same type, a programmer and a socket adapter. [What to buy, and the read lock to avoid](../../../Research/operation-panel.md#buying-and-programming-a-new-one). **Keep the original chip.** `OKB.EXE` does not check the program.
 
 ### 2. A second key can send the first key again
 

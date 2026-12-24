@@ -1,13 +1,13 @@
 # Operation panel: what the web knows
 
-Sources about the panel with the knobs and the joystick (OKB, board HJ), its parts and its relatives. Our own documentation is in [OKB-V1.02](../Boards/HJ-operation-panel/OKB-V1.02/README.md). Searched on 2026-12-23, and again on 2026-12-24 with [other search engines](README.md#search-engines-and-archives).
+Sources about the panel with the knobs and the joystick (OKB, board HJ), its parts and its relatives. Our own documentation is in [OKB-V1.02](../Boards/HJ-operation-panel/OKB-V1.02/README.md). Searched on 2026-12-23, and in twelve rounds up to 2026-12-24, the later ones with [other search engines](README.md#search-engines-and-archives). The last two rounds found nothing new.
 
 ## Results in short
 
 1. **The panel is JEOL option 65150, "OKB", also sold as MP-65150.** Several used ones were offered in December 2026. [Details](#the-panel-and-its-versions)
 2. **Somebody got this kind of panel running on a JSM-6060 in October 2026.** It needs a straight serial cable, not a crossed one. [Details](#a-panel-brought-back-to-life-jsm-6060)
 3. **The knobs are probably optical encoders of the Copal RES20 family,** not the RE20F of today's data sheet. [Details](#knob-encoders)
-4. **The manual of the processor is freely available.** It confirms our reading of the firmware, but not how often the replay fault happens. [Details](#processor-h8330)
+4. **The manual of the processor is freely available.** It confirms our reading of the firmware, but not how often the replay fault happens. The board needs the 84-pin PLCC type, which dealers still listed in December 2026. [Details](#processor-h8330)
 5. **The joystick is from Alps' old RKJXB family,** two axes with 10 kΩ each. No data sheet was found. [Details](#joystick)
 6. **JEOL's manual of the JSM-6360 describes the same panel.** It confirms that pushing the joystick to the rear in T/Z mode moves the specimen towards the lens. [Details](#jeols-description-of-the-panel)
 
@@ -19,6 +19,7 @@ Sources about the panel with the knobs and the joystick (OKB, board HJ), its par
 | [JSM-6360 manual, pages 2-11 to 2-13](http://web.archive.org/web/20250602024802/https://www.microscopia.ufmg.br/wp-content/uploads/JEOL-60-series.pdf), JEOL | Describes every key and knob. [Details](#jeols-description-of-the-panel) | JEOL document | Later relative, same panel |
 | [JSM-6360LV for sale](https://moov.co/marketplace/sem-fib/jeol/jeol-jsm6360lv/c1a02588f0764f018b022edaa7deff10), dealer, date unknown | The equipment list names "65150(OKB) operation keyboard" | Second-hand, copied from an order list | Later relative |
 | [Auction, lot 826](https://www.liveauctionworld.com/JEOL-MP-65150-CONTROL-CONSOLE_i21587396), 2015 | "JEOL MP-65150 control console", with a photo | First-hand photo | **Same keys, four knobs and joystick as our drawing** |
+| [JSM-6380LV procedure, page 11](https://clara.nz/docs/hardware/Jeol/JSM-6380LV/supplemental-manual-fit.pdf), a laboratory, date on the page "Apr. 13, 20" | Large clear photo of the front. With FINE SHIFT lit the joystick moves only a limited way. T/Z and R do nothing on that machine | First-hand | Later relative. **Same keys, four knobs and joystick as our drawing** |
 | [JSM-6490 brochure, page 5](https://documents.uow.edu.au/content/groups/public/@web/@aiim/documents/doc/uow154696.pdf), JEOL, about 2006 | The "operation knob set" is an option. The joystick moves the motor stage, and the image at high magnification. Clear front photo | JEOL document | Later relative, same panel |
 | [JSM-6510 series](https://www.jeol.com/products/scientific/sem/JSM-6510series.php), JEOL | "Operation keyboard" is an option. [The manual of 2009, page 1-16](https://www.manualslib.com/manual/4684117/Jeol-Jsm-6510.html?page=32), says it has a **USB cable** and separate stigmator knobs | JEOL document | **No, a different panel** |
 | [JSM-6010PLUS/LA instructions, page 9](https://mse.washington.edu/sites/mse/files/research/SOP_SEM.pdf), University of Washington, 2019 | Photo of a **newer panel**: own knobs for contrast and brightness, no VIEW or STIG key | First-hand | No, a different panel |
@@ -38,7 +39,8 @@ Seen only as search results. Price, state and stock can have changed, and none o
 |---|---|---|
 | Yahoo Auctions Japan, listing of about 2026-12-15, title "JEOL 日本電子 MP-65150 SEM" | 3500 yen | Unknown. Yahoo Japan is closed to Europe, a forwarding service such as Buyee is needed |
 | [eBay](https://www.ebay.com/itm/138015231194) and [a second listing](https://www.ebay.com/itm/137902544808) | About 275 to 400 US dollars | "Used, working" |
-| [Next Day Automation](https://www.nextdayautomation.com/products/used-jeol-mp-65150-control-keyboard-for-jsm-5610-scanning-electron-microscope) | Not seen | Used. Clear photo of the MP-65150 label |
+| [Next Day Automation](https://www.nextdayautomation.com/products/used-jeol-mp-65150-control-keyboard-for-jsm-5610-scanning-electron-microscope) | 1400 US dollars | Used. Clear photo of the MP-65150 label |
+| [Third eBay listing](https://www.ebay.com/itm/396792518320) | Not seen | "For parts or not working" |
 
 ### JEOL's description of the panel
 
@@ -86,10 +88,32 @@ The same page also reports on the PC, the SCSI link and the video card.
 | Which voltages count as low and high? | Low below 0.8 V, high above 2.2 V. Inputs with hysteresis (all knob inputs except brightness B): 1.0 V and 3.5 V at the extremes (table 17-2) |
 | How is it programmed? | Like a 27C256 at 12.5 V, through a socket adapter. For the 84-pin chip: HS338ESC01H (PLCC) or HS338ESG01H (with window). Only addresses 0000 to 3FFF. **Everything above must be FF, or the chip may be spoiled** (13.2) |
 | Can it be erased? | Only the type with a window |
+| Which package does the board need? | The **84-pin** one. The pin numbers on our drawing (P3.6 = 1, reset = 12, P1.0 = 78, P3.3 = 82) are those of the 84-pin types in table 1-2. The 80-pin type is numbered differently |
 
-**On the serial timing.** Two more sources were checked:
+### Buying and programming a new one
+
+Only needed if the chip is dead, or to try the [possible cure](../Boards/HJ-operation-panel/OKB-V1.02/4-firmware.md) for the replay fault. Not tried by us.
+
+- **Type:** HD6473308CP10, or HD6473308RCP10V, both 84-pin PLCC for 10 MHz. The panel runs at 9.83 MHz. What the extra "R" means was not found. The type can be written only once.
+- **Dealers:** the second type was listed in December 2026 by [LCSC](https://www.lcsc.com/product-detail/C3232907.html), at about 12 US dollars, and by [DigiKey](https://www.digikey.com/en/products/detail/rochester-electronics-llc/HD6473308RCP10V/12600050). *[search excerpts, stock not checked]*
+- **Programmer:** [Elnec](https://www.elnec.com/en/device/Hitachi/HD6473308CP%20[PLCC84]/) lists the chip as supported, for example by its BeeProg4 with adapter 70-0248.
+- **Do not buy the wrong adapter.** An offered HS338ESG01H is for the type with a window. The PLCC type needs HS338ESC01H (table 13-3).
+
+### The read lock
+
+A [Hitachi application note](https://docs.rs-online.com/d773/0900766b80026151.pdf) of 1994 (APPS/011, PDF pages 21 to 23) describes a lock in the H8/300 chips. It names the H8/330 and the H8/338.
+
+- Each 64 bytes of program memory have their own lock. **A locked piece reads as zeros.** Hitachi says that it does not test this function and does not guarantee it.
+- On the H8/330 the lock is written instead of the program when pin P8.1 is low during programming. For normal programming P8.0 and P8.1 must both be high. On the H8/338 the same goes for P6.4 and P6.3. **Check this on a home-made adapter before writing.** A locked chip can still run, but it cannot be verified.
+- **None of our dumps from these chips shows the lock.** The files of the panel, EVAC, HT, LV, EOS and ACU have no aligned 64-byte piece of zeros in program memory. *[C]* This includes the bad read of EVAC V2.07, so the lock is not the reason for its missing half.
+- In 2024 [somebody else](http://www.mcumall.com/forum/topic.asp?TOPIC_ID=14217) read only zeros from an HD6473308 and came to suspect this lock.
+
+### Serial timing
+
+Three more sources were checked:
 
 - [H8/3042 manual](http://www.bitsavers.org/components/hitachi/h8/H8_3040_3041_3042_Hardware_Manual.pdf), a younger chip of the family: a sender that is already busy looks for the next byte at the stop bit. Our emulator does the same. It gives no time for an idle sender.
+- [H8/330 application notes](https://pdf.datasheet.technology/b24a3d65/hitachi.co.jp/H8/330.pdf), Hitachi: the serial example (APS330-5011) writes the byte, starts it and then waits for the flag. It gives no time either. The program listings are blank in this copy.
 - [MAME source](https://github.com/mamedev/mame/blob/master/src/devices/cpu/h8/h8_sci.cpp), an emulator: its author notes that the start is "likely" at the next tick of the serial clock. This is a guess. With it, half of all key presses would come out wrong in our emulator. A panel like that would hardly have been sold, so it is probably not true for this chip. *[E: `timing`; I]*
 
 [Open question 3](../Boards/HJ-operation-panel/OKB-V1.02/3-troubleshooting.md#open-questions) therefore stays open.
@@ -117,6 +141,8 @@ All are data sheets or pages of the maker, for a part that may or may not be the
 The drawing says "RKJXB12D-A" or "RKJXB120-A", 10 kΩ. The letter and the zero look the same in this font.
 
 - **Alps made a family RKJXB.** Octopart lists an [RKJXB121005P](https://octopart.com/part/alps/RKJXB121005P) from Alps, with no seller left. A Russian dealer, west-l.ru, describes it as a joystick with 2 × 10 kΩ. *[search excerpt]* This fits our drawing: two axes, 10 kΩ.
+- Other dealers list RKJXB121005M and RKJXB1210 "10KBx2", so again two times 10 kΩ. [Two](https://www.precisionlogicinc.net/parts/rkjxb121005m) [of them](https://www.findcomponents.net/RKJXB121005M) say "in stock" and give a price only on request. Such pages often list parts that nobody has. Whether this type fits the hole is unknown.
+- A sister type, RKJXC121009L, was sold in China for control keyboards: 2 × 10 kΩ, 0.015 W, returns to the centre. *[search excerpt]*
 - [One parts dealer](https://www.sierraic.com/r/1711.html) lists the number RKJXB120, without any data. *[search excerpt]*
 - The family is old: [Alps' own list of 2009](http://web.archive.org/web/20090617034835/http://www.alps.com:80/WebObjects/catalog.woa/E/HTML/MultiControl/Potentiometer/Potentiometer_list1.html) no longer has it. Size and mounting are therefore unknown. **Measure the old joystick before looking for a replacement.**
 - The simplest replacement is probably the joystick of a used panel. *[I]*
@@ -136,6 +162,8 @@ In `Research/downloads/operation-panel/`, not published. Main files:
 |---|---|---|
 | `h8-330-bitsavers-1990.pdf` | H8/330 manual, 1990 | `20672c0ade5c6141972c0d863617d52e8589d021c6ef4b33d83993b9a76ec58d` |
 | `h8-330-farnell.pdf` | H8/330 manual, later edition | `edf862555305eaf05a26a989df6d6ad2698085d3f60658ac74d6ae8613ee3c84` |
+| `h8-330-application-notes.pdf` | H8/330 application notes | `98d21ee08268879e0d46a208b02c203b28c9cbfeebc153639ec4ae17efbad748` |
+| `h8-application-notes-1996.pdf` | Hitachi application notes, collection | `dee2e7805546da0e43192874a6e1c2f2ff724d9e0203b1dd191142c199d5770c` |
 | `h8-3042.pdf` | H8/3042 manual | `fc6d1f73c7cc3f475599ae549c285bacc639f90d4c82e8f21e1e7d0f552be5c5` |
 | `mame-h8_sci.cpp` | MAME source | `5c36e2ff28542f1bc47ce8281639989a619154cbd440599510a73e655bd6a126` |
 | `re20f-nidec-j.pdf` | RE20F data sheet | `f889050d8343732a92bd3fdf64087784cf27c73948236fed3f93843f4e115589` |
@@ -145,4 +173,5 @@ In `Research/downloads/operation-panel/`, not published. Main files:
 | `olin-6060.pdf` | JSM-6060LV instructions | `2e61b8efd33d0f886eba4ab7e7c8b1f6ef071597fba20e454a4aeac24e850034` |
 | `jsm-6360-manual-ufmg.pdf` | JSM-6360 manual, scanned | `910f837a89a5c47932fc8d6a31f98753bedbddf30a69e8db0bba3764c4751186` |
 | `mp65150-auction.jpg` | Auction photo | `87782d327b4e1c8de77dcc02f4ede335df9b7568dc44b3076e0893c1ecf298ca` |
+| `jsm-6380-procedure.pdf` | JSM-6380LV procedure | `627aa579a7fec4b0cbe619a42c948ae34ba90c5ffc116217bf0880fa1b96a194` |
 | `recessim-6060.html` | RECESSIM page | `b72c3ce33b417920d809efd4be42a8dae97e4b301149df76d7bc153d2c403370` |

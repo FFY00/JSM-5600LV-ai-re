@@ -11,6 +11,8 @@ What the web says about the high voltage part of the JSM-5600LV and its relative
 - **A load current of about 1 µA per kV with a cold filament is normal.** Much more, or a jumping value, means leakage.
 - **A jump of the load current after a kV change can be a wrong bias value,** not a broken part. Moving the bias one step and back cured it on a JSM-5800LV.
 - **The oil tank of the older JSM-5200 holds boards and transformers with the same numbers as ours.** JEOL's drawings of it are open. A scrapped 5200 may be a source of tank parts. [Comparison](#jeols-drawings-of-similar-tanks)
+- **The filament is JEOL's K-type.** [Part numbers and other makers](#which-filament-to-buy)
+- **JEOL Korea names the oil for the high voltage tank of its SEMs: JIS No. 2,** a mineral transformer oil. It also gives a [number for the cable](#jeols-number-for-the-cable) of the JSM-6490. Neither names the 5600, so ask JEOL first.
 - **A shaky picture only at large spot sizes can mean that the filament is about to break.** Seen on a JSM-5610LV.
 - No service instructions from JEOL for the 5600's own tank were found.
 
@@ -55,6 +57,12 @@ Both are first-hand and about this model. Same archive as above. The numbers in 
 
 **A test from another make** (Philips, 2010): with the cable out of the tank, HT stays on, so the cable or gun is at fault. **Do not try this here.** The open socket of the tank carries up to 30 kV.
 
+### JEOL's number for the cable
+
+[JEOL Korea](<http://www.jeol.co.kr/board_view.php3?bbs_name=WENEEDWEB_BOARD4&number=24>) (Korean, 2021) lists **HV CABLE, 780190980**, from the oil tank to the gun, for the **JSM-6490**. Its small picture shows a coiled black cable. Both ends are wrapped in plastic, and one of them is a wide round part, so the picture does not settle whether the ends are like ours.
+
+**It is not known whether it fits the 5600.** The JSM-6490 came later. Send JEOL the number, the machine type and a photo of both ends of the old cable, and ask. No price or stock was found.
+
 ## Load current: what is normal
 
 | Source | Machine | Value |
@@ -64,6 +72,7 @@ Both are first-hand and about this model. Same archive as above. The numbers in 
 | [JSM-5200 manual](https://archive.org/details/jeol-jsm-5200-SEM), JEOL | JSM-5200 | At 25 kV with a new filament: 80 to 120 µA. **Above 150 µA "OVER CURR" flashes.** Then switch HT off, vent, and look at the filament tip. Falls as the filament ages, and at lower kV |
 | [Maintenance manual, pages 6-24 and 7-6](https://wiki.fa-fo.de/_media/equipment:jeol-t330a:jsm-t220a-t330a-scanning-microscope-maintenance-instructions_ocr.pdf), JEOL | JSM-T330A, T220A | At 30 kV: **30 µA before the filament is heated,** 100 to 120 µA normal, 80 to 100 µA possible with an old filament. Below 100 µA the filament sits too deep or is too cold. Above 140 µA it needs another setting |
 | [Filament guide of a Japanese university](http://www2.kanazawa-it.ac.jp/eco/filament.pdf), 26 January 2012 | JSM-5610, **nearly the same machine and program** | A screen picture shows 48 µA at 30 kV |
+| [JEOL USA instruction sheets](https://www.skidmore.edu/smic/documents/JEOL-JSM-6480ScanningElectronMicroscope.pdf), page 2, used by Skidmore College | JSM-6480, a later relative | **Set the bias for 60 to 80 µA.** No kV is given |
 | [ETH Zürich manual](https://ethz.ch/content/dam/ethz/special-interest/erdw/geopetro/highpressure-dam/documents/SEM_manual_v2.0.2.pdf) | JSM-6390LA | 30 to 60 µA or more with tungsten |
 | [Chapman 1999](https://web.archive.org/web/2010/http://www.geology.wisc.edu/~johnf/g777/ScanMicro/Chapman-Scanning-1999.pdf), a trainer for many makes | Japanese SEMs | Best at about 100 µA **above** the value with a cold filament |
 | [Illinois Wesleyan University](https://www.iwu.edu/physics/sem.html), instructions for users | JSM-5800LV | About 25 µA at 25 kV **with a cold filament**, 70 to 100 µA when saturated |
@@ -104,7 +113,24 @@ The T330A values are read from a meter without a unit. The [repair log](https://
 | Mailing list, 10 February 2018 | On a JSM-5600 "Ready" comes while the vacuum is still in the high 10⁻⁴ Torr range. Waiting for a better vacuum, and 5 to 10 minutes of cooling before venting, did more for filament life than turning the filament down | First-hand, **same model** |
 | [Agar AGA086](https://www.agarscientific.com/media/import/AGA086.pdf) | New filament: raise the current slowly over some minutes. High beam current means the tip is too close | Maker, FEI filaments |
 
-**For this machine the manual comes first:** spacers of 2.0, 2.1 and 2.2 mm, factory 2.1 mm. See [manuals](../Documents/manuals.md).
+### Which filament to buy
+
+**The JEOL K-type.** JEOL's [tool for changing K-type filaments](https://www.jeol.co.jp/products/supplies/32_filament_exchangetool.html) (Japanese) names the JSM-5600 series among its machines. *[JEOL]*
+
+| Part | JEOL number | Source |
+|---|---|---|
+| K-type filament, box of 12 | **804500070**, also written MA113008(04) | [JEOL list for the JSM-6460 to 6610](https://www.jeol.co.jp/s3/catalog/FS/holder_jsm6610_j_02.pdf) (Japanese), 2020 |
+| Wehnelt for the K-type | 600153428, P110063(00) | The same list. It does not name the 5600 |
+| Spacer 2.0 mm, brighter, about 80 to 100 µA | 780105591, P110049(00) | [JEOL Korea](<http://www.jeol.co.kr/board_view.php3?bbs_name=WENEEDWEB_BOARD4&number=14>) (Korean), 2016, for SEMs in general |
+| **Spacer 2.1 mm, normal,** about 60 to 80 µA | **780101731,** P110316(00) | The same sheet |
+| Spacer 2.2 mm, longer life, about 40 to 60 µA | 780101740, P110337(00) | The same sheet |
+| Tool for changing the filament | 781186714 | The tool page, **with the JSM-5600** |
+| Tool for taking off the hot Wehnelt | 783119682 | The same list |
+
+- **Do not buy 813980968.** Chinese dealers offer it for all tungsten SEMs. In JEOL's [list for the JCM-7000](https://www.jeol.co.jp/s3/catalog/FS/holder_jcm7000_J_02.pdf), a table-top SEM, it is that machine's own filament.
+- **Other makers sell the K-type too.** Three give the same size: ceramic disc 28.0 mm, pins 1.2 mm thick, 8.0 mm between the pins, with a metal ring. They are [Ted Pella 1407](https://www.tedpella.com/apertures-and-filaments_html/tungsten-filaments.aspx), [ProSciTech M76K](https://proscitech.com.au/products/tungsten-filaments-jeol) and [Micro to Nano 14-JL1208](https://www.microtonano.com/EBS-Tungsten-EM-Filaments.php). Agar's is AGA092. Compare with the old filament before ordering.
+
+**For this machine the manual comes first:** spacers of 2.0, 2.1 and 2.2 mm, factory 2.1 mm. See [manuals](../Documents/manuals.md). JEOL Korea's sheet has the same three sizes and calls 2.1 mm the usual one. **Its µA values are averages, not limits.**
 
 The JSM-T200 values are useful because JEOL says that the parts are the same. Other makers' values are not.
 
@@ -136,7 +162,7 @@ The JSM-T200 values are useful because JEOL says that the parts are the same. Ot
 
 - The odd filament drive is JEOL's habit, not a drawing error. In all three machines **the filament dies when the detector supply dies.**
 - **The boards and transformers of a JSM-5200 tank may fit a 5600.** The numbers are the same, PK is only the drawing and PP the board. The versions can differ, and nobody has tried it. *[I]* So tell whoever repairs the tank about this source.
-- **Our [solenoid SL1](../Hardware/power-on-and-interlocks.md) probably moves a switch inside the tank.** The 5200 has an SL1 of the same type, SDC841, and there it moves the bias switch. In our tank the only switch is the one that takes the 10 kV off the detector. *[S: 11, 57; I]*
+- **Our [solenoid SL1](../Hardware/power-on-and-interlocks.md) probably moves a switch in or on the tank.** The 5200 has an SL1 of the same type, SDC841, and there it moves the bias switch. In our tank the only switch is the one that takes the 10 kV off the detector. *[S: 11, 57; I]* A repair report fits this: on a JSM-5610 [a plastic rod on the lid of the tank broke](owners-and-repairs.md#a-burnt-heater-and-a-lost-10-kv-jsm-5610), and the 10 kV no longer arrived. The report does not say that a solenoid moved this rod.
 - Experience with the tanks of the T series and the 5200 can be used with care for the 5600.
 
 **A bias fault in that T330A.** The end stops of the bias knob were loose, and the owners fear that they broke the potentiometer inside the oil by turning too far. Not proven, the tank was not opened. On the 5600 motors turn these parts, so a motor that does not stop could do the same harm. *[I]* See [bias motors](../Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md).
@@ -149,7 +175,7 @@ The JSM-T200 values are useful because JEOL says that the parts are the same. Ot
 
 ### Faults of other machines
 
-**No repair report about the tank of a 5600 was found,** apart from the exchanged one [above](#a-jsm-5600lv-that-burnt-every-filament).
+**No repair report about the tank of a 5600 was found,** apart from the exchanged one [above](#a-jsm-5600lv-that-burnt-every-filament). The nearest is a JSM-5610, in the table.
 
 | Date | Machine | Fault | Cause |
 |---|---|---|---|
@@ -157,18 +183,18 @@ The JSM-T200 values are useful because JEOL says that the parts are the same. Ot
 | 24 November 1998 | ISI | Driver transistors blow again and again | Aged filter capacitors in the tank (2200 and 4700 pF, 0.1 µF) |
 | 5 December 2002 | Not named | Filaments burn early | Probably oxidised **low voltage** plug on the tank. Better after it was moved a few times |
 | 4 July 2018 | JSM-820 | Unsteady above 2.9 kV | Driver board suspected, not proven |
-| 20 July 2013 | JSM-5800 | "L.C" error at HT ON after a move, even without a filament | Damage in the tank suspected. No answer found |
+| 20 July 2013 | JSM-5800 | "L.C" error at HT ON after a move, even without a filament | Damage in the tank suspected. No answer found. "L.C" most likely means load current: JEOL Korea's [spacer sheet](#which-filament-to-buy) uses it for the beam current *[I]* |
 | 13 October 2010 | Philips CM30 | HT climbs, then drops out | New tank cured it |
-
+| August 2009 | [JSM-5610](owners-and-repairs.md#a-burnt-heater-and-a-lost-10-kv-jsm-5610), **nearly the same machine** | Only snow in the picture, load current normal for that machine | Broken plastic rod on the lid of the tank, so the detector had no 10 kV |
 | October 2024 | [JEM-1200EX](https://bbs.instrument.com.cn/topic/8425870/) (Chinese), an old JEOL TEM | Beam current fell from 71 to 46 µA in some ten minutes, then the filament current went off | Bad solder joint under the **bias socket** on the tank. Found by comparing the resistance of each bias step with the drawing |
 
-All from the mailing list, except the last. Each is one person's report.
+All from the mailing list, except the last two. Each is one person's report.
 
 **Useful here:**
 
 - **Clean plugs before suspecting the tank.** The plugs between BH and the tank are low voltage parts, but touch them only with the machine unplugged and discharged.
 - **A move is a risk for the tank.** Advice for other JEOL machines is to take the tank out before transport and keep it upright.
-- **Oil.** Service people name Shell Diala for tanks of other makes and say that good transformer oil will do. JEOL's own oil is not named anywhere, so **do not top up or mix.** Never run a tank with too little oil.
+- **Oil.** Service people name Shell Diala for tanks of other makes and say that good transformer oil will do. JEOL sells an "Oil, transformer, HV" as item 423003. It is known from the [lens cooling of a JXA-733](https://jepspectro.com/htm/jeol733-repair.htm). Whether the tanks hold the same oil is not said anywhere, so **do not top up or mix** without asking JEOL. Never run a tank with too little oil.
 - After HT ON the high voltage needs about 45 minutes to settle in an oil-filled tank (July 2000, other make). Slow focus drift in that time is normal.
 
 ## First HT ON after years of storage
@@ -205,9 +231,12 @@ The posts have no address of their own. Open the search page of the [Microscopy 
 ## Still open
 
 - Resistance and heating current of a new JEOL filament. JEOL's values were not found. A rough guide only: meters in videos of another 5600LV column on home-made supplies show [1.93 to 1.96 A at about 4 and 8 kV, and 1.38 to 1.44 A at 20 kV](owners-and-repairs.md#values-from-the-rebuild-videos). Nobody knows why it is lower at 20 kV, so **do not use these as a target.**
-- The oil of the tank, and a source for a new cable. Nothing found for the 5600, also not in the second round.
+- **Whether our tank holds the same oil.** JEOL Korea sells [OIL JIS NO.2, 1 litre, 781127190](<http://www.jeol.co.kr/board_view.php3?bbs_name=WENEEDWEB_BOARD4&number=16>) (Korean, 2017) as the insulating oil for the high voltage tank of its SEMs. The sheet does not name a model, and its text describes a field emission gun, not a tungsten one like ours. The name most likely means class 1 No. 2 of the Japanese standard JIS C 2320 *[I]*: a mineral oil, [the usual one for transformers in Japan](https://fa-faq.mitsubishielectric.co.jp/faq/show/13083). **Do not top up or mix oil before JEOL confirms it.** How much oil the tank holds is not known.
+- A source for a new cable that surely fits. JEOL's [number for the JSM-6490](#jeols-number-for-the-cable) is the best lead. [Essex X-Ray](https://www.essexxray.com/high-voltage-interconnect/) (United Kingdom) says that it makes high voltage connections for scanning electron microscopes, also to order. Nobody has asked whether it can copy ours. **Whole guns with their cables do come up for sale:** one from a JSM-5900LV was listed for about 3,850 US dollars in October 2025 and has since been sold ([DOTmed listing 5438635](https://www.dotmed.com/listing/electron-microscope/jeol/electron-gun-assembly-i102-w-cables-for-jsm-5900lv-sem-microscope/5438635), seen only in the search results). Whether a 5900LV gun fits a 5600LV is not known.
 - Two articles in Microscopy Today: [on filament life](https://doi.org/10.1017/s1551929500052433) (2003) and [on saturation and alignment](https://doi.org/10.1017/s1551929500050124) (2009). They count as free, but the publisher's page asks for a robot check, so they were not read. **They open in a normal browser.**
-- Whether the "L.C" error of the JSM-5800 was ever explained.
+- What caused the "L.C" error of the JSM-5800.
+- Seven questions with titles about filaments, gun alignment and one "JSM-5600" question of January 2016 in JEOL Korea's [technical forum](http://www.jeol.co.kr/board_list.php3?bbs_name=WENEEDWEB_BOARD7). Reading them needs a member login, so they were not read.
+- JEOL's manual for the [JSM-6390 series](https://microwiki.org/media/jeol/jsm-6390/jsm-6390em.pdf). The site asks for a robot check, so it was not read. **It should open in a normal browser.** Look there for the load current table and the bias setting.
 
 ## Downloaded files
 
@@ -241,3 +270,15 @@ In `Research/downloads/high-voltage/`, not in Git. The search results of the mai
 | `51hei/page.html` | `d5596561b8f8954658a70c8467a6df9464ad6bda4a4f89967a69d3641d36c5bc` | Teardown, with 24 of its 57 pictures |
 | `../jsm-5200/JSM5200_SCH_EKEDIT.pdf` | `d2c41f57be1f454c30a0938667e6570d97d0bcae77f1f028751eae1d8907a7fa` | JSM-5200 circuit diagrams, Internet Archive |
 | `../jsm-5200/JSM-5200 Instruction Manual.pdf` | `3310777892b55f0e49b5c12b0930d33cb14ee5d2242b669360dcd2671c042349` | JSM-5200 manual, Internet Archive |
+| `round3/skidmore.pdf` | `b69e9914013ad066e14f039ec8a8a34422dc478d79fe9f9606f365ba756a5b72` | JEOL USA sheets for the JSM-6480, Skidmore College |
+| `round3/jep733.html` | `84314f8f3e2381ee622cc107cbb9b9e0458cdeed9d0b83df1efcc9a5885c8665` | JXA-733 repair notes |
+| `round3/essex.html` | `db12cf45aa2d2adcd7f11f386e4ba26f81c5382553c02d44b6bea493d71c63ef` | Essex X-Ray |
+| `round3/pella.html` | `8d454456ab8502bde007991f143fad7392434a5aa8b6a0b2fadf5aafce85e714` | Ted Pella, tungsten filaments |
+| `round4/mtn.html` | `47bd5a13a099e0214d6b29dc51166346a8ef877708f3ec91307e1a62ab09515c` | Micro to Nano, tungsten filaments |
+| `round5/extool.html` | `7f96ff9e6441832891f7ac73be3049fb7ed9078a9dcfafd1f2c9404a5434c687` | JEOL, tool for changing the filament |
+| `round5/holder_jsm6610_j_02.pdf` | `d6ebb18064db82923efffada4f730e16c175e21a7e82f8ed3486a2caa15a9600` | JEOL, holders and consumables for the JSM-6460 to 6610 |
+| `round5/holder7000.pdf` | `442efffd5e0ed2909463b440e54669b0cc792e0d6d5f02093adfcc38bf91e2ce` | JEOL, holders and consumables for the JCM-7000 |
+| `round9/jis-no2.pdf` | `f3184ffc3523f012424203a7d4a70248c315c0b286d2fc9b1211f54a53450c8b` | JEOL Korea, oil for the tank |
+| `round9/spacer-ring.pdf` | `ec1bc1eb598ac2d47eee91e741b0b819a5e26d262ec8a72f72fb09e8e6b14c57` | JEOL Korea, Wehnelt spacers |
+| `round9/hv-cable.gif` | `0fc8dc496e30e78ceb2d4d7d0fd9c959312ad59b35c445c66576e5a8a33aaf06` | JEOL Korea, high voltage cable |
+| `round9/dp-heater.pdf` | `7b163d9fde4ae8d59e53f36a7ad9d65c41f28c8ca6ff9328b7192b756a3c59eb` | JEOL Korea, [heaters for the diffusion pump](<http://www.jeol.co.kr/board_view.php3?bbs_name=WENEEDWEB_BOARD4&number=13>), also for the JSM-5600 |

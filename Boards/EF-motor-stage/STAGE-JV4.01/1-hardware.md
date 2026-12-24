@@ -123,6 +123,8 @@ The program finds out by itself at power-on *[F: 9D55; E: `axes_types`]*:
 | White 10-pin header next to EF4 | Not on the drawing, empty. Probably for a keypad with display, which the program supports *[I]* |
 | FAN | Two pins, not checked |
 
+**Switch the power off before you pull or plug a motor connector.** Deben prints this on its own [drive boxes](../../../Research/motor-stage.md#two-ef-boards-for-sale).
+
 *[S: 76, 77; P]* Sheet 77 calls the plug between the two boards "EF4" too. That is a different connector from the PC plug on sheet 76.
 
 | EF6 pin | Supply |

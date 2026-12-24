@@ -34,7 +34,9 @@ Found with Google on 2026-12-24, by the board number. eBay listings disappear, s
 - **"JSPRITE" is Deben's own name** for this program: a Sprite for JEOL. That settles the guess below. Its serial commands still differ from the Sprite's.
 - Both are EF only, without EH. So with Filipe's EH they would serve three axes, without it two.
 - In Singapore IC5 is a **Simtek STK12C68-W45**, so that type works in this board too.
-- Other sellers offer a Sprite "HR" for a JSM-6301F, and a controller "JV3.14" from a transmission microscope. Those are not our board.
+- Other Deben parts on eBay are for the Sprite and **do not fit in place of our board:** [two](https://www.ebay.com/itm/306430394650) [older keypads](https://www.ebay.com/itm/303719216076), one marked JV2.09, a [keypad JV3.14](https://www.ebay.com/itm/157722620159) from a transmission microscope, and a [drive box for the JEM-1011](https://www.ebay.com/itm/336189457665).
+- They show how the two products differ: the Sprite's version label is on the **keypad**, so its program probably sits there. JV4.01 sits on the board and needs no keypad. *[I]*
+- The drive box has 15-pin plugs for X and Y, like JEOL's cables, and a printed warning that holds for our board too: **power off before pulling or plugging a motor connector.**
 
 ## Deben Sprite manual, "JV3.01"
 
@@ -102,8 +104,16 @@ Deben's motorised aperture for the JSM-5400 and 5600 is another product, with DC
 |---|---|---|
 | [Photo of a JSM-5600 with Deben stage](https://jehrman42.github.io/dmf/deben.html), Mount Allison University, Canada, about 2010 | Two large ribbed knobs on the shafts at the stage door, labelled `X-AXIS` and `Y-AXIS`, a smaller unit for rotation between them, and a Sprite keypad. On the top of the door only a small Z knob | First-hand, **same model**, but with a Sprite |
 | [Article on a JEOL 5600 for diffraction maps](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/) (EBSD), University of Montpellier, 2008, photo on page 9 | Black ribbed units for X and Y at the front. **On top of the door a thick vertical cylinder with a scale, a ribbed knob and a cable** | First-hand, same model |
+| [Used JSM-5600LV](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600lv/293767930), CAE, photos of the stage door | Two ribbed units labelled `X-AXIS` and `Y-AXIS`. The seller says Z is moved by hand, and Z is **a slim metal shaft with engraved scale and a plain knob, without a cable** | Photos first-hand, same model |
 
-**Is the vertical cylinder a Z motor?** Not certain. Its knob looks like those of the X and Y motors. But the cable could belong to the height sensor, and the article leaves open whether Z has a motor. *[I]* On Filipe's machine, **follow its cable:** a 15-pin plug that leads to EH1 is a motor.
+**How to see whether Z has a motor:**
+
+| On top of the stage door | Meaning |
+|---|---|
+| Slim metal shaft with a plain knob, no cable | Z by hand |
+| Thick cylinder with a cable, as in Montpellier | Very probably a motor. The height sensor's cable is not at this place on the machine with hand-driven Z *[I]* |
+
+**To be sure, follow the cable:** a 15-pin plug that leads to EH1 is a motor.
 
 The article also gives practical facts:
 
@@ -130,7 +140,7 @@ The Canadian group wrote [own programs for its Deben stage](https://jehrman42.gi
 | [Used JSM-5600](https://caeonline.com/buy/scanning-electron-microscopes/jeol-5600/9157311), CAE | "Deben stage control" on a 5600 upgraded to 5610 | Seller's text |
 | [Used JSM-5600LV](https://caeonline.com/buy/scanning-electron-microscopes/jeol-jsm-5600lv/293767930), CAE | X and Y automatic, **Z by hand** | Seller's text |
 | [Mount Allison University](https://jehrman42.github.io/dmf/5600.html), JSM-5600 | Deben Sprite: X, Y and rotation | First-hand |
-| [University of Montpellier](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/), JEOL 5600 | X and Y motors, [Z not certain](#where-the-drive-units-sit) | First-hand |
+| [University of Montpellier](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/), JEOL 5600 | X and Y motors, [Z very probably too](#where-the-drive-units-sit) | First-hand |
 | Used JSM-6360LV, several sellers | Two-axis motor stage 61090(MS), 80 × 40 mm | Seller's text |
 
 So stages with two motors existed too. Our EH board is set to Z, which means three. Motors are fitted to this machine (Filipe, 2026-12-23), which axes was not said. **Look for a third drive unit,** for Z.
@@ -193,6 +203,7 @@ In `downloads/motor-stage/`, not in the repository:
 | `u632a.pdf` | U632H64 data sheet | `44c5dbc7bfcb7564a555c24c78de1a6b4fae6faa5792b48e80120e158ad3206d` |
 | `clara/ebsd2008.pdf` | Montpellier article | `4065de446ba60d92cfd0d5f22ff0ec2c5bf4bd9b82b66af0090236c942dc939c` |
 | `mta/gh/deben.jpg` | Drive units and keypad, Mount Allison | `87b2b3edee813968b4ac8eeab2eec4d218f001eaf4781d4fd039423a3741cdf5` |
+| `cae/c58.webp` | Stage door with hand-driven Z, CAE | `067832a916e13e41cc53eeded5657a33140c5b3c59ccb8a23476ade54f84081d` |
 | `ebay-ef/a*.jpg`, `b*.jpg` | Photos of the boards in Singapore (a) and Texas (b), six each | |
 
-Searched in English, German, French, Russian, Japanese and Chinese. **Second search, 2026-12-24,** with DuckDuckGo, Bing, Google, Qwant, Baidu, Naver, Arquivo.pt, Marginalia, GitHub, OpenAlex, Europe PMC and the Internet Archive. Each of the finds above came from one engine only: the boards for sale from Google, the Canadian page from DuckDuckGo. About the program, the serial commands and the unread chips there was again nothing. [clara.nz](https://clara.nz/docs/hardware/Jeol/) has firmware of a JSM-5600LV, but none for the stage. What was not found is in [the list](not-found.md).
+Searched in English, German, French, Russian, Japanese and Chinese. **Second search, 2026-12-24,** with DuckDuckGo, Bing, Google, Qwant, Baidu, Naver, Arquivo.pt, Marginalia, GitHub, OpenAlex, Europe PMC and the Internet Archive. Many finds came from one engine only: the boards for sale from Google, the Canadian page from DuckDuckGo. Image search and eBay's own search helped too. The last two rounds, also in German, Japanese and Chinese, gave no new source. About the program, the serial commands and the unread chips there was again nothing. [clara.nz](https://clara.nz/docs/hardware/Jeol/) has firmware of a JSM-5600LV, but none for the stage. What was not found is in [the list](not-found.md).

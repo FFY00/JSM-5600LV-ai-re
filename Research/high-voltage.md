@@ -237,6 +237,7 @@ The posts have no address of their own. Open the search page of the [Microscopy 
 - What caused the "L.C" error of the JSM-5800.
 - Seven questions with titles about filaments, gun alignment and one "JSM-5600" question of January 2016 in JEOL Korea's [technical forum](http://www.jeol.co.kr/board_list.php3?bbs_name=WENEEDWEB_BOARD7). Reading them needs a member login, so they were not read.
 - JEOL's manual for the [JSM-6390 series](https://microwiki.org/media/jeol/jsm-6390/jsm-6390em.pdf). The site asks for a robot check, so it was not read. **It should open in a normal browser.** Look there for the load current table and the bias setting.
+- A [parts catalogue of 178 pages](https://www.scribd.com/document/614241851/Parts-Catalogue-JEOL), called JEOL's by its title, on Scribd. No page showed without signing in, so it was not read.
 
 ## Downloaded files
 

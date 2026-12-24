@@ -59,6 +59,10 @@ list (1997–2020) in [owners-and-repairs.md](owners-and-repairs.md#vacuum). The
 - A **5600LV stuck in EVAC with no error message**, caused by **dust fibres on the chamber O-ring**
   (Aug 2017) — the **closest match to Filipe's symptom.** There PRE EVAC took its usual **~2 min** and
   EVAC normally **~2 min**; it then hung past an hour with no fault, exactly our [never-reaches-READY](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#never-reaches-ht-ready) behaviour.
+- **Dust on the chamber-door O-ring is the single most common vacuum fault on this machine.** A 2013
+  paper on one 5600LV had it **12 times in 14 years**. The cure: **clean the ring with 99.7 % alcohol,
+  then apply a thin film of vacuum grease.** Check and clean that ring **before taking anything else
+  apart.** *[[owners-and-repairs](owners-and-repairs.md#six-faults-of-a-jsm-5600lv-in-14-years), 2013 JSM-5600LV paper]*
 - A **5600LV that would not vent** because a **valve piston moved too slowly** (Mar 2011) — a gentle
   push finished it; old grease on the big column valve is the usual cause.
 - A cold-start **"DP TEMPERATURE LOW"** traced to a **bad TH2 thermostat contact** (open looks "hot",

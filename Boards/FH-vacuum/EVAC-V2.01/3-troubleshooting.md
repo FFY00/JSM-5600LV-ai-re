@@ -60,7 +60,7 @@ Normal for 15 minutes after a cold start. After that:
 
 | Check | Points to |
 |---|---|
-| TP3 rises, but stops below TP2 | Leak, wet sample, weak RP1, bad oil |
+| TP3 rises, but stops below TP2 | Leak (most often **dust on the chamber-door O-ring** — clean with 99.7 % alcohol, then a thin film of vacuum grease), wet sample, weak RP1, bad oil |
 | TP3 stays near 0 V | Gauge or cable shorted |
 | V2 and V3 LEDs on, no pumping | Valve stuck, V6 leaking, or a V3 coil that failed since the last start (its LED would still light) |
 | Vacuum is good, TP3 is fine, but PL2 is off | VR2 misadjusted or comparator U2 |
@@ -75,6 +75,8 @@ The EVAC lamp keeps blinking and **no fault ever appears**. *[E: `f_leak_seth`]*
 2. **PL1 off, TP3 steady below TP1:** leak, poor DP (oil, heater, water), dirty gauge, or VR1 set too high.
 3. **PL1 on, LD2 off for more than 15 s:** the firmware is holding back. HT permission from the LaB6 gun unit is missing (only with S2-3 ON, i.e. a LaB6 gun fitted), or the system is locked (LD1).
 4. **LD2 on, but no HT:** check FH2 pins 3 and 2. If TP3 is above 3.75 V, the hardware blocks HT.
+
+**First, clean the chamber-door O-ring.** Dust or a few fibres on it is the single most common vacuum fault on this machine — one 5600LV had it **12 times in 14 years** — and it gives exactly this "stuck in EVAC, no fault" picture. Wipe the ring with 99.7 % alcohol and apply a thin film of vacuum grease before taking anything else apart. *[[owners-and-repairs](../../../Research/owners-and-repairs.md#six-faults-of-a-jsm-5600lv-in-14-years), 2013 JSM-5600LV paper]*
 
 #### A drifted SET-H trimmer (VR1) — check before you turn it
 

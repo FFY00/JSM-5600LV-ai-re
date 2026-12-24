@@ -76,6 +76,18 @@ The EVAC lamp keeps blinking and **no fault ever appears**. *[E: `f_leak_seth`]*
 3. **PL1 on, LD2 off for more than 15 s:** the firmware is holding back. HT permission from the LaB6 gun unit is missing (only with S2-3 ON, i.e. a LaB6 gun fitted), or the system is locked (LD1).
 4. **LD2 on, but no HT:** check FH2 pins 3 and 2. If TP3 is above 3.75 V, the hardware blocks HT.
 
+#### A drifted SET-H trimmer (VR1) — check before you turn it
+
+A 2007 Chinese write-up on a JSM-5610LV describes an **EVAC lamp that blinked without end**, cured by turning a trimmer "VR1" on a console board until a lamp on the board lit; a 2008 mailing-list report has a JEOL engineer adjusting "TP1 and TP2". Both are in [owners-and-repairs](../../../Research/owners-and-repairs.md#other-reports-from-the-web). On the FH board that fits SET-H exactly: **VR1 sets the SET-H threshold at TP1, PL1 is the SET-H lamp**, and the firmware raises **no fault** if SET-H is never reached — it just stays in EVAC with the lamp blinking (65E8–6676; [finding 4](README.md#key-findings)). So a VR1 that has drifted **too high** makes a genuinely good vacuum sit just under the threshold: TP3 settles below TP1, PL1 never lights, and the EVAC lamp blinks for ever. Turning VR1 down until PL1 lights is the same cure the write-up reports. *[F: 65E8–6676, SET-H at 1-hardware §test points; the Chinese board is not named, so the match is inferred. V2.07 is expected to behave the same but is not dumped.]*
+
+**Measure first, so a real leak is not hidden and the setting is not lost:**
+1. With the machine pumping and the **DP hot**, measure **TP3** (Pirani), **TP1** (SET-H) and **TP2** (SET-L) against G1/G2. Expected static ranges: TP1 2.34–3.40 V, TP2 1.60–2.66 V ([test points](1-hardware.md#test-points-and-gauge)).
+2. **If TP3 has risen and then sits just below TP1** (and TP2 is passed, PL2 on), with no sign of a leak, dirty gauge or a weak/cold DP, SET-H is the suspect: VR1 is set too high.
+3. **If TP3 never climbs, or stops well below both**, it is a vacuum problem, not VR1 — do not turn the trimmer; chase the [pump-down fault](#pc-says-evacuation-failure) instead.
+4. **Before turning VR1, record its position** (count the turns from one end, or mark the wiper) **and write down TP1**, so the original SET-H can be restored. Turn VR1 only enough to bring TP1 just below the good-vacuum TP3, i.e. until PL1 lights; do not set it so low that a poor vacuum would also pass.
+
+**This is not what Filipe's 2022 video shows.** That video is a **hard class-1 shutdown at ~10.5 s (fault 37)** — LD3/FT1/V5/V8 drop together and VS2 draws no current ([case](#case-the-2022-failed-pump-down)) — the opposite of a VR1 drift, which never shuts down and raises no fault. So VR1 is a *separate* thing to check (useful if the current symptom is an endless-blinking EVAC lamp), not the cause of the 2022 event.
+
 ### V4 does not open (fault 27) or VV1 does not open (fault 2D)
 
 Fails about 3 minutes after V7 or VV4 switches on.

@@ -182,7 +182,7 @@ The posts have no address of their own. Open the search page of the [Microscopy 
 
 ## Still open
 
-- Resistance and heating current of a new JEOL filament. Nothing found.
+- Resistance and heating current of a new JEOL filament. JEOL's values were not found. A rough guide only: meters in videos of another 5600LV column on home-made supplies show [1.93 to 1.96 A at about 4 and 8 kV, and 1.38 to 1.44 A at 20 kV](owners-and-repairs.md#values-from-the-rebuild-videos). Nobody knows why it is lower at 20 kV, so **do not use these as a target.**
 - The oil of the tank, and a source for a new cable. Nothing found for the 5600.
 - Two articles in Microscopy Today on filament life (April 2003) and gun saturation (May 2010) could not be opened. Only their summaries were seen.
 - Whether the "L.C" error of the JSM-5800 was ever explained.

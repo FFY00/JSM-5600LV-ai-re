@@ -49,7 +49,7 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Replacement for MP8775, MB89352A, MSM5416273 | The numbers, equivalent, second source, similar types of other makers | 2026-12-23 | Nothing that fits directly |
 | Inside of the oil tank of the 5600, its oil, repair reports | High voltage tank, oil, leak, repair with the models 5200 to 6400, in six languages, mailing list 1997 to 2020, again in the evening | 2026-12-23 | [JEOL's drawing of a similar tank, and faults of other machines](high-voltage.md#the-oil-tank-and-its-failures) |
 | New high voltage cable for the 5600 | Models with HT cable, connector, repair | 2026-12-23 | [Two owners needed one](high-voltage.md#two-jsm-5600lv-with-a-bad-high-voltage-cable), no source |
-| Resistance and heating current of a JEOL filament | K-type, ohm, ampere, with the models and makers | 2026-12-23 | Nothing |
+| Resistance and heating current of a JEOL filament | K-type, ohm, ampere, with the models and makers | 2026-12-23 | No maker's value. [Rough currents from an owner's videos](owners-and-repairs.md#values-from-the-rebuild-videos) |
 | JEOL's procedure for the first HT ON after storage | Conditioning, storage, first power-on, HT, in English, German, French, Japanese | 2026-12-23 | [Our own order](high-voltage.md#first-ht-on-after-years-of-storage) from general sources |
 | Type of the LV gauge PI4 | Pirani, 12 V, 9-pin, 4-20 mA, ULVAC, Okano, JEOL LV models | 2026-12-23 | Nothing that fits. Read the label on the gauge |
 | Solenoid SDC841, trap FT1, the "10 kV" solenoid | The numbers, foreline trap 60 W 100 V, JEOL | 2026-12-23 | Nothing |
@@ -74,4 +74,4 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Faults of lens coils, lens supplies or scan coils on the JSM-5000 and 6000 series | Coil, supply, open, shorted, no focus, distorted, with the models, in English, German, Russian, Japanese, Chinese | 2026-12-23 | Nothing for these models. [A JEOL 733 log](lens-and-scan.md#signs-of-a-dead-lens) |
 | Resistance of the scan, stigmator, gun alignment and autofocus coils | The model with ohm, resistance, inductance, DIY | 2026-12-23 | Only [objective and condensers](lens-and-scan.md#coil-resistance), from a video |
 | JEOL's way to calibrate the magnification of this family | Models 5600 to 6460 with calibration, service, gain, X and Y | 2026-12-23 | Nothing. [Our own data](../Boards/CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md#check-against-2002) |
-| Text of the Japanese patents JPS5914222B2 (magnification control), JPS6166353A (scan correction), JPH08255589A | Google Patents, which asked for a robot check | 2026-12-23 | Not read. **Retry** |
+| Text of the Japanese patents JPS5914222B2 (magnification control), JPS6166353A (scan correction), JPH08255589A, JPH08264147A (beam adjustment when the lens axis is off) | Google Patents, which asked for a robot check | 2026-12-23 | Not read. **Retry** |

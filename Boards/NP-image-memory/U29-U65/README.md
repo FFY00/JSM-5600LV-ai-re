@@ -1,6 +1,6 @@
 # U29 and U65: read and check the two start-up memories
 
-For Filipe's NP board, PP02183-1. Both chips are XC17S40 memories. At every power-on U29 loads the logic chip U19, and U65 loads U32. **There is no copy yet. Without one, a dead U29 or U65 means a new NP board.**
+For Filipe's NP board, PP02183-1. Both chips are XC17S40 memories. At every power-on U29 loads the logic chip U19, and U65 loads U32. **There is no copy yet.** Without one, a dead U29 or U65 cannot be replaced: [the NP boards offered for sale carry other versions of both](../../../Research/fis-and-imaging.md#spare-np-boards).
 
 > **Status:** `check_copy.py` was tested on a real file for a sister chip. `xc17_reader` was compiled and run against a simulated chip, **not yet on a real one**.
 
@@ -55,7 +55,7 @@ For Filipe's NP board, PP02183-1. Both chips are XC17S40 memories. At every powe
 9. Unplug the Arduino, put the chip back the right way round, then do the other one.
 
 - **Use a 5 V board.** The chip drives DATA to nearly 5 V, which can damage a 3.3 V board.
-- **Pins 7 and 8 are both supply pins. Never give them more than 5.25 V.** Above 7 V the chip can be destroyed. *[DS030]* Nothing in this circuit can write to it: writing needs 12.0 to 12.5 V on pin 7. *[[Xilinx programming specification](<http://ebook.pldworld.com/_Semiconductors/Xilinx/DataSource%20CD-ROM/Rev.3%20(Q1-2001)/documents/www.xilinx.com/support/programr/files/17s00.pdf>)]*
+- **Pins 7 and 8 are both supply pins. Never give them more than 5.25 V.** Above 7 V the chip can be destroyed. *[DS030]* Nothing in this circuit can write to it: writing needs 12.0 to 12.5 V on pin 7. *[[Xilinx programming specification](http://ebook.pldworld.com/_Semiconductors/Xilinx/DataSource%20CD-ROM/Rev.3%20%28Q1-2001%29/documents/www.xilinx.com/support/programr/files/17s00.pdf)]*
 - **Pin 7 must have 5 V too.** It is the programming pin, and the maker wants it at the supply voltage in normal use. If the two ever get power separately, pin 7 comes first and goes last. *[same]*
 - **Only FF comes out?** Send `R`. The reset pin can be set either way in the chip, and the factory setting is the one that `R` uses *[programming specification]*. On this board it should be the way of `r`, because INIT drives the pin and stays high during loading. *[DS030; S: 50, 51; I]* Trying both does no harm. A spare from another board may need `R`.
 

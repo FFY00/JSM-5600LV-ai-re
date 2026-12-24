@@ -269,7 +269,7 @@ eBay listings, seen in search results only. Sellers' statements, so second-hand.
 
 | Board | Offered as from | Link |
 |---|---|---|
-| PP02183-1, image memory | JSM-5600LV, JSM-5900LV and JSM-6060LV | [Search page](https://www.ebay.ca/sch/i.html?_nkw=jeol+jsm&_sacat=0) |
+| PP02183-1, image memory | JSM-5600LV, JSM-5900LV, JSM-6060LV and JSM-6460 | [Three offers compared with Filipe's board](fis-and-imaging.md#spare-np-boards) |
 | PP02132-2, lens drive | JSM-5600LV | [Listing](https://www.ebay.com/itm/204876747600) |
 | PP02151-6, vacuum control (FH) | JSM-5600LV | [Listing](https://www.ebay.com/itm/326192042922) |
 | PP02591-1, accessory unit | JSM-6060LV | [Search page](https://www.ebay.com/sch/i.html?_nkw=jeol+sem&ssPageName=GSTL) |

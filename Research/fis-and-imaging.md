@@ -13,7 +13,8 @@ For the boards [NP](../Boards/NP-image-memory/FIS-V3.14/README.md) (Filipe) and 
 5. **The picture converter MP8775 has a maker's successor with the same 20 pins, the MP8776.** Not tried. [Details](#picture-converter-mp8775)
 6. **The live picture memory probably has a substitute too,** the Samsung KM4216C258. Not tried. [Details](#live-picture-memory-u58)
 7. **Filipe's NP board brings out everything needed to record the picture without the PC.** [How](#recording-only-without-moving-the-beam)
-8. **An open image capture device fits the voltages of JEOL's external scan input.** Not tried on a 5600.
+8. **Filipe's board type is for sale,** PP02183-1, and works as a spare if Filipe's own socketed chips move over *[I]*. [Offers and differences](#spare-np-boards)
+9. **An open image capture device fits the voltages of JEOL's external scan input.** Not tried on a 5600.
 
 ## U29 and U65
 
@@ -22,7 +23,7 @@ XC17S40 with the contents of an XCS40.
 | Finding | Source | Reliability |
 |---|---|---|
 | Reading needs only 5 V on pins 7 and 8, two fixed levels and a clock. New data comes at most 80 ns after the clock rises. No lowest speed is given | [Xilinx DS030](https://www.cs.york.ac.uk/rts/docs/Xilinx-datasource-2003-q1/datasheets/ds030.pdf) | Data sheet |
-| Size 524,288 bits, an empty chip reads all 1, writing needs 12.0 to 12.5 V on pin 7, the factory reset setting is active high. Pin 6 goes low after the last bit | [Xilinx programming specification, revision 2.1](<http://ebook.pldworld.com/_Semiconductors/Xilinx/DataSource%20CD-ROM/Rev.3%20(Q1-2001)/documents/www.xilinx.com/support/programr/files/17s00.pdf>) | Data sheet. **Our reader now uses pin 6 to prove that no clock was lost** |
+| Size 524,288 bits, an empty chip reads all 1, writing needs 12.0 to 12.5 V on pin 7, the factory reset setting is active high. Pin 6 goes low after the last bit | [Xilinx programming specification, revision 2.1](http://ebook.pldworld.com/_Semiconductors/Xilinx/DataSource%20CD-ROM/Rev.3%20%28Q1-2001%29/documents/www.xilinx.com/support/programr/files/17s00.pdf) | Data sheet. **Our reader now uses pin 6 to prove that no clock was lost** |
 | DATA reaches at least 3.86 V, so a 3.3 V board needs a divider | Same | Data sheet |
 | Format: 1,076 frames of 306 bits, each with four check bits | [Xilinx DS060](https://techwww.in.tu-clausthal.de/site/Dokumentation/IC_digital/Xilinx-FPGA/Spartan2/spartan.pdf) | Data sheet |
 | **How the check bits are calculated:** CRC-16 with polynomial 8005. The bits go in inverted, the first start bit counts as 1, and the first two data bits of the first frame both count as the first | [Project Combine](https://github.com/prjunnamed/prjcombine), `xilinx-bitstream` | Worked out by others. **We confirmed it** on the next file: all 1,077 frames fit |
@@ -66,6 +67,30 @@ Both programs set the same values: *[F; NEC data book]*
 - **Odd addresses:** in 16-bit transfers the V50 first lowers an odd start address by one, and NEC says to always choose even ones. *[NEC data books 1987 and 1991, DMA section]* This concerns only `E8` and `EA` from your own programs. JEOL's software uses even addresses.
 - Sources: [uPD72611 data sheet and manual](https://bitsavers.org/components/nec/_dataSheets/), [Fujitsu SCSI guide 1989](https://bitsavers.org/components/fujitsu/_dataBooks/1989_SCSI_Product_Guide.pdf) for the MB89352.
 - **Measured on another computer with an MB89352:** a [Sharp X1turbo owner](http://www.ops.dti.ne.jp/config/cz8/scsi.html) (Japanese) got 256 KB/s byte by byte and 539 to 640 KB/s in bursts, about 96 % of what a 4 MHz Z80 can do. *First-hand.* terminus' board reaches about 900 KB/s. **Both fit the rule that the processor sets the limit, not the chip.** *[I]*
+
+## Spare NP boards
+
+Seen on eBay on 2026-12-24, found with Bing by the board number. All are **PP02183-1, the same board as Filipe's.** Prices without shipping. Sellers' statements on condition were not checked, and listings disappear.
+
+| | [A](https://www.ebay.com/itm/307232814626) | [B](https://www.ebay.com/itm/277451818423) | [C](https://www.ebay.com/itm/158158226093) | Filipe's *[P]* |
+|---|---|---|---|---|
+| Price | 425 USD | 526 USD | 750 USD | |
+| Model on the labels | 6460 | 5910 | 6060 | 55/56, 5600 |
+| FIS program U20, U21 | 3.16 | **3.14** | 3.23 | **3.14** |
+| Line tables U33 to U36 | 1.01 | 1.01 | 1.01 | 1.01 |
+| Font U70 | TR0102-006, 1.00 | TR0102-006, 1.00 | TR0101-003, 1.00 | TR0101-003, 1.00 |
+| Start-up memory U29 | 10000C | 10000C | 10000C | **10000B** |
+| Start-up memory U65 | 10001A | 10001A | 10001B | **10002A** |
+| Green wire at U24 | Yes | Yes | Yes | **No** |
+
+*[Labels read in the sellers' photos]*
+
+- **What the offers are good for:** a board with working soldered parts, such as the logic chips U19, U32 and U67, the SCSI chip, the memories and the picture converter. **Move all nine of Filipe's own socketed chips over:** U20, U21, U29, U33 to U36, U65 and U70. Set S1 as on Filipe's board. *[I, not tried]*
+- **⚠ U29 and U65 from these boards are not copies of Filipe's.** U29 is one letter later, and U65 has another number, so its contents are probably a different design for other models *[I]*. **Reading Filipe's own two chips is still necessary.** The strange ones are good for practice with [our reader](../Boards/NP-image-memory/U29-U65/README.md).
+- **The green wire** joins U24 pins 14 and 7. It puts the X-ray clock on NP16 pin 2 and the input EXT2. *[P; S: 50]* Filipe's board works without it, so note it and compare before use.
+- **The price is negotiable by a lot:** board A was sold for **51 USD** on 2026-09-22 and came back at 425 USD. The torn label on U33 and a sticker show that it is the same board. *[P]*
+- One more listing says "for JSM-5600LV" ([196489806954](https://www.ebay.com/itm/196489806954)). Its price and photos were not seen. Offers at Alibaba and module-dcs.com were seen in search results only.
+- The labels also show that FIS versions **3.16** and **3.23** exist. We have neither.
 
 ## Analogue chips on NP
 
@@ -181,3 +206,7 @@ In `Research/downloads/fis-and-imaging/`, not in the repository.
 | `msm5416273.pdf` | OKI MSM5416273 data sheet, link above | `0321039cf7636152406f5229426b06712e689280c811d1a572dfb17f88ff09dd` |
 | `km4216c258.pdf` | Samsung KM4216C258 data sheet, link above | `3277d70a3b53bd315c13648a9f65bab770eb7e7e81a46b93f6bebfbfc7aca6a8` |
 | `makarewicz-2009.pdf` | Thesis, link above | `1c7339bbfd2026198a21712cfd7804a20fe3da8693ab565ac399b2778f1a250f` |
+| `ebay-np/a1.jpg` to `a5.jpg` | Photos of listing A | first file `60274bc276a08fd07a03e056b327aa88585bb680ea331a69d9d394048834da36` |
+| `ebay-np/b1.jpg` to `b5.jpg` | Photos of listing B | first file `9e6360d5d8628fda91767d17ab54db04f14cc640b04b3ee320dfaa704c187377` |
+| `ebay-np/c1.jpg` to `c7.jpg` | Photos of listing C | first file `4526ef62fc613b72225b963a6e19fdc665734c394bd9cdb72bca5344f3e1c605` |
+| `ebay-np/d1.jpg` to `d5.jpg` | Photos of the September sale of board A | first file `aa92262a6ce2e05e1991f934dbfe689332c6ce8d3ab783a8827beaf5b370fbce` |

@@ -9,8 +9,8 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Power or resistance of the diffusion pump heater | Models with heater, watt, ohm, "DP heater fault" | 2026-12-23 | Nothing for JEOL pumps. **Found later:** [100 V, 600 W, from an owner](owners-and-repairs.md#diffusion-pump-heater) |
 | PA45 data sheet | Maker, Cirrus, data sheet sites, Internet Archive | 2026-12-23 | [Found](parts-and-drawings.md#power-amplifier-pa45) on the second try, in the Internet Archive |
 | Gate threshold of the 2SK405 | Data sheet sites, sellers | 2026-12-23 | Graded O and Y, no numbers |
-| HPM-1.1N-NT, high voltage for the photomultiplier | Matsusada site, search | 2026-12-23 | Only the later HPMS series |
-| E849-18, socket of the photomultiplier | Hamamatsu catalogues | 2026-12-23 | Others of the E849 family only |
+| HPM-1.1N-NT, high voltage for the photomultiplier | Matsusada site, search, again with DuckDuckGo | 2026-12-23, 2026-12-24 | No data sheet. [Used ones are for sale](accessories-and-detectors.md#socket-and-high-voltage) |
+| E849-18, socket of the photomultiplier | Hamamatsu catalogues, DuckDuckGo | 2026-12-23, 2026-12-24 | Others of the E849 family only |
 | EWS-L7, E-Z-204, KE320 | Part numbers, Japanese makers. On 2026-12-24 again with DuckDuckGo and Bing | 2026-12-24 | Nothing. Read the label of the fitted part. The second search did find [TG-01A and MQT8K60XD](parts-and-drawings.md#thermostat-th2-and-the-bias-motors) |
 | JEOL software between 5.26 and 8.20 (5.50, 1.23.0.4) and lists of changes | Version numbers with the model names, `jsm5000.exe`, `semmgr32` | 2026-12-23 | [Only 8.20 is named](software.md#versions-of-the-software) |
 | More about JEOL software 2.05 | The number with JSM-5600, installation CD, Windows 95, forum | 2026-12-23 | Only [one owner's posts](owners-and-repairs.md) |
@@ -27,14 +27,14 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | H8/330: time from writing a byte to its start | Manuals of the H8/330 and H8/3042, migration guide, errata, forums, MAME | 2026-12-23 | [Not stated anywhere](operation-panel.md#processor-h8330). Needs a measurement |
 | Faults or repairs of the operation panel | Panel, knob, joystick, keyboard with model names 5500 to 6510, in seven languages | 2026-12-23 | Only the [JSM-6060 report](operation-panel.md#a-panel-brought-back-to-life-jsm-6060) |
 | Other programs or adapters for the operation panel | GitHub, Hackaday, EEVblog, `OKB.EXE`, protocol, emulator | 2026-12-23 | Nothing |
-| AP000380, JEOL's photomultiplier | The number, with JEOL, Hamamatsu, SEM | 2026-12-23 | [Type found from the pins](accessories-and-detectors.md#photomultiplier): very probably R647 |
-| Pins of JEOL's external scan sockets, MP-65250, ESITF, PK02321 | The numbers, "external scan" with the models 5600 to 6490, EDS, EBSD and lithography makers | 2026-12-23 | One owner's report and one sale. [Our own pins](../Boards/AT-accessories/ACU-V1.08/5-interfaces.md#external-scan) come from the drawings |
-| LBG board, LaB6 supply of the 5600 | LaB6 with the models, gun, bias, conversion | 2026-12-23 | Only that it was an option |
-| Beam blanker made for the 5600 | Blanker with the models, BBD-40, BBD-64 | 2026-12-23 | [General types for JEOL](accessories-and-detectors.md#beam-blanker) |
-| Scintillator size of the 5600 | Six sellers, JEOL supplies, seven languages | 2026-12-23 | [Probably 8.8 x 2 mm](accessories-and-detectors.md#scintillator). Measure the old one |
-| Spare part or repair of the backscatter detector | JEOL, BEI, diode, quadrant, with the models | 2026-12-23 | Nothing |
-| Airlock and probe current detector of the 5600 | Option lists, brochures, MP numbers | 2026-12-23 | Only later models |
-| EDAX "Beam Control Interface" 9499.089.08660 | EDAX service site, Internet Archive | 2026-12-23 | The server was down. **Retry** |
+| AP000380, JEOL's photomultiplier | The number, with JEOL, Hamamatsu, SEM | 2026-12-23, 2026-12-24 with DuckDuckGo and others | [Type found from the pins](accessories-and-detectors.md#photomultiplier): very probably R647 |
+| Pins of JEOL's external scan sockets, MP-65250, ESITF, PK02321 | The numbers, "external scan" with the models 5600 to 6490, EDS, EBSD and lithography makers | 2026-12-23, 2026-12-24 with DuckDuckGo and others | One owner's report and one sale. [Our own pins](../Boards/AT-accessories/ACU-V1.08/5-interfaces.md#external-scan) come from the drawings |
+| LBG board, LaB6 supply of the 5600 | LaB6 with the models, gun, bias, conversion | 2026-12-23, 2026-12-24 with DuckDuckGo and others | Only that it was an option |
+| Beam blanker made for the 5600 | Blanker with the models, BBD-40, BBD-64 | 2026-12-23, 2026-12-24 with DuckDuckGo and others | [General types for JEOL](accessories-and-detectors.md#beam-blanker) |
+| Scintillator size of the 5600 | Six sellers, JEOL supplies, seven languages | 2026-12-23, 2026-12-24 with DuckDuckGo and others | [Probably 8.8 x 2 mm](accessories-and-detectors.md#scintillator). Measure the old one |
+| Spare part or repair of the backscatter detector | JEOL, BEI, diode, quadrant, with the models | 2026-12-23, 2026-12-24 with DuckDuckGo and others | Nothing |
+| Airlock and probe current detector of the 5600 | Option lists, brochures, MP numbers | 2026-12-23, 2026-12-24 with DuckDuckGo and others | Only later models |
+| EDAX "Beam Control Interface" 9499.089.08660 | EDAX service site, Internet Archive, DuckDuckGo, Naver, Seznam | 2026-12-23, again 2026-12-24 | The server is still down. [A copy exists, locked with a password](accessories-and-detectors.md#eds-systems) |
 | Contents or description of the firmware JV4.01 and the chips B032, B300, B3001, B3002 | The numbers with Deben, JEOL, stage, GAL, EPROM, in six languages. Again with ten other engines | 2026-12-24 | Nothing. But [two boards with these chips are for sale](motor-stage.md#two-ef-boards-for-sale), and [the sister product's manual exists](motor-stage.md) |
 | Deben's test program in C for the Sprite, protocol of JV4.x | Deben's old sites in the Internet Archive, GitHub, search | 2026-12-23 | Only mentioned, never published |
 | Open replacement for a JEOL or Deben stage controller | Stage, stepper, encoder, SEM, retrofit, GitHub, Hackaday | 2026-12-23 | [Commercial ones only](motor-stage.md#replacement-controllers) |

@@ -20,7 +20,7 @@ Each topic has one page. Add your row when you add a page.
 | [Vacuum system](vacuum.md) | The FH driver chips (why they overheat), pumping-down faults, pumps, gauges, oil, a JSM-6060 revival log |
 | [H8/338 processor and its ROM](h8-338.md) | The processor, PROM mode, and how to read the chip despite the dead A10 pin |
 | [Operation panel](operation-panel.md) | Panel MP-65150 (OKB), its processor, knobs and joystick, a panel revived on a JSM-6060 |
-| [Accessories and electron detectors](accessories-and-detectors.md) | Photomultiplier and scintillator replacement, external scan, EDS, lithography, JEOL options |
+| [Accessories and electron detectors](accessories-and-detectors.md) | Photomultiplier and scintillator replacement, chamber ports, external scan, EDS, lithography, JEOL options |
 | [Motor stage](motor-stage.md) | Deben's stage controller, its sister product Sprite, motors and encoders, spare chips, dangerous drivers |
 | [Logic, memory and converter chips](logic-chips.md) | How long GALs and EPROMs last, how to copy NP U29, U65 and U67, replacements, video and D/A chips |
 | [FIS and imaging](fis-and-imaging.md) | Real speed of the V50, SCSI speed, reading and checking U29 and U65, open image capture devices |

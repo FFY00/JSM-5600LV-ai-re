@@ -1,6 +1,6 @@
 # Accessories and electron detectors
 
-What the web knows about JEOL options for this family, about connecting EDS and lithography systems, and about the detectors. Searched on 2026-12-23 in seven languages. Quality marks are explained in the [README](README.md).
+What the web knows about JEOL options for this family, about connecting EDS and lithography systems, and about the detectors. Searched on 2026-12-23 in seven languages, and again on 2026-12-24 with [other search engines](#second-round-with-other-search-engines). Quality marks are explained in the [README](README.md).
 
 ## The short answer
 
@@ -9,7 +9,8 @@ What the web knows about JEOL options for this family, about connecting EDS and 
 3. **MP-65250 is JEOL's order code for the external scan kit** ESITF, our [ES board](../Boards/ES-external-scan/README.md). A JSM-5600LV had it, and the JSM-6060LV used it too.
 4. **Lithography systems have been connected to this model.** NPGS lists the 5600. They need only two scan voltages, one switching signal and the video.
 5. **A beam blanker can be added** at the port of the probe current detector, on the column opposite the final aperture. Whether it fits a 5600 must be asked.
-6. **No pin list for JEOL's external scan sockets was found.** Our own page, from the drawings, stays the only source.
+6. **JEOL's drawing of the chamber ports exists:** positions and sizes for EDS, WDS, EBSD and both detectors. [Details](#chamber-ports)
+7. **No pin list for JEOL's external scan sockets was found.** Our own page, from the drawings, stays the only source.
 
 ## What it means for Filipe's microscope
 
@@ -50,6 +51,7 @@ Sources: [Hamamatsu R647](https://www.hamamatsu.com/us/en/product/optical-sensor
 |---|---|---|
 | Socket E849-18 | Not listed. The current [E849-35](https://www.hamamatsu.com/us/en/product/optical-sensors/pmt/accessory-for-pmt/d-type-socket-assembly/E849-35.html) is for the same tubes: 3.63 MΩ, 1,250 V, negative supply | Keep the old socket if it is good. The case and cables of the new one may differ |
 | Supply HPM-1.1N-NT | No data sheet. A sister, [HPM-1.1NC](https://www.matsusada.co.jp/product/power-supplies/board-mount-high-voltage-modules/hpm-c/), gives −1.1 kV and 1.5 mA from 11 to 16 V, with **0 to 6 V control, the same as ours** | Best lead for a replacement. Seen in search results only: check pins and size with the maker |
+| The same HPM-1.1N-NT, used | Offered in [Taiwan](https://www.ruten.com.tw/item/22633369470252/), taken from a **JSM-5610**, August 2026. Also several times at auction in Japan. Search results only, the pages refuse automatic reading | An identical spare can be bought. So the JSM-5610 uses the same supply |
 | Sister HPM-1.1ND | Control 0 to **5 V** | Needs a different control voltage |
 
 At 1,100 V the divider of an E849-35 draws 0.30 mA *[C]*, so 1.5 mA is plenty.
@@ -80,12 +82,32 @@ No seller names the 5600. **Measure the old tip before ordering.**
 
 | Other way | Remark |
 |---|---|
+| Made to measure in Japan | [Daiwa Techno Systems](https://www.daiwatechno.co.jp/product/e-microscope/scintillator/) makes scintillators for this kind of detector: 7 to 30 mm, 1 to 3 mm thick, **with or without a metal film**, peak at 420 nm, 80 ns. That fits our tube and size |
 | YAP crystal, aluminium coated | Lasts very long, can be polished and coated again. Blue light, fits the tube |
 | YAG crystal | Yellow light, about 560 nm. **A poor match for an R647** *[I]* |
 | [Recoating service](https://semicro.org/pages/scintillators-light-pipes) | The seller polishes the light pipe and puts on new P47. Aluminium costs extra |
 | Making one | [Comins 1978](https://www.semanticscholar.org/paper/Preparation-and-evaluation-of-P-47-scintillators-a-Comins-Hengstberger/7bb72fb2d9f16c0400b9ba8f258c011d07d1c472): P47 powder settles out of a thin suspension. A [1981 paper](https://www.researchgate.net/publication/229704087_Preparation_of_P-47_scintillators_for_STEM) adds a 60 nm aluminium film, which gave 1.85 times the light at 20 kV. Read as summaries only |
 
 The T200 manual gives JEOL's sign for replacement: a noisy picture at a correct exposure, or aluminium that peels off. It also puts a **thin film of silicone oil** between light pipe and tip. Our manual does not mention oil, so do not add it without a reason.
+
+## Chamber ports
+
+**Source:** [Modifications to a JEOL 5600 for EBSD](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/UMR-CNRS-UM2-5243-Modifications-to-JEOL-5600-Scanning-Electron-Microscope-to-Allow-EBSD-Mapping-at-Constant-Working-Distance-Using-X-and-Y-Stage-Axes-article-Geosciences-Montpellier-2008-05.pdf), Geosciences Montpellier, May 2008, 11 pages. First-hand, for a **JSM-5600**, with parts of JEOL's own chamber drawing. So the numbers are reliable, but measure before you cut metal. Whether the LV chamber is the same is not stated.
+
+Seen from above, with the stage door at the front. Angles are from the beam axis.
+
+| Port | Where | Size |
+|---|---|---|
+| Secondary electron detector | Left, 2° towards the back | Hole 50 mm (+0.1), four M4 screws 7 mm deep on a 64 mm circle. Outer face 108.5 mm from the beam |
+| Backscatter detector | Left front, 27° in front of the left-right line | Hole 26 mm H8 (+0.033) |
+| EDS | Back left, 40° from straight back | Not given |
+| Pump opening | Straight back, 170 mm from the beam | 55 mm |
+| WDS | Back right, 35° from straight back | Plate 122 × 187 mm. Four through holes of 6.6 mm, 104 × 173 mm apart. O-ring groove 7 mm wide around 97 × 144 mm. The size of the opening behind it is not shown |
+| "OM port", used for the EBSD camera | Right, 10° towards the front | Not given |
+
+The **front of the collector is 25.5 mm from the beam axis**, and its cone is 42 mm long. Useful for a home-made detector.
+
+**What they changed:** the secondary electron detector moved to a 50 mm hole in the WDS plate. Then the stage can tilt to 70° towards the camera on the right. The EDS detector must be pulled back for that. An unused WDS port is therefore the easiest place for an own flange, because only a flat plate has to be made *[I]*.
 
 ## Checks on the machine
 
@@ -122,7 +144,7 @@ No spare part, supplier or repair report for the JEOL four-segment detector was 
 
 | Source | What it says | Compared with our pages |
 |---|---|---|
-| [EDAX service page](https://engineer.edax.com/Service/TSL/Imaging/JEOL_Home_TSL.htm) | Document 9499.089.08660, "Beam Control Interface", August 2004, for JSM-55xx, 5600, 5800, 5900 and later. A second one of 2009 for the newer SG-II box | So EDAX drove the beam of this model. **The site was down,** read in search results only. Wiring unknown |
+| [EDAX service page](https://engineer.edax.com/Service/TSL/Imaging/JEOL_Home_TSL.htm) | Document 9499.089.08660, "Beam Control Interface", August 2004, for JSM-55xx, 5600, 5800, 5900 and later. A second one of 2009 for the newer SG-II box | So EDAX drove the beam of this model. **The site is still down.** The Internet Archive has a [copy of the document](https://web.archive.org/web/20180404061634/http://engineer.edax.com:80/Service/TSL/Imaging/Files/Jeol/9499.089.08660-SG.V6.pdf), 15 pages, but it is **locked with a password**. We did not try to open it. EDAX could be asked for it |
 | [Oxford INCA Wave manual](https://wdusergroup.tripod.com/TMWavemanuals/tmwave_jeol_range_1.pdf), JSM-840 to 6400 | The beam current is read at the stage plug that also serves the touch alarm. **The touch alarm does not work then** | Agrees with our [holder wire](../Boards/AT-accessories/ACU-V1.08/5-interfaces.md). Read in search results only |
 | [Teardown of an Oxford detector](https://www.21ic.com/article/854170.html), Chinese, 2020 | The detector came from a JSM-5600LV. A Link Pentafet with liquid nitrogen. Its window was broken and **leaked air into the chamber** | A damaged EDS detector is a possible vacuum leak on this model |
 
@@ -167,6 +189,22 @@ AP000380, E849-18 data, HPM-1.1N-NT data, the LBG board, JEOL pins for external 
 
 **Worth another try:** the EDAX page, when its server works again.
 
+## Second round with other search engines
+
+On 2026-12-24, about 40 searches in English, Japanese, Chinese, Korean, Czech, French, German and Russian.
+
+DuckDuckGo in a browser was the best. It found the supply listings and the Chinese teardown. The index of the Internet Archive had the EDAX document. Bing, Naver, Seznam, OpenAlex and GitHub gave nothing new. All engines are compared in the [README](README.md#search-engines-and-archives).
+
+**Also found:** a teardown of a whole JSM-5600LV column, July 2020, in Chinese ([copy with pictures](http://www.51hei.com/BBS/dpj-193836-1.html), first published on mydigit.cn). The owner sent 500 mA through each coil and looked with a thermal camera which one got warm. A photo of the notes lists the plugs:
+
+| Plug | Notes in the photo | Compared with our [lens board page](../Boards/CE-lens-drive/README.md#connectors) |
+|---|---|---|
+| CE1 | White and red: upper coil. Black and green: lower coil | Same pairs. So **CL1 is the upper condenser and CL2 the lower** |
+| CE4 | First group, label half hidden, taken as upper: grey and blue X, white and black Y. Lower coils: red and brown X, yellow and green Y | Same pairs, except green where our drawing has orange. So **the tilt coils are the upper pair and the shift coils the lower** *[I]* |
+| CE5 | A drawing of the eight stigmator coils. By pin pairs, going round from the front: 9-10, 11-12, 13-14, 15-16, 1-2, 3-4, 5-6, 7-8 | In our numbers: 1, 2, 7, 8, 5, 6, 3, 4 *[I: pin 1 = A1, pin 2 = B1]*. So the four Y coils are at the front, back and sides, and the four X coils between them. That is what a stigmator needs |
+
+First-hand and this model, but handwritten, and from which side the ring is drawn is not said. **Do not copy the 500 mA for the stigmator coils:** our board gives them 25 mA at most.
+
 ## Downloads
 
 In `Research/downloads/accessories/`, not in Git.
@@ -175,6 +213,7 @@ In `Research/downloads/accessories/`, not in Git.
 |---|---|---|
 | `hamamatsu-pmt-1998.pdf` | Photomultiplier catalogue, linked above | `5620b4941cc81011b9ba5eb70cc542965628a2ed99fcae3fd08db746334c26c8` |
 | `elphy-plus-manual.pdf` | Raith, linked above | `b740f7ba626f7405143bca35f56180967ff2f903850f94eadf7030e58bb7cb19` |
+| `ebsd-jsm5600-2008.pdf` | EBSD changes to a JSM-5600, linked above | `4065de446ba60d92cfd0d5f22ff0ec2c5bf4bd9b82b66af0090236c942dc939c` |
 | `npgs-v8-v9-manual.pdf` | NPGS, linked above | `8281d9f5fd040ea18596caec251dc259903ea98d69921267575772285af851f2` |
 | `deben-pcd-blanker.pdf` | Deben, linked above | `b813d2e6e9a8846904a7095184bad069aab23b17f2dba1745b7da731b0a4ddfa` |
 | `seikei-beam-draw.pdf` | Seikei University, linked above | `3138eeea71706bba7ba22bbb8315fed4625a6d6d944ce0099d7a46e5f2e1be18` |

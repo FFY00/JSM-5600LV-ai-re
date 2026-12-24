@@ -8,6 +8,7 @@
 
 | Symptom | Likely cause | Go to |
 |---|---|---|
+| **HT is on, and HT OFF in the program does nothing** | The bus has stopped, often because one board hangs | **[Get HT off first](#ht-is-on-and-the-pc-cannot-switch-it-off)** |
 | Nothing responds to the PC, though the vacuum system may still run | The bus does not start. EVAC keeps pumping without it | [Find the missing board](#find-the-missing-board) |
 | Everything stops responding after working for a while | A board dropped out, or AUTO hangs | [What you see](#what-each-failure-looks-like) |
 | Everything stops for about 3 s, then works | One board restarted. Check its supply and reset | [What you see](#what-each-failure-looks-like) |
@@ -21,6 +22,29 @@
 | Bus is fine, PC still gets nothing | FIS or the PC link | [PC link](../pc-to-hardware/4-troubleshooting.md) |
 
 **Without an adapter:** look at the LEDs on FH (LD4), CD (LD2) and the FIS board (LD1, LD2). They only show that somebody sends. A bus that searches for a missing board flickers too. *[S: 21, 44, 49; I]*
+
+## HT is on and the PC cannot switch it off
+
+**When the bus stops, the PC shows no error.** It goes on showing "HT ON" and the last values, and HT really stays on. The HT button does nothing, and after about 9 s the PC may beep.
+
+1. **Key switch to START for 1 to 2 s.** It switches HT off in hardware and also resets every board except the operation panel, so it cures a hang too. *[S: [the path](../../Hardware/power-on-and-interlocks.md#switching-ht-off-with-the-key)]*
+2. **The program then shows "Disconnected!!" and closes itself.** Press OK. If it stays open, close it.
+3. **When you start it again, untick "Image appears automatically"** in the windows Sample and Gun, before the vacuum is ready. If it is ticked, HT comes on by itself after the pump-down.
+4. **If anything is unclear, or before anyone touches the machine:** key to OFF, main breaker off, mains plug out.
+
+**What works while the bus is stopped** *[E: all six programs, HT on, EOS hung or its queue stuck, `eos_hangs`; not tried on a microscope]*
+
+| Action | HT |
+|---|---|
+| **Key to START** | **Off** |
+| VENT button on the front panel | Off in about 1 s, before a valve opens. **Not advised:** air enters while the filament is still warm, and the bus stays dead |
+| HT OFF in the program, once or 5 times | **Stays on** |
+| Vent in the program | **Stays on.** EVAC never gets it |
+| Closing the program | **Stays on** |
+| EVAC button | Stays on |
+| Reset of FIS or the LV board alone | **Stays on.** After a FIS reset the program closes with "Disconnected!!", and shows "HT Ready" (off) when started again |
+| HT button of the operation panel | There is none, and its keys go through the PC anyway |
+| Waiting | Stays on. Nothing recovered in 5 minutes |
 
 ## Listen to the bus
 
@@ -130,7 +154,7 @@ Then check that board: supply, reset, processor, and at last its driver chip ADM
 
 This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC V2.01.
 
-**A board that is still missing after 15 s has its own fault:** supply, cable, driver chip or a program that does not run. Reset that board, not FIS. If its reset does not help, resetting FIS will not help either. **The exception is a hung program:** the board may still answer on the bus but refuse every message. That board needs a reset.
+**A board that is still missing after 15 s has its own fault:** supply, cable, driver chip or a program that does not run. Reset that board, not FIS. If its reset does not help, resetting FIS will not help either. **The exception is a hung program.** The board is silent, or it answers but refuses every message, or it sends empty messages. It has no watchdog that restarts it, so it needs a reset. **If HT is on, [get it off first](#ht-is-on-and-the-pc-cannot-switch-it-off).**
 
 **Plugging or unplugging cables with the power on was only simulated.** Do not do it on the microscope.
 
@@ -144,6 +168,8 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 | A board restarts | The same, then a full search. 2.7 s for EVAC | By itself |
 | FIS restarts | `20` ten times (3 times if AUTO V1.24 says it), then only `FA` for about 5 s, then a normal start | By itself |
 | FIS dead or unplugged | Only `FA`, never `FB` | No |
+| **EOS program hangs.** The image was being moved (joystick) 2 s after the focus wobbler was switched off, or during a kV change or lens reset with the wobbler on | Looks like a missing EOS: `FA FB 21 21 FB 22` every 33 ms with V3.14, `FA FB 22` every 23 ms with V1.32. LD1 on CD stays lit. **HT OFF from the PC does not work.** Seen in 10 of 20 tries with the wobbler switched off in JEOL's program while the joystick was held *[E: [`eos_hangs`](../virtual-microscope/listings/eos_hangs.txt), [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults)]* | **No.** [Key to START](#ht-is-on-and-the-pc-cannot-switch-it-off). **To avoid it: wobbler off, wait 3 s, only then move the image** |
+| **A board is stuck at a length byte `FF`** (very rare, follows from the next rows) | That board sends an empty message, `F1 00`, at every turn. All boards lose their place, log in again after 1 to 3 s, and so on for ever. **HT OFF from the PC does not work.** [Details](#a-stuck-send-queue-blocks-the-bus) | **No.** Key to START |
 | AUTO program hangs | One message and `F9`, over and over. Every 15 ms with V1.32, every round with V3.14 | No. Reset the CD board |
 | LV program hangs | The same as for AUTO: it blocks all boards *[E: LV V1.07]* | No. Press S1 on the FP board |
 | A report from a timer falls into a reply that is just being stored, in EOS or LV (rare) | EOS: the same old or meaningless messages at every turn of `22`, with no question before them. LV: pieces of old messages at the turn of `31`. *[E: [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults), [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#a-pressure-report-can-break-the-send-queue)]* | EOS: no. HT off, then reset or restart the microscope. LV: by itself after 1 to 3 s |
@@ -160,6 +186,22 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 *[E: scenarios of the same kind in [scenarios.txt](listings/scenarios.txt)]*
 
 **A driver chip that stays on** holds the line at one level, and nothing gets through. This was not simulated. To find it, unplug boards one after another with the power off, starting at the far ends, and look at the line each time. With a required board unplugged the bus will not run, but clean `FA` and `FB` bytes show that the line is free again. *[I]*
+
+## A stuck send queue blocks the bus
+
+All boards with this bus program keep their messages in a ring: one length byte, then the message. If two routines write at the same time, the ring breaks, and the board reads lengths from the middle of old messages.
+
+| Length byte it finds | What happens |
+|---|---|
+| 01 to FE | A wrong message of that length, then it reads on. Usually it finds its place again. HT OFF still works |
+| 00 | An empty message, `F1 00 00`. The bus stumbles for a few seconds at most, then the board reads on |
+| **FF** | **An empty message, `F1 00`, for ever.** The program adds 2 to the length, FF becomes 1, and the reading position never moves |
+
+*[F: EOS 154E–1598, AUTO isr_serial_tx, EVAC 82CC; E: the byte was put in by hand]*
+
+**This is the same in EOS, AUTO, HT, EVAC, LV and the ACU.** With FF put into the ring of each of them, 12 tries in all, HT OFF from the PC never worked within 20 s, once it did after 23 s. *[E: `stuck_queue.py length`]*
+
+**Can it happen by itself?** The byte FF must be in the ring, for example from EOS `3DFF` (end of an image shift) or `8CFF`. Then the ring must break at the wrong moment. In the simulation the joystick was stopped and moved again, and the ring of EOS was broken then, by hand, 66 times. It found its place again in 59 cases, went on with wrong messages in 5, and **was stuck at FF in 2. Only in these 2 did HT OFF fail.** With the image moving without a stop: 128 breaks, never stuck. *[E: `stuck_queue.py break`]* The break itself is already rare, [about 3 in 32,000 commands](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults) during an image shift, so nobody may ever see this. The other boards were not searched for a natural way.
 
 ## FIS restarts while HT is on
 
@@ -183,6 +225,8 @@ START resets FIS, EVAC, EOS, AUTO, LV and the ACU too, but not the operation pan
 > **⚠ Danger:** **After a restart of only the HT board, the PC still shows the old kV and "HT on". In fact HT is off, and the next HT ON gives 30 kV**, whatever the screen says. *[E: `ht_restarts`, with FIS V3.14 and HT V1.21; not tried on a microscope]*
 
 Why: the board starts with kV code 00, which is 30 kV, and sends no report. FIS keeps the old values for the PC and does not send the kV again.
+
+> **HT can also come on by itself, with 30 kV.** With "Image appears automatically" ticked, the PC sent HT ON after the next vent and pump-down, although its own value still said that HT was on. With the box empty it did not. *[E: JEOL's program 5.26 in Wine, 2026-12-23]*
 
 **What you notice:** the picture goes dark, the load current stops changing, and the first press of the HT button seems to do nothing. That press sends HT OFF. The second one switches on with 30 kV.
 

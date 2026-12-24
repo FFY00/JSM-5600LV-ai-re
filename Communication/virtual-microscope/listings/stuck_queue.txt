@@ -1,0 +1,32 @@
+# stuck_queue.py length: a message with this length byte put into the send queue of one board, HT on, then HT OFF in the program after 30 s (waited 25 s)
+EOS  length byte FF: STUCK    HT STILL ON
+EOS  length byte FF: STUCK    HT STILL ON
+EOS  length byte 00: moved on HT off after 0.1 s
+EOS  length byte 00: moved on HT off after 0.1 s
+HT   length byte FF: STUCK    HT off after 23.1 s
+HT   length byte FF: STUCK    HT STILL ON
+HT   length byte 00: moved on HT off after 0.1 s
+HT   length byte 00: moved on HT off after 0.1 s
+AUTO length byte FF: STUCK    HT STILL ON
+AUTO length byte FF: STUCK    HT STILL ON
+AUTO length byte 00: moved on HT off after 0.1 s
+AUTO length byte 00: moved on HT off after 0.1 s
+EVAC length byte FF: STUCK    HT STILL ON
+EVAC length byte FF: STUCK    HT STILL ON
+EVAC length byte 00: moved on HT off after 0.1 s
+EVAC length byte 00: moved on HT off after 0.1 s
+LV   length byte FF: STUCK    HT STILL ON
+LV   length byte FF: STUCK    HT STILL ON
+LV   length byte 00: moved on HT off after 0.1 s
+LV   length byte 00: moved on HT off after 0.1 s
+ACU  length byte FF: STUCK    HT STILL ON
+ACU  length byte FF: STUCK    HT STILL ON
+ACU  length byte 00: moved on HT off after 0.1 s
+ACU  length byte 00: moved on HT off after 0.1 s
+
+# The queue of EOS broken while the joystick is stopped and moved again (first run, 400 random cases)
+  60  recovered within 11 s
+   2  recovered within 31 s, HT OFF works
+   5  goes on with wrong messages, HT OFF works
+   2  STUCK at length byte FF, HT OFF FAILS
+ 331  no room in the queue, not tried

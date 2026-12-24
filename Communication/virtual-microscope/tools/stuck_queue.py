@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""What a broken send queue of one board does to the whole microscope, with HT on. The start takes about 2 minutes.
+
+usage: stuck_queue.py --sw FOLDER length             FOLDER as for sessions.py
+       stuck_queue.py --sw FOLDER break [FROM TO]    numbers of the random cases, default 0 100
+  length  puts a message with length byte FF or 00 into the queue of each board (EOS, HT, AUTO, EVAC, LV, ACU), then tries HT OFF
+  break   the image is moved with the joystick, stopped and moved again. Then the queue of EOS is broken as its timer would do it,
+          when it interrupts the main program that is storing a reply. Only this one moment is made by hand, the rest is what the programs do
+STUCK = the reading position did not move for 20 to 30 s."""
+import argparse, collections, os, pickle, random, sys, tempfile, traceback
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sessions as S, vscope
+READ = {'EOS': 0xF82F, 'HT': 0xF8A5, 'EVAC': 0xF85F, 'LV': 0xF7E5, 'ACU': 0xF7D5}      # reading position. The writing position is 3 higher
+
+
+def parallel(jobs, n):
+    """Every job continues from the same moment, in a copy of this process."""
+    run = []
+    def end(): p, h = run.pop(0); d = h.read(); os.waitpid(p, 0); return pickle.loads(d)
+    for f, a in jobs:
+        r, w = os.pipe(); p = os.fork()
+        if not p:
+            try: d = pickle.dumps(f(*a))
+            except BaseException: d = pickle.dumps(traceback.format_exc())
+            with os.fdopen(w, 'wb') as h: h.write(d)
+            os._exit(0)
+        os.close(w); run.append((p, os.fdopen(r, 'rb')))
+        if len(run) >= n: yield end()
+    while run: yield end()
+
+
+def ht_off(s, secs=25):
+    t = s.w.now; s.dll('sem_SetHT', 0); return 'HT off after %.1f s' % (s.w.now - t) if s.until(lambda: not s.last['HT'], secs) else 'HT STILL ON'
+
+
+def length(s, b, val, wait):
+    s.run(wait)
+    if b == 'AUTO': mu = s.a.m.mu; get, put = lambda a: mu.mem_read(a, 1)[0], lambda a, v: mu.mem_write(a, bytes([v])); ring, n, rd, wr = 0x5838, 128, 0x58B9, 0x58BC
+    else: get, put, rd = s.w[b].peek, s.w[b].poke, READ[b]; wr = rd + 3; ring, n = (rd - 17, 16) if b == 'EVAC' else (rd - 33, 32)
+    a = get(rd)
+    for i in range(n): put(ring + i, val if i == a else (2, 0x99, 0x99)[(i - a - 1) % 3])
+    put(wr, (a + 4) % n); s.run(30)
+    return '%-4s length byte %02X: %-8s %s' % (b, val, 'STUCK' if get(rd) == a != get(wr) else 'moved on', ht_off(s))
+
+
+def broken(s, k):
+    R = random.Random(k); d = s.dll; get, put = s.x.peek, s.x.poke; move = lambda p, fast=0: d('sem_SetFineShiftPoint', p, fast)
+    move(R.randint(1, 8), R.choice((0, 1))); s.run(R.uniform(.3, 2)); move(0); s.run(R.uniform(.02, .3)); move(R.randint(1, 8)); s.run(R.uniform(.05, .8))
+    reply = R.choice((b'\x8d\x40', b'\x8c\xff', bytes.fromhex('EF22010304011026'))); L = len(reply); t = s.w.now; s.inwire = True; before = get(0xF832)
+    while True:                                             # the timer has just made a report, and there is room for more
+        s.w.run(.0004); s.part += .0004; s.other(); w = get(0xF832)
+        if w != before and (get(0xF82F) - w - 1) % 32 >= 12: break
+        before = w
+        if s.w.now - t > 5: s.inwire = False; return 'no room in the queue, not tried'
+    s.inwire = False; last = [get(0xF80E + (w - 4 + i) % 32) for i in range(4)]; report = [0x8F if last[0] == 0x8E else 0x8E] + last[1:]
+    for i, v in enumerate([4, *reply, *report[L:]]): put(0xF80E + (w + i) % 32, v)
+    put(0xF832, (w + L + 1) % 32); s.run(5); move(0); s.run(6); a = get(0xF82F)
+    if a == get(0xF832): return 'recovered within 11 s'
+    s.run(20); b = get(0xF82F); r = 'recovered within 31 s' if b == get(0xF832) else 'STUCK at length byte FF' if a == b and get(0xF80E + b) == 0xFF else 'goes on with wrong messages'
+    return r + ', ' + ('HT OFF works' if 'off' in ht_off(s) else 'HT OFF FAILS')
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('--sw', required=True); p.add_argument('test', choices=('length', 'break')); p.add_argument('cases', nargs='*', type=int, default=(0, 100)); A = p.parse_args()
+    S.SW = A.sw; vscope.cobus.TMP = tempfile.mkdtemp(prefix='vscope_'); n = max(1, (os.cpu_count() or 2) * 3 // 4)
+    s = S.scope(**({'boards': vscope.FFY + ('ACU108',)} if A.test == 'length' else {})); S.beam(s)
+    if A.test == 'length':
+        for r in parallel([(length, (s, b, v, x)) for b in ('EOS', 'HT', 'AUTO', 'EVAC', 'LV', 'ACU') for v in (0xFF, 0) for x in (.1, .137)], n): print(r, flush=True)
+    else:
+        for r, c in sorted(collections.Counter(parallel([(broken, (s, k)) for k in range(*A.cases)], n)).items()): print('%4d  %s' % (c, r))

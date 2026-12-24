@@ -29,7 +29,7 @@ HT ON, EVAC and VENT are not among the start-up commands. *[E: start-up list]*
 | When | Sends |
 |---|---|
 | HT button, only with vacuum state 4 (HT READY) *[Jsm5000 46CC00]* | `40 01` or `40 00` |
-| **The vacuum becomes ready,** HT is off, and the box "switch HT on automatically after the pump-down" is ticked in the specimen or filament window *[Jsm5000 4B5AE5]* | **`40 01`, without a click** |
+| **The vacuum becomes ready** after a vent, and the box "switch HT on automatically after the pump-down" is ticked in the specimen or filament window *[Jsm5000 4B5AE5]* | **`40 01`, without a click** |
 | Load current above 150 µA (from register value `C2`, 151.6 µA), not during gun alignment *[SEMMGR32 4064F0, Jsm5000 4B7475]*. **4.04 waits until the user presses OK** | `40 00` |
 | The program is closed with HT on, in any vacuum state *[Jsm5000 476425]* | `40 00` |
 | **Vent button with HT on** | **Only `43 01`.** The PC does not switch HT off. EVAC opens the HT READY line at once and the HT board switches off, before any valve moves. **If that line is stuck closed, HT stays on while air comes in** *[E: whole system, `vent_ht_on`, `ready_stuck`]* |

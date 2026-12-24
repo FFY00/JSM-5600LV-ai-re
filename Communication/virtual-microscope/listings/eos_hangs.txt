@@ -1,0 +1,159 @@
+# eos_hangs: The image is being moved with the joystick when the focus wobbler goes off, with HT on. EOS can hang, and then nothing from the PC arrives. Which way of switching HT off still works?
+
+    81.23  PC: sem_SetOLWobb(1)
+    81.26  bus     FIS   sends 5600  picture freeze
+    81.31  bus     FIS   sends 7031  photo unit: start of a new picture
+    81.55  bus     FIS   sends 5103  backscatter segments and gain
+    81.59  bus     EOS   sends 5183  backscatter gain set
+    81.63  bus     FIS   sends 4B00  scan mode
+    81.67  bus     EOS   sends 4B80  scan mode set
+    81.73  bus     FIS   sends 4901  focus wobbler on
+    81.78  bus     EOS   sends 4A02  dynamic focus is off
+    81.83  bus     EOS   sends 4904  focus wobbler is on
+    83.08  PC: sem_SetFineShiftPoint(7, 1)
+    83.11  bus     FIS   sends 3D30 010E  move the image at an angle
+    83.16  bus     EOS   sends 8F00 0000  image shift Y now
+    83.21  bus     EOS   sends 8E00 0000  image shift X now
+    83.27  bus     EOS   sends 8F00 0000  image shift Y now
+    83.33  bus     EOS   sends 8E00 0000  image shift X now
+    83.38  bus     EOS   sends 8F00 0000  image shift Y now
+    83.44  bus     EOS   sends 8E00 0000  image shift X now
+    83.50  bus     EOS   sends 8F00 0000  image shift Y now
+    83.55  bus     EOS   sends 8E00 0000  image shift X now
+    83.61  bus     EOS   sends 8F00 0000  image shift Y now
+    83.67  PC: sem_SetOLWobb(0)
+    83.67  bus     EOS   sends 8E00 0000  image shift X now
+    83.70  bus     FIS   sends 4900  focus wobbler off
+    83.77  bus     EOS   sends 8F00 0000  image shift Y now
+    83.82  bus     EOS   sends 8E00 0000  image shift X now
+    83.88  bus     EOS   sends 8F00 0000  image shift Y now
+    83.94  bus     EOS   sends 8E00 0000  image shift X now
+    83.99  bus     EOS   sends 8F00 0000  image shift Y now
+    84.05  bus     EOS   sends 8E00 0000  image shift X now
+    84.11  bus     EOS   sends 8F00 0000  image shift Y now
+    84.17  bus     EOS   sends 8F00 0000  image shift Y now (again)
+           (1 times more)
+    84.28  bus     EOS   sends 8E00 0000  image shift X now
+    84.34  bus     EOS   sends 8F00 0000  image shift Y now
+    84.40  bus     EOS   sends 8E00 0000  image shift X now
+    84.45  bus     EOS   sends 8F00 0000  image shift Y now
+    84.51  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    84.57  bus     EOS   sends 8E00 0000  image shift X now
+    84.62  bus     EOS   sends 8F00 0000  image shift Y now
+    84.68  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    84.74  bus     EOS   sends 8E00 0000  image shift X now
+    84.77  bus     FIS   sends 4900  focus wobbler off
+    84.82  bus     EOS   sends 8F00 0000  image shift Y now
+    84.87  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    84.93  bus     EOS   sends 8E00 0000  image shift X now
+    84.99  bus     EOS   sends 8F00 0000  image shift Y now
+    85.05  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    85.10  bus     EOS   sends 8E00 0000  image shift X now
+    85.16  bus     EOS   sends 8F00 0000  image shift Y now
+    85.22  bus     EOS   sends 8F00 0000  image shift Y now (again)
+           (1 times more)
+    85.33  bus     EOS   sends 8E00 0000  image shift X now
+    85.39  bus     EOS   sends 8F00 0000  image shift Y now
+    85.45  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    85.51  bus     EOS   sends 8E00 0000  image shift X now
+    85.56  bus     EOS   sends 8F00 0000  image shift Y now
+    85.62  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    85.68  bus     EOS   sends 8E00 0000  image shift X now
+    85.73  bus     EOS   sends 8F00 0000  image shift Y now
+    85.79  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    85.85  bus     EOS   sends 8E00 0000  image shift X now
+    85.88  bus     FIS   sends 4900  focus wobbler off
+    85.93  bus     EOS   sends 8F00 0000  image shift Y now
+    85.98  bus     EOS   sends 4902  focus wobbler is off
+    86.04  bus     EOS   sends 8F00 0000  image shift Y now
+    86.10  bus     EOS   sends 8F00 0000  image shift Y now (again)
+           (1 times more)
+    86.21  bus     EOS   sends 8E00 0000  image shift X now
+    86.27  bus     EOS   sends 8F00 0000  image shift Y now
+    86.33  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    86.38  bus     EOS   sends 8E00 0000  image shift X now
+    86.44  bus     EOS   sends 8F00 0000  image shift Y now
+    86.56  bus     EOS   sends 8E00 0000  image shift X now
+    86.61  bus     EOS   sends 8F00 0000  image shift Y now
+    86.67  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    86.73  bus     EOS   sends 8E00 0000  image shift X now
+    86.78  bus     EOS   sends 8F00 0000  image shift Y now
+    86.84  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    86.90  bus     EOS   sends 8E00 0000  image shift X now
+    86.96  bus     EOS   sends 8F00 0000  image shift Y now
+    87.01  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    87.07  bus     EOS   sends 8E00 0000  image shift X now
+    87.13  bus     EOS   sends 8F00 0000  image shift Y now
+    87.19  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    87.24  bus     EOS   sends 8E00 0000  image shift X now
+    87.30  bus     EOS   sends 8F00 0000  image shift Y now
+    87.36  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    87.41  bus     EOS   sends 8E00 0000  image shift X now
+    87.47  bus     EOS   sends 8F00 0000  image shift Y now
+    87.53  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    87.59  bus     EOS   sends 8E00 0000  image shift X now
+    87.64  bus     EOS   sends 8F00 0000  image shift Y now
+    87.70  bus     EOS   sends 8F00 0000  image shift Y now (again)
+    87.76  bus     EOS   sends 8E00 0000  image shift X now
+    88.00  bus     log-in wanted (FA)
+           (122 times more)
+    92.21  ----- EOS has hung
+    92.22  bus     log-in wanted (FA)
+           (2229 times more)
+   166.53  BOARD   after 60 s more: HT is STILL ON, FIS tells the PC: on
+   166.53  PC: sem_SetHT(0)
+   166.55  bus     log-in wanted (FA)
+           (635 times more)
+   187.74  BOARD   HT OFF in the program: HT is STILL ON, FIS tells the PC: on
+   187.74  PC: sem_StartVent()
+   187.75  bus     log-in wanted (FA)
+           (635 times more)
+   208.94  BOARD   Vent in the program: HT is STILL ON, FIS tells the PC: on
+   208.94  BOARD   EVAC pressed
+   208.95  bus     log-in wanted (FA)
+           (241 times more)
+   217.00  BOARD   EVAC button: HT is STILL ON, FIS tells the PC: on
+   217.00  ----- key switch to START: every board is reset
+   217.01  bus     log-in wanted (FA)
+   217.01  BOARD   V1 off
+   217.01  BOARD   V7 off
+   217.01  BOARD   FT1 off
+   217.01  BOARD   VV4 off
+   217.01  BOARD   state = DP BACK
+   217.01  BOARD   V4 open off
+   217.01  BOARD   VV1 open off
+   217.01  BOARD   READY off
+   217.01  BOARD   HT off
+   217.05  bus     log-in wanted (FA)
+           (41 times more)
+   222.02  window  message 4D7, 0, 0 to the main window
+   222.06  BOARD   START: HT is off, FIS tells the PC: off
+   222.06  PASS  HT is off after START
+   222.06  bus     log-in wanted (FA)
+           (9 times more)
+   224.47  bus     LV    sends 7107 0007  chamber pressure
+   224.50  bus     EVAC  sends 6300  vacuum: starting or locked
+   224.53  bus     EOS   sends 4F80  signal chosen
+   224.56  bus     AUTO  sends 3F25  working distance from the Z sensor
+   224.59  bus     LV    sends 7186 0000  needle position
+   224.62  bus     EVAC  sends 78FF  asks for the stage type, at the start
+   224.65  bus     EOS   sends 8580  gun shift X now
+   224.70  bus     EOS   sends 8780  gun shift Y now
+   224.76  bus     EOS   sends 8480  gun tilt X now
+   224.81  bus     EOS   sends 8680  gun tilt Y now
+   224.87  bus     EOS   sends 9500 0721  contrast now
+   224.92  bus     EOS   sends 8800 0800  condenser now
+   224.98  bus     EOS   sends 8900 097E  objective coarse now
+   225.04  bus     EOS   sends 8901 0800  objective fine now
+   225.11  bus     EOS   sends 9000 0800  fast focus coil now
+   225.17  bus     EOS   sends 772F  asks for the gun valve VT3, at the start
+   225.51  bus     FIS   sends 7800  stage type
+   225.54  bus     EVAC  sends 7880  stage type
+   226.73  bus     EOS   sends 4902  focus wobbler is off
+   226.79  bus     EOS   sends 4802  lens reset finished
+   226.84  bus     EOS   sends 4802  lens reset finished (again)
+   227.07  bus     EVAC  sends 6301  vacuum: DP BACK
+   227.13  bus     EVAC  sends 6700  airlock state
+   227.69  bus     EOS   sends 4702  beam on, not blanked
+   228.06  BOARD   V1 on
+   234.06  window  BOX Semmgr: Disconnected!!

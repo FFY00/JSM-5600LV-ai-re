@@ -28,7 +28,8 @@ These are the versions of Filipe's machine, except EVAC: its V2.07 dump is [only
 3. **After a restart of FIS with HT on, the PC shows "Disconnected!!" and closes. Started again, it shows HT off, though HT is still on.** HT ON, then HT OFF really switches it off. [What to do](../inter-board-bus/5-troubleshooting.md#fis-restarts-while-ht-is-on).
 4. **Vent with HT on is safe** as long as the HT READY contact opens: HT goes off before any valve moves. If the contact sticks, HT stays on during the vent.
 5. **Pulling the SCSI cable does not switch HT off.** Use the key switch.
-6. **A PC that starts again after a crash sets the kV of its last normal exit, with HT still on.** In the test from 20 to 30 kV.
+6. **If EOS hangs, nothing from the PC arrives, HT OFF included.** It can happen when the image is moved while the focus wobbler goes off. The PC shows no error. Only the key switch helps. [What to do](../inter-board-bus/5-troubleshooting.md#ht-is-on-and-the-pc-cannot-switch-it-off).
+7. **A PC that starts again after a crash sets the kV of its last normal exit, with HT still on.** In the test from 20 to 30 kV.
 
 ## Sessions
 
@@ -46,6 +47,7 @@ Each session starts with power-on, except where noted. The text files are time l
 | [pc_crashes.txt](listings/pc_crashes.txt), [pc_closes.txt](listings/pc_closes.txt) | The PC crashes with HT on, or is closed normally, and starts again. Which kV does it set? |
 | [long_day.txt](listings/long_day.txt) | Ten minutes of mixed work at random, to count refusals and interruptions |
 | [lv_dies.txt](listings/lv_dies.txt), [auto_hangs.txt](listings/auto_hangs.txt) | The LV board stops for ever. AUTO waits for a scan that never ends |
+| [eos_hangs.txt](listings/eos_hangs.txt) | Image moved while the wobbler goes off, HT on. EOS hangs. HT OFF, Vent, EVAC and START are tried |
 | [water.txt](listings/water.txt), [burnt.txt](listings/burnt.txt), [overcurrent.txt](listings/overcurrent.txt) | Cooling water stops, filament breaks, load current far above 150 µA |
 | [scsi_out.txt](listings/scsi_out.txt) | The SCSI cable is pulled out |
 | [panel.txt](listings/panel.txt) | Keys and knobs of the [operation panel](../../Boards/HJ-operation-panel/OKB-V1.02/README.md), from the key to the bus |
@@ -81,5 +83,6 @@ python3 ../../Tools/semlink.py tcp:127.0.0.1:5600 values
 | [vscope.py](tools/vscope.py) | The microscope: boards, bus, plant, gun, sample |
 | [pc.py](tools/pc.py) | JEOL's library and `SEMMGR32.EXE`, without Windows |
 | [sessions.py](tools/sessions.py) | The sessions above |
+| [stuck_queue.py](tools/stuck_queue.py) | Breaks the send queue of a board and tries HT OFF. [Results](listings/stuck_queue.txt) |
 | [serve.py](tools/serve.py) | The microscope behind a network port |
 | [panel_stage.py](tools/panel_stage.py) | Operation panel and motor stage, joined to the PC programs |

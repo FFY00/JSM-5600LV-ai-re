@@ -156,7 +156,20 @@ def scsi_out():
     """SCSI cable out with HT on. Who switches HT off?"""
     def f(s): s.link = False
     return fail('SCSI cable out', f, 60)
-ALL = [start, day, gun, lowvac, vent_ht_on, ready_stuck, eos_restarts, ht_restarts, auto_restarts, fis_restarts, fis_and_pc, pc_crashes, pc_closes, long_day, lv_dies, auto_hangs, water, burnt, overcurrent, scsi_out]
+def eos_hangs():
+    """The image is being moved with the joystick when the focus wobbler goes off, with HT on. EOS can hang, and then nothing from the PC arrives. Which way of switching HT off still works?"""
+    s = scope(); s.t0 = s.w.now; beam(s); eos = s.w['EOS'].name
+    for k in range(12):                             # whether it hangs depends on the moment
+        s.dll('sem_SetOLWobb', 1); s.run(1); s.dll('sem_SetFineShiftPoint', 7, 1); s.run(.3 + .17 * k); s.dll('sem_SetOLWobb', 0); s.run(4); n = len(s.w.tap.out); s.run(1)
+        if not any(w == (eos,) and b for _, b, w in s.w.tap.out[n:]): break
+        s.dll('sem_SetFineShiftPoint', 0, 0); s.run(3); s.t0 = s.w.now
+    else: s.ev_('EOS did not hang in 12 tries'); return s
+    off = lambda x: s.ev_('%s: HT is %s, FIS tells the PC: %s' % (x, 'STILL ON' if s.last['HT'] else 'off', 'on' if s.regs().get(0x10) else 'off'))
+    say(s, 'EOS has hung'); s.run(60); off('after 60 s more'); s.dll('sem_SetHT', 0); s.run(10); off('HT OFF in the program'); s.dll('sem_StartVent'); s.run(10); off('Vent in the program')
+    s.press(1); s.run(5); off('EVAC button'); say(s, 'key switch to START: every board is reset')
+    for n in ('FIS', 'AUTO', 'EOS', 'HT', 'EVAC', 'LV'): s.w[n].reset()
+    s.join(); s.run(.05); off('START'); s.ok(not s.last['HT'], 'HT is off after START'); s.run(12); return s
+ALL = [start, day, gun, lowvac, vent_ht_on, ready_stuck, eos_restarts, ht_restarts, auto_restarts, fis_restarts, fis_and_pc, pc_crashes, pc_closes, long_day, lv_dies, auto_hangs, water, burnt, overcurrent, scsi_out, eos_hangs]
 
 
 def one(a):

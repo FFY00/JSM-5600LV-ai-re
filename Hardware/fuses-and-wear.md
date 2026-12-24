@@ -25,6 +25,8 @@ For repair and for ordering spares. Values come from the drawings unless marked.
 
 **There is no fuse in the +24 V for the valves.** PS1 has to limit the current itself. *[S: 1, 10, 45]*
 
+**The DP heater fuse F2** carries the heater JEOL lists as 100 V, 600 W for the JSM-6490/5600 (PN 781172900) — about **6 A** steady. Its candidate values, 8 A on the drawing and 10 A in the manual ([table](../Boards/AA-power-supply/1-distribution.md#fuses-in-the-unit)), both sit above that, the 8 A with the least margin. *[JEOL Korea parts board; calc]*
+
 **A blown fuse without a visible fault:** replace it once with the same type and value. If it blows again, unplug the load at the output plug and test again. *[I]*
 
 ## Electrolytic capacitors

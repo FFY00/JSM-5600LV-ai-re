@@ -2,7 +2,7 @@
 
 **Half of the program is missing, so these pages are only half complete. The chip must be read again.** Everything readable is documented. Missing parts are marked, and nothing is filled in from V2.01.
 
-**Two more V2.07 chips are for sale,** each in the socket of an FH board PP02151-6, seen on 2026-12-24. The labels in the photos read "PS00009 55/56 EVAC FH U16 VER 2.07" (shown at 165 USD) and "PS00009 EVAC FH U16 V2.07" (725 USD). [Offers](../../../Research/parts-and-drawings.md#boards-of-one-jsm-5600lv)
+**More V2.07 chips are for sale,** each in the socket of an FH board PP02151-6, seen on 2026-12-24, with photos whose labels read "PS00009 55/56 EVAC FH U16 VER 2.07" or "PS00009 EVAC FH U16 V2.07". The shop prices shown are only reference figures; a real enquiry came back far higher. [Offers](../../../Research/parts-and-drawings.md#boards-of-one-jsm-5600lv)
 
 | Page | Content |
 |---|---|
@@ -63,7 +63,7 @@ If it still stops, note the time from LD3 on and which LEDs were lit.
 
 ## Getting a V2.07 chip from a seller
 
-Several shops list a PP02151-6 board whose photo shows a **socketed** U16 marked V2.07, the cheapest about US$165 ([offers](../../../Research/parts-and-drawings.md#boards-of-one-jsm-5600lv)). Because U16 is in a socket, the chip can be lifted out and read without desoldering. The board number alone does **not** prove the version — a PP02151-6 can carry V2.01 or V2.07 — so the U16 label has to be confirmed on the actual board.
+Several shops list a PP02151-6 board whose photo shows a **socketed** U16 marked V2.07 ([offers](../../../Research/parts-and-drawings.md#boards-of-one-jsm-5600lv); the shop "reference" prices look low, but a real enquiry came back far higher). Because U16 is in a socket, the chip can be lifted out and read without desoldering. The board number alone does **not** prove the version — a PP02151-6 can carry V2.01 or V2.07 — so the U16 label has to be confirmed on the actual board.
 
 ### A question to send a seller
 

@@ -302,7 +302,7 @@ eBay listings, by title only. The photos were not studied. Sellers' statements, 
 
 **Seen on 2026-12-24, and the best source of spares found so far.** The shop [SPW Industrial](https://spwindustrial.com/search.php?search_query=jeol+jsm-5600lv) lists almost a whole set "for JSM-5600LV". NP, CD, CE, DH and FH carry the same sticker, 89-6, so at least these come from one machine *[P; I]*. The versions were read in the shops' photos. Nothing was ordered and nobody was contacted.
 
-**A second shop, [longi.net](https://www.longi.net/?s=PP02&post_type=product), shows lower prices** for boards of another 5500 or 5600: the labels say 55/56, and four of the five photographed boards carry the sticker 27-4 *[P]*. **It says that its prices are only for reference** and that the real price comes with a quotation.
+**A second shop, [longi.net](https://www.longi.net/?s=PP02&post_type=product), shows lower prices** for boards of another 5500 or 5600: the program labels say 55/56, and FH, BJ, CE and DH all carry the sticker 27-4 *[P]*. The BH photo was not checked. **It says that its prices are only for reference** and that the real price comes with a quotation.
 
 | Board | SPW or BanyanTec, USD | longi.net, USD | Program on the label | Filipe's |
 |---|---|---|---|---|

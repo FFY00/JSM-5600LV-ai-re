@@ -76,8 +76,10 @@ The paper gives no board name and no part number. By our drawings: *[S, I]*
 
 | Fault | Candidates | How to tell |
 |---|---|---|
-| Rotary pump does not start | The pump relay needs +24 V from PS1, and the vacuum board +5 V from PS2. PS5, 12 V, starts the whole machine. These are closed switching supplies, and such supplies have a bridge at the mains input | [Measure in this order](../Hardware/power-on-and-interlocks.md#chain-1-pumps-and-valves) |
+| Rotary pump does not start | The pump relay needs +24 V from PS1, and the vacuum board +5 V from PS2. PS5, 12 V, starts the whole machine. These are closed switching supplies, and such supplies have a bridge at the mains input. **PS5 fits the dark green LED best:** LD1 on the [control board](../Boards/AA-power-supply/2-control-board.md) shows PS5, and its type is listed as green. But without PS5 the whole machine stays off, and the paper does not say that. **The drawings cannot decide between the three** | [Measure in this order](../Hardware/power-on-and-interlocks.md#chain-1-pumps-and-valves) |
 | Gun without current | **D16 to D19 on power board AC,** one for each supply of the HT board | AC has no LED for them, but BJ has. **LD1 dark: D19 or fuse F12. LD4 dark: D16 or F9. LD5: D18 or F11. LD6: D17 or F10.** A regulator on BJ can be the cause too |
+
+More on this, with the measurements: [if a bridge rectifier fails](../Boards/AA-power-supply/3-regulators.md#if-a-bridge-rectifier-fails).
 
 **⚠ A shorted bridge usually blows its fuse.** So if a fuse on AC is blown, test the bridge before fitting a new one. The AC board holds more than 50 V after switching off, and the switching supplies hold rectified mains. *[I]*
 

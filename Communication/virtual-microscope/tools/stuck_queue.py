@@ -2,8 +2,10 @@
 """What a broken send queue of one board does to the whole microscope, with HT on. The start takes about 2 minutes.
 
 usage: stuck_queue.py --sw FOLDER length             FOLDER as for sessions.py
+       stuck_queue.py --sw FOLDER evac
        stuck_queue.py --sw FOLDER break [FROM TO]    numbers of the random cases, default 0 100
-  length  puts a message with length byte FF or 00 into the queue of each board (EOS, HT, AUTO, EVAC, LV, ACU), then tries HT OFF
+  length  puts a message with length byte FF, FE, FD or 00 into the queue of each board (EOS, HT, AUTO, EVAC, LV, ACU), then tries HT OFF
+  evac    the same for EVAC only, with many length bytes and three invented contents of the rest of its queue
   break   the image is moved with the joystick, stopped and moved again. Then the queue of EOS is broken as its timer would do it,
           when it interrupts the main program that is storing a reply. Only this one moment is made by hand, the rest is what the programs do
 STUCK = the reading position did not move for 20 to 30 s."""
@@ -43,6 +45,16 @@ def length(s, b, val, wait):
     return '%-4s length byte %02X: %-8s %s' % (b, val, 'STUCK' if get(rd) == a != get(wr) else 'moved on', ht_off(s))
 
 
+FILL = (2, 0x63, 4), (2, 0x42, 4), (3, 0x84, 1, 0)
+def evac(s, val, fill, wait):
+    """With the first contents HT OFF comes after 1 s, with the others after 30 s."""
+    s.run(wait); get, put = s.w['EVAC'].peek, s.w['EVAC'].poke; ring, rd, wr = 0xF84E, 0xF85F, 0xF862; a = get(rd); late = 30 if fill else 1
+    for i in range(16): put(ring + (a + i) % 16, FILL[fill][(i - 1) % len(FILL[fill])] if i else val)
+    put(wr, (a + 4) % 16); s.run(late); h = ht_off(s); s.run(10); n = len(s.w.tap.out); s.run(5)
+    turns = sum(w == (s.w['EVAC'].name,) and b == 0x24 for _, b, w in s.w.tap.out[n:])
+    return 'length byte %02X, contents %d: %s, tried after %2d s. Then %s, %d turns of EVAC in 5 s' % (val, fill, h, late, 'queue empty' if get(rd) == get(wr) else 'still sending, length %02X' % get(ring + get(rd)), turns)
+
+
 def broken(s, k):
     R = random.Random(k); d = s.dll; get, put = s.x.peek, s.x.poke; move = lambda p, fast=0: d('sem_SetFineShiftPoint', p, fast)
     move(R.randint(1, 8), R.choice((0, 1))); s.run(R.uniform(.3, 2)); move(0); s.run(R.uniform(.02, .3)); move(R.randint(1, 8)); s.run(R.uniform(.05, .8))
@@ -61,10 +73,12 @@ def broken(s, k):
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('--sw', required=True); p.add_argument('test', choices=('length', 'break')); p.add_argument('cases', nargs='*', type=int, default=(0, 100)); A = p.parse_args()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('--sw', required=True); p.add_argument('test', choices=('length', 'evac', 'break')); p.add_argument('cases', nargs='*', type=int, default=(0, 100)); A = p.parse_args()
     S.SW = A.sw; vscope.cobus.TMP = tempfile.mkdtemp(prefix='vscope_'); n = max(1, (os.cpu_count() or 2) * 3 // 4)
     s = S.scope(**({'boards': vscope.FFY + ('ACU108',)} if A.test == 'length' else {})); S.beam(s)
     if A.test == 'length':
-        for r in parallel([(length, (s, b, v, x)) for b in ('EOS', 'HT', 'AUTO', 'EVAC', 'LV', 'ACU') for v in (0xFF, 0) for x in (.1, .137)], n): print(r, flush=True)
+        for r in parallel([(length, (s, b, v, x)) for b in ('EOS', 'HT', 'AUTO', 'EVAC', 'LV', 'ACU') for v in (0xFF, 0xFE, 0xFD, 0) for x in (.1, .137)], n): print(r, flush=True)
+    elif A.test == 'evac':
+        for r in parallel([(evac, (s, v, f, x)) for v in (4, 0xF, 0x10, 0x20, 0x23, 0x42, 0x63, 0x65, 0x71, 0x84, 0x99, 0xBA, 0xEF, 0xFE, 0xFF) for f in range(3) for x in (.1, .137)], n): print(r, flush=True)
     else:
         for r, c in sorted(collections.Counter(parallel([(broken, (s, k)) for k in range(*A.cases)], n)).items()): print('%4d  %s' % (c, r))

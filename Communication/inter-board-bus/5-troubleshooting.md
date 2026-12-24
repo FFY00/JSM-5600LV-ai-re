@@ -169,7 +169,7 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 | FIS restarts | `20` ten times (3 times if AUTO V1.24 says it), then only `FA` for about 5 s, then a normal start | By itself |
 | FIS dead or unplugged | Only `FA`, never `FB` | No |
 | **EOS program hangs.** The image was being moved (joystick) 2 s after the focus wobbler was switched off, or during a kV change or lens reset with the wobbler on | Looks like a missing EOS: `FA FB 21 21 FB 22` every 33 ms with V3.14, `FA FB 22` every 23 ms with V1.32. LD1 on CD stays lit. **HT OFF from the PC does not work.** Seen in 10 of 20 tries with the wobbler switched off in JEOL's program while the joystick was held *[E: [`eos_hangs`](../virtual-microscope/listings/eos_hangs.txt), [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults)]* | **No.** [Key to START](#ht-is-on-and-the-pc-cannot-switch-it-off). **To avoid it: wobbler off, wait 3 s, only then move the image** |
-| **A board is stuck at a length byte `FF`** (very rare, follows from the next rows) | That board sends an empty message, `F1 00`, at every turn. All boards lose their place, log in again after 1 to 3 s, and so on for ever. **HT OFF from the PC does not work.** [Details](#a-stuck-send-queue-blocks-the-bus) | **No.** Key to START |
+| **A board is stuck at a length byte `FF` or `FE`** (very rare, follows from the next rows) | With `FF` that board sends an empty message, `F1 00`, at every turn. All boards lose their place, log in again after 1 to 3 s, and so on for ever. **HT OFF from the PC does not work.** [Details](#a-stuck-send-queue-blocks-the-bus) | **No.** Key to START |
 | AUTO program hangs | One message and `F9`, over and over. Every 15 ms with V1.32, every round with V3.14 | No. Reset the CD board |
 | LV program hangs | The same as for AUTO: it blocks all boards *[E: LV V1.07]* | No. Press S1 on the FP board |
 | A report from a timer falls into a reply that is just being stored, in EOS or LV (rare) | EOS: the same old or meaningless messages at every turn of `22`, with no question before them. LV: pieces of old messages at the turn of `31`. *[E: [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults), [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#a-pressure-report-can-break-the-send-queue)]* | EOS: no. HT off, then reset or restart the microscope. LV: by itself after 1 to 3 s |
@@ -193,7 +193,8 @@ All boards with this bus program keep their messages in a ring: one length byte,
 
 | Length byte it finds | What happens |
 |---|---|
-| 01 to FE | A wrong message of that length, then it reads on. Usually it finds its place again. HT OFF mostly still works, but not always |
+| 01 to FD | A wrong message of that length, then it reads on. Usually it finds its place again, but **it can also repeat wrong messages without end.** The bus then runs on, slower. HT OFF mostly still works, but not always |
+| **FE** | **The bus stops for good, and HT OFF from the PC does not work,** in EOS, AUTO, HT, EVAC, LV and the ACU. Why was not traced |
 | 00 | An empty message, `F1 00 00`. The bus stumbles for a few seconds at most, then the board reads on |
 | **FF** | **An empty message, `F1 00`, for ever.** The program adds 2 to the length, FF becomes 1, and the reading position never moves |
 
@@ -213,7 +214,11 @@ All boards with this bus program keep their messages in a ring: one length byte,
 | V1.18, in the answer to the version request | 8 of 4000 |
 | V1.18, filament setting, no FF sent before | 0 of 3000 |
 
-The break itself is estimated at about 1 in 7000 filament settings. A LaB6 filament was not tried. AUTO, EVAC, LV and the ACU were not searched for a natural way.
+The break itself is estimated at about 1 in 7000 filament settings. A LaB6 filament was not tried. AUTO, LV and the ACU were not searched for a natural way here.
+
+**EVAC V2.01 cannot store FF or FE by itself.** None of the 219 frames it can send has such a byte. The highest is EF, in the version answer. *[F: [EVAC](../../Boards/FH-vacuum/EVAC-V2.01/listings/frame-ff-scan.txt)]* For V2.07 the same is likely, but the routines that fill its queue are in the missing half of the dump. *[I]*
+
+**Other wrong lengths in EVAC do not always clear by themselves.** Thirteen lengths from 04 to EF were put in by hand, 78 tries: HT OFF worked within 0.6 s in every one. But in 34 of them EVAC still sent wrong messages at the end, 16 to 45 s later. A length one less than a multiple of 16, such as 0F or EF, brings the reading position back to the same place. With EF the bus made only about 4 rounds a second. While this lasts, the vacuum state on the PC may be wrong. *[E: `stuck_queue.py evac`; the contents of the queue were invented]*
 
 ## FIS restarts while HT is on
 

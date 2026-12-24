@@ -1,26 +1,50 @@
 # stuck_queue.py length: a message with this length byte put into the send queue of one board, HT on, then HT OFF in the program after 30 s (waited 25 s)
 EOS  length byte FF: STUCK    HT STILL ON
 EOS  length byte FF: STUCK    HT STILL ON
+EOS  length byte FE: STUCK    HT STILL ON
+EOS  length byte FE: STUCK    HT STILL ON
+EOS  length byte FD: moved on HT off after 0.1 s
+EOS  length byte FD: moved on HT off after 0.1 s
 EOS  length byte 00: moved on HT off after 0.1 s
 EOS  length byte 00: moved on HT off after 0.1 s
 HT   length byte FF: STUCK    HT off after 23.1 s
 HT   length byte FF: STUCK    HT STILL ON
+HT   length byte FE: STUCK    HT STILL ON
+HT   length byte FE: STUCK    HT STILL ON
+HT   length byte FD: moved on HT off after 3.4 s
+HT   length byte FD: moved on HT off after 3.2 s
 HT   length byte 00: moved on HT off after 0.1 s
 HT   length byte 00: moved on HT off after 0.1 s
 AUTO length byte FF: STUCK    HT STILL ON
 AUTO length byte FF: STUCK    HT STILL ON
+AUTO length byte FE: STUCK    HT STILL ON
+AUTO length byte FE: STUCK    HT STILL ON
+AUTO length byte FD: moved on HT off after 0.1 s
+AUTO length byte FD: moved on HT off after 0.1 s
 AUTO length byte 00: moved on HT off after 0.1 s
 AUTO length byte 00: moved on HT off after 0.1 s
 EVAC length byte FF: STUCK    HT STILL ON
 EVAC length byte FF: STUCK    HT STILL ON
+EVAC length byte FE: STUCK    HT STILL ON
+EVAC length byte FE: STUCK    HT STILL ON
+EVAC length byte FD: moved on HT off after 0.1 s
+EVAC length byte FD: moved on HT off after 0.1 s
 EVAC length byte 00: moved on HT off after 0.1 s
 EVAC length byte 00: moved on HT off after 0.1 s
 LV   length byte FF: STUCK    HT STILL ON
 LV   length byte FF: STUCK    HT STILL ON
+LV   length byte FE: STUCK    HT STILL ON
+LV   length byte FE: STUCK    HT STILL ON
+LV   length byte FD: moved on HT off after 0.1 s
+LV   length byte FD: moved on HT off after 0.1 s
 LV   length byte 00: moved on HT off after 0.1 s
 LV   length byte 00: moved on HT off after 0.1 s
 ACU  length byte FF: STUCK    HT STILL ON
 ACU  length byte FF: STUCK    HT STILL ON
+ACU  length byte FE: STUCK    HT STILL ON
+ACU  length byte FE: STUCK    HT STILL ON
+ACU  length byte FD: moved on HT off after 0.1 s
+ACU  length byte FD: moved on HT off after 0.1 s
 ACU  length byte 00: moved on HT off after 0.1 s
 ACU  length byte 00: moved on HT off after 0.1 s
 
@@ -38,3 +62,95 @@ ACU  length byte 00: moved on HT off after 0.1 s
  277  no room in the queue, not tried
  115  recovered within 11 s
    1  recovered within 31 s, HT OFF works
+
+# stuck_queue.py evac: many length bytes in the queue of EVAC V2.01. The three contents of the rest of the queue are invented
+length byte 04, contents 0: HT off after 0.0 s, tried after  1 s. Then queue empty, 192 turns of EVAC in 5 s
+length byte 04, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 190 turns of EVAC in 5 s
+length byte 04, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 198 turns of EVAC in 5 s
+length byte 04, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 199 turns of EVAC in 5 s
+length byte 04, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 111 turns of EVAC in 5 s
+length byte 04, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 0F, contents 0: HT off after 0.1 s, tried after  1 s. Then still sending, length 0F, 91 turns of EVAC in 5 s
+length byte 0F, contents 0: HT off after 0.1 s, tried after  1 s. Then still sending, length 0F, 92 turns of EVAC in 5 s
+length byte 0F, contents 1: HT off after 0.1 s, tried after 30 s. Then still sending, length 0F, 91 turns of EVAC in 5 s
+length byte 0F, contents 1: HT off after 0.1 s, tried after 30 s. Then still sending, length 0F, 91 turns of EVAC in 5 s
+length byte 0F, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 0F, 91 turns of EVAC in 5 s
+length byte 0F, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 0F, 91 turns of EVAC in 5 s
+length byte 10, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 190 turns of EVAC in 5 s
+length byte 10, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 192 turns of EVAC in 5 s
+length byte 10, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 197 turns of EVAC in 5 s
+length byte 10, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 198 turns of EVAC in 5 s
+length byte 10, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 10, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 20, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 190 turns of EVAC in 5 s
+length byte 20, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 193 turns of EVAC in 5 s
+length byte 20, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 197 turns of EVAC in 5 s
+length byte 20, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 198 turns of EVAC in 5 s
+length byte 20, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 20, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 23, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 192 turns of EVAC in 5 s
+length byte 23, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 192 turns of EVAC in 5 s
+length byte 23, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 197 turns of EVAC in 5 s
+length byte 23, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 198 turns of EVAC in 5 s
+length byte 23, contents 2: HT off after 0.1 s, tried after 30 s. Then queue empty, 197 turns of EVAC in 5 s
+length byte 23, contents 2: HT off after 0.1 s, tried after 30 s. Then queue empty, 198 turns of EVAC in 5 s
+length byte 42, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 192 turns of EVAC in 5 s
+length byte 42, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 193 turns of EVAC in 5 s
+length byte 42, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 198 turns of EVAC in 5 s
+length byte 42, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 200 turns of EVAC in 5 s
+length byte 42, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 42, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 63, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 190 turns of EVAC in 5 s
+length byte 63, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 193 turns of EVAC in 5 s
+length byte 63, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 199 turns of EVAC in 5 s
+length byte 63, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 199 turns of EVAC in 5 s
+length byte 63, contents 2: HT off after 0.1 s, tried after 30 s. Then queue empty, 199 turns of EVAC in 5 s
+length byte 63, contents 2: HT off after 0.1 s, tried after 30 s. Then queue empty, 199 turns of EVAC in 5 s
+length byte 65, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 190 turns of EVAC in 5 s
+length byte 65, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 198 turns of EVAC in 5 s
+length byte 65, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 190 turns of EVAC in 5 s
+length byte 65, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 199 turns of EVAC in 5 s
+length byte 65, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 110 turns of EVAC in 5 s
+length byte 65, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 71, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 192 turns of EVAC in 5 s
+length byte 71, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 192 turns of EVAC in 5 s
+length byte 71, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 197 turns of EVAC in 5 s
+length byte 71, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 198 turns of EVAC in 5 s
+length byte 71, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 111 turns of EVAC in 5 s
+length byte 71, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 84, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 189 turns of EVAC in 5 s
+length byte 84, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 191 turns of EVAC in 5 s
+length byte 84, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 198 turns of EVAC in 5 s
+length byte 84, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 198 turns of EVAC in 5 s
+length byte 84, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 84, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 99, contents 0: HT off after 0.1 s, tried after  1 s. Then still sending, length 99, 58 turns of EVAC in 5 s
+length byte 99, contents 0: HT off after 0.3 s, tried after  1 s. Then still sending, length 99, 59 turns of EVAC in 5 s
+length byte 99, contents 1: HT off after 0.1 s, tried after 30 s. Then still sending, length 02, 59 turns of EVAC in 5 s
+length byte 99, contents 1: HT off after 0.1 s, tried after 30 s. Then still sending, length 02, 59 turns of EVAC in 5 s
+length byte 99, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte 99, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte BA, contents 0: HT off after 0.0 s, tried after  1 s. Then queue empty, 191 turns of EVAC in 5 s
+length byte BA, contents 0: HT off after 0.1 s, tried after  1 s. Then queue empty, 192 turns of EVAC in 5 s
+length byte BA, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 197 turns of EVAC in 5 s
+length byte BA, contents 1: HT off after 0.1 s, tried after 30 s. Then queue empty, 198 turns of EVAC in 5 s
+length byte BA, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 110 turns of EVAC in 5 s
+length byte BA, contents 2: HT off after 0.1 s, tried after 30 s. Then still sending, length 03, 112 turns of EVAC in 5 s
+length byte EF, contents 0: HT off after 0.6 s, tried after  1 s. Then still sending, length EF, 21 turns of EVAC in 5 s
+length byte EF, contents 0: HT off after 0.6 s, tried after  1 s. Then still sending, length EF, 21 turns of EVAC in 5 s
+length byte EF, contents 1: HT off after 0.4 s, tried after 30 s. Then still sending, length EF, 21 turns of EVAC in 5 s
+length byte EF, contents 1: HT off after 0.4 s, tried after 30 s. Then still sending, length EF, 21 turns of EVAC in 5 s
+length byte EF, contents 2: HT off after 0.4 s, tried after 30 s. Then still sending, length EF, 21 turns of EVAC in 5 s
+length byte EF, contents 2: HT off after 0.4 s, tried after 30 s. Then still sending, length EF, 21 turns of EVAC in 5 s
+length byte FE, contents 0: HT STILL ON, tried after  1 s. Then still sending, length FE, 0 turns of EVAC in 5 s
+length byte FE, contents 0: HT STILL ON, tried after  1 s. Then still sending, length FE, 0 turns of EVAC in 5 s
+length byte FE, contents 1: HT STILL ON, tried after 30 s. Then still sending, length FE, 0 turns of EVAC in 5 s
+length byte FE, contents 1: HT STILL ON, tried after 30 s. Then still sending, length FE, 0 turns of EVAC in 5 s
+length byte FE, contents 2: HT STILL ON, tried after 30 s. Then still sending, length FE, 0 turns of EVAC in 5 s
+length byte FE, contents 2: HT STILL ON, tried after 30 s. Then still sending, length FE, 0 turns of EVAC in 5 s
+length byte FF, contents 0: HT STILL ON, tried after  1 s. Then still sending, length FF, 44 turns of EVAC in 5 s
+length byte FF, contents 0: HT STILL ON, tried after  1 s. Then still sending, length FF, 44 turns of EVAC in 5 s
+length byte FF, contents 1: HT STILL ON, tried after 30 s. Then still sending, length FF, 48 turns of EVAC in 5 s
+length byte FF, contents 1: HT STILL ON, tried after 30 s. Then still sending, length FF, 48 turns of EVAC in 5 s
+length byte FF, contents 2: HT STILL ON, tried after 30 s. Then still sending, length FF, 48 turns of EVAC in 5 s
+length byte FF, contents 2: HT STILL ON, tried after 30 s. Then still sending, length FF, 48 turns of EVAC in 5 s

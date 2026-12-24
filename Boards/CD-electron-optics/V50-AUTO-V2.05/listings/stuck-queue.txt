@@ -1,0 +1,136 @@
+# Can a length byte FF or FE stop the send queue of the AUTO board by itself? See the text at the top of tools/auto_stuck.py
+
+# python3 -B auto_stuck.py
+  6F21, bad moment in EF21020005020805, bb = FF:           recovered 9.8 %, STUCK FF 90.2 % (half of them within 0.1 s)
+  6F21, bad moment in EF21020005020805, bb = FE:           recovered 10.9 %, STUCK FF 0.1 %, STUCK FE 89.0 % (half of them within 0.1 s)
+  6F21, bad moment in EF21020005020805, bb = FF and FE:    recovered 10.1 %, STUCK FF 59.9 %, STUCK FE 30.1 % (half of them within 0.1 s)
+  6F21, bad moment in EF21020005020805, cc = FF:           recovered 3.2 %, STUCK FF 96.8 % (half of them within 1.0 s)
+  6F21, bad moment in EF21020005020805, cc, bb = 00 to 08: recovered 100.0 % 
+  5201, bad moment in 5D01,            bb = FF:           recovered 80.0 %, STUCK FF 19.9 % (half of them within 0.1 s)
+  5201, bad moment in 5D01,            bb = FE:           recovered 81.7 %, STUCK FE 18.3 % (half of them within 0.1 s)
+  5201, bad moment in 5D01,            bb = FF and FE:    recovered 81.7 %, STUCK FF 12.4 %, STUCK FE 6.0 % (half of them within 0.1 s)
+  5201, bad moment in 5D01,            cc = FF:           recovered 19.3 %, STUCK FF 80.7 % (half of them within 0.1 s)
+  5201, bad moment in 5D01,            cc, bb = 00 to 08: recovered 100.0 % 
+  5201, bad moment in 5204,            bb = FF:           recovered 52.8 %, STUCK FF 47.2 % (half of them within 1.5 s)
+  5201, bad moment in 5204,            bb = FE:           recovered 54.0 %, STUCK FF 0.1 %, STUCK FE 46.0 % (half of them within 1.5 s)
+  5201, bad moment in 5204,            bb = FF and FE:    recovered 54.1 %, STUCK FF 30.2 %, STUCK FE 15.7 % (half of them within 1.6 s)
+  5201, bad moment in 5204,            cc = FF:           recovered 10.2 %, STUCK FF 89.8 % (half of them within 1.0 s)
+  5201, bad moment in 5204,            cc, bb = 00 to 08: recovered 100.0 % (half of them within 1.9 s)
+  5201, bad moment in 5D00,            bb = FF:           recovered 100.0 % 
+  5201, bad moment in 5D00,            bb = FE:           recovered 100.0 % 
+  5201, bad moment in 5D00,            bb = FF and FE:    recovered 100.0 % 
+  5201, bad moment in 5D00,            cc = FF:           recovered 100.0 % 
+  5201, bad moment in 5D00,            cc, bb = 00 to 08: recovered 100.0 % 
+  5201, bad moment in 4B00,            bb = FF:           recovered 49.9 %, STUCK FF 50.1 % (half of them within 1.3 s)
+  5201, bad moment in 4B00,            bb = FE:           recovered 49.6 %, STUCK FE 50.4 % (half of them within 1.3 s)
+  5201, bad moment in 4B00,            bb = FF and FE:    recovered 50.0 %, STUCK FF 34.4 %, STUCK FE 15.6 % (half of them within 1.3 s)
+  5201, bad moment in 4B00,            cc = FF:           recovered 12.3 %, STUCK FF 87.7 % (half of them within 1.2 s)
+  5201, bad moment in 4B00,            cc, bb = 00 to 08: recovered 99.9 %, STUCK FE 0.1 % (half of them within 1.3 s)
+  5201, bad moment in 5202,            bb = FF:           recovered 49.7 %, STUCK FF 50.3 % (half of them within 1.3 s)
+  5201, bad moment in 5202,            bb = FE:           recovered 49.5 %, STUCK FF 0.1 %, STUCK FE 50.5 % (half of them within 1.3 s)
+  5201, bad moment in 5202,            bb = FF and FE:    recovered 51.0 %, STUCK FF 33.4 %, STUCK FE 15.7 % (half of them within 1.3 s)
+  5201, bad moment in 5202,            cc = FF:           recovered 10.8 %, STUCK FF 89.2 % (half of them within 1.2 s)
+  5201, bad moment in 5202,            cc, bb = 00 to 08: recovered 99.8 %, STUCK FE 0.1 % (half of them within 16.7 s)
+  5301, bad moment in 5D01,            bb = FF:           recovered 81.9 %, STUCK FF 18.1 % (half of them within 0.1 s)
+  5301, bad moment in 5D01,            bb = FE:           recovered 80.6 %, STUCK FE 19.4 % (half of them within 0.1 s)
+  5301, bad moment in 5D01,            bb = FF and FE:    recovered 83.0 %, STUCK FF 11.2 %, STUCK FE 5.8 % (half of them within 0.1 s)
+  5301, bad moment in 5D01,            cc = FF:           recovered 23.0 %, STUCK FF 77.0 % (half of them within 0.1 s)
+  5301, bad moment in 5D01,            cc, bb = 00 to 08: recovered 100.0 % 
+  5301, bad moment in 5304,            bb = FF:           recovered 51.6 %, STUCK FF 48.4 %, STUCK FE 0.1 % (half of them within 1.5 s)
+  5301, bad moment in 5304,            bb = FE:           recovered 52.5 %, wrong messages go on 0.1 %, STUCK FE 47.5 % (half of them within 1.6 s)
+  5301, bad moment in 5304,            bb = FF and FE:    recovered 52.0 %, STUCK FF 32.0 %, STUCK FE 16.0 % (half of them within 1.6 s)
+  5301, bad moment in 5304,            cc = FF:           recovered 11.1 %, STUCK FF 89.0 % (half of them within 1.0 s)
+  5301, bad moment in 5304,            cc, bb = 00 to 08: recovered 99.8 %, wrong messages go on 0.1 %, STUCK FF 0.1 %, STUCK FE 0.1 % (half of them within 3.7 s)
+  5301, bad moment in 5D00,            bb = FF:           recovered 46.5 %, STUCK FF 53.5 % (half of them within 1.0 s)
+  5301, bad moment in 5D00,            bb = FE:           recovered 49.0 %, STUCK FE 51.0 % (half of them within 1.0 s)
+  5301, bad moment in 5D00,            bb = FF and FE:    recovered 50.2 %, STUCK FF 32.8 %, STUCK FE 17.0 % (half of them within 0.9 s)
+  5301, bad moment in 5D00,            cc = FF:           recovered 66.7 %, STUCK FF 33.3 % (half of them within 1.2 s)
+  5301, bad moment in 5D00,            cc, bb = 00 to 08: recovered 100.0 %, STUCK FE 0.1 % (half of them within 14.2 s)
+  5301, bad moment in 4B00,            bb = FF:           recovered 44.5 %, STUCK FF 55.5 % (half of them within 1.3 s)
+  5301, bad moment in 4B00,            bb = FE:           recovered 47.8 %, STUCK FE 52.2 % (half of them within 1.3 s)
+  5301, bad moment in 4B00,            bb = FF and FE:    recovered 45.6 %, STUCK FF 37.8 %, STUCK FE 16.6 % (half of them within 1.3 s)
+  5301, bad moment in 4B00,            cc = FF:           recovered 11.8 %, STUCK FF 88.2 % (half of them within 1.2 s)
+  5301, bad moment in 4B00,            cc, bb = 00 to 08: recovered 99.8 %, STUCK FE 0.1 % (half of them within 1.4 s)
+  5301, bad moment in 5302,            bb = FF:           recovered 43.0 %, STUCK FF 57.0 % (half of them within 1.3 s)
+  5301, bad moment in 5302,            bb = FE:           recovered 48.7 %, STUCK FE 51.3 % (half of them within 1.3 s)
+  5301, bad moment in 5302,            bb = FF and FE:    recovered 45.4 %, STUCK FF 36.8 %, STUCK FE 17.9 % (half of them within 1.3 s)
+  5301, bad moment in 5302,            cc = FF:           recovered 10.4 %, STUCK FF 89.5 % (half of them within 1.2 s)
+  5301, bad moment in 5302,            cc, bb = 00 to 08: recovered 100.0 % 
+  5401, bad moment in 5D01,            bb = FF:           recovered 80.3 %, STUCK FF 19.6 %, STUCK FE 0.1 % (half of them within 0.1 s)
+  5401, bad moment in 5D01,            bb = FE:           recovered 81.5 %, STUCK FE 18.4 % (half of them within 0.1 s)
+  5401, bad moment in 5D01,            bb = FF and FE:    recovered 81.5 %, STUCK FF 12.8 %, STUCK FE 5.8 % (half of them within 0.1 s)
+  5401, bad moment in 5D01,            cc = FF:           recovered 20.5 %, STUCK FF 79.5 % (half of them within 0.1 s)
+  5401, bad moment in 5D01,            cc, bb = 00 to 08: recovered 100.0 % 
+  5401, bad moment in 5404,            bb = FF:           recovered 52.6 %, STUCK FF 47.4 % (half of them within 1.6 s)
+  5401, bad moment in 5404,            bb = FE:           recovered 53.4 %, wrong messages go on 0.1 %, STUCK FE 46.5 % (half of them within 1.6 s)
+  5401, bad moment in 5404,            bb = FF and FE:    recovered 54.9 %, STUCK FF 30.6 %, STUCK FE 14.5 % (half of them within 1.5 s)
+  5401, bad moment in 5404,            cc = FF:           recovered 11.6 %, STUCK FF 88.4 % (half of them within 1.0 s)
+  5401, bad moment in 5404,            cc, bb = 00 to 08: recovered 100.0 %, STUCK FF 0.1 % (half of them within 7.1 s)
+  5401, bad moment in 5D00,            bb = FF:           recovered 100.0 % 
+  5401, bad moment in 5D00,            bb = FE:           recovered 100.0 % 
+  5401, bad moment in 5D00,            bb = FF and FE:    recovered 100.0 % 
+  5401, bad moment in 5D00,            cc = FF:           recovered 100.0 % 
+  5401, bad moment in 5D00,            cc, bb = 00 to 08: recovered 100.0 % 
+  5401, bad moment in 4B00,            bb = FF:           recovered 60.8 %, STUCK FF 39.1 %, STUCK FE 0.1 % (half of them within 1.2 s)
+  5401, bad moment in 4B00,            bb = FE:           recovered 56.8 %, STUCK FE 43.2 % (half of them within 1.2 s)
+  5401, bad moment in 4B00,            bb = FF and FE:    recovered 57.2 %, STUCK FF 28.4 %, STUCK FE 14.3 % (half of them within 1.2 s)
+  5401, bad moment in 4B00,            cc = FF:           recovered 10.8 %, STUCK FF 89.2 % (half of them within 1.2 s)
+  5401, bad moment in 4B00,            cc, bb = 00 to 08: recovered 100.0 %, STUCK FF 0.1 % (half of them within 5.1 s)
+  5401, bad moment in 5402,            bb = FF:           recovered 56.6 %, STUCK FF 43.4 % (half of them within 1.2 s)
+  5401, bad moment in 5402,            bb = FE:           recovered 54.1 %, STUCK FE 45.9 % (half of them within 1.2 s)
+  5401, bad moment in 5402,            bb = FF and FE:    recovered 57.4 %, STUCK FF 28.9 %, STUCK FE 13.8 % (half of them within 1.2 s)
+  5401, bad moment in 5402,            cc = FF:           recovered 11.7 %, STUCK FF 88.3 % (half of them within 1.2 s)
+  5401, bad moment in 5402,            cc, bb = 00 to 08: recovered 99.7 %, STUCK FF 0.1 %, STUCK FE 0.1 % (half of them within 16.4 s)
+
+# python3 -B auto_stuck.py --program      number, bad moment, end in the real program, end in the Python ring, first bytes sent after it, last bytes. Try 5 was run alone, with --only
+    reports 6607 FF00
+    reports 6606 FF00
+    reports 6606 0000
+    0 EF21 STUCK FF STUCK FF f104ef210200ea00f10502080566077f00f10000f10000f10000 f10000
+    1 5202 in step again in step again f1024b00b300f1046607ff009000f1000000f1046607ff009000f1046607ff009000 f1046607fe009100
+    2 5302 in step again in step again f104890009610900f1024b00b300f1025302a900f1046607ff009000f1046607ff009000 f1046607ff009000
+    3 5402 in step again in step again f1024b00b300f1045402ff00a700f1000000f1046607ff009000f1046607ff009000 f1046606ff009100
+    4 4B00 in step again in step again f104890009610900f104660702533a00f10207fff800f1000000f1046607ff009000 f1046607ff009000
+    5 5304 STUCK FF STUCK FF f1046604ff009300f1046607ff009000f1046607ff009000f1046607ff009000f1046607ff009000 f10000
+    6 EF21 in step again in step again f108ef21020005020805d200f1046606ff009100f1046606ff009100f1046606ff009100f1046606ff009100 f1046606ff009100
+    7 5202 STUCK FF STUCK FF f1046606ff009100f1024b00b300f1046606ff009100f1000000f1046606ff009100 f10000
+    8 5302 in step again in step again f104890009610900f1024b00b300f1046602ff009500f1000000f1046606ff009100 f1046606ff009100
+    9 5402 STUCK FE STUCK FE f1024b00b300f1046606ff009100f1000000f1046606ff009100f1046606ff009100 f1fe0006ff00046606ff0004
+    10 4B00 in step again in step again f104890009610900f1044b0002535c00f10206fff900f1000000f1046606ff009100 f1046606ff009100
+    11 5304 in step again in step again f1025304a700f1046606ff009100f1046606ff009100f1046606ff009100f104900007d09500 f1046606ff009100
+    12 EF21 STUCK FF STUCK FF f1046606ff009100f10502080566068000f10000f10000f10000 f10000
+    13 5202 STUCK FF STUCK FF f1046606ff009100f1024b00b300f1046602ff009500f1000000f1046606ff009100 f10000
+    14 5302 in step again in step again f104890009610900f1024b00b300f1046602ff009500f1000000f1046606ff009100 f1046606ff009100
+    15 5402 STUCK FF STUCK FF f1046606ff009100f1024b00b300f1046606ff009100f1000000f1046606ff009100 f10000
+    16 4B00 in step again in step again f104890009610900f104660002534100f10206fff900f1000000f1046606ff009100 f1046606ff009100
+    17 5304 in step again in step again f1045304ff00a600f1046606ff009100f1046606ff009100f1046606ff009100f1046606ff009100 f1046606ff009100
+    18 EF21 in step again in step again f104ef210200ea00f10502080566068000f1000000f1000000f104660600009000 f104660600009000
+    19 5202 in step again in step again f104660600009000f1024b00b300f104660600009000f1000000f104660600009000 f104660600009000
+    20 5302 in step again in step again f104890009610900f1024b00b300f104660600009000f1000000f104660600009000 f104660600009000
+    21 5402 in step again in step again f1024b00b300f104660200009400f1000000f104660600009000f104660600009000 f104660600009000
+    22 4B00 in step again in step again f104890009610900f1044b0002535c00f1020600f800f1000000f104660600009000 f104660600009000
+    23 5304 in step again in step again f10453040000a500f104660600009000f104660600009000f104660600009000f104660600009000 f104660600009000
+    24 EF21 STUCK FF STUCK FF f1046607ff009000f10502080566077f00f10000f10000f10000 f10000
+    25 5202 in step again in step again f1024b00b300f1046602ff009500f1000000f1046607ff009000f1046607ff009000 f1046607fe009100
+    26 5302 in step again in step again f104890009610900f1024b00b300f1045302ff00a800f1000000f1046607ff009000 f1046607ff009000
+    27 5402 in step again in step again f1024b00b300f1046602ff009500f1000000f1046607ff009000f1046607ff009000 f1046606ff009100
+    28 4B00 in step again in step again f104890009610900f104660002534100f10207fff800f1000000f1046607ff009000 f1046607ff009000
+    29 5304 in step again in step again f1046607ff009000f1025304a700f1046607ff009000f1046607ff009000f1046607ff009000 f1046607ff009000
+    30 EF21 STUCK FF STUCK FF f1046606ff009100f10502080566068000f10000f10000f10000 f10000
+    31 5202 STUCK FF STUCK FF f1046606ff009100f1024b00b300f1046602ff009500f1000000f1046606ff009100 f10000
+    32 5302 in step again in step again f104890009610900f1024b00b300f1046602ff009500f1000000f1046606ff009100 f1046606ff009100
+    33 5402 STUCK FE STUCK FE f1024b00b300f1046606ff009100f1000000f1046606ff009100f1046606ff009100 f1fe0006ff00046606ff0004
+    34 4B00 in step again in step again f104890009610900f104660002534100f10206fff900f1000000f1046606ff009100 f1046606ff009100
+    35 5304 in step again in step again f1046604ff009300f1046606ff009100f1046606ff009100f1046606ff009100f1046606ff009100 f1046606ff009100
+    36 EF21 STUCK FF STUCK FF f1046606ff009100f10502080566068000f10000f10000f10000 f10000
+    37 5202 STUCK FF STUCK FF f1024b00b300f1046606ff009100f1000000f1046606ff009100f1046606ff009100 f10000
+    38 5302 in step again in step again f104890009610900f1024b00b300f1025302a900f1046606ff009100f1046606ff009100 f1046606ff009100
+    39 5402 STUCK FE STUCK FE f1024b00b300f1046606ff009100f1000000f1046606ff009100f1046606ff009100 f1fe0006ff00046606ff0004
+    40 4B00 in step again in step again f104890009610900f104660002534100f10206fff900f1000000f1046606ff009100 f1046606ff009100
+    41 5304 in step again in step again f1045304ff00a600f1046606ff009100f1046606ff009100f1046606ff009100f1046606ff009100 f1046606ff009100
+    42 EF21 in step again in step again f108ef21020005020805d200f104660600009000f104660600009000f104660600009000f104660600009000 f104660600009000
+    43 5202 in step again in step again f1024b00b300f104660200009400f1000000f104660600009000f104660600009000 f104660600009000
+    44 5302 in step again in step again f104890009610900f1024b00b300f104660200009400f1000000f104660600009000 f104660600009000
+    45 5402 in step again in step again f104660600009000f1024b00b300f10454020000a600f1000000f104660600009000 f104660600009000
+    46 4B00 in step again in step again f104890009610900f1044b0002535c00f1020600f800f1000000f104660600009000 f104660600009000
+    47 5304 in step again in step again f10453040000a500f104660600009000f104660600009000f104660600009000f104660600009000 f104660600009000

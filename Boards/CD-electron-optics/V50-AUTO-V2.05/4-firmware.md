@@ -48,8 +48,42 @@ Two timing faults were found on other boards ([ACU](../../AT-accessories/ACU-V1.
 | 4 bytes, the same length as a report | 76 of 157 | One message is lost or mixed. The queue survives |
 | 8 bytes | 136 of 225 | 131 break the queue, 5 lose a message |
 
-- **A broken queue does not recover.** In 100 turns of the bus, none of 33 new messages arrived right. The board sends old, mixed or empty messages instead. A new log-in does not help, because only the start-up routine (F9BA2) clears the queue. *[F; E: `send_race`]*
-- **It is rare.** The dangerous time is roughly 0.05 ms for a 2-byte message, against one report every 0.7 s: about 1 in 10,000 to 20,000 messages. *[C, rough: counted instructions, not measured times]*
+- **It is rare.** The dangerous time is roughly 0.04 ms for a 2-byte message, against one report every 0.7 s: about 1 in 17,000 messages. *[C, rough: counted instructions, not measured times]*
+- **What follows:** the board sends wrong messages from the old contents of the ring. Then it either finds its place again within some seconds, or **it blocks the bus for good**, see below. A new log-in does not help, because only the start-up routine (F9BA2) clears the queue. *[F; E: `send_race`, `auto_stuck.py`]*
+
+> An earlier edition of this page said that a broken queue never recovers. That was wrong, the test had stopped too early.
+
+#### A broken queue can stop the bus, and with it HT OFF from the PC
+
+**Yes, this program can do it by itself, but only in Scan 1.** Scan 1 is scan mode 0, and only then the marker reports `66cc bb00` run. With View or Scan 2 to 4 no timer report comes, and the queue cannot break. The service functions 1E07 and wobble were not searched. *[F, E]*
+
+| Length byte the board finds | What it sends | Why |
+|---|---|---|
+| **FF** | `F1 00` at every turn, for ever | FF + 2 = 1 in 8 bits. The message ends before it began, and the reading position never moves |
+| **FE** | One message without an end. The line is never free again | The message has 257 bytes, but the counter of sent bytes has 8 bits. It starts again at 0, and the program sends a new `F1` and a new length |
+| 00 to FD | One wrong message, then it reads on | FD makes 256 bytes, which just fits |
+
+*[F: isr_serial_tx; E: put in by hand]*
+
+**The bytes FF and FE come from the reports.** bb is the brightness of the exposure marker: `FF` means one step too low, `FE` two steps. With the picture of the simulation, `6607 FF00` was the normal report after contrast and focus. *[E: `reports`]* Then about every fifth byte in the ring is FF. What a real picture gives is not known.
+
+How a broken queue ends, 2000 tries for each line and value *[E: [`auto_stuck.py`](tools/auto_stuck.py), [all results](listings/stuck-queue.txt)]*:
+
+| The report hits this message | Bus blocked, bb = FF or FE | cc = FF | cc and bb 00 to 08 |
+|---|---|---|---|
+| 5D01, start of a function | 18 to 20 % | 80 % | under 0.1 % |
+| 5204, 5304, 5404 | 47 % | 89 % | 0.1 % |
+| 5D00 at the end of 5201 or 5401 | 0 | 0 | 0 |
+| 5D00 at the end of 5301 | 54 % | about 30 % | 0.1 % |
+| 4B00, 5202, 5302, 5402 at the end | 39 to 57 % | 88 % | 0.1 to 0.2 % |
+| EF21, answer to a version request | 90 % | 97 % | under 0.1 % |
+
+- Half of the blocked cases were blocked within 2 s.
+- **The chance for one automatic function in Scan 1, with FF or FE in the reports, is about 1 in 7,000 to 11,000.** One version request: about 1 in 6,000. *[C, rough, from the same instruction counts]*
+- **JEOL's program 5.26 does not ask for versions in Scan 1.** At its start it sends `4B01` first. *[D: [start-up list](../../../Communication/pc-to-hardware/listings/start-up-5.26.txt), line 50]* Your own software should do the same.
+- These numbers come from a copy of the ring in Python. The real program in the emulator ended the same way in 48 of 48 tries, 14 of them with a blocked bus (11 with FF, 3 with FE). Only the moment of the report was set by hand.
+
+**What to do:** use View or Scan 2 to 4 for the automatic functions. If the bus is blocked, HT OFF from the PC does not work: [turn the key to START](../../../Communication/inter-board-bus/5-troubleshooting.md#a-stuck-send-queue-blocks-the-bus).
 
 **A full queue does not stop this version.** If a report finds no room, it is dropped. V1.24 waits for room inside the interrupt and hangs. *[F: EDDD8; E: `report_queue_full`]*
 

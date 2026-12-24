@@ -426,12 +426,13 @@ send_race: A timed report comes while the main program is putting another messag
     message of 2 bytes, 123 moments: both good 77, one lost or mixed 5, QUEUE BROKEN 41
     message of 4 bytes, 157 moments: both good 81, one lost or mixed 76
     message of 8 bytes, 225 moments: both good 89, one lost or mixed 5, QUEUE BROKEN 131
-    control  33 test messages in 100 turns: arrived right 33
-    control  33 test messages in 100 turns, new log-in after 20: arrived right 33
-    broken   33 test messages in 100 turns: arrived right 0 0 0
-    broken   33 test messages in 100 turns, new log-in after 20: arrived right 0 0 0
+    control  a test message every 3 turns, 400 turns: of the last 6, arrived right 6
+    control  a test message every 20 turns, 400 turns: of the last 6, arrived right 6
+    broken   a test message every 3 turns, 400 turns: of the last 6, arrived right 6 6 6
+    broken   a test message every 20 turns, 400 turns: of the last 6, arrived right 6 6 6
+    standing still at a length byte FF: 0 of 6 broken queues. How often this happens: auto_stuck.py
     PASS  a 4-byte message keeps the queue whole, 2 and 8 bytes can break it
-    PASS  the control receives all, a broken queue does not recover, also not by a new log-in
+    PASS  the control receives all, and these broken queues find their place again
 report_queue_full: A timed report comes while the send queue is full, because the bus is silent
     4B80 report       returns, the report is dropped, registers kept
     1E07 0000 report  never returns: waits in the interrupt for room

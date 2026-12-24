@@ -738,19 +738,19 @@ def send_race():
             d.back(start); n += 1
             if end: break
         res[len(words)] = c, broken; print('    message of %d bytes, %d moments: ' % (2 * len(words), n) + ', '.join('%s %d' % x for x in c.items() if x[1]))
-    good = {}
+    good, stuck, tried = {}, 0, 0
     for name, n in [('control', 0)] + [('broken', b) for b in res[1][1][::20]]:
-        for login in (False, True):
-            m.bus = False; d.due(); d.call([0x5202]); d.go(n) if n else 0; m.interrupt(0xFA); d.go(100000); ok = 0
-            for t in range(100):
-                if login and t == 20: d.log_in()
-                if t % 3 == 2: d.call([0x5D00]); d.go(100000)
+        for gap in (3, 20):
+            m.bus = False; d.due(); d.call([0x5202]); d.go(n) if n else 0; m.interrupt(0xFA); d.go(100000); ok = []
+            for t in range(400):
+                if t % gap == 2: d.call([0x5D00]); d.go(100000)
                 a = d.turn()
-                if t % 3 == 2: ok += a == [0x5D, 0]
-            good.setdefault((name, login), []).append(ok); d.back(start)
-    for (name, login), v in good.items(): print('    %-8s 33 test messages in 100 turns%s: arrived right %s' % (name, ', new log-in after 20' if login else '', ' '.join(map(str, v))))
+                if t % gap == 2: ok.append(a == [0x5D, 0])
+            r = m.rb(d.RD); stuck += name == 'broken' and r != m.rb(d.WR) and m.rb(d.TX + r) == 0xFF; tried += name == 'broken'; good.setdefault((name, gap), []).append(sum(ok[-6:])); d.back(start)
+    for (name, gap), v in good.items(): print('    %-8s a test message every %d turns, 400 turns: of the last 6, arrived right %s' % (name, gap, ' '.join(map(str, v))))
+    print('    standing still at a length byte FF: %d of %d broken queues. How often this happens: auto_stuck.py' % (stuck, tried))
     check('a 4-byte message keeps the queue whole, 2 and 8 bytes can break it', not res[2][1] and res[1][1] and res[4][1])
-    check('the control receives all, a broken queue does not recover, also not by a new log-in', all(min(v) == 33 if k[0] == 'control' else max(v) < 33 for k, v in good.items()))
+    check('the control receives all, and these broken queues find their place again', all(min(v) == 6 for v in good.values()))
 
 
 def report_queue_full():

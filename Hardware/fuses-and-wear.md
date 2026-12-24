@@ -116,8 +116,8 @@ Test before replacing: ripple on the rail with an oscilloscope, or capacitance a
 | Part | Type | Note |
 |---|---|---|
 | TH1, water thermostat | E-Z-204 | Closed when cold |
-| TH2, DP thermostat | MQT8K60XD, the first 8 may be a B | Opens when hot |
-| Bias motors, needle valve motor | TG-01A and similar, with 10 kΩ pots (22HP10, RA16) | Worn pot track: value jumps |
+| TH2, DP thermostat | MQT8K60XD, [Matsuo, still made](../Research/parts-and-drawings.md#thermostat-th2-and-the-bias-motors) | Opens at about 60 °C. Order the contact for small currents |
+| Bias motors, needle valve motor | TG-01A-RU ([Tsukasa](../Research/parts-and-drawings.md#thermostat-th2-and-the-bias-motors)) and similar, with 10 kΩ pots (22HP10, RA16) | Worn pot track: value jumps |
 | Z sensor VR1 | EWS-L7, [a potentiometer on 2 V](../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-height-sensor-is-a-potentiometer) | Wrong working distance, automatic focus misses |
 | Key switch | KE320 | Carries mains |
 | Breakers | NB1 30 A, LV box NB1 15 A | |

@@ -4,14 +4,14 @@ What was looked for on the web and not found. "Not found" means that the listed 
 
 | Looked for | Search terms and places | Date | Note |
 |---|---|---|---|
-| Drawings PK02135, PK02181, PK02182, PK02222, PK02631 | The numbers, also with PP, with JEOL, JSM-5600, "service manual", "circuit diagram". Seven more languages. Also books for the 5000, 5300, 5800, 5900 and 6000 series | 2026-12-23 | Only boards for sale. JEOL's old sites in the Internet Archive hold none. A [newer drawing book](parts-and-drawings.md#photos-in-sale-listings) exists on paper |
-| Values of fuses F2, F3, F7, F9 of the JSM-5600 | Model names 5600 to 6460 with fuse, power supply, diffusion pump, rotary pump, in seven languages | 2026-12-23 | [Other JEOL machines only](parts-and-drawings.md#fuses-f2-f3-f7-and-f9) |
+| Drawings PK02135, PK02181, PK02182, PK02222, PK02631 | The numbers, also with PP, with JEOL, JSM-5600, "service manual", "circuit diagram". Seven more languages. Also books for the 5000, 5300, 5800, 5900 and 6000 series. Again with DuckDuckGo, Bing, Naver, Seznam and the Internet Archive search | 2026-12-24 | Only boards for sale, and the [older JSM-5200 book](parts-and-drawings.md#jeols-circuit-diagrams-of-the-jsm-5200), which does not hold them. JEOL's old sites in the Internet Archive hold none. A [newer drawing book](parts-and-drawings.md#photos-in-sale-listings) exists on paper |
+| Values of fuses F2, F3, F7, F9 of the JSM-5600 | Model names 5600 to 6460 with fuse, power supply, diffusion pump, rotary pump, in seven languages. Again with DuckDuckGo in English, German and Russian | 2026-12-24 | [Other JEOL machines only](parts-and-drawings.md#fuses-f2-f3-f7-and-f9) |
 | Power or resistance of the diffusion pump heater | Models with heater, watt, ohm, "DP heater fault" | 2026-12-23 | Nothing for JEOL pumps. **Found later:** [100 V, 600 W, from an owner](owners-and-repairs.md#diffusion-pump-heater) |
 | PA45 data sheet | Maker, Cirrus, data sheet sites, Internet Archive | 2026-12-23 | [Found](parts-and-drawings.md#power-amplifier-pa45) on the second try, in the Internet Archive |
 | Gate threshold of the 2SK405 | Data sheet sites, sellers | 2026-12-23 | Graded O and Y, no numbers |
 | HPM-1.1N-NT, high voltage for the photomultiplier | Matsusada site, search | 2026-12-23 | Only the later HPMS series |
 | E849-18, socket of the photomultiplier | Hamamatsu catalogues | 2026-12-23 | Others of the E849 family only |
-| TG-01A motor, EWS-L7, MQT8K60XD, E-Z-204, KE320 | Part numbers, Japanese makers | 2026-12-23 | Nothing. Read the label of the fitted part |
+| EWS-L7, E-Z-204, KE320 | Part numbers, Japanese makers. On 2026-12-24 again with DuckDuckGo and Bing | 2026-12-24 | Nothing. Read the label of the fitted part. The second search did find [TG-01A and MQT8K60XD](parts-and-drawings.md#thermostat-th2-and-the-bias-motors) |
 | JEOL software between 5.26 and 8.20 (5.50, 1.23.0.4) and lists of changes | Version numbers with the model names, `jsm5000.exe`, `semmgr32` | 2026-12-23 | [Only 8.20 is named](software.md#versions-of-the-software) |
 | More about JEOL software 2.05 | The number with JSM-5600, installation CD, Windows 95, forum | 2026-12-23 | Only [one owner's posts](owners-and-repairs.md) |
 | Code of the replacement `FP3D32.DLL` and the SCSI recorder for the JSM-6060 | The wiki's page, pictures, category, GitHub | 2026-12-23 | [Described, not published](software.md#1-a-jsm-6060-back-to-life-on-windows-7) |

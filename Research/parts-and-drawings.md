@@ -1,6 +1,6 @@
 # Parts, spares and missing drawings
 
-What the web says about the parts on the supply, relay, lens, scan, detector and high voltage boards. Searched on 2026-12-23. Rules and columns as in the [README](README.md).
+What the web says about the parts on the supply, relay, lens, scan, detector and high voltage boards. Searched on 2026-12-23, and again on 2026-12-24 with other search engines. Rules and columns as in the [README](README.md).
 
 **Results that change something here:**
 
@@ -11,12 +11,14 @@ What the web says about the parts on the supply, relay, lens, scan, detector and
 | A 24 V HE2 coil has 300 Ω | The coil of RY1 behind R53 should read [about 18.8 V](../Hardware/power-on-and-interlocks.md#chain-1-pumps-and-valves) |
 | The LDA supplies ended on 2022-11-18, with named successors | [Supplies](#switching-supplies) |
 | HC4DP should be the solder version of HC4D. A 120 V AC coil may not pull in on 100 V | [Buy only the 100 V AC coil](#other-relays) |
-| An older JEOL, the T330A, has 8 A for the diffusion pump too | [Supports the 8 A of the drawing for F2](#fuses-f2-f3-f7-and-f9), no proof |
+| Three older JEOLs, the T200, T330A and JSM-5200, all have 8 A for the diffusion pump | [Supports the 8 A of the drawing for F2](#fuses-f2-f3-f7-and-f9), no proof |
+| The makers of the pump thermostat TH2 and of the bias motors are found | [Matsuo and Tsukasa](#thermostat-th2-and-the-bias-motors). A new TH2 should have the contact for small currents |
+| JEOL's drawings of the JSM-5200 are open | [What carries over](#jeols-circuit-diagrams-of-the-jsm-5200) |
 | Murata is ending the filter block BNX002-11 too | [Last orders by 2027-09-30](#converters-and-filters) |
 
 **Still open:** the true values of [F2, F3, F7 and F9](#fuses-f2-f3-f7-and-f9), and the [missing drawings](#missing-drawings).
 
-Searched in English, Japanese, German, French, Italian, Russian, Chinese and Korean, and in the Internet Archive. **The search ended on 2026-12-23 after two rounds in a row without anything new.**
+Searched in English, Japanese, German, French, Italian, Russian, Chinese and Korean, and in the Internet Archive. **The search of 2026-12-23 ended after two rounds in a row without anything new.** On 2026-12-24 it was repeated with DuckDuckGo, Bing, Ecosia, Naver, Seznam, Right Dao, GitHub and the Internet Archive's own search. That found the JSM-5200 drawings and the two makers. Brave, Yandex, Mojeek, Baidu and Sogou asked for a robot check and were not used. Ecosia did so after one search. Startpage was not tried in the browser.
 
 ## Mains filter GT-22001V
 
@@ -106,6 +108,24 @@ The [maker's page](https://www.apexanalog.com/) no longer has a PA45 sheet. No r
 
 **Product or listing pages, not data sheets,** except the rows that say data sheet or notice. Some were seen only as search results. Status of 2026-12-23.
 
+## Thermostat TH2 and the bias motors
+
+| | TH2, on the diffusion pump | Bias motors M1, M2 |
+|---|---|---|
+| On our drawing | MQT8K60XD | TG-01A-RU *[S: 12]* |
+| Maker | [Matsuo Electric, MQT8K series](https://www.matsuo-ele.com/pdf/E_TPS_2A.pdf) ([short sheet](https://atcsemitec.co.uk/wp-content/uploads/2024/05/Matsuo-MQT8K-Series-Thermostat-Datasheet.pdf), 2024) | [Tsukasa Electric, TG-01 series](https://www.tsukasa-d.co.jp/dcms_media/other/tg-01.pdf) |
+| What the name says | 60 °C. X = **opens when hot**. D = closes again 8 to 12 K lower | TG-01 with the round planetary gear head RU, 22 mm |
+| Data | Switches at 60 ± 4 °C. At most 2 A at 125 V AC. 44 × 12.5 × 6.4 mm, one screw hole | Today's TG-01F and G are for 24 V, the TG-01H for 12 V. All turn both ways |
+| Can it be bought? | Yes, still made. DigiKey and LCSC list the series | The series yes, the version **A** is not in today's catalogue |
+| Reliability | Maker's data. The match of the name is exact | Maker's data. The match is of series and gear head. *[I]* |
+
+- **TH2 works as our pages say:** closed when cold, open when hot.
+- **Order the version with the crossbar contact, for 1 to 50 mA.** The standard contact is made for 50 mA or more. Our circuit sends only about 5 mA through TH2: 1 kΩ and 10 kΩ from 5 V. *[S: 45; C]* Ask the seller how this version is marked. The drawing does not show which one JEOL fitted.
+- A poor contact at such a small current looks like "hot" to the program. The heater then may seem ready too early. *[I]* Test: cold, TH2 should read below 1 Ω. The maker gives 70 mΩ at most, with the wires.
+- **Motors:** the voltage and the gear ratio of the A version are not known. Read the label before ordering. A wrong ratio changes how the bias control behaves. *[I]*
+
+Still without a maker: E-Z-204 (TH1), EWS-L7 (height sensor), KE320 (key switch).
+
 ## Switching supplies
 
 | Fitted | Successor named by Cosel | Source |
@@ -143,6 +163,7 @@ Fuji Electric, two poles, sold with 10 to 30 A and 15 or 30 mA. [Discontinued](h
 | JSM-T200 | Inside "vacuum system", 20 A | 8 A | [JEOL manual](https://richardandersson.net/wp-content/uploads/2015/02/FullManual_small.pdf), page 5-13 |
 | JXA-733 | 8 A | 5 A | [Repair notes](http://www.jepspectro.com/htm/jeol733-repair.htm), first-hand |
 | JSM-T330A, T220A | No fuse of its own, only the 20 A of the vacuum half | 8 A | [JEOL's circuit diagrams](#jeols-circuit-diagrams-of-the-jsm-t330a), PDF pages 3, 9 and 14, and the maintenance manual, page 6-46 |
+| JSM-5200 | No fuse of its own, only the 20 A of the vacuum half | 8 A | [Drawings](#jeols-circuit-diagrams-of-the-jsm-5200), PDF pages 6 and 50, and the manual, page 6-42. **Both agree** |
 
 Sale photos do not help either. They show rating plates, but no open power unit with its fuse holders. See [below](#photos-in-sale-listings).
 
@@ -150,11 +171,11 @@ They have other pumps, so they decide nothing. The rule stays: read the fitted f
 
 The repair notes add two useful points. A fuse can fail from age alone, with clear glass. If the glass is dark with metal, there is a fault elsewhere.
 
-**F2: everything found so far fits 8 A or less.** The T330A and the T200 have 8 A there. A 5600LV owner's heater is a plate of [100 V, 600 W](owners-and-repairs.md#diffusion-pump-heater), which is 6 A. *[C]* This is support for the value in the drawing, not proof.
+**F2: everything found so far fits 8 A or less.** The T330A, the T200 and the JSM-5200 have 8 A there. A 5600LV owner's heater is a plate of [100 V, 600 W](owners-and-repairs.md#diffusion-pump-heater), which is 6 A. *[C]* This is support for the value in the drawing, not proof.
 
-**F7: do not take the T330A as support for 8 A.** Its transformer T1 has an 8 A fuse, the value that our manual gives for F7. But that T1 feeds nearly all electronics of the T330A. The T1 of the 5600 feeds only the lenses, the detector and a few small supplies. The 3 A of the drawing stays the safe value. *[I]*
+**F7: do not take the T330A or the JSM-5200 as support for 8 A.** In both, transformer T1 has an 8 A fuse, the value that our manual gives for F7. But that T1 feeds most of their electronics. Perhaps the fuse table of our manual was copied from an older model. *[I]* The T1 of the 5600 feeds only the lenses, the detector and a few small supplies. The 3 A of the drawing stays the safe value. *[I]*
 
-F3 and F9: nothing useful in the T330A.
+F3 and F9: nothing useful in the T330A or the JSM-5200.
 
 **A way to settle F2 by measurement:** with the plug out and the heater cable off, measure the heater. At 100 V, 12.5 Ω draws 8 A and 10 Ω draws 10 A. Clearly more than 12.5 Ω means that 8 A is enough. *[C]* An owner's 600 W plate would be about 16.7 Ω hot. *[C]*
 
@@ -207,6 +228,32 @@ Another owner is [restoring a JSM-6400](https://semgarage.com/power-issues) (202
 - **Advice for T series owners about dirty scan relays does not apply here.** On the 5600 no relay contact carries the coil current.
 - **After overheating the two behave differently.** A 5600 that goes completely dark has another cause than TH1.
 - **Unknown parts and missing drawings:** nothing. The thermostats are another type (K-2A), and the book has only older drawing numbers.
+
+## JEOL's circuit diagrams of the JSM-5200
+
+> **Another, older model.** Nothing here is a value for the JSM-5600. Do not repair by it.
+
+| Item | |
+|---|---|
+| Link | [Internet Archive: drawings, manual and three ROM dumps](https://archive.org/details/jeol-jsm-5200-SEM) |
+| Who and when | JEOL and JEOL Technics, 63 PDF pages, drawn 1986 to 1989. Uploaded by an owner in 2025 |
+| Reliability | JEOL's own drawings and manual |
+| Fits this machine? | No. Same family and drawing style, and many of the same board letters |
+| Read here | The mains sheet (PDF page 6), the vacuum overview (50), the drawing list and the fuse table of the manual |
+
+| | JSM-5200 | JSM-5600 |
+|---|---|---|
+| Input fuses | F3A, F3B 30 A | Breaker NB1 |
+| Vacuum half | F2C 20 A | One relay, a fuse for each load |
+| Diffusion pump | F2B **8 A** | F2, 8 A on the drawing, 10 A in the manual |
+| T1 | F1C 8 A, feeds most of the electronics | F7, 3 A on the drawing, 8 A in the manual. Feeds much less |
+| T2 | F2A 3 A | F8, 5 A. Another task |
+| Pump too warm, TH1 | In series with the start relays: **the whole machine goes off** | In the cooling water. [Pumps and valves stop](../Hardware/power-on-and-interlocks.md) |
+| Service socket | Fed ahead of the relays, F1B 3 A | The [service switch S1](../Boards/AA-power-supply/2-control-board.md#s1-service-switch) |
+
+- **In the JSM-5200 the drawing and the manual agree on all eight fuses.** So the four differences in the 5600 papers are not a habit of JEOL. *[I]*
+- The older manual orders its glass fuses as type MF03NM.
+- **None of the five missing drawings is in it.** The numbers in this book are older, from PK00000 to PK00860.
 
 ## Missing drawings
 
@@ -316,3 +363,10 @@ In `Research/downloads/parts/`, not in the repository.
 | `DAC8248.pdf` | ChipDip link in "Converters and filters" | `48d636e9c71c5e3c4b273778eb45bde2864886f35482d408637a42d2c976be24` |
 | `bnx-farnell.pdf` | Murata notice above | `d845bc9c3a6172ae88f0e41b3b81484dd0ccba83e3f6e4beb323c5f4869ef21a` |
 | `sem-repair-cn-2024.pdf` | [Two repairs of another SEM, in Chinese](https://lhjywlfc.mat-test.com/cn/article/pdf/preview/10.11973/lhjy-wl202404019.pdf). Both faults came at switch-on: a fuse, and a shorted switching supply | `a341893053902f0fe1fdbba2acbfc07c1c1b3e0168da038295819d1ffcb22647` |
+| `jsm-5200/JSM5200_SCH_EKEDIT.pdf` | JSM-5200 circuit diagrams, Internet Archive link above. In `Research/downloads/jsm-5200/`, like the next four | `d2c41f57be1f454c30a0938667e6570d97d0bcae77f1f028751eae1d8907a7fa` |
+| `jsm-5200/JSM-5200 Instruction Manual.pdf` | Same item | `3310777892b55f0e49b5c12b0930d33cb14ee5d2242b669360dcd2671c042349` |
+| `jsm-5200/U12_EVAC_UPD27C256A_DIP28.BIN` | Same item | `ed668c73624a253627c1a1f9f481b8335974d27c41eae1ea0ef774a169a85e2d` |
+| `jsm-5200/U47_UNK_UPD27C256A_DIP28.BIN` | Same item | `c6d81ef6669482cab5e9dec30b236bc12be6bc53764c5acc446f83f6a095230a` |
+| `jsm-5200/UPD27C512@DIP28@U36_MainCPU.BIN` | Same item | `cb30ed97a404dfa4cc1c3c1654f5b3ca2afc67c05c3d11d5fec6606dd1f14eb6` |
+| `parts2/matsuo-tps-2a.pdf` | Matsuo catalogue above. In `Research/downloads/parts2/`, like the next one | `ba05338d690883d67d69b4a674228aa7b9120a8bbc4ef7fb266e0c75a0bd26d4` |
+| `parts2/tsukasa-tg-01.pdf` | Tsukasa catalogue above | `4954d2c02b8b15c3d9905f8b66928fe20bcf496bf77a19f3657422c573523e61` |

@@ -38,7 +38,7 @@ Boards AC, AD, AE and AF. Sheets 2 and 7 to 10.
 
 F8 on AC feeds both the airlock lamp and the mains sync. **A shorted airlock lamp takes the sync away.** *[S: 7, 66]*
 
-**The detector and HT rails have no LED.** A blown fuse there is invisible. The regulators for them sit on the [detector chassis](../DH-video-control/README.md) and on [BJ](../BJ-high-voltage/circuits.md).
+**The detector and HT rails have no LED on these boards.** A blown fuse there cannot be seen here. For the four HT rails, look at [the LEDs on BJ](#if-a-bridge-rectifier-fails). The regulators for them sit on the [detector chassis](../DH-video-control/README.md) and on [BJ](../BJ-high-voltage/circuits.md).
 
 **If the picture is squashed or gone in one direction only,** check AD B (vertical) or AD E (horizontal) before suspecting CF.
 
@@ -93,14 +93,14 @@ Both have the same primary taps: 4 = 105 V, 3 = 100 V, 2 = 95 V, 1 = 0 V, 0 = sc
 
 | Rail | Rectifier | Capacitor | Regulator |
 |---|---|---|---|
-| +20 V, −20 V detector | D14 for −20, D13 for +20 | C19, C24 6800 µF 35 V | none |
-| +10 V, −10 V detector | D15, D12 | C21, C17 6800 µF 35 V | none |
+| +20 V, −20 V detector | D13 for +20, D14 for −20, SB204 | C19, C24 6800 µF 35 V | none |
+| +10 V, −10 V detector | D15 for +10, D12 for −10, SB204 | C21, C17 6800 µF 35 V | none |
 | +43 V HT | D19 RS604 | C31 3300 µF 80 V | on BJ |
-| +20 V, −20 V HT | D18, D17 | C28, C30 6800 µF 35 V | on BJ |
+| +20 V, −20 V HT | D18 for +20, D17 for −20, SB204 | C28, C30 6800 µF 35 V | on BJ |
 | +35 V HT | D16 RS604 | C27 6800 µF 50 V | on BJ |
-| +15 V scan boards | D11 | C13 6800 µF 35 V | U3 7815 |
-| +5 V scan boards | D10 | C12 6800 µF 35 V | U1, 78T05 since revision C (1999-10-13), 7805 before |
-| −5 V scan boards | D9 | C11 6800 µF 35 V | U2 7905 |
+| +15 V scan boards | D11 SB204 | C13 6800 µF 35 V | U3 7815 |
+| +5 V scan boards | D10 SB204 | C12 6800 µF 35 V | U1, 78T05 since revision C (1999-10-13), 7805 before |
+| −5 V scan boards | D9 SB204 | C11 6800 µF 35 V | U2 7905 |
 
 Bleeders on the detector and HT rails: 15 kΩ ½ W each. With a good bleeder the +43 V capacitor needs about four minutes to empty. *[C]* A bleeder can be open, so measure. Mains sync: 5.5 V AC through R11 620 Ω into PC1 (PC817), output on AC1 pin 2 with 1.2 kΩ pull-up to the +5 V that NP sends on pin 3.
 
@@ -142,6 +142,67 @@ Two outputs in series share one 0 V, so a failed half usually leaves the other h
 | C ±5 V | C6, C8 6800 µF 35 V | U5 7805, U6 7905 |
 
 The two rails of B have separate grounds until they reach CE.
+
+## If a bridge rectifier fails
+
+**It happened three times on another JSM-5600LV in 14 years.** Once the rotary pump did not start, twice the gun had no current. The paper names no board and no part. *[[report](../../Research/owners-and-repairs.md#six-faults-of-a-jsm-5600lv-in-14-years)]* Below is what our drawings allow.
+
+### Every bridge on AC, AD and AE
+
+29 bridges, one for each winding, each behind its own fuse. The drawings give the type but no rating. *[S: 7, 8, 9]*
+
+| Board | Bridge | Type |
+|---|---|---|
+| AC | D9 −5 V, D10 +5 V, D11 +15 V (scan). D12 −10 V, D13 +20 V, D14 −20 V, D15 +10 V (detector). D17 −20 V, D18 +20 V (HT) | SB204 |
+| AC | D16 +35 V, D19 +43 V (HT) | RS604 |
+| AD | A: D7, D8. B: D19, D20. C: D25, D26. D: D33, D34. E: D45, D46. F: D51, D52. The first is the plus rail | RS604 |
+| AE | A: D2 +15 V, D5 −15 V. B: D9 +24 V, D12 +15 V. C: D16 +5 V, D19 −5 V | SB204 |
+
+**Each board counts from D1 again.** D19 exists on AC, AD and AE, so always name the board.
+
+| Type | Rating, from today's data sheets | Source |
+|---|---|---|
+| RS604 | 400 V, 6 A with a heat sink, only 2.5 A in free air | [Good-Ark](https://pdf.digi-electronics.com/pdf/1071/RS604-datasheet.pdf) |
+| SB204 | 2 A, surge 60 A. 400 V by the usual numbering *[I]* | [Diotec](https://www.alldatasheet.com/datasheet-pdf/pdf/144520/DEC/SB204.html), summary page only |
+
+The maker JEOL used is not known, so compare with the print on the part. **Another maker sells a single Schottky diode for 20 to 100 V under the name SB204.** That is not a bridge and does not fit. The highest peak on these boards is about 60 V (42.2 V windings), so voltage is not critical for a substitute. Current, size and pin order are. *[C, I]*
+
+### Gun without current: D16 to D19 on AC
+
+**Confirmed on the drawings, as far as they go.** These four are the only bridges on the regulator boards that feed the HT board. *[S: 7, 17]* That the paper means one of them is inferred.
+
+| Dark on BJ | Bridge on AC | Fuse on AC | Winding |
+|---|---|---|---|
+| LD1, +39 V | D19 RS604 | F12 2 A | 35 V 1.4 A |
+| LD4, +30 V | D16 RS604 | F9 2 A | 28 V 1.4 A |
+| LD5, +15 V | D18 SB204 | F11 2 A | 16.2 V 1.4 A |
+| LD6, −15 V | D17 SB204 | F10 0.8 A | 16.2 V 1.4 A |
+
+The LEDs sit after the regulators on BJ, so a dead regulator looks the same. [What each one stops, and how to go on](../BJ-high-voltage/HT-V1.21/3-troubleshooting.md#one-supply-led-is-dark).
+
+### Rotary pump does not start: inside PS5, PS1 or PS2
+
+**No bridge on AC, AD or AE can stop the pump.** They hang on T1 and T2, in the other half of the unit. *[S: 1, 2]* The control board has no bridge either, and the two rectifiers drawn in the low vacuum box are single diodes. *[S: 6, 58]* So the bridge was probably at the mains input of a switching supply. *[I]* These are not drawn inside.
+
+The paper gives one more clue: a **green LED was dark.**
+
+| Supply | Fits the clue? *[I]* | Also stops |
+|---|---|---|
+| **PS5**, +12 V | **Best.** LD1 on the control board shows this supply. Its type, MPG4361, is [green in the maker's list](https://www1.futureelectronics.com/doc/STANLEY/MPG4361F.pdf) (there with a final F) | Everything, not only the pump. The paper does not say so |
+| PS2, +5 V | Possible. The green LEDs on the vacuum board go dark | The whole vacuum board |
+| PS1, +24 V | Possible. The valve LEDs on the vacuum board stay dark | Valves and pump heater |
+
+The supplies themselves probably have no LED: [Cosel's data sheet](https://www.datasheets.com/cosel/lda100w-3-r/datasheet.pdf) for the later LDA10F and LDA50F lists none, not even as an option. For PS1 (100 W) this was not checked. **So the drawings cannot decide between the three.** Measure in [this order](../../Hardware/power-on-and-interlocks.md#chain-1-pumps-and-valves).
+
+### Testing one
+
+> **⚠ Mains plug out, and measure the large capacitor first.** The switching supplies hold rectified mains, up to about 140 V on a 100 V supply, also after switching off. *[C, I]*
+
+1. Check the fuse in front of the bridge. A shorted bridge usually blows it, an open one does not. *[I]*
+2. Diode test between each AC pin and each DC pin: about 0.5 V one way, open the other way. Near 0 V both ways is a short. In the board, the capacitor and the winding can mislead, so take the part out if in doubt. *[I]*
+3. If a new fuse blows with a good bridge, test the capacitor behind it. *[I]*
+
+One open diode of the four leaves a weak supply with strong 50 Hz ripple, and the LED can stay lit. *[I]*
 
 ## AF, filter board
 

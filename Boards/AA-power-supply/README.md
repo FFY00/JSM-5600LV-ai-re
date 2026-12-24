@@ -12,7 +12,7 @@ The LV-PS unit makes the low voltages for the boards of the basic microscope, an
 |---|---|
 | [1. Distribution](1-distribution.md) | Mains path, breaker, fuses, relays, every output plug with its pins |
 | [2. Control board](2-control-board.md) | How the key switch starts the machine, why it needs START after a power cut, the service switch SVC / NOR |
-| [3. Regulators](3-regulators.md) | Boards AC, AD, AE and AF: fuses, 0 V lugs, LEDs, expected voltages, capacitors |
+| [3. Regulators](3-regulators.md) | Boards AC, AD, AE and AF: fuses, 0 V lugs, LEDs, expected voltages, capacitors, [bridge rectifiers](3-regulators.md#if-a-bridge-rectifier-fails) |
 
 ## The boards inside
 

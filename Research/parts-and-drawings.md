@@ -102,7 +102,7 @@ The [maker's page](https://www.apexanalog.com/) no longer has a PA45 sheet. No r
 | AD602 | Versions with lead ended in 2015. Order the lead-free ones, ending in Z | [Notice](https://www.analog.com/media/en/PCN/ADI_PDN_14_0014_Rev_-_Form.pdf) |
 | DAC8248 | DAC8248FP is obsolete. DAC8248FPZ is named as the direct substitute | [DigiKey](https://www.digikey.com/en/products/detail/analog-devices-inc/DAC8248FP/612599), listing |
 | DAC8248, data | Two 12-bit converters, loaded in two bytes, one supply of 5 to 15 V, 24 pins | [Data sheet, copy at ChipDip](https://static.chipdip.ru/lib/026/DOC020026698.pdf) |
-| MP8775 | The old Exar chip was not found, only third-party listings that call it an 8-bit, 20 MSPS **analog to digital** converter. **Beware:** Monolithic Power sells a voltage regulator under the same number | Search result only |
+| MP8775 | An 8-bit, 20 MSPS **analog to digital** converter by Exar. [The MP8776 is its successor with the same pins](fis-and-imaging.md#picture-converter-mp8775), not tried. **Beware:** Monolithic Power sells a voltage regulator under the same number | [Data sheet](https://radio-hobby.org/uploads/datasheet/67/mp87/mp8775.pdf) |
 | BNX002-01 | Obsolete since 2019. BNX002-11 is the direct substitute: 50 V, 10 A | [DigiKey](https://www.digikey.co.uk/en/products/detail/murata-electronics/BNX002-01/1825574), listing |
 | BNX002-11 | **Being withdrawn too.** Last orders by 2027-09-30, last shipment by 2028-03-31. Murata names no alternative | [Murata notice of 2026-08-20, copy at Farnell](https://www.farnell.com/datasheets/4810819.pdf) |
 

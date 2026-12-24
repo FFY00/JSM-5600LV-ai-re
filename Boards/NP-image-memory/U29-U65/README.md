@@ -8,7 +8,7 @@ For Filipe's NP board, PP02183-1. Both chips are XC17S40 memories. At every powe
 
 | | A: read the chip with an Arduino | B: record it at power-on |
 |---|---|---|
-| Needs | A 5 V Arduino (Uno, Nano, Mega), a multimeter, 8 wires, four 1 kΩ resistors, one 100 nF capacitor | A logic analyser with 5 V inputs |
+| Needs | A 5 V Arduino (Uno, Nano, Mega), a multimeter, 9 wires, five 1 kΩ resistors, one 100 nF capacitor | A logic analyser with 5 V inputs |
 | Chip | Must come out of its socket | Stays in place |
 | Risk | Bent pins, chip put back the wrong way round | A slipped probe on a live board |
 | Microscope | Unplugged | Must be started |
@@ -45,7 +45,7 @@ For Filipe's NP board, PP02183-1. Both chips are XC17S40 memories. At every powe
 | 3 | OE/RESET | Arduino 4, through 1 kΩ |
 | 4 | CE | Arduino 5, through 1 kΩ |
 | 5 | GND | GND |
-| 6 | CEO | Leave open |
+| 6 | CEO | Arduino 6, through 1 kΩ. [Tells whether the read was complete](#pin-6-was-every-bit-read) |
 | 7 | VCC | **5 V** |
 | 8 | VCC | 5 V, with 100 nF to GND |
 
@@ -55,12 +55,25 @@ For Filipe's NP board, PP02183-1. Both chips are XC17S40 memories. At every powe
 9. Unplug the Arduino, put the chip back the right way round, then do the other one.
 
 - **Use a 5 V board.** The chip drives DATA to nearly 5 V, which can damage a 3.3 V board.
-- **Pins 7 and 8 are both supply pins. Never give them more than 5.25 V.** Above 7 V the chip can be destroyed. *[DS030]* Nothing in this circuit can write to it.
-- **Only FF comes out?** Send `R`. The reset pin can be set either way in the chip, and the factory setting is the one that `R` uses. On this board it should be the way of `r`, because INIT drives the pin and stays high during loading. *[DS030; S: 50, 51; I]* Trying both does no harm. A spare from another board may need `R`.
+- **Pins 7 and 8 are both supply pins. Never give them more than 5.25 V.** Above 7 V the chip can be destroyed. *[DS030]* Nothing in this circuit can write to it: writing needs 12.0 to 12.5 V on pin 7. *[[Xilinx programming specification](<http://ebook.pldworld.com/_Semiconductors/Xilinx/DataSource%20CD-ROM/Rev.3%20(Q1-2001)/documents/www.xilinx.com/support/programr/files/17s00.pdf>)]*
+- **Pin 7 must have 5 V too.** It is the programming pin, and the maker wants it at the supply voltage in normal use. If the two ever get power separately, pin 7 comes first and goes last. *[same]*
+- **Only FF comes out?** Send `R`. The reset pin can be set either way in the chip, and the factory setting is the one that `R` uses *[programming specification]*. On this board it should be the way of `r`, because INIT drives the pin and stays high during loading. *[DS030; S: 50, 51; I]* Trying both does no harm. A spare from another board may need `R`.
+
+### Pin 6: was every bit read?
+
+The chip lowers pin 6 when its last bit, number 524,288, has come out. The sketch watches it and prints one line after `END`:
+
+| Message | Meaning |
+|---|---|
+| `Pin 6: OK, went low exactly at the end` | No clock was lost or added, and the letter `r` or `R` was right |
+| `Pin 6: WRONG, low already after clock ...` | Extra clocks reached the chip. Shorter wires, then read again |
+| `Pin 6: STAYED HIGH ...` | The other letter is the right one, a clock was lost, or pin 6 is not connected |
+
+**OK does not prove that the bits are right.** For that use `check_copy.py`. *[DS030, programming specification; tested with a simulated chip in seven cases, not on a real one]*
 
 ### If the same frames stay bad: a rescue read at a lower voltage
 
-A fading chip loses its 0 bits first, and a lower supply should make them readable again. *[I, from reports on EPROMs]*
+A fading chip loses its 0 bits first, and a lower supply should make them readable again. *[I, from reports on EPROMs]* The maker's own test points the same way: after writing, it reads at a raised 5.4 V on pin 7, to find cells that are too weak. *[programming specification]*
 
 1. First read at the low end of the allowed range, about 4.75 V.
 2. If that does not help, put one silicon diode (1N4001) between 5 V and chip pins 7 and 8 together, band towards the chip. That gives about 4.3 V. **This is below the data sheet's range, so use it only for a rescue.** Keep the 1 kΩ resistors in: the Arduino's 5 V is then above the chip's supply, and they limit the current.
@@ -96,7 +109,9 @@ python3 check_copy.py start.bin --raw 0 1                 a recording: channel n
 ## With a good copy
 
 - Keep copies in two places, with the SHA-256.
-- [A replacement chip](../../../Research/logic-chips.md#replacing-u29-or-u65-with-a-copy) can be written.
+- [A replacement chip](../../../Research/logic-chips.md#replacing-u29-or-u65-with-a-copy), the AT17LV010, can be written. Not tried.
+- **⚠ A new AT17LV010 has the wrong reset setting for this board.** A copy can verify without a fault and still not start the logic chip. INIT is on pin 3 and is high during loading *[S: 50, 51]*, so the chip must be on when pin 3 is high. For that the maker asks for `FF FF FF FF` at 20000h to 20003h. The old XC17S40 uses the opposite value, `00`, at 10000h to 10003h. *[[Microchip specification](https://ww1.microchip.com/downloads/en/AppNotes/doc0437.pdf), [AMD article 188](https://adaptivesupport.amd.com/s/article/188)]*
+- **Test the written chip in the Arduino reader before you fit it.** Data with `r`: right. Data only with `R`: wrong setting. The reader covers the first half of this larger chip, which is all that counts. **Here `Pin 6: STAYED HIGH` is normal,** because the chip holds twice as many bits. *[I, from the data sheets]*
 - The logic can be studied. The wiring and most settings of the XCS40 are [described by Project Combine](../../../Research/fis-and-imaging.md#u29-and-u65).
 
 ## Reading the logic chips instead

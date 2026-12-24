@@ -221,7 +221,7 @@ Choose the 28-pin DIP case and a speed at least as fast as printed on the old ch
 |---|---|---|
 | ADV478, NP U61 | Obsolete. Meant as an equal of the Brooktree Bt478. The faster **Bt481A replaces the Bt478,** so it is a candidate too. Both makers' statements, not tried here. Filipe's is the 35 MHz grade *[P]* | [Data sheet](https://docs.ampnuts.ru/analog.com.datasheet/adv471/991381ADV471.pdf), [Analog Devices article](https://www.analog.com/en/resources/analog-dialogue/articles/cmos-video-dacs-memory-interface-3-outputs.html), [Bt481A](https://www.dosdays.co.uk/media/brooktree/BT481.pdf) |
 | | The three overlay inputs win over the picture. Text is colour 1, the cursor colour 2, background colour 4. If they meet, the numbers add up *[S: 54; data sheet]* | Same |
-| M5416273-60, NP U58 | An OKI MSM5416273: 262,144 × 16 bits with a 512-word output row, 5 V. Obsolete | [Summary page](https://datasheetbank.com/preview/MSM5416273-OKI), search result only |
+| M5416273-60, NP U58 | An OKI MSM5416273: 262,144 × 16 bits with a 512-word output row, 5 V. Obsolete | [Data sheet](https://assets.sourcengine.com/datasheets/a4c51af3-5788-4a68-ba1d-712543e5a755.pdf). **Likely substitute: [Samsung KM4216C258](fis-and-imaging.md#live-picture-memory-u58)**, same pins, not tried |
 | TMS55160, terminus NP | 262,144 × 16 bits with a **256**-word output row, 5 V. **Not interchangeable with the OKI chip** *[I]*. A seller lists Micron MT42C256K16C2SG-8 as [comparable](https://findchips.com/detail/tms55160-80dgh/Texas-Instruments?f=dsa), search result only | [Data sheet](https://static.datasheets.com/doc/2497384-texas-instruments-tms55160-80dgh-ds.pdf) |
 | HM5165165FTT6, NP U37 *[P]* | 4M × 16 bits, 60 ns, 3.3 V only, 50-pin TSOP. 4,096 refresh cycles, address lines A0 to A11. One data sheet covers it and its brother HM5164165F, which needs 8,192 cycles and also A12 | [Data sheet of both, F series](https://www.next.gr/components-datasheets/HM5164165.pdf) |
 | | Other makers' chips of the same kind: Siemens HYB3165165BT and IBM 0165165. Compare pins and speed first | [Siemens](https://dtsheet.com/model/1984768), [IBM, seller's comparison](https://findchips.com/detail/hm5165165ftt-5/Elpida-Memory-Inc), search results only |
@@ -234,7 +234,7 @@ For DAC8248 and AD602 see [Converters and filters](parts-and-drawings.md#convert
 |---|---|---|---|
 | AD7541 | CH, picture height D/A U32 | AD7541A: not for new designs. **LTC7541A and MX7541A: in production,** described by the maker as direct replacements | [LTC7541A](https://www.analog.com/en/products/ltc7541a.html), [MX7541A](https://www.analog.com/en/products/mx7541a.html) |
 | AD7528, PM7528 | CD, CE, CF, CH, FP, EF, EH | TLC7528 is interchangeable and still sold | [Texas Instruments](https://www.ti.com/product/TLC7528) |
-| MP8775 | CD | No maker's replacement found. The [TLC5510](https://www.ti.com/product/TLC5510) does the same job, but has 24 pins instead of 20. **[Pin table for an adapter](automatic-functions.md#mp8775-to-tlc5510a)** | [Summary page](https://dtsheet.com/model/2681905), search result only |
+| MP8775 | CD, NP | **[MP8776: the maker's successor with the same pins](fis-and-imaging.md#picture-converter-mp8775),** not tried. Otherwise a TLC5510A [on an adapter](automatic-functions.md#mp8775-to-tlc5510a) | [Data sheet](https://radio-hobby.org/uploads/datasheet/67/mp87/mp8775.pdf) |
 | MB89352A | NM, SCSI | Obsolete. No replacement found | [Listing](https://datasheets360.com/part/detail/mb89352psh/3143697986521264260/) |
 
 ## Downloaded files

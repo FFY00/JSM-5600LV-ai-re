@@ -1,6 +1,6 @@
 # FIS and imaging: the processor, SCSI, U29/U65 and image capture
 
-For the boards [NP](../Boards/NP-image-memory/FIS-V3.14/README.md) (Filipe) and [NM](../Boards/NM-image-processor/FIS-V1.32/README.md) (terminus). Searched on 2026-12-23 in English, Japanese, German, French, Russian, Chinese and Korean. The last two of four rounds found nothing new.
+For the boards [NP](../Boards/NP-image-memory/FIS-V3.14/README.md) (Filipe) and [NM](../Boards/NM-image-processor/FIS-V1.32/README.md) (terminus). Searched on 2026-12-23 in English, Japanese, German, French, Russian, Chinese and Korean. The last two of four rounds found nothing new. **Searched again on 2026-12-24 with [other search engines](README.md#search-engines-and-archives):** DuckDuckGo, Bing, Ecosia and Google, and the search pages of GitHub, OpenAlex, Europe PMC, the Internet Archive and Arquivo.pt.
 
 **Already on other pages:** [how long the chips last, replacements, video chips](logic-chips.md), [recording the SCSI link](communication.md), [other owners' PC programs](software.md).
 
@@ -10,7 +10,10 @@ For the boards [NP](../Boards/NP-image-memory/FIS-V3.14/README.md) (Filipe) and 
 2. **The real speed of FIS is known.** NEC's tables give 152 ms for a command that took 150 ms on a real machine.
 3. **Read pictures only from even addresses on Filipe's board.** The emulator had hidden this.
 4. **Filipe's board should send pictures up to four times faster than terminus'.** Not measured.
-5. **An open image capture device fits the voltages of JEOL's external scan input.** Not tried on a 5600.
+5. **The picture converter MP8775 has a maker's successor with the same 20 pins, the MP8776.** Not tried. [Details](#picture-converter-mp8775)
+6. **The live picture memory probably has a substitute too,** the Samsung KM4216C258. Not tried. [Details](#live-picture-memory-u58)
+7. **Filipe's NP board brings out everything needed to record the picture without the PC.** [How](#recording-only-without-moving-the-beam)
+8. **An open image capture device fits the voltages of JEOL's external scan input.** Not tried on a 5600.
 
 ## U29 and U65
 
@@ -19,6 +22,7 @@ XC17S40 with the contents of an XCS40.
 | Finding | Source | Reliability |
 |---|---|---|
 | Reading needs only 5 V on pins 7 and 8, two fixed levels and a clock. New data comes at most 80 ns after the clock rises. No lowest speed is given | [Xilinx DS030](https://www.cs.york.ac.uk/rts/docs/Xilinx-datasource-2003-q1/datasheets/ds030.pdf) | Data sheet |
+| Size 524,288 bits, an empty chip reads all 1, writing needs 12.0 to 12.5 V on pin 7, the factory reset setting is active high. Pin 6 goes low after the last bit | [Xilinx programming specification, revision 2.1](<http://ebook.pldworld.com/_Semiconductors/Xilinx/DataSource%20CD-ROM/Rev.3%20(Q1-2001)/documents/www.xilinx.com/support/programr/files/17s00.pdf>) | Data sheet. **Our reader now uses pin 6 to prove that no clock was lost** |
 | DATA reaches at least 3.86 V, so a 3.3 V board needs a divider | Same | Data sheet |
 | Format: 1,076 frames of 306 bits, each with four check bits | [Xilinx DS060](https://techwww.in.tu-clausthal.de/site/Dokumentation/IC_digital/Xilinx-FPGA/Spartan2/spartan.pdf) | Data sheet |
 | **How the check bits are calculated:** CRC-16 with polynomial 8005. The bits go in inverted, the first start bit counts as 1, and the first two data bits of the first frame both count as the first | [Project Combine](https://github.com/prjunnamed/prjcombine), `xilinx-bitstream` | Worked out by others. **We confirmed it** on the next file: all 1,077 frames fit |
@@ -61,14 +65,53 @@ Both programs set the same values: *[F; NEC data book]*
 
 - **Odd addresses:** in 16-bit transfers the V50 first lowers an odd start address by one, and NEC says to always choose even ones. *[NEC data books 1987 and 1991, DMA section]* This concerns only `E8` and `EA` from your own programs. JEOL's software uses even addresses.
 - Sources: [uPD72611 data sheet and manual](https://bitsavers.org/components/nec/_dataSheets/), [Fujitsu SCSI guide 1989](https://bitsavers.org/components/fujitsu/_dataBooks/1989_SCSI_Product_Guide.pdf) for the MB89352.
-- No measured speeds of an MB89352 were found.
+- **Measured on another computer with an MB89352:** a [Sharp X1turbo owner](http://www.ops.dti.ne.jp/config/cz8/scsi.html) (Japanese) got 256 KB/s byte by byte and 539 to 640 KB/s in bursts, about 96 % of what a 4 MHz Z80 can do. *First-hand.* terminus' board reaches about 900 KB/s. **Both fit the rule that the processor sets the limit, not the chip.** *[I]*
 
 ## Analogue chips on NP
 
 | Part | Finding | Source |
 |---|---|---|
 | AD847, U48, U49, U53, U54, U56, U84, U86 to U90 | The maker lists the type as in production, but sellers call the DIP version AD847JN obsolete. Buy spares while they last | [Analog Devices](https://www.analog.com/en/products/ad847.html), [seller](https://www.digikey.de/en/products/detail/analog-devices-inc/AD847JN/611702). Search text only |
-| MP8775, U57 | 8 bits, 20 million samples per second, made by Exar. **Another maker sells a voltage converter with the same number.** The AD775 works alike, with the same reference pins, but its case was not compared | [Exar entry](http://www.chipdir.nl/f/adc.htm), [AD775](https://studylib.net/doc/18098556/ad775-8-bit-20-msps--60-mw-sampling-a-d-converter). Search text only |
+| MP8775, U57 | 8 bits, 20 million samples per second, made by Exar. **Substitute: MP8776,** see below | [Data sheet](https://radio-hobby.org/uploads/datasheet/67/mp87/mp8775.pdf) |
+
+### Picture converter MP8775
+
+NP U57 and CD U58. The [data sheet](https://radio-hobby.org/uploads/datasheet/67/mp87/mp8775.pdf) of March 1999 confirms the pins on our drawing one by one.
+
+| | MP8775 | [MP8776](https://datasheet.octopart.com/MP8776AS-Exar-datasheet-180632660.pdf) |
+|---|---|---|
+| Pins and cases | 20 pins: AN = DIP, AS = SOIC, AQ = SSOP | The same. The maker calls it the improved MP8775 |
+| Pin 20 | Digital ground | Output enable, low = on. **Grounded on both boards, so it is on** *[S]* |
+| Speed | 20 million samples per second | Up to 30 million |
+| Result comes | 2.5 clocks after the sample | **3.5 clocks, one later** |
+| Own reference, used on NP *[S: 53]* | 0.6 V and 2.6 V | The same |
+| Goes to sleep | Not mentioned | If the upper reference falls below 0.4 to 0.55 V. The boards give 2.5 V or more *[C]* |
+
+- **Which letters to buy:** NP needs **AQ** (Filipe's is marked MP8775AQ), CD needs **AN** (marked MP8775AN). *[P]*
+- **On NP the picture should move by one pixel sideways,** nothing worse. *[I]*
+- **On CD** the automatic functions may use one value from before a change of input or direction. Probably harmless, not checked against the program. *[I]*
+- Both types are old stock. On 2026-12-24 sellers offered the MP8776AQ for about 4 USD and listed the MP8775AQ too, search results only. **Nobody was found who tried the swap.**
+- **Beware of the number:** Monolithic Power sells a voltage regulator called MP8775, and one shop describes the MP8775AQ as a fuse. Ask for a photo.
+- **This chip does fail:** in 2008 a dead MP8775AN on a JSM-5610LV gave Z = 0 and no automatic functions. [A new one cured it](software.md#5-a-jsm-5610lv-that-freezes-with-ht-on).
+- If neither can be found: [TLC5510A on an adapter](automatic-functions.md#mp8775-to-tlc5510a). It has the same 2.5 clocks.
+
+### Live picture memory U58
+
+It is an OKI MSM5416273, marked M5416273-60. The drawing swaps two digits, MSM5416723.
+
+| | [OKI MSM5416273](https://assets.sourcengine.com/datasheets/a4c51af3-5788-4a68-ba1d-712543e5a755.pdf) | [Samsung KM4216C258](https://assets.sourcengine.com/datasheets/b3b6cd1f-9822-471e-9acc-4892f8fe23fc.pdf) |
+|---|---|---|
+| Size, supply, case | 262,144 × 16 bits, 5 V, 64-pin SSOP | The same |
+| Pins | | **The same function on all 64 pins,** compared one by one |
+| Output row | 512 words | 512 words |
+| Serial clock | 22 ns (-60) | 18 ns (-6) |
+| Write through the serial side | Yes | **No** |
+| Clear a row at once (flash write) | Yes | **No** |
+
+- **The missing serial write does not matter on NP:** the serial pins only feed the buffers U59 and U60. *[S: 54]*
+- **Open: whether U32 uses flash write.** Only a copy of U65, which holds the logic of U32, can tell. So this is a likely substitute, not a sure one. *[I]*
+- Buy the -50 or -6 type. Sellers still list the KM4216C258G-50, search results only.
+- **The TMS55160 on terminus' board does not fit:** its output row has 256 words.
 
 ## Capturing the image without FIS
 
@@ -85,14 +128,34 @@ If FIS fails for good, the picture can still be had: a device moves the beam thr
 | [ORION](https://www.2spi.com/item/09299-ab/) | Commercial capture device, about 7,500 USD | Names the JEOL 840, 5800, 6300 and 6400. Search text only |
 | [Advanced Systems, Japan](https://www.asco.jp/scanning_electron/) | Company that has built SEM scan and capture boards to order | No model named |
 
+### Recording only, without moving the beam
+
+If the scan still works and only the PC, SCSI or the picture memory has failed, a recorder is enough. **On Filipe's NP board all the signals are on two plugs:** *[S: 53, 56]*
+
+| Signal | Where |
+|---|---|
+| Filtered video | NP19, NP20 or NP21 |
+| Pixel clock | NP7 pin 4 |
+| Start of line, start of picture | NP7 pins 8 and 7 |
+| Blanking, line and picture | NP7 pins 6 and 5 |
+
+**NP7 also feeds the scan.** A probe that slips there can stop the scan. Nothing of this was tried.
+
+| Example | What it shows |
+|---|---|
+| [Teensy LC as a slow scan recorder](https://hackaday.com/2015/09/05/better-image-capture-for-your-scanning-electron-microscope/), [program](https://github.com/benkrasnow/Teensy_slowscan_PC_capture) | A cheap microcontroller and a PC are enough for slow scans. The program has no licence |
+| [Thesis, University of Kansas, 2009](https://hdl.handle.net/1808/4549) | Builds the picture from the video alone and finds the edges by calculation. With NP7 this guess is not needed |
+| [Paper of 2026](https://europepmc.org/article/PMC/PMC13198577), free to read | Own scan and capture with an Artix-7, two 14-bit outputs, two 12-bit inputs at 20 million samples per second, USB 2.0. Tested on a small desktop SEM, no program published |
+| [SEM-Digitizer](https://github.com/MaxPastushkov/SEM-Digitizer), December 2025 | Circuit board and STM32F7 program for an ISI DS-130C. **Early stage:** the program only starts the converters. No licence |
+
+### Notes on external scan
+
 - **External scan needs the option board [ES](../Boards/ES-external-scan/README.md).** Filipe's machine may not have it.
 - **The filtered video is on NP19, NP20 and NP21,** and a second video input is NP18. *[S: 53]*
 
 ## Other people's descriptions of this image system
 
-None was found. [US and European patent EP0737997](https://patents.google.com/patent/EP0737997B1/en) of 1995 describes a similar layout, with separate picture and display memories and direct transfer to the PC. It is Hitachi's, not JEOL's.
-
-A [paper of 2026](https://link.springer.com/article/10.1186/s42649-026-00137-7) describes a scan and capture system with programmable logic for ordinary SEMs. Only its summary was seen.
+None was found, also not in the second search. [US and European patent EP0737997](https://patents.google.com/patent/EP0737997B1/en) of 1995 describes a similar layout, with separate picture and display memories and direct transfer to the PC. It is Hitachi's, not JEOL's.
 
 ## Downloaded files
 
@@ -111,3 +174,10 @@ In `Research/downloads/fis-and-imaging/`, not in the repository.
 | `xapp017.pdf` | XAPP017, link above | `2b0a380ae1ebdcb4ad1039e641593ee29352d810ba6a8f8a9d7fd033aaa4f6da` |
 | `xapp015.pdf` | XAPP015, readback of the XC4000, docs.amd.com | `fead928399fb3499297f5e515266e401622f7d0ed889dbd64046dde181917496` |
 | `ds030.txt` | Text of DS030, link above | `e09f9700941871a219a656043fc97b8645ec4467a1e350746767ce4b5363c6f4` |
+| `xc17s00-programming-spec.pdf` | Programming specification of the XC17S00, revision 2.1, link above | `4666d4a59a1afe90c082eae7da7df9b1d7d567a395a42418810e530a975201ff` |
+| `mp8775.pdf` | MP8775 data sheet, link above | `db010f32b8bf8fc1f05e3fb06674f5fce33d54d5992bb825a37c5120da2223fa` |
+| `mp8775an.pdf` | The same from [another address](https://radio-hobby.org/uploads/datasheet/67/mp87/mp8775an.pdf) | `e329ab5cd60cf21e126aa5be2d9e0ce37c5253f43dd680ae1b2394364edd8f87` |
+| `mp8776.pdf` | MP8776 data sheet, link above | `e74ce926d4b70fc987952d1cc09a531470895b71a6c120c116ad5e7f6db742f4` |
+| `msm5416273.pdf` | OKI MSM5416273 data sheet, link above | `0321039cf7636152406f5229426b06712e689280c811d1a572dfb17f88ff09dd` |
+| `km4216c258.pdf` | Samsung KM4216C258 data sheet, link above | `3277d70a3b53bd315c13648a9f65bab770eb7e7e81a46b93f6bebfbfc7aca6a8` |
+| `makarewicz-2009.pdf` | Thesis, link above | `1c7339bbfd2026198a21712cfd7804a20fe3da8693ab565ac399b2778f1a250f` |

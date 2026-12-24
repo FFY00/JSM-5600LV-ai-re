@@ -171,7 +171,7 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 | **EOS program hangs.** The image was being moved (joystick) 2 s after the focus wobbler was switched off, or during a kV change or lens reset with the wobbler on | Looks like a missing EOS: `FA FB 21 21 FB 22` every 33 ms with V3.14, `FA FB 22` every 23 ms with V1.32. LD1 on CD stays lit. **HT OFF from the PC does not work.** Seen in 10 of 20 tries with the wobbler switched off in JEOL's program while the joystick was held *[E: [`eos_hangs`](../virtual-microscope/listings/eos_hangs.txt), [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults)]* | **No.** [Key to START](#ht-is-on-and-the-pc-cannot-switch-it-off). **To avoid it: wobbler off, wait 3 s, only then move the image** |
 | **A board is stuck at a length byte `FF` or `FE`** (very rare, follows from the next rows) | With `FE` that board sends without a pause, `F1 FE` every 256 bytes. With `FF` it sends an empty message, `F1 00`, at every turn. All boards lose their place, log in again after 1 to 3 s, and so on for ever. **HT OFF from the PC does not work.** [Details](#a-stuck-send-queue-blocks-the-bus) | **No.** Key to START |
 | AUTO program hangs | One message and `F9`, over and over. Every 15 ms with V1.32, every round with V3.14 | No. Reset the CD board |
-| LV program hangs | The same as for AUTO: it blocks all boards *[E: LV V1.07]* | No. Press S1 on the FP board |
+| LV program hangs | The same as for AUTO: it blocks all boards. HT OFF from the PC still worked in 37 of 37 tries, up to 7 s late *[E: LV V1.07, run by the LV work; V1.04 not tried]* | No. HT OFF first, key to START if it stays on. Then press S1 on the FP board |
 | A report from a timer falls into a reply that is just being stored, in EOS or LV (rare) | EOS: the same old or meaningless messages at every turn of `22`, with no question before them. LV: pieces of old messages at the turn of `31`. *[E: [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults), [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#a-pressure-report-can-break-the-send-queue)]* | EOS: no. HT off, then reset or restart the microscope. LV: usually by itself after 1 to 3 s. In rare cases it repeats one message for ever, or [stops the bus](#a-stuck-send-queue-blocks-the-bus) |
 | The same fault in the HT board (V1.18 and V1.21, dangerous time below 0.1 ms) | HT reports are missing or wrong. **`4002` can be lost, so the PC keeps showing HT on.** HT OFF was carried out in most cases, but not if the board is [stuck at FF or FE](#a-stuck-send-queue-blocks-the-bus), which was found in V1.18 only. *[E: [HT](../../Boards/BJ-high-voltage/HT-V1.21/4-firmware.md#can-the-send-queue-get-stuck-for-good)]* | Usually with the next commands, always by a reset |
 | The same fault in EVAC, only during a VENT or a switch of the LV mode | EVAC reports are wrong, the valves carry on. V2.01: the path is confirmed, but it never happened in about 580 000 timer interrupts. V2.07: expected to be the same *[I]*. *[[EVAC](../../Boards/FH-vacuum/EVAC-V2.01/listings/send-queue-race.txt)]* | By a reset |
@@ -207,7 +207,7 @@ All boards with this bus program keep their messages in a ring: one length byte,
 | Board | Stuck by itself? |
 |---|---|
 | EOS V1.34, V1.23 | Yes |
-| LV V1.07, V1.04 | Yes, at FF, while the pressure is changing |
+| LV V1.07, V1.04 | Yes, at FF, while the pressure is changing or when the motor cut-off reports |
 | AUTO V2.05, V1.24 | Yes, but only in Scan 1 |
 | HT V1.18 | Yes |
 | HT V1.21 | Not found in 12,500 breaks |
@@ -266,7 +266,16 @@ The FF comes from the option announcements `72FF` to `76FF`, which stay in the r
 | V1.04 (terminus) | Version, `6F31` | 13 of 148 |
 | V1.04 | Learning on, `7142 01` | 55 of 62 |
 
-It needs a changing pressure. Calculated: about 1 in 100,000 version questions with V1.07, and 1 in 30,000 starts of learning with V1.04. With such a V1.07 queue HT was still on 40 s after HT OFF in the program, 4 of 4 tries. At the lengths 5B, 5E and 5F LV repeats one message for ever, but HT OFF worked after 0.2 to 4 s. The report `7109` was not searched. **S1 on FP also ends it, but get HT off with the key first.**
+It needs a changing pressure. Calculated: about 1 in 100,000 version questions with V1.07, and 1 in 30,000 starts of learning with V1.04. With such a V1.07 queue HT was still on 40 s after HT OFF in the program, 4 of 4 tries. At the lengths 5B, 5E and 5F LV repeats one message for ever, but HT OFF worked after 0.2 to 4 s. **S1 on FP also ends it, but get HT off with the key first.**
+
+**The motor cut-off report `7109` can do the same.** It must come within about 0.1 ms of the reply. How often that happens cannot be calculated. FE never came up here either. These numbers are from the LV board alone, not from the whole bus. *[E, run by the LV work, same results file]*
+
+| Reply being stored | V1.07: stuck at FF, of all broken queues | V1.04 |
+|---|---|---|
+| Version, `6F31` | 302 of 6678 | 646 of 6798 |
+| Learning on, `7142 01` | 130 of 2878 | **2878 of 2878** |
+| Lock released, `7103` | 48 of 2112 | Never broken, 7308 moments |
+| Table entry, `7141 ii` | 0 of 4380 | 0 of 4420 |
 
 **EVAC V2.01 cannot store FF or FE by itself.** None of the 219 frames it can send has such a byte. The highest is EF, in the version answer. *[F: [EVAC](../../Boards/FH-vacuum/EVAC-V2.01/listings/frame-ff-scan.txt)]* For V2.07 the same is likely, but the routines that fill its queue are in the missing half of the dump. *[I]*
 

@@ -265,27 +265,36 @@ The index of the Internet Archive was searched for the sites of JEOL in Japan, t
 
 ## Boards offered for sale
 
-eBay listings, by title only. The photos were not studied. Sellers' statements, so second-hand. Checked on 2026-12-24 for the rows from PP02161-2 to PP01107-2. They still help to see which revisions exist.
+eBay listings, by title only. The photos were not studied. Sellers' statements, so second-hand. Checked on 2026-12-24 for the rows from PP02161-2 to PP01107-2. They still help to see which revisions exist. The rows without a link come from the titles of one search on that day.
 
-| Board | Offered as from | Link |
-|---|---|---|
-| PP02183-1, image memory | JSM-5600LV, JSM-5900LV, JSM-6060LV and JSM-6460 | [Three offers compared with Filipe's board](fis-and-imaging.md#spare-np-boards) |
-| PP02132-2, lens drive | JSM-5600LV | [Listing](https://www.ebay.com/itm/204876747600) |
-| PP02151-6, vacuum control (FH) | JSM-5600LV | [Listing](https://www.ebay.com/itm/326192042922) |
-| PP02161-2, EOS I/O (CD) | JSM-5600LV | [Listing](https://www.ebay.com/itm/326192033819) |
-| PP02213-3, low vacuum control (FP) | JSM-5600LV | [Listing](https://www.ebay.com/itm/326192035118) |
-| PP02143-4, video (DH) | JSM-5600LV | [Listing](https://www.ebay.com/itm/326192046034) |
-| PP02134-3A, scan generator (CH) | JSM-5600LV | [Listing](https://www.ebay.com/itm/196489821489) |
-| PP02122-4, high voltage control (BJ), the same number as Filipe's | JSM-5600LV | Seen in Google on 2026-12-24, several offers |
-| PP02321-0, external scan (ES) | JSM-5900LV | [Listing](https://www.ebay.com/itm/277467281794) |
-| PP01103-1 to PP01107-2, regulators RGLTR-2 to RGLTR-6. Ours are drawn as PK02102 to PK02104, so these are not the same boards | JSM-5900LV | [RGLTR-2](https://www.ebay.com/itm/277467333407), [-3](https://www.ebay.com/itm/297714114298), [-4](https://www.ebay.com/itm/236416849534), [-5](https://www.ebay.com/itm/297714116815), [-6](https://www.ebay.com/itm/336253954244) |
-| PP02591-1, accessory unit | JSM-6060LV | [Search page](https://www.ebay.com/sch/i.html?_nkw=jeol+sem&ssPageName=GSTL) |
-| PP02904-A | JSM-6060LV | [Listing](https://www.ebay.com/itm/157990527579) |
-| PP02122-5, high voltage control (BJ). Filipe's is a PP02122-4 | JSM-6060LV | [Listing](https://www.ebay.com/itm/157413259099) |
-| PP02101-2, with relays and coils. Not in our drawings | JSM-6060LV | [Listing](https://www.ebay.com/itm/157952291714) |
-| PP02761-0, PP02732-1. Not in our drawings | JSM-6060LV | [Seller's store](https://www.ebay.de/str/labratparts) |
-| PP03137-0, PP03164-0, PP03121-0, PH01124-0, inside a high voltage control module | JSM-5900LV | [Listing](https://www.ebay.com/itm/276764522210) |
-| PP01151-3, "3rd CPU" | JSM-5800 | [Listing](https://www.ebay.com/itm/386775722405) |
+**"Same number" means the number read on Filipe's board** in the [photos](../sem-ffy00-photos.md). It does not prove the same parts or programs. The supply boards and the front panel switches of Filipe's machine were not photographed, so for those only the drawing can be compared.
+
+| Board | Offered as from | In Filipe's machine? | Link |
+|---|---|---|---|
+| PP02183-1, image memory | JSM-5600LV, JSM-5900LV, JSM-6060LV and JSM-6460 | **Same number** | [Three offers compared with Filipe's board](fis-and-imaging.md#spare-np-boards) |
+| PP02132-2, lens drive | JSM-5600LV | **Same number** | [Listing](https://www.ebay.com/itm/204876747600) |
+| PP02151-6, vacuum control (FH) | JSM-5600LV | **Same number** | [Listing](https://www.ebay.com/itm/326192042922) |
+| PP02161-2, EOS I/O (CD) | JSM-5600LV | **Same number** | [Listing](https://www.ebay.com/itm/326192033819) |
+| PP02213-3, low vacuum control (FP) | JSM-5600LV | **Same number** | [Listing](https://www.ebay.com/itm/326192035118) |
+| PP02143-4, video (DH) | JSM-5600LV | **Very probably the same number,** the middle digits are hidden | [Listing](https://www.ebay.com/itm/326192046034) |
+| PP02134-3A, scan generator (CH) | JSM-5600LV | **Same number** | [Listing](https://www.ebay.com/itm/196489821489) |
+| PP02122-4, high voltage control (BJ) | JSM-5600LV | **Same number** | Seen in Google on 2026-12-24, several offers |
+| PP02321-0, external scan (ES) | JSM-5900LV | No, the option is not fitted | [Listing](https://www.ebay.com/itm/277467281794) |
+| PP01103-1 to PP01107-2, regulators RGLTR-2 to RGLTR-6 | JSM-5900LV | Not by the drawings. Ours are PK02102 to PK02104 | [RGLTR-2](https://www.ebay.com/itm/277467333407), [-3](https://www.ebay.com/itm/297714114298), [-4](https://www.ebay.com/itm/236416849534), [-5](https://www.ebay.com/itm/297714116815), [-6](https://www.ebay.com/itm/336253954244) |
+| PP02591-1, accessory unit | JSM-6060LV | No, the option is not fitted | [Search page](https://www.ebay.com/sch/i.html?_nkw=jeol+sem&ssPageName=GSTL) |
+| PP02904-A | JSM-6060LV | Not seen | [Listing](https://www.ebay.com/itm/157990527579) |
+| PP02122-5, high voltage control (BJ) | JSM-6060LV | Same board, other version: PP02122-4 | [Listing](https://www.ebay.com/itm/157413259099) |
+| PP02101-2, with relays and coils. Not in our drawings | JSM-6060LV | Not seen | [Listing](https://www.ebay.com/itm/157952291714) |
+| PP02761-0, PP02732-1. Not in our drawings | JSM-6060LV | Not seen | [Seller's store](https://www.ebay.de/str/labratparts) |
+| PP03137-0, PP03164-0, PP03121-0, PH01124-0, inside a high voltage control module | JSM-5900LV | Not seen | [Listing](https://www.ebay.com/itm/276764522210) |
+| PP01151-3, "3rd CPU" | JSM-5800 | Not seen | [Listing](https://www.ebay.com/itm/386775722405) |
+| PP02105-2 | JSM-6060LV | Number of the supply filter board AF, PK02105 on [sheet 10](../Hardware/sheets.md). Not read on Filipe's | - |
+| PP02152-0 | JSM-6060LV | Number of the front panel switches FK, PK02152 on [sheet 47](../Hardware/power-on-and-interlocks.md#front-panel-switches-fk). Not read on Filipe's | - |
+| PP02734-0, PP02943-5, PP01142-2 | JSM-6060LV | Not seen, and not in our drawings | - |
+| PP01161-2, PP03162-1, PP03102A-1 to D-1 | JSM-5900LV | Not seen, and not in our drawings | - |
+| PH01149-1 | JSM-5900LV | Not seen. PK01149 on [sheet 72](../Hardware/options.md#specimen-current-and-faraday-cup) is a relay board for the specimen current, perhaps the same number *[I]* | - |
+| Gauge controller PSG-1 | JSM-5900LV | Not in our drawings | - |
+| Keyboard MP-65150, [operation panel](operation-panel.md) | JSM-5610 | [Has one, inferred](../sem-ffy00.md). Its board number was not read | - |
 
 ### Boards of one JSM-5600LV
 

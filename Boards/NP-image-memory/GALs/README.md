@@ -303,7 +303,7 @@ On sheet 55 every input of U67 has a partner with the same name and `OUT`: 13 ad
 - They were promised to last 20 years and are older than that. Neither they nor the logic chips are made any more.
 - **They are 8-pin DIP chips in sockets.** *[P; pin spacing measured in the photo]* If one is soldered after all, do not unsolder it: record it instead, see below. **[Read them with an Arduino](../U29-U65/README.md).** An ordinary programmer such as the TL866II Plus, T48 or T56 cannot.
 - **They can also be recorded in the machine,** with a logic analyser on pin rows NP30 (U29) and NP31 (U65). Every power-on sends the whole contents over them. *[S: 50, 51; I]*
-- With a copy, an AT17LV010, which is still made, should be able to replace either one. *[I]*
+- With a copy, an AT17LV010, which is still made, should be able to replace either one. *[I]* **Its reset setting must be changed first:** [how](../../../Research/logic-chips.md#replacing-u29-or-u65-with-a-copy).
 - U67 is read through connector NP32 (JTAG), if it is not protected. *[S: 55]*
 
 **A program tells whether a copy is right to the last bit:** [check_copy.py](../U29-U65/README.md#is-the-copy-good). Pins and settings: [Copying U29, U65 and U67](../../../Research/logic-chips.md#copying-u29-u65-and-u67).

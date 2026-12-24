@@ -385,6 +385,19 @@ def filament_only():
     check('no kV change, no tilt or shift, condenser back', cl == 0x250 and not any(x[0] >> 8 in (0, 0x84, 0x85, 0x86, 0x87) for x in o) and abs(m.fil - 0x92) <= 4)
 
 
+def false_peak():
+    """The picture is brightest at a lower filament setting and darker again at the top of the search. JEOL's patent JPH06223765A describes this for a badly aligned gun. The curve is invented: a plateau plus one peak below it. Where does the filament search end?"""
+    r = {}; peak, sat = 0x86, 0x98; ideal = None
+    for h in (0, 0.5, 0.9, 1.0, 1.1, 1.2, 1.3, 1.5, 2.0):
+        m = scene(20); gun(m); aligned = m.beam
+        def beam(m, h=h, aligned=aligned):
+            return aligned(m) * (1 + math.exp(-(m.fil - 0x90) / 4)) * (1 / (1 + math.exp(-(m.fil - sat) / 2)) + h * math.exp(-((m.fil - peak) / 5) ** 2))
+        m.beam = beam; s, p, _ = command(m, 0x4101); r[h] = m.fil
+        print('    lower peak %.1f times as bright as the plateau: filament ends at %02X' % (h, m.fil))
+    check('a lower peak that is darker than the plateau does no harm', all(abs(r[h] - r[0]) <= 4 for h in (0.5, 0.9)))
+    check('a clearly brighter one ends at C6, near the top of the search', r[1.5] == r[2.0] == 0xC6)
+
+
 def dead_converter():
     """The A/D converter U58 (MP8775) gives one value for everything, picture and height. Does the program refuse the automatic functions?"""
     r = []
@@ -786,7 +799,7 @@ def chain_signals():
 
 
 ALL = [focus_distances, focus_levels, sensor_mismatch, first_focus, focus_samples, focus_before_stigmator, stig_grid, stig_magnifications, stig_2002, acb_samples, acb_targets, bei_brightness, weak_backscatter, relay_step_back, flat_picture, signals, idle,
-       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, dead_sensor, dead_converter, sensor_error, sensor_wires, dead_sensor_backscatter, bias_no_current, stigmator_chains, chain_signals, z_wrong_place, send_race, report_queue_full, faults]
+       gun_positions, gun_stop, gun_no_picture, lost_state, lost_command, no_state, kv_in_a_row, random_messages, photo_chain, stig_with_focus, stig_follows, distances_and_kv, level_messages, magnifications, reports, wobble, service_searches, raster, scan_lines, bias, bias_stop, acb_after_gun, working_distance_1F09, reports_1E07, filament_only, false_peak, dead_sensor, dead_converter, sensor_error, sensor_wires, dead_sensor_backscatter, bias_no_current, stigmator_chains, chain_signals, z_wrong_place, send_race, report_queue_full, faults]
 
 if __name__ == '__main__':
     pick = [f for f in ALL if not sys.argv[1:] or f.__name__ in sys.argv[1:]]

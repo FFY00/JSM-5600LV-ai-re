@@ -26,7 +26,7 @@ About 67 patents of JEOL were found in the first search. The database of the Jap
 | [JPH04328234A](https://patents.google.com/patent/JPH04328234A/en) | 1991 | Usual contrast and brightness: from the highest and lowest signal and their middle. Weakness: a bit of dust or a very bright spot spoils it. Proposes histograms | The program uses the usual way: swing and average, no histogram |
 | [JPS567338A](https://patents.google.com/patent/JPS567338A/en) | 1979 | Align the axis by a search for the highest beam current | Same aim. The program walks through a fixed grid instead |
 | **[JPH01183045A](https://patents.google.com/patent/JPH01183045A/en)** | 1988 | **Gun tilt and filament.** First heat the filament above saturation, because only then has the beam one clear peak. Set the condenser a little stronger. Search the tilt on a coarse grid, then on finer ones around the best point. Then lower the heating in steps, wait after each, and stop when the beam falls below a set part of its first value | **The same order and the same rule.** Filament C8 first, tilt on 16 × 16 points, then finer, then [the filament downwards until a fifth is lost](../Boards/CD-electron-optics/V50-AUTO-V2.05/6-algorithms.md#filament). The patent measures the beam in a cup, the program uses the brightness of the picture |
-| **[JPH06223765A](https://patents.google.com/patent/JPH06223765A/en)** | 1993, JEOL and JEOL Technics | Filament by the brightness of the picture. **Align tilt and shift first.** With a badly aligned gun the picture gets darker again above saturation, and the result is wrong. More repeatable with the picture out of focus. Lower heating is good enough below about ×5,000 and saves the filament | Same signal and same order: tilt, shift, filament. **The command 41A1, and everything on a PC set to `JSM-5610`, does [the filament alone](../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-model-name-in-the-pc-decides).** Then align the gun by hand first |
+| **[JPH06223765A](https://patents.google.com/patent/JPH06223765A/en)** | 1993, JEOL and JEOL Technics | Filament by the brightness of the picture. **Align tilt and shift first.** With a badly aligned gun the picture gets darker again above saturation, and the result is wrong. More repeatable with the picture out of focus. Lower heating is good enough below about ×5,000 and saves the filament | Same signal and same order: tilt, shift, filament. **The command 41A1, and everything on a PC set to `JSM-5610`, does [the filament alone](../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md#the-model-name-in-the-pc-decides).** Then align the gun by hand first. In our simulation such a gun left the filament [almost at the highest value](../Boards/CD-electron-optics/V50-AUTO-V2.05/6-algorithms.md#filament) |
 | [JPH09231930A](https://patents.google.com/patent/JPH09231930A/en) | 1996 | Filament by the emission current instead, from the ratio between two steps. Needs no aligned gun | Not used by this program. An idea for our own software, because the PC receives the load current *[I]* |
 | [JPH08264147A](https://patents.google.com/patent/JPH08264147A/en) and [JPH113676A](https://patents.google.com/patent/JPH113676A/en) | 1995, 1997 | Describe the search with the small coil from + to −, then the objective, then once more. **If the axis of the objective is off, the picture moves during the search** and each step sees another place. This spoils the result | The same method. The program does nothing against it. **So centre the objective aperture with the wobbler before you trust automatic focus** |
 | [JPH09115472A](https://patents.google.com/patent/JPH09115472A/en) and [JPH04264341A](https://patents.google.com/patent/JPH04264341A/en) | 1995, 1991 | The gain of a photomultiplier differs twofold and more between two tubes of one type. So measure the tube at two voltages first, or raise its voltage until the signal reaches a mark | The program knows nothing of the tube. It tries in steps, so another tube costs time, not accuracy *[I]* |
@@ -34,6 +34,7 @@ About 67 patents of JEOL were found in the first search. The database of the Jap
 | [JPH01283757A](https://patents.google.com/patent/JPH01283757A/en) | 1988 | If no point of the coarse search rises above the noise, repeat it with steps half and a quarter as wide | The program does not. It stops after five falling scores |
 | [JPH11297253A](https://patents.google.com/patent/JPH11297253A/en) | 1998 | Compares the height from the sensor with the height from automatic focus, and moves the stage by the difference | Only the comparison is related: the program uses both values to choose [how wide it searches](../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md) |
 | [JPS5914222B2](https://patents.google.com/patent/JPS5914222B2/en) and [JPS6166353A](https://patents.google.com/patent/JPS6166353A/en) | 1979, 1984 | Correct magnification for kV and distance. Correct eddy currents in fast scans | Subject of [EOS](../Boards/CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md) and [scan](lens-and-scan.md) |
+| [JPS5443458A](https://patents.google.com/patent/JPS5443458A/en) | 1977 | Automatic focus always runs at one fixed scan speed. Afterwards the speed chosen by the user returns | Related: the program uses its own scan, whatever speed the PC has set. Abstract only |
 | [US4199681A](https://patents.google.com/patent/US4199681A/en) | 1977 | First version with an extra coil. The 1990 patent names its limits | Ancestor |
 
 ### Rules for the user
@@ -55,6 +56,7 @@ About 67 patents of JEOL were found in the first search. The database of the Jap
 | [Ong, Phang and Thong, part III, 1998](https://onlinelibrary.wiley.com/doi/10.1002/sca.1998.4950200501) | A method for any sample, made more robust against noise | Abstract only. An idea for our own software on captured pictures |
 | The same authors, [part I, 1997](https://doi.org/10.1002/sca.4950190805), and [part II, 1998](https://doi.org/10.1002/sca.1998.4950200406) | The method itself, and how it compares pictures | Titles and database entries only |
 | [Raster methods for defocus and astigmatism, 1981](https://doi.org/10.1016/s0304-3991(81)80226-4), [book chapter on automatic focus and stigmator, 1985](https://doi.org/10.1007/978-3-642-70638-7_59) | Earlier work on the same subject | Titles only, behind a paywall |
+| [Automatic gun alignment with a graphics card, 2014](https://doi.org/10.1017/s1431927614001950), [automatic correction of the gun alignment, 2017](https://doi.org/10.1504/ijnm.2017.087537) | Other ways to the same aim as command 41x1 | Titles only |
 
 ## Guides from laboratories and JEOL
 
@@ -62,6 +64,7 @@ About 67 patents of JEOL were found in the first search. The database of the Jap
 |---|---|---|
 | [Kumamoto University, JSM-5600, August 2005](https://www.msre.kumamoto-u.ac.jp/wp/wp-content/uploads/2021/08/sem_jsm5600.pdf), Japanese | On their machine auto focus also runs contrast, and auto stigmator runs focus, stigmator and contrast. Specimen level with the holder: in focus at about 20 mm. **Exactly this model** | Fits the [chain bits of 55xx](../Boards/CD-electron-optics/V50-AUTO-V2.05/2-auto-functions.md). They are OFF by default, so that laboratory had switched them on *[I]* |
 | [NBI Copenhagen, JSM-7800F](https://wiki.nbi.ku.dk/cleanroom/JEOL_7800F) | ACB can fail if the picture is black, white or far out of focus. Set it roughly by hand first | Another model, same advice as our tests. Read in search results only |
+| [ETH Zürich, JSM-6390LA, 2021](https://ethz.ch/content/dam/ethz/special-interest/erdw/geopetro/highpressure-dam/documents/SEM_manual_v1.4.pdf) and [2022](https://ethz.ch/content/dam/ethz/special-interest/erdw/geopetro/highpressure-dam/documents/SEM_manual_v2.0.2.pdf), [MyScope](https://myscope.training/SEM_Filament_saturation) | With rising heat the filament shows a false peak before true saturation, because another part of it gets hot before the tip | The program comes from above. [When that helps and when not](../Boards/CD-electron-optics/V50-AUTO-V2.05/6-algorithms.md#filament). MyScope read in search results only |
 | [Olin College, JSM-6060LV](http://faculty.olin.edu/~jstolk/matsci/Operating%20Instructions/SEM%20operating%20instructions.pdf) | Order: focus, contrast, stigmator | A relative |
 | **[JEOL, instruction manual of the JSM-6360/6360LV, 2003](https://www.microscopia.ufmg.br/wp-content/uploads/JEOL-60-series.pdf)**, 156 scanned pages, kept by a Brazilian university | See below | **The next model, with almost the same program** |
 
@@ -135,7 +138,7 @@ The pins of the MP8775 on sheet 22 have **the same order** as those of the [TLC5
 
 ## Files
 
-In `Research/downloads/automatic-functions/`, not in the repository. About 125 patent pages from Google Patents are in `patents/`, named by number. The 60 pages of the second search are in `patents2/`.
+In `Research/downloads/automatic-functions/`, not in the repository. About 125 patent pages from Google Patents are in `patents/`, named by number. The 65 pages of the second search are in `patents2/`.
 
 | File | Source | SHA-256 |
 |---|---|---|
@@ -144,8 +147,14 @@ In `Research/downloads/automatic-functions/`, not in the repository. About 125 p
 | `datasheets/tlc7528.pdf` | [Texas Instruments](https://www.ti.com/lit/ds/symlink/tlc7528.pdf) | `a63eafac7c33fe9519a87a6e0aa8dce6adb3aaa4b97d54e606d9d3e8a555a830` |
 | `manuals/g1.pdf` | Kumamoto University, link above | `b47139a88734caa7b84247bf768cd1a54ed13a4fc6db74b18fd21ce65cf1b263` |
 | `manuals/g2.pdf` | Olin College, link above | `2e61b8efd33d0f886eba4ab7e7c8b1f6ef071597fba20e454a4aeac24e850034` |
+| `round2/eth-6390-v1.4.pdf` | ETH Zürich, link above | `b800d11ffd93dc49197104caafcfa6ed3b1fbadfb33a5d643ac706888d19246a` |
+| `round2/eth-6390-v2.0.2.pdf` | ETH Zürich, link above | `57937f86aedad5e76d0c07c64aa1b6be08deea3b553bdebbdff92d4f6b62b598` |
 | `round2/jeol-60-series.pdf` | JEOL, link above | `910f837a89a5c47932fc8d6a31f98753bedbddf30a69e8db0bba3764c4751186` |
 
 ## Where the second search looked
 
 J-PlatPat gave the patents, Google in the browser the 6360 manual and the MP8776, DuckDuckGo the data sheet of the MP8775. **The built-in search tool had shown none of these.** Crossref and OpenAlex gave the papers. Arquivo.pt, the Internet Archive's file search and a Chinese web search gave nothing on automatic functions. Espacenet, WIPO, J-GLOBAL and FreePatentsOnline refuse automatic reading.
+
+Later rounds with Qwant, Baidu, Naver, Seznam, Marginalia, Europe PMC, J-STAGE, Zenodo, OSTI, OpenAlex and J-PlatPat again gave only the false peak, one more patent and the papers on gun alignment.
+
+**One paper is still unread:** "JSM-5600LV: maintenance and removal of common faults" (translated title), Laboratory Science (China), 2013, no. 4, pages 180 to 182, doi 10.3969/j.issn.1672-4305.2013.04.055. [The abstract](https://www.zhangqiaokeyan.com/academic-journal-cn_laboratory-science_thesis/0201258918103.html) only says that it covers daily care and simple repairs. [The text at doc88](https://www.doc88.com/p-3595374556767.html) opens after a check that a person must solve.

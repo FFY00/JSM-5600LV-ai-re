@@ -289,6 +289,8 @@ send 01 with 6A + 2k;  6A if the loop never stops
 
 **If the picture is the same at every setting (no beam, no video), the result is 6A,** the lowest value. *[E: `gun_no_picture`]* V1.24 sends C6 in that case.
 
+**A badly aligned gun can mislead the search.** Then the picture gets darker again above saturation, [says a JEOL patent](../../../Research/automatic-functions.md#jeols-patents). The search starts at the top. If the picture there is already more than a fifth darker than at its brightest point, the search stops at once and **leaves the filament at C4, almost the highest value.** In our simulation, with an invented curve, this happened when a lower setting was 1.5 times as bright as the top. At 1.1 times the result was still right. The "false peak" that laboratories describe below saturation does no harm as long as it is the darker one. *[E: `false_peak`]*
+
 ### Stop (5B01) and what is left behind
 
 The program reads new messages only at certain points. **Nothing brings the old values back.** *[E: `gun_stop`]*

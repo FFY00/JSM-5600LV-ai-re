@@ -79,9 +79,9 @@ They come from [regulators AD and AE](../AA-power-supply/3-regulators.md#which-r
 
 | Connector | Pins | Goes to |
 |---|---|---|
-| CE1 | 5 WE + and 4 RD −: CL1. 3 GN + and 2 BK −: CL2. 1 BN shield | Condenser coils |
+| CE1 | 5 WE + and 4 RD −: CL1. 3 GN + and 2 BK −: CL2. 1 BN shield | Condenser coils. **CL1 is the upper one,** by a [teardown](../../Research/lens-and-scan.md#inside-the-column) of another 5600LV |
 | CE2 | 3 BK +, 2 RD −, 1 BN shield | Objective coil, through terminals TB1 and TB2. A service plug OL1 "for lens adj." hangs on the same terminals |
-| CE4 | 2, 1 tilt X. 3, 4 shift X. 6, 5 tilt Y. 7, 8 shift Y. 9, 10 shield. Colours 1–8: GY, BE, RD, BN, BK, WE, YW, OE. 10 GN | Alignment coils |
+| CE4 | 2, 1 tilt X. 3, 4 shift X. 6, 5 tilt Y. 7, 8 shift Y. 9, 10 shield. Colours 1–8: GY, BE, RD, BN, BK, WE, YW, OE. 10 GN | Alignment coils. By the same teardown, tilt is the upper pair and shift the lower *[I]* |
 | CE5 | 16-pin flat cable. One coil per pair | Stigmator coils |
 | CE6 | 5 wobbler or dynamic focus in, 4 0 V. 3 autofocus signal out, 2 0 V. 1 shield | CH2 |
 | CE7 | 3 BK, 2 RD, 1 GN shield | Autofocus coil |

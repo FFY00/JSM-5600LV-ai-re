@@ -162,6 +162,14 @@ This is from the drawings and not tested on a machine. *[[how it works](../../..
 
 START also resets EVAC. The valves close, and the pump-down starts again by itself. **Do not use VENT for this.** It needs the EVAC program, and air enters while the filament is still warm.
 
+### Can fast magnification changes hang the microscope?
+
+The owners of a JSM-5610LV [wrote in 2008](../../../Research/software.md#5-a-jsm-5610lv-that-freezes-with-ht-on) that this froze their microscope, with HT on and no way to switch it off from the PC. **We could not repeat it.** With Filipe's versions of all boards on one simulated wire we sent changes as fast as the FIS board takes them, also mixed with focus, kV, image shift and dynamic focus. *[E: [fast_magnification.py](tools/fast_magnification.py), 120 series]*
+
+- **HT OFF always worked, but late:** after up to 5.8 s, because older commands wait in line before it. If you need HT off at once, do not wait: [key to START](#ht-is-on-and-the-pc-does-not-answer).
+- With at least 60 ms between the changes, HT went off within 2.3 s.
+- The PC program was not part of this test. The freeze in the paper may have been in the PC, in another version, or one of the [real hangs](4-firmware.md#firmware-faults).
+
 ## Settings do nothing
 
 | Check | Why |

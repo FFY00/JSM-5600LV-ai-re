@@ -1,6 +1,6 @@
 # Lenses and scan
 
-What the web says about the lenses, the scan coils and the magnification of this family. Searched on 2026-12-23. Rules and columns as in the [README](README.md). Our own formulas: [EOS formulas and voltages](../Boards/CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md).
+What the web says about the lenses, the scan coils and the magnification of this family. Searched on 2026-12-23, and again with other search engines on 2026-12-24. Rules and columns as in the [README](README.md). Our own formulas: [EOS formulas and voltages](../Boards/CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md).
 
 ## In short
 
@@ -10,6 +10,9 @@ What the web says about the lenses, the scan coils and the magnification of this
 | These values fit our drawings | The supplies are high enough for the largest currents that we calculated |
 | **Our focus formulas fit two settings of that column,** at 4 and 8 kV | [First check against a real column](#first-check-of-our-focus-formulas-against-a-real-column) |
 | Reset the lenses after every large change, two or three times | [Lens reset](#lens-reset-and-hysteresis) |
+| **A 5600LV column taken apart, with photos and the wires of each coil** | [Inside the column](#inside-the-column) |
+| At fast scan the left edge of the picture can be bent without any fault | [How JEOL designed the lens control](#how-jeol-designed-the-lens-control) |
+| A trembling picture with broken lines: dynamic focus was on by mistake | [Faults that others had](#faults-that-others-had) |
 | A dead lens gives a large spot with a sharp edge that hardly reacts to focus | [Signs of a dead lens](#signs-of-a-dead-lens) |
 | Nobody reports a broken lens or scan coil on this family | [Searches without a result](not-found.md) |
 
@@ -39,6 +42,50 @@ What the web says about the lenses, the scan coils and the magnification of this
 
 **The check on your own machine** is on the [lens board page](../Boards/CE-lens-drive/README.md#coil-check-with-a-multimeter).
 
+## Inside the column
+
+**Source:** [teardown of a JSM-5600LV column](http://www.51hei.com/BBS/dpj-193836-1.html), July 2020, in Chinese, a copy of a post on mydigit.cn. First-hand, exactly this model, about 55 photos. The owner had no drawings. They sent 500 mA through each coil and used a thermal camera to see which one got warm.
+
+**From the top down:** gun with two sets of alignment coils, two condenser coils in one housing, aperture, then one long insert with several coils inside the objective lens. In that insert, from the top: a ring coil, eight small stigmator coils, a second ring coil, and small coils wound around the tube.
+
+The last photo but one shows handwritten notes. We compared the wire colours with our drawings:
+
+| Owner's note | Wire colours | Our drawing | What follows |
+|---|---|---|---|
+| CE1, top | White, red | CL1: WE, RD | **CL1 is the upper condenser** |
+| CE1, bottom | Black, green | CL2: BK, GN | **CL2 is the lower condenser** |
+| CE4, first group | Grey and blue X, white and black Y | Tilt X: GY, BE. Tilt Y: WE, BK | The tilt coils are the upper pair *[I]* |
+| CE4, bottom | Red and brown X, yellow and green Y | Shift X: RD, BN. Shift Y: YW, OE | The shift coils are the lower pair. Green for orange is probably a slip *[I]* |
+| "Scan coil", plug cut off | Green and red X, black and white Y | **CF4, image shift:** H is GN, RD. V is BK, WE | Probably the image shift coil, not the scan coil *[I]* |
+| "Focus 1" and "Focus 2", flat cable, plug cut off | Black and yellow, red and green | **CF9, scan:** V is BK, YW. H is RD, GN | Probably the two halves of the scan coil *[I]* |
+| "Copper pipe", same cable | White | **CF9 pin 6, WE** | Probably the use of the pin that we could not explain, [see below](#the-white-wire-of-cf9) |
+
+- **The owner guessed what the coils do from their place and warmth. Our two corrections rest on the colours only,** but all four colours fit in both cases. The drawings of the older [JSM-5200](#the-drawings-of-the-jsm-5200) also show two ring coils, one for scan and one for the fine shift.
+- Which of the two rings belongs to which plug is not settled.
+- The stigmator ring is compared on the [accessories page](accessories-and-detectors.md#second-round-with-other-search-engines).
+- **Do not copy the 500 mA.** Our boards give the stigmator coils 25 mA at most, and feed the image shift coils through 806 Ω.
+- The housing of the objective was badly rusted, and the copper parts showed coloured rings from the beam. JEOL's own interval for cleaning the tube is [1 to 2 years](jeol-documents.md).
+
+### The white wire of CF9
+
+Sheet 34 marks CF9 pin 6 as not connected, but sheet 18 has a white wire on it, and the board puts about −27 V there through 3.9 kΩ and 5.1 kΩ. *[S, C]* If the note is right, **the copper tube that the beam passes through sits at about −27 V** when CF9 is plugged in. *[I]* What for is unknown. It may push back stray electrons.
+
+**Check, with the mains plug out and CF9 unplugged:** measure from pin 6 of the cable to the column. No connection fits the note. With a short to the column, R2 on the board carries about 12 mA and turns about 0.6 W into heat all the time. *[C]*
+
+## The drawings of the JSM-5200
+
+[JSM-5200 on the Internet Archive](https://archive.org/details/jeol-jsm-5200-SEM): manual, 63 pages of circuit diagrams of 1987 to 1990, and three ROM dumps. An older model with one condenser lens and other boards.
+
+| JSM-5200 | Our machine |
+|---|---|
+| Lens board PK00710 (pages 34 to 38 of the book): one condenser, one objective, eight stigmator coils with one op amp each | The same plan, with a second condenser |
+| The condenser and the objective are driven by transistors off the board (plug EJ3), type D880 | Also off the board, 2SK405 |
+| Column wiring PK00569 (page 13): scan coil and fine shift coil are two separate rings. The scan coil frame has its own ground lug | Fits the teardown above |
+| The magnification is corrected for distance and kV by analog multipliers on the lens board (MAC) | EOS calculates it |
+| **The lens is reset by itself after a change of kV or of the distance setting** (manual, section 3) | EOS does it after a kV change only |
+
+The book gives no coil resistance.
+
 ## First check of our focus formulas against a real column
 
 Our formulas say which objective current focuses at which distance. The three readings with a known gun voltage let us test that. The current was scaled with the square root of the voltage to the nearest step of the microscope.
@@ -58,6 +105,7 @@ Our formulas say which objective current focuses at which distance. The three re
 
 - **The picture moved sideways when the focus was changed,** after the column had been taken apart. The column stood a little twisted on the objective. The owner loosened the screws there and turned it until the picture stayed in place. [Video](https://www.youtube.com/watch?v=8Y7CvUdQfoo). So if yours moves with focus and the gun and aperture alignment does not cure it, ask whether the column was ever opened. *[I]*
 - In the [scan coil video](https://www.youtube.com/watch?v=wFzHA8I8MCw) a home-made amplifier on 12 V moved the spot by about 1 cm at 10 kV. No current is given.
+- The same videos are on [bilibili](https://www.bilibili.com/video/BV1PF411h7FG/), with some more. We looked at three. Their panel meters have no labels, so they give no new values.
 - The automatic captions are not reliable for numbers. In [one video](https://www.youtube.com/watch?v=3hZE3eUjDeE) the caption says 30 kV, but the meter shows 13.04.
 
 ## Lens reset and hysteresis
@@ -81,6 +129,26 @@ Our formulas say which objective current focuses at which distance. The three re
 | [US 4,419,581](https://patents.google.com/patent/US4419581A/en), JEOL, filed 1982 | A lens with three pole pieces, for a long distance or for high resolution | No sign of it. Board CE drives one objective coil |
 
 **Lens type of the family:** the brochure of the [JSM-6490](https://documents.uow.edu.au/content/groups/public/@web/@aiim/documents/doc/uow154696.pdf) names a "super conical" objective, a zoom condenser, three apertures, and an electrical image shift of 50 µm at 10 mm. For the JSM-6060LV a university lists a conical lens, 3.5 nm at 30 kV and 6 mm, and distances of 6 to 48 mm *[read in search results only, the page is gone]*. For our model see [JEOL's own documents](jeol-documents.md#jsm-5600-and-5610).
+
+**Japanese patents,** all by JEOL, read in machine translation:
+
+| Patent | What it does | On our machine |
+|---|---|---|
+| [JPS5914222B2](https://patents.google.com/patent/JPS5914222B2/en) | Keeps the magnification when the distance or kV changes. The distance is not measured, it is calculated from the objective current. **It is right only when the picture is in focus** | [EOS does the same](../Boards/CD-electron-optics/EOS-V1.34/6-formulas-and-voltages.md). So focus first, then trust the magnification |
+| [JPS6166353A](https://patents.google.com/patent/JPS6166353A/en) | Metal around the scan coils carries eddy currents. At fast scan this bends the **left edge** of the picture and changes the magnification. The patent adds a small correction current | Written for another type of microscope, but ours also has metal around the coils. **Judge size and shape at slow scan.** A bent left edge at TV speed only is not a board fault *[I]* |
+| JPH08264147A, JPH08255589A | Autofocus with a lens that is off axis, and an extra lens | See [automatic functions](automatic-functions.md#jeols-patents) |
+
+## Faults that others had
+
+| Source | Fault | Cause and cure there | For us |
+|---|---|---|---|
+| [Paper of 2008](software.md#5-a-jsm-5610lv-that-freezes-with-ht-on), JSM-5610LV | Picture trembles, its lines do not meet | Dynamic focus was on by mistake | **Send 4A00 or switch it off on the PC before opening anything** |
+| The same | Good up to spot size 16, trembles and flashes from 17 | The filament was about to break | Try a smaller spot. |
+| The same | Everything hangs, HT cannot be switched off. Blamed on changing the magnification too fast | Microscope off and on | [Tested in our simulation](../Boards/CD-electron-optics/EOS-V1.34/3-troubleshooting.md#can-fast-magnification-changes-hang-the-microscope): it does not happen there |
+| [Guide for a 5600LV, 2001](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/Procedures-For-Operation-Of-The-Jeol-5600LV-SEM-guide-UNKNOWN-2001-10.pdf) | Focus is off after correcting the stigmatism | Lens reset, then focus again. If the picture moves diagonally while focusing, the stigmatism is not corrected yet | Same advice as [above](#lens-reset-and-hysteresis) |
+| [Manual of the JSM-6510](https://clara.nz/docs/hardware/Jeol/JSM-6510LV/JSM-65102E_instruction_manual.pdf), JEOL, page 4-146 | Noise, roughness and distortion | Charged or loose specimen, loose parts, magnetic field from outside, worn aperture, dirty column | A list to go through before suspecting a board |
+
+**Somebody else is rebuilding a JSM-5610LV** without its PC and control system: [thread on kechuang.org](https://www.kechuang.org/t/91360), July 2025, in Chinese. A photo shows the lens board PP02132-2, the same board number as ours. They plan new constant current sources with OPA544 for the lenses, and small precise op amps up to ±50 mA for the rest. They write that they know the largest coil currents, but give no numbers.
 
 ## Signs of a dead lens
 
@@ -116,3 +184,10 @@ In `downloads/lens-and-scan/`, not in the repository.
 | us5065027.pdf | US patent office, image-ppubs.uspto.gov, by number | `4f65260ef51067764069bd292d0e77117ed99420db3a7f5815057172470b52d3` |
 | jeol-guide-sem-observation.pdf | mse.ucr.edu/media/336/download | `9ff39da1bc95642ef75e8df7e44ab914fa631204e1480f1c9cd8d18930d64090` |
 | jsm6490-brochure.pdf | documents.uow.edu.au, uow154696.pdf | `e3978dae5424b817c724227f1034473e3e7833dfc605dd9b80dece6b0e403433` |
+| 5610-faults-zh.pdf | the paper of 2008, linked above | `6b153fad4fa4b601fb9c4ad7177d8525045b6b81172933c316cd9eb6563b0816` |
+| 5610-faults-en.pdf | the same folder, machine translation | `b1df3d072be8b889bbaf9b927f23ebd7ffab3cb32671b78da148b05723e1e432` |
+| proc5600.pdf | guide of 2001, linked above | `787f409aacc304e63b98cd6748a49ef9afdc27e9caa75bc24ad2227a9b5a0e11` |
+| jsm6510-manual.pdf | manual of the JSM-6510, linked above | `649567ebcf3c9178fb336ea84c3c48c5073b6251ea5545bb4e81f4b61fb06f92` |
+| jsm5200-JSM-5200_Instruction_Manual.pdf | archive.org, linked above | `3310777892b55f0e49b5c12b0930d33cb14ee5d2242b669360dcd2671c042349` |
+| jsm5200-JSM5200_SCH_EKEDIT.pdf | archive.org, linked above | `d2c41f57be1f454c30a0938667e6570d97d0bcae77f1f028751eae1d8907a7fa` |
+| jeol-sem-qa.pdf | JEOL's SEM Q&A book, emfacility.science.oregonstate.edu. Nothing on lens or scan faults | `52aafbefa1981fffa83a184056e3aa85ee4c11c6d3f9029bb551dfe22159fb48` |

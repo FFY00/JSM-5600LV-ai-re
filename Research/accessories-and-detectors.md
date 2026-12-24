@@ -10,7 +10,8 @@ What the web knows about JEOL options for this family, about connecting EDS and 
 4. **Lithography systems have been connected to this model.** NPGS lists the 5600. They need only two scan voltages, one switching signal and the video.
 5. **A beam blanker can be added** at the port of the probe current detector, on the column opposite the final aperture. Whether it fits a 5600 must be asked.
 6. **JEOL's drawing of the chamber ports exists:** positions and sizes for EDS, WDS, EBSD and both detectors. [Details](#chamber-ports)
-7. **No pin list for JEOL's external scan sockets was found.** Our own page, from the drawings, stays the only source.
+7. **Used backscatter parts are for sale** from a JSM-6060LV. The amplifier has the plugs that our video board needs. [Details](#backscatter-detector)
+8. **No pin list for JEOL's external scan sockets was found.** Our own page, from the drawings, stays the only source.
 
 ## What it means for Filipe's microscope
 
@@ -74,7 +75,7 @@ It turns electrons into light. It wears out in every electron microscope.
 
 - [SPI](https://www.2spi.com/category/sem-parts-scintillators/) sells this size for "JEOL 25, 733, T, 800 and 6000 series", and [Ted Pella's table](https://www.tedpella.com/Scintillators_html/Scintillators.aspx) agrees for the T and 800 series.
 - The [JSM-T200 manual](https://richardandersson.net/wp-content/uploads/2015/02/FullManual_small.pdf), page 5-10, shows a detector built like ours: corona ring with two screws, collector, lead wires A and B.
-- A dealer lists a [JEOL part 810284898](http://www.semistarcorp.com/product/jeol/), "9 × 2 mm".
+- JEOL has its own part of nearly this size, **810284898, "scintillator chip (light guide), with rim", 9 × 2 mm**, by the label on the bag. New ones: [eBay](https://www.ebay.com/itm/157411074978), US$ 95 in December 2026, and [GetSpares](https://getspares.com/oems/jeol/69487.jsp). The microscope is not named *[label seen in the seller's photos]*.
 
 No seller names the 5600. **Measure the old tip before ordering.**
 
@@ -126,14 +127,27 @@ With the machine running normally, the control voltage at DH TP2 for a normal pi
 
 ## Backscatter detector
 
-No spare part, supplier or repair report for the JEOL four-segment detector was found. The best descriptions stay the [BEIW manual](../Documents/manuals.md) and [our circuit notes](../Hardware/options.md).
+**Used parts from a JSM-6060LV were for sale in December 2026:**
+
+| Part | What the photos and text show | Fits our drawings? |
+|---|---|---|
+| [Amplifier box MP-34470](https://www.ebay.com/itm/157678636021), US$ 1,200. The seller calls it a "supply" | Box with a square flange and O-ring. Plugs marked **DH9, DH17 and DH18**, one more wide plug without a readable mark, and a cable with a 4-pole plug for the detector | **Yes, by the plugs.** They are the backscatter sockets of [our video board](../Boards/DH-video-control/README.md), and our detector has four wires. So it is very probably the same unit as [PK02250](../Hardware/options.md#backscatter-detector-bei) *[I]*. The boards inside are not shown |
+| [Detector with mount](https://www.ebay.com/itm/157961673775), about US$ 800 | Search text only | Unknown. Compare the ring and the lens cone first |
+
+DH9 carries +5 V and −5 V. **Compare every pin with our drawing before you plug in a used box.** The retractable JEOL detector SM-34021, also offered, comes from a JSM-6320F and is a different type *[I]*.
+
+**The only JEOL figures** are for an older amplifier, the T300-BEIS2 of 1986: 0.1 V per picoampere, then up to 40 times, 0 to 30 kHz ([manual](jeol-documents.md)). Not proven for ours.
+
+No other supplier and no repair report was found. The best descriptions stay the [BEIW manual](../Documents/manuals.md) and [our circuit notes](../Hardware/options.md).
 
 ## JEOL options
 
 | Option | What was found | Reliability |
 |---|---|---|
-| **External scan, MP-65250, ESITF** | [William Ivy](https://www.williamivy.com/posts/garage-sem/) restored a JSM-5600LV that had it, with BNC video at the rear. [An eBay seller](https://www.ebay.com/itm/157988829795) offers one from a JSM-6060LV. The name ESITF is also on our drawing PK02320 | First-hand. The listing was seen in search results only |
+| **External scan, MP-65250, ESITF** | [William Ivy](https://www.williamivy.com/posts/garage-sem/) restored a JSM-5600LV that had it, with BNC video at the rear. [An eBay seller](https://www.ebay.com/itm/157988829795) offers one from a JSM-6060LV. [Another](https://www.ebay.com/itm/277467281794) shows the unit of a JSM-5900LV in nine photos: **the same board PP02321-0 with the same chip label PA00494**, but the code MP-95250. The name ESITF is also on our drawing PK02320 | First-hand. The first listing was seen in search results only |
 | LaB6 gun | Optional for the 5600 and 5600LV ([Microwiki, archived](http://web.archive.org/web/20240914232721/https://microwiki.org/wiki/index.php/SEM_I-O)). Nothing about its supply or our board LBG | Second-hand |
+| Probe current detector | [SM-18100](https://www.ebay.com/itm/154566355197), used, US$ 350: a copper rod with a hole that moves in on a flange. Model not named | Seller's photos |
+| Infrared chamber camera | [Control box](https://www.ebay.com/itm/406987228347) by K.E. Developments, from a JSM-5610: works on its own, with its own mains supply and video output | Seller's photos |
 | Airlock | An option of the later [JSM-6510](https://www.jeol.com/products/scientific/sem/JSM-6510series.php). Nothing for the 5600 | JEOL, a relative |
 | JEOL EDS | JED-2200 and JED-2201 were used with JSM-5600LV microscopes in Japan | Lists of public laboratories |
 | Tool for the Wehnelt cap | JEOL's [tool 813008158](https://www.jeol.com/products/supplies/35-wehnelt_tool.php) fits the 5600. **JEOL says that all its small SEMs since the T series share the same Wehnelt and filament** | JEOL, names this model |
@@ -185,7 +199,7 @@ The author says that the 5200, 5400 and 5600 all have these signals at TTL level
 
 ## Not found
 
-AP000380, E849-18 data, HPM-1.1N-NT data, the LBG board, JEOL pins for external scan, a blanker made for the 5600, a spare backscatter detector. Terms are in [not-found.md](not-found.md).
+AP000380, E849-18 data, HPM-1.1N-NT data, the LBG board, JEOL pins for external scan, a blanker made for the 5600, a repair report for the backscatter detector. Terms are in [not-found.md](not-found.md).
 
 **Worth another try:** the EDAX page, when its server works again.
 
@@ -194,6 +208,10 @@ AP000380, E849-18 data, HPM-1.1N-NT data, the LBG board, JEOL pins for external 
 On 2026-12-24, about 40 searches in English, Japanese, Chinese, Korean, Czech, French, German and Russian.
 
 DuckDuckGo in a browser was the best. It found the supply listings and the Chinese teardown. The index of the Internet Archive had the EDAX document. Bing, Naver, Seznam, OpenAlex and GitHub gave nothing new. All engines are compared in the [README](README.md#search-engines-and-archives).
+
+Then exact part numbers in Google and on eBay gave the backscatter amplifier, the external scan unit and the scintillator label. **Both sites then refused, so they are not to be used for now.** Two more rounds with DuckDuckGo, Bing, Naver, Seznam and Arquivo.pt found nothing else for this model.
+
+A used [secondary electron detector of a JSM-5900LV](https://www.ebay.com/itm/366845664599) was also offered, US$ 395. The photos show an RCA plug, a small white plug, a BNC plug and a high voltage lead. Whether it fits a JSM-5600LV is not known: compare the plugs and the flange with yours first.
 
 **Also found:** a teardown of a whole JSM-5600LV column, July 2020, in Chinese ([copy with pictures](http://www.51hei.com/BBS/dpj-193836-1.html), first published on mydigit.cn). The owner sent 500 mA through each coil and looked with a thermal camera which one got warm. A photo of the notes lists the plugs:
 

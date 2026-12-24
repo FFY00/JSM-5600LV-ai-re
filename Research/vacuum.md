@@ -57,7 +57,7 @@ says to **"pay attention to thermal conditions."**
 **Real JSM-5600LV cases now exist** — the manuals thread collected them from the Microscopy mailing
 list (1997–2020) in [owners-and-repairs.md](owners-and-repairs.md#vacuum). The most useful:
 - A **5600LV stuck in EVAC with no error message**, caused by **dust fibres on the chamber O-ring**
-  (Aug 2017) — the **closest match to Filipe's symptom.** There PRE EVAC took its usual **~2 min** and
+  (Aug 2017) — the classic **stuck-in-EVAC, no-fault** pattern. There PRE EVAC took its usual **~2 min** and
   EVAC normally **~2 min**; it then hung past an hour with no fault, exactly our [never-reaches-READY](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#never-reaches-ht-ready) behaviour.
 - **Dust on the chamber-door O-ring is the single most common vacuum fault on this machine.** A 2013
   paper on one 5600LV had it **12 times in 14 years**. The cure: **clean the ring with 99.7 % alcohol,
@@ -80,10 +80,9 @@ The general sources below agree on method.
 | [Cambridge: diffusion pumps & chillers](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AF335E8DFB815D4D49CCB06016B7A65C/S1551929500056947a.pdf/diffusion-pumps-and-water-chillers.pdf) | Microscopy society / general | DP has a **thermal cutoff**; a trip usually means **restricted cooling water** (corroded coils/tubes). Foreline pressure separates causes: **below** normal → DP suspect; **above** normal → high gas load or leak. |
 | [Teardown of an Oxford EDS detector](https://www.21ic.com/article/854170.html) (Chinese, 2020) — via [accessories page](accessories-and-detectors.md#eds-systems) | First-hand teardown / a JSM-5600LV part | The detector came off **a JSM-5600LV**; its window was **broken and leaked air into the chamber**. **If an EDS detector or its flange is fitted, a cracked window / bad port seal is an accessory-port leak to rule out** before blaming the pump. |
 
-**For Filipe's pump-down test:** the Aug 2017 O-ring case is the pattern to keep in mind — stuck in
-EVAC, no message, PRE EVAC normal. So isolate the rotary pump and check it reaches its own base
-pressure first; if it does, hunt a **chamber/door O-ring leak or outgassing** (a few dust fibres were
-enough); the **backing-line (foreline) pressure** is the quickest way to tell a tired pump from a
+**For Filipe's pump-down test:** his own 2022 recording is a [fault-37 shutdown](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-the-2022-failed-pump-down) at ~10.5 s, **not** a slow hang — so the cases above are the *generic* failures to watch for, not his observed fault. If a pump-down does instead hang **stuck in EVAC with no message** (the Aug 2017 pattern, PRE EVAC normal), isolate the rotary pump and check it reaches its own base
+pressure first; if it does, hunt a **chamber/door O-ring leak or outgassing** (a few dust fibres are
+enough — clean the ring with 99.7 % alcohol and a thin film of vacuum grease); the **backing-line (foreline) pressure** is the quickest way to tell a tired pump from a
 leak. These are open questions in [open-questions.md](../open-questions.md) that only measurement will
 settle.
 
@@ -101,6 +100,11 @@ settle.
 | DP baffle | A **water-cooled baffle** sits above the DP to stop oil vapour reaching the column. | globalsino / general |
 | Rotary-pump oil & mist trap | Keep the level up and change on schedule; rough guide ~yearly service. A hands-on SEM rotary-pump oil change is written up at [RS DesignSpark](https://www.rs-online.com/designspark/sem-adventures-pt-3-oil-change-new-filament-and-testing). JEOL's consumables list for the JSM-6460–6610 names **rotary-pump oil MR-100 (PN 780001389)** and **oil-mist-trap element OMT-100A (PN 781008018)**; that list does not name the 5600, so treat these as the family's parts, not a confirmed 5600 fit. | [RS DesignSpark](https://www.rs-online.com/designspark/sem-adventures-pt-3-oil-change-new-filament-and-testing), [JEOL JSM-6610 consumables (PDF)](https://www.jeol.co.jp/s3/catalog/FS/holder_jsm6610_j_02.pdf) / general, maker (relatives) |
 | Chamber / airlock O-rings | A dust fibre or an aged O-ring on the chamber or door seal is a classic "stuck in EVAC" leak (§2). JEOL's parts board lists a **square O-ring for the specimen-exchange chamber, PN 408007923 (TM000354)**, no model named — so a family part, not a confirmed 5600 fit. | [JEOL Korea parts board](http://www.jeol.co.kr/board_view.php3?bbs_name=WENEEDWEB_BOARD4&number=28) / maker |
+
+**A later relative — JEOL's 2005 JSM-6390 brochure** ([jeol-documents](jeol-documents.md#jeols-brochure-of-the-jsm-6390)):
+- **DP warm-up:** JEOL says the diffusion pump needs **about 25 min** to heat. EVAC calls the DP ready after **15 min** once the thermostat is hot, so **weak pumping in the first minutes after the 15-min warm-up is not yet a fault** — give it time before chasing a leak. *(inferred)*
+- **Valves:** the 6390's vacuum diagram uses the **same valve names and places as ours**, with one extra **VV7 between RP2 and the trap** that our machine does not have.
+- **Turbo option:** JEOL offered a turbo-molecular pump in place of the DP on the 6390. That does **not** mean our EVAC board would accept one — it expects the hot-pump thermostat (faults 01/02/03 are DP-temperature), so a turbo retrofit would need firmware changes. *(inferred)*
 
 ---
 

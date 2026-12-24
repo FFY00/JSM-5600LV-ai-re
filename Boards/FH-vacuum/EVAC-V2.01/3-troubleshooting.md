@@ -76,7 +76,7 @@ The EVAC lamp keeps blinking and **no fault ever appears**. *[E: `f_leak_seth`]*
 3. **PL1 on, LD2 off for more than 15 s:** the firmware is holding back. HT permission from the LaB6 gun unit is missing (only with S2-3 ON, i.e. a LaB6 gun fitted), or the system is locked (LD1).
 4. **LD2 on, but no HT:** check FH2 pins 3 and 2. If TP3 is above 3.75 V, the hardware blocks HT.
 
-**First, clean the chamber-door O-ring.** Dust or a few fibres on it is the single most common vacuum fault on this machine — one 5600LV had it **12 times in 14 years** — and it gives exactly this "stuck in EVAC, no fault" picture. Wipe the ring with 99.7 % alcohol and apply a thin film of vacuum grease before taking anything else apart. *[[owners-and-repairs](../../../Research/owners-and-repairs.md#six-faults-of-a-jsm-5600lv-in-14-years), 2013 JSM-5600LV paper]*
+**If the machine hangs in EVAC like this, clean the chamber-door O-ring first.** Dust or a few fibres on it is the single most common cause of a stuck-in-EVAC, no-fault pump-down on this machine — one 5600LV had it **12 times in 14 years**. Wipe the ring with 99.7 % alcohol and apply a thin film of vacuum grease before taking anything else apart. (Filipe's own 2022 recording is a **different** symptom — a [fault-37 shutdown](#case-the-2022-failed-pump-down) at ~10.5 s, before any pumping valve opens — so this applies only if the machine now shows the blinking-EVAC, no-fault behaviour, not as an explanation of that video.) *[[owners-and-repairs](../../../Research/owners-and-repairs.md#six-faults-of-a-jsm-5600lv-in-14-years), 2013 JSM-5600LV paper]*
 
 #### A drifted SET-H trimmer (VR1) — check before you turn it
 

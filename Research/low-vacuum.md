@@ -2,7 +2,7 @@
 
 What the web says about the low vacuum (LV) side of the JSM-5600LV. Our own pages stay the main
 reference: [LV board V1.07](../Boards/FP-low-vacuum/LV-V1.07/), [LV board V1.04](../Boards/FP-low-vacuum/LV-V1.04/),
-[LV power box](../Boards/FP-low-vacuum/unit-wiring.md). Searched 2026-12-23. Nothing here was measured on Filipe's microscope.
+[LV power box](../Boards/FP-low-vacuum/unit-wiring.md). Searched 2026-12-23, and [again on 2026-12-24 with other search engines](#second-search-2026-12-24). Nothing here was measured on Filipe's microscope.
 
 ## What changes for us
 
@@ -13,6 +13,8 @@ reference: [LV board V1.07](../Boards/FP-low-vacuum/LV-V1.07/), [LV board V1.04]
 | The needle motor's driver limits its own current at **about 0.14 to 0.17 A** | A jammed needle warms U15, but **R34 stays cool**. 0.5 to 0.7 V across R34 means a stalled motor |
 | The needle's position sensor is a ten-turn potentiometer with a **weak end stop, about 0.35 N·m** | One more reason never to power the board with plug FP1 off |
 | The +10 V reference chip needs at least 12 V and is fed from +12 V | A slightly low +12 V shifts every pressure and position reading |
+| **JEOL's own manual of a later relative calls the chamber gauge a Pirani gauge**, and packs a screwdriver "for Pirani" | PI4 is almost surely a Pirani gauge too, and adjusting it is normal service. Its type is still open |
+| JEOL lists the orifice as a part to clean "when the astigmatism increases" | Clean the orifice before suspecting the stigmator electronics |
 | JEOL's drawing of the JSM-5610LV shows the same LV system as ours | Confirms how sheet 57 was read |
 
 ## How JEOL describes it
@@ -24,6 +26,9 @@ reference: [LV board V1.07](../Boards/FP-low-vacuum/LV-V1.07/), [LV board V1.04]
 | [Note 884](https://www.jeol.co.jp/solutions/applications/details/884.html) | JEOL Japan | Example picture at 45 Pa | JEOL document. JSM-5410LV, older |
 | [US 5,097,134](https://patents.google.com/patent/US5097134A/en) | JEOL Technics, 1990 | A rotary pump, an adjustable leak valve and an orifice. **Choosing LV stops the SE detector automatically** | Patent. Same principle as ours |
 | [JPH09320504A](https://patents.google.com/patent/JPH09320504A/ja) | JEOL, 1996, withdrawn | Describes the LV microscopes of that time | Patent. Background only |
+| [Low vacuum SEM for refractories](http://web.archive.org/web/20021204171148/http://www.jeol.co.jp:80/cn/hmpg/lv-sem020709.files/lv-sem020709.htm), in Chinese, July 2002 | JEOL | A [diagram of both vacuum states](http://web.archive.org/web/20030831222337/http://www.jeol.co.jp:80/cn/hmpg/lv-sem020709.files/fig1.gif) with trap, second pump and needle valve. Pictures and element analysis of a brick at 15 kV, 500× and 20 Pa. 20 to 30 Pa removes charging | JEOL document. **JSM-5610LV** |
+| [Instruction manual of the JSM-6510LV](https://clara.nz/docs/hardware/Jeol/JSM-6510LV/JSM-65102E_instruction_manual.pdf), January 2009 | JEOL | See [below](#jeols-manual-of-the-jsm-6510lv) | JEOL document. Later relative |
+| [Brochure of the JSM-6490LV](https://archive.org/details/manualzz-id-879963) | JEOL | 1 to 270 Pa **without changing the orifice**. The gun and the lenses stay in high vacuum, so LV does not shorten filament life and the apertures stay clean | JEOL document. Later relative. Ours needs the 400 µm orifice above 130 Pa |
 
 Note 886 in our words:
 
@@ -32,6 +37,23 @@ Note 886 in our words:
 - The SE detector cannot be used in LV: its 10 kV would discharge through the gas.
 - The backscatter detector has two halves. Their sum shows composition, their difference shows relief. A third element adds the "shadow" picture.
 - Element analysis is less local in LV, because the gas scatters the beam past its target.
+
+### JEOL's manual of the JSM-6510LV
+
+The newest JEOL manual found for a microscope built like ours. *[JEOL document, a later relative: check each point on ours]*
+
+| Point | Manual | On ours |
+|---|---|---|
+| Parts | "Fine metering valve", Pirani gauge on the chamber, two 100 L/min rotary pumps, orifice that comes out | Same arrangement |
+| Pressure steps | 5 Pa up to 130 Pa, then 10 Pa up to 270 Pa. Buttons for 30, 50, 70 and 100 Pa | The learned table of [LV V1.07](../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md) has exactly these steps |
+| Time | About 1 min 30 s to pump down in LV, 2 min in high vacuum. Setting the pressure takes a few minutes | |
+| Gun vacuum | Order of 0.1 mPa in high vacuum, **1 mPa in LV** at about 27 Pa | A worse gun vacuum in LV is normal |
+| Dry specimen | 15 kV, 30 Pa, spot size 30 to 60, shadow picture | Good first trial |
+| Wet specimen | 50 to 70 Pa. **Set up the picture and the pressure with a dry holder first,** then vent, load and pump | |
+| Message "VALVE CONTROL FAILURE" | Pressure not reached in 5 minutes, **or** the valve is locked. Close the message and set the pressure again | [The same two causes](../Boards/FP-low-vacuum/LV-V1.07/3-troubleshooting.md#pc-says-valve-control-failure) that we found in the program |
+| No picture in LV | Go back to high vacuum with a simple specimen at 10 mm, heat and align the filament there, then try LV again | Useful order here too |
+| Orifice | Clean when astigmatism grows. Special tool, turn counterclockwise seen from below | Same tool and direction in [our manual](../Documents/manuals.md) |
+| Pump oil | Look at level and colour every three months, change once a year | |
 
 ### 1 Pa or 6 Pa at the lower end?
 
@@ -85,6 +107,10 @@ Handling advice from laboratories. None is for the 5600LV unless the table says 
 
 | Source | Machine | What it says |
 |---|---|---|
+| [Operating procedures](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/Procedures-For-Operation-Of-The-Jeol-5600LV-SEM-guide-UNKNOWN-2001-10.pdf), October 2001, author unknown | **JSM-5600LV** | At most **130 Pa**. Start at 50 to 70 Pa for half-wet specimens, 10 to 20 kV, spot size about 30, working distance above 10 mm, at most 5,000×. Set LV and pressure first, then vent and load. The signal changes from SE to backscatter by itself. Detector handwheel: 3 is out, 1 is in, with HT off, tilt 0° and at least 8 mm working distance |
+| [Operating rules](https://wenku.baidu.com/view/639f609ca8114431b80dd81f.html), in Chinese, uploaded 2015. The first pages are open | **JSM-5600LV** | At least 12 mm working distance with the backscatter detector in, 9 mm without. After Ready, wait two more minutes before HT. Back to high vacuum at the end |
+| Supplement for the [JSM-6380LV](https://clara.nz/docs/hardware/Jeol/JSM-6380LV/) | JSM-6380LV | 10 to 130 Pa, below 3,000×, 15 kV. Biology 50 to 70 Pa, dry paper, cloth or resin 20 to 30 Pa |
+| [Step by step guide](https://archive.org/details/manualzilla-id-7408426) | JSM-6060LV | Automatic gun alignment does not work in LV. Align in high vacuum first |
 | [Teaching notes, Illinois Wesleyan University](https://www.iwu.edu/physics/sem.html) | JSM-5800LV | Orifice of 800 µm below 1 torr (130 Pa), 150 µm above, none for high vacuum. (Our program knows 800 and **400 µm**.) Trap heater on for 30 minutes twice a week if LV is used. Chamber camera off. A dark ring at low magnification: adjust the aperture |
 | [University laboratory manual, October 1999, revised 2006](https://www.richmondscientific.com/manual/jeol-5800lv-scanning-electron-microscope-manual), on a seller's site | JSM-5800LV | Start at 30 Pa. Working distance 8 to 15 mm at 20 kV. "Shadow" level 5 to 7. Z of 25 mm or more to change specimens |
 | [Laboratory instructions, January 2000](http://www.nestlaboratory.com/documents/contentdocuments/23.pdf) | JSM-5800LV | 150 Pa for wet, 20 Pa for dry specimens. The pressure display flashes until the target is reached |
@@ -95,7 +121,9 @@ Handling advice from laboratories. None is for the 5600LV unless the table says 
 | Mailing list, March 2002 ([archive](owners-and-repairs.md#where-this-comes-from)) | JSM-5400LV | Needle valve set by hand and hard to keep steady. Backscatter pictures useful up to about 5,000× |
 | Mailing list, December 2008 | JSM-5800LV | LV pictures weak above 10,000×; fitting LV did not spoil high vacuum pictures. 14 years of heavy use |
 
-**Our reading:** 20 to 30 Pa, 20 kV and 8 to 15 mm working distance is a sensible first trial on a dry specimen.
+**Why 130 Pa in several guides:** it is the limit of the 800 µm orifice. Our program allows 270 Pa only with the 400 µm one. *(our reading)*
+
+**Our reading:** 20 to 30 Pa, 15 to 20 kV and 8 to 15 mm working distance is a sensible first trial on a dry specimen.
 
 ### Published figures
 
@@ -115,6 +143,8 @@ Three of them matter for the vacuum and LV side:
 - **A chamber that would not vent (March 2011, JSM-5600LV).** A valve piston moved too slowly. A gentle push finished the sequence. Old grease and dried O-rings were named. EVAC lets no air in until [V4 is confirmed closed](../Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md), so a sluggish main valve gives exactly this. *(the link to V4 is our reading)*
 - **EVAC without end (August 2017, JSM-5600LV).** Dust fibres on the chamber door O-ring.
 - **The [diffusion pump heater](owners-and-repairs.md#diffusion-pump-heater)** is a 100 V, 600 W plate, so 6 A: an 8 A fuse F2 is enough.
+
+**EVAC without end, cured with a trimmer (JSM-5610LV).** See [the 2007 paper](owners-and-repairs.md#other-reports-from-the-web).
 
 [JEOL's maintenance manual for the JSM-T220A and T330A](https://wiki.fa-fo.de/_media/equipment:jeol-t330a:jsm-t220a-t330a-scanning-microscope-maintenance-instructions_ocr.pdf) describes the same weakness: its rotary pump vent valve needs vacuum grease on piston and O-ring **once a year**, or it may stick. Older machine, another valve, but a JEOL document.
 
@@ -159,9 +189,20 @@ The type of gauge PI4, the maker of trap FT1, the solenoid SDC841, and the slip 
 
 By calculation PI4 delivers about 6 to 8 mA in good vacuum, so it looks like a gauge with a current output. *(inferred)*
 
+[Five "JEOL Pirani gauges"](https://www.ebay.com/itm/157722590153) were for sale on 2026-12-24, 350 US dollars each. The seller names no microscope and no type. They are bare tubes with a small round plug, **so they are not our PI4**, which has a 9-pin plug. Whether they match PI1 on the column is not known: compare the photos with the real gauge before thinking of buying.
+
+## Second search, 2026-12-24
+
+With DuckDuckGo, Bing, Google, Qwant, Seznam, Naver, Arquivo.pt, the Internet Archive and GitHub, in English, Japanese, Chinese, German, French, Russian, Czech and Korean.
+
+- **New:** the JEOL diagram of 2002, the JSM-6510LV manual, two guides for the JSM-5600LV itself, and the papers and the rebuild listed under [other owners](owners-and-repairs.md#other-reports-from-the-web).
+- **Still nothing** on the type of PI4, the trap, SDC841, the slip clutch, or a repair of the needle valve.
+- **Seen, not read:** an article of 2000 on commissioning a JSM-5600LV, 《酒钢科技》 2000 no. 2, pages 35 to 37 ([entry](https://wenku.baidu.com/view/d1526fcbf51fb7360b4c2e3f5727a5e9856a2782.html)). It covers performance, adjustment and use. The full text costs money. A library may have it.
+- JEOL patents found: [US 6,686,590](https://patents.google.com/patent/US6686590B2/en) on a bias voltage at the specimen, 10 to 300 Pa. Nothing on controlling the needle valve.
+
 ## Downloads
 
-Kept on Genesis in `downloads/low-vacuum/`, not in the repository.
+Kept on Genesis in `downloads/low-vacuum/`, not in the repository. Those of the second search are in its folders `clara.nz/` and `round2/`.
 
 | File | SHA-256 | Source |
 |---|---|---|
@@ -190,3 +231,17 @@ Kept on Genesis in `downloads/low-vacuum/`, not in the repository.
 | `ubb-5510lv.pdf` | `d096fbdf805b5851fafbc503dece0aab0576e21e9d73b23acc52de719ddb4c91` | Data JSM-5510LV |
 | `uow-6490lv.pdf` | `e3978dae5424b817c724227f1034473e3e7833dfc605dd9b80dece6b0e403433` | Brochure JSM-6490LV |
 | `us5097134.html` | `2502a5290fb443ff0677818374db53bd56215ec92b09b8483592a9379392445c` | Patent |
+| `clara.nz/5800.pdf` | `8cf93ed1490aae34e988e67a01f3eb6031663b483627aeac82c425b4c26467e0` | Guide JSM-5800LV |
+| `clara.nz/6060lv.pdf` | `2e61b8efd33d0f886eba4ab7e7c8b1f6ef071597fba20e454a4aeac24e850034` | Guide JSM-6060LV |
+| `clara.nz/6360.pdf` | `f21624e72b57e55f3c52aa45ea179149fc84eab7e1bda6e5ca08d2eaa6a5375c` | Guide JSM-6360LV |
+| `clara.nz/6380-supp.pdf` | `627aa579a7fec4b0cbe619a42c948ae34ba90c5ffc116217bf0880fa1b96a194` | Supplement JSM-6380LV |
+| `clara.nz/6390.pdf` | `57937f86aedad5e76d0c07c64aa1b6be08deea3b553bdebbdff92d4f6b62b598` | Guide JSM-6390 |
+| `clara.nz/6510-instr.pdf` | `649567ebcf3c9178fb336ea84c3c48c5073b6251ea5545bb4e81f4b61fb06f92` | JEOL manual JSM-6510LV |
+| `clara.nz/ebsd.pdf` | `4065de446ba60d92cfd0d5f22ff0ec2c5bf4bd9b82b66af0090236c942dc939c` | EBSD article, 2008 |
+| `clara.nz/faults-zh.pdf` | `6b153fad4fa4b601fb9c4ad7177d8525045b6b81172933c316cd9eb6563b0816` | Paper on the JSM-5610LV, 2008 |
+| `clara.nz/faults-en.pdf` | `63b8cd89ad846f916bd876f9e414179bb7ba663dc72a3632e61bc65a6bd3c17f` | Its machine translation |
+| `clara.nz/proc-5600lv.pdf` | `787f409aacc304e63b98cd6748a49ef9afdc27e9caa75bc24ad2227a9b5a0e11` | Procedures JSM-5600LV, 2001 |
+| `round2/jeol-lvsem-2002.html` | `8b14b1bb0c80ea92b3b9c4809983899c8445548584cc932cd3b60c8d6c9b0fae` | JEOL page of 2002 |
+| `round2/jeol-lvsem-2002-fig1.gif` | `fffcce6c97dda88249b85f2053cb829be2d4d4bd2284c801fc27848090391f3f` | Its diagram |
+| `round2/jsm-6490la-brochure.txt` | `a3be2802423cc590d3185b22368c118c1e0e1ca450c781a83c55908235ad3763` | Text of the JSM-6490LV brochure |
+| `round2/6060lv-steps.txt` | `a19d5331264bde0b82200328407c45e28e13311e4131f3ef67bf9ea4d12a67b8` | Text of the JSM-6060LV steps |

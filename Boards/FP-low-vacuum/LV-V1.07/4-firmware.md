@@ -114,7 +114,7 @@ If the reading position of the broken queue meets a byte `FF`, the program takes
 - **To end it,** press S1 on FP. The start empties the queue. *[F: 0DF4 to 0E0E]*
 - **Length `FE` also stops the bus,** but it never came up in the search. The board counts the bytes it has sent in 8 bits. After 256 bytes the count is 0 again, so it starts the same message once more, before the end, and never gives the turn away. *[F: 10D6 to 1158; E]* It would need a pressure or position of 254. *[I]*
 - **The board can also repeat one wrong message for ever while the bus goes on.** Seen at these lengths: 5F: the bus works. 5B, 5E: the bus works slowly. HT OFF then worked after 0.2 to 4 s, tried with three such queues. A length one less than a multiple of 32 brings the reading position back to the same place. Why 5B, 5E and 36 also stay was not traced. *[E]* Only S1 ends it. *[I]*
-- The cut-off report 7109 was not searched in this way.
+- **The motor cut-off report 7109 can cause it too.** Stuck at FF, of all queues it broke: 6F31 302 of 6678, 7142 01 130 of 2878, 7103 48 of 2112, 7141 ii 0 of 4380. FE never came up. The cut-off must fall within about 0.1 ms of such a reply, so this needs a motor or position fault at exactly the wrong moment. *[E: `lv_stuck.py 45 cutoff`, tripped at every 1 µs]*
 
 All numbers: [test-results.txt](../test-results.txt), at the end.
 

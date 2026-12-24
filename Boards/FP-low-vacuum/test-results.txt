@@ -641,3 +641,26 @@ length 5E: HT off after 4.0 to 4.1 s
 length 5F: HT off after 0.2 to 0.3 s
 length 5B: HT off after 1.6 to 1.7 s
 length FF: HT STILL ON after 40 s
+
+######## THE SAME WITH THE MOTOR CUT-OFF 7109 AS THE INTERRUPT (lv_stuck.py 45 cutoff)
+V1.04
+  cutoff  6F31   version, 8 bytes       moments  10358, broken  6798 (FF or FE in the ring  1398): recovered 5398, wrong messages go on 602, STUCK at FF 646, still at another byte 152
+  cutoff  714105 table entry, 5 bytes   moments   8098, broken  4420 (FF or FE in the ring   882): recovered 4420
+  cutoff  7103   lock released, 2 bytes moments   7308, broken     0 (FF or FE in the ring     0): 
+  cutoff  714201 learning, 3 bytes      moments   6540, broken  2878 (FF or FE in the ring  2878): STUCK at FF 2878
+      stuck, e.g. history 0 714201 good 0: 2e047107002d047107002804710700240471070020ffff047101000404710700
+      stuck, e.g. history 0 714201 good 1: 2e047107002d047107002804710700240471070020ffff047101000404710700
+V1.07
+  cutoff  6F31   version, 8 bytes       moments  10272, broken  6678 (FF or FE in the ring   754): recovered 4435, wrong messages go on 1339, STUCK at FF 302, still at another byte 602
+  cutoff  714105 table entry, 5 bytes   moments   8058, broken  4380 (FF or FE in the ring   492): recovered 4380
+  cutoff  7103   lock released, 2 bytes moments   5716, broken  2112 (FF or FE in the ring   144): recovered 1600, wrong messages go on 416, STUCK at FF 48, still at another byte 48
+  cutoff  714201 learning, 3 bytes      moments   6540, broken  2878 (FF or FE in the ring  2878): recovered 2748, STUCK at FF 130
+      stuck, e.g. history 13 714201 good 0: 710100040471070033047107002b0471070024047107001e000a047108ffff04
+      stuck, e.g. history 13 714201 good 1: 710100040471070033047107002b0471070024047107001e000a047108ffff04
+
+######## HT OFF FROM PC SOFTWARE 5.26 WHILE THE PROGRAM OF LV V1.07 HANGS (virtual microscope, HT on, main loop made to jump to itself)
+nothing else sent, hung for 0.5 to 60 s, 10 tries:                                  HT off after 0.1 s
+3 to 6 unread messages in the receive queue of LV, 12 tries:                        HT off after 0.0 to 0.1 s
+receive queue full or nearly full, 5 kinds of filling, HT off, on and off again:    HT off after 0.0 to 0.1 s, both times
+queue full, one or two other commands sent 0.5 s or 10 s before HT OFF, 10 tries:   HT off after 0.1 to 6.6 s
+With the queue full LV refuses every message (F9), and each is sent again for about 2 s. HT obeys a refused HT OFF all the same. A refused HT ON is obeyed too

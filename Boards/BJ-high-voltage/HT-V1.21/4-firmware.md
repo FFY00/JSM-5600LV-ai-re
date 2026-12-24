@@ -290,21 +290,24 @@ Every filament setting 01xx is answered with the long message 77C0 02xx. If the 
 
 ### Can the send queue get stuck for good?
 
-**In V1.18 yes, very rarely. In V1.21 no way was found.** It matters because a queue stuck at a length byte FF stops the whole bus, and then **HT OFF from the PC usually does not arrive.**
+**In V1.18 yes, very rarely. In V1.21 no way was found.** It matters because a queue stuck at a length byte FF or FE stops the whole bus, and then **HT OFF from the PC usually does not arrive.**
 
 | Stuck at | What happens | HT OFF from the PC |
 |---|---|---|
 | **Length byte FF** | The program adds 2 to it and gets 1. It sends an empty message, `F1 00`, at every turn, and the reading position never moves. All boards lose their place and log in again, for ever *[F: 1170–117A; E: `ht_stuck.py`]* | **Does not arrive in most cases.** Still on after 25 s in 5 of 8 tries here, off after 3 to 15 s in the others. The bus thread found [the same in all boards](../../../Communication/inter-board-bus/5-troubleshooting.md#a-stuck-send-queue-blocks-the-bus). **Key switch to START.** Losing HT READY worked within 0.4 ms in all 5 |
-| Any other wrong place | Old messages go out again. The bus goes on | Works, at most about 0.2 s later |
+| **Length byte FE** | **The board never stops sending.** It counts the bytes it has sent in F8A9, and this counter is back at 0 after 256 bytes, exactly when the checksum is due. The program looks at this counter first, takes 0 as "start of a message", and sends F1 FE and the same 254 bytes again. It never gives up the line, so no other board can speak *[F: 1160–1164, 1186, 11D6–11DC; E: F1 FE comes every 256 bytes, all boards]* | **Never arrived,** 0 of 8 tries within 25 s. **Key switch to START.** Losing HT READY worked within 0.4 ms in all 8 |
+| 1F, 3F, 5F … DF | The same old message at every turn, because length + 1 is a multiple of the 32 places. The bus goes on | Works, 4 of 4, within 0.2 s |
+| Any other wrong place, up to FD | Old messages go out again. The bus goes on | Works, at most about 0.2 s later |
 
-**How FF could get there by itself.** Two rare things must come together: the break described above, and an FF among the last 32 bytes, exactly where the program then looks for a length. FF comes from 61FF (open filament) or from a filament setting of 255. Only the moment of the break was set by hand:
+**How FF or FE could get there by itself.** Two rare things must come together: the break described above, and an FF or FE among the last 32 bytes, exactly where the program then looks for a length. FF comes from 61FF (open filament) or from a filament setting of 255, FE from a setting of 254. Only the moment of the break was set by hand:
 
 | The queue breaks during | V1.21 | V1.18 |
 |---|---|---|
-| Answer to a filament setting, after a 61FF | 0 of 1500 stuck at FF | **167 of 1500** |
-| The same, after a setting of 255 | 0 of 1500 | 6 of 1500 |
-| The same, no FF sent before | 0 of 3000 | 0 of 3000 |
-| Answer to the version request | 0 of 4000 | 8 of 4000, all after a 61FF |
+| Answer to a filament setting, after a 61FF | 0 of 1500 stuck | **167 of 1500**, at FF |
+| The same, after a setting of 255 | 0 of 1500 | 6 of 1500, at FF |
+| The same, after a setting of 254 | 0 of 1500 | 2 of 1500, at FE |
+| The same, no FF or FE sent before | 0 of 3000 | 0 of 3000 |
+| Answer to the version request | 0 of 5000 | 8 of 5000, at FF, all after a 61FF |
 
 *[E: [listings/stuck-queue.txt](listings/stuck-queue.txt)]* **V1.21 is safe with filament settings for a simple reason:** it always sends 81xx as well. The program then takes this 81 as a length, reads 131 bytes, and so lands exactly at the end of the queue. *[C]* The break itself is rare too, about 1 in 7000 filament settings, so nobody may ever see this. LaB6 was not tried.
 
@@ -369,6 +372,6 @@ python3 -B ht_extra.py
 
 `ht_extra.py` holds the failures and unusual orders, and works for both versions (`--old` = V1.18). `--kvsweep`, `--race`, `--qrace`, `--fuzz`, `--words`, `--noise`, `--queue`, `--lost`, `--patch` and `--tables` are explained at its top. Its output is in [listings/unusual-orders.txt](listings/unusual-orders.txt).
 
-`ht_deadbus.py` and `ht_deadbus_all.py` test a loss of HT READY and a reset while the bus is dead, the second with all boards. Output: [listings/dead-bus.txt](listings/dead-bus.txt). `ht_stuck.py` breaks the send queue and looks for a stop at FF.
+`ht_deadbus.py` and `ht_deadbus_all.py` test a loss of HT READY and a reset while the bus is dead, the second with all boards. Output: [listings/dead-bus.txt](listings/dead-bus.txt). `ht_stuck.py` breaks the send queue and looks for a stop at FF or FE.
 
 The rest is in [listings/emulator-timelines.txt](listings/emulator-timelines.txt). The load current and the setting where the filament starts to conduct are invented.

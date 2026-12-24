@@ -1,30 +1,37 @@
-# Can a length byte FF stop the send queue of the HT board by itself? The one bad moment is set by hand, the rest is what the program does.
+# Can a length byte FF or FE stop the send queue of the HT board by itself? The one bad moment is set by hand, the rest is what the program does.
 
 # python3 -B ht_stuck.py 1500 and --old 1500: a load current report in the middle of the answer 77C0 02xx to a filament setting
 V1.21
-  no FF       FF in the ring before:   0.  recovered 1500
-  slider max  FF in the ring before: 1426.  recovered 1500
-  overload    FF in the ring before:   0.  recovered 1500
-  open        FF in the ring before: 904.  recovered 1500
+  no FF       FF or FE in the ring before:    0.  recovered 1500
+  slider max  FF or FE in the ring before: 1426.  recovered 1500
+  slider 254  FF or FE in the ring before: 1431.  recovered 1500
+  overload    FF or FE in the ring before:    0.  recovered 1500
+  open        FF or FE in the ring before:  904.  recovered 1500
 V1.18
-  no FF       FF in the ring before:   0.  recovered 1059, old messages go on 439, still, other byte 2
-  slider max  FF in the ring before: 1500.  recovered 1022, old messages go on 471, STUCK 6, still, other byte 1
-  overload    FF in the ring before:   0.  recovered 1065, old messages go on 431, still, other byte 4
-  open        FF in the ring before: 1497.  recovered 1040, old messages go on 292, STUCK 167, still, other byte 1
+  no FF       FF or FE in the ring before:    0.  recovered 1059, old messages go on 439, same message for ever 2
+  slider max  FF or FE in the ring before: 1500.  recovered 1022, old messages go on 471, same message for ever 1, STUCK at FF 6
+  slider 254  FF or FE in the ring before: 1500.  recovered 1015, old messages go on 479, same message for ever 4, STUCK at FE 2
+  overload    FF or FE in the ring before:    0.  recovered 1065, old messages go on 431, same message for ever 4
+  open        FF or FE in the ring before: 1497.  recovered 1040, old messages go on 292, same message for ever 1, STUCK at FF 167
 
 # python3 -B ht_stuck.py --version 1000 and --old --version 1000: the same in the middle of the answer to the version request 6F24
 V1.21
-  no FF       FF in the ring before:   0.  recovered 928, old messages go on 72
-  slider max  FF in the ring before: 947.  recovered 978, old messages go on 22
-  overload    FF in the ring before:   0.  recovered 762, old messages go on 238
-  open        FF in the ring before: 616.  recovered 821, old messages go on 179
+  no FF       FF or FE in the ring before:    0.  recovered 928, old messages go on 72
+  slider max  FF or FE in the ring before:  947.  recovered 978, old messages go on 22
+  slider 254  FF or FE in the ring before:  949.  recovered 986, old messages go on 14
+  overload    FF or FE in the ring before:    0.  recovered 762, old messages go on 238
+  open        FF or FE in the ring before:  616.  recovered 821, old messages go on 179
 V1.18
-  no FF       FF in the ring before:   0.  recovered 587, old messages go on 413
-  slider max  FF in the ring before: 1000.  recovered 592, old messages go on 408
-  overload    FF in the ring before:   0.  recovered 728, old messages go on 272
-  open        FF in the ring before: 997.  recovered 583, old messages go on 409, STUCK 8
+  no FF       FF or FE in the ring before:    0.  recovered 587, old messages go on 413
+  slider max  FF or FE in the ring before: 1000.  recovered 592, old messages go on 408
+  slider 254  FF or FE in the ring before: 1000.  recovered 581, old messages go on 419
+  overload    FF or FE in the ring before:    0.  recovered 728, old messages go on 272
+  open        FF or FE in the ring before:  997.  recovered 583, old messages go on 409, STUCK at FF 8
 
-# All boards on one simulated wire, HT on. Byte FF put in by hand, HT OFF sent 15 s later, 25 s waited. If HT stayed on, HT READY was then opened.
-Filipe's versions (V1.21):  still on 2 of 4, off after 7.1 s and 14.8 s
-terminus' versions (V1.18): still on 3 of 4, off after 3.3 s. With 00 instead of FF: off at once (1 try)
-HT READY lost: off after 0.4 ms in all 5 cases where HT had stayed on
+# All boards on one simulated wire, HT on. The byte was put in by hand, HT OFF sent 15 s later, 25 s waited. If HT stayed on, HT READY was then opened.
+FF, Filipe's versions (V1.21):  still on 2 of 4, off after 7.1 s and 14.8 s
+FF, terminus' versions (V1.18): still on 3 of 4, off after 3.3 s
+FE, both families: still on 8 of 8. The board sends without a pause, F1 FE comes again every 256 bytes
+FD, both families: off at once, 1 try each. 00: off at once (V1.18, 1 try)
+1F and DF, both families: the same message for ever, HT OFF works within 0.2 s, 1 try each
+HT READY lost: off after 0.4 ms in all 13 cases where HT had stayed on

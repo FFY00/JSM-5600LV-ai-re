@@ -1,6 +1,6 @@
 # High voltage: gun, filament, oil tank, first power-on
 
-What the web says about the high voltage part of the JSM-5600LV and its relatives. Searched on 2026-12-23.
+What the web says about the high voltage part of the JSM-5600LV and its relatives. Searched on 2026-12-23, and again on 2026-12-24 with [other search engines](README.md#search-engines-and-archives).
 
 > **⚠ Danger to life: up to 30 kV.** This page does not make the oil tank, its cable, the gun or the BH board safe to open. Those are for someone trained in high voltage, with the machine unplugged and discharged. Never switch HT on with [a ground wire missing](../sem-ffy00.md#three-ground-wires-are-missing).
 
@@ -10,7 +10,8 @@ What the web says about the high voltage part of the JSM-5600LV and its relative
 - **Look at the cable ends and [measure +39 V](../Boards/BJ-high-voltage/HT-V1.21/README.md#measure-39-v-before-the-first-ht-on) before the first HT ON.** Both checks would have found those faults.
 - **A load current of about 1 µA per kV with a cold filament is normal.** Much more, or a jumping value, means leakage.
 - **A jump of the load current after a kV change can be a wrong bias value,** not a broken part. Moving the bias one step and back cured it on a JSM-5800LV.
-- **JEOL's circuit diagrams of an older relative, the JSM-T330A, are open.** Its oil tank is built almost like the one in the 5600. [Comparison](#jeols-drawings-of-a-similar-tank)
+- **The oil tank of the older JSM-5200 holds boards and transformers with the same numbers as ours.** JEOL's drawings of it are open. A scrapped 5200 may be a source of tank parts. [Comparison](#jeols-drawings-of-similar-tanks)
+- **A shaky picture only at large spot sizes can mean that the filament is about to break.** Seen on a JSM-5610LV.
 - No service instructions from JEOL for the 5600's own tank were found.
 
 ## A JSM-5600LV that burnt every filament
@@ -58,7 +59,9 @@ Both are first-hand and about this model. Same archive as above. The numbers in 
 
 | Source | Machine | Value |
 |---|---|---|
-| Manual, page 3-41 | **This one** | About 85 µA at 15 to 30 kV, [less at low kV](../Documents/manuals.md) |
+| Manual, page 3-41 | **This one** | About 85 µA at 15 to 30 kV, [less at low kV](../Documents/manuals.md#settings-for-normal-use) |
+| [JSM-6360 manual, page 4-23](automatic-functions.md), JEOL, 2003 | JSM-6360, a later relative | **The same values as ours at every kV.** They are to be set with "Set Bias" |
+| [JSM-5200 manual](https://archive.org/details/jeol-jsm-5200-SEM), JEOL | JSM-5200 | At 25 kV with a new filament: 80 to 120 µA. **Above 150 µA "OVER CURR" flashes.** Then switch HT off, vent, and look at the filament tip. Falls as the filament ages, and at lower kV |
 | [Maintenance manual, pages 6-24 and 7-6](https://wiki.fa-fo.de/_media/equipment:jeol-t330a:jsm-t220a-t330a-scanning-microscope-maintenance-instructions_ocr.pdf), JEOL | JSM-T330A, T220A | At 30 kV: **30 µA before the filament is heated,** 100 to 120 µA normal, 80 to 100 µA possible with an old filament. Below 100 µA the filament sits too deep or is too cold. Above 140 µA it needs another setting |
 | [Filament guide of a Japanese university](http://www2.kanazawa-it.ac.jp/eco/filament.pdf), 26 January 2012 | JSM-5610, **nearly the same machine and program** | A screen picture shows 48 µA at 30 kV |
 | [ETH Zürich manual](https://ethz.ch/content/dam/ethz/special-interest/erdw/geopetro/highpressure-dam/documents/SEM_manual_v2.0.2.pdf) | JSM-6390LA | 30 to 60 µA or more with tungsten |
@@ -68,13 +71,15 @@ Both are first-hand and about this model. Same archive as above. The numbers in 
 | [JSM-T200 manual](https://richardandersson.net/wp-content/uploads/2015/02/FullManual_small.pdf), JEOL | JSM-T200 | Above 140 µA: thicker spacer, then a new filament |
 | Mailing list, 14 July 2000 | JSM-5200 | 190 µA and no picture. A service engineer suspects a capacitor in the tank, or the cable |
 
+**What the load current is.** JEOL's [glossary](https://www.jeol.co.jp/words/semterms/20121024.091757.html) (Japanese) says: the emission of the filament **plus the current that flows inside the supply.**
+
 **The cold filament values confirm our circuit reading.** We calculated about 1 µA per kV through the feedback resistor. *[[expected voltages](../Boards/BJ-high-voltage/HT-V1.21/5-expected-voltages.md#load-current)]* JEOL's own table gives 30 µA at 30 kV for the T330A, whose tank has the same 1000 MΩ. The JSM-5800LV shows 25 µA at 25 kV. It is still not measured on this machine.
 
 **So take off 1 µA per kV to get what the filament really gives.** 85 µA at 30 kV is about 55 µA from the filament. *[C]*
 
 **Do not aim for Chapman's 100 µA extra here.** At 30 kV that would be 130 µA, close to the 150 µA at which software 5.26 switches off. The manual of this machine says 85 µA.
 
-The T330A values are read from a meter without a unit. The [repair log](https://wiki.fa-fo.de/equipment:jeol-t330a:start) gives 0.35 as 70 µA, so 1.0 is 200 µA. The resistors in the drawing give the same scale. *[C]* The T330A sounds an alarm at 0.75, which is **150 µA, the same limit as in software 5.26.**
+The T330A values are read from a meter without a unit. The [repair log](https://wiki.fa-fo.de/equipment:jeol-t330a:start) gives 0.35 as 70 µA, so 1.0 is 200 µA. The resistors in the drawing give the same scale. *[C]* The T330A sounds an alarm at 0.75, which is **150 µA, the same limit as on the JSM-5200 and in software 5.26.**
 
 **The jump on the JSM-5800LV.** The manual's cure is to turn the bias one or two steps and back. That writes the bias value again. Our simulation of the HT board shows a way to the same symptom: rarely, a kV change made while the filament value is moving leaves a wrong bias value in the hardware. The 5800 has other firmware, so this is only a likeness. *[I]*
 
@@ -83,6 +88,11 @@ The T330A values are read from a meter without a unit. The [repair log](https://
 | Source | What it says | Reliability |
 |---|---|---|
 | [JEOL, Wehnelt tool](https://www.jeol.co.jp/products/supplies/35_wehnelt_tool.html) (Japanese) | **The same Wehnelt and filament fit the JSM-T series, the JSM-5000 series and later small SEMs.** The Wehnelt is very hot just after a filament breaks | JEOL |
+| JSM-5200 manual | Tip about 0.2 mm behind the front of the Wehnelt. Spacer 2.0 mm (2 lines): brighter. 2.1 mm (3 lines): normal. 2.2 mm (4 lines): longer life, and the cure if the tip sticks out. After fitting a filament, heat it for about 10 minutes, then set it again every 10 minutes for about an hour | JEOL. **Same spacers and distance as in our manual** |
+| [JEOL patent US11404238B2](https://patents.google.com/patent/US11404238B2/en), 2019 | **The depth of the tip sets the load current,** in a gun with fixed bias resistor at 15 kV: about 100 µA at 0.4 mm, about 60 µA at 0.6 mm | JEOL, newer gun, so only the direction holds here |
+| [JEOL SEM questions and answers](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/), question 12, 2009 | Set the bias for 50 to 100 µA of emission. More gives a shorter life. Stop heating at the start of saturation | JEOL, all SEMs |
+| [Paper about a JSM-5610LV](software.md#5-a-jsm-5610lv-that-freezes-with-ht-on), 2008 | **Picture trembles only above spot size 17: the filament is about to break,** and its current is no longer steady. Cure: new filament and alignment | First-hand, **nearly the same machine** |
+| [Agar AGA092](https://www.agarscientific.com/media/import/AGA092-tech-data-july21.pdf) | New K-type filament: heat it over about 15 minutes, then run it a little below saturation for at least an hour. Water vapour and too much emission grow whiskers | Maker, for JEOL TEMs |
 | JSM-T200 manual | Normal spacer 2.0 mm, 1.9 mm for high resolution. The tip must not stick out of the Wehnelt. A load current that changes when the filament is turned means a dirty Wehnelt or a whisker. Clean a discoloured insulator | JEOL, older model |
 | [JEOL, A Guide to Scanning Microscope Observation](https://www.mse.ucr.edu/media/336/download) | Too much heat gives whiskers, an unsteady beam and a short life. In its diagram the life falls steeply above about 2800 K | JEOL, all SEMs |
 | Illinois Wesleyan University | Manual saturation is kinder than the automatic one. Wait 30 minutes after fitting a cleaned Wehnelt. About 100 hours of life | First-hand, JSM-5800LV |
@@ -100,32 +110,42 @@ The JSM-T200 values are useful because JEOL says that the parts are the same. Ot
 
 ## The oil tank and its failures
 
-### JEOL's drawings of a similar tank
+<a id="jeols-drawings-of-a-similar-tank"></a>
 
-[Circuit diagrams JSM-T330A and T220A](https://wiki.fa-fo.de/_media/equipment:jeol-t330a:t330a-t220a-scanning-microscope-circuit-diagrams.pdf) ([copy](https://web.archive.org/web/20260101200048/https://wiki.fa-fo.de/_media/equipment:jeol-t330a:t330a-t220a-scanning-microscope-circuit-diagrams.pdf)), JEOL, 70 pages, mostly 1981 to 1987. The high voltage supply PK00334 is sheet 18 (PDF page 20). It comes from the [T330A wiki](https://wiki.fa-fo.de/equipment:jeol-t330a:start) of a German hackerspace. **Another machine: use it to understand, never for pin numbers or values.**
+### JEOL's drawings of similar tanks
 
-| | JSM-T330A | [JSM-5600LV](../Boards/BJ-high-voltage/circuits.md#inside-the-oil-tank) |
-|---|---|---|
-| kV multiplier | 6 diodes, 6 × 750 pF 15 kV | The same |
-| kV feedback | 2 × 500 MΩ | The same |
-| Filter | 2 × 680 kΩ, 4 × 1000 pF 30 kV | The same |
-| Across the filament | 2 × 82 Ω 5 W | The same |
-| Filament filter | 4.7 µF, coil, 10 µF | The same |
-| Spark protection of the feedback | Discharge tube V1 | Another type, added in revision A |
-| Load current resistor | 100 kΩ | The same |
-| What drives the filament transistors | Two windings of the **other** transformer (screen and detector) | The same, from the detector transformer |
-| Gun bias | One 20 MΩ potentiometer, turned **by hand** | 5 and 25 MΩ, turned by motors |
+**JSM-5200.** [Circuit diagrams and manual](https://archive.org/details/jeol-jsm-5200-SEM), JEOL, a machine built in January 1990. The high voltage supply PK00568 is on PDF pages 13 and 14, the overview on page 5. [More about this book](parts-and-drawings.md#jeols-circuit-diagrams-of-the-jsm-5200)
+
+**JSM-T330A.** [Circuit diagrams JSM-T330A and T220A](https://wiki.fa-fo.de/_media/equipment:jeol-t330a:t330a-t220a-scanning-microscope-circuit-diagrams.pdf) ([copy](https://web.archive.org/web/20260101200048/https://wiki.fa-fo.de/_media/equipment:jeol-t330a:t330a-t220a-scanning-microscope-circuit-diagrams.pdf)), JEOL, 70 pages, mostly 1981 to 1987. The high voltage supply PK00334 is sheet 18 (PDF page 20). It comes from the [T330A wiki](https://wiki.fa-fo.de/equipment:jeol-t330a:start) of a German hackerspace. **Both are other machines: use them to understand, never for pin numbers or values.**
+
+| | JSM-T330A | JSM-5200 | [JSM-5600LV](../Boards/BJ-high-voltage/circuits.md#inside-the-oil-tank) *[S: 11]* |
+|---|---|---|---|
+| Boards in the tank | Not compared | PK00136 kV, PK00017 filament, PK00015 screen and detector | **PP00136, PP00017, PP00015** |
+| Transformers T1 and T2 | Not compared | E00003, both | **E00003, both** |
+| kV multiplier | 6 diodes, 6 × 750 pF 15 kV | The same | The same |
+| kV feedback | 2 × 500 MΩ | The same | The same |
+| Filter | 2 × 680 kΩ, 4 × 1000 pF 30 kV | 680 kΩ and 200 kΩ, 4 × 1000 pF 30 kV | 2 × 680 kΩ, 4 × 1000 pF 30 kV |
+| Across the filament | 2 × 82 Ω 5 W | The same | The same |
+| Filament filter | 4.7 µF, coil, 10 µF | The same, coil SN-12-50 | The same, coil SN12-50 |
+| Spark protection of the feedback | Discharge tube V1 | T08-90B | Y08U-90, changed by hand on our drawing |
+| Load current resistor | 100 kΩ | The same | The same |
+| What drives the filament transistors | Two windings of the **other** transformer (screen and detector) | The same | The same, from the detector transformer |
+| Gun bias | One 20 MΩ potentiometer, turned **by hand** | 1 MΩ, or 12 MΩ. A solenoid switches 11 MΩ in or out | 200 kΩ plus 5 and 25 MΩ, turned by motors |
 
 **What this tells us**
 
-- The odd filament drive is JEOL's habit, not a drawing error. In both machines **the filament dies when the detector supply dies.**
-- Experience with the tanks of the T series can be used with care for the 5600.
+- The odd filament drive is JEOL's habit, not a drawing error. In all three machines **the filament dies when the detector supply dies.**
+- **The boards and transformers of a JSM-5200 tank may fit a 5600.** The numbers are the same, PK is only the drawing and PP the board. The versions can differ, and nobody has tried it. *[I]* So tell whoever repairs the tank about this source.
+- **Our [solenoid SL1](../Hardware/power-on-and-interlocks.md) probably moves a switch inside the tank.** The 5200 has an SL1 of the same type, SDC841, and there it moves the bias switch. In our tank the only switch is the one that takes the 10 kV off the detector. *[S: 11, 57; I]*
+- Experience with the tanks of the T series and the 5200 can be used with care for the 5600.
 
 **A bias fault in that T330A.** The end stops of the bias knob were loose, and the owners fear that they broke the potentiometer inside the oil by turning too far. Not proven, the tank was not opened. On the 5600 motors turn these parts, so a motor that does not stop could do the same harm. *[I]* See [bias motors](../Boards/BJ-high-voltage/HT-V1.21/3-troubleshooting.md).
 
 **How they started it after transport.** For the first power-on they switched the kV generator off with its own switch and tested the panel and the lamps first. The BH board of the 5600 has no such switch: [its S1 to S3 must stay on AUTO](../Boards/BJ-high-voltage/circuits.md#bh-settings-that-must-not-be-touched).
 
 **Photos of the tank of a JSM-5900** are in a [German forum](https://forum.mosfetkiller.de/viewtopic.php?t=64177), August 2019. They show a round steel tank with a clamp ring and boards beside and above it. Whether the tank of the 5600 looks the same is not known.
+
+**Photos of the gun of a JSM-5600LV,** open, with Wehnelt, filament base, anode and alignment coils: [teardown of July 2020](http://www.51hei.com/BBS/dpj-193836-1.html) (Chinese). The owner has no electronics for it, so it says nothing about the tank or the cable. What it says about the coils is on the page [accessories and detectors](accessories-and-detectors.md#second-round-with-other-search-engines).
 
 ### Faults of other machines
 
@@ -140,7 +160,9 @@ The JSM-T200 values are useful because JEOL says that the parts are the same. Ot
 | 20 July 2013 | JSM-5800 | "L.C" error at HT ON after a move, even without a filament | Damage in the tank suspected. No answer found |
 | 13 October 2010 | Philips CM30 | HT climbs, then drops out | New tank cured it |
 
-All from the mailing list. Each is one person's report.
+| October 2024 | [JEM-1200EX](https://bbs.instrument.com.cn/topic/8425870/) (Chinese), an old JEOL TEM | Beam current fell from 71 to 46 µA in some ten minutes, then the filament current went off | Bad solder joint under the **bias socket** on the tank. Found by comparing the resistance of each bias step with the drawing |
+
+All from the mailing list, except the last. Each is one person's report.
 
 **Useful here:**
 
@@ -183,8 +205,8 @@ The posts have no address of their own. Open the search page of the [Microscopy 
 ## Still open
 
 - Resistance and heating current of a new JEOL filament. JEOL's values were not found. A rough guide only: meters in videos of another 5600LV column on home-made supplies show [1.93 to 1.96 A at about 4 and 8 kV, and 1.38 to 1.44 A at 20 kV](owners-and-repairs.md#values-from-the-rebuild-videos). Nobody knows why it is lower at 20 kV, so **do not use these as a target.**
-- The oil of the tank, and a source for a new cable. Nothing found for the 5600.
-- Two articles in Microscopy Today on filament life (April 2003) and gun saturation (May 2010) could not be opened. Only their summaries were seen.
+- The oil of the tank, and a source for a new cable. Nothing found for the 5600, also not in the second round.
+- Two articles in Microscopy Today: [on filament life](https://doi.org/10.1017/s1551929500052433) (2003) and [on saturation and alignment](https://doi.org/10.1017/s1551929500050124) (2009). They count as free, but the publisher's page asks for a robot check, so they were not read. **They open in a normal browser.**
 - Whether the "L.C" error of the JSM-5800 was ever explained.
 
 ## Downloaded files
@@ -210,3 +232,12 @@ In `Research/downloads/high-voltage/`, not in Git. The search results of the mai
 | `pt-filaments.htm` | `fe88eb20bb5a89ade4f805ef7ea753d6e1b961199162945fcd43a2278c98c822` | Chapman, life of a filament, from the Internet Archive |
 | `j6390.pdf` | `57937f86aedad5e76d0c07c64aa1b6be08deea3b553bdebbdff92d4f6b62b598` | ETH Zürich manual |
 | `mats-cond.html` | `bfce0460de41ed2fb1796869e335e473fcd3481d769b72383f3b3742c98581fe` | Matsusada, from the Internet Archive |
+| `jsm5610-faults-zh.pdf` | `6b153fad4fa4b601fb9c4ad7177d8525045b6b81172933c316cd9eb6563b0816` | Paper about a JSM-5610LV, clara.nz |
+| `jsm5610-faults-en.pdf` | `63b8cd89ad846f916bd876f9e414179bb7ba663dc72a3632e61bc65a6bd3c17f` | The same, machine translation, clara.nz |
+| `jeol-qa.pdf` | `0de77da5b75b4838f9d174d3f3ae9072fdbd414e3f0f0bc5d239ba6fe04ab863` | JEOL questions and answers, clara.nz |
+| `jeol-loadcurrent.html` | `856b0ea487c30774ee4f434f88d42041a880f9012780e4c8a2fcef135e37dc3c` | JEOL glossary |
+| `us11404238.html` | `ade2c3a6ee907602ab0314fc7d64ed36195b46cf77b9545dd6aa354edba130bb` | Google Patents |
+| `aga092.pdf` | `9296e41255e8bcec594881f8e4cfb537e7002ee7bb407aa05e3dcd8d0c87dc14` | Agar |
+| `51hei/page.html` | `d5596561b8f8954658a70c8467a6df9464ad6bda4a4f89967a69d3641d36c5bc` | Teardown, with 24 of its 57 pictures |
+| `../jsm-5200/JSM5200_SCH_EKEDIT.pdf` | `d2c41f57be1f454c30a0938667e6570d97d0bcae77f1f028751eae1d8907a7fa` | JSM-5200 circuit diagrams, Internet Archive |
+| `../jsm-5200/JSM-5200 Instruction Manual.pdf` | `3310777892b55f0e49b5c12b0930d33cb14ee5d2242b669360dcd2671c042349` | JSM-5200 manual, Internet Archive |

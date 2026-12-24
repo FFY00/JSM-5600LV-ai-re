@@ -134,6 +134,15 @@ Found with the archive's own search, which no web engine shows. All for the JSM-
 | [Beam controller BCX](https://archive.org/details/jeol-bcx-beam-controller-for-xray-analysis_ocr), October 1986, with circuit | Beam position for X-ray analysis from outside |
 | JSM-5200 drawings | [High voltage](high-voltage.md), [parts](parts-and-drawings.md) |
 
+## More JEOL texts found in the second round
+
+| Document | What helps us |
+|---|---|
+| [SEM Q&A](https://www.jeolusa.com/RESOURCES/Electron-Optics/Documents-Downloads/sem-qa), JEOL, about 44 pages, open | 30 questions on daily use. Gun: emission **50 to 100 µA,** more shortens the filament life. **Align the gun just below saturation, for the brightest picture, then go to the start of saturation.** Its drawing gives the detector states: SEI has 10 kV and the multiplier on, **REF has the 10 kV off and the multiplier on** |
+| [Analytical News 41](https://www.jeol.co.jp/assets/pdf/solutions/download/solutions_news/ana-41.pdf), 2000, Japanese | JEOL's EDS system JED-2200 can be built into the JSM-5500, 5600 and 5900. JEOL sells a coil system against stray magnetic fields for microscopes |
+| Analytical News 42 to 60, same address | Searched for the JSM-5000 series and for SEM service. Nothing more than [already listed](parts-and-drawings.md#jeols-own-pages-on-the-5600). Their service notes are about mass spectrometers |
+| [Operating rules for a JSM-5600LV](https://wenku.baidu.com/view/639f609ca8114431b80dd81f.html), Chinese laboratory, 2015. The first two pages are open | Ready 15 to 20 minutes after START. Venting about 2 minutes, pumping about 2 minutes. **After READY wait 2 more minutes before HT.** Working distance never below 9 mm, 12 mm with the backscatter detector in |
+
 ## An open collection of files
 
 [clara.nz](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/) has a folder for the JSM-5600LV and folders for about ten relatives. DuckDuckGo shows it first, the search tool of the first round never did. Read on 2026-12-24.
@@ -182,6 +191,7 @@ From the open collection, in `Research/downloads/public-collection/`. The other 
 | `rel/6510.pdf` | JEOL manual JSM-6510 | `649567ebcf3c9178fb336ea84c3c48c5073b6251ea5545bb4e81f4b61fb06f92` |
 | `ext/Procedures…2001-10.pdf` | Operating procedures JSM-5600LV | `787f409aacc304e63b98cd6748a49ef9afdc27e9caa75bc24ad2227a9b5a0e11` |
 | `rel/6010.pdf` | Guide JSM-6010 | `e33c28d08cf98af38c38145aae16a70f6965df78c7e6a9dce58dbac52c46a679` |
+| `../jeol-sem-qa/qa.pdf` | JEOL SEM Q&A | `52aafbefa1981fffa83a184056e3aa85ee4c11c6d3f9029bb551dfe22159fb48` |
 | `rel/35.pdf` | Brochure JSM-35 | `c282f22ed7f76573bc886dfa6d7f3e2271ca16bfb4b9094c3a27f5d2fba23972` |
 | `fw/EOS…V1.34` | EOS firmware | `f35023dab4149647f786485d7dce7fdadc2a3e90dbf3fbeac7b61f1be35c798d` |
 | `fw/EVAC…V2.07` | EVAC firmware | `d07649dfee13bd909d0ac8a87d76b9cd82df533f85b24bbb983d7bc69f25b3a8` |

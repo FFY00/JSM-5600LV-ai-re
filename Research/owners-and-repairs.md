@@ -8,8 +8,9 @@ What owners of a JSM-5600, or of a close relative, reported on the web: faults, 
 2. **A JSM-5600LV that stayed in EVAC for an hour had a few dust fibres on the O-ring of the chamber.** Clean that ring before anything is taken apart. [Details](#it-never-becomes-ready)
 3. **On a healthy one, PRE EVAC and EVAC took 2 minutes each.**
 4. **Real values for the two vacuum set points exist,** from a JSM-5800LV: TP1 2.754, TP2 1.584. [Details](#set-points-tp1-and-tp2)
-5. **The endless EVAC, the lost water and the burnt heater are all reported on a JSM-5610LV,** the closest relative, with causes and cures. [Five faults](#five-faults-of-a-jsm-5610lv), [heater and 10 kV](#a-burnt-heater-and-a-lost-10-kv-jsm-5610)
-6. **HT READY can come before the vacuum is good.** One owner waits for a better vacuum on an extra gauge before heating the filament.
+5. **A third JSM-5600LV, shown in a video of December 2026, never pumped down.** Its boards, program versions and ground wires can be seen. [Details](#a-jsm-5600lv-that-never-pumped-down)
+6. **The endless EVAC, the lost water and the burnt heater are all reported on a JSM-5610LV,** the closest relative, with causes and cures. [Five faults](#five-faults-of-a-jsm-5610lv), [heater and 10 kV](#a-burnt-heater-and-a-lost-10-kv-jsm-5610)
+7. **HT READY can come before the vacuum is good.** One owner waits for a better vacuum on an extra gauge before heating the filament.
 
 ## Where this comes from
 
@@ -53,6 +54,54 @@ JEOL's service report for the JSM-5800LV gave "TP1 set to 2.754, TP2 set to 1.58
 | TP2, SET-L | 1.584 | 1.60 to 2.66 V |
 
 TP1 lies inside our range. TP2 lies 0.016 V below it, which resistor tolerance can explain. So the board of the 5800LV very probably works the same way. *[I]* **These are values to compare with, not values to set:** each gauge differs, and turning a set point hides a leak. Write down [your own TP1, TP2 and TP3](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) first.
+
+### A JSM-5600LV that never pumped down
+
+[Video of 2 December 2026](https://www.youtube.com/watch?v=dCyjc9EWjnw), 8 minutes, by an owner in Korea. Photos of 2023 and 2024. **This is our very model, with the boards in clear view.** First-hand. What follows was read from the picture, not only from the captions.
+
+**The fault, not solved:**
+
+1. The pressure stayed at 0.1 Torr (about 13 Pa), too high for HT.
+2. The fuse of the diffusion pump heater blew. Its holder had been moved to the outside, so an earlier user had changed it often.
+3. New oil in both pumps and a cleaned diffusion pump did not help. Alcohol at the joints showed no leak.
+4. After three months the owner gave up on the pump, took the machine apart and plans a turbo pump. Their guess: the heater does not heat the oil enough.
+
+**What we would check first in such a case:** *[I]* the resistance of the heater, [about 16 Ω](#diffusion-pump-heater), and its current. A fuse that blows again and again points to a heater or cable with a short to ground. Then the [jet stack inside the pump](#the-jet-stack-of-a-diffusion-pump). 0.1 Torr is what the rotary pumps reach alone, so the diffusion pump did nothing.
+
+**Boards and programs of this third machine,** from their labels:
+
+| Board | Number | Program | Terminus | Filipe |
+|---|---|---|---|---|
+| NM | PP02181-4 | **FIS V1.28** | V1.32 | No such board |
+| NP | PP02182-3 | Font V1.00 | Same | Other board |
+| CD | PP02161-2 | EOS V1.2x, last digit unclear, probably 0. **V50-AUTO V1.17.** Scan patterns V1.00 | V1.23, V1.24 | V1.34, V2.05 |
+| BJ | PP02122-4 | **HT V1.13** | V1.18 | V1.21 |
+| FP | PP02213-3 | **LV V1.03** | V1.04 | V1.07 |
+| CH, DH | PP02134-3, PP02143-4 | - | | |
+| AT | PP02391-1 | Label not readable | V1.08 | No such board |
+
+**All of its programs are older than those of terminus.** Chips on the boards carry date codes up to 1998, so the machine is from about 1999. *[I]* The owner says 2001. It has the older image boards NM and NP, like terminus.
+
+**Ground wires, useful for [the three that are missing here](../sem-ffy00.md#three-ground-wires-are-missing).** At 6:26 to 6:36:
+
+- **BJ TM2:** a thick green wire with a yellow sleeve and a white label is screwed on and goes down into the main cable bundle. That is W189. *[I, by its place]*
+- **BJ TM1:** a second one of the same kind goes up and out to the left, to the oil tank.
+- **CE:** the thin jumper with blue sleeves is there. At its left end a yellow sleeve can be seen on the same screw, so a thick wire is fitted there too.
+- Thinner green wires with blue sleeves join the corners of BJ to DH and CE.
+
+**One measurement,** 2:47 to 2:54, on an oscilloscope: a sawtooth of **3.79 kHz, so 264 µs per line, from about +1.4 to -2.2 V.** The flyback takes about 25 µs. The time fits the 256 µs line of scan 1 and 2 [in our manual](../Boards/NP-image-memory/U63/README.md) within 3 %. So it is very probably the horizontal scan. *[I]* The test point is not shown. Compare [TP10 on CH](../Boards/CH-scan-generator/circuits.md).
+
+### The jet stack of a diffusion pump
+
+[Video of a JSM-5300 repair](https://www.youtube.com/watch?v=qmk2uZsY6Qc), in Russian, January 2021. An older JEOL with a similar pump. *[relative, first-hand]* The owner shows every part:
+
+- **The nut that holds the jet stack lay loose in the pump,** and the inner tube was broken and badly welded. Somebody had cleaned the pump before and put it together wrongly. The machine still worked, but badly.
+- New inner tube turned from aluminium, all parts cleaned with isopropyl alcohol, silicone oil type 704. **100 ml, as printed on the plate of the pump.**
+- The stack must stand exactly in the middle. The owner measured the gap all round.
+- **The main valve was sticky too.** It is moved by vacuum there, and took seconds to close. After cleaning it closes at once.
+- Then the picture was far better than before.
+
+**For us:** a pump that heats but does not pump can simply be assembled wrongly. *[I]* **Let it cool completely, and never open it warm.**
 
 ### Five faults of a JSM-5610LV
 
@@ -246,7 +295,7 @@ A 5600LV column, gun, sample chamber and detector that work with supplies made b
 |---|---|
 | [Teardown of a JSM-5600LV electron gun](https://www.mydigit.cn/thread-179890-1-1.html), July 2020, in Chinese | Photos, only for members. The same author has it on [Toutiao](https://www.toutiao.com/article/6851500365972832771/), also behind a login |
 | [Full paper of 2013 on a JSM-5600LV](https://www.doc88.com/p-3595374556767.html) | Asks for proof that you are human |
-| Reddit: [information about the JSM-5600LV](https://www.reddit.com/r/electronmicroscopy/comments/15cenf8/information_about_jeol_jsm5600lv/), [JSM-5800LV repair](https://www.reddit.com/r/electronmicroscope/comments/159dj76/jeol_jsm5800lv_repair_help_needed/) | Titles only |
+| Reddit: [information about the JSM-5600LV](https://www.reddit.com/r/electronmicroscopy/comments/15cenf8/information_about_jeol_jsm5600lv/) and [JSM-5800LV repair](https://www.reddit.com/r/electronmicroscope/comments/159dj76/jeol_jsm5800lv_repair_help_needed/) | In the first one somebody writes: status READY, but **turning a stage control brings "evacuation failure"** and then VENT, also after new O-rings. A leak at the shaft seal of that control would fit *[I]* |
 
 ## Machines for sale
 

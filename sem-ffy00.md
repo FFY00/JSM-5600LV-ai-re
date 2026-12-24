@@ -78,6 +78,7 @@ Details: [the 2022 case](Boards/FH-vacuum/EVAC-V2.01/3-troubleshooting.md#case-t
 ![Left: Filipe's column boards without the three wires. Right: terminus' boards with them](sem-ffy00-photos/missing-grounds.jpg)
 
 - **Drawing:** sheet 3 (PDF page 6). It says to leave the 3rd and 5th screw of TM2 empty.
+- **A third JSM-5600LV has them too,** at least the one at BJ TM2. Its photos show how such a wire is fixed. [Read from a video](Research/owners-and-repairs.md#a-jsm-5600lv-that-never-pumped-down)
 - **The manual warns of electric shock** if ground wires are removed. *[Safety precautions]*
 - **The other ground wires that sheet 3 draws at the photographed boards are there:** BJ to the oil tank, BJ to DH, and the wires at CF, CH and NP.
 - **TM3 on the CD board is empty, and that need not be a fault.** Terminus' machine has two thick green wires there, but sheet 3 draws none, and the two machines have different image boards. *[S: 3; P; reason I]* [Details](Hardware/grounding.md#unclear-on-the-drawings)

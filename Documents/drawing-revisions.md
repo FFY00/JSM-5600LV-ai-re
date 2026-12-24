@@ -35,6 +35,8 @@ Dates close to terminus' machine, so either is possible there: AC revision C (19
 
 **A newer drawing book exists, but no scan of it was found.** A [JSM-5610LV for sale](../Research/parts-and-drawings.md#photos-in-sale-listings) came with a printed "Circuit Diagrams" book for the JSM-5500, 5510, 5600 and 5610. It may hold later revisions, or sheets missing from ours. *[I]*
 
+**A third JSM-5600LV** appears in a video. It carries the same board numbers and older programs. [List](../Research/owners-and-repairs.md#a-jsm-5600lv-that-never-pumped-down)
+
 ## Power supply
 
 | Sheet | Revision | Date | Change |

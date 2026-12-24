@@ -61,6 +61,46 @@ Chip U16, board FH. The version record says 2.07, 2001-04-10. Nothing here was m
 
 If it still stops, note the time from LD3 on and which LEDs were lit.
 
+## Getting a V2.07 chip from a seller
+
+At least two shops list a PP02151-6 board whose photo shows a **socketed** U16 marked V2.07 ([offers](../../../Research/parts-and-drawings.md#boards-of-one-jsm-5600lv)). Because U16 is in a socket, the chip can be lifted out and read without desoldering. The board number alone does **not** prove the version — a PP02151-6 can carry V2.01 or V2.07 — so the U16 label has to be confirmed on the actual board.
+
+### A question to send a seller
+
+Copy and adjust; it asks only about the board, with no personal details.
+
+> Hello — I'm interested in your JEOL JSM-5600LV EVAC board (PP02151-6). Could you confirm, from the actual board, the exact text on the large square chip marked U16? I'm looking for one whose label reads **"VER 2.07"** (the full label is usually "PS00009 / EVAC FH U16 / VER 2.07").
+>
+> Any of these would work for me:
+> 1. Sell the whole board.
+> 2. Sell or lend just the U16 chip — it sits in a socket, so it lifts out without desoldering.
+> 3. If you have an EPROM programmer: **read** U16 and send me the file. It reads as a Hitachi **HN27C101**. Please **read only — do not erase or program it** (programming would destroy it). Reading it twice and sending both files is ideal.
+>
+> Thank you.
+
+### What a read needs (option 3)
+
+- **Adapter:** the H8/338 is an 84-pin PLCC; it reads through a PLCC-84 → DIP adapter that maps it to the HN27C101 pinout. Hitachi's own part is **HS338ESC02H**; any adapter that gives the same mapping is fine.
+- **Programmer setting:** **HN27C101** (1 Mbit EPROM). **Read only.** Never erase or program — that raises pin 1 to 12.5 V and pin 32 to ~6 V and would wipe the mask data.
+- The ROM is 48 KB at **0000–BFFF**; a full 128 KB read is fine (the rest is filler). **Read twice** and keep both files.
+
+### Telling a good read from a bad one
+
+Run each file (nothing is written):
+
+```bash
+python3 -B tools/check_dump.py THEIR_READ.bin
+```
+
+| What it prints | Meaning |
+|---|---|
+| `no stuck line found` **and** a `version record ... = V2.07` line | **A complete, genuine V2.07 dump — the prize.** Use it straight away (["good dump arrives", step 1](#when-a-good-dump-arrives-step-by-step)) |
+| `BAD: A10 ... UPPER half ... can be the missing half` | Also valuable: it completes Filipe's read ([join the halves](#when-a-good-dump-arrives-step-by-step)) |
+| `BAD: A10 ... lower half` | The **same** fault as Filipe's chip — adds nothing on its own |
+| `BAD: data bits always 0/1`, `shorter than 48 KB`, or `start is ... not ... 015e` | A bad read or wrong settings — ask for another read |
+
+The `version record` line is the proof of version: it must say **V2.07**. A board whose U16 reads cleanly as any other version is the wrong chip for this recovery.
+
 ## Reading the chip again
 
 U16 is read as an HN27C101 through a socket adapter. JEOL's chip is the 84-pin PLCC, for which Hitachi lists adapter HS338ESC02H. *[H8/338 manual, table 13-3 and figure 13-2]*

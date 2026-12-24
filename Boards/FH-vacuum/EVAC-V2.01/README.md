@@ -53,7 +53,7 @@ Nothing here has been measured on the microscope yet, apart from the LED timing 
 | At what temperature does the DP thermostat switch? The diagram says 60 °C | Thermocouple on the DP while watching the DP1 LED |
 | Are the V4 and VV1 switches two-wire? | Check whether FH3 pin 10 and FH12 pin 13 are populated |
 | Can the real gauge fall fast enough for finding 5? | Log TP3 during a normal vent. Do not test it with HT on |
-| Does the "10K OFF" solenoid limit HT to 10 kV in LV mode? | Listen for or measure SL1 (FH12 pins 6 and 5) when switching to LV |
+| The "10K OFF" solenoid (SL1) takes the 10 kV off the detector in LV mode; it almost certainly does **not** cap the accelerating voltage, which is a separate supply *(inferred, sheet 11)* | Confirm: listen for or measure SL1 (FH12 pins 6 and 5) when switching to LV |
 
 ## How this was checked
 

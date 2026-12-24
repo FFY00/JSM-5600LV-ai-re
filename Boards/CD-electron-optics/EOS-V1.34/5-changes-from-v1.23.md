@@ -38,6 +38,7 @@ Both versions were run in the emulator with the same commands. Effects marked I 
 | **kV change with the bus blocked** | Waits for ever | Gives up after about 7 tries *[F: 1E5C]* |
 | **No bus at power-on** | Stops before the magnification is set | Stops later, at message 8901 *[F: 6D16; E: `nobus`]* |
 | **1F09, set working distance** | Reports after 0.75 s | Reports after 0.28 s *[F: 9388; E: `cal`]* |
+| **Objective zero 1E04, and autofocus coil 10** | Reports the new working distance and image size after 0.75 s (1F00, 6800, 8A, 8B) | Calculates and uses them at once, but **sends no report** *[F: 715A, 254C start 8D68, V1.23 6B34, 2542 start 81D6; E: tested]*. The PC keeps the old distance until the next focus or kV change |
 | **Receive queue full** | Can lose a message | Asks for a repeat *[F: 16FC, flag F881]* |
 | **Passing the turn after its own message** (driver state F0, then FC) | Transmitter not started again. It is still running, so no harm expected | Started again *[F: 19AC]*. HT V1.21 and LV V1.07 have the same change |
 

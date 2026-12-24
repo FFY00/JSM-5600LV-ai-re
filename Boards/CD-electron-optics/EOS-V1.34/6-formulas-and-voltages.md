@@ -142,7 +142,7 @@ The choice uses the focus number itself. The line uses c, which includes the zer
 | **151**, Filipe's machine in 2002 | Zero is +10. All focus codes for a distance are 10 higher. TP4 is 0.004 V higher at 30 kV |
 | Below 82 or above 206 | EOS ignores 1E04 without a message, and keeps the old zero |
 
-One step of OFFSET changes the displayed distance by about 0.02 mm at 10 mm, 0.03 mm at 20 mm and 0.08 mm at 48 mm. So 151 in place of 141 adds 0.2 mm at 10 mm. If the display is wrong by several millimetres, OFFSET is not the reason.
+One step of OFFSET changes the displayed distance by about 0.02 mm at 10 mm, 0.03 mm at 20 mm and 0.08 mm at 48 mm. So 151 in place of 141 adds 0.2 mm at 10 mm. EOS V1.34 does not report the new distance after 1E04, so the PC shows it only after the next focus or kV change. PC software 5.26 sends the focus again later in its start-up, which cures this. If the display is wrong by several millimetres, OFFSET is not the reason.
 
 ## Gun alignment, board CE (PK02132)
 

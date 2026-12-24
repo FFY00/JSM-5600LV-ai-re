@@ -90,6 +90,7 @@ What it adds to our manuals:
 | [Press release JSM-6360 and 6460](http://web.archive.org/web/2002/http://www.jeol.co.jp/english/newsroom/jsm-6460_6360releasee2.pdf), JEOL, 2002-04-05 | New chamber with 8 ports instead of 5, lowest magnification ×5 instead of ×18, 3.0 nm | From here on the chamber differs. Be careful with parts of a 6360 |
 | [**Instruction manual JSM-6360/6360LV**](https://www.microscopia.ufmg.br/wp-content/uploads/JEOL-60-series.pdf), JEOL, 2003, 156 scanned pages | **Which part of the machine a message switches off:** COOLING WATER FAILURE and RP STOPPED cut the supply of the vacuum system only. DP TEMPERATURE LOW becomes DP HEATER FAULT after about 15 minutes. Same service intervals as the [6510](#jeols-manual-of-the-jsm-6510), and a new foreline trap cartridge every 2 to 3 years. After a burnt pump heater let the water run 30 minutes before touching the pump | The closest complete JEOL manual to ours. [Cooling water](cooling-water.md), [automatic functions](automatic-functions.md) |
 | [Brochure JSM-6490](https://documents.uow.edu.au/content/groups/public/@web/@aiim/documents/doc/uow154696.pdf), JEOL | 100 V, 3.0 kVA. Water 2 l/min, 0.05 to 0.2 MPa, 20 ± 5 °C. Earth 100 Ω or less. Stray field 0.3 µT. Vacuum diagram | **The same values as [our manual](../Documents/manuals.md#speed-and-limits)** |
+| [Brochure JSM-6390 series](https://microwiki.org/media/jeol/jsm-6390/jsm-6390em.pdf), JEOL, 2005, 20 pages. The site asks for a robot check | Same mains, water, earth and stray field as the JSM-6490. Uses only about 1.4 kVA while running. **The diffusion pump needs about 25 minutes of heating.** Vacuum diagrams with diffusion pump and with turbo pump | [Below](#jeols-brochure-of-the-jsm-6390). Gun part: [high voltage](high-voltage.md) |
 | [Manual JSM-T220A/T330A](https://wiki.fa-fo.de/_media/equipment:jeol-t330a:jsm-t220a-t330a-scanning-microscope-maintenance-instructions_ocr.pdf), JEOL, 90 pages | Upkeep, faults, how to change the diffusion pump heater (6.9), fuse 8 A for the diffusion pump | Older, but **the only JEOL maintenance manual found openly.** The 8 A agree with [our drawing for F2](../Boards/AA-power-supply/1-distribution.md#fuses-in-the-unit) |
 | [User manual JSM-7100F](https://infrabooking.aalto.fi/kokvar/tilakuvat/aaltoinfra/190704111718_sem_user_manual.pdf), Aalto University | What to do after a water failure | [Cooling water](cooling-water.md) |
 | [Shutdown advice for microscopes](https://www.jeol.co.jp/service_support/m_services/m-svc_stop/m-svcstop_sem.html), JEOL, in Japanese | [Below](#jeols-advice-for-stopping-in-an-emergency) | General, no model named |
@@ -111,6 +112,18 @@ What it adds to our manuals:
 | kV | 15 to 30 | 10 | 5 | 3 | 2.5 | 2 | 1.5 | 1 |
 |---|---|---|---|---|---|---|---|---|
 | µA, about | 85 | 90 | 140 | 120 | 110 | 100 | 80 | 70 |
+
+### JEOL's brochure of the JSM-6390
+
+A sales brochure, not a manual. Pages 14, 18 and 19 say something about our vacuum system. The JSM-6390 is a later relative, so this is a comparison and not data for our machine.
+
+| Subject | JSM-6390 | JSM-5600LV |
+|---|---|---|
+| Heating of the diffusion pump | About 25 minutes until fully ready | Our firmware waits [15 minutes](../Boards/FH-vacuum/EVAC-V2.01/2-pump-down.md). So a pump that is still weak just after the warm-up may simply need ten minutes more *[I]* |
+| Valves | V1, V2, V4, V6, V8, VV1 to VV3, VV5, VV6 in the diagram | Same names, and the same places as [in ours](../Boards/FH-vacuum/EVAC-V2.01/1-hardware.md) |
+| Second rotary pump | One more valve, **VV7**, between the pump and the trap | We have no VV7 |
+| Low vacuum | 1 to 270 Pa with one orifice | Compare the [low vacuum page](low-vacuum.md) |
+| **Turbo pump instead of the diffusion pump** | JEOL's own option, air cooled. JEOL says that the rest of the vacuum system stays the same. The diagram shows it in the same place, between V4 and V1 | Shows that such a change is possible in this family. **It does not show how our EVAC board would accept it:** ours expects the [thermostat of a hot pump](../Boards/FH-vacuum/EVAC-V2.01/2-pump-down.md) *[I]* |
 
 ### JEOL's advice for stopping in an emergency
 
@@ -192,6 +205,7 @@ From the open collection, in `Research/downloads/public-collection/`. The other 
 | `ext/Procedures…2001-10.pdf` | Operating procedures JSM-5600LV | `787f409aacc304e63b98cd6748a49ef9afdc27e9caa75bc24ad2227a9b5a0e11` |
 | `rel/6010.pdf` | Guide JSM-6010 | `e33c28d08cf98af38c38145aae16a70f6965df78c7e6a9dce58dbac52c46a679` |
 | `../jeol-sem-qa/qa.pdf` | JEOL SEM Q&A | `52aafbefa1981fffa83a184056e3aa85ee4c11c6d3f9029bb551dfe22159fb48` |
+| Not in the folder, read from Filipe's copy | Brochure JSM-6390 | `2c55c5b66c111081978c08a1bd0cf8df5ae4fea115af6d7ad4ea899f5d8c9f79` |
 | `rel/35.pdf` | Brochure JSM-35 | `c282f22ed7f76573bc886dfa6d7f3e2271ca16bfb4b9094c3a27f5d2fba23972` |
 | `fw/EOS…V1.34` | EOS firmware | `f35023dab4149647f786485d7dce7fdadc2a3e90dbf3fbeac7b61f1be35c798d` |
 | `fw/EVAC…V2.07` | EVAC firmware | `d07649dfee13bd909d0ac8a87d76b9cd82df533f85b24bbb983d7bc69f25b3a8` |

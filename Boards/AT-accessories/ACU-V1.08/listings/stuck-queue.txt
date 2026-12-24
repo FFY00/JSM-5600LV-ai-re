@@ -1,0 +1,33 @@
+# acu_stuck.py ROM acu_board.so 150
+boot34   histories 150, moments 25500, queue broken 661 (FF or FE in the ring 367): STUCK at FF 63, recovered 537, wrong messages go on 61
+         stuck before any new message came: 63.  histories with a stuck queue: 29
+         e.g. history 100, command 6F32, moment 42: ring 2474ff0275ff027520025a000275900275900275240275929810230275250275, reading position 2
+         e.g. history 100, command 6F32, moment 43: ring 2474ff0275ff027520025a000275900275900275240275929810230275250275, reading position 2
+boot     histories 150, moments 25500, queue broken 822 (FF or FE in the ring 767): STUCK at FF 113, recovered 639, wrong messages go on 70
+         stuck before any new message came: 113.  histories with a stuck queue: 32
+         e.g. history 101, command 6F32, moment 37: ring 0276ff02752202759198102302752308ef320100089810230275220275237590, reading position 2
+         e.g. history 101, command 6F32, moment 38: ring 0276ff02752202759198102302752308ef320100089810230275220275237590, reading position 2
+version  histories 150, moments 25500, queue broken 654 (FF or FE in the ring 72): STUCK at FF 7, recovered 557, wrong messages go on 90
+         stuck before any new message came: 7.  histories with a stuck queue: 3
+         e.g. history 6, command 6F32, moment 36: ring 0276ff02752402759298102302752508ef320100089810230275240275257590, reading position 2
+         e.g. history 6, command 6F32, moment 37: ring 0276ff02752402759298102302752508ef320100089810230275240275257590, reading position 2
+bcx      histories 150, moments 25500, queue broken 462 (FF or FE in the ring 64): STUCK at FF 15, recovered 340, wrong messages go on 107
+         stuck before any new message came: 12.  histories with a stuck queue: 6
+         e.g. history 1, command 72120C32, moment 39: ring 0276ff025a010472930898025a00025a000275210c32027520010275ff027590, reading position 28
+         e.g. history 1, command 72120C32, moment 40: ring 0276ff025a010472930898025a00025a000275210c32027520010275ff027590, reading position 28
+bcxFF    histories 150, moments 25500, queue broken 436 (FF or FE in the ring 385): STUCK at FE 18, STUCK at FF 23, recovered 299, wrong messages go on 96
+         stuck before any new message came: 39.  histories with a stuck queue: 14
+         e.g. history 101, command 721305FE, moment 34: ring 7521027590025a0102752505fe027524025a00027592720300810472920db302, reading position 12
+         e.g. history 101, command 721305FE, moment 35: ring 7521027590025a0102752505fe027524025a00027592720300810472920db302, reading position 12
+
+# acu_stuck_ht_off.py SW-FOLDER with the rings above. HT was on, the boards are those of Filipe's set plus this ACU
+ring 2474ff0275ff027520025a00..., reading position  2, STUCK at FF: HT STILL ON
+ring 2474ff0275ff027520025a00..., reading position  2, STUCK at FF: HT STILL ON
+ring 0276ff027522027591981023..., reading position  2, STUCK at FF: HT STILL ON
+ring 0276ff027522027591981023..., reading position  2, STUCK at FF: HT STILL ON
+ring 0276ff027524027592981023..., reading position  2, STUCK at FF: HT STILL ON
+ring 0276ff027524027592981023..., reading position  2, STUCK at FF: HT STILL ON
+ring 0276ff025a01047293089802..., reading position 28, STUCK at FF: HT STILL ON
+ring 0276ff025a01047293089802..., reading position 28, STUCK at FF: HT STILL ON
+ring 7521027590025a0102752505..., reading position 12, STUCK at FE: HT STILL ON
+ring 7521027590025a0102752505..., reading position 12, STUCK at FE: HT STILL ON

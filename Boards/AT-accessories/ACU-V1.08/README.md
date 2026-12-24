@@ -31,7 +31,7 @@ The ACU ("attachment CPU") is the interface board for **optional equipment**: ex
 11. **If the board dies while running, the whole bus stops,** and with it every command to the microscope, until it is back. *[E: `real_bus`]*
 12. **Where the board is wired as drawn, EVAC gets its power through it.** Sheet 61 routes LV-PS A-10 to AT6, and AT7 on to the EVAC board. A bad contact at AT6 or AT7 looks like a dead EVAC board. In the photo AT7 is empty. *[S: 61, 65; P]*
 13. **In the photo AT13 is empty.** That is the video input for external scan. As drawn, an external system could then move the beam but would receive no image. *[P; S: 61, 64]*
-14. **Two rare timing faults.** About one output command in 1,000 is lost without notice, so the HT READY contacts can stay closed after the vacuum was lost. Much more rarely the ACU's messages, the vent lock included, stop arriving until a reset. [Details](4-firmware.md#two-timing-faults). *[E: `write_race`, `send_queue_race`; not seen on a real board]*
+14. **Two rare timing faults.** About one output command in 1,000 is lost without notice, so the HT READY contacts can stay closed after the vacuum was lost. Much more rarely the ACU's messages, the vent lock included, are lost or wrong for a while. **In the worst case the ACU stops the whole bus, and HT OFF from the PC does not work: use the key.** [Details](4-firmware.md#two-timing-faults). *[E: `write_race`, `send_queue_race`, `acu_stuck.py`; not seen on a real board]*
 
 ## How far to trust each statement
 

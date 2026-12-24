@@ -289,9 +289,9 @@ def ht_relays(r,so):
     s.ok(1,'only 6304 closes RY1 and RY2, all other 63xx open them'); s.do(0x63,4); s.do(0x44,4); s.ok(R()==3,'LV selected while closed: they stay closed'); s.do(0x63,4); s.ok(R()==0,'the next 63xx in LV opens them, also 6304'); s.do(0x44,2); s.ok(R()==0,'back to HV alone does not close them'); s.do(0x63,4); s.ok(R()==3,'6304 does')
     s.do(0x63,0x84); s.ok(R()==0,'6384 (EVAC reports with bit 7 set) does not count as ready'); return s
 def turn(s):
-    """one turn on the bus without the long pause of token(), so that the ACU stays in state F3"""
+    """one turn on the bus without the long pause of token(), so that the ACU stays in state F3. Waits for a long wrong message too (256 bytes = 0.27 s)"""
     t=s.L.emu_now(); s.L.acu_rx(0x32); s.run(.003)
-    while s.m(0xf821)!=0xf3 and s.L.emu_now()-t<.045: s.run(.0005)
+    while s.m(0xf821)!=0xf3 and s.L.emu_now()-t<.6: s.run(.0005)
     s.L.acu_rx(0x21); s.run(.003)
 def at(r,so,on,i0,i1,setup,cmd,off):
     """inputs change from i0 to i1, and command cmd arrives at a chosen moment (off, in s) relative to the 25 ms input timer"""

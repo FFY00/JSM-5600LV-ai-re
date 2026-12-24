@@ -183,11 +183,37 @@ Every 25 ms a timer interrupt reads the inputs (3260). It uses the same send que
 | Message of the main program | Result |
 |---|---|
 | 2 bytes, for example 7401 (block venting) | The queue survives, but messages are lost or mixed. In one case 7401, 7521, 7590 and 5A01 were all replaced by a single 7501. **EVAC then never hears of the vent lock** |
-| 4 bytes (BCX answers) or 8 bytes (version answer) | **The queue breaks.** The ACU sends wrong or empty messages at its turns, some of them about 150 characters (0.2 s) long |
+| 4 bytes (BCX answers) or 8 bytes (version answer) | **The queue breaks.** The ACU sends wrong or empty messages at its turns, some of them up to 256 characters (0.27 s) long. **In some cases it stops the whole bus,** see below |
 
-- With a broken queue the ACU still carries out commands, but its own reports no longer arrive, the vent lock included.
-- In most cases nothing repaired it in the emulator: not 80 more requests, not 6000, not a new log-in. The queue is only cleared at 0E6E, so it needs a reset or power-off. In a few cases it recovered after some more messages.
+- With a broken queue the ACU still carries out commands, but its own reports are lost or wrong, the vent lock included.
+- Of 3,035 broken queues, 78 % found their place again within 160 turns, with a few new messages in between. 14 % still sent wrong messages, and 8 % were stuck. The queue is only cleared at 0E6E, so a stuck one needs a reset or power-off. *(An earlier version of this page said that nearly all need a reset. That test cut long wrong messages off after 45 ms, which a real bus does not do.)*
 - The dangerous time is about 0.07 ms, and an input must change in the same 25 ms step. **So it is very rare.** With only S1-3 and S1-4 ON, the version request is the only command that can break the queue.
+
+### A broken queue can stop the bus, and with it HT OFF from the PC
+
+> **Yes, the ACU can get there by itself.** If the broken queue makes it read FF or FE as a length, it blocks the bus for good. **HT OFF from the PC then does not work. Switch HT off with the key,** then reset the ACU or switch the microscope off.
+
+| Length byte | What the ACU does *[F: 1188–11E4]* |
+|---|---|
+| FF | Sends an empty message, `F1 00`, at every turn. The reading position never moves |
+| FE | Sends the same 256 bytes again and again, and never gives up the line |
+
+**The program was not changed or forced.** Only the moment of the command was varied, in steps of 10 µs around a real input change. *[E: `acu_stuck.py`, [results](listings/stuck-queue.txt); 150 random histories per line]*
+
+| Switches, and the answer being stored | Broken queues | Stuck |
+|---|---|---|
+| S1-3 and S1-4 ON (terminus' board), version request soon after the start | 661 | **63, all at FF** |
+| All five ON, the same | 822 | **113, all at FF** |
+| All five ON, version request after other work | 654 | 7, all at FF |
+| All five ON, BCX command 7210 to 7213, any value | 462 | 15, all at FF |
+| The same, value ending in FF or FE | 436 | **41: 23 at FF, 18 at FE** |
+
+- **Where the FF comes from:** the ACU announces its options with `72FF` to `76FF` after every start, and these bytes stay in the 32-byte ring until new messages overwrite them. The answers to 7210 to 7213 carry a 12-bit gain or offset, and its low byte can be FF or FE too.
+- **HT OFF:** five of these rings were copied into the ACU of the [simulated microscope](../../../Communication/virtual-microscope/README.md), with HT on. In 10 of 10 tries HT was still on 40 s after HT OFF in the program. *[E: `acu_stuck_ht_off.py`]*
+- **How likely:** the command must arrive in the same 25 ms step as an input change. Even then the bus stops only about once in 6,000 times for the first line, and once in 9,000 for the last. *[C: average length of the dangerous time, 4.2 and 2.7 µs, divided by 25.1 ms]* So nobody may ever see it.
+- **When it could happen:** the PC asks all boards for their version when it starts. **Do not switch or plug an external scan device while the PC program is starting.** With BCX, avoid doing so while gain or offset is being adjusted.
+- Messages of 2 bytes cannot break the ring, because every message in the interrupt has 2 bytes as well. The interrupt at 3260 is the only one that sends. *[F]*
+- Not searched: two input changes in a row at the dangerous moment, and a mixture with other boards that are faulty.
 
 **2. An output command can be lost.** The interrupt changes the address on the internal bus while it reads the inputs. If the main program is writing an output at that moment, the byte goes to the wrong address. **No input has to change for this.** *[F: 2410 and 25CC both set P1 and P3; E: `write_race`]*
 
@@ -219,6 +245,8 @@ Without a scenario name it runs all 19 in a few seconds.
 |---|---|
 | `acu_sim.py` | 19 situations as timelines ([output](listings/emulator-timelines.txt)) |
 | `acu_checks.py` | Pass or fail tests of failures, wrong frames and every order of commands ([output](listings/checks.txt)). Same two arguments. The order tests take several minutes |
+| `acu_stuck.py` | Can a broken send queue stop the bus by itself? ROM, `acu_board.so`, number of histories ([output](listings/stuck-queue.txt)). 150 take 2.5 minutes on 12 or more cores |
+| `acu_stuck_ht_off.py` | Does HT OFF still work with such a queue? Needs the PC software, see the [simulated microscope](../../../Communication/virtual-microscope/README.md). 4 minutes |
 | `real_bus.py` | The ACU on one simulated wire with the programs of FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21 and EVAC V2.01 ([output](listings/real-bus.txt)). No arguments. Needs python3 with unicorn |
 | `check_bus.py` | Compares the bus accesses with the GAL equations. Its header shows how to build and run it |
 

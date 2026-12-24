@@ -158,17 +158,21 @@ About the narrow picture: size and position are set on the scan board, [separate
 
 ### Values from the rebuild videos
 
-A 5600LV column, gun, sample chamber and detector that work with supplies made by the owner. Read from the automatic captions of 14 videos, not watched. **Such captions contain mistakes,** and the values are the owner's settings, not JEOL's.
+A 5600LV column, gun, sample chamber and detector that work with supplies made by the owner. **The numbers come from the meters in the picture,** except where "caption" is noted. Captions are automatic and get numbers wrong: one says 30 kV where the [meter shows 13.04](https://www.youtube.com/watch?v=3hZE3eUjDeE&t=146s). The values are the owner's settings, not JEOL's.
 
 | Part | Owner's value | Ours |
 |---|---|---|
-| Filament | [About 1.8 A](https://www.youtube.com/watch?v=WLzJ4bOejYc), about 2 A in another video | No measured value. **A first real number to compare with** |
-| Load current | 15 to 130 µA, 10 to 11 kV at first | [Expected values](../Documents/manuals.md) |
-| Scintillator | About 10 kV | [10 kV](../Boards/BJ-high-voltage/HT-V1.21/1-hardware.md) |
-| Collector | +250 to +270 V | [About +300 V](../Boards/BJ-high-voltage/HT-V1.21/1-hardware.md#collector-voltage) |
-| Photomultiplier | −900 to −1000 V | [Tube type](accessories-and-detectors.md#photomultiplier) |
-| Vacuum | About 9 × 10⁻⁶ Torr, with a turbo pump | Better than the original needs |
+| Filament at about 4 and 8 kV | **1.93 to 1.96 A**: [3.9 to 4.0 kV](https://www.youtube.com/watch?v=CofJRYPUJcQ&t=248s), [7.84 kV](https://www.youtube.com/watch?v=TXd188BA8fA&t=235s) | No measured value. **Real numbers to compare with** |
+| Filament at 20 kV | **1.38 to 1.44 A** at [20.06 kV](https://www.youtube.com/watch?v=kJDVgWoJwwM&t=246s) | The same |
+| Load current | About 30 µA at 4 kV, on a needle meter and in the [caption](https://www.youtube.com/watch?v=CofJRYPUJcQ&t=278s). 15 to 130 µA in other videos, captions only | [Expected values](../Documents/manuals.md) |
+| Scintillator | [10.1 kV](https://www.youtube.com/watch?v=4xWo5nMp974&t=156s) | [10 kV](../Boards/BJ-high-voltage/HT-V1.21/1-hardware.md) |
+| Collector | [253 and 254 V](https://www.youtube.com/watch?v=CofJRYPUJcQ&t=286s), about 250 V in [another video](https://www.youtube.com/watch?v=kJDVgWoJwwM&t=138s). 260 to 270 V in one caption | [About +300 V](../Boards/BJ-high-voltage/HT-V1.21/1-hardware.md#collector-voltage) |
+| Photomultiplier | [−930 V](https://www.youtube.com/watch?v=CofJRYPUJcQ&t=286s), [−954 V](https://www.youtube.com/watch?v=4xWo5nMp974&t=156s) | [Tube type](accessories-and-detectors.md#photomultiplier) |
+| Vacuum | About 9 to 10 × 10⁻⁶ Torr, with a turbo pump, caption only | Better than the original needs |
 
+- **Use the filament current as a rough guide only.** The videos do not say why it is lower at 20 kV, whether the filament was at the same brightness, or whether it was the same type. We also do not know where in the circuit the meter sits.
+- An [older video](https://www.youtube.com/watch?v=WLzJ4bOejYc&t=206s) shows a needle meter for the filament at 8.11 kV. Its scale is too blurred to read, so the 1.8 A that stood here before is withdrawn.
+- Lens currents and coil resistances from the same videos: [lenses and scan](lens-and-scan.md#coil-resistance).
 - The picture was blurred by a fan on the turbo pump. A quieter fan cured it. **Touching or shaking the column is visible at ×20,000.**
 - After the column had been taken apart, the picture was turned a little. The owner turned the upper part of the column against the lens to correct it. The same could explain the [3° of another owner](#picture). *[I]*
 

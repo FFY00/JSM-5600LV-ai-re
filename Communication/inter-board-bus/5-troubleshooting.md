@@ -172,7 +172,7 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 | **A board is stuck at a length byte `FF` or `FE`** (very rare, follows from the next rows) | With `FE` that board sends without a pause, `F1 FE` every 256 bytes. With `FF` it sends an empty message, `F1 00`, at every turn. All boards lose their place, log in again after 1 to 3 s, and so on for ever. **HT OFF from the PC does not work.** [Details](#a-stuck-send-queue-blocks-the-bus) | **No.** Key to START |
 | AUTO program hangs | One message and `F9`, over and over. Every 15 ms with V1.32, every round with V3.14 | No. Reset the CD board |
 | LV program hangs | The same as for AUTO: it blocks all boards *[E: LV V1.07]* | No. Press S1 on the FP board |
-| A report from a timer falls into a reply that is just being stored, in EOS or LV (rare) | EOS: the same old or meaningless messages at every turn of `22`, with no question before them. LV: pieces of old messages at the turn of `31`. *[E: [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults), [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#a-pressure-report-can-break-the-send-queue)]* | EOS: no. HT off, then reset or restart the microscope. LV: by itself after 1 to 3 s |
+| A report from a timer falls into a reply that is just being stored, in EOS or LV (rare) | EOS: the same old or meaningless messages at every turn of `22`, with no question before them. LV: pieces of old messages at the turn of `31`. *[E: [EOS](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults), [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#a-pressure-report-can-break-the-send-queue)]* | EOS: no. HT off, then reset or restart the microscope. LV: usually by itself after 1 to 3 s. In rare cases it repeats one message for ever, or [stops the bus](#a-stuck-send-queue-blocks-the-bus) |
 | The same fault in the HT board (V1.18 and V1.21, dangerous time below 0.1 ms) | HT reports are missing or wrong. **`4002` can be lost, so the PC keeps showing HT on.** HT OFF was carried out in most cases, but not if the board is [stuck at FF or FE](#a-stuck-send-queue-blocks-the-bus), which was found in V1.18 only. *[E: [HT](../../Boards/BJ-high-voltage/HT-V1.21/4-firmware.md#can-the-send-queue-get-stuck-for-good)]* | Usually with the next commands, always by a reset |
 | The same fault in EVAC, only during a VENT or a switch of the LV mode | EVAC reports are wrong, the valves carry on. V2.01: the path is confirmed, but it never happened in about 580 000 timer interrupts. V2.07: expected to be the same *[I]*. *[[EVAC](../../Boards/FH-vacuum/EVAC-V2.01/listings/send-queue-race.txt)]* | By a reset |
 | The same fault in the ACU, with its 4-byte and 8-byte messages | The ACU still carries out commands, but its own reports no longer arrive. **This includes the vent lock, so EVAC may allow or refuse venting wrongly.** *[E: [ACU](../../Boards/AT-accessories/ACU-V1.08/4-firmware.md)]* | Mostly only by a reset |
@@ -225,7 +225,17 @@ HT OFF also failed in 17 cases that were not stuck at FF or FE: 9 with V1.34 at 
 | V1.18, in the answer to the version request | 8 of 5000 |
 | V1.18, filament setting, no FF sent before | 0 of 3000 |
 
-The break itself is estimated at about 1 in 7000 filament settings. A LaB6 filament was not tried. AUTO, LV and the ACU were not searched for a natural way here.
+The break itself is estimated at about 1 in 7000 filament settings. A LaB6 filament was not tried. AUTO and the ACU were not searched for a natural way here.
+
+**The LV board can get stuck at FF by itself too, in both versions.** Here the program was not changed at all, only the moment of the command was varied around real pressure reports. The FF mostly comes from its own message `7108 FFFF`, pressure going down. FE never came up. *[E, run by the LV work: [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#a-broken-send-queue-can-stop-the-whole-bus), [results](../../Boards/FP-low-vacuum/test-results.txt)]*
+
+| Version | Reply being stored | Bus stopped, of all broken queues |
+|---|---|---|
+| V1.07 (Filipe) | Version, `6F31` | 8 of 148 |
+| V1.04 (terminus) | Version, `6F31` | 13 of 148 |
+| V1.04 | Learning on, `7142 01` | 55 of 62 |
+
+It needs a changing pressure. Calculated: about 1 in 100,000 version questions with V1.07, and 1 in 30,000 starts of learning with V1.04. With such a V1.07 queue HT was still on 40 s after HT OFF in the program, 4 of 4 tries. At the lengths 5B, 5E and 5F LV repeats one message for ever, but HT OFF worked after 0.2 to 4 s. The report `7109` was not searched. **S1 on FP also ends it, but get HT off with the key first.**
 
 **EVAC V2.01 cannot store FF or FE by itself.** None of the 219 frames it can send has such a byte. The highest is EF, in the version answer. *[F: [EVAC](../../Boards/FH-vacuum/EVAC-V2.01/listings/frame-ff-scan.txt)]* For V2.07 the same is likely, but the routines that fill its queue are in the missing half of the dump. *[I]*
 

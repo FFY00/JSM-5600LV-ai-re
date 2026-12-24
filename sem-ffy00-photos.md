@@ -18,7 +18,7 @@ All readable parts with their date codes are in [sem-ffy00-parts.md](sem-ffy00-p
 | CH, scan generator | PP02134-3A (sticker) | PP02134-3, with older logic chips | 35–38 |
 | **CE, lens** | **PP02132-2** | Same, seen in terminus' overview | 28–31 |
 | CF, scan drive | PP02133-4 | Looks the same in terminus' overview, number hidden | |
-| DH, video | PP02143-4. A cable covers part of it, so the middle digits are a guess | Looks the same in terminus' overview, number hidden | |
+| DH, video | PP02143-4. A cable covers the middle digits. The same board in [a third machine](Research/owners-and-repairs.md#a-jsm-5600lv-that-never-pumped-down) shows this number in full | Looks the same in terminus' overview, number hidden | |
 | EF, motor stage | PP02146-2, made by Deben | Terminus has none | 76–77 |
 | EH, motor stage Z | PP02147-1, made by Deben, "Mod 28/1/99" | Terminus has none | 76–77 |
 

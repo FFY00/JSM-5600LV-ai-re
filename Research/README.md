@@ -63,7 +63,7 @@ Tested on 2026-12-24 from Filipe's network. **No engine is enough alone.** The f
 | DuckDuckGo | **Browser pane.** By plain request it blocks after one or two questions | **Best first choice.** Short lists, few adverts |
 | Bing | Browser pane. **By plain request it gives unrelated pages.** Asks for a robot check after many questions | Similar, also finds videos and forums |
 | Google | **Not now, see below** | Largest. Its AI summary is not a source |
-| Qwant | Browser pane | Mostly Bing's results |
+| Qwant | Browser pane | Mostly Bing's results, with longer excerpts. **They sometimes show the key line of a page that cannot be opened** |
 | Brave | One plain request, then it refuses | Reddit threads |
 | Baidu | Browser pane only, a few questions at a time | **Chinese forums and papers. Best second choice for repair reports** |
 | docin.com, bbs.instrument.com.cn | Browser pane | **Chinese papers as scanned pages, and a microscope forum.** Both readable without an account |
@@ -71,7 +71,7 @@ Tested on 2026-12-24 from Filipe's network. **No engine is enough alone.** The f
 | Seznam | Plain request | Czech. Weak for this topic |
 | MetaGer, Right Dao | Plain request | Weak for this topic |
 | Marginalia | Plain request | Small personal sites |
-| YouTube, Bilibili | Plain request or browser pane | Videos. Read the meters, not the captions |
+| YouTube, Bilibili | Browser pane, or YouTube with `yt-dlp "ytsearch12:words"`. Bilibili refuses most scripted searches | Videos. **YouTube's own search found a third JSM-5600LV that no web engine had shown.** Read the meters and labels in the picture, not the captions |
 | Internet Archive: `web.archive.org/cdx/search/cdx`, and `archive.org/advancedsearch.php` | Plain request | Old pages by address, and uploaded files |
 | Arquivo.pt (`arquivo.pt/textsearch?q=`) | Plain request | **Full text search in old web pages** |
 | Common Crawl (`index.commoncrawl.org`) | Plain request | Which addresses exist on a site |

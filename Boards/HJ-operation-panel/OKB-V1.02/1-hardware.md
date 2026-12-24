@@ -73,7 +73,7 @@ Each knob is an encoder with two outputs, A and B. The drawing calls it RE20F. B
 
 ### Joystick
 
-VR1 on HJ2, 10 kΩ. The type is RKJXB12D-A or RKJXB120-A, the drawing does not show which. *[S: 78]* No [data sheet](../../../Research/operation-panel.md#joystick) was found.
+VR1 on HJ2, 10 kΩ. The type is RKJXB12D-A or RKJXB120-A, the drawing does not show which. *[S: 78]* It belongs to Alps' old RKJXB family. No [data sheet](../../../Research/operation-panel.md#joystick) was found.
 
 | HJ2 pin | Signal | MCU |
 |---|---|---|

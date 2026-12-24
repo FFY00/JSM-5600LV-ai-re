@@ -1,31 +1,54 @@
 # Operation panel: what the web knows
 
-Sources about the panel with the knobs and the joystick (OKB, board HJ), its parts and its relatives. Our own documentation is in [OKB-V1.02](../Boards/HJ-operation-panel/OKB-V1.02/README.md). Searched on 2026-12-23.
+Sources about the panel with the knobs and the joystick (OKB, board HJ), its parts and its relatives. Our own documentation is in [OKB-V1.02](../Boards/HJ-operation-panel/OKB-V1.02/README.md). Searched on 2026-12-23, and again on 2026-12-24 with [other search engines](README.md#search-engines-and-archives).
 
 ## Results in short
 
-1. **The panel is JEOL option 65150, "OKB", also sold as MP-65150.** Used ones turn up regularly. [Details](#the-panel-and-its-versions)
+1. **The panel is JEOL option 65150, "OKB", also sold as MP-65150.** Several used ones were offered in December 2026. [Details](#the-panel-and-its-versions)
 2. **Somebody got this kind of panel running on a JSM-6060 in October 2026.** It needs a straight serial cable, not a crossed one. [Details](#a-panel-brought-back-to-life-jsm-6060)
 3. **The knobs are probably optical encoders of the Copal RES20 family,** not the RE20F of today's data sheet. [Details](#knob-encoders)
 4. **The manual of the processor is freely available.** It confirms our reading of the firmware, but not how often the replay fault happens. [Details](#processor-h8330)
-5. **No data sheet was found for the joystick.** Its number may be RKJXB120-A. [Details](#joystick)
+5. **The joystick is from Alps' old RKJXB family,** two axes with 10 kΩ each. No data sheet was found. [Details](#joystick)
+6. **JEOL's manual of the JSM-6360 describes the same panel.** It confirms that pushing the joystick to the rear in T/Z mode moves the specimen towards the lens. [Details](#jeols-description-of-the-panel)
 
 ## The panel and its versions
 
 | Source | What it says | Reliability | Fits this machine? |
 |---|---|---|---|
+| [JSM-5600LV for sale](https://store.shopping.yahoo.co.jp/dirwings/04890-0002.html), Japanese shop, 2023 | Photo of this panel lying next to the microscope's PC keyboard | First-hand photo, seen as a small preview. The shop's page is closed to Europe | **Yes, the same model.** Same keys, knobs and joystick as our drawing |
+| [JSM-6360 manual, pages 2-11 to 2-13](http://web.archive.org/web/20250602024802/https://www.microscopia.ufmg.br/wp-content/uploads/JEOL-60-series.pdf), JEOL | Describes every key and knob. [Details](#jeols-description-of-the-panel) | JEOL document | Later relative, same panel |
 | [JSM-6360LV for sale](https://moov.co/marketplace/sem-fib/jeol/jeol-jsm6360lv/c1a02588f0764f018b022edaa7deff10), dealer, date unknown | The equipment list names "65150(OKB) operation keyboard" | Second-hand, copied from an order list | Later relative |
 | [Auction, lot 826](https://www.liveauctionworld.com/JEOL-MP-65150-CONTROL-CONSOLE_i21587396), 2015 | "JEOL MP-65150 control console", with a photo | First-hand photo | **Same keys, four knobs and joystick as our drawing** |
-| [eBay listing](https://www.ebay.com/itm/355353327853), date unknown | MP-65150 as keyboard for the JSM-5610. Sold. Asking prices of others were about 360 to 800 US dollars | Search excerpt only, the page could not be read | Successor of the JSM-5600 |
 | [JSM-6490 brochure, page 5](https://documents.uow.edu.au/content/groups/public/@web/@aiim/documents/doc/uow154696.pdf), JEOL, about 2006 | The "operation knob set" is an option. The joystick moves the motor stage, and the image at high magnification. Clear front photo | JEOL document | Later relative, same panel |
-| [JSM-6510 series](https://www.jeol.com/products/scientific/sem/JSM-6510series.php), JEOL | "Operation keyboard" is an option | JEOL document | Later relative |
+| [JSM-6510 series](https://www.jeol.com/products/scientific/sem/JSM-6510series.php), JEOL | "Operation keyboard" is an option. [The manual of 2009, page 1-16](https://www.manualslib.com/manual/4684117/Jeol-Jsm-6510.html?page=32), says it has a **USB cable** and separate stigmator knobs | JEOL document | **No, a different panel** |
 | [JSM-6010PLUS/LA instructions, page 9](https://mse.washington.edu/sites/mse/files/research/SOP_SEM.pdf), University of Washington, 2019 | Photo of a **newer panel**: own knobs for contrast and brightness, no VIEW or STIG key | First-hand | No, a different panel |
 | [JSM-6060LV instructions](http://faculty.olin.edu/~jstolk/matsci/Operating%20Instructions/SEM%20operating%20instructions.pdf), Olin College | Use of FINE SHIFT, COARSE and the magnification knob in daily work | First-hand | Relative |
 
 What follows from this:
 
+- **When buying, look for the label MP-65150.** Panels of the JSM-6510 and later have USB or another layout, and do not fit.
 - **A used MP-65150 is a source of spare parts,** or a whole replacement. *[I]* The same front does not prove the same firmware. Ask the panel for its version, see [the protocol](../Boards/HJ-operation-panel/OKB-V1.02/5-protocol.md).
 - The front stayed the same from the JSM-5600 to the JSM-6490. No firmware version other than V1.02 was found.
+
+### Panels for sale in December 2026
+
+Seen only as search results. Price, state and stock can have changed, and none of the sellers was contacted.
+
+| Where | Price | State |
+|---|---|---|
+| Yahoo Auctions Japan, listing of about 2026-12-15, title "JEOL 日本電子 MP-65150 SEM" | 3500 yen | Unknown. Yahoo Japan is closed to Europe, a forwarding service such as Buyee is needed |
+| [eBay](https://www.ebay.com/itm/138015231194) and [a second listing](https://www.ebay.com/itm/137902544808) | About 275 to 400 US dollars | "Used, working" |
+| [Next Day Automation](https://www.nextdayautomation.com/products/used-jeol-mp-65150-control-keyboard-for-jsm-5610-scanning-electron-microscope) | Not seen | Used. Clear photo of the MP-65150 label |
+
+### JEOL's description of the panel
+
+The JSM-6360 manual has the same keys as our panel. It agrees with [our own page](../Boards/HJ-operation-panel/OKB-V1.02/2-operation.md) and with our manual on all points that were compared:
+
+- **T/Z mode: joystick to the rear means shorter working distance,** so towards the lens. To the front means longer. Right is T plus and R plus.
+- The focus knob clockwise gives overfocus.
+- Moving the joystick further makes the stage faster, and the speed also depends on the magnification.
+- FINE SHIFT reaches about ±50 µm at 30 kV and 10 mm working distance. This number is for the JSM-6360.
+- INST MAG switches to the last entry of the "Preset Mag" menu. That entry can be changed in the PC software.
 
 ## A panel brought back to life: JSM-6060
 
@@ -93,15 +116,17 @@ All are data sheets or pages of the maker, for a part that may or may not be the
 
 The drawing says "RKJXB12D-A" or "RKJXB120-A", 10 kΩ. The letter and the zero look the same in this font.
 
-- RKJX is the name of Alps' joystick family, so Alps is the likely maker. *[I]*
+- **Alps made a family RKJXB.** Octopart lists an [RKJXB121005P](https://octopart.com/part/alps/RKJXB121005P) from Alps, with no seller left. A Russian dealer, west-l.ru, describes it as a joystick with 2 × 10 kΩ. *[search excerpt]* This fits our drawing: two axes, 10 kΩ.
 - [One parts dealer](https://www.sierraic.com/r/1711.html) lists the number RKJXB120, without any data. *[search excerpt]*
-- Today's [RKJXV series](https://tech.alpsalpine.com/e/products/detail/RKJXV122400R/) is also 10 kΩ, two axes, with spring return and at most 5 V. **It is a small thumb stick for a circuit board and will not fit the hole.** It could serve electrically.
+- The family is old: [Alps' own list of 2009](http://web.archive.org/web/20090617034835/http://www.alps.com:80/WebObjects/catalog.woa/E/HTML/MultiControl/Potentiometer/Potentiometer_list1.html) no longer has it. Size and mounting are therefore unknown. **Measure the old joystick before looking for a replacement.**
+- The simplest replacement is probably the joystick of a used panel. *[I]*
+- Alps' later [RKJXV series](https://tech.alpsalpine.com/e/products/detail/RKJXV122400R/) is also 10 kΩ, two axes, with spring return and at most 5 V. **It is a small thumb stick for a circuit board and will not fit the hole.** It could serve electrically.
 
 Any two-axis joystick with two 10 kΩ potentiometers and spring return can work electrically. It must rest between 2.0 and 3.0 V and reach below 1.0 V and above 4.0 V. See [the joystick zones](../Boards/HJ-operation-panel/OKB-V1.02/2-operation.md#joystick).
 
 ## Programs and adapters by others
 
-None was found for this panel: no published protocol, no emulator and no replacement. The search covered GitHub, Hackaday, EEVblog and general web search. One dealer replaces the whole console with [its own](https://www.semtechsolutions.com/product/win11-jeol-jsm-5600lv-refurbished-sem/).
+None was found for this panel: no published protocol, no emulator and no replacement. The search covered GitHub, Hackaday, EEVblog and all [search engines that could be used](README.md#search-engines-and-archives). One dealer replaces the whole console with [its own](https://www.semtechsolutions.com/product/win11-jeol-jsm-5600lv-refurbished-sem/).
 
 ## Downloaded files
 
@@ -118,5 +143,6 @@ In `Research/downloads/operation-panel/`, not published. Main files:
 | `uow-6490.pdf` | JSM-6490 brochure | `e3978dae5424b817c724227f1034473e3e7833dfc605dd9b80dece6b0e403433` |
 | `uw-6010.pdf` | JSM-6010 instructions | `e33c28d08cf98af38c38145aae16a70f6965df78c7e6a9dce58dbac52c46a679` |
 | `olin-6060.pdf` | JSM-6060LV instructions | `2e61b8efd33d0f886eba4ab7e7c8b1f6ef071597fba20e454a4aeac24e850034` |
+| `jsm-6360-manual-ufmg.pdf` | JSM-6360 manual, scanned | `910f837a89a5c47932fc8d6a31f98753bedbddf30a69e8db0bba3764c4751186` |
 | `mp65150-auction.jpg` | Auction photo | `87782d327b4e1c8de77dcc02f4ede335df9b7568dc44b3076e0893c1ecf298ca` |
 | `recessim-6060.html` | RECESSIM page | `b72c3ce33b417920d809efd4be42a8dae97e4b301149df76d7bc153d2c403370` |

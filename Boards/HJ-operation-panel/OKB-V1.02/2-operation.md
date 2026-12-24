@@ -135,7 +135,7 @@ Add 8 for fast (`38` to `3F`). If one axis is fast and the other slow, only the 
 | The joystick is moved once and released | It stops |
 | The panel is reset or powered again with the joystick centred | It stops, because the panel sends `40` at start |
 
-The fastest way is to stop the stage on the PC screen. If the stage program knows the right holder, it also stops a forbidden direction itself, checked about every 0.3 s. See [who keeps which limit](../../EF-motor-stage/STAGE-JV4.01/2-operation.md#who-keeps-which-limit). **Z in TZ mode is the dangerous one, because pushing to the rear moves it towards the lens.** *[M, page 2-25]*
+The fastest way is to stop the stage on the PC screen. If the stage program knows the right holder, it also stops a forbidden direction itself, checked about every 0.3 s. See [who keeps which limit](../../EF-motor-stage/STAGE-JV4.01/2-operation.md#who-keeps-which-limit). **Z in TZ mode is the dangerous one, because pushing to the rear moves it towards the lens.** *[M, page 2-25; [the JSM-6360 manual](../../../Research/operation-panel.md#jeols-description-of-the-panel) says the same]*
 
 After a joystick byte `OKB.EXE` listens for 100 ms, uses only the latest joystick byte and throws away the rest. *[D: 401630]* As a result *[E: `nudge`, `lostkeys`]*:
 

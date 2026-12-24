@@ -175,7 +175,7 @@ Cure: **origin search**, with the specimen holder out, the tilt at 0 and **any h
 
 ### Position is zero in all axes after every power-on
 
-IC5 does not keep its contents. *[I]* It is a U632H64, a memory that saves itself when the supply falls. **Check the capacitor beside it first:** [it supplies the energy for saving](../../../Research/motor-stage.md#position-memory-ic5). More than ten years without power can also empty the chip. Until it is replaced, do an origin search after every power-on. Another cause: the keypad input that means key `9` is stuck. Then the direction of R is also reversed. *[E: `keypad`]*
+IC5 does not keep its contents. *[I]* It is a U632H64, a memory that saves itself when the supply falls. **Check the capacitor beside it first,** 100 µF, 16 V: [it supplies the energy for saving](../../../Research/motor-stage.md#position-memory-ic5). More than ten years without power can also empty the chip. Until it is replaced, do an origin search after every power-on. Another cause: the keypad input that means key `9` is stuck. Then the direction of R is also reversed. *[E: `keypad`]*
 
 **After fitting a new IC5,** send `T` once and then do an origin search. Without `T` the program may [give nonsense](#answers-are-too-short-or-the-numbers-are-absurd), because it does not check what is in the chip. *[F: 87E7; E: `empty_memory`]*
 
@@ -258,7 +258,7 @@ Do the [first look](#first-look) first. Expected values are from the drawings an
 | No answer, 5 V good | Serial link | TX on EF4 to GND | −5 to −12 V at rest, moves when `C` is sent | Level converter next to EF4, IC6, its crystal. [Not every new 65C51 works as IC6](../../../Research/motor-stage.md#serial-chip-ic6) |
 | `C` gives `1` | EH not seen | Ribbon EH2, 5 V on EH | 5 V | Ribbon cable, EH |
 | `C` gives `3`, link on Z | Both Z switches active | `c` with the plug EH1 pulled, power off first | Changes | Z switches, their common wire |
-| All axes dead, status shows driving | 24 V missing | EF6 pin 2 to pin 1 | 24 V | F2, PS1, F1 |
+| All axes dead, status shows driving | 24 V missing | EF6 pin 2 to pin 1 | 24 V | F2, PS1, F1, and the fuse FS1 on EF itself |
 | X and Y dead, Z runs | Drive of EF, or a common signal | ±15 V at EF6 pins 3, 6 | ±15 V | AD7 supply, IC20, IC17 |
 | One axis dead | Fuse or motor | Four 1.6 A fuses, power off | Below 1 Ω | Fuse, then motor winding: two equal pairs *[I]* |
 | | | DAC output while it runs | Changes with the speed | IC20 (EF), IC1 (EH) |

@@ -15,21 +15,21 @@ flowchart LR
 
 ## Chips on EF (X and Y)
 
-**Board PP02146-2.** The lower half is the computer, the middle half the speed control. **The upper third, with the motor drives for X and Y, is hidden under EH** and is not in any photo.
+**Board PP02146-2.** The lower half is the computer, the middle half the speed control. **The upper third, with the motor drives for X and Y, is hidden under EH.** Two boards of the same number with JV4.01, offered on eBay, [show it](#the-motor-drives-of-ef). They also gave the types marked *[web]* below: another maker may sit on Filipe's board.
 
 | Chip | Type | Use |
 |---|---|---|
 | Large chip under the sticker | 6809-type processor, 40 pins | Runs the program. The type comes from the code, the marking is hidden |
 | IC4 | 64 KB EPROM, 28 pins, label JV4.01 | Program. Only 3000 to AF57 and the vectors are used |
-| IC5 | ZMD U632H64, 8 KB | Memory that keeps its contents without power, and without a battery. **Holds the position.** It saves itself at power-off with energy from a capacitor beside it *[web, [second-hand](../../../Research/motor-stage.md#position-memory-ic5)]* |
+| IC5 | ZMD U632H64, 8 KB | Memory that keeps its contents without power, and without a battery. **Holds the position.** It saves itself at power-off with energy from a capacitor beside it *[web, [data sheet](../../../Research/motor-stage.md#position-memory-ic5)]*. One board for sale has a Simtek STK12C68 here |
 | IC6 | CMD G65SC51PI-2 | Serial port. It has its own crystal. **Do not replace it with a W65C51N,** [that does not work](../../../Research/motor-stage.md#serial-chip-ic6) |
-| Next to EF4 | 16 pins, marking not readable, four small capacitors around it | RS-232 level converter *[I]* |
+| IC12, next to EF4 | MAX202CPE or HIN202CP *[web]*, 16 pins | RS-232 level converter |
 | IC2 | ADM1232AN | Reset and watchdog |
-| IC3, IC9 | ST, 14 and 16 pins, not readable | Logic *[I]* |
+| IC3, IC9 | M74HC00B1 and SN74HC367N *[web]* | Logic, and a buffer for six signals *[use I]* |
 | IC7 | GAL, label B032 | Address decoder *[I]* |
-| IC8 | TI, 16 pins, probably SN74HC138N | Address decoder *[I]* |
-| IC10 | TI, 20 pins, probably SN74HC245N | Data bus buffer *[I]* |
-| IC11 | TI, 20 pins, next to the empty white header | Keypad and display port *[I]* |
+| IC8 | SN74HC138N *[web]* | Address decoder *[I]* |
+| IC10 | SN74HC245N *[web]* | Data bus buffer *[I]* |
+| IC11 | SN74HC245N *[web]*, next to the empty white header | Keypad and display port *[I]* |
 | IC13 | ST M74HC373B1, next to EF5 | Input for the magnification code *[I]* |
 | IC21 | Philips 74HC273N | Holds the bits of 0E0E: directions, range, drive on *[I]* |
 | IC22 | ST M74HC373B1 | Between IC21 and the counters. Probably the limit switch input *[I]* |
@@ -60,18 +60,43 @@ The date codes are from 1998 to 2004. The crystals carry no readable marking, so
 | IC7 | MC74HC273AN | Direction and range bits *[I]* |
 | IC8 | HCTL-2000 | Z or R position |
 | IC5 | SN7407N | Drivers |
-| 28-pin chip, label "B30.." | EPROM in shape, the label is half hidden | **Not known to the processor program.** Probably a table of step patterns for the motor *[I]* |
-| IC10, IC11 | MC74HC.. (rest hidden) and a chip without readable marking, 16 pins | Step counter for that table *[I]* |
-| Two 24-pin GALs, one of them IC13 | Labels **B3001** and **B300.** (last digit hidden) | Logic |
+| 28-pin chip, label "B30.." | EPROM, surely **B300** as on EF *[I]* | **Not known to the processor program.** Probably a table of step patterns for the motor *[I]* |
+| IC10, IC11 | MC74HC.. (rest hidden) and a chip without readable marking, 16 pins | Probably a latch 74HC273 and a DAC08, as in the drives of EF *[I]*. Not a step counter, as this page said before |
+| Two GALs, 20 pins, one of them IC13 | Labels **B3001** and **B300.** (last digit hidden, on EF it is B3002) | Logic, probably the step counter *[I]* |
 | IC14 to IC16 | MM74HC4066N, twelve analog switches | Switch the motor current levels *[I]* |
 | IC17 to IC19 | LM358N, six op-amps | One or two for each motor winding *[I]* |
 | R11, R14, R17, R20, R23 | Five larger resistors at EH3 | Probably measure or limit the motor current *[I]* |
 | TZ1 to TZ4, eight diodes at EH1 | | Protect the drive from motor voltage *[I]* |
-| VR1 | Trimmer, 1 kΩ (marked 102) | Sets a reference, probably the motor current *[I]*. **Do not turn it** |
+| VR1 | Trimmer, 200 Ω (marked 201; read upside down as 102 before) | Sets a reference, probably the motor current *[I]*. **Do not turn it** |
 
-**What this suggests:** a stepper motor with four fused wires, driven in small steps from a table in the 28-pin chip. Deben's sister product, the Sprite, uses [exactly such motors](../../../Research/motor-stage.md#motors-encoders-and-limits), with 50,000 small steps for each turn. Not proven for this stage. **That chip and the GALs have not been read.** A dump of them would answer it, and whether the switches act directly. If you remove EH, photograph both sides, and the hidden part of EF.
+**What this suggests:** a stepper motor with four fused wires, driven in small steps from a table in the 28-pin chip. Deben's sister product, the Sprite, uses [exactly such motors](../../../Research/motor-stage.md#motors-encoders-and-limits), with 50,000 small steps for each turn. **Five equal power channels** point to a five-phase motor, see [below](#the-motor-drives-of-ef). Not proven for this stage. **That chip and the GALs have not been read.** A dump of them would answer it, and whether the switches act directly. If you remove EH, photograph both sides, and the hidden part of EF.
 
 ![The link on EH, set to Z](eh-link-z.jpg)
+
+## The motor drives of EF
+
+From the photos of [two boards for sale](../../../Research/motor-stage.md#two-ef-boards-for-sale), modification C (1999) and D (2004). *[web]* The part of modification D that can be seen agrees with Filipe's board. **X and Y have the same circuit:**
+
+| Part | X | Y | Use *[I]* |
+|---|---|---|---|
+| EPROM **B300**, 28 pins | near the board edge | IC25 | Table of step patterns |
+| 74HC273 | IC37 | IC26 | Holds the value from the table |
+| **DAC08**, 8 bits | IC38 | IC27 | Turns it into a current |
+| GALs **B3001**, **B3002**, 20 pins | beside IC37, IC40 | IC28, IC29 | Step counter and choice of winding |
+| Trimmer 201, 200 Ω | VR1 | VR2 | Reference for the motor current. **Do not turn** |
+| Three 74HC4066 | IC41 to IC43 | IC30 to IC32 | Twelve switches, lead the value to the windings |
+| Three LM358N | IC44 to IC46 | IC33 to IC35 | Six op-amps, current control |
+| **Five power transistors,** on the back of the board | Q6 to Q10 | Q1 to Q5 | One for each channel. `e` and `b` are printed at the pins |
+| Five resistors red, black, gold: 2.0 Ω | R57 to R61 | R35 to R39 | Measure the current of each channel |
+| Ten diodes | D12 and up | D2 to D11 | Two for each channel |
+| TZ, orange | TZ5 to TZ8 | TZ1 to TZ4 | Protection |
+| Test point | TP2 | TP1 | Not known |
+
+- **Five channels fit a five-phase stepper motor.** Such motors make 500 steps for each turn, and 500 × 100 is exactly Deben's 50,000. A two-phase motor would need four channels. But only four wires have a fuse, so this stays open. *[C, I]*
+- **The current in a winding can be measured without opening a wire:** with the board running, 1 V across one of the five resistors is 0.5 A. *[C]* All five of a motor should show similar values while it turns slowly. *[I]*
+- **A dead channel** shows 0 V on its resistor all the time: look at its transistor, then the wire and fuse. *[I]* The motor then hums, shakes or loses steps.
+- FS1 and a 7 µH coil sit between X and Y: a fuse on the board itself, for the 24 V. *[I]* **Check it too, when all motors are dead.** Its value is not readable.
+- The capacitor beside IC5 is 100 µF, 16 V.
 
 The program finds out by itself at power-on *[F: 9D55; E: `axes_types`]*:
 

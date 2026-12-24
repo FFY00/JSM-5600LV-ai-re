@@ -35,14 +35,13 @@ What was looked for on the web and not found. "Not found" means that the listed 
 | Spare part or repair of the backscatter detector | JEOL, BEI, diode, quadrant, with the models | 2026-12-23 | Nothing |
 | Airlock and probe current detector of the 5600 | Option lists, brochures, MP numbers | 2026-12-23 | Only later models |
 | EDAX "Beam Control Interface" 9499.089.08660 | EDAX service site, Internet Archive | 2026-12-23 | The server was down. **Retry** |
-| Firmware JV4.01, boards PP02146 and PP02147, chips B032, B3001 and B30.. | The numbers with Deben, JEOL, stage, GAL, EPROM, in six languages | 2026-12-23 | Nothing. [The sister product's manual exists](motor-stage.md) |
+| Contents or description of the firmware JV4.01 and the chips B032, B300, B3001, B3002 | The numbers with Deben, JEOL, stage, GAL, EPROM, in six languages. Again with ten other engines | 2026-12-24 | Nothing. But [two boards with these chips are for sale](motor-stage.md#two-ef-boards-for-sale), and [the sister product's manual exists](motor-stage.md) |
 | Deben's test program in C for the Sprite, protocol of JV4.x | Deben's old sites in the Internet Archive, GitHub, search | 2026-12-23 | Only mentioned, never published |
 | Open replacement for a JEOL or Deben stage controller | Stage, stepper, encoder, SEM, retrofit, GitHub, Hackaday | 2026-12-23 | [Commercial ones only](motor-stage.md#replacement-controllers) |
-| Repair reports on Deben stages, their drive boards or motors | Deben with creep, stall, fuse, driver, lost position | 2026-12-23 | Nothing |
+| Repair reports on Deben stages, their drive boards or motors | Deben with creep, stall, fuse, driver, lost position. Again with ten other engines, also in Japanese, Chinese and Korean | 2026-12-24 | Nothing |
 | Fuse values, board numbers or program labels in sale photos | About 100 photos of the models 5600 to 6060LV on CAE and Moov. eBay refuses automatic reading | 2026-12-23 | [Rating plates only](parts-and-drawings.md#photos-in-sale-listings) |
 | MP number of the 5600 motor stage, drive units in JEOL's stage | JSM-5600 option lists, brochures, sellers | 2026-12-23 | Only 61090(MS) for the JSM-6360LV |
-| U632H64 data sheet | ZMD, Simtek, data sheet sites | 2026-12-23 | Sites refused access. Search text only |
-| JSM-5800LV operator's manual with RS-232 stage commands | Seller's site | 2026-12-23 | The link gives a web page, not the PDF. **Retry**, older machine with another stage |
+| RS-232 stage commands of the JSM-5800LV | [A university's operator's manual](https://clara.nz/docs/hardware/Jeol/JSM-5800LV/SEM_Manual2006.pdf), 2006 | 2026-12-24 | It only says that the ports exist. Another stage, moved with a joystick |
 | JEOL numbers 10000B, 10002A, 10003A on logic chips | The numbers with JEOL, NP, FIS, Xilinx | 2026-12-23 | Nothing |
 | Counts of failed old EPROMs or GALs | Survey, percentage, bit rot, arcade, test equipment, in seven languages | 2026-12-23 | [Single reports only](logic-chips.md#how-long-the-contents-last) |
 | The first-fuse reading fault of a TL866II Plus | GAL16V8, first fuse, first bit, first column, contact, minipro | 2026-12-23 | Only a [different fault with GALs](logic-chips.md#replacing-a-gal16v8d) |

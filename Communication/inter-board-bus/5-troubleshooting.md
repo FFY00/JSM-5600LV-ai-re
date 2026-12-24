@@ -208,7 +208,7 @@ All boards with this bus program keep their messages in a ring: one length byte,
 |---|---|
 | EOS V1.34, V1.23 | Yes |
 | LV V1.07, V1.04 | Yes, at FF, while the pressure is changing or when the motor cut-off reports |
-| AUTO V2.05, V1.24 | Yes, but only in Scan 1 |
+| AUTO V2.05, V1.24 | Yes, in Scan 1, and rarely during the stigmator wobble |
 | HT V1.18 | Yes |
 | HT V1.21 | Not found in 12,500 breaks |
 | EVAC V2.01 | No. It never stores FF or FE |
@@ -250,13 +250,17 @@ The break itself is estimated at about 1 in 7000 filament settings. A LaB6 filam
 
 The FF comes from the option announcements `72FF` to `76FF`, which stay in the ring after every start, and from the 12-bit values in the BCX answers. With five such rings copied in, HT was still on 40 s after HT OFF in 10 of 10 tries. The command and the input change must fall in the same 25 ms step. Even then it is about 1 in 6,000 to 9,000, calculated.
 
-**AUTO can get stuck at FF or FE by itself, but only in Scan 1.** *[E, C, run by the AUTO work: [V2.05](../../Boards/CD-electron-optics/V50-AUTO-V2.05/4-firmware.md#a-broken-queue-can-stop-the-bus-and-with-it-ht-off-from-the-pc), [V1.24](../../Boards/CD-electron-optics/V50-AUTO-V1.24/4-firmware.md#a-broken-queue-can-stop-the-bus-and-with-it-ht-off-from-the-pc)]*
+**AUTO can get stuck at FF or FE by itself in Scan 1, and rarely during the stigmator wobble.** *[E, C, run by the AUTO work: [V2.05](../../Boards/CD-electron-optics/V50-AUTO-V2.05/4-firmware.md#a-broken-queue-can-stop-the-bus-and-with-it-ht-off-from-the-pc), [V1.24](../../Boards/CD-electron-optics/V50-AUTO-V1.24/4-firmware.md#a-broken-queue-can-stop-the-bus-and-with-it-ht-off-from-the-pc)]*
 
-- After `4B80` (Scan 1) a timer stores a report `66cc bb00` every 0.7 s. If it hits while the main program stores a message of 2 bytes or the version answer `EF21`, the ring breaks. In View and Scan 2 to 4 no such report runs. `1E07` and the wobble were not searched.
+- After `4B80` (Scan 1) a timer stores a report `66cc bb00` every 0.7 s. If it hits while the main program stores a message of 2 bytes or the version answer `EF21`, the ring breaks. In View and Scan 2 to 4 no such report runs.
 - `bb` is the brightness of the exposure marker. One or two steps too low is FF or FE. What a real picture gives is not known.
 - **With bb = FF or FE** 0 to 57 % of the broken queues got stuck after an automatic function, depending on the message that was hit, and about 90 % after a version request. **With cc and bb from 00 to 08** it was 0.2 % or less. The moment of the report was set by hand.
 - Calculated, rough: about 1 in 7,000 to 11,000 automatic functions in Scan 1, if the reports contain FF or FE.
-- **To avoid it, run the automatic functions in View or Scan 2 to 4.**
+- **The height messages `3Fxx`, sent while the stage moves in Z in Scan 1, can be hit too.** With FF or FE in the reports 55 % of these broken queues got stuck. Calculated: about 1 in 30,000 messages.
+- **Stigmator wobble, `1E15` and `1E16`, in any scan mode:** it sends a value about every 0.1 s. The risk is there only if one of its 18 values per turn ends in FF or FE (V1.24: also FD). That is so for 18 of 256 low bytes of the starting value (V1.24: 27 of 256). Then 10 to 18 % of the broken queues got stuck (V1.24: 10 to 21 %). It also needs a message of the main program at the same moment. Calculated, rough: about 1 in 10,000 to 20,000 of these messages.
+- **`1E07`: in practice not.** With the usual video zero, 80 to 9F, under 0.1 % of the broken queues got stuck.
+- **At length 7F AUTO repeats one wrong message for ever,** and its own answers never arrive. The bus goes on, and HT OFF worked within 0.2 s in 4 of 4 tries, two for each version. *[E: `stuck_queue.py length`, `auto124`]*
+- **To avoid it, run the automatic functions in View or Scan 2 to 4,** and do not start one, or move the stage in Z, while the wobble runs.
 
 **The LV board can get stuck at FF by itself too, in both versions.** Here the program was not changed at all, only the moment of the command was varied around real pressure reports. The FF mostly comes from its own message `7108 FFFF`, pressure going down. FE never came up. *[E, run by the LV work: [LV](../../Boards/FP-low-vacuum/LV-V1.07/4-firmware.md#a-broken-send-queue-can-stop-the-whole-bus), [results](../../Boards/FP-low-vacuum/test-results.txt)]*
 

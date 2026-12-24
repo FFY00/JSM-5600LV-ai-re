@@ -92,9 +92,9 @@ if __name__ == '__main__':
     if A.test == 'auto124': vscope.cobus.auto205 = vscope.cobus.auto.image
     s = S.scope(**({'boards': vscope.FFY + ('ACU108',)} if A.test == 'length' else {})); S.beam(s)
     if A.test == 'length':
-        for r in parallel([(length, (s, b, v, x)) for b in ('EOS', 'HT', 'AUTO', 'EVAC', 'LV', 'ACU') for v in (0xFF, 0xFE, 0xFD, 0) for x in (.1, .137)], n): print(r, flush=True)
+        for r in parallel([(length, (s, b, v, x)) for b in ('EOS', 'HT', 'AUTO', 'EVAC', 'LV', 'ACU') for v in (0xFF, 0xFE, 0xFD, 0) + (0x7F,) * (b == 'AUTO') for x in (.1, .137)], n): print(r, flush=True)
     elif A.test == 'auto124':
-        for r in parallel([(auto124, (s, v, x)) for v in (0xFF, 0xFE, 0xFD, 0xFC, 0) for x in (.1, .137)], n): print(r, flush=True)
+        for r in parallel([(auto124, (s, v, x)) for v in (0xFF, 0xFE, 0xFD, 0xFC, 0x7F, 0) for x in (.1, .137)], n): print(r, flush=True)
     elif A.test == 'evac':
         for r in parallel([(evac, (s, v, f, x)) for v in (4, 0xF, 0x10, 0x20, 0x23, 0x42, 0x63, 0x65, 0x71, 0x84, 0x99, 0xBA, 0xEF, 0xFE, 0xFF) for f in range(3) for x in (.1, .137)], n): print(r, flush=True)
     else:

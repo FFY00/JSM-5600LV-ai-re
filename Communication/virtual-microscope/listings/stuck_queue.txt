@@ -23,6 +23,8 @@ AUTO length byte FD: moved on HT off after 0.1 s
 AUTO length byte FD: moved on HT off after 0.1 s
 AUTO length byte 00: moved on HT off after 0.1 s
 AUTO length byte 00: moved on HT off after 0.1 s
+AUTO length byte 7F: STUCK    HT off after 0.1 s
+AUTO length byte 7F: STUCK    HT off after 0.2 s
 EVAC length byte FF: STUCK    HT STILL ON
 EVAC length byte FF: STUCK    HT STILL ON
 EVAC length byte FE: STUCK    HT STILL ON. In the last 6 s F1 FE 22 times, every 256 bytes, senders: EVAC201
@@ -166,3 +168,5 @@ AUTO V1.24 length byte FC: moved on HT off after 0.1 s. In the last 6 s F1 00 FC
 AUTO V1.24 length byte FC: moved on HT off after 0.1 s. In the last 6 s F1 00 FC 0 times, distances in bytes: -. Other boards send too
 AUTO V1.24 length byte 00: moved on HT off after 0.1 s. In the last 6 s F1 00 00 0 times, distances in bytes: -. Other boards send too
 AUTO V1.24 length byte 00: moved on HT off after 0.1 s. In the last 6 s F1 00 00 0 times, distances in bytes: -. Other boards send too
+AUTO V1.24 length byte 7F: STUCK    HT off after 0.2 s. In the last 6 s F1 00 7F 32 times, distances in bytes: 144. Other boards send too
+AUTO V1.24 length byte 7F: STUCK    HT off after 0.1 s. In the last 6 s F1 00 7F 32 times, distances in bytes: 144/145/146. Other boards send too

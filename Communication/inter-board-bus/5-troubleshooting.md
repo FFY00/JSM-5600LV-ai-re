@@ -202,7 +202,20 @@ All boards with this bus program keep their messages in a ring: one length byte,
 
 **This is the same in EOS, AUTO, HT, EVAC, LV and the ACU.** With FF put into the ring of each of them, 12 tries in all, HT OFF from the PC never worked within 20 s, once it did after 23 s. *[E: `stuck_queue.py length`]* In 8 more tries with the HT board it came through after 3 to 15 s in 3, and not within 25 s in 5. Losing HT READY then switched HT off at once. *[E: [HT board](../../Boards/BJ-high-voltage/HT-V1.21/listings/stuck-queue.txt)]* So trying HT OFF does no harm, but do not wait for it.
 
-**Can it happen by itself?** The byte FF or FE must be in the ring, for example from EOS `3DFF` (end of an image shift) or `8CFF`. Then the ring must break at the wrong moment. In the simulation the joystick was stopped and moved again, and the ring of EOS was broken then, by hand, 189 times in two runs. It found its place again in 175 cases. It went on with wrong messages in 11, and **HT OFF failed in 2 of these. It was stuck at FF in 3, and HT OFF failed in all 3.** With the image moving without a stop: 128 breaks, never stuck. *[E: `stuck_queue.py break`, [results](../virtual-microscope/listings/stuck_queue.txt)]* The break itself is already rare, [about 3 in 32,000 commands](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults) during an image shift, so nobody may ever see this.
+**Can it happen by itself?** In some boards, very rarely. Details are below the table. *[E, simulation only]*
+
+| Board | Stuck by itself? |
+|---|---|
+| EOS V1.34, V1.23 | Yes |
+| LV V1.07, V1.04 | Yes, at FF, while the pressure is changing |
+| AUTO V2.05, V1.24 | Yes, but only in Scan 1 |
+| HT V1.18 | Yes |
+| HT V1.21 | Not found in 12,500 breaks |
+| EVAC V2.01 | No. It never stores FF or FE |
+| EVAC V2.07 | Probably not. Half of the dump is missing *[I]* |
+| ACU V1.08 | Not searched yet |
+
+**EOS.** The byte FF or FE must be in the ring, for example from EOS `3DFF` (end of an image shift) or `8CFF`. Then the ring must break at the wrong moment. In the simulation the joystick was stopped and moved again, and the ring of EOS was broken then, by hand, 189 times in two runs. It found its place again in 175 cases. It went on with wrong messages in 11, and **HT OFF failed in 2 of these. It was stuck at FF in 3, and HT OFF failed in all 3.** With the image moving without a stop: 128 breaks, never stuck. *[E: `stuck_queue.py break`, [results](../virtual-microscope/listings/stuck_queue.txt)]* The break itself is already rare, [about 3 in 32,000 commands](../../Boards/CD-electron-optics/EOS-V1.34/4-firmware.md#firmware-faults) during an image shift, so nobody may ever see this.
 
 **It is more likely when one axis of the image shift rests at a value ending in FE or FF,** because every shift report then carries that byte. The break was again made by hand. *[E: [`eos_queue_break.py`](../../Boards/CD-electron-optics/EOS-V1.34/tools/eos_queue_break.py), run by the EOS work]*
 

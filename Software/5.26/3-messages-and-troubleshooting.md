@@ -10,6 +10,7 @@
 | A message is on the screen | [Messages](#messages) |
 | Anything else, or a fault that comes and goes | [Log of JEOL's programs](#see-what-happens-inside-dbmonexe) |
 | Values show, but buttons do nothing | [Buttons](#buttons-do-nothing) |
+| **Program reacts to nothing, HT button included** | A stuck board or bus. A [JSM-5610LV did this](../../Research/software.md#5-a-jsm-5610lv-that-freezes-with-ht-on). [Other ways to switch HT off](../../Boards/BJ-high-voltage/HT-V1.21/README.md#how-to-switch-ht-off-and-what-protects-you-if-that-fails) |
 | Live picture is missing, everything else works | The video capture card or its cable (NP3, VIDEO 1 on the rear), not SCSI. *[schematic sheet 48]* |
 
 ## Start problems

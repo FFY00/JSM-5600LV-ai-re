@@ -1,6 +1,6 @@
 # The PC software and the PC
 
-What the web knows about JEOL's program for this family, the connection to the PC, and ways to keep it running. Searched on 2026-12-23. Quality marks are explained in the [README](README.md).
+What the web knows about JEOL's program for this family, the connection to the PC, and ways to keep it running. Searched on 2026-12-23, and again with [other search engines](README.md#search-engines-and-archives) on 2026-12-24. Quality marks are explained in the [README](README.md).
 
 ## The short answer
 
@@ -9,6 +9,8 @@ What the web knows about JEOL's program for this family, the connection to the P
 3. **A Linux PC can pass JEOL's commands to a real JSM-5600.** Another project did it and published a recording. [Source 2](#2-linux-connected-to-a-real-jsm-5600)
 4. **That recording is the first real data from this model that we have.** It agrees with our pages: software 5.26 cannot control a microscope with an old FIS.
 5. **No newer JEOL software for the JSM-5600 was found.** 5.26 is the newest version found that names it.
+6. **JEOL's program takes the live picture from an S-Video input.** So a cheap adapter with an S-Video input should fit the cable from VIDEO 1. [Details](#which-input-jeol-uses)
+7. **A JSM-5610LV froze and HT could not be switched off from the PC.** Only switching the microscope off helped. [Source 5](#5-a-jsm-5610lv-that-freezes-with-ht-on)
 
 ## What it means for Filipe's microscope
 
@@ -107,6 +109,56 @@ For Filipe the 32-bit Windows 7 way is better proven today. The Linux way needs 
 
 [Kumamoto University](https://www.msre.kumamoto-u.ac.jp/wp/wp-content/uploads/2021/08/sem_jsm5600.pdf), 2005, in Japanese. First-hand. The PC runs Windows 95. **Already in 2005 no replacement PC could be bought:** the text warns that a dead PC means the end of the microscope. It says to switch the microscope on first, wait about 30 s until a message about the input link disappears from the display, and then start the PC.
 
+### 5. A JSM-5610LV that freezes with HT on
+
+[Paper of 2008](https://clara.nz/docs/hardware/Jeol/JSM-5600LV/External/Daily-Maintenance-and-Familiar-Faults-Clearance-of-JSM-5610LV.pdf), 分析测试技术与仪器 vol. 14 no. 2, pages 125 to 126, in Chinese. First-hand, from a university that runs one. **The closest relative, with the same kind of software.** Read in translation, the HT line checked in the original.
+
+| Fault | Cause and cure in the paper | Compared with our pages |
+|---|---|---|
+| **Everything stops: focus, magnification, and above all the HT button. HT cannot be switched off** | "Changing the magnification too fast" and similar. Switch the microscope off and on | **The first real report that looks like our [stuck bus](../Communication/inter-board-bus/README.md).** Our tests show that a stuck board can block HT OFF. That it was the same fault is a guess *[I]*. The paper does not say whether the PC or the microscope hung |
+| Z shows 0, and automatic focus, contrast and stigmator do nothing | A/D converter **MP8775AN** dead. Replaced | Fits: [this chip](automatic-functions.md#mp8775-to-tlc5510a) serves both the video and the height sensor |
+| Picture trembles, its lines do not meet | Dynamic focus was on by mistake. Switch it off | Look at this before opening anything |
+| Picture trembles only above spot size 17 | Filament about to break. Replaced | |
+
+**What to do if the program freezes with HT on:** do not wait for the HT button. See [ways to switch HT off](../Boards/BJ-high-voltage/HT-V1.21/README.md#how-to-switch-ht-off-and-what-protects-you-if-that-fails).
+
+### 6. A JSM-5910 controlled over the network
+
+[Start-up](https://case.fiu.edu/earth-environment/research/fcaem/_assets/sem-startup-procedures.pdf) and [operating instructions](https://case.fiu.edu/earth-environment/research/fcaem/_assets/sem-general-operating-procedures.pdf) of Florida International University, undated. First-hand. A relative with the same program window.
+
+- JEOL's program is controlled from far away with the free program VNC.
+- **The live picture does not come through VNC.** The window stays pink there. A separate small box, an Axis 2400 video server, sends the picture. It takes normal composite TV video, so this is one more sign that **the video output is a normal TV signal.** *[I]*
+- Frozen pictures do come through VNC.
+
+⚠ Whoever has the VNC password can switch on HT. Use it only inside your own network. *[I]*
+
+### 7. Seen only as search results
+
+These pages refuse automatic reading. **Open them yourself, they are worth it.**
+
+| Page | What the search result shows |
+|---|---|
+| [Reddit, "Jeol JSM-5600 Computer Setup"](https://www.reddit.com/r/electronmicroscopy/comments/k0gmuz/jeol_jsm5600_computer_setup/), about 2020, more than 10 comments | **The same model.** Hard disk dead, Windows 7 and JEOL's software installed again, the program does not find the microscope. The answers were not read |
+| ResearchGate, "JEOL JSM 6510 SEM startup problem?", 11 April 2023 | Program `SemMain`, message "Not found SEM". **The same words as in [5.26](../Software/5.26/3-messages-and-troubleshooting.md)** |
+| [Paper on faults of a JSM-5600LV](https://max.book118.com/html/2017/0701/119513617.shtm), 2013, doi 10.3969/j.issn.1672-4305.2013.04.055 | First page only. The rest needs an account |
+
+## What JEOL says about the PC
+
+From the [instruction manual of the JSM-6510](https://clara.nz/docs/hardware/Jeol/JSM-6510LV/JSM-65102E_instruction_manual.pdf). *[JEOL document. A later relative on newer Windows. Good practice for the 5600 too, I]*
+
+| Rule | Reason given |
+|---|---|
+| After an error message: close Windows, switch the PC off, **reset the operation switch of the microscope,** then start the PC | Fits: FIS and PC must start in this order |
+| No screen saver, no standby, no hibernation | The PC may hang or the picture is lost |
+| Windows firewall and automatic updates off | The microscope may not work. *[I: the programs talk to each other over the network]* **Then keep the PC off the internet** |
+| Do not change screen size, colours or font size, do not log off while the program runs | The program may fail |
+| Do not add boards or other programs | The same |
+
+Its list of messages agrees with ours in two points that we knew only from program code:
+
+- "Filament burn-out" means no load current although the heating is at **80 hex** or more. The same limit as in our [HT firmware](../Boards/BJ-high-voltage/HT-V1.21/2-operation.md#filament-monitor).
+- "Filament failure" means more than **150 µA**. Look for a whisker on the filament.
+
 ## Versions of the software
 
 | Version | Known from | Notes |
@@ -189,6 +241,30 @@ Source: [savagetaylor.com](https://www.savagetaylor.com/2018/02/11/scsi-on-windo
 | Inputs | Composite and S-Video on all models. RS-170 only on Plus and Pro, not on Lite |
 | Video standard | NTSC is the default, PAL can be chosen |
 
+### Which input JEOL uses
+
+**S-Video, input 1, NTSC.** `adjust.ini` says `TYPE=1`, `SOURCE=1`, `STANDARD=0` in `[VIDEO]`, on Filipe's machine and on the disc. 5.26 passes the three numbers straight to the card's driver. *[D: 512813 to 512939]* Their meaning is in the [driver's source code](#the-drivers-source-code): type 0 is composite, 1 S-Video, 4 RS-170. Standard 0 is NTSC, 1 PAL.
+
+| What follows | Mark |
+|---|---|
+| **VIDEO 1 on the microscope is an S-Video socket with the picture on the brightness pair.** The [drawing](../Boards/NP-image-memory/image-circuits.md#connectors) looked like it. The software now says the same | *[S: 48; D; I]* |
+| An S-Video cable from VIDEO 1 to a USB adapter should show the live picture without JEOL's card. Set it to NTSC | *[I, not tried]* |
+| Inputs count from 0, so this is the **second** S-Video input: pin 17 (Y2) and pin 5 (C2) of the 25-pin socket on a FlashPoint 3D Plus or Pro. The Lite has only one | *[maker's manual; the counting is I]* |
+| Another card or input needs other numbers in `[VIDEO]` | *[D]* |
+| 5.26 also has a place where it selects **composite, input 1,** with fixed numbers. Probably for the camera in the chamber | *[D: 50B085; purpose I]* |
+
+**No picture, everything else fine?** Check that `[VIDEO]` still has these numbers, then the cable.
+
+### The driver's source code
+
+[scitech-snap-graphics](https://github.com/kendallb/scitech-snap-graphics/tree/master/private/src/ihv/integral), published in July 2020 by the former maker of SciTech's graphics drivers. The folder holds the **complete C source of Integral Technologies' library `FP3D32.DLL`,** for Windows and Linux. 56 files, read, not compiled.
+
+- It names every function, its parameters and all card settings. **All a replacement `FP3D32.DLL` with a real picture needs to know.** 5.26 uses 16 of the functions: start, stop, set input and window, live on and off, copy the picture.
+- It knows the FlashPoint 3D (`8A20`) and 3Dx (`8C12`).
+- **⚠ Do not reuse the code.** The repository is marked BSD, but the files carry Integral's copyright, and the publisher writes that much of it came under secrecy agreements that have "likely expired". Whether Integral agreed is unknown. We use only facts from it.
+
+Local copy, not published: `downloads/software/flashpoint-src/`.
+
 A computer with its own graphics needs care: the [maker's note](http://web.archive.org/web/20030808200101/http://www.integraltech.com:80/art/downloaded%20from%20current%20site/fp3dx/tech%20notes/3dx%20%20dell%20optiplex.pdf) for a 3Dx in a Dell Optiplex with Windows 2000 needs VGA mode and 18 steps.
 
 **The maker's old site is in the Internet Archive.** Integral Technologies is gone, but its site of 2002 and 2003 was saved with these files. *Only the manual and two notes were read. No program was downloaded or tried.*
@@ -218,4 +294,5 @@ Local copy of the manual, not published: `downloads/flashpoint-3d-user-manual-20
 | Does version 2.05 send board messages with `C0`? | Its `SEM32.DLL` |
 | Versions between 5.26 and 8.20, and what changed | Owners of a JSM-6x60 or 6390 |
 | Does the replacement `FP3D32.DLL` work with 5.26? | The JSM-6060 owner, or a test |
+| Does a USB adapter on VIDEO 1, S-Video input, show the picture? | A test at the microscope. Needs no JEOL software |
 | Do 5.26 and iMekugi work together? | A test with the [simulator](../Software/tools/virtual-sem/README.md) |

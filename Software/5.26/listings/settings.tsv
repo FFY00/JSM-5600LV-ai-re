@@ -77,9 +77,9 @@ adjust.ini	VIDEO	CONTRAST		120	R Jsm5000.exe	name also in 4.04	Picture settings 
 adjust.ini	VIDEO	HUE		255	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
 adjust.ini	VIDEO	SATURATION		0	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
 adjust.ini	VIDEO	SHARPNESS		0	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
-adjust.ini	VIDEO	SOURCE		1	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
-adjust.ini	VIDEO	STANDARD		0	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
-adjust.ini	VIDEO	TYPE		1	R Jsm5000.exe	name also in 4.04	Picture settings of the capture card
+adjust.ini	VIDEO	SOURCE		1	R Jsm5000.exe	name also in 4.04	Video input of the capture card, counted from 0. 1 = second
+adjust.ini	VIDEO	STANDARD		0	R Jsm5000.exe	name also in 4.04	0 NTSC, 1 PAL
+adjust.ini	VIDEO	TYPE		1	R Jsm5000.exe	name also in 4.04	0 composite, 1 S-Video, 2 RGB, 4 RS-170
 adjust.ini	ZSENSOR	GAIN	128	153	R SEM32.DLL	same	Height sensor for the working distance
 adjust.ini	ZSENSOR	OFFSET	128	133	R SEM32.DLL	same	Height sensor for the working distance
 sem.ini	Image File	SaveComp		50	R Jsm5000.exe	not in 4.04	Compression of saved JPEG pictures [I]

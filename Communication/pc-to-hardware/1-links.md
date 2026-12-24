@@ -124,7 +124,7 @@ On the bus itself every board hears every message in both cases, and picks what 
 
 ## Live picture
 
-NP3 on the NP board goes to the round socket VIDEO 1 on the rear, and from there a cable goes to the video card in the PC. VIDEO 2 is a BNC socket. *[S: 48]* This is the drawing for Filipe's kind of board. There is none for terminus'.
+NP3 on the NP board goes to the round socket VIDEO 1 on the rear, and from there a cable goes to the video card in the PC. VIDEO 2 is a BNC socket. *[S: 48]* **The PC software reads it as S-Video, NTSC.** [Settings, and what that means for another adapter](../../Research/software.md#which-input-jeol-uses) This is the drawing for Filipe's kind of board. There is none for terminus'.
 
 ## Operation panel
 

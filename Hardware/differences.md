@@ -9,7 +9,7 @@ Where the drawings, terminus' machine and Filipe's machine do not agree, and whe
 | CE lens | PK02132 (5600) and PK02137 (5500) | PP02132-2 | PP02132-2, revision E |
 | CF scan drive | PK02133 | not photographed close | PP02133-4, revision D |
 | CH scan generator | PK02134, revision J | PP02134-3, before revision E | PP02134-3A, revision I or J |
-| DH video | PK02143 | not photographed close | PP02143-4, middle digits hard to read, revision D |
+| DH video | PK02143 | not photographed close | PP02143-4, revision D (number confirmed in full by a third machine's board photo) |
 | CD | PK02161 | see [parts](../sem-ffy00-parts.md) | PP02161-2 |
 | FH | PK02151, revision C | see [parts](../sem-ffy00-parts.md) | PP02151-6 |
 | BJ | PK02122, revision C | PP02122-4, revision C | PP02122-4, revision C likely |

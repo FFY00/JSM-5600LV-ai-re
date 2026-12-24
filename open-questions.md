@@ -189,6 +189,8 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 
 **EVAC-V2.07** — `Boards/FH-vacuum/EVAC-V2.07`
 
+> **A second source now exists.** All of these want a complete V2.07 dump. The first way is still Filipe's own U16 read with address line A10 working. The second: **PP02151-6 boards with a socketed V2.07 U16 are now on sale** (eBay, SPW, longi.net) — a socketed chip lifts out and reads without desoldering. **The board number alone does not prove the version** (a PP02151-6 can carry V2.01), so confirm the "V2.07" label on the actual U16 first, and treat any listed price as a starting point only — a real enquiry to a seller ran far higher. [Seller guide](Boards/FH-vacuum/EVAC-V2.07/README.md#getting-a-v207-chip-from-a-seller).
+
 | Question | How to settle it |
 |---|---|
 | What does each fault class do, above all class 6? (7E38) | A complete V2.07 dump of Filipe's U16 with address line A10 working (both existing dumps miss half the program) |
@@ -305,7 +307,7 @@ The full list, verbatim, with each author's *how to settle it*. Grouped by what 
 | At what temperature does the DP thermostat switch? The diagram says 60 °C | Thermocouple on the DP while watching the DP1 LED |
 | Are the V4 and VV1 switches two-wire? | Check whether FH3 pin 10 and FH12 pin 13 are populated |
 | Can the real gauge fall fast enough for finding 5? | Log TP3 during a normal vent. Do not test it with HT on |
-| Does the "10K OFF" solenoid limit HT to 10 kV in LV mode? | Listen for or measure SL1 (FH12 pins 6 and 5) when switching to LV |
+| What does the "10K OFF" solenoid SL1 do in LV mode? | **Very probably it takes the 10 kV off the Everhart-Thornley detector, not a limit on the accelerating HT** (inferred from sheet 11; EVAC drives SL1 through FH12 pins 6 and 5 in LV mode, where the ET detector would flash over). [Interlocks](Hardware/power-on-and-interlocks.md#chain-2-high-voltage). Confirm by listening for or measuring SL1 when switching to LV |
 
 **LV-V1.04** — `Boards/FP-low-vacuum/LV-V1.04`
 

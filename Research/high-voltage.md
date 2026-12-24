@@ -104,6 +104,7 @@ The T330A values are read from a meter without a unit. The [repair log](https://
 | [Agar AGA092](https://www.agarscientific.com/media/import/AGA092-tech-data-july21.pdf) | New K-type filament: heat it over about 15 minutes, then run it a little below saturation for at least an hour. Water vapour and too much emission grow whiskers | Maker, for JEOL TEMs |
 | JSM-T200 manual | Normal spacer 2.0 mm, 1.9 mm for high resolution. The tip must not stick out of the Wehnelt. A load current that changes when the filament is turned means a dirty Wehnelt or a whisker. Clean a discoloured insulator | JEOL, older model |
 | [JEOL, A Guide to Scanning Microscope Observation](https://www.mse.ucr.edu/media/336/download) | Too much heat gives whiskers, an unsteady beam and a short life. In its diagram the life falls steeply above about 2800 K | JEOL, all SEMs |
+| [JEOL brochure, JSM-6390 series](https://microwiki.org/media/jeol/jsm-6390/jsm-6390em.pdf), 2005, pages 8, 9 and 18 | **A tungsten filament lasts 50 to 100 hours, at a gun vacuum of about 10⁻⁴ Pa.** Filaments are centred at the factory, so the user does not centre them. The bias follows the kV by itself, and can be set by hand | JEOL, later model. A sales brochure: it gives no load current, bias values, heating current or part numbers. That the life and vacuum are about the same on the 5600 is likely *[I]* |
 | Illinois Wesleyan University | Manual saturation is kinder than the automatic one. Wait 30 minutes after fitting a cleaned Wehnelt. About 100 hours of life | First-hand, JSM-5800LV |
 | [Caltech, JXA-733 manual](https://web.gps.caltech.edu/~chi/daf/Jeol733.pdf) | Too little bias makes the filament grow whiskers that arc to the Wehnelt. Then only cleaning helps | First-hand, JEOL microprobe |
 | [Chapman 1999](https://web.archive.org/web/2010/http://www.geology.wisc.edu/~johnf/g777/ScanMicro/Chapman-Scanning-1999.pdf) | One 5 nm SEM: tip 0.16 mm behind the front of the Wehnelt gives its rated sharpness and about 45 hours of life, 0.28 mm gives 7.5 nm and 60 hours, 0.04 mm gives better than 4 nm and 15 hours | Published article, other machine |
@@ -129,6 +130,8 @@ The T330A values are read from a meter without a unit. The [repair log](https://
 
 - **Do not buy 813980968.** Chinese dealers offer it for all tungsten SEMs. In JEOL's [list for the JCM-7000](https://www.jeol.co.jp/s3/catalog/FS/holder_jcm7000_J_02.pdf), a table-top SEM, it is that machine's own filament.
 - **Other makers sell the K-type too.** Three give the same size: ceramic disc 28.0 mm, pins 1.2 mm thick, 8.0 mm between the pins, with a metal ring. They are [Ted Pella 1407](https://www.tedpella.com/apertures-and-filaments_html/tungsten-filaments.aspx), [ProSciTech M76K](https://proscitech.com.au/products/tungsten-filaments-jeol) and [Micro to Nano 14-JL1208](https://www.microtonano.com/EBS-Tungsten-EM-Filaments.php). Agar's is AGA092. Compare with the old filament before ordering.
+
+**Waiting for a better vacuum pays.** One owner saw "Ready" in the high 10⁻⁴ Torr range, so about 0.1 Pa. JEOL's brochure names about 10⁻⁴ Pa for the gun of a later model. That is hundreds of times better, though a gauge at another place does not show the vacuum in the gun. *[C, I]*
 
 **For this machine the manual comes first:** spacers of 2.0, 2.1 and 2.2 mm, factory 2.1 mm. See [manuals](../Documents/manuals.md). JEOL Korea's sheet has the same three sizes and calls 2.1 mm the usual one. **Its µA values are averages, not limits.**
 
@@ -236,7 +239,6 @@ The posts have no address of their own. Open the search page of the [Microscopy 
 - Two articles in Microscopy Today: [on filament life](https://doi.org/10.1017/s1551929500052433) (2003) and [on saturation and alignment](https://doi.org/10.1017/s1551929500050124) (2009). They count as free, but the publisher's page asks for a robot check, so they were not read. **They open in a normal browser.**
 - What caused the "L.C" error of the JSM-5800.
 - Seven questions with titles about filaments, gun alignment and one "JSM-5600" question of January 2016 in JEOL Korea's [technical forum](http://www.jeol.co.kr/board_list.php3?bbs_name=WENEEDWEB_BOARD7). Reading them needs a member login, so they were not read.
-- JEOL's manual for the [JSM-6390 series](https://microwiki.org/media/jeol/jsm-6390/jsm-6390em.pdf). The site asks for a robot check, so it was not read. **It should open in a normal browser.** Look there for the load current table and the bias setting.
 - A [parts catalogue of 178 pages](https://www.scribd.com/document/614241851/Parts-Catalogue-JEOL), called JEOL's by its title, on Scribd. No page showed without signing in, so it was not read.
 
 ## Downloaded files

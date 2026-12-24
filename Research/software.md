@@ -121,6 +121,10 @@ For Filipe the 32-bit Windows 7 way is better proven today. The Linux way needs 
 | Picture trembles, its lines do not meet | Dynamic focus was on by mistake. Switch it off | Look at this before opening anything |
 | Picture trembles only above spot size 17 | Filament about to break. Replaced | |
 
+**The same model as Filipe's freezes too.** A [JSM-5600LV in Dalian](owners-and-repairs.md#six-faults-of-a-jsm-5600lv-in-14-years) froze often (paper of 2013, read in full). Switching everything off for 5 to 10 minutes cured it. The authors blame heat, which is their guess. They do not say whether HT was on.
+
+**HT may still be on while the program is frozen,** even if the window looks dead. Do not open the gun or touch the high voltage parts until HT is known to be off.
+
 **What to do if the program freezes with HT on:** do not wait for the HT button. See [ways to switch HT off](../Boards/BJ-high-voltage/HT-V1.21/README.md#how-to-switch-ht-off-and-what-protects-you-if-that-fails).
 
 ### 6. A JSM-5910 controlled over the network
@@ -141,7 +145,6 @@ These pages refuse automatic reading. **Open them yourself, they are worth it.**
 |---|---|
 | [Reddit, "Jeol JSM-5600 Computer Setup"](https://www.reddit.com/r/electronmicroscopy/comments/k0gmuz/jeol_jsm5600_computer_setup/), about 2020, more than 10 comments | **The same model.** Hard disk dead, Windows 7 and JEOL's software installed again, the program does not find the microscope. The answers were not read |
 | ResearchGate, "JEOL JSM 6510 SEM startup problem?", 11 April 2023 | Program `SemMain`, message "Not found SEM". **The same words as in [5.26](../Software/5.26/3-messages-and-troubleshooting.md)** |
-| [Paper on faults of a JSM-5600LV](https://max.book118.com/html/2017/0701/119513617.shtm), 2013, doi 10.3969/j.issn.1672-4305.2013.04.055 | First page only. The rest needs an account |
 
 ### 8. A JSM-5600 on Windows XP, dead and repaired in October 2026
 

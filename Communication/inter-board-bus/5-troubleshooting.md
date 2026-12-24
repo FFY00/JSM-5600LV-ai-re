@@ -191,6 +191,8 @@ This was run with FIS V3.14, AUTO V2.05, EOS V1.34, HT V1.21, LV V1.07 and EVAC 
 
 All boards with this bus program keep their messages in a ring: one length byte, then the message. If two routines write at the same time, the ring breaks, and the board reads lengths from the middle of old messages.
 
+**One owner of a JSM-5610LV describes something that looks like it:** all controls stopped and HT could not be switched off. That it was this fault is a guess. *[I]* See the [report](../../Research/software.md#5-a-jsm-5610lv-that-freezes-with-ht-on).
+
 | Length byte it finds | What happens |
 |---|---|
 | 01 to FD | A wrong message of that length, then it reads on. Usually it finds its place again, but **it can also repeat wrong messages without end.** The bus then runs on, slower. HT OFF mostly still works, but not always |

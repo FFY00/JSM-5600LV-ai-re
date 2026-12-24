@@ -1,8 +1,8 @@
 # Communication: the board bus and the SCSI link
 
-What the web says about the bus between the boards and about recording it. Searched on 2026-12-23. Rules as in the [README](README.md). Our own pages: [inter-board bus](../Communication/inter-board-bus/README.md), [PC to hardware](../Communication/pc-to-hardware/README.md).
+What the web says about the bus between the boards and about recording it. Searched on 2026-12-23, and again on 2026-12-24 with other search engines. Rules as in the [README](README.md). Our own pages: [inter-board bus](../Communication/inter-board-bus/README.md), [PC to hardware](../Communication/pc-to-hardware/README.md).
 
-**Nobody seems to have published anything about JEOL's board bus.** Seven languages, patents and repair forums gave nothing. So the way forward is a recording on the machine, and most of this page is a guide for that.
+**Nobody seems to have published anything about JEOL's board bus.** Seven languages, patents and repair forums gave nothing, and a second round with a dozen other engines and archives neither. So the way forward is a recording on the machine, and most of this page is a guide for that.
 
 **Results that change something here:**
 
@@ -175,6 +175,27 @@ ASPI must return the SCSI status in the field `SRB_TargStat`. iMekugi only copie
 | [JEOL USA on automation](https://www.jeolusa.com/RESOURCES/Electron-Optics/Documents-Downloads/automated-imaging-solutions-for-sem) | Python and C# control, for present models only |
 | [Researchers' forum](https://www.researchgate.net/post/API_for_JEOL_SEM_control) | No public interface for older models |
 | [LEO 430 archive](https://github.com/ELPoupa/leo430-sem-archive) | Another maker. Useful as an example of method |
+| [jeol_buddy](https://github.com/hackerfriendly/jeol_buddy), 2024, first-hand | **Older JEOL machines, not ours.** A JSM-6320F has an RS-232 socket on its MPU board, 2400 baud, 8N1. It takes short text commands such as `ACC`, `MG`, `CC`, `OC`, `OF`, `WD` and answers `!0` for "done" or `!3` to `!6` for errors. With a command list |
+| [Semterface](https://github.com/SEMterface/semterface) and its [simulator](https://github.com/SEMterface/jeol-sem-sim), 2015 to 2017 | The same text commands on a JXA-6400 probe, used from a web page |
+| [Program folder of a JSM-6500F](https://archive.org/details/jeol-6500f), public since June 2026 | **Not our design.** See below |
+
+**Do not try these text commands on a JSM-5600.** JEOL's 5.26 has its own [network control](../Software/5.26/11-network-control.md) with another message format. *[F]* The front panel's RS-232 line is [something else again](../Boards/HJ-operation-panel/OKB-V1.02/README.md).
+
+**Two relatives can be ruled out as a source for our bus:**
+
+| Machine | What controls it | Seen in |
+|---|---|---|
+| JSM-6500F | A separate computer in the microscope, OS-9 on a 68060. The PC loads its programs over the network at the start | Start-up scripts and program files of the folder above, read, not run |
+| JSM-5200, about 1990 | Z80 boards with 27C256 and 27C512 chips. The text in its vacuum chip says "JSM-T SERIES EVACUATION SYSTEM Ver 1.04" | [Chip contents and drawings](https://archive.org/details/jeol-jsm-5200-SEM). The drawings are described in [parts and drawings](parts-and-drawings.md#jeols-circuit-diagrams-of-the-jsm-5200) |
+
+So the likely relatives remain the JSM-5000 to 5900 and 6060 to 6510 series. *[I]*
+
+## Reports of lost contact from other users
+
+| Source | Machine | What it says | Meaning here |
+|---|---|---|---|
+| [Kumamoto University, instructions of 2005](https://www.msre.kumamoto-u.ac.jp/wp-content/uploads/2021/08/sem_jsm5600.pdf) | JSM-5600 | **Clicking the mouse rapidly is strictly forbidden.** Let one task finish before you start the next. No reason is given | It fits a [full command queue](../Communication/pc-to-hardware/4-troubleshooting.md) or a [bus that stops](../Communication/inter-board-bus/5-troubleshooting.md#a-stuck-send-queue-blocks-the-bus), but also a slow PC. *[I]* **A good habit in any case, above all with HT on** |
+| Paper of 2008, [details on the software page](software.md#5-a-jsm-5610lv-that-freezes-with-ht-on) | JSM-5610LV | Focus and magnification stop reacting and HT cannot be switched off. The authors blame fast changes of the magnification. Cure: microscope off and on | **The only report of this kind.** It looks like a stopped bus, but the paper names no cause inside the machine. *[I]* |
 
 **Token passing on RS485 was not unusual.** The Paul Scherrer Institute describes [such a bus](https://elog.psi.ch/mscb/protocol/) for its own instruments. It has nothing to do with JEOL's.
 
@@ -189,4 +210,6 @@ In `Research/downloads/communication/`, not published.
 | slla272.pdf | TI, link above | b613117a93a95ff14444710f7d21aa67f70a3e77f6ddd8d4fcda8666477417db |
 | slla070.pdf | TI, link above | e5289622e8df0ea6a7a38a38c537ae024a732edb20967b81c1c442bfa652465d |
 | ftdi.pdf | FTDI cable, link above | e129ef69daa24cad16eccbb9b264b2449b1173c4ab226886cde8392e317f9303 |
+| 6500f/JEOL_6500F.zip | JSM-6500F folder, link above, partly unpacked, not run | dec493eb93cb7f727a7cb5fa3994cab0de08854d9aea1b173783b3a52cddde64 |
+| jsm5200/U12_EVAC_UPD27C256A_DIP28.BIN | JSM-5200, link above | ed668c73624a253627c1a1f9f481b8335974d27c41eae1ea0ef774a169a85e2d |
 | snoop.zip | wnaspi32-snoop 0.1.1, read, not run | dcc7e23b27e36b4b8f06f75642c93b5e28e499a03cd0cb9379be074b45b5369e |

@@ -85,9 +85,27 @@ Voltages are against ground on BJ, for the settings shown on the PC. Full tables
 ## First look
 
 0. **Ground wires.** On this machine [three were missing](README.md#-do-not-switch-this-machine-on-yet-ground-wires-are-missing) on 2026-12-23. Do not start before they are fitted and checked.
-1. **LD1, LD4, LD5, LD6, LD7 on BJ** should all be on. One dark means a missing supply.
+1. **LD1, LD4, LD5, LD6, LD7 on BJ** should all be on. One dark means a missing supply. [Which fuse and rectifier belong to it](#one-supply-led-is-dark).
 2. **LD2 (HT READY).** Dark means the loop is open. First look at the FH board: LD2 there shows only relay RY1, and PL1 shows the gauge contact PC1. **Both must be lit before you rule out the vacuum side.** Then suspect the cable, BJ1, BJ2, BJ4, the +15 V on BH, or an optocoupler. *[S: 14, 16, 45]* See [the EVAC documents](../../FH-vacuum/README.md).
 3. **LD3 (filament)** should light soon after HT ON and go out after HT OFF.
+
+## One supply LED is dark
+
+**On another JSM-5600LV the gun gave no current twice, because a bridge rectifier in the power supply had failed.** The paper does not name the board or the part. *[[report](../../../Research/owners-and-repairs.md#six-faults-of-a-jsm-5600lv-in-14-years)]* On ours, each HT supply has its own fuse and rectifier on the [AC board](../../AA-power-supply/3-regulators.md#ac-rgltr-1-sheet-7), and its LED on BJ after the regulator: *[S: 7, 17]*
+
+| Dark on BJ | Supply | Fuse on AC | Rectifier on AC | Regulator | What is missing *[I]* |
+|---|---|---|---|---|---|
+| LD1 | +39 V | F12, 2 A | D19, RS604 | U1, plug BJ5 | Filament heating |
+| LD4 | +30 V | F9, 2 A | D16, RS604 | U4, plug BJ6 | Accelerating voltage, detector voltage and filament |
+| LD5 | +15 V | F11, 2 A | D18, SB204 | U2, plug BJ8 | All relays, so HT and filament |
+| LD6 | −15 V | F10, 0.8 A | D17, SB204 | U3, plug BJ9 | The filament and kV commands. **The HT relay may stay on** |
+| All four | All of the above | F8 in the main supply feeds them all | - | - | HT, and some supplies of other boards |
+
+LD7 is the +5 V for the processor. It comes from PS3, not from the AC board.
+
+**To find the part,** with the mains plug out: check the fuse first, then the rectifier. **The capacitors stay charged for minutes,** so measure them before touching anything. If a new fuse blows too, suspect a shorted rectifier or capacitor. *[I]*
+
+**A lit LED does not prove a good rectifier.** With one of its four diodes open, the supply is weak but the LED can still light. A lit LD1 does not rule out [too much voltage](../HT-V1.21/README.md#measure-39-v-before-the-first-ht-on) either. *[I]*
 
 ## By symptom
 

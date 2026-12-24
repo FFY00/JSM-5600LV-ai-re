@@ -259,19 +259,26 @@ Another owner is [restoring a JSM-6400](https://semgarage.com/power-issues) (202
 
 ## Missing drawings
 
-No trace of PK02135, PK02181, PK02182, PK02222 or PK02631 in any language tried. A [5800 electrical service guide](https://www.scribd.com/document/1002607838/5800-Service-Guide-Electrical) is listed on Scribd. The page did not open without a script check, so it is **not known whether it is for the JEOL machine.** Another maker sells a water sampler called 5800, with a "service guide" too.
+No trace of PK02135, PK02181, PK02182, PK02222 or PK02631 in any language tried. On 2026-12-24 the numbers were searched again, also as PP board numbers, with Google, Bing, DuckDuckGo and the Internet Archive. No offer of any of these boards was found either. The Google part was cut short by a robot check. A [5800 electrical service guide](https://www.scribd.com/document/1002607838/5800-Service-Guide-Electrical) is listed on Scribd. The page did not open without a script check, so it is **not known whether it is for the JEOL machine.** Another maker sells a water sampler called 5800, with a "service guide" too.
 
 The index of the Internet Archive was searched for the sites of JEOL in Japan, the USA, Europe, Germany, France, the UK and Australia, and of JEOL Datum. The years after 2004, and the German, French, British and Australian sites, were searched by file name only. The French list was cut at 3000 entries. It holds product pages, brochures, magazines and lists of specimen holders, but no drawings, lists of electronic parts or service manuals.
 
 ## Boards offered for sale
 
-eBay listings, seen in search results only. Sellers' statements, so second-hand. They still help to see which revisions exist.
+eBay listings, by title only. The photos were not studied. Sellers' statements, so second-hand. Checked on 2026-12-24 for the rows from PP02161-2 to PP01107-2. They still help to see which revisions exist.
 
 | Board | Offered as from | Link |
 |---|---|---|
 | PP02183-1, image memory | JSM-5600LV, JSM-5900LV, JSM-6060LV and JSM-6460 | [Three offers compared with Filipe's board](fis-and-imaging.md#spare-np-boards) |
 | PP02132-2, lens drive | JSM-5600LV | [Listing](https://www.ebay.com/itm/204876747600) |
 | PP02151-6, vacuum control (FH) | JSM-5600LV | [Listing](https://www.ebay.com/itm/326192042922) |
+| PP02161-2, EOS I/O (CD) | JSM-5600LV | [Listing](https://www.ebay.com/itm/326192033819) |
+| PP02213-3, low vacuum control (FP) | JSM-5600LV | [Listing](https://www.ebay.com/itm/326192035118) |
+| PP02143-4, video (DH) | JSM-5600LV | [Listing](https://www.ebay.com/itm/326192046034) |
+| PP02134-3A, scan generator (CH) | JSM-5600LV | [Listing](https://www.ebay.com/itm/196489821489) |
+| PP02122-4, high voltage control (BJ), the same number as Filipe's | JSM-5600LV | Seen in Google on 2026-12-24, several offers |
+| PP02321-0, external scan (ES) | JSM-5900LV | [Listing](https://www.ebay.com/itm/277467281794) |
+| PP01103-1 to PP01107-2, regulators RGLTR-2 to RGLTR-6. Ours are drawn as PK02102 to PK02104, so these are not the same boards | JSM-5900LV | [RGLTR-2](https://www.ebay.com/itm/277467333407), [-3](https://www.ebay.com/itm/297714114298), [-4](https://www.ebay.com/itm/236416849534), [-5](https://www.ebay.com/itm/297714116815), [-6](https://www.ebay.com/itm/336253954244) |
 | PP02591-1, accessory unit | JSM-6060LV | [Search page](https://www.ebay.com/sch/i.html?_nkw=jeol+sem&ssPageName=GSTL) |
 | PP02904-A | JSM-6060LV | [Listing](https://www.ebay.com/itm/157990527579) |
 | PP02122-5, high voltage control (BJ). Filipe's is a PP02122-4 | JSM-6060LV | [Listing](https://www.ebay.com/itm/157413259099) |

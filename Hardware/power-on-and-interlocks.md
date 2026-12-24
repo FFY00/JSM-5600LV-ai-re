@@ -74,7 +74,7 @@ On BJ and BH, HT READY then has to agree with HT ON from the HT program. Without
 
 **No switch on the chamber door or on a cover appears in any drawing.** The only thing that stops HT when the chamber is opened is the vacuum signal. *[S: 1 to 60. That none exists on the machine is I]*
 
-**Solenoid SL1, "10 kV ON/OFF",** at the oil tank is switched by EVAC through FH12 pins 6 and 5 in LV mode. The drawings do not show what it does mechanically. Sheet 57 calls it "10KV ON/OFF", sheet 46 "10K OFF", so current in the coil probably means 10 kV off. By its name and place it disconnects the 10 kV of the detector. *[S: 46, 57; I]* The Everhart-Thornley detector voltage would flash over in low vacuum.
+**Solenoid SL1, "10 kV ON/OFF",** at the oil tank is switched by EVAC through FH12 pins 6 and 5 in LV mode. Sheet 57 calls it "10KV ON/OFF", sheet 46 "10K OFF", so current in the coil probably means 10 kV off. **It very probably moves the only switch drawn in the tank:** a changeover contact that takes the detector line off the 10 kV (R6, 100 MΩ) and puts it to ground through R8, 680 kΩ. No drawing joins the two. The older JSM-5200 also has an SL1 of type SDC841 at the tank, and there it [moves the bias switch](../Research/high-voltage.md). *[S: 11, 46, 57; I]* The Everhart-Thornley detector voltage would flash over in low vacuum.
 
 ## Switching HT off with the key
 

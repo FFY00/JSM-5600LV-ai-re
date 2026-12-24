@@ -84,7 +84,7 @@ What follows from this: *[I; nobody has measured it]*
 | T201, D201, D202, C201, L201, C202 | RG3K, 4.7 µF 200 V, SN12-50, 10 µF 100 V | Filament supply: rectifier and filter |
 | R201, R202 | 82 Ω 5 W each | **Across the filament,** one after the other, 164 Ω together. Their middle is the electrical centre of the filament. The bias chain VR2, VR1, R5 and the feedback divider R2, R1 both start there |
 | R7 | 500 MΩ | Detector feedback, to BH20 |
-| R6, R8 | 100 MΩ, 680 kΩ | R6 is in series with the detector output. A changeover contact puts the output on R6, or on R8 to ground. The drawing does not say what moves this contact |
+| R6, R8 | 100 MΩ, 680 kΩ | R6 is in series with the detector output. A changeover contact puts the output on R6, or on R8 to ground. The drawing does not say what moves this contact. Very probably [solenoid SL1](../../Hardware/power-on-and-interlocks.md), "10 kV ON/OFF" *[S: 11, 57; I]* |
 | R5, C7 | 200 kΩ, 2200 pF 8 kV | Smallest gun bias resistance, and smoothing across it |
 | D307, D303 | | −120 V and +550 V for the collector |
 | R100 | 1.96 MΩ ½ W | In series with the +550 V. 1.5 MΩ before revision A (1998-08-13) |

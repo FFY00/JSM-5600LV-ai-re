@@ -10,7 +10,8 @@ What the web knows about JEOL's program for this family, the connection to the P
 4. **That recording is the first real data from this model that we have.** It agrees with our pages: software 5.26 cannot control a microscope with an old FIS.
 5. **No newer JEOL software for the JSM-5600 was found.** 5.26 is the newest version found that names it.
 6. **JEOL's program takes the live picture from an S-Video input.** So a cheap adapter with an S-Video input should fit the cable from VIDEO 1. [Details](#which-input-jeol-uses)
-7. **A JSM-5610LV froze and HT could not be switched off from the PC.** Only switching the microscope off helped. [Source 5](#5-a-jsm-5610lv-that-freezes-with-ht-on)
+7. **Check the battery of the PC's main board, and write down the BIOS settings.** An empty battery stopped a JSM-5600 in October 2026, and it looked like a dead capture card. [Source 8](#8-a-jsm-5600-on-windows-xp-dead-and-repaired-in-october-2026)
+8. **A JSM-5610LV froze and HT could not be switched off from the PC.** Only switching the microscope off helped. [Source 5](#5-a-jsm-5610lv-that-freezes-with-ht-on)
 
 ## What it means for Filipe's microscope
 
@@ -141,6 +142,34 @@ These pages refuse automatic reading. **Open them yourself, they are worth it.**
 | [Reddit, "Jeol JSM-5600 Computer Setup"](https://www.reddit.com/r/electronmicroscopy/comments/k0gmuz/jeol_jsm5600_computer_setup/), about 2020, more than 10 comments | **The same model.** Hard disk dead, Windows 7 and JEOL's software installed again, the program does not find the microscope. The answers were not read |
 | ResearchGate, "JEOL JSM 6510 SEM startup problem?", 11 April 2023 | Program `SemMain`, message "Not found SEM". **The same words as in [5.26](../Software/5.26/3-messages-and-troubleshooting.md)** |
 | [Paper on faults of a JSM-5600LV](https://max.book118.com/html/2017/0701/119513617.shtm), 2013, doi 10.3969/j.issn.1672-4305.2013.04.055 | First page only. The rest needs an account |
+
+### 8. A JSM-5600 on Windows XP, dead and repaired in October 2026
+
+[First post](https://x.com/tsuyu2011/status/2112326426942992769), 20 October, and [the solution](https://x.com/tsuyu2011/status/2113449083063201799), 23 October 2026, from a university laboratory in Japan, in Japanese. First-hand, read in full. **The closest case to Filipe's found so far:** a JSM-5600 of 1998, changed to Windows XP and the JSM-5610 software.
+
+**The working PC:** Dell Precision 390, Windows XP. **Capture card Integral 9400-00110 Rev. D,** PCI, © 1999, with a 25-pin socket for the picture and a 15-pin VGA socket for the monitor. The PC also holds an NVIDIA Quadro FX 550 that has no monitor.
+
+| Step | What happened |
+|---|---|
+| 1 | **The battery on the PC's main board (CR2032) was empty,** and the BIOS lost its settings |
+| 2 | The BIOS now sent the picture to the NVIDIA card. The monitor on the Integral card stayed black |
+| 3 | "Primary Video" set back to PCI, and the unused NVIDIA card removed |
+| 4 | Monitor only 640 × 480, no SEM picture. Device Manager showed the Integral card with an error: first noted as code 10, later as code 12, "not enough resources" |
+| 5 | Unused devices switched off in the BIOS: no help |
+| 6 | **NVIDIA card put back, still unused: everything worked again** |
+
+The card was never broken. The owner does not know why step 6 helps.
+
+**What to do on your own PC:**
+
+- **Write down or photograph all BIOS settings now,** and replace the battery before it is empty.
+- Note which cards are in which slots. Do not remove one because it seems unused.
+- A black monitor after a long pause: first check the battery, then "Primary Video", then the monitor socket. Only then suspect the capture card.
+
+It also shows two things that we did not know:
+
+- **This card works under Windows XP with the JSM-5610 software,** on a PC of about 2006. The post does not name the FlashPoint model or the driver.
+- The card number to search for is **9400-00110**. Several were offered on eBay in 2025 and 2026. The owner saw more than 100,000 yen. *[search results only]* **Whether Filipe's PC has the same card is not known.** Read its label first.
 
 ## What JEOL says about the PC
 

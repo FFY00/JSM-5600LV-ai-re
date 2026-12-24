@@ -49,6 +49,7 @@ A virtual machine helps only with the installer. It must also get direct use of 
 - JEOL also used Matrox Orion and Euresys Picolo cards. This disc has no drivers for them.
 - The card is also the graphics card of the PC. The maker says: display driver first, then the FlashPoint setup, on every Windows up to NT 4. The 3Dx setup installs both on 2000 and XP.
 - Install the capture card before the JEOL software. *[I]*
+- **A JSM-5600 runs on Windows XP with an Integral 9400-00110 card** in a Dell Precision 390. It needs one BIOS setting and a second graphics card in the PC. [Report](../../Research/software.md#8-a-jsm-5600-on-windows-xp-dead-and-repaired-in-october-2026)
 
 ## Installing by hand
 
